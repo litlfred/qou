@@ -1,0 +1,50 @@
+110 I, 4. Ueber den algebraischen Charakter
+
+so sind a’, b’, c’,.... Ikosaederformen beziehungsweise vom 4er, &ten,
+12ten,,.. Grade. Daher folgt sofort, dass a =b’ —=d’ = 0, während
+c’, e’, f, von numerischen Factoren abgesehen, beziehungsweise mit f, H
+und f? übereinstimmen müssen. Wir bestimmen diese Factoren in be-
+kannter Weise, indem wir auf die Werthe von f, H und p in 2, %
+zurückgreifen. So finden wir mit leichter Mühe die folgende Gleichung:
+
+(43) —10f-®+H-g+5P=0.
+
+Beschäftigen wir uns einen Augenblick mit der Gruppe dieser
+Gleichung. Dieselbe wird, wie aus unseren früheren Entwickelungen
+hervorgeht, durch diejenigen 60 Vertauschungen der @ gegeben sein,
+welche den 120 homogenen Ikosaedersubstitutionen entsprechen (wobei
+wir nicht vergessen dürfen, dass wir ein für allemal & adjungirt haben).
+Nun setzen sich die letzteren alle aus den Substitutionen 8 und 7 zu-
+sammen, die wir noch in $ 10 wieder namhaft machten. Offenbar
+bleibt bei S das @,, ungeändert, während 9, in 9, +ı übergeht. Wir
+können dies in die eine Formel zusammenfassen:
+
+v’=» +1 (mod. 5),
+insofern ja für v» = oo das so bestimmte v’ ebenfalls oo wird. Anderer-
+seits wird bei 7 das p,, mit p,, das p, mit Q,, das 9, mit p, wechsel-
+weise vertauscht, was durch die eine Formel wiedergegeben wird:
+
+Vz — + (mod. 5).
+
+Aus den beiden so gewonnenen Formeln setzen sich nun, bekannten
+Lehren der Zahlentheorie zufolge, überhaupt alle Formeln:
+= Peer (mod. 5)
+
+zusammen, bei denen «, ß, y, ö ganze Zahlen sind, die der Congruenz
+(«ö — By) =1 (mod. 5) genügen. In der That ist die Zahl dieser
+Formeln, sofern wir alle solche Werthsysteme «, ß, y, ö, welche
+modulo 5 übereinstimmen oder durch einen gleichförmigen Vorzeichen-
+wechsel zur Uebereinstimmung gebracht werden, immer nur als eines
+zählen, gleich 60. Also:
+
+Die Gruppe unserer Gleichung sechsten Grades wird von denjenigen
+60 Vertauschungen der Wurzeln g, gebildet, welche durch die verschieden-
+artigen Formeln:
+
+(44) = “7 P: (mod. 5)
+
+geliefert werden.
+
+Dies ist aber gerade, nach den Untersuchungen von Galois, die-
+jenige Gruppe, welche der Modulargleichung sechster Ordnung für
+Transformation fünften Grades der elliptischen Functionen zukommt.

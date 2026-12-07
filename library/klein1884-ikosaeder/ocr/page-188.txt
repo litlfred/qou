@@ -1,0 +1,54 @@
+1I, 2. Geometrische Interpretation. 179
+
+$ 10. Zur Theorie der Flächen zweiten Grades,
+
+Ich schliesse das gegenwärtige Kapitel mit einigen Erläuterungen
+über die Parameterstellung der geradlinigen Erzeugenden auf Flächen
+zweiten Grades. Die betreffenden Parameter sind linear gebrochene
+Functionen der projectiven Punkteoordinaten*). Man erhält sie am ein-
+fachsten, wenn man die Gleichung der Fläche (was auf unendlich
+viele Weisen möglich ist) auf folgende Form bringt:
+
+(33) XXL, HRX,—=0.
+Setzen wir dann einmal, in Uebereinstimmung mit dieser Gleichung:
+XX
+(34) - = x. —=4,
+das andere Mal:
+X x,
+(35) x, =-o x, —=#b,
+
+so bleibt A constant, wenn wir uns auf einer Erzeugenden der einen
+Art bewegen, welche die erste heissen soll, u aber, wenn wir auf einer
+Erzeugenden zweiter Art fortschreiten. Daher sind A, u zwei Zahlen,
+welche für die einzelne Erzeugende erster oder zweiter Art charakte-
+ristisch sind, d. h. es sind Parameter, welche zur Bezeichnung der
+Erzeugenden verwendet werden können. Dabei beachte man, dass
+jede der Formeln (34), (35) zwei Gleichungen in sich begreift. Wir
+dürfen daher, ohne die Bedeutung der A, u zu ändern, die Definition
+derselben noch etwas verallgemeinern. Für A z. B. können wir schrei-
+ben, indem wir die beiden Gleichungen (34) mit Hülfe beliebiger
+Grössen 0, © zusammenziehen:
+
+(86) 1 Zeh th
+
++eX,toX,
+Wir erreichen dadurch, dass Zähler und Nenner von A gemeinsam für
+eine beliebig vorzugebende Erzeugende zweiter Art:
+[2
+=.
+verschwinden. Die solchergestalt bevorzugte Erzeugende soll die bei
+Einführung von A zu Grunde gelegte genannt werden.
+Wir wollen nun zunächst das Verhalten der A, u bei solchen
+Raumcollineationen, die unsere Fläche in sich selbst überführen, be-
+achten**). Die in Rede stehenden Collineationen spalten sich bekann-
+
+termassen nach ihrem Verhalten gegen die Erzeugenden der Fläche in
+
+*) Die Einführung dieser Parameter ist, geometrisch zu reden, ein Aequi-
+valent für die projective Erzeugung der beiden auf der Fläche verlaufenden Regel-
+schaaren, wie sie beispielsweise Steiner seinen Betrachtungen zu Grunde legt. .
+
+**, Man vergl. etwa Bd. 9 der Mathem. Annalen (1875), pag. 188 ff. Die im
+Texte angeführten Sätze werden auch sonst bei modernen Untersuchungen immer
+
+wieder gebraucht; ein genauer Nachweis würde hier zu weit Aron

@@ -975,9 +975,6 @@
    "field-class": 2,
    "field-tactic": 1
   },
-  "HeckeTemperleyLieb/BarWeightFamily.lean": {
-   "field-tactic": 7
-  },
   "HeckeTemperleyLieb/CasimirBlockScalar.lean": {
    "field-class": 1
   },
@@ -1103,24 +1100,12 @@
   "HeckeTemperleyLieb/HeckeH2Wedderburn.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/HeckeH3BlockCharacter.lean": {
-   "field-class": 1,
-   "field-tactic": 4
-  },
-  "HeckeTemperleyLieb/HeckeH3BlockRep.lean": {
-   "field-class": 1,
-   "field-tactic": 5
-  },
   "HeckeTemperleyLieb/HeckeH3GramNondegeneracy.lean": {
    "field-class": 2,
    "field-tactic": 2
   },
   "HeckeTemperleyLieb/HeckeH3Semisimple.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/HeckeH3Wedderburn.lean": {
-   "field-class": 1,
-   "field-tactic": 13
   },
   "HeckeTemperleyLieb/HeckeH4BlockMap211.lean": {
    "field-class": 1
@@ -1794,12 +1779,6 @@
   "MathlibExt/RothAssembly.lean": {
    "field-class": 1
   },
-  "MathlibExt/RothAuxiliary.lean": {
-   "field-class": 2
-  },
-  "MathlibExt/RothAuxiliaryInt.lean": {
-   "field-class": 2
-  },
   "MathlibExt/RothAuxiliaryPolynomial.lean": {
    "field-tactic": 3
   },
@@ -1822,9 +1801,6 @@
   },
   "MathlibExt/RothRecursionArith.lean": {
    "field-tactic": 1
-  },
-  "MathlibExt/RothSiegelBound.lean": {
-   "field-class": 1
   },
   "MathlibExt/RothVariableSplit.lean": {
    "field-class": 2
@@ -2057,33 +2033,17 @@
   "QOU/BraidsAndKnots/NonResonantInt.lean": {
    "field-tactic": 1
   },
-  "QOU/BraidsAndKnots/NucleonIdempotentModifiedTrace.lean": {
-   "field-class": 5,
-   "field-tactic": 17
-  },
   "QOU/BraidsAndKnots/NucleonIsospinExclusions.lean": {
    "field-class": 1,
    "field-tactic": 7
   },
   "QOU/BraidsAndKnots/NucleonQEDCovariance.lean": {
    "field-class": 1,
-   "field-tactic": 20
+   "field-tactic": 16
   },
   "QOU/BraidsAndKnots/NucleonWeightSpaceQTrace.lean": {
    "field-class": 1,
    "field-tactic": 8
-  },
-  "QOU/BraidsAndKnots/NucleonWeightSpaceSecondOrder.lean": {
-   "field-class": 1,
-   "field-tactic": 8
-  },
-  "QOU/BraidsAndKnots/NucleonWeightSpaceTraces.lean": {
-   "field-class": 1,
-   "field-tactic": 3
-  },
-  "QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean": {
-   "field-class": 1,
-   "field-tactic": 52
   },
   "QOU/BraidsAndKnots/PhotonWeightsForcedProton.lean": {
    "field-class": 1,
@@ -2347,7 +2307,7 @@
   },
   "QOU/Confinement/NucleonPhotonColourWeights.lean": {
    "field-class": 2,
-   "field-tactic": 4
+   "field-tactic": 3
   },
   "QOU/Confinement/NucleonStateWeightedSelection.lean": {
    "field-class": 2,
@@ -2362,7 +2322,7 @@
   },
   "QOU/Confinement/PairwiseChargeEnergyBeta.lean": {
    "field-class": 2,
-   "field-tactic": 19
+   "field-tactic": 11
   },
   "QOU/Confinement/PhotonPairNormalForm.lean": {
    "field-class": 1,
@@ -2371,9 +2331,6 @@
   "QOU/Confinement/QBetaChiralityReduction.lean": {
    "field-class": 2,
    "field-tactic": 11
-  },
-  "QOU/Confinement/QIntegerMassFormula.lean": {
-   "field-tactic": 2
   },
   "QOU/Confinement/RightHandedSingletChannel.lean": {
    "field-class": 1,
@@ -3088,7 +3045,7 @@
   },
   "QOU/MassTheory/H4GPMTModifiedDimensionCumulants.lean": {
    "field-class": 5,
-   "field-tactic": 21
+   "field-tactic": 8
   },
   "QOU/MassTheory/HadronicMass.lean": {
    "field-class": 8,
@@ -3674,8 +3631,8 @@
    "field-tactic": 1
   },
   "QOU/Nuclear/CoshHolonomyAndGPMTBaseBridge.lean": {
-   "field-class": 3,
-   "field-tactic": 9
+   "field-class": 1,
+   "field-tactic": 2
   },
   "QOU/Nuclear/CoulombNeedsZRemoval.lean": {
    "field-class": 1,
@@ -3978,10 +3935,6 @@
   "QOU/Nuclear/PairReadoutTensorReduction.lean": {
    "field-class": 3
   },
-  "QOU/Nuclear/PairTermSectorSymmetry.lean": {
-   "field-class": 3,
-   "field-tactic": 1
-  },
   "QOU/Nuclear/ParityMapCandidates.lean": {
    "field-class": 4,
    "field-tactic": 2
@@ -4142,10 +4095,6 @@
    "field-class": 1,
    "field-tactic": 2
   },
-  "QOU/Nuclear/WeightedTraceSide.lean": {
-   "field-class": 1,
-   "field-tactic": 6
-  },
   "QOU/Nuclear/WeylSymmetricPairNotCoulomb.lean": {
    "field-class": 1,
    "field-tactic": 1
@@ -4254,7 +4203,7 @@
    "field-tactic": 2
   },
   "QOU/StandardModel/ElectroweakSweedlerScaleAndRGThresholds.lean": {
-   "field-class": 15,
+   "field-class": 14,
    "field-tactic": 6
   },
   "QOU/StandardModel/ElectroweakVevFixedPointDecomposition.lean": {
@@ -4351,7 +4300,7 @@
    "field-class": 1
   },
   "QOU/StandardModel/ThetaQcdFramingCp.lean": {
-   "field-class": 5
+   "field-class": 1
   },
   "QOU/StandardModel/TorusFamilyTrace.lean": {
    "field-class": 1

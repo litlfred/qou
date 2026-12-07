@@ -1,0 +1,126 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-07T02:38:29.604950+00:00",
+  "commitSha": "e32e53a45fffd8f465a26380c58dce136fb37f9d",
+  "assertions": [
+    {
+      "name": "G_is_inverse_q2",
+      "computed": "0.497291",
+      "expected": "0.497291",
+      "passed": true,
+      "source": "sqrt(z_D zbar_D) = 1/[2]_q"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 6,
+  "computation": "edge-link-closure-mirror",
+  "scriptFile": "mirror_probe.py",
+  "scriptHash": "410b1de24325",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/edge_link_closure/mirror_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/edge_link_closure/mirror_probe.py"
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluator proton pin",
+  "weight_family": "markov_y_lambda_convention_D",
+  "description": "PROBE scope (a): closed-link endpoint from mirror symmetry; nothing wired.",
+  "results": {
+    "G": "0.49729055",
+    "M": "0.50815789",
+    "scores": {
+      "TF": {
+        "mean_pct": "3.60039",
+        "weighted_pct": "2.12191",
+        "mean_signed_MeV": "-9.94661",
+        "mean_pct_A<=20": "21.7814",
+        "mean_pct_21-59": "7.71024",
+        "mean_pct_A>=60": "2.10559",
+        "err_4He_pct": "-24.741",
+        "residual_projection_MeV": {
+          "vol": "1.7097",
+          "surf": "-1.9684",
+          "asym": "-9.8018",
+          "coul": "-0.19064"
+        }
+      },
+      "TF-G": {
+        "mean_pct": "3.69326",
+        "weighted_pct": "2.18141",
+        "mean_signed_MeV": "-12.4748",
+        "mean_pct_A<=20": "21.7916",
+        "mean_pct_21-59": "7.83317",
+        "mean_pct_A>=60": "2.19779",
+        "err_4He_pct": "-24.769",
+        "residual_projection_MeV": {
+          "vol": "1.7385",
+          "surf": "-2.0255",
+          "asym": "-9.7963",
+          "coul": "-0.19045"
+        }
+      },
+      "TF-M": {
+        "mean_pct": "3.44462",
+        "weighted_pct": "2.10822",
+        "mean_signed_MeV": "-2.34876",
+        "mean_pct_A<=20": "21.7665",
+        "mean_pct_21-59": "7.34548",
+        "mean_pct_A>=60": "1.97512",
+        "err_4He_pct": "-24.657",
+        "residual_projection_MeV": {
+          "vol": "1.6232",
+          "surf": "-1.7964",
+          "asym": "-9.8186",
+          "coul": "-0.1912"
+        }
+      },
+      "TB-G": {
+        "mean_pct": "3.63621",
+        "weighted_pct": "3.00407",
+        "mean_signed_MeV": "26.0159",
+        "mean_pct_A<=20": "22.0502",
+        "mean_pct_21-59": "5.33497",
+        "mean_pct_A>=60": "2.49959",
+        "err_4He_pct": "-23.667",
+        "residual_projection_MeV": {
+          "vol": "1.3595",
+          "surf": "-2.0296",
+          "asym": "-9.1029",
+          "coul": "-0.17696"
+        }
+      },
+      "TB-M": {
+        "mean_pct": "4.00533",
+        "weighted_pct": "3.51628",
+        "mean_signed_MeV": "32.352",
+        "mean_pct_A<=20": "22.0586",
+        "mean_pct_21-59": "5.1677",
+        "mean_pct_A>=60": "2.96802",
+        "err_4He_pct": "-23.667",
+        "residual_projection_MeV": {
+          "vol": "1.2812",
+          "surf": "-1.7986",
+          "asym": "-9.1929",
+          "coul": "-0.17902"
+        }
+      }
+    }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

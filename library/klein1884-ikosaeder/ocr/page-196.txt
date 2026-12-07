@@ -1,0 +1,66 @@
+II, 3. Theorie der Hauptgleichungen. 187
+
+Anwendung der Vertauschung S auf die y die Gleichungen (9) identisch
+statt haben.
+
+Nun ist aber bekannt (und übrigens leicht zu beweisen), dass bei
+der Vertauschung S beliebiger Grössen y keine anderen linearen
+Functionen der y sich um einen constanten Factor ändern, als die
+Multipla der Ausdrücke von Lagrange:
+
+Pe tey tin te + sy,
+
+(10) Pant ten ten te
+BeyYteyteyteyt ey,
+PBeyteyteg tete y
+
+denen sich als. völlig ungeändert bleibender Ausdruck noch Zy zuge-
+
+sellen würde, wenn es nicht bei uns identisch Null wäre. Was die
+
+Aenderungen der p, bei der Permutation $ angeht, so ist = e'*. px.
+
+Daher sind die einzigen drei Ausdrücke für A, welche den Relationen (9)
+
+Genüge leisten, die folgenden:
+
+(1) man, mad, hmadt
+
+Von diesen Ausdrücken ist der erste und dritte brauchbar, der
+zweite aber zurückzuweisen. Es zeigt sich nämlich, dass die Durch-
+schnittgeraden von p, = 0 und 9, = 0, sowie die vn =0,9,=0
+
+in der That der Hauptfläche angehören, nicht aber die Gerade p, = 0,
+
+P?;=0. Wir beweisen dies am besten, indem wir die p, statt der
+
+y, in die Gleichung der Hauptfläche einführen. Wir haben aus (9),
+
+indem wir 2y= 0 hinzunehmen:
+
+(12) yet teten
+
+und also:
+
+25 Zy’ = 10 (pp, + PeP3)»
+
+so dass die Gleichung der Hauptfläche, bezogen auf das Coordinaten-
+
+system des Lagrange, die folgende wird:
+
+(13) PıPs + P3Ps = 0,
+
+woraus die Richtigkeit unserer Behauptung ohne Weiteres hervor-
+
+geht. Aus (13) folgt noch:
+
+A__— 2;
+
+2, FZu
+setzen wir also, der ersten Formel (11) entsprechend, mug ”
+
+müssen wir es auch = — 6,» a setzen.
+
+4
+Es wird jetzt nur noch darauf ankommen, den hier auftretenden
+Factor c zu bestimmen. Wir bilden uns A’, indem wir die y der,

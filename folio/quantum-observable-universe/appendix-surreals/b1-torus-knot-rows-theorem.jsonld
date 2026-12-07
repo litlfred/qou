@@ -12,18 +12,19 @@
   ],
   "label": "prop:b1-torus-knot-rows-theorem",
   "kind": "proposition",
-  "title": "The depth correspondence is theorem-level at the torus-knot rows (Bloch--Suslin + Garoufalidis--Lê)",
+  "title": "The depth correspondence is theorem-level at the torus-knot rows (Bloch--Suslin + Kashaev--Tirkkonen)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-b1-figure-8-row-theorem"
   ],
   "cites": [
     "references/bloch2000",
-    "references/suslin1991"
+    "references/suslin1991",
+    "references/kashaev-tirkkonen2014"
   ],
   "tags": [
     "B1-discharge",
     "torus-knots",
-    "garoufalidis-le",
+    "kashaev-tirkkonen",
     "chern-simons-rational",
     "tate-twist",
     "theorem-level",

@@ -1,0 +1,47 @@
+14 I, 1. Die regulären Körper
+
+$ 6. Die Gruppe der Tetraederdrehungen.
+
+Wir bemerkten schon oben, dass bei allen Drehungen, welche
+ein reguläres Tetraeder mit sich zur Deckung bringen, auch dessen
+Gegentetraeder in sich selbst verwandelt wird. Durch ihre acht Ecken
+bestimmen diese Tetraeder zusammengenommen einen Würfel. Indem
+wir sodann diejenigen 6 Kugelpunkte markiren, welche den Mittel-
+punkten der Seitenflächen dieses Würfels entsprechen, erhalten wir
+die 6 Ecken eines regulären Oktaeders. Man erkennt hieraus bereits
+- die enge Beziehung, in welcher die Gruppe der Tetraederdrehungen
+zu der sogleich zu studirenden Oktaedergruppe steht. Wir wollen
+unsere Figur noch vervollständigen, indem wir das rechtwinkelige
+Axenkreuz der Oktaederdiagonalen und ebenso die 4 (durch den
+Mittelpunkt der Kugel laufenden) Würfeldiagonalen hinzufügen.
+
+Indem wir jetzt die in 8 4 entwickelten Prineipien zur Anwendung
+bringen, finden wir zunächst, dass die Tetraedergruppe 12 Drehungen
+umfasst. In der That: es gibt 4 gleichberechtigte Tetraedereck-
+punkte, und jeder dieser Eckpunkte bleibt bei 3 Drehungen ungeändert:
+bei der identischen Drehung und bei 2 Drehungen von der Periode 3,
+deren Axe die durch den Tetraedereckpunkt hindurchlaufende Würfel-
+diagonale ist.
+
+Wir haben mit dem Gesagten zugleich die Einsicht gewonnen,
+dass 8 von unseren 12 Drehungen die Periode 3 besitzen. Von ihnen
+sind (wiederum auf Grund der in $ 4 dargelegten Principien) je 4
+gleichberechtigt, nämlich jedesmal diejenigen 4, welche um den bei
+ihnen festbleibenden Eckpunkt des gegebenen Tetraeders in gleichem
+
+Sinne durch = (oder durch =) zu drehen scheinen. Zu diesen
+
+8 Drehungen. und der Identität treten dann noch 3 gleichberechtigte
+Drehamgen von der Periode 2. Es sind die Umklappungen um die 3
+zu einander rechtwinkeligen Oktaederdiagonalen, welch’ letztere jetzt
+unter einander als gleichberechtigt erscheinen, weil sie bei jeder
+Drehung von der Periode 3 unter einander permutirt werden. Mit der
+ldentität zusammen bilden die 3 in Rede stehenden Drehungen offen-
+bar eine Vierergruppe.
+
+Wir schliessen sofort, dass die hiermit gewonnene Vierergruppe inner-
+halb der Tetraedergruppe ausgezeichnet ist. Denn die 3 unter sich
+gleichberechtigten Oktaederdiagonalen bleiben alle bei den Drehungen
+der Vierergruppe, und nur bei ihnen, ungeändert. Wir können also
+die Tetraedergruppe in der Art zerlegen, dass wir zunächst zur Vierer-
+grüppe hinabsteigen und dann diese im Sinne: des vorigen Paragraphen

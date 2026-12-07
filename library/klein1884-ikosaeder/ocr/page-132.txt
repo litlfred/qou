@@ -1,0 +1,50 @@
+1,5. Allgemeine Theoreme und Gesichtspunkte, 123
+
+und dass in diesem Sinne die Gleichungen (11), denen als partieuläre
+Integrale die Gleichungen (10) entsprechen, die allgemeinsten von uns ge-
+suchten Differentialgleichungen sind. Hiermit aber ist die Aufgabe, welche
+wir zu Anfang dieses Paragraphen formulirten, vollständig erledigt*).
+
+$ 4. Endliche Gruppen linearer Substitutionen bei grösserer
+Variablenzahl.
+
+Indem ich mich jetzt zu der ersten in $ 1 in Aussicht genommenen
+Verallgemeinerung wende, ist meine Absicht keineswegs, Beispiele von
+endlichen Gruppen linearer Substitutionen bei grösserer Variablenzahl
+mitzutheilen”*), oder sonst betreffs dieser Gruppen in irgend welche
+Einzelheiten einzugehen. Vielmehr solf es sich nur darum handeln,
+in allgemeinen Zügen zu schildern, wie sich einer jeden solchen Gruppe
+entsprechend Fundamentalaufgaben formuliren lassen.
+
+Sei unsere Gruppe zunächst in homogener Form geschrieben. Dann
+wird es gewisse ganze Functionen der Variabelen 2, 2, - - - a-ı
+(Formen) geben, welche -bei den Substitutionen der Gruppe sich nicht
+ändern. Wir werden suchen, das volle System dieser Formen aufzu-
+stellen, d. h. diejenigen Formen:
+
+Fi, Far ::.:::Fn
+durch welche sich alle anderen durchaus invarianten Formen als ganze
+Functionen ausdrücken lassen. Zwischen denselben werden gewisse Identi-
+täten bestehen müssen, die wir sämmtlich berechnen. Wir denken uns jetzt
+
+*) Nachdem Hr. Schwarz in der wiederholt genannten Abhandlung im 75. Bande
+von Borchardt’s Journal (1872) für die Differentialgleichung der hypergeometrischen
+Reihe alle Fälle aufgesucht hatte, welche algebraisch integrirbar sind, wurde die
+Frage nach den allgemeinsten algebraisch integrirbaren linearen Differential-
+gleichungen zweiter Ordnung mit rationalen Coefficienten in den soeben genannten
+Aufsätzen zuerst von Hrn. Fuchs in Angriff genommen (1875—78). Anknüpfend
+an die erste seiner Mittheilungen gab ich in den Sitzungsberichten der Erlanger
+Societät vom Juni 1876 (siehe auch Math. Ann. Bd. 11) das nun im Texte abge-
+leitete einfache Resultat. Man vergleiche hierzu noch Brioschi: La theorie des
+formes dans Vintegration des equations difjerentielles lindaires du second ordre, im
+11. Bande der Math. Ann. (1876), sowie meinen zweiten Aufsatz: Ueber lineare
+Differentialgleichungen, im 12. Bande daselbst (1877). Weitergehende Fragen, die
+sich ebenfalls auf lineare Differentialgleichungen zweiter Ordnung beziehen, be-
+handelt mit derselben Methode Hr. Picard (Sur certaines equations diförentielles
+lineaires, Comptes Rendus de l’Acad&mie des Sciences, t. 90 (1880)). Halphen’s
+Untersuchungen über Differentialgleichungen höherer Ordnung wurden bereite
+soeben genannt. .
+
+®*) Wegen solcher Beispiele siehe die bereits genannten Arbeiten von C. Jordan,
+sowie meine Aufsätze in den Mathem. Annalen Bd. 4, pag. 346 ff, Bd. 15, pag. 251 fl.
+Ein besonderer Fall wird im dritten Kapitel des folgenden Abschnitts zu behandeln sein.

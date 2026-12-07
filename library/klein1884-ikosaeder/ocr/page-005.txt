@@ -1,0 +1,42 @@
+IV Vorrede.
+
+jedesmal vom Einzelnen zum Allgemeinen aufzusteigen. Es sind dies
+dieselben Grundsätze, welche ich von jeher in meinen höheren Vorlesungen
+befolgte (wie ich denn auch in den Einzelheiten der Darstellung meiner
+Vorlesungspraxis gefolgt bin); in diesem Sinne wolle man den Titel
+verstehen, den ich meinen Darlegungen gegeben habe.
+
+Ich kann diese kurzen Vorbemerkungen nicht schliessen, ohne
+meinen verehrten Freunden, den Herren Prof. Lie in Christiana und
+Prof. Gordan in Erlangen, für vielfache Anregung und Unterstützung
+meinen besonderen Dank auszusprechen. Meine Verpflichtungen gegen
+Hrn. Lie gehen in die Jahre 1869—70 zurück, wo wir in engem
+Verkehre mit einander unsere Studienzeit in Berlin und Paris ab-
+schlossen. Wir fassten damals gemeinsam den Gedanken, überhaupt
+solche geometrische oder analytische Gebilde in Betracht zu ziehen,
+welche durch Gruppen von Aenderungen in sich selbst transformirt
+werden. Dieser Gedanke ist für unsere beiderseitigen späteren
+Arbeiten, soweit dieselben auch auseinander zu liegen scheinen, be-
+stimmend geblieben. Während ich selbst in erster Linie Gruppen
+discreter Operationen ins Auge fasste und also insbesondere zur Unter-
+suchung der regulären Körper und ihrer Beziehung zur Gleichungs-
+theorie geführt wurde, hat Hr. Lie von vorneherein die schwierigere
+Theorie der continwirlichen 'Transformationsgruppen und somit der
+Differentialgleichungen in Angriff genommen. — Es war im Herbst 1874,
+dass ich mit Hrn. Gordan nähere Beziehung gewann. Ich hatte da-
+mals bereits für mich die Theorie des Ikosaeders begonnen (ohne
+noch die früheren Arbeiten von Hrn. Schwarz zu kennen, auf die in
+der Folge wiederholt Bezug zu nehmen sein wird), aber ich betrachtete
+meine ganze Art der Fragestellung nur erst als eine Uebungsaufgabe.
+Wenn jetzt aus den damaligen Anfängen eine weitreichende Theorie
+entstanden ist, so verdanke ich dies in erster Linie Hrn. Gordan. Ich
+gedenke hier nicht besonders seiner eigenen einschlägigen Arbeiten,
+über welche noch fernerhin ausführlich Bericht erstattet werden soll.
+Wohl aber muss ich an dieser Stelle anführen, was durch blosse
+Citate nicht ausgedrückt werden kann: dass Hr. Gordan mich bei
+meinen Arbeiten immer wieder anspornte, wenn ich ermüdete, und
+dass er ınit der grössten Uneigennützigkeit mir über viele Schwierig-
+keiten hinweghalf, die ich allein nie überwunden hätte.
+
+Leipzig, den 24. Mai 1884.
+F. Klein.

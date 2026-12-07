@@ -1,0 +1,5 @@
+D4_S3 {'n': 13, 'before_T': '3.96557', 'after_P': '3.55307'}
+D4_S2 {'n': 509, 'before_T': '2.073428', 'after_P': '2.062892'}
+I3 {'n': 14, 'AME_mean': '1.04828', 'before_T': '4.909564', 'after_P': '4.865794', 'mean_W_before_T': '2.69488', 'mean_W_after_P': '0.467174'}
+predictions {'V1': True, 'V2': True, 'V3': True}
+passes_difference_score True

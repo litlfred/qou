@@ -1,0 +1,49 @@
+I, 3. Die Fundamentalaufgaben, in functionentheoretischem Sinne behandelt. 63
+
+Ich habe dabei eine letzte, mit N überschriebene Columne hinzugefügt,
+welche den Grad der jeweils in Betracht kommenden Gleichung
+angibt*).
+
+Aber mit -den Gleichungen (1), (2) ist nur erst ein Theil unserer
+früheren Betrachtungen umgekehrt; wir erhalten eine zweite Art der
+Problemstellung, indem wir auf die jedesmaligen invarianten Formen
+selbst zurückgehen. Diese Formen bleiben bei den homogenen Sub-
+stitutionen von der Determinante 1 im Allgemeinen nur bis auf einen
+“Factor ungeändert. Indess ist es nicht schwer, unter ihnen diejenigen,
+bei denen dieser Factor gleich 1 ist, und die man die absoluten In-
+varianten nennen könnte, herauszuheben. Der Erfolg zeigt, dass sich
+diese absoluten Invarianten jedesmal aus dreien als ganze Functionen
+zusammensetzen; ich habe diese drei Formen in der nachstehenden
+Tabelle zusammen mit der zwischen ihnen jeweils bestehenden Identität
+angegeben.
+
+]. Oyclische Gruppen.
+
+(4) Formen: 22, 22”, 29°”;
+Identität: (2,2,)?” = 2?" - 29”.
+II. Diedergruppen.
+Beim Dieder hatten wir:
+
+F, -äts, F, „Ah, F,= 242
+und. die Relation:
+F’?=F}?+ Fr
+Suchen wir jetzt die absoluten Invarianten, so erhalten wir bei ge-
+
+radem n: .
+(5a) (aenenı F}, F?, FF,F;5;
+Identität: (F,F,F,% = F?- F%-(F?— Fr);
+und bei ungeradem n:
+(5b) amannı Fi, FF, FF;
+Identität: (F,F,)’- F% = (Fi?F,) (F2R, — Frtt),
+
+III. Tetraedergruppe**). PR iG-
+en! F=t RR=W, F}=6%;
+
+6 —
+N Identität: W° = ®° (0° — 12 v-3-°).
+
+*) Ich werde auch den Grad von (1) im Folgenden gelegentlich mit N be-
+zeichnen.
+
+**) Bei Tetraeder und Oktaeder gebrauche ich jetzt im Gegensatze zu früher
+nur. noch die nicht accentuirten Buchstaben.

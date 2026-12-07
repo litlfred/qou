@@ -28,6 +28,8 @@ export default chapter({
         "gauge-hecke-realization",
         "sm-gauge-truncation",
         "sm-hypercharge-invariant",
+        "hypercharge-fermat-cubic",
+        "hypercharge-fermat-cubic-proof",
       ],
     }),
     section({
@@ -58,6 +60,8 @@ export default chapter({
         "colour-strand-count",
         "index-five-subgroups-are-point-stabilisers",
         "complex-volume-sign-placement",
+        "quark-word-mass-determinant",
+        "quark-top-row-from-weight-symmetry",
         "chirality-sign-is-hypercharge-sign",
         "linking-does-not-fix-charge",
         "lepton-word-gauge-ledger",

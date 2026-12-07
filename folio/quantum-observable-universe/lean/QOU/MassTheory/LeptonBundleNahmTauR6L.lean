@@ -17,8 +17,9 @@ datum. Here it is, exactly:
 * every Nahm equation holds with sign `+1`, checked by exact division by the quartic
   (`linear_combination`), so `∑ [zᵢ]` is a Bloch class.
 
-Which root is the complete structure (all `Im zᵢ > 0`) and the volume `3.3775974…` are
-the probe's identification and live outside this file, as for the other words.
+Which root is the complete structure (all `Im zᵢ > 0`) is proved in
+`LeptonBundleNahmTauSelector`: the root `a/2 + i·√(b(a) − a²/4)` over the resolvent sextic.
+The volume lives outside this file, as for the other words.
 -/
 
 namespace QOU.Archimedean.LeptonBundleNahm

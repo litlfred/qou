@@ -1,5 +1,8 @@
 import QOU.Transcendental.Nuclear.FiveTwoRootStructure
 import QOU.Transcendental.MathlibExt.ImplicitScalar
+import QOU.Nuclear.FiveTwoRealRoot
+import QOU.Core.FiveTwoRootVieta
+import QOU.Nuclear.FiveTwoPairConj
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -80,51 +83,10 @@ namespace QOU.QBeta.FiveTwoDeformedSaddle
 
 open Set Filter Topology _root_.MathlibExt
 
-/-! ### 1. The root in `(0,1)`, as a function -/
+/-! ### 1. The `t`-derivative of the unit cubic
 
-/-- **The root of `unitCubic c` in `(0,1)`.** Single-valued by `eq_realRoot`. -/
-noncomputable def realRoot (c : ℝ) : ℝ := (exists_root_mem_Ioo c).choose
-
-theorem realRoot_mem_Ioo (c : ℝ) : realRoot c ∈ Ioo (0 : ℝ) 1 :=
-  (exists_root_mem_Ioo c).choose_spec.1
-
-theorem realRoot_pos (c : ℝ) : 0 < realRoot c := (realRoot_mem_Ioo c).1
-
-theorem realRoot_lt_one (c : ℝ) : realRoot c < 1 := (realRoot_mem_Ioo c).2
-
-theorem unitCubic_realRoot (c : ℝ) : unitCubic c (realRoot c) = 0 :=
-  (exists_root_mem_Ioo c).choose_spec.2
-
-/-- **Uniqueness, and it is stronger than "unique in `(0,1)`".**
-
-Every *positive* real root of `unitCubic c` equals `realRoot c` — no upper bound
-needed, because `real_root_neg_of_ne` makes every root other than `realRoot c`
-negative outright. The first draft carried `r < 1` and Lean flagged it as unused;
-dropping it is the honest statement.
-
-That also lines up with Route 36 G8, which measures exactly **one** positive real
-root at every arc point: this is that fact, in the form a proof can use. It is
-what makes `realRoot` a function rather than a choice, and what lets a local IFT
-solution be identified with it. -/
-theorem eq_realRoot {c r : ℝ} (hc : c ≤ 1) (h0 : 0 < r)
-    (hp : unitCubic c r = 0) : r = realRoot c := by
-  by_contra hne
-  have hneg := real_root_neg_of_ne hc (realRoot_pos c) (realRoot_lt_one c)
-    (unitCubic_realRoot c) hp hne
-  linarith
-
-/-! ### 1b. A second uniqueness regime, covering `c = 1` on both sides
-
-`real_root_neg_of_ne` carries `c ≤ 1`, so it cannot see a two-sided neighbourhood
-of `c = 1` — and `c = 1` is `φ = 0`, an endpoint of the transport. Rather than
-spend an exceptional point there, note that uniqueness has a *second* and
-entirely different proof nearby.
-
-`∂p/∂t = 3t² − 4ct + (2c+1)` has discriminant-in-`t` equal to `16c² − 24c − 12`,
-negative for `c ∈ (−0.3956…, 1.8956…)`. So on `[1/2, 3/2]` the cubic is strictly
-**increasing**, hence has exactly one real root — no root-structure argument
-needed. The two regimes overlap on `[1/2, 1]`, so together they give uniqueness
-for every `c < 3/2`, and `c = 1` is interior. -/
+`realRoot`, its selector lemmas and the algebraic proof of `strictMono_unitCubic` are in
+`QOU.Nuclear.FiveTwoRealRoot`; the Vieta algebra of §5a' is in `QOU.Core.FiveTwoRootVieta`. -/
 
 /-- `d/dt unitCubic c t = 3t² − 4ct + (2c+1)`. -/
 theorem hasDerivAt_unitCubic (c t : ℝ) :
@@ -139,35 +101,6 @@ theorem hasDerivAt_unitCubic (c t : ℝ) :
   unfold unitCubic
   convert h using 1
   ring
-
-/-- **The `t`-derivative is positive for every `t`, when `1/2 ≤ c ≤ 3/2`.**
-
-Not the same statement as `unitCubic_deriv_ge`, which bounds it *at a root* in
-`(0,1)`. Here there is no root hypothesis and no constraint on `t` — which is
-what strict monotonicity needs. -/
-theorem unitCubic_deriv_pos {c t : ℝ} (h1 : 1 / 2 ≤ c) (h2 : c ≤ 3 / 2) :
-    0 < 3 * t ^ 2 - 4 * c * t + 2 * c + 1 := by
-  nlinarith [sq_nonneg (3 * t - 2 * c),
-    mul_nonneg (by linarith : (0 : ℝ) ≤ c - 1 / 2) (by linarith : (0 : ℝ) ≤ 3 / 2 - c)]
-
-/-- **`unitCubic c` is strictly increasing for `1/2 ≤ c ≤ 3/2`**, hence injective,
-hence has at most one real root anywhere. -/
-theorem strictMono_unitCubic {c : ℝ} (h1 : 1 / 2 ≤ c) (h2 : c ≤ 3 / 2) :
-    StrictMono (unitCubic c) :=
-  strictMono_of_hasDerivAt_pos (f' := fun t => 3 * t ^ 2 - 4 * c * t + 2 * c + 1)
-    (fun t => hasDerivAt_unitCubic c t) (fun _ => unitCubic_deriv_pos h1 h2)
-
-/-- **Uniqueness on `c < 3/2`** — the two regimes combined.
-
-`c ≤ 1` goes through `real_root_neg_of_ne`; `1 < c < 3/2` goes through strict
-monotonicity, which needs no root structure. The overlap is what lets `c = 1` be
-an interior point rather than an endpoint. -/
-theorem eq_realRoot' {c r : ℝ} (hc : c < 3 / 2) (h0 : 0 < r)
-    (hp : unitCubic c r = 0) : r = realRoot c := by
-  rcases le_or_gt c 1 with h | h
-  · exact eq_realRoot h h0 hp
-  · exact (strictMono_unitCubic (c := c) (by linarith) (by linarith)).injective
-      (by rw [hp, unitCubic_realRoot])
 
 /-! ### 2. `unitCubic` as a function of the pair -/
 
@@ -528,54 +461,29 @@ theorem Ypair_sum (φ : ℝ) : (Ypair φ).1 + (Ypair φ).2 = -((pairBeta φ : �
 theorem Ypair_prod (φ : ℝ) : (Ypair φ).1 * (Ypair φ).2 = ((pairGamma φ : ℝ) : ℂ) :=
   otherRoots_prod _ _
 
-/-- `e₁ = t + y₂ + y₃ = 2c`. -/
-theorem vieta_e1 (φ : ℝ) :
-    ((realRootPath φ : ℝ) : ℂ) + (Ypair φ).1 + (Ypair φ).2
-      = 2 * ((Real.cos φ : ℝ) : ℂ) := by
-  have h := Ypair_sum φ
-  unfold pairBeta at h
-  push_cast [-Complex.ofReal_cos] at h ⊢
-  linear_combination h
-
-/-- `e₂ = t·y₂ + t·y₃ + y₂y₃ = 2c + 1`. -/
-theorem vieta_e2 (φ : ℝ) :
-    ((realRootPath φ : ℝ) : ℂ) * (Ypair φ).1 + ((realRootPath φ : ℝ) : ℂ) * (Ypair φ).2
-      + (Ypair φ).1 * (Ypair φ).2 = 2 * ((Real.cos φ : ℝ) : ℂ) + 1 := by
+/-- **The three relations at the concrete labelling**, read into `ℂ`: the pair's sum and
+product are `−β` and `γ`, and `t` solves the cubic. Every Vieta consequence
+(`vieta_e1` … `vieta_hv2`, `pair_quadratic_zero`, `cubic_of_cofactor`) is then the
+commutative-ring statement of `QOU.Core.FiveTwoRootVieta` applied to these. -/
+theorem Ypair_vieta (φ : ℝ) :
+    (Ypair φ).1 + (Ypair φ).2
+        = -(((realRootPath φ : ℝ) : ℂ) - 2 * ((Real.cos φ : ℝ) : ℂ)) ∧
+    (Ypair φ).1 * (Ypair φ).2
+        = ((realRootPath φ : ℝ) : ℂ) ^ 2 - 2 * ((Real.cos φ : ℝ) : ℂ) * ((realRootPath φ : ℝ) : ℂ)
+          + 2 * ((Real.cos φ : ℝ) : ℂ) + 1 ∧
+    ((realRootPath φ : ℝ) : ℂ) ^ 3 - 2 * ((Real.cos φ : ℝ) : ℂ) * ((realRootPath φ : ℝ) : ℂ) ^ 2
+        + (2 * ((Real.cos φ : ℝ) : ℂ) + 1) * ((realRootPath φ : ℝ) : ℂ) - 1 = 0 := by
   have hs := Ypair_sum φ
   have hp := Ypair_prod φ
+  have h := unitCubic_realRootPath φ
   unfold pairBeta at hs
   unfold pairGamma at hp
-  push_cast [-Complex.ofReal_cos] at hs hp ⊢
-  linear_combination ((realRootPath φ : ℝ) : ℂ) * hs + hp
-
-/-- `e₃ = t·y₂·y₃ = 1` — this is `gamma_rel`, and it is the one with content. -/
-theorem vieta_e3 (φ : ℝ) :
-    ((realRootPath φ : ℝ) : ℂ) * (Ypair φ).1 * (Ypair φ).2 = 1 := by
-  have hp := Ypair_prod φ
-  have hγ : (realRootPath φ : ℝ) * pairGamma φ = 1 := by
-    have := gamma_rel (unitCubic_realRootPath φ)
-    unfold pairGamma
-    linear_combination this
-  have hγc : ((realRootPath φ : ℝ) : ℂ) * ((pairGamma φ : ℝ) : ℂ) = 1 := by
-    exact_mod_cast congrArg (fun r : ℝ => (r : ℂ)) hγ
-  rw [mul_assoc, hp]
-  exact hγc
-
-/-- **`hv₁` in the form `logSumA_eq_log` wants it.** Both this and `hv₂` collapse
-to `unitCircle_quadratic`; the labelling contributes only `e₁ = 2c`. -/
-theorem vieta_hv1 {x : ℂ} (hx : x.re ^ 2 + x.im ^ 2 = 1) {φ : ℝ}
-    (hre : x.re = Real.cos φ) :
-    x * (((realRootPath φ : ℝ) : ℂ) + (Ypair φ).1 + (Ypair φ).2) = x ^ 2 + 1 := by
-  rw [vieta_e1 φ, ← hre]
-  linear_combination unitCircle_quadratic hx
-
-/-- **`hv₂`.** -/
-theorem vieta_hv2 {x : ℂ} (hx : x.re ^ 2 + x.im ^ 2 = 1) {φ : ℝ}
-    (hre : x.re = Real.cos φ) :
-    x * (((realRootPath φ : ℝ) : ℂ) * (Ypair φ).1 + ((realRootPath φ : ℝ) : ℂ) * (Ypair φ).2
-      + (Ypair φ).1 * (Ypair φ).2) = x ^ 2 + x + 1 := by
-  rw [vieta_e2 φ, ← hre]
-  linear_combination unitCircle_quadratic hx
+  unfold unitCubic at h
+  have hc : ((realRootPath φ ^ 3 - 2 * Real.cos φ * realRootPath φ ^ 2
+      + (2 * Real.cos φ + 1) * realRootPath φ - 1 : ℝ) : ℂ) = 0 := by
+    rw [h]; norm_num
+  push_cast [-Complex.ofReal_cos] at hs hp hc
+  exact ⟨by linear_combination hs, by linear_combination hp, by linear_combination hc⟩
 
 /-! ### 5b'. Toward `heⱼ` at the pair — the first tight bound
 
@@ -596,30 +504,10 @@ Two *groupings* are tight instead, each measured under `π/2`, and their bounds
 sum to `2.8152 < 2π`. This section proves the first, which is the elementary one:
 `|arg(1−y)| < π/2` iff `Re(1−y) > 0` iff `Re y < 1`, and at the pair
 `Re y = cos φ − t/2` with `cos φ ≤ 1` and `t > 0`. The second grouping remains
-open. -/
-
-/-- At the pair, `Re y = cos φ − t/2` — both members share it, being conjugates. -/
-theorem re_Ypair_eq {φ : ℝ} (h : pairDisc φ < 0) :
-    ((Ypair φ).1).re = Real.cos φ - realRootPath φ / 2 ∧
-    ((Ypair φ).2).re = Real.cos φ - realRootPath φ / 2 := by
-  rw [Ypair_of_disc_neg h]
-  unfold pairBeta
-  constructor <;> · simp [Complex.cos_ofReal_re]; ring
-
-/-- **`Re y < 1` at the pair.** `cos φ ≤ 1` and `t > 0`; nothing else is needed. -/
-theorem re_Ypair_lt_one {φ : ℝ} (h : pairDisc φ < 0) :
-    ((Ypair φ).1).re < 1 ∧ ((Ypair φ).2).re < 1 := by
-  obtain ⟨h1, h2⟩ := re_Ypair_eq h
-  have hc : Real.cos φ ≤ 1 := Real.cos_le_one φ
-  have ht : 0 < realRootPath φ := realRootPath_pos φ
-  exact ⟨by rw [h1]; linarith, by rw [h2]; linarith⟩
-
-/-- **`1 − y` is off `log`'s cut at the pair**, which is `|arg(1−y)| < π/2` — the
-first of G13's two tight groupings, and the one that is elementary. -/
-theorem one_sub_Ypair_mem_slitPlane {φ : ℝ} (h : pairDisc φ < 0) :
-    (1 - (Ypair φ).1) ∈ Complex.slitPlane ∧ (1 - (Ypair φ).2) ∈ Complex.slitPlane := by
-  obtain ⟨h1, h2⟩ := re_Ypair_lt_one h
-  refine ⟨Or.inl ?_, Or.inl ?_⟩ <;> simp <;> linarith
+open. The statements (`re_Ypair_eq`, `re_Ypair_lt_one`, `one_sub_Ypair_mem_slitPlane`)
+hold for any conjugate pair with trace `−(t − 2c)`, and are stated that way in
+`QOU.Nuclear.FiveTwoPairConj`; so are `im_div_Ypair_fst_pos` / `im_div_Ypair_snd_pos` of
+§5b''. -/
 
 /-! ### 5b''. The four sign facts `hA`/`hB` need
 
@@ -644,13 +532,6 @@ theorem Ypair_conj {φ : ℝ} (h : pairDisc φ < 0) :
   simp only [map_add, map_mul, Complex.conj_ofReal, Complex.conj_I]
   ring
 
-/-- `Im(y/x) = −Im(x·conj y)` on the unit circle. -/
-theorem im_div_eq_neg_im_mul_conj {x y : ℂ} (hx : x.re ^ 2 + x.im ^ 2 = 1) :
-    (y / x).im = -(x * (starRingEnd ℂ) y).im := by
-  have hns : Complex.normSq x = 1 := by rw [Complex.normSq_apply]; nlinarith
-  simp only [Complex.div_im, Complex.mul_im, Complex.conj_re, Complex.conj_im, hns, div_one]
-  ring
-
 theorem im_mul_Ypair_snd_neg {φ : ℝ} {x : ℂ} (hre : x.re = Real.cos φ) (hxim : 0 < x.im)
     (hxnorm : x.re ^ 2 + x.im ^ 2 = 1) : (x * (Ypair φ).2).im < 0 :=
   im_mul_otherRoots_snd_neg (Real.cos_le_one φ) (realRootPath_pos φ)
@@ -661,22 +542,6 @@ theorem im_mul_Ypair_fst_neg {φ : ℝ} (hcneg : Real.cos φ < 0) {x : ℂ}
     (hxnorm : x.re ^ 2 + x.im ^ 2 = 1) : (x * (Ypair φ).1).im < 0 :=
   im_mul_otherRoots_fst_neg (Real.cos_le_one φ) hcneg (realRootPath_pos φ)
     (realRootPath_lt_one φ) (unitCubic_realRootPath φ) hre hxim hxnorm
-
-/-- **`logSumB`'s first sign fact**, from `logSumA`'s second via conjugation. -/
-theorem im_div_Ypair_fst_pos {φ : ℝ} (hd : pairDisc φ < 0) {x : ℂ}
-    (hre : x.re = Real.cos φ) (hxim : 0 < x.im)
-    (hxnorm : x.re ^ 2 + x.im ^ 2 = 1) : 0 < ((Ypair φ).1 / x).im := by
-  rw [im_div_eq_neg_im_mul_conj hxnorm, Ypair_conj hd]
-  exact neg_pos.mpr (im_mul_Ypair_snd_neg hre hxim hxnorm)
-
-/-- **`logSumB`'s second sign fact**, likewise. -/
-theorem im_div_Ypair_snd_pos {φ : ℝ} (hd : pairDisc φ < 0) (hcneg : Real.cos φ < 0)
-    {x : ℂ} (hre : x.re = Real.cos φ) (hxim : 0 < x.im)
-    (hxnorm : x.re ^ 2 + x.im ^ 2 = 1) : 0 < ((Ypair φ).2 / x).im := by
-  have hconj : (starRingEnd ℂ) (Ypair φ).2 = (Ypair φ).1 := by
-    rw [← Ypair_conj hd]; simp
-  rw [im_div_eq_neg_im_mul_conj hxnorm, hconj]
-  exact neg_pos.mpr (im_mul_Ypair_fst_neg hcneg hre hxim hxnorm)
 
 /-! ### 5c. The branches solve the CURVE, not merely `unitCubic`
 
@@ -689,55 +554,24 @@ every statement in §1–5b and none downstream, and would typecheck the whole w
 /-- **`Y₁` is a root of the curve.** -/
 theorem curve_Yreal {x : ℂ} (hx : x.re ^ 2 + x.im ^ 2 = 1) {φ : ℝ}
     (hre : x.re = Real.cos φ) : curve x (Yreal φ) = 0 := by
-  have hz : Yreal φ ^ 3 - 2 * ((x.re : ℝ) : ℂ) * Yreal φ ^ 2
-      + (2 * ((x.re : ℝ) : ℂ) + 1) * Yreal φ - 1 = 0 := by
-    rw [hre]
-    have h := unitCubic_realRootPath φ
-    unfold unitCubic at h
-    have hc : ((realRootPath φ ^ 3 - 2 * Real.cos φ * realRootPath φ ^ 2
-        + (2 * Real.cos φ + 1) * realRootPath φ - 1 : ℝ) : ℂ) = 0 := by
-      rw [h]; norm_num
-    unfold Yreal
-    push_cast [-Complex.ofReal_cos] at hc
-    linear_combination hc
   unfold curve
-  rw [curve_eq_unitCubic hx (Yreal φ), hz, mul_zero]
-
-/-- **The quadratic cofactor vanishes at both members of the pair** — Vieta,
-via `otherRoots_factor`. -/
-theorem pair_quadratic_zero (φ : ℝ) :
-    (Ypair φ).1 ^ 2 + (pairBeta φ : ℂ) * (Ypair φ).1 + (pairGamma φ : ℂ) = 0 ∧
-    (Ypair φ).2 ^ 2 + (pairBeta φ : ℂ) * (Ypair φ).2 + (pairGamma φ : ℂ) = 0 := by
-  constructor <;>
-    · rw [otherRoots_factor (pairBeta φ) (pairGamma φ)]
-      unfold Ypair
-      ring
+  rw [curve_eq_unitCubic hx (Yreal φ), hre]
+  unfold Yreal
+  rw [(Ypair_vieta φ).2.2, mul_zero]
 
 /-- **`Y₂` and `Y₃` are roots of the curve.**
 
-`unitCubic c Y = (Y − t)(Y² + βY + γ)` with `β = t − 2c`, `γ = t² − 2ct + 2c + 1`
-— an identity whose constant term needs `gamma_rel`, `t·γ = 1`. So a root of the
-cofactor is a root of the cubic, hence of the curve. -/
+`unitCubic c Y = (Y − t)(Y² + βY + γ) + unitCubic c t` with `β = t − 2c`,
+`γ = t² − 2ct + 2c + 1`; so a root of the cofactor (`pair_quadratic_zero`) is a root of
+the cubic (`cubic_of_cofactor`), hence of the curve. -/
 theorem curve_Ypair {x : ℂ} (hx : x.re ^ 2 + x.im ^ 2 = 1) {φ : ℝ}
     (hre : x.re = Real.cos φ) :
     curve x (Ypair φ).1 = 0 ∧ curve x (Ypair φ).2 = 0 := by
-  have hγ : (realRootPath φ : ℝ) * (pairGamma φ) = 1 := by
-    have := gamma_rel (unitCubic_realRootPath φ)
-    unfold pairGamma
-    linear_combination this
-  have key : ∀ Y : ℂ, Y ^ 2 + (pairBeta φ : ℂ) * Y + (pairGamma φ : ℂ) = 0 →
-      Y ^ 3 - 2 * ((x.re : ℝ) : ℂ) * Y ^ 2 + (2 * ((x.re : ℝ) : ℂ) + 1) * Y - 1 = 0 := by
-    intro Y hY
-    have hγc : ((realRootPath φ : ℝ) : ℂ) * ((pairGamma φ : ℝ) : ℂ) = 1 := by
-      exact_mod_cast congrArg (fun r : ℝ => (r : ℂ)) hγ
-    rw [hre]
-    unfold pairBeta pairGamma at hY hγc
-    push_cast [-Complex.ofReal_cos] at hY hγc ⊢
-    linear_combination (Y - ((realRootPath φ : ℝ) : ℂ)) * hY + hγc
-  obtain ⟨h1, h2⟩ := pair_quadratic_zero φ
+  obtain ⟨hs, hp, ht⟩ := Ypair_vieta φ
+  obtain ⟨h1, h2⟩ := pair_quadratic_zero hs hp
   constructor
-  · unfold curve; rw [curve_eq_unitCubic hx _, key _ h1, mul_zero]
-  · unfold curve; rw [curve_eq_unitCubic hx _, key _ h2, mul_zero]
+  · unfold curve; rw [curve_eq_unitCubic hx _, hre, cubic_of_cofactor ht h1, mul_zero]
+  · unfold curve; rw [curve_eq_unitCubic hx _, hre, cubic_of_cofactor ht h2, mul_zero]
 
 /-- **`Y₃`, the conjugate branch.** Same hypothesis, opposite sign on the
 imaginary part. -/

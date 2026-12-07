@@ -36,8 +36,11 @@ Over $\mathbb{R}$ the hypotheses hold for **every** $q \neq 0$
 $(\chi_+, \chi_-, \rho)$ — the six-dimensional linear inversion —
 tracked in bean `qou-vndn`.
 
-Base ring (§7c): generic `[Field K]` — inverses are genuinely used;
-no archimedean construct.
+Base ring (§7c): generic `[CommRing K]` (owner, 2026-12-07: "No fractions").
+The two inverses, of `q` and of `q^2+1`, are `Ring.inverse`, under the unit
+hypotheses `IsUnit q` and `IsUnit (q^2+1)`; over a field `Ring.inverse = ⁻¹`
+(`Ring.inverse_eq_inv'`), so the statements are the field ones unchanged.
+No archimedean construct.
 
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
@@ -45,45 +48,48 @@ no archimedean construct.
 
 namespace QOU.Machinery.H3
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The diagonal seminormal generator: $S_0 = \mathrm{diag}(q, -q^{-1})$. -/
 noncomputable def S0 (q : K) : Matrix (Fin 2) (Fin 2) K :=
-  Matrix.of ![![q, 0], ![0, -q⁻¹]]
+  Matrix.of ![![q, 0], ![0, -Ring.inverse q]]
 
 /-- The mixing seminormal generator $S_1$ (entries rational in $q$ over
     the genericity denominator $q^2+1$). -/
 noncomputable def S1 (q : K) : Matrix (Fin 2) (Fin 2) K :=
-  Matrix.of ![![-(1 / (q * (q ^ 2 + 1))), 1],
-              ![(q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2, q ^ 3 / (q ^ 2 + 1)]]
+  Matrix.of ![![-(Ring.inverse q * Ring.inverse (q ^ 2 + 1)), 1],
+              ![(q ^ 4 + q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) ^ 2,
+                q ^ 3 * Ring.inverse (q ^ 2 + 1)]]
 
 /-- $S_0$ satisfies the Hecke quadratic $S^2 = (q - q^{-1})S + 1$
     (sorry-free). -/
-theorem S0_hecke (q : K) (hq : q ≠ 0) :
-    S0 q * S0 q = (q - q⁻¹) • S0 q + 1 := by
+theorem S0_hecke (q : K) (hq : IsUnit q) :
+    S0 q * S0 q = (q - Ring.inverse q) • S0 q + 1 := by
+  have hu := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S0, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
-  all_goals try field_simp
-  all_goals try ring
+  all_goals grind
 
 /-- $S_1$ satisfies the Hecke quadratic (sorry-free). -/
-theorem S1_hecke (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    S1 q * S1 q = (q - q⁻¹) • S1 q + 1 := by
+theorem S1_hecke (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    S1 q * S1 q = (q - Ring.inverse q) • S1 q + 1 := by
+  have hu := Ring.mul_inverse_cancel q hq
+  have hv := Ring.mul_inverse_cancel _ h2
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S1, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
-  all_goals try field_simp
-  all_goals try ring
+  all_goals grind
 
 /-- The braid relation $S_0 S_1 S_0 = S_1 S_0 S_1$ (sorry-free). -/
-theorem S0_S1_braid (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+theorem S0_S1_braid (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
     S0 q * S1 q * S0 q = S1 q * S0 q * S1 q := by
+  have hu := Ring.mul_inverse_cancel q hq
+  have hv := Ring.mul_inverse_cancel _ h2
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S0, S1, Matrix.mul_apply, Fin.sum_univ_two]
-  all_goals try field_simp
-  all_goals try ring
+  all_goals grind
 
 /-- The block map on NF coordinates: each basis word goes to the
     corresponding word in $S_0, S_1$ (basis
@@ -95,42 +101,44 @@ noncomputable def blockOf (q : K) (v : Fin 6 → K) :
 
 /-- The block map intertwines the right `σ₀`-action with right
     multiplication by $S_0$ (sorry-free). -/
-theorem blockOf_mulσ₀ (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
+theorem blockOf_mulσ₀ (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
     (u : Fin 6 → K) :
-    blockOf q (mulσ₀ (q - q⁻¹) u) = blockOf q u * S0 q := by
+    blockOf q (mulσ₀ (q - Ring.inverse q) u) = blockOf q u * S0 q := by
+  have hu := Ring.mul_inverse_cancel q hq
+  have hv := Ring.mul_inverse_cancel _ h2
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [blockOf, S0, S1, mulσ₀, Matrix.mul_apply, Fin.sum_univ_two,
         Matrix.one_apply]
-  all_goals try field_simp
-  all_goals try ring
+  all_goals grind
 
 /-- The block map intertwines the right `σ₁`-action with right
     multiplication by $S_1$ (sorry-free). -/
-theorem blockOf_mulσ₁ (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
+theorem blockOf_mulσ₁ (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
     (u : Fin 6 → K) :
-    blockOf q (mulσ₁ (q - q⁻¹) u) = blockOf q u * S1 q := by
+    blockOf q (mulσ₁ (q - Ring.inverse q) u) = blockOf q u * S1 q := by
+  have hu := Ring.mul_inverse_cancel q hq
+  have hv := Ring.mul_inverse_cancel _ h2
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [blockOf, S0, S1, mulσ₁, Matrix.mul_apply, Fin.sum_univ_two,
         Matrix.one_apply]
-  all_goals try field_simp
-  all_goals try ring
+  all_goals grind
 
 /-- **Multiplicativity of the block map on the full NF product
     (sorry-free)** — expand `mulNF` by right-linearity, reduce each
     basis-word action with the two intertwiners (the same structured
     route as `chiNF_mulNF`). -/
-theorem blockOf_mulNF (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
+theorem blockOf_mulNF (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
     (u v : Fin 6 → K) :
-    blockOf q (mulNF (q - q⁻¹) u v) = blockOf q u * blockOf q v := by
-  have e : blockOf q (mulNF (q - q⁻¹) u v) =
+    blockOf q (mulNF (q - Ring.inverse q) u v) = blockOf q u * blockOf q v := by
+  have e : blockOf q (mulNF (q - Ring.inverse q) u v) =
       v 0 • blockOf q u
-      + v 1 • blockOf q (mulσ₀ (q - q⁻¹) u)
-      + v 2 • blockOf q (mulσ₁ (q - q⁻¹) u)
-      + v 3 • blockOf q (mulσ₀ (q - q⁻¹) (mulσ₁ (q - q⁻¹) u))
-      + v 4 • blockOf q (mulσ₁ (q - q⁻¹) (mulσ₀ (q - q⁻¹) u))
-      + v 5 • blockOf q (mulσ₀ (q - q⁻¹) (mulσ₁ (q - q⁻¹) (mulσ₀ (q - q⁻¹) u))) := by
+      + v 1 • blockOf q (mulσ₀ (q - Ring.inverse q) u)
+      + v 2 • blockOf q (mulσ₁ (q - Ring.inverse q) u)
+      + v 3 • blockOf q (mulσ₀ (q - Ring.inverse q) (mulσ₁ (q - Ring.inverse q) u))
+      + v 4 • blockOf q (mulσ₁ (q - Ring.inverse q) (mulσ₀ (q - Ring.inverse q) u))
+      + v 5 • blockOf q (mulσ₀ (q - Ring.inverse q) (mulσ₁ (q - Ring.inverse q) (mulσ₀ (q - Ring.inverse q) u))) := by
     ext i j
     fin_cases i <;> fin_cases j
     all_goals simp [blockOf, mulNF, Matrix.one_apply]
@@ -147,8 +155,8 @@ namespace H3A
     matrices; with the two characters of `HeckeH3Characters` this
     completes the block *data* of
     $H_3(q) \cong K \times K \times M_2(K)$. -/
-noncomputable def blockRep (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    H3A K (q - q⁻¹) →ₐ[K] Matrix (Fin 2) (Fin 2) K where
+noncomputable def blockRep (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    H3A K (q - Ring.inverse q) →ₐ[K] Matrix (Fin 2) (Fin 2) K where
   toFun x := blockOf q x.v
   map_one' := by
     show blockOf q unitNF = 1
@@ -164,7 +172,7 @@ noncomputable def blockRep (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     all_goals simp [blockOf, Matrix.one_apply]
     all_goals try ring
   commutes' c := by
-    show blockOf q ((c • (1 : H3A K (q - q⁻¹))).v) = _
+    show blockOf q ((c • (1 : H3A K (q - Ring.inverse q))).v) = _
     rw [smul_v, one_v]
     ext i j
     fin_cases i <;> fin_cases j

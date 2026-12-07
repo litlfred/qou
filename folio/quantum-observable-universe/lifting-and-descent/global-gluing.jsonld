@@ -15,7 +15,8 @@
   "title": "Global gluing via twisted quantization",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",
-    "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes"
+    "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes",
+    "papers/quantum-observable-universe/blocks/def-direct-limit-algebra"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-global-gluing"

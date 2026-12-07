@@ -1,7 +1,7 @@
 Let $(\mathbf{C}, A, \tau)$ be a
 [quantum observable universe](#def:quantum-observable-universe) with
-connection $\nabla$, :refterm[aether parameter]{#aether-parameter} $q$, and weight
-decomposition $(\pi_H, \pi_V)$.  Then the
+connection $\nabla$, :refterm[aether parameter]{#aether-parameter} $q$, and :refterm[contact projections]{#contact-projection}
+$\pi_V = \varTheta_A \wedge \iota_\xi$, $\pi_H = \mathrm{id} - \pi_V$.  Then the
 [$q$-deformed exterior derivative](#def:categorical-q-ext-deriv)
 
 $$

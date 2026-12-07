@@ -1,0 +1,46 @@
+II, 4. Das Problem der A. 219
+
+Fundamentalpunkten, nicht nur einen einfachen Punkt, sondern einen
+Doppelpunkt, ist also (da wir zeigen können, dass es keine weiteren
+Doppelpunkte besitzt) vom Geschlechte p = 4. Ebenso hat 0 = 0 in
+jedem der Fundamentalpunkte zwei Spitzen, d. h. einen vierfachen
+Punkt, und ist vom Geschlechte p—= 0.
+
+Substituiren wir in unsere neuen B, C der Formel (7) ent-
+sprechend:
+
+A, =— Als, A, = Ay, A=— A,
+so kommt:
+(15) B=- fh), O=— HQ,, R,),
+was man mit (10) vergleichen mag. Die Relation, welche D? als
+ganze Function der A, B, C ausdrückt, wird also folgende, von A
+freien Glieder haben:
+D? = — 1728 B° + 0°,
+
+Indem wir auf die expliciten Werthe (9), (14) zurückgehen und eine
+hinreichende Anzahl von Termen in Betracht ziehen, finden wir die
+vollständige Formel *):
+(16) D’=— 1728. B5+0°-+ 720 AO B’— 80420? B + 64.4°(5.B’— AO)”.
+
+$ 4. Das Problem der A und seine Reduction.
+
+Das Problem der A, wie wir es in Aussicht nahmen, ist durch
+die jetzt explicite gewonnenen Formeln (6), (9), (14) für 4, B,C, D
+und die Relation (16) vollkommen bestimmt. Wir denken uns die
+4A, B, C, D ihrem Zahlenwerthe nach in Uebereinstimmung mit (16)
+irgendwie gegeben: unser "Problem verlangt, die zugehörigen Werthsysteme
+der A,, A,, A, zu bestimmen. Da A, B, 0, D das volle System der
+invarianten Formen bilden, so kann unser Problem nur solche Lö-
+sungen besitzen, welche aus einer derselben durch die 60 Substitu-
+tionen (5) hervorgehen. In der That werden wir, wenn wir die Zahl
+der Lösungen nach dem Bezout’schen Theoreme bestimmen, auf 60
+geführt. Aus den Werthen von A, B, O nämlich ergeben sich zu-
+vörderst 2-6: 10 —= 120 Werthsysteme der A, von denen sich aber,
+weil A, B, C sämmtlich gerade Funetionen der A sind, je zwei allein
+durch einen simultanen Vorzeichenwechsel der A unterscheiden können.
+Von diesen 120 Werthsystemen wird dann nur die Hälfte den vorge-
+gebenen Werth von D befriedigen können, indem D ja von ungerader
+Ordnung ist. — Alle 60 Lösungssysteme gehen, wie schon gesagt,
+
+*) Man vergl. Brioschi in t. I der Annali di Matematica (ser. 2, 1867),
+pag. 228.

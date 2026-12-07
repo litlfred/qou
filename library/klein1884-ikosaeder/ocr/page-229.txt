@@ -1,0 +1,48 @@
+220 II, 4. Das Problem der A.
+
+aus einem beliebigen derselben durch die Substitutionen (5) hervor.
+Die letzteren enthalten als einzige Irrationalität die Einheitswutzel &.
+Wir können also in dem früher (I, 4) dargelegten Sinne sagen: dass
+unser Problem nach Adjunction von & seine eigene Galois’sche Resolvente
+ist und also eine Gruppe besitzt, welche mit der Gruppe der 60 Iko-
+saederdrehungen holoedrisch isomorph ist.
+
+Wir betrachten nunmehr, im Anschlusse an I, 5, $ 4, das parallel-
+laufende Gleichungssystem. Offenbar sind die Verhältnisse von A): A,:A,
+auf 60 Weisen bestimmt, wenn wir in den Gleichungen:
+
+(17) ey %=Z
+die Werthe von Y und Z als bekannt ansehen dürfen*): die gesuchten
+Punkte A sind der vollständige Schnitt der Curven sechster, bez.
+zehnter Ordnung:
+
+B-Y A=0, 0(—-2Z.4=0.
+Aus den 60 Lösungen des Gleichungssystems berechmen wir jetzt die des
+entsprechenden Formenproblems rational. Man setze nämlich:
+(18) _X.
+Ist dann A,:A,:A,=@,:0,:0, eins der Lösungssysteme des Glei-
+chungsproblenis, so haben wir offenbar:
+(19) A=0%, A=oa, Aa=0m,,
+unter g den folgenden Ausdruck verstanden:
+
+_ 4a, &, %)
+ID)
+
+womit das Gesagte bewiesen ist.
+
+In letzterer Hinsicht findet zwischen den früher studirten binären
+Formenproblemen und dem jetzigen ternären ein wesentlicher Unterschied
+statt; denn damals bedurften wir, wie wir I, 3, $ 2 zeigten, bei nachträg-
+licher Lösung des Formenproblems immer noch einer zutretenden Quadrat-
+wurzel. Es entspricht dies natürlich dem Umstande, dass die Gruppe der
+homogenen binären Substitutionen mit derjenigen der nicht homogenen
+nur hemiedrisch isomorph war, während jetzt holoedrischer Isomorphismus
+statt hat. Dagegen ergibt sich in einem anderen Punkte wieder Ueber-
+einstimmung. Wir konnten damals, wie wir es nannten, die Formen-
+probleme reduciren, d. h. statt der drei an eine Bedingungsgleichung
+gebundenen Grössen F\, F,, F,, von denen die Formenprobleme ab-
+hingen, zwei unabhängige X und Y setzen, welche selbst rationale
+Functionen der F,, F,, F, waren, während umgekehrt letztere wieder
+
+*) Diese Grössen Y, Z sind dieselben, die wir in II, 1, $ 7 [Formel (36) da-
+selbst] mit a, b bezeichnet haben.

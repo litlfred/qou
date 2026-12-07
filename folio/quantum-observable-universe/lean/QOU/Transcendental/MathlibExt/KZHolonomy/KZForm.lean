@@ -5,6 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import QOU.Transcendental.MassTheory.KZHolonomy.ArnoldSumBridge
+import QOU.Core.KZLocalMonodromyAlgebra
 
 /-!
 # The Knizhnik–Zamolodchikov connection is flat
@@ -70,9 +71,7 @@ noncomputable def pairDiff (a b : Fin n) : (Fin n → ℂ) →L[ℝ] ℂ :=
 
 @[simp] lemma pairDiff_self (a : Fin n) : pairDiff a a = 0 := sub_self _
 
-/-- The residue `ρ(s_ab) - c`. -/
-noncomputable def resid (ρ : Equiv.Perm (Fin n) →* A) (c : ℂ) (a b : Fin n) : A :=
-  ρ (Equiv.swap a b) - algebraMap ℂ A c
+-- The residue `resid ρ c a b = ρ(s_ab) - c` is `KZHolonomy.resid` in `QOU.Core.KZLocalMonodromyAlgebra`.
 
 /-- `u ↦ (u_a - u_b) • (ρ(s_ab) - c)`. -/
 noncomputable def kzL (ρ : Equiv.Perm (Fin n) →* A) (c : ℂ) (a b : Fin n) :

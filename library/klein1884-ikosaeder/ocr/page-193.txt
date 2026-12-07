@@ -1,0 +1,46 @@
+184 II, 3. Theorie der Hauptgleichungen.
+
+der linearen Transformationen, welche A oder u erfährt, mit der Gruppe
+der geraden Vertauschungen der y holoedrisch isomorph ist. Die Un-
+bekannten A, u, welche in den kanonischen Formen (5) auftreten, sind
+dabei geeignete lineare Functionen der ursprünglichen mit diesen
+Buchstaben bezeichneten Parameter; wir wollen sie die Normalpara-
+meter nennen, dürfen aber nicht vergessen, dass sie in Uebereinstim-
+mung mit den 60 linearen Transformationen, durch welche jede der
+Gleichungen (5) in sich übergeht, noch je auf 60 verschiedene Weisen
+ausgewählt werden können.
+
+Haben wir so unsere anfängliche Behauptung bewiesen, so können
+wir auf demselben Wege noch ein Stück weiter gehen. Ich sage zu-
+nächst, indem ich die soeben berührte Frage wieder aufnehme, dass
+bei jeder ungeraden Collineation nothwendig die beiden Erzeugendensysteme
+der Hauptfläche vertauscht werden. Würde nämlich bei sämmtlichen
+120 Collineationen das einzelne Erzeugendensystem in sich selbst ver-
+wandelt, so müsste es, auf Grund der soeben eitirten Formel (37), eine»
+Gruppe von 120 linearen Substitutionen einer Veränderlichen geben,
+die mit der Gruppe der 120 Vertauschungen von fünf Dingen ho-
+loedrisch isomorph wäre, was aber nach I, 5, $ 2 unmöglich ist. Haben
+wir also A (den Parameter der Erzeugenden erster Art) irgendwie als
+gebrochene lineare Function der %y dargestellt, so erhalten wir einen
+Parameter u der Erzeugenden zweiter Art, indem wir die in A vor-
+kommenden y irgend einer ungeraden Permutation unterwerfen. Ins-
+besondere erhalten wir die 60 normalen Werthe von u, wenn wir bei
+einem der normalen Werthe von A sämmtliche ungerade Permutationen der
+y in Anwendung bringen. Bei diesen ungeraden Permutationen bleiben
+die Coefficienten «, ß, y natürlich ungeändert, während V sein Vor-
+zeichen wechselt. Die in den Gleichungen (5) vorkommenden Grössen Z,,
+Z, unterscheiden sich also nur durch das Vorzeichen von V. — Wir können
+diesen Sätzen auch noch eine andere Wendung geben, indem wir die
+60 Punkte y’ einführen, deren Coordinaten y aus dem Schema (4) durch
+ungerade Vertauschung der y hervorgehen. Wir haben nämlich zur
+Darstellung der Erzeugenden erster und zweiter Art, welche durch diese
+Punkte hindurchlaufen, beeiehungsweise folgende Gleichungen:
+
+H° (a) EwW _
+(6) 1728 f° (A) =Z, 1728 75 (u) =Z*)
+
+*) Ich gab die im Texte entwickelten Ueberlegungen (sowie die zugehörigen
+Formeln der folgenden beiden Paragraphen) zuerst in zwei Mittheilungen an die
+Erlanger Societät vom 13. Nov. 1876 und 15. Januar 1877 [Weitere Mittheilungen
+über das Ikosaeder I, II]. Uebrigens will ich gleich hier den Fall der Gleichungen
+dritten und vierten Grades zum Vergleich heranziehen. Die drei Wurzeln x einer

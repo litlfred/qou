@@ -21,7 +21,7 @@ set_option autoImplicit false
 Pure-mathematics Lean 4 formalization for Standard Model Package 5 (`qou-tcpx` / `Q-Gap-11`,
 aggregating `tqcp`, `qou-1jqd`, `qou-db6w`), authored with `0 sorry`, standard axioms only,
 zero empirical constants inside `.lean`, and following `AGENTS.md §7c` base-ring generality
-(generic `[CommRing R]`, `[Field K]`, and `[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]`
+(generic `[CommRing R]` and `[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]`
 throughout §§1–3, with paired `_real` specialisation solely where `Real.log` / `Real.exp` cross
 the archimedean wall in §3.3):
 
@@ -90,7 +90,7 @@ open scoped BigOperators
 open Matrix
 open QOU.StandardModel.ThetaQCDFraming (BarInvolution IsCPEven IsPurePhase ColorSectorCPEven)
 open QOU.MathlibInfra.ConfinementLayerTower (ConfinementLayer natConfigToInt configCost)
-open QOU.QInteger (qIntBal qIntBal_def)
+open QOU.QInteger (qIntBal qIntBal_def qIntBalZ ringZpow)
 
 -- ============================================================================
 -- §1. Topological Writhe Cancellation, [1^3] Singlet Projector & ColorSectorCPEven
@@ -483,5 +483,890 @@ theorem osterwalder_schrader_transfer_positivity
 /-! ### §3.3 Paired Archimedean Specialisation (`_real`, `AGENTS.md §7c`) -/
 
 end CasimirAndStringTension
+
+-- Moved from the Transcendental file (per-theorem strangler). Every declaration below is
+-- ring-generic; the `ofReal` here is `QuadI.ofReal : R → R[i]`, not `Complex.ofReal`.
+
+section TopologicalWritheAndSinglet
+
+
+@[simp]
+theorem crossingSign_mirror (c : BraidCrossing) :
+    crossingSign (mirrorCrossing c) = -crossingSign c := by
+  rcases c with ⟨idx, pos⟩
+  cases pos <;> simp [mirrorCrossing, crossingSign]
+
+@[simp]
+theorem writheWord_nil : writheWord [] = 0 := rfl
+
+@[simp]
+theorem writheWord_cons (c : BraidCrossing) (w : List BraidCrossing) :
+    writheWord (c :: w) = crossingSign c + writheWord w := by
+  simp [writheWord]
+
+/-- Mirroring flips algebraic writhe identically: $w(\overline{\beta}) = -w(\beta)$. -/
+theorem writheWord_mirror (w : List BraidCrossing) :
+    writheWord (mirrorWord w) = -writheWord w := by
+  induction w with
+  | nil => rfl
+  | cons c rest ih =>
+    have hcons : mirrorWord (c :: rest) = mirrorCrossing c :: mirrorWord rest := rfl
+    rw [hcons, writheWord_cons, crossingSign_mirror, ih, writheWord_cons]
+    ring
+
+/-- **Mirror-Pair Writhe Cancellation**: concatenating any braid word with its mirror
+    (either `w ++ mirrorWord w` or `w ++ (mirrorWord w).reverse`) yields identically zero writhe. -/
+theorem writheWord_mirror_pair_eq_zero (w : List BraidCrossing) :
+    writheWord (w ++ mirrorWord w) = 0 ∧
+    writheWord (w ++ (mirrorWord w).reverse) = 0 := by
+  constructor
+  · rw [writheWord_append, writheWord_mirror, add_neg_cancel]
+  · rw [writheWord_append, writheWord_reverse, writheWord_mirror, add_neg_cancel]
+
+/-- **Strand-Exchange Sign–Writhe Parity Theorem**: for any braid word `w` whose crossings lie in
+    `Fin n`, the permutation sign $\mathrm{sgn}(\pi(w)) \in \mathbb{Z}^\times$ equals $(-1)^{w(\beta)}$
+    (equivalently $\mathrm{sgn}(\pi(w)) \cdot (-1)^{w(\beta)} = 1$). -/
+theorem wordPerm_sign_eq_neg_one_zpow_writhe {n : ℕ} (w : List BraidCrossing)
+    (hw : ∀ c ∈ w, c.idx + 1 < n) :
+    Equiv.Perm.sign (wordPerm n w) = (-1 : ℤˣ) ^ (writheWord w) ∧
+    Equiv.Perm.sign (wordPerm n w) * (-1 : ℤˣ) ^ (writheWord w) = 1 := by
+  induction w with
+  | nil =>
+    simp [wordPerm]
+  | cons c rest ih =>
+    have hc : c.idx + 1 < n := hw c List.mem_cons_self
+    have hrest : ∀ c' ∈ rest, c'.idx + 1 < n := fun c' hm => hw c' (List.mem_cons_of_mem c hm)
+    obtain ⟨ih_eq, _⟩ := ih hrest
+    have hsign_mul :
+        Equiv.Perm.sign (wordPerm n (c :: rest)) =
+          (-1 : ℤˣ) ^ (writheWord (c :: rest)) := by
+      simp only [wordPerm, map_mul, writheWord_cons]
+      rw [crossingPerm_sign_eq_neg_one hc, ih_eq, ← zpow_add]
+    refine ⟨hsign_mul, ?_⟩
+    rw [hsign_mul, ← zpow_add, ← two_mul, zpow_mul]
+    have hsq : (-1 : ℤˣ) ^ (2 : ℤ) = 1 := by decide
+    rw [hsq, one_zpow]
+/-! ### The $[1^3]$ singlet in whole-number units and the balanced Hecke phase
+
+The singlet projector is $P_{(1^3)} = \tfrac16\,|\varepsilon\rangle\langle\varepsilon|$. Following the
+corpus's no-fractions convention (owner, 2026-12-07), the Core statement is about the integral
+Gram matrix $E = |\varepsilon\rangle\langle\varepsilon| = 6\,P_{(1^3)}$: it satisfies $E^2 = 3!\,E$ and
+$\mathrm{Tr}\,E = 3!$, so $E$ is $3!$ times an idempotent of trace one wherever $6$ is a unit, and
+no inverse of $6$ enters. -/
+
+/-- The integral colour-singlet Gram matrix $E = |\varepsilon\rangle\langle\varepsilon|$ on
+    $V_3^{\otimes 3} \cong R^{27}$ over any commutative ring `R` ($E = 6\,P_{(1^3)}$). -/
+def singletGram3 (R : Type*) [CommRing R] :
+    Matrix (Fin 3 × Fin 3 × Fin 3) (Fin 3 × Fin 3 × Fin 3) R :=
+  Matrix.of fun ⟨i₁, j₁, k₁⟩ ⟨i₂, j₂, k₂⟩ =>
+    (leviCivita3 i₁ j₁ k₁ : R) * (leviCivita3 i₂ j₂ k₂ : R)
+
+/-- **The $[1^3]$ singlet without fractions**: over any commutative ring,
+    $E^2 = 6\,E$ and $\mathrm{Tr}\,E = 6$ for $E = |\varepsilon\rangle\langle\varepsilon|$. Over a
+    field with $6 \neq 0$ this is the idempotency $P_{(1^3)}^2 = P_{(1^3)}$ and
+    $\mathrm{Tr}\,P_{(1^3)} = 1$ of $P_{(1^3)} = E/6$. -/
+theorem singletGram3_sq_and_trace {R : Type*} [CommRing R] :
+    singletGram3 R * singletGram3 R = (6 : R) • singletGram3 R ∧
+    Matrix.trace (singletGram3 R) = 6 := by
+  have hsum : (∑ x : Fin 3 × Fin 3 × Fin 3, (leviCivita3 x.1 x.2.1 x.2.2 : R) ^ 2) = 6 := by
+    have hZ : (∑ x : Fin 3 × Fin 3 × Fin 3, (leviCivita3 x.1 x.2.1 x.2.2) ^ 2) = 6 := by decide
+    have hR := congrArg (Int.cast : ℤ → R) hZ
+    push_cast at hR
+    exact hR
+  constructor
+  · ext x y
+    simp only [Matrix.mul_apply, singletGram3, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul]
+    have hfactor :
+        (∑ z : Fin 3 × Fin 3 × Fin 3,
+          (leviCivita3 x.1 x.2.1 x.2.2 : R) * (leviCivita3 z.1 z.2.1 z.2.2 : R) *
+            ((leviCivita3 z.1 z.2.1 z.2.2 : R) * (leviCivita3 y.1 y.2.1 y.2.2 : R))) =
+          ((leviCivita3 x.1 x.2.1 x.2.2 : R) * (leviCivita3 y.1 y.2.1 y.2.2 : R)) *
+            (∑ z : Fin 3 × Fin 3 × Fin 3, (leviCivita3 z.1 z.2.1 z.2.2 : R) ^ 2) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl ?_
+      intro z _
+      ring
+    rw [hfactor, hsum]
+    ring
+  · simp only [Matrix.trace, Matrix.diag, singletGram3, Matrix.of_apply]
+    rw [← hsum]
+    refine Finset.sum_congr rfl ?_
+    intro x _
+    ring
+
+/-- Signed powers of `-1` through the ring inverse are the integer sign $(-1)^k$. -/
+theorem ringZpow_neg_one_eq_units {R : Type*} [CommRing R] (k : ℤ) :
+    ringZpow (-1 : R) k = ((((-1 : ℤˣ) ^ k : ℤˣ) : ℤ) : R) := by
+  have hinv : Ring.inverse (-1 : R) = -1 := by
+    have h := Ring.inverse_unit (-1 : Rˣ)
+    simpa using h
+  cases k with
+  | ofNat n =>
+    simp [ringZpow]
+  | negSucc n =>
+    have hneg : ¬ (0 ≤ Int.negSucc n) := by omega
+    have hn : (-Int.negSucc n).toNat = n + 1 := by omega
+    simp [ringZpow, hinv, zpow_negSucc]
+
+/-- **Balanced $[1^3]$ Hecke eigenvalue and colour-strand exchange cancellation**, over any
+    commutative ring with $q$ a unit. In $H_3(q)$ ($\sigma_i^2 = (q - q^{-1})\sigma_i + 1$) the
+    antisymmetric $[1^3]$ representation sends $\sigma_i \mapsto -q^{-1}$, so the balanced generator
+    $q\sigma_i$ acts as $q \cdot (-q^{-1}) = -1$; for every 3-strand word $w$ its signed power
+    $(-1)^{w(\beta)}$ cancels the Levi-Civita sign $\mathrm{sgn}(\pi(w))$. Signed powers are taken
+    through the ring inverse (`ringZpow`), so no field is needed. -/
+theorem balanced_singlet_hecke_phase_eq_one {R : Type*} [CommRing R] {q : R} (hq : IsUnit q)
+    (w : List BraidCrossing) (hw : ∀ c ∈ w, c.idx + 1 < 3) :
+    ringZpow (q * (-Ring.inverse q)) (writheWord w) *
+      ((Equiv.Perm.sign (wordPerm 3 w) : ℤ) : R) = 1 := by
+  have hqm : q * (-Ring.inverse q) = -1 := by
+    rw [mul_neg, Ring.mul_inverse_cancel q hq]
+  have hs : Equiv.Perm.sign (wordPerm 3 w) = (-1 : ℤˣ) ^ (writheWord w) :=
+    (wordPerm_sign_eq_neg_one_zpow_writhe w hw).1
+  have hz : ringZpow (-1 : R) (writheWord w) =
+      ((((-1 : ℤˣ) ^ (writheWord w) : ℤˣ) : ℤ) : R) :=
+    ringZpow_neg_one_eq_units (writheWord w)
+  rw [hqm, hz, hs, ← Int.cast_mul, ← Units.val_mul, Int.units_mul_self, Units.val_one,
+    Int.cast_one]
+
+end TopologicalWritheAndSinglet
+
+-- ============================================================================
+-- §2. QuadI R = R[i] Nelson–Barr / Hermitian Determinant Reality & Jarlskog CP
+-- ============================================================================
+
+namespace QuadI
+
+section RingDefs
+
+variable {R : Type*} [CommRing R]
+
+/-- Canonical real-axis embedding $R \hookrightarrow R[i]$. -/
+def ofReal (x : R) : QuadI R := ⟨x, 0⟩
+
+@[simp] theorem ofReal_re (x : R) : (ofReal x).re = x := rfl
+@[simp] theorem ofReal_im (x : R) : (ofReal x).im = 0 := rfl
+
+@[simp]
+theorem conjHom_apply (z : QuadI R) : conjHom z = conj z := rfl
+
+@[simp]
+theorem conj_conj (z : QuadI R) : conj (conj z) = z := by
+  apply QuadI.ext <;> simp
+
+theorem conj_mul_self (z : QuadI R) : conj z * z = ofReal (normSq z) := by
+  ext <;> simp [normSq, ofReal] <;> ring
+
+theorem mul_conj_self (z : QuadI R) : z * conj z = ofReal (normSq z) := by
+  rw [mul_comm, conj_mul_self]
+
+theorem ofReal_mul (x y : R) : ofReal (x * y) = ofReal x * ofReal y := by
+  ext <;> simp [ofReal]
+
+end RingDefs
+
+end QuadI
+
+section HermitianDeterminantAndJarlskog
+
+@[simp]
+theorem dagger_apply {m n R : Type*} [CommRing R]
+    (M : Matrix m n (QuadI R)) (i : n) (j : m) :
+    dagger M i j = QuadI.conj (M j i) := rfl
+
+@[simp]
+theorem dagger_dagger {m n R : Type*} [CommRing R] (M : Matrix m n (QuadI R)) :
+    dagger (dagger M) = M := by
+  refine Matrix.ext fun i j => ?_
+  simp
+
+theorem dagger_add {m n R : Type*} [CommRing R]
+    (A B : Matrix m n (QuadI R)) :
+    dagger (A + B) = dagger A + dagger B := by
+  refine Matrix.ext fun i j => ?_
+  simp only [dagger_apply, Matrix.add_apply, ← QuadI.conjHom_apply, map_add]
+
+theorem dagger_sub {m n R : Type*} [CommRing R]
+    (A B : Matrix m n (QuadI R)) :
+    dagger (A - B) = dagger A - dagger B := by
+  refine Matrix.ext fun i j => ?_
+  simp only [dagger_apply, Matrix.sub_apply, ← QuadI.conjHom_apply, map_sub]
+
+theorem dagger_neg {m n R : Type*} [CommRing R]
+    (A : Matrix m n (QuadI R)) :
+    dagger (-A) = -dagger A := by
+  refine Matrix.ext fun i j => ?_
+  simp only [dagger_apply, Matrix.neg_apply, ← QuadI.conjHom_apply, map_neg]
+
+theorem dagger_mul {l m n R : Type*} [Fintype m] [CommRing R]
+    (A : Matrix l m (QuadI R)) (B : Matrix m n (QuadI R)) :
+    dagger (A * B) = dagger B * dagger A := by
+  refine Matrix.ext fun i j => ?_
+  have hmap : QuadI.conj (∑ k : m, A j k * B k i) =
+      ∑ k : m, QuadI.conj (A j k) * QuadI.conj (B k i) := by
+    simpa only [QuadI.conjHom_apply, map_mul] using
+      (map_sum (QuadI.conjHom : QuadI R →+* QuadI R) (fun k : m => A j k * B k i) Finset.univ)
+  simp only [dagger_apply, Matrix.mul_apply]
+  rw [hmap]
+  refine Finset.sum_congr rfl ?_
+  intro k _
+  ring
+
+theorem hasRealDiag_of_isHermitianQuad {n R : Type*} [CommRing R] [NoZeroDivisors R]
+    (h2 : (2 : R) ≠ 0) {M : Matrix n n (QuadI R)} (hH : IsHermitianQuad M) :
+    HasRealDiag M := by
+  intro i
+  have hdiag : QuadI.conj (M i i) = M i i := by
+    have := congr_fun (congr_fun hH i) i
+    simpa [dagger_apply] using this
+  have him : -(M i i).im = (M i i).im := congrArg QuadI.im hdiag
+  have htwo : (2 : R) * (M i i).im = 0 := by linear_combination -him
+  exact (mul_eq_zero.mp htwo).resolve_left h2
+
+/-- **Arbitrary-Dimension Adjoint Determinant Law**: $(\det M)^* = \det(M^\dagger)$ over any `CommRing R`. -/
+theorem conj_det_eq_det_dagger {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
+    (M : Matrix n n (QuadI R)) :
+    QuadI.conj (Matrix.det M) = Matrix.det (dagger M) := by
+  unfold dagger
+  rw [Matrix.det_transpose, ← QuadI.conjHom_apply, RingHom.map_det]
+  rfl
+
+/-- For ANY $n \times n$ Hermitian matrix $M^\dagger = M$, $\det M$ is conjugation-invariant:
+    $(\det M)^* = \det M$. -/
+theorem conj_det_of_isHermitianQuad {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
+    {M : Matrix n n (QuadI R)} (hH : IsHermitianQuad M) :
+    QuadI.conj (Matrix.det M) = Matrix.det M := by
+  rw [conj_det_eq_det_dagger, hH]
+
+/-- **Exact $3 \times 3$ Hermitian Determinant Reality Theorem (Characteristic-Free)**:
+    Over ANY commutative ring `R` (with zero division by $2$), every $3 \times 3$ Hermitian matrix
+    with real diagonal has `(Matrix.det M).im = 0` identically (`Matrix.det M = ofReal (Matrix.det M).re`). -/
+theorem det_hermitian3_im_eq_zero {R : Type*} [CommRing R]
+    {M : Matrix (Fin 3) (Fin 3) (QuadI R)}
+    (hH : IsHermitianQuad M) (hD : HasRealDiag M) :
+    (Matrix.det M).im = 0 ∧ Matrix.det M = QuadI.ofReal (Matrix.det M).re := by
+  have h10 : M 1 0 = QuadI.conj (M 0 1) := by
+    have := congr_fun (congr_fun hH 1) 0; simpa [dagger_apply] using this.symm
+  have h20 : M 2 0 = QuadI.conj (M 0 2) := by
+    have := congr_fun (congr_fun hH 2) 0; simpa [dagger_apply] using this.symm
+  have h21 : M 2 1 = QuadI.conj (M 1 2) := by
+    have := congr_fun (congr_fun hH 2) 1; simpa [dagger_apply] using this.symm
+  have hd0 : (M 0 0).im = 0 := hD 0
+  have hd1 : (M 1 1).im = 0 := hD 1
+  have hd2 : (M 2 2).im = 0 := hD 2
+  have him : (Matrix.det M).im = 0 := by
+    rw [Matrix.det_fin_three, h10, h20, h21]
+    simp only [QuadI.sub_im, QuadI.add_im, QuadI.mul_re, QuadI.mul_im,
+      QuadI.conj_re, QuadI.conj_im, hd0, hd1, hd2]
+    ring
+  refine ⟨him, ?_⟩
+  ext
+  · rfl
+  · exact him
+
+/-- **Tree-Level Strong-CP Mass-Determinant Cancellation (`\mathrm{Im}\det(M_u M_d) = 0`)**:
+    For any $3 \times 3$ Hermitian up- and down-sector mass matrices $M_u, M_d$ over `QuadI R`
+    with real diagonals, $\det(M_u M_d)$ has identically zero imaginary part — even when
+    $[M_u, M_d] \neq 0$ makes the product $M_u M_d$ non-Hermitian and generates CKM CP violation. -/
+theorem det_mul_hermitian3_im_eq_zero {R : Type*} [CommRing R]
+    {Mu Md : Matrix (Fin 3) (Fin 3) (QuadI R)}
+    (hHu : IsHermitianQuad Mu) (hDu : HasRealDiag Mu)
+    (hHd : IsHermitianQuad Md) (hDd : HasRealDiag Md) :
+    (Matrix.det (Mu * Md)).im = 0 ∧
+    Matrix.det (Mu * Md) = QuadI.ofReal ((Matrix.det Mu).re * (Matrix.det Md).re) := by
+  obtain ⟨_, hMu_eq⟩ := det_hermitian3_im_eq_zero hHu hDu
+  obtain ⟨_, hMd_eq⟩ := det_hermitian3_im_eq_zero hHd hDd
+  rw [Matrix.det_mul, hMu_eq, hMd_eq, ← QuadI.ofReal_mul]
+  exact ⟨rfl, rfl⟩
+
+/-- Congruence $A^\dagger \mathrm{diag}(d) A$ is automatically Hermitian and has real diagonal. -/
+def gramDiag3 {R : Type*} [CommRing R]
+    (A : Matrix (Fin 3) (Fin 3) (QuadI R)) (d : Fin 3 → R) :
+    Matrix (Fin 3) (Fin 3) (QuadI R) :=
+  dagger A * Matrix.diagonal (fun i => QuadI.ofReal (d i)) * A
+
+theorem gramDiag3_hermitian_and_realDiag {R : Type*} [CommRing R]
+    (A : Matrix (Fin 3) (Fin 3) (QuadI R)) (d : Fin 3 → R) :
+    IsHermitianQuad (gramDiag3 A d) ∧ HasRealDiag (gramDiag3 A d) := by
+  have hdiagH : dagger (Matrix.diagonal (fun i : Fin 3 => QuadI.ofReal (d i))) =
+      Matrix.diagonal (fun i : Fin 3 => QuadI.ofReal (d i)) := by
+    refine Matrix.ext fun i j => ?_
+    by_cases hij : i = j
+    · subst hij
+      apply QuadI.ext <;> simp [QuadI.ofReal, QuadI.conj]
+    · apply QuadI.ext <;>
+        simp [Matrix.diagonal_apply_ne _ hij, Matrix.diagonal_apply_ne _ (Ne.symm hij), QuadI.conj]
+  constructor
+  · unfold IsHermitianQuad gramDiag3
+    rw [dagger_mul, dagger_mul, dagger_dagger, hdiagH, Matrix.mul_assoc]
+  · intro i
+    fin_cases i <;>
+      (simp [gramDiag3, Matrix.mul_apply, Matrix.diagonal_apply, dagger_apply,
+        Fin.sum_univ_three, QuadI.ofReal, QuadI.conj]; ring)
+
+/-- **Sylvester Positivity of $\det(M_u M_d) > 0$ (Strict Exclusion of $\arg\det(M_u M_d) = \pi$)**:
+    Over ANY strict ordered commutative ring `K`, if $M_u = A_u^\dagger \mathrm{diag}(u) A_u$ and
+    $M_d = A_d^\dagger \mathrm{diag}(d) A_d$ have strictly positive eigenvalues ($u_i > 0, d_i > 0$)
+    and invertible mixing frames ($\det A_u \neq 0, \det A_d \neq 0$), then
+    `(Matrix.det (M_u * M_d)).im = 0` AND `0 < (Matrix.det (M_u * M_d)).re` strictly! -/
+theorem det_mul_gramDiag3_real_and_pos
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (Au Ad : Matrix (Fin 3) (Fin 3) (QuadI K)) (u d : Fin 3 → K)
+    (hu : ∀ i, 0 < u i) (hd : ∀ i, 0 < d i)
+    (hAu : Matrix.det Au ≠ 0) (hAd : Matrix.det Ad ≠ 0) :
+    (Matrix.det (gramDiag3 Au u * gramDiag3 Ad d)).im = 0 ∧
+    0 < (Matrix.det (gramDiag3 Au u * gramDiag3 Ad d)).re := by
+  have hnorm_pos : ∀ z : QuadI K, z ≠ 0 → 0 < QuadI.normSq z := by
+    intro z hz
+    unfold QuadI.normSq
+    by_cases hre : z.re = 0
+    · have him : z.im ≠ 0 := by
+        intro him0
+        apply hz
+        ext <;> simp [hre, him0]
+      rw [hre]
+      simp [sq_pos_of_ne_zero him]
+    · exact add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero hre) (sq_nonneg z.im)
+  have hdet_one : ∀ (A : Matrix (Fin 3) (Fin 3) (QuadI K)) (m : Fin 3 → K),
+      Matrix.det (gramDiag3 A m) =
+        QuadI.ofReal (QuadI.normSq (Matrix.det A) * (m 0 * m 1 * m 2)) := by
+    intro A m
+    unfold gramDiag3
+    rw [Matrix.det_mul, Matrix.det_mul, ← conj_det_eq_det_dagger, Matrix.det_diagonal]
+    simp only [Fin.prod_univ_three]
+    calc QuadI.conj (Matrix.det A) *
+          (QuadI.ofReal (m 0) * QuadI.ofReal (m 1) * QuadI.ofReal (m 2)) * Matrix.det A
+        = (QuadI.conj (Matrix.det A) * Matrix.det A) *
+            (QuadI.ofReal (m 0) * QuadI.ofReal (m 1) * QuadI.ofReal (m 2)) := by ring
+      _ = QuadI.ofReal (QuadI.normSq (Matrix.det A) * (m 0 * m 1 * m 2)) := by
+          rw [QuadI.conj_mul_self, ← QuadI.ofReal_mul, ← QuadI.ofReal_mul, ← QuadI.ofReal_mul]
+  rw [Matrix.det_mul, hdet_one Au u, hdet_one Ad d, ← QuadI.ofReal_mul]
+  refine ⟨rfl, ?_⟩
+  simp only [QuadI.ofReal_re]
+  exact mul_pos
+    (mul_pos (hnorm_pos _ hAu) (mul_pos (mul_pos (hu 0) (hu 1)) (hu 2)))
+    (mul_pos (hnorm_pos _ hAd) (mul_pos (mul_pos (hd 0) (hd 1)) (hd 2)))
+
+/-- If $A, B$ are Hermitian over `QuadI R`, then $A^2$ is Hermitian, $[A, B]$ is skew-Hermitian
+    ($[A, B]^\dagger = -[A, B]$), and $[A, B]^3$ is also skew-Hermitian. -/
+theorem commutator_cube_skewHermitian {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
+    {A B : Matrix n n (QuadI R)} (hA : IsHermitianQuad A) (hB : IsHermitianQuad B) :
+    IsHermitianQuad (A ^ 2) ∧
+    dagger (matComm A B) = -matComm A B ∧
+    dagger ((matComm A B) ^ 3) = -((matComm A B) ^ 3) := by
+  have hAsq : IsHermitianQuad (A ^ 2) := by
+    unfold IsHermitianQuad
+    rw [sq, dagger_mul, hA]
+  have hK : dagger (matComm A B) = -matComm A B := by
+    unfold matComm
+    rw [dagger_sub, dagger_mul, dagger_mul, hA, hB, neg_sub]
+  refine ⟨hAsq, hK, ?_⟩
+  rw [pow_three, dagger_mul, dagger_mul, hK]
+  simp [Matrix.mul_assoc]
+
+/-- Entrywise formula for the commutator of a real diagonal matrix $D = \mathrm{diag}(u)$ with $H$:
+    $([D, H])_{ij} = \mathrm{ofReal}(u_i - u_j) \cdot H_{ij}$. -/
+theorem matComm_diagonal_apply {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
+    (u : n → R) (H : Matrix n n (QuadI R)) (i j : n) :
+    matComm (Matrix.diagonal (fun k => QuadI.ofReal (u k))) H i j =
+      QuadI.ofReal (u i - u j) * H i j := by
+  unfold matComm
+  simp only [Matrix.sub_apply, Matrix.mul_diagonal, Matrix.diagonal_mul]
+  apply QuadI.ext <;> simp [QuadI.ofReal] <;> ring
+
+/-- **Jarlskog's Exact $3 \times 3$ Commutator–Plaquette Identity over Generic `CommRing R`**:
+    For real diagonal $D = \mathrm{diag}(u_0, u_1, u_2)$ and ANY $3 \times 3$ Hermitian matrix $H$
+    with real diagonal over `QuadI R`, the trace of $[D, H]^3$ has identically zero real part and
+    imaginary part equal to $6 (u_0 - u_1)(u_1 - u_2)(u_2 - u_0)\,\mathrm{Im}(H_{01} H_{12} H_{20})$. -/
+theorem jarlskog_commutator_cube_trace {R : Type*} [CommRing R]
+    (u : Fin 3 → R) {H : Matrix (Fin 3) (Fin 3) (QuadI R)}
+    (hH : IsHermitianQuad H) (_hDH : HasRealDiag H) :
+    (Matrix.trace ((matComm (Matrix.diagonal (fun i => QuadI.ofReal (u i))) H) ^ 3)).re = 0 ∧
+    (Matrix.trace ((matComm (Matrix.diagonal (fun i => QuadI.ofReal (u i))) H) ^ 3)).im =
+      6 * (u 0 - u 1) * (u 1 - u 2) * (u 2 - u 0) * (H 0 1 * H 1 2 * H 2 0).im := by
+  have h10 : H 1 0 = QuadI.conj (H 0 1) := by
+    have := congr_fun (congr_fun hH 1) 0; simpa [dagger_apply] using this.symm
+  have h20 : H 2 0 = QuadI.conj (H 0 2) := by
+    have := congr_fun (congr_fun hH 2) 0; simpa [dagger_apply] using this.symm
+  have h21 : H 2 1 = QuadI.conj (H 1 2) := by
+    have := congr_fun (congr_fun hH 2) 1; simpa [dagger_apply] using this.symm
+  set D : Matrix (Fin 3) (Fin 3) (QuadI R) := Matrix.diagonal (fun i => QuadI.ofReal (u i))
+  have htr :
+      Matrix.trace ((matComm D H) ^ 3) =
+        ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
+          (QuadI.ofReal (u i - u j) * H i j) *
+          (QuadI.ofReal (u j - u k) * H j k) *
+          (QuadI.ofReal (u k - u i) * H k i) := by
+    rw [pow_three]
+    simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_three]
+    dsimp only [D]
+    simp only [matComm_diagonal_apply]
+    ring
+  have h6 :
+      (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
+          (QuadI.ofReal (u i - u j) * H i j) *
+          (QuadI.ofReal (u j - u k) * H j k) *
+          (QuadI.ofReal (u k - u i) * H k i)) =
+        QuadI.ofReal ((u 0 - u 1) * (u 1 - u 2) * (u 2 - u 0)) *
+          ((H 0 1 * H 1 2 * H 2 0 - QuadI.conj (H 0 1 * H 1 2 * H 2 0)) +
+           (H 0 1 * H 1 2 * H 2 0 - QuadI.conj (H 0 1 * H 1 2 * H 2 0)) +
+           (H 0 1 * H 1 2 * H 2 0 - QuadI.conj (H 0 1 * H 1 2 * H 2 0))) := by
+    simp only [Fin.sum_univ_three, sub_self, h10, h20, h21]
+    apply QuadI.ext <;> simp [QuadI.ofReal, QuadI.conj] <;> ring
+  rw [htr, h6]
+  constructor
+  · simp [QuadI.ofReal, QuadI.conj]
+  · simp [QuadI.ofReal, QuadI.conj, h20]
+    ring
+
+/-- Explicit Hermitian $3 \times 3$ up-quark witness matrix $\mathrm{diag}(1, 2, 3)$ over `QuadI ℤ`. -/
+def witnessMu : Matrix (Fin 3) (Fin 3) (QuadI ℤ) :=
+  !![QuadI.ofReal 1, 0, 0;
+     0, QuadI.ofReal 2, 0;
+     0, 0, QuadI.ofReal 3]
+
+/-- Explicit Hermitian positive-definite $3 \times 3$ down-quark witness matrix over `QuadI ℤ`
+    carrying an irreducible off-diagonal complex braiding phase $i$ on entry $(0, 2)$. -/
+def witnessMd : Matrix (Fin 3) (Fin 3) (QuadI ℤ) :=
+  !![QuadI.ofReal 4, QuadI.ofReal 1, QuadI.I;
+     QuadI.ofReal 1, QuadI.ofReal 4, QuadI.ofReal 1;
+     -QuadI.I, QuadI.ofReal 1, QuadI.ofReal 4]
+
+/-- **Coexistence Theorem (`\bar{\theta}_{\mathrm{tree}} = 0` WITH Non-Zero Jarlskog CP Violation)**:
+    `witnessMu` and `witnessMd` are both strictly Hermitian with positive determinants
+    ($\det M_u = 6 > 0$, $\det M_d = 52 > 0$, $\det(M_u M_d) = 312 > 0$, $\mathrm{Im}\det(M_u M_d) = 0$),
+    YET their squared-mass Jarlskog commutator $\mathrm{Im}\,\mathrm{Tr}([M_u^2, M_d^2]^3) = -351360 \neq 0$! -/
+theorem strong_cp_zero_coexists_with_jarlskog_cp :
+    IsHermitianQuad witnessMu ∧
+    IsHermitianQuad witnessMd ∧
+    Matrix.det witnessMu = QuadI.ofReal 6 ∧
+    Matrix.det witnessMd = QuadI.ofReal 52 ∧
+    (Matrix.det (witnessMu * witnessMd)).im = 0 ∧
+    (Matrix.det (witnessMu * witnessMd)).re = 312 ∧
+    (Matrix.trace ((matComm (witnessMu ^ 2) (witnessMd ^ 2)) ^ 3)).re = 0 ∧
+    (Matrix.trace ((matComm (witnessMu ^ 2) (witnessMd ^ 2)) ^ 3)).im = -351360 ∧
+    (Matrix.trace ((matComm (witnessMu ^ 2) (witnessMd ^ 2)) ^ 3)).im ≠ 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · refine Matrix.ext fun i j => ?_
+    fin_cases i <;> fin_cases j <;> decide
+  · refine Matrix.ext fun i j => ?_
+    fin_cases i <;> fin_cases j <;> decide
+  · decide
+  · decide
+  · decide
+  · decide
+  · decide
+  · decide
+  · decide
+
+/-- Any 1-loop flavour-changing self-energy $V D V^\dagger$ built from a Hermitian kernel $D$
+    is automatically Hermitian (and has real diagonal when $D$ has real diagonal). -/
+theorem flavorSelfEnergy_hermitian_and_realDiag {R : Type*} [CommRing R]
+    (V : Matrix (Fin 3) (Fin 3) (QuadI R))
+    {D : Matrix (Fin 3) (Fin 3) (QuadI R)}
+    (hHD : IsHermitianQuad D) (hDD : HasRealDiag D) :
+    IsHermitianQuad (V * D * dagger V) ∧ HasRealDiag (V * D * dagger V) := by
+  constructor
+  · unfold IsHermitianQuad
+    rw [dagger_mul, dagger_mul, dagger_dagger, hHD, Matrix.mul_assoc]
+  · intro i
+    have h10 : D 1 0 = QuadI.conj (D 0 1) := by
+      have := congr_fun (congr_fun hHD 1) 0; simpa [dagger_apply] using this.symm
+    have h20 : D 2 0 = QuadI.conj (D 0 2) := by
+      have := congr_fun (congr_fun hHD 2) 0; simpa [dagger_apply] using this.symm
+    have h21 : D 2 1 = QuadI.conj (D 1 2) := by
+      have := congr_fun (congr_fun hHD 2) 1; simpa [dagger_apply] using this.symm
+    have hd0 : (D 0 0).im = 0 := hDD 0
+    have hd1 : (D 1 1).im = 0 := hDD 1
+    have hd2 : (D 2 2).im = 0 := hDD 2
+    simp only [Matrix.mul_apply, dagger_apply, Fin.sum_univ_three, h10, h20, h21,
+      QuadI.add_re, QuadI.add_im, QuadI.mul_re, QuadI.mul_im,
+      QuadI.conj_re, QuadI.conj_im, hd0, hd1, hd2]
+    ring
+
+/-- **Ellis–Gaillard 1-Loop / Factorized Chiral Dressing No-Regeneration Theorem**:
+    For Hermitian wave-function / self-energy factors $H_L, H_R, K_L, K_R$ and Hermitian tree mass
+    matrices $M_u, M_d$ (with real diagonals), even when $[H_L, M_u] \neq 0$ makes the chiral-dressed
+    mass operator $M_u^{\mathrm{eff}} = H_L M_u H_R$ **non-Hermitian**, the product determinant
+    $\det(M_u^{\mathrm{eff}} M_d^{\mathrm{eff}})$ STILL has identically zero imaginary part! -/
+theorem det_chiralDressed_im_eq_zero {R : Type*} [CommRing R]
+    {HL Mu HR KL Md KR : Matrix (Fin 3) (Fin 3) (QuadI R)}
+    (hHL : IsHermitianQuad HL) (hDHL : HasRealDiag HL)
+    (hMu : IsHermitianQuad Mu) (hDMu : HasRealDiag Mu)
+    (hHR : IsHermitianQuad HR) (hDHR : HasRealDiag HR)
+    (hKL : IsHermitianQuad KL) (hDKL : HasRealDiag KL)
+    (hMd : IsHermitianQuad Md) (hDMd : HasRealDiag Md)
+    (hKR : IsHermitianQuad KR) (hDKR : HasRealDiag KR) :
+    (Matrix.det ((HL * Mu * HR) * (KL * Md * KR))).im = 0 := by
+  obtain ⟨_, eHL⟩ := det_hermitian3_im_eq_zero hHL hDHL
+  obtain ⟨_, eMu⟩ := det_hermitian3_im_eq_zero hMu hDMu
+  obtain ⟨_, eHR⟩ := det_hermitian3_im_eq_zero hHR hDHR
+  obtain ⟨_, eKL⟩ := det_hermitian3_im_eq_zero hKL hDKL
+  obtain ⟨_, eMd⟩ := det_hermitian3_im_eq_zero hMd hDMd
+  obtain ⟨_, eKR⟩ := det_hermitian3_im_eq_zero hKR hDKR
+  rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_mul, Matrix.det_mul, Matrix.det_mul,
+    eHL, eMu, eHR, eKL, eMd, eKR]
+  simp [QuadI.ofReal]
+
+/-- **HONEST OPEN HIGHER-LOOP BOUNDARY (`§3b-cond`, zero instances)**:
+    While tree-level writhe cancellation ($\theta_{\mathrm{top}} = 0$), tree-level Hermitian
+    determinant reality ($\arg\det(M_u M_d) = 0$), and factorized 1-loop chiral dressings
+    (`det_chiralDressed_im_eq_zero`) are unconditionally proved above, non-factorizable 3-loop+
+    electroweak-QCD vertex corrections and UV counterterm finiteness remain open in QOU and are
+    isolated here as an explicit hypothesis class with **no global instance**. -/
+class HigherLoopStrongCPFiniteHypothesis (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] where
+  /-- Non-factorizable multi-loop electroweak radiative shift $\delta\bar{\theta}_{\mathrm{EW}}$. -/
+  deltaThetaEW : K
+  /-- Theoretical multi-loop radiative envelope $\varepsilon_{\mathrm{EW}} \ge 0$. -/
+  epsEW : K
+  epsEW_nonneg : 0 ≤ epsEW
+  /-- Open UV-finiteness / Ellis–Gaillard counterterm hypothesis $|\delta\bar{\theta}_{\mathrm{EW}}| \le \varepsilon_{\mathrm{EW}}$. -/
+  radiative_shift_bounded : |deltaThetaEW| ≤ epsEW
+
+theorem thetaBarEffective_bounded_of_higherLoopHypothesis
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    [h : HigherLoopStrongCPFiniteHypothesis K] :
+    |thetaBarEffective (0 : K) 0 h.deltaThetaEW| ≤ h.epsEW ∧ 0 ≤ h.epsEW :=
+  ⟨abs_thetaBarEffective_le_of_tree_zero rfl rfl h.radiative_shift_bounded, h.epsEW_nonneg⟩
+
+end HermitianDeterminantAndJarlskog
+
+
+-- ============================================================================
+-- §3b. Casimir table, Markov z₃, Creutz ratio and string tension over a commutative ring
+-- ============================================================================
+
+/-! Restated from the former `[Field K]` statements without fractions (owner, 2026-12-07:
+"No fractions. Lots doing divided powers. Follow corpus"). Casimir values are given in units of
+$C_2/3$, so every entry is an integer; the Markov step and the string tension invert a non-numeral
+unit through `Ring.inverse`, like `QOU.Core.MarkovBondRule.markovZ`; the Creutz ratio is stated
+cross-multiplied. Over a field each form is the old quotient statement. -/
+
+section CasimirAndStringTensionRing
+
+/-- Three times the $\mathfrak{su}(3)$ quadratic Casimir of the irreducible representation with
+    Dynkin labels $(p, q)$: $3\,C_2(p,q) = p^2 + pq + q^2 + 3p + 3q$, an integer. -/
+def su3CasimirDynkinScaled (p q : ℕ) : ℤ :=
+  (p : ℤ) ^ 2 + p * q + q ^ 2 + 3 * p + 3 * q
+
+/-- **The $\mathfrak{su}(3)_c$ Casimir table in whole-number units** ($D = 3C_2$):
+    $D(\mathbf 1, \mathbf 3, \bar{\mathbf 3}, \mathbf 6, \mathbf 8, \mathbf{10}) = 0, 4, 4, 10, 9, 18$;
+    Casimir scaling $4\,D(\mathbf 8) = 9\,D(\mathbf 3)$ (the ratio $9/4$); the meson singlet exchange
+    $D(\mathbf 1) - D(\mathbf 3) - D(\bar{\mathbf 3}) = -8$ (that is $6 \cdot (-\tfrac43)$); the octet
+    exchange $D(\mathbf 8) - D(\mathbf 3) - D(\bar{\mathbf 3}) = 1$ (that is $6 \cdot \tfrac16$); and the
+    baryon Y-junction half law $2\,(D(\mathbf 1) - 3 D(\mathbf 3)) = 3\,(D(\mathbf 1) - D(\mathbf 3) - D(\bar{\mathbf 3}))$. -/
+theorem su3_casimir_scaling_and_baryon_half_law_scaled :
+    su3CasimirDynkinScaled 0 0 = 0 ∧
+    su3CasimirDynkinScaled 1 0 = 4 ∧
+    su3CasimirDynkinScaled 0 1 = 4 ∧
+    su3CasimirDynkinScaled 2 0 = 10 ∧
+    su3CasimirDynkinScaled 1 1 = 9 ∧
+    su3CasimirDynkinScaled 3 0 = 18 ∧
+    4 * su3CasimirDynkinScaled 1 1 = 9 * su3CasimirDynkinScaled 1 0 ∧
+    su3CasimirDynkinScaled 0 0 - su3CasimirDynkinScaled 1 0 - su3CasimirDynkinScaled 0 1 = -8 ∧
+    su3CasimirDynkinScaled 1 1 - su3CasimirDynkinScaled 1 0 - su3CasimirDynkinScaled 0 1 = 1 ∧
+    2 * (su3CasimirDynkinScaled 0 0 - 3 * su3CasimirDynkinScaled 1 0) =
+      3 * (su3CasimirDynkinScaled 0 0 - su3CasimirDynkinScaled 1 0 -
+        su3CasimirDynkinScaled 0 1) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
+
+variable {R : Type*} [CommRing R]
+
+/-- The rank-3 Markov denominator $q^2 + 1 + q^{-2}$, with $q^{-1}$ the ring inverse. -/
+noncomputable def markovZ3Den (q : R) : R :=
+  q ^ 2 + 1 + Ring.inverse q ^ 2
+
+/-- Rank-3 positive-crossing Markov trace step $z_3(q) = q^3 / (q^2 + 1 + q^{-2})$, through
+    `Ring.inverse` (total; the Markov step exactly when the denominator is a unit). -/
+noncomputable def markovZ3 (q : R) : R :=
+  q ^ 3 * Ring.inverse (markovZ3Den q)
+
+/-- Bar-symmetric rank-3 quantum-dimension reciprocal $z_3^{\mathrm{sym}}(q) = 1/(q^2 + 1 + q^{-2})$. -/
+noncomputable def markovZ3Sym (q : R) : R :=
+  Ring.inverse (markovZ3Den q)
+
+/-- Negative-crossing rank-3 Markov step $z_3^{(-)}(q) = q^{-3}/(q^2 + 1 + q^{-2})$. -/
+noncomputable def markovZ3Neg (q : R) : R :=
+  Ring.inverse q ^ 3 * Ring.inverse (markovZ3Den q)
+
+/-- The defining relation of the Markov step: $z_3(q)\,(q^2 + 1 + q^{-2}) = q^3$ when the
+    denominator is a unit. -/
+theorem markovZ3_mul_den {q : R} (h : IsUnit (markovZ3Den q)) :
+    markovZ3 q * markovZ3Den q = q ^ 3 := by
+  rw [markovZ3, mul_assoc, Ring.inverse_mul_cancel _ h, mul_one]
+
+/-- **Bridge to the balanced quantum integer and bar duality**, over a commutative ring with $q$
+    and $q - q^{-1}$ units: $[3]_q = q^2 + 1 + q^{-2}$ (`qIntBalZ`), $z_3(q) = q^3/[3]_q$,
+    $z_3(q^{-1}) = z_3^{(-)}(q)$ and $z_3(q)\,z_3^{(-)}(q) = z_3^{\mathrm{sym}}(q)^2$. -/
+theorem markovZ3_eq_div_qIntBal_and_bar_duality {q : R} (hq : IsUnit q)
+    (hsub : IsUnit (q - Ring.inverse q)) :
+    qIntBalZ q 3 = markovZ3Den q ∧
+    markovZ3 q = q ^ 3 * Ring.inverse (qIntBalZ q 3) ∧
+    markovZ3 (Ring.inverse q) = markovZ3Neg q ∧
+    markovZ3 q * markovZ3Neg q = (markovZ3Sym q) ^ 2 := by
+  have hqi : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  have hinvinv : Ring.inverse (Ring.inverse q) = q := by
+    obtain ⟨u, rfl⟩ := hq
+    rw [Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+  have h3 : qIntBalZ q 3 = markovZ3Den q := by
+    have hnum : ringZpow q 3 - ringZpow q (-3) =
+        (q - Ring.inverse q) * markovZ3Den q := by
+      have e1 : ringZpow q 3 = q ^ 3 := QOU.QInteger.ringZpow_natCast q 3
+      have e2 : ringZpow q (-3) = Ring.inverse q ^ 3 := by
+        simp [ringZpow]
+      rw [e1, e2, markovZ3Den]
+      linear_combination (q - Ring.inverse q) * hqi
+    rw [QOU.QInteger.qIntBalZ, hnum, mul_comm, ← mul_assoc, Ring.inverse_mul_cancel _ hsub, one_mul]
+  refine ⟨h3, by rw [h3, markovZ3], ?_, ?_⟩
+  · have hden : markovZ3Den (Ring.inverse q) = markovZ3Den q := by
+      rw [markovZ3Den, markovZ3Den, hinvinv]; ring
+    rw [markovZ3, markovZ3Neg, hden]
+  · have hcube : q ^ 3 * Ring.inverse q ^ 3 = 1 := by rw [← mul_pow, hqi, one_pow]
+    rw [markovZ3, markovZ3Neg, markovZ3Sym]
+    linear_combination (Ring.inverse (markovZ3Den q)) ^ 2 * hcube
+
+/-- **Creutz ratio perimeter cancellation, cross-multiplied**: for a Wilson loop
+    $W(R, T) = c_0\,p^{2(R+T)}\,z^{RT}$ over any commutative ring,
+    $W(R{+}1, T{+}1)\,W(R, T) = z \cdot W(R{+}1, T)\,W(R, T{+}1)$. Wherever the denominators are
+    units this is the Creutz ratio $= z$; no non-vanishing hypothesis is needed for the identity. -/
+theorem creutz_ratio_cancels_perimeter (c₀ pPerim zArea : R) (r t : ℕ) :
+    let W := fun r t : ℕ => c₀ * pPerim ^ (2 * (r + t)) * zArea ^ (r * t)
+    W (r + 1) (t + 1) * W r t = zArea * (W (r + 1) t * W r (t + 1)) := by
+  intro W
+  dsimp only [W]
+  have hp : pPerim ^ (2 * (r + 1 + (t + 1))) * pPerim ^ (2 * (r + t)) =
+      pPerim ^ (2 * (r + 1 + t)) * pPerim ^ (2 * (r + (t + 1))) := by
+    rw [← pow_add, ← pow_add]; congr 1; omega
+  have hz : zArea ^ ((r + 1) * (t + 1)) * zArea ^ (r * t) =
+      zArea * (zArea ^ ((r + 1) * t) * zArea ^ (r * (t + 1))) := by
+    rw [← pow_add, ← pow_add, ← pow_succ']; congr 1; ring
+  linear_combination (c₀ * c₀) * (zArea ^ ((r + 1) * (t + 1)) * zArea ^ (r * t)) * hp +
+    (c₀ * c₀) * (pPerim ^ (2 * (r + 1 + t)) * pPerim ^ (2 * (r + (t + 1)))) * hz
+
+/-- Generic algebraic string-tension scaling $\sigma(\hat\sigma, a) = \hat\sigma / a^2$, with
+    $a^{-2}$ the ring inverse (total; the quotient wherever $a$ is a unit). -/
+noncomputable def wilsonStringTension (sigmaHat aCal : R) : R :=
+  sigmaHat * Ring.inverse (aCal ^ 2)
+
+/-- The defining relation $\sigma \cdot a^2 = \hat\sigma$ when $a$ is a unit. -/
+theorem wilsonStringTension_mul_sq {sigmaHat aCal : R} (ha : IsUnit aCal) :
+    wilsonStringTension sigmaHat aCal * aCal ^ 2 = sigmaHat := by
+  rw [wilsonStringTension, mul_assoc, Ring.inverse_mul_cancel _ (ha.pow 2), mul_one]
+
+end CasimirAndStringTensionRing
+
+
+section CasimirAndStringTensionOrdered
+
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- In an ordered commutative ring the ring inverse of a positive unit is positive. -/
+theorem inverse_pos_of_pos {u : K} (hu0 : 0 < u) (hu : IsUnit u) : 0 < Ring.inverse u := by
+  have h1 : u * Ring.inverse u = 1 := Ring.mul_inverse_cancel u hu
+  by_contra hneg
+  push_neg at hneg
+  have : u * Ring.inverse u ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hu0.le hneg
+  rw [h1] at this
+  exact absurd this (not_le.mpr one_pos)
+
+/-- **Confinement window, in whole-number units**: over an ordered commutative ring, for a positive
+    unit $q$ with $q^2 + 1 + q^{-2}$ a unit, $z_3^{\mathrm{sym}}(q) > 0$ and $3\,z_3^{\mathrm{sym}}(q) \le 1$,
+    and if moreover $2q \le 3$ then $0 < z_3(q) < 1$. (The former field statement read
+    $z_3^{\mathrm{sym}} \le 1/3$ and $q \le 3/2$.) -/
+theorem markovZ3_confinement_bounds {q : K} (hq : 0 < q) (hu : IsUnit q)
+    (hd : IsUnit (markovZ3Den q)) :
+    0 < markovZ3Sym q ∧
+    3 * markovZ3Sym q ≤ 1 ∧
+    (2 * q ≤ 3 → 0 < markovZ3 q ∧ markovZ3 q < 1) := by
+  set i := Ring.inverse q with hi_def
+  have hqi : q * i = 1 := Ring.mul_inverse_cancel q hu
+  have hden_sub : markovZ3Den q - 3 = (q - i) ^ 2 := by
+    rw [markovZ3Den]; linear_combination 2 * hqi
+  have hden3 : 3 ≤ markovZ3Den q := by nlinarith [sq_nonneg (q - i)]
+  have hden_pos : 0 < markovZ3Den q := by linarith
+  have hS : markovZ3Den q * markovZ3Sym q = 1 := by
+    rw [markovZ3Sym]; exact Ring.mul_inverse_cancel _ hd
+  have hS_pos : 0 < markovZ3Sym q := inverse_pos_of_pos hden_pos hd
+  refine ⟨hS_pos, by nlinarith, ?_⟩
+  intro hq32
+  have hz : markovZ3 q * markovZ3Den q = q ^ 3 := markovZ3_mul_den hd
+  have hz_eq : markovZ3 q = q ^ 3 * markovZ3Sym q := rfl
+  have hq3 : 0 < q ^ 3 := pow_pos hq 3
+  refine ⟨by rw [hz_eq]; exact mul_pos hq3 hS_pos, ?_⟩
+  -- q⁵ < q⁴ + q² + 1, then divide by q² (q² · q⁻² = 1)
+  have hpoly : q ^ 5 < q ^ 4 + q ^ 2 + 1 := by
+    rcases le_or_gt q 1 with h1 | h1
+    · have h54 : q ^ 5 ≤ q ^ 4 := by
+        have : q ^ 5 = q ^ 4 * q := by ring
+        rw [this]
+        exact mul_le_of_le_one_right (pow_nonneg hq.le 4) h1
+      nlinarith [sq_nonneg q]
+    · have hq2 : 4 * q ^ 2 ≤ 9 := by nlinarith
+      have hprod : 8 * (q ^ 2 * (q - 1)) ≤ 9 := by nlinarith
+      nlinarith [sq_nonneg q, mul_pos hq hq]
+  have hq2den : q ^ 2 * markovZ3Den q = q ^ 4 + q ^ 2 + 1 := by
+    rw [markovZ3Den]; linear_combination (q * i + 1) * hqi
+  have hlt : q ^ 3 < markovZ3Den q := by
+    have hq2pos : 0 < q ^ 2 := pow_pos hq 2
+    have : q ^ 2 * q ^ 3 < q ^ 2 * markovZ3Den q := by
+      rw [hq2den]; nlinarith
+    exact lt_of_mul_lt_mul_left this hq2pos.le
+  have : markovZ3 q * markovZ3Den q < 1 * markovZ3Den q := by rw [hz, one_mul]; exact hlt
+  exact lt_of_mul_lt_mul_right this hden_pos.le
+
+end CasimirAndStringTensionOrdered
+
+
+-- ============================================================================
+-- §1c. Signed writhe framing phases and ColorSectorCPEven over a commutative ring
+-- ============================================================================
+
+/-! Signed framing phases $q^m$ ($m \in \mathbb{Z}$) are taken through the ring inverse
+(`ringZpow`), and the substrate action of bar is the division-free `bar q · q = 1`
+(`ThetaQcdFramingCp.IsPurePhase`). Over a field these are the former `zpow` / `bar q = q⁻¹`
+statements. -/
+
+section CPEvenRing
+
+variable {R : Type*} [CommRing R] [BarInvolution R]
+
+omit [BarInvolution R] in
+/-- `ringZpow` at an even exponent is a square. -/
+theorem ringZpow_two_mul (q : R) (m : ℤ) : ringZpow q (2 * m) = ringZpow q m * ringZpow q m := by
+  unfold ringZpow
+  by_cases hm : 0 ≤ m
+  · have h2 : 0 ≤ 2 * m := by omega
+    have ht : (2 * m).toNat = m.toNat + m.toNat := by omega
+    rw [if_pos h2, if_pos hm, ht, pow_add]
+  · have h2 : ¬ 0 ≤ 2 * m := by omega
+    have ht : (-(2 * m)).toNat = (-m).toNat + (-m).toNat := by omega
+    rw [if_neg h2, if_neg hm, ht, pow_add]
+
+/-- With `bar q · q = 1`, bar acts on `q` as the ring inverse and sends `q⁻¹` back to `q`. -/
+theorem bar_eq_inverse_and_bar_inverse {q : R} (hbarq : BarInvolution.bar q * q = 1) :
+    BarInvolution.bar q = Ring.inverse q ∧ BarInvolution.bar (Ring.inverse q) = q := by
+  have hu : IsUnit q := isUnit_of_mul_eq_one q _ (by rw [mul_comm]; exact hbarq)
+  have h1 : BarInvolution.bar q = Ring.inverse q := by
+    calc BarInvolution.bar q = BarInvolution.bar q * (q * Ring.inverse q) := by
+          rw [Ring.mul_inverse_cancel q hu, mul_one]
+      _ = Ring.inverse q := by rw [← mul_assoc, hbarq, one_mul]
+  refine ⟨h1, ?_⟩
+  rw [← h1]
+  exact BarInvolution.bar_involutive q
+
+/-- Integer-exponent framing phase $q^m$ ($m \in \mathbb{Z}$, through the ring inverse) is a pure
+    phase whenever `bar q · q = 1`. -/
+theorem purePhase_zpow {q : R} (hbarq : BarInvolution.bar q * q = 1) (m : ℤ) :
+    IsPurePhase (ringZpow q m) := by
+  have hinv : BarInvolution.bar (Ring.inverse q) * Ring.inverse q = 1 := by
+    rw [(bar_eq_inverse_and_bar_inverse hbarq).2, ← (bar_eq_inverse_and_bar_inverse hbarq).1,
+      mul_comm]
+    exact hbarq
+  unfold ringZpow
+  split_ifs
+  · exact QOU.StandardModel.ThetaQCDFraming.purePhase_qpow hbarq _
+  · exact QOU.StandardModel.ThetaQCDFraming.purePhase_qpow hinv _
+
+/-- CP-evenness criterion for signed writhe framing phases:
+    `IsCPEven (q ^ m) ↔ q ^ (2 * m) = 1`, over any commutative ring with `bar q · q = 1`. -/
+theorem cpEven_zpow_iff {q : R} (hbarq : BarInvolution.bar q * q = 1) (m : ℤ) :
+    IsCPEven (ringZpow q m) ↔ ringZpow q (2 * m) = 1 := by
+  have hpure : BarInvolution.bar (ringZpow q m) * ringZpow q m = 1 := purePhase_zpow hbarq m
+  unfold IsCPEven
+  rw [ringZpow_two_mul]
+  constructor
+  · intro h
+    rw [h] at hpure
+    exact hpure
+  · intro h
+    calc BarInvolution.bar (ringZpow q m)
+        = BarInvolution.bar (ringZpow q m) * (ringZpow q m * ringZpow q m) := by rw [h, mul_one]
+      _ = ringZpow q m := by rw [← mul_assoc, hpure, one_mul]
+
+/-- **Constructive discharge of `ColorSectorCPEven` on mirror-paired vacuum configurations**, over
+    any nontrivial commutative ring: for any braid word `w` (in particular `t29GluonBraidWord`,
+    realising $T(2,9) \oplus \overline{T(2,9)}$) the closed mirror-paired framing phase
+    $q^{w(\beta \oplus \overline{\beta})} = q^0 = 1$ satisfies the axioms of `ColorSectorCPEven`. -/
+noncomputable def colorSectorCPEvenOfMirrorPair (R : Type*) [CommRing R] [Nontrivial R] [BarInvolution R]
+    (q : R) (hbarq : BarInvolution.bar q * q = 1)
+    (w : List BraidCrossing) : ColorSectorCPEven R where
+  framingPhase := ringZpow q (writheWord (w ++ mirrorWord w))
+  framing_nonzero := by
+    rw [(writheWord_mirror_pair_eq_zero w).1, QOU.QInteger.ringZpow_zero]
+    exact one_ne_zero
+  framing_pure := purePhase_zpow hbarq _
+  framing_cp_even := by
+    show BarInvolution.bar _ = _
+    rw [(writheWord_mirror_pair_eq_zero w).1, QOU.QInteger.ringZpow_zero]
+    exact BarInvolution.bar_one
+
+theorem colorSectorCPEvenOfMirrorPair_eq_one (R : Type*) [CommRing R] [Nontrivial R]
+    [BarInvolution R] (q : R) (hbarq : BarInvolution.bar q * q = 1)
+    (w : List BraidCrossing) :
+    (colorSectorCPEvenOfMirrorPair R q hbarq w).framingPhase = 1 := by
+  change ringZpow q (writheWord (w ++ mirrorWord w)) = 1
+  rw [(writheWord_mirror_pair_eq_zero w).1, QOU.QInteger.ringZpow_zero]
+
+end CPEvenRing
+
+/-- **Strict exclusion of $\theta_{\mathrm{top}} = \pi$ at an ordered substrate $q > 0$, $q \ne 1$**,
+    over an ordered commutative ring with `bar q · q = 1`: `IsCPEven (q ^ m)` holds iff $m = 0$,
+    which forces $q^m = +1$ and rules out $q^m = -1$; a single unpaired $T(2,9)$ tube ($m = 9$) is
+    not CP-even. Signed powers through the ring inverse. -/
+theorem cpEven_zpow_iff_zero_and_ne_neg_one
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [BarInvolution K]
+    {q : K} (hq_pos : 0 < q) (hq_ne_one : q ≠ 1) (hbarq : BarInvolution.bar q * q = 1) (m : ℤ) :
+    (IsCPEven (ringZpow q m) ↔ m = 0) ∧
+    (IsCPEven (ringZpow q m) → ringZpow q m = 1 ∧ ringZpow q m ≠ -1) ∧
+    ¬ IsCPEven (ringZpow q (writheWord t29GluonBraidWord)) := by
+  have hu : IsUnit q := isUnit_of_mul_eq_one q _ (by rw [mul_comm]; exact hbarq)
+  have hqi : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hu
+  have hi_pos : 0 < Ring.inverse q := inverse_pos_of_pos hq_pos hu
+  have hi_ne_one : Ring.inverse q ≠ 1 := by
+    intro h; apply hq_ne_one; rw [h, mul_one] at hqi; exact hqi
+  have hpow_ne : ∀ {x : K}, 0 < x → x ≠ 1 → ∀ {n : ℕ}, n ≠ 0 → x ^ n ≠ 1 := by
+    intro x hx0 hx1 n hn h
+    rcases lt_or_gt_of_ne hx1 with hlt | hgt
+    · exact absurd h (ne_of_lt (pow_lt_one₀ hx0.le hlt hn))
+    · exact absurd h (ne_of_gt (one_lt_pow₀ hgt hn))
+  have hzpow_eq_one_iff : ∀ k : ℤ, ringZpow q k = 1 ↔ k = 0 := by
+    intro k
+    constructor
+    · intro hk
+      unfold ringZpow at hk
+      split_ifs at hk with h0
+      · by_contra hne
+        exact hpow_ne hq_pos hq_ne_one (n := k.toNat) (by omega) hk
+      · exact absurd hk (hpow_ne hi_pos hi_ne_one (n := (-k).toNat) (by omega))
+    · rintro rfl
+      exact QOU.QInteger.ringZpow_zero q
+  have hiff : IsCPEven (ringZpow q m) ↔ m = 0 := by
+    rw [cpEven_zpow_iff hbarq m, hzpow_eq_one_iff (2 * m)]
+    omega
+  refine ⟨hiff, ?_, ?_⟩
+  · intro hcp
+    have hm0 : m = 0 := hiff.mp hcp
+    subst hm0
+    rw [QOU.QInteger.ringZpow_zero]
+    refine ⟨rfl, ?_⟩
+    intro h
+    have : (0 : K) < 1 := one_pos
+    linarith
+  · rw [substrate_and_gluon_writhe_identities.2.2.1, cpEven_zpow_iff hbarq 9,
+      hzpow_eq_one_iff (2 * 9)]
+    omega
+
+/-- **The Markov step at $q = 2$, without fractions**: $21\,z_3(2) = 32$ over any commutative ring
+    in which $2$ and $21$ are units (the former field statement read $z_3(2) = 32/21$). -/
+theorem markovZ3_two {R : Type*} [CommRing R] (h2 : IsUnit (2 : R)) (h21 : IsUnit (21 : R)) :
+    21 * markovZ3 (2 : R) = 32 := by
+  have hi2 : 2 * Ring.inverse (2 : R) = 1 := Ring.mul_inverse_cancel _ h2
+  have hden4 : markovZ3Den (2 : R) * 4 = 21 := by
+    rw [markovZ3Den]; linear_combination (2 * Ring.inverse (2 : R) + 1) * hi2
+  have hdu : IsUnit (markovZ3Den (2 : R)) := by
+    rw [← hden4] at h21; exact isUnit_of_mul_isUnit_left h21
+  have hz := markovZ3_mul_den hdu
+  calc 21 * markovZ3 (2 : R) = markovZ3 (2 : R) * markovZ3Den 2 * 4 := by
+        rw [← hden4]; ring
+    _ = 32 := by rw [hz]; norm_num
 
 end QOU.StandardModel.StrongCPWritheCancellationAndStringTension

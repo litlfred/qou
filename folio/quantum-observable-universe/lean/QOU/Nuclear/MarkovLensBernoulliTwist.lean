@@ -77,6 +77,7 @@ theorem bernoulli_neutron_weight (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) 
     rhoD q * (1 - rhoD q) ^ 2 = q⁻¹ / qd2 q ^ 3 := by
   have h1 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
   unfold rhoD qd2
+  rw [Ring.inverse_eq_inv']
   field_simp
   ring
 
@@ -84,6 +85,7 @@ theorem bernoulli_proton_weight (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     rhoD q ^ 2 * (1 - rhoD q) = q / qd2 q ^ 3 := by
   have h1 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
   unfold rhoD qd2
+  rw [Ring.inverse_eq_inv']
   field_simp
   ring
 
@@ -94,6 +96,7 @@ theorem epsN_sub_epsP_eq_bernoulli (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0
       rhoD q * (1 - rhoD q) ^ 2 * trace Mn - rhoD q ^ 2 * (1 - rhoD q) * trace Mp := by
   rw [bernoulli_neutron_weight q hq hq2, bernoulli_proton_weight q hq hq2]
   unfold epsN epsP
+  simp only [Ring.inverse_eq_inv']
   ring
 
 theorem epsFlavourV3_eq_bernoulli (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
@@ -114,7 +117,7 @@ full-space functional `Tr(K^{⊗3}Δ³[E,F]·M)/[2]³` is `fullEF`. -/
 def qint3 (q : R) : R := q ^ 2 + 1 + q⁻¹ ^ 2
 
 /-- `Σ_N μ_{ρ_D}(N)[2N−3]_q t_N`, with `μ_{ρ_D}(N) = q^{2N−3}/[2]³` (sector weights). -/
-def fullEF (q t₀ t₁ t₂ t₃ : R) : R :=
+noncomputable def fullEF (q t₀ t₁ t₂ t₃ : R) : R :=
   (q⁻¹ ^ 3 * (-qint3 q) * t₀ + q⁻¹ * (-1) * t₁ + q * 1 * t₂ + q ^ 3 * qint3 q * t₃) / qd2 q ^ 3
 
 /-- On the nucleon sectors (`2T₃ = ±1`) the symmetry `[E,F]` is the isospin sign, so the full
@@ -225,7 +228,7 @@ def siteLaw (q : R) : Bool → R
 theorem siteLaw_eq_kWeight_div (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (b : Bool) :
     siteLaw q b = kWeight q b / qd2 q := by
   have h1 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  cases b <;> simp only [siteLaw, kWeight, rhoD, qd2] <;> field_simp <;> ring
+  cases b <;> simp only [siteLaw, kWeight, rhoD, qd2, Ring.inverse_eq_inv'] <;> field_simp <;> ring
 
 /-- `n` sites: the product measure of a configuration is its `K^{⊗n}` weight over `[2]^n`. -/
 theorem configLaw_eq_pivotal (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) {n : ℕ}

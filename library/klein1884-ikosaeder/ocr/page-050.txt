@@ -1,0 +1,60 @@
+1,2. Einführung von = + iy. 4
+d’ = — aa’ — bb’ — cc’ +dd'
+
+= eosy- sin-.
+Nun hat die Operation ST (wie ein Blick auf die Figur des Ikosaeders
+zeigt) die Periode 3, es muss also d” mit + cos 7 -=+, überein-
+stimmen. Wir gewinnen somit, wenn wir noch en Anss cos y
+positiv sein soll:
+
+PL. 1
+csy-ing=y;
+
+oder, wenn wir wiederum die Einheitswurzel & einführen und berück-
+sichtigen, dass
+
+E-NE—-)=e+t—2— = Y5
+
+ist: 4
+cos y— IE
+ivs ’
+und hieraus, wieder unter Annahme des positiven Vorzeichens:
+o 28
+sin y = —
+eye
+
+Wir tragen nunmehr diese Werthe in die eben gegebenen Ausdrücke
+a, b, c, d ein und greifen übrigens auf die Formeln (16) zurück. Dann
+haben wir schliesslich für die beiden homogenen Substitutionen, welche der
+Drehung T enisprechen:
+
+VEs-Fe-Nar@-9)2
+=-+e@- Nat )%:
+Aus (24), (26) bilden wir jetzt sofort die gesammten Ikosaeder-
+
+substitutionen. Wir brauchen uns nur zu erinnern, dass wir früher
+die Ikosaederdrehungen in folgende Tabelle gebracht haben:
+
+Se, HU, TS, SETSU, (u, v=0,1, 2,3, 4).
+Dementsprechend erhalten wir für die „120 homogenen Ikosaedersub-
+stitutionen:
+
+(26)
+
+ur 3
+‚Su: e =+etn,
+
+hen
+
+u =T+er.n,
+y=the".2;
+
+ED sur [Va (le N) +) Er),
+Vak Herten)
+
+SHTSHU: v5: Eu = &r (+(& _ &) ) du "A +(e NER),
+VW dt (le Nr te NEM).
+
++#®
++#
+

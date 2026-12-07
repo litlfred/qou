@@ -10,6 +10,112 @@
     "publisher": "NIST",
     "primaryUrl": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
     "obtainedFrom": "SciPy 1.18.1 (PyPI), scipy/constants/_codata.py, block txt2018: SciPy's verbatim embed of NIST's allascii table; physics.nist.gov itself is blocked by this session's network policy",
+    "access": {
+      "$schema": "folio-remote-access/v1",
+      "authority": {
+        "name": "NIST Fundamental Physical Constants",
+        "homepage": "https://physics.nist.gov/cuu/Constants/"
+      },
+      "edition": {
+        "label": "CODATA 2018",
+        "citation": "E. Tiesinga, P.J. Mohr, D.B. Newell, B.N. Taylor, CODATA recommended values of the fundamental physical constants: 2018, Rev. Mod. Phys. 93, 025010 (2021)"
+      },
+      "locator": {
+        "primaryUrl": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+        "transport": "package-distribution",
+        "via": {
+          "kind": "pypi",
+          "name": "scipy",
+          "version": "1.18.1",
+          "path": "scipy/constants/_codata.py",
+          "fileSha256": "998eed721f0c84b23385c4a4e5436a79a0b6a4a3caf212e28b8fa9a440bc5c58",
+          "reason": "physics.nist.gov is blocked by the ingesting session's network policy; the NIST address serves the latest edition only, so an older edition needs a versioned copy anyway"
+        }
+      },
+      "retrieval": {
+        "retrievedAt": null,
+        "retrievedAtReason": "not recorded at ingestion (2026-12-05): the commit history shows the file arrived then, not when the authority was asked; no date is invented",
+        "tool": "python3 + scipy (import scipy.constants._codata; the txt2018 block)"
+      },
+      "integrity": {
+        "sha256": "cbfbb57fd60b4b9db3065b9bd5fa99d07a67000f8178785bea6e2aeebf618b5c",
+        "bytes": 39294
+      },
+      "terms": {
+        "file": "library/codata-2018/licence.json",
+        "status": "stated",
+        "citationRequirement": "attribute NIST (U.S. Department of Commerce) as the source: see licence.json `attribution`"
+      },
+      "format": {
+        "id": "fixed-width",
+        "layoutKind": "column-slices",
+        "headerLines": 0,
+        "layout": "quantity = chars 0-60; value = chars 60-85 (spaces inside digits removed; '...' marks a truncated value); uncertainty = chars 85-110 ('(exact)' for defined constants); unit = chars 110-end"
+      },
+      "selection": {
+        "language": "all",
+        "expectedRows": 354,
+        "rationale": "the whole published table: a reference table is taken whole so that no row is chosen for its value"
+      },
+      "transform": {
+        "tool": "scripts/ingest-reference-datasets.py",
+        "valueRule": "decimal-strings"
+      },
+      "output": {
+        "values": "library/codata-2018/values.json",
+        "tabular": "library/codata-2018/tabular.jsonld",
+        "rows": 354
+      },
+      "checks": [
+        {
+          "id": "hash-matches-source",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "sha256 of the txt2018 block as embedded in scipy 1.18.1 equals source.sha256 (recomputed on every ingest run)"
+        },
+        {
+          "id": "rerun-reproduces-record",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "python3 scripts/ingest-reference-datasets.py --check regenerates every file of the entry from the source and compares byte for byte"
+        },
+        {
+          "id": "row-count-matches-selection",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "354 rows parsed from the source equal the 354 in values.json and in the tabular sheet"
+        },
+        {
+          "id": "terms-recorded",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "licence.json present and in check-source-licence's shape"
+        },
+        {
+          "id": "no-float-in-values",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "every value is a decimal string as the source prints it; the ingest script never constructs a float for a value"
+        },
+        {
+          "id": "record-schema-valid",
+          "ran": false,
+          "evidence": "folio-tabular-records/v1 and folio-remote-access/v1 validators need the composed checkout; folio-remote-access/v1 was validated with its own test copy only"
+        },
+        {
+          "id": "blind-round-trip",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "a blind checker given only the entry directory reconstructed the source, route, selection, terms and field meanings; see the audit doc for round 1 (gaps found) and round 2"
+        }
+      ]
+    },
     "mtime": null,
     "mimetype_sniffed": null,
     "mimetype_source": "unrecognised"
@@ -35,8 +141,19 @@
     "Uncertainty",
     "Unit"
   ],
-  "narrative": {
-    "text": null,
-    "state": "not-authored"
-  }
+  "narrative": [
+    {
+      "text": "CODATA 2018 recommended values of the fundamental physical constants, one row per quantity of NIST's allascii table. Fields: `quantity` (NIST's words), `value` (decimal text as printed, with the '...' that NIST prints on truncated values removed and `truncated: true` set), `uncertainty` (standard uncertainty in the unit of the value, absent for exact constants, which carry `exact: true`), `unit` (null for dimensionless quantities). `exact` and `truncated` are independent flags: a defined constant whose decimal expansion NIST prints cut off with '...' (e.g. atomic unit of action) is both; a value with no '...' in the source has no `truncated` field. Units are NIST's text. Values are decimal strings and are never converted to floating point. The NIST address serves only the latest edition, so this edition was read from a versioned copy (see the access record).",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "agent",
+        "id": "claude-code",
+        "model": "claude-sonnet-5-5",
+        "date": "2026-12-06",
+        "skill": "remote-data-access"
+      },
+      "drafted_at": "2026-12-06"
+    }
+  ]
 }

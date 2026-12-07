@@ -1,0 +1,32 @@
+238 II, 4, Das Problem der A.
+
+Indem wir sie mit (49) vergleichen, kommt schliesslich:
+
+2=—YVA-—2P.: Be
+_— 22 2
+(59) A=H+VAG + Pin
+2 Sh
+n—=— VA — Pain
+
+wo wir uns für P, den Werth (57) eingetragen denken.
+
+Wir können die hiermit gegebene Auflösungsmethode, wenn wir
+noch einmal den Entwickelungsgang des vorigen Kapitels heranziehen
+wollen, mannigfach modificiren. Man substituire beispielsweise in (59)
+statt P, die Grösse e, (55), worauf die A nur von YA, g, und A,:A,
+abhängen, berechne sodann, indem man diese drei Grössen als beliebig
+gegeben ansieht, das zugehörige Problem der A und vergleiche dasselbe
+mit dem vorgegebenen Probleme. Man erhält so für ge, und Z, (53)
+Bestimmungsgleichungen, die zur wirklichen Berechnung derselben
+verwandt werden können. Auch können wir, wie wir es im vorigen
+Kapitel thaten, jeden Schritt der Auflösungsmethode geometrisch
+deuten. Indem ich alle diese Dinge dem Leser überlasse, betone ich
+zum Schlusse noch das Auftreten von YA. Im Sinne unserer früheren
+Ausdrucksweise ist dies eine accessorische Irrationalität, d.h. eine solche,
+welche in den zu berechnenden Grössen A,, A,, A, nicht rational ist*).
+Wir werden bald sehen, dass eine derartige Irrationalität in der That
+nicht zu vermeiden ist, wenn anders wir das Problem der A auf eine
+Ikosaedergleichung zurückführen wollen.
+
+*) In analogem Sinne überträgt sich der Begriff der accessorischen Irrationa-
+lität auf Formenprobleme überhaupt.

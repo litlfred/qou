@@ -1,0 +1,50 @@
+unserer Fundamentalaufgaben. 9
+
+Wenn wir also in Formel (3) statt R irgend eine Wurzel R; sub-
+stituiren, so wird R’ gleich einer anderen Wurzel R,; werden. Aber
+statt A, können wir schreiben Yı(R,), statt Z; %,(R,). Daher ist: ,
+
+%(R,) = bidı(R,)
+und also überhaupt:
+= dbida,
+sofern wir nämlich von den Veränderungen absehen, die an dem ein-
+zelnen dieser Ausdrücke mit Hülfe der für die R; geltenden Galois’schen
+Gleichung angebracht werden können. In diesem Sinne haben wir:
+
+Die N rationalen Transformationen (8) bilden eine Gruppe.
+
+Wir fragen, wie diese Gruppe mit der Galois’schen Gruppe F zu-
+sammenhängt. Ersetzen wir in den Formeln (2) das R, rechter Hand
+der Reihe nach durch K,, R,,--- Iy-ı, so erhalten wir linker Hand,
+dem gerade Gesagten zufolge, die Wurzeln R; jedesmal in umgeänderter
+Reihenfolge wieder. Wir bekommen also N verschiedene Anordnungen
+der R, und nun ist die Behauptung, dass diejenigen N Vertauschunyen,
+durch welche diese Anordnungen aus der ursprünglichen Anordnung her-
+vorgehen, genau die Gruppe T ausmachen. Wir werden zu dem Zwecke
+zeigen, dass eine rationale Function der It:
+
+FR, Ru, Bn-ı),
+
+welche ungeändert bleibt, wenn man die Aufeinanderfolge R,, RB, "By ı
+durch eine beliebige der anderen N in Rede stehenden Anordnungen
+ersetzt, rational bekanut ist. In der That, jede rationale Function der R;
+kann vermöge (2) in die Gestalt zusammengezogen werden: ® (I,). Wenn
+nun F die erwähnten Umstellungen zulässt, so wird es ebensowohl
+gleich ® (R,), gleich ® (R,) etc. sein, unter ® jedesmal dieselbe ratio-
+nale Function verstanden. Daher ist auch:
+
+++ Rn),
+
+also F' gleich einer symmetrischen Funetion, und daher in der That
+rational zu berechnen, wie behauptet wurde.
+
+Die somit gefundene Beziehung zwischen T und der Gruppe der
+Transformationen (8) wollen wir noch näher erforschen. Setzen wir
+in (2) rechter Hand statt R, R;, so tritt linker Hand an erster Stelle
+ebenfalls R; auf. Wir erhalten also diejenige Reihenfolge der BR,
+welche aus der ursprünglichen durch die Operation 8, von T_hervor-
+geht. Indem wir jetzt statt A; (rechter Hand) durchweg %r (R,)
+schreiben, können wir folgendermassen sagen:
+
+Die Operation S; ist diejenige, welche wi (R,) @= 0, 1," (N—D)
+durch pr (R,) ersetet.

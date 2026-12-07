@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring
+import QOU.Nuclear.FiveTwoPairConj
 
 /-!
 # `∂V/∂y = 0` at the pair — pinning `k = 0` by an argument bound
@@ -185,123 +186,17 @@ theorem arg_mem_Ico_of_re_nonpos {y : ℂ} (hre : y.re ≤ 0) (him : 0 < y.im) :
     · exact absurd (Complex.arg_eq_pi_iff.1 h).2 (ne_of_gt him)
 
 
-/-! ## The four regime bounds
+/-! ## The four regime bounds: moved to Core
 
-Each concludes `|argSum x y| < 2π`, which `dVdy_eq_zero_of_argSum_bound` turns
-into `∂V/∂y = 0`. All four are stated for a root with `Im y > 0`; the conjugate
-branch follows by conjugation (Route 38 G14) rather than by mirroring the
-individual inequalities, which does **not** work — see the module docstring. -/
-
-private theorem one_sub_im (z : ℂ) : ((1 : ℂ) - z).im = -z.im := by
-  simp [Complex.sub_im]
-
-private theorem one_sub_re (z : ℂ) : ((1 : ℂ) - z).re = 1 - z.re := by
-  simp [Complex.sub_re]
-
-/-- **Regime 1 — `Re y > 0`.** On the arc this forces `cos φ > 0`, and then every
-term of `Im(x·y) = cos φ·Im y + sin φ·Re y` carries the sign of `Im y`, so
-`arg(1−x·y) < 0`. That is exactly where `im_mul_Ypair_fst_neg` fails (Route 38
-G3): the failure supplies the bound. Interval `(−3π/2, 2π)`. -/
-theorem abs_argSum_lt_of_re_pos {x y : ℂ} (hy1 : y.re < 1) (hyim : 0 < y.im)
-    (hyre : 0 < y.re) (hmul : 0 < (x * y).im) (hdiv : 0 < (y / x).im) :
-    |argSum x y| < 2 * Real.pi := by
-  obtain ⟨hA1, hA2⟩ := arg_one_sub_mem hy1 hyim
-  obtain ⟨ha11, ha12⟩ := arg_mem_neg (z := 1 - x * y) (by rw [one_sub_im]; linarith)
-  obtain ⟨ha21, ha22⟩ := arg_mem_neg (z := 1 - y / x) (by rw [one_sub_im]; linarith)
-  obtain ⟨hy1', hy2'⟩ := arg_mem_Ioo_of_re_pos hyre hyim
-  have hC := two_pi_sub_two_arg hyim
-  have hpi := Real.pi_pos
-  rw [abs_lt]
-  constructor <;> · simp only [argSum]; linarith
-
-/-- **Regime 2 — `Re y ≤ 0` and `cos φ ≤ 0`.** Both terms of `Im(x·y)` now flip,
-so `arg(1−x·y) ≥ 0` instead. Interval `(−3π/2, 2π)`; the upper end is reached only
-if `arg(1−y) = 0`, which `Im y > 0` forbids. -/
-theorem abs_argSum_lt_of_im_mul_nonpos {x y : ℂ} (hy1 : y.re < 1) (hyim : 0 < y.im)
-    (hyre : y.re ≤ 0) (hmul : (x * y).im ≤ 0) (hdiv : 0 < (y / x).im) :
-    |argSum x y| < 2 * Real.pi := by
-  obtain ⟨hA1, hA2⟩ := arg_one_sub_mem hy1 hyim
-  obtain ⟨ha11, ha12⟩ := arg_mem_nonneg (z := 1 - x * y) (by rw [one_sub_im]; linarith)
-  obtain ⟨ha21, ha22⟩ := arg_mem_neg (z := 1 - y / x) (by rw [one_sub_im]; linarith)
-  obtain ⟨hy1', hy2'⟩ := arg_mem_Ico_of_re_nonpos hyre hyim
-  have hC := two_pi_sub_two_arg hyim
-  have hpi := Real.pi_pos
-  rw [abs_lt]
-  constructor <;> · simp only [argSum]; linarith
-
-/-- **Regime 3a — `Re(x·y) ≤ 0`.** Neither `Im`-sign argument applies here; the
-missing `π/2` comes from `Re(1 − x·y) ≥ 1 > 0` instead. Interval `(−2π, 3π/2)`. -/
-theorem abs_argSum_lt_of_re_mul_nonpos {x y : ℂ} (hy1 : y.re < 1) (hyim : 0 < y.im)
-    (hyre : y.re ≤ 0) (hmul : (x * y).re ≤ 0) (hdiv : 0 < (y / x).im) :
-    |argSum x y| < 2 * Real.pi := by
-  obtain ⟨hA1, hA2⟩ := arg_one_sub_mem hy1 hyim
-  have ha1 : |((1 : ℂ) - x * y).arg| < Real.pi / 2 :=
-    abs_arg_lt_of_re_pos (by rw [one_sub_re]; linarith)
-  rw [abs_lt] at ha1
-  obtain ⟨ha11, ha12⟩ := ha1
-  obtain ⟨ha21, ha22⟩ := arg_mem_neg (z := 1 - y / x) (by rw [one_sub_im]; linarith)
-  obtain ⟨hy1', hy2'⟩ := arg_mem_Ico_of_re_nonpos hyre hyim
-  have hC := two_pi_sub_two_arg hyim
-  have hpi := Real.pi_pos
-  rw [abs_lt]
-  constructor <;> · simp only [argSum]; linarith
-
-/-- **Regime 3b — `Re(y/x) ≤ 0`,** the other half of regime 3. Which of the two
-factors has non-positive real part is not determined by
-`Re(x·y) + Re(y/x) = 2cos φ·Re y ≤ 0`, and does not need to be: the bound is
-symmetric in them. Interval `(−2π, 2π)`. -/
-theorem abs_argSum_lt_of_re_div_nonpos {x y : ℂ} (hy1 : y.re < 1) (hyim : 0 < y.im)
-    (hyre : y.re ≤ 0) (hdivre : (y / x).re ≤ 0) (hdiv : 0 < (y / x).im) :
-    |argSum x y| < 2 * Real.pi := by
-  obtain ⟨hA1, hA2⟩ := arg_one_sub_mem hy1 hyim
-  have ha11 : -Real.pi < ((1 : ℂ) - x * y).arg := Complex.neg_pi_lt_arg _
-  have ha12 : ((1 : ℂ) - x * y).arg ≤ Real.pi := Complex.arg_le_pi _
-  have ha2 : |((1 : ℂ) - y / x).arg| < Real.pi / 2 :=
-    abs_arg_lt_of_re_pos (by rw [one_sub_re]; linarith)
-  rw [abs_lt] at ha2
-  obtain ⟨ha21, _⟩ := ha2
-  have ha22 : ((1 : ℂ) - y / x).arg < 0 :=
-    (arg_mem_neg (z := 1 - y / x) (by rw [one_sub_im]; linarith)).2
-  obtain ⟨hy1', hy2'⟩ := arg_mem_Ico_of_re_nonpos hyre hyim
-  have hC := two_pi_sub_two_arg hyim
-  have hpi := Real.pi_pos
-  rw [abs_lt]
-  constructor <;> · simp only [argSum]; linarith
-
-/-- **Regime 4 — the real pair.** Past the discriminant crossing both pair roots
-are real and **negative**, so `arg(1−y) = 0` and `arg(−y) = 0` outright and the
-whole quantity collapses to `arg(1−x·y) + arg(1−y/x)`, inside `(−π, π)` by the two
-`Im` signs.
-
-⚠ This is the regime that needs `sin φ > 0`, through `hmul`/`hdiv`, and it is the
-one that breaks at `φ = π`: there `Im(x·y) = 0`, both arguments are `π`, and
-`argSum = 2π` (Route 38 G15). -/
-theorem abs_argSum_lt_of_real_neg {x y : ℂ} (hyim : y.im = 0) (hyre : y.re < 0)
-    (hmul : (x * y).im < 0) (hdiv : 0 < (y / x).im) :
-    |argSum x y| < 2 * Real.pi := by
-  have hA : ((1 : ℂ) - y).arg = 0 := by
-    refine Complex.arg_eq_zero_iff.2 ⟨?_, ?_⟩
-    · rw [one_sub_re]; linarith
-    · rw [one_sub_im, hyim]; ring
-  have hC : (-y).arg = 0 := by
-    refine Complex.arg_eq_zero_iff.2 ⟨?_, ?_⟩
-    · simp [Complex.neg_re]; linarith
-    · simp [Complex.neg_im, hyim]
-  obtain ⟨ha11, ha12⟩ := arg_mem_pos (z := 1 - x * y) (by rw [one_sub_im]; linarith)
-  obtain ⟨ha21, ha22⟩ := arg_mem_neg (z := 1 - y / x) (by rw [one_sub_im]; linarith)
-  have hpi := Real.pi_pos
-  rw [abs_lt]
-  constructor <;> · simp only [argSum, hA, hC]; linarith
-
-/-- **Regime 3, as one statement.** `Re(x·y) + Re(y/x) = 2cos φ·Re y ≤ 0` gives
-the disjunction; either side lands inside `(−2π, 2π)`. -/
-theorem abs_argSum_lt_of_re_mul_or_div_nonpos {x y : ℂ} (hy1 : y.re < 1)
-    (hyim : 0 < y.im) (hyre : y.re ≤ 0)
-    (hor : (x * y).re ≤ 0 ∨ (y / x).re ≤ 0) (hdiv : 0 < (y / x).im) :
-    |argSum x y| < 2 * Real.pi := by
-  rcases hor with h | h
-  · exact abs_argSum_lt_of_re_mul_nonpos hy1 hyim hyre h hdiv
-  · exact abs_argSum_lt_of_re_div_nonpos hy1 hyim hyre h hdiv
+Owner card 2026-12-07, *"Yes, retire to fsh-guts and rewire"*. The regime bounds
+`abs_argSum_lt_of_re_pos`, `abs_argSum_lt_of_im_mul_nonpos`, `abs_argSum_lt_of_re_mul_nonpos`,
+`abs_argSum_lt_of_re_div_nonpos`, `abs_argSum_lt_of_re_mul_or_div_nonpos` and
+`abs_argSum_lt_of_real_neg` were order arithmetic on `arg`. They now live in Core over an abstract
+argument, `QOU.QuantumGroup.CayleyBranchCuts.argSumθ_bound_*` (`QOU/QuantumGroup/CayleyArgWrap.lean`),
+and are used here through the single archimedean step `arg_argLike`. With
+`wraps_cancel_iff_bound`, each bound is exactly the cancellation of the three integer wraps
+of `argSum_eq_wraps`. The file before the move is on the fsh-guts branch at
+`fsh-guts/deprecated/lean/QOU/Transcendental/Nuclear/FiveTwoPairSaddle.lean` (2c7743b10). -/
 
 /-! ## The conjugate branch, for free
 
@@ -324,40 +219,6 @@ error that matters here. Each is discharged from `notCut` at the call site:
 private theorem conj_ne_pi_aux {z : ℂ} (h : z.arg ≠ Real.pi) :
     ((starRingEnd ℂ) z).arg = -z.arg := by
   rw [Complex.arg_conj, if_neg h]
-
-theorem conj_eq_inv_of_unit {x : ℂ} (hx : x.re ^ 2 + x.im ^ 2 = 1) :
-    (starRingEnd ℂ) x = x⁻¹ := by
-  have hx0 : x ≠ 0 := by
-    intro hz
-    rw [hz] at hx
-    simp at hx
-  have hns : Complex.normSq x = 1 := by
-    simp only [Complex.normSq_apply]
-    nlinarith [hx]
-  field_simp
-  rw [mul_comm, Complex.mul_conj]
-  exact_mod_cast hns
-
-/-- On `|x| = 1`, conjugation **swaps** the two mixed arguments. This is the one
-fact the second branch rests on, and it is why mirroring the inequalities
-branch-by-branch fails. -/
-theorem one_sub_mul_conj {x y : ℂ} (hx : x.re ^ 2 + x.im ^ 2 = 1) :
-    (1 : ℂ) - x * (starRingEnd ℂ) y = (starRingEnd ℂ) ((1 : ℂ) - y / x) := by
-  have hx0 : x ≠ 0 := by
-    intro hz
-    rw [hz] at hx
-    simp at hx
-  rw [map_sub, map_one, map_div₀, conj_eq_inv_of_unit hx]
-  field_simp
-
-theorem one_sub_div_conj {x y : ℂ} (hx : x.re ^ 2 + x.im ^ 2 = 1) :
-    (1 : ℂ) - (starRingEnd ℂ) y / x = (starRingEnd ℂ) ((1 : ℂ) - x * y) := by
-  have hx0 : x ≠ 0 := by
-    intro hz
-    rw [hz] at hx
-    simp at hx
-  rw [map_sub, map_one, map_mul, conj_eq_inv_of_unit hx]
-  field_simp
 
 theorem argSum_conj {x y : ℂ} (hx : x.re ^ 2 + x.im ^ 2 = 1)
     (h1 : ((1 : ℂ) - y).arg ≠ Real.pi) (h2 : ((1 : ℂ) - x * y).arg ≠ Real.pi)

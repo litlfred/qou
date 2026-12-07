@@ -1,0 +1,50 @@
+unserer Fundamentalaufgaben. 87
+
+weise die verschiedenen Gleichungen betrachten können, die durch
+Nullsetzen der einzelnen Factoren entstehen.
+
+Wir wählen nunmehr irgend eine rationale Function der Wurzeln
+®, R,, welche nicht bei allen Vertauschungen von G ungeändert bleibt,
+also nieht rational bekannt ist, wohl aber bei einigen Vertauschungen
+ungeändert bleiben kann, deren mean gleich v sei und die eine Gruppe
+9, bilden mögen. Bei En Vertauschungen von G nimmt R, im Ganzen
+
+N
+= n' verschiedene Werthe an:
+
+Wir bilden sodann die Gleichung, von der diese verschiedenen Werthe
+abhängen:
+(E—-R)(R—-R):---- (R-R.-)=V0.
+
+So haben wir offenbar eine Gleichung gewonnen, deren Coefficienten
+rational bekannt sind; denn sie sind symmetrische Functionen der ver-
+schiedenen R und als solche bei den Vertauschungen von G invariant.
+Dies ist, was wir als Resolvente der vorgelegten Gleichung fix) = 0
+bezeichnen, und zwar, so oft es von Wichtigkeit wird, als rationale
+Resolvente, insofern von ihr eine rationale Funetion der x abhängt.
+
+Wir fragen nach der Gesammtheit der verschiedenartigen Itesol-
+venten, welche f(x) =0 besitzt. In dieser Hinsicht mögen wir voral)
+Folgendes festsetzen. Hätten wir statt Z, eine andere rationale Function
+der Wurzeln gewählt, welche gleichfalls zu 9, gehört, so würde sich
+diese nach dem Lagrange’schen Satze durch Z, und die bekannten
+Grössen rational ausdrücken lassen, die neue Resolvente würde sich also
+aus der früheren (und ebenso die frühere Resolvente aus der neuen) durch
+rationale Transformation ergeben. Wir wollen verabreden, dass wir
+zwei derartige Resolventen bei der allgemeinen hier zu gebenden Ueber-
+sicht überhaupt als identisch erachten werden. Dann gehört also zu
+jeder Gruppe g, immer nur eine entsprechende Resolvente.
+
+Aber dieselbe Resowente erwächst auch, wem wir statt g, von ge-
+wissen anderen Untergruppen ausgehen. In der That, statt'mit der Wurzel It,
+zu beginnen, können wir beim Aufbau der Resolvente ebensowohl eine
+
+der anderen Wurzeln R,, R,,---- voranstellen. Dann treten an Stelle
+von 9, diejenigen Gruppen von Vertauschungen der &, welche her.
+R,, R,,--- ungeändert lassen, und die wir mit 9,, 99, *-- bezeichnen
+
+wollen. Wir fragen, wie diese g; mit dem ursprünglichen g, zusammen-
+hängen. Es sei $; eine derjenigen Vertauschungen der x,"durch
+welche R; in R, übergeht; die Gesammtheit derartiger Vertauschungen
+wird dann durch $;70 gegeben sein, unter 7% der Reihe nach jede
+beliebige Vertauschung von g, verstanden.- Nun eombiniren wir mit

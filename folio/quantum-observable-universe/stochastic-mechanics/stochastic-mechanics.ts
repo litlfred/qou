@@ -84,6 +84,7 @@ export default chapter({
         "classical-limit-functor-remark",
         "classical-limit-adelic-assembly",
         "quantum-gap-collapse",
+        "quantum-gap-collapse-proof",
         "classical-limit-obstruction",
         "classical-limit-obstruction-remark",
         "classical-limit-obstruction-properties",

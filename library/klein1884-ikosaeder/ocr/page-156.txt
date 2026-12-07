@@ -1,0 +1,62 @@
+II, 1. Historische Einleitung. 147
+
+Wir erwähnten gerade den Gedanken, die Modulargleichung selbst
+einer Tschirnhaustransformation zu unterwerfen. Dies ist in gewisser
+Form bereits von Jacobi geschehen, indem er neben die eigentlich
+sogenannte Modulargleichung (6) eine Reihe anderer Gleichungen
+(n + 1)" Grades stellte, welche dieselbe ersetzen können. Es kann
+hier nicht meine Absicht sein, eine rationelle und umfassende Theorie
+der unendlich vielen dabei in Betracht kommenden Gleichungen mitzu-
+theilen*). Wir müssen einzig eines besonders wichtigen Resultates
+gedenken, welches Jacobi bereits 1829 in seinen Notices sur les
+fonctions elliptiques aufgestellt hat**). Jacobi betrachtet dort statt der
+Modulargleichung die sogenannte Multiplicatorgleichung sowie andere mit
+derselben äquivalente Gleichungen, und findet, dass deren (n + 1) Wur-
+
+zelm sich in einfacher Weise mit Hülfe blos numerischer Irrationalitäten
+n 1
+2
+
+diese Bestandtheile mit A,, A,, :- An—ı bezeichnet und übrigens für
+2
+
+die Wurzeln z der in Betracht kommenden Gleichung die von Galois
+
+herrührenden Indices anwendet, bei geeigneter Fixirung der linker
+
+Hand auftretenden Quadratwurzeln:
+
+aus
+
+Bestandtheilen zusammensetzen. Man hat nämlich, wenn man
+
+vor Von nn
+
+(18) _ (3)
+VY»=Mht5sAt+EAt+ ee Au-ı
+" 2
+2in
+fürv—=0,1,:--m—1) unde=e*, so dass also zwischen den
+
+Yz folgende Relationen statt haben:
+.
+[Sys Von ® .n-Vas,
+(14) v .
+Zt Va=0,
+
+v
+n—1
+
+wo N jeden beliebigen der —
+
+‚ modulo n vorhandenen Nichtreste
+
+bedeuten soll. .
+Jacobi hat selbst die besondere Bedeutung seines Resultates her-
+vorgehoben, indem er seiner kurzen Mittheilung hinzusetzte: C’est un
+
+u) Man vergl. hierzu, was Modulargleichungen im engeren Sinne nn
+meine Entwickelungen: Zur Theorie der elliptischen Modulfunctionen in Bd. X
+der Math. Annalen (1879).
+
+**) Orelle’s Journal Bd. III, pag. 308, oder Werke, t. I, rag. Dot.

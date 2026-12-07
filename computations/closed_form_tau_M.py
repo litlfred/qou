@@ -130,6 +130,7 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
+from fractions import Fraction
 from pathlib import Path
 from typing import Literal
 
@@ -168,13 +169,13 @@ def markov_z(q: mp.mpf) -> mp.mpf:
     Registry: docs/coordination/trace-convention-registry.md.
     Forcing: docs/audits/2026-08-08-mass-fibre-dimension-forces-convention-d.md.
     """
-    q = mp.mpf(q)
+    q = q if isinstance(q, Fraction) else mp.mpf(q)  # an exact q stays exact (qou-sdx10)
     return q ** 3 / (q ** 2 + 1)
 
 
 def hecke_h(q: mp.mpf) -> mp.mpf:
     """Hecke skein parameter h(q) = q - q^{-1}."""
-    q = mp.mpf(q)
+    q = q if isinstance(q, Fraction) else mp.mpf(q)  # an exact q stays exact (qou-sdx10)
     return q - 1 / q
 
 
@@ -546,6 +547,24 @@ def compute_tau_M_nucleon_H3(
             f"compute_tau_M_nucleon_H3 requires dps >= 50 (got {dps}); "
             f"the character path is calibrated at 50+ dps."
         )
+
+    if isinstance(q_val, Fraction) and intra_order == "borromean":
+        # EXACT PATH (bean qou-sdx10; preregistered in
+        # docs/audits/2026-12-07-sdx10-interval-cut-design.md, addendum). At a rational q the
+        # H_3 Markov trace of the producer's word is a rational number: the Hecke algebra
+        # trace over Q (hecke_exact.Ring, convention D, z = q^3/(q^2+1), sigma^2 = h sigma + 1)
+        # in the letter format of atom_braid_word_3A. Same word, same convention, no
+        # characters and no working precision. Over Q(q):
+        #   tau_p = (q^4+1)(q^18 - 3q^16 + 7q^14 - 8q^12 + 10q^10 - 9q^8 + 10q^6 - 6q^4
+        #           + 3q^2 - 1) / (4 q^9 (q^2+1)^2)
+        #   tau_n = (q^4+1)(q^14 - 3q^12 + 4q^10 - 4q^8 + 5q^6 - 4q^4 + 3q^2 - 1) / (4 q^9)
+        # At the pinned q0 they agree with the 50-digit character pipeline to 49 digits
+        # (tau_p differs in the 50th digit: the old value's last digit is rounding).
+        from mass_at_3A_proper import atom_braid_word_3A
+        sys.path.insert(0, str(HERE / "probes" / "he4_closed_form"))
+        from hecke_exact import Ring
+        word = atom_braid_word_3A(*((1, 0) if nucleon == "p" else (0, 1)), q=q_val)
+        return Ring(q_val).tr(3, word)
 
     q_mp = mp.mpf(q_val)
     if intra_order == "borromean":
