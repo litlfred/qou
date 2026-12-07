@@ -51,3 +51,14 @@ Nothing new is decided here. The owner rulings stand (00:50Z: derive one shared 
 - Proved: one length (§1), no tower nuclear length (§2), the Planck-step reading implies 2m_π = 3ħ_q m_p (§4).
 - Conjecture, no instance: `PlanckStepNuclearLength`.
 - Open: a derivation of the Planck-step reading; the shared density coefficient (gap 6).
+
+## 7. Preregistered test of the Planck-step reading (owner card 17:10:51Z)
+
+Preregistration [`PREREGISTRATION.md`](../../computations/probes/nuclear_length_from_q0/PREREGISTRATION.md), committed alone before the test code (`b6fd6729e`). Code `t2_grid.py`, output `t2.out.txt`.
+
+- **D1 (corpus).** No block, Lean file or audit states that a lattice spacing is a Planck step times a Compton length, or that m_π is ħ_q times a baryon mass. The nearest items are `def:discrete-planck-step` (t_P = 1/ħ_q) and the Reeb-thermal audit's t_P(q₀) ≈ 10.09, neither about nuclei. As predicted: no corpus derivation.
+- **T1 (exactness): fails, as predicted.** (3/2)ħ_q m_p − m_π± = −0.122 MeV, 678σ. The reading is at most a leading-order relation.
+- **T2 (look-elsewhere, 4002 distinct readings c·q^j ħ_q^k [n]^l): the prediction of at least 3 other hits failed; there are 2.** Within the reading's own miss (8.7·10⁻⁴) of m_p/m_π± lie (3/5)·q/ħ_q at **1.5·10⁻⁴**, six times closer than the reading, and (5/2)·q⁻²/(ħ_q[3]_q) at 8.7·10⁻⁴. The reading under test sits at 8.75·10⁻⁴. So the match is not special: a grid of this size holds a closer reading with no structural motivation.
+- **T3 (scored rows, analytic).** The reading lengthens every nuclear length by 0.087 %, so it moves a 1/R term by −0.087 % and a 1/R² term by −0.17 %, below 0.1 point on every headline. The scored rows cannot test it.
+
+**Verdict.** The Planck-step reading has no corpus derivation, is not exact, and is not distinguished from look-alikes on a modest grid. It stays a conjecture with no instance (`PlanckStepNuclearLength`) and a recorded selection hazard. What is proved stands: one nuclear length (§1) and no tower nuclear length (§2). The nuclear length is recorded on the N-table as **N46**.
