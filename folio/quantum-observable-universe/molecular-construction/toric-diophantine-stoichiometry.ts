@@ -10,7 +10,7 @@ export default theorem({
   title:
     "Diophantine reaction kernel, Hess's law, toric binomials, and canonical stoichiometric circuits",
   lean: {
-    ref: "qou:QOU.Molecular.ToricStoichiometry.ker_cho_iff_zspan",
+    ref: "qou:QOU.Molecular.ToricStoichiometry.toric_diophantine_stoichiometry",
     validation: "not_checked",
   },
   uses: [

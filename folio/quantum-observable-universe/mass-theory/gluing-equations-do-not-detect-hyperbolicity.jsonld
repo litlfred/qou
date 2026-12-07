@@ -32,7 +32,7 @@
     "degenerate",
     "negative-control"
   ],
-  "leanRef": "qou:QOU.Knot.FlatTet.edge_equations_do_not_detect_hyperbolicity",
+  "leanRef": "qou:QOU.MassTheory.Backing.GluingEquationsDoNotDetectHyperbolicity.trefoil_flat_solution",
   "text": "gluing-equations-do-not-detect-hyperbolicity.md",
   "provenance": "authored"
 }
