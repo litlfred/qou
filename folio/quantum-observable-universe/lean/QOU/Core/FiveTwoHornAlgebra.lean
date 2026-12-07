@@ -2,7 +2,6 @@ import QOU.Core.KashaevLevelProduct
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
@@ -77,8 +76,7 @@ theorem le_of_sq_le {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (h : a ^ 2 ≤ b ^ 2) 
 theorem amp_reflect {N Si Sj Ri Rj : ℝ} (hN : N ≠ 0) (hSi : Si ≠ 0) (hSj : Sj ≠ 0)
     (hi : Si * Ri = N) (hj : Sj * Rj = N) :
     N ^ 2 / (Si * Sj ^ 2) = Ri * Rj ^ 2 / N := by
-  have ei : Ri = N / Si := by rw [eq_div_iff hSi, ← hi]; ring
-  have ej : Rj = N / Sj := by rw [eq_div_iff hSj, ← hj]; ring
-  rw [ei, ej]; field_simp
+  rw [div_eq_div_iff (mul_ne_zero hSi (pow_ne_zero 2 hSj)) hN]
+  linear_combination (-N ^ 2) * hi + (-(Si * Ri) * (N + Sj * Rj)) * hj
 
 end QOU.Core.FiveTwoHornAlgebra

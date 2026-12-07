@@ -1,11 +1,12 @@
 """Four preregistered literature-lead tests (see PREREGISTRATION.md). mpmath only."""
+from qou_substrate.constants import Q_MP  # noqa: E402
 from mpmath import mp, mpf, matrix, eigsy, sqrt
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from itertools import combinations
 from fractions import Fraction
 import sys
 set_compute_dps(40)
-Q0 = mpf("1.1099785827513808")
+Q0 = Q_MP
 
 def qint(n, q):
     return n if q == 1 else (q**n - q**(-n)) / (q - 1/q)

@@ -1,30 +1,30 @@
 {
   "engine": "python-stdlib",
-  "computedAt": "2026-12-05T14:23:15.827485+00:00",
+  "computedAt": "2026-12-06T14:49:26.644060+00:00",
   "computation": "codata-truncation-audit",
   "scriptFile": "codata_truncation_audit.py",
   "description": "Hand-typed CODATA/substrate constants that are a short prefix of the canonical value, and so compute a different number. Separates that class from exact duplication, which is qou-46ke's original and much larger scope. Canonical values are read from codata_constants / q_parameter at run time, never typed here.",
   "min_shared_digits": 6,
-  "truncated_total": 82,
-  "truncated_files": 75,
-  "divergent_total": 58,
-  "divergent_files": 52,
+  "truncated_total": 81,
+  "truncated_files": 74,
+  "divergent_total": 55,
+  "divergent_files": 49,
   "rounded_total": 10,
   "rounded_files": 9,
-  "blocking_total": 150,
+  "blocking_total": 146,
   "by_constant": {
     "m_e": 12,
-    "q0": 56,
-    "q0_muon": 44,
+    "q0": 55,
+    "q0_muon": 43,
     "q0_muon_live": 10,
-    "B_2H": 10,
+    "B_2H": 8,
     "B_3He": 2,
     "B_4He": 7,
     "m_p": 7,
     "m_mu": 1,
     "m_n": 1
   },
-  "exact_duplicates": 362,
+  "exact_duplicates": 368,
   "declared_intentional": 6,
   "findings": [
     {
@@ -134,24 +134,6 @@
       "canonical": "1.1099785827513808075916690956107688798744991218736",
       "verdict": "DIVERGENT",
       "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/binding_depth_stratified_lr.py",
-      "line": 293,
-      "constant": "B_2H",
-      "literal": "2.22456607",
-      "canonical": "2.2245662",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_DEUTERON_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/binding_depth_stratified_rust.py",
-      "line": 201,
-      "constant": "B_2H",
-      "literal": "2.22456607",
-      "canonical": "2.2245662",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_DEUTERON_MEV_VALIDATION"
     },
     {
       "file": "computations/binding_row_length_stratification.py",
@@ -398,7 +380,7 @@
     },
     {
       "file": "computations/probes/aomega_o2_stokes_to_observable_mechanism.py",
-      "line": 70,
+      "line": 74,
       "constant": "q0",
       "literal": "1.1099785827513808",
       "canonical": "1.1099785827513808075916690956107688798744991218736",
@@ -649,15 +631,6 @@
       "use_instead": "q_parameter.q_muon_at()"
     },
     {
-      "file": "computations/probes/the_em_coupling_projection_block_cites_a_producer_that_leaves_no_witness_probe.py",
-      "line": 94,
-      "constant": "q0_muon",
-      "literal": "1.1099785955541805752815940796095093779932822799587",
-      "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
-      "verdict": "DIVERGENT",
-      "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
-    },
-    {
       "file": "computations/probes/the_gram_block_publishes_a_D_eigenvalue_no_pin_produces_probe.py",
       "line": 86,
       "constant": "q0_muon_live",
@@ -809,15 +782,6 @@
       "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
       "verdict": "DIVERGENT",
       "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
-    },
-    {
-      "file": "computations/qbeta/qbeta_c3_muon_anchor_codata_edition_attribution_probe.py",
-      "line": 164,
-      "constant": "q0",
-      "literal": "1.10997858",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
     },
     {
       "file": "computations/qbeta/qbeta_c3_qstar_k31_repin_probe.py",
@@ -1379,8 +1343,8 @@
     }
   ],
   "scriptHash": "a68397977099",
-  "scriptCommitSha": "3139d64f9bf84796deccb90175041213e140f2e4",
-  "commitSha": "15cf4837f45953604368ef5e6fd9d2e4fd3da793",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "commitSha": "cd5c338782a6471cda22c6915341cbbc469e31a9",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -14,7 +14,8 @@
   "kind": "lemma",
   "title": "Volume form from rigidity and symplectic self-duality",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-volume-from-rigidity"

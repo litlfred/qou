@@ -1,6 +1,8 @@
 """Levers on the charge-symmetric base (see PREREGISTRATION.md). mpmath only; shell term is the corpus float64-intentional one."""
+from qou_substrate.witness import _mpf_strict_json_default
 import sys, json, os, time
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import q0_stamped  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 COMP = os.path.normpath(os.path.join(HERE, "..", ".."))
 for p in (COMP, os.path.join(COMP, "substrate"), os.path.join(COMP, "..", "tools", "qou-substrate", "python"),
@@ -55,4 +57,4 @@ subsets = {"all": lambda r: True, "A16-60": lambda r: r[0] + r[1] >= 16, "A5-15"
 for k in trials:
     out["results"][k] = {s: stats([r for r in acc[k] if f(r)]) for s, f in subsets.items()}
     print(k, trials[k], out["results"][k]["all"], out["results"][k]["A16-60"], flush=True)
-json.dump(out, open(os.path.join(HERE, "symmetric-base-levers.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(out, 'proton'), open(os.path.join(HERE, "symmetric-base-levers.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

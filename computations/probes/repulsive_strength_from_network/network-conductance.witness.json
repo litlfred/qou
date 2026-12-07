@@ -39,5 +39,7 @@
   "N2_no_candidate_hits_both_d_for_one_kp": false,
   "N3_pleating_ratios_no_hit": true,
   "N4_fcc_max_below_10": true
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "pure graph-conductance combinatorics; never reads q0"
 }

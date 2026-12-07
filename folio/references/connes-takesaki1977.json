@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "connes-takesaki1977",
+  "type": "article-journal",
+  "title": "The flow of weights on factors of type III",
+  "author": [
+    {
+      "family": "Connes",
+      "given": "Alain"
+    },
+    {
+      "family": "Takesaki",
+      "given": "Masamichi"
+    }
+  ],
+  "container-title": "Tohoku Mathematical Journal",
+  "volume": "29",
+  "issue": "4",
+  "page": "473-575",
+  "issued": {
+    "date-parts": [
+      [
+        1977
+      ]
+    ]
+  },
+  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). Authors, title, journal, volume and pages from the first page of the PDF (104 pp). UNVERIFIED: issue number, DOI. Flow of weights and structure of type III factors via crossed products by the modular automorphism group."
+}

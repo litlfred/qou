@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
-  "engineVersion": "numpy 2.4.6",
-  "computedAt": "2026-08-23T21:17:44.885229+00:00",
-  "commitSha": "39b752b56ed1aa1309444e13055c237a6d52c975",
+  "engineVersion": "numpy 2.5.3",
+  "computedAt": "2026-12-06T03:57:56.249837+00:00",
+  "commitSha": "6ca25f9fe2013bf138511d937c5b5147db990e52",
   "assertions": [
     {
       "name": "rho_3 dimension",
@@ -24,9 +24,9 @@
     },
     {
       "name": "rho_4 exact 8-bucket spectrum",
-      "computed": false,
+      "computed": true,
       "expected": true,
-      "passed": false
+      "passed": true
     },
     {
       "name": "rho_5 total SYT count",
@@ -41,12 +41,12 @@
       "passed": true
     }
   ],
-  "allPassed": false,
-  "durationMs": 325,
+  "allPassed": true,
+  "durationMs": 1952,
   "computation": "staircase-ew-disjoint-spectrum",
   "scriptFile": "staircase_ew_disjoint_spectrum.py",
-  "scriptHash": "905bf765e3a7",
-  "scriptCommitSha": "2c68d7f34a6aafce97a57e9a345c86f4e1a88ca9",
+  "scriptHash": "05cafee05895",
+  "scriptCommitSha": "ca05e3449ba14469d820556e17c838bddb4b457d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -54,14 +54,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -94,11 +92,11 @@
         "0.811653754366": 2
       },
       "bestResidualScan": {
-        "relativeError": 0.02065191108460176,
-        "ratio": 1.0000000000000038,
+        "relativeError": 0.020651911084602632,
+        "ratio": 1.0000000000000029,
         "target": 1.021087406325035,
-        "numeratorIndex": 8,
-        "denominatorIndex": 9
+        "numeratorIndex": 4,
+        "denominatorIndex": 5
       }
     },
     "rho4": {
@@ -111,18 +109,18 @@
       "dimension": 768,
       "bucketCounts": {
         "2.838873172508": 96,
+        "0.811653754366": 96,
+        "6.541280659219": 92,
         "0.152875262827": 96,
         "0.534702735056": 96,
-        "0.811653754366": 96,
+        "1.870198026749": 96,
         "1.232052454167": 96,
         "0.352252439343": 96,
-        "1.870198026749": 96,
-        "6.541280659219": 88,
-        "6.541280659218": 8
+        "6.541280659218": 4
       },
       "bestResidualScan": {
-        "relativeError": 0.014795275415497253,
-        "ratio": 1.0000000000000224,
+        "relativeError": 0.014795275415496377,
+        "ratio": 1.0000000000000233,
         "target": 1.015017462915395,
         "numeratorIndex": 672,
         "denominatorIndex": 767
@@ -164,5 +162,7 @@
   "caveats": [
     "The stale q^(1/(2k-1)) residual claim is not reproduced for the current disjoint β_EW implementation.",
     "Any nontrivial residual must come from an interface contribution such as Δ_I, not from σ₁⁴σ₃⁶σ₅⁸ alone."
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

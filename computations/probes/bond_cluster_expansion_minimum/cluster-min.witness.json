@@ -72,5 +72,7 @@
   "P3": true,
   "P4": true
  },
- "note": "units eps=lam=1, mpmath 40 dps, no datum read"
+ "note": "units eps=lam=1, mpmath 40 dps, no datum read",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "pure polynomial minima in units eps=lam=1; never reads q0"
 }
