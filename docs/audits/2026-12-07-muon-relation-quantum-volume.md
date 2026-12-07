@@ -61,6 +61,37 @@ Direction (proved, `jacksonInt_le`, `one_le_jacksonInt`, `le_balancedInt`): for 
 term of the Jackson series is at least the classical 1/n² term, and every term of the
 quantum-dimension series is at most it.
 
+## Why Q_J moves with q: the scale operator (owner question, 18:26Z)
+
+Owner, verbatim: *"so is this saying that each time we could upload Q level we have to restart
+the dialogue them calculation that it doesn't commute with scale? That there's some operator
+here which I suppose is coming from the dirac operator?"*
+
+**Yes, Q_J has to be recomputed at every q.** Vol(4₁) is one number at every q. Q_J(q) is a
+function of q, Q_J = Vol + ħ_q·(π/3 − Cl₂(π/3)) + O(ħ_q²). If q₀ is solved from a pin that
+contains Q_J, the Newton solve recomputes Q_J at each step (a geometric product, cheap).
+
+**The operator is the dilation x ↦ p·x, p = q⁻¹, and it does not commute with x.** Proved in
+`MuonQuantumVolume.lean`:
+
+- `dilate_mul_x`: T_p ∘ x = p · x ∘ T_p. Dilation and multiplication by x form a Weyl pair,
+  the same pair UV = qVU on which the Faddeev–Kashaev quantum dilogarithm Ψ is built.
+- `x_mul_jacksonDeriv_jacksonDilogTrunc`: the Jackson derivative D_p f(x) = (f(x) − f(px))/((1 − p)x),
+  the difference quotient of that dilation, sends the truncated Jackson dilogarithm
+  Σ_{n≤N} xⁿ/(n·[n]_p) exactly to Σ_{n≤N} xⁿ/n, the truncated −log(1 − x), at every N.
+  Classically x·d/dx Li₂(x) = −log(1 − x); so Q_J is the Jackson antiderivative of the same
+  integrand, and the q-dependence is the step size of that derivative.
+- `qPochhammer_succ`: (x; p)_{N+1} = (1 − x)·(px; p)_N, the q-difference equation of one
+  tetrahedron's product.
+
+**Dirac operator: a reading, not shown.** The operator forced here is the Jackson derivative,
+a first-order scaling operator on one variable. A q-Dirac operator would be a candidate source:
+on the standard Podleś sphere (Dąbrowski–Sitarz 2003, arXiv math/0209048, cited in the corpus at
+`QCltQBesselAndLittleQJacobiBridge.lean`) its eigenvalues are balanced q-numbers ±[l + ½]_q.
+Balanced q-numbers are the Q_S chart, not the Jackson Q_J chart, so if the Dirac operator is
+the source, it points to Q_S (the closer variant, +0.0034 % two-pin) and to the chart
+q − q⁻¹ rather than ħ_q = 1 − q⁻¹. Not tested; it would need its own preregistration.
+
 ## Evaluator note
 
 A first confirmatory run used `mpmath.nsum`; it returned wrong values for these slowly

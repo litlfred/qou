@@ -10,6 +10,8 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # QOU.MassTheory.MuonQuantumVolume — what a quantum volume can change in the muon row
@@ -97,5 +99,68 @@ theorem le_balancedInt {q : ℝ} (hq : 0 < q) (n : ℕ) :
       _ = 2 * ∑ k ∈ range n, q ^ ((n : ℤ) - 1 - 2 * k) := by
           rw [sum_add_distrib, ← hrefl]; ring
   linarith
+
+/-! ## The scale operator behind `Q_J`
+
+`Q_J` is not a fixed number: it is built from the dilation `T_p f(x) = f(p·x)`, `p = q⁻¹`. The
+dilation does not commute with multiplication by `x` (`dilate_mul_x`: `T_p ∘ x = p · x ∘ T_p`, a
+Weyl pair), and the Jackson derivative `D_p f(x) = (f(x) − f(p·x))/((1 − p)·x)` built from it
+sends the truncated Jackson dilogarithm `Σ_{n=1}^{N} xⁿ/(n·[n]_p)` exactly to the truncated
+`−log(1 − x) = Σ_{n=1}^{N} xⁿ/n` (`x_mul_jacksonDeriv_jacksonDilogTrunc`). So the `q`-volume is the
+Jackson antiderivative of the classical integrand, and moving `q` moves it. -/
+
+/-- The dilation `T_p f (x) = f (p·x)`. -/
+def dilate {K : Type*} [Mul K] (p : K) (f : K → K) : K → K := fun x => f (p * x)
+
+/-- Multiplication by the coordinate, `M f (x) = x·f(x)`. -/
+def mulX {K : Type*} [Mul K] (f : K → K) : K → K := fun x => x * f x
+
+/-- **Weyl relation.** Dilation and multiplication by `x` `p`-commute: `T_p (M f) = p · M (T_p f)`. -/
+theorem dilate_mul_x {K : Type*} [CommRing K] (p : K) (f : K → K) (x : K) :
+    dilate p (mulX f) x = p * mulX (dilate p f) x := by
+  simp only [dilate, mulX]; ring
+
+/-- The Jackson derivative `D_p f (x) = (f x − f (p·x)) / ((1 − p)·x)`. -/
+noncomputable def jacksonDeriv (p : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
+  (f x - dilate p f x) / ((1 - p) * x)
+
+/-- `1 − pⁿ = (1 − p)·[n]_p`. -/
+theorem one_sub_pow_eq (p : ℝ) (n : ℕ) : 1 - p ^ n = (1 - p) * jacksonInt p n := by
+  unfold jacksonInt
+  have h := geom_sum_mul p n
+  linear_combination h
+
+/-- The truncated Jackson dilogarithm `Σ_{n=1}^{N} xⁿ/(n·[n]_p)`. -/
+noncomputable def jacksonDilogTrunc (p : ℝ) (N : ℕ) (x : ℝ) : ℝ :=
+  ∑ n ∈ Finset.Icc 1 N, x ^ n / (n * jacksonInt p n)
+
+/-- **The Jackson derivative inverts the `q`-volume construction.** For `0 ≤ p < 1` and `x ≠ 0`,
+`x · D_p (Σ_{n=1}^{N} xⁿ/(n·[n]_p)) = Σ_{n=1}^{N} xⁿ/n` exactly, at every truncation `N`. -/
+theorem x_mul_jacksonDeriv_jacksonDilogTrunc {p : ℝ} (h0 : 0 ≤ p) (h1 : p < 1) (N : ℕ)
+    {x : ℝ} (hx : x ≠ 0) :
+    x * jacksonDeriv p (jacksonDilogTrunc p N) x = ∑ n ∈ Finset.Icc 1 N, x ^ n / n := by
+  have hp : (1 - p) ≠ 0 := by linarith
+  unfold jacksonDeriv dilate jacksonDilogTrunc
+  rw [← Finset.sum_sub_distrib, mul_div_assoc', mul_comm x, mul_div_mul_right _ _ hx,
+    Finset.sum_div]
+  refine Finset.sum_congr rfl fun n hn => ?_
+  have hn1 : 1 ≤ n := (Finset.mem_Icc.mp hn).1
+  have hJ : jacksonInt p n ≠ 0 := (lt_of_lt_of_le one_pos (one_le_jacksonInt h0 hn1)).ne'
+  have hnr : (n : ℝ) ≠ 0 := by exact_mod_cast (by omega : n ≠ 0)
+  have e := one_sub_pow_eq p n
+  rw [mul_pow]
+  field_simp
+  linear_combination e
+
+/-- Finite `q`-difference equation of the `q`-Pochhammer symbol:
+`(x; p)_{N+1} = (1 − x)·(p·x; p)_N`. -/
+theorem qPochhammer_succ {K : Type*} [CommRing K] (x p : K) (N : ℕ) :
+    ∏ k ∈ range (N + 1), (1 - x * p ^ k) = (1 - x) * ∏ k ∈ range N, (1 - (p * x) * p ^ k) := by
+  rw [prod_range_succ']
+  simp only [pow_zero, mul_one]
+  rw [mul_comm]
+  congr 1
+  refine prod_congr rfl fun k _ => ?_
+  ring
 
 end QOU.MassTheory.MuonQuantumVolume
