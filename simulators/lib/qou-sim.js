@@ -10,6 +10,8 @@
  *     figure: "#snet",                     // default element to export (svg or canvas)
  *     engine: "qou-mesh 0.3.0",            // optional: what computed it
  *     getParams: () => ({...}),            // the current parameters
+ *     getData: () => ({...}),              // optional: the computed values drawn
+ *     mirrors: ["crates/qou-mesh"],        // optional: Rust/Python computing the same
  *   });
  *   QouSim.ready();
  *
@@ -27,6 +29,11 @@
  * gets, by postMessage to the iframe or by calling window.QouSim directly:
  *   {type: "qou-sim-ready", meta}                        page -> host
  *   {type: "qou-sim-export", id, select?} -> {type: "qou-sim-figure", id, figure, record}
+ *   {type: "qou-sim-data", id}             -> {type: "qou-sim-data", id, params, data}
+ *
+ * getData returns plain JSON (numbers, exact "p/q" strings, arrays): the values
+ * the figure draws, so a host can use them without reading pixels. Full API:
+ * simulators/README.md; types: simulators/lib/qou-sim.d.ts.
  */
 (function () {
   const qs = new URLSearchParams(location.search);
@@ -174,8 +181,23 @@
     document.body.appendChild(b);
   }
 
+  /** The page's current parameters and computed values (getData), as JSON. */
+  function data() {
+    const p = meta && meta.getParams ? meta.getParams() : { ...params };
+    delete p.embed; delete p.theme;
+    return { ref: meta && meta.ref, params: p, seed, data: meta && meta.getData ? meta.getData() : null };
+  }
+
   window.addEventListener("message", async (e) => {
     const d = e.data || {};
+    if (d.type === "qou-sim-data") {
+      try {
+        e.source && e.source.postMessage({ type: "qou-sim-data", id: d.id, ...data() }, "*");
+      } catch (err) {
+        e.source && e.source.postMessage({ type: "qou-sim-data", id: d.id, error: String(err.message || err) }, "*");
+      }
+      return;
+    }
     if (d.type !== "qou-sim-export") return;
     try {
       const fig = exportElement(d.select);
@@ -198,6 +220,6 @@
     },
     isReady: () => isReady,
     meta: () => meta,
-    exportElement, record,
+    exportElement, record, data,
   };
 })();
