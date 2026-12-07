@@ -75,14 +75,14 @@ antisymmetric partition $\lambda = (1^3)$ gives the singlet.  The
 distinction between octet and decuplet is entirely carried by the
 Hecke module: the $S^{(3)}$ projector (one-dimensional) selects the
 decuplet, while the $S^{(2,1)}$ projector (two-dimensional) selects
-the octet.  Over any field and for every $q \neq 0$, the quantum
+the octet.  Over any field, for $q \neq 0$ with $[3]_q \neq 0$, the quantum
 dimensions $\dim_q(\mathbf{10}) = (q^2 + q^{-2})[5]_q$,
 $\dim_q(\mathbf{8}) = [2]_q[4]_q$, and $\dim_q(\mathbf{1}) = 1$
 satisfy the identity
 $$
   (q^2 + q^{-2})[5]_q + 2\,[2]_q[4]_q + 1 \;=\; [3]_q^3,
 $$
-and, wherever $[3]_q \neq 0$, dividing by $[3]_q^3$ normalizes the
+and dividing by $[3]_q^3$ normalizes the
 rank-$3$ Ocneanu weights $w_\lambda(q, z_3) =
 \dim_q(V_\lambda)/[3]_q^3$ at $z_3 = q^3/[3]_q$ to
 $w_{(3)} + 2\,w_{(2,1)} + w_{(1^3)} = 1$. At $q_0$ the quantum dimensions

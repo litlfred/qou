@@ -55,7 +55,8 @@ $\mathbb{C}^3$. The action on $\{p, q\}$ is a homomorphism $S_4 \to S_2$ whose
 kernel $K$ is $S_4$ or $A_4$, and $K$ fixes $p$, so the line over $p$ is a
 $K$-invariant line. The three-dimensional representation of $S_4$ is
 irreducible and so is its restriction to $A_4$: the character values
-$(3, -1, 0)$ on the classes of $A_4$ of sizes $1, 3, 8$ give
+$(3, -1, 0)$ on the identity, the three double transpositions and the
+eight $3$-cycles (two classes of four in $A_4$) give
 $\langle\chi,\chi\rangle = (9 + 3)/12 = 1$. Hence there is no invariant line,
 and no such pair. A pinch of one non-separating $S_4$-invariant cycle on a
 genus-$4$ curve produces exactly such a pair on the normalisation, so under the
