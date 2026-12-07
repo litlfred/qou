@@ -476,3 +476,18 @@ Plan: rebuild the computation with q as an Arb ball, every Hoefsmit entry and ev
 word letter evaluated in Arb from q (all are rational in q), and the non-symmetric
 seminormal form b_ij = 1, b_ji = a a' + 1 (same trace, no square root). The
 preregistration is `computations/probes/chi_a4_certified/PREREGISTRATION.md`.
+
+## 2026-12-07 — RESULT: χ_λ at A = 4, exact and certified, all ten irreps (PR #12708)
+
+All three preregistered checks pass (`computations/probes/chi_a4_certified/RESULTS.md`).
+
+- **Exact:** each χ_λ(W) is a Laurent polynomial in q^{1/2} over ℚ (≤ 101 terms,
+  denominators 2^k·3), from 512 signed braid words through `pyhecke_native.chi_lambdas_via_gp`
+  with exact weights. 26 min on 4 cores.
+- **Certified:** Arb at 400 bits from `q0_ball(400)`, every entry and letter in Arb; relative
+  radius ≤ 7.3e-113. 78 s for all ten, 36 s at dim 4158.
+- The two routes overlap for all ten λ; the old 85-dps engine is within 1.1e-83.
+- **Float64 at dim 4158, the open question above:** 13–14 digits (rel. err 1.4e-14),
+  no growth with dim from 132 to 4158; worst on the small characters (8,3,1), (6,4,2).
+
+Close this bean when PR #12708 merges.
