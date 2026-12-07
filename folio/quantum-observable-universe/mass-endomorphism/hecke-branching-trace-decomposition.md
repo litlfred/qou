@@ -9,7 +9,7 @@ $$
 \bigl(\rho_\mu(\beta_1) \otimes \rho_\nu(\beta_2)\bigr)\Bigr),
 $$
 
-*where $A^\lambda_{\mu,\nu}(I) \in \mathrm{End}(V_\mu \otimes V_\nu)^{\oplus c^\lambda_{\mu,\nu}}$ is the operator-valued coefficient encoding the multiplicities given by the Littlewood–Richardson coefficients $c^\lambda_{\mu,\nu}$, and $\rho_\lambda, \rho_\mu, \rho_\nu$ are the Hoefsmit seminormal representations of $H_\bullet(q)$.*
+*where $A^\lambda_{\mu,\nu}(I) \in \mathrm{End}(V_\mu \otimes V_\nu)^{\oplus c^\lambda_{\mu,\nu}}$ is the family of diagonal blocks of $\rho_\lambda(I)$, one per copy, in a basis adapted to $\mathrm{Res}\, V_\lambda \cong \bigoplus_{\mu,\nu} (V_\mu \boxtimes V_\nu)^{\oplus c^\lambda_{\mu,\nu}}$, with $c^\lambda_{\mu,\nu}$ the Littlewood–Richardson coefficients, and $\rho_\lambda, \rho_\mu, \rho_\nu$ are the Hoefsmit seminormal representations of $H_\bullet(q)$.*
 
 ## Corollary (the case used downstream)
 

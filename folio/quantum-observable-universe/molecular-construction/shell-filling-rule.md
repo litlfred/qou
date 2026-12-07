@@ -7,4 +7,4 @@ $$
   \;\;\forall\, \text{sites } s
 $$
 
-*where $\Phi_1^{(s)}$ is the $\Phi_1$ contribution of placing an electron at site $s$, and $G_{n,s}$ encodes the Gram-matrix penalty for electron-electron repulsion at shell $n$. By complementary slackness the minimiser fills sites in order of penalised cost up to the level of the dual optimum $y_0^*$. It reproduces the aufbau principle and Hund's rule under two hypotheses on the site costs: every inner shell $n < n_{\mathrm{val}}$ is full in the ground state, and the ground state maximises the number of singly occupied valence sites.*
+*where $\Phi_1^{(s)}$ is the $\Phi_1$ contribution of placing an electron at site $s$, and $G_{n,s}$ encodes the Gram-matrix penalty for electron-electron repulsion at shell $n$. By complementary slackness the minimiser fills sites in order of penalised cost up to the level of the dual optimum $y_0^*$. Under two hypotheses on the ground state, that every inner shell $n < n_{\mathrm{val}}$ is full and that the ground state maximises the number of singly occupied valence sites, the minimiser has the aufbau and Hund form; both properties enter as hypotheses.*

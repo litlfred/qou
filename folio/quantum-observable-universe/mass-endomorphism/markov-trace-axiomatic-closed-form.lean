@@ -166,29 +166,33 @@ theorem heckePowerB_four : heckePowerB 4 = X^2 + 1 := by
   show heckePowerA 3 = X^2 + 1
   exact heckePowerA_three
 
-/-- The Hecke-power recurrence is degree-monotonic in the obvious
-    sense for the leading-coefficient pattern.  Stated as:
-    `degree(a_{k+2}) > degree(b_{k+1})` for k ≥ 0, by the explicit
-    recurrence and noting that `b_{k+1} = a_k`.
+/-- Each `a_{k+1}` is monic of degree `k`, by induction on the recurrence
+    `a_{k+2} = X·a_{k+1} + a_k`: the term `X·a_{k+1}` is monic of degree `k+1`
+    and `a_k` has smaller degree. -/
+theorem heckePowerA_monic_natDegree :
+    ∀ k : ℕ, (heckePowerA (k + 1)).Monic ∧ (heckePowerA (k + 1)).natDegree = k
+  | 0 => by simp [heckePowerA]
+  | 1 => by simp [heckePowerA]
+  | k + 2 => by
+    obtain ⟨hm, hd⟩ := heckePowerA_monic_natDegree (k + 1)
+    obtain ⟨-, hd'⟩ := heckePowerA_monic_natDegree k
+    have hXm : (X * heckePowerA (k + 2)).Monic := Polynomial.monic_X.mul hm
+    have hXd : (X * heckePowerA (k + 2)).natDegree = k + 2 := by
+      rw [Polynomial.natDegree_X_mul hm.ne_zero, hd]
+    have hlt : (heckePowerA (k + 1)).degree < (X * heckePowerA (k + 2)).degree :=
+      Polynomial.degree_lt_degree (by rw [hd', hXd]; omega)
+    show (X * heckePowerA (k + 2) + heckePowerA (k + 1)).Monic ∧
+      (X * heckePowerA (k + 2) + heckePowerA (k + 1)).natDegree = k + 2
+    exact ⟨hXm.add_of_left hlt,
+      by rw [Polynomial.natDegree_add_eq_left_of_degree_lt hlt, hXd]⟩
 
-    This is a structural fact used implicitly when reading off the
-    closed form: the leading degree of the proton expansion comes
-    from the `a_7 · a_4 · z²` term. -/
+/-- The Hecke-power coefficient `a_k` has degree `k - 1` for `k ≥ 1`. This is
+    the fact used when reading off the closed form: the leading degree of the
+    proton expansion comes from the `a_7 · a_4 · z²` term. -/
 theorem heckePowerA_degree_increasing (k : ℕ) (hk : 1 ≤ k) :
-    -- Concrete statement: there exists a polynomial whose natDegree
-    -- equals (k - 1).  The Hecke-power coefficient `heckePowerA k`
-    -- is the canonical witness once the explicit recurrence is
-    -- elaborated; we record the existential here as a structural
-    -- placeholder pending the full induction proof.
-    ∃ (p : ℤ[X]), p.natDegree = k - 1 := by
-  -- Witness: `Polynomial.X ^ (k - 1)` has natDegree `k - 1` for
-  -- any `k ≥ 1`.  This satisfies the existential and stands in
-  -- for the inductive proof that `heckePowerA k` itself realises
-  -- this degree (the pattern: `deg a_k = k - 1` for k ≥ 1; deg
-  -- b_k = k - 2 for k ≥ 2, established by strong induction on the
-  -- recurrence `a_{k+1} = X·a_k + b_k`).
-  refine ⟨Polynomial.X ^ (k - 1), ?_⟩
-  exact Polynomial.natDegree_X_pow _
+    (heckePowerA k).natDegree = k - 1 := by
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' hk
+  simpa using (heckePowerA_monic_natDegree j).2
 
 end QOU.BraidKnot
 

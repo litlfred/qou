@@ -32,8 +32,8 @@ $$
 
 | $n$ | $\lambda$ | conjugation class | $e_\lambda$ structure |
 |---|---|---|---|
-| $2$ | $(2)$ | chiral pair w/ $(1,1)$ | $\frac{L_2 - q^{-2}}{q^2 - q^{-2}} = \frac{\sigma_1 + q^{-1}}{q + q^{-1}}$ |
-| $2$ | $(1,1)$ | chiral pair w/ $(2)$ | $\frac{L_2 - q^{2}}{q^{-2} - q^2} = \frac{q - \sigma_1}{q + q^{-1}}$ |
+| $2$ | $(2)$ | chiral pair w/ $(1,1)$ | $\frac{J_2 - q^{-2}}{q^2 - q^{-2}} = \frac{\sigma_1 + q^{-1}}{q + q^{-1}}$ |
+| $2$ | $(1,1)$ | chiral pair w/ $(2)$ | $\frac{J_2 - q^{2}}{q^{-2} - q^2} = \frac{q - \sigma_1}{q + q^{-1}}$ |
 | $3$ | $(3)$ | chiral pair w/ $(1,1,1)$ | $q$-deformed symmetriser |
 | $3$ | $(2,1)$ | self-conjugate | standard 2D representation idempotent |
 | $4$ | $(2,2)$ | self-conjugate | bar-fixed; witnesses $\mathrm{Vol}(4_1)$ via depth-2 pairing with $\mathrm{Li}_2^q(\zeta_6)$ |

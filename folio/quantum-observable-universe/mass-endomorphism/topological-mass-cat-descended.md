@@ -1,9 +1,9 @@
-*Let $\alpha = (\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho$
-form the categorical :refterm[mass integrand]{#mass-identity} of a closed cycle $\varrho$ at level
-$n+1$. Let $\varrho_0$ denote its base-level :refterm[descent]{#descent}. Then*
+*Let $\ell_n \colon A_n \to A_{n+1}$ and $r_n \colon A_{n+1} \to A_n$ satisfy $r_n \circ \ell_n = \mathrm{id}_{A_n}$, and let $\alpha \in \mathrm{End}(A_{n+1})$, for instance the categorical :refterm[mass integrand]{#mass-identity} of a closed cycle at level $n+1$. Then the :refterm[descent]{#descent} projection $\hat{\tau}_n(\alpha) = \ell_n \circ \mathfrak{d}_{n+1}(\alpha) \circ r_n$ satisfies*
 
 $$
-  \bigl\lVert \mathrm{tr}(\hat{\tau}_n(\alpha)) \bigr\rVert
+  \mathrm{tr}\bigl(\hat{\tau}_n(\alpha)\bigr)
   =
-  \mathfrak{m}(\varrho_0).
+  \mathrm{tr}_n\bigl(\mathfrak{d}_{n+1}(\alpha)\bigr),
 $$
+
+*and in particular, if $\mathfrak{d}_{n+1}(\alpha) = \alpha_0$, then $\mathrm{tr}(\hat{\tau}_n(\alpha)) = \mathrm{tr}_n(\alpha_0)$.*
