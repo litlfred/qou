@@ -7,7 +7,7 @@ priority: high
 tags:
     - fitted-input
 created_at: 2026-12-04T07:53:55Z
-updated_at: 2026-12-04T22:20:00Z
+updated_at: 2026-12-07T23:15:00Z
 parent: qou-myts
 ---
 
@@ -22,3 +22,5 @@ Source: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12
 2026-12-04 21:54Z owner card "Label as fitted; derive later" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMWvVKrsigjEyH3E1bZvipCn): the proton-pin offset 12 labelled as a fitted input in code, paper prose, KG (tag fitted-input) and owner-rulings; no number moved. PR litlfred/qou#11576. This bean now tracks the DERIVATION of 12 (and of the asserted 2 and q^-3), linked under epic qou-myts. q0 is a master parameter: any derived replacement that moves q0 needs Carl's own tap. Do not close on the label PR.
 
 2026-12-05 (thread "Derive one radius law and q0 pin factor"): no new route; nothing run. The dressing directions on 6 and F_Bor are covered by PR #11735 (μ–p no-go); left to that thread. Stays open.
+
+2026-12-07 (thread "Make the muon relation fully quantum", PR litlfred/qou#13044; owner card 23:10Z "Record as open, review the PR"): exact target recorded, stays open. With one carrier in both relations, m_mu/m_e = (m_p/m_e + 12)/(2 F_Bor(q0)) (Lean two_pin_elimination_div, QOU/MassTheory/MuonQuantumVolume.lean), so the muon gap is volume-free. At the muon root q_mu: 2 F_Bor is short of (m_p + 12 m_e)/m_mu by 2.4228e-7 relative; equivalently the offset should be 11.99955224, or an added term w = +4.4776e-4 m_e (two_pin_offset_target), or a common volume Vol(4_1)(1 - 1.6469e-6). Preregistered misses: quantum volumes Q_J, Q_S, energy readouts E_n, Dirac chart, energy-pin offset (-544), connected Borromean traces (0.16-0.56 of w, adjacent insertion), quantum dimensions for 2 and 6. Audit docs/audits/2026-12-07-muon-relation-quantum-volume.md.
