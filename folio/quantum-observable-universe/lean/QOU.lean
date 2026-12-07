@@ -131,6 +131,7 @@ import QOU.Core.QuantumDilogTrunc
 import QOU.Core.DilogArgumentMaps
 import QOU.Core.FiveTwoRootVieta
 import QOU.Core.FiveTwoSaddleCubic
+import QOU.Core.ComplexCutDomains
 import QOU.Core.BlochRigidityAlgebra
 import QOU.Core.BindingLawClassInvariants
 import QOU.Core.BindingScaleCandidates
@@ -1467,6 +1468,7 @@ import QOU.Nuclear.DTChiralityBarInvolutionLink
 import QOU.Nuclear.QuiverMirrorAutomorphismExcluded
 import QOU.Nuclear.FiveTwoSaddleCurve
 import QOU.Nuclear.FiveTwoSaddleRoots
+import QOU.Nuclear.FiveTwoVSide
 import QOU.Nuclear.FiveTwoStokesMatrixIdentities
 import QOU.Nuclear.FiveTwoSumRuleIntegrand
 import QOU.Transcendental.Nuclear.FiveTwoSumRuleIntegrandReal
