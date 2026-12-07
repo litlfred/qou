@@ -9,7 +9,7 @@ tags:
     - constructive
     - axioms
 created_at: 2026-11-29T17:05:00Z
-updated_at: 2026-12-03T13:56:00Z
+updated_at: 2026-12-07T20:25:00Z
 parent: qou-ifwe
 ---
 
@@ -23,3 +23,8 @@ Census: 1,567 noncomputable defs avoid R and C; 855 inherit it from a noncomputa
 ## 2026-12-07T17:30Z (session_01Qmmkt5JSL8XN7vNxhvt1L4)
 
 Batch 2 is in PR #12969, under the owner's standing go (2026-12-05). It covers 60 library files that never mention R or C, largest keyword count first, among those with an olean. 44 compiled: 136 keywords dropped and 222 kept by the compiler. 15 fail on main before any edit (stale upstream or broken proofs) and were skipped. HeckeH4WedderburnCoord (52 keywords) is still running. Driver: drop every keyword, compile, restore on 'failed to compile definition … noncomputable' errors, and repeat until the file compiles. Next: the 336 candidate files with no olean, after a cone build.
+
+## 2026-12-07T20:25Z (session_01Qmmkt5JSL8XN7vNxhvt1L4)
+
+Batch 3 (40 files with no olean, cone-build each first, ~5 min/file): 5 done and merged in #13019 (82 keywords: HeckeBraidedMonoidalCategory 51, HeckeCarrierInstancesAndFormalDischarge 16, HeckeReverseLimitZeroHeckeDuality 11, TLGluedMonoidal 2, GGMFigureEightWronskian 2). The remaining 35 are listed in /mnt/project-files/constructive-strata-2026-12-07/nc-batch3-remaining.txt. Background runners are stopped when the cloud session idles, so the rest needs attended turns or a run on the owner's computer.
+
