@@ -3045,6 +3045,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dolgachev1975automorphic" },
   { id: "klein1884ikosaeder" },
   { id: "neumann-raymond1978seifert" },
+  { id: "neumann1981" },
   { id: "brieskorn1966beispiele" },
   { id: "milnor1968" },
   // ── Added 2026-10-05 (C9, #7528): works cited by Lean `-- Ref:` keys that the bibliography lacked ──
