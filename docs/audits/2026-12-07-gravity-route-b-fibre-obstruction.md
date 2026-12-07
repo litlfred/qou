@@ -31,7 +31,7 @@ built from covectors that annihilate `K`, plus multiples of `g`, has `T(K, K) = 
 
 **No coupling `κ` and no cosmological term `Λ` make a Fefferman metric satisfy the Einstein
 equation with a pulled-back source** (`no_einstein_pulledBack`). The necessary condition is
-`κ T(K, K) = 1/2` (`kappa_fibreValue_of_einstein`).
+`κ T(K, K) = 1/2` (`fibreValue_of_einstein`).
 
 Read literally, the conjecture could still hold vacuously (an `𝓔` whose Euler–Lagrange equation
 has no solutions); no reading with solutions survives.
@@ -39,7 +39,7 @@ has no solutions); no reading with solutions survives.
 ## What survives: the narrowed statement
 
 The corpus decomposition `G = ½ ξ ⊗ ξ − (R_W/4) g` with `ξ = σ_θ − (R_W/2) θ` shows the source
-that does work: a null-radiation term along `ξ`, and `ξ(K) = 1` (`waveCovec_on_fibre`). So any
+that does work: a null-radiation term along `ξ`, and `ξ(K) = 1` (`waveCovecRing_on_fibre`). So any
 Einstein equation on the Fefferman space needs matter that couples to the fibre direction (uses
 the connection form `σ_θ`, or depends on the fibre coordinate). Proposed narrowing of route B,
 for the owner:
@@ -56,3 +56,7 @@ Lean covers the adapted coframe of the corpus model (constant Webster curvature 
 `S³`, `ℍ¹`, `UT(Σ_Bring)`). That already refutes the conjecture, which quantifies over compact
 strictly pseudoconvex `M³`. The general case uses Sparling–Graham `Ric(K, K) > 0` (cited). No
 measured value enters; Newton's constant is not touched.
+
+Ring-first (owner ruling 2026-12-07): the Lean is over a commutative ring. The Fefferman input
+`Ric(K, K) = 1/2` enters as the hypothesis `2 · G(K, K) = 1`, proved over a field upstream in
+`sparling_graham_vacuum_einstein_obstruction`.

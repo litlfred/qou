@@ -25,6 +25,12 @@ quantified over all compact strictly pseudoconvex `M³`. For general `M³` the s
 works with `Ric(K, K) > 0` from Sparling's characterisation (Graham 1987; Čap–Gover 2006), cited,
 not formalised here.
 
+**Ring-first (owner ruling 2026-12-07).** Everything here is over a commutative ring `R`. The
+Fefferman value `Ric(K, K) = 1/2` enters as the hypothesis `2 · G(K, K) = 1`, which is what
+`FeffermanLorentzianHorizonEntropy.sparling_graham_vacuum_einstein_obstruction` proves over a
+field (`G(K, K) = Ric(K, K)` because `g(K, K) = 0`). The metric is the ring-generic
+`feffermanGram`.
+
 Tier: standard Lorentzian algebra. No measured value enters.
 -/
 import QOU.Core.FeffermanLorentzianHorizonEntropy
@@ -33,39 +39,34 @@ namespace QOU.GravitySpacetime.FeffermanFibreSourceObstruction
 
 open Matrix QOU.GravitySpacetime.FeffermanLorentzianHorizonEntropy
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
-/-- Value of a symmetric bilinear form on the null fibre generator `K = ∂_σ`. -/
-def fibreValue (T : Matrix (Fin 4) (Fin 4) K) : K :=
+/-- Value of a bilinear form on the null fibre generator `K = ∂_σ`. -/
+def fibreValue (T : Matrix (Fin 4) (Fin 4) R) : R :=
   dotProduct fibreGenVec (T *ᵥ fibreGenVec)
 
-theorem fibreValue_eq (T : Matrix (Fin 4) (Fin 4) K) : fibreValue T = T 1 1 := by
+theorem fibreValue_eq (T : Matrix (Fin 4) (Fin 4) R) : fibreValue T = T 1 1 := by
   simp [fibreValue, fibreGenVec, dotProduct, mulVec, Fin.sum_univ_four]
 
 /-- A covector annihilates the fibre generator iff its `σ`-component vanishes; covectors pulled
 back from `M³` have this property. -/
-def AnnihilatesFibre (α : Fin 4 → K) : Prop := α 1 = 0
+def AnnihilatesFibre (α : Fin 4 → R) : Prop := α 1 = 0
 
-/-- The metric is null on the fibre. -/
-theorem fibreValue_gram : fibreValue (feffermanGram (0 : K) 1 1) = 0 := by
+/-- The Fefferman metric is null on the fibre, for every Reeb shift and Levi form. -/
+theorem fibreValue_gram (cR ℓ₁ ℓ₂ : R) : fibreValue (feffermanGram cR ℓ₁ ℓ₂) = 0 := by
   rw [fibreValue_eq]; simp [feffermanGram]
 
-/-- `Ric(K, K) = 1/2` and `G(K, K) = 1/2` on the Fefferman metric. -/
-theorem fibreValue_einstein (R_W : K) : fibreValue (feffermanEinstein R_W) = 1 / 2 := by
-  rw [fibreValue_eq]
-  simp [feffermanEinstein, feffermanRicci, feffermanGram]
-
 /-- An outer product `α ⊗ β` vanishes on `(K, K)` as soon as one factor annihilates `K`. -/
-theorem fibreValue_outer {α β : Fin 4 → K} (h : AnnihilatesFibre α ∨ AnnihilatesFibre β) :
+theorem fibreValue_outer {α β : Fin 4 → R} (h : AnnihilatesFibre α ∨ AnnihilatesFibre β) :
     fibreValue (vecMulVec α β) = 0 := by
   rw [fibreValue_eq]
   rcases h with h | h <;> simp [vecMulVec, AnnihilatesFibre] at h ⊢ <;> simp [h]
 
 /-- **Pulled-back stress tensors vanish on the fibre.** A finite combination of outer products of
 covectors that annihilate `K`, plus a multiple of the metric, has `T(K, K) = 0`. -/
-theorem fibreValue_pulledBack {ι : Type*} (s : Finset ι) (c : ι → K) (α β : ι → Fin 4 → K)
-    (hα : ∀ i ∈ s, AnnihilatesFibre (α i)) (f : K) :
-    fibreValue (∑ i ∈ s, c i • vecMulVec (α i) (β i) + f • feffermanGram (0 : K) 1 1) = 0 := by
+theorem fibreValue_pulledBack {ι : Type*} (s : Finset ι) (c : ι → R) (α β : ι → Fin 4 → R)
+    (hα : ∀ i ∈ s, AnnihilatesFibre (α i)) (f cR ℓ₁ ℓ₂ : R) :
+    fibreValue (∑ i ∈ s, c i • vecMulVec (α i) (β i) + f • feffermanGram cR ℓ₁ ℓ₂) = 0 := by
   rw [fibreValue_eq]
   simp only [add_apply, smul_apply, Matrix.sum_apply, smul_eq_mul]
   have h1 : ∀ i ∈ s, c i * vecMulVec (α i) (β i) 1 1 = 0 := by
@@ -76,39 +77,45 @@ theorem fibreValue_pulledBack {ι : Type*} (s : Finset ι) (c : ι → K) (α β
   rw [Finset.sum_eq_zero h1]
   simp [feffermanGram]
 
-/-- **Necessary condition.** If `G + Λ g = κ T` on the Fefferman metric, then `κ T(K, K) = 1/2`. -/
-theorem kappa_fibreValue_of_einstein (R_W κ Λ : K) (T : Matrix (Fin 4) (Fin 4) K)
-    (h : feffermanEinstein R_W + Λ • feffermanGram (0 : K) 1 1 = κ • T) :
-    κ * fibreValue T = 1 / 2 := by
-  have hK := congr_arg (fun M : Matrix (Fin 4) (Fin 4) K => M 1 1) h
-  simp [feffermanEinstein, feffermanRicci, feffermanGram] at hK
-  rw [fibreValue_eq]
-  simpa using hK.symm
+/-- **Necessary condition.** If `G + Λ g = κ T` with `g` the Fefferman metric, then
+`G(K, K) = κ T(K, K)`. -/
+theorem fibreValue_of_einstein (G T : Matrix (Fin 4) (Fin 4) R) (κ Λ cR ℓ₁ ℓ₂ : R)
+    (h : G + Λ • feffermanGram cR ℓ₁ ℓ₂ = κ • T) :
+    fibreValue G = κ * fibreValue T := by
+  have hK := congr_arg (fun M : Matrix (Fin 4) (Fin 4) R => M 1 1) h
+  simp [feffermanGram] at hK
+  rw [fibreValue_eq, fibreValue_eq]
+  exact hK
 
-/-- **The obstruction.** No coupling `κ` and no cosmological term `Λ` make the Fefferman metric
-satisfy `G + Λ g = κ T` for a source with `T(K, K) = 0`. -/
-theorem no_einstein_of_fibreValue_zero (h2 : (2 : K) ≠ 0) (R_W κ Λ : K)
-    (T : Matrix (Fin 4) (Fin 4) K) (hT : fibreValue T = 0) :
-    feffermanEinstein R_W + Λ • feffermanGram (0 : K) 1 1 ≠ κ • T := by
+/-- **The obstruction.** If `2 · G(K, K) = 1` (the Fefferman value `Ric(K, K) = 1/2`) and the
+ring is nontrivial, no `κ` and no `Λ` give `G + Λ g = κ T` for a source with `T(K, K) = 0`. -/
+theorem no_einstein_of_fibreValue_zero [Nontrivial R] (G T : Matrix (Fin 4) (Fin 4) R)
+    (hG : 2 * fibreValue G = 1) (κ Λ cR ℓ₁ ℓ₂ : R) (hT : fibreValue T = 0) :
+    G + Λ • feffermanGram cR ℓ₁ ℓ₂ ≠ κ • T := by
   intro h
-  have := kappa_fibreValue_of_einstein R_W κ Λ T h
-  rw [hT, mul_zero] at this
-  exact div_ne_zero one_ne_zero h2 this.symm
+  have := fibreValue_of_einstein G T κ Λ cR ℓ₁ ℓ₂ h
+  rw [this, hT, mul_zero, mul_zero] at hG
+  exact zero_ne_one hG
 
 /-- In particular, no source assembled from pulled-back fields works, for any `κ` and `Λ`. -/
-theorem no_einstein_pulledBack (h2 : (2 : K) ≠ 0) (R_W κ Λ : K) {ι : Type*} (s : Finset ι)
-    (c : ι → K) (α β : ι → Fin 4 → K) (hα : ∀ i ∈ s, AnnihilatesFibre (α i)) (f : K) :
-    feffermanEinstein R_W + Λ • feffermanGram (0 : K) 1 1 ≠
-      κ • (∑ i ∈ s, c i • vecMulVec (α i) (β i) + f • feffermanGram (0 : K) 1 1) :=
-  no_einstein_of_fibreValue_zero h2 R_W κ Λ _ (fibreValue_pulledBack s c α β hα f)
+theorem no_einstein_pulledBack [Nontrivial R] (G : Matrix (Fin 4) (Fin 4) R)
+    (hG : 2 * fibreValue G = 1) (κ Λ cR ℓ₁ ℓ₂ : R) {ι : Type*} (s : Finset ι)
+    (c : ι → R) (α β : ι → Fin 4 → R) (hα : ∀ i ∈ s, AnnihilatesFibre (α i)) (f : R) :
+    G + Λ • feffermanGram cR ℓ₁ ℓ₂ ≠
+      κ • (∑ i ∈ s, c i • vecMulVec (α i) (β i) + f • feffermanGram cR ℓ₁ ℓ₂) :=
+  no_einstein_of_fibreValue_zero G _ hG κ Λ cR ℓ₁ ℓ₂ (fibreValue_pulledBack s c α β hα f cR ℓ₁ ℓ₂)
 
-/-- The source that works is fibre-coupled: the covector `ξ = σ_θ − (R_W/2) θ` of the rank-one
-decomposition takes the value `1` on `K`. -/
-theorem waveCovec_on_fibre (R_W : K) : dotProduct (feffermanWaveCovec R_W) fibreGenVec = 1 := by
-  simp [feffermanWaveCovec, fibreGenVec, dotProduct, Fin.sum_univ_four]
+/-- The fibre-coupled covector `ξ = σ_θ − h R_W θ` (with `h` standing for `1/2`, so `ξ` is the
+wave covector `feffermanWaveCovec R_W` of the rank-one decomposition). -/
+def waveCovecRing (h R_W : R) : Fin 4 → R := ![-(h * R_W), 1, 0, 0]
 
-/-- `ξ` does not annihilate the fibre. -/
-theorem waveCovec_not_annihilates (R_W : K) : ¬ AnnihilatesFibre (feffermanWaveCovec R_W) := by
-  simp [AnnihilatesFibre, feffermanWaveCovec]
+/-- `ξ(K) = 1`: the source that solves the equation couples to the fibre. -/
+theorem waveCovecRing_on_fibre (h R_W : R) : dotProduct (waveCovecRing h R_W) fibreGenVec = 1 := by
+  simp [waveCovecRing, fibreGenVec, dotProduct, Fin.sum_univ_four]
+
+/-- `ξ` does not annihilate the fibre (nontrivial ring). -/
+theorem waveCovecRing_not_annihilates [Nontrivial R] (h R_W : R) :
+    ¬ AnnihilatesFibre (waveCovecRing h R_W) := by
+  simp [AnnihilatesFibre, waveCovecRing]
 
 end QOU.GravitySpacetime.FeffermanFibreSourceObstruction
