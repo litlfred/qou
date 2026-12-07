@@ -195,6 +195,7 @@ import QOU.Core.GammaGammaVertexEigenvalues
 import QOU.Core.CoordinationSurfaceDeficit
 import QOU.Core.CoordinationBulkCriterion
 import QOU.Core.SurfaceExponentChainAlgebra
+import QOU.Core.SurfaceLawTower
 import QOU.Core.PeriodPhaseAlgebra
 import QOU.Core.BlochDefectCalculusAlgebra
 import QOU.Core.FiveTwoHornAlgebra
