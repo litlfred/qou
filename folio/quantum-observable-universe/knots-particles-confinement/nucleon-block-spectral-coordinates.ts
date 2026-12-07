@@ -12,11 +12,12 @@ export default proposition({
     "characteristic-polynomial",
     "chebyshev",
   ],
-  lean: { ref: "qou:QOU.Nuclear.NucleonSpectralVariety.blockTrace_eq_chebP",
+  lean: { ref: "qou:QOU.Confinement.nucleon_block_spectral_coordinates",
     validation: "not_checked",
   },
   uses: ["def:nucleon-hecke-element"],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-07", body: "Lean ref repointed to QOU.Confinement.nucleon_block_spectral_coordinates (nucleon-block-spectral-coordinates.lean), which states items 1, 2, 4 and 5 and item 3 for the sum. Not formalised: that the trace of $x^k$ on $S^\\lambda$ equals that sum (the Gelfand-Tsetlin splitting and the Schur-Weyl identification of the two nucleon types with spins 3/2 and 1/2), and that the blocks of a braid letter have eigenvalues $q$, $-q^{-1}$ (bean qou-3egm). Sorry-free; axioms propext, Classical.choice, Quot.sound." },
     {
       kind: "status",
       date: "2026-12-05",

@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-collision-no-metastability",
     "papers/quantum-observable-universe/blocks/prop-collision-gap-threshold"
   ],
+  "leanRef": "qou:QOU.Confinement.collision_no_metastability",
   "text": "collision-no-metastability-proof.md",
   "provenance": "authored"
 }

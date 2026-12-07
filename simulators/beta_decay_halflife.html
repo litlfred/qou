@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
 <title>Beta-Decay Half-Life — Transfer Matrix Calculator</title>
 <style>
 :root {
@@ -27,7 +29,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height
 .val{color:var(--accent);font-size:10px;text-align:right;}
 select,input[type=number]{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:2px;padding:2px 4px;font-family:'Share Tech Mono',monospace;font-size:10px;width:100%;}
 #theme-btn{position:absolute;top:10px;right:12px;z-index:20;background:var(--panel);border:1px solid var(--border);border-radius:3px;padding:4px 8px;cursor:pointer;color:var(--accent);font-family:'Share Tech Mono',monospace;font-size:10px;}
-canvas{position:absolute;top:50px;left:200px;right:12px;bottom:140px;border:1px solid var(--border);border-radius:3px;}
+canvas{position:absolute;top:50px;left:200px;right:12px;bottom:140px;width:calc(100% - 212px);height:calc(100% - 190px);border:1px solid var(--border);border-radius:3px;}
+.qou-embed canvas{top:12px;left:12px;width:calc(100% - 24px);height:calc(100% - 24px);}
 body.light canvas{background:rgba(255,255,255,0.3);}
 #ctrl{top:50px;left:8px;width:184px;max-height:calc(100vh - 60px);overflow-y:auto;}
 #ctrl::-webkit-scrollbar{width:3px;}
@@ -537,9 +540,13 @@ function loadStateFromURL() {
   }
   
   if (params.has('nucleus')) {
-    const nucVal = params.get('nucleus');
+    let nucVal = params.get('nucleus');
     const selNuc = document.getElementById('sel-nuc');
     let found = false;
+    // Also accept a nuclide name, mass number then symbol ("3H", "14C"): the sim: block's views use it.
+    const SYM = {1: 'H', 6: 'C', 27: 'Co', 38: 'Sr', 55: 'Cs', 83: 'Bi'};
+    const byName = NUCLEI.findIndex((n) => `${n.Z + n.N}${SYM[n.Z]}`.toLowerCase() === String(nucVal).toLowerCase());
+    if (byName >= 0) nucVal = String(byName);
     for (let i = 0; i < selNuc.options.length; i++) {
       if (selNuc.options[i].value === nucVal) {
         selNuc.value = nucVal;
@@ -576,8 +583,8 @@ function loadStateFromURL() {
     });
   }
   
-  if (params.has('shell')) {
-    const shellVal = params.get('shell');
+  if (params.has('shell') || params.has('showShellCorrection')) {
+    const shellVal = params.has('shell') ? params.get('shell') : params.get('showShellCorrection');
     const cbShell = document.getElementById('cb-shell');
     if (shellVal === 'true' || shellVal === '1') {
       cbShell.checked = true;
@@ -682,6 +689,28 @@ window.addEventListener('load', async () => {
     }
   } catch (err) {
     console.error('Failed to fetch CODATA masses:', err);
+  }
+  if (window.QouSim) {
+    if (document.documentElement.dataset.theme === 'light') { document.body.classList.add('light'); draw(); }
+    QouSim.chrome('#ctrl', '#results', '#info', '#theme-btn', '#title', '#subtitle');
+    QouSim.register({
+      ref: 'sim:beta-decay-halflife', title: 'Beta-Decay Half-Life', figure: '#cv',
+      engine: 'JavaScript in the page (double precision)',
+      // m_e and G_F (CODATA), Q_exp (NNDC) and the observed half-lives are measured values.
+      empiricalInputs: true,
+      getParams: () => {
+        const st = getState(), nuc = document.getElementById('sel-nuc').value;
+        return { q: st.q, nucleus: nuc, ...(nuc === 'custom' ? { Z: st.Z, N: st.N } : {}),
+          mode: st.useQexp ? 'from-Qexp' : 'from-q', shell: st.useKnotOp };
+      },
+      getData: () => {
+        const st = getState();
+        return { precision: 'double', constants: { M_E, G_F }, Z: st.Z, N: st.N,
+          atQ: computeHalfLife(st.Z, st.N, st.q, st.useQexp, st.useKnotOp),
+          sweep: computeSweep(st.Z, st.N, st.useQexp, st.useKnotOp) };
+      },
+    });
+    QouSim.ready();
   }
 });
 </script>
