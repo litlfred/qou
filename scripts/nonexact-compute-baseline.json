@@ -2210,9 +2210,6 @@
     "computations/path_b_open_questions.py": {
       "fit": 1
     },
-    "computations/pauli_ladder_conditional.py": {
-      "precision": 1
-    },
     "computations/per_atom_audit_witnesses.py": {
       "literal": 10
     },
