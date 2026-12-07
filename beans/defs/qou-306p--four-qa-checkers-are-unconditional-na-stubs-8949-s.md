@@ -316,3 +316,8 @@ and leaves the TS surface explicitly unmeasured rather than implicitly clean.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — status re-measured (thread "Restore repository stability")
+- The two proof stubs are gone: `proof-build-green` and `proof-no-axiom-growth` were retired from the platform on 2026-11-21 (qou #8914, bean 3t8p); `folio-assistant-sci/scripts/tests/qa-checkers-stub-sentinels.test.ts` guards that they stay retired.
+- The two detangler stubs remain at cat-harness-tools main 3641e0f: `checkDetanglerNoXChapterFwd` (`pipeline/qa-checkers-extended.ts:728`) and `checkDetanglerArchimedeanWall` (`:737`) still return n/a, now with the sentinel note "not implemented: stub checker" (folio-assistant-89wq), so a reader can tell them from a real n/a.
+- Left open: implement or retire the two detangler checkers (platform), and re-check whether `STUB_CRITERIA` in `computations/ab_methodology_metrics.py` should still name the retired proof criteria.
