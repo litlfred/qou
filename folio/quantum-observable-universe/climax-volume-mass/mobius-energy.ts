@@ -7,6 +7,7 @@ export default proposition({
   },
   title: "Categorical recovery of Möbius energy",
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Hypotheses named in the statement (owner card, group B statement fixes): the kernel lemma's two reductions, (R) regularisation by the antipode self-pairing and (N) the 1/4 prefactor. Lean `QOU.BraidsAndKnots.mobius_energy` / `CategoricalMobiusEnergy` still carries the classical limit as a structure field (`classicalLimit`) rather than taking (R) and (N) as hypotheses; the formaliser should split it into those two hypotheses." },
     {
       kind: "note",
       date: "2026-08-23",
@@ -67,6 +68,7 @@ export default proposition({
     "def:categorical-action",
     "def:mass-identity",
     "rem:frobenius-simplification",
+    "lem:mobius-energy-frobenius-kernel",
   ],
   proofs: ["prf:mobius-energy"],
   rendered: [

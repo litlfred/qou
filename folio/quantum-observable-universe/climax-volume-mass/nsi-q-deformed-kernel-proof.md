@@ -1,11 +1,10 @@
 The lemma makes two claims of different kinds: that the categorical mass of a
 filament carries the kernel $[2]_q/(r^2 - \hbar_q^2)$ in place of $1/r^2$, and
-that this kernel blows up at $r = \hbar_q$. The second is an elementary fact
-about a rational function and is proved below in full. The first is not
-derived here: it is taken as a hypothesis, and the proof of the lemma is
-conditional on it.
+that this kernel blows up at $r = \hbar_q$. The first is the lemma's
+hypothesis (K), so the lemma is conditional on it; the second is an elementary
+fact about a rational function and is proved below in full.
 
-*The kernel identification (hypothesis).* The $q$-deformed commutator
+*The kernel identification (hypothesis (K)).* The $q$-deformed commutator
 $[\hat{X}, \hat{P}]_q = \hat{X}\hat{P} - q\hat{P}\hat{X} = i\hbar_q$ is what
 motivates the replacement: it puts a length scale $\hbar_q$ into the
 position–momentum pairing, and the kernel $[2]_q/(r^2 - \hbar_q^2)$ is the
@@ -14,7 +13,8 @@ $q \to 1$ (where $\hbar_q \to 0$ and $[2]_q \to 2$), and
 depends on $r$ only through $r^2$. Showing that the two-point contribution of
 non-adjacent strands to $\mathfrak{m}(\varrho)$, computed from the
 $q$-Hodge star ([Definition](#def:q-hodge-star)), equals this kernel would
-turn the hypothesis into a theorem; that computation is not carried out.
+turn (K) into a theorem; that computation is not carried out, and the
+inheritance claim of the lemma is exactly (K).
 
 *The hard singularity.* Write $r = \lvert \varrho(s) - \varrho(t) \rvert$ and
 take $q$ real with $q \neq 0, 1$. Two facts about the constants come first.

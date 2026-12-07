@@ -4,11 +4,12 @@ classical one weights a pair by the inverse square of its chord minus the
 inverse square of its arc. So it is enough to see that, in the limit, the
 categorical integrand produces the same inverse-square term, that its
 treatment of the diagonal produces the same subtraction, and that what is
-left over is a fixed multiple and a fixed shift. This proof is conditional:
-the first comparison rests on the two reductions assumed in
-[the kernel lemma](#lem:mobius-energy-frobenius-kernel), and the second and
-third rest on the regularisation and normalisation hypotheses (R) and (N)
-stated below, which the construction does not yet derive.
+left over is a fixed multiple and a fixed shift. Each comparison uses
+one hypothesis of the statement: the first rests on the two reductions of
+[the kernel lemma](#lem:mobius-energy-frobenius-kernel), the second on the
+regularisation hypothesis (R), and the third on the normalisation hypothesis
+(N). The construction does not yet derive these, so the result is conditional
+on them.
 
 *Step 1: the two-point kernel.* Away from the diagonal, the categorical
 integrand is the Frobenius–Hopf kernel
@@ -31,20 +32,20 @@ squares stays bounded and the integral converges. The categorical side must
 therefore supply a matching subtraction. In the Hopf structure the natural
 candidate is the self-pairing through the antipode,
 $\int_A\bigl(\varrho(s)^* \cdot S(\varrho(s))\bigr)$, which removes the
-contribution of a point paired with itself. The hypothesis used here is:
-
-> (R) as $q \to 1$, the antipode self-pairing contributes
-> $-1/D(\varrho(s), \varrho(t))^2$ to the two-point integrand, up to terms
-> whose integral does not depend on $\varrho$.
+contribution of a point paired with itself. Hypothesis (R) of the statement
+says that in the limit this self-pairing contributes exactly
+$-1/D(\varrho(s), \varrho(t))^2$, up to terms whose integral does not depend
+on $\varrho$.
 
 *Step 3: the normalisation.* At $q = 1$ the deformed wedge and the Frobenius
 form become their classical counterparts, and the remaining factors in front
 of the kernel combine into a multiple of the classical line element
-$\lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert$. The hypothesis used here
-is:
-
-> (N) at $q = 1$ the trace normalisation and the line-element factor together
-> contribute $\tfrac14 \lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert$.
+$\lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert$. The wedge factor
+$\lVert d\varrho/ds \wedge d\varrho/dt \rVert$ by itself is
+$\lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert \sin\theta$, where
+$\theta$ is the angle between the two tangents, so the multiple is not forced by
+the wedge alone; hypothesis (N) of the statement fixes it to be
+$\tfrac14 \lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert$.
 
 *Conclusion.* With Step 1 for the singular term, (R) for the subtraction and
 (N) for the prefactor, the limit of the categorical integrand is

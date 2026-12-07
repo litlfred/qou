@@ -1090,6 +1090,24 @@
         "reviewed_at": "2026-12-07T14:15:43.000Z",
         "reviewed_sha": "d0a9eabcf4bb4b010e4c481ea6e8c133ad83da40",
         "evidence": "Proof rewritten: the objection (kernel finite at r -> 0) is met by locating the divergence at separation hbar_q, where the kernel is positive just outside the pole and the local two-point integral diverges like log(1/eta); the false 'q = 1 strands pass freely' line is gone. Remaining gap is in the statement: cor:non-self-intersection says strands 'approach within the fibre' without saying to hbar_q, and asserts the divergence without naming the kernel-identification hypothesis and the bounded-remainder hypothesis the proof needs. Statement change needed."
+      },
+      {
+        "field_hash": {
+          "md": "c327a9fde8d9",
+          "ts": "db0fadcf543b",
+          "lean": "28426ee1ac4f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:48:27.000Z",
+        "reviewed_sha": "5765be3d6bad0f286d9a2b85de77887f8ad177b3",
+        "evidence": "Statement now names what the proof uses: approach to the exclusion radius |hbar_q|, the kernel hypothesis (K), the bounded-remainder hypothesis (B), and q > 0 (sign of [2]_q). The proof derives the logarithmic divergence of the local two-point integral as d decreases to |hbar_q| and closes with (B); each step follows."
       }
     ],
     "da-lean-narrative-divergence": [

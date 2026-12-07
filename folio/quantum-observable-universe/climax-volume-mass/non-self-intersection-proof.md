@@ -3,10 +3,10 @@ pairwise kernel of the categorical mass has a pole at separation $\hbar_q$
 rather than at $0$, so the divergence that forbids a crossing sets in when two
 non-adjacent strands come down to the distance $\hbar_q$ from each other. The
 proof shows that this approach makes the two-point integral diverge
-logarithmically. It is conditional on the kernel identification assumed in
-[the $q$-deformed kernel lemma](#lem:nsi-q-deformed-kernel), and on the
-hypothesis that the rest of the two-point integral stays bounded below while
-the approach takes place.
+logarithmically. It is conditional on the two hypotheses of the statement: the kernel
+identification (K) of [the $q$-deformed kernel lemma](#lem:nsi-q-deformed-kernel),
+and (B), that the rest of the two-point integral stays bounded below while the
+approach takes place.
 
 *Where the non-cocommutativity enters.* The universal $R$-matrix
 $\mathcal{R} \in \mathcal{U}_q(\mathfrak{su}(2)) \hat{\otimes} \mathcal{U}_q(\mathfrak{su}(2))$
@@ -20,31 +20,33 @@ $r = \lvert \hbar_q \rvert$ when $q < 1$). The nonzero length $\hbar_q$ is the
 trace of non-cocommutativity in the kernel: it is the scale at which strands
 start to repel without bound.
 
-*The divergence.* Let two non-adjacent arcs of $\varrho$, near parameters
-$s_0$ and $t_0$, have closest separation $d > \hbar_q$, and write
-$d = \hbar_q + \eta$ with $\eta > 0$. In local coordinates $(\sigma, \tau)$
+*The divergence.* Write $h = \lvert \hbar_q \rvert > 0$, so that by (K) the
+kernel is $[2]_q/(r^2 - h^2)$. Let two non-adjacent arcs of $\varrho$, near
+parameters $s_0$ and $t_0$, have closest separation $d > h$, and write
+$d = h + \eta$ with $\eta > 0$. In local coordinates $(\sigma, \tau)$
 around $(s_0, t_0)$ the squared separation is
 $r^2 = d^2 + Q(\sigma, \tau) + \dots$, where $Q$ is a positive semidefinite
 quadratic form (positive definite when the arcs cross transversally). Then
 
 $$
-  r^2 - \hbar_q^2 = 2\hbar_q\eta + \eta^2 + Q(\sigma, \tau) + \dots,
+  r^2 - h^2 = 2h\eta + \eta^2 + Q(\sigma, \tau) + \dots,
 $$
 
-which is positive, so the kernel is positive on this neighbourhood and no
+which is positive; since $q[2]_q = q^2 + 1 > 0$, the numerator $[2]_q$ has the
+sign of $q$, so for $q > 0$, as in the statement, the kernel is positive on this neighbourhood and no
 cancellation of sign occurs there. Its integral over a small disc is
 comparable to
 
 $$
-  \iint \frac{d\sigma\, d\tau}{2\hbar_q\eta + Q(\sigma, \tau)}
+  \iint \frac{d\sigma\, d\tau}{2h\eta + Q(\sigma, \tau)}
   \;\sim\; \frac{\pi}{\sqrt{\det Q}}\,\log\frac{1}{\eta}
   \qquad (\eta \to 0)
 $$
 
 in the transversal case, and grows faster when the arcs approach in parallel,
 since $Q$ then degenerates. Either way the contribution of the approaching
-pair tends to $+\infty$ as $d \downarrow \hbar_q$. With the remainder of the
-two-point integral bounded below, $\mathfrak{m}(\varrho) \to \infty$.
+pair tends to $+\infty$ as $d \downarrow h$. By (B) the remainder of the
+two-point integral is bounded below, so $\mathfrak{m}(\varrho) \to \infty$.
 
 *Reading.* A filament that starts with all non-adjacent strands farther apart
 than $\hbar_q$ cannot be deformed, at finite categorical mass, into one where

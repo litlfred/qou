@@ -2,8 +2,8 @@ The lemma has one substantive input and one piece of algebra. The input is the
 identification of the diagonal contact coefficient $C(\varrho)$ of the
 two-point kernel with the fundamental Markov trace of the braid presenting the
 knot; the algebra is that once $C$ is known, the renormalization identity can
-be solved for it. This proof takes the identification as a hypothesis, so the
-lemma is proved conditionally on it, and the rest follows by rearrangement.
+be solved for it. The identification is the lemma's contact hypothesis, so the
+lemma is conditional on it, and the rest follows by rearrangement.
 
 *The decomposition.* The kernel $K_q(s,t)$ is singular on the diagonal
 $s = t$: by [the Frobenius–Hopf kernel lemma](#lem:mobius-energy-frobenius-kernel)
@@ -16,11 +16,11 @@ $E_{\mathrm{cat}} = T_{\mathrm{reg}} - C$. This is the categorical form of the
 O'Hara and Freedman–He–Wang regularization, where the subtracted term is the
 self-energy of the curve.
 
-*The identification (hypothesis).* The contact term pairs each point of the
+*The identification (the contact hypothesis).* The contact term pairs each point of the
 filament with itself, so on the diagonal the comultiplied pair
 $\Delta(\varrho(s)) \otimes \Delta(\varrho(t))$ is evaluated against a single
-strand closed up by the trace. The hypothesis is that this coincidence residue
-is the fundamental ($N = 2$) Markov trace of the braid $\beta_K$ whose closure
+strand closed up by the trace. The contact hypothesis of the statement says
+that this coincidence residue is the fundamental ($N = 2$) Markov trace of the braid $\beta_K$ whose closure
 is the knot:
 
 $$

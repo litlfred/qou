@@ -1033,6 +1033,23 @@
         "reviewed_at": "2026-12-07T14:16:09.000Z",
         "reviewed_sha": "d0a9eabcf4bb4b010e4c481ea6e8c133ad83da40",
         "evidence": "Proof rewritten: the identification C(rho) = tr_M(rho(beta_K)) is now stated as a hypothesis, the Jones-Markov step and the rearrangement are explicit, and the proof records the isotopy-invariance consequence the objection raised (T_reg - E_cat must be isotopy invariant). Every step follows from that hypothesis. Remaining gap: lem:jones-mobius-diagonal asserts the identification unconditionally; no derivation connects a diagonal residue of an embedding-dependent integral to a Markov trace. Statement change needed (name the hypothesis)."
+      },
+      {
+        "field_hash": {
+          "md": "4866684a3a33",
+          "ts": "7c762d434367"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:48:37.000Z",
+        "reviewed_sha": "5765be3d6bad0f286d9a2b85de77887f8ad177b3",
+        "evidence": "Statement now names the contact hypothesis C(rho) = tr_M(rho(beta_K)); the proof cites it, applies the Jones-Markov theorem to get C = J_K, and rearranges E_cat = T_reg - C. Each step follows; conditional on the named hypothesis."
       }
     ],
     "da-lean-narrative-divergence": [
