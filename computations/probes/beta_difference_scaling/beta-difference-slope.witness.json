@@ -1,0 +1,50 @@
+{
+ "description": "T6 asymmetry-slope regression of dB, model (B_pred_MeV) vs AME (diagnostic, scope a); exact rational arithmetic",
+ "q0Anchor": "proton",
+ "checks": {
+  "four_bands": true
+ },
+ "allPassed": true,
+ "data": {
+  "1-19": {
+   "n": 37,
+   "slope_model": "1.2981",
+   "slope_ame": "9.7889",
+   "ratio_ame_over_model": "7.5408",
+   "const_model": "3.0381",
+   "const_ame": "3.7506",
+   "r2_model": "0.02656",
+   "r2_ame": "0.5221"
+  },
+  "20-59": {
+   "n": 180,
+   "slope_model": "3.1718",
+   "slope_ame": "16.38",
+   "ratio_ame_over_model": "5.1643",
+   "const_model": "-0.27937",
+   "const_ame": "-3.587",
+   "r2_model": "0.08782",
+   "r2_ame": "0.7946"
+  },
+  "60-149": {
+   "n": 493,
+   "slope_model": "1.4662",
+   "slope_ame": "16.82",
+   "ratio_ame_over_model": "11.472",
+   "const_model": "-2.0543",
+   "const_ame": "-8.2241",
+   "r2_model": "0.005519",
+   "r2_ame": "0.5443"
+  },
+  "150-399": {
+   "n": 299,
+   "slope_model": "-11.041",
+   "slope_ame": "12.894",
+   "ratio_ame_over_model": "-1.1678",
+   "const_model": "5.5255",
+   "const_ame": "-9.3871",
+   "r2_model": "0.0462",
+   "r2_ame": "0.234"
+  }
+ }
+}
