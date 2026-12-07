@@ -7,7 +7,6 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Logic.Equiv.Fintype
 import Mathlib.Data.Finset.Powerset
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -250,11 +249,12 @@ open QOU.Nuclear.ProductionBindingHypotheses
 occupancy of a bond under a saturated (`min(3, d)` pairs, one per bond), permutation-invariant
 placement of total weight `1`; a nucleon with no bond keeps the full share `1`. -/
 class SymmetricSaturatedStrandPlacement (K : Type*) [CommRing K] (share : ℕ → K) : Prop where
+  degree_unit : ∀ d : ℕ, 1 ≤ d → IsUnit (d : K)
   share_zero : share 0 = 1
   placement : ∀ d : ℕ, 1 ≤ d → ∃ w : Finset (Fin d) → K, Saturated w (min 3 d) ∧
     PermInvariant w ∧ totalWeight w = 1 ∧ ∀ i : Fin d, share d = occupancy w i
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **The port cap is derived from P1–P3.** -/
 instance threeStrandPortCap_of_placement (share : ℕ → K)
@@ -263,13 +263,13 @@ instance threeStrandPortCap_of_placement (share : ℕ → K)
     rcases Nat.eq_zero_or_pos d with rfl | hd
     · rw [h.share_zero]; unfold cap3Strand; simp
     · obtain ⟨w, hs, hp, ht, hw⟩ := h.placement d hd
-      have hu : IsUnit (d : K) := isUnit_iff_ne_zero.mpr (by positivity)
+      have hu : IsUnit (d : K) := h.degree_unit d hd
       rw [hw ⟨0, hd⟩]
       exact occupancy_eq_cap3Strand hs hp ht hd hu ⟨0, hd⟩
 
 /-- The uniform placement: every set of `m` bonds gets weight `1 / C(d, m)`. -/
 noncomputable def uniformPlacement (d m : ℕ) : Finset (Fin d) → K :=
-  fun S => if S.card = m then ((d.choose m : ℕ) : K)⁻¹ else 0
+  fun S => if S.card = m then Ring.inverse ((d.choose m : ℕ) : K) else 0
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem uniformPlacement_saturated (d m : ℕ) : Saturated (uniformPlacement (K := K) d m) m :=
@@ -280,7 +280,8 @@ theorem uniformPlacement_permInvariant (d m : ℕ) :
     PermInvariant (uniformPlacement (K := K) d m) :=
   fun σ S => by simp [uniformPlacement, Finset.card_map]
 
-theorem uniformPlacement_total {d m : ℕ} (hm : m ≤ d) :
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem uniformPlacement_total {d m : ℕ} (hc0 : IsUnit ((d.choose m : ℕ) : K)) :
     totalWeight (uniformPlacement (K := K) d m) = 1 := by
   unfold totalWeight uniformPlacement
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul]
@@ -288,21 +289,22 @@ theorem uniformPlacement_total {d m : ℕ} (hm : m ≤ d) :
     rw [← Finset.powerset_univ, ← Finset.powersetCard_eq_filter, Finset.card_powersetCard,
       Finset.card_univ, Fintype.card_fin]
   rw [hc]
-  have : ((d.choose m : ℕ) : K) ≠ 0 := by
-    exact_mod_cast (Nat.choose_pos hm).ne'
-  field_simp
+  exact Ring.mul_inverse_cancel _ hc0
 
-/-- **The premises are satisfiable**: the share `cap3Strand` itself, realised by the uniform
-placement, satisfies P1–P3. So `SymmetricSaturatedStrandPlacement` is not vacuous. -/
-theorem cap3Strand_placement :
+/-- **The premises are satisfiable**: when every positive natural is a unit of `K`, the share
+`cap3Strand` itself, realised by the uniform placement, satisfies P1–P3. So
+`SymmetricSaturatedStrandPlacement` is not vacuous. -/
+theorem cap3Strand_placement (hunit : ∀ n : ℕ, 1 ≤ n → IsUnit (n : K)) :
     SymmetricSaturatedStrandPlacement K (fun d : ℕ => cap3Strand (d : K)) where
+  degree_unit := hunit
   share_zero := by unfold cap3Strand; simp
   placement d hd := by
+    have hc0 : IsUnit ((d.choose (min 3 d) : ℕ) : K) :=
+      hunit _ (Nat.choose_pos (min_le_right 3 d))
     refine ⟨uniformPlacement d (min 3 d), uniformPlacement_saturated d _,
-      uniformPlacement_permInvariant d _, uniformPlacement_total (min_le_right 3 d), fun i => ?_⟩
-    have hu : IsUnit (d : K) := isUnit_iff_ne_zero.mpr (by positivity)
+      uniformPlacement_permInvariant d _, uniformPlacement_total hc0, fun i => ?_⟩
     exact (occupancy_eq_cap3Strand (uniformPlacement_saturated d _)
-      (uniformPlacement_permInvariant d _) (uniformPlacement_total (min_le_right 3 d)) hd hu i).symm
+      (uniformPlacement_permInvariant d _) (uniformPlacement_total hc0) hd (hunit d hd) i).symm
 
 end Instance
 
@@ -405,18 +407,18 @@ end Premises
 
 section GroundStateCap
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **The port cap from energy minimisation.** For any weight that depends on a placement only
 through its energy and is supported on the ground states (bond-independent pair energy `c > 0`),
-normalised to total weight `1`, every bond of a degree-`d ≥ 1` nucleon has occupancy
+normalised to total weight `1`, every bond of a degree-`d ≥ 1` nucleon (`d` a unit of `K`) has occupancy
 `cap3Strand d = min(1, 3·d⁻¹)`. -/
 theorem groundState_occupancy_eq_cap3Strand {d : ℕ} (c : K) (g : K → K)
-    (htot : totalWeight (groundStatePlacement (d := d) c g) = 1) (hd : 1 ≤ d) (i : Fin d) :
+    (htot : totalWeight (groundStatePlacement (d := d) c g) = 1) (hd : 1 ≤ d)
+    (hu : IsUnit (d : K)) (i : Fin d) :
     occupancy (groundStatePlacement (d := d) c g) i = cap3Strand (d : K) :=
   occupancy_eq_cap3Strand (groundStatePlacement_saturated c g)
-    (groundStatePlacement_permInvariant c g) htot hd
-    (isUnit_iff_ne_zero.mpr (by positivity)) i
+    (groundStatePlacement_permInvariant c g) htot hd hu i
 
 end GroundStateCap
 

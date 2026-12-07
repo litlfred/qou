@@ -41,18 +41,19 @@ supply it (owner's call).
 ends), or anything up to the minimum (coupled ends). Production's geometric mean is outside every coupling
 when the caps differ. This affects the TF edge-share thread and production; it is a finding, not a change.
 
-Edge sums on the production FCC clusters (exact caps, edges only; not binding, not scored):
+Edge sums on the production FCC clusters (exact rationals, edges only; not binding, not scored). The
+geometric-mean sum is irrational and not computed; on every unequal edge it exceeds `min` (Lean):
 
-| A | edges | unequal caps | Σ geometric | Σ min | Σ product |
-|---|---|---|---|---|---|
-| 4 | 6 | 0 | 6.000 | 6.000 | 6.000 |
-| 12 | 32 | 27 | 17.68 | 15.22 | 10.05 |
-| 40 | 150 | 108 | 59.07 | 51.53 | 24.42 |
-| 100 | 426 | 290 | 147.50 | 128.98 | 54.19 |
-| 238 | 1123 | 647 | 352.86 | 319.20 | 116.56 |
+| A | edges | unequal caps | Σ min | Σ product |
+|---|---|---|---|---|
+| 4 | 6 | 0 | 6 | 6 |
+| 12 | 32 | 27 | 15.22 | 10.05 |
+| 40 | 150 | 108 | 51.53 | 24.42 |
+| 100 | 426 | 290 | 128.98 | 54.19 |
+| 238 | 1123 | 647 | 319.20 | 116.56 |
 
-⁴He is the same under all three (K₄ saturation). The `min` rule is the largest edge rule any joint placement
-allows.
+(Decimal renderings of the exact sums the probe prints.) ⁴He is the same under every rule (K₄ saturation).
+The `min` rule is the largest edge rule any joint placement allows.
 
 **Spectral measure.** The conjecture is now exactly one scalar premise: one strand step weighs `q⁻¹`. The
 corpus Dirac operator supplies `q⁻¹` per first-order step and `q⁻²` per Laplacian step (pointer from the

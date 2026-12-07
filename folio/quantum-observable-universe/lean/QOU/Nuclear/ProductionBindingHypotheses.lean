@@ -25,7 +25,7 @@ corpus does not derive:
 derived from three placement premises (`QOU.Nuclear.ThreeStrandPortCapDerivation`). Proved here,
 under the classes: the share of a nucleon of degree `1..3` is `1`, every nucleon's total bond share is at
 most `3`, and the pair weight is `m_e·(1 + q)/ħ_q³·b₁`. The value of `b₁` and of `q₀` are not
-part of this file, which is generic over a field.
+part of this file, which is generic over a commutative ring.
 -/
 
 namespace QOU.Nuclear.ProductionBindingHypotheses
@@ -60,22 +60,16 @@ theorem total_share_le_three {K : Type*} [CommRing K] [LinearOrder K] [IsStrictO
 
 /-- **Conjecture (no instance): the linear spectral measure.** The pair weight `pairWeight` of the
 production binding is `m_e · q·ℳ₁(q⁻¹) · b₁`: the cubic spectral pole at the linear argument
-`q⁻¹`, times the one-slot Markov bond coefficient `b₁`. -/
-class LinearSpectralMeasure (K : Type*) [Field K] (q me b1 pairWeight : K) : Prop where
-  pair_eq : pairWeight = me * (q * spectralMultiplierM1 q⁻¹) * b1
+`q⁻¹` (`Ring.inverse q`), times the one-slot Markov bond coefficient `b₁`. -/
+class LinearSpectralMeasure (K : Type*) [CommRing K] (q me b1 pairWeight : K) : Prop where
+  pair_eq : pairWeight = me * (q * spectralMultiplierM1 (Ring.inverse q)) * b1
 
 /-- Under the linear spectral measure, the pair weight is `m_e·(1 + q)/ħ_q³·b₁`
 (from `spectral_pole_enhances_k1_by_inv_hbar_cubed`). -/
-theorem pairWeight_eq {K : Type*} [Field K] {q me b1 pairWeight : K}
+theorem pairWeight_eq {K : Type*} [CommRing K] {q me b1 pairWeight : K}
     [h : LinearSpectralMeasure K q me b1 pairWeight]
-    (hq0 : q ≠ 0) (hq1 : q ≠ 1) (hqm : q ≠ -1) (hq2 : 1 + q ^ 2 ≠ 0) :
-    pairWeight = me * ((1 + q) / (hbarQ q) ^ 3) * b1 := by
-  have h1q : IsUnit (1 - q) := isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr (Ne.symm hq1))
-  have hpq : IsUnit (1 + q) := isUnit_iff_ne_zero.mpr (by
-    intro h; apply hqm; linear_combination h)
-  have hk := (spectral_pole_enhances_k1_by_inv_hbar_cubed.2.1 (isUnit_iff_ne_zero.mpr hq0) h1q hpq
-    (isUnit_iff_ne_zero.mpr hq2)).2.1
-  rw [Ring.inverse_eq_inv'] at hk
-  rw [h.pair_eq, hk, div_eq_mul_inv]
+    (hq0 : IsUnit q) (h1q : IsUnit (1 - q)) (hpq : IsUnit (1 + q)) (hq2 : IsUnit (1 + q ^ 2)) :
+    pairWeight = me * ((1 + q) * Ring.inverse ((hbarQ q) ^ 3)) * b1 := by
+  rw [h.pair_eq, (spectral_pole_enhances_k1_by_inv_hbar_cubed.2.1 hq0 h1q hpq hq2).2.1]
 
 end QOU.Nuclear.ProductionBindingHypotheses
