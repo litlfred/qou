@@ -7,13 +7,13 @@
   "pdf_pages": "144-150",
   "printed_pages": "134-140",
   "snapshots": [
-   "snapshots/page-144.png",
-   "snapshots/page-145.png",
-   "snapshots/page-146.png",
-   "snapshots/page-147.png",
-   "snapshots/page-148.png",
-   "snapshots/page-149.png",
-   "snapshots/page-150.png"
+   "page-144.png",
+   "page-145.png",
+   "page-146.png",
+   "page-147.png",
+   "page-148.png",
+   "page-149.png",
+   "page-150.png"
   ]
  },
  "extracted": "2026-12-07 from the PDF text layer (pdftotext -layout) and checked against the page-149 snapshot; not OCR.",
