@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:ns-obstruction-tower",
+export default conjecture({
+  label: "conj:ns-obstruction-tower",
+  renamedFrom: ["prop:ns-obstruction-tower"],
   lean: { ref: "qou:QOU.FluidDynamics.ns_obstruction_tower", validation: "not_checked" },
   title:
     "Conditional collision-locus criterion for the NS obstruction tower",

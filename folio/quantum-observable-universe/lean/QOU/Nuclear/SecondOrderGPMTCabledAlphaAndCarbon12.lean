@@ -535,6 +535,27 @@ theorem ursellClusterSeq_twoBody_screened {R : Type*} [CommRing R] (μ : ℕ →
     ring
   exact ⟨hz1, hz2, hz3, hz4, hz5, hz6⟩
 
+/-- **Two-body screening through `K = 8` (`ursellClusterSeq_twoBody_screened_seven_eight`):**
+over **every** `[CommRing R]`, whenever `μ 1 = 0` and `μ 2 = 0`,
+`Z_7 = μ_7 + 35 μ_3 μ_4` (the `35` splittings of `7` into a `3`-cluster and a `4`-cluster) and
+`Z_8 = μ_8 + 56 μ_3 μ_5 + 35 μ_4²` (`56` splittings `3 + 5`, `35` splittings `4 + 4`). -/
+theorem ursellClusterSeq_twoBody_screened_seven_eight {R : Type*} [CommRing R] (μ : ℕ → R)
+    (h1 : μ 1 = 0) (h2 : μ 2 = 0) :
+    ursellClusterSeq μ 7 = μ 7 + 35 * μ 3 * μ 4 ∧
+      ursellClusterSeq μ 8 = μ 8 + 56 * μ 3 * μ 5 + 35 * μ 4 ^ 2 := by
+  obtain ⟨hz1, hz2, hz3, hz4, hz5, hz6⟩ := ursellClusterSeq_twoBody_screened μ h1 h2
+  have hz7 : ursellClusterSeq μ 7 = μ 7 + 35 * μ 3 * μ 4 := by
+    rw [ursellClusterSeq_succ]
+    norm_num [Finset.sum_range_succ, Nat.choose]
+    simp only [hz1, hz2, hz3, hz4, hz5, hz6, h1, h2]
+    ring
+  have hz8 : ursellClusterSeq μ 8 = μ 8 + 56 * μ 3 * μ 5 + 35 * μ 4 ^ 2 := by
+    rw [ursellClusterSeq_succ]
+    norm_num [Finset.sum_range_succ, Nat.choose]
+    simp only [hz1, hz2, hz3, hz4, hz5, hz6, hz7, h1, h2]
+    ring
+  exact ⟨hz7, hz8⟩
+
 /-- Binomial subset-inclusion Mayer cumulant transform (`qou-xsmr` table `s_K ↔ μ_K`):
 `mayerCumulant s K = ∑_{m=0}^K (-1)^{K-m} (K.choose m) s_m`. -/
 def mayerSubsetCumulant {R : Type*} [CommRing R] (s : ℕ → R) (K : ℕ) : R :=

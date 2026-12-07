@@ -247,4 +247,45 @@ theorem sd_exp_strictMono {y : Rˣ} (hy : 1 < (y : R)) (T : ℤ) :
 
 end Ordered
 
+/-! ### `prop:fold-level-ladder-scaling`, bundled -/
+
+section Bundle
+variable {R : Type*} [CommRing R]
+
+/-- **`prop:fold-level-ladder-scaling`, the identities of parts 1–5 over a
+commutative ring.** (1) `3 · cl n = 2n(n+1)(n+2)` and the closures `4, 16, 40,
+80, 140`; (2) `3 · cl n · d = 2(n+2) ω` when `d · n(n+1) = ω`; (3) the second
+difference is `0`, `2cT²` and `2` for affine, `c x²` and the Casimir `T(T+1)`;
+(4) the flavour weight is log-linear; (5) the step-one second difference of a
+pure power `y^T` is `y^(T−1)(y−1)²` and grows by the factor `y`, and the
+`q`-Casimir `x^m + x^(−m)` is bar-even and linked at a root of unity. The
+strict growth for `y > 1` is `sd_exp_strictMono` (ordered ring). -/
+theorem fold_level_ladder_scaling :
+    (∀ n : ℕ, 3 * foldClosure n = 2 * n * (n + 1) * (n + 2)) ∧
+    (foldClosure 1 = 4 ∧ foldClosure 2 = 16 ∧ foldClosure 3 = 40 ∧ foldClosure 4 = 80 ∧
+      foldClosure 5 = 140) ∧
+    (∀ (ω d : R) (n : ℕ), d * ((n : R) * ((n : R) + 1)) = ω →
+      3 * ((foldClosure n : R) * d) = 2 * ((n : R) + 2) * ω) ∧
+    ((∀ a b k T : R, sd (fun x => a * x + b) k T = 0) ∧
+      (∀ c k T : R, sd (fun x => c * x ^ 2) k T = 2 * c * T ^ 2) ∧
+      (∀ T : R, sd classicalCasimir T 1 = 2)) ∧
+    (∀ (x : Rˣ) (t : ℤ),
+      flavourWeight x (t + 1) * flavourWeight x (t - 1) = flavourWeight x t ^ 2) ∧
+    ((∀ (y : Rˣ) (T : ℤ),
+        ((y ^ (T + 1) : Rˣ) : R) + ((y ^ (T - 1) : Rˣ) : R) - 2 * ((y ^ T : Rˣ) : R) =
+          ((y ^ (T - 1) : Rˣ) : R) * ((y : R) - 1) ^ 2) ∧
+      (∀ (y : Rˣ) (T : ℤ),
+        ((y ^ (T + 1 + 1) : Rˣ) : R) + ((y ^ (T + 1 - 1) : Rˣ) : R) -
+            2 * ((y ^ (T + 1) : Rˣ) : R) =
+          (y : R) * (((y ^ (T + 1) : Rˣ) : R) + ((y ^ (T - 1) : Rˣ) : R) -
+            2 * ((y ^ T : Rˣ) : R))) ∧
+      (∀ (x : Rˣ) (m : ℤ), qCasimirM (R := R) x⁻¹ m = qCasimirM x m) ∧
+      (∀ (x : Rˣ) (l : ℕ), x ^ (2 * l) = 1 → ∀ m : ℤ,
+        qCasimirM (R := R) x (2 * l - m) = qCasimirM x m)) :=
+  ⟨three_mul_foldClosure, foldClosure_five, closure_mul_spacing,
+    ⟨sd_affine, sd_quadratic, sd_classicalCasimir⟩, flavour_logLinear,
+    ⟨sd_exp, sd_exp_succ, qCasimir_bar, qCasimir_linkage⟩⟩
+
+end Bundle
+
 end QOU.Nuclear.FoldLevelLadder

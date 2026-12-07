@@ -106,6 +106,7 @@ export default chapter({
             "coxeter-geometric-representation",
             "coxeter-geometric-representation-proof",
             "tau-assignment-tower-square",
+            "tau-assignment-tower-square-proof",
             "braid-link-types",
           ],
         }),
@@ -307,6 +308,8 @@ export default chapter({
         // Keystone: 4₁ (Higgs) amphichiral ⇒ CS=0 ⇒ real complex volume;
         // the bare Higgs gives only the mass face, Q_β is the binding defect.
         "self-dual-higgs-real-volume",
+        "self-dual-higgs-real-volume-proof",
+        "self-dual-higgs-real-volume-reading",
         // Cusp-shape bar-parity: Φ₆ modulus splits Vol⊕i·CS (barEven ω=1,
         // barOdd ω²=−3); meridian holonomy is a boost (rapidity ln q₀); the
         // per-operation tick is the Compton time, not the Planck time.

@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.Trace
 import Mathlib.Algebra.Module.Basic
 
 
@@ -58,5 +59,35 @@ theorem jet_prolongation_preserves_trace
     ev' * coev' = ev * coev := by
   obtain ⟨hev, hcoev⟩ := frobenius_preserved
   rw [hev, hcoev]
+
+end QOU.Torsion
+
+namespace QOU.Torsion
+
+open LinearMap
+
+universe u
+
+/-- **Trace additivity along the jet tower (item 1, module model).** For finite
+    free `R`-modules with splittings `A_{n+1} ≃ A_n × C_n`, the trace of the
+    identity is additive, `tr(id_{A_{n+1}}) = tr(id_{A_n}) + tr(id_{C_n})`; if
+    every complement has trace `0`, the trace is constant along the tower. -/
+theorem trace_id_tower {R : Type u} [CommRing R]
+    (A C : ℕ → Type u) [∀ n, AddCommGroup (A n)] [∀ n, Module R (A n)]
+    [∀ n, Module.Free R (A n)] [∀ n, Module.Finite R (A n)]
+    [∀ n, AddCommGroup (C n)] [∀ n, Module R (C n)]
+    [∀ n, Module.Free R (C n)] [∀ n, Module.Finite R (C n)]
+    (e : ∀ n, A (n + 1) ≃ₗ[R] A n × C n) :
+    (∀ n, trace R (A (n + 1)) id = trace R (A n) id + trace R (C n) id) ∧
+    ((∀ n, trace R (C n) id = 0) → ∀ n, trace R (A n) id = trace R (A 0) id) := by
+  have step : ∀ n, trace R (A (n + 1)) id = trace R (A n) id + trace R (C n) id := by
+    intro n
+    have h := trace_conj' (R := R) (LinearMap.id : A (n + 1) →ₗ[R] A (n + 1)) (e n)
+    rw [LinearEquiv.conj_id] at h
+    rw [← h, ← LinearMap.prodMap_id, trace_prodMap']
+  refine ⟨step, fun h0 n => ?_⟩
+  induction n with
+  | zero => rfl
+  | succ k ih => rw [step k, h0 k, add_zero, ih]
 
 end QOU.Torsion

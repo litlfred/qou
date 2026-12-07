@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-pair-skein-mass-formula",
     "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link",
+    "papers/quantum-observable-universe/blocks/conj-fermion-boson-weight",
     "papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues",
     "papers/quantum-observable-universe/blocks/thm-generation-completeness",
     "papers/quantum-observable-universe/blocks/rem-knot-exhaustiveness"

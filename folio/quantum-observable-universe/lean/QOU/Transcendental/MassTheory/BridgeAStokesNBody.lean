@@ -346,12 +346,9 @@ theorem pure_add (e : T3 K) (f g : M) : Braiding.ColourFlavourMirror.pure e (f +
 theorem pure_smul (e : T3 K) (r : K) (f : M) : Braiding.ColourFlavourMirror.pure e (r • f) = r • Braiding.ColourFlavourMirror.pure e f := by
   funext a b c; simp [Braiding.ColourFlavourMirror.pure, smul_comm (e a b c) r f]
 
-/-- The flavour Hecke quadratic in Jimbo normalisation. -/
-def FlavourHecke (q : K) (B : M →ₗ[K] M) : Prop := ∀ f, B (B f) = (q - q⁻¹) • B f + f
-
 theorem singlet_sq_aux (q : K) (hq : q ≠ 0) (B : M →ₗ[K] M) (hB : FlavourHecke q B) (f : M) :
     (-q⁻¹) • B ((-q⁻¹) • B f) = (-(1 - q⁻¹ ^ 2)) • ((-q⁻¹) • B f) + (q⁻¹ ^ 2) • f := by
-  rw [map_smul, hB f]
+  rw [map_smul, hB f, Ring.inverse_eq_inv']
   match_scalars <;> field_simp
 
 /-- **On the colour singlet, `X₁₂` satisfies `(X + 1)(X − q⁻²) = 0`** once the flavour
@@ -386,16 +383,6 @@ open QOU.Braiding.ColourFlavourMirror QOU.Braiding.JimboGl3Singlet
 
 variable {α β : ℂ}
 
-/-- The flavour operator of a three-strand matrix, acting on `(ℂ²)^{⊗3}` as vectors. -/
-noncomputable def flav (G : Mat 2) : ((Fin 3 → Fin 2) → ℂ) →ₗ[ℂ] ((Fin 3 → Fin 2) → ℂ) :=
-  Matrix.toLin' G
-
-theorem flavourHecke_of_matrix {q : ℂ} {G : Mat 2}
-    (hG : G * G = (q - q⁻¹) • G + (1 : ℂ) • (1 : Mat 2)) : FlavourHecke q (flav G) := by
-  intro f
-  simp only [flav, Matrix.toLin'_apply, Matrix.mulVec_mulVec, hG, Matrix.add_mulVec,
-    Matrix.smul_mulVec, Matrix.one_mulVec, one_smul]
-
 /-- **Bridge A on colour singlets (three strands).** Under P1–P3 for flavour, the named
 assumption `ColourTubeBraided` for colour, and `q = e^{iπβ}` not a root of unity:
 * each strand monodromy, restricted to colour singlets, satisfies `(X + 1)(X − q⁻²) = 0`;
@@ -426,7 +413,7 @@ theorem lagrangian_singlet_bridge (hβ : β ≠ 0)
   subst h1 h2
   have H : ∀ j : Fin 2, FlavourHecke (qC (β / 2))
       (flav (jimboNormalised α β (genMonodromy permRep (U j) j))) := fun j =>
-    flavourHecke_of_matrix (nbody_monodromy_hecke hβ hκ U hU j)
+    flavourHecke_of_matrix (by rw [Ring.inverse_eq_inv']; exact nbody_monodromy_hecke hβ hκ U hU j)
   exact ⟨singlet_quadratic_12 _ hq _ (H 0) f, singlet_quadratic_23 _ hq _ (H 1) f,
     singlet_exterior_iff _ hq _ _ f⟩
 

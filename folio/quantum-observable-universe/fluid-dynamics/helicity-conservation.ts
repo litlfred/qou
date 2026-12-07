@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:helicity-conservation",
+export default conjecture({
+  label: "conj:helicity-conservation",
+  renamedFrom: ["prop:helicity-conservation"],
   lean: { ref: "qou:QOU.FluidDynamics.helicity_conservation", validation: "not_checked" },
   title: "Categorical helicity conservation",
   uses: [

@@ -168,4 +168,25 @@ theorem char_seven_forces (L : R → R) (L1 w2 q r s : R) (h7 : (7 : R) = 0)
   rw [hrw, hrs, hrr] at hC
   linear_combination -hA + 4 * hB - 2 * hC + (2 * L w2 - L q) * h7
 
+/-- **`prop:fivetwo-level-seven-ladder`, bundled.** From the four reflection relations and
+the three five-term instances, the three cleared level-seven numerators
+`7·T₁ = 17·L1`, `7·T₂ = 5·L1`, `7·T₃ = −L1` hold, and in particular
+`7·(T₁ + T₂ + T₃) = 21·L1`. -/
+theorem level_seven_ladder
+    (L : R → R) (L1 w2 q r s : R)
+    (hrw : L (1 - w2) = L1 - L w2)
+    (hrq : L (1 - q) = L1 - L q)
+    (hrr : L (1 - r) = L1 - L r)
+    (hrs : L (1 - s) = L1 - L s)
+    (hA : 2 * L w2 - L (1 - q) - 2 * L r = 0)
+    (hB : L (1 - w2) + L q - L (1 - q) - L (1 - s) - L w2 = 0)
+    (hC : L w2 + L s - L (1 - w2) - L (1 - s) - L (1 - r) = 0) :
+    ((7 * (2 * L1 + 2 * L w2 - L q) = 17 * L1)
+      ∧ (7 * (2 * L w2 - L r) = 5 * L1)
+      ∧ (7 * (-(2 * L1) + 2 * L w2 + L s) = -L1))
+    ∧ 7 * ((2 * L1 + 2 * L w2 - L q) + (2 * L w2 - L r)
+        + (-(2 * L1) + 2 * L w2 + L s)) = 21 * L1 :=
+  ⟨numerators_of_five_term L L1 w2 q r s hrw hrq hrr hrs hA hB hC,
+    sum_of_numerators L L1 w2 q r s hrw hrq hrr hrs hA hB hC⟩
+
 end FiveTwoLevelSevenLadder
