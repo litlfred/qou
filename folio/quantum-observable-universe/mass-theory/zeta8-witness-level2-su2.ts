@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Level-2 SU(2) Verlinde witness at $q = \\zeta_8$: " +
     "$(\\zeta_8;\\zeta_8)_7 = 8$, $\\mathrm{ord}(\\sigma_i) = 8$, " +
-    "$[4]_q = 0$, and the Wenzl annihilator",
+    "and $[4]_q = 0$",
   lean: {
     ref: "qou:QOU.BraidKnot.Zeta8Witness.zeta8_witness",
   },
@@ -28,6 +28,7 @@ export default proposition({
     "categorical-witness",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Restricted to items 1 to 3 with the owner's approval (group B statement fixes). The level-2 Verlinde reading (negligibility of the representations with first-column length at least 4, the WZW level k = 2, and the Delta a_m cancellation) moved to rem:zeta8-level2-verlinde-reading, since nothing here derives it. The Lean zeta8_witness proves exactly items 1 to 3 (item 2 as zeta^k != 1 for 1 <= k <= 7); wenzlAnnihilatorHolds there is a named predicate, not a theorem." },
     {
       kind: "note",
       date: "2026-06-01",

@@ -4,6 +4,4 @@ All three identities come from one fact: a primitive 8th root of unity $\zeta$ i
 
 **(2)** Primitivity means $\zeta^k = 1$ exactly when $8 \mid k$, so $\zeta^k \neq 1$ for $1 \le k \le 7$. The quadratic relation $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ at $q = \zeta$ has roots $\zeta$ and $-\zeta^{-1} = \zeta^4 \cdot \zeta^{-1} = \zeta^3$, using $\zeta^4 = -1$ from item (3). These are distinct, and both are 8th roots of unity, so $(X - \zeta)(X - \zeta^3)$ divides $X^8 - 1$ and hence $\sigma_i^8 = 1$. Conversely, for $n \ge 2$ the one-dimensional representation $\sigma_i \mapsto q$ sends $\sigma_i^k$ to $\zeta^k \neq 1$ for $1 \le k \le 7$, so no smaller power of $\sigma_i$ is the identity. The order of $\sigma_i$ is therefore exactly $8$.
 
-**(3)** Since $(\zeta^4)^2 = 1$ and $\zeta^4 \neq 1$, we have $\zeta^4 = -1$, and so also $\zeta^{-4} = -1$. Thus $q^4 - q^{-4} = 0$ at $q = \zeta$, while $q - q^{-1} \neq 0$ because $\zeta^2 \neq 1$. Hence $[4]_q = 0$ at $q = \zeta$.
-
-These three identities are the algebraic input to the level-2 reading in the statement. The further assertion that the representations listed there are negligible, that is, lie in the kernel of the Wenzl projector at this root of unity, is not derived from items (1) to (3) and is not proved here. $\square$
+**(3)** Since $(\zeta^4)^2 = 1$ and $\zeta^4 \neq 1$, we have $\zeta^4 = -1$, and so also $\zeta^{-4} = -1$. Thus $q^4 - q^{-4} = 0$ at $q = \zeta$, while $q - q^{-1} \neq 0$ because $\zeta^2 \neq 1$. Hence $[4]_q = 0$ at $q = \zeta$. $\square$

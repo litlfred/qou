@@ -900,6 +900,7 @@ export default chapter({
         "a8-partition-function-identity-proof",
         "zeta8-witness-level2-su2",
         "zeta8-witness-level2-su2-proof",
+        "zeta8-level2-verlinde-reading",
       ],
     }),
 
