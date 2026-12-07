@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-skein-coulomb-enhancement",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:skein-coulomb-enhancement",
+  "kind": "remark",
+  "title": "Coulomb enhancement from electron-proton Skein crossings",
+  "tags": [
+    "coulomb",
+    "fermi-function",
+    "sommerfeld",
+    "skein",
+    "beta-decay",
+    "half-life",
+    "electron",
+    "crossing"
+  ],
+  "leanRef": "qou:QOU.Archimedean.skein_coulomb_enhancement",
+  "text": "skein-coulomb-enhancement.md",
+  "leanSource": "skein-coulomb-enhancement.lean",
+  "provenance": "authored"
+}

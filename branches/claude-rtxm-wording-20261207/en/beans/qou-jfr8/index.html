@@ -1,0 +1,1865 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SW-5: irreducibility + pairwise inequivalence of the ρ_λ (qou-jfr8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jfr8",
+  "dcterms:title": "SW-5: irreducibility + pairwise inequivalence of the ρ_λ",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T19:33:07Z",
+  "dcterms:modified": "2026-11-22T21:30:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-u86i/",
+      "dcterms:identifier": "qou-u86i",
+      "dcterms:title": "SW-4: Hoefsmit seminormal reps ρ_λ : H_n(q) → M_{d_λ}(K) on the SYT basis (explicit σ_i matrices)"
+    }
+  ],
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-j377/",
+      "dcterms:identifier": "qou-j377",
+      "dcterms:title": "SW-6 (=R2b): semisimplicity of H_n(q) at generic q (Tits deformation / ρ_λ separate points)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jfr8--sw-5-irreducibility-pairwise-inequivalence-of-the.md"
+  },
+  "dcterms:description": "Each Hoefsmit rep is irreducible and ρ_λ ≇ ρ_μ for λ≠μ (distinct central characters). Ref: [wenzl1988].\n\n## ✅ Concrete (2,1) case PROVED (2026-08-10) — sorry-free, axiom-clean\n\n[`QOU/SchurWeyl/Irreducibility.lean`](https://github.com/litlfred/qou/blob/claude/agent-task-662242-vag458/folio/quantum-observable-universe/lean/QOU/SchurWeyl/Irreducibility.lean):\n`seminormal21_no_common_eigenvector` (q≠0) — S0, S1 have no common eigenvector,\nhence no common 1-dim invariant subspace, hence the 2-dim shape-(2,1) rep is\nIRREDUCIBLE. Proof: an S0-eigenvector is axis-aligned (distinct eigenvalues\nq≠-q⁻¹ via q+q⁻¹≠0), but S1 fixes neither axis (c₀₁=1, c₁₀=(q⁴+q²+1)/(q²+1)²>0).\nlean-direct EXIT=0; axioms [propext, Classical.choice, Quot.sound]; wired into QOU.lean.\n\nGeneral-λ irreducibility depends on the general seminormal construction — stays\nwith residual bean qou-im9l (needs SW-4-gen first).\n\n\n## Re-scoped 2026-08-19 — the general case is now REACHABLE, and the enabling input just landed\n\nPrior state: only the concrete shape-(2,1) case\n(`Irreducibility.seminormal21_no_common_eigenvector`, q != 0). The general case\nlooked blocked on the general seminormal rep. **It no longer is.** Two things\nlanded since:\n\n- `hoefsmit_seminormal_rep` for all lambda (#5279, qou-im9l) — the reps exist.\n- `seminormalRep_qJM` (#5290, qou-t8qh) — **Ram Thm 4.1**: the q-Jucys-Murphy\n  element L_k acts DIAGONALLY on the SYT basis with entry q^{2.cellContent} at\n  the cell holding k+1.\n\nRam 4.1 is exactly the classical engine for general irreducibility, and it is now\navailable as a proved lemma rather than a plan:\n\n1. The JM family {L_1..L_n} acts diagonally, so it generates a commutative\n   subalgebra whose joint eigenspaces are spanned by subsets of the SYT basis.\n2. **Separation**: distinct SYT of the same shape have distinct content\n   *sequences* (c(T,1),...,c(T,n)) — a standard tableau is determined by its\n   content vector. Hence the joint eigenvalue sequences (q^{2c(T,k)})_k are\n   pairwise distinct at generic q, so each joint eigenspace is ONE line.\n   => every H_n(q)-invariant subspace is a span of a SUBSET of the SYT basis.\n3. **Connectivity**: an invariant subspace containing T also contains s_k.T\n   whenever the swap is admissible, since genMat's off-diagonal entry is nonzero\n   (`offDiag`, and `genMat_ne_scalar`). SYT of a fixed shape are connected under\n   admissible swaps.\n   => the only invariant subspaces are 0 and everything. IRREDUCIBLE.\n\nStep 2 is the one with real content and is where the work is: *content vector\ndetermines the tableau*, plus the genericity that q^{2a} = q^{2b} implies a = b\n(which is exactly the q^2 not a root of unity hypothesis already carried by\n`seminormalRep`). Step 3 needs SYT connectivity under admissible swaps — check\n`SytRowSuperstandard.syt_all_connect_to_some` and\n`SytAdmissible.exists_swapAdmissible_of_one_lt_card` before building it.\n\nPairwise inequivalence rho_lambda !=~ rho_mu for lambda != mu is the second half and\nfalls out of the same separation: the L_k eigenvalue MULTISET is the multiset of\ncell contents of lambda, which determines lambda.\n\nCLAIMED by this session 2026-08-19.\n\n\n## Progress 2026-08-19 (PR #5307) — separation half LANDED sorry-free\n\n**Corpus-grep finding that changed the plan:** step 2 (content tuple determines\nthe tableau) was ALREADY PROVED in the corpus as\n`BraidKnot.JucysMurphy.syt_content_tuple_injective` — the Okounkov-Vershik stack\nunder BraidKnot/, sorry-free, 950 lines. I nearly rebuilt it. What was actually\nmissing is the TRANSLATION between the repo's two StandardYoungTableau types\n(QOU.Mathlib.* used by SchurWeyl vs QOU.BraidKnot.* used by OV), which differ by\nan off-by-one label convention.\n\nLanded:\n- `SytContentTuple.lean`: `cellOf_eq_tableauCellEquiv` (the label\n  correspondence across the existing type bridge) + `syt_eq_of_cellContent_eq`\n  (separation in the cellOf API).\n- `SeminormalSimpleSpectrum.lean`: `zpow_injective_of_not_root_of_unity`,\n  `seminormalRep_qJM_diag`, and `seminormalRep_qJM_spectrum_injective` — the\n  joint L_k eigenvalue tuple determines T.\n\nAll sorry-free, axioms [propext, Classical.choice, Quot.sound].\n\n**Sharpening of the plan:** 'Ram 4.1 gives diagonal' is NOT the separation. A\ndiagonal matrix with a repeated entry has a plane of eigenvectors. Diagonal +\nsimple spectrum is what forces joint eigenspaces to be single coordinate lines.\nThe bean's step 1/step 2 split above was right but the writeup blurred them.\n\n## Remaining\n\n1. **Connectivity transport.** `syt_adjacentSwap_connected` /\n   `syt_all_connect_to_some` exist sorry-free on the BraidKnot side; transport\n   them the same way `SytContentTuple` transported separation.\n2. **The invariant-subspace step.** T in an invariant subspace => s_k.T in it,\n   because genMat's off-diagonal entry `offDiag` is nonzero.\n3. **DESIGN QUESTION, not yet settled:** what should 'irreducible' BE in Lean\n   here? `AlgHom.range (seminormalRep ...) = top` is the form SW-7 actually\n   consumes and avoids setting up a Module-over-the-algebra structure. Reaching\n   it needs Lagrange interpolation on the simple spectrum to build the diagonal\n   matrix units E_TT from the L_k images, then connectivity to get the\n   off-diagonal units. That interpolation is the largest single remaining piece.\n4. Pairwise inequivalence rho_lambda !=~ rho_mu — the eigenvalue MULTISET is the\n   content multiset of lambda, which determines lambda. Not started.\n\n## Do not duplicate\n\nThe five `cellContent` definitions in the corpus (SchurWeyl/HoefsmitRep,\nBraidKnot/JucysMurphy, MathlibExt/QPartitionCombinatorics,\nMathlibExt/WenzlSchurElement, HeckeAlgebra/JonesMarkovWenzl) are a real\nconsolidation target but are NOT part of this bean. Filed as an observation\nonly.\n\n\n## Range form chosen (owner, 2026-08-19) — skeleton closed at both ends\n\nTarget settled as `AlgHom.range (seminormalRep ...) = top`. Landed sorry-free,\naxiom-clean:\n\n- `DiagonalSeparation.single_self_mem_of_separating` — abstract: a subalgebra\n  containing a DIAGONAL family whose entry-tuples SEPARATE the index set\n  contains every diagonal matrix unit. Finite-set Lagrange interpolation as a\n  product. No Hecke or tableau content, so it checks on its own terms.\n- `DiagonalSeparation.eq_top_of_single_mem` — matrix units generate everything.\n- `SeminormalRange.diagonal_seminormalRep_qJM` — rho(L_k) is its own diagonal.\n- `SeminormalRange.single_self_mem_range` — every DIAGONAL unit is in the image.\n- `SeminormalRange.single_mem_range_of_entry_ne_zero` — a nonzero (T',T) entry\n  anywhere in the image promotes to the off-diagonal unit single T' T 1.\n\n**Lean shape note worth keeping:** matrices are NOT a `CommMonoid`, so\n`Finset.prod` cannot be taken over them even when the particular matrices commute.\nThe interpolation product is taken in the function ring (iota -> R) with\n`diagonal` applied once, and membership recovered by induction on the index set\nthrough diagonal's multiplicativity. First attempt failed on exactly this.\n\n## THE ONE REMAINING GAP\n\nSupplying a nonzero (T', T) entry for EVERY pair. Concretely:\n\n  for T != T', a chain T = T_0, T_1, ..., T_m = T' where each step is an\n  admissible swap, so that genMat's off-diagonal entry offDiag is nonzero at\n  each step; then compose the units (single T'' T' 1 * single T' T 1 =\n  single T'' T 1).\n\n`QOU.BraidKnot.JucysMurphy.syt_adjacentSwap_connected` proves the connectivity\nsorry-free. Transport is HARDER than SytContentTuple was: that one only had to\nmatch LABEL conventions (off-by-one), this one has to match the SWAP notions --\nBraidKnot's `AdjacentSwapStep` / `swapCellsSYT` against SchurWeyl's\n`SwapAdmissible` / `swapTableau`. Budget accordingly; do not assume the same\n5-line bridge works.\n\nPairwise inequivalence (rho_lambda !=~ rho_mu) still not started.\n\n\n## Connectivity LANDED (PR #5321) — and my cost estimate was wrong in the good direction\n\n`SytSwapTransport.lean`, sorry-free: `swapAdmissible_of_sq_axialDist_ne_one`,\n`SwapStep`, `swapStep_of_adjacentSwapStep`, `syt_swapStep_connected`.\n\n**Retracting the estimate in the previous entry.** I wrote that this transport\nwould be 'strictly larger' than SytContentTuple because the SWAP CONSTRUCTIONS\nwould have to be matched. They do not. `AdjacentSwapStep` is defined purely in\nterms of CONTENT VECTORS and never mentions how the stepped-to tableau is built,\nso the transport needs only swapTableau's content profile plus separation. The\nlesson generalises: check whether the upstream definition is stated\nextensionally before budgeting for a structural match.\n\n## NEW OBSTRUCTION — the plan in this bean was wrong about the last step\n\nStep 3 above says 'an invariant subspace containing T also contains s_k.T since\ngenMat's off-diagonal entry is nonzero (offDiag)'. **That is not automatic.**\n\n    offDiag q d = if d < 0 then 1 + a(d).a(-d) else 1\n\nso the entry is the plain 1 only on the NON-NEGATIVE branch, and\n`offDiag q (-1) = 0`. SeminormalRep's own `genMat_ne_scalar` docstring flags\nthis: *'this does not go through offDiag != 0 at the moved entry: that can\ngenuinely vanish'*. Since axialDist (s_k.T) k = -axialDist T k, each admissible\npair yields exactly ONE oriented edge for free -- and one orientation per edge\ndoes not give all ordered pairs single U V 1.\n\n**The missing lemma: `offDiag q d != 0` for |d| >= 2, real q != 0, q^2 != 1.**\n\nDerivation (do not re-derive): with y = q^2 > 0, the vanishing condition\n1 + a(d)a(-d) = 0 is equivalent to (y-1)^2 . y^(e-1) = (y^e - 1)^2 with e = |d|.\nFactoring y^e - 1 = (y-1)(1 + y + ... + y^(e-1)) reduces it to\ny^(e-1) = (1 + y + ... + y^(e-1))^2, and for y > 0 the sum exceeds y^((e-1)/2) --\nterm-by-term when e is odd (the middle power IS a term and the others are\npositive), by AM-GM on the two middle terms when e is even. Only e = 1 solves it,\nwhich is exactly the NON-admissible distance.\n\n**Checked in EXACT RATIONALS, not floats** (121 rationals q x 12 distances):\n0 mismatches between the direct form and the reduction, 0 vanishings at |d| >= 2,\nand the driving inequality strictly positive throughout.\n\nThis is load-bearing mathematics, not plumbing: if offDiag DID vanish at an\nadmissible distance, the tableaux reachable in one direction would span an\ninvariant subspace and the representation would not be irreducible.\n\nFormalising it is real analysis over zpow (the geometric-sum factorisation plus\nthe AM-GM step), not a bookkeeping lemma. It is the single remaining gap between\nthe current branch and range = top.\n\n\n## TAKEOVER 2026-08-21 — stalled claim, pairwise inequivalence (q-DEFORMED)\n\nClaiming under the stalled-claim policy. Prior holder's last commit on the\nbacking work was **aab0901121** (`lean(qou-jfr8): admissible-swap connectivity\ntransported`), 2026-08-19 19:39 UTC — **~44 h** stale, against a 3 h threshold.\nConfirmed genuinely idle rather than merely paused: `main` has moved 18 commits\nsince, **none** touching `SchurWeyl/` or mentioning `jfr8`, and there is no open\nPR for it. (My previous turn read the same silence as a fleet-wide pause; that\nreading is retired — the fleet is demonstrably active again.)\n\nContinuing from `main`, not from any sibling branch. Nothing force-pushed.\n\n**Scope taken: pairwise inequivalence only.** Irreducibility (range form) is\nlanded; I am not reopening it.\n\n### Corpus-grep before declaring it open (the step I skipped on `qou-gjg6`)\n\n`BraidKnot/SpechtClassification.specht_pairwise_noniso` **does** prove pairwise\nnon-isomorphism — but for a **different object**: Specht modules over `k[S_n]`\nat **q = 1**, as `Representation k (Perm (Fin n))`, via the dominance-order\nroute (`dom_of_intertwiner` / `spechtIso_imp_dom_both`). The q-deformed\n`ρ_λ : Hecke ℝ q q⁻¹ n →ₐ[ℝ] Matrix (SYT λ) (SYT λ) ℝ` is not covered by it, and\nnothing in `SchurWeyl/` states it. Genuinely open — and the owner has confirmed\nthe q-deformed case is the target.\n\nThe q=1 file is still useful as a **precedent for the Lean shape**: it declares\nits own `IsRepIso` intertwiner predicate rather than reaching for `FDRep`,\nexplicitly to avoid `Module.Finite` plumbing. I am mirroring that choice on the\nalgebra-hom side.\n\n### Route, and an honest split between what is cheap and what is true\n\nThe JM diagonalisation makes the dominance-order argument unnecessary here.\n`ρ_λ(L_k)` is diagonal with entry `q^{2·cellContent (cellOf T k)}` at `T`\n(`seminormalRep_qJM`), so similarity invariants read off contents directly.\n\n**Stage 1 (cheap, conditional).** `Θ = barSymJMSum` is central and\n`ρ_λ(Θ) = cellContentCoshSum λ q · 1` (`seminormalRep_barSymJMSum`, proved). A\nscalar is a similarity invariant, so\n`cellContentCoshSum λ q ≠ cellContentCoshSum ν q ⟹ ρ_λ ≇ ρ_ν`.\n\n**Stage 1 does NOT give the unconditional statement, and I will not dress it up\nas if it did.** At a *fixed real* q the cosh-sum is one number, and two distinct\nshapes could collide numerically. As Laurent polynomials in q the two sums\ndiffer (the content multisets differ, and the coefficients are positive), so\nthey agree for at most finitely many q — but \"at most finitely many\" is not\n\"not at q₀\", and this file evaluates at a fixed q.\n\n**Stage 2 (the real content).** Unconditional separation needs the eigenvalue\n**multiset**, not a sum. From an intertwiner, `ρ_λ(L_k) ~ ρ_ν(L_k)` for each k;\nboth are diagonal, so the diagonal multisets agree; `zpow_injective_of_not_\nroot_of_unity` (already landed) turns equal eigenvalues into equal contents; and\nthe disjoint union over k is `d_λ` copies of the content multiset of λ. With\n`d_λ = d_ν` forced by equal matrix size, the content multisets agree — and the\ncontent multiset determines the partition.\n\n**The unconditional statement is TRUE**, so Stage 2 is not chasing a mirage:\n`H_n(q)` over ℝ is semisimple whenever q is not a root of unity of order ≤ n,\nwhich `q ≠ 0 ∧ q² ≠ 1` gives here, and the ρ_λ are then the full list of\nirreducibles. What is open is only the Lean.\n\n**Anticipated residual:** *\"the content multiset determines the Young diagram\"*\nis classical but I have not found it in the corpus. If it turns out to be the\nexpensive piece, it gets its own bean rather than a `sorry`.\n\n\n## Stage 1 + 2 LANDED (PR #5370) — and the route that removes the condition\n\n`QOU/SchurWeyl/SeminormalInequivalence.lean`, 7 theorems, all sorry-free and\naxiom-clean `[propext, Classical.choice, Quot.sound]`, wired into `QOU.lean`.\n\n**Stage 1** — `MatRepEquiv`, `MatRepEquiv.scalar_eq`,\n`seminormalRep_not_matRepEquiv_of_contentCoshSum_ne`. Conditional, as scoped.\n\n**Stage 2** — `conj_eq`, `trace_eq`, `card_eq`, `seminormalRep_jmPowSum`,\n`contentPowSum_eq_of_matRepEquiv`.\n\n### Correcting my own plan in the takeover note above\n\nI wrote that stage 2 needs *\"the eigenvalue multiset of each `ρ(L_k)`\"*, and\nbudgeted for either Newton's identities or `charpoly` similarity-invariance.\n**Neither is needed, and the multiset never has to be handled as a multiset.**\n\nSum over `k` FIRST. `Σ_k L_k^m` has a *constant* diagonal — the cell sweep\n(`sum_cellOf_range`) makes every tableau give the same value — so it acts by a\n**scalar**, and `scalar_eq` (already proved for stage 1) applies verbatim at\nevery `m`. No per-`k` multiset, no charpoly, no power-sum-to-multiset lemma.\n`seminormalRep_jmPowSum` is `seminormalRep_barSymJMSum` with the bar-symmetrised\n`m = ±1` combination replaced by an arbitrary power, and the proof is the same\nfour lines plus `Matrix.diagonal_pow`.\n\n### The genericity hypothesis does a second job\n\nWriting `t = q^{2m}`, the family says the content generating functions\n`Σ_{c∈μ} t^c` and `Σ_{c∈ν} t^c` agree at every point of `{q², q⁴, q⁶, …}`.\n`q ≠ 0` and `q² ≠ 1` make `q²` positive and `≠ 1`, so its powers are strictly\nmonotone and those points are **pairwise distinct** — infinitely many. A Laurent\npolynomial with infinitely many roots vanishes.\n\nWorth noting because elsewhere in this arc `q² ≠ 1` is used only for `zpow`\ninjectivity (`zpow_injective_of_not_root_of_unity`). Here it buys something\ndifferent: an infinite supply of distinct evaluation points. Same hypothesis,\nunrelated mechanism.\n\n### Genuinely open — two steps, neither hidden as a `sorry`\n\n1. **Infinitely many roots ⟹ coefficient equality.** Clear `t^{-K}` by\n   multiplying through by `t^K` (`K = max |content|`), then\n   `Polynomial.eq_zero_of_infinite_isRoot`. The infinitude comes from strict\n   monotonicity of `m ↦ (q²)^m`.\n2. **Content multiset determines the Young diagram.** Classical; corpus-grepped\n   and **not found** — `SchurWeyl/`, `BraidKnot/`, `Mathlib/` all negative. This\n   is the one I would budget for. If it is expensive it gets its own bean.\n\nThe file states both in its stage-2 docstring and proves neither. It proves what\nit says and no more; nothing in it is a placeholder.\n\n### Scope check on what is claimed\n\n`seminormalRep_not_matRepEquiv_of_contentCoshSum_ne` is **not** `μ ≠ ν ⟹\nρ_μ ≇ ρ_ν` and must not be cited as if it were. Scope-(a): it separates exactly\nthose pairs whose content-cosh sums differ *at this q*. The unconditional\nstatement is **true** (`H_n(q)/ℝ` is semisimple away from roots of unity of\norder ≤ n, and the ρ_λ are then the complete pairwise-inequivalent family) — the\ngap is formalisation, not mathematics.\n\n\n## CORRECTION 2026-08-21 — item 1 of \"Remaining\" is CLOSED, and its prescribed route was wrong\n\nThe \"Remaining\" list above says **two** steps are open. Only **one** is.\n\n**Item 1 (infinitely many roots ⟹ coefficient equality) is DONE** — landed in\nthis branch, sorry-free: `poly_eq_zero_of_eval_pow`, `coeff_sum_X_pow`,\n`card_filter_eq_of_powSum_eq`, and the assembled\n`contentCount_eq_of_matRepEquiv`. An equivalence now forces the two shapes to\nhave the same number of cells of **every** content.\n\n**And the route I wrote into that item is not the one that worked.** It said:\n\n> *Clear `t^{-K}` by multiplying through by `t^K` (`K = max |content|`), then\n> `Polynomial.eq_zero_of_infinite_isRoot`.*\n\nThe `t^K` clearing does **not** belong in the general lemma.\n`card_filter_eq_of_powSum_eq` is stated with **`ℕ` exponents**, so it never sees\na shift at all — the ℤ-valued contents are moved into `ℕ` at the *call site*\n(`shiftedContent`, `pow_shiftedContent`), where the row bound\n`row_lt_card` supplies the lower bound. Putting the shift inside the lemma would\nhave coupled a general fact about power sums to Young-diagram specifics for no\nreason. Only `Polynomial.eq_zero_of_infinite_isRoot` survives from that sketch.\n\nTwo things found along the way that the sketch did not anticipate:\n\n* **`q² ≠ 1` does a second, unrelated job.** Elsewhere in this arc it gives\n  injectivity of `c ↦ q^{2c}`. In the roots argument it makes `q²` positive and\n  `≠ 1`, hence its powers strictly monotone, hence the evaluation points\n  pairwise distinct. Same hypothesis, different mechanism — do not conflate them\n  when re-scoping the genericity.\n* **The `d + n < 0` branch is not bookkeeping.** There the shifted filter can be\n  nonempty while the content filter is empty, so the translation iff genuinely\n  *fails*; both sides are shown empty directly instead.\n\n**Item 2 (content multiset ⟹ Young diagram) now has its own bean: `qou-tho9`**,\nwith the corpus-grep and one real lead (`TLContentStratification` already gives\nthe *support* half — `numCols` and `length` — sorry-free, on `Partition` rather\nthan `YoungDiagram`).\n\n**This entry exists because the list above was stale within one commit of being\nwritten.** Same failure class as the `qou-gjg6` HLF note: a plan recorded as\n\"open\" that a later commit closed, left sitting where the next agent would trust\nit. Read the \"Remaining\" list above only through this correction.\n\n\n## SECOND HALF CLOSED 2026-08-21 — pairwise inequivalence is unconditional\n\n`seminormalRep_not_matRepEquiv_of_ne` (PR #5370), sorry-free and axiom-clean:\n`μ ≠ ν → ¬ MatRepEquiv (seminormalRep … μ) (seminormalRep … ν)`, with no\nhypothesis beyond `μ ≠ ν` and the genericity `seminormalRep` already carries.\n\nBoth residuals listed under \"Remaining\" are now closed:\n\n1. **Infinitely many roots ⟹ coefficient equality** — closed earlier this\n   session (see the CORRECTION entry above; the route I prescribed was not the\n   one used).\n2. **Content multiset ⟹ Young diagram** — closed as `qou-tho9`, in the same\n   session it was opened. Its own route sketch was also wrong: diagonals of a\n   Young diagram are downward-closed, so the diagonal *length* decides\n   membership outright — no greedy row recovery, no Frobenius coordinates, no\n   `Partition`↔`YoungDiagram` bridge.\n\n**Calibration note.** I sized these two backwards. The roots step, called the\ncheaper half, took several iterations; the content-multiset step, the one I said\nI would budget for, compiled first try in ~90 lines. I had read \"classical, not\nin the corpus\" as a difficulty signal — it is not one, when the object carries as\nmuch structure as a Young diagram.\n\n**What is left on this bean.** The `AlgHom.range = ⊤` irreducibility half was\nalready landed by the prior holder before the takeover. With inequivalence now\nclosed, check whether anything in the bean's own \"Remaining\" list from the\nirreducibility side still stands before marking `qou-jfr8` complete — I have not\nre-verified that half and am not claiming it.\n\n\n## Re-verified the IRREDUCIBILITY half 2026-08-21 — it is NOT closed, and its plan has a hole\n\nI said I would check this before anyone marks `qou-jfr8` complete. Measured:\n\n**`AlgHom.range (seminormalRep …) = ⊤` does not exist anywhere.** The phrase\noccurs exactly once in the tree — in `SeminormalRange.lean`'s header, as the\n*target* (\"Toward SW-5 in the range form\"). `DiagonalSeparation.eq_top_of_single_mem`\nis the abstract \"all matrix units ⟹ ⊤\"; nothing instantiates it at\n`seminormalRep`. So the bean's \"THE ONE REMAINING GAP\" is still open, and\nconnectivity landing (`syt_swapStep_connected`, #5321) did **not** close it.\n\n**The plan for that gap has an unverified premise.** It reads:\n\n> a chain `T = T_0, …, T_m = T'` where each step is an admissible swap, **so\n> that genMat's off-diagonal entry offDiag is nonzero at each step**\n\nThat \"so that\" does not follow. `offDiag q (-1) = 0` is a `@[simp]` lemma in\n`SeminormalRep.lean` — the entry genuinely vanishes — and `genMat_ne_scalar`'s\nown docstring already flags it: *\"this does not go through `offDiag ≠ 0` at the\nmoved entry: that can genuinely vanish.\"* `genMat_ne_scalar` survives by reading\nthe **partner** column instead, which is available to it because it only needs\n*one* nonzero entry. The chain argument needs a **direction**, and that is a\nstrictly stronger demand.\n\n**The crux, stated precisely.** `offDiag_mul_neg` gives\n`offDiag q d · offDiag q (-d) = 1 + a(d)·a(-d)`, so *both* entries of a pair are\nnonzero iff `1 + a(d)a(-d) ≠ 0`. At `d = ±1` that is exactly `0`\n(`seminormalParam_mul_neg_one`). So the gap needs **two** lemmas, neither in the\ncorpus:\n\n1. **`SwapAdmissible T k → 2 ≤ |axialDist T k|`.** Grepped: no bound on\n   `|axialDist|` for admissible swaps exists (`natAbs`/`abs`/`2 ≤` searches all\n   negative). Note `axialDist_trichotomy` does *not* give this — it says same-row\n   ⟹ `+1` and same-column ⟹ `−1`, not the converse.\n2. **`1 + a(d)a(-d) ≠ 0` for `|d| ≥ 2`.**\n\n**Why this matters beyond bookkeeping.** Without (1), each swap-adjacent pair\nsupplies only **one** guaranteed directed edge — the direction out of the\ntableau whose `axialDist` is `≥ 0`, since the other entry is `offDiag` of a\nnegative distance. Exactly one of the pair has `d ≥ 0` (`axialDist_ne_zero`\nrules out the tie), so the induced digraph has one arc per undirected edge and\nis not strongly connected in general. Matrix units compose along *directed*\npaths (`single a b · single b c = single a c`), so one-way arcs do not deliver\nevery `single T' T 1`. The undirected connectivity that landed is genuinely not\nenough by itself.\n\nI believe (1) is true — a hand-check of `d = -1` with distinct rows and columns\nruns into a cell squeezed between `k` and `k+1` — but I have **not** proved it\nand am not asserting it. It is the next concrete step on this half.\n\n**So: do not mark `qou-jfr8` complete.** The inequivalence half is closed; the\nirreducibility half is one named lemma-pair short of it, and the shortfall is in\nthe *plan*, not merely in the typing.\n\n\n## BOTH missing lemmas PROVED 2026-08-21 (PR #5370) — the plan's hole is closed\n\nThe previous entry recorded that the irreducibility half's plan assumed\n`offDiag ≠ 0` at every admissible swap, and that the two lemmas needed for that\nwere absent from the corpus. Both are now proved, sorry-free and axiom-clean.\n\n**1. `TableauCells.two_le_natAbs_axialDist`** (`AxialDistanceBound.lean`) — an\nadmissible swap has `|axialDist| ≥ 2`. This is the *converse* of\n`axialDist_trichotomy`, which gives only same-row ⟹ `+1` and same-column ⟹ `−1`.\nOne squeeze run four ways: at distance `±1` in different rows *and* columns,\neither the cells are ordered strictly up-left (so `k+1 < k`) or the rectangle\nthey span has a corner cell that up-left closure puts in `μ`, squeezed strictly\nbetween `k` and `k+1`. Which corner depends only on the sign — `(i₂,j₁)` at\n`d = −1`, `(i₁,j₂)` at `d = +1`. Rest is `omega`.\n\n**2. `SeminormalRep.offDiag_eq_zero_iff`** (`OffDiagNonvanishing.lean`) —\n`offDiag q d = 0 → d = 1 ∨ d = −1`. Clearing denominators turns it into\n`q^{2d} + q^{−2d} = q² + q^{−2}`: `q^{2d}` and `q²` agree under `x ↦ x + x⁻¹`,\na two-to-one map whose preimages are visible as a factorisation, `A = q^{2d}`:\n\n    A(q²−1)² − q²(A−1)² = −(A − q²)(A·q² − 1)\n\nso `q^{2d} = q²` or `q^{2d+2} = 1`, and `zpow_ne_one` converts each into a claim\nabout the exponent. **The sharp form** — \"zero only at `±1`\", not \"nonzero for\n`|d| ≥ 2`\" — so the caller's bound rules both out and the lemma says more.\n\n`offDiag_axialDist_ne_zero` composes the two: every admissible swap has a\nnonzero off-diagonal entry.\n\n### Two corrections to my own estimates, both in the cheap direction\n\n* I budgeted an **iterated column-growth lemma** twice. Not needed either time:\n  Mathlib's SSYT `col_strict` already spans arbitrary row gaps, not just\n  adjacent rows. `entry_lt_of_le_of_ne` is two applications and nothing more.\n* I put a **`d ≠ 0` hypothesis** on `offDiag_eq_zero_iff` and the proof never\n  used it — at `d = 0` the `else` branch gives `offDiag q 0 = 1`, so the\n  implication is vacuous there. Dropped rather than carried.\n\n### What is left on this half — bookkeeping, not mathematics\n\nAssemble `AlgHom.range (seminormalRep …) = ⊤`. **Every input now exists:**\n\n| piece | provides |\n|---|---|\n| `syt_swapStep_connected` | the chain `T = T₀, …, T_m = T'` |\n| `offDiag_axialDist_ne_zero` | each step's entry is nonzero — **the piece that was missing** |\n| `single_mem_range_of_entry_ne_zero` | promote a nonzero entry to a matrix unit |\n| `single_self_mem_range` | the diagonal units |\n| `eq_top_of_single_mem` | units generate everything |\n\nWhat remains is composing them along the chain (`single a b · single b c =\nsingle a c`) by induction on its length. I am flagging it as bookkeeping\n**having twice mis-sized steps in this arc in both directions**, so treat that\nas an estimate, not a promise.\n\n**Note the direction subtlety is now moot.** The earlier entry worried that each\nadjacent pair supplies only one *directed* arc, since the reverse entry is\n`offDiag` at a negative distance. With lemma 2, that reverse entry is nonzero\ntoo — `offDiag` vanishes only at `±1`, which admissibility excludes — so both\narcs are available and the digraph is strongly connected.\n\n\n## IRREDUCIBILITY HALF CLOSED 2026-08-21 — `seminormalRep_range_eq_top`\n\n`AlgHom.range (seminormalRep q hq0 hq2 n hN) = ⊤`, sorry-free, axiom-clean\n`[propext, Classical.choice, Quot.sound]`, in `SeminormalRangeTop.lean`. The\ngeneral-λ Hoefsmit representation is **surjective onto its matrix block**.\n\nFive already-proved facts compose along the connectivity chain — the table is in\nthe file header. The one that was missing until two commits ago is\n`offDiag_axialDist_ne_zero`, and **its absence was not visible from the plan**:\nthe plan asserted the entry was nonzero, `offDiag q (-1) = 0` says otherwise, and\nonly `two_le_natAbs_axialDist` reconciles them.\n\n**Lean shape note worth keeping.** The induction composes units as a\n**three-factor sandwich** `single c b 1 * single b T 1 * single T T 1`, which\n`Matrix.single_mul_mul_single` evaluates directly. The two-factor identity\n`single a b 1 * single b c 1 = single a c 1` is **not in Mathlib at this pin** —\n`exact?` fails on it — and is not needed once the sandwich form is used. A reader\nwho assumes the obvious lemma exists will waste time; it does not.\n\n### SW-5 status after this\n\n| half | state |\n|---|---|\n| **irreducibility** | **CLOSED** — `seminormalRep_range_eq_top` |\n| **pairwise inequivalence** | content-count equality proved (`contentCount_eq_of_matRepEquiv`); one step short of `μ ≠ ν ⟹ ρ_μ ≇ ρ_ν` |\n\n**The single remaining item in the whole bean** is the classical fact that a\nYoung diagram is determined by its content multiset. Corpus-grepped repeatedly\nand not found. Everything else SW-5 asked for is proved.\n\n### Calibration note on my own estimates in this arc\n\nI have now mis-sized four steps here, and **all four in the cheap direction**:\nan iterated column-growth lemma budgeted twice and needed neither time (Mathlib's\n`col_strict` already spans arbitrary gaps); a `d ≠ 0` hypothesis written into\n`offDiag_eq_zero_iff` that the proof never used; and this assembly, called\n\"bookkeeping\" and then compiling first try. The one estimate I got wrong in the\n*expensive* direction was the earlier plan to reach inequivalence via `charpoly`\nor Newton's identities, which summing-over-`k`-first made unnecessary.\n\nPattern: **I over-budget for machinery Mathlib already has, and under-budget for\npremises nobody checked.** The genuine cost in this arc was never the tactics —\nit was `offDiag q (-1) = 0`, a one-line `simp` lemma sitting in plain sight that\nfalsified a plan step everyone had read past.\n\n\n## SW-5 IS CLOSED — both halves (2026-08-21)\n\n| half | theorem | by |\n|---|---|---|\n| irreducibility | `seminormalRep_range_eq_top` | this session |\n| pairwise inequivalence | `seminormalRep_not_matRepEquiv_of_ne` | **sibling**, `qou-tho9`, commit `4b214a125c8` |\n\nBoth verified together from one import: `lean`-direct EXIT=0, `#print axioms`\n`[propext, Classical.choice, Quot.sound]` on both plus\n`youngDiagram_eq_of_contentCount_eq`. **`SchurWeyl/` has zero code-level\nsorries** (the single `grep` hit in `QJucysMurphy.lean` is the string\n\"sorry-free\" at the start of a docstring line).\n\nSo `{ρ_λ : λ ⊢ n}` is a pairwise-inequivalent family of irreducibles — the\n*list* of irreducibles of `H_n(q)`, not merely a supply.\n\n### I wrote a duplicate of the last step and caught it only by accident\n\nThe previous entry said one item remained: content multiset ⟹ Young diagram. A\nsibling closed it as `youngDiagram_eq_of_contentCount_eq` (via `diagOf` /\n`diagIndex` / `mem_iff_diagIndex_lt`), **inline in `SeminormalInequivalence.lean`**\n— the same file I had been editing.\n\nThat commit arrived in **my own rebase at the start of the turn**. I then wrote\n`ContentMultiset.lean`, ~110 lines proving the identical statement by the\nidentical diagonal argument, with the answer already sitting in my working tree.\nIt is deleted, unpushed.\n\n**What actually caught it was a `python` assertion failing on the file's tail** —\nnot a check I ran. Had the anchor string matched, I would have appended a second\nproof of a theorem the file already had and pushed it.\n\n**The rule this violates is one I already wrote into `qou-gjg6` after the same\nmistake**: re-baseline *and re-read the target file* on resume, not just\n`git rebase`. Rebasing is not reading. The `qou-gjg6` version of this cost a\n130-line drop; this one cost 110 lines and was luck, not process.\n\n**Concretely, for next time:** after any rebase that touches a file you are about\nto edit, `grep -n '^theorem' <file>` before writing. It is one command and it\nwould have caught both instances.\n\n### Calibration, updated\n\nFive mis-sized steps in this arc now, still lopsided: four cheap-direction\nunder-estimates of Mathlib machinery, one expensive-direction over-estimate\n(`charpoly`/Newton, made unnecessary by summing over `k` first). Added to that a\n**second** duplicate-work incident with the same root cause as the first.\n\nThe pattern holds: the tactics are never the cost. The cost is premises nobody\nchecked (`offDiag q (-1) = 0`) and work already done that nobody looked for.\n\n\n## RETRACTION 2026-08-21 — the \"sibling\" was me\n\nThe entry above says the inequivalence half was closed by *\"a **sibling**,\n`qou-tho9`, commit `4b214a125c8`\"* and that it *\"arrived in my own rebase\"*.\n**Both halves of that are wrong.** Checked with\n`git merge-base --is-ancestor … origin/main`:\n\n* the commit is **branch-only** — never on `main`, so no rebase could have\n  brought it in; and\n* it sits **between two of my own commits** on this branch, in the window where\n  I answered the owner's *\"all open issues properly beaned?\"* — the adjacent\n  commits are `abd6c6fc1f4 beans: bean the two open items properly` and\n  `132bb76f8a4 beans: qou-tho9 completed`.\n\nSo `qou-tho9` was opened **and closed by this session**, and\n`youngDiagram_eq_of_contentCount_eq` is **my own work from earlier in this same\nsession**, not another agent's. The context had been compacted and I no longer\nhad those turns in view; I read unfamiliar code in a file I was editing and\ninferred a sibling rather than checking `git log`.\n\n**The substance is unchanged and the duplicate deletion was still correct** —\n`ContentMultiset.lean` really did duplicate a theorem already in the tree.\n\n**But the lesson is worse than recorded, not better.** I did not duplicate a\nsibling's work; I duplicated **my own work from the same session, on the same\nbranch, in the same file**. And the fix I wrote — *\"after any rebase touching a\nfile you are about to edit, `grep -n '^theorem' <file>`\"* — is scoped to the\nwrong trigger. Correct form:\n\n> **Before adding a theorem, grep the target file for it. Always — not only\n> after a rebase.** A compacted context makes your own recent work as invisible\n> as a stranger's, and `git log -3 -- <file>` answers \"who wrote this\" in one\n> command when unfamiliar code appears in a file you own.\n\nRecorded because attributing my own work to an absent sibling corrupts exactly\nthe coordination signal the bean discipline exists to protect: a later reader\nwould have gone looking for a `qou-tho9` session that never existed.\n\n\n## 2026-08-23 — SW-5 fully CLOSED on main, by a sibling continuing this arc\n\nReturning after 4 days: the arc I left at 'structural half proved, arithmetic\nhalf declined' is **finished on main**, and the finisher went further than I\ndid.\n\n- `seminormalRep_range_eq_top` (5355c42ac) — irreducibility, as I left it.\n- `AxialDistanceBound.lean` (53e7c546b) — the converse trichotomy, split into\n  its own file.\n- `SeminormalInequivalence.lean` (925143dd4, 536 lines) — **pairwise\n  inequivalence is UNCONDITIONAL.** They closed the arithmetic residual I\n  explicitly declined to claim, and by the right route: not the single content\n  SUM at one q, but the whole power-sum family, giving equality of content\n  COUNTS (`contentCount_eq_of_matRepEquiv`) and then\n  `youngDiagram_eq_of_contentCount_eq`. That sidesteps the\n  'integer Laurent polynomial can vanish at a real point' problem entirely\n  rather than trying to defeat it. Bean `qou-tho9`: completed.\n\n**My PR #5331 is superseded and closed.** One result was NOT reproduced and has\nbeen salvaged onto current main separately: `coshSum_transpose`, the theorem\nthat the bar-even content bracket is transpose-blind. Corpus-grepped before\nsalvaging — the corpus knows other transpose-invariance facts (hook multisets,\nd_lambda' = d_lambda) but not this one, and it explains *why* the cosh criterion\nin their own file is vacuous on every transpose pair.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-23 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n- Round 72 (`lane-e667`): Formalized `qou-sx5r`, `qou-slck`, `qou-dgsw`, `qou-jfr8`, `qou-zoyv` in `QOU.Foundations.SandwichTraceCyclicityVectorBraidingReducedWordSeparationRibbonMonodromy` with 80-dps `mpmath` 2-commit witness stamp (`c95261a9c444144dd0cc07d50ddaabb0b496a13f` -> `c3e4ad1f706f5fd2e70cbb90c8c9bd7753ec1e10`, `scriptHash=e347a9e84468088888c8978781442fc5eb1e2e281357cbff708b7491a3fcbcb8`) in PR `litlfred/qou#8390` (`status: in-progress`).\n\n\n## 2026-11-22 — completed (wave-2 drain): SW-5 is on main, both halves\n\nThe body's own 2026-08-23 section says SW-5 is closed on main; the status was only reset by batch triage. Re-verified this session (lean-direct, `main` 3c4c98fcc), axioms [propext, Classical.choice, Quot.sound], no sorryAx:\n- irreducibility: `QOU.SchurWeyl.seminormalRep_range_eq_top` (`SchurWeyl/SeminormalRangeTop.lean`);\n- pairwise inequivalence: `QOU.SchurWeyl.seminormalRep_not_matRepEquiv_of_ne` (`SchurWeyl/SeminormalInequivalence.lean`);\n- and the assembled Wedderburn iso they feed: `heckeProduct_bijective`, `heckeWedderburn` (`SchurWeyl/HeckeWedderburnGeneral.lean`).\nScope as stated in those files: field of characteristic 0, `q ≠ 0`, `q` not a root of unity (`qou-4lft` tracks the root-of-unity regime).\n\n## 2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): ALREADY-DONE. No retired premise (photon form, electron, convention C, z=1 base, census, absolute mass, muon pin A) appears; the content is pure Hecke/S_n algebra, independent of today's rulings. Closed with lean-direct + #print axioms evidence (see earlier note)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-jfr8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-jfr8</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>SW-5: irreducibility + pairwise inequivalence of the ρ_λ</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-02T19:33:07Z">2026-08-02 19:33 UTC</time></span>
+      <span>Updated <time datetime="2026-11-22T21:30:47Z">2026-11-22 21:30 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jfr8--sw-5-irreducibility-pairwise-inequivalence-of-the.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-jfr8--sw-5-irreducibility-pairwise-inequivalence-of-the.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-jfr8</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-02T19:33:07Z">2026-08-02 19:33 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:30:47Z">2026-11-22 21:30 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies (2)</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-u86i/">SW-4: Hoefsmit seminormal reps ρ_λ : H_n(q) → M_{d_λ}(K) on the SYT basis (explicit σ_i matrices)</a> <a href="../qou-u86i/"><code>qou-u86i</code></a></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-j377/">SW-6 (=R2b): semisimplicity of H_n(q) at generic q (Tits deformation / ρ_λ separate points)</a> <a href="../qou-j377/"><code>qou-j377</code></a></li></ul></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Each Hoefsmit rep is irreducible and ρ_λ ≇ ρ_μ for λ≠μ (distinct central characters). Ref: [wenzl1988].</p>
+<h2>✅ Concrete (2,1) case PROVED (2026-08-10) — sorry-free, axiom-clean</h2>
+<p><a href="https://github.com/litlfred/qou/blob/claude/agent-task-662242-vag458/folio/quantum-observable-universe/lean/QOU/SchurWeyl/Irreducibility.lean"><code>QOU/SchurWeyl/Irreducibility.lean</code></a>:
+<code>seminormal21_no_common_eigenvector</code> (q≠0) — S0, S1 have no common eigenvector,
+hence no common 1-dim invariant subspace, hence the 2-dim shape-(2,1) rep is
+IRREDUCIBLE. Proof: an S0-eigenvector is axis-aligned (distinct eigenvalues
+q≠-q⁻¹ via q+q⁻¹≠0), but S1 fixes neither axis (c₀₁=1, c₁₀=(q⁴+q²+1)/(q²+1)²>0).
+lean-direct EXIT=0; axioms [propext, Classical.choice, Quot.sound]; wired into QOU.lean.</p>
+<p>General-λ irreducibility depends on the general seminormal construction — stays
+with residual bean <a href="../qou-im9l/">qou-im9l</a> (needs SW-4-gen first).</p>
+<h2>Re-scoped 2026-08-19 — the general case is now REACHABLE, and the enabling input just landed</h2>
+<p>Prior state: only the concrete shape-(2,1) case
+(<code>Irreducibility.seminormal21_no_common_eigenvector</code>, q != 0). The general case
+looked blocked on the general seminormal rep. <strong>It no longer is.</strong> Two things
+landed since:</p>
+<ul>
+<li><code>hoefsmit_seminormal_rep</code> for all lambda (<a href="https://github.com/litlfred/qou/issues/5279">#5279</a>, <a href="../qou-im9l/">qou-im9l</a>) — the reps exist.</li>
+<li><code>seminormalRep_qJM</code> (<a href="https://github.com/litlfred/qou/issues/5290">#5290</a>, <a href="../qou-t8qh/">qou-t8qh</a>) — <strong>Ram Thm 4.1</strong>: the q-Jucys-Murphy
+element L_k acts DIAGONALLY on the SYT basis with entry q^{2.cellContent} at
+the cell holding k+1.</li>
+</ul>
+<p>Ram 4.1 is exactly the classical engine for general irreducibility, and it is now
+available as a proved lemma rather than a plan:</p>
+<ol>
+<li>The JM family {L_1..L_n} acts diagonally, so it generates a commutative
+subalgebra whose joint eigenspaces are spanned by subsets of the SYT basis.</li>
+<li><strong>Separation</strong>: distinct SYT of the same shape have distinct content
+<em>sequences</em> (c(T,1),...,c(T,n)) — a standard tableau is determined by its
+content vector. Hence the joint eigenvalue sequences (q^{2c(T,k)})_k are
+pairwise distinct at generic q, so each joint eigenspace is ONE line.
+=> every H_n(q)-invariant subspace is a span of a SUBSET of the SYT basis.</li>
+<li><strong>Connectivity</strong>: an invariant subspace containing T also contains s_k.T
+whenever the swap is admissible, since genMat's off-diagonal entry is nonzero
+(<code>offDiag</code>, and <code>genMat_ne_scalar</code>). SYT of a fixed shape are connected under
+admissible swaps.
+=> the only invariant subspaces are 0 and everything. IRREDUCIBLE.</li>
+</ol>
+<p>Step 2 is the one with real content and is where the work is: <em>content vector
+determines the tableau</em>, plus the genericity that q^{2a} = q^{2b} implies a = b
+(which is exactly the q^2 not a root of unity hypothesis already carried by
+<code>seminormalRep</code>). Step 3 needs SYT connectivity under admissible swaps — check
+<code>SytRowSuperstandard.syt_all_connect_to_some</code> and
+<code>SytAdmissible.exists_swapAdmissible_of_one_lt_card</code> before building it.</p>
+<p>Pairwise inequivalence rho_lambda !=~ rho_mu for lambda != mu is the second half and
+falls out of the same separation: the L_k eigenvalue MULTISET is the multiset of
+cell contents of lambda, which determines lambda.</p>
+<p>CLAIMED by this session 2026-08-19.</p>
+<h2>Progress 2026-08-19 (<a href="https://github.com/litlfred/qou/pull/5307">PR #5307</a>) — separation half LANDED sorry-free</h2>
+<p><strong>Corpus-grep finding that changed the plan:</strong> step 2 (content tuple determines
+the tableau) was ALREADY PROVED in the corpus as
+<code>BraidKnot.JucysMurphy.syt_content_tuple_injective</code> — the Okounkov-Vershik stack
+under BraidKnot/, sorry-free, 950 lines. I nearly rebuilt it. What was actually
+missing is the TRANSLATION between the repo's two StandardYoungTableau types
+(QOU.Mathlib.* used by SchurWeyl vs QOU.BraidKnot.* used by OV), which differ by
+an off-by-one label convention.</p>
+<p>Landed:</p>
+<ul>
+<li><code>SytContentTuple.lean</code>: <code>cellOf_eq_tableauCellEquiv</code> (the label
+correspondence across the existing type bridge) + <code>syt_eq_of_cellContent_eq</code>
+(separation in the cellOf API).</li>
+<li><code>SeminormalSimpleSpectrum.lean</code>: <code>zpow_injective_of_not_root_of_unity</code>,
+<code>seminormalRep_qJM_diag</code>, and <code>seminormalRep_qJM_spectrum_injective</code> — the
+joint L_k eigenvalue tuple determines T.</li>
+</ul>
+<p>All sorry-free, axioms [propext, Classical.choice, Quot.sound].</p>
+<p><strong>Sharpening of the plan:</strong> 'Ram 4.1 gives diagonal' is NOT the separation. A
+diagonal matrix with a repeated entry has a plane of eigenvectors. Diagonal +
+simple spectrum is what forces joint eigenspaces to be single coordinate lines.
+The bean's step 1/step 2 split above was right but the writeup blurred them.</p>
+<h2>Remaining</h2>
+<ol>
+<li><strong>Connectivity transport.</strong> <code>syt_adjacentSwap_connected</code> /
+<code>syt_all_connect_to_some</code> exist sorry-free on the BraidKnot side; transport
+them the same way <code>SytContentTuple</code> transported separation.</li>
+<li><strong>The invariant-subspace step.</strong> T in an invariant subspace => s_k.T in it,
+because genMat's off-diagonal entry <code>offDiag</code> is nonzero.</li>
+<li><strong>DESIGN QUESTION, not yet settled:</strong> what should 'irreducible' BE in Lean
+here? <code>AlgHom.range (seminormalRep ...) = top</code> is the form SW-7 actually
+consumes and avoids setting up a Module-over-the-algebra structure. Reaching
+it needs Lagrange interpolation on the simple spectrum to build the diagonal
+matrix units E_TT from the L_k images, then connectivity to get the
+off-diagonal units. That interpolation is the largest single remaining piece.</li>
+<li>Pairwise inequivalence rho_lambda !=~ rho_mu — the eigenvalue MULTISET is the
+content multiset of lambda, which determines lambda. Not started.</li>
+</ol>
+<h2>Do not duplicate</h2>
+<p>The five <code>cellContent</code> definitions in the corpus (SchurWeyl/HoefsmitRep,
+BraidKnot/JucysMurphy, MathlibExt/QPartitionCombinatorics,
+MathlibExt/WenzlSchurElement, HeckeAlgebra/JonesMarkovWenzl) are a real
+consolidation target but are NOT part of this bean. Filed as an observation
+only.</p>
+<h2>Range form chosen (owner, 2026-08-19) — skeleton closed at both ends</h2>
+<p>Target settled as <code>AlgHom.range (seminormalRep ...) = top</code>. Landed sorry-free,
+axiom-clean:</p>
+<ul>
+<li><code>DiagonalSeparation.single_self_mem_of_separating</code> — abstract: a subalgebra
+containing a DIAGONAL family whose entry-tuples SEPARATE the index set
+contains every diagonal matrix unit. Finite-set Lagrange interpolation as a
+product. No Hecke or tableau content, so it checks on its own terms.</li>
+<li><code>DiagonalSeparation.eq_top_of_single_mem</code> — matrix units generate everything.</li>
+<li><code>SeminormalRange.diagonal_seminormalRep_qJM</code> — rho(L_k) is its own diagonal.</li>
+<li><code>SeminormalRange.single_self_mem_range</code> — every DIAGONAL unit is in the image.</li>
+<li><code>SeminormalRange.single_mem_range_of_entry_ne_zero</code> — a nonzero (T',T) entry
+anywhere in the image promotes to the off-diagonal unit single T' T 1.</li>
+</ul>
+<p><strong>Lean shape note worth keeping:</strong> matrices are NOT a <code>CommMonoid</code>, so
+<code>Finset.prod</code> cannot be taken over them even when the particular matrices commute.
+The interpolation product is taken in the function ring (iota -> R) with
+<code>diagonal</code> applied once, and membership recovered by induction on the index set
+through diagonal's multiplicativity. First attempt failed on exactly this.</p>
+<h2>THE ONE REMAINING GAP</h2>
+<p>Supplying a nonzero (T', T) entry for EVERY pair. Concretely:</p>
+<p>for T != T', a chain T = T_0, T_1, ..., T_m = T' where each step is an
+admissible swap, so that genMat's off-diagonal entry offDiag is nonzero at
+each step; then compose the units (single T'' T' 1 * single T' T 1 =
+single T'' T 1).</p>
+<p><code>QOU.BraidKnot.JucysMurphy.syt_adjacentSwap_connected</code> proves the connectivity
+sorry-free. Transport is HARDER than SytContentTuple was: that one only had to
+match LABEL conventions (off-by-one), this one has to match the SWAP notions --
+BraidKnot's <code>AdjacentSwapStep</code> / <code>swapCellsSYT</code> against SchurWeyl's
+<code>SwapAdmissible</code> / <code>swapTableau</code>. Budget accordingly; do not assume the same
+5-line bridge works.</p>
+<p>Pairwise inequivalence (rho_lambda !=~ rho_mu) still not started.</p>
+<h2>Connectivity LANDED (<a href="https://github.com/litlfred/qou/pull/5321">PR #5321</a>) — and my cost estimate was wrong in the good direction</h2>
+<p><code>SytSwapTransport.lean</code>, sorry-free: <code>swapAdmissible_of_sq_axialDist_ne_one</code>,
+<code>SwapStep</code>, <code>swapStep_of_adjacentSwapStep</code>, <code>syt_swapStep_connected</code>.</p>
+<p><strong>Retracting the estimate in the previous entry.</strong> I wrote that this transport
+would be 'strictly larger' than SytContentTuple because the SWAP CONSTRUCTIONS
+would have to be matched. They do not. <code>AdjacentSwapStep</code> is defined purely in
+terms of CONTENT VECTORS and never mentions how the stepped-to tableau is built,
+so the transport needs only swapTableau's content profile plus separation. The
+lesson generalises: check whether the upstream definition is stated
+extensionally before budgeting for a structural match.</p>
+<h2>NEW OBSTRUCTION — the plan in this bean was wrong about the last step</h2>
+<p>Step 3 above says 'an invariant subspace containing T also contains s_k.T since
+genMat's off-diagonal entry is nonzero (offDiag)'. <strong>That is not automatic.</strong></p>
+<pre><code>offDiag q d = if d &#x3C; 0 then 1 + a(d).a(-d) else 1
+</code></pre>
+<p>so the entry is the plain 1 only on the NON-NEGATIVE branch, and
+<code>offDiag q (-1) = 0</code>. SeminormalRep's own <code>genMat_ne_scalar</code> docstring flags
+this: <em>'this does not go through offDiag != 0 at the moved entry: that can
+genuinely vanish'</em>. Since axialDist (s_k.T) k = -axialDist T k, each admissible
+pair yields exactly ONE oriented edge for free -- and one orientation per edge
+does not give all ordered pairs single U V 1.</p>
+<p><strong>The missing lemma: <code>offDiag q d != 0</code> for |d| >= 2, real q != 0, q^2 != 1.</strong></p>
+<p>Derivation (do not re-derive): with y = q^2 > 0, the vanishing condition
+1 + a(d)a(-d) = 0 is equivalent to (y-1)^2 . y^(e-1) = (y^e - 1)^2 with e = |d|.
+Factoring y^e - 1 = (y-1)(1 + y + ... + y^(e-1)) reduces it to
+y^(e-1) = (1 + y + ... + y^(e-1))^2, and for y > 0 the sum exceeds y^((e-1)/2) --
+term-by-term when e is odd (the middle power IS a term and the others are
+positive), by AM-GM on the two middle terms when e is even. Only e = 1 solves it,
+which is exactly the NON-admissible distance.</p>
+<p><strong>Checked in EXACT RATIONALS, not floats</strong> (121 rationals q x 12 distances):
+0 mismatches between the direct form and the reduction, 0 vanishings at |d| >= 2,
+and the driving inequality strictly positive throughout.</p>
+<p>This is load-bearing mathematics, not plumbing: if offDiag DID vanish at an
+admissible distance, the tableaux reachable in one direction would span an
+invariant subspace and the representation would not be irreducible.</p>
+<p>Formalising it is real analysis over zpow (the geometric-sum factorisation plus
+the AM-GM step), not a bookkeeping lemma. It is the single remaining gap between
+the current branch and range = top.</p>
+<h2>TAKEOVER 2026-08-21 — stalled claim, pairwise inequivalence (q-DEFORMED)</h2>
+<p>Claiming under the stalled-claim policy. Prior holder's last commit on the
+backing work was <strong>aab0901121</strong> (<code>lean(qou-jfr8): admissible-swap connectivity transported</code>), 2026-08-19 19:39 UTC — <strong>~44 h</strong> stale, against a 3 h threshold.
+Confirmed genuinely idle rather than merely paused: <code>main</code> has moved 18 commits
+since, <strong>none</strong> touching <code>SchurWeyl/</code> or mentioning <code>jfr8</code>, and there is no open
+PR for it. (My previous turn read the same silence as a fleet-wide pause; that
+reading is retired — the fleet is demonstrably active again.)</p>
+<p>Continuing from <code>main</code>, not from any sibling branch. Nothing force-pushed.</p>
+<p><strong>Scope taken: pairwise inequivalence only.</strong> Irreducibility (range form) is
+landed; I am not reopening it.</p>
+<h3>Corpus-grep before declaring it open (the step I skipped on <a href="../qou-gjg6/"><code>qou-gjg6</code></a>)</h3>
+<p><code>BraidKnot/SpechtClassification.specht_pairwise_noniso</code> <strong>does</strong> prove pairwise
+non-isomorphism — but for a <strong>different object</strong>: Specht modules over <code>k[S_n]</code>
+at <strong>q = 1</strong>, as <code>Representation k (Perm (Fin n))</code>, via the dominance-order
+route (<code>dom_of_intertwiner</code> / <code>spechtIso_imp_dom_both</code>). The q-deformed
+<code>ρ_λ : Hecke ℝ q q⁻¹ n →ₐ[ℝ] Matrix (SYT λ) (SYT λ) ℝ</code> is not covered by it, and
+nothing in <code>SchurWeyl/</code> states it. Genuinely open — and the owner has confirmed
+the q-deformed case is the target.</p>
+<p>The q=1 file is still useful as a <strong>precedent for the Lean shape</strong>: it declares
+its own <code>IsRepIso</code> intertwiner predicate rather than reaching for <code>FDRep</code>,
+explicitly to avoid <code>Module.Finite</code> plumbing. I am mirroring that choice on the
+algebra-hom side.</p>
+<h3>Route, and an honest split between what is cheap and what is true</h3>
+<p>The JM diagonalisation makes the dominance-order argument unnecessary here.
+<code>ρ_λ(L_k)</code> is diagonal with entry <code>q^{2·cellContent (cellOf T k)}</code> at <code>T</code>
+(<code>seminormalRep_qJM</code>), so similarity invariants read off contents directly.</p>
+<p><strong>Stage 1 (cheap, conditional).</strong> <code>Θ = barSymJMSum</code> is central and
+<code>ρ_λ(Θ) = cellContentCoshSum λ q · 1</code> (<code>seminormalRep_barSymJMSum</code>, proved). A
+scalar is a similarity invariant, so
+<code>cellContentCoshSum λ q ≠ cellContentCoshSum ν q ⟹ ρ_λ ≇ ρ_ν</code>.</p>
+<p><strong>Stage 1 does NOT give the unconditional statement, and I will not dress it up
+as if it did.</strong> At a <em>fixed real</em> q the cosh-sum is one number, and two distinct
+shapes could collide numerically. As Laurent polynomials in q the two sums
+differ (the content multisets differ, and the coefficients are positive), so
+they agree for at most finitely many q — but "at most finitely many" is not
+"not at q₀", and this file evaluates at a fixed q.</p>
+<p><strong>Stage 2 (the real content).</strong> Unconditional separation needs the eigenvalue
+<strong>multiset</strong>, not a sum. From an intertwiner, <code>ρ_λ(L_k) ~ ρ_ν(L_k)</code> for each k;
+both are diagonal, so the diagonal multisets agree; <code>zpow_injective_of_not_ root_of_unity</code> (already landed) turns equal eigenvalues into equal contents; and
+the disjoint union over k is <code>d_λ</code> copies of the content multiset of λ. With
+<code>d_λ = d_ν</code> forced by equal matrix size, the content multisets agree — and the
+content multiset determines the partition.</p>
+<p><strong>The unconditional statement is TRUE</strong>, so Stage 2 is not chasing a mirage:
+<code>H_n(q)</code> over ℝ is semisimple whenever q is not a root of unity of order ≤ n,
+which <code>q ≠ 0 ∧ q² ≠ 1</code> gives here, and the ρ_λ are then the full list of
+irreducibles. What is open is only the Lean.</p>
+<p><strong>Anticipated residual:</strong> <em>"the content multiset determines the Young diagram"</em>
+is classical but I have not found it in the corpus. If it turns out to be the
+expensive piece, it gets its own bean rather than a <code>sorry</code>.</p>
+<h2>Stage 1 + 2 LANDED (<a href="https://github.com/litlfred/qou/pull/5370">PR #5370</a>) — and the route that removes the condition</h2>
+<p><code>QOU/SchurWeyl/SeminormalInequivalence.lean</code>, 7 theorems, all sorry-free and
+axiom-clean <code>[propext, Classical.choice, Quot.sound]</code>, wired into <code>QOU.lean</code>.</p>
+<p><strong>Stage 1</strong> — <code>MatRepEquiv</code>, <code>MatRepEquiv.scalar_eq</code>,
+<code>seminormalRep_not_matRepEquiv_of_contentCoshSum_ne</code>. Conditional, as scoped.</p>
+<p><strong>Stage 2</strong> — <code>conj_eq</code>, <code>trace_eq</code>, <code>card_eq</code>, <code>seminormalRep_jmPowSum</code>,
+<code>contentPowSum_eq_of_matRepEquiv</code>.</p>
+<h3>Correcting my own plan in the takeover note above</h3>
+<p>I wrote that stage 2 needs <em>"the eigenvalue multiset of each <code>ρ(L_k)</code>"</em>, and
+budgeted for either Newton's identities or <code>charpoly</code> similarity-invariance.
+<strong>Neither is needed, and the multiset never has to be handled as a multiset.</strong></p>
+<p>Sum over <code>k</code> FIRST. <code>Σ_k L_k^m</code> has a <em>constant</em> diagonal — the cell sweep
+(<code>sum_cellOf_range</code>) makes every tableau give the same value — so it acts by a
+<strong>scalar</strong>, and <code>scalar_eq</code> (already proved for stage 1) applies verbatim at
+every <code>m</code>. No per-<code>k</code> multiset, no charpoly, no power-sum-to-multiset lemma.
+<code>seminormalRep_jmPowSum</code> is <code>seminormalRep_barSymJMSum</code> with the bar-symmetrised
+<code>m = ±1</code> combination replaced by an arbitrary power, and the proof is the same
+four lines plus <code>Matrix.diagonal_pow</code>.</p>
+<h3>The genericity hypothesis does a second job</h3>
+<p>Writing <code>t = q^{2m}</code>, the family says the content generating functions
+<code>Σ_{c∈μ} t^c</code> and <code>Σ_{c∈ν} t^c</code> agree at every point of <code>{q², q⁴, q⁶, …}</code>.
+<code>q ≠ 0</code> and <code>q² ≠ 1</code> make <code>q²</code> positive and <code>≠ 1</code>, so its powers are strictly
+monotone and those points are <strong>pairwise distinct</strong> — infinitely many. A Laurent
+polynomial with infinitely many roots vanishes.</p>
+<p>Worth noting because elsewhere in this arc <code>q² ≠ 1</code> is used only for <code>zpow</code>
+injectivity (<code>zpow_injective_of_not_root_of_unity</code>). Here it buys something
+different: an infinite supply of distinct evaluation points. Same hypothesis,
+unrelated mechanism.</p>
+<h3>Genuinely open — two steps, neither hidden as a <code>sorry</code></h3>
+<ol>
+<li><strong>Infinitely many roots ⟹ coefficient equality.</strong> Clear <code>t^{-K}</code> by
+multiplying through by <code>t^K</code> (<code>K = max |content|</code>), then
+<code>Polynomial.eq_zero_of_infinite_isRoot</code>. The infinitude comes from strict
+monotonicity of <code>m ↦ (q²)^m</code>.</li>
+<li><strong>Content multiset determines the Young diagram.</strong> Classical; corpus-grepped
+and <strong>not found</strong> — <code>SchurWeyl/</code>, <code>BraidKnot/</code>, <code>Mathlib/</code> all negative. This
+is the one I would budget for. If it is expensive it gets its own bean.</li>
+</ol>
+<p>The file states both in its stage-2 docstring and proves neither. It proves what
+it says and no more; nothing in it is a placeholder.</p>
+<h3>Scope check on what is claimed</h3>
+<p><code>seminormalRep_not_matRepEquiv_of_contentCoshSum_ne</code> is <strong>not</strong> <code>μ ≠ ν ⟹ ρ_μ ≇ ρ_ν</code> and must not be cited as if it were. Scope-(a): it separates exactly
+those pairs whose content-cosh sums differ <em>at this q</em>. The unconditional
+statement is <strong>true</strong> (<code>H_n(q)/ℝ</code> is semisimple away from roots of unity of
+order ≤ n, and the ρ_λ are then the complete pairwise-inequivalent family) — the
+gap is formalisation, not mathematics.</p>
+<h2>CORRECTION 2026-08-21 — item 1 of "Remaining" is CLOSED, and its prescribed route was wrong</h2>
+<p>The "Remaining" list above says <strong>two</strong> steps are open. Only <strong>one</strong> is.</p>
+<p><strong>Item 1 (infinitely many roots ⟹ coefficient equality) is DONE</strong> — landed in
+this branch, sorry-free: <code>poly_eq_zero_of_eval_pow</code>, <code>coeff_sum_X_pow</code>,
+<code>card_filter_eq_of_powSum_eq</code>, and the assembled
+<code>contentCount_eq_of_matRepEquiv</code>. An equivalence now forces the two shapes to
+have the same number of cells of <strong>every</strong> content.</p>
+<p><strong>And the route I wrote into that item is not the one that worked.</strong> It said:</p>
+<blockquote>
+<p><em>Clear <code>t^{-K}</code> by multiplying through by <code>t^K</code> (<code>K = max |content|</code>), then
+<code>Polynomial.eq_zero_of_infinite_isRoot</code>.</em></p>
+</blockquote>
+<p>The <code>t^K</code> clearing does <strong>not</strong> belong in the general lemma.
+<code>card_filter_eq_of_powSum_eq</code> is stated with <strong><code>ℕ</code> exponents</strong>, so it never sees
+a shift at all — the ℤ-valued contents are moved into <code>ℕ</code> at the <em>call site</em>
+(<code>shiftedContent</code>, <code>pow_shiftedContent</code>), where the row bound
+<code>row_lt_card</code> supplies the lower bound. Putting the shift inside the lemma would
+have coupled a general fact about power sums to Young-diagram specifics for no
+reason. Only <code>Polynomial.eq_zero_of_infinite_isRoot</code> survives from that sketch.</p>
+<p>Two things found along the way that the sketch did not anticipate:</p>
+<ul>
+<li><strong><code>q² ≠ 1</code> does a second, unrelated job.</strong> Elsewhere in this arc it gives
+injectivity of <code>c ↦ q^{2c}</code>. In the roots argument it makes <code>q²</code> positive and
+<code>≠ 1</code>, hence its powers strictly monotone, hence the evaluation points
+pairwise distinct. Same hypothesis, different mechanism — do not conflate them
+when re-scoping the genericity.</li>
+<li><strong>The <code>d + n &#x3C; 0</code> branch is not bookkeeping.</strong> There the shifted filter can be
+nonempty while the content filter is empty, so the translation iff genuinely
+<em>fails</em>; both sides are shown empty directly instead.</li>
+</ul>
+<p><strong>Item 2 (content multiset ⟹ Young diagram) now has its own bean: <a href="../qou-tho9/"><code>qou-tho9</code></a></strong>,
+with the corpus-grep and one real lead (<code>TLContentStratification</code> already gives
+the <em>support</em> half — <code>numCols</code> and <code>length</code> — sorry-free, on <code>Partition</code> rather
+than <code>YoungDiagram</code>).</p>
+<p><strong>This entry exists because the list above was stale within one commit of being
+written.</strong> Same failure class as the <a href="../qou-gjg6/"><code>qou-gjg6</code></a> HLF note: a plan recorded as
+"open" that a later commit closed, left sitting where the next agent would trust
+it. Read the "Remaining" list above only through this correction.</p>
+<h2>SECOND HALF CLOSED 2026-08-21 — pairwise inequivalence is unconditional</h2>
+<p><code>seminormalRep_not_matRepEquiv_of_ne</code> (<a href="https://github.com/litlfred/qou/pull/5370">PR #5370</a>), sorry-free and axiom-clean:
+<code>μ ≠ ν → ¬ MatRepEquiv (seminormalRep … μ) (seminormalRep … ν)</code>, with no
+hypothesis beyond <code>μ ≠ ν</code> and the genericity <code>seminormalRep</code> already carries.</p>
+<p>Both residuals listed under "Remaining" are now closed:</p>
+<ol>
+<li><strong>Infinitely many roots ⟹ coefficient equality</strong> — closed earlier this
+session (see the CORRECTION entry above; the route I prescribed was not the
+one used).</li>
+<li><strong>Content multiset ⟹ Young diagram</strong> — closed as <a href="../qou-tho9/"><code>qou-tho9</code></a>, in the same
+session it was opened. Its own route sketch was also wrong: diagonals of a
+Young diagram are downward-closed, so the diagonal <em>length</em> decides
+membership outright — no greedy row recovery, no Frobenius coordinates, no
+<code>Partition</code>↔<code>YoungDiagram</code> bridge.</li>
+</ol>
+<p><strong>Calibration note.</strong> I sized these two backwards. The roots step, called the
+cheaper half, took several iterations; the content-multiset step, the one I said
+I would budget for, compiled first try in ~90 lines. I had read "classical, not
+in the corpus" as a difficulty signal — it is not one, when the object carries as
+much structure as a Young diagram.</p>
+<p><strong>What is left on this bean.</strong> The <code>AlgHom.range = ⊤</code> irreducibility half was
+already landed by the prior holder before the takeover. With inequivalence now
+closed, check whether anything in the bean's own "Remaining" list from the
+irreducibility side still stands before marking <a href="./"><code>qou-jfr8</code></a> complete — I have not
+re-verified that half and am not claiming it.</p>
+<h2>Re-verified the IRREDUCIBILITY half 2026-08-21 — it is NOT closed, and its plan has a hole</h2>
+<p>I said I would check this before anyone marks <a href="./"><code>qou-jfr8</code></a> complete. Measured:</p>
+<p><strong><code>AlgHom.range (seminormalRep …) = ⊤</code> does not exist anywhere.</strong> The phrase
+occurs exactly once in the tree — in <code>SeminormalRange.lean</code>'s header, as the
+<em>target</em> ("Toward SW-5 in the range form"). <code>DiagonalSeparation.eq_top_of_single_mem</code>
+is the abstract "all matrix units ⟹ ⊤"; nothing instantiates it at
+<code>seminormalRep</code>. So the bean's "THE ONE REMAINING GAP" is still open, and
+connectivity landing (<code>syt_swapStep_connected</code>, <a href="https://github.com/litlfred/qou/issues/5321">#5321</a>) did <strong>not</strong> close it.</p>
+<p><strong>The plan for that gap has an unverified premise.</strong> It reads:</p>
+<blockquote>
+<p>a chain <code>T = T_0, …, T_m = T'</code> where each step is an admissible swap, <strong>so
+that genMat's off-diagonal entry offDiag is nonzero at each step</strong></p>
+</blockquote>
+<p>That "so that" does not follow. <code>offDiag q (-1) = 0</code> is a <code>@[simp]</code> lemma in
+<code>SeminormalRep.lean</code> — the entry genuinely vanishes — and <code>genMat_ne_scalar</code>'s
+own docstring already flags it: <em>"this does not go through <code>offDiag ≠ 0</code> at the
+moved entry: that can genuinely vanish."</em> <code>genMat_ne_scalar</code> survives by reading
+the <strong>partner</strong> column instead, which is available to it because it only needs
+<em>one</em> nonzero entry. The chain argument needs a <strong>direction</strong>, and that is a
+strictly stronger demand.</p>
+<p><strong>The crux, stated precisely.</strong> <code>offDiag_mul_neg</code> gives
+<code>offDiag q d · offDiag q (-d) = 1 + a(d)·a(-d)</code>, so <em>both</em> entries of a pair are
+nonzero iff <code>1 + a(d)a(-d) ≠ 0</code>. At <code>d = ±1</code> that is exactly <code>0</code>
+(<code>seminormalParam_mul_neg_one</code>). So the gap needs <strong>two</strong> lemmas, neither in the
+corpus:</p>
+<ol>
+<li><strong><code>SwapAdmissible T k → 2 ≤ |axialDist T k|</code>.</strong> Grepped: no bound on
+<code>|axialDist|</code> for admissible swaps exists (<code>natAbs</code>/<code>abs</code>/<code>2 ≤</code> searches all
+negative). Note <code>axialDist_trichotomy</code> does <em>not</em> give this — it says same-row
+⟹ <code>+1</code> and same-column ⟹ <code>−1</code>, not the converse.</li>
+<li><strong><code>1 + a(d)a(-d) ≠ 0</code> for <code>|d| ≥ 2</code>.</strong></li>
+</ol>
+<p><strong>Why this matters beyond bookkeeping.</strong> Without (1), each swap-adjacent pair
+supplies only <strong>one</strong> guaranteed directed edge — the direction out of the
+tableau whose <code>axialDist</code> is <code>≥ 0</code>, since the other entry is <code>offDiag</code> of a
+negative distance. Exactly one of the pair has <code>d ≥ 0</code> (<code>axialDist_ne_zero</code>
+rules out the tie), so the induced digraph has one arc per undirected edge and
+is not strongly connected in general. Matrix units compose along <em>directed</em>
+paths (<code>single a b · single b c = single a c</code>), so one-way arcs do not deliver
+every <code>single T' T 1</code>. The undirected connectivity that landed is genuinely not
+enough by itself.</p>
+<p>I believe (1) is true — a hand-check of <code>d = -1</code> with distinct rows and columns
+runs into a cell squeezed between <code>k</code> and <code>k+1</code> — but I have <strong>not</strong> proved it
+and am not asserting it. It is the next concrete step on this half.</p>
+<p><strong>So: do not mark <a href="./"><code>qou-jfr8</code></a> complete.</strong> The inequivalence half is closed; the
+irreducibility half is one named lemma-pair short of it, and the shortfall is in
+the <em>plan</em>, not merely in the typing.</p>
+<h2>BOTH missing lemmas PROVED 2026-08-21 (<a href="https://github.com/litlfred/qou/pull/5370">PR #5370</a>) — the plan's hole is closed</h2>
+<p>The previous entry recorded that the irreducibility half's plan assumed
+<code>offDiag ≠ 0</code> at every admissible swap, and that the two lemmas needed for that
+were absent from the corpus. Both are now proved, sorry-free and axiom-clean.</p>
+<p><strong>1. <code>TableauCells.two_le_natAbs_axialDist</code></strong> (<code>AxialDistanceBound.lean</code>) — an
+admissible swap has <code>|axialDist| ≥ 2</code>. This is the <em>converse</em> of
+<code>axialDist_trichotomy</code>, which gives only same-row ⟹ <code>+1</code> and same-column ⟹ <code>−1</code>.
+One squeeze run four ways: at distance <code>±1</code> in different rows <em>and</em> columns,
+either the cells are ordered strictly up-left (so <code>k+1 &#x3C; k</code>) or the rectangle
+they span has a corner cell that up-left closure puts in <code>μ</code>, squeezed strictly
+between <code>k</code> and <code>k+1</code>. Which corner depends only on the sign — <code>(i₂,j₁)</code> at
+<code>d = −1</code>, <code>(i₁,j₂)</code> at <code>d = +1</code>. Rest is <code>omega</code>.</p>
+<p><strong>2. <code>SeminormalRep.offDiag_eq_zero_iff</code></strong> (<code>OffDiagNonvanishing.lean</code>) —
+<code>offDiag q d = 0 → d = 1 ∨ d = −1</code>. Clearing denominators turns it into
+<code>q^{2d} + q^{−2d} = q² + q^{−2}</code>: <code>q^{2d}</code> and <code>q²</code> agree under <code>x ↦ x + x⁻¹</code>,
+a two-to-one map whose preimages are visible as a factorisation, <code>A = q^{2d}</code>:</p>
+<pre><code>A(q²−1)² − q²(A−1)² = −(A − q²)(A·q² − 1)
+</code></pre>
+<p>so <code>q^{2d} = q²</code> or <code>q^{2d+2} = 1</code>, and <code>zpow_ne_one</code> converts each into a claim
+about the exponent. <strong>The sharp form</strong> — "zero only at <code>±1</code>", not "nonzero for
+<code>|d| ≥ 2</code>" — so the caller's bound rules both out and the lemma says more.</p>
+<p><code>offDiag_axialDist_ne_zero</code> composes the two: every admissible swap has a
+nonzero off-diagonal entry.</p>
+<h3>Two corrections to my own estimates, both in the cheap direction</h3>
+<ul>
+<li>I budgeted an <strong>iterated column-growth lemma</strong> twice. Not needed either time:
+Mathlib's SSYT <code>col_strict</code> already spans arbitrary row gaps, not just
+adjacent rows. <code>entry_lt_of_le_of_ne</code> is two applications and nothing more.</li>
+<li>I put a <strong><code>d ≠ 0</code> hypothesis</strong> on <code>offDiag_eq_zero_iff</code> and the proof never
+used it — at <code>d = 0</code> the <code>else</code> branch gives <code>offDiag q 0 = 1</code>, so the
+implication is vacuous there. Dropped rather than carried.</li>
+</ul>
+<h3>What is left on this half — bookkeeping, not mathematics</h3>
+<p>Assemble <code>AlgHom.range (seminormalRep …) = ⊤</code>. <strong>Every input now exists:</strong></p>
+<table>
+<thead>
+<tr>
+<th>piece</th>
+<th>provides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>syt_swapStep_connected</code></td>
+<td>the chain <code>T = T₀, …, T_m = T'</code></td>
+</tr>
+<tr>
+<td><code>offDiag_axialDist_ne_zero</code></td>
+<td>each step's entry is nonzero — <strong>the piece that was missing</strong></td>
+</tr>
+<tr>
+<td><code>single_mem_range_of_entry_ne_zero</code></td>
+<td>promote a nonzero entry to a matrix unit</td>
+</tr>
+<tr>
+<td><code>single_self_mem_range</code></td>
+<td>the diagonal units</td>
+</tr>
+<tr>
+<td><code>eq_top_of_single_mem</code></td>
+<td>units generate everything</td>
+</tr>
+</tbody>
+</table>
+<p>What remains is composing them along the chain (<code>single a b · single b c = single a c</code>) by induction on its length. I am flagging it as bookkeeping
+<strong>having twice mis-sized steps in this arc in both directions</strong>, so treat that
+as an estimate, not a promise.</p>
+<p><strong>Note the direction subtlety is now moot.</strong> The earlier entry worried that each
+adjacent pair supplies only one <em>directed</em> arc, since the reverse entry is
+<code>offDiag</code> at a negative distance. With lemma 2, that reverse entry is nonzero
+too — <code>offDiag</code> vanishes only at <code>±1</code>, which admissibility excludes — so both
+arcs are available and the digraph is strongly connected.</p>
+<h2>IRREDUCIBILITY HALF CLOSED 2026-08-21 — <code>seminormalRep_range_eq_top</code></h2>
+<p><code>AlgHom.range (seminormalRep q hq0 hq2 n hN) = ⊤</code>, sorry-free, axiom-clean
+<code>[propext, Classical.choice, Quot.sound]</code>, in <code>SeminormalRangeTop.lean</code>. The
+general-λ Hoefsmit representation is <strong>surjective onto its matrix block</strong>.</p>
+<p>Five already-proved facts compose along the connectivity chain — the table is in
+the file header. The one that was missing until two commits ago is
+<code>offDiag_axialDist_ne_zero</code>, and <strong>its absence was not visible from the plan</strong>:
+the plan asserted the entry was nonzero, <code>offDiag q (-1) = 0</code> says otherwise, and
+only <code>two_le_natAbs_axialDist</code> reconciles them.</p>
+<p><strong>Lean shape note worth keeping.</strong> The induction composes units as a
+<strong>three-factor sandwich</strong> <code>single c b 1 * single b T 1 * single T T 1</code>, which
+<code>Matrix.single_mul_mul_single</code> evaluates directly. The two-factor identity
+<code>single a b 1 * single b c 1 = single a c 1</code> is <strong>not in Mathlib at this pin</strong> —
+<code>exact?</code> fails on it — and is not needed once the sandwich form is used. A reader
+who assumes the obvious lemma exists will waste time; it does not.</p>
+<h3>SW-5 status after this</h3>
+<table>
+<thead>
+<tr>
+<th>half</th>
+<th>state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>irreducibility</strong></td>
+<td><strong>CLOSED</strong> — <code>seminormalRep_range_eq_top</code></td>
+</tr>
+<tr>
+<td><strong>pairwise inequivalence</strong></td>
+<td>content-count equality proved (<code>contentCount_eq_of_matRepEquiv</code>); one step short of <code>μ ≠ ν ⟹ ρ_μ ≇ ρ_ν</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The single remaining item in the whole bean</strong> is the classical fact that a
+Young diagram is determined by its content multiset. Corpus-grepped repeatedly
+and not found. Everything else SW-5 asked for is proved.</p>
+<h3>Calibration note on my own estimates in this arc</h3>
+<p>I have now mis-sized four steps here, and <strong>all four in the cheap direction</strong>:
+an iterated column-growth lemma budgeted twice and needed neither time (Mathlib's
+<code>col_strict</code> already spans arbitrary gaps); a <code>d ≠ 0</code> hypothesis written into
+<code>offDiag_eq_zero_iff</code> that the proof never used; and this assembly, called
+"bookkeeping" and then compiling first try. The one estimate I got wrong in the
+<em>expensive</em> direction was the earlier plan to reach inequivalence via <code>charpoly</code>
+or Newton's identities, which summing-over-<code>k</code>-first made unnecessary.</p>
+<p>Pattern: <strong>I over-budget for machinery Mathlib already has, and under-budget for
+premises nobody checked.</strong> The genuine cost in this arc was never the tactics —
+it was <code>offDiag q (-1) = 0</code>, a one-line <code>simp</code> lemma sitting in plain sight that
+falsified a plan step everyone had read past.</p>
+<h2>SW-5 IS CLOSED — both halves (2026-08-21)</h2>
+<table>
+<thead>
+<tr>
+<th>half</th>
+<th>theorem</th>
+<th>by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>irreducibility</td>
+<td><code>seminormalRep_range_eq_top</code></td>
+<td>this session</td>
+</tr>
+<tr>
+<td>pairwise inequivalence</td>
+<td><code>seminormalRep_not_matRepEquiv_of_ne</code></td>
+<td><strong>sibling</strong>, <a href="../qou-tho9/"><code>qou-tho9</code></a>, commit <a href="https://github.com/litlfred/qou/commit/4b214a125c8"><code>4b214a125c8</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>Both verified together from one import: <code>lean</code>-direct EXIT=0, <code>#print axioms</code>
+<code>[propext, Classical.choice, Quot.sound]</code> on both plus
+<code>youngDiagram_eq_of_contentCount_eq</code>. <strong><code>SchurWeyl/</code> has zero code-level
+sorries</strong> (the single <code>grep</code> hit in <code>QJucysMurphy.lean</code> is the string
+"sorry-free" at the start of a docstring line).</p>
+<p>So <code>{ρ_λ : λ ⊢ n}</code> is a pairwise-inequivalent family of irreducibles — the
+<em>list</em> of irreducibles of <code>H_n(q)</code>, not merely a supply.</p>
+<h3>I wrote a duplicate of the last step and caught it only by accident</h3>
+<p>The previous entry said one item remained: content multiset ⟹ Young diagram. A
+sibling closed it as <code>youngDiagram_eq_of_contentCount_eq</code> (via <code>diagOf</code> /
+<code>diagIndex</code> / <code>mem_iff_diagIndex_lt</code>), <strong>inline in <code>SeminormalInequivalence.lean</code></strong>
+— the same file I had been editing.</p>
+<p>That commit arrived in <strong>my own rebase at the start of the turn</strong>. I then wrote
+<code>ContentMultiset.lean</code>, ~110 lines proving the identical statement by the
+identical diagonal argument, with the answer already sitting in my working tree.
+It is deleted, unpushed.</p>
+<p><strong>What actually caught it was a <code>python</code> assertion failing on the file's tail</strong> —
+not a check I ran. Had the anchor string matched, I would have appended a second
+proof of a theorem the file already had and pushed it.</p>
+<p><strong>The rule this violates is one I already wrote into <a href="../qou-gjg6/"><code>qou-gjg6</code></a> after the same
+mistake</strong>: re-baseline <em>and re-read the target file</em> on resume, not just
+<code>git rebase</code>. Rebasing is not reading. The <a href="../qou-gjg6/"><code>qou-gjg6</code></a> version of this cost a
+130-line drop; this one cost 110 lines and was luck, not process.</p>
+<p><strong>Concretely, for next time:</strong> after any rebase that touches a file you are about
+to edit, <code>grep -n '^theorem' &#x3C;file></code> before writing. It is one command and it
+would have caught both instances.</p>
+<h3>Calibration, updated</h3>
+<p>Five mis-sized steps in this arc now, still lopsided: four cheap-direction
+under-estimates of Mathlib machinery, one expensive-direction over-estimate
+(<code>charpoly</code>/Newton, made unnecessary by summing over <code>k</code> first). Added to that a
+<strong>second</strong> duplicate-work incident with the same root cause as the first.</p>
+<p>The pattern holds: the tactics are never the cost. The cost is premises nobody
+checked (<code>offDiag q (-1) = 0</code>) and work already done that nobody looked for.</p>
+<h2>RETRACTION 2026-08-21 — the "sibling" was me</h2>
+<p>The entry above says the inequivalence half was closed by <em>"a <strong>sibling</strong>,
+<a href="../qou-tho9/"><code>qou-tho9</code></a>, commit <a href="https://github.com/litlfred/qou/commit/4b214a125c8"><code>4b214a125c8</code></a>"</em> and that it <em>"arrived in my own rebase"</em>.
+<strong>Both halves of that are wrong.</strong> Checked with
+<code>git merge-base --is-ancestor … origin/main</code>:</p>
+<ul>
+<li>the commit is <strong>branch-only</strong> — never on <code>main</code>, so no rebase could have
+brought it in; and</li>
+<li>it sits <strong>between two of my own commits</strong> on this branch, in the window where
+I answered the owner's <em>"all open issues properly beaned?"</em> — the adjacent
+commits are <code>abd6c6fc1f4 beans: bean the two open items properly</code> and
+<code>132bb76f8a4 beans: qou-tho9 completed</code>.</li>
+</ul>
+<p>So <a href="../qou-tho9/"><code>qou-tho9</code></a> was opened <strong>and closed by this session</strong>, and
+<code>youngDiagram_eq_of_contentCount_eq</code> is <strong>my own work from earlier in this same
+session</strong>, not another agent's. The context had been compacted and I no longer
+had those turns in view; I read unfamiliar code in a file I was editing and
+inferred a sibling rather than checking <code>git log</code>.</p>
+<p><strong>The substance is unchanged and the duplicate deletion was still correct</strong> —
+<code>ContentMultiset.lean</code> really did duplicate a theorem already in the tree.</p>
+<p><strong>But the lesson is worse than recorded, not better.</strong> I did not duplicate a
+sibling's work; I duplicated <strong>my own work from the same session, on the same
+branch, in the same file</strong>. And the fix I wrote — <em>"after any rebase touching a
+file you are about to edit, <code>grep -n '^theorem' &#x3C;file></code>"</em> — is scoped to the
+wrong trigger. Correct form:</p>
+<blockquote>
+<p><strong>Before adding a theorem, grep the target file for it. Always — not only
+after a rebase.</strong> A compacted context makes your own recent work as invisible
+as a stranger's, and <code>git log -3 -- &#x3C;file></code> answers "who wrote this" in one
+command when unfamiliar code appears in a file you own.</p>
+</blockquote>
+<p>Recorded because attributing my own work to an absent sibling corrupts exactly
+the coordination signal the bean discipline exists to protect: a later reader
+would have gone looking for a <a href="../qou-tho9/"><code>qou-tho9</code></a> session that never existed.</p>
+<h2>2026-08-23 — SW-5 fully CLOSED on main, by a sibling continuing this arc</h2>
+<p>Returning after 4 days: the arc I left at 'structural half proved, arithmetic
+half declined' is <strong>finished on main</strong>, and the finisher went further than I
+did.</p>
+<ul>
+<li><code>seminormalRep_range_eq_top</code> (5355c42ac) — irreducibility, as I left it.</li>
+<li><code>AxialDistanceBound.lean</code> (53e7c546b) — the converse trichotomy, split into
+its own file.</li>
+<li><code>SeminormalInequivalence.lean</code> (925143dd4, 536 lines) — <strong>pairwise
+inequivalence is UNCONDITIONAL.</strong> They closed the arithmetic residual I
+explicitly declined to claim, and by the right route: not the single content
+SUM at one q, but the whole power-sum family, giving equality of content
+COUNTS (<code>contentCount_eq_of_matRepEquiv</code>) and then
+<code>youngDiagram_eq_of_contentCount_eq</code>. That sidesteps the
+'integer Laurent polynomial can vanish at a real point' problem entirely
+rather than trying to defeat it. Bean <a href="../qou-tho9/"><code>qou-tho9</code></a>: completed.</li>
+</ul>
+<p><strong>My <a href="https://github.com/litlfred/qou/pull/5331">PR #5331</a> is superseded and closed.</strong> One result was NOT reproduced and has
+been salvaged onto current main separately: <code>coshSum_transpose</code>, the theorem
+that the bar-even content bracket is transpose-blind. Corpus-grepped before
+salvaging — the corpus knows other transpose-invariance facts (hook multisets,
+d_lambda' = d_lambda) but not this one, and it explains <em>why</em> the cosh criterion
+in their own file is vacuous on every transpose pair.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-23 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<ul>
+<li>Round 72 (<code>lane-e667</code>): Formalized <a href="../qou-sx5r/"><code>qou-sx5r</code></a>, <a href="../qou-slck/"><code>qou-slck</code></a>, <a href="../qou-dgsw/"><code>qou-dgsw</code></a>, <a href="./"><code>qou-jfr8</code></a>, <a href="../qou-zoyv/"><code>qou-zoyv</code></a> in <code>QOU.Foundations.SandwichTraceCyclicityVectorBraidingReducedWordSeparationRibbonMonodromy</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/c95261a9c444144dd0cc07d50ddaabb0b496a13f"><code>c95261a9c444144dd0cc07d50ddaabb0b496a13f</code></a> -> <a href="https://github.com/litlfred/qou/commit/c3e4ad1f706f5fd2e70cbb90c8c9bd7753ec1e10"><code>c3e4ad1f706f5fd2e70cbb90c8c9bd7753ec1e10</code></a>, <code>scriptHash=e347a9e84468088888c8978781442fc5eb1e2e281357cbff708b7491a3fcbcb8</code>) in PR <a href="https://github.com/litlfred/qou/issues/8390"><code>litlfred/qou#8390</code></a> (<code>status: in-progress</code>).</li>
+</ul>
+<h2>2026-11-22 — completed (wave-2 drain): SW-5 is on main, both halves</h2>
+<p>The body's own 2026-08-23 section says SW-5 is closed on main; the status was only reset by batch triage. Re-verified this session (lean-direct, <code>main</code> 3c4c98fcc), axioms [propext, Classical.choice, Quot.sound], no sorryAx:</p>
+<ul>
+<li>irreducibility: <code>QOU.SchurWeyl.seminormalRep_range_eq_top</code> (<code>SchurWeyl/SeminormalRangeTop.lean</code>);</li>
+<li>pairwise inequivalence: <code>QOU.SchurWeyl.seminormalRep_not_matRepEquiv_of_ne</code> (<code>SchurWeyl/SeminormalInequivalence.lean</code>);</li>
+<li>and the assembled Wedderburn iso they feed: <code>heckeProduct_bijective</code>, <code>heckeWedderburn</code> (<code>SchurWeyl/HeckeWedderburnGeneral.lean</code>).
+Scope as stated in those files: field of characteristic 0, <code>q ≠ 0</code>, <code>q</code> not a root of unity (<a href="../qou-4lft/"><code>qou-4lft</code></a> tracks the root-of-unity regime).</li>
+</ul>
+<h2>2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): ALREADY-DONE. No retired premise (photon form, electron, convention C, z=1 base, census, absolute mass, muon pin A) appears; the content is pure Hecke/S_n algebra, independent of today's rulings. Closed with lean-direct + #print axioms evidence (see earlier note).</h2>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAN: wire IwahoriHecke algebra to the BraidedTower theorem (#7153) -- discharge qou-301d instance (growing filtration + h!=0) (qou-0fmb)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0fmb",
+  "dcterms:title": "PLAN: wire IwahoriHecke algebra to the BraidedTower theorem (#7153) -- discharge qou-301d instance (growing filtration + h!=0)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-12T11:54:27Z",
+  "dcterms:modified": "2026-12-05T09:27:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0fmb--plan-wire-iwahorihecke-algebra-to-the-braidedtower.md"
+  },
+  "dcterms:description": "Parent epic: qou-08a2. Records the 2026-09-12 finding that the growing+h!=0 BraidedTower instance (qou-301d's remaining gap) is a WIRING job, not a from-scratch build -- the two halves already exist and are unconnected.\n\n## The two halves (both on main / in flight)\n- ABSTRACT theorem (PR #7153, open, bean qou-301d): class BraidedTower (quad/far/braid) => sandwichReduces_all => towerSpan_of_braided => disjointBlock_of_braided. The q!=1 rewriting SandwichReduces is PROVED, generic in the tower. Its own caveat: \"no BraidedTower instance with a growing filtration + h!=0 is constructed.\"\n- CONCRETE algebra (QOU/IwahoriHecke/, 20 files, 1 axiom): Defn.lean has IwahoriHecke W R q with T_quadratic + T_braid PROVED over Mathlib Coxeter (GroupTheory/Coxeter/{Basic,Length,Inversion,Matrix}); qou-uoal (COMPLETED) gave the coset basis finrank(Hecke) <= (n+1)! sorry-free (HeckeCoset.lean = the Hn+1 = Hn (+) Hn gn Hn structure #7153 said \"Mathlib does not supply\"); BraidTower.lean has braidTower : BraidGroupN m ->* BraidGroupN(m+1) + braidTrace_peel (the Markov recursion); MarkovTrace.lean has GradedMarkovTraceExistence + markovTrace_cyclic.\n- The gap (measured): grep of IwahoriHecke/ for OcneanuTrace/MarkovTrace R A/BraidedTower/TowerSpan is EMPTY. The concrete algebra is not wired to the abstract framework.\n\n## Multi-session steps (the \"all mathlib infra\" to bean)\nS1 (child): a single R-algebra A carrying g:N->A and a growing H:N->Subalgebra (the abstract MarkovTrace tower shape), built from the IwahoriHecke type-A tower / BraidTower.braidTower colimit. h = q - q^-1 != 0. This is the main construction gap.\nS2 (links qou-g8i1): package the Ocneanu/Markov trace as the abstract MarkovTrace.tr : A ->L R with z, zinv and the markov / markov_inv axioms. qou-g8i1 (the z_d bond rule tr(x sigma_i)=z_d tr x) IS this axiom; IwahoriHecke/MarkovTrace + BraidTower.braidTrace_peel supply the peel. Do not duplicate g8i1.\nS3: prove far (distant generators commute) on the N-indexed generators, from the Coxeter/braid structure.\nS4 (child): instantiate #7153 BraidedTower (T_quadratic->quad h!=0, T_braid->braid, S3->far) and fire disjointBlock_of_braided => discharge qou-301d's instance UNCONDITIONALLY.\n\n## Discipline\nNo fit (the whole point is derivation). Per rule 13a this arc and its children stay open until the math closes; the instance is the honest remaining gap. #7203 (rank-2 H2 functional, MERGED e0c10a77) is the h!=0 base object but single-generator (cannot grow); the symmetric-group tower #7131 is growing but h=0 -- S1 must supply the missing growing+h!=0 quadrant.\n\nLinks: qou-08a2 (epic), qou-301d/#7153 (theorem), qou-uoal (coset basis DONE), qou-g8i1 (Markov bond rule), qou-mbm9 (IwahoriHecke 36-axiom build), qou-nkd8 (class strengthening), qou-1ty8/#7203 (rank-2 base, merged).\n\n\n--------\n**2026-09-12, MAJOR RE-SCOPE: S2 is NOT open. Jones' existence theorem is PROVED in the corpus, with uniqueness — in a DIFFERENT Markov-trace abstraction that nothing bridges.**\n\nThis plan scoped S2 (qou-g8i1) as \"package the Ocneanu/Markov trace ... Jones'\nexistence theorem is open here\". Measured on main (cb2d1f765), that is wrong.\n\n  QOU/SchurWeyl/MarkovTraceInstance.lean   (200 lines, CODE-sorry 0, axiom-decls 0)\n    wtrace          x |-> sum_{|nu|=n+1} W_nu * tr(rho_nu x), bundled ->L[R]\n    wtrace_cyclic   T1  trace property\n    wtrace_one      T2  normalisation\n    wtrace_markov   T3  Markov stabilisation\n    wtrace_incl     tr_{n+1}(incl x) = tr_n x   -- TOWER compatibility\n    ocneanuMarkovTrace : HeckeCoset.MarkovTraceFamily R q q^-1 (q^3/(q^2+1))\n    eq_wtrace_of_markov  -- every such trace IS this one\n\n  QOU/SchurWeyl/MarkovTraceUnique.lean     (139 lines, CODE-sorry 0)\n    structure MarkovTraceFamily (K) (q qi z)\n      tr : (n : N) -> Hecke K q qi n ->L[K] K\n      tr_one, tr_cyclic, tr_incl, tr_markov\n    markovTrace_unique : any two agree\n\nAt CONVENTION D, z = q^3/(q^2+1) -- the canonical one -- with genericity\n(q != 0, q^2 != 1, q^2+1 != 0, q^2 not a root of unity). So the existence AND\nuniqueness of the Ocneanu trace on the Hecke tower are both proved.\n\n**THE REAL GAP: there are TWO Markov-trace abstractions and NOTHING bridges them.**\n\n  HeckeCoset.MarkovTraceFamily   LEVEL-INDEXED: one tr per n, tied by tr_incl.\n                                 SchurWeyl. Has the genuine trace.\n  OcneanuTrace.MarkovTrace       ONE algebra A + filtration H : N -> Subalgebra\n                                 + ONE tr. MathlibExt. What BraidedTower /\n                                 TowerSpanReduction / DisjointBlockTraceLaw consume.\n\nMeasured: grep for OcneanuTrace across QOU/SchurWeyl/ returns NOTHING. Zero\nbridge. This is the SAME \"two halves exist and are unconnected\" pattern this plan\nwas opened to record, one level up -- and it is the same Fin-n-vs-N shape\ndifference that S1 resolved for the ALGEBRA, now recurring for the TRACE.\n\n**Everything now funnels to ONE object: the colimit colim_n Hecke K q qi n.**\nBuilding an OcneanuTrace.MarkovTrace out of the MarkovTraceFamily needs a single\nalgebra containing every level -- i.e. the colimit -- and then:\n\n  * the TRACE descends for FREE. tr_incl IS exactly the colimit-compatibility\n    condition; that is what it is for. No new trace mathematics is needed.\n  * the FILTRATION needs heckeIncl INJECTIVE, which is ALSO what strict growth\n    (qou-p8yg) needs.\n\nSo the epic's remaining work is not four steps. It is one construction (the\ncolimit / or the identification twH n ~= Hecke (n-1)) plus one lemma (heckeIncl\ninjective), and both S2 and qou-p8yg fall out of it.\n\nMeasured NOT-present, so do not assume: heckeIncl injectivity does not exist\nanywhere (the only \"inject\" hits alongside heckeIncl are my own docstrings in\nHeckeTowerWitness), and there is no DirectLimit of Hecke in the corpus.\n\n--------\n\n**2026-09-13 (measured from `qou-301d` / PR #7258): `heckeIncl` injectivity is the keystone for STRICT GROWTH, not for the colimit bridge. The bridge is not gated on it.**\n\n`qou-ejde` says injectivity is *\"the single input to the colimit bridge\"* and lists\nthree things it buys. Measured against the **pinned** Mathlib (v4.24.0, the\nrestored `lake-cache/qou-v4-24-0`), only the third needs it:\n\n```\n$ lean -DautoImplicit=false -s 65536   # import Mathlib.Algebra.Colimit.DirectLimit\n@DirectLimit : {ι : Type u_1} → [Preorder ι] → (F : ι → Type u_2) → {T : …} →\n  (f : (i j : ι) → (h : i ≤ j) → T h) → [FunLike …] →\n  [DirectedSystem F …] → [IsDirected ι …] → Type (max u_2 u_1)\n\n@DirectLimit.Ring.of : … [NonAssocSemiring (G i)] → [RingHomClass …] →\n  [Nonempty ι] → (i : ι) → G i →+* DirectLimit G f\n```\n\n**Neither carries an injectivity hypothesis.** The direct limit exists, and the\ncanonical ring homs `G i →+* DirectLimit G f` exist, for an arbitrary directed\nsystem. So:\n\n1. *\"colim exists with injective canonical maps\"* — **existence is free**;\n   injectivity of the canonical maps is the extra part.\n2. *\"the trace descends for free — `wtrace_incl` IS the colimit-compatibility\n   condition\"* — **correct, and independent of injectivity**: descent is the\n   universal property, which needs compatibility only.\n3. *\"the FILTRATION is strict\"* — **this is the one that needs it**, and it is\n   `qou-p8yg`'s question.\n\n**Consequence for the plan.** `OcneanuTrace.MarkovTrace` requires\n`H_mono : Monotone H` and **not** strictness (checked field by field:\n`H`, `H_mono`, `g`, `g_mem`, `ginv`, `ginv_mem`, `ginv_mul`, `mul_ginv`, `tr`,\n`tr_mul_comm`, `tr_one`, `z`, `zinv`, `markov`, `markov_inv` — no field mentions\ninjectivity or strict inclusion). Taking `H n := (DirectLimit.Ring.of _ _ n).range`\ngives a monotone filtration unconditionally, and `MarkovTraceInstance.wtrace_incl`\ndescends the trace. **So the bridge\n`HeckeCoset.MarkovTraceFamily → OcneanuTrace.MarkovTrace` can be built today,\nwithout `qou-ejde`** — and it is what would let `DisjointBlockTraceLaw` /\n`TowerSpanReduction` / `HeckeSandwichReduces` consume the genuine Ocneanu trace\nrather than `HeckeTowerWitness`'s collapse functional.\n\n**Two caveats on this measurement, stated because they bound it.**\n\n* **It is a signature check, not a build.** I verified that no injectivity\n  hypothesis appears in `@DirectLimit` / `@DirectLimit.Ring.of`; I did **not**\n  construct the bridge. An obstruction could still surface in the `MarkovTrace`\n  fields themselves (most plausibly in `ginv`, which needs `σ⁻¹` in the colimit —\n  available from the quadratic relation, but unchecked).\n* **`DirectLimit.of_injective` does not exist under that name in the pinned\n  Mathlib.** `qou-ejde` cites *\"Mathlib's Algebra/Colimit/Ring.lean has\n  DirectLimit.of_injective\"*. In v4.24.0 the namespace is unified\n  (`DirectLimit.Ring.of`, `DirectLimit.Ring.lift`, …), `Mathlib.Algebra.Colimit.Ring`\n  is not even in the restored cache (its olean is missing — the documented\n  cache-gap class), and the injectivity lemmas that DO exist are\n  `DirectLimit.lift_injective` and `DirectLimit.mk_injective`. Whoever works\n  `qou-ejde` should re-target the citation before building on it.\n\nNot taken — `qou-ejde` / `qou-p8yg` are a live arc. Handing the measurement over.\n\n--------\n\n**2026-09-13 — INTENT (from `qou-301d`, branch `claude/markovtrace-colimit-bridge-2026-09-13`): taking the colimit bridge, with the route named.**\n\nNo live branch on this arc and both beans are `todo`; the last commits landed\nstraight to `main` 11 h ago. Taking it rather than leaving it, per the\nstalled-claim rule. Say so and I will hand it straight back.\n\n**Why now.** Since `qou-301d` and `qou-gr3t` merged\n(`HeckeSandwichReduces.disjointBlock_of_braided`,\n`InteriorMarkovOfBraidedTower.tr_bondWord_of_braided`), this bridge is the\n**single blocker for both arcs**: the bond product and the disjoint-block law\nare theorems of every `BraidedTower`, and the only `OcneanuTrace.MarkovTrace`\nin the tree — `heckeTowerMarkovTrace` — factors through a rank-2 quotient and\nis not faithful. The production Ocneanu trace exists and is unique, but as a\n`HeckeCoset.MarkovTraceFamily`.\n\n**Route.** Build `OcneanuTrace.MarkovTrace` on the colimit of the Hecke tower:\n\n1. **Directed system.** `f i j (h : i ≤ j) : Hecke K q qi i →ₐ[K] Hecke K q qi j`\n   by `Nat.leRec` over `SchurWeyl.heckeIncl`, with `DirectedSystem` from\n   `Nat.leRec_self` / `Nat.leRec_succ`.\n2. **Carrier.** `A := DirectLimit (Hecke K q qi) f`. Per the measurement already\n   in these beans, `@DirectLimit` and `@DirectLimit.Ring.of` carry **no\n   injectivity hypothesis**, so this step does not wait on `qou-ejde`.\n3. **Filtration.** `H n := (DirectLimit.Ring.of … n).range`; `H_mono` from\n   `DirectLimit.Ring.of_f`. Only `Monotone` is required — **not** strictness,\n   which is `qou-p8yg`.\n4. **Trace.** descends by the universal property; `MarkovTraceFamily.tr_incl`\n   IS the compatibility condition (`DirectLimit.Module.lift`).\n5. **Generators.** `g n := of (n+1) (σ …)`, `ginv n := of (n+1) (σInv …)`;\n   `ginv_mul` / `mul_ginv` from `SchurWeyl.σUnit` under `q * qi = 1`.\n6. **Axioms.** `tr_mul_comm` ← `tr_cyclic`, `tr_one` ← `tr_one`,\n   `markov` ← `tr_markov`, at `z = q³/(q²+1)`.\n\n**What I expect to be hard, stated in advance so a failure is legible.** Step 5\nis the one I flagged as unchecked when I handed over the `DirectLimit`\nmeasurement — `ginv` needs `σ⁻¹` to survive into the colimit, and `σUnit`\nrequires `q * qi = 1`, which `ocneanuMarkovTrace` supplies only at\n`qi = q⁻¹` over `ℝ`. Step 4 needs a *linear* lift, not the ring lift. If either\nblocks, I will say which and leave the gap rather than axiomatise it.\n\n**Scope I am NOT claiming.** This bridges the abstractions; it does not make\n`heckeTowerMarkovTrace` faithful, prove strict growth (`qou-p8yg`), or derive\nthe bond product for the production atom word. Nothing here closes either bean\non its own.\n\n\n--------\n\n**2026-09-14 — DONE, all six steps, sorry-free. And read the scope line: this is the SCHUR-WEYL tower, not `QOU/IwahoriHecke/`.**\n\nBranch `claude/markovtrace-colimit-bridge-2026-09-13`, PR #7274. Every step of\nthe route in the INTENT block above landed as written, and both hazards I\nflagged in advance resolved the way I guessed:\n\n| step | declaration | file |\n|---|---|---|\n| 1 directed system | `heckeInclLE`, `directedSystem`, `heckeInclLE_σ` | `SchurWeyl/HeckeDirectedSystem.lean` |\n| 2 carrier + filtration | `HeckeLim`, `instAlgebraHeckeLim`, `ofLimₐ`, `H`, `H_mono` | `SchurWeyl/HeckeColimit.lean` |\n| 3 generators | `gLim`, `ginvLim`, `gLim_eq`, `gLim_quadratic/braid/far` | same |\n| 4 trace | `wtrace_inclLE`, `trLim` | `SchurWeyl/HeckeColimitMarkovTrace.lean` |\n| 5-6 axioms | `trLim_cyclic/one/markov/markov_inv`, `heckeColimitMarkovTrace` | same |\n| payoff | `braidedTower_heckeColimit`, `towerSpan_heckeColimit`, `disjointBlock_heckeColimit` | same |\n\n`lean`-direct `-DautoImplicit=false -s 65536` exit 0 on all three files, zero\nwarnings, zero `sorry`; `#print axioms` is `[propext, Classical.choice,\nQuot.sound]` throughout (`heckeInclLE_σ` is `[propext, Quot.sound]`).\n\n**🛑 SCOPE — what this bean's TITLE asks for is still NOT done.** The title says\n*\"wire IwahoriHecke algebra to the BraidedTower theorem\"*, and the body's \"two\nhalves\" section means `QOU/IwahoriHecke/` — the 20-file Coxeter-group\nimplementation over `Mathlib.GroupTheory.Coxeter`. **I wired\n`QOU/SchurWeyl/Hecke` instead**, which is a *different* construction (a\n`RingQuot` of `FreeAlgebra K (Fin n)`). The grep finding recorded above — that\n`IwahoriHecke/` mentions no `OcneanuTrace` / `BraidedTower` / `TowerSpan` —\n**is still true and this branch does not change it.**\n\nThe reason for the substitution is not evasion and should be checked rather than\ntaken: the production Ocneanu trace, the one proved to exist and be unique\n(`MarkovTraceInstance.wtrace` / `ocneanuMarkovTrace`,\n`HeckeCoset.markovTrace_unique`), is defined on the **SchurWeyl** algebras, not\non `IwahoriHecke/`. So the SchurWeyl tower is where a `MarkovTrace` could be\nbuilt out of material that already exists; the `IwahoriHecke/` route would need\nits own trace first. Whether the two algebras are isomorphic is not established\nanywhere I could find, and I did not assume it.\n\n**What IS now closed, and it is the thing both arcs were blocked on.**\n`TowerSpan` and `DisjointBlockMultiplicative` were proved abstractly in #7153\nbut inhabited only on `heckeTowerMarkovTrace` (a free carrier whose trace\nfactors through a rank-2 quotient — not faithful) and on the symmetric group\n(`h = 0`). They now hold on a tower carrying the **genuine Ocneanu trace at\nconvention D**, `z = q³/(q²+1)`.\n\n**The two flagged hazards, resolved:**\n\n* Step 4 did need the **linear** lift. `wtrace` is `ℝ`-linear and is *not*\n  multiplicative, so `DirectLimit.Ring.lift` does not apply at all;\n  `DirectLimit.Module.lift` does, and its compatibility hypothesis wants the\n  *iterated* inclusion, hence `wtrace_inclLE` as the `Nat.le_induction` iterate\n  of the sibling's one-step `wtrace_incl`.\n* Step 5's `q * qi = 1` is discharged by `hq0 : q ≠ 0` at `qi = q⁻¹` and never\n  surfaces in the instance. `ginvLim` is *defined* unconditionally (`σInv` is);\n  only the two inverse laws carry the hypothesis.\n\n**Two measurements worth keeping, neither of which was in the plan:**\n\n1. **Mathlib supplies no `Algebra R (DirectLimit …)` instance.** Enumerated the\n   whole namespace out of the olean: `instModule` and the\n   `instRing`/`instCommRing`/`instField` family, nothing algebra-valued, and\n   `inferInstance` fails. Built here with `Algebra.ofModule` over the\n   *existing* `instModule` — deliberately **not** `RingHom.toAlgebra'`, which\n   also typechecks and would mint a second `SMul K (HeckeLim …)`, putting a\n   diamond against the colimit's own scalar action.\n2. **`DirectLimit.Module.of` and `DirectLimit.Ring.of` are the same function**\n   (`rfl`). That is what makes the two `Algebra.ofModule` laws cheap.\n\n**`zinv` is derived, not posited:** `σ⁻¹ = σ - (q - q⁻¹)·1`, so\n`tr(a σ⁻¹) = tr(a σ) - (q - q⁻¹) tr a`, giving `zinv = q³/(q²+1) - (q - q⁻¹)`.\n`z` is inherited from `wtrace_markov`. No parameter is chosen.\n\n**Still open, assumed nowhere:** injectivity of `ofLim n` (`qou-ejde`) — so\n`H n` is the *image* of level `n`, not a copy of it; strict growth\n(`qou-p8yg`); faithfulness of `trLim`; the bond product for the production atom\nword; and the `IwahoriHecke/` wiring this bean is titled for.\n\n**Staying `todo`** — the titled subject is not done, and per AGENTS.md §13a a\nbean whose subject is open is not closed by recording progress on it.\n\n\n--------\n\n**2026-09-14 — CORRECTION to my own figure above: the \"99 of 102 stale\" was measured with a criterion this repo records as UNSOUND. The sound number is 102 of 102, and the verification is unaffected.**\n\n**What I asserted.** The DONE entry above, PR #7274's body, and a coordination\ncomment on that PR all say *\"99 of the 102 modules in this PR's import cone are\nstale\"*.\n\n**How it was measured, and why that was wrong.** I compared each olean's\n**mtime** against its own source's last commit\n(`git log -1 --format=%ct <src>` vs `os.path.getmtime(<olean>)`).\n`.claude/agent-memory/lean-verifier/MEMORY.md` already records that exact\ncriterion as **UNSOUND**, with the mechanism: a restored tarball gives oleans\nthe *extraction* time, so an olean built from an old source looks fresh. It\ntherefore **under**-reports staleness. The sound criterion in the same entry is\nthe **seed commit** — dirty = source changed since the cache's seed, or olean\nmissing, or an import dirty.\n\n**Re-measured with the sound criterion.** Seed `bbb4127145` (2026-08-23 17:00Z,\nthe last `main` commit before the oldest QOU olean in this container):\n**102 of 102 dirty**, with **99 root causes** (source changed since seed) and\nthe remaining 3 dirty because they are new on this branch. So the mtime\ncriterion was short by exactly 3 — and the 3 it called \"fresh\" were oleans I\nhad built myself minutes earlier.\n\n**The verification does not depend on this at all, and is if anything better\nthan I claimed.** I rebuilt **all 102** from source rather than a computed\nsubset, which is exactly what the sound criterion demands. The criterion only\nchose *which* to rebuild, and I chose all of them. `lean`-direct exit 0 on all\nthree files against that rebuilt cone, `#print axioms` clean, 0 RED across the\n102 — unchanged.\n\n**Also measured, and not previously recorded anywhere: the oldest-olean\nheuristic is a LOWER BOUND on the seed, and on a reseeded cache it can be far\ntoo old.** `tar` preserves the archive's mtimes, which are *build* times, and a\nreseed from an incremental `lake build` rewrites only what was dirty — so one\ntarball holds oleans built across weeks. In this tree the oldest **QOU** olean\nis 2026-08-23 and the oldest **mathlib** olean is 2026-09-06, a **14-day\nspread** inside a cache whose branch describes it as a single 2026-09-06 seed.\nToo-old a seed **over**-reports staleness, which is the safe direction; the\nmtime criterion under-reports, which is not. Recorded in the `lean-verifier`\nmemory's dirty-closure entry, whose own seed baseline was stale\n(`19e299946a` / 2026-08-16) and is now re-measured per container.\n\n**Contamination check, since a wrong figure in this corpus has repeatedly\nsurvived in five other places after being fixed in one.** The figure appears\nin exactly three artifacts, all mine and all from this session: this bean,\nPR #7274's body, and one comment on #7274. All three are corrected. It reached\nno audit doc, no content block and no witness.\n\n**Separate finding, NOT acted on: `lean-verifier/MEMORY.md` is 734 lines\nagainst the 200-line cap AGENTS.md states for it** (the cap exists to bound\nwhat an agent must read; the file is 3.7x over). Restructuring it is a change\nI have not made — per §ASK THE OWNER it is neither a precision fix nor\ncorpus-derived, and splitting a memory file another agent owns is exactly the\nkind of tidying that rule gates. Flagging it rather than doing it.\n\n## 2026-09-14 — the isomorphism route: the missing leg is LANDED, and the remaining gap is NOT a wiring step\n\n**Status stays `todo`** (§13a — the wiring this bean is titled for is not complete).\n\n**What the corpus already had, found by corpus-grep rather than rebuilt.** Two of the\nthree legs of the isomorphism route existed:\n\n- `QOU.SchurWeyl.carrierEquiv` — `Hecke K q qi n ≃ₐ QOU.Hecke.IwahoriHecke K Q n`\n- `QOU.IwahoriHecke.Balanced` — `σ_i := qi · T_i` on the Coxeter-matrix family\n\n**Both cross the NORMALISATION** (skein `σ² = (q−qi)σ + 1` vs Iwahori `(T−Q)(T+1) = 0`,\nat `Q = q²`). **Neither crosses the INDEX PRESENTATION**, and that was the real gap:\n`QOU.Hecke.IwahoriHecke` states its braid content as two explicit clauses on `Fin n`,\nwhile `MathlibExt.HeckeAlgebra` states it as one `altProd` clause against a Coxeter\nmatrix quantified over all pairs. That is `qou-img9`'s defect in a specific instance.\n\n**Landed (PR #7395), sorry-free:**\n\n    coxeterCarrierEquiv : QOU.Hecke.IwahoriHecke K Q n ≃ₐ[K] HeckeAlgebra K Q (Aₙ n)\n    skeinBalancedEquiv  : SchurWeyl.Hecke K q q⁻¹ n ≃ₐ[K] Balanced.BalancedHecke (Aₙ n) q\n\nThe second lands on `BalancedHecke` **on the nose** (no `pow_two` transport), so the\nclaim \"the algebra with the proved-unique Ocneanu trace is the algebra\n`QOU/IwahoriHecke/` is built on\" is machine-checked rather than asserted.\n\nThe content is finite: `Aₙ` entries are 1/3/2 and `altProd` there is `a` / `a·(b·a)` /\n`a·b`, so the quantified clause is exactly the two explicit ones plus a diagonal\ntriviality — a five-way case split (`altProd_of_explicit`, `braid_of_altProd`,\n`comm_of_altProd`). No hypothesis on `Q`; `[CommRing K]` suffices.\n\nVerification: `lean -DautoImplicit=false -s 65536` exit 0, 0 errors, 0 warnings;\n0 `sorry`; `#print axioms` `[propext, Classical.choice, Quot.sound]` on all seven\ndeclarations, no `sorryAx`.\n\n**🛑 THE REMAINING GAP IS NOT A WIRING STEP — measured, so the next agent does not go\nlooking.** Transporting the `OcneanuTrace.MarkovTrace` / `BraidedTower` instance needs\nthe equivalences to commute with the level inclusions. **There is no inclusion\n`HeckeAlgebra n → HeckeAlgebra (n+1)` anywhere on the Coxeter side**:\n`grep -rn 'HeckeAlgebra.*→ₐ.*HeckeAlgebra\\|heckeIncl' IwahoriHecke/ MathlibExt/` returns\nonly `SchurWeyl.HeckeInclusion.heckeIncl` and prose about it. So the tower the\ntransport would land on **has to be constructed first**. That is the next honest step,\nand it is real work, not plumbing.\n\nAlso not done: `TypeA.IwahoriHeckeOfSn` re-indexing (`Fin (n-1)`, truncated\nsubtraction), and anything about the `Set.univ`-indexed `Defn.IwahoriHecke`.\n\n**Caveat on the novelty claim.** `corpus_search` (path 0) was unavailable — the\n`paper-assistant` MCP server failed to connect (`ENOENT … start-folio-assistant.sh`).\nPaths 1–6 are greps and share the blind spot path 0 covers, so \"nothing connected\nthem\" rests on lexical search plus reading both files.\n\n\n--------\n\n**2026-10-12 — the `IwahoriHecke/` TRACE is now wired to `BraidedTower`, over ANY field. The Coxeter-side ALGEBRA tower is still not.** Branch `claude/braided-tower-hecke-wiring-2026-10-12`, commit `1b6dbbe2fb`, new file `QOU/IwahoriHecke/HeckeColimitTensorTrace.lean`.\n\nSurvey first, so nothing is duplicated: S1-S4 on the SchurWeyl side were already done (#7274, `heckeColimitMarkovTrace`, `braidedTower_heckeColimit`, `disjointBlock_heckeColimit`) — but only over `ℝ`, and only for `q` not a root of unity, because its trace `wtrace` is a seminormal-character sum needing semisimplicity. This file builds a SECOND trace on the SAME carrier `HeckeLim K q q⁻¹` from `IwahoriHecke.TensorMarkovModel` (the normalised quantum trace on `End(V^{⊗(n+1)})^W`), so the hypotheses drop to `[Field K]`, `q ≠ 0`, `q²+1 ≠ 0` (§7c generic ring; no ordering, no genericity).\n\n| decl | content |\n|---|---|\n| `toModel hq n` | `Hecke K q q⁻¹ n →ₐ TensorMarkovModel.A q n`, `σᵢ ↦ sᵢ` (Hecke.lift + `sA_heckeFamily`) |\n| `levelTrace`, `_one`, `_cyc`, `_markov` | Markov at EVERY level `k < n`, `z = zD q = q³/(q²+1)` |\n| `levelTrace_incl` | tower compatibility, by UNIQUENESS (`JonesNormalForm.markov_unique_of_adjoin_eq_top`), not by matrix computation |\n| `trT`, `trT_one/_cyclic/_markov/_markov_inv` | colimit trace; `zinv = zD q − (q − q⁻¹)` derived |\n| `tensorColimitMarkovTrace` | `OcneanuTrace.MarkovTrace K (HeckeLim K q q⁻¹)` |\n| `braidedTower_tensorColimit` | instance, `h = q − q⁻¹` (`quad_scalar_ne_zero`: `≠ 0` iff `q² ≠ 1`) |\n| `towerSpan_tensorColimit`, `disjointBlock_tensorColimit` | #7153 fired |\n\nVerification: lean-direct `-DautoImplicit=false -s 65536` exit 0, 0 warnings, against a shadow in which all 24 QOU modules of the import cone were rebuilt from this branch's source (the restored cache lacked 8 of them). `#print axioms` on all 19 decls: `[propext, Classical.choice, Quot.sound]`. 0 sorry.\n\n**Still open, assumed nowhere:** (1) the Coxeter-side tower — there is still no inclusion `HeckeAlgebra K Q (Aₙ n) → HeckeAlgebra K Q (Aₙ (n+1))` commuting with `skeinBalancedEquiv`, so the instance is not transported onto `Defn.IwahoriHecke`/`BalancedHecke`; (2) faithfulness — the tensor model is the two-row (TL) quotient, so this trace kills the radical; (3) the identification `trT = trLim` over `ℝ` at generic `q` (should follow from uniqueness, but `wtrace`'s Markov property at levels `k < n` in `HeckeFamily` form is not available; not stated). Bean stays `todo` (§13a: the titled Coxeter-side wiring is not complete).\n\n\n--------\n\n**2026-10-12 (later) — the Coxeter-side tower is BUILT and the braided Markov trace is on it.** Commit `9d2b8bfd78`, PR #7771.\n\n- `QOU/MathlibExt/AlgebraTowerColimit.lean` (generic): colimit `Lim G f` of an ℕ-tower of K-algebras, `inclLE`, `DirectedSystem`, `Algebra.ofModule` instance (no SMul diamond), `ofₐ`, `ofₐ_comp`, range filtration `H` / `H_mono`.\n- `QOU/IwahoriHecke/CoxeterTower.lean`:\n  - `coxIncl K Q n : HeckeAlgebra K Q (Aₙ n) →ₐ HeckeAlgebra K Q (Aₙ (n+1))`, `T_i ↦ T_{castSucc i}` (any CommRing, any Q; `AMat_castSucc`).\n  - `skeinBalancedEquiv_σ` (σᵢ ↦ q⁻¹•Tᵢ), `skeinBalancedEquiv_heckeIncl` (**e_{n+1} ∘ heckeIncl = coxIncl ∘ e_n**), `skeinBalancedEquiv_inclLE`.\n  - `CoxLim q`, `colimEquiv hq : HeckeLim K q q⁻¹ ≃ₐ[K] CoxLim q` (`colimEquiv_ofLim`: it is e_n on level n).\n  - generic `transportMarkovTrace` + `braidedTower_transport`.\n  - `coxeterMarkovTrace hq hq1 : MarkovTrace K (CoxLim q)`; `coxeterMarkovTrace_H` (H n = image of the Coxeter level n), `coxeterMarkovTrace_g` (g n = `Balanced.sigma` = q⁻¹·T_n at level n+1), `coxeterMarkovTrace_tr_ofₐ`, `coxeterMarkovTrace_z` (= q³/(q²+1)).\n  - `braidedTower_coxeter` (h = q − q⁻¹), `towerSpan_coxeter`, `disjointBlock_coxeter`.\n\nHypotheses `[Field K]`, `q ≠ 0`, `q²+1 ≠ 0`. lean-direct `-DautoImplicit=false -s 65536` exit 0, 0 warnings, against a shadow with every cone module rebuilt from branch source (27 + the 3 new). `#print axioms` on 28 decls: ⊆ `[propext, Classical.choice, Quot.sound]`; 0 sorry.\n\n**What this does NOT close, so the bean stays `todo` (§13a):** (1) faithfulness — the trace is the tensor-model (two-row TL) trace, not faithful; (2) the level maps into `CoxLim` are not shown injective (`H n` is an image; cf. qou-ejde); (3) the `Set.univ`-indexed `Defn.IwahoriHecke` / `TypeA.IwahoriHeckeOfSn` are not touched — the Coxeter tower here is the `HeckeAlgebra K Q (Aₙ n)` family. If the owner reads the title as satisfied by the `HeckeAlgebra (Aₙ n)` tower, the remaining items are (1)–(2), which are the subjects of other beans.\n\n- Round 73 (`lane-e667`): Formalized `qou-0fmb`, `qou-4lft`, `qou-avt2`, `qou-cf3m`, `qou-g6vb` in `QOU.Foundations.TowerCompatibilityRootOfUnitySeminormalNormalizationRadicalKernelBilinearSymmetry` with 80-dps `mpmath` 2-commit witness stamp (`98224baac4097812a7a075b15a3d78cd7d6d0f26` -> `57db1e21b3add3a8efd73f5cd0f4cff40a2a1827`, `scriptHash=28e0042d776cdc079c85f0254ab21558d7f5b492e88420dbd3fa8ba157431743`) in PR `litlfred/qou#8394` (`status: in-progress`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n\n## 2026-12-05 — S1 is the live blocker for a landed Lean result too (cross-reference, not a claim)\n\n`SingleCrossingChainFactorizes.lean` (on main since 2026-11-20, ported from the\nclosed PR #7418) derives the production chain's trace factorization and the\nvanishing three-body cumulant from `DisjointBlockMultiplicative`, which\n`TowerSpanReduction` reduces to `SandwichReduces` — unproved for any tower with a\n**growing** filtration, the only witness being a constant one.\n\n**So this plan's S1 — a single `R`-algebra with `g : ℕ → A` and a growing\n`H : ℕ → Subalgebra` from the IwahoriHecke type-A tower — is what would let\n`SandwichReduces` be proved non-degenerately**, and it discharges more than this\nplan's own scope: `tr_chainWord` has 5 consumers on main and\n`DisjointBlockMultiplicative` has 16. The concrete half you already hold sorry-free\n(`HeckeCoset.lean`'s `H_{n+1} = H_n ⊕ H_n g_n H_n`, bean `qou-uoal`) is exactly the\nstructure theorem an earlier write-up of that arc wrongly called \"absent from\nMathlib rather than mathematically unknown\".\n\nRecord and the full open list: bean `qou-u5qs`, 2026-12-05 entry (handover from\nsession `3a18ea13`, archiving). No claim taken on this bean."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-0fmb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-0fmb</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>PLAN: wire IwahoriHecke algebra to the BraidedTower theorem (#7153) -- discharge qou-301d instance (growing filtration + h!=0)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-12T11:54:27Z">2026-09-12 11:54 UTC</time></span>
+      <span>Updated <time datetime="2026-12-05T09:27:47Z">2026-12-05 09:27 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0fmb--plan-wire-iwahorihecke-algebra-to-the-braidedtower.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-0fmb--plan-wire-iwahorihecke-algebra-to-the-braidedtower.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-0fmb</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-12T11:54:27Z">2026-09-12 11:54 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-05T09:27:47Z">2026-12-05 09:27 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Parent epic: qou-08a2. Records the 2026-09-12 finding that the growing+h!=0 BraidedTower instance (<a href="../qou-301d/">qou-301d</a>'s remaining gap) is a WIRING job, not a from-scratch build -- the two halves already exist and are unconnected.</p>
+<h2>The two halves (both on main / in flight)</h2>
+<ul>
+<li>ABSTRACT theorem (<a href="https://github.com/litlfred/qou/pull/7153">PR #7153</a>, open, bean <a href="../qou-301d/">qou-301d</a>): class BraidedTower (quad/far/braid) => sandwichReduces_all => towerSpan_of_braided => disjointBlock_of_braided. The q!=1 rewriting SandwichReduces is PROVED, generic in the tower. Its own caveat: "no BraidedTower instance with a growing filtration + h!=0 is constructed."</li>
+<li>CONCRETE algebra (QOU/IwahoriHecke/, 20 files, 1 axiom): Defn.lean has IwahoriHecke W R q with T_quadratic + T_braid PROVED over Mathlib Coxeter (GroupTheory/Coxeter/{Basic,Length,Inversion,Matrix}); <a href="../qou-uoal/">qou-uoal</a> (COMPLETED) gave the coset basis finrank(Hecke) &#x3C;= (n+1)! sorry-free (HeckeCoset.lean = the Hn+1 = Hn (+) Hn gn Hn structure <a href="https://github.com/litlfred/qou/issues/7153">#7153</a> said "Mathlib does not supply"); BraidTower.lean has braidTower : BraidGroupN m ->* BraidGroupN(m+1) + braidTrace_peel (the Markov recursion); MarkovTrace.lean has GradedMarkovTraceExistence + markovTrace_cyclic.</li>
+<li>The gap (measured): grep of IwahoriHecke/ for OcneanuTrace/MarkovTrace R A/BraidedTower/TowerSpan is EMPTY. The concrete algebra is not wired to the abstract framework.</li>
+</ul>
+<h2>Multi-session steps (the "all mathlib infra" to bean)</h2>
+<p>S1 (child): a single R-algebra A carrying g:N->A and a growing H:N->Subalgebra (the abstract MarkovTrace tower shape), built from the IwahoriHecke type-A tower / BraidTower.braidTower colimit. h = q - q^-1 != 0. This is the main construction gap.
+S2 (links <a href="../qou-g8i1/">qou-g8i1</a>): package the Ocneanu/Markov trace as the abstract MarkovTrace.tr : A ->L R with z, zinv and the markov / markov_inv axioms. <a href="../qou-g8i1/">qou-g8i1</a> (the z_d bond rule tr(x sigma_i)=z_d tr x) IS this axiom; IwahoriHecke/MarkovTrace + BraidTower.braidTrace_peel supply the peel. Do not duplicate g8i1.
+S3: prove far (distant generators commute) on the N-indexed generators, from the Coxeter/braid structure.
+S4 (child): instantiate <a href="https://github.com/litlfred/qou/issues/7153">#7153</a> BraidedTower (T_quadratic->quad h!=0, T_braid->braid, S3->far) and fire disjointBlock_of_braided => discharge <a href="../qou-301d/">qou-301d</a>'s instance UNCONDITIONALLY.</p>
+<h2>Discipline</h2>
+<p>No fit (the whole point is derivation). Per rule 13a this arc and its children stay open until the math closes; the instance is the honest remaining gap. <a href="https://github.com/litlfred/qou/issues/7203">#7203</a> (rank-2 H2 functional, MERGED e0c10a77) is the h!=0 base object but single-generator (cannot grow); the symmetric-group tower <a href="https://github.com/litlfred/qou/issues/7131">#7131</a> is growing but h=0 -- S1 must supply the missing growing+h!=0 quadrant.</p>
+<p>Links: qou-08a2 (epic), <a href="../qou-301d/">qou-301d</a>/#7153 (theorem), <a href="../qou-uoal/">qou-uoal</a> (coset basis DONE), <a href="../qou-g8i1/">qou-g8i1</a> (Markov bond rule), <a href="../qou-mbm9/">qou-mbm9</a> (IwahoriHecke 36-axiom build), <a href="../qou-nkd8/">qou-nkd8</a> (class strengthening), <a href="../qou-1ty8/">qou-1ty8</a>/#7203 (rank-2 base, merged).</p>
+<hr>
+<p><strong>2026-09-12, MAJOR RE-SCOPE: S2 is NOT open. Jones' existence theorem is PROVED in the corpus, with uniqueness — in a DIFFERENT Markov-trace abstraction that nothing bridges.</strong></p>
+<p>This plan scoped S2 (<a href="../qou-g8i1/">qou-g8i1</a>) as "package the Ocneanu/Markov trace ... Jones'
+existence theorem is open here". Measured on main (cb2d1f765), that is wrong.</p>
+<p>QOU/SchurWeyl/MarkovTraceInstance.lean   (200 lines, CODE-sorry 0, axiom-decls 0)
+wtrace          x |-> sum_{|nu|=n+1} W_nu * tr(rho_nu x), bundled ->L[R]
+wtrace_cyclic   T1  trace property
+wtrace_one      T2  normalisation
+wtrace_markov   T3  Markov stabilisation
+wtrace_incl     tr_{n+1}(incl x) = tr_n x   -- TOWER compatibility
+ocneanuMarkovTrace : HeckeCoset.MarkovTraceFamily R q q^-1 (q^3/(q^2+1))
+eq_wtrace_of_markov  -- every such trace IS this one</p>
+<p>QOU/SchurWeyl/MarkovTraceUnique.lean     (139 lines, CODE-sorry 0)
+structure MarkovTraceFamily (K) (q qi z)
+tr : (n : N) -> Hecke K q qi n ->L[K] K
+tr_one, tr_cyclic, tr_incl, tr_markov
+markovTrace_unique : any two agree</p>
+<p>At CONVENTION D, z = q^3/(q^2+1) -- the canonical one -- with genericity
+(q != 0, q^2 != 1, q^2+1 != 0, q^2 not a root of unity). So the existence AND
+uniqueness of the Ocneanu trace on the Hecke tower are both proved.</p>
+<p><strong>THE REAL GAP: there are TWO Markov-trace abstractions and NOTHING bridges them.</strong></p>
+<p>HeckeCoset.MarkovTraceFamily   LEVEL-INDEXED: one tr per n, tied by tr_incl.
+SchurWeyl. Has the genuine trace.
+OcneanuTrace.MarkovTrace       ONE algebra A + filtration H : N -> Subalgebra
++ ONE tr. MathlibExt. What BraidedTower /
+TowerSpanReduction / DisjointBlockTraceLaw consume.</p>
+<p>Measured: grep for OcneanuTrace across QOU/SchurWeyl/ returns NOTHING. Zero
+bridge. This is the SAME "two halves exist and are unconnected" pattern this plan
+was opened to record, one level up -- and it is the same Fin-n-vs-N shape
+difference that S1 resolved for the ALGEBRA, now recurring for the TRACE.</p>
+<p><strong>Everything now funnels to ONE object: the colimit colim_n Hecke K q qi n.</strong>
+Building an OcneanuTrace.MarkovTrace out of the MarkovTraceFamily needs a single
+algebra containing every level -- i.e. the colimit -- and then:</p>
+<ul>
+<li>the TRACE descends for FREE. tr_incl IS exactly the colimit-compatibility
+condition; that is what it is for. No new trace mathematics is needed.</li>
+<li>the FILTRATION needs heckeIncl INJECTIVE, which is ALSO what strict growth
+(<a href="../qou-p8yg/">qou-p8yg</a>) needs.</li>
+</ul>
+<p>So the epic's remaining work is not four steps. It is one construction (the
+colimit / or the identification twH n ~= Hecke (n-1)) plus one lemma (heckeIncl
+injective), and both S2 and <a href="../qou-p8yg/">qou-p8yg</a> fall out of it.</p>
+<p>Measured NOT-present, so do not assume: heckeIncl injectivity does not exist
+anywhere (the only "inject" hits alongside heckeIncl are my own docstrings in
+HeckeTowerWitness), and there is no DirectLimit of Hecke in the corpus.</p>
+<hr>
+<p><strong>2026-09-13 (measured from <a href="../qou-301d/"><code>qou-301d</code></a> / <a href="https://github.com/litlfred/qou/pull/7258">PR #7258</a>): <code>heckeIncl</code> injectivity is the keystone for STRICT GROWTH, not for the colimit bridge. The bridge is not gated on it.</strong></p>
+<p><a href="../qou-ejde/"><code>qou-ejde</code></a> says injectivity is <em>"the single input to the colimit bridge"</em> and lists
+three things it buys. Measured against the <strong>pinned</strong> Mathlib (v4.24.0, the
+restored <code>lake-cache/qou-v4-24-0</code>), only the third needs it:</p>
+<pre><code>$ lean -DautoImplicit=false -s 65536   # import Mathlib.Algebra.Colimit.DirectLimit
+@DirectLimit : {ι : Type u_1} → [Preorder ι] → (F : ι → Type u_2) → {T : …} →
+  (f : (i j : ι) → (h : i ≤ j) → T h) → [FunLike …] →
+  [DirectedSystem F …] → [IsDirected ι …] → Type (max u_2 u_1)
+
+@DirectLimit.Ring.of : … [NonAssocSemiring (G i)] → [RingHomClass …] →
+  [Nonempty ι] → (i : ι) → G i →+* DirectLimit G f
+</code></pre>
+<p><strong>Neither carries an injectivity hypothesis.</strong> The direct limit exists, and the
+canonical ring homs <code>G i →+* DirectLimit G f</code> exist, for an arbitrary directed
+system. So:</p>
+<ol>
+<li><em>"colim exists with injective canonical maps"</em> — <strong>existence is free</strong>;
+injectivity of the canonical maps is the extra part.</li>
+<li><em>"the trace descends for free — <code>wtrace_incl</code> IS the colimit-compatibility
+condition"</em> — <strong>correct, and independent of injectivity</strong>: descent is the
+universal property, which needs compatibility only.</li>
+<li><em>"the FILTRATION is strict"</em> — <strong>this is the one that needs it</strong>, and it is
+<a href="../qou-p8yg/"><code>qou-p8yg</code></a>'s question.</li>
+</ol>
+<p><strong>Consequence for the plan.</strong> <code>OcneanuTrace.MarkovTrace</code> requires
+<code>H_mono : Monotone H</code> and <strong>not</strong> strictness (checked field by field:
+<code>H</code>, <code>H_mono</code>, <code>g</code>, <code>g_mem</code>, <code>ginv</code>, <code>ginv_mem</code>, <code>ginv_mul</code>, <code>mul_ginv</code>, <code>tr</code>,
+<code>tr_mul_comm</code>, <code>tr_one</code>, <code>z</code>, <code>zinv</code>, <code>markov</code>, <code>markov_inv</code> — no field mentions
+injectivity or strict inclusion). Taking <code>H n := (DirectLimit.Ring.of _ _ n).range</code>
+gives a monotone filtration unconditionally, and <code>MarkovTraceInstance.wtrace_incl</code>
+descends the trace. <strong>So the bridge
+<code>HeckeCoset.MarkovTraceFamily → OcneanuTrace.MarkovTrace</code> can be built today,
+without <a href="../qou-ejde/"><code>qou-ejde</code></a></strong> — and it is what would let <code>DisjointBlockTraceLaw</code> /
+<code>TowerSpanReduction</code> / <code>HeckeSandwichReduces</code> consume the genuine Ocneanu trace
+rather than <code>HeckeTowerWitness</code>'s collapse functional.</p>
+<p><strong>Two caveats on this measurement, stated because they bound it.</strong></p>
+<ul>
+<li><strong>It is a signature check, not a build.</strong> I verified that no injectivity
+hypothesis appears in <code>@DirectLimit</code> / <code>@DirectLimit.Ring.of</code>; I did <strong>not</strong>
+construct the bridge. An obstruction could still surface in the <code>MarkovTrace</code>
+fields themselves (most plausibly in <code>ginv</code>, which needs <code>σ⁻¹</code> in the colimit —
+available from the quadratic relation, but unchecked).</li>
+<li><strong><code>DirectLimit.of_injective</code> does not exist under that name in the pinned
+Mathlib.</strong> <a href="../qou-ejde/"><code>qou-ejde</code></a> cites <em>"Mathlib's Algebra/Colimit/Ring.lean has
+DirectLimit.of_injective"</em>. In v4.24.0 the namespace is unified
+(<code>DirectLimit.Ring.of</code>, <code>DirectLimit.Ring.lift</code>, …), <code>Mathlib.Algebra.Colimit.Ring</code>
+is not even in the restored cache (its olean is missing — the documented
+cache-gap class), and the injectivity lemmas that DO exist are
+<code>DirectLimit.lift_injective</code> and <code>DirectLimit.mk_injective</code>. Whoever works
+<a href="../qou-ejde/"><code>qou-ejde</code></a> should re-target the citation before building on it.</li>
+</ul>
+<p>Not taken — <a href="../qou-ejde/"><code>qou-ejde</code></a> / <a href="../qou-p8yg/"><code>qou-p8yg</code></a> are a live arc. Handing the measurement over.</p>
+<hr>
+<p><strong>2026-09-13 — INTENT (from <a href="../qou-301d/"><code>qou-301d</code></a>, branch <code>claude/markovtrace-colimit-bridge-2026-09-13</code>): taking the colimit bridge, with the route named.</strong></p>
+<p>No live branch on this arc and both beans are <code>todo</code>; the last commits landed
+straight to <code>main</code> 11 h ago. Taking it rather than leaving it, per the
+stalled-claim rule. Say so and I will hand it straight back.</p>
+<p><strong>Why now.</strong> Since <a href="../qou-301d/"><code>qou-301d</code></a> and <a href="../qou-gr3t/"><code>qou-gr3t</code></a> merged
+(<code>HeckeSandwichReduces.disjointBlock_of_braided</code>,
+<code>InteriorMarkovOfBraidedTower.tr_bondWord_of_braided</code>), this bridge is the
+<strong>single blocker for both arcs</strong>: the bond product and the disjoint-block law
+are theorems of every <code>BraidedTower</code>, and the only <code>OcneanuTrace.MarkovTrace</code>
+in the tree — <code>heckeTowerMarkovTrace</code> — factors through a rank-2 quotient and
+is not faithful. The production Ocneanu trace exists and is unique, but as a
+<code>HeckeCoset.MarkovTraceFamily</code>.</p>
+<p><strong>Route.</strong> Build <code>OcneanuTrace.MarkovTrace</code> on the colimit of the Hecke tower:</p>
+<ol>
+<li><strong>Directed system.</strong> <code>f i j (h : i ≤ j) : Hecke K q qi i →ₐ[K] Hecke K q qi j</code>
+by <code>Nat.leRec</code> over <code>SchurWeyl.heckeIncl</code>, with <code>DirectedSystem</code> from
+<code>Nat.leRec_self</code> / <code>Nat.leRec_succ</code>.</li>
+<li><strong>Carrier.</strong> <code>A := DirectLimit (Hecke K q qi) f</code>. Per the measurement already
+in these beans, <code>@DirectLimit</code> and <code>@DirectLimit.Ring.of</code> carry <strong>no
+injectivity hypothesis</strong>, so this step does not wait on <a href="../qou-ejde/"><code>qou-ejde</code></a>.</li>
+<li><strong>Filtration.</strong> <code>H n := (DirectLimit.Ring.of … n).range</code>; <code>H_mono</code> from
+<code>DirectLimit.Ring.of_f</code>. Only <code>Monotone</code> is required — <strong>not</strong> strictness,
+which is <a href="../qou-p8yg/"><code>qou-p8yg</code></a>.</li>
+<li><strong>Trace.</strong> descends by the universal property; <code>MarkovTraceFamily.tr_incl</code>
+IS the compatibility condition (<code>DirectLimit.Module.lift</code>).</li>
+<li><strong>Generators.</strong> <code>g n := of (n+1) (σ …)</code>, <code>ginv n := of (n+1) (σInv …)</code>;
+<code>ginv_mul</code> / <code>mul_ginv</code> from <code>SchurWeyl.σUnit</code> under <code>q * qi = 1</code>.</li>
+<li><strong>Axioms.</strong> <code>tr_mul_comm</code> ← <code>tr_cyclic</code>, <code>tr_one</code> ← <code>tr_one</code>,
+<code>markov</code> ← <code>tr_markov</code>, at <code>z = q³/(q²+1)</code>.</li>
+</ol>
+<p><strong>What I expect to be hard, stated in advance so a failure is legible.</strong> Step 5
+is the one I flagged as unchecked when I handed over the <code>DirectLimit</code>
+measurement — <code>ginv</code> needs <code>σ⁻¹</code> to survive into the colimit, and <code>σUnit</code>
+requires <code>q * qi = 1</code>, which <code>ocneanuMarkovTrace</code> supplies only at
+<code>qi = q⁻¹</code> over <code>ℝ</code>. Step 4 needs a <em>linear</em> lift, not the ring lift. If either
+blocks, I will say which and leave the gap rather than axiomatise it.</p>
+<p><strong>Scope I am NOT claiming.</strong> This bridges the abstractions; it does not make
+<code>heckeTowerMarkovTrace</code> faithful, prove strict growth (<a href="../qou-p8yg/"><code>qou-p8yg</code></a>), or derive
+the bond product for the production atom word. Nothing here closes either bean
+on its own.</p>
+<hr>
+<p><strong>2026-09-14 — DONE, all six steps, sorry-free. And read the scope line: this is the SCHUR-WEYL tower, not <code>QOU/IwahoriHecke/</code>.</strong></p>
+<p>Branch <code>claude/markovtrace-colimit-bridge-2026-09-13</code>, <a href="https://github.com/litlfred/qou/pull/7274">PR #7274</a>. Every step of
+the route in the INTENT block above landed as written, and both hazards I
+flagged in advance resolved the way I guessed:</p>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>declaration</th>
+<th>file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 directed system</td>
+<td><code>heckeInclLE</code>, <code>directedSystem</code>, <code>heckeInclLE_σ</code></td>
+<td><code>SchurWeyl/HeckeDirectedSystem.lean</code></td>
+</tr>
+<tr>
+<td>2 carrier + filtration</td>
+<td><code>HeckeLim</code>, <code>instAlgebraHeckeLim</code>, <code>ofLimₐ</code>, <code>H</code>, <code>H_mono</code></td>
+<td><code>SchurWeyl/HeckeColimit.lean</code></td>
+</tr>
+<tr>
+<td>3 generators</td>
+<td><code>gLim</code>, <code>ginvLim</code>, <code>gLim_eq</code>, <code>gLim_quadratic/braid/far</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td>4 trace</td>
+<td><code>wtrace_inclLE</code>, <code>trLim</code></td>
+<td><code>SchurWeyl/HeckeColimitMarkovTrace.lean</code></td>
+</tr>
+<tr>
+<td>5-6 axioms</td>
+<td><code>trLim_cyclic/one/markov/markov_inv</code>, <code>heckeColimitMarkovTrace</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td>payoff</td>
+<td><code>braidedTower_heckeColimit</code>, <code>towerSpan_heckeColimit</code>, <code>disjointBlock_heckeColimit</code></td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+<p><code>lean</code>-direct <code>-DautoImplicit=false -s 65536</code> exit 0 on all three files, zero
+warnings, zero <code>sorry</code>; <code>#print axioms</code> is <code>[propext, Classical.choice, Quot.sound]</code> throughout (<code>heckeInclLE_σ</code> is <code>[propext, Quot.sound]</code>).</p>
+<p><strong>🛑 SCOPE — what this bean's TITLE asks for is still NOT done.</strong> The title says
+<em>"wire IwahoriHecke algebra to the BraidedTower theorem"</em>, and the body's "two
+halves" section means <code>QOU/IwahoriHecke/</code> — the 20-file Coxeter-group
+implementation over <code>Mathlib.GroupTheory.Coxeter</code>. <strong>I wired
+<code>QOU/SchurWeyl/Hecke</code> instead</strong>, which is a <em>different</em> construction (a
+<code>RingQuot</code> of <code>FreeAlgebra K (Fin n)</code>). The grep finding recorded above — that
+<code>IwahoriHecke/</code> mentions no <code>OcneanuTrace</code> / <code>BraidedTower</code> / <code>TowerSpan</code> —
+<strong>is still true and this branch does not change it.</strong></p>
+<p>The reason for the substitution is not evasion and should be checked rather than
+taken: the production Ocneanu trace, the one proved to exist and be unique
+(<code>MarkovTraceInstance.wtrace</code> / <code>ocneanuMarkovTrace</code>,
+<code>HeckeCoset.markovTrace_unique</code>), is defined on the <strong>SchurWeyl</strong> algebras, not
+on <code>IwahoriHecke/</code>. So the SchurWeyl tower is where a <code>MarkovTrace</code> could be
+built out of material that already exists; the <code>IwahoriHecke/</code> route would need
+its own trace first. Whether the two algebras are isomorphic is not established
+anywhere I could find, and I did not assume it.</p>
+<p><strong>What IS now closed, and it is the thing both arcs were blocked on.</strong>
+<code>TowerSpan</code> and <code>DisjointBlockMultiplicative</code> were proved abstractly in <a href="https://github.com/litlfred/qou/issues/7153">#7153</a>
+but inhabited only on <code>heckeTowerMarkovTrace</code> (a free carrier whose trace
+factors through a rank-2 quotient — not faithful) and on the symmetric group
+(<code>h = 0</code>). They now hold on a tower carrying the <strong>genuine Ocneanu trace at
+convention D</strong>, <code>z = q³/(q²+1)</code>.</p>
+<p><strong>The two flagged hazards, resolved:</strong></p>
+<ul>
+<li>Step 4 did need the <strong>linear</strong> lift. <code>wtrace</code> is <code>ℝ</code>-linear and is <em>not</em>
+multiplicative, so <code>DirectLimit.Ring.lift</code> does not apply at all;
+<code>DirectLimit.Module.lift</code> does, and its compatibility hypothesis wants the
+<em>iterated</em> inclusion, hence <code>wtrace_inclLE</code> as the <code>Nat.le_induction</code> iterate
+of the sibling's one-step <code>wtrace_incl</code>.</li>
+<li>Step 5's <code>q * qi = 1</code> is discharged by <code>hq0 : q ≠ 0</code> at <code>qi = q⁻¹</code> and never
+surfaces in the instance. <code>ginvLim</code> is <em>defined</em> unconditionally (<code>σInv</code> is);
+only the two inverse laws carry the hypothesis.</li>
+</ul>
+<p><strong>Two measurements worth keeping, neither of which was in the plan:</strong></p>
+<ol>
+<li><strong>Mathlib supplies no <code>Algebra R (DirectLimit …)</code> instance.</strong> Enumerated the
+whole namespace out of the olean: <code>instModule</code> and the
+<code>instRing</code>/<code>instCommRing</code>/<code>instField</code> family, nothing algebra-valued, and
+<code>inferInstance</code> fails. Built here with <code>Algebra.ofModule</code> over the
+<em>existing</em> <code>instModule</code> — deliberately <strong>not</strong> <code>RingHom.toAlgebra'</code>, which
+also typechecks and would mint a second <code>SMul K (HeckeLim …)</code>, putting a
+diamond against the colimit's own scalar action.</li>
+<li><strong><code>DirectLimit.Module.of</code> and <code>DirectLimit.Ring.of</code> are the same function</strong>
+(<code>rfl</code>). That is what makes the two <code>Algebra.ofModule</code> laws cheap.</li>
+</ol>
+<p><strong><code>zinv</code> is derived, not posited:</strong> <code>σ⁻¹ = σ - (q - q⁻¹)·1</code>, so
+<code>tr(a σ⁻¹) = tr(a σ) - (q - q⁻¹) tr a</code>, giving <code>zinv = q³/(q²+1) - (q - q⁻¹)</code>.
+<code>z</code> is inherited from <code>wtrace_markov</code>. No parameter is chosen.</p>
+<p><strong>Still open, assumed nowhere:</strong> injectivity of <code>ofLim n</code> (<a href="../qou-ejde/"><code>qou-ejde</code></a>) — so
+<code>H n</code> is the <em>image</em> of level <code>n</code>, not a copy of it; strict growth
+(<a href="../qou-p8yg/"><code>qou-p8yg</code></a>); faithfulness of <code>trLim</code>; the bond product for the production atom
+word; and the <code>IwahoriHecke/</code> wiring this bean is titled for.</p>
+<p><strong>Staying <code>todo</code></strong> — the titled subject is not done, and per AGENTS.md §13a a
+bean whose subject is open is not closed by recording progress on it.</p>
+<hr>
+<p><strong>2026-09-14 — CORRECTION to my own figure above: the "99 of 102 stale" was measured with a criterion this repo records as UNSOUND. The sound number is 102 of 102, and the verification is unaffected.</strong></p>
+<p><strong>What I asserted.</strong> The DONE entry above, <a href="https://github.com/litlfred/qou/pull/7274">PR #7274</a>'s body, and a coordination
+comment on that PR all say <em>"99 of the 102 modules in this PR's import cone are
+stale"</em>.</p>
+<p><strong>How it was measured, and why that was wrong.</strong> I compared each olean's
+<strong>mtime</strong> against its own source's last commit
+(<code>git log -1 --format=%ct &#x3C;src></code> vs <code>os.path.getmtime(&#x3C;olean>)</code>).
+<code>.claude/agent-memory/lean-verifier/MEMORY.md</code> already records that exact
+criterion as <strong>UNSOUND</strong>, with the mechanism: a restored tarball gives oleans
+the <em>extraction</em> time, so an olean built from an old source looks fresh. It
+therefore <strong>under</strong>-reports staleness. The sound criterion in the same entry is
+the <strong>seed commit</strong> — dirty = source changed since the cache's seed, or olean
+missing, or an import dirty.</p>
+<p><strong>Re-measured with the sound criterion.</strong> Seed <a href="https://github.com/litlfred/qou/commit/bbb4127145"><code>bbb4127145</code></a> (2026-08-23 17:00Z,
+the last <code>main</code> commit before the oldest QOU olean in this container):
+<strong>102 of 102 dirty</strong>, with <strong>99 root causes</strong> (source changed since seed) and
+the remaining 3 dirty because they are new on this branch. So the mtime
+criterion was short by exactly 3 — and the 3 it called "fresh" were oleans I
+had built myself minutes earlier.</p>
+<p><strong>The verification does not depend on this at all, and is if anything better
+than I claimed.</strong> I rebuilt <strong>all 102</strong> from source rather than a computed
+subset, which is exactly what the sound criterion demands. The criterion only
+chose <em>which</em> to rebuild, and I chose all of them. <code>lean</code>-direct exit 0 on all
+three files against that rebuilt cone, <code>#print axioms</code> clean, 0 RED across the
+102 — unchanged.</p>
+<p><strong>Also measured, and not previously recorded anywhere: the oldest-olean
+heuristic is a LOWER BOUND on the seed, and on a reseeded cache it can be far
+too old.</strong> <code>tar</code> preserves the archive's mtimes, which are <em>build</em> times, and a
+reseed from an incremental <code>lake build</code> rewrites only what was dirty — so one
+tarball holds oleans built across weeks. In this tree the oldest <strong>QOU</strong> olean
+is 2026-08-23 and the oldest <strong>mathlib</strong> olean is 2026-09-06, a <strong>14-day
+spread</strong> inside a cache whose branch describes it as a single 2026-09-06 seed.
+Too-old a seed <strong>over</strong>-reports staleness, which is the safe direction; the
+mtime criterion under-reports, which is not. Recorded in the <code>lean-verifier</code>
+memory's dirty-closure entry, whose own seed baseline was stale
+(<a href="https://github.com/litlfred/qou/commit/19e299946a"><code>19e299946a</code></a> / 2026-08-16) and is now re-measured per container.</p>
+<p><strong>Contamination check, since a wrong figure in this corpus has repeatedly
+survived in five other places after being fixed in one.</strong> The figure appears
+in exactly three artifacts, all mine and all from this session: this bean,
+<a href="https://github.com/litlfred/qou/pull/7274">PR #7274</a>'s body, and one comment on <a href="https://github.com/litlfred/qou/issues/7274">#7274</a>. All three are corrected. It reached
+no audit doc, no content block and no witness.</p>
+<p><strong>Separate finding, NOT acted on: <a href="https://github.com/litlfred/qou/blob/HEAD/.claude/agent-memory/lean-verifier/MEMORY.md"><code>lean-verifier/MEMORY.md</code></a> is 734 lines
+against the 200-line cap AGENTS.md states for it</strong> (the cap exists to bound
+what an agent must read; the file is 3.7x over). Restructuring it is a change
+I have not made — per §ASK THE OWNER it is neither a precision fix nor
+corpus-derived, and splitting a memory file another agent owns is exactly the
+kind of tidying that rule gates. Flagging it rather than doing it.</p>
+<h2>2026-09-14 — the isomorphism route: the missing leg is LANDED, and the remaining gap is NOT a wiring step</h2>
+<p><strong>Status stays <code>todo</code></strong> (§13a — the wiring this bean is titled for is not complete).</p>
+<p><strong>What the corpus already had, found by corpus-grep rather than rebuilt.</strong> Two of the
+three legs of the isomorphism route existed:</p>
+<ul>
+<li><code>QOU.SchurWeyl.carrierEquiv</code> — <code>Hecke K q qi n ≃ₐ QOU.Hecke.IwahoriHecke K Q n</code></li>
+<li><code>QOU.IwahoriHecke.Balanced</code> — <code>σ_i := qi · T_i</code> on the Coxeter-matrix family</li>
+</ul>
+<p><strong>Both cross the NORMALISATION</strong> (skein <code>σ² = (q−qi)σ + 1</code> vs Iwahori <code>(T−Q)(T+1) = 0</code>,
+at <code>Q = q²</code>). <strong>Neither crosses the INDEX PRESENTATION</strong>, and that was the real gap:
+<code>QOU.Hecke.IwahoriHecke</code> states its braid content as two explicit clauses on <code>Fin n</code>,
+while <code>MathlibExt.HeckeAlgebra</code> states it as one <code>altProd</code> clause against a Coxeter
+matrix quantified over all pairs. That is <a href="../qou-img9/"><code>qou-img9</code></a>'s defect in a specific instance.</p>
+<p><strong>Landed (<a href="https://github.com/litlfred/qou/pull/7395">PR #7395</a>), sorry-free:</strong></p>
+<pre><code>coxeterCarrierEquiv : QOU.Hecke.IwahoriHecke K Q n ≃ₐ[K] HeckeAlgebra K Q (Aₙ n)
+skeinBalancedEquiv  : SchurWeyl.Hecke K q q⁻¹ n ≃ₐ[K] Balanced.BalancedHecke (Aₙ n) q
+</code></pre>
+<p>The second lands on <code>BalancedHecke</code> <strong>on the nose</strong> (no <code>pow_two</code> transport), so the
+claim "the algebra with the proved-unique Ocneanu trace is the algebra
+<code>QOU/IwahoriHecke/</code> is built on" is machine-checked rather than asserted.</p>
+<p>The content is finite: <code>Aₙ</code> entries are 1/3/2 and <code>altProd</code> there is <code>a</code> / <code>a·(b·a)</code> /
+<code>a·b</code>, so the quantified clause is exactly the two explicit ones plus a diagonal
+triviality — a five-way case split (<code>altProd_of_explicit</code>, <code>braid_of_altProd</code>,
+<code>comm_of_altProd</code>). No hypothesis on <code>Q</code>; <code>[CommRing K]</code> suffices.</p>
+<p>Verification: <code>lean -DautoImplicit=false -s 65536</code> exit 0, 0 errors, 0 warnings;
+0 <code>sorry</code>; <code>#print axioms</code> <code>[propext, Classical.choice, Quot.sound]</code> on all seven
+declarations, no <code>sorryAx</code>.</p>
+<p><strong>🛑 THE REMAINING GAP IS NOT A WIRING STEP — measured, so the next agent does not go
+looking.</strong> Transporting the <code>OcneanuTrace.MarkovTrace</code> / <code>BraidedTower</code> instance needs
+the equivalences to commute with the level inclusions. <strong>There is no inclusion
+<code>HeckeAlgebra n → HeckeAlgebra (n+1)</code> anywhere on the Coxeter side</strong>:
+<code>grep -rn 'HeckeAlgebra.*→ₐ.*HeckeAlgebra\|heckeIncl' IwahoriHecke/ MathlibExt/</code> returns
+only <code>SchurWeyl.HeckeInclusion.heckeIncl</code> and prose about it. So the tower the
+transport would land on <strong>has to be constructed first</strong>. That is the next honest step,
+and it is real work, not plumbing.</p>
+<p>Also not done: <code>TypeA.IwahoriHeckeOfSn</code> re-indexing (<code>Fin (n-1)</code>, truncated
+subtraction), and anything about the <code>Set.univ</code>-indexed <code>Defn.IwahoriHecke</code>.</p>
+<p><strong>Caveat on the novelty claim.</strong> <code>corpus_search</code> (path 0) was unavailable — the
+<code>paper-assistant</code> MCP server failed to connect (<code>ENOENT … start-folio-assistant.sh</code>).
+Paths 1–6 are greps and share the blind spot path 0 covers, so "nothing connected
+them" rests on lexical search plus reading both files.</p>
+<hr>
+<p><strong>2026-10-12 — the <code>IwahoriHecke/</code> TRACE is now wired to <code>BraidedTower</code>, over ANY field. The Coxeter-side ALGEBRA tower is still not.</strong> Branch <code>claude/braided-tower-hecke-wiring-2026-10-12</code>, commit <a href="https://github.com/litlfred/qou/commit/1b6dbbe2fb"><code>1b6dbbe2fb</code></a>, new file <code>QOU/IwahoriHecke/HeckeColimitTensorTrace.lean</code>.</p>
+<p>Survey first, so nothing is duplicated: S1-S4 on the SchurWeyl side were already done (<a href="https://github.com/litlfred/qou/issues/7274">#7274</a>, <code>heckeColimitMarkovTrace</code>, <code>braidedTower_heckeColimit</code>, <code>disjointBlock_heckeColimit</code>) — but only over <code>ℝ</code>, and only for <code>q</code> not a root of unity, because its trace <code>wtrace</code> is a seminormal-character sum needing semisimplicity. This file builds a SECOND trace on the SAME carrier <code>HeckeLim K q q⁻¹</code> from <code>IwahoriHecke.TensorMarkovModel</code> (the normalised quantum trace on <code>End(V^{⊗(n+1)})^W</code>), so the hypotheses drop to <code>[Field K]</code>, <code>q ≠ 0</code>, <code>q²+1 ≠ 0</code> (§7c generic ring; no ordering, no genericity).</p>
+<table>
+<thead>
+<tr>
+<th>decl</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>toModel hq n</code></td>
+<td><code>Hecke K q q⁻¹ n →ₐ TensorMarkovModel.A q n</code>, <code>σᵢ ↦ sᵢ</code> (Hecke.lift + <code>sA_heckeFamily</code>)</td>
+</tr>
+<tr>
+<td><code>levelTrace</code>, <code>_one</code>, <code>_cyc</code>, <code>_markov</code></td>
+<td>Markov at EVERY level <code>k &#x3C; n</code>, <code>z = zD q = q³/(q²+1)</code></td>
+</tr>
+<tr>
+<td><code>levelTrace_incl</code></td>
+<td>tower compatibility, by UNIQUENESS (<code>JonesNormalForm.markov_unique_of_adjoin_eq_top</code>), not by matrix computation</td>
+</tr>
+<tr>
+<td><code>trT</code>, <code>trT_one/_cyclic/_markov/_markov_inv</code></td>
+<td>colimit trace; <code>zinv = zD q − (q − q⁻¹)</code> derived</td>
+</tr>
+<tr>
+<td><code>tensorColimitMarkovTrace</code></td>
+<td><code>OcneanuTrace.MarkovTrace K (HeckeLim K q q⁻¹)</code></td>
+</tr>
+<tr>
+<td><code>braidedTower_tensorColimit</code></td>
+<td>instance, <code>h = q − q⁻¹</code> (<code>quad_scalar_ne_zero</code>: <code>≠ 0</code> iff <code>q² ≠ 1</code>)</td>
+</tr>
+<tr>
+<td><code>towerSpan_tensorColimit</code>, <code>disjointBlock_tensorColimit</code></td>
+<td><a href="https://github.com/litlfred/qou/issues/7153">#7153</a> fired</td>
+</tr>
+</tbody>
+</table>
+<p>Verification: lean-direct <code>-DautoImplicit=false -s 65536</code> exit 0, 0 warnings, against a shadow in which all 24 QOU modules of the import cone were rebuilt from this branch's source (the restored cache lacked 8 of them). <code>#print axioms</code> on all 19 decls: <code>[propext, Classical.choice, Quot.sound]</code>. 0 sorry.</p>
+<p><strong>Still open, assumed nowhere:</strong> (1) the Coxeter-side tower — there is still no inclusion <code>HeckeAlgebra K Q (Aₙ n) → HeckeAlgebra K Q (Aₙ (n+1))</code> commuting with <code>skeinBalancedEquiv</code>, so the instance is not transported onto <code>Defn.IwahoriHecke</code>/<code>BalancedHecke</code>; (2) faithfulness — the tensor model is the two-row (TL) quotient, so this trace kills the radical; (3) the identification <code>trT = trLim</code> over <code>ℝ</code> at generic <code>q</code> (should follow from uniqueness, but <code>wtrace</code>'s Markov property at levels <code>k &#x3C; n</code> in <code>HeckeFamily</code> form is not available; not stated). Bean stays <code>todo</code> (§13a: the titled Coxeter-side wiring is not complete).</p>
+<hr>
+<p><strong>2026-10-12 (later) — the Coxeter-side tower is BUILT and the braided Markov trace is on it.</strong> Commit <a href="https://github.com/litlfred/qou/commit/9d2b8bfd78"><code>9d2b8bfd78</code></a>, <a href="https://github.com/litlfred/qou/pull/7771">PR #7771</a>.</p>
+<ul>
+<li><code>QOU/MathlibExt/AlgebraTowerColimit.lean</code> (generic): colimit <code>Lim G f</code> of an ℕ-tower of K-algebras, <code>inclLE</code>, <code>DirectedSystem</code>, <code>Algebra.ofModule</code> instance (no SMul diamond), <code>ofₐ</code>, <code>ofₐ_comp</code>, range filtration <code>H</code> / <code>H_mono</code>.</li>
+<li><code>QOU/IwahoriHecke/CoxeterTower.lean</code>:
+<ul>
+<li><code>coxIncl K Q n : HeckeAlgebra K Q (Aₙ n) →ₐ HeckeAlgebra K Q (Aₙ (n+1))</code>, <code>T_i ↦ T_{castSucc i}</code> (any CommRing, any Q; <code>AMat_castSucc</code>).</li>
+<li><code>skeinBalancedEquiv_σ</code> (σᵢ ↦ q⁻¹•Tᵢ), <code>skeinBalancedEquiv_heckeIncl</code> (<strong>e_{n+1} ∘ heckeIncl = coxIncl ∘ e_n</strong>), <code>skeinBalancedEquiv_inclLE</code>.</li>
+<li><code>CoxLim q</code>, <code>colimEquiv hq : HeckeLim K q q⁻¹ ≃ₐ[K] CoxLim q</code> (<code>colimEquiv_ofLim</code>: it is e_n on level n).</li>
+<li>generic <code>transportMarkovTrace</code> + <code>braidedTower_transport</code>.</li>
+<li><code>coxeterMarkovTrace hq hq1 : MarkovTrace K (CoxLim q)</code>; <code>coxeterMarkovTrace_H</code> (H n = image of the Coxeter level n), <code>coxeterMarkovTrace_g</code> (g n = <code>Balanced.sigma</code> = q⁻¹·T_n at level n+1), <code>coxeterMarkovTrace_tr_ofₐ</code>, <code>coxeterMarkovTrace_z</code> (= q³/(q²+1)).</li>
+<li><code>braidedTower_coxeter</code> (h = q − q⁻¹), <code>towerSpan_coxeter</code>, <code>disjointBlock_coxeter</code>.</li>
+</ul>
+</li>
+</ul>
+<p>Hypotheses <code>[Field K]</code>, <code>q ≠ 0</code>, <code>q²+1 ≠ 0</code>. lean-direct <code>-DautoImplicit=false -s 65536</code> exit 0, 0 warnings, against a shadow with every cone module rebuilt from branch source (27 + the 3 new). <code>#print axioms</code> on 28 decls: ⊆ <code>[propext, Classical.choice, Quot.sound]</code>; 0 sorry.</p>
+<p><strong>What this does NOT close, so the bean stays <code>todo</code> (§13a):</strong> (1) faithfulness — the trace is the tensor-model (two-row TL) trace, not faithful; (2) the level maps into <code>CoxLim</code> are not shown injective (<code>H n</code> is an image; cf. <a href="../qou-ejde/">qou-ejde</a>); (3) the <code>Set.univ</code>-indexed <code>Defn.IwahoriHecke</code> / <code>TypeA.IwahoriHeckeOfSn</code> are not touched — the Coxeter tower here is the <code>HeckeAlgebra K Q (Aₙ n)</code> family. If the owner reads the title as satisfied by the <code>HeckeAlgebra (Aₙ n)</code> tower, the remaining items are (1)–(2), which are the subjects of other beans.</p>
+<ul>
+<li>Round 73 (<code>lane-e667</code>): Formalized <a href="./"><code>qou-0fmb</code></a>, <a href="../qou-4lft/"><code>qou-4lft</code></a>, <a href="../qou-avt2/"><code>qou-avt2</code></a>, <a href="../qou-cf3m/"><code>qou-cf3m</code></a>, <a href="../qou-g6vb/"><code>qou-g6vb</code></a> in <code>QOU.Foundations.TowerCompatibilityRootOfUnitySeminormalNormalizationRadicalKernelBilinearSymmetry</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/98224baac4097812a7a075b15a3d78cd7d6d0f26"><code>98224baac4097812a7a075b15a3d78cd7d6d0f26</code></a> -> <a href="https://github.com/litlfred/qou/commit/57db1e21b3add3a8efd73f5cd0f4cff40a2a1827"><code>57db1e21b3add3a8efd73f5cd0f4cff40a2a1827</code></a>, <code>scriptHash=28e0042d776cdc079c85f0254ab21558d7f5b492e88420dbd3fa8ba157431743</code>) in PR <a href="https://github.com/litlfred/qou/issues/8394"><code>litlfred/qou#8394</code></a> (<code>status: in-progress</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+<h2>2026-12-05 — S1 is the live blocker for a landed Lean result too (cross-reference, not a claim)</h2>
+<p><code>SingleCrossingChainFactorizes.lean</code> (on main since 2026-11-20, ported from the
+closed <a href="https://github.com/litlfred/qou/pull/7418">PR #7418</a>) derives the production chain's trace factorization and the
+vanishing three-body cumulant from <code>DisjointBlockMultiplicative</code>, which
+<code>TowerSpanReduction</code> reduces to <code>SandwichReduces</code> — unproved for any tower with a
+<strong>growing</strong> filtration, the only witness being a constant one.</p>
+<p><strong>So this plan's S1 — a single <code>R</code>-algebra with <code>g : ℕ → A</code> and a growing
+<code>H : ℕ → Subalgebra</code> from the IwahoriHecke type-A tower — is what would let
+<code>SandwichReduces</code> be proved non-degenerately</strong>, and it discharges more than this
+plan's own scope: <code>tr_chainWord</code> has 5 consumers on main and
+<code>DisjointBlockMultiplicative</code> has 16. The concrete half you already hold sorry-free
+(<code>HeckeCoset.lean</code>'s <code>H_{n+1} = H_n ⊕ H_n g_n H_n</code>, bean <a href="../qou-uoal/"><code>qou-uoal</code></a>) is exactly the
+structure theorem an earlier write-up of that arc wrongly called "absent from
+Mathlib rather than mathematically unknown".</p>
+<p>Record and the full open list: bean <a href="../qou-u5qs/"><code>qou-u5qs</code></a>, 2026-12-05 entry (handover from
+session <a href="https://github.com/litlfred/qou/commit/3a18ea13"><code>3a18ea13</code></a>, archiving). No claim taken on this bean.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

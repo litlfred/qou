@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-tower-pair-equality-fixed-level",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tower-pair-equality-fixed-level",
+  "kind": "proof",
+  "title": "Proof of Pair-contribution equality at a fixed jet level",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-tower-pair-equality-fixed-level"
+  ],
+  "text": "tower-pair-equality-fixed-level-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,1669 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXIS: witness-substitution -- 217 blocks quote numbers no declared witness carries (qou-a28x)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a28x",
+  "dcterms:title": "AXIS: witness-substitution -- 217 blocks quote numbers no declared witness carries",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T03:43:44Z",
+  "dcterms:modified": "2026-11-29T10:24:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a28x--axis-witness-substitution-217-blocks-quote-numbers.md"
+  },
+  "dcterms:description": "## What\n\nNew QA axis `content/pipeline/witness-substitution-audit.ts` (selftest 19/19).\n\nA block declares `computation.witness: [...]`, then its prose quotes decimals.\n**Nothing checked the second came from the first.** There is no substitution\nmechanism in this corpus — no `{{witness:…}}`, no macro — so every quoted value\nis a decimal somebody typed once, and the declaration is a citation, not a check.\n\nThat is how convention C survived in content after the producers moved:\n`markov_trace_recursive.py` was migrated and re-run, its witness says the proton\ntrace is `1.884319467254976`, and the block still said `1.633154…` — the C value.\n`trace-convention-audit` cannot catch it, because `1.633154` is not one of the\nregistry fingerprints and never could be: the registry lists `z` and the `y_λ`,\nnot every number computed downstream from them.\n\nThe fingerprint axis asks *\"is this a known-bad number?\"* — a list only as\ncomplete as somebody's memory. This axis asks **\"where did this number come\nfrom?\"**, which needs no list.\n\n## First sweep\n\n    2705 blocks scanned, 251 quoting high-precision literals, 217 failing\n\n| detector | blocks | literals |\n|---|---|---|\n| `unsourced-literal` — matches no declared witness | 31 | 13325 → 3238 after the atlas fix |\n| `no-witness-declared` — precise values, no `computation.witness` | 186 | — |\n| `externally-attributed` — CODATA / knot table / citation (reported, not failing) | 11 | 19 |\n\n## Already fixed here\n\n`rem:recursive-atom-knot-atlas-registry` declared one unrelated witness while its\nper-element table is, in its own words, *\"auto-rendered from per-Z shards\n`canonical-isotope-witness-Z<NN>.witness.json`\"*. Under-declaration, not\nunsourced data — the numbers had a producer, the block never named it. Declaring\nthe 119 shards took it from 13250 → 3163.\n\n## Next\n\n1. The 186 `no-witness-declared` blocks — triage: which have a producer that was\n   never declared (cheap, like the atlas) vs which quote numbers with no producer\n   at all (the real finding).\n2. The 3163 residual atlas literals — AME reference columns and derived B/A\n   ratios; decide whether the shards should carry them.\n3. `prop:markov-trace-recursive-reducer` declares TWO witnesses that disagree by\n   17% — one migrated to D, one still C. Suggests a `witness-disagreement`\n   detector.\n4. Sidecar upsert. Deliberately not written yet: the first sweep touches a large\n   fraction of the corpus and would bury the tuning diff in generated JSON.\n\n---\n\n## Re-measured on main, and triaged (2026-08-15)\n\n    2721 blocks scanned, 254 quoting high-precision literals, 221 failing\n      unsourced-literal      31 blocks, 3242 literals\n      no-witness-declared   190 blocks\n      externally-attributed  12 blocks, 22 literals\n\nThe `unsourced-literal` count fell 13325 -> 3242 because the atlas\nunder-declaration fix landed with #4899; the residual 3163 there are AME\nreference columns and derived B/A ratios.\n\n### The 190 undeclared blocks are three different jobs\n\nNew `--suggest` mode. It indexes every decimal token in every witness\n(2930 files, ~215k distinct 8-dp tokens) and greedily covers each block's\nliterals, so the pile separates mechanically instead of by survey:\n\n| | | |\n|---|---|---|\n| **78** | fully coverable | a declaration away from traceable |\n| **45** | partial | some literals witnessed, some not |\n| **53** | **orphan** | literals appear in **no witness anywhere** |\n\nThe orphans are the real finding. `prf:spectral-decomposition-qvalue`,\n`rem:F3-eps6-leading-eq-neg-2b-cubed`, `rem:q-beta-gamma-gamma-canonical-derivation`\nquote precise values that no producer in the repo emits.\n\n**The output is a proposal, not an edit,** and the code says so: a witness that\nhappens to contain a matching decimal is not necessarily the witness the block\nmeans — `0.612688037146` is `z` at the proton pin and appears in dozens of\nunrelated files. Coverage narrows candidates for a human; it does not decide.\n\n### A worked example, and why it is not a simple fix\n\n`prf:categorical-mass-markov` has 9/9 literals witnessed somewhere and declares\nnothing. But its numbers are a **correctly labelled C-vs-D comparison table**\n(headers \"convention C (was)\" / \"convention D (now)\", inside a marked\n2026-08-09 convention-change note) — not a defect on the convention axis.\n\nAnd the reproducer it names in prose, `computations/markov/markov_trace_canonical.py`,\n**emits no witness at all** — no `WitnessBuilder`. So the block cannot declare\nthe thing it cites; its values happen to live in `alpha-k-jones-markov-h3`,\n`gram-matrix-dual` and others. \"Under-declared\" and \"declarable\" are not the\nsame thing.\n\n## Next\n\n1. The 53 orphans, individually — each is a number with no producer.\n2. The 78 coverable, from `--suggest` output, human-checked rather than applied\n   in bulk.\n3. `markov_trace_canonical.py` emits no witness while being cited as a\n   reproducer. Worth a bean of its own.\n\n---\n\n## The orphan list had a false-positive class: identifiers\n\nWorking the 53 orphans turned up `prf:confinement-phase-stratification` with\n\"one literal in NO witness: **10.1017**\". That is not a measurement — it is the\nCambridge University Press **DOI prefix**, from\n\n    [Boyd-Vandenberghe](https://doi.org/10.1017/CBO9780511804441)\n\nThe scope regex ends a literal at any non-`[\\w.]` character, and `/` qualifies,\nso `10.1017` matched and no witness will ever contain it. Same shape for arXiv\nids (`arXiv:2601.05136`) and bare `doi:` references.\n\nFixed narrowly — a decimal butted directly against `/`, or immediately preceded\nby `arXiv:`/`doi:`, is an identifier rather than a quantity. Checked against the\nsurrounding text, not the literal, because the literal itself is\nindistinguishable from a real number.\n\n**221 -> 214 failing; `no-witness-declared` 190 -> 183.** Seven blocks were\nfailing purely on citation identifiers.\n\nOne fixture pins the thing that would make this too broad: *a real value on a\nline that ALSO carries a DOI stays in scope*. The exclusion is per-literal, not\nper-line — a citation on the line is not licence to stop checking the numbers\nbeside it. Selftest 19 -> 23.\n\n### What the remaining orphans look like\n\nNow that identifiers are gone, the residue sorts into recognisable kinds:\n\n* **external constants** — `137.0359351` (1/alpha) in `prop:meson-em-sinh-closed-form`,\n  `7.32772` in `rem:gas-constant-derivation`. Real values, external sources, but\n  the line never names one, so `externally-attributed` cannot see them.\n* **derived-by-hand** — `0.1134` in `prf:hecke-satisfies-blitvic-hypothesis` is\n  `|z_D - z_C|`, arithmetic on two witnessed values that no witness stores.\n* **genuinely unsourced** — the rest.\n\nThose are three different fixes (name the source / declare the arithmetic /\nfind a producer), so the next pass should split them before touching any.\n\n---\n\n## CORRECTION: the orphan count was wrong by a factor of 18\n\nI reported **53 orphans**. The real number is **3**. Two bugs in `--suggest`,\nboth of the same kind — the triage tool was weaker than the detector it\ntriages for.\n\n### Bug 1: key lengths did not match\n\nThe index bucketed witness tokens on **8** fraction digits; a literal was keyed\non **its own** length. So `137.0359351` (7 decimals) could never match a\nwitness token indexed as `137.03593513`, and *every literal with fewer than 8\ndecimals was reported ORPHAN regardless of what the corpus contained*. That is\nmost of them, which is why the first orphan list was full of four-decimal\nvalues like `0.5904`, `1.1073`, `0.1134`.\n\nFixed by bucketing on `MIN_DECIMALS` and confirming with a full prefix check.\n**53 -> 7.**\n\n### Bug 2: no numeric fallback\n\n`isSourced` — the real detector — matches by prefix **or** numerically to\nwithin half a unit in the literal's last place, because prose sometimes rounds\ninstead of truncating. `--suggest` only did prefix. So `1.1099786` in\n`prop:alpha-em-categorical-trace-ratio`, which is q0 rounded to eight\nsignificant figures, was reported as a value no producer emits.\n\n**7 -> 3.**\n\n### How it was caught\n\nNot by the selftest — by pulling on `137.0359351` and finding the block says\n*\"the framework's own **derived** value … No measured constant is imported\"*.\nThat contradicted my own triage note, which had filed it under \"external\nconstants whose line never names a source\". Checking the contradiction instead\nof widening `EXTERNAL_SOURCE_LINE` is what exposed the indexing bug — widening\nthe regex would have *suppressed* a real finding and left the bug in place.\n\n### The three real orphans\n\n| block | literals |\n|---|---|\n| `rem:binding-alpha-shift-extension-context` | `14.6673` |\n| `prop:habiro-residue-sum-equivalence` | `2.1225825095`, `1.5893934460`, `0.1774369242` |\n| `rem:pair-creation-energy` | `0.9010` |\n\nThe Habiro one is the substantive case: three ten-decimal values, which is a\nprecision claim, with no producer emitting any of them.\n\n### Current triage\n\n    151 fully coverable by declaration\n     20 partial\n      3 orphan\n\n## Next\n\n- The three orphans, individually.\n- The 151 coverable are a mechanical pass, but `prf:categorical-mass-markov`\n  showed why they cannot be applied in bulk: it was \"fully coverable\" and the\n  right fix was still a new witness plus a `literal-source` marker, because the\n  reproducer it cited emitted nothing and half its numbers were preserved\n  convention C.\n\n---\n\n## The three orphans, worked\n\n### 1. `rem:pair-creation-energy` — FIXED, a misrounded constant\n\nThe block wrote `E_cross(e+) = -3q^{-1} ≈ -3 × 0.9010 = -2.703`.\n\n`q_0^{-1} = 0.90091828395574149216`, which rounds to **0.9009**, not `0.9010`.\nBoth documented pins agree (`muon: 0.90091827356…`), so this is not a pin\nquestion — it is a misrounded intermediate. The downstream `-2.703` is fine\neither way (`3 × 0.90091828 = 2.70275`), so only the quoted intermediate was\nwrong, which is why nothing downstream ever contradicted it.\n\nCorrected to `0.9009`.\n\n### 2. `prop:habiro-residue-sum-equivalence` — beaned, not fixable here\n\nSplit out as **`qou-uabo`**. Its three values come from a **deprecated**\nproducer; the \"cross-pipeline witness\" the prose cites does not exist; and the\nnearest live value is **95x outside the block's own 1e-9 tolerance**. A\nproposition whose whole content is \"these two paths agree to machine epsilon\"\ncannot be checked while the run that produced it is gone. Deliberately did not\nattach a plausible-looking witness.\n\n### 3. `rem:binding-alpha-shift-extension-context` — `14.6673` MeV/rad, no source\n\n`14.6673` appears in **no witness and no producer**, live or deprecated. It is\nused twice in the block, as a conversion factor\n(`rho_full(D) = 14.6673 MeV/rad`, then \"re-multiplied by the 14.6673 MeV/rad\").\n\nUnlike the Habiro case there is no deprecated producer to point at, and unlike\nthe pair-creation case there is no constant it is a rounding of. It is simply a\nnumber with no provenance in the repo. Left as-is and recorded: inventing a\nsource would be worse than the flag.\n\n## Orphans: 3 -> 2\n\nOne fixed, one escalated to its own bean, one recorded as genuinely\nprovenance-free.\n\n---\n\n## Name correspondence: 152 \"coverable\" is really 1 confident + 151 to judge\n\nWorking the coverable pile showed coverage alone proposes nonsense. Single-\nliteral blocks match almost anything — one shared decimal is the whole test:\n\n    rem:collatz-hausdorff-comparison  <- meson-mass-from-hecke.witness.json\n    conj:diophantine-birthday         <- meson-mass-from-hecke.witness.json\n\nNeither has anything to do with meson mass. That is exactly the false\nattribution `--suggest`'s own docstring warns about, arriving in its own output.\n\nThe one signal that is not arithmetic is **name correspondence**: when\n`prop:meson-em-sinh-closed-form` is covered by\n`meson-em-sinh-closed-form.witness.json`, the witness is *named after the\nblock*. `--suggest` now marks those **CONFIDENT** and prints\n`[named after the block]` on the line.\n\n    152 fully coverable (1 CONFIDENT — witness named after the block), 20 partial, 2 orphan\n\n**1 of 152.** That is the honest reading of the pile: 151 are suggestions a\nhuman must judge, and exactly one is provenance. Reporting \"152 coverable\"\nwithout that split invited precisely the bulk-apply this axis exists to prevent.\n\n### The confident one, declared\n\n`prop:meson-em-sinh-closed-form`. Three independent confirmations, not just\nthe decimal:\n\n* the witness is named after the block;\n* the witness's own `computation` field is `meson-em-sinh-closed-form`, the\n  block's slug;\n* the producer `computations/meson_em_sinh_closed_form.py` exists.\n\nIts `alpha_em^-1 ~ 137.0359351` is the witness's `137.03593508992864` rounded —\nand the block states this is the framework's **derived** value, *\"No measured\nconstant is imported\"*, so it is exactly the sort of number that must be\ntraceable to a producer rather than waved at CODATA. That was the literal whose\ninvestigation exposed the key-length bug.\n\nBlock: 1 unsourced-literal -> 0. `run-validate` still `✓ Valid`.\n\n## Next\n\nThe 151 non-confident coverable blocks need per-block judgement, and the tool\nnow says so rather than implying a mechanical pass. A reasonable next cut:\nextend name correspondence to the block's `script` slug and to directory\nproximity, which would likely promote more than one — but each promotion has to\nbe justifiable the way this one was, on three signals rather than a shared\ndecimal.\n\n\n---\n\n## 2026-08-16 — \"151 fully coverable\" was not a work queue. The real queue is 13.\n\n`--suggest` reported **151 fully coverable / 0 CONFIDENT**, which reads as 151\nblocks waiting to be declared. It is not. Coverage alone is nearly worthless on\na single-literal block: *any* witness containing that decimal \"covers\" it.\n\nMeasured on `def:jet-stratified-reduction`, which quotes one literal, `1.1097`:\n**29 witnesses carry it** under the axis's own matching rule. The greedy cover\npicked `higgs-h6-correction-probe.witness.json` — a Higgs probe, for a\nGröbner-basis jet-reduction block — and printed it as though it were the source.\n\n**Declaring that would attach false provenance, and this axis could never\nafterwards detect it**, because the axis only asks whether the declared witness\n*contains* the number. A wrong declaration passes forever. That is the same\nshape as every other trap in this campaign: a check satisfiable by something\nother than the truth.\n\n### The fix: report ambiguity, which was computed and thrown away\n\n`cover` already held each literal's candidate set; only its *size* was unused.\n`--suggest` now buckets:\n\n```\n151 fully coverable by declaration — but coverable is NOT a work queue:\n    0 CONFIDENT  witness is named after the block (provenance, not arithmetic)\n   13 UNIQUE     every literal has exactly ONE candidate witness\n  138 AMBIGUOUS  some literal occurs in several witnesses; the cover picks one arbitrarily\n```\n\n**The actionable set is 13, not 151** — an 11.6x correction, and the same\nmagnitude of error as the earlier \"53 orphans -> 3\".\n\n### UNIQUE is necessary, not sufficient — do not batch-declare the 13 either\n\nUniqueness says the number is rare in the corpus, not that the block took it\nfrom there. Two blocks can independently quote the same rare constant. Of the 13:\n\n- **Coherent, worth declaring after a read:** four Q-value blocks\n  (`ex:qvalue-benchmark-table`, `rem:qvalue-derivation-chain`,\n  `rem:qvalue-observation`, `prf:spectral-decomposition-qvalue`) all resolve to\n  `sublemma-2-1-A-operator-extract-h9-pn.witness.json`; two Hausdorff blocks to\n  `A-operator-extract-h9-pp.witness.json`; `prf:crystal-isospin-degeneracy` to\n  `term7-alpha5-crystal-derivation.witness.json`; `rem:F3-eps6-leading-eq-neg-2b-cubed`\n  to `qbeta-ck-sseries-exact-rational.witness.json`.\n- **UNIQUE but subject-matter implausible — do NOT declare:**\n  `rem:q-beta-gamma-gamma-canonical-derivation` resolves to\n  `chi-helium-4-h12-at-q0-50dps-matrix-m.witness.json`. Unique, and unrelated.\n  Also weak: `conj:n-v-bring-action` -> `binding-reeb-phase-decomposition`,\n  `rem:groebner-nf-computation` -> `joint-tower-sdp-rust`.\n\nSo the remaining check is **subject-matter coherence**, which is judgement, not\narithmetic — roughly 10 of 13 look declarable, and that is the honest queue.\n\n### Verification\n\n`coverageTag()` extracted as a pure function so the distinction is testable\nrather than buried in the `--suggest` branch. Selftest **23 -> 29**; the six new\ncases pin that a named witness stays CONFIDENT even when the literal is common,\nthat one candidate is UNIQUE and 29 is AMBIGUOUS, and that a single ambiguous\nliteral poisons an otherwise-unique block. Main axis unchanged at 213 failing —\nthis is triage only.\n\n\n### CORRECTION to the note above — the queue is 2, not 13, and \"~10 of 13 coherent\" was wrong\n\nI wrote above that \"roughly 10 of 13 look declarable\" on the strength of\ntopic-name proximity. **Checking the semantics killed the best-looking cluster.**\n\nThe four Q-value blocks — `ex:qvalue-benchmark-table`,\n`rem:qvalue-derivation-chain`, `rem:qvalue-observation`,\n`prf:spectral-decomposition-qvalue` — were UNIQUE against\n`sublemma-2-1-A-operator-extract-h9-pn.witness.json` on the literal `0.5904`.\nThe block states that value is *\"the Rosso–Jones weighted average over the two\ndegree-2 torus knots τ(2,9) and τ(3,4)\"*. The witness carries\n`0.5904453769109197` as `A_per_pair.((5,1),(1,1,1)).frobenius_norm`. **Unrelated\nquantities agreeing to four decimals, with exactly one candidate in the corpus.**\nUniqueness proposed a false source for four blocks at once.\n\n**The discriminator uniqueness was standing in for is MATCHED PRECISION.** Four\ndecimals coincide; nineteen do not. Added `STRONG_MATCH_DECIMALS = 10` and a\n`WEAK` bucket:\n\n```\n    0 CONFIDENT  witness named after the block\n    2 UNIQUE     one candidate AND >=10 matched decimals\n   11 WEAK       one candidate, but too few decimals to be evidence\n  138 AMBIGUOUS  literal occurs in several witnesses; cover picks one arbitrarily\n```\n\n**151 -> 13 -> 2.** The original headline overstated the actionable work by 75x.\n\n### One declaration landed, and it is proof rather than coincidence\n\n`prf:crystal-isospin-degeneracy` now declares\n`computations/term7-alpha5-crystal-derivation.witness.json`. Its literal\n`0.0020612874779541296` sits at **both** `data.atoms[1].S_crystal_at_q_zero` and\n`data.atoms[2].S_crystal_at_q_zero` — atoms[1] is ³He, atoms[2] is T, the\nisospin mirror pair. Their sharing it to 19 digits **is the degeneracy the block\nproves**, so the witness contains the claim, not merely the number. Producer\n`computations/term7_alpha5_crystal_derivation.py` exists.\n\nCorpus: 213 -> 212 failing, `no-witness-declared` 182 -> 181.\n\nThe second UNIQUE (`rem:q-beta-gamma-gamma-canonical-derivation` ->\n`chi-helium-4-h12-at-q0-50dps-matrix-m`, 10dp, exactly at threshold) is **not\ndeclared**: a q-beta γγ derivation sourced to a helium-4 χ matrix is not\ncoherent on its face, and I could not locate the matching field to confirm\neither way. Left for a human read.\n\n### A false-positive class found by walking into it\n\nMy first declaration *raised* a finding: the explanatory comment I wrote in the\n`.ts` quoted `0.5904`, and **this axis scans `.ts` comments**, so the file\nflagged itself. Reworded to avoid the numeral rather than change the axis —\na comment is not published prose, so arguably it should be out of scope like\nfenced code blocks, but that is a scope decision for the axis owner and\nsilencing it to make my own edit pass is exactly the wrong instinct.\n\n### Verification\n\nSelftest **23 -> 33**. The new cases pin the threshold from both sides (10dp\nUNIQUE, 9dp WEAK), that 4dp with one candidate is WEAK not UNIQUE, that a named\nwitness outranks a weak digit count, and that a single ambiguous literal poisons\nan otherwise-unique block.\n\n\n---\n\n## 2026-08-16 (cont.) — the WEAK bucket is exhausted: 0 of 11 declarable\n\nEvery one of the 11 WEAK candidates matches at **4 or 5 decimal places**. Not\nsome — all. Two were checked semantically, chosen as the most plausible, and\nboth are false:\n\n**The Q-value cluster (4 of the 11, 4dp).** `ex:qvalue-benchmark-table`,\n`rem:qvalue-derivation-chain`, `rem:qvalue-observation`,\n`prf:spectral-decomposition-qvalue` → `sublemma-2-1-A-operator-extract-h9-pn`\non `0.5904`. The block calls it *\"the Rosso–Jones weighted average over the two\ndegree-2 torus knots\"*; the witness stores `0.5904453769109197` as\n`A_per_pair.((5,1),(1,1,1)).frobenius_norm`. Already recorded above.\n\n**`rem:F3-eps6-leading-eq-neg-2b-cubed` (5dp) — and this one is a NEW failure\nclass.** The block writes `≈ −1.29904`; the witness has\n`.data.c1_inclusive_rungs_numeric.1 = 1.2990381056766579701`. The signs differ,\nand the value is **`3√3/4 = 1.299038105676658`** — a pure geometric constant.\n\nThat is not a decimal coincidence in the earlier sense. Both quantities\n*genuinely equal* `3√3/4`, for unrelated reasons, because both live over ℚ(√3).\n**A match can be arbitrarily exact and still carry no provenance when the shared\nvalue is a constant the corpus derives independently in many places.** Precision\ndoes not rescue that: pushing `STRONG_MATCH_DECIMALS` higher would not have\ncaught it, because the agreement is real.\n\n### Where that leaves the axis\n\nCoverage-based triage is **exhausted**. Across 151 nominally coverable blocks it\nproduced exactly **one** declarable result — `prf:crystal-isospin-degeneracy`,\ndeclared, and it succeeded on a signal none of the others had: 19 matched digits\n*plus* the witness carrying the block's actual claim (³He and T sharing\n`S_crystal_at_q_zero`, which IS the degeneracy being proved).\n\nSo the remaining 212 failing blocks will not be closed by matching numbers. What\nwould close them is provenance stated at the source — a block naming the script\nit took its values from, or a producer declaring which blocks consume its\noutputs. That is a different mechanism, not a better threshold, and it should be\nscoped as its own bean rather than pursued by tightening this one.\n\n**No further declarations made.** Batch-declaring the WEAK bucket would have\nattached eleven false sources that this axis could never afterwards detect,\nwhich is the failure mode the whole triage exists to prevent.\n\nIn-progress in Round 98 PR litlfred/qou#8442.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-a28x/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-a28x</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>AXIS: witness-substitution -- 217 blocks quote numbers no declared witness carries</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-10T03:43:44Z">2026-08-10 03:43 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:24:41Z">2026-11-29 10:24 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a28x--axis-witness-substitution-217-blocks-quote-numbers.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-a28x--axis-witness-substitution-217-blocks-quote-numbers.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-a28x</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-10T03:43:44Z">2026-08-10 03:43 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:41Z">2026-11-29 10:24 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>What</h2>
+<p>New QA axis <code>content/pipeline/witness-substitution-audit.ts</code> (selftest 19/19).</p>
+<p>A block declares <code>computation.witness: [...]</code>, then its prose quotes decimals.
+<strong>Nothing checked the second came from the first.</strong> There is no substitution
+mechanism in this corpus — no <code>{{witness:…}}</code>, no macro — so every quoted value
+is a decimal somebody typed once, and the declaration is a citation, not a check.</p>
+<p>That is how convention C survived in content after the producers moved:
+<code>markov_trace_recursive.py</code> was migrated and re-run, its witness says the proton
+trace is <code>1.884319467254976</code>, and the block still said <code>1.633154…</code> — the C value.
+<code>trace-convention-audit</code> cannot catch it, because <code>1.633154</code> is not one of the
+registry fingerprints and never could be: the registry lists <code>z</code> and the <code>y_λ</code>,
+not every number computed downstream from them.</p>
+<p>The fingerprint axis asks <em>"is this a known-bad number?"</em> — a list only as
+complete as somebody's memory. This axis asks <strong>"where did this number come
+from?"</strong>, which needs no list.</p>
+<h2>First sweep</h2>
+<pre><code>2705 blocks scanned, 251 quoting high-precision literals, 217 failing
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>detector</th>
+<th>blocks</th>
+<th>literals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unsourced-literal</code> — matches no declared witness</td>
+<td>31</td>
+<td>13325 → 3238 after the atlas fix</td>
+</tr>
+<tr>
+<td><code>no-witness-declared</code> — precise values, no <code>computation.witness</code></td>
+<td>186</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>externally-attributed</code> — CODATA / knot table / citation (reported, not failing)</td>
+<td>11</td>
+<td>19</td>
+</tr>
+</tbody>
+</table>
+<h2>Already fixed here</h2>
+<p><code>rem:recursive-atom-knot-atlas-registry</code> declared one unrelated witness while its
+per-element table is, in its own words, <em>"auto-rendered from per-Z shards
+<code>canonical-isotope-witness-Z&#x3C;NN>.witness.json</code>"</em>. Under-declaration, not
+unsourced data — the numbers had a producer, the block never named it. Declaring
+the 119 shards took it from 13250 → 3163.</p>
+<h2>Next</h2>
+<ol>
+<li>The 186 <code>no-witness-declared</code> blocks — triage: which have a producer that was
+never declared (cheap, like the atlas) vs which quote numbers with no producer
+at all (the real finding).</li>
+<li>The 3163 residual atlas literals — AME reference columns and derived B/A
+ratios; decide whether the shards should carry them.</li>
+<li><code>prop:markov-trace-recursive-reducer</code> declares TWO witnesses that disagree by
+17% — one migrated to D, one still C. Suggests a <code>witness-disagreement</code>
+detector.</li>
+<li>Sidecar upsert. Deliberately not written yet: the first sweep touches a large
+fraction of the corpus and would bury the tuning diff in generated JSON.</li>
+</ol>
+<hr>
+<h2>Re-measured on main, and triaged (2026-08-15)</h2>
+<pre><code>2721 blocks scanned, 254 quoting high-precision literals, 221 failing
+  unsourced-literal      31 blocks, 3242 literals
+  no-witness-declared   190 blocks
+  externally-attributed  12 blocks, 22 literals
+</code></pre>
+<p>The <code>unsourced-literal</code> count fell 13325 -> 3242 because the atlas
+under-declaration fix landed with <a href="https://github.com/litlfred/qou/issues/4899">#4899</a>; the residual 3163 there are AME
+reference columns and derived B/A ratios.</p>
+<h3>The 190 undeclared blocks are three different jobs</h3>
+<p>New <code>--suggest</code> mode. It indexes every decimal token in every witness
+(2930 files, ~215k distinct 8-dp tokens) and greedily covers each block's
+literals, so the pile separates mechanically instead of by survey:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>78</strong></td>
+<td>fully coverable</td>
+<td>a declaration away from traceable</td>
+</tr>
+<tr>
+<td><strong>45</strong></td>
+<td>partial</td>
+<td>some literals witnessed, some not</td>
+</tr>
+<tr>
+<td><strong>53</strong></td>
+<td><strong>orphan</strong></td>
+<td>literals appear in <strong>no witness anywhere</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The orphans are the real finding. <code>prf:spectral-decomposition-qvalue</code>,
+<code>rem:F3-eps6-leading-eq-neg-2b-cubed</code>, <code>rem:q-beta-gamma-gamma-canonical-derivation</code>
+quote precise values that no producer in the repo emits.</p>
+<p><strong>The output is a proposal, not an edit,</strong> and the code says so: a witness that
+happens to contain a matching decimal is not necessarily the witness the block
+means — <code>0.612688037146</code> is <code>z</code> at the proton pin and appears in dozens of
+unrelated files. Coverage narrows candidates for a human; it does not decide.</p>
+<h3>A worked example, and why it is not a simple fix</h3>
+<p><code>prf:categorical-mass-markov</code> has 9/9 literals witnessed somewhere and declares
+nothing. But its numbers are a <strong>correctly labelled C-vs-D comparison table</strong>
+(headers "convention C (was)" / "convention D (now)", inside a marked
+2026-08-09 convention-change note) — not a defect on the convention axis.</p>
+<p>And the reproducer it names in prose, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov_trace_canonical.py"><code>computations/markov/markov_trace_canonical.py</code></a>,
+<strong>emits no witness at all</strong> — no <code>WitnessBuilder</code>. So the block cannot declare
+the thing it cites; its values happen to live in <code>alpha-k-jones-markov-h3</code>,
+<code>gram-matrix-dual</code> and others. "Under-declared" and "declarable" are not the
+same thing.</p>
+<h2>Next</h2>
+<ol>
+<li>The 53 orphans, individually — each is a number with no producer.</li>
+<li>The 78 coverable, from <code>--suggest</code> output, human-checked rather than applied
+in bulk.</li>
+<li><code>markov_trace_canonical.py</code> emits no witness while being cited as a
+reproducer. Worth a bean of its own.</li>
+</ol>
+<hr>
+<h2>The orphan list had a false-positive class: identifiers</h2>
+<p>Working the 53 orphans turned up <code>prf:confinement-phase-stratification</code> with
+"one literal in NO witness: <strong>10.1017</strong>". That is not a measurement — it is the
+Cambridge University Press <strong>DOI prefix</strong>, from</p>
+<pre><code>[Boyd-Vandenberghe](https://doi.org/10.1017/CBO9780511804441)
+</code></pre>
+<p>The scope regex ends a literal at any non-<code>[\w.]</code> character, and <code>/</code> qualifies,
+so <code>10.1017</code> matched and no witness will ever contain it. Same shape for arXiv
+ids (<code>arXiv:2601.05136</code>) and bare <code>doi:</code> references.</p>
+<p>Fixed narrowly — a decimal butted directly against <code>/</code>, or immediately preceded
+by <code>arXiv:</code>/<code>doi:</code>, is an identifier rather than a quantity. Checked against the
+surrounding text, not the literal, because the literal itself is
+indistinguishable from a real number.</p>
+<p><strong>221 -> 214 failing; <code>no-witness-declared</code> 190 -> 183.</strong> Seven blocks were
+failing purely on citation identifiers.</p>
+<p>One fixture pins the thing that would make this too broad: <em>a real value on a
+line that ALSO carries a DOI stays in scope</em>. The exclusion is per-literal, not
+per-line — a citation on the line is not licence to stop checking the numbers
+beside it. Selftest 19 -> 23.</p>
+<h3>What the remaining orphans look like</h3>
+<p>Now that identifiers are gone, the residue sorts into recognisable kinds:</p>
+<ul>
+<li><strong>external constants</strong> — <code>137.0359351</code> (1/alpha) in <code>prop:meson-em-sinh-closed-form</code>,
+<code>7.32772</code> in <code>rem:gas-constant-derivation</code>. Real values, external sources, but
+the line never names one, so <code>externally-attributed</code> cannot see them.</li>
+<li><strong>derived-by-hand</strong> — <code>0.1134</code> in <code>prf:hecke-satisfies-blitvic-hypothesis</code> is
+<code>|z_D - z_C|</code>, arithmetic on two witnessed values that no witness stores.</li>
+<li><strong>genuinely unsourced</strong> — the rest.</li>
+</ul>
+<p>Those are three different fixes (name the source / declare the arithmetic /
+find a producer), so the next pass should split them before touching any.</p>
+<hr>
+<h2>CORRECTION: the orphan count was wrong by a factor of 18</h2>
+<p>I reported <strong>53 orphans</strong>. The real number is <strong>3</strong>. Two bugs in <code>--suggest</code>,
+both of the same kind — the triage tool was weaker than the detector it
+triages for.</p>
+<h3>Bug 1: key lengths did not match</h3>
+<p>The index bucketed witness tokens on <strong>8</strong> fraction digits; a literal was keyed
+on <strong>its own</strong> length. So <code>137.0359351</code> (7 decimals) could never match a
+witness token indexed as <code>137.03593513</code>, and <em>every literal with fewer than 8
+decimals was reported ORPHAN regardless of what the corpus contained</em>. That is
+most of them, which is why the first orphan list was full of four-decimal
+values like <code>0.5904</code>, <code>1.1073</code>, <code>0.1134</code>.</p>
+<p>Fixed by bucketing on <code>MIN_DECIMALS</code> and confirming with a full prefix check.
+<strong>53 -> 7.</strong></p>
+<h3>Bug 2: no numeric fallback</h3>
+<p><code>isSourced</code> — the real detector — matches by prefix <strong>or</strong> numerically to
+within half a unit in the literal's last place, because prose sometimes rounds
+instead of truncating. <code>--suggest</code> only did prefix. So <code>1.1099786</code> in
+<code>prop:alpha-em-categorical-trace-ratio</code>, which is q0 rounded to eight
+significant figures, was reported as a value no producer emits.</p>
+<p><strong>7 -> 3.</strong></p>
+<h3>How it was caught</h3>
+<p>Not by the selftest — by pulling on <code>137.0359351</code> and finding the block says
+<em>"the framework's own <strong>derived</strong> value … No measured constant is imported"</em>.
+That contradicted my own triage note, which had filed it under "external
+constants whose line never names a source". Checking the contradiction instead
+of widening <code>EXTERNAL_SOURCE_LINE</code> is what exposed the indexing bug — widening
+the regex would have <em>suppressed</em> a real finding and left the bug in place.</p>
+<h3>The three real orphans</h3>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>literals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rem:binding-alpha-shift-extension-context</code></td>
+<td><code>14.6673</code></td>
+</tr>
+<tr>
+<td><code>prop:habiro-residue-sum-equivalence</code></td>
+<td><code>2.1225825095</code>, <code>1.5893934460</code>, <code>0.1774369242</code></td>
+</tr>
+<tr>
+<td><code>rem:pair-creation-energy</code></td>
+<td><code>0.9010</code></td>
+</tr>
+</tbody>
+</table>
+<p>The Habiro one is the substantive case: three ten-decimal values, which is a
+precision claim, with no producer emitting any of them.</p>
+<h3>Current triage</h3>
+<pre><code>151 fully coverable by declaration
+ 20 partial
+  3 orphan
+</code></pre>
+<h2>Next</h2>
+<ul>
+<li>The three orphans, individually.</li>
+<li>The 151 coverable are a mechanical pass, but <code>prf:categorical-mass-markov</code>
+showed why they cannot be applied in bulk: it was "fully coverable" and the
+right fix was still a new witness plus a <code>literal-source</code> marker, because the
+reproducer it cited emitted nothing and half its numbers were preserved
+convention C.</li>
+</ul>
+<hr>
+<h2>The three orphans, worked</h2>
+<h3>1. <code>rem:pair-creation-energy</code> — FIXED, a misrounded constant</h3>
+<p>The block wrote <code>E_cross(e+) = -3q^{-1} ≈ -3 × 0.9010 = -2.703</code>.</p>
+<p><code>q_0^{-1} = 0.90091828395574149216</code>, which rounds to <strong>0.9009</strong>, not <code>0.9010</code>.
+Both documented pins agree (<code>muon: 0.90091827356…</code>), so this is not a pin
+question — it is a misrounded intermediate. The downstream <code>-2.703</code> is fine
+either way (<code>3 × 0.90091828 = 2.70275</code>), so only the quoted intermediate was
+wrong, which is why nothing downstream ever contradicted it.</p>
+<p>Corrected to <code>0.9009</code>.</p>
+<h3>2. <code>prop:habiro-residue-sum-equivalence</code> — beaned, not fixable here</h3>
+<p>Split out as <strong><a href="../qou-uabo/"><code>qou-uabo</code></a></strong>. Its three values come from a <strong>deprecated</strong>
+producer; the "cross-pipeline witness" the prose cites does not exist; and the
+nearest live value is <strong>95x outside the block's own 1e-9 tolerance</strong>. A
+proposition whose whole content is "these two paths agree to machine epsilon"
+cannot be checked while the run that produced it is gone. Deliberately did not
+attach a plausible-looking witness.</p>
+<h3>3. <code>rem:binding-alpha-shift-extension-context</code> — <code>14.6673</code> MeV/rad, no source</h3>
+<p><code>14.6673</code> appears in <strong>no witness and no producer</strong>, live or deprecated. It is
+used twice in the block, as a conversion factor
+(<code>rho_full(D) = 14.6673 MeV/rad</code>, then "re-multiplied by the 14.6673 MeV/rad").</p>
+<p>Unlike the Habiro case there is no deprecated producer to point at, and unlike
+the pair-creation case there is no constant it is a rounding of. It is simply a
+number with no provenance in the repo. Left as-is and recorded: inventing a
+source would be worse than the flag.</p>
+<h2>Orphans: 3 -> 2</h2>
+<p>One fixed, one escalated to its own bean, one recorded as genuinely
+provenance-free.</p>
+<hr>
+<h2>Name correspondence: 152 "coverable" is really 1 confident + 151 to judge</h2>
+<p>Working the coverable pile showed coverage alone proposes nonsense. Single-
+literal blocks match almost anything — one shared decimal is the whole test:</p>
+<pre><code>rem:collatz-hausdorff-comparison  &#x3C;- meson-mass-from-hecke.witness.json
+conj:diophantine-birthday         &#x3C;- meson-mass-from-hecke.witness.json
+</code></pre>
+<p>Neither has anything to do with meson mass. That is exactly the false
+attribution <code>--suggest</code>'s own docstring warns about, arriving in its own output.</p>
+<p>The one signal that is not arithmetic is <strong>name correspondence</strong>: when
+<code>prop:meson-em-sinh-closed-form</code> is covered by
+<code>meson-em-sinh-closed-form.witness.json</code>, the witness is <em>named after the
+block</em>. <code>--suggest</code> now marks those <strong>CONFIDENT</strong> and prints
+<code>[named after the block]</code> on the line.</p>
+<pre><code>152 fully coverable (1 CONFIDENT — witness named after the block), 20 partial, 2 orphan
+</code></pre>
+<p><strong>1 of 152.</strong> That is the honest reading of the pile: 151 are suggestions a
+human must judge, and exactly one is provenance. Reporting "152 coverable"
+without that split invited precisely the bulk-apply this axis exists to prevent.</p>
+<h3>The confident one, declared</h3>
+<p><code>prop:meson-em-sinh-closed-form</code>. Three independent confirmations, not just
+the decimal:</p>
+<ul>
+<li>the witness is named after the block;</li>
+<li>the witness's own <code>computation</code> field is <code>meson-em-sinh-closed-form</code>, the
+block's slug;</li>
+<li>the producer <a href="https://github.com/litlfred/qou/blob/HEAD/computations/meson_em_sinh_closed_form.py"><code>computations/meson_em_sinh_closed_form.py</code></a> exists.</li>
+</ul>
+<p>Its <code>alpha_em^-1 ~ 137.0359351</code> is the witness's <code>137.03593508992864</code> rounded —
+and the block states this is the framework's <strong>derived</strong> value, <em>"No measured
+constant is imported"</em>, so it is exactly the sort of number that must be
+traceable to a producer rather than waved at CODATA. That was the literal whose
+investigation exposed the key-length bug.</p>
+<p>Block: 1 unsourced-literal -> 0. <code>run-validate</code> still <code>✓ Valid</code>.</p>
+<h2>Next</h2>
+<p>The 151 non-confident coverable blocks need per-block judgement, and the tool
+now says so rather than implying a mechanical pass. A reasonable next cut:
+extend name correspondence to the block's <code>script</code> slug and to directory
+proximity, which would likely promote more than one — but each promotion has to
+be justifiable the way this one was, on three signals rather than a shared
+decimal.</p>
+<hr>
+<h2>2026-08-16 — "151 fully coverable" was not a work queue. The real queue is 13.</h2>
+<p><code>--suggest</code> reported <strong>151 fully coverable / 0 CONFIDENT</strong>, which reads as 151
+blocks waiting to be declared. It is not. Coverage alone is nearly worthless on
+a single-literal block: <em>any</em> witness containing that decimal "covers" it.</p>
+<p>Measured on <code>def:jet-stratified-reduction</code>, which quotes one literal, <code>1.1097</code>:
+<strong>29 witnesses carry it</strong> under the axis's own matching rule. The greedy cover
+picked <code>higgs-h6-correction-probe.witness.json</code> — a Higgs probe, for a
+Gröbner-basis jet-reduction block — and printed it as though it were the source.</p>
+<p><strong>Declaring that would attach false provenance, and this axis could never
+afterwards detect it</strong>, because the axis only asks whether the declared witness
+<em>contains</em> the number. A wrong declaration passes forever. That is the same
+shape as every other trap in this campaign: a check satisfiable by something
+other than the truth.</p>
+<h3>The fix: report ambiguity, which was computed and thrown away</h3>
+<p><code>cover</code> already held each literal's candidate set; only its <em>size</em> was unused.
+<code>--suggest</code> now buckets:</p>
+<pre><code>151 fully coverable by declaration — but coverable is NOT a work queue:
+    0 CONFIDENT  witness is named after the block (provenance, not arithmetic)
+   13 UNIQUE     every literal has exactly ONE candidate witness
+  138 AMBIGUOUS  some literal occurs in several witnesses; the cover picks one arbitrarily
+</code></pre>
+<p><strong>The actionable set is 13, not 151</strong> — an 11.6x correction, and the same
+magnitude of error as the earlier "53 orphans -> 3".</p>
+<h3>UNIQUE is necessary, not sufficient — do not batch-declare the 13 either</h3>
+<p>Uniqueness says the number is rare in the corpus, not that the block took it
+from there. Two blocks can independently quote the same rare constant. Of the 13:</p>
+<ul>
+<li><strong>Coherent, worth declaring after a read:</strong> four Q-value blocks
+(<code>ex:qvalue-benchmark-table</code>, <code>rem:qvalue-derivation-chain</code>,
+<code>rem:qvalue-observation</code>, <code>prf:spectral-decomposition-qvalue</code>) all resolve to
+<code>sublemma-2-1-A-operator-extract-h9-pn.witness.json</code>; two Hausdorff blocks to
+<code>A-operator-extract-h9-pp.witness.json</code>; <code>prf:crystal-isospin-degeneracy</code> to
+<code>term7-alpha5-crystal-derivation.witness.json</code>; <code>rem:F3-eps6-leading-eq-neg-2b-cubed</code>
+to <code>qbeta-ck-sseries-exact-rational.witness.json</code>.</li>
+<li><strong>UNIQUE but subject-matter implausible — do NOT declare:</strong>
+<code>rem:q-beta-gamma-gamma-canonical-derivation</code> resolves to
+<code>chi-helium-4-h12-at-q0-50dps-matrix-m.witness.json</code>. Unique, and unrelated.
+Also weak: <code>conj:n-v-bring-action</code> -> <code>binding-reeb-phase-decomposition</code>,
+<code>rem:groebner-nf-computation</code> -> <code>joint-tower-sdp-rust</code>.</li>
+</ul>
+<p>So the remaining check is <strong>subject-matter coherence</strong>, which is judgement, not
+arithmetic — roughly 10 of 13 look declarable, and that is the honest queue.</p>
+<h3>Verification</h3>
+<p><code>coverageTag()</code> extracted as a pure function so the distinction is testable
+rather than buried in the <code>--suggest</code> branch. Selftest <strong>23 -> 29</strong>; the six new
+cases pin that a named witness stays CONFIDENT even when the literal is common,
+that one candidate is UNIQUE and 29 is AMBIGUOUS, and that a single ambiguous
+literal poisons an otherwise-unique block. Main axis unchanged at 213 failing —
+this is triage only.</p>
+<h3>CORRECTION to the note above — the queue is 2, not 13, and "~10 of 13 coherent" was wrong</h3>
+<p>I wrote above that "roughly 10 of 13 look declarable" on the strength of
+topic-name proximity. <strong>Checking the semantics killed the best-looking cluster.</strong></p>
+<p>The four Q-value blocks — <code>ex:qvalue-benchmark-table</code>,
+<code>rem:qvalue-derivation-chain</code>, <code>rem:qvalue-observation</code>,
+<code>prf:spectral-decomposition-qvalue</code> — were UNIQUE against
+<code>sublemma-2-1-A-operator-extract-h9-pn.witness.json</code> on the literal <code>0.5904</code>.
+The block states that value is <em>"the Rosso–Jones weighted average over the two
+degree-2 torus knots τ(2,9) and τ(3,4)"</em>. The witness carries
+<code>0.5904453769109197</code> as <code>A_per_pair.((5,1),(1,1,1)).frobenius_norm</code>. <strong>Unrelated
+quantities agreeing to four decimals, with exactly one candidate in the corpus.</strong>
+Uniqueness proposed a false source for four blocks at once.</p>
+<p><strong>The discriminator uniqueness was standing in for is MATCHED PRECISION.</strong> Four
+decimals coincide; nineteen do not. Added <code>STRONG_MATCH_DECIMALS = 10</code> and a
+<code>WEAK</code> bucket:</p>
+<pre><code>    0 CONFIDENT  witness named after the block
+    2 UNIQUE     one candidate AND >=10 matched decimals
+   11 WEAK       one candidate, but too few decimals to be evidence
+  138 AMBIGUOUS  literal occurs in several witnesses; cover picks one arbitrarily
+</code></pre>
+<p><strong>151 -> 13 -> 2.</strong> The original headline overstated the actionable work by 75x.</p>
+<h3>One declaration landed, and it is proof rather than coincidence</h3>
+<p><code>prf:crystal-isospin-degeneracy</code> now declares
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/term7-alpha5-crystal-derivation.witness.json"><code>computations/term7-alpha5-crystal-derivation.witness.json</code></a>. Its literal
+<code>0.0020612874779541296</code> sits at <strong>both</strong> <code>data.atoms[1].S_crystal_at_q_zero</code> and
+<code>data.atoms[2].S_crystal_at_q_zero</code> — atoms[1] is ³He, atoms[2] is T, the
+isospin mirror pair. Their sharing it to 19 digits <strong>is the degeneracy the block
+proves</strong>, so the witness contains the claim, not merely the number. Producer
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/term7_alpha5_crystal_derivation.py"><code>computations/term7_alpha5_crystal_derivation.py</code></a> exists.</p>
+<p>Corpus: 213 -> 212 failing, <code>no-witness-declared</code> 182 -> 181.</p>
+<p>The second UNIQUE (<code>rem:q-beta-gamma-gamma-canonical-derivation</code> ->
+<code>chi-helium-4-h12-at-q0-50dps-matrix-m</code>, 10dp, exactly at threshold) is <strong>not
+declared</strong>: a q-beta γγ derivation sourced to a helium-4 χ matrix is not
+coherent on its face, and I could not locate the matching field to confirm
+either way. Left for a human read.</p>
+<h3>A false-positive class found by walking into it</h3>
+<p>My first declaration <em>raised</em> a finding: the explanatory comment I wrote in the
+<code>.ts</code> quoted <code>0.5904</code>, and <strong>this axis scans <code>.ts</code> comments</strong>, so the file
+flagged itself. Reworded to avoid the numeral rather than change the axis —
+a comment is not published prose, so arguably it should be out of scope like
+fenced code blocks, but that is a scope decision for the axis owner and
+silencing it to make my own edit pass is exactly the wrong instinct.</p>
+<h3>Verification</h3>
+<p>Selftest <strong>23 -> 33</strong>. The new cases pin the threshold from both sides (10dp
+UNIQUE, 9dp WEAK), that 4dp with one candidate is WEAK not UNIQUE, that a named
+witness outranks a weak digit count, and that a single ambiguous literal poisons
+an otherwise-unique block.</p>
+<hr>
+<h2>2026-08-16 (cont.) — the WEAK bucket is exhausted: 0 of 11 declarable</h2>
+<p>Every one of the 11 WEAK candidates matches at <strong>4 or 5 decimal places</strong>. Not
+some — all. Two were checked semantically, chosen as the most plausible, and
+both are false:</p>
+<p><strong>The Q-value cluster (4 of the 11, 4dp).</strong> <code>ex:qvalue-benchmark-table</code>,
+<code>rem:qvalue-derivation-chain</code>, <code>rem:qvalue-observation</code>,
+<code>prf:spectral-decomposition-qvalue</code> → <code>sublemma-2-1-A-operator-extract-h9-pn</code>
+on <code>0.5904</code>. The block calls it <em>"the Rosso–Jones weighted average over the two
+degree-2 torus knots"</em>; the witness stores <code>0.5904453769109197</code> as
+<code>A_per_pair.((5,1),(1,1,1)).frobenius_norm</code>. Already recorded above.</p>
+<p><strong><code>rem:F3-eps6-leading-eq-neg-2b-cubed</code> (5dp) — and this one is a NEW failure
+class.</strong> The block writes <code>≈ −1.29904</code>; the witness has
+<code>.data.c1_inclusive_rungs_numeric.1 = 1.2990381056766579701</code>. The signs differ,
+and the value is <strong><code>3√3/4 = 1.299038105676658</code></strong> — a pure geometric constant.</p>
+<p>That is not a decimal coincidence in the earlier sense. Both quantities
+<em>genuinely equal</em> <code>3√3/4</code>, for unrelated reasons, because both live over ℚ(√3).
+<strong>A match can be arbitrarily exact and still carry no provenance when the shared
+value is a constant the corpus derives independently in many places.</strong> Precision
+does not rescue that: pushing <code>STRONG_MATCH_DECIMALS</code> higher would not have
+caught it, because the agreement is real.</p>
+<h3>Where that leaves the axis</h3>
+<p>Coverage-based triage is <strong>exhausted</strong>. Across 151 nominally coverable blocks it
+produced exactly <strong>one</strong> declarable result — <code>prf:crystal-isospin-degeneracy</code>,
+declared, and it succeeded on a signal none of the others had: 19 matched digits
+<em>plus</em> the witness carrying the block's actual claim (³He and T sharing
+<code>S_crystal_at_q_zero</code>, which IS the degeneracy being proved).</p>
+<p>So the remaining 212 failing blocks will not be closed by matching numbers. What
+would close them is provenance stated at the source — a block naming the script
+it took its values from, or a producer declaring which blocks consume its
+outputs. That is a different mechanism, not a better threshold, and it should be
+scoped as its own bean rather than pursued by tightening this one.</p>
+<p><strong>No further declarations made.</strong> Batch-declaring the WEAK bucket would have
+attached eleven false sources that this axis could never afterwards detect,
+which is the failure mode the whole triage exists to prevent.</p>
+<p>In-progress in Round 98 PR <a href="https://github.com/litlfred/qou/issues/8442">litlfred/qou#8442</a>.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

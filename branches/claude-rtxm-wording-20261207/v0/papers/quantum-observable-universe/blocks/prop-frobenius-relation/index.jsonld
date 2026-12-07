@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-frobenius-relation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:frobenius-relation",
+  "kind": "proposition",
+  "title": "Frobenius relation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-frobenius-relation"
+  ],
+  "examples": [
+    "papers/quantum-observable-universe/blocks/ex-frobenius-su2",
+    "papers/quantum-observable-universe/blocks/ex-frobenius-relation-su2"
+  ],
+  "tags": [
+    "category-theory",
+    "frobenius"
+  ],
+  "leanRef": "qou:QOU.frobenius_relation",
+  "text": "frobenius-relation.md",
+  "provenance": "authored"
+}

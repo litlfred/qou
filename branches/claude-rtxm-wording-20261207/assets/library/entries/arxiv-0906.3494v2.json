@@ -1,0 +1,253 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-0906.3494v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-0906.3494v2/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "In the recent work [21] the author derived a new formula for the third order helicity\nH123(B; T ) of a volume preserving vector ﬁeld B supported on invariant unlinked domains\n∪iTi in the 3-sphere S3. Here by unlinked we understand disjoint compact handlebodies with\nsmooth boundary such that every pair of 1-cycles in H1(Ti) and H1(Tj), i̸ = j has a linking\nnumber zero, Figures 1 and 2 show examples of such domains. Note that it is a much weaker\nproperty as unlinked in the standard sense of the word (see e.g. [34]).\nA purpose of this sequel is to derive a formula for H123(B; T ) for domains ∪iTi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0906.3494v2/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:0906.3494v2  [math.DS]  26 Oct 2010\nTHE THIRD ORDER HELICITY OF MAGNETIC FIELDS\nVIA LINK MAPS II.\nR. KOMENDARCZYK∗\nAbstract. In this sequel we extend the derivation of the third order helicity to magnetic\nﬁelds supported on unlinked domains in 3-space.\nThe formula is expressed in terms of\ngenerators of the deRham cohomology of the conﬁguration space of three points in R3,\nwhich is a more practical domain from the perspective of applications. It also admits an\nergodic interpretation as an average asymptotic Milnor ¯µ123-invariant and allows us to obtain\nthe L2-energy bound for the magneti",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0906.3494v2/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Statement of results",
+      "pageStart": 2,
+      "pageEnd": 8,
+      "target": "../sections/sec-001-2-statement-of-results.md",
+      "narrative": null,
+      "content": "Denote a parametrized n-component link in R3 (or S3) by L = {L1, L2, . . . , Ln}, (where\nLi : S1 7→R3(or S3) such that Li(S1) ∩Lj(S1) = Ø, i̸ = j). Recall that link homotopy is a\ndeformation of a link which allows each component to pass through itself but not through a\ndiﬀerent component. The Milnor linking numbers also known as ¯µ-invariants are invariants\nof n-component links up to link homotopy, we refer the reader to cf. [30] for their deﬁnition.\nHere, we will work entirely in the realm of 2 or 3-component links.\nFor a 2-component\nlink L = {L1, L2} there is just one ¯µ-invariant, i.e. the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0906.3494v2/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Proof of Theorem ?? and Theorem ??",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-002-3-proof-of-theorem-and-theorem.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-0906.3494v2/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Third order helicity",
+      "pageStart": 8,
+      "pageEnd": 10,
+      "target": "../sections/sec-003-31-third-order-helicity.md",
+      "narrative": null,
+      "content": "Theorem 3.1 (L1-Ergodic Theorem, [6]). Given a triple of volume preserving ﬂows B :=\n(Bi, Ti) and a real valued L1-function F, consider ¯F : T 7→R, T = Q3\ni=1 Ti which is called\na time average of F, and is deﬁned as follows\n¯F(x, y, z) = lim\nT→∞\n1\nT 3\nZ T\n0\nZ T\n0\nZ T\n0\nF(Φ1(x, s), Φ2(y, t), Φ3(z, u)) ds dt du,\nwhere Φi( · , · ) denotes the ﬂow of Bi. Then,\n(a) ¯F(x, y, z) exists almost everywhere,\n(b) ∥¯F∥L1(T ) ≤∥F∥L1(T ),\n(c) ¯F is invariant under the action by the ﬂows of Bi,\n(d) if T is of ﬁnite volume then\nZ\nT\n¯F =\nZ\nT\nF .\n(3.1)\nProof of Theorem 2.2. We ﬁrst show (i), note that the follow",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0906.3494v2/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Lower bound for the L2-energy",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/sec-004-32-lower-bound-for-the-l2-energy.md",
+      "narrative": null,
+      "content": "Proof of Theorem 2.8. From the Cauchy inequality (where ∗is the Hodge star operator) and\nderivation in [21, p. 22], we estimate\n|H123(B; T )| = |⟨∗ω1,2,3, ιBν⟩2| ≤∥ω1,2,3∥2∥ιBν∥2 ≤∥ω1,2,3∥2 E2(B)\n3\n2,\nThe norm ∥ω1,2,3∥2 can be bounded using geometry of R3 (rather than the round metric of S3\nas in [21]) as follows. Let d−1 := δ∆−1\nN , where ∆N is the Neumann Laplacian on diﬀerential\n1-forms on T ⊂(R3)3, then the 3-form φ123 in (2.6) is given by φ123 := d−1P3\ni=1 ωi,i+1 ∧\nωi+1,i+2\n\n. We obtain\n∥ω1,2,3∥2 = ∥ω1,2 ∧d−1ω2,3 + ω2,3 ∧d−1ω3,1 + ω3,1 ∧d−1ω1,2 −φ123∥2\n≤∥d−1∥∥ωrT ∥∞\n\n3\nX\ni=1\n∥ωi,i−1 ∧ωi,i",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0906.3494v2/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Integral formula for Milnor mu123-invariant.",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/sec-005-4-integral-formula-for-milnor-mu123-invariant.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-0906.3494v2/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Background on Conf3(R3).",
+      "pageStart": 10,
+      "pageEnd": 11,
+      "target": "../sections/sec-006-41-background-on-conf3r3.md",
+      "narrative": null,
+      "content": "and deﬁne\nq1 = 0,\nq2 = 4 e,\nq3 = 8 e,\nQi = {q1, . . . , qi},\nQ0 = Ø .\nThe following spherical cycles on Conf3(R3) are of fundamental importance\nAi,j : S2 −→Conf3(R3),\n1 ≤j < i ≤3,\nA2,1 : ξ −→(q1, ξ, q3),\nA3,2 : ξ −→(q1, q2, q2 + ξ),\nA3,1 : ξ −→(q1, q2, ξ).\n(4.1)\nWe denote their respective homotopy classes in π2(Conf(R3)) by αi,j. Consider projections\nΠi :Conf3(R3) −→Conf2(R3),\nΠi(x1, x2, x3) = (. . . , bxi, . . .),\ni = 1, 2, 3,\n(4.2)\ndeﬁned by skipping the i-th coordinate factor. Because Conf2(R3) is diﬀeomorphic to R3 ×\nR3 −{0}\n\n, via (x1, x2) 7→(x1, x2 −x1), it has a homotopy type of S2. Dir",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0906.3494v2/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Whitehead products in the configuration space Conf3(R3)",
+      "pageStart": 11,
+      "pageEnd": 14,
+      "target": "../sections/sec-007-42-whitehead-products-in-the-configuration-space.md",
+      "narrative": null,
+      "content": "section is to understand π3(Conf3(R3)) in the context of so called link maps. Thanks to the\ndecomposition in (4.4) among relevant generators of this group are the Whitehead products\nof αi,j’s [42]. We aim to obtain suitable integrals for these Whitehead products.\nLet Dp denote a p dimensional disk in Rp+1, given two continuous maps\nfk : (Dpk, ∂Dpk) −→(X, x0),\nk = 1, 2,\ninto a pointed topological space (X, x0), the Whitehead product of f1 and f2 is given by [42]\n[f1, f2] : ∂(Dp1 × Dp2) ∼= Sp1+p2−1 −→(X, x0),\n[f1, f2](x1, x2) :=\n(\nf1(x1),\nx2 ∈∂Dp2,\nf2(x2),\nx1 ∈∂Dp1,\n(4.7)\nrecall ∂(Dp1 × Dp2) = ∂",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0906.3494v2/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Link maps.",
+      "pageStart": 14,
+      "pageEnd": 15,
+      "target": "../sections/sec-008-43-link-maps.md",
+      "narrative": null,
+      "content": "(where Li : S1 7→R3, such that Li(S1) ∩Lk(S1) = Ø, i̸ = k), L deﬁnes a link map, cf.\n[22, 23]:\nL :\nnG\ni=1\nS1 −→R3,\nL\n\nS1\ni = Li.\nWe denote by LM(n) the set of link homotopy classes of n-component link maps. In [22, 23]\nthe author deﬁnes the κ-invariant\nκ : LM(n) −→[(S1)n, Confn(R3)],\nκ(L) = [FL : (S1)n −→Confn(R3)],\nFL = L1 × . . . × Ln .\n(4.14)\nκ(L) is well deﬁned because a link homotopy of L in R3 yields a homotopy of the associated\nFL. Note that the set of based homotopy classes is in bijective correspondence with the set of\nbase point free homotopy classes because Confn(R3) is simply conne",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0906.3494v2/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Proof of Key Lemma.",
+      "pageStart": 15,
+      "pageEnd": 16,
+      "target": "../sections/sec-009-44-proof-of-key-lemma.md",
+      "narrative": null,
+      "content": "is homotopic to a map which is constant when restricted to the 2-skeleton of the 3-torus\n(S1)3. Therefore, we may integrate directly over the torus (similar argument is presented in\n(4.10)), obtaining by Proposition 4.1:\n¯µ123(L1, L2, L3) = ±I(FL)\n=\nZ\n(S1)3\nF ∗\nLω1,2 ∧η2,3 + F ∗\nLω2,3 ∧η3,1 + F ∗\nLω3,1 ∧η1,2 −F ∗\nLφ1,2,3\n\n,\n(4.19)\nwhere ηi,j satisfy dηi,j = F ∗\nLωi,j. This proves Key Lemma.\n✷\n16\nR. KOMENDARCZYK",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0906.3494v2/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 16,
+      "pageEnd": 17,
+      "target": "../sections/sec-010-references.md",
+      "narrative": null,
+      "content": "[1] P. Akhmetiev. On a new integral formula for an invariant of 3-component oriented links. J. Geom. Phys.,\n53(2):180–196, 2005.\n[2] V. Arnold. The asymptotic Hopf invariant and its applications. Selecta Math. Soviet., 5(4):327–345,\n1986. Selected translations.\n[3] V. Arnold and B. Khesin. Topological methods in hydrodynamics, volume 125 of Applied Mathematical\nSciences. Springer-Verlag, New York, 1998.\n[4] S. Baader. Asymptotic Rasmussen invariant. C. R. Math. Acad. Sci. Paris, 345(4):225–228, 2007.\n[5] S. Baader and J. Marche. Asymptotic vassiliev invariants for vector ﬁelds. arXiv:0810.3870",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0906.3494v2/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Appendix: Proof of Theorem ??",
+      "pageStart": 17,
+      "pageEnd": 19,
+      "target": "../sections/sec-011-appendix-proof-of-theorem.md",
+      "narrative": null,
+      "content": "Proof. The proof of (i) is immediate from the Gauss formula for the linking number in (4.16).\nTo prove (ii) consider the inclusion\nj : R3 −→R3 ∪{∞} ∼= S3,\ndeﬁned by the inverse of stereographic projection and observe that j leads to the inclusion\non conﬁguration spaces\nbj : Conf3(R3) −→Conf3(S3) .\nAs a ﬁrst step, we calculate the induced homomorphism cf. [13, Theorem 2.2, p.34]\nπ2(bj) : π2(Conf3(R3)) −→π2(Conf3(S3)).\nRecall that π2(Conf3(R3)) ∼= Z ⊕Z ⊕Z is generated by classes αi,j represented by Ai,j,\nEquation 4.1, and π2(Conf3(S3)) ∼= Z is generated just by one class α represented by S2\nfact",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-okh4",
+  "dcterms:title": "ROAST: the squeeze 'existing bricks' claim is three cases with three bespoke brick sets, not a reusable library",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T14:01:39Z",
+  "dcterms:modified": "2026-11-29T10:24:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-okh4--roast-the-squeeze-existing-bricks-claim-is-three-c.md"
+  },
+  "dcterms:description": "## The claim being roasted\n\n> \"Formalizable — sorry-free for 4₁, Borromean, and the 2-belt Whitehead chain,\n> ~one session with the existing bricks.\"\n\nMine, said in session. Three things wrong with it.\n\n### 1. \"the existing bricks\" implies a library. There isn't one.\n\n- 4₁ needed E1 / E5a / E5c / E2 / E3 (`FigureEightVolumeSaddle`, `Clausen`).\n- Borromean needed **B-bricks** B1–B5 (`BorromeanVolume.lean`).\n- The 2-belt Whitehead chain needed **W-bricks** W1–W5 (`WhiteheadChainVolume.lean`).\n\nThree cases, three bespoke brick sets with a family resemblance. What transfers\nis the *architecture* — Riemann sum against the Clausen primitive, saddle, two\nenvelopes. What does **not** transfer is the code. Saying \"with the existing\nbricks\" invites a reader to budget a session for wiring; the evidence says\nbudget it for writing a new brick set.\n\n### 2. The \"~one session\" number is not mine and its author revised it.\n\nI lifted it from `2026-07-27-squeeze-architecture-transfer-scan.md` §1, which\nestimated \"very likely one session of work with the existing bricks\" for the\n**Whitehead link** — written while the source was unavailable. When the source\narrived (2026-08-02) the outcome was a *route refinement*: the discharge landed\non the `b ≥ 2` **chain** `W_{a,2,1,0}`, not the link, because at odd `N` the\nchain modulus is exactly a phase-free positive sum (vdV Lemma 1). So I quoted a\npre-source estimate for case X as if it were an achieved cost for case Y.\n\n### 3. The strongest counterexample is the case nearest to one already done.\n\nThe `b = 1` **Whitehead link proper is still open in-repo** — with the source\nin `library/`, with the Clausen/Catalan infrastructure in place, and with two\nprogrammes attempted. It carries outer Fresnel phases (vdV Lemma 4,\nGaussian/erfc) and that is exactly the positivity the squeeze needs. So the one\ntransfer that had *everything* it needed still failed, on the structural\ncondition — not on effort.\n\n## The honest restatement\n\nThe squeeze architecture is real and has three sorry-free discharges. Its\napplicability condition is **a single positive sum at the Kashaev point**, and\nthat condition is doing all the work: satisfied ⇒ the proof is elementary and\nformalizable; not satisfied ⇒ no amount of brick reuse helps. 5₂ and 8₁₁ are\nnamed out of reach in the corpus's own scan for precisely this reason.\n\nSo: \"architecture transfers, bricks mostly don't, and positivity decides.\" Cost\nfor a *new* positive-sum case is a brick set, not a wiring session.\n\n## Why this matters beyond wording\n\nAn over-optimistic transfer estimate is how a programme gets committed to a\n5–6 session infra build that a one-session preflight would have refuted — the\nexact failure the qbeta KLR preflights were invented to prevent (cont. 16,\nComposites 1 and 4 both refuted for ~10–13 sessions saved). The preflight\ndiscipline should apply here too: **before budgeting any new squeeze\ndischarge, first establish that a positive sum exists at the Kashaev point.**\nThat is a cheap, decisive gate and it is the whole question.\n\n## Round 73 Progress (PR #8503)\n- De-vacuified and proved genuine Lean 4.24.0 theorems in PR `litlfred/qou#8503` (C1 `7012166c0cf66b2883aa7183a77bd000b539ef13`, C2 `d9fae15d67f0d833c14c2b32b05fb5476e3d714f`, 80-dps mpmath witness verified, 0 static audit findings).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

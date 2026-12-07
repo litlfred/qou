@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-jackson-q-bessel-contiguity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:jackson-q-bessel-contiguity",
+  "kind": "proof",
+  "leanRef": "qou:QBesselContiguityRecurrence.qbessel_first_kind_coeff_closed_form",
+  "text": "jackson-q-bessel-contiguity.md",
+  "provenance": "authored"
+}

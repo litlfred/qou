@@ -1,0 +1,1789 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-q-alg-9712003v1",
+  "title": "arxiv-q-alg-9712003v1",
+  "variant": "pdf",
+  "pages": 33,
+  "tocSource": "undetermined",
+  "tocMethod": "latex",
+  "toc": [],
+  "sections": [
+    {
+      "id": "page-001",
+      "number": null,
+      "title": "Page 1",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 546,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "inv",
+          "heading": false
+        },
+        {
+          "term": "spider",
+          "heading": false
+        },
+        {
+          "term": "quantum group",
+          "heading": false
+        },
+        {
+          "term": "lie algebras",
+          "heading": false
+        },
+        {
+          "term": "simple lie",
+          "heading": false
+        },
+        {
+          "term": "quantum link",
+          "heading": false
+        },
+        {
+          "term": "invariant theory",
+          "heading": false
+        },
+        {
+          "term": "invariant spaces",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:q-alg/9712003v1 29 Nov 1997 SPIDERS FOR RANK 2 LIE ALGEBRAS GREG KUPERBERG Abstract. A spider is an axiomatization of the representation theory of a group, quantum group, Lie algebra, or other group or group-like object. It is also known as a spherical category, or a strict, monoidal category with a few extra properties, or by several other names. A recently useful point of view, developed by other authors, of",
+      "extractCut": true
+    },
+    {
+      "id": "page-002",
+      "number": null,
+      "title": "Page 2",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 611,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "spider operations",
+          "heading": false
+        },
+        {
+          "term": "tensor factors",
+          "heading": false
+        },
+        {
+          "term": "tensor category",
+          "heading": false
+        },
+        {
+          "term": "tensor product",
+          "heading": false
+        },
+        {
+          "term": "cyclic permutation",
+          "heading": false
+        },
+        {
+          "term": "inv",
+          "heading": false
+        },
+        {
+          "term": "contraction",
+          "heading": false
+        },
+        {
+          "term": "representation theories",
+          "heading": false
+        }
+      ],
+      "extract": "2.: Cyclic permutation: Inv(V ⊗W) →Inv(W ⊗V ) 3.: Contraction: Inv(V ⊗V ∗⊗W) →Inv(W) Since V and W may themselves be tensor produts, cyclic permutation of two tensor factors yields cyclic per- mutation of n tensor factors, but not general permutations. Also, contraction must be interpreted carefully, because in a quantum group, one must reverse order when taking duals: (V ⊗W)∗∼= W ∗⊗V ∗. A spider is an abstraction",
+      "extractCut": true
+    },
+    {
+      "id": "page-003",
+      "number": null,
+      "title": "Page 3",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "3",
+      "labelEnd": "3",
+      "words": 405,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "join operation",
+          "heading": false
+        },
+        {
+          "term": "web spaces",
+          "heading": false
+        },
+        {
+          "term": "basis web",
+          "heading": false
+        },
+        {
+          "term": "stitch",
+          "heading": false
+        },
+        {
+          "term": "basis webs",
+          "heading": false
+        },
+        {
+          "term": "tensor factors",
+          "heading": false
+        },
+        {
+          "term": "linear ordering",
+          "heading": false
+        },
+        {
+          "term": "tensor product",
+          "heading": false
+        }
+      ],
+      "extract": "Theorem 2.1. There exist isomorphisms φn : Wn →Inv(V ⊗n). Theorem 2.1 has few consequences in isolation; it only says that web spaces have the same dimension as invariant spaces. By the Weyl character formula, dim Inv(V ⊗n) is the number of non-negative lattice paths of length n in one dimension, and there is a standard combinatorial bijection between such paths and crossingless matchings. (Idea: Both combinatorial",
+      "extractCut": true
+    },
+    {
+      "id": "page-004",
+      "number": null,
+      "title": "Page 4",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 477,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cyclic permutations",
+          "heading": false
+        },
+        {
+          "term": "spider",
+          "heading": false
+        },
+        {
+          "term": "basis web",
+          "heading": false
+        },
+        {
+          "term": "φ2n",
+          "heading": false
+        },
+        {
+          "term": "line segment",
+          "heading": false
+        },
+        {
+          "term": "tensor factors",
+          "heading": false
+        },
+        {
+          "term": "surjectivity",
+          "heading": false
+        },
+        {
+          "term": "operations",
+          "heading": false
+        }
+      ],
+      "extract": "The general operation of join corresponds to tensor product modiﬁed by cyclic permutations. We explictly construct the φn’s to demonstrate their uniqueness. Assume some non-zero value r ∈V ⊗V for φ2 of a line segment: φ2 \u0012 \u0013 = r Any other basis web is obtained from a line segment by repeated joins. Therefore its image under φn is, up to sign, a combination of cyclic permutations and tensor products of r’s. For",
+      "extractCut": true
+    },
+    {
+      "id": "page-005",
+      "number": null,
+      "title": "Page 5",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 5,
+      "labelStart": "5",
+      "labelEnd": "5",
+      "words": 227,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "compound web",
+          "heading": false
+        },
+        {
+          "term": "webs",
+          "heading": false
+        },
+        {
+          "term": "proper embeddings",
+          "heading": false
+        },
+        {
+          "term": "closed loops",
+          "heading": false
+        },
+        {
+          "term": "boundary-ﬁxing",
+          "heading": false
+        }
+      ],
+      "extract": "2.1. Computations with the A1 spider. A basis web, or crossingless matching, is an equivalence class, modulo boundary-ﬁxing isotopies, of proper embeddings in the disk of a 1-manifold with no circles. Although proper embeddings of loop-free 1-manifolds suﬃce to deﬁne the web space Wn, it is convenient to deﬁne any properly embedded 1-manifold in the disk as a web. Speciﬁcally, a 1-manifold with n closed loops",
+      "extractCut": true
+    },
+    {
+      "id": "page-006",
+      "number": null,
+      "title": "Page 6",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 6,
+      "labelStart": "6",
+      "labelEnd": "6",
+      "words": 347,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "compound web",
+          "heading": false
+        },
+        {
+          "term": "reidemeister moves",
+          "heading": false
+        },
+        {
+          "term": "link projection",
+          "heading": false
+        },
+        {
+          "term": "webs",
+          "heading": false
+        },
+        {
+          "term": "concatenation",
+          "heading": false
+        },
+        {
+          "term": "kauﬀman",
+          "heading": false
+        },
+        {
+          "term": "tangle",
+          "heading": false
+        },
+        {
+          "term": "segments",
+          "heading": false
+        }
+      ],
+      "extract": "Given this deﬁnition, it is easy to check the identities = = These are known as the second and third Reidemeister moves. In particular, a clever trick due to Kauﬀman [6], namely replacing one of the crossings in the third move by its linear expansion, reduces the third move to the second one. If we interpret a compound web made from copies of a crossing as a tangle or link projection, the identities are also known",
+      "extractCut": true
+    },
+    {
+      "id": "page-007",
+      "number": null,
+      "title": "Page 7",
+      "level": 1,
+      "pageStart": 7,
+      "pageEnd": 7,
+      "labelStart": "7",
+      "labelEnd": "7",
+      "words": 398,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "clasped web",
+          "heading": false
+        },
+        {
+          "term": "basis web",
+          "heading": false
+        },
+        {
+          "term": "web space",
+          "heading": false
+        },
+        {
+          "term": "basis webs",
+          "heading": false
+        },
+        {
+          "term": "u-turns",
+          "heading": false
+        },
+        {
+          "term": "equivariant contraction",
+          "heading": false
+        },
+        {
+          "term": "stitch",
+          "heading": false
+        },
+        {
+          "term": "inv",
+          "heading": false
+        }
+      ],
+      "extract": "It is easy to show that eiej = ejei, i̸ = j ± 1 eiei±1ei = ei e2 i = −[2]ei is a complete set of relations for the Temperley-Lieb algebra. 2.2. Other representations of sl(2, F). So far, we have only described Inv(V ⊗n) and not Inv(A1 ⊗A2 ⊗. . . ⊗Ak) for arbitrary irreducible representations A1, . . . , Ak of sl(2, F). The Lie algebra sl(2, F) has an irreducible representation Vn of dimension n + 1 for every",
+      "extractCut": true
+    },
+    {
+      "id": "page-008",
+      "number": null,
+      "title": "Page 8",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 476,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "internal clasp",
+          "heading": false
+        },
+        {
+          "term": "dim inv",
+          "heading": false
+        },
+        {
+          "term": "spider operations",
+          "heading": false
+        },
+        {
+          "term": "web",
+          "heading": false
+        },
+        {
+          "term": "concatenation",
+          "heading": false
+        },
+        {
+          "term": "surjective",
+          "heading": false
+        },
+        {
+          "term": "idempotent",
+          "heading": false
+        },
+        {
+          "term": "projection",
+          "heading": false
+        }
+      ],
+      "extract": "is obtained by identifying the two clasps and introducing an internal clasp, usually depicted as a box: An internal clasp of size n is a particular web in W2n that satisﬁes the axioms n n n = n n n k n −k −2 = 0 Equation (2.2) uses the convention that a strand labelled by n denotes n parallel strands. The equation says that an internal clasp is an idempotent of the n-strand Temperley-Lieb algebra and it annihilates",
+      "extractCut": true
+    },
+    {
+      "id": "page-009",
+      "number": null,
+      "title": "Page 9",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": "9",
+      "labelEnd": "9",
+      "words": 492,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cut path",
+          "heading": false
+        },
+        {
+          "term": "web space",
+          "heading": false
+        },
+        {
+          "term": "minimal cut",
+          "heading": false
+        },
+        {
+          "term": "spider",
+          "heading": false
+        },
+        {
+          "term": "inv",
+          "heading": false
+        },
+        {
+          "term": "strand",
+          "heading": false
+        },
+        {
+          "term": "multi-index",
+          "heading": false
+        },
+        {
+          "term": "semigroup",
+          "heading": false
+        }
+      ],
+      "extract": "if each of n, m, and l is less than or equal to the sum of the other two and if the sum of all three is even, and dim Inv(Vi ⊗Vj ⊗Vk) = 0 otherwise. On the other hand, B(i, j, k) has at most one element: i j k y z x This web exists when there are non-negative integers x, y, and z such that i = x+y, j = x+z, and k = y+z. These two conditions on i, j, and k are equivalent. Now suppose that |N| > 3 and express the",
+      "extractCut": true
+    },
+    {
+      "id": "page-010",
+      "number": null,
+      "title": "Page 10",
+      "level": 1,
+      "pageStart": 10,
+      "pageEnd": 10,
+      "labelStart": "10",
+      "labelEnd": "10",
+      "words": 764,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "compound web",
+          "heading": false
+        },
+        {
+          "term": "spider operations",
+          "heading": false
+        },
+        {
+          "term": "web principle",
+          "heading": false
+        },
+        {
+          "term": "web spaces",
+          "heading": false
+        },
+        {
+          "term": "web depends",
+          "heading": false
+        },
+        {
+          "term": "stitch",
+          "heading": false
+        },
+        {
+          "term": "pre-spider",
+          "heading": false
+        },
+        {
+          "term": "join",
+          "heading": false
+        }
+      ],
+      "extract": "The subscripts of the operations may be dropped when they are clear from context. A spider may in addition be deﬁned in a (symmetric tensor) category other than the category of sets. For example, an additive spider is one in which web spaces are abelian groups, rotation and stitch are additive, and join is additive, while in a linear spider, the web spaces are vector spaces and the operations are linear or bilinear.",
+      "extractCut": true
+    },
+    {
+      "id": "page-011",
+      "number": null,
+      "title": "Page 11",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 11,
+      "labelStart": "11",
+      "labelEnd": "11",
+      "words": 868,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "combinatorial spider",
+          "heading": false
+        },
+        {
+          "term": "algebraic spider",
+          "heading": false
+        },
+        {
+          "term": "linear spider",
+          "heading": false
+        },
+        {
+          "term": "yields spider",
+          "heading": false
+        },
+        {
+          "term": "linear pre-spider",
+          "heading": false
+        },
+        {
+          "term": "rank spiders",
+          "heading": false
+        },
+        {
+          "term": "unoriented strand",
+          "heading": false
+        },
+        {
+          "term": "free semigroup",
+          "heading": false
+        }
+      ],
+      "extract": "not necessarily commutative tensor product ⊗. Moreover, a spider must be pivotal (or rigid), which means that there is a canonical isomorphism V ∗∗∼= V , and spherical, a condition which is equivalent to axiom 9. See Barrett and Westbury [1] for a careful exposition of spherical categories. Given any spherical category, the strand set of the corresponding spider is precisely the set of objects of the category, and",
+      "extractCut": true
+    },
+    {
+      "id": "page-012",
+      "number": null,
+      "title": "Page 12",
+      "level": 1,
+      "pageStart": 12,
+      "pageEnd": 12,
+      "labelStart": "12",
+      "labelEnd": "12",
+      "words": 338,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "trivalent graphs",
+          "heading": false
+        },
+        {
+          "term": "basis webs",
+          "heading": false
+        },
+        {
+          "term": "allowed neighborhoods",
+          "heading": false
+        },
+        {
+          "term": "disk",
+          "heading": false
+        },
+        {
+          "term": "non-elliptic",
+          "heading": false
+        },
+        {
+          "term": "bipartite",
+          "heading": false
+        },
+        {
+          "term": "web",
+          "heading": false
+        }
+      ],
+      "extract": "Given a sign string s = s1 . . . sn, deﬁne the A2 basis web set B(s) to be the set of non-elliptic, bipartite, trivalent graphs properly embedded in a disk with boundary points labelled s1, . . . , sn in counter-clockwise order. By a trivalent graph properly embedded in a disk, we mean a 1-dimensional subset of the disk locally modelled by the following ﬁve allowed neighborhoods of a point in the disk: p p p p p The",
+      "extractCut": true
+    },
+    {
+      "id": "page-013",
+      "number": null,
+      "title": "Page 13",
+      "level": 1,
+      "pageStart": 13,
+      "pageEnd": 13,
+      "labelStart": "13",
+      "labelEnd": "13",
+      "words": 289,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "basis webs",
+          "heading": false
+        },
+        {
+          "term": "stitch",
+          "heading": false
+        },
+        {
+          "term": "elliptic faces",
+          "heading": false
+        },
+        {
+          "term": "spider",
+          "heading": false
+        },
+        {
+          "term": "adjacent boundary",
+          "heading": false
+        },
+        {
+          "term": "join",
+          "heading": false
+        }
+      ],
+      "extract": "The value of a larger graph which contains an elliptic face is inductively deﬁned by the same rules. For example, + − + − − + = − + − + − + + − + − + − + = − + − + − + + − + − + − + + − + − + − + (Here and below, we may omit orientations of edges when they are clear from context.) Rotation, join, and stitch operations are deﬁned in the usual graphical way: For basis webs, rotation is rotation of the disk, join is",
+      "extractCut": true
+    },
+    {
+      "id": "page-014",
+      "number": null,
+      "title": "Page 14",
+      "level": 1,
+      "pageStart": 14,
+      "pageEnd": 14,
+      "labelStart": "14",
+      "labelEnd": "14",
+      "words": 217,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "strand type",
+          "heading": false
+        },
+        {
+          "term": "spider",
+          "heading": false
+        },
+        {
+          "term": "tetravalent",
+          "heading": false
+        }
+      ],
+      "extract": "where a strand is denoted by a double edge if its strand type is “2” and by a plain single edge if its strand type is “1”. The G2 spider is generated by the webs with the relations = q5 + q4 + q + 1 + q−1 + q−4 + q−5 = q9 + q6 + q5 + q4 + q3 + q + 2 + q−1 + q−3 + q−4 + q−5 + q−6 + q−9 = 0 = −(q3 + q2 + q + q−1 + q−2 + q−3) = (q2 + 1 + q−2) = −(q + q−1)    +   + (q + 1 + q−1) + ! = −       + + + +    ",
+      "extractCut": true
+    },
+    {
+      "id": "page-015",
+      "number": null,
+      "title": "Page 15",
+      "level": 1,
+      "pageStart": 15,
+      "pageEnd": 15,
+      "labelStart": "15",
+      "labelEnd": "15",
+      "words": 240,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "non-elliptic webs",
+          "heading": false
+        },
+        {
+          "term": "spiders",
+          "heading": false
+        },
+        {
+          "term": "elliptic",
+          "heading": false
+        },
+        {
+          "term": "pentagon",
+          "heading": false
+        },
+        {
+          "term": "tetravalent",
+          "heading": false
+        }
+      ],
+      "extract": "The tetravalent vertex then satisﬁes the relations = −(q + 2 + q−1) −(q2 + 2q + 2 + 2q−1 + q−2) = (q + 2 + q−1)       + +       +(q2 + 4q + 6 + 4q−1 + q−2) In both spiders, we can say that non-elliptic webs with no internal double edges are a basis, provided that we deﬁne formal angles of 135◦ 135◦ for the vertices in the B2 spider and angles of 120◦ 60◦ 120◦ 120◦ in the G2 spider, and we declare that a",
+      "extractCut": true
+    },
+    {
+      "id": "page-016",
+      "number": null,
+      "title": "Page 16",
+      "level": 1,
+      "pageStart": 16,
+      "pageEnd": 16,
+      "labelStart": "16",
+      "labelEnd": "16",
+      "words": 335,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "clasped web",
+          "heading": false
+        },
+        {
+          "term": "unclasped strand",
+          "heading": false
+        },
+        {
+          "term": "rank spiders",
+          "heading": false
+        },
+        {
+          "term": "web spaces",
+          "heading": false
+        }
+      ],
+      "extract": "Rank 2 spiders also admit crossings that lead to link invariants, but the link invariants will not be discussed in this paper. There are two types of crossings in the A2 spider: + + − − = q1/6 + + − − + q−1/3 + + − − + + − − = q−1/6 + + − − + q1/3 + + − − , four types in the B2 spider: = −q1/2 −q−1/2 + 1 q1/2 + q−1/2 = q−1/2 q1/2 + q−1/2 + q1/2 q−1/2 + q1/2 = q1/2 q1/2 + q−1/2 + q−1/2 q−1/2 + q1/2 = q + q−1 + 1 q +",
+      "extractCut": true
+    },
+    {
+      "id": "page-017",
+      "number": null,
+      "title": "Page 17",
+      "level": 1,
+      "pageStart": 17,
+      "pageEnd": 17,
+      "labelStart": "17",
+      "labelEnd": "17",
+      "words": 584,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "clasped web",
+          "heading": false
+        },
+        {
+          "term": "clasped spider",
+          "heading": false
+        },
+        {
+          "term": "unclasped web",
+          "heading": false
+        },
+        {
+          "term": "convex clasp",
+          "heading": false
+        },
+        {
+          "term": "web spaces",
+          "heading": false
+        },
+        {
+          "term": "internal clasps",
+          "heading": false
+        },
+        {
+          "term": "cut path",
+          "heading": false
+        },
+        {
+          "term": "minimal cut",
+          "heading": false
+        }
+      ],
+      "extract": "lattice of lattice of A2: it is generated by aλ1 + bλ2 ≻ (a + 1)λ1 + (b −2)λ2 aλ1 + bλ2 ≻ (a −2)λ1 + (b + 1)λ2. There is a clasped web space W(C) for each possible clasp sequence C. For example, W([+−+][−+−][−+]) denotes a clasped web space. The basis B([s1][s2] . . . [sk]) of W([s1][s2] . . . [sk]) is a subset of the set of unclasped basis webs B(s1s2 . . . sk) consisting of those non-elliptic webs with non-convex",
+      "extractCut": true
+    },
+    {
+      "id": "page-018",
+      "number": null,
+      "title": "Page 18",
+      "level": 1,
+      "pageStart": 18,
+      "pageEnd": 18,
+      "labelStart": "18",
+      "labelEnd": "18",
+      "words": 378,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "clasped web",
+          "heading": false
+        },
+        {
+          "term": "web space",
+          "heading": false
+        },
+        {
+          "term": "cut path",
+          "heading": false
+        },
+        {
+          "term": "weight lattice",
+          "heading": false
+        },
+        {
+          "term": "invg",
+          "heading": false
+        },
+        {
+          "term": "signiﬁcant diﬀerence",
+          "heading": false
+        },
+        {
+          "term": "clasp",
+          "heading": false
+        }
+      ],
+      "extract": "that it bisects. For example, the following cut path has weight λ1 + 2λ2: Recall that there is a natural partial ordering of the B2 weight lattice given by aλ1 + bλ2 ≻ (a −2)λ1 + (b + 1)λ2 (5) aλ1 + bλ2 ≻ (a + 2)λ1 + (b −2)λ2. (6) The clasped G2 spider has a more signiﬁcant diﬀerence. A cut path may contain a type “1” strand in its interior, and its weight is nλ1 + (k + k′)λ2, where n is the number of type “1”",
+      "extractCut": true
+    },
+    {
+      "id": "page-019",
+      "number": null,
+      "title": "Page 19",
+      "level": 1,
+      "pageStart": 19,
+      "pageEnd": 19,
+      "labelStart": "19",
+      "labelEnd": "19",
+      "words": 767,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "clasped web",
+          "heading": false
+        },
+        {
+          "term": "algebraic spider",
+          "heading": false
+        },
+        {
+          "term": "combinatorial spider",
+          "heading": false
+        },
+        {
+          "term": "web spaces",
+          "heading": false
+        },
+        {
+          "term": "hermitian adjoint",
+          "heading": false
+        },
+        {
+          "term": "unclasped",
+          "heading": false
+        },
+        {
+          "term": "internal clasp",
+          "heading": false
+        },
+        {
+          "term": "trivalent vertices",
+          "heading": false
+        }
+      ],
+      "extract": "are all 1-dimensional. When q = 1, and for each of A2, B2, and G2, there exists a morphism Φ from the unclasped combinatorial spider to the unclasped algebraic spider with the following property. If s a generator of the strand set, then Φ(s) = Vs, and if T is a trivalent vertex of some type, then Φ(T ) is a non-zero element in one of the above invariant spaces. We sketch the argument for the existence of Φ in the A2",
+      "extractCut": true
+    },
+    {
+      "id": "page-020",
+      "number": null,
+      "title": "Page 20",
+      "level": 1,
+      "pageStart": 20,
+      "pageEnd": 20,
+      "labelStart": "20",
+      "labelEnd": "20",
+      "words": 461,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "clasp sequences",
+          "heading": false
+        },
+        {
+          "term": "web spaces",
+          "heading": false
+        },
+        {
+          "term": "transverse strand",
+          "heading": false
+        },
+        {
+          "term": "cut path",
+          "heading": false
+        },
+        {
+          "term": "minimal cut",
+          "heading": false
+        },
+        {
+          "term": "inv",
+          "heading": false
+        },
+        {
+          "term": "unclasped",
+          "heading": false
+        },
+        {
+          "term": "clasped",
+          "heading": false
+        }
+      ],
+      "extract": "Proof: We assume the injectivity of Φ for unclasped web spaces, and we assume that w ∈B(st) is a basis web. Let λ be the weight of s, and let w′ be w with an internal clasp attached The tensor Φ(w) may be interpreted as a homomorphism, in particular as a composotion Vs →V (λ) →Vu →Vt, where u is the transverse strand type of a minimal cut path that separates s from t in w. By hypothesis, the weight of u is lower",
+      "extractCut": true
+    },
+    {
+      "id": "page-021",
+      "number": null,
+      "title": "Page 21",
+      "level": 1,
+      "pageStart": 21,
+      "pageEnd": 21,
+      "labelStart": "21",
+      "labelEnd": "21",
+      "words": 435,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "h-web attached",
+          "heading": false
+        },
+        {
+          "term": "cut path",
+          "heading": false
+        },
+        {
+          "term": "non-elliptic",
+          "heading": false
+        },
+        {
+          "term": "web",
+          "heading": false
+        },
+        {
+          "term": "clasps",
+          "heading": false
+        },
+        {
+          "term": "counterexample",
+          "heading": false
+        },
+        {
+          "term": "intersect",
+          "heading": false
+        }
+      ],
+      "extract": "on non-elliptic webs. If a web w connects p to q by a bare strand, h(w) is the same web with the orientation of the strand reversed: + − + + + + + − + + If there is an H-web attached at p and q, h(w) is w with the H-web removed: − + + + + + − + + + If there is no H-web, then h(w) is w with an H-web attached: + + − + + + + + − + It is easy to check that h(w) is non-elliptic if w is, and that h has an inverse. In",
+      "extractCut": true
+    },
+    {
+      "id": "page-022",
+      "number": null,
+      "title": "Page 22",
+      "level": 1,
+      "pageStart": 22,
+      "pageEnd": 22,
+      "labelStart": "22",
+      "labelEnd": "22",
+      "words": 358,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "smaller counterexample",
+          "heading": false
+        },
+        {
+          "term": "cut path",
+          "heading": false
+        },
+        {
+          "term": "exterior curvature",
+          "heading": false
+        },
+        {
+          "term": "minimal cut",
+          "heading": false
+        },
+        {
+          "term": "components meets",
+          "heading": false
+        },
+        {
+          "term": "single strand",
+          "heading": false
+        }
+      ],
+      "extract": "or β′; or α and β have comparable weight: β β′ α′ α β α x2 x1 = p q Third, w must be connected, for if one of its connected components meets α but not β, α is not a minimal cut path; if one of its components meets β but not α, it may be discarded to produce a smaller counterexample; and if all components meet both α and β, one of them is a smaller counterexample: β α Finally, if e1 and e2 are adjacent endpoints of",
+      "extractCut": true
+    },
+    {
+      "id": "page-023",
+      "number": null,
+      "title": "Page 23",
+      "level": 1,
+      "pageStart": 23,
+      "pageEnd": 23,
+      "labelStart": "23",
+      "labelEnd": "23",
+      "words": 497,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "web bounded",
+          "heading": false
+        },
+        {
+          "term": "basis web",
+          "heading": false
+        },
+        {
+          "term": "stair-step construction",
+          "heading": false
+        },
+        {
+          "term": "cut paths",
+          "heading": false
+        },
+        {
+          "term": "h-moves",
+          "heading": false
+        },
+        {
+          "term": "core",
+          "heading": false
+        },
+        {
+          "term": "webs",
+          "heading": false
+        },
+        {
+          "term": "same weight",
+          "heading": false
+        }
+      ],
+      "extract": "weight of the arc of β from p to q, for otherwise one path would provide a short-cut for the other and either α or β would not be minimal. Thus the path γ that follows the perimeter of α ∪β must also be minimal: c β α γ If we partially order cut paths by their distance from c, there is a unique maximal element. Given w as in Lemma 6.6, deﬁne the core of w relative to c to be the web w′ ∈B(Cc′) obtained by cutting",
+      "extractCut": true
+    },
+    {
+      "id": "page-024",
+      "number": null,
+      "title": "Page 24",
+      "level": 1,
+      "pageStart": 24,
+      "pageEnd": 24,
+      "labelStart": "24",
+      "labelEnd": "24",
+      "words": 574,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "segregated clasps",
+          "heading": false
+        },
+        {
+          "term": "basis web",
+          "heading": false
+        },
+        {
+          "term": "bare strand",
+          "heading": false
+        },
+        {
+          "term": "sign string",
+          "heading": false
+        },
+        {
+          "term": "cores",
+          "heading": false
+        },
+        {
+          "term": "curvature",
+          "heading": false
+        },
+        {
+          "term": "weight",
+          "heading": false
+        },
+        {
+          "term": "ﬂat",
+          "heading": false
+        }
+      ],
+      "extract": "Lemma 6.7. Let C be a sequence of clasps and let c be a clasp of weight λ. If w ∈B(C[c]), let f(w) be its core. Then the map f : B(C[c]) →B(C; λ) is a bijection. Using the above lemmas, we can prove Theorem 6.2: Proof: Let w1 ∈B(C; λ) and w2 ∈B(D; λ∗), and let c1 and c2 be the clasps of w1 and w2 of weight λ and λ∗. Then we can either extend w1 to a basis web in B(Cc∗ 2) or extend w2 to a basis web in B(Dc∗ 1) and",
+      "extractCut": true
+    },
+    {
+      "id": "page-025",
+      "number": null,
+      "title": "Page 25",
+      "level": 1,
+      "pageStart": 25,
+      "pageEnd": 25,
+      "labelStart": "25",
+      "labelEnd": "25",
+      "words": 525,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "clasp sequence",
+          "heading": false
+        },
+        {
+          "term": "grothendieck ring",
+          "heading": false
+        },
+        {
+          "term": "h-move",
+          "heading": false
+        },
+        {
+          "term": "h-web",
+          "heading": false
+        },
+        {
+          "term": "spider",
+          "heading": false
+        },
+        {
+          "term": "web",
+          "heading": false
+        },
+        {
+          "term": "weights",
+          "heading": false
+        },
+        {
+          "term": "vector spaces",
+          "heading": false
+        }
+      ],
+      "extract": "In the case of interest, e = [+]. In this case, w might consist entirely of bare strands, or it might have a component in the shape of a parallelogram or a trapezoid: c + d d + c These possibilities exactly match the restrictions on the weights of c and d. Finally, we prove Theorem 6.1: Proof: Let Λ+ be the set of all weights λ = aλ1 + bλ2 with a, b ∈Z≥0. Consider the abelian group Z[Λ+] of formal sums of elements",
+      "extractCut": true
+    },
+    {
+      "id": "page-026",
+      "number": null,
+      "title": "Page 26",
+      "level": 1,
+      "pageStart": 26,
+      "pageEnd": 26,
+      "labelStart": "26",
+      "labelEnd": "26",
+      "words": 474,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "segregated clasps",
+          "heading": false
+        },
+        {
+          "term": "reverse segregated",
+          "heading": false
+        },
+        {
+          "term": "h-web",
+          "heading": false
+        },
+        {
+          "term": "type strand",
+          "heading": false
+        },
+        {
+          "term": "h-move",
+          "heading": false
+        },
+        {
+          "term": "internal type",
+          "heading": false
+        },
+        {
+          "term": "type edge",
+          "heading": false
+        },
+        {
+          "term": "webs",
+          "heading": false
+        }
+      ],
+      "extract": "(G2 case) (7) If attaching an H-web would result in an elliptic face, then there are two alternatives: Either an H-web can be removed (possibly after introducing an internal type 2 strand by the above operations), or the two endpoints make a “Y”: or, in the G2 case, they make an “H” with only one type 2 strand: In each of these exceptional cases, the operation indicated is the H-move. The operation of cutting along",
+      "extractCut": true
+    },
+    {
+      "id": "page-027",
+      "number": null,
+      "title": "Page 27",
+      "level": 1,
+      "pageStart": 27,
+      "pageEnd": 27,
+      "labelStart": "27",
+      "labelEnd": "27",
+      "words": 640,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "clasped web",
+          "heading": false
+        },
+        {
+          "term": "smaller counterexample",
+          "heading": false
+        },
+        {
+          "term": "web space",
+          "heading": false
+        },
+        {
+          "term": "s1s",
+          "heading": false
+        },
+        {
+          "term": "clasps",
+          "heading": false
+        },
+        {
+          "term": "segregated",
+          "heading": false
+        },
+        {
+          "term": "cut path",
+          "heading": false
+        },
+        {
+          "term": "minimal cut",
+          "heading": false
+        }
+      ],
+      "extract": "Finally, in the G2 spider, unlike in the A2 and B2 spiders, web with a partly convex clasp does not necessarily vanish in the clasped web space W([s1][s2] . . . [sn]). Recall that the clasped web space is deﬁned as the subspace of the unclasped web space W(s1s2 . . . sn) spanned by non-elliptic webs with non-convex clasps and no internal type 2 edges, and that there is also a kernel I([s1][s2] . . . [sn]) spanned by",
+      "extractCut": true
+    },
+    {
+      "id": "page-028",
+      "number": null,
+      "title": "Page 28",
+      "level": 1,
+      "pageStart": 28,
+      "pageEnd": 28,
+      "labelStart": "28",
+      "labelEnd": "28",
+      "words": 460,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rank spiders",
+          "heading": false
+        },
+        {
+          "term": "web spaces",
+          "heading": false
+        },
+        {
+          "term": "canonical bases",
+          "heading": false
+        },
+        {
+          "term": "combinatorial rank",
+          "heading": false
+        },
+        {
+          "term": "higher rank",
+          "heading": false
+        },
+        {
+          "term": "clasp",
+          "heading": false
+        },
+        {
+          "term": "higher-rank",
+          "heading": false
+        },
+        {
+          "term": "yamada",
+          "heading": false
+        }
+      ],
+      "extract": "contradiction: s t w ≤120 ≤120 ≤60 By Lemma 7.1, if a web w ∈W(ss∗) annihilates any “U” or “Y”, it satisﬁes the annihilation axiom of a clasp. Moreover, among terms in w, only βs (the web consisting solely of parallel strands) has the weight of s as its cut weight. Therefore all other terms are annihilated by such w, and the annihilation property implies that w is an idempotent under concatenation if the coeﬃcient",
+      "extractCut": true
+    },
+    {
+      "id": "page-029",
+      "number": null,
+      "title": "Page 29",
+      "level": 1,
+      "pageStart": 29,
+      "pageEnd": 29,
+      "labelStart": "29",
+      "labelEnd": "29",
+      "words": 325,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tetrahedron symbol",
+          "heading": false
+        },
+        {
+          "term": "four webs",
+          "heading": false
+        },
+        {
+          "term": "web",
+          "heading": false
+        },
+        {
+          "term": "spider",
+          "heading": false
+        },
+        {
+          "term": "link invariants",
+          "heading": false
+        },
+        {
+          "term": "rank",
+          "heading": false
+        },
+        {
+          "term": "computer",
+          "heading": false
+        },
+        {
+          "term": "rules",
+          "heading": false
+        }
+      ],
+      "extract": "8.2. Generalized 6j symbols. Given four webs w1, w2, w3, and w4 and six clasps c12, c13, c14, c23, c24, and c34 in some spider, their tetrahedron symbol is deﬁned as the value of the compound web w1 w2 w3 w4 c12 c13 c14 c23 c34 c24 provided that the four webs wi are members of the appropriate clasped web spaces. The tetrahedron symbol is closely related to the 6j symbol, which expresses the change of basis from M",
+      "extractCut": true
+    },
+    {
+      "id": "page-030",
+      "number": null,
+      "title": "Page 30",
+      "level": 1,
+      "pageStart": 30,
+      "pageEnd": 30,
+      "labelStart": "30",
+      "labelEnd": "30",
+      "words": 95,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tangle",
+          "heading": false
+        },
+        {
+          "term": "spider",
+          "heading": false
+        },
+        {
+          "term": "leads",
+          "heading": false
+        }
+      ],
+      "extract": "and c: a b c We recall some basic identities in the A1 spider: = −q1/2 −q−1/2 = −q1/4 −q−1/4 = q3/4 The tangle a is a right-handed crossing. Its expansion leads to an expansion of the tangle b: = −q1/4 −q−1/4 = (1 −q) + q−1/2 which leads to an expansion of tangle c: = (1 −q) + q−1/2 = (q5/4 −q1/4) + (q3/4 −q−1/4 + q−5/4) which leads to the evaluation of the entire knot projection: = (q5/4 −q1/4) + (q3/4 −q−1/4 +",
+      "extractCut": true
+    },
+    {
+      "id": "page-031",
+      "number": null,
+      "title": "Page 31",
+      "level": 1,
+      "pageStart": 31,
+      "pageEnd": 31,
+      "labelStart": "31",
+      "labelEnd": "31",
+      "words": 492,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "clasped cabling",
+          "heading": false
+        },
+        {
+          "term": "basis web",
+          "heading": false
+        },
+        {
+          "term": "unclasped",
+          "heading": false
+        },
+        {
+          "term": "spiders",
+          "heading": false
+        },
+        {
+          "term": "enumerative",
+          "heading": false
+        },
+        {
+          "term": "generating function",
+          "heading": false
+        },
+        {
+          "term": "six",
+          "heading": false
+        },
+        {
+          "term": "star",
+          "heading": false
+        }
+      ],
+      "extract": "Given a knot K and a clasp c in one of the combinatorial spiders presented here, consider the clasped cabling of K. I.e., replace the strand of K by several strands tied together with c, for example: (9) The value of a web such as the one in Figure (9) is also a regular isotopy invariant of K; it is the Reshetikhin- Turaev ribbon graph invariant of K colored by an irreducible representation whose weight is the",
+      "extractCut": true
+    },
+    {
+      "id": "page-032",
+      "number": null,
+      "title": "Page 32",
+      "level": 1,
+      "pageStart": 32,
+      "pageEnd": 32,
+      "labelStart": "32",
+      "labelEnd": "32",
+      "words": 581,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "h-maps",
+          "heading": false
+        },
+        {
+          "term": "sign string",
+          "heading": false
+        },
+        {
+          "term": "basis webs",
+          "heading": false
+        },
+        {
+          "term": "children",
+          "heading": false
+        },
+        {
+          "term": "kauﬀman",
+          "heading": false
+        },
+        {
+          "term": "canonical bases",
+          "heading": false
+        },
+        {
+          "term": "math",
+          "heading": false
+        },
+        {
+          "term": "adjacent",
+          "heading": false
+        }
+      ],
+      "extract": "the adjacent components other than the parent, if there is one. The children of each component are ordered going counterclockwise, with the distiguished boundary point separating the ﬁrst and last children of the root. Equation (8.1) is the usual generating function for ordered trees [3, p. 11-12]. The sequence {bn} is easy to compute using character theory. Thus, Theorem 8.1 produces a fast algorithm for computing",
+      "extractCut": true
+    },
+    {
+      "id": "page-033",
+      "number": null,
+      "title": "Page 33",
+      "level": 1,
+      "pageStart": 33,
+      "pageEnd": 33,
+      "labelStart": "33",
+      "labelEnd": "33",
+      "words": 199,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "personal communication",
+          "heading": false
+        },
+        {
+          "term": "ftp",
+          "heading": false
+        },
+        {
+          "term": "yale",
+          "heading": false
+        },
+        {
+          "term": "percolation",
+          "heading": false
+        },
+        {
+          "term": "pages",
+          "heading": false
+        },
+        {
+          "term": "math",
+          "heading": false
+        },
+        {
+          "term": "tableaux",
+          "heading": false
+        }
+      ],
+      "extract": "[16] T. Ohtsuki and S. Yamada. Quantum su(3) invariants via linear skein theory. Preprint, 1995. [17] N. Yu. Reshetikhin and V. G. Turaev. Ribbon graphs and their invariants derived from quantum groups. Comm. Math. Phys., 127:1–26, 1990. [18] G. Rumer, E. Teller, and H. Weyl. Eine f¨ur die Valenztheorie geeignete Basis der binaren Vektorinvarianten. Nachr. Ges. Wiss. gottingen Math.-Phys. Kl., pages 499–504, 1932.",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "clasped web",
+      "heading": false
+    },
+    {
+      "term": "clasped spider",
+      "heading": false
+    },
+    {
+      "term": "unclasped web",
+      "heading": false
+    },
+    {
+      "term": "basis web",
+      "heading": false
+    },
+    {
+      "term": "web spaces",
+      "heading": false
+    },
+    {
+      "term": "compound web",
+      "heading": false
+    },
+    {
+      "term": "empty web",
+      "heading": false
+    },
+    {
+      "term": "spider operations",
+      "heading": false
+    },
+    {
+      "term": "web principle",
+      "heading": false
+    },
+    {
+      "term": "web depends",
+      "heading": false
+    },
+    {
+      "term": "web bounded",
+      "heading": false
+    },
+    {
+      "term": "combinatorial spider",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 20,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "21",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 22,
+      "label": "22",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 23,
+      "label": "23",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 24,
+      "label": "24",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 25,
+      "label": "25",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 26,
+      "label": "26",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 27,
+      "label": "27",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 28,
+      "label": "28",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 29,
+      "label": "29",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 30,
+      "label": "30",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 31,
+      "label": "31",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 32,
+      "label": "32",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 33,
+      "label": "33",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "not-extracted",
+      "note": "split one section per page; no contents was trusted"
+    },
+    {
+      "kind": "sections",
+      "state": "partial",
+      "count": 33,
+      "note": "one per page, not by heading"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p32); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 33 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-q-alg-9712003v1"
+  }
+}

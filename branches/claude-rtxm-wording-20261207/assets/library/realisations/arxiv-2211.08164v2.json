@@ -1,0 +1,75 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2211.08164v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-2211.08164v2#theorem:2",
+   "kind": "theorem",
+   "number": "2",
+   "rung": "stated",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface/ReyesCaroccaWeierstrass.lean",
+      "line": 190
+     },
+     "package": "qou",
+     "module": "QOU.BringsSurface.ReyesCaroccaWeierstrass",
+     "href": "en/lean/qou/#/m/QOU.BringsSurface.ReyesCaroccaWeierstrass/QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2",
+     "description": {
+      "layer": "L2",
+      "text": "**Reyes-Carocca, Theorem 2** (named hypothesis). For every compact Riemann surface of genus\n`g > 2`: `Aut(X)` is transitive on the Weierstrass points and they are simple iff `g = 4` and\n`X ≅` Bring's curve, or `g = 3` and `X ≅ 𝒞_t` for an admissible `t ≠ 0, 3`."
+     },
+     "usedBy": [
+      {
+       "label": "ex:chi-minus-six-derivation",
+       "title": "$\\\\chi_{\\\\mathrm{eu}}(M_0) = -6$: the derivation chain",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/brings-surface/chi-minus-six-chain.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#ex:chi-minus-six-derivation"
+      }
+     ]
+    }
+   ],
+   "pages": "6-7",
+   "section": "Simple Weierstrass points",
+   "sectionFile": "sections/sec-003-4-simple-weierstrass-points.md",
+   "block": "thm-sec-003-01",
+   "excerpt": {
+    "text": "There is a transitive action on the Weierstrass points on a compact Riemann surface X of genus g > 2 and the Weierstrass points are simple if and only if one of the following statements holds. (1) g = 4 and X is isomorphic to Bring’s curve. (2) g = 3 and X ∈K3 is isomorphic Ct for some t diﬀerent from 0 and 3. RIEMANN SURFACES WITH TRANSITIVE ACTION ON WEIERSTRASS POINTS The theorem above answers ",
+    "truncated": true,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-2211.08164v2/theorem-2.png",
+    "page": 6,
+    "width": 956,
+    "height": 331,
+    "truncated": false,
+    "context": [
+     5,
+     0
+    ],
+    "marked": true
+   }
+  }
+ ],
+ "source": {
+  "title": "INFINITELY MANY RIEMANN SURFACES WITH A TRANSITIVE ACTION ON THE WEIERSTRASS POINTS",
+  "reference": "reyescarocca2022",
+  "authors": [
+   "Sebastián Reyes-Carocca",
+   "Pietro Speziali"
+  ],
+  "issued": "2022",
+  "url": "https://arxiv.org/abs/2211.08164"
+ }
+}

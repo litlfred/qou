@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:incompleteness-horizon</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-incompleteness-horizon",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:incompleteness-horizon",
+  "kind": "remark",
+  "title": "Incompleteness as degree-$0$ opacity: the Turing--Gödel--horizon triangle",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-incompleteness-implies-horizon",
+    "papers/quantum-observable-universe/blocks/rem-aether-computation",
+    "papers/quantum-observable-universe/blocks/def-computational-horizon",
+    "papers/quantum-observable-universe/blocks/def-jet-horizon"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-incompleteness-implies-horizon",
+  "cites": [
+    "references/goedel1931",
+    "references/turing1936",
+    "references/hawking1975"
+  ],
+  "tags": [
+    "incompleteness",
+    "goedel",
+    "turing-completeness",
+    "computational-horizon",
+    "jet-horizon",
+    "black-hole",
+    "information-paradox",
+    "degree-0-opacity"
+  ],
+  "text": "incompleteness-horizon.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-incompleteness-horizon/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:incompleteness-horizon</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-incompleteness-horizon</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:incompleteness-horizon">en/quantum-observable-universe/#rem:incompleteness-horizon</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Incompleteness as degree-<code class="language-math math-inline">0</code> opacity: the Turing--Gödel--horizon triangle.</strong> The QOU is Turing-complete: every finite computation encodes as a braid, every braid closes to a link, and the Skein polynomial acts as the output (<a href="../../../../../en/quantum-observable-universe/#rem:skein-turing-machine">Skein Turing machine</a>). By Gödel's first incompleteness theorem <span class="cite" data-keys="goedel1931">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/goedel1931/">Gödel 1931</a>]</span>, any consistent formal system expressive enough to encode its own arithmetic contains true statements that evade finite derivation. Turing's reformulation <span class="cite" data-keys="turing1936">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/turing1936/">Turing 1936</a>]</span> sharpens this: decision problems exist whose halting behaviour no finite algorithm can determine.</p>
+<p>In the QOU, Turing completeness, Gödel incompleteness, and black hole information loss are not independent. They arise as three projections of a single algebraic phenomenon: <strong>the vanishing of degree-<code class="language-math math-inline">0</code> sections</strong>.</p>
+<p><strong>The triangle.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vertex</th>
+<th>Statement</th>
+<th>Algebraic form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turing completeness</td>
+<td>Every computable function is a finite braid</td>
+<td>Sections factoring through finite <code class="language-math math-inline">\beta \in B_n</code> span <code class="language-math math-inline">\Gamma_{\mathrm{fin}}(\mathcal{S}, A_0)</code></td>
+</tr>
+<tr>
+<td>Gödel incompleteness</td>
+<td>There exist true statements unprovable by finite derivation</td>
+<td><code class="language-math math-inline">\Gamma(\mathcal{S}, A_0) \supsetneq \Gamma_{\mathrm{fin}}(\mathcal{S}, A_0)</code>: the full section space strictly contains the computable fragment</td>
+</tr>
+<tr>
+<td>Black hole information loss</td>
+<td>Degree-<code class="language-math math-inline">0</code> data cannot cross the horizon</td>
+<td><code class="language-math math-inline">\Gamma(\mathcal{H}, A_0) = 0</code>: degree-<code class="language-math math-inline">0</code> sections vanish on <code class="language-math math-inline">\mathcal{H}</code></td>
+</tr>
+</tbody>
+</table>
+<p>These three vertices share a common mechanism: the categorical distinction between degree-<code class="language-math math-inline">0</code> data (the answer, truth value, or particle identity) and degree <code class="language-math math-inline">\geq 1</code> data (the witness, proof sketch, or thermal radiation).</p>
+<p><strong>Incompleteness is horizon non-emptiness.</strong></p>
+<p>A section <code class="language-math math-inline">E \in \Gamma(\mathcal{S}, A_0)</code> that does not factor through any finite braid (<a href="../../../../../en/quantum-observable-universe/#rem:skein-turing-machine">non-computable bundles</a>) constitutes a degree-<code class="language-math math-inline">0</code> truth that no finite computation can yield. It acts as a Gödelian sentence. The locus of all such sections is precisely the computational horizon <code class="language-math math-inline">\mathcal{H}_c = V(\mathfrak{h}_c)</code> (<a href="../../../../../en/quantum-observable-universe/#def:computational-horizon">computational horizon</a>). This horizon defines the frontier of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-polynomial-observable-subcategory">polynomial observable subcategory</a> <code class="language-math math-inline">\mathcal{R}^{\circ}</code>:</p>
+<pre><code class="language-math math-display">  \text{G\"{o}del sentence}
+  \;\;\longleftrightarrow\;\;
+  E \in \Gamma(\mathcal{S}, A_0) \setminus
+    \Gamma_{\mathrm{fin}}(\mathcal{S}, A_0)
+  \;\;\longleftrightarrow\;\;
+  E\big|_{\mathcal{H}_c} = 0.</code></pre>
+<p>A true-but-unprovable statement thus functions as a degree-<code class="language-math math-inline">0</code> section that vanishes on the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-computational-boundary">computational boundary</a>. It persists in the full algebra but remains invisible to any polynomial-time observer.</p>
+<p><strong>The physical horizon as incompleteness.</strong></p>
+<p>The jet horizon <code class="language-math math-inline">\mathcal{H} = V(\mathfrak{h})</code> (<a href="../../../../../en/quantum-observable-universe/#def:jet-horizon">jet horizon</a>) enforces identical opacity for physical observers. The Bekenstein--Hawking entropy counts independent degree <code class="language-math math-inline">\geq 1</code> sections on <code class="language-math math-inline">\mathcal{H}</code> (<a href="../../../../../en/quantum-observable-universe/#rem:hawking-radiation">Hawking radiation</a>). It counts no degree-<code class="language-math math-inline">0</code> data, because none survives. An observer outside a black hole occupies the exact position of a Turing machine confronting a Gödelian sentence: degree <code class="language-math math-inline">\geq 1</code> evidence (witnesses, thermal radiation) leaks across the boundary, but the degree-<code class="language-math math-inline">0</code> truth (the answer, the particle identity) remains formally inaccessible.</p>
+<p>The information paradox <span class="cite" data-keys="hawking1975">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hawking1975/">Hawking 1975</a>]</span> asks whether information is lost or merely hidden. In the incompleteness framing, the answer is structural:</p>
+<ul>
+<li>The information exists (the section resides in <code class="language-math math-inline">\Gamma(\mathcal{S}, A_0)</code>).</li>
+<li>It cannot be extracted by any finite computation from outside the horizon (it vanishes on <code class="language-math math-inline">\mathcal{H}</code> or <code class="language-math math-inline">\mathcal{H}_c</code>).</li>
+<li>It can be partially witnessed via degree <code class="language-math math-inline">\geq 1</code> leakage (Hawking quanta, NP witnesses).</li>
+</ul>
+<p>The information is neither "lost" nor "preserved" operationally. It is incomplete. The system is expressive enough to state the truth, but lacks the strength to derive it from the accessible side of the boundary.</p>
+<p><strong>Self-reference and the necessity of horizons.</strong></p>
+<p>Gödel's theorem requires self-reference: the system must encode statements about itself. The QOU meets this requirement via Turing completeness; the Skein-braid encoding empowers the universe to simulate its own dynamics. Self-reference exacts a cost: any system modeling itself must contain true-but-inaccessible states. These states form the horizon.</p>
+<p>The argument is linear:</p>
+<ol>
+<li>The QOU is Turing-complete (<code class="language-math math-inline">q \neq 1</code> suffices: <a href="../../../../../en/quantum-observable-universe/#rem:aether-computation">aether computation</a>).</li>
+<li>It can therefore encode self-referential statements (programs analysing their own Skein polynomials).</li>
+<li>By Gödel--Turing, degree-<code class="language-math math-inline">0</code> sections exist that no finite braid produces.</li>
+<li>These sections populate the computational horizon <code class="language-math math-inline">\mathcal{H}_c</code>.</li>
+<li>The computational horizon mirrors the vanishing structure of the <a href="../../../../../en/quantum-observable-universe/#def:jet-horizon">jet horizon</a>.</li>
+<li>Therefore, a Turing-complete universe necessarily manifests horizons.</li>
+</ol>
+<p>The black hole is not an accident of general relativity: it follows from any universe expressive enough to encode arithmetic. Any universe with <code class="language-math math-inline">q \neq 1</code> — where Toffoli gates carry non-zero amplitude — must host regions where degree-<code class="language-math math-inline">0</code> truth remains inaccessible.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/incompleteness-horizon.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/incompleteness-horizon.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:incompleteness-horizon</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Incompleteness as degree-$0$ opacity: the Turing--Gödel--horizon triangle</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-incompleteness-implies-horizon</li><li>papers/quantum-observable-universe/blocks/rem-aether-computation</li><li>papers/quantum-observable-universe/blocks/def-computational-horizon</li><li>papers/quantum-observable-universe/blocks/def-jet-horizon</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-incompleteness-implies-horizon</dd>
+<dt>cites</dt><dd><ul><li>references/goedel1931</li><li>references/turing1936</li><li>references/hawking1975</li></ul></dd>
+<dt>tags</dt><dd><ul><li>incompleteness</li><li>goedel</li><li>turing-completeness</li><li>computational-horizon</li><li>jet-horizon</li><li>black-hole</li><li>information-paradox</li><li>degree-0-opacity</li></ul></dd>
+<dt>text</dt><dd>incompleteness-horizon.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-v6oz",
+  "dcterms:title": "Task5: close m_K/m_π EM-factor truncation-honesty gap — derive (3q²−1)/2q² or re-scope 47 ppb as truncation-dependent",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T20:13:22Z",
+  "dcterms:modified": "2026-11-15T13:30:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-3l2l/",
+    "dcterms:identifier": "qou-3l2l",
+    "dcterms:title": "alpha_em chain (and the m_K/m_pi meson leg)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v6oz--task5-close-m-km-%CF%80-em-factor-truncation-honesty-g.md"
+  },
+  "dcterms:description": "---\n\n## DISSOLVED, then LANDED 2026-08-22 (PR #5467)\n\nThis bean asked to *\"derive (3q²−1)/2q² or re-scope 47 ppb as\ntruncation-dependent\"*. Created 2026-08-08 — one day before the owner\nruled, on **2026-08-09**, that the EM factor is the full series\n`1 + log(1+ℏ_q)` and that the truncation is a fit. `docs/precision-goals.md`\nrecords the question as *\"dissolved rather than answered — it is not the\nphysical object, it was where the series happened to be stopped\"*.\n\nThe ruling never reached any producer. It has now: the dashboard, the\nproducer, `docs/observable-sector-tracker.md` and\n`prop:meson-em-sinh-closed-form` all carry the full series, at 51.48 ppb\nagainst a 263.6 ppb target (5.1× margin, scorecard unchanged at 1/5).\n\nNeither branch of this bean's ask applies any more: `(3q²−1)/(2q²)` did\nnot need deriving, it needed removing, and the ppb figure did not need\nre-scoping as truncation-dependent because the truncation is gone.\n\n## 2026-11-15 closed (owner card, E3 bean triage)\n\nVerified done against main 0d4e4a005: Dissolved by the 2026-08-09 owner ruling and landed in PR #5467 (merged 2026-08-23); computations/meson_em_sinh_closed_form.py carries the full series 1 + log(1+h_q). Not an open conjecture."
+}

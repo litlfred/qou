@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0sc0",
+  "dcterms:title": "GAP: specht_finrank_eq_numSYT (SpechtStandardBasis.lean:125) fails - 'unsolved goals' + 'failed to synthesize' on Module.finrank_eq_nat_card_basis ... rfl. NOT an LWC-2 namespace strip; proof-level/Mathlib-API break. Blocks JucysMurphy, SnWedderburnPartitionBridge, OVTopAssembly, RSKBurnsideDischarge (all fail only transitively). RSKBurnsideDischarge is the RSK side of the burnside discharge, so this is on the burnside critical path.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T23:43:11Z",
+  "dcterms:modified": "2026-08-07T23:57:30Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0sc0--gap-specht-finrank-eq-numsyt-spechtstandardbasisle.md"
+  },
+  "dcterms:description": ""
+}

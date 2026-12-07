@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roth's theorem step 4: the numeric inequality and the shared parameter record (qou-ujl8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ujl8",
+  "dcterms:title": "Roth's theorem step 4: the numeric inequality and the shared parameter record",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T06:35:01Z",
+  "dcterms:modified": "2026-08-30T06:44:19Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ujl8--roths-theorem-step-4-the-numeric-inequality-and-th.md"
+  },
+  "dcterms:description": "Steps 1, 2 and 3 all now end at the same place: an inequality between explicit constants. This\nbean is that inequality, plus the parameter record the three should share instead of each\ninventing its own normalisation.\n\nTHE INEQUALITY, verbatim from le_index_rational_of_taylor's last hypothesis (RothIndexGap):\n\n  (box)^2 * H * (2B)^{sum r_h} * 2^{sum r_h} * exp(-K(mu - nu))  <  1 / prod_h q_h^{r_h}\n\nwith box = prod_h (r_h + 1). Taking logs and writing prod_h q_h^{r_h} = exp(sum_h r_h log q_h),\nand using the normalisation r_h log q_h ~ L (so sum_h r_h log q_h ~ mL and K = (2+delta) L):\n\n  log(box^2 H (2B)^{sum r} 2^{sum r}) + mL  <  (2+delta) L (mu - nu).\n\nStep 1 supplies mu ~ m(1/2 - eps) and H via auxHeightBound; step 3 (Roth's Lemma, via\nindex_le_rothBound) supplies nu ~ eps. So the right side is ~ (2+delta) L m (1/2 - 2eps), which\nbeats mL for delta > 0 once eps is small -- that IS Roth's inequality, and the m in\ncard_lt_card_idxBox_of_eps is what makes it available.\n\nWHAT TO BUILD.\n1. A parameter record carrying m, eps, delta, r, q, L, K, mu, nu with the relations between them\n   (r_h log q_h ~ L, K = (2+delta) L, mu = m(1/2 - eps), the growth clause). RothGammaProducer\n   already builds half of this for Gamma_m's clauses and should be retargeted onto it rather than\n   kept separate -- two normalisations for one ladder is how correction 26 got in.\n2. The inequality itself, discharged from the record.\n3. The contradiction: step 2 gives nu <= index at the rational point, step 3 gives\n   index <= rothBound < nu. Both are already proved; only the arithmetic of composing them at\n   the record's parameters is missing.\n\nChild of qou-br3w. Blocked on nothing.\n\n## 2026-08-30 -- the collision is built; the record is not, and here is why\n\nQOU/Mathlib/RothContradiction.lean, nine declarations, all axiom-clean, .olean deleted first,\nregistered in QOU.lean.\n\nITEM 3 (the contradiction) IS DONE.\n  * false_of_le_index_of_rothBound -- the collision itself: a lower bound nu and Roth's Lemma's\n    upper bound cannot both hold once c_m^{2^{m-1}} (p/q) drops below nu^{2^{m-1}}.\n  * roth_contradiction -- steps 2 and 3 in one place, with both hypothesis lists composed.\n\nWHAT COMPOSING THEM FOUND -- and a correction to my own first report of it.\n\nI first wrote, in the module header, the bean and the commit message, that composing the two steps\n\"surfaced three mismatches\": algebraMap Z Q against Int.castRingHom Q, kappa against p_h/q_h, and\nGamma_m's ratio parameters p,q against the numerators and denominators of the approximations.\nThat was an over-claim and it is now corrected in place.\n\nI tested it rather than leaving it asserted: deleting the rewrite that bridged algebraMap and\nInt.castRingHom and rebuilding shows the file STILL COMPILES. The two unify definitionally; there\nwas no mismatch and the rewrite was not load-bearing. It has been removed and algebraMap_int_rat\nkept as a recorded check with the correction in its docstring. The kappa \"mismatch\" was likewise\nnot one -- I wrote roth_contradiction's hypothesis as InRothFracSet Hh (fun h => p_h/q_h), forcing\nthe two to agree by construction rather than discovering anything. The p,q overloading is a real\ntrap for a reader and was navigated by naming step 2's data pn, qd, but nothing about it failed.\n\nTHE HONEST REPORT is that the two halves fit as they stood. That is the good outcome, and it is\nworth stating as an outcome rather than dressed up as a discovery. The reason the expectation was\nthe opposite is correction 26, which WAS a pair of halves each correct that did not compose;\ncomposing early remains the cheapest defence, and this time it found nothing to fix.\n\nITEM 2 (the inequality) IS HALF DONE, deliberately.\n  * mul_exp_neg_lt_one_div converts step 2's multiplicative hypothesis\n    taylorConst * e^{-K(mu-nu)} < prod_h q_h^{-r_h} into the additive form\n    log(taylorConst) + sum_h r_h log q_h < K(mu - nu), which is Roth's inequality as it is\n    stated in prose. le_index_rational_of_log is step 2 in that form. Both forms are kept: the\n    multiplicative one is what the estimate hands over, the additive one is what a parameter\n    choice is checked against.\n  * log_taylorConst decomposes the left side into its four named costs: 2 log(box) + log H +\n    sum_r log(2B) + sum_r log 2.\n\nAND THAT DECOMPOSITION CHANGES THE RECORD'S SPEC. Every term on the left except log H scales with\nsum_h r_h. So the normalisation CANNOT BE ONE-SIDED: r_h log q_h >= L bounds the right side from\nbelow but leaves sum_h r_h log q_h on the left unbounded above. A record carrying only the lower\nbound -- which is what I described when I opened this bean, and what RothGammaProducer's growth\nclause supplies -- cannot discharge the inequality. It needs L <= r_h log q_h <= L'. Found by\nwriting the decomposition, not by assuming it.\n\nITEM 1 (the record) NOT BUILT, on purpose. A record with one consumer is speculative structure,\nand roth_contradiction's hypothesis list is the specification such a record has to meet -- now\nincluding the two-sided normalisation above. It earns its place when RothGammaProducer is\nretargeted onto it, which is the next step here.\n\nSATISFIABILITY CHECKED, and note this is not the usual vacuity check. roth_contradiction concludes\nFalse, so its hypotheses are SUPPOSED to be jointly unsatisfiable; vacuity is not the risk. The\nrisk is that some STRUCTURAL subset is already inconsistent, making the theorem true for reasons\nhaving nothing to do with Roth. roth_contradiction_at_witness rules that out by supplying every\nstructural argument at the index_le_rothBound_witness parameters (m = 2, p = q = 1, F = 10, a = 1,\nr = (1,1), H = (1024,1024), P = 1, kappa = 1024, alpha = 1024, G = 0), leaving exactly the two\nnumeric conditions.\n\nWHAT THAT WITNESS DOES NOT SHOW: the collision does not fire there. At mu = nu = 0 both remaining\nhypotheses are false -- and they must be false somewhere, or False would follow from satisfiable\nhypotheses. Both holding at once needs mu ~ m(1/2 - eps) from step 1 and K ~ (2+delta)L from an\napproximation exponent above 2. That is Roth's inequality itself and is what the record has to\ndeliver; no small witness can exhibit it.\n\n## 2026-08-30 -- the record is not needed: rothDegrees was already two-sided\n\nQOU/Mathlib/RothNormalisation.lean, six declarations, all axiom-clean, .olean deleted first,\nregistered in QOU.lean.\n\nTHE FINDING. Last entry concluded that a one-sided normalisation cannot discharge step 4's\ninequality and that the record must carry L <= r_h log q_h <= L'. I expected that to be a NEW\nobligation on whatever supplies the degrees. It is not. rothDegrees H N h is log_{H_h} N (plus one\noff the first coordinate), and rothDegrees_log_bounds proves\n\n    log N - log H_h  <=  r_h log H_h  <=  log N + log H_h\n\nfor every h -- the two-sided normalisation, with L = log N - max_h log H_h and\nL' = log N + max_h log H_h. Gamma_m's growth clause consumes the lower half; step 4's inequality\nneeds both; they are the SAME construction. So the worry that opened this bean -- two\nnormalisations for one ladder, the shape correction 26 had -- was unfounded. The fix is to record\nthat they coincide, not to introduce a record reconciling them.\n\nITEM 1 (the record) IS THEREFORE SCRAPPED, with two reasons rather than one:\n  * there is nothing to reconcile, per the above;\n  * a structure : Prop carrier is exactly taxonomy row 19, which I opened myself: such carriers\n    are invisible to every detector in the 17-detector suite, so a false or over-strong clause\n    inside one goes unflagged. With a single consumer the packaging buys nothing and re-creates\n    the blind spot I documented.\nThe normalisation stays as explicit hypotheses.\n\nITEM 2 (the inequality) IS DONE, reduced to checkable conditions.\n  * log_taylorConst_le -- the polynomial's total size is at most theta * sum_h r_h log q_h from\n    ONE per-coordinate condition, 2 + c_H + log(4B) <= theta log q_h. That is Roth's \"choose the\n    q_h large\" in exactly the form the estimate consumes.\n  * log_condition_of_cost -- closes the additive inequality against (1+theta) m L' < K(mu-nu).\n  * roth_contradiction_of_normalisation -- step 4 with its additive hypothesis replaced by data a\n    parameter choice can be checked against.\n\nWHAT DOES NOT TRANSFER, and this is the one asymmetry worth carrying forward. Step 4 wants bounds\non r_h log q_h; rothDegrees is built from the HEIGHTS H_h = max(|p_h|, q_h). The UPPER half\ntransfers free because q_h <= H_h (rothDegrees_log_bounds_den). The LOWER half does not: H_h <= q_h\nfails whenever the numerator dominates. height_le_den identifies exactly what recovers it --\n|p_h| <= q_h -- and proves it, including the wrinkle that it is the REDUCED fraction's height\n(2/4 has height 2, not 4), so it is an inequality and not the equality H_h = q_h one expects.\nIn Roth's setting |p_h| <= q_h is the harmless consequence of approximating a number of absolute\nvalue at most 1, but it is a hypothesis on the approximations and not a consequence of the degrees.\n\nSTILL NOT SHOWN, unchanged and now argued rather than asserted: the collision does not fire at\nany small witness. I checked why. With alpha = 0 and beta_h = 1/q_h the approximation exponent is\n1, so K <= L and hlog needs (1+theta) m L' < L(mu - nu) -- impossible for mu <= m and theta,nu >= 0.\nMore generally ANY rational alpha = a/b has |p/q - a/b| >= 1/(qb), capping the exponent at\n1 + log b / log q, so K stays at or below L up to a bounded factor. Roth needs exponent 2 + delta,\nwhich forces alpha irrational, and certifying an index at an irrational alpha is step 1's\nnon-constructive Siegel argument. A firing witness is not reachable by construction, not merely\nexpensive.\n\n## 2026-08-30 -- item 2 finished: \"take m large\", and what it costs\n\nslack_pos / exists_m_of_slack / hfin_of_large finish the discharge. Substituting the standard\nrelations K = (2+delta)L, L' = (1+eta)L, mu = m(1/2 - eps) turns the last inequality into\n\n    (2+delta) nu  <  m * [ (2+delta)(1/2 - eps) - (1+theta)(1+eta) ],\n\nso everything hinges on the bracket, and slack_pos says exactly when it is positive:\n\n    (2+delta) eps + theta + eta + theta*eta  <  delta/2.\n\nTHE APPROXIMATION EXCESS delta/2 PAYS FOR ALL THREE SLACKS, and they are of different origin:\neps is how far step 1's index falls short of m/2; eta is how far the normalisation is from exact;\ntheta is the auxiliary polynomial's share of the denominators' size. Only after the bracket is\npositive is m free, and exists_m_of_slack is then pure Archimedes -- the ONE place in the whole\ntheorem where \"sufficiently large\" is used for its Archimedean content rather than as shorthand\nfor a counting bound.\n\nWriting it out is what made the four constants comparable. Before it eta had no budget at all: it\nentered only when rothDegrees turned out to be two-sided, and nothing said how tight the two sides\nhad to be relative to delta. Now delta/2 pays for it, explicitly.\n\nexists_m_of_slack was written with 0 <= nu; the linter reported it unused and it is -- exists_nat_gt\ndoes not care. Stronger statement kept.\n\n## Summary of Changes\n\nQOU/Mathlib/RothContradiction.lean (9 declarations) and QOU/Mathlib/RothNormalisation.lean\n(9 declarations), all axiom-clean [propext, Classical.choice, Quot.sound], each built with the\n.olean deleted first, both registered in QOU.lean.\n\n  * ITEM 3 (the contradiction) -- false_of_le_index_of_rothBound and roth_contradiction. Steps 2\n    and 3 bound the same index from below and above; the collision is where Roth's theorem is.\n    Composing them surfaced no interface mismatches; my first report said it had, and that was\n    tested and corrected in place.\n  * ITEM 2 (the inequality) -- mul_exp_neg_lt_one_div gives the additive form, log_taylorConst\n    names the four costs, log_taylorConst_le reduces them to one per-coordinate condition,\n    log_condition_of_cost closes the inequality, and slack_pos / exists_m_of_slack / hfin_of_large\n    discharge the remainder with the slack budget delta/2 > (2+delta)eps + theta + eta + theta*eta.\n  * ITEM 1 (the record) -- SCRAPPED, see below.\n\n## Reasons for Scrapping (item 1 only, not the bean)\n\nTwo, and the first is the substantive one.\n\n1. There was nothing to reconcile. The bean was opened on the worry that RothGammaProducer and\n   step 4 would need different normalisations -- the shape correction 26 had. rothDegrees_log_bounds\n   shows rothDegrees H N h = log_{H_h} N already puts r_h log H_h within log H_h of log N on BOTH\n   sides. Gamma_m's growth clause consumes the lower half, step 4 needs both, same construction.\n2. A structure : Prop carrier is taxonomy row 19, which this arc opened: invisible to every\n   detector in the 17-detector suite. With one consumer the packaging buys nothing and re-creates\n   a blind spot we documented.\n\n## Deferred, with a home\n\nroth_contradiction_of_normalisation still takes hgap (the ratio Gamma_m supplies is below\n(nu/c_m)^{2^{m-1}}) and the step-1/step-3 suppliers of mu and nu as hypotheses. Assembling those\ninto the final statement of Roth's theorem, and then step 5 (not LiouvilleWith), is qou-br3w.\nThe O_K coefficient ring is qou-86j4. No small witness can make the collision fire, and the reason\nis now argued rather than asserted: any rational alpha caps the approximation exponent near 1, so\nK stays at or below L; exponent 2 + delta forces alpha irrational, and certifying an index at an\nirrational alpha is step 1's non-constructive Siegel argument."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ujl8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-ujl8</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Roth's theorem step 4: the numeric inequality and the shared parameter record</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-30T06:35:01Z">2026-08-30 06:35 UTC</time></span>
+      <span>Updated <time datetime="2026-08-30T06:44:19Z">2026-08-30 06:44 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ujl8--roths-theorem-step-4-the-numeric-inequality-and-th.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ujl8--roths-theorem-step-4-the-numeric-inequality-and-th.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-ujl8</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-30T06:35:01Z">2026-08-30 06:35 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-30T06:44:19Z">2026-08-30 06:44 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Steps 1, 2 and 3 all now end at the same place: an inequality between explicit constants. This
+bean is that inequality, plus the parameter record the three should share instead of each
+inventing its own normalisation.</p>
+<p>THE INEQUALITY, verbatim from le_index_rational_of_taylor's last hypothesis (RothIndexGap):</p>
+<p>(box)^2 * H * (2B)^{sum r_h} * 2^{sum r_h} * exp(-K(mu - nu))  &#x3C;  1 / prod_h q_h^{r_h}</p>
+<p>with box = prod_h (r_h + 1). Taking logs and writing prod_h q_h^{r_h} = exp(sum_h r_h log q_h),
+and using the normalisation r_h log q_h ~ L (so sum_h r_h log q_h ~ mL and K = (2+delta) L):</p>
+<p>log(box^2 H (2B)^{sum r} 2^{sum r}) + mL  &#x3C;  (2+delta) L (mu - nu).</p>
+<p>Step 1 supplies mu ~ m(1/2 - eps) and H via auxHeightBound; step 3 (Roth's Lemma, via
+index_le_rothBound) supplies nu ~ eps. So the right side is ~ (2+delta) L m (1/2 - 2eps), which
+beats mL for delta > 0 once eps is small -- that IS Roth's inequality, and the m in
+card_lt_card_idxBox_of_eps is what makes it available.</p>
+<p>WHAT TO BUILD.</p>
+<ol>
+<li>A parameter record carrying m, eps, delta, r, q, L, K, mu, nu with the relations between them
+(r_h log q_h ~ L, K = (2+delta) L, mu = m(1/2 - eps), the growth clause). RothGammaProducer
+already builds half of this for Gamma_m's clauses and should be retargeted onto it rather than
+kept separate -- two normalisations for one ladder is how correction 26 got in.</li>
+<li>The inequality itself, discharged from the record.</li>
+<li>The contradiction: step 2 gives nu &#x3C;= index at the rational point, step 3 gives
+index &#x3C;= rothBound &#x3C; nu. Both are already proved; only the arithmetic of composing them at
+the record's parameters is missing.</li>
+</ol>
+<p>Child of <a href="../qou-br3w/">qou-br3w</a>. Blocked on nothing.</p>
+<h2>2026-08-30 -- the collision is built; the record is not, and here is why</h2>
+<p>QOU/Mathlib/RothContradiction.lean, nine declarations, all axiom-clean, .olean deleted first,
+registered in QOU.lean.</p>
+<p>ITEM 3 (the contradiction) IS DONE.</p>
+<ul>
+<li>false_of_le_index_of_rothBound -- the collision itself: a lower bound nu and Roth's Lemma's
+upper bound cannot both hold once c_m^{2^{m-1}} (p/q) drops below nu^{2^{m-1}}.</li>
+<li>roth_contradiction -- steps 2 and 3 in one place, with both hypothesis lists composed.</li>
+</ul>
+<p>WHAT COMPOSING THEM FOUND -- and a correction to my own first report of it.</p>
+<p>I first wrote, in the module header, the bean and the commit message, that composing the two steps
+"surfaced three mismatches": algebraMap Z Q against Int.castRingHom Q, kappa against p_h/q_h, and
+Gamma_m's ratio parameters p,q against the numerators and denominators of the approximations.
+That was an over-claim and it is now corrected in place.</p>
+<p>I tested it rather than leaving it asserted: deleting the rewrite that bridged algebraMap and
+Int.castRingHom and rebuilding shows the file STILL COMPILES. The two unify definitionally; there
+was no mismatch and the rewrite was not load-bearing. It has been removed and algebraMap_int_rat
+kept as a recorded check with the correction in its docstring. The kappa "mismatch" was likewise
+not one -- I wrote roth_contradiction's hypothesis as InRothFracSet Hh (fun h => p_h/q_h), forcing
+the two to agree by construction rather than discovering anything. The p,q overloading is a real
+trap for a reader and was navigated by naming step 2's data pn, qd, but nothing about it failed.</p>
+<p>THE HONEST REPORT is that the two halves fit as they stood. That is the good outcome, and it is
+worth stating as an outcome rather than dressed up as a discovery. The reason the expectation was
+the opposite is correction 26, which WAS a pair of halves each correct that did not compose;
+composing early remains the cheapest defence, and this time it found nothing to fix.</p>
+<p>ITEM 2 (the inequality) IS HALF DONE, deliberately.</p>
+<ul>
+<li>mul_exp_neg_lt_one_div converts step 2's multiplicative hypothesis
+taylorConst * e^{-K(mu-nu)} &#x3C; prod_h q_h^{-r_h} into the additive form
+log(taylorConst) + sum_h r_h log q_h &#x3C; K(mu - nu), which is Roth's inequality as it is
+stated in prose. le_index_rational_of_log is step 2 in that form. Both forms are kept: the
+multiplicative one is what the estimate hands over, the additive one is what a parameter
+choice is checked against.</li>
+<li>log_taylorConst decomposes the left side into its four named costs: 2 log(box) + log H +
+sum_r log(2B) + sum_r log 2.</li>
+</ul>
+<p>AND THAT DECOMPOSITION CHANGES THE RECORD'S SPEC. Every term on the left except log H scales with
+sum_h r_h. So the normalisation CANNOT BE ONE-SIDED: r_h log q_h >= L bounds the right side from
+below but leaves sum_h r_h log q_h on the left unbounded above. A record carrying only the lower
+bound -- which is what I described when I opened this bean, and what RothGammaProducer's growth
+clause supplies -- cannot discharge the inequality. It needs L &#x3C;= r_h log q_h &#x3C;= L'. Found by
+writing the decomposition, not by assuming it.</p>
+<p>ITEM 1 (the record) NOT BUILT, on purpose. A record with one consumer is speculative structure,
+and roth_contradiction's hypothesis list is the specification such a record has to meet -- now
+including the two-sided normalisation above. It earns its place when RothGammaProducer is
+retargeted onto it, which is the next step here.</p>
+<p>SATISFIABILITY CHECKED, and note this is not the usual vacuity check. roth_contradiction concludes
+False, so its hypotheses are SUPPOSED to be jointly unsatisfiable; vacuity is not the risk. The
+risk is that some STRUCTURAL subset is already inconsistent, making the theorem true for reasons
+having nothing to do with Roth. roth_contradiction_at_witness rules that out by supplying every
+structural argument at the index_le_rothBound_witness parameters (m = 2, p = q = 1, F = 10, a = 1,
+r = (1,1), H = (1024,1024), P = 1, kappa = 1024, alpha = 1024, G = 0), leaving exactly the two
+numeric conditions.</p>
+<p>WHAT THAT WITNESS DOES NOT SHOW: the collision does not fire there. At mu = nu = 0 both remaining
+hypotheses are false -- and they must be false somewhere, or False would follow from satisfiable
+hypotheses. Both holding at once needs mu ~ m(1/2 - eps) from step 1 and K ~ (2+delta)L from an
+approximation exponent above 2. That is Roth's inequality itself and is what the record has to
+deliver; no small witness can exhibit it.</p>
+<h2>2026-08-30 -- the record is not needed: rothDegrees was already two-sided</h2>
+<p>QOU/Mathlib/RothNormalisation.lean, six declarations, all axiom-clean, .olean deleted first,
+registered in QOU.lean.</p>
+<p>THE FINDING. Last entry concluded that a one-sided normalisation cannot discharge step 4's
+inequality and that the record must carry L &#x3C;= r_h log q_h &#x3C;= L'. I expected that to be a NEW
+obligation on whatever supplies the degrees. It is not. rothDegrees H N h is log_{H_h} N (plus one
+off the first coordinate), and rothDegrees_log_bounds proves</p>
+<pre><code>log N - log H_h  &#x3C;=  r_h log H_h  &#x3C;=  log N + log H_h
+</code></pre>
+<p>for every h -- the two-sided normalisation, with L = log N - max_h log H_h and
+L' = log N + max_h log H_h. Gamma_m's growth clause consumes the lower half; step 4's inequality
+needs both; they are the SAME construction. So the worry that opened this bean -- two
+normalisations for one ladder, the shape correction 26 had -- was unfounded. The fix is to record
+that they coincide, not to introduce a record reconciling them.</p>
+<p>ITEM 1 (the record) IS THEREFORE SCRAPPED, with two reasons rather than one:</p>
+<ul>
+<li>there is nothing to reconcile, per the above;</li>
+<li>a structure : Prop carrier is exactly taxonomy row 19, which I opened myself: such carriers
+are invisible to every detector in the 17-detector suite, so a false or over-strong clause
+inside one goes unflagged. With a single consumer the packaging buys nothing and re-creates
+the blind spot I documented.
+The normalisation stays as explicit hypotheses.</li>
+</ul>
+<p>ITEM 2 (the inequality) IS DONE, reduced to checkable conditions.</p>
+<ul>
+<li>log_taylorConst_le -- the polynomial's total size is at most theta * sum_h r_h log q_h from
+ONE per-coordinate condition, 2 + c_H + log(4B) &#x3C;= theta log q_h. That is Roth's "choose the
+q_h large" in exactly the form the estimate consumes.</li>
+<li>log_condition_of_cost -- closes the additive inequality against (1+theta) m L' &#x3C; K(mu-nu).</li>
+<li>roth_contradiction_of_normalisation -- step 4 with its additive hypothesis replaced by data a
+parameter choice can be checked against.</li>
+</ul>
+<p>WHAT DOES NOT TRANSFER, and this is the one asymmetry worth carrying forward. Step 4 wants bounds
+on r_h log q_h; rothDegrees is built from the HEIGHTS H_h = max(|p_h|, q_h). The UPPER half
+transfers free because q_h &#x3C;= H_h (rothDegrees_log_bounds_den). The LOWER half does not: H_h &#x3C;= q_h
+fails whenever the numerator dominates. height_le_den identifies exactly what recovers it --
+|p_h| &#x3C;= q_h -- and proves it, including the wrinkle that it is the REDUCED fraction's height
+(2/4 has height 2, not 4), so it is an inequality and not the equality H_h = q_h one expects.
+In Roth's setting |p_h| &#x3C;= q_h is the harmless consequence of approximating a number of absolute
+value at most 1, but it is a hypothesis on the approximations and not a consequence of the degrees.</p>
+<p>STILL NOT SHOWN, unchanged and now argued rather than asserted: the collision does not fire at
+any small witness. I checked why. With alpha = 0 and beta_h = 1/q_h the approximation exponent is
+1, so K &#x3C;= L and hlog needs (1+theta) m L' &#x3C; L(mu - nu) -- impossible for mu &#x3C;= m and theta,nu >= 0.
+More generally ANY rational alpha = a/b has |p/q - a/b| >= 1/(qb), capping the exponent at
+1 + log b / log q, so K stays at or below L up to a bounded factor. Roth needs exponent 2 + delta,
+which forces alpha irrational, and certifying an index at an irrational alpha is step 1's
+non-constructive Siegel argument. A firing witness is not reachable by construction, not merely
+expensive.</p>
+<h2>2026-08-30 -- item 2 finished: "take m large", and what it costs</h2>
+<p>slack_pos / exists_m_of_slack / hfin_of_large finish the discharge. Substituting the standard
+relations K = (2+delta)L, L' = (1+eta)L, mu = m(1/2 - eps) turns the last inequality into</p>
+<pre><code>(2+delta) nu  &#x3C;  m * [ (2+delta)(1/2 - eps) - (1+theta)(1+eta) ],
+</code></pre>
+<p>so everything hinges on the bracket, and slack_pos says exactly when it is positive:</p>
+<pre><code>(2+delta) eps + theta + eta + theta*eta  &#x3C;  delta/2.
+</code></pre>
+<p>THE APPROXIMATION EXCESS delta/2 PAYS FOR ALL THREE SLACKS, and they are of different origin:
+eps is how far step 1's index falls short of m/2; eta is how far the normalisation is from exact;
+theta is the auxiliary polynomial's share of the denominators' size. Only after the bracket is
+positive is m free, and exists_m_of_slack is then pure Archimedes -- the ONE place in the whole
+theorem where "sufficiently large" is used for its Archimedean content rather than as shorthand
+for a counting bound.</p>
+<p>Writing it out is what made the four constants comparable. Before it eta had no budget at all: it
+entered only when rothDegrees turned out to be two-sided, and nothing said how tight the two sides
+had to be relative to delta. Now delta/2 pays for it, explicitly.</p>
+<p>exists_m_of_slack was written with 0 &#x3C;= nu; the linter reported it unused and it is -- exists_nat_gt
+does not care. Stronger statement kept.</p>
+<h2>Summary of Changes</h2>
+<p>QOU/Mathlib/RothContradiction.lean (9 declarations) and QOU/Mathlib/RothNormalisation.lean
+(9 declarations), all axiom-clean [propext, Classical.choice, Quot.sound], each built with the
+.olean deleted first, both registered in QOU.lean.</p>
+<ul>
+<li>ITEM 3 (the contradiction) -- false_of_le_index_of_rothBound and roth_contradiction. Steps 2
+and 3 bound the same index from below and above; the collision is where Roth's theorem is.
+Composing them surfaced no interface mismatches; my first report said it had, and that was
+tested and corrected in place.</li>
+<li>ITEM 2 (the inequality) -- mul_exp_neg_lt_one_div gives the additive form, log_taylorConst
+names the four costs, log_taylorConst_le reduces them to one per-coordinate condition,
+log_condition_of_cost closes the inequality, and slack_pos / exists_m_of_slack / hfin_of_large
+discharge the remainder with the slack budget delta/2 > (2+delta)eps + theta + eta + theta*eta.</li>
+<li>ITEM 1 (the record) -- SCRAPPED, see below.</li>
+</ul>
+<h2>Reasons for Scrapping (item 1 only, not the bean)</h2>
+<p>Two, and the first is the substantive one.</p>
+<ol>
+<li>There was nothing to reconcile. The bean was opened on the worry that RothGammaProducer and
+step 4 would need different normalisations -- the shape correction 26 had. rothDegrees_log_bounds
+shows rothDegrees H N h = log_{H_h} N already puts r_h log H_h within log H_h of log N on BOTH
+sides. Gamma_m's growth clause consumes the lower half, step 4 needs both, same construction.</li>
+<li>A structure : Prop carrier is taxonomy row 19, which this arc opened: invisible to every
+detector in the 17-detector suite. With one consumer the packaging buys nothing and re-creates
+a blind spot we documented.</li>
+</ol>
+<h2>Deferred, with a home</h2>
+<p>roth_contradiction_of_normalisation still takes hgap (the ratio Gamma_m supplies is below
+(nu/c_m)^{2^{m-1}}) and the step-1/step-3 suppliers of mu and nu as hypotheses. Assembling those
+into the final statement of Roth's theorem, and then step 5 (not LiouvilleWith), is <a href="../qou-br3w/">qou-br3w</a>.
+The O_K coefficient ring is <a href="../qou-86j4/">qou-86j4</a>. No small witness can make the collision fire, and the reason
+is now argued rather than asserted: any rational alpha caps the approximation exponent near 1, so
+K stays at or below L; exponent 2 + delta forces alpha irrational, and certifying an index at an
+irrational alpha is step 1's non-constructive Siegel argument.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

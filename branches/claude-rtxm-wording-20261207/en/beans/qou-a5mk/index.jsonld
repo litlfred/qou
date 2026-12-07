@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a5mk",
+  "dcterms:title": "B3.2: h(u)=−log(1−xu)/u MonotoneOn [0,1] — via ConvexOn secant_mono (g=−log(1−xu) convex, g(0)=0 ⇒ h=slope g 0 monotone) or positive-coeff power series",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T17:36:05Z",
+  "dcterms:modified": "2026-07-19T17:43:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a5mk--b32-hulog1xuu-monotoneon-01-via-convexon-secant-mo.md"
+  },
+  "dcterms:description": ""
+}

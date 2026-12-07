@@ -1,0 +1,1717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>habiro-coefficients-extended.witness.json exists twice, with different q0Anchor (qou-kcii)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kcii",
+  "dcterms:title": "habiro-coefficients-extended.witness.json exists twice, with different q0Anchor",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T15:05:02Z",
+  "dcterms:modified": "2026-10-04T15:13:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kcii--habiro-coefficients-extendedwitnessjson-exists-twi.md"
+  },
+  "dcterms:description": "Found 2026-08-21 diagnosing qou-3zby (the red L1 tr_M gate).\n\n  computations/habiro-coefficients-extended.witness.json        q0Anchor=ambiguous\n  computations/habiro/habiro-coefficients-extended.witness.json q0Anchor=ABSENT\n\nIdentical payload (json-equal 'data') and identical scriptHash 6fdad0d63cff,\nboth computedAt 2026-07-18. They differ ONLY in the anchor field.\n\nWhy it matters beyond tidiness: which copy you get depends on how you\nresolve the name. The gate uses _path_bridge.witness_path and gets the\ntop-level one. A probe I wrote used rglob and got the OTHER one, and\nreported the wrong q0Anchor for its headline input until I caught it. Two\nfiles with the same name, the same hash, and different provenance metadata\nis a trap for exactly the kind of audit that reads witnesses by stem -- and\nseveral do.\n\nNot fixed in that PR: deciding which copy is canonical (and whether\n'ambiguous' or absent is the right label for it) is the Habiro arc's call,\nnot a bystander's. Note the anchor question is live -- Habiro's values are\nmeasured at the PROTON pin (qou-3zby), so 'ambiguous' may itself be wrong.\n\nCheap check for whoever takes it: are there OTHER duplicated witness stems?\nThe one-liner is a find | basename | sort | uniq -d over computations/.\n\n\n## MEASURED: it is 25 stems, not one — and none is a harmless copy\n\n  duplicated witness stems in computations/ (excl. _deprecated) : 25\n    payload identical, same anchor  :  0\n    payload identical, anchor differs: 0\n    PAYLOAD DIFFERS                 : 25\n\nEvery single duplicated stem holds two DIFFERENT results under one name.\nContradictory anchors are common among them:\n\n  alpha-k-jones-markov-h3        None      vs proton\n  alpha-k-jones-markov-h4        None      vs proton\n  geom-leading-alt-q-locality    None      vs proton\n  pentagon-to-borromean-h4       ambiguous vs proton\n  per-knot-density-borromean-h4  None      vs proton\n  habiro-coefficients-extended   ambiguous vs None\n  q0-consistency-audit           None      vs None\n  e0-calibration-audit           None      vs None\n\nNote e0-calibration-audit and q0-consistency-audit are in the list: two of\nthe AUDIT witnesses are themselves duplicated with differing payloads.\n\nCORRECTION to my own first measurement. I initially reported habiro's two\ncopies as 'identical payload' -- that compared only the  block. A\nwhole-document comparison (excluding computedAt/commitSha/durationMs/\nscriptHash/engineVersion/environment) shows they differ. My first classifier\nthen had a second bug: it left q0Anchor INSIDE the payload comparison, so\nthe 'anchor differs' bucket was unreachable and everything fell into\n'payload differs' for the wrong reason. Both fixed; the 25 stands under the\ncorrected classifier.\n\nReproduce:\n  find computations -name '*.witness.json' -not -path '*_deprecated*' \\\n    | xargs -n1 basename | sort | uniq -d\n\nWhich copy a consumer gets depends on how it resolves the name --\n_path_bridge.witness_path vs rglob vs a hardcoded path. That is not a\ntheoretical risk: it already produced one wrong reading (qou-3zby probe,\ncaught pre-commit).\n\n\n## Correction: the two copies are NOT payload-identical (2026-08-23)\n\nCommit `667c9ab3f6`, which flagged this duplicate, describes the two files\nas having *\"identical payload and scriptHash but different q0Anchor\"*. The\nscriptHash half is right; **the payload half is wrong**, and it is wrong on\nthe field that matters.\n\nMeasured on both files:\n\n    same scriptHash   : True   (6fdad0d63cff)\n    payload identical : False\n    file size         : 23857 B  (computations/)  vs  1892 B  (computations/habiro/)\n\n    only in A         : q0Anchor\n    only in B         : engineVersion\n    shared keys DIFFERING: results, commitSha, computedAt, engine, scriptCommitSha\n\n**`results` differs.** So this is not a benign copy that merely disagrees\nabout its anchor label — the two files disagree about the numbers, while\nadvertising the same producer hash. A consumer resolving the wrong path gets\ndifferent mathematics, not just a different label, and `scriptHash` gives no\nwarning because it matches.\n\nThat raises the priority of this bean: the duplicate is a correctness hazard,\nnot a tidiness issue. It also means whichever copy is regenerated to drain the\npin straddle (`qou-3zby` / `qou-dau6`), the OTHER copy stays stale and\nsilently wrong.\n\nNote the 12x size difference suggests one is a truncated or partial write\nrather than a full second run — worth establishing which is authoritative\nbefore deleting either.\n\n\n## The second copy is not data at all — it is a PRE-FIX FAILED RUN (2026-08-23)\n\nSharpens the correction above. `computations/habiro/habiro-coefficients-extended.witness.json`\ndoes not hold different numbers; it holds **no numbers**. All four isotope\nkeys are error records:\n\n    D (deuteron, A=2)  {'error': 'ValueError: LaurentQ.from_sympy: non-Laurent factor ...'}\n    T (triton, A=3)    same\n    3He (helion, A=3)  same\n    4He (alpha, A=4)   same\n\nThat is why it is 1892 B against the top-level copy's 23857 B — it is a\n**failed regeneration attempt that got committed**, not a second successful run.\n\n**Dating it: this predates PR #5376.** Per `qou-iayk`, the LaurentQ parser\nfix landed in #5376 and the producer then runs **4/4 clean**. So this file\ncaptures the failure mode that fix removed. It is stale in the strongest\nsense — not merely out of date, but a record of an error that no longer\noccurs.\n\n**Consequence for the disposition.** The earlier note asked which copy is\nauthoritative before deleting either. That question is now answered: the\ntop-level copy is the only one carrying data, and the `habiro/` copy has no\nrecoverable content to preserve. It still must not be deleted casually — a\nconsumer may resolve that path (the `667c9ab3f6` probe did exactly that,\nvia `rglob`) and would then read an error record as though it were a\nwitness. Fix the resolution, then remove the artifact.\n\n**Not the regeneration blocker.** Do not read this as the reason Habiro\ncannot be regenerated. Per `qou-iayk` the parser error is FIXED; the live\nblocker is that the fresh values contradict a landed D(u) closed-form law\nthat the old witness satisfies exactly. Different problem, different bean.\n\n\n## The MECHANISM is undetected: 6 sites bypass the resolver (2026-08-23)\n\n`duplicate_witness_stem_audit` measures the duplication and, better, the\n7 consumer-splitting stems. It does **not** detect the mechanism by which the\nincident in its own docstring happened — *\"a probe used `rglob` instead of\nthe resolver, read the other copy, and reported the wrong q0Anchor\"*. Its\nonly `rglob` references are that narrative and its own sweeps.\n\nSo a recurrence would not be caught. Six sites resolve a witness or producer\n**recursively by name and take one**, without calling\n`_path_bridge.witness_path`:\n\n    computations/q0_muon_reproduction_sweep.py    L105   return w      (first match)\n    computations/witness_padding_provenance.py    L209   hits[0]\n    computations/producer_repad_sweep.py          L159   hits[0]\n    computations/witness_provenance_audit.py      L356   return cand   (first match)\n    computations/q0_repin_sweep.py                L332   break         (first non-deprecated)\n    scripts/convention-c-taint.py                 L108   return first\n\nSpot-verified on three of them: none references `witness_path` at all.\n\n**Why 'first match' is not a tie-break.** `Path.rglob` yields in\n`os.scandir` order — filesystem-dependent, and **not** sorted. Several of\nthese sites do not wrap it in `sorted()`. So the copy chosen is not merely\n*a* deterministic wrong one; it can differ between machines and between runs\nafter unrelated file churn. That is the worst failure shape for a witness\nread: silent, and not reproducible from the source.\n\n**Scope, honestly.** This is the *capability* to pick wrong. I have NOT\nestablished that any of the six currently resolves one of the 25 ambiguous\nstems — that needs per-call-site tracing of what names reach each. Read it as\n'the guard rail is absent here', not as six live defects. Four of the six are\nsweep/audit drivers, where a wrong pick corrupts a report rather than a\npublished number; `witness_provenance_audit` is itself an audit.\n\n**Cheapest fix, if wanted:** route these through `witness_path`, which\nalready implements the prefer-dir search order. Failing that, `sorted()` at\nminimum, and a hard error on `len(hits) > 1` rather than a silent `[0]`.\n\nNot building a detector for this here — if it should be gated, the existing\n`duplicate_witness_stem_audit` is its natural home rather than a second\nscript scanning the same tree.\n\n\n## Six bypasses fixed; the resolver itself was one too (PR #5589, 2026-08-23)\n\nMeasured first: **25 duplicated stems, 6 consumer-splitting** — not 7. The\nhabiro fix removed one. Do not quote the 7.\n\n### The root cause was in `witness_path`, not only in the bypasses\n\n`_path_bridge._WITNESS_DIRS` was built from an **unsorted** `_HERE.iterdir()`,\nso the canonical resolver the six sites were meant to be routed *to* carried\nthe same defect they did. Measured cluster tail before the fix:\n`phase5, a_operator, markov, probes, substrate, alpha, audits, habiro, sweeps,\nqbeta, hecke`. Sorted now. Verified over 500 (consumer dir, duplicated stem)\npairs: **0 resolutions moved** — it removes nondeterminism, it does not move a\nnumber.\n\nNote `duplicate_witness_stem_audit._cluster_dirs()` claims to mirror\n`_WITNESS_DIRS` but always sorted, so the audit's predictions and actual\nbehaviour could disagree. They now genuinely agree.\n\n### Two of the six were LIVE defects, not latent capability\n\nThe bean scoped these as \"the capability to pick wrong\". For two that was too\ngenerous:\n\n**`q0_muon_reproduction_sweep` was self-certifying.** `run_one` resolves the\npath ONCE, reads its committed text, runs the producer, then reads `fresh`\nback *from the same path*. `_witness_for` preferred the `computations/` ROOT,\nbut producers emit beside themselves — so for a cluster-resident producer with\na stale root copy, the producer rewrote the cluster file while the sweep\nre-read the untouched root file. committed == fresh, empty diff, **PASS\nprinted for a producer never verified**. Measured over the 623-entry manifest:\n**17** producers in that position (adjacent_vs_full_probe,\nalpha_k_jones_markov_h3/h4, eleven probes/ entries). The rglob fallback also\nhad no `_deprecated` filter and sent `hecke_character_symbolic` into\n`_deprecated/`. Fixed to `witness_path(name, producer.parent)`; 622 resolved,\n605 unchanged, exactly those 17 moved, `_deprecated` 1 → 0.\n\n**`convention-c-taint` read three producers' edges out of `_deprecated/`.**\n`_read_source`'s fallback had no `_deprecated` filter, and `_deprecated/`\nprecedes `probes/`/`audits/` in this tree's scandir order:\n`path_b_habiro_mass_probe`, `rho_k_markov_multiplicativity_probe`,\n`term5_aK_audit` all had their read-edges extracted from retired source. Wrong\nedges in a convention-C taint fixpoint are the thing the script exists to\ncompute. Graph moved 3617 → 3606 edges over 5 producers; ruled out my own\nharness by running the committed `build_graph` twice (0 differences).\n\n`witness_provenance_audit.py` there is **the first demonstrated consequence of\nqou-2r42**: the old code read the ROOT correctness audit and attributed its\nedges — including its own test fixtures `foo-bar`, `x`, `mine`, `anything`,\n`orphan` — to `audits/witness-provenance-audit.witness.json`, which the\n**audits/ I14 completeness audit** produces. Nineteen bogus edges out, eight\nreal ones (q-pinning-50-digit, methodology-deprecation, the\n-audit/-scan/-compliance suffixes) in.\n\nThe other four sites: `witness_padding_provenance` and `producer_repad_sweep`\n(sorted + refuse an ambiguous basename rather than blind-pick; the latter also\nnow resolves beside the witness that names it, which fixes it deterministically\npicking the WRONG `witness_provenance_audit.py`), `witness_provenance_audit`\nitself (its `{p.name: p}` producer index was **last-wins over an unsorted\nrglob** — a 7th site, in the file the bean already named; verified\nprotective-only: 2437 witnesses, **0 verdicts changed**), and `q0_repin_sweep`\n(before/after snapshots each ran their **own** rglob across the producer's run,\nso `rel_moves` could compare the before-text of one file to the after-text of\nanother; resolved once now — 609 pairs, 16 moved, and those 16 are exactly the\npairs with >1 copy).\n\n### The mechanism is now detected — `--bypasses`\n\nAdded to `duplicate_witness_stem_audit` (its natural home, as this bean said).\nAST-based: flags `[index]`, `next()`, first-hit `break`, basename-keyed\ncomprehensions, and `hits = list(...)` → `hits[0]`; recognises `sorted()`\nstructurally.\n\n**Back-testing it mattered more than writing it.** On the fixed tree it reports\na clean 0 LIVE, which proves nothing. Run against the `origin/main` sources it\nflags all six files at 11 sites — 105, 209, 159, 356+364, 176+344+382, 108 —\nmatching every line this bean names (the L332 recorded here had drifted to\n344). The **first** version missed two of the six: it walked only the\nexpression tree, so `hits = list(...)` … `hits[0]` was invisible while it\nflagged an unrelated `sorted()` comprehension a few lines above. Adding\nassignment-then-subscript tracking also took the tree-wide count from 8\nunordered sites to **17** — nine that were there all along and unseen.\n\n## The 25 duplicates: disposition, and why NOTHING was deleted\n\nCompared both copies of every stem with the ephemeral set masked (computedAt /\ncommitSha / durationMs / scriptHash / engineVersion / environment /\ninvocation):\n\n    copies identical after masking provenance : 0\n    copies genuinely differ in content        : 25\n\n**No pair is a harmless copy.** So consolidating any of them changes what some\nconsumer reads, and since `witness_path` searches the root before the clusters,\ndeleting a stale root copy silently flips every non-cluster consumer onto\ndifferent numbers. That is the outcome this bean exists to prevent, so no\nwitness was deleted.\n\nWhich copy is LIVE is nonetheless decidable for 23 of 25, and the shape is\nuniform: the producer sits in a cluster dir and writes `Path(__file__).parent`,\nso the **cluster copy is written and the root copy is a pre-refactor leftover\nno producer touches**. This is the habiro failure mode generalised — and\ninverted: habiro's producer wrote the cluster copy nobody read, and was\nrepointed to the root; here the producers write the cluster copy while\n`witness_path` hands most consumers the root one.\n\nNot decidable, left alone:\n\n- **`qbeta-phib-2loop-bdictionary`** — two genuinely different producers share\n  a basename AND their witnesses share a basename; both witnesses record the\n  same `scriptFile`, and the top-level keys differ (`context` vs `data`). The\n  answer is a rename by the qβ arc, not a deletion. It is also the one\n  cluster-vs-cluster pair, i.e. the only stem where `_WITNESS_DIRS` ordering is\n  load-bearing. **The convention-c-taint fix moved this producer's resolution\n  probes/ → qbeta/ — that is arbitrary, follows from `docs` last-wins aliasing,\n  and is NOT claimed as a fix.**\n- **`e0-calibration-audit`** — neither copy records a `scriptFile`. The\n  producer (`audits/e0_calibration_audit.py`) writes `HERE/` = `audits/`, so\n  the root copy is the leftover; but it is **50902 B against 1868 B** with the\n  same key set, i.e. the retired run reported far more findings. Worth an\n  owner's eye before either is touched.\n- **`q0-consistency-audit`** — `audits/` copy is 64284 B and producer-written;\n  the root copy is 1023 B with a **different schema** (`new_proton_q0`,\n  `old_muon_q0`, `timestamp`, none of which appear in the live one). Live\n  consumer `witness_constant_staleness.py` currently resolves to that 1 KB\n  stale-schema copy.\n- **`option-e-deuteron-delta-lambda-probe`** — the only producer writes\n  `probes/`, yet the **root** copy carries today's `computedAt` (2026-08-23)\n  and the probes/ copy 2026-07-19. Something refreshed a copy its producer does\n  not write. Most root copies in this set went stale while their cluster twin\n  was refreshed today; this one is the other way round. Unexplained — recorded,\n  not guessed at.\n\n### Follow-ups (not done here, deliberately)\n\n1. Consolidating the 23 decidable pairs is a **per-consumer** job, not a\n   deletion sweep: each needs its readers re-pointed before the leftover goes,\n   because no pair is content-identical.\n2. The 17 latent unordered glob sites `--bypasses` now lists.\n3. `qbeta-phib-2loop-bdictionary`: rename, qβ arc's call.\n\n\n## 2026-09-06 — both open items answered: the duplicate is GONE and the cheap check is now a permanent audit\n\nFound by `scripts/bean-staleness-triage.py` (16th of 291 artifact beans, 19\ncommits over its named paths since 2026-08-23).\n\n### 1. The bean's own instance is resolved\n\n`find computations -name 'habiro-coefficients-extended.witness.json'` returns\n**one** file — `computations/habiro-coefficients-extended.witness.json`,\n`q0Anchor: muon`, regenerated 2026-08-30. The `computations/habiro/` copy is\ngone.\n\n**And the producer now carries the fix with this bean's own diagnosis in its\nsource.** `habiro_coefficients_extended.py:205-217` writes to\n`_COMPUTATIONS / \"habiro-coefficients-extended.witness.json\"` and explains why:\n\n> This previously wrote `HERE / …`, i.e. `computations/habiro/`. Every consumer\n> that matters reads the `computations/` root — `cross_check_trM_1ppb` (the L1\n> gate), `d_u_closed_form_proof`, `mass_formula_6term_mpfr_50dps` — so the\n> producer refreshed a copy nobody reads while the copy everybody reads went\n> stale. … Bean `qou-kcii`.\n\nIt also **deliberately does not use `_path_bridge.witness_path` for output**,\nnaming the exact trap this bean reported: *\"it searches `prefer_dir` first,\nwhich is what handed a habiro/-local probe the dead error-record copy and made\nit report the wrong `q0Anchor` (667c9ab3f6).\"*\n\nThat is the same finding this bean made, reached independently and fixed at the\nproducer — the strongest possible disposition for it.\n\n### 2. The \"cheap check for whoever takes it\" — done, and permanentised\n\nThe bean proposes *\"a `find | basename | sort | uniq -d` over `computations/`\"*.\nThat exists as\n[`computations/audits/duplicate_witness_stem_audit.py`](computations/audits/duplicate_witness_stem_audit.py),\nand it is better than the one-liner: it reports, per duplicated stem, **which\ncopy each consumer reads**.\n\n    witness stems duplicated across paths : 27\n    of those, CONSUMERS DIVERGE on        :  8\n\n**Run the one-liner too, and reconcile — the numbers differ and both are\nright.** My raw `find | uniq -d` gives **53**; the audit gives **27**. The\ndifference is exactly the `_deprecated/` tree: excluding it gives 27, so\n`53 = 27 live + 26 involving a deprecated copy`. Quote 27 for live surface.\n\nThe eight where a \"cleanup\" would change what code reads:\n\n    adjacent-vs-full-probe            alpha-k-jones-markov-h3\n    alpha-k-jones-markov-h4           hecke-core-symbolic-migration\n    option-e-deuteron-delta-lambda-probe   pentagon-rt-torus-knot-higgs-probe\n    q0-consistency-audit              qbeta-phib-2loop-bdictionary\n\nThe audit is careful about its own limits (*\"these are REFERENCES, not verified\nreads: the scan is textual\"*) and declines to gate, pointing at `qou-2r42` for a\npair where consolidating by name would swap one audit for a different one. So\nthis bean's follow-up question is answered and owned; it does not need to\nre-ask it.\n\n### 3. One thread I did NOT close, named rather than guessed\n\nThe bean's live worry was *\"Habiro's values are measured at the PROTON pin\n(`qou-3zby`), so 'ambiguous' may itself be wrong.\"* The label is now `muon`, and\nthe stamp is **internally consistent**: the recorded `q0Value` is\n`1.109978595642739046681795…`, which is the live muon pin to **0.0 ppb** and\n**11.6141 ppb** from the proton pin.\n\nBut that verifies the *stamp against itself*, not the payload's layer. Two facts\nsit oddly together and I have not reconciled them:\n\n* `habiro_coefficients_extended` is in **none** of the manifest's three lists\n  (`ideal_muon` / `physical_proton` / `ambiguous`), and `q_parameter` selects by\n  `if _stem in _man[\"ideal_muon\"]`, so an untagged stem resolves to **proton**.\n* Its arithmetic is **symbolic** — line 98 takes `q` as a free sympy symbol —\n  so the producer chooses no numeric pin at all.\n\nAn untagged, symbolic producer whose witness nonetheless stamps `muon` is not\nobviously wrong (a symbolic result is anchor-free, and the stamp may be recording\nthe evaluation point a consumer uses), but it is not obviously right either, and\nI could not find where `stamp_staleness_metadata` sources the anchor. **Whether\nthis is correct or a straddle is unresolved**; it is the `qou-aj91` \"67 untagged\"\nshape, one instance. Not asserted as a defect.\n\n\n## The raw-float64 consequence: both copies are baselined, and only one drains\n\nFound 2026-09-07 from the drain side (`qou-r47m`), and it is a concrete cost of\nthis duplication rather than another instance of it. The count is **27** stems\nnow, up from the 25 measured above.\n\n`computations/raw-float64-baseline.json` keys witnesses by PATH, so a duplicated\nstem gets **two entries** and the same quantity is counted twice in the backlog.\nWorse, the producer writes only one of them, so re-running drains only that one\nand the other sits at its baselined count forever.\n\nWorked instance, measured:\n\n| path | size | baselined dirty | touched by a re-run? |\n|---|---|---|---|\n| `computations/pentagon-rt-torus-knot-higgs-probe.witness.json` | 29,293 B | **346** | **no** |\n| `computations/probes/pentagon-rt-torus-knot-higgs-probe.witness.json` | 49,364 B | 0 | yes |\n\nThe producer is `computations/probes/pentagon_rt_torus_knot_higgs_probe.py` and\nwrites beside itself. Running it changed the `probes/` copy and left the\ntop-level one untouched — confirmed by `git status`, not inferred. Its source\nalready carries the fix (its own comment: *\"These were `float()` at\nconstruction, which is where 389 raw float64 fields entered a witness\"*), so the\ntop-level copy is a pre-fix artifact that no producer can reach.\n\nSame shape, from the table of duplicated stems: `pentagon-to-borromean-h4-probe`\n(216 dirty top-level, 0 in `probes/`). The other 25 pairs mostly carry EQUAL\ndirty counts on both sides (`adjacent-vs-full-probe` 276/276,\n`ew-couplings-substrate-derivation-probe` 178/176), which is the double-count\ncase rather than the orphan case.\n\n**Not proposing a fix here** — which copy is canonical is this bean's open\nquestion and, per the note above, the owning arc's call rather than a\nbystander's. Recording only that the duplication has a measurable cost in a\nsecond place, and that any backlog figure quoted from the baseline is inflated\nby the duplicated stems.\n\n\n---\n\n## A SECOND, larger double-count in the same baseline — and it is not the one recorded above (2026-09-07)\n\nThis bean records that duplicated witness stems are **double-counted** in `raw-float64-baseline.json` because the baseline keys by path and both copies are listed. Measured today, that is **18 stems / 2,374 fields** — correct as stated.\n\nThere is a second effect it does not cover, and it is worse in kind. For **21 dirty entries / 1,550 fields**, the baseline lists **only one** path, and that path is the one **no producer writes to** — a pre-refactor copy left at the `computations/` root when the producer moved into `probes/` (or `substrate/`, or `alpha/`). Those entries are not merely counted twice; they are **undrainable**, because re-running the producer regenerates the sibling and never touches them.\n\n**633 of the 1,550 are already fixed at the live path.** So the backlog charges the corpus for work that is finished.\n\nTwo of the orphans are **cited by path from the paper** while their live sibling is at 0 dirty — the mass-binding-algorithms appendix (`mba-step02-gs-reduction.ts:13`) points at the 31-dirty `hecke-core-symbolic-migration.witness.json` orphan, and two Lean files point at the 216-dirty `pentagon-to-borromean-h4-probe.witness.json` orphan.\n\nFull table, method, and the disposition options: bean `qou-baye`.\n\n**Consequence for anyone quoting a remaining-backlog figure off this baseline:** it is inflated by both effects, not one.\n\n\n---\n\n### MEASURED CORPUS-WIDE, 2026-09-13: 19 pairs / 1205 fields double-counted in the raw-float64 baseline\n\nThis bean records the double-counted-stem trap on one witness. Measured across\nthe whole `raw-float64-baseline.json` (1003 entries, 30,985 fields), from a drain\nsession that hit it while size-ranking targets:\n\n**19 stems appear at TWO paths and BOTH paths are in the baseline**, so their\nfields are counted twice. Largest:\n\n| entry A | entry B | stem |\n|---:|---:|---|\n| 276 | 276 | `adjacent-vs-full-probe` |\n| 178 | 176 | `ew-couplings-substrate-derivation-probe` |\n| 117 | 117 | `rt-route-w-specific-correction-probe` |\n| 115 | 115 | `geom-leading-alt-q-locality-probe` |\n| 105 | 105 | `rt-w-sqrt-quantum-two-probe` |\n| 93 | 93 | `pentagon-multipair-borromean-h4-probe` |\n\nTaking the lower of each pair: **1205 fields counted twice.** In every case one\npath is `computations/<stem>` and the other `computations/probes/<stem>` (or\n`alpha/`, `substrate/`) — the same subdirectory refactor that produced this\nbean's case and `qou-baye`'s orphans.\n\n**Combined with `qou-baye`'s 4 orphans / 615 fields, 1820 of 30,985 baseline\nfields — 5.9 % — are not real work.** Worth stating the reassuring half too:\n**~94 % of the remaining backlog IS genuine**, so the queue is not mostly\nbookkeeping.\n\n**These 19 are a different disposition from `qou-baye`'s 4.** An orphan's twin is\nCLEAN, so the fix is deletion (owner call). Here **both copies are dirty**, so a\nproducer re-run drains whichever path the producer writes and leaves the other —\ni.e. draining one halves the pair rather than closing it, and the leftover then\nlooks like an orphan. Anyone draining a stem on this list should check which path\ntheir producer writes and say so, or the next session will read the survivor as a\nregression.\n\n**Method note, because it decides the number.** Count only NON-INTEGRAL floats:\nthe audit excludes integral-valued ones by design (*\"NOT a precision finding —\nexact in binary64\"*). A naive `isinstance(o, float)` walk gives 168 against a\nbaseline entry of 93 for `pentagon-multipair-borromean-h4-probe` and reads as a\nstale baseline; on the audit's definition it is 93/93 exactly. Calibrate against\na known entry before quoting any figure here.\n\nAlso worth a caution I did NOT resolve: **18 dirty twins are NOT in the baseline\nat all**, yet the ratchet reports `NEW dirty witnesses: 0`. Either the audit does\nnot walk those paths or they are excluded some other way. Not established, and it\nis the kind of gap that hides real dirt — worth one measurement by whoever picks\nthis up.\n\n\n**RETRACTED, same session, one measurement later: the \"18 unbaselined dirty\ntwins\" flag was a FALSE ALARM, and the figure was wrong too.**\n\nThe paragraph above closed by flagging *\"18 dirty twins are NOT in the baseline at\nall, yet the ratchet reports NEW dirty witnesses: 0 … the kind of gap that hides\nreal dirt\"*. Measured: there are **21** such twins, **17** of them non-integral\ndirty, and **all 17 are under `computations/_deprecated/`** — which the audit\nexcludes by design, as does every grep in AGENTS.md (`grep -v _deprecated`). The\nremaining 4 are the zero-float twins of `qou-baye`'s orphans.\n\n    395  computations/_deprecated/he4-canonical-tr-m-block-fingerprint.witness.json\n    242  computations/_deprecated/canonical-with-proper-tower.witness.json\n    234  computations/_deprecated/path-b-habiro-mass-probe.witness.json\n    ... 14 more, every one under _deprecated/\n\n**So the ratchet is behaving correctly and there is nothing hidden.** The 1205\ndouble-counted figure and the 19 pairs above are unaffected — those are all live\npaths.\n\nRecorded rather than quietly deleted because the failure is instructive: I raised\na possible detector blind spot **from the same uncalibrated count** that had\nalready produced the 168-vs-93 artefact two paragraphs up, and did not re-run it\non the corrected measure before writing it down. A flagged non-gap costs the next\nagent a session, so the correction belongs where the flag was.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-ls7l` (work-plan reorganisation 2026-10-04). Evidence: habiro_coefficients_extended witness defect, same file [title] (m); STALLED claim (in-progress, last update 2026-09-13)\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-kcii/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-kcii</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-scrapped">scrapped</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>habiro-coefficients-extended.witness.json exists twice, with different q0Anchor</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-21T15:05:02Z">2026-08-21 15:05 UTC</time></span>
+      <span>Updated <time datetime="2026-10-04T15:13:05Z">2026-10-04 15:13 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kcii--habiro-coefficients-extendedwitnessjson-exists-twi.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-kcii--habiro-coefficients-extendedwitnessjson-exists-twi.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-kcii</code></td></tr>
+      <tr><th scope="row">Status</th><td>scrapped</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-21T15:05:02Z">2026-08-21 15:05 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:13:05Z">2026-10-04 15:13 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Found 2026-08-21 diagnosing <a href="../qou-3zby/">qou-3zby</a> (the red L1 tr_M gate).</p>
+<p>computations/habiro-coefficients-extended.witness.json        q0Anchor=ambiguous
+computations/habiro/habiro-coefficients-extended.witness.json q0Anchor=ABSENT</p>
+<p>Identical payload (json-equal 'data') and identical scriptHash 6fdad0d63cff,
+both computedAt 2026-07-18. They differ ONLY in the anchor field.</p>
+<p>Why it matters beyond tidiness: which copy you get depends on how you
+resolve the name. The gate uses _path_bridge.witness_path and gets the
+top-level one. A probe I wrote used rglob and got the OTHER one, and
+reported the wrong q0Anchor for its headline input until I caught it. Two
+files with the same name, the same hash, and different provenance metadata
+is a trap for exactly the kind of audit that reads witnesses by stem -- and
+several do.</p>
+<p>Not fixed in that PR: deciding which copy is canonical (and whether
+'ambiguous' or absent is the right label for it) is the Habiro arc's call,
+not a bystander's. Note the anchor question is live -- Habiro's values are
+measured at the PROTON pin (<a href="../qou-3zby/">qou-3zby</a>), so 'ambiguous' may itself be wrong.</p>
+<p>Cheap check for whoever takes it: are there OTHER duplicated witness stems?
+The one-liner is a find | basename | sort | uniq -d over computations/.</p>
+<h2>MEASURED: it is 25 stems, not one — and none is a harmless copy</h2>
+<p>duplicated witness stems in computations/ (excl. _deprecated) : 25
+payload identical, same anchor  :  0
+payload identical, anchor differs: 0
+PAYLOAD DIFFERS                 : 25</p>
+<p>Every single duplicated stem holds two DIFFERENT results under one name.
+Contradictory anchors are common among them:</p>
+<p>alpha-k-jones-markov-h3        None      vs proton
+alpha-k-jones-markov-h4        None      vs proton
+geom-leading-alt-q-locality    None      vs proton
+pentagon-to-borromean-h4       ambiguous vs proton
+per-knot-density-borromean-h4  None      vs proton
+habiro-coefficients-extended   ambiguous vs None
+q0-consistency-audit           None      vs None
+e0-calibration-audit           None      vs None</p>
+<p>Note e0-calibration-audit and q0-consistency-audit are in the list: two of
+the AUDIT witnesses are themselves duplicated with differing payloads.</p>
+<p>CORRECTION to my own first measurement. I initially reported habiro's two
+copies as 'identical payload' -- that compared only the  block. A
+whole-document comparison (excluding computedAt/commitSha/durationMs/
+scriptHash/engineVersion/environment) shows they differ. My first classifier
+then had a second bug: it left q0Anchor INSIDE the payload comparison, so
+the 'anchor differs' bucket was unreachable and everything fell into
+'payload differs' for the wrong reason. Both fixed; the 25 stands under the
+corrected classifier.</p>
+<p>Reproduce:
+find computations -name '<em>.witness.json' -not -path '</em>_deprecated*' <br>
+| xargs -n1 basename | sort | uniq -d</p>
+<p>Which copy a consumer gets depends on how it resolves the name --
+_path_bridge.witness_path vs rglob vs a hardcoded path. That is not a
+theoretical risk: it already produced one wrong reading (<a href="../qou-3zby/">qou-3zby</a> probe,
+caught pre-commit).</p>
+<h2>Correction: the two copies are NOT payload-identical (2026-08-23)</h2>
+<p>Commit <a href="https://github.com/litlfred/qou/commit/667c9ab3f6"><code>667c9ab3f6</code></a>, which flagged this duplicate, describes the two files
+as having <em>"identical payload and scriptHash but different q0Anchor"</em>. The
+scriptHash half is right; <strong>the payload half is wrong</strong>, and it is wrong on
+the field that matters.</p>
+<p>Measured on both files:</p>
+<pre><code>same scriptHash   : True   (6fdad0d63cff)
+payload identical : False
+file size         : 23857 B  (computations/)  vs  1892 B  (computations/habiro/)
+
+only in A         : q0Anchor
+only in B         : engineVersion
+shared keys DIFFERING: results, commitSha, computedAt, engine, scriptCommitSha
+</code></pre>
+<p><strong><code>results</code> differs.</strong> So this is not a benign copy that merely disagrees
+about its anchor label — the two files disagree about the numbers, while
+advertising the same producer hash. A consumer resolving the wrong path gets
+different mathematics, not just a different label, and <code>scriptHash</code> gives no
+warning because it matches.</p>
+<p>That raises the priority of this bean: the duplicate is a correctness hazard,
+not a tidiness issue. It also means whichever copy is regenerated to drain the
+pin straddle (<a href="../qou-3zby/"><code>qou-3zby</code></a> / <a href="../qou-dau6/"><code>qou-dau6</code></a>), the OTHER copy stays stale and
+silently wrong.</p>
+<p>Note the 12x size difference suggests one is a truncated or partial write
+rather than a full second run — worth establishing which is authoritative
+before deleting either.</p>
+<h2>The second copy is not data at all — it is a PRE-FIX FAILED RUN (2026-08-23)</h2>
+<p>Sharpens the correction above. <code>computations/habiro/habiro-coefficients-extended.witness.json</code>
+does not hold different numbers; it holds <strong>no numbers</strong>. All four isotope
+keys are error records:</p>
+<pre><code>D (deuteron, A=2)  {'error': 'ValueError: LaurentQ.from_sympy: non-Laurent factor ...'}
+T (triton, A=3)    same
+3He (helion, A=3)  same
+4He (alpha, A=4)   same
+</code></pre>
+<p>That is why it is 1892 B against the top-level copy's 23857 B — it is a
+<strong>failed regeneration attempt that got committed</strong>, not a second successful run.</p>
+<p><strong>Dating it: this predates <a href="https://github.com/litlfred/qou/pull/5376">PR #5376</a>.</strong> Per <a href="../qou-iayk/"><code>qou-iayk</code></a>, the LaurentQ parser
+fix landed in <a href="https://github.com/litlfred/qou/issues/5376">#5376</a> and the producer then runs <strong>4/4 clean</strong>. So this file
+captures the failure mode that fix removed. It is stale in the strongest
+sense — not merely out of date, but a record of an error that no longer
+occurs.</p>
+<p><strong>Consequence for the disposition.</strong> The earlier note asked which copy is
+authoritative before deleting either. That question is now answered: the
+top-level copy is the only one carrying data, and the <code>habiro/</code> copy has no
+recoverable content to preserve. It still must not be deleted casually — a
+consumer may resolve that path (the <a href="https://github.com/litlfred/qou/commit/667c9ab3f6"><code>667c9ab3f6</code></a> probe did exactly that,
+via <code>rglob</code>) and would then read an error record as though it were a
+witness. Fix the resolution, then remove the artifact.</p>
+<p><strong>Not the regeneration blocker.</strong> Do not read this as the reason Habiro
+cannot be regenerated. Per <a href="../qou-iayk/"><code>qou-iayk</code></a> the parser error is FIXED; the live
+blocker is that the fresh values contradict a landed D(u) closed-form law
+that the old witness satisfies exactly. Different problem, different bean.</p>
+<h2>The MECHANISM is undetected: 6 sites bypass the resolver (2026-08-23)</h2>
+<p><code>duplicate_witness_stem_audit</code> measures the duplication and, better, the
+7 consumer-splitting stems. It does <strong>not</strong> detect the mechanism by which the
+incident in its own docstring happened — <em>"a probe used <code>rglob</code> instead of
+the resolver, read the other copy, and reported the wrong q0Anchor"</em>. Its
+only <code>rglob</code> references are that narrative and its own sweeps.</p>
+<p>So a recurrence would not be caught. Six sites resolve a witness or producer
+<strong>recursively by name and take one</strong>, without calling
+<code>_path_bridge.witness_path</code>:</p>
+<pre><code>computations/q0_muon_reproduction_sweep.py    L105   return w      (first match)
+computations/witness_padding_provenance.py    L209   hits[0]
+computations/producer_repad_sweep.py          L159   hits[0]
+computations/witness_provenance_audit.py      L356   return cand   (first match)
+computations/q0_repin_sweep.py                L332   break         (first non-deprecated)
+scripts/convention-c-taint.py                 L108   return first
+</code></pre>
+<p>Spot-verified on three of them: none references <code>witness_path</code> at all.</p>
+<p><strong>Why 'first match' is not a tie-break.</strong> <code>Path.rglob</code> yields in
+<code>os.scandir</code> order — filesystem-dependent, and <strong>not</strong> sorted. Several of
+these sites do not wrap it in <code>sorted()</code>. So the copy chosen is not merely
+<em>a</em> deterministic wrong one; it can differ between machines and between runs
+after unrelated file churn. That is the worst failure shape for a witness
+read: silent, and not reproducible from the source.</p>
+<p><strong>Scope, honestly.</strong> This is the <em>capability</em> to pick wrong. I have NOT
+established that any of the six currently resolves one of the 25 ambiguous
+stems — that needs per-call-site tracing of what names reach each. Read it as
+'the guard rail is absent here', not as six live defects. Four of the six are
+sweep/audit drivers, where a wrong pick corrupts a report rather than a
+published number; <code>witness_provenance_audit</code> is itself an audit.</p>
+<p><strong>Cheapest fix, if wanted:</strong> route these through <code>witness_path</code>, which
+already implements the prefer-dir search order. Failing that, <code>sorted()</code> at
+minimum, and a hard error on <code>len(hits) > 1</code> rather than a silent <code>[0]</code>.</p>
+<p>Not building a detector for this here — if it should be gated, the existing
+<code>duplicate_witness_stem_audit</code> is its natural home rather than a second
+script scanning the same tree.</p>
+<h2>Six bypasses fixed; the resolver itself was one too (<a href="https://github.com/litlfred/qou/pull/5589">PR #5589</a>, 2026-08-23)</h2>
+<p>Measured first: <strong>25 duplicated stems, 6 consumer-splitting</strong> — not 7. The
+habiro fix removed one. Do not quote the 7.</p>
+<h3>The root cause was in <code>witness_path</code>, not only in the bypasses</h3>
+<p><code>_path_bridge._WITNESS_DIRS</code> was built from an <strong>unsorted</strong> <code>_HERE.iterdir()</code>,
+so the canonical resolver the six sites were meant to be routed <em>to</em> carried
+the same defect they did. Measured cluster tail before the fix:
+<code>phase5, a_operator, markov, probes, substrate, alpha, audits, habiro, sweeps, qbeta, hecke</code>. Sorted now. Verified over 500 (consumer dir, duplicated stem)
+pairs: <strong>0 resolutions moved</strong> — it removes nondeterminism, it does not move a
+number.</p>
+<p>Note <code>duplicate_witness_stem_audit._cluster_dirs()</code> claims to mirror
+<code>_WITNESS_DIRS</code> but always sorted, so the audit's predictions and actual
+behaviour could disagree. They now genuinely agree.</p>
+<h3>Two of the six were LIVE defects, not latent capability</h3>
+<p>The bean scoped these as "the capability to pick wrong". For two that was too
+generous:</p>
+<p><strong><code>q0_muon_reproduction_sweep</code> was self-certifying.</strong> <code>run_one</code> resolves the
+path ONCE, reads its committed text, runs the producer, then reads <code>fresh</code>
+back <em>from the same path</em>. <code>_witness_for</code> preferred the <code>computations/</code> ROOT,
+but producers emit beside themselves — so for a cluster-resident producer with
+a stale root copy, the producer rewrote the cluster file while the sweep
+re-read the untouched root file. committed == fresh, empty diff, <strong>PASS
+printed for a producer never verified</strong>. Measured over the 623-entry manifest:
+<strong>17</strong> producers in that position (adjacent_vs_full_probe,
+alpha_k_jones_markov_h3/h4, eleven probes/ entries). The rglob fallback also
+had no <code>_deprecated</code> filter and sent <code>hecke_character_symbolic</code> into
+<code>_deprecated/</code>. Fixed to <code>witness_path(name, producer.parent)</code>; 622 resolved,
+605 unchanged, exactly those 17 moved, <code>_deprecated</code> 1 → 0.</p>
+<p><strong><code>convention-c-taint</code> read three producers' edges out of <code>_deprecated/</code>.</strong>
+<code>_read_source</code>'s fallback had no <code>_deprecated</code> filter, and <code>_deprecated/</code>
+precedes <code>probes/</code>/<code>audits/</code> in this tree's scandir order:
+<code>path_b_habiro_mass_probe</code>, <code>rho_k_markov_multiplicativity_probe</code>,
+<code>term5_aK_audit</code> all had their read-edges extracted from retired source. Wrong
+edges in a convention-C taint fixpoint are the thing the script exists to
+compute. Graph moved 3617 → 3606 edges over 5 producers; ruled out my own
+harness by running the committed <code>build_graph</code> twice (0 differences).</p>
+<p><code>witness_provenance_audit.py</code> there is <strong>the first demonstrated consequence of
+<a href="../qou-2r42/">qou-2r42</a></strong>: the old code read the ROOT correctness audit and attributed its
+edges — including its own test fixtures <code>foo-bar</code>, <code>x</code>, <code>mine</code>, <code>anything</code>,
+<code>orphan</code> — to <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/witness-provenance-audit.witness.json"><code>audits/witness-provenance-audit.witness.json</code></a>, which the
+<strong>audits/ I14 completeness audit</strong> produces. Nineteen bogus edges out, eight
+real ones (q-pinning-50-digit, methodology-deprecation, the
+-audit/-scan/-compliance suffixes) in.</p>
+<p>The other four sites: <code>witness_padding_provenance</code> and <code>producer_repad_sweep</code>
+(sorted + refuse an ambiguous basename rather than blind-pick; the latter also
+now resolves beside the witness that names it, which fixes it deterministically
+picking the WRONG <code>witness_provenance_audit.py</code>), <code>witness_provenance_audit</code>
+itself (its <code>{p.name: p}</code> producer index was <strong>last-wins over an unsorted
+rglob</strong> — a 7th site, in the file the bean already named; verified
+protective-only: 2437 witnesses, <strong>0 verdicts changed</strong>), and <code>q0_repin_sweep</code>
+(before/after snapshots each ran their <strong>own</strong> rglob across the producer's run,
+so <code>rel_moves</code> could compare the before-text of one file to the after-text of
+another; resolved once now — 609 pairs, 16 moved, and those 16 are exactly the
+pairs with >1 copy).</p>
+<h3>The mechanism is now detected — <code>--bypasses</code></h3>
+<p>Added to <code>duplicate_witness_stem_audit</code> (its natural home, as this bean said).
+AST-based: flags <code>[index]</code>, <code>next()</code>, first-hit <code>break</code>, basename-keyed
+comprehensions, and <code>hits = list(...)</code> → <code>hits[0]</code>; recognises <code>sorted()</code>
+structurally.</p>
+<p><strong>Back-testing it mattered more than writing it.</strong> On the fixed tree it reports
+a clean 0 LIVE, which proves nothing. Run against the <code>origin/main</code> sources it
+flags all six files at 11 sites — 105, 209, 159, 356+364, 176+344+382, 108 —
+matching every line this bean names (the L332 recorded here had drifted to
+344). The <strong>first</strong> version missed two of the six: it walked only the
+expression tree, so <code>hits = list(...)</code> … <code>hits[0]</code> was invisible while it
+flagged an unrelated <code>sorted()</code> comprehension a few lines above. Adding
+assignment-then-subscript tracking also took the tree-wide count from 8
+unordered sites to <strong>17</strong> — nine that were there all along and unseen.</p>
+<h2>The 25 duplicates: disposition, and why NOTHING was deleted</h2>
+<p>Compared both copies of every stem with the ephemeral set masked (computedAt /
+commitSha / durationMs / scriptHash / engineVersion / environment /
+invocation):</p>
+<pre><code>copies identical after masking provenance : 0
+copies genuinely differ in content        : 25
+</code></pre>
+<p><strong>No pair is a harmless copy.</strong> So consolidating any of them changes what some
+consumer reads, and since <code>witness_path</code> searches the root before the clusters,
+deleting a stale root copy silently flips every non-cluster consumer onto
+different numbers. That is the outcome this bean exists to prevent, so no
+witness was deleted.</p>
+<p>Which copy is LIVE is nonetheless decidable for 23 of 25, and the shape is
+uniform: the producer sits in a cluster dir and writes <code>Path(__file__).parent</code>,
+so the <strong>cluster copy is written and the root copy is a pre-refactor leftover
+no producer touches</strong>. This is the habiro failure mode generalised — and
+inverted: habiro's producer wrote the cluster copy nobody read, and was
+repointed to the root; here the producers write the cluster copy while
+<code>witness_path</code> hands most consumers the root one.</p>
+<p>Not decidable, left alone:</p>
+<ul>
+<li><strong><code>qbeta-phib-2loop-bdictionary</code></strong> — two genuinely different producers share
+a basename AND their witnesses share a basename; both witnesses record the
+same <code>scriptFile</code>, and the top-level keys differ (<code>context</code> vs <code>data</code>). The
+answer is a rename by the qβ arc, not a deletion. It is also the one
+cluster-vs-cluster pair, i.e. the only stem where <code>_WITNESS_DIRS</code> ordering is
+load-bearing. <strong>The convention-c-taint fix moved this producer's resolution
+probes/ → qbeta/ — that is arbitrary, follows from <code>docs</code> last-wins aliasing,
+and is NOT claimed as a fix.</strong></li>
+<li><strong><code>e0-calibration-audit</code></strong> — neither copy records a <code>scriptFile</code>. The
+producer (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/e0_calibration_audit.py"><code>audits/e0_calibration_audit.py</code></a>) writes <code>HERE/</code> = <code>audits/</code>, so
+the root copy is the leftover; but it is <strong>50902 B against 1868 B</strong> with the
+same key set, i.e. the retired run reported far more findings. Worth an
+owner's eye before either is touched.</li>
+<li><strong><code>q0-consistency-audit</code></strong> — <code>audits/</code> copy is 64284 B and producer-written;
+the root copy is 1023 B with a <strong>different schema</strong> (<code>new_proton_q0</code>,
+<code>old_muon_q0</code>, <code>timestamp</code>, none of which appear in the live one). Live
+consumer <code>witness_constant_staleness.py</code> currently resolves to that 1 KB
+stale-schema copy.</li>
+<li><strong><code>option-e-deuteron-delta-lambda-probe</code></strong> — the only producer writes
+<code>probes/</code>, yet the <strong>root</strong> copy carries today's <code>computedAt</code> (2026-08-23)
+and the probes/ copy 2026-07-19. Something refreshed a copy its producer does
+not write. Most root copies in this set went stale while their cluster twin
+was refreshed today; this one is the other way round. Unexplained — recorded,
+not guessed at.</li>
+</ul>
+<h3>Follow-ups (not done here, deliberately)</h3>
+<ol>
+<li>Consolidating the 23 decidable pairs is a <strong>per-consumer</strong> job, not a
+deletion sweep: each needs its readers re-pointed before the leftover goes,
+because no pair is content-identical.</li>
+<li>The 17 latent unordered glob sites <code>--bypasses</code> now lists.</li>
+<li><code>qbeta-phib-2loop-bdictionary</code>: rename, qβ arc's call.</li>
+</ol>
+<h2>2026-09-06 — both open items answered: the duplicate is GONE and the cheap check is now a permanent audit</h2>
+<p>Found by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a> (16th of 291 artifact beans, 19
+commits over its named paths since 2026-08-23).</p>
+<h3>1. The bean's own instance is resolved</h3>
+<p><code>find computations -name 'habiro-coefficients-extended.witness.json'</code> returns
+<strong>one</strong> file — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro-coefficients-extended.witness.json"><code>computations/habiro-coefficients-extended.witness.json</code></a>,
+<code>q0Anchor: muon</code>, regenerated 2026-08-30. The <a href="https://github.com/litlfred/qou/tree/HEAD/computations/habiro"><code>computations/habiro/</code></a> copy is
+gone.</p>
+<p><strong>And the producer now carries the fix with this bean's own diagnosis in its
+source.</strong> <code>habiro_coefficients_extended.py:205-217</code> writes to
+<code>_COMPUTATIONS / "habiro-coefficients-extended.witness.json"</code> and explains why:</p>
+<blockquote>
+<p>This previously wrote <code>HERE / …</code>, i.e. <a href="https://github.com/litlfred/qou/tree/HEAD/computations/habiro"><code>computations/habiro/</code></a>. Every consumer
+that matters reads the <code>computations/</code> root — <code>cross_check_trM_1ppb</code> (the L1
+gate), <code>d_u_closed_form_proof</code>, <code>mass_formula_6term_mpfr_50dps</code> — so the
+producer refreshed a copy nobody reads while the copy everybody reads went
+stale. … Bean <a href="./"><code>qou-kcii</code></a>.</p>
+</blockquote>
+<p>It also <strong>deliberately does not use <code>_path_bridge.witness_path</code> for output</strong>,
+naming the exact trap this bean reported: <em>"it searches <code>prefer_dir</code> first,
+which is what handed a habiro/-local probe the dead error-record copy and made
+it report the wrong <code>q0Anchor</code> (667c9ab3f6)."</em></p>
+<p>That is the same finding this bean made, reached independently and fixed at the
+producer — the strongest possible disposition for it.</p>
+<h3>2. The "cheap check for whoever takes it" — done, and permanentised</h3>
+<p>The bean proposes <em>"a <code>find | basename | sort | uniq -d</code> over <code>computations/</code>"</em>.
+That exists as
+<a href="computations/audits/duplicate_witness_stem_audit.py"><code>computations/audits/duplicate_witness_stem_audit.py</code></a>,
+and it is better than the one-liner: it reports, per duplicated stem, <strong>which
+copy each consumer reads</strong>.</p>
+<pre><code>witness stems duplicated across paths : 27
+of those, CONSUMERS DIVERGE on        :  8
+</code></pre>
+<p><strong>Run the one-liner too, and reconcile — the numbers differ and both are
+right.</strong> My raw <code>find | uniq -d</code> gives <strong>53</strong>; the audit gives <strong>27</strong>. The
+difference is exactly the <code>_deprecated/</code> tree: excluding it gives 27, so
+<code>53 = 27 live + 26 involving a deprecated copy</code>. Quote 27 for live surface.</p>
+<p>The eight where a "cleanup" would change what code reads:</p>
+<pre><code>adjacent-vs-full-probe            alpha-k-jones-markov-h3
+alpha-k-jones-markov-h4           hecke-core-symbolic-migration
+option-e-deuteron-delta-lambda-probe   pentagon-rt-torus-knot-higgs-probe
+q0-consistency-audit              qbeta-phib-2loop-bdictionary
+</code></pre>
+<p>The audit is careful about its own limits (<em>"these are REFERENCES, not verified
+reads: the scan is textual"</em>) and declines to gate, pointing at <a href="../qou-2r42/"><code>qou-2r42</code></a> for a
+pair where consolidating by name would swap one audit for a different one. So
+this bean's follow-up question is answered and owned; it does not need to
+re-ask it.</p>
+<h3>3. One thread I did NOT close, named rather than guessed</h3>
+<p>The bean's live worry was <em>"Habiro's values are measured at the PROTON pin
+(<a href="../qou-3zby/"><code>qou-3zby</code></a>), so 'ambiguous' may itself be wrong."</em> The label is now <code>muon</code>, and
+the stamp is <strong>internally consistent</strong>: the recorded <code>q0Value</code> is
+<code>1.109978595642739046681795…</code>, which is the live muon pin to <strong>0.0 ppb</strong> and
+<strong>11.6141 ppb</strong> from the proton pin.</p>
+<p>But that verifies the <em>stamp against itself</em>, not the payload's layer. Two facts
+sit oddly together and I have not reconciled them:</p>
+<ul>
+<li><code>habiro_coefficients_extended</code> is in <strong>none</strong> of the manifest's three lists
+(<code>ideal_muon</code> / <code>physical_proton</code> / <code>ambiguous</code>), and <code>q_parameter</code> selects by
+<code>if _stem in _man["ideal_muon"]</code>, so an untagged stem resolves to <strong>proton</strong>.</li>
+<li>Its arithmetic is <strong>symbolic</strong> — line 98 takes <code>q</code> as a free sympy symbol —
+so the producer chooses no numeric pin at all.</li>
+</ul>
+<p>An untagged, symbolic producer whose witness nonetheless stamps <code>muon</code> is not
+obviously wrong (a symbolic result is anchor-free, and the stamp may be recording
+the evaluation point a consumer uses), but it is not obviously right either, and
+I could not find where <code>stamp_staleness_metadata</code> sources the anchor. <strong>Whether
+this is correct or a straddle is unresolved</strong>; it is the <a href="../qou-aj91/"><code>qou-aj91</code></a> "67 untagged"
+shape, one instance. Not asserted as a defect.</p>
+<h2>The raw-float64 consequence: both copies are baselined, and only one drains</h2>
+<p>Found 2026-09-07 from the drain side (<a href="../qou-r47m/"><code>qou-r47m</code></a>), and it is a concrete cost of
+this duplication rather than another instance of it. The count is <strong>27</strong> stems
+now, up from the 25 measured above.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/raw-float64-baseline.json"><code>computations/raw-float64-baseline.json</code></a> keys witnesses by PATH, so a duplicated
+stem gets <strong>two entries</strong> and the same quantity is counted twice in the backlog.
+Worse, the producer writes only one of them, so re-running drains only that one
+and the other sits at its baselined count forever.</p>
+<p>Worked instance, measured:</p>
+<table>
+<thead>
+<tr>
+<th>path</th>
+<th>size</th>
+<th>baselined dirty</th>
+<th>touched by a re-run?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/pentagon-rt-torus-knot-higgs-probe.witness.json"><code>computations/pentagon-rt-torus-knot-higgs-probe.witness.json</code></a></td>
+<td>29,293 B</td>
+<td><strong>346</strong></td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/pentagon-rt-torus-knot-higgs-probe.witness.json"><code>computations/probes/pentagon-rt-torus-knot-higgs-probe.witness.json</code></a></td>
+<td>49,364 B</td>
+<td>0</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>The producer is <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/pentagon_rt_torus_knot_higgs_probe.py"><code>computations/probes/pentagon_rt_torus_knot_higgs_probe.py</code></a> and
+writes beside itself. Running it changed the <code>probes/</code> copy and left the
+top-level one untouched — confirmed by <code>git status</code>, not inferred. Its source
+already carries the fix (its own comment: <em>"These were <code>float()</code> at
+construction, which is where 389 raw float64 fields entered a witness"</em>), so the
+top-level copy is a pre-fix artifact that no producer can reach.</p>
+<p>Same shape, from the table of duplicated stems: <code>pentagon-to-borromean-h4-probe</code>
+(216 dirty top-level, 0 in <code>probes/</code>). The other 25 pairs mostly carry EQUAL
+dirty counts on both sides (<code>adjacent-vs-full-probe</code> 276/276,
+<code>ew-couplings-substrate-derivation-probe</code> 178/176), which is the double-count
+case rather than the orphan case.</p>
+<p><strong>Not proposing a fix here</strong> — which copy is canonical is this bean's open
+question and, per the note above, the owning arc's call rather than a
+bystander's. Recording only that the duplication has a measurable cost in a
+second place, and that any backlog figure quoted from the baseline is inflated
+by the duplicated stems.</p>
+<hr>
+<h2>A SECOND, larger double-count in the same baseline — and it is not the one recorded above (2026-09-07)</h2>
+<p>This bean records that duplicated witness stems are <strong>double-counted</strong> in <code>raw-float64-baseline.json</code> because the baseline keys by path and both copies are listed. Measured today, that is <strong>18 stems / 2,374 fields</strong> — correct as stated.</p>
+<p>There is a second effect it does not cover, and it is worse in kind. For <strong>21 dirty entries / 1,550 fields</strong>, the baseline lists <strong>only one</strong> path, and that path is the one <strong>no producer writes to</strong> — a pre-refactor copy left at the <code>computations/</code> root when the producer moved into <code>probes/</code> (or <code>substrate/</code>, or <code>alpha/</code>). Those entries are not merely counted twice; they are <strong>undrainable</strong>, because re-running the producer regenerates the sibling and never touches them.</p>
+<p><strong>633 of the 1,550 are already fixed at the live path.</strong> So the backlog charges the corpus for work that is finished.</p>
+<p>Two of the orphans are <strong>cited by path from the paper</strong> while their live sibling is at 0 dirty — the mass-binding-algorithms appendix (<code>mba-step02-gs-reduction.ts:13</code>) points at the 31-dirty <code>hecke-core-symbolic-migration.witness.json</code> orphan, and two Lean files point at the 216-dirty <code>pentagon-to-borromean-h4-probe.witness.json</code> orphan.</p>
+<p>Full table, method, and the disposition options: bean <a href="../qou-baye/"><code>qou-baye</code></a>.</p>
+<p><strong>Consequence for anyone quoting a remaining-backlog figure off this baseline:</strong> it is inflated by both effects, not one.</p>
+<hr>
+<h3>MEASURED CORPUS-WIDE, 2026-09-13: 19 pairs / 1205 fields double-counted in the raw-float64 baseline</h3>
+<p>This bean records the double-counted-stem trap on one witness. Measured across
+the whole <code>raw-float64-baseline.json</code> (1003 entries, 30,985 fields), from a drain
+session that hit it while size-ranking targets:</p>
+<p><strong>19 stems appear at TWO paths and BOTH paths are in the baseline</strong>, so their
+fields are counted twice. Largest:</p>
+<table>
+<thead>
+<tr>
+<th align="right">entry A</th>
+<th align="right">entry B</th>
+<th>stem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">276</td>
+<td align="right">276</td>
+<td><code>adjacent-vs-full-probe</code></td>
+</tr>
+<tr>
+<td align="right">178</td>
+<td align="right">176</td>
+<td><code>ew-couplings-substrate-derivation-probe</code></td>
+</tr>
+<tr>
+<td align="right">117</td>
+<td align="right">117</td>
+<td><code>rt-route-w-specific-correction-probe</code></td>
+</tr>
+<tr>
+<td align="right">115</td>
+<td align="right">115</td>
+<td><code>geom-leading-alt-q-locality-probe</code></td>
+</tr>
+<tr>
+<td align="right">105</td>
+<td align="right">105</td>
+<td><code>rt-w-sqrt-quantum-two-probe</code></td>
+</tr>
+<tr>
+<td align="right">93</td>
+<td align="right">93</td>
+<td><code>pentagon-multipair-borromean-h4-probe</code></td>
+</tr>
+</tbody>
+</table>
+<p>Taking the lower of each pair: <strong>1205 fields counted twice.</strong> In every case one
+path is <code>computations/&#x3C;stem></code> and the other <code>computations/probes/&#x3C;stem></code> (or
+<code>alpha/</code>, <code>substrate/</code>) — the same subdirectory refactor that produced this
+bean's case and <a href="../qou-baye/"><code>qou-baye</code></a>'s orphans.</p>
+<p><strong>Combined with <a href="../qou-baye/"><code>qou-baye</code></a>'s 4 orphans / 615 fields, 1820 of 30,985 baseline
+fields — 5.9 % — are not real work.</strong> Worth stating the reassuring half too:
+<strong>~94 % of the remaining backlog IS genuine</strong>, so the queue is not mostly
+bookkeeping.</p>
+<p><strong>These 19 are a different disposition from <a href="../qou-baye/"><code>qou-baye</code></a>'s 4.</strong> An orphan's twin is
+CLEAN, so the fix is deletion (owner call). Here <strong>both copies are dirty</strong>, so a
+producer re-run drains whichever path the producer writes and leaves the other —
+i.e. draining one halves the pair rather than closing it, and the leftover then
+looks like an orphan. Anyone draining a stem on this list should check which path
+their producer writes and say so, or the next session will read the survivor as a
+regression.</p>
+<p><strong>Method note, because it decides the number.</strong> Count only NON-INTEGRAL floats:
+the audit excludes integral-valued ones by design (<em>"NOT a precision finding —
+exact in binary64"</em>). A naive <code>isinstance(o, float)</code> walk gives 168 against a
+baseline entry of 93 for <code>pentagon-multipair-borromean-h4-probe</code> and reads as a
+stale baseline; on the audit's definition it is 93/93 exactly. Calibrate against
+a known entry before quoting any figure here.</p>
+<p>Also worth a caution I did NOT resolve: <strong>18 dirty twins are NOT in the baseline
+at all</strong>, yet the ratchet reports <code>NEW dirty witnesses: 0</code>. Either the audit does
+not walk those paths or they are excluded some other way. Not established, and it
+is the kind of gap that hides real dirt — worth one measurement by whoever picks
+this up.</p>
+<p><strong>RETRACTED, same session, one measurement later: the "18 unbaselined dirty
+twins" flag was a FALSE ALARM, and the figure was wrong too.</strong></p>
+<p>The paragraph above closed by flagging <em>"18 dirty twins are NOT in the baseline at
+all, yet the ratchet reports NEW dirty witnesses: 0 … the kind of gap that hides
+real dirt"</em>. Measured: there are <strong>21</strong> such twins, <strong>17</strong> of them non-integral
+dirty, and <strong>all 17 are under <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a></strong> — which the audit
+excludes by design, as does every grep in AGENTS.md (<code>grep -v _deprecated</code>). The
+remaining 4 are the zero-float twins of <a href="../qou-baye/"><code>qou-baye</code></a>'s orphans.</p>
+<pre><code>395  computations/_deprecated/he4-canonical-tr-m-block-fingerprint.witness.json
+242  computations/_deprecated/canonical-with-proper-tower.witness.json
+234  computations/_deprecated/path-b-habiro-mass-probe.witness.json
+... 14 more, every one under _deprecated/
+</code></pre>
+<p><strong>So the ratchet is behaving correctly and there is nothing hidden.</strong> The 1205
+double-counted figure and the 19 pairs above are unaffected — those are all live
+paths.</p>
+<p>Recorded rather than quietly deleted because the failure is instructive: I raised
+a possible detector blind spot <strong>from the same uncalibrated count</strong> that had
+already produced the 168-vs-93 artefact two paragraphs up, and did not re-run it
+on the corrected measure before writing it down. A flagged non-gap costs the next
+agent a session, so the correction belongs where the flag was.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <a href="../qou-ls7l/"><code>qou-ls7l</code></a> (work-plan reorganisation 2026-10-04). Evidence: habiro_coefficients_extended witness defect, same file [title] (m); STALLED claim (in-progress, last update 2026-09-13)
+Content is untouched; only this work item is closed.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

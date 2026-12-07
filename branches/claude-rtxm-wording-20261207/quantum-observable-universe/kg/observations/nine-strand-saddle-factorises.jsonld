@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-nine-strand-saddle-factorises",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:nine-strand-saddle-factorises",
+  "kind": "conjecture",
+  "title": "C9-F: the nine-strand saddle factorises",
+  "tags": [
+    "beta-decay",
+    "nine-strand",
+    "neutron"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandSaddleFactorises",
+  "text": "nine-strand-saddle-factorises.md",
+  "provenance": "authored"
+}

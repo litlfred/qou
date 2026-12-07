@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kt03",
+  "dcterms:title": "[REST S-REST-7] Evidence to qa-reports",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T16:36:00Z",
+  "dcterms:modified": "2026-10-04T16:36:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5lsb/",
+    "dcterms:identifier": "qou-5lsb",
+    "dcterms:title": "Migration: content data, QA sidecars and library"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kt03--rest-s-rest-7-7-s-rest-7-evidence-to-qa-reports-sc.md"
+  },
+  "dcterms:description": "From the REST migration analysis (2026-10-04), story S-REST-7. Full report: docs/audits/2026-10-04-workplan-and-migration/REST_report.md.\n\n7. S-REST-7: Evidence to qa-reports. - Scope: `docs/qa`, `build-logs`, `.work/*.jsonl`. - Done when: the files are on the `qa-reports` branch with sha256 equal to main's, and main's copies are removed in the same PR. - Size S.\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check."
+}

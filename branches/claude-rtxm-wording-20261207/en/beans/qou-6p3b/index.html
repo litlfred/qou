@@ -1,0 +1,1661 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qfac/dim_q threading: 12 decisions, not 133 edits (scoped) (qou-6p3b)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6p3b",
+  "dcterms:title": "qfac/dim_q threading: 12 decisions, not 133 edits (scoped)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T14:15:32Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4cu3/",
+    "dcterms:identifier": "qou-4cu3",
+    "dcterms:title": "EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6p3b--qfacdim-q-threading-12-decisions-not-133-edits-sco.md"
+  },
+  "dcterms:description": "## Scoped 2026-08-24 — full analysis in docs/audits/2026-08-24-qfac-dimq-threading-scope.md\n\nFollow-on to `qou-wee5` (closed, #5646). **The site count is the wrong unit.**\n\n### Measured (main @ b134176d93)\n\n    191 call sites; 47 already pass q; 144 defaulted\n    -11 generated qou-mass mirror (regenerated, never hand-edited)\n    = 133 LIVE in 67 files -> 114 in producers, 19 in library modules\n\nProducer sites by their own manifest bucket: 85 unlisted (->proton),\n28 physical_proton, **1 ideal_muon**.\n\n### The reframe\n\nThe anchor is a property of the RUNNING PROCESS, not the file. Threading\n`Q0_PROTON` is **inert wherever the entry point already resolves proton — 113\nof the 114 producer sites.** Those edits change no number today.\n\nReal cost = entry points that can resolve muon AND reach these functions:\n**12 muon producers.** And **11 of the 12 reach them INDIRECTLY**, via\n`mass_at_3A_proper` / `hecke_characters` — only\n`qbeta_hoefsmit_tbeta_matrix_build_probe.py:124` calls `dim_q` directly.\n\n**So editing 133 call sites would leave the 11 exactly as they are.**\n\n### Known failure mode, already paid for\n\nForcing proton on a deliberately-muon producer creates a NEW straddle. Measured\nin #5634: `vhat_per_crossing_chain` moved 17 fields and flipped its own\n`scalar_vs_matrix_agree` True -> False. It and `he3_tritium_cosh_asymmetry_diagnosis`\nwere reverted to their own q, then moved 0. **2 of the 12 are confirmed\ndeliberately muon; the other 10 are unadjudicated.**\n\n### Recommended: B -> A -> C\n\n- **B (API):** optional forwarding `q` on `mass_at_3A_proper` /\n  `hecke_characters` entry points, using the backwards-compatible shape proven\n  in #5646. Required before A is even expressible for the 11.\n- **A (12 decisions):** per producer — deliberately muon (pass its own q) or\n  accidentally muon (migrate + regenerate)? 14 witnesses in scope. ALL the\n  judgement lives here. **Sequence behind #5500** (muon anchor -> CODATA 2022,\n  audit red, 53 witnesses) — it collides directly.\n- **C (113 inert sites):** mechanical, expect 0 fields moved, batch-sweep\n  exception applies. **Buys no correctness today** — purely preventative against\n  a producer later joining `ideal_muon`. Worth doing or not is a judgement call,\n  and should be made as one rather than assumed.\n\n### Not claimed\n\nNothing straddles today — the gate is green (clean=8 / STRADDLE=0). And which of\nthe 10 unadjudicated producers is deliberate is exactly what must not be guessed.\n\n\n## Tranche A adjudicated — it is 7 decisions, not 10, and now 2/2/3 (2026-08-24)\n\n### Three were already settled in AGENTS.md, not open at all\n\n§q0-anchor-convention (~line 2023) names three producers that **refuse a proton\nrun by design**: `atomic_tr_m_mpfr_50dps` (dual-layer, one witness per layer),\n`he4_stage2_ranking_seminormal_xcheck` (asserts the muon prefix off the\nanchor-defining witness), `cross_check_trM_1ppb` (\"L1 cross-check must run under\nthe MUON q0 pin\"). An independent evidence scan flagged the same three before I\nread that passage.\n\nPlus the two measured deliberate in #5634 (`vhat_per_crossing_chain`,\n`he3_tritium_cosh_asymmetry_diagnosis`). **5 of 12 settled; 7 open.**\n\n### The 7, measured under an anchor flip — RUN TWICE, identical both times\n\n| producer | verdict | disposition |\n|---|---|---|\n| `lever1_binding_habiro_single_element_test` | **clean** | MIGRATE — listing is inert |\n| `gg_production_bond_probe` | **NO-WITNESS** | MIGRATE — writes nothing, no artifact consequence |\n| `aoperator_a5_crosscheck` | **STRADDLE, 13 fields incl `/allPassed`** | **HOLD** |\n| `qbeta_hoefsmit_tbeta_matrix_build_probe` | **STRADDLE, 3 fields at `/…/dim_q`** | **HOLD** |\n| `binding_via_interface_knot` | TIMEOUT 240s | UNTESTED — needs a longer budget |\n| `block_swap_binding` | TIMEOUT 240s | UNTESTED |\n| `gram_norm_binding_probe` | TIMEOUT 240s | UNTESTED |\n\nRun 1 spanned a branch switch while Tranche C was modifying `hecke_characters`\n— the module `qbeta_hoefsmit`'s moving `dim_q` field comes from — so it was\nre-run on the committed tree. **Identical, verdict for verdict and count for\ncount.** The risk was real to flag and did not materialise.\n\n### The correction this measurement forced\n\nI had recommended migrating SIX on header evidence — none of the seven mentions\nmuon or cross-anchor comparison, and binding is scale-cancelling. Measurement\nsays `aoperator_a5_crosscheck` flips `/allPassed`, a BOOLEAN ASSERTION, under\nthe anchor. That is the `vhat_per_crossing_chain` signature exactly.\n\n**Header silence is not evidence of accidental listing.** Migrating it would\nhave broken a producer's own consistency check — the same failure #5634 already\npaid for once.\n\n### Defensible action\n\n**Migrate 2, hold 2, measure 3** — not \"migrate 6\". Still sequenced behind\nPR #5500 (muon anchor -> CODATA 2022, audit red, 53 witnesses), which touches the\nsame witnesses.\n\n\n## CORRECTION: the anchor-flip verdicts on 5 of the 7 were UNSOUND (2026-08-24)\n\nI ran all seven through `anchor_flip_straddle_audit` **by explicit path**, which\nbypasses the `--candidates` selector. That selector exists to enforce the\naudit's own stated precondition — *sound only for producers with a q of their\nown*. I quoted that precondition in the tool and then did not apply it.\n\nMeasured, do these producers have an INDEPENDENT q (not the manifest-resolved\nshim)?\n\n| producer | q source | audit sound? |\n|---|---|---|\n| `aoperator_a5_crosscheck` | shim only | **NO** |\n| `binding_via_interface_knot` | **no q at all** | **NO** |\n| `block_swap_binding` | shim only | **NO** |\n| `gg_production_bond_probe` | shim only | **NO** |\n| `gram_norm_binding_probe` | shim only | **NO** |\n| `lever1_binding_habiro_single_element_test` | independent | yes |\n| `qbeta_hoefsmit_tbeta_matrix_build_probe` | independent | yes |\n\n**A producer whose only q is the manifest's cannot straddle** — there is no\nsecond layer to mix. Its numbers move under an anchor flip because you changed\nits one and only anchor. That is a RE-PIN, which is trivially true, not a\ndefect.\n\n### What survives\n\n- `lever1_binding_habiro_single_element_test` — **clean**, and the verdict is\n  sound. MIGRATE, free.\n- `qbeta_hoefsmit_tbeta_matrix_build_probe` — **STRADDLE at `/…/dim_q`**, sound.\n  HOLD. This is the one real straddle in the set.\n\n### What was wrong\n\n- `aoperator_a5_crosscheck` \"STRADDLE, /allPassed flips\" is **NOT a straddle**.\n  `/allPassed` is `all(a[\"passed\"] …)`; with no independent q, the flip means an\n  assertion whose EXPECTED side is anchor-independent while its computed side is\n  not. Still a concrete reason to HOLD it — just a different defect class, and\n  the hold now rests on the right evidence.\n\n### What this saved\n\nI was about to spend HOURS measuring the three TIMEOUT producers. One leg of\n`binding_via_interface_knot` alone exceeded 1700 s without finishing. **The\nmeasurement could never have answered the question** — all three lack an\nindependent q, so the instrument does not apply to them. Killed the run.\n\n### Disposition for the 5\n\nPure policy: should they be muon-pinned? **No straddle risk either way**, because\nnone has a second layer. `aoperator_a5_crosscheck` should still be held for its\nassertion. The other four are free to migrate on the directive alone, with the\nusual per-producer witness diff.\n\nTRANCHE A — PR #5755 (draft), branch claude/tranche-a-proton-assertion-check-2026-08-25.\n\nTWO COMMITS\n\n  1. computations/audits/proton_pin_assertion_check.py — a second tool, asking\n     what the anchor-flip test cannot: does this producer's OWN assertions\n     still pass at the proton pin? Sound regardless of whether the producer\n     carries a q of its own (the precondition 5 of my 7 earlier anchor-flip\n     verdicts violated, #5721). Verdicts PASSES-AT-PROTON / FAILS-AT-PROTON /\n     NO-WITNESS / UNKNOWN; a timeout reports UNKNOWN, never a pass.\n\n  2. aoperator_a5_crosscheck migrated ideal_muon -> physical_proton.\n\nMY HOLD WAS BACKWARDS. Measured, both legs:\n\n    physical  allPassed=True   failing=[]\n    ideal     allPassed=False  failing=['a5_per_lambda_max_abs_diff']\n\nIt works at proton and FAILS at muon. I had recommended holding it because it\n\"depends on the muon pin\"; it depends on the proton pin. Worse than a\nmis-scoped hazard: sitting in ideal_muon, it ran AS CONFIGURED at the anchor\nwhere one of its own assertions fails, while its committed witness claimed\nallPassed=true. Both cannot be right.\n\nHOW IT WENT WRONG: I took the DIRECTION from the sign of a boolean flip\nwithout checking which leg was which. Seeing \"/allPassed moves\" I assumed it\nmoved toward failure at proton. Only calibrating the new tool against a known\nanswer surfaced it before it shipped as advice.\n\nRESULT: allPassed True->True; q0Anchor None->proton (was UNSTAMPED); 22s; no\nsibling churn. 14 non-ephemeral fields move, all cross-check residuals at\n1e-12..1e-15 against a ~1.9e-6 tolerance.\n\nFLAGGED, NOT EXPLAINED: the tolerance moves 1.9177226708e-06 -> 1.9177218447e-06,\nrel 4.31e-7 = 37x the 11.5 ppb mu-p tension. CONSISTENT WITH a high power of q\n(at A=5, lambda|-15) but I have NOT verified that mechanism and am not\nasserting it. Six orders of margin either way, so it does not affect the\nmigration. Needs someone who knows what that tolerance is built from.\n\nVERIFICATION — precision-gates exits 1 AND THE RED IS NOT MINE. I claimed\nexit 0 before checking; corrected. Red is the raw-float64 ratchet at 4 NEW\ndirty witnesses (deltalambda/deuteron-interface-handle-curvature,\nqbeta/birkhoff-barodd-pythagoras-bridge, qbeta/a3-branching-asymmetry-vs-required,\ndeltalambda/yekutieli-trefoil-surface2form-discretization) — all last touched\n2026-08-09, sixteen days ago, so a long-standing red on main, not today's\nsibling churn. Two proofs: git diff origin/main...HEAD reports all four\nIDENTICAL to origin/main, and the audit is a pure function of (witness tree,\nbaseline) while this branch moves one witness at delta 0 and leaves the\nbaseline alone. aoperator was ALREADY baselined; 15 -> 15 fields, delta 0.\nNo baseline widened.\n\nNOT MIGRATED, DELIBERATELY\n  - binding_via_interface_knot fails identically at BOTH anchors in 2s on\n    data_loaded (\"AME 2020 deuteron binding\") — pre-existing broken, already\n    recorded allPassed:false in its committed witness. Re-pinning a producer\n    that cannot run buys nothing. (Also corrects my earlier claim that one leg\n    exceeded 1700s; on current main it exits in 2s.)\n  - block_swap_binding, gram_norm_binding_probe: UNKNOWN, >1500s. Need a real\n    budget, not a verdict.\n  - Remainder of Tranche A sequenced behind #5500.\nVERDICT 1 of 2 — block_swap_binding: UNKNOWN at 7200.33s (2026-08-25T12:40:30Z)\n\nRecorded in the checkpoint with elapsed seconds, so the next budget is chosen\nfrom a measurement rather than a guess. That was the point of the exercise; the\nUNKNOWN is a result, not a failure to get one.\n\nWHAT IT ESTABLISHES\n\n  - a measured lower bound: this producer needs > 2 h at 4He, n=12. Before, the\n    only figure was \"exceeded 1500 s\".\n  - the proton override took effect: the log's own header reads\n    q0 = 1.109978582751380807..., the proton pin, not the muon one.\n  - it is NOT memory-bound and was never at OOM risk. RSS 223 -> 558 MB, linear\n    at ~4.9 MB/min; host available was 14.7 GB. CPU 99.9 % with TIME == ELAPSED\n    throughout, so it was computing, not hung or blocked on I/O.\n  - the crash-safe restore works on a REAL 2-hour kill, not only in --selftest:\n    0 dirty witnesses afterwards, `git status` clean.\n\nWHAT IT DOES NOT ESTABLISH — and this is the part not to over-read\n\nWhether block_swap_binding WORKS at the proton pin. A timeout is silent on that.\nSo it stays in ideal_muon: UNMEASURED and undecided, NOT held for cause. Those\ntwo have looked identical in my reporting before, and conflating them is exactly\nwhat produced the backwards aoperator_a5_crosscheck HOLD.\n\nTHE COST SHAPE — a linear budget increase is probably the WRONG next move\n\nThe producer's entire output in two hours was the header plus ONE row:\n\n    sigma block-perm   tr_M(W_atom.beta)   tr_M(W_free.beta)\n              id           2.89958832          12.60718540\n\nand the log was already 455 B — i.e. that row was complete — at 19 s. It was\nstill 455 B at 7200 s.\n\nSo: row 1 finished in <= 19 s; row 2 did NOT finish in the remaining 7181 s.\nThat is a jump of > 378x between the first and second block permutation, which\nsays the identity row has a shortcut the others do not, rather than that the\nwhole table is uniformly slow. Doubling or quadrupling the budget is therefore a\nbet on an unmeasured constant. The cheaper next step is to instrument the\nproducer to report per-row timing, or to establish the cost of ONE non-identity\nrow on its own, before spending another multi-hour block.\n\nNot proposing that as work yet — recording it so the next agent does not simply\nre-run at 4 h and lose another half day.\n\n=== ARC REVIEW after 1603 commits on main (2026-08-29) ===\n\nWHERE THE ARC STANDS\n\nPR #5755 is still OPEN and draft. Nothing in it has landed. Measured against\nmain, not assumed:\n  - proton_pin_assertion_check.py is NOT on main (only anchor_flip_straddle_audit).\n  - aoperator_a5_crosscheck is STILL in ideal_muon on main.\n  - ideal_muon 35 -> 32 (siblings migrated 3), physical_proton -> 689.\n  - block_swap_binding, gram_norm_binding_probe: both still ideal_muon.\n\nSo the cds3 drain (#5989, #5992, 18 producers) did NOT subsume Tranche A; it\nworked a disjoint set. No duplication, nothing of mine superseded.\n\nTHE FINDING GOT SHARPER, NOT STALER\n\nMain ran a q0Anchor BACKFILL over 573 witnesses plus a flip-detector audit for\nenforcement (b8eb7d9e66). Main's aoperator witness is STILL q0Anchor: None,\nq0Value: None, asserting allPassed: true from ideal_muon — the anchor where its\nown a5_per_lambda_max_abs_diff FAILS. The backfill missed it, so the enforcement\naudit has nothing to enforce here. Re-ran the producer at proton on main's\ncurrent code (which changed twice in the interval): exit 0, 22s, q0Anchor\nproton, allPassed True, 4/4 assertions. Reproduces.\n\nFIVE SIBLING COMMENTS LANDED. THREE CHANGED THE TOOL.\n\n1. #5792 — ENV-BYPASS, the serious one. QOU_Q0_ANCHOR is only read by\n   q_parameter. A producer that loads q-pinning-50-digit.witness.json itself\n   gets MUON regardless, so the check would run it at muon, pass its muon-tuned\n   assertions, and report PASSES-AT-PROTON. MEASURED: 17 of 32 ideal_muon stems.\n   (#5792 says 7 of 13 — a different subset, not a disagreement.)\n   FIXED: new verdict UNSOUND-ENV-BYPASS, decided from source BEFORE running,\n   0 s, cannot dirty the tree. Verified on cross_check_trM_1ppb.\n   MY THREE VERDICTS ARE UNAFFECTED — all group A, checked not assumed.\n\n2. #5805 — read the VALUE not the DELTA. True->False, True->null and the field\n   going absent are three findings in one shape. `is False` silently passed the\n   last two. FIXED: `is not True`, splitting FAILS-AT-PROTON from UNCLEAR. Added\n   NO-ASSERTIONS: a producer that writes a witness but asserts nothing\n   established nothing, and calling that PASSES was the same false reassurance\n   one layer down.\n\n3. #5765 — asked for a citable artifact. My verdicts were in /tmp, which the\n   container reclaim duly took. FIXED: committed at\n   computations/audits/proton-pin-assertion-verdicts.json with a READ_THIS_FIRST\n   stating the soundness precondition, so it cannot be quoted without it.\n\nONE SIBLING INFERENCE IS WRONG, AND IT IS LOAD-BEARING\n\n#5765 reads `_PINS = {muon, proton}` in aoperator_a5_crosscheck as a two-pin\nCOMPARISON PATH and asks whether this PR's migration broke it. There is no\ncomparison path. _PINS is a reverse-lookup that DERIVES the stamp from the q\nthe run actually used; the comment directly above it says \"DERIVE the anchor\nlabel from the q0 this run actually used — never assert it.\" Two consequences:\nthe migration breaks nothing, and this producer already does what #5699 is\ngeneralising, so it is on the RIGHT side of the stamp-vs-arithmetic gap #5765\nraises rather than an instance of it.\n\nLONG-RUN STATE — the resumability earned itself\n\nThe container was reclaimed mid-run. /tmp/qou-proton-pin-check/checkpoint.json\nSURVIVED, holding in_flight: gram_norm_binding_probe, so a restart restores the\ntree and re-runs it. block_swap_binding's UNKNOWN (7200.33s) is preserved.\ngram_norm is recorded PENDING, not UNKNOWN — it was interrupted at ~2100s while\non 3H, and an interrupted run measured nothing.\n\nNEXT, in the order I would take it:\n\n  1. Land #5755. It is now even with main (merge resolved: main's manifest +\n     my one move; main's witness + a real re-run). Blocked only on merge\n     permission.\n  2. The 17 group-B stems are the REAL Tranche A blocker, not the two slow\n     producers. Until they route through q_parameter (qou-aj91 mechanism 5)\n     their manifest entry is decorative and no assertion check can measure them.\n     That is a bigger and more tractable target than another multi-hour run.\n  3. gram_norm_binding_probe: restart from the checkpoint. Its per-isotope log\n     will pin the wall at a specific n, which block_swap's could not.\n  4. block_swap_binding: do NOT re-run at a larger budget. Row 1 <=19s, row 2\n     unfinished at 7181s (>378x). Instrument per-row timing or cost one\n     non-identity row first.\n\n=== LANDED 2026-08-29 — PR #5755 merged to main as 8176c8270747 ===\n\nRebase-merged (AGENTS.md rule 8), 8 commits, 7 files. Live on main:\n  - aoperator_a5_crosscheck is in physical_proton (verified on the merged tree).\n  - computations/audits/proton_pin_assertion_check.py + its verdicts artifact.\n  - the producer-level float64 tolerance fix.\n\nTWO THINGS THE LANDING ITSELF TAUGHT\n\n1. GitHub REFUSED the rebase-merge (\"This branch can't be rebased\") because the\n   branch carried three merge commits from main. AGENTS.md already prescribes\n   the fix under the squash prohibition — \"clean the branch locally with git\n   rebase -i and rebase-merge the cleaned-up history instead\" — so no new\n   decision was needed. Flattened locally onto main, force-with-lease, merged.\n   Worth knowing before proposing squash next time: a branch that has merged\n   main repeatedly is NOT a squash case, it is a local-rebase case.\n\n2. THE REBASE SWEPT IN FOUR SIBLING AUDIT WITNESSES, and this is the durable\n   lesson. q0-anchor-consistency-audit (639 lines), witness-provenance-audit\n   (343), and the two witness-raw-float64--*-audit files rode along, because\n   they regenerate as a SIDE EFFECT of every precision-gates run and each\n   conflict resolution dutifully carried them forward.\n\n   A resolution that is correct COMMIT BY COMMIT can still be wrong for the\n   BRANCH: each replay only sees its own conflict, never the accumulated diff.\n   The merge-based history had these correctly restored; the rebase reintroduced\n   them. Reverted in 8176c82707.\n\n   RULE: after any rebase, check the whole `git diff --name-only\n   origin/main...HEAD` against the file set the PR is supposed to touch — not\n   merely that each step resolved cleanly.\n\nSTATE OF THE ARC AFTER LANDING\n  ideal_muon is now 21 stems (was 32 when this arc's review was written, 35 at\n  its start) — siblings have been draining it in parallel. Re-measure before\n  quoting; the 17-of-32 env-bypass figure recorded above is a 2026-08-29\n  measurement against a list that is moving.\n\n  NEXT, unchanged in priority:\n   1. The group-B env-bypass stems (qou-aj91) — until they route through\n      q_parameter their manifest entry is decorative and no assertion check can\n      measure them. Bigger and more tractable than either slow producer.\n   2. gram_norm_binding_probe — restart from the checkpoint; it is PENDING, not\n      UNKNOWN (interrupted at ~2100s on 3H by a container reclaim).\n   3. block_swap_binding — do NOT re-run at a larger budget. Row 1 <=19s, row 2\n      unfinished at 7181s (>378x). Instrument per-row timing first.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-29 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-10-10 re-audit verdict: **REPARENT** (bean `qou-am5t`)\n\nqfac/dim_q threading is q-deformation plumbing, not the Markov parameter. Keep\nopen, re-home.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8292, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-6p3b/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-4cu3/">EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both</a> <a href="../qou-4cu3/"><code>qou-4cu3</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-6p3b</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>qfac/dim_q threading: 12 decisions, not 133 edits (scoped)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-24T14:15:32Z">2026-08-24 14:15 UTC</time></span>
+      <span>Updated <time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6p3b--qfacdim-q-threading-12-decisions-not-133-edits-sco.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-6p3b--qfacdim-q-threading-12-decisions-not-133-edits-sco.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-6p3b</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-4cu3/">EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both</a> <a href="../qou-4cu3/"><code>qou-4cu3</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-24T14:15:32Z">2026-08-24 14:15 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>Scoped 2026-08-24 — full analysis in docs/audits/2026-08-24-qfac-dimq-threading-scope.md</h2>
+<p>Follow-on to <a href="../qou-wee5/"><code>qou-wee5</code></a> (closed, <a href="https://github.com/litlfred/qou/issues/5646">#5646</a>). <strong>The site count is the wrong unit.</strong></p>
+<h3>Measured (main @ b134176d93)</h3>
+<pre><code>191 call sites; 47 already pass q; 144 defaulted
+-11 generated qou-mass mirror (regenerated, never hand-edited)
+= 133 LIVE in 67 files -> 114 in producers, 19 in library modules
+</code></pre>
+<p>Producer sites by their own manifest bucket: 85 unlisted (->proton),
+28 physical_proton, <strong>1 ideal_muon</strong>.</p>
+<h3>The reframe</h3>
+<p>The anchor is a property of the RUNNING PROCESS, not the file. Threading
+<code>Q0_PROTON</code> is <strong>inert wherever the entry point already resolves proton — 113
+of the 114 producer sites.</strong> Those edits change no number today.</p>
+<p>Real cost = entry points that can resolve muon AND reach these functions:
+<strong>12 muon producers.</strong> And <strong>11 of the 12 reach them INDIRECTLY</strong>, via
+<code>mass_at_3A_proper</code> / <code>hecke_characters</code> — only
+<code>qbeta_hoefsmit_tbeta_matrix_build_probe.py:124</code> calls <code>dim_q</code> directly.</p>
+<p><strong>So editing 133 call sites would leave the 11 exactly as they are.</strong></p>
+<h3>Known failure mode, already paid for</h3>
+<p>Forcing proton on a deliberately-muon producer creates a NEW straddle. Measured
+in <a href="https://github.com/litlfred/qou/issues/5634">#5634</a>: <code>vhat_per_crossing_chain</code> moved 17 fields and flipped its own
+<code>scalar_vs_matrix_agree</code> True -> False. It and <code>he3_tritium_cosh_asymmetry_diagnosis</code>
+were reverted to their own q, then moved 0. <strong>2 of the 12 are confirmed
+deliberately muon; the other 10 are unadjudicated.</strong></p>
+<h3>Recommended: B -> A -> C</h3>
+<ul>
+<li><strong>B (API):</strong> optional forwarding <code>q</code> on <code>mass_at_3A_proper</code> /
+<code>hecke_characters</code> entry points, using the backwards-compatible shape proven
+in <a href="https://github.com/litlfred/qou/issues/5646">#5646</a>. Required before A is even expressible for the 11.</li>
+<li><strong>A (12 decisions):</strong> per producer — deliberately muon (pass its own q) or
+accidentally muon (migrate + regenerate)? 14 witnesses in scope. ALL the
+judgement lives here. <strong>Sequence behind <a href="https://github.com/litlfred/qou/issues/5500">#5500</a></strong> (muon anchor -> CODATA 2022,
+audit red, 53 witnesses) — it collides directly.</li>
+<li><strong>C (113 inert sites):</strong> mechanical, expect 0 fields moved, batch-sweep
+exception applies. <strong>Buys no correctness today</strong> — purely preventative against
+a producer later joining <code>ideal_muon</code>. Worth doing or not is a judgement call,
+and should be made as one rather than assumed.</li>
+</ul>
+<h3>Not claimed</h3>
+<p>Nothing straddles today — the gate is green (clean=8 / STRADDLE=0). And which of
+the 10 unadjudicated producers is deliberate is exactly what must not be guessed.</p>
+<h2>Tranche A adjudicated — it is 7 decisions, not 10, and now 2/2/3 (2026-08-24)</h2>
+<h3>Three were already settled in AGENTS.md, not open at all</h3>
+<p>§q0-anchor-convention (~line 2023) names three producers that <strong>refuse a proton
+run by design</strong>: <code>atomic_tr_m_mpfr_50dps</code> (dual-layer, one witness per layer),
+<code>he4_stage2_ranking_seminormal_xcheck</code> (asserts the muon prefix off the
+anchor-defining witness), <code>cross_check_trM_1ppb</code> ("L1 cross-check must run under
+the MUON q0 pin"). An independent evidence scan flagged the same three before I
+read that passage.</p>
+<p>Plus the two measured deliberate in <a href="https://github.com/litlfred/qou/issues/5634">#5634</a> (<code>vhat_per_crossing_chain</code>,
+<code>he3_tritium_cosh_asymmetry_diagnosis</code>). <strong>5 of 12 settled; 7 open.</strong></p>
+<h3>The 7, measured under an anchor flip — RUN TWICE, identical both times</h3>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>verdict</th>
+<th>disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lever1_binding_habiro_single_element_test</code></td>
+<td><strong>clean</strong></td>
+<td>MIGRATE — listing is inert</td>
+</tr>
+<tr>
+<td><code>gg_production_bond_probe</code></td>
+<td><strong>NO-WITNESS</strong></td>
+<td>MIGRATE — writes nothing, no artifact consequence</td>
+</tr>
+<tr>
+<td><code>aoperator_a5_crosscheck</code></td>
+<td><strong>STRADDLE, 13 fields incl <code>/allPassed</code></strong></td>
+<td><strong>HOLD</strong></td>
+</tr>
+<tr>
+<td><code>qbeta_hoefsmit_tbeta_matrix_build_probe</code></td>
+<td><strong>STRADDLE, 3 fields at <code>/…/dim_q</code></strong></td>
+<td><strong>HOLD</strong></td>
+</tr>
+<tr>
+<td><code>binding_via_interface_knot</code></td>
+<td>TIMEOUT 240s</td>
+<td>UNTESTED — needs a longer budget</td>
+</tr>
+<tr>
+<td><code>block_swap_binding</code></td>
+<td>TIMEOUT 240s</td>
+<td>UNTESTED</td>
+</tr>
+<tr>
+<td><code>gram_norm_binding_probe</code></td>
+<td>TIMEOUT 240s</td>
+<td>UNTESTED</td>
+</tr>
+</tbody>
+</table>
+<p>Run 1 spanned a branch switch while Tranche C was modifying <code>hecke_characters</code>
+— the module <code>qbeta_hoefsmit</code>'s moving <code>dim_q</code> field comes from — so it was
+re-run on the committed tree. <strong>Identical, verdict for verdict and count for
+count.</strong> The risk was real to flag and did not materialise.</p>
+<h3>The correction this measurement forced</h3>
+<p>I had recommended migrating SIX on header evidence — none of the seven mentions
+muon or cross-anchor comparison, and binding is scale-cancelling. Measurement
+says <code>aoperator_a5_crosscheck</code> flips <code>/allPassed</code>, a BOOLEAN ASSERTION, under
+the anchor. That is the <code>vhat_per_crossing_chain</code> signature exactly.</p>
+<p><strong>Header silence is not evidence of accidental listing.</strong> Migrating it would
+have broken a producer's own consistency check — the same failure <a href="https://github.com/litlfred/qou/issues/5634">#5634</a> already
+paid for once.</p>
+<h3>Defensible action</h3>
+<p><strong>Migrate 2, hold 2, measure 3</strong> — not "migrate 6". Still sequenced behind
+<a href="https://github.com/litlfred/qou/pull/5500">PR #5500</a> (muon anchor -> CODATA 2022, audit red, 53 witnesses), which touches the
+same witnesses.</p>
+<h2>CORRECTION: the anchor-flip verdicts on 5 of the 7 were UNSOUND (2026-08-24)</h2>
+<p>I ran all seven through <code>anchor_flip_straddle_audit</code> <strong>by explicit path</strong>, which
+bypasses the <code>--candidates</code> selector. That selector exists to enforce the
+audit's own stated precondition — <em>sound only for producers with a q of their
+own</em>. I quoted that precondition in the tool and then did not apply it.</p>
+<p>Measured, do these producers have an INDEPENDENT q (not the manifest-resolved
+shim)?</p>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>q source</th>
+<th>audit sound?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aoperator_a5_crosscheck</code></td>
+<td>shim only</td>
+<td><strong>NO</strong></td>
+</tr>
+<tr>
+<td><code>binding_via_interface_knot</code></td>
+<td><strong>no q at all</strong></td>
+<td><strong>NO</strong></td>
+</tr>
+<tr>
+<td><code>block_swap_binding</code></td>
+<td>shim only</td>
+<td><strong>NO</strong></td>
+</tr>
+<tr>
+<td><code>gg_production_bond_probe</code></td>
+<td>shim only</td>
+<td><strong>NO</strong></td>
+</tr>
+<tr>
+<td><code>gram_norm_binding_probe</code></td>
+<td>shim only</td>
+<td><strong>NO</strong></td>
+</tr>
+<tr>
+<td><code>lever1_binding_habiro_single_element_test</code></td>
+<td>independent</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>qbeta_hoefsmit_tbeta_matrix_build_probe</code></td>
+<td>independent</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A producer whose only q is the manifest's cannot straddle</strong> — there is no
+second layer to mix. Its numbers move under an anchor flip because you changed
+its one and only anchor. That is a RE-PIN, which is trivially true, not a
+defect.</p>
+<h3>What survives</h3>
+<ul>
+<li><code>lever1_binding_habiro_single_element_test</code> — <strong>clean</strong>, and the verdict is
+sound. MIGRATE, free.</li>
+<li><code>qbeta_hoefsmit_tbeta_matrix_build_probe</code> — <strong>STRADDLE at <code>/…/dim_q</code></strong>, sound.
+HOLD. This is the one real straddle in the set.</li>
+</ul>
+<h3>What was wrong</h3>
+<ul>
+<li><code>aoperator_a5_crosscheck</code> "STRADDLE, /allPassed flips" is <strong>NOT a straddle</strong>.
+<code>/allPassed</code> is <code>all(a["passed"] …)</code>; with no independent q, the flip means an
+assertion whose EXPECTED side is anchor-independent while its computed side is
+not. Still a concrete reason to HOLD it — just a different defect class, and
+the hold now rests on the right evidence.</li>
+</ul>
+<h3>What this saved</h3>
+<p>I was about to spend HOURS measuring the three TIMEOUT producers. One leg of
+<code>binding_via_interface_knot</code> alone exceeded 1700 s without finishing. <strong>The
+measurement could never have answered the question</strong> — all three lack an
+independent q, so the instrument does not apply to them. Killed the run.</p>
+<h3>Disposition for the 5</h3>
+<p>Pure policy: should they be muon-pinned? <strong>No straddle risk either way</strong>, because
+none has a second layer. <code>aoperator_a5_crosscheck</code> should still be held for its
+assertion. The other four are free to migrate on the directive alone, with the
+usual per-producer witness diff.</p>
+<p>TRANCHE A — <a href="https://github.com/litlfred/qou/pull/5755">PR #5755</a> (draft), branch claude/tranche-a-proton-assertion-check-2026-08-25.</p>
+<p>TWO COMMITS</p>
+<ol>
+<li>
+<p>computations/audits/proton_pin_assertion_check.py — a second tool, asking
+what the anchor-flip test cannot: does this producer's OWN assertions
+still pass at the proton pin? Sound regardless of whether the producer
+carries a q of its own (the precondition 5 of my 7 earlier anchor-flip
+verdicts violated, <a href="https://github.com/litlfred/qou/issues/5721">#5721</a>). Verdicts PASSES-AT-PROTON / FAILS-AT-PROTON /
+NO-WITNESS / UNKNOWN; a timeout reports UNKNOWN, never a pass.</p>
+</li>
+<li>
+<p>aoperator_a5_crosscheck migrated ideal_muon -> physical_proton.</p>
+</li>
+</ol>
+<p>MY HOLD WAS BACKWARDS. Measured, both legs:</p>
+<pre><code>physical  allPassed=True   failing=[]
+ideal     allPassed=False  failing=['a5_per_lambda_max_abs_diff']
+</code></pre>
+<p>It works at proton and FAILS at muon. I had recommended holding it because it
+"depends on the muon pin"; it depends on the proton pin. Worse than a
+mis-scoped hazard: sitting in ideal_muon, it ran AS CONFIGURED at the anchor
+where one of its own assertions fails, while its committed witness claimed
+allPassed=true. Both cannot be right.</p>
+<p>HOW IT WENT WRONG: I took the DIRECTION from the sign of a boolean flip
+without checking which leg was which. Seeing "/allPassed moves" I assumed it
+moved toward failure at proton. Only calibrating the new tool against a known
+answer surfaced it before it shipped as advice.</p>
+<p>RESULT: allPassed True->True; q0Anchor None->proton (was UNSTAMPED); 22s; no
+sibling churn. 14 non-ephemeral fields move, all cross-check residuals at
+1e-12..1e-15 against a ~1.9e-6 tolerance.</p>
+<p>FLAGGED, NOT EXPLAINED: the tolerance moves 1.9177226708e-06 -> 1.9177218447e-06,
+rel 4.31e-7 = 37x the 11.5 ppb mu-p tension. CONSISTENT WITH a high power of q
+(at A=5, lambda|-15) but I have NOT verified that mechanism and am not
+asserting it. Six orders of margin either way, so it does not affect the
+migration. Needs someone who knows what that tolerance is built from.</p>
+<p>VERIFICATION — precision-gates exits 1 AND THE RED IS NOT MINE. I claimed
+exit 0 before checking; corrected. Red is the raw-float64 ratchet at 4 NEW
+dirty witnesses (deltalambda/deuteron-interface-handle-curvature,
+qbeta/birkhoff-barodd-pythagoras-bridge, qbeta/a3-branching-asymmetry-vs-required,
+deltalambda/yekutieli-trefoil-surface2form-discretization) — all last touched
+2026-08-09, sixteen days ago, so a long-standing red on main, not today's
+sibling churn. Two proofs: git diff origin/main...HEAD reports all four
+IDENTICAL to origin/main, and the audit is a pure function of (witness tree,
+baseline) while this branch moves one witness at delta 0 and leaves the
+baseline alone. aoperator was ALREADY baselined; 15 -> 15 fields, delta 0.
+No baseline widened.</p>
+<p>NOT MIGRATED, DELIBERATELY</p>
+<ul>
+<li>binding_via_interface_knot fails identically at BOTH anchors in 2s on
+data_loaded ("AME 2020 deuteron binding") — pre-existing broken, already
+recorded allPassed:false in its committed witness. Re-pinning a producer
+that cannot run buys nothing. (Also corrects my earlier claim that one leg
+exceeded 1700s; on current main it exits in 2s.)</li>
+<li>block_swap_binding, gram_norm_binding_probe: UNKNOWN, >1500s. Need a real
+budget, not a verdict.</li>
+<li>Remainder of Tranche A sequenced behind <a href="https://github.com/litlfred/qou/issues/5500">#5500</a>.
+VERDICT 1 of 2 — block_swap_binding: UNKNOWN at 7200.33s (2026-08-25T12:40:30Z)</li>
+</ul>
+<p>Recorded in the checkpoint with elapsed seconds, so the next budget is chosen
+from a measurement rather than a guess. That was the point of the exercise; the
+UNKNOWN is a result, not a failure to get one.</p>
+<p>WHAT IT ESTABLISHES</p>
+<ul>
+<li>a measured lower bound: this producer needs > 2 h at 4He, n=12. Before, the
+only figure was "exceeded 1500 s".</li>
+<li>the proton override took effect: the log's own header reads
+q0 = 1.109978582751380807..., the proton pin, not the muon one.</li>
+<li>it is NOT memory-bound and was never at OOM risk. RSS 223 -> 558 MB, linear
+at ~4.9 MB/min; host available was 14.7 GB. CPU 99.9 % with TIME == ELAPSED
+throughout, so it was computing, not hung or blocked on I/O.</li>
+<li>the crash-safe restore works on a REAL 2-hour kill, not only in --selftest:
+0 dirty witnesses afterwards, <code>git status</code> clean.</li>
+</ul>
+<p>WHAT IT DOES NOT ESTABLISH — and this is the part not to over-read</p>
+<p>Whether block_swap_binding WORKS at the proton pin. A timeout is silent on that.
+So it stays in ideal_muon: UNMEASURED and undecided, NOT held for cause. Those
+two have looked identical in my reporting before, and conflating them is exactly
+what produced the backwards aoperator_a5_crosscheck HOLD.</p>
+<p>THE COST SHAPE — a linear budget increase is probably the WRONG next move</p>
+<p>The producer's entire output in two hours was the header plus ONE row:</p>
+<pre><code>sigma block-perm   tr_M(W_atom.beta)   tr_M(W_free.beta)
+          id           2.89958832          12.60718540
+</code></pre>
+<p>and the log was already 455 B — i.e. that row was complete — at 19 s. It was
+still 455 B at 7200 s.</p>
+<p>So: row 1 finished in &#x3C;= 19 s; row 2 did NOT finish in the remaining 7181 s.
+That is a jump of > 378x between the first and second block permutation, which
+says the identity row has a shortcut the others do not, rather than that the
+whole table is uniformly slow. Doubling or quadrupling the budget is therefore a
+bet on an unmeasured constant. The cheaper next step is to instrument the
+producer to report per-row timing, or to establish the cost of ONE non-identity
+row on its own, before spending another multi-hour block.</p>
+<p>Not proposing that as work yet — recording it so the next agent does not simply
+re-run at 4 h and lose another half day.</p>
+<p>=== ARC REVIEW after 1603 commits on main (2026-08-29) ===</p>
+<p>WHERE THE ARC STANDS</p>
+<p><a href="https://github.com/litlfred/qou/pull/5755">PR #5755</a> is still OPEN and draft. Nothing in it has landed. Measured against
+main, not assumed:</p>
+<ul>
+<li>proton_pin_assertion_check.py is NOT on main (only anchor_flip_straddle_audit).</li>
+<li>aoperator_a5_crosscheck is STILL in ideal_muon on main.</li>
+<li>ideal_muon 35 -> 32 (siblings migrated 3), physical_proton -> 689.</li>
+<li>block_swap_binding, gram_norm_binding_probe: both still ideal_muon.</li>
+</ul>
+<p>So the cds3 drain (<a href="https://github.com/litlfred/qou/issues/5989">#5989</a>, <a href="https://github.com/litlfred/qou/issues/5992">#5992</a>, 18 producers) did NOT subsume Tranche A; it
+worked a disjoint set. No duplication, nothing of mine superseded.</p>
+<p>THE FINDING GOT SHARPER, NOT STALER</p>
+<p>Main ran a q0Anchor BACKFILL over 573 witnesses plus a flip-detector audit for
+enforcement (b8eb7d9e66). Main's aoperator witness is STILL q0Anchor: None,
+q0Value: None, asserting allPassed: true from ideal_muon — the anchor where its
+own a5_per_lambda_max_abs_diff FAILS. The backfill missed it, so the enforcement
+audit has nothing to enforce here. Re-ran the producer at proton on main's
+current code (which changed twice in the interval): exit 0, 22s, q0Anchor
+proton, allPassed True, 4/4 assertions. Reproduces.</p>
+<p>FIVE SIBLING COMMENTS LANDED. THREE CHANGED THE TOOL.</p>
+<ol>
+<li>
+<p><a href="https://github.com/litlfred/qou/issues/5792">#5792</a> — ENV-BYPASS, the serious one. QOU_Q0_ANCHOR is only read by
+q_parameter. A producer that loads q-pinning-50-digit.witness.json itself
+gets MUON regardless, so the check would run it at muon, pass its muon-tuned
+assertions, and report PASSES-AT-PROTON. MEASURED: 17 of 32 ideal_muon stems.
+(<a href="https://github.com/litlfred/qou/issues/5792">#5792</a> says 7 of 13 — a different subset, not a disagreement.)
+FIXED: new verdict UNSOUND-ENV-BYPASS, decided from source BEFORE running,
+0 s, cannot dirty the tree. Verified on cross_check_trM_1ppb.
+MY THREE VERDICTS ARE UNAFFECTED — all group A, checked not assumed.</p>
+</li>
+<li>
+<p><a href="https://github.com/litlfred/qou/issues/5805">#5805</a> — read the VALUE not the DELTA. True->False, True->null and the field
+going absent are three findings in one shape. <code>is False</code> silently passed the
+last two. FIXED: <code>is not True</code>, splitting FAILS-AT-PROTON from UNCLEAR. Added
+NO-ASSERTIONS: a producer that writes a witness but asserts nothing
+established nothing, and calling that PASSES was the same false reassurance
+one layer down.</p>
+</li>
+<li>
+<p><a href="https://github.com/litlfred/qou/issues/5765">#5765</a> — asked for a citable artifact. My verdicts were in /tmp, which the
+container reclaim duly took. FIXED: committed at
+computations/audits/proton-pin-assertion-verdicts.json with a READ_THIS_FIRST
+stating the soundness precondition, so it cannot be quoted without it.</p>
+</li>
+</ol>
+<p>ONE SIBLING INFERENCE IS WRONG, AND IT IS LOAD-BEARING</p>
+<p><a href="https://github.com/litlfred/qou/issues/5765">#5765</a> reads <code>_PINS = {muon, proton}</code> in aoperator_a5_crosscheck as a two-pin
+COMPARISON PATH and asks whether this PR's migration broke it. There is no
+comparison path. _PINS is a reverse-lookup that DERIVES the stamp from the q
+the run actually used; the comment directly above it says "DERIVE the anchor
+label from the q0 this run actually used — never assert it." Two consequences:
+the migration breaks nothing, and this producer already does what <a href="https://github.com/litlfred/qou/issues/5699">#5699</a> is
+generalising, so it is on the RIGHT side of the stamp-vs-arithmetic gap <a href="https://github.com/litlfred/qou/issues/5765">#5765</a>
+raises rather than an instance of it.</p>
+<p>LONG-RUN STATE — the resumability earned itself</p>
+<p>The container was reclaimed mid-run. /tmp/qou-proton-pin-check/checkpoint.json
+SURVIVED, holding in_flight: gram_norm_binding_probe, so a restart restores the
+tree and re-runs it. block_swap_binding's UNKNOWN (7200.33s) is preserved.
+gram_norm is recorded PENDING, not UNKNOWN — it was interrupted at ~2100s while
+on 3H, and an interrupted run measured nothing.</p>
+<p>NEXT, in the order I would take it:</p>
+<ol>
+<li>Land <a href="https://github.com/litlfred/qou/issues/5755">#5755</a>. It is now even with main (merge resolved: main's manifest +
+my one move; main's witness + a real re-run). Blocked only on merge
+permission.</li>
+<li>The 17 group-B stems are the REAL Tranche A blocker, not the two slow
+producers. Until they route through q_parameter (<a href="../qou-aj91/">qou-aj91</a> mechanism 5)
+their manifest entry is decorative and no assertion check can measure them.
+That is a bigger and more tractable target than another multi-hour run.</li>
+<li>gram_norm_binding_probe: restart from the checkpoint. Its per-isotope log
+will pin the wall at a specific n, which block_swap's could not.</li>
+<li>block_swap_binding: do NOT re-run at a larger budget. Row 1 &#x3C;=19s, row 2
+unfinished at 7181s (>378x). Instrument per-row timing or cost one
+non-identity row first.</li>
+</ol>
+<p>=== LANDED 2026-08-29 — <a href="https://github.com/litlfred/qou/pull/5755">PR #5755</a> merged to main as 8176c8270747 ===</p>
+<p>Rebase-merged (AGENTS.md rule 8), 8 commits, 7 files. Live on main:</p>
+<ul>
+<li>aoperator_a5_crosscheck is in physical_proton (verified on the merged tree).</li>
+<li>computations/audits/proton_pin_assertion_check.py + its verdicts artifact.</li>
+<li>the producer-level float64 tolerance fix.</li>
+</ul>
+<p>TWO THINGS THE LANDING ITSELF TAUGHT</p>
+<ol>
+<li>
+<p>GitHub REFUSED the rebase-merge ("This branch can't be rebased") because the
+branch carried three merge commits from main. AGENTS.md already prescribes
+the fix under the squash prohibition — "clean the branch locally with git
+rebase -i and rebase-merge the cleaned-up history instead" — so no new
+decision was needed. Flattened locally onto main, force-with-lease, merged.
+Worth knowing before proposing squash next time: a branch that has merged
+main repeatedly is NOT a squash case, it is a local-rebase case.</p>
+</li>
+<li>
+<p>THE REBASE SWEPT IN FOUR SIBLING AUDIT WITNESSES, and this is the durable
+lesson. q0-anchor-consistency-audit (639 lines), witness-provenance-audit
+(343), and the two witness-raw-float64--*-audit files rode along, because
+they regenerate as a SIDE EFFECT of every precision-gates run and each
+conflict resolution dutifully carried them forward.</p>
+<p>A resolution that is correct COMMIT BY COMMIT can still be wrong for the
+BRANCH: each replay only sees its own conflict, never the accumulated diff.
+The merge-based history had these correctly restored; the rebase reintroduced
+them. Reverted in 8176c82707.</p>
+<p>RULE: after any rebase, check the whole <code>git diff --name-only origin/main...HEAD</code> against the file set the PR is supposed to touch — not
+merely that each step resolved cleanly.</p>
+</li>
+</ol>
+<p>STATE OF THE ARC AFTER LANDING
+ideal_muon is now 21 stems (was 32 when this arc's review was written, 35 at
+its start) — siblings have been draining it in parallel. Re-measure before
+quoting; the 17-of-32 env-bypass figure recorded above is a 2026-08-29
+measurement against a list that is moving.</p>
+<p>NEXT, unchanged in priority:</p>
+<ol>
+<li>The group-B env-bypass stems (<a href="../qou-aj91/">qou-aj91</a>) — until they route through
+q_parameter their manifest entry is decorative and no assertion check can
+measure them. Bigger and more tractable than either slow producer.</li>
+<li>gram_norm_binding_probe — restart from the checkpoint; it is PENDING, not
+UNKNOWN (interrupted at ~2100s on 3H by a container reclaim).</li>
+<li>block_swap_binding — do NOT re-run at a larger budget. Row 1 &#x3C;=19s, row 2
+unfinished at 7181s (>378x). Instrument per-row timing first.</li>
+</ol>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-29 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
+<p>qfac/dim_q threading is q-deformation plumbing, not the Markov parameter. Keep
+open, re-home.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8292">#8292</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

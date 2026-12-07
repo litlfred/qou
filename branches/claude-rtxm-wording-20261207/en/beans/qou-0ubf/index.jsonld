@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0ubf",
+  "dcterms:title": "Session: P≠NP gap inventory refresh — re-measure the cluster against main, correct the stale 2026-07-25 semisimplicity row",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T16:32:33Z",
+  "dcterms:modified": "2026-10-04T15:11:30Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0ubf--session-pnp-gap-inventory-refresh-re-measure-the-c.md"
+  },
+  "dcterms:description": "## Finding: the standing plan points at the wrong build\n\nRe-measured on `main` @ `df81b22be4`. Two corrections to the 2026-07-25 status audit,\nnow written into that file as a 🛑 note and consolidated in\n`docs/audits/2026-08-29-pneqnp-gap-inventory-refresh.md`.\n\n1. **The rank ladder went past n=2.** `HeckeH3Semisimple.lean` and\n   `HeckeH4Semisimple.lean` both prove `IsSemisimpleRing` at their rank by\n   transport along an explicit Wedderburn iso. H4 is **det-free** — the 24x24 Gram\n   det is sympy-verified but Lean-out-of-reach — so the rung was reached WITHOUT\n   the determinant §5 item 1 tells you to go get.\n\n2. **The general-n gap is no longer the T_w basis.**\n   `WenzlSchurElement.semisimple_of_substrate` gives semisimplicity at EVERY rank\n   for Q>1, X<=0, and its Schur-element leg is computed: `schurElement_ne_zero`\n   (line 231) is sorry-free with hypotheses `1 < Q` and `X <= 0` only — no class.\n\n**NOT a discharge.** `semisimple_of_substrate` carries `[SchurElementCriterion]`,\nitself instance-free, and per the 2026-08-21 audit that class and `WenzlCriterion`\nstate the same literature theorem from two angles. Citation COUNT unchanged; what\nchanged is that one feeding leg is proved for all n, so the residual is one named\ntheorem (Geck-Pfeiffer 7.2.6 = bean qou-0y6h) rather than a missing basis theory.\n\n## Also measured\n\n- Whole cone (Information/ Hecke/ MathlibExt/) is **sorry-free in code** — every\n  `sorry` hit is a docstring.\n- **All 16 conjecture carriers instance-free** — nothing laundered:\n  QouPNeqNp, TraceFaithfulness, JetHorizonTransfer, ComplexityDictionary,\n  WenzlCriterion, SchurElementCriterion, JonesComplexityCitations,\n  ResidueFaithfulness, QouGCTObstruction, QOUTraceCountHard, PhotonicDecisionHard,\n  MatchingFacts, CitedComplexity, QOUObstruction, IsOcneanuWeightSystem,\n  WedderburnDecomp.\n\n## Chippable, ranked (none crosses the wall)\n\n1. `qou-0y6h` Geck-Pfeiffer det(Gram)=prod Schur — highest value, and CLOSER than\n   the plan says because the Schur half is already proved for all n.\n2. `qou-z0pr` wire proved n=2/3/4 semisimplicity into PNeqNpEquivalence — small,\n   mechanical, currently not done.\n3. `qou-h56b` WedderburnDecomp* name collision; the middle one has Prop-VARIABLE\n   fields + a global trivial instance = live vacuity hazard found by TC search.\n4. `qou-fpjy` `#print axioms` cannot see the Wenzl dependency — so 'no sorryAx\n   therefore unconditional' is UNSOUND in this cluster. Worth a guard.\n5. TL_n build item 1 (A_n presents S_n) — worthwhile as a Mathlib contribution,\n   but NO LONGER P!=NP critical path.\n\n## Unchanged\n\nThe wall (TraceFaithfulness / JetHorizonTransfer.transfer) is the Millennium\nproblem: refuted as a generic law (generic_transfer_false), blocked as uniform\n(Razborov-Rudich), barred by algebrization (Aaronson-Wigderson). Do not fabricate.\n\n\n\n## Summary of Changes\n\nSession log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted."
+}

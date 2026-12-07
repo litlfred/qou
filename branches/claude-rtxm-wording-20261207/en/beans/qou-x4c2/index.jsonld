@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-x4c2",
+  "dcterms:title": "Load current binding/mass gap state (Δ_λ, Subgoal-2, ledgers)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T14:51:24Z",
+  "dcterms:modified": "2026-07-18T15:32:50Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x4c2--load-current-bindingmass-gap-state-%CE%B4-%CE%BB-subgoal-2.md"
+  },
+  "dcterms:description": ""
+}

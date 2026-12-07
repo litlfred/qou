@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fivetwo-dt-spectrum-split",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fivetwo-dt-spectrum-split",
+  "kind": "proposition",
+  "title": "The $5_2$ DT spectrum $\\{3,4\\}$ splits across chirality, and no $\\tau$-symmetric scalar can recover the ordered datum",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field",
+    "papers/quantum-observable-universe/blocks/rem-fivetwo-bar-odd-arithmetic-home"
+  ],
+  "tags": [
+    "five-two",
+    "stokes-matrix",
+    "dt-spectrum",
+    "chirality",
+    "bar-grading",
+    "amphichiral",
+    "structural-exclusion"
+  ],
+  "leanRef": "qou:QOU.QBeta.FiveTwoDTSpectrumSplit.fiveTwo_dt_spectrum_split",
+  "text": "fivetwo-dt-spectrum-split.md",
+  "provenance": "authored"
+}

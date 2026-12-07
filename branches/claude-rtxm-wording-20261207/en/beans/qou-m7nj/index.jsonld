@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-m7nj",
+  "dcterms:title": "Block factorisation joined: parabolic length + gf_pi -> gf_blocks",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T08:28:27Z",
+  "dcterms:modified": "2026-08-29T08:28:59Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m7nj--block-factorisation-joined-parabolic-length-gf-pi.md"
+  },
+  "dcterms:description": "## What landed (PR #5976, branch `claude/lean-gap-drain-2026-08-29`)\n\n`BodyOrderExpansion.lean`'s section header said the parabolic length formula\nwas **\"not proved here\"** and called the section \"the bookkeeping half of the\nblock factorisation, not the content\". That was true when written. It stopped\nbeing true one file over, **in the same PR chain**, and nothing updated it.\n\nRather than only correct the note, closed what the note was about.\n\n### Part 1 — length additivity across A blocks\n`length_one`, `lowerOnly_mul`, `lowerOnly_mono`, `blockProd`,\n`lowerOnly_blockProd`, **`length_blockProd`**: `ℓ(blockProd w A) = Σ_{i<A} ℓ(w i)`.\n\nI had declined this in #5961 as \"index plumbing that adds no insight\". The\ninsight claim was right; the declining was not — **two is not A**, and\n`gf_pow`'s A-fold factorisation had nothing to stand on without it.\n\n### Part 2 — a condition that satisfies BOTH hypotheses\n`length_blockProd` takes `LowerOnly` and `UpperOnly` separately, leaving open\nwhether anything satisfies both. `SupportedIn a b w` does, and it is what a\nnucleon block IS: block `i` moves strands `3i, 3i+1, 3i+2` and nothing else.\n`length_blockProd_of_supportedIn` needs one hypothesis per block;\n`supportedIn_one` records the family is inhabited.\n\n### Part 3 — the join\n`gf_congr`, **`gf_pi`** (multiplicativity over a **dependent** product index\nset — `gf_pow` takes one index set for every factor, which is what A\n*identical* blocks would need, and nucleon blocks are not identical), then\n`QOU.Knot.BlockGeneratingFunction`: `ofFin`, `length_ofFin`,\n**`gf_blocks`**, `gf_blocks_pow`.\n\n`gf_pi` is stated at `CommSemiring` in `GradedGeneratingFunction` rather than\n`CommRing` in `BodyOrderExpansion`, per the weakest-typeclass rule — nothing\nin it subtracts.\n\n**The content is the two degree functions.** The LHS grades by\n`ℓ(blockProd f A)` — one permutation, one algebra, which is what the\nGröbner–Shirshov normal form of `H_{3A}` is filtered by. The RHS is a product\nover A independent objects. Only the parabolic length formula makes them the\nsame number.\n\n## What this does NOT close\n\nThat `H_{3A}`'s normal forms are **exhausted** by block products. A general\n`w` is a block product times a minimal coset representative, and **the coset\nfactor is exactly where the inter-nucleon bonds live** — the\n`∏_bonds (X + C d)` factor of the measured law\n`G_A(x) = [∏_bonds (x + d)] · G_1(x)^A`. This proves the `G_1(x)^A` factor is\nwhat it is claimed to be; it does not prove the decomposition into two\nfactors. Stated in the file, not only here.\n\nThat residue is the live successor: **the minimal-coset-representative\nfactorisation** (`w = u · v` with `u` a block product and `v` a minimal\nrepresentative, `ℓ(w) = ℓ(u) + ℓ(v)`). That is where the missing binding term\nwould have to enter the Lean side.\n\n## Verification\nlean-direct exit 0 on all four files; `#print axioms` on every new declaration\nat most `[propext, Classical.choice, Quot.sound]`; `ofFin`, `ofFin_lt`,\n`ofFin_ge` depend on none. No `sorry`, no `axiom`, no `native_decide`. No CI\nrun exists (Actions auto-triggers disabled repo-wide)."
+}

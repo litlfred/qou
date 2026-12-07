@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "0voz",
+  "dcterms:title": "λ_A: migrate ~64 production scripts off vol_density_borromean → vol_density_per_block",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-06-24T01:21:10Z",
+  "dcterms:modified": "2026-07-05T05:05:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/0voz--%CE%BB-a-migrate-64-production-scripts-off-vol-density.md"
+  },
+  "dcterms:description": "## BLOCKER (2026-06-24)\n\nMechanical swap `λ_A → vol_density_per_block` breaks absolute masses to\n−57% (per-knot `tr_M` undershoots: m_p 406 vs 938). λ_A is a fit (+2.96%)\nbut per-knot is *worse* for absolute mass; true ρ≈2.46 is underived\n(GAP-A-4). Safe migration is gated on deriving the per-knot density rule,\nNOT a find-replace. Dashboard (diagnostic, shows both) already done.\nSee `docs/audits/2026-06-24-lambda-a-refutation-artifact-audit.md`\n§critical-nuance.\n\n> **Resolved 2026-07-05 (swarm 1).** Migration already substantially complete; literal 'borromean→per_block' target superseded by the 2026-06-24 owner ruling (per_block is binding-ratios-only; absolute mass routes via canonical_mass facade). Inventory audit + docstring redirect merged in PR #3340."
+}

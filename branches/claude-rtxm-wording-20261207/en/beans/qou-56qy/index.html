@@ -1,0 +1,1737 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lean-direct exit 0 is a claim about the olean snapshot, not about the library source (305 modules stale) (qou-56qy)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-56qy",
+  "dcterms:title": "lean-direct exit 0 is a claim about the olean snapshot, not about the library source (305 modules stale)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-05T07:09:21Z",
+  "dcterms:modified": "2026-11-21T18:02:37Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-56qy--lean-direct-exit-0-is-a-claim-about-the-olean-snap.md"
+  },
+  "dcterms:description": "## The claim\n\n`lean`-direct verification against the restored `lake-cache/qou-<slug>` olean\ntree — the recipe AGENTS.md §\"VERIFY a single file with lean-direct\"\nprescribes, and the one every recent Lean PR in this repo has used — checks a\nfile against a **snapshot of the library**, not against the library source. On\n2026-09-05 the snapshot was **2026-08-30**, and **305 QOU modules had both a\nprebuilt olean in it and a source change since**. For any of those, `exit 0`\nis evidence about a six-day-old signature.\n\n## The evidence (one confirmed false green, found by accident)\n\n`SeminormalRep.wtrace` took `hq2 : q ^ 2 ≠ 1` in the snapshot. Commit\n`794c34897d7` (2026-09-03) retyped it to `GenericParameter.NotRootOfUnity q`\nand ported **seven library consumers**. `descartes-knot-eigenbasis.lean` is a\ncontent-block sibling, was not ported, kept passing `q ^ 2 ≠ 1`, recorded\n`exit 0` in #6684, and landed on `main` **red**:\n\n    descartes-knot-eigenbasis.lean:398:53: error: Application type mismatch\n    descartes-knot-eigenbasis.lean:413:60: error: Application type mismatch\n\nReproduced by rebuilding the 27-module dirty cone from source into a shadow\ntree placed first on `LEAN_PATH` — ~90 s — and recompiling. Fixed in the same\nPR as this bean.\n\nNote what made it invisible: **the library half of the retype was done\ncorrectly**. A signature change ported to every consumer *inside the package*\nleaves content-block siblings behind, and those are exactly the files with no\n`lake` target, no `.qa.json` Lean gate, and no CI (auto-triggers are disabled\nrepo-wide), so `lean`-direct against the cache is the only thing that looks at\nthem at all.\n\n## The remedy, and what it does not do\n\n[`scripts/lean-shadow-verify.sh`](../scripts/lean-shadow-verify.sh) copies the\nolean tree into a shadow, recomputes which modules changed since the snapshot\nwas built, rebuilds only the dirty cone of the targets’ imports from source in\ntopological order, and runs `lean` against that. Mathlib is untouched; `lake`\nis never invoked, so the restored cache cannot be evicted. On the case above:\n27 modules, ~90 s.\n\nIt is a **verifier**, not a fix. It does not tell you which of the 263\ncontent-block `.lean` files that import QOU are currently red — running it\nacross all of them is the open work.\n\n## Open work\n\n1. **Sweep the 263.** `find content -name \"*.lean\" -not -path \"*/lean/QOU/*\"\n   -exec grep -l \"^import QOU\" {} \\;`. One shadow can be reused across all of\n   them (`SHADOW=…`), so the cost is dominated by the per-file `lean` run, not\n   by rebuilds. Expect more than one red.\n2. **Reseed the cache.** A fresh `lake-cache/qou-v4-24-0` seed collapses the\n   dirty cone to zero and makes plain `lean`-direct honest again — until the\n   next signature moves. Reseeding is the cheap half; the sweep is what finds\n   what already broke.\n3. **Decide whether AGENTS.md §\"VERIFY a single file\" should say this.** As\n   written it presents `lean`-direct + restored cache as verification full\n   stop, with no caveat that the cache ages. That wording is what I followed\n   for seven merged PRs this session.\n\n## What generalises\n\n\"Green against a snapshot\" and \"green against the source\" are different\nclaims, and only one of them is what a PR body means by `lean`-direct exit 0.\nSame shape as the `scriptCommitSha` / `scriptHash` distinction in AGENTS.md\n§\"Refresh stale sidecars + witnesses\": a provenance stamp that has silently\nstopped tracking the thing it names.\n\n\n## The script could not run at all on a root-restored tree (2026-09-05)\n\n`OLEANS` was hardcoded to `\\$PKG/.lake/build/lib/lean`, the **per-paper** path.\nThe `lake-cache/qou-<slug>` restore that AGENTS.md prescribes seeds the **root**\nworkspace. Measured on a correctly-restored container this session:\n\n    /home/user/qou/.lake/build/lib/lean/QOU                          2442 oleans\n    folio/quantum-observable-universe/lean/.lake/build/lib/lean    no QOU dir, 0\n\nSo the guard `[ -d \"\\$OLEANS/QOU\" ]` fired and the script exited 2 on exactly the\ntree it exists to verify against. Fixed: it now probes the per-paper path, then\nthe root, honours an `OLEANS=` override, prints which tree it chose, and lists\nboth paths in the failure message instead of one.\n\nWorth noting the shape, because it is the same one this bean is about. Both\npaths are real — a per-paper `lake build` genuinely writes to the first — so the\nhardcode is not a typo but a **build route silently assumed**. I made the\nidentical assumption by hand an hour earlier: I checked the per-paper `.lake`,\nfound it empty, and concluded a restore that had in fact written 6172 oleans had\ndelivered nothing.\n\n## A second stale-olean instance, caught before publication\n\n`QOU/QBeta/FiveTwoCuspShapeBarParity.lean` (PR #6694) recorded `lean`-direct\nexit 0 against the restored cache. Its one QOU dependency measured:\n\n    BarParityZeta4Swap.olean   mtime  2026-08-08\n    BarParityZeta4Swap.lean    commit 2026-08-28    (20 days newer)\n\nSame class as `descartesWtrace`, and caught only because `d3b96a29f0` landed on\nmain while the PR was open. Re-verified by rebuilding that dependency from\ncurrent source into a shadow placed first on `LEAN_PATH` (exit 0) and\nrecompiling against it (exit 0, sorry-free, 19 declarations). The mathematics\ndid not move; the evidence did.\n\nThis is one more argument for the sweep in \"Open work\" item 1: the file was\n**not** in the 305, because it is new. A new file importing a stale module\ninherits the staleness without appearing in any drift count keyed on changed\nsources.\n\n## SWEEP RESULT 2026-09-05 — 261 content-block files, ZERO red\n\nRan `scripts/lean-content-sweep.sh` over every content-block `.lean` sibling\ncarrying `import QOU`, against a shadow tree with the whole dirty library cone\nrebuilt from source.\n\n    library cone rebuilt from source   129 / 129  clean\n    content-block targets swept        261\n    genuinely red                        0\n\nThe single red the first run reported was the sweep's own two bugs, not a\nfinding: the target filter pruned a package's library TREE but not its ROOT\nmodule, and `LEAN_PATH` carried only the qou package, so `QOU.lean`'s\n`import UGB` failed as `unknown module prefix`. Both fixed; `QOU.lean` compiles\nclean. `unknown module prefix` appears in exactly one of the 262 logs, so the\npath gap could not have affected any other target — no full re-run needed.\n\n## What this changes about the bean\n\n**The prior was wrong, and in the reassuring direction.** I expected more than\none red, on the reasoning that `descartes-knot-eigenbasis.lean` had no special\nproperty. The measurement says the opposite: it was the only one. So the\n`NotRootOfUnity` retype was the sole recent library signature change whose\ncontent-block consumers were missed, and the exposure this bean describes is\nreal but has been realised **once**, not systematically.\n\nThat is a statement about **today's tree**, not about the mechanism. Nothing\nprevents the next signature change from doing the same thing — the structural\ngap (no lake target, no `.qa.json` Lean criterion, no CI on 261 files) is\nuntouched by this result.\n\n## What is still open\n\n1. **Reseed `lake-cache/qou-v4-24-0`.** The snapshot is ~6 days behind; 129\n   modules had to be rebuilt to make one sweep honest. A reseed collapses that\n   to zero until the next drift.\n2. **Sibling packages are not covered.** The shadow rebuild walks the qou\n   package only. `QOU.lean`'s UGB import resolved against UGB's prebuilt\n   oleans, so that one green is snapshot-conditional.\n3. **Wire the sweep to something.** A verifier nobody runs is what produced\n   this bean. Cheapest honest option is a documented pre-merge step for PRs\n   touching `content/**/*.lean`; CI is unavailable (auto-triggers disabled\n   repo-wide, owner directive 2026-06-30).\n4. **AGENTS.md §\"VERIFY a single file with lean-direct\"** still presents\n   `lean`-direct against the restored cache as verification with no caveat\n   that the cache ages. That wording is what I followed for seven merged PRs.\n   Changing it is an owner call, not mine.\n\n\n## LIBRARY SWEEP 2026-09-05 — 74 stale modules, ZERO red\n\n`scripts/lean-library-sweep.py` closes the gap the content sweep left. It\ncomputes the **dirty closure** over the whole library — a module that changed,\nhas no olean at all, or transitively imports one that did — and rebuilds it from\nsource in topological order, continuing past a failure so one break cannot mask\nthe rest.\n\n    library modules        2643\n      source-changed         24\n      never built (new)       6\n      DIRTY CLOSURE          74     rebuilt from source\n      snapshot-current     2569\n    result: 74 ok, 0 RED, 0 skipped, 122 s\n\n**The closure is the right population, and it is what a source-change count\nmisses.** Six of the 74 have no olean at all: a NEW file inherits its\ndependencies staleness without ever appearing in a drift count keyed on changed\nsources. That is exactly the shape of the `FiveTwoCuspShapeBarParity` case.\n\n## Correction to my own 305 figure\n\nThis bean opens by saying **305** QOU modules have both a prebuilt olean and a\nsource change since the snapshot. That number came from the coarse method this\nbean is itself about: one snapshot date (`--since` the newest olean in a\nmixed-age tree) instead of per-module comparison. Measured per module on the\nsame tree: **24 source-changed, 6 never built, 74 in the dirty closure.**\n\nDo not quote 305. It is not a stale figure, it is a wrong one, produced by the\nmethod the script was fixed to stop using.\n\n## The dirty closure is CONTAINER-dependent — so is any \"zero red\"\n\nThe sibling instance recorded above does not reproduce here:\n\n    BarParityZeta4Swap.olean   this container  2026-08-24\n    BarParityZeta4Swap.lean    last commit     2026-08-19   (olean NEWER)\n\nso it is not dirty on this tree, while on theirs the olean was 20 days older\nthan the source. Both readings are correct about their own container. The\nconsequence is that **a sweep is only as complete as the staleness of the tree\nit runs against**, and \"zero red\" is a claim about one snapshot at one moment,\nnot about the corpus. A container restored from an older cache has a larger\nclosure and needs its own run.\n\n## A false alarm worth recording, because the shape recurs\n\nThe SessionStart background `lake build` reported **21 errors** and\n`status: failed`. Twenty of them were in\n`QOU/MassTheory/AtomWordShadow.lean` — a real-looking find that is **not a live\ndefect**: the build started 08:13:10, the fix `400db05b738` landed 08:14, and\ncompiling that file at HEAD gives exit 0. The build had read the pre-fix\ncontent.\n\nTwo things to carry:\n\n* **A failing build log is a claim about the tree at the moment it ran.** Same\n  class as the olean snapshot, one level up — and it is the *reason* the raw\n  `lake` log is worth checking against HEAD before reporting anything from it.\n* **Lakes error format is `error: <file>:<line>:<col>: <msg>`**, not\n  `<file>:<line>:<col>: error:`. A grep for `: error:` over a `lake` log returns\n  **0** on a log holding 20 real errors. (The sweep scripts are unaffected —\n  they invoke `lean` directly, which uses the second form, and they decide red\n  by exit code rather than by grep.)\n\n\n## 🛑 THE BIGGER DEFECT — a bare `lean` is a WEAKER check than `lake build` (2026-09-05)\n\nEverything above concerns a green going **stale**. This one makes a green\n**wrong from the start**, on any tree however fresh, and it invalidated all three\nof my own scripts plus this repo's documented verification recipe.\n\n`lean` invoked directly does **not** read the lakefile, so it does not apply its\n`[leanOptions]`. `autoImplicit` defaults **true** in `lean` and is set **false**\nin both the root and paper lakefiles. With it on, Lean silently auto-binds an\nunbound identifier as an implicit argument instead of erroring.\n\nMeasured on `QOU/MassTheory/AtomWordShadow.lean` — same file, same `LEAN_PATH`,\none flag apart:\n\n    lean                        ->  exit 0,  0 errors\n    lean -DautoImplicit=false   ->  exit 1,  6 errors\n    lake build (per-paper)      ->  exit 1, 20 errors\n\n**That file was RED on `main`** and was called clean by: a bare `lean`-direct\nrun, the content sweep, and the library sweep — three independent \"verifications\"\nthat all shared one wrong assumption.\n\n### How it was found, which is the part worth keeping\n\nNot by any detector. By trying to **reseed the olean cache**: the seeder refused,\nwhich forced a real per-paper `lake build`, which failed on a file I had\npersonally verified `exit 0` an hour earlier. **The contradiction between two\ntools is what exposed it** — neither tool alone could have.\n\n### Fixed\n\n* `lean-shadow-verify.sh`, `lean-content-sweep.sh`, `lean-library-sweep.py` all\n  pass `-DautoImplicit=false -s 65536` (the latter mirroring the paper\n  lakefile's `moreLeanArgs`; one generated module overflows the default\n  elaboration stack and aborts as a bare `exit 134` with no source error).\n* `AGENTS.md` and `/prepare-merge` §4 corrected — the documented recipe was bare\n  `lean`.\n* `AtomWordShadow.lean` fixed: `fresh_freeIdx`, `fresh_atomIdx` and\n  `orbitCount_freeShadow` never bound `A`. The sibling declaration\n  `orbitCount_atomShadow` in the same file already had `{A : ℕ}`, so the fix is\n  that binder on the other three.\n* Re-run with the fix: library sweep **1 RED + 4 skipped**, matching lake\n  exactly — then **73/73 ok** after the repair.\n\n### RESEED: BLOCKED, and this is why\n\nYou cannot seed a cache from a tree that does not build. Beyond that, this\ncontainer cannot produce a valid seed at all:\n\n    root .lake/packages/mathlib   6990 oleans,    0 traces   <- restored, untraced\n    per-paper .lake/packages      3734 oleans, 3746 traces   <- genuinely built\n    per-paper QOU build           2642 oleans, 2642 traces\n\n`lean-olean-cache-seed.sh` collects from the **workspace root** and refuses at\n`n_ml=0` (it seeds only *freshly rebuilt* mathlib oleans, tracked in\n`/tmp/parbuild_built.txt`, which does not exist here). Its own message is right:\nforce-pushing a mathlib-less branch would make the next agent's restore count\n~0 mathlib oleans and conclude Lean is unavailable. **Do not use\n`SEED_ALLOW_NO_MATHLIB=1` from a container in this state.**\n\n`SEED_PAPER=1` is the sanctioned narrow path and is viable *here* — the\nper-paper tree is fully traced — but it reseeds only the paper oleans, so it\ndoes not fix the untraced root mathlib that makes the closure non-empty in the\nfirst place. Left undone deliberately; needs a container with a real\nmathlib build, or the parallel-build producer that writes\n`/tmp/parbuild_built.txt`.\n\n\n## THE SIX CONTENT-BLOCK VACUITIES — found, fixed (2026-09-05)\n\nRe-running the content sweep under `-DautoImplicit=false` turned **261 swept /\n0 red** into **261 swept / 6 red**. All six are the same defect class, and none\nof them broke a build — nothing compiles content-block `.lean` files — so they\nare **semantic** defects: declarations that mean less than they say.\n\n| file | symptom | cause |\n|---|---|---|\n| `knots-particles-confinement/stable-atom` | `Unknown identifier AtomKnot` | real `AtomKnot` is in `QOU/ParticleInteractions/AtomKnot.lean`, never imported |\n| `knots-particles-confinement/unstable-atom` | same | same |\n| `information-theory/hydrogen-partition-function` | `Unknown identifier q` | `boltzmann_ground_state (β hbar : ℝ)` never bound `q`; its own sibling at line 61 does |\n| `quantum-observable-universes/qou-exists-axiom-1` | `unknown universe level v` ×2 | `.{u, v}` applied with neither level declared |\n| `quantum-observable-universes/qou-exists-axiom-3` | same ×1 | same |\n| `quantum-observable-universes/substrate-parameter-exists` | `v` ×2, then `WeightDecomposition` / `CategoricalReeb` unknown | `universe u` declared, `v` used by `[Category.{v} C]`; the two \"unknown identifiers\" are a cascade from the killed structure definitions |\n\n### The evidence that these were real, not imposed strictness\n\nContent blocks sit outside the Lake package, so no lakefile governs them and\n`-DautoImplicit=false` could have been a scoping error on my part. It was not.\n`#check` on the same structure, one import apart:\n\n    fixed        StableAtom : (R : Type u_1) → [CommRing R] → Type u_1\n    old regime   StableAtom : (R : Type u_1) → [CommRing R] → Type (max u_1 u_2)\n\nThat `u_2` is the auto-bound `AtomKnot`. The field documented *\"The atom-knot\"*\nheld an element of **an arbitrary type**. This is the vacuity class of\nAGENTS.md §1a, invisible to every checker in the repo because bare `lean`\naccepted it.\n\n### The redeclaration question, answered by the file itself\n\nI flagged `substrate-parameter-exists` as possibly needing a judgement about\nredeclare-vs-import, since `WeightDecomposition` and `CategoricalReeb` also\nexist in their own files. Its own docstring settles it — *\"Mirror of\n`weight-decomposition.lean`'s `WeightDecomposition`\"* — so the local copies are\ndeliberate and the fix is the missing `universe v`, nothing structural.\n\n### Fixes and verification\n\nTwo missing imports, one missing value binder, three missing universe\ndeclarations. Verified 6/6 exit 0 under the corrected options, then the whole\n261 re-swept.\n\n## THE SWEEP WAS AIMED AT 28% OF ITS TARGET (2026-09-05)\n\nExtending the sweeps to the sibling packages turned up something bigger than\nthe sibling packages.\n\n`lean-content-sweep.sh` selected targets with `grep -l \"^import QOU\"`. That reads\nas *\"the content blocks that depend on the library\"* and is the wrong population:\n\n    content-block .lean files, total          938\n    reached by the import filter              263\n    never swept at all                        675\n\nThe 675 import only Mathlib. They are still content blocks, still compiled by\nnothing else in the repo, and still able to carry the auto-implicit vacuity class\nthe sweep exists to catch. **So \"261/261, 0 red\" was a claim about 28% of the\npopulation** — the same shape of false green this bean is about, in the tool\nwritten to prevent it. Filter widened to every `.lean` under `content/` outside a\npackage `lean/` tree.\n\n## UGB: 997 errors, one cause\n\n`UGB/GrobnerShirshov/HeckeCompletion.lean` — `variable {n : ℕ}` at line 14981 is\nscoped inside `namespace CornerCriterion`, whose `end` at 15078 closes it. Lines\n15128-18779 (~3700) use `n` as `HeckeGen n`, `0 < n`, `heckeOrder n` and nothing\nrebinds it. Under `autoImplicit = false` none of it elaborates: **997\n`Unknown identifier n`**, capped at 100 by `maxErrors` until re-run with\n`-DmaxErrors=100000`.\n\nOne `variable {n : ℕ}` after the `end`, matching the three namespaces above it\n(11420, 13951, 14981): **997 -> 0**.\n\n**UGB and Fred2005 both set `autoImplicit = false` in their own lakefiles**, so\nthis is their regime, not strictness imported from QOU. Checked before reporting.\n\nFred2005: 1 module, clean.\n\n## Both sweeps now cover all three packages\n\n* `lean-library-sweep.py` takes `--package` and otherwise **discovers** packages\n  from `content/*/lean/lakefile.toml` + a top-level `<Lib>.lean` with a matching\n  directory, so a fourth paper needs no edit. Per-library shadow subdirectory,\n  since `LEAN_PATH` resolves a module from the first root holding that package\n  dir and two libraries must not share one root.\n* `lean-content-sweep.sh` sweeps all 938.\n\nSibling-package library result: **UGB 21 ok / 1 red (fixed), Fred2005 1 ok.**\n\n\n## THE 938-FILE SWEEP: 14 red, 8 of them never previously reachable\n\nFirst run of the widened sweep over the real population.\n\n    swept   938\n    RED      14   =  6 already fixed on #6811  +  8 NEW\n\nThe 8 new ones are all in the 675 the old `^import QOU` filter could not reach,\nand all 8 are the same class — verified by running each under both regimes\nrather than assumed:\n\n    file                              autoImplicit=ON   autoImplicit=OFF\n    frobenius-antipode-lean-stub          exit 0            exit 1\n    ns-regular-qou                        exit 0            exit 1\n    glossary-descent                      exit 0            exit 1\n    markov-trace-recursive-reducer        exit 0            exit 1\n    conj-atom-braid-exterior-algebra      exit 0            exit 1\n    reeb-bundle                           exit 0            exit 1\n    braiding-induced-ordering             exit 0            exit 1\n    q-heat-equation                       exit 0            exit 1\n\n### The two that show what the class actually costs\n\n`glossary/glossary-descent.lean` and `fluid-dynamics/ns-regular-qou.lean` have\n**no imports at all**, so `ℕ`, `ℝ` and `ℤ` were auto-bound as arbitrary types.\n\n`ns-regular-qou` is self-refuting, and worth quoting because the author was\nexplicitly guarding against exactly this: *\"We therefore carry the Euler\ncharacteristic `chi` as data and encode NS-regularity as its genuine defining\nproperty `chi = 0` (**not a `: True` placeholder**).\"* The intent is right and\nthe guard failed one level down — `chi : ℤ` where `ℤ` is an auto-bound variable\nis no more contentful than the `: True` it was written to avoid.\n\n### Fixes\n\nFour missing imports (`Mathlib.Data.Nat.Basic`, `Mathlib.Data.Real.Basic` ×2,\n`Mathlib.Data.Int.Basic`), one missing `universe u`, two missing value binders\n(`{α : Type*}`, `{Z N : ℕ}`), one `_q` → `q` typo where the parameter is `q`.\n\n`reeb-bundle` needed a judgement rather than a typo fix, and its own note asked\nfor it: *\"full Reeb-bundle formalization is pending the ExceptionalDivisor\nstructure (Ch 6 §2)\"*. That structure **exists** —\n`QOU/ArchimedeanUniverse.lean:104`, as `ExceptionalDivisor (M : Type*)`. So the\nfix imports it, carries its parameter (`ReebBundle (M : Type*) (q : ℝ)`), and\nnames it fully qualified: the file is inside `namespace QOU` while the structure\nis in `QOU.ArchimedeanUniverse`, so the bare name still does not resolve — the\nimport alone left it red, which the sweep caught.\n\nAll 8 verified exit 0.\n\n\n## RESEED DONE 2026-09-06 — and the predecessor was never measured\n\n`lake-cache/qou-v4-24-0` @ `1c496980587`. Seeded from a full\n`lake build QOU UGB Fred2005` at the workspace root — **6484 jobs, 0 errors**,\nwhich is also the strongest gate `main` has had this session (stronger than\neither sweep).\n\n    mathlib  3471 oleans / 3471 traces\n    QOU      2702 / 2702\n    UGB        28 / 28\n    Fred2005    1 / 1\n    32416 files, 20 parts (~1.8 GB), 100% trace coverage\n\n**Verified by round-trip, not by the seeder saying so.** Parts streamed back\nthrough `tar tzf -` (32416 in = 32416 out, exit 0); three oleans extracted from\nthe pushed branch hash byte-identical to local (`Mathlib/Tactic`,\n`Mathlib/Data/Real/Basic`, `QOU/MassTheory/AtomWordShadow`). Rehearsed on\n`lake-cache/qou-v4-24-0-test` first, kept as the record.\n\n**Payoff, measured after:** dirty closure UGB 22 -> **0**, Fred2005 1 -> **0**,\nQOU 33 remaining and all of those are commits that landed after the build began\n(`main` moved 291 commits), **0 RED**.\n\n### The documented seed path does not work — this is what does\n\n`lean-olean-cache-seed.sh` takes mathlib only from `$BUILT_FILE`\n(`/tmp/parbuild_built.txt`) and **nothing in this repo writes it**. Its own\ncomment records the producer/consumer mismatch (PR #4705). That, not a missing\nbuild, is the `n_ml=0` refusal. Reconstructing the file from the build log\n(3471 modules, all 3471 oleans verified present) is what unblocked it.\n\n**And my earlier \"sanctioned narrow path\" was wrong in a way that mattered.**\n`SEED_PAPER=1` adds `content/*/lean/.lake/build` — the paper *build output*, not\nany mathlib — so `SEED_PAPER=1 CACHE_BRANCH=lake-cache/qou-v4-24-0 --push` on\nits own force-pushes a **mathlib-less** branch over the working one. The\n`n_ml` guard is the only thing between that and production. It was right to\nrefuse and I was wrong to call it the path.\n\n### 🛑 The failure of discipline, recorded because it is mine\n\n**I overwrote the previous branch without measuring it.** Head `a2bf415e7a7`\nwas force-pushed away and is now unreachable (GitHub refuses arbitrary-sha\nfetches). I verified what went in and what comes back out — and never what was\ndisplaced, then reasoned about it anyway.\n\n* **Withdrawn:** \"the old seed was built lean-direct, so it carried the trace\n  gap.\" Unsupported. AGENTS.md records the 2026-08-31 seed at 6170/6172 oleans,\n  100% paired traces, which contradicts it, and I can no longer check.\n* My first attempt to repair this measured `15f6f00e89c` — an **intermediate\n  commit of my own push**. I nearly published a measurement of my own partial\n  seed as the baseline. The true displaced head is the left-hand sha on the\n  `(forced update)` line of the push log; read that, not an arbitrary earlier\n  commit.\n* **Next reseed: measure the outgoing branch first** and record the counts.\n\nThe new branch is verified good on its own terms; the gap is that no\nbefore/after comparison exists.\n\n--------\n\n**2026-09-14, RE-MEASURED on `main` `d534ac2a8e`: the drift has MORE THAN\nDOUBLED, and the number that governs whether a green means anything was never\nrecorded.**\n\nThis bean's headline is \"305 modules stale\", measured 2026-09-05. Nine days\nlater, using **the sweep's own definition** rather than a second spelling of the\nquestion (`scripts/lean-library-sweep.py --report`, added in the same PR so this\nis one command rather than an import of the module's internals):\n\n```\nmodules in graph                              2872\nnever built (no olean at all)                 123\nchanged (source newer than its own olean)     683   <- the bean's 305\nstandard-dirty (snapshot cannot vouch)        683\nDIRTY CLOSURE (changed + their importers)     1252  (43.6% of the library)\nclean in snapshot                             1620\n```\n\n**305 -> 683.** The drift compounds; it does not drain. And **1252** is the\nfigure that actually decides whether a `lean`-direct exit 0 is evidence about\n`main` — a module is untrustworthy if anything it imports moved, not only if it\nmoved itself — and this bean never carried it.\n\n**Open item 1 is closed but does NOT generalise.** `cscb` / `qou-e7xv` swept the\ncontent-block siblings to 938/938 green. That is the *sibling* population. The\n*library* population above is a different set and is 43.6 % dirty.\n\n**Two packages neither sweep covers, quantified:** UGB is **23 of 29 never\nbuilt** (79.3 %), Fred2005 has **no olean tree at all**. AGENTS.md notes the\nscripts are QOU-only; these are the numbers behind that note.\n\n**The failure mode recurred, and was found the same way it was found the first\ntime — by accident.** Building #7337 I hit\n`QOU.MathlibExt.DisjointBlockTraceLaw`: cached olean 2026-09-07, source\n2026-09-13, `unknown identifier 'sandwich'` (defined at line 548, added after\nthe snapshot). Red against the cache, clean against source. The whole live\nbond-product / colimit cone is dirty — `OcneanuTrace`, `MarkovBondFactor`,\n`PureBondChainProduct`, `InteriorMarkovOfBraidedTower`,\n`ProductionChainBondProduct`, `SchurWeyl.MarkovTraceInstance` — and #7274 is\ncommitting into it now.\n\n**RETRACTED before it was written anywhere durable: a \"239 re-restorable / 77\nirreducible\" split.** The reasoning was that 2248 of 2753 QOU oleans here carry\nmtime **2026-08-29** while `refs/heads/lake-cache/qou-v4-24-0` is\n`a792c46d01b6e350` — the head AGENTS.md records as a **2026-09-06** reseed — so\nmost of the drift would vanish on a re-restore. **`tar` preserves mtimes**, so a\nseed built incrementally on top of a restore carries old dates too, and the two\ncases are indistinguishable from here. Nor is this tree the seed as-published:\n`mathlib` 3407 against the recorded 3480, QOU 2751 against 2702 — a restore plus\nlocal rebuilds.\n\nSettling it costs a ~1.7 GiB fetch and this container has **642 MB free**\n(`df` reads 252 G at 99 %; the real limit is the ~38 G per-session quota, and\ndeleting a 2.4 G *hardlinked* shadow returned 12 MB). So **remedy #2 (reseed)\nstays open and, separately, cannot be executed from a container in this state** —\nworth knowing before someone plans it as an idle-pass job.\n\n**Open work, updated.**\n1. ~~Sweep the 263 content-block siblings~~ — done, 938/938 green (`cscb`).\n2. **Reseed** — still open, still unmeasured, and needs a container with room.\n3. **Decide the AGENTS.md wording** — still open. §\"VERIFY a single file with\n   lean-direct\" now carries a `qou-56qy` caveat block, but does not give the\n   reader a way to find out whether *their* file is in the dirty 43.6 %.\n   `--report --only <prefix>` is that way; whether AGENTS.md should say so is an\n   owner call, not taken here.\n\n## Round 70 Formalization Progress (PR #8297)\n- Formalized `QOU.MassTheory.orbitCount_freeShadow_sub_atomShadow` (sorry-free, 0 advisories across all 6 static vacuity audits).\n- Verified at 80-dps `mpmath` (`computations/probes/tl_uniqueness_threerow_factorisation_shadow_gluon_probe.py`, `scriptHash: 3ae4cba85e90`, Commit 1 `1f88e71305a6e71d41389edf2285daae1528f7d8`, Commit 2 / Witness `cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8`, PR `litlfred/qou#8297`).\n\n2026-11-21 (lean-build-red drain, issue #8817): a lean-direct-cone --all sweep from source on main 42ca186dad found only the QOU.lean root red (fixed in PR #8878). Reseed (remedy 2) and the AGENTS.md wording are still open.\n\n2026-11-21: remedy 2 (reseed) done. Cache head is 7c61a1ba876: a fresh incremental lake build of main 9428c3511c, every olean traced, and a clean restore rebuilds 0 modules. AGENTS.md records it on PR #8885. Item 3, the AGENTS wording on finding your dirty files, is still an owner call.\n\n2026-11-21: item 3 (AGENTS.md stale-olean check note) merged via PR #8909 on owner approval. Reseed done earlier (7c61a1ba876). Closing."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-56qy/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-56qy</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>lean-direct exit 0 is a claim about the olean snapshot, not about the library source (305 modules stale)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-05T07:09:21Z">2026-09-05 07:09 UTC</time></span>
+      <span>Updated <time datetime="2026-11-21T18:02:37Z">2026-11-21 18:02 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-56qy--lean-direct-exit-0-is-a-claim-about-the-olean-snap.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-56qy--lean-direct-exit-0-is-a-claim-about-the-olean-snap.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-56qy</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-05T07:09:21Z">2026-09-05 07:09 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T18:02:37Z">2026-11-21 18:02 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>The claim</h2>
+<p><code>lean</code>-direct verification against the restored <code>lake-cache/qou-&#x3C;slug></code> olean
+tree — the recipe AGENTS.md §"VERIFY a single file with lean-direct"
+prescribes, and the one every recent Lean PR in this repo has used — checks a
+file against a <strong>snapshot of the library</strong>, not against the library source. On
+2026-09-05 the snapshot was <strong>2026-08-30</strong>, and <strong>305 QOU modules had both a
+prebuilt olean in it and a source change since</strong>. For any of those, <code>exit 0</code>
+is evidence about a six-day-old signature.</p>
+<h2>The evidence (one confirmed false green, found by accident)</h2>
+<p><code>SeminormalRep.wtrace</code> took <code>hq2 : q ^ 2 ≠ 1</code> in the snapshot. Commit
+<a href="https://github.com/litlfred/qou/commit/794c34897d7"><code>794c34897d7</code></a> (2026-09-03) retyped it to <code>GenericParameter.NotRootOfUnity q</code>
+and ported <strong>seven library consumers</strong>. <code>descartes-knot-eigenbasis.lean</code> is a
+content-block sibling, was not ported, kept passing <code>q ^ 2 ≠ 1</code>, recorded
+<code>exit 0</code> in <a href="https://github.com/litlfred/qou/issues/6684">#6684</a>, and landed on <code>main</code> <strong>red</strong>:</p>
+<pre><code>descartes-knot-eigenbasis.lean:398:53: error: Application type mismatch
+descartes-knot-eigenbasis.lean:413:60: error: Application type mismatch
+</code></pre>
+<p>Reproduced by rebuilding the 27-module dirty cone from source into a shadow
+tree placed first on <code>LEAN_PATH</code> — ~90 s — and recompiling. Fixed in the same
+PR as this bean.</p>
+<p>Note what made it invisible: <strong>the library half of the retype was done
+correctly</strong>. A signature change ported to every consumer <em>inside the package</em>
+leaves content-block siblings behind, and those are exactly the files with no
+<code>lake</code> target, no <code>.qa.json</code> Lean gate, and no CI (auto-triggers are disabled
+repo-wide), so <code>lean</code>-direct against the cache is the only thing that looks at
+them at all.</p>
+<h2>The remedy, and what it does not do</h2>
+<p><a href="../scripts/lean-shadow-verify.sh"><code>scripts/lean-shadow-verify.sh</code></a> copies the
+olean tree into a shadow, recomputes which modules changed since the snapshot
+was built, rebuilds only the dirty cone of the targets’ imports from source in
+topological order, and runs <code>lean</code> against that. Mathlib is untouched; <code>lake</code>
+is never invoked, so the restored cache cannot be evicted. On the case above:
+27 modules, ~90 s.</p>
+<p>It is a <strong>verifier</strong>, not a fix. It does not tell you which of the 263
+content-block <code>.lean</code> files that import QOU are currently red — running it
+across all of them is the open work.</p>
+<h2>Open work</h2>
+<ol>
+<li><strong>Sweep the 263.</strong> <code>find content -name "*.lean" -not -path "*/lean/QOU/*" -exec grep -l "^import QOU" {} \;</code>. One shadow can be reused across all of
+them (<code>SHADOW=…</code>), so the cost is dominated by the per-file <code>lean</code> run, not
+by rebuilds. Expect more than one red.</li>
+<li><strong>Reseed the cache.</strong> A fresh <code>lake-cache/qou-v4-24-0</code> seed collapses the
+dirty cone to zero and makes plain <code>lean</code>-direct honest again — until the
+next signature moves. Reseeding is the cheap half; the sweep is what finds
+what already broke.</li>
+<li><strong>Decide whether AGENTS.md §"VERIFY a single file" should say this.</strong> As
+written it presents <code>lean</code>-direct + restored cache as verification full
+stop, with no caveat that the cache ages. That wording is what I followed
+for seven merged PRs this session.</li>
+</ol>
+<h2>What generalises</h2>
+<p>"Green against a snapshot" and "green against the source" are different
+claims, and only one of them is what a PR body means by <code>lean</code>-direct exit 0.
+Same shape as the <code>scriptCommitSha</code> / <code>scriptHash</code> distinction in AGENTS.md
+§"Refresh stale sidecars + witnesses": a provenance stamp that has silently
+stopped tracking the thing it names.</p>
+<h2>The script could not run at all on a root-restored tree (2026-09-05)</h2>
+<p><code>OLEANS</code> was hardcoded to <code>\$PKG/.lake/build/lib/lean</code>, the <strong>per-paper</strong> path.
+The <code>lake-cache/qou-&#x3C;slug></code> restore that AGENTS.md prescribes seeds the <strong>root</strong>
+workspace. Measured on a correctly-restored container this session:</p>
+<pre><code>/home/user/qou/.lake/build/lib/lean/QOU                          2442 oleans
+folio/quantum-observable-universe/lean/.lake/build/lib/lean    no QOU dir, 0
+</code></pre>
+<p>So the guard <code>[ -d "\$OLEANS/QOU" ]</code> fired and the script exited 2 on exactly the
+tree it exists to verify against. Fixed: it now probes the per-paper path, then
+the root, honours an <code>OLEANS=</code> override, prints which tree it chose, and lists
+both paths in the failure message instead of one.</p>
+<p>Worth noting the shape, because it is the same one this bean is about. Both
+paths are real — a per-paper <code>lake build</code> genuinely writes to the first — so the
+hardcode is not a typo but a <strong>build route silently assumed</strong>. I made the
+identical assumption by hand an hour earlier: I checked the per-paper <code>.lake</code>,
+found it empty, and concluded a restore that had in fact written 6172 oleans had
+delivered nothing.</p>
+<h2>A second stale-olean instance, caught before publication</h2>
+<p><code>QOU/QBeta/FiveTwoCuspShapeBarParity.lean</code> (<a href="https://github.com/litlfred/qou/pull/6694">PR #6694</a>) recorded <code>lean</code>-direct
+exit 0 against the restored cache. Its one QOU dependency measured:</p>
+<pre><code>BarParityZeta4Swap.olean   mtime  2026-08-08
+BarParityZeta4Swap.lean    commit 2026-08-28    (20 days newer)
+</code></pre>
+<p>Same class as <code>descartesWtrace</code>, and caught only because <a href="https://github.com/litlfred/qou/commit/d3b96a29f0"><code>d3b96a29f0</code></a> landed on
+main while the PR was open. Re-verified by rebuilding that dependency from
+current source into a shadow placed first on <code>LEAN_PATH</code> (exit 0) and
+recompiling against it (exit 0, sorry-free, 19 declarations). The mathematics
+did not move; the evidence did.</p>
+<p>This is one more argument for the sweep in "Open work" item 1: the file was
+<strong>not</strong> in the 305, because it is new. A new file importing a stale module
+inherits the staleness without appearing in any drift count keyed on changed
+sources.</p>
+<h2>SWEEP RESULT 2026-09-05 — 261 content-block files, ZERO red</h2>
+<p>Ran <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-content-sweep.sh"><code>scripts/lean-content-sweep.sh</code></a> over every content-block <code>.lean</code> sibling
+carrying <code>import QOU</code>, against a shadow tree with the whole dirty library cone
+rebuilt from source.</p>
+<pre><code>library cone rebuilt from source   129 / 129  clean
+content-block targets swept        261
+genuinely red                        0
+</code></pre>
+<p>The single red the first run reported was the sweep's own two bugs, not a
+finding: the target filter pruned a package's library TREE but not its ROOT
+module, and <code>LEAN_PATH</code> carried only the qou package, so <code>QOU.lean</code>'s
+<code>import UGB</code> failed as <code>unknown module prefix</code>. Both fixed; <code>QOU.lean</code> compiles
+clean. <code>unknown module prefix</code> appears in exactly one of the 262 logs, so the
+path gap could not have affected any other target — no full re-run needed.</p>
+<h2>What this changes about the bean</h2>
+<p><strong>The prior was wrong, and in the reassuring direction.</strong> I expected more than
+one red, on the reasoning that <code>descartes-knot-eigenbasis.lean</code> had no special
+property. The measurement says the opposite: it was the only one. So the
+<code>NotRootOfUnity</code> retype was the sole recent library signature change whose
+content-block consumers were missed, and the exposure this bean describes is
+real but has been realised <strong>once</strong>, not systematically.</p>
+<p>That is a statement about <strong>today's tree</strong>, not about the mechanism. Nothing
+prevents the next signature change from doing the same thing — the structural
+gap (no lake target, no <code>.qa.json</code> Lean criterion, no CI on 261 files) is
+untouched by this result.</p>
+<h2>What is still open</h2>
+<ol>
+<li><strong>Reseed <code>lake-cache/qou-v4-24-0</code>.</strong> The snapshot is ~6 days behind; 129
+modules had to be rebuilt to make one sweep honest. A reseed collapses that
+to zero until the next drift.</li>
+<li><strong>Sibling packages are not covered.</strong> The shadow rebuild walks the qou
+package only. <code>QOU.lean</code>'s UGB import resolved against UGB's prebuilt
+oleans, so that one green is snapshot-conditional.</li>
+<li><strong>Wire the sweep to something.</strong> A verifier nobody runs is what produced
+this bean. Cheapest honest option is a documented pre-merge step for PRs
+touching <code>content/**/*.lean</code>; CI is unavailable (auto-triggers disabled
+repo-wide, owner directive 2026-06-30).</li>
+<li><strong>AGENTS.md §"VERIFY a single file with lean-direct"</strong> still presents
+<code>lean</code>-direct against the restored cache as verification with no caveat
+that the cache ages. That wording is what I followed for seven merged PRs.
+Changing it is an owner call, not mine.</li>
+</ol>
+<h2>LIBRARY SWEEP 2026-09-05 — 74 stale modules, ZERO red</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-library-sweep.py"><code>scripts/lean-library-sweep.py</code></a> closes the gap the content sweep left. It
+computes the <strong>dirty closure</strong> over the whole library — a module that changed,
+has no olean at all, or transitively imports one that did — and rebuilds it from
+source in topological order, continuing past a failure so one break cannot mask
+the rest.</p>
+<pre><code>library modules        2643
+  source-changed         24
+  never built (new)       6
+  DIRTY CLOSURE          74     rebuilt from source
+  snapshot-current     2569
+result: 74 ok, 0 RED, 0 skipped, 122 s
+</code></pre>
+<p><strong>The closure is the right population, and it is what a source-change count
+misses.</strong> Six of the 74 have no olean at all: a NEW file inherits its
+dependencies staleness without ever appearing in a drift count keyed on changed
+sources. That is exactly the shape of the <code>FiveTwoCuspShapeBarParity</code> case.</p>
+<h2>Correction to my own 305 figure</h2>
+<p>This bean opens by saying <strong>305</strong> QOU modules have both a prebuilt olean and a
+source change since the snapshot. That number came from the coarse method this
+bean is itself about: one snapshot date (<code>--since</code> the newest olean in a
+mixed-age tree) instead of per-module comparison. Measured per module on the
+same tree: <strong>24 source-changed, 6 never built, 74 in the dirty closure.</strong></p>
+<p>Do not quote 305. It is not a stale figure, it is a wrong one, produced by the
+method the script was fixed to stop using.</p>
+<h2>The dirty closure is CONTAINER-dependent — so is any "zero red"</h2>
+<p>The sibling instance recorded above does not reproduce here:</p>
+<pre><code>BarParityZeta4Swap.olean   this container  2026-08-24
+BarParityZeta4Swap.lean    last commit     2026-08-19   (olean NEWER)
+</code></pre>
+<p>so it is not dirty on this tree, while on theirs the olean was 20 days older
+than the source. Both readings are correct about their own container. The
+consequence is that <strong>a sweep is only as complete as the staleness of the tree
+it runs against</strong>, and "zero red" is a claim about one snapshot at one moment,
+not about the corpus. A container restored from an older cache has a larger
+closure and needs its own run.</p>
+<h2>A false alarm worth recording, because the shape recurs</h2>
+<p>The SessionStart background <code>lake build</code> reported <strong>21 errors</strong> and
+<code>status: failed</code>. Twenty of them were in
+<code>QOU/MassTheory/AtomWordShadow.lean</code> — a real-looking find that is <strong>not a live
+defect</strong>: the build started 08:13:10, the fix <a href="https://github.com/litlfred/qou/commit/400db05b738"><code>400db05b738</code></a> landed 08:14, and
+compiling that file at HEAD gives exit 0. The build had read the pre-fix
+content.</p>
+<p>Two things to carry:</p>
+<ul>
+<li><strong>A failing build log is a claim about the tree at the moment it ran.</strong> Same
+class as the olean snapshot, one level up — and it is the <em>reason</em> the raw
+<code>lake</code> log is worth checking against HEAD before reporting anything from it.</li>
+<li><strong>Lakes error format is <code>error: &#x3C;file>:&#x3C;line>:&#x3C;col>: &#x3C;msg></code></strong>, not
+<code>&#x3C;file>:&#x3C;line>:&#x3C;col>: error:</code>. A grep for <code>: error:</code> over a <code>lake</code> log returns
+<strong>0</strong> on a log holding 20 real errors. (The sweep scripts are unaffected —
+they invoke <code>lean</code> directly, which uses the second form, and they decide red
+by exit code rather than by grep.)</li>
+</ul>
+<h2>🛑 THE BIGGER DEFECT — a bare <code>lean</code> is a WEAKER check than <code>lake build</code> (2026-09-05)</h2>
+<p>Everything above concerns a green going <strong>stale</strong>. This one makes a green
+<strong>wrong from the start</strong>, on any tree however fresh, and it invalidated all three
+of my own scripts plus this repo's documented verification recipe.</p>
+<p><code>lean</code> invoked directly does <strong>not</strong> read the lakefile, so it does not apply its
+<code>[leanOptions]</code>. <code>autoImplicit</code> defaults <strong>true</strong> in <code>lean</code> and is set <strong>false</strong>
+in both the root and paper lakefiles. With it on, Lean silently auto-binds an
+unbound identifier as an implicit argument instead of erroring.</p>
+<p>Measured on <code>QOU/MassTheory/AtomWordShadow.lean</code> — same file, same <code>LEAN_PATH</code>,
+one flag apart:</p>
+<pre><code>lean                        ->  exit 0,  0 errors
+lean -DautoImplicit=false   ->  exit 1,  6 errors
+lake build (per-paper)      ->  exit 1, 20 errors
+</code></pre>
+<p><strong>That file was RED on <code>main</code></strong> and was called clean by: a bare <code>lean</code>-direct
+run, the content sweep, and the library sweep — three independent "verifications"
+that all shared one wrong assumption.</p>
+<h3>How it was found, which is the part worth keeping</h3>
+<p>Not by any detector. By trying to <strong>reseed the olean cache</strong>: the seeder refused,
+which forced a real per-paper <code>lake build</code>, which failed on a file I had
+personally verified <code>exit 0</code> an hour earlier. <strong>The contradiction between two
+tools is what exposed it</strong> — neither tool alone could have.</p>
+<h3>Fixed</h3>
+<ul>
+<li><code>lean-shadow-verify.sh</code>, <code>lean-content-sweep.sh</code>, <code>lean-library-sweep.py</code> all
+pass <code>-DautoImplicit=false -s 65536</code> (the latter mirroring the paper
+lakefile's <code>moreLeanArgs</code>; one generated module overflows the default
+elaboration stack and aborts as a bare <code>exit 134</code> with no source error).</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> and <code>/prepare-merge</code> §4 corrected — the documented recipe was bare
+<code>lean</code>.</li>
+<li><code>AtomWordShadow.lean</code> fixed: <code>fresh_freeIdx</code>, <code>fresh_atomIdx</code> and
+<code>orbitCount_freeShadow</code> never bound <code>A</code>. The sibling declaration
+<code>orbitCount_atomShadow</code> in the same file already had <code>{A : ℕ}</code>, so the fix is
+that binder on the other three.</li>
+<li>Re-run with the fix: library sweep <strong>1 RED + 4 skipped</strong>, matching lake
+exactly — then <strong>73/73 ok</strong> after the repair.</li>
+</ul>
+<h3>RESEED: BLOCKED, and this is why</h3>
+<p>You cannot seed a cache from a tree that does not build. Beyond that, this
+container cannot produce a valid seed at all:</p>
+<pre><code>root .lake/packages/mathlib   6990 oleans,    0 traces   &#x3C;- restored, untraced
+per-paper .lake/packages      3734 oleans, 3746 traces   &#x3C;- genuinely built
+per-paper QOU build           2642 oleans, 2642 traces
+</code></pre>
+<p><code>lean-olean-cache-seed.sh</code> collects from the <strong>workspace root</strong> and refuses at
+<code>n_ml=0</code> (it seeds only <em>freshly rebuilt</em> mathlib oleans, tracked in
+<code>/tmp/parbuild_built.txt</code>, which does not exist here). Its own message is right:
+force-pushing a mathlib-less branch would make the next agent's restore count
+~0 mathlib oleans and conclude Lean is unavailable. <strong>Do not use
+<code>SEED_ALLOW_NO_MATHLIB=1</code> from a container in this state.</strong></p>
+<p><code>SEED_PAPER=1</code> is the sanctioned narrow path and is viable <em>here</em> — the
+per-paper tree is fully traced — but it reseeds only the paper oleans, so it
+does not fix the untraced root mathlib that makes the closure non-empty in the
+first place. Left undone deliberately; needs a container with a real
+mathlib build, or the parallel-build producer that writes
+<code>/tmp/parbuild_built.txt</code>.</p>
+<h2>THE SIX CONTENT-BLOCK VACUITIES — found, fixed (2026-09-05)</h2>
+<p>Re-running the content sweep under <code>-DautoImplicit=false</code> turned <strong>261 swept /
+0 red</strong> into <strong>261 swept / 6 red</strong>. All six are the same defect class, and none
+of them broke a build — nothing compiles content-block <code>.lean</code> files — so they
+are <strong>semantic</strong> defects: declarations that mean less than they say.</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>symptom</th>
+<th>cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>knots-particles-confinement/stable-atom</code></td>
+<td><code>Unknown identifier AtomKnot</code></td>
+<td>real <code>AtomKnot</code> is in <code>QOU/ParticleInteractions/AtomKnot.lean</code>, never imported</td>
+</tr>
+<tr>
+<td><code>knots-particles-confinement/unstable-atom</code></td>
+<td>same</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>information-theory/hydrogen-partition-function</code></td>
+<td><code>Unknown identifier q</code></td>
+<td><code>boltzmann_ground_state (β hbar : ℝ)</code> never bound <code>q</code>; its own sibling at line 61 does</td>
+</tr>
+<tr>
+<td><code>quantum-observable-universes/qou-exists-axiom-1</code></td>
+<td><code>unknown universe level v</code> ×2</td>
+<td><code>.{u, v}</code> applied with neither level declared</td>
+</tr>
+<tr>
+<td><code>quantum-observable-universes/qou-exists-axiom-3</code></td>
+<td>same ×1</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>quantum-observable-universes/substrate-parameter-exists</code></td>
+<td><code>v</code> ×2, then <code>WeightDecomposition</code> / <code>CategoricalReeb</code> unknown</td>
+<td><code>universe u</code> declared, <code>v</code> used by <code>[Category.{v} C]</code>; the two "unknown identifiers" are a cascade from the killed structure definitions</td>
+</tr>
+</tbody>
+</table>
+<h3>The evidence that these were real, not imposed strictness</h3>
+<p>Content blocks sit outside the Lake package, so no lakefile governs them and
+<code>-DautoImplicit=false</code> could have been a scoping error on my part. It was not.
+<code>#check</code> on the same structure, one import apart:</p>
+<pre><code>fixed        StableAtom : (R : Type u_1) → [CommRing R] → Type u_1
+old regime   StableAtom : (R : Type u_1) → [CommRing R] → Type (max u_1 u_2)
+</code></pre>
+<p>That <code>u_2</code> is the auto-bound <code>AtomKnot</code>. The field documented <em>"The atom-knot"</em>
+held an element of <strong>an arbitrary type</strong>. This is the vacuity class of
+AGENTS.md §1a, invisible to every checker in the repo because bare <code>lean</code>
+accepted it.</p>
+<h3>The redeclaration question, answered by the file itself</h3>
+<p>I flagged <code>substrate-parameter-exists</code> as possibly needing a judgement about
+redeclare-vs-import, since <code>WeightDecomposition</code> and <code>CategoricalReeb</code> also
+exist in their own files. Its own docstring settles it — <em>"Mirror of
+<code>weight-decomposition.lean</code>'s <code>WeightDecomposition</code>"</em> — so the local copies are
+deliberate and the fix is the missing <code>universe v</code>, nothing structural.</p>
+<h3>Fixes and verification</h3>
+<p>Two missing imports, one missing value binder, three missing universe
+declarations. Verified 6/6 exit 0 under the corrected options, then the whole
+261 re-swept.</p>
+<h2>THE SWEEP WAS AIMED AT 28% OF ITS TARGET (2026-09-05)</h2>
+<p>Extending the sweeps to the sibling packages turned up something bigger than
+the sibling packages.</p>
+<p><code>lean-content-sweep.sh</code> selected targets with <code>grep -l "^import QOU"</code>. That reads
+as <em>"the content blocks that depend on the library"</em> and is the wrong population:</p>
+<pre><code>content-block .lean files, total          938
+reached by the import filter              263
+never swept at all                        675
+</code></pre>
+<p>The 675 import only Mathlib. They are still content blocks, still compiled by
+nothing else in the repo, and still able to carry the auto-implicit vacuity class
+the sweep exists to catch. <strong>So "261/261, 0 red" was a claim about 28% of the
+population</strong> — the same shape of false green this bean is about, in the tool
+written to prevent it. Filter widened to every <code>.lean</code> under <code>content/</code> outside a
+package <code>lean/</code> tree.</p>
+<h2>UGB: 997 errors, one cause</h2>
+<p><code>UGB/GrobnerShirshov/HeckeCompletion.lean</code> — <code>variable {n : ℕ}</code> at line 14981 is
+scoped inside <code>namespace CornerCriterion</code>, whose <code>end</code> at 15078 closes it. Lines
+15128-18779 (~3700) use <code>n</code> as <code>HeckeGen n</code>, <code>0 &#x3C; n</code>, <code>heckeOrder n</code> and nothing
+rebinds it. Under <code>autoImplicit = false</code> none of it elaborates: <strong>997
+<code>Unknown identifier n</code></strong>, capped at 100 by <code>maxErrors</code> until re-run with
+<code>-DmaxErrors=100000</code>.</p>
+<p>One <code>variable {n : ℕ}</code> after the <code>end</code>, matching the three namespaces above it
+(11420, 13951, 14981): <strong>997 -> 0</strong>.</p>
+<p><strong>UGB and Fred2005 both set <code>autoImplicit = false</code> in their own lakefiles</strong>, so
+this is their regime, not strictness imported from QOU. Checked before reporting.</p>
+<p>Fred2005: 1 module, clean.</p>
+<h2>Both sweeps now cover all three packages</h2>
+<ul>
+<li><code>lean-library-sweep.py</code> takes <code>--package</code> and otherwise <strong>discovers</strong> packages
+from <code>content/*/lean/lakefile.toml</code> + a top-level <code>&#x3C;Lib>.lean</code> with a matching
+directory, so a fourth paper needs no edit. Per-library shadow subdirectory,
+since <code>LEAN_PATH</code> resolves a module from the first root holding that package
+dir and two libraries must not share one root.</li>
+<li><code>lean-content-sweep.sh</code> sweeps all 938.</li>
+</ul>
+<p>Sibling-package library result: <strong>UGB 21 ok / 1 red (fixed), Fred2005 1 ok.</strong></p>
+<h2>THE 938-FILE SWEEP: 14 red, 8 of them never previously reachable</h2>
+<p>First run of the widened sweep over the real population.</p>
+<pre><code>swept   938
+RED      14   =  6 already fixed on #6811  +  8 NEW
+</code></pre>
+<p>The 8 new ones are all in the 675 the old <code>^import QOU</code> filter could not reach,
+and all 8 are the same class — verified by running each under both regimes
+rather than assumed:</p>
+<pre><code>file                              autoImplicit=ON   autoImplicit=OFF
+frobenius-antipode-lean-stub          exit 0            exit 1
+ns-regular-qou                        exit 0            exit 1
+glossary-descent                      exit 0            exit 1
+markov-trace-recursive-reducer        exit 0            exit 1
+conj-atom-braid-exterior-algebra      exit 0            exit 1
+reeb-bundle                           exit 0            exit 1
+braiding-induced-ordering             exit 0            exit 1
+q-heat-equation                       exit 0            exit 1
+</code></pre>
+<h3>The two that show what the class actually costs</h3>
+<p><code>glossary/glossary-descent.lean</code> and <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.lean"><code>fluid-dynamics/ns-regular-qou.lean</code></a> have
+<strong>no imports at all</strong>, so <code>ℕ</code>, <code>ℝ</code> and <code>ℤ</code> were auto-bound as arbitrary types.</p>
+<p><code>ns-regular-qou</code> is self-refuting, and worth quoting because the author was
+explicitly guarding against exactly this: <em>"We therefore carry the Euler
+characteristic <code>chi</code> as data and encode NS-regularity as its genuine defining
+property <code>chi = 0</code> (<strong>not a <code>: True</code> placeholder</strong>)."</em> The intent is right and
+the guard failed one level down — <code>chi : ℤ</code> where <code>ℤ</code> is an auto-bound variable
+is no more contentful than the <code>: True</code> it was written to avoid.</p>
+<h3>Fixes</h3>
+<p>Four missing imports (<code>Mathlib.Data.Nat.Basic</code>, <code>Mathlib.Data.Real.Basic</code> ×2,
+<code>Mathlib.Data.Int.Basic</code>), one missing <code>universe u</code>, two missing value binders
+(<code>{α : Type*}</code>, <code>{Z N : ℕ}</code>), one <code>_q</code> → <code>q</code> typo where the parameter is <code>q</code>.</p>
+<p><code>reeb-bundle</code> needed a judgement rather than a typo fix, and its own note asked
+for it: <em>"full Reeb-bundle formalization is pending the ExceptionalDivisor
+structure (Ch 6 §2)"</em>. That structure <strong>exists</strong> —
+<code>QOU/ArchimedeanUniverse.lean:104</code>, as <code>ExceptionalDivisor (M : Type*)</code>. So the
+fix imports it, carries its parameter (<code>ReebBundle (M : Type*) (q : ℝ)</code>), and
+names it fully qualified: the file is inside <code>namespace QOU</code> while the structure
+is in <code>QOU.ArchimedeanUniverse</code>, so the bare name still does not resolve — the
+import alone left it red, which the sweep caught.</p>
+<p>All 8 verified exit 0.</p>
+<h2>RESEED DONE 2026-09-06 — and the predecessor was never measured</h2>
+<p><code>lake-cache/qou-v4-24-0</code> @ <a href="https://github.com/litlfred/qou/commit/1c496980587"><code>1c496980587</code></a>. Seeded from a full
+<code>lake build QOU UGB Fred2005</code> at the workspace root — <strong>6484 jobs, 0 errors</strong>,
+which is also the strongest gate <code>main</code> has had this session (stronger than
+either sweep).</p>
+<pre><code>mathlib  3471 oleans / 3471 traces
+QOU      2702 / 2702
+UGB        28 / 28
+Fred2005    1 / 1
+32416 files, 20 parts (~1.8 GB), 100% trace coverage
+</code></pre>
+<p><strong>Verified by round-trip, not by the seeder saying so.</strong> Parts streamed back
+through <code>tar tzf -</code> (32416 in = 32416 out, exit 0); three oleans extracted from
+the pushed branch hash byte-identical to local (<code>Mathlib/Tactic</code>,
+<code>Mathlib/Data/Real/Basic</code>, <code>QOU/MassTheory/AtomWordShadow</code>). Rehearsed on
+<code>lake-cache/qou-v4-24-0-test</code> first, kept as the record.</p>
+<p><strong>Payoff, measured after:</strong> dirty closure UGB 22 -> <strong>0</strong>, Fred2005 1 -> <strong>0</strong>,
+QOU 33 remaining and all of those are commits that landed after the build began
+(<code>main</code> moved 291 commits), <strong>0 RED</strong>.</p>
+<h3>The documented seed path does not work — this is what does</h3>
+<p><code>lean-olean-cache-seed.sh</code> takes mathlib only from <code>$BUILT_FILE</code>
+(<code>/tmp/parbuild_built.txt</code>) and <strong>nothing in this repo writes it</strong>. Its own
+comment records the producer/consumer mismatch (<a href="https://github.com/litlfred/qou/pull/4705">PR #4705</a>). That, not a missing
+build, is the <code>n_ml=0</code> refusal. Reconstructing the file from the build log
+(3471 modules, all 3471 oleans verified present) is what unblocked it.</p>
+<p><strong>And my earlier "sanctioned narrow path" was wrong in a way that mattered.</strong>
+<code>SEED_PAPER=1</code> adds <code>content/*/lean/.lake/build</code> — the paper <em>build output</em>, not
+any mathlib — so <code>SEED_PAPER=1 CACHE_BRANCH=lake-cache/qou-v4-24-0 --push</code> on
+its own force-pushes a <strong>mathlib-less</strong> branch over the working one. The
+<code>n_ml</code> guard is the only thing between that and production. It was right to
+refuse and I was wrong to call it the path.</p>
+<h3>🛑 The failure of discipline, recorded because it is mine</h3>
+<p><strong>I overwrote the previous branch without measuring it.</strong> Head <a href="https://github.com/litlfred/qou/commit/a2bf415e7a7"><code>a2bf415e7a7</code></a>
+was force-pushed away and is now unreachable (GitHub refuses arbitrary-sha
+fetches). I verified what went in and what comes back out — and never what was
+displaced, then reasoned about it anyway.</p>
+<ul>
+<li><strong>Withdrawn:</strong> "the old seed was built lean-direct, so it carried the trace
+gap." Unsupported. AGENTS.md records the 2026-08-31 seed at 6170/6172 oleans,
+100% paired traces, which contradicts it, and I can no longer check.</li>
+<li>My first attempt to repair this measured <a href="https://github.com/litlfred/qou/commit/15f6f00e89c"><code>15f6f00e89c</code></a> — an <strong>intermediate
+commit of my own push</strong>. I nearly published a measurement of my own partial
+seed as the baseline. The true displaced head is the left-hand sha on the
+<code>(forced update)</code> line of the push log; read that, not an arbitrary earlier
+commit.</li>
+<li><strong>Next reseed: measure the outgoing branch first</strong> and record the counts.</li>
+</ul>
+<p>The new branch is verified good on its own terms; the gap is that no
+before/after comparison exists.</p>
+<hr>
+<p><strong>2026-09-14, RE-MEASURED on <code>main</code> <a href="https://github.com/litlfred/qou/commit/d534ac2a8e"><code>d534ac2a8e</code></a>: the drift has MORE THAN
+DOUBLED, and the number that governs whether a green means anything was never
+recorded.</strong></p>
+<p>This bean's headline is "305 modules stale", measured 2026-09-05. Nine days
+later, using <strong>the sweep's own definition</strong> rather than a second spelling of the
+question (<code>scripts/lean-library-sweep.py --report</code>, added in the same PR so this
+is one command rather than an import of the module's internals):</p>
+<pre><code>modules in graph                              2872
+never built (no olean at all)                 123
+changed (source newer than its own olean)     683   &#x3C;- the bean's 305
+standard-dirty (snapshot cannot vouch)        683
+DIRTY CLOSURE (changed + their importers)     1252  (43.6% of the library)
+clean in snapshot                             1620
+</code></pre>
+<p><strong>305 -> 683.</strong> The drift compounds; it does not drain. And <strong>1252</strong> is the
+figure that actually decides whether a <code>lean</code>-direct exit 0 is evidence about
+<code>main</code> — a module is untrustworthy if anything it imports moved, not only if it
+moved itself — and this bean never carried it.</p>
+<p><strong>Open item 1 is closed but does NOT generalise.</strong> <a href="../cscb/"><code>cscb</code></a> / <a href="../qou-e7xv/"><code>qou-e7xv</code></a> swept the
+content-block siblings to 938/938 green. That is the <em>sibling</em> population. The
+<em>library</em> population above is a different set and is 43.6 % dirty.</p>
+<p><strong>Two packages neither sweep covers, quantified:</strong> UGB is <strong>23 of 29 never
+built</strong> (79.3 %), Fred2005 has <strong>no olean tree at all</strong>. AGENTS.md notes the
+scripts are QOU-only; these are the numbers behind that note.</p>
+<p><strong>The failure mode recurred, and was found the same way it was found the first
+time — by accident.</strong> Building <a href="https://github.com/litlfred/qou/issues/7337">#7337</a> I hit
+<code>QOU.MathlibExt.DisjointBlockTraceLaw</code>: cached olean 2026-09-07, source
+2026-09-13, <code>unknown identifier 'sandwich'</code> (defined at line 548, added after
+the snapshot). Red against the cache, clean against source. The whole live
+bond-product / colimit cone is dirty — <code>OcneanuTrace</code>, <code>MarkovBondFactor</code>,
+<code>PureBondChainProduct</code>, <code>InteriorMarkovOfBraidedTower</code>,
+<code>ProductionChainBondProduct</code>, <code>SchurWeyl.MarkovTraceInstance</code> — and <a href="https://github.com/litlfred/qou/issues/7274">#7274</a> is
+committing into it now.</p>
+<p><strong>RETRACTED before it was written anywhere durable: a "239 re-restorable / 77
+irreducible" split.</strong> The reasoning was that 2248 of 2753 QOU oleans here carry
+mtime <strong>2026-08-29</strong> while <code>refs/heads/lake-cache/qou-v4-24-0</code> is
+<a href="https://github.com/litlfred/qou/commit/a792c46d01b6e350"><code>a792c46d01b6e350</code></a> — the head AGENTS.md records as a <strong>2026-09-06</strong> reseed — so
+most of the drift would vanish on a re-restore. <strong><code>tar</code> preserves mtimes</strong>, so a
+seed built incrementally on top of a restore carries old dates too, and the two
+cases are indistinguishable from here. Nor is this tree the seed as-published:
+<code>mathlib</code> 3407 against the recorded 3480, QOU 2751 against 2702 — a restore plus
+local rebuilds.</p>
+<p>Settling it costs a ~1.7 GiB fetch and this container has <strong>642 MB free</strong>
+(<code>df</code> reads 252 G at 99 %; the real limit is the ~38 G per-session quota, and
+deleting a 2.4 G <em>hardlinked</em> shadow returned 12 MB). So <strong>remedy #2 (reseed)
+stays open and, separately, cannot be executed from a container in this state</strong> —
+worth knowing before someone plans it as an idle-pass job.</p>
+<p><strong>Open work, updated.</strong></p>
+<ol>
+<li><del>Sweep the 263 content-block siblings</del> — done, 938/938 green (<a href="../cscb/"><code>cscb</code></a>).</li>
+<li><strong>Reseed</strong> — still open, still unmeasured, and needs a container with room.</li>
+<li><strong>Decide the AGENTS.md wording</strong> — still open. §"VERIFY a single file with
+lean-direct" now carries a <a href="./"><code>qou-56qy</code></a> caveat block, but does not give the
+reader a way to find out whether <em>their</em> file is in the dirty 43.6 %.
+<code>--report --only &#x3C;prefix></code> is that way; whether AGENTS.md should say so is an
+owner call, not taken here.</li>
+</ol>
+<h2>Round 70 Formalization Progress (<a href="https://github.com/litlfred/qou/pull/8297">PR #8297</a>)</h2>
+<ul>
+<li>Formalized <code>QOU.MassTheory.orbitCount_freeShadow_sub_atomShadow</code> (sorry-free, 0 advisories across all 6 static vacuity audits).</li>
+<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/tl_uniqueness_threerow_factorisation_shadow_gluon_probe.py</code>, <code>scriptHash: 3ae4cba85e90</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/1f88e71305a6e71d41389edf2285daae1528f7d8"><code>1f88e71305a6e71d41389edf2285daae1528f7d8</code></a>, Commit 2 / Witness <a href="https://github.com/litlfred/qou/commit/cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8"><code>cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8</code></a>, PR <a href="https://github.com/litlfred/qou/issues/8297"><code>litlfred/qou#8297</code></a>).</li>
+</ul>
+<p>2026-11-21 (lean-build-red drain, <a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>): a lean-direct-cone --all sweep from source on main 42ca186dad found only the QOU.lean root red (fixed in <a href="https://github.com/litlfred/qou/pull/8878">PR #8878</a>). Reseed (remedy 2) and the AGENTS.md wording are still open.</p>
+<p>2026-11-21: remedy 2 (reseed) done. Cache head is 7c61a1ba876: a fresh incremental lake build of main 9428c3511c, every olean traced, and a clean restore rebuilds 0 modules. AGENTS.md records it on <a href="https://github.com/litlfred/qou/pull/8885">PR #8885</a>. Item 3, the AGENTS wording on finding your dirty files, is still an owner call.</p>
+<p>2026-11-21: item 3 (AGENTS.md stale-olean check note) merged via <a href="https://github.com/litlfred/qou/pull/8909">PR #8909</a> on owner approval. Reseed done earlier (7c61a1ba876). Closing.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>
