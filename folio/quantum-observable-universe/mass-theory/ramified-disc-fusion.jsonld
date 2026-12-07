@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/def-color-sector-coords",
     "papers/quantum-observable-universe/blocks/rem-rho-s3-holonomy-exposition"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ramified-disc-fusion"
+  ],
   "tags": [
     "ramified-cover",
     "monodromy",

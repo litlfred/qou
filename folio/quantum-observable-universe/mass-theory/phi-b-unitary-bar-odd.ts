@@ -15,5 +15,6 @@ export default proposition({
   },
   uses: [
     "prop:phi-b-bar-parity-decomposition"
-  ]
+  ],
+  proofs: ["prf:phi-b-unitary-bar-odd"],
 });
