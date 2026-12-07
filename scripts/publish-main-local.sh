@@ -66,6 +66,19 @@ if ! bun run "$PLAT/cat-harness-tools/scripts/branch-store.ts" mount --id beans;
 fi
 
 echo "== publish-main-local: accuracy scorecard pre-publish QA gate"
+# The gate renders ACCURACY.md from the witnesses in THIS working tree, so a
+# witness a session re-ran locally (a probe, a producer) reads as "ACCURACY.md
+# is out of date" although main itself is current. That was taken for drift on
+# main twice on 2026-12-07 (after #12989 and #13047; both commits pass --check
+# on a clean tree). Name the local edits instead of blaming main.
+DIRTY=$(git status --porcelain --untracked-files=no -- computations ACCURACY.md \
+  scripts/templates scripts/generate-accuracy-scorecard.py 'folio/*/introduction/accuracy-dashboard.*')
+if [ -n "$DIRTY" ]; then
+  echo "publish-main-local: the working tree changes inputs of the accuracy scorecard:" >&2
+  echo "$DIRTY" | sed 's/^/  /' >&2
+  echo "main is not what is stale. Restore them (git restore <path>, or stash) and rerun." >&2
+  exit 2
+fi
 python3 scripts/generate-accuracy-scorecard.py --check --qa-report
 
 export PLATFORM_DIR=$PLAT
