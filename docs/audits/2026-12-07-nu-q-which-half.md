@@ -185,3 +185,25 @@ step. `def:categorical-q-ext-deriv` gives vertical edges weight `q⁻¹ + ℏ_q 
    natural units", and that is a consequence of the chart, not an input.
 5. The horizontal weight `a = q⁻¹` is the conductance scaling `q⁻²` of #13054 (a) (R5). It must be counted
    once: either in Δ_q or as a length, not both.
+
+## 9. Applied on the owner's choice (21:39Z, *"q-connection: Reeb step weight ħ_q"*)
+
+These are drafts on PR #13091, for the owner's block-by-block review.
+
+- `def:q-navier-stokes`: the viscosity sentence now says what fixes `ν_q`: Nelson's `D` of the q-Schrödinger
+  equation, read in the q-connection chart, in units with `c_q = 1`. The vertical weight 1 of `Δ_q`
+  (`def:categorical-q-ext-deriv`) is unchanged. It is the weight in the Laplacian; the chart choice is the
+  duration of a step.
+- `rem:planck-reynolds`: rewritten to work in a single chart, giving `Re(N) = 2N` for a flow across `N`
+  grains, with no dependence on `q`. The old text is in the bin at
+  `fsh-guts/retired-blocks/fluid-dynamics/2026-12-07-planck-reynolds/` (fsh-guts 73a9b8f19).
+
+**Dependants still using `Re_q = 2/(q−1)`, not edited.** Each needs its own owner decision. The cutoff
+`N_eff = ⌊log_q Re_q^{3/4}⌋` needs a flow scale `N` once `Re` is q-free.
+- `prop` in `fluid-dynamics/q-turbulence-spectrum.md` (statement and Lean class `q^N_modes ≤ Re_q^{3/4}`)
+- `fluid-dynamics/p2-critical-exponent.md` (`Re_q = 2/ε`)
+- `fluid-dynamics/q-ns-proof-strategy.md`
+- `fluid-dynamics/p4-universality-argument.md`
+- `fluid-dynamics/root-of-unity-truncation.md` (`[k]_q > Re_q^{1/2}`)
+- `fluid-dynamics/vortex-intensity-modes-table-data.md`, and the two author notes of `rem:planck-reynolds` (four modes at q ≈ 1.110)
+- `notation/notation-collisions.md` (cascade depth)

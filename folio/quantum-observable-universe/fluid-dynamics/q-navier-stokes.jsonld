@@ -14,7 +14,9 @@
   "kind": "definition",
   "title": "$q$-deformed Navier--Stokes equation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-madelung-fluid"
+    "papers/quantum-observable-universe/blocks/rem-madelung-fluid",
+    "papers/quantum-observable-universe/blocks/rem-schrodinger-jet-coaction",
+    "papers/quantum-observable-universe/blocks/ex-q-connection"
   ],
   "tags": [
     "navier-stokes",
