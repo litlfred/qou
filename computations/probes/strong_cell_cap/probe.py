@@ -49,6 +49,12 @@ def strong_rule(z, n, rule):
             + G.W_H * mp.fsum(c for t1, t2, c in R["hinge"] if sum(is_p[x] for x in t1) == 2 and sum(is_p[x] for x in t2) == 2)
             + W_OCT * mp.fsum(R["oct"]))
 
+def _line(xs, ys):
+    """intercept and slope of the least-squares line, in mpmath (exact closed form)."""
+    n = len(xs); mx = mp.fsum(xs) / n; my = mp.fsum(ys) / n
+    b = mp.fsum((x - mx) * (y - my) for x, y in zip(xs, ys)) / mp.fsum((x - mx) ** 2 for x in xs)
+    return my - b * mx, b
+
 def main():
     # check: GM reproduces the row's strong + octahedra
     for a, z in ((16, 8), (56, 26), (208, 82)):
@@ -59,10 +65,10 @@ def main():
     # P2: bulk coefficients at N = Z
     bulk = {}
     As = [120, 160, 200, 240, 280, 320, 360, 400, 428]
-    x = np.array(As, dtype=float) ** (-1 / 3)
+    x = [1 / mp.cbrt(a) for a in As]
     for r in RULES:
-        y = [float(strong_rule(a // 2, a - a // 2, r)) / a for a in As]
-        c = np.polyfit(x, y, 1); bulk[r] = {"bulk_MeV": round(float(c[1]), 4), "surface_MeV": round(float(-c[0]), 4)}
+        y = [strong_rule(a // 2, a - a // 2, r) / a for a in As]
+        c0, c1 = _line(x, y); bulk[r] = {"bulk_MeV": mp.nstr(c0, 8), "surface_MeV": mp.nstr(-c1, 8)}
     print("bulk", bulk, flush=True)
     mt = json.loads(OD.MASS_TABLE.read_text())["data"]
     m_p = mp.mpf(mt["summary"]["m_p_pred_MeV"]); m_n = (m_p + mp.mpf(mt["summary"]["m_n_pred_MeV"])) / 2
