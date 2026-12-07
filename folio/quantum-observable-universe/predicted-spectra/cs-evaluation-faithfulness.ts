@@ -3,6 +3,11 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Open conjecture, tracked by bean qou-w23g (prove, cite as proved elsewhere, refute, or retire with the owner's consent).",
+    },
+    {
       kind: "note",
       date: "2026-08-09",
       body:
