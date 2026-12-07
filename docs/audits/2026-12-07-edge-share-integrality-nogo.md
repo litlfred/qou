@@ -28,3 +28,14 @@ The membership test (Gauss lemma: reduced N/D is in R iff content(D) = 1 and |LC
 
 ## Verdict
 Scope (b) no-go, exact: the bulk share 1/2 cannot be derived from trace values and quantum integers alone, so the jump needs a classical counting step. The Conditional row `binding_one_cell_edge_share` and its class `OneCellEdgeShareRule` are unchanged; nothing is wired, no number moves, no measured value is used.
+
+## Addendum: the idempotent-pair lead, tested (scope a, negative)
+Preregistered in its own commit: `computations/probes/edge_share_idempotent_pair/PREREGISTRATION.md`; probe and witness in the same directory (mpmath 30 dps; reads the edge buckets of PR 12539, so merge 12539 first). Reading I1: an edge in two or more tetrahedra carries the mean of the H_2 idempotent weights, (p + (1-p))/2 = 1/2 with p = q^2/(1+q^2); an edge in at most one carries p. Exact: z_D = q p, so I1 is the wired L1 rule with one factor q (half the kink q^2 of PR 12352) removed from unshared edges.
+
+| arm (one-cell share; bulk 1/2) | one-cell value at q0 | mean / weighted error, 2542 nuclides | heavy A>=60 mean / weighted |
+|---|---|---|---|
+| L1 control, z_D | 0.6127 | 2.906 / 2.139 % (reproduced) | 1.921 / 1.953 % |
+| I1, p | 0.5520 | 4.100 / 2.763 % | 2.925 / 2.479 % |
+| I1m decoy, 1 - p | 0.4480 | 8.437 / 6.829 % | 7.153 / 6.483 % |
+
+I1 misses the preregistered bar (weighted within 0.10 points of L1) by 0.62 points; prediction held. So the idempotent pair supplies the bulk 1/2 as an exact classical mean of a partition of unity in R, but not the one-cell value: the gap is now exactly one factor q on unshared edges. No corpus object found here supplies a half-kink q; that is the sharpest remaining question. Nothing wired.
