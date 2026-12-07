@@ -1,0 +1,19 @@
+PASS A1 rho^2 = 1 + 1/(q^2+q^-2)
+PASS A2 f_oct = 2 + 2a (a free)
+PASS A2 per-vertex a=1 -> 4, per-dimension a=0 -> 2
+PASS A3 ladder face^2 = rho^2
+PASS A3 ladder tet^2 = [3]^2/[5]
+PASS A3 ladder oct^2 = [3][5]/[7]
+PASS A3 [2]^2[5] - [4]^2 = [5] - [1]
+PASS A3 rho^4 - ladder tet^2 = [3]^2([5]-[1])/([4]^2[5])
+PASS A4 c_2 = rho^2
+PASS A4 [k+1]^2 - [k][k+2] = 1 at k=1
+PASS A4 [k+1]^2 - [k][k+2] = 1 at k=2
+PASS A4 [k+1]^2 - [k][k+2] = 1 at k=3
+PASS A4 [k+1]^2 - [k][k+2] = 1 at k=4
+PASS A4 [k+1]^2 - [k][k+2] = 1 at k=5
+PASS A4 [k+1]^2 - [k][k+2] = 1 at k=6
+PASS A4 [k+1]^2 - [k][k+2] = 1 at k=7
+PASS A4 c_{k+1} - c_k = [2]/([k+2][k+3]) at k=1..6
+reading only, at q0: rho^2 = 1.48930712047797  rho^4 = 2.21803569910639  ladder oct = 1.44352831826295  ladder tet = 1.33213771110868
+ALL PASS
