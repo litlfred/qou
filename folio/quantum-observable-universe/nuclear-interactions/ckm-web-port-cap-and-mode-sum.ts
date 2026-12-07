@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:ckm-web-port-cap-and-mode-sum",
   lean: {
-    ref: "qou:QOU.Nuclear.CKMWebPortCapAndModeSum.ckm_discharges_three_strand_port_cap",
+    ref: "qou:QOU.Nuclear.CKMWebPortCapAndModeSumBlock.ckm_web_port_cap_and_mode_sum_full",
     validation: "leanok",
   },
   title:

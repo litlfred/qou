@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e7d355151b70",
+          "ts": "6bf7ace6e2af",
+          "lean": "03620d19139d",
+          "lean_statement": "df0c427dece1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:back-nuclear-proofs-with-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:38.343Z",
+        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "evidence": "The old ref is a correct, non-vacuous proof of item 3: the trace identity for every word in sigma_1^+-1 and sigma_2^+-1, from explicit Jimbo matrices. Items 1 and 2 were in separate lemmas. The new sibling theorem bundles all three items: the abstract reflected-trace lemma with 1, product and inverse closure; Hecke, inverse, flip-swap and mirror for R-check; and J P_m J = P_-m, [Delta, P_m] = 0 and the word statement. Ring: any CommRing with q*qi = 1, which is more general than the statement needs."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:32:38.343Z"
+}

@@ -1445,6 +1445,24 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "The ref resolves to the sibling (library mirror is in namespace `…SilverRatioBetaDecayNull`). `deltaNet` is *defined* as h(h−2)/2 (`.lean:26-27`), so the boxed claim is taken as the definition and the theorem is the trivial factor-zero iff. net(p) and net(n) never appear, so item 2 is unencoded. Algebra checks (sympy): the three boxed forms agree, h=2 at both 1±√2, ℏ_q²=6−4√2≈0.3431, b²=7/8. Sibling and library differ: only the library has `crossing_energy_eq_one_iff`, `hbarQ_eq_zero_iff`, `tendsto_volTerm_atTop` (the md's last two paragraphs), and the ref does not resolve there. `.ts` title says \"at q = 1 ± √2\"; the md excludes 1−√2"
+      },
+      {
+        "field_hash": {
+          "md": "c704898094bc",
+          "ts": "1db186051007",
+          "lean": "d89ab271a4c4",
+          "lean_statement": "4507cc4f3c43"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:back-nuclear-proofs-with-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:38.112Z",
+        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "evidence": "QA flagged the old theorem as proof-narrative-lean-equiv fail. It defines deltaNet directly as h(h-2)/2 over R, so the result is a definitional mul_eq_zero, and its q > 0 hypothesis is unused. It never derives Delta from the nets or translates roots to q. The new file (the stem.lean belongs to the sibling thread and was not edited) works over CommRing with 2 invertible and q a unit. It defines net(p) = 1 - h/2 and net(n) = 1 - 3h/2 + h^2/2 and proves the three forms are equal. Over a domain it proves Delta = 0 iff h in {0,2} iff E in {0,1} iff E^2 = E. It also proves h = 2 iff q^2-2q-1 = 0 iff -1/q = 2-q, that q and -1/q are Hecke eigenvalues, that both nets are 0 at h = 2, and that hbar = 3-q with hbar^2 = 10-4q at the silver root. Over R it proves aether_roots (q > 0: Delta = 0 iff q = 1 or q = 1+sqrt2) and hbar^2 = 6-4sqrt2 in (0,1). The volume-conjecture / q->infinity remark is not formalised.",
+        "notes": "Not a statement change. The authorNotes status entry in silver-ratio-beta-decay-null.ts says 'sigma-eigenvalues = q^{+-1}'. They are q and -q^{-1}; the statement and proof prose are correct. The old library Lean docstring makes the same slip. Also: the ref now points to silver-ratio-beta-decay-null-ring.lean while the stem.lean sibling (sibling thread) still holds the weaker decl. The sibling thread may want to merge or retire it."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -3495,6 +3513,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:56:01.733Z",
+  "updated_at": "2026-12-07T19:32:38.112Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

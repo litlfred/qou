@@ -5658,6 +5658,23 @@
         "reviewed_at": "2026-11-21T20:40:00.000Z",
         "reviewed_sha": "f50ee4d123c16258153252f238f0c13c1c419a07",
         "evidence": "Re-read at f50ee4d. The only change: the first sentence no longer introduces the generic locus G subset R_{>1}; it reads 'let the substrate parameter q range over R_{>1}'. G was not used anywhere in the statement, the archimedean note or the Lean, which is unchanged (no G there). The confinement-locus definition and parts (1)-(2) are unchanged. G now appears only in conj:confinement-phase-boundaries, where it is used. No issue for this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "83db0e6a71bc",
+          "ts": "102859782fc3",
+          "lean": "4e491f2b73c6",
+          "lean_statement": "b8cfa30bd27b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:back-nuclear-proofs-with-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:58.564Z",
+        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "evidence": "No declaration QOU.BraidsAndKnots.ConfinementPhaseStratification exists: both the sibling and the library file use namespace QOU.BraidKnot. The sibling, which resolves first, proves both claims under the statement's own hypotheses (continuous g_i over finite I; continuous, complementary, strictly complementary dual/slack pairs). It proves (1) openness of {q | exists X, forall i, 0 < g_i(q,X)}, as the projection of an open set. It proves (2) constancy of the active support and of its card on any preconnected C, which is weaker than requiring C connected. The library file lean/QOU/BraidsAndKnots/ConfinementPhaseStratification.lean is also genuine: its 9 'sorry' hits are the text '0 sorry' in comments, and it proves the same result under weaker openness hypotheses. Sibling verified sorry-free."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -10166,6 +10183,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T19:59:59.000Z",
+  "updated_at": "2026-12-07T19:32:58.564Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

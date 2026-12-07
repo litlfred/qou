@@ -24,7 +24,7 @@ export default proposition({
     "photon",
     "virtual-particles",
   ],
-  lean: { ref: "qou:QOU.Archimedean.photon_neutrino_requires_T35",
+  lean: { ref: "qou:QOU.Archimedean.T35_box_braid_combinatorial_core",
     validation: "not_checked",
   },
   // rem:electron-immortality dropped from uses[] 2026-11-20 (owner choice, bean qou-tm3c):

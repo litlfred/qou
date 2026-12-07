@@ -473,6 +473,23 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "70364e36a75e",
+          "ts": "cd2ba4119e5a",
+          "lean": "38b9abccdd34",
+          "lean_statement": "aa661bb7be01"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:back-nuclear-proofs-with-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:37.919Z",
+        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "evidence": "markov_repeat_forces_quadratic (CommRing, R-algebra) derives z^2 = hz + 1 from linearity, tr 1 = 1, tr sigma = z, the Hecke relation and stabilisation at W = sigma. conventionD_markov_defect gives the closed form -(q^2-q+1)(q^2+q+1)/(q^2+1)^2, and conventionD_markov_defect_neg shows it is negative for q > 0. markov_stabilisation_fails_on_repeat (the ref) combines these to get tr(sigma sigma) != z tr(sigma) for every q > 0. This covers every step of the narrative proof, with hypotheses as inputs. Style: the ordered part is stated over Field with field_simp (library file, not edited)."
       }
     ],
     "proof-substantive": [
@@ -1909,5 +1926,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:17:42.955Z"
+  "updated_at": "2026-12-07T19:32:37.919Z"
 }

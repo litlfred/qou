@@ -12,7 +12,7 @@ export default proposition({
     "closed-form",
     "beta-decay",
   ],
-  lean: { ref: "qou:QOU.Confinement.tritium_qvalue_symbolic",
+  lean: { ref: "qou:QOU.Nuclear.TritiumQvalueSymbolic.tritium_qvalue_symbolic_package",
     validation: "not_checked",
   },
   uses: [

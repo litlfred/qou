@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:gram-matrix-h3-symbolic",
   proofs: ["prf:gram-matrix-h3-symbolic"],
   lean: {
-    ref: "qou:QOU.Interactions.GramMatrixH3Symbolic.gramMatrix",
+    ref: "qou:QOU.Nuclear.GramMatrixH3Symbolic.gram_matrix_h3_symbolic_package",
     validation: "not_checked",
   },
   title:

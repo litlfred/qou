@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4fa23e011e07",
+          "ts": "2a39a7b720a8",
+          "lean": "c827384ac8bd"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:back-nuclear-proofs-with-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:49.168Z",
+        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "severity": "minor",
+        "evidence": "[SIBLING thread; nothing edited.] The package conjoins proved results: item 1 t3 and t4 closed forms from a structural permutation-basis Ocneanu/Markov trace defined in the file (any CommRing); item 2 the cleared convention-D identities (any CommRing, q*qi=1, z(q^2+1)=q^3) and 1-r2 = v3BondDeficit h under unit hypotheses; item 3 the 1501/10^6 < 1-r2 < 1504/10^6 and 0.0021 E cap. The h^6 jet and the 1503 lower bound and 0<r2<1 are in v3_bond_deficit_h4_h6_jet / v3_bond_deficit_proton_enclosure rather than the package. Item 3 is stated over a strict ordered ring with IsUnit hypotheses on q, q^2+1 and the two denominators, which the statement's 'every q in the interval of an ordered field' makes automatic. Verified by lean-direct compile (exit 0, sorry-free, standard axioms); its DeuteronBondDrop dep and its own olean are missing from the cache.",
+        "notes": "Same as framing item 4: item 3 takes the q0 enclosure 110997/100000..110998/100000 as a Lean hypothesis (measured value in a formal statement). For the strong-binding thread to decide; options as for framing-spin-orbit-belt-scale."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:32:49.168Z"
+}

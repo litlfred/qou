@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:tetrahedron-mirror-invariance",
   lean: {
-    ref: "qou:QOU.Nuclear.TetrahedronMirrorInvariance.sixjSq_inv",
+    ref: "qou:QOU.Nuclear.TetrahedronMirrorInvarianceBlock.tetrahedron_mirror_invariance",
   },
   title: "Planar tetrahedra are mirror invariant; the framing twist is not",
   uses: [

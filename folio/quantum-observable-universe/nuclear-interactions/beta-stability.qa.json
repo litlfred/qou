@@ -1280,6 +1280,24 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: scope-note heading renamed to 'of the liquid-drop coefficient identification'. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Library `lean/QOU/Braiding/beta_stability.lean` is intentionally empty. The sibling *defines* `betaStabilityLine` as the claimed formula (`.lean:29-30`) and proves only the a_C=0 limit and neutron excess. The derivation from ∂L_bind/∂n=0 and the a_C, a_A q-integer assignments are not encoded. The formula is the textbook Weizsäcker-SEMF line; the md gives no derivation from L_bind. The md says ∂/∂n; the Lean header says ∂/∂p"
+      },
+      {
+        "field_hash": {
+          "md": "b032f2cb9c45",
+          "ts": "6042a7cca496",
+          "lean": "1dfd75f83e51",
+          "lean_statement": "e39820e09fa3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:back-nuclear-proofs-with-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:38.176Z",
+        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "evidence": "The old ref named a def (the formula), so no theorem backed the proof. Theorems were appended to the block's own sibling; existing decls are kept. isobar_gap and isobar_unique_min (ordered CommRing, by completing the square) prove that the critical point of kZ^2 + m(A-2Z)^2 is the unique minimiser. beta_stability (R, rpow) proves betaStabilityLine A a_C a_A is the unique minimiser of a_C Z^2/A^{1/3} + a_A(A-2Z)^2/A for A > 0, a_C >= 0, a_A > 0 (Steps 1-2). fixed_point_unique (via cubic_root_unique) and fixed_point_exists (IVT) prove that A = p(2 + cA^{2/3}) has exactly one positive solution (Step 4). Step 3 was already covered by classical_limit_symmetric and neutron_excess. Hypothesis (H) is an explicit input, and the q-integer assignments for a_C and a_A are not formalised (adopted, as the statement says). Z is real, as in the proof.",
+        "notes": "Small, optional: the proof's Step 4 states uniqueness using c >= 0 (concavity). The Lean shows that for p > 0, uniqueness holds with no sign condition on c. No change is needed."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2503,6 +2521,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T08:13:15.381Z",
+  "updated_at": "2026-12-07T19:32:38.176Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

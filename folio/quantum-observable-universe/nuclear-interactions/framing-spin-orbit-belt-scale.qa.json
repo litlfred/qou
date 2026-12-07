@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c8dcfe6e45d5",
+          "ts": "8416651e95e1",
+          "lean": "48aa17a784e5"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:back-nuclear-proofs-with-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:49.132Z",
+        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "severity": "minor",
+        "evidence": "The real decl is in the library file; the sibling framing-spin-orbit-belt-scale.lean only imports it (both compile). The package conjoins proved theorems, not class fields: item 1 ribbon ratio (u θ_{2l+1})(u θ_{2l-1})^{-1} = (A^4)^{2l+1} in R^×; item 2 belt identities and the 7-term magic closure list; item 3 41/676 < C/ω < 4/53, 1/53 < D/ω < 11/430 on the chamber (scale invariance is the separate proved spinOrbit_cones_scale_invariant); item 4 placements on the q interval. The `.{u}` suffix is on the declaration, not the ref. Verified by lean-direct compile of the bridge and its uncached deps in a private overlay: exit 0, sorry-free, standard axioms. The cache lacks oleans for RibbonTwistSpinOrbitShapeAndWindow / ThreeDimTetrahedralVsOneDimChainSaturation / the bridge, and the cached MathlibExt.MagicNumbers olean is stale (no magicSet), so scripts/lean-verify.sh on the sibling fails on import until the cache is refreshed.",
+        "notes": "Item 4 of the statement (and the Lean package) takes the rational q0 enclosure 110997/100000 <= q <= 110998/100000 as a hypothesis, i.e. a measured-value-derived interval enters a Lean statement, contrary to the 'no measured values in proofs' rule. Options: (a) keep, labelled as an evaluation at the calibrated anchor; (b) split item 4 into a remark/computation and keep items 1-3 as the proposition. Draft for (b): drop item 4 from the proposition and add 'Remark. On the calibrated enclosure of $q_0$ ... (computation)'."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:32:49.132Z"
+}

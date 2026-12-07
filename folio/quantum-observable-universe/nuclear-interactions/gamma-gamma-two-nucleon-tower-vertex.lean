@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Algebra.Subalgebra.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Module.BigOperators
+import Mathlib.GroupTheory.FreeGroup.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Ring
@@ -409,5 +410,112 @@ def scalarOcneanuBlockStep (R : Type*) [CommRing R] (q : Rˣ) :
   E₁_peel a _ c _ := by simp [smul_eq_mul]; ring
 
 end IteratedOcneanuTowerFactorisation
+
+section WritheFromWords
+
+/-- Writhe as the exponent-sum homomorphism on braid words (free group on the
+generators `σⱼ`); it factors through `Bₙ` because the braid relations are
+exponent-sum homogeneous. -/
+def writheHom : FreeGroup ℕ →* Multiplicative ℤ :=
+  FreeGroup.lift fun _ => Multiplicative.ofAdd 1
+
+/-- The braid word of the term chosen from the photon on strands `(i, i+1, i+2)`:
+`1`, `σᵢ`, `σᵢ₊₁`, or the chiral vertex `Vᵢ = σᵢ σᵢ₊₁⁻¹`. -/
+def choiceWord (i : ℕ) : PhotonTermChoice → FreeGroup ℕ
+  | .one => 1
+  | .leftCrossing => FreeGroup.of i
+  | .rightCrossing => FreeGroup.of (i + 1)
+  | .chiralVertex => FreeGroup.of i * (FreeGroup.of (i + 1))⁻¹
+
+/-- The writhe assigned to each photon term is the exponent sum of its braid word. -/
+theorem writheHom_choiceWord (i : ℕ) (c : PhotonTermChoice) :
+    Multiplicative.toAdd (writheHom (choiceWord i c)) = choiceWrithe c := by
+  cases c <;> simp [writheHom, choiceWord, choiceWrithe]
+
+/-- Braid word of a multi-photon monomial: the product of the chosen terms, each
+photon placed on its own strand triple `(iₖ, iₖ+1, iₖ+2)`. -/
+def monomialWord : List (ℕ × PhotonTermChoice) → FreeGroup ℕ
+  | [] => 1
+  | p :: ps => choiceWord p.1 p.2 * monomialWord ps
+
+/-- **Part 1, derived.** The exponent-sum writhe of the braid word of any photon
+monomial, on any strands, equals the number of single-crossing factors. -/
+theorem writhe_monomialWord (l : List (ℕ × PhotonTermChoice)) :
+    Multiplicative.toAdd (writheHom (monomialWord l)) =
+      (singleCrossingCount (l.map Prod.snd) : ℤ) := by
+  rw [← monomialWrithe_eq_singleCrossingCount]
+  induction l with
+  | nil => simp [monomialWord, monomialWrithe]
+  | cons p ps ih =>
+    simp only [monomialWord, map_mul, toAdd_mul, List.map_cons, monomialWrithe,
+      writheHom_choiceWord, ih]
+
+/-- **Part 1, linking-neutral reduction on braid words.** A photon monomial's braid
+word has writhe `0` iff every factor contributed `1` or a chiral vertex `Vᵢ`. -/
+theorem writhe_monomialWord_eq_zero_iff (l : List (ℕ × PhotonTermChoice)) :
+    Multiplicative.toAdd (writheHom (monomialWord l)) = 0 ↔
+      ∀ p ∈ l, p.2 = .one ∨ p.2 = .chiralVertex := by
+  rw [writhe_monomialWord, Nat.cast_eq_zero, singleCrossingCount_eq_zero_iff]
+  simp only [List.mem_map, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
+
+end WritheFromWords
+
+section Headline
+
+variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+
+/-- **Headline for `prop:gamma-gamma-two-nucleon-tower-vertex`**: the four parts.
+(1) writhe of every photon-monomial braid word is the single-crossing count, so
+writhe `0` forces pure chiral-vertex words, and the cabled support writhes avoid `0`
+for `c ≥ 1`; (2) `+1`-staircase telescoping in any group; (3) the Hecke inverse
+`s⁻¹ = s − h`, `V = s₁s₂ − h s₁`, `tr_{H₃}(V) = z² − h z`, and the quark-parity
+identities; (4) the `H₁₂ → H₆` and `H₁₂ → H₃` Ocneanu descents. -/
+-- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex.md
+theorem gamma_gamma_two_nucleon_tower_vertex
+    {B₃ A₄ B₆ A₇ B₉ A₁₀ : Subalgebra R A} {h z : R}
+    (h₃₆ : B₃ ≤ B₆) (h₆₉ : B₆ ≤ B₉)
+    (S₆ : OcneanuBlockStep R A B₃ A₄ h z)
+    (S₉ : OcneanuBlockStep R A B₆ A₇ h z)
+    (S₁₂ : OcneanuBlockStep R A B₉ A₁₀ h z)
+    (s₁ s₂ : A) (hs₂ : s₂ * s₂ = h • s₂ + 1) :
+    -- (1)
+    (∀ l : List (ℕ × PhotonTermChoice),
+      Multiplicative.toAdd (writheHom (monomialWord l)) =
+        (singleCrossingCount (l.map Prod.snd) : ℤ) ∧
+      (Multiplicative.toAdd (writheHom (monomialWord l)) = 0 ↔
+        ∀ p ∈ l, p.2 = .one ∨ p.2 = .chiralVertex)) ∧
+    (∀ (b₀ b₂ : Bool) (c : ℕ), 1 ≤ c →
+      4 * (c : ℤ) ≤ cabledSupportWrithe b₀ b₂ c ∧
+        cabledSupportWrithe b₀ b₂ c ≤ 4 * (c : ℤ) + 2 ∧
+        cabledSupportWrithe b₀ b₂ c ≠ 0) ∧
+    -- (2)
+    (∀ {G : Type} [Group G] (g : ℕ → G) (k : ℕ), staircaseProduct g k = g 0 * (g k)⁻¹) ∧
+    -- (3)
+    (s₂ * (s₂ - h • 1) = 1 ∧ (s₂ - h • 1) * s₂ = 1) ∧
+    s₁ * (s₂ - h • 1) = elt3 s₁ s₂ (chiralVertexCoeffs h) ∧
+    trH3 h z (chiralVertexCoeffs h) = z ^ 2 - h * z ∧
+    (s₂ - (s₂ - h • 1) = h • (1 : A) ∧ s₂ + (s₂ - h • 1) = (2 : R) • s₂ - h • (1 : A)) ∧
+    -- (4)
+    (∀ w₁₂ : A, w₁₂ ∈ B₆ → ∀ c₃ c₄ : Fin 6 → R, elt3 S₉.s₁ S₉.s₂ c₃ ∈ B₉ →
+      S₉.project (S₁₂.project (w₁₂ * elt3 S₉.s₁ S₉.s₂ c₃ * elt3 S₁₂.s₁ S₁₂.s₂ c₄)) =
+        (trH3 h z c₃ * trH3 h z c₄) • w₁₂) ∧
+    (∀ x₁ : A, x₁ ∈ B₃ → ∀ c₂ c₃ c₄ : Fin 6 → R,
+      elt3 S₆.s₁ S₆.s₂ c₂ ∈ B₆ → elt3 S₉.s₁ S₉.s₂ c₃ ∈ B₉ →
+      S₆.project (S₉.project (S₁₂.project
+        (x₁ * elt3 S₆.s₁ S₆.s₂ c₂ * elt3 S₉.s₁ S₉.s₂ c₃ * elt3 S₁₂.s₁ S₁₂.s₂ c₄))) =
+        (trH3 h z c₂ * trH3 h z c₃ * trH3 h z c₄) • x₁) :=
+  ⟨fun l => ⟨writhe_monomialWord l, writhe_monomialWord_eq_zero_iff l⟩,
+    fun b₀ b₂ _ hc => ⟨(cabledSupportWrithe_bounds b₀ b₂ _).1,
+      (cabledSupportWrithe_bounds b₀ b₂ _).2, cabledSupportWrithe_ne_zero b₀ b₂ hc⟩,
+    fun g k => staircaseProduct_eq_endpoints g k,
+    hecke_inv_mul_and_mul_inv s₂ h hs₂,
+    chiralVertex_eq_elt3 s₁ s₂ h,
+    trH3_chiralVertex h z,
+    quarkParity_diff_and_barSum s₂ h,
+    fun _ hw c₃ c₄ hc₃ => (two_nucleon_H12_to_H6_descent h₆₉ S₉ S₁₂ hw c₃ c₄ hc₃).1,
+    fun _ hx c₂ c₃ c₄ hc₂ hc₃ =>
+      (full_tower_H12_to_H3_descent h₃₆ h₆₉ S₆ S₉ S₁₂ hx c₂ c₃ c₄ hc₂ hc₃).1⟩
+
+end Headline
 
 end QOU.NuclearInteractions.GammaGammaTwoNucleonTowerVertex

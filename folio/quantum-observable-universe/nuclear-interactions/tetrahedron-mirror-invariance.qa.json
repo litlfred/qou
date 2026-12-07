@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ef43f03265ca",
+          "ts": "23c8dba457e2",
+          "lean": "cd722fa065e0",
+          "lean_statement": "17c2ad80b730"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:back-nuclear-proofs-with-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:38.621Z",
+        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "evidence": "The old ref (sixjSq_inv) correctly proves item 2's 6j claim for all integer arguments; items 1 and 3 were separate lemmas. The new sibling theorem bundles [n] and [n]! invariance, triSq/racahSum/sixjSq invariance, twistRatio = q^4, the mirror inverting it, and twistRatio(q^-1) != twistRatio(q) for q > 1 in a strict ordered ring. The 6j symbol is the q-Racah closed form, as the statement says; it is not derived from a ribbon category."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:32:38.621Z"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3eaa5c80730e",
+          "ts": "c6ff7a8e4e8b",
+          "lean": "066f8c62d59c",
+          "lean_statement": "f335f915b64c"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:back-nuclear-proofs-with-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:38.243Z",
+        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "severity": "minor",
+        "evidence": "The old package covered only parts of items 1, 2, 4 and 7. Its Q_beta = 2 Lambda L(q) conjunct came from an instance NineStrandEnergyBalance with E_Omega = 0, and the NineStrandHopfQuantum conjunct restated that instance. The new theorem is built from 25 real library lemmas and covers items 1-7. It states the two item-2 postulates exactly as the statement does: E_rest is closure-invariant and split-additive, and the balance holds with E_Omega = E_rest(Omega_init). It derives E_rest(Omega_init) = 0, Q_beta(n) = 2 Lambda L(q), and the tritium endpoint 2 Lambda L(q) - Delta E_Coul. Q_beta stays conditional on the energy-balance postulate, as the statement says; the theorem does not claim more than that.",
+        "notes": "Item 5's rational hierarchy 1 < V_lo < V_hi < (q(q-1))^-1 < q((q-1)(2q-1))^-1 for q in [11099/10000, 11100/10000] uses the numerical proton pin q0. Under the no-q0-numerics-in-Lean rule it is left out of the new ref (it is still proved in the library as c9_lambda_scale_hierarchy_rat). Proposed: move that clause to a remark or benchmark block. Draft wording for item 5: '...leaves q(2E_0(q-1)) = 2m_e and (2q-1)(2E_0^tower(q-1)) = 2q m_e at q = 1.' (drop the 'with 1 < V_lo < ... for q in [...]' tail.)"
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:32:38.243Z"
+}

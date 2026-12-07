@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3ceed60aff70",
+          "ts": "69a67751a78f",
+          "lean": "c67476a6b1d2",
+          "lean_statement": "4135315908ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:back-nuclear-proofs-with-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:38.296Z",
+        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "evidence": "The old package is not vacuous: every conjunct is computed from normal-form definitions. But it covered only a subset: no beta_9 or grouped beta_11 vanishing at h=0, no universal h-factorisation, no cyclic trace, no one-row eleven-crossing differences, no 3/4 ordered bound, no spectator cancellation, no Q_tot, hbar-c or FCC claims (some of these were in the -proof.lean only). The new theorem conjoins the package with the library lemmas for all of these, so it covers items 1-4 in full."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:32:38.296Z"
+}

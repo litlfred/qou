@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2494b3e45c90",
+          "ts": "6bde6d06c0c8",
+          "lean": "fe0da3a5defb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:back-nuclear-proofs-with-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:38.389Z",
+        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "evidence": "The ref proves item 3 exactly as stated: under the stated hypotheses (constant on N12, Poisson at the origin, I = 4G), the three identities follow, and the lemma derives the sum over N12 rather than assuming it. Items 1 (a3ToD3LinearEquiv, a3ToD3_preserves_inner, a3Roots_image_eq_fccNearestNeighbors by decide, bcc_odd_vector_not_mem_d3FccLattice) and 2 (sl3_smallest_colour_singlet_at_three_quarks, sl4_antisymmetric_quartet_closes_at_four, by decide) are proved in separate decls of the same file. Nothing is vacuous. This is a SIBLING block: the existing sibling .lean was not edited, and no Lean was re-run.",
+        "notes": "Optional, for the sibling Coulomb thread: add a bundle theorem in the sibling .lean so that lean.ref covers items 1-3, not only item 3."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:32:38.389Z"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "018708666085",
+          "ts": "e0706f69b0bc",
+          "lean": "265be4246ce6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:back-nuclear-proofs-with-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:38.515Z",
+        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "evidence": "Each package conjunct is a derived lemma; none comes from a class or hypothesis. Covered: the two Q_alpha identities, W_MJ = 4W, the Kramers-square decomposition, and the five rational table values. Proved in the same file but outside the package: the ordered endothermic corollary (selfConsistent_endothermic_of_constant_step), particle-hole symmetry and 2W(m,1) - W(m,2) = 8, and all of item 3 (single-pair reduction, S = W/(2 Omega^2), 0 < S <= 1/2, half-life bound). Those use IsUnit over an ordered CommRing, which is more general than the statement's field. SIBLING block, so no Lean was edited or re-run.",
+        "notes": "Optional, for the alpha/beta thread: extend the package, or add a sibling bundle, so the ref also covers item 3 and the remaining item-1 and item-2 clauses."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:32:38.515Z"
+}

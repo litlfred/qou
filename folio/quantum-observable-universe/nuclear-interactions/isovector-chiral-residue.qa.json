@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5a1d2646f26d",
+          "ts": "0e78a8f5f706",
+          "lean": "9780a2676e6c",
+          "lean_statement": "f4ec107eea12"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:back-nuclear-proofs-with-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:58.433Z",
+        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "evidence": "The statement is explicitly conditional: its hypothesis is b(Z,N) = kappa*2(Z-N). The class WLambdaChiralBinding has that hypothesis as its only Prop field (bindingOdd_eq_chiral), not the conclusion. The theorem derives b(Z,N)-b(N,Z) = 4 kappa (Z-N) by ring over any CommRing, and binding_isovector_A_independent proves the A-independence. The class can be instantiated (kappa=0), so it is not vacuous. The file is sorry-free."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:32:58.433Z"
+}

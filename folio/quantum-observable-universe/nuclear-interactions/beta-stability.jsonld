@@ -27,7 +27,7 @@
     "coulomb",
     "lagrangian"
   ],
-  "leanRef": "qou:QOU.Braiding.betaStabilityLine",
+  "leanRef": "qou:QOU.Nuclear.BetaStability.beta_stability",
   "text": "beta-stability.md",
   "leanSource": "beta-stability.lean",
   "provenance": "authored"

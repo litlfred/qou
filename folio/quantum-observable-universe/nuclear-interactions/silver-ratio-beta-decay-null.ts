@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:silver-ratio-beta-decay-null",
   proofs: ["prf:silver-ratio-beta-decay-null"],
   lean: {
-    ref: "qou:QOU.ParticleInteractions.beta_decay_null_iff_h_zero_or_two",
+    ref: "qou:QOU.Nuclear.SilverRatioBetaDecayNull.silver_ratio_beta_decay_null",
     validation: "not_checked",
   },
   title:

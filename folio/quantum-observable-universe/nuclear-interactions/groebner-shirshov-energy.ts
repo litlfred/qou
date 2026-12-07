@@ -13,7 +13,7 @@ export default theorem({
     "division-algorithm",
     "topological-invariant",
   ],
-  lean: { ref: "qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy",
+  lean: { ref: "qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy_statement",
     validation: "validated",
   },
   uses: [

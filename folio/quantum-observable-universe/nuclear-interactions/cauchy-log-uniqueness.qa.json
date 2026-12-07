@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f55c16887c74",
+          "ts": "5eaede00cb0a",
+          "lean": "c909498102a7",
+          "lean_statement": "ec33ca5bd62b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:back-nuclear-proofs-with-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:49.024Z",
+        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "evidence": "Sibling proves exactly the statement: F continuous on (0,inf) with F(xy)=F(x)+F(y) for x,y>0 implies F x = F(e) * log x for x>0, by the narrative's route (G t = F(exp t) is a continuous additive map, hence R-linear via AddMonoidHom.toRealLinearMap). ℝ is legitimate (analytic). lean-verify exit 0, sorry-free."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:32:49.024Z"
+}
