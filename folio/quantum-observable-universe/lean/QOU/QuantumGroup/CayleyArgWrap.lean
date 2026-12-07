@@ -53,6 +53,8 @@ structure ArgLike (θ : ℂ → ℝ) (P : ℝ) : Prop where
   eq_P_iff : ∀ z, θ z = P ↔ z.re < 0 ∧ z.im = 0
   mul_cases : ∀ x y, x ≠ 0 → y ≠ 0 →
     θ (x * y) = θ x + θ y ∨ θ (x * y) = θ x + θ y - 2 * P ∨ θ (x * y) = θ x + θ y + 2 * P
+  abs_lt_half_iff : ∀ z, z ≠ 0 → (|θ z| < P / 2 ↔ 0 < z.re)
+  eq_zero_iff : ∀ z, θ z = 0 ↔ 0 ≤ z.re ∧ z.im = 0
 
 variable {θ : ℂ → ℝ} {P : ℝ}
 
@@ -223,5 +225,162 @@ theorem abs_lt_iff_eq_zero (hθ : ArgLike θ P) (k : ℤ) :
     rw [abs_mul, abs_of_pos (by linarith : (0 : ℝ) < 2 * P)] at h
     nlinarith
   · rintro rfl; simp; linarith
+
+/-! ### The FiveTwo regime bounds over the abstract argument (owner card 2026-12-07, "Yes,
+retire to fsh-guts and rewire")
+
+These replace the four analytic regime bounds of `FiveTwoPairSaddle`. They are order arithmetic
+on `θ`; each conclusion `|argSumθ| < 2P` is, by `argSum_eq_wraps` and `abs_lt_iff_eq_zero`,
+exactly the cancellation of the three wraps (`wraps_cancel_of_bound`). -/
+
+/-- The FiveTwo argument sum for an abstract argument. With `θ = arg`, `P = π` it is
+`FiveTwoPairSaddle.argSum` by definition. -/
+noncomputable def argSumθ (θ : ℂ → ℝ) (x y : ℂ) : ℝ :=
+  θ (1 - y) + θ (1 - x * y) + θ (1 - y / x) - 2 * θ (-y)
+
+theorem one_sub_im' (w : ℂ) : (1 - w).im = -w.im := by simp
+theorem one_sub_re' (w : ℂ) : (1 - w).re = 1 - w.re := by simp
+
+theorem mem_neg (hθ : ArgLike θ P) {z : ℂ} (h : z.im < 0) : -P < θ z ∧ θ z < 0 :=
+  ⟨hθ.lower z, (hθ.neg_iff z).2 h⟩
+
+theorem mem_nonneg (hθ : ArgLike θ P) {z : ℂ} (h : 0 ≤ z.im) : 0 ≤ θ z ∧ θ z ≤ P :=
+  ⟨(hθ.nonneg_iff z).2 h, hθ.upper z⟩
+
+theorem mem_pos (hθ : ArgLike θ P) {z : ℂ} (h : 0 < z.im) : 0 < θ z ∧ θ z ≤ P :=
+  ⟨hθ.pos_of_im_pos z h, hθ.upper z⟩
+
+theorem abs_lt_of_re_pos (hθ : ArgLike θ P) {z : ℂ} (h : 0 < z.re) : |θ z| < P / 2 :=
+  (hθ.abs_lt_half_iff z (fun hz => by rw [hz] at h; simp at h)).2 h
+
+theorem one_sub_mem (hθ : ArgLike θ P) {y : ℂ} (hre : y.re < 1) (him : 0 < y.im) :
+    -(P / 2) < θ (1 - y) ∧ θ (1 - y) < 0 := by
+  have h1 := abs_lt_of_re_pos hθ (z := 1 - y) (by rw [one_sub_re']; linarith)
+  rw [abs_lt] at h1
+  exact ⟨h1.1, (hθ.neg_iff _).2 (by rw [one_sub_im']; linarith)⟩
+
+theorem mem_Ioo_of_re_pos (hθ : ArgLike θ P) {y : ℂ} (hre : 0 < y.re) (him : 0 < y.im) :
+    0 < θ y ∧ θ y < P / 2 := by
+  have := abs_lt_of_re_pos hθ hre
+  rw [abs_lt] at this
+  exact ⟨hθ.pos_of_im_pos y him, this.2⟩
+
+theorem mem_Ico_of_re_nonpos (hθ : ArgLike θ P) {y : ℂ} (hre : y.re ≤ 0) (him : 0 < y.im) :
+    P / 2 ≤ θ y ∧ θ y < P := by
+  refine ⟨?_, hθ.lt_of_im_ne y him.ne'⟩
+  by_contra h
+  push_neg at h
+  have hy0 : y ≠ 0 := ne_zero_of_im_ne him.ne'
+  have hpos := hθ.pos_of_im_pos y him
+  have : |θ y| < P / 2 := by rw [abs_lt]; constructor <;> linarith
+  have := (hθ.abs_lt_half_iff y hy0).1 this
+  linarith
+
+/-- `θ(−y) = θ y − P` on the upper half plane. -/
+theorem neg_of_im_pos (hθ : ArgLike θ P) {y : ℂ} (him : 0 < y.im) : θ (-y) = θ y - P := by
+  have hy0 : y ≠ 0 := ne_zero_of_im_ne him.ne'
+  have hm1 : θ (-1) = P := (hθ.eq_P_iff _).2 ⟨by simp, by simp⟩
+  have hpos := hθ.pos_of_im_pos y him
+  have hlt := hθ.lt_of_im_ne y him.ne'
+  have hneg : θ (-y) < 0 := (hθ.neg_iff _).2 (by simp; linarith)
+  have b1 := hθ.lower (-y)
+  have pp := hθ.pos
+  have e : -y = -1 * y := by ring
+  rcases hθ.mul_cases (-1) y (by norm_num) hy0 with h | h | h <;> rw [← e, hm1] at h <;>
+    linarith
+
+/-- Regime 1, `Re y > 0`. -/
+theorem argSumθ_bound_re_pos (hθ : ArgLike θ P) {x y : ℂ} (hy1 : y.re < 1) (hyim : 0 < y.im)
+    (hyre : 0 < y.re) (hmul : 0 < (x * y).im) (hdiv : 0 < (y / x).im) :
+    |argSumθ θ x y| < 2 * P := by
+  obtain ⟨hA1, hA2⟩ := one_sub_mem hθ hy1 hyim
+  obtain ⟨ha11, ha12⟩ := mem_neg hθ (z := 1 - x * y) (by rw [one_sub_im']; linarith)
+  obtain ⟨ha21, ha22⟩ := mem_neg hθ (z := 1 - y / x) (by rw [one_sub_im']; linarith)
+  obtain ⟨hy1', hy2'⟩ := mem_Ioo_of_re_pos hθ hyre hyim
+  have hC := neg_of_im_pos hθ hyim
+  have pp := hθ.pos
+  rw [abs_lt]
+  constructor <;> · simp only [argSumθ]; linarith
+
+/-- Regime 2, `Re y ≤ 0` and `Im(x y) ≤ 0`. -/
+theorem argSumθ_bound_im_mul_nonpos (hθ : ArgLike θ P) {x y : ℂ} (hy1 : y.re < 1)
+    (hyim : 0 < y.im) (hyre : y.re ≤ 0) (hmul : (x * y).im ≤ 0) (hdiv : 0 < (y / x).im) :
+    |argSumθ θ x y| < 2 * P := by
+  obtain ⟨hA1, hA2⟩ := one_sub_mem hθ hy1 hyim
+  obtain ⟨ha11, ha12⟩ := mem_nonneg hθ (z := 1 - x * y) (by rw [one_sub_im']; linarith)
+  obtain ⟨ha21, ha22⟩ := mem_neg hθ (z := 1 - y / x) (by rw [one_sub_im']; linarith)
+  obtain ⟨hy1', hy2'⟩ := mem_Ico_of_re_nonpos hθ hyre hyim
+  have hC := neg_of_im_pos hθ hyim
+  have pp := hθ.pos
+  rw [abs_lt]
+  constructor <;> · simp only [argSumθ]; linarith
+
+/-- Regime 3a, `Re(x y) ≤ 0`. -/
+theorem argSumθ_bound_re_mul_nonpos (hθ : ArgLike θ P) {x y : ℂ} (hy1 : y.re < 1)
+    (hyim : 0 < y.im) (hyre : y.re ≤ 0) (hmul : (x * y).re ≤ 0) (hdiv : 0 < (y / x).im) :
+    |argSumθ θ x y| < 2 * P := by
+  obtain ⟨hA1, hA2⟩ := one_sub_mem hθ hy1 hyim
+  have ha1 := abs_lt_of_re_pos hθ (z := 1 - x * y) (by rw [one_sub_re']; linarith)
+  rw [abs_lt] at ha1
+  obtain ⟨ha11, ha12⟩ := ha1
+  obtain ⟨ha21, ha22⟩ := mem_neg hθ (z := 1 - y / x) (by rw [one_sub_im']; linarith)
+  obtain ⟨hy1', hy2'⟩ := mem_Ico_of_re_nonpos hθ hyre hyim
+  have hC := neg_of_im_pos hθ hyim
+  have pp := hθ.pos
+  rw [abs_lt]
+  constructor <;> · simp only [argSumθ]; linarith
+
+/-- Regime 3b, `Re(y/x) ≤ 0`. -/
+theorem argSumθ_bound_re_div_nonpos (hθ : ArgLike θ P) {x y : ℂ} (hy1 : y.re < 1)
+    (hyim : 0 < y.im) (hyre : y.re ≤ 0) (hdivre : (y / x).re ≤ 0) (hdiv : 0 < (y / x).im) :
+    |argSumθ θ x y| < 2 * P := by
+  obtain ⟨hA1, hA2⟩ := one_sub_mem hθ hy1 hyim
+  have ha11 := hθ.lower (1 - x * y)
+  have ha12 := hθ.upper (1 - x * y)
+  have ha2 := abs_lt_of_re_pos hθ (z := 1 - y / x) (by rw [one_sub_re']; linarith)
+  rw [abs_lt] at ha2
+  obtain ⟨ha21, _⟩ := ha2
+  have ha22 := (mem_neg hθ (z := 1 - y / x) (by rw [one_sub_im']; linarith)).2
+  obtain ⟨hy1', hy2'⟩ := mem_Ico_of_re_nonpos hθ hyre hyim
+  have hC := neg_of_im_pos hθ hyim
+  have pp := hθ.pos
+  rw [abs_lt]
+  constructor <;> · simp only [argSumθ]; linarith
+
+/-- Regime 3, as one statement. -/
+theorem argSumθ_bound_re_mul_or_div_nonpos (hθ : ArgLike θ P) {x y : ℂ} (hy1 : y.re < 1)
+    (hyim : 0 < y.im) (hyre : y.re ≤ 0) (hor : (x * y).re ≤ 0 ∨ (y / x).re ≤ 0)
+    (hdiv : 0 < (y / x).im) : |argSumθ θ x y| < 2 * P := by
+  rcases hor with h | h
+  · exact argSumθ_bound_re_mul_nonpos hθ hy1 hyim hyre h hdiv
+  · exact argSumθ_bound_re_div_nonpos hθ hy1 hyim hyre h hdiv
+
+/-- Regime 4, the real pair: both roots negative. -/
+theorem argSumθ_bound_real_neg (hθ : ArgLike θ P) {x y : ℂ} (hyim : y.im = 0) (hyre : y.re < 0)
+    (hmul : (x * y).im < 0) (hdiv : 0 < (y / x).im) :
+    |argSumθ θ x y| < 2 * P := by
+  have hA : θ (1 - y) = 0 := (hθ.eq_zero_iff _).2
+    ⟨by rw [one_sub_re']; linarith, by rw [one_sub_im', hyim]; ring⟩
+  have hC : θ (-y) = 0 := (hθ.eq_zero_iff _).2 ⟨by simp; linarith, by simp [hyim]⟩
+  obtain ⟨ha11, ha12⟩ := mem_pos hθ (z := 1 - x * y) (by rw [one_sub_im']; linarith)
+  obtain ⟨ha21, ha22⟩ := mem_neg hθ (z := 1 - y / x) (by rw [one_sub_im']; linarith)
+  have pp := hθ.pos
+  rw [abs_lt]
+  constructor <;> · simp only [argSumθ, hA, hC]; linarith
+
+/-- On the 5₂ curve, the bound `|argSumθ| < 2P` is exactly the cancellation of the three wraps. -/
+theorem wraps_cancel_iff_bound (hθ : ArgLike θ P) {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0)
+    (h1 : (1 : ℂ) - y ≠ 0) (h2 : (1 : ℂ) - x * y ≠ 0) (h3 : (1 : ℂ) - y / x ≠ 0)
+    (hc : x * y ^ 3 - (x ^ 2 + 1) * y ^ 2 + (x ^ 2 + x + 1) * y - x = 0) :
+    |argSumθ θ x y| < 2 * P ↔
+      wrap θ P (1 - x * y) (1 - y / x) + wrap θ P (1 - y) ((1 - x * y) * (1 - y / x))
+        - wrap θ P (-y) (-y) = 0 := by
+  have e := argSum_eq_wraps hθ hx hy h1 h2 h3 hc
+  rw [show argSumθ θ x y = _ from e]
+  have := abs_lt_iff_eq_zero hθ
+    (wrap θ P (1 - x * y) (1 - y / x) + wrap θ P (1 - y) ((1 - x * y) * (1 - y / x))
+      - wrap θ P (-y) (-y))
+  push_cast at this ⊢
+  exact this
 
 end QOU.QuantumGroup.CayleyBranchCuts

@@ -1,0 +1,80 @@
+{
+ "T1": {
+  "n=2_equal": true,
+  "n=3_equal": true,
+  "n=4_equal": true,
+  "markov_z": {
+   "D": [
+    "s**6/(s**4 + 1)"
+   ],
+   "z3": [
+    "s**6/(s**4 + 1)"
+   ]
+  }
+ },
+ "T2": {
+  "R": {
+   "eigen_VV": [
+    "-1/s**3",
+    "s"
+   ],
+   "all_eigen": [
+    "-1/x**2",
+    "s*x",
+    "x**(-2)",
+    "x**4",
+    "-x/s**3"
+   ],
+   "groebner": [
+    [
+     "(s + x)*(s**2 - s*x + x**2)",
+     "(s - 1)*(s + 1)*(s**2 + 1)"
+    ],
+    [
+     "(-s + x)*(s**2 + s*x + x**2)",
+     "(s - 1)*(s + 1)*(s**2 + 1)"
+    ]
+   ]
+  },
+  "Rinv21": {
+   "eigen_VV": [
+    "-s**3",
+    "1/s"
+   ],
+   "all_eigen": [
+    "-1/x**2",
+    "-s**3*x",
+    "x**(-2)",
+    "x/s",
+    "x**4"
+   ],
+   "groebner": [
+    [
+     "s + x**3",
+     "(s - 1)*(s + 1)*(s**2 + 1)"
+    ],
+    [
+     "-s + x**3",
+     "(s - 1)*(s + 1)*(s**2 + 1)"
+    ]
+   ]
+  }
+ },
+ "T3": {
+  "perm_on_vertex_line": {
+   "(0, 1, 2)": "line fixed",
+   "(0, 2, 1)": "moved: minors vanish iff (s - 1)*(s + 1)*(s**2 + 1)",
+   "(1, 0, 2)": "moved: minors vanish iff (s - 1)*(s + 1)*(s**2 + 1)",
+   "(1, 2, 0)": "moved: minors vanish iff (s - 1)*(s + 1)*(s**2 + 1)",
+   "(2, 0, 1)": "moved: minors vanish iff (s - 1)*(s + 1)*(s**2 + 1)",
+   "(2, 1, 0)": "moved: minors vanish iff (s - 1)*(s + 1)*(s**2 + 1)"
+  },
+  "T1": "Matrix([[0, -s**2, 0], [1, 0, 0], [0, 0, 1]])",
+  "T2": "Matrix([[1, 0, 0], [0, 0, -s**2], [0, 1, 0]])",
+  "braid_relation": true,
+  "T1_squared": "Matrix([[-s**2, 0, 0], [0, -s**2, 0], [0, 0, 1]])",
+  "T1_order_divides_2": false,
+  "T1_module_action_on_vertex_equals_vertex": true,
+  "T2_module_action_on_vertex_equals_vertex": true
+ }
+}

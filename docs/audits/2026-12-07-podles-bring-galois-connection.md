@@ -231,3 +231,19 @@ the 12 branch points, is a linear symmetry only at `q = 1`. At roots of unity it
 Frobenius centre (P2). So the equivalence the owner expects holds at `q = 1`, holds on the centre at
 `q = e^{iπ/5}`, and fails on the full noncommutative ring at every `q ≠ 1`. That last statement is
 Derived (P1).
+
+## 9. FiveTwo rewire (owner card 06:44Z: *"Yes, retire to fsh-guts and rewire"*)
+
+* `ArgLike` gains two fields (`abs_lt_half_iff`, `eq_zero_iff`), both supplied by
+  `arg_argLike` from Mathlib, still the single archimedean step.
+* Core (`QOU/QuantumGroup/CayleyArgWrap.lean`): `argSumθ`, and the four regime bounds
+  `argSumθ_bound_re_pos`, `_im_mul_nonpos`, `_re_mul_nonpos`, `_re_div_nonpos`,
+  `_re_mul_or_div_nonpos`, `_real_neg`, as order arithmetic over `ArgLike`; helpers
+  `neg_of_im_pos` (`θ(−y) = θy − P` on `Im y > 0`, derived from `mul_cases`), `one_sub_mem`,
+  `mem_Ico_of_re_nonpos`. `wraps_cancel_iff_bound`: on the 5₂ curve each bound is exactly the
+  cancellation of the three wraps of `argSum_eq_wraps`.
+* `FiveTwoEnvelopeInstance` now calls the Core bounds at `arg_argLike`. Its 39-module cone was
+  built `lean`-direct from source.
+* The six `abs_argSum_lt_of_*` lemmas are removed from `FiveTwoPairSaddle`; the file as it was is
+  on the fsh-guts branch at `fsh-guts/deprecated/lean/QOU/Transcendental/Nuclear/FiveTwoPairSaddle.lean`
+  (2c7743b10), audit event `ae-2026-12-07-001`.
