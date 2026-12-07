@@ -27,6 +27,7 @@
     "frobenius-character",
     "combinatorial"
   ],
+  "leanRef": "qou:QOU.BraidKnot.figure_eight_branching_rule",
   "text": "figure-eight-branching-rule.md",
   "leanSource": "figure-eight-branching-rule.lean",
   "provenance": "authored"

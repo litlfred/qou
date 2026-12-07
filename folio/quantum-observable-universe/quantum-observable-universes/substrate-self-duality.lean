@@ -1,6 +1,8 @@
 import Mathlib.CategoryTheory.Monoidal.Category
 import Mathlib.CategoryTheory.Category.Basic
 import Mathlib.CategoryTheory.Monoidal.Types.Basic
+import Mathlib.LinearAlgebra.BilinearForm.Properties
+import Mathlib.Algebra.Algebra.Bilinear
 
 /-!
 # QOU.AlgebraicSubstrate.substrate_self_duality
@@ -78,3 +80,56 @@ theorem not_selfDualityMorphism_isIso_unconstrained :
   exact Bool.noConfusion (hb.1 (a₁ := true) (a₂ := false) rfl)
 
 end QOU.AlgebraicSubstrate
+
+/-!
+# Frobenius self-duality of a finite-dimensional algebra
+
+Content block `thm:aether-self-duality` (and step (1) of
+`prop:fiber-adjoint-involution`). For a finite-dimensional algebra `A` over a
+field `K` with a Frobenius form `λ` (the pairing `⟨a, b⟩ = λ(ab)` is
+non-degenerate), `a ↦ λ(a · −)` is a linear isomorphism `A ≃ A^*`. When `λ` is
+symmetric, this isomorphism is a map of `A`-bimodules for the bimodule
+structure `(x · f · y)(b) = f(y b x)` on `A^*`. The identification of `A^*`
+with the rigid dualizing complex is cited [yekutieli-zhang1999-auslander-dualizing].
+-/
+
+namespace QOU.FrobeniusSelfDuality
+
+open LinearMap
+
+variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+
+/-- The Frobenius pairing `⟨a, b⟩ = λ(ab)`. -/
+def pairing (lam : A →ₗ[K] K) : LinearMap.BilinForm K A :=
+  (LinearMap.mul K A).compr₂ lam
+
+@[simp] theorem pairing_apply (lam : A →ₗ[K] K) (a b : A) : pairing lam a b = lam (a * b) := rfl
+
+/-- **Self-duality.** A non-degenerate Frobenius pairing gives a linear
+isomorphism `A ≃ A^*`, `a ↦ λ(a · −)`. -/
+noncomputable def selfDual [FiniteDimensional K A] (lam : A →ₗ[K] K) (h : (pairing lam).Nondegenerate) :
+    A ≃ₗ[K] Module.Dual K A :=
+  (pairing lam).toDual h
+
+theorem selfDual_apply [FiniteDimensional K A] (lam : A →ₗ[K] K) (h : (pairing lam).Nondegenerate) (a b : A) :
+    selfDual lam h a b = lam (a * b) :=
+  LinearMap.BilinForm.toDual_def h
+
+/-- **Symmetry makes it a bimodule map.** If `λ(ab) = λ(ba)`, then
+`φ(x a y)(b) = φ(a)(y b x)`, i.e. `φ(x · a · y) = x · φ(a) · y`. -/
+theorem selfDual_bimodule [FiniteDimensional K A] (lam : A →ₗ[K] K) (h : (pairing lam).Nondegenerate)
+    (hsym : ∀ a b : A, lam (a * b) = lam (b * a)) (x a y b : A) :
+    selfDual lam h (x * a * y) b = selfDual lam h a (y * b * x) := by
+  rw [selfDual_apply, selfDual_apply]
+  calc lam (x * a * y * b) = lam (x * (a * (y * b))) := by simp only [mul_assoc]
+    _ = lam (a * (y * b) * x) := hsym _ _
+    _ = lam (a * (y * b * x)) := by simp only [mul_assoc]
+
+/-- Without symmetry the same construction twists by the Nakayama
+automorphism `ν`: if `λ(ab) = λ(b ν(a))`, then `φ(x a)(b) = φ(a)(b ν(x))`. -/
+theorem selfDual_nakayama [FiniteDimensional K A] (lam : A →ₗ[K] K) (h : (pairing lam).Nondegenerate)
+    (ν : A →ₐ[K] A) (hν : ∀ a b : A, lam (a * b) = lam (b * ν a)) (x a b : A) :
+    selfDual lam h (x * a) b = selfDual lam h a (b * ν x) := by
+  rw [selfDual_apply, selfDual_apply, mul_assoc, hν x, mul_assoc]
+
+end QOU.FrobeniusSelfDuality

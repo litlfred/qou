@@ -27,12 +27,12 @@
     "ref": "sim:facet-split-net",
     "title": "Facet split net",
     "path": "simulators/facet_split_net.html",
-    "commit": "2b8e6ee023018a5163b46bb588411a5979d6ab2f",
+    "commit": "8e777ce0a98a9b8eeb301383e8387e50f23c8e7b",
     "uncommittedChanges": [],
     "files": {
-      "simulators/facet_split_net.html": "ae74d1f8d58356df2162ac788f3d5f48200bdbeaac3a2b6607e9b4b7a9ff3d1c",
+      "simulators/facet_split_net.html": "a14f619d8b5c60fcbc0ec65becf07c471c15d4c1c2afc414996460464269d28d",
       "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
-      "simulators/lib/qou-sim.js": "1e9c1177e32b6a5fa5eaeee332b8f4d4f6a0d0a4466ae797c021950d7171a914"
+      "simulators/lib/qou-sim.js": "a2f4da286832fd356b65a1d160f5d182da4d50ba2591bc1dc99931600d1b0410"
     },
     "engine": null
   },
@@ -63,7 +63,7 @@
     "sha256": "dd3b3195c07e9a2f06db25080303cf01f1252a3662f1047377e0be1e62d9eef6"
   },
   "sceneUrl": "simulators/facet_split_net.html?centre=qbary&depth=2&q=1.1&view=net",
-  "generatedAt": "2026-12-03T22:30:16Z",
-  "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 158.0.8127.36)",
-  "generatedWith": "Generated with: Facet split net (sim:facet-split-net), view net-depth-2, centre = qbary, depth = 2, q = 1.1, view = net; simulators/facet_split_net.html at 2b8e6ee; no random seed; output sha256 dd3b3195c07e; 2026-12-03."
+  "generatedAt": "2026-12-07T19:07:29Z",
+  "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 158.0.8127.88)",
+  "generatedWith": "Generated with: Facet split net (sim:facet-split-net), view net-depth-2, centre = qbary, depth = 2, q = 1.1, view = net; simulators/facet_split_net.html at 8e777ce; no random seed; output sha256 dd3b3195c07e; 2026-12-07."
 }

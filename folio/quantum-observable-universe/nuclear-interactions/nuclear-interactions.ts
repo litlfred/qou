@@ -36,6 +36,7 @@ export default chapter({
         "box-braid-irreducibility-interpretation",
         "generator-volume-decomposition",
         "generator-volume-decomposition-proof",
+        "generator-volume-decomposition-jet-reading",
       ],
     }),
 
