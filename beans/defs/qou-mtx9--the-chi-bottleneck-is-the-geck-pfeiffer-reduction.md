@@ -297,3 +297,9 @@ prefix numbers as a calibration curve.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — new machinery that may unlock this (bean scan)
+
+Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
+
+Still tractable with existing tools: today 7 files call the batched `chi_lambdas_via_gp` and 26 call the per-shape path. Add `pyhecke.support_split.factored_trace` (2026-12-06): a word whose generator support has a gap splits into shorter-strand runs before any GP reduction, which also shortens the word length that drives the cliff. Pairs with qou-za3q (row cap: 7 shapes, not 77).

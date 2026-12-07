@@ -453,3 +453,9 @@ the result nobody re-checks.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8345, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-07 — new machinery that may unlock this (bean scan)
+
+Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
+
+Two exact routes now exist that were not here when the 571 h estimate was made: the exact Hecke engines `computations/probes/light_nuclei_a2_a3/hecke_flint.py` and `hecke_tl.py` (2026-11-27), and certified Arb balls with no global precision (`computations/certified_cut.py`, PR #12661). Either replaces dense mpmath; the second keeps the 15-digit conditioning question answerable with a proved radius.

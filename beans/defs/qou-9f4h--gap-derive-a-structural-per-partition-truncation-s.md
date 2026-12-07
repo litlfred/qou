@@ -473,3 +473,9 @@ same defect class one file over: `closed_form_tau_M.py:79` restates a conditiona
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — new machinery that may unlock this (bean scan)
+
+Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
+
+`LocalityRenewal.lean` (PR #12649): `slot_renewal` gives f_{N+j}(x) = f_N(x) + f_j(q^{-2N} x) and `observation_renewal` gives the remainder beyond radius N as the same law scaled by rho^N. If k_lambda is a depth cut-off of this slot, the remainder is a known computation, so the infinite-depth value can be computed and no per-partition selector is needed. Check first that the brane-tower k_lambda is this slot depth.

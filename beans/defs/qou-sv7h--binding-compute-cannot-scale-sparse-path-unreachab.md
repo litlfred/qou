@@ -1087,3 +1087,9 @@ over −234.18 keV (15575 s), under −251.00 keV (15482 s), both at 3072 bits, 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — new machinery that may unlock this (bean scan)
+
+Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
+
+Cable cut (PR #12649, `QOU/MassTheory/MTower/CableCut.lean`): `cable_chain` factorises the trace of pieces glued along a k-strand cable carrying an absorbing P, one `tr(P)` per interface, and `two_symmetriser_absorbs` gives the colour-2 case with no division by [2]. Convention D is the TL / sl2 quotient, so colour 2 is the case that is already proved. With `pyhecke.support_split` (2026-12-06, one-strand gaps), this is the candidate route from the measured x4.6-per-nucleon cost of the `hecke_tl.py` sweep (12C 15,500 s at 3072 bits) to a cost linear in A. First step: a preregistered exact test of whether the gamma-gamma chain cells cut across 2-strand cables, checked against the A = 6..12 witness `binding-scale-tl.witness.json`. Also unblocks qou-2tuv and qou-53p1 if it holds.

@@ -1721,3 +1721,9 @@ Key points: Q_beta = (h[2]/2)*y3*E0 and sees only the isospin-3/2 block. The rul
 - In the full-cross tower on A ≤ 12, the clipped binding is about 1e7 per nucleon. It comes from z²Φ_q(|V̂_pole·V̂_j|), which reaches the clip whenever the partner slot has V̂ = 1, as it does at every interface of the free word. So the tower binding is set by the 0.98 clip.
 - The exact alternatives are pole-free: ⟨P₋,ᵢ⟩ lies in [0.19, 0.31] for all Z ≤ 118. The O(A) evaluator is exact_atom_trace.py, and the Lean is #10479, #10482 and #10484.
 - **Correction (same day, #10485).** The clip finding above concerns the historical Φ_q form only. The paper's tower uses −Li₂^q(−x), which has no clip; on A ≤ 12 its binding is finite, 0.75–4.65 per nucleon.
+
+## 2026-12-07 — new machinery that may unlock this (bean scan)
+
+Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
+
+Possible route around p(3A): `cable_chain` (PR #12649) factorises a chain of pieces glued along k-strand cables carrying an absorbing projector. If the atom word is such a chain, the H_{3A} sum becomes A local traces. Colour 3 is named gap 1 of that PR (needs the Hecke coset basis, `OcneanuExpectationHecke.cosetBasis`); colour 2 is proved. Tested first on the convention-D TL sweep under qou-sv7h.

@@ -2191,3 +2191,9 @@ Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m,
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — new machinery that may unlock this (bean scan)
+
+Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
+
+The q-Borel kernel for divisor q0^{n^2} is a theta / Euler q-exponential object. PR #12683 puts the Euler q-exponential and its q-difference equation on located cuts over Q, so the q-Borel-Laplace step can be built as a certified cut rather than a float sum. Research, not mechanical; check overlap with the strong-volume binding thread first.
