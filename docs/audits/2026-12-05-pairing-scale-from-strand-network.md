@@ -104,3 +104,24 @@ against measured c (odd N): 18.4 / 23.1 / 28.2 / 34.4 / 31.8 / 22.4 at band-medi
   A3 classically weighted 23.94. None lands in the window, as preregistered. So the level 29.4 rests on selecting the 27 channel, not on averaging over outputs.
 * **Filling.** Racah seniority gives the odd-even difference GΩ/2 independent of filling n (exact, sympy), so partial filling cannot supply the A-shape.
 * **Still open:** the A-shape (needs an A-dependent weighting the corpus has not defined), why the 27 channel is selected, convention dependence of dim_q. Scope (a).
+
+## Addendum 5: is the A-shape the shell-capacity step? (preregistration 5 bis, `PREREGISTRATION_SHELLSMOOTH.md`, 3 trials)
+`PREREGISTRATION_SHELLSMOOTH.md` committed first; probe `shellsmooth_probe.py`, witness `shellsmooth.witness.json`. Literature as in the
+2026-12-04 ladder audit (Racah seniority: gap GΩ/2 with Ω the valence-shell pair capacity; Bohr–Mottelson–Pines). Hypothesis: the pair
+closure mixes the shells around the Fermi level, so the capacity entering the gap is a smooth interpolant of the corpus shell capacities
+(C(k) = (k+1)(k+2)(k+3)/3 per species), not the step Ω_F. No new constant.
+
+| trial | capacity | spread of 12 bin medians | mean level c | slope of ln c vs ln A |
+|---|---|---|---|---|
+| V0 | step Ω_F (baseline, reproduces 61 %) | 61.3 % | 26.1 | +0.138 |
+| V1 | real k solving C(k) = A/2 | **35.4 %** | 33.1 | +0.053 |
+| V2 | piecewise-linear between shell midpoints | 38.5 % | 27.5 | +0.109 |
+
+V1 bin medians (N / Z): 29.6/37.5, 29.6/31.5, 34.2/34.9, 39.0/36.0, 36.9/32.9, 27.3/27.6 for A = 17–30 … 221–400.
+Predictions: P1 (spread < 40 %) held for V1 and V2; P2 (spread stays above 15 %) held; P3 (level within 15 % of 29.7) held (+11 %, −7 %).
+Reading: about half of the shell-shaped modulation is the step in Ω_F, not pairing physics; a residual rise to A ≈ 100–150 (+25 %) and drop
+beyond 220 remain unexplained (deformation or the A^{−1/3} radius law are untested candidates).
+**Consequence for the scale.** The level is not independent of the shape model: the "factor ≈ 30" is 26–33 depending on how Ω is smoothed
+(±12 %), so the dim_q(27) = 29.43 match (Addendum 2) is within that convention spread and cannot discriminate. The structure that fixes the size is
+therefore still open; what this adds is that any candidate must reproduce level and shape together, and the step in Ω_F is not it.
+Scope (a): V1 vs V2 chosen after seeing both (both reported); nothing wired; no Lean class.
