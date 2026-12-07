@@ -452,3 +452,28 @@ computation. Probe `probe.py`, result `result.json`. Lean `QOU/Nuclear/NeutronE0
 tr(K F X) = q⁻² tr(K X F) is the KMS condition for the state tr(K ·). With the static split
 Δ = 2E0 ln q (log chart), q⁻² = e^{−Δ/E0}, so the cell reads Q ≈ ([2]/2)³·Δ·e^{−Δ/E0}: the
 split reduced by its own Boltzmann factor at scale E0.
+
+## Pass 14: does the corpus word order make β⁻ vertex-first?
+
+Probe `computations/probes/neutron_word_order/` (preregistered before running). Lean
+`QOU/Nuclear/NeutronWordOrder.lean` (sorry-free, generic `CommRing` + `NoZeroDivisors`).
+
+**Question.** Pass 12's q⁻² is the KMS factor tr(K F X) = q⁻² tr(K X F). It picks q⁻² over q²
+only if the leg F is read *before* the vertex word. Does the corpus word N·β, with the forward-time
+convention N29, fix that order?
+
+**Results.**
+- **W1 holds.** With the Jimbo Ř, every corpus word tested (V, V³, e⁻ = σ₀σ₁σ₀, T₃,₅, identity)
+  commutes with K⊗K⊗K, and both tr(K₃ X F₁) and tr(K₃ F₁ X) are exactly 0. Lean
+  `trace_equivariant_leg_zero` and `trace_leg_first_zero` prove this for any equivariant X and any
+  leg with K A = c·A K, c − 1 not a zero divisor.
+- **W2 holds.** The matrix element ratio ⟨out|K|out⟩/⟨in|K|in⟩ for F is q⁻² on every basis pair.
+- **W3 holds.** Under the 2026-12-05 label ruling, n → p moves the converting strand from K = q to K = q⁻¹.
+
+**Verdict.**
+- The closed trace is **0 = 0**: it carries no ordering, so word order cannot make β⁻ vertex-first.
+- The q⁻² survives only as K(out)/K(in), the pivot read on the **outgoing** state. That premise is
+  the forward-time convention (N29, 2026-12-03 ruling), now named exactly. It is not derived from
+  the braid word.
+- Classification unchanged: **conditional**, with the premise sharpened from "vertex-first order"
+  to "pivot on the outgoing state".
