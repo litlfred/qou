@@ -685,7 +685,7 @@
 </tbody></table></div>
 <p><em>Dependent rows in the counts.</em> \(R_\infty h c\) (Form B and Form C) is \(\tfrac{1}{2}m_e c^2\alpha^2\), so its error is \(-2\times\) the \(\alpha_{\mathrm{EM}}^{-1}\) error. \(m_K\) is \((m_K/m_\pi)\times m_\pi\), so its error is the \(m_K/m_\pi\) error. The within-\(1\sigma\) and within-\(3\sigma\) counts of Categories 1 and 3 include these as dependent rows, not as independent tests. The \(\mathrm{CH_4}\) and \(\mathrm{CO_2}\) hits in Category 3 are fixed angles with no \(q\) (Table 3.3b).</p>
 <h3 id="2b-conditional-rows-and-the-conjectures-they-rest-on">2b. Conditional rows and the conjectures they rest on</h3>
-<p>A <strong>Conditional</strong> row is computed with no fitted parameter, but its derivation passes through a hypothesis that is not proved. Each such hypothesis is stated as a conjecture in the paper (section <em>Hypotheses behind the conditional predictions</em> of the Observations chapter, and elsewhere where it already existed) and formalised as a Lean class with no instance. A proof of the conjecture would make the row Derived; a refutation would remove it. Rows whose hypothesis is not yet stated as a paper conjecture are listed too, so the gap stays visible: 0 of 43 Conditional rows.</p>
+<p>A <strong>Conditional</strong> row is computed with no fitted parameter, but its derivation passes through a hypothesis that is not proved. Each such hypothesis is stated as a conjecture in the paper (section <em>Hypotheses behind the conditional predictions</em> of the Observations chapter, and elsewhere where it already existed) and formalised as a Lean class with no instance. A proof of the conjecture would make the row Derived; a refutation would remove it. Rows whose hypothesis is not yet stated as a paper conjecture are listed too, so the gap stays visible: 0 of 44 Conditional rows.</p>
 <div class="table-wrap"><table><thead><tr>
 <th style="text-align:left">Row</th>
 <th style="text-align:left">Paper conjecture(s)</th>
@@ -841,6 +841,12 @@
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-nuclear-density.md">Coulomb, shell term and Pauli ladder read one nuclear density</a> (<code>conj:one-nuclear-density</code>); <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/site-packed-charge.md">Nuclear charge sits on packed sites one bond apart</a> (<code>conj:site-packed-charge</code>)</td>
 <td style="text-align:left"><code>QOU.Nuclear.OneDensityThreeReadings.OneDensity</code>, <code>QOU.Nuclear.CoulombSiteSum.SitePackedCharge</code></td>
 <td style="text-align:left">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>binding_one_density_octahedral</code></td>
+<td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-nuclear-density.md">Coulomb, shell term and Pauli ladder read one nuclear density</a> (<code>conj:one-nuclear-density</code>); <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/site-packed-charge.md">Nuclear charge sits on packed sites one bond apart</a> (<code>conj:site-packed-charge</code>)</td>
+<td style="text-align:left"><code>QOU.Nuclear.OneDensityThreeReadings.OneDensity</code>, <code>QOU.Nuclear.CoulombSiteSum.SitePackedCharge</code></td>
+<td style="text-align:left">the reading that every complete FCC octahedron carries a cell weight b rho^4 (Lean class OctahedralCellTerm)</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>mirror_coulomb_watson_fcc</code></td>
@@ -1930,6 +1936,15 @@
 <td style="text-align:right"><code>16.16%</code> / <code>16.55%</code> (signed <code>-4.3%</code> \(A \le 16\), <code>-17.5%</code> \(A &gt; 150\); the production strong part is short by about \(0.4\,E_C\), which the three-coefficient row hides; comparison column, production unchanged)</td>
 <td style="text-align:right"><code>1.65e+14</code></td>
 <td style="text-align:right"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-nuclear-density.md"><code>conj:one-nuclear-density</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/site-packed-charge.md"><code>conj:site-packed-charge</code></a></td>
+</tr>
+<tr>
+<td style="text-align:left">One density plus octahedral cells: the one-density row above, and every complete octahedron of the FCC complex carries \(b\,\rho_{q,1}^4\) times its capped vertex weight (no parameter; owner card 2026-12-07 &quot;Both, as Conditional rows&quot;; one-density row on the same set <code>16.16%</code>; production unchanged)</td>
+<td style="text-align:right"><code>2542</code></td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right"><code>7.90%</code> / <code>7.72%</code> (<code>7.46%</code> weighted; signed <code>+3.4%</code> \(A \le 16\), <code>-7.6%</code> \(A &gt; 150\))</td>
+<td style="text-align:right"><code>7.72e+13</code></td>
+<td style="text-align:right"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-nuclear-density.md"><code>conj:one-nuclear-density</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/site-packed-charge.md"><code>conj:site-packed-charge</code></a> (no paper conjecture yet for the reading that every complete FCC octahedron carries a cell weight b rho^4 (Lean class OctahedralCellTerm))</td>
 </tr>
 <tr>
 <td style="text-align:left">Ladder plus edge share: bond share (Markov parameter to the triangle-per-edge power) and the Pauli-ladder energy (domain \(A \ge 4\): the ladder step is untested at \(A \le 3\), where it gives ²H <code>+23.3</code> MeV; all \(A \ge 2\) gives <code>3.43%</code>; corpus Coulomb at its default cell; production on the same set <code>6.08%</code>, edge share alone <code>3.92%</code>)</td>
@@ -3512,7 +3527,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/scorecard-epistemic-status.witness.json"><code>computations/scorecard-epistemic-status.witness.json</code></a></td>
-<td style="text-align:right"><code>0d9834935eb9</code></td>
+<td style="text-align:right"><code>ebc472a57687</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§2, §3.1a, §3.2a, §3.3a, §3.4a, §3.7a–c (row labels)</td>
 </tr>
@@ -3569,6 +3584,12 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 <td style="text-align:right"><code>bf1d79d77654</code></td>
 <td style="text-align:left">Audit witness (<code>verified</code>)</td>
 <td style="text-align:left">§3.2c (one-density row, conditional)</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/probes/octahedral_cells/one-density-octahedral-row.witness.json"><code>computations/probes/octahedral_cells/one-density-octahedral-row.witness.json</code></a></td>
+<td style="text-align:right"><code>1f5428b62a85</code></td>
+<td style="text-align:left"><code>allPassed: true</code></td>
+<td style="text-align:left">§3.2c (one-density + octahedral row, conditional)</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/probes/ladder_plus_edge_share/ladder-plus-edge-share.witness.json"><code>computations/probes/ladder_plus_edge_share/ladder-plus-edge-share.witness.json</code></a></td>
