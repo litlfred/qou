@@ -1,4 +1,4 @@
-The idea is that part (i) needs nothing about nuclei. Any element of $H_A(q)$, however it was produced, reduces to a unique normal form once we have a complete Gröbner--Shirshov basis, and the normal-form words index a basis of the algebra. The sequential build only supplies the element to be reduced. Parts (ii)--(iv) are different in kind: they describe the shape of the particular elements the build produces, and we establish them only for the nuclei that were computed.
+The idea is that part (i) needs nothing about nuclei. Any element of $H_A(q)$, however it was produced, reduces to a unique normal form once we have a complete Gröbner--Shirshov basis, and the normal-form words index a basis of the algebra. The sequential build only supplies the element to be reduced. Part (ii) is different in kind: it describes the shape of the particular elements the build produces, and the statement makes it only for the nuclei that were computed.
 
 ## Construction
 
@@ -39,12 +39,8 @@ For the two doubly-even nuclei that were computed, $(p, n) = (2, 2)$ and $(3, 3)
 
 These histograms share the mirror symmetry of the Poincaré polynomial of the symmetric group, which counts permutations by length and is symmetric because multiplying by the longest permutation sends length $\ell$ to $L - \ell$. They are not equal to it. The Poincaré polynomial of $S_4$ has coefficients $1, 3, 5, 6, 5, 3, 1$ with sum $24$, while the $A = 4$ histogram $1, 3, 4, 3, 1$ sums to $12$: the support is a proper subset of $S_4$.
 
-We do not have an argument that the palindrome holds for every $p = n$, or that it fails for every $p \neq n$. A proof would need an involution on the support of $\mathcal{N}(p, p)$ that reverses length, presumably coming from the exchange of protons and neutrons, and we have not constructed one. Part (ii) is therefore established for $A = 4$ and $A = 6$ only.
-
-## Parts (iii) and (iv): dominant term and energy gap
-
-The ratios in (iii) and the energies in (iv) are values of the build at one fixed value of $q$ and fixed crossing coefficients, read off [Table 2](#tbl:shell-closure-normal-form-table2-data) and [Table 3](#tbl:shell-closure-normal-form-table3-data). They are numerical observations about those runs. Nothing in the argument for (i) predicts them, and we give no proof of them for symbolic $q$.
+This is all part (ii) asserts. A proof for every $p = n$ would need an involution on the support of $\mathcal{N}(p, p)$ that reverses length, presumably coming from the exchange of protons and neutrons; the statement leaves that case open.
 
 ## Relation to the optimal normal form
 
-The raw normal form of part (i) can have up to $A!$ terms. The refinement that quotients by the adjacency and chain-collapse ideals and leaves exactly $A$ terms in the valley of stability is a separate result, the [optimal normal form](#thm:optimal-normal-form-valley), and is proved there. $\square$
+The raw normal form of part (i) can have up to $A!$ terms. The refinement that quotients by the adjacency and chain-collapse ideals and leaves exactly $A$ terms in the valley of stability is treated separately in the [optimal normal form](#thm:optimal-normal-form-valley). $\square$

@@ -113,7 +113,7 @@ theorem haltsObserved_of_halts (P : S) (h : sys.Halts P) : sys.HaltsObserved P :
     decreases off the normal form on a forward-invariant cone `C`, every element
     of `C` halts. The *open* content of both q-Collatz and P-vs-NP is precisely
     the existence of such a descent for their filtration. -/
-theorem halts_of_len_descent (C : S → Prop)
+theorem halts_of_len_descent [DecidableEq S] (C : S → Prop)
     (hfwd : ∀ x, C x → x ≠ sys.normalForm → C (sys.step x))
     (hdesc : ∀ x, C x → x ≠ sys.normalForm → sys.len (sys.step x) < sys.len x) :
     ∀ x, C x → sys.Halts x :=
@@ -220,7 +220,7 @@ directly to the other. -/
     The two open walls share one missing ingredient — a controlled descent on
     the Skein filtration; P-vs-NP is the same descent with the *polynomial-rate*
     refinement added. -/
-theorem regular_and_halts_of_len_orbit_descent (P : S)
+theorem regular_and_halts_of_len_orbit_descent [DecidableEq S] (P : S)
     (hmono : ∀ k : ℕ, sys.len (sys.step^[k + 1] P) ≤ sys.len (sys.step^[k] P))
     (hstrict : ∀ k : ℕ, sys.step^[k] P ≠ sys.normalForm →
         sys.len (sys.step^[k + 1] P) < sys.len (sys.step^[k] P)) :

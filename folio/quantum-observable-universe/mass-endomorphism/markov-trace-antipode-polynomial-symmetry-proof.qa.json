@@ -281,6 +281,40 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: first-person to impersonal voice only. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: (S↔P column of prop:markov-trace-antipode-polynomial-symmetry row) Lean (sibling) proves exactly q²⁰p(1/q) = −p(q) for the stated p (also checked in sympy). The statement additionally says p/(12q¹⁰) *is* tr_M(B_p) and \"equivalently\" tr_M(B_p)(1/q) = −tr_M(B_p)(q); neither is encoded, and it is false for the canonical trace: under convention D, tr_M(σ₁⁷σ₂⁴) = (q⁸+q⁴−q²+1)(q¹⁴+…−1)/(q⁷(q²+1)²) = 1.88432 at q₀, while p/(12q¹⁰) = 0.43313 at q₀, and the D trace is not anti-symmetric (tr(1/q)+tr(q) ≠ 0, sympy). prop:markov-trace-axiomatic-closed-form's own ts note says the anti-reciprocity \"does not hold, in convention C or D\". Proof covers only the polynomial identity. \"Categorical interpretation\" is wrong: H_n(q) is not a Hopf algebra with S(σᵢ)=σᵢ⁻¹ (σ group-like is incompatible with σ²=hσ+1: Δ(σ²)=σ²⊗σ² ≠ hσ⊗σ+1⊗1). Contains a \"Generalization conjecture\" inside a proposition"
+      },
+      {
+        "field_hash": {
+          "md": "c0a138f7532c",
+          "ts": "d01053c1a844"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:20:19.000Z",
+        "reviewed_sha": "0fcce86eb4d04df025e01c1fefc7ab8eda332804",
+        "evidence": "The proof correctly establishes only the polynomial identity q^20 p(1/q) = -p(q) (re-checked by hand: degree pairs (0,20), (2,18), (8,12)). The statement's further claims cannot be proved because they are false or unsupported: tr_M(B_p) = p(q)/(12 q^10) does not match the convention-D trace of σ1^7σ2^4 (prop:markov-trace-axiomatic-closed-form, denominator q^7(q^2+1)^2), so the 'equivalently tr_M(1/q) = -tr_M(q)' line has a false premise; H_n(q) is not a Hopf algebra with S(σ_i) = σ_i^-1 (group-like σ contradicts σ^2 = hσ + 1); a 'Generalization conjecture' sits inside a proposition. Statement change needed (owner card): restrict to the polynomial identity or name the trace convention/word it describes."
+      },
+      {
+        "field_hash": {
+          "md": "7ec131c1147d",
+          "ts": "c8e9d1c26219"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:49:46.000Z",
+        "reviewed_sha": "feb904e0c74fe834e3e142e14e20ca8c1c13ffd5",
+        "evidence": "Proof matches the restricted statement: q^20 p(1/q) reverses the coefficient list, and the three exchanged degree pairs (0,20),(2,18),(8,12) carry opposite coefficients; agrees with the Lean theorem (coefficient expansion closed by ring). No trace or Hopf claim remains."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1189,7 +1223,7 @@
           "in_degree": 0,
           "cone_size": 157,
           "depth": 32,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

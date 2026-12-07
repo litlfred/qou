@@ -80,7 +80,7 @@ theorem writhe_append (v w : BraidWord n) :
 /-- **The number of closure components.** Orbits of `closurePerm`: each
 nontrivial cycle is one component, and each fixed point is a component of its
 own (a strand that closes up alone). -/
-noncomputable def components (w : BraidWord n) : ℕ :=
+def components (w : BraidWord n) : ℕ :=
   (closurePerm w).cycleType.card + (n - (closurePerm w).support.card)
 
 /-- The identity braid closes to `n` disjoint circles — the `n`-component
@@ -647,7 +647,7 @@ cycleLen f p` bridge across a `DecidableRel` instance divergence. That bridge is
 now proved (`cycleLen_inv`, below), but phrasing every part of the traversal in
 the *same* permutation is still the better fix: it removes the need for the
 bridge rather than paying for it. -/
-noncomputable def stepPerm (w : BraidWord n) : Equiv.Perm (Fin n) :=
+def stepPerm (w : BraidWord n) : Equiv.Perm (Fin n) :=
   (closurePerm w)⁻¹
 
 @[simp] theorem stepPerm_apply (w : BraidWord n) (p : Fin n) :
@@ -694,7 +694,7 @@ This is the hypothesis the MFW base case is about, and it is now a definition
 rather than a research question: `verdictsFor` is well posed because the
 traversal is ordered (`exists_leader` + `leader_unique`) and because each
 crossing contributes exactly two entries (`card_involved`). -/
-noncomputable def Descending (w : BraidWord n) : Prop :=
+def Descending (w : BraidWord n) : Prop :=
   ∀ k, k < w.length → (verdictsFor w k).head? = some true
 
 /-- The identity braid is descending — vacuously, having no crossings. Recorded

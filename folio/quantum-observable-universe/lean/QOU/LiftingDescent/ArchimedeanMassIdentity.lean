@@ -61,7 +61,7 @@ structure ArchimedeanMassIdentity (M : Type*) extends MassIdentity ℝ M where
     0 ≤ connectionGradient p * leviCurvatureCoupling p
 
 /-- **Corollary (ℂ mass identity).**
-    LaTeX: `\label{cor:mass-identity-C}` -/
+    LaTeX: `\label{def:mass-identity-C}` -/
 structure MassIdentityC (M : Type*) extends ArchimedeanMassIdentity M where
   cqou : CQuantumObservableUniverse
   base_eq : cqou.M = M

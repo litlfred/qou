@@ -16,4 +16,4 @@ the second equality being Step 1. An unfolding through several levels is a compo
 
 **Step 3. Trace-class invariants.** A trace-class invariant $\mathcal{F}$ is one whose value on a confined particle is a function of the Markov trace of its normal form. Equal traces therefore give equal values, $\mathcal{F}(P) = \mathcal{F}(P^{\uparrow})$, and computing $\mathcal{F}$ at the coarsest admissible level loses nothing. $\square$
 
-The argument uses only the inclusion $\iota$ and the uniqueness of the Markov trace, so the equality holds for every unfolding morphism; the coverage condition $k_{\max}(P, q) \le n_0$ singles out the coarsest level at which the particle is defined, and the trace equality itself does not depend on it.
+The argument uses only the inclusion $\iota$ and the uniqueness of the Markov trace, so the equality holds for every unfolding morphism. The coverage condition $k_{\max}(P, q, n) \le n$ enters only to say which level is the coarsest admissible one; the trace equality itself does not depend on it.

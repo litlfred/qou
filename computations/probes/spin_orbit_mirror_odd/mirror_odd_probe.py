@@ -1,5 +1,6 @@
 """See PREREGISTRATION.md. mpmath only."""
 import sys, json
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 from pathlib import Path
 from mpmath import mp
 H = Path(__file__).resolve().parent
@@ -13,4 +14,4 @@ for cn, C in (("t", t), ("s", s), ("2t", 2 * t), ("2s", 2 * s)):
         h, cl = W.score(W.levels(C, D))
         out[f"C={cn},D={dn}"] = dict(C=mp.nstr(C, 8), D=mp.nstr(D, 8), hits=h, closures=cl)
         print(f"C={cn},D={dn}", mp.nstr(C, 6), mp.nstr(D, 6), h, cl)
-(H / "result.json").write_text(json.dumps(out, indent=1))
+_awj(H / "result.json", out, indent=1)

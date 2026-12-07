@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-frobenius-codim-universal",
     "papers/quantum-observable-universe/blocks/conj-knot-factor-frobenius-pairing",
-    "papers/quantum-observable-universe/blocks/prop-atomic-mass-gb-nf"
+    "papers/quantum-observable-universe/blocks/def-atomic-mass-gb-nf"
   ],
   "cites": [
     "references/kassel1995"

@@ -136,7 +136,7 @@ instance instOmegaModule
     actions are related by a factor of q.
 
     This is the operator-level content of `conj:pentagon-uv-commutation`
-    on the transient summand of the brane-tower descent involution
+    on the transient summand of the brane-tower descent projection
     (which projects out the descended `A_n` slot of `J^1(A_n)`,
     leaving only the `Ω¹(A_n)` slot — exactly where the bimodule
     relation lives).

@@ -74,7 +74,6 @@ theorem thetaEdgeLabels_card (G : Type*) [Fintype G] [DecidableEq G] :
 never changes the weight, the weight is constant on `C^L`. -/
 theorem const_of_perLoop_invariant {L : ℕ} {C : Type*} [DecidableEq C] (w : (Fin L → C) → ℝ)
     (hloc : ∀ x i c, w (Function.update x i c) = w x) (x y : Fin L → C) : w x = w y := by
-  classical
   have key : ∀ S : Finset (Fin L), w (fun i => if i ∈ S then y i else x i) = w x := by
     intro S
     induction S using Finset.induction_on with

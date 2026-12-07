@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Primitive Markov-trace axioms (M1–M4 from Jones 1985 and Wenzl 1988)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-chain-convergence-mechanisms"
+    "papers/quantum-observable-universe/blocks/rem-categorical-chain-convergence-mechanisms"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-markov-trace-frobenius-selection",
   "cites": [
