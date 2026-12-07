@@ -30,7 +30,7 @@
     "h-expansion",
     "wenzl-weights"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.borromean_h4_numeric_factorisation",
+  "leanRef": "qou:QOU.MassTheory.Backing.BorromeanH4CategoricalDerivation.borromean_h4_categorical_derivation",
   "text": "borromean-h4-categorical-derivation.md",
   "leanSource": "borromean-h4-categorical-derivation.lean",
   "provenance": "authored"

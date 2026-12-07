@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a47761ba8e9f",
+          "ts": "997eb1927140",
+          "lean": "d5e8b133ae8e",
+          "lean_statement": "f6d4490cc2df"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:31:55.566Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Ref proves only item 3 (span second differences under the stated degree laws). Items 1 and 3 are proved in NucleonColourTowerRecurrence.lean, but item 2 encodes the five cleared J_1 polynomials as defs (clearedJ1WordA..F) without deriving them from the 3-braid closures, and the closing paragraph is computational/cited."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:31:55.566Z"
+}

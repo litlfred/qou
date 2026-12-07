@@ -31,7 +31,7 @@
     "acknowledged-cal-4",
     "non-smooth-in-q"
   ],
-  "leanRef": "qou:QOU.BraidKnot.lambdaA_qForm_eq_hForm",
+  "leanRef": "qou:QOU.MassTheory.Backing.LambdaScaleSubstrateForm.lambda_scale_substrate_form",
   "text": "lambda-scale-substrate-form.md",
   "leanSource": "lambda-scale-substrate-form.lean",
   "provenance": "authored"

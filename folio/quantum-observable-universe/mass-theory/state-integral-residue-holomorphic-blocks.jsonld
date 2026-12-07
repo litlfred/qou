@@ -35,7 +35,7 @@
     "figure-eight-knot",
     "q-pochhammer"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks.holomorphicBlockPairing_naStokes_invariant",
+  "leanRef": "qou:QOU.MassTheory.Backing.StateIntegralResidueBlocks.state_integral_residue_holomorphic_blocks",
   "text": "state-integral-residue-holomorphic-blocks.md",
   "provenance": "authored"
 }
