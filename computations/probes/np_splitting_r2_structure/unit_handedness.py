@@ -12,7 +12,9 @@ COMP = next(p for p in HERE.parents if p.name == "computations")
 sys.path.insert(0, str(COMP))
 import derived_masses as dm  # noqa: E402
 
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()
 q = sp.symbols("q", positive=True)
 P = q**12 - 3 * q**10 + 3 * q**8 - 5 * q**6 + 3 * q**4 - 3 * q**2 + 1
 t = -P / q**6

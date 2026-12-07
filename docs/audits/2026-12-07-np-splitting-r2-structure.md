@@ -3,8 +3,8 @@
 Thread "Fix the neutron–proton mass splitting". Scope (a), diagnostic: nothing wired, no scored row moves, no content block changes.
 Base: main `058e9ff70`, read with draft PR #12992 (owner ruling R2, 17:10Z: the N33 functional is `m_n − m_p`).
 Preregistration (pushed before the probe existed): `computations/probes/np_splitting_r2_structure/PREREGISTRATION.md`, commit `3586dbf7a`.
-Probe and output: `computations/probes/np_splitting_r2_structure/{probe.py,result.json}` (sympy exact; mpmath at 40 digits, proton pin q₀ = 1.10997858275138).
-Lean: `QOU/Nuclear/NPSplitR2Structure.lean` (lean-direct exit 0, no sorry, axioms ⊆ {propext, Classical.choice, Quot.sound}, no class, no measured value).
+Probe and output: `computations/probes/np_splitting_r2_structure/{probe.py,result.json}` (sympy exact; mpmath at `set_compute_dps()`, proton pin q₀ = 1.10997858275138).
+Lean: `QOU/Nuclear/NPSplitR2Structure.lean` (over a commutative ring, denominators cleared; lean-direct exit 0, no sorry, axioms ⊆ {propext, Classical.choice, Quot.sound}, no class, no measured value).
 CODATA `m_n − m_p = 1.29333205 MeV` is the comparison target only. Scored R2 cell: `0.948344 MeV` (−26.7 %), so `F_need = 1.363779`.
 
 ## Literature and corpus first
@@ -22,8 +22,8 @@ CODATA `m_n − m_p = 1.29333205 MeV` is the comparison target only. Scored R2 c
 
 | id | result |
 |---|---|
-| T0 | **Holds.** The plain trace of `V³` on either nucleon weight space is `t = −P/q⁶`, bar-invariant, `t(1) = 3`. The preregistration wrote `P/q⁶`; the sign is `−`, which makes `t` positive near `q = 1`. Then exactly `(m_n − m_p)/m_e = (t/3)·(q² + q⁻²)·q⁻¹·q²/(2q − 1)`. The residual against `derived_masses` at q₀ is 2.3e−41. Lean `cell_eq`, `t_bar`, `t_one`. |
-| T1 | **Holds.** Value at `q = 1`: `2` (Lean `cellReg_one`). |
+| T0 | **Holds.** The plain trace of `V³` on either nucleon weight space is `t = −P/q⁶`, bar-invariant, `t(1) = 3`. The preregistration wrote `P/q⁶`; the sign is `−`, which makes `t` positive near `q = 1`. Then exactly `(m_n − m_p)/m_e = (t/3)·(q² + q⁻²)·q⁻¹·q²/(2q − 1)`. The residual against `derived_masses` at q₀ is 2.3e−41. Lean `cell_eq`, `P_palindromic`, `P_one`. |
+| T1 | **Holds.** Value at `q = 1`: `2` (Lean `cell_one`). |
 | T2 | **Holds.** `q^k + q^{−k} − 2 = (q − 1)²(Σ_{i<k} qⁱ)² q^{−k}` (Lean `sym_second_order`). Any factor built from bar-invariant pieces that is 1 at `q = 1` differs from 1 only at second order in `q − 1`. |
 | T3 | **0 hits of 96** within 1 %. Largest `|ln F|` is 0.215 (needs the extreme exponents ±3), against `ln F_need = 0.310`. |
 | T4 | **Holds.** Pivotal trace over pivotal dimension, per sector, gives the zero split (Lean `quantumPerState_split_zero`). |

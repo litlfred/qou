@@ -17,7 +17,9 @@ sys.path.insert(0, str(COMP))
 import derived_masses as dm  # noqa: E402
 from qbeta import qbeta_e0  # noqa: E402
 
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()
 q = sp.symbols("q", positive=True)
 out = {}
 
