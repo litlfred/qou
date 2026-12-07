@@ -1,23 +1,5 @@
-**Proof sketch.** The finiteness of the number of irreducible summands of $V^{\otimes n}$ is proved by semisimplicity; the collapse itself is not, since it requires a definition of the path-integral measure $\mathcal{D}\phi$ on paths valued in $V_{\mathrm{phys}}$ and a proof that this measure is supported on, and factors through, the irreducible summands $V_\lambda \otimes S_\lambda$.
+**Proof sketch.** The lemma has two parts of different standing. The finiteness of the sum is a theorem about the Hecke algebra; the collapse of the path integral onto that sum is not proved here, because it needs a measure $\mathcal{D}\phi$ that the corpus does not define.
 
-In Feynman's formulation, the transition amplitude between initial state
-$|\psi_i\rangle$ and final state $|\psi_f\rangle$ is
+**Finiteness.** At $q$ not a root of unity, $H_n(R, q)$ is semisimple, so $V^{\otimes n}$ decomposes as a finite direct sum $\bigoplus_\lambda V_\lambda \otimes S_\lambda$ over partitions $\lambda \vdash n$, with $V_\lambda$ nonzero only for at most two rows. There are at most $\lfloor n/2 \rfloor + 1$ such $\lambda$, so any quantity defined summand by summand on $V^{\otimes n}$ is a finite sum and needs no regularisation.
 
-$$
-  \langle\psi_f|\psi_i\rangle
-  =
-  \int \mathcal{D}\phi\,e^{iS[\phi]/\hbar},
-$$
-
-where the integral runs over all paths in configuration space.  Now
-suppose that $V_{\mathrm{phys}} = \varinjlim V^{\otimes n}$ admits
-the complete eigenbasis from
-([eigenbasis decomposition](#lem:feynman-eigenbasis-decomposition)).
-Then every path $\phi$ factors
-through a unique irreducible summand $V_\lambda \otimes S_\lambda$,
-and the continuum integral collapses to a finite weighted sum over
-irreducible summands.
-
-No regularisation is needed: the sum has finitely many terms because
-$V^{\otimes n}$ has finitely many irreducible summands (semisimplicity
-of $H_n(R, q)$ at non-root-of-unity $q$).  $\square$
+**The collapse.** In Feynman's formulation the amplitude is $\int \mathcal{D}\phi\, e^{iS[\phi]/\hbar}$, an integral over paths valued in $V_{\mathrm{phys}} = \varinjlim V^{\otimes n}$. To reduce it to the finite sum above one would need a measure on such paths together with a proof that it is supported on, and factors through, the summands $V_\lambda \otimes S_\lambda$ of the [eigenbasis decomposition](#lem:feynman-eigenbasis-decomposition). Neither is available, so the collapse is an interpretation of the finite sum rather than a consequence of the finiteness. Where the corpus uses the eigenbasis amplitude, it takes the weighted block sum as the definition, as in the [Markov identification](#lem:feynman-markov-identification), and no path-integral input enters. $\square$

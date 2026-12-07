@@ -612,7 +612,7 @@
           "in_degree": 0,
           "cone_size": 12,
           "depth": 8,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -938,6 +938,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "feynman-trace-collapse-proof.md:15-18 'every path φ factors through a unique irreducible summand V_λ⊗S_λ, and the continuum integral collapses' (no definition, non sequitur)",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: exposition"
+      },
+      {
+        "field_hash": {
+          "md": "c4a38351da27",
+          "ts": "36d693f6f0aa"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:18:23.000Z",
+        "reviewed_sha": "e9e844841b80df5e2f5415ec24a2af4263db9857",
+        "evidence": "Gap is in the statement and needs new mathematics: the collapse of the Feynman integral onto the summands V_lambda (x) S_lambda requires a path measure D(phi) on V_phys-valued paths and a support/factorisation theorem, neither defined in the corpus. The proof now proves only the finiteness (semisimplicity, at most floor(n/2)+1 two-row summands; matches Lean trace_collapse, a partition-count bound) and says plainly that the collapse is not proved; the former unsupported 'every path factors through a unique summand' sentence is removed. Owner: restate the lemma as finiteness plus a definition (as lem:feynman-markov-identification does), or reclassify the collapse to a remark."
       }
     ],
     "da-lean-narrative-divergence": [
