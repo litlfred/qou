@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of the admissible ordering extends through the jet tower",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility"
+    "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility",
+    "papers/quantum-observable-universe/blocks/prop-jet-prolongation"
   ],
   "text": "ordering-jet-compatibility-proof.md",
   "provenance": "authored"

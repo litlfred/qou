@@ -1,4 +1,4 @@
-The [motivic perpetual obstruction theorem](#thm:motivic-perpetual-obstruction)
+The [motivic perpetual obstruction conjecture, Euler form](#conj:motivic-perpetual-obstruction-euler)
 asserts that the :refterm[aether]{#aether}'s :refterm[motivic Galois character]{#motivic-galois-character} is non-trivial at
 every finite place $p \nmid \chi(A)$, so the obstruction $\kappa_n$ is
 non-trivial at every Kummer level $n \nmid \chi(A)$, an infinite

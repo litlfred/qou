@@ -49,6 +49,7 @@ export default chapter({
         // qualifications — the finite-q gradient/Reeb mixing, and the
         // share-versus-total reading of the two Planck lengths.
         "reeb-coefficient-is-hbar-q",
+        "reeb-coefficient-is-hbar-q-proof",
         "connes-distance-not-reeb-step-count",
         "planck-length-share-vs-total",
       ],
@@ -144,6 +145,7 @@ section({
         "q-game-of-life-interpretation",
         "substrate-computation",
         "reeb-turing-completeness-classical",
+        "reeb-turing-completeness-classical-proof",
         "quantum-computational-universality",
         "skein-turing-machine",
         "reeb-turing-completeness",
@@ -157,7 +159,6 @@ section({
         "computational-horizon",
         "computational-horizon-remark",
         "p-bandwidth-bound",
-        "p-bandwidth-bound-proof",
         "p-bandwidth-interpretation",
         "polynomial-observable-subcategory",
         "polynomial-observable-subcategory-remark",
@@ -170,6 +171,7 @@ section({
         "jvw-tractable-orders",
         "jvw-tractable-orders-proof",
         "geometry-of-incompleteness",
+        "geometry-of-incompleteness-proof",
       ],
     }),
     section({
@@ -240,8 +242,10 @@ section({
         "van-der-waals-hopf-channel",
         "van-der-waals-hopf-channel-remark",
         "hopf-link-symmetric-decomposition",
+        "hopf-link-symmetric-decomposition-proof",
         "hopf-link-symmetric-decomposition-van-der-waals-reading",
         "vdw-pskew-isolation",
+        "vdw-pskew-isolation-proof",
         "vdw-pskew-isolation-interpretation",
         "molecular-hbond-phase-transition",
       ],

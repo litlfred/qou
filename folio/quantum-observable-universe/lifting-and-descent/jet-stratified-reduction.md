@@ -12,7 +12,7 @@ The **jet-stratified reduction algorithm** exploits two
 structural features of the jet tower to reduce the cost of
 verifying and applying the GS basis at level $n+1$:
 
-1. **Descended/transient splitting.** The descent involution
+1. **Descended/transient splitting.** The descent projection
    $\hat{\tau}_n$ classifies each relation in $\Sigma_{n+1}$ as
    *descended* (inherited from level $n$) or *transient* (new at
    level $n+1$).  Descended $S$-polynomials are already resolved.

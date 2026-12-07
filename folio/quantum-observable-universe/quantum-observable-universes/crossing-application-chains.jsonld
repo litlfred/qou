@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-crossing-application-chains"
+  ],
   "tags": [
     "arrow-of-time",
     "well-ordering",

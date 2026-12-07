@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:aether-massive-regime",
+  proofs: ["prf:aether-massive-regime"],
   renamedFrom: ["prop:substrate-massive-regime"],
   lean: { ref: "qou:QOU.Confinement.TLIsXXZChain" },
   title:

@@ -15,7 +15,7 @@
   "title": "The geometry of incompleteness: a Turing-complete QOU has a nonempty horizon",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-computational-boundary",
-    "papers/quantum-observable-universe/blocks/prop-p-bandwidth-bound"
+    "papers/quantum-observable-universe/blocks/def-information-bandwidth"
   ],
   "tags": [
     "incompleteness",

@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines",
     "papers/quantum-observable-universe/blocks/thm-state-integral-residue-holomorphic-blocks"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-huygens-abel-catalan-period-bridge"
+  ],
   "cites": [
     "references/huygens1673",
     "references/abel1823",

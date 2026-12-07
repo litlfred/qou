@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-recursive-atom-knot-atlas",
+  "@id": "papers/quantum-observable-universe/blocks/def-recursive-atom-knot-atlas",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "prop:recursive-atom-knot-atlas",
-  "kind": "proposition",
+  "label": "def:recursive-atom-knot-atlas",
+  "kind": "definition",
   "title": "Recursive atom-knot atlas at $q_0$ — particles to atoms via Markov-NF braids and hyperbolic-knot closures",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-confined-particle",
@@ -33,6 +33,9 @@
     "markov-closure",
     "hyperbolic-knot",
     "appendix"
+  ],
+  "defines": [
+    "recursive-atom-knot-atlas"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.atomKnotAtlas",
   "text": "recursive-atom-knot-atlas.md",
