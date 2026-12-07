@@ -1,17 +1,13 @@
-This proof is conditional on two inputs about the canonical ladder, both
-taken as hypotheses: (H2) its $N = 2$ correction is the factor
-$1 - b(q)^2\hbar_q^4$, and (H3) its $N = 3$ coefficient has, in the
-:refterm[classical limit]{#classical-limit-functor}, the value of the
-Jones polynomial of the Hopf link at $q = 1$. Neither is derived here.
-Given them, the argument is short: each hypothesis pins one coefficient
-to an integer at $q = 1$, and the coefficients are determined by the
-Habiro element, so a candidate with different integers cannot be the
-one that generates the ladder.
+The proposition's hypotheses (H2) and (H3) each pin one coefficient of
+the canonical ladder to an integer at $q = 1$: (H2) fixes $c_2$, and (H3)
+reduces $c_3$ to a value of the Jones polynomial. Since the coefficients
+are determined by the Habiro element, a candidate with different integers
+cannot be the one that generates the ladder.
 
 **Setting.** A candidate Habiro element $F(q)$ for the
 $\mathfrak{Q}_\beta$ precision ladder generates coefficient functions
 $c_k(q)$ through its $q$-difference kernel
-([$c_k$ recursion](q-beta-c-k-recursion-from-habiro-q-difference.md)),
+([$c_k$ recursion](#prop:q-beta-c-k-recursion-from-habiro-q-difference)),
 and the ladder correction is
 $\prod_{k \ge 2}\bigl(1 + c_k(q)\,u^k\bigr)$ in the ladder variable
 $u = b(q)\,\hbar_q^2$.
@@ -19,7 +15,7 @@ $u = b(q)\,\hbar_q^2$.
 **Step 1: the $c_2$ anchor.** Since $u = b\hbar_q^2$, the factor in (H2)
 is $1 - b^2\hbar_q^4 = 1 - u^2$. Comparing with $1 + c_2 u^2$ gives
 $c_2(q) = -1$ for every $q$, over any commutative ring
-([$c_2$ structural identity](q-beta-c-2-eq-neg-one-structural.md)).
+([$c_2$ structural identity](#prop:q-beta-c-2-eq-neg-one-structural)).
 A constant function has that constant as its limit, so
 $\lim_{q \to 1} c_2(q) = -1$.
 
