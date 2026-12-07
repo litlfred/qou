@@ -9,6 +9,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["def:crossing-energy"],
+  proofs: ["prf:brunnian-binding-channel"],
   cites: ["kassel1995"],
   tags: [
     "binding",

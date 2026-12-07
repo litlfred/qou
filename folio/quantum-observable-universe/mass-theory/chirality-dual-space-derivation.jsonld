@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-chirality-writhe-ribbon-derivation"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-chirality-dual-space-derivation"
+  ],
   "tags": [
     "chirality",
     "dual-space",

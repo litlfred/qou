@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/prop-cauchy-log-uniqueness"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-binding-functional-is-the-log"
+  ],
   "tags": [
     "binding-functional",
     "extensivity",

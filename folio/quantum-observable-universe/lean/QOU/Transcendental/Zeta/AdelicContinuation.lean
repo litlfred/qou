@@ -3,6 +3,8 @@ import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 import Mathlib.Analysis.MellinTransform
 import Mathlib.RingTheory.Polynomial.Pochhammer
+import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
+import Mathlib.Topology.Algebra.Polynomial
 
 /-!
 # The continuation of `ζ` and of `Γ` as one adelic statement over `ℚ`
@@ -22,6 +24,9 @@ about continuation, in one theorem:
   `(s)_n · Γ(s + n)⁻¹ = Γ(s)⁻¹`, with `(s)_n = s (s+1) ⋯ (s+n−1)` Mathlib's `ascPochhammer`,
   and `Γ⁻¹` is entire. This holds at every `s`, poles included: the continuation of `Γ` from
   `Re s > 0` to `ℂ` is this identity in the polynomial ring and nothing else. No fraction.
+* **(Γ-polar) the polar part in divided-power form.** `(−n)_n = (−1)^n n!`, and
+  `n! (s + n) Γ(s) → (−1)^n` as `s → −n`: the residue of `Γ` at `−n` is the divided power
+  `(−1)^n / n!`, stated without the fraction.
 * **(p) each finite local integral is a geometric series.** For a prime `p` and `0 < Re s`,
   the shells `p^k ℤ_p^×` contribute `(p^(−s))^k`; the sum `L` satisfies `(1 − p^(−s)) L = 1`.
 * **(𝔸) the global product, on `Re s > 1`.** `Λ(s) = Γ_ℝ(s) ζ(s)` and the Euler product
@@ -63,6 +68,10 @@ theorem adelic_continuation :
     -- (Γ) algebraic continuation of `Γ`
     (Differentiable ℂ fun s : ℂ => (Gamma s)⁻¹) ∧
     (∀ (s : ℂ) (n : ℕ), (ascPochhammer ℂ n).eval s * (Gamma (s + n))⁻¹ = (Gamma s)⁻¹) ∧
+    -- (Γ-polar) the polar part in divided-power form: `n! · Res_{s=−n} Γ = (−1)^n`
+    (∀ n : ℕ, (ascPochhammer ℂ n).eval (-(n : ℂ)) = (-1) ^ n * (n.factorial : ℂ) ∧
+      Tendsto (fun s : ℂ => (n.factorial : ℂ) * ((s + n) * Gamma s)) (𝓝[≠] (-(n : ℂ)))
+        (𝓝 ((-1) ^ n))) ∧
     -- (p) finite local integrals
     (∀ p : ℕ, p.Prime → ∀ s : ℂ, 0 < s.re →
       ∃ L : ℂ, HasSum (fun k : ℕ => ((p : ℂ) ^ (-s)) ^ k) L ∧ (1 - (p : ℂ) ^ (-s)) * L = 1) ∧
@@ -118,7 +127,74 @@ theorem adelic_continuation :
       rw [this, norm_one] at hlt
       exact lt_irrefl _ hlt
     exact mul_inv_cancel₀ hne
-  refine ⟨hInf, differentiable_one_div_Gamma, hΓ, hp, fun s hs => ⟨?_, ?_⟩,
+  have hPN : ∀ n : ℕ, (ascPochhammer ℂ n).eval (-(n : ℂ)) = (-1) ^ n * (n.factorial : ℂ) := by
+    intro n
+    rw [ascPochhammer_eval_neg_eq_descPochhammer, descPochhammer_eval_eq_descFactorial,
+      Nat.descFactorial_self]
+  have hGA : ∀ {s : ℂ} (n : ℕ), (∀ k < n, s + k ≠ 0) →
+      Gamma (s + n) = (ascPochhammer ℂ n).eval s * Gamma s := by
+    intro s n hs
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [ascPochhammer_succ_eval, Nat.cast_succ, ← add_assoc,
+        Gamma_add_one _ (hs n (Nat.lt_succ_self n)), ih (fun k hk => hs k (Nat.lt_succ_of_lt hk))]
+      ring
+  have hPol : ∀ n : ℕ, Tendsto (fun s : ℂ => (n.factorial : ℂ) * ((s + n) * Gamma s))
+      (𝓝[≠] (-(n : ℂ))) (𝓝 ((-1) ^ n)) := by
+    intro n
+    have hP : (ascPochhammer ℂ n).eval (-(n : ℂ)) ≠ 0 := by
+      rw [hPN n]
+      exact mul_ne_zero (pow_ne_zero _ (by norm_num)) (by exact_mod_cast Nat.factorial_ne_zero n)
+    -- `z = s + n` maps the punctured neighbourhood of `-n` to that of `0`
+    have hmap : Tendsto (fun s : ℂ => s + n) (𝓝[≠] (-(n : ℂ))) (𝓝[≠] 0) := by
+      refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
+      · have : Tendsto (fun s : ℂ => s + n) (𝓝 (-(n : ℂ))) (𝓝 (-(n : ℂ) + n)) :=
+          (continuous_id.add continuous_const).tendsto _
+        simpa using this.mono_left nhdsWithin_le_nhds
+      · filter_upwards [self_mem_nhdsWithin] with s hs
+        rw [Set.mem_compl_singleton_iff] at hs ⊢
+        intro h
+        exact hs (by linear_combination h)
+    have hZ := tendsto_self_mul_Gamma_nhds_zero.comp hmap
+    have hPc : Tendsto (fun s : ℂ => ((ascPochhammer ℂ n).eval s)⁻¹) (𝓝[≠] (-(n : ℂ)))
+        (𝓝 (((ascPochhammer ℂ n).eval (-(n : ℂ)))⁻¹)) :=
+      (((ascPochhammer ℂ n).continuous.tendsto _).inv₀ hP).mono_left nhdsWithin_le_nhds
+    have hlim := (hZ.mul hPc).const_mul (n.factorial : ℂ)
+    have hval : (n.factorial : ℂ) * (1 * ((ascPochhammer ℂ n).eval (-(n : ℂ)))⁻¹) = (-1) ^ n := by
+      rw [hPN n, one_mul, mul_inv, ← mul_assoc, mul_comm (n.factorial : ℂ),
+        mul_assoc, mul_inv_cancel₀ (by exact_mod_cast Nat.factorial_ne_zero n), mul_one,
+        ← inv_pow, inv_neg, inv_one]
+    rw [hval] at hlim
+    refine hlim.congr' ?_
+    -- eventually `s + k ≠ 0` for `k < n`, so `Γ(s+n) = (s)_n Γ(s)` and `(s)_n ≠ 0`
+    have hball : Metric.ball (-(n : ℂ)) 1 ∈ 𝓝[≠] (-(n : ℂ)) :=
+      nhdsWithin_le_nhds (Metric.ball_mem_nhds _ one_pos)
+    filter_upwards [hball] with s hs
+    have hk : ∀ k < n, s + k ≠ 0 := by
+      intro k hk h
+      rw [Metric.mem_ball, dist_eq_norm] at hs
+      have e : s - -(n : ℂ) = ((n : ℂ) - k) := by linear_combination h
+      rw [e] at hs
+      have : (1 : ℝ) ≤ ‖((n : ℂ) - k)‖ := by
+        have hnk : ((n : ℂ) - k) = (((n - k : ℕ) : ℝ) : ℂ) := by
+          push_cast [Nat.cast_sub hk.le]; ring
+        rw [hnk, Complex.norm_real, Real.norm_natCast]
+        exact_mod_cast Nat.one_le_iff_ne_zero.2 (Nat.sub_ne_zero_of_lt hk)
+      linarith
+    have hPs : (ascPochhammer ℂ n).eval s ≠ 0 := by
+      have key : ∀ m ≤ n, (ascPochhammer ℂ m).eval s ≠ 0 := by
+        intro m hm
+        induction m with
+        | zero => simp
+        | succ m ih =>
+          rw [ascPochhammer_succ_eval]
+          exact mul_ne_zero (ih (by omega)) (hk m (by omega))
+      exact key n le_rfl
+    simp only [Function.comp_apply]
+    rw [hGA n hk]
+    field_simp
+  refine ⟨hInf, differentiable_one_div_Gamma, hΓ, fun n => ⟨hPN n, hPol n⟩, hp, fun s hs => ⟨?_, ?_⟩,
     differentiable_completedZeta₀, completedRiemannZeta₀_one_sub, fun s hs0 hs1 => ?_⟩
   · have h0 : s ≠ 0 := by rintro rfl; simp at hs; linarith
     rw [riemannZeta_def_of_ne_zero h0, mul_div_cancel₀ _

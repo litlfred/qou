@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-derived-atom",
     "papers/quantum-observable-universe/blocks/def-demand-profile"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-demand-stability"
+  ],
   "tags": [
     "stability",
     "demand",

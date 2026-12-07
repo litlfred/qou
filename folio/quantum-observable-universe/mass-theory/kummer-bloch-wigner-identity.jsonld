@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-flat-tetrahedron-zero-volume"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-kummer-bloch-wigner-identity"
+  ],
   "cites": [
     "references/milnor1982",
     "references/zagier1986"
