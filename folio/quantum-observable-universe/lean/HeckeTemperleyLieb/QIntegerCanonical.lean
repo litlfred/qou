@@ -264,9 +264,14 @@ them — in characteristic `2` the locus `{1, −1}` is a single point and the t
 forms coincide, so the distinction this module draws is a
 characteristic-`≠ 2` phenomenon. -/
 
-section ClassicalExtended
+section ClassicalExtendedRing
 
-variable {R : Type*} [Field R]
+/-! `qIntBalCl` and its two defining lemmas need no division: `qIntBal` is defined over a
+commutative ring (through `Ring.inverse`), and the guard is a decidable equality.  They are
+stated here over `[CommRing R]` (ring-first, AGENTS.md §7c), so a ring-level consumer can use
+the classical-extended form without a field step (bean `qou-k7rb` item 7). -/
+
+variable {R : Type*} [CommRing R]
 
 open scoped Classical in
 /-- **Classical-extended balanced q-integer**: `qIntBal` away from `q = 1`, and
@@ -274,23 +279,29 @@ its removable-singularity value `n` at `q = 1`. -/
 noncomputable def qIntBalCl (q : R) (n : ℕ) : R :=
   if q = 1 then (n : R) else qIntBal q n
 
-open scoped Classical in
-/-- **Classical-extended geometric q-integer** (the Jackson bracket): `qIntGeo`
-away from `q = 1`, and `n` at `q = 1`. -/
-noncomputable def qIntGeoCl (q : R) (n : ℕ) : R :=
-  if q = 1 then (n : R) else qIntGeo q n
-
 @[simp] theorem qIntBalCl_one (n : ℕ) : qIntBalCl (1 : R) n = (n : R) := by
   simp [qIntBalCl]
-
-@[simp] theorem qIntGeoCl_one (n : ℕ) : qIntGeoCl (1 : R) n = (n : R) := by
-  simp [qIntGeoCl]
 
 /-- **Away from the singularity the guard is invisible** — the bridge a guarded
 site needs in order to reuse any unguarded `qIntBal` lemma. -/
 theorem qIntBalCl_of_ne_one {q : R} (h : q ≠ 1) (n : ℕ) :
     qIntBalCl q n = qIntBal q n := by
   simp [qIntBalCl, h]
+
+end ClassicalExtendedRing
+
+section ClassicalExtended
+
+variable {R : Type*} [Field R]
+
+open scoped Classical in
+/-- **Classical-extended geometric q-integer** (the Jackson bracket): `qIntGeo`
+away from `q = 1`, and `n` at `q = 1`. -/
+noncomputable def qIntGeoCl (q : R) (n : ℕ) : R :=
+  if q = 1 then (n : R) else qIntGeo q n
+
+@[simp] theorem qIntGeoCl_one (n : ℕ) : qIntGeoCl (1 : R) n = (n : R) := by
+  simp [qIntGeoCl]
 
 theorem qIntGeoCl_of_ne_one {q : R} (h : q ≠ 1) (n : ℕ) :
     qIntGeoCl q n = qIntGeo q n := by

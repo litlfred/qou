@@ -1,5 +1,4 @@
-import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
-import QOU.Core.QTwoPositive
+import QOU.Transcendental.MassTheory.HeatKernelQDeformations.QWalkInv
 
 /-!
 # Two q-deformations of the heat kernel and their leading coefficients
@@ -26,50 +25,18 @@ Comparison:
 * Inversion `q ↦ q⁻¹`: the q-walk coefficient is invariant (`qWalk_inv`); the corpus q-heat
   coefficient is not (`qHeat_inv` gives `q⁻²/(4π)`, which differs from `q²/(4π)` unless `q² = 1`).
 No measured value enters.
--/
 
+The earlier steps of this file are a chain of modules under `HeatKernelQDeformations/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 qHeat_inv
+-/
 set_option autoImplicit false
 
 namespace QOU.Archimedean
 namespace HeatKernelQDeformations
 
 open Real HeatKernelLeadingCoeffGaussian
-
-/-- Leading coefficient of the corpus q-heat kernel: `t / M(t/q²)`. -/
-noncomputable def qHeatLeadingCoeff (q t : ℝ) : ℝ := t / gaussMass (t / q ^ 2)
-
-/-- Leading coefficient of the q-walk kernel: `t / M([2]_q t / 2)`. -/
-noncomputable def qWalkLeadingCoeff (q t : ℝ) : ℝ := t / gaussMass (qTwo q * t / 2)
-
-/-- **Corpus q-heat: `a₀ = q²/(4π)`** for every `t > 0`. -/
-theorem qHeat_leadingCoeff_eq {q t : ℝ} (hq : q ≠ 0) (ht : 0 < t) :
-    qHeatLeadingCoeff q t = q ^ 2 / (4 * π) := by
-  unfold qHeatLeadingCoeff
-  rw [gaussMass_eq _ (by positivity)]
-  have : π ≠ 0 := pi_ne_zero
-  field_simp
-
-/-- **q-walk: `a₀ = 1/(2π[2]_q)`** for every `t > 0`. -/
-theorem qWalk_leadingCoeff_eq {q t : ℝ} (hq : 0 < q) (ht : 0 < t) :
-    qWalkLeadingCoeff q t = 1 / (2 * π * qTwo q) := by
-  have h2 := qTwo_pos hq
-  unfold qWalkLeadingCoeff
-  rw [gaussMass_eq _ (by positivity)]
-  have : π ≠ 0 := pi_ne_zero
-  field_simp
-  ring
-
-theorem qHeat_at_one {t : ℝ} (ht : 0 < t) : qHeatLeadingCoeff 1 t = 1 / (4 * π) := by
-  rw [qHeat_leadingCoeff_eq one_ne_zero ht]; norm_num
-
-theorem qWalk_at_one {t : ℝ} (ht : 0 < t) : qWalkLeadingCoeff 1 t = 1 / (4 * π) := by
-  rw [qWalk_leadingCoeff_eq one_pos ht, qTwo]; norm_num; ring
-
-/-- **The q-walk coefficient is bar-invariant.** -/
-theorem qWalk_inv {q t : ℝ} (hq : 0 < q) (ht : 0 < t) :
-    qWalkLeadingCoeff q⁻¹ t = qWalkLeadingCoeff q t := by
-  rw [qWalk_leadingCoeff_eq (inv_pos.mpr hq) ht, qWalk_leadingCoeff_eq hq ht, qTwo, qTwo,
-    inv_inv, add_comm]
 
 /-- **The corpus q-heat coefficient is not bar-invariant**: at `q⁻¹` it is `q⁻²/(4π)`, and it
 agrees with the value at `q` only when `q² = 1`. -/
