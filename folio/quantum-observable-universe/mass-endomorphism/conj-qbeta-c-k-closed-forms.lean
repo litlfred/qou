@@ -7,7 +7,7 @@ import Mathlib.Tactic
 **Closed-form conjectures for c_4, c_5, c_6, c_7 in the Q_β precision ladder.**
 
 The framework PROVES c_3 = J_Hopf(q=1) = -2 via 2-strand sub-braid
-extraction (`prop:q-beta-c3-hopf-three-fold-markov`, Fact 3). The
+extraction (`rem:q-beta-c3-hopf-three-fold-markov`, Fact 3). The
 higher rungs c_4..c_7 have empirical closed forms with sub-percent
 residuals but no first-principles categorical derivation.
 
@@ -102,16 +102,16 @@ class QBetaCKClosedForms where
 noncomputable def defaultQBetaCKClosedForms : QBetaCKClosedForms where
   c_3 := -2
   c_3_eq := rfl
-  -- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder § c_4 row
+  -- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder § c_4 row
   c_4 := fun q => -2 * (hoefsmitB q)^4
   c_4_closed_form := fun _ => rfl
-  -- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder § c_5 row
+  -- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder § c_5 row
   c_5 := fun q => -((hoefsmitB q)^2 + 1/2)
   c_5_closed_form := fun _ => rfl
-  -- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder § c_6 row
+  -- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder § c_6 row
   c_6 := fun q => (-2 : ℝ)^2 * (hoefsmitB q)^2
   c_6_closed_form := fun _ => rfl
-  -- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder § c_7 row
+  -- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder § c_7 row
   c_7 := (-2 : ℝ)^3
   c_7_closed_form := rfl
 

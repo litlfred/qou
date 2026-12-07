@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:q-plancherel-asymptotic-skeleton",
+export default conjecture({
+  label: "conj:q-plancherel-asymptotic-skeleton",
+  renamedFrom: ["prop:q-plancherel-asymptotic-skeleton"],
   title:
     "Asymptotic skeleton of the q-Plancherel measure $\\mathbb{M}_{n,q}$ — convergence on a continuous Young-diagram space",
   lean: {

@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-q-plancherel-asymptotic-skeleton",
+  "@id": "papers/quantum-observable-universe/blocks/conj-q-plancherel-asymptotic-skeleton",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:q-plancherel-asymptotic-skeleton",
-  "kind": "proposition",
+  "label": "conj:q-plancherel-asymptotic-skeleton",
+  "kind": "conjecture",
   "title": "Asymptotic skeleton of the q-Plancherel measure $\\mathbb{M}_{n,q}$ — convergence on a continuous Young-diagram space",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical",

@@ -331,7 +331,7 @@ theorem qcollatz_domain_not_forward_invariant {R : Type u} [CommRing R]
     bound; the paper's `⟨v_[2]⟩ ≥ 2` contact condition is the intended
     witness). It wires nothing: `μ` is a hypothesis, not supplied. -/
 theorem reaches_cycle_of_descent {Skein : Type u} [CommRing Skein]
-    [QCollatz Skein] (μ : Skein → ℕ)
+    [QCollatz Skein] [DecidableEq Skein] (μ : Skein → ℕ)
     (hclosed : ∀ P : Skein, QCollatz.pos P → P ≠ QCollatz.attractor →
       QCollatz.pos (QCollatz.C P))
     (hdesc : ∀ P : Skein, QCollatz.pos P → P ≠ QCollatz.attractor →
@@ -455,7 +455,7 @@ theorem qTwoDvd_oddBranch (P : Polynomial ℤ) (h : (X + 1) ∣ (P + 1)) :
     `ℕ`-measure, every `S`-element reaches `target`. This is
     `reaches_cycle_of_descent` with the cone abstracted, so it also applies to
     the domain-stable cone (where forward-invariance is free). -/
-theorem reaches_of_descent_of_forward {α : Type*} (f : α → α) (target : α)
+theorem reaches_of_descent_of_forward {α : Type*} [DecidableEq α] (f : α → α) (target : α)
     (S : α → Prop) (μ : α → ℕ)
     (hfwd : ∀ x, S x → x ≠ target → S (f x))
     (hdesc : ∀ x, S x → x ≠ target → μ (f x) < μ x) :
@@ -500,7 +500,7 @@ theorem QCollatz.domainStable_forward {Skein : Type u} [CommRing Skein]
     `reaches_cycle_of_descent` is discharged automatically — the open content
     is exactly the existence of the descent measure `μ`. -/
 theorem reaches_cycle_of_descent_domainStable {Skein : Type u} [CommRing Skein]
-    [QCollatz Skein] (μ : Skein → ℕ)
+    [QCollatz Skein] [DecidableEq Skein] (μ : Skein → ℕ)
     (hdesc : ∀ P : Skein, QCollatz.domainStable P → P ≠ QCollatz.attractor →
       μ (QCollatz.C P) < μ P) :
     ∀ P : Skein, QCollatz.domainStable P →

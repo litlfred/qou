@@ -21,7 +21,11 @@ named, irreducible inputs*, everything else proved:
   `bwS0` *is* the RT surgery per-label weight `S_{0λ}`. This is a **cited theorem** of quantum
   topology (Reshetikhin–Turaev 1991; Turaev 1994; the Kirby-move invariance that makes the surgery
   sum a manifold invariant), **not** formalisable here without the full ribbon-functor + Kirby
-  calculus (absent from Mathlib).
+  calculus (absent from Mathlib). For framed-unknot chains (lens spaces) the Kirby-move
+  behaviour of the surgery sum is proved in `KirbyModularChainSurgery` (blow-ups, slam-dunk,
+  killing property, from the modular relations; the SU(2)_k data is an instance), and the
+  linking-matrix side in `KirbyLinkingMatrix`; arbitrary framed links remain the named class
+  `QOU.BraidKnot.Kirby.RTKirbyInvariance`.
 * **(BW=Hecke)** that the Beasley–Witten localization category on `S³/2I` *is* the Hecke MTC — i.e.
   the modular `qDim` is the *Hecke* `d_q`. This is the **physics identification** (owner-gated
   Subgoal-2, #2503/#2524), foreclosed on the SU(2)`_k` sub-route (`Su2SchurWeylForeclosure`).

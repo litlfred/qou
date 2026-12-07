@@ -35,7 +35,7 @@ Induction along the 19-link derivation chain. At each step:
 
 The dimensional factors $m_e$ and $m_\pi$ enter only at the final
 reporting step
-([tower-binding-energy](#prop:tower-binding-energy)),
+([tower-binding-energy](#rem:tower-binding-energy)),
 multiplying the dimensionless tower expression to give a value in
 energy units. The composite functional is therefore
 $\mathfrak{m}(X) = m_e^a m_\pi^c \cdot Q_X(q_0)$ with

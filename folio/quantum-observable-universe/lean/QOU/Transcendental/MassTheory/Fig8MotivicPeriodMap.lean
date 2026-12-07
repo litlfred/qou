@@ -1,7 +1,4 @@
-import QOU.Core.WeightTwoPeriodEval
-import QOU.Core.WeightTwoMotivicLayer
-import QOU.Core.Fig8Li2Zeta6Motivic
-import QOU.Transcendental.MassTheory.Fig8SmallStatements
+import QOU.Transcendental.MassTheory.Fig8MotivicPeriodMap.PerLi2m
 
 /-!
 # The period map on the weight ≤ 2 motivic layer, and the 4₁ period conjecture
@@ -24,23 +21,15 @@ that is formal in an evaluation `ev : ℚ[L, f₂] → A` lives in
 * `exists_kernel_of_not_injective`: if the conjecture fails, `per` has a nonzero kernel element
   (and by `Fig8SmallStatements` one of some finite total degree).
 
-Archimedean step: T3 per_li2m
+The earlier steps of this file are a chain of modules under `Fig8MotivicPeriodMap/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 per_injective_iff
 -/
 
 namespace QOU.Archimedean.Fig8Motive
 
 open MvPolynomial QOU.Core.WeightTwoMotivicLayer
-
-/-- The real period map on `ℚ[L, f₂]`. -/
-noncomputable def per : MotAlg →ₐ[ℚ] ℝ := aeval (piWith QOU.Knot.FigureEightVolume.VOL_4_1)
-
-/-- The two generators' periods: `per L = π`, `per f₂ = Vol(4₁)`. -/
-theorem per_L_f₂ : per L = Real.pi ∧ per f₂ = QOU.Knot.FigureEightVolume.VOL_4_1 :=
-  ⟨by simp [per, L, piWith], by simp [per, f₂, piWith]⟩
-
-theorem per_li2m (c r : ℚ) :
-    per (li2m c r) = (c : ℝ) * QOU.Knot.FigureEightVolume.VOL_4_1 + (r : ℝ) * Real.pi ^ 2 := by
-  simpa using QOU.Core.WeightTwoPeriodEval.ev_li2m per per_L_f₂.1 per_L_f₂.2 c r
 
 /-- **The conjecture is injectivity of the period map.** -/
 theorem per_injective_iff : Function.Injective per ↔ Fig8PeriodConjecture := Iff.rfl

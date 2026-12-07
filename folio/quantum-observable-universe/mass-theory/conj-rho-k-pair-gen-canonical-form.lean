@@ -7,7 +7,7 @@ import Mathlib.Tactic
 # QOU.BraidKnot.RhoKPairGenCanonicalForm
 
 Conjectural canonical form of the pair-gen piece in the graded `ρ_K`
-expansion. Promotes `prop:rho-k-graded-expansion` §pair-gen "open work"
+expansion. Promotes `rem:rho-k-graded-expansion` §pair-gen "open work"
 section to an explicit conjecture per AGENTS.md §3b conjectural-
 propagation discipline.
 
@@ -17,7 +17,7 @@ six-term theorem's `T_3`), but its derivation as a leading-order
 expansion in `ℏ_q` is open.
 
 Ref: [leitner2026] conj:rho-k-pair-gen-canonical-form
-Ref: [leitner2026] prop:rho-k-graded-expansion
+Ref: [leitner2026] rem:rho-k-graded-expansion
 Ref: [leitner2026] def:q-dilogarithm
 Ref: [leitner2026] thm:knot-mass-formula-unified
 Ref: [leitner2026] docs/audits/2026-05-25-rho-k-dependent-conjectures-status.md
