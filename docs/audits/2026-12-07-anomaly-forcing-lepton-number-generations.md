@@ -1,0 +1,76 @@
+# Anomaly forcing: hypercharge, lepton number and generation count (audit rows 5 and 6)
+
+Date 2026-12-07. Beans `qou-kl39`, `qou-x4qm`, `qou-hlx7`. Source audit:
+`docs/coordination/2026-12-07-open-questions-literature-leads.md` rows 5 and 6 (PR #12636).
+Lean: `QOU/StandardModel/AnomalyInvertibleClassLeptonNumber.lean`. Probe and preregistration:
+`computations/probes/z16_lepton_number/` (preregistration committed first, in its own commit).
+No measured value enters any statement or proof.
+
+## 1. Corpus first (what already exists)
+
+| Already proved | File |
+|---|---|
+| Four perturbative conditions on one generation force `y_Q(1, −4, 2, −3, 6)`; a neutral lepton fixes `Y_Q = ±1/6` | `AnomalyFreeHyperchargeUniqueness.lean` |
+| Both halves of `Λ K⁵` are anomaly-free for any traceless charge | `OddExteriorAnomalyFreedom.lean` |
+| `ℤ/16` count: 16 with the singlet, 15 without; `N` generations without it cancel iff `16 ∣ N`; sign-blind | `HyperchargeZ16Count.lean` |
+| `ℤ/6` glue is a Witt-class isotropy; it fixes `Y_Q = ±1/6` and is sign-blind | `HyperchargeWittClass.lean` |
+| No ℤ-grading on the skein module can carry `L` | `LeptonNumberGradingObstruction.lean` |
+| Three generations, Conditional on null-homologous lepton components (N5 ladder T(2,2g)) | `prop:three-generations-even-ladder`, `EvenLadderEssentialCurves.lean` |
+
+Gaps before this audit: no statement of anomaly freedom as one class the axioms could imply; the
+`B − L` column of `HyperchargeZ16Count` was a named choice; no state → `L` map; the generation row
+of `sm-open-problems` still describes the retired odd-winding route (N39).
+
+## 2. Literature
+
+| Source | What it gives | Held? |
+|---|---|---|
+| Geng–Marshak, PRD 39 (1989) 693; Minahan–Ramond–Warner, PRD 41 (1990) 715 | One generation's hypercharges from anomaly freedom (already proved in the corpus) | no |
+| Lohitsiri–Tong, SciPost Phys. 8 (2020) 009, arXiv:1907.00514 | Hypercharge quantisation as a Diophantine problem | no |
+| Freed–Hopkins, Geom. Topol. 25 (2021) 1165, arXiv:1604.06527 | Anomaly = class of a reflection-positive invertible theory; additive under stacking | no |
+| García-Etxebarria–Montero, JHEP 08 (2019) 003, arXiv:1808.00009 | `Ω₅^{Spin-ℤ/4} = ℤ/16`; `X = 5(B − L) − 4Y` | cited in corpus |
+| J. Wang, arXiv:2006.16996, eqs. (4.31)–(4.36) | `N_gen · (1 − n_νR) + hidden ≡ 0 (mod 16)` | no |
+| Davighi–Gripaios–Lohitsiri, JHEP 07 (2020) 232, arXiv:1910.11277 | Global anomalies of the SM gauge-group variants (ℤ_q quotients) and extensions; anomaly interplay | no |
+| Dobrescu–Poppitz, PRL 87 (2001) 031801, hep-ph/0102010 | In 6D, global `SU(2)` anomaly forces `N_gen ≡ 0 (mod 3)` | no |
+| J. Wang, arXiv:2312.14928 (preprint) | `c₋ = 8 N_f`; framing anomaly `c₋ ≡ 0 (mod 24)` gives `N_f ∈ 3ℤ`. Author flags internal inconsistencies | no |
+| J. Wang, arXiv:2502.21319; Wan–Wang–Yau, arXiv:2605.26202 (2026) | `ℤ_{2N_f, B+L}` anomaly in `Ω₅^{Spin×ℤ₃} = ℤ/9`; SM index `3 ∈ ℤ/9`; `N_c = N_f = 3` unique minimal under stated assumptions; mod-3 Pontryagin identity | no |
+| Kobayashi–Maskawa, PTP 49 (1973) 652 | `(N − 1)(N − 2)/2` physical phases | no |
+| Feruglio arXiv:1706.08749; Novichkov–Penedo–Petcov–Titov arXiv:1812.02158 | Modular `Γ₅ ≅ A₅` flavour triplets | no |
+| Bilson-Thompson hep-ph/0503213; Furey arXiv:1806.00612 | Twist-as-charge; hypercharge from Cl(6) | held |
+
+Reading of the literature for this framework: anomaly freedom alone never fixes `N_gen` in 4D; it
+fixes the neutral-singlet count modulo 16 relative to `N_gen`. The routes that give 3 need an
+extra input: 6D (Dobrescu–Poppitz), a framing/modular condition (Wang 2312.14928), or a
+discrete `B + L` symmetry with a minimality assumption (Wang 2502.21319, Wan–Wang–Yau). The framing
+route is the closest to a knot framework, since framing is native here
+(`HopfFramingAndHirzebruchDefect.lean`); it is a lead, not adopted.
+
+## 3. Results (all proved in Lean, no `sorry`, axioms propext / choice / Quot.sound)
+
+1. **Anomaly as one class.** `AnomalyTheory` assigns each state a class in an abelian group; the
+   class of a content is additive (`anomaly_add`, `anomaly_nsmul`). The conjecture class
+   `FrameworkContentAnomalyFree T content` (no instance) says the content the axioms produce has
+   class 0. Conditional, not wired.
+2. **Singlets vs generations.** Under the class for the `ℤ/16` theory, `N` generations with `k`
+   neutral singlets need `k ≡ N (mod 16)` (`singlets_eq_generations`). Anomaly freedom does not fix N.
+3. **State → `L` map (preregistered probe, P1–P7 pass at `Y_Q = +1/6`).** On `Λ^even(V ⊕ W*)`:
+   the degree grading's shift is forced to `5/2` by the gravitational anomaly, giving `X = 5 − 2k`;
+   quark blindness (`L = 0` on `Q, u^c, d^c`) **forces** `B − L = (X + 4Y)/5` among all
+   `B − (αX + βY)` (`quark_blind_iff`); the result is integral, `0` on quarks, `±1` on leptons, odd
+   under conjugation (complement), and recovers the `B − L` column that `HyperchargeZ16Count` had
+   as a named choice. Status: **Conditional** on matter = `Λ^even(V ⊕ W*)` (N35) and on the open
+   bridge from braid words to module basis states. It lives on the module, not the skein module,
+   so the grading obstruction does not apply.
+4. **Sign of Y (P8).** At `Y_Q = −1/6` the formula is not integral; with `β ↦ −β` it is again.
+   The sign moves with the convention, so it stays open (same lesson as `qou-hlx7` §9).
+5. **Kobayashi–Maskawa count.** `(N−1)(N−2)/2 > 0 ⟺ N ≥ 3` for `N ≥ 1` (arithmetic only). This
+   is a lower bound if the framework has a CP-odd invariant; it has none on record.
+
+The step "quark blindness forces α, β" was found after the probe ran; it is an algebraic
+theorem, not a scored test, and is labelled so.
+
+## 4. Owner questions (cards)
+
+* Refresh the stale generation row of `sm-open-problems` (still the retired odd-winding route).
+* Which label tells the lepton from the boson in T(2,4)/T(2,6): annular class / strand count (N31),
+  colour / strand slot (N30), or restrict the boson triplet's scope.
