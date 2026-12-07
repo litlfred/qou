@@ -7,7 +7,7 @@ export default theorem({
   ],
   renamedFrom: ["thm:substrate-parameter-exists"],
   title: "Existence of the aether parameter",
-  lean: { ref: "qou:QOU.ArchimedeanAetherField.ofReebDecomposition",
+  lean: { ref: "qou:QOU.AetherParameterAlgebra.aether_parameter_exists",
     validation: "not_checked",
   },
   uses: ["def:aether-parameter"],

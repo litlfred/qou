@@ -1,11 +1,62 @@
-The three parts are the Peter–Weyl theorem for the compact quantum group $\mathrm{SU}_q(2)$, read through the fibre functor: (a) and (b) are Woronowicz's orthogonality and density results, and (c) follows from Schur's lemma once $\Delta_q$ is known to be equivariant.
+*Step 1: Orthogonality (a).*
+The Frobenius form $\int_A$ induces, via the
+[snake identities](#def:frobenius-pairing)
+, a categorical
+trace $\mathrm{tr}_A(f) = \int_A \circ f$.  The matrix
+coefficient $D^j_{mn}$ is the $(m,n)$ entry of the
+representation morphism $\rho_j \colon A \to \mathrm{End}(V_j)$.
 
-*Step 1: Orthogonality (a).* The Frobenius pairing $\int_A$ is the Haar functional of $A$, and $D^j_{mn}$ are the matrix coefficients of the irreducible corepresentation of spin $j$ in a weight basis. For a compact quantum group the Haar functional satisfies the Woronowicz orthogonality relations \cite{woronowicz1987}: coefficients of inequivalent irreducibles are orthogonal, and within one irreducible
+By Schur's lemma in $\mathbf{C}$ (which holds because the
+$V_j$ are simple objects):
+$\mathrm{Hom}_{\mathbf{C}}(V_j, V_{j'}) = 0$ for $j \neq j'$.
+The Haar state $\int_A$ is not a trace for $q \ne 1$: it satisfies $\int_A ab = \int_A b\,\sigma(a)$ with the modular automorphism $\sigma$ given on matrix coefficients by conjugation with the pivotal matrix $F_j$. Schur orthogonality for such a twisted trace gives
+
 $$
-  \int_A (D^j_{mn})^\dagger D^{j}_{m'n'} = \frac{(F_j^{-1})_{mm}}{\mathrm{tr}\,F_j^{-1}}\;\delta_{mm'}\delta_{nn'},
+  \int_A (D^j_{mn})^\dagger \cdot D^{j'}_{m'n'}
+  = \delta_{jj'}\delta_{mm'}\delta_{nn'}\,\frac{(F_j^{\mp1})_{nn}}{\mathrm{tr}\,F_j},
 $$
-where $F_j$ is the positive operator implementing the double dual. For $\mathrm{SU}_q(2)$, $F_j$ is diagonal in the weight basis with entries $q^{\mp 2m}$, and $\mathrm{tr}\,F_j^{\pm 1} = \sum_{m=-j}^{j} q^{2m} = [2j+1]_q$ \cite{klimyk-schmudgen1997}. In the labelling of the statement this gives $q^{2m}\delta_{jj'}\delta_{mm'}\delta_{nn'}/[2j+1]_q$. For $j = \tfrac12$ it reproduces $\int_A a^\dagger a = q/[2]_q = q^2/(1+q^2)$ and $\int_A c^\dagger c = q^{-1}/[2]_q = 1/(1+q^2)$. Because $F_j$ is not the identity for $q \neq 1$, the Haar functional is not a trace, and the factor $q^{2m}$ cannot be dropped.
 
-*Step 2: Completeness (b).* The fibre functor identifies $A$ with the Hopf $*$-algebra of matrix coefficients of $\mathrm{SU}_q(2)$. By Woronowicz's Peter–Weyl theorem \cite{woronowicz1987}, the coefficients of all irreducible corepresentations span this algebra, each spin $j$ contributing the $(2j+1)^2$-dimensional space $\mathrm{span}\{D^j_{mn}\}$. Every element of $A$ is therefore a finite sum over spins, and $A$ is the algebraic direct sum of these blocks. $A$ is dense in its completion $L^2(A)$, so the completion is the Hilbert-space direct sum of the blocks. Rescaling by $q^{-m}[2j+1]_q^{1/2}$ normalises the vectors of Step 1, so they form a complete orthonormal system. The direct sum is infinite only in the completion. Each block is finite-dimensional, and only finitely many occur in any element of $A$.
+with $\mathrm{tr}\,F_j = [2j+1]_q$ the quantum dimension \cite{woronowicz1987, klimyk-schmudgen1997}. The twist cannot be dropped: at $j = \tfrac12$ the two diagonal values are $q^{\pm1}/[2]_q$.
 
-*Step 3: Eigendecomposition (c).* The $q$-Laplacian $\Delta_q = d_q\delta_q + \delta_q d_q$ commutes with the $\mathrm{SU}_q(2)$ action, because $d_q$ is equivariant and $\delta_q$ is its adjoint. It therefore preserves each spin-$j$ block of Step 2, and by Schur's lemma it acts there as a scalar. That scalar is the value of the $q$-Casimir of the [$q$-angular momentum](#def:q-angular-momentum) on spin $j$, namely $[j]_q[j+1]_q$. The eigenspace is the whole spin-$j$ block, of dimension $(2j+1)^2$. The value of the Casimir is taken from that definition and not recomputed here. $\square$
+*Step 2: Completeness (b).*
+The proof uses the **Tannaka--Krein
+reconstruction**.  The fibre functor
+$\tau \colon \mathbf{C} \to R\text{-Mod}$ is faithful and exact
+(axiom of QOU).  By the Tannaka--Krein theorem, $A$ is
+recovered as the algebra of matrix coefficients:
+
+$$
+  A  \cong  \bigoplus_{j \geq 0}
+  \mathrm{End}(\tau(V_j))
+   \cong 
+  \bigoplus_{j \geq 0}
+  \mathrm{span}\{D^j_{mn} : -j \leq m,n \leq j\}.
+$$
+
+The isomorphism is algebraic — the matrix coefficients span $A$
+as a vector space.  Since $A$ is dense in $L^2(A)$ (by
+definition of the Hilbert completion), the matrix coefficients
+are total in $L^2(A)$.  Combined with orthogonality (a), they
+form a complete orthonormal system.
+
+The argument uses the Tannaka--Krein theorem, which
+is part of the [QOU axioms](#def:quantum-observable-universe)
+(the existence of $\tau$).
+
+*Step 3: Eigendecomposition (c).*
+The $q$-Laplacian $\Delta_q = d_q\delta_q + \delta_q d_q$
+commutes with the $\mathrm{SU}_q(2)$ action (because $d_q$ is
+equivariant and $\delta_q$ is its adjoint).  By Schur's lemma,
+$\Delta_q$ acts as a scalar on each isotypic component
+$\mathrm{End}(V_j)$.  The scalar is the $q$-Casimir eigenvalue
+$[j]_q[j+1]_q$, which is computed from the
+[q-angular momentum](#def:q-angular-momentum) structure:
+
+$$
+  \Delta_q|_{V_j} = C_q(j) \cdot \mathrm{id}_{V_j},
+  \qquad
+  C_q(j) = [j]_q[j+1]_q.
+$$
+
+The eigenvalue identity follows from equivariance of $d_q$, Schur's
+lemma, and the Casimir computation.

@@ -1,7 +1,7 @@
 /-
   # c_k precision-ladder recursion from Habiro q-difference equation
 
-  Sibling .lean for the `prop:q-beta-c-k-recursion-from-habiro-q-difference`
+  Sibling .lean for the `conj:q-beta-c-k-recursion-from-habiro-q-difference`
   block.  Encodes the depth-d linear recursion structure on the c_k
   ladder coefficients induced by a fibre-level Habiro element F(q)
   satisfying a q-difference equation of depth d.

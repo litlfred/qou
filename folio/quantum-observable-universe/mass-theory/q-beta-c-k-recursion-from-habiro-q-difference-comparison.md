@@ -1,3 +1,3 @@
-This remark compares the fibre-level $q$-Bessel skeleton of the [precision-ladder recursion](#prop:q-beta-c-k-recursion-from-habiro-q-difference) with the calibrated ladder values. It is not part of the proposition or its proof.
+This remark compares the fibre-level $q$-Bessel skeleton of the [precision-ladder recursion](#conj:q-beta-c-k-recursion-from-habiro-q-difference) with the calibrated ladder values. It is not part of the proposition or its proof.
 
 The calibrated ladder values $c_2, \ldots, c_{10}$, expanded in the ladder variable $u \approx 0.00852$, exhibit the two signatures of a $q$-Bessel coefficient sequence: no constant-coefficient recurrence of order at most $4$ fits them, while the tail ratio approaches the reciprocal pole location, $c_{k+1}/c_k \to 1/u \approx 117.4$. The ladder used for these values is anchored to calibration; the $q$-Bessel identification itself is a formal statement in $q$ and $\nu$.

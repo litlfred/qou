@@ -121,13 +121,15 @@ theorem eigenbasis_decomposition
   -- Ref: [chari1994guide] https://doi.org/10.1017/CBO9780511623868
   decomp.partitions_length
 
-/-- **Trace collapse.**  Given the complete eigenbasis, the Feynman
-    path integral on V_phys = colim V^{⊗n} collapses to a finite
-    weighted sum over irreducible summands.  No regularisation is
-    needed because H_n(R, q) is semisimple at non-root-of-unity q.
-
-    The conclusion (partition count ≤ n/2 + 1) is the same as
-    `eigenbasis_decomposition`; the trace collapse is a corollary.
+/-- **Trace collapse (finiteness clause of the definition).**  The
+    content block `lem:feynman-trace-collapse` is a definition: on the
+    complete eigenbasis, the path-integral amplitude is *defined* as the
+    finite weighted sum `Σ_{λ ⊢ n, ℓ(λ) ≤ 2} w_λ · tr_{S_λ}(ρ(β))`, with no
+    measure on paths constructed.  What this declaration proves is the
+    finiteness that makes the definition well posed: the sum runs over at
+    most `n/2 + 1` partitions, the two-row partitions of `n`.  No
+    regularisation is needed because `H_n(R, q)` is semisimple at `q` not a
+    root of unity.  The bound is the same as `eigenbasis_decomposition`.
 
     LaTeX: `\label{lem:feynman-trace-collapse}` -/
 -- Ref: [feynman1948] Feynman, "Space-time approach to non-relativistic quantum mechanics," Rev. Mod. Phys. 20 (1948)
