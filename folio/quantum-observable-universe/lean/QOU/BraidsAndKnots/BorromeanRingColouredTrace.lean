@@ -345,21 +345,22 @@ theorem allPairsP_diag (M : Matrix (Fin 3) (Fin 3) R) (i : Fin 3) :
     ((Q12p + Q23p + Q13p : Matrix (Fin 3) (Fin 3) R) * M) i i = 0 := by
   rw [QPairP_eq_sum, QPairP, Matrix.zero_mul]; rfl
 
-/-- Covariant all-pairs on `W_n`, connected: zero on every colouring. -/
-theorem allPairsN_connected_diag (h3 : (3 : R) ≠ 0) (M : Matrix (Fin 3) (Fin 3) R) (i : Fin 3) :
-    ((Q12n + Q23n + Q13n : Matrix (Fin 3) (Fin 3) R) * M) i i + (1 / 3 : R) * M i i = 0 := by
-  rw [QPairN_eq_sum h3, QPairN, Matrix.smul_mul, Matrix.one_mul, Matrix.smul_apply,
+/-- Covariant all-pairs on `W_n`, connected: zero on every colouring (ninth-units of
+`NucleonWeightSpaceTwoTerm` §8, so the static part is `3·M i i`). -/
+theorem allPairsN_connected_diag (M : Matrix (Fin 3) (Fin 3) R) (i : Fin 3) :
+    ((Q12n + Q23n + Q13n : Matrix (Fin 3) (Fin 3) R) * M) i i + 3 * M i i = 0 := by
+  rw [QPairN_eq_sum, QPairN, Matrix.smul_mul, Matrix.one_mul, Matrix.smul_apply,
     smul_eq_mul]
   ring
 
 /-- Adjacent insertion on `W_p` (non-covariant, labelled comparison). -/
 theorem adjacentP_diag (M : Matrix (Fin 3) (Fin 3) R) (i : Fin 3) :
-    ((Q12p + Q23p : Matrix (Fin 3) (Fin 3) R) * M) i i = ![2 / 9, -4 / 9, 2 / 9] i * M i i := by
-  fin_cases i <;> simp [Q12p, Q23p, Matrix.mul_apply, Fin.sum_univ_three] <;> left <;> ring
+    ((Q12p + Q23p : Matrix (Fin 3) (Fin 3) R) * M) i i = ![2, -4, 2] i * M i i := by
+  fin_cases i <;> simp [Q12p, Q23p, Matrix.mul_apply, Fin.sum_univ_three] <;> (try left) <;> ring
 
 /-- Adjacent insertion on `W_n` (non-covariant, labelled comparison). -/
 theorem adjacentN_diag (M : Matrix (Fin 3) (Fin 3) R) (i : Fin 3) :
-    ((Q12n + Q23n : Matrix (Fin 3) (Fin 3) R) * M) i i = ![-1 / 9, -4 / 9, -1 / 9] i * M i i := by
-  fin_cases i <;> simp [Q12n, Q23n, Matrix.mul_apply, Fin.sum_univ_three] <;> left <;> ring
+    ((Q12n + Q23n : Matrix (Fin 3) (Fin 3) R) * M) i i = ![-1, -4, -1] i * M i i := by
+  fin_cases i <;> simp [Q12n, Q23n, Matrix.mul_apply, Fin.sum_univ_three] <;> (try left) <;> ring
 
 end QOU.BraidsAndKnots.BorromeanRingColouredTrace
