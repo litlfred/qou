@@ -8,7 +8,7 @@ $$
   \mathrm{MI}\!\!\int_{\Sigma_0} \hat{\tau}_n(\alpha).
 $$
 
-Hypothesis (b) is what the heuristic "a section pulled back from level $n$ has no component along a disc created at level $n+1$" asserts; the ascent embedding $\ell_n$ of the [descent involution](#def:descent-involution) identifies the descended part with level $n$, but a proof of (b) would need an explicit description of $\ell_n$ near each $D_i$.
+Hypothesis (b) is what the heuristic "a section pulled back from level $n$ has no component along a disc created at level $n+1$" asserts; the ascent embedding $\ell_n$ of the [descent projection](#def:descent-involution) identifies the descended part with level $n$, but a proof of (b) would need an explicit description of $\ell_n$ near each $D_i$.
 
 Next, on $\Sigma_0$ the descended and full integrands agree. The [eigenspace decomposition](#lem:topological-mass-eigenspace-decomp) writes $\alpha$ as its descended part plus a transient part, and by (c) the transient part is carried by the kernels of the descent map at the blow-up centres. Every blow-up centre lies in its exceptional disc $D_i$, so none lies in $\Sigma_0$, and over $\Sigma_0$ the transient part is zero; that is, $\hat{\tau}_n(\alpha) = \alpha$ there.
 

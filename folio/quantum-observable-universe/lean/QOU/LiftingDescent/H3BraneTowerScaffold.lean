@@ -165,7 +165,7 @@ theorem descent_ascent_id : descent_1 ∘ₗ ell_0 = LinearMap.id := by
   have h : i.val < 6 := i.isLt
   simp [h]
 
-/-- The descent involution `τ̂_0 = ℓ_0 ∘ 𝔡_1 : A_1 → A_1`.
+/-- The descent projection `τ̂_0 = ℓ_0 ∘ 𝔡_1 : A_1 → A_1`.
 
     Note: in the abstract stack (`descent-involution.lean`), τ̂ is
     defined on `End(A_1)` rather than directly on `A_1`.  The two

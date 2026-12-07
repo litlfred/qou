@@ -1,5 +1,5 @@
 *Let $\alpha = (\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho$
-form the categorical :refterm[mass integrand]{#mass-identity} of a closed cycle $\varrho$, read as an element of $\mathrm{End}_{\mathbf{C}}(A_{n+1})$ through left multiplication of $A_{n+1}$ on itself, so that the :refterm[descent]{#descent} involution $\hat{\tau}_n$ acts on it. Equip $\mathrm{End}_{\mathbf{C}}(A_{n+1})$ with the Frobenius inner product $\langle x, y \rangle$ and its norm $\lVert x \rVert$. Assume:*
+form the categorical :refterm[mass integrand]{#mass-identity} of a closed cycle $\varrho$, read as an element of $\mathrm{End}_{\mathbf{C}}(A_{n+1})$ through left multiplication of $A_{n+1}$ on itself, so that the :refterm[descent projection]{#descent-involution} $\hat{\tau}_n$ acts on it. Equip $\mathrm{End}_{\mathbf{C}}(A_{n+1})$ with the Frobenius inner product $\langle x, y \rangle$ and its norm $\lVert x \rVert$. Assume:*
 
 - *(S) $\hat{\tau}_n$ is self-adjoint for this inner product: $\langle \hat{\tau}_n x, y \rangle = \langle x, \hat{\tau}_n y \rangle$ for all $x, y$ (equivalently, the descent map $\mathfrak{d}_{n+1}$ is the adjoint of the ascent embedding $\ell_n$).*
 
