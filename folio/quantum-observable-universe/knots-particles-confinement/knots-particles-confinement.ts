@@ -193,6 +193,7 @@ export default chapter({
         "fermion-boson-knot-link",
         "fermion-boson-knot-link-table-data",
         "fermion-boson-knot-link-proof",
+        "fermion-boson-knot-link-reading",
         "shell-transition-knot",
         "shell-transition-knot-table1-data",
         "shell-transition-knot-table2-data",
@@ -232,7 +233,6 @@ export default chapter({
       blocks: [
         "lepton-meson-parallel",
         "lepton-meson-torus-knot-dictionary",
-        "lepton-meson-torus-knot-dictionary-proof",
         "lepton-meson-torus-knot-dictionary-comparison",
         "c-equals-bar-iff-all-1dim",
         "c-equals-bar-iff-all-1dim-proof",
@@ -361,7 +361,6 @@ export default chapter({
         "shell-schur-weyl-self-duality-proof",
         "shell-schur-weyl-self-duality-interpretation",
         "compound-beta-shell-calibration",
-        "compound-beta-shell-calibration-proof",
         "compound-beta-shell-calibration-key-distinction",
         "compound-beta-shell-calibration-interpretation",
         "compound-beta-shell-calibration-table3-data",

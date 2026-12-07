@@ -1,3 +1,7 @@
-*The :refterm[Hecke normal form]{#hecke-normal-form} $T_w$ is a finite linear combination of basis elements $\{T_v : v \in S_{n(K)}\}$, each indexed by a permutation of size $n(K)$. The set of partitions $\{\lambda \vdash k : k \leq k_{\max}\}$ is finite (bounded by the partition function $p(k_{\max})$). Therefore, the filtration $J^\bullet(q)$ has finitely many distinct levels. The minimum $\ell$ such that $T_w \in J^\ell(q)$ is achieved by some $\ell \in \{0, 1, \ldots, m\}$, where $m$ is the number of distinct nonzero shadow-price values at $q$.*
+**Proof.** The filtration is a finite, increasing chain of sums of Wedderburn blocks that ends at the whole algebra, so every element lies in some level, and a least level then exists.
 
-*The :refterm[confinement level]{#confinement-level} reaches its maximum $\ell(K, q) = m$ when $T_w$ requires the top-energy operator. It achieves its minimum $\ell(K, q) = 0$ when $T_w$ lies entirely in the trivial 1-dimensional blocks $\{(k), (1^k)\}$. $\square$*
+For $q$ in the generic locus, $H_{n}(q)$ is semisimple, and the central primitive idempotents $e_\lambda$, $\lambda \vdash n$, sum to $1$. Hence
+$$
+  T_w = \sum_{\lambda \vdash n} T_w\, e_\lambda ,
+$$
+a finite sum in which the term $T_w e_\lambda$ lies in the block $H_n(q)e_\lambda$. By the [definition of the confinement level](#def:confinement-level), every energy $E(\lambda, q)$ with $\lambda \vdash n$ is either $0 = E_0(q)$ or one of the listed values $E_1(q), \ldots, E_m(q)$, so each block lies in $J^{\ell_\lambda}(q)$ for the index $\ell_\lambda$ of its energy. Since the $J^\ell(q)$ increase with $\ell$, $T_w$ lies in $J^{L}(q)$ with $L = \max_\lambda \ell_\lambda \leq m$. The set $\{\ell : T_w \in J^\ell(q)\}$ is therefore a nonempty set of natural numbers, and its least element $\ell(K, q)$ exists and is at most $m$, so it is finite. $\square$

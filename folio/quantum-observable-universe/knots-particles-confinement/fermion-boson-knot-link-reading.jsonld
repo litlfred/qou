@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-fermion-boson-knot-link-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:fermion-boson-knot-link-reading",
+  "kind": "remark",
+  "title": "Fermions as knots, bosons as links: a reading of the torus family",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link",
+  "tags": [
+    "fermion",
+    "boson",
+    "torus-knot",
+    "model-reading"
+  ],
+  "text": "fermion-boson-knot-link-reading.md",
+  "provenance": "authored"
+}

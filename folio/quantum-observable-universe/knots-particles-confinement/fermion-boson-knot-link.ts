@@ -13,7 +13,7 @@ export default proposition({
   ],
   label: "prop:fermion-boson-knot-link",
   title:
-    "Fermions are knots, bosons are links",
+    "Knots and links in the two-strand torus family",
   tags: [
     "fermion",
     "boson",

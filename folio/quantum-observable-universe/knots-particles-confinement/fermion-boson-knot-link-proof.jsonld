@@ -12,7 +12,7 @@
   ],
   "label": "prf:fermion-boson-knot-link",
   "kind": "proof",
-  "title": "Proof of Fermions are knots, bosons are links",
+  "title": "Proof of the knot-link split of the two-strand torus family",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link"
   ],

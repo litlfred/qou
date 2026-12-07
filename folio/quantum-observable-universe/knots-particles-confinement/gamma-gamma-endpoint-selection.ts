@@ -11,7 +11,7 @@ export default proposition({
     "def:q-step",
     "def:photon",
     "def:borromean-baryon",
-    "prop:lepton-meson-torus-knot-dictionary",
+    "def:lepton-meson-torus-knot-dictionary",
     "def:confined-particle",
     "def:collision-transition",
     "prop:photon-pair-cubic",

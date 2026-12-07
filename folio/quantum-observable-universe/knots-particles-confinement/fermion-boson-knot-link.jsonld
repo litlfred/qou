@@ -12,7 +12,7 @@
   ],
   "label": "prop:fermion-boson-knot-link",
   "kind": "proposition",
-  "title": "Fermions are knots, bosons are links",
+  "title": "Knots and links in the two-strand torus family",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-borromean-baryon"
   ],
