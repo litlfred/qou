@@ -741,6 +741,49 @@ QOU.Archimedean.HyperbolicQuotient | QOU.Archimedean.HyperbolicQuotient.measurab
 QOU.Archimedean.HyperbolicQuotient | QOU.Archimedean.HyperbolicQuotient.isAddFundamentalDomain_slab | clean
 QOU.Archimedean.HyperbolicQuotient | QOU.Archimedean.HyperbolicQuotient.hypVolume_eq_slab_of_isAddFundamentalDomain | clean
 #
+# The volume of H^3/Gamma (issue #13008, beans qou-b84o / qou-8mtd / qou-5gai). SL(2,C) acts
+# by the Poincare extension (quaternion formula, composition law ring-first in Core) and
+# preserves hypVolume; quotientVolume is Mathlib's covolume, well defined by
+# IsFundamentalDomain.measure_eq. The knot statements are conditional on NAMED classes
+# (FigureEightFundamentalDomain, FiveTwoFundamentalDomain) with no instance.
+QOU.Core.MobiusDivisionRing | QOU.Core.MobiusDivisionRing.mob_mul | clean
+QOU.Core.MobiusDivisionRing | QOU.Core.MobiusDivisionRing.eq_translation_matS_diagonal_translation | clean
+QOU.Core.MobiusDivisionRing | QOU.Core.MobiusDivisionRing.eq_diagonal_translation | clean
+QOU.Core.RileyParabolicRepresentation | QOU.Core.RileyParabolicRepresentation.figureEight_relation | clean
+QOU.Core.RileyParabolicRepresentation | QOU.Core.RileyParabolicRepresentation.fiveTwo_relation | clean
+QOU.Core.RileyParabolicRepresentation | QOU.Core.RileyParabolicRepresentation.facePairing_X | clean
+QOU.Core.RileyParabolicRepresentation | QOU.Core.RileyParabolicRepresentation.facePairing_XYinv | clean
+QOU.Core.RileyParabolicRepresentation | QOU.Core.RileyParabolicRepresentation.facePairing_XinvY | clean
+QOU.Core.RileyParabolicRepresentation | QOU.Core.RileyParabolicRepresentation.facePairing_XYinvX | clean
+QOU.Core.RileyParabolicRepresentation | QOU.Core.RileyParabolicRepresentation.edgeCycle₁ | clean
+QOU.Core.RileyParabolicRepresentation | QOU.Core.RileyParabolicRepresentation.edgeCycle₂ | clean
+QOU.Transcendental.MassTheory.HyperbolicMobiusAction | QOU.Archimedean.HyperbolicMobius.den_ne_zero | clean
+QOU.Transcendental.MassTheory.HyperbolicMobiusAction | QOU.Archimedean.HyperbolicMobius.det_one_induction | clean
+QOU.Transcendental.MassTheory.HyperbolicMobiusAction | QOU.Archimedean.HyperbolicMobius.preservesSlice | clean
+QOU.Transcendental.MassTheory.HyperbolicMobiusAction | QOU.Archimedean.HyperbolicMobius.poincareExt_mul | clean
+QOU.Transcendental.MassTheory.HyperbolicMobiusAction | QOU.Archimedean.HyperbolicMobius.poincareExt_one | clean
+QOU.Transcendental.MassTheory.HyperbolicMobiusAction | QOU.Archimedean.HyperbolicMobius.poincareExt_mapsTo | clean
+QOU.Transcendental.MassTheory.HyperbolicMobiusAction | QOU.Archimedean.HyperbolicMobius.hypVolume_linear_image_scale | clean
+QOU.Transcendental.MassTheory.HyperbolicMobiusAction | QOU.Archimedean.HyperbolicMobius.isVolumeIsometry_poincareExt | clean
+QOU.Transcendental.MassTheory.HyperbolicMobiusAction | QOU.Archimedean.HyperbolicMobius.hypVolume_poincareExt_image | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume | QOU.Archimedean.HyperbolicManifoldVolume.hypVolume_preimage_smul | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume | QOU.Archimedean.HyperbolicManifoldVolume.hypVolume_eq_of_isFundamentalDomain | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume | QOU.Archimedean.HyperbolicManifoldVolume.quotientVolume_eq | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume | QOU.Archimedean.HyperbolicManifoldVolume.quotientVolume_eq_sum | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume | QOU.Archimedean.HyperbolicManifoldVolume.hypVolume_placedIdealTet | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume | QOU.Archimedean.HyperbolicManifoldVolume.hypVolume_placedShapeTet | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume | QOU.Archimedean.HyperbolicManifoldVolume.quotientVolume_eq_sum_lob | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume | QOU.Archimedean.HyperbolicManifoldVolume.quotientVolume_eq_sum_D | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume | QOU.Archimedean.HyperbolicManifoldVolume.isFundamentalDomain_slab | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume | QOU.Archimedean.HyperbolicManifoldVolume.quotientVolume_parabolicGroup | clean
+QOU.Transcendental.MassTheory.KnotComplementVolume | QOU.Archimedean.KnotComplementVolume.omega_sq_add | clean
+QOU.Transcendental.MassTheory.KnotComplementVolume | QOU.Archimedean.KnotComplementVolume.rileyHolonomy₄₁ | clean
+QOU.Transcendental.MassTheory.KnotComplementVolume | QOU.Archimedean.KnotComplementVolume.rileyHolonomy₅₂ | clean
+QOU.Transcendental.MassTheory.KnotComplementVolume | QOU.Archimedean.KnotComplementVolume.quotientVolume_figureEight | clean
+QOU.Transcendental.MassTheory.KnotComplementVolume | QOU.Archimedean.KnotComplementVolume.fiveTwoShape_acute | clean
+QOU.Transcendental.MassTheory.KnotComplementVolume | QOU.Archimedean.KnotComplementVolume.quotientVolume_fiveTwo | clean
+QOU.Transcendental.MassTheory.KnotComplementVolume | QOU.Archimedean.KnotComplementVolume.fiveTwoTriangulation_quotientVolume | clean
+#
 # FigureEightVolumeBridge keys the 4_1 statement on the EXACT VOL_4_1 = 2*Cl_2(pi/3),
 # not on MostowRigidity.figureEight's 15-digit truncated literal -- the sibling
 # MostowTriangulationBridge theorem keyed on that literal is sound but has jointly
