@@ -2,6 +2,8 @@ import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Algebra.Polynomial.FieldDivision
 import Mathlib.Data.ZMod.Basic
 import Mathlib.RingTheory.Real.Irrational
 import Mathlib.Tactic.LinearCombination
@@ -37,9 +39,19 @@ This file proves three things, all exact, with no measured value anywhere.
    so the angle-fraction TF rule is no trace value, for each of the corpus's closed endpoints
    `1/2`, `1/[2]_q` and the bar average (orders `0`, `1`, `−1`, against `3` for `z_D`).
 
-What is left standing: the count form with equal cell factors. With the mirror endpoint
-`1/[2]_q` it reads `s = q^(2 − k/2)/[2]_q`, `k = t + o`, a half-integer power of `q` per closed
-cell. Whether the Hecke/Markov structure singles out equal cell factors is not proved here.
+4. **Branch points (§4).** Even with the rational count fraction `k/4`, the closed endpoint
+   `1/2` gives no rational function of any `q^(1/N)` (`tf_count_half_not_rational`): the ratio
+   `z_D/(1/2) = 2q³/(q² + 1)` is not a monomial, and its `k/4`-th power branches at `q² = −1`
+   (root multiplicities over `ℂ`, `4 ∤ 4 − k`).
+
+What is left standing: the count form with equal cell factors and the mirror endpoint `1/[2]_q`,
+where `z_D/(1/[2]_q) = q²` is a monomial. It reads `s = q^(2 − k/2)/[2]_q`, `k = t + o`, a
+half-integer power of `q` per closed cell, and is a rational function of `q^(1/2)`
+(`tf_count_mirror_rational`). Whether the Hecke/Markov structure singles out equal cell factors
+is not proved here. The bridge "a trace value is a rational function of `q` or `q^(1/2)`" is the
+standard fact that the Ocneanu trace of a Hecke algebra element over `ℤ[q^(±1)]` with a rational
+trace parameter lies in `ℚ(q)`; it is used in prose only, the theorems are stated about rational
+functions.
 -/
 
 namespace QOU.Nuclear.EdgeShareGluing
@@ -374,5 +386,139 @@ theorem markovPower_sqrtTwo_not_rational {N : ℕ} (hN : 0 < N) :
   markovPower_not_rational irrational_sqrt_two hN
 
 end NoGo
+
+/-! ## §4 Branch points: with the endpoint `1/2` even the count form is no trace value
+
+`z_D / (1/2) = 2q³/(q² + 1)` is not a monomial, so a fractional power of it carries a fractional
+power of `q² + 1`, which branches at the roots of `q² + 1`. Over `ℂ` the root multiplicity at a
+simple root of `X^(2N) + 1` detects this: `4 ∤ 4 − k` for `k = 1, 2, 3`. By contrast
+`z_D / (1/[2]_q) = q²` is a monomial, which is why the mirror endpoint survives. -/
+
+section Branch
+
+open Polynomial
+
+theorem rootMultiplicity_pow' {k : Type*} [Field k] {p : k[X]} (hp : p ≠ 0) (x : k) (n : ℕ) :
+    (p ^ n).rootMultiplicity x = n * p.rootMultiplicity x := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ, rootMultiplicity_mul (mul_ne_zero (pow_ne_zero _ hp) hp), ih]; ring
+
+/-- **Multiplicity core.** If `P^m F^e G = Q^m H` with `F` having a simple root `ζ` at which
+`G` and `H` do not vanish, then `m ∣ e`. -/
+theorem dvd_of_pow_eq {k : Type*} [Field k] {P Q F G H : k[X]} {ζ : k} {m e : ℕ}
+    (hP : P ≠ 0) (hQ : Q ≠ 0) (hF : F ≠ 0) (hG : G ≠ 0)
+    (hFζ : F.rootMultiplicity ζ = 1) (hGζ : ¬ G.IsRoot ζ) (hHζ : ¬ H.IsRoot ζ)
+    (h : P ^ m * F ^ e * G = Q ^ m * H) : m ∣ e := by
+  have hL : P ^ m * F ^ e * G ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (pow_ne_zero _ hP) (pow_ne_zero _ hF)) hG
+  have h1 := congrArg (rootMultiplicity ζ) h
+  rw [rootMultiplicity_mul hL, rootMultiplicity_mul (left_ne_zero_of_mul hL),
+    rootMultiplicity_mul (h ▸ hL), rootMultiplicity_pow' hP, rootMultiplicity_pow' hF,
+    rootMultiplicity_pow' hQ, hFζ, rootMultiplicity_eq_zero hGζ,
+    rootMultiplicity_eq_zero hHζ] at h1
+  have : e = m * rootMultiplicity ζ Q - m * rootMultiplicity ζ P := by omega
+  rw [this]
+  exact Nat.dvd_sub (dvd_mul_right _ _) (dvd_mul_right _ _)
+
+/-- `X^n + 1` (`n ≥ 1`) has a nonzero simple complex root. -/
+theorem exists_simple_root (n : ℕ) (hn : 0 < n) :
+    ∃ ζ : ℂ, ζ ≠ 0 ∧ ((X : ℂ[X]) ^ n + 1).rootMultiplicity ζ = 1 := by
+  have hdeg : ((X : ℂ[X]) ^ n + 1).natDegree = n := by
+    rw [natDegree_add_eq_left_of_natDegree_lt] <;> simp [hn]
+  have hne : ((X : ℂ[X]) ^ n + 1) ≠ 0 := by
+    intro h; rw [h, natDegree_zero] at hdeg; omega
+  obtain ⟨ζ, hζ⟩ := IsAlgClosed.exists_root ((X : ℂ[X]) ^ n + 1)
+    (by rw [degree_eq_natDegree hne, hdeg]; exact_mod_cast hn.ne')
+  have hζ0 : ζ ≠ 0 := by rintro rfl; simp [zero_pow hn.ne'] at hζ
+  refine ⟨ζ, hζ0, le_antisymm ?_ ((rootMultiplicity_pos hne).mpr hζ)⟩
+  by_contra hlt
+  have h2 := ((one_lt_rootMultiplicity_iff_isRoot (t := ζ) hne).mp (by omega)).2
+  have hd : (derivative ((X : ℂ[X]) ^ n + 1)).eval ζ = (n : ℂ) * ζ ^ (n - 1) := by
+    simp [derivative_X_pow]
+  rw [IsRoot, hd] at h2
+  rcases mul_eq_zero.mp h2 with h3 | h3
+  · exact hn.ne' (by exact_mod_cast h3)
+  · exact hζ0 (pow_eq_zero h3)
+
+/-- Agreement on `(0, ∞)` is a polynomial identity. -/
+theorem poly_eq_of_pos {p q : ℝ[X]} (h : ∀ t : ℝ, 0 < t → p.eval t = q.eval t) : p = q :=
+  eq_of_infinite_eval_eq p q ((Set.Ioi_infinite (0 : ℝ)).mono fun t ht => h t ht)
+
+/-- **The count-form TF rule with the closed endpoint `1/2` is no rational function of
+`q^(1/N)`** for `k = 1, 2, 3` closed cells of the four. -/
+theorem tf_count_half_not_rational {N : ℕ} (hN : 0 < N) {k : ℕ} (hk1 : 1 ≤ k) (hk3 : k ≤ 3) :
+    ¬ ∃ P Q : ℝ[X], Q ≠ 0 ∧ ∀ s : ℝ, 0 < s →
+      zD (s ^ N) ^ (1 - (k : ℝ) / 4) * (1 / 2 : ℝ) ^ ((k : ℝ) / 4) * Q.eval s = P.eval s := by
+  rintro ⟨P, Q, hQ, hPQ⟩
+  -- fourth powers: P⁴ · 2^k · (X^(2N)+1)^(4−k) = X^(3N(4−k)) · Q⁴ on (0, ∞)
+  have hid : P ^ 4 * (X ^ (2 * N) + 1) ^ (4 - k) * C ((2 : ℝ) ^ k) =
+      Q ^ 4 * X ^ (3 * N * (4 - k)) := by
+    apply poly_eq_of_pos
+    intro t ht
+    have h := hPQ t ht
+    have hz : 0 ≤ zD (t ^ N) := by unfold zD; positivity
+    have e1 : (zD (t ^ N) ^ (1 - (k : ℝ) / 4)) ^ (4 : ℕ) = zD (t ^ N) ^ (4 - k) := by
+      rw [← Real.rpow_natCast, ← Real.rpow_mul hz, ← Real.rpow_natCast (zD (t ^ N)) (4 - k)]
+      congr 1; push_cast [Nat.cast_sub (by omega : k ≤ 4)]; try ring
+    have e2 : ((1 / 2 : ℝ) ^ ((k : ℝ) / 4)) ^ (4 : ℕ) = (1 / 2 : ℝ) ^ k := by
+      rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), ← Real.rpow_natCast (1 / 2 : ℝ) k]
+      congr 1; push_cast; ring
+    have h4 : (zD (t ^ N) ^ (1 - (k : ℝ) / 4) * (1 / 2 : ℝ) ^ ((k : ℝ) / 4)) ^ 4 =
+        zD (t ^ N) ^ (4 - k) * (1 / 2 : ℝ) ^ k := by
+      rw [mul_pow, e1, e2]
+    have hP4 : P.eval t ^ 4 = zD (t ^ N) ^ (4 - k) * (1 / 2 : ℝ) ^ k * Q.eval t ^ 4 := by
+      rw [← h, mul_pow, h4]
+    simp only [eval_mul, eval_pow, eval_add, eval_X, eval_one, eval_C]
+    rw [hP4]
+    unfold zD
+    have hd : (t ^ N) ^ 2 + 1 ≠ 0 := by positivity
+    rw [div_pow, ← pow_mul, ← pow_mul, show 2 * N = N * 2 by ring]
+    field_simp
+    have h2k : (1 / 2 : ℝ) ^ k * 2 ^ k = 1 := by rw [← mul_pow]; norm_num
+    linear_combination (t ^ (N * (4 - k) * 3) * eval t Q ^ 4 * (1 + t ^ (N * 2)) ^ (4 - k)) * h2k
+  have hP : P ≠ 0 := by
+    rintro rfl
+    have h0 : Q ^ 4 * X ^ (3 * N * (4 - k)) = 0 := by rw [← hid]; simp
+    rcases mul_eq_zero.mp h0 with h | h
+    · exact hQ (pow_eq_zero h)
+    · exact X_ne_zero (pow_eq_zero h)
+  -- map to ℂ and compare root multiplicities at a simple root of X^(2N) + 1
+  obtain ⟨ζ, hζ0, hζ⟩ := exists_simple_root (2 * N) (by omega)
+  have hidC := congrArg (Polynomial.map (algebraMap ℝ ℂ)) hid
+  simp only [Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_add, Polynomial.map_X,
+    Polynomial.map_one, Polynomial.map_C] at hidC
+  have hF : ((X : ℂ[X]) ^ (2 * N) + 1) ≠ 0 := by
+    intro h; rw [h] at hζ; simp at hζ
+  have hdvd := dvd_of_pow_eq (P := P.map (algebraMap ℝ ℂ)) (Q := Q.map (algebraMap ℝ ℂ))
+    (ζ := ζ) (e := 4 - k)
+    ((Polynomial.map_ne_zero_iff (algebraMap ℝ ℂ).injective).mpr hP)
+    ((Polynomial.map_ne_zero_iff (algebraMap ℝ ℂ).injective).mpr hQ) hF
+    (by simp) hζ (by simp) (by simp [hζ0]) hidC
+  omega
+
+/-- **The survivor.** With the mirror endpoint `1/[2]_q`, the count-form rule is a rational
+function of `q^(1/2)`: at `q = t²`, `z_D^(1 − k/4) · (1/[2]_q)^(k/4) = t^(6 − k)/(t⁴ + 1)`,
+i.e. `s = q^(2 − k/2)/[2]_q`. -/
+theorem tf_count_mirror_rational {k : ℕ} (hk : k ≤ 4) {t : ℝ} (ht : 0 < t) :
+    zD (t ^ 2) ^ (1 - (k : ℝ) / 4) * invQ2 (t ^ 2) ^ ((k : ℝ) / 4) =
+      t ^ (6 - k) / ((t ^ 2) ^ 2 + 1) := by
+  have hc : 0 < (t ^ 2) ^ 2 + 1 := by positivity
+  unfold zD invQ2
+  rw [Real.div_rpow (by positivity) hc.le, Real.div_rpow (by positivity) hc.le]
+  have hsplit : ((t ^ 2) ^ 2 + 1) ^ (1 - (k : ℝ) / 4) * ((t ^ 2) ^ 2 + 1) ^ ((k : ℝ) / 4) =
+      (t ^ 2) ^ 2 + 1 := by
+    rw [← Real.rpow_add hc]; simp
+  generalize (t ^ 2) ^ 2 + 1 = c at hsplit ⊢
+  rw [div_mul_div_comm, hsplit]
+  congr 1
+  rw [← pow_mul, ← Real.rpow_natCast t (2 * 3), ← Real.rpow_natCast t 2,
+    ← Real.rpow_mul ht.le, ← Real.rpow_mul ht.le, ← Real.rpow_add ht,
+    ← Real.rpow_natCast t (6 - k)]
+  congr 1
+  push_cast [Nat.cast_sub (by omega : k ≤ 6)]; ring
+
+end Branch
 
 end QOU.Nuclear.EdgeShareGluing
