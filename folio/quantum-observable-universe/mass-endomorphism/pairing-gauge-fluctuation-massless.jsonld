@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-frobenius-pairing",
     "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pairing-gauge-fluctuation-massless"
+  ],
   "tags": [
     "pairing",
     "variational",

@@ -8,7 +8,7 @@ import Mathlib.Tactic.Positivity
 # QOU.BraidKnot — z-recursion forward form (bridge to CKRecursion)
 
 **Bridge between the $z$-Taylor recursion class `ZRecursionCoeffs`
-(from `prop:qbeta-per-block-chi-closed-forms`, PR #1764) and the
+(from `conj:qbeta-per-block-chi-closed-forms`, PR #1764) and the
 generic $c_k$ depth-$d$ ladder recursion structure
 `QOU.QBeta.CKRecursion.CKRecursion` (from
 `prop:q-beta-c-k-recursion-from-habiro-q-difference`, landed on main
@@ -34,7 +34,7 @@ LaTeX label: `prop:qbeta-z-recursion-to-ck-recursion-bridge`
 
 namespace QOU.BraidKnot
 
-/-- Inlined from `prop:qbeta-per-block-chi-closed-forms` (PR #1764). -/
+/-- Inlined from `conj:qbeta-per-block-chi-closed-forms` (PR #1764). -/
 class ZRecursionCoeffs where
   a : ℕ → ℝ
   initial_0 : a 0 = 1/2
