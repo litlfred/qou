@@ -1482,6 +1482,21 @@
         "reviewed_at": "2026-11-21T21:45:00.000Z",
         "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
         "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. Fixed: the block now names only the symmetric q-dilogarithm. The Phi_q(z_i) wording in topological-mass-conjecture.md:12 and topological-mass.md:27 is outside this block and left for the owner."
+      },
+      {
+        "field_hash": {
+          "md": "ed040e32b2f6",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T16:11:04.000Z",
+        "reviewed_sha": "c0fe20c5774bbae3c7a18feec1a1be8eccea7e8f",
+        "notes": "Terminology only: tau_n = l_n o d_{n+1} is called the descent projection, matching def:descent-involution (idempotent); the argument is unchanged."
       }
     ],
     "da-empirical-fragility": [
