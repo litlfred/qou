@@ -1,3 +1,4 @@
+import QOU.Core.ComplexCutDomains
 import QOU.Transcendental.QCalculus.ComplexDilogarithmSlit
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 
@@ -71,9 +72,6 @@ open Complex MeasureTheory Metric Set Interval
 
 /-! ### `ℂ ∖ [1,∞)` is open -/
 
-/-- The complement of the cut, as a predicate: `w.im ≠ 0 ∨ w.re < 1`. -/
-def notCut : Set ℂ := {w : ℂ | w.im ≠ 0 ∨ w.re < 1}
-
 /-- **`ℂ ∖ [1,∞)` is open.** Its complement `{w | w.im = 0 ∧ 1 ≤ w.re}` is the
 intersection of two closed preimages. -/
 theorem isOpen_notCut : IsOpen notCut := by
@@ -83,8 +81,6 @@ theorem isOpen_notCut : IsOpen notCut := by
   rw [← isClosed_compl_iff, hc]
   exact (isClosed_singleton.preimage Complex.continuous_im).inter
     (isClosed_Ici.preimage Complex.continuous_re)
-
-theorem mem_notCut_iff {w : ℂ} : w ∈ notCut ↔ (w.im ≠ 0 ∨ w.re < 1) := Iff.rfl
 
 /-! ### The uniform lower bound — the piece Mathlib does not supply -/
 
