@@ -1029,6 +1029,21 @@
         "severity": "minor",
         "evidence": "The idempotent `avg` is an extra hypothesis that supplies the whole content; the statement says \"for any QOU\". The ref is a `def`. Isotypic idempotency assumes a semisimple torus action.",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "a20f16b1d49a",
+          "ts": "d62ab4676490"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T15:45:16.000Z",
+        "reviewed_sha": "9c4af644b5e92d602daee39c1876d677dd467173",
+        "notes": "Only symbols renamed (pi_H, pi_V -> wt_0, wt_{!=0}) under the owner ruling 2026-12-07. The 2026-11-15 objection stands: the isotypic projectors assume a semisimple torus action and the Lean takes the idempotent averaging operator as a hypothesis."
       }
     ],
     "da-lean-narrative-divergence": [

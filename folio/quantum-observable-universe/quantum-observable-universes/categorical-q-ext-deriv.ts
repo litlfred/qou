@@ -1,6 +1,9 @@
 import { definition } from "../../schema/builders";
 
 export default definition({
+  authorNotes: [
+    { kind: "refined-framing", date: "2026-12-07", body: "Owner ruling 2026-12-07: $\\pi_V$ means the contact projection $\\varTheta_A \\wedge \\iota_\\xi$ everywhere, and the torus-weight projections are written $\\mathrm{wt}_0$, $\\mathrm{wt}_{\\neq 0}$. The definition earlier did not say which projection $\\pi_V$ is; it now names the contact projection of the categorical Reeb derivation." },
+  ],
   label: "def:categorical-q-ext-deriv",
   defines: ["categorical-q-ext-deriv"],
   title: "Categorical $q$-deformed exterior derivative",
@@ -10,6 +13,7 @@ export default definition({
   },
   uses: [
     "def:categorical-connection",
+    "def:categorical-reeb",
     "def:aether-parameter",
     "prop:positive-definite-dagger",
   ],
