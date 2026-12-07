@@ -368,6 +368,7 @@ export default chapter({
         "crossing-energy-decomposition-proof",
         "strangelet-crossing-energy",
         "strangelet-crossing-energy-proof",
+        "strangelet-quark-charges",
         "strangelet-witten-stability",
 
         // — Phase diagram: deconfinement, CFL, equation of state
@@ -377,7 +378,6 @@ export default chapter({
         "hopf-diquark-physical",
         "hopf-diquark-crossing-energy",
         "borromean-hopf-energy-crossover",
-        "borromean-hopf-energy-crossover-proof",
         "borromean-hopf-energy-crossover-factor-250",
         "color-superconductivity-borromean",
         "eos-borromean-cfl",
