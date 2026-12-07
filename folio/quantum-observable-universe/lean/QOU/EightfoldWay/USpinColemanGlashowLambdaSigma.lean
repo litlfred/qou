@@ -92,23 +92,16 @@ theorem div_three_mul_div_three (a b : K) :
   rw [h9, div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv, _root_.mul_inv_rev]
   ring
 
-/-- Up-quark charge in third-units, `3·Q_u = 2`. The pair operators of
-`NucleonWeightSpaceTwoTerm` §8 are in ninth-units `(3Q) ⊗ (3Q)`, so the hyperon pair matrices
-below are built from these whole-number charges. -/
-def tUp (K : Type*) [Field K] : K := 2
+/-- Up-quark charge in third-units, `3·Q_u = 2` (so `tUp = 3·qUp` wherever `3` is a unit).
+The pair operators of `NucleonWeightSpaceTwoTerm` §8 are in ninth-units `(3Q) ⊗ (3Q)`, so
+the hyperon pair matrices below are built from these whole-number charges. -/
+def tUp (K : Type*) [CommRing K] : K := 2
 
 /-- Down-quark charge in third-units, `3·Q_d = -1`. -/
-def tDown (K : Type*) [Field K] : K := -1
+def tDown (K : Type*) [CommRing K] : K := -1
 
 /-- Strange-quark charge in third-units, `3·Q_s = -1`. -/
-def tStrange (K : Type*) [Field K] : K := -1
-
-theorem tUp_eq (h3 : (3 : K) ≠ 0) : tUp K = 3 * qUp K := by
-  unfold tUp qUp; field_simp
-theorem tDown_eq (h3 : (3 : K) ≠ 0) : tDown K = 3 * qDown K := by
-  unfold tDown qDown; field_simp
-theorem tStrange_eq (h3 : (3 : K) ≠ 0) : tStrange K = 3 * qStrange K := by
-  unfold tStrange qStrange; field_simp
+def tStrange (K : Type*) [CommRing K] : K := -1
 
 /-- U-spin charge invariance in third-units. -/
 theorem uSpin_charge_invariance_t : tDown K = tStrange K := rfl
