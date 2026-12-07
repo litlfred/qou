@@ -1,0 +1,7 @@
+Hecke and braid relations hold on both weight spaces.
+R on uu: q uu; R on dd: q dd  -> a like-flavour crossing is s for u and for d alike.
+tr_M+1(word) - tr_M-1(word) = 0
+tr_M+1(word) = (q**3 - q**2 + 1)*(q**3 + q**2 - 1)*(q**8 - q**6 + q**4 - q**2 + 1)/q**7  (= 1.50486186665291 at q0)
+quantum traces: p = q*T, n = T/q; n/p = q^-2 = 0.811653754365758
+energy map E = -E0 ln(q^m T) (WeightSpaceNucleonReal.np_eq_cell): E_n - E_p = 2 E0 ln q > 0; 2 ln q0 = 0.208681440639039
+production word under the same energy map: E_n - E_p = E0 ln(tr p / tr n) = 0.281057369238 E0  (n above p; the tower reads the trace the other way round)
