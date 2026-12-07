@@ -2781,9 +2781,14 @@ import HeckeTemperleyLieb.HeckeBraidedMonoidalCategory
 import HeckeTemperleyLieb.GeneralNJucysMurphyAndBernsteinCenter
 import MathlibExt.BlochSuslinAndGoncharovB3
 import QOU.BringsSurface.BringNewtonIdealAndConductor50Arithmetic
-import QOU.BringsSurface.LogTraceCharacterisation
-import QOU.QBeta.EigenphaseAlgebraicNoGo
-import QOU.Nuclear.ProjectorBridgeOrdering
+import QOU.Transcendental.BringsSurface.LogTraceCharacterisation
+import QOU.Transcendental.BringsSurface.LogUniquenessContinuous
+import QOU.Transcendental.BringsSurface.LogUniquenessMonotone
+import QOU.Transcendental.BringsSurface.LogUniquenessNeedsRegularity
+import QOU.QBeta.ClaspTrace
+import QOU.Nuclear.ProjectorBridgeTraces
+import QOU.Transcendental.QBeta.EigenphaseAlgebraicNoGo
+import QOU.Transcendental.Nuclear.ProjectorBridgeOrdering
 import QOU.Nuclear.WeightSpaceWordIsospin
 import HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
 import QCalculus.FigureEightRotated3DIndexConvention

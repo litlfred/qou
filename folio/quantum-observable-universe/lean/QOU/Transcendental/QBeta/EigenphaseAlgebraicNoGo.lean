@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.RingTheory.Algebraic.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
+import QOU.QBeta.ClaspTrace
 
 /-!
 # The eigenphase `α = (z − 1)h/2`: what the clasp identity says, and why no algebraic matrix has it
@@ -8,7 +9,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 Bean `qou-pdix` (the Q_β ladder eigenphase); owner's plan of 2026-11-29, rank 2. Pure algebra
 and number theory; no physical reading.
 
-* `clasp_trace` and `clasp_half_defect`: from `σ² = hσ + 1`, `τ 1 = 1` and `τ σ = z`,
+* `clasp_trace` and `clasp_half_defect` (in `QOU.QBeta.ClaspTrace`): from `σ² = hσ + 1`, `τ 1 = 1` and `τ σ = z`,
   `τ(σ²) = 1 + hz`, so `(τ(σ²) − (1 + h))/2 = (z − 1)h/2`, and
   `τ(σ² − σ + σ⁻¹) = 1 + (z − 1)h` with `σ⁻¹ = σ − h`. These are rewritings of `α`; they do not
   produce the matrix `M` with `tr M = 2 cos α`, `det M = 1` that the bean asks for.
@@ -16,6 +17,8 @@ and number theory; no physical reading.
   `e^{i x}` (`x ∈ ℚ`, `x ≠ 0`) is transcendental (Lindemann 1882; cited, passed as the hypothesis
   `hHL`, since Mathlib does not yet have it). Then no rational matrix has trace `2 cos x`, so none
   has spectrum `{e^{±ix}}` (the determinant is not even needed).
+
+Archimedean step: T3 no_rational_matrix_with_eigenphase
 
 Reading (not formalised beyond the statement): at a rational `q > 1`, `z_D = q³/(q² + 1)` and
 `h = q − q⁻¹` are rational, so `α(q)` is rational, and any matrix with entries in `ℚ(q)`
@@ -28,30 +31,6 @@ entries in `ℚ(q)`. It leaves open a normalisation outside `ℚ(q)`, which the 
 
 namespace QOU.QBeta.EigenphaseNoGo
 
-section Clasp
-
-variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
-
-/-- `τ(σ²) = 1 + h z`. -/
-theorem clasp_trace (τ : A →ₗ[R] R) (σ : A) (h z : R)
-    (hq : σ * σ = h • σ + 1) (h1 : τ 1 = 1) (hs : τ σ = z) :
-    τ (σ * σ) = 1 + h * z := by
-  rw [hq, map_add, map_smul, hs, h1, smul_eq_mul, add_comm]
-
-/-- `τ(σ²) − (1 + h) = (z − 1) h`: twice the eigenphase is the clasp's Markov defect from `z = 1`. -/
-theorem clasp_half_defect (τ : A →ₗ[R] R) (σ : A) (h z : R)
-    (hq : σ * σ = h • σ + 1) (h1 : τ 1 = 1) (hs : τ σ = z) :
-    τ (σ * σ) - (1 + h) = (z - 1) * h := by
-  rw [clasp_trace τ σ h z hq h1 hs]; ring
-
-/-- `τ(σ² − σ + σ⁻¹) = 1 + (z − 1)h`, with `σ⁻¹ = σ − h`. -/
-theorem clasp_combination (τ : A →ₗ[R] R) (σ : A) (h z : R)
-    (hq : σ * σ = h • σ + 1) (h1 : τ 1 = 1) (hs : τ σ = z) :
-    τ (σ * σ - σ + (σ - h • 1)) = 1 + (z - 1) * h := by
-  rw [map_add, map_sub, map_sub, map_smul, clasp_trace τ σ h z hq h1 hs, hs, h1, smul_eq_mul]
-  ring
-
-end Clasp
 
 open Complex Polynomial
 
@@ -59,15 +38,6 @@ open Complex Polynomial
 `x ≠ 0`. Cited (Lindemann 1882), not proved here. -/
 def HermiteLindemannRat : Prop :=
   ∀ x : ℚ, x ≠ 0 → Transcendental ℚ (Complex.exp ((x : ℂ) * I))
-
-/-- `w = e^{ix}` is a root of `w² − (2 cos x) w + 1`. -/
-theorem exp_root (x : ℝ) :
-    Complex.exp ((x : ℂ) * I) ^ 2 - (2 * Real.cos x : ℂ) * Complex.exp ((x : ℂ) * I) + 1 = 0 := by
-  push_cast
-  rw [Complex.cos]
-  have he : Complex.exp ((x : ℂ) * I) * Complex.exp (-(x : ℂ) * I) = 1 := by
-    rw [← Complex.exp_add]; simp
-  linear_combination (-1 : ℂ) * he
 
 /-- **No rational `2 × 2` matrix has trace `2 cos x` for rational `x ≠ 0`**,
 given Hermite–Lindemann. -/
@@ -79,7 +49,14 @@ theorem no_rational_matrix_with_eigenphase (hHL : HermiteLindemannRat)
   · intro h0
     have := congrArg (fun p => p.coeff 2) h0
     simp [coeff_one] at this
-  · have hroot := exp_root (x : ℝ)
+  · -- `w = e^{ix}` is a root of `w² − (2 cos x) w + 1`
+    have hroot : Complex.exp (((x : ℝ) : ℂ) * I) ^ 2 -
+        (2 * Real.cos (x : ℝ) : ℂ) * Complex.exp (((x : ℝ) : ℂ) * I) + 1 = 0 := by
+      push_cast
+      rw [Complex.cos]
+      have he : Complex.exp ((x : ℂ) * I) * Complex.exp (-(x : ℂ) * I) = 1 := by
+        rw [← Complex.exp_add]; simp
+      linear_combination (-1 : ℂ) * he
     have hc : ((M.trace : ℚ) : ℂ) = (2 * Real.cos x : ℂ) := by
       have := congrArg (fun r : ℝ => (r : ℂ)) htr
       push_cast at this ⊢
