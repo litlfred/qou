@@ -381,20 +381,29 @@ noncomputable def yLambdaCyclotomicDenominator {R : Type u} [Field R]
     That closed form is `QOU.SchurWeyl.sum_dim_schurPrincipal`, stated for
     `YoungDiagram` and a different `schurPrincipal`, and it still needs a bridge to
     this file's list-based recipe. Exact rational-function checks for every
-    `λ ⊢ n ≤ 7` find the reduced denominator cyclotomic. -/
+    `λ ⊢ n ≤ 7` find the reduced denominator cyclotomic.
+
+    **Hypothesis on `q` (corrected 2026-12-07).** The first version assumed only
+    `Z_n(q) ≠ 0` and `D_λ(q) ≠ 0`, and that version is **false**. Over `ZMod 11`, at
+    `λ = (3,2)` and any `q ≠ 0, ±1`, we have `q^{10} = 1`. So the hook-5 denominators
+    of `(5)` and `(1⁵)` vanish, and Lean's `x / 0 = 0` changes `Z_5(q)`, while
+    `D_{(3,2)}` (hooks 4, 3, 2, 1, 1) stays nonzero. The statement needs every hook
+    denominator of every `µ ⊢ n` nonzero, which is `q^{2k} ≠ 1` for `1 ≤ k ≤ n`, and also
+    `1 + q² ≠ 0`. An exact check of this form passes in every `ZMod p`, `p ≤ 31`, at every
+    `q`, for all `λ ⊢ n ≤ 6`. -/
 -- Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors," Invent. Math. 92 (1988). Verified-clean — see folio/bib-qa-verifications.json
 class YLambdaRecipeCyclotomicFactor : Prop where
   factor : ∀ (n : ℕ), ∀ lam ∈ partitionsOf n, ∃ P : Polynomial ℤ,
-    ∀ {R : Type u} [Field R] (q : R), partitionFunctionZ n q ≠ 0 →
-      yLambdaCyclotomicDenominator lam q ≠ 0 →
+    ∀ {R : Type u} [Field R] (q : R), 1 + q ^ 2 ≠ 0 →
+      (∀ k : ℕ, 1 ≤ k → k ≤ n → q ^ (2 * k) ≠ 1) →
       yLambdaRecipe lam q * yLambdaCyclotomicDenominator lam q =
         Polynomial.eval₂ (Int.castRingHom R) q P
 
 theorem y_lambda_cyclotomic_via_recipe [h : YLambdaRecipeCyclotomicFactor.{u}]
     (n : ℕ) (lam : List ℕ) (hlam : lam ∈ partitionsOf n) :
     ∃ P : Polynomial ℤ,
-      ∀ {R : Type u} [Field R] (q : R), partitionFunctionZ n q ≠ 0 →
-        yLambdaCyclotomicDenominator lam q ≠ 0 →
+      ∀ {R : Type u} [Field R] (q : R), 1 + q ^ 2 ≠ 0 →
+        (∀ k : ℕ, 1 ≤ k → k ≤ n → q ^ (2 * k) ≠ 1) →
         yLambdaRecipe lam q * yLambdaCyclotomicDenominator lam q =
           Polynomial.eval₂ (Int.castRingHom R) q P :=
   h.factor n lam hlam
