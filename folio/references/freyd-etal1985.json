@@ -1,0 +1,45 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "freyd-etal1985",
+  "type": "article-journal",
+  "title": "A new polynomial invariant of knots and links",
+  "author": [
+    {
+      "family": "Freyd",
+      "given": "P."
+    },
+    {
+      "family": "Yetter",
+      "given": "D."
+    },
+    {
+      "family": "Hoste",
+      "given": "J."
+    },
+    {
+      "family": "Lickorish",
+      "given": "W. B. R."
+    },
+    {
+      "family": "Millett",
+      "given": "K."
+    },
+    {
+      "family": "Ocneanu",
+      "given": "A."
+    }
+  ],
+  "container-title": "Bulletin of the American Mathematical Society",
+  "volume": "12",
+  "issue": "2",
+  "page": "239-246",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "DOI": "10.1090/S0273-0979-1985-15361-3",
+  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). Announcement (8 pp) of the two-variable HOMFLY polynomial; the Ocneanu trace on the Hecke algebra gives it. UNVERIFIED: page range (recalled)."
+}

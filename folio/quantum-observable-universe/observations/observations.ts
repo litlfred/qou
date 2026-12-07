@@ -127,8 +127,12 @@ export default chapter({
       blocks: [
         "conditional-hypotheses-intro",
         "pauli-ladder-fermi-spacing",
+        "layer-spacing-law",
+        "fold-level-ladder-scaling",
+        "fold-level-ladder-how-it-fits",
         "edge-share-markov-power-uncapped",
         "one-cell-edge-share-rule",
+        "edge-share-unknown-mechanism",
         "folded-yukawa-shell-term",
         "t1-interface-pairing",
         "coulomb-cell-fibre-steps",

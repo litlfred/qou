@@ -65,7 +65,7 @@ Binding:
   CHANGED 2026-08-29 (bean qou-0gqn). This module used to default to its
   own proton-tower anchor, `E_0 = m_p_CODATA / m_proton_tower` via
   `calibrate_E0_tower`, and this docstring said "NOT the β-decay Q-value
-  0.78233341 MeV". Both are now reversed, for two reasons:
+  0.78233356 MeV". Both are now reversed, for two reasons:
 
     1. That anchor was never the canonical one, and the module already
        knew: its own inline note called it an "alt-calibration
@@ -726,7 +726,7 @@ if __name__ == "__main__":
             "E_0_calibration": "proton-tower (m_p_CODATA / m_proton_tower)",
             "note": (
                 "per-result E_0_MeV_per_cat values are in `results[]`; "
-                "this module does NOT use the β-decay Q-value 0.78233341 "
+                "this module does NOT use the β-decay Q-value 0.78233356 "
                 "MeV as E_0."
             ),
         },

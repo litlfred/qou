@@ -1,0 +1,8 @@
+f_w at q0 {1: '0.905826877183', 2: '0.829390908488', 3: '0.767351367528', -1: '1.11602622708', -2: '1.25897662491', -3: '1.43509901337'}
+E1: two photon vertices with handed factor move alpha by -17.9477668573 % vs scored < 1e-9
+candidates 48 null hit prob per target 0.3675
+Q_beta [((1, 2), '0.82052233'), ((2, 1), '0.82939091')]
+np_unit_2 [((-2, 3), '1.9955058')]
+np_unit_half [((-2, -3), '0.50112607')]
+spin_orbit_half [((-2, -3), '0.50112607')]
+sqrt5_family []

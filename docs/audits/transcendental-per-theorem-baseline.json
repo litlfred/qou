@@ -643,7 +643,7 @@
   "QOU/Transcendental/Nuclear/BoostFactorNZNormalization.lean": 5,
   "QOU/Transcendental/Nuclear/BraidImageEigenphaseAlgebraic.lean": 3,
   "QOU/Transcendental/Nuclear/BraidImageEigenphaseExclusion.lean": 14,
-  "QOU/Transcendental/Nuclear/C1ConnectionAlgebraicIdentities.lean": 30,
+  "QOU/Transcendental/Nuclear/C1ConnectionAlgebraicIdentities.lean": 5,
   "QOU/Transcendental/Nuclear/C1ConnectionAnalyticDischarge.lean": 48,
   "QOU/Transcendental/Nuclear/C1ConnectionPoles.lean": 35,
   "QOU/Transcendental/Nuclear/C1RamifiedLeadingBlocksReal.lean": 2,
