@@ -669,6 +669,7 @@ import QOU.Core.Glossary
 import QOU.Transcendental.BraidsAndKnots.QSubstrateSqrt
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ
 import QOU.Transcendental.BraidsAndKnots.BlockResidues
+import QOU.Transcendental.BraidsAndKnots.NonSelfIntersection
 import QOU.Transcendental.BraidsAndKnots.HiggsCategoricalMassFormulaReal
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Assoc
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Braiding
@@ -1225,6 +1226,7 @@ import QOU.BraidsAndKnots.MesonFusionIndexSelection
 import QOU.BraidsAndKnots.ElectronWordCandidates
 import QOU.BraidsAndKnots.WeakVertexElectronFactor
 import QOU.Nuclear.WeakVertexTwoTerm
+import QOU.Nuclear.ReebTensorSpinOrbitReading
 import QOU.BraidsAndKnots.ElectronPositronWrithe
 import QOU.BraidsAndKnots.ElectronLevelWord
 import QOU.BraidsAndKnots.BraidWordOnShellAndMagicReadout
@@ -2404,6 +2406,8 @@ import QOU.MassTheory.LagrangianKZInputs
 import QOU.MassTheory.TripleCollisionResidueConstant
 import QOU.MassTheory.LogPoleAtInfinityPolynomialForm
 import QOU.MassTheory.BridgeADeligneGauge
+import QOU.MassTheory.BridgeAHeckeFromLocalResidue
+import QOU.Nuclear.NucleonSplitScale
 import QOU.Transcendental.MassTheory.BridgeADeligneKZ
 import QOU.Transcendental.MassTheory.BridgeAMultiplicativeIntegral
 import QOU.Transcendental.MassTheory.BridgeAStokesNBody
