@@ -2,8 +2,8 @@
   5₂ INNER SUM, MIRROR HALF — the horn law near y = 1 from the single value F(ζ).
 
   With G_j = F(ζ^j) the cyclic recurrence reads G_{j+2} = 2G_{j+1} − (1 − ζ^j)G_j − 1/N², and
-  its y = 1 instance gives G_2 = 2G_1 − 1/N² (`innerF_zeta_sq`). With s = e^{iπ/N} (s² = ζ) and
-  Π_j = ∏_{1≤m<j}(1 + s^m), the quotient U_k = G_{k+1}/Π_{k+1} obeys (`Useq_rec`)
+  its y = 1 instance gives G_2 = 2G_1 − 1/N² (in `Useq_one`). With s = e^{iπ/N} (s² = ζ) and
+  Π_j = ∏_{1≤m<j}(1 + s^m), the quotient U_k = G_{k+1}/Π_{k+1} obeys (`mirror_quot_rec`, Core)
 
       (1 + s^{m+2})(U_{m+2} − U_{m+1}) = (1 − s^{m+1})(U_{m+1} − U_m) + (s^{m+1} − s^{m+2})U_{m+1} − N⁻²/Π_{m+2},
 
@@ -24,46 +24,19 @@ open Real QOU.Archimedean QOU.Knot.FigureEightVolume
 
 noncomputable def sN (N : ℕ) : ℂ := Complex.exp (((π / N) : ℝ) * Complex.I)
 
-theorem sN_pow (N k : ℕ) : sN N ^ k = Complex.exp ((((k : ℝ) * π / N : ℝ) : ℂ) * Complex.I) := by
-  rw [sN, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
-
 theorem sN_sq (N : ℕ) : sN N ^ 2 = zetaN N := by
-  rw [sN_pow, zetaN]; congr 1; push_cast; ring
+  rw [sN, zetaN, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
 
-theorem norm_sN_pow (N k : ℕ) : ‖sN N ^ k‖ = 1 := by
-  rw [sN_pow]; exact Complex.norm_exp_ofReal_mul_I _
-
-theorem norm_one_sub_sN_pow {N k : ℕ} (hk : k ≤ 2 * N) :
-    ‖1 - sN N ^ k‖ = 2 * Real.sin ((k : ℝ) * π / ((2 * N : ℕ) : ℝ)) := by
-  rw [sN_pow, QOU.Knot.norm_one_sub_exp_ofReal_mul_I]
-  rcases Nat.eq_zero_or_pos N with h | h
-  · subst h; simp
-  have hNR : (0 : ℝ) < N := by exact_mod_cast h
-  have hx : (k : ℝ) * π / N / 2 = (k : ℝ) * π / ((2 * N : ℕ) : ℝ) := by
-    push_cast; field_simp
-  rw [hx, abs_of_nonneg]
-  apply Real.sin_nonneg_of_nonneg_of_le_pi (by positivity)
-  have hk' : (k : ℝ) ≤ 2 * N := by exact_mod_cast hk
-  rw [div_le_iff₀ (by push_cast; positivity)]; push_cast; nlinarith [Real.pi_pos]
+/-- `s = conj p`: the mirror unit is the conjugate of the half-angle unit `pN` of
+`FiveTwoInnerGronwall`, so its norms are those of `pN` (`norm_one_add_sN_pow`). -/
+theorem sN_eq_conj (N : ℕ) : sN N = (starRingEnd ℂ) (pN N) := by
+  rw [pN, sN, ← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I]
+  congr 1; push_cast; ring
 
 theorem norm_one_add_sN_pow {N k : ℕ} (hN : N ≠ 0) (hk : k ≤ N) :
     ‖1 + sN N ^ k‖ = 2 * Real.cos ((k : ℝ) * π / (2 * N)) := by
-  have hNR : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
-  have h1 : 1 + sN N ^ k = 1 - Complex.exp ((((k : ℝ) * π / N + π : ℝ) : ℂ) * Complex.I) := by
-    rw [sN_pow]
-    have : Complex.exp ((((k : ℝ) * π / N + π : ℝ) : ℂ) * Complex.I)
-        = Complex.exp ((((k : ℝ) * π / N : ℝ) : ℂ) * Complex.I) * Complex.exp (π * Complex.I) := by
-      rw [← Complex.exp_add]; congr 1; push_cast; ring
-    rw [this, Complex.exp_pi_mul_I]; ring
-  rw [h1, QOU.Knot.norm_one_sub_exp_ofReal_mul_I]
-  have hx : ((k : ℝ) * π / N + π) / 2 = (k : ℝ) * π / (2 * N) + π / 2 := by field_simp
-  rw [hx, Real.sin_add_pi_div_two, abs_of_nonneg]
-  apply Real.cos_nonneg_of_mem_Icc
-  have hk' : (k : ℝ) ≤ N := by exact_mod_cast hk
-  constructor
-  · have : 0 ≤ (k : ℝ) * π / (2 * N) := by positivity
-    linarith [Real.pi_pos]
-  · rw [div_le_iff₀ (by positivity)]; nlinarith [Real.pi_pos]
+  rw [sN_eq_conj, ← map_pow, ← map_one (starRingEnd ℂ), ← map_add, Complex.norm_conj,
+    norm_one_add_pN_pow hN hk]
 
 /-- `Π_j = ∏_{1≤m<j} (1 + s^m)`, `|Π_j| = ∏_{1≤m<j} 2 cos(πm/2N)`. -/
 noncomputable def sProd (N j : ℕ) : ℂ := ∏ m ∈ Finset.Ico 1 j, (1 + sN N ^ m)
@@ -89,54 +62,8 @@ theorem one_le_norm_sProd {N : ℕ} (hN : N ≠ 0) : ∀ j, 2 * j ≤ N + 2 → 
 theorem sProd_ne_zero {N j : ℕ} (hN : N ≠ 0) (hj : 2 * j ≤ N + 2) : sProd N j ≠ 0 := by
   have := one_le_norm_sProd hN j hj; intro h; rw [h, norm_zero] at this; linarith
 
-/-- `G_2 = 2G_1 − 1/N²`: the `y = 1` instance of the cyclic recurrence. -/
-theorem innerF_zeta_sq {N : ℕ} (hN : N ≠ 0) :
-    innerF N (zetaN N ^ 2) = 2 * innerF N (zetaN N) - 1 / (N : ℂ) ^ 2 := by
-  have h := innerF_rec hN (y := 1) (one_pow N)
-  simp only [sub_self, zero_mul, zero_sub, mul_one] at h
-  linear_combination h
-
 /-- `U_k = F(ζ^{k+1}) / Π_{k+1}`: the mirror of `Rseq`, read from `y = ζ` upward. -/
 noncomputable def Useq (N k : ℕ) : ℂ := innerF N (zetaN N ^ (k + 1)) / sProd N (k + 1)
-
-theorem Useq_rec {N m : ℕ} (hN : N ≠ 0) (hm : 2 * (m + 2) ≤ N) :
-    (1 + sN N ^ (m + 2)) * (Useq N (m + 2) - Useq N (m + 1))
-      = (1 - sN N ^ (m + 1)) * (Useq N (m + 1) - Useq N m)
-        + (sN N ^ (m + 1) - sN N ^ (m + 2)) * Useq N (m + 1)
-        - (1 / (N : ℂ) ^ 2) / sProd N (m + 2) := by
-  have hyN : (zetaN N ^ (m + 1)) ^ N = 1 := by
-    rw [← pow_mul, mul_comm, pow_mul, zetaN_pow_N hN, one_pow]
-  have hrec := innerF_rec hN hyN
-  have e1 : zetaN N * zetaN N ^ (m + 1) = zetaN N ^ (m + 2) := by ring
-  have e1' : zetaN N ^ 2 * zetaN N ^ (m + 1) = zetaN N ^ (m + 3) := by ring
-  rw [e1, e1'] at hrec
-  have hP1 := sProd_ne_zero hN (j := m + 1) (by omega)
-  have hP2 := sProd_ne_zero hN (j := m + 2) (by omega)
-  have hP3 := sProd_ne_zero hN (j := m + 3) (by omega)
-  have e2 : sProd N (m + 2) = sProd N (m + 1) * (1 + sN N ^ (m + 1)) := QOU.Core.geomPoch_add_succ (sN N) (by omega)
-  have e3 : sProd N (m + 3) = sProd N (m + 2) * (1 + sN N ^ (m + 2)) := QOU.Core.geomPoch_add_succ (sN N) (by omega)
-  have ez : 1 - zetaN N ^ (m + 1) = (1 - sN N ^ (m + 1)) * (1 + sN N ^ (m + 1)) := by
-    rw [← sN_sq, ← pow_mul]; ring
-  have ha2 : (1 + sN N ^ (m + 2)) ≠ 0 := by
-    intro h; apply hP3; rw [e3, h, mul_zero]
-  have ha1 : (1 + sN N ^ (m + 1)) ≠ 0 := by
-    intro h; apply hP2; rw [e2, h, mul_zero]
-  unfold Useq
-  rw [show m + 1 + 1 = m + 2 by ring, show m + 2 + 1 = m + 3 by ring]
-  have key : (1 + sN N ^ (m + 2)) * (innerF N (zetaN N ^ (m + 3)) / sProd N (m + 3)
-        - innerF N (zetaN N ^ (m + 2)) / sProd N (m + 2))
-      - ((1 - sN N ^ (m + 1)) * (innerF N (zetaN N ^ (m + 2)) / sProd N (m + 2)
-          - innerF N (zetaN N ^ (m + 1)) / sProd N (m + 1))
-        + (sN N ^ (m + 1) - sN N ^ (m + 2)) * (innerF N (zetaN N ^ (m + 2)) / sProd N (m + 2))
-        - (1 / (N : ℂ) ^ 2) / sProd N (m + 2))
-      = ((1 - zetaN N ^ (m + 1)) * innerF N (zetaN N ^ (m + 1))
-          - 2 * innerF N (zetaN N ^ (m + 2)) + innerF N (zetaN N ^ (m + 3))
-          + 1 / (N : ℂ) ^ 2) / sProd N (m + 2) := by
-    rw [ez, e3, e2]; field_simp; ring
-  rw [hrec] at key
-  have hz : (-1 / (N : ℂ) ^ 2 + 1 / (N : ℂ) ^ 2) / sProd N (m + 2) = 0 := by ring
-  rw [hz] at key
-  exact sub_eq_zero.mp key
 
 /-- One contracted mirror step, for `3(m+2) ≤ N`. -/
 theorem Useq_step_contract {N m : ℕ} (hN : N ≠ 0) (hm : 3 * (m + 2) ≤ N) :
@@ -144,6 +71,34 @@ theorem Useq_step_contract {N m : ℕ} (hN : N ≠ 0) (hm : 3 * (m + 2) ≤ N) :
       ≤ 3 / 5 * ‖Useq N (m + 1) - Useq N m‖ + π / N * ‖Useq N (m + 1)‖ + 1 / (N : ℝ) ^ 2 := by
   have hpi := Real.pi_pos
   have hNR : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
+  -- `|1 − s^k| = |1 − p^k|`, `s = conj p`
+  have hsub : ∀ {k : ℕ}, k ≤ 2 * N →
+      ‖1 - sN N ^ k‖ = 2 * Real.sin ((k : ℝ) * π / ((2 * N : ℕ) : ℝ)) := fun hk => by
+    rw [sN_eq_conj, ← map_pow, ← map_one (starRingEnd ℂ), ← map_sub, Complex.norm_conj,
+      norm_one_sub_pN_pow hk]
+  -- the mirror recurrence (`mirror_quot_rec`, Core) at `G_j = F(ζ^j)`, `Π_j`
+  have hrec : (1 + sN N ^ (m + 2)) * (Useq N (m + 2) - Useq N (m + 1))
+      = (1 - sN N ^ (m + 1)) * (Useq N (m + 1) - Useq N m)
+        + (sN N ^ (m + 1) - sN N ^ (m + 2)) * Useq N (m + 1)
+        - (1 / (N : ℂ) ^ 2) / sProd N (m + 2) := by
+    have hyN : (zetaN N ^ (m + 1)) ^ N = 1 := by
+      rw [← pow_mul, mul_comm, pow_mul, zetaN_pow_N hN, one_pow]
+    have h := innerF_rec hN hyN
+    rw [show zetaN N * zetaN N ^ (m + 1) = zetaN N ^ (m + 2) by ring,
+      show zetaN N ^ 2 * zetaN N ^ (m + 1) = zetaN N ^ (m + 3) by ring] at h
+    have hP := fun j (hj : 2 * j ≤ N + 2) => sProd_ne_zero hN (j := j) hj
+    have hq : ∀ k, 2 * (k + 1) ≤ N + 2 →
+        sProd N (k + 1) * Useq N k = innerF N (zetaN N ^ (k + 1)) := fun k hk => by
+      rw [Useq, mul_div_cancel₀ _ (hP (k + 1) hk)]
+    have e3 : sProd N (m + 3) = sProd N (m + 2) * (1 + sN N ^ (m + 2)) :=
+      QOU.Core.geomPoch_add_succ (sN N) (by omega)
+    refine mirror_quot_rec (G2 := innerF N (zetaN N ^ (m + 2))) (c := 1 / (N : ℂ) ^ 2)
+      (P1 := sProd N (m + 1)) (P2 := sProd N (m + 2))
+      (by rw [← pow_mul, mul_comm, pow_mul, sN_sq]) (by rw [h]; ring)
+      (QOU.Core.geomPoch_add_succ (sN N) (by omega)) (hq m (by omega)) (hq (m + 1) (by omega)) ?_
+      (d := (1 / (N : ℂ) ^ 2) / sProd N (m + 2)) ?_ (hP (m + 2) (by omega))
+    · rw [← e3]; exact hq (m + 2) (by omega)
+    · rw [mul_div_cancel₀ _ (hP (m + 2) (by omega))]
   have hc : ‖1 + sN N ^ (m + 2)‖ = 2 * Real.cos (((m + 2 : ℕ) : ℝ) * π / (2 * N)) :=
     norm_one_add_sN_pow hN (by omega)
   have h3 : 3 * ((m + 2 : ℕ) : ℝ) ≤ N := by exact_mod_cast hm
@@ -157,7 +112,7 @@ theorem Useq_step_contract {N m : ℕ} (hN : N ≠ 0) (hm : 3 * (m + 2) ≤ N) :
     rw [Real.le_sqrt (by norm_num) (by norm_num)]; norm_num
   have hc1 : 1 ≤ ‖1 + sN N ^ (m + 2)‖ := by rw [hc]; nlinarith
   have ha : ‖1 - sN N ^ (m + 1)‖ ≤ 3 / 5 * ‖1 + sN N ^ (m + 2)‖ := by
-    rw [norm_one_sub_sN_pow (by omega), hc]
+    rw [hsub (by omega), hc]
     have hx : ((m + 1 : ℕ) : ℝ) * π / ((2 * N : ℕ) : ℝ) ≤ π / 6 := by
       push_cast; rw [div_le_iff₀ (by positivity)]; push_cast at h3; nlinarith
     have hx0 : 0 ≤ ((m + 1 : ℕ) : ℝ) * π / ((2 * N : ℕ) : ℝ) := by positivity
@@ -166,7 +121,7 @@ theorem Useq_step_contract {N m : ℕ} (hN : N ≠ 0) (hm : 3 * (m + 2) ≤ N) :
     nlinarith
   have hb : ‖sN N ^ (m + 1) - sN N ^ (m + 2)‖ ≤ π / N * ‖1 + sN N ^ (m + 2)‖ := by
     have : sN N ^ (m + 1) - sN N ^ (m + 2) = sN N ^ (m + 1) * (1 - sN N ^ 1) := by ring
-    rw [this, norm_mul, norm_sN_pow, one_mul, norm_one_sub_sN_pow (by omega)]
+    rw [this, norm_mul, sN_eq_conj, ← map_pow, Complex.norm_conj, norm_pN_pow, one_mul, ← sN_eq_conj, hsub (by omega)]
     have hs := Real.sin_le (show 0 ≤ ((1 : ℕ) : ℝ) * π / ((2 * N : ℕ) : ℝ) by positivity)
     have : 2 * (((1 : ℕ) : ℝ) * π / ((2 * N : ℕ) : ℝ)) = π / N := by push_cast; field_simp
     nlinarith [mul_le_mul_of_nonneg_left hc1 (show 0 ≤ π / N by positivity)]
@@ -178,7 +133,7 @@ theorem Useq_step_contract {N m : ℕ} (hN : N ≠ 0) (hm : 3 * (m + 2) ≤ N) :
     rw [this]
     have : 0 ≤ 1 / (N : ℝ) ^ 2 := by positivity
     nlinarith
-  have := step_of_rec (Useq_rec hN (by omega)) ha hb hc1
+  have := step_of_rec hrec ha hb hc1
   linarith
 
 /-- **Mirror half, constant loss.** For `3(n+1) ≤ N`,
@@ -225,7 +180,11 @@ theorem Useq_zero (N : ℕ) : Useq N 0 = innerF N (zetaN N) := by
 theorem Useq_one {N : ℕ} (hN : N ≠ 0) :
     Useq N 1 = (2 * innerF N (zetaN N) - 1 / (N : ℂ) ^ 2) / (1 + sN N) := by
   unfold Useq
-  rw [show (1 : ℕ) + 1 = 2 by rfl, innerF_zeta_sq hN]
+  -- `G_2 = 2G_1 − 1/N²`: the `y = 1` instance of the cyclic recurrence
+  have h := innerF_rec hN (y := 1) (one_pow N)
+  simp only [sub_self, zero_mul, zero_sub, mul_one] at h
+  rw [show (1 : ℕ) + 1 = 2 by rfl, show innerF N (zetaN N ^ 2)
+    = 2 * innerF N (zetaN N) - 1 / (N : ℂ) ^ 2 by linear_combination h]
   congr 1
   simp [sProd]
 
