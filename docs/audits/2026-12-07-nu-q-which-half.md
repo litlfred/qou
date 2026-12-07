@@ -156,3 +156,32 @@ Checks:
 Out of scope, stated before the run: K3 reads the speed-of-light block's "temporal weight `ℏ_q`" as the duration of a
 step. `def:categorical-q-ext-deriv` gives vertical edges weight `q⁻¹ + ℏ_q = 1`. That second reading is
 `c = 1`, a = q⁻¹, `ν = q⁻²/2`, and it is reported as K3′.
+
+## 8. Chart results (probe `charts.py`, 15/15 checks as registered)
+
+| chart | ν | light speed a/c |
+|---|---|---|
+| K1 lattice units | ½ | 1 |
+| K2 time in Reeb circuits | 1/(2ℏ_q) | ℏ_q |
+| K3 the q-connection's own weights | ℏ_q c_q²/2 | **c_q** |
+| K3′ vertical weight 1 (`def:categorical-q-ext-deriv`) | q⁻²/2 | q⁻¹ |
+| K4 K3 in units with c_q = 1 | **ℏ_q/2** | 1 |
+| K5 one step lasts t_P | ℏ_q/2 | ℏ_q |
+
+1. **The q-connection chart (K3) is the only one in which the corpus's speed of light comes out as one edge
+   per step.** In that chart `ν = ℏ_q c_q²/2`. Measured in units where `c_q = 1`, this is
+   **`ν_q = ℏ_q/2` exactly** (R3; Lean `natural_units`). So `ν_q = ℏ_q/2` is not a free constant. It is the
+   viscosity of the q-connection chart, written in natural units. K5, the §3 reading, gives the same
+   number, but no block supports it, and `rem:discrete-planck-step` reads the other way (K2).
+2. **What is still a choice.** K3 reads the "temporal weight ℏ_q" of `rem:speed-of-light-regimes-lieb-robinson`
+   as the duration of one step. `def:categorical-q-ext-deriv` gives vertical edges weight 1 (K3′,
+   `ν = q⁻²/2`). The two blocks disagree on the vertical weight. Choosing K3 is what fixes `ν_q`.
+3. **`rem:planck-reynolds` mixes charts.** Its velocity `c_q` is a K3 quantity and its `ν_q = ℏ_q/2` is a K4 quantity.
+   With velocity, length and viscosity all in one chart, `Re = 2` for every `q`, in K3 and in K4 alike
+   (R4; Lean `reynolds_single_chart`). The block's `Re_q = 2/(q−1)`, and the q-dependent turbulence dial
+   built on it, come from the mixing. This is a corpus inconsistency, owner-gated, and no edit has been made.
+4. **No m = 1.** In K3, `ν = ℏ_q/(2m)` with `m c_q² = 1`, i.e. rest energy 1. K4 states the same thing in
+   units where `c_q = 1`. Under the owner's rule this is flagged: m = 1 appears here only as "rest energy 1 in
+   natural units", and that is a consequence of the chart, not an input.
+5. The horizontal weight `a = q⁻¹` is the conductance scaling `q⁻²` of #13054 (a) (R5). It must be counted
+   once: either in Δ_q or as a length, not both.

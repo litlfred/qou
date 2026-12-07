@@ -120,5 +120,20 @@ theorem walker_split (p r ρm ρ0 ρp : R) :
       = (p + r) * (ρp - 2 * ρ0 + ρm) + (p - r) * (-(ρp - ρm)) := by
   ring
 
+/-! ### Which chart gives `ℏ_q/2` (memo §7, probe `charts.py`) -/
+
+/-- R3: in the chart of the `q`-connection (each step reaches the next fibre with weight
+`a = q⁻¹` and advances the Reeb phase by `c = ℏ_q`, so `2cν = a²`), the viscosity in units
+with `c_q = 1/(q−1) = 1`, namely `ν·(q−1)²`, is `ℏ_q/2`. -/
+theorem natural_units (q qi hq ν : R) (hqi : q * qi = 1) (hh : q * hq = q - 1)
+    (hν : 2 * hq * ν = qi ^ 2) : 2 * (ν * (q - 1) ^ 2) = hq := by
+  linear_combination hq * (q * qi + 1) * hqi - 2 * ν * (q * hq + q - 1) * hh + q ^ 2 * hq * hν
+
+/-- R4: in one chart with velocity `1`, length `ℏ_q` and `2ν = ℏ_q`, the Reynolds number
+`Re` (with `Re·ν = 1·ℏ_q`) satisfies `ℏ_q·(Re − 2) = 0`, so `Re = 2` when `ℏ_q` is regular. -/
+theorem reynolds_single_chart (hq ν Re : R) (hν : 2 * ν = hq) (hRe : Re * ν = 1 * hq) :
+    hq * (Re - 2) = 0 := by
+  linear_combination 2 * hRe - Re * hν
+
 end QOU.FluidDynamics.NuQWhichHalf
 
