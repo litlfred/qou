@@ -32,7 +32,7 @@ throughout, so `A^{1/3}` never appears: a reading with coefficient `c` is a ball
 * `NamedNuclearLength` (class) and `NamedNuclearLength.exists_for_any_ratio` (proved): the
   "declared named length" option for `m_π`. The class fixes every nuclear length as a pure multiple of
   one length `ℓ` with `ℓ·m_π = ħc` and asserts **no** relation between `m_π/m_e` and `q`: an instance
-  exists for every positive ratio. `term_grading`: a term of power `k` in `1/ℓ` equals
+  exists for every invertible ratio. `term_grading`: a term of power `k` in `1/ℓ` equals
   `m_e·μ^k·X` with `μ = m_π/m_e`, so the declared option leaves exactly one dimensionless datum.
 -/
 
@@ -203,17 +203,17 @@ class NamedNuclearLength (K : Type*) [CommRing K] (hc ℓ d a mpi : K) : Prop wh
   spacing : 2 * d = 3 * ℓ
   range : 2 * a = ℓ
 
-/-- **The declared option fixes no ratio.** In a field where `2 ≠ 0`, for every `m_e ≠ 0`, every
-ratio `μ ≠ 0` and every `ħc`, there are lengths making `NamedNuclearLength` hold with
-`m_π = μ·m_e`. So declaring the length adds no relation between `m_π/m_e` and `q`: the ratio stays
-the one dimensionless datum (CAL-3). -/
-theorem NamedNuclearLength.exists_for_any_ratio {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
-    (hc me μ : K) (hme : me ≠ 0) (hμ : μ ≠ 0) :
-    ∃ ℓ d a : K, NamedNuclearLength K hc ℓ d a (μ * me) := by
-  refine ⟨hc * (μ * me)⁻¹, 3 * (hc * (μ * me)⁻¹) * 2⁻¹, hc * (μ * me)⁻¹ * 2⁻¹, ?_, ?_, ?_⟩
-  · field_simp
-  · field_simp
-  · field_simp
+/-- **The declared option fixes no ratio.** For every `m_e`, every ratio `μ` with `μ·m_e` a unit
+(inverse `u`), every `ħc`, and `2` a unit (inverse `t`), there are lengths making `NamedNuclearLength`
+hold with `m_π = μ·m_e`. So declaring the length adds no relation between `m_π/m_e` and `q`: the
+ratio stays the one dimensionless datum (CAL-3). -/
+theorem NamedNuclearLength.exists_for_any_ratio {K : Type*} [CommRing K] (hc me μ u t : K)
+    (hu : μ * me * u = 1) (ht : 2 * t = 1) :
+    ∃ ℓ d a : K, NamedNuclearLength K hc ℓ d a (μ * me) :=
+  ⟨hc * u, 3 * hc * u * t, hc * u * t,
+    { compton := by linear_combination hc * hu
+      spacing := by linear_combination (3 * hc * u) * ht
+      range := by linear_combination (hc * u) * ht }⟩
 
 /-- **Grading.** Under a declared length, a term with `k` powers of `1/ℓ`, `E·ℓᵏ·m_eᵏ = X·m_e·ħcᵏ`,
 equals `X·m_e·μᵏ` with `m_π = μ·m_e`: every term is `m_e` times a pure number times a power of the one
