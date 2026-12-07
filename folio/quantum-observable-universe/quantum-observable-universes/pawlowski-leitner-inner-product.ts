@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:pawlowski-leitner-inner-product",
   title: "Inner product on intertwiner spaces",
   proofs: ["prf:pawlowski-leitner-inner-product"],
-  lean: { ref: "qou:QOU.PawLeiInnerProduct",
+  lean: { ref: "qou:QOU.PawLeiInnerProduct.pawLei_pos_def",
     validation: "not_checked",
   },
   uses: [
