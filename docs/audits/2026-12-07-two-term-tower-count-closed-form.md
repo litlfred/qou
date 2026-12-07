@@ -20,17 +20,18 @@ The Lean file keeps `g` and `w` abstract.
    `p₁, p₂` (each `Z` times), `n₁, n₂` (each `N` times), `bpp` (`Z − 1`), `bpn` (1), `bnn` (`N − 1`)
    against the free list (unit in all `A − 1` interface slots), with `Z = a + 1`, `N = b + 1`,
 
-   `B(a, b) = c00 + c10 a + c01 b + c20 a² + c11 ab + c02 b²`,
+   `2B(a, b) = c00 + c10 a + c01 b + c20 a² + c11 ab + c02 b²`,
 
    where `B = core(free) − core(atom)` and the coefficients are explicit linear combinations of
-   values of `g` (Lean defs `c00` … `c02`).
+   values of `g` (Lean defs `c00` … `c02`, doubled so that the file is division-free over any
+   commutative ring; merge gate `base-ring`).
 4. **Recursion** (`binding_step_Z`, `binding_step_N`) and **constant second differences**
    (`binding_second_diff_Z = 2 c20`, `binding_second_diff_N = 2 c02`, `binding_mixed_diff = c11`).
 5. **No saturation** (`binding_diag`, `kappa_eq_zero_of_linear`). On `Z = N = n + 1`,
-   `B = κ n² + (c10 + c01) n + c00` with `κ = c20 + c11 + c02`. If `B` is affine in `n`, then `κ = 0`.
+   `2B = κ n² + (c10 + c01) n + c00` with `κ = c20 + c11 + c02`. If `B` is affine in `n`, then `2κ = 0`.
    Each of `c20, c11, c02` is `w` times the change in pair interaction when a unit interface slot
    is replaced by a bond slot, for example
-   `c20 = w (½(g(1·1) − g(bpp·bpp)) + (g(p₁·1) − g(p₁·bpp)) + (g(p₂·1) − g(p₂·bpp)))`.
+   `c20 = w ((g(1·1) − g(bpp·bpp)) + 2(g(p₁·1) − g(p₁·bpp)) + 2(g(p₂·1) − g(p₂·bpp)))`.
    So the `A²` growth comes only from the all-pairs term.
 6. **Product term** (`prod_atom`): atom product = free product · `bppᵃ · bpn · bnnᵇ`.
 

@@ -1,6 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Data.List.Perm.Basic
-import Mathlib.Data.Nat.Choose.Cast
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Algebra.BigOperators.Ring.List
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -24,11 +25,12 @@ This file keeps `g` and `w` abstract (any function, any weight) and proves:
 * `binding_closed_form`: for the atom slot list of the chain atom word (two slots per proton
   `p₁, p₂`, two per neutron `n₁, n₂`, `Z − 1` pp bonds, one pn bond, `N − 1` nn bonds) against
   the free list (bond slots replaced by the unit), with `Z = a + 1`, `N = b + 1`, the binding
-  `B = core(free) − core(atom)` is an explicit quadratic polynomial in `(a, b)`.
+  `B = core(free) − core(atom)` is an explicit quadratic polynomial in `(a, b)`. Everything is over a
+  commutative ring, so the file states `2B` with doubled coefficients (no division).
 * `binding_second_diff_Z`, `binding_second_diff_N`, `binding_mixed_diff`, `binding_diag`: the
   recursion in `Z` and `N` and its constant second differences.
-* `kappa_eq_zero_of_linear`: if the binding on `Z = N` is affine in `A`, the quadratic
-  coefficient `κ = c20 + c11 + c02` vanishes. The `A²` growth comes only from the all-pairs
+* `kappa_eq_zero_of_linear`: if the binding on `Z = N` is affine in `A`, then `2κ = 0` for the
+  (doubled) quadratic coefficient `κ = c20 + c11 + c02`. The `A²` growth comes only from the all-pairs
   term: `c20`, `c11`, `c02` are `w` times the change in pair interaction when a unit slot is
   replaced by a bond slot.
 * `prod_atom`: the product term of the atom list is the free one times `bppᵃ · bpn · bnnᵇ`.
@@ -142,8 +144,18 @@ end Lists
 
 section Nuclear
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K]
 variable (g : K → K) (w p₁ p₂ n₁ n₂ bpp bpn bnn : K)
+
+/-- `2 · C(n, 2) = n (n − 1)`, division-free. -/
+theorem two_mul_choose_two (n : ℕ) : (2 : K) * (n.choose 2 : K) = n * ((n : K) - 1) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Nat.choose_succ_succ, Nat.choose_one_right]
+    push_cast
+    rw [mul_add, ih]
+    ring
 
 /-- Atom slot counts, `Z = a + 1`, `N = b + 1`. -/
 def atomCounts (a b : ℕ) : List (K × ℕ) :=
@@ -158,104 +170,129 @@ def binding (a b : ℕ) : K :=
   core g w (expand (freeCounts p₁ p₂ n₁ n₂ a b))
     - core g w (expand (atomCounts p₁ p₂ n₁ n₂ bpp bpn bnn a b))
 
-/-- Constant coefficient. -/
+/-! The coefficients below are **twice** the coefficients of the quadratic `B(a, b)`, so that
+every statement is division-free over a commutative ring. -/
+
+/-- Twice the constant coefficient. -/
 def c00 : K :=
-  g 1 - g bpn + w * (g (p₁ * 1) + g (p₂ * 1) + g (n₁ * 1) + g (n₂ * 1))
-    - w * (g (p₁ * bpn) + g (p₂ * bpn) + g (n₁ * bpn) + g (n₂ * bpn))
+  2 * (g 1 - g bpn + w * (g (p₁ * 1) + g (p₂ * 1) + g (n₁ * 1) + g (n₂ * 1))
+    - w * (g (p₁ * bpn) + g (p₂ * bpn) + g (n₁ * bpn) + g (n₂ * bpn)))
 
-/-- Coefficient of `a`. -/
+/-- Twice the coefficient of `a`. -/
 def c10 : K :=
-  g 1 - g bpp + w * ((1/2) * g (1 * 1) + 2 * g (p₁ * 1) + 2 * g (p₂ * 1) + g (n₁ * 1) + g (n₂ * 1))
-    - w * (-(1/2) * g (bpp * bpp) + g (p₁ * bpp) + g (p₂ * bpp) + g (n₁ * bpp) + g (n₂ * bpp)
-      + g (bpp * bpn) + g (p₁ * bpn) + g (p₂ * bpn))
+  2 * (g 1 - g bpp) + w * (g (1 * 1) + 4 * g (p₁ * 1) + 4 * g (p₂ * 1) + 2 * g (n₁ * 1)
+      + 2 * g (n₂ * 1))
+    - w * (-g (bpp * bpp) + 2 * g (p₁ * bpp) + 2 * g (p₂ * bpp) + 2 * g (n₁ * bpp)
+      + 2 * g (n₂ * bpp) + 2 * g (bpp * bpn) + 2 * g (p₁ * bpn) + 2 * g (p₂ * bpn))
 
-/-- Coefficient of `b`. -/
+/-- Twice the coefficient of `b`. -/
 def c01 : K :=
-  g 1 - g bnn + w * ((1/2) * g (1 * 1) + g (p₁ * 1) + g (p₂ * 1) + 2 * g (n₁ * 1) + 2 * g (n₂ * 1))
-    - w * (-(1/2) * g (bnn * bnn) + g (p₁ * bnn) + g (p₂ * bnn) + g (n₁ * bnn) + g (n₂ * bnn)
-      + g (bpn * bnn) + g (n₁ * bpn) + g (n₂ * bpn))
+  2 * (g 1 - g bnn) + w * (g (1 * 1) + 2 * g (p₁ * 1) + 2 * g (p₂ * 1) + 4 * g (n₁ * 1)
+      + 4 * g (n₂ * 1))
+    - w * (-g (bnn * bnn) + 2 * g (p₁ * bnn) + 2 * g (p₂ * bnn) + 2 * g (n₁ * bnn)
+      + 2 * g (n₂ * bnn) + 2 * g (bpn * bnn) + 2 * g (n₁ * bpn) + 2 * g (n₂ * bpn))
 
-/-- Coefficient of `a²`: unit slot replaced by a pp bond slot, against itself and the protons. -/
+/-- Twice the coefficient of `a²`: a unit slot replaced by a pp bond slot, against itself and
+the protons. -/
 def c20 : K :=
-  w * ((1/2) * (g (1 * 1) - g (bpp * bpp)) + (g (p₁ * 1) - g (p₁ * bpp))
-    + (g (p₂ * 1) - g (p₂ * bpp)))
+  w * ((g (1 * 1) - g (bpp * bpp)) + 2 * (g (p₁ * 1) - g (p₁ * bpp))
+    + 2 * (g (p₂ * 1) - g (p₂ * bpp)))
 
-/-- Coefficient of `a b`. -/
+/-- Twice the coefficient of `a b`. -/
 def c11 : K :=
-  w * ((g (1 * 1) - g (bpp * bnn)) + (g (p₁ * 1) - g (p₁ * bnn)) + (g (p₂ * 1) - g (p₂ * bnn))
-    + (g (n₁ * 1) - g (n₁ * bpp)) + (g (n₂ * 1) - g (n₂ * bpp)))
+  2 * (w * ((g (1 * 1) - g (bpp * bnn)) + (g (p₁ * 1) - g (p₁ * bnn))
+    + (g (p₂ * 1) - g (p₂ * bnn)) + (g (n₁ * 1) - g (n₁ * bpp)) + (g (n₂ * 1) - g (n₂ * bpp))))
 
-/-- Coefficient of `b²`. -/
+/-- Twice the coefficient of `b²`. -/
 def c02 : K :=
-  w * ((1/2) * (g (1 * 1) - g (bnn * bnn)) + (g (n₁ * 1) - g (n₁ * bnn))
-    + (g (n₂ * 1) - g (n₂ * bnn)))
+  w * ((g (1 * 1) - g (bnn * bnn)) + 2 * (g (n₁ * 1) - g (n₁ * bnn))
+    + 2 * (g (n₂ * 1) - g (n₂ * bnn)))
 
-/-- **Closed form.** The binding is a quadratic polynomial in `(a, b) = (Z − 1, N − 1)`. -/
+/-- **Closed form.** Twice the binding is a quadratic polynomial in `(a, b) = (Z − 1, N − 1)`. -/
 theorem binding_closed_form (a b : ℕ) :
-    binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a b =
+    2 * binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a b =
       c00 g w p₁ p₂ n₁ n₂ bpn + c10 g w p₁ p₂ n₁ n₂ bpp bpn * a
         + c01 g w p₁ p₂ n₁ n₂ bpn bnn * b + c20 g w p₁ p₂ bpp * a ^ 2
         + c11 g w p₁ p₂ n₁ n₂ bpp bnn * (a * b) + c02 g w n₁ n₂ bnn * b ^ 2 := by
+  have hab := two_mul_choose_two (K := K) (a + b + 1)
+  have ha := two_mul_choose_two (K := K) a
+  have hb := two_mul_choose_two (K := K) b
   simp only [binding, core_expand, countCore, countSingle, countPair, freeCounts, atomCounts,
     map_cons, map_nil, sum_cons, sum_nil, c00, c10, c01, c20, c11, c02]
-  simp only [Nat.cast_choose_two, Nat.cast_add, Nat.cast_one]
-  ring
+  have h12 : Nat.choose 1 2 = 0 := rfl
+  simp only [h12, Nat.cast_zero, zero_mul, zero_add, add_zero] at hab ⊢
+  push_cast at ha hb hab ⊢
+  linear_combination (w * g (1 * 1)) * hab - (w * g (bpp * bpp)) * ha - (w * g (bnn * bnn)) * hb
 
 /-- First step in `Z`. -/
 theorem binding_step_Z (a b : ℕ) :
-    binding g w p₁ p₂ n₁ n₂ bpp bpn bnn (a + 1) b =
-      binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a b + c10 g w p₁ p₂ n₁ n₂ bpp bpn
+    2 * binding g w p₁ p₂ n₁ n₂ bpp bpn bnn (a + 1) b =
+      2 * binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a b + c10 g w p₁ p₂ n₁ n₂ bpp bpn
         + c20 g w p₁ p₂ bpp * (2 * a + 1) + c11 g w p₁ p₂ n₁ n₂ bpp bnn * b := by
   rw [binding_closed_form, binding_closed_form]; push_cast; ring
 
 /-- First step in `N`. -/
 theorem binding_step_N (a b : ℕ) :
-    binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a (b + 1) =
-      binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a b + c01 g w p₁ p₂ n₁ n₂ bpn bnn
+    2 * binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a (b + 1) =
+      2 * binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a b + c01 g w p₁ p₂ n₁ n₂ bpn bnn
         + c02 g w n₁ n₂ bnn * (2 * b + 1) + c11 g w p₁ p₂ n₁ n₂ bpp bnn * a := by
   rw [binding_closed_form, binding_closed_form]; push_cast; ring
 
 theorem binding_second_diff_Z (a b : ℕ) :
-    binding g w p₁ p₂ n₁ n₂ bpp bpn bnn (a + 2) b
+    2 * (binding g w p₁ p₂ n₁ n₂ bpp bpn bnn (a + 2) b
       - 2 * binding g w p₁ p₂ n₁ n₂ bpp bpn bnn (a + 1) b
-      + binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a b = 2 * c20 g w p₁ p₂ bpp := by
-  simp only [binding_closed_form]; push_cast; ring
+      + binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a b) = 2 * c20 g w p₁ p₂ bpp := by
+  have h0 := binding_closed_form g w p₁ p₂ n₁ n₂ bpp bpn bnn a b
+  have h1 := binding_closed_form g w p₁ p₂ n₁ n₂ bpp bpn bnn (a + 1) b
+  have h2 := binding_closed_form g w p₁ p₂ n₁ n₂ bpp bpn bnn (a + 2) b
+  push_cast at h0 h1 h2
+  linear_combination h2 - 2 * h1 + h0
 
 theorem binding_second_diff_N (a b : ℕ) :
-    binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a (b + 2)
+    2 * (binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a (b + 2)
       - 2 * binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a (b + 1)
-      + binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a b = 2 * c02 g w n₁ n₂ bnn := by
-  simp only [binding_closed_form]; push_cast; ring
+      + binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a b) = 2 * c02 g w n₁ n₂ bnn := by
+  have h0 := binding_closed_form g w p₁ p₂ n₁ n₂ bpp bpn bnn a b
+  have h1 := binding_closed_form g w p₁ p₂ n₁ n₂ bpp bpn bnn a (b + 1)
+  have h2 := binding_closed_form g w p₁ p₂ n₁ n₂ bpp bpn bnn a (b + 2)
+  push_cast at h0 h1 h2
+  linear_combination h2 - 2 * h1 + h0
 
 theorem binding_mixed_diff (a b : ℕ) :
-    binding g w p₁ p₂ n₁ n₂ bpp bpn bnn (a + 1) (b + 1)
+    2 * (binding g w p₁ p₂ n₁ n₂ bpp bpn bnn (a + 1) (b + 1)
       - binding g w p₁ p₂ n₁ n₂ bpp bpn bnn (a + 1) b
       - binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a (b + 1)
-      + binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a b = c11 g w p₁ p₂ n₁ n₂ bpp bnn := by
-  simp only [binding_closed_form]; push_cast; ring
+      + binding g w p₁ p₂ n₁ n₂ bpp bpn bnn a b) = c11 g w p₁ p₂ n₁ n₂ bpp bnn := by
+  have h0 := binding_closed_form g w p₁ p₂ n₁ n₂ bpp bpn bnn a b
+  have h1 := binding_closed_form g w p₁ p₂ n₁ n₂ bpp bpn bnn (a + 1) b
+  have h2 := binding_closed_form g w p₁ p₂ n₁ n₂ bpp bpn bnn a (b + 1)
+  have h3 := binding_closed_form g w p₁ p₂ n₁ n₂ bpp bpn bnn (a + 1) (b + 1)
+  push_cast at h0 h1 h2 h3
+  linear_combination h3 - h1 - h2 + h0
 
-/-- The quadratic coefficient on the diagonal `Z = N`. -/
+/-- Twice the quadratic coefficient on the diagonal `Z = N`. -/
 def kappa : K := c20 g w p₁ p₂ bpp + c11 g w p₁ p₂ n₁ n₂ bpp bnn + c02 g w n₁ n₂ bnn
 
-/-- On `Z = N = n + 1`: `B = κ n² + (c10 + c01) n + c00`. -/
+/-- On `Z = N = n + 1`: `2B = κ n² + (c10 + c01) n + c00` (doubled coefficients). -/
 theorem binding_diag (n : ℕ) :
-    binding g w p₁ p₂ n₁ n₂ bpp bpn bnn n n =
+    2 * binding g w p₁ p₂ n₁ n₂ bpp bpn bnn n n =
       kappa g w p₁ p₂ n₁ n₂ bpp bnn * n ^ 2
         + (c10 g w p₁ p₂ n₁ n₂ bpp bpn + c01 g w p₁ p₂ n₁ n₂ bpn bnn) * n
         + c00 g w p₁ p₂ n₁ n₂ bpn := by
   rw [binding_closed_form, kappa]; ring
 
-/-- **No saturation without `κ = 0`.** If the binding on `Z = N` is affine in `n`, then `κ = 0`. -/
+/-- **No saturation without `κ = 0`.** If the binding on `Z = N` is affine in `n`, then
+`2κ = 0` (so `κ = 0` in any ring without 2-torsion). -/
 theorem kappa_eq_zero_of_linear (c d : K)
     (h : ∀ n : ℕ, binding g w p₁ p₂ n₁ n₂ bpp bpn bnn n n = c * n + d) :
-    kappa g w p₁ p₂ n₁ n₂ bpp bnn = 0 := by
-  have h0 := h 0; have h1 := h 1; have h2 := h 2
-  rw [binding_diag] at h0 h1 h2
+    2 * kappa g w p₁ p₂ n₁ n₂ bpp bnn = 0 := by
+  have h0 := binding_diag g w p₁ p₂ n₁ n₂ bpp bpn bnn 0
+  have h1 := binding_diag g w p₁ p₂ n₁ n₂ bpp bpn bnn 1
+  have h2 := binding_diag g w p₁ p₂ n₁ n₂ bpp bpn bnn 2
+  rw [h] at h0 h1 h2
   push_cast at h0 h1 h2
-  have : 2 * kappa g w p₁ p₂ n₁ n₂ bpp bnn = 0 := by linear_combination h2 - 2 * h1 + h0
-  simpa using this
+  linear_combination -(h2 - 2 * h1 + h0)
 
-omit [CharZero K] in
 /-- **Product term.** -/
 theorem prod_atom (a b : ℕ) :
     (expand (atomCounts p₁ p₂ n₁ n₂ bpp bpn bnn a b)).prod =
