@@ -149,6 +149,7 @@ export default chapter({
         "markov-trace-recursive-reducer-proof",
         "markov-trace-recursive-reducer-interpretation",
         "markov-trace-hecke-functional",
+        "markov-trace-hecke-functional-proof",
         "light-nuclei-a2-bond-tail",
         "light-nuclei-a2-bond-tail-proof",
         "sequential-capture-variance-factor",

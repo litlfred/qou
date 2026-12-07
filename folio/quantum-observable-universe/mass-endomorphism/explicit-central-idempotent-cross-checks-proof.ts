@@ -19,8 +19,8 @@ export default proof({
         "from the additive Y_k); cross-check 3 is `IsBar.fixes_centralIdem` in " +
         "`CentralIdempotentInvolution` (for every map with the bar properties; no bar map is " +
         "constructed); cross-check 4 is `hashMap_centralIdem` in `CentralIdempotentSignTwist`. " +
-        "The statement block still carries a short inline proof and status section; this block is " +
-        "the full argument.",
+        "The statement block's inline proof and status list were removed (owner approved, group B pass 2); " +
+        "this block is the full argument.",
     },
   ],
 });

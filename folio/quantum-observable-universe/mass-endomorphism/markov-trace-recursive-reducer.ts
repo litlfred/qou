@@ -53,6 +53,7 @@ export default proposition({
   proofs: ["prf:markov-trace-recursive-reducer"],
   uses: [
     "prop:markov-trace-axiomatic-closed-form",
+    "thm:jones-markov-trace",
   ],
   cites: ["jones1987", "kassel1995", "wenzl1988"],
   computation: {
