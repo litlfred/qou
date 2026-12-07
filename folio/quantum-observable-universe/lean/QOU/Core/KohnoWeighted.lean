@@ -68,7 +68,6 @@ theorem cnt_comp_perm (a : Fin N → Fin 2) (σ : Equiv.Perm (Fin N)) : cnt (a �
 
 theorem cnt_eq_of_embedPair_ne_zero {q qi : R} {i j : Fin N} (hij : i ≠ j)
     {a b : Fin N → Fin 2} (h : embedPair i j (rCheck q qi) a b ≠ 0) : cnt a = cnt b := by
-  classical
   rw [embedPair_apply] at h
   by_cases hab : ∀ k, k ≠ i → k ≠ j → a k = b k
   · rw [if_pos hab] at h
