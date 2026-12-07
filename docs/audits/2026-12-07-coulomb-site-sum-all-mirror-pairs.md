@@ -41,3 +41,9 @@ Preregistered checks:
 4. **Light pairs stay open.** A = 9 (+10 %) and A = 11 (−10 %) bracket zero; the p-shell needs more than a rigid cluster.
 
 Scope (a): the site sum is a far better zero-fit Coulomb shape than production over every measured mirror pair from A = 7 to 75; it is not shown to be the right one, and its small residual trend is not explained.
+
+## Lead 1: Coulomb exchange (preregistered addendum, negative)
+
+[`PREREGISTRATION-exchange.md`](../../computations/probes/coulomb_site_sum_all_mirror/PREREGISTRATION-exchange.md) (committed before code), probe `exchange_probe.py`, output `exchange.out.txt`, witness `site-sum-exchange.witness.json`.
+
+Slater local exchange at the same lattice proton density gives a constant ΔE_x = −0.596 MeV for every pair (at A = 2Z+1 the Z^{4/3}/A^{1/3} difference is constant). Added to the main arm: median 1.8 % → **8.4 %**, trend ρ +0.57 → **+0.94**. X1 and X2 hold as predicted: exchange makes the trend worse, not better. Reading: on a site sum the self-pair is already absent, and most of a local-density exchange is the correction for that self-pair, so adding it double counts. The trend's source is still open; the next leads are the finite spread of each site (zero-point motion, as for A = 3 in PR #12053/#12055) and the cluster's surface ordering.
