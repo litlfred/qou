@@ -3,7 +3,11 @@ import Mathlib.Algebra.Order.AbsoluteValue.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Polynomial.Eval.Defs
+import QOU.Core.ExpStep
+import Mathlib.Algebra.Field.GeomSum
+import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
 # QOU.Core.RecurrenceDomain — domains of convergence from coefficient recurrences
@@ -83,5 +87,68 @@ theorem theta_singularity :
 /-- **`Li₂`:** `(n+1)² ≤ 1 · (n+2)²`, so `ρ = 1`; the singular point is `x = 1`. -/
 theorem dilog_rate : ∀ n : ℕ, ((n : ℚ) + 1) ^ 2 ≤ 1 * ((n : ℚ) + 2) ^ 2 := fun n => by
   nlinarith [(Nat.cast_nonneg n : (0 : ℚ) ≤ n)]
+
+/-! ### The framework: recurrence → domain → located cut, in `ℚ` only -/
+
+open QOU.Core.ArchimedeanStep Polynomial Finset
+
+/-- Stage `n` of the series `Σ cₖ Xᵏ`. -/
+noncomputable def seriesPoly (c : ℕ → ℚ) (n : ℕ) : ℚ[X] := ∑ k ∈ range n, C (c k) * X ^ k
+
+/-- **Finite places.** Any coefficient sequence is an `X`-adic tower. -/
+noncomputable def seriesTower (c : ℕ → ℚ) : QOU.Core.LawvereCut.AdicCut ℚ[X] where
+  ideal := QOU.Core.ExpStep.xIdeal
+  ideal_anti := QOU.Core.ExpStep.xIdeal_anti
+  stage := seriesPoly c
+  compat n := by
+    rw [seriesPoly, seriesPoly, Finset.sum_range_succ, add_sub_cancel_left]
+    exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
+
+theorem eval_seriesPoly (c : ℕ → ℚ) (x : ℚ) (n : ℕ) :
+    (seriesPoly c n).eval x = ∑ k ∈ range n, c k * x ^ k := by
+  rw [seriesPoly, eval_finset_sum]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [eval_mul, eval_C, eval_pow, eval_X]
+
+/-- **The framework.** A coefficient sequence with `0 ≤ cₙ ≤ c₀ρⁿ` (e.g. from a recurrence,
+`coeff_le_of_recurrence`), evaluated at a point of the domain `ρ|x| ≤ r < 1`, is a located
+cut with rate `M rⁿ` for any `M` with `c₀ ≤ M(1 − r)`. Everything is in `ℚ`: `coev = 0`
+holds with a rational certificate, and no `[Coev]` hypothesis is used. -/
+noncomputable def holonomicStep (c : ℕ → ℚ) {ρ r M : ℚ} (hρ : 0 ≤ ρ) (hr0 : 0 ≤ r)
+    (hr1 : r < 1) (hM : 0 < M) (hcM : c 0 ≤ M * (1 - r))
+    (hc : ∀ n, 0 ≤ c n ∧ c n ≤ c 0 * ρ ^ n) (x : ℚ) (hx : x ∈ Domain ρ r) :
+    AdelicStep ℚ[X] ℚ where
+  tower := seriesTower c
+  real := evalRingHom x
+  rate n := M * r ^ n
+  tail n m hnm := by
+    show |(seriesPoly c m).eval x - (seriesPoly c n).eval x| ≤ M * r ^ n
+    rw [eval_seriesPoly, eval_seriesPoly, ← Finset.sum_range_add_sum_Ico _ hnm,
+      add_sub_cancel_left]
+    have hS : (∑ k ∈ Ico n m, r ^ k) * (1 - r) = r ^ n - r ^ m := by
+      have := geom_sum_Ico_mul r hnm
+      linear_combination -this
+    have hS0 : 0 ≤ ∑ k ∈ Ico n m, r ^ k := Finset.sum_nonneg fun k _ => by positivity
+    calc |∑ k ∈ Ico n m, c k * x ^ k| ≤ ∑ k ∈ Ico n m, c 0 * r ^ k :=
+          (abs_sum_le_sum_abs _ _).trans
+            (Finset.sum_le_sum fun k _ => term_le_on_domain hρ hc hx k)
+      _ = c 0 * ∑ k ∈ Ico n m, r ^ k := by rw [Finset.mul_sum]
+      _ ≤ (M * (1 - r)) * ∑ k ∈ Ico n m, r ^ k := mul_le_mul_of_nonneg_right hcM hS0
+      _ = M * (r ^ n - r ^ m) := by rw [← hS]; ring
+      _ ≤ M * r ^ n := by
+          have : 0 ≤ r ^ m := by positivity
+          nlinarith
+  rate_small ε hε := by
+    obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (div_pos hε hM) hr1
+    refine ⟨n, ?_⟩
+    have := (lt_div_iff₀' hM).mp hn
+    linarith
+
+/-- The realised stages of `holonomicStep` are the partial sums. -/
+theorem holonomicStep_realStage (c : ℕ → ℚ) {ρ r M : ℚ} (hρ : 0 ≤ ρ) (hr0 : 0 ≤ r)
+    (hr1 : r < 1) (hM : 0 < M) (hcM : c 0 ≤ M * (1 - r))
+    (hc : ∀ n, 0 ≤ c n ∧ c n ≤ c 0 * ρ ^ n) (x : ℚ) (hx : x ∈ Domain ρ r) (n : ℕ) :
+    (holonomicStep c hρ hr0 hr1 hM hcM hc x hx).realStage n = ∑ k ∈ range n, c k * x ^ k :=
+  eval_seriesPoly c x n
 
 end QOU.Core.RecurrenceDomain
