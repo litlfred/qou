@@ -2697,6 +2697,15 @@ import QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks
 import QOU.Core.HuygensTautochroneAndAbelCatalanBridge
 import QOU.Nuclear.QBetaSixStrandHaarCatalanSynthesis
 import QOU.Core.GaroufalidisZagierTorsionDenominators
+import QOU.Core.FigureEightBorelDividedPower
+import QOU.Core.FigureEightFormalSaddleSeries
+import QOU.Core.FigureEightFormalSaddleChecks
+import QOU.Core.FigureEightCriticalPoints
+import QOU.Core.FigureEightGevreyMajorants
+import QOU.Core.FigureEightGevreyVertices
+import QOU.Core.FigureEightGevreyExponential
+import QOU.Core.FigureEightGevreyInduction
+import QOU.Core.FigureEightGevreyBound
 import BraidKnotOctonion.jet_convergence_classical_limit
 import QOU.BraidsAndKnots.FourOneAJSaddleParityAndConvDRung
 import QOU.Transcendental.BraidsAndKnots.ConfinementPhaseStratificationReal
