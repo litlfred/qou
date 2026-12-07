@@ -16,7 +16,6 @@ export default lemma({
   tags: ["frobenius", "dagger", "unitarity", "u2"],
   uses: [
     "prop:fiber-adjoint-involution",
-    "prop:positive-definite-dagger",
   ],
   proofs: ["prf:su2-emergence-dagger-unitarity"],
 });

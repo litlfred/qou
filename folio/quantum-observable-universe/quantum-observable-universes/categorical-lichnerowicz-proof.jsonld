@@ -12,9 +12,12 @@
   ],
   "label": "prf:categorical-lichnerowicz",
   "kind": "proof",
-  "title": "Proof of Categorical Lichnerowicz: $\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 + \\tfrac{1}{4}\\,\\mathrm{Sc}_q$",
+  "title": "Proof of Categorical Lichnerowicz identity from a $q$-Weitzenböck identity",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-lichnerowicz"
+  ],
+  "cites": [
+    "references/lichnerowicz1963"
   ],
   "text": "categorical-lichnerowicz-proof.md",
   "provenance": "authored"

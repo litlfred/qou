@@ -174,6 +174,36 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] ref `degLex_wellFounded` is a genuine sorry-free proof that deg-lex on words over a finite alphabet {0,…,n−1} is well-founded: that covers item 3 for a list model, not for the Hecke basis of A_n. Item 2 is an `axiom ordering_compatible` (true for word concatenation, I checked it by hand, so provable and should be a theorem); item 4 is `axiom direct_limit_terminates : ∃ w', ¬ degLex w' w`, which is trivially true (w' = w) and says nothing about termination; item 1's former axiom was `P → P` (file says so). S↔P: item 2 as stated, \"a ≺ b ⇒ c·a ≺ c·b for all c ∈ A_{n+1}\", is **false**: take c = 0, then 0 ≺ 0 contradicts irreflexivity. The compatibility holds for monomials under concatenation, not for algebra elements. The proof's \"deg-lex is compatible with any associative multiplication whose relations have bounded-degree leading terms\" is not a theorem. Item 1 sets dim Ω¹ = 3 (the …"
+      },
+      {
+        "field_hash": {
+          "md": "62f07d82ba7f",
+          "ts": "07bf14205cda"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:22:31.000Z",
+        "reviewed_sha": "edfa3c3f9c740d93d971324419d86e01b09bc55e",
+        "notes": "Inferences now valid on words: the extension keeps old letters' order, compatibility is proved for concatenation (Lean ordering_compatible, no longer an axiom), well-foundedness from finite alphabet, termination as accessibility (Lean direct_limit_terminates, no longer the vacuous existential); the 'dim Omega1 = 3' step is replaced by generators dx_i. Warn because the statement's item 2 quantifies over all algebra elements c, d (false for c = 0) and item 4 speaks of leading monomials of endomorphisms; the proof states the monomial reading it proves."
+      },
+      {
+        "field_hash": {
+          "md": "a7412cea5e9e",
+          "ts": "07bf14205cda"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "Items 2 and 4 now stated for monomials and for the union of the tower; compatibility under concatenation, well-foundedness over a finite alphabet, level-independence of leading monomials and termination of reduction follow as proved on words (Lean ordering_compatible, degLex_wellFounded, direct_limit_terminates)."
       }
     ],
     "da-lean-narrative-divergence": [

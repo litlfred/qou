@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/def-contact-affine-chart",
     "papers/quantum-observable-universe/blocks/def-fermion-boson-decomposition",
     "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",
-    "papers/quantum-observable-universe/blocks/ex-q-reeb-flow"
+    "papers/quantum-observable-universe/blocks/ex-q-reeb-flow",
+    "papers/quantum-observable-universe/blocks/prop-reeb-u1-chart-swap"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-aether-radial-coordinate"
