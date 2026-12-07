@@ -42,12 +42,13 @@ no Mellin transform, and no growth bound in `n` on `Δ_n(s)` enters convergence,
   principle on the connected set `ℂ \ {1}`.
 * `delta_succ_sub_one`: the shift recurrence `Δ_n(s − 1) = (n+1) Δ_n(s) − n Δ_{n−1}(s)`.
 
-**The Mellin bound, kept for `ContinuationBoundary`.** The Newton kernel
-`e^{−t}(1 − e^{−t})^n` has Mellin transform `Γ(s) Δ_n(s)` (`mellin_kernel`), so
-`‖Δ_n(s)‖ ≤ Γ(Re s)/‖Γ(s)‖` uniformly in `n` for `Re s > 0` (`norm_delta_le`). This is the
-(H1) strip estimate of `QOU.Transcendental.Zeta.ContinuationBoundary` and the Mellin step of
-`HasseFractionalDividedPower`; it is no longer on the path to convergence or to the identity.
-The earlier Mellin-route proofs are in the Recycle Bin (fsh-guts).
+**The Mellin transform, kept for `HasseFractionalDividedPower`.** The Newton kernel
+`e^{−t}(1 − e^{−t})^n` has Mellin transform `Γ(s) Δ_n(s)` (`mellin_kernel`). It is used only by
+Ramanujan's master theorem in `HasseFractionalDividedPower`; it is not on the path to
+convergence, to the identity, or to the continuation (`ContinuationBoundary` (H1) is Sondow's
+bound). The earlier Mellin-route proofs, including the uniform bound
+`‖Δ_n(s)‖ ≤ Γ(Re s)/‖Γ(s)‖`, are in the Recycle Bin (fsh-guts,
+`retired-lean/hasse-mellin-route-2026-12-07`).
 -/
 
 namespace QOU.Transcendental.Zeta.HasseConvergence
@@ -93,26 +94,6 @@ theorem mellin_kernel (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
     push_cast
     rw [Complex.cpow_neg, div_eq_mul_inv]; ring
   · intro k hk; simp [hz k hk]
-
-/-- **Uniform bound**: `‖Γ(s) Δ_n(s)‖ ≤ Γ(Re s)` for every `n`, when `Re s > 0`. -/
-theorem norm_Gamma_mul_delta_le (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
-    ‖Complex.Gamma s * delta n s‖ ≤ Real.Gamma s.re := by
-  rw [← mellin_kernel n hs, mellin, Real.Gamma_eq_integral hs]
-  refine norm_integral_le_of_norm_le (Real.GammaIntegral_convergent hs) ?_
-  refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun t ht => ?_)
-  rw [smul_eq_mul, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos ht, Complex.sub_re,
-    Complex.one_re, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ kernel n t from QOU.Core.NewtonDifference.newtonKernel_nonneg n
-      (Real.exp_pos _).le (Real.exp_le_one_iff.2 (neg_nonpos.2 (le_of_lt ht)))), mul_comm]
-  exact mul_le_mul_of_nonneg_right (QOU.Core.NewtonDifference.newtonKernel_le n (Real.exp_pos _).le
-    (Real.exp_le_one_iff.2 (neg_nonpos.2 (le_of_lt ht)))) (Real.rpow_nonneg ht.le _)
-
-/-- **Explicit bound on the forward differences**: `‖Δ_n(s)‖ ≤ Γ(Re s)/‖Γ(s)‖`, uniformly
-in `n`, for `Re s > 0`. -/
-theorem norm_delta_le (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
-    ‖delta n s‖ ≤ Real.Gamma s.re / ‖Complex.Gamma s‖ := by
-  have hG : 0 < ‖Complex.Gamma s‖ := norm_pos_iff.2 (Complex.Gamma_ne_zero_of_re_pos hs)
-  rw [le_div_iff₀ hG, mul_comm, ← norm_mul]
-  exact norm_Gamma_mul_delta_le n hs
 
 
 /-! ## The negative integers: the series is a finite sum -/
@@ -262,9 +243,6 @@ theorem delta_succ_sub_one (m : ℕ) (s : ℂ) :
   have := QOU.Core.NewtonDifference.fwdDiff_shift_mul (R := ℂ) m fun k : ℕ => ((k : ℂ) + 1) ^ (-s)
   simpa only [delta, hp, show ((m : ℂ) + 2) = (m + 2 : ℂ) from rfl] using this
 
-/-- The constant `Γ(Re t)/‖Γ(t)‖` of the uniform bound. -/
-noncomputable def gammaRatio (t : ℂ) : ℝ := Real.Gamma t.re / ‖Complex.Gamma t‖
-
 /-- **The Hasse–Sondow series converges for every complex `s`**: choose `k` with
 `Re s + k > 1`; the tail from `k` on is Euler's transform of an absolutely summable sequence
 (`hasSum_hasse_tail`), and the first `k` terms are a finite sum. -/
@@ -282,21 +260,6 @@ theorem differentiable_delta (n : ℕ) : Differentiable ℂ (delta n) := by
   refine Differentiable.fun_sum fun k _ => (differentiable_const _).mul
     (differentiable_id.neg.const_cpow (Or.inl ?_))
   norm_cast
-
-/-- `Γ(Re t)/‖Γ(t)‖` is continuous on the right half-plane (used by `ContinuationBoundary`). -/
-theorem continuousOn_gammaRatio : ContinuousOn gammaRatio {t : ℂ | 0 < t.re} := by
-  intro t ht
-  have ht : 0 < t.re := ht
-  have hR : ContinuousAt (fun t : ℂ => Real.Gamma t.re) t :=
-    ((Real.differentiableAt_Gamma fun m => by
-      have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
-      linarith).continuousAt).comp Complex.continuous_re.continuousAt
-  have hC : ContinuousAt (fun t : ℂ => ‖Complex.Gamma t‖) t :=
-    (Complex.differentiableAt_Gamma t fun m h => by
-      have := congrArg Complex.re h; simp at this
-      have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
-      linarith).continuousAt.norm
-  exact (hR.div hC (norm_ne_zero_iff.2 (Complex.Gamma_ne_zero_of_re_pos ht))).continuousWithinAt
 
 /-- The Hasse sum is an entire function. On the ball of radius `1/2` about `s₀`, fix `k` with
 `Re s₀ − 1/2 + k > 1`. The first `k` terms are entire; the tail is `2^{−k}` times Euler's
