@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "q-usage-archimedean-in-categorical-chapter",
+ "family": "q-usage",
+ "commit": "c7db7d4bd963898c80c2704a6b2ff51a5b2f3b26",
+ "counts": {
+  "pass": 379,
+  "fail": 3
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 3029,
+  "script:pass": 379,
+  "script:fail": 3
+ }
+}

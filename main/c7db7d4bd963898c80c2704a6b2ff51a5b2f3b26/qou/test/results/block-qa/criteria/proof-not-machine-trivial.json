@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-not-machine-trivial",
+ "family": "proof-integrity",
+ "commit": "c7db7d4bd963898c80c2704a6b2ff51a5b2f3b26",
+ "counts": {
+  "pass": 475,
+  "warn": 46
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 475,
+  "script:n/a": 218,
+  "script:warn": 46
+ }
+}

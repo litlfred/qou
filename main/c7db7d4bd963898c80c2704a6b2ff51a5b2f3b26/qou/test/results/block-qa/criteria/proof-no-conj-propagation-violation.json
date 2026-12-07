@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-no-conj-propagation-violation",
+ "family": "proof-integrity",
+ "commit": "c7db7d4bd963898c80c2704a6b2ff51a5b2f3b26",
+ "counts": {
+  "pass": 741,
+  "fail": 1
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 741,
+  "script:fail": 1
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-no-bare-sorries",
+ "family": "proof-integrity",
+ "commit": "c7db7d4bd963898c80c2704a6b2ff51a5b2f3b26",
+ "counts": {
+  "pass": 1074
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 1073,
+  "script:n/a": 110,
+  "agent:pass": 1
+ }
+}

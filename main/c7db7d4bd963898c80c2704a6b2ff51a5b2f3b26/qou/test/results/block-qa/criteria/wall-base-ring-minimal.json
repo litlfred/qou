@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "wall-base-ring-minimal",
+ "family": "other",
+ "commit": "c7db7d4bd963898c80c2704a6b2ff51a5b2f3b26",
+ "counts": {
+  "pass": 1115,
+  "warn": 66
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 2331,
+  "script:pass": 1115,
+  "script:warn": 66
+ }
+}
