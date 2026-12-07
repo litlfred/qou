@@ -6,7 +6,7 @@ import { proposition } from "../../schema/builders";
  */
 export default proposition({
   label: "prop:complex-volume-sign-placement",
-  title: "Where the complex volume can carry the hypercharge sign",
+  title: "The hypercharge sign in the complex volume",
   uses: [
     "prop:hypercharge-sign-is-bring-orientation",
     "prop:braid-chirality-blind-to-hypercharge-sign",
