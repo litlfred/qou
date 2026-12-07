@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 82688,
+ "pages": 82740,
  "unresolved": [
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
@@ -17,10 +17,6 @@
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/draxl1983/"
-  },
-  {
-   "page": "ar/fothleitner2003-quaternionic-flags/index.html",
-   "href": "../../en/fothleitner2003-quaternionic-flags/export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf"
   },
   {
    "page": "ar/leitner2005-formal-groups/index.html",
@@ -297,14 +293,6 @@
   {
    "page": "ar/leitner2005-formal-groups/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/yekutieli2003/"
-  },
-  {
-   "page": "ar/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -8015,10 +8003,6 @@
    "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
-   "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
    "page": "ar/speculative-open-problems/index.html",
    "href": "../../en/brings-surface/descartes-elliptic-curve.md"
   },
@@ -8839,10 +8823,6 @@
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
   },
   {
-   "page": "ar/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
    "page": "ar/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/adamsloustaunau1994/"
   },
@@ -8881,14 +8861,6 @@
   {
    "page": "ar/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/serre1965/"
-  },
-  {
-   "page": "ar/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "ar/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   },
   {
    "page": "en/beans/1j39/index.html",
@@ -11011,10 +10983,6 @@
    "href": "../../bibliography/"
   },
   {
-   "page": "en/fothleitner2003-quaternionic-flags/assets/index.html",
-   "href": "../export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf"
-  },
-  {
    "page": "en/fothleitner2003-quaternionic-flags/index.html",
    "href": "../folio-assistant-core/bibliography/references/dieudonne1943/"
   },
@@ -11029,14 +10997,6 @@
   {
    "page": "en/fothleitner2003-quaternionic-flags/index.html",
    "href": "../folio-assistant-core/bibliography/references/draxl1983/"
-  },
-  {
-   "page": "en/fothleitner2003-quaternionic-flags/index.html",
-   "href": "export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/leitner2005-formal-groups/assets/index.html",
-   "href": "../export/leitner2005-formal-groups-public-comment-latest.pdf"
   },
   {
    "page": "en/leitner2005-formal-groups/index.html",
@@ -11315,20 +11275,8 @@
    "href": "../folio-assistant-core/bibliography/references/yekutieli2003/"
   },
   {
-   "page": "en/leitner2005-formal-groups/index.html",
-   "href": "export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
    "page": "en/python-api/pyhecke/partition.html",
    "href": "s"
-  },
-  {
-   "page": "en/quantum-observable-universe/assets/index.html",
-   "href": "../export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/quantum-observable-universe/index.html",
-   "href": "export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
@@ -19023,10 +18971,6 @@
    "href": "../q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
-   "page": "en/quantum-observable-universe/index.hydrated.html",
-   "href": "export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
    "page": "en/rust-api/borromean_recurrence_crt/index.html",
    "href": "q"
   },
@@ -19085,10 +19029,6 @@
   {
    "page": "en/simulations/photon-double-slit/index.html",
    "href": "qou_ring_mesh.html"
-  },
-  {
-   "page": "en/speculative-open-problems/assets/index.html",
-   "href": "../export/speculative-open-problems-public-comment-latest.pdf"
   },
   {
    "page": "en/speculative-open-problems/index.html",
@@ -19911,14 +19851,6 @@
    "href": "../mass-theory/kashaev-volume-conjecture.md"
   },
   {
-   "page": "en/speculative-open-problems/index.html",
-   "href": "export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/unital-groebner-bases/assets/index.html",
-   "href": "../export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
    "page": "en/unital-groebner-bases/index.html",
    "href": "../folio-assistant-core/bibliography/references/adamsloustaunau1994/"
   },
@@ -19959,18 +19891,6 @@
    "href": "../folio-assistant-core/bibliography/references/serre1965/"
   },
   {
-   "page": "en/unital-groebner-bases/index.html",
-   "href": "export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/visualizer/assets/index.html",
-   "href": "../export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/visualizer/index.html",
-   "href": "export/visualizer-public-comment-latest.pdf"
-  },
-  {
    "page": "es/fothleitner2003-quaternionic-flags/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/dieudonne1943/"
   },
@@ -19985,10 +19905,6 @@
   {
    "page": "es/fothleitner2003-quaternionic-flags/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/draxl1983/"
-  },
-  {
-   "page": "es/fothleitner2003-quaternionic-flags/index.html",
-   "href": "../../en/fothleitner2003-quaternionic-flags/export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf"
   },
   {
    "page": "es/leitner2005-formal-groups/index.html",
@@ -20265,14 +20181,6 @@
   {
    "page": "es/leitner2005-formal-groups/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/yekutieli2003/"
-  },
-  {
-   "page": "es/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
@@ -27983,10 +27891,6 @@
    "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
-   "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
    "page": "es/speculative-open-problems/index.html",
    "href": "../../en/brings-surface/descartes-elliptic-curve.md"
   },
@@ -28807,10 +28711,6 @@
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
   },
   {
-   "page": "es/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
    "page": "es/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/adamsloustaunau1994/"
   },
@@ -28851,14 +28751,6 @@
    "href": "../../en/folio-assistant-core/bibliography/references/serre1965/"
   },
   {
-   "page": "es/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
-  },
-  {
    "page": "fr/fothleitner2003-quaternionic-flags/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/dieudonne1943/"
   },
@@ -28873,10 +28765,6 @@
   {
    "page": "fr/fothleitner2003-quaternionic-flags/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/draxl1983/"
-  },
-  {
-   "page": "fr/fothleitner2003-quaternionic-flags/index.html",
-   "href": "../../en/fothleitner2003-quaternionic-flags/export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf"
   },
   {
    "page": "fr/leitner2005-formal-groups/index.html",
@@ -29153,14 +29041,6 @@
   {
    "page": "fr/leitner2005-formal-groups/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/yekutieli2003/"
-  },
-  {
-   "page": "fr/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -36871,10 +36751,6 @@
    "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
-   "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
    "page": "fr/speculative-open-problems/index.html",
    "href": "../../en/brings-surface/descartes-elliptic-curve.md"
   },
@@ -37695,10 +37571,6 @@
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
   },
   {
-   "page": "fr/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
    "page": "fr/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/adamsloustaunau1994/"
   },
@@ -37737,44 +37609,12 @@
   {
    "page": "fr/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/serre1965/"
-  },
-  {
-   "page": "fr/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   },
   {
    "page": "index.html",
    "href": "branches/"
   },
   {
-   "page": "index.html",
-   "href": "en/fothleitner2003-quaternionic-flags/export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/visualizer/export/visualizer-public-comment-latest.pdf"
-  },
-  {
    "page": "ru/fothleitner2003-quaternionic-flags/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/dieudonne1943/"
   },
@@ -37789,10 +37629,6 @@
   {
    "page": "ru/fothleitner2003-quaternionic-flags/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/draxl1983/"
-  },
-  {
-   "page": "ru/fothleitner2003-quaternionic-flags/index.html",
-   "href": "../../en/fothleitner2003-quaternionic-flags/export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf"
   },
   {
    "page": "ru/leitner2005-formal-groups/index.html",
@@ -38069,14 +37905,6 @@
   {
    "page": "ru/leitner2005-formal-groups/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/yekutieli2003/"
-  },
-  {
-   "page": "ru/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
@@ -45787,10 +45615,6 @@
    "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
-   "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
    "page": "ru/speculative-open-problems/index.html",
    "href": "../../en/brings-surface/descartes-elliptic-curve.md"
   },
@@ -46611,10 +46435,6 @@
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
   },
   {
-   "page": "ru/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
    "page": "ru/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/adamsloustaunau1994/"
   },
@@ -46653,14 +46473,6 @@
   {
    "page": "ru/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/serre1965/"
-  },
-  {
-   "page": "ru/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   },
   {
    "page": "simulators/bach2013-double-slit-sim/index.html",
@@ -56047,10 +55859,6 @@
    "href": "../../en/folio-assistant-core/bibliography/references/draxl1983/"
   },
   {
-   "page": "zh/fothleitner2003-quaternionic-flags/index.html",
-   "href": "../../en/fothleitner2003-quaternionic-flags/export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf"
-  },
-  {
    "page": "zh/leitner2005-formal-groups/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/abe1977/"
   },
@@ -56325,14 +56133,6 @@
   {
    "page": "zh/leitner2005-formal-groups/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/yekutieli2003/"
-  },
-  {
-   "page": "zh/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
@@ -64043,10 +63843,6 @@
    "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
-   "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
    "page": "zh/speculative-open-problems/index.html",
    "href": "../../en/brings-surface/descartes-elliptic-curve.md"
   },
@@ -64867,10 +64663,6 @@
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
   },
   {
-   "page": "zh/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
    "page": "zh/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/adamsloustaunau1994/"
   },
@@ -64909,14 +64701,6 @@
   {
    "page": "zh/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/serre1965/"
-  },
-  {
-   "page": "zh/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   }
  ],
  "selfAddress": [],

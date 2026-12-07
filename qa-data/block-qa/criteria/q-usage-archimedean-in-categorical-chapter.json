@@ -2,7 +2,7 @@
  "$schema": "qou-block-qa-criterion/v1",
  "criterion": "q-usage-archimedean-in-categorical-chapter",
  "family": "q-usage",
- "commit": "e38f29984724cc4c8f1e32959c647530a60ce41c",
+ "commit": "94c28ca823a1ae77afb8d975da29ae67b038a158",
  "counts": {
   "pass": 379,
   "fail": 3

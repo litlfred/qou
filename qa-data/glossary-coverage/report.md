@@ -1,6 +1,6 @@
 # Glossary coverage QA
 
-Commit `e38f29984724`. Advisory: a gap is a warning, never a publish block.
+Commit `94c28ca823a1`. Advisory: a gap is a warning, never a publish block.
 
 ## fothleitner2003-quaternionic-flags
 

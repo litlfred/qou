@@ -1099,33 +1099,34 @@ markers. Dicts, lists and tuples are rebuilt; everything else is untouched.</p>
 
     </div>
     <a class="headerlink" href="#mpsin"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="mpsin-990"><a href="#mpsin-990"><span class="linenos"> 990</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-</span><span id="mpsin-991"><a href="#mpsin-991"><span class="linenos"> 991</span></a>            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">types</span><span class="p">:</span>
-</span><span id="mpsin-992"><a href="#mpsin-992"><span class="linenos"> 992</span></a>                <span class="n">x</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-</span><span id="mpsin-993"><a href="#mpsin-993"><span class="linenos"> 993</span></a>            <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">_prec_rounding</span>
-</span><span id="mpsin-994"><a href="#mpsin-994"><span class="linenos"> 994</span></a>            <span class="k">if</span> <span class="n">kwargs</span><span class="p">:</span>
-</span><span id="mpsin-995"><a href="#mpsin-995"><span class="linenos"> 995</span></a>                <span class="n">prec</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'prec'</span><span class="p">,</span> <span class="n">prec</span><span class="p">)</span>
-</span><span id="mpsin-996"><a href="#mpsin-996"><span class="linenos"> 996</span></a>                <span class="k">if</span> <span class="s1">'dps'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-</span><span id="mpsin-997"><a href="#mpsin-997"><span class="linenos"> 997</span></a>                    <span class="n">prec</span> <span class="o">=</span> <span class="n">dps_to_prec</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'dps'</span><span class="p">])</span>
-</span><span id="mpsin-998"><a href="#mpsin-998"><span class="linenos"> 998</span></a>                <span class="n">rounding</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'rounding'</span><span class="p">,</span> <span class="n">rounding</span><span class="p">)</span>
-</span><span id="mpsin-999"><a href="#mpsin-999"><span class="linenos"> 999</span></a>            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpf_'</span><span class="p">):</span>
-</span><span id="mpsin-1000"><a href="#mpsin-1000"><span class="linenos">1000</span></a>                <span class="k">try</span><span class="p">:</span>
-</span><span id="mpsin-1001"><a href="#mpsin-1001"><span class="linenos">1001</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpf</span><span class="p">(</span><span class="n">mpf_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpsin-1002"><a href="#mpsin-1002"><span class="linenos">1002</span></a>                <span class="k">except</span> <span class="n">ComplexResult</span><span class="p">:</span>
-</span><span id="mpsin-1003"><a href="#mpsin-1003"><span class="linenos">1003</span></a>                    <span class="c1"># Handle propagation to complex</span>
-</span><span id="mpsin-1004"><a href="#mpsin-1004"><span class="linenos">1004</span></a>                    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">trap_complex</span><span class="p">:</span>
-</span><span id="mpsin-1005"><a href="#mpsin-1005"><span class="linenos">1005</span></a>                        <span class="k">raise</span>
-</span><span id="mpsin-1006"><a href="#mpsin-1006"><span class="linenos">1006</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">fzero</span><span class="p">),</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpsin-1007"><a href="#mpsin-1007"><span class="linenos">1007</span></a>            <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpc_'</span><span class="p">):</span>
-</span><span id="mpsin-1008"><a href="#mpsin-1008"><span class="linenos">1008</span></a>                <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpc_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpsin-1009"><a href="#mpsin-1009"><span class="linenos">1009</span></a>            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> of a </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="mpsin-1156"><a href="#mpsin-1156"><span class="linenos">1156</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span id="mpsin-1157"><a href="#mpsin-1157"><span class="linenos">1157</span></a>            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">types</span><span class="p">:</span>
+</span><span id="mpsin-1158"><a href="#mpsin-1158"><span class="linenos">1158</span></a>                <span class="n">x</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span id="mpsin-1159"><a href="#mpsin-1159"><span class="linenos">1159</span></a>            <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">_prec_rounding</span>
+</span><span id="mpsin-1160"><a href="#mpsin-1160"><span class="linenos">1160</span></a>            <span class="k">if</span> <span class="n">kwargs</span><span class="p">:</span>
+</span><span id="mpsin-1161"><a href="#mpsin-1161"><span class="linenos">1161</span></a>                <span class="n">prec</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'prec'</span><span class="p">,</span> <span class="n">prec</span><span class="p">)</span>
+</span><span id="mpsin-1162"><a href="#mpsin-1162"><span class="linenos">1162</span></a>                <span class="k">if</span> <span class="s1">'dps'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+</span><span id="mpsin-1163"><a href="#mpsin-1163"><span class="linenos">1163</span></a>                    <span class="n">prec</span> <span class="o">=</span> <span class="n">dps_to_prec</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'dps'</span><span class="p">])</span>
+</span><span id="mpsin-1164"><a href="#mpsin-1164"><span class="linenos">1164</span></a>                <span class="n">rounding</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'rounding'</span><span class="p">,</span> <span class="n">rounding</span><span class="p">)</span>
+</span><span id="mpsin-1165"><a href="#mpsin-1165"><span class="linenos">1165</span></a>            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpf_'</span><span class="p">):</span>
+</span><span id="mpsin-1166"><a href="#mpsin-1166"><span class="linenos">1166</span></a>                <span class="k">try</span><span class="p">:</span>
+</span><span id="mpsin-1167"><a href="#mpsin-1167"><span class="linenos">1167</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpf</span><span class="p">(</span><span class="n">mpf_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpsin-1168"><a href="#mpsin-1168"><span class="linenos">1168</span></a>                <span class="k">except</span> <span class="n">ComplexResult</span><span class="p">:</span>
+</span><span id="mpsin-1169"><a href="#mpsin-1169"><span class="linenos">1169</span></a>                    <span class="c1"># Handle propagation to complex</span>
+</span><span id="mpsin-1170"><a href="#mpsin-1170"><span class="linenos">1170</span></a>                    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">trap_complex</span><span class="p">:</span>
+</span><span id="mpsin-1171"><a href="#mpsin-1171"><span class="linenos">1171</span></a>                        <span class="k">raise</span>
+</span><span id="mpsin-1172"><a href="#mpsin-1172"><span class="linenos">1172</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">fzero</span><span class="p">),</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpsin-1173"><a href="#mpsin-1173"><span class="linenos">1173</span></a>            <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpc_'</span><span class="p">):</span>
+</span><span id="mpsin-1174"><a href="#mpsin-1174"><span class="linenos">1174</span></a>                <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpc_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpsin-1175"><a href="#mpsin-1175"><span class="linenos">1175</span></a>            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> of a </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
 </span></pre></div>
 
 
             <div class="docstring"><p>Computes the sine of <code>x</code>, <code>\sin(x)</code>.</p>
 
-<pre><code>&gt;&gt;&gt; from mpmath import *
-&gt;&gt;&gt; mp.dps = 25; mp.pretty = True
+<pre><code>&gt;&gt;&gt; from mpmath import mp, sin, inf, nprint, chop, taylor, iv
+&gt;&gt;&gt; mp.dps = 25
+&gt;&gt;&gt; mp.pretty = True
 &gt;&gt;&gt; sin(pi/3)
 0.8660254037844386467637232
 &gt;&gt;&gt; sin(100000001)
@@ -1140,7 +1141,8 @@ nan
 
 <p>Intervals are supported via <code>mpmath.iv.sin()</code>::</p>
 
-<pre><code>&gt;&gt;&gt; iv.dps = 25; iv.pretty = True
+<pre><code>&gt;&gt;&gt; iv.dps = 25
+&gt;&gt;&gt; iv.pretty = True
 &gt;&gt;&gt; iv.sin([0,1])
 [0.0, 0.841470984807896506652502331201]
 &gt;&gt;&gt; iv.sin([0,2])
@@ -1161,33 +1163,34 @@ nan
 
     </div>
     <a class="headerlink" href="#mpcos"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="mpcos-990"><a href="#mpcos-990"><span class="linenos"> 990</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-</span><span id="mpcos-991"><a href="#mpcos-991"><span class="linenos"> 991</span></a>            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">types</span><span class="p">:</span>
-</span><span id="mpcos-992"><a href="#mpcos-992"><span class="linenos"> 992</span></a>                <span class="n">x</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-</span><span id="mpcos-993"><a href="#mpcos-993"><span class="linenos"> 993</span></a>            <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">_prec_rounding</span>
-</span><span id="mpcos-994"><a href="#mpcos-994"><span class="linenos"> 994</span></a>            <span class="k">if</span> <span class="n">kwargs</span><span class="p">:</span>
-</span><span id="mpcos-995"><a href="#mpcos-995"><span class="linenos"> 995</span></a>                <span class="n">prec</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'prec'</span><span class="p">,</span> <span class="n">prec</span><span class="p">)</span>
-</span><span id="mpcos-996"><a href="#mpcos-996"><span class="linenos"> 996</span></a>                <span class="k">if</span> <span class="s1">'dps'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-</span><span id="mpcos-997"><a href="#mpcos-997"><span class="linenos"> 997</span></a>                    <span class="n">prec</span> <span class="o">=</span> <span class="n">dps_to_prec</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'dps'</span><span class="p">])</span>
-</span><span id="mpcos-998"><a href="#mpcos-998"><span class="linenos"> 998</span></a>                <span class="n">rounding</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'rounding'</span><span class="p">,</span> <span class="n">rounding</span><span class="p">)</span>
-</span><span id="mpcos-999"><a href="#mpcos-999"><span class="linenos"> 999</span></a>            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpf_'</span><span class="p">):</span>
-</span><span id="mpcos-1000"><a href="#mpcos-1000"><span class="linenos">1000</span></a>                <span class="k">try</span><span class="p">:</span>
-</span><span id="mpcos-1001"><a href="#mpcos-1001"><span class="linenos">1001</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpf</span><span class="p">(</span><span class="n">mpf_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpcos-1002"><a href="#mpcos-1002"><span class="linenos">1002</span></a>                <span class="k">except</span> <span class="n">ComplexResult</span><span class="p">:</span>
-</span><span id="mpcos-1003"><a href="#mpcos-1003"><span class="linenos">1003</span></a>                    <span class="c1"># Handle propagation to complex</span>
-</span><span id="mpcos-1004"><a href="#mpcos-1004"><span class="linenos">1004</span></a>                    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">trap_complex</span><span class="p">:</span>
-</span><span id="mpcos-1005"><a href="#mpcos-1005"><span class="linenos">1005</span></a>                        <span class="k">raise</span>
-</span><span id="mpcos-1006"><a href="#mpcos-1006"><span class="linenos">1006</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">fzero</span><span class="p">),</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpcos-1007"><a href="#mpcos-1007"><span class="linenos">1007</span></a>            <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpc_'</span><span class="p">):</span>
-</span><span id="mpcos-1008"><a href="#mpcos-1008"><span class="linenos">1008</span></a>                <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpc_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpcos-1009"><a href="#mpcos-1009"><span class="linenos">1009</span></a>            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> of a </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="mpcos-1156"><a href="#mpcos-1156"><span class="linenos">1156</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span id="mpcos-1157"><a href="#mpcos-1157"><span class="linenos">1157</span></a>            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">types</span><span class="p">:</span>
+</span><span id="mpcos-1158"><a href="#mpcos-1158"><span class="linenos">1158</span></a>                <span class="n">x</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span id="mpcos-1159"><a href="#mpcos-1159"><span class="linenos">1159</span></a>            <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">_prec_rounding</span>
+</span><span id="mpcos-1160"><a href="#mpcos-1160"><span class="linenos">1160</span></a>            <span class="k">if</span> <span class="n">kwargs</span><span class="p">:</span>
+</span><span id="mpcos-1161"><a href="#mpcos-1161"><span class="linenos">1161</span></a>                <span class="n">prec</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'prec'</span><span class="p">,</span> <span class="n">prec</span><span class="p">)</span>
+</span><span id="mpcos-1162"><a href="#mpcos-1162"><span class="linenos">1162</span></a>                <span class="k">if</span> <span class="s1">'dps'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+</span><span id="mpcos-1163"><a href="#mpcos-1163"><span class="linenos">1163</span></a>                    <span class="n">prec</span> <span class="o">=</span> <span class="n">dps_to_prec</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'dps'</span><span class="p">])</span>
+</span><span id="mpcos-1164"><a href="#mpcos-1164"><span class="linenos">1164</span></a>                <span class="n">rounding</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'rounding'</span><span class="p">,</span> <span class="n">rounding</span><span class="p">)</span>
+</span><span id="mpcos-1165"><a href="#mpcos-1165"><span class="linenos">1165</span></a>            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpf_'</span><span class="p">):</span>
+</span><span id="mpcos-1166"><a href="#mpcos-1166"><span class="linenos">1166</span></a>                <span class="k">try</span><span class="p">:</span>
+</span><span id="mpcos-1167"><a href="#mpcos-1167"><span class="linenos">1167</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpf</span><span class="p">(</span><span class="n">mpf_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpcos-1168"><a href="#mpcos-1168"><span class="linenos">1168</span></a>                <span class="k">except</span> <span class="n">ComplexResult</span><span class="p">:</span>
+</span><span id="mpcos-1169"><a href="#mpcos-1169"><span class="linenos">1169</span></a>                    <span class="c1"># Handle propagation to complex</span>
+</span><span id="mpcos-1170"><a href="#mpcos-1170"><span class="linenos">1170</span></a>                    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">trap_complex</span><span class="p">:</span>
+</span><span id="mpcos-1171"><a href="#mpcos-1171"><span class="linenos">1171</span></a>                        <span class="k">raise</span>
+</span><span id="mpcos-1172"><a href="#mpcos-1172"><span class="linenos">1172</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">fzero</span><span class="p">),</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpcos-1173"><a href="#mpcos-1173"><span class="linenos">1173</span></a>            <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpc_'</span><span class="p">):</span>
+</span><span id="mpcos-1174"><a href="#mpcos-1174"><span class="linenos">1174</span></a>                <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpc_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpcos-1175"><a href="#mpcos-1175"><span class="linenos">1175</span></a>            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> of a </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
 </span></pre></div>
 
 
             <div class="docstring"><p>Computes the cosine of <code>x</code>, <code>\cos(x)</code>.</p>
 
-<pre><code>&gt;&gt;&gt; from mpmath import *
-&gt;&gt;&gt; mp.dps = 25; mp.pretty = True
+<pre><code>&gt;&gt;&gt; from mpmath import mp, cos, pi, inf, nprint, chop, taylor, iv
+&gt;&gt;&gt; mp.dps = 25
+&gt;&gt;&gt; mp.pretty = True
 &gt;&gt;&gt; cos(pi/3)
 0.5
 &gt;&gt;&gt; cos(100000001)
@@ -1202,7 +1205,8 @@ nan
 
 <p>Intervals are supported via <code>mpmath.iv.cos()</code>::</p>
 
-<pre><code>&gt;&gt;&gt; iv.dps = 25; iv.pretty = True
+<pre><code>&gt;&gt;&gt; iv.dps = 25
+&gt;&gt;&gt; iv.pretty = True
 &gt;&gt;&gt; iv.cos([0,1])
 [0.540302305868139717400936602301, 1.0]
 &gt;&gt;&gt; iv.cos([0,2])
@@ -1223,26 +1227,26 @@ nan
 
     </div>
     <a class="headerlink" href="#mpsqrt"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="mpsqrt-990"><a href="#mpsqrt-990"><span class="linenos"> 990</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-</span><span id="mpsqrt-991"><a href="#mpsqrt-991"><span class="linenos"> 991</span></a>            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">types</span><span class="p">:</span>
-</span><span id="mpsqrt-992"><a href="#mpsqrt-992"><span class="linenos"> 992</span></a>                <span class="n">x</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-</span><span id="mpsqrt-993"><a href="#mpsqrt-993"><span class="linenos"> 993</span></a>            <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">_prec_rounding</span>
-</span><span id="mpsqrt-994"><a href="#mpsqrt-994"><span class="linenos"> 994</span></a>            <span class="k">if</span> <span class="n">kwargs</span><span class="p">:</span>
-</span><span id="mpsqrt-995"><a href="#mpsqrt-995"><span class="linenos"> 995</span></a>                <span class="n">prec</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'prec'</span><span class="p">,</span> <span class="n">prec</span><span class="p">)</span>
-</span><span id="mpsqrt-996"><a href="#mpsqrt-996"><span class="linenos"> 996</span></a>                <span class="k">if</span> <span class="s1">'dps'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-</span><span id="mpsqrt-997"><a href="#mpsqrt-997"><span class="linenos"> 997</span></a>                    <span class="n">prec</span> <span class="o">=</span> <span class="n">dps_to_prec</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'dps'</span><span class="p">])</span>
-</span><span id="mpsqrt-998"><a href="#mpsqrt-998"><span class="linenos"> 998</span></a>                <span class="n">rounding</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'rounding'</span><span class="p">,</span> <span class="n">rounding</span><span class="p">)</span>
-</span><span id="mpsqrt-999"><a href="#mpsqrt-999"><span class="linenos"> 999</span></a>            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpf_'</span><span class="p">):</span>
-</span><span id="mpsqrt-1000"><a href="#mpsqrt-1000"><span class="linenos">1000</span></a>                <span class="k">try</span><span class="p">:</span>
-</span><span id="mpsqrt-1001"><a href="#mpsqrt-1001"><span class="linenos">1001</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpf</span><span class="p">(</span><span class="n">mpf_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpsqrt-1002"><a href="#mpsqrt-1002"><span class="linenos">1002</span></a>                <span class="k">except</span> <span class="n">ComplexResult</span><span class="p">:</span>
-</span><span id="mpsqrt-1003"><a href="#mpsqrt-1003"><span class="linenos">1003</span></a>                    <span class="c1"># Handle propagation to complex</span>
-</span><span id="mpsqrt-1004"><a href="#mpsqrt-1004"><span class="linenos">1004</span></a>                    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">trap_complex</span><span class="p">:</span>
-</span><span id="mpsqrt-1005"><a href="#mpsqrt-1005"><span class="linenos">1005</span></a>                        <span class="k">raise</span>
-</span><span id="mpsqrt-1006"><a href="#mpsqrt-1006"><span class="linenos">1006</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">fzero</span><span class="p">),</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpsqrt-1007"><a href="#mpsqrt-1007"><span class="linenos">1007</span></a>            <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpc_'</span><span class="p">):</span>
-</span><span id="mpsqrt-1008"><a href="#mpsqrt-1008"><span class="linenos">1008</span></a>                <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpc_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpsqrt-1009"><a href="#mpsqrt-1009"><span class="linenos">1009</span></a>            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> of a </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="mpsqrt-1156"><a href="#mpsqrt-1156"><span class="linenos">1156</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span id="mpsqrt-1157"><a href="#mpsqrt-1157"><span class="linenos">1157</span></a>            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">types</span><span class="p">:</span>
+</span><span id="mpsqrt-1158"><a href="#mpsqrt-1158"><span class="linenos">1158</span></a>                <span class="n">x</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span id="mpsqrt-1159"><a href="#mpsqrt-1159"><span class="linenos">1159</span></a>            <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">_prec_rounding</span>
+</span><span id="mpsqrt-1160"><a href="#mpsqrt-1160"><span class="linenos">1160</span></a>            <span class="k">if</span> <span class="n">kwargs</span><span class="p">:</span>
+</span><span id="mpsqrt-1161"><a href="#mpsqrt-1161"><span class="linenos">1161</span></a>                <span class="n">prec</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'prec'</span><span class="p">,</span> <span class="n">prec</span><span class="p">)</span>
+</span><span id="mpsqrt-1162"><a href="#mpsqrt-1162"><span class="linenos">1162</span></a>                <span class="k">if</span> <span class="s1">'dps'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+</span><span id="mpsqrt-1163"><a href="#mpsqrt-1163"><span class="linenos">1163</span></a>                    <span class="n">prec</span> <span class="o">=</span> <span class="n">dps_to_prec</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'dps'</span><span class="p">])</span>
+</span><span id="mpsqrt-1164"><a href="#mpsqrt-1164"><span class="linenos">1164</span></a>                <span class="n">rounding</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'rounding'</span><span class="p">,</span> <span class="n">rounding</span><span class="p">)</span>
+</span><span id="mpsqrt-1165"><a href="#mpsqrt-1165"><span class="linenos">1165</span></a>            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpf_'</span><span class="p">):</span>
+</span><span id="mpsqrt-1166"><a href="#mpsqrt-1166"><span class="linenos">1166</span></a>                <span class="k">try</span><span class="p">:</span>
+</span><span id="mpsqrt-1167"><a href="#mpsqrt-1167"><span class="linenos">1167</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpf</span><span class="p">(</span><span class="n">mpf_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpsqrt-1168"><a href="#mpsqrt-1168"><span class="linenos">1168</span></a>                <span class="k">except</span> <span class="n">ComplexResult</span><span class="p">:</span>
+</span><span id="mpsqrt-1169"><a href="#mpsqrt-1169"><span class="linenos">1169</span></a>                    <span class="c1"># Handle propagation to complex</span>
+</span><span id="mpsqrt-1170"><a href="#mpsqrt-1170"><span class="linenos">1170</span></a>                    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">trap_complex</span><span class="p">:</span>
+</span><span id="mpsqrt-1171"><a href="#mpsqrt-1171"><span class="linenos">1171</span></a>                        <span class="k">raise</span>
+</span><span id="mpsqrt-1172"><a href="#mpsqrt-1172"><span class="linenos">1172</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">fzero</span><span class="p">),</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpsqrt-1173"><a href="#mpsqrt-1173"><span class="linenos">1173</span></a>            <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpc_'</span><span class="p">):</span>
+</span><span id="mpsqrt-1174"><a href="#mpsqrt-1174"><span class="linenos">1174</span></a>                <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpc_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpsqrt-1175"><a href="#mpsqrt-1175"><span class="linenos">1175</span></a>            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> of a </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
 </span></pre></div>
 
 
@@ -1259,8 +1263,8 @@ performing <code>x**0.5</code>.</p>
 
 <p>Basic examples and limits::</p>
 
-<pre><code>&gt;&gt;&gt; from mpmath import *
-&gt;&gt;&gt; mp.dps = 15; mp.pretty = True
+<pre><code>&gt;&gt;&gt; from mpmath import mp, sqrt, inf, iv
+&gt;&gt;&gt; mp.pretty = True
 &gt;&gt;&gt; sqrt(10)
 3.16227766016838
 &gt;&gt;&gt; sqrt(100)
@@ -1270,7 +1274,7 @@ performing <code>x**0.5</code>.</p>
 &gt;&gt;&gt; sqrt(1+1j)
 (1.09868411346781 + 0.455089860562227j)
 &gt;&gt;&gt; sqrt(inf)
-+inf
+inf
 </code></pre>
 
 <p>Square root evaluation is fast at huge precision::</p>
@@ -1283,7 +1287,7 @@ performing <code>x**0.5</code>.</p>
 
 <p><code>mpmath.iv.sqrt()</code> supports interval arguments::</p>
 
-<pre><code>&gt;&gt;&gt; iv.dps = 15; iv.pretty = True
+<pre><code>&gt;&gt;&gt; iv.pretty = True
 &gt;&gt;&gt; iv.sqrt([16,100])
 [4.0, 10.0]
 &gt;&gt;&gt; iv.sqrt(2)
@@ -1306,26 +1310,26 @@ performing <code>x**0.5</code>.</p>
 
     </div>
     <a class="headerlink" href="#mpexp"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="mpexp-990"><a href="#mpexp-990"><span class="linenos"> 990</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-</span><span id="mpexp-991"><a href="#mpexp-991"><span class="linenos"> 991</span></a>            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">types</span><span class="p">:</span>
-</span><span id="mpexp-992"><a href="#mpexp-992"><span class="linenos"> 992</span></a>                <span class="n">x</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-</span><span id="mpexp-993"><a href="#mpexp-993"><span class="linenos"> 993</span></a>            <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">_prec_rounding</span>
-</span><span id="mpexp-994"><a href="#mpexp-994"><span class="linenos"> 994</span></a>            <span class="k">if</span> <span class="n">kwargs</span><span class="p">:</span>
-</span><span id="mpexp-995"><a href="#mpexp-995"><span class="linenos"> 995</span></a>                <span class="n">prec</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'prec'</span><span class="p">,</span> <span class="n">prec</span><span class="p">)</span>
-</span><span id="mpexp-996"><a href="#mpexp-996"><span class="linenos"> 996</span></a>                <span class="k">if</span> <span class="s1">'dps'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-</span><span id="mpexp-997"><a href="#mpexp-997"><span class="linenos"> 997</span></a>                    <span class="n">prec</span> <span class="o">=</span> <span class="n">dps_to_prec</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'dps'</span><span class="p">])</span>
-</span><span id="mpexp-998"><a href="#mpexp-998"><span class="linenos"> 998</span></a>                <span class="n">rounding</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'rounding'</span><span class="p">,</span> <span class="n">rounding</span><span class="p">)</span>
-</span><span id="mpexp-999"><a href="#mpexp-999"><span class="linenos"> 999</span></a>            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpf_'</span><span class="p">):</span>
-</span><span id="mpexp-1000"><a href="#mpexp-1000"><span class="linenos">1000</span></a>                <span class="k">try</span><span class="p">:</span>
-</span><span id="mpexp-1001"><a href="#mpexp-1001"><span class="linenos">1001</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpf</span><span class="p">(</span><span class="n">mpf_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpexp-1002"><a href="#mpexp-1002"><span class="linenos">1002</span></a>                <span class="k">except</span> <span class="n">ComplexResult</span><span class="p">:</span>
-</span><span id="mpexp-1003"><a href="#mpexp-1003"><span class="linenos">1003</span></a>                    <span class="c1"># Handle propagation to complex</span>
-</span><span id="mpexp-1004"><a href="#mpexp-1004"><span class="linenos">1004</span></a>                    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">trap_complex</span><span class="p">:</span>
-</span><span id="mpexp-1005"><a href="#mpexp-1005"><span class="linenos">1005</span></a>                        <span class="k">raise</span>
-</span><span id="mpexp-1006"><a href="#mpexp-1006"><span class="linenos">1006</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">fzero</span><span class="p">),</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpexp-1007"><a href="#mpexp-1007"><span class="linenos">1007</span></a>            <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpc_'</span><span class="p">):</span>
-</span><span id="mpexp-1008"><a href="#mpexp-1008"><span class="linenos">1008</span></a>                <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpc_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpexp-1009"><a href="#mpexp-1009"><span class="linenos">1009</span></a>            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> of a </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="mpexp-1156"><a href="#mpexp-1156"><span class="linenos">1156</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span id="mpexp-1157"><a href="#mpexp-1157"><span class="linenos">1157</span></a>            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">types</span><span class="p">:</span>
+</span><span id="mpexp-1158"><a href="#mpexp-1158"><span class="linenos">1158</span></a>                <span class="n">x</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span id="mpexp-1159"><a href="#mpexp-1159"><span class="linenos">1159</span></a>            <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">_prec_rounding</span>
+</span><span id="mpexp-1160"><a href="#mpexp-1160"><span class="linenos">1160</span></a>            <span class="k">if</span> <span class="n">kwargs</span><span class="p">:</span>
+</span><span id="mpexp-1161"><a href="#mpexp-1161"><span class="linenos">1161</span></a>                <span class="n">prec</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'prec'</span><span class="p">,</span> <span class="n">prec</span><span class="p">)</span>
+</span><span id="mpexp-1162"><a href="#mpexp-1162"><span class="linenos">1162</span></a>                <span class="k">if</span> <span class="s1">'dps'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+</span><span id="mpexp-1163"><a href="#mpexp-1163"><span class="linenos">1163</span></a>                    <span class="n">prec</span> <span class="o">=</span> <span class="n">dps_to_prec</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'dps'</span><span class="p">])</span>
+</span><span id="mpexp-1164"><a href="#mpexp-1164"><span class="linenos">1164</span></a>                <span class="n">rounding</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'rounding'</span><span class="p">,</span> <span class="n">rounding</span><span class="p">)</span>
+</span><span id="mpexp-1165"><a href="#mpexp-1165"><span class="linenos">1165</span></a>            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpf_'</span><span class="p">):</span>
+</span><span id="mpexp-1166"><a href="#mpexp-1166"><span class="linenos">1166</span></a>                <span class="k">try</span><span class="p">:</span>
+</span><span id="mpexp-1167"><a href="#mpexp-1167"><span class="linenos">1167</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpf</span><span class="p">(</span><span class="n">mpf_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpexp-1168"><a href="#mpexp-1168"><span class="linenos">1168</span></a>                <span class="k">except</span> <span class="n">ComplexResult</span><span class="p">:</span>
+</span><span id="mpexp-1169"><a href="#mpexp-1169"><span class="linenos">1169</span></a>                    <span class="c1"># Handle propagation to complex</span>
+</span><span id="mpexp-1170"><a href="#mpexp-1170"><span class="linenos">1170</span></a>                    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">trap_complex</span><span class="p">:</span>
+</span><span id="mpexp-1171"><a href="#mpexp-1171"><span class="linenos">1171</span></a>                        <span class="k">raise</span>
+</span><span id="mpexp-1172"><a href="#mpexp-1172"><span class="linenos">1172</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">fzero</span><span class="p">),</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpexp-1173"><a href="#mpexp-1173"><span class="linenos">1173</span></a>            <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpc_'</span><span class="p">):</span>
+</span><span id="mpexp-1174"><a href="#mpexp-1174"><span class="linenos">1174</span></a>                <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpc_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpexp-1175"><a href="#mpexp-1175"><span class="linenos">1175</span></a>            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> of a </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
 </span></pre></div>
 
 
@@ -1347,8 +1351,10 @@ performing <code>x**0.5</code>.</p>
 
 <p>Some values of the exponential function::</p>
 
-<pre><code>&gt;&gt;&gt; from mpmath import *
-&gt;&gt;&gt; mp.dps = 25; mp.pretty = True
+<pre><code>&gt;&gt;&gt; from mpmath import (mp, exp, inf, iv, pi, j, chop, nprint, taylor,
+...                     diff, quad, limit, odefun, fac, nsum, cosh, sinh)
+&gt;&gt;&gt; mp.dps = 25
+&gt;&gt;&gt; mp.pretty = True
 &gt;&gt;&gt; exp(0)
 1.0
 &gt;&gt;&gt; exp(1)
@@ -1356,7 +1362,7 @@ performing <code>x**0.5</code>.</p>
 &gt;&gt;&gt; exp(-1)
 0.3678794411714423215955238
 &gt;&gt;&gt; exp(inf)
-+inf
+inf
 &gt;&gt;&gt; exp(-inf)
 0.0
 </code></pre>
@@ -1372,7 +1378,8 @@ performing <code>x**0.5</code>.</p>
 <p>Evaluation is supported for interval arguments via
 <code>mpmath.iv.exp()</code>::</p>
 
-<pre><code>&gt;&gt;&gt; iv.dps = 25; iv.pretty = True
+<pre><code>&gt;&gt;&gt; iv.dps = 25
+&gt;&gt;&gt; iv.pretty = True
 &gt;&gt;&gt; iv.exp([-inf,0])
 [0.0, 1.0]
 &gt;&gt;&gt; iv.exp([0,1])
@@ -1383,7 +1390,7 @@ performing <code>x**0.5</code>.</p>
 precision::</p>
 
 <pre><code>&gt;&gt;&gt; mp.dps = 10000
-&gt;&gt;&gt; exp(pi)  #doctest: +ELLIPSIS
+&gt;&gt;&gt; exp(pi)
 23.140692632779269005729...8984304016040616
 </code></pre>
 
@@ -1442,26 +1449,26 @@ the defining differential equation::</p>
 
     </div>
     <a class="headerlink" href="#mpasin"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="mpasin-990"><a href="#mpasin-990"><span class="linenos"> 990</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-</span><span id="mpasin-991"><a href="#mpasin-991"><span class="linenos"> 991</span></a>            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">types</span><span class="p">:</span>
-</span><span id="mpasin-992"><a href="#mpasin-992"><span class="linenos"> 992</span></a>                <span class="n">x</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-</span><span id="mpasin-993"><a href="#mpasin-993"><span class="linenos"> 993</span></a>            <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">_prec_rounding</span>
-</span><span id="mpasin-994"><a href="#mpasin-994"><span class="linenos"> 994</span></a>            <span class="k">if</span> <span class="n">kwargs</span><span class="p">:</span>
-</span><span id="mpasin-995"><a href="#mpasin-995"><span class="linenos"> 995</span></a>                <span class="n">prec</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'prec'</span><span class="p">,</span> <span class="n">prec</span><span class="p">)</span>
-</span><span id="mpasin-996"><a href="#mpasin-996"><span class="linenos"> 996</span></a>                <span class="k">if</span> <span class="s1">'dps'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-</span><span id="mpasin-997"><a href="#mpasin-997"><span class="linenos"> 997</span></a>                    <span class="n">prec</span> <span class="o">=</span> <span class="n">dps_to_prec</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'dps'</span><span class="p">])</span>
-</span><span id="mpasin-998"><a href="#mpasin-998"><span class="linenos"> 998</span></a>                <span class="n">rounding</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'rounding'</span><span class="p">,</span> <span class="n">rounding</span><span class="p">)</span>
-</span><span id="mpasin-999"><a href="#mpasin-999"><span class="linenos"> 999</span></a>            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpf_'</span><span class="p">):</span>
-</span><span id="mpasin-1000"><a href="#mpasin-1000"><span class="linenos">1000</span></a>                <span class="k">try</span><span class="p">:</span>
-</span><span id="mpasin-1001"><a href="#mpasin-1001"><span class="linenos">1001</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpf</span><span class="p">(</span><span class="n">mpf_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpasin-1002"><a href="#mpasin-1002"><span class="linenos">1002</span></a>                <span class="k">except</span> <span class="n">ComplexResult</span><span class="p">:</span>
-</span><span id="mpasin-1003"><a href="#mpasin-1003"><span class="linenos">1003</span></a>                    <span class="c1"># Handle propagation to complex</span>
-</span><span id="mpasin-1004"><a href="#mpasin-1004"><span class="linenos">1004</span></a>                    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">trap_complex</span><span class="p">:</span>
-</span><span id="mpasin-1005"><a href="#mpasin-1005"><span class="linenos">1005</span></a>                        <span class="k">raise</span>
-</span><span id="mpasin-1006"><a href="#mpasin-1006"><span class="linenos">1006</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">fzero</span><span class="p">),</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpasin-1007"><a href="#mpasin-1007"><span class="linenos">1007</span></a>            <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpc_'</span><span class="p">):</span>
-</span><span id="mpasin-1008"><a href="#mpasin-1008"><span class="linenos">1008</span></a>                <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpc_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpasin-1009"><a href="#mpasin-1009"><span class="linenos">1009</span></a>            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> of a </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="mpasin-1156"><a href="#mpasin-1156"><span class="linenos">1156</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span id="mpasin-1157"><a href="#mpasin-1157"><span class="linenos">1157</span></a>            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">types</span><span class="p">:</span>
+</span><span id="mpasin-1158"><a href="#mpasin-1158"><span class="linenos">1158</span></a>                <span class="n">x</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span id="mpasin-1159"><a href="#mpasin-1159"><span class="linenos">1159</span></a>            <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">_prec_rounding</span>
+</span><span id="mpasin-1160"><a href="#mpasin-1160"><span class="linenos">1160</span></a>            <span class="k">if</span> <span class="n">kwargs</span><span class="p">:</span>
+</span><span id="mpasin-1161"><a href="#mpasin-1161"><span class="linenos">1161</span></a>                <span class="n">prec</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'prec'</span><span class="p">,</span> <span class="n">prec</span><span class="p">)</span>
+</span><span id="mpasin-1162"><a href="#mpasin-1162"><span class="linenos">1162</span></a>                <span class="k">if</span> <span class="s1">'dps'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+</span><span id="mpasin-1163"><a href="#mpasin-1163"><span class="linenos">1163</span></a>                    <span class="n">prec</span> <span class="o">=</span> <span class="n">dps_to_prec</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'dps'</span><span class="p">])</span>
+</span><span id="mpasin-1164"><a href="#mpasin-1164"><span class="linenos">1164</span></a>                <span class="n">rounding</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'rounding'</span><span class="p">,</span> <span class="n">rounding</span><span class="p">)</span>
+</span><span id="mpasin-1165"><a href="#mpasin-1165"><span class="linenos">1165</span></a>            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpf_'</span><span class="p">):</span>
+</span><span id="mpasin-1166"><a href="#mpasin-1166"><span class="linenos">1166</span></a>                <span class="k">try</span><span class="p">:</span>
+</span><span id="mpasin-1167"><a href="#mpasin-1167"><span class="linenos">1167</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpf</span><span class="p">(</span><span class="n">mpf_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpasin-1168"><a href="#mpasin-1168"><span class="linenos">1168</span></a>                <span class="k">except</span> <span class="n">ComplexResult</span><span class="p">:</span>
+</span><span id="mpasin-1169"><a href="#mpasin-1169"><span class="linenos">1169</span></a>                    <span class="c1"># Handle propagation to complex</span>
+</span><span id="mpasin-1170"><a href="#mpasin-1170"><span class="linenos">1170</span></a>                    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">trap_complex</span><span class="p">:</span>
+</span><span id="mpasin-1171"><a href="#mpasin-1171"><span class="linenos">1171</span></a>                        <span class="k">raise</span>
+</span><span id="mpasin-1172"><a href="#mpasin-1172"><span class="linenos">1172</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">fzero</span><span class="p">),</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpasin-1173"><a href="#mpasin-1173"><span class="linenos">1173</span></a>            <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpc_'</span><span class="p">):</span>
+</span><span id="mpasin-1174"><a href="#mpasin-1174"><span class="linenos">1174</span></a>                <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpc_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpasin-1175"><a href="#mpasin-1175"><span class="linenos">1175</span></a>            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> of a </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
 </span></pre></div>
 
 
@@ -1473,8 +1480,9 @@ function assuming values between <code>-\pi/2</code> and <code>\pi/2</code>.</p>
 
 <p>Basic values are::</p>
 
-<pre><code>&gt;&gt;&gt; from mpmath import *
-&gt;&gt;&gt; mp.dps = 25; mp.pretty = True
+<pre><code>&gt;&gt;&gt; from mpmath import mp, asin, nprint, chop, taylor, sin
+&gt;&gt;&gt; mp.dps = 25
+&gt;&gt;&gt; mp.pretty = True
 &gt;&gt;&gt; asin(-1)
 -1.570796326794896619231322
 &gt;&gt;&gt; asin(0)
@@ -1525,26 +1533,26 @@ places the branch cuts along the line segments <code>(-\infty, -1)</code> and
 
     </div>
     <a class="headerlink" href="#mpacos"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="mpacos-990"><a href="#mpacos-990"><span class="linenos"> 990</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-</span><span id="mpacos-991"><a href="#mpacos-991"><span class="linenos"> 991</span></a>            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">types</span><span class="p">:</span>
-</span><span id="mpacos-992"><a href="#mpacos-992"><span class="linenos"> 992</span></a>                <span class="n">x</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-</span><span id="mpacos-993"><a href="#mpacos-993"><span class="linenos"> 993</span></a>            <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">_prec_rounding</span>
-</span><span id="mpacos-994"><a href="#mpacos-994"><span class="linenos"> 994</span></a>            <span class="k">if</span> <span class="n">kwargs</span><span class="p">:</span>
-</span><span id="mpacos-995"><a href="#mpacos-995"><span class="linenos"> 995</span></a>                <span class="n">prec</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'prec'</span><span class="p">,</span> <span class="n">prec</span><span class="p">)</span>
-</span><span id="mpacos-996"><a href="#mpacos-996"><span class="linenos"> 996</span></a>                <span class="k">if</span> <span class="s1">'dps'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-</span><span id="mpacos-997"><a href="#mpacos-997"><span class="linenos"> 997</span></a>                    <span class="n">prec</span> <span class="o">=</span> <span class="n">dps_to_prec</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'dps'</span><span class="p">])</span>
-</span><span id="mpacos-998"><a href="#mpacos-998"><span class="linenos"> 998</span></a>                <span class="n">rounding</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'rounding'</span><span class="p">,</span> <span class="n">rounding</span><span class="p">)</span>
-</span><span id="mpacos-999"><a href="#mpacos-999"><span class="linenos"> 999</span></a>            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpf_'</span><span class="p">):</span>
-</span><span id="mpacos-1000"><a href="#mpacos-1000"><span class="linenos">1000</span></a>                <span class="k">try</span><span class="p">:</span>
-</span><span id="mpacos-1001"><a href="#mpacos-1001"><span class="linenos">1001</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpf</span><span class="p">(</span><span class="n">mpf_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpacos-1002"><a href="#mpacos-1002"><span class="linenos">1002</span></a>                <span class="k">except</span> <span class="n">ComplexResult</span><span class="p">:</span>
-</span><span id="mpacos-1003"><a href="#mpacos-1003"><span class="linenos">1003</span></a>                    <span class="c1"># Handle propagation to complex</span>
-</span><span id="mpacos-1004"><a href="#mpacos-1004"><span class="linenos">1004</span></a>                    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">trap_complex</span><span class="p">:</span>
-</span><span id="mpacos-1005"><a href="#mpacos-1005"><span class="linenos">1005</span></a>                        <span class="k">raise</span>
-</span><span id="mpacos-1006"><a href="#mpacos-1006"><span class="linenos">1006</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">fzero</span><span class="p">),</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpacos-1007"><a href="#mpacos-1007"><span class="linenos">1007</span></a>            <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpc_'</span><span class="p">):</span>
-</span><span id="mpacos-1008"><a href="#mpacos-1008"><span class="linenos">1008</span></a>                <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpc_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
-</span><span id="mpacos-1009"><a href="#mpacos-1009"><span class="linenos">1009</span></a>            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> of a </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="mpacos-1156"><a href="#mpacos-1156"><span class="linenos">1156</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span id="mpacos-1157"><a href="#mpacos-1157"><span class="linenos">1157</span></a>            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">types</span><span class="p">:</span>
+</span><span id="mpacos-1158"><a href="#mpacos-1158"><span class="linenos">1158</span></a>                <span class="n">x</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span id="mpacos-1159"><a href="#mpacos-1159"><span class="linenos">1159</span></a>            <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">_prec_rounding</span>
+</span><span id="mpacos-1160"><a href="#mpacos-1160"><span class="linenos">1160</span></a>            <span class="k">if</span> <span class="n">kwargs</span><span class="p">:</span>
+</span><span id="mpacos-1161"><a href="#mpacos-1161"><span class="linenos">1161</span></a>                <span class="n">prec</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'prec'</span><span class="p">,</span> <span class="n">prec</span><span class="p">)</span>
+</span><span id="mpacos-1162"><a href="#mpacos-1162"><span class="linenos">1162</span></a>                <span class="k">if</span> <span class="s1">'dps'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+</span><span id="mpacos-1163"><a href="#mpacos-1163"><span class="linenos">1163</span></a>                    <span class="n">prec</span> <span class="o">=</span> <span class="n">dps_to_prec</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'dps'</span><span class="p">])</span>
+</span><span id="mpacos-1164"><a href="#mpacos-1164"><span class="linenos">1164</span></a>                <span class="n">rounding</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'rounding'</span><span class="p">,</span> <span class="n">rounding</span><span class="p">)</span>
+</span><span id="mpacos-1165"><a href="#mpacos-1165"><span class="linenos">1165</span></a>            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpf_'</span><span class="p">):</span>
+</span><span id="mpacos-1166"><a href="#mpacos-1166"><span class="linenos">1166</span></a>                <span class="k">try</span><span class="p">:</span>
+</span><span id="mpacos-1167"><a href="#mpacos-1167"><span class="linenos">1167</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpf</span><span class="p">(</span><span class="n">mpf_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpacos-1168"><a href="#mpacos-1168"><span class="linenos">1168</span></a>                <span class="k">except</span> <span class="n">ComplexResult</span><span class="p">:</span>
+</span><span id="mpacos-1169"><a href="#mpacos-1169"><span class="linenos">1169</span></a>                    <span class="c1"># Handle propagation to complex</span>
+</span><span id="mpacos-1170"><a href="#mpacos-1170"><span class="linenos">1170</span></a>                    <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">trap_complex</span><span class="p">:</span>
+</span><span id="mpacos-1171"><a href="#mpacos-1171"><span class="linenos">1171</span></a>                        <span class="k">raise</span>
+</span><span id="mpacos-1172"><a href="#mpacos-1172"><span class="linenos">1172</span></a>                    <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">fzero</span><span class="p">),</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpacos-1173"><a href="#mpacos-1173"><span class="linenos">1173</span></a>            <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s1">'_mpc_'</span><span class="p">):</span>
+</span><span id="mpacos-1174"><a href="#mpacos-1174"><span class="linenos">1174</span></a>                <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpc</span><span class="p">(</span><span class="n">mpc_f</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_mpc_</span><span class="p">,</span> <span class="n">prec</span><span class="p">,</span> <span class="n">rounding</span><span class="p">))</span>
+</span><span id="mpacos-1175"><a href="#mpacos-1175"><span class="linenos">1175</span></a>            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> of a </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
 </span></pre></div>
 
 
@@ -1556,8 +1564,9 @@ function assuming values between <code>+\pi</code> and <code>0</code>.</p>
 
 <p>Basic values are::</p>
 
-<pre><code>&gt;&gt;&gt; from mpmath import *
-&gt;&gt;&gt; mp.dps = 25; mp.pretty = True
+<pre><code>&gt;&gt;&gt; from mpmath import mp, acos, nprint, chop, taylort, cos
+&gt;&gt;&gt; mp.dps = 25
+&gt;&gt;&gt; mp.pretty = True
 &gt;&gt;&gt; acos(-1)
 3.141592653589793238462643
 &gt;&gt;&gt; acos(0)
@@ -1608,14 +1617,37 @@ places the branch cuts along the line segments <code>(-\infty, -1)</code> and
 
     </div>
     <a class="headerlink" href="#mpatan2"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="mpatan2-259"><a href="#mpatan2-259"><span class="linenos">259</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">atan2</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
-</span><span id="mpatan2-260"><a href="#mpatan2-260"><span class="linenos">260</span></a>        <span class="n">x</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-</span><span id="mpatan2-261"><a href="#mpatan2-261"><span class="linenos">261</span></a>        <span class="n">y</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
-</span><span id="mpatan2-262"><a href="#mpatan2-262"><span class="linenos">262</span></a>        <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpf</span><span class="p">(</span><span class="n">libmp</span><span class="o">.</span><span class="n">mpf_atan2</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="o">*</span><span class="n">ctx</span><span class="o">.</span><span class="n">_prec_rounding</span><span class="p">))</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="mpatan2-225"><a href="#mpatan2-225"><span class="linenos">225</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">atan2</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+</span><span id="mpatan2-226"><a href="#mpatan2-226"><span class="linenos">226</span></a>        <span class="n">x</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span id="mpatan2-227"><a href="#mpatan2-227"><span class="linenos">227</span></a>        <span class="n">y</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span id="mpatan2-228"><a href="#mpatan2-228"><span class="linenos">228</span></a>        <span class="k">return</span> <span class="n">ctx</span><span class="o">.</span><span class="n">make_mpf</span><span class="p">(</span><span class="n">libmp</span><span class="o">.</span><span class="n">mpf_atan2</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">_mpf_</span><span class="p">,</span> <span class="o">*</span><span class="n">ctx</span><span class="o">.</span><span class="n">_prec_rounding</span><span class="p">))</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>The type of the None singleton.</p>
+            <div class="docstring"><p>Computes the two-argument arctangent, <code>\mathrm{atan2}(y, x)</code>,
+giving the signed angle between the positive <code>x</code>-axis and the
+point <code>(x, y)</code> in the 2D plane. This function is defined for
+real <code>x</code> and <code>y</code> only.</p>
+
+<p>The two-argument arctangent essentially computes
+<code>\mathrm{atan}(y/x)</code>, but accounts for the signs of both
+<code>x</code> and <code>y</code> to give the angle for the correct quadrant. The
+following examples illustrate the difference::</p>
+
+<pre><code>&gt;&gt;&gt; from mpmath import mp, atan2, atan
+&gt;&gt;&gt; mp.pretty = True
+&gt;&gt;&gt; atan2(1,1), atan(1/1.)
+(0.785398163397448, 0.785398163397448)
+&gt;&gt;&gt; atan2(1,-1), atan(1/-1.)
+(2.35619449019234, -0.785398163397448)
+&gt;&gt;&gt; atan2(-1,1), atan(-1/1.)
+(-0.785398163397448, -0.785398163397448)
+&gt;&gt;&gt; atan2(-1,-1), atan(-1/-1.)
+(-2.35619449019234, 0.785398163397448)
+</code></pre>
+
+<p>The angle convention is the same as that used for the complex
+argument; see <code>~mpmath.arg()</code>.</p>
 </div>
 
 

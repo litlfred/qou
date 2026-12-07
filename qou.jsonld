@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/e38f29984724cc4c8f1e32959c647530a60ce41c",
-  "sourceCommitSha": "e38f29984724cc4c8f1e32959c647530a60ce41c",
-  "sourceTree": "44fee4d57d491725a9193024e35ca4ee01d656e0",
-  "sourceCommitAt": "2026-12-07T10:46:06+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/94c28ca823a1ae77afb8d975da29ae67b038a158",
+  "sourceCommitSha": "94c28ca823a1ae77afb8d975da29ae67b038a158",
+  "sourceTree": "f1165a9bdc293dea589e4d6148cafd0114b33f11",
+  "sourceCommitAt": "2026-12-07T14:40:59+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {

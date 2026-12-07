@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-kwn0",
   "dcterms:title": "Front page: abstract full width; Contents card beside author, languages and PDF (owner choice of layout)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-03T13:45:00Z",
-  "dcterms:modified": "2026-12-03T13:45:00Z",
+  "dcterms:modified": "2026-12-07T13:50:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-ufju/",
     "dcterms:identifier": "qou-ufju",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kwn0--front-page-abstract-full-width-contents-card-besid.md"
   },
-  "dcterms:description": "Owner, 2026-12-01, verbatim: \"put abstract as full width.. put TOC cards with paper author, language PDF intro jun\". Source: docs/coordination/owner-rulings.md, row 2026-12-01 \"Site and paper presentation feedback (screenshots)\".\n\nStill so on the published page (before-paper-top.png): the abstract runs in a column to the left of the Contents card (.fa-front-grid in folio-assistant-core scripts/build-document-site.ts).\n\nRecommended layout (judgement): a header grid with title block on the left (author, date/commit, language badges, PDF/Word links) and the Contents card on the right; the abstract below, full width. Cost: a layout change in build-document-site.ts (front-matter HTML + CSS), one core PR, a re-pin. Risk: the card grows long when opened and pushes the abstract down; keep it closed by default? That is the owner's call.\n\"intro jun\" is unclear (perhaps \"intro\" too); ask."
+  "dcterms:description": "Owner, 2026-12-01, verbatim: \"put abstract as full width.. put TOC cards with paper author, language PDF intro jun\". Source: docs/coordination/owner-rulings.md, row 2026-12-01 \"Site and paper presentation feedback (screenshots)\".\n\nStill so on the published page (before-paper-top.png): the abstract runs in a column to the left of the Contents card (.fa-front-grid in folio-assistant-core scripts/build-document-site.ts).\n\nRecommended layout (judgement): a header grid with title block on the left (author, date/commit, language badges, PDF/Word links) and the Contents card on the right; the abstract below, full width. Cost: a layout change in build-document-site.ts (front-matter HTML + CSS), one core PR, a re-pin. Risk: the card grows long when opened and pushes the abstract down; keep it closed by default? That is the owner's call.\n\"intro jun\" is unclear (perhaps \"intro\" too); ask.\n\n## 2026-12-07 — UI milestone thread (session_01Qmmkt8jubMAbobwUnGD4eY)\n\nClaimed. Building the owner's layout (abstract full width below; Contents card beside the author, language and PDF block) in folio-assistant-core build-document-site.ts, with before/after screenshots. The owner's words already ask for this layout; only details (card open or shut) are a judgement, stated in the PR.\n\nCorrection, same day: already built. folio-assistant-core `titleWithContents` (scripts/build-document-site.ts) puts the title, download line (PDF, Word, all formats), language badges, author and date in `.fa-front-main`, the Contents card in `.fa-front-side` beside them, and the abstract after the grid at full width. The qou pin carries it, and gh-pages (built 2026-12-07 12:40Z from e38f299) has the abstract after the grid. Screenshots of the published page rendered offline (math engine blocked in that render, so TeX shows raw): /mnt/project-files/ui-milestone-2026-12-07/now-top-1400.png and now-top-700.png. Closed; no PR needed."
 }
 </script>
 <style>
@@ -1184,14 +1184,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-kwn0</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>Front page: abstract full width; Contents card beside author, languages and PDF (owner choice of layout)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-03T13:45:00Z">2026-12-03 13:45 UTC</time></span>
-      <span>Updated <time datetime="2026-12-03T13:45:00Z">2026-12-03 13:45 UTC</time></span>
+      <span>Updated <time datetime="2026-12-07T13:50:00Z">2026-12-07 13:50 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kwn0--front-page-abstract-full-width-contents-card-besid.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-kwn0--front-page-abstract-full-width-contents-card-besid.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1201,12 +1201,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-kwn0</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-ufju/">UI and site presentation</a> <a href="../qou-ufju/"><code>qou-ufju</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-03T13:45:00Z">2026-12-03 13:45 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:45:00Z">2026-12-03 13:45 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-07T13:50:00Z">2026-12-07 13:50 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1224,6 +1224,9 @@ details.bb-more > .bb-log-list {
 <p>Still so on the published page (before-paper-top.png): the abstract runs in a column to the left of the Contents card (.fa-front-grid in folio-assistant-core scripts/build-document-site.ts).</p>
 <p>Recommended layout (judgement): a header grid with title block on the left (author, date/commit, language badges, PDF/Word links) and the Contents card on the right; the abstract below, full width. Cost: a layout change in build-document-site.ts (front-matter HTML + CSS), one core PR, a re-pin. Risk: the card grows long when opened and pushes the abstract down; keep it closed by default? That is the owner's call.
 "intro jun" is unclear (perhaps "intro" too); ask.</p>
+<h2>2026-12-07 — UI milestone thread (session_01Qmmkt8jubMAbobwUnGD4eY)</h2>
+<p>Claimed. Building the owner's layout (abstract full width below; Contents card beside the author, language and PDF block) in folio-assistant-core build-document-site.ts, with before/after screenshots. The owner's words already ask for this layout; only details (card open or shut) are a judgement, stated in the PR.</p>
+<p>Correction, same day: already built. folio-assistant-core <code>titleWithContents</code> (scripts/build-document-site.ts) puts the title, download line (PDF, Word, all formats), language badges, author and date in <code>.fa-front-main</code>, the Contents card in <code>.fa-front-side</code> beside them, and the abstract after the grid at full width. The qou pin carries it, and gh-pages (built 2026-12-07 12:40Z from e38f299) has the abstract after the grid. Screenshots of the published page rendered offline (math engine blocked in that render, so TeX shows raw): /mnt/project-files/ui-milestone-2026-12-07/now-top-1400.png and now-top-700.png. Closed; no PR needed.</p>
 
 
 </section>

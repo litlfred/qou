@@ -18,9 +18,9 @@
   "dcterms:identifier": "qou-tpjl",
   "dcterms:title": "Jacobi triple product in Lean from the finite Rothe identity (F13)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-11-30T19:15:00Z",
-  "dcterms:modified": "2026-11-30T19:15:00Z",
+  "dcterms:modified": "2026-12-07T13:45:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-mfx2/",
     "dcterms:identifier": "qou-mfx2",
@@ -29,7 +29,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tpjl--jacobi-triple-product-lean.md"
   },
-  "dcterms:description": "Source: owner evening paste 2026-11-30, claim register docs/external/2026-11-30-owner-paste-triage-steps-photon-charp.md (branch claude/mtower-paste-triage-2026-11-30), row P8. F10f T1 checked E(x)E(1/x)(q^-2;q^-2)_inf = theta(x) numerically (1e-66); F13 has the finite Rothe identity in Lean. First find the current Lean status of the triple product (paste says 'still a named hypothesis'; verify). Then prove it coefficientwise in Z[[p]][x,x^-1] by stabilisation, no Coev."
+  "dcterms:description": "Source: owner evening paste 2026-11-30, claim register docs/external/2026-11-30-owner-paste-triage-steps-photon-charp.md (branch claude/mtower-paste-triage-2026-11-30), row P8. F10f T1 checked E(x)E(1/x)(q^-2;q^-2)_inf = theta(x) numerically (1e-66); F13 has the finite Rothe identity in Lean. First find the current Lean status of the triple product (paste says 'still a named hypothesis'; verify). Then prove it coefficientwise in Z[[p]][x,x^-1] by stabilisation, no Coev.\n\n## 2026-12-07 — completed (thread \"Fix the mass formula\", https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV)\n\nThe work landed on main in PR #10870 (ef0d0df727, 2026-12-02): MathlibExt/JacobiTripleProduct.lean proves formal_jacobi_triple_product_symmetric in (R[x,x⁻¹])[[u]] and formal_jacobi_triple_product_gw over any CommRing R by bilateral Rothe stabilisation, with no sorry and no custom axiom; blocks mtower-jacobi-triple-product-rothe(.md, -proof.md). The bean was not closed at merge."
 }
 </script>
 <style>
@@ -1183,14 +1183,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-tpjl</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     
   </div>
   <h1>Jacobi triple product in Lean from the finite Rothe identity (F13)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-11-30T19:15:00Z">2026-11-30 19:15 UTC</time></span>
-      <span>Updated <time datetime="2026-11-30T19:15:00Z">2026-11-30 19:15 UTC</time></span>
+      <span>Updated <time datetime="2026-12-07T13:45:00Z">2026-12-07 13:45 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tpjl--jacobi-triple-product-lean.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-tpjl--jacobi-triple-product-lean.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1200,12 +1200,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-tpjl</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>—</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-mfx2/">EPIC: def → polylog derivation of the mass tower (links 1–4, sign, conjugation invariance)</a> <a href="../qou-mfx2/"><code>qou-mfx2</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-30T19:15:00Z">2026-11-30 19:15 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-11-30T19:15:00Z">2026-11-30 19:15 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-07T13:45:00Z">2026-12-07 13:45 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1220,6 +1220,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Source: owner evening paste 2026-11-30, claim register docs/external/2026-11-30-owner-paste-triage-steps-photon-charp.md (branch claude/mtower-paste-triage-2026-11-30), row P8. F10f T1 checked E(x)E(1/x)(q^-2;q^-2)_inf = theta(x) numerically (1e-66); F13 has the finite Rothe identity in Lean. First find the current Lean status of the triple product (paste says 'still a named hypothesis'; verify). Then prove it coefficientwise in Z[[p]][x,x^-1] by stabilisation, no Coev.</p>
+<h2>2026-12-07 — completed (thread "Fix the mass formula", <a href="https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV">https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV</a>)</h2>
+<p>The work landed on main in <a href="https://github.com/litlfred/qou/pull/10870">PR #10870</a> (ef0d0df727, 2026-12-02): MathlibExt/JacobiTripleProduct.lean proves formal_jacobi_triple_product_symmetric in (R[x,x⁻¹])[[u]] and formal_jacobi_triple_product_gw over any CommRing R by bilateral Rothe stabilisation, with no sorry and no custom axiom; blocks mtower-jacobi-triple-product-rothe(.md, -proof.md). The bean was not closed at merge.</p>
 
 
 </section>

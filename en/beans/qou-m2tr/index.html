@@ -18,9 +18,9 @@
   "dcterms:identifier": "qou-m2tr",
   "dcterms:title": "Are the transient parts of the jet mass integrand traceless? (conj:descended-level-zero)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-04T23:45:00Z",
-  "dcterms:modified": "2026-12-04T23:45:00Z",
+  "dcterms:modified": "2026-12-07T14:20:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-mfx2/",
     "dcterms:identifier": "qou-mfx2",
@@ -29,7 +29,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m2tr--are-the-transient-parts-of-the-jet-mass-integrand-traceless.md"
   },
-  "dcterms:description": "After qou-3d49 (PR #11621, Carl's card 2026-12-04 23:31Z \"Telescoping + named conj\"), conj:descended-level-zero states exactly: tr((1−τ̂_n) α^(n+1)) = 0 for every n. Task: compute the transient traces of the actual jet integrand α^(n) (needs the jet-level integrands of def:mass-identity), prove or refute. Also open: lem:descent step 2 (connection restriction) for noncommutative A, which prop:descended-counted-once uses."
+  "dcterms:description": "After qou-3d49 (PR #11621, Carl's card 2026-12-04 23:31Z \"Telescoping + named conj\"), conj:descended-level-zero states exactly: tr((1−τ̂_n) α^(n+1)) = 0 for every n. Task: compute the transient traces of the actual jet integrand α^(n) (needs the jet-level integrands of def:mass-identity), prove or refute. Also open: lem:descent step 2 (connection restriction) for noncommutative A, which prop:descended-counted-once uses.\n\n## 2026-12-07 — in review: draft PR #12881 (issue #12880), branch claude/project-thread-8p0ex6 (https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV)\nSee docs/audits/2026-12-07-mtower-m2tr-transient-traces.md. Finite type proved (Lean DescendedLevelZeroFiniteType: conj ⇔ stationary tower). Regularised Peter–Weyl: unknot, unlink, Hopf pass under scheme S; knotted components (trefoil, figure-eight, nucleons) have Gaussian summands, so scheme S gives no value. Open: a false-theta regularisation (owner's call); lem:descent step 2 for noncommutative A."
 }
 </script>
 <style>
@@ -1183,14 +1183,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-m2tr</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-in-progress">in progress</span>
     
   </div>
   <h1>Are the transient parts of the jet mass integrand traceless? (conj:descended-level-zero)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-04T23:45:00Z">2026-12-04 23:45 UTC</time></span>
-      <span>Updated <time datetime="2026-12-04T23:45:00Z">2026-12-04 23:45 UTC</time></span>
+      <span>Updated <time datetime="2026-12-07T14:20:00Z">2026-12-07 14:20 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m2tr--are-the-transient-parts-of-the-jet-mass-integrand-traceless.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-m2tr--are-the-transient-parts-of-the-jet-mass-integrand-traceless.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1200,12 +1200,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-m2tr</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>—</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-mfx2/">EPIC: def → polylog derivation of the mass tower (links 1–4, sign, conjugation invariance)</a> <a href="../qou-mfx2/"><code>qou-mfx2</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-04T23:45:00Z">2026-12-04 23:45 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-04T23:45:00Z">2026-12-04 23:45 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-07T14:20:00Z">2026-12-07 14:20 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1220,6 +1220,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>After <a href="../qou-3d49/">qou-3d49</a> (<a href="https://github.com/litlfred/qou/pull/11621">PR #11621</a>, Carl's card 2026-12-04 23:31Z "Telescoping + named conj"), conj:descended-level-zero states exactly: tr((1−τ̂_n) α^(n+1)) = 0 for every n. Task: compute the transient traces of the actual jet integrand α^(n) (needs the jet-level integrands of def:mass-identity), prove or refute. Also open: lem:descent step 2 (connection restriction) for noncommutative A, which prop:descended-counted-once uses.</p>
+<h2>2026-12-07 — in review: draft <a href="https://github.com/litlfred/qou/pull/12881">PR #12881</a> (<a href="https://github.com/litlfred/qou/issues/12880">issue #12880</a>), branch claude/project-thread-8p0ex6 (<a href="https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV">https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV</a>)</h2>
+<p>See docs/audits/2026-12-07-mtower-m2tr-transient-traces.md. Finite type proved (Lean DescendedLevelZeroFiniteType: conj ⇔ stationary tower). Regularised Peter–Weyl: unknot, unlink, Hopf pass under scheme S; knotted components (trefoil, figure-eight, nucleons) have Gaussian summands, so scheme S gives no value. Open: a false-theta regularisation (owner's call); lem:descent step 2 for noncommutative A.</p>
 
 
 </section>
