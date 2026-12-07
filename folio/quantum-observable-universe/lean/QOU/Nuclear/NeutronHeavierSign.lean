@@ -338,7 +338,7 @@ theorem word_increasing_reading_neutron_lighter {q : ℝ} (hq1 : 1 < q) (w : Lis
     f |secN q (trace (word (B₁ q) (B₂ q) w))| < f |secP q (trace (word (A₁ q) (A₂ q) w))| := by
   have hq : q ≠ 0 := by positivity
   have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
-  rw [← trace_word_eq q hq hq2 w]
+  rw [← trace_word_eq q hq.isUnit hq2.isUnit w]
   exact increasing_reading_neutron_lighter hq1 ht f hf
 
 /-! Axiom audit. -/

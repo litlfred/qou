@@ -298,7 +298,7 @@ theorem trace_Kp_word (q : R) (w : List Bool) :
 theorem trace_Kn_word (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (w : List Bool) :
     trace (Kn q * word (B₁ q) (B₂ q) w) = q⁻¹ * trace (word (A₁ q) (A₂ q) w) := by
   rw [Kn, Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, smul_eq_mul,
-      ← trace_word_eq q hq hq2 w]
+      ← trace_word_eq q hq.isUnit hq2.isUnit w]
 
 theorem trace_K_diff_word (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (w : List Bool) :
     trace (Kn q * word (B₁ q) (B₂ q) w) - trace (Kp q * word (A₁ q) (A₂ q) w) =
@@ -311,14 +311,14 @@ theorem trace_QSelf_diff_word (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     trace (QSelfN * word (B₁ q) (B₂ q) w) - trace (QSelfP * word (A₁ q) (A₂ q) w) =
       (-1 / 3 : R) * trace (word (A₁ q) (A₂ q) w) := by
   rw [QSelfN, QSelfP, Matrix.smul_mul, Matrix.one_mul, Matrix.one_mul,
-      Matrix.trace_smul, smul_eq_mul, ← trace_word_eq q hq hq2 w]
+      Matrix.trace_smul, smul_eq_mul, ← trace_word_eq q hq.isUnit hq2.isUnit w]
   field_simp; ring
 
 theorem trace_QPair_diff_word (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (w : List Bool) :
     trace (QPairN * word (B₁ q) (B₂ q) w) - trace (QPairP * word (A₁ q) (A₂ q) w) =
       (-1 / 3 : R) * trace (word (A₁ q) (A₂ q) w) := by
   rw [QPairN, QPairP, Matrix.smul_mul, Matrix.one_mul, Matrix.zero_mul,
-      Matrix.trace_smul, Matrix.trace_zero, smul_eq_mul, ← trace_word_eq q hq hq2 w]
+      Matrix.trace_smul, Matrix.trace_zero, smul_eq_mul, ← trace_word_eq q hq.isUnit hq2.isUnit w]
   ring
 
 /-- Two-term `K^{⊗3} + c_em • Q_pair` trace difference on any braid word `w`. -/
@@ -331,7 +331,7 @@ theorem trace_twoTerm_QPair_diff_word (q c_em : R) (hq : q ≠ 0) (hq2 : q ^ 2 +
       Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul,
       smul_eq_mul, smul_eq_mul, trace_Kn_word q hq hq2 w, trace_Kp_word q w,
       QPairN, QPairP, Matrix.smul_mul, Matrix.one_mul, Matrix.zero_mul,
-      Matrix.trace_smul, Matrix.trace_zero, smul_eq_mul, ← trace_word_eq q hq hq2 w]
+      Matrix.trace_smul, Matrix.trace_zero, smul_eq_mul, ← trace_word_eq q hq.isUnit hq2.isUnit w]
   ring
 
 /-- Two-term `K^{⊗3} + c_em • Q_self` trace difference on any braid word `w`. -/
@@ -344,7 +344,7 @@ theorem trace_twoTerm_QSelf_diff_word (q c_em : R) (hq : q ≠ 0) (hq2 : q ^ 2 +
       Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul,
       smul_eq_mul, smul_eq_mul, trace_Kn_word q hq hq2 w, trace_Kp_word q w,
       QSelfN, QSelfP, Matrix.smul_mul, Matrix.one_mul, Matrix.one_mul,
-      Matrix.trace_smul, smul_eq_mul, ← trace_word_eq q hq hq2 w]
+      Matrix.trace_smul, smul_eq_mul, ← trace_word_eq q hq.isUnit hq2.isUnit w]
   field_simp; ring
 
 /-- Two-term `K^{⊗3} + c_em • (Q₁₂ + Q₂₃)` trace decomposition on any braid word `w`. -/
@@ -369,7 +369,7 @@ theorem trace_twoTerm_with_secondOrder_eq (q c_em c_weak : R) (hq : q ≠ 0) (hq
       trace ((Kn q + c_em • (Q12n + Q23n)) * word (B₁ q) (B₂ q) w) -
         trace ((Kp q + c_em • (Q12p + Q23p)) * word (A₁ q) (A₂ q) w) := by
   simp only [Matrix.add_mul, Matrix.trace_add, Matrix.smul_mul, Matrix.trace_smul,
-    smul_eq_mul, trace_FEn_eq_EFp q hq hq2 w, trace_EFn_eq_FEp q hq hq2 w]
+    smul_eq_mul, trace_FEn_eq_EFp q hq.isUnit hq2.isUnit w, trace_EFn_eq_FEp q hq.isUnit hq2.isUnit w]
   ring
 
 /-! ## 6. Closed-Form Evaluations on Half-Twist `Δ₃` and Borromean `V³ = (σ₁ σ₂⁻¹)³` -/
@@ -543,16 +543,16 @@ theorem trace_borromeanV3B_six_crossing_sum (q : R) :
 def qInt3 (q : R) : R := q ^ 2 + 1 + q⁻¹ ^ 2
 
 /-- Central idempotent `e_{(3)}` (`I = 3/2` decuplet projector) on the proton `(2,1)` weight space. -/
-def e3p (q : R) : Matrix (Fin 3) (Fin 3) R := (qInt3 q)⁻¹ • FEp q
+noncomputable def e3p (q : R) : Matrix (Fin 3) (Fin 3) R := (qInt3 q)⁻¹ • FEp q
 
 /-- Central idempotent `e_{(2,1)}` (`I = 1/2` nucleon projector) on the proton `(2,1)` weight space. -/
-def e21p (q : R) : Matrix (Fin 3) (Fin 3) R := 1 - e3p q
+noncomputable def e21p (q : R) : Matrix (Fin 3) (Fin 3) R := 1 - e3p q
 
 /-- Central idempotent `e_{(3)}` (`I = 3/2` decuplet projector) on the neutron `(1,2)` weight space. -/
-def e3n (q : R) : Matrix (Fin 3) (Fin 3) R := (qInt3 q)⁻¹ • EFn q
+noncomputable def e3n (q : R) : Matrix (Fin 3) (Fin 3) R := (qInt3 q)⁻¹ • EFn q
 
 /-- Central idempotent `e_{(2,1)}` (`I = 1/2` nucleon projector) on the neutron `(1,2)` weight space. -/
-def e21n (q : R) : Matrix (Fin 3) (Fin 3) R := 1 - e3n q
+noncomputable def e21n (q : R) : Matrix (Fin 3) (Fin 3) R := 1 - e3n q
 
 theorem qInt3_eq_div (q : R) (hq : q ≠ 0) :
     qInt3 q = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by

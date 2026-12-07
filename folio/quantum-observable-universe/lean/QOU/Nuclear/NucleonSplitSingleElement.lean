@@ -97,8 +97,8 @@ noncomputable def rhoB (q : R) : FreeAlgebra R (Fin 4) →ₐ[R] Matrix (Fin 3) 
 theorem intertwine_gen (q : R) (hq : q ≠ 0) (i : Fin 4) :
     P q * genA q i = genB q i * P q := by
   fin_cases i
-  · exact intertwine₁ q hq
-  · exact intertwine₂ q hq
+  · exact intertwine₁ q hq.isUnit
+  · exact intertwine₂ q hq.isUnit
   · exact intertwine₁Inv q hq
   · exact intertwine₂Inv q hq
 
@@ -118,8 +118,8 @@ theorem intertwine_rho (q : R) (hq : q ≠ 0) (x : FreeAlgebra R (Fin 4)) :
     rw [map_add, map_add, mul_add, add_mul, ha, hb]
 
 theorem isUnit_det_P (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : IsUnit (P q).det := by
-  rw [det_P q hq]
-  exact isUnit_iff_ne_zero.mpr (div_ne_zero (neg_ne_zero.mpr hq2) (pow_ne_zero 4 hq))
+  rw [det_P q hq.isUnit]
+  exact (neg_ne_zero.mpr hq2).isUnit.mul (hq.isUnit.ringInverse.pow 4)
 
 /-- **The plain trace is the same on both nucleons, for every element of the algebra.** -/
 theorem trace_rhoB_eq_trace_rhoA (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)

@@ -490,7 +490,7 @@ theorem eSigma0_mul_eLambda (q : K) (hq : q ≠ 0) (hq2 : qInt2 q ≠ 0) :
 theorem e21p_mul_self (q : K) (hq : q ≠ 0) (hq3 : qInt3 q ≠ 0) :
     e21p q * e21p q = e21p q := by
   have hFE : FEp q * FEp q = qInt3 q • FEp q := by
-    have hsec := FEp_sector q hq
+    have hsec := FEp_sector q hq.isUnit
     rw [mul_sub, Matrix.mul_smul, mul_one, sub_eq_zero] at hsec
     simpa [qInt3] using hsec
   have he3 : e3p q * e3p q = e3p q := by
