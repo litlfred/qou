@@ -26,9 +26,9 @@ For `g : Matrix (Fin 2) (Fin 2) D` put
   to multiply `w` on the left and nothing else; this is why the quaternion formula is an
   action although the quaternions do not commute.
 * `mob_one` — the identity matrix acts trivially.
-* The three generator types: `mob_translation` (`w ↦ w + s`), `mob_inversion`
+* The three generator types: `mob_translation` (`w ↦ w + s`), `mob_matS`
   (`w ↦ -w⁻¹`), `mob_diagonal` (`w ↦ c w c` for `c c' = c' c = 1`).
-* `eq_translation_inversion_diagonal_translation`, `eq_diagonal_translation` — over a
+* `eq_translation_matS_diagonal_translation`, `eq_diagonal_translation` — over a
   commutative ring, every matrix of determinant `1` is a product of those generators
   (Bruhat decomposition): `g = T(a c') S Δ(c, c') T(d c')` when `c c' = 1`, and
   `g = Δ(a, d) T(b d)` when `c = 0`.
@@ -123,7 +123,7 @@ theorem den_one (w : D) : den (1 : Matrix (Fin 2) (Fin 2) D) w = 1 := by
 def translation (s : D) : Matrix (Fin 2) (Fin 2) D := !![1, s; 0, 1]
 
 /-- The inversion `S = [[0, -1], [1, 0]]`. -/
-def inversion : Matrix (Fin 2) (Fin 2) D := !![0, -1; 1, 0]
+def matS : Matrix (Fin 2) (Fin 2) D := !![0, -1; 1, 0]
 
 /-- The diagonal matrix `Δ(c, c') = [[c, 0], [0, c']]`. -/
 def diagonal (c c' : D) : Matrix (Fin 2) (Fin 2) D := !![c, 0; 0, c']
@@ -131,8 +131,8 @@ def diagonal (c c' : D) : Matrix (Fin 2) (Fin 2) D := !![c, 0; 0, c']
 theorem den_translation (s w : D) : den (translation s) w = 1 := by
   simp [den, translation]
 
-theorem den_inversion (w : D) : den (inversion : Matrix (Fin 2) (Fin 2) D) w = w := by
-  simp [den, inversion]
+theorem den_matS (w : D) : den (matS : Matrix (Fin 2) (Fin 2) D) w = w := by
+  simp [den, matS]
 
 theorem den_diagonal (c c' w : D) : den (diagonal c c') w = c' := by
   simp [den, diagonal]
@@ -142,8 +142,8 @@ theorem mob_translation (s w : D) : mob (translation s) w = w + s := by
   simp [mob, num, den, translation, Ring.inverse_one]
 
 /-- `S` acts by `w ↦ -w⁻¹`. -/
-theorem mob_inversion (w : D) : mob (inversion : Matrix (Fin 2) (Fin 2) D) w = -Ring.inverse w := by
-  simp [mob, num, den, inversion]
+theorem mob_matS (w : D) : mob (matS : Matrix (Fin 2) (Fin 2) D) w = -Ring.inverse w := by
+  simp [mob, num, den, matS]
 
 /-- `Δ(c, c')` with `c c' = c' c = 1` acts by `w ↦ c w c`. -/
 theorem mob_diagonal {c c' : D} (h₁ : c * c' = 1) (h₂ : c' * c = 1) (w : D) :
@@ -164,12 +164,12 @@ variable {K : Type*} [CommRing K]
 
 /-- **Bruhat decomposition, `c` a unit.** If `ad − bc = 1` and `c c' = 1`, then
 `[[a, b], [c, d]] = T(a c') · S · Δ(c, c') · T(d c')`. -/
-theorem eq_translation_inversion_diagonal_translation {a b c d c' : K}
+theorem eq_translation_matS_diagonal_translation {a b c d c' : K}
     (hdet : a * d - b * c = 1) (hc : c * c' = 1) :
-    !![a, b; c, d] = translation (a * c') * inversion * diagonal c c' * translation (d * c') := by
+    !![a, b; c, d] = translation (a * c') * matS * diagonal c c' * translation (d * c') := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [translation, inversion, diagonal, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [translation, matS, diagonal, Matrix.mul_apply, Fin.sum_univ_two]
   · linear_combination (-a) * hc
   · linear_combination (-(c * c' ^ 2)) * hdet + (-c' - b * (c * c' + 1)) * hc
   · linear_combination (-d) * hc
