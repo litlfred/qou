@@ -19,7 +19,7 @@
     "papers/quantum-observable-universe/blocks/rem-bec-vortex-data",
     "papers/quantum-observable-universe/blocks/def-leray-profile"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-blowup-yekutieli",
+  "interprets": "papers/quantum-observable-universe/blocks/def-blowup-yekutieli",
   "tags": [
     "navier-stokes",
     "blowup",

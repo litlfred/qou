@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Stability of the Euler characteristic",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-euler-char-stability"
+    "papers/quantum-observable-universe/blocks/prop-euler-char-stability",
+    "papers/quantum-observable-universe/blocks/prop-jet-prolongation"
   ],
   "text": "euler-char-stability-proof.md",
   "provenance": "authored"

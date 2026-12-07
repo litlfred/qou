@@ -944,6 +944,21 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] both Leans compute g = 4 from the *hypothesis* χ = 2(1−g) (Riemann–Roch carried as `hrr`/`gauss_bonnet`), and the Hurwitz bound is a further hypothesis; the content of the md, that tr(id_A) = −6 becomes the Euler characteristic of M₀ under τ, is exactly what is assumed. Library ref and hashed sibling differ. S↔P: the rank-2 Riemann–Roch χ(V) = deg V + 2(1−g) = 2(1−g) is right, but the identification tr(id_A) ↦ χ(V) is asserted. \"g = 4 is the maximal genus consistent with the Hurwitz bound | Aut | ≤ 84(g−1)\" is **false/meaningless**: the bound grows with g, and | S₅"
+      },
+      {
+        "field_hash": {
+          "md": "b7119a1ade52",
+          "ts": "d522bb9ee615"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:23:06.000Z",
+        "reviewed_sha": "71d88d1cd2be50eebc4b23e0a5eb96fcebbc661a",
+        "notes": "The statement now makes the identification tr(id_A) = chi_eu(M_0) a hypothesis and withdraws the 'maximal genus' claim; the proof derives g = 4 from chi = 2(1-g) and the Hurwitz bound at g = 4, says the bound does not select the genus, and states that Lean carries the same three inputs as hypotheses."
       }
     ],
     "da-lean-narrative-divergence": [
