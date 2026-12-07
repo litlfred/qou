@@ -51,12 +51,6 @@ export default theorem({
   authorNotes: [
     {
       kind: "refined-framing",
-      date: "2026-12-07",
-      body:
-        "Restated to what is proved (owner: \"Fix all as proposed\", 2026-12-07): the trace-growth bound of the Lean theorem is now a hypothesis and the conclusion is non-triviality outside a finite set of places. The previous statement, that $\\chi(A) \\neq 0$ forces non-triviality at every $p \\nmid \\chi(A)$ together with its Galois-cohomology form, its sketch and the subsumption paragraph, is kept in its original wording as conj:motivic-perpetual-obstruction-euler. Previous title: \"Motivic perpetual obstruction: $\\chi^{\\mathrm{mot}}_A$ is non-trivial at almost every finite place when $\\chi(A) \\neq 0$\".",
-    },
-    {
-      kind: "refined-framing",
       date: "2026-11-15",
       body:
         "Re-scoped 2026-11-15 (owner decision, PR #7747, bean qou-lx8f): the previous text read: \"This theorem subsumes every prior argument for the non-vanishing of $\\kappa_n$ in the brane tower.\"",
