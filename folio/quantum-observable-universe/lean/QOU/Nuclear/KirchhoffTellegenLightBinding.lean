@@ -26,9 +26,8 @@ multi-nucleon port determinants `det(I + Δ_strong + G_Tellegen)` for `A ∈ {2,
    Defines the symmetric reciprocal susceptibility `chiNn(q) = 2 / (q + q⁻¹) = 2 / [2]_q`.
    Over every strict ordered comm ring `K`, for all unit `q > 0` with `q ≠ 1` (and `q + q⁻¹` a unit), proves `(q - 1)² > 0`,
    `q + q⁻¹ > 2`, and `0 < chiNn(q) < 1`, together with the symmetric 2-port exchange identity
-   `1 - ((q - q⁻¹) / (q + q⁻¹))² = chiNn(q)²` and rational enclosure
-   `99458 < 10⁵ chiNn(q) < 99459` on the proton-anchored `q₀` interval
-   `1109978 ≤ 10⁶ q ≤ 1109979`. Lacking the spin-triplet Tellegen gyrator boost, the
+   `1 - ((q - q⁻¹) / (q + q⁻¹))² = chiNn(q)²`; Gershgorin dominance for `deg ≤ 12` holds whenever
+   `23 (q + q⁻¹) < 48`. Lacking the spin-triplet Tellegen gyrator boost, the
    dineutron port determinant lies strictly below `1`, forcing negative binding `B(²n) < 0`.
 
 2. **§2. Deuteron (`A = 2`, `S = 1, T = 0` Tellegen gyrator port):**
@@ -531,14 +530,15 @@ theorem kirchhoff_tellegen_conditional_light_signs
     exact mul_pos H.hePort_pos hLpos
 
 /-- Explicit constructive `ℚ` model instance certifying that
-`KirchhoffTellegenPortReductionHypothesis` is non-vacuous (`outside boundary == 0`). -/
+`KirchhoffTellegenPortReductionHypothesis` is non-vacuous (`outside boundary == 0`). Any
+`q > 0`, `q ≠ 1` serves; `q = 11/10` is used, not the input `q₀`. -/
 noncomputable def ratPortReductionModel : KirchhoffTellegenPortReductionHypothesis ℚ where
-  q := 1109978 / 1000000
+  q := 11 / 10
   ePort := 72
   gNp := 23 / 100
   deltaCycK3 := 0
   logMap := fun x => x - 1
-  b2n := 72 * (chiNn ((1109978 : ℚ) / 1000000) - 1)
+  b2n := 72 * (chiNn ((11 : ℚ) / 10) - 1)
   b2H := 72 * ((1 + deuteronGyrator ((23 : ℚ) / 100)).det - 1)
   b3P3 :=
     72 * ((1 + openChainP3Gyrator ((23 : ℚ) / 100) ((23 : ℚ) / 100)).det *
@@ -679,6 +679,43 @@ theorem gershgorin_fcc_deg12_pos_def
       deltaChiNn q < 0 ∧
       0 < (1 + (d : K) * deltaChiNn q) - (d : K) * (-deltaChiNn q) := by
   rcases chiNn_proton_bracket hlo hhi hu hsum with ⟨hchi_lo, hchi_hi⟩
+  unfold deltaChiNn
+  have hneg : chiNn q - 1 < 0 := by linarith
+  have hgt : -1 < 24 * (chiNn q - 1) := by linarith
+  refine ⟨hgt, hneg, ?_⟩
+  have hd_le : (d : K) ≤ 12 := by exact_mod_cast hd
+  have hd_nonneg : (0 : K) ≤ (d : K) := Nat.cast_nonneg d
+  have hprod : 2 * (d : K) * (1 - chiNn q) ≤ 24 * (1 - chiNn q) := by
+    have h1pos : 0 < 1 - chiNn q := by linarith
+    nlinarith
+  have h24 : 24 * (1 - chiNn q) < 1 := by linarith
+  linarith
+
+/-- **Gershgorin Strict Diagonal Dominance for FCC Coordination, symbolic in `q`
+(`gershgorin_fcc_deg12_pos_def_of_twoQ_lt`).**
+Over any strict ordered commutative ring `K`, for every unit `q > 0` with `q ≠ 1`, `q + q⁻¹` a unit
+and `23 (q + q⁻¹) < 48` (that is `[2]_q < 48 / 23`, a neighbourhood of `q = 1`):
+`-1 < 24 δχ_{nn}(q) < 0`, and for every vertex degree `d ≤ 12` the symmetric Kirchhoff diagonal
+entry `1 + d · δχ_{nn}(q)` strictly dominates the off-diagonal `ℓ¹` radius `d · (-δχ_{nn}(q))`.
+No value of `q` is assumed (owner card 2026-12-07: theorems stay symbolic in `q`); the placement of
+the input `q₀` inside this region is an evaluation recorded in the narrative. -/
+theorem gershgorin_fcc_deg12_pos_def_of_twoQ_lt
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 0 < q) (hne : q ≠ 1) (hu : IsUnit q) (hsum : IsUnit (q + Ring.inverse q))
+    (hlt : 23 * (q + Ring.inverse q) < 48)
+    {d : ℕ} (hd : d ≤ 12) :
+    -1 < 24 * deltaChiNn q ∧
+      deltaChiNn q < 0 ∧
+      0 < (1 + (d : K) * deltaChiNn q) - (d : K) * (-deltaChiNn q) := by
+  rcases chiNn_pos_and_lt_one hq hu hsum hne with ⟨_, hchi_lt1⟩
+  have h2lt : 2 < q + Ring.inverse q := two_lt_twoQ hq hu hne
+  have hden : 0 < q + Ring.inverse q := by linarith
+  have hi : 0 < Ring.inverse (q + Ring.inverse q) :=
+    pos_of_mul_pos_right (by rw [Ring.mul_inverse_cancel _ hsum]; exact one_pos) hden.le
+  have e := Ring.mul_inverse_cancel _ hsum
+  have hchi_gt : 23 < 24 * chiNn q := by
+    unfold chiNn
+    nlinarith [mul_lt_mul_of_pos_right hlt hi]
   unfold deltaChiNn
   have hneg : chiNn q - 1 < 0 := by linarith
   have hgt : -1 < 24 * (chiNn q - 1) := by linarith
