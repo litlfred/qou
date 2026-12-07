@@ -215,8 +215,15 @@ Ready-to-file bean:
 
 ## Gates
 
-See the final report of this run for the gate output on the branch head:
-`scripts/kg-update-check.sh --check` and `python3 scripts/strangler-ratchet-diff.py --base origin/main`.
+On the branch head before this doc edit (`d3996af9c8`):
+
+- `bash scripts/kg-update-check.sh --check`: `KG-UPDATE: PASS … papers=quantum-observable-universe visualizer uncommitted-nodes=0`.
+- `python3 scripts/strangler-ratchet-diff.py --base origin/main`: clean, 11 ratchets. The first
+  run found one new `nonexact-compute` crossing (a `Decimal` precision setting in the new AME
+  check); the check was rewritten in exact rationals (`d3996af9c8`) and the rerun is clean.
+- `python3 scripts/generate-accuracy-scorecard.py --check`: PASS (three pre-existing
+  import-cone staleness warnings, none from this branch).
+- Lean: `AmeBindingNotPairwise.lean` compiles with no errors; axioms standard only.
 
 ## Appendix: the 46 refs the declaration index does not find
 
