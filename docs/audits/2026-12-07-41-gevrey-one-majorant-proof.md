@@ -1,12 +1,10 @@
 # Gevrey-1 bound for the 4₁ saddle series: the majorant proof on paper
 
 2026-12-07. Owner: "do Gevrey-1 bound with an explicit r₀", then "Keep going lean proof what
-you can". Steps 1–2 are proved in Lean:
-- `FigureEightFormalSaddleChecks.tan_bound`: `|T_n| ≤ 1`;
-- `FigureEightGevreyMajorants.sinv_bound`: `ν(g_k) ≤ 3^k`;
-- `FigureEightGevreyMajorants.gPrime_bound`: `ν(G′_k) ≤ 5·3^k`.
+you can", then "Do both lean and paper at the same time". The Lean status of each step is
+in §5.
 
-This note is the paper argument for the remaining stages. Lean follows it. Every bound is
+This note is the paper argument. Lean follows it. Every bound is
 rational, and no limit appears.
 
 `ν(a + b√3) = |a| + 2|b|` is subadditive and submultiplicative (Lean: `nu_add_le`,
@@ -31,66 +29,69 @@ The exponent is a sum of monomials `c · λ^e v^j`. Under the Gaussian, `λ^e v^
 - **V3, the derivative factor.** `(j+2r−1)!/j!` multiplies `G_{j+2r−1}`. Then
   `(j+2r−2)!/j! ≤ 2^{j+2r−2}·(2r−2)!`.
 
-## 2. Gaussian and the exponential
+## 2. The exponential, by induction on its recursion
 
-A product of `s` vertices, divided by `s!` (from `exp`), with total order `k` and total
-`v`-degree `D`, contributes `(D−1)!!/(2√3)^{D/2}` times the product of the vertex
-coefficients.
+This section replaces the tuple count of the first version (`|D_k| ≤ k!·41616^k`). The
+recursion `e_n = (1/n) Σ_{m=1}^{n} m·p_m·e_{n−m}`, `e_0 = 1` (Lean `expCoeffs`) is used
+directly, so the Lean proof is one induction on `n`. Write `e_n = Σ_d e_{n,d} y^d` and
+`h(x) = ⌊x/2⌋!`.
 
-- **The double factorial.** `D/2 = k + Σ_i e_i ≤ k + s₁ − Σ_{V3}(2r_i − 1)`, where `s₁` is the
-  number of V1 vertices. Then `(D−1)!! ≤ 2^{D/2}(D/2)!`.
-- **Factorials combine.** `(D/2)! · Π_{V3}(2r_i − 2)! ≤ (k + s)!`, because the arguments sum
-  to at most `k + s₁ ≤ k + s`.
-- **The `1/s!` from `exp`.** `(k + s)!/s! = k! · C(k+s, k) ≤ k! · 2^{k+s}`.
+**Support.** `p_{m,j} ≠ 0` only for `j = m + 2` (V1), `j = m` (V2) and `j = m + 2 − 4r` (V3).
+So `j ≤ m + 2 ≤ 3m` and `j ≡ m (mod 2)`. By induction, `e_{n,d} = 0` unless `d ≤ 3n` and
+`d ≡ n (mod 2)`.
 
-So every product contributes at most `k! · 2^{k+s} · Π_i w_i`, where `w_i` is the vertex
-coefficient bound with its geometric factors (`3^j`, `2^{j/2}`, `2^{2r}`, `(2√3)^{−j/2}`)
-absorbed. The explicit weights are pinned in §4.
+**Invariant.** With `C = 52`, for every `n` and `d`,
 
-## 3. Counting
+    ν(e_{n,d}) · h(d) ≤ C^n · h(n).
 
-- **Vertices per order.** At order `o` there are at most `2o + 2` vertex choices: V1 has one,
-  V2 has one, and V3 has at most `o` choices of `r`.
-- **Products.** Summing over ordered `s`-tuples with `Σ o_i = k` gives at most
-  `[t^k] (2M W(t))^s`, with `W(t) = Σ_{o ∈ ½ℕ, o ≥ 1/2} (2o + 2) τ^o t^o`.
-- **Number of factors.** `s ≤ 2k`, so
-  `|Z_k| ≤ k! · 2^k · [t^k] 1/(1 − 2M W(t)) ≤ k! · C · R^k`. Here `R` is the inverse of the
-  smallest positive root of `2M W(t) = 1`, an algebraic number with a rational upper bound.
+**Step.** Fix `n ≥ 1` and `d` in the support. Write `N = ⌊n/2⌋`, `D = ⌊d/2⌋`, and for a term
+`(m, j)`, `N' = ⌊(n−m)/2⌋`, `D' = ⌊(d−j)/2⌋`, `c = N − N' ≤ ⌈m/2⌉`. Parity gives the exact
+relation `D − D' = c + (j − m)/2`. The ratio to bound is
 
-**The Gevrey-1 statement.** `ν(D_k) ≤ C · k! · r₀^{−k}`, with `r₀ = 2/(√3·R)`, bounded below
-by an explicit rational.
+    R = (D!/D'!) / (N!/N'!) .
 
-## 4. The constants, pinned
+One pairing fact does all the work. Since `d − j ≤ 3(n − m)`, we have `D' + 1 ≤ 3(N' + 1)`,
+so `(D'+1+i) ≤ 3(N'+1+i)` for every `i`. That is, the ascending products satisfy
+`(D'+1)⋯(D'+c) ≤ 3^c·(N'+1)⋯(N'+c)`.
 
-**Vertex weights per ε-order `m`.** These are the coefficient bounds with the V3 factorial
-`(2r−2)!` removed, and the `2^{j+2r−2}` from §1 included.
+- **V1** (`D − D' = c + 1`). Pair `c` factors, and the one factor left over is `D ≤ 3n/2`.
+  So `(m/n)·R ≤ (3/2)·m·3^c`. With `ν(p) ≤ 5·3^m/((m+1)(m+2))` and `m/((m+1)(m+2)) ≤ 1/6`,
+  the V1 term is at most `(5/4)·3^m·3^c`.
+- **V2** (`D − D' = c`). `R ≤ 3^c`, and `ν(p) ≤ 5·3^{m−1}/(2m) ≤ (5/6)·3^m`.
+- **V3** (`D − D' = c + 1 − 2r`). Pair the `c + 1 − 2r` numerator factors. That leaves
+  `2r − 1` denominator factors `N − 2r + 2, …, N`, each at least 1. Pair the vertex product
+  `(j+1)⋯(j+2r−2)` with the top `2r − 2` of them. Since `n ≥ m = j + 4r − 2`, we have
+  `N − 2r + 3 ≥ (j+3)/2`, so each ratio is at most 2. With
+  `ν(p) ≤ 9^r·5·3^{j+2r−2}·(j+1)⋯(j+2r−2)`, the term is at most
+  `5·3^m·4^{r−1}·3^{c+1−2r}`. Summed over `r ≥ 1`, this is at most `3^{m+1}·3^c`.
 
-- **V1** (`j = m + 2`): `|G_{m+1}|/(m+2) ≤ 5·3^m/((m+1)(m+2)) ≤ 3^{m+1}`.
-- **V2** (`j = m`): `½|G_m| ≤ (5/2)·3^{m−1}/m ≤ 3^m`.
-- **V3** (`j = m − 4r + 2`): `5·9^r·3^{j+2r−2}·2^{j+2r−2} = 5·6^m·4^{−r}`. Summed over
-  `r ≥ 1`, this is at most `(5/3)·6^m`.
+So the order-`m` terms together are at most `(5/4 + 5/6 + 3)·3^m·3^c`. Since
+`3^c ≤ 3^{⌈m/2⌉} ≤ (3/2)·2^m`, this is at most `(61/8)·6^m`. The step closes when
 
-So `w_m ≤ 3^{m+1} + 3^m + (5/3)6^m ≤ 4·6^m`, and `W(ε) ≤ 24ε/(1 − 6ε)`.
+    Σ_{m≥1} (61/8)·(6/C)^m = (61/8)·6/(C − 6) ≤ 1,
 
-**Assembly.** For an ordered `s`-tuple of vertices with `Σ m_i = 2k`:
+that is, when `C ≥ 51.75`. Take `C = 52`.
 
-- **Degree.** The `y`-degree `d` satisfies `d/2 = k + s₁ − Σ_{V3}(2r_i − 1)`. So
-  `d/2 + Σ_{V3}(2r_i − 2) ≤ k + s`, and `2^{d/2} ≤ 2^{k+s}`.
-- **Gaussian moment.** `ν(⟨y^d⟩) = ν((d−1)!!/(2√3)^{d/2}) ≤ (d−1)!! ≤ 2^{d/2}(d/2)!`.
-- **Factorials.** `(d/2)!·Π(2r_i − 2)! ≤ (k+s)! ≤ k!·s!·2^{k+s}`.
+## 3. The Gaussian sum
 
-The `s!` cancels the `1/s!` of `exp`. So
+`Z_k = Σ_d e_{2k,d}·⟨y^d⟩`, with `ν(⟨y^d⟩) = (d−1)!!/3^{d/2} ≤ 2^{d/2}(d/2)!/3^{d/2}` for
+even `d`, because `ν(1/(2√3)) = ν(√3/6) = 1/3`. With the invariant at `n = 2k`
+(`h(2k) = k!`):
 
-    ν(Z_k) ≤ k!·4^k·[ε^{2k}] 1/(1 − 4W(ε)) ≤ k!·4^k·[ε^{2k}] (1 − 6ε)/(1 − 102ε) ≤ k!·(4·102²)^k.
+    ν(Z_k) ≤ C^{2k}·k!·Σ_{d even} (2/3)^{d/2} ≤ 3·k!·C^{2k}.
 
-**Theorem (Gevrey-1, explicit).** For every `k ≥ 1`, `|D_k| ≤ k!·41616^k`, that is
-`r₀ = 1/41616` in `x = 2π/(√3N)`. Here `√3/2 < 1` absorbs the change from `Z_k` to `D_k`.
-The true radius is `2Vol/√3 ≈ 2.344`. This bound is crude, and any explicit `r₀` is a
-Gevrey-1 bound.
+Since `ν(√3/2) = 1`, `ν(D_k) ≤ ν(Z_k)`.
 
-**Exact sanity check** (`computations/probes/formal_41_series/check_majorants.py`, exact
-fractions). On the computed range, `ν(G′_k) ≤ 5·3^k`, `|b_n| ≤ 3^n`, `w_m ≤ 4·6^m` and
-`|D_k| ≤ k!·41616^k` (`k ≤ 24`) all hold.
+## 4. The theorem
+
+**Theorem (Gevrey-1, explicit).** For every `k ≥ 1`, `|D_k| ≤ 3·k!·2704^k`
+(`2704 = 52²`). So `r₀ = 1/2704` in `x = 2π/(√3N)`. The true radius is
+`2Vol/√3 ≈ 2.344`. The bound is crude, and any explicit `r₀` is a Gevrey-1 bound.
+
+**Exact check** (`computations/probes/formal_41_series/check_exp_invariant.py`, exact
+fractions, mirroring the Lean definitions). For `n ≤ 24`: the support holds, the invariant
+holds with `C = 52`, `|D_k| ≤ 3·k!·2704^k` holds, and `D_1, …, D_6` equal the Lean kernel
+values. `check_majorants.py` still checks the vertex bounds of §1.
 
 ## 5. Lean status
 
@@ -100,7 +101,8 @@ fractions). On the computed range, `ν(G′_k) ≤ 5·3^k`, `|b_n| ≤ 3^n`, `w_
 | inverse series `ν ≤ 3^k` | `FigureEightGevreyMajorants.sinv_bound` |
 | `ν(G′_k) ≤ 5·3^k` | `FigureEightGevreyMajorants.gPrime_bound` |
 | Todd `|b_n| ≤ 3^n`, `ν(G_n) ≤ 5·3^{n−1}/n` | `todd_bound`, `g_bound` |
-| vertex weights `w_m ≤ 4·6^m` | to do |
-| exponential majorant, Gaussian, factorial assembly | to do |
+| derivatives `(f^{(s)})_j = (j+1)⋯(j+s)·f_{j+s}`; vertex bounds V1, V2, V3 for every coefficient of `p_m` | `FigureEightGevreyVertices.derivN_at`, `pTerm_bound` |
+| §2 invariant `ν(e_{n,d})·h(d) ≤ 52^n·h(n)` | to do |
+| §3 Gaussian sum and `|D_k| ≤ 3·k!·2704^k` | to do |
 
 No measured value enters.
