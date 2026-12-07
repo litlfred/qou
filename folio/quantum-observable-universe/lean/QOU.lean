@@ -3031,6 +3031,8 @@ import QOU.MassTheory.MTower.TruncationRenewal
 import QOU.MassTheory.MTower.ColourWalkSortedWords
 import QOU.MassTheory.MTower.ColourWeightFromTrace
 import QOU.MassTheory.MTower.CentreChartVsTrace
+import QOU.MassTheory.MTower.CentreTraceChart
+import QOU.MassTheory.MTower.ClassCutChart
 import QOU.MassTheory.MTower.ColourWeightWenzl
 import QOU.MassTheory.MTower.CableTransferCut
 import QOU.MassTheory.MTower.SlotDividedPower
@@ -3322,3 +3324,4 @@ import QOU.Transcendental.Zeta.KowalskiFamilyLimit
 import QOU.Transcendental.Zeta.KowalskiFamilyLimitHigherGenus
 import QOU.MassTheory.MayerPenroseFourSite
 import QOU.Nuclear.BetaAnalogIsospinSplit
+import QOU.Nuclear.BetaAverageVsArranged
