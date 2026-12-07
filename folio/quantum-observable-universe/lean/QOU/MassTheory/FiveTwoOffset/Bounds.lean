@@ -78,6 +78,22 @@ theorem ball_widen {x c r c' d r' : F} (h : Ball x c r) (hd : |c - c'| ≤ d) (h
 
 theorem ball_congr {x y c r : F} (h : Ball x c r) (e : x = y) : Ball y c r := e ▸ h
 
+theorem ball_trans {x y c r s : F} (h1 : Ball x y r) (h2 : Ball y c s) : Ball x c (r + s) := by
+  unfold Ball at *
+  calc |x - c| = |(x - y) + (y - c)| := by ring_nf
+    _ ≤ |x - y| + |y - c| := abs_add_le _ _
+    _ ≤ r + s := add_le_add h1 h2
+
+theorem ball_sq {x a r : F} (A : F) (hA : |a| ≤ A) (h : Ball x a r) :
+    Ball (x ^ 2) (a ^ 2) (A * r + A * r + r * r) := by
+  have := ball_mul A A hA hA h h
+  rw [pow_two, pow_two]; exact this
+
+theorem ball_div_two {x a r : F} (h : Ball x a r) : Ball (x / 2) (a / 2) (r / 2) := by
+  unfold Ball at *
+  rw [show x / 2 - a / 2 = (x - a) / 2 by ring, abs_div, abs_two]
+  linarith
+
 theorem pos_of_ball {x c r : F} (h : Ball x c r) (hc : r < c) : 0 < x := by
   unfold Ball at h; have := (abs_le.mp h).1; linarith
 
