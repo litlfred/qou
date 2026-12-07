@@ -343,6 +343,7 @@ export default chapter({
         "fivefold-affine-charts-generations",
         "klein-bring-icosahedral-bridge",
         "bring-kepler-small-stellated",
+        "bring-systole-torus-skein",
         "kirillov-ostrik-ade-bring",
         "kirillov-ostrik-ade-bring-proof",
         "kirillov-ostrik-ade-bring-icosahedral-reading",

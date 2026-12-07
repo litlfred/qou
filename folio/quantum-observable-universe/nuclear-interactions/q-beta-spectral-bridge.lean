@@ -277,7 +277,7 @@ end QOU.Interactions
 
 namespace QOU.ParticleInteractions.QBetaSpectral.ConditionalAudit
 
-/-- §3b-cond conjecture class for `conj:borromean-quark` as used by the
+/-- §3b-cond hypothesis class for `def:borromean-quark` as used by the
     Q_β spectral bridge.  Carries the conjectural categorical *inputs*
     (the two presentations of the free-neutron Q-value and the bridge
     identity relating them) as hypotheses — NOT the conclusion, which is

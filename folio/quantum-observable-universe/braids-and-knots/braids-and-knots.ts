@@ -225,6 +225,7 @@ export default chapter({
         "knot-complement-group",
         "kronheimer-mrowka",
         "reducible-reps",
+        "kirby-moves-chain-surgery",
         // conj:jsj-decomposition-linearity relocated to
         // knots-particles-confinement §9 sec:atom-isotope-knots (2026-08-09,
         // decision 5). It landed here as a 2026-07-12 Ledger §5 orphan
