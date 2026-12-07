@@ -12,7 +12,7 @@
   ],
   "label": "prop:beta-stability",
   "kind": "proposition",
-  "title": "Beta-stability line from the Skein binding Lagrangian",
+  "title": "Beta-stability line under the Coulomb-plus-asymmetry binding shape",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-skein-binding-lagrangian"
   ],

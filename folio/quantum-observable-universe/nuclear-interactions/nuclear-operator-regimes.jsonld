@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-nuclear-operator-regimes",
+  "@id": "papers/quantum-observable-universe/blocks/rem-nuclear-operator-regimes",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prop:nuclear-operator-regimes",
-  "kind": "proposition",
+  "label": "rem:nuclear-operator-regimes",
+  "kind": "remark",
   "title": "Three operator regimes for nuclear binding",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-demand-stability"
