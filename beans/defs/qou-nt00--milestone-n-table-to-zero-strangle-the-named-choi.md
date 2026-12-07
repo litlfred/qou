@@ -1,7 +1,7 @@
 ---
 # qou-nt00
 title: 'Milestone: N-table to zero — strangle the named-choice register'
-status: in-progress
+status: todo
 type: milestone
 priority: high
 tags:
@@ -21,3 +21,5 @@ Claimed 2026-12-07 13:50Z by thread 'Drain the N-table to zero' (session_01Qmmkt
 
 ## 2026-12-07 — staffing census (thread "Staff every remaining open gap")
 The thread that claimed this milestone ('Drain the N-table to zero') has finished its pass with PRs #12869 and #12910 open (24 → 20 once both merge; main still shows 29 rows against a stated 24, which #12869 fixes). The remaining 20 choices have no live owner; a dedicated thread is requested. Gravity N28 (qou-nt07) is worked by 'Derive the Standard Model scope' (qou-5fdx).
+
+Released 2026-12-07 16:20Z by thread "Drain the N-table to zero": PRs #12869 and #12910 merged; register at 20 (N3, N40, N32, N11 off). Left open: N15 layer call (−0.54 % electroweak), N2 exchange restatement, N24 sign, N44 few-cell end, N26 minimality.
