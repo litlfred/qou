@@ -645,7 +645,7 @@
   "QOU/Transcendental/Nuclear/BraidImageEigenphaseExclusion.lean": 14,
   "QOU/Transcendental/Nuclear/C1ConnectionAlgebraicIdentities.lean": 5,
   "QOU/Transcendental/Nuclear/C1ConnectionAnalyticDischarge.lean": 44,
-  "QOU/Transcendental/Nuclear/C1ConnectionPoles.lean": 35,
+  "QOU/Transcendental/Nuclear/C1ConnectionPoles.lean": 32,
   "QOU/Transcendental/Nuclear/C1RamifiedLeadingBlocksReal.lean": 2,
   "QOU/Transcendental/Nuclear/C1SeriesConvergence.lean": 9,
   "QOU/Transcendental/Nuclear/C1ThetaZeroLocus.lean": 13,

@@ -245,6 +245,7 @@ import QOU.Core.BondLengthSumTail
 import QOU.Core.LagrangeSpectralWeight
 import QOU.Core.WeightedBorelCoeff
 import QOU.Core.QPochhammerThetaTerm
+import QOU.Core.QThetaPairing
 import QOU.Core.BalancedThetaRecentring
 import QOU.Core.CrossingDiscriminant
 import QOU.Core.QHankelPochhammer

@@ -8,6 +8,7 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.MeasureTheory.Integral.CircleIntegral
 import QOU.Transcendental.MathlibExt.CircleIntegralFinsetSum
 import QOU.Core.ZPowAnnulusMajorant
+import QOU.Core.QThetaPairing
 
 /-!
 # The q-theta zero locus — where the C1 connection matrix has its poles
@@ -180,37 +181,10 @@ def pairing (k : ℤ) : ℤ ≃ ℤ where
   left_inv n := by simp
   right_inv n := by simp
 
-/-- `(-(P^{2k}))^j = (-1)^j · P^{2kj}` — splitting the sign off the base. -/
-private lemma neg_zpow_split (P : ℝ) (k j : ℤ) :
-    (-(P ^ (2 * k))) ^ j = (-1 : ℝ) ^ j * P ^ (2 * k * j) := by
-  have h : -(P ^ (2 * k)) = (-1 : ℝ) * P ^ (2 * k) := by ring
-  rw [h, mul_zpow, ← zpow_mul]
-
-/-- `n` and `2k−1−n` have opposite parity, so `(-1)^·` flips. -/
-private lemma sign_flip (n k : ℤ) :
-    ((-1 : ℝ)) ^ (2 * k - 1 - n) = -((-1 : ℝ)) ^ n := by
-  rcases Int.even_or_odd n with he | ho
-  · have hodd : Odd (2 * k - 1 - n) := by
-      obtain ⟨t, ht⟩ := he; exact ⟨k - t - 1, by omega⟩
-    rw [hodd.neg_one_zpow, he.neg_one_zpow]
-  · have heven : Even (2 * k - 1 - n) := by
-      obtain ⟨t, ht⟩ := ho; exact ⟨k - t - 1, by omega⟩
-    rw [heven.neg_one_zpow, ho.neg_one_zpow]; ring
-
-/-- **The heart.** At `w = -P^{2k}` the term at `2k−1−n` is the negative of the
-term at `n`: the exponent is invariant and the sign flips. -/
-theorem qThetaTerm_pairing (P : ℝ) (hP : 0 < P) (k n : ℤ) :
-    qThetaTerm P (-(P ^ (2 * k))) (2 * k - 1 - n)
-      = - qThetaTerm P (-(P ^ (2 * k))) n := by
-  have hP0 : P ≠ 0 := ne_of_gt hP
-  simp only [qThetaTerm, neg_zpow_split P]
-  rw [sign_flip n k]
-  rw [show -((2 * k - 1 - n) * (2 * k - 1 - n + 1)) = -((2*k-1-n) * (2*k-n)) by ring_nf]
-  rw [mul_comm ((-1 : ℝ) ^ n) _, mul_comm (-((-1 : ℝ) ^ n)) _]
-  rw [← mul_assoc, ← mul_assoc, ← zpow_add₀ hP0, ← zpow_add₀ hP0]
-  rw [show -((2*k-1-n) * (2*k-n)) + 2 * k * (2 * k - 1 - n)
-        = -(n * (n + 1)) + 2 * k * n by ring]
-  ring
+/- **The heart.** At `w = -P^{2k}` the term at `2k−1−n` is the negative of the
+term at `n`: the exponent is invariant and the sign flips. The identity is
+algebraic and lives in `QOU.Core.QThetaPairing.thetaTerm_pairing` (any commutative
+group with negation); here it is read in `ℝˣ` through `Units.mk0`. -/
 
 /-! ### Analytic infrastructure
 
@@ -341,7 +315,11 @@ involution closes the goal outright. -/
 theorem qTheta_neg_zpow_eq_zero (P : ℝ) (hP : 0 < P) (k : ℤ) :
     qTheta P (-(P ^ (2 * k))) = 0 := by
   set f : ℤ → ℝ := fun n => qThetaTerm P (-(P ^ (2 * k))) n with hf
-  have hpt : ∀ n : ℤ, f ((pairing k) n) = - f n := fun n => qThetaTerm_pairing P hP k n
+  have hpt : ∀ n : ℤ, f ((pairing k) n) = - f n := fun n => by
+    have h := congrArg Units.val
+      (QOU.Core.QThetaPairing.thetaTerm_pairing (Units.mk0 P (ne_of_gt hP)) k n)
+    simpa [QOU.Core.QThetaPairing.thetaTerm, qThetaTerm, hf, pairing,
+      Units.val_zpow_eq_zpow_val] using h
   have hS : ∑' n : ℤ, f n = - ∑' n : ℤ, f n := by
     calc ∑' n : ℤ, f n
         = ∑' n : ℤ, f ((pairing k) n) := ((pairing k).tsum_eq f).symm
