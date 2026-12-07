@@ -53,9 +53,8 @@ theorem lsCoefficient_eq (q ω f c : F) (hω : ω ≠ 0)
     [TensorSpinOrbitReduction f c] [ReebTensorCouplingReading q ω f] :
     lsCoeff ω c = -2 * (q - 1) := by
   unfold lsCoeff
-  rw [TensorSpinOrbitReduction.sigmaL_coeff (f := f), ReebTensorCouplingReading.tensor_eq (q := q) (ω := ω)]
+  rw [TensorSpinOrbitReduction.sigmaL_coeff (f := f) (c := c), ReebTensorCouplingReading.tensor_eq (q := q) (ω := ω) (f := f)]
   field_simp
-  ring
 
 theorem not_radialSpinOrbit (q ω f c : F) (hω : ω ≠ 0) (hq : q ≠ 1)
     [TensorSpinOrbitReduction f c] [ReebTensorCouplingReading q ω f] :
@@ -70,7 +69,7 @@ theorem corpus_C_iff_half_frequency (q ω f c : F) (hω : ω ≠ 0) (h2 : (2 : F
     [TensorSpinOrbitReduction f c] :
     lsCoeff ω c = -(q - 1) ↔ f = (q - 1) * ω / 2 := by
   unfold lsCoeff
-  rw [TensorSpinOrbitReduction.sigmaL_coeff (f := f)]
+  rw [TensorSpinOrbitReduction.sigmaL_coeff (f := f) (c := c)]
   constructor
   · intro h
     field_simp at h ⊢
@@ -78,6 +77,5 @@ theorem corpus_C_iff_half_frequency (q ω f c : F) (hω : ω ≠ 0) (h2 : (2 : F
   · intro h
     rw [h]
     field_simp
-    ring
 
 end QOU.Nuclear.ReebTensorSpinOrbitReading
