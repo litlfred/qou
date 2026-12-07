@@ -2784,6 +2784,7 @@ import QOU.BringsSurface.BringNewtonIdealAndConductor50Arithmetic
 import QOU.BringsSurface.LogTraceCharacterisation
 import QOU.QBeta.EigenphaseAlgebraicNoGo
 import QOU.Nuclear.ProjectorBridgeOrdering
+import QOU.Nuclear.WeightSpaceWordIsospin
 import HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
 import QCalculus.FigureEightRotated3DIndexConvention
 import MathlibExt.HochschildChainComplexAndHKR
