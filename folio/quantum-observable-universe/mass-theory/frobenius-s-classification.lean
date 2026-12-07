@@ -2,6 +2,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 
 /-!
@@ -81,7 +82,7 @@ def termEigenvalue (coeff func : SEigenvalue) : SEigenvalue := coeff * func
     S-symmetrised projection (the `Phi_1` field), the three terms have
     eigenvalues +1, +1, −1.  This does not apply to the raw `Φ₁`, which has
     no S-eigenvalue; see `mass_S_difference`. -/
-theorem frobenius_s_classification :
+theorem frobenius_s_classification_tags :
     let c : FrobeniusClassification := {}
     -- Term 1: 1 · Φ₁⁺
     termEigenvalue .even c.Phi_1 = .even ∧
@@ -342,7 +343,107 @@ theorem chiRatio_inverts (σ : K →+* K) (q : K) (hq : q ≠ 0) (hσ : σ q = q
   obtain ⟨s1, s2⟩ := chi_swap σ q hq hX
   rw [s1, s2]; ring
 
+/-- Homogeneity with a sign `ε`, `ε² = 1`, is closed under products. -/
+theorem barHom_chainProd_sq (σ : K →+* K) (h : K) (hh : σ h = -h) (Ps : List (K × K))
+    (hPs : ∀ P ∈ Ps, ∃ ε, ε ^ 2 = 1 ∧ BarHom σ ε P) :
+    ∃ ε, ε ^ 2 = 1 ∧ BarHom σ ε (chainProd h Ps) := by
+  induction Ps with
+  | nil => exact ⟨-1, by ring, by simp [chainProd, BarHom]⟩
+  | cons P Ps ih =>
+    obtain ⟨ε, hε, hP⟩ := hPs P List.mem_cons_self
+    obtain ⟨ε', hε', hR⟩ := ih (fun Q hQ => hPs Q (List.mem_cons_of_mem _ hQ))
+    refine ⟨_, ?_, barHom_hmul σ h hh hP hR⟩
+    calc (-(ε * ε')) ^ 2 = ε ^ 2 * ε' ^ 2 := by ring
+      _ = 1 := by rw [hε, hε', one_mul]
+
+/-- The scope hypothesis of the statement: a factor is one of the nucleon
+    crossing primitives `σ`, `σ − h_A`, `σ − h_A/2` (pairs `(1,0)`, `(1,−h)`,
+    `(1,−h/2)`, with `h = h_A = q − q⁻¹`) or the unit `(0,1)`. -/
+def NucleonPrimitive (q : K) (P : K × K) : Prop :=
+  P = (1, 0) ∨ P = (1, -(q - q⁻¹)) ∨ P = (1, -(q - q⁻¹) / 2) ∨ P = (0, 1)
+
+theorem nucleonPrimitive_barHom (σ : K →+* K) (q : K) (hσ : σ q = q⁻¹) {P : K × K}
+    (hP : NucleonPrimitive q P) : ∃ ε, ε ^ 2 = 1 ∧ BarHom σ ε P := by
+  obtain ⟨h1, h2, h3⟩ := primitives_barHom σ q hσ
+  rcases hP with rfl | rfl | rfl | rfl
+  · exact ⟨1, one_pow 2, h1⟩
+  · exact ⟨1, one_pow 2, h2⟩
+  · exact ⟨1, one_pow 2, h3⟩
+  · exact ⟨-1, by ring, by simp [BarHom]⟩
+
+/-- **Theorem (Frobenius `S`-classification of `Φ₂` and `Φ₃`, on the stated
+    scope).**  Let `X` be a chain product of nucleon crossing primitives and
+    the unit (hypothesis `hscope`), and `S` the antipode
+    `σ ↦ σ⁻¹ = σ − h_A`, `q ↦ q⁻¹` (a field automorphism `σ̄` with
+    `σ̄ q = q⁻¹`).  Then
+    * the product of the characters is `S`-invariant,
+      `χ_sym(SX) χ_alt(SX) = χ_sym(X) χ_alt(X)` (so `Φ₂ = log|χ_sym χ_alt|`
+      has `S`-eigenvalue `+1`), and
+    * the ratio is inverted, `χ_sym(SX)/χ_alt(SX) = χ_alt(X)/χ_sym(X)`, stated
+      without division (so `Φ₃ = log|χ_sym/χ_alt|` has eigenvalue `−1`,
+      `phi_parities`).
+    `Φ₁` is not an eigenvector (`markov_bar_equivariant_zD`), and the mass
+    S-difference has the two channels of `mass_S_difference`.  The scope is
+    needed: `sigma_plus_one_ratio_not_inverted`. -/
+-- Ref: [leitner2026] prop:frobenius-s-classification
+theorem frobenius_s_classification (σ : K →+* K) (q : K) (hq : q ≠ 0)
+    (hσ : σ q = q⁻¹) (Ps : List (K × K)) (hscope : ∀ P ∈ Ps, NucleonPrimitive q P) :
+    chiSym q (sbar σ (q - q⁻¹) (chainProd (q - q⁻¹) Ps)) *
+        chiAlt q (sbar σ (q - q⁻¹) (chainProd (q - q⁻¹) Ps)) =
+      chiSym q (chainProd (q - q⁻¹) Ps) * chiAlt q (chainProd (q - q⁻¹) Ps) ∧
+    chiSym q (sbar σ (q - q⁻¹) (chainProd (q - q⁻¹) Ps)) *
+        chiSym q (chainProd (q - q⁻¹) Ps) =
+      chiAlt q (sbar σ (q - q⁻¹) (chainProd (q - q⁻¹) Ps)) *
+        chiAlt q (chainProd (q - q⁻¹) Ps) := by
+  have hh := bar_h σ q hσ
+  obtain ⟨ε, hε, hX⟩ := barHom_chainProd_sq σ (q - q⁻¹) hh Ps
+    (fun P hP => nucleonPrimitive_barHom σ q hσ (hscope P hP))
+  obtain ⟨s1, s2⟩ := chi_swap σ q hq hX
+  rw [s1, s2]
+  constructor
+  · linear_combination (chiAlt q (chainProd (q - q⁻¹) Ps) *
+      chiSym q (chainProd (q - q⁻¹) Ps)) * hε
+  · ring
+
+/-- **Scope is needed.**  For `X = σ + 1`, the pair `(1, 1)`, `S` does not
+    invert `χ_sym/χ_alt` unless `q² = −1` (characteristic `≠ 2`). -/
+theorem sigma_plus_one_ratio_not_inverted (σ : K →+* K) (q : K) (hq : q ≠ 0)
+    (h2 : (2 : K) ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+    chiSym q (sbar σ (q - q⁻¹) (1, 1)) * chiSym q (1, 1) ≠
+      chiAlt q (sbar σ (q - q⁻¹) (1, 1)) * chiAlt q (1, 1) := by
+  simp only [chiSym, chiAlt, sbar, map_one]
+  intro h
+  have e1 : (1 * q + (1 - 1 * (q - q⁻¹))) * (1 * q + 1) = (q + 1) ^ 2 * q⁻¹ := by
+    field_simp; ring
+  have e2 : (-1 * q⁻¹ + (1 - 1 * (q - q⁻¹))) * (-1 * q⁻¹ + 1) =
+      -(q - 1) ^ 2 * q⁻¹ := by
+    field_simp; ring
+  rw [e1, e2] at h
+  have h' : (q + 1) ^ 2 = -(q - 1) ^ 2 := by
+    have := congrArg (· * q) h
+    simp only [mul_assoc, inv_mul_cancel₀ hq, mul_one] at this
+    exact this
+  have : (2 : K) * (q ^ 2 + 1) = 0 := by linear_combination h'
+  rcases mul_eq_zero.mp this with h0 | h0
+  · exact h2 h0
+  · exact hq2 h0
+
 end ChiralitySwap
+
+/-- **Parities of the log-functionals.**  If the evaluated characters satisfy
+    the two identities of `frobenius_s_classification` and are nonzero, then
+    `Φ₂ = log|χ_sym χ_alt|` is unchanged and `Φ₃ = log|χ_sym/χ_alt|` changes
+    sign under `S`. -/
+theorem phi_parities (a b a' b' : ℝ) (ha : a ≠ 0) (hb : b ≠ 0)
+    (h2 : a' * b' = a * b) (h3 : a' * a = b' * b) :
+    Real.log |a' * b'| = Real.log |a * b| ∧
+      Real.log |a' / b'| = -Real.log |a / b| := by
+  refine ⟨by rw [h2], ?_⟩
+  have hb' : b' ≠ 0 := by
+    intro h0; rw [h0, mul_zero] at h2; exact mul_ne_zero ha hb h2.symm
+  have : a' / b' = (a / b)⁻¹ := by
+    rw [inv_div, div_eq_div_iff hb' ha]; linear_combination h3
+  rw [this, abs_inv, Real.log_inv]
 
 
 end QOU.WedderburnMass
