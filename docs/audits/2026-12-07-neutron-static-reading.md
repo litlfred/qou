@@ -161,3 +161,86 @@ the permutation of `V` in `S₃`.
   +0.0056 %, is about 50 times the experimental uncertainty of `Q = m_n − m_p − m_e`.
   So the rule is a near hit, not a match at experimental precision.
 - Classification: **conditional**, on the per-strand release postulate.
+
+## Pass 6: [2]/2 per strand as a loop-value ratio
+
+Preregistered in `computations/probes/neutron_loop_release/PREREGISTRATION.md` before any
+computation. Probe: `computations/probes/neutron_loop_release/probe.py`, result `result.json`.
+Lean: `QOU/Nuclear/NeutronLoopRelease.lean` (sorry-free).
+
+**Reading.** V³ returns every strand: perm(V³) = id has 3 cycles, while perm(V) has 1. The
+returned identity closes to three loops. Each loop has quantum dimension [2] = 2 + P and
+classical value 2. The release factor is then qtr(1₃)/tr_cl(1₃) = ([2]/2)³. The excess per
+loop is exactly P/2 (`two_eq_two_add_pressure`). The quantum dimension splits over the
+irreducibles as [2]³ = [4] + 2[2] (`two_cube_eq_irreps`).
+
+**Results.**
+
+| Check | Outcome |
+|---|---|
+| C1: cycles of perm(V³) | 3 (perm(V) alone: 1, which would give κ = 1/2 and −1.08 %) |
+| C2: cell normalisation | The per-state ruling (2026-12-05) already multiplies by [2]³/3. The reading adds a second [2]³, so the corrected cell carries [2]⁶ |
+| C3: decoy family, 55 products of [n]/n (n = 2..6, up to 3 factors) × q⁻² | 1 hit within 0.01 % (([2]/2)³, +0.0056 %); next closest [3]/3 at −0.18 %; chance estimate ≈ 0.03 hits |
+
+**Status.**
+
+- The per-strand factor is no longer a free postulate. It is the quantum-to-classical ratio
+  of the loop value, and its excess is the pressure. The remaining modelling step is L3:
+  that the release multiplies the cell by this ratio.
+- C2 is the open question. The cell would then carry [2]⁶ = (qdim of the 3 strands)², a
+  squared-dimension weight of the kind state sums use. Whether that is a natural weight or a
+  double count of the per-state normalisation must be settled before any content changes.
+- The decoy family was chosen after pass 5 found the hit, so the chance estimate is a guide,
+  not a test.
+- Classification: **conditional**, on L3 and on resolving C2.
+
+## Pass 7: is the [2]⁶ a natural weight or a double count?
+
+Preregistered in `computations/probes/neutron_two_six/PREREGISTRATION.md` before any
+computation. Probe: `computations/probes/neutron_two_six/probe.py`, result `result.json`.
+Lean: `QOU/Nuclear/NeutronReleaseClassical.lean` (sorry-free).
+
+| Test | Outcome |
+|---|---|
+| D1: classical value with the release | 2, the same as the ruled per-state value. The release factor tends to 1 at q = 1 (`corrected_classical_value`) |
+| D2: per-state factor | [2]³/3 = (8/3)·([2]/2)³ (`per_state_split`). The ruled per-state value already holds one ([2]/2)³ |
+| D3: q⁻²·([2]/2)^k against the share × 8/3 cell, k = 0..9 | only k = 6 within 0.01 % (+0.0056 %); k = 5, 7 miss by ∓0.54 % |
+
+**Verdict.**
+
+- **Not a double count of the normalisation.** The release leaves the classical value and the
+  constant 8/3 unchanged. It is a pure q-deformation.
+- **The same ratio appears twice.** Relative to the share with its classical constant, the
+  corrected cell carries ([2]/2)⁶. One ([2]/2)³ comes from the per-state ruling, which
+  divides a quantum trace by the classical dimension 3. The other comes from the strand
+  return. The data fix only the total power 6. They cannot tell whether these are two separate
+  operations or one ([2]/2)⁶ with another origin. That is a modelling choice for the owner.
+- The power scan is the same near hit as pass 5, seen from a different normalisation. It is
+  not new evidence.
+- Classification: **conditional**, on L3 (pass 6) and on the owner's reading of the two
+  ratios.
+
+## Pass 8: one cause for ([2]/2)⁶
+
+Preregistered in `computations/probes/neutron_one_cause/PREREGISTRATION.md` before any
+computation. Probe: `computations/probes/neutron_one_cause/probe.py`, result `result.json`.
+Lean: `QOU/Nuclear/NeutronDoubledPerState.lean` (sorry-free).
+
+| Test | Outcome |
+|---|---|
+| T1: S2, the per-state rule applied once on W ⊗ (V^{⊗3})* | exactly ε_share·[2]⁶/24 (`doubled_eq_share`); residual +0.0056 % |
+| T2: S1, the squared-dimension (Plancherel) weight [4]² + 2[2]² over 24 | not [2]⁶; residual +2.39 %. The data separate S1 from S2 |
+| T3: classical value of S2 | 8/3 at q = 1, so the cell's classical value stays 2 (`doubled_classical`) |
+| T4: corpus | No β or mass trace over a doubled space. The only Hilbert–Schmidt uses (`hecke-branching-trace-decomposition`, `operator-valued-magnitude-budget`) are classical operator norms. S2 is a new step, not a reuse |
+
+**Verdict.**
+
+- **One cause exists.** The ruled per-state rule (quantum trace ÷ classical dimension), applied
+  once on the sector together with the conjugate of the three returned strands, gives the
+  whole ([2]/2)⁶. The two ([2]/2)³ of pass 7 are then one step, not two.
+- The doubled space is the virtual pair of pass 4: three strands raised, three conjugate
+  strands returned. Its size 3 is fixed by the braid word, not by the data.
+- The squared-dimension (Plancherel) reading is ruled out (+2.39 %).
+- **Still a modelling step.** Taking the per-state expectation on W ⊗ (V^{⊗3})* rather than on
+  W is new to the corpus. The near hit is +0.0056 %, about 50 times the experimental error.
+  Classification: **conditional**, on the owner accepting the doubled space.

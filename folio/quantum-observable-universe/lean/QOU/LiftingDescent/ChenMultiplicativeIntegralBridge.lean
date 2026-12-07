@@ -1806,12 +1806,12 @@ theorem substrateLagrangian_trace_hyps {d : ℕ} (q qinv : R) (hq : q * qinv = 1
 end CategoryStructure
 
 /-- **Concrete Unconditional Substrate Instantiation of `CategoricalLagrangianTwoTermBridge`:**
-    for any `[Field F]`, `q ≠ 0`, `3 ≠ 0`, and any spatial KZ connection matrix `Ω : Mat_3(F)`,
+    for any `[Field F]`, `q ≠ 0`, and any spatial KZ connection matrix `Ω : Mat_3(F)`,
     the concrete substrate configurations `L_n` and `L_p` on `matFrobHopf 3` satisfy every
     hypothesis of `trace_lagrangian_diff_concrete_borromean_weight_space` without uninstantiated
     oracles. -/
 theorem substrate_borromean_two_term_instantiation {F : Type*} [Field F]
-    (q : F) (hq : q ≠ 0) (h3 : (3 : F) ≠ 0) (Ω : Matrix (Fin 3) (Fin 3) F) :
+    (q : F) (hq : q ≠ 0) (Ω : Matrix (Fin 3) (Fin 3) F) :
     let L_n := substrateLagrangian (d := 1) q q⁻¹ (mul_inv_cancel₀ hq) Ω
       (q⁻¹ • QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.borromeanV3B q)
       ((QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.Q12n +
@@ -1826,8 +1826,8 @@ theorem substrate_borromean_two_term_instantiation {F : Type*} [Field F]
       (1 - q⁻¹) ^ 2 * (q⁻¹ - q) *
         (-(q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 6) +
       (1 - q⁻¹) *
-        ((2 * q ^ 12 - 7 * q ^ 10 + 10 * q ^ 8 - 12 * q ^ 6 + 10 * q ^ 4 - 7 * q ^ 2 + 2) /
-          (3 * q ^ 6)) := by
+        (3 * (2 * q ^ 12 - 7 * q ^ 10 + 10 * q ^ 8 - 12 * q ^ 6 + 10 * q ^ 4 - 7 * q ^ 2 + 2) /
+          q ^ 6) := by
   intro L_n L_p
   have H := substrateLagrangian_trace_hyps (d := 1) q q⁻¹ (mul_inv_cancel₀ hq) Ω
     (q⁻¹ • QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.borromeanV3B q)
@@ -1839,7 +1839,7 @@ theorem substrate_borromean_two_term_instantiation {F : Type*} [Field F]
       QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.Q23p) *
         QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.borromeanV3A q)
   exact QOU.CategoricalLagrangianTwoTermBridge.trace_lagrangian_diff_concrete_borromean_weight_space
-    (evalTraceLin 3) L_n L_p q hq h3 H.1 H.2.1 H.2.2.1 H.2.2.2.1
+    (evalTraceLin 3) L_n L_p q hq H.1 H.2.1 H.2.2.1 H.2.2.2.1
     (H.2.2.2.2.1.trans (by rw [Matrix.trace_smul, smul_eq_mul]))
     (H.2.2.2.2.2.1.trans (by rw [Matrix.trace_smul, smul_eq_mul]))
     H.2.2.2.2.2.2.1 H.2.2.2.2.2.2.2.1 H.2.2.2.2.2.2.2.2
