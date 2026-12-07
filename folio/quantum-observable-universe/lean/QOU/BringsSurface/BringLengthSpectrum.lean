@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
 
@@ -25,14 +25,15 @@ subgroup `Γ = O¹(√5) = {γ ∈ O¹ : γ ≡ ±1 mod √5·O}`. The order use
 A closed geodesic of Bring's surface is the axis of a hyperbolic `γ ∈ Γ`; its length is
 `2 arccosh(|tr γ| / 2)`. This file proves the finite algebra that pins the possible traces.
 
-* (T) `takeuchi_lambda`: Takeuchi's quantity for `(2,4,5)` is `(√5 − 1)/8`; it is positive and
-  its Galois conjugate `(−√5 − 1)/8` is negative (`takeuchi_lambda_pos`,
-  `takeuchi_lambda_conj_neg`), which is Takeuchi's arithmeticity criterion.
+* (T) `takeuchi_lambda_eq`: Takeuchi's quantity for `(2,4,5)` is `(r − 1)/8`, `r² = 5`; it is
+  positive at `r > 0` and negative at the conjugate root (`takeuchi_signs`), which is Takeuchi's
+  arithmeticity criterion. Over any commutative ring; the cosine identification is the bridge
+  `QOU.Transcendental.BringsSurface.BringTakeuchiCos`.
 * (C5) `trace_congr_five`: if `s² = 1`, `r² = 5` and `nrd(s + r·μ) = 1`, then
   `tr(s + r·μ) = 2s − 5·s·nrd μ`. With `r = √5` and `μ ∈ O` this is `t ≡ ±2 (mod 5)`.
 * (C2) `trace_ne_one_mod_two`: in the coordinates of `O`, a norm-one element never has trace
   `≡ 1 (mod 2)` (the prime `2` is where `A` ramifies).
-* (S) `systole_trace_min`: an element `t = m + nφ` of `ℤ[φ]` with `t > 2`, `|t'| < 2`,
+* (S) `systole_trace_min` (ordered commutative ring): an element `t = m + nφ` of `ℤ[φ]` with `t > 2`, `|t'| < 2`,
   `n ≡ 0`, `m ≡ ±2 (mod 5)` is `2 + 5φ`, `3 + 5φ`, or larger than `20`.
 * (W) `systole_witness_nrd`, `second_witness_nrd`, `systole_witness_congr`: explicit elements of
   `Γ` of traces `2 + 5φ` and `−(3 + 5φ)`.
@@ -48,30 +49,32 @@ Selberg's trace formula, which determines the spectrum but does not give it in c
 
 namespace QOU.BringLengthSpectrum
 
-/-! ### (T) Takeuchi's arithmeticity quantity for `(2,4,5)` -/
+/-! ### (T) Takeuchi's arithmeticity quantity for `(2,4,5)`
 
-open Real in
-/-- Takeuchi's quantity `cos²(π/2) + cos²(π/4) + cos²(π/5) + 2cos(π/2)cos(π/4)cos(π/5) − 1`
-for the triangle group `(2,4,5)` equals `(√5 − 1)/8`. -/
-theorem takeuchi_lambda :
-    cos (π / 2) ^ 2 + cos (π / 4) ^ 2 + cos (π / 5) ^ 2
-      + 2 * cos (π / 2) * cos (π / 4) * cos (π / 5) - 1 = (√5 - 1) / 8 := by
-  rw [cos_pi_div_two, cos_pi_div_four, cos_pi_div_five]
-  have h2 : (√2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-  have h5 : (√5) ^ 2 = 5 := Real.sq_sqrt (by norm_num)
-  linear_combination (1 / 4 : ℝ) * h2 + (1 / 16 : ℝ) * h5
+Algebraic form, over a commutative ring: `c₂ = cos(π/2) = 0`, `2c₄² = 1` (`c₄ = cos(π/4)`),
+`4c₅ = 1 + r` (`c₅ = cos(π/5)`), `r² = 5`. The identification of these numbers with cosines is
+the bridge `QOU.Transcendental.BringsSurface.BringTakeuchiCos` (Archimedean step there). -/
 
-/-- The quantity is positive: `Δ(2,4,5)` is hyperbolic. -/
-theorem takeuchi_lambda_pos : 0 < (√5 - 1) / 8 := by
-  have : (1 : ℝ) < √5 := by
-    rw [show (1 : ℝ) = √1 by simp]
-    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
-  linarith
+section Takeuchi
 
-/-- Its Galois conjugate (`√5 ↦ −√5`) is negative: Takeuchi's criterion for arithmeticity. -/
-theorem takeuchi_lambda_conj_neg : (-√5 - 1) / 8 < 0 := by
-  have : 0 ≤ √5 := Real.sqrt_nonneg 5
-  linarith
+variable {K : Type*} [CommRing K]
+
+/-- Takeuchi's quantity `λ = c₂² + c₄² + c₅² + 2c₂c₄c₅ − 1` for `(2,4,5)`, cleared of
+denominators: with `c₂ = 0`, `2c₄² = 1`, `4c₅ = 1 + r` and `r² = 5`, `16 λ = 2 (r − 1)`,
+i.e. `λ = (r − 1)/8`. -/
+theorem takeuchi_lambda_eq (r c₄ c₅ : K) (hc₄ : 2 * c₄ ^ 2 = 1) (hc₅ : 4 * c₅ = 1 + r)
+    (hr : r ^ 2 = 5) :
+    16 * ((0 : K) ^ 2 + c₄ ^ 2 + c₅ ^ 2 + 2 * 0 * c₄ * c₅ - 1) = 2 * (r - 1) := by
+  linear_combination 8 * hc₄ + (4 * c₅ + 1 + r) * hc₅ + hr
+
+/-- In an ordered ring, for the positive root `r > 0` of `r² = 5`, `r − 1 > 0` (`Δ(2,4,5)` is
+hyperbolic), and at the conjugate root `−r`, `−r − 1 < 0` (Takeuchi's criterion). -/
+theorem takeuchi_signs [LinearOrder K] [IsStrictOrderedRing K] (r : K) (hr : r ^ 2 = 5)
+    (hpos : 0 < r) : 0 < r - 1 ∧ -r - 1 < 0 := by
+  have h1 : 1 < r := by nlinarith
+  constructor <;> linarith
+
+end Takeuchi
 
 /-! ### The norm form of `A = (−1, φ)` -/
 
@@ -194,27 +197,27 @@ theorem trace_ne_one_mod_two (m0 m1 m2 m3 n0 n1 n2 n3 : ℤ)
 
 /-! ### (S) The two smallest admissible traces -/
 
-/-- **(S)** Let `φ = (1 + √5)/2`, `t = m + nφ`, `t' = m + n(1 − φ)`. If `t > 2`, `|t'| < 2`,
-`5 ∣ n` and `m ≡ ±2 (mod 5)`, then `t = 2 + 5φ`, or `t = 3 + 5φ`, or `t > 20`. -/
-theorem systole_trace_min (m n : ℤ) (hn : 5 ∣ n) (hm : m % 5 = 2 ∨ m % 5 = 3)
-    (ht : 2 < (m : ℝ) + n * ((1 + √5) / 2))
-    (ht'lo : -2 < (m : ℝ) + n * (1 - (1 + √5) / 2))
-    (ht'hi : (m : ℝ) + n * (1 - (1 + √5) / 2) < 2) :
-    (m = 2 ∧ n = 5) ∨ (m = 3 ∧ n = 5) ∨ 20 < (m : ℝ) + n * ((1 + √5) / 2) := by
-  have h5 : (√5) ^ 2 = 5 := Real.sq_sqrt (by norm_num)
-  have hs0 : 0 ≤ √5 := Real.sqrt_nonneg 5
-  have hslo : (2.236 : ℝ) < √5 := by nlinarith
-  have hshi : √5 < (2.2361 : ℝ) := by nlinarith
-  -- t - t' = n √5 > 0, so n > 0, so n ≥ 5
-  have hnpos : (0 : ℝ) < n := by nlinarith
+/-- **(S)** In an ordered commutative ring with `r² = 5`, `r > 0` and `2φ = 1 + r`, let
+`t = m + nφ`, `t' = m + n(1 − φ)`. If `t > 2`, `|t'| < 2`, `5 ∣ n` and `m ≡ ±2 (mod 5)`, then
+`t = 2 + 5φ`, or `t = 3 + 5φ`, or `t > 20`. -/
+theorem systole_trace_min {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (r φ : K) (hr : r ^ 2 = 5) (hrpos : 0 < r) (hφ : 2 * φ = 1 + r)
+    (m n : ℤ) (hn : 5 ∣ n) (hm : m % 5 = 2 ∨ m % 5 = 3)
+    (ht : 2 < (m : K) + n * φ)
+    (ht'lo : -2 < (m : K) + n * (1 - φ))
+    (ht'hi : (m : K) + n * (1 - φ) < 2) :
+    (m = 2 ∧ n = 5) ∨ (m = 3 ∧ n = 5) ∨ 20 < (m : K) + n * φ := by
+  have hslo : (2236 : K) < 1000 * r := by nlinarith
+  have hshi : 10000 * r < (22361 : K) := by nlinarith
+  have hnpos : (0 : K) < n := by nlinarith
   have hn5 : (5 : ℤ) ≤ n := by
     obtain ⟨k, rfl⟩ := hn
     have : (0 : ℤ) < 5 * k := by exact_mod_cast hnpos
     omega
   rcases eq_or_lt_of_le hn5 with h | h
   · subst h
-    have hmlo : (1 : ℝ) < m := by push_cast at *; nlinarith
-    have hmhi : (m : ℝ) < 6 := by push_cast at *; nlinarith
+    have hmlo : (1 : K) < m := by push_cast at *; nlinarith
+    have hmhi : (m : K) < 6 := by push_cast at *; nlinarith
     have : (1 : ℤ) < m := by exact_mod_cast hmlo
     have : m < (6 : ℤ) := by exact_mod_cast hmhi
     rcases hm with hm | hm
@@ -224,7 +227,7 @@ theorem systole_trace_min (m n : ℤ) (hn : 5 ∣ n) (hm : m % 5 = 2 ∨ m % 5 =
     have hn10 : (10 : ℤ) ≤ n := by
       obtain ⟨k, rfl⟩ := hn
       omega
-    have : (10 : ℝ) ≤ n := by exact_mod_cast hn10
+    have : (10 : K) ≤ n := by exact_mod_cast hn10
     nlinarith
 
 end QOU.BringLengthSpectrum

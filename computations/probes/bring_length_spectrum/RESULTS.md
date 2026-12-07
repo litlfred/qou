@@ -2,8 +2,12 @@
 
 Run 2026-12-07 after `PREREG.md` (same directory). Scripts: `q5.py` (exact ℚ(√5) and
 quaternion arithmetic), `order.py` (maximal order), `enum_gamma.py` (elements of
-Γ = O¹(√5) by displacement, exact), `tset.py` (the predicted trace set),
-`classes.py` (closed-geodesic counts). Lean: `QOU.BringsSurface.BringLengthSpectrum`.
+Γ = O¹(√5) by displacement, exact), `tset.py` (the predicted trace set).
+The closed-geodesic counts below came from a floating-point script (`classes.py`, 40-digit
+mpmath geometry), kept outside the repository at
+`/mnt/project-files/bring-length-spectrum-2026-12-07/` because it is not exact compute
+(strangler gate `nonexact-compute`). The counts are therefore **uncertified**; an exact count
+(Eichler optimal embeddings, or the A₅ quotient) is follow-up work. Lean: `QOU.BringsSurface.BringLengthSpectrum`.
 
 ## The order
 
@@ -20,9 +24,9 @@ not in O¹; it is represented by an element of O of reduced norm a non-square un
 
 | | Prediction | Result |
 |---|---|---|
-| P1 | Takeuchi's λ = (√5 − 1)/8 > 0, conjugate < 0 | Proved in Lean (`takeuchi_lambda`, `_pos`, `_conj_neg`) |
+| P1 | Takeuchi's λ = (√5 − 1)/8 > 0, conjugate < 0 | Proved in Lean over any field (`takeuchi_lambda_eq`, `takeuchi_signs`); the cosine identification is the bridge `QOU.Transcendental.BringsSurface.BringTakeuchiCos` |
 | P2(a–c) | every trace t of Γ: t ∈ ℤ[φ], \|t′\| < 2, t ≡ ±2 mod 5 | Holds for every element found (C ≤ 500 000); the mod-5 part proved in Lean for all of Γ (`trace_congr_five`) |
-| P3 | systole trace 2 + 5φ, length 2 arccosh((9 + 5√5)/4) = 4.6031833…, 20 geodesics | **Confirmed**: trace realised (explicit element, Lean `systole_witness_*`), minimal among admissible traces (Lean `systole_trace_min`), count 20.000 |
+| P3 | systole trace 2 + 5φ, length 2 arccosh((9 + 5√5)/4) = 4.6031833…, 20 geodesics | **Confirmed**: trace realised (explicit element, Lean `systole_witness_*`), minimal among admissible traces (Lean `systole_trace_min`, over an ordered field), count 20 (uncertified) |
 | P4 | which admissible traces occur | Not predicted. Found: the traces 7 + 10φ, 13 + 20φ, 17 + 30φ, 23 + 40φ never occur. All four are ≡ 1 mod 2. |
 
 P4 explained after the run (so it is a post-hoc finding, not a confirmed prediction): A
@@ -33,10 +37,10 @@ condition added, the predicted set matches the observed trace set exactly for ev
 
 ## Length spectrum (exact traces, counted geodesics)
 
-Unoriented closed geodesics on Bring's surface; t = m + nφ, ℓ = 2 arccosh(t/2). Counts come
-from Σ len(axis ∩ D) over the elements of Γ, D a Dirichlet domain of O¹/{±1} (index 60);
-they are floating-point sums (40 digits) that land on integers, and are stable between
-C = 40 000, 120 000 and 500 000.
+Unoriented closed geodesics on Bring's surface; t = m + nφ, ℓ = 2 arccosh(t/2). Traces are
+exact. Counts (uncertified, see above) come from Σ len(axis ∩ D) over the elements of Γ, D a
+Dirichlet domain of O¹/{±1} (index 60); they are floating-point sums that land on integers,
+stable between C = 40 000, 120 000 and 500 000.
 
 | t | t (as a + b√5) | ℓ | geodesics |
 |---|---|---|---|
@@ -51,7 +55,7 @@ C = 40 000, 120 000 and 500 000.
 | 23 + 35φ | (81 + 35√5)/2 | 8.75449621464 | 120 |
 | 27 + 45φ | (99 + 45√5)/2 | 9.20636661902 | 120 primitive + the 20 squares of the systoles |
 
-Rows from t = 66 on are from the C = 500 000 run (`classes_t100.txt`). At t = 27 + 45φ = (2 + 5φ)² − 2
+Rows from t = 66 on are from the C = 500 000 run (`classes_t100.txt`, project files). At t = 27 + 45φ = (2 + 5φ)² − 2
 the squares of the 20 systoles appear: their axis lifts contribute ℓ₀/ℓ = 1/2 each to the
 "if primitive" sum, which reads 130 = 120 + 20/2.
 
