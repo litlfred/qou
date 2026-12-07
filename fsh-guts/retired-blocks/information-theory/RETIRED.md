@@ -1,0 +1,10 @@
+# Retired to the Recycle Bin: retired-blocks/information-theory
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-07 | `folio/quantum-observable-universe/information-theory/p-bandwidth-bound-proof.jsonld` | 6db4687e1e4 | Proof sketch of prop:p-bandwidth-bound; the block was reclassified as conj:p-bandwidth-bound because the converse has no proof. The sketch is kept in the conjecture text. | Chose "All recommended" on the decision card asking "Apply the recommended fixes to 4 information-theory statements?" (2026-12-07T14:42:24Z) | kept |
+| 2026-12-07 | `folio/quantum-observable-universe/information-theory/p-bandwidth-bound-proof.md` | 6db4687e1e4 | Proof sketch of prop:p-bandwidth-bound; the block was reclassified as conj:p-bandwidth-bound because the converse has no proof. The sketch is kept in the conjecture text. | Chose "All recommended" on the decision card asking "Apply the recommended fixes to 4 information-theory statements?" (2026-12-07T14:42:24Z) | kept |
+| 2026-12-07 | `folio/quantum-observable-universe/information-theory/p-bandwidth-bound-proof.qa.json` | 6db4687e1e4 | Proof sketch of prop:p-bandwidth-bound; the block was reclassified as conj:p-bandwidth-bound because the converse has no proof. The sketch is kept in the conjecture text. | Chose "All recommended" on the decision card asking "Apply the recommended fixes to 4 information-theory statements?" (2026-12-07T14:42:24Z) | kept |
+| 2026-12-07 | `folio/quantum-observable-universe/information-theory/p-bandwidth-bound-proof.ts` | 6db4687e1e4 | Proof sketch of prop:p-bandwidth-bound; the block was reclassified as conj:p-bandwidth-bound because the converse has no proof. The sketch is kept in the conjecture text. | Chose "All recommended" on the decision card asking "Apply the recommended fixes to 4 information-theory statements?" (2026-12-07T14:42:24Z) | kept |
