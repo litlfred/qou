@@ -1031,6 +1031,21 @@
         "reviewed_at": "2026-12-07T14:17:27.000Z",
         "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
         "notes": "Objections no longer apply to the current statement, which is restricted to non-real z_K and to n = 2 for the regulator: the proof now derives r_2 >= 1 for any non-real z_K and applies Borel's rank formula to every F (not only three fields), argues D(z_K) != 0 from positivity of ideal-tetrahedron volume with D(real) = 0 stated as the boundary case, and explicitly does not infer non-vanishing in P_n/P_{n-1}. Proof also says the Lean context assumes the non-vanishing."
+      },
+      {
+        "field_hash": {
+          "md": "565b3a7ae758",
+          "ts": "08fac917cdc4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:19:15.000Z",
+        "reviewed_sha": "f916bc0eca6053d6b73ef9bec66ee00cf35db823",
+        "notes": "Objections no longer apply to the current statement, which is restricted to non-real z_K and to n = 2 for the regulator: the proof derives r_2 >= 1 for any non-real z_K and applies Borel's rank formula (n even: r_2; n odd: r_1 + r_2) to every F, argues D(z_K) != 0 from positivity of ideal-tetrahedron volume with D(real) = 0 as the boundary case, and does not infer non-vanishing in P_n/P_{n-1}. Proof says the Lean context assumes the non-vanishing."
       }
     ],
     "da-lean-narrative-divergence": [

@@ -54,6 +54,7 @@ export default chapter({
             "bloch-wigner-mathlib-filler-table2-data",
             "bloch-wigner-mathlib-filler-table3-data",
             "upstream-mathlib-additions",
+            "upstream-mathlib-additions-proof",
             "upstream-mathlib-additions-detail",
             "upstream-mathlib-additions-table1-data",
             "upstream-mathlib-additions-table2-data",
