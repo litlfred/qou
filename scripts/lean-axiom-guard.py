@@ -875,6 +875,18 @@ QOU.Knot.FiveTwoNinthPower | QOU.Knot.FiveTwoNinthPower.all_angles_gt_two_pi_div
 # public theorem is pinned; the rest of the module is `private` scaffolding.
 QOU.Knot.FiveTwoVolumeChord | QOU.Knot.FiveTwoVolumeChord.VOL_4_1_lt_VOL_5_2 | clean
 
+# Hecke foundation layer 2 (bean `qou-k4oq`, lane hecke 2026-12-07): the trivial-block central
+# idempotent (bean `qou-7028`) and the general-Coxeter `T_w` spanning / conditional basis.
+HeckeTemperleyLieb.TrivialCentralIdempotent | QOU.BraidKnot.TrivialCentralIdempotent.e_mul_e | clean
+HeckeTemperleyLieb.TrivialCentralIdempotent | QOU.BraidKnot.TrivialCentralIdempotent.e_mem_center | clean
+HeckeTemperleyLieb.TrivialCentralIdempotent | QOU.BraidKnot.TrivialCentralIdempotent.H4_e_mul_e | clean
+HeckeTemperleyLieb.TwGeneralCoxeter | QOU.IwahoriHecke.TwGeneral.span_Tw_eq_top | clean
+HeckeTemperleyLieb.TwGeneralCoxeter | QOU.IwahoriHecke.TwGeneral.basisTw_of_braid | clean
+HeckeTemperleyLieb.TwRegularRepGeneral | QOU.IwahoriHecke.TwRegular.rsBraid | clean
+HeckeTemperleyLieb.TwRegularRepGeneral | QOU.IwahoriHecke.TwRegular.basisTw | clean
+QOU.Core.HeckeGoldmanIwahoriEquiv | QOU.GoldmanIwahori.goldmanIwahoriEquiv | clean
+HeckeTemperleyLieb.HeckeNormalisationExtBridge | QOU.Mathlib.HeckeExtOne.splits_A_sq_iff_splits_B | clean
+
 """
 
 

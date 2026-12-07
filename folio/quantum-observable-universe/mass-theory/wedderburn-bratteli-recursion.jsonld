@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-explicit-alpha-k-h3"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wedderburn-bratteli-recursion"
+  ],
   "tags": [
     "wedderburn",
     "bratteli",

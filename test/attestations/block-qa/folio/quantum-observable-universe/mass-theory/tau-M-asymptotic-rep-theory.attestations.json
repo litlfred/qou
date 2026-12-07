@@ -1017,6 +1017,42 @@
         "severity": "major",
         "evidence": "Block-final dangling boilerplate banner, nothing after it: '**Archimedean specialisation.** What follows sits on the archimedean side of the substrate wall. It invokes real- or complex-analytic constructs, including real-valued physical observables, real-analytic bounds, transcendental constants, and numerical evaluation at the substrate parameter q_0. ...'",
         "notes": "PROPOSED (not applied -- reported per the audit brief): delete. NINTH recorded instance of this class and the FOURTH in this batch (with phi-d-syt-count-conjecture.md, qbeta-delta-tau-canonical-conditional-q2-minus-1-factor.md, qbeta-per-block-chi-closed-forms.md). Note this is a LONGER variant of the banner text than the other three carry, so a scan keyed on the exact string of one will miss the others."
+      },
+      {
+        "field_hash": {
+          "md": "4fa9df1caedb",
+          "ts": "5ffa3b317843",
+          "lean": "465e49bfdcc9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:07:05.000Z",
+        "reviewed_sha": "2cb27b538ce5c0ee38f6aa72db271c4a7b41871e",
+        "evidence": "Dangling block-final Archimedean-specialisation banner removed; the block (now a conjecture) ends with its status table."
+      },
+      {
+        "field_hash": {
+          "md": "4fa9df1caedb",
+          "ts": "17625c734980",
+          "lean": "465e49bfdcc9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:16.000Z",
+        "reviewed_sha": "9bf0cb0102535ed5c1cbe608ed3d14089ccdc135",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "trap-performed-warmth": [
@@ -1054,6 +1090,42 @@
         "severity": "major",
         "evidence": "Status table row: 'k = 2 | c_2 = -1, factor (1 - b^2 hbar_q^4) | **proved** seed (bar-even); **wired**'. Also 'the exact finite Habiro sum, which the production system evaluates **without truncation**'.",
         "notes": "REPORT ONLY, not fixed (math status). (1) 'PROVED' IS THE WORD AGENTS.md EXPLICITLY RETRACTS for this exact claim. Its 2026-08-16 correction states: for c_2 = -1, '**PROVED** IS wrong ... The Lean is 1 - b^2 hbar^4 = 1 - (b hbar^2)^2, a one-line ring identity ... N2_factor is a bare def with NO theorem deriving it ... **Structural is the defensible word** (no fit, no CODATA, no q_0) ... the compression to PROVED happened here, not there.' The same word recurs in the sibling proof ('We prove the seed c_2 = -1 categorically') and scope ('The low-order data are proved unconditionally ... the bar-even seed c_2 = -1') blocks, so all three need the same edit: proved -> structural. (2) NO CONVENTION LABEL. AGENTS.md's 2026-08-15 ruling states that every c_k number is convention-C-frame, that convention D is canonical, and that the ladder 'must be RE-DERIVED under D' -- with QOU.QBeta.decayLadder_zC_threeRow_ne_zero making the C-frame ladder and the mass channel's three-row forcing mutually exclusive. This block presents the whole ladder with no C-scope label. (3) 'evaluates without truncation' sits against AGENTS.md's record that the canonical producer extracts ONE rung and never computes c_4..c_7 (greedy_rung_exact / greedy_later_rungs_vanish). (4) VERIFIED CORRECT, do not re-flag: b = sqrt(q^4+q^2+1)/(q^2+1) evaluates to 0.86758406730705817866 at the old-muon 50-digit pin, matching the corpus's recorded Hoefsmit b (0.8675840673070581786583...) to 20 digits -- so the closed form is right, and the recorded value is old-muon-pinned (proton gives 0.86758406696525). The factor identities are consistent: u = b hbar_q^2, so (1 + c_2 u^2) = (1 - b^2 hbar_q^4) and (1 + c_3 u^3) with c_3 = -2 gives (1 - 2 b^3 hbar_q^6). The product index prod_(k>=2) correctly omits a k=1 factor. The conditional banner ('Proposition (conditional on the open recursion kernel ...)') is proper sec 3b-cond hygiene. (5) Minor: the status table lists a 'k = 0 | c_0 = 0' row for a product that starts at k = 2, so c_0 has no factor to belong to."
+      },
+      {
+        "field_hash": {
+          "md": "4fa9df1caedb",
+          "ts": "5ffa3b317843",
+          "lean": "465e49bfdcc9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:07:05.000Z",
+        "reviewed_sha": "2cb27b538ce5c0ee38f6aa72db271c4a7b41871e",
+        "evidence": "'proved seed ... wired' row is now 'structural: the factor itself is not derived'; 'exact finite Habiro sum, which the production system evaluates without truncation' is now 'the finite Habiro sum'."
+      },
+      {
+        "field_hash": {
+          "md": "4fa9df1caedb",
+          "ts": "17625c734980",
+          "lean": "465e49bfdcc9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:16.000Z",
+        "reviewed_sha": "9bf0cb0102535ed5c1cbe608ed3d14089ccdc135",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "trap-nonspeakable": [

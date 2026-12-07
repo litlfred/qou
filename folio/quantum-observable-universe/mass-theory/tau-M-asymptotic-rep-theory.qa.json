@@ -2533,6 +2533,42 @@
         "reviewed_at": "2026-08-15T10:31:01.025Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no thesis restatement"
+      },
+      {
+        "field_hash": {
+          "md": "4fa9df1caedb",
+          "ts": "5ffa3b317843",
+          "lean": "465e49bfdcc9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:07:05.000Z",
+        "reviewed_sha": "2cb27b538ce5c0ee38f6aa72db271c4a7b41871e",
+        "evidence": "Dangling block-final Archimedean-specialisation banner removed; the block (now a conjecture) ends with its status table."
+      },
+      {
+        "field_hash": {
+          "md": "4fa9df1caedb",
+          "ts": "17625c734980",
+          "lean": "465e49bfdcc9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:16.000Z",
+        "reviewed_sha": "9bf0cb0102535ed5c1cbe608ed3d14089ccdc135",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "trap-performed-warmth": [
@@ -2604,6 +2640,42 @@
         "reviewed_at": "2026-08-15T10:31:01.025Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "superlative density acceptable (0)"
+      },
+      {
+        "field_hash": {
+          "md": "4fa9df1caedb",
+          "ts": "5ffa3b317843",
+          "lean": "465e49bfdcc9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:07:05.000Z",
+        "reviewed_sha": "2cb27b538ce5c0ee38f6aa72db271c4a7b41871e",
+        "evidence": "'proved seed ... wired' row is now 'structural: the factor itself is not derived'; 'exact finite Habiro sum, which the production system evaluates without truncation' is now 'the finite Habiro sum'."
+      },
+      {
+        "field_hash": {
+          "md": "4fa9df1caedb",
+          "ts": "17625c734980",
+          "lean": "465e49bfdcc9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:16.000Z",
+        "reviewed_sha": "9bf0cb0102535ed5c1cbe608ed3d14089ccdc135",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "trap-nonspeakable": [

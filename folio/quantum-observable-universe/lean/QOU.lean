@@ -523,6 +523,8 @@ import BraidKnotOctonion.BraidedQuantumDimension
 import MathlibExt.PivotalCategory
 import BraidKnotOctonion.TwistedQuantumDimension
 import BraidKnotOctonion.SphericalCategory
+import MathlibExt.PivotalDuality
+import BraidKnotOctonion.SphericalDualDimension
 import MathlibExt.GramNondegenerate
 import MathlibExt.GroupAlgebraCenter
 import MathlibExt.RepresentationCharacter
@@ -547,6 +549,7 @@ import QOU.Core.OctonionColourActionBaseModule
 import QOU.Core.OctonionComplexStructure
 import QOU.Core.CalculusDimensionObstruction
 import QOU.Core.HeckeGoldmanIwahori
+import QOU.Core.HeckeGoldmanIwahoriEquiv
 import QOU.Core.IntentHolonomy
 import QOU.Core.SelfDualityDegree
 import QOU.StandardModel.ColourStabilizerAction
