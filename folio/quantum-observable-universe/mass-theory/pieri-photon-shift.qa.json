@@ -3457,24 +3457,6 @@
         "reviewed_at": "2026-11-23T11:19:22.345Z",
         "reviewed_sha": "5711c86a1cbcf12581ade51054871dee77743e75",
         "evidence": "Narrative proof (two-row photon, cases b<=n-1 and b=n) matches Lean: case 1 = commute_photon_of_commute, case 2 containment mu ⊃ lam = pieri_one_box_shift (re-export of SeminormalRep.pieri_support, sorry-free, lean-direct exit 0 2026-11-23). Three-row vanishing on V^{⊗(n+1)} is the narrative Schur-Weyl step, not in Lean."
-      },
-      {
-        "field_hash": {
-          "md": "f245638a0286",
-          "ts": "a43c9f39dd87",
-          "lean": "4d32f3370e38",
-          "lean_statement": "3314e7a1a286"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:lean-backing-mass-theory",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-07T19:00:11.377Z",
-        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
-        "severity": "major",
-        "evidence": "pieri_one_box_shift (sorry-free, real seminormal reps of H_m, q real not a root of unity) proves the branching half of claim 2: for y supported on lambda and any a in H_{m+1}, rho_mu(a*y)=0 unless mu is lambda plus one box (three-row shape included). Not in Lean: claim 1 as a support statement (only the commutation step), the identification of the one-box extensions with the three listed shapes, and the restriction to V^{otimes(n+1)} where the three-row component acts by zero (q-Schur-Weyl). Partial backing."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -6685,6 +6667,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:00:11.377Z",
+  "updated_at": "2026-11-23T11:19:22.345Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

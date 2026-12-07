@@ -25,7 +25,7 @@
     "isospin",
     "cyclotomic"
   ],
-  "leanRef": "qou:QOU.MassTheory.Backing.Wigner2Coefficient.wigner_2_coefficient",
+  "leanRef": "qou:QOU.BraidKnot.self_conjugate_trace",
   "text": "wigner-2-coefficient.md",
   "leanSource": "wigner-2-coefficient.lean",
   "provenance": "authored"
