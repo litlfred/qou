@@ -152,6 +152,7 @@ export default chapter({
         "light-nuclei-a2-bond-tail",
         "light-nuclei-a2-bond-tail-proof",
         "sequential-capture-variance-factor",
+        "sequential-capture-variance-factor-proof",
         "q-hecke-seminormal-character-closure",
         "q-hecke-seminormal-character-closure-proof",
         "recomputed-low-isotope-mass-table",
