@@ -573,6 +573,7 @@ import QOU.StandardModel.FreezeOutMuegerCentre
 import QOU.StandardModel.ColourBridge
 import QOU.StandardModel.Particles.Words
 import QOU.StandardModel.Particles.Composites
+import QOU.StandardModel.Particles.DictionaryChecks
 import QOU.StandardModel.Particles.Gluon
 import QOU.StandardModel.Particles.Graviton
 import QOU.StandardModel.ThetaQcdFramingCp
