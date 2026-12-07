@@ -8,7 +8,10 @@ import json, pathlib
 import sympy as sp
 import mpmath as mp
 
-mp.mp.dps = 60
+import sys as _s, pathlib as _pl
+_s.path.insert(0, str(_pl.Path(__file__).resolve().parents[3] / 'tools/qou-substrate/python'))
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
 q = sp.symbols("q", positive=True)
 qi = 1 / q
 h = q - qi
@@ -123,7 +126,11 @@ for n in range(1, 6):
     assert sp.simplify((qi**2 + 2 * qi * hb) * sum(hb**(2 * k) for k in range(n)) - (1 - hb**(2 * n))) == 0
 out["T2_truncations_exact_N1..5"] = True
 # does any V-cycle quantity have ratio hbar^2? spectral radius check at q0 of V on 2-dim
-out["T1_abs_eig_2dim_at_q0"] = mp.nstr(abs(mp.polyroots([1, 1 + f(h)**2, 1])[0]), 20)
+# exact: char poly x^2 + (1+h^2) x + 1 has det 1; when its discriminant (1+h^2)^2 - 4 < 0 the roots are
+# complex conjugates, so |lambda|^2 = det = 1 (no root finder)
+_disc = (1 + f(h)**2)**2 - 4
+assert _disc < 0
+out["T1_abs_eig_2dim_at_q0"] = "1 (exact: det 1, discriminant < 0)"
 
 json.dump(out, open(pathlib.Path(__file__).with_name("result.json"), "w"), indent=1, default=str)
 print(json.dumps(out, indent=1, default=str))

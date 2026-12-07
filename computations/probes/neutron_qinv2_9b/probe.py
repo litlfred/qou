@@ -10,7 +10,6 @@ import sympy as sp
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
 set_compute_dps()
-mp.mp.dps = 50
 
 q = sp.symbols("q", positive=True)
 qi = 1 / q

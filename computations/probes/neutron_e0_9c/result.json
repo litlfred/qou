@@ -16,7 +16,7 @@
   "theta0_minus_2pi/3": "0.0254231003226996",
   "delta0": "0.0762693009680988",
   "sqrt3_h2": "0.0757013737845285",
-  "check_4sin2(delta0/2)_vs_exact": "4.4971e-62",
+  "check_4sin2(delta0/2)_vs_exact": "6.712e-64",
   "E0_order_zero_MeV": "4.18598136329448",
   "E0_tower_MeV": "4.22748335562903",
   "candidates_MeV_and_ratio_to_E0_tower": {
@@ -110,5 +110,5 @@
  "T2_1-hbar2_eq_down_weights": true,
  "T2_tower_closed": "q**2/(2*q - 1)",
  "T2_truncations_exact_N1..5": true,
- "T1_abs_eig_2dim_at_q0": "1.0"
+ "T1_abs_eig_2dim_at_q0": "1 (exact: det 1, discriminant < 0)"
 }
