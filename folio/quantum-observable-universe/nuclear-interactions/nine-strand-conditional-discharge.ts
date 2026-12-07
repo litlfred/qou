@@ -23,7 +23,7 @@ export default proposition({
     "wenzl1988",
     "jimbo1986",
     "schwinger1948",
-    "thurston",
+    "thurston1978",
     "faddeev1995",
   ],
   computation: {

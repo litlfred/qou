@@ -14,7 +14,7 @@ is kept unchanged for the fundamental $V$.*
 > **Scope.** This is an **axiom datum**, not a derivation. Nothing in the framework produces
 > $W$; the block postulates it. Every $\mathrm{SU}(3)$ statement proved from it ---
 > the :refterm[meson]{#categorical-meson} octet, the baryon octet and decuplet, the split-bundle hypercharge relations ---
-> is a consequence of the *extended* axioms, and is labelled that way. Since the 2026-12-05 owner ruling
+> is a consequence of the *extended* axioms, and is labelled that way. In this paper
 > $W$ is read as the colour triple, so the octet and decuplet statements are the arithmetic of a
 > three-dimensional object with these weights and apply to the derived, approximate flavour triple;
 > they count colour monomials when read on $W$ itself.
@@ -32,7 +32,7 @@ genuinely new structure, which is the content of the $N = 3$ problem.
 **A model of clause 3.** The octonionic colour triple realises clause 3 at the level of linear
 algebra: the stabilizer $\mathfrak{su}(3) \subset \mathrm{Der}(\mathbb{O})$ of a unit imaginary
 leaves no nonzero bilinear pairing $\mathbf{3} \otimes \mathbf{3} \to \mathbf{1}$ invariant.
-One object $W$ serves both roles (owner ruling 2026-12-05: keep shared, do not split): it is read as the colour fundamental and as the carrier of the light flavour weights, and the two readings are not separated. With antisymmetric matter strands, three quarks on $W$ span only $\Lambda^3 W$, a single state; the decuplet as a colour singlet in $\mathrm{Sym}^3 F \otimes \Lambda^3 C$ \cite{greenberg1964} needs a separate flavour triple $F$, so the multiplet statements here count colour monomials on $W$ and an exact flavour object stays Open. Flavour $\mathrm{SU}(3)$ is approximate.
+One object $W$ serves both roles: it is read as the colour fundamental and as the carrier of the light flavour weights, and the two readings are not separated. With antisymmetric matter strands, three quarks on $W$ span only $\Lambda^3 W$, a single state; the decuplet as a colour singlet in $\mathrm{Sym}^3 F \otimes \Lambda^3 C$ \cite{greenberg1964} needs a separate flavour triple $F$, so the multiplet statements here count colour monomials on $W$ and an exact flavour object stays Open. Flavour $\mathrm{SU}(3)$ is approximate.
 
 **Clause 3 from a central phase.** Clause 3 can be traded for a reason. Let $z$ be a
 monoidal natural automorphism of the identity functor that acts on $W$ by a scalar $\omega$.

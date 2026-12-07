@@ -12,7 +12,7 @@
   ],
   "label": "rem:tannaka-krein-overview",
   "kind": "remark",
-  "title": "Tannaka--Krein duality: what the fibre functor gives us",
+  "title": "Tannaka–Krein duality and the fibre functor",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
     "papers/quantum-observable-universe/blocks/prop-transcription-naturality-tannakian-comparison"

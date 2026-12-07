@@ -1,4 +1,4 @@
-The energy scale $E_0 = m_e\,c_q^2\,\hbar_q$ is a candidate scale built from CAL-1 ($m_e$) and CAL-2 ($q_0$) alone; it is not derived as the map from Hecke energy to MeV. It consumes no $\beta$-decay calibration. Since the owner ruling of 2026-12-04 it is the backup of convention U-1 stated below, whose unit is the electron's class unit $m_e/f = E_0/u$; every quantity scaled by either holds in that convention.
+The energy scale $E_0 = m_e\,c_q^2\,\hbar_q$ is a candidate scale built from CAL-1 ($m_e$) and CAL-2 ($q_0$) alone; it is not derived as the map from Hecke energy to MeV. It consumes no $\beta$-decay calibration. It is the backup of convention U-1 stated below, whose unit is the electron's class unit $m_e/f = E_0/u$; every quantity scaled by either holds in that convention.
 
 ## Candidate form
 
@@ -18,7 +18,7 @@ At $q_0 \approx 1.110$, $E_0 \approx 4.186$ MeV.
 
 This form is not derived from CAL-1/2/3. In a linear energy chart calibrated by CAL-1, the MeV unit is $m_e/e_E$, where $e_E$ is the electron's categorical weight in the same pipeline; $E_0$ is that unit only if $e_E(q) = q(q-1)$, which vanishes at $q = 1$. No electron weight in the corpus vanishes there, so $E_0$ is not the unit of any existing pipeline (`QOU.Transcendental.Observations.E0ScaleChart`: `scale_ne_of_regular_electron`, `tauE_chart_ne_e0`, `massChart_ne_e0`).
 
-**Convention U-1 (owner ruling 2026-12-04).** The mass identity ([mass identity](#def:mass-identity)) reads the electron on its braid class, the Hopf link. Its class mass splits into a rewrite part and a free part,
+**Convention U-1.** The mass identity ([mass identity](#def:mass-identity)) reads the electron on its braid class, the Hopf link. Its class mass splits into a rewrite part and a free part,
 
 $$
   \frac{[4]}{q^3} = \frac{q^4-1}{q^4} + \frac{(q^2+1)^2}{q^6},
