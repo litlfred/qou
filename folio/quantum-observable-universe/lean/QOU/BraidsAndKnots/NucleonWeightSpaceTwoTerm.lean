@@ -44,9 +44,9 @@ open QOU.BraidsAndKnots.NucleonWeightSpaceSecondOrder
 section Defs
 
 /-! The matrices are defined over any commutative ring, with `q⁻¹` read as `Ring.inverse q`
-(`q⁻¹` over a field, by the simp lemma `Ring.inverse_eq_inv'`). The Cartan, Borromean,
-projector, normal-form and photon theorems are over any commutative ring with `q` a unit; the
-charge-operator theorems are still over a field. -/
+(`q⁻¹` over a field, by the simp lemma `Ring.inverse_eq_inv'`). Every theorem is over any
+commutative ring, with `q` a unit where `q⁻¹` enters; the charge operators are in whole
+ninth-units `(3Q) ⊗ (3Q)` (§8). -/
 
 variable {R : Type*} [CommRing R]
 
@@ -453,62 +453,65 @@ theorem borromeanV3B_eq_one_add_h_sq_V_sub_V_sq (q : R) (hq : IsUnit q) :
 
 end Ring
 
-section ChargeField
+section Charges
 
-/-! ## 8. Weight-Space Charge Operators `Q_self`, `Q_pair`, `Q₁₂`, `Q₂₃`, `Q₁₃`
+/-! ## 8. Weight-Space Charge Operators `Q_self`, `Q_pair`, `Q₁₂`, `Q₂₃`, `Q₁₃`, in Whole Units
 
-These are still stated over a field; their restatement in whole-number charge units is the next
-step of the base-ring migration. -/
+The single-strand charge is `Q = diag(2/3, -1/3)`; in third-units `3Q = diag(2, -1)`. Every
+operator below is quadratic in the charge, so it is written in ninth-units `(3Q) ⊗ (3Q)`: the
+matrix named `Q₁₂` here is `9 Q₁₂`, `QSelf` is `9 (Q₁² + Q₂² + Q₃²)` and `QPair` is
+`9 (Q₁Q₂ + Q₁Q₃ + Q₂Q₃)`. No fraction enters, and every statement is the old one times `9`
+(owner, 2026-12-07: "No fractions"; the precedent is the `2T₃, 3Y, 6Q` units of
+`CrossNucleonPairWedderburnZRemoval`). The coupling `c_em` multiplies a ninth-unit operator. -/
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- Diagonal self-energy charge-squared sum `Q₁² + Q₂² + Q₃²` on `(2,1)`. -/
-def QSelfP : Matrix (Fin 3) (Fin 3) R := (1 : Matrix (Fin 3) (Fin 3) R)
+/-- Self-energy charge-squared sum, `9 (Q₁² + Q₂² + Q₃²) = 9` on `(2,1)`. -/
+def QSelfP : Matrix (Fin 3) (Fin 3) R := (9 : R) • (1 : Matrix (Fin 3) (Fin 3) R)
 
-/-- Diagonal self-energy charge-squared sum `Q₁² + Q₂² + Q₃²` on `(1,2)`. -/
-def QSelfN : Matrix (Fin 3) (Fin 3) R := (2 / 3 : R) • (1 : Matrix (Fin 3) (Fin 3) R)
+/-- Self-energy charge-squared sum, `9 (Q₁² + Q₂² + Q₃²) = 6` on `(1,2)`. -/
+def QSelfN : Matrix (Fin 3) (Fin 3) R := (6 : R) • (1 : Matrix (Fin 3) (Fin 3) R)
 
-/-- Total pairwise charge product `Q₁Q₂ + Q₁Q₃ + Q₂Q₃` on `(2,1)`. -/
+/-- Total pairwise charge product, `9 (Q₁Q₂ + Q₁Q₃ + Q₂Q₃) = 0` on `(2,1)`. -/
 def QPairP : Matrix (Fin 3) (Fin 3) R := (0 : Matrix (Fin 3) (Fin 3) R)
 
-/-- Total pairwise charge product `Q₁Q₂ + Q₁Q₃ + Q₂Q₃` on `(1,2)`. -/
-def QPairN : Matrix (Fin 3) (Fin 3) R := (-1 / 3 : R) • (1 : Matrix (Fin 3) (Fin 3) R)
+/-- Total pairwise charge product, `9 (Q₁Q₂ + Q₁Q₃ + Q₂Q₃) = -3` on `(1,2)`. -/
+def QPairN : Matrix (Fin 3) (Fin 3) R := (-3 : R) • (1 : Matrix (Fin 3) (Fin 3) R)
 
-/-- Pairwise charge operator `Q₁₂ = Q ⊗ Q ⊗ 1` on the proton `(2,1)` weight space. -/
-def Q12p : Matrix (Fin 3) (Fin 3) R := !![4 / 9, 0, 0; 0, -2 / 9, 0; 0, 0, -2 / 9]
+/-- `9 Q₁₂ = (3Q) ⊗ (3Q) ⊗ 1` on the proton `(2,1)` weight space. -/
+def Q12p : Matrix (Fin 3) (Fin 3) R := !![4, 0, 0; 0, -2, 0; 0, 0, -2]
 
-/-- Pairwise charge operator `Q₂₃ = 1 ⊗ Q ⊗ Q` on the proton `(2,1)` weight space. -/
-def Q23p : Matrix (Fin 3) (Fin 3) R := !![-2 / 9, 0, 0; 0, -2 / 9, 0; 0, 0, 4 / 9]
+/-- `9 Q₂₃ = 1 ⊗ (3Q) ⊗ (3Q)` on the proton `(2,1)` weight space. -/
+def Q23p : Matrix (Fin 3) (Fin 3) R := !![-2, 0, 0; 0, -2, 0; 0, 0, 4]
 
-/-- Pairwise charge operator `Q₁₃ = Q ⊗ 1 ⊗ Q` on the proton `(2,1)` weight space. -/
-def Q13p : Matrix (Fin 3) (Fin 3) R := !![-2 / 9, 0, 0; 0, 4 / 9, 0; 0, 0, -2 / 9]
+/-- `9 Q₁₃ = (3Q) ⊗ 1 ⊗ (3Q)` on the proton `(2,1)` weight space. -/
+def Q13p : Matrix (Fin 3) (Fin 3) R := !![-2, 0, 0; 0, 4, 0; 0, 0, -2]
 
-/-- Pairwise charge operator `Q₁₂ = Q ⊗ Q ⊗ 1` on the neutron `(1,2)` weight space. -/
-def Q12n : Matrix (Fin 3) (Fin 3) R := !![-2 / 9, 0, 0; 0, -2 / 9, 0; 0, 0, 1 / 9]
+/-- `9 Q₁₂ = (3Q) ⊗ (3Q) ⊗ 1` on the neutron `(1,2)` weight space. -/
+def Q12n : Matrix (Fin 3) (Fin 3) R := !![-2, 0, 0; 0, -2, 0; 0, 0, 1]
 
-/-- Pairwise charge operator `Q₂₃ = 1 ⊗ Q ⊗ Q` on the neutron `(1,2)` weight space. -/
-def Q23n : Matrix (Fin 3) (Fin 3) R := !![1 / 9, 0, 0; 0, -2 / 9, 0; 0, 0, -2 / 9]
+/-- `9 Q₂₃ = 1 ⊗ (3Q) ⊗ (3Q)` on the neutron `(1,2)` weight space. -/
+def Q23n : Matrix (Fin 3) (Fin 3) R := !![1, 0, 0; 0, -2, 0; 0, 0, -2]
 
-/-- Pairwise charge operator `Q₁₃ = Q ⊗ 1 ⊗ Q` on the neutron `(1,2)` weight space. -/
-def Q13n : Matrix (Fin 3) (Fin 3) R := !![-2 / 9, 0, 0; 0, 1 / 9, 0; 0, 0, -2 / 9]
+/-- `9 Q₁₃ = (3Q) ⊗ 1 ⊗ (3Q)` on the neutron `(1,2)` weight space. -/
+def Q13n : Matrix (Fin 3) (Fin 3) R := !![-2, 0, 0; 0, 1, 0; 0, 0, -2]
 
 /-- Sum of the three pairwise charge matrices on `(2,1)` equals `QPairP = 0`. -/
 theorem QPairP_eq_sum : (Q12p : Matrix (Fin 3) (Fin 3) R) + Q23p + Q13p = QPairP := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [Q12p, Q23p, Q13p, QPairP] <;> ring
 
-/-- Sum of the three pairwise charge matrices on `(1,2)` equals `QPairN = (-1/3) • 1`. -/
-theorem QPairN_eq_sum (h3 : (3 : R) ≠ 0) :
-    (Q12n : Matrix (Fin 3) (Fin 3) R) + Q23n + Q13n = QPairN := by
-  have h9 : (9 : R) = 3 * 3 := by ring
+/-- Sum of the three pairwise charge matrices on `(1,2)` equals `QPairN = -3`. -/
+theorem QPairN_eq_sum : (Q12n : Matrix (Fin 3) (Fin 3) R) + Q23n + Q13n = QPairN := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Q12n, Q23n, Q13n, QPairN] <;>
-    rw [h9] <;> field_simp <;> ring
+    simp [Q12n, Q23n, Q13n, QPairN] <;> ring
 
-/-- Linear relation between the adjacent pairwise sums `Q₁₂ + Q₂₃` on `(1,2)` and `(2,1)`. -/
+/-- Linear relation between the adjacent pairwise sums `Q₁₂ + Q₂₃` on `(1,2)` and `(2,1)`:
+`2 (Q₁₂ + Q₂₃)^{(n)} - (Q₁₂ + Q₂₃)^{(p)} = -4` (the static scalar plus half the traceless proton
+part). -/
 theorem QAdj_relation :
     (2 : R) • ((Q12n : Matrix (Fin 3) (Fin 3) R) + Q23n) - (Q12p + Q23p) =
-      (-4 / 9 : R) • (1 : Matrix (Fin 3) (Fin 3) R) := by
+      (-4 : R) • (1 : Matrix (Fin 3) (Fin 3) R) := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [Q12n, Q23n, Q12p, Q23p] <;> ring
 
@@ -522,24 +525,16 @@ theorem trace_Q23p_zero : trace (Q23p : Matrix (Fin 3) (Fin 3) R) = 0 := by
 theorem trace_Q13p_zero : trace (Q13p : Matrix (Fin 3) (Fin 3) R) = 0 := by
   simp [Q13p, Matrix.trace_fin_three]; ring
 
-/-- Each pairwise charge operator on the neutron `(1,2)` weight space has trace `-1/3`. -/
-theorem trace_Q12n_eq (h3 : (3 : R) ≠ 0) :
-    trace (Q12n : Matrix (Fin 3) (Fin 3) R) = -1 / 3 := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  simp [Q12n, Matrix.trace_fin_three]
-  rw [h9]; field_simp; ring
+/-- Each pairwise charge operator on the neutron `(1,2)` weight space has trace `-3`
+(`-1/3` in charge units). -/
+theorem trace_Q12n_eq : trace (Q12n : Matrix (Fin 3) (Fin 3) R) = -3 := by
+  simp [Q12n, Matrix.trace_fin_three]; ring
 
-theorem trace_Q23n_eq (h3 : (3 : R) ≠ 0) :
-    trace (Q23n : Matrix (Fin 3) (Fin 3) R) = -1 / 3 := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  simp [Q23n, Matrix.trace_fin_three]
-  rw [h9]; field_simp; ring
+theorem trace_Q23n_eq : trace (Q23n : Matrix (Fin 3) (Fin 3) R) = -3 := by
+  simp [Q23n, Matrix.trace_fin_three]; ring
 
-theorem trace_Q13n_eq (h3 : (3 : R) ≠ 0) :
-    trace (Q13n : Matrix (Fin 3) (Fin 3) R) = -1 / 3 := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  simp [Q13n, Matrix.trace_fin_three]
-  rw [h9]; field_simp; ring
+theorem trace_Q13n_eq : trace (Q13n : Matrix (Fin 3) (Fin 3) R) = -3 := by
+  simp [Q13n, Matrix.trace_fin_three]; ring
 
 /-! ### 8a. Local Crossing Commutation Laws (`[Q₁₂, σ₁^{±1}] = 0` and `[Q₂₃, σ₂^{±1}] = 0`) -/
 
@@ -581,26 +576,22 @@ theorem Q23n_comm_B2Inv (q : R) :
 
 /-! ### 8b. Hypercharge Breaking of the Intertwiner `P(q)` -/
 
-/-- `P(q)` fails to intertwine `QSelfP` and `QSelfN` by `(1/3) • P(q)`. -/
-theorem intertwine_QSelf_defect (q : R) (h3 : (3 : R) ≠ 0) :
-    P q * QSelfP - QSelfN * P q = (1 / 3 : R) • P q := by
+/-- `P(q)` fails to intertwine `QSelfP` and `QSelfN` by `3 • P(q)` (`1/3` in charge units). -/
+theorem intertwine_QSelf_defect (q : R) :
+    P q * QSelfP - QSelfN * P q = (3 : R) • P q := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [P, QSelfP, QSelfN] <;>
-    field_simp <;> ring
+    simp [P, QSelfP, QSelfN] <;> ring
 
-/-- `P(q)` fails to intertwine `QPairP` and `QPairN` by `(1/3) • P(q)`. -/
+/-- `P(q)` fails to intertwine `QPairP` and `QPairN` by `3 • P(q)` (`1/3` in charge units). -/
 theorem intertwine_QPair_defect (q : R) :
-    P q * QPairP - QPairN * P q = (1 / 3 : R) • P q := by
+    P q * QPairP - QPairN * P q = (3 : R) • P q := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [P, QPairP, QPairN] <;>
-    ring
+    simp [P, QPairP, QPairN] <;> ring
 
-/-- The `(2,2)` entry of `P(q) Q₁₂^{(p)} - Q₁₂^{(n)} P(q)` is `-1/3`. -/
-theorem intertwine_Q12_defect_22 (q : R) (h3 : (3 : R) ≠ 0) :
-    ((P q * Q12p - Q12n * P q : Matrix (Fin 3) (Fin 3) R) 2 2) = (-1 / 3 : R) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  simp [P, Q12p, Q12n]
-  rw [h9]; field_simp; ring
+/-- The `(2,2)` entry of `P(q) Q₁₂^{(p)} - Q₁₂^{(n)} P(q)` is `-3` (`-1/3` in charge units). -/
+theorem intertwine_Q12_defect_22 (q : R) :
+    ((P q * Q12p - Q12n * P q : Matrix (Fin 3) (Fin 3) R) 2 2) = -3 := by
+  simp [P, Q12p, Q12n, Matrix.mul_apply, Fin.sum_univ_three]; ring
 
 /-- `P(q)` does not intertwine `Q₁₂^{(p)}` and `Q₁₂^{(n)}`. -/
 theorem intertwine_Q12_ne (q : R) (h3 : (3 : R) ≠ 0) :
@@ -608,31 +599,27 @@ theorem intertwine_Q12_ne (q : R) (h3 : (3 : R) ≠ 0) :
   intro h
   have h22 : ((P q * Q12p - Q12n * P q : Matrix (Fin 3) (Fin 3) R) 2 2) = 0 := by
     rw [sub_eq_zero.mpr h, Matrix.zero_apply]
-  rw [intertwine_Q12_defect_22 q h3] at h22
-  exact div_ne_zero (by norm_num) h3 h22
+  rw [intertwine_Q12_defect_22 q] at h22
+  exact h3 (neg_eq_zero.mp h22)
 
-/-- The `(2,2)` entry of `P(q) Q₂₃^{(p)} - Q₂₃^{(n)} P(q)` is `+2/3`. -/
-theorem intertwine_Q23_defect_22 (q : R) (h3 : (3 : R) ≠ 0) :
-    ((P q * Q23p - Q23n * P q : Matrix (Fin 3) (Fin 3) R) 2 2) = (2 / 3 : R) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  simp [P, Q23p, Q23n]
-  rw [h9]; field_simp; ring
+/-- The `(2,2)` entry of `P(q) Q₂₃^{(p)} - Q₂₃^{(n)} P(q)` is `6` (`2/3` in charge units). -/
+theorem intertwine_Q23_defect_22 (q : R) :
+    ((P q * Q23p - Q23n * P q : Matrix (Fin 3) (Fin 3) R) 2 2) = 6 := by
+  simp [P, Q23p, Q23n, Matrix.mul_apply, Fin.sum_univ_three]; ring
 
 /-- `P(q)` does not intertwine `Q₂₃^{(p)}` and `Q₂₃^{(n)}`. -/
-theorem intertwine_Q23_ne (q : R) (h2 : (2 : R) ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem intertwine_Q23_ne (q : R) (h6 : (6 : R) ≠ 0) :
     P q * Q23p ≠ Q23n * P q := by
   intro h
   have h22 : ((P q * Q23p - Q23n * P q : Matrix (Fin 3) (Fin 3) R) 2 2) = 0 := by
     rw [sub_eq_zero.mpr h, Matrix.zero_apply]
-  rw [intertwine_Q23_defect_22 q h3] at h22
-  exact div_ne_zero h2 h3 h22
+  rw [intertwine_Q23_defect_22 q] at h22
+  exact h6 h22
 
-/-- The `(2,2)` entry of `P(q) (Q₁₂^{(p)} + Q₂₃^{(p)}) - (Q₁₂^{(n)} + Q₂₃^{(n)}) P(q)` is `+1/3`. -/
-theorem intertwine_QAdj_defect_22 (q : R) (h3 : (3 : R) ≠ 0) :
-    ((P q * (Q12p + Q23p) - (Q12n + Q23n) * P q : Matrix (Fin 3) (Fin 3) R) 2 2) = (1 / 3 : R) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  simp [P, Q12p, Q23p, Q12n, Q23n]
-  rw [h9]; field_simp; ring
+/-- The `(2,2)` entry of `P(q) (Q₁₂^{(p)} + Q₂₃^{(p)}) - (Q₁₂^{(n)} + Q₂₃^{(n)}) P(q)` is `3`. -/
+theorem intertwine_QAdj_defect_22 (q : R) :
+    ((P q * (Q12p + Q23p) - (Q12n + Q23n) * P q : Matrix (Fin 3) (Fin 3) R) 2 2) = 3 := by
+  simp [P, Q12p, Q23p, Q12n, Q23n, Matrix.mul_apply, Fin.sum_univ_three]; ring
 
 /-- `P(q)` does not intertwine `Q₁₂^{(p)} + Q₂₃^{(p)}` and `Q₁₂^{(n)} + Q₂₃^{(n)}`. -/
 theorem intertwine_QAdj_ne (q : R) (h3 : (3 : R) ≠ 0) :
@@ -640,191 +627,187 @@ theorem intertwine_QAdj_ne (q : R) (h3 : (3 : R) ≠ 0) :
   intro h
   have h22 : ((P q * (Q12p + Q23p) - (Q12n + Q23n) * P q : Matrix (Fin 3) (Fin 3) R) 2 2) = 0 := by
     rw [sub_eq_zero.mpr h, Matrix.zero_apply]
-  rw [intertwine_QAdj_defect_22 q h3] at h22
-  exact one_div_ne_zero h3 h22
+  rw [intertwine_QAdj_defect_22 q] at h22
+  exact h3 h22
 
-theorem trace_QSelf_diff_word (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (h3 : (3 : R) ≠ 0) (w : List Bool) :
+/-! ### 8c. Two-Term Trace Decompositions on Any Braid Word `w` -/
+
+theorem trace_QSelf_diff_word (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (w : List Bool) :
     trace (QSelfN * word (B₁ q) (B₂ q) w) - trace (QSelfP * word (A₁ q) (A₂ q) w) =
-      (-1 / 3 : R) * trace (word (A₁ q) (A₂ q) w) := by
-  rw [QSelfN, QSelfP, Matrix.smul_mul, Matrix.one_mul, Matrix.one_mul,
-      Matrix.trace_smul, smul_eq_mul, ← trace_word_eq q hq.isUnit hq2.isUnit w]
-  field_simp; ring
-
-theorem trace_QPair_diff_word (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (w : List Bool) :
-    trace (QPairN * word (B₁ q) (B₂ q) w) - trace (QPairP * word (A₁ q) (A₂ q) w) =
-      (-1 / 3 : R) * trace (word (A₁ q) (A₂ q) w) := by
-  rw [QPairN, QPairP, Matrix.smul_mul, Matrix.one_mul, Matrix.zero_mul,
-      Matrix.trace_smul, Matrix.trace_zero, smul_eq_mul, ← trace_word_eq q hq.isUnit hq2.isUnit w]
+      -3 * trace (word (A₁ q) (A₂ q) w) := by
+  rw [QSelfN, QSelfP, Matrix.smul_mul, Matrix.smul_mul, Matrix.one_mul, Matrix.one_mul,
+      Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul,
+      ← trace_word_eq q hq hq2 w]
   ring
 
-/-- Two-term `K^{⊗3} + c_em • Q_pair` trace difference on any braid word `w`. -/
-theorem trace_twoTerm_QPair_diff_word (q c_em : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+theorem trace_QPair_diff_word (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (w : List Bool) :
+    trace (QPairN * word (B₁ q) (B₂ q) w) - trace (QPairP * word (A₁ q) (A₂ q) w) =
+      -3 * trace (word (A₁ q) (A₂ q) w) := by
+  rw [QPairN, QPairP, Matrix.smul_mul, Matrix.one_mul, Matrix.zero_mul,
+      Matrix.trace_smul, Matrix.trace_zero, smul_eq_mul, ← trace_word_eq q hq hq2 w]
+  ring
+
+/-- Two-term `K^{⊗3} + c_em • Q_pair` trace difference on any braid word `w` (`c_em` per
+ninth-unit, so `3 c_em` is the old `c_em / 3`). -/
+theorem trace_twoTerm_QPair_diff_word (q c_em : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
     (w : List Bool) :
     trace ((Kn q + c_em • QPairN) * word (B₁ q) (B₂ q) w) -
       trace ((Kp q + c_em • QPairP) * word (A₁ q) (A₂ q) w) =
-      (q⁻¹ - q - c_em / 3) * trace (word (A₁ q) (A₂ q) w) := by
+      (Ring.inverse q - q - 3 * c_em) * trace (word (A₁ q) (A₂ q) w) := by
   rw [Matrix.add_mul, Matrix.add_mul, Matrix.trace_add, Matrix.trace_add,
       Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul,
-      smul_eq_mul, smul_eq_mul, trace_Kn_word q hq.isUnit hq2.isUnit w, Ring.inverse_eq_inv, trace_Kp_word q w,
+      smul_eq_mul, smul_eq_mul, trace_Kn_word q hq hq2 w, trace_Kp_word q w,
       QPairN, QPairP, Matrix.smul_mul, Matrix.one_mul, Matrix.zero_mul,
-      Matrix.trace_smul, Matrix.trace_zero, smul_eq_mul, ← trace_word_eq q hq.isUnit hq2.isUnit w]
+      Matrix.trace_smul, Matrix.trace_zero, smul_eq_mul, ← trace_word_eq q hq hq2 w]
   ring
 
 /-- Two-term `K^{⊗3} + c_em • Q_self` trace difference on any braid word `w`. -/
-theorem trace_twoTerm_QSelf_diff_word (q c_em : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (h3 : (3 : R) ≠ 0) (w : List Bool) :
+theorem trace_twoTerm_QSelf_diff_word (q c_em : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (w : List Bool) :
     trace ((Kn q + c_em • QSelfN) * word (B₁ q) (B₂ q) w) -
       trace ((Kp q + c_em • QSelfP) * word (A₁ q) (A₂ q) w) =
-      (q⁻¹ - q - c_em / 3) * trace (word (A₁ q) (A₂ q) w) := by
+      (Ring.inverse q - q - 3 * c_em) * trace (word (A₁ q) (A₂ q) w) := by
   rw [Matrix.add_mul, Matrix.add_mul, Matrix.trace_add, Matrix.trace_add,
       Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul,
-      smul_eq_mul, smul_eq_mul, trace_Kn_word q hq.isUnit hq2.isUnit w, Ring.inverse_eq_inv, trace_Kp_word q w,
-      QSelfN, QSelfP, Matrix.smul_mul, Matrix.one_mul, Matrix.one_mul,
-      Matrix.trace_smul, smul_eq_mul, ← trace_word_eq q hq.isUnit hq2.isUnit w]
-  field_simp; ring
+      smul_eq_mul, smul_eq_mul, trace_Kn_word q hq hq2 w, trace_Kp_word q w,
+      QSelfN, QSelfP, Matrix.smul_mul, Matrix.smul_mul, Matrix.one_mul, Matrix.one_mul,
+      Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul,
+      ← trace_word_eq q hq hq2 w]
+  ring
 
 /-- Two-term `K^{⊗3} + c_em • (Q₁₂ + Q₂₃)` trace decomposition on any braid word `w`. -/
-theorem trace_twoTerm_QAdj_diff_word (q c_em : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+theorem trace_twoTerm_QAdj_diff_word (q c_em : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
     (w : List Bool) :
     trace ((Kn q + c_em • (Q12n + Q23n)) * word (B₁ q) (B₂ q) w) -
       trace ((Kp q + c_em • (Q12p + Q23p)) * word (A₁ q) (A₂ q) w) =
-      (q⁻¹ - q) * trace (word (A₁ q) (A₂ q) w) +
+      (Ring.inverse q - q) * trace (word (A₁ q) (A₂ q) w) +
         c_em * (trace ((Q12n + Q23n) * word (B₁ q) (B₂ q) w) -
           trace ((Q12p + Q23p) * word (A₁ q) (A₂ q) w)) := by
   rw [Matrix.add_mul, Matrix.add_mul, Matrix.trace_add, Matrix.trace_add,
       Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul,
-      smul_eq_mul, smul_eq_mul, trace_Kn_word q hq.isUnit hq2.isUnit w, Ring.inverse_eq_inv, trace_Kp_word q w]
+      smul_eq_mul, smul_eq_mul, trace_Kn_word q hq hq2 w, trace_Kp_word q w]
   ring
 
 /-- Adding the symmetric second-order weak insertion `c_weak • (FE + EF)` of
 `NucleonWeightSpaceSecondOrder` leaves the two-term `(n - p)` trace difference invariant. -/
-theorem trace_twoTerm_with_secondOrder_eq (q c_em c_weak : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (w : List Bool) :
+theorem trace_twoTerm_with_secondOrder_eq (q c_em c_weak : R) (hq : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 + 1)) (w : List Bool) :
     trace ((Kn q + c_em • (Q12n + Q23n) + c_weak • (FEn q + EFn q)) * word (B₁ q) (B₂ q) w) -
       trace ((Kp q + c_em • (Q12p + Q23p) + c_weak • (FEp q + EFp q)) * word (A₁ q) (A₂ q) w) =
       trace ((Kn q + c_em • (Q12n + Q23n)) * word (B₁ q) (B₂ q) w) -
         trace ((Kp q + c_em • (Q12p + Q23p)) * word (A₁ q) (A₂ q) w) := by
   simp only [Matrix.add_mul, Matrix.trace_add, Matrix.smul_mul, Matrix.trace_smul,
-    smul_eq_mul, trace_FEn_eq_EFp q hq.isUnit hq2.isUnit w, trace_EFn_eq_FEp q hq.isUnit hq2.isUnit w]
+    smul_eq_mul, trace_FEn_eq_EFp q hq hq2 w, trace_EFn_eq_FEp q hq hq2 w]
   ring
 
-theorem trace_Q12_diff_halfTwist (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
-    trace (Q12n * halfTwistB q) - trace (Q12p * halfTwistA q) =
-      q * (q ^ 2 - 1) / 3 := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  simp [Q12n, Q12p, halfTwistA, halfTwistB, A₁, A₂, B₁, B₂, Matrix.trace_fin_three]
-  rw [h9]; field_simp; ring
+/-! ### 8d. Charge Traces on the Half-Twist `Δ₃` and the Borromean `V³` -/
 
-theorem trace_Q23_diff_halfTwist (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
-    trace (Q23n * halfTwistB q) - trace (Q23p * halfTwistA q) =
-      -2 * q * (q ^ 2 - 1) / 3 := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  simp [Q23n, Q23p, halfTwistA, halfTwistB, A₁, A₂, B₁, B₂, Matrix.trace_fin_three]
-  rw [h9]; field_simp; ring
+theorem trace_Q12_diff_halfTwist (q : R) (hq : IsUnit q) :
+    trace (Q12n * halfTwistB q) - trace (Q12p * halfTwistA q) = 3 * q * (q ^ 2 - 1) := by
+  have h := Ring.mul_inverse_cancel q hq
+  simp [Q12n, Q12p, halfTwistA, halfTwistB, A₁, A₂, B₁, B₂, Matrix.trace_fin_three,
+    Matrix.mul_apply, Fin.sum_univ_three]
+  grind
 
-theorem trace_QAdj_diff_halfTwist (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem trace_Q23_diff_halfTwist (q : R) (hq : IsUnit q) :
+    trace (Q23n * halfTwistB q) - trace (Q23p * halfTwistA q) = -6 * q * (q ^ 2 - 1) := by
+  have h := Ring.mul_inverse_cancel q hq
+  simp [Q23n, Q23p, halfTwistA, halfTwistB, A₁, A₂, B₁, B₂, Matrix.trace_fin_three,
+    Matrix.mul_apply, Fin.sum_univ_three]
+  grind
+
+theorem trace_QAdj_diff_halfTwist (q : R) (hq : IsUnit q) :
     trace ((Q12n + Q23n) * halfTwistB q) - trace ((Q12p + Q23p) * halfTwistA q) =
-      -q * (q ^ 2 - 1) / 3 := by
-  have hsub :
-      trace ((Q12n + Q23n) * halfTwistB q) - trace ((Q12p + Q23p) * halfTwistA q) =
-        (trace (Q12n * halfTwistB q) - trace (Q12p * halfTwistA q)) +
-          (trace (Q23n * halfTwistB q) - trace (Q23p * halfTwistA q)) := by
-    rw [Matrix.add_mul, Matrix.add_mul, Matrix.trace_add, Matrix.trace_add]; ring
-  rw [hsub, trace_Q12_diff_halfTwist q hq h3, trace_Q23_diff_halfTwist q hq h3]
-  ring
+      -3 * q * (q ^ 2 - 1) := by
+  rw [Matrix.add_mul, Matrix.add_mul, Matrix.trace_add, Matrix.trace_add]
+  linear_combination trace_Q12_diff_halfTwist q hq + trace_Q23_diff_halfTwist q hq
 
-theorem trace_Q12p_borromeanV3 (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem trace_Q12p_borromeanV3 (q : R) (hq : IsUnit q) :
     trace (Q12p * borromeanV3A q) =
-      -2 * (q - 1) ^ 3 * (q + 1) ^ 3 * (2 * q ^ 6 + 1) / (9 * q ^ 6) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  simp [Q12p, borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.trace_fin_three]
-  rw [h9]; field_simp; ring
+      -2 * (q - 1) ^ 3 * (q + 1) ^ 3 * (2 * q ^ 6 + 1) * Ring.inverse q ^ 6 := by
+  have h := Ring.mul_inverse_cancel q hq
+  simp [Q12p, borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.trace_fin_three,
+    Matrix.mul_apply, Fin.sum_univ_three]
+  grind
 
-theorem trace_Q23p_borromeanV3 (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem trace_Q23p_borromeanV3 (q : R) (hq : IsUnit q) :
     trace (Q23p * borromeanV3A q) =
-      2 * (q - 1) ^ 3 * (q + 1) ^ 3 * (q ^ 6 + 2) / (9 * q ^ 6) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  simp [Q23p, borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.trace_fin_three]
-  rw [h9]; field_simp; ring
+      2 * (q - 1) ^ 3 * (q + 1) ^ 3 * (q ^ 6 + 2) * Ring.inverse q ^ 6 := by
+  have h := Ring.mul_inverse_cancel q hq
+  simp [Q23p, borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.trace_fin_three,
+    Matrix.mul_apply, Fin.sum_univ_three]
+  grind
 
 /-- On the proton `(2,1)` weight space, the adjacent-crossing electromagnetic trace
 `tr((Q₁₂^{(p)} + Q₂₃^{(p)}) V_p³)` vanishes to fourth order `(q - 1)⁴` at `q = 1`. -/
-theorem trace_QAdjp_borromeanV3 (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem trace_QAdjp_borromeanV3 (q : R) (hq : IsUnit q) :
     trace ((Q12p + Q23p) * borromeanV3A q) =
-      -2 * (q - 1) ^ 4 * (q + 1) ^ 4 * (q ^ 4 + q ^ 2 + 1) / (9 * q ^ 6) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  rw [Matrix.add_mul, Matrix.trace_add,
-      trace_Q12p_borromeanV3 q hq h3, trace_Q23p_borromeanV3 q hq h3]
-  rw [h9]; field_simp; ring
+      -2 * (q - 1) ^ 4 * (q + 1) ^ 4 * (q ^ 4 + q ^ 2 + 1) * Ring.inverse q ^ 6 := by
+  rw [Matrix.add_mul, Matrix.trace_add, trace_Q12p_borromeanV3 q hq, trace_Q23p_borromeanV3 q hq]
+  ring
 
-theorem trace_Q12n_borromeanV3 (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem trace_Q12n_borromeanV3 (q : R) (hq : IsUnit q) :
     trace (Q12n * borromeanV3B q) =
-      (2 * q ^ 12 - 9 * q ^ 10 + 15 * q ^ 8 - 16 * q ^ 6 + 9 * q ^ 4 - 6 * q ^ 2 + 2) /
-        (9 * q ^ 6) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  simp [Q12n, borromeanV3B, borromeanVB, B₁, B₂Inv, Matrix.trace_fin_three]
-  rw [h9]; field_simp; ring
+      (2 * q ^ 12 - 9 * q ^ 10 + 15 * q ^ 8 - 16 * q ^ 6 + 9 * q ^ 4 - 6 * q ^ 2 + 2) *
+        Ring.inverse q ^ 6 := by
+  have h := Ring.mul_inverse_cancel q hq
+  simp [Q12n, borromeanV3B, borromeanVB, B₁, B₂Inv, Matrix.trace_fin_three,
+    Matrix.mul_apply, Fin.sum_univ_three]
+  grind
 
-theorem trace_Q23n_borromeanV3 (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem trace_Q23n_borromeanV3 (q : R) (hq : IsUnit q) :
     trace (Q23n * borromeanV3B q) =
-      (2 * q ^ 12 - 6 * q ^ 10 + 9 * q ^ 8 - 16 * q ^ 6 + 15 * q ^ 4 - 9 * q ^ 2 + 2) /
-        (9 * q ^ 6) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  simp [Q23n, borromeanV3B, borromeanVB, B₁, B₂Inv, Matrix.trace_fin_three]
-  rw [h9]; field_simp; ring
+      (2 * q ^ 12 - 6 * q ^ 10 + 9 * q ^ 8 - 16 * q ^ 6 + 15 * q ^ 4 - 9 * q ^ 2 + 2) *
+        Ring.inverse q ^ 6 := by
+  have h := Ring.mul_inverse_cancel q hq
+  simp [Q23n, borromeanV3B, borromeanVB, B₁, B₂Inv, Matrix.trace_fin_three,
+    Matrix.mul_apply, Fin.sum_univ_three]
+  grind
 
-theorem trace_QAdjn_borromeanV3 (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem trace_QAdjn_borromeanV3 (q : R) (hq : IsUnit q) :
     trace ((Q12n + Q23n) * borromeanV3B q) =
-      (4 * q ^ 12 - 15 * q ^ 10 + 24 * q ^ 8 - 32 * q ^ 6 + 24 * q ^ 4 - 15 * q ^ 2 + 4) /
-        (9 * q ^ 6) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  rw [Matrix.add_mul, Matrix.trace_add,
-      trace_Q12n_borromeanV3 q hq h3, trace_Q23n_borromeanV3 q hq h3]
-  rw [h9]; field_simp; ring
+      (4 * q ^ 12 - 15 * q ^ 10 + 24 * q ^ 8 - 32 * q ^ 6 + 24 * q ^ 4 - 15 * q ^ 2 + 4) *
+        Ring.inverse q ^ 6 := by
+  rw [Matrix.add_mul, Matrix.trace_add, trace_Q12n_borromeanV3 q hq, trace_Q23n_borromeanV3 q hq]
+  ring
 
-theorem trace_QAdj_diff_borromeanV3 (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem trace_QAdj_diff_borromeanV3 (q : R) (hq : IsUnit q) :
     trace ((Q12n + Q23n) * borromeanV3B q) - trace ((Q12p + Q23p) * borromeanV3A q) =
-      (2 * q ^ 12 - 7 * q ^ 10 + 10 * q ^ 8 - 12 * q ^ 6 + 10 * q ^ 4 - 7 * q ^ 2 + 2) /
-        (3 * q ^ 6) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  rw [trace_QAdjn_borromeanV3 q hq h3, trace_QAdjp_borromeanV3 q hq h3]
-  rw [h9]; field_simp; ring
+      3 * (2 * q ^ 12 - 7 * q ^ 10 + 10 * q ^ 8 - 12 * q ^ 6 + 10 * q ^ 4 - 7 * q ^ 2 + 2) *
+        Ring.inverse q ^ 6 := by
+  rw [trace_QAdjn_borromeanV3 q hq, trace_QAdjp_borromeanV3 q hq]
+  ring
 
-/-- Exact decomposition of the neutron adjacent-crossing charge matrix `Q₁₂^{(n)} + Q₂₃^{(n)}`
-into its static scalar `q = 1` component `(-2/9) I₃` (of trace `-2/3`) plus `1/2` of the
-traceless proton adjacent-crossing charge matrix `Q₁₂^{(p)} + Q₂₃^{(p)}`. -/
-theorem QAdjn_eq_static_add_half_QAdjp (h2 : (2 : R) ≠ 0) (h3 : (3 : R) ≠ 0) :
-    (Q12n + Q23n : Matrix (Fin 3) (Fin 3) R) =
-      (-2 / 9 : R) • (1 : Matrix (Fin 3) (Fin 3) R) +
-        (1 / 2 : R) • (Q12p + Q23p : Matrix (Fin 3) (Fin 3) R) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
+/-- Exact decomposition of the neutron adjacent-crossing charge matrix: twice
+`Q₁₂^{(n)} + Q₂₃^{(n)}` is the static scalar `-4` plus the traceless proton matrix
+`Q₁₂^{(p)} + Q₂₃^{(p)}` (in charge units, `Q^{(n)}_adj = (-2/9) I₃ + (1/2) Q^{(p)}_adj`). -/
+theorem two_smul_QAdjn_eq_static_add_QAdjp :
+    (2 : R) • (Q12n + Q23n : Matrix (Fin 3) (Fin 3) R) =
+      (-4 : R) • (1 : Matrix (Fin 3) (Fin 3) R) + (Q12p + Q23p : Matrix (Fin 3) (Fin 3) R) := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Q12n, Q23n, Q12p, Q23p, Matrix.add_apply, Matrix.smul_apply]
-  all_goals (rw [h9]; field_simp; ring)
+    simp [Q12n, Q23n, Q12p, Q23p, Matrix.add_apply, Matrix.smul_apply] <;> ring
 
 /-- Connected fourth-order quantum braid trace on the neutron `(1,2)` weight space:
-subtracting the static scalar `q = 1` Coulomb background `(-2/9) tr(V_n³)` from
+subtracting the static scalar `q = 1` Coulomb background `-2 tr(V_n³)` from
 `tr((Q₁₂^{(n)} + Q₂₃^{(n)}) V_n³)` yields a fourth-order `(q - 1)⁴` polynomial with
 opposite sign and half the `q → 1` amplitude of `trace_QAdjp_borromeanV3`. -/
-theorem trace_QAdjn_borromeanV3_connected (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
-    trace ((Q12n + Q23n) * borromeanV3B q) + (2 / 9 : R) * trace (borromeanV3B q) =
-      (q - 1) ^ 4 * (q + 1) ^ 4 * (2 * q ^ 4 - q ^ 2 + 2) / (9 * q ^ 6) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  rw [trace_QAdjn_borromeanV3 q hq h3, trace_borromeanV3B q hq.isUnit, Ring.inverse_eq_inv]
-  rw [h9]; field_simp; ring
+theorem trace_QAdjn_borromeanV3_connected (q : R) (hq : IsUnit q) :
+    trace ((Q12n + Q23n) * borromeanV3B q) + 2 * trace (borromeanV3B q) =
+      (q - 1) ^ 4 * (q + 1) ^ 4 * (2 * q ^ 4 - q ^ 2 + 2) * Ring.inverse q ^ 6 := by
+  rw [trace_QAdjn_borromeanV3 q hq, trace_borromeanV3B q hq]
+  ring
 
 /-- Connected fourth-order `(n - p)` electromagnetic trace difference on the Borromean
-nucleon `V³ = (σ₁ σ₂⁻¹)³`: both the neutron and proton connected adjacent-crossing traces
-are `O((q - 1)⁴)` with opposite signs, so their difference reinforces with exact `q → 1`
-ratio `(1/2 - (-1)) / 1 = 3/2` relative to the proton connected trace amplitude. -/
-theorem trace_QAdj_connected_diff_borromeanV3 (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
-    (trace ((Q12n + Q23n) * borromeanV3B q) + (2 / 9 : R) * trace (borromeanV3B q)) -
+nucleon `V³ = (σ₁ σ₂⁻¹)³`: both connected adjacent-crossing traces are `O((q - 1)⁴)` with
+opposite signs, so their difference reinforces with exact `q → 1` ratio `3/2`. -/
+theorem trace_QAdj_connected_diff_borromeanV3 (q : R) (hq : IsUnit q) :
+    (trace ((Q12n + Q23n) * borromeanV3B q) + 2 * trace (borromeanV3B q)) -
       trace ((Q12p + Q23p) * borromeanV3A q) =
-      (q - 1) ^ 4 * (q + 1) ^ 4 * (4 * q ^ 4 + q ^ 2 + 4) / (9 * q ^ 6) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  rw [trace_QAdjn_borromeanV3_connected q hq h3, trace_QAdjp_borromeanV3 q hq h3]
-  rw [h9]; field_simp; ring
+      (q - 1) ^ 4 * (q + 1) ^ 4 * (4 * q ^ 4 + q ^ 2 + 4) * Ring.inverse q ^ 6 := by
+  rw [trace_QAdjn_borromeanV3_connected q hq, trace_QAdjp_borromeanV3 q hq]
+  ring
 
 /-- Cyclic crossing-dressing derivative identity across the 3 periods of the Borromean
 proton braid `V_p³ = (A₁ A₂⁻¹)³`: summing a local `(Q₁₂^{(p)}, Q₂₃^{(p)})` insertion over all
@@ -834,113 +817,113 @@ theorem trace_borromeanV3A_six_crossing_sum (q : R) :
     trace (borromeanVA q * (Q12p * A₁ q * A₂Inv q + A₁ q * (Q23p * A₂Inv q)) * borromeanVA q) +
     trace (borromeanVA q * borromeanVA q * (Q12p * A₁ q * A₂Inv q + A₁ q * (Q23p * A₂Inv q))) =
       3 * trace ((Q12p + Q23p) * borromeanV3A q) := by
-  simp [borromeanV3A, borromeanVA, Q12p, Q23p, A₁, A₂Inv, Matrix.trace_fin_three]
+  simp [borromeanV3A, borromeanVA, Q12p, Q23p, A₁, A₂Inv, Matrix.trace_fin_three,
+    Matrix.mul_apply, Fin.sum_univ_three]
   ring
 
 /-- Cyclic crossing-dressing derivative identity across the 3 periods of the Borromean
-neutron braid `V_n³ = (B₁ B₂⁻¹)³`: summing a local `(Q₁₂^{(n)}, Q₂₃^{(n)})` insertion over all
-6 crossings of `V_n³` equals `3 * tr((Q₁₂^{(n)} + Q₂₃^{(n)}) V_n³)`. -/
+neutron braid `V_n³ = (B₁ B₂⁻¹)³`. -/
 theorem trace_borromeanV3B_six_crossing_sum (q : R) :
     trace ((Q12n * B₁ q * B₂Inv q + B₁ q * (Q23n * B₂Inv q)) * borromeanVB q * borromeanVB q) +
     trace (borromeanVB q * (Q12n * B₁ q * B₂Inv q + B₁ q * (Q23n * B₂Inv q)) * borromeanVB q) +
     trace (borromeanVB q * borromeanVB q * (Q12n * B₁ q * B₂Inv q + B₁ q * (Q23n * B₂Inv q))) =
       3 * trace ((Q12n + Q23n) * borromeanV3B q) := by
-  simp [borromeanV3B, borromeanVB, Q12n, Q23n, B₁, B₂Inv, Matrix.trace_fin_three]
+  simp [borromeanV3B, borromeanVB, Q12n, Q23n, B₁, B₂Inv, Matrix.trace_fin_three,
+    Matrix.mul_apply, Fin.sum_univ_three]
   ring
 
-/-- `e_{(3)}` (`FEp`) adjacent-crossing electromagnetic trace on the proton Borromean braid `V_p³`. -/
-theorem trace_FEp_QAdjp_borromeanV3 (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
+/-! ### 8e. Charge Traces on the `e_{(3)}` and `e_{(2,1)}` Sectors -/
+
+/-- `e_{(3)}` (`FEp`) adjacent-crossing electromagnetic trace on the proton Borromean braid. -/
+theorem trace_FEp_QAdjp_borromeanV3 (q : R) (hq : IsUnit q) :
     trace (FEp q * (Q12p + Q23p) * borromeanV3A q) =
-      2 * (q - 1) ^ 2 * (q + 1) ^ 2 / (9 * q ^ 2) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  simp [FEp, Q12p, Q23p, borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.trace_fin_three]
-  rw [h9]; field_simp; ring
+      2 * (q - 1) ^ 2 * (q + 1) ^ 2 * Ring.inverse q ^ 2 := by
+  have h := Ring.mul_inverse_cancel q hq
+  simp [FEp, Q12p, Q23p, borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.trace_fin_three,
+    Matrix.mul_apply, Fin.sum_univ_three]
+  grind
 
-/-- `e_{(3)}` (`EFn`) adjacent-crossing electromagnetic trace on the neutron Borromean braid `V_n³`. -/
-theorem trace_EFn_QAdjn_borromeanV3 (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
+/-- `e_{(3)}` (`EFn`) adjacent-crossing electromagnetic trace on the neutron Borromean braid. -/
+theorem trace_EFn_QAdjn_borromeanV3 (q : R) (hq : IsUnit q) :
     trace (EFn q * (Q12n + Q23n) * borromeanV3B q) =
-      -(q ^ 4 + 4 * q ^ 2 + 1) / (9 * q ^ 2) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  simp [EFn, Q12n, Q23n, borromeanV3B, borromeanVB, B₁, B₂Inv, Matrix.trace_fin_three]
-  rw [h9]; field_simp; ring
+      -(q ^ 4 + 4 * q ^ 2 + 1) * Ring.inverse q ^ 2 := by
+  have h := Ring.mul_inverse_cancel q hq
+  simp [EFn, Q12n, Q23n, borromeanV3B, borromeanVB, B₁, B₂Inv, Matrix.trace_fin_three,
+    Matrix.mul_apply, Fin.sum_univ_three]
+  grind
 
-/-- `e_{(2,1)}`-projected adjacent-crossing electromagnetic trace on the proton Borromean braid `V_p³`. -/
-theorem trace_e21p_QAdjp_borromeanV3 (q : R) (hq : q ≠ 0) (hq3 : qInt3 q ≠ 0) (h3 : (3 : R) ≠ 0) :
+/-- `e_{(2,1)}`-projected adjacent-crossing electromagnetic trace on the proton Borromean
+braid `V_p³`. -/
+theorem trace_e21p_QAdjp_borromeanV3 (q : R) (hq : IsUnit q) (hq3 : IsUnit (qInt3 q)) :
     trace (e21p q * (Q12p + Q23p) * borromeanV3A q) =
-      -2 * (q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 12 - q ^ 6 + 1) /
-        (9 * q ^ 6 * (q ^ 4 + q ^ 2 + 1)) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  have hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0 := (isUnit_q4_add_q2_add_one q hq.isUnit hq3.isUnit).ne_zero
+      -2 * (q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 12 - q ^ 6 + 1) *
+        Ring.inverse q ^ 6 * Ring.inverse (q ^ 4 + q ^ 2 + 1) := by
+  have h := Ring.mul_inverse_cancel q hq
+  have hD := Ring.mul_inverse_cancel _ (isUnit_q4_add_q2_add_one q hq hq3)
   rw [e21p, e3p, Matrix.sub_mul, Matrix.sub_mul, Matrix.one_mul,
       Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_sub, Matrix.trace_smul, smul_eq_mul,
-      trace_QAdjp_borromeanV3 q hq h3, trace_FEp_QAdjp_borromeanV3 q hq h3,
-      qInt3_inverse_eq q hq.isUnit, Ring.inverse_eq_inv]
-  generalize hD_eq : q ^ 4 + q ^ 2 + 1 = D at hq4 ⊢
-  rw [h9]; field_simp
-  subst hD_eq; ring
+      trace_QAdjp_borromeanV3 q hq, trace_FEp_QAdjp_borromeanV3 q hq, qInt3_inverse_eq q hq]
+  grind
 
-/-- `e_{(2,1)}`-projected adjacent-crossing electromagnetic trace on the neutron Borromean braid `V_n³`. -/
-theorem trace_e21n_QAdjn_borromeanV3 (q : R) (hq : q ≠ 0) (hq3 : qInt3 q ≠ 0) (h3 : (3 : R) ≠ 0) :
+/-- `e_{(2,1)}`-projected adjacent-crossing electromagnetic trace on the neutron Borromean
+braid `V_n³`. -/
+theorem trace_e21n_QAdjn_borromeanV3 (q : R) (hq : IsUnit q) (hq3 : IsUnit (qInt3 q)) :
     trace (e21n q * (Q12n + Q23n) * borromeanV3B q) =
       (4 * q ^ 16 - 11 * q ^ 14 + 13 * q ^ 12 - 22 * q ^ 10 + 20 * q ^ 8 - 22 * q ^ 6 +
-        13 * q ^ 4 - 11 * q ^ 2 + 4) / (9 * q ^ 6 * (q ^ 4 + q ^ 2 + 1)) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  have hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0 := (isUnit_q4_add_q2_add_one q hq.isUnit hq3.isUnit).ne_zero
+        13 * q ^ 4 - 11 * q ^ 2 + 4) * Ring.inverse q ^ 6 * Ring.inverse (q ^ 4 + q ^ 2 + 1) := by
+  have h := Ring.mul_inverse_cancel q hq
+  have hD := Ring.mul_inverse_cancel _ (isUnit_q4_add_q2_add_one q hq hq3)
   rw [e21n, e3n, Matrix.sub_mul, Matrix.sub_mul, Matrix.one_mul,
       Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_sub, Matrix.trace_smul, smul_eq_mul,
-      trace_QAdjn_borromeanV3 q hq h3, trace_EFn_QAdjn_borromeanV3 q hq h3,
-      qInt3_inverse_eq q hq.isUnit, Ring.inverse_eq_inv]
-  generalize hD_eq : q ^ 4 + q ^ 2 + 1 = D at hq4 ⊢
-  rw [h9]; field_simp
-  subst hD_eq; ring
+      trace_QAdjn_borromeanV3 q hq, trace_EFn_QAdjn_borromeanV3 q hq, qInt3_inverse_eq q hq]
+  grind
 
 /-- `e_{(2,1)}`-projected `(n - p)` adjacent-crossing electromagnetic trace difference on the
 Borromean nucleon braid `V³`. -/
-theorem trace_e21_QAdj_diff_borromeanV3 (q : R) (hq : q ≠ 0) (hq3 : qInt3 q ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem trace_e21_QAdj_diff_borromeanV3 (q : R) (hq : IsUnit q) (hq3 : IsUnit (qInt3 q)) :
     trace (e21n q * (Q12n + Q23n) * borromeanV3B q) -
       trace (e21p q * (Q12p + Q23p) * borromeanV3A q) =
-      (2 * q ^ 16 - 5 * q ^ 14 + 5 * q ^ 12 - 8 * q ^ 10 + 8 * q ^ 8 - 8 * q ^ 6 +
-        5 * q ^ 4 - 5 * q ^ 2 + 2) / (3 * q ^ 6 * (q ^ 4 + q ^ 2 + 1)) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  have hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0 := (isUnit_q4_add_q2_add_one q hq.isUnit hq3.isUnit).ne_zero
-  rw [trace_e21n_QAdjn_borromeanV3 q hq hq3 h3, trace_e21p_QAdjp_borromeanV3 q hq hq3 h3]
-  generalize hD_eq : q ^ 4 + q ^ 2 + 1 = D at hq4 ⊢
-  rw [h9]; field_simp
-  subst hD_eq; ring
+      3 * (2 * q ^ 16 - 5 * q ^ 14 + 5 * q ^ 12 - 8 * q ^ 10 + 8 * q ^ 8 - 8 * q ^ 6 +
+        5 * q ^ 4 - 5 * q ^ 2 + 2) * Ring.inverse q ^ 6 * Ring.inverse (q ^ 4 + q ^ 2 + 1) := by
+  rw [trace_e21n_QAdjn_borromeanV3 q hq hq3, trace_e21p_QAdjp_borromeanV3 q hq hq3]
+  ring
 
-/-- In particular, `(Q₁₂^{(p)} + Q₂₃^{(p)})` has identical traces against `L₋ = A₂ A₁` and `L₊ = A₁ A₂`. -/
+/-! ### 8f. Charge Traces on the Normal-Form Words and on a Single Switched Step -/
+
+/-- `(Q₁₂^{(p)} + Q₂₃^{(p)})` has identical traces against `L₋ = A₂ A₁` and `L₊ = A₁ A₂`. -/
 theorem trace_QAdjp_LminusA_eq_LplusA (q : R) :
     trace ((Q12p + Q23p) * (A₂ q * A₁ q)) =
       trace ((Q12p + Q23p) * (A₁ q * A₂ q)) := by
-  simp [Q12p, Q23p, A₁, A₂, Matrix.trace_fin_three]
-  left; ring
+  simp [Q12p, Q23p, A₁, A₂, Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
+  ring
 
-/-- And `(Q₁₂^{(n)} + Q₂₃^{(n)})` has identical traces against `L₋ = B₂ B₁` and `L₊ = B₁ B₂`. -/
+/-- `(Q₁₂^{(n)} + Q₂₃^{(n)})` has identical traces against `L₋ = B₂ B₁` and `L₊ = B₁ B₂`. -/
 theorem trace_QAdjn_LminusB_eq_LplusB (q : R) :
     trace ((Q12n + Q23n) * (B₂ q * B₁ q)) =
       trace ((Q12n + Q23n) * (B₁ q * B₂ q)) := by
-  simp [Q12n, Q23n, B₁, B₂, Matrix.trace_fin_three]
-  left; ring
+  simp [Q12n, Q23n, B₁, B₂, Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
+  ring
 
 /-- On a single switched-photon fourth term `V_p = A₁ A₂⁻¹`, the proton adjacent-charge trace
-is strictly `O(h²)`: `tr((Q₁₂^{(p)} + Q₂₃^{(p)}) V_p) = -2(q - 1)²(q + 1)² / (9 q²)`. -/
-theorem trace_QAdjp_borromeanVA (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
-    trace ((Q12p + Q23p) * borromeanVA q) =
-      -2 * (q - 1) ^ 2 * (q + 1) ^ 2 / (9 * q ^ 2) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  simp [Q12p, Q23p, borromeanVA, A₁, A₂Inv, Matrix.trace_fin_three]
-  rw [h9]; field_simp; ring
+is strictly `O(h²)`: `tr((Q₁₂^{(p)} + Q₂₃^{(p)}) V_p) = -2(q - 1)²(q + 1)² q⁻²`. -/
+theorem trace_QAdjp_borromeanVA (q : R) (hq : IsUnit q) :
+    trace ((Q12p + Q23p) * borromeanVA q) = -2 * (q - 1) ^ 2 * (q + 1) ^ 2 * Ring.inverse q ^ 2 := by
+  have h := Ring.mul_inverse_cancel q hq
+  simp [Q12p, Q23p, borromeanVA, A₁, A₂Inv, Matrix.trace_fin_three, Matrix.mul_apply,
+    Fin.sum_univ_three]
+  grind
 
-/-- On a single switched-photon fourth term `V_n = B₁ B₂⁻¹`, the connected neutron adjacent-charge
-trace has the exact opposite sign `O(h²)`:
-`tr((Q₁₂^{(n)} + Q₂₃^{(n)}) V_n) + (2/9) tr(V_n) = +2(q - 1)²(q + 1)² / (9 q²)`. -/
-theorem trace_QAdjn_borromeanVB_connected (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
-    trace ((Q12n + Q23n) * borromeanVB q) + (2 / 9 : R) * trace (borromeanVB q) =
-      2 * (q - 1) ^ 2 * (q + 1) ^ 2 / (9 * q ^ 2) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
-  simp [Q12n, Q23n, borromeanVB, B₁, B₂Inv, Matrix.trace_fin_three]
-  rw [h9]; field_simp; ring
+/-- On a single switched-photon fourth term `V_n = B₁ B₂⁻¹`, the connected neutron
+adjacent-charge trace has the exact opposite sign `O(h²)`:
+`tr((Q₁₂^{(n)} + Q₂₃^{(n)}) V_n) + 2 tr(V_n) = +2(q - 1)²(q + 1)² q⁻²`. -/
+theorem trace_QAdjn_borromeanVB_connected (q : R) (hq : IsUnit q) :
+    trace ((Q12n + Q23n) * borromeanVB q) + 2 * trace (borromeanVB q) =
+      2 * (q - 1) ^ 2 * (q + 1) ^ 2 * Ring.inverse q ^ 2 := by
+  have h := Ring.mul_inverse_cancel q hq
+  simp [Q12n, Q23n, borromeanVB, B₁, B₂Inv, Matrix.trace_fin_three, Matrix.mul_apply,
+    Fin.sum_univ_three]
+  grind
 
-end ChargeField
+end Charges
 
 end QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm

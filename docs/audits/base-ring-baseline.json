@@ -2055,15 +2055,11 @@
   },
   "QOU/BraidsAndKnots/NucleonQEDCovariance.lean": {
    "field-class": 1,
-   "field-tactic": 20
+   "field-tactic": 16
   },
   "QOU/BraidsAndKnots/NucleonWeightSpaceQTrace.lean": {
    "field-class": 1,
    "field-tactic": 8
-  },
-  "QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean": {
-   "field-class": 1,
-   "field-tactic": 29
   },
   "QOU/BraidsAndKnots/PhotonWeightsForcedProton.lean": {
    "field-class": 1,
@@ -2327,7 +2323,7 @@
   },
   "QOU/Confinement/NucleonPhotonColourWeights.lean": {
    "field-class": 2,
-   "field-tactic": 4
+   "field-tactic": 3
   },
   "QOU/Confinement/NucleonStateWeightedSelection.lean": {
    "field-class": 2,
@@ -2342,7 +2338,7 @@
   },
   "QOU/Confinement/PairwiseChargeEnergyBeta.lean": {
    "field-class": 2,
-   "field-tactic": 19
+   "field-tactic": 11
   },
   "QOU/Confinement/PhotonPairNormalForm.lean": {
    "field-class": 1,
