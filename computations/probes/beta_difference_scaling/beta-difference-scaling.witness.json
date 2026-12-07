@@ -1,5 +1,5 @@
 {
- "description": "Beta- Q difference-then-scale diagnostic (scope a; prereg PREREGISTRATION.md)",
+ "description": "Beta- Q difference-then-scale diagnostic (scope a; prereg PREREGISTRATION.md); exact rational arithmetic",
  "q0Anchor": "proton",
  "checks": {
   "n_is_1009": true
@@ -22,7 +22,7 @@
     "T4_median_relQ_err_raw": "0.64205",
     "T4_with_band_k_oracle": "0.39332",
     "T4_decoy_shuffled_k": "0.7559",
-    "T5_sign_flip_fraction": "0.13513513513513514"
+    "T5_sign_flip_fraction": "0.13514"
    },
    "20-59": {
     "n": 180,
@@ -38,7 +38,7 @@
     "T4_median_relQ_err_raw": "0.78956",
     "T4_with_band_k_oracle": "1.421",
     "T4_decoy_shuffled_k": "1.1077",
-    "T5_sign_flip_fraction": "0.2722222222222222"
+    "T5_sign_flip_fraction": "0.27222"
    },
    "60-149": {
     "n": 493,
@@ -54,7 +54,7 @@
     "T4_median_relQ_err_raw": "1.1022",
     "T4_with_band_k_oracle": "3.0166",
     "T4_decoy_shuffled_k": "1.2224",
-    "T5_sign_flip_fraction": "0.6044624746450304"
+    "T5_sign_flip_fraction": "0.60446"
    },
    "150-399": {
     "n": 299,
@@ -70,7 +70,7 @@
     "T4_median_relQ_err_raw": "2.9702",
     "T4_with_band_k_oracle": "1.3722",
     "T4_decoy_shuffled_k": "0.9257",
-    "T5_sign_flip_fraction": "0.6555183946488294"
+    "T5_sign_flip_fraction": "0.65552"
    }
   }
  }

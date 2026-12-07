@@ -1,5 +1,5 @@
 {
- "description": "T6 asymmetry-slope regression of dB, model vs AME (diagnostic, scope a)",
+ "description": "T6 asymmetry-slope regression of dB, model (B_3d_cas_MeV) vs AME (diagnostic, scope a); exact rational arithmetic",
  "q0Anchor": "proton",
  "checks": {
   "four_bands": true
