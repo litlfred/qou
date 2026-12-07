@@ -1,4 +1,4 @@
-**Conditional on [the Borromean-quark conjecture](#conj:borromean-quark).** Let $\mathcal{A}(Z, N)$ be a :refterm[stable atom]{#stable-atom} with :refterm[electron]{#electron-knot} configuration occupying shells $S_1, \ldots, S_k$. The complete decomposition
+**Conditional on [the Borromean quark model](#def:borromean-quark).** Let $\mathcal{A}(Z, N)$ be a :refterm[stable atom]{#stable-atom} with :refterm[electron]{#electron-knot} configuration occupying shells $S_1, \ldots, S_k$. The complete decomposition
 $$
   V^{\otimes n} \cong \bigoplus_{\lambda \vdash n,\, \ell(\lambda) \leq 2} V_\lambda \otimes S_\lambda
 $$

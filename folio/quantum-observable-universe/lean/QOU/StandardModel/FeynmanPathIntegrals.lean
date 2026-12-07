@@ -263,10 +263,10 @@ theorem jones_trace_generator_at_one
     (markov : PathIntegrals.MarkovTrace)
     -- At q = 1, T² = 1 for each generator
     (hT_sq : ∀ (i : Fin (markov.hecke.n - 1)),
-      markov.hecke.mul (markov.hecke.T i) (markov.hecke.T i) = markov.hecke.one)
+      markov.hecke.T i * markov.hecke.T i = 1)
     (i : Fin (markov.hecke.n - 1)) :
-    markov.tr (markov.hecke.mul (markov.hecke.T i) (markov.hecke.T i))
-    = markov.tr markov.hecke.one := by
+    markov.tr (markov.hecke.T i * markov.hecke.T i)
+    = markov.tr 1 := by
   rw [hT_sq]
 
 /-- The q-energy reduces to the classical action at q = 1:
@@ -285,8 +285,9 @@ theorem q_energy_classical_limit (action rot trans h_q : ℝ) (hq1 : h_q = 0) :
 structure ClassicalLimitDegeneration where
   /-- Number of strands. -/
   n : ℕ
-  /-- The Hecke algebra at generic q. -/
-  hecke_q : PathIntegrals.HeckeAlgebra
+  /-- The Hecke parameter at generic q; the algebra is `hecke_q.carrier`
+      (`QOU.SchurWeyl.Hecke ℝ q q⁻¹ (n − 1)`). -/
+  hecke_q : PathIntegrals.GenericHeckeParameter
   /-- Consistency: same n. -/
   n_eq : hecke_q.n = n
   /-- (1) At q = 1, T² = 1 (symmetric group relation).  The index ranges
@@ -294,7 +295,7 @@ structure ClassicalLimitDegeneration where
   symmetric_degeneration :
     hecke_q.q = 1 →
     ∀ (i : Fin (hecke_q.n - 1)),
-    hecke_q.mul (hecke_q.T i) (hecke_q.T i) = hecke_q.one
+    hecke_q.T i * hecke_q.T i = 1
   /-- (2) ℏ_q = 1 - q⁻¹ → 0 as q → 1. -/
   planck_limit : ∀ (ε : ℝ), 0 < ε →
     ∃ (δ : ℝ), 0 < δ ∧ ∀ (q : ℝ),
