@@ -1,0 +1,51 @@
+unserer Fundamentalaufgaben. 109
+
+und, indem wir sodann zu (33) übergehen, ergibt sich die definitive
+Formel:
+
+(40) Ile -W)= u [*- 3:(1— Z) m +28.32.5.7:.m’n
+
+Auer 3°. vo-ammen. 31.5: m’n®
+
+—Z
+anrre re 58:.7— 31: Zymint — 2°.3° (3. 7+2-11- :Zym’n®
+a= 28
+_ 39.58: 7— 13: Z)mtn® + 2'.3°.5(3— 27) m’n’
+a-2%
+_ 3:5(@—11-Z)m? m®+3°:58—%-Zymn
+(1 — 2)
+8: 11—3°.7.24+ 2°: 3%. Z2 m!
+ee a
+
+$ 15. Die einfachste Resolvente vom sechsten Grade.
+
+. Zum Abschlusse dieses Kapitels und namentlich zu dem Zwecke,
+um später unsere eigenen Entwickelungen mit den früheren Unter-
+suchungen anderer Mathematiker in einfache Verbindung zu setzen,
+betrachten wir nun noch die einfachste Resolvente sechsten Grades
+der Ikosaedergleichung, und zwar wollen wir zu dem Zwecke sofort
+die invariantentheoretische Methode benutzen*).
+
+Unter den 6 hier in Betracht kommenden Diedergruppen von
+jedesmal 10 Drehungen greifen wir diejenige heraus, deren Hauptaxe
+die beiden Punkte z2= 0, oo verbindet. Die niedrigste bei den ent-
+sprechenden homogenen Substitutionen völlig ungeändert bleibende
+Form ist, wie wir von früher wissen, das Quadrat von £,2,. Wir werden
+also zuvörderst die Gleichung sechsten Grades berechnen, der dieses
+Quadrat oder vielmehr die Grösse:
+
+(41) Io = BER
+genügt, wo der Zahlenfactor 5 aus Zweckmässigkeitsgründen beigefügt
+und dem @ der Index oo ertheilt worden ist, um die Benennungen
+9,(=0, 1, 2, 3, 4 [mod. 5]) für die entsprechenden Ausdrücke
+übrig zu haben, welche den übrigen 5 Ikosaederdiagonalen entsprechen.
+Indem wir die homogenen Ikosaedersubstitutionen, welche 7/5” ent-
+sprechen, auf 9, in Anwendung bringen, finden wir für diese 9,:
+(42) (et Ia2 a)”
+
+Sei jetzt die Gleichung sechsten Grades, der die p genügen:
+
+Pa Ze 2 er ar 2 Er 2 ud
+
+*) Man vergl. etwa wieder Annalen XII, pag. 517, 518.
+

@@ -1,0 +1,48 @@
+und die Gruppentheorie. 9
+
+mit einander vertauschbar sind. Daher ist jede einzelne Drehung, sowie
+jede Untergruppe, die man aus einzelnen Drehungen zusammensetzen
+kann, nur mit sich selber gleichberechtigt. Ob aber solche Unter-
+gruppen existiren, hängt vom Charakter der Zahl n ab. Ist n Prim-
+zahl, so ist die Existenz einer eigentlichen Untergruppe von vornherein
+ausgeschlossen (weil ihr Grad ein Theiler von n sein müsste); ist »
+zusammengesetzt, so giebt es jedem Theiler von » entsprechend eine
+und nur eine Untergruppe, deren Grad gleich diesem Theiler ist*).
+Wir werden eine Zerlegung unserer Gruppe erhalten, wenn wir zunächst
+die Untergruppe aufsuchen, die in diesem Sinne einem möglichst um-
+fassenden in n enthaltenen Theiler entspricht, und dann die so er-
+haltene Untergruppe in demselben Sinne weiter behandeln. ;
+
+Wollen wir gleich hier den Begriff des Isomorphismus einüben,
+so bemerken wir, dass unsere Gruppe mit dem Inbegriff der „eyelischen“
+Vertauschungen von irgend » in bestimmter Reihenfolge genommenen
+Elementen: i
+
+(a a Ay mn)
+holoedrisch isomorph ist. In der That können wir die bezeichneten
+Vertauschungen den bisher Detrachteten Drehungen in einfachster Weise
+geometrisch zuordnen. Wir-haben nur die » Punkte zu construiren:
+LLyaR U ER PER EEE EEE n—1,
+
+die aus einem beliebig gegebenen Punkte a, durch unsere Drehungen
+hervorgehen, und nun 'zuzusehen, wie diese Punkte ihrerseits sich bei
+den Drehungen permutiren.
+
+Es ist überflüssig, bei so augenscheinlichen Dingen noch länger
+zu verweilen. Wir mussten sie anführen, weil die eyelischen Gruppen
+so zu sagen die Elemente sind, aus denen sich alle anderen aufbauen.
+
+& 4. Die Gruppe der Diederdrehungen.
+
+Indem ich mich jetzt zur Configuration des Dieders wende, bitte
+ich den Leser, sich hier und bei den parallellaufenden Entwickelungen
+der folgenden Paragraphen zugehörige Zeichnungen anfertigen zu wollen
+oder sich geradezu an einem leicht zu verschaffenden Modelle die in
+Betracht kommenden Verhältnisse zu überlegen. Denn es handelt sich
+um durchaus conerete Dinge, welche vermittelst der genannten Hülfs-
+mittel jedesmal leicht erfasst werden, aber ohne dieselben der Vor-
+. stellung gelegentlich Schwierigkeiten bereiten können: Auch würde
+
+*) Ich gebe diese und ähnliche Behauptungen im Texte ohne Beweis, weil
+sie dem Leser entweder ohnehin geläufig sein werden oder ihm doch bei ruhigem
+Nachdenken ohne Weiteres einleuchten müssen.

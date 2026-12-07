@@ -1,0 +1,47 @@
+II, 2. Geometrische Interpretation. 163
+
+Die hiermit bezeichnete geometrische Deutung gewinnt erst da-
+durch ihre Eigenart, dass wir die verschiedenen Anordnungen in Be-
+tracht ziehen, die man den Wurzeln & ertheilen kann. Ein und
+derselben Gleichung fünften Grades entsprechen in diesem Sinne zu-
+vörderst 120, im Allgemeinen verschiedene Raumpunkte, die nur zu-
+sammengenommen bekannt sind: die Auflösung der Gleichung wird
+eben darin bestehen, dass wir die Mittel angeben, um unter den 120
+solchergestalt eingeführten Punkten den einzelnen herauszugreifen.
+
+Die in Rede stehenden Raumpunkte sind natürlich geometrisch
+nicht unabhängig. Eine beliebige Vertauschung der Pentaedercoordi-
+naten, z. B. diejenige, welche &; durch &; ersetzt, kann geometrisch
+als eine Transformation des ganzen Raumes, nämlich als diejenige
+Collineation desselben gedeutet werden, welche der Formel
+(3) =
+entspricht. Die 120 Collineationen, welche in diesem Sinne den 120
+Vertauschungen der x correspondiren, sind geometrisch augenschein-
+lich dadurch definirt, dass sie alle das der Coordinatenbestimmung zu
+Grunde liegende Pentaeder in sich überführen. Offenbar ist der geometri-
+sche Zusammenhang der jedesmal vereinigten 120 Raumpunkte eben
+der, dass sie alle aus einem derselben vermöge der genannten Colli-
+neationen hervorgehen.
+
+Ich habe diese Grundbegriffe hier gleich unter Beschränkung auf
+die Gleichungen fünften Grades entwickelt. Inzwischen ist diese Be-
+schränkung durchaus keine wesentliche: eine ganz entsprechende Art
+der geometrischen Deutung ist bei Gleichungen n'"® Grades möglich,
+sofern wir nur den projectiven Raum von (n — 2) Dimensionen zu
+Grunde legen, also bei Gleichungen vierten Grades die Ebene, bei
+Gleichungen dritten Grades die gerade Linie. Wir können dabei sogar
+dem Galois’schen Affeet der Gleichungen Rechnung tragen, indem wir
+statt der überhaupt möglichen Vertauschungen der n Wurzeln und
+der ihnen entsprechenden Collineationen nur eine Untergruppe der-
+selben in Betracht ziehen. Wir haben im Folgenden nicht nöthig,
+den Gegenstand gleich unter so allgemeinen Voraussetzungen zu be-
+handeln. Immerhin möchte ich schon hier auf die durchaus ähnliche
+geometrische Deutung aufmerksam machen, welche wir im zweitfol-
+genden Kapitel bei Untersuchung des dort zur Discussion stehenden
+Formenproblems benutzen werden.
+direction [Paris, 1869]. Das Pentaedercoordinatensystem insbesondere ist wohl
+zuerst von Hamilton bei Untersuchung der geometrischen Netze von Möbius, die
+
+man aus fünf Raumpunkten ableiten kann, gebraucht worden; siehe Hamilton’s
+
+Elements of Quaternions (Dublin, 1866), pag. 57-77. u

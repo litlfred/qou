@@ -1,0 +1,51 @@
+186 II, 3. Theorie der Hauptgleichungen.
+
+können wir Zähler und Nenner von A durch Hinzufügen beliebiger
+Multipla von &y (welches identisch = 0 ist) modifieiren. In beiderlei
+Hinsicht wollen wir bestimmte Verabredung treffen.
+
+Bei jeder linearen Substitution von A oder u bleiben zwei Werthe
+der Veränderlichen, d. h. zwei Erzeugende der ersten resp. zweiten
+Art fest. Wir betrachten nun insbesondere die Operation $ und
+legen eine der beiden bei ihr festbleibenden Erzeugenden zweiter Art bei
+
+Einführung von A zw Grunde. Sei A in dieser Voraussetzung = 7 ’
+
+wo », q zwei lineare Functionen der y bedeuten. Indem wir inner-
+halb 9, q diejenige Vertauschung der y vornehmen, die ebenfalls
+durch $ indieirt ist, entstehen p’, q’. Hier haben pP =0, ’—=0
+nach Voraussetzung dieselbe Gerade gemein, wie p=(0,q=0; es
+ist also für beliebige y:
+
+vP=ap+bg+m.2y,
+=opH+tdg+tn:2Y.
+Aber 7- A soll der Formel (7) entsprechend für alle Punkte der
+
+Hauptfläche gleich eA sein, und die Punkte der Hauptfläche sind durch
+keinerlei lineare Relation zwischen den Coordinaten von den übrigen
+Raumpunkten verschieden. Daher verwandeln sich vorstehende Glei-
+chungen nothwendig in die einfacheren:
+
+pP =edp+m:2y,
+
+= d.gy+tn:2y,
+wo d, m, n zuvörderst unbekannt sind. Wir können diese Gleichungen
+folgendermassen umsetzen:
+
+dr ee 7 2y= 2d(p+ 7” 2),
++ ar 2y= dlg+ Zt: 29)
+
+Jetzt werden wir, unbeschadet der Gleichung . die hier auf-
+
+tretenden Ausdrücke »-+ ST -2y, q+ Pi ,2y kurz mit
+
+?, q bezeichnen dürfen. Dann haben wir einfach:
+©) | Fe
+
+‚
+
+‘= d.g
+Das Resultat unserer Ueberlegung ist hiermit dieses: wir können, und
+zwar noch auf zwei Weisen (da eine von zwei Erzeugenden zweiter
+
+Art ausgewählt werden musste), unser A derart — ri setzen, dass nach

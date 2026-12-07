@@ -1,0 +1,50 @@
+1,5. Allgemeine 'Theoreme und Gesichtspunkte. 115
+
+sich ansschliessenden Fragen in den folgenden Paragraphen natürlich
+in keiner Weise genauer eingehen. Meine Darstellung soll nur so weit
+führen, dass die Stellung der einfachsten Funetionsclasse unter den
+übrigen, nämlich der elliptischen Modulfunctionen, klar begriffen wird.
+Es knüpft sich daran der Nachweis ($ 7, 8), dass die Gleichungen des
+Tetraeders, Oktaeders und Ikosaeders sich in ähnlicher Weise durch
+elliptische Modulfunetionen lösen lassen, wie etwa eine binomische
+Gleichung durch Logarithmen, eine cubische Gleichung (und auch die
+allgemeine Gleichung des Dieders) durch trigonometrische Functionen,
+— und diesen Nachweis wollte ich in seinen allgemeinen Zügen
+bringen, weil er einen derjenigen Punkte bezeichnet, auf welche sich
+in der Theorie der Gleichungen, und insbesondere der Gleichungen
+fünften Grades, das Interesse der Mathematiker nachhaltig con-
+centrirt hat.
+
+Offenbar können wir die beiden hiermit angedeuteten Verall-
+gemeinerungen auch verbinden: wir können transcendente Functionen
+mehrerer Variabler mit unendlich vielen linearen Transformationen in
+sich selbst studiren®*). Aber wichtiger sind für uns hier wohl die
+Betrachtungen, die ich in $ 9 entwickele, denen zufolge zwischen den
+beiderlei Verallgemeinerungen überhaupt kein durchgreifender Unter-
+schied besteht. Hierdurch werden die Perspectiven, zu denen in $5
+bereits die Betrachtung der endlichen Gruppen geführt hat, so zu sagen
+ins Unbegrenzte erweitert.
+
+$ 2. Bestimmung aller endlichen Gruppen linearer Substitutionen
+einer Veränderlichen.
+
+Die Aufgabe, alle möglichen endlichen Gruppen linearer Sub-
+stitutionen einer Veränderlichen zu bestimmen, ist auf verschiedene
+Weisen behandelt werden. An meine anfängliche geometrische Me-
+thode**) schliesst sich die analytische des Hrn. Gordan”**), sodann
+
+Annalen und in den Bänden 1 und 2 der Acta Mathematica (1881—1883). Ueberdies
+wolle man meinen Aufsatz in Bd. XXI der Mathematischen Annalen (1882) zu
+Rathe ziehen: Neue Beiträge zur Riemann’schen Functionentheorie; es ist dort
+namentlich auch die Literatur des Gegenstandes ausführlich angegeben und be-
+sprochen.
+
+- *) In dieser Richtung bewegen sich die neuesten Untersuchungen von Hrn.
+Picard, man vergl. Comptes Rendus... 1882, 83, sowie ‚Acta Mathematica Bd. I, II.
+
+®=#) Sitzungsberichte der Erlanger physikalisch-medicinischen Gesellschaft vom
+Juli 1874, Mathematische Annalen, Bd. 9 (1875). . .
+
+###) Ueber endliche Gruppen linearer Substitutionen einer Veränderlichen, Math.
+
+Annalen Bd. XII (1877). g*

@@ -1,0 +1,50 @@
+unserer Fundamentalaufgaben. 101
+
+Was diese Multiplieitäten angeht, so bemerke man, dass % (r) = 0,
+dem Terme 7° (z) der Ikosaedergleichung entsprechend, die in Be-
+tracht kommenden Punkte sämmtlich doppeltzählend darstellen muss.
+Der lineare Factor aber, der in den 6 Oktaederecken verschwindet,
+wird ohnehin doppelt gleich Null: er darf also in y (r) nur einfach zählend
+enthalten sein. Andererseits werden aus demselben Grunde die beiden
+anderen Linearfactoren, welche je in 12 verschiedenen Punkten und
+also nur je einfach verschwinden, in % doppelt auftreten müssen. Es
+stimmt dies damit überein, dass der eine in y (r) vorhandene Linear-
+factor fünffach zu nehmen ist. — Wir betrachten endlich die Punkte
+p(r)=0 oder H=0. Unter ihnen finden sich, wie wir von früher
+her wissen, die 8 Ecken des zur Tetraedergruppe gehörigen Würfels W.
+Dieselben zerlegen sich der Tetraedergruppe gegenüber in zweimal 4
+zusammengeordnete Punkte, deren jeder bei 3 Tetraederdrehungen fest
+bleibt. Wir haben überdies noch 12 Punkte von H=0, welche den
+12 Tetraederdrehungen gegenüber eine einzige Gruppe bilden. Daher
+schliessen wir, dass p (r) nur drei verschiedene Lincarfactoren besitzt,
+von denen die zwei, welche W = 0 entsprechen, je einfach, der dritte aber
+im Cubus auftritt.
+
+Fassen wir zusammen, so haben wir ein Resultat erreicht, das
+sich ausdrückt, indem wir Formel (17) durch folgende ersetzen:
+
+(18) Z:Z—1:1l=e (r— ao) (r? — Br +9)
+:ce (r 6) fr — er +8
+ce’ (r— m),
+unter @, ß, 9, ...., 6, c', ce” noch unbekannte Constante verstanden.
+
+Die Bestimmung dieser Constanten ist nur dann ein determinirtes
+Problem, wenn wir vorher r in unzweideutiger Weise definirt haben.
+Es sollte r eine der dreifach unendlich vielen rationalen Punctionen
+zwölften Grades sein, welche bei den Drehungen der Tetraedergruppe
+
+BAR e
+ungeändert bleiben. Wir wollen jetzt insbesondere r = F setzen, unter £
+
+(wie schon oben) die zur Tetraedergruppe gehörige Oktaederform ver-
+standen. Dabei soll t so gewählt sein, dass es, nach Potenzen von
+2), 2, geordnet, mit dem Terme + z,° anhebt und überhaupt reelle
+Coefficienten hat*). Dann ist die nächste Folge, dass in (18) ce" (r—n)?
+
+*) Beiden Forderungen kann genügt werden, wie ein Blick auf die Figur
+zeigt. Denn einmal enthält jedes der 5 beim Ikosaeder auftretenden Oktaeder
+eiren Term mit z$, weil keines einen Eckpunkt in „= 0 hat, und andererseits
+befindet sich unter diesen Oktaedern eines, welches den Meridian der reellen
+
+Zahlen zum Symmetriekreise hat.
+

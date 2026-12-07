@@ -1,0 +1,46 @@
+II, 3. Theorie der Hauptgleichungen. 201
+
+MR+M/f
+1a, '+1 Ya u HA, ( 26, +39 +),
+FRA a + Ma u) +,
+. MR—- Mh" +,
+sowie:
+= AB + A, — wu + 3uu,®) +,
+a’ (2 + 20°) + AR, (0) +,
+ya (m + 20’ + eu) +4, (0) + >>,
+
+at = Au u,* + AA A,u ug‘ + .,
+
+P— — A + 3A Ru +: >
+ey=— 1a + u‘) +1''4,(u, "u, +10u,°u,° um) +
+eV=—itu®w, +
+
+Aus diesen Werthen lesen wir nun ohme Weiteres ab:
+MR+Mf=11e’ß +2py — a",
+
+n KR aß +ußr,
+M,f — M,f, = aV,
+und also schliesslich:
+(1e’ß + 2?y — ey?) — aV
+(57) [Er ET,
+
+was genau der oben in Formel (38) mitgetheilte Werth ist.
+
+In derselben Weise könnten wir jetzt natürlich auch noch %, und
+Z, berechnen: die betreffenden Rechungen würden nur etwas umständ-
+"licher werden, weil es sich bei ihnen um Bildungen höheren Grades
+in den A, u handelt. Man wird diese Rechnungen, wie immer in ähn-
+lichen Fällen, durch zweckmässige Reduetionsprincipien in eine grössere
+Zahl kleinerer Schritte zerlegen können (vergl. die Gordan’sche Arbeit).
+Wir gehen hierauf nicht näher ein, da wir in $ 5 für n,, Z, ja doch
+sehon einfache Formeln erhalten haben, und das Princip der Gordan-
+schen Berechnungsweise an dem Beispiele von m, bereits hinlänglich
+erkannt wird.
+
+$ 10. Geometrische Deutung der Gordan’schen Theorie.
+
+In den vorhergehenden Paragraphen ist die Gordan’sche Theorie
+rein algebraisch exponirt worden; wir werden dieselbe unseren sonsti-
+gen Betrachtungen noch näher bringen, wenn wir mit kurzen Worten
+ihrer geometrischen Bedeutung gedenken. Wir haben dabei die. Ver-
+hältnisse A, : A, und a, : #,, wie wir dies schon im Schlussparagraphen

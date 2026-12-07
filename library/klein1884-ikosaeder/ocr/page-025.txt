@@ -1,0 +1,47 @@
+16 I, 1. Die regulären Körper
+
+entsprechen, und die 6 Durchmesser construiren, welche je 2 dieser
+Punkte enthalten. Diese 6 Durchmesser nennen wir die Querlinien
+der Figur. "
+
+Natürlich enthält die Oktaedergruppe die 12 Drehungen der Te-
+traedergruppe in sich, und zwar, wie wir vornherein sagen können, als
+ausgezeichnete Untergruppe. Denn die 8 Ecken des Würfels lassen
+sich nur auf eine Weise auf Tetraeder und Gegentetraeder vertheilen,
+und letztere bleiben gemeinsam bei den 12 in Rede stehenden Drehungen
+ungeändert. Hierüber hinaus treten dann noch 12 weitere Drehungen
+hinzu, welche Tetraeder und Gegentetraeder mit einander vertauschen, so
+dass die Oktaedergruppe im Ganzen 24 Drehungen umfasst. Es sind dies
+erstens 6, unter sich gleichberechtigte, Drehungen durch x um die
+
+6 Querlinien der Figur, dann 6 Drehungen durch +3 (also von
+
+der Periode 4) um die 3 Oktaederdiagonalen. Auch letztere Drehungen
+erweisen sich als unter einander gleichberechtigt. Denn die 4 Drehungen,
+bei denen nunmehr die einzelne Oktaederdiagonale fest bleibt, partici-
+piren jetzt als ausgezeichnete Untergruppe je an einer Diedergruppe
+von 8 Drehungen. Ebenso sind jetzt die beiden Drehungen von der
+Periode 3 um die einzelne Würfeldiagonale, und also überhaupt alle
+Drehungen von der Periode 3 gleichberechtigt. Denn jede Würfel-
+diagonale ist Hauptaxe einer Diedergruppe von 6 Drehungen geworden.
+Die Drehungen von der Periode 2 dagegen sondern sich in zwei scharf
+geschiedene Kategorien, je nachdem bei ihnen eine Oktaederdiagonale
+oder eine Querlinie festbleibt. Die Zerlegung der Oktaedergruppe ge-
+stalten wir natürlich in der Weise, dass wir zunächst zur Tetraeder-
+gruppe hinabsteigen, dann weiter zur Vierergruppe etc. etc. Eine
+andere Art der Zerlegung giebt es nicht, wie wir denn auch vor-
+stehend alle in der Oktaedergruppe enthaltenen Untergruppen auf-
+geführt haben.
+
+Wir constatiren endlich, dass sich die Würfeldiagonalen 1,2, 3, 4
+bei den 24 Drehungen der en auf 24 Weisen an
+Die Oktaedergruppe ist also mit der Gesammiheit der Vertauschungen von
+4 Elementen holoedrisch isomorph.
+
+$ 8. Die Gruppe der Ikosaederdrehungen.
+
+Die Gruppe des Ikosaeders, zu der wir uns jetzt wenden, ist für
+uns unter den anderen zumal auch deshalb die interessanteste, weil sie,
+wie wir zeigen werden, im Gegensatze zu den Gruppen des Dieders,
+Tetraeders und Oktaeders, einfach ist. Sie theilt diese Bigenschaft mit
+denjenigen eyelischen Rotationsgruppen, deren Grad eine Primzahl ist.
