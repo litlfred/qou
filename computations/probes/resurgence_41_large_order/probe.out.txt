@@ -10,10 +10,10 @@ P1  rho_k = D_{k+1}/(k D_k):
   k=6: 0.430568787632382
   k=7: 0.429541323649074
   k=8: 0.428872667577979
-  Richardson order 1: rho_inf = 0.424192075080317  rel.err vs 1/A_x = 0.00573312
-  Richardson order 2: rho_inf = 0.426638681073591  rel.err vs 1/A_x = 1.49287e-6
-  Richardson order 3: rho_inf = 0.427261130310793  rel.err vs 1/A_x = 0.00146046
-  Richardson order 4: rho_inf = 0.428371687811942  rel.err vs 1/A_x = 0.0040635
+  Extrapolation order 1: rho_inf = 0.424192075080317  rel.err vs 1/A_x = 0.00573312
+  Extrapolation order 2: rho_inf = 0.426638681073591  rel.err vs 1/A_x = 1.49287e-6
+  Extrapolation order 3: rho_inf = 0.427261130310793  rel.err vs 1/A_x = 0.00146046
+  Extrapolation order 4: rho_inf = 0.428371687811942  rel.err vs 1/A_x = 0.0040635
 
 P2  conjugate series (-1)^m D_m:  K_k
   k=1: K=0.358096939244223  |K_k-K_9|/K_9=0.210397

@@ -2684,6 +2684,7 @@ import QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks
 import QOU.Core.HuygensTautochroneAndAbelCatalanBridge
 import QOU.Nuclear.QBetaSixStrandHaarCatalanSynthesis
 import QOU.Core.GaroufalidisZagierTorsionDenominators
+import QOU.Core.FigureEightBorelDividedPower
 import BraidKnotOctonion.jet_convergence_classical_limit
 import QOU.BraidsAndKnots.FourOneAJSaddleParityAndConvDRung
 import QOU.Transcendental.BraidsAndKnots.ConfinementPhaseStratificationReal

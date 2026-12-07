@@ -21,22 +21,31 @@ if __name__ == "__main__":
      print(f"Vol(4_1) = {mp.nstr(vol, 30)}")
      print(f"A_x = 2 Vol/sqrt3 = {mp.nstr(Ax, 30)};  1/A_x = {mp.nstr(1/Ax, 20)}")
 
-     # P1: rho_k = D_{k+1}/(k D_k), Richardson in 1/k
-     rho = {k: Dm[k + 1] / (k * Dm[k]) for k in range(1, 9)}
+     # P1: rho_k = D_{k+1}/(k D_k), exact rationals; polynomial-in-1/k extrapolation solved
+     # exactly over Q (Gaussian elimination on Fractions), compared with 1/A_x at the end.
+     rho_q = {k: D[k + 1] / (k * D[k]) for k in range(1, 9)}
      print("\nP1  rho_k = D_{k+1}/(k D_k):")
-     for k, r in rho.items():
-         print(f"  k={k}: {mp.nstr(r, 15)}")
-     def richardson(seq_k, order):
-         # fit r_k = c0 + c1/k + ... + c_order/k^order on the last order+1 points
-         ks = sorted(seq_k)[-(order + 1):]
-         M = mp.matrix([[mp.mpf(1) / mp.mpf(k) ** j for j in range(order + 1)] for k in ks])
-         b = mp.matrix([seq_k[k] for k in ks])
-         return mp.lu_solve(M, b)[0]
+     for k, r in rho_q.items():
+         print(f"  k={k}: {mp.nstr(mp.mpf(r.numerator) / r.denominator, 15)}")
+     def extrapolate_inv_k(seq, order):
+         ks = sorted(seq)[-(order + 1):]
+         M = [[Fr(1, k ** j) for j in range(order + 1)] + [seq[k]] for k in ks]
+         n = order + 1
+         for c in range(n):
+             piv = next(r for r in range(c, n) if M[r][c] != 0)
+             M[c], M[piv] = M[piv], M[c]
+             for r in range(n):
+                 if r != c and M[r][c] != 0:
+                     f = M[r][c] / M[c][c]
+                     M[r] = [a - f * b for a, b in zip(M[r], M[c])]
+         return M[0][n] / M[0][0]
+     def as_mpf(x):
+         return mp.mpf(x.numerator) / x.denominator
      for o in range(1, 5):
-         r_inf = richardson(rho, o)
-         print(f"  Richardson order {o}: rho_inf = {mp.nstr(r_inf, 15)}  rel.err vs 1/A_x = "
+         r_inf = as_mpf(extrapolate_inv_k(rho_q, o))
+         print(f"  Extrapolation order {o}: rho_inf = {mp.nstr(r_inf, 15)}  rel.err vs 1/A_x = "
                f"{mp.nstr(abs(r_inf * Ax - 1), 6)}")
-     p1 = abs(richardson(rho, 2) * Ax - 1) < mp.mpf("1e-2")
+     p1 = abs(as_mpf(extrapolate_inv_k(rho_q, 2)) * Ax - 1) < mp.mpf("1e-2")
 
      def K_seq(sign):
          out = {}

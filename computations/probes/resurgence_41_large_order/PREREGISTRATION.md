@@ -32,7 +32,7 @@ with one unknown constant `K` (Stokes constant over 2π, up to a normalisation).
 
 ## Tests and pass criteria (fixed now)
 
-- **P1, the gap with no fit.** Fit `ρ_k = D_{k+1}/(k·D_k)` and Richardson-extrapolate
+- **P1, the gap with no fit.** Fit `ρ_k = D_{k+1}/(k·D_k)` and extrapolate polynomially in
   it in `1/k`. Prediction: `ρ_∞ = 1/A_x = √3/(2 Vol(4₁)) = 0.42665…`. Pass if the
   extrapolated value agrees with it to 1e-2 relative.
 - **P2, the conjugate series and β = 0.** Compute

@@ -1,4 +1,4 @@
-"""EXPLORATORY (not preregistered): Richardson limit of the control K_k (+D_m)."""
+"""EXPLORATORY (not preregistered): polynomial-in-1/k extrapolated limit of the control K_k (+D_m)."""
 from fractions import Fraction as Fr
 import mpmath as mp
 from probe import D  # exact inputs
