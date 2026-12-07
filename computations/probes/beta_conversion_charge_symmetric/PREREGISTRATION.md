@@ -38,3 +38,7 @@ Arm **P5** = P2 + the like-pair bonus of `conj:t1-interface-pairing` exactly as 
 ## Addendum 2 (written before the run): ground-state placement arm, like for like
 
 Source: `computations/probes/strong_ground_state_placement/strong-by-placement.json` from PR #12901 (thread "Close the strong binding shortfall"), strong parts per nuclide "A,Z" for three placements on the one-density + octahedra + TF base. There, the S_A average loses about a quarter of absolute binding (25.45 % mean), while the ground-state placement gives 4.48 %. Arms, all from that file so the edge shares match: **G0** p_pref step + ladder, **G1** S_A step + ladder, **G2** ground-state step + ladder, **G3** G2 + T = 1 pair bonus. Ladder, Coulomb, need and Q_n as in arms P0–P5. **T4:** G2 has a lower overall median |ΔQ|/Q than G1. **T5:** G3 has median below 26.5 % (route C's P2). Transitions missing from the file are dropped and counted.
+
+## Addendum 3 (written before the run): Coulomb-aware placement, same protocol as addendum 2
+
+Arm **G4**: PR #12901's Coulomb-aware placement (commit 10a696b06, `strong_ground_state_coulomb/binding-by-arm.json`). Its strong part is recovered as strong_C = strong_GS + (B_C − B_U) + (EC_C − EC_U), as the owning thread states. Step + ladder, same need, Coulomb and Q_n. **T6:** G4's median below G2's 63.3 %. The owning thread expects little change (the local search barely moves the protons).
