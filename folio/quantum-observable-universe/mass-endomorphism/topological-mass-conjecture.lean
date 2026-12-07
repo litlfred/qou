@@ -41,7 +41,7 @@ evaluation, no numerical approximation.
 
 - [leitner2026] conj:topological-decomposition-mass
 - [leitner2026] thm:topological-mass
-- [leitner2026] cor:quantum-dilogarithm
+- [leitner2026] conj:quantum-dilogarithm
 - [leitner2026] def:brane-boundary
 -/
 
