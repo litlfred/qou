@@ -51,6 +51,7 @@ export default chapter({
       blocks: [
         "calibration-algebraic-mass-intro",
         "mass-element-nf",
+        "mass-element-nf-proof",
         "calibration-inputs",
         "rem-cal2-carrier-stokes-relation",
         "rem-vol41-from-connector",
@@ -766,6 +767,7 @@ export default chapter({
         "vhat-pair-commutation-trace-proof",
         "pentagon-uv-commutation",
         "delta-max-uniform-bound",
+        "delta-max-uniform-bound-proof",
         "delta-max-uniform-bound-context",
         "mass-tower-syt-cells",
       ],
@@ -777,6 +779,7 @@ export default chapter({
       blocks: [
         "intro-mutant-jones-bloch-group",
         "knot-indexed-convolution-grid",
+        "knot-indexed-convolution-grid-proof",
         "knot-indexed-convolution-grid-context",
         "knot-indexed-convolution-grid-table2-data",
         "categorical-higgs-mechanism",
@@ -1095,6 +1098,7 @@ export default chapter({
         "confinement-nf-structure-forcing",
         "lp-duality-hypothesis-class",
         "confinement-nf-partial-proof",
+        "confinement-nf-partial-proof-proof",
         "bound-state-frobenius-self-dual-channel",
         "confinement-categorical",
         "exterior-square-borromean",
