@@ -127,7 +127,7 @@ $\sigma_w$ representing $\varrho$.  This is both a **feature** and a
   $\varrho_{\mathfrak{n}}$ or any other trefoil-like vortex.
   Vortex-dependent corrections — e.g. chirality factors
   $\{1+h, 1-h^2, (1-h^2)^2\}$ per
-  ([figure-eight BW coefficients](#conj:six-term-mass-formula-complete))
+  ([figure-eight BW coefficients](#def:six-term-mass-expression))
   or knot-factor Frobenius pairings per
   ([knot-factor Frobenius pairing](#conj:knot-factor-frobenius-pairing))
   — are separate structural terms beyond $\tau(C_{\dim_q})$.*
@@ -142,7 +142,7 @@ three tiers:*
    co-Casimir $\tau(C_{\dim_q}^{(A)})$.*
 3. *Isotope-specific (vortex-dependent but structural):
    chirality / knot-factor coefficients from
-   the [six-term mass formula](#conj:six-term-mass-formula-complete).*
+   the [six-term mass expression](#def:six-term-mass-expression).*
 
 **Consistency.**
 
