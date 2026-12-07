@@ -624,7 +624,7 @@
           "in_degree": 0,
           "cone_size": 44,
           "depth": 21,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -944,6 +944,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] library ref returns the class field `claim_tr_trans_eq_Phi_q` (self-assuming; the claimed value is a hypothesis). Sibling (hashed) is a different file: it only defines the series' partial sums and never mentions tr_trans. The library docstring calls Φ_q the *Faddeev* quantum dilogarithm, but the md and proof use Σ(−1)^{n+1}zⁿ/(n[n]_q), a different function (symbol collision). S↔P: the termwise integration ∫₀ᶻ tⁿ⁻¹/[n]_q dt = zⁿ/(n[n]_q) is right; the step \"the transient trace … is the geometric integration of the q-deformed expansion flow\" is asserted, so tr_trans = Φ_q is never proved; \"elevating the 1-dimensional path propagation to a geometric volume measure\" is not mathematics"
+      },
+      {
+        "field_hash": {
+          "md": "6937f5211a49",
+          "ts": "07fbbd6b6f0f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:15:01.000Z",
+        "reviewed_sha": "ee7a9443e8bd8952fbd2a2537c9dc06c7821f1df",
+        "evidence": "Gap unchanged and not closable in the proof: tr_trans(ϱ,p_i) is defined in prop:topological-mass-upper-bound as the trace restricted to the ker τ̂_n component at p_i; nothing in the corpus relates that restriction to the integral ∫_0^{z_i} ln_q(1+t) dt/t. Only the termwise evaluation (∫ t^{n-1}/[n]_q = z^n/(n[n]_q)) is proved. The Lean ref returns the equality as a context field (self-assuming). The sketch already states the missing identification plainly. Needs a statement change (reclassify cor:quantum-dilogarithm as a conjecture, or define tr_trans via the integral) by owner card."
       }
     ],
     "da-lean-narrative-divergence": [
