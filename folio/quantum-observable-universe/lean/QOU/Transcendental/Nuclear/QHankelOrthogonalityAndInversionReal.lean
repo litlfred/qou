@@ -208,30 +208,6 @@ theorem summable_pow_natAbs {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
 
 /-! ## §2. Finite `q`-Pochhammer, Analytic `hahnExtonSeries`, & Lattice `jacobi_form` -/
 
-/-- Hahn–Exton series coefficients defined by the exact recurrence of `QHankelGreenIdentity`. -/
-noncomputable def hahnExtonCoeff (Q a : ℝ) : ℕ → ℝ
-  | 0 => 1
-  | j + 1 => -(Q ^ (j + 1) * hahnExtonCoeff Q a j) / ((1 - Q ^ (j + 1)) * (1 - a * Q ^ j))
-
-@[simp] theorem hahnExtonCoeff_zero (Q a : ℝ) : hahnExtonCoeff Q a 0 = 1 := rfl
-
-theorem hahnExtonCoeff_succ (Q a : ℝ) (j : ℕ) :
-    hahnExtonCoeff Q a (j + 1) =
-      -(Q ^ (j + 1) * hahnExtonCoeff Q a j) / ((1 - Q ^ (j + 1)) * (1 - a * Q ^ j)) := rfl
-
-theorem hahnExtonCoeff_rec {Q a : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (ha0 : 0 ≤ a) (ha1 : a < 1)
-    (j : ℕ) :
-    hahnExtonCoeff Q a (j + 1) * ((1 - Q ^ (j + 1)) * (1 - a * Q ^ j)) =
-      -(Q ^ (j + 1) * hahnExtonCoeff Q a j) := by
-  have h1 : 0 < 1 - Q ^ (j + 1) := by
-    have : Q ^ (j + 1) < 1 := pow_lt_one₀ (le_of_lt hQ0) hQ1 (by omega)
-    linarith
-  have h2 : 0 < 1 - a * Q ^ j := by
-    have : Q ^ j ≤ 1 := pow_le_one₀ (le_of_lt hQ0) (le_of_lt hQ1)
-    nlinarith
-  rw [hahnExtonCoeff_succ]
-  exact div_mul_cancel₀ _ (ne_of_gt (mul_pos h1 h2))
-
 theorem summable_hahnExtonTerm {Q a : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
     (ha0 : 0 ≤ a) (ha1 : a < 1) (y : ℝ) :
     Summable (fun j : ℕ => hahnExtonCoeff Q a j * y ^ j) := by
@@ -255,7 +231,7 @@ theorem summable_hahnExtonTerm {Q a : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
   have hstep : hahnExtonCoeff Q a (j + 1) * y ^ (j + 1) =
       (-(Q ^ (j + 1) * y) / ((1 - Q ^ (j + 1)) * (1 - a * Q ^ j))) *
         (hahnExtonCoeff Q a j * y ^ j) := by
-    rw [hahnExtonCoeff_succ, pow_succ]
+    rw [hahnExtonCoeff_succ, pow_succ, Ring.inverse_eq_inv']
     ring
   rw [hstep, norm_mul, Real.norm_eq_abs, abs_div, abs_neg, abs_mul,
     abs_of_pos (pow_pos hQ0 _), abs_of_pos (lt_of_lt_of_le hden_pos hden_le)]
@@ -296,7 +272,14 @@ theorem hahnExtonSeries_qdifference {Q a : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
             Q * (hahnExtonCoeff Q a (j + 1) * y ^ (j + 1)) +
             Q ^ 2 * y * (hahnExtonCoeff Q a j * (Q * y) ^ j) = 0 := by
     intro j
-    have hrec := hahnExtonCoeff_rec hQ0 hQ1 ha0 ha1 j
+    have hrec := hahnExtonCoeff_rec Q a j (by
+      have h1 : 0 < 1 - Q ^ (j + 1) := by
+        have : Q ^ (j + 1) < 1 := pow_lt_one₀ (le_of_lt hQ0) hQ1 (by omega)
+        linarith
+      have h2 : 0 < 1 - a * Q ^ j := by
+        have : Q ^ j ≤ 1 := pow_le_one₀ (le_of_lt hQ0) (le_of_lt hQ1)
+        nlinarith
+      exact (ne_of_gt (mul_pos h1 h2)).isUnit)
     rw [mul_pow, mul_pow, mul_pow, ← pow_mul]
     linear_combination (Q * y ^ (j + 1)) * hrec
   have hsum_zero :
@@ -741,22 +724,6 @@ theorem abs_hahnExtonPhi_sub_zero_right_le {Q b z : ℝ} (hQ0 : 0 < Q) (hQ1 : Q 
   rw [hahnExtonPhi_symm hQ0 hQ1 b z]
   exact abs_hahnExtonPhi_sub_zero_left_le hQ0 hQ1 hz hb
 
-theorem hahnExtonCoeff_closed {Q a : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
-    (_ha0 : 0 ≤ a) (_ha1 : a < 1) (j : ℕ) :
-    hahnExtonCoeff Q a j =
-      (-1 : ℝ) ^ j * Q ^ (j * (j - 1) / 2) * Q ^ j / (qPoch Q Q j * qPoch a Q j) := by
-  induction j with
-  | zero => simp
-  | succ k ih =>
-      rw [hahnExtonCoeff_succ, ih, qPoch_succ, qPoch_succ]
-      simp only [Nat.add_sub_cancel, tri_succ_eq]
-      rw [← mul_div_assoc, ← neg_div, div_div]
-      congr 1
-      · rw [pow_succ (-1 : ℝ), pow_add Q]
-        ring
-      · rw [pow_succ Q k]
-        ring
-
 /-- **Exact bridge `qExpEuler Q a * hahnExtonSeries Q a y = hahnExtonPhi Q a (Q * y)`.** -/
 theorem qExpEuler_mul_hahnExtonSeries {Q a : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
     (ha0 : 0 ≤ a) (ha1 : a < 1) (y : ℝ) :
@@ -764,7 +731,8 @@ theorem qExpEuler_mul_hahnExtonSeries {Q a : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
   unfold hahnExtonSeries hahnExtonPhi
   rw [← tsum_mul_left]
   congr 1; ext j
-  rw [hahnExtonCoeff_closed hQ0 hQ1 ha0 ha1 j, qExpEuler_iter hQ0 hQ1 a j]
+  rw [hahnExtonCoeff_closed Q a j, Ring.inverse_eq_inv', ← div_eq_mul_inv,
+    qExpEuler_iter hQ0 hQ1 a j]
   have hp_ne : qPoch a Q j ≠ 0 := by
     unfold qPoch
     rw [prod_ne_zero_iff]
