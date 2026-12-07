@@ -2792,6 +2792,7 @@ import QOU.Transcendental.BringsSurface.LogUniquenessMonotone
 import QOU.Transcendental.BringsSurface.LogUniquenessNeedsRegularity
 import QOU.QBeta.ClaspTrace
 import QOU.Nuclear.ProjectorBridgeTraces
+import QOU.Nuclear.PivotVertexCommutation
 import QOU.Transcendental.QBeta.EigenphaseAlgebraicNoGo
 import QOU.Transcendental.Nuclear.ProjectorBridgeOrdering
 import QOU.Nuclear.WeightSpaceWordIsospin
