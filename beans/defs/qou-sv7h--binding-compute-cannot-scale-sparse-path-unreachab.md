@@ -1,14 +1,14 @@
 ---
 # qou-sv7h
 title: 'Binding compute cannot scale: sparse path unreachable, zero Rust, float64 straddle'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T15:41:58Z
-updated_at: 2026-12-07T02:55:00Z
+updated_at: 2026-12-07T04:25:00Z
 parent: qou-v2om
 ---
 
@@ -1103,3 +1103,15 @@ above. Already known before any number: the gg-chain cells are one-strand connec
 the 15,500 s cost is the sequential-capture route. The test is the exact rank of the multilinear
 flattening of the cell trace at nucleon bipartitions (blocks over a TL₃ basis); a 2-strand cable
 cut needs rank ≤ 2 there.
+
+## 2026-12-07 RESULT — no fixed-width cable cut (PR #12709, issue #12702)
+
+Preregistered exact test, `computations/probes/cable_cut_rank/RESULTS.md`. The cell trace is
+multilinear in the nucleon blocks; its flattening rank at a nucleon bipartition bounds the width
+of any cable cut there (k strands ⇒ rank ≤ Catalan(k)). Sequential-capture prefix ranks: A = 5
+[1,2,5,2], A = 6 [1,2,5,10,2] (blocks over TL₃); on physical p/n blocks A = 7 [1,2,4,8,4,2],
+A = 8 [1,2,4,8,8,4,2]. **The 2-strand cut is refuted at A = 5 in every nucleon order**; the
+needed width grows with A, so `cable_chain` does not give a linear-cost sweep. gg chain: rank 1
+(already linear). Lower bound on physical blocks ≈ √2 per nucleon against the sweep's ×4.6 —
+the only headroom left, unexplored. Claim released (status back to todo for the remaining
+scaling work).

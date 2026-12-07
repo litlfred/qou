@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:25:45Z
-updated_at: 2026-11-20T16:15:58Z
+updated_at: 2026-12-07T04:25:00Z
 parent: qou-v2om
 ---
 
@@ -1727,3 +1727,11 @@ Key points: Q_beta = (h[2]/2)*y3*E0 and sees only the isospin-3/2 block. The rul
 Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
 
 Possible route around p(3A): `cable_chain` (PR #12649) factorises a chain of pieces glued along k-strand cables carrying an absorbing projector. If the atom word is such a chain, the H_{3A} sum becomes A local traces. Colour 3 is named gap 1 of that PR (needs the Hecke coset basis, `OcneanuExpectationHecke.cosetBasis`); colour 2 is proved. Tested first on the convention-D TL sweep under qou-sv7h.
+
+## 2026-12-07 — bean-scan cable route tested: does not apply (PR #12709)
+
+The `cable_chain` route matched for this bean assumed the atom word is a chain of fixed-width
+cable pieces. Tested under qou-sv7h (`computations/probes/cable_cut_rank/RESULTS.md`): for the
+sequential-capture (all-pairs) word the cut rank at the middle nucleon boundary grows with A
+(5 at A = 5, 10 at A = 6; 8 at A = 7, 8 on physical blocks), so no fixed-width cable cut exists.
+Not unblocked by this route.
