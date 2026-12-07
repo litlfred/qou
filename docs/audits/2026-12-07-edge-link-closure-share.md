@@ -56,3 +56,7 @@ The bulk cell caps double (degree 12: min(1, 6/12) vs min(1, 3/12)), and the cel
 ## Follow-up 2: N = Z odd-odd staggering, negative (scope a)
 
 Lead from the light-nuclei thread (PR 12670). Preregistration `PREREGISTRATION-oddodd.md`. On the 13 odd-odd N = Z nuclides ¹⁰B … ⁵⁸Cu with four even-even diagonal neighbours, Δ = B(Z,N) − ¼ΣB(Z±1,N±1), mean: S0 +3.88, L1 +3.86, TB +3.82, TF +3.83 MeV; AME −1.85 MeV. No edge rule flips the sign; they move Δ by under 0.06 MeV, as predicted. The wrong-sign N = Z cusp comes from proton/neutron placement and the like/unlike pair weights, which every edge-share rule shares. Output `computations/probes/edge_link_closure/oddodd.out.txt`.
+
+## Lean class for TF (owner card 2026-12-07 02:05Z, "Do all three")
+
+`QOU/Nuclear/EdgeLinkClosureShare.lean`: `EdgeShareLogAffineInClosure L a b` (log share affine in the closed fraction φ, from `a` open to `b` closed), **no instance**. Proved under the class, over an ordered commutative ring with abstract logarithms: `open_link`, `closed_link`, `convex_form`, `strictAnti_of_lt` (share falls as the link closes when `b < a`), `between_endpoints`, `agrees_with_step_on_endpoints` (TB and TF agree at φ = 0, 1). lean-direct exit 0; axioms propext, Classical.choice, Quot.sound; no `sorryAx`. No measured value appears. This is the class a Conditional row would need; nothing is wired, and wiring waits on an owner go.
