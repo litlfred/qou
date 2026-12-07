@@ -4,13 +4,10 @@ import sympy as sp
 x=sp.symbols('x')
 S=(1/(1-x) - 2*x/(1-x**2) + x**2/(1-x**3))/(1-x)**2
 S=sp.factor(sp.simplify(S)); print("S_asym(x) =",S)
-print("series check", sp.series(S,x,0,6), [sum(((1-sp.Integer(x0)**k)) for k in []) for x0 in []])
 print(sp.series(sum(((1-x**k)/(1-x))**2*x**(k-1) for k in range(1,8)),x,0,6))
-import mpmath as mp
-mp.mp.dps=30
-q=mp.mpf('1.10997858275138'); xv=1/q; hb=1-1/q
+q=sp.Rational('1.10997858275138'); xv=1/q
 M1=(1+xv)/(1-xv)**3
-Sa=S.subs(x,sp.Float(str(xv),30))
-print("M1(1/q)=",M1," q*M1=",q*M1)
-print("S_asym(1/q)=",sp.N(Sa,15)," q*S_asym=",sp.N(sp.Float(str(q),30)*Sa,15), " ratio S/M1=",sp.N(Sa/sp.Float(str(M1),30),12))
-print("symmetric radius: need x<q^-2 =",1/q**2," but x=",xv)
+Sa=S.subs(x,xv)
+print("M1(1/q)=",sp.N(M1,15)," q*M1=",sp.N(q*M1,15))
+print("S_asym(1/q)=",sp.N(Sa,15)," q*S_asym=",sp.N(q*Sa,15), " ratio S/M1=",sp.N(sp.simplify(Sa/M1),12))
+print("symmetric radius: need x<q^-2 =",sp.N(1/q**2,15)," but x=",sp.N(xv,15))

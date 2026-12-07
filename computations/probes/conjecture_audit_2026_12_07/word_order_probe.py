@@ -6,7 +6,6 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "computations"))
 sys.path.insert(0, str(ROOT / "tools/qou-substrate/python"))
 import mpmath as mp
-mp.mp.dps = 40
 import tetrahedral_3d_simplicial_binding as T
 from qou_substrate._constants_mp import q_at
 src = inspect.getsource(T._k2_slot1_balls)
