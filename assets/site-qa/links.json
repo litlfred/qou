@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 82987,
+ "pages": 82991,
  "unresolved": [
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
@@ -17,6 +17,10 @@
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/draxl1983/"
+  },
+  {
+   "page": "ar/fothleitner2003-quaternionic-flags/index.html",
+   "href": "../../en/fothleitner2003-quaternionic-flags/export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf"
   },
   {
    "page": "ar/leitner2005-formal-groups/index.html",
@@ -293,6 +297,14 @@
   {
    "page": "ar/leitner2005-formal-groups/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/yekutieli2003/"
+  },
+  {
+   "page": "ar/leitner2005-formal-groups/index.html",
+   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.html",
+   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -1732,6 +1744,14 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/bonahon-wong2011/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/bonahon-wong2011/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/bondal-orlov2001/"
   },
   {
@@ -1956,6 +1976,10 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/bullock-przytycki2000/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/caldararu-willerton-2010/"
   },
   {
@@ -2053,6 +2077,10 @@
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/charles-livine2015/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/chekhov-fock1999/"
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -3500,6 +3528,10 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/fennrourke1979/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/feshbach1958/"
   },
   {
@@ -3673,6 +3705,10 @@
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/fulton-harris1991/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/fulton1997/"
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -4868,6 +4904,10 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/jimbo1986/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/jing-liu-2021/"
   },
   {
@@ -5464,6 +5504,10 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/kirby1978/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/kirillov-ostrik2002/"
   },
   {
@@ -5704,6 +5748,14 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/koornwinder1993/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/koornwinder2007aw3/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/koornwinderswarttouw1992/"
   },
   {
@@ -5936,6 +5988,10 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/lickorish1997/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/lin1977/"
   },
   {
@@ -6041,6 +6097,10 @@
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/lyubashenko1995/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/macdonald1995/"
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -7104,6 +7164,10 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/podles1987/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/ponsot-teschner2001/"
   },
   {
@@ -7233,6 +7297,10 @@
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/reshetikhin-turaev1990/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/reshetikhin1991/"
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -8995,6 +9063,10 @@
    "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
+  },
+  {
    "page": "ar/speculative-open-problems/index.html",
    "href": "../../en/brings-surface/descartes-elliptic-curve.md"
   },
@@ -9815,6 +9887,10 @@
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
   },
   {
+   "page": "ar/speculative-open-problems/index.html",
+   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
+  },
+  {
    "page": "ar/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/adamsloustaunau1994/"
   },
@@ -9853,6 +9929,14 @@
   {
    "page": "ar/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/serre1965/"
+  },
+  {
+   "page": "ar/unital-groebner-bases/index.html",
+   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
+  },
+  {
+   "page": "ar/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   },
   {
    "page": "en/beans/1j39/index.html",
@@ -11975,6 +12059,10 @@
    "href": "../../bibliography/"
   },
   {
+   "page": "en/fothleitner2003-quaternionic-flags/assets/index.html",
+   "href": "../export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf"
+  },
+  {
    "page": "en/fothleitner2003-quaternionic-flags/index.html",
    "href": "../folio-assistant-core/bibliography/references/dieudonne1943/"
   },
@@ -11989,6 +12077,14 @@
   {
    "page": "en/fothleitner2003-quaternionic-flags/index.html",
    "href": "../folio-assistant-core/bibliography/references/draxl1983/"
+  },
+  {
+   "page": "en/fothleitner2003-quaternionic-flags/index.html",
+   "href": "export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf"
+  },
+  {
+   "page": "en/leitner2005-formal-groups/assets/index.html",
+   "href": "../export/leitner2005-formal-groups-public-comment-latest.pdf"
   },
   {
    "page": "en/leitner2005-formal-groups/index.html",
@@ -12267,8 +12363,20 @@
    "href": "../folio-assistant-core/bibliography/references/yekutieli2003/"
   },
   {
+   "page": "en/leitner2005-formal-groups/index.html",
+   "href": "export/leitner2005-formal-groups-public-comment-latest.pdf"
+  },
+  {
    "page": "en/python-api/pyhecke/partition.html",
    "href": "s"
+  },
+  {
+   "page": "en/quantum-observable-universe/assets/index.html",
+   "href": "../export/quantum-observable-universe-public-comment-latest.pdf"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.html",
+   "href": "export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
@@ -13692,6 +13800,14 @@
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../folio-assistant-core/bibliography/references/bonahon-wong2011/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../folio-assistant-core/bibliography/references/bonahon-wong2011/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../folio-assistant-core/bibliography/references/bondal-orlov2001/"
   },
   {
@@ -13916,6 +14032,10 @@
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../folio-assistant-core/bibliography/references/bullock-przytycki2000/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../folio-assistant-core/bibliography/references/caldararu-willerton-2010/"
   },
   {
@@ -14013,6 +14133,10 @@
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../folio-assistant-core/bibliography/references/charles-livine2015/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../folio-assistant-core/bibliography/references/chekhov-fock1999/"
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
@@ -15460,6 +15584,10 @@
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../folio-assistant-core/bibliography/references/fennrourke1979/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../folio-assistant-core/bibliography/references/feshbach1958/"
   },
   {
@@ -15633,6 +15761,10 @@
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../folio-assistant-core/bibliography/references/fulton-harris1991/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../folio-assistant-core/bibliography/references/fulton1997/"
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
@@ -16828,6 +16960,10 @@
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../folio-assistant-core/bibliography/references/jimbo1986/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../folio-assistant-core/bibliography/references/jing-liu-2021/"
   },
   {
@@ -17424,6 +17560,10 @@
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../folio-assistant-core/bibliography/references/kirby1978/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../folio-assistant-core/bibliography/references/kirillov-ostrik2002/"
   },
   {
@@ -17664,6 +17804,14 @@
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../folio-assistant-core/bibliography/references/koornwinder1993/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../folio-assistant-core/bibliography/references/koornwinder2007aw3/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../folio-assistant-core/bibliography/references/koornwinderswarttouw1992/"
   },
   {
@@ -17896,6 +18044,10 @@
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../folio-assistant-core/bibliography/references/lickorish1997/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../folio-assistant-core/bibliography/references/lin1977/"
   },
   {
@@ -18001,6 +18153,10 @@
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../folio-assistant-core/bibliography/references/lyubashenko1995/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../folio-assistant-core/bibliography/references/macdonald1995/"
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
@@ -19064,6 +19220,10 @@
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../folio-assistant-core/bibliography/references/podles1987/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../folio-assistant-core/bibliography/references/ponsot-teschner2001/"
   },
   {
@@ -19193,6 +19353,10 @@
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../folio-assistant-core/bibliography/references/reshetikhin-turaev1990/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../folio-assistant-core/bibliography/references/reshetikhin1991/"
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
@@ -20955,6 +21119,10 @@
    "href": "../q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "export/quantum-observable-universe-public-comment-latest.pdf"
+  },
+  {
    "page": "en/rust-api/borromean_recurrence_crt/index.html",
    "href": "q"
   },
@@ -21013,6 +21181,10 @@
   {
    "page": "en/simulations/photon-double-slit/index.html",
    "href": "qou_ring_mesh.html"
+  },
+  {
+   "page": "en/speculative-open-problems/assets/index.html",
+   "href": "../export/speculative-open-problems-public-comment-latest.pdf"
   },
   {
    "page": "en/speculative-open-problems/index.html",
@@ -21835,6 +22007,14 @@
    "href": "../mass-theory/kashaev-volume-conjecture.md"
   },
   {
+   "page": "en/speculative-open-problems/index.html",
+   "href": "export/speculative-open-problems-public-comment-latest.pdf"
+  },
+  {
+   "page": "en/unital-groebner-bases/assets/index.html",
+   "href": "../export/unital-groebner-bases-public-comment-latest.pdf"
+  },
+  {
    "page": "en/unital-groebner-bases/index.html",
    "href": "../folio-assistant-core/bibliography/references/adamsloustaunau1994/"
   },
@@ -21875,6 +22055,18 @@
    "href": "../folio-assistant-core/bibliography/references/serre1965/"
   },
   {
+   "page": "en/unital-groebner-bases/index.html",
+   "href": "export/unital-groebner-bases-public-comment-latest.pdf"
+  },
+  {
+   "page": "en/visualizer/assets/index.html",
+   "href": "../export/visualizer-public-comment-latest.pdf"
+  },
+  {
+   "page": "en/visualizer/index.html",
+   "href": "export/visualizer-public-comment-latest.pdf"
+  },
+  {
    "page": "es/fothleitner2003-quaternionic-flags/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/dieudonne1943/"
   },
@@ -21889,6 +22081,10 @@
   {
    "page": "es/fothleitner2003-quaternionic-flags/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/draxl1983/"
+  },
+  {
+   "page": "es/fothleitner2003-quaternionic-flags/index.html",
+   "href": "../../en/fothleitner2003-quaternionic-flags/export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf"
   },
   {
    "page": "es/leitner2005-formal-groups/index.html",
@@ -22165,6 +22361,14 @@
   {
    "page": "es/leitner2005-formal-groups/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/yekutieli2003/"
+  },
+  {
+   "page": "es/leitner2005-formal-groups/index.html",
+   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.html",
+   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
@@ -23604,6 +23808,14 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/bonahon-wong2011/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/bonahon-wong2011/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/bondal-orlov2001/"
   },
   {
@@ -23828,6 +24040,10 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/bullock-przytycki2000/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/caldararu-willerton-2010/"
   },
   {
@@ -23925,6 +24141,10 @@
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/charles-livine2015/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/chekhov-fock1999/"
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
@@ -25372,6 +25592,10 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/fennrourke1979/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/feshbach1958/"
   },
   {
@@ -25545,6 +25769,10 @@
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/fulton-harris1991/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/fulton1997/"
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
@@ -26740,6 +26968,10 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/jimbo1986/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/jing-liu-2021/"
   },
   {
@@ -27336,6 +27568,10 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/kirby1978/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/kirillov-ostrik2002/"
   },
   {
@@ -27576,6 +27812,14 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/koornwinder1993/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/koornwinder2007aw3/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/koornwinderswarttouw1992/"
   },
   {
@@ -27808,6 +28052,10 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/lickorish1997/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/lin1977/"
   },
   {
@@ -27913,6 +28161,10 @@
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/lyubashenko1995/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/macdonald1995/"
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
@@ -28976,6 +29228,10 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/podles1987/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/ponsot-teschner2001/"
   },
   {
@@ -29105,6 +29361,10 @@
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/reshetikhin-turaev1990/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/reshetikhin1991/"
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
@@ -30867,6 +31127,10 @@
    "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
+  },
+  {
    "page": "es/speculative-open-problems/index.html",
    "href": "../../en/brings-surface/descartes-elliptic-curve.md"
   },
@@ -31687,6 +31951,10 @@
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
   },
   {
+   "page": "es/speculative-open-problems/index.html",
+   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
+  },
+  {
    "page": "es/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/adamsloustaunau1994/"
   },
@@ -31727,6 +31995,14 @@
    "href": "../../en/folio-assistant-core/bibliography/references/serre1965/"
   },
   {
+   "page": "es/unital-groebner-bases/index.html",
+   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
+  },
+  {
+   "page": "es/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
+  },
+  {
    "page": "fr/fothleitner2003-quaternionic-flags/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/dieudonne1943/"
   },
@@ -31741,6 +32017,10 @@
   {
    "page": "fr/fothleitner2003-quaternionic-flags/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/draxl1983/"
+  },
+  {
+   "page": "fr/fothleitner2003-quaternionic-flags/index.html",
+   "href": "../../en/fothleitner2003-quaternionic-flags/export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf"
   },
   {
    "page": "fr/leitner2005-formal-groups/index.html",
@@ -32017,6 +32297,14 @@
   {
    "page": "fr/leitner2005-formal-groups/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/yekutieli2003/"
+  },
+  {
+   "page": "fr/leitner2005-formal-groups/index.html",
+   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.html",
+   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -33456,6 +33744,14 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/bonahon-wong2011/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/bonahon-wong2011/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/bondal-orlov2001/"
   },
   {
@@ -33680,6 +33976,10 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/bullock-przytycki2000/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/caldararu-willerton-2010/"
   },
   {
@@ -33777,6 +34077,10 @@
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/charles-livine2015/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/chekhov-fock1999/"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -35224,6 +35528,10 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/fennrourke1979/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/feshbach1958/"
   },
   {
@@ -35397,6 +35705,10 @@
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/fulton-harris1991/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/fulton1997/"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -36592,6 +36904,10 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/jimbo1986/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/jing-liu-2021/"
   },
   {
@@ -37188,6 +37504,10 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/kirby1978/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/kirillov-ostrik2002/"
   },
   {
@@ -37428,6 +37748,14 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/koornwinder1993/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/koornwinder2007aw3/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/koornwinderswarttouw1992/"
   },
   {
@@ -37660,6 +37988,10 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/lickorish1997/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/lin1977/"
   },
   {
@@ -37765,6 +38097,10 @@
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/lyubashenko1995/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/macdonald1995/"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -38828,6 +39164,10 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/podles1987/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/ponsot-teschner2001/"
   },
   {
@@ -38957,6 +39297,10 @@
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/reshetikhin-turaev1990/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/reshetikhin1991/"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -40719,6 +41063,10 @@
    "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
+  },
+  {
    "page": "fr/speculative-open-problems/index.html",
    "href": "../../en/brings-surface/descartes-elliptic-curve.md"
   },
@@ -41539,6 +41887,10 @@
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
   },
   {
+   "page": "fr/speculative-open-problems/index.html",
+   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
+  },
+  {
    "page": "fr/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/adamsloustaunau1994/"
   },
@@ -41577,12 +41929,44 @@
   {
    "page": "fr/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/serre1965/"
+  },
+  {
+   "page": "fr/unital-groebner-bases/index.html",
+   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
+  },
+  {
+   "page": "fr/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   },
   {
    "page": "index.html",
    "href": "branches/"
   },
   {
+   "page": "index.html",
+   "href": "en/fothleitner2003-quaternionic-flags/export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf"
+  },
+  {
+   "page": "index.html",
+   "href": "en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
+  },
+  {
+   "page": "index.html",
+   "href": "en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
+  },
+  {
+   "page": "index.html",
+   "href": "en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
+  },
+  {
+   "page": "index.html",
+   "href": "en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
+  },
+  {
+   "page": "index.html",
+   "href": "en/visualizer/export/visualizer-public-comment-latest.pdf"
+  },
+  {
    "page": "ru/fothleitner2003-quaternionic-flags/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/dieudonne1943/"
   },
@@ -41597,6 +41981,10 @@
   {
    "page": "ru/fothleitner2003-quaternionic-flags/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/draxl1983/"
+  },
+  {
+   "page": "ru/fothleitner2003-quaternionic-flags/index.html",
+   "href": "../../en/fothleitner2003-quaternionic-flags/export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf"
   },
   {
    "page": "ru/leitner2005-formal-groups/index.html",
@@ -41873,6 +42261,14 @@
   {
    "page": "ru/leitner2005-formal-groups/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/yekutieli2003/"
+  },
+  {
+   "page": "ru/leitner2005-formal-groups/index.html",
+   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.html",
+   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
@@ -43312,6 +43708,14 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/bonahon-wong2011/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/bonahon-wong2011/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/bondal-orlov2001/"
   },
   {
@@ -43536,6 +43940,10 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/bullock-przytycki2000/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/caldararu-willerton-2010/"
   },
   {
@@ -43633,6 +44041,10 @@
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/charles-livine2015/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/chekhov-fock1999/"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
@@ -45080,6 +45492,10 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/fennrourke1979/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/feshbach1958/"
   },
   {
@@ -45253,6 +45669,10 @@
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/fulton-harris1991/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/fulton1997/"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
@@ -46448,6 +46868,10 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/jimbo1986/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/jing-liu-2021/"
   },
   {
@@ -47044,6 +47468,10 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/kirby1978/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/kirillov-ostrik2002/"
   },
   {
@@ -47284,6 +47712,14 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/koornwinder1993/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/koornwinder2007aw3/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/koornwinderswarttouw1992/"
   },
   {
@@ -47516,6 +47952,10 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/lickorish1997/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/lin1977/"
   },
   {
@@ -47621,6 +48061,10 @@
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/lyubashenko1995/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/macdonald1995/"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
@@ -48684,6 +49128,10 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/podles1987/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/ponsot-teschner2001/"
   },
   {
@@ -48813,6 +49261,10 @@
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/reshetikhin-turaev1990/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/reshetikhin1991/"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
@@ -50575,6 +51027,10 @@
    "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
+  },
+  {
    "page": "ru/speculative-open-problems/index.html",
    "href": "../../en/brings-surface/descartes-elliptic-curve.md"
   },
@@ -51395,6 +51851,10 @@
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
   },
   {
+   "page": "ru/speculative-open-problems/index.html",
+   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
+  },
+  {
    "page": "ru/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/adamsloustaunau1994/"
   },
@@ -51433,6 +51893,14 @@
   {
    "page": "ru/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/serre1965/"
+  },
+  {
+   "page": "ru/unital-groebner-bases/index.html",
+   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
+  },
+  {
+   "page": "ru/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   },
   {
    "page": "simulators/bach2013-double-slit-sim/index.html",
@@ -51755,10 +52223,6 @@
    "href": "../../../../../en/quantum-observable-universe/pachner-pentagon-borromean.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-borromean-quark/index.html",
-   "href": "../../../../../en/folio-assistant-core/bibliography/references/dgkmsv2013/"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-brane-tower-z-habiro/index.html",
    "href": "../../../../../en/folio-assistant-core/bibliography/references/ame2020/"
   },
@@ -51905,6 +52369,14 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-defect-legendrian-knot/index.html",
    "href": "../../../../../en/folio-assistant-core/bibliography/references/geiges2008/"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion/index.html",
+   "href": "../../../../../en/folio-assistant-core/bibliography/references/fulton1997/"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion/index.html",
+   "href": "../../../../../en/folio-assistant-core/bibliography/references/macdonald1995/"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion/index.html",
@@ -52985,6 +53457,10 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/def-atomic-braid/index.html",
    "href": "../../../../../en/notation/notation-collisions.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/def-borromean-quark/index.html",
+   "href": "../../../../../en/folio-assistant-core/bibliography/references/dgkmsv2013/"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/def-bring-cone-tetraplectic-structure/index.html",
@@ -57291,6 +57767,10 @@
    "href": "../../../../../en/folio-assistant-core/bibliography/references/dubois-yamaguchi2012/"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-adjoint-trace/index.html",
+   "href": "../../../../../en/folio-assistant-core/bibliography/references/jimbo1986/"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-affine-hecke-homology-prior-art/index.html",
    "href": "../../../../../en/folio-assistant-core/bibliography/references/solleveld2013/"
   },
@@ -57657,6 +58137,34 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-bring-symmetry-character-table/index.html",
    "href": "../../../../../en/folio-assistant-core/bibliography/references/cook2021/"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-bring-systole-torus-skein/index.html",
+   "href": "../../../../../en/folio-assistant-core/bibliography/references/bonahon-wong2011/"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-bring-systole-torus-skein/index.html",
+   "href": "../../../../../en/folio-assistant-core/bibliography/references/bonahon-wong2011/"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-bring-systole-torus-skein/index.html",
+   "href": "../../../../../en/folio-assistant-core/bibliography/references/bullock-przytycki2000/"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-bring-systole-torus-skein/index.html",
+   "href": "../../../../../en/folio-assistant-core/bibliography/references/chekhov-fock1999/"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-bring-systole-torus-skein/index.html",
+   "href": "../../../../../en/folio-assistant-core/bibliography/references/koornwinder1993/"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-bring-systole-torus-skein/index.html",
+   "href": "../../../../../en/folio-assistant-core/bibliography/references/koornwinder2007aw3/"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-bring-systole-torus-skein/index.html",
+   "href": "../../../../../en/folio-assistant-core/bibliography/references/podles1987/"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-bring-tree-cotree/index.html",
@@ -58901,6 +59409,22 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-kashaev-volume-density/index.html",
    "href": "../../../../../en/quantum-observable-universe/mass-endomorphism-tower.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-kirby-moves-chain-surgery/index.html",
+   "href": "../../../../../en/folio-assistant-core/bibliography/references/fennrourke1979/"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-kirby-moves-chain-surgery/index.html",
+   "href": "../../../../../en/folio-assistant-core/bibliography/references/kirby1978/"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-kirby-moves-chain-surgery/index.html",
+   "href": "../../../../../en/folio-assistant-core/bibliography/references/lickorish1997/"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-kirby-moves-chain-surgery/index.html",
+   "href": "../../../../../en/folio-assistant-core/bibliography/references/reshetikhin1991/"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-knot-complement-group/index.html",
@@ -61775,6 +62299,10 @@
    "href": "../../en/folio-assistant-core/bibliography/references/draxl1983/"
   },
   {
+   "page": "zh/fothleitner2003-quaternionic-flags/index.html",
+   "href": "../../en/fothleitner2003-quaternionic-flags/export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf"
+  },
+  {
    "page": "zh/leitner2005-formal-groups/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/abe1977/"
   },
@@ -62049,6 +62577,14 @@
   {
    "page": "zh/leitner2005-formal-groups/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/yekutieli2003/"
+  },
+  {
+   "page": "zh/leitner2005-formal-groups/index.html",
+   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.html",
+   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
@@ -63488,6 +64024,14 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/bonahon-wong2011/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/bonahon-wong2011/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/bondal-orlov2001/"
   },
   {
@@ -63712,6 +64256,10 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/bullock-przytycki2000/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/caldararu-willerton-2010/"
   },
   {
@@ -63809,6 +64357,10 @@
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/charles-livine2015/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/chekhov-fock1999/"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
@@ -65256,6 +65808,10 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/fennrourke1979/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/feshbach1958/"
   },
   {
@@ -65429,6 +65985,10 @@
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/fulton-harris1991/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/fulton1997/"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
@@ -66624,6 +67184,10 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/jimbo1986/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/jing-liu-2021/"
   },
   {
@@ -67220,6 +67784,10 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/kirby1978/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/kirillov-ostrik2002/"
   },
   {
@@ -67460,6 +68028,14 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/koornwinder1993/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/koornwinder2007aw3/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/koornwinderswarttouw1992/"
   },
   {
@@ -67692,6 +68268,10 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/lickorish1997/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/lin1977/"
   },
   {
@@ -67797,6 +68377,10 @@
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/lyubashenko1995/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/macdonald1995/"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
@@ -68860,6 +69444,10 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/podles1987/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/ponsot-teschner2001/"
   },
   {
@@ -68989,6 +69577,10 @@
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/folio-assistant-core/bibliography/references/reshetikhin-turaev1990/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/reshetikhin1991/"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
@@ -70751,6 +71343,10 @@
    "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
   },
   {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
+  },
+  {
    "page": "zh/speculative-open-problems/index.html",
    "href": "../../en/brings-surface/descartes-elliptic-curve.md"
   },
@@ -71571,6 +72167,10 @@
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
   },
   {
+   "page": "zh/speculative-open-problems/index.html",
+   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
+  },
+  {
    "page": "zh/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/adamsloustaunau1994/"
   },
@@ -71609,6 +72209,14 @@
   {
    "page": "zh/unital-groebner-bases/index.html",
    "href": "../../en/folio-assistant-core/bibliography/references/serre1965/"
+  },
+  {
+   "page": "zh/unital-groebner-bases/index.html",
+   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
+  },
+  {
+   "page": "zh/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   }
  ],
  "selfAddress": [],

@@ -24,7 +24,10 @@
   "kind": "remark",
   "title": "Adjoint trace and the categorical inner product",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution"
+    "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution",
+    "papers/quantum-observable-universe/blocks/prop-spin-labels",
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-bratteli-recursion"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
   "tags": [
@@ -33,6 +36,7 @@
     "inner-product",
     "frobenius"
   ],
+  "leanRef": "qou:QOU.Information.AdjointTraceSpinOne.trM_split",
   "text": "adjoint-trace.md",
   "provenance": "authored"
 }
@@ -68,15 +72,19 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-adjoint-trace</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:adjoint-trace">en/quantum-observable-universe/#rem:adjoint-trace</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark I.2.33</span> <strong>Adjoint trace and the categorical inner product.</strong> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-pairing">Frobenius pairing</a> and the fibre-adjoint involution together equip every hom-space <code class="language-math math-inline">\mathrm{Hom}_{\mathbf{C}}(X, Y)</code> with a canonical sesquilinear form. The adjoint trace on endomorphisms of <code class="language-math math-inline">V</code> is defined by</p>
-<pre><code class="language-math math-display">  \mathrm{tr}_{\mathrm{Ad}}(f)
-  = 
-  \int_A \!\circ \mu \circ (f \otimes \mathrm{id}_{V^{\vee}})
-    \circ \mathrm{coev}_V
-   \in 
-  \mathrm{Hom}(\mathbf{1}, \mathbf{1}) \cong R,</code></pre>
-<p>where <code class="language-math math-inline">\mathrm{coev}_V \colon \mathbf{1} \to V \otimes V^{\vee}</code> is the coevaluation map and <code class="language-math math-inline">\mu</code> is the Frobenius multiplication.</p>
-<p>This trace is cyclic, <code class="language-math math-inline">\mathrm{tr}_{\mathrm{Ad}}(f \circ g) = \mathrm{tr}_{\mathrm{Ad}}(g \circ f)</code>, inherited directly from the Frobenius relation. It is also non-degenerate, as the induced pairing <code class="language-math math-inline">\langle f, g \rangle_{\mathrm{Ad}} = \mathrm{tr}_{\mathrm{Ad}}(f^{\dagger} \circ g)</code> inherits non-degeneracy from the Frobenius integral and positivity from the dagger structure. In the archimedean limit <code class="language-math math-inline">G = \mathrm{SU}(2)</code>, the adjoint trace recovers the Killing form on <code class="language-math math-inline">\mathfrak{su}(2)</code>: <code class="language-math math-inline">\mathrm{tr}_{\mathrm{Ad}}(f) = \mathrm{tr}(\mathrm{ad}(f)) = -2\mathrm{tr}_{\mathbb{C}^2}(f)</code>.</p>
+<p><span class="fa-block-kind">Remark I.2.33</span> <strong>Adjoint trace and the categorical inner product.</strong> For an object <code class="language-math math-inline">X</code> of <code class="language-math math-inline">\mathbf{C}</code>, the quantum trace of an endomorphism <code class="language-math math-inline">f \colon X \to X</code> is</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_{X}(f)
+  =
+  \widetilde{\mathrm{ev}}_{X} \circ (f \otimes \mathrm{id}_{X^{\vee}}) \circ \mathrm{coev}_{X}
+  \in
+  \mathrm{End}(\mathbf{1}) \cong R,</code></pre>
+<p>where <code class="language-math math-inline">\mathrm{coev}_X \colon \mathbf{1} \to X \otimes X^{\vee}</code> is the coevaluation and <code class="language-math math-inline">\widetilde{\mathrm{ev}}_X \colon X \otimes X^{\vee} \to \mathbf{1}</code> is the pivotal evaluation. It is cyclic, <code class="language-math math-inline">\mathrm{tr}_X(f \circ g) = \mathrm{tr}_X(g \circ f)</code>, and <code class="language-math math-inline">\mathrm{tr}_X(\mathrm{id}_X)</code> is the quantum dimension of <code class="language-math math-inline">X</code>; on the spin-<code class="language-math math-inline">j</code> simple object of the <a href="../../../../../en/quantum-observable-universe/#prop:spin-labels">spin labels</a> it is <code class="language-math math-inline">\mathrm{tr}_{V_j}(\mathrm{id}) = [2j+1]_q</code>. The <strong>adjoint trace</strong> is the quantum trace on the adjoint object, the spin-<code class="language-math math-inline">1</code> simple object <code class="language-math math-inline">V_1</code>:</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_{\mathrm{Ad}} = \mathrm{tr}_{V_1}, \qquad \mathrm{tr}_{\mathrm{Ad}}(\mathrm{id}_{V_1}) = [3]_q.</code></pre>
+<p><strong>On the Hecke algebra.</strong> By <a href="../../../../../en/quantum-observable-universe/#prop:quantum-schur-weyl-duality">quantum Schur–Weyl duality</a> <span class="cite" data-keys="jimbo1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>, <code class="language-math math-inline">V^{\otimes n} \cong \bigoplus_j V_j \otimes W_j</code>, and <code class="language-math math-inline">b \in H_n(q)</code> acts on the multiplicity spaces <code class="language-math math-inline">W_j</code>; write <code class="language-math math-inline">\chi_j(b)</code> for its character on <code class="language-math math-inline">W_j</code>. The quantum trace of <code class="language-math math-inline">b</code> on the <code class="language-math math-inline">V_j</code>-isotypic part is <code class="language-math math-inline">[2j+1]_q\,\chi_j(b)</code>. The convention-D Markov weight of the two-row shape <code class="language-math math-inline">(a, b)</code> is <code class="language-math math-inline">[a-b+1]_q / [2]_q^{a+b}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:wedderburn-bratteli-recursion">the two-row weights</a>), and the shape <code class="language-math math-inline">(a, b)</code> is spin <code class="language-math math-inline">j = (a-b)/2</code>, so the Jones–Markov trace is the normalised sum of these channel traces:</p>
+<pre><code class="language-math math-display">  [2]_q^{\,n}\,\mathrm{tr}_M(b) = \sum_j [2j+1]_q\,\chi_j(b) = \mathrm{tr}_{\mathrm{Ad}}(b) + \sum_{j \neq 1} [2j+1]_q\,\chi_j(b),
+  \qquad
+  \mathrm{tr}_{\mathrm{Ad}}(b) = [3]_q\,\chi_1(b).</code></pre>
+<p>So <code class="language-math math-inline">\mathrm{tr}_{\mathrm{Ad}}</code> is the spin-<code class="language-math math-inline">1</code> channel of <code class="language-math math-inline">\mathrm{tr}_M</code>. It is linear on <code class="language-math math-inline">H_n(q)</code>, and it is zero when <code class="language-math math-inline">n</code> is odd, because <code class="language-math math-inline">V^{\otimes n}</code> then has no spin-<code class="language-math math-inline">1</code> summand. In particular it vanishes on every three-strand element. At <code class="language-math math-inline">n = 2</code> the generator <code class="language-math math-inline">\sigma</code> acts by <code class="language-math math-inline">q</code> on the spin-<code class="language-math math-inline">1</code> channel and by <code class="language-math math-inline">-q^{-1}</code> on the spin-<code class="language-math math-inline">0</code> channel, and <code class="language-math math-inline">([3]_q\,q - q^{-1})/[2]_q^2 = q^3/(q^2+1)</code> is the convention-D value of <code class="language-math math-inline">\mathrm{tr}_M(\sigma)</code>.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -87,9 +95,10 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:adjoint-trace</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Adjoint trace and the categorical inner product</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution</li><li>papers/quantum-observable-universe/blocks/prop-spin-labels</li><li>papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality</li><li>papers/quantum-observable-universe/blocks/prop-wedderburn-bratteli-recursion</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</dd>
 <dt>tags</dt><dd><ul><li>adjoint</li><li>trace</li><li>inner-product</li><li>frobenius</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Information.AdjointTraceSpinOne.trM_split</dd>
 <dt>text</dt><dd>adjoint-trace.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

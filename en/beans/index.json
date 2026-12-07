@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1844,
+      "count": 1836,
       "unit": "open beans"
     }
   },
@@ -14846,7 +14846,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-27T10:33:43Z",
-      "updatedAt": "2026-12-07T16:10:00Z",
+      "updatedAt": "2026-12-07T19:10:00Z",
       "preview": "Measured 2026-09-27 on `main`-derived branch + platform pin `37a36ce`.\n\n## Four checkers whose entire body is `return { result: \"n/a\", hits: [] }`\n\nFound by parsing every `export function check*` in\n`cat-harness/content/pipeline/qa-checkers*.ts` and keeping those with exactly\none `return`, which returns `n/a`:\n\n| criterion | checker, `qa-checkers-extended.ts` | self-documenting? |\n|---|---|---|\n| ",
       "file": "beans/defs/qou-306p--four-qa-checkers-are-unconditional-na-stubs-8949-s.md",
       "page": "qou-306p/"
@@ -18274,14 +18274,14 @@
     {
       "id": "qou-4nlc",
       "title": "no-goedel-closed-chains-remark: ref resolves only into another block's sibling",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "low",
       "parent": "qou-uwyf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-22T09:20:31Z",
-      "updatedAt": "2026-12-07T17:22:14Z",
+      "updatedAt": "2026-12-07T18:35:52Z",
       "preview": "QOU.word_no_closedChainAt is declared in quantum-observable-universes/braiding-induced-ordering.lean, a different block's sibling. Either move the theorem into the library (lean/QOU/...), give the block its own sibling, or let the resolver follow uses[] siblings.\n\nRecord: docs/audits/2026-11-22-lean-audit-snapshot-gaps.md (§3). Epic qou-uwyf.\n\n## 2026-11-22 finding (thread \"Pick Lean refs for TLIs",
       "file": "beans/defs/qou-4nlc--no-goedel-closed-chains-remark-ref-resolves-only-i.md",
       "page": "qou-4nlc/"
@@ -26229,6 +26229,21 @@
       "page": "qou-84z7/"
     },
     {
+      "id": "qou-85aj",
+      "title": "lean-axiom-guard: 54/59 registry modules have no source (pre-Q3 paths); missing source must fail freshness",
+      "status": "in-progress",
+      "type": "bug",
+      "priority": "high",
+      "parent": "qou-rtxm",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T18:43:28Z",
+      "updatedAt": "2026-12-07T18:43:28Z",
+      "preview": "Lane axguard (Lean foundations residuals swarm, 2026-12-07).\n\nFinding (run on PR #13013, 2026-12-07): on main, 54 of the 59 modules named in the\n`scripts/lean-axiom-guard.py` registry have no source file in the tree. They are\npre-Q3-restructure module paths (QOU.Archimedean.*, QOU.Knot.*, QOU.Encounter.*,\nQOU.Machinery.*, QOU.BraidKnot.OVTopAssembly, QOU.SchurWeyl.BranchingGenericity, ...).\n`check",
+      "file": "beans/defs/qou-85aj--lean-axiom-guard-5459-registry-modules-have-no-sou.md",
+      "page": "qou-85aj/"
+    },
+    {
       "id": "qou-85c2",
       "title": "Add reference for On the Garoufalidis-Kashaev State-Integral Invariant.pdf at rem:q-dilogarithm-p…",
       "status": "completed",
@@ -29603,15 +29618,15 @@
     {
       "id": "qou-9iks",
       "title": "QA: round-trip translation check for semantic drift and terminology",
-      "status": "todo",
+      "status": "scrapped",
       "type": "task",
       "priority": "normal",
       "parent": "qou-n4r9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-15T21:51:48Z",
-      "updatedAt": "2026-11-21T13:00:00Z",
-      "preview": "## 2026-11-21 — status check (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.\n\n- Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.",
+      "updatedAt": "2026-12-07T18:30:00Z",
+      "preview": "## 2026-11-21 — status check (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.\n\n- Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.\n\n## 2026-12-07 — ",
       "file": "beans/defs/qou-9iks--qa-round-trip-translation-check-for-semantic-drift.md",
       "page": "qou-9iks/"
     },
@@ -33042,14 +33057,14 @@
     {
       "id": "qou-ar7f",
       "title": "Prop-field drain re-scoped: the HeckeAlgebra trio are SHADOWS, and wenzlBridge is rfl on a def",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-59vq",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-03T13:45:21Z",
-      "updatedAt": "2026-12-07T17:22:14Z",
+      "updatedAt": "2026-12-07T18:35:52Z",
       "preview": "Measured 2026-09-03 while draining the `Prop`-valued-field category the cited-not-proved audit added (#6491). The drain is **not** 96 independent reshapes, and `QOU/Mathlib/HeckeAlgebra.lean` — which has four of them, i.e. the Hecke representation theory the mass derivation runs through — is the worked case.\n\n## What the four carriers actually are\n\n| carrier | inhabited? | states its claim? | disp",
       "file": "beans/defs/qou-ar7f--prop-field-drain-re-scoped-the-heckealgebra-trio-a.md",
       "page": "qou-ar7f/"
@@ -35603,14 +35618,14 @@
     {
       "id": "qou-bje0",
       "title": "544 beans cite the pre-rename content/ path; the rename bean closed without sweeping them",
-      "status": "todo",
+      "status": "scrapped",
       "type": "task",
       "priority": "normal",
       "parent": "qou-n4r9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-11T07:33:48Z",
-      "updatedAt": "2026-11-21T13:00:00Z",
+      "updatedAt": "2026-12-07T18:30:00Z",
       "preview": "Found 2026-10-11 while closing `qou-cxon`, whose own Lean citation was dead.\n\n## The defect\n\n`content/` **does not exist**. The `content/` → `folio/` rename landed as\n`qou-yqko` (#7485 / #7487, merged 2026-09-29) and that bean is **`completed`** —\ncorrectly, for the tree. It closed without sweeping the work-plan's own\ncitations, so the beans directory now points at a directory that is gone.\n\n    b",
       "file": "beans/defs/qou-bje0--544-beans-cite-the-pre-rename-content-path-the-ren.md",
       "page": "qou-bje0/"
@@ -40871,14 +40886,14 @@
     {
       "id": "qou-dma0",
       "title": "The KG has ZERO domain vocabulary — all 40 context terms are structural",
-      "status": "todo",
+      "status": "scrapped",
       "type": "task",
       "priority": "normal",
       "parent": "qou-n4r9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-27T05:11:12Z",
-      "updatedAt": "2026-11-21T13:00:00Z",
+      "updatedAt": "2026-12-07T18:30:00Z",
       "preview": "## Where this came from\n\nOwner, 2026-09-27, answering the `@type` prefix question with a question:\n**\"use qou: prefix?\"**\n\nThe answer for `@type` is no — `@type` names the block KIND (`Remark`,\n`Proposition`, `Theorem`), that taxonomy types blocks in all **four** folios in\nthis repo, it sits beside `doco:Section` (DoCO, a published standard), and `qou`\nis not defined in the context at all so `qou:",
       "file": "beans/defs/qou-dma0--the-kg-has-zero-domain-vocabulary-all-40-context-t.md",
       "page": "qou-dma0/"
@@ -44801,14 +44816,14 @@
     {
       "id": "qou-feso",
       "title": "S7 (home: folio-assistant-sci) Move PDF generation tooling and reusable styling to sci",
-      "status": "todo",
+      "status": "in-progress",
       "type": "feature",
       "priority": "normal",
       "parent": "qou-n4r9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:10:17Z",
-      "updatedAt": "2026-12-07T16:40:00Z",
+      "updatedAt": "2026-12-07T19:10:00Z",
       "preview": "Size S. Geometry, section formats, theorem styles, table style, Lean status marks move to folio-assistant-sci. qou's notation macros (frakr, ordw, bigbowtie, pp, yng, ...) stay with qou content.\n\nOwner hard rule: no math or physics content is changed. Every story ends with a parity check: block, chapter and .lean counts unchanged, statements byte-identical by hash, witnesses unchanged.\n\n\n## Scope ",
       "file": "beans/defs/qou-feso--s7-home-folio-assistant-sci-move-reusable-pdf-styl.md",
       "page": "qou-feso/"
@@ -61725,14 +61740,14 @@
     {
       "id": "qou-mhzl",
       "title": "Choose the Lean successor for prop TLIsXXZChain (substrate-massive-regime)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-uwyf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-22T09:20:30Z",
-      "updatedAt": "2026-12-07T17:22:14Z",
+      "updatedAt": "2026-12-07T18:35:52Z",
       "preview": "braids-and-knots/substrate-massive-regime.ts refs QOU.OneDim.TLIsXXZChain, a module name. The module declares xxzAnisotropy_eq, tlLoop_add_heckeH, one_lt_anisotropy and others; none is obviously the block's statement. Read the block, pick or write the theorem.\n\nRecord: docs/audits/2026-11-22-lean-audit-snapshot-gaps.md (§3). Epic qou-uwyf.\n\n## 2026-11-22 finding (thread \"Pick Lean refs for TLIsXXZ",
       "file": "beans/defs/qou-mhzl--choose-the-lean-successor-for-prop-tlisxxzchain-su.md",
       "page": "qou-mhzl/"
@@ -62292,14 +62307,14 @@
     {
       "id": "qou-mp5u",
       "title": "DECIDE: metadata vocabulary beyond Dublin Core (PREMIS fixity, CSVW tabular)",
-      "status": "todo",
+      "status": "scrapped",
       "type": "task",
       "priority": "normal",
       "parent": "qou-n4r9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-15T21:51:48Z",
-      "updatedAt": "2026-11-21T13:00:00Z",
+      "updatedAt": "2026-12-07T18:30:00Z",
       "preview": "## The method is already decided in the corpus — read it before proposing one (2026-09-15)\n\nI first answered this from memory, proposing \"DC for description + PREMIS for\nfixity + CSVW for tabular + a small folio: namespace\". That framing is wrong in\nan instructive way: it presents as a NEW proposal something the project already\ndoes, and it skips the house rule that governs how a term gets added.\n",
       "file": "beans/defs/qou-mp5u--decide-metadata-vocabulary-beyond-dublin-core-prem.md",
       "page": "qou-mp5u/"
@@ -66485,7 +66500,7 @@
     {
       "id": "qou-odkf",
       "title": "ctype coverage guard is RED on main: 3 new family-blind sites, 3 stale baselines, and InterfaceKind cannot express the weighted family at all",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
@@ -76483,14 +76498,14 @@
     {
       "id": "qou-s12u",
       "title": "S2 Retire the folio-assistant symlink and monorepo paths",
-      "status": "todo",
+      "status": "in-progress",
       "type": "feature",
       "priority": "",
       "parent": "qou-n4r9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:10:15Z",
-      "updatedAt": "2026-12-07T16:40:00Z",
+      "updatedAt": "2026-12-07T19:10:00Z",
       "preview": "Size M. 87 tracked files reference folio-assistant/cat-harness via a gitignored symlink; 10 blocks bypass the ../schema/builders shim (import line only). Blocked on folio-assistant resolving adapters by dependency name and on the sci repo being seeded.\n\nOwner hard rule: no math or physics content is changed. Every story ends with a parity check: block, chapter and .lean counts unchanged, statement",
       "file": "beans/defs/qou-s12u--s2-retire-the-folio-assistant-symlink-and-monorepo.md",
       "page": "qou-s12u/"
@@ -94860,14 +94875,14 @@
     {
       "id": "qou-z4ti",
       "title": "Retire or restate five conjectures whose own notes call them superseded",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "b9cj",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T14:20:00Z",
-      "updatedAt": "2026-12-07T17:45:00Z",
+      "updatedAt": "2026-12-07T18:33:00Z",
       "preview": "Follow-up of `qou-za1a` (closed 2026-12-07). Each block below is still kind `conjecture`, but its own text or authorNotes says the claim is superseded or is not a conjecture. Each needs an owner choice (retire to fsh-guts, restate, or keep with a caveat):\n\n- `mass-theory/weak-symmetric-normalization`: the bar-self-dual cell trace \"supersedes both this proposition and the upstream conjecture\"; the ",
       "file": "beans/defs/qou-z4ti--retire-or-restate-five-conjectures-their-own-notes-call-superseded.md",
       "page": "qou-z4ti/"
@@ -102338,14 +102353,14 @@
         "file": "beans/defs/qou-rtxm--lean-mathlib-foundations.md",
         "status": "in-progress",
         "epics": 24,
-        "total": 482,
-        "closed": 269,
-        "open": 204,
-        "inProgress": 8,
+        "total": 483,
+        "closed": 272,
+        "open": 202,
+        "inProgress": 6,
         "todo": 194,
         "draft": 2,
         "unclassified": 9,
-        "share": 0.5687103594080338,
+        "share": 0.5738396624472574,
         "page": "qou-rtxm/"
       },
       {
@@ -102403,13 +102418,13 @@
         "status": "in-progress",
         "epics": 28,
         "total": 526,
-        "closed": 177,
-        "open": 341,
-        "inProgress": 9,
+        "closed": 178,
+        "open": 340,
+        "inProgress": 8,
         "todo": 331,
         "draft": 1,
         "unclassified": 8,
-        "share": 0.3416988416988417,
+        "share": 0.3436293436293436,
         "page": "b9cj/"
       },
       {
@@ -102435,13 +102450,13 @@
         "status": "in-progress",
         "epics": 38,
         "total": 609,
-        "closed": 395,
-        "open": 214,
-        "inProgress": 39,
-        "todo": 173,
+        "closed": 400,
+        "open": 209,
+        "inProgress": 40,
+        "todo": 167,
         "draft": 2,
         "unclassified": 0,
-        "share": 0.6486042692939245,
+        "share": 0.6568144499178982,
         "page": "qou-5vkl/"
       },
       {
@@ -102462,8 +102477,8 @@
       }
     ],
     "orphanOpen": 58,
-    "openTotal": 1844,
-    "coveredOpen": 1775,
+    "openTotal": 1836,
+    "coveredOpen": 1767,
     "duplicateIds": 0
   }
 }

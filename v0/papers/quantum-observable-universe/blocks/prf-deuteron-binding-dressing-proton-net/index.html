@@ -25,7 +25,7 @@
   "title": "Proof that the deuteron binding dressing is the proton net coefficient",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-deuteron-binding-dressing-proton-net",
-    "papers/quantum-observable-universe/blocks/conj-borromean-quark",
+    "papers/quantum-observable-universe/blocks/def-borromean-quark",
     "papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic",
     "papers/quantum-observable-universe/blocks/def-bar-involution"
   ],
@@ -64,7 +64,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-deuteron-binding-dressing-proton-net</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:deuteron-binding-dressing-proton-net">en/quantum-observable-universe/#prf:deuteron-binding-dressing-proton-net</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof that the deuteron binding dressing is the proton net coefficient.</strong> <strong>Scope.</strong> This proof assumes <a href="../../../../../en/quantum-observable-universe/#conj:borromean-quark">the Borromean quark conjecture</a>, which supplies the two single-wrap net coefficients <code class="language-math math-inline">\mathrm{net}(p) = 1 - \tfrac h2</code> and <code class="language-math math-inline">\mathrm{net}(n) = 1 - \tfrac{3h}{2} + \tfrac{h^2}{2}</code>, and it takes the <code class="language-math math-inline">Q</code>-value in the form <code class="language-math math-inline">\mathfrak{Q}_\beta = |\mathrm{net}(n) - \mathrm{net}(p)|\,\mathfrak{E}_0</code> with <code class="language-math math-inline">\mathfrak{E}_0 = m_e/(q(q-1))</code>, as in the statement. Both are inputs, not results proved here. Granted them, the identity is exact; it holds for every value of <code class="language-math math-inline">\Delta\mathrm{tr}</code> and says nothing about whether the dressed functional matches the deuteron's binding energy.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the deuteron binding dressing is the proton net coefficient.</strong> <strong>Scope.</strong> This proof assumes <a href="../../../../../en/quantum-observable-universe/#def:borromean-quark">the Borromean quark model</a>, which supplies the two single-wrap net coefficients <code class="language-math math-inline">\mathrm{net}(p) = 1 - \tfrac h2</code> and <code class="language-math math-inline">\mathrm{net}(n) = 1 - \tfrac{3h}{2} + \tfrac{h^2}{2}</code>, and it takes the <code class="language-math math-inline">Q</code>-value in the form <code class="language-math math-inline">\mathfrak{Q}_\beta = |\mathrm{net}(n) - \mathrm{net}(p)|\,\mathfrak{E}_0</code> with <code class="language-math math-inline">\mathfrak{E}_0 = m_e/(q(q-1))</code>, as in the statement. Both are inputs, not results proved here. Granted them, the identity is exact; it holds for every value of <code class="language-math math-inline">\Delta\mathrm{tr}</code> and says nothing about whether the dressed functional matches the deuteron's binding energy.</p>
 <p>The idea is that the neutron and proton net coefficients differ by a multiple of the proton coefficient itself: <code class="language-math math-inline">\mathrm{net}(n) - \mathrm{net}(p) = -h\,\mathrm{net}(p)</code>. The <code class="language-math math-inline">Q</code>-value is built from that difference, so it is <code class="language-math math-inline">h</code> times the proton coefficient times the energy scale. The binding dressing is the proton coefficient times the same energy scale. The two therefore differ by exactly one factor of <code class="language-math math-inline">h</code>, and dividing by <code class="language-math math-inline">h</code> turns one into the other.</p>
 <p><strong>Step 1: the net difference factors through <code class="language-math math-inline">\mathrm{net}(p)</code>.</strong> Subtracting the two coefficients,</p>
 <pre><code class="language-math math-display">\mathrm{net}(n) - \mathrm{net}(p) = \Bigl(1 - \tfrac{3h}{2} + \tfrac{h^2}{2}\Bigr) - \Bigl(1 - \tfrac h2\Bigr) = -h + \tfrac{h^2}{2} = -h\Bigl(1 - \tfrac h2\Bigr) = -h\,\mathrm{net}(p).</code></pre>
@@ -89,7 +89,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:deuteron-binding-dressing-proton-net</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof that the deuteron binding dressing is the proton net coefficient</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-deuteron-binding-dressing-proton-net</li><li>papers/quantum-observable-universe/blocks/conj-borromean-quark</li><li>papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic</li><li>papers/quantum-observable-universe/blocks/def-bar-involution</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-deuteron-binding-dressing-proton-net</li><li>papers/quantum-observable-universe/blocks/def-borromean-quark</li><li>papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic</li><li>papers/quantum-observable-universe/blocks/def-bar-involution</li></ul></dd>
 <dt>text</dt><dd>deuteron-binding-dressing-proton-net-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

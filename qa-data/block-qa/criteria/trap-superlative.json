@@ -2,7 +2,7 @@
  "$schema": "qou-block-qa-criterion/v1",
  "criterion": "trap-superlative",
  "family": "one-voice",
- "commit": "d50009fafca9118136a879e02183749809a8f2c4",
+ "commit": "58714e503a067c28d91751218f102a45ebf83dbe",
  "counts": {
   "pass": 3120,
   "warn": 1,

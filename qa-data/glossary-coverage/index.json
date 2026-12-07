@@ -1,11 +1,11 @@
 {
  "$schema": "qou-glossary-coverage/v1",
  "criterion": "glossary-term-coverage",
- "commit": "d50009fafca9118136a879e02183749809a8f2c4",
+ "commit": "58714e503a067c28d91751218f102a45ebf83dbe",
  "advisory": true,
  "counts": {
   "pass": 2741,
-  "warn": 1582,
+  "warn": 1584,
   "fail": 0,
   "unknown": 0
  },
@@ -524,10 +524,10 @@
     "row-v-ud-cayley",
     "row-v-weak"
    ],
-   "blocks_scanned": 4652,
+   "blocks_scanned": 4654,
    "counts": {
     "pass": 2738,
-    "warn": 1348,
+    "warn": 1350,
     "fail": 0,
     "unknown": 0
    },
@@ -545,7 +545,7 @@
      "definedBy": "def:antiparticle",
      "status": "linked",
      "blocks": 61,
-     "lean": "qou:QOU.StandardModel.Particles.antiparticle"
+     "lean": "qou:QOU.StandardModel.Particles.antiparticleCP"
     },
     "atom": {
      "term": "atom",
@@ -572,7 +572,7 @@
      "term": "deuteron",
      "definedBy": "def:deuteron",
      "status": "linked",
-     "blocks": 91,
+     "blocks": 92,
      "lean": "qou:QOU.StandardModel.Particles.deuteron"
     },
     "down-quark": {
@@ -586,7 +586,7 @@
      "term": "electron",
      "definedBy": "def:electron-knot",
      "status": "linked",
-     "blocks": 237,
+     "blocks": 233,
      "lean": "qou:QOU.Archimedean.Electron"
     },
     "fermion": {
@@ -614,7 +614,7 @@
      "term": "hadron",
      "definedBy": "def:hadron",
      "status": "linked",
-     "blocks": 111,
+     "blocks": 112,
      "lean": "qou:QOU.Hadron"
     },
     "helion": {
@@ -649,7 +649,7 @@
      "term": "lepton",
      "definedBy": "def:lepton",
      "status": "linked",
-     "blocks": 160,
+     "blocks": 161,
      "lean": "qou:QOU.StandardModel.Particles.Lepton"
     },
     "meson": {
@@ -698,7 +698,7 @@
      "term": "photon",
      "definedBy": "def:photon",
      "status": "linked",
-     "blocks": 176,
+     "blocks": 177,
      "lean": "qou:QOU.Photon.photon"
     },
     "pion": {
@@ -712,21 +712,21 @@
      "term": "positron",
      "definedBy": "def:positron-knot",
      "status": "linked",
-     "blocks": 23,
+     "blocks": 22,
      "lean": "qou:QOU.Archimedean.Positron"
     },
     "proton": {
      "term": "proton",
      "definedBy": "def:categorical-proton",
      "status": "linked",
-     "blocks": 266,
+     "blocks": 267,
      "lean": "qou:QOU.LiftingDescent.Torsion.CategoricalProton"
     },
     "quark": {
      "term": "quark",
      "definedBy": "def:quark",
      "status": "linked",
-     "blocks": 232,
+     "blocks": 233,
      "lean": "qou:QOU.StandardModel.Particles.Quark"
     },
     "strange-quark": {
@@ -777,7 +777,7 @@
     "knot": {
      "status": "no-lean",
      "blocks": 725,
-     "occurrences": 1886,
+     "occurrences": 1885,
      "term": "knot"
     },
     "polynomial": {
@@ -804,8 +804,8 @@
     },
     "matrix": {
      "status": "linked",
-     "blocks": 527,
-     "occurrences": 1126,
+     "blocks": 528,
+     "occurrences": 1129,
      "lean": {
       "source": "mathlib",
       "decl": "Matrix",
@@ -815,8 +815,8 @@
     },
     "representation": {
      "status": "linked",
-     "blocks": 517,
-     "occurrences": 813,
+     "blocks": 518,
+     "occurrences": 816,
      "lean": {
       "source": "mathlib",
       "decl": "Representation",
@@ -851,8 +851,8 @@
     },
     "group": {
      "status": "linked",
-     "blocks": 394,
-     "occurrences": 725,
+     "blocks": 395,
+     "occurrences": 726,
      "lean": {
       "source": "mathlib",
       "decl": "Group",
@@ -882,8 +882,8 @@
     },
     "hecke-algebra": {
      "status": "linked",
-     "blocks": 296,
-     "occurrences": 362,
+     "blocks": 298,
+     "occurrences": 364,
      "lean": {
       "source": "qou",
       "decl": "QOU.GoldmanIwahori.Hecke"
@@ -892,8 +892,8 @@
     },
     "commutative-ring": {
      "status": "linked",
-     "blocks": 281,
-     "occurrences": 368,
+     "blocks": 283,
+     "occurrences": 370,
      "lean": {
       "source": "mathlib",
       "decl": "CommRing",
@@ -903,8 +903,8 @@
     },
     "proton": {
      "status": "linked",
-     "blocks": 266,
-     "occurrences": 511,
+     "blocks": 267,
+     "occurrences": 514,
      "lean": {
       "source": "qou",
       "decl": "QOU.LiftingDescent.Torsion.CategoricalProton"
@@ -912,8 +912,8 @@
     },
     "root-of-unity": {
      "status": "linked",
-     "blocks": 244,
-     "occurrences": 392,
+     "blocks": 246,
+     "occurrences": 396,
      "lean": {
       "source": "mathlib",
       "decl": "IsPrimitiveRoot",
@@ -923,8 +923,8 @@
     },
     "electron": {
      "status": "linked",
-     "blocks": 237,
-     "occurrences": 621,
+     "blocks": 233,
+     "occurrences": 597,
      "lean": {
       "source": "qou",
       "decl": "QOU.Archimedean.Electron"
@@ -932,7 +932,7 @@
     },
     "quark": {
      "status": "linked",
-     "blocks": 232,
+     "blocks": 233,
      "occurrences": 501,
      "lean": {
       "source": "qou",
@@ -950,8 +950,8 @@
     },
     "ideal": {
      "status": "linked",
-     "blocks": 226,
-     "occurrences": 372,
+     "blocks": 227,
+     "occurrences": 373,
      "lean": {
       "source": "mathlib",
       "decl": "Ideal",
@@ -961,8 +961,8 @@
     },
     "categorical-proton": {
      "status": "linked",
-     "blocks": 222,
-     "occurrences": 228,
+     "blocks": 221,
+     "occurrences": 227,
      "lean": {
       "source": "qou",
       "decl": "QOU.LiftingDescent.Torsion.CategoricalProton"
@@ -975,8 +975,8 @@
     },
     "functor": {
      "status": "linked",
-     "blocks": 216,
-     "occurrences": 374,
+     "blocks": 217,
+     "occurrences": 375,
      "lean": {
       "source": "mathlib",
       "decl": "CategoryTheory.Functor",
@@ -1013,8 +1013,8 @@
     },
     "category": {
      "status": "linked",
-     "blocks": 178,
-     "occurrences": 279,
+     "blocks": 179,
+     "occurrences": 280,
      "lean": {
       "source": "mathlib",
       "decl": "CategoryTheory.Category",
@@ -1033,8 +1033,8 @@
     },
     "photon": {
      "status": "linked",
-     "blocks": 176,
-     "occurrences": 421,
+     "blocks": 177,
+     "occurrences": 422,
      "lean": {
       "source": "qou",
       "decl": "QOU.Photon.photon"
@@ -1042,8 +1042,8 @@
     },
     "brings-surface": {
      "status": "linked",
-     "blocks": 172,
-     "occurrences": 173,
+     "blocks": 173,
+     "occurrences": 174,
      "lean": {
       "source": "qou",
       "decl": "QOU.BringsSurface.BringsSurfaceRoot"
@@ -1060,8 +1060,8 @@
     },
     "lepton": {
      "status": "linked",
-     "blocks": 160,
-     "occurrences": 339,
+     "blocks": 161,
+     "occurrences": 338,
      "lean": {
       "source": "qou",
       "decl": "QOU.StandardModel.Particles.Lepton"
@@ -1144,8 +1144,8 @@
     },
     "hadron": {
      "status": "linked",
-     "blocks": 111,
-     "occurrences": 183,
+     "blocks": 112,
+     "occurrences": 184,
      "lean": {
       "source": "qou",
       "decl": "QOU.Hadron"
@@ -1163,7 +1163,7 @@
     "baryon": {
      "status": "unregistered",
      "blocks": 109,
-     "occurrences": 171,
+     "occurrences": 169,
      "lean": {
       "source": "qou",
       "decl": "QOU.Archimedean.BorromeanBaryon"
@@ -1171,8 +1171,8 @@
     },
     "frobenius-pairing": {
      "status": "linked",
-     "blocks": 109,
-     "occurrences": 171,
+     "blocks": 108,
+     "occurrences": 170,
      "lean": {
       "source": "qou",
       "decl": "QOU.FrobeniusPairing"
@@ -1180,8 +1180,8 @@
     },
     "manifold": {
      "status": "linked",
-     "blocks": 103,
-     "occurrences": 132,
+     "blocks": 104,
+     "occurrences": 133,
      "lean": {
       "source": "mathlib",
       "decl": "IsManifold",
@@ -1222,8 +1222,8 @@
     },
     "deuteron": {
      "status": "linked",
-     "blocks": 91,
-     "occurrences": 146,
+     "blocks": 92,
+     "occurrences": 147,
      "lean": {
       "source": "qou",
       "decl": "QOU.StandardModel.Particles.deuteron"
@@ -1250,7 +1250,7 @@
     "meson": {
      "status": "linked",
      "blocks": 77,
-     "occurrences": 177,
+     "occurrences": 176,
      "lean": {
       "source": "qou",
       "decl": "QOU.Torsion.CategoricalMeson"
@@ -1307,8 +1307,8 @@
     },
     "laurent-polynomial": {
      "status": "linked",
-     "blocks": 64,
-     "occurrences": 83,
+     "blocks": 65,
+     "occurrences": 84,
      "lean": {
       "source": "mathlib",
       "decl": "LaurentPolynomial",
@@ -1328,10 +1328,10 @@
     "antiparticle": {
      "status": "linked",
      "blocks": 61,
-     "occurrences": 96,
+     "occurrences": 103,
      "lean": {
       "source": "qou",
-      "decl": "QOU.StandardModel.Particles.antiparticle"
+      "decl": "QOU.StandardModel.Particles.antiparticleCP"
      }
     },
     "fermion": {
@@ -1375,7 +1375,7 @@
     "gluon": {
      "status": "linked",
      "blocks": 53,
-     "occurrences": 89,
+     "occurrences": 88,
      "lean": {
       "source": "qou",
       "decl": "QOU.StandardModel.Particles.IsGluon"
@@ -1441,8 +1441,8 @@
     },
     "borromean-baryon": {
      "status": "linked",
-     "blocks": 46,
-     "occurrences": 64,
+     "blocks": 47,
+     "occurrences": 65,
      "lean": {
       "source": "qou",
       "decl": "QOU.Braiding.BorromeanBaryon"
@@ -1790,7 +1790,7 @@
     "pion": {
      "status": "linked",
      "blocks": 27,
-     "occurrences": 43,
+     "occurrences": 42,
      "lean": {
       "source": "qou",
       "decl": "QOU.StandardModel.Particles.pionPlus"
@@ -1881,15 +1881,6 @@
       "decl": "QOU.BraidsAndKnots.IsotopeKnot"
      }
     },
-    "positron": {
-     "status": "linked",
-     "blocks": 23,
-     "occurrences": 39,
-     "lean": {
-      "source": "qou",
-      "decl": "QOU.Archimedean.Positron"
-     }
-    },
     "rigid-monoidal-category": {
      "status": "linked",
      "blocks": 23,
@@ -1906,6 +1897,15 @@
      "lean": {
       "source": "qou",
       "decl": "QOU.DirectLimitAlgebra"
+     }
+    },
+    "positron": {
+     "status": "linked",
+     "blocks": 22,
+     "occurrences": 43,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Archimedean.Positron"
      }
     },
     "threading-link": {
@@ -2310,6 +2310,17 @@
       "decl": "QOU.StandardModel.Particles.higgsBosonWord"
      }
     },
+    "integral-domain": {
+     "status": "linked",
+     "blocks": 14,
+     "occurrences": 15,
+     "lean": {
+      "source": "mathlib",
+      "decl": "IsDomain",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsDomain#doc"
+     },
+     "term": "integral domain"
+    },
     "ns-regular-qou": {
      "status": "linked",
      "blocks": 14,
@@ -2318,6 +2329,17 @@
       "source": "qou",
       "decl": "QOU.FluidDynamics.GaugeFieldFluidDynamics.BoundaryObservability"
      }
+    },
+    "quaternion": {
+     "status": "linked",
+     "blocks": 14,
+     "occurrences": 33,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Quaternion",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Quaternion#doc"
+     },
+     "term": "quaternion"
     },
     "two-row-stratum": {
      "status": "linked",
@@ -2395,17 +2417,6 @@
       "decl": "QOU.Information.informationBandwidth"
      }
     },
-    "integral-domain": {
-     "status": "linked",
-     "blocks": 13,
-     "occurrences": 14,
-     "lean": {
-      "source": "mathlib",
-      "decl": "IsDomain",
-      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsDomain#doc"
-     },
-     "term": "integral domain"
-    },
     "molecular-braid": {
      "status": "linked",
      "blocks": 13,
@@ -2425,17 +2436,6 @@
       "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=MeasureTheory.ProbabilityMeasure#doc"
      },
      "term": "probability measure"
-    },
-    "quaternion": {
-     "status": "linked",
-     "blocks": 13,
-     "occurrences": 32,
-     "lean": {
-      "source": "mathlib",
-      "decl": "Quaternion",
-      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Quaternion#doc"
-     },
-     "term": "quaternion"
     },
     "aeon-boundary": {
      "status": "linked",
@@ -2593,6 +2593,17 @@
       "decl": "QOU.Core.Instanton.CategoricalJet"
      }
     },
+    "continued-fraction": {
+     "status": "linked",
+     "blocks": 11,
+     "occurrences": 25,
+     "lean": {
+      "source": "mathlib",
+      "decl": "GenContFract",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=GenContFract#doc"
+     },
+     "term": "continued fraction"
+    },
     "frobenius-self-pairing-chirality": {
      "status": "linked",
      "blocks": 11,
@@ -2721,17 +2732,6 @@
       "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CochainComplex#doc"
      },
      "term": "cochain complex"
-    },
-    "continued-fraction": {
-     "status": "linked",
-     "blocks": 10,
-     "occurrences": 24,
-     "lean": {
-      "source": "mathlib",
-      "decl": "GenContFract",
-      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=GenContFract#doc"
-     },
-     "term": "continued fraction"
     },
     "effective-resistance": {
      "status": "linked",
@@ -3091,6 +3091,15 @@
       "decl": "QOU.MassTheory.Archimedean.Antineutrino"
      }
     },
+    "antiparticle-mass-readout": {
+     "status": "linked",
+     "blocks": 7,
+     "occurrences": 7,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout"
+     }
+    },
     "categorical-reeb": {
      "status": "linked",
      "blocks": 7,
@@ -3178,6 +3187,11 @@
      "status": "no-lean",
      "blocks": 7,
      "occurrences": 11
+    },
+    "named-choice-n32": {
+     "status": "no-lean",
+     "blocks": 7,
+     "occurrences": 7
     },
     "poisson-object": {
      "status": "linked",
@@ -3275,6 +3289,17 @@
      "status": "no-lean",
      "blocks": 6,
      "occurrences": 8
+    },
+    "chebyshev-polynomial": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 7,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Polynomial.Chebyshev.T",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Polynomial.Chebyshev.T#doc"
+     },
+     "term": "Chebyshev polynomial"
     },
     "co-molecular-braid": {
      "status": "linked",
@@ -3454,17 +3479,6 @@
       "source": "qou",
       "decl": "QOU.BraidsAndKnots.InterfaceComposition"
      }
-    },
-    "chebyshev-polynomial": {
-     "status": "linked",
-     "blocks": 5,
-     "occurrences": 6,
-     "lean": {
-      "source": "mathlib",
-      "decl": "Polynomial.Chebyshev.T",
-      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Polynomial.Chebyshev.T#doc"
-     },
-     "term": "Chebyshev polynomial"
     },
     "cmb-functor": {
      "status": "linked",
@@ -4377,7 +4391,7 @@
     "named-choice-n8": {
      "status": "no-lean",
      "blocks": 3,
-     "occurrences": 6
+     "occurrences": 7
     },
     "named-choice-n9": {
      "status": "no-lean",
@@ -4827,11 +4841,6 @@
      "blocks": 2,
      "occurrences": 2
     },
-    "named-choice-n32": {
-     "status": "no-lean",
-     "blocks": 2,
-     "occurrences": 2
-    },
     "named-choice-n36": {
      "status": "no-lean",
      "blocks": 2,
@@ -4916,15 +4925,6 @@
       "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=riemannZeta#doc"
      },
      "term": "Riemann zeta function"
-    },
-    "antiparticle-mass-readout": {
-     "status": "linked",
-     "blocks": 1,
-     "occurrences": 1,
-     "lean": {
-      "source": "qou",
-      "decl": "QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout"
-     }
     },
     "antiquark": {
      "status": "linked",

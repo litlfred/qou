@@ -1,6 +1,6 @@
 # Glossary coverage QA
 
-Commit `d50009fafca9`. Advisory: a gap is a warning, never a publish block.
+Commit `58714e503a06`. Advisory: a gap is a warning, never a publish block.
 
 ## fothleitner2003-quaternionic-flags
 
@@ -85,9 +85,9 @@ Commit `d50009fafca9`. Advisory: a gap is a warning, never a publish block.
 | ... with no glossary entry | 4 |
 | Glossary entries | 524 |
 | ... linking a Lean declaration | 427 |
-| Blocks scanned | 4652 |
+| Blocks scanned | 4654 |
 | Blocks with every term linked (pass) | 2738 |
-| Blocks with a gap (warn) | 1348 |
+| Blocks with a gap (warn) | 1350 |
 | Blocks using no listed term (n/a) | 566 |
 
 ### Model terms (physical names): defined in Lean and indexed
@@ -96,20 +96,20 @@ Commit `d50009fafca9`. Advisory: a gap is a warning, never a publish block.
 |---|---:|---|---|---|
 | baryon | 109 | `def:borromean-baryon` | `qou:QOU.Archimedean.BorromeanBaryon` | unregistered |
 | nucleon | 341 | `def:nucleon-hecke-element` | `qou:NucleonHeckeElement` | linked |
-| proton | 266 | `def:categorical-proton` | `qou:QOU.LiftingDescent.Torsion.CategoricalProton` | linked |
-| electron | 237 | `def:electron-knot` | `qou:QOU.Archimedean.Electron` | linked |
-| quark | 232 | `def:quark` | `qou:QOU.StandardModel.Particles.Quark` | linked |
+| proton | 267 | `def:categorical-proton` | `qou:QOU.LiftingDescent.Torsion.CategoricalProton` | linked |
+| electron | 233 | `def:electron-knot` | `qou:QOU.Archimedean.Electron` | linked |
+| quark | 233 | `def:quark` | `qou:QOU.StandardModel.Particles.Quark` | linked |
 | atom | 204 | `def:atom-knot` | `qou:QOU.BraidKnot.AtomKnot` | linked |
 | neutron | 198 | `def:categorical-neutron` | `qou:QOU.LiftingDescent.Torsion.CategoricalNeutron` | linked |
-| photon | 176 | `def:photon` | `qou:QOU.Photon.photon` | linked |
-| lepton | 160 | `def:lepton` | `qou:QOU.StandardModel.Particles.Lepton` | linked |
+| photon | 177 | `def:photon` | `qou:QOU.Photon.photon` | linked |
+| lepton | 161 | `def:lepton` | `qou:QOU.StandardModel.Particles.Lepton` | linked |
 | nucleus | 157 | `def:stable-nucleus` | `qou:QOU.Torsion.StableNucleus` | linked |
-| hadron | 111 | `def:hadron` | `qou:QOU.Hadron` | linked |
+| hadron | 112 | `def:hadron` | `qou:QOU.Hadron` | linked |
 | muon | 111 | `def:muon` | `qou:QOU.StandardModel.Particles.muonWord` | linked |
-| deuteron | 91 | `def:deuteron` | `qou:QOU.StandardModel.Particles.deuteron` | linked |
+| deuteron | 92 | `def:deuteron` | `qou:QOU.StandardModel.Particles.deuteron` | linked |
 | meson | 77 | `def:categorical-meson` | `qou:QOU.Torsion.CategoricalMeson` | linked |
 | boson | 63 | `def:fermion-boson-decomposition` | `qou:QOU.Fermion` | linked |
-| antiparticle | 61 | `def:antiparticle` | `qou:QOU.StandardModel.Particles.antiparticle` | linked |
+| antiparticle | 61 | `def:antiparticle` | `qou:QOU.StandardModel.Particles.antiparticleCP` | linked |
 | fermion | 59 | `def:fermion-boson-decomposition` | `qou:QOU.Fermion` | linked |
 | gluon | 53 | `def:gluon` | `qou:QOU.StandardModel.Particles.IsGluon` | linked |
 | isotope | 52 | `def:isotope-knot` | `qou:QOU.BraidsAndKnots.IsotopeKnot` | linked |
@@ -117,7 +117,7 @@ Commit `d50009fafca9`. Advisory: a gap is a warning, never a publish block.
 | neutrino | 39 | `def:neutrino-knot` | `qou:QOU.Archimedean.Neutrino` | linked |
 | up quark | 35 | `def:up-quark` | `qou:QOU.Archimedean.UpQuark` | linked |
 | pion | 27 | `def:pion` | `qou:QOU.StandardModel.Particles.pionPlus` | linked |
-| positron | 23 | `def:positron-knot` | `qou:QOU.Archimedean.Positron` | linked |
+| positron | 22 | `def:positron-knot` | `qou:QOU.Archimedean.Positron` | linked |
 | Higgs boson | 14 | `def:higgs-boson` | `qou:QOU.StandardModel.Particles.higgsBosonWord` | linked |
 | strange quark | 12 | `def:strange-quark` | `qou:QOU.StandardModel.Particles.strangeQuark` | linked |
 | kaon | 9 | `def:kaon` | `qou:QOU.StandardModel.Particles.kaonPlus` | linked |
