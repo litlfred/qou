@@ -116,6 +116,26 @@ theorem symInt_reflect {K : Type*} [Field K] (q : K) (c : ℤ) :
     simp only [inv_zpow, inv_inv]
     ring
 
+/-- **One summand on a Jucys–Murphy weight vector.** If the relative full twist `L_k` acts by
+    `q^{2c}`, the summand `q·L_k + q⁻¹·L_k⁻¹ − (q + q⁻¹)` acts by
+    `(q^c − q^{−c})(q·q^c − q⁻¹·q^{−c})` (`QOU.BraidKnot.Hecke.reebLaplacianB_smul_of_weight`
+    with `a = q^c`, `b = q^{−c}`), and this equals `(q − q⁻¹)² [c]_q [c+1]_q`. Dividing by
+    `(q − q⁻¹)²` and summing over the cells gives `muLambda q λ`. -/
+-- Ref: [leitner2026] §9
+theorem reeb_weight_summand_eq_symInt {K : Type*} [Field K] (q : K) (hq : q ≠ 0)
+    (hqq : q ≠ q⁻¹) (c : ℤ) :
+    (q ^ c - q⁻¹ ^ c) * (q * q ^ c - q⁻¹ * q⁻¹ ^ c)
+      = (q - q⁻¹) ^ 2 * (symInt q c * symInt q (c + 1)) := by
+  have hd : q - q⁻¹ ≠ 0 := sub_ne_zero.mpr hqq
+  have hq' : q⁻¹ ≠ 0 := inv_ne_zero hq
+  have key : ∀ X Y : K, (q - q⁻¹) ^ 2 * (X / (q - q⁻¹) * (Y / (q - q⁻¹))) = X * Y := by
+    intro X Y
+    have h2 : (q - q⁻¹) ^ 2 ≠ 0 := pow_ne_zero 2 hd
+    rw [div_mul_div_comm, ← sq, mul_div_assoc', mul_comm, mul_div_assoc, div_self h2, mul_one]
+  unfold symInt
+  rw [if_neg hqq, if_neg hqq, zpow_add_one₀ hq, zpow_add_one₀ hq', key]
+  ring
+
 /-- **Peter-Weyl heat-kernel convergence** (conjecture, archimedean).
 
     The named statement of `prop:q-heat-kernel-peter-weyl`: for `0 < q`,

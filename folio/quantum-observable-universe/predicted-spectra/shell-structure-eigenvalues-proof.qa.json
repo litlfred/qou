@@ -718,7 +718,7 @@
           "in_degree": 0,
           "cone_size": 8,
           "depth": 8,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -991,6 +991,21 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes, label references replaced by titles, and witness/Lean file names removed from the prose. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: (S↔P column of prop:shell-structure-eigenvalues row) Ref (library `QOU/Archimedean/shell_structure_eigenvalues.lean:105`) proves only Vieta + Binet recurrence for hypothesised roots λ±; never encodes V̂(n), z or initial data. Sibling `.lean` differs from the library and defines `shellVolume 1 = h/(q^½+q^−½)+1`, i.e. convention C z, against the statement's convention D z = q³/(q²+1) (md:116). Shell energies only via `BorromeanQuark` class field `energy_law`. Narrative: stated V̂(0,q)=1 (md:157) is false for the defined V̂ = z(Tⁿ)₁₁+(Tⁿ)₂₁: V̂(0)=z=q³/(q²+1) (sympy). \"(Tⁿ)₂₁ = U_{n−1}((q−q⁻¹)/2)\" (md:100) is false: n=3 gives (T³)₂₁ − U₂(h/2) = 2 (these are Fibonacci polynomials, U at ih/2 up to iⁿ); library Lean docstring :58 repeats it. Proof (prf:1-2) proves the recurrence for (Tⁿ)₂₁ only (correct; \"det T=−1\" is not what gives (Tⁿ)₂₂=(Tⁿ⁻¹)₂₁, T₂₂=0 is). Proof then carries Rydberg/hydrogen claims: \"ε = 0.1073\" (prf:38) is the stale wrong value the authorNote says was corrected (λ₊−1 = 0.109979); \"reproduces the Rydberg formula to the precision of low-n hydrogen spectroscopy\" (prf:57) is an empirical claim, and e^{−nε} ≈ 1/n² is unproved. No q-range: | λ₊ | >1> | λ₋ | (md:133) needs q>1"
+      },
+      {
+        "field_hash": {
+          "md": "687a763b6158",
+          "ts": "4b0e5ea8ccd7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:32:59Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Objections answered by the current text: q > 1 is assumed up front; the recurrence is proved for T^n by Cayley-Hamilton and hence for V-hat as a fixed linear combination of entries; initial values are V-hat(0) = z, V-hat(1) = zh + 1 as in the statement; the closed form follows from diagonalisation; the stale epsilon, the Chebyshev-U misidentification and the Rydberg/hydrogen claims are gone. Fixed: the ladder is now called asymptotically geometric (explicit Delta E closed form, ratio -> q) and the Rydberg comparison uses limiting ratios (1 versus q) instead of an exact-geometric argument."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1505,6 +1520,21 @@
         "severity": "minor",
         "evidence": "This reproduces the Rydberg formula to the precision of low-$n$ hydrogen spectroscopy. Recomputed from the block's own $\\mathfrak{E}_{bind} \\propto \\lambda_+^{-n}$ with the corrected $\\lambda_+ = q_0$: ratios to $n=1$ are 0.901, 0.812, 0.731, 0.659 for $n = 2..5$, against Rydberg $1/n^2$ = 0.250, 0.111, 0.0625, 0.040 -- off by 3.6x at $n=2$ and 16.5x at $n=5$. An exponential is being called an approximation to a power law over the range where they diverge.",
         "notes": "proposed: state the exponential-vs-power-law gap as the block's finding rather than asserting agreement. Structural; not edited. See anomaly 7 (stale epsilon = 0.1073) and anomaly 6 (the Chebyshev-U identification) in the same family."
+      },
+      {
+        "field_hash": {
+          "md": "687a763b6158",
+          "ts": "4b0e5ea8ccd7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:32:59Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "The claim that the ladder reproduces the Rydberg formula to spectroscopic precision is gone; the proof states the exponential-versus-power-law gap as its finding (ratio of consecutive transition energies tends to q, not to 1) and leaves the 1/n^2 ladder open."
       }
     ],
     "trap-nonspeakable": [
@@ -1560,8 +1590,25 @@
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5",
         "notes": "block has no .lean sibling"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "687a763b6158",
+          "ts": "4b0e5ea8ccd7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:32:59Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "New section QOU.Archimedean.ShellEigenvaluesRing in the sibling .lean (verified exit 0, sorry-free), over any commutative ring with q a unit: transfer_sq (T^2 = hT + 1), transfer_eigen (eigenvectors for q and -q^{-1}), shellVolumeD_zero/one (V(0) = z, V(1) = zh + 1), shellVolumeD_rec (three-term recurrence), shellVolumeD_closed ((q+q^{-1})V(n) = alpha q^n - beta(-q^{-1})^n). These are the narrative's steps with the statement's V-hat; the older shellVolume (different initial value) is not used. lean.ref (QOU.MassTheory.shell_structure_eigenvalues, does not resolve) should point to shellVolumeD_rec or shellVolumeD_closed."
+      }
     ]
   },
-  "updated_at": "2026-11-21T08:10:14.577Z",
+  "updated_at": "2026-12-07T18:32:59Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

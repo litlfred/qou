@@ -15,7 +15,7 @@ export default theorem({
       kind: "caveat",
       date: "2026-11-15",
       body:
-        "The Lean link previously pointed at `substrate_self_duality`, a wrapper around an axiom that was false: " +
+        "(Resolved 2026-12-07: QOU.FrobeniusSelfDuality now proves the bimodule isomorphism A ≅ A* for a symmetric Frobenius form.) The Lean link previously pointed at `substrate_self_duality`, a wrapper around an axiom that was false: " +
         "`SelfDualPairingData` has no counit or snake laws, so `selfDualityMorphism` need not be an isomorphism " +
         "(counterexample in `Type`: A = Bool, Δ b = (true, b)). The axiom and wrapper were removed; the refutation is " +
         "`not_selfDualityMorphism_isIso_unconstrained`. The theorem as stated in prose (for a genuine Frobenius " +
@@ -26,7 +26,7 @@ export default theorem({
   renamedFrom: ["thm:substrate-self-duality"],
   title: "Self-duality of the algebraic layer",
   proofs: ["prf:aether-self-duality"],
-  lean: { ref: "qou:QOU.AlgebraicSubstrate.SelfDualPairingData",
+  lean: { ref: "qou:QOU.FrobeniusSelfDuality.selfDual_bimodule",
     validation: "not_checked",
   },
   uses: ["def:rigid-dualizing-complex"],

@@ -31,7 +31,7 @@
     "category-theory",
     "volume"
   ],
-  "leanRef": "qou:QOU.Core.volume_from_rigidity",
+  "leanRef": "qou:QOU.volume_from_rigidity_conditional",
   "text": "volume-from-rigidity.md",
   "leanSource": "volume-from-rigidity.lean",
   "provenance": "authored"

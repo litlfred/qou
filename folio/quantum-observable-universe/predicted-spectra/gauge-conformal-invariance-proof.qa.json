@@ -718,7 +718,7 @@
           "in_degree": 0,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -975,6 +975,21 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "(S↔P column of thm:gauge-conformal-invariance row) The Lean `gauge_conformal_invariance` (sibling .lean:26-31) proves (α·λⁿ)/(α·λᵐ) = λⁿ/λᵐ, which is `mul_div_mul_left` (a tautology). `q_baseline` is never used, so no deformation q → q' appears at all. False claim (md:7): the exact check (sympy, c_gauge.py) gives λ₊(q) = (h+√(h²+4))/2 = q, so the pole ratio λ₊ⁿ/λ₊ᵐ = q^{n−m}. Counterexample: n=1, m=0 gives ratio 1 at q=1 and 2 at q=2. A global factor α(q,q') that is the same for every pair (n,m) cannot absorb q'^{n−m}/q^{n−m} for two pairs with different n−m. Proof (prf:1) is a single sentence with no computation. Physical content in prf:3 (\"Balmer transition\", \"Cemetery group spike\", aeon relaxation). The statement also carries no q-range."
+      },
+      {
+        "field_hash": {
+          "md": "0287961021f8",
+          "ts": "b73f87aab986"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:37:35Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "The objection no longer applies: the statement now has lambda_+ = q, lambda_- = -q^{-1} and the transformation factor (q'/q)^{+-(n-m)}, which is correct (the old false claim of a single global factor is gone), and the proof derives it: characteristic polynomial (lambda - q)(lambda + q^{-1}), pole ratios q^{n-m} and (-1)^{n-m} q^{-(n-m)}, then the substitution q -> q'. No Balmer, Cemetery-group or aeon content remains."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1413,6 +1428,21 @@
         "severity": "minor",
         "evidence": "The post-QED paragraph restates the proof's own conclusion. The proof ends 'This preserves the exactness of the eigenspace ratio.'; the commentary then says 'The relative ratios of the eigenspaces remain strictly preserved.' - same claim, one intensifier added - and thm:gauge-conformal-invariance has already stated it a third time ('the relative ratio of their eigenspaces is invariant'). Three statements of one claim across a block and its parent.",
         "notes": "Structural, not edited. Proposed fix: delete 'The relative ratios of the eigenspaces remain strictly preserved.' from the commentary; the sentence on either side of it ('the poles do not slide independently' and 'The mathematical distance ... is structurally locked') already carry the consequence, which is what the commentary is for."
+      },
+      {
+        "field_hash": {
+          "md": "0287961021f8",
+          "ts": "b73f87aab986"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:37:35Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "The post-QED commentary that restated the conclusion is gone; the proof ends with the equal-separation consequence, stated once."
       }
     ],
     "trap-performed-warmth": [
@@ -1518,6 +1548,21 @@
         "severity": "minor",
         "evidence": "Three nominalised, agentless sentences, two of them opaque: 'Direct algebraic verification on the Hecke eigenvalues isolates the conformal scaling as a global factor.' (four-word nominal subject), 'For eigenvalues structured as words in $q$, the relative quotient factors through the fundamental algebra relations.' ('the relative quotient' is never defined and the sentence has no recoverable referent), and 'The mathematical distance between a primary Balmer transition and a higher-order Cemetery group spike is structurally locked.' (two long noun phrases bracketing a copula).",
         "notes": "Structural, not edited. Two content defects reported to the batch alongside it: (1) 'All eigenvalues remain strictly bound to words of the generators $q$ and $q^{-1}$' calls q and q^-1 GENERATORS - per 7a the generators are sigma_i and q is the deformation parameter; the intended claim is presumably that eigenvalues are Laurent monomials in q. (2) The proof proper is three assertions and a QED box with no argument: 'direct algebraic verification' names a method without performing it, and 'factors through the fundamental algebra relations' names no relation. Also, the block invokes the Cemetery group without a uses[] edge to def:cemetery-group (which does exist, in knots-particles-confinement/)."
+      },
+      {
+        "field_hash": {
+          "md": "0287961021f8",
+          "ts": "b73f87aab986"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:37:35Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "The opaque nominalised sentences ('direct algebraic verification isolates...', 'the relative quotient factors through...', 'Balmer transition ... Cemetery group spike') are gone; each step now names its object and computation, and q is called the aether parameter, not a generator."
       }
     ],
     "wall-base-ring-minimal": [
@@ -1538,8 +1583,25 @@
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5",
         "notes": "block has no .lean sibling"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0287961021f8",
+          "ts": "b73f87aab986"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:37:35Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "New section QOU.Archimedean.GaugeConformal in the sibling .lean (verified exit 0, sorry-free), over any field with q, q' != 0 and n, m in Z: transfer_eigen (eigenvalues q, -q^{-1}), pole_ratio_plus, pole_ratio_minus, gauge_conformal_invariance_deformation (both transformations with alpha = q'/q). The older gauge_conformal_invariance (mul_div_mul_left at one q) is left in place; lean.ref should point to GaugeConformal.gauge_conformal_invariance_deformation."
+      }
     ]
   },
-  "updated_at": "2026-11-15T21:56:04.250Z",
+  "updated_at": "2026-12-07T18:37:35Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

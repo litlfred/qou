@@ -1638,6 +1638,23 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "38594eaa7437",
+          "ts": "715133d6f37f",
+          "lean": "38b9abccdd34",
+          "lean_statement": "aa661bb7be01"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:47.357Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "mu_singlet_lt_mu_triplet (ordered field, z = q^3/(q^2+1)) proves exactly the statement via h_lt_two_z_conventionD (2z-h = (q^4+1)/(q(q^2+1))); mu_sum_eq_one and singlet_binds_more (OrderedLogComparison, alpha>0) match the opening and the transport paragraph."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2268,5 +2285,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:17:42.955Z"
+  "updated_at": "2026-12-07T18:40:47.357Z"
 }

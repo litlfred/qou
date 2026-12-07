@@ -25,7 +25,7 @@
     "non-degenerate",
     "woronowicz"
   ],
-  "leanRef": "qou:QOU.Core.exists_axiom_1_frobenius",
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Axiom1.exists_axiom_1_holds",
   "text": "qou-exists-axiom-1.md",
   "leanSource": "qou-exists-axiom-1.lean",
   "provenance": "authored"

@@ -5,7 +5,7 @@ import HeckeTemperleyLieb.QHeatKernelRate
 
 Bean `qou-8vt2` (define `ϑ_K`), fibre route, step after `QHeatKernelRate`.
 
-`prop:q-beta-c-k-recursion-from-habiro-q-difference` writes the fibre Habiro element as the
+`conj:q-beta-c-k-recursion-from-habiro-q-difference` writes the fibre Habiro element as the
 heat-kernel trace over the Hecke modules,
 
     Z_q(t) = Σ_{λ ∈ Λ} d_λ(q) · exp_q(−μ_λ(q)·t),

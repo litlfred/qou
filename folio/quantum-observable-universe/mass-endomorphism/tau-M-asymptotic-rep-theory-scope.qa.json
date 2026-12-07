@@ -682,7 +682,7 @@
           "pagerank": 0.000074,
           "edge_span_max": 0,
           "edge_span_mean": 0,
-          "worst_target": "emits fwd-ref to quantum-observable-universe/mass-theory: prop:q-beta-c-k-recursion-from-habiro-q-difference"
+          "worst_target": "emits fwd-ref to quantum-observable-universe/mass-theory: conj:q-beta-c-k-recursion-from-habiro-q-difference"
         }
       }
     ],
