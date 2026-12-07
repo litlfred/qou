@@ -2974,6 +2974,7 @@ import QOU.MassTheory.MTower.CableCut
 import QOU.MassTheory.MTower.CableSymmetriser
 import QOU.MassTheory.MTower.CableSymmetriserTrace
 import QOU.MassTheory.MTower.CableSymmetriserEq
+import QOU.MassTheory.MTower.ColourAntisymmetriser
 import QOU.MassTheory.MTower.LocalityRenewal
 import QOU.MassTheory.MTower.PressureDepth
 import QOU.MassTheory.MTower.RenewalTail

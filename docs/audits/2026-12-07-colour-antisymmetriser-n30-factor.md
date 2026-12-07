@@ -57,4 +57,44 @@ gives a nonzero difference where the ledger says zero, or the reverse.
 
 ## Result
 
-(Filled in after the Lean and the exact test.)
+Every preregistered claim holds. Lean: `QOU/MassTheory/MTower/ColourAntisymmetriser.lean`
+(`scripts/lean-verify.sh` clean, sorry-free; `#print axioms`: `propext`, `Classical.choice`,
+`Quot.sound`, and only `propext`, `Quot.sound` for `z2_sub_z3`).
+
+| Lean | Statement |
+|---|---|
+| `qbar_hqh` | `q̄ h + 1 = q̄²` for `q̄ = h − q`, from `q h + 1 = q²` alone (Claim A). |
+| `alt_mul_g`, `alt_mul_ginv` | `Alt · g_i = q̄ · Alt`, `Alt · g_i⁻¹ = (−q) · Alt` on every cable generator. |
+| **`alt_mul_word`** | `Alt · w = q̄^{n₊} (−q)^{n₋} · Alt` for a signed cable word (Claim B, the N30 factor). |
+| `tr_alt` | `tr(Alt b k) = Π_{m<k} (1 + z q̄ Σ_{j≤m} q̄^{2j})`, any `z` (Claim D). |
+| `alt_cable_cut`, `alt_cable_chain` | the cut and the chain with antisymmetriser interfaces (Claim C). |
+| `z2_sub_z3` | `(q²+1)(q⁴+q²+1)(z₂ − z₃) = q³` (Claim E, first half). |
+
+Stating the antisymmetriser at `q̄ = h − q` needs no hypothesis `q q̄ = 1`: the relation
+`q h + 1 = q²` already makes `q` invertible with inverse `q − h`. PR #12785 states the same element
+as `Sym T (−q̄)` with `h = q − q̄`; the two agree on the Hecke tower. The route through the dual
+tower `g' = −g⁻¹` (inventory item 1) is not needed: the substitution of the weight alone gives
+every theorem.
+
+**Exact test** (`probes/colour_antisymmetriser_item9_probe.py`, run with `python3 -I`; output below; exact rationals,
+`q = 3/2`, Jimbo `gl₃` `Ř` with `Ř² = (q − q⁻¹) Ř + 1`, quantum trace with `K^{2ρ}`):
+
+* `z₂ − z₃ = 216/1729`, equal to `q³/((q²+1)(q⁴+q²+1))`.
+* (a) on `V^{⊗3} ⊂ W^{⊗3}` the normalised trace of `Alt₂` is `0`; on `W^{⊗3}`,
+  `tr(Alt₂)/symScalar = 46656/2352637 = [3]⁻³`.
+* (b) for `n = 2, 3, 4`, the Markov ratio is `z₂` on `V^{⊗n}` (with the restricted `gl₃`
+  pivotal) and `z₃` on `W^{⊗n}`; both checks pass and they distinguish the two values.
+
+**Item-9 reading.** No contradiction. #12772 T1 and the `z₂` column of item 9 are the same
+trace: the trace on the submodule `V^{⊗n}`. The `z₃` column is the trace on `W^{⊗n}`, which needs
+the `gl₃` braiding on `W` (the datum `LeviColourGl3Braiding`, no instance). The two weight vectors
+are non-proportional because they live on different modules: `Λ³V = 0` (column cap) and
+`Λ³W ≅ 𝟏` (singlet). Proposed ledger wording, to go into item 9 after #12785 merges (the mass-tower
+thread owns that file until then and agreed to this):
+
+> The two parameters are the Markov ratios of one braiding on two modules: on `V^{⊗n}` the ratio is
+> `z₂`, also when `V^{⊗n}` is read inside `W^{⊗n}` for the Levi object `W = V ⊕ det⁻¹` (#12772 T1),
+> and on `W^{⊗n}`, with the `gl₃` braiding datum `LeviColourGl3Braiding`, it is `z₃`. The weight
+> `w_(1³)` is the column cap at `z₂` (`tr_alt_rowCap`, `N = 2`) and the colour singlet at `z₃`
+> (`tr_singlet`). *Open:* an instance of `LeviColourGl3Braiding` inside the aether, which is what
+> constructing `W₃` at level `r = 3` now means.
