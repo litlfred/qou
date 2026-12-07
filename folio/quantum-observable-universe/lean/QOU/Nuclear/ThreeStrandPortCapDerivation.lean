@@ -306,4 +306,118 @@ theorem cap3Strand_placement :
 
 end Instance
 
+section Premises
+
+/-! ### Where P1–P3 come from
+
+**P1 from the density web and `K₄` saturation.** A nucleon's density operator is a `(3, 3)`-web
+with `6` ports (`ckm_ket_vs_density_port_cap`, proved). If every bond uses `p` ports at each end
+and `⁴He = K₄` uses all six ports of each nucleon (degree `3`), then `3p = 6`, so `p = 2`: a bond
+uses one strand pair, and a nucleon has `6/2 = 3` pairs to place (`bond_uses_one_pair`). The
+`K₄` saturation is the corpus reading of `⁴He`; with it P1 is forced, and W6 (`p = 1`) is
+excluded.
+
+**P2 from energy minimisation.** Each placed pair binds with energy `−c`, `c > 0`, the same on
+every bond. An admissible placement is a set of at most `3` bonds (three pairs, one per bond).
+The placements of least energy are exactly those of size `min(3, d)` (`groundState_iff`).
+Minimising energy is an owner-sanctioned selection rule (ruling 2026-11-22).
+
+**P3 from bond-independent energy.** If the placement weight depends on a placement only
+through its energy, and the energy only through the number of pairs placed, the weight is
+invariant under every permutation of the bonds (`permInvariant_of_card`).
+
+Together: a placement weight that is a function of energy, supported on the ground states, is
+saturated and symmetric (`groundStatePlacement_saturated`, `groundStatePlacement_permInvariant`).
+-/
+
+open QOU.Nuclear.CKMWebPortCapAndModeSum
+
+/-- **P1.** With the `6`-port density web (proved) and `K₄` using every port of each of its
+degree-`3` nucleons, a bond uses `2` ports (one strand pair) and each nucleon has `3` pairs. -/
+theorem bond_uses_one_pair (p : ℕ) (hsat : 3 * p = baryonDensityWeb.totalPorts) :
+    p = 2 ∧ baryonDensityWeb.totalPorts / p = 3 := by
+  have h6 : baryonDensityWeb.totalPorts = 6 := (ckm_ket_vs_density_port_cap 0).2.1
+  rw [h6] at hsat ⊢
+  have : p = 2 := by omega
+  subst this
+  exact ⟨rfl, rfl⟩
+
+variable {K : Type*} [CommRing K] {d : ℕ}
+
+omit [CommRing K] in
+/-- A weight that depends on a set of bonds only through its size is permutation invariant. -/
+theorem permInvariant_of_card (f : ℕ → K) :
+    PermInvariant (fun S : Finset (Fin d) => f S.card) :=
+  fun σ S => by simp [Finset.card_map]
+
+variable [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- Energy of a placement: each placed pair binds with `−c`. -/
+def placementEnergy (c : K) (S : Finset (Fin d)) : K := -(c * S.card)
+
+/-- Admissible placements: at most three pairs, one per bond. -/
+def Admissible (S : Finset (Fin d)) : Prop := S.card ≤ 3
+
+/-- A ground state: admissible, and of energy at most that of every admissible placement. -/
+def GroundState (c : K) (S : Finset (Fin d)) : Prop :=
+  Admissible S ∧ ∀ T : Finset (Fin d), Admissible T → placementEnergy c S ≤ placementEnergy c T
+
+/-- **P2.** For `c > 0` the ground states are exactly the placements of `min(3, d)` pairs. -/
+theorem groundState_iff {c : K} (hc : 0 < c) (S : Finset (Fin d)) :
+    GroundState c S ↔ S.card = min 3 d := by
+  have hle : S.card ≤ d := by simpa using Finset.card_le_univ S
+  -- an admissible set of the maximal size exists
+  obtain ⟨T, hT⟩ : ∃ T : Finset (Fin d), T.card = min 3 d :=
+    Finset.exists_subset_card_eq (s := Finset.univ) (by simp) |>.imp fun _ h => h.2
+  unfold GroundState Admissible placementEnergy
+  constructor
+  · rintro ⟨hS3, hmin⟩
+    have h := hmin T (by rw [hT]; exact min_le_left _ _)
+    rw [hT] at h
+    have hcast : ((min 3 d : ℕ) : K) ≤ (S.card : K) := by
+      by_contra hn; push_neg at hn; nlinarith
+    have : min 3 d ≤ S.card := by exact_mod_cast hcast
+    exact le_antisymm (le_min hS3 hle) this
+  · intro h
+    refine ⟨by rw [h]; exact min_le_left _ _, fun U hU => ?_⟩
+    have hUd : U.card ≤ d := by simpa using Finset.card_le_univ U
+    have : U.card ≤ S.card := by rw [h]; exact le_min hU hUd
+    have hcast : (U.card : K) ≤ (S.card : K) := by exact_mod_cast this
+    nlinarith
+
+/-- A placement weight that depends on the energy only, supported on ground states. -/
+noncomputable def groundStatePlacement (c : K) (g : K → K) : Finset (Fin d) → K :=
+  fun S => if S.card = min 3 d then g (placementEnergy c S) else 0
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- **P2 for the ground-state weight.** -/
+theorem groundStatePlacement_saturated (c : K) (g : K → K) :
+    Saturated (groundStatePlacement (d := d) c g) (min 3 d) :=
+  fun S hS => by simp [groundStatePlacement, hS]
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- **P3 for the ground-state weight.** -/
+theorem groundStatePlacement_permInvariant (c : K) (g : K → K) :
+    PermInvariant (groundStatePlacement (d := d) c g) :=
+  fun σ S => by simp [groundStatePlacement, placementEnergy, Finset.card_map]
+
+end Premises
+
+section GroundStateCap
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **The port cap from energy minimisation.** For any weight that depends on a placement only
+through its energy and is supported on the ground states (bond-independent pair energy `c > 0`),
+normalised to total weight `1`, every bond of a degree-`d ≥ 1` nucleon has occupancy
+`cap3Strand d = min(1, 3·d⁻¹)`. -/
+theorem groundState_occupancy_eq_cap3Strand {d : ℕ} (c : K) (g : K → K)
+    (htot : totalWeight (groundStatePlacement (d := d) c g) = 1) (hd : 1 ≤ d) (i : Fin d) :
+    occupancy (groundStatePlacement (d := d) c g) i = cap3Strand (d : K) :=
+  occupancy_eq_cap3Strand (groundStatePlacement_saturated c g)
+    (groundStatePlacement_permInvariant c g) htot hd
+    (isUnit_iff_ne_zero.mpr (by positivity)) i
+
+end GroundStateCap
+
 end QOU.Nuclear.ThreeStrandPortCapDerivation

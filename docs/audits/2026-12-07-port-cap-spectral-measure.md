@@ -73,6 +73,23 @@ by `threeStrandPortCap_of_placement`; `cap3Strand_placement` shows the premises 
 placement, weight `1/C(d, min(3,d))` per set). The conjecture block `conj:three-strand-port-cap` now states the
 derivation and keeps the geometric-mean clause as the part not derived. Rows stay Conditional.
 
+## Finishing the derivations (owner, 2026-12-07 07:55Z: *"finish derivations. prove"*)
+
+| Step | Result | Lean |
+|---|---|---|
+| P1 one pair per bond | **Derived** from the proved 6-port `(3,3)` density web plus the `K₄` saturation reading of ⁴He: `3p = 6` forces `p = 2`, three pairs per nucleon; W6 excluded | `bond_uses_one_pair` |
+| P2 saturation | **Derived** from energy minimisation (owner ruling 2026-11-22) with a bond-independent pair energy `−c < 0`: ground states are exactly the `min(3,d)`-sets | `groundState_iff` |
+| P3 symmetry | **Derived**: a weight depending on the placement only through its energy is permutation invariant | `permInvariant_of_card`, `groundStatePlacement_permInvariant` |
+| Port cap | Every normalised energy-only ground-state weight gives each bond `cap3Strand d` | `groundState_occupancy_eq_cap3Strand` |
+| Spectral argument | **Derived.** Dirac observation law `XᵏY ↦ ħ_q q⁻ᵏ` (`FilteredLocality.observation_mass`): mode weights have ratio exactly `q⁻¹` | `diracModeWeight_succ`, `dirac_spectral_trunc` |
+| Spectral prefactor | **No-go as stated.** The Dirac law gives `ħ_q q⁻¹ ℳ₁(q⁻¹)`, and `ħ_q·(q ℳ₁) = q²·(ħ_q q⁻¹ ℳ₁)`; with `I₀² = m_e` the class fails for every `q > 1` | `production_eq_dirac_mul`, `not_linearSpectralMeasure_of_dirac_law` |
+
+Port cap: what remains assumed is the K₄ saturation reading of ⁴He, a bond-independent pair energy, and a
+weight that depends only on energy (all corpus readings, no numbers). Spectral measure: the argument is
+settled; the factor `q²/ħ_q` between production and the Dirac law (12.43 at q₀ = 1.10998, comparison only) must
+come from the unit `I₀²`, which no corpus result fixes. Reading the production pair weight under the Dirac law
+with `I₀² = m_e` would lower every binding by that factor; not wired, not chosen.
+
 ## Coordination
 
 The mass-tower thread owns R̂_k / E_Z vs a trace; P3 (a trace on bond labels is permutation invariant) is the

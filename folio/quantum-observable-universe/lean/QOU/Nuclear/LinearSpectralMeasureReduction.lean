@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
 import QOU.Nuclear.ProductionBindingHypotheses
 import QOU.Nuclear.NuclearBindingConjectures
 import CompactQuantumMetrics.HaarMomentKernel
@@ -157,5 +158,81 @@ theorem haarMoment_not_geometric (h1 : qSqNum q 1 ≠ (0 : K)) (h2 : qSqNum q 2 
   exact hq (pow_eq_zero_iff two_ne_zero |>.mp this)
 
 end Haar
+
+section DiracObservationLaw
+
+/-! ### The per-step weight from the Dirac observation law
+
+`𝒟 = q⁻¹X + ħ_q Y` (`def:categorical-dirac-operator`; `X` raises degree, `Y = ι_ξ∇` observes).
+Reading a word until its first observation, `XᵏY` carries weight `ħ_q·ρᵏ`, `ρ = q⁻¹`, and these
+weights sum to `1` (`FilteredLocality.observation_mass`). Take spectral mode `k` to be the word
+`XᵏY` (degree `k` at the first observation; the ground mode `k = 0` drops out of `(λ_k − λ_0)²`).
+Then:
+
+* the mode weights are geometric with ratio exactly `ρ = q⁻¹` (`diracModeWeight_succ`): the linear
+  argument is **derived**, and the Laplacian argument `q⁻²` (which the `𝒟²` slot depth carries)
+  is not the spectral one;
+* the spectral sum is `ħ_q·ρ·ℳ₁(ρ)` (`dirac_spectral_trunc` for every finite `N`);
+* that is **not** the production `q·ℳ₁(q⁻¹)`: `ħ_q·(q·ℳ₁) = q²·(ħ_q ρ ℳ₁)`
+  (`production_eq_dirac_mul`), so with `I₀² = m_e` the class fails for every `q > 1`
+  (`not_linearSpectralMeasure_of_dirac_law`). It holds only if the unit is `I₀² = m_e·q²/ħ_q`.
+-/
+
+variable {K : Type*} [Field K]
+
+/-- Weight of spectral mode `k` under the Dirac observation law: the word `XᵏY`, `ħ·ρᵏ`. -/
+def diracModeWeight (ρ : K) (k : ℕ) : K := (1 - ρ) * ρ ^ k
+
+/-- The mode weights are geometric with ratio `ρ`. -/
+theorem diracModeWeight_succ (ρ : K) (k : ℕ) :
+    diracModeWeight ρ (k + 1) = ρ * diracModeWeight ρ k := by
+  unfold diracModeWeight; ring
+
+/-- Closed form of the Dirac-weighted spectral sum: `ħ·ρ·ℳ₁(ρ)`. -/
+noncomputable def diracSpectralMeasure (ρ : K) : K := (1 - ρ) * ρ * spectralMultiplierM1 ρ
+
+/-- **Finite sums.** `(1 − ρ)³ Σ_{k=1}^N k²·ħρᵏ = ħρ((1 + ρ) − ρᴺ(...))`: the Dirac-weighted
+sum is `ħρ` times the Casimir series, whose closed form is `ℳ₁(ρ)`. -/
+theorem dirac_spectral_trunc (ρ : K) (N : ℕ) :
+    (1 - ρ) ^ 3 * ∑ k ∈ Finset.Icc 1 N, (k : K) ^ 2 * diracModeWeight ρ k =
+      (1 - ρ) * ρ * ((1 + ρ) - ρ ^ N * (((N : K) + 1) ^ 2 - (2 * (N : K) ^ 2 + 2 * (N : K) - 1) * ρ +
+        (N : K) ^ 2 * ρ ^ 2)) := by
+  rw [← cubic_casimir_generating_series ρ N]
+  unfold casimirGeneratingTrunc diracModeWeight
+  rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun k hk => ?_
+  obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by have := (Finset.mem_Icc.1 hk).1; omega⟩
+  simp only [Nat.add_sub_cancel, pow_succ]
+  ring
+
+/-- **Production versus the Dirac law.** `ħ_q·(q·ℳ₁(q⁻¹)) = q²·(ħ_q q⁻¹ ℳ₁(q⁻¹))`. -/
+theorem production_eq_dirac_mul {q : K} (hq : q ≠ 0) :
+    (1 - q⁻¹) * (q * spectralMultiplierM1 q⁻¹) = q ^ 2 * diracSpectralMeasure q⁻¹ := by
+  unfold diracSpectralMeasure
+  field_simp
+
+variable [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **No-go for the stated prefactor.** With the Dirac observation law and the unit `I₀² = m_e`,
+the pair weight `m_e·(ħ_q q⁻¹ ℳ₁(q⁻¹))·b₁` does not satisfy `LinearSpectralMeasure` for any
+`q > 1` (`m_e, b₁ ≠ 0`). -/
+theorem not_linearSpectralMeasure_of_dirac_law {q me b1 : K} (hq : 1 < q) (hme : me ≠ 0)
+    (hb1 : b1 ≠ 0) :
+    ¬ LinearSpectralMeasure K q me b1 (me * diracSpectralMeasure q⁻¹ * b1) := by
+  intro h
+  have e := h.pair_eq
+  have e1 := mul_left_cancel₀ hme (mul_right_cancel₀ hb1 e)
+  have hq0 : 0 < q := lt_trans zero_lt_one hq
+  have hi0 : 0 < q⁻¹ := inv_pos.mpr hq0
+  have hi1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have hM : 0 < spectralMultiplierM1 q⁻¹ :=
+    spectralMultiplierM1_pos hi0.le hi1
+      (isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr (ne_of_gt hi1)))
+  unfold diracSpectralMeasure at e1
+  have hc : (1 - q⁻¹) * q⁻¹ = q := mul_right_cancel₀ hM.ne' e1
+  have : (1 - q⁻¹) * q⁻¹ < 1 := by nlinarith
+  linarith
+
+end DiracObservationLaw
 
 end QOU.Nuclear.LinearSpectralMeasureReduction
