@@ -23,3 +23,7 @@ The bound leaves room for a smaller reading: the tower as the **correction** `�
 *Seen before this addendum (not a prediction):* the witness `mtower-colour-fidelity.witness.json` gives the production proton piece `p` (11 letters) `M_20 = −1.51254 U`, i.e. `−6.875 MeV` with its tower-summed `U = 4.54503 MeV`, against `−12 m_e = −6.13199 MeV` (12 % off).
 
 **T1b.** Evaluate `M_S` (vacuum form S, `K = 20`, the production fusion engine in the production centre chart; the herm chart is reported as the backup, not used for the pass) on the bare Borromean word `β_Bor = (σ₀σ₁⁻¹)³`, the word whose trace enters `F_Bor`. Pass (derivation candidate): `|U·M_S(β_Bor) + 12 m_e| ≤ 10⁻⁶ · 12 m_e` in both units (`U = m_e/f_U` at q0, and the witness's tower-summed U). Otherwise: no, and the miss is reported. No other word is tried for this pass.
+
+## Addendum T1c (written 2026-12-07, before the run)
+
+The bound holds for every word, so it also tests `conj:muon-lepton-relation` as a tower value. **T1c:** `R_μ(q0) = (Vol(4₁)/ħ_q² · f_U) / (f(1)([2]² − 1))`. Prediction: `R_μ > 1` (from 83 for the proton and m_μ/m_p ≈ 1/8.9, roughly 9). If `R_μ ≤ 1`, the muon relation is compatible with a tower value and that is reported.
