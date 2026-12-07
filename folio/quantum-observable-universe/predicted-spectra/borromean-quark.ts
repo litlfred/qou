@@ -1,7 +1,8 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:borromean-quark",
+export default definition({
+  label: "def:borromean-quark",
+  renamedFrom: ["conj:borromean-quark"],
   title:
     "Quarks as Borromean-linked unknots in the exceptional divisor",
   lean: {
@@ -10,9 +11,9 @@ export default conjecture({
   },
   authorNotes: [
     {
-      kind: "caveat",
+      kind: "status",
       date: "2026-12-07",
-      body: "**Superseded in part (bean `qou-z4ti`).** The mass form $m = \\mathrm{Vol}/\\hbar_q^2$ uses the superseded scalar aether density, and the 2026-11-24 audit marks the Lean carrier as vacuous (the `canonical` instance inhabits the class outright). The Milnor link-homotopy fact is correct. The statement is kept as written, pending a restatement decision by the owner.",
+      body: "Restated from `conj:borromean-quark` to a definition (owner card 2026-12-07 17:28Z, \"Definition, mass paragraph to bin\"; bean `qou-z4ti`), following conjecture audit C (NOT-A-CONJECTURE). The block now defines the colour-tube realisation of `def:borromean-baryon` and the up/down quark as a strand weight. The mass paragraph ($m = \\mathrm{Vol}/\\hbar_q^2$, the superseded scalar density) was retired to fsh-guts (`retired-blocks/predicted-spectra/2026-12-07/borromean-quark-mass-paragraph.md`). Downstream blocks that cite it keep their own hypothesis classes; the label changed, their status did not. Open: audit C found that \"No diquark is stable\" conflicts with `conj:color-superconductivity-borromean`.",
     },
     {
       kind: "caveat",

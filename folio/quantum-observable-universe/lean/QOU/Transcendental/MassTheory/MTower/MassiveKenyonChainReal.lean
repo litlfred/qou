@@ -1,6 +1,4 @@
-import QOU.MassTheory.MTower.MassiveKenyonChain
-import Mathlib.Analysis.Complex.Trigonometric
-import QOU.Core.MassiveKenyonChainReal
+import QOU.Transcendental.MassTheory.MTower.MassiveKenyonChainReal.MassSqSinh
 
 /-!
 # The colour ladder as a massive Kenyon chain — evaluation layer (`ℝ`): the archimedean step
@@ -10,24 +8,15 @@ declaration names). This file keeps what needs the real place.
 
 The real place enters through `mass_sq_sinh` (kept with it, because their statements or proofs are analytic or use it: `qIntBal_sinh`). Every declaration whose statement and proof are algebraic lives in Core.
 
-Archimedean step: T2 mass_sq_sinh
+The earlier steps of this file are a chain of modules under `MassiveKenyonChainReal/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 qIntBal_sinh
 -/
 
 namespace QOU.MassTheory.MTower.MassiveKenyonChain
 
 open MathlibExt.Electrical.Ladder
-
-/-- `m² = [2] − 2 = 4 sinh²(λ/2)` at `q = e^λ`. -/
-theorem mass_sq_sinh (l : ℝ) :
-    Real.exp l + (Real.exp l)⁻¹ - 2 = 4 * Real.sinh (l / 2) ^ 2 := by
-  rw [Real.sinh_eq]
-  have e1 : Real.exp (l / 2) * Real.exp (l / 2) = Real.exp l := by
-    rw [← Real.exp_add]; ring_nf
-  have e2 : Real.exp (-(l / 2)) * Real.exp (-(l / 2)) = (Real.exp l)⁻¹ := by
-    rw [← Real.exp_add, ← Real.exp_neg]; ring_nf
-  have e3 : Real.exp (l / 2) * Real.exp (-(l / 2)) = 1 := by
-    rw [← Real.exp_add]; simp
-  linear_combination -e1 - e2 + 2 * e3
 
 /-- `[n] = sinh(nλ)/sinh λ` at `q = e^λ`. -/
 theorem qIntBal_sinh (l : ℝ) (n : ℕ) :

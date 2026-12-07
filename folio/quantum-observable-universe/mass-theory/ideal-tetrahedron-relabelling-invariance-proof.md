@@ -4,7 +4,7 @@ The volume of an ideal tetrahedron is a symmetric function of its three dihedral
 $$
   z' = z, \qquad z'' = \frac{1}{1-z}, \qquad z''' = 1 - \frac{1}{z},
 $$
-and the dihedral angles are their arguments, $\theta_1 = \arg z$, $\theta_2 = \arg\frac{1}{1-z}$, $\theta_3 = \arg\bigl(1 - \frac1z\bigr)$. Each of the three Möbius maps preserves the upper half plane, so all three angles lie in $(0,\pi)$. The volume is Milnor's Lobachevsky sum \cite{milnor1982},
+and the dihedral angles are their arguments, $\theta_1 = \arg z$, $\theta_2 = \arg\frac{1}{1-z}$, $\theta_3 = \arg\bigl(1 - \frac{1}{z}\bigr)$. Each of the three Möbius maps preserves the upper half plane, so all three angles lie in $(0,\pi)$. The volume is Milnor's Lobachevsky sum \cite{milnor1982},
 $$
   \mathrm{vol}(z) = \Lambda(\theta_1) + \Lambda(\theta_2) + \Lambda(\theta_3).
 $$
