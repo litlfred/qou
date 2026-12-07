@@ -19,14 +19,16 @@ namespace, same declaration names), over a commutative ring with `q⁻¹ = Ring.
 two-row Wedderburn accounting (`zD`, `zDBar`, `twoRowWeightD`, the `H₇`/`H₈` weight and generator
 sums), the weighted-trace extension (`rightTrace_*_norm_*`, `rightTrace2_*`, `leftChainOp_*`), the
 pair parameter `alphaSix`, `alphaSix_add_betaSix` and the pinned-`α₆` Coulomb exclusion
-`h7_h8_pinned_alphaSix_not_coulomb` (over a domain), and the cross-cluster skein identities
-(per-theorem strangler, `skills/local/qou-lean-rules.md` §7e; milestone `qou-tnz0`).
+`h7_h8_pinned_alphaSix_not_coulomb` (over a domain), the cross-cluster skein identities, and
+§3, the split-bundle hypercharge traces, the `3/8` mixing ratio, the GMN slope and the anomaly
+cancellation, written without fractions in integer units (`2T₃`, `3Y`, `6Q`; owner ruling
+2026-12-07) (per-theorem strangler, `skills/local/qou-lean-rules.md` §7e; milestone `qou-tnz0`).
+The earlier field form of §3 is in the Recycle Bin (`fsh-guts/retired-lean/nuclear/`).
 
 This file keeps:
 
-1. §3, the split-bundle hypercharge traces with rational constants over a characteristic-zero field;
-2. §4, the `Z`-channel residuals of the field-typed `CoulombNeedsZRemoval.exch`;
-3. the archimedean Yukawa decoupling bound.
+1. §4, the `Z`-channel residuals of the field-typed `CoulombNeedsZRemoval.exch`;
+2. the archimedean Yukawa decoupling bound.
 
 Archimedean step: T2 sixty_five_div_twenty_four_le_exp_one
 -/
@@ -41,153 +43,6 @@ open QOU.QBeta.WeightedTraceSide (Kw R Rinv rightTrace leftTrace rightTrace_R ri
 open QOU.QBeta.PairTermSectorSymmetry (pairTerm not_coulomb_of_pinned_alpha)
 open QOU.QBeta.CoulombNeedsZRemoval (exch CoulombShape coulombShape_iff_Z_removed)
 open QOU.MassTheory.QuarkChargeReduction (qu qd charges_of_c)
-
-section SplitBundleHyperchargeSlope
-
-variable {K : Type*} [Field K] [CharZero K]
-
-/-- Weak-isospin Cartan generator `T₃ = diag(+1/2, -1/2, 0, 0, 0)` on the 5-dimensional split
-bundle `F = V₂ ⊕ W₃*`. -/
-def splitT3 : Fin 5 → K := ![1 / 2, -1 / 2, 0, 0, 0]
-
-/-- `SU(2) × SU(3)`-centralizer hypercharge generator `Y = diag(y₂, y₂, y₃, y₃, y₃)` on
-`F = V₂ ⊕ W₃*`. -/
-def splitY (y2 y3 : K) : Fin 5 → K := ![y2, y2, y3, y3, y3]
-
-/-- Candidate electric charge `Q = T₃ + α_Y · Y` on `F = V₂ ⊕ W₃*`. -/
-def splitQ (αY y2 y3 : K) (i : Fin 5) : K := splitT3 i + αY * splitY y2 y3 i
-
-/-- **Weak-Isospin Traces on `F = V₂ ⊕ W₃*`:**
-`Tr_F(T₃) = 0`, `Tr_F(T₃²) = 1/2`, and `Tr_F((2 T₃)²) = 2`. -/
-theorem splitT3_traces :
-    (∑ i : Fin 5, splitT3 (K := K) i = 0) ∧
-    (∑ i : Fin 5, (splitT3 (K := K) i) ^ 2 = 1 / 2) ∧
-    (∑ i : Fin 5, (2 * splitT3 (K := K) i) ^ 2 = 2) := by
-  refine ⟨?_, ?_, ?_⟩ <;> (simp [Fin.sum_univ_five, splitT3]; try norm_num)
-
-/-- **Exact Killing Orthogonality (`Tr_F(T₃ Y) = 0`):** -/
-theorem splitT3_orthogonal_splitY (y2 y3 : K) :
-    ∑ i : Fin 5, splitT3 i * splitY y2 y3 i = 0 := by
-  simp [Fin.sum_univ_five, splitT3, splitY]
-  ring
-
-/-- **Traceless `su(5)` Hypercharge Ratio (`Tr_F(Y) = 0 ↔ y₃ = -(2/3) y₂`):** -/
-theorem traceless_splitY_iff (y2 y3 : K) :
-    (∑ i : Fin 5, splitY y2 y3 i = 0) ↔ y3 = -(2 / 3) * y2 := by
-  have hsum_eq : (∑ i : Fin 5, splitY y2 y3 i) = 2 * y2 + 3 * y3 := by
-    simp [Fin.sum_univ_five, splitY]
-    ring
-  rw [hsum_eq]
-  constructor
-  · intro h
-    linear_combination h / 3
-  · intro h
-    rw [h]
-    ring
-
-/-- **Hypercharge Killing Norm `Tr_F((Y/2)²) = 5/6` on `F = V₂ ⊕ W₃*`:**
-At the standard weak-doublet unit `y₂ = -1` (`y₃ = 2/3`), `Tr_F((Y/2)²) = 5/6` and
-`Tr_F(Y²) = 10/3`. -/
-theorem splitY_half_sq_trace :
-    (∑ i : Fin 5, (splitY (-1 : K) (2 / 3) i / 2) ^ 2 = 5 / 6) ∧
-    (∑ i : Fin 5, (splitY (-1 : K) (2 / 3) i) ^ 2 = 10 / 3) := by
-  constructor <;> (simp [Fin.sum_univ_five, splitY]; norm_num)
-
-/-- **Full Chiral SM Generation (`5̄ ⊕ 10`, 15 Weyl States) Killing Traces & `sin²θ_W⁰ = 3/8` (`qou-fbrp`):**
-Across one complete chiral generation (`6` `Q_L`, `3` `u_R^c`, `3` `d_R^c`, `2` `L_L`, `1` `e_R^c`),
-`Tr_G(T₃²) = 2` and `Tr_G((Y/2)²) = 10/3 = 4 · (5/6)`, giving the exact unrenormalized Weinberg
-mixing ratio `3/8` on both `F = V₂ ⊕ W₃*` and `G = 5̄ ⊕ 10`. -/
-theorem weinberg_trace_ratio_three_eighths :
-    let trF_T3Sq : K := ∑ i : Fin 5, (splitT3 (K := K) i) ^ 2
-    let trF_HalfYSq : K := ∑ i : Fin 5, (splitY (-1 : K) (2 / 3) i / 2) ^ 2
-    let trG_T3Sq : K := 6 * (1 / 2) ^ 2 + 2 * (1 / 2) ^ 2
-    let trG_HalfYSq : K :=
-      6 * ((1 / 3 : K) / 2) ^ 2 + 3 * ((-4 / 3 : K) / 2) ^ 2 + 3 * ((2 / 3 : K) / 2) ^ 2 +
-        2 * ((-1 : K) / 2) ^ 2 + 1 * ((2 : K) / 2) ^ 2
-    trG_T3Sq = 2 ∧
-    trG_HalfYSq = 10 / 3 ∧
-    trG_HalfYSq = 4 * trF_HalfYSq ∧
-    trF_T3Sq / (trF_T3Sq + trF_HalfYSq) = 3 / 8 ∧
-    trG_T3Sq / (trG_T3Sq + trG_HalfYSq) = 3 / 8 := by
-  dsimp only
-  rw [splitT3_traces.2.1, splitY_half_sq_trace.1]
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> norm_num
-
-/-- **Unconditional GMN Slope `α_Y = 1/2` from Coideal Highest-Weight Neutrality (`qou-20sx`):**
-On `F = V₂ ⊕ W₃*` at `y₂ = -1`, tracelessness `Tr_F(Y) = 0` together with neutrality of the upper
-weak-doublet ray `Q(ν_L) = splitQ α_Y (-1) y₃ 0 = 0` holds **iff** `α_Y = 1/2` and `y₃ = 2/3`. -/
-theorem gmn_slope_half_iff (αY y3 : K) :
-    (∑ i : Fin 5, splitY (-1 : K) y3 i = 0) ∧ splitQ αY (-1) y3 0 = 0 ↔
-      αY = 1 / 2 ∧ y3 = 2 / 3 := by
-  rw [traceless_splitY_iff (-1) y3]
-  unfold splitQ splitT3 splitY
-  simp only [Matrix.cons_val_zero]
-  constructor
-  · rintro ⟨hy3, hQ⟩
-    exact ⟨by linear_combination -hQ, by linear_combination hy3⟩
-  · rintro ⟨rfl, rfl⟩
-    constructor <;> norm_num
-
-/-- **GMN Slope `α_Y = ±1/2` from Killing-Norm Closure `Tr_F(Q²) = 4/3`:**
-By Killing orthogonality `Tr_F(T₃ Y) = 0`, `Tr_F(Q²) = 1/2 + (10/3) α_Y²`, so `Tr_F(Q²) = 4/3`
-(matching `Tr_F(T₃²) / Tr_F(Q²) = 3/8`) forces `α_Y² = 1/4` (`α_Y = ±1/2`), and `Q(ν_L) = 0`
-selects `α_Y = 1/2` uniquely. -/
-theorem gmn_slope_half_from_killing_norm (αY : K) :
-    (∑ i : Fin 5, (splitQ αY (-1 : K) (2 / 3) i) ^ 2 = 4 / 3 ↔ αY = 1 / 2 ∨ αY = -1 / 2) ∧
-    ((∑ i : Fin 5, (splitQ αY (-1 : K) (2 / 3) i) ^ 2 = 4 / 3 ∧
-        splitQ αY (-1) (2 / 3) 0 = 0) ↔ αY = 1 / 2) := by
-  have hquad :
-      ∑ i : Fin 5, (splitQ αY (-1 : K) (2 / 3) i) ^ 2 = 1 / 2 + (10 / 3) * αY ^ 2 := by
-    simp [Fin.sum_univ_five, splitQ, splitT3, splitY]
-    ring
-  rw [hquad]
-  have hiff : (1 / 2 : K) + (10 / 3) * αY ^ 2 = 4 / 3 ↔ αY = 1 / 2 ∨ αY = -1 / 2 := by
-    constructor
-    · intro h
-      have hfac : (αY - 1 / 2) * (αY + 1 / 2) = 0 := by
-        linear_combination (3 / 10 : K) * h
-      rcases mul_eq_zero.mp hfac with hminus | hplus
-      · left; exact sub_eq_zero.mp hminus
-      · right; linear_combination hplus
-    · rintro (rfl | rfl) <;> norm_num
-  refine ⟨hiff, ?_⟩
-  rw [hiff]
-  unfold splitQ splitT3 splitY
-  simp only [Matrix.cons_val_zero]
-  constructor
-  · rintro ⟨_, h0⟩
-    linear_combination -h0
-  · rintro rfl
-    exact ⟨Or.inl rfl, by norm_num⟩
-
-/-- **Derived Quark Charges `(2/3, -1/3)`, Nucleon Charges `(1, 0)`, and Chiral Anomaly Cancellation:**
-Exterior-square primitive coproduct `Y(Q_L) = (-y₂) + (-y₃) = 1 - 2/3 = 1/3` together with the
-derived slope `α_Y = 1/2` pins `c = α_Y Y(Q_L) = 1/6` in `QuarkChargeReduction` (over `[CharZero K]`),
-deriving `(q_u, q_d) = (2/3, -1/3)`, `(Q_p, Q_n) = (1, 0)`, and exact cancellation of gravitational
-`Tr_G(Y)`, mixed `SU(2)² U(1)_Y`, and cubic `Tr_G(Y³)` anomalies. -/
-theorem chiral_generation_anomaly_cancellation :
-    let y2 : K := -1
-    let y3 : K := 2 / 3
-    let αY : K := 1 / 2
-    let yQL : K := (-y2) + (-y3)
-    let c : K := αY * yQL
-    yQL = 1 / 3 ∧
-    c = 1 / 6 ∧
-    qu c = 2 / 3 ∧
-    qd c = -1 / 3 ∧
-    2 * qu c + qd c = 1 ∧
-    qu c + 2 * qd c = 0 ∧
-    (6 * yQL + 3 * (-2 * y3) + 3 * y3 + 2 * y2 + 1 * (-2 * y2) = 0) ∧
-    (3 * yQL + 1 * y2 = 0) ∧
-    (6 * yQL ^ 3 + 3 * (-2 * y3) ^ 3 + 3 * y3 ^ 3 + 2 * y2 ^ 3 + 1 * (-2 * y2) ^ 3 = 0) := by
-  dsimp only
-  have hc : (1 / 2 : K) * (-(-1) + -(2 / 3)) = 1 / 6 := by ring
-  obtain ⟨hqu, hqd⟩ := charges_of_c ((1 / 2 : K) * (-(-1) + -(2 / 3))) hc
-  refine ⟨by ring, hc, hqu, hqd, ?_, ?_, by ring, by ring, by ring⟩
-  · rw [hqu, hqd]; ring
-  · rw [hqu, hqd]; ring
-
-end SplitBundleHyperchargeSlope
 
 section ZChannelRemovalAlgebraic
 
