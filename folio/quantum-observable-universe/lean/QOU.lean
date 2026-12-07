@@ -526,6 +526,7 @@ import BraidKnotOctonion.SphericalCategory
 import MathlibExt.PivotalDuality
 import BraidKnotOctonion.SphericalDualDimension
 import MathlibExt.PivotalTrace
+import MathlibExt.NegligibleMorphisms
 import BraidKnotOctonion.PivotalTraceBridge
 import BraidKnotOctonion.CategoricalSMatrix
 import MathlibExt.GramNondegenerate
