@@ -35,7 +35,7 @@ namespace QOU.Mass.QBetaProxyHReduction
 variable {R : Type*} [Field R]
 
 /-- The bandwidth `h = q − q⁻¹`. -/
-noncomputable def hOf (q : R) : R := QOU.Core.QStep.stepTwo q q⁻¹
+noncomputable def hOf (q : R) : R := QStep.stepTwo q q⁻¹
 /-- The categorical scale `E₀ = 1/(q(q−1))` (in `m_e` units). -/
 noncomputable def E0 (q : R) : R := (q * (q - 1))⁻¹
 

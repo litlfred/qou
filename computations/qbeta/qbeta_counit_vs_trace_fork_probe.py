@@ -97,7 +97,7 @@ ANCHORS = {
     "muon": mp.mpf(_q0_for("muon")),
 }
 M_E = mp.mpf("0.51099895069")
-Q_CODATA = mp.mpf("0.78233341")
+Q_CODATA = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
 
 
 def main() -> int:

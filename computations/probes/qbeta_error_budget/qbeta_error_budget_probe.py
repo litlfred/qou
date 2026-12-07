@@ -159,7 +159,7 @@ for k, ex in norms.items():
     OUT["numbers"]["normalisations_q1"][k] = str(c1)
 
 print("7. Comparison (CODATA, outside any proof)")
-QB = mp.mpf("0.78233341")  # CODATA 2022 m_n - m_p - m_e
+QB = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))  # CODATA 2022 m_n - m_p - m_e
 NP = mp.mpf("1.29333251")
 F = QB / Qb
 c_needed = (QB / me) / ratio

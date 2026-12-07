@@ -41,6 +41,9 @@ API, demonstrating the migration path for the 15+ legacy callers.
 Output: `per-atom-audit-witnesses.witness.json`.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
@@ -85,17 +88,17 @@ ATOM_AUDITS = [
     ("4He", 4, 2, 2,  float(AME_B_HE4_MEV_VALIDATION), 29.9557, "Type 1 (SDP single-block, magic A·8G with ν=2 extrap)",
      ["Option F (Wigner SU(4) singlet projection)", "Option H (Bloch h² regulator)",
       "Atlas H_12 multi-block correction"]),
-    ("8Be", 8, 4, 4,  56.49951,   62.3383, "Type 2 (α-cluster recursion non-multiplicative h²)",
+    ("8Be", 8, 4, 4,  _NI.AME2020_B_Be8_MEV,   62.3383, "Type 2 (α-cluster recursion non-multiplicative h²)",
      ["Replace recursion with per-atom H_24 SDP", "Canonical 4He first → propagates"]),
-    ("12C",  12, 6, 6,  92.16175, 97.1480, "Type 2 (α-cluster inheritance from 4He)",
+    ("12C",  12, 6, 6,  _NI.AME2020_B_C12_MEV, 97.1480, "Type 2 (α-cluster inheritance from 4He)",
      ["Same as 8Be — fix 4He propagates here"]),
-    ("16O",  16, 8, 8, 127.61929, 134.3846, "Type 2 (α-cluster inheritance from 4He)",
+    ("16O",  16, 8, 8, _NI.AME2020_B_O16_MEV, 134.3846, "Type 2 (α-cluster inheritance from 4He)",
      ["Same — fix 4He propagates here"]),
-    ("20Ne", 20, 10, 10, 160.64486, 174.0483, "Type 2 (α-cluster inheritance from 4He)",
+    ("20Ne", 20, 10, 10, _NI.AME2020_B_Ne20_MEV, 174.0483, "Type 2 (α-cluster inheritance from 4He)",
      ["Same — fix 4He propagates here"]),
-    ("24Mg", 24, 12, 12, 198.25690, 216.1389, "Type 2 (α-cluster accumulation)",
+    ("24Mg", 24, 12, 12, _NI.AME2020_B_Mg24_MEV, 216.1389, "Type 2 (α-cluster accumulation)",
      ["Same — fix 4He propagates here"]),
-    ("40Ca", 40, 20, 20, 342.05210, 408.7713, "Type 2 (α-cluster accumulation, largest)",
+    ("40Ca", 40, 20, 20, _NI.AME2020_B_Ca40_MEV, 408.7713, "Type 2 (α-cluster accumulation, largest)",
      ["Same — fix 4He propagates here"]),
 ]
 

@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "negron2023",
+  "type": "article",
+  "title": "Revisiting the Steinberg representation at arbitrary roots of 1",
+  "author": [
+    {
+      "family": "Negron",
+      "given": "Cris"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2306.14453",
+  "note": "arXiv:2306.14453"
+}

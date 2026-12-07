@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import BraidKnotOctonion.PLVertexSlide
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Analysis.Normed.Module.Basic
+import QOU.Core.PL.LinkPositions
 
 set_option autoImplicit false
 
@@ -50,6 +51,17 @@ keep them off the adjacent edges (a linear-algebra argument). Nothing here is sp
 `E` is any real normed space. In `ℝ³` each span is a proper subspace, so generic `c` satisfy
 the three conditions; that is used in `PLRegularProjection.lean`.
 
+## Moved to Core
+
+`Shape`, `Shape.Slot`, `nx`, `pv` and their finite combinatorics, together with the
+cyclic-shift arithmetic (`sh_last`, `sh_zero`, …), now live in `QOU.Core.PL.LinkShape`.
+Positions, `edgeW`, `Simple`, `poly`, `link`, `deltaEquiv_update`, `simple_of` and
+`posOf` hold over any ordered commutative ring and now live in `QOU.Core.PL.LinkPositions`
+(the scalar is explicit there: `edgeW ℝ W`). Same names; strangler bean `qou-tnz4`.
+
+Archimedean step: T3 Shape.Simple.exists_slide (the ε-neighbourhood from compactness,
+`IsCompact.exists_thickening_subset_open`; the rest is linear algebra).
+
 ## What is NOT proved here
 
 * Regular projections themselves: `PLRegularProjection.lean`.
@@ -59,341 +71,9 @@ namespace QOU.MathlibExt.PL
 
 open Set
 
-/-! ## Shapes and slots -/
-
-/-- **The shape of a link**: `k` components, component `i` with `n i + 1 ≥ 3` vertices. -/
-structure Shape where
-  /-- Number of components. -/
-  k : ℕ
-  /-- One less than the number of vertices of each component. -/
-  n : Fin k → ℕ
-  /-- Each component has at least three vertices. -/
-  two_le : ∀ i, 2 ≤ n i
-
 namespace Shape
 
-variable (σ : Shape)
-
-/-- A vertex slot: component `i`, vertex `j`. Slot `e` also names the edge starting at `e`. -/
-abbrev Slot := Σ i : Fin σ.k, Fin (σ.n i + 1)
-
-variable {σ}
-
-/-- The next slot of the same component. -/
-def nx (e : σ.Slot) : σ.Slot := ⟨e.1, finRotate _ e.2⟩
-
-/-- The previous slot of the same component. -/
-def pv (e : σ.Slot) : σ.Slot := ⟨e.1, (finRotate _).symm e.2⟩
-
-@[simp] lemma nx_fst (e : σ.Slot) : (nx e).1 = e.1 := rfl
-
-@[simp] lemma pv_fst (e : σ.Slot) : (pv e).1 = e.1 := rfl
-
-@[simp] lemma nx_pv (e : σ.Slot) : nx (pv e) = e := by
-  simp [nx, pv]
-
-@[simp] lemma pv_nx (e : σ.Slot) : pv (nx e) = e := by
-  simp [nx, pv]
-
-lemma nx_injective : Function.Injective (nx (σ := σ)) := fun e f h => by
-  rw [← pv_nx e, h, pv_nx]
-
-lemma nx_eq_iff {e f : σ.Slot} : nx e = f ↔ e = pv f :=
-  ⟨fun h => by rw [← h, pv_nx], fun h => by rw [h, nx_pv]⟩
-
-private lemma coe_finRotate' {m : ℕ} (i : Fin (m + 1)) :
-    ((finRotate _ i : Fin (m + 1)) : ℕ) = if (i : ℕ) = m then (0 : ℕ) else (i : ℕ) + 1 := by
-  by_cases hi : (i : ℕ) = m
-  · have : i = Fin.last m := Fin.ext hi
-    subst this
-    rw [finRotate_last, if_pos hi]
-    rfl
-  · rw [if_neg hi]
-    exact coe_finRotate_of_ne_last (fun e => hi (by simp [e]))
-
-/-- `finRotate` has no fixed point on `Fin (m + 1)`, `m ≥ 1`. -/
-private lemma finRotate_ne_self {m : ℕ} (hm : 1 ≤ m) (j : Fin (m + 1)) : finRotate _ j ≠ j := by
-  intro h
-  have := congrArg Fin.val h
-  rw [coe_finRotate'] at this
-  have hj := j.isLt
-  split_ifs at this <;> omega
-
-/-- Two rotations never return to the start when there are at least three vertices. -/
-private lemma finRotate_finRotate_ne_self {m : ℕ} (hm : 2 ≤ m) (j : Fin (m + 1)) :
-    finRotate _ (finRotate _ j) ≠ j := by
-  intro h
-  have := congrArg Fin.val h
-  rw [coe_finRotate', coe_finRotate'] at this
-  have hj := j.isLt
-  split_ifs at this <;> omega
-
-lemma nx_ne (e : σ.Slot) : nx e ≠ e := by
-  intro h
-  have h2 : (nx e).2 = e.2 := by
-    obtain ⟨i, j⟩ := e
-    simp only [nx, Sigma.mk.inj_iff, heq_eq_eq, true_and] at h
-    exact h
-  exact finRotate_ne_self (by have := σ.two_le e.1; omega) _ h2
-
-lemma pv_ne (e : σ.Slot) : pv e ≠ e := fun h => nx_ne (pv e) (by rw [nx_pv, h])
-
-lemma nx_nx_ne (e : σ.Slot) : nx (nx e) ≠ e := by
-  intro h
-  obtain ⟨i, j⟩ := e
-  simp only [nx, Sigma.mk.inj_iff, heq_eq_eq, true_and] at h
-  exact finRotate_finRotate_ne_self (σ.two_le i) j h
-
-lemma nx_ne_pv (e : σ.Slot) : nx e ≠ pv e := fun h => nx_nx_ne (pv e) (by rw [nx_pv, h])
-
-lemma pv_pv_ne (e : σ.Slot) : pv (pv e) ≠ e := by
-  intro h
-  have := congrArg (fun x => nx (nx x)) h
-  simp only [nx_pv] at this
-  exact nx_nx_ne e this.symm
-
-/-! ## Positions -/
-
-variable {E : Type*} [AddCommGroup E] [Module ℝ E]
-
-/-- The edge in slot `e`: from vertex `e` to vertex `nx e`. -/
-def edgeW (W : σ.Slot → E) (e : σ.Slot) : Set E := segment ℝ (W e) (W (nx e))
-
-/-- **Simple positions**: the vertices are distinct, an edge meets the next one exactly in their
-shared vertex, and non-adjacent edges are disjoint. -/
-def Simple (W : σ.Slot → E) : Prop :=
-  Function.Injective W ∧
-    ∀ e f, e ≠ f →
-      edgeW W e ∩ edgeW W f = if f = nx e then {W f} else if e = nx f then {W e} else ∅
-
-/-- The `i`-th component as a polygon. -/
-def poly (W : σ.Slot → E) (i : Fin σ.k) : Polygon E where
-  n := σ.n i
-  two_le := σ.two_le i
-  v j := W ⟨i, j⟩
-
-lemma poly_edge (W : σ.Slot → E) (i : Fin σ.k) (j : Fin (σ.n i + 1)) :
-    (poly W i).edge j = edgeW W ⟨i, j⟩ := rfl
-
-lemma poly_carrier (W : σ.Slot → E) (i : Fin σ.k) :
-    (poly W i).carrier = ⋃ j, edgeW W ⟨i, j⟩ := rfl
-
-variable {W : σ.Slot → E}
-
-lemma Simple.adj (h : Simple W) (e : σ.Slot) : edgeW W e ∩ edgeW W (nx e) = {W (nx e)} := by
-  rw [h.2 e (nx e) (nx_ne e).symm, if_pos rfl]
-
-lemma Simple.disj (h : Simple W) {e f : σ.Slot} (hef : e ≠ f) (h1 : f ≠ nx e) (h2 : e ≠ nx f) :
-    Disjoint (edgeW W e) (edgeW W f) := by
-  rw [disjoint_iff_inter_eq_empty, h.2 e f hef, if_neg h1, if_neg h2]
-
-lemma Simple.isSimple (h : Simple W) (i : Fin σ.k) : (poly W i).IsSimple := by
-  refine ⟨fun j j' hj => ?_, fun j j' hjj => ?_⟩
-  · have := h.1 hj
-    simpa using this
-  · have hne : (⟨i, j⟩ : σ.Slot) ≠ ⟨i, j'⟩ := fun e => hjj (by simpa using e)
-    rw [poly_edge, poly_edge, h.2 _ _ hne]
-    have e1 : ((⟨i, j'⟩ : σ.Slot) = nx ⟨i, j⟩) ↔ j' = (poly W i).next j := by
-      simp [nx, Polygon.next, poly]
-    have e2 : ((⟨i, j⟩ : σ.Slot) = nx ⟨i, j'⟩) ↔ j = (poly W i).next j' := by
-      simp [nx, Polygon.next, poly]
-    simp only [e1, e2]
-    rfl
-
-lemma Simple.disjoint (h : Simple W) :
-    Pairwise fun i j => Disjoint (poly W i).carrier (poly W j).carrier := by
-  intro i i' hii
-  rw [poly_carrier, poly_carrier, Set.disjoint_iUnion_left]
-  intro j
-  rw [Set.disjoint_iUnion_right]
-  intro j'
-  have hne : (⟨i, j⟩ : σ.Slot) ≠ ⟨i', j'⟩ := fun e => hii (congrArg Sigma.fst e)
-  refine h.disj hne (fun e => hii ?_) (fun e => hii ?_)
-  · exact (congrArg Sigma.fst e).symm
-  · exact congrArg Sigma.fst e
-
-/-- **The link with positions `W`.** -/
-def link (W : σ.Slot → E) (h : Simple W) : PolygonalLink E where
-  k := σ.k
-  comp := poly W
-  simple := h.isSimple
-  disjoint := h.disjoint
-
-lemma link_carrier (h : Simple W) : (link W h).carrier = ⋃ e, edgeW W e := by
-  ext x
-  simp only [PolygonalLink.carrier, link, poly_carrier, mem_iUnion]
-  exact ⟨fun ⟨i, j, hx⟩ => ⟨⟨i, j⟩, hx⟩, fun ⟨⟨i, j⟩, hx⟩ => ⟨i, j, hx⟩⟩
-
-lemma edgeW_subset_carrier (h : Simple W) (e : σ.Slot) : edgeW W e ⊆ (link W h).carrier := by
-  rw [link_carrier]; exact subset_iUnion (edgeW W) e
-
-/-! ## Moving one vertex is a Δ-equivalence under the triangle conditions -/
-
-private lemma mod_of_lt_two_mul {a m : ℕ} (h : a < 2 * m) :
-    a % m = if a < m then a else a - m := by
-  split_ifs with h1
-  · exact Nat.mod_eq_of_lt h1
-  · rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
-
-private lemma sh_val {n r : ℕ} (i : Fin (n + 1)) : (sh n r i).val = (i.val + r) % (n + 1) := rfl
-
-private lemma sh_last {n : ℕ} (j : Fin (n + 1)) : sh n (j.val + 1) (Fin.last n) = j := by
-  apply Fin.ext
-  rw [sh_val, Fin.val_last, mod_of_lt_two_mul (by omega)]
-  split_ifs <;> omega
-
-private lemma sh_zero {n : ℕ} (j : Fin (n + 1)) : sh n (j.val + 1) 0 = finRotate _ j := by
-  apply Fin.ext
-  rw [sh_val, coe_finRotate', Fin.val_zero, mod_of_lt_two_mul (by omega)]
-  split_ifs <;> omega
-
-private lemma sh_penult {n : ℕ} (h2 : 2 ≤ n) (j : Fin (n + 1)) :
-    sh n (j.val + 1) ⟨n - 1, by omega⟩ = (finRotate _).symm j := by
-  rw [Equiv.eq_symm_apply]
-  apply Fin.ext
-  rw [coe_finRotate', sh_val, mod_of_lt_two_mul (by omega)]
-  split_ifs <;> simp_all <;> omega
-
-private lemma sh_ne_sh_last {n : ℕ} (j : Fin (n + 1)) {i : Fin (n + 1)} (hi : i ≠ Fin.last n) :
-    sh n (j.val + 1) i ≠ j := by
-  intro h
-  apply hi
-  apply Fin.ext
-  have hv := congrArg Fin.val h
-  rw [sh_val, mod_of_lt_two_mul (by omega)] at hv
-  have hi' : i.val ≠ n := fun e => hi (Fin.ext e)
-  have := i.isLt
-  have := j.isLt
-  rw [Fin.val_last]
-  split_ifs at hv <;> omega
-
-variable {E : Type*} [AddCommGroup E] [Module ℝ E] {σ : Shape}
-
-lemma poly_update_of_ne (W : σ.Slot → E) (s : σ.Slot) (c : E) {i : Fin σ.k} (hi : i ≠ s.1) :
-    poly (Function.update W s c) i = poly W i := by
-  simp only [poly, Polygon.mk.injEq, heq_eq_eq, true_and]
-  funext j
-  exact Function.update_of_ne (fun e => hi (congrArg Sigma.fst e)) _ _
-
-lemma rot_poly_update (W : σ.Slot → E) (s : σ.Slot) (c : E) :
-    (poly (Function.update W s c) s.1).rot (s.2.val + 1) =
-      ((poly W s.1).rot (s.2.val + 1)).setLast c := by
-  obtain ⟨m, j⟩ := s
-  simp only [poly, Polygon.rot, Polygon.setLast, Polygon.mk.injEq, heq_eq_eq, true_and]
-  funext i
-  by_cases hi : i = Fin.last _
-  · subst hi
-    rw [Function.update_self, sh_last]
-    exact Function.update_self _ _ _
-  · rw [Function.update_of_ne hi, Function.update_of_ne]
-    intro e
-    apply sh_ne_sh_last j hi
-    rw [Sigma.mk.inj_iff] at e
-    exact eq_of_heq e.2
-
-/-- **Moving the vertex in slot `s` to `c` is a Δ-equivalence** when `c ∉ {b, d}`,
-`[b, c] ∩ [c, d] ⊆ {c}`, the triangle `{b, d, c}` meets the link only in `[b, d]`, and the
-triangle `{a, c, b}` meets the moved link only in `[a, c]`; here `b = W s`, `d = W (nx s)`,
-`a = W (pv s)`. -/
-theorem deltaEquiv_update (W : σ.Slot → E) (hW : Simple W) (s : σ.Slot) (c : E)
-    (hW' : Simple (Function.update W s c))
-    (hca : c ≠ W s) (hcb : c ≠ W (nx s))
-    (hseg : segment ℝ (W s) c ∩ segment ℝ c (W (nx s)) ⊆ {c})
-    (htri₁ : convexHull ℝ {W s, W (nx s), c} ∩ (⋃ e, edgeW W e) = segment ℝ (W s) (W (nx s)))
-    (htri₂ : convexHull ℝ {W (pv s), c, W s} ∩ (⋃ e, edgeW (Function.update W s c) e) =
-      segment ℝ (W (pv s)) c) :
-    DeltaEquiv (link W hW) (link _ hW') := by
-  set W' := Function.update W s c with hW'_def
-  set L := link W hW
-  set L' := link W' hW'
-  set m := s.1
-  set r := s.2.val + 1
-  set L₁ := L.rotateComp m r
-  set L₂ := L'.rotateComp m r
-  have h1 : Move L L₁ := L.move_rotateComp m r
-  have h2 : Move L' L₂ := L'.move_rotateComp m r
-  have hL₁m : L₁.comp m = (poly W m).rot r := by
-    show Function.update (poly W) m ((poly W m).rotateBy r) m = _
-    rw [Function.update_self, Polygon.rotateBy_eq_rot]
-  have hL₂m : L₂.comp m = (poly W' m).rot r := by
-    show Function.update (poly W') m ((poly W' m).rotateBy r) m = _
-    rw [Function.update_self, Polygon.rotateBy_eq_rot]
-  have hlast : ((poly W m).rot r).v (Fin.last _) = W s := by
-    show W ⟨m, sh _ r (Fin.last _)⟩ = W s
-    rw [sh_last]
-  have hzero : ((poly W m).rot r).v 0 = W (nx s) := by
-    show W ⟨m, sh _ r 0⟩ = W (nx s)
-    rw [sh_zero]
-    rfl
-  have hpen : ((poly W m).rot r).v ((poly W m).rot r).penult = W (pv s) := by
-    show W ⟨m, sh _ r ⟨σ.n m - 1, _⟩⟩ = W (pv s)
-    rw [sh_penult (σ.two_le m)]
-    rfl
-  have hc₁ : L₁.carrier = ⋃ e, edgeW W e := by
-    rw [PolygonalLink.rotateComp_carrier, link_carrier]
-  have hc₂ : L₂.carrier = ⋃ e, edgeW W' e := by
-    rw [PolygonalLink.rotateComp_carrier, link_carrier]
-  have key : DeltaEquiv L₁ L₂ := by
-    refine PolygonalLink.deltaEquiv_setLast L₁ L₂ (Equiv.refl _) m c (fun i hi => ?_) ?_ ?_ ?_
-      ?_ ?_ ?_
-    · show Function.update (poly W') m ((poly W' m).rotateBy r) i =
-        Function.update (poly W) m ((poly W m).rotateBy r) i
-      rw [Function.update_of_ne hi, Function.update_of_ne hi]
-      exact poly_update_of_ne W s c hi
-    · show L₂.comp m = _
-      rw [hL₂m, hL₁m]
-      exact rot_poly_update W s c
-    · rw [hL₁m, hlast]; exact hca
-    · rw [hL₁m, hzero]; exact hcb
-    · rw [hL₁m, hlast, hzero]; exact hseg
-    · rw [hL₁m, hlast, hzero, hc₁]; exact htri₁
-    · rw [hL₁m, hlast, hpen, hc₂]; exact htri₂
-  exact Relation.EqvGen.trans _ _ _ (Relation.EqvGen.rel _ _ h1)
-    (Relation.EqvGen.trans _ _ _ key (Relation.EqvGen.symm _ _ (Relation.EqvGen.rel _ _ h2)))
-
-/-! ## A criterion for simple positions -/
-
-section Criterion
-
-variable {E : Type*} [AddCommGroup E] [Module ℝ E] {σ : Shape} {W : σ.Slot → E}
-
-lemma right_mem_edgeW (e : σ.Slot) : W (nx e) ∈ edgeW W e := right_mem_segment ℝ _ _
-
-lemma left_mem_edgeW (e : σ.Slot) : W e ∈ edgeW W e := left_mem_segment ℝ _ _
-
-/-- Simplicity from its halves: injective positions, adjacent edges meet only in the shared
-vertex, non-adjacent edges are disjoint. -/
-theorem simple_of (hinj : Function.Injective W)
-    (hadj : ∀ e, edgeW W e ∩ edgeW W (nx e) ⊆ {W (nx e)})
-    (hdisj : ∀ e f, e ≠ f → f ≠ nx e → e ≠ nx f → Disjoint (edgeW W e) (edgeW W f)) :
-    Simple W := by
-  refine ⟨hinj, fun e f hef => ?_⟩
-  split_ifs with h1 h2
-  · subst h1
-    exact Subset.antisymm (hadj e)
-      (singleton_subset_iff.mpr ⟨right_mem_edgeW e, left_mem_edgeW _⟩)
-  · subst h2
-    rw [inter_comm]
-    exact Subset.antisymm (hadj f)
-      (singleton_subset_iff.mpr ⟨right_mem_edgeW f, left_mem_edgeW _⟩)
-  · exact disjoint_iff_inter_eq_empty.mp (hdisj e f hef h1 h2)
-
-lemma edgeW_update_of_ne (s : σ.Slot) (c : E) {f : σ.Slot} (h1 : f ≠ s) (h2 : nx f ≠ s) :
-    edgeW (Function.update W s c) f = edgeW W f := by
-  simp only [edgeW, Function.update_of_ne h1, Function.update_of_ne h2]
-
-lemma edgeW_update_self (s : σ.Slot) (c : E) :
-    edgeW (Function.update W s c) s = segment ℝ c (W (nx s)) := by
-  simp only [edgeW, Function.update_self, Function.update_of_ne (nx_ne s)]
-
-lemma edgeW_update_pv (s : σ.Slot) (c : E) :
-    edgeW (Function.update W s c) (pv s) = segment ℝ (W (pv s)) c := by
-  rw [edgeW, nx_pv, Function.update_self, Function.update_of_ne (pv_ne s)]
-
-lemma edgeW_pv (s : σ.Slot) : edgeW W (pv s) = segment ℝ (W (pv s)) (W s) := by
-  simp only [edgeW, nx_pv]
-
-end Criterion
+variable {σ : Shape}
 
 /-! ## Convex geometry of the two swept triangles -/
 
@@ -491,7 +171,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {σ : Shape} {W 
 
 /-- **No spike at a vertex**: in simple positions, `d - b` is not a non-negative multiple of
 `a - b`, where `a, b, d` are consecutive vertices. -/
-lemma Simple.no_spike (hW : Simple W) (s : σ.Slot) {μ : ℝ} (hμ : 0 ≤ μ) :
+lemma Simple.no_spike (hW : Simple ℝ W) (s : σ.Slot) {μ : ℝ} (hμ : 0 ≤ μ) :
     W (nx s) - W s ≠ μ • (W (pv s) - W s) := by
   intro h
   have hadj := hW.adj (pv s)
@@ -520,16 +200,16 @@ lemma Simple.no_spike (hW : Simple W) (s : σ.Slot) {μ : ℝ} (hμ : 0 ≤ μ) 
 that moving the vertex `b = W s` to any `c` with `dist c b < ε` and `c - b` outside the three
 spans `⟨a - b, d - b⟩`, `⟨d - b, e - b⟩`, `⟨a - b, a' - b⟩` keeps the positions simple and is a
 Δ-equivalence. Here `a, d` are the neighbours of `b` and `a', e` the second neighbours. -/
-theorem Simple.exists_slide (hW : Simple W) (s : σ.Slot) :
+theorem Simple.exists_slide (hW : Simple ℝ W) (s : σ.Slot) :
     ∃ ε > 0, ∀ c : E, dist c (W s) < ε →
       c - W s ∉ Submodule.span ℝ {W (pv s) - W s, W (nx s) - W s} →
       c - W s ∉ Submodule.span ℝ {W (nx s) - W s, W (nx (nx s)) - W s} →
       c - W s ∉ Submodule.span ℝ {W (pv s) - W s, W (pv (pv s)) - W s} →
-      ∃ h' : Simple (Function.update W s c), DeltaEquiv (link W hW) (link _ h') := by
+      ∃ h' : Simple ℝ (Function.update W s c), DeltaEquiv (link ℝ W hW) (link ℝ _ h') := by
   classical
   -- clearance of `[b, d]` from the edges not adjacent to it
-  obtain ⟨δ₁, hδ₁, hth₁⟩ : ∃ δ, 0 < δ ∧ Metric.thickening δ (edgeW W s) ⊆
-      (⋃ f : {f : σ.Slot // f ≠ s ∧ f ≠ pv s ∧ f ≠ nx s}, edgeW W f.1)ᶜ := by
+  obtain ⟨δ₁, hδ₁, hth₁⟩ : ∃ δ, 0 < δ ∧ Metric.thickening δ (edgeW ℝ W s) ⊆
+      (⋃ f : {f : σ.Slot // f ≠ s ∧ f ≠ pv s ∧ f ≠ nx s}, edgeW ℝ W f.1)ᶜ := by
     refine (isCompact_segment'' _ _).exists_thickening_subset_open
       (isClosed_iUnion_of_finite fun f => (isCompact_segment'' _ _).isClosed).isOpen_compl ?_
     intro x hx hx'
@@ -537,8 +217,8 @@ theorem Simple.exists_slide (hW : Simple W) (s : σ.Slot) :
     exact Set.disjoint_left.mp
       (hW.disj (Ne.symm hf1) hf3 (fun e => hf2 (nx_eq_iff.mp e.symm))) hx hxf
   -- clearance of `[a, b]` from the edges not adjacent to it
-  obtain ⟨δ₂, hδ₂, hth₂⟩ : ∃ δ, 0 < δ ∧ Metric.thickening δ (edgeW W (pv s)) ⊆
-      (⋃ f : {f : σ.Slot // f ≠ pv s ∧ f ≠ s ∧ f ≠ pv (pv s)}, edgeW W f.1)ᶜ := by
+  obtain ⟨δ₂, hδ₂, hth₂⟩ : ∃ δ, 0 < δ ∧ Metric.thickening δ (edgeW ℝ W (pv s)) ⊆
+      (⋃ f : {f : σ.Slot // f ≠ pv s ∧ f ≠ s ∧ f ≠ pv (pv s)}, edgeW ℝ W f.1)ᶜ := by
     refine (isCompact_segment'' _ _).exists_thickening_subset_open
       (isClosed_iUnion_of_finite fun f => (isCompact_segment'' _ _).isClosed).isOpen_compl ?_
     intro x hx hx'
@@ -557,8 +237,8 @@ theorem Simple.exists_slide (hW : Simple W) (s : σ.Slot) :
   have hzero : W s - W s ∈ Submodule.span ℝ {W (pv s) - W s, W (nx s) - W s} := by
     rw [sub_self]; exact Submodule.zero_mem _
   -- (F1) the triangle `{b, d, c}` meets every other edge only inside `[b, d]`
-  have F1 : ∀ f, f ≠ s → ∀ x ∈ convexHull ℝ {W s, W (nx s), c}, x ∈ edgeW W f →
-      x ∈ edgeW W s := by
+  have F1 : ∀ f, f ≠ s → ∀ x ∈ convexHull ℝ {W s, W (nx s), c}, x ∈ edgeW ℝ W f →
+      x ∈ edgeW ℝ W s := by
     intro f hf x hxT hxf
     by_cases hfp : f = pv s
     · rw [hfp, edgeW_pv] at hxf
@@ -572,13 +252,13 @@ theorem Simple.exists_slide (hW : Simple W) (s : σ.Slot) :
       · exfalso
         have hxT' : x ∈ convexHull ℝ {W (nx s), W s, c} := by rwa [Set.insert_comm] at hxT
         obtain ⟨y, hy, hxy⟩ := exists_near_of_mem_convexHull hxT'
-        have hy' : y ∈ edgeW W s := by rw [edgeW, segment_symm]; exact hy
-        have : x ∈ Metric.thickening δ₁ (edgeW W s) :=
+        have hy' : y ∈ edgeW ℝ W s := by rw [edgeW, segment_symm]; exact hy
+        have : x ∈ Metric.thickening δ₁ (edgeW ℝ W s) :=
           Metric.mem_thickening_iff.mpr ⟨y, hy', hxy.trans_lt hc₁⟩
         exact hth₁ this (mem_iUnion.mpr ⟨⟨f, hf, hfp, hfn⟩, hxf⟩)
   -- (F2) the triangle `{a, c, b}` meets an edge other than `[a, b]`, `[b, d]` only in `a`,
   -- and only when the edge is `[a', a]`
-  have F2 : ∀ f, f ≠ pv s → f ≠ s → ∀ x ∈ convexHull ℝ {W (pv s), c, W s}, x ∈ edgeW W f →
+  have F2 : ∀ f, f ≠ pv s → f ≠ s → ∀ x ∈ convexHull ℝ {W (pv s), c, W s}, x ∈ edgeW ℝ W f →
       f = pv (pv s) ∧ x = W (pv s) := by
     intro f hf1 hf2 x hxT hxf
     by_cases hfp : f = pv (pv s)
@@ -603,8 +283,8 @@ theorem Simple.exists_slide (hW : Simple W) (s : σ.Slot) :
       have hxT' : x ∈ convexHull ℝ {W (pv s), W s, c} := by
         rwa [Set.pair_comm] at hxT
       obtain ⟨y, hy, hxy⟩ := exists_near_of_mem_convexHull hxT'
-      have hy' : y ∈ edgeW W (pv s) := by rw [edgeW_pv]; exact hy
-      have : x ∈ Metric.thickening δ₂ (edgeW W (pv s)) :=
+      have hy' : y ∈ edgeW ℝ W (pv s) := by rw [edgeW_pv]; exact hy
+      have : x ∈ Metric.thickening δ₂ (edgeW ℝ W (pv s)) :=
         Metric.mem_thickening_iff.mpr ⟨y, hy', hxy.trans_lt hc₂⟩
       exact hth₂ this (mem_iUnion.mpr ⟨⟨f, hf1, hf2, hfp⟩, hxf⟩)
   -- (F3) the triangle `{a, c, b}` meets the new edge `[c, d]` only in `c`
@@ -657,7 +337,7 @@ theorem Simple.exists_slide (hW : Simple W) (s : σ.Slot) :
     have hμ'1 : μ' = 1 := by linarith
     rw [mem_singleton_iff, ← hx, hν', hμ'1, one_smul, zero_smul, add_zero]
   -- the triangle conditions
-  have htri₁ : convexHull ℝ {W s, W (nx s), c} ∩ (⋃ e, edgeW W e) =
+  have htri₁ : convexHull ℝ {W s, W (nx s), c} ∩ (⋃ e, edgeW ℝ W e) =
       segment ℝ (W s) (W (nx s)) := by
     apply Subset.antisymm
     · rintro x ⟨hxT, hx⟩
@@ -667,7 +347,7 @@ theorem Simple.exists_slide (hW : Simple W) (s : σ.Slot) :
       · exact F1 f hfs x hxT hf
     · intro x hx
       exact ⟨segment_subset_convexHull_triple _ _ _ hx, mem_iUnion.mpr ⟨s, hx⟩⟩
-  have htri₂ : convexHull ℝ {W (pv s), c, W s} ∩ (⋃ e, edgeW (Function.update W s c) e) =
+  have htri₂ : convexHull ℝ {W (pv s), c, W s} ∩ (⋃ e, edgeW ℝ (Function.update W s c) e) =
       segment ℝ (W (pv s)) c := by
     apply Subset.antisymm
     · rintro x ⟨hxT, hx⟩
@@ -684,7 +364,7 @@ theorem Simple.exists_slide (hW : Simple W) (s : σ.Slot) :
       refine ⟨hac_T2 hx, mem_iUnion.mpr ⟨pv s, ?_⟩⟩
       rw [edgeW_update_pv]; exact hx
   -- the moved positions are simple
-  have hW' : Simple (Function.update W s c) := by
+  have hW' : Simple ℝ (Function.update W s c) := by
     refine simple_of ?_ ?_ ?_
     · intro x y hxy
       by_cases hx : x = s <;> by_cases hy : y = s
@@ -726,7 +406,7 @@ theorem Simple.exists_slide (hW : Simple W) (s : σ.Slot) :
             rw [Function.update_of_ne hne1]
             exact (hW.adj e).subset ⟨hx1, hx2⟩
     · have D1 : ∀ f, f ≠ s → f ≠ pv s → f ≠ nx s →
-          Disjoint (edgeW (Function.update W s c) s) (edgeW (Function.update W s c) f) := by
+          Disjoint (edgeW ℝ (Function.update W s c) s) (edgeW ℝ (Function.update W s c) f) := by
         intro f h1 h2 h3
         rw [edgeW_update_self, edgeW_update_of_ne s c h1 (fun e => h2 (nx_eq_iff.mp e)),
           Set.disjoint_left]
@@ -735,7 +415,7 @@ theorem Simple.exists_slide (hW : Simple W) (s : σ.Slot) :
         exact Set.disjoint_left.mp
           (hW.disj (Ne.symm h1) h3 (fun e => h2 (nx_eq_iff.mp e.symm))) this hxf
       have D2 : ∀ f, f ≠ pv s → f ≠ s → f ≠ pv (pv s) →
-          Disjoint (edgeW (Function.update W s c) (pv s)) (edgeW (Function.update W s c) f) := by
+          Disjoint (edgeW ℝ (Function.update W s c) (pv s)) (edgeW ℝ (Function.update W s c) f) := by
         intro f h1 h2 h3
         rw [edgeW_update_pv, edgeW_update_of_ne s c h2 (fun e => h1 (nx_eq_iff.mp e)),
           Set.disjoint_left]
@@ -765,60 +445,5 @@ end Slide
 
 end Shape
 
-/-! ## From a link to positions -/
-
-namespace PolygonalLink
-
-variable {E : Type*} [AddCommGroup E] [Module ℝ E]
-
-/-- The shape of a link. -/
-def shape (L : PolygonalLink E) : Shape where
-  k := L.k
-  n i := (L.comp i).n
-  two_le i := (L.comp i).two_le
-
-/-- The vertex positions of a link. -/
-def posOf (L : PolygonalLink E) : L.shape.Slot → E := fun e => (L.comp e.1).v e.2
-
-theorem simple_posOf (L : PolygonalLink E) : Shape.Simple L.posOf := by
-  refine ⟨fun e f hef => ?_, fun e f hef => ?_⟩
-  · obtain ⟨i, j⟩ := e
-    obtain ⟨i', j'⟩ := f
-    by_cases hi : i = i'
-    · subst hi
-      have := (L.simple i).1 hef
-      simp only at this
-      subst this
-      rfl
-    · exfalso
-      have h1 : L.posOf ⟨i, j⟩ ∈ (L.comp i).carrier := (L.comp i).vertex_mem_carrier j
-      have h2 : L.posOf ⟨i', j'⟩ ∈ (L.comp i').carrier := (L.comp i').vertex_mem_carrier j'
-      rw [← hef] at h2
-      exact Set.disjoint_left.mp (L.disjoint hi) h1 h2
-  · obtain ⟨i, j⟩ := e
-    obtain ⟨i', j'⟩ := f
-    by_cases hi : i = i'
-    · subst hi
-      have hj : j ≠ j' := fun e => hef (by rw [e])
-      have := (L.simple i).2 j j' hj
-      have e1 : ((⟨i, j'⟩ : L.shape.Slot) = Shape.nx ⟨i, j⟩) ↔ j' = (L.comp i).next j := by
-        simp [Shape.nx, Polygon.next, shape]
-      have e2 : ((⟨i, j⟩ : L.shape.Slot) = Shape.nx ⟨i, j'⟩) ↔ j = (L.comp i).next j' := by
-        simp [Shape.nx, Polygon.next, shape]
-      simp only [e1, e2]
-      exact this
-    · have hne1 : ¬ ((⟨i', j'⟩ : L.shape.Slot) = Shape.nx ⟨i, j⟩) :=
-        fun e => hi (congrArg Sigma.fst e).symm
-      have hne2 : ¬ ((⟨i, j⟩ : L.shape.Slot) = Shape.nx ⟨i', j'⟩) :=
-        fun e => hi (congrArg Sigma.fst e)
-      rw [if_neg hne1, if_neg hne2]
-      apply Set.eq_empty_of_forall_notMem
-      rintro x ⟨h1, h2⟩
-      exact Set.disjoint_left.mp (L.disjoint hi) ((L.comp i).edge_subset_carrier j h1)
-        ((L.comp i').edge_subset_carrier j' h2)
-
-theorem link_posOf (L : PolygonalLink E) : Shape.link L.posOf L.simple_posOf = L := rfl
-
-end PolygonalLink
 
 end QOU.MathlibExt.PL

@@ -1,0 +1,6 @@
+validation n=9 OK (30 shapes)
+sigma: share(edge12)=0.612688037146 share(edge23|12)=0.612688037146 share(closing)=0.608533540614  z-pred=0.612688037146
+  P2 exact edge12==z: True, edge23==z: True; P3 closing != z: True; closing/z=0.993219230211
+sigma^-1: share(edge12)=0.403627738351 share(edge23|12)=0.403627738351 share(closing)=0.394055021937  z-pred=0.403627738351
+  P2 exact edge12==z: True, edge23==z: True; P3 closing != z: True; closing/z=0.976283303885
+tr_M(Wc) = 0.9956926906563152  tr_M(B)^3 check: True

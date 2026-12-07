@@ -98,7 +98,7 @@ theorem haarState_jacobiPoly_mul_eq_zero_of_mem {n j : ℕ} (hj : j ≤ n) {P : 
     set a := P.coeff j / (jacobiPoly q j).coeff j
     have hPeq : P = a • jacobiPoly q j + (P - a • jacobiPoly q j) := by abel
     rw [hPeq, map_add, map_smul, mul_add, mul_smul_comm, map_add, map_smul,
-      haarState_jacobiPoly_orthogonal q hp (show n ≠ j by omega), smul_zero, zero_add]
+      haarState_jacobiPoly_orthogonal q (fun m => (sub_ne_zero.2 (Ne.symm (hp m))).isUnit) (show n ≠ j by omega), smul_zero, zero_add]
     exact ih (by omega) hR
 
 /-- `h(p_n · P) = (P_n / c_n) · h(p_n²)` for `deg P ≤ n`. -/
@@ -118,7 +118,7 @@ omit hp
 /-! ## The raising map -/
 
 /-- Coefficient of `βδ · X₊ ζ^{k+1}`. -/
-noncomputable def kap (k : ℕ) : K := qi * jk ((q : K) * q) (k + 1) * (qi * qi) ^ k
+def kap (k : ℕ) : K := qi * jk ((q : K) * q) (k + 1) * (qi * qi) ^ k
 
 /-- `βδ · X₊` on `X^n`. -/
 noncomputable def raiseX : ℕ → K[X]

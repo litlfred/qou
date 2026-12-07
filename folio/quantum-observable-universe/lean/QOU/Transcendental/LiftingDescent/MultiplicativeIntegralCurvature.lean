@@ -37,9 +37,9 @@ namespace QOU.Torsion.MultiplicativeIntegralCurvature
 
 open Filter Topology
 open YekutieliIntegration
-open QOU.Archimedean
+open QOU.Archimedean _root_.DilogPartAConvergence _root_.DilogReflection _root_.DilogPartBBranchPointSum _root_.DilogPartBIteratedLimit
 open QOU.Archimedean.NaStokesHolonomy
-open QOU.QPochhammer
+open _root_.QPochhammer
 open scoped BigOperators
 
 /-! ## Part 1 (`qou-zbcj`, MQ1): Non-Abelian Multiplicative Integral Ordering & Holonomy Defect -/

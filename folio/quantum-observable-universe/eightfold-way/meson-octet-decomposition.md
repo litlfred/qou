@@ -65,8 +65,9 @@ proved irreducible here, and
 $U_q(\mathfrak{sl}_3)$ is not constructed.
 
 **Conditional on $N = 3$.**
-This decomposition requires the flavor fundamental to be
-three-dimensional ($N = 3$).  The $N = 3$ question is
+This decomposition requires a three-dimensional fundamental
+($N = 3$): the rank-three object $W$, read as the colour triple since the
+2026-12-05 owner ruling, or the derived approximate flavour triple.  The $N = 3$ question is
 the chapter's central open problem.  The tensor decomposition itself
 is a theorem of $\mathrm{SU}(3)$ representation theory; its applicability
 to QOU depends on resolving how the three-dimensional flavor space

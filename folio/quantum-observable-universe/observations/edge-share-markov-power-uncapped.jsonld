@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-edge-share-markov-power-uncapped",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:edge-share-markov-power-uncapped",
+  "kind": "conjecture",
+  "title": "Edge share as an uncapped Markov power of completed cells",
+  "tags": [
+    "nuclear-binding",
+    "edge-share"
+  ],
+  "leanRef": "qou:QOU.Nuclear.EdgeShareIsMarkovPowerOfCellsUncapped",
+  "text": "edge-share-markov-power-uncapped.md",
+  "provenance": "authored"
+}

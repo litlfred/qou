@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "murakami-double-twist-2025",
+  "type": "article-journal",
+  "title": "Complexified tetrahedrons, fundamental groups, and volume conjecture for double twist knots",
+  "author": [
+    {
+      "family": "Murakami",
+      "given": "Jun"
+    }
+  ],
+  "URL": "https://arxiv.org/abs/2501.00225",
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "note": "[unreviewed] by agent (claude-opus-5-5) 2026-12-04; volume conjecture for double twist knots."
+}

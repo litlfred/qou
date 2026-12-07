@@ -322,4 +322,9 @@
 # build_command `bash scripts/build-site.sh`; folio-pin-coupling-check.sh reads
 # either filename. The TeX PDF build publish.yml carried has no replacement yet.
 #
-42bd8d605d8c4416656611be69def69e6e855367
+# BUMPED 2026-12-05 to 03b17ae1cdaa62475c69e0479e16a266528358c2 (folio-assistant#3233 merged): index pins cat-harness d805d68,
+# cat-harness-tools 71adbdd, folio-assistant-core 36f48ee, smart-base 2ce4c4a. Merge-manager repin; run-validate counts not re-measured.
+# BUMPED 2026-12-06 to 3c4d9a7ccd3c1c2cc86076ba063d4e360c100978 (folio-assistant#3237 merged): index pins cat-harness-tools 3641e0f, which carries cat-harness-tools#2644 (sqlite in folio-tabular-records/v1). The site publish failed check:l1-complete at 71adbdd because library/pdg-2024/tabular.jsonld uses format sqlite. Owner: "Merge and repin as me / As needed" 2026-12-06T02:17Z. run-validate counts not re-measured.
+#
+#
+3c4d9a7ccd3c1c2cc86076ba063d4e360c100978

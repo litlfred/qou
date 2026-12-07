@@ -5,19 +5,24 @@ import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.Instances.RealVectorSpace
 
 /-!
-# Gap 1: Archimedean `Real.rpow` & `Continuous`/`Real.log` Functional Equation (`ℝ`)
+# Gap 1: Archimedean `Real.rpow` & `Continuous`/`Real.log` Functional Equation (`ℝ`): the archimedean step
 
-Archimedean boundary half (§7c / `qou-dk7p`) of `QOU/MassTheory/MTower/SlotOrigin.lean`.
+The real-exponent lemma `rpow_inj`-style injectivity formerly in `QOU.Core.SlotOriginReal` was not algebraic (it
+rests on `Real.rpow_le_rpow_left_iff`); it is back here, with the rest of the real-power content.
+
+The real place enters through `log_of_mul_add` (kept with it, because their statements or proofs are analytic or use it: `levels_forced_by_stabilisation`). Every declaration whose statement and proof are algebraic lives in Core.
+
+Archimedean step: T2 log_of_mul_add
 -/
 
 set_option autoImplicit false
 
 namespace QOU.MTower.SlotOrigin
 
-open Real
-
 theorem rpow_inj {q x y : ℝ} (hq : 1 < q) (h : q ^ x = q ^ y) : x = y :=
   le_antisymm ((Real.rpow_le_rpow_left_iff hq).mp h.le) ((Real.rpow_le_rpow_left_iff hq).mp h.ge)
+
+open Real
 
 /-- **S1.** Stabilisation at `z_D` forces `a = −1`, `b = −2` and the levels `q^{−(2m+1)}`. -/
 theorem levels_forced_by_stabilisation {q a b : ℝ} (hq : 1 < q)

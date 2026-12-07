@@ -8,7 +8,7 @@ import Mathlib.Tactic.FieldSimp
 
 Let `A` be a complete normed `ℂ`-algebra, `ρ : S₂ →* A` and `κ, c ∈ ℂ`. This file computes the
 image of the Artin generator under the KZ holonomy representation
-`QOU.Mass.KZHolonomy.kzBraidRep ρ κ c : BraidGroup 1 →* Aˣ` (two strands) **in closed form**,
+`KZHolonomy.kzBraidRep ρ κ c : BraidGroup 1 →* Aˣ` (two strands) **in closed form**,
 from the definition of that representation as a transport, and proves that it satisfies the
 Hecke quadratic.
 
@@ -38,7 +38,7 @@ no numerical value is used here.
 
 namespace QOU.Mass.KZTwoStrandHecke
 
-open Set Complex QOU.Mass.KZHolonomy QOU.MathlibExt.Braid QOU.Mass.BraidHeckeFactor
+open Set Complex _root_.KZHolonomy QOU.MathlibExt.Braid QOU.Mass.BraidHeckeFactor
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 

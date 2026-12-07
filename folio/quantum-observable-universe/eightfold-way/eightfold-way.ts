@@ -121,6 +121,7 @@ export default chapter({
         // Magnetic moments (issue #10950): definition, conjecture, criterion, comparison.
         "constituent-magnetic-moment",
         "shared-spin-isospin-element",
+        "shared-g-within-large-nc-band",
         "magnetic-axial-joint-closure",
         "magnetic-axial-g-tension",
       ],

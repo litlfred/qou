@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morrison-walker2011-blob",
+  "type": "article-journal",
+  "title": "Higher categories, colimits, and the blob complex",
+  "author": [
+    {
+      "family": "Morrison",
+      "given": "Scott"
+    },
+    {
+      "family": "Walker",
+      "given": "Kevin"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "number": "arXiv:1108.5386",
+  "note": "ACCESS: arXiv open page; PDF read for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number from the PDF itself). Recalled venue (UNVERIFIED): Proceedings of the National Academy of Sciences 2011. Verdict at full-read depth: n-category axioms with colimits and homotopy colimits; blob complex whose 0th homology is the TQFT invariant. Language-tier bridge for colimit/limit questions, no derivation."
+}

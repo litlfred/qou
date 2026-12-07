@@ -76,7 +76,7 @@ theorem ConfinementLevel.unique {R : Type u} [CommRing R]
     The set `{ ℓ : T_w ∈ J^ℓ(q) }` is nonempty (it contains `m`, since
     `J^m = H_n`), so it has a least element. -/
 -- Ref: [leitner2026] braids-and-knots/confinement-level
-noncomputable def ConfinementLevel.ofExists {R : Type u} [CommRing R]
+def ConfinementLevel.ofExists {R : Type u} [CommRing R]
     {valid : BraidDatum R → ℕ → Prop} {d : BraidDatum R}
     [DecidablePred (valid d)] (h : ∃ ℓ, valid d ℓ) : ConfinementLevel valid d :=
   ⟨Nat.find h, Nat.find_spec h, fun _ hl => Nat.find_min' h hl⟩

@@ -329,11 +329,11 @@ namespace Polygon
 
 /-- **Simplicity is an open condition on the vertices.** -/
 theorem eventually_isSimple {n : ℕ} (hn : 2 ≤ n) {V : X → Fin (n + 1) → E}
-    (hV : Continuous V) (h : (⟨n, hn, V x₀⟩ : Polygon E).IsSimple) :
-    ∀ᶠ x in 𝓝 x₀, (⟨n, hn, V x⟩ : Polygon E).IsSimple := by
+    (hV : Continuous V) (h : (⟨n, hn, V x₀⟩ : Polygon ℝ E).IsSimple) :
+    ∀ᶠ x in 𝓝 x₀, (⟨n, hn, V x⟩ : Polygon ℝ E).IsSimple := by
   have hVi : ∀ i, Continuous fun x => V x i := fun i => (continuous_apply i).comp hV
-  set P₀ : Polygon E := ⟨n, hn, V x₀⟩
-  have hnext : ∀ x, (⟨n, hn, V x⟩ : Polygon E).next = P₀.next := fun _ => rfl
+  set P₀ : Polygon ℝ E := ⟨n, hn, V x₀⟩
+  have hnext : ∀ x, (⟨n, hn, V x⟩ : Polygon ℝ E).next = P₀.next := fun _ => rfl
   -- injectivity
   have hinj : ∀ᶠ x in 𝓝 x₀, ∀ i j : Fin (n + 1), i ≠ j → V x i ≠ V x j := by
     refine Filter.eventually_all.mpr fun i => Filter.eventually_all.mpr fun j => ?_

@@ -45,13 +45,13 @@ namespace Rep
 variable {D : CasimirData k A}
 
 /-- The action of `(A ⊗ A) ⊗ A` on `(X ⊗ Y) ⊗ Z`. -/
-noncomputable def action3 (X Y Z : Rep.{u, w, v} D) :
+def action3 (X Y Z : Rep.{u, w, v} D) :
     T3 k A →ₐ[k] Module.End k ((X.V ⊗[k] Y.V) ⊗[k] Z.V) :=
   (Module.endTensorEndAlgHom (R := k) (S := k) (A := k)).comp
     (Algebra.TensorProduct.map (pairAction X Y) Z.ρ)
 
 /-- The action of `A ⊗ (A ⊗ A)` on `X ⊗ (Y ⊗ Z)`. -/
-noncomputable def action3' (X Y Z : Rep.{u, w, v} D) :
+def action3' (X Y Z : Rep.{u, w, v} D) :
     A ⊗[k] (A ⊗[k] A) →ₐ[k] Module.End k (X.V ⊗[k] (Y.V ⊗[k] Z.V)) :=
   (Module.endTensorEndAlgHom (R := k) (S := k) (A := k)).comp
     (Algebra.TensorProduct.map X.ρ (pairAction Y Z))

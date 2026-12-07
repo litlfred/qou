@@ -118,7 +118,8 @@ theorem haar_aeval_symm (hq : ∀ n, qSqNum q n ≠ 0) (g : K[X]) (A B : K[X]) :
     | zero => intro A B; simp
     | succ n ih =>
       intro A B
-      rw [pow_succ', Module.End.mul_apply, ev_Lp, haarState_poly_lap_symm q hq, ← ev_Lp, ev_comm,
+      rw [pow_succ', Module.End.mul_apply, ev_Lp,
+        haarState_poly_lap_symm q (fun n => IsUnit.mk0 _ (hq n)), ← ev_Lp, ev_comm,
         ih, ← pow_succ', pow_succ, Module.End.mul_apply]
   induction g using Polynomial.induction_on' with
   | add f g hf hg => simp only [map_add, LinearMap.add_apply, mul_add, add_mul, hf, hg]
@@ -169,7 +170,7 @@ noncomputable def WN (la lb : K) (s i : ℕ) : K :=
   else PP * (qi * qi) ^ (i - (s + 1)) * muC q la (i - (s + 2)) * nuC q lb (i - (s + 2))
 
 /-- The tail `span {u^±_i : i > s}`. -/
-noncomputable def Ytail (a b : OqSU2 K q) (s : ℕ) : Submodule K (OqSU2 K q) :=
+def Ytail (a b : OqSU2 K q) (s : ℕ) : Submodule K (OqSU2 K q) :=
   Submodule.span K {x | ∃ i, s < i ∧ (x = uP q a b i ∨ x = uM q a b i)}
 
 /-! ## A column of a tridiagonal matrix -/
@@ -580,10 +581,11 @@ theorem counit_aeval_sq (hq0 : 0 < (q : K)) (s : ℕ) (hs : (la - lam q s) * (lb
     · rw [if_neg h, if_neg (show ¬ k + 1 + 1 ≤ s + 1 by omega)]
       exact mul_pos (pow_pos hr0 _) (mul_pos (mul_pos (mul_pos hP0 (pow_pos hr0 _))
         (hmu_a _ (by omega))) (hnu_b _ (by omega)))
-  have hU : ∀ k, k + 1 < N → U' k ≠ 0 := by
-    intro k hk h0; have := hpos k hk; rw [h0, zero_mul] at this; exact lt_irrefl _ this
+  have hU : ∀ k, k + 1 < N → IsUnit (U' k) := by
+    intro k hk; refine IsUnit.mk0 _ fun h0 => ?_
+    have := hpos k hk; rw [h0, zero_mul] at this; exact lt_irrefl _ this
   set ω : Fin N → K := fun i => triWeight U' W' i
-  have hω : ∀ i, 0 < ω i := fun i => triWeight_pos hpos i i.isLt
+  have hω : ∀ i, 0 < ω i := fun i => triWeight_pos hpos hU i i.isLt
   have hsym : ∀ i j, ω i * T i j = ω j * T j i := fun i j => tri_symm d' hU i j
   refine ⟨(aeval T g * aeval T g) i₀ i₀, diag_sq_nonneg ω hω hsym g i₀, ?_⟩
   rw [key, map_mul]

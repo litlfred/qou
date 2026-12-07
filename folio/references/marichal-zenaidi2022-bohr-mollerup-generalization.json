@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "marichal-zenaidi2022-bohr-mollerup-generalization",
+  "type": "book",
+  "title": "A Generalization of Bohr-Mollerup's Theorem for Higher Order Convex Functions",
+  "author": [
+    {
+      "family": "Marichal",
+      "given": "Jean-Luc"
+    },
+    {
+      "family": "Zenaidi",
+      "given": "Naim"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "note": "ACCESS: Springer book (Developments in Mathematics, 2022, 325 pp), owner-supplied PDF 2026-12-06; copyrighted, NOT placed in library/ (light ingest, owner 2026-12-04). UNVERIFIED: volume number and ISBN. Snapshot only when a derivation relies on a specific result; none taken."
+}
