@@ -18,6 +18,9 @@ masses), `m_e^{cl}` and `m_rw` are all class masses of `def:mass-identity`.
 2. `cellU3_eq`: the covariant cell with the rewrite channel, `ε̂/m_rw` with
    `m_rw = [2]·qi²(q − qi)`, is `−P/(3q³(q² + 1))`, which is `(t/3)·q³/(q² + 1)`: handedness `+2`.
    `cellU3_one`: its value at `q = 1` is `1/2` (cleared: `6·c = 3`).
+3. `perStateElectron_cell`, `perStateElectron_one`: reading the electron's rewrite channel per state
+   with a count `w` (`4` or `[2]²`, braid index 2) multiplies the cell by `w`; at `q = 1` it is `2`.
+   Audit `docs/audits/2026-12-07-np-count-four.md`.
 -/
 
 namespace QOU.Nuclear.NPU1UnitCovariance
@@ -48,6 +51,23 @@ theorem cellU3_eq [IsDomain R] {q qi e v : R} (h : q * qi = 1) (h2 : q ^ 2 - 1 �
     linear_combination (-3 * q ^ 3 * e * v) * hD + (3 * q ^ 7 * e) * hv + he
   have := (mul_eq_zero.mp key).resolve_left h2
   linear_combination this
+
+/-- **Per-state electron count.** Reading the electron's rewrite channel per state, with a count
+`w` (`4 = dim V^{⊗2}` or `[2]² = (q + qi)²`, braid index 2 of the Hopf link), multiplies the
+covariant cell by `w`: `3q³(q²+1)·(ε̂·(w·v)) = −P·w`. -/
+theorem perStateElectron_cell [IsDomain R] {q qi e v : R} (w : R) (h : q * qi = 1)
+    (h2 : q ^ 2 - 1 ≠ 0) (he : 3 * q ^ 7 * e = -((q ^ 2 - 1) * P q))
+    (hv : (q + qi) * qi ^ 2 * (q - qi) * v = 1) :
+    3 * q ^ 3 * (q ^ 2 + 1) * (e * (w * v)) = -P q * w := by
+  have := cellU3_eq h h2 he hv
+  linear_combination w * this
+
+/-- Both counts are `4` at `q = 1`: `(1 + 1)² = 4`. With the covariant cell's `1/2` (`6c = 3`),
+the per-state electron cell is `2` at `q = 1` (`6·(4c) = 12`). -/
+theorem count_one : ((1 : R) + 1) ^ 2 = 4 := by norm_num
+
+theorem perStateElectron_one {c : R} (h : 6 * c = 3) : 6 * (4 * c) = 12 := by
+  linear_combination 4 * h
 
 /-- At `q = 1` the covariant cell is `1/2`: `6c = 3`. -/
 theorem cellU3_one {c : R} (h : 3 * (1 : R) ^ 3 * (1 ^ 2 + 1) * c = -P 1) : 6 * c = 3 := by
