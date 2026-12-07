@@ -96,33 +96,34 @@ theorem geom_five_sixths (L : ℕ) : ∑ d ∈ range L, (5 / 6 : ℚ) ^ d ≤ 6 
   have : (0 : ℚ) ≤ (5 / 6) ^ L := by positivity
   linarith
 
-/-- One Gaussian term: `B(2k, d)·ν(⟨y^d⟩) ≤ 52^{2k} k! (5/6)^d`. -/
+/-- One Gaussian term: `ν(e_{2k,d})·ν(⟨y^d⟩) ≤ 52^{2k} k! (5/6)^d`. -/
 theorem gauss_term (k d : ℕ) :
-    bnd (2 * k) d * nu (gaussMoment d) ≤ 52 ^ (2 * k) * (k.factorial : ℚ) * (5 / 6) ^ d := by
+    nu (at' (eAt k (2 * k)) d) * nu (gaussMoment d) ≤
+      52 ^ (2 * k) * (k.factorial : ℚ) * (5 / 6) ^ d := by
   have hg := nu_gaussMoment_le d
-  have hb := bnd_nonneg (2 * k) d
+  have hinv := eAt_bound k (2 * k) d
+  have hE := nu_nonneg (at' (eAt k (2 * k)) d)
   have hR : (0 : ℚ) ≤ 52 ^ (2 * k) * (k.factorial : ℚ) * (5 / 6) ^ d := by positivity
   split_ifs at hg with hd
-  · unfold bnd at hb ⊢
-    split_ifs with hs
-    · have hk : (2 * k) / 2 = k := by omega
-      have hpos : (0 : ℚ) < ((d / 2).factorial : ℚ) := by exact_mod_cast Nat.factorial_pos _
-      unfold hf
-      rw [hk]
-      have hd2 : (5 / 6 : ℚ) ^ d = (25 / 36) ^ (d / 2) := by
-        rw [show d = 2 * (d / 2) by omega, pow_mul]; norm_num
-      calc 52 ^ (2 * k) * (k.factorial : ℚ) / ((d / 2).factorial : ℚ) * nu (gaussMoment d)
-          ≤ 52 ^ (2 * k) * (k.factorial : ℚ) / ((d / 2).factorial : ℚ) *
-            (2 ^ (d / 2) * ((d / 2).factorial : ℚ) / 3 ^ (d / 2)) := by gcongr
-        _ = 52 ^ (2 * k) * (k.factorial : ℚ) * (2 ^ (d / 2) / 3 ^ (d / 2)) *
-            (((d / 2).factorial : ℚ) / ((d / 2).factorial : ℚ)) := by ring
-        _ = 52 ^ (2 * k) * (k.factorial : ℚ) * (2 / 3) ^ (d / 2) := by
-            rw [div_self hpos.ne', mul_one, div_pow]
-        _ ≤ 52 ^ (2 * k) * (k.factorial : ℚ) * (5 / 6) ^ d := by
-            rw [hd2]
-            exact mul_le_mul_of_nonneg_left
-              (pow_le_pow_left₀ (by norm_num) (by norm_num : (2 / 3 : ℚ) ≤ 25 / 36) _) (by positivity)
-    · rw [zero_mul]; exact hR
+  · have hb : bnd (2 * k) d ≤ 52 ^ (2 * k) * (k.factorial : ℚ) := by
+      unfold bnd; split_ifs
+      · unfold hf; rw [show (2 * k) / 2 = k by omega]
+      · positivity
+    have hg' : nu (gaussMoment d) ≤ hf d * (2 / 3) ^ (d / 2) := by
+      unfold hf; rw [div_pow]; linarith [hg, show (2 : ℚ) ^ (d / 2) * ((d / 2).factorial : ℚ) /
+        3 ^ (d / 2) = ((d / 2).factorial : ℚ) * (2 ^ (d / 2) / 3 ^ (d / 2)) by ring]
+    have hd2 : (5 / 6 : ℚ) ^ d = (25 / 36) ^ (d / 2) := by
+      rw [show d = 2 * (d / 2) by omega, pow_mul]; norm_num
+    calc nu (at' (eAt k (2 * k)) d) * nu (gaussMoment d)
+        ≤ nu (at' (eAt k (2 * k)) d) * (hf d * (2 / 3) ^ (d / 2)) :=
+          mul_le_mul_of_nonneg_left hg' hE
+      _ = (nu (at' (eAt k (2 * k)) d) * hf d) * (2 / 3) ^ (d / 2) := by ring
+      _ ≤ (52 ^ (2 * k) * (k.factorial : ℚ)) * (2 / 3) ^ (d / 2) :=
+          mul_le_mul_of_nonneg_right (hinv.trans hb) (by positivity)
+      _ ≤ 52 ^ (2 * k) * (k.factorial : ℚ) * (5 / 6) ^ d := by
+          rw [hd2]
+          exact mul_le_mul_of_nonneg_left
+            (pow_le_pow_left₀ (by norm_num) (by norm_num : (2 / 3 : ℚ) ≤ 25 / 36) _) (by positivity)
   · have : nu (gaussMoment d) = 0 := le_antisymm hg (nu_nonneg _)
     rw [this, mul_zero]; exact hR
 
@@ -136,8 +137,7 @@ theorem nu_zAt_le (k : ℕ) : nu (zAt k) ≤ 6 * (k.factorial : ℚ) * 52 ^ (2 *
   have hterm : ∀ d ∈ range (eAt k (2 * k)).length,
       nu (mul (at' (eAt k (2 * k)) d) (gaussMoment d)) ≤
         52 ^ (2 * k) * (k.factorial : ℚ) * (5 / 6) ^ d := fun d _ =>
-    (nu_mul_le _ _).trans ((mul_le_mul_of_nonneg_right (eAt_bound k (2 * k) d)
-      (nu_nonneg _)).trans (gauss_term k d))
+    (nu_mul_le _ _).trans (gauss_term k d)
   refine (sum_le_sum hterm).trans ?_
   rw [← mul_sum]
   have := geom_five_sixths (eAt k (2 * k)).length

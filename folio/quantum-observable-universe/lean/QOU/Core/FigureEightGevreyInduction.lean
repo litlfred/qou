@@ -11,10 +11,13 @@ import Mathlib.Data.Nat.Factorial.Basic
 Owner, 2026-12-07: "Do both lean and paper at the same time". This is §2 of
 `docs/audits/2026-12-07-41-gevrey-one-majorant-proof.md`: with `h(x) = ⌊x/2⌋!` and `C = 52`,
 
-    ν(e_{n,d}) ≤ 52^n · h(n)/h(d)   if `d ≤ 3n` and `d ≡ n (mod 2)`, and `e_{n,d} = 0` otherwise.
+    ν(e_{n,d}) · h(d) ≤ 52^n · h(n)   if `d ≤ 3n` and `d ≡ n (mod 2)`, and `e_{n,d} = 0` otherwise.
+
+The statement is multiplicative: no factorial is divided.
 
 * `asc_pair`: the pairing fact `x ≤ q·y ⇒ Π_{i<k}(x+i) ≤ q^k Π_{i<k}(y+i)`.
 * `fact_v1`, `fact_v2`, `fact_v3`: the three factorial ratios of the step, in `ℕ`.
+* `transport`: moves the invariant from `(n − m, d − t)` to `(n, d)` along a factorial ratio.
 * `term_v1`, `term_v2`, `term_v3`: the three vertex families, in `ℚ`.
 * `order_bound`: the order-`m` terms together are at most `(61/8)·(6/52)^m` times the target.
 * `eAt_bound`: the invariant, by strong induction on `n`.
@@ -124,19 +127,40 @@ def hf (x : ℕ) : ℚ := ((x / 2).factorial : ℚ)
 
 theorem hf_pos (x : ℕ) : 0 < hf x := by unfold hf; exact_mod_cast Nat.factorial_pos _
 
-/-- The invariant's right side: `52^n h(n)/h(d)` on the support, `0` off it. -/
-def bnd (n d : ℕ) : ℚ := if d ≤ 3 * n ∧ (d + n) % 2 = 0 then 52 ^ n * hf n / hf d else 0
+/-- The support `d ≤ 3n`, `d ≡ n (mod 2)`. -/
+def supp (n d : ℕ) : Prop := d ≤ 3 * n ∧ (d + n) % 2 = 0
+
+instance (n d : ℕ) : Decidable (supp n d) := by unfold supp; infer_instance
+
+/-- The invariant's right side: `52^n h(n)` on the support, `0` off it. The invariant is
+`ν(e_{n,d})·h(d) ≤ bnd n d`, with no division. -/
+def bnd (n d : ℕ) : ℚ := if supp n d then 52 ^ n * hf n else 0
 
 theorem bnd_nonneg (n d : ℕ) : 0 ≤ bnd n d := by
   unfold bnd; split_ifs
-  · have := hf_pos n; have := hf_pos d; positivity
+  · have := hf_pos n; positivity
   · rfl
 
-/-- Clearing the two `h` denominators. -/
-theorem div_trick {X Y A Bd A1 B1 : ℚ} (hBd : 0 < Bd) (hB1 : 0 < B1)
-    (h : X * A * B1 ≤ Y * A1 * Bd) : X * (A / Bd) ≤ Y * (A1 / B1) := by
-  rw [← mul_div_assoc, ← mul_div_assoc, div_le_div_iff₀ hBd hB1]
-  exact h
+/-- Off the support the invariant forces `X = 0`. -/
+theorem zero_of_not_supp {X : ℚ} {n d : ℕ} (hX0 : 0 ≤ X) (hs : ¬supp n d)
+    (hX : X * hf d ≤ bnd n d) : X = 0 := by
+  unfold bnd at hX; rw [if_neg hs] at hX
+  have := hf_pos d
+  exact le_antisymm (nonpos_of_mul_nonpos_left hX this) hX0
+
+/-- **Transport.** From `X·h(d') ≤ 52^{n'}h(n')` and the factorial ratio
+`h(d)·h(n') ≤ R·h(d')·h(n)`, get `X·h(d) ≤ R·52^{n'}·h(n)`. -/
+theorem transport {X R : ℚ} {n' d' n d : ℕ} (hX0 : 0 ≤ X) (hR : 0 ≤ R)
+    (hX : X * hf d' ≤ 52 ^ n' * hf n') (hq : hf d * hf n' ≤ R * (hf d' * hf n)) :
+    X * hf d ≤ R * 52 ^ n' * hf n := by
+  have hA := hf_pos n'
+  have hA1 := hf_pos n
+  refine le_of_mul_le_mul_right ?_ hA
+  calc X * hf d * hf n' = X * (hf d * hf n') := by ring
+    _ ≤ X * (R * (hf d' * hf n)) := mul_le_mul_of_nonneg_left hq hX0
+    _ = R * hf n * (X * hf d') := by ring
+    _ ≤ R * hf n * (52 ^ n' * hf n') := mul_le_mul_of_nonneg_left hX (by positivity)
+    _ = R * 52 ^ n' * hf n * hf n' := by ring
 
 /-- A sum with at most one nonzero term. -/
 theorem sum_le_single (N t₀ : ℕ) (f : ℕ → ℚ) (M : ℚ) (hM : 0 ≤ M)
@@ -147,34 +171,53 @@ theorem sum_le_single (N t₀ : ℕ) (f : ℕ → ℚ) (M : ℚ) (hM : 0 ≤ M)
   · rw [sum_eq_zero fun t ht' => hz t fun h' => ht (h' ▸ mem_range.mp ht')]
     exact hM
 
-/-! ## The three vertex families in `ℚ` -/
+/-- Passing from `52^{n−m}·h(n)` to `(6/52)^m · bnd n d`. -/
+theorem lift {L k : ℚ} {n m d d' : ℕ} (hk : 0 ≤ k) (hmn : m ≤ n)
+    (hsupp : supp (n - m) d' → supp n d) (hzero : ¬supp (n - m) d' → L ≤ 0)
+    (h : supp (n - m) d' → L ≤ k * 6 ^ m * (52 ^ (n - m) * hf n)) :
+    L ≤ k * (6 / 52) ^ m * bnd n d := by
+  have hb := bnd_nonneg n d
+  by_cases hs : supp (n - m) d'
+  · unfold bnd; rw [if_pos (hsupp hs)]
+    have e : (52 : ℚ) ^ n = 52 ^ (n - m) * 52 ^ m := by rw [← pow_add]; congr 1; omega
+    have h52 : (0 : ℚ) < 52 ^ m := by positivity
+    calc L ≤ k * 6 ^ m * (52 ^ (n - m) * hf n) := h hs
+      _ = k * 6 ^ m * (52 ^ (n - m) * hf n) * (52 ^ m / 52 ^ m) := by
+          rw [div_self h52.ne', mul_one]
+      _ = k * (6 ^ m / 52 ^ m) * (52 ^ (n - m) * 52 ^ m * hf n) := by ring
+      _ = _ := by rw [div_pow, e]
+  · exact (hzero hs).trans (by positivity)
+
+/-! ## The three vertex families in `ℚ`
+
+Each term lemma takes `X = ν(e_{n−m, d−t}) ≥ 0` with the invariant at `(n − m, d − t)` and
+bounds `(m/n)·w·X·h(d)`. -/
 
 section terms
 
 variable (n m d : ℕ)
 
-/-- **V1.** `(m/n)·w₁·B(n−m, d−m−2) ≤ (15/8)·6^m·52^{n−m}·h(n)/h(d)`. -/
-theorem term_v1 (hm : 1 ≤ m) (hmn : m ≤ n) (hd : m + 2 ≤ d) :
-    ((m : ℚ) / n) * (5 * 3 ^ m / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ))) * bnd (n - m) (d - (m + 2)) ≤
-      (15 / 8) * 6 ^ m * (52 ^ (n - m) * (hf n / hf d)) := by
-  unfold bnd
-  split_ifs with hs
-  swap
-  · rw [mul_zero]; have := hf_pos n; have := hf_pos d; positivity
+/-- **V1.** `(m/n)·w₁·X·h(d) ≤ (15/8)·6^m·52^{n−m}·h(n)`, `t = m + 2`. -/
+theorem term_v1 (hm : 1 ≤ m) (hmn : m ≤ n) (hd : m + 2 ≤ d) {X : ℚ} (hX0 : 0 ≤ X)
+    (hs : supp (n - m) (d - (m + 2))) (hX : X * hf (d - (m + 2)) ≤ 52 ^ (n - m) * hf (n - m)) :
+    ((m : ℚ) / n) * (5 * 3 ^ m / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ))) * (X * hf d) ≤
+      (15 / 8) * 6 ^ m * (52 ^ (n - m) * hf n) := by
   obtain ⟨hs1, hs2⟩ := hs
   set n' := n - m with hn'
   set d' := d - (m + 2) with hd'
-  have hnat := fact_v1 (d' / 2) (n' / 2) (n / 2 - n' / 2) (by omega)
-  rw [show d' / 2 + (n / 2 - n' / 2) + 1 = d / 2 by omega,
-    show n' / 2 + (n / 2 - n' / 2) = n / 2 by omega] at hnat
-  have hc := three_pow_le m (n / 2 - n' / 2) (by omega)
-  have hD : 2 * (d / 2) ≤ 3 * n := by omega
-  have hq : ((d / 2 : ℕ) : ℚ) * 3 ^ (n / 2 - n' / 2) * (hf d' * hf n) ≥ hf d * hf n' := by
-    unfold hf; exact_mod_cast hnat.ge.le.trans (le_of_eq (by ring))
-  have hcq : (2 : ℚ) * 3 ^ (n / 2 - n' / 2) ≤ 3 * 2 ^ m := by exact_mod_cast hc
-  have hDq : (2 : ℚ) * ((d / 2 : ℕ) : ℚ) ≤ 3 * n := by exact_mod_cast hD
+  set c := n / 2 - n' / 2 with hcdef
+  have hnat := fact_v1 (d' / 2) (n' / 2) c (by omega)
+  rw [show d' / 2 + c + 1 = d / 2 by omega, show n' / 2 + c = n / 2 by omega] at hnat
+  have hnat' : (d / 2).factorial * (n' / 2).factorial ≤
+      ((d / 2) * 3 ^ c) * ((d' / 2).factorial * (n / 2).factorial) :=
+    hnat.trans (le_of_eq (by ring))
+  have hq : hf d * hf n' ≤ (((d / 2 : ℕ) : ℚ) * 3 ^ c) * (hf d' * hf n) := by
+    unfold hf; exact_mod_cast hnat'
+  have hT := transport hX0 (by positivity) hX hq
+  have hc := three_pow_le m c (by omega)
+  have hcq : (2 : ℚ) * 3 ^ c ≤ 3 * 2 ^ m := by exact_mod_cast hc
+  have hDq : (2 : ℚ) * ((d / 2 : ℕ) : ℚ) ≤ 3 * n := by exact_mod_cast (by omega : 2 * (d / 2) ≤ 3 * n)
   have hnpos : (0 : ℚ) < n := by exact_mod_cast (by omega : 0 < n)
-  have hmq : (1 : ℚ) ≤ m := by exact_mod_cast hm
   have hfr : (m : ℚ) / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ)) ≤ 1 / 6 := by
     have h6 : 6 * m ≤ (m + 1) * (m + 2) := by
       rcases m with _ | _ | m
@@ -184,96 +227,73 @@ theorem term_v1 (hm : 1 ≤ m) (hmn : m ≤ n) (hd : m + 2 ≤ d) :
     rw [div_le_div_iff₀ (by positivity) (by norm_num), one_mul]
     have : ((6 * m : ℕ) : ℚ) ≤ (((m + 1) * (m + 2) : ℕ) : ℚ) := by exact_mod_cast h6
     push_cast at this ⊢; linarith
-  have hA := hf_pos n'; have hBd := hf_pos d'; have hA1 := hf_pos n; have hB1 := hf_pos d
-  rw [show (52 : ℚ) ^ n' * hf n' / hf d' = 52 ^ n' * (hf n' / hf d') by ring]
-  have key : (m : ℚ) / n * (5 * 3 ^ m / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ))) * (hf n' / hf d') ≤
-      (15 / 8) * 6 ^ m * (hf n / hf d) := by
-    apply div_trick hBd hB1
-    have e : (m : ℚ) / n * (5 * 3 ^ m / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ))) =
-        (5 * 3 ^ m / n) * ((m : ℚ) / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ))) := by ring
-    rw [e]
-    have h3m : (0 : ℚ) ≤ 3 ^ m := by positivity
-    have hfr0 : (0 : ℚ) ≤ (m : ℚ) / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ)) := by positivity
-    calc 5 * 3 ^ m / n * ((m : ℚ) / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ))) * hf n' * hf d
-        ≤ 5 * 3 ^ m / n * (1 / 6) * (hf n' * hf d) := by
-          rw [mul_assoc _ (hf n')]; gcongr
-      _ ≤ 5 * 3 ^ m / n * (1 / 6) *
-            (((d / 2 : ℕ) : ℚ) * 3 ^ (n / 2 - n' / 2) * (hf d' * hf n)) := by
-          have hX : (0 : ℚ) ≤ 5 * 3 ^ m / n * (1 / 6) := by positivity
-          exact mul_le_mul_of_nonneg_left (by linarith [hq]) hX
-      _ = (5 / 6) * 3 ^ m * (((d / 2 : ℕ) : ℚ) / n) * 3 ^ (n / 2 - n' / 2) * (hf n * hf d') := by
-          ring
-      _ ≤ (5 / 6) * 3 ^ m * (3 / 2) * ((3 / 2) * 2 ^ m) * (hf n * hf d') := by
-          have h1 : ((d / 2 : ℕ) : ℚ) / n ≤ 3 / 2 := by
-            rw [div_le_iff₀ hnpos]; linarith
-          have h2 : (3 : ℚ) ^ (n / 2 - n' / 2) ≤ (3 / 2) * 2 ^ m := by linarith
-          gcongr
-      _ = (15 / 8) * 6 ^ m * hf n * hf d' := by
+  have hfr0 : (0 : ℚ) ≤ (m : ℚ) / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ)) := by positivity
+  have h1 : ((d / 2 : ℕ) : ℚ) / n ≤ 3 / 2 := by rw [div_le_iff₀ hnpos]; linarith
+  have h2 : (3 : ℚ) ^ c ≤ (3 / 2) * 2 ^ m := by linarith
+  have hscal : (m : ℚ) / n * (5 * 3 ^ m / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ))) *
+      (((d / 2 : ℕ) : ℚ) * 3 ^ c) ≤ (15 / 8) * 6 ^ m := by
+    calc (m : ℚ) / n * (5 * 3 ^ m / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ))) *
+          (((d / 2 : ℕ) : ℚ) * 3 ^ c)
+        = 5 * 3 ^ m * ((m : ℚ) / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ))) *
+          (((d / 2 : ℕ) : ℚ) / n) * 3 ^ c := by ring
+      _ ≤ 5 * 3 ^ m * (1 / 6) * (3 / 2) * ((3 / 2) * 2 ^ m) := by gcongr
+      _ = (15 / 8) * 6 ^ m := by
           rw [show (6 : ℚ) ^ m = 3 ^ m * 2 ^ m by rw [← mul_pow]; norm_num]; ring
-  calc (m : ℚ) / n * (5 * 3 ^ m / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ))) *
-        (52 ^ n' * (hf n' / hf d'))
-      = 52 ^ n' * ((m : ℚ) / n * (5 * 3 ^ m / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ))) *
-        (hf n' / hf d')) := by ring
-    _ ≤ 52 ^ n' * ((15 / 8) * 6 ^ m * (hf n / hf d)) := by gcongr
-    _ = _ := by ring
+  have hw0 : (0 : ℚ) ≤ (m : ℚ) / n * (5 * 3 ^ m / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ))) := by
+    positivity
+  calc (m : ℚ) / n * (5 * 3 ^ m / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ))) * (X * hf d)
+      ≤ (m : ℚ) / n * (5 * 3 ^ m / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ))) *
+        ((((d / 2 : ℕ) : ℚ) * 3 ^ c) * 52 ^ n' * hf n) := mul_le_mul_of_nonneg_left hT hw0
+    _ = ((m : ℚ) / n * (5 * 3 ^ m / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ))) *
+        (((d / 2 : ℕ) : ℚ) * 3 ^ c)) * (52 ^ n' * hf n) := by ring
+    _ ≤ (15 / 8) * 6 ^ m * (52 ^ n' * hf n) := by
+        have := hf_pos n; gcongr
 
-/-- **V2.** `(m/n)·w₂·B(n−m, d−m) ≤ (5/4)·6^m·52^{n−m}·h(n)/h(d)`. -/
-theorem term_v2 (hm : 1 ≤ m) (hmn : m ≤ n) (hd : m ≤ d) :
-    ((m : ℚ) / n) * (5 * 3 ^ (m - 1) / (2 * (m : ℚ))) * bnd (n - m) (d - m) ≤
-      (5 / 4) * 6 ^ m * (52 ^ (n - m) * (hf n / hf d)) := by
-  unfold bnd
-  split_ifs with hs
-  swap
-  · rw [mul_zero]; have := hf_pos n; have := hf_pos d; positivity
+/-- **V2.** `(m/n)·w₂·X·h(d) ≤ (5/4)·6^m·52^{n−m}·h(n)`, `t = m`. -/
+theorem term_v2 (hm : 1 ≤ m) (hmn : m ≤ n) (hd : m ≤ d) {X : ℚ} (hX0 : 0 ≤ X)
+    (hs : supp (n - m) (d - m)) (hX : X * hf (d - m) ≤ 52 ^ (n - m) * hf (n - m)) :
+    ((m : ℚ) / n) * (5 * 3 ^ (m - 1) / (2 * (m : ℚ))) * (X * hf d) ≤
+      (5 / 4) * 6 ^ m * (52 ^ (n - m) * hf n) := by
   obtain ⟨hs1, hs2⟩ := hs
   set n' := n - m with hn'
   set d' := d - m with hd'
   set c := n / 2 - n' / 2 with hcdef
   have hnat := fact_v2 (d' / 2) (n' / 2) c (by omega)
   rw [show d' / 2 + c = d / 2 by omega, show n' / 2 + c = n / 2 by omega] at hnat
-  have hc := three_pow_le m c (by omega)
   have hnat' : (d / 2).factorial * (n' / 2).factorial ≤
       3 ^ c * ((d' / 2).factorial * (n / 2).factorial) := hnat.trans (le_of_eq (by ring))
   have hq : hf d * hf n' ≤ 3 ^ c * (hf d' * hf n) := by unfold hf; exact_mod_cast hnat'
+  have hT := transport hX0 (by positivity) hX hq
+  have hc := three_pow_le m c (by omega)
   have hcq : (2 : ℚ) * 3 ^ c ≤ 3 * 2 ^ m := by exact_mod_cast hc
-  have hn1 : (1 : ℚ) ≤ n := by exact_mod_cast (by omega : 1 ≤ n)
   have hm0 : (m : ℚ) ≠ 0 := by exact_mod_cast (by omega : m ≠ 0)
   have h3 : (3 : ℚ) ^ m = 3 * 3 ^ (m - 1) := by
     rw [← pow_succ']; congr 1; omega
   have hw : (m : ℚ) / n * (5 * 3 ^ (m - 1) / (2 * (m : ℚ))) ≤ (5 / 6) * 3 ^ m := by
     rw [div_mul_div_comm, show (m : ℚ) * (5 * 3 ^ (m - 1)) = (5 * 3 ^ (m - 1)) * m by ring,
       show (n : ℚ) * (2 * m) = (2 * n) * m by ring, mul_div_mul_right _ _ hm0, h3]
+    have hn1 : (1 : ℚ) ≤ n := by exact_mod_cast (by omega : 1 ≤ n)
     have hX : (0 : ℚ) ≤ 3 ^ (m - 1) := by positivity
     rw [div_le_iff₀ (by positivity)]
     nlinarith
-  have hA := hf_pos n'; have hBd := hf_pos d'; have hA1 := hf_pos n; have hB1 := hf_pos d
   have hw0 : (0 : ℚ) ≤ (m : ℚ) / n * (5 * 3 ^ (m - 1) / (2 * (m : ℚ))) := by positivity
-  have key : (m : ℚ) / n * (5 * 3 ^ (m - 1) / (2 * (m : ℚ))) * (hf n' / hf d') ≤
-      (5 / 4) * 6 ^ m * (hf n / hf d) := by
-    apply div_trick hBd hB1
-    calc (m : ℚ) / n * (5 * 3 ^ (m - 1) / (2 * (m : ℚ))) * hf n' * hf d
-        = (m : ℚ) / n * (5 * 3 ^ (m - 1) / (2 * (m : ℚ))) * (hf d * hf n') := by ring
-      _ ≤ (5 / 6) * 3 ^ m * (3 ^ c * (hf d' * hf n)) := by
-          have : (0 : ℚ) ≤ hf d * hf n' := by positivity
-          exact mul_le_mul hw hq this (by positivity)
-      _ ≤ (5 / 6) * 3 ^ m * ((3 / 2) * 2 ^ m * (hf d' * hf n)) := by
-          gcongr; linarith
-      _ = (5 / 4) * 6 ^ m * hf n * hf d' := by
-          rw [show (6 : ℚ) ^ m = 3 ^ m * 2 ^ m by rw [← mul_pow]; norm_num]; ring
-  calc (m : ℚ) / n * (5 * 3 ^ (m - 1) / (2 * (m : ℚ))) * (52 ^ n' * hf n' / hf d')
-      = 52 ^ n' * ((m : ℚ) / n * (5 * 3 ^ (m - 1) / (2 * (m : ℚ))) * (hf n' / hf d')) := by ring
-    _ ≤ 52 ^ n' * ((5 / 4) * 6 ^ m * (hf n / hf d)) := by gcongr
-    _ = _ := by ring
+  have h2 : (3 : ℚ) ^ c ≤ (3 / 2) * 2 ^ m := by linarith
+  calc (m : ℚ) / n * (5 * 3 ^ (m - 1) / (2 * (m : ℚ))) * (X * hf d)
+      ≤ (m : ℚ) / n * (5 * 3 ^ (m - 1) / (2 * (m : ℚ))) * (3 ^ c * 52 ^ n' * hf n) :=
+        mul_le_mul_of_nonneg_left hT hw0
+    _ = ((m : ℚ) / n * (5 * 3 ^ (m - 1) / (2 * (m : ℚ)))) * 3 ^ c * (52 ^ n' * hf n) := by ring
+    _ ≤ ((5 / 6) * 3 ^ m) * ((3 / 2) * 2 ^ m) * (52 ^ n' * hf n) := by
+        have := hf_pos n; gcongr
+    _ = (5 / 4) * 6 ^ m * (52 ^ n' * hf n) := by
+        rw [show (6 : ℚ) ^ m = 3 ^ m * 2 ^ m by rw [← mul_pow]; norm_num]; ring
 
-/-- **V3**, one `r`. `(m/n)·w₃(r)·B(n−m, d−t) ≤ (45/8)·6^m·(4/9)^r·52^{n−m}·h(n)/h(d)`,
+/-- **V3**, one `r`. `(m/n)·w₃(r)·X·h(d) ≤ (45/8)·6^m·(4/9)^r·52^{n−m}·h(n)`,
 `t = m + 2 − 4r`. -/
-theorem term_v3 (r : ℕ) (hr : 1 ≤ r) (hr4 : 4 * r ≤ m + 2) (hmn : m ≤ n) (hd : m + 2 - 4 * r ≤ d) :
-    ((m : ℚ) / n) * v3Weight (m + 2 - 4 * r) r * bnd (n - m) (d - (m + 2 - 4 * r)) ≤
-      (45 / 8) * 6 ^ m * (4 / 9) ^ r * (52 ^ (n - m) * (hf n / hf d)) := by
-  unfold bnd
-  split_ifs with hs
-  swap
-  · rw [mul_zero]; have := hf_pos n; have := hf_pos d; positivity
+theorem term_v3 (r : ℕ) (hr : 1 ≤ r) (hr4 : 4 * r ≤ m + 2) (hmn : m ≤ n) (hd : m + 2 - 4 * r ≤ d)
+    {X : ℚ} (hX0 : 0 ≤ X) (hs : supp (n - m) (d - (m + 2 - 4 * r)))
+    (hX : X * hf (d - (m + 2 - 4 * r)) ≤ 52 ^ (n - m) * hf (n - m)) :
+    ((m : ℚ) / n) * v3Weight (m + 2 - 4 * r) r * (X * hf d) ≤
+      (45 / 8) * 6 ^ m * (4 / 9) ^ r * (52 ^ (n - m) * hf n) := by
   obtain ⟨hs1, hs2⟩ := hs
   set t := m + 2 - 4 * r with htdef
   set n' := n - m with hn'
@@ -284,19 +304,33 @@ theorem term_v3 (r : ℕ) (hr : 1 ≤ r) (hr4 : 4 * r ≤ m + 2) (hmn : m ≤ n)
   rw [show d' / 2 + a = d / 2 by omega, show n' / 2 + a + 1 + (2 * r - 2) = n / 2 by omega] at hnat
   have hc := three_pow_le m c (by omega)
   have hac : a + 2 * r = c + 1 := by omega
+  set P : ℚ := ((∏ i ∈ range (2 * r - 2), (t + i + 1) : ℕ) : ℚ) with hPdef
+  have hP : 0 < P := by
+    rw [hPdef]; exact_mod_cast prod_pos fun i _ => by omega
   have hnat' : (∏ i ∈ range (2 * r - 2), (t + i + 1)) * ((d / 2).factorial * (n' / 2).factorial) ≤
       2 ^ (2 * r - 2) * 3 ^ a * ((d' / 2).factorial * (n / 2).factorial) :=
     hnat.trans (le_of_eq (by ring))
-  have hq : ((∏ i ∈ range (2 * r - 2), (t + i + 1) : ℕ) : ℚ) * (hf d * hf n') ≤
-      2 ^ (2 * r - 2) * 3 ^ a * (hf d' * hf n) := by unfold hf; exact_mod_cast hnat'
+  have hq0 : P * (hf d * hf n') ≤ 2 ^ (2 * r - 2) * 3 ^ a * (hf d' * hf n) := by
+    rw [hPdef]; unfold hf; exact_mod_cast hnat'
+  -- multiply the transport through by `P`
+  have hq : (P * hf d) * hf n' ≤ (2 ^ (2 * r - 2) * 3 ^ a) * (hf d' * hf n) := by
+    rw [mul_assoc]; exact hq0
+  have hT : X * (P * hf d) ≤ (2 ^ (2 * r - 2) * 3 ^ a) * 52 ^ n' * hf n := by
+    have hA := hf_pos n'
+    have hA1 := hf_pos n
+    refine le_of_mul_le_mul_right ?_ hA
+    calc X * (P * hf d) * hf n' = X * ((P * hf d) * hf n') := by ring
+      _ ≤ X * ((2 ^ (2 * r - 2) * 3 ^ a) * (hf d' * hf n)) := mul_le_mul_of_nonneg_left hq hX0
+      _ = (2 ^ (2 * r - 2) * 3 ^ a) * hf n * (X * hf d') := by ring
+      _ ≤ (2 ^ (2 * r - 2) * 3 ^ a) * hf n * (52 ^ n' * hf n') :=
+          mul_le_mul_of_nonneg_left hX (by positivity)
+      _ = _ := by ring
   have hcq : (2 : ℚ) * 3 ^ c ≤ 3 * 2 ^ m := by exact_mod_cast hc
   have hmn1 : (m : ℚ) / n ≤ 1 := by
     rcases Nat.eq_zero_or_pos n with h0 | h0
     · rw [h0]; simp
     · rw [div_le_one (by exact_mod_cast h0)]; exact_mod_cast hmn
-  have hprod : ((∏ i ∈ range (2 * r - 2), (t + i + 1) : ℕ) : ℚ) =
-      ∏ i ∈ range (2 * r - 2), ((t + i + 1 : ℕ) : ℚ) := by push_cast; rfl
-  -- exponent bookkeeping: 9^r·3^(t+2r−2)·3^a·2^(2r−2) = 3^m·3^(c+1)·4^r/4
+  have hprod : P = ∏ i ∈ range (2 * r - 2), ((t + i + 1 : ℕ) : ℚ) := by rw [hPdef]; push_cast; rfl
   have e1 : (9 : ℚ) ^ r * 3 ^ (t + 2 * r - 2) * 3 ^ a = 3 ^ m * 3 ^ (c + 1) / 9 ^ r := by
     have h1 : (9 : ℚ) ^ r = 3 ^ (2 * r) := by rw [pow_mul]; norm_num
     have h2 : (3 : ℚ) ^ (t + 2 * r - 2) * 3 ^ (2 * r) = 3 ^ m := by
@@ -308,30 +342,28 @@ theorem term_v3 (r : ℕ) (hr : 1 ≤ r) (hr4 : 4 * r ≤ m + 2) (hmn : m ≤ n)
     rw [show (4 : ℚ) ^ r = 2 ^ (2 * r) by rw [pow_mul]; norm_num,
       show (4 : ℚ) = 2 ^ 2 by norm_num, ← pow_add]
     congr 1; omega
-  have hA := hf_pos n'; have hBd := hf_pos d'; have hA1 := hf_pos n; have hB1 := hf_pos d
-  have key : v3Weight t r * (hf n' / hf d') ≤ (45 / 8) * 6 ^ m * (4 / 9) ^ r * (hf n / hf d) := by
-    apply div_trick hBd hB1
+  have hA1 := hf_pos n
+  have key : v3Weight t r * (X * hf d) ≤ (45 / 8) * 6 ^ m * (4 / 9) ^ r * (52 ^ n' * hf n) := by
     unfold v3Weight
     rw [← hprod]
-    set P : ℚ := ((∏ i ∈ range (2 * r - 2), (t + i + 1) : ℕ) : ℚ)
-    calc 9 ^ r * (5 * 3 ^ (t + 2 * r - 2) * P) * hf n' * hf d
-        = 5 * (9 ^ r * 3 ^ (t + 2 * r - 2)) * (P * (hf d * hf n')) := by ring
-      _ ≤ 5 * (9 ^ r * 3 ^ (t + 2 * r - 2)) * (2 ^ (2 * r - 2) * 3 ^ a * (hf d' * hf n)) := by
+    calc 9 ^ r * (5 * 3 ^ (t + 2 * r - 2) * P) * (X * hf d)
+        = 5 * (9 ^ r * 3 ^ (t + 2 * r - 2)) * (X * (P * hf d)) := by ring
+      _ ≤ 5 * (9 ^ r * 3 ^ (t + 2 * r - 2)) * ((2 ^ (2 * r - 2) * 3 ^ a) * 52 ^ n' * hf n) := by
           gcongr
-      _ = 5 * (9 ^ r * 3 ^ (t + 2 * r - 2) * 3 ^ a) * (2 ^ (2 * r - 2)) * (hf d' * hf n) := by
+      _ = 5 * (9 ^ r * 3 ^ (t + 2 * r - 2) * 3 ^ a) * (2 ^ (2 * r - 2)) * (52 ^ n' * hf n) := by
           ring
-      _ = 5 * (3 ^ m * (3 * 3 ^ c) / 9 ^ r) * (4 ^ r / 4) * (hf d' * hf n) := by
+      _ = 5 * (3 ^ m * (3 * 3 ^ c) / 9 ^ r) * (4 ^ r / 4) * (52 ^ n' * hf n) := by
           rw [e1, ← e2, pow_succ]; ring
-      _ ≤ 5 * (3 ^ m * (3 * ((3 / 2) * 2 ^ m)) / 9 ^ r) * (4 ^ r / 4) * (hf d' * hf n) := by
+      _ ≤ 5 * (3 ^ m * (3 * ((3 / 2) * 2 ^ m)) / 9 ^ r) * (4 ^ r / 4) * (52 ^ n' * hf n) := by
           gcongr; linarith
-      _ = (45 / 8) * 6 ^ m * (4 / 9) ^ r * hf n * hf d' := by
+      _ = (45 / 8) * 6 ^ m * (4 / 9) ^ r * (52 ^ n' * hf n) := by
           rw [show (6 : ℚ) ^ m = 3 ^ m * 2 ^ m by rw [← mul_pow]; norm_num, div_pow]; ring
   have hw0 := v3Weight_nonneg t r
-  calc (m : ℚ) / n * v3Weight t r * (52 ^ n' * hf n' / hf d')
-      = 52 ^ n' * ((m : ℚ) / n * (v3Weight t r * (hf n' / hf d'))) := by ring
-    _ ≤ 52 ^ n' * (1 * ((45 / 8) * 6 ^ m * (4 / 9) ^ r * (hf n / hf d))) := by
-        gcongr
-    _ = _ := by ring
+  have hk0 : (0 : ℚ) ≤ v3Weight t r * (X * hf d) := by have := hf_pos d; positivity
+  calc (m : ℚ) / n * v3Weight t r * (X * hf d) = (m : ℚ) / n * (v3Weight t r * (X * hf d)) := by
+        ring
+    _ ≤ 1 * (v3Weight t r * (X * hf d)) := mul_le_mul_of_nonneg_right hmn1 hk0
+    _ ≤ _ := by rw [one_mul]; exact key
 
 end terms
 
@@ -347,27 +379,6 @@ theorem vertexBound_nonneg (K m j : ℕ) : 0 ≤ vertexBound K m j := by
     split_ifs <;> positivity
   linarith
 
-theorem bnd_of_not {n d : ℕ} (h : ¬(d ≤ 3 * n ∧ (d + n) % 2 = 0)) : bnd n d = 0 := by
-  unfold bnd; rw [if_neg h]
-
-/-- Passing from `52^{n−m} h(n)/h(d)` to `(6/52)^m · B(n, d)`. -/
-theorem lift {L k : ℚ} {n m d d' : ℕ} (hk : 0 ≤ k) (hmn : m ≤ n)
-    (hsupp : d' ≤ 3 * (n - m) ∧ (d' + (n - m)) % 2 = 0 → d ≤ 3 * n ∧ (d + n) % 2 = 0)
-    (hzero : ¬(d' ≤ 3 * (n - m) ∧ (d' + (n - m)) % 2 = 0) → L ≤ 0)
-    (h : L ≤ k * 6 ^ m * (52 ^ (n - m) * (hf n / hf d))) : L ≤ k * (6 / 52) ^ m * bnd n d := by
-  have hb := bnd_nonneg n d
-  by_cases hs : d' ≤ 3 * (n - m) ∧ (d' + (n - m)) % 2 = 0
-  · have hs' := hsupp hs
-    unfold bnd; rw [if_pos hs']
-    have e : (52 : ℚ) ^ n = 52 ^ (n - m) * 52 ^ m := by rw [← pow_add]; congr 1; omega
-    have h52 : (0 : ℚ) < 52 ^ m := by positivity
-    calc L ≤ k * 6 ^ m * (52 ^ (n - m) * (hf n / hf d)) := h
-      _ = k * 6 ^ m * (52 ^ (n - m) * (hf n / hf d)) * (52 ^ m / 52 ^ m) := by
-          rw [div_self h52.ne', mul_one]
-      _ = k * (6 ^ m / 52 ^ m) * (52 ^ (n - m) * 52 ^ m * hf n / hf d) := by ring
-      _ = _ := by rw [div_pow, e]
-  · exact (hzero hs).trans (by positivity)
-
 /-- `Σ_{1 ≤ r < R+1} (4/9)^r = 4/5 − (9/5)(4/9)^{R+1}`. -/
 theorem geom_four_ninths (R : ℕ) :
     ∑ r ∈ range (R + 1), (if 1 ≤ r then (4 / 9 : ℚ) ^ r else 0) = 4 / 5 - 9 / 5 * (4 / 9) ^ (R + 1) := by
@@ -375,42 +386,54 @@ theorem geom_four_ninths (R : ℕ) :
   | zero => norm_num
   | succ R ih => rw [sum_range_succ, ih, if_pos (by omega)]; ring
 
-/-- **One order.** The order-`m` terms are at most `(61/8)·(6/52)^m·B(n, d)`. -/
-theorem order_bound (K n m d : ℕ) (hm : 1 ≤ m) (hmn : m ≤ n) :
-    ((m : ℚ) / n) * ∑ t ∈ range (d + 1), vertexBound K m t * bnd (n - m) (d - t) ≤
+/-- The invariant at `(n', d')`, unpacked: on the support `X·h(d') ≤ 52^{n'}h(n')`. -/
+theorem inv_of_bnd {X : ℚ} {n' d' : ℕ} (hs : supp n' d') (h : X * hf d' ≤ bnd n' d') :
+    X * hf d' ≤ 52 ^ n' * hf n' := by
+  unfold bnd at h; rwa [if_pos hs] at h
+
+/-- **One order.** For `E t ≥ 0` with `E t·h(d−t) ≤ bnd (n−m) (d−t)`, the order-`m` terms are at
+most `(61/8)·(6/52)^m·bnd n d`. -/
+theorem order_bound (K n m d : ℕ) (hm : 1 ≤ m) (hmn : m ≤ n) (E : ℕ → ℚ) (hE0 : ∀ t, 0 ≤ E t)
+    (hE : ∀ t, E t * hf (d - t) ≤ bnd (n - m) (d - t)) :
+    ((m : ℚ) / n) * ∑ t ∈ range (d + 1), vertexBound K m t * (E t * hf d) ≤
       (61 / 8) * (6 / 52) ^ m * bnd n d := by
   have hb := bnd_nonneg n d
   have hmn0 : (0 : ℚ) ≤ (m : ℚ) / n := by positivity
+  have hfd := hf_pos d
+  have hzero : ∀ t, ¬supp (n - m) (d - t) → E t = 0 := fun t hs =>
+    zero_of_not_supp (hE0 t) hs (hE t)
   unfold vertexBound
   simp only [add_mul, sum_add_distrib, mul_add]
   -- V1
   have h1 : (m : ℚ) / n * ∑ t ∈ range (d + 1),
       (if t = m + 2 then 5 * 3 ^ m / (((m + 1 : ℕ) : ℚ) * ((m + 2 : ℕ) : ℚ)) else 0) *
-        bnd (n - m) (d - t) ≤ (15 / 8) * (6 / 52) ^ m * bnd n d := by
+        (E t * hf d) ≤ (15 / 8) * (6 / 52) ^ m * bnd n d := by
     rw [mul_sum]
     refine sum_le_single _ (m + 2) _ _ (by positivity) (fun t ht => by rw [if_neg ht]; ring)
       fun ht => ?_
     rw [if_pos rfl, ← mul_assoc]
-    refine lift (d' := d - (m + 2)) (by norm_num) hmn (fun hs => by omega)
-      (fun hs => by rw [bnd_of_not hs]; simp) (term_v1 n m d hm hmn (by omega))
+    refine lift (d' := d - (m + 2)) (by norm_num) hmn (fun hs => by unfold supp at *; omega)
+      (fun hs => by rw [hzero _ hs]; simp) fun hs =>
+        term_v1 n m d hm hmn (by omega) (hE0 _) hs (inv_of_bnd hs (hE _))
   -- V2
   have h2 : (m : ℚ) / n * ∑ t ∈ range (d + 1),
-      (if t = m then 5 * 3 ^ (m - 1) / (2 * (m : ℚ)) else 0) * bnd (n - m) (d - t) ≤
+      (if t = m then 5 * 3 ^ (m - 1) / (2 * (m : ℚ)) else 0) * (E t * hf d) ≤
         (5 / 4) * (6 / 52) ^ m * bnd n d := by
     rw [mul_sum]
     refine sum_le_single _ m _ _ (by positivity) (fun t ht => by rw [if_neg ht]; ring)
       fun ht => ?_
     rw [if_pos rfl, ← mul_assoc]
-    refine lift (d' := d - m) (by norm_num) hmn (fun hs => by omega)
-      (fun hs => by rw [bnd_of_not hs]; simp) (term_v2 n m d hm hmn (by omega))
+    refine lift (d' := d - m) (by norm_num) hmn (fun hs => by unfold supp at *; omega)
+      (fun hs => by rw [hzero _ hs]; simp) fun hs =>
+        term_v2 n m d hm hmn (by omega) (hE0 _) hs (inv_of_bnd hs (hE _))
   -- V3
   have h3 : (m : ℚ) / n * ∑ t ∈ range (d + 1),
       (∑ r ∈ range (K + 1), if 1 ≤ r ∧ t + 4 * r = m + 2 then v3Weight t r else 0) *
-        bnd (n - m) (d - t) ≤ (9 / 2) * (6 / 52) ^ m * bnd n d := by
+        (E t * hf d) ≤ (9 / 2) * (6 / 52) ^ m * bnd n d := by
     simp only [sum_mul, mul_sum]
     rw [sum_comm]
     have hr : ∀ r ∈ range (K + 1), ∑ t ∈ range (d + 1), (m : ℚ) / n *
-        ((if 1 ≤ r ∧ t + 4 * r = m + 2 then v3Weight t r else 0) * bnd (n - m) (d - t)) ≤
+        ((if 1 ≤ r ∧ t + 4 * r = m + 2 then v3Weight t r else 0) * (E t * hf d)) ≤
         (if 1 ≤ r then (4 / 9 : ℚ) ^ r else 0) * ((45 / 8) * (6 / 52) ^ m * bnd n d) := by
       intro r _
       by_cases hg : 1 ≤ r ∧ 4 * r ≤ m + 2
@@ -419,11 +442,12 @@ theorem order_bound (K n m d : ℕ) (hm : 1 ≤ m) (hmn : m ≤ n) :
           (fun t ht => by rw [if_neg (fun h' => ht (by omega))]; ring) fun ht => ?_
         rw [if_pos ⟨hg.1, by omega⟩, ← mul_assoc]
         have := lift (L := (m : ℚ) / n * v3Weight (m + 2 - 4 * r) r *
-            bnd (n - m) (d - (m + 2 - 4 * r))) (k := (45 / 8) * (4 / 9) ^ r)
+            (E (m + 2 - 4 * r) * hf d)) (k := (45 / 8) * (4 / 9) ^ r)
           (n := n) (m := m) (d := d)
-          (d' := d - (m + 2 - 4 * r)) (by positivity) hmn (fun hs => by omega)
-          (fun hs => by rw [bnd_of_not hs]; simp)
-          ((term_v3 n m d r hg.1 hg.2 hmn (by omega)).trans_eq (by ring))
+          (d' := d - (m + 2 - 4 * r)) (by positivity) hmn (fun hs => by unfold supp at *; omega)
+          (fun hs => by rw [hzero _ hs]; simp)
+          (fun hs => (term_v3 n m d r hg.1 hg.2 hmn (by omega) (hE0 _) hs
+            (inv_of_bnd hs (hE _))).trans_eq (by ring))
         linarith
       · refine (sum_eq_zero fun t _ => ?_).le.trans (by split_ifs <;> positivity)
         rw [if_neg (fun h' => hg ⟨h'.1, by omega⟩)]; ring
@@ -448,9 +472,9 @@ theorem geom_order (n : ℕ) : ∑ i ∈ range n, (61 / 8 : ℚ) * (6 / 52) ^ (i
   have : (0 : ℚ) ≤ (6 / 52) ^ n := by positivity
   nlinarith
 
-/-- **The exponential invariant.** `ν(e_{n,d}) ≤ B(n, d)`: `52^n h(n)/h(d)` on the support
-`d ≤ 3n`, `d ≡ n (mod 2)`, and `0` off it. -/
-theorem eAt_bound (K : ℕ) : ∀ n d, nu (at' (eAt K n) d) ≤ bnd n d := by
+/-- **The exponential invariant.** `ν(e_{n,d})·⌊d/2⌋! ≤ bnd n d`, which is `52^n·⌊n/2⌋!` on the
+support `d ≤ 3n`, `d ≡ n (mod 2)`, and `0` off it. -/
+theorem eAt_bound (K : ℕ) : ∀ n d, nu (at' (eAt K n) d) * hf d ≤ bnd n d := by
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
@@ -458,19 +482,25 @@ theorem eAt_bound (K : ℕ) : ∀ n d, nu (at' (eAt K n) d) ≤ bnd n d := by
     rcases n with _ | n
     · rw [eAt_zero]
       rcases d with _ | d
-      · unfold bnd; rw [if_pos (by omega)]; decide +kernel
-      · rw [at'_ge (by simp), nu_zero]; exact bnd_nonneg _ _
-    · refine (nu_eAt_succ_le K n d).trans ?_
+      · unfold bnd; rw [if_pos (by unfold supp; omega)]; unfold hf; decide +kernel
+      · rw [at'_ge (by simp), nu_zero, zero_mul]; exact bnd_nonneg _ _
+    · have hfd := hf_pos d
+      refine (mul_le_mul_of_nonneg_right (nu_eAt_succ_le K n d) hfd.le).trans ?_
+      rw [sum_mul]
       have hstep : ∀ i ∈ range (n + 1), (((i + 1 : ℕ) : ℚ) / ((n + 1 : ℕ) : ℚ)) *
-          ∑ t ∈ range (d + 1), nu (at' (pTerm K (i + 1)) t) * nu (at' (eAt K (n - i)) (d - t)) ≤
-          (61 / 8) * (6 / 52) ^ (i + 1) * bnd (n + 1) d := by
+          (∑ t ∈ range (d + 1), nu (at' (pTerm K (i + 1)) t) * nu (at' (eAt K (n - i)) (d - t))) *
+            hf d ≤ (61 / 8) * (6 / 52) ^ (i + 1) * bnd (n + 1) d := by
         intro i hi
         have hi' := mem_range.mp hi
-        refine le_trans (mul_le_mul_of_nonneg_left (sum_le_sum fun t _ => ?_) (by positivity))
-          (order_bound K (n + 1) (i + 1) d (by omega) (by omega))
-        rw [show n + 1 - (i + 1) = n - i by omega]
-        exact mul_le_mul (pTerm_bound K (i + 1) t (by omega)) (ih (n - i) (by omega) (d - t))
-          (nu_nonneg _) (vertexBound_nonneg K (i + 1) t)
+        have hob := order_bound K (n + 1) (i + 1) d (by omega) (by omega)
+          (fun t => nu (at' (eAt K (n - i)) (d - t))) (fun t => nu_nonneg _)
+          (fun t => by rw [show n + 1 - (i + 1) = n - i by omega]; exact ih (n - i) (by omega) _)
+        refine le_trans ?_ hob
+        rw [mul_assoc, sum_mul]
+        refine mul_le_mul_of_nonneg_left (sum_le_sum fun t _ => ?_) (by positivity)
+        rw [mul_assoc]
+        exact mul_le_mul_of_nonneg_right (pTerm_bound K (i + 1) t (by omega))
+          (by have := nu_nonneg (at' (eAt K (n - i)) (d - t)); positivity)
       refine (sum_le_sum hstep).trans ?_
       rw [← sum_mul]
       have := geom_order (n + 1)
