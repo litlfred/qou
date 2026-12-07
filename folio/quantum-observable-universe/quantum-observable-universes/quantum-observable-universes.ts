@@ -175,6 +175,7 @@ export default chapter({
         "hyperbolic-coordinate-o",
         "hilbert-series-vertex-weight",
         "fibre-rank-naturality",
+        "fibre-polynomial-growth",
         "q-generic-ground-ring",
         "ontological-transcription-counting-ring",
         "ontological-transcription-counting-ring-proof",
