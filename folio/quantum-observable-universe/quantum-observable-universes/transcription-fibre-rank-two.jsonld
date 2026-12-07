@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-transcription-fibre-rank-two"
+  ],
   "cites": [
     "references/bichon2003"
   ],

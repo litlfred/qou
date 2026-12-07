@@ -3,6 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:dilog-pentagon-is-associator",
   title: "The pentagon coherence is equivalent to being a $q$-dilogarithm",
+  proofs: ["prf:dilog-pentagon-is-associator"],
   lean: {
     ref: "qou:QOU.QuantumObservableUniverses.DilogPentagonAssociator.pentagon_iff_isDilog",
     validation: "not_checked",

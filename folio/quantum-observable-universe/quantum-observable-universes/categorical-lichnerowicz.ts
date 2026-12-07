@@ -6,7 +6,7 @@ export default proposition({
   ],
   label: "prop:categorical-lichnerowicz",
   title:
-    "Categorical Lichnerowicz: $\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 + \\tfrac{1}{4}\\,\\mathrm{Sc}_q$",
+    "Categorical Lichnerowicz identity from a $q$-Weitzenböck identity",
   tags: [
     "lichnerowicz",
     "weitzenbock",

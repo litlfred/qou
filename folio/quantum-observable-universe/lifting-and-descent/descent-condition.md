@@ -12,4 +12,4 @@ Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-
 ```
 
 where $a_{ij}^{(n)} \in \mathcal{O}_M^{\times}$ are the $2$-morphisms (quantum deformation feedback from $\mathrm{SU}_{q_n}(2)$), so the twist changes $g^{(n)}$ by a coboundary;
-3. $A_\infty$ is globally consistent if and only if $\kappa_n = 0$ for every $n$, that is, if and only if each $g^{(n)}$ is a Čech coboundary $\delta b^{(n)}$ that the $2$-morphism data can absorb.
+3. call $A_\infty$ *globally consistent* if at every level $n$ there are $\mathcal{O}_M^{\times}$-valued $1$-cochains $b^{(n)}$ such that the corrected transition functions $b^{(n)}_{ij} g^{(n)}_{ij}$ satisfy the cocycle condition on every triple overlap; then $A_\infty$ is globally consistent if and only if $\kappa_n = 0$ for every $n$, that is, if and only if each $g^{(n)}$ is a Čech coboundary.
