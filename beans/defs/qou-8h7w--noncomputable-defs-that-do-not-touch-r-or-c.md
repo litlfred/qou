@@ -19,3 +19,7 @@ There are 4,074 noncomputable definitions. 2,280 touch ℝ or ℂ, and those bel
 ## 2026-12-03T13:56Z (session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Census: 1,567 noncomputable defs avoid R and C; 855 inherit it from a noncomputable constant in their value, 712 have none (the keyword is the only cause). Slice in PR #10961: sl2E/F/H (QOU/Confinement/AtomicityLieRank.lean) made computable, #eval works, lean-direct exit 0. Plan in docs/audits/2026-12-03-constructive-strata-axioms-classical-noncomputable.md section 4: drop the keyword on the 712 file by file and let the compiler decide; rank the 855 by callee on a reseeded census.
+
+## 2026-12-07T17:30Z (session_01Qmmkt5JSL8XN7vNxhvt1L4)
+
+Batch 2 is in PR #12969, under the owner's standing go (2026-12-05). It covers 60 library files that never mention R or C, largest keyword count first, among those with an olean. 44 compiled: 136 keywords dropped and 222 kept by the compiler. 15 fail on main before any edit (stale upstream or broken proofs) and were skipped. HeckeH4WedderburnCoord (52 keywords) is still running. Driver: drop every keyword, compile, restore on 'failed to compile definition … noncomputable' errors, and repeat until the file compiles. Next: the 336 candidate files with no olean, after a cone build.

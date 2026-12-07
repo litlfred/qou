@@ -57,3 +57,6 @@ Milestone consolidation (2026-12-02T10:49:17Z): reopened to `in-progress` (open 
 
 ## 2026-12-07 — staffing census (thread "Staff every remaining open gap")
 Census: children qou-4ljd (722 local classical), qou-8h7w (1,794 noncomputable defs), qou-wb99 (Zorn), qou-zfhp (9 project axioms) are claimed by sessions from late November with no live thread. Proposed owner: the thread 'Drain the remaining strangler debt' if it takes them; otherwise a dedicated thread.
+
+## 2026-12-07T17:30Z (session_01Qmmkt5JSL8XN7vNxhvt1L4) — thread "Make the constructive strata explicit"
+This thread now owns qou-4ljd, qou-8h7w, qou-zfhp and qou-b18u. PR #12969 does four things: it removes every remaining project axiom (the library had none; the 9 in content siblings were restated per the owner card of 2026-12-07), adds the local-classical ratchet, runs noncomputable batch 2, and adds the choice-in-data census column. qou-wb99 (Zorn) has no new slice: the owner ruled on 2026-12-05 that finrank stays the boundary, and the proof-only uses still need a reseeded census to list.

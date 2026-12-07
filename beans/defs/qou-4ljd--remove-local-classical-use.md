@@ -28,3 +28,7 @@ Slice 2 on the 35 stratum-changing declarations: PR #11785, issue #11784, triage
 ## 2026-12-05T10:45Z (session_0151ZZJx5fqde6sWvRBQrm2u)
 
 #11785 merged. Batch 3 (plan item 2) is PR #11825: 18 of the 40 classical + Finset.induction sites moved to Finset.cons_induction in 17 files, proof-only, lean-direct clean. 22 stay: 13 need classical elsewhere in the proof (Finset.filter, DecidableEq), 2 have a rw tied to the insert form, 7 could not be checked in this container (missing Mathlib olean HahnSeries.PowerSeries; HurwitzExpLog and HAdicDrinfeld cones failed to build; PLMapsTopology and SU4FourRowHankelNormalization did not compile before the edit). What remains of this epic is mostly statement changes (add a Decidable hypothesis), an owner call, listed in docs/audits/2026-12-05-qou-4ljd-local-classical-slice-2.md.
+
+## 2026-12-07T17:30Z (session_01Qmmkt5JSL8XN7vNxhvt1L4)
+
+Draft #11832 stalled 2,037 commits behind main, so its net diff is re-applied in PR #12969, which supersedes it. The ratchet scripts/local-classical-ratchet.py is a strict lean-qa row with a fresh baseline of 1,422 uses in 558 files. The 19 files that pass lean-direct are included. Held back as unverified (missing non-QOU oleans): DividedPowerSL2Tower, GrothendieckPeriodDownstreamConjectures, OcneanuCoherentTower, JimboEveryNMinPoly, CechSphereFine, CechSplit. RothSiegelBound moved to QOU/Transcendental/MathlibExt and was not re-applied. strangler-ratchet-diff is clean on all 10 ratchets.
