@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-24T18:06:43.290106+00:00",
-  "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
+  "computedAt": "2026-12-06T03:52:44.663704+00:00",
+  "commitSha": "6ca25f9fe2013bf138511d937c5b5147db990e52",
   "assertions": [
     {
       "name": "I1_polynomial_identity",
@@ -20,9 +20,9 @@
     },
     {
       "name": "I3_g_equals_sin_arctan_z",
-      "computed": "False",
+      "computed": "True",
       "expected": "True",
-      "passed": false
+      "passed": true
     },
     {
       "name": "det_form_deuteron_needs_supercritical_g",
@@ -31,12 +31,12 @@
       "passed": true
     }
   ],
-  "allPassed": false,
-  "durationMs": 3,
+  "allPassed": true,
+  "durationMs": 6,
   "computation": "reeb-g-structural-identity",
   "scriptFile": "reeb_g_structural_identity_probe.py",
-  "scriptHash": "394c8b2206d0",
-  "scriptCommitSha": "884e4ab20d628ae6f6261536cbbfb7bd043e5083",
+  "scriptHash": "8d8b1b959a28",
+  "scriptCommitSha": "ca05e3449ba14469d820556e17c838bddb4b457d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -49,9 +49,7 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -66,7 +64,8 @@
       "q0": "1.10997858275",
       "v": "1.05355521106",
       "[2]_v": "2.00272236386",
-      "z=1/[2]_v": "0.612688037146",
+      "z=1/[2]_v": "0.499320334184",
+      "markov_z_convention_D (NOT the I3 tangent)": "0.612688037146",
       "g_landed": "0.446727067905661",
       "E0_MeV": "4.1859814"
     },
@@ -81,8 +80,8 @@
       "classical_limit_v=1": "1/sqrt(5)"
     },
     "I3_projection": {
-      "g=z/sqrt(1+z^2)": "0.522428669015885",
-      "theta=arctan_z_rad": "0.5496967408",
+      "g=z/sqrt(1+z^2)": "0.446727067905661",
+      "theta=arctan_z_rad": "0.4631037285",
       "reading": "g = sin(theta), z = tan(theta); 1-g^2 = cos^2(theta) is the A=2 det factor"
     },
     "headroom_vs_deformation": {

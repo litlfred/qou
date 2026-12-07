@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import QOU.Core.EdgeShareUncappedCapped
 
 /-!
 # Edge share as an UNCAPPED Markov power of completed cells (hypothesis class only, NO instance)
@@ -8,7 +9,7 @@ Sibling of `EdgeShareIsMarkovPowerOfCells` (which carries the cap `min 1`). The 
 `zD ^ (nTri / nEdges)` does not, so the class that would justify a Conditional row has to state the uncapped exponent.
 
 STATUS: compiled with `lean`-direct (exit 0) and `#print axioms` shows only propext, Classical.choice, Quot.sound
-(merge steward, 2026-12-06): sorry-free. It mirrors the capped class with the `min` removed. The class has NO instance: it is a hypothesis carrier, no value is derived. Archimedean on
+(merge steward, 2026-12-06): sorry-free. It mirrors the capped class with the `min` removed. The class has NO instance: it is a hypothesis carrier (the capped-versus-uncapped comparison `uncapped_eq_capped_of_le` is in `QOU.Core.EdgeShareUncappedCapped`), no value is derived. Archimedean on
 purpose (`Real.rpow`, §7c); no empirical input.
 -/
 
@@ -18,12 +19,5 @@ namespace QOU.Nuclear
 raised to the number of completed cells per edge, with no cap. -/
 class EdgeShareIsMarkovPowerOfCellsUncapped (zD : ℝ) (nEdges nTri : ℕ) (share : ℝ) : Prop where
   share_eq : share = zD ^ ((nTri : ℝ) / (nEdges : ℝ))
-
-/-- The uncapped and capped shares agree exactly when there are at most as many triangles as edges. -/
-theorem uncapped_eq_capped_of_le {zD : ℝ} {nEdges nTri : ℕ} (h : nTri ≤ nEdges) (hE : 0 < nEdges) :
-    zD ^ ((nTri : ℝ) / (nEdges : ℝ)) = zD ^ (min (1 : ℝ) ((nTri : ℝ) / (nEdges : ℝ))) := by
-  have : (nTri : ℝ) / (nEdges : ℝ) ≤ 1 := by
-    rw [div_le_one (by exact_mod_cast hE)]; exact_mod_cast h
-  rw [min_eq_right this]
 
 end QOU.Nuclear
