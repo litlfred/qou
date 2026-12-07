@@ -1,5 +1,6 @@
 -- Quantum Observable Universe — Lean 4 Formalization
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.MassTheory.BorromeanNormalForm
 import QOU.MassTheory.FiveTwoOffset.Defs
 import QOU.MassTheory.FiveTwoOffset.Bounds
 import QOU.MassTheory.FiveTwoOffset.Perturb
@@ -160,6 +161,10 @@ import QOU.Core.BraidImageEigenphaseAlgebraic
 import QOU.Core.HorizontalTranslationGroup
 import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Core.UnitSphereInversion
+import QOU.Core.MobiusDivisionRing
+import QOU.Core.RileyParabolicRepresentation
+import QOU.Core.QuaternionPoincareExtension
+import QOU.Core.RileyKnotGroups
 import QOU.Core.StrongCPWritheCancellationAndStringTension
 import QOU.Core.collatz_three_forms
 import QOU.Core.collatz_contact_boundary
@@ -1191,6 +1196,9 @@ import QOU.Transcendental.BraidKnotOctonion.BlochWignerPositive
 import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure
 import QOU.Transcendental.MassTheory.HyperbolicVolumeInversion
 import QOU.Transcendental.MassTheory.HyperbolicQuotient
+import QOU.Transcendental.MassTheory.HyperbolicMobiusAction
+import QOU.Transcendental.MassTheory.HyperbolicManifoldVolume
+import QOU.Transcendental.MassTheory.KnotComplementVolume
 import QOU.MassTheory.HopfLinkComplexVolume
 import QOU.Transcendental.MassTheory.HyperbolicVolumeFubini
 import QOU.Transcendental.MassTheory.IdealTetrahedronRegion
