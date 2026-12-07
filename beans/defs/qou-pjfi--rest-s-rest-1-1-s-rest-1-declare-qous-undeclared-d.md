@@ -9,7 +9,7 @@ tags:
     - rest
     - upstream-fa
 created_at: 2026-10-04T16:35:58Z
-updated_at: 2026-12-07T16:40:00Z
+updated_at: 2026-12-07T19:00:00Z
 parent: qou-n4r9
 ---
 
@@ -42,3 +42,6 @@ Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked agains
 
 ## 2026-12-07 — uploads/ declared (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, thread "Finish the cat-harness migration")
 The `notes` kind now exists (cat-harness-tools 3641e0f, graph-typology-registry.ts:1348). qou#12958 declares uploads/ (check:declared-dirs 165→166, same 5 findings). figures/ was already declared. schemas/ needs a schemas/schemas.json; docs/ must be split first (owner 2026-10-04) — qou-2dsk's classification is the first step. Note: harness:dirs:check lists only cat-harness's own dirs, so it cannot serve as this bean's done-when.
+
+## 2026-12-07 progress
+- `uploads/` declared in qou.json (#12958, merged). `schemas/` and `docs/` declarations remain.

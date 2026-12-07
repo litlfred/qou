@@ -6,7 +6,7 @@ type: feature
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:15Z
-updated_at: 2026-12-07T19:10:00Z
+updated_at: 2026-12-07T19:00:00Z
 parent: qou-n4r9
 ---
 
@@ -26,3 +26,8 @@ Real code count: 34 import lines in 19 .ts files plus ~20 runtime path sites in 
 
 ## 2026-12-07 — part 1: imports moved (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, owner card 2026-12-07 "Yes, all of them")
 qou#13039 repoints the 34 imports (19 .ts files) and qou.config.json adapterModule from folio-assistant/<layer>/ to the root mounts; output of run-validate, run-validate-references, check-references-bib and check-wall-side is byte-identical before/after. Remaining: ~20 runtime path sites (lean-mcp.config.json, folio/tsconfig.json, qa-agent-entry.ts joins, 3 workflows, 6 shell scripts); then retire the symlink.
+
+## 2026-12-07 progress
+- Part 1 merged: #13039 (34 imports `../folio-assistant/<layer>/` → `../<layer>/`).
+- Part 2 open, ready for review: #13090 (runtime paths, configs, workflows, Dockerfile through the root mounts).
+- Remaining after #13090: retire the `folio-assistant/` compatibility shim (platform-root.sh, setup-folio-assistant.sh, mount-*.sh, qa-writer.sh).
