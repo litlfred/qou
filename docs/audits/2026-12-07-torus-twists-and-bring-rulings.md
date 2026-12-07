@@ -162,8 +162,7 @@ wave model? What role does that play here? Lean prove all of your recertions"*.
 **Still cited, not proved here.** That the centre of the even Clifford algebra is the field of
 definition of the rulings (Knus IV); that the Koszul complex computes the Hilbert function
 (Hartshorne III Ex. 5.5); that the hyperplane arrangement realises the Coxeter complex on `S³`
-(Abramenko–Brown); that `H_n(q)` is free on `T_w`. Smoothness of the `(3,3)` curve: open, not
-claimed.
+(Abramenko–Brown); that `H_n(q)` is free on `T_w`. Smoothness: now proved, see §8.
 
 **Tracking photons, three transformations.**
 1. `ε → 0` (tangent): infinitesimal photons add (`PhotonTangent.photon_mul_photon_of_sq_eq_zero`).
@@ -181,3 +180,17 @@ guiding layer is the parameter torus (`q`, `ℏ_q`; split at real `q₀`), and t
 of the eigen-tori it acts on; each transformation above changes the guide's scalar (`c`, or the
 characters `q`, `−q⁻¹`) and carries the photon's direction along. Nothing here is a dynamical
 pilot-wave equation; no velocity field or guidance law is derived.
+
+## 8. Owner, 14:15Z: *"Prove"*
+
+* **Smoothness of Bring's curve (Derived, Lean).** `jacobian_minor`: the `3 × 3` minors of the
+  Jacobian of `(p₁, p₂, p₃)` are `6(xⱼ − xᵢ)(xₖ − xᵢ)(xₖ − xⱼ)`. `bring_jacobian_full_rank`: over a
+  field of characteristic `0`, if all of them vanish at a point with `p₁ = p₂ = 0`, the point is
+  `0`. So the Jacobian has rank 3 at every point of `ℙ⁴` on the curve. That rank 3 everywhere means
+  smooth complete intersection is the Jacobian criterion (cited, Hartshorne I.5).
+* **`z` is central in the even part (Derived, Lean).** `anticomm_z`, `z_comm_pair`: `z = u₁u₂u₃u₄`
+  anticommutes with each `uᵢ` and commutes with each `uᵢuⱼ`. With `clifford_z_sq` (`z² = 5·24²`),
+  `R[z] ≅ R[x]/(x² − 5·24²)` sits in the centre of the even Clifford algebra.
+* **Still cited:** that this centre is the field of definition of the two rulings (Knus IV); the
+  Koszul resolution computing the Hilbert function; the Hecke basis `T_w`. Each is a substantial
+  formalisation, not attempted in this PR.
