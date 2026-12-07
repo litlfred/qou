@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
 <title>Valley of Stability — Stability Cubic Explorer</title>
 <style>
 :root {
@@ -30,7 +32,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height
 
 #theme-btn{position:absolute;top:10px;right:12px;z-index:20;background:var(--panel);border:1px solid var(--border);border-radius:3px;padding:4px 8px;cursor:pointer;color:var(--accent);font-family:'Share Tech Mono',monospace;font-size:10px;}
 
-canvas{position:absolute;top:50px;left:200px;right:12px;bottom:12px;border:1px solid var(--border);border-radius:3px;}
+canvas{position:absolute;top:50px;left:200px;right:12px;bottom:12px;width:calc(100% - 212px);height:calc(100% - 62px);border:1px solid var(--border);border-radius:3px;}
+.qou-embed canvas{top:12px;left:12px;width:calc(100% - 24px);height:calc(100% - 24px);}
 body.light canvas{background:rgba(255,255,255,0.3);}
 
 #ctrl{top:50px;left:8px;width:184px;max-height:calc(100vh - 60px);overflow-y:auto;}
@@ -277,6 +280,14 @@ function draw() {
     `<span style="color:var(--accent4)">◆</span> stability pair`;
 }
 
+// URL parameters (QouSim contract, simulators/README.md): the names below.
+const readParams = window.QouSim ? QouSim.bind({
+  q: '#sl-q', aA: '#sl-aA', lC: '#sl-lC', view: 'input[name=view]',
+  labels: '#cb-labels', diagonal: '#cb-diagonal', stability: '#cb-stability',
+}) : null;
+if (window.QouSim) QouSim.chrome('#ctrl', '#theme-btn', '#info', '#title', '#subtitle');
+if (document.documentElement.dataset.theme === 'light') document.body.classList.add('light');
+
 // Slider events
 document.querySelectorAll('input[type=range], input[type=radio], input[type=checkbox]')
   .forEach(el => el.addEventListener('input', draw));
@@ -319,6 +330,22 @@ cv.addEventListener('mousemove', e => {
 });
 
 draw();
+if (window.QouSim) {
+  QouSim.register({
+    ref: 'sim:valley-stability', title: 'Valley of Stability', figure: '#cv',
+    engine: 'JavaScript in the page (stability cubic, Newton iteration in double precision)',
+    // The element table lists observed stable isotopes and a_A, lambda_C are
+    // fitted defaults: measured values enter the drawing.
+    empiricalInputs: true,
+    getParams: readParams,
+    getData: () => {
+      const { q, aA, lC, aC, c } = getParams();
+      return { precision: 'double', q, aA, lC, aC, c,
+        isotopes: ELEMENTS.map(([Z, N, sym]) => ({ Z, sym, Nobserved: N, Npredicted: stableN(Z, c) })) };
+    },
+  });
+  QouSim.ready();
+}
 </script>
 </body>
 </html>

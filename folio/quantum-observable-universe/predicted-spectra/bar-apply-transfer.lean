@@ -1,6 +1,8 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Tactic
 
 
 /-!
@@ -93,5 +95,51 @@ theorem bar_apply_transfer
     refine ⟨q⁻¹, inv_pos.mpr hq, ?_, fun h => hn ((hP q hq).mpr h)⟩
     have := (inv_lt_inv₀ hq hai).mpr hqa
     simpa using this
+
+/-! ### Part 2: two-sided extension -/
+
+/-- **Part 2, first clause.** Symmetry alone does not extend a property beyond
+    a symmetric interval: for `0 < a < 1`, the property `q ∈ (a, a⁻¹)` is
+    bar-invariant, holds on `(a, a⁻¹)`, and fails at a positive point outside
+    `[a, a⁻¹]`. -/
+theorem two_sided_extension_fails {a : ℝ} (ha : 0 < a) (ha1 : a < 1) :
+    BarInvariant (fun q => q ∈ Set.Ioo a a⁻¹) ∧
+    (∀ q ∈ Set.Ioo a a⁻¹, q ∈ Set.Ioo a a⁻¹) ∧
+    ∃ q : ℝ, 0 < q ∧ q ≠ a ∧ q ≠ a⁻¹ ∧ q ∉ Set.Ioo a a⁻¹ := by
+  have hai : 1 < a⁻¹ := one_lt_inv₀ ha |>.mpr ha1
+  refine ⟨?_, fun q hq => hq, a⁻¹ + 1, by linarith, by linarith, by linarith,
+    fun h => by linarith [h.2]⟩
+  intro q hq
+  have hq' : 0 < q⁻¹ := inv_pos.mpr hq
+  simp only [Set.mem_Ioo]
+  constructor
+  · rintro ⟨h1, h2⟩
+    exact ⟨by simpa using (inv_lt_inv₀ (inv_pos.mpr ha) hq).mpr h2,
+           (inv_lt_inv₀ hq ha).mpr h1⟩
+  · rintro ⟨h1, h2⟩
+    refine ⟨?_, ?_⟩
+    · have := (inv_lt_inv₀ (inv_pos.mpr ha) hq').mpr h2; simpa using this
+    · have := (inv_lt_inv₀ hq' ha).mpr h1; simpa using this
+
+/-- **Part 2, second clause.** Read "P is continuous on `ℝ_{>0}`" as: the set
+    where `P` holds is open and closed in `ℝ_{>0}`. Since `ℝ_{>0}` is
+    connected, such a `P` that holds somewhere holds everywhere; in particular
+    a continuous `P` that holds on a non-empty `(a, a⁻¹)` holds on all of
+    `ℝ_{>0}`. -/
+theorem two_sided_extension_of_clopen {P : ℝ → Prop}
+    (hP : IsClopen {x : Set.Ioi (0 : ℝ) | P x}) {a : ℝ} (ha : 0 < a) (ha1 : a < 1)
+    (h : ∀ q ∈ Set.Ioo a a⁻¹, P q) : ∀ q : ℝ, 0 < q → P q := by
+  haveI : PreconnectedSpace (Set.Ioi (0 : ℝ)) :=
+    Subtype.preconnectedSpace isPreconnected_Ioi
+  have hai : 1 < a⁻¹ := one_lt_inv₀ ha |>.mpr ha1
+  rcases isClopen_iff.mp hP with h0 | h1
+  · exfalso
+    have hm : (⟨1, by norm_num⟩ : Set.Ioi (0 : ℝ)) ∈ {x : Set.Ioi (0 : ℝ) | P x} :=
+      h 1 ⟨ha1, hai⟩
+    rw [h0] at hm; exact hm
+  · intro q hq
+    have : (⟨q, hq⟩ : Set.Ioi (0 : ℝ)) ∈ {x : Set.Ioi (0 : ℝ) | P x} := by
+      rw [h1]; trivial
+    exact this
 
 end QOU.Archimedean.BarApplyTransfer

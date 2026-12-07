@@ -1,12 +1,12 @@
 ## The finiteness inequality
 
-*A nuclear configuration $\mathcal{N}(p, n)$ is stable only if the Skein polynomial is positive,*
+*The Skein polynomial of a nuclear configuration $\mathcal{N}(p, n)$ is positive,*
 
 $$
   P_{\mathcal{N}(p,n)}(q)  >  0,
 $$
 
-*which holds in particular when, for each generator $i = 0, \ldots, A-2$, the traced volume is positive,*
+*when, for each generator $i = 0, \ldots, A-2$, the traced volume is positive,*
 
 $$
   \hat{V}_i(q) = 

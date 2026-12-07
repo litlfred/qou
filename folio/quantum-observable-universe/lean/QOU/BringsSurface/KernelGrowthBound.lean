@@ -38,7 +38,7 @@ an overclaim and is withdrawn.** Two independent reasons:
 
 **Where it does apply, and it is not vacuous:** a recursion whose kernel is
 *constant in the index*. The corpus has one —
-[`prop:q-beta-c-k-recursion-from-habiro-q-difference`](../../../quantum-observable-universe/mass-theory/q-beta-c-k-recursion-from-habiro-q-difference.md):
+[`conj:q-beta-c-k-recursion-from-habiro-q-difference`](../../../quantum-observable-universe/mass-theory/q-beta-c-k-recursion-from-habiro-q-difference.md):
 `c_{k+1} = Σ_{j=1}^{d} a_j(q₀)·c_{k+1-j}` with `a_j(q₀) ∈ ℚ(q₀)`, fixed in `k`.
 That is slope 0 and squarely in scope.
 

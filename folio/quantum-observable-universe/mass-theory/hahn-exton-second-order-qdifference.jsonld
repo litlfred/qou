@@ -14,7 +14,7 @@
   "kind": "lemma",
   "title": "Second-order $q$-difference equation for the Hahn--Exton $q$-Bessel generating function",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prf-q-bessel-c-k-recurrence-cfinite"
+    "papers/quantum-observable-universe/blocks/rem-q-bessel-c-k-recurrence-cfinite"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-q-bessel-second-order-qdifference"

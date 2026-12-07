@@ -16,6 +16,11 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-aether-line-bundle"
   ],
+  "cites": [
+    "references/lusztig1989",
+    "references/rosso1988",
+    "references/andersen1992"
+  ],
   "tags": [
     "observability",
     "q-independent",

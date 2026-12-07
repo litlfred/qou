@@ -7,7 +7,7 @@ export default lemma({
     ref: "qou:QBesselContiguityRecurrence.qbessel_second_order_recurrence",
     validation: "validated",
   },
-  uses: ["prf:q-bessel-c-k-recurrence-cfinite"],
+  uses: ["rem:q-bessel-c-k-recurrence-cfinite"],
   proofs: ["prf:q-bessel-second-order-qdifference"],
   tags: ["q-bessel", "hahn-exton", "q-difference", "fibre-level"],
 });
