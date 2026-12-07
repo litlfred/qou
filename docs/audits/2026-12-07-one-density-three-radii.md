@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-07 · **Source finding:** units analysis of the tetrahedron folding (2026-12-07, finding F1)
 **Preregistration:** [`computations/probes/one_density_three_radii/PREREGISTRATION.md`](../../computations/probes/one_density_three_radii/PREREGISTRATION.md), committed alone first (`f04e62c12`), addendum for V5 committed alone before V5 ran (`cd1e4c31e`). Not blind: the inputs below were known.
-**Probe:** [`one_density_probe.py`](../../computations/probes/one_density_three_radii/one_density_probe.py), witness `one-density-three-radii.witness.json`. mpmath 50 dps; the shell term is float64-intentional, as in production.
+**Probe:** [`one_density_probe.py`](../../computations/probes/one_density_three_radii/one_density_probe.py), witness `one-density-three-radii.witness.json`. mpmath 50 dps; g_Y by certified ball integration (python-flint `acb.integral`, radius < 1e-40); the shell term is float64-intentional, as in production.
 **Nothing is wired.** No production number, content block or scorecard row changes. AME2020 is the comparison boundary only; no measured value is in any proof. Scope (a), Conditional comparison.
 
 ## 1. The defect
@@ -16,7 +16,7 @@ One production binding row reads R = c·λ̄_π·A^{1/3} (λ̄_π = ħc/m_π, CA
 | Pauli ladder (Conditional row, `pauli_ladder_conditional`) | 2 (a_kin ∝ m_π²/(m_N c²)) | c_fcc = 0.829003 |
 
 These are three nuclear volumes for one nucleus (pion masses 113 / 140 / 168 MeV). The docstring of
-`coulomb_isospin_channel.r_rms_cal3_conditional` still said "coefficient 1"; it returns c = q₀². Fixed (docstring only).
+`coulomb_isospin_channel.r_rms_cal3_conditional` still said "coefficient 1"; it returns c = q₀². Fixed on main in parallel (docstring only); this branch takes that version.
 
 ## 2. Literature first
 

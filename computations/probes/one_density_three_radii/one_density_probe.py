@@ -29,8 +29,10 @@ sys.path.insert(0, str(HERE.parent / "surface_width_from_strands"))
 
 import _path_bridge  # noqa: E402, F401
 from mpmath import mp, mpf  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.dps = 50
+WORK_DPS = 50
+set_compute_dps(WORK_DPS)
 
 import coulomb_energy as ce  # noqa: E402
 import nuclear_shell_term as nst  # noqa: E402
@@ -101,9 +103,8 @@ def coulomb_site_sum(Z, A):
         return mpf(0)
     if A not in _SITE:
         sys.path.insert(0, str(HERE.parent / "coulomb_lattice_strand_sum"))
-        dps = mp.dps
-        import lattice_strand_sum_probe as LS
-        mp.dps = max(dps, mp.dps)
+        import lattice_strand_sum_probe as LS  # sets the same 50 dps
+        set_compute_dps(WORK_DPS)
         _SITE[A] = LS.S_sum(LS.pair_distances(A), mpf(3) / 2 * LAM, LAM * A_YUK, ALPHA_HC, mpf(1))
     return Z * (Z - 1) * _SITE[A] / (A * (A - 1))
 
@@ -112,19 +113,34 @@ _G = {}
 
 
 def g_yukawa(A):
-    """g(A) = (1/A) int rho (rho/rho_core)^(2/3) d^3r for D_A, rho/rho_core = folded profile (units of lambda)."""
+    """g(A) = (1/A) int rho (rho/rho_core)^(2/3) d^3r for D_A, rho/rho_core = folded profile (units of lambda).
+
+    Certified ball integration (python-flint acb.integral), split at the core edge R where the profile changes form.
+    The outer integral stops at R + 400 a: there the profile is below e^(-400)(mu R + 1)/(mu r), so the dropped tail of
+    s^(5/3) r^2 is below 1e-280, far under the 50-digit working precision. Denominator exact: int s r^2 dr = R^3/3
+    (the unit Yukawa fold preserves the integral)."""
     if A in _G:
         return _G[A]
-    R, a = C_FCC * mp.cbrt(A), A_YUK
-    mu = 1 / a
+    from flint import acb, arb, ctx
+    ctx.dps = WORK_DPS + 10
+    R = arb(mp.nstr(C_FCC * mp.cbrt(A), WORK_DPS + 10))
+    mu = arb(2)  # 1/a, a = 1/2 in units of lambda
+    c_in = (1 + mu * R) * (-(mu * R)).exp()
+    p = acb(5) / 3
 
-    def s(r):
-        if r <= R:
-            return 1 - (1 + mu * R) * mp.exp(-mu * R) * mp.sinh(mu * r) / (mu * r)
-        return ((mu * R - 1) * mp.exp(mu * (R - r)) + (mu * R + 1) * mp.exp(-mu * (R + r))) / (2 * mu * r)
+    def inside(r, _):
+        # 1 - c sinh(mu r)/(mu r), with sinh(x)/x = sinc(i x) (analytic at r = 0)
+        s_ = 1 - c_in * (acb(0, 1) * mu * r).sinc()
+        return s_ ** p * r * r
 
-    num = mp.quad(lambda r: s(r) ** (mpf(5) / 3) * r * r, [0, R / 2, R, R + 4 * a, R + 20 * a, mp.inf])
-    den = R ** 3 / 3  # int s r^2 dr = R^3/3 exactly (the unit Yukawa fold preserves the integral)
+    def outside(r, _):
+        s_ = ((mu * R - 1) * (mu * (R - r)).exp() + (mu * R + 1) * (-mu * (R + r)).exp()) / (2 * mu * r)
+        return s_ ** p * r * r
+
+    tot = acb.integral(inside, 0, R) + acb.integral(outside, R, R + 200)
+    num = mpf(tot.real.mid().str(WORK_DPS, radius=False))
+    assert tot.real.rad() < arb("1e-40"), tot
+    den = (C_FCC * mp.cbrt(A)) ** 3 / 3
     _G[A] = num / den
     return _G[A]
 
