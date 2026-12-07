@@ -79,9 +79,9 @@ Removed or replaced sentences are kept verbatim below.
 | No Λ solves the vacuum Einstein equation for the Fefferman metric; effective Λ_W = R_W/4 plus a rank-1 term | **proved** | `sparling_graham_vacuum_einstein_obstruction`, `fefferman_einstein_rank_one_decomposition` |
 | The broken Higgs phase lowers the vacuum energy | **proved** | `higgsPotential_unique_global_min_of_pos_quartic` |
 | Excess action of the vacuum is 0; with τ(1) = 1 it is τ(x) − 1; the anomaly factor is 1 at the vacuum | **proved (this change)** | `VacuumZeroPoint.excessAction_one`, `excessAction_eq_sub_one`, `anomalyFactor_vacuum` |
-| A region with no knots has PV = 0 | **proved (this change)** | `VacuumZeroPoint.pV_vacuum` |
-| A gas of N vacuum knots still has PV = NT: the leading law does not see the action | **proved (this change)** | `VacuumZeroPoint.pV_independent_of_action` |
-| Photons in any distribution: the stress has zero Minkowski trace; isotropic ⇒ 3P = u; isotropic photons have vacuum stress (P = −u) only if u = 0 | **proved (this change)**, any field | `VacuumZeroPoint.photonStress_trace_zero`, `photon_isotropic_pressure`, `photon_not_vacuum` |
+| A region with no knots has PV = 0 | **proved (this change)** | `VacuumZeroPoint.pV_vacuum_and_action_independent` (first half) |
+| A gas of N vacuum knots still has PV = NT: the leading law does not see the action | **proved (this change)** | `VacuumZeroPoint.pV_vacuum_and_action_independent` (second half) |
+| Photons in any distribution: the stress has zero Minkowski trace; isotropic ⇒ 3P = u; isotropic photons have vacuum stress (P = −u) only if u = 0 | **proved (this change)**, any commutative ring | `VacuumZeroPoint.photonStress_trace_zero`, `photon_isotropic_pressure`, `photon_not_vacuum` |
 | A constant shift of Q leaves every force unchanged | provable, one line | — |
 | ζ(−3) = 1/120, the number behind π²/720 | provable from Mathlib's Bernoulli values of ζ | — |
 | "V₀ is the vacuum": V₀ is the monoidal unit of Rep U_q(sl₂) | provable only with fusion-category machinery the chain model does not carry; today it is a naming convention | — |
@@ -91,5 +91,5 @@ Removed or replaced sentences are kept verbatim below.
 
 ## Checks
 
-- `QOU.Transcendental.Information.VacuumZeroPoint`: compiled with `scripts/lean-direct-cone.sh`, no sorry; `#print axioms` gives propext, Classical.choice, Quot.sound for all six main theorems.
+- `QOU.Information.VacuumZeroPoint` (algebraic, commutative ring) and `QOU.Transcendental.Information.VacuumZeroPointPressure` (one archimedean theorem): compiled with `scripts/lean-direct-cone.sh`, no sorry; `#print axioms` gives propext, Classical.choice, Quot.sound for all main theorems; the strangler ratchet diff adds no new crossing.
 - The block siblings `information-theory/quantum-pressure.lean` and `information-theory/quantum-ideal-gas-law.lean` fail on main as well as on this branch (`Unknown identifier ArchimedeanAetherField`); only their docstrings change here.
