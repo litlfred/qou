@@ -56,3 +56,11 @@ over the D18 β grid. No new constant. Scored exactly as the main run with the e
 - D3: |s*(DEF) − 1| < |s*(KR(C)) − 1| on all rows.
 If D1 and D3 fail, the scale has no derived source in the deformation either, and the shell term stays at KR(C) shape with
 its scale an open premise. A stiffness is not introduced (it would be a fit).
+
+## Addendum T (2026-12-07, owner "Do all": map C to a Dirac tensor coupling; before this run)
+Lean `QOU/Nuclear/ReebTensorSpinOrbitReading.lean`: if the spatial–Reeb cross term (weight q − 1) is a Moshinsky tensor
+coupling at the well's own frequency, f = (q − 1) ω, the leading-order reduction (Thomas-half audit, c = −f σ·L) gives the
+l·s coefficient C_T = −2 (q − 1), twice the corpus premise. Arm KR(C_T), C_T = −2 (q0 − 1), scored as the main run with the
+extended basis of addendum R.
+- T1: KR(C_T) is worse than KR(C) on M (C_T lies at the upper edge of the closure window, 0.215).
+- T2: KR(C_T) still beats zero on M (the strong spin-orbit keeps 28/50/82).

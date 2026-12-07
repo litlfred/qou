@@ -17,6 +17,20 @@ from mpmath import mp  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 
+_ROWS = None
+
+
+def _per_A(job):
+    """Zero-stiffness deformed shell energy for every (Z, N) at one A (worker)."""
+    A, pairs, sbar = job
+    T.K.SBAR.update(sbar)
+    C, rng = float(-(T.P.Q0 - 1)), T.F.LAM / 2
+    W = DW.Well(A, C, rng)
+    lv = {b: W.levels(b) for b in DW.BETAS}
+    return A, {(Z, N): repr(-min(T.K.kruppa_dE(lv[b], W.free, Z, W.gamma)[0] + T.K.kruppa_dE(lv[b], W.free, N, W.gamma)[0]
+                                for b in DW.BETAS)) for Z, N in pairs}
+
+
 def main():
     rows = T.load()
     acc = defaultdict(list)
@@ -28,17 +42,16 @@ def main():
     byA = defaultdict(list)
     for i, r in enumerate(rows):
         byA[r["A"]].append(i)
-    dB_def = [None] * len(rows)
-    for k, A in enumerate(sorted(byA)):
-        W = DW.Well(A, C, rng)
-        lv = {b: W.levels(b) for b in DW.BETAS}
-        for i in byA[A]:
-            Z, N = rows[i]["Z"], rows[i]["N"]
-            tot = min(T.K.kruppa_dE(lv[b], W.free, Z, W.gamma)[0] + T.K.kruppa_dE(lv[b], W.free, N, W.gamma)[0]
-                      for b in DW.BETAS)
-            dB_def[i] = mp.mpf(repr(-tot))
-        if k % 20 == 0:
-            print("A", A, k, "/", len(byA), flush=True)
+    import multiprocessing as mpc
+    sbar = dict(T.K.SBAR)
+    jobs = [(A, [(rows[i]["Z"], rows[i]["N"]) for i in byA[A]], sbar) for A in sorted(byA, reverse=True)]
+    got = {}
+    with mpc.Pool(int(sys.argv[1]) if len(sys.argv) > 2 and sys.argv[1].isdigit() else 3) as pool:
+        for k, (A, d) in enumerate(pool.imap_unordered(_per_A, jobs)):
+            got.update(d)
+            if k % 20 == 0:
+                print("done", k, "/", len(jobs), "A", A, flush=True)
+    dB_def = [mp.mpf(got[(r["Z"], r["N"])]) for r in rows]
     res = {"ZERO": T.score(rows, [mp.mpf(0)] * len(rows)), "KR(C)": T.score(rows, dB_sph), "DEF": T.score(rows, dB_def)}
     preds = {"D1": res["DEF"]["rms_O"] < res["KR(C)"]["rms_O"] * mp.mpf("0.98"),
              "D2": res["DEF"]["rms_M"] <= res["KR(C)"]["rms_M"] * mp.mpf("1.02"),
