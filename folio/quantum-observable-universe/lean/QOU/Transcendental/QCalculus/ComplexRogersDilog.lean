@@ -37,6 +37,7 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 
 Archimedean step: T1 `hasDerivAt_cRogersL` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
+import QOU.Core.ComplexCutDomains
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
 import QOU.Transcendental.QCalculus.ComplexDilogarithmInversion
 import QOU.Core.DilogArgumentMaps
@@ -52,11 +53,6 @@ Neumann writes `R(z) = ½·log z·log(1−z) − ∫₀^z log(1−t)/t dt`; the 
 `−Li₂(z)`, so this is the same function. -/
 noncomputable def cRogersL (z : ℂ) : ℂ :=
   cLiTwoExt z + Complex.log z * Complex.log (1 - z) / 2
-
-/-- `1 − z ≠ 0` from `1 − z ∈ slitPlane`. -/
-theorem one_sub_ne_zero_of_mem_slitPlane {z : ℂ} (h : (1 : ℂ) - z ∈ slitPlane) :
-    (1 : ℂ) - z ≠ 0 :=
-  Complex.slitPlane_ne_zero h
 
 /-- **The derivative of the Rogers dilogarithm.**
 
@@ -93,33 +89,8 @@ independent: `1 − z ∈ slitPlane` says exactly `z ∉ [1,∞)`, which is `not
 and `z ∈ slitPlane` already gives `z ≠ 0`. So the domain is the plane with
 **both** real cuts removed, and that is what `rogersDomain` names. -/
 
-/-- `1 − z ∈ slitPlane ↔ z ∈ notCut` — both say `z ∉ [1,∞)`. -/
-theorem one_sub_mem_slitPlane_iff {z : ℂ} : (1 : ℂ) - z ∈ slitPlane ↔ z ∈ notCut := by
-  rw [Complex.mem_slitPlane_iff, mem_notCut_iff]
-  simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im, zero_sub,
-    neg_ne_zero, sub_pos]
-  exact or_comm
-
-/-- **The domain of `cRogersL`**: `ℂ` with both real cuts `(−∞,0]` and `[1,∞)`
-removed. `slitPlane` handles `log z`, `notCut` handles both `cLiTwoExt` and
-`log (1−z)`. -/
-def rogersDomain : Set ℂ := Complex.slitPlane ∩ notCut
-
 theorem isOpen_rogersDomain : IsOpen rogersDomain :=
   Complex.isOpen_slitPlane.inter isOpen_notCut
-
-theorem ne_zero_of_mem_rogersDomain {z : ℂ} (hz : z ∈ rogersDomain) : z ≠ 0 :=
-  Complex.slitPlane_ne_zero hz.1
-
-theorem one_sub_ne_zero_of_mem_rogersDomain {z : ℂ} (hz : z ∈ rogersDomain) :
-    (1 : ℂ) - z ≠ 0 :=
-  Complex.slitPlane_ne_zero (one_sub_mem_slitPlane_iff.mpr hz.2)
-
-/-- A real point of `(0,1)` is in the domain — the base region the pentagon is
-continued from. -/
-theorem ofReal_mem_rogersDomain {t : ℝ} (h0 : 0 < t) (h1 : t < 1) :
-    (t : ℂ) ∈ rogersDomain :=
-  ⟨Complex.ofReal_mem_slitPlane.2 h0, Or.inr (by simpa using h1)⟩
 
 /-- `hasDerivAt_cRogersL`, with the four hypotheses collapsed to membership of
 `rogersDomain`. -/
@@ -452,22 +423,5 @@ theorem branch_im {y : ℂ} :
     (2 * Complex.log y - 3 * Complex.log (1 - y)).im
       = 2 * y.arg - 3 * ((1 : ℂ) - y).arg := by
   simp [Complex.sub_im, Complex.mul_im, Complex.log_im, Complex.log_re]
-
-/-- `Im(p/q) > 0` for a positive real `p` and a `q` below the axis. -/
-theorem im_div_ofReal_pos {p : ℝ} (hp : 0 < p) {q : ℂ} (hq : q ≠ 0) (hqim : q.im < 0) :
-    0 < ((p : ℂ) / q).im := by
-  have hns : 0 < Complex.normSq q := Complex.normSq_pos.2 hq
-  rw [Complex.div_im]
-  simp only [Complex.ofReal_im, Complex.ofReal_re, zero_mul, zero_div, zero_sub, neg_pos]
-  exact div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg hp hqim) hns
-
-/-- `Im(p/q) < 0` for a positive real `p` and a `q` above the axis. -/
-theorem im_div_ofReal_neg {p : ℝ} (hp : 0 < p) {q : ℂ} (hq : q ≠ 0) (hqim : 0 < q.im) :
-    ((p : ℂ) / q).im < 0 := by
-  have hns : 0 < Complex.normSq q := Complex.normSq_pos.2 hq
-  rw [Complex.div_im]
-  simp only [Complex.ofReal_im, Complex.ofReal_re, zero_mul, zero_div, zero_sub,
-    neg_lt_zero]
-  exact div_pos (mul_pos hp hqim) hns
 
 end QOU.MathlibExt

@@ -132,6 +132,7 @@ import QOU.Core.QuantumDilogTrunc
 import QOU.Core.DilogArgumentMaps
 import QOU.Core.FiveTwoRootVieta
 import QOU.Core.FiveTwoSaddleCubic
+import QOU.Core.ComplexCutDomains
 import QOU.Core.BlochRigidityAlgebra
 import QOU.Core.BindingLawClassInvariants
 import QOU.Core.BindingScaleCandidates
@@ -292,6 +293,7 @@ import QOU.Core.ArgAtlas
 import QOU.Transcendental.Bridges.Periods.ComplexLog
 import QOU.Core.TowerProfile
 import QOU.Core.QExpAtlas
+import QOU.Core.QExpEulerStep
 import QOU.Core.CutAtlasCech
 import QOU.Core.LiouvilleStep
 import QOU.Transcendental.Bridges.Liouville.Liouville
@@ -1469,7 +1471,9 @@ import QOU.Nuclear.ChiralityGradedCount
 import QOU.Nuclear.DTChiralityBarInvolutionLink
 import QOU.Nuclear.QuiverMirrorAutomorphismExcluded
 import QOU.Nuclear.FiveTwoSaddleCurve
+import QOU.Nuclear.FiveTwoPairConj
 import QOU.Nuclear.FiveTwoSaddleRoots
+import QOU.Nuclear.FiveTwoVSide
 import QOU.Nuclear.FiveTwoStokesMatrixIdentities
 import QOU.Nuclear.FiveTwoSumRuleIntegrand
 import QOU.Transcendental.Nuclear.FiveTwoSumRuleIntegrandReal
@@ -2423,6 +2427,7 @@ import QOU.StandardModel.OctonionColourTripletSplitting
 import QOU.StandardModel.ColourOnSingleFibreThreeStrands
 import QOU.StandardModel.OctonionColourTripletComplexType
 import QOU.StandardModel.GaugeHeckeCanonicalFaithfulness
+import QOU.StandardModel.GaugeHeckeHookExteriorBurau
 import QOU.Core.FlavouredQuantumObservableUniverse
 import QOU.Core.FlavourCentralPhase
 import QOU.Core.FlavourLabelCarrier
