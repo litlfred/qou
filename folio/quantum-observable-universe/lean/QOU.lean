@@ -2423,6 +2423,7 @@ import QOU.StandardModel.OctonionColourTripletSplitting
 import QOU.StandardModel.ColourOnSingleFibreThreeStrands
 import QOU.StandardModel.OctonionColourTripletComplexType
 import QOU.StandardModel.GaugeHeckeCanonicalFaithfulness
+import QOU.StandardModel.GaugeHeckeHookExteriorBurau
 import QOU.Core.FlavouredQuantumObservableUniverse
 import QOU.Core.FlavourCentralPhase
 import QOU.Core.FlavourLabelCarrier
