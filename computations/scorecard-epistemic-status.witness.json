@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T03:25:29.363230+00:00",
-  "commitSha": "3ebc43f0c3dcc8204000981f008fff0df1c9ee2c",
+  "computedAt": "2026-12-07T06:59:58.003922+00:00",
+  "commitSha": "f32a14605d9e350f47d0fbb4a424176cc4f5b079",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 70,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "97bc22193002",
-  "scriptCommitSha": "a14711017bf6573e7f43559bae2a7c815dd77885",
+  "scriptHash": "e9834bbff077",
+  "scriptCommitSha": "9aa24557c7938443a4297b97f0fbbf0ad915ffa2",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -915,6 +915,29 @@
           }
         ]
       },
+      "binding_one_density_octahedral": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/OctahedralCellTerm.lean",
+        "basis_excerpt": "class OctahedralCellTerm",
+        "gloss": "conditional on OctahedralCellTerm (every complete FCC octahedron carries b rho^4 times its capped vertex weight; no instance) and on the one-density row's classes; weight from the per-vertex rho pattern, not derived",
+        "conjectures": [
+          {
+            "label": "conj:one-nuclear-density",
+            "md": "folio/quantum-observable-universe/observations/one-nuclear-density.md",
+            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
+            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
+          },
+          {
+            "label": "conj:site-packed-charge",
+            "md": "folio/quantum-observable-universe/observations/site-packed-charge.md",
+            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
+            "title": "Nuclear charge sits on packed sites one bond apart"
+          }
+        ],
+        "conjecture_missing": "the reading that every complete FCC octahedron carries a cell weight b rho^4 (Lean class OctahedralCellTerm)"
+      },
       "mirror_coulomb_watson_fcc": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -1496,7 +1519,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 43,
+      "Conditional": 44,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []
