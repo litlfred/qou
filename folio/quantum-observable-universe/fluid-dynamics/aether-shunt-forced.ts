@@ -11,7 +11,7 @@ export default proposition({
     "prop:discrete-quantum-pressure",
     "prop:colour-ladder-massive-kenyon-chain",
   ],
-  cites: ["lyons-peres2016", "kenyon2002"],
+  cites: ["lyons-peres2016", "kenyon2002", "jones1985"],
   tags: ["quantum-pressure", "fluid-dynamics", "electrical-network", "fusion-graph", "aether"],
   authorNotes: [
     {
@@ -24,7 +24,8 @@ export default proposition({
         "(a) `fieldSum_fusion_defect`; (b) `shunt_unique`, `shunt_not_uniform`; " +
         "(c) `sl2_shunt`, `sl2_halfLine_defect`, `sl2_shunt_unique`, `sl2_quantumDim_source`; " +
         "(d) `sl2_vacuum_green`, " +
-        "`sl2_vacuum_green_step`. Axioms: propext, Quot.sound (and Classical.choice for (c), (d)). " +
+        "`sl2_vacuum_green_step`; (e) `halfLine_green_identity`, `quantumDim_casoratian_step`, " +
+        "`source_pairing_far_field` (owner card 2026-12-07 20:29Z, follow-up PR). Axioms: propext, Quot.sound (and Classical.choice for (c), (d)). " +
         "The sl3 wall sources of the closing paragraph are checked symbolically in " +
         "`computations/probes/aether_network_shunt/sl3_sources.py`, not in Lean. " +
         "Audit: `docs/audits/2026-12-07-aether-network-shunt.md`. Once #12980 merges, link " +
