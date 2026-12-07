@@ -18,14 +18,14 @@
   "dcterms:identifier": "qou-jg3y",
   "dcterms:title": "Lean backing gap: prop:atom-knot-exists",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T21:00:00Z",
-  "dcterms:modified": "2026-12-07T21:00:00Z",
+  "dcterms:modified": "2026-12-07T21:15:27Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jg3y--lean-backing-gap-prop-atom-knot-exists.md"
   },
-  "dcterms:description": "Block `folio/quantum-observable-universe/knots-particles-confinement/atom-knot-exists` (lean.ref repointed on branch `claude/lean-backing-knots-1207` to `QOU.BraidKnot.AtomKnot.exists`, which exists but is vacuous: an `AtomKnot` record with empty braid blocks).\n\nMissing: a Lean construction of the atom-knot element of type (Z, N): the product of the Z proton and N neutron Borromean normal forms, embedded on disjoint 3-strand windows of `H_{3(Z+N)}(q)`, times the inter-nucleon connector. Needs a block-shift inclusion `H_3 → H_{3m}` (or `BraidGroup 2 → BraidGroup (3m-1)`) and the connector permutation. Note that existence of *some* element is trivially true, so the backing must be the specific construction, or the block should be re-kinded (owner decision: definition/construction remark vs conjecture).\n\nFound by the lean-backing swarm (knots group), 2026-12-07."
+  "dcterms:description": "Block `folio/quantum-observable-universe/knots-particles-confinement/atom-knot-exists` (lean.ref repointed on branch `claude/lean-backing-knots-1207` to `QOU.BraidKnot.AtomKnot.exists`, which exists but is vacuous: an `AtomKnot` record with empty braid blocks).\n\nMissing: a Lean construction of the atom-knot element of type (Z, N): the product of the Z proton and N neutron Borromean normal forms, embedded on disjoint 3-strand windows of `H_{3(Z+N)}(q)`, times the inter-nucleon connector. Needs a block-shift inclusion `H_3 → H_{3m}` (or `BraidGroup 2 → BraidGroup (3m-1)`) and the connector permutation. Note that existence of *some* element is trivially true, so the backing must be the specific construction, or the block should be re-kinded (owner decision: definition/construction remark vs conjecture).\n\nFound by the lean-backing swarm (knots group), 2026-12-07.\n\n## Resolution (2026-12-07)\n\nOwner ruling 2026-12-07: keep the statement, fund real Lean. Done on branch `claude/lean-atom-knot-stable-1207`: `QOU.BraidKnot.AtomKnotExists.atom_knot_exists` and `atom_knot_exists_borromean` in `knots-particles-confinement/atom-knot-exists.lean` construct the atom braid on 3(Z+N) strands (block shifts `braidShift`/`heckeShift` as homomorphisms, block-diagonal algebra map `blockEmbed` from the tensor power of H_3(q), connector crossings sigma_{3k+2}^chi) and prove its Hecke image is the block-diagonal image of T_p^Z (x) T_n^N times the connector. Sorry-free; axioms propext, Classical.choice, Quot.sound. Not formalised and outside the statement: injectivity of the block-diagonal map; the closure as a topological link."
 }
 </script>
 <style>
@@ -1179,14 +1179,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-jg3y</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>Lean backing gap: prop:atom-knot-exists</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-07T21:00:00Z">2026-12-07 21:00 UTC</time></span>
-      <span>Updated <time datetime="2026-12-07T21:00:00Z">2026-12-07 21:00 UTC</time></span>
+      <span>Updated <time datetime="2026-12-07T21:15:27Z">2026-12-07 21:15 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jg3y--lean-backing-gap-prop-atom-knot-exists.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-jg3y--lean-backing-gap-prop-atom-knot-exists.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1196,12 +1196,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-jg3y</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td>—</td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-07T21:00:00Z">2026-12-07 21:00 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-07T21:00:00Z">2026-12-07 21:00 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-07T21:15:27Z">2026-12-07 21:15 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1218,6 +1218,8 @@ details.bb-more > .bb-log-list {
 <p>Block <code>folio/quantum-observable-universe/knots-particles-confinement/atom-knot-exists</code> (lean.ref repointed on branch <code>claude/lean-backing-knots-1207</code> to <code>QOU.BraidKnot.AtomKnot.exists</code>, which exists but is vacuous: an <code>AtomKnot</code> record with empty braid blocks).</p>
 <p>Missing: a Lean construction of the atom-knot element of type (Z, N): the product of the Z proton and N neutron Borromean normal forms, embedded on disjoint 3-strand windows of <code>H_{3(Z+N)}(q)</code>, times the inter-nucleon connector. Needs a block-shift inclusion <code>H_3 → H_{3m}</code> (or <code>BraidGroup 2 → BraidGroup (3m-1)</code>) and the connector permutation. Note that existence of <em>some</em> element is trivially true, so the backing must be the specific construction, or the block should be re-kinded (owner decision: definition/construction remark vs conjecture).</p>
 <p>Found by the lean-backing swarm (knots group), 2026-12-07.</p>
+<h2>Resolution (2026-12-07)</h2>
+<p>Owner ruling 2026-12-07: keep the statement, fund real Lean. Done on branch <code>claude/lean-atom-knot-stable-1207</code>: <code>QOU.BraidKnot.AtomKnotExists.atom_knot_exists</code> and <code>atom_knot_exists_borromean</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/knots-particles-confinement/atom-knot-exists.lean"><code>knots-particles-confinement/atom-knot-exists.lean</code></a> construct the atom braid on 3(Z+N) strands (block shifts <code>braidShift</code>/<code>heckeShift</code> as homomorphisms, block-diagonal algebra map <code>blockEmbed</code> from the tensor power of H_3(q), connector crossings sigma_{3k+2}^chi) and prove its Hecke image is the block-diagonal image of T_p^Z (x) T_n^N times the connector. Sorry-free; axioms propext, Classical.choice, Quot.sound. Not formalised and outside the statement: injectivity of the block-diagonal map; the closure as a topological link.</p>
 
 
 </section>

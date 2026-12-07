@@ -1,0 +1,13 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-claims-unencoded",
+ "family": "proof-integrity",
+ "commit": "3dde1e46671d65c308907bac48e9c4826e9df22c",
+ "counts": {
+  "pass": 1
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:pass": 1
+ }
+}

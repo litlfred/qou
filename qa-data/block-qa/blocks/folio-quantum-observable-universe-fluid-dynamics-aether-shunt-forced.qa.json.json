@@ -1,0 +1,1 @@
+{"$schema":"qou-block-qa/v1","label":"folio/quantum-observable-universe/fluid-dynamics/aether-shunt-forced.qa.json","kind":null,"paths":{},"status":"pass","verdicts":{"pass":1},"criteria":{"proof-narrative-lean-equiv":{"family":"proof-lean","result":"pass","fresh":true,"reviewer":"agent","reviewed_at":"2026-12-07","reviewer_id":"agent:claude-opus-5-5"}}}

@@ -29,7 +29,7 @@
     "nuclear",
     "shell-model"
   ],
-  "leanRef": "qou:QOU.MassTheory.GroundStateOrderingRefutation.prescribed_not_minimiser_A5",
+  "leanRef": "qou:QOU.Transcendental.MassTheory.Backing.GroundStateOrdering.ground_state_ordering",
   "text": "ground-state-ordering.md",
   "provenance": "authored"
 }

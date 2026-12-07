@@ -1,0 +1,20 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-no-self-assuming-projection",
+ "family": "proof-integrity",
+ "commit": "3dde1e46671d65c308907bac48e9c4826e9df22c",
+ "counts": {
+  "pass": 39,
+  "warn": 1,
+  "fail": 1,
+  "unknown": 1019
+ },
+ "stale": 1019,
+ "by_reviewer": {
+  "agent:unknown": 1019,
+  "script:n/a": 20,
+  "agent:pass": 39,
+  "agent:warn": 1,
+  "script:fail": 1
+ }
+}

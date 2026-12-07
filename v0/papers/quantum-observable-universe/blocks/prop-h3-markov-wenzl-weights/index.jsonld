@@ -27,7 +27,7 @@
     "categorical-derivation",
     "closed-form"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.h3_markov_wenzl_weights",
+  "leanRef": "qou:QOU.MassTheory.Backing.H3MarkovWenzlWeights.h3_markov_wenzl_weights",
   "text": "h3-markov-wenzl-weights.md",
   "leanSource": "h3-markov-wenzl-weights.lean",
   "provenance": "authored"

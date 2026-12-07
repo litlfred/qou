@@ -61,7 +61,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-q-spectral-sobolev</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:q-spectral-sobolev">en/quantum-observable-universe/#prf:q-spectral-sobolev</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Spectral theory and Sobolev embedding for the <code class="language-math math-inline">q</code>-Laplacian on <code class="language-math math-inline">\Omega^1(A)</code>.</strong> <strong>Proof.</strong> <strong>Part (a).</strong></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Spectral theory and Sobolev embedding for the <code class="language-math math-inline">q</code>-Laplacian on <code class="language-math math-inline">\Omega^1(A)</code>.</strong> <strong>Proof.</strong> Everything rests on knowing the spectrum exactly: once <code class="language-math math-inline">\Delta_q</code> is diagonal on the Fourier modes with eigenvalues <code class="language-math math-inline">[k]_q^2</code>, compactness, the growth bounds and the Sobolev constant are each a statement about the sequence <code class="language-math math-inline">[k]_q^2</code>, which grows like <code class="language-math math-inline">q^{2k}</code>.</p>
+<p><strong>Part (a).</strong></p>
 <p>The argument adapts the classical Rellich--Kondrachov
 compactness theorem to the <code class="language-math math-inline">q</code>-deformed setting.</p>
 <p><em>Step 1: Self-adjointness.</em>
@@ -84,13 +85,7 @@ computes, from the <code class="language-math math-inline">q</code>-derivative <
 <code class="language-math math-inline">\Delta_q(z^k) = -[k]_q^2z^k</code> in the analyst's sign convention; for the
 non-negative operator of Step 2 this reads <code class="language-math math-inline">\mu_k^{(q)} = [k]_q^2</code> on <code class="language-math math-inline">z^k</code>.</p>
 <p><em>Step 4: Completeness of eigenbasis.</em>
-The eigenfunctions <code class="language-math math-inline">\{z^k\}_{k \in \mathbb{Z}}</code> form a complete
-orthogonal system in <code class="language-math math-inline">\overline{\Omega^1(A)}</code>.</p>
-<p>This is the <a href="../../../../../en/quantum-observable-universe/#thm:quantum-peter-weyl">quantum Peter--Weyl
-theorem</a>, using
-Tannaka--Krein reconstruction (the fibre functor <code class="language-math math-inline">\tau</code> gives
-<code class="language-math math-inline">A \cong \bigoplus_j \mathrm{End}(\tau(V_j))</code>, spanned by
-matrix coefficients) and Schur's lemma.</p>
+In the circle model of Step 3, the eigenfunctions <code class="language-math math-inline">\{z^k\}_{k \in \mathbb{Z}}</code> with <code class="language-math math-inline">z = e^{2\pi i s/L}</code> are the Fourier modes of <code class="language-math math-inline">L</code>-periodic functions, and they form a complete orthogonal system by classical Fourier theory (Riesz–Fischer). Parts (a)–(c) are proved in this one-dimensional model; the identification of <code class="language-math math-inline">\overline{\Omega^1(A)}</code> with it is the setting of the statement.</p>
 <p><em>Step 5: Compact resolvent.</em>
 Given completeness, the resolvent acts on the eigenbasis as
 <code class="language-math math-inline">(\lambda - \Delta_q)^{-1}(z^k) = (\lambda - [k]_q^2)^{-1}z^k</code>.
@@ -132,6 +127,7 @@ Hence <code class="language-math math-inline">\mu_k^{(q)} = \Theta(q^{2k})</code
 <p>using <code class="language-math math-inline">[-k]_q = -[k]_q</code>; it is finite for <code class="language-math math-inline">q > 1</code> since
 <code class="language-math math-inline">[k]_q^{-2} = O(q^{-2k})</code>, and it is attained by
 <code class="language-math math-inline">\hat{v}_k = (1+[k]_q^2)^{-1}</code>, so no smaller constant serves.</p>
+<p>The last sentences of (c), on the divergence of <code class="language-math math-inline">C_q</code> over the three-dimensional state bundle, are pending: they need the multiplicities <code class="language-math math-inline">(2j+1)^2</code> of the three-dimensional spectrum, which the one-dimensional model does not have. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

@@ -1,0 +1,17 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "uses-editorial-hygiene",
+ "family": "other",
+ "commit": "3dde1e46671d65c308907bac48e9c4826e9df22c",
+ "counts": {
+  "pass": 3101,
+  "warn": 361
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3100,
+  "script:warn": 361,
+  "script:n/a": 3,
+  "agent:pass": 1
+ }
+}

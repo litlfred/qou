@@ -1,0 +1,11 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-no-cost-regression",
+ "family": "proof-integrity",
+ "commit": "3dde1e46671d65c308907bac48e9c4826e9df22c",
+ "counts": {},
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 739
+ }
+}

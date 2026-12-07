@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-gamma-gamma-endpoint-selection"
   ],
+  "leanRef": "qou:QOU.Confinement.gamma_gamma_endpoint_selection_full",
   "text": "gamma-gamma-endpoint-selection-proof.md",
   "provenance": "authored"
 }

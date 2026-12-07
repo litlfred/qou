@@ -26,11 +26,11 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-berry-vortex-moduli",
     "papers/quantum-observable-universe/blocks/rem-vortex-reconnection",
-    "papers/quantum-observable-universe/blocks/prop-acoustic-horizon-conditions",
+    "papers/quantum-observable-universe/blocks/rem-acoustic-horizon-conditions",
     "papers/quantum-observable-universe/blocks/conj-regularity-breakdown",
     "papers/quantum-observable-universe/blocks/conj-levi-degeneracy"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/thm-q-ns-wellposedness",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-q-ns-wellposedness",
   "tags": [
     "research-programme",
     "navier-stokes",
@@ -72,12 +72,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-q-ns-research-programme</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:q-ns-research-programme">en/quantum-observable-universe/#rem:q-ns-research-programme</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark IV.1.100</span> <strong>Open problems in the <code class="language-math math-inline">q</code>-deformed Navier--Stokes programme.</strong> The conditional <a href="../../../../../en/quantum-observable-universe/#thm:q-ns-wellposedness">global regularity statement</a> and the <a href="../../../../../en/quantum-observable-universe/#conj:regularity-breakdown">regularity-breakdown conjecture</a> organise the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> <code class="language-math math-inline">q</code>-Navier--Stokes model around a one-parameter family of deformed hydrodynamic equations and its <code class="language-math math-inline">q \to 1^+</code> degeneration.</p>
+<p><span class="fa-block-kind">Remark IV.1.101</span> <strong>Open problems in the <code class="language-math math-inline">q</code>-deformed Navier--Stokes programme.</strong> The conditional <a href="../../../../../en/quantum-observable-universe/#conj:q-ns-wellposedness">global regularity statement</a> and the <a href="../../../../../en/quantum-observable-universe/#conj:regularity-breakdown">regularity-breakdown conjecture</a> organise the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> <code class="language-math math-inline">q</code>-Navier--Stokes model around a one-parameter family of deformed hydrodynamic equations and its <code class="language-math math-inline">q \to 1^+</code> degeneration.</p>
 <p><strong>Scope of the <code class="language-math math-inline">q</code>-deformed formulation.</strong>
 For <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q > 1</code>, exponential growth of the <code class="language-math math-inline">q</code>-Laplacian eigenvalues <code class="language-math math-inline">[k]_q^2</code> and positive induced viscosity <code class="language-math math-inline">\nu_q = (q - 1)/(2q)</code> supply regularising mechanisms absent at <code class="language-math math-inline">q = 1</code>. Studying <code class="language-math math-inline">q \to 1^+</code> probes how those internal mechanisms degenerate, while separating the unrescaled inviscid Euler limit (<code class="language-math math-inline">\nu_q \to 0</code>) from fixed-viscosity classical Navier--Stokes dynamics on <code class="language-math math-inline">\mathbb{R}^3</code>.</p>
 <p><strong>Five open problems in the <code class="language-math math-inline">q</code>-NS programme.</strong></p>
 <p><strong>Problem 1. Concrete <code class="language-math math-inline">q</code>-NS evolution and unconditional well-posedness for <code class="language-math math-inline">q > 1</code>.</strong>
-Construct a concrete <code class="language-math math-inline">q</code>-NS evolution on <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}_2)</code> and discharge the existence, uniqueness, and smoothness hypotheses of <a href="../../../../../en/quantum-observable-universe/#thm:q-ns-wellposedness">global regularity</a> from the compact-resolvent and exponential-eigenvalue bounds of the <code class="language-math math-inline">q</code>-Laplacian.</p>
+Construct a concrete <code class="language-math math-inline">q</code>-NS evolution on <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}_2)</code> and discharge the existence, uniqueness, and smoothness hypotheses of <a href="../../../../../en/quantum-observable-universe/#conj:q-ns-wellposedness">global regularity</a> from the compact-resolvent and exponential-eigenvalue bounds of the <code class="language-math math-inline">q</code>-Laplacian.</p>
 <p><strong>Problem 2. Enstrophy behaviour as <code class="language-math math-inline">q \to 1^+</code>.</strong>
 Determine whether the algebraic-layer enstrophy supremum <code class="language-math math-inline">\Omega(q)</code> diverges as <code class="language-math math-inline">q \to 1^+</code> (Part A of <a href="../../../../../en/quantum-observable-universe/#conj:regularity-breakdown">regularity breakdown</a>) and, if so, determine the critical exponent <code class="language-math math-inline">\alpha</code> in <code class="language-math math-inline">\Omega(q) \sim (q - 1)^{-\alpha}</code> beyond heuristic closures.</p>
 <p><strong>Problem 3. Singular-set and vortex-line geometry.</strong>
@@ -85,7 +85,7 @@ Clarify admissible singular-set and vortex-line twist configurations in the <cod
 <p><strong>Problem 4. Universality across QOU realisations.</strong>
 Test whether any <code class="language-math math-inline">q \to 1^+</code> critical exponent depends only on the categorical invariants of the QOU (such as <code class="language-math math-inline">\chi(A)</code> and gauge rank) or varies with initial data and modal coupling structure.</p>
 <p><strong>Problem 5. Compactness and unit-layer bridge at <code class="language-math math-inline">q \to 1^+</code>.</strong>
-Establish compactness for <code class="language-math math-inline">q</code>-NS trajectories as <code class="language-math math-inline">q \to 1^+</code> (toward weak Euler solutions in the unrescaled algebraic layer, or toward weak Navier--Stokes solutions in a <code class="language-math math-inline">c_q</code>-rescaled or fixed-viscosity family) and determine whether <a href="../../../../../en/quantum-observable-universe/#prop:acoustic-horizon-conditions">acoustic horizon formation</a> or vortex-pair approach produces genuine finite-time singularities.</p>
+Establish compactness for <code class="language-math math-inline">q</code>-NS trajectories as <code class="language-math math-inline">q \to 1^+</code> (toward weak Euler solutions in the unrescaled algebraic layer, or toward weak Navier--Stokes solutions in a <code class="language-math math-inline">c_q</code>-rescaled or fixed-viscosity family) and determine whether <a href="../../../../../en/quantum-observable-universe/#rem:acoustic-horizon-conditions">acoustic horizon formation</a> or vortex-pair approach produces genuine finite-time singularities.</p>
 <p><strong>Summary.</strong>
 Within the QOU model, the unconditionally proved fluid-dynamical results are algebraic — the Hecke two-vortex channel algebra, the <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}_2)</code> <code class="language-math math-inline">q</code>-Legendre triad bounds, discrete shell tail collapse, exact Beltrami flows, and global surface Euler classes — while unconditional <code class="language-math math-inline">q > 1</code> well-posedness and classical three-dimensional regularity or blowup at <code class="language-math math-inline">q = 1</code> are open questions.</p>
 </div>
@@ -98,8 +98,8 @@ Within the QOU model, the unconditionally proved fluid-dynamical results are alg
 <dt>label</dt><dd>rem:q-ns-research-programme</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Open problems in the $q$-deformed Navier--Stokes programme</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-berry-vortex-moduli</li><li>papers/quantum-observable-universe/blocks/rem-vortex-reconnection</li><li>papers/quantum-observable-universe/blocks/prop-acoustic-horizon-conditions</li><li>papers/quantum-observable-universe/blocks/conj-regularity-breakdown</li><li>papers/quantum-observable-universe/blocks/conj-levi-degeneracy</li></ul></dd>
-<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-q-ns-wellposedness</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-berry-vortex-moduli</li><li>papers/quantum-observable-universe/blocks/rem-vortex-reconnection</li><li>papers/quantum-observable-universe/blocks/rem-acoustic-horizon-conditions</li><li>papers/quantum-observable-universe/blocks/conj-regularity-breakdown</li><li>papers/quantum-observable-universe/blocks/conj-levi-degeneracy</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-q-ns-wellposedness</dd>
 <dt>tags</dt><dd><ul><li>research-programme</li><li>navier-stokes</li><li>regularity</li><li>open-problems</li></ul></dd>
 <dt>text</dt><dd>q-ns-research-programme.md</dd>
 <dt>provenance</dt><dd>authored</dd>

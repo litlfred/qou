@@ -1,0 +1,13 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "voice-agent-speak",
+ "family": "one-voice",
+ "commit": "3dde1e46671d65c308907bac48e9c4826e9df22c",
+ "counts": {
+  "pass": 3466
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3466
+ }
+}

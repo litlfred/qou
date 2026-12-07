@@ -1,0 +1,22 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-narrative-lean-equiv",
+ "family": "proof-lean",
+ "commit": "3dde1e46671d65c308907bac48e9c4826e9df22c",
+ "counts": {
+  "pass": 233,
+  "warn": 92,
+  "fail": 295,
+  "unknown": 523
+ },
+ "stale": 523,
+ "by_reviewer": {
+  "agent:fail": 295,
+  "agent:warn": 92,
+  "agent:unknown": 523,
+  "script:n/a": 42,
+  "agent:pass": 227,
+  "script:pass": 6,
+  "agent:n/a": 13
+ }
+}
