@@ -21,6 +21,7 @@ masses), `m_e^{cl}` and `m_rw` are all class masses of `def:mass-identity`.
 3. `perStateElectron_cell`, `perStateElectron_one`: reading the electron's rewrite channel per state
    with a count `w` (`4` or `[2]²`, braid index 2) multiplies the cell by `w`; at `q = 1` it is `2`.
    Audit `docs/audits/2026-12-07-np-count-four.md`.
+4. `aether_count_two`: on the aether fusion graph the two-strand state count is `[1] + [3] = [2]²`.
 -/
 
 namespace QOU.Nuclear.NPU1UnitCovariance
@@ -68,6 +69,13 @@ theorem count_one : ((1 : R) + 1) ^ 2 = 4 := by norm_num
 
 theorem perStateElectron_one {c : R} (h : 6 * c = 3) : 6 * (4 * c) = 12 := by
   linear_combination 4 * h
+
+/-- **The count on the aether network** (`AetherNetworkShunt`, PR #13077). The two length-2 walks
+from the vacuum end at `V₀` and `V₂`, so weighting each by its amplitude counts the states of
+`V^{⊗2}` as `[1] + [3] = [2]²`, the quantum count K2. -/
+theorem aether_count_two {q qi : R} (h : q * qi = 1) :
+    1 + (q ^ 2 + 1 + qi ^ 2) = (q + qi) ^ 2 := by
+  linear_combination (-2) * h
 
 /-- At `q = 1` the covariant cell is `1/2`: `6c = 3`. -/
 theorem cellU3_one {c : R} (h : 3 * (1 : R) ^ 3 * (1 ^ 2 + 1) * c = -P 1) : 6 * c = 3 := by

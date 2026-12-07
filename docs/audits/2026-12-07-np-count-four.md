@@ -35,3 +35,16 @@ The covariant cell is `c · (t/3)q³/(q²+1) · tower`. Its value at `q = 1` is 
 ## Choice the owner has to make
 
 Under the 2026-12-07 ruling "quantities carry quantum dimensions", K2 (`[2]²`) is the reading that follows the rules. K1 keeps the electron count classical, like the nucleon's `3`. Wiring either one changes the scored `m_n − m_p`, `Q_β` and `m_n` rows.
+
+## Addendum: what the aether shunt says (owner, 20:48Z, *"n–p---> what does new shunt work say?"*)
+
+Input: `QOU/FluidDynamics/AetherNetworkShunt.lean` (PR #13077, merged). On the `U_q(sl₂)` fusion graph the amplitudes are the quantum dimensions, the shunt is forced to be `m² = [2] − 2 = (q−1)²/q`, and `Σ walks·[n+1] = [2]^M`.
+Preregistration: `computations/probes/np_shunt/PREREGISTRATION.md` (pushed in `9c24b0b95` before the probe). Probe: `computations/probes/np_shunt/{probe.py,result.json}`. Lean: `aether_count_two`.
+
+| id | result |
+|---|---|
+| S1 | **Holds.** The length-2 walks from `V₀` end at `V₀` and `V₂`. Weighted by amplitude they count `[1] + [3] = [2]²`, against the classical `1 + 3 = 4`; checked for M = 1, 2, 3 (Lean `aether_count_two` for M = 2). |
+| S2 | **0 hits within 0.1 %.** `1 + m²`: −0.26 %. `1 + 2m²`: +0.82 %. `1 + 3m²`: +1.89 %. `1/(1 + m²)`: −2.40 %. |
+| S3 | `(F₂ − 1)/m² = 1.2400`, not an integer. |
+
+**What it says.** (i) If the electron's states are counted on the aether network, which is the network the corpus attaches to the aether, the count is `[2]²`. So the shunt work **decides K2 over K1**, conditional on that reading. It agrees with the quantum-dimension ruling. (ii) The shunt does not supply the −1.33 % remainder. The remainder is second order, about 1.24 shunts, and no integer multiple of the shunt fits. It stays open, along with the tower series, the nucleon's classical `3`, and the electromagnetic part.
