@@ -1638,6 +1638,23 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "21f8fd494d92",
+          "ts": "7e88159fc06e",
+          "lean": "309ae81bccf7",
+          "lean_statement": "49e5c2023b19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-backlog",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:50:14.148Z",
+        "reviewed_sha": "bac44736cb40de00ededaa1672cd7faef4bcc800",
+        "notes": "Proof block added with verified lean.ref (PR #13037)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2268,5 +2285,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:17:42.955Z"
+  "updated_at": "2026-12-07T18:50:14.148Z"
 }

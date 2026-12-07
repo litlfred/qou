@@ -1575,7 +1575,26 @@
         "reviewed_at": "2026-08-24T19:33:12.489Z",
         "reviewed_sha": "5951b6c26fdcf9ae3c4da4cb5904cd0f881e7e30"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c409c804bb8a",
+          "ts": "8e28ad553b96",
+          "lean": "309ae81bccf7",
+          "lean_statement": "49e5c2023b19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-backlog",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:50:30.416Z",
+        "reviewed_sha": "bac44736cb40de00ededaa1672cd7faef4bcc800",
+        "notes": "Proof block added with verified lean.ref (PR #13037)."
+      }
     ]
   },
-  "updated_at": "2026-08-24T19:33:12.489Z"
+  "updated_at": "2026-12-07T18:50:30.416Z"
 }
