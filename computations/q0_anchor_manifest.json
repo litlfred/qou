@@ -1757,7 +1757,10 @@
     "zero_point_channel_energy_probe",
     "zeropoint_unit_candidate_gate_probe",
     "zeta4_complex_volume_moderator_probe",
-    "he4_binding_k_stage2_probe"
+    "he4_binding_k_stage2_probe",
+    "gap_attribution_probe",
+    "half_c_gap_probe",
+    "thomas_profile_probe"
   ],
   "ambiguous": [
     "cal4_disguise_hunt",

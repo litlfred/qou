@@ -3,6 +3,7 @@ import sympy as sp
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 set_compute_dps()  # repo precision (70 dps); no typed-in precision
+from qou_substrate.constants import Q_MP  # noqa: E402  (proton pin, full precision)
 out = {}
 # ---------- T10: braid relation on TL_3, left regular representation, symbolic
 a, b, d, t, q = sp.symbols('a b delta tau q')
@@ -52,7 +53,7 @@ for lam1, lam2 in [(-1 / q, q), (q, -1 / q)]:
 out['T10_condition'] = res
 out['T10_conclusion'] = 'with tau=1 (snake): b^2=1, delta=(lam1-lam2)/b, delta^2=(q+1/q)^2 in both channel assignments'
 # ---------- T11: Hecke fundamental of rank N, z_N and d=[N] at q0 (proton pin value used only as a number to evaluate, not a fit)
-q0 = mp.mpf('1.1099785827513808')  # evaluation point only; no comparison to data
+q0 = Q_MP  # proton pin; evaluation point only; no comparison to data
 def qn(n, q): return (q**n - q**(-n)) / (q - 1 / q)
 T11 = {}
 for N in (2, 3, 4):
