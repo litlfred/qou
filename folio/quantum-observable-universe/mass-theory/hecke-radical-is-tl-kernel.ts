@@ -11,5 +11,6 @@ export default theorem({
     validation: "not_checked",
   },
   uses: ["rem:hecke-radical-is-temperley-lieb"],
+  proofs: ["prf:hecke-radical-is-tl-kernel"],
   cites: ["temperley-lieb1971", "jones1987", "jimbo1986"],
 });

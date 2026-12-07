@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-coulomb-charge"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-skein-crossing-asymmetry"
+  ],
   "tags": [
     "skein",
     "crossing",

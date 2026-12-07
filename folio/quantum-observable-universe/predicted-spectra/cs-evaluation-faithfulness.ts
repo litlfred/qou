@@ -1,6 +1,6 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
+export default conjecture({
   authorNotes: [
     {
       kind: "note",
@@ -34,7 +34,8 @@ export default proposition({
       see: "folio/quantum-observable-universe/lean/QOU/Archimedean/HyperbolicVolumeTranscendence.lean",
     },
   ],
-  label: "prop:cs-evaluation-faithfulness",
+  label: "conj:cs-evaluation-faithfulness",
+  renamedFrom: ["prop:cs-evaluation-faithfulness"],
   title:
     "Faithfulness of the Chern--Simons evaluation on the brane tower",
   tags: [
