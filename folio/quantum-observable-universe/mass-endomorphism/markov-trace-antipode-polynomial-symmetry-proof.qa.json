@@ -298,6 +298,23 @@
         "reviewed_at": "2026-12-07T14:20:19.000Z",
         "reviewed_sha": "0fcce86eb4d04df025e01c1fefc7ab8eda332804",
         "evidence": "The proof correctly establishes only the polynomial identity q^20 p(1/q) = -p(q) (re-checked by hand: degree pairs (0,20), (2,18), (8,12)). The statement's further claims cannot be proved because they are false or unsupported: tr_M(B_p) = p(q)/(12 q^10) does not match the convention-D trace of σ1^7σ2^4 (prop:markov-trace-axiomatic-closed-form, denominator q^7(q^2+1)^2), so the 'equivalently tr_M(1/q) = -tr_M(q)' line has a false premise; H_n(q) is not a Hopf algebra with S(σ_i) = σ_i^-1 (group-like σ contradicts σ^2 = hσ + 1); a 'Generalization conjecture' sits inside a proposition. Statement change needed (owner card): restrict to the polynomial identity or name the trace convention/word it describes."
+      },
+      {
+        "field_hash": {
+          "md": "7ec131c1147d",
+          "ts": "c8e9d1c26219"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:49:46.000Z",
+        "reviewed_sha": "feb904e0c74fe834e3e142e14e20ca8c1c13ffd5",
+        "evidence": "Proof matches the restricted statement: q^20 p(1/q) reverses the coefficient list, and the three exchanged degree pairs (0,20),(2,18),(8,12) carry opposite coefficients; agrees with the Lean theorem (coefficient expansion closed by ring). No trace or Hopf claim remains."
       }
     ],
     "da-lean-narrative-divergence": [

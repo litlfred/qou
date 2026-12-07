@@ -2523,6 +2523,42 @@
         "severity": "minor",
         "evidence": "\"Equivalently, q forms a primitive 2k-th root of unity\" - the copular substitution \"forms\" for \"is\", the same sweep-damage class seen across this chapter.",
         "notes": "FIXED (mechanical, one word, no math change). Before: \"Equivalently, $q$ forms a primitive $2k$-th root of unity for some $2 \\leq k \\leq n$.\" After: \"Equivalently, $q$ is a primitive $2k$-th root of unity for some $2 \\leq k \\leq n$.\" The mathematical defect in that same sentence is flagged under trap-superlative above and was deliberately NOT touched."
+      },
+      {
+        "field_hash": {
+          "md": "a1f337001d71",
+          "ts": "04dcd162fb88",
+          "lean": "bad2292da2d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:49:46.000Z",
+        "reviewed_sha": "feb904e0c74fe834e3e142e14e20ca8c1c13ffd5",
+        "evidence": "The flagged copular 'q forms a primitive 2k-th root' sentence is gone in the restated block; statement uses plain 'is'."
+      },
+      {
+        "field_hash": {
+          "md": "72e84cb40c00",
+          "ts": "04dcd162fb88",
+          "lean": "bad2292da2d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:49:52.000Z",
+        "reviewed_sha": "feb904e0c74fe834e3e142e14e20ca8c1c13ffd5",
+        "evidence": "The flagged copular 'q forms a primitive 2k-th root' sentence is gone in the restated block; statement uses plain 'is'."
       }
     ],
     "wall-base-ring-minimal": [

@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Statement restated (owner approved): the involution is now the antilinear anti-involution sigma_i -> sigma_i^{-1} over a field with an involutive automorphism sending q to q^{-1}; hypotheses (P) properness and (S) semisimplicity are named; the old Step 1 (bar swaps e_lambda with e_lambda') was false and is gone; the converse 'Baer-* fails exactly where non-semisimple' is dropped, and the failure-locus section now only describes where (S) holds. The Lean declaration not_hecke_baer_star_generic_sketch is a refutation of an over-general sketch and does not state this proposition; baerStarRing_matrix_rclike covers matrix blocks with conjugate transpose only. The formaliser should prove: finite-dimensional semisimple algebra with proper antilinear anti-involution is Baer-*." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration not_hecke_baer_star_generic_sketch proves that $2\\times 2$ matrices over $\\mathbb{Z}/2$ with the trivial involution do not form a Baer-*-ring, refuting an over-general sketch; that $H_n(q)$ with the bar involution is a Baer-*-ring for generic $q$ in characteristic $0$, and the failure-locus characterisation, are not formalised." },
     {
       kind: "status",
@@ -33,7 +34,7 @@ export default proposition({
   // not cited in the statement or proof. A remark carries no premise; the edge only put this block
   // downstream of a conjecture.
   uses: [],
-  cites: [],
+  cites: ["dipper-james1987"],
   tags: [
     "baer-star",
     "hecke-algebra",
