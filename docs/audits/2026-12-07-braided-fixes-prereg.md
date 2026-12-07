@@ -20,3 +20,21 @@ F3 (braided joining). Two pieces A, B of a braided monoidal category join by the
 product, whose multiplication uses the braiding; the colimit over a finite poset of events of
 such joins is independent of the order in which spacelike pieces are added, up to the braiding
 (statement to be made precise before proving).
+
+## Results (appended after the runs)
+
+F2: PASS. `MathlibExt/BlockSchurDirichlet.lean` (`MathlibExt.BlockSchur`): `energy_harmExt`
+(completing the square), `energy_schur_le` (Dirichlet principle), `schur_psd`,
+`BlockKronTower.toDirichlet`, `BlockKronTower.trace_property`. Ring-first, standard axioms.
+
+F1: PASS, with one optional part not done. `CompactQuantumMetrics/OqSU2RForm.lean`
+(`QOU.AlgebraicSubstrate.OqSU2`), over any `CommRing R` with a unit `s`, algebra `OqSU2 R (s^2)`:
+- `rForm_generators`: r(α,α) = r(δ,δ) = s, r(α,δ) = r(δ,α) = s⁻¹, r(γ,β) = s − s⁻³, the other
+  11 generator pairs 0. This is s⁻¹ times the standard R-matrix at q = s², as registered.
+- `rForm_mul_left` (CQ1), `rForm_mul_right` (CQ2), `rForm_braiding` (CQ3:
+  Σ y₁x₁ r(x₂,y₂) = Σ r(x₁,y₁) x₂y₂), `rForm_one_left/right` (unit = counit).
+- `#print axioms`: [propext, Classical.choice, Quot.sound] for all six; strangler clean.
+- Not proved: convolution invertibility of r (needs the antipode's convolution identities on
+  `OqSU2`, which the corpus does not have yet). Recorded as open, not claimed.
+
+F3: pending.
