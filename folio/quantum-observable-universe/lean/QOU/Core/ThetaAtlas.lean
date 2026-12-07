@@ -6,6 +6,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Algebra.Field.GeomSum
 import Mathlib.Tactic.LinearCombination
+import Mathlib.NumberTheory.Harmonic.Defs
 
 /-!
 # QOU.Core.ThetaAtlas — `θ₃²` in the Legendre variable, on cuts
@@ -146,5 +147,48 @@ noncomputable def thetaStep (μ : ℚ) (hμ : |μ| ≤ 1 / 32) : AdelicStep ℤ[
   rate_small ε hε := by
     obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (half_pos hε) (by norm_num : (1 / 2 : ℚ) < 1)
     exact ⟨n, by linarith⟩
+
+/-! ## The logarithmic solution at `λ = 0` (Frobenius), algebraic part
+
+The second solution of the Legendre equation at the cusp `λ = 0` is
+`F(μ) log μ + G(μ)` with `G = Σ g_n μⁿ`, `g_n = 4 C(2n,n)² (H_(2n) − H_n)` (harmonic
+numbers). Applying the operator, the `log` terms cancel because `F` solves the equation, and
+what is left is the algebraic identity `PF(G) = 16 F − 2(1 − 16μ) F′`. Its coefficient form is
+`frobenius_rec`. The factor `log μ` itself (the monodromy `2πi · F` around `λ = 0`, i.e. the
+jump between the patches at the two cusps) is the archimedean datum; `G` is not. -/
+
+/-- `g_n = 4 C(2n,n)² (H_(2n) − H_n)`. -/
+def g (n : ℕ) : ℚ := 4 * (c n : ℚ) * (harmonic (2 * n) - harmonic n)
+
+/-- **Frobenius recurrence.** `(n+1)² g_(n+1) − 4(2n+1)² g_n = 16 c_n + 32 n c_n − 2(n+1) c_(n+1)`,
+the coefficient form of `PF(G) = 16F − 2(1−16μ)F′`. -/
+theorem frobenius_rec (n : ℕ) :
+    ((n : ℚ) + 1) ^ 2 * g (n + 1) - 4 * (2 * (n : ℚ) + 1) ^ 2 * g n
+      = 16 * c n + 32 * n * c n - 2 * ((n : ℚ) + 1) * c (n + 1) := by
+  have hc : ((n : ℚ) + 1) ^ 2 * c (n + 1) = 4 * (2 * (n : ℚ) + 1) ^ 2 * c n := by
+    exact_mod_cast c_rec n
+  set a : ℚ := ((2 * n + 1 : ℕ) : ℚ)⁻¹ with ha_def
+  set b : ℚ := ((2 * n + 1 + 1 : ℕ) : ℚ)⁻¹ with hb_def
+  set e : ℚ := ((n + 1 : ℕ) : ℚ)⁻¹ with he_def
+  have ha : (2 * (n : ℚ) + 1) * a = 1 := by
+    rw [ha_def]; push_cast; exact mul_inv_cancel₀ (by positivity : (2 * (n : ℚ) + 1) ≠ 0)
+  have hb : (2 * (n : ℚ) + 2) * b = 1 := by
+    rw [hb_def]; push_cast; rw [show (2 * (n : ℚ) + 1 + 1) = 2 * n + 2 by ring]
+    exact mul_inv_cancel₀ (by positivity : (2 * (n : ℚ) + 2) ≠ 0)
+  have he : ((n : ℚ) + 1) * e = 1 := by
+    rw [he_def]; push_cast; exact mul_inv_cancel₀ (by positivity : ((n : ℚ) + 1) ≠ 0)
+  -- `H_(2n+2) − H_(n+1) = (H_(2n) − H_n) + a + b − e`, and `2b = e`
+  have hH : harmonic (2 * (n + 1)) - harmonic (n + 1)
+      = (harmonic (2 * n) - harmonic n) + a + b - e := by
+    rw [show 2 * (n + 1) = (2 * n + 1) + 1 by ring, harmonic_succ, harmonic_succ, harmonic_succ]
+    ring
+  have hbe : 2 * b = e := by
+    linear_combination e * hb - 2 * b * he
+  unfold g
+  rw [hH]
+  set D := harmonic (2 * n) - harmonic n
+  linear_combination (4 * (D + a + b - e)) * hc + 16 * (2 * (n : ℚ) + 1) * (c n : ℚ) * ha
+    + 16 * (2 * (n : ℚ) + 1) ^ 2 * (c n : ℚ) * hbe + 4 * b * hc
+    - 2 * ((n : ℚ) + 1) * (c (n + 1) : ℚ) * hb
 
 end QOU.Core.ThetaAtlas
