@@ -354,12 +354,12 @@
       "views": [
         {
           "name": "default",
-          "title": "Knot-centric layout with nuclear sub-shell filling",
+          "title": "Sub-shell layout, coloured by electron block",
           "params": {
-            "layout": "knot-centric",
+            "layout": "standard",
             "color": "block",
-            "columns": "nuclear",
-            "filter": "all",
+            "columns": 18,
+            "filter": "none",
             "q": 1.11
           }
         },
@@ -378,8 +378,8 @@
           "title": "Binding energy gradient",
           "params": {
             "layout": "standard",
-            "color": "ba",
-            "filter": "all",
+            "color": "binding",
+            "filter": "none",
             "q": 1.11
           }
         },
@@ -388,8 +388,8 @@
           "title": "Alpha sub-link count",
           "params": {
             "layout": "standard",
-            "color": "kalpha",
-            "filter": "all",
+            "color": "alpha",
+            "filter": "none",
             "q": 1.11
           }
         },
@@ -414,7 +414,7 @@
           }
         }
       ],
-      "url": "simulators/knot_periodic_table.html?layout=knot-centric&color=block&columns=nuclear&filter=all&q=1.11",
+      "url": "simulators/knot_periodic_table.html?layout=standard&color=block&columns=18&filter=none&q=1.11",
       "contract": false,
       "figure": null,
       "capture": null,
