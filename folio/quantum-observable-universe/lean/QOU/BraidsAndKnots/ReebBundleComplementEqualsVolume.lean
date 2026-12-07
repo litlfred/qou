@@ -5,7 +5,7 @@ import Mathlib.Algebra.Ring.Basic
 # QOU.BraidsKnots.ReebBundleComplementEqualsVolume
 
 **Proposition** ([`prop:reeb-bundle-complement-equals-volume`](../../../mass-theory/reeb-bundle-complement-equals-volume.md)),
-conditional on `conj:mass-volume-factorization` (retired to fsh-guts 2026-12-07, `retired-blocks/mass-theory/`).
+conditional on `conj:mass-volume-factorization` (retired to fsh-guts 2026-12-07, `retired-blocks/mass-theory/2026-12-07/`).
 
 *Let `𝓡_p ≅ S³` be the Reeb bundle and `K_β` the closure of the colour-tube
 trajectory under `β ∈ B₃`.  The categorical Markov-trace observable equals
