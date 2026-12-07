@@ -21,7 +21,7 @@ triangular matrix with unit diagonal permits. It is the linear-algebra half of t
 Dipper–James / Du standard-basis argument over a commutative ring.
 -/
 
-namespace QOU.MathlibExt.TriangularBasis
+namespace Module.Basis
 
 open Finset
 
@@ -34,7 +34,7 @@ variable (Z : ι → (ι → R)) (rk : ι → ℕ)
 include hdiag htri
 
 /-- Every standard basis vector lies in the span of a unitriangular family. -/
-theorem single_mem_span (B : ι) : (Pi.single B (1 : R) : ι → R) ∈ Submodule.span R (Set.range Z) := by
+theorem unitriangular_single_mem_span (B : ι) : (Pi.single B (1 : R) : ι → R) ∈ Submodule.span R (Set.range Z) := by
   induction hB : rk B using Nat.strong_induction_on generalizing B with
   | _ k ih =>
   obtain ⟨u, hu⟩ := hdiag B
@@ -61,15 +61,15 @@ theorem single_mem_span (B : ι) : (Pi.single B (1 : R) : ι → R) ∈ Submodul
   have := Submodule.smul_mem _ (↑u⁻¹ : R) hlead
   rwa [smul_smul, ← hu, Units.inv_mul, one_smul] at this
 
-theorem span_eq_top : Submodule.span R (Set.range Z) = ⊤ := by
+theorem unitriangular_span_eq_top : Submodule.span R (Set.range Z) = ⊤ := by
   refine eq_top_iff.2 fun v _ => ?_
   have hv : v = ∑ B, v B • (Pi.single B (1 : R) : ι → R) := by
     funext x; simp [Finset.sum_apply, Pi.single_apply]
   rw [hv]
   exact Submodule.sum_mem _ fun B _ =>
-    Submodule.smul_mem _ _ (single_mem_span Z rk hdiag htri B)
+    Submodule.smul_mem _ _ (unitriangular_single_mem_span Z rk hdiag htri B)
 
-theorem linearIndependent : LinearIndependent R Z := by
+theorem unitriangular_linearIndependent : LinearIndependent R Z := by
   classical
   rw [Fintype.linearIndependent_iff]
   intro c hc
@@ -103,8 +103,8 @@ theorem linearIndependent_and_span_of_triangular (P : M →ₗ[R] (ι → R))
     (hP : Function.Injective P) (Y : ι → M) (rk : ι → ℕ)
     (hdiag : ∀ A, IsUnit (P (Y A) A)) (htri : ∀ A B, B ≠ A → P (Y A) B ≠ 0 → rk B < rk A) :
     LinearIndependent R Y ∧ Submodule.span R (Set.range Y) = ⊤ := by
-  have hli := linearIndependent (fun A => P (Y A)) rk hdiag htri
-  have hsp := span_eq_top (fun A => P (Y A)) rk hdiag htri
+  have hli := unitriangular_linearIndependent (fun A => P (Y A)) rk hdiag htri
+  have hsp := unitriangular_span_eq_top (fun A => P (Y A)) rk hdiag htri
   refine ⟨LinearIndependent.of_comp P hli, ?_⟩
   refine eq_top_iff.2 fun x _ => ?_
   have hx : P x ∈ Submodule.span R (Set.range fun A => P (Y A)) := hsp ▸ Submodule.mem_top
@@ -122,4 +122,4 @@ noncomputable def basisOfTriangular (P : M →ₗ[R] (ι → R))
   Module.Basis.mk (linearIndependent_and_span_of_triangular P hP Y rk hdiag htri).1
     (linearIndependent_and_span_of_triangular P hP Y rk hdiag htri).2.ge
 
-end QOU.MathlibExt.TriangularBasis
+end Module.Basis
