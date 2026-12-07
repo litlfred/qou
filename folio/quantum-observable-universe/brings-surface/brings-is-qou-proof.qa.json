@@ -1066,6 +1066,21 @@
         "reviewed_at": "2026-12-07T14:18:36.000Z",
         "reviewed_sha": "a54a073a209ff88154b95c4e5a72c03045043ff4",
         "notes": "Rewritten to run through thm:qu-to-qou (quantum universe + observability + lifting condition gives a QOU) and matched to the substantive sibling Lean (units from 30, Woronowicz rank 3, Casimir intertwiner vanishing at q=1, adjunction genus, Riemann-Hurwitz). The lifting condition now comes from prop:yekutieli-lifting rather than from existence of a class; the Kummer reading of kappa_n and the Haar non-degeneracy over a general R are stated as inputs not derived, so warn. The .ts lean.ref names BraidKnotOctonion.brings_is_qou (the older conjunction-of-tautologies library theorem) rather than the substantive sibling."
+      },
+      {
+        "field_hash": {
+          "md": "bb77b3f822c2",
+          "ts": "53f8fab01e74"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:54:30.000Z",
+        "reviewed_sha": "0721922645420654ac2aaa4df21af3a5acccd205",
+        "notes": "The statement now names the hypotheses the proof uses (30 a unit, q + q^-1 a unit, non-degenerate Haar form, gerbe property of the lifts, Kummer reading of the band) and states the Euler characteristic, ramification and obstructed levels it proves; the argument via thm:qu-to-qou matches it."
       }
     ],
     "da-lean-narrative-divergence": [

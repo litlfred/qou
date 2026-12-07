@@ -248,6 +248,21 @@
         "reviewed_at": "2026-12-07T14:15:54.000Z",
         "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
         "notes": "The dated 'Scope (corrected 2026-08-29, bean ...)' line no longer exists; the rewritten prose carries no dates, bean ids or audit talk."
+      },
+      {
+        "field_hash": {
+          "md": "72580db77e19",
+          "ts": "63235b7524f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:54:29.000Z",
+        "reviewed_sha": "0721922645420654ac2aaa4df21af3a5acccd205",
+        "notes": "Re-stamped after the statement fix: the proof carries no dates, bean ids or audit talk; the closing paragraph now points to the body-order remark instead of discussing the statement."
       }
     ],
     "voice-status-section": [
@@ -1000,6 +1015,21 @@
         "reviewed_at": "2026-12-07T14:15:54.000Z",
         "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
         "notes": "Rewritten: the residue formula is now derived by Stokes on a region bounded by gamma (Ahlfors, Forster Thm 10.21) with the role of E and the compact-surface vanishing made explicit; the proof states that the Lean record takes period = 2 pi i sum Res as a field and derives only the zero-total consequence, and that the body-order paragraph of the statement is not derived. The bar-orbit step is corrected (the two unit-circle points are exchanged, not individually fixed)."
+      },
+      {
+        "field_hash": {
+          "md": "72580db77e19",
+          "ts": "63235b7524f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:54:29.000Z",
+        "reviewed_sha": "0721922645420654ac2aaa4df21af3a5acccd205",
+        "notes": "Re-stamped after the statement fix (form on the z-line with poles at the six branch points, bounding cycle gamma, bar-stable pair plus two reciprocal pairs, body-order paragraph moved to rem:sw-period-residue-sum-body-order). The Stokes derivation, the proper-subset argument and the 2+4 split now match the statement step for step."
       }
     ],
     "da-lean-narrative-divergence": [

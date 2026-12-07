@@ -280,6 +280,21 @@
         "reviewed_at": "2026-12-07T14:17:19.000Z",
         "reviewed_sha": "a54a073a209ff88154b95c4e5a72c03045043ff4",
         "notes": "Rewritten as an explicitly conditional proof: the Cartan-valuedness of the restricted pair (the content of the Lean class MISWAbelianisation, which has no instance) is named as the hypothesis, the abelian-to-ordinary-integral step is argued, the ill-defined integral of a 1-form over the closed surface S_c is replaced by a period over a pole-enclosing cycle, and the electron identification is removed. The abelianisation itself stays unproved, so warn."
+      },
+      {
+        "field_hash": {
+          "md": "57b6074b95a7",
+          "ts": "750fef7d4b75"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:54:30.000Z",
+        "reviewed_sha": "0721922645420654ac2aaa4df21af3a5acccd205",
+        "notes": "The statement now assumes the abelianisation hypothesis (Cartan-valued restricted pair with Cartan coefficient lambda_SW^(n)) and takes the period over a bounding cycle gamma rather than over the closed S_c; the proof uses that hypothesis in Step 2 and Step 3 and proves exactly the stated conditional identity."
       }
     ],
     "da-lean-narrative-divergence": [

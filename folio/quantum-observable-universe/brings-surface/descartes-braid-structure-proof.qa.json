@@ -957,6 +957,21 @@
         "reviewed_at": "2026-12-07T14:22:41.000Z",
         "reviewed_sha": "ba2ae34a145f4bebb0659b88a64501c445e8b8c2",
         "notes": "The statement now separates the faithful rho_3 (item 1) from psi with image Dic3 (items 2-3), and the proof keeps them apart. Faithfulness is argued from the V_{3/2} exponent-sum constraint plus Magnus-Peluso faithfulness of reduced Burau, not from distinct eigenvalues; the braid relation and generation of Dic3 are computed; the wrong 'stabiliser of a pair' description is replaced by S3 acting on three coordinates and fixing two pointwise, with the colour assignment named as a choice. Matches the substantive sibling Lean."
+      },
+      {
+        "field_hash": {
+          "md": "bf6ed3461977",
+          "ts": "a32cb0cfaa30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:54:30.000Z",
+        "reviewed_sha": "0721922645420654ac2aaa4df21af3a5acccd205",
+        "notes": "Re-stamped after the item 3 wording fix: item 3 now states surjectivity onto S3 and conjugate copies in S5 with the colour-sector assignment as a choice, which is what the proof shows."
       }
     ],
     "da-lean-narrative-divergence": [
