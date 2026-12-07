@@ -2,9 +2,10 @@
 # qou-lfe3
 title: 'Drain Bring''s surface result-completeness: agreement reviews (46 blocks)'
 status: in-progress
-type: task
+type: epic
+priority: normal
 created_at: 2026-12-07T23:30:03Z
-updated_at: 2026-12-07T23:30:03Z
+updated_at: 2026-12-07T23:43:54Z
 ---
 
 Claimed by claude/bring-surface-drain-2026-12-07 (thread 'Drain Bring's surface proofs', 2026-12-07). Independent proof-narrative-lean-equiv review of each block below (none authored by this claimant), verdicts recorded with qa-agent-entry.ts, baseline shrunk with result-completeness-ratchet.py --update. Excluded while open PRs touch them: descartes-braid-structure (#13187), photon-response-determines-q (#11106).
