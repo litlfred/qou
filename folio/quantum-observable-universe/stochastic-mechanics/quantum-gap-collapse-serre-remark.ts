@@ -2,12 +2,13 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:quantum-gap-collapse-serre-duality",
-  title: "The classical limit of the aether algebra and Serre duality are pending",
+  title: "The classical limit of the aether algebra is the canonical ring of Bring's curve, with Gorenstein duality",
+  lean: { ref: "qou:QOU.AlgebraicSubstrate.bring_canonical_ring_hilbert_function" },
   uses: ["thm:quantum-gap-collapse"],
-  cites: ["hartshorne-1977"],
-  tags: ["classical-limit", "serre-duality", "bring-curve", "pending"],
+  cites: ["edge1978", "hartshorne-1977", "goto-watanabe-1978"],
+  tags: ["classical-limit", "serre-duality", "bring-curve", "canonical-ring", "gorenstein", "pending"],
   authorNotes: [
     { kind: "status", date: "2026-12-07", body: "Added on the owner's ruling (card \"Approve and add a remark\", thread \"Back knots, observation and fluid proofs with Lean\"). Tracks bean qou-3fxj." },
-    { kind: "caveat", date: "2026-12-07", body: "Open point for the owner: a commutative Hopf algebra is the coordinate ring of an affine group scheme, while Bring's curve is a projective curve of genus 4 and carries no group structure. The expected target therefore needs a precise sense (an affine chart, a homogeneous coordinate ring, or a Hopf structure on a related object such as the Jacobian) before a Lean statement can be written." },
+    { kind: "status", date: "2026-12-07", body: "Owner card tap \"Canonical ring, Gorenstein duality\" (2026-12-07T21:48Z, same thread): the classical target is the canonical ring of Bring's curve, the self-duality descends to ω_R ≅ R(1), and the Hopf reading is dropped. The superseded wording is in fsh-guts at retired-author-notes/bring-canonical-ring/. Lean checks the Hilbert function of the (2,3) complete intersection; the descent of ω^•_{A_q} at q = 1 stays pending." },
   ],
 });

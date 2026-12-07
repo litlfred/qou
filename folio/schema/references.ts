@@ -3032,6 +3032,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dolgushev-rubtsov-2005" },
   { id: "kontsevich-2003" },
   { id: "hartshorne-1977" },
+  { id: "goto-watanabe-1978" },
   { id: "jones1987-cyclic" },
   { id: "orlov1997" },
   { id: "bondal-orlov2001" },
