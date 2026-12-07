@@ -1,6 +1,4 @@
-import QOU.Transcendental.QCalculus.FaddeevQuantumDilogarithm
-import QOU.Core.DilogArgumentMaps
-import Mathlib.Tactic
+import QOU.Transcendental.QCalculus.CyclicDilogPentagon.RatioIbinvPeriodic
 
 /-!
 # L4 — Cyclic-dilogarithm pentagon + Faddeev–Volkov uniqueness skeleton
@@ -52,7 +50,6 @@ No `c_k` is produced or wired; registry untouched; scope-(a) throughout.
 
 The finite algebra of §1–2 lives in `QOU.Core.DilogArgumentMaps` (re-exported here).
 
-Archimedean step: T1 `ratio_ib_periodic` (T1: analyticity in a continuous variable — the
 `ib`-shift of the Faddeev `Φ_b`; the rest of the file is meant to be restated on cuts).
 Polylog family, bean `qou-tnz8`.
 
@@ -63,82 +60,17 @@ Polylog family, bean `qou-tnz8`.
 -- Ref: [kashaev1995] https://arxiv.org/abs/q-alg/9504020 (abstract: the link invariant of the
 --        cyclic quantum dilogarithm via its R-matrix, the cyclic analogue of U_q(sl₂)'s)
 -- Ref: [leitner2026] docs/workplans/2026-07-13-phib-combinatorial-fibre-lean-workplan.md (L4)
+
+The earlier steps of this file are a chain of modules under `CyclicDilogPentagon/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 faddeevPhi_unique_of_pentagon
 -/
 
 namespace QOU.QBeta.CyclicDilogPentagon
-
 open scoped BigOperators
-
-/-! ## 1–2. Finite cyclic recursion rigidity and pentagon closure (in Core)
-
-A solution of the finite cyclic quantum dilogarithm on the shift lattice is
-`f : ℕ → R` with `f (k+1) = w k · f k`. The finite algebra — explicit product form
-(`solution_eq_prod`), shifted form (`solution_shift`), seed uniqueness
-(`solution_unique_of_seed`), the pentagon-closure datum (`PentagonClosure`) and
-`N`-periodicity of every solution under it (`solution_periodic`) — is proved over any
-commutative ring in `QOU.Core.DilogArgumentMaps` and re-exported here under the same
-names. -/
-
-export QOU.Core.DilogArgumentMaps (solution_eq_prod solution_shift solution_unique_of_seed
-  PentagonClosure solution_periodic)
-
-/-! ## 3. Analytic ambiguity is `ib`-periodic (fully proved)
-
-The concrete analytic step underlying Faddeev–Volkov rigidity: two `FaddeevPhi`
-solutions at the same modular parameter `b` solve the *same* first-order
-quasi-period recursion `Ψ z = P z · Ψ (z + ib)` (`phi_b_quasiperiod`), so the
-shared prefactor `P` cancels in the ratio and `Φ₁/Φ₂` is `ib`-periodic. The only
-freedom is thus a doubly-periodic function; the pentagon's Liouville rigidity
-(§4) is exactly what forces it constant. -/
-
 open Complex
 open QOU.MathlibExt.FaddeevQuantumDilogarithm
-
-/-- **Ratio `ib`-periodicity.** For two `FaddeevPhi` solutions at the same `b`,
-the ratio `Φ₁/Φ₂` is invariant under the full `ib`-shift wherever the shared
-quasi-period prefactor is nonzero. -/
-theorem ratio_ib_periodic {b : ℂ} {Φ₁ Φ₂ : ℂ → ℂ}
-    [FaddeevPhi b Φ₁] [FaddeevPhi b Φ₂] (z : ℂ)
-    (hP : (1 : ℂ) + Complex.exp (I * (Real.pi : ℂ) * (b : ℂ) ^ 2)
-            * Complex.exp (2 * (Real.pi : ℂ) * b * z) ≠ 0) :
-    Φ₁ z / Φ₂ z = Φ₁ (z + I * b) / Φ₂ (z + I * b) := by
-  rw [phi_b_quasiperiod (b := b) (Φ := Φ₁) z, phi_b_quasiperiod (b := b) (Φ := Φ₂) z,
-    mul_div_mul_left _ _ hP]
-
-/-- **Dual quasi-periodicity under the full `i/b`-shift** (the `1/b`-shift applied
-at `z + i/(2b)`), guarded off the dual pole lattice — the modular-dual companion
-of `phi_b_quasiperiod`:
-`Φ_b(z) = (1 + e^{2π(z + i/(2b))/b})·Φ_b(z + i/b)`. -/
-theorem phi_binv_quasiperiod {b : ℂ} {Φ : ℂ → ℂ} [h : FaddeevPhi b Φ] (z : ℂ)
-    (hpre : (1 : ℂ) + Complex.exp (2 * (Real.pi : ℂ) * (z + I / (2 * b)) / b) ≠ 0) :
-    Φ z = (1 + Complex.exp (2 * (Real.pi : ℂ) * (z + I / (2 * b)) / b)) * Φ (z + I / b) := by
-  have key := h.shift_binv (z + I / (2 * b)) hpre
-  have e1 : (z + I / (2 * b)) - I / (2 * b) = z := by ring
-  have e2 : (z + I / (2 * b)) + I / (2 * b) = z + I / b := by ring
-  rw [e1, e2] at key
-  exact key
-
-/-- **Dual ratio `i/b`-periodicity** (modular-dual companion of
-`ratio_ib_periodic`). For two `FaddeevPhi` solutions at the same `b`, the ratio
-`Φ₁/Φ₂` is invariant under the full `i/b`-shift wherever the shared dual
-quasi-period prefactor is nonzero.
-
-Together with `ratio_ib_periodic` (invariance under `ib`) this proves the
-inter-solution ambiguity `Φ₁/Φ₂` is **doubly periodic** for the lattice
-`⟨ib, i/b⟩` — the exact structural input the Faddeev–Volkov (Liouville) step
-consumes to force `uniqueUpToScalar`. This sharpens `PentagonRigidity`'s open
-field: the remaining gap is *precisely* "doubly-periodic ⇒ constant", which
-additionally needs holomorphicity/continuity of the ratio (NOT carried by the
-`FaddeevPhi` conjecture-class, which axiomatizes only the difference equations)
-and Mathlib's absent elliptic-function boundedness — see §4. Nothing here
-closes that gap; this only makes the double-periodicity explicit and proved. -/
-theorem ratio_ibinv_periodic {b : ℂ} {Φ₁ Φ₂ : ℂ → ℂ}
-    [FaddeevPhi b Φ₁] [FaddeevPhi b Φ₂] (z : ℂ)
-    (hpre : (1 : ℂ) + Complex.exp (2 * (Real.pi : ℂ) * (z + I / (2 * b)) / b) ≠ 0) :
-    Φ₁ z / Φ₂ z = Φ₁ (z + I / b) / Φ₂ (z + I / b) := by
-  rw [phi_binv_quasiperiod (b := b) (Φ := Φ₁) z hpre,
-    phi_binv_quasiperiod (b := b) (Φ := Φ₂) z hpre,
-    mul_div_mul_left _ _ hpre]
 
 /-! ## 4. Conditional global Faddeev–Volkov uniqueness (§3b-cond)
 

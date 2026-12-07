@@ -1,6 +1,9 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Abel
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
 
 /-!
 # The Borromean word `(σ₁σ₂⁻¹)³` in `H₃(q)`
@@ -122,6 +125,83 @@ theorem borromean_word_well_defined (c : R) :
       eval s1 s2 v = (s1 * (s2 - c • (1 : A))) ^ 3 :=
   ⟨borromeanPow c 3, fun s1 s2 h1 h2 hbr =>
     ⟨s2_inv_right c s2 h2, s2_inv_left c s2 h2, eval_borromeanPow c s1 s2 h1 h2 hbr 3⟩⟩
+
+section Faithful
+
+universe u
+variable {R : Type u} [CommRing R]
+
+/-- Left multiplication by `σ₁` on the basis `(1, σ₁, σ₂, σ₁σ₂, σ₂σ₁, σ₁σ₂σ₁)`. -/
+def L1 (c : R) : Matrix (Fin 6) (Fin 6) R :=
+  !![0, 1, 0, 0, 0, 0; 1, c, 0, 0, 0, 0; 0, 0, 0, 1, 0, 0;
+     0, 0, 1, c, 0, 0; 0, 0, 0, 0, 0, 1; 0, 0, 0, 0, 1, c]
+
+/-- Left multiplication by `σ₂` on the same basis. -/
+def L2 (c : R) : Matrix (Fin 6) (Fin 6) R :=
+  !![0, 0, 1, 0, 0, 0; 0, 0, 0, 0, 1, 0; 1, 0, c, 0, 0, 0;
+     0, 0, 0, 0, 0, 1; 0, 1, 0, 0, c, 0; 0, 0, 0, 1, 0, c]
+
+theorem L1_hecke (c : R) : L1 c * L1 c = c • L1 c + 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [L1, Matrix.mul_apply, Fin.sum_univ_succ] <;> ring
+
+theorem L2_hecke (c : R) : L2 c * L2 c = c • L2 c + 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [L2, Matrix.mul_apply, Fin.sum_univ_succ] <;> ring
+
+theorem L12 (c : R) : L1 c * L2 c =
+    !![0, 0, 0, 0, 1, 0; 0, 0, 1, 0, c, 0; 0, 0, 0, 0, 0, 1;
+       1, 0, c, 0, 0, c; 0, 0, 0, 1, 0, c; 0, 1, 0, c, c, c ^ 2] := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [L1, L2, Matrix.mul_apply, Fin.sum_univ_succ] <;> ring
+
+theorem L_braid (c : R) : L1 c * L2 c * L1 c = L2 c * L1 c * L2 c := by
+  rw [L12, mul_assoc (L2 c), L12]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [L1, L2, Matrix.mul_apply, Fin.sum_univ_succ] <;> ring
+
+
+/-- Column `0` of the evaluation in the left regular representation recovers the
+    coordinates, so evaluation there is injective. -/
+theorem eval_L_col (c : R) (v : Coord R) :
+    (fun i => eval (L1 c) (L2 c) v i 0) = ![v.e, v.a, v.b, v.ab, v.ba, v.aba] := by
+  funext i; fin_cases i <;>
+    simp [eval, L1, L2]
+
+theorem eval_L_injective (c : R) : Function.Injective (eval (L1 c) (L2 c) : Coord R → _) := by
+  intro v w h
+  have hv := eval_L_col c v
+  have hw := eval_L_col c w
+  rw [h] at hv
+  have k := hv.symm.trans hw
+  have e0 := congrFun k 0; have e1 := congrFun k 1; have e2 := congrFun k 2
+  have e3 := congrFun k 3; have e4 := congrFun k 4; have e5 := congrFun k 5
+  simp at e0 e1 e2 e3 e4 e5
+  cases v; cases w; simp_all
+
+/-- **The Borromean word has a unique normal form.** A coordinate vector that
+    evaluates to `(σ₁σ₂⁻¹)³` in every algebra satisfying the Hecke and braid
+    relations is `borromeanPow c 3`. -/
+theorem borromean_normal_form_unique (c : R) (v : Coord R)
+    (hv : ∀ (A : Type u) [Ring A] [Algebra R A] (s1 s2 : A),
+      s1 * s1 = c • s1 + 1 → s2 * s2 = c • s2 + 1 → s1 * s2 * s1 = s2 * s1 * s2 →
+      eval s1 s2 v = (s1 * (s2 - c • (1 : A))) ^ 3) :
+    v = borromeanPow c 3 := by
+  apply eval_L_injective c
+  rw [hv _ (L1 c) (L2 c) (L1_hecke c) (L2_hecke c) (L_braid c),
+    eval_borromeanPow c _ _ (L1_hecke c) (L2_hecke c) (L_braid c)]
+
+/-- In any algebra with the braid relation, `σ₂` is conjugate to `σ₁` by `σ₁σ₂`
+    (`(σ₁σ₂)σ₁ = σ₂(σ₁σ₂)`), yet in the left regular representation the two
+    generators differ: conjugate braids with one closure have distinct normal forms. -/
+theorem generators_conjugate_distinct [Nontrivial R] (c : R) :
+    (∀ (A : Type u) [Ring A] (s1 s2 : A), s1 * s2 * s1 = s2 * s1 * s2 →
+      s1 * s2 * s1 = s2 * (s1 * s2)) ∧ L1 c ≠ L2 c := by
+  refine ⟨fun A _ s1 s2 h => by rw [h, mul_assoc], fun h => ?_⟩
+  have := congrFun (congrFun h 0) 1
+  simp [L1, L2] at this
+
+end Faithful
 
 end BorromeanNF
 

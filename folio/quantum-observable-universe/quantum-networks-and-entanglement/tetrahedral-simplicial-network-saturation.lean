@@ -12,8 +12,9 @@ Packages the five items of `prop:tetrahedral-simplicial-network-saturation` from
 `[Field K] [LinearOrder K] [IsStrictOrderedRing K]` (`0 sorry`, `0` custom axioms, `0` `ℝ`/`ℂ`
 imports, `0 [Coev]`). The library states the field clauses over a commutative ring with
 `Ring.inverse` and cleared denominators; here they are read back over a field, where
-`Ring.inverse = (·)⁻¹`. The rational window on `q` in item 4 is a hypothesis of the clause, not a
-measured input.
+`Ring.inverse = (·)⁻¹`. Item 4 is symbolic in `q`; the enclosures `6/5 < ρ` and
+`1/10 < η_TV < 11/100` at the input `q₀` are an evaluation, recorded in the block's remark (owner
+card 2026-12-07).
 -/
 
 set_option autoImplicit false
@@ -93,7 +94,8 @@ theorem tetrahedral_simplicial_network_saturation :
          let Z_star := 2 * c_sym / (4 * c_sym + c_C) * A
          let B_iso := fun z : K => a_V * A - c_sym * (A - 2 * z) ^ 2 - c_C * z ^ 2
          0 < Z_star ∧ Z_star < A / 2 ∧ (Z ≠ Z_star → B_iso Z < B_iso Z_star))) ∧
-    -- Item 4: Sherman–Morrison ceiling and q-tetrahedral enclosures.
+    -- Item 4: Sherman–Morrison ceiling and the q-tetrahedral conductance ratio (symbolic in q;
+    -- the enclosures at the input q₀ are an evaluation in the block's remark, owner card 2026-12-07).
     ((∀ {K : Type} [Field K] {A : ℕ} (α β : K) (μ : Fin A → K),
         β ≠ 0 → (∀ m, 1 + β * μ m ≠ 0) →
         (∑ m : Fin A, α * μ m / (1 + β * μ m)) =
@@ -102,12 +104,8 @@ theorem tetrahedral_simplicial_network_saturation :
          {A : ℕ} (hA : 1 ≤ A) (α β : K) (μ : Fin A → K),
          0 < α → 0 < β → μ ⟨0, hA⟩ = 0 → (∀ m, 0 ≤ μ m) →
          (∑ m : Fin A, α * μ m / (1 + β * μ m)) / (A : K) < α / β) ∧
-      (∀ {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q ρ : K},
-         (110997 / 100000 : K) ≤ q → q ≤ (110998 / 100000 : K) →
-         0 ≤ ρ → ρ ^ 2 = kenyonRhoSq q →
-         kenyonRhoSq q = 1 + (q ^ 2 + (q⁻¹) ^ 2)⁻¹ ∧
-         (6 / 5 : K) < ρ ∧
-         (1 / 10 : K) < turaevViroHinge q ∧ turaevViroHinge q < (11 / 100 : K))) ∧
+      (∀ {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K},
+         0 < q → kenyonRhoSq q = 1 + (q ^ 2 + (q⁻¹) ^ 2)⁻¹)) ∧
     -- Item 5: equatorial belt folding and the post-closure `Q_α` kink.
     ((([0, 1, 2, 3, 4, 5, 6].map localTetrahedralClosure) = [2, 8, 20, 40, 70, 112, 168] ∧
         ([0, 1, 2, 3, 4, 5, 6].map beltMajorShellCap) = [2, 6, 12, 8, 22, 32, 44] ∧
@@ -201,17 +199,17 @@ theorem tetrahedral_simplicial_network_saturation :
       (fun m => (ne_of_gt (by have := hμ m; positivity : (0 : K) < 1 + β * μ m)).isUnit)
     simp only [Ring.inverse_eq_inv'] at h
     simpa only [div_eq_mul_inv] using h
-  · intro K _ _ _ q ρ hlo hhi hρ0 hρsq
-    have hq : (0 : K) < q := by linarith
-    have hqi : (0 : K) < q⁻¹ := inv_pos.mpr hq
-    have h3 : (0 : K) < qThree q := by
-      simp only [qThree, Ring.inverse_eq_inv']; positivity
-    have h4 : (0 : K) < qFour q := by
-      simp only [qFour, Ring.inverse_eq_inv']; positivity
-    have h := shermanMorrisonSpectralCushion_and_qtet_enclosures.{0}.2.2 (by linarith)
-      (by linarith) (ne_of_gt hq).isUnit (ne_of_gt h3).isUnit (ne_of_gt h4).isUnit hρ0 hρsq
-    simp only [Ring.inverse_eq_inv'] at h
-    refine ⟨h.1, by linarith [h.2.2.1], by linarith [h.2.2.2.1], by linarith [h.2.2.2.2]⟩
+  · intro K _ _ _ q hq
+    have hq0 : q ≠ 0 := ne_of_gt hq
+    have hA : q + q⁻¹ ≠ 0 := ne_of_gt (add_pos hq (inv_pos.mpr hq))
+    have hB : q ^ 2 + (q⁻¹) ^ 2 ≠ 0 :=
+      ne_of_gt (add_pos (pow_pos hq 2) (pow_pos (inv_pos.mpr hq) 2))
+    simp only [kenyonRhoSq, qTwo, qThree, qFour, Ring.inverse_eq_inv']
+    have hA' := mul_inv_cancel₀ hA
+    have hB' := mul_inv_cancel₀ hB
+    rw [mul_inv]
+    linear_combination
+      ((q ^ 2 + q⁻¹ ^ 2) * (q ^ 2 + q⁻¹ ^ 2)⁻¹ + (q ^ 2 + q⁻¹ ^ 2)⁻¹) * hA' + hB'
   -- Item 5
   · exact beltFolding_magic_closures_and_alpha_kink.{0}.1
   · exact beltFolding_magic_closures_and_alpha_kink.{0}.2.1

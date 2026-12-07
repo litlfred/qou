@@ -624,7 +624,13 @@ covolume of Riley's holonomy group `rileyGroup₅₂ hu`) equals `VOL_5_2 = 3·D
 and `fiveTwoTriangulation_quotientVolume` proves this class at `vol` that
 covolume. Both are conditional on the named hypothesis `FiveTwoFundamentalDomain hu`
 (three placed ideal tetrahedra of shape `y₁` form a fundamental domain for the
-group), which mentions no volume and has no instance. That `H³/Γ` is the `5₂`
+group), which mentions no volume. That class now has an instance from Poincaré's
+polyhedron theorem alone: in `QOU.Archimedean.KnotComplementPoincare`, the explicit
+triangulation in Riley's coordinates, its face pairings, edge cycles and cusp
+condition are proved (`D52_conditions`), and `fiveTwoFundamentalDomain_of_poincare`,
+`quotientVolume_fiveTwo_of_poincare` and `fiveTwoTriangulation_of_poincare` are
+conditional only on the shared named hypothesis
+`QOU.Archimedean.IdealPoincare.IdealPoincarePolyhedron`. That `H³/Γ` is the `5₂`
 complement (Riley's faithfulness theorem, Thurston's hyperbolisation, Mostow
 rigidity) is cited, not formalised.
 
