@@ -50,5 +50,6 @@ export default conjecture({
     },
     { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh; Lean talk out of prose): The Lean carrier proves this (`not_doubleMagicConjecture`), with the conjugation symmetry kept as a hypothesis of the class because it is not yet formalised there." },
     { kind: "note", date: "2026-12-07", body: "Refutation now unconditional (bean `qou-k7ra` item 6): `not_lr_rigid` uses the second LR tableau, `c^{λ∪μ}_{λμ} ≥ 1` (`LittlewoodRichardson.lrCoeff_colSum_pos`), and `rowSum_ne_colSum`; `not_doubleMagicConjecture` no longer uses `lr_conj` or `nu_selfConjugate`. The remark was brought in step. LR commutativity and conjugation symmetry for `lrCoeff` remain unformalised." },
+    { kind: "note", date: "2026-12-07", body: "LR commutativity and conjugation symmetry are now proved for `lrCoeff` (`LittlewoodRichardson.lrCoeff_comm`, `lrCoeff_transpose`, PR #13026). `lr_conj` is no longer a hypothesis field of `LRFusionData`; it is a theorem, used by `nu_selfConjugate`." },
   ],
 });

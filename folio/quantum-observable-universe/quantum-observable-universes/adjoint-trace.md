@@ -1,14 +1,25 @@
-The :refterm[Frobenius pairing]{#frobenius-pairing} and the fibre-adjoint involution together equip every hom-space $\mathrm{Hom}_{\mathbf{C}}(X, Y)$ with a canonical sesquilinear form. The adjoint trace on endomorphisms of $V$ is defined by
+For an object $X$ of $\mathbf{C}$, the quantum trace of an endomorphism $f \colon X \to X$ is
 
 $$
-  \mathrm{tr}_{\mathrm{Ad}}(f)
-  = 
-  \int_A \!\circ \mu \circ (f \otimes \mathrm{id}_{V^{\vee}})
-    \circ \mathrm{coev}_V
-   \in 
-  \mathrm{Hom}(\mathbf{1}, \mathbf{1}) \cong R,
+  \mathrm{tr}_{X}(f)
+  =
+  \widetilde{\mathrm{ev}}_{X} \circ (f \otimes \mathrm{id}_{X^{\vee}}) \circ \mathrm{coev}_{X}
+  \in
+  \mathrm{End}(\mathbf{1}) \cong R,
 $$
 
-where $\mathrm{coev}_V \colon \mathbf{1} \to V \otimes V^{\vee}$ is the coevaluation map and $\mu$ is the Frobenius multiplication.
+where $\mathrm{coev}_X \colon \mathbf{1} \to X \otimes X^{\vee}$ is the coevaluation and $\widetilde{\mathrm{ev}}_X \colon X \otimes X^{\vee} \to \mathbf{1}$ is the pivotal evaluation. It is cyclic, $\mathrm{tr}_X(f \circ g) = \mathrm{tr}_X(g \circ f)$, and $\mathrm{tr}_X(\mathrm{id}_X)$ is the quantum dimension of $X$; on the spin-$j$ simple object of the [spin labels](#prop:spin-labels) it is $\mathrm{tr}_{V_j}(\mathrm{id}) = [2j+1]_q$. The **adjoint trace** is the quantum trace on the adjoint object, the spin-$1$ simple object $V_1$:
 
-This trace is cyclic, $\mathrm{tr}_{\mathrm{Ad}}(f \circ g) = \mathrm{tr}_{\mathrm{Ad}}(g \circ f)$, inherited directly from the Frobenius relation. It is also non-degenerate, as the induced pairing $\langle f, g \rangle_{\mathrm{Ad}} = \mathrm{tr}_{\mathrm{Ad}}(f^{\dagger} \circ g)$ inherits non-degeneracy from the Frobenius integral and positivity from the dagger structure. In the archimedean limit $G = \mathrm{SU}(2)$, the adjoint trace recovers the Killing form on $\mathfrak{su}(2)$: $\mathrm{tr}_{\mathrm{Ad}}(f) = \mathrm{tr}(\mathrm{ad}(f)) = -2\mathrm{tr}_{\mathbb{C}^2}(f)$.
+$$
+  \mathrm{tr}_{\mathrm{Ad}} = \mathrm{tr}_{V_1}, \qquad \mathrm{tr}_{\mathrm{Ad}}(\mathrm{id}_{V_1}) = [3]_q.
+$$
+
+**On the Hecke algebra.** By [quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality) \cite{jimbo1986}, $V^{\otimes n} \cong \bigoplus_j V_j \otimes W_j$, and $b \in H_n(q)$ acts on the multiplicity spaces $W_j$; write $\chi_j(b)$ for its character on $W_j$. The quantum trace of $b$ on the $V_j$-isotypic part is $[2j+1]_q\,\chi_j(b)$. The convention-D Markov weight of the two-row shape $(a, b)$ is $[a-b+1]_q / [2]_q^{a+b}$ ([the two-row weights](#prop:wedderburn-bratteli-recursion)), and the shape $(a, b)$ is spin $j = (a-b)/2$, so the Jones–Markov trace is the normalised sum of these channel traces:
+
+$$
+  [2]_q^{\,n}\,\mathrm{tr}_M(b) = \sum_j [2j+1]_q\,\chi_j(b) = \mathrm{tr}_{\mathrm{Ad}}(b) + \sum_{j \neq 1} [2j+1]_q\,\chi_j(b),
+  \qquad
+  \mathrm{tr}_{\mathrm{Ad}}(b) = [3]_q\,\chi_1(b).
+$$
+
+So $\mathrm{tr}_{\mathrm{Ad}}$ is the spin-$1$ channel of $\mathrm{tr}_M$. It is linear on $H_n(q)$, and it is zero when $n$ is odd, because $V^{\otimes n}$ then has no spin-$1$ summand. In particular it vanishes on every three-strand element. At $n = 2$ the generator $\sigma$ acts by $q$ on the spin-$1$ channel and by $-q^{-1}$ on the spin-$0$ channel, and $([3]_q\,q - q^{-1})/[2]_q^2 = q^3/(q^2+1)$ is the convention-D value of $\mathrm{tr}_M(\sigma)$.
