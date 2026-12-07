@@ -1,10 +1,13 @@
 """A=3 s-wave spread at fixed <r^2> = d^2 (see PREREGISTRATION.md). mpmath only."""
+from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.witness import q0_stamped  # noqa: E402
 import sys, os, json
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 COMP = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMP); sys.path.insert(0, os.path.join(COMP, "..", "tools", "qou-substrate", "python"))
 import mpmath as mp
-mp.mp.dps = 30
+set_compute_dps(30)
 from coulomb_energy import LAMBDA_BAR_PI_FM as LAM, alpha_em_hbar_c_mev_fm, coulomb_energy_mev
 AHC = alpha_em_hbar_c_mev_fm(); AME = mp.mpf("0.763755")
 def V(r, a):
@@ -27,4 +30,4 @@ out["P1_holds_to_1e-8"] = bool(dP1 < mp.mpf(10) ** -8)
 prod = coulomb_energy_mev(2, 3) - coulomb_energy_mev(1, 3)
 out["production_qhankel_A3_split"] = mp.nstr(prod, 8); out["production_err_pct"] = mp.nstr((prod - AME) / AME * 100, 5)
 print({k: v for k, v in out.items() if k != "arms"})
-json.dump(out, open(os.path.join(HERE, "swave-spread.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(out, "proton"), open(os.path.join(HERE, "swave-spread.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

@@ -202,28 +202,6 @@ theorem b3Agg_eq_zero_iff_scale_eq_three (Φ : ℝ → ℝ) {g c : ℝ}
     · exact absurd h hpos.ne'
   · intro h; left; rw [h]; ring
 
-/-- **The power-law reading.** A `p`-homogeneous aggregator scales by `3 ^ p`, so
-`b₃ > 0` iff `p > 1`: the assembly must be *superlinear* in the bond count.
-`p = 1` is additive superposition and gives exactly zero; `p < 1` — which is
-where a concave law such as a logarithm sits — gives a negative cumulant.
-
-So the open question "why should the aggregator curve upward?" becomes the
-sharper and more answerable "**is the assembly law superlinear in the bond
-count, and why?**" That is a question about scaling, which the framework can in
-principle settle without reference to the measured sign. -/
-theorem b3Agg_pos_iff_exponent_gt_one (Φ : ℝ → ℝ) {g p : ℝ}
-    (hhom : Φ (3 * g) = (3:ℝ) ^ p * Φ g) (hpos : 0 < Φ g) :
-    0 < b3Agg Φ g ↔ 1 < p := by
-  rw [b3Agg_pos_iff_scale_gt_three Φ hhom hpos]
-  constructor
-  · intro h
-    have : (3:ℝ) ^ (1:ℝ) < (3:ℝ) ^ p := by rwa [Real.rpow_one]
-    exact (Real.rpow_lt_rpow_left_iff (by norm_num : (1:ℝ) < 3)).mp this
-  · intro h
-    have : (3:ℝ) ^ (1:ℝ) < (3:ℝ) ^ p :=
-      (Real.rpow_lt_rpow_left_iff (by norm_num : (1:ℝ) < 3)).mpr h
-    rwa [Real.rpow_one] at this
-
 end Homogeneity
 
 /-- **The fit statement, as a theorem rather than a caution.** For `g > 0` the

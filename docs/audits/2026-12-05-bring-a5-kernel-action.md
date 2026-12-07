@@ -83,7 +83,7 @@ integral matrices with the paper's labelling of S₅. The paper's homology basis
 
 `period_check.py` is rewritten with exact integers, fractions and mpmath (no numpy, no float64). The
 earlier float64 lines flagged on PR 12094 are gone. Outputs `out.txt` and `out_sign1.txt` regenerated.
-Not read in full yet: Kostant 0208048, Alekseev–Meinrenken 0308135, Dąbrowski et al. 0411609.
+Kostant 0208048, Alekseev–Meinrenken 0308135 and Dąbrowski et al. 0411609 have since been read in full; see the verification section of `2026-12-05-dirac-induced-characters.md`.
 
 ## Follow-up: the S₅-odd action (one parity bit?) — preregistration
 

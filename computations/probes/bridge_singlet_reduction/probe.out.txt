@@ -1,0 +1,96 @@
+300
+600
+900
+1200
+1500
+1800
+2100
+2400
+{
+ "AME": {
+  "8": "-0.09184",
+  "12": "7.2747",
+  "16": "14.437",
+  "20": "19.167"
+ },
+ "primary": {
+  "S0": {
+   "8": "4.3866",
+   "12": "12.882",
+   "16": "37.03",
+   "20": "40.72"
+  },
+  "B1": {
+   "8": "0.41652",
+   "12": "5.5032",
+   "16": "28.293",
+   "20": "35.292"
+  },
+  "B2": {
+   "8": "-0.29544",
+   "12": "5.5032",
+   "16": "28.293",
+   "20": "35.292"
+  },
+  "B3": {
+   "8": "-0.85654",
+   "12": "2.2452",
+   "16": "19.517",
+   "20": "21.466"
+  }
+ },
+ "criteria": {
+  "S0": {
+   "8Be_within_1.5": false,
+   "12C_16O_20Ne_within": false,
+   "B_4He": "20.1673"
+  },
+  "B1": {
+   "8Be_within_1.5": true,
+   "12C_16O_20Ne_within": false,
+   "B_4He": "20.1673"
+  },
+  "B2": {
+   "8Be_within_1.5": true,
+   "12C_16O_20Ne_within": false,
+   "B_4He": "20.1673"
+  },
+  "B3": {
+   "8Be_within_1.5": true,
+   "12C_16O_20Ne_within": false,
+   "B_4He": "20.1673"
+  }
+ },
+ "secondary": {
+  "S0": {
+   "N": 2548,
+   "mean_pct": "6.41175",
+   "median_pct": "5.44432",
+   "weighted_pct": "4.55602",
+   "4He_err_pct": "-28.727"
+  },
+  "B1": {
+   "N": 2548,
+   "mean_pct": "8.10467",
+   "median_pct": "6.96078",
+   "weighted_pct": "6.07204",
+   "4He_err_pct": "-28.727"
+  },
+  "B2": {
+   "N": 2548,
+   "mean_pct": "8.11518",
+   "median_pct": "6.96078",
+   "weighted_pct": "6.07255",
+   "4He_err_pct": "-28.727"
+  },
+  "B3": {
+   "N": 2548,
+   "mean_pct": "28.5431",
+   "median_pct": "28.8248",
+   "weighted_pct": "28.7315",
+   "4He_err_pct": "-28.727"
+  }
+ }
+}
+✓ Witness: bridge-singlet-reduction.witness.json  (1 assertions, all passed)
+/home/user/qou/computations/probes/bridge_singlet_reduction/bridge-singlet-reduction.witness.json

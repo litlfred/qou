@@ -1,0 +1,28 @@
+{
+ "L3": {
+  "R": "3/4",
+  "V(3/2)": "0",
+  "V'(3/2)": "0",
+  "contact_is_2R": true,
+  "V'(1.4)<0": true
+ },
+ "L4": {
+  "lambda_fm": "1.41382",
+  "R_N_fm": "1.06036",
+  "rms_uniform_ball_fm": "0.821353",
+  "vs_0.841_pct": "-2.32"
+ },
+ "L5": {
+  "family_size_distinct": 391,
+  "within_1.7pct_of_3/2": 7,
+  "fraction": "0.0179"
+ },
+ "checks": {
+  "L1_L2_theorem_cited": true,
+  "L3_V_and_Vprime_vanish_at_contact": true,
+  "L4_within_5pct_proton": true,
+  "L5_ge_10pct": false
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

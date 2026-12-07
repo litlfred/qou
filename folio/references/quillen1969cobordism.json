@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "quillen1969cobordism",
+  "type": "article-journal",
+  "title": "On the formal group laws of unoriented and complex cobordism theory",
+  "author": [
+    {
+      "family": "Quillen",
+      "given": "Daniel"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1969
+      ]
+    ]
+  },
+  "container-title": "Bulletin of the American Mathematical Society",
+  "volume": "75",
+  "page": "1293-1298",
+  "DOI": "10.1090/S0002-9904-1969-12401-8",
+  "URL": "https://www.ams.org/journals/bull/1969-75-06/S0002-9904-1969-12401-8/S0002-9904-1969-12401-8.pdf",
+  "note": "Light-ingest 2026-12-06: open access (AMS Bulletin archive). Theorem 2: the formal group law of complex cobordism is universal, so the Lazard ring is the coefficient ring of MU. Not to be confused with quillen1969 (Rational homotopy theory, Annals). Not downloaded into library/."
+}

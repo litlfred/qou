@@ -148,5 +148,7 @@
   "Q2_needed_c_k4_d32_is_e3_over_2": true,
   "Q3_at_most_one_hit_k4": true,
   "Q4_at_most_one_hit_k3": true
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

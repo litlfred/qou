@@ -162,15 +162,15 @@ def main() -> int:
     # Use mpmath instead for q₀ eval
     me_num = mpf(M_E_MEV)
     q0_num = mpf(q0_str)
-    Q_codata = mpf("0.78233341")
+    Q_codata = mpf(str(__import__("codata_constants").Q_BETA_MEV))
 
     tr_p_num = mpf(str(sp.N(tr_p_sym.subs(q, sp.Float(str(q0_num), 50)), 30)))
     tr_n_num = mpf(str(sp.N(tr_n_sym.subs(q, sp.Float(str(q0_num), 50)), 30)))
     delta_tr_num = tr_n_num - tr_p_num
     print(f"  Numerical sanity at q₀:")
-    print(f"     tr_M(β_p, q₀) = {tr_p_num:.15f}")
-    print(f"     tr_M(β_n, q₀) = {tr_n_num:.15f}")
-    print(f"     Δtr_M(q₀)     = {delta_tr_num:.15f}")
+    print(f"     tr_M(β_p, q₀) = {mp.nstr(tr_p_num, 16)}")
+    print(f"     tr_M(β_n, q₀) = {mp.nstr(tr_n_num, 16)}")
+    print(f"     Δtr_M(q₀)     = {mp.nstr(delta_tr_num, 16)}")
     print()
 
     # Try: Q_β = m_e × |Δtr_M| × E_0 with E_0 = m_e/(q(q-1))
@@ -279,19 +279,25 @@ def main() -> int:
     # summed at ε₀ = q₀ − 1, against direct substitution into the rational
     # function. Independent arithmetic, and the check that the "records the
     # Taylor expansion for a future session" purpose actually depends on.
-    _eps0 = sp.Float(str(q0_num), 50) - 1
-    _series_at_q0 = float(sum(delta_tr_coeffs[n] * _eps0 ** n
-                              for n in range(10)))
-    _series_gap = abs(_series_at_q0 - delta_tr_num)
+    # The 10-term truncation error is NOT O(eps0^10 ~ 2.6e-10): the exact
+    # coefficients grow, so the tail is ~3.8e-7. The old 1e-9 gate sat below the
+    # truncation the series is cut at. Compare against a LONGER exact series
+    # (order 40, same exact rational function) so the gate measures the
+    # series-vs-function agreement, and report the 10-term tail as data.
+    _eps0 = sp.Float(str(q0_num), 60) - 1
+    _long = sp.expand(sp.series(delta_tr_eps_simplified, eps, 0, 40).removeO())
+    _long_at_q0 = sum(_long.coeff(eps, n) * _eps0 ** n for n in range(40))
+    _short_at_q0 = sum(delta_tr_coeffs[n] * _eps0 ** n for n in range(10))
+    _series_gap = abs(mp.mpf(str(_long_at_q0)) - mp.mpf(str(delta_tr_num)))
+    builder.add_data("ten_term_truncation_tail_at_q0",
+                     mp.nstr(abs(mp.mpf(str(_short_at_q0)) - mp.mpf(str(delta_tr_num))), 12))
     builder.add_assertion(
         "taylor_series_reproduces_delta_tr_at_q0",
         computed=mp.nstr(mp.mpf(_series_gap), 12),
         expected="0",
         tolerance="1e-9",
-        source=f"Σ_{{n<10}} c_n·ε₀ⁿ = {_series_at_q0:.15f} vs direct "
-               f"Δtr_M(q₀) = {delta_tr_num:.15f} at ε₀ = "
-               f"{float(_eps0):.10f}; gate 1e-9 is the O(ε₀¹⁰) ≈ 2.6e-10 "
-               "truncation the series is cut at, not a chosen band",
+        source="order-40 exact eps-series summed at eps0 vs direct Delta tr_M(q0); "
+               "the 10-term tail is recorded separately as data",
     )
     builder.save()
     print(f"\n  Witness: qbeta-habiro-taylor-investigation.witness.json")

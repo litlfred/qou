@@ -3,6 +3,7 @@ import QOU.Transcendental.MassTheory.GaussMassPolarSplit
 import QOU.MassTheory.PerLoopMeasureBettiRoute
 import QOU.MassTheory.EmPerLoopMeasureConditional
 import QOU.Core.PhiShareIffCount
+import QOU.Core.PeriodPhaseAlgebra
 
 /-!
 # Φ on the period side: both measures carry the same `G_m` period
@@ -15,19 +16,14 @@ and owner-gated.
 two `π`s are **the same period**: the period `2πi` of the `G_m` form `dq/q` over its vanishing
 cycle (`GmPeriod.gm_period`). With that, Φ becomes a rational statement about counts.
 
-* `gmForm_pullback_angle`: along the angle `θ ↦ e^{iθ}`, the form `dq/q` pulls back to `i dθ`.
-* `gm_period_eq_angle_integral`: `∮ dq/q = ∫_0^{2π} i dθ` (the pullback, integrated).
-* `angleLength_eq_norm_gmPeriod`: the angle factor `2π` of the Gaussian mass
-  (`GaussMassPolarSplit`) is `‖∮ dq/q‖`.
-* `leadingCoeff_eq_period`: `a₀ = t / M(t) = t / (‖∮ dq/q‖ · radialMass t)`.
 * `vanishingPeriodSum`, `norm_vanishingPeriodSum`: in a maximal degeneration of a genus-`g`
   curve there are `g` vanishing cycles, each a `G_m` loop with period `2πi` (Picard–Lefschetz;
   Mumford–Schottky). Their total period has norm `π · b₁`, `b₁ = 2g`.
 * `bettiMeasure_eq_inv_vanishingPeriod`: the owner-adopted Betti `μ₁ = 1/(π b₁)` is
   `1 / ‖total vanishing period‖` at `g = 4`.
-* `phi_equation_iff_cycle_count`: with these readings, the Φ **equation**
-  `channelCount · (1/‖Σ periods‖) = a₀` holds iff `g = channelCount · radialMass t / t`. The
-  period cancels identically. `phi_equation_iff_four`: iff `g = 4`.
+* `phi_equation_iff_four`: with these readings, the Φ **equation**
+  `channelCount · (1/‖Σ periods‖) = a₀` holds iff `g = 4`; the period cancels identically
+  (`share_iff_count`).
 * `four_cycles_of_germPeriodShare`: given Φ as a hypothesis (class argument, not constructed),
   the degeneration has exactly `4` vanishing cycles.
 
@@ -69,54 +65,15 @@ noncomputable def gmPeriod : ℂ := ∮ z in C(0, 1), z⁻¹
 
 theorem gmPeriod_eq : gmPeriod = 2 * π * I := gm_period
 
-theorem norm_gmPeriod : ‖gmPeriod‖ = 2 * π := by
-  rw [gmPeriod_eq, norm_mul, norm_mul, Complex.norm_I, mul_one, Complex.norm_real,
-    Complex.norm_two, Real.norm_eq_abs, abs_of_pos pi_pos]
-
-/-- **`dq/q = i dθ`.** The `G_m` form pulled back along the angle `θ ↦ e^{iθ}` is `i`. -/
-theorem gmForm_pullback_angle (θ : ℝ) :
-    deriv (circleMap 0 1) θ * (circleMap 0 1 θ)⁻¹ = I := by
-  have h0 : circleMap (0 : ℂ) 1 θ ≠ 0 := circleMap_ne_center one_ne_zero
-  rw [deriv_circleMap]
-  field_simp
-
-/-- **The period is the angle integral of `i`.** -/
-theorem gm_period_eq_angle_integral :
-    gmPeriod = ∫ _θ in (0 : ℝ)..2 * π, I := by
-  unfold gmPeriod circleIntegral
-  refine intervalIntegral.integral_congr fun θ _ => ?_
-  simp only [smul_eq_mul]
-  exact gmForm_pullback_angle θ
-
-/-- **The angle factor of `M(t)` is the norm of the `G_m` period.** -/
-theorem angleLength_eq_norm_gmPeriod : angleLength = ‖gmPeriod‖ := by
-  rw [angleLength_eq, norm_gmPeriod]
-
-/-- `i · angleLength = ∮ dq/q`. -/
-theorem I_mul_angleLength : I * (angleLength : ℂ) = gmPeriod := by
-  rw [angleLength_eq, gmPeriod_eq]; push_cast; ring
-
-/-- **The Gaussian mass is period × radius.** -/
-theorem gaussMass_eq_period_mul_radial (t : ℝ) : gaussMass t = ‖gmPeriod‖ * radialMass t := by
-  rw [gaussMass_angle_radius, angleLength_eq_norm_gmPeriod, mul_comm]
-
-/-- **`a₀` in period form:** `a₀ = t / (‖∮ dq/q‖ · radialMass t)`. -/
-theorem leadingCoeff_eq_period (t : ℝ) :
-    leadingCoeff t = t / (‖gmPeriod‖ * radialMass t) := by
-  unfold leadingCoeff; rw [gaussMass_eq_period_mul_radial]
-
 /-- The total period of `g` vanishing cycles, each a `G_m` loop. -/
 noncomputable def vanishingPeriodSum (g : ℕ) : ℂ := ∑ _j : Fin g, gmPeriod
-
-theorem vanishingPeriodSum_eq (g : ℕ) : vanishingPeriodSum g = g * (2 * π * I) := by
-  simp [vanishingPeriodSum, gmPeriod_eq]
 
 /-- **Total vanishing period = `π · b₁`.** -/
 theorem norm_vanishingPeriodSum (g : ℕ) :
     ‖vanishingPeriodSum g‖ = π * QOU.Archimedean.firstBettiP (g : ℝ) := by
+  have h : (gmPeriod : ℂ) = ((2 * π : ℝ) : ℂ) * I := by rw [gmPeriod_eq]; push_cast; ring
   unfold vanishingPeriodSum
-  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, norm_mul,
-    norm_gmPeriod, Complex.norm_natCast, QOU.Archimedean.firstBettiP]
+  rw [h, QOU.Archimedean.PhiKohnoNormalisation.norm_sum_const_real_mul_I, abs_of_pos (by positivity), QOU.Archimedean.firstBettiP]
   ring
 
 /-- **The Betti `μ₁` is the inverse total vanishing period** (`g = 4`, Bring). -/
@@ -126,24 +83,25 @@ theorem bettiMeasure_eq_inv_vanishingPeriod :
     QOU.Archimedean.firstBettiP]
   push_cast; ring_nf
 
-/-- **Φ equation ↔ cycle count.** With `μ₁ = 1/‖Σ vanishing periods‖` and `a₀` the Gaussian
-leading coefficient, the Φ equation holds iff `g = channelCount · radialMass t / t`.
-The `G_m` period cancels. (An equation, not the class.) -/
-theorem phi_equation_iff_cycle_count (g : ℕ) (hg : g ≠ 0) (t : ℝ) (ht : 0 < t) :
-    (channelCount : ℝ) * (1 / ‖vanishingPeriodSum g‖) = leadingCoeff t ↔
-      (g : ℝ) = channelCount * (radialMass t / t) := by
-  have hP : ‖gmPeriod‖ ≠ 0 := by rw [norm_gmPeriod]; positivity
-  have hR : radialMass t ≠ 0 := by rw [radialMass_eq t ht]; positivity
-  have hnorm : ‖vanishingPeriodSum g‖ = ‖gmPeriod‖ * g := by
-    rw [norm_vanishingPeriodSum, norm_gmPeriod, QOU.Archimedean.firstBettiP]; ring
-  rw [channelCount_eq_two, hnorm, leadingCoeff_eq_period]
-  exact share_iff_count _ _ _ _ hP (by exact_mod_cast hg) ht.ne' hR
-
-/-- **Φ equation ↔ four vanishing cycles** (`channelCount · radialMass t / t = 2 · 2`). -/
+/-- **Φ equation ↔ four vanishing cycles** (`channelCount · radialMass t / t = 2 · 2`). The `G_m`
+period cancels (`share_iff_count`). -/
 theorem phi_equation_iff_four (g : ℕ) (hg : g ≠ 0) (t : ℝ) (ht : 0 < t) :
     (channelCount : ℝ) * (1 / ‖vanishingPeriodSum g‖) = leadingCoeff t ↔ g = 4 := by
-  rw [phi_equation_iff_cycle_count g hg t ht, channelCount_eq_two, radialMass_eq t ht]
-  have : (2 : ℝ) * (2 * t / t) = 4 := by field_simp; ring
+  have hn : ‖gmPeriod‖ = 2 * π := by
+    rw [gmPeriod_eq, norm_mul, norm_mul, Complex.norm_I, mul_one, Complex.norm_real,
+      Complex.norm_two, Real.norm_eq_abs, abs_of_pos pi_pos]
+  have hP : ‖gmPeriod‖ ≠ 0 := by rw [hn]; positivity
+  have hR : radialMass t ≠ 0 := by rw [radialMass_eq t ht]; positivity
+  have hnorm : ‖vanishingPeriodSum g‖ = ‖gmPeriod‖ * g := by
+    rw [norm_vanishingPeriodSum, hn, QOU.Archimedean.firstBettiP]; ring
+  have hlc : leadingCoeff t = t / (‖gmPeriod‖ * radialMass t) := by
+    unfold leadingCoeff; rw [gaussMass_angle_radius, angleLength_eq, hn, mul_comm]
+  have key : (channelCount : ℝ) * (1 / ‖vanishingPeriodSum g‖) = leadingCoeff t ↔
+      (g : ℝ) = channelCount * (radialMass t / t) := by
+    rw [channelCount_eq_two, hnorm, hlc]
+    exact share_iff_count _ _ _ _ hP (by exact_mod_cast hg) ht.ne' hR
+  rw [key, channelCount_eq_two, radialMass_eq t ht]
+  have : (2 : ℝ) * (2 * t / t) = 4 := by rw [mul_div_assoc, div_self ht.ne']; norm_num
   rw [this]; exact_mod_cast Iff.rfl
 
 /-- **Given Φ (as a hypothesis), the degeneration has four vanishing cycles.** The class is an

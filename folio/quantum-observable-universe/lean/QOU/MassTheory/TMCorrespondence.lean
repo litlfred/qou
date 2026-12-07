@@ -44,7 +44,7 @@ open Matrix
 abbrev StateVec := Fin 2 → R_t
 
 /-- Construct a state vector from crossing and identity coefficients. -/
-noncomputable def mkState (a b : R_t) : StateVec :=
+def mkState (a b : R_t) : StateVec :=
   ![a, b]
 
 /-- The initial state vector `(1, 0)ᵀ`: a bare generator σ_i with
@@ -54,10 +54,10 @@ noncomputable def initialState : StateVec :=
   mkState 1 0
 
 /-- Extract the σ-coefficient (crossing coefficient) from a state. -/
-noncomputable def sigmaCoeff (v : StateVec) : R_t := v 0
+def sigmaCoeff (v : StateVec) : R_t := v 0
 
 /-- Extract the 𝟏-coefficient (identity coefficient) from a state. -/
-noncomputable def identCoeff (v : StateVec) : R_t := v 1
+def identCoeff (v : StateVec) : R_t := v 1
 
 -- ════════════════════════════════════════════════════════════════
 -- §2  The Hecke multiplication rule

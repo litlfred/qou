@@ -1,10 +1,13 @@
 """Decompose the per-state Q_beta base by E0 form. See PREREGISTRATION.md."""
+from qou_substrate.witness import _mpf_strict_json_default
 import json, pathlib, sys
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import q0_stamped  # noqa: E402
 R = pathlib.Path(__file__).resolve().parents[3]
 for p in ("computations", "computations/qbeta", "computations/substrate", "tools/qou-substrate/python"):
     sys.path.insert(0, str(R / p))
 from mpmath import mp, mpf
-mp.dps = 60
+set_compute_dps(60)
 import master_atlas_jacobian_80dps as M
 import qbeta_e0 as E
 import qou_substrate.constants as C
@@ -35,5 +38,5 @@ out["P1_E0_spread_ok"] = bool(forms["order_zero"]/canon > mpf("0.9"))
 # P2: an E0 form "reaches" the target iff its own base lands within 1 % of Q_codata (F_required ~ 1).
 # (First draft compared F_required values against each other, a wrong metric; disclosed in the audit.)
 out["P2_none_within_1pct"] = all(abs(QCOD/(per*eps*v)-1) > mpf("0.01") for v in forms.values())
-print(json.dumps(out, indent=1))
-(pathlib.Path(__file__).parent/"excess-decomposition.witness.json").write_text(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+(pathlib.Path(__file__).parent/"excess-decomposition.witness.json").write_text(json.dumps(q0_stamped(out, 'proton'), indent=1, default=_mpf_strict_json_default))

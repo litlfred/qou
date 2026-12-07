@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chen-chew2017",
+  "type": "article-journal",
+  "title": "Numerical Electromagnetic Frequency Domain Analysis with Discrete Exterior Calculus",
+  "author": [
+    {
+      "family": "Chen",
+      "given": "Shu"
+    },
+    {
+      "family": "Chew",
+      "given": "Weng Cho"
+    }
+  ],
+  "container-title": "Journal of Computational Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.jcp.2017.08.068",
+  "URL": "https://doi.org/10.1016/j.jcp.2017.08.068",
+  "note": "arXiv:1704.05145 (submitted 2017-04-17). Discrete exterior calculus (DEC) applied to frequency-domain Maxwell: primal/dual cell complexes, Hodge star on Delaunay/Voronoi pairs. Area tag: Coulomb / bond length / geometry (capacitor thread). UNVERIFIED: journal name inferred from the DOI prefix 10.1016/j.jcp, volume and pages not checked. ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached, licence not stated there; journal copy is Elsevier subscription. Light ingest (owner 2026-12-04): citation only, no full text in public qou."
+}

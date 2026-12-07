@@ -18,6 +18,7 @@
       "codata_2022_source",
       "codata_constants",
       "derived_masses",
+      "exact_algebraic",
       "experimental_constants",
       "m_p_substrate_identity_50dps",
       "meson_em_sinh_closed_form",
@@ -30,7 +31,9 @@
       "two_term_qtrace_weighting",
       "witness_base"
     ],
-    "unresolved_imports": [],
+    "unresolved_imports": [
+      "flint"
+    ],
     "per_entry_point": {
       "binding_K_direct": {
         "description": "per-isotope binding",
@@ -52,9 +55,21 @@
       },
       "per_observable_100x_status": {
         "description": "the L2 dashboard \u2014 all seven scored observables",
-        "modules": 15,
-        "unresolved": [],
-        "untraceable": []
+        "modules": 16,
+        "unresolved": [
+          "flint"
+        ],
+        "untraceable": [
+          {
+            "module": "exact_algebraic",
+            "line": 336,
+            "value": 137,
+            "assigned_to": "T",
+            "class": "UNTRACEABLE",
+            "verdict": null,
+            "source": "T = 137 + mp.mpf(2) / (3 * mp.pi)"
+          }
+        ]
       },
       "qbeta_t4_stokes3_crux_probe": {
         "description": "theta channel \u2014 the T4 inversion",
@@ -93,13 +108,22 @@
       }
     },
     "counts": {
-      "modules": 18,
-      "unresolved_imports": 0,
+      "modules": 19,
+      "unresolved_imports": 1,
       "unit_or_structural_floats": 28,
       "adjudicated_legit": 0,
-      "untraceable": 3
+      "untraceable": 4
     },
     "untraceable": [
+      {
+        "module": "exact_algebraic",
+        "line": 336,
+        "value": 137,
+        "assigned_to": "T",
+        "class": "UNTRACEABLE",
+        "verdict": null,
+        "source": "T = 137 + mp.mpf(2) / (3 * mp.pi)"
+      },
       {
         "adjudicated_free": "A_omega = 3 is the GGM literature value of a Stokes datum, imported rather than derived. QOU/QBeta/AfreeThetaConstraint.lean proves (sorry-free) that the T4/T5 channel has two anchor equations in three unknowns, so A_omega is a genuine free parameter pinned only by a one-sided A >= 2.05; ratio_attained constructs an admissible A for every target ratio. It is NOT a rep dimension, group order, exponent or index, so the small-int whitelist must not wave it through.",
         "module": "qbeta_t4_stokes3_crux_probe",
@@ -132,11 +156,11 @@
     "adjudicated": []
   },
   "scriptFile": "no_free_parameter_certificate.py",
-  "scriptHash": "3c6b46da0fb6",
-  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
-  "commitSha": "9b22d2a1a77b502c32fe7eab5f904669f6c0d7f2",
+  "scriptHash": "6f926bb1a47c",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "commitSha": "cd5c338782a6471cda22c6915341cbbc469e31a9",
   "engine": "python",
-  "computedAt": "2026-12-04T09:35:30.711804+00:00",
+  "computedAt": "2026-12-06T14:54:49.099106+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

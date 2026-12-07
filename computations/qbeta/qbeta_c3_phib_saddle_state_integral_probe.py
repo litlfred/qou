@@ -2,6 +2,7 @@
 """qbeta_c3_phib_saddle_state_integral_probe.py
 
 "Build it": the Φ_b state-integral saddle evaluated at the substrate, to test
+[superseded 2026-12-06: at the live CODATA 2022 pins S has no sign flip; see PR 12428]
 whether it reproduces the c₃ bar-odd S sign-flip (owner: "the state-integral
 saddle gives the exact u(q₀) map — the wall"). Follows #3654 (the finite-b
 i·t·κ₁ scale) and the merged #3636 (S's hypersensitivity is a 1/u³ ladder
@@ -58,7 +59,11 @@ set_compute_dps()
 with mp.workdps(50):
     VOL41 = +(2 * mp.clsin(2, mp.pi / 3))
     KAPPA1 = +(11 * mp.sqrt(3) * mp.pi / 108)
-S_TARGET = {"proton": mp.mpf("-0.03945936"), "muon": mp.mpf("0.00968298")}
+# S = c_3 + Vol(4_1), with c_3 re-extracted at the live (CODATA 2022) Q_beta and
+# the live anchors (derived, not typed; the old literals were the CODATA-2018 values).
+from qbeta_utils import c3_extracted_at_q  # noqa: E402
+S_TARGET = {"proton": +(c3_extracted_at_q(q_at(50)) + VOL41),
+            "muon": +(c3_extracted_at_q(q_muon_at(50)) + VOL41)}
 
 
 def main() -> int:
@@ -88,33 +93,33 @@ def main() -> int:
     deficit_anchor_blind = abs(deficits["proton"] - deficits["muon"]) < mp.mpf("1e-6")
 
     print("\n ⇒ Im 𝔙(real m)=0 exactly at both anchors; deficit + finite-b are SMOOTH + ANCHOR-BLIND.")
-    print("   The state integral supplies the S SCALE (deficit 0.0094 ≈ |S(muon)|; finite-b 0.058)")
-    print("   but NO anchor-dependence ⇒ CONFIRMS no physical singular map; the S sign-flip is the")
-    print("   1/u³ ladder-representation artifact (merged #3636), not a term in 𝔙. Route 1: the")
-    print("   saddle does NOT give the sign-flip — because the sign-flip is not physical.")
+    print(f"   Handles: deficit {mp.nstr(deficits['proton'],4)}, finite-b {mp.nstr(mp.mpf(rows[0]['finite_b_im']),4)}; "
+          f"S(proton)={mp.nstr(S_TARGET['proton'],4)}, S(muon)={mp.nstr(S_TARGET['muon'],4)} (live pins).")
+    print("   NO anchor-dependence in the handles; S has the same sign at both anchors, so there is no flip to source.")
 
     wb = WitnessBuilder("qbeta-c3-phib-saddle-state-integral", engine="mpmath")
+    _sp, _sm = S_TARGET["proton"], S_TARGET["muon"]
+    _def = deficits["proton"]
+    _fb = rows[0]["finite_b_im"]
     wb.set_description(
-        "Owner-directed 'build it': the Φ_b state-integral SADDLE 𝔙(m) (= the "
-        "validated gluing Newton solve vol_of_m, Vol(4₁) to 4e-18) at the substrate "
-        "meridian m=q₀. Result: Re 𝔙=2.02048069 (volume deficit 0.00940 from complete "
-        "Vol(4₁) — the S(muon) scale), Im 𝔙=0 EXACTLY at both anchors (real m ⇒ CS=0, "
-        "amphichirality); finite-b adds i·t·κ₁=0.058 (imaginary, #3654). Both smooth + "
-        "anchor-blind. So the state integral supplies the S scale from two geometric "
-        "handles (deficit, finite-b), no fit, but no anchor-dependence — CONFIRMING no "
-        "physical near-singular substrate→u map: S's sign-flip is the 1/u³ ladder artifact "
-        "(merged #3636), not a term in 𝔙. Route 1 closes: the saddle does NOT give the "
-        "sign-flip because it is not physical; a complex m=q₀+iε (the smooth ε) is needed "
-        "for nonzero saddle Im. Scope-(a); C14; no c_k wired; no fit."
+        "Owner-directed 'build it': the Phi_b state-integral SADDLE V(m) (= the "
+        "validated gluing Newton solve vol_of_m, Vol(4_1) to 4e-18) at the substrate "
+        f"meridian m=q0. Result: volume deficit {mp.nstr(_def, 6)} from the complete "
+        f"Vol(4_1), compared with S = c_3 + Vol(4_1) = {mp.nstr(_sp, 6)} (proton) and "
+        f"{mp.nstr(_sm, 6)} (muon) at the live CODATA 2022 pins; Im V=0 EXACTLY at both "
+        f"anchors (real m => CS=0, amphichirality); finite-b adds i*t*kappa1 = "
+        f"{mp.nstr(mp.mpf(_fb), 4)} (imaginary). Both handles are smooth + anchor-blind, "
+        "so the state integral carries no anchor-dependence. At the live pins S has the "
+        "same sign at both anchors (no sign flip; the old flip was a CODATA-2018 c_3 "
+        "artifact, withdrawn in PR 12428). Scope-(a); C14; no c_k wired; no fit."
     )
     wb.set_content_block("conj:im-q-physical-role")
     wb.add_data("saddle", rows)
     wb.add_data("conclusion", {
         "im_V_real_m_zero_both_anchors": bool(im_all_zero),
         "deficit_anchor_blind": bool(deficit_anchor_blind),
-        "S_scale_reproduced": "deficit 0.0094 ~ |S(muon)|; finite-b 0.058 ~ |S| (no fit)",
-        "verdict": "state integral is smooth+anchor-blind => confirms no physical singular map; "
-                   "S sign-flip is the 1/u^3 ladder artifact (#3636), not a term in V"})
+        "S_vs_handles": f"deficit {mp.nstr(_def, 4)}, finite-b {mp.nstr(mp.mpf(_fb), 4)}, S(proton) {mp.nstr(_sp, 4)}, S(muon) {mp.nstr(_sm, 4)} (live pins, no fit)",
+        "verdict": "state integral is smooth + anchor-blind; it supplies no anchor-dependence of S"})
     wb.add_assertion("saddle_Im_zero_at_real_meridian",
                      computed=1.0 if im_all_zero else 0.0, expected=1.0, tolerance=0.5,
                      source="Im V(m=q0 real)=0 exactly at both anchors (real meridian => CS=0, amphichirality)")
@@ -123,7 +128,7 @@ def main() -> int:
                      source="volume deficit identical at both anchors (m=q0 differ ~1e-8); state integral supplies S scale but no anchor-dependence => sign-flip is the 1/u^3 ladder artifact not physics")
     wb.save()
     print("\n  RESULT: state-integral saddle Im=0 (real m) + finite-b 0.058, both smooth/anchor-blind")
-    print("          ⇒ CONFIRMS the 1/u³ picture: the sign-flip is representational, not physical.")
+    print("          ⇒ the handles carry no anchor-dependence; S shows no sign flip at the live pins.")
     return 0
 
 

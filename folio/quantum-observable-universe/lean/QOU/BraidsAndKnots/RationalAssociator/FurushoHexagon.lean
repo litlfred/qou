@@ -325,7 +325,7 @@ local notation "𝕏" => FreeAlgebra.ι ℚ (0 : Fin 2)
 local notation "𝕐" => FreeAlgebra.ι ℚ (1 : Fin 2)
 
 /-- The substitution `Yᵢ ↦ X_{g i}` from `ℚ⟨Y₁, Y₂, Y₃⟩` to `ℚ⟨X, Y⟩`. -/
-noncomputable def qmap (g : Fin 3 → Fin 2) : F3 →ₐ[ℚ] F2 :=
+def qmap (g : Fin 3 → Fin 2) : F3 →ₐ[ℚ] F2 :=
   FreeAlgebra.lift ℚ fun i => FreeAlgebra.ι ℚ (g i)
 
 /-- The substitution preserves word length, so it maps `FF3 m` into `FF m`. -/

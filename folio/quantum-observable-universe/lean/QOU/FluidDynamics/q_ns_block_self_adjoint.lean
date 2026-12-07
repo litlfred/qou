@@ -326,14 +326,14 @@ variable {K : Type*} [Field K] (q : Kˣ)
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 
 /-- Diagonal entry of `Lb r`: the coefficient of `X^n` in `Lb r (X^n)`. -/
-noncomputable def bdiag (r : ℕ) : ℕ → K
+def bdiag (r : ℕ) : ℕ → K
   | 0 => qi * (((q : K) + qi) * jk ((qi * qi) * (qi * qi)) (r + 1))
   | k + 1 => (((q : K) + qi) * jk ((qi * qi) * (qi * qi)) (r + 1) +
           jk (qi * qi) (k + 1) * (((q : K) * q) ^ k * ((q : K) * q * q))) *
         (qi * jk (qi * qi) (k + 2))
 
 /-- Off-diagonal entry of `Lb r`: the coefficient of `X^k` in `Lb r (X^{k+1})`. -/
-noncomputable def bsub (r k : ℕ) : K :=
+def bsub (r k : ℕ) : K :=
   (jk (qi * qi) (r + 1) + jk (qi * qi) (k + 1) * (((q : K) * q) ^ k * ((q : K) * q))) *
     (qi * jk (qi * qi) (k + 1))
 

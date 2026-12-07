@@ -1,4 +1,5 @@
 import QOU.Core.SpectralLISimple
+import QOU.Core.SpectralLIGeneric
 import MathlibExt.PrimePowerIndependence
 import MathlibExt.MertensEpsZero
 import QOU.Transcendental.Zeta.MertensForm
@@ -37,21 +38,21 @@ sequence of spectral parameters; Mathlib has no Laplacian on the modular surface
 `MaassSpectralLI` and `MaassSimpleSpectrum` (Cartier, Sarnak) are those predicates applied to
 the Maass spectral parameters, given as data. Proved: `SpectralLI.simpleSpectrum`
 (independence implies simplicity). On the geometric side, the norm of a hyperbolic element of
-`SL₂(ℤ)` depends only on its trace (`hypEigen_add_inv`), and only `√X + 1` traces give norm
-`≤ X` (`trace_le_of_hypNorm_le`): the length spectrum is very degenerate, which is the
+`SL₂(ℤ)` depends only on its trace (`QOU.Core.SpectralLIGeneric.hyp_add_inv`), and only `√X + 1` traces give norm
+`≤ X` (`QOU.Core.SpectralLIGeneric.trace_le_of_hyp_norm_le`): the length spectrum is very degenerate, which is the
 arithmetic multiplicity that separates `SL₂(ℤ)` from a generic surface.
 
 **Characteristic `p`.** `FrobeniusAnglesLI θ` says `π, θ₁, …, θ_g` are `ℚ`-linearly
 independent. Kowalski (2008) proved this for most curves in families with large monodromy;
 Mathlib has no moduli of curves over `𝔽_q`, so the theorem is cited in the remark
 `rem:rh-period-spectral-duality`, not stated here. Proved: the supersingular angle `π/2`
-carries a forced relation (`not_frobeniusAnglesLI_supersingular`), and a zero trace forces
+carries a forced relation (`QOU.Core.SpectralLIGeneric.not_linearIndependent_pair_half`), and a zero trace forces
 that angle (`frobeniusAngle_eq_pi_div_two`). The ring algebra of the trace formula is
 `MathlibExt.FrobeniusPowerSums`.
 
 Algebraic independence of the ordinates is not a standard conjecture and is not stated.
 
-Archimedean step: T2 `log_prime_linearIndependent_int` (exponential of a real logarithm).
+Archimedean step: T2 `log_prime_linearIndependent` (exponential of a real logarithm).
 Sorry-free. The named Props and the class `InghamLI` carry no instance.
 -/
 
@@ -61,28 +62,14 @@ open MertensConvolution MertensFunction QOU.Transcendental.Zeta.MertensForm
 
 /-! ## Geometric side: primes -/
 
-/-- **`log p` are `ℤ`-linearly independent.** If `Σ_{p ∈ s} a_p log p = 0` with integer `a_p`,
-exponentiate: `∏ p^{a_p} = 1` in `ℚ`, so every `a_p = 0` by unique factorisation. -/
-theorem log_prime_linearIndependent_int :
-    LinearIndependent ℤ (fun p : Nat.Primes => Real.log ((p : ℕ) : ℝ)) := by
-  rw [linearIndependent_iff']
-  intro s g hsum
-  apply MathlibExt.PrimePowerIndependence.primes_exponents_eq_zero_of_prod_eq_one s g
-  have hexp := congrArg Real.exp hsum
-  rw [Real.exp_sum, Real.exp_zero] at hexp
-  have hterm : ∀ p ∈ s, Real.exp (g p • Real.log ((p : ℕ) : ℝ)) = ((p : ℕ) : ℝ) ^ g p := by
-    intro p _
-    have hp : (0 : ℝ) < ((p : ℕ) : ℝ) := by exact_mod_cast p.2.pos
-    rw [zsmul_eq_mul, mul_comm, ← Real.rpow_def_of_pos hp, Real.rpow_intCast]
-  rw [Finset.prod_congr rfl hterm] at hexp
-  have hq : ((∏ p ∈ s, ((p : ℕ) : ℚ) ^ g p : ℚ) : ℝ) = ((1 : ℚ) : ℝ) := by
-    push_cast; exact hexp
-  exact_mod_cast hq
-
-/-- **`log p` are `ℚ`-linearly independent** (the geometric side of the explicit formula). -/
+/-- **`log p` are `ℚ`-linearly independent** (the geometric side of the explicit formula).
+Exponentiate a relation: `∏ p^{a_p} = 1` in `ℚ`, so every `a_p = 0` by unique factorisation. The
+argument is the generic `QOU.Core.SpectralLIGeneric.linearIndependent_rat_of_exp`, applied at
+`E = Real.exp`; this is the one archimedean statement of the module (`exp (log p) = p`). -/
 theorem log_prime_linearIndependent :
     LinearIndependent ℚ (fun p : Nat.Primes => Real.log ((p : ℕ) : ℝ)) :=
-  (LinearIndependent.iff_fractionRing ℤ ℚ).mp log_prime_linearIndependent_int
+  QOU.Core.SpectralLIGeneric.linearIndependent_rat_of_exp Real.exp Real.exp_zero Real.exp_add _
+    fun p => Real.exp_log (by exact_mod_cast p.2.pos)
 
 /-! ## Spectral side: zeros of `ζ` and of Dirichlet `L`-functions -/
 
@@ -177,30 +164,10 @@ noncomputable def hypEigen (t : ℝ) : ℝ := (t + Real.sqrt (t ^ 2 - 4)) / 2
 /-- The norm `N = λ²` of a hyperbolic class of trace `t`. -/
 noncomputable def hypNorm (t : ℝ) : ℝ := hypEigen t ^ 2
 
-/-- **The norm depends only on the trace**: `λ + λ⁻¹ = t` for `t ≥ 2`. -/
-theorem hypEigen_add_inv {t : ℝ} (ht : 2 ≤ t) : hypEigen t + (hypEigen t)⁻¹ = t := by
-  have hd : 0 ≤ t ^ 2 - 4 := by nlinarith
-  have hs := Real.mul_self_sqrt hd
-  have hpos : 0 < hypEigen t := by
-    unfold hypEigen; have := Real.sqrt_nonneg (t ^ 2 - 4); linarith
-  have hinv : (hypEigen t)⁻¹ = (t - Real.sqrt (t ^ 2 - 4)) / 2 := by
-    apply inv_eq_of_mul_eq_one_right
-    unfold hypEigen; nlinarith
-  rw [hinv]; unfold hypEigen; ring
-
-/-- **Few distinct norms.** For a trace `t ≥ 3`, `λ ≥ t - 1`, so norm `≤ X` forces
-`t ≤ √X + 1`: at most `√X + 1` traces, hence at most that many distinct lengths, give norm
-`≤ X`. -/
-theorem trace_le_of_hypNorm_le {t X : ℝ} (ht : 3 ≤ t) (h : hypNorm t ≤ X) :
-    t ≤ Real.sqrt X + 1 := by
-  have hd : (t - 2) ^ 2 ≤ t ^ 2 - 4 := by nlinarith
-  have hs : t - 2 ≤ Real.sqrt (t ^ 2 - 4) :=
-    (Real.le_sqrt (by linarith) (by nlinarith)).mpr hd
-  have hl : t - 1 ≤ hypEigen t := by unfold hypEigen; linarith
-  have hsq : (t - 1) ^ 2 ≤ X := by
-    unfold hypNorm at h; nlinarith
-  have := (Real.le_sqrt (by linarith) (le_trans (sq_nonneg _) hsq)).mpr hsq
-  linarith
+/- `hypEigen t ^ 2 = t ^ 2 - 4` under the square root, the input to the two generic
+statements `QOU.Core.SpectralLIGeneric.hyp_add_inv` (`λ + λ⁻¹ = t`, so the norm depends only on
+the trace) and `trace_le_of_hyp_norm_le` (norm `≤ X` forces `t ≤ √X + 1`), applied at
+`s = √(t² - 4)`, `r = √X`. -/
 
 /-! ## Characteristic `p` -/
 
@@ -215,14 +182,8 @@ theorem frobeniusAngle_eq_pi_div_two {θ : ℝ} (hθ : θ ∈ Set.Icc 0 Real.pi)
   Real.injOn_cos hθ ⟨by positivity, by linarith [Real.pi_pos]⟩
     (hcos.trans Real.cos_pi_div_two.symm)
 
-/-- **Supersingular forced relation.** The angle `π/2` is not independent of `π`:
-`1·π - 2·(π/2) = 0`. -/
-theorem not_frobeniusAnglesLI_supersingular : ¬ FrobeniusAnglesLI ![Real.pi / 2] := by
-  intro h
-  have h2 : LinearIndependent ℚ ![Real.pi, Real.pi / 2] := h
-  have := (LinearIndependent.pair_iff.mp h2) 1 (-2) (by
-    simp only [one_smul, neg_smul]; rw [show (2 : ℚ) • (Real.pi / 2) = Real.pi by
-      rw [Rat.smul_def]; push_cast; ring]; ring)
-  norm_num at this
+/- The supersingular angle `π/2` carries a forced relation: `FrobeniusAnglesLI ![π/2]` fails by
+`QOU.Core.SpectralLIGeneric.not_linearIndependent_pair_half` at `p = π`
+(`1·π - 2·(π/2) = 0`), since `π/2 = (1/2 : ℚ) • π`. -/
 
 end QOU.Transcendental.Zeta.SpectralLinearIndependence

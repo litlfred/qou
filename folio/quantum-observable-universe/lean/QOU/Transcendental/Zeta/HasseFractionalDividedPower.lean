@@ -165,6 +165,7 @@ theorem delta_one (n : ℕ) : delta n 1 = 1 / ((n : ℂ) + 1) := by
   rw [delta, ← h1]
   refine Finset.sum_congr rfl fun k _ => ?_
   have hk : ((k : ℂ) + 1) ≠ 0 := by norm_cast
+  beta_reduce
   rw [cpow_neg_one]; field_simp
 
 /-! ## The coefficient side and Ramanujan's master theorem -/
@@ -179,6 +180,7 @@ theorem delta_neg_nat (n m : ℕ) :
   · rw [delta, HasseNewton.d]
     push_cast
     refine Finset.sum_congr rfl fun k _ => ?_
+    beta_reduce
     rw [neg_neg, cpow_natCast]
   · have := congrArg (fun q : ℚ => (q : ℂ)) (HasseDividedPower.d_eq_stirlingSecond n m)
     simpa using this
@@ -195,7 +197,7 @@ theorem phiExt_natCast (n m : ℕ) : phiExt n m = (HasseNewton.d n m : ℂ) := b
 /-- **Ramanujan's master theorem, Hasse instance.** `F_n(t) = e^{−t}(1 − e^{−t})^n` has Taylor
 coefficients `φ_n(N)(−1)^N/N!` (formal side, `MathlibExt.HasseDividedPower.factorial_mul_coeff_F`), and its
 Mellin transform is `Γ(s) φ̃_n(−s)` for `Re s > 0`. Proved directly: `F_n` is a finite sum of
-exponentials (`kernel_expand`) and `∫ t^{s−1} e^{−(k+1)t} dt = Γ(s)(k+1)^{−s}`. -/
+exponentials (`newtonKernel_expand`) and `∫ t^{s−1} e^{−(k+1)t} dt = Γ(s)(k+1)^{−s}`. -/
 theorem ramanujan_hasse (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
     mellin (fun t => (kernel n t : ℂ)) s = Gamma s * phiExt n (-s) ∧
       ∀ N : ℕ, (N.factorial : ℚ) * PowerSeries.coeff N (HasseDividedPower.F n) =

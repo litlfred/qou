@@ -229,13 +229,13 @@ theorem eval_dual (d : Fin 2 → FreeAlgebra ℚ (Fin 2)) (a b : R) (p : FreeAlg
     abel
 
 /-- The point `x + ε`. -/
-noncomputable def xiD (x : ℚ) : DualNumber R := inl (algebraMap ℚ R x) + inr 1
+def xiD (x : ℚ) : DualNumber R := inl (algebraMap ℚ R x) + inr 1
 
 theorem commute_inl_xiD (x : ℚ) (a : R) : Commute (inl a : DualNumber R) (xiD x) := by
   ext <;> simp [xiD, Algebra.commutes]
 
 /-- Evaluation of a polynomial over `R` at `x + ε`. -/
-noncomputable def evD (x : ℚ) : R[X] →+* DualNumber R :=
+def evD (x : ℚ) : R[X] →+* DualNumber R :=
   eval₂RingHom' (inlHom R R) (xiD x) (commute_inl_xiD x)
 
 @[simp] theorem evD_C (x : ℚ) (a : R) : evD x (C a) = inl a := by simp [evD]
@@ -410,7 +410,7 @@ theorem goodAt_of_map (Λ : U4 N →ₐ[ℚ] DualNumber (U4 N)) (hΛ : ∀ i, Go
   | smul r p _ hp => rw [map_smul]; exact hp.smul r
 
 /-- The universal property of `U4 N` for a `DK4` family of `GoodAt 1` elements of `U4 N[ε]`. -/
-noncomputable def liftD (s : Fin 6 → DualNumber (U4 N))
+def liftD (s : Fin 6 → DualNumber (U4 N))
     (hdk : DK4 (s 0) (s 1) (s 2) (s 3) (s 4) (s 5)) (hs : ∀ i, GoodAt 1 (s i)) :
     U4 N →ₐ[ℚ] DualNumber (U4 N) :=
   lift N s hdk (fun w hw => eq_zero_of_goodAt (by
@@ -425,7 +425,7 @@ theorem goodAt_liftD (s : Fin 6 → DualNumber (U4 N)) (hdk) (hs : ∀ i, GoodAt
   goodAt_of_map _ (fun i => by rw [liftD_t]; exact hs i) hz
 
 /-- A `DK3` family of `GoodAt 1` elements, extended by zeros, as an algebra map. -/
-noncomputable def liftD3 (u v w : DualNumber (U4 N)) (h : DK3 u v w) (hu : GoodAt 1 u)
+def liftD3 (u v w : DualNumber (U4 N)) (h : DK3 u v w) (hu : GoodAt 1 u)
     (hv : GoodAt 1 v) (hw : GoodAt 1 w) : U4 N →ₐ[ℚ] DualNumber (U4 N) :=
   liftD ![u, v, 0, w, 0, 0] (by simpa using h.toDK4) (by
     intro i; fin_cases i <;> simp [hu, hv, hw, goodAt_zero])
@@ -452,11 +452,11 @@ section Flow
 variable {N : ℕ} {y : FreeAlgebra ℚ (Fin 2)}
 
 /-- `1 + ε·y(a, b)`. -/
-noncomputable def gam (y : FreeAlgebra ℚ (Fin 2)) (a b : U4 N) : DualNumber (U4 N) :=
+def gam (y : FreeAlgebra ℚ (Fin 2)) (a b : U4 N) : DualNumber (U4 N) :=
   1 + inr (eval a b y)
 
 /-- `γ(p, q) = 1 + ε·y(p₀, q₀)` on `U4 N[ε]`, `p₀` the constant part. -/
-noncomputable def gamD (y : FreeAlgebra ℚ (Fin 2)) (p q : DualNumber (U4 N)) :
+def gamD (y : FreeAlgebra ℚ (Fin 2)) (p q : DualNumber (U4 N)) :
     DualNumber (U4 N) :=
   gam y p.fst q.fst
 
@@ -481,7 +481,7 @@ theorem gam_mul (a b c d : U4 N) :
   one_add_inr_mul _ _
 
 /-- The unit `Ĥ(a, b)`, with inverse `Ĥ(b, a)` by (5.17). -/
-noncomputable def Hh (hy : GrtU4 N y) (a b : U4 N) (ha : a ∈ Fil N 1) (hb : b ∈ Fil N 1) :
+def Hh (hy : GrtU4 N y) (a b : U4 N) (ha : a ∈ Fil N 1) (hb : b ∈ Fil N 1) :
     (DualNumber (U4 N))ˣ where
   val := gam y a b
   inv := gam y b a
@@ -505,7 +505,7 @@ theorem Ly_add (y z w : FreeAlgebra ℚ (Fin 2)) : Ly y (z + w) = Ly y z + Ly y 
   rw [Ly, Ly, Ly, leibD_add, add_mul]; abel
 
 /-- `L_y` as a `ℚ`-linear map. -/
-noncomputable def LyL (y : FreeAlgebra ℚ (Fin 2)) :
+def LyL (y : FreeAlgebra ℚ (Fin 2)) :
     FreeAlgebra ℚ (Fin 2) →ₗ[ℚ] FreeAlgebra ℚ (Fin 2) where
   toFun := Ly y
   map_add' := Ly_add y
@@ -836,7 +836,7 @@ theorem dk3_neg {R : Type*} [Ring R] (a b : R) : DK3 a (-a - b) b :=
     by rw [show a + (-a - b) = -b by abel]; exact (Commute.refl _).neg_right⟩
 
 /-- A `DK3` family in `Fil N 1`, extended by zeros, as an endomorphism of `U4 N`. -/
-noncomputable def liftU3 (u v w : U4 N) (h : DK3 u v w) (hu : u ∈ Fil N 1) (hv : v ∈ Fil N 1)
+def liftU3 (u v w : U4 N) (h : DK3 u v w) (hu : u ∈ Fil N 1) (hv : v ∈ Fil N 1)
     (hw : w ∈ Fil N 1) : U4 N →ₐ[ℚ] U4 N :=
   lift N ![u, v, 0, w, 0, 0] (by simpa using h.toDK4)
     (word_eq_zero_of_Fil_one _ (by intro i; fin_cases i <;> simp [hu, hv, hw]))

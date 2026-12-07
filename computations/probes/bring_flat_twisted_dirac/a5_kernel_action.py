@@ -18,14 +18,13 @@ Pipeline:
 Env: N (theta truncation, default 7), DPS (default 30).
 """
 import itertools, os
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from fractions import Fraction as F
 from mpmath import mp, mpf, mpc, kleinj, findroot, pi, exp, sqrt, matrix, cos
 
 DPS = int(os.environ.get('DPS', '30'))
 NTR = int(os.environ.get('N', '7'))
-mp.dps = DPS
-
-# ---------------------------------------------------------------- 1. lattice, reflections
+set_compute_dps(DPS)  # ---------------------------------------------------------------- 1. lattice, reflections
 M = [[4,1,-1,1],[1,4,1,-1],[-1,1,4,1],[1,-1,1,4]]
 Mp = [[2,-1,1,-1],[-1,2,-1,1],[1,-1,2,-1],[-1,1,-1,2]]
 def mm(A, B): return [[sum(A[i][k]*B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]

@@ -1,5 +1,7 @@
+from qou_substrate.constants import Q_MP  # noqa: E402
 import mpmath as mp, itertools
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)
 def tableaux(shape):
     n = sum(shape); res = []
     def rec(rows, k):
@@ -40,7 +42,7 @@ def run(n, q, beta):
             num[k] += y*sum((rh*C*rh)[i, i] for i in range(d))
     return {k: v/(2*Z) for k, v in num.items()}
 for n in (3, 4):
-    for q in (mp.mpf('1.1099785827513808'), mp.mpf(2), mp.mpf(3)):
+    for q in (Q_MP, mp.mpf(2), mp.mpf(3)):
         LU1 = 1/(2*q**3*(q-1)); LU2 = (q**2+1)**2/(2*q**5*(q**4+1))
         for name, beta in (('ln q', mp.log(q)), ('2 ln q', 2*mp.log(q)), ('1', mp.mpf(1))):
             L = run(n, q, beta); s = sum(L.values())

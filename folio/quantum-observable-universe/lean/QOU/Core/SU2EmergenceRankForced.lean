@@ -65,6 +65,7 @@ realisation is assumed"; it does not close it.
 -/
 import QOU.StandardModel.su2_emergence_volume_determinant
 import BraidKnotOctonion.VolumeConstraintForcesFibreTwo
+import QOU.BraidsAndKnots.WeakDoubletRankNaturality
 
 namespace QOU
 
@@ -147,5 +148,20 @@ theorem no_three_dimensional_fundamental_in_one_fibre
     {N : ℕ} (hvol : exteriorSquareDim N = 1) : N ≠ 3 := by
   rw [(exteriorSquareDim_eq_one_iff N).mp hvol]
   decide
+
+/-- **`thm:su2-emergence`, conditional on rank-naturality** (`conj:fibre-rank-naturality`).
+
+The classical count `dim Λ²V = C(N,2)` is not categorical. If instead the channel ranks of the
+fibre braiding agree with those of a symmetry (`RankNaturality N s 1`, with antisymmetric rank `1`
+for `Λ²V ≅ 𝟙`), then `N = 2`, and the subgroup half is unchanged. The class is a hypothesis;
+no instance is asserted for the framework. -/
+theorem su2_emergence_of_rankNaturality
+    {N s : ℕ} [QOU.BraidsAndKnots.WeakDoublet.RankNaturality N s 1]
+    (G : Set (Matrix (Fin N) (Fin N) ℂ))
+    (h_dag : ∀ g ∈ G, g * star g = 1)
+    (h_det : ∀ g ∈ G, g.det = 1) :
+    N = 2 ∧ ∀ g ∈ G, g ∈ Matrix.specialUnitaryGroup (Fin N) ℂ :=
+  ⟨QOU.BraidsAndKnots.WeakDoublet.RankNaturality.dim_eq_two (s := s) (n := N) inferInstance,
+   fun g hg => mem_specialUnitary_of_unitary_of_det_one g (h_dag g hg) (h_det g hg)⟩
 
 end QOU

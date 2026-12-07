@@ -1,0 +1,5 @@
+C7 A4: classes 4, |G/G'| 3: linear x3, 1 irreps of total square 9; S*S = {12} x S (=> S^2 = 12 S: True), idempotent S/12; augmentation ideal dim 11, annihilator dim 1
+C7 D6: classes 6, |G/G'| 4: linear x4, 2 irreps of total square 8; S*S = {12} x S (=> S^2 = 12 S: True), idempotent S/12; augmentation ideal dim 11, annihilator dim 1
+C7 Z12: classes 12, |G/G'| 12: linear x12; S*S = {12} x S (=> S^2 = 12 S: True), idempotent S/12; augmentation ideal dim 11, annihilator dim 1
+C7 Z2xZ6: classes 12, |G/G'| 12: linear x12; S*S = {12} x S (=> S^2 = 12 S: True), idempotent S/12; augmentation ideal dim 11, annihilator dim 1
+C7 Dic3: classes 6, |G/G'| 4: linear x4, 2 irreps of total square 8; S*S = {12} x S (=> S^2 = 12 S: True), idempotent S/12; augmentation ideal dim 11, annihilator dim 1

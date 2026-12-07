@@ -39,5 +39,7 @@
  "E0_ratio_needed_alone": "0.824946909572",
  "E0_ratio_min_over_canonical": "0.921001564153",
  "P1_E0_spread_ok": true,
- "P2_none_within_1pct": true
+ "P2_none_within_1pct": true,
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

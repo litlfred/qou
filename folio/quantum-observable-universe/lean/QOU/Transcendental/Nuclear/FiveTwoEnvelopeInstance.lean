@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.FiveTwoRootLabelling
+import QOU.Nuclear.FiveTwoEnvelopeAlgebra
 import QOU.Transcendental.Nuclear.FiveTwoTransport
 import QOU.Transcendental.Nuclear.FiveTwoPairSaddle
 import QOU.Transcendental.QCalculus.ComplexDilogarithmInversion
@@ -86,18 +87,9 @@ theorem vSide_Ypair_snd {φ : ℝ} (h : Real.sin φ ≠ 0) : VSide (arcX φ) (Yp
 /-! ### 1b. `hA` and `hB` at the concrete labelling
 
 `logSumA_eq_log` / `logSumB_eq_neg_log` take eleven hypotheses each. Every one is
-now available: Vieta from `vieta_hv1/hv2/e3`, the four signs from
-`im_mul_Ypair_*` / `im_div_Ypair_*`, the `≠ 0`s from `VSide` (below), and the arc
-facts from `arcX_*`. This is the assembly. -/
-
-/-- `w ∈ notCut → 1 − w ≠ 0`. `notCut` excludes `w = 1` — that point has `Im = 0`
-and `Re = 1`, failing both disjuncts — so the nonvanishing `logSumA`/`logSumB`
-want comes free from `VSide`. -/
-theorem one_sub_ne_zero_of_mem_notCut {w : ℂ} (h : w ∈ notCut) : (1 : ℂ) - w ≠ 0 := by
-  intro hz
-  have hw : w = 1 := by linear_combination -hz
-  rw [hw] at h
-  rcases h with h | h <;> simp at h
+now available: Vieta from `vieta_hv1/hv2/e3` (commutative-ring statements, applied at
+`Ypair_vieta`), the four signs from `im_mul_Ypair_*` / `im_div_Ypair_*`, the `≠ 0`s
+from `VSide` (below), and the arc facts from `arcX_*`. This is the assembly. -/
 
 /-- **`hA` at the concrete labelling — and it needs NO off-collision hypothesis.**
 
@@ -115,11 +107,14 @@ theorem logSumA_concrete {φ : ℝ} (hsin : 0 < Real.sin φ)
   have hxim : 0 < (arcX φ).im := by rw [arcX_im]; exact hsin
   have hxre : (arcX φ).re = Real.cos φ := arcX_re φ
   have hsne : Real.sin φ ≠ 0 := ne_of_gt hsin
+  have hcx : 2 * ((Real.cos φ : ℝ) : ℂ) * arcX φ = arcX φ ^ 2 + 1 := by
+    rw [← hxre]; exact unitCircle_quadratic (arcX_normSq φ)
+  have hv := Ypair_vieta φ
   exact logSumA_eq_log (arcX_ne_zero φ)
     (one_sub_ne_zero_of_mem_notCut (vSide_Yreal hsne).hc₂)
     (one_sub_ne_zero_of_mem_notCut (vSide_Ypair_fst hsne).hc₂)
     (one_sub_ne_zero_of_mem_notCut (vSide_Ypair_snd hsne).hc₂)
-    (vieta_hv1 (arcX_normSq φ) hxre) (vieta_hv2 (arcX_normSq φ) hxre) (vieta_e3 φ)
+    (vieta_hv1 hcx hv.1) (vieta_hv2 hcx hv.1 hv.2.1) (vieta_e3 hv.2.1 hv.2.2)
     hxim (arcX_normSq φ) (realRootPath_pos φ) (realRootPath_lt_one φ)
     (im_mul_Ypair_snd_neg hxre hxim (arcX_normSq φ)).le
     (fun hb => (im_mul_Ypair_fst_neg
@@ -135,11 +130,14 @@ theorem logSumB_concrete {φ : ℝ} (hsin : 0 < Real.sin φ) (hd : pairDisc φ <
   have hxim : 0 < (arcX φ).im := by rw [arcX_im]; exact hsin
   have hxre : (arcX φ).re = Real.cos φ := arcX_re φ
   have hsne : Real.sin φ ≠ 0 := ne_of_gt hsin
+  have hcx : 2 * ((Real.cos φ : ℝ) : ℂ) * arcX φ = arcX φ ^ 2 + 1 := by
+    rw [← hxre]; exact unitCircle_quadratic (arcX_normSq φ)
+  have hv := Ypair_vieta φ
   exact logSumB_eq_neg_log (arcX_ne_zero φ)
     (one_sub_ne_zero_of_mem_notCut (vSide_Yreal hsne).hc₃)
     (one_sub_ne_zero_of_mem_notCut (vSide_Ypair_fst hsne).hc₃)
     (one_sub_ne_zero_of_mem_notCut (vSide_Ypair_snd hsne).hc₃)
-    (vieta_hv1 (arcX_normSq φ) hxre) (vieta_hv2 (arcX_normSq φ) hxre) (vieta_e3 φ)
+    (vieta_hv1 hcx hv.1) (vieta_hv2 hcx hv.1 hv.2.1) (vieta_e3 hv.2.1 hv.2.2)
     hxim (arcX_normSq φ) (realRootPath_pos φ) (realRootPath_lt_one φ)
     (im_div_Ypair_fst_pos hd hxre hxim (arcX_normSq φ))
     (fun hb => im_div_Ypair_snd_pos hd
@@ -442,39 +440,12 @@ Route 36 G8's measurement that exactly one root per arc point is positive real.
 It is proved here from `pairDisc > 0` alone, by an inequality rather than by
 appealing to where `φ₀` sits. -/
 
-theorem pairGamma_pos (φ : ℝ) : 0 < pairGamma φ := by
-  have hγ : realRootPath φ * pairGamma φ = 1 := by
-    have h := gamma_rel (unitCubic_realRootPath φ)
-    unfold pairGamma
-    linarith [h]
-  have ht : 0 < realRootPath φ := realRootPath_pos φ
-  nlinarith [hγ, ht]
-
-/-- **`β > 0` past the collision**, hence both real roots negative.
-
-If `β ≤ 0` then `2c ≥ t > 0`, so `β² = (2c−t)² ≤ (2−t)²` using `c ≤ 1`; and
-`4γ = 4/t > 4 > (2−t)²` for `t ∈ (0,1)`. So `pairDisc = β² − 4γ < 0`, against the
-hypothesis. No fact about where the discriminant crossing sits is used. -/
-theorem pairBeta_pos {φ : ℝ} (h : 0 ≤ pairDisc φ) : 0 < pairBeta φ := by
-  by_contra hb
-  push_neg at hb
-  have hγ : realRootPath φ * pairGamma φ = 1 := by
-    have hg := gamma_rel (unitCubic_realRootPath φ)
-    unfold pairGamma
-    linarith [hg]
-  have ht0 : 0 < realRootPath φ := realRootPath_pos φ
-  have ht1 : realRootPath φ < 1 := realRootPath_lt_one φ
-  have hc : Real.cos φ ≤ 1 := Real.cos_le_one φ
-  have hbe : pairBeta φ = realRootPath φ - 2 * Real.cos φ := rfl
-  have hd : pairDisc φ = pairBeta φ ^ 2 - 4 * pairGamma φ := rfl
-  rw [hd] at h
-  nlinarith [hγ, ht0, ht1, hc, hb, hbe, sq_nonneg (realRootPath φ - 1)]
-
 theorem re_Ypair_neg_of_disc_pos {φ : ℝ} (h : 0 ≤ pairDisc φ) :
     ((Ypair φ).1).re < 0 ∧ ((Ypair φ).2).re < 0 ∧
       ((Ypair φ).1).im = 0 ∧ ((Ypair φ).2).im = 0 := by
-  have hb : 0 < pairBeta φ := pairBeta_pos h
-  have hγ : 0 < pairGamma φ := pairGamma_pos φ
+  have hb : 0 < pairBeta φ := pairBeta_pos (Real.cos_le_one φ) (realRootPath_pos φ)
+    (realRootPath_lt_one φ) (unitCubic_realRootPath φ) h
+  have hγ : 0 < pairGamma φ := pairGamma_pos (realRootPath_pos φ) (unitCubic_realRootPath φ)
   have hlt : Real.sqrt (pairDisc φ) < pairBeta φ := by
     have hle : pairDisc φ < pairBeta φ ^ 2 := by
       have : pairDisc φ = pairBeta φ ^ 2 - 4 * pairGamma φ := rfl
@@ -546,11 +517,14 @@ theorem logSumB_concrete_real {φ : ℝ} (hsin : 0 < Real.sin φ) (hd : 0 < pair
   have hxre : (arcX φ).re = Real.cos φ := arcX_re φ
   have hsne : Real.sin φ ≠ 0 := ne_of_gt hsin
   obtain ⟨hp1, hp2⟩ := im_div_Ypair_pos_of_disc_pos hd hsin
+  have hcx : 2 * ((Real.cos φ : ℝ) : ℂ) * arcX φ = arcX φ ^ 2 + 1 := by
+    rw [← hxre]; exact unitCircle_quadratic (arcX_normSq φ)
+  have hv := Ypair_vieta φ
   exact logSumB_eq_neg_log (arcX_ne_zero φ)
     (one_sub_ne_zero_of_mem_notCut (vSide_Yreal hsne).hc₃)
     (one_sub_ne_zero_of_mem_notCut (vSide_Ypair_fst hsne).hc₃)
     (one_sub_ne_zero_of_mem_notCut (vSide_Ypair_snd hsne).hc₃)
-    (vieta_hv1 (arcX_normSq φ) hxre) (vieta_hv2 (arcX_normSq φ) hxre) (vieta_e3 φ)
+    (vieta_hv1 hcx hv.1) (vieta_hv2 hcx hv.1 hv.2.1) (vieta_e3 hv.2.1 hv.2.2)
     hxim (arcX_normSq φ) (realRootPath_pos φ) (realRootPath_lt_one φ)
     hp1 (fun _ => hp2)
     hφ0 hφπ (arcX_arg (by linarith [Real.pi_pos]) (le_of_lt hφπ))
@@ -799,56 +773,20 @@ by pure algebra — **no numeric bound on `t = 2cos(π/7) − 1 = 0.8019…` is 
 which matters: that value is measured, and a proof leaning on the decimal would
 be leaning on a measurement. -/
 
-theorem realRootPath_pi_cubic : realRootPath π ^ 3 + 2 * realRootPath π ^ 2
-    - realRootPath π - 1 = 0 := by
-  have h := unitCubic_realRootPath π
-  unfold unitCubic at h
-  rw [Real.cos_pi] at h
-  linarith [h]
-
-/-- `t² + t − 1 > 0` at `φ = π`, i.e. `t > (√5−1)/2`. If `t² ≤ 1 − t` then
-`t³ ≤ t − t²`, while the cubic gives `t³ = 1 + t − 2t²`; together they force
-`t² ≥ 1`, against `t < 1`. -/
-theorem realRootPath_pi_gt : 0 < realRootPath π ^ 2 + realRootPath π - 1 := by
-  have hc := realRootPath_pi_cubic
-  have ht0 : 0 < realRootPath π := realRootPath_pos π
-  have ht1 : realRootPath π < 1 := realRootPath_lt_one π
-  nlinarith [hc, ht0, ht1]
-
-theorem pairBeta_pi : pairBeta π = realRootPath π + 2 := by
-  unfold pairBeta
-  rw [Real.cos_pi]
-  ring
-
-theorem pairGamma_pi_rel : realRootPath π * pairGamma π = 1 := by
-  have hg := gamma_rel (unitCubic_realRootPath π)
-  unfold pairGamma
-  linarith [hg]
-
-/-- `pairDisc π > 0`: the pair is REAL at the endpoint. `t·(t+2)² − 4 = 2t² + 5t − 3`
-after substituting the cubic, and that is positive for `t > 1/2`, which
-`realRootPath_pi_gt` supplies. -/
-theorem pairDisc_pi_pos : 0 < pairDisc π := by
-  have hc := realRootPath_pi_cubic
-  have ht0 : 0 < realRootPath π := realRootPath_pos π
-  have hgt := realRootPath_pi_gt
-  have hγ := pairGamma_pi_rel
-  have hd : pairDisc π = pairBeta π ^ 2 - 4 * pairGamma π := rfl
-  rw [hd, pairBeta_pi]
-  nlinarith [hc, ht0, hgt, hγ]
-
 /-- The endpoint values, bracketed. `Ypair.2 π < −1` is `β > 2`, i.e. `t > 0`.
 `Ypair.1 π > −1` is the one that needs the cubic: it is `√d > t`, i.e.
 `t² + t − 1 > 0`. -/
 theorem Ypair_pi_bracket :
     ((Ypair π).1).re > -1 ∧ ((Ypair π).2).re < -1 ∧
       ((Ypair π).1).im = 0 ∧ ((Ypair π).2).im = 0 := by
-  have hd := pairDisc_pi_pos
+  have hp := unitCubic_realRootPath π
   have ht0 : 0 < realRootPath π := realRootPath_pos π
-  have hgt := realRootPath_pi_gt
-  have hγ := pairGamma_pi_rel
-  have hcub := realRootPath_pi_cubic
-  have hb : pairBeta π = realRootPath π + 2 := pairBeta_pi
+  have ht1 : realRootPath π < 1 := realRootPath_lt_one π
+  have hd : 0 < pairDisc π := pairDisc_pi_pos Real.cos_pi hp ht0 ht1
+  have hgt := realRootPath_pi_gt Real.cos_pi hp ht0 ht1
+  have hγ : realRootPath π * pairGamma π = 1 := pairGamma_pi_rel hp
+  have hcub := realRootPath_pi_cubic Real.cos_pi hp
+  have hb : pairBeta π = realRootPath π + 2 := pairBeta_pi Real.cos_pi
   have hsq : Real.sqrt (pairDisc π) ^ 2 = pairDisc π := Real.sq_sqrt hd.le
   have hnn : 0 ≤ Real.sqrt (pairDisc π) := Real.sqrt_nonneg _
   have hdd : pairDisc π = pairBeta π ^ 2 - 4 * pairGamma π := rfl
@@ -903,7 +841,8 @@ have to be argued at a point where they are false. -/
 theorem pairDisc_zero_neg : pairDisc 0 < 0 := by
   by_contra hcon
   push_neg at hcon
-  have hb := pairBeta_pos hcon
+  have hb : 0 < pairBeta 0 := pairBeta_pos (Real.cos_le_one 0) (realRootPath_pos 0)
+    (realRootPath_lt_one 0) (unitCubic_realRootPath 0) hcon
   have : pairBeta 0 = realRootPath 0 - 2 := by unfold pairBeta; rw [Real.cos_zero]; ring
   linarith [realRootPath_lt_one 0, this, hb]
 
@@ -943,7 +882,8 @@ theorem continuousAt_envelopeS_concrete {φ : ℝ} (hlo : 0 ≤ φ) (hhi : φ �
       refine ⟨Or.inr h2, Or.inr ?_, Or.inr ?_⟩
       · simp [Complex.neg_re]; linarith
       · simp [Complex.div_re, Complex.normSq_apply, hyi]; linarith
-    have hn1 : ((Ypair π).1).re < 0 := (re_Ypair_neg_of_disc_pos pairDisc_pi_pos.le).1
+    have hn1 : ((Ypair π).1).re < 0 := (re_Ypair_neg_of_disc_pos (le_of_lt (pairDisc_pi_pos Real.cos_pi
+      (unitCubic_realRootPath π) (realRootPath_pos π) (realRootPath_lt_one π)))).1
     refine ContinuousAt.add (ContinuousAt.add ?_ ?_) ?_
     · obtain ⟨n1, n2, n3⟩ := hcut (Yreal π) (by simp [Yreal])
         (by simpa [Yreal] using lt_trans (by norm_num) (realRootPath_pos π))
@@ -1009,25 +949,6 @@ already in the tree or one factorisation away:
 of range — `two_fifths_lt` gives `t > 2/5` — but an argument that forgot it would
 be proving something false. -/
 
-/-- `E t = t⁴ − 2t³ + 7t² − 6t + 1`, the quartic `pairDisc` reduces to. -/
-noncomputable def collQuartic (t : ℝ) : ℝ := t ^ 4 - 2 * t ^ 3 + 7 * t ^ 2 - 6 * t + 1
-
-/-- **The reduction.** A consequence of `unitCubic c t = 0` alone — Route 39 G1
-checks it at five values of `c` *outside* `[−1,1]`, so nothing about the arc is
-smuggled in. -/
-theorem pairDisc_mul_eq_collQuartic (φ : ℝ) :
-    pairDisc φ * realRootPath φ ^ 2 * (realRootPath φ - 1) ^ 2
-      = collQuartic (realRootPath φ) := by
-  have hp := unitCubic_realRootPath φ
-  unfold unitCubic at hp
-  have hd : pairDisc φ = pairBeta φ ^ 2 - 4 * pairGamma φ := rfl
-  unfold pairBeta pairGamma at hd
-  rw [hd, collQuartic]
-  -- quotient of `LHS − RHS` by the cubic, computed rather than guessed
-  linear_combination (-2 * Real.cos φ * realRootPath φ ^ 2
-    + 2 * Real.cos φ * realRootPath φ - 3 * realRootPath φ ^ 3
-    + 6 * realRootPath φ ^ 2 - 5 * realRootPath φ + 1) * hp
-
 theorem hasDerivAt_collQuartic (t : ℝ) :
     HasDerivAt collQuartic (2 * (2 * t - 1) * (t ^ 2 - t + 3)) t := by
   have h1 : HasDerivAt (fun x : ℝ => x ^ 4) ((4 : ℕ) * t ^ 3) t := hasDerivAt_pow 4 t
@@ -1042,18 +963,6 @@ theorem hasDerivAt_collQuartic (t : ℝ) :
   convert h using 1
   push_cast
   ring
-
-/-- `E` is strictly increasing above `1/2`. The quadratic factor `t² − t + 3` has
-discriminant `−11`, so it never vanishes and never changes the sign. -/
-theorem strictMonoOn_collQuartic : StrictMonoOn collQuartic (Set.Ici (1 / 2 : ℝ)) := by
-  refine strictMonoOn_of_deriv_pos (convex_Ici _)
-    (fun t _ => (hasDerivAt_collQuartic t).continuousAt.continuousWithinAt) ?_
-  intro t ht
-  rw [interior_Ici] at ht
-  rw [(hasDerivAt_collQuartic t).deriv]
-  have hq : 0 < t ^ 2 - t + 3 := by nlinarith [sq_nonneg (t - 1 / 2)]
-  have h2 : 0 < 2 * t - 1 := by simp only [Set.mem_Ioi] at ht; linarith
-  positivity
 
 /-- **`t` is strictly increasing in `φ` on `[0,π]`**, which is what turns
 uniqueness in `t` into uniqueness in `φ`. Two signs: `dt/dc < 0` (numerator
@@ -1088,7 +997,9 @@ theorem pairDisc_eq_zero_unique {φ₁ φ₂ : ℝ} (h1 : φ₁ ∈ Set.Icc 0 π
       collQuartic (realRootPath φ) = 0 ∧ (1 / 2 : ℝ) ≤ realRootPath φ := by
     intro φ hz
     have hq : collQuartic (realRootPath φ) = 0 := by
-      have := pairDisc_mul_eq_collQuartic φ
+      have : pairDisc φ * realRootPath φ ^ 2 * (realRootPath φ - 1) ^ 2
+          = collQuartic (realRootPath φ) :=
+        pairDisc_mul_eq_collQuartic (unitCubic_realRootPath φ)
       rw [hz] at this
       linarith [this]
     refine ⟨hq, ?_⟩
@@ -1112,7 +1023,7 @@ theorem pairDisc_eq_zero_unique {φ₁ φ₂ : ℝ} (h1 : φ₁ ∈ Set.Icc 0 π
 **only** zero of `pairDisc` on the open arc. That is a statement about a quartic
 in `cos φ`, carried here as a hypothesis and discharged by `pairDisc_eq_zero_unique`.
 The root is exact: `cos φ₀ = (3 − (5 + 4√2)·√(8√2 − 11))/4`
-(`FiveTwoCollisionExact.cos_eq_collCos_of_pairDisc_eq_zero`). -/
+(inside `FiveTwoCollisionExact.collision_eq_arccos`). -/
 theorem envelopeS_total_concrete_of_unique_collision {c : ℝ} (hc0 : 0 < c) (hcπ : c < π)
     (hcoll : ∀ φ ∈ Set.Ioo (0 : ℝ) π, φ ≠ c → pairDisc φ ≠ 0) :
     envelopeS Yreal (fun u => (Ypair u).1) (fun u => (Ypair u).2) π
@@ -1126,7 +1037,8 @@ theorem exists_collision : ∃ c ∈ Set.Ioo (0 : ℝ) π, pairDisc c = 0 := by
   have hsub := intermediate_value_Ioo Real.pi_pos.le
     (continuous_pairDisc.continuousOn (s := Set.Icc 0 π))
   have hmem : (0 : ℝ) ∈ Set.Ioo (pairDisc 0) (pairDisc π) :=
-    ⟨pairDisc_zero_neg, pairDisc_pi_pos⟩
+    ⟨pairDisc_zero_neg, pairDisc_pi_pos Real.cos_pi (unitCubic_realRootPath π)
+      (realRootPath_pos π) (realRootPath_lt_one π)⟩
   obtain ⟨c, hc, hcz⟩ := hsub hmem
   exact ⟨c, hc, hcz⟩
 

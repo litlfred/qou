@@ -141,7 +141,7 @@ end CentralShift
 section FF3Lemmas
 
 /-- The generators of `ℚ⟨Y₁, Y₂, Y₃⟩`. -/
-noncomputable abbrev Yg (i : Fin 3) : F3 := FreeAlgebra.ι ℚ i
+abbrev Yg (i : Fin 3) : F3 := FreeAlgebra.ι ℚ i
 
 theorem word_mem_FF3 {m : ℕ} (w : List (Fin 3)) (hw : m ≤ w.length) :
     (w.map (FreeAlgebra.ι ℚ)).prod ∈ FF3 m :=
@@ -186,11 +186,11 @@ end FF3Lemmas
 section Der3
 
 /-- The algebra map `p ↦ [[p, D p], [0, p]]` with `D (Yᵢ) = d i`. -/
-noncomputable def triHom3 (d : Fin 3 → F3) : F3 →ₐ[ℚ] Matrix (Fin 2) (Fin 2) F3 :=
+def triHom3 (d : Fin 3 → F3) : F3 →ₐ[ℚ] Matrix (Fin 2) (Fin 2) F3 :=
   FreeAlgebra.lift ℚ (fun i => !![FreeAlgebra.ι ℚ i, d i; 0, FreeAlgebra.ι ℚ i])
 
 /-- The Leibniz map with `D (Yᵢ) = d i`: the upper-right entry of `triHom3 d`. -/
-noncomputable def der3 (d : Fin 3 → F3) (p : F3) : F3 := triHom3 d p 0 1
+def der3 (d : Fin 3 → F3) (p : F3) : F3 := triHom3 d p 0 1
 
 theorem triHom3_entries (d : Fin 3 → F3) (p : F3) :
     triHom3 d p 0 0 = p ∧ triHom3 d p 1 0 = 0 ∧ triHom3 d p 1 1 = p := by
@@ -270,7 +270,7 @@ theorem der3_mem_FF3 (d : Fin 3 → F3) (hd : ∀ i, d i ∈ FF3 2) {k : ℕ} {p
   | smul r x _ hx => rw [der3_smul]; exact Submodule.smul_mem _ r hx
 
 /-- `der3 d` as a linear map. -/
-noncomputable def derL (d : Fin 3 → F3) : F3 →ₗ[ℚ] F3 where
+def derL (d : Fin 3 → F3) : F3 →ₗ[ℚ] F3 where
   toFun := der3 d
   map_add' := der3_add d
   map_smul' r p := der3_smul d r p
@@ -304,7 +304,7 @@ theorem raises_mulLeft (i : Fin 3) : Raises (LinearMap.mulLeft ℚ (Yg i)) :=
 
 variable (N) in
 /-- A filtration-raising linear map, acting on `M3 N`. -/
-noncomputable def qop (f : F3 →ₗ[ℚ] F3) (hf : Raises f) : Module.End ℚ (M3 N) :=
+def qop (f : F3 →ₗ[ℚ] F3) (hf : Raises f) : Module.End ℚ (M3 N) :=
   (FF3 N).mapQ (FF3 N) f (fun p hp => FF3_anti (Nat.le_succ N) (hf N p hp))
 
 theorem qop_mk (f : F3 →ₗ[ℚ] F3) (hf : Raises f) (p : F3) :
@@ -325,14 +325,14 @@ theorem commute_qop {f g : F3 →ₗ[ℚ] F3} (hf : Raises f) (hg : Raises g)
   simp only [LinearMap.comp_apply, Module.End.mul_apply, Submodule.mkQ_apply, qop_mk, h]
 
 /-- The commutator `[Yᵢ, Yⱼ]`. -/
-noncomputable abbrev cY (i j : Fin 3) : F3 := Yg i * Yg j - Yg j * Yg i
+abbrev cY (i j : Fin 3) : F3 := Yg i * Yg j - Yg j * Yg i
 
 /-- The values of the Leibniz map `t₁₂`: `Y₁ ↦ [Y₁, Y₂]`, `Y₂ ↦ [Y₂, Y₁]`, `Y₃ ↦ 0`. -/
-noncomputable def d12 : Fin 3 → F3 := ![cY 0 1, cY 1 0, 0]
+def d12 : Fin 3 → F3 := ![cY 0 1, cY 1 0, 0]
 /-- The values of the Leibniz map `t₁₃`: `Y₁ ↦ [Y₁, Y₃]`, `Y₂ ↦ 0`, `Y₃ ↦ [Y₃, Y₁]`. -/
-noncomputable def d13 : Fin 3 → F3 := ![cY 0 2, 0, cY 2 0]
+def d13 : Fin 3 → F3 := ![cY 0 2, 0, cY 2 0]
 /-- The values of the Leibniz map `t₂₃`: `Y₁ ↦ 0`, `Y₂ ↦ [Y₂, Y₃]`, `Y₃ ↦ [Y₃, Y₂]`. -/
-noncomputable def d23 : Fin 3 → F3 := ![0, cY 1 2, cY 2 1]
+def d23 : Fin 3 → F3 := ![0, cY 1 2, cY 2 1]
 
 theorem d12_mem (i : Fin 3) : d12 i ∈ FF3 2 := by
   fin_cases i <;> simp [d12, comm_mem_FF3_two]
@@ -343,12 +343,12 @@ theorem d23_mem (i : Fin 3) : d23 i ∈ FF3 2 := by
 
 variable (N) in
 /-- The Leibniz map acting on `M3 N`. -/
-noncomputable def qD (d : Fin 3 → F3) (hd : ∀ i, d i ∈ FF3 2) : Module.End ℚ (M3 N) :=
+def qD (d : Fin 3 → F3) (hd : ∀ i, d i ∈ FF3 2) : Module.End ℚ (M3 N) :=
   qop N (derL d) (raises_derL d hd)
 
 variable (N) in
 /-- Left multiplication by `Yᵢ` on `M3 N`. -/
-noncomputable def qL (i : Fin 3) : Module.End ℚ (M3 N) :=
+def qL (i : Fin 3) : Module.End ℚ (M3 N) :=
   qop N (LinearMap.mulLeft ℚ (Yg i)) (raises_mulLeft i)
 
 theorem qL_mk (i : Fin 3) (p : F3) :
@@ -402,7 +402,7 @@ local macro "dd_check" : tactic =>
 variable (N) in
 /-- The six generators: `t₁₂, t₁₃, t₂₃` act by Leibniz maps, `t₁₄, t₂₄, t₃₄` by left
 multiplication by `Y₁, Y₂, Y₃`. -/
-noncomputable def gen : Fin 6 → Module.End ℚ (M3 N) :=
+def gen : Fin 6 → Module.End ℚ (M3 N) :=
   ![qD N d12 d12_mem, qD N d13 d13_mem, qL N 0, qD N d23 d23_mem, qL N 1, qL N 2]
 
 /-- **The Drinfeld–Kohno relations hold for the retraction family.** -/
@@ -453,7 +453,7 @@ theorem gen_word_eq_zero (w : List (Fin 6)) (hw : w.length = N) : (w.map (gen N)
 
 variable (N) in
 /-- **The retraction** `U4 N → End(ℚ⟨Y₁, Y₂, Y₃⟩ ⧸ FF3 N)`. -/
-noncomputable def retract : U4 N →ₐ[ℚ] Module.End ℚ (M3 N) :=
+def retract : U4 N →ₐ[ℚ] Module.End ℚ (M3 N) :=
   lift N (gen N) gen_dk4 gen_word_eq_zero
 
 /-- On the image of `ℚ⟨Y₁, Y₂, Y₃⟩` under `Yᵢ ↦ t_{i4}`, the retraction is left multiplication. -/
