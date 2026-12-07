@@ -27,8 +27,8 @@ For `N = 2` this is the `[k+2]`-type value.
 **What would refute it.** A coset term whose top letter is not alone above `S`, or a failing
 absorption; the Lean either closes or names the case.
 
-**Not claimed.** `SymL = Sym` (the upper-parabolic form of PR #12732) on a generic tower; both are
-`Σ_w q^{ℓ(w)} T_w` in `H_n(q)`, and both satisfy the cut law.
+**Not claimed at preregistration.** `SymL = Sym` (the upper-parabolic form of PR #12732) on a
+generic tower; both are `Σ_w q^{ℓ(w)} T_w` in `H_n(q)`. (Proved afterwards: §Agreement below.)
 
 ## Result
 
@@ -48,7 +48,7 @@ So the colour-`(k+1)` cable (k generators, `k + 1` strands) has
 `tr(P) = (1 + z q)(1 + z q [2]_{q²}) ⋯ (1 + z q [k]_{q²})`, a polynomial in `z` and `q` with
 nonnegative integer coefficients; nothing is divided.
 
-## The `sl_N` value (remark, not a Lean theorem)
+## The `sl_N` value (now a Lean theorem, `tr_sym_slN`; derivation below)
 
 With balanced `[n] = (q^n − q^{−n})/(q − q^{−1})` one has `[m+1]_{q²} = q^m [m+1]` and the
 `q`-integer identity `q^{m+1}[N+m+1] = [N] + q^{N+m+1}[m+1]`. Hence at `z = q^N / [N]` each factor is
@@ -63,6 +63,33 @@ and `tr(SymL b k) = q^{k(k+1)/2} [N+1][N+2] ⋯ [N+k] / [N]^k
 the `[k+2]`-type quantum dimension of the spin-`(k+1)/2` representation. Whether the corpus's `z`
 takes the value `q^N/[N]` is a property of the tower, not of this lemma; the theorem holds for every
 `z`.
+
+## Agreement of the two forms (`CableSymmetriserEq.lean`)
+
+Second preregistration (owner's standing "keep closing gaps", coordinator follow-up): prove
+`Sym = SymL` on a generic braided tower, then state the `sl_N` value without division.
+
+**Route.** Unfold one level of each form and use the induction hypothesis at `k` and `k − 1`:
+both become `Sym_mid · (coset sum) · (coset sum)` in opposite orders, with `Sym_mid` on the middle
+generators. So it suffices that, with `t = b + k`,
+`(Σ_{i ≤ k} q^i desc_i)(Σ_{j ≤ k+1} q^j asc_j) = (Σ_{j ≤ k} q^j asc_j)(Σ_{i ≤ k+1} q^i desc_i)`.
+Below the diagonal (`i + j ≤ k`) the words commute (`desc_asc_comm`); on and above it
+`desc_i asc_j = asc_{j−1} desc_{i+1}` (`desc_asc_swap`, braid relation only). The index map
+`(i, j) ↦ (j, i)` resp. `(j − 1, i + 1)` is a bijection preserving `i + j`
+(`cosetSum_swap`, by `Finset.sum_nbij'`).
+
+| Lean | Statement |
+|---|---|
+| `desc_asc_comm`, `desc_asc_swap` | the two word moves; only far commutation and the braid relation. |
+| `cosetSum_swap` | the coset sums swap. |
+| **`sym_eq_symL`** | `Sym b k = SymL b k` for all `b, k`, on any braided tower (no quadratic relation used). |
+| `tr_sym` | `tr(Sym b k) = Π_{m<k} (1 + z q [m+1]_{q²})`. |
+| **`colour_cable_cut_trace`** | the colour cut with `tr(P)` replaced by its product. |
+| `qint`, `qint_succ` | balanced `[n] = Σ_{i<n} q^{n−1−i} q̄^i`, `[n+1] = q^n + q̄ [n]`. |
+| `slN_step` | `[N](1 + z q [m+1]_{q²}) = q^{m+1}[N+m+1]` when `[N] z = q^N`, `q q̄ = 1`. |
+| **`tr_sym_slN`** | `[N]^k · tr(P_k) = Π_{m<k} q^{m+1}[N+m+1]`. |
+
+All sorry-free; `#print axioms`: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Literature
 
