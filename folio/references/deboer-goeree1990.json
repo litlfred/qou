@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "deboer-goeree1990",
+  "type": "report",
+  "title": "Markov traces and II_1 factors in conformal field theory",
+  "author": [
+    {
+      "family": "de Boer",
+      "given": "Jan"
+    },
+    {
+      "family": "Goeree",
+      "given": "Jacob"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). Utrecht preprint THU-90/13, June 1990, 53 pp. UNVERIFIED: journal version (recalled Commun. Math. Phys. 139 (1991)). Markov traces on Hecke / braid algebras and the associated II_1 factors, with weights of the trace per irreducible representation."
+}
