@@ -3,13 +3,15 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   authorNotes: [
     {
-      kind: "caveat",
-      date: "2026-11-29",
+      kind: "note",
+      date: "2026-12-07",
       body:
-        "The Lean declaration `orbit_sum_all_depths` states the orbit-sum identity for the Glaisher–Clausen series " +
-        "$\\mathrm{Cl}_n(\\theta) = \\sum_{m \\ge 1} \\cos(m\\theta)/m^n$ (odd $n$) or $\\sum_{m \\ge 1} \\sin(m\\theta)/m^n$ (even $n$) " +
-        "with $\\zeta(n) = \\sum_{m \\ge 1} m^{-n}$, over $\\mathbb{R}$; its proof is deferred (`sorry`, cited to Lewin), " +
-        "so the identity is stated in Lean but not proved there.",
+        "The Lean declaration `orbit_sum_all_depths` is proved without `sorry` (axioms: propext, Classical.choice, Quot.sound). " +
+        "It works over any characteristic-zero field $K$ with a primitive $N$-th root of unity $\\zeta$: the cosine and sine kernels are " +
+        "$(\\zeta^{km} \\pm \\zeta^{-km})/2$, and the series $\\mathrm{Cl}_n$ and $\\zeta(n)$ are evaluated by an arbitrary $K$-linear, " +
+        "$N$-dilation-invariant functional (`DirichletEval`), so character orthogonality gives the parity dichotomy exactly. " +
+        "The finite-horizon form `orbit_sum_partial_all_depths` holds on every partial sum up to $MN$. " +
+        "The specialisation to the convergent real series (absolute convergence for $n \\ge 2$) is the step the narrative proof supplies and Lean does not.",
     },
   ],
   label: "prop:cyclotomic-orbit-sum-all-depths",
