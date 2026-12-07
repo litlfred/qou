@@ -27,7 +27,7 @@ By definition of the Q-value of $(Z, N) \to (Z+1, N-1) + e^- + \bar\nu$,
 $$
   \mathfrak{Q}_\beta = M_{\mathrm{parent}} - M_{\mathrm{daughter}} - M_{e^- + \bar\nu}.
 $$
-The proposition reads each mass as
+This remark reads each mass as
 $M_X = E_0^{(2)}\,\lvert\mathrm{tr}_M^{X}\rvert$, with one common unit
 $E_0^{(2)}$, kept as a symbol. Substituting and collecting the common factor
 gives
@@ -38,9 +38,9 @@ $$
 $$
 
 What the identity rests on: the reading $M_X = E_0^{(2)}\lvert\mathrm{tr}_M^X\rvert$
-is the proposition's own hypothesis. It is not derived here, and it differs
+is an input of this remark, with no Lean statement, and it differs
 from [the mass identity](#def:mass-identity), which takes no absolute value.
 The hypotheses that the decay crosses a magic number, and that parent and
 daughter carry different shell operators, are not used: the identity holds for
 every β-decay under the same reading. The compound-chain extension described
-after the statement is not part of the proposition and is not proved.
+after the statement goes beyond this identity: it is a reading, not a result.
