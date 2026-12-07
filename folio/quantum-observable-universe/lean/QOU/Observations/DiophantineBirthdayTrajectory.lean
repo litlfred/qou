@@ -307,4 +307,37 @@ theorem rothExponent_implies_liouville_direction (hR : RothExponent) (α : ℝ)
     (ha : IsAlgebraic ℚ α) (hi : Irrational α) : ¬ ∀ p : ℝ, LiouvilleWith p α :=
   fun h => hR α ha hi 3 (by norm_num) (h 3)
 
+open SurrealField in
+/-- **`thm:diophantine-birthday-trajectory`, bundled.** In any `BirthdayField K`:
+1. every predicate on the birthday agrees on two reals of equal birthday (the collapse; Conway's
+   `birthday(√2) = ω = birthday(π)` is cited, not derived from the six axioms);
+2. `LiouvilleWith p` is invariant under rational shifts and still takes both truth values;
+3. approximability to every order forces transcendence (Liouville), with `liouvilleNumber 2` as
+   a transcendental witness;
+4. frequent runs of length `≥ n t` in the sign expansion of an irrational give `LiouvilleWith t`;
+5. given Thue–Siegel–Roth (`RothExponent`, a hypothesis), `LiouvilleWith 3` fails on every
+   algebraic irrational and holds on `liouvilleNumber 2`. -/
+theorem diophantine_birthday_trajectory (K : Type*) [BirthdayField K] :
+    (∀ a b : ℝ, birthday (ofReal a : K) = birthday (ofReal b : K) →
+      ∀ P : Ordinal → Prop, P (birthday (ofReal a : K)) ↔ P (birthday (ofReal b : K))) ∧
+    (∀ (p x : ℝ) (r : ℚ), LiouvilleWith p (x + r) ↔ LiouvilleWith p x) ∧
+    (∃ x y : ℝ, LiouvilleWith 2 x ∧ ¬ LiouvilleWith 2 y) ∧
+    (∀ x : ℝ, (∀ p : ℝ, LiouvilleWith p x) → Transcendental ℤ x) ∧
+    Transcendental ℤ (liouvilleNumber 2) ∧
+    (∀ (α : ℝ) (t : ℕ), Irrational α →
+      (∀ N : ℕ, ∃ n, N ≤ n ∧ Bracketed (expandState α n)
+        ∧ (expandState α n).gap ≤ 1
+        ∧ ∀ j, j < n * t → ((expandState α (n + j)).value : ℝ) < α) →
+      LiouvilleWith (t : ℝ) α) ∧
+    (RothExponent →
+      (∀ α : ℝ, IsAlgebraic ℚ α → Irrational α → ¬ LiouvilleWith 3 α) ∧
+        LiouvilleWith 3 (liouvilleNumber 2)) :=
+  ⟨fun _ _ h P => no_birthday_only_separation h P,
+    liouvilleWith_rat_shift_invariant,
+    liouvilleWith_separates,
+    liouville_trajectory_direction_settled,
+    liouvilleNumber_two_transcendental,
+    fun α t hirr hfreq => liouvilleWith_of_frequent_runs α t hirr hfreq,
+    roth_separates⟩
+
 end QOU.AppendixSurreals

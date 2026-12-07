@@ -30,7 +30,7 @@
     "f1-fingerprint",
     "verified-empirically"
   ],
-  "leanRef": "qou:QOU.BraidKnot.He4TwoRowDominance.HasHe4TwoRowDominance",
+  "leanRef": "qou:QOU.BraidKnot.He4TwoRowDominance.he4_twoRow_share_eq_one_of_wenzl",
   "text": "he4-two-row-dominance.md",
   "leanSource": "he4-two-row-dominance.lean",
   "provenance": "authored"

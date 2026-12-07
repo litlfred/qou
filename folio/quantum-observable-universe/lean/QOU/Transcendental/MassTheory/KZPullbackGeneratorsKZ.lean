@@ -1,5 +1,4 @@
-import QOU.Transcendental.MassTheory.KohnoAssembly
-import QOU.MassTheory.KZPullbackHypothesis
+import QOU.Transcendental.MassTheory.KZPullbackGeneratorsKZ.ImageQuad
 
 /-!
 # `KZPullbackGeneratorsKZ` — the `n = 3` KZ pull-back input, tied to the KZ monodromy
@@ -35,6 +34,11 @@ inhabited by the KZ tower itself (`φ` the identity on the KZ image), so it is n
 sense of `KZPullbackGenerators`: what it constrains is which tower `T` and which `φ`.
 
 -- Ref: [kohno1987] Kohno, Ann. Inst. Fourier 37 (1987), Theorem 1.2.8 and Remark 1.3.14 — KZ monodromy factors through `H_n(q)`; held copy `library/kohno1987-aif`.
+
+The earlier steps of this file are a chain of modules under `KZPullbackGeneratorsKZ/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 image_braid_of_common
 -/
 
 namespace QOU.Mass.KZPullbackKZ
@@ -42,54 +46,8 @@ namespace QOU.Mass.KZPullbackKZ
 open QOU.Mass.KohnoAssembly QOU.SchurWeyl QOU.MathlibExt.OcneanuTrace _root_.KZHolonomy
 open QOU.MathlibExt.Braid
 
--- The operator norm used by `KohnoAssembly` to make `kzBraidRep` land in matrices.
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
-
-/-- `End(V^{⊗3})`, `V = ℂ²`, as matrices indexed by `Fin 3 → Fin 2`. -/
-abbrev KZMat3 : Type := Matrix (Fin 3 → Fin 2) (Fin 3 → Fin 2) ℂ
-
-/-- The `j`-th KZ monodromy generator on three strands at coupling `κ(t)`, through `H₃(e^t)`. -/
-noncomputable def kzGen3 (c : ℂ) (t : ℝ) (j : Fin 2) : KZMat3 :=
-  kzHeckeRep 2 c t (Hecke.σ ℂ (qOf t) (qOf t)⁻¹ 2 j)
-
-theorem kzGen3_eq (c : ℂ) (t : ℝ) (j : Fin 2) :
-    kzGen3 c t j = kzScale c t • ((kzBraidRep permRep (kappa t) c (σ j) :
-      (Matrix (Fin (2 + 1) → Fin 2) (Fin (2 + 1) → Fin 2) ℂ)ˣ) :
-      Matrix (Fin (2 + 1) → Fin 2) (Fin (2 + 1) → Fin 2) ℂ) :=
-  kzHeckeRep_σ c t j
-
-/-- **The KZ generators satisfy the Hecke quadratic**, `q = e^t`. -/
-theorem kzGen3_quad (c : ℂ) (t : ℝ) (j : Fin 2) :
-    kzGen3 c t j * kzGen3 c t j = (qOf t - (qOf t)⁻¹) • kzGen3 c t j + 1 := by
-  have h := Hecke.σ_quadratic_qou (K := ℂ) (q := qOf t) (qi := (qOf t)⁻¹) (n := 2)
-    (mul_inv_cancel₀ (qOf_ne_zero t)) j
-  have h' := congrArg (kzHeckeRep 2 c t) h
-  simpa only [kzGen3, map_mul, map_add, map_smul, map_one] using h'
-
-/-- **The two KZ generators satisfy the braid relation.** -/
-theorem kzGen3_braid (c : ℂ) (t : ℝ) :
-    kzGen3 c t 0 * kzGen3 c t 1 * kzGen3 c t 0 = kzGen3 c t 1 * kzGen3 c t 0 * kzGen3 c t 1 := by
-  have h := Hecke.σ_braid (K := ℂ) (q := qOf t) (qi := (qOf t)⁻¹) (n := 2) 0 (by norm_num)
-  have h' := congrArg (kzHeckeRep 2 c t) h
-  simpa only [kzGen3, map_mul] using h'
-
-/-- **Dependent conjecture (`n = 3`, strengthened).** A ring map `φ` sends each Artin generator of
-the substrate tower to a conjugate of the KZ monodromy generator at coupling `κ(t)`. -/
-class KZPullbackGeneratorsKZ {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
-    (T : MarkovTrace R A) (φ : A →+* KZMat3) (ι : Fin 2 → ℕ) (c : ℂ) (t : ℝ) : Prop where
-  /-- Each generator's image is conjugate to the KZ monodromy generator. -/
-  conj_kz : ∀ j : Fin 2, ∃ u : KZMat3ˣ, φ (T.g (ι j)) = ↑u * kzGen3 c t j * ↑u⁻¹
-
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 variable (T : MarkovTrace R A) (φ : A →+* KZMat3) (ι : Fin 2 → ℕ) (c : ℂ) (t : ℝ)
-
-/-- **Derived:** each generator image satisfies the Hecke quadratic with `q = e^t`. -/
-theorem image_quad [KZPullbackGeneratorsKZ T φ ι c t] (j : Fin 2) :
-    φ (T.g (ι j)) * φ (T.g (ι j)) = (qOf t - (qOf t)⁻¹) • φ (T.g (ι j)) + 1 := by
-  obtain ⟨u, hu⟩ := KZPullbackGeneratorsKZ.conj_kz (T := T) (φ := φ) (ι := ι) (c := c) (t := t) j
-  rw [hu]
-  exact KZPullbackGenerators.quad_of_conj (kzGen3_quad c t j) u
-
 /-- **Option C made precise:** with one conjugator for both generators, the images braid. -/
 theorem image_braid_of_common (u : KZMat3ˣ)
     (h0 : φ (T.g (ι 0)) = ↑u * kzGen3 c t 0 * ↑u⁻¹)
