@@ -3003,6 +3003,7 @@ import QOU.Transcendental.MassTheory.MTower.ColourTailBoundReal
 import QOU.Transcendental.MassTheory.MTower.ContactSpectralFunctionalReal
 import QOU.Transcendental.MassTheory.MTower.PressureDepth
 import QOU.Transcendental.MassTheory.MTower.TruncationRenewal
+import QOU.Transcendental.MassTheory.MTower.TwoRowDepth
 import QOU.Transcendental.MassTheory.MTower.LogDetSubmodularReal
 import QOU.Transcendental.MassTheory.MTower.FaceTermsReal
 import QOU.Transcendental.MassTheory.MTower.FramingLevelsReal
