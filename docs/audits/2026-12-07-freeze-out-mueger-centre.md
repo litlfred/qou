@@ -1,6 +1,6 @@
 # Freeze-out from the Müger centre: results (2026-12-07)
 
-Issue #12647. Preregistration: [`2026-12-07-freeze-out-mueger-centre-preregistration.md`](2026-12-07-freeze-out-mueger-centre-preregistration.md) (committed first, 217467172). Probe: [`scripts/mueger_centre_probe.py`](../../scripts/mueger_centre_probe.py), exact integer arithmetic. Lean: [`QOU/StandardModel/FreezeOutMuegerCentre.lean`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/FreezeOutMuegerCentre.lean), compiled with `scripts/lean-direct-cone.sh -j 1`, `#print axioms` clean (propext, Quot.sound, Classical.choice only), no `sorry`, no instance of the conjecture class.
+Issue #12647. Preregistration: [`2026-12-07-freeze-out-mueger-centre-preregistration.md`](2026-12-07-freeze-out-mueger-centre-preregistration.md) (committed first, 53e5f9b2b). Probe: [`scripts/mueger_centre_probe.py`](../../scripts/mueger_centre_probe.py), exact integer arithmetic. Lean: [`QOU/StandardModel/FreezeOutMuegerCentre.lean`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/FreezeOutMuegerCentre.lean), compiled with `scripts/lean-direct-cone.sh -j 1`, `#print axioms` clean (propext, Quot.sound, Classical.choice only), no `sorry`, no instance of the conjecture class.
 
 ## Summary
 
@@ -36,7 +36,7 @@ At x = 1 every monodromy is 1, so C_V is symmetric and Z₂(C_V) = C_V. The twis
 
 ## Citation finding (audit row 2)
 
-`quantum-universes/axiom-independence.md` line 3 credits `deligne1990` with *"every pre-Tannakian symmetric monoidal category of moderate growth admits a fibre functor"*. That theorem is Deligne 2002 (*Catégories tensorielles*, Moscow Math. J. 2:2, 227–248, DOI 10.17323/1609-4514-2002-2-2-227-248), and its fibre functor lands in sVec. `deligne2002` is **not** in `references.bib` today (the audit table said it was; a grep of `references.bib` at 217467172 finds no entry). The fix needs a new bib entry and the owner's card.
+`quantum-universes/axiom-independence.md` line 3 credits `deligne1990` with *"every pre-Tannakian symmetric monoidal category of moderate growth admits a fibre functor"*. That theorem is Deligne 2002 (*Catégories tensorielles*, Moscow Math. J. 2:2, 227–248, DOI 10.17323/1609-4514-2002-2-2-227-248), and its fibre functor lands in sVec. `deligne2002` is **not** in `references.bib` today (the audit table said it was; a grep of `references.bib` at 53e5f9b2b finds no entry). The fix needs a new bib entry and the owner's card.
 
 ## Literature status
 
