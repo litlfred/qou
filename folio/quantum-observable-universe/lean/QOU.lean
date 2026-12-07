@@ -2445,6 +2445,7 @@ import QOU.Core.ExteriorQuotientNormalisation
 import QOU.StandardModel.OctonionCubeRootPhase
 import QOU.StandardModel.ColourTripletCommutant
 import QOU.StandardModel.ColourKazhdanWenzlTwist
+import QOU.StandardModel.ColourLeviA2
 import QOU.StandardModel.ElectroweakBringSchwingerBridge
 import QOU.StandardModel.ElectroweakSweedlerScaleAndRGThresholds
 import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
@@ -2978,6 +2979,8 @@ import QOU.MassTheory.MTower.PressureDepth
 import QOU.MassTheory.MTower.RenewalTail
 import QOU.MassTheory.MTower.TruncationRenewal
 import QOU.MassTheory.MTower.ColourWalkSortedWords
+import QOU.MassTheory.MTower.ColourWeightFromTrace
+import QOU.MassTheory.MTower.CentreChartVsTrace
 import QOU.MassTheory.MTower.SlotDividedPower
 import QOU.MassTheory.MTower.ContactSpectralFunctional
 import QOU.MassTheory.MTower.LogDetSubmodular
@@ -3155,6 +3158,8 @@ import QOU.Nuclear.ReadingThreeTraceFloor
 import QOU.Nuclear.ReadingThreeCapParity
 import QOU.Nuclear.ContactDependentBudgetConjecture
 import QOU.Nuclear.EdgeLinkClosureShare
+import QOU.Nuclear.ClosedLinkMirrorShare
+import QOU.Nuclear.OctahedralCellTerm
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.Core.ConcaveHermiteHadamardStagedCut

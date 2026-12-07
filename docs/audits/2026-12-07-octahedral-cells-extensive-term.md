@@ -32,3 +32,27 @@ Blind weight from the corpus cell pattern (one factor ρ_q1 per extra vertex: fa
 
 ## Next
 On the one-density base, OV-any needs (i) an isospin-blind reason for counting every octahedron (tetrahedra are counted only when balanced), (ii) a Lean class (octahedral cell term, no instance) before any Conditional row, and (iii) the Coulomb base decision.
+
+## Round 3 (owner cards 2026-12-07 06:44Z "Do all three" and 06:46:55Z "Both, as Conditional rows")
+
+**Coulomb base.** Owner ruling: production stays on the q₀² Coulomb; the one-density Coulomb and the octahedral term are Conditional rows beside it.
+
+**Lean.** `QOU/Nuclear/OctahedralCellTerm.lean`: class `OctahedralCellTerm` (strong = base + w·Σ caps over complete octahedra), **no instance**; proved under it: `base_le` (octahedra only add binding for w, caps ≥ 0), `le_base_add_card` (at most w per octahedron, so at most extensive), `eq_base_of_empty`. `QOU/Nuclear/ClosedLinkMirrorShare.lean`: a framed share t^a·u^b·w (u = t⁻¹, w = 1/[2]) is mirror-invariant iff a = b (`framed_share_bar_invariant_iff`, t > 0, t ≠ 1; stated over an ordered commutative ring, no field), so under the class `ClosedLinkShareIsFramedAndMirrorInvariant` (no instance) the closed-link share is exactly 1/[2]_t (`closed_share_eq_inv_qdim`), the geometric mean of z_D and its mirror (`open_mul_mirror`); the arithmetic bar average is mirror-invariant but z_D + z̄_D ≠ 2·(1/[2]_t) for t ≠ 1 (`arith_mean_ne_inv_qdim`, division-free), so the framed-share class singles out TF-G. Both files lean-direct exit 0, axioms propext / Classical.choice / Quot.sound, no `sorryAx`.
+
+**Conditional row** `binding_one_density_octahedral` (ACCURACY §3.2c), preregistered in `PREREGISTRATION-row.md`: the existing one-density row (production strong part, site-sum Coulomb, shell at c_fcc) plus OV-any, which is isospin-blind and so free of the PR 12725 proton-labelling artefact. Producer `computations/probes/octahedral_cells/one_density_octahedral_row.py` reproduces the one-density row (16.16 % mean) and gives **7.90 % mean / 7.72 % median / 7.46 % weighted**; signed by band +3.4 % (A ≤ 16), −4.8 % (17–56), −7.3 % (57–150), −7.6 % (A > 150). Prediction (4 to 8 %) held. With production edges the row is weaker than the TF-edge diagnostic above (4.0 % weighted), because the production share binds less in heavy nuclei; TF on that row needs its own owner go.
+
+## Round 4: the same row with TF edges (owner card 2026-12-07 07:13:23Z, "Add TF as a second row")
+
+Preregistered in `computations/probes/octahedral_cells/PREREGISTRATION-row-tf.md` (own commit, before the run). It is the production-edge row with each edge share replaced by the TF rule, s = (q²/[2]_q)^(1−φ)·(1/2)^φ. φ is the fraction of the 2π dihedral angle around the edge that the present tetrahedra and octahedra fill. The rule is added as strong(TF) − strong(S0) on the mass-table strong part; S0 reproduces that part to 10⁻⁶ MeV on ¹⁶O, ⁵⁶Fe and ²⁰⁸Pb. Witness: `one-density-octahedral-row.witness.json`, variant `V5_TF_edges_plus_octahedra`.
+
+| Row (2542 nuclides) | mean | median | weighted | signed A 2–16 | 17–56 | 57–150 | ≥ 151 |
+|---|---|---|---|---|---|---|---|
+| one density (V5) | 16.16 % | 16.55 % | 16.70 % | −4.3 | −11.7 | −15.4 | −17.5 |
+| + octahedra, production edges | 7.90 % | 7.72 % | 7.46 % | +3.4 | −4.8 | −7.3 | −7.6 |
+| + octahedra, TF edges | **4.77 %** | 4.19 % | 4.08 % | +10.3 | 0.0 | −3.5 | −4.2 |
+
+The prediction held: the mean is in the 3–6 % window, it is below 7.90 %, and the light band got worse. (The prediction text says "from A ≥ 21", but the bands are 2–16, 17–56, 57–150 and ≥ 151. The claim holds for every band from 17 up.) The row is wired as a second Conditional row in ACCURACY.md §3.2c, `binding_one_density_octahedral_tf`. It is conditional on EdgeShareLogAffineInClosure and OctahedralCellTerm (neither has an instance) and on the one-density classes. Production is unchanged.
+
+Caveats:
+- The light band now overbinds by 10 %, and heavy nuclei still underbind by about 4 %. The two terms do not close the extensive term between them.
+- The TF interpolation is a Reading. A sibling thread ("Derive the TF edge-share rule") reports a no-go for the angle-fraction form: arccos(1/3)/π is irrational, so the power is not a Hecke trace value. It is also pursuing a cell-count form from gluing.
