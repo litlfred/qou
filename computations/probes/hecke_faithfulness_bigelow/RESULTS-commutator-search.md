@@ -36,6 +36,5 @@ pre-stated tests and decision rule were applied unchanged.
 It rules out Bigelow-style commutators [γ, β₅] with |γ| ≤ 6 and conjugate-commutators with
 conjugator length ≤ 4. It says nothing about longer γ; Hecke faithfulness at n = 5 stays open,
 and `conj:gauge-hecke-realization` keeps its status. In Bigelow's B₄ argument the device works
-because the (2,2) module factors through B₃, where (σ₁σ₂)³ is central; no H₅ module other than
-the hooks and (5),(1⁵) factors through a smaller braid group, which is consistent with the absence
-of short hits here.
+because the (2,2) module factors through B₃, where (σ₁σ₂)³ is central. No analogue of that
+factorisation for (3,2) is used or claimed here.
