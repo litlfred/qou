@@ -66,3 +66,6 @@ Blocks:
 - hecke-generator-poly-reduction
 
 Done when: each block above leaves the baseline (result-completeness-ratchet --update) or carries a recorded reason it cannot, and the PR is handed to the merge steward.
+
+## 2026-12-07
+41 of 54 passed and recorded; PR #13193 (head fa87ee07ea922e2f16eb8b8399c7e1bedfd5ab97), handed to the merge steward. 13 moved to qou-6q2c.
