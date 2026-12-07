@@ -1,3 +1,5 @@
+The identity is the case $N = 5$, $n = 3$ of the distribution relation for polylogarithms at roots of unity. Taking real parts turns trilogarithms into $\mathrm{Cl}_3$ values, and the reflection $\theta \mapsto 2\pi - \theta$ folds the four roots into two pairs.
+
 **Step 1 (multiplication formula).** The classical $N$-th roots-of-unity
 multiplication identity for $\mathrm{Li}_n$:
 
@@ -55,8 +57,8 @@ following decomposition:
 | **(b)** Antisymmetric: $\mathrm{Cl}_3(2\pi/5) - \mathrm{Cl}_3(4\pi/5)$ | no closed form modulo $\zeta(3)$ + Tate is known | 1 |
 | **Total** | | **2** (matches Borel rank) |
 
-The genuinely-new content of the depth correspondence at depth 3 over $\mathbb{Q}(\zeta_5)$
-is therefore **one specific real number**:
+What the identity leaves undetermined at depth 3 over $\mathbb{Q}(\zeta_5)$
+is the antisymmetric combination:
 
 $$
   \mathrm{Cl}_3\!\left(\tfrac{2\pi}{5}\right) - \mathrm{Cl}_3\!\left(\tfrac{4\pi}{5}\right)
@@ -67,13 +69,4 @@ Whether this admits a closed form modulo $\zeta(3)$ + Tate is open.
 Neither the reflection formula nor the multiplication formula (the
 present proposition) reduces it further at depth 3 over $\mathbb{Q}(\zeta_5)$;
 a further reduction would require Goncharov's 22-term relation or a
-similar weight-3 functional equation.
-
-### Reduction of the depth-3 surface
-
-At depth 3 over $\mathbb{Q}(\zeta_5)$, $\mathrm{Im}\,\mathrm{Li}_3(\zeta_5)$ is
-Tate-rational by the reflection formula,
-$\mathrm{Im}\,\mathrm{Li}_3(\zeta_5^2) = 2\pi^3/125$ is Tate-rational, and
-$\mathrm{Cl}_3(2\pi/5) + \mathrm{Cl}_3(4\pi/5) = -12\zeta(3)/25$ by the identity
-above. The only quantity not determined is the single real number
-$\mathrm{Cl}_3(2\pi/5) - \mathrm{Cl}_3(4\pi/5) \approx 0.955$. $\square$
+similar weight-3 functional equation. $\square$
