@@ -83,3 +83,13 @@ T4 and T5 fail. The ground state is better only in A 17–56 (16.5 %).
 ## Addendum 3: Coulomb-aware placement (PR #12901, commit 10a696b06)
 
 G4 (Coulomb-aware placement + ladder): median 63.4 %, mean step 16.22 MeV, against G2 63.3 % and 16.18 MeV. T6 fails. The local swap search barely moves the protons (²⁰⁸Pb E_C 821.96 vs 825.30 MeV), so the step does not move toward the S_A value (13.11 MeV). A global, proton-outward placement was not tried (PR #12901's domain).
+
+## Addendum 4: outward placements (PR #12901)
+
+| Arm | step (need 13.79) | rms | median |
+|---|---:|---:|---:|
+| G5 IN-own | 17.13 | 4.72 | 72.2 % |
+| G6 OUT-own (protons filled outside-in) | 25.49 | 12.48 | 308.1 % |
+| G7 OUT+C | 16.60 | 6.56 | 69.7 % |
+
+T7 fails. Spreading the protons outward makes the step much larger, not smaller: an outer proton shell plus an inner neutron core gains more strong count per added proton. **The placement route is closed for the step as well as for binding** (PR #12901). Every correlated classical placement overshoots the per-conversion step by 2.4 to 12 MeV; only the uncorrelated S_A average lands within 0.7 MeV of the need. Open question for a derivation: why the β⁻ step should see the S_A (trace) average of the isospin-invariant lift while the binding sees a correlated state.
