@@ -4,6 +4,53 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import Mathlib.CategoryTheory.Preadditive.Basic
 import MathlibExt.PivotalCategory
 
+/-!
+# MathlibExt.PivotalDuality — the pivotor respects duals; quantum traces and the left/right swap
+
+[`PivotalCategory.lean`](PivotalCategory.lean) states a pivotal structure in the literature's sense:
+a natural isomorphism `a : 𝟭 C ≅ ᘁᘁ` that is **monoidal** (`pivotor_tensor`, against
+`tensorDoubleDualIso`).  This file derives what that buys, and defines the traces.
+
+## Main statements
+
+* `endUnit_comm`, `endUnitCommMonoid`, `endUnitCommRing` — **Eckmann–Hilton**: the scalars
+  `End (𝟙_ C)` of any monoidal category commute, so they form a commutative monoid, and a
+  commutative ring when `C` is preadditive.  Mathlib v4.24 has neither instance.
+* `pivScalar_eq_id` — the pivotor is **normalised on the unit**.  Monoidality is stated for `⊗`
+  only; the unit condition is derived from it (as for any monoidal natural *isomorphism*).
+* `pivotor_rightDual` — **the pivotor is compatible with duality**: `a_{Xᘁ} = (a_X⁻¹)ᘁ`
+  (EGNO, *Tensor Categories*, §4.7).  Derived from `pivotor_tensor` and naturality; no extra field.
+* `qTrRight`, `qTrLeft` — the right and left **quantum traces** of an endomorphism, scalars in
+  `End (𝟙_ C)`.
+* `qTrRight_rightAdjointMate`, `qTrLeft_rightAdjointMate` — **the left/right swap**:
+  `tr_R(fᘁ) = tr_L(f)` and `tr_L(fᘁ) = tr_R(f)`.  The dimension form, and
+  `qDim(Xᘁ) = qDim(X)` in a spherical category, are in
+  `BraidKnotOctonion/SphericalDualDimension.lean`.
+
+## The argument
+
+`pivEv X := (a_X ▷ Xᘁ) ≫ ε_{Xᘁ}` is the evaluation of `Xᘁ ⊣ Xᘁᘁ` transported along the pivotor.
+It is dinatural (`pivEv_dinat`, naturality of `a`) and monoidal (`pivEv_tensor`, which is exactly
+`pivotor_tensor` read through `tensorDoubleDualIso_inv_evaluation`).  Dinaturality against
+`ε_X : Xᘁ ⊗ X ⟶ 𝟙`, monoidality at `(Xᘁ, X)`, the mate of an evaluation
+(`rightAdjointMate_evaluation`) and the snake give `(Xᘁ ◁ a_X) ≫ pivEv Xᘁ = ε_X ≫ c` for one
+scalar `c`; the same moves at `λ_Z` show `c` is absorbed by every `pivEv`, and the snake at `𝟙`
+then forces `c = 1` (`pivScalar_eq_id`).  Pairing against `ε_X` is injective, which turns the
+result into `a_{Xᘁ} ≫ (a_X)ᘁ = 𝟙`.
+
+`(𝟙_ C)ᘁ` written directly elaborates through Mathlib's `hasRightDualUnit` (priority 1000), not
+`RightRigidCategory.rightDual` (priority 100); the two are not definitionally equal.  `unitDual`
+names the rigid one, and the unit's mates are taken with that instance explicitly.
+
+## References
+
+* [egno2015] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*, AMS Math. Surveys
+  and Monographs 205 (2015), §2.10 (duals under monoidal functors) and §4.7 (pivotal structures,
+  traces, `dim_L(V*) = dim_R(V)`).
+* [turaev1994] V. G. Turaev, *Quantum invariants of knots and 3-manifolds*, de Gruyter 1994, §I.1.
+* Mathlib, `CategoryTheory/Monoidal/Rigid/Basic.lean`, "Future work" (pivotal categories).
+-/
+
 namespace MathlibExt
 
 open CategoryTheory MonoidalCategory
@@ -54,6 +101,7 @@ open PivotalCategory
 noncomputable def pivEv (X : C) : X ⊗ (X : C)ᘁ ⟶ 𝟙_ C :=
   ((pivotorApp X).hom ▷ (X : C)ᘁ) ≫ ε_ ((X : C)ᘁ) (((X : C)ᘁ : C)ᘁ)
 
+/-- **Dinaturality of the transported evaluation**, from naturality of the pivotor. -/
 theorem pivEv_dinat {X Y : C} (f : X ⟶ Y) :
     (X ◁ rightAdjointMate f) ≫ pivEv X = (f ▷ (Y : C)ᘁ) ≫ pivEv Y := by
   unfold pivEv
@@ -61,6 +109,7 @@ theorem pivEv_dinat {X Y : C} (f : X ⟶ Y) :
     ← rightAdjointMate_comp_evaluation (rightAdjointMate f), ← Category.assoc,
     ← comp_whiskerRight, ← pivotor_naturality, comp_whiskerRight, Category.assoc]
 
+omit [RightRigidCategory C] [PivotalCategory C] in
 /-- **Snake for a transported evaluation**: pairing `g ▷ A ≫ ε` against the coevaluation of
 `A ⊣ B` returns `g`. -/
 theorem snake_transport {X A B : C} [ExactPairing A B] (g : X ⟶ B) :
@@ -79,6 +128,7 @@ theorem pivEv_snake (X : C) :
       = (ρ_ X).hom ≫ (pivotorApp X).hom :=
   snake_transport _
 
+omit [PivotalCategory C] in
 /-- **The double-dual comparison against the evaluation.**  Under `tensorDoubleDualIso`, the
 canonical evaluation of `(X ⊗ Y)ᘁ ⊣ (X ⊗ Y)ᘁᘁ` is the nested evaluation of the tensor pairing of
 `Yᘁ ⊣ Yᘁᘁ` and `Xᘁ ⊣ Xᘁᘁ`, read through `(X ⊗ Y)ᘁ ≅ Yᘁ ⊗ Xᘁ`. -/
@@ -132,6 +182,8 @@ abbrev unitDual (C : Type u) [Category.{v} C] [MonoidalCategory C] [RightRigidCa
 noncomputable def unitCoev : 𝟙_ C ⟶ unitDual C :=
   η_ (𝟙_ C) (unitDual C) ≫ (λ_ _).hom
 
+omit [PivotalCategory C] in
+/-- The unit's snake, in the form used below. -/
 theorem unitCoev_evaluation :
     (unitCoev (C := C) ▷ 𝟙_ C) ≫ ε_ (𝟙_ C) (unitDual C) = (λ_ (𝟙_ C)).hom := by
   unfold unitCoev
@@ -139,6 +191,7 @@ theorem unitCoev_evaluation :
           ≫ (𝟙_ C ◁ ε_ (𝟙_ C) (unitDual C)) ≫ (λ_ _).hom := by monoidal
     _ = _ := by rw [ExactPairing.evaluation_coevaluation_assoc]; monoidal
 
+omit [PivotalCategory C] in
 /-- **The mate of a left unitor**, read through `(𝟙 ⊗ Z)ᘁ ≅ Zᘁ ⊗ 𝟙ᘁ`. -/
 theorem rightAdjointMate_leftUnitor (Z : C) :
     rightAdjointMate (λ_ Z).hom ≫ (tensorRightDualIso (𝟙_ C) Z).hom
@@ -156,6 +209,7 @@ theorem rightAdjointMate_leftUnitor (Z : C) :
           ⊗≫ ε_ Z (HasRightDual.rightDual Z) := by rw [unitCoev_evaluation]
     _ = _ := by monoidal
 
+omit [PivotalCategory C] in
 /-- **The mate of an evaluation is the coevaluation**, read through `(Xᘁ ⊗ X)ᘁ ≅ Xᘁ ⊗ Xᘁᘁ`. -/
 theorem rightAdjointMate_evaluation (X : C) :
     unitCoev ≫ @rightAdjointMate C _ _ ((X : C)ᘁ ⊗ X) (𝟙_ C) _ (RightRigidCategory.rightDual _)

@@ -523,6 +523,8 @@ import BraidKnotOctonion.BraidedQuantumDimension
 import MathlibExt.PivotalCategory
 import BraidKnotOctonion.TwistedQuantumDimension
 import BraidKnotOctonion.SphericalCategory
+import MathlibExt.PivotalDuality
+import BraidKnotOctonion.SphericalDualDimension
 import MathlibExt.GramNondegenerate
 import MathlibExt.GroupAlgebraCenter
 import MathlibExt.RepresentationCharacter
