@@ -1,0 +1,17 @@
+{
+ "description": "Local word-difference vs absolute, A<=20, strong part only (scope a); E1 exact as a cell identity",
+ "q0Anchor": "proton",
+ "checks": {
+  "E1_exact": true
+ },
+ "allPassed": true,
+ "data": {
+  "n": 43,
+  "E1_exact_cell_identity": true,
+  "E1_max_abs_local_minus_absolute_MeV": "2.0599e-94",
+  "slope_local": "1.3429",
+  "r2_local": "0.05257",
+  "slope_ame": "10.95",
+  "r2_ame": "0.5956"
+ }
+}
