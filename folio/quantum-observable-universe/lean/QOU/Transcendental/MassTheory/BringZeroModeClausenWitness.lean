@@ -1,8 +1,4 @@
-import QOU.MassTheory.EmCouplingBringZeroMode
-import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeBloch
-import QOU.Transcendental.MassTheory.CatalanClausenBridge
-import QOU.Transcendental.BraidKnotOctonion.Clausen
-import Mathlib.Analysis.Real.Pi.Bounds
+import QOU.Transcendental.MassTheory.BringZeroModeClausenWitness.BringZeroModeValuePos
 
 /-!
 # `BringZeroModeBlochClass`: what its field actually asks (issue #7942)
@@ -30,23 +26,16 @@ here proves or refutes it.
 
 -- Ref: [leitner2026] prop:em-coupling-bring-zero-mode
 
-Archimedean step: T2 `exists_Cl_2_eq_bringZeroModeValue` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
+The earlier steps of this file are a chain of modules under `BringZeroModeClausenWitness/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 exists_Cl_2_eq_bringZeroModeValue
 -/
 
 namespace QOU.Archimedean
 open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 
 open Real
-
-/-- `2/(3π) < 2/9`, from `π > 3`. -/
-theorem bringZeroModeValue_lt : bringZeroModeValue < 2 / 9 := by
-  unfold bringZeroModeValue
-  have hπ : (3 : ℝ) < Real.pi := by linarith [Real.pi_gt_d2]
-  rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
-  nlinarith
-
-theorem bringZeroModeValue_pos : 0 < bringZeroModeValue := by
-  unfold bringZeroModeValue; positivity
 
 /-- **The Clausen witness.**  There is `θ ∈ [0, π/2]` with
     `Cl₂(θ) = 2/(3π)`, by the intermediate value theorem between
