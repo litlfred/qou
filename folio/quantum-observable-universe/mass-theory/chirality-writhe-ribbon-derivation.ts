@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:chirality-writhe-ribbon-derivation",
   title:
-    "Chirality factor $1 + w \\cdot h$ from ribbon-twist framing (writhe $w$)",
+    "Ribbon-framed chirality factor $1 + w \\langle c\\rangle_\\beta \\cdot h$ from ribbon-twist framing (writhe $w$)",
   lean: {
     ref: "qou:QOU.BraidKnot.ChiralityWritheRibbon.chirality_writhe_ribbon",
     validation: "not_checked",

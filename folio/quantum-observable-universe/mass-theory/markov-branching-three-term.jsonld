@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-branching-three-term"
+  ],
   "tags": [
     "branching",
     "q-integer",

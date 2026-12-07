@@ -9,6 +9,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:y-lambda-cyclotomic-factorization"],
+  proofs: ["prf:y-lambda-recipe-from-partition"],
   cites: ["wenzl1988", "macdonald1995"],
   tags: [
     "y-lambda",

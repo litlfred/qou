@@ -1,9 +1,4 @@
-The proof is the constructive sequential cyclotomic-division
-algorithm. The general existence/uniqueness of the cyclotomic
-expansion (with $a_m \in \mathbb{Z}[q^{\pm 1}]$, no termination)
-is the content of
-([Habiro completion](#prop:full-pole-structure-mass-trace)); the
-present proof specialises to atomic braids and establishes termination.
+The idea is that the $q$-Pochhammer symbols form a staircase, $(u;u)_{m+1} = (u;u)_m(1 - u^{m+1})$, so an integer polynomial can be expanded in them by dividing successively by $1 - u, 1 - u^2, 1 - u^3, \ldots$ and keeping the remainder at each stage. Each division takes the remainder as the next coefficient and lowers the degree of the quotient by the degree of the divisor, so the process stops, and the degree bound on the remainders makes the coefficients unique. The general existence of a cyclotomic expansion of the cleared numerator, with no termination claim, is part 2 of the [Habiro completion](#prop:full-pole-structure-mass-trace); the steps below give termination and the depth bound.
 
 ### Step 1: Integrality of $p(u)$
 
@@ -41,15 +36,14 @@ because $\deg a_m \leq m$, and therefore
 $\deg p_{m+1} = \deg p_m - (m+1)$. Hence, as long as the recursion
 runs, $\deg p_m = d - \sum_{k=0}^{m-1}(k+1) = d - \binom{m+1}{2}$,
 which is strictly decreasing, and the process terminates after finitely
-many steps. Since $\binom{m+1}{2} \leq d$ for every step that is
-reached, $m_{\max} \leq \lceil \sqrt{2d} \rceil$.
+many steps. The last step $M = m_{\max}$ is reached with $p_M \neq 0$ (for $p \neq 0$), so $\deg p_M = d - \binom{M+1}{2} \geq 0$, which is the bound $M(M+1)/2 \leq d$ of the statement, and hence $M \leq \lceil \sqrt{2d} \rceil$.
 
 ### Step 4: Reconstruction and uniqueness
 
-Unrolling the recursion gives
+Unrolling the recursion, $p_m = a_m + (1 - u^{m+1})\,p_{m+1}$ at each stage, so substituting each line into the one before gives
 $p(u) = \sum_{m \leq m_{\max}} a_m(u)\,(u; u)_m$. For uniqueness,
-at the smallest $m$ where $a_m \neq a_m'$ the polynomial
-$a_m - a_m'$ would be divisible by $1 - u^{m+1}$, but
+suppose two such expansions differ and let $m$ be the smallest index where $a_m \neq a_m'$. Subtracting the expansions, the terms below $m$ cancel, every term above $m$ contains the factor $(u;u)_{m+1} = (u;u)_m(1 - u^{m+1})$, and cancelling the common factor $(u;u)_m$ (a nonzero element of the domain $\mathbb{Z}[u]$) shows that
+$a_m - a_m'$ is divisible by $1 - u^{m+1}$, but
 $\deg(a_m - a_m') \leq m < m+1 = \deg(1 - u^{m+1})$ — contradiction.
 
 ## Examples

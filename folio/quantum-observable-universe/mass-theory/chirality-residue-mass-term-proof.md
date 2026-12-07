@@ -8,8 +8,8 @@ $$
   D_q^2(\lambda) \;=\; (q^{c_\lambda} - q^{-c_\lambda})^2 / (q - q^{-1})^2,
 $$
 
-then, for $q$ not a root of unity, its kernel is exactly the locus $c_\lambda = 0$. This eigenvalue formula is not derived here. By [confinement-categorical](#prop:confinement-categorical), the kernel would be the gauge-invariant background that survives the GB-filtration spectral-sequence collapse.
+then, for $q$ not a root of unity, its kernel is exactly the locus $c_\lambda = 0$. This eigenvalue formula is pending. By [confinement-categorical](#prop:confinement-categorical), the kernel would be the gauge-invariant background that survives the GB-filtration spectral-sequence collapse.
 
-*Relation to the mass-tower coefficient stratification.* By [mass-tower-coefficient-stratification](#conj:mass-tower-coefficient-stratification), the prefactor $\alpha_3$ is the self-conjugate restricted weight on $\Lambda_3$, and the chirality sub-stratum at depth $3$ is the self-conjugate locus $c_\lambda = 0$; this identifies $\mathfrak{m}^{\mathrm{chir},(3)}$ with the Wigner $np$-pairing term ([Wigner $np$ pairing](#prop:wigner-np-pairing)).
+*Relation to the mass-tower coefficient stratification.* By [mass-tower-coefficient-stratification](#conj:mass-tower-coefficient-stratification), the prefactor $\alpha_3$ is the self-conjugate restricted weight on $\Lambda_3$, and the chirality sub-stratum at depth $3$ is the self-conjugate locus $c_\lambda = 0$; this identifies $\mathfrak{m}^{\mathrm{chir},(3)}$ with the Wigner $np$-pairing term ([Wigner $np$ pairing](#rem:wigner-np-pairing)).
 
 *Boundedness.* [plancherel-weight-boundedness](#prop:plancherel-weight-boundedness) bounds the classical weights, $\sum_{\lambda \in \Lambda_k} w_\lambda(1) \leq 1$. The weights above are $q$-deformed, and $\sum_\lambda w_\lambda(q)$ exceeds $1$ for $n \geq 7$, so a $q$-deformed boundedness result would be needed to bound the chirality sub-sum.

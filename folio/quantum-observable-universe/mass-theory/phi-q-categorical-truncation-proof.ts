@@ -5,19 +5,12 @@ export default remark({
   interprets: "conj:phi-q-categorical-truncation",
   uses: [
     "conj:phi-q-categorical-truncation",
+    // Items 1-4 carry the centre-projection half; item 5 shows the per-level
+    // Phi_q identity cannot hold together with stabilisation.
     "prop:cell-depth-truncation",
     "prop:categorical-mass-markov",
-    // Step 4's starting identity: the transient trace at p_i evaluates to
-    // Phi_q(z_i). Unstratified, which is why the next entry is also needed.
-    "cor:quantum-dilogarithm",
-    // The level-by-level refinement Step 4 actually consumes, and which the
-    // gap-closure section already names as the structural bridge for it.
+    // Step 5 is conditional on this conjecture, named as such in the prose.
     "conj:quantum-dilogarithm-stratified",
-    // conj:brane-tower-z-habiro is NOT listed although the prose cites it
-    // twice: once naming it as the open target, once observing the empirical
-    // k=2 sweet spot is consistent with this proposition. Corroboration and
-    // an open-target pointer, not a prerequisite -- and a proof of a
-    // provable-kind parent may not depend on a conjecture.
   ],
   tags: [
     "brane-tower",

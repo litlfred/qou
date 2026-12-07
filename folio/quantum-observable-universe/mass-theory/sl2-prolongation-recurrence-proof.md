@@ -1,5 +1,6 @@
-By [A fixed-depth recurrence for the prolonged periods exists (Cayley–Hamilton)](#prop:prolonged-periods-fixed-depth)
-the prolongation acts through a $2\times 2$ operator $B$ on the $W$-Hodge plane,
+The recurrence is the Cayley--Hamilton identity of a $2 \times 2$ matrix whose determinant is forced to be $1$ by a symplectic form. The statement is an implication: under hypothesis (P), that the prolonged periods are the values $a_D^{(n)} = \varphi(B^n v_0)$ of one $2 \times 2$ operator $B$ on the $W$-Hodge plane, they obey a one-parameter recurrence. The proof uses (P) and nothing else about the periods; the [fixed-depth proposition](#prop:prolonged-periods-fixed-depth) supplies (P) for $n \le 4$.
+
+By (P) the prolongation acts through a $2\times 2$ operator $B$ on the $W$-Hodge plane,
 and Cayley--Hamilton gives $B^2 = \mathrm{tr}(B)\,B - \det(B)\,\mathbf 1$.
 
 The cup-product pairing $\langle\alpha,\beta\rangle = \int \alpha\wedge\beta$ on
@@ -21,4 +22,12 @@ which is the
 period functional $\varphi(\,\cdot\,v_0)$ gives
 $a_D^{(n+2)} = \tau\,a_D^{(n+1)} - a_D^{(n)}$, leaving the single unknown
 $\tau$, recoverable from any three consecutive periods as
-$\tau = (a_D^{(n)} + a_D^{(n+2)})/a_D^{(n+1)}$. $\qquad\blacksquare$
+$\tau = (a_D^{(n)} + a_D^{(n+2)})/a_D^{(n+1)}$.
+
+Each step after (P) is unconditional: the symplectic form gives
+$\det B = 1$, and Cayley--Hamilton propagates to every power. So wherever the
+recurrence fails for the actual periods, it is (P) that fails. The
+closed form $a_D^{(n)} = S(n)/n$ in the statement's scope section grows faster
+than any geometric sequence, so it is not of the form $\varphi(B^n v_0)$ for a
+fixed $2 \times 2$ operator, and the recurrence holds for the actual periods
+only in the range where the premise does. $\qquad\blacksquare$

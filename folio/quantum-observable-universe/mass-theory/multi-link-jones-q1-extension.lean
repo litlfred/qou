@@ -8,7 +8,7 @@ import BraidKnotOctonion.BraidLinkTypes
 investigation.**
 
 The Q_β precision ladder
-([`prop:q-beta-categorical-precision-ladder`](#prop:q-beta-categorical-precision-ladder))
+([`rem:q-beta-categorical-precision-ladder`](#rem:q-beta-categorical-precision-ladder))
 established c_1, c_2 from Kashiwara (`b`, `b²`), c_3 from Hopf-Jones at
 q = 1 (`-2`), c_4 from mixed Kashiwara + Hopf-half (`b² + 1/2`). The
 simple alternating Kashiwara × Jones pattern at odd k = 3 suggests

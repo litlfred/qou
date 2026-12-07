@@ -1,4 +1,4 @@
-**Conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](#conj:borromean-quark).**
+**Conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](#def:borromean-quark).**
 The **eigenvalues** of the photon-electron transfer matrix $T_{\gamma e}(q)$ determine the orbital shell structure of an atom. Shell $n$ corresponds to the $n$-th power $T_{\gamma e}^n$. The shell energies satisfy a **Chebyshev recurrence** in $q$.
 
 ## The characteristic polynomial

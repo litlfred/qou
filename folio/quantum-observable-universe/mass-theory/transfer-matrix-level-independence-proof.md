@@ -1,40 +1,13 @@
-**Proof.**
+**Proof.** All three parts rest on the fact that the categorical transfer matrix is computed from a single element of the Hecke algebra, $\rho(\beta_{\mathfrak{H}})$, through a trace. Part (1) identifies that trace with the product of constituent factors; parts (2) and (3) show that, once the trace is normalised for writhe and strand number, it depends only on the link obtained by closing the braid, so neither the route by which the braid was built nor the representative chosen can change it.
 
-**(1) Constituent-composite agreement.**
-By
-([constituent-composite agreement](#lem:tmli-constituent-composite-agreement)),
-which applies under the generator-monotone hypothesis of part (1),
-the constituent product $\prod \hat{V}_i^{\mathrm{const}}$ equals the
-composite Markov trace
-$\mathrm{tr}_M(\rho(\beta_{\mathfrak{H}})) = P_{K_{\mathfrak{H}}}(q)$
-as exact elements of the coefficient ring.
+**(1) Constituent-composite agreement.** Under the generator-monotone hypothesis (or a cyclic rotation of it), [constituent-composite agreement](#lem:tmli-constituent-composite-agreement) gives $\prod \hat{V}_i^{\mathrm{const}} = \mathrm{tr}_M(\rho(\beta_{\mathfrak{H}})) = P_{K_{\mathfrak{H}}}(q)$ as exact elements of the coefficient ring. A cyclic rotation is a conjugation, which does not change the trace, so the rotated case reduces to the monotone one.
 
-**(2) Path independence on $\mathcal{S}_p$.**
-All braiding takes place within the :refterm[exceptional divisor]{#exceptional-divisor}
-([vertex operators factor through $\mathcal{S}_p$](#prop:vertex-is-exceptional-divisor)).
-Two braiding operations $T_1, T_2$ that produce isotopy-equivalent
-configurations have braid words $\beta_1, \beta_2$ whose closures
-$\hat{\beta}_1, \hat{\beta}_2$ are ambient-isotopic.  By Markov's
-theorem $\beta_1$ and $\beta_2$ are related by conjugation and
-stabilisation. The trace $\mathrm{tr}_M$ is invariant under conjugation
-([Jones--Markov trace](#thm:jones-markov-trace)) and is multiplied by
-$z$ or $z_{-}$ under positive or negative stabilisation; the normalising
-factor $(z\,z_{-})^{-(N-1)/2}(z/z_{-})^{-e(\beta)/2}$ is unchanged by
-conjugation and is multiplied by $z^{-1}$ or $z_{-}^{-1}$ under the two
-stabilisations. Hence
-$\widehat{\mathrm{tr}}_M(\rho(\beta_1)) = \widehat{\mathrm{tr}}_M(\rho(\beta_2))$
-and $\widehat{\mathcal{T}}(T_1) = \widehat{\mathcal{T}}(T_2)$.
+**(2) Path independence on $\mathcal{S}_p$.** All braiding takes place within the :refterm[exceptional divisor]{#exceptional-divisor} ([vertex operators factor through $\mathcal{S}_p$](#conj:vertex-is-exceptional-divisor), a conjecture, so this step is conditional on it), so a braiding operation is recorded by the braid word it produces. If $T_1$ and $T_2$ give isotopy-equivalent configurations, their words $\beta_1, \beta_2$ have ambient-isotopic closures, and by Markov's theorem they are related by a finite sequence of conjugations and stabilisations. It suffices to check that $\widehat{\mathrm{tr}}_M$ is unchanged by each move.
 
-The specific sequence of crossings within $\mathcal{S}_p$ does not matter:
-all that matters is the isotopy class of the resulting link.  The
-blow-down map $\pi$ collapses $\mathcal{S}_p$ to $p$, erasing the
-internal history.
+- Conjugation leaves $\mathrm{tr}_M$ unchanged ([Jones--Markov trace](#thm:jones-markov-trace)), and it changes neither $N$ nor the exponent sum $e$, so the normalising factor is unchanged too.
+- A positive stabilisation $\beta \mapsto \beta\sigma_N$ multiplies $\mathrm{tr}_M$ by $z$ and raises both $N$ and $e$ by one, which multiplies the normalising factor by $(z z_-)^{-1/2}(z/z_-)^{-1/2} = z^{-1}$.
+- A negative stabilisation $\beta \mapsto \beta\sigma_N^{-1}$ multiplies $\mathrm{tr}_M$ by $z_-$, raises $N$ by one and lowers $e$ by one, which multiplies the normalising factor by $(z z_-)^{-1/2}(z/z_-)^{1/2} = z_-^{-1}$.
 
-**(3) Well-definedness.**
-Independence from the braid representative is part (2).  Independence from the order of
-crossing evaluation follows from the right-to-left peeling argument
-in the Markov trace product
-([Markov trace product](#thm:markov-trace-product)): the
-generators are peeled in decreasing order, and the result is
-independent of the order in which crossings at a fixed generator
-were originally applied.  $\square$
+In each case the two changes cancel, so $\widehat{\mathrm{tr}}_M(\rho(\beta_1)) = \widehat{\mathrm{tr}}_M(\rho(\beta_2))$ and $\widehat{\mathcal{T}}(T_1) = \widehat{\mathcal{T}}(T_2)$. In particular the sequence of crossing changes inside $\mathcal{S}_p$ enters only through the isotopy class of the final configuration; the blow-down $\pi \colon \mathcal{S}_p \to p$ keeps that class and nothing else.
+
+**(3) Well-definedness.** Independence from the braid representative is the computation in part (2), applied to any two braids with isotopic closures. Independence from the order in which the crossings of a fixed word are evaluated holds because $\rho$ is a homomorphism into an associative algebra: $\rho(\beta_{\mathfrak{H}})$ is the product of the generator images in the order of the word, whatever bracketing is used to compute it, and the trace is a function of that one element. The [Markov trace product](#thm:markov-trace-product) is one such evaluation order. Two different words for the same configuration are again covered by part (2). $\square$

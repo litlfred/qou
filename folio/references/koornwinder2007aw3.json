@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koornwinder2007aw3",
+  "type": "article-journal",
+  "title": "The relationship between Zhedanov's algebra AW(3) and the double affine Hecke algebra in the rank one case",
+  "author": [
+    {
+      "family": "Koornwinder",
+      "given": "Tom H."
+    }
+  ],
+  "container-title": "SIGMA. Symmetry, Integrability and Geometry: Methods and Applications",
+  "volume": "3",
+  "page": "063",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "DOI": "10.3842/SIGMA.2007.063",
+  "URL": "https://arxiv.org/abs/math/0612730",
+  "note": "arXiv:math/0612730. Two-generator relations (2.1)-(2.2) of AW(3) and structure constants (2.4) in terms of the Askey-Wilson parameters a, b, c, d."
+}

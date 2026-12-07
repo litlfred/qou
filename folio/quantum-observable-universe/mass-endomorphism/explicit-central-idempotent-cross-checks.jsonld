@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-jucys-murphy-central-elements-qou",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-explicit-central-idempotent-cross-checks"
+  ],
   "tags": [
     "central-idempotent",
     "murphy-elements",

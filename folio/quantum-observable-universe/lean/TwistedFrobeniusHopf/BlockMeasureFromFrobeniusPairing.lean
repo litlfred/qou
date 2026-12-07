@@ -91,12 +91,14 @@ namespace FrobeniusPairingData
 
 section CommRing
 
-variable {R : Type*} [CommRing R] {A : Type*} [Ring A] {Λ : Type*} [Fintype Λ]
+variable {R : Type*} [CommRing R] [DecidableEq R] {A : Type*} [Ring A] {Λ : Type*} [Fintype Λ]
 variable (D : FrobeniusPairingData R A Λ)
 
+omit [DecidableEq R] in
 /-- The mass the pairing assigns to a block: `y_λ · dim V_λ`. -/
 def blockMass (l : Λ) : R := D.y l * D.dim l
 
+omit [DecidableEq R] in
 /-- **Normalisation.** The block masses sum to `1` — Markov axiom M1 read
 through the Frobenius pairing at `x = 1`. -/
 theorem blockMass_sum_eq_one : ∑ l, D.blockMass l = 1 := by
@@ -107,7 +109,7 @@ theorem blockMass_sum_eq_one : ∑ l, D.blockMass l = 1 := by
 /-- Blocks on which two elements have different characters — the block set a
 bound word `a` and its free constituent product `b` do **not** share. -/
 noncomputable def entangledSupp (a b : A) : Finset Λ :=
-  open Classical in univ.filter fun l => D.χ l a ≠ D.χ l b
+  univ.filter fun l => D.χ l a ≠ D.χ l b
 
 /-- If no block separates `a` from `b`, their Markov traces agree. -/
 theorem trM_eq_of_entangledSupp_empty {a b : A} (h : D.entangledSupp a b = ∅) :
@@ -126,7 +128,7 @@ theorem trM_eq_of_entangledSupp_empty {a b : A} (h : D.entangledSupp a b = ∅) 
 /-- Character support of `x`: the blocks on which its character is nonzero.
 A lower bound for the block support (a nonzero traceless block is invisible). -/
 noncomputable def charSupp (x : A) : Finset Λ :=
-  open Classical in univ.filter fun l => D.χ l x ≠ 0
+  univ.filter fun l => D.χ l x ≠ 0
 
 /-- The energy-ranked level of `x` for an energy ranking `E : Λ → ℕ` of the
 blocks: the rank of the most expensive block in the (character) support. This
@@ -142,9 +144,10 @@ end CommRing
 
 section Field
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] {Λ : Type*} [Fintype Λ]
+variable {R : Type*} [Field R] [DecidableEq R] {A : Type*} [Ring A] {Λ : Type*} [Fintype Λ]
 variable (D : FrobeniusPairingData R A Λ)
 
+omit [DecidableEq R] in
 /-- **The trace is an expectation.** With every block of nonzero dimension, the
 Markov trace is the `blockMass`-weighted sum of the normalised characters. -/
 theorem trM_eq_expectation (hdim : ∀ l, (D.dim l : R) ≠ 0) (x : A) :
@@ -156,7 +159,6 @@ theorem trM_eq_expectation (hdim : ∀ l, (D.dim l : R) ≠ 0) (x : A) :
 
 /-- At the unit, the character support is everything: `χ_λ(1) = dim V_λ ≠ 0`. -/
 theorem charSupp_one (hdim : ∀ l, (D.dim l : R) ≠ 0) : D.charSupp 1 = univ := by
-  classical
   ext l
   simp [charSupp, D.χ_one, hdim l]
 

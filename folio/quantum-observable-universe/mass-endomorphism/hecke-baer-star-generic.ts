@@ -2,24 +2,10 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration not_hecke_baer_star_generic_sketch proves that $2\\times 2$ matrices over $\\mathbb{Z}/2$ with the trivial involution do not form a Baer-*-ring, refuting an over-general sketch; that $H_n(q)$ with the bar involution is a Baer-*-ring for generic $q$ in characteristic $0$, and the failure-locus characterisation, are not formalised." },
     {
-      kind: "status",
-      date: "2026-11-20",
-      body:
-        "Matrix-block step proved for a positive star: `baerStarRing_matrix_rclike` shows M_n(k) with the conjugate " +
-        "transpose is Baer-* for every RCLike field k (R or C), using the orthogonal projection onto the complement of the " +
-        "column span. Sorry-free; axioms propext, Classical.choice, Quot.sound. The proposition itself is still open: it " +
-        "also needs a *-isomorphism from H_n(q) onto a sum of matrix blocks that carries the bar involution to the " +
-        "conjugate transpose, which is not formalised. Beans qou-n2un, qou-jgp2.",
-    },
-    {
-      kind: "caveat",
-      date: "2026-11-15",
-      body:
-        "The Lean sketch theorem rested on an axiom that was false: it claimed M_d(R) is Baer-* for every field R with " +
-        "every star structure. Over F_2 with the transpose, M_2(F_2) is not Baer-*. The axiom and theorem were removed; " +
-        "the link points at the refutation. The prose claim needs a positive star (e.g. complex conjugation); open in Lean, bean qou-n2un.",
+      kind: "note",
+      date: "2026-12-07",
+      body: "The Lean declaration not_hecke_baer_star_generic_sketch refutes an over-general sketch (2×2 matrices over Z/2 with the trivial involution are not Baer-*) and does not state this proposition. baerStarRing_matrix_rclike proves M_n(k) with the conjugate transpose is Baer-* for k = R or C (sorry-free). Not formalised: a *-isomorphism from H_n(q) onto a sum of matrix blocks carrying the anti-involution to the conjugate transpose. The formaliser should prove: a finite-dimensional semisimple algebra with a proper antilinear anti-involution is Baer-*.",
     },
   ],
   label: "prop:hecke-baer-star-generic",
@@ -33,7 +19,7 @@ export default proposition({
   // not cited in the statement or proof. A remark carries no premise; the edge only put this block
   // downstream of a conjecture.
   uses: [],
-  cites: [],
+  cites: ["dipper-james1987"],
   tags: [
     "baer-star",
     "hecke-algebra",

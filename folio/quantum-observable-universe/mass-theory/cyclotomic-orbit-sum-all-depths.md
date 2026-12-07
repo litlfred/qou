@@ -8,5 +8,3 @@ $$
     0 & \text{$n$ even}.
   \end{cases}
 $$
-
-For odd depths, the sum isolates exactly one dimension of classical $\zeta(n)$ content. For even depths, the antisymmetric values pair-cancel, leaving all $(N-1)/2$ magnitudes independent. The dimension count strictly bifurcates by parity: $(K-3)/2$ for odd depths, and $(K-1)/2$ for even depths.

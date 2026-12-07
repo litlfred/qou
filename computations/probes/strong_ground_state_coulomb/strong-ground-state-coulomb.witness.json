@@ -1,0 +1,139 @@
+{
+  "engine": "mpmath+numpy-search",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-07T14:32:33.504002+00:00",
+  "commitSha": "50d25ed285d2cfab4e8df5349d49231037e26598",
+  "assertions": [
+    {
+      "name": "committed_G_reproduced",
+      "computed": "4.47",
+      "expected": "4.47",
+      "passed": true,
+      "source": "strong-ground-state-placement.witness.json ground_state mean 4.4772 %"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 5,
+  "computation": "strong-ground-state-coulomb",
+  "scriptFile": "probe.py",
+  "scriptHash": "73d2d398c5fa",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/strong_ground_state_coulomb/probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/strong_ground_state_coulomb/probe.py"
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluator proton pin",
+  "weight_family": "markov_y_lambda_convention_D",
+  "description": "PROBE scope (a): ground-state placement with Coulomb summed over the actual proton sites on the strong's own FCC ball; arms U (uniform), S (strong-GS placement), C (Coulomb-aware placement), each +/- Pauli ladder.",
+  "id": "strong-ground-state-coulomb",
+  "prereg": "PREREGISTRATION.md",
+  "n": 2542,
+  "variants": {
+    "G_committed": {
+      "mean_abs_pct": "4.4772",
+      "weighted_abs_pct": "3.25463",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "26.362",
+        "A_17_to_56": "5.1494",
+        "A_57_to_150": "-2.6166",
+        "A_151_plus": "-2.9997"
+      }
+    },
+    "U": {
+      "mean_abs_pct": "4.46795",
+      "weighted_abs_pct": "3.24516",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "26.406",
+        "A_17_to_56": "5.1387",
+        "A_57_to_150": "-2.607",
+        "A_151_plus": "-2.9937"
+      }
+    },
+    "S": {
+      "mean_abs_pct": "5.4491",
+      "weighted_abs_pct": "4.63352",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "26.818",
+        "A_17_to_56": "5.2428",
+        "A_57_to_150": "-3.3005",
+        "A_151_plus": "-5.0948"
+      }
+    },
+    "C": {
+      "mean_abs_pct": "5.3938",
+      "weighted_abs_pct": "4.55565",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "26.827",
+        "A_17_to_56": "5.3102",
+        "A_57_to_150": "-3.2445",
+        "A_151_plus": "-4.9862"
+      }
+    },
+    "G_committed+ladder": {
+      "mean_abs_pct": "6.53725",
+      "weighted_abs_pct": "6.45153",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "3.6576",
+        "A_17_to_56": "1.2161",
+        "A_57_to_150": "-5.4029",
+        "A_151_plus": "-7.0304"
+      }
+    },
+    "U+ladder": {
+      "mean_abs_pct": "6.52852",
+      "weighted_abs_pct": "6.44307",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "3.7011",
+        "A_17_to_56": "1.2053",
+        "A_57_to_150": "-5.3934",
+        "A_151_plus": "-7.0244"
+      }
+    },
+    "S+ladder": {
+      "mean_abs_pct": "7.7281",
+      "weighted_abs_pct": "8.04663",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "4.1139",
+        "A_17_to_56": "1.3095",
+        "A_57_to_150": "-6.0868",
+        "A_151_plus": "-9.1255"
+      }
+    },
+    "C+ladder": {
+      "mean_abs_pct": "7.66466",
+      "weighted_abs_pct": "7.96391",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "4.1228",
+        "A_17_to_56": "1.3768",
+        "A_57_to_150": "-6.0309",
+        "A_151_plus": "-9.0169"
+      }
+    }
+  },
+  "E_C_208Pb_MeV": {
+    "uniform_on_strong_sites": "780.03588",
+    "strong_gs_placement": "825.2954",
+    "coulomb_aware_placement": "821.96171",
+    "site_sum_row (fcc_ball sites)": "781.0083"
+  },
+  "P3_C_ge_U_for_A>=100_fraction": "0.024",
+  "P2_S_lt_U_heavy_fraction": "1.0",
+  "uniform_vs_row_site_set_EC_rel_median": "0.0009701",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

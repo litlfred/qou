@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-degree-two-baryon-weight",
+  "@id": "papers/quantum-observable-universe/blocks/def-degree-two-baryon-weight",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "prop:degree-two-baryon-weight",
-  "kind": "proposition",
+  "label": "def:degree-two-baryon-weight",
+  "kind": "definition",
   "title": "Degree-2 weight $\\beta_2 = -2[3]_q$ from baryon quantum number",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"

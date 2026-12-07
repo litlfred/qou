@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/prop-hecke-baer-star-generic",
     "papers/quantum-observable-universe/blocks/thm-explicit-central-idempotent-cross-checks"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-explicit-central-idempotent"
+  ],
   "tags": [
     "central-idempotent",
     "murphy-elements",
