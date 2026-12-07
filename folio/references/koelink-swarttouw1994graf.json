@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koelink-swarttouw1994graf",
+  "type": "article",
+  "title": "A q-analogue of Graf's addition formula for the Hahn-Exton q-Bessel function",
+  "author": [
+    {
+      "family": "Koelink",
+      "given": "H. T."
+    },
+    {
+      "family": "Swarttouw",
+      "given": "R. F."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/9404217",
+  "note": "arXiv:math/9404217v1 (11 Apr 1994). UNVERIFIED: no journal reference on page 1 (believed J. Approx. Theory 81 (1995)); not checked. ACCESS: light ingest, PDF owner-supplied 2026-12-06, not committed. Analytic proof of the addition and product formula for the Hahn-Exton q-Bessel function previously obtained from the quantum group E_q(2), with a formal limit to Graf's formula. Companion of koelink1994 and koelink-swarttouw-1994."
+}

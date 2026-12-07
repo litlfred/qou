@@ -428,7 +428,9 @@ theorem norm_qExpEuler_le_majorant {Q B w : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
     Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (norm_qExpEulerTerm_le hQ0 hQ1 hB hw) hmaj
   exact (norm_tsum_le_tsum_norm hsn).trans (hsn.tsum_le_tsum (norm_qExpEulerTerm_le hQ0 hQ1 hB hw) hmaj)
 
-/-- **Euler's first-order `q`-difference equation `qExpEuler Q w = (1 - w) * qExpEuler Q (Q * w)`.** -/
+/-- **Euler's first-order `q`-difference equation `qExpEuler Q w = (1 - w) * qExpEuler Q (Q * w)`.**
+Its cut form, at rational `0 < Q < 1` with no real number, is
+`QOU.Core.QExpEulerStep.euler_fe_agree` (stage identity `euler_stage_fe`). -/
 theorem qExpEuler_qdiff {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (w : ℝ) :
     qExpEuler Q w = (1 - w) * qExpEuler Q (Q * w) := by
   have hs1 := summable_qExpEulerTerm hQ0 hQ1 w
@@ -473,6 +475,7 @@ theorem qExpEuler_qdiff {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (w : ℝ) :
   rw [qExpEulerTerm_zero] at h0a h0b
   linarith
 
+/-- Cut form at rational `0 < Q < 1`: `QOU.Core.QExpEulerStep.euler_iter_agree`. -/
 theorem qExpEuler_iter {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (w : ℝ) (r : ℕ) :
     qExpEuler Q w = qPoch w Q r * qExpEuler Q (w * Q ^ r) := by
   induction r with
@@ -483,7 +486,8 @@ theorem qExpEuler_iter {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (w : ℝ) (r : ℕ)
       rw [hmul]
       ring
 
-/-- **Zeroes of `qExpEuler` at `w = Q^{-s}` (`s : ℕ`).** -/
+/-- **Zeroes of `qExpEuler` at `w = Q^{-s}` (`s : ℕ`).** Cut form at rational `0 < Q < 1`:
+`QOU.Core.QExpEulerStep.euler_zero_agree`. -/
 theorem qExpEuler_neg_pow_zero {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (s : ℕ) :
     qExpEuler Q (Q ^ (-(s : ℤ))) = 0 := by
   rw [qExpEuler_iter hQ0 hQ1 _ (s + 1)]

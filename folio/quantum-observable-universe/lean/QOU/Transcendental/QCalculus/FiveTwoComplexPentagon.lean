@@ -307,51 +307,6 @@ about a region, and for the 5₂ saddle it is exactly where flattening can fail.
 ⚠ No such region is exhibited here for the 5₂ saddle values. What is proved is
 the propagation principle and the base point. -/
 
-/-- The pentagon's analytic side conditions at `w`, for a fixed `y`: all four
-`x`-dependent arguments avoid both real cuts. Everything else the pentagon needs
-— `w ≠ 0`, `1−w ≠ 0`, `y ≠ 0`, `1−y ≠ 0`, `1−wy ≠ 0`, and slit-plane membership
-for each logarithm — is a consequence. -/
-def PentagonRegular (y w : ℂ) : Prop :=
-  w ∈ rogersDomain ∧ (1 - w) / (1 - w * y) ∈ rogersDomain
-    ∧ (1 : ℂ) - w * y ∈ rogersDomain ∧ (1 - y) / (1 - w * y) ∈ rogersDomain
-
-namespace PentagonRegular
-
-variable {y w : ℂ}
-
-theorem ne_zero (h : PentagonRegular y w) : w ≠ 0 := ne_zero_of_mem_rogersDomain h.1
-
-theorem one_sub_ne_zero (h : PentagonRegular y w) : (1 : ℂ) - w ≠ 0 :=
-  one_sub_ne_zero_of_mem_rogersDomain h.1
-
-theorem den_ne_zero (h : PentagonRegular y w) : (1 : ℂ) - w * y ≠ 0 :=
-  ne_zero_of_mem_rogersDomain h.2.2.1
-
-theorem mul_ne_zero' (h : PentagonRegular y w) : w * y ≠ 0 := by
-  have := one_sub_ne_zero_of_mem_rogersDomain h.2.2.1
-  simpa using this
-
-theorem y_ne_zero (h : PentagonRegular y w) : y ≠ 0 :=
-  fun hy => h.mul_ne_zero' (by simp [hy])
-
-theorem one_sub_y_ne_zero (h : PentagonRegular y w) : (1 : ℂ) - y ≠ 0 :=
-  fun hy => ne_zero_of_mem_rogersDomain h.2.2.2 (by rw [hy]; simp)
-
-/-- On the positive real square, every point is regular. -/
-theorem of_real {x y : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1) :
-    PentagonRegular (y : ℂ) (x : ℂ) := by
-  obtain ⟨-, hd, hdlt, h3p, h3lt, h5p, h5lt⟩ := pentagon_args_mem_Ioo hx0 hx1 hy0 hy1
-  have cD : (1 : ℂ) - (x : ℂ) * (y : ℂ) = ((1 - x * y : ℝ) : ℂ) := by push_cast; ring
-  have c3 : ((1 : ℂ) - (x : ℂ)) / (1 - (x : ℂ) * (y : ℂ))
-      = (((1 - x) / (1 - x * y) : ℝ) : ℂ) := by push_cast; ring
-  have c5 : ((1 : ℂ) - (y : ℂ)) / (1 - (x : ℂ) * (y : ℂ))
-      = (((1 - y) / (1 - x * y) : ℝ) : ℂ) := by push_cast; ring
-  exact ⟨ofReal_mem_rogersDomain hx0 hx1, by rw [c3]; exact ofReal_mem_rogersDomain h3p h3lt,
-    by rw [cD]; exact ofReal_mem_rogersDomain hd hdlt,
-    by rw [c5]; exact ofReal_mem_rogersDomain h5p h5lt⟩
-
-end PentagonRegular
-
 /-- **The propagation principle.** A defect that is holomorphic with vanishing
 derivative on an open connected set and vanishes somewhere on it vanishes
 everywhere on it. This is what turns a branch condition checked at one point into
@@ -751,38 +706,6 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms. -/
 
 section Unconditional
 
-/-- Non-zero imaginary part puts a point off both cuts. -/
-theorem mem_rogersDomain_of_im_ne_zero {z : ℂ} (h : z.im ≠ 0) : z ∈ rogersDomain :=
-  ⟨Or.inr h, Or.inl h⟩
-
-/-- `Im(p/q) ≠ 0` from the numerator of `Complex.div_im`. -/
-theorem im_div_ne_zero {p q : ℂ} (hq : q ≠ 0)
-    (h : p.im * q.re - p.re * q.im ≠ 0) : (p / q).im ≠ 0 := by
-  rw [Complex.div_im, div_sub_div_same]
-  exact div_ne_zero h fun hc => hq (Complex.normSq_eq_zero.mp hc)
-
-/-- `rogersDomain` is the union of two convex-joined pieces: each half-plane
-glued to the strip `0 < re < 1`. -/
-theorem rogersDomain_eq_union :
-    rogersDomain = ({w : ℂ | 0 < w.im} ∪ {w : ℂ | 0 < w.re ∧ w.re < 1})
-      ∪ ({w : ℂ | w.im < 0} ∪ {w : ℂ | 0 < w.re ∧ w.re < 1}) := by
-  ext w
-  simp only [rogersDomain, Set.mem_inter_iff, Complex.mem_slitPlane_iff, mem_notCut_iff,
-    Set.mem_union, Set.mem_setOf_eq]
-  constructor
-  · rintro ⟨ha, hb⟩
-    rcases eq_or_ne w.im 0 with hz | hz
-    · exact Or.inl (Or.inr ⟨ha.resolve_right (not_not_intro hz),
-        hb.resolve_left (not_not_intro hz)⟩)
-    · rcases hz.lt_or_gt with h | h
-      · exact Or.inr (Or.inl h)
-      · exact Or.inl (Or.inl h)
-  · rintro ((h | ⟨h, h'⟩) | (h | ⟨h, h'⟩))
-    · exact ⟨Or.inr h.ne', Or.inl h.ne'⟩
-    · exact ⟨Or.inl h, Or.inr h'⟩
-    · exact ⟨Or.inr h.ne, Or.inl h.ne⟩
-    · exact ⟨Or.inl h, Or.inr h'⟩
-
 theorem isPreconnected_rogersDomain : IsPreconnected rogersDomain := by
   have hstrip : Convex ℝ {w : ℂ | 0 < w.re ∧ w.re < 1} := by
     have := (convex_halfSpace_re_gt (0 : ℝ)).inter (convex_halfSpace_re_lt (1 : ℝ))
@@ -795,45 +718,6 @@ theorem isPreconnected_rogersDomain : IsPreconnected rogersDomain := by
       (convex_halfSpace_im_lt (0 : ℝ)).isPreconnected hstrip.isPreconnected
   rw [rogersDomain_eq_union]
   exact IsPreconnected.union (⟨1 / 2, 0⟩ : ℂ) (Or.inr (by norm_num)) (Or.inr (by norm_num)) hA hB
-
-/-- **Every point of `rogersDomain` is regular, against a real `a ∈ (0,1)`.**
-
-Two cases, and neither is delicate: `Im w ≠ 0` propagates to all four arguments,
-and `Im w = 0` puts `w` in `(0,1)` where `PentagonRegular.of_real` applies. -/
-theorem pentagonRegular_of_mem_rogersDomain {a : ℝ} (h0 : 0 < a) (h1 : a < 1)
-    {w : ℂ} (hw : w ∈ rogersDomain) : PentagonRegular (a : ℂ) w := by
-  rcases eq_or_ne w.im 0 with hz | hz
-  · have hre : w = ((w.re : ℝ) : ℂ) := by
-      apply Complex.ext <;> simp [hz]
-    rw [hre]
-    exact PentagonRegular.of_real (hw.1.resolve_right (not_not_intro hz))
-      (hw.2.resolve_left (not_not_intro hz)) h0 h1
-  · have hq : ((1 : ℂ) - w * (a : ℂ)).im = -(w.im * a) := by
-      simp [Complex.sub_im, Complex.mul_im]
-    have hqre : ((1 : ℂ) - w * (a : ℂ)).re = 1 - w.re * a := by
-      simp [Complex.sub_re, Complex.mul_re]
-    have hqim : ((1 : ℂ) - w * (a : ℂ)).im ≠ 0 := by
-      rw [hq]; simpa using mul_ne_zero hz h0.ne'
-    have hqne : (1 : ℂ) - w * (a : ℂ) ≠ 0 :=
-      ne_zero_of_mem_rogersDomain (mem_rogersDomain_of_im_ne_zero hqim)
-    have hnum3 : ((1 : ℂ) - w).im * ((1 : ℂ) - w * (a : ℂ)).re
-        - ((1 : ℂ) - w).re * ((1 : ℂ) - w * (a : ℂ)).im = w.im * (a - 1) := by
-      rw [hq, hqre]
-      simp only [Complex.sub_im, Complex.sub_re, Complex.one_re, Complex.one_im]
-      ring
-    have hnum5 : ((1 : ℂ) - (a : ℂ)).im * ((1 : ℂ) - w * (a : ℂ)).re
-        - ((1 : ℂ) - (a : ℂ)).re * ((1 : ℂ) - w * (a : ℂ)).im = (1 - a) * (w.im * a) := by
-      rw [hq, hqre]
-      simp only [Complex.sub_im, Complex.sub_re, Complex.one_re, Complex.one_im,
-        Complex.ofReal_re, Complex.ofReal_im]
-      ring
-    exact ⟨mem_rogersDomain_of_im_ne_zero hz,
-      mem_rogersDomain_of_im_ne_zero (im_div_ne_zero hqne
-        (by rw [hnum3]; exact mul_ne_zero hz (sub_ne_zero.mpr h1.ne))),
-      mem_rogersDomain_of_im_ne_zero hqim,
-      mem_rogersDomain_of_im_ne_zero (im_div_ne_zero hqne
-        (by rw [hnum5]
-            exact mul_ne_zero (sub_ne_zero.mpr h1.ne') (mul_ne_zero hz h0.ne')))⟩
 
 /-- **The complex five-term identity, unconditionally, in one variable.**
 
@@ -1108,19 +992,6 @@ theorem branch_lower :
 
 /-! ##### From the root data to the two pentagon instances -/
 
-/-- `Im A₃ > 0`: positive real numerator over a denominator below the axis. -/
-theorem A3_im_pos : 0 < S.A3.im := by
-  have h : S.A3 = ((1 - S.t : ℝ) : ℂ) / (1 - S.a * (S.t : ℂ)) := by
-    show (1 - (S.t : ℂ)) / (1 - S.a * (S.t : ℂ)) = _
-    rw [S.one_sub_t_cast]
-  rw [h]
-  exact im_div_ofReal_pos S.one_sub_t_pos S.den_ne_zero S.den_im_neg
-
-theorem mem_a : S.a ∈ rogersDomain := mem_rogersDomain_of_im_ne_zero (ne_of_gt S.him)
-
-theorem mem_A3 : S.A3 ∈ rogersDomain :=
-  mem_rogersDomain_of_im_ne_zero (ne_of_gt S.A3_im_pos)
-
 /-- **The first pentagon instance**, in the capstone's shape. -/
 theorem pentagon_upper :
     cRogersL (S.t : ℂ) + cRogersL S.a + cRogersL S.A3
@@ -1134,13 +1005,6 @@ theorem pentagon_upper :
       + cRogersL (1 - S.a * (S.t : ℂ))
       + cRogersL ((1 - S.a) / (1 - S.a * (S.t : ℂ))) = _
   linear_combination h
-
-theorem B3_im_neg : S.B3.im < 0 := by
-  show ((starRingEnd ℂ) S.A3).im < 0
-  simpa using S.A3_im_pos
-
-theorem mem_conj_a : (starRingEnd ℂ) S.a ∈ rogersDomain :=
-  mem_rogersDomain_of_im_ne_zero (by simpa using ne_of_gt S.him)
 
 /-- **The second pentagon instance**, the mirror of `pentagon_upper`. -/
 theorem pentagon_lower :
@@ -1300,20 +1164,6 @@ section Reflection
 
 open FiveTwoRogersReflection
 
-/-- `rogersDomain` is invariant under `z ↦ 1 − z`: the involution swaps the two
-cuts `(−∞,0]` and `[1,∞)`. -/
-theorem one_sub_mem_rogersDomain_iff {z : ℂ} :
-    (1 : ℂ) - z ∈ rogersDomain ↔ z ∈ rogersDomain := by
-  have key : (1 : ℂ) - ((1 : ℂ) - z) = z := by ring
-  have h1 : z ∈ Complex.slitPlane ↔ ((1 : ℂ) - z ∈ notCut) := by
-    have h := one_sub_mem_slitPlane_iff (z := (1 : ℂ) - z)
-    rwa [key] at h
-  constructor
-  · rintro ⟨hs, hn⟩
-    exact ⟨h1.mpr hn, one_sub_mem_slitPlane_iff.mp hs⟩
-  · rintro ⟨hs, hn⟩
-    exact ⟨one_sub_mem_slitPlane_iff.mpr hn, h1.mp hs⟩
-
 /-- **`L(z) + L(1−z)` has vanishing derivative** — identically, with no branch
 condition. This is the Rogers normalisation's whole point. -/
 theorem hasDerivAt_cRogersL_reflect {z : ℂ} (hz : z ∈ rogersDomain) :
@@ -1365,13 +1215,6 @@ theorem cRogersL_one_sub_inv_sub {z : ℂ} (hz : z ∈ invDomain) (harg : z.arg 
   have h2 := cRogersL_add_inv hz harg
   push_cast at h1 h2 ⊢
   linear_combination h1 - h2
-
-/-- A point off the real axis has its inverse off both cuts. -/
-theorem inv_mem_rogersDomain_of_im_ne_zero {z : ℂ} (h : z.im ≠ 0) : z⁻¹ ∈ rogersDomain := by
-  refine mem_rogersDomain_of_im_ne_zero ?_
-  rw [Complex.inv_im]
-  have hz : z ≠ 0 := fun hc => h (by rw [hc]; simp)
-  exact div_ne_zero (neg_ne_zero.mpr h) (fun hc => hz (Complex.normSq_eq_zero.mp hc))
 
 /-- **The anharmonic relation, with the `log(−z)` eliminated.**
 

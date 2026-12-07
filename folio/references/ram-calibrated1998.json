@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ram-calibrated1998",
+  "type": "article",
+  "title": "Calibrated representations of affine Hecke algebras",
+  "author": [
+    {
+      "family": "Ram",
+      "given": "Arun"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0401323",
+  "note": "arXiv:math/0401323v2 (27 Feb 2004), preprint dated 14 Jun 1998. UNVERIFIED: no journal reference recorded. ACCESS: light ingest, PDF owner-supplied 2026-12-06, not committed. Irreducible calibrated representations of affine Hecke algebras are indexed by placed skew shapes, dimension = number of standard Young tableaux of the shape; companion to ram1997 (seminormal forms via Jucys-Murphy elements)."
+}
