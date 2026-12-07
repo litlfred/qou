@@ -6,6 +6,6 @@ $$
 
 In particular $d_q^2\alpha = 0$ if $q = 1$ or $\pi_V d\alpha = 0$.
 
-Where $\pi_V$ is the vertical projection $\varTheta_A \wedge \iota_\xi$ of the Reeb decomposition, with $\xi$ the Reeb generator and $\varTheta_A(\xi) = 1$, a horizontal form $\alpha$ has $\pi_V d\alpha = \varTheta_A \wedge [\xi, \alpha]$, where $[\xi, \alpha]$ is the Lie derivative along $\xi$. So $d_q^2\alpha = 0$ whenever $q = 1$ or $[\xi, \alpha] = 0$, and on $\xi$-invariant horizontal forms $d_q$ reduces to $q^{-1} d$ and $d_q^2 = 0$.
+Since $\pi_V$ is the :refterm[contact projection]{#contact-projection} $\varTheta_A \wedge \iota_\xi$, with $\xi$ the Reeb generator and $\varTheta_A(\xi) = 1$, a horizontal form $\alpha$ has $\pi_V d\alpha = \varTheta_A \wedge [\xi, \alpha]$, where $[\xi, \alpha]$ is the Lie derivative along $\xi$. So $d_q^2\alpha = 0$ whenever $q = 1$ or $[\xi, \alpha] = 0$, and on $\xi$-invariant horizontal forms $d_q$ reduces to $q^{-1} d$ and $d_q^2 = 0$.
 
 The closed curvature form of $d_q^2$ and the converse, that $d_q^2 \neq 0$ for generic $\alpha$ when $q \neq 1$, are the [curvature conjecture for $d_q^2$](#conj:categorical-dq-squared-curvature).

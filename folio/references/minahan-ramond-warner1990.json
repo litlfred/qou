@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "minahan-ramond-warner1990",
+  "type": "article-journal",
+  "title": "Comment on anomaly cancellation in the standard model",
+  "author": [
+    {
+      "family": "Minahan",
+      "given": "J. A."
+    },
+    {
+      "family": "Ramond",
+      "given": "P."
+    },
+    {
+      "family": "Warner",
+      "given": "R. C."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "41",
+  "issue": "2",
+  "page": "715-716",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevD.41.715",
+  "note": "Metadata read 2026-12-07 from Crossref. Not held (paywalled)."
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lohitsiri-tong2020-hypercharge-flt",
+  "type": "article-journal",
+  "title": "Hypercharge Quantisation and Fermat's Last Theorem",
+  "author": [
+    {
+      "family": "Lohitsiri",
+      "given": "Nakarin"
+    },
+    {
+      "family": "Tong",
+      "given": "David"
+    }
+  ],
+  "container-title": "SciPost Physics",
+  "volume": "8",
+  "page": "009",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "DOI": "10.21468/SciPostPhys.8.1.009",
+  "URL": "https://arxiv.org/abs/1907.00514",
+  "note": "arXiv:1907.00514. Metadata read 2026-12-07 from the arXiv abstract page by web fetch (arxiv.org is refused by this session's egress, so no full text is held; library ingest still open). Added from the outside citation review of docs/coordination/2026-12-07-open-questions-literature-leads.md; authors checked against the source. Gauge-anomaly cancellation for SM hypercharges rewritten as x^3 + y^3 = z^3; the argument does not use the mixed gauge-gravitational anomaly."
+}

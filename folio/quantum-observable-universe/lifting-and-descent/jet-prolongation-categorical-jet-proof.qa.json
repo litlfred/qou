@@ -1704,6 +1704,21 @@
         "reviewed_at": "2026-12-07T14:16:45.000Z",
         "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
         "notes": "Objection obsolete: the lemma is now the direct-summand statement for (S x S)/I^2. The proof derives r from m factoring through I^2, r.l = id, ker r = I/I^2, and the splitting j = l(r j) + (j - l(r j)), matching Lean JetModuleSplitting.jetRetract_comp_jetSection and ker_jetRetract; no Frobenius restriction step remains."
+      },
+      {
+        "field_hash": {
+          "md": "70b0a85e0a60",
+          "ts": "bca2fda1cf93"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T15:52:06.000Z",
+        "reviewed_sha": "5427a2e72adb66364481e8c4a45dd881e22e3a83",
+        "notes": "Only the word introducing the comparison object changed (the naive candidate A tensor Omega^1(A)); every step of the argument and its inferences are unchanged from the stamped version."
       }
     ],
     "da-lean-narrative-divergence": [
