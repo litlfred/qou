@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1885,
+      "count": 1883,
       "unit": "open beans"
     }
   },
@@ -9520,7 +9520,7 @@
     {
       "id": "qou-0ig1",
       "title": "Exposition: Bring's curve as Kepler's small stellated dodecahedron (icosahedral A5) beside the Klein-Bring icosahedral bridge",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-tpzf",
@@ -24869,7 +24869,7 @@
     {
       "id": "qou-7mhu",
       "title": "Remark interpreting [klein1888] at conj:magic-numbers-bring",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-vva9",
@@ -102019,13 +102019,13 @@
         "status": "todo",
         "epics": 10,
         "total": 573,
-        "closed": 367,
-        "open": 206,
+        "closed": 368,
+        "open": 205,
         "inProgress": 2,
-        "todo": 204,
+        "todo": 203,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6404886561954625,
+        "share": 0.6422338568935427,
         "page": "qou-lpep/"
       },
       {
@@ -102115,13 +102115,13 @@
         "status": "in-progress",
         "epics": 28,
         "total": 522,
-        "closed": 175,
-        "open": 339,
+        "closed": 176,
+        "open": 338,
         "inProgress": 5,
-        "todo": 333,
+        "todo": 332,
         "draft": 1,
         "unclassified": 8,
-        "share": 0.3404669260700389,
+        "share": 0.3424124513618677,
         "page": "b9cj/"
       },
       {
@@ -102174,8 +102174,8 @@
       }
     ],
     "orphanOpen": 58,
-    "openTotal": 1885,
-    "coveredOpen": 1816,
+    "openTotal": 1883,
+    "coveredOpen": 1814,
     "duplicateIds": 0
   }
 }
