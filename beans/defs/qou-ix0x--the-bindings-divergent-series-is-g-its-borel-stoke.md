@@ -1,7 +1,7 @@
 ---
 # qou-ix0x
 title: The binding's divergent series is G, its Borel-Stokes plane is EMPTY, and the untried summation is the Habiro/cyclotomic one
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -553,3 +553,7 @@ Status todo → in-progress. Owner tapped "Do all of these" on the bean-scan car
 ## 2026-12-07 — contrast with the deuteron-wall series (PR #12706)
 
 The deuteron-wall series `Σ Z_n(q0) x^n` of `qou-hok7` solves **no** linear q0-difference equation (its q0^{n²}-Borel transform is entire of infinite q-order; Ramis 1992 Thm 4.8), so Ramis–Zhang summation does not apply to it. `G` here is different: it carries the q-difference module `L_K` (pure, slope 1/2), so the Ramis–Sauloy–Zhang theory does apply to `G`, and purity means its summation has no q-Stokes data. The Habiro/cyclotomic route of this bean is untouched by #12706. Audit: `docs/audits/2026-12-07-qborel-deuteron-wall-entire-transform.md`.
+
+
+## 2026-12-07 — PR #12706 merged; claim released
+Status in-progress → todo. The q0^{n^2} q-Borel–Laplace question is answered (entire transform, divergent sum); the remaining open items are listed in the result entry above. The bean is not closed (arc directive).

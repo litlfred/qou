@@ -1,7 +1,7 @@
 ---
 # qou-hok7
 title: 'Deuteron-wall resummation: classical Borel on q=1 period is the WRONG transform (substrate object is q-Gevrey) -> reopen; needs q-Borel of Z_n(q0)'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -2214,3 +2214,7 @@ Preregistered (P1–P7), all pass. Audit `docs/audits/2026-12-07-qborel-deuteron
 **Correction to the 2026-09-07 MAJOR CORRECTION entry and to `qou-3e6w`'s applicability note:** "best 2.745 % of B_D, reaching B_D only through the Borel singularity" is a Padé / theta-cutoff artefact. There is no Borel singularity (radius 0.955 was the root test at the truncation n = 30: exact `b_30^{1/30} = 1.0466`, falling to 0.9490 at n = 40). The negative stands, stronger: the resummation gives no finite value at all. The bean-scan plan (certify the step on the Euler q-exponential cuts of PR #12683) has nothing to certify at this level.
 
 Open: the kernel matched to the full growth, `q0^{deg Z_n}` (radius 1 if REV_n = o(n); positive direction singular by Pringsheim; not a q-Gevrey level). Status stays in-progress until the PR is merged.
+
+
+## 2026-12-07 — PR #12706 merged; claim released
+Status in-progress → todo. The q0^{n^2} q-Borel–Laplace question is answered (entire transform, divergent sum); the remaining open items are listed in the result entry above. The bean is not closed (arc directive).
