@@ -51,8 +51,10 @@ link) and
 proved (explanatory narrative proof plus a consistent, non-vacuous Lean proof),
 a `conj:` with tracking beans, or cited to an external paper. Authors check it
 before commit, reviewers on the PR, and the post-publication QA run on `main`
-reports every block that is none of the three. The backlog is never gated;
-whether a new violation blocks at merge is on the owner's design card. Rule,
+reports every block that is none of the three. The existing backlog is never gated, and the commit hook only warns. A NEW
+structural gap, or a new missing, stale or disagreeing narrative–Lean agreement
+verdict, blocks in the merge queue through `strangler-ratchet-diff.py` (owner card
+18:47:39Z, *"Three-way check plus agreement ratchet"*). Rule,
 stages and checker (`scripts/result-completeness-ratchet.py`, PR #13040):
 [`qou-content-architecture`](qou-content-architecture.md) §3.
 

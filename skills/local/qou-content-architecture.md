@@ -25,11 +25,12 @@ result) is exactly one of:
 3. **Cited:** a citation to an external paper that proves it (a `sorry` in its
    Lean sibling carries that citation, `qou-lean-rules` §1).
 
-A block that claims a result and is none of the three is a defect. The existing
-backlog is never gated, because some results are not proved yet; the fix is to
-prove it, restate it as a conjecture with beans, or cite the external proof.
-Whether a NEW violation blocks in the merge queue is open on the owner's design
-card in the thread "Add a commit check for complete results".
+A block that claims a result and is none of the three is a defect; the fix is
+to prove it, restate it as a conjecture with beans, or cite the external proof.
+The existing backlog is never gated, and the commit hook only warns. A NEW
+structural gap, or a new missing, stale or disagreeing narrative–Lean agreement
+verdict, blocks in the merge queue through `strangler-ratchet-diff.py` (owner card
+18:47:39Z, *"Three-way check plus agreement ratchet"*).
 Owner, verbatim (18:08–18:09Z): *"we need to start putting in a commit check
 that a results schema has all of the narrative statement, the narrative proof
 and a lean proof and that they are consistent"*; *"It can't be an explicit gate
@@ -55,10 +56,10 @@ parallel qou process.
 
 The checker is `scripts/result-completeness-ratchet.py`, with its skill
 `result-completeness`, in PR #13040 (a strict row of `scripts/lean-qa.py`; a
-conjecture names its beans in a `tracking: [...]` field or in its notes). It runs
+conjecture names its beans in a `tracking: [...]` field or a bean id in its notes). It runs
 at authoring (`--paths <block files>`, and `lean-qa.py --fast` through
 `check-sidecars.sh`), at commit (warn only), in the merge queue
-(`strangler-ratchet-diff.py`) and after publication (`lean-qa.py --all` on
+(`strangler-ratchet-diff.py`, blocking on new violations) and after publication (`lean-qa.py --all` on
 `main`). Until it lands, apply the rule by hand at each stage.
 
 ### 4. Formalization status is derived, not stored
