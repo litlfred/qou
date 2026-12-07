@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
     "papers/quantum-observable-universe/blocks/prop-q-dilogarithm-exists"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-dilog-pentagon-is-associator"
+  ],
   "cites": [
     "references/faddeev_kashaev1994",
     "references/mcphail-snyder-reshetikhin2025"

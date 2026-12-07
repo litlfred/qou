@@ -26,6 +26,6 @@ P1–P5 all held. **Verdict (preregistered rule): structural source identified; 
 The scatter (S3 miss 3.57) is cell-count jitter of the FCC packing, not a sign: ¹⁴N (−10.8), ⁴⁶V (+6.0), ⁵⁰Mn (−9.8), ⁵⁴Co (+3.3) against AME −1 to −2. That belongs to the strong-volume thread. The mirror fix changes the strong part of every proton-rich row and the P-label changes the ladder row on odd-odd N = Z, so both are scored-row changes for the owner to decide; this PR wires neither.
 
 ## Status of the steps
-- P1 is an exact identity (Fraction arithmetic, scale free). Lean: the shape values are instances of `casimir4x`; a Lean statement of the sign identity is a small follow-up.
+- P1 is an exact identity (Fraction arithmetic, scale free). Lean: `QOU/Nuclear/OddOddWignerSign.lean` (core Lean over `Int`, sorry-free; `#print axioms`: propext, Classical.choice, Quot.sound) proves the stencil values for every k: SU(4) gives `4AΔ = −40κ` and a term in T gives `4AΔ = +40κ`, so for κ > 0 the signs are opposite (`signs`).
 - That a nuclide's ground state lies in the least-Casimir shape is Wigner's ordering (corpus `WignerContentOrdering` proves the ordering; that ground states realise it is a Reading).
 - Charge symmetry of the strong cell counts is a modelling statement, not a fit: the fix uses the mirror's own counts.

@@ -244,3 +244,211 @@ Lean: `QOU/Nuclear/NeutronDoubledPerState.lean` (sorry-free).
 - **Still a modelling step.** Taking the per-state expectation on W ⊗ (V^{⊗3})* rather than on
   W is new to the corpus. The near hit is +0.0056 %, about 50 times the experimental error.
   Classification: **conditional**, on the owner accepting the doubled space.
+
+## Pass 9: three derivation attempts in parallel (A rate, B q⁻², C E0)
+
+The owner chose "try all", so three helpers ran in parallel. Each wrote a preregistration
+before computing. The preregistrations sit beside each probe; they were committed together
+with the results, so their order is as recorded by the helpers.
+
+**Vertex spectrum (shared input).** V = σ₀σ₁⁻¹ = T₀T₁⁻¹ in H₃(q).
+- Characters: 1 (trivial), 1 (sign), −1 − h² (2-dim, det 1).
+- In the 2-dim block, V has eigenvalues e^{±iθ} with 2cos θ = −1 − h², h² = P(P+4).
+- qtr(V) = [2]: its closure is the unknot.
+- qtr(V³) is the Borromean rings: qtr(V³) − [2]³ = −(q−1)⁴(q+1)⁴(q²+1)(q²−q+1)(q²+q+1)/q⁷.
+- The over-rotation satisfies 4sin²(δ/2) = 2 − tr V³ = h⁴[3] = P²(P+4)²[3].
+
+### 9A: does "rate = |amplitude|²" derive the doubled space? No.
+Probe `computations/probes/neutron_rate_9a/`. Lean `NeutronRateDoubled.lean`.
+
+| Conjugate leg Y on W ⊗ (V^{⊗3})* | Residual | Status |
+|---|---|---|
+| (a) Y = 1, the classical permutation return | +0.0056 % | passes, but Y is a choice |
+| (b) Y = V³, the quantum return (Borromean) | −0.138 % | the natural leg; misses |
+| (c) Y = bar(V³) | −0.138 % | same as (b): the closure is amphichiral |
+| (d) the literal quadratic rate \|ε\|² | −79.5 % | fails; the scored cell is linear in ε |
+| (e) W ⊗ W* with Y = 1 | −11.4 % / +9.2 % | fails |
+
+The rate argument motivates doubling the space but does not fix the leg. The hit needs the
+classical return Y = 1.
+
+### 9B: is q⁻² derivable from V's eigenweights? Narrowed, not derived.
+Probe `computations/probes/neutron_qinv2_9b/`. Lean `NeutronQInvTwo.lean`.
+
+- V is conjugate to its bar image and to V⁻¹, so every class function of V is bar-invariant.
+  q⁻² is not bar-invariant, so **no spectral datum of V can give q⁻²**.
+- Two mechanisms give exactly q⁻²: the one-sided vertex q⁻¹J applied at both vertices of the
+  pair, and the X² weight of 𝒟². Both are the same monomial as the framing a, so they are not
+  independent support. Each still needs one handedness bit and the count 2.
+- Decoy family: 675 members × ([2]/2)³. Only q⁻² lands within 0.01 %; the chance estimate is
+  0.016. The family was built after the hit, so this is a guide only.
+
+### 9C: E0 from conservation at the β vertex. No new piece derived.
+Probe `computations/probes/neutron_e0_9c/` (with RESULT.md). Lean `NeutronE0Conservation.lean`.
+
+- **1/(q(q−1)) = q⁻¹ħ/P stays posited.** It has a simple pole at q = 1. Every
+  "3 strands × P/2 × Dirac weight" candidate vanishes there instead, to order 2–4.
+- **Tower factor 1/(1−ħ²) = 1/(q⁻² + 2q⁻¹ħ)**, exactly one over the 𝒟² "down" weights. Finite
+  truncations are exact: (q⁻² + 2q⁻¹ħ)·Σ_{n<N}ħ^{2n} = 1 − ħ^{2N}. This is a renewal reading
+  (the chain stays up with weight ħ²). V itself supplies no decay ratio, so "one V-cycle is one
+  𝒟² step" remains an assumption.
+- The over-rotation δ is the existing word correction (the −0.194 % term), not the scale. δ is
+  not a rational function of q.
+- The m_e unit is unchanged (CAL-1, U-1).
+
+**Note on F_req.** The helpers compute F_req = 0.8249468667, against 0.824946708 quoted in
+pass 1. That is a relative difference of 1.9e-7, from a different input value. No residual
+in this audit changes at the quoted precision.
+
+**Status after pass 9.**
+- Conditional on two bits:
+  - the conjugate leg is the classical return (9A);
+  - the handedness of q⁻² (9B).
+- E0 remains the `DecayEnergyScale` conjecture. Its tower factor now reads exactly as a 𝒟²
+  renewal sum.
+
+## Pass 10: q⁻² as the framing of the emitted antineutrino
+
+Preregistered in `computations/probes/neutron_antineutrino_framing/PREREGISTRATION.md` before
+any computation. Probe `probe.py`, result `result.json`. Lean
+`QOU/Nuclear/NeutronAntineutrinoFraming.lean` (sorry-free).
+
+**Reading.**
+- β⁻ emits the antineutrino K_{0_1}^σ (`def:beta-decay-skein`).
+- ν_L and ν_R^σ differ only by framing (`knot-notation-convention`).
+- The right-handed antineutrino carries one right-handed curl, f = +1. Its convention-D framing
+  factor is a = q⁻² (`def:mass-identity`).
+- β⁺ emits ν_L (f = −1, factor q²). The two factors are bar images and multiply to 1
+  (`mirror_product`, `bar_swaps`). This is the decay-reversal consistency of pass 1.
+
+| Check | Outcome |
+|---|---|
+| C1 mirror consistency | holds exactly |
+| C2 framing f = −3..3, × ([2]/2)³ | only f = +1 within 0.01 % (+0.0056 %); f = 0 is +23 %, f = 2 is −19 % (known from pass 2; completeness only) |
+| C3 other writhe counts in the skein (T_{3,5}: 10, e⁻: 3, residue: 7) | all miss by more than 34 % |
+
+**Status.**
+- The handedness bit is now read from corpus definitions: the β⁻ product is the right-handed
+  antineutrino. It is not chosen by the data, and it agrees with pass 9B's one-sided vertex
+  q⁻¹J and with the owner's 2026-12-05 positive-crossing ruling.
+- **Still assumed:**
+  - A1: |f| = 1. The corpus says framing distinguishes ν from ν^σ but gives no value; 1 is
+    the minimal choice.
+  - A2: the emitted antineutrino's framing factor multiplies the released energy
+    (placement).
+- This does not conflict with pass 3, which ruled out framing placements on the cell's own unit
+  forms. The antineutrino is a separate emitted component.
+- Classification: **conditional** on A1, A2 and the classical conjugate leg (pass 9A).
+- **Superseded in part by pass 11:** the sign argument "right-handed, f = +1" conflicts with the
+  corpus word ν̄ = σ₁⁻¹ and is withdrawn.
+
+## Pass 11: the antineutrino framing from the corpus words
+
+Preregistered in `computations/probes/neutron_framing_size/PREREGISTRATION.md` before any
+computation. Probe `probe.py`, result `result.json`. Lean `NeutronAntineutrinoFraming.lean`
+(`writhe_nubar`), sorry-free.
+
+**Corpus words.**
+- `ChiralFermionBraidWords.lean` gives ν_e = σ₁ and ν̄_e = σ₁⁻¹, both closing to the unknot, with
+  derived writhes +1 and −1. This agrees with the owner's 2026-12-03 ruling (positive crossings
+  are matter).
+- `TwistChargeAnomalyReduction.lean` reads `def:neutrino-knot` as the empty word (w = 0). The two
+  readings conflict; this is a corpus inconsistency for the owner.
+
+| Reading of the β⁻ factor | Factor | Residual |
+|---|---|---|
+| direct, a^{w(ν̄)} | q² | +51.8 % |
+| carried away, a^{−w(ν̄)} | q⁻² | +0.0056 % |
+| empty word, w = 0 | 1 | +23.2 % |
+
+**Status.**
+- **Size derived.** |w(ν̄)| = 1 under the braid-word reading.
+- **Pass 10's sign argument is withdrawn.** The corpus ν̄ has writhe −1. The hit needs the
+  carried-away reading: the vertex keeps the framing the antineutrino takes away. That is a
+  placement choice, replacing pass 10's R2 and A2 with one assumption. The β⁺ factor is then q²,
+  the bar image (H3).
+- **Stronger route from a sibling thread ("Map the open problems").** With K = diag(q, q⁻¹), as
+  convention D forces, the p → n transition operator satisfies K F K⁻¹ = q⁻² F. So the pivotal
+  trace of the transition carries q⁻², with its direction fixed by the owner's 2026-12-05 label
+  ruling and no framing placement needed. The Lean statement is owned by that thread and is cited
+  here when it lands.
+- Classification: **conditional**, on the placement (or on the K–F reading, pending its Lean
+  statement) and on the classical conjugate leg (pass 9A).
+
+## Pass 12: the K F K⁻¹ route on the doubled space
+
+Preregistered in `computations/probes/neutron_kfk/PREREGISTRATION.md` before any computation.
+Probe `probe.py`, result `result.json`. The identity K F K⁻¹ = q⁻² F is owned by the
+"Map the open problems" thread; it is cited here, not restated in Lean.
+
+| Transition placement on W ⊗ W* | Ad(K) weight | Residual (with ([2]/2)³) |
+|---|---|---|
+| F ⊗ 1 (one leg) | q⁻² | +0.0056 % |
+| F ⊗ F* (dual transpose on both legs) | q⁻⁴ | −18.8 % |
+| F ⊗ F† = F ⊗ E (Hermitian, the literal \|amplitude\|²) | 1 | +23.2 % |
+| E ⊗ 1 (β⁺) | q², the bar image of β⁻ | — |
+
+**Prediction check.** K1 predicted that 1 ⊗ F* would weigh q². It weighs q⁻²: adjoint weights
+survive the dual transpose. So that prediction failed. The cancellation predicted for "both legs"
+holds only for the Hermitian conjugate F† = E.
+
+**Status.**
+- With the 2026-12-05 label ruling, β⁻ is F, so q⁻² is the adjoint weight of the transition.
+  No framing placement is needed, and pass 11's "carried-away" choice is retired in favour of
+  this reading.
+- **The two open bits merge into one condition: the transition acts on one leg of the doubled
+  space.** The other leg is the classical return (pass 9A, Y = 1). Both-leg placements miss by
+  about 19–23 %.
+- Classification: **conditional**, on that one-leg condition, plus the per-state rule and E0.
+
+### Pass 12 addendum: the sibling's K–F file, and three risks
+
+The identity is now in Lean in PR #12833, `QOU/Nuclear/PivotVertexCommutation.lean`:
+`QOU.Nuclear.PivotVertex.pivot_conj_lower` (K F K⁻¹ = q⁻² F), `pivot_conj_raise` (K E K⁻¹ = q² E),
+`bar_lower_eq_raise_coeff` (β⁺ is the bar image of β⁻), `pivot_trace_three` (tr K^{⊗3} = [2]³) and
+`identity_trace_three` (= 2³). Our doubled-space weights are in `NeutronTransitionLegs.lean`
+(`one_leg`, `dual_both_legs`, `hermitian_both_legs`, `ad_kron`), sorry-free.
+
+That thread's audit (`docs/audits/2026-12-07-weak-vertex-pivot-audit.md`) flags three risks:
+
+1. **Side.** Placing β⁻ as E instead of F changes the factor by q⁴. The owner's 2026-12-05
+   label ruling fixes β⁻ = F, so this is settled by an existing ruling, not by the data.
+2. **`NeutronStaticReading.static_factor_bar_invariant`.** That theorem assumes the SAME factor
+   G multiplies both β⁻ and β⁺ (a static factor), and concludes that G is bar-invariant. The K–F
+   weight is directional: β⁻ carries q⁻² and β⁺ carries its bar image q² (`bar_lower_eq_raise_coeff`).
+   So the theorem's hypothesis does not apply, and decay reversal holds as bar covariance. This
+   is consistent with pass 1, which found that the reversal-consistent handedness sits in
+   direction-dependent pieces.
+3. **Double count with E0.** The canonical E0 = m_e(q⁴+1)/(q²(q²−1))/(1−ħ²) has a 1/q² in its
+   written form. Whether that is "the same" q⁻² depends on how the unit is factorised:
+   (q⁴+1)/(q²(q²−1)) = (q²+q⁻²)/(q²−1) carries no separate q⁻². **This stays open.** A test
+   would need a reading of the class unit that separates a transition weight from a bar-even
+   core. None is attempted here.
+
+## Pass 13: does E0 already count the transition q⁻²?
+
+Preregistered in `computations/probes/neutron_e0_double/PREREGISTRATION.md` before any
+computation. Probe `probe.py`, result `result.json`. Lean `QOU/Nuclear/NeutronE0Handedness.lean`
+(sorry-free).
+
+| Test | Outcome |
+|---|---|
+| D1: framing in the class unit | **holds.** In the framed lift f = hz/(hz + 1), and ∂f/∂a = 0: the framing cancels between rewrite and free parts (`rewrite_fraction_frame_free`) |
+| D2: tower factor T = q²/(2q−1) | **holds.** Its bar ratio q³(2−q)/(2q−1) is not a monomial, so no hidden q^{∓2} |
+| D3: bar ratio of the class unit m_e/f | **FAILED.** Predicted 1, found −q⁻². In fact 1/f = q⁻¹·(q² + q⁻²)/(q − q⁻¹), q⁻¹ times a bar-odd core (`class_unit_monomial`). `rewrite_fraction_even` means even under q ↦ −q, not bar-invariant; I misread it |
+| D4: counterfactual | if E0's q⁻¹ were half of the transition weight, the cell would need only one more q⁻¹: +11.0 %, a miss. The data need the full q⁻² on top of E0 |
+
+**Verdict.**
+- E0 carries no framing weight (D1) and no hidden q^{∓2} in its tower (D2). So the K–F q⁻²
+  is **not counted twice as such**.
+- E0's class unit does carry **one q⁻¹** of handedness (D3). It comes from h and z, the rewrite
+  and free parts of the electron's class mass, not from the framing.
+- Whether that q⁻¹ is one of the two one-sided vertex factors q⁻¹J of pass 9B is open. If it is,
+  the total vertex content of the cell would be q⁻³ rather than q⁻². The data accept the cell
+  only with q⁻² on top of this E0 (D4).
+- Classification unchanged: **conditional**, now with a named sub-question, the q⁻¹ in E0.
+
+**Detailed-balance reading (from the sibling thread's `lower_kms`, comparison only).**
+tr(K F X) = q⁻² tr(K X F) is the KMS condition for the state tr(K ·). With the static split
+Δ = 2E0 ln q (log chart), q⁻² = e^{−Δ/E0}, so the cell reads Q ≈ ([2]/2)³·Δ·e^{−Δ/E0}: the
+split reduced by its own Boltzmann factor at scale E0.

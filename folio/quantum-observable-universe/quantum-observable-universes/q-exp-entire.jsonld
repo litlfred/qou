@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-exp-entire"
+  ],
   "tags": [
     "q-exponential",
     "wick-rotation",
