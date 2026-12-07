@@ -530,17 +530,24 @@ theorem star235_linkMat_mul_inv : PTree.linkMat star235 4 * star235Inv = 1 := by
 theorem isUnit_det_linkMat_star235 : IsUnit (PTree.linkMat star235 4).det :=
   Matrix.isUnit_det_of_right_inverse star235_linkMat_mul_inv
 
-/-! ## Non-vacuity: the SU(2)_k / Temperley–Lieb data is a plumbing datum over a field -/
+/-! ## Non-vacuity: the SU(2)_k / Temperley–Lieb data is a plumbing datum
+
+Ring-first (§7c): the datum is built over any commutative domain with a primitive
+`4(k+2)`-th root of unity. The one field-only step, that the vacuum entries `[j+1]` are
+units, is the named hypothesis `hd`. Over a domain they are nonzero
+(`qIntBal_succ_ne_zero`), so `hd` holds over every field; `tlPlumbing_zmod17` discharges it
+concretely over `𝔽₁₇`. -/
 
 section TL
 
 open QOU.HeckeTemperleyLieb.TLRootOfUnity
 
-variable {F : Type*} [Field F]
+variable {R : Type*} [CommRing R] [IsDomain R]
 
+omit [IsDomain R] in
 /-- The vacuum row `S_{0j} = [j+1]` of the level-`k` S-matrix has no zero entry: `[n] ≠ 0` for
-`1 ≤ n ≤ k+1` at a primitive `2(k+2)`-th root of unity. -/
-theorem qIntBal_succ_ne_zero {ζ : Fˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2)))
+`1 ≤ n ≤ k+1` at a primitive `2(k+2)`-th root of unity, over any commutative ring. -/
+theorem qIntBal_succ_ne_zero {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2)))
     (j : Fin (k + 1)) : qIntBal ζ (j.val + 1) ≠ 0 := by
   intro h
   have e0 := qDelta_mul_qInt ζ (j.val + 1)
@@ -554,21 +561,31 @@ theorem qIntBal_succ_ne_zero {ζ : Fˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 *
   rw [zpow_natCast, ← pow_add] at h2
   exact hζ.pow_ne_one_of_pos_of_lt (by omega) (by omega) h2
 
-/-- **The SU(2)_k / Temperley–Lieb modular data is a `PlumbingDatum`** over every field with a
-primitive `4(k+2)`-th root of unity: `tlDatum` together with `S` symmetric and the vacuum row
-`[j+1]` invertible. -/
-noncomputable def tlPlumbing (ω : Fˣ) (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k + 2))) :
-    PlumbingDatum (Fin (k + 1)) F where
+/-- **The SU(2)_k / Temperley–Lieb modular data is a `PlumbingDatum`** over every commutative
+domain with a primitive `4(k+2)`-th root of unity in which the vacuum row `[j+1]` is invertible
+(the named field-only step `hd`): `tlDatum` together with `S` symmetric. -/
+noncomputable def tlPlumbing (ω : Rˣ) (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k + 2)))
+    (hd : ∀ j : Fin (k + 1), IsUnit (qIntBal (ω ^ 2) (j.val + 1))) :
+    PlumbingDatum (Fin (k + 1)) R where
   toModularSurgeryDatum := tlDatum ω k hω
   S_symm i j := by
     show sMatrix (ω ^ 2) k i j = sMatrix (ω ^ 2) k j i
     simp only [sMatrix, mul_comm]
-  d j := Units.mk0 (qIntBal (ω ^ 2) (j.val + 1))
-    (qIntBal_succ_ne_zero k (isPrimitiveRoot_sq k hω) j)
+  d j := (hd j).unit
   d_val j := by
     show qIntBal (ω ^ 2) (j.val + 1) = sMatrix (ω ^ 2) k 0 j
     simp [sMatrix]
 
 end TL
+
+/-- A concrete `PlumbingDatum` over `𝔽₁₇` (`ω = 2`, level `k = 0`): `hd` is discharged because
+`[1] ≠ 0` and `𝔽₁₇` is a field, so the hypotheses of `PlumbingDatum` are jointly satisfiable. -/
+noncomputable def tlPlumbing_zmod17 : PlumbingDatum (Fin 1) (ZMod 17) :=
+  have hω : IsPrimitiveRoot QOU.HeckeTemperleyLieb.TLRootOfUnity.two17 (4 * (0 + 2)) := by
+    rw [← IsPrimitiveRoot.coe_units_iff]
+    exact QOU.HeckeTemperleyLieb.TLRootOfUnity.two_isPrimitiveRoot_eight_zmod17
+  tlPlumbing QOU.HeckeTemperleyLieb.TLRootOfUnity.two17 0 hω fun j =>
+    Ne.isUnit (qIntBal_succ_ne_zero 0
+      (QOU.HeckeTemperleyLieb.TLRootOfUnity.isPrimitiveRoot_sq 0 hω) j)
 
 end QOU.BraidKnot.Kirby
