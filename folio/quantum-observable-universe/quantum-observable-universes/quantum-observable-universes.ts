@@ -111,6 +111,8 @@ export default chapter({
         "pawlowski-leitner-basis-proof",
         "pawlowski-leitner-basis-construction",
         "pawlowski-leitner-inner-product",
+        "pawlowski-leitner-inner-product-proof",
+        "pawlowski-leitner-inner-product-interpretation",
       ],
     }),
 
@@ -353,6 +355,7 @@ export default chapter({
         "categorical-action-notation-su2",
         "qou-canonical-action",
         "qou-canonical-action-proof",
+        "qou-canonical-action-unique",
         "dirac-power-expansion",
         "dirac-power-expansion-proof",
         "dirac-power-expansion-action-terms",
