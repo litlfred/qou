@@ -46,6 +46,7 @@
   -- Ref: [neumann2004] Prop 2.5 (the 5₂ root data)
 -/
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant
+import QOU.Core.FiveTwoShapeRoot
 
 namespace QOU.Knot.FiveTwoShapeBounds
 
@@ -89,6 +90,24 @@ Both are projections of the explicit `ofRealRoot` witness, so they are definitio
     fiveTwoShape.im = Real.sqrt (3 * realRoot ^ 2 - 4 * realRoot + 8) / 2 := by
   simp [fiveTwoShape, saddle, QOU.QBeta.FiveTwoComplexPentagon.SaddleRoots.ofRealRoot]
 
+/-! ## §2b — The bridge to the Core root data
+
+`QOU.Core.FiveTwoShapeRoot` restates the shape through its cubic and a formal square root
+`s` of `3t² − 4t + 8`, over any ordered commutative ring. This is the one place where that
+root is realised: `s := Real.sqrt (…)`, with `s ^ 2 = …` from `Real.sq_sqrt`. With
+`fiveTwoShape_re`/`fiveTwoShape_im`, `y₁ = (2 − t)/2 + (s/2)·i` for this data. -/
+
+/-- **The bridge**: the 5₂ root data realised in `ℝ`, `t := realRoot`,
+`s := √(3t² − 4t + 8)`. -/
+noncomputable def fiveTwoRootData : QOU.Core.FiveTwoShapeRoot.RootData ℝ where
+  t := realRoot
+  s := Real.sqrt (3 * realRoot ^ 2 - 4 * realRoot + 8)
+  cubic := realRoot_cubic
+  t_pos := realRoot_pos
+  t_lt_one := realRoot_lt_one
+  s_nonneg := Real.sqrt_nonneg _
+  s_sq := Real.sq_sqrt (by nlinarith [sq_nonneg (3 * realRoot - 2)])
+
 /-! ## §3 — Numeric brackets
 
 Everything below follows from §1 and §2 by monotonicity. The margins are deliberately
@@ -116,22 +135,10 @@ theorem radicand_bounds :
 explicit rational — which `fiveTwoShape_im_pos` alone does not give. -/
 theorem fiveTwoShape_im_bounds :
     (13 / 10 : ℝ) < fiveTwoShape.im ∧ fiveTwoShape.im < (33 / 25 : ℝ) := by
-  have hr := radicand_bounds
-  have hpos : (0 : ℝ) < 3 * realRoot ^ 2 - 4 * realRoot + 8 := by linarith [hr.1]
+  have h := fiveTwoRootData.s_bounds
+  dsimp only [fiveTwoRootData] at h
   rw [fiveTwoShape_im]
-  constructor
-  · have : (13 / 5 : ℝ) < Real.sqrt (3 * realRoot ^ 2 - 4 * realRoot + 8) := by
-      have h : ((13 : ℝ) / 5) ^ 2 < 3 * realRoot ^ 2 - 4 * realRoot + 8 := by
-        norm_num; linarith [hr.1]
-      nlinarith [Real.sq_sqrt hpos.le, Real.sqrt_nonneg
-        (3 * realRoot ^ 2 - 4 * realRoot + 8), h]
-    linarith
-  · have : Real.sqrt (3 * realRoot ^ 2 - 4 * realRoot + 8) < (66 / 25 : ℝ) := by
-      have h : 3 * realRoot ^ 2 - 4 * realRoot + 8 < ((66 : ℝ) / 25) ^ 2 := by
-        norm_num; linarith [hr.2]
-      nlinarith [Real.sq_sqrt hpos.le, Real.sqrt_nonneg
-        (3 * realRoot ^ 2 - 4 * realRoot + 8), h]
-    linarith
+  exact ⟨by linarith [h.1], by linarith [h.2]⟩
 
 /-- **`normSq y₁ > 1`, i.e. `|y₁| > 1`** — recorded because it closes the obvious
 shortcut: the `Li₂` power series does **not** converge at `y₁`, which is why the corpus

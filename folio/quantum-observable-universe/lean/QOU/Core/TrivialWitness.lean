@@ -43,7 +43,7 @@ variable (R : Type w) [CommRing R]
 
     `r ↦ r • 𝟙` with inverse `f ↦ f(1)`.  This is the `unitEndEquiv` obligation,
     and it holds over any commutative ring — no field needed. -/
-noncomputable def unitEndEquivModuleCat : R ≃+* End (𝟙_ (ModuleCat R)) where
+def unitEndEquivModuleCat : R ≃+* End (𝟙_ (ModuleCat R)) where
   toFun r := r • (𝟙 (𝟙_ (ModuleCat R)))
   invFun f := f.hom (1 : R)
   left_inv := by intro r; simp
@@ -69,7 +69,7 @@ noncomputable def unitEndEquivModuleCat : R ≃+* End (𝟙_ (ModuleCat R)) wher
     `qou-c64q`, which is the point of keeping this witness: it is the only
     record-literal construction of `FrobeniusHopfData` in the corpus, so it is
     the only thing that can falsify a newly-added field. -/
-noncomputable def unitFrobHopf (C : Type*) [Category C] [MonoidalCategory C]
+def unitFrobHopf (C : Type*) [Category C] [MonoidalCategory C]
     [BraidedCategory C] : FrobeniusHopfData C where
   obj := 𝟙_ C
   mul := (λ_ (𝟙_ C)).hom
@@ -92,13 +92,19 @@ noncomputable def unitFrobHopf (C : Type*) [Category C] [MonoidalCategory C]
   antipode_anti_comul := by simp [MonoidalCategory.unitors_inv_equal]
   antipode_unit := by simp
   antipode_counit := by simp
-  antipode_involutive := by simp
   antipode_frobeniusForm := by simp
+
+/-- `S ∘ S = 𝟙` holds on this model: a theorem about it, no longer an aether axiom
+    (axiom 5 of `def:frobenius-hopf-aether` dropped, owner 2026-12-05). -/
+theorem unitFrobHopf_antipode_involutive (C : Type*) [Category C] [MonoidalCategory C]
+    [BraidedCategory C] :
+    (unitFrobHopf C).antipode ≫ (unitFrobHopf C).antipode = 𝟙 (unitFrobHopf C).obj := by
+  simp [unitFrobHopf]
 
 /-- **The trivial quantum universe.**  `C = ModuleCat R`, `A = 𝟙`.
 
     Discharges every field of the 3-axiom `QuantumUniverse` structure (`qou-ig2d`). -/
-noncomputable def trivialQU : QOU.QuantumUniverse.{w + 1, w, w} R where
+def trivialQU : QOU.QuantumUniverse.{w + 1, w, w} R where
   C := ModuleCat R
   frobHopf := unitFrobHopf (ModuleCat R)
   fibreFunctor := 𝟭 (ModuleCat R)
@@ -117,7 +123,7 @@ noncomputable def trivialQU : QOU.QuantumUniverse.{w + 1, w, w} R where
 
 /-- **Semisimple block data for `trivialQU`** (`qou-ig2d`): one block (`PUnit`) with
     identity central idempotent and unit Frobenius weight / quantum dimension `1`. -/
-noncomputable def trivialSemisimpleBlockData :
+def trivialSemisimpleBlockData :
     QOU.SemisimpleBlockData (trivialQU R) :=
   letI := (trivialQU R).catInst
   letI := (trivialQU R).preInst

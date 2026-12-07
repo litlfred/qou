@@ -20,8 +20,8 @@ universe u v
 
 /-- **Categorical q-deformed exterior derivative**.
 
-    On a quantum observable universe with weight decomposition `π_H, π_V`
-    and substrate parameter `q`, the q-deformed exterior derivative is
+    On a quantum observable universe with contact projections
+    `π_V = θ_A ∧ ι_ξ`, `π_H = id − π_V` and substrate parameter `q`, the q-deformed exterior derivative is
     `d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d`.
 
     LaTeX: `\label{def:categorical-q-ext-deriv}` -/
@@ -31,7 +31,7 @@ structure CategoricalQExtDeriv (C : Type u) [CategoryTheory.Category.{v} C]
   frobHopf : @FrobeniusHopfData C _ _ _
   /-- The classical differential `d : Ωᵏ(A) → Ωᵏ⁺¹(A)`. -/
   d_classical : frobHopf.obj ⟶ frobHopf.obj
-  /-- The vertical projection `π_V`. -/
+  /-- The vertical contact projection `π_V = θ_A ∧ ι_ξ`. -/
   proj_V : frobHopf.obj ⟶ frobHopf.obj
   /-- The deformation parameter `q`, over the formal ground ring.
 
@@ -336,7 +336,7 @@ class HasDqSquaredNonvanishing {C : Type u}
     ever load-bearing.
 
     Removed (0 references outside this file), leaving the class as an honest
-    open carrier.  Whether `hq`/`hd_sq`/`hcross` actually imply the
+    open carrier. Whether `hq`/`hd_sq`/`hcross` actually imply the
     non-vanishing is the open question the file should answer; until it
     does, no instance should be derivable from the conclusion.
 
@@ -366,7 +366,7 @@ theorem categorical_dq_squared_nonvanishing {C : Type u}
 
 /-- **Categorical jet object**: `J¹(A) = (A ⊗ A)/I²`, `I = ker m`, a split extension
     of `A` by `Ω¹(A) = I/I²` (owner ruling 2026-11-22; the commutative case is
-    `QOU.LiftingDescent.jetRetract_comp_jetSection`).
+    `JetModuleSplitting.jetRetract_comp_jetSection`).
     LaTeX: `\label{def:categorical-jet}` -/
 structure CategoricalJet (C : Type u) [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]

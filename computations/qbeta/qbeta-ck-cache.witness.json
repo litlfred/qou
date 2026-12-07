@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-26T04:10:20.104822+00:00",
-  "commitSha": "6cd4da390a0e600d63eb1b23e8a4b2110e587e91",
+  "computedAt": "2026-12-06T04:44:59.035448+00:00",
+  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
   "assertions": [
     {
       "name": "c2_extraction_matches_lean_proved_value",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "qbeta-ck-cache",
   "scriptFile": "qbeta_ck_cache.py",
-  "scriptHash": "3b976565b5ee",
-  "scriptCommitSha": "cdb64587b885e01ca5d4b5356ca99abbe5b77481",
+  "scriptHash": "2e5edc31f76d",
+  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "c7ea7ebb0d76c4e2"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -45,8 +45,12 @@
     "markov_convention": "C",
     "markov_convention_note": "Convention C (z = sqrt(q)/(1+q)), reached only via --historical-convention-C. C was excised by owner ruling (2026-08-09, re-affirmed 2026-08-15 and 2026-08-26); this artifact is retained because 10 consumers read it, including the L2 dashboard per_observable_100x_status.py. The DEFAULT (convention D) path REFUSES: no D-frame ladder has been derived, so there is no D-frame c_k to emit (bean qou-cds1). Substituting z_D into alpha = (z-1)h/2 is proved invalid by QOU.QBeta.decayLadder_zC_threeRow_ne_zero and QOU.QBeta.eigenphase_bar_defect_of_fullBar.",
     "q_0": "1.1099785827513808075916690956107688798744991218736",
-    "u_substrate": "0.0085172345501561421892555736033092029691942216116301",
-    "Q_codata": "0.7823334099999999999999999999999999999999999999999994098296040398407753",
+    "u_substrate": "0.0085172345501561421892555736033092029691942216116272",
+    "Q_codata": "0.7823335593100000000000000000000000000000000000000001424688379961470038",
+    "Q_codata_dataset": "CODATA 2022 derived (m_n - m_p) - m_e, 0.78233355931(38) MeV (owner ruling 2026-11-20); read from codata_constants.Q_BETA_MEV. This witness read the AME-2020 direct 0.78233341(61) until 2026-12-06.",
+    "Q_codata_err_MeV": "0.0000003799999999999999999999999999999999999999999999999998223861063594311613",
+    "c3_sigma_from_Q_1sigma": "0.786132",
+    "c3_sigma_note": "1-sigma on c_3 from sigma(Q) alone (m_e and q_0 add far less). c_3 is not determined to better than this; any statement that c_3 'matches' a candidate to a percent is a statement inside this band.",
     "rows": [
       {
         "k": 2,
@@ -57,11 +61,11 @@
         "structural_form": "-1 (Kashiwara f̃₁²)",
         "lean_theorem": "qou:QOU.BraidKnot.N2_factor + q_beta_categorical_precision_ladder",
         "Q_pred_after_this_rung_MeV": "0.782334410277840137760143636388",
-        "err_ppb_after_this_rung": 1278.5825421130362
+        "err_ppb_after_this_rung": 1087.7302015374287
       },
       {
         "k": 3,
-        "c_k": "-2.06934257711516783787971951725",
+        "c_k": "-1.76045485833244113729941248538",
         "label": "cal-anchored",
         "tier": "cal-anchored",
         "q0_dependent": true,
@@ -71,22 +75,22 @@
           {
             "name": "J_Hopf(q=1)",
             "value": "-2.0",
-            "err_pct": 3.350947198498039
+            "err_pct": 13.60700278872607
           },
           {
             "name": "J_Hopf − ℏ_q²",
             "value": "-2.00981718645427507381056905718",
-            "err_pct": 2.876536312507328
+            "err_pct": 14.164653353170207
           },
           {
             "name": "J_Hopf − 6·ℏ_q²",
             "value": "-2.05890311872565044286341434308",
-            "err_pct": 0.5044818825537747
+            "err_pct": 16.952906175390886
           }
         ],
-        "closest_structural": "J_Hopf − 6·ℏ_q²",
-        "closest_structural_err_pct": 0.5044818825537747,
-        "Q_pred_after_this_rung_MeV": "0.78233341",
+        "closest_structural": "J_Hopf(q=1)",
+        "closest_structural_err_pct": 13.607002788726072,
+        "Q_pred_after_this_rung_MeV": "0.78233355931",
         "err_ppb_after_this_rung": 0.0
       }
     ],
@@ -94,11 +98,11 @@
       "derived": {
         "value_MeV": "0.782334410277840137760143636388",
         "rungs": "Form A · cos(α−bℏ²/2) · (1+c_2 u²), c_2 Taylor-exact",
-        "err_ppb_vs_codata": 1278.5825421130362,
+        "err_ppb_vs_codata": 1087.7302015374287,
         "use": "L2 dashboard headline; a genuine prediction (no Q_codata input beyond CAL-3 anchoring of the scale)."
       },
       "cal_anchored": {
-        "value_MeV": "0.78233341",
+        "value_MeV": "0.78233355931",
         "rungs": "full ladder through c_7 (c_3+ extracted from Q_codata)",
         "err_ppb_vs_codata": 0.0,
         "circular": true,

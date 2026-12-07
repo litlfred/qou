@@ -7,6 +7,8 @@ import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.MeasureTheory.Integral.CircleIntegral
 import QOU.Transcendental.MathlibExt.CircleIntegralFinsetSum
+import QOU.Core.ZPowAnnulusMajorant
+import QOU.Core.QThetaPairing
 
 /-!
 # The q-theta zero locus — where the C1 connection matrix has its poles
@@ -179,37 +181,10 @@ def pairing (k : ℤ) : ℤ ≃ ℤ where
   left_inv n := by simp
   right_inv n := by simp
 
-/-- `(-(P^{2k}))^j = (-1)^j · P^{2kj}` — splitting the sign off the base. -/
-private lemma neg_zpow_split (P : ℝ) (k j : ℤ) :
-    (-(P ^ (2 * k))) ^ j = (-1 : ℝ) ^ j * P ^ (2 * k * j) := by
-  have h : -(P ^ (2 * k)) = (-1 : ℝ) * P ^ (2 * k) := by ring
-  rw [h, mul_zpow, ← zpow_mul]
-
-/-- `n` and `2k−1−n` have opposite parity, so `(-1)^·` flips. -/
-private lemma sign_flip (n k : ℤ) :
-    ((-1 : ℝ)) ^ (2 * k - 1 - n) = -((-1 : ℝ)) ^ n := by
-  rcases Int.even_or_odd n with he | ho
-  · have hodd : Odd (2 * k - 1 - n) := by
-      obtain ⟨t, ht⟩ := he; exact ⟨k - t - 1, by omega⟩
-    rw [hodd.neg_one_zpow, he.neg_one_zpow]
-  · have heven : Even (2 * k - 1 - n) := by
-      obtain ⟨t, ht⟩ := ho; exact ⟨k - t - 1, by omega⟩
-    rw [heven.neg_one_zpow, ho.neg_one_zpow]; ring
-
-/-- **The heart.** At `w = -P^{2k}` the term at `2k−1−n` is the negative of the
-term at `n`: the exponent is invariant and the sign flips. -/
-theorem qThetaTerm_pairing (P : ℝ) (hP : 0 < P) (k n : ℤ) :
-    qThetaTerm P (-(P ^ (2 * k))) (2 * k - 1 - n)
-      = - qThetaTerm P (-(P ^ (2 * k))) n := by
-  have hP0 : P ≠ 0 := ne_of_gt hP
-  simp only [qThetaTerm, neg_zpow_split P]
-  rw [sign_flip n k]
-  rw [show -((2 * k - 1 - n) * (2 * k - 1 - n + 1)) = -((2*k-1-n) * (2*k-n)) by ring_nf]
-  rw [mul_comm ((-1 : ℝ) ^ n) _, mul_comm (-((-1 : ℝ) ^ n)) _]
-  rw [← mul_assoc, ← mul_assoc, ← zpow_add₀ hP0, ← zpow_add₀ hP0]
-  rw [show -((2*k-1-n) * (2*k-n)) + 2 * k * (2 * k - 1 - n)
-        = -(n * (n + 1)) + 2 * k * n by ring]
-  ring
+/- **The heart.** At `w = -P^{2k}` the term at `2k−1−n` is the negative of the
+term at `n`: the exponent is invariant and the sign flips. The identity is
+algebraic and lives in `QOU.Core.QThetaPairing.thetaTerm_pairing` (any commutative
+group with negation); here it is read in `ℝˣ` through `Units.mk0`. -/
 
 /-! ### Analytic infrastructure
 
@@ -340,7 +315,11 @@ involution closes the goal outright. -/
 theorem qTheta_neg_zpow_eq_zero (P : ℝ) (hP : 0 < P) (k : ℤ) :
     qTheta P (-(P ^ (2 * k))) = 0 := by
   set f : ℤ → ℝ := fun n => qThetaTerm P (-(P ^ (2 * k))) n with hf
-  have hpt : ∀ n : ℤ, f ((pairing k) n) = - f n := fun n => qThetaTerm_pairing P hP k n
+  have hpt : ∀ n : ℤ, f ((pairing k) n) = - f n := fun n => by
+    have h := congrArg Units.val
+      (QOU.Core.QThetaPairing.thetaTerm_pairing (Units.mk0 P (ne_of_gt hP)) k n)
+    simpa [QOU.Core.QThetaPairing.thetaTerm, qThetaTerm, hf, pairing,
+      Units.val_zpow_eq_zpow_val] using h
   have hS : ∑' n : ℤ, f n = - ∑' n : ℤ, f n := by
     calc ∑' n : ℤ, f n
         = ∑' n : ℤ, f ((pairing k) n) := ((pairing k).tsum_eq f).symm
@@ -534,21 +513,15 @@ which is summable — the Weierstrass majorant. -/
 lemma norm_le_annulus (P r R : ℝ) (hP : 0 < P) (hr : 0 < r) (w : ℂ)
     (hw1 : r ≤ ‖w‖) (hw2 : ‖w‖ ≤ R) (n : ℤ) :
     ‖qThetaCTerm P w n‖ ≤ qThetaTerm P R n + qThetaTerm P r n := by
-  have hw0 : (0:ℝ) < ‖w‖ := lt_of_lt_of_le hr hw1
-  have hR : (0:ℝ) < R := lt_of_lt_of_le hw0 hw2
   have key : ‖w‖ ^ n ≤ R ^ n + r ^ n := by
-    rw [zpow_eq_exp _ hw0, zpow_eq_exp _ hR, zpow_eq_exp _ hr]
-    have hlr : Real.log r ≤ Real.log ‖w‖ := Real.log_le_log hr hw1
-    have hlR : Real.log ‖w‖ ≤ Real.log R := Real.log_le_log hw0 hw2
-    rcases le_or_gt 0 n with hn | hn
-    · have hcast : (0:ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
-      have h1 : Real.log ‖w‖ * (n:ℝ) ≤ Real.log R * (n:ℝ) := by nlinarith
-      have h2 := Real.exp_le_exp.mpr h1
-      nlinarith [Real.exp_pos (Real.log r * (n:ℝ))]
-    · have hcast : ((n : ℝ)) ≤ 0 := by exact_mod_cast hn.le
-      have h1 : Real.log ‖w‖ * (n:ℝ) ≤ Real.log r * (n:ℝ) := by nlinarith
-      have h2 := Real.exp_le_exp.mpr h1
-      nlinarith [Real.exp_pos (Real.log R * (n:ℝ))]
+    have hx : 0 < ‖w‖ := lt_of_lt_of_le hr hw1
+    rcases n with k | k
+    · simpa only [Int.ofNat_eq_natCast, zpow_natCast] using
+        QOU.Core.ZPowAnnulusMajorant.pow_le_add_pow hr hw1 hw2 k
+    · simpa only [zpow_negSucc, Ring.inverse_eq_inv] using
+        QOU.Core.ZPowAnnulusMajorant.inverse_pow_le_add_inverse_pow hr hw1 hw2
+          (IsUnit.mk0 _ hr.ne') (IsUnit.mk0 _ hx.ne')
+          (IsUnit.mk0 _ (lt_of_lt_of_le hx hw2).ne') (k + 1)
   rw [norm_qThetaCTerm P hP w n, qThetaTerm, qThetaTerm, qThetaTerm]
   have hPpos : (0:ℝ) < P ^ (-(n * (n + 1))) := zpow_pos hP _
   nlinarith [key, hPpos]
@@ -806,7 +779,7 @@ theorem qTheta_winding_step (P : ℝ) (hP : 1 < P) (ρ : ℝ) (hρ : 0 < ρ)
 `qTheta_winding_step` above produces the contour identity; this section proves
 the inference that consumes it, in the form Mathlib does not have — for a
 function presented as `(∏ (·−a)^{m a})·u`. The *existence* of that presentation
-for an analytic function is `QOU.Mathlib.exists_finset_factorisation`.
+for an analytic function is `CircleIntegralFinsetSum.exists_finset_factorisation`.
 
 Everything below is `θ`-free and upstreamable. -/
 
@@ -1086,7 +1059,7 @@ theorem argumentPrinciple_annulus_filter (u : ℂ → ℂ) (S : Finset ℂ) (m :
       hfun ▸ CircleIntegrable.sum S (fun a ha => hIint ρ hρ0 a ha (hρa a ha))
     rw [circleIntegral.integral_congr hρ0 (hsplit ρ hρA hρa),
         circleIntegral.integral_add hint1 (hLint ρ hρ0 hρA),
-        QOU.Mathlib.integral_fun_sum (fun a ha => hIint ρ hρ0 a ha (hρa a ha))]
+        CircleIntegralFinsetSum.integral_fun_sum (fun a ha => hIint ρ hρ0 a ha (hρa a ha))]
     congr 1
     exact Finset.sum_congr rfl fun a _ => circleIntegral.integral_const_mul _ _ _ _
   rw [hbig R hR0.le hsphR hRne, hbig r hr.le hsphr hrne]

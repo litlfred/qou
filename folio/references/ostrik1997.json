@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ostrik1997",
+  "type": "article",
+  "title": "Tensor ideals in the category of tilting modules",
+  "author": [
+    {
+      "family": "Ostrik",
+      "given": "V."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/q-alg/9611033",
+  "note": "arXiv:q-alg/9611033. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI not recorded. Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou."
+}

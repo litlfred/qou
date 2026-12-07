@@ -1,0 +1,98 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-07T01:16:28.587733+00:00",
+  "commitSha": "950a04c14157824f8bc8692cc827eb730184d704",
+  "assertions": [
+    {
+      "name": "prediction_P41",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D21"
+    },
+    {
+      "name": "prediction_P42",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D21"
+    },
+    {
+      "name": "prediction_P43",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D21"
+    },
+    {
+      "name": "prediction_P44",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D21"
+    },
+    {
+      "name": "prediction_P45",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D21"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 5,
+  "computation": "shell-coulomb-attribution-thomas-profile",
+  "scriptFile": "thomas_profile_probe.py",
+  "scriptHash": "df85ba51c9a0",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_coulomb_attribution/thomas_profile_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_coulomb_attribution/thomas_profile_probe.py"
+  },
+  "description": "D21: S2n drop G(N) with the spin-orbit in Thomas form (1/r)V' of the D12a k = 2 well, normalised to the corpus C in the oscillator limit; profile ratios per orbit; AME2020 comparison only; nothing wired.",
+  "data": {
+    "G_MeV": {
+      "AME": {
+        "20": "6.3768458",
+        "28": "5.1081094",
+        "50": "4.49240866667",
+        "82": "4.4744906",
+        "126": "3.62538943333"
+      },
+      "THOMAS": {
+        "20": "22.0323889182",
+        "28": "12.428498048",
+        "50": "3.73297380405",
+        "82": "5.86332013691",
+        "126": "9.04497505716"
+      }
+    },
+    "rho_orbit": {
+      "0p_A16": "0.779490346451",
+      "0g_A90": "1.07434172625",
+      "0h_A132": "1.1531110162",
+      "0i_A208": "1.17303235157"
+    }
+  }
+}

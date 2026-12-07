@@ -14,8 +14,9 @@ R = Path(__file__).resolve().parents[2]
 for p in [R, R/'substrate', R/'qbeta', R/'probes'/'mtower', R/'probes'/'meson_electron', R.parent/'tools'/'qou-substrate'/'python']:
     sys.path.insert(0, str(p))
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import f2c_gg_bond_links_probe as F2C
-mp.mp.dps = 90
+set_compute_dps(90)
 import mtower_fusion_engine as E
 from flint import arb
 from _li_2_q_util import load_q_50dps

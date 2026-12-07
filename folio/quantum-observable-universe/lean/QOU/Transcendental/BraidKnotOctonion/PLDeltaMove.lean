@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaIsotopy
+import QOU.Core.PL.PolygonIndex
 import Mathlib.Topology.Algebra.Order.Floor
 
 set_option autoImplicit false
@@ -37,6 +38,12 @@ of stage 2's first half, over any real normed space `E`:
 
 * The converse (ambient isotopy implies Δ-equivalence). The PL version of this file's result is
   `PLDeltaPoly.lean`.
+
+The polygon index facts (`next_ne_self`, `last_ne_zero`, `exists_prev_last`) now live in
+`QOU.Core.PL.PolygonIndex` over any ordered commutative ring (strangler bean `qou-tnz4`).
+
+Archimedean step: T3 exists_ambientIsotopy_of_delta (a Δ-move is realised by an ambient isotopy
+of the real space: the comparison of combinatorial Δ-equivalence with topological isotopy).
 -/
 
 namespace QOU.MathlibExt.PL
@@ -228,27 +235,7 @@ lemma apex_seg_ne_zero {a b c : E} (hab : a ≠ b) (hac : a ≠ c)
 
 namespace Polygon
 
-variable (P : Polygon E)
-
-lemma next_ne_self (i : Fin (P.n + 1)) : P.next i ≠ i := by
-  intro h
-  have h1 : (1 : Fin (P.n + 1)) = 0 := by
-    have : i + 1 = i := by simpa [next, finRotate_succ_apply] using h
-    simpa using this
-  rw [Fin.one_eq_zero_iff] at h1
-  have := P.two_le
-  omega
-
-lemma last_ne_zero : Fin.last P.n ≠ 0 := by
-  intro h
-  have := congrArg Fin.val h
-  simp only [Fin.val_last, Fin.val_zero] at this
-  have := P.two_le
-  omega
-
-/-- The vertex before `a = v n`. -/
-lemma exists_prev_last : ∃ ia : Fin (P.n + 1), P.next ia = Fin.last P.n :=
-  (finRotate (P.n + 1)).surjective _
+variable (P : Polygon ℝ E)
 
 /-- **The edge arriving at `a = v n` leaves any set meeting the polygon only in `[a, b]`.** -/
 lemma apex_ray_not_mem (hP : P.IsSimple) {K : Set E}
@@ -395,7 +382,7 @@ def DeltaPushProvider (Q : (unitInterval → E ≃ₜ E) → Prop) (a b c : E) :
 
 /-- **A Δ-move is realized by any push across its triangle.** -/
 theorem exists_ambientIsotopy_of_delta (Q : (unitInterval → E ≃ₜ E) → Prop)
-    (L L' : PolygonalLink E) (e : Fin L.k ≃ Fin L'.k)
+    (L L' : PolygonalLink ℝ E) (e : Fin L.k ≃ Fin L'.k)
     (m : Fin L.k) (c : E) (hother : ∀ i, i ≠ m → L'.comp (e i) = L.comp i)
     (hm : L'.comp (e m) = (L.comp m).subdivideLast c)
     (htri : convexHull ℝ {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} ∩ L.carrier =
@@ -561,7 +548,7 @@ theorem deltaPushProvider_ball (a b c : E) : DeltaPushProvider (fun _ => True) a
 
 /-- **A Δ-move is realized by an ambient isotopy** of `E`, supported in a convex body around
 the triangle. -/
-theorem ambientIsotopic_of_delta (L L' : PolygonalLink E) (e : Fin L.k ≃ Fin L'.k)
+theorem ambientIsotopic_of_delta (L L' : PolygonalLink ℝ E) (e : Fin L.k ≃ Fin L'.k)
     (m : Fin L.k) (c : E) (hother : ∀ i, i ≠ m → L'.comp (e i) = L.comp i)
     (hm : L'.comp (e m) = (L.comp m).subdivideLast c)
     (htri : convexHull ℝ {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} ∩ L.carrier =
@@ -571,13 +558,13 @@ theorem ambientIsotopic_of_delta (L L' : PolygonalLink E) (e : Fin L.k ≃ Fin L
   ⟨I⟩
 
 /-- **Every move is an ambient isotopy.** -/
-theorem Move.ambientIsotopic {L L' : PolygonalLink E} (h : Move L L') : AmbientIsotopic L L' := by
+theorem Move.ambientIsotopic {L L' : PolygonalLink ℝ E} (h : Move L L') : AmbientIsotopic L L' := by
   cases h with
   | relabel e r h => exact AmbientIsotopic.of_relabel e r h
   | delta e m c hother hm htri => exact ambientIsotopic_of_delta L L' e m c hother hm htri
 
 /-- **Δ-equivalent links are ambient isotopic.** -/
-theorem DeltaEquiv.ambientIsotopic {L L' : PolygonalLink E} (h : DeltaEquiv L L') :
+theorem DeltaEquiv.ambientIsotopic {L L' : PolygonalLink ℝ E} (h : DeltaEquiv L L') :
     AmbientIsotopic L L' := by
   induction h with
   | rel _ _ h => exact h.ambientIsotopic

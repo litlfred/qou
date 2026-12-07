@@ -1,8 +1,8 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Invertible.Defs
+import Mathlib.Algebra.Group.Units.Defs
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -27,15 +27,15 @@ construction, and it equals `B` exactly when `B` already conserves energy.
 ## Results
 
 Form level, for any trilinear `t` (`t u v w` = the `w`-component of the advection of `v`
-by `u`), over any field with `2 ≠ 0`:
+by `u`), over any commutative ring in which `2` is invertible:
 * `skewForm_diag`: `t̃(u, v, v) = 0`. `B̃` does no work.
 * `skew_add_sym`: `t = t̃ + t^sym`, where the symmetric remainder carries the whole
   energy budget: `t^sym(u, v, v) = t(u, v, v)` (`symForm_diag`).
 * `skewForm_eq_of_skew`: if `t` is already skew in its last two slots, `t̃ = t`.
 
-Modal level (weights `w_n ≠ 0`, energy `Σ w_n a_n²`, couplings `C n p r` = output `n`,
+Modal level (unit weights `w_n ∈ Kˣ`, energy `Σ w_n a_n²`, couplings `C n p r` = output `n`,
 advector `p`, advected `r`):
-* `skewC`: `C̃ n p r = (C n p r − (w_r / w_n) C r p n)/2`.
+* `skewC`: `C̃ n p r = ⅟2 · (C n p r − w_r w_n⁻¹ C r p n)`.
 * `skewC_pairwise`: `w_n C̃_{npr} + w_r C̃_{rpn} = 0`. This is the hypothesis `hskew`
   of `ModalTriad.ofTransportSkew`, so `B̃` enters the existing Kraichnan triad machinery
   with no further hypothesis.
@@ -49,6 +49,9 @@ advector `p`, advected `r`):
 * The values of `C̃` on the Peter–Weyl modes of `O_q(SU(2))`; next step.
 * That `B̃` drives a non-infinitesimal flux into the dissipation window. Part A stays open.
 
+Ring-first: everything is stated over a commutative ring `K` with `⅟2`, and the
+weights are units, so no field structure and no `field_simp` is used. Over a field
+of characteristic `≠ 2` this is the usual statement with `w_n ≠ 0`.
 Everything is algebraic; no empirical value enters any proof.
 
 ## References
@@ -63,110 +66,110 @@ namespace QOU.FluidDynamics.SkewAdvection
 
 open Finset
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [Invertible (2 : K)]
+
+/-- `⅟2 · 2 = 1`. -/
+theorem invOf_two_mul_two : (⅟2 : K) * 2 = 1 := invOf_mul_self _
 
 section Form
 
 variable {V : Type*}
 
 /-- Temam's skew-symmetrisation of a trilinear form in its last two slots. -/
-def skewForm (t : V → V → V → K) (u v w : V) : K := (t u v w - t u w v) / 2
+def skewForm (t : V → V → V → K) (u v w : V) : K := ⅟2 * (t u v w - t u w v)
 
 /-- The symmetric remainder. -/
-def symForm (t : V → V → V → K) (u v w : V) : K := (t u v w + t u w v) / 2
+def symForm (t : V → V → V → K) (u v w : V) : K := ⅟2 * (t u v w + t u w v)
 
 /-- **`B̃` does no work.** -/
 theorem skewForm_diag (t : V → V → V → K) (u v : V) : skewForm t u v v = 0 := by
   simp [skewForm]
 
 /-- **Decomposition.** `t = t̃ + t^sym`. -/
-theorem skew_add_sym (h2 : (2 : K) ≠ 0) (t : V → V → V → K) (u v w : V) :
+theorem skew_add_sym (t : V → V → V → K) (u v w : V) :
     t u v w = skewForm t u v w + symForm t u v w := by
-  unfold skewForm symForm; field_simp; ring
+  unfold skewForm symForm
+  linear_combination (-(t u v w)) * (invOf_two_mul_two (K := K))
 
 /-- **The remainder carries the whole energy budget.** -/
-theorem symForm_diag (h2 : (2 : K) ≠ 0) (t : V → V → V → K) (u v : V) :
+theorem symForm_diag (t : V → V → V → K) (u v : V) :
     symForm t u v v = t u v v := by
-  unfold symForm; field_simp; ring
+  unfold symForm
+  linear_combination (t u v v) * (invOf_two_mul_two (K := K))
 
 /-- **Agreement.** If `t` is already skew, `t̃ = t`. -/
-theorem skewForm_eq_of_skew (h2 : (2 : K) ≠ 0) (t : V → V → V → K)
+theorem skewForm_eq_of_skew (t : V → V → V → K)
     (h : ∀ u v w, t u v w + t u w v = 0) (u v w : V) : skewForm t u v w = t u v w := by
   unfold skewForm
-  have := h u v w
-  field_simp
-  linear_combination -this
+  linear_combination (t u v w) * (invOf_two_mul_two (K := K)) - (⅟2 : K) * h u v w
 
 end Form
 
 section Modal
 
-variable (w : ℕ → K) (C : ℕ → ℕ → ℕ → K)
+variable (w : ℕ → Kˣ) (C : ℕ → ℕ → ℕ → K)
 
 /-- **Skew-symmetrised modal couplings.** -/
-noncomputable def skewC (n p r : ℕ) : K := (C n p r - (w r / w n) * C r p n) / 2
+def skewC (n p r : ℕ) : K := ⅟2 * (C n p r - ((w r : K) * ((w n)⁻¹ : Kˣ)) * C r p n)
 
 variable {w}
 
 /-- **Pairwise skewness** (the `hskew` of `ModalTriad.ofTransportSkew`). -/
-theorem skewC_pairwise (hw : ∀ n, w n ≠ 0) (n p r : ℕ) :
-    w n * skewC w C n p r + w r * skewC w C r p n = 0 := by
-  have hn := hw n
-  have hr := hw r
+theorem skewC_pairwise (n p r : ℕ) :
+    (w n : K) * skewC w C n p r + (w r : K) * skewC w C r p n = 0 := by
+  have hn : (w n : K) * ((w n)⁻¹ : Kˣ) = 1 := Units.mul_inv (w n)
+  have hr : (w r : K) * ((w r)⁻¹ : Kˣ) = 1 := Units.mul_inv (w r)
   unfold skewC
-  field_simp
-  ring
+  linear_combination (-(⅟2 : K) * (w n : K) * C n p r) * hr
+    + (-(⅟2 : K) * (w r : K) * C r p n) * hn
 
-/-- `w_n C̃_{npr} = (w_n C_{npr} − w_r C_{rpn})/2`. -/
-theorem w_mul_skewC (hw : ∀ n, w n ≠ 0) (n p r : ℕ) :
-    w n * skewC w C n p r = (w n * C n p r - w r * C r p n) / 2 := by
-  have hn := hw n
+/-- `w_n C̃_{npr} = ⅟2 · (w_n C_{npr} − w_r C_{rpn})`. -/
+theorem w_mul_skewC (n p r : ℕ) :
+    (w n : K) * skewC w C n p r = ⅟2 * ((w n : K) * C n p r - (w r : K) * C r p n) := by
+  have hn : (w n : K) * ((w n)⁻¹ : Kˣ) = 1 := Units.mul_inv (w n)
   unfold skewC
-  rw [mul_div_assoc', mul_sub, ← mul_assoc, mul_div_cancel₀ _ hn]
+  linear_combination (-(⅟2 : K) * (w r : K) * C r p n) * hn
 
 /-- **Energy conservation of `B̃`** on every finite mode set. -/
-theorem skewC_energy (hw : ∀ n, w n ≠ 0) (S : Finset ℕ) (a : ℕ → K) :
-    ∑ n ∈ S, w n * a n * ∑ p ∈ S, ∑ r ∈ S, skewC w C n p r * a p * a r = 0 := by
-  have key : ∀ p, ∑ n ∈ S, ∑ r ∈ S, w n * skewC w C n p r * a n * a r = 0 := by
+theorem skewC_energy (S : Finset ℕ) (a : ℕ → K) :
+    ∑ n ∈ S, (w n : K) * a n * ∑ p ∈ S, ∑ r ∈ S, skewC w C n p r * a p * a r = 0 := by
+  have key : ∀ p, ∑ n ∈ S, ∑ r ∈ S, (w n : K) * skewC w C n p r * a n * a r = 0 := by
     intro p
-    have e1 : ∀ n r, w n * skewC w C n p r * a n * a r =
-        ((w n * C n p r) * a n * a r - (w r * C r p n) * a r * a n) / 2 := by
-      intro n r; rw [w_mul_skewC C hw]; ring
-    simp_rw [e1, ← sum_div, sum_sub_distrib]
+    have e1 : ∀ n r, (w n : K) * skewC w C n p r * a n * a r =
+        ⅟2 * (((w n : K) * C n p r) * a n * a r - ((w r : K) * C r p n) * a r * a n) := by
+      intro n r; rw [w_mul_skewC C n p r]; ring
+    simp_rw [e1, ← mul_sum, sum_sub_distrib]
     rw [Finset.sum_comm (s := S) (t := S)
-      (f := fun n r => (w r * C r p n) * a r * a n), sub_self, zero_div]
-  calc ∑ n ∈ S, w n * a n * ∑ p ∈ S, ∑ r ∈ S, skewC w C n p r * a p * a r
-      = ∑ n ∈ S, ∑ p ∈ S, ∑ r ∈ S, w n * skewC w C n p r * a n * a p * a r := by
+      (f := fun n r => ((w r : K) * C r p n) * a r * a n), sub_self, mul_zero]
+  calc ∑ n ∈ S, (w n : K) * a n * ∑ p ∈ S, ∑ r ∈ S, skewC w C n p r * a p * a r
+      = ∑ n ∈ S, ∑ p ∈ S, ∑ r ∈ S, (w n : K) * skewC w C n p r * a n * a p * a r := by
         refine sum_congr rfl fun n _ => ?_
         rw [mul_sum]
         refine sum_congr rfl fun p _ => ?_
         rw [mul_sum]
         refine sum_congr rfl fun r _ => ?_
         ring
-    _ = ∑ p ∈ S, ∑ n ∈ S, ∑ r ∈ S, w n * skewC w C n p r * a n * a r * a p := by
+    _ = ∑ p ∈ S, ∑ n ∈ S, ∑ r ∈ S, (w n : K) * skewC w C n p r * a n * a r * a p := by
         rw [Finset.sum_comm]
         refine sum_congr rfl fun p _ => sum_congr rfl fun n _ => sum_congr rfl fun r _ => ?_
         ring
     _ = 0 := by
         refine sum_eq_zero fun p _ => ?_
-        calc ∑ n ∈ S, ∑ r ∈ S, w n * skewC w C n p r * a n * a r * a p
-            = (∑ n ∈ S, ∑ r ∈ S, w n * skewC w C n p r * a n * a r) * a p := by
+        calc ∑ n ∈ S, ∑ r ∈ S, (w n : K) * skewC w C n p r * a n * a r * a p
+            = (∑ n ∈ S, ∑ r ∈ S, (w n : K) * skewC w C n p r * a n * a r) * a p := by
               rw [sum_mul]
               refine sum_congr rfl fun n _ => ?_
               rw [sum_mul]
           _ = 0 := by rw [key p, zero_mul]
 
 /-- **Agreement.** If `C` is already pairwise skew, `C̃ = C`. -/
-theorem skewC_eq_of_pairwise (h2 : (2 : K) ≠ 0) (hw : ∀ n, w n ≠ 0)
-    (hskew : ∀ n p r, w n * C n p r + w r * C r p n = 0) (n p r : ℕ) :
+theorem skewC_eq_of_pairwise
+    (hskew : ∀ n p r, (w n : K) * C n p r + (w r : K) * C r p n = 0) (n p r : ℕ) :
     skewC w C n p r = C n p r := by
-  have hn := hw n
-  have h := hskew n p r
+  have hn : (w n : K) * ((w n)⁻¹ : Kˣ) = 1 := Units.mul_inv (w n)
   unfold skewC
-  have e : w r / w n * C r p n = - C n p r := by
-    field_simp
-    linear_combination h
-  rw [e]; field_simp; ring
+  linear_combination (-(⅟2 : K) * ((w n)⁻¹ : Kˣ)) * hskew n p r
+    + ((⅟2 : K) * C n p r) * hn + (C n p r) * (invOf_two_mul_two (K := K))
 
 /-- **Selection rule kept.** If the support condition of `C` is symmetric in the output
     and advected slots, `C̃` has the same support. -/

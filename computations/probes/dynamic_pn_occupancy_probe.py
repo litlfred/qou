@@ -7,6 +7,9 @@ owner-gated s5-so3 keystone W_lambda representations, addressing halo-D and magi
 Features the SU(4) conjugate partition combinatorial rule to deduce
 the Hecke representation for any isotope (A, Z, N).
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import sys
 from pathlib import Path
 import mpmath as mp
@@ -108,7 +111,7 @@ def main():
     
     isotopes = [
         ("2H", 1, 1, 1, AME_B_DEUTERON_MEV_VALIDATION),
-        ("3H", 1, 2, 0.5, 8.481821),
+        ("3H", 1, 2, 0.5, _NI.AME2020_B_H3_MEV),
         ("3He", 2, 1, 0.5, AME_B_HE3_MEV_VALIDATION),
         ("4He", 2, 2, 0, AME_B_HE4_MEV_VALIDATION)
     ]

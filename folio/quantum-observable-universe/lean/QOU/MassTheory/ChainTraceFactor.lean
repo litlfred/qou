@@ -23,7 +23,7 @@ constants rest on an identity over every `[Field K]` / strictly ordered field `K
   `w₊ = [3]_q / ([3]_q + 1)` and `w₋ = 1 / ([3]_q + 1)`. The two-strand trace of the
   letter `σ + d·1` is therefore `w₊(q + d) + w₋(-q⁻¹ + d)`, and this equals `z + d` with
   `z = q³/(q² + 1)` the Markov weight (`twoStrandTrace_eq`).
-* **The mirror factor.** `σ⁻¹ = σ - h` with `h = q - q⁻¹` (`QOU.Core.QStep.stepTwo q q⁻¹`),
+* **The mirror factor.** `σ⁻¹ = σ - h` with `h = q - q⁻¹` (`QStep.stepTwo q q⁻¹`),
   so the `nn` factor is `z - h = 1 / (q (q² + 1))` (`markovZ_sub_heckeH`), and the `pp`
   and `nn` factors multiply to `1/[2]_q²` (`markovZ_mul_mirror`).
 * **Positivity & convexity ordering.** For `1 ≤ q` all three factors `z`, `z - h`,
@@ -32,9 +32,10 @@ constants rest on an identity over every `[Field K]` / strictly ordered field `K
   constants `bondConstant* logSym q = -logSym(z + d)` satisfy
   `bondConstantPP < bondConstantPN < bondConstantNN` (`L_strict_mono`).
 
-The real-logarithm specialisations (`logSym = Real.log`, `neg_log_prod`, `L_pp_add_L_nn`,
-`L_nn_eq`) live behind the analytic boundary in
-`QOU.Transcendental.MassTheory.ChainTraceFactorReal`.
+The real-logarithm specialisations (`logSym = Real.log`, `neg_log_prod`, `L_strict_mono`)
+live behind the analytic boundary in `QOU.Transcendental.MassTheory.ChainTraceFactorReal`.
+The identities `L_nn = log q + log (q² + 1)` and `L_pp + L_nn = 2 log (q + q⁻¹)` are stated
+on cuts in `QOU.Core.ChainTraceFactorLogCuts` (`bondNN_logCut`, `bondPPNN_logCut`).
 -/
 
 set_option autoImplicit false
@@ -58,7 +59,7 @@ def wMinus (q : K) : K := 1 / (qint3 q + 1)
 def markovZ (q : K) : K := q ^ 3 / (q ^ 2 + 1)
 
 /-- The Hecke parameter `h = q - q⁻¹`; the quadratic relation is `σ - σ⁻¹ = h`. -/
-def heckeH (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+def heckeH (q : K) : K := QStep.stepTwo q q⁻¹
 
 /-- The interface correction `δ = (q - 1)² (1 - q⁻⁴) / 3` of the `pn` offset. -/
 def deltaPN (q : K) : K := (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
@@ -120,7 +121,7 @@ theorem twoStrandTrace_zero (q : K) (hq : q ≠ 0) : twoStrandTrace q 0 = markov
 /-- **The mirror factor.** `tr₂(σ⁻¹) = tr₂(σ - h) = z - h = 1 / (q (q² + 1))`. -/
 theorem markovZ_sub_heckeH (q : K) (hq : q ≠ 0) :
     markovZ q - heckeH q = 1 / (q * (q ^ 2 + 1)) := by
-  unfold markovZ heckeH QOU.Core.QStep.stepTwo
+  unfold markovZ heckeH QStep.stepTwo
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   field_simp
   ring
@@ -142,7 +143,7 @@ theorem mirror_pos {q : K} (hq : 0 < q) : 0 < markovZ q - heckeH q := by
   positivity
 
 theorem heckeH_nonneg {q : K} (hq : 1 ≤ q) : 0 ≤ heckeH q := by
-  unfold heckeH QOU.Core.QStep.stepTwo
+  unfold heckeH QStep.stepTwo
   have hq0 : 0 < q := lt_of_lt_of_le zero_lt_one hq
   have : q - q⁻¹ = (q ^ 2 - 1) / q := by
     field_simp
@@ -225,7 +226,7 @@ theorem L_strict_mono {logSym : K → K}
 /-- `h = q - q⁻¹ > 0` for `q > 1`: the hypothesis the substrate supplies. -/
 theorem heckeH_pos {q : K} (hq : 1 < q) : 0 < heckeH q := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq
-  unfold heckeH QOU.Core.QStep.stepTwo
+  unfold heckeH QStep.stepTwo
   have : q⁻¹ < 1 := by rw [inv_lt_one₀ hq0]; exact hq
   linarith
 

@@ -87,7 +87,7 @@ noncomputable def z_markov : ℝ :=
     `0.209060298795639315430846213129674943859757495263022562533409`
     when `q0` is the literal above. -/
 -- Ref: [leitner2026] §5, eq. Hecke relation
-noncomputable def h_hecke : ℝ := QOU.Core.QStep.stepTwo q0 q0⁻¹
+noncomputable def h_hecke : ℝ := QStep.stepTwo q0 q0⁻¹
 /-- The level-0 module: `A_0 = H_3(q_0)` realised as `ℝ^6` with the
     Hecke-algebra multiplication.  The Python realisation builds this
     via the 6 Coxeter-reduced words of `S_3`; here we declare its
@@ -165,7 +165,7 @@ theorem descent_ascent_id : descent_1 ∘ₗ ell_0 = LinearMap.id := by
   have h : i.val < 6 := i.isLt
   simp [h]
 
-/-- The descent involution `τ̂_0 = ℓ_0 ∘ 𝔡_1 : A_1 → A_1`.
+/-- The descent projection `τ̂_0 = ℓ_0 ∘ 𝔡_1 : A_1 → A_1`.
 
     Note: in the abstract stack (`descent-involution.lean`), τ̂ is
     defined on `End(A_1)` rather than directly on `A_1`.  The two

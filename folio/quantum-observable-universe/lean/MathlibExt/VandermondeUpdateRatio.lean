@@ -22,7 +22,7 @@ factor `x_a − x_j` becomes `y − x_j`.  For `j < a` the pair is `(j,a)` and `
 `x_j − y` — the *opposite* orientation.  But `(x_j − y)/(x_j − x_a) = (y − x_j)/(x_a − x_j)`, so both
 halves contribute the same shape and the `(−1)^a` from the lower rows cancels between the two sides.
 Hence the update ratio is the **unordered** `∏_{j ≠ a}`, which is exactly the shape
-`QOU.Mathlib.sum_prod_qratio` sums over.
+`LagrangeCoeffSum.sum_prod_qratio` sums over.
 
 The statement is division-free so that it holds over any commutative ring and needs no
 non-vanishing hypothesis; `vandPairProd_update_div` is the field-valued corollary.
@@ -34,7 +34,8 @@ Generic `[CommRing F]` (the ratio form needs `[Field F]`).  No ordering, no `ℝ
 LaTeX label: `lem:vandermonde-update-ratio`
 -/
 
-namespace QOU.Mathlib
+namespace VandermondeUpdateRatio
+open _root_.LagrangeCoeffSum
 
 open Finset
 
@@ -174,7 +175,7 @@ theorem vandPairProd_update_eq_zero (n a : ℕ) (ha : a < n) (hpos : 0 < a) (x :
 
 Scaling node `a` by `Q` is what adding a box to row `a` does to the shifted parts
 `x_i = Q^{μ_i + r − i}`; `vandPairProd_update_div` turns each summand into the `a`-th `q`-ratio and
-`QOU.Mathlib.sum_prod_qratio` sums those to `[n]_Q`.
+`LagrangeCoeffSum.sum_prod_qratio` sums those to `[n]_Q`.
 
 Rows to which a box cannot be added need no separate treatment: there `Q·x_a = x_{a−1}`, so the
 updated node collides with its neighbour and `V` vanishes — `vandPairProd_update_eq_zero` below.
@@ -196,4 +197,4 @@ theorem sum_vandPairProd_scale {F : Type*} [Field F] (n : ℕ) (x : ℕ → F) (
   rw [Finset.sum_congr rfl hstep, ← Finset.sum_mul,
     sum_prod_qratio hinj hx0 hQ0 hQ1, Finset.card_range]
 
-end QOU.Mathlib
+end VandermondeUpdateRatio

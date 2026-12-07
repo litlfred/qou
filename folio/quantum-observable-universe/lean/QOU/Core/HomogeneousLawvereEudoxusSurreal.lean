@@ -1237,11 +1237,11 @@ theorem coeff_mul_eq_sum_support (f g : ConwayLaurent R) (k : ℤ) :
   rfl
 
 /-- Conway leading exponent `ord_ω(f) ∈ ℤ` (`0` for `f = 0`, `max'(support)` for `f ≠ 0`). -/
-noncomputable def ordw (f : ConwayLaurent R) : ℤ :=
+def ordw (f : ConwayLaurent R) : ℤ :=
   if h : f.toLaurent.support.Nonempty then f.toLaurent.support.max' h else 0
 
 /-- Conway leading coefficient `lc(f) ∈ R` (`0` for `f = 0`, `coeff f (ordw f)` for `f ≠ 0`). -/
-noncomputable def leadCoeff (f : ConwayLaurent R) : R :=
+def leadCoeff (f : ConwayLaurent R) : R :=
   if h : f.toLaurent.support.Nonempty then coeff f (f.toLaurent.support.max' h) else 0
 
 theorem support_nonempty_iff {f : ConwayLaurent R} :
@@ -1493,7 +1493,7 @@ instance : Nontrivial (ConwayLaurent R) where
     rw [laurentCoeff_C, if_pos rfl] at h1
     exact zero_ne_one h1⟩
 
-noncomputable instance : IsStrictOrderedRing (ConwayLaurent R) :=
+instance : IsStrictOrderedRing (ConwayLaurent R) :=
   IsStrictOrderedRing.of_mul_pos fun a b ha hb => by
     rw [lt_def, sub_zero] at ha hb ⊢
     exact pos_mul ha hb

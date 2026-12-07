@@ -89,8 +89,21 @@ def fTwoRow (K m : ℕ) : ℕ :=
 
 /-- Convention-D (`z_D = q^3 / (q^2 + 1)`) Ocneanu–Wenzl weight of the two-row partition `(K - m, m)`:
 `w_{(K - m, m)}(q, z_D) = [K - 2 m + 1]_q / [2]_q^K`. -/
-noncomputable def twoRowOcneanuWeight {F : Type*} [Field F] (q : F) (K m : ℕ) : F :=
-  qIntBal q (K - 2 * m + 1) / (qIntBal q 2) ^ K
+noncomputable def twoRowOcneanuWeight {R : Type*} [CommRing R] (q : R) (K m : ℕ) : R :=
+  qIntBal q (K - 2 * m + 1) * Ring.inverse ((qIntBal q 2) ^ K)
+
+/-- Over a field the weight is the displayed quotient. -/
+theorem twoRowOcneanuWeight_eq_div {F : Type*} [Field F] (q : F) (K m : ℕ) :
+    twoRowOcneanuWeight q K m = qIntBal q (K - 2 * m + 1) / (qIntBal q 2) ^ K := by
+  rw [twoRowOcneanuWeight, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- `[2]_q = q + q⁻¹` over a commutative ring, given that `q − q⁻¹` is a unit. -/
+theorem q_int_bal_two {R : Type*} [CommRing R] (q : R)
+    (hqdiff : IsUnit (q - Ring.inverse q)) :
+    qIntBal q 2 = q + Ring.inverse q := by
+  have hd := Ring.mul_inverse_cancel _ hqdiff
+  show (q ^ 2 - Ring.inverse q ^ 2) * Ring.inverse (q - Ring.inverse q) = _
+  linear_combination (q + Ring.inverse q) * hd
 
 theorem f_two_row_zero (K : ℕ) : fTwoRow K 0 = 1 := by
   simp [fTwoRow]
@@ -173,36 +186,31 @@ theorem f_two_row_succ_succ (K k : ℕ) (hk : 2 * (k + 1) ≤ K + 1) :
       omega
 
 /-- Fundamental `U_q(sl_2)` Chebyshev product rule `[r + 1]_q [2]_q = [r + 2]_q + [r]_q` for all `r : ℕ`. -/
-theorem q_int_bal_mul_two {F : Type*} [Field F] (q : F) (hq : q ≠ 0) (hqdiff : q - q⁻¹ ≠ 0)
-    (r : ℕ) :
+theorem q_int_bal_mul_two {R : Type*} [CommRing R] (q : R) (hq : IsUnit q)
+    (hqdiff : IsUnit (q - Ring.inverse q)) (r : ℕ) :
     qIntBal q (r + 1) * qIntBal q 2 = qIntBal q (r + 2) + qIntBal q r := by
-  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  have hb2 : qIntBal q 2 = q + q⁻¹ := by
-    rw [qIntBal_def, div_eq_iff hqdiff]; ring
-  rw [hb2, qIntBal_def, qIntBal_def, qIntBal_def]
-  rw [← add_div, div_mul_eq_mul_div, div_eq_div_iff hqdiff hqdiff]
-  have hpow1 : q ^ (r + 1) * q⁻¹ = q ^ r := by
-    rw [pow_succ, mul_assoc, hqi, mul_one]
-  have hpow2 : q⁻¹ ^ (r + 1) * q = q⁻¹ ^ r := by
-    rw [pow_succ, mul_assoc, inv_mul_cancel₀ hq, mul_one]
-  calc
-    (q ^ (r + 1) - q⁻¹ ^ (r + 1)) * (q + q⁻¹) * (q - q⁻¹)
-        = (q ^ (r + 2) + q ^ (r + 1) * q⁻¹ - q⁻¹ ^ (r + 1) * q - q⁻¹ ^ (r + 2)) * (q - q⁻¹) := by
-          ring
-    _ = (q ^ (r + 2) - q⁻¹ ^ (r + 2) + (q ^ r - q⁻¹ ^ r)) * (q - q⁻¹) := by
-          rw [hpow1, hpow2]; ring
+  have hqu := Ring.mul_inverse_cancel q hq
+  rw [q_int_bal_two q hqdiff]
+  show (q ^ (r + 1) - Ring.inverse q ^ (r + 1)) * Ring.inverse (q - Ring.inverse q) *
+      (q + Ring.inverse q) =
+    (q ^ (r + 2) - Ring.inverse q ^ (r + 2)) * Ring.inverse (q - Ring.inverse q) +
+      (q ^ r - Ring.inverse q ^ r) * Ring.inverse (q - Ring.inverse q)
+  linear_combination
+    (Ring.inverse (q - Ring.inverse q) * (q ^ r - Ring.inverse q ^ r)) * hqu
 
-theorem q_int_bal_zero {F : Type*} [Field F] (q : F) : qIntBal q 0 = 0 := by
-  simp [qIntBal_def]
+theorem q_int_bal_zero {R : Type*} [CommRing R] (q : R) : qIntBal q 0 = 0 := by
+  show (q ^ 0 - Ring.inverse q ^ 0) * Ring.inverse (q - Ring.inverse q) = 0
+  rw [pow_zero, pow_zero, sub_self, zero_mul]
 
-theorem q_int_bal_one {F : Type*} [Field F] (q : F) (hqdiff : q - q⁻¹ ≠ 0) :
-    qIntBal q 1 = 1 := by
-  rw [qIntBal_def, pow_one, pow_one, div_self hqdiff]
+theorem q_int_bal_one {R : Type*} [CommRing R] (q : R)
+    (hqdiff : IsUnit (q - Ring.inverse q)) : qIntBal q 1 = 1 := by
+  show (q ^ 1 - Ring.inverse q ^ 1) * Ring.inverse (q - Ring.inverse q) = 1
+  rw [pow_one, pow_one, Ring.mul_inverse_cancel _ hqdiff]
 
 /-- Cleared-denominator two-row Chebyshev–Catalan sum:
 `∑_{m ≤ K/2} f^{(K - m, m)} [K - 2 m + 1]_q = [2]_q^K` for **all** `K : ℕ`. -/
-theorem two_row_q_int_bal_sum_eq_pow_two {F : Type*} [Field F] (q : F)
-    (hq : q ≠ 0) (hqdiff : q - q⁻¹ ≠ 0) :
+theorem two_row_q_int_bal_sum_eq_pow_two {F : Type*} [CommRing F] (q : F)
+    (hq : IsUnit q) (hqdiff : IsUnit (q - Ring.inverse q)) :
     ∀ K : ℕ,
       ∑ m ∈ Finset.range (K / 2 + 1), (fTwoRow K m : F) * qIntBal q (K - 2 * m + 1) =
         (qIntBal q 2) ^ K := by
@@ -317,21 +325,28 @@ theorem two_row_q_int_bal_sum_eq_pow_two {F : Type*} [Field F] (q : F)
 For **every** `K : ℕ` and every `q` in a field `F` with `q ≠ 0`, `q - q⁻¹ ≠ 0`, and `q + q⁻¹ ≠ 0`,
 the Specht-dimension-weighted sum of the surviving two-row Ocneanu–Wenzl weights at
 `z_D = q^3 / (q^2 + 1)` equals `1`. -/
-theorem two_row_ocneanu_weight_sum_eq_one {F : Type*} [Field F] (q : F)
+theorem two_row_ocneanu_weight_sum_eq_one {R : Type*} [CommRing R] (q : R)
+    (hq : IsUnit q) (hqdiff : IsUnit (q - Ring.inverse q))
+    (hqsum : IsUnit (q + Ring.inverse q)) (K : ℕ) :
+    ∑ m ∈ Finset.range (K / 2 + 1), (fTwoRow K m : R) * twoRowOcneanuWeight q K m = 1 := by
+  have hb2u : IsUnit ((qIntBal q 2) ^ K) := by
+    rw [q_int_bal_two q hqdiff]; exact hqsum.pow K
+  have hpull :
+      ∑ m ∈ Finset.range (K / 2 + 1), (fTwoRow K m : R) * twoRowOcneanuWeight q K m =
+        (∑ m ∈ Finset.range (K / 2 + 1), (fTwoRow K m : R) * qIntBal q (K - 2 * m + 1)) *
+          Ring.inverse ((qIntBal q 2) ^ K) := by
+    unfold twoRowOcneanuWeight
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl fun m _ => ?_
+    rw [mul_assoc]
+  rw [hpull, two_row_q_int_bal_sum_eq_pow_two q hq hqdiff K, Ring.mul_inverse_cancel _ hb2u]
+
+/-- The field form of `two_row_ocneanu_weight_sum_eq_one`. -/
+theorem two_row_ocneanu_weight_sum_eq_one_field {F : Type*} [Field F] (q : F)
     (hq : q ≠ 0) (hqdiff : q - q⁻¹ ≠ 0) (hqsum : q + q⁻¹ ≠ 0) (K : ℕ) :
     ∑ m ∈ Finset.range (K / 2 + 1), (fTwoRow K m : F) * twoRowOcneanuWeight q K m = 1 := by
-  have hb2 : qIntBal q 2 = q + q⁻¹ := by
-    rw [qIntBal_def, div_eq_iff hqdiff]; ring
-  have hb2_ne : (qIntBal q 2) ^ K ≠ 0 := pow_ne_zero K (by rw [hb2]; exact hqsum)
-  have hpull :
-      ∑ m ∈ Finset.range (K / 2 + 1), (fTwoRow K m : F) * twoRowOcneanuWeight q K m =
-        (∑ m ∈ Finset.range (K / 2 + 1), (fTwoRow K m : F) * qIntBal q (K - 2 * m + 1)) /
-          (qIntBal q 2) ^ K := by
-    unfold twoRowOcneanuWeight
-    rw [Finset.sum_div]
-    refine Finset.sum_congr rfl fun m _ => ?_
-    rw [mul_div_assoc]
-  rw [hpull, two_row_q_int_bal_sum_eq_pow_two q hq hqdiff K, div_self hb2_ne]
+  refine two_row_ocneanu_weight_sum_eq_one q (isUnit_iff_ne_zero.2 hq) ?_ ?_ K <;>
+    rw [Ring.inverse_eq_inv'] <;> exact isUnit_iff_ne_zero.2 ‹_›
 
 /-- Exact specialization of `twoRowOcneanuWeight` at `K = 4` (`m = 0, 1, 2`) to `w4`, `w31`, and `w22`
 of `QOU.MassTheory.H4GPMTModifiedDimensionCumulants` at `z_D = q^3 / (q^2 + 1)`. -/
@@ -341,7 +356,8 @@ theorem two_row_ocneanu_weight_agrees_h4 {F : Type*} [Field F] (q : F)
     twoRowOcneanuWeight q 4 0 = w4 q (zD q) ∧
     twoRowOcneanuWeight q 4 1 = w31 q (zD q) ∧
     twoRowOcneanuWeight q 4 2 = w22 q (zD q) := by
-  have hb1 : qIntBal q 1 = 1 := q_int_bal_one q hqdiff
+  have hb1 : qIntBal q 1 = 1 :=
+    q_int_bal_one q (by rw [Ring.inverse_eq_inv']; exact isUnit_iff_ne_zero.2 hqdiff)
   have hb2 : qIntBal q 2 = (q ^ 2 + 1) / q := by
     rw [qIntBal_def, div_eq_div_iff hqdiff hq]
     field_simp [hq]; ring
@@ -351,10 +367,14 @@ theorem two_row_ocneanu_weight_agrees_h4 {F : Type*} [Field F] (q : F)
   have hb5 : qIntBal q 5 = (q ^ 8 + q ^ 6 + q ^ 4 + q ^ 2 + 1) / q ^ 4 := by
     rw [qIntBal_def, div_eq_div_iff hqdiff (pow_ne_zero 4 hq)]
     field_simp [hq]; ring
-  rw [H4GPMTModifiedDimensionCumulants.w4_conventionD q hq2 hq41 hq421,
-      H4GPMTModifiedDimensionCumulants.w31_conventionD q hq2 hq41 hq421,
-      H4GPMTModifiedDimensionCumulants.w22_conventionD q hq2 hq41 hq421]
-  unfold twoRowOcneanuWeight
+  have hu2 := isUnit_iff_ne_zero.mpr hq2
+  have hu41 := isUnit_iff_ne_zero.mpr hq41
+  have hu421 := isUnit_iff_ne_zero.mpr hq421
+  rw [H4GPMTModifiedDimensionCumulants.w4_conventionD q hu2 hu41 hu421,
+      H4GPMTModifiedDimensionCumulants.w31_conventionD q hu2 hu41 hu421,
+      H4GPMTModifiedDimensionCumulants.w22_conventionD q hu2 hu41 hu421]
+  simp only [Ring.inverse_eq_inv']
+  simp only [twoRowOcneanuWeight_eq_div]
   norm_num only
   rw [hb5, hb3, hb1, hb2]
   refine ⟨?_, ?_, ?_⟩ <;> field_simp [hq, hq2]
@@ -404,7 +424,7 @@ def contentNegTwoMult (lam : List ℕ) : ℕ :=
   (contentNegTwoCells lam).length
 
 /-- Constant term `(q^{2(j - i) + 1} - q) z_D + (q^2 - 1)` of cell `(i, j)` at `z = z_D`. -/
-def cellValAtZD {F : Type*} [Field F] (q : F) (i j : ℕ) : F :=
+noncomputable def cellValAtZD {F : Type*} [Field F] (q : F) (i j : ℕ) : F :=
   (q ^ (2 * j + 1) * q⁻¹ ^ (2 * i) - q) * zD q + (q ^ 2 - 1)
 
 /-- Linear slope `q^{2(j - i) + 1} - q` of cell `(i, j)` with respect to `z - z_D`. -/
@@ -447,8 +467,8 @@ theorem cell_val_and_slope_content_neg_two {F : Type*} [Field F] (q : F)
     ring
   have hval : cellValAtZD q (c + 2) c = 0 := by
     unfold cellValAtZD zD
-    change cellSlope q (c + 2) c * (q ^ 3 / (q ^ 2 + 1)) + (q ^ 2 - 1) = 0
-    rw [hslope]
+    change cellSlope q (c + 2) c * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) + (q ^ 2 - 1) = 0
+    rw [hslope, Ring.inverse_eq_inv']
     field_simp [hq, hq2]
     ring
   refine ⟨hval, hslope, ?_⟩
@@ -566,13 +586,13 @@ theorem d_mod_general_agrees_h3_h4 {F : Type*} [Field F] (q : F)
   have hp211 : (diagramCells [2, 1, 1]).Perm ((2, 0) :: [(0, 0), (0, 1), (1, 0)]) := by decide
   have hp1111 : (diagramCells [1, 1, 1, 1]).Perm ((2, 0) :: [(0, 0), (1, 0), (3, 0)]) := by decide
   have cv00 : cellValAtZD q 0 0 = (q ^ 4 - 1) / (q ^ 2 + 1) := by
-    unfold cellValAtZD zD; field_simp [hq2]; ring
+    unfold cellValAtZD zD; rw [Ring.inverse_eq_inv']; field_simp [hq2]; ring
   have cv10 : cellValAtZD q 1 0 = (q ^ 2 - 1) / (q ^ 2 + 1) := by
-    unfold cellValAtZD zD; rw [inv_pow]; field_simp [hq, hq2]; ring
+    unfold cellValAtZD zD; rw [Ring.inverse_eq_inv']; rw [inv_pow]; field_simp [hq, hq2]; ring
   have cv01 : cellValAtZD q 0 1 = (q ^ 6 - 1) / (q ^ 2 + 1) := by
-    unfold cellValAtZD zD; field_simp [hq2]; ring
+    unfold cellValAtZD zD; rw [Ring.inverse_eq_inv']; field_simp [hq2]; ring
   have cv30 : cellValAtZD q 3 0 = -(q ^ 2 - 1) / (q ^ 2 * (q ^ 2 + 1)) := by
-    unfold cellValAtZD zD; rw [inv_pow]; field_simp [hq, hq2]; ring
+    unfold cellValAtZD zD; rw [Ring.inverse_eq_inv']; rw [inv_pow]; field_simp [hq, hq2]; ring
   have hd111_den : hookDenom q [1, 1, 1] = (q ^ 6 - 1) * (q ^ 4 - 1) * (q ^ 2 - 1) := by
     unfold hookDenom
     have hc : diagramCells [1, 1, 1] = [(0, 0), (1, 0), (2, 0)] := rfl
@@ -608,7 +628,7 @@ theorem d_mod_general_agrees_h3_h4 {F : Type*} [Field F] (q : F)
   · rw [d_mod_general_one_closed_form q hq hq2 [1, 1, 1] [(0, 0), (1, 0)] hp111, hd111_den]
     have hn : nStat [1, 1, 1] = 3 := rfl
     rw [hn]
-    simp only [List.map, List.prod_cons, List.prod_nil, cv00, cv10, dMod111, mul_one,
+    simp only [List.map, List.prod_cons, List.prod_nil, cv00, cv10, H4GPMTModifiedDimensionCumulants.dMod111_eq_div, mul_one,
       div_mul_div_comm]
     have hDL : q ^ 3 * ((q ^ 6 - 1) * (q ^ 4 - 1) * (q ^ 2 - 1)) * ((q ^ 2 + 1) * (q ^ 2 + 1)) ≠ 0 :=
       mul_ne_zero (mul_ne_zero (pow_ne_zero 3 hq) (mul_ne_zero (mul_ne_zero hq6m1 hq4m1) hqm1))
@@ -619,14 +639,15 @@ theorem d_mod_general_agrees_h3_h4 {F : Type*} [Field F] (q : F)
   · rw [d_mod_general_one_closed_form q hq hq2 [2, 1, 1] [(0, 0), (0, 1), (1, 0)] hp211, hd211_den]
     have hn : nStat [2, 1, 1] = 3 := rfl
     rw [hn]
-    simp only [List.map, List.prod_cons, List.prod_nil, cv00, cv01, cv10, dMod211]
+    simp only [List.map, List.prod_cons, List.prod_nil, cv00, cv01, cv10,
+      H4GPMTModifiedDimensionCumulants.dMod211_eq_div]
     field_simp [hq, hqm1, hq2, hq41, hq4m1, hq8m1]
     ring
   · rw [d_mod_general_one_closed_form q hq hq2 [1, 1, 1, 1] [(0, 0), (1, 0), (3, 0)] hp1111,
         hd1111_den]
     have hn : nStat [1, 1, 1, 1] = 6 := rfl
     rw [hn]
-    simp only [List.map, List.prod_cons, List.prod_nil, cv00, cv10, cv30, dMod1111, mul_one,
+    simp only [List.map, List.prod_cons, List.prod_nil, cv00, cv10, cv30, H4GPMTModifiedDimensionCumulants.dMod1111_eq_div, mul_one,
       div_mul_div_comm]
     have hDL :
         q ^ 3 * ((q ^ 8 - 1) * (q ^ 6 - 1) * (q ^ 4 - 1) * (q ^ 2 - 1)) *
@@ -787,8 +808,9 @@ theorem s_gpmt_egf_eq_exp_mul_a_gpmt {R : Type*} [CommRing R] [Algebra ℚ R] (a
     have h2_ne : (j.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero j)
     have hch : (K.choose j : ℚ) * (j.factorial : ℚ) * ((K - j).factorial : ℚ) = (K.factorial : ℚ) := by
       exact_mod_cast Nat.choose_mul_factorial_mul_factorial hle
-    field_simp [hfac_ne, h1_ne, h2_ne]
-    linear_combination hch
+    have hC : (K.choose j : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.choose_pos hle).ne'
+    simp only [one_div]
+    rw [← hch, mul_inv, mul_inv, mul_comm, ← mul_assoc, ← mul_assoc, mul_inv_cancel₀ hC, one_mul]
   have halg :
       algebraMap ℚ R (1 / (K.factorial : ℚ)) * (K.choose j : R) =
         algebraMap ℚ R (1 / (j.factorial : ℚ)) * algebraMap ℚ R (1 / ((K - j).factorial : ℚ)) := by
@@ -802,11 +824,40 @@ theorem s_gpmt_egf_eq_exp_mul_a_gpmt {R : Type*} [CommRing R] [Algebra ℚ R] (a
           algebraMap ℚ R (1 / ((K - j).factorial : ℚ)) := by
         rw [halg]; ring
 
+/-- `K! · (1/K!) = 1` after the `ℚ`-algebra map. -/
+theorem factorial_mul_algebraMap_inv_factorial {R : Type*} [CommRing R] [Algebra ℚ R] (K : ℕ) :
+    (K.factorial : R) * algebraMap ℚ R (1 / (K.factorial : ℚ)) = 1 := by
+  have hne : (K.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr K.factorial_ne_zero
+  rw [← map_natCast (algebraMap ℚ R), ← map_mul, mul_one_div_cancel hne, map_one]
+
+/-- Denominator-free form of `aGPMTEgf`: `K! · [X^K] A = a_K`, i.e. in the
+divided-power basis `X^{[K]}` the coefficients are the `a_K` themselves
+(bean qou-dk7p). -/
+theorem factorial_mul_coeff_aGPMTEgf {R : Type*} [CommRing R] [Algebra ℚ R] (a : ℕ → R) (K : ℕ) :
+    (K.factorial : R) * PowerSeries.coeff K (aGPMTEgf a) = a K := by
+  rw [aGPMTEgf, PowerSeries.coeff_mk, ← mul_assoc, factorial_mul_algebraMap_inv_factorial, one_mul]
+
+/-- Denominator-free form of `sGPMTEgf`: `K! · [X^K] S = Σ_{j ≤ K} C(K,j) a_j`,
+the binomial (Hurwitz) product of `expDP` with `a` (bean qou-dk7p). -/
+theorem factorial_mul_coeff_sGPMTEgf {R : Type*} [CommRing R] [Algebra ℚ R] (a : ℕ → R) (K : ℕ) :
+    (K.factorial : R) * PowerSeries.coeff K (sGPMTEgf a) =
+      ∑ j ∈ Finset.range (K + 1), (K.choose j : R) * a j := by
+  rw [sGPMTEgf, PowerSeries.coeff_mk, ← mul_assoc, factorial_mul_algebraMap_inv_factorial, one_mul]
+
 /-- Connected 2-body-screened Mayer–Ursell exponential generating series (`μ_0 = μ_1 = μ_2 = 0`):
 `M_GPMT(X) = ∑_{K ≥ 3} μ_K X^K / K! ∈ PowerSeries R`. -/
 noncomputable def mGPMT {R : Type*} [CommRing R] [Algebra ℚ R] (μ : ℕ → R) : PowerSeries R :=
   PowerSeries.mk fun K =>
     if K < 3 then 0 else algebraMap ℚ R (1 / (K.factorial : ℚ)) * μ K
+
+/-- Denominator-free form of `mGPMT`: `K! · [X^K] M = μ_K` for `K ≥ 3`, and `0`
+below (bean qou-dk7p). -/
+theorem factorial_mul_coeff_mGPMT {R : Type*} [CommRing R] [Algebra ℚ R] (μ : ℕ → R) (K : ℕ) :
+    (K.factorial : R) * PowerSeries.coeff K (mGPMT μ) = if K < 3 then 0 else μ K := by
+  rw [mGPMT, PowerSeries.coeff_mk]
+  split_ifs
+  · exact mul_zero _
+  · rw [← mul_assoc, factorial_mul_algebraMap_inv_factorial, one_mul]
 
 /-- Formal composition `(PowerSeries.exp R)(M)` for any power series `M` with `coeff 0 M = 0`,
 evaluated directly from the coefficients of `PowerSeries.exp R`. -/
@@ -992,16 +1043,20 @@ theorem pade11_order_three_syzygy {R : Type*} [CommRing R] (c0 c1 c2 u : R) :
   unfold pade11Num pade11Den
   ring
 
-/-- Rational `[1/1]` Padé cluster approximant over `[Field F]`. -/
-def pade11Cluster {F : Type*} [Field F] (c0 c1 c2 u : F) : F :=
-  pade11Num c0 c1 c2 u / pade11Den c1 c2 u
+/-- Rational `[1/1]` Padé cluster approximant `P/Q` over `[CommRing R]` (`Ring.inverse`; over a
+field this is `P / Q`). -/
+noncomputable def pade11Cluster {R : Type*} [CommRing R] (c0 c1 c2 u : R) : R :=
+  pade11Num c0 c1 c2 u * Ring.inverse (pade11Den c1 c2 u)
 
-theorem pade11_cluster_error_formula {F : Type*} [Field F] (c0 c1 c2 u : F)
-    (hden : pade11Den c1 c2 u ≠ 0) :
+/-- `[1/1]` error formula when the denominator is a unit (over a field: nonzero). -/
+theorem pade11_cluster_error_formula {R : Type*} [CommRing R] (c0 c1 c2 u : R)
+    (hden : IsUnit (pade11Den c1 c2 u)) :
     (c0 + c1 * u + c2 * u ^ 2) - pade11Cluster c0 c1 c2 u =
-      -(c2 ^ 2) * u ^ 3 / pade11Den c1 c2 u := by
+      -(c2 ^ 2) * u ^ 3 * Ring.inverse (pade11Den c1 c2 u) := by
+  have e := Ring.mul_inverse_cancel _ hden
+  have hs := pade11_order_three_syzygy c0 c1 c2 u
   unfold pade11Cluster
-  rw [sub_div' hden, pade11_order_three_syzygy]
+  linear_combination Ring.inverse (pade11Den c1 c2 u) * hs - (c0 + c1 * u + c2 * u ^ 2) * e
 
 /-- `2 × 2` Hankel determinant `Δ_2 = c_1 c_3 - c_2^2` for `[2/2]` Padé resummation (`K = 3..7`). -/
 def pade22HankelDet {R : Type*} [CommRing R] (c1 c2 c3 : R) : R :=
@@ -1036,19 +1091,24 @@ theorem pade22_hankel_order_five_syzygy {R : Type*} [CommRing R] (c0 c1 c2 c3 c4
   unfold pade22Den pade22Num pade22HankelDet pade22Q1 pade22Q2
   ring
 
-/-- Rational `[2/2]` Padé cluster approximant over `[Field F]`. -/
-def pade22Cluster {F : Type*} [Field F] (c0 c1 c2 c3 c4 u : F) : F :=
-  pade22Num c0 c1 c2 c3 c4 u / pade22Den c1 c2 c3 c4 u
+/-- Rational `[2/2]` Padé cluster approximant `P/Q` over `[CommRing R]` (`Ring.inverse`; over a
+field this is `P / Q`). -/
+noncomputable def pade22Cluster {R : Type*} [CommRing R] (c0 c1 c2 c3 c4 u : R) : R :=
+  pade22Num c0 c1 c2 c3 c4 u * Ring.inverse (pade22Den c1 c2 c3 c4 u)
 
-theorem pade22_cluster_error_formula {F : Type*} [Field F] (c0 c1 c2 c3 c4 u : F)
-    (hden : pade22Den c1 c2 c3 c4 u ≠ 0) :
+/-- `[2/2]` error formula when the denominator is a unit (over a field: nonzero). -/
+theorem pade22_cluster_error_formula {R : Type*} [CommRing R] (c0 c1 c2 c3 c4 u : R)
+    (hden : IsUnit (pade22Den c1 c2 c3 c4 u)) :
     (c0 + c1 * u + c2 * u ^ 2 + c3 * u ^ 3 + c4 * u ^ 4) - pade22Cluster c0 c1 c2 c3 c4 u =
       u ^ 5 *
         ((c3 * pade22Q2 c2 c3 c4 + c4 * pade22Q1 c1 c2 c3 c4) +
-          c4 * pade22Q2 c2 c3 c4 * u) /
-        pade22Den c1 c2 c3 c4 u := by
+          c4 * pade22Q2 c2 c3 c4 * u) *
+        Ring.inverse (pade22Den c1 c2 c3 c4 u) := by
+  have e := Ring.mul_inverse_cancel _ hden
+  have hs := pade22_hankel_order_five_syzygy c0 c1 c2 c3 c4 u
   unfold pade22Cluster
-  rw [sub_div' hden, pade22_hankel_order_five_syzygy]
+  linear_combination Ring.inverse (pade22Den c1 c2 c3 c4 u) * hs -
+    (c0 + c1 * u + c2 * u ^ 2 + c3 * u ^ 3 + c4 * u ^ 4) * e
 
 end PadeClusterResummation
 

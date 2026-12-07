@@ -52,6 +52,9 @@ Usage:
     python3 per_braid_tower.py        # deuteron tower, both sign conventions
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 import warnings
@@ -111,16 +114,24 @@ def deuteron_tower(dps: int = 50) -> dict:
         "tr_M_free": float(tf), "tr_M_atom": float(ta), "Delta_tr": float(dtr),
         "B_can0_MeV": float(B0),
     }
+    # The float fields above are for this module's terminal printout only. Callers that
+    # carry the values on (deuteron_from_scratch_ledger) read `_mpf`, the same quantities
+    # at the working precision: reading the floats there put binary-float tails into
+    # 20- and 50-digit witness strings (found by bean qou-sdx10).
+    raw = {"B_can0_MeV": E0 * dtr}
     for name, g in (("neg_arg", g_neg), ("pos_arg", g_pos)):
         pair = z2 * (g(tf) - g(ta))
         out[f"pair_corr_MeV_{name}"] = float(E0 * pair)
         out[f"B_tower_MeV_{name}"] = float(E0 * (dtr + pair))
+        raw[f"pair_corr_MeV_{name}"] = E0 * pair
+        raw[f"B_tower_MeV_{name}"] = E0 * (dtr + pair)
+    out["_mpf"] = raw
     return out
 
 
 if __name__ == "__main__":
     r = deuteron_tower()
-    B_AME = 2.224573
+    B_AME = _NI.AME2020_B_H2_MEV
     print(f"Deuteron per-braid brane tower  (E₀={r['E0_MeV']:.4f} MeV, "
           f"z²={r['z2']:.5f}, ℏ_q² tail={r['hbar_q_sq_tail']:.5f}/level)")
     print(f"  tr_M_free={r['tr_M_free']:.6f}  tr_M_atom={r['tr_M_atom']:.6f}  "

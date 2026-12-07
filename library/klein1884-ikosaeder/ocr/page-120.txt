@@ -1,0 +1,57 @@
+unserer Fundamentalaufgaben. 111
+
+Und in der That hat Hr. Kronecker, indem er gelegentliche Andeu-
+tungen Jacobi’s weiter verfolgte, von den elliptischen Functionen aus-
+gehend, schon vor langer Zeit, in natürlich anderer Bezeichnungsweise,
+genau die Gleichung (43) abgeleitet*). Wir werden noch wiederholt
+und ausführlich auf diesen Umstand zurückkommen.
+
+Um jetzt (43) in eine Resolvente der Ikosaedergleichung zu ver-
+wandeln, setzen wir etwa:
+
+—_ 9 H,
+(45) Ei
+wir erhalten so durch einfache Substitution:
+(46) 8 —-107:.8+122.5+52-0.
+
+Wir wollen dieses Resultat noch dadurch vervollständigen, dass wir
+aus ihm eine zweite Resolvente ableiten, deren Wurzel eine solche
+rationale Function zehnten Grades von z ist, welche sich bei den
+10 Substitutionen der in Betracht kommenden Diedergruppe nicht ändert.
+Eine solche Function ist beispielsweise:
+
+3
+an -.,
+indem nämlich Zähler und Nenner dieses Ausdrucks den in 2, %
+quadratischen Factor Yp gemein haben. Um die zugehörige Resol-
+vente zu bilden, schreiben wir (43) in folgender Weise:
+
+(48) _ UF Hs
+
+p ’
+cubiren und dividiren beiderseits durch 1728f°. So kommt:
+" Z (& — 108 + 5)*
+
+U  IT28E ’
+
+oder auch (wenn wir den Werth von (Z— 1) in geeigneter Weise
+umsetzen):
+(49) 2:Z—-1:1=(&— 105 +5)
+
+:(&— 45 1)? (& — 2254 125)
+
+:— 17288.
+Dieselbe Gleichung hätten wir wieder ohne jede Benutzung explieiter
+Formeln durch functionentheoretische Betrachtung ableiten können”).
+
+Ich gebe schliesslich noch die Formel, vermöge deren sich & (45)
+
+durch unser jetziges & rational ausdrückt. Nach (48) ist:
+
+PAIR 2 BEE 32 7] 20 ae
+und also: 12 un ri 5
+(50) en
+
+©) Man sehe die Citate im ersten und dritten Kapitel des folgenden Ab-
+schnittes, man vergl. andererseits $. 8 des hier folgenden Kapitels.
+*=) Vergl. Mathematische Annalen XIV, pag. 143 (Formel (19) daselbst).

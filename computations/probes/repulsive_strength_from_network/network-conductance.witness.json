@@ -1,0 +1,45 @@
+{
+ "cands": {
+  "K_2": "1.0",
+  "K_3": "1.5",
+  "K_4": "2.0",
+  "K_5": "2.5",
+  "K_6": "3.0",
+  "pleat 4/3": "1.333333333",
+  "pleat 3/4": "0.75",
+  "pleat 8/3": "2.666666667",
+  "FCC A=2": "1.0",
+  "FCC A=3": "1.5",
+  "FCC A=4": "2.0",
+  "FCC A=5": "2.142857143",
+  "FCC A=6": "2.64556962",
+  "FCC A=7": "3.148148148",
+  "FCC A=8": "3.2375",
+  "FCC A=9": "3.321167883",
+  "FCC A=10": "3.446854664",
+  "FCC A=11": "3.52316485",
+  "FCC A=12": "3.594594595",
+  "FCC A=13": "3.620689655",
+  "FCC infinite z/2": "6.0"
+ },
+ "hits": {
+  "k'=3,d=3/2": [
+   "K_6"
+  ],
+  "k'=3,d*": [
+   "K_6"
+  ],
+  "k'=4,d=3/2": [],
+  "k'=4,d*": []
+ },
+ "trials": 168,
+ "chance": "1.44",
+ "checks": {
+  "N1_hits_within_3x_of_chance": true,
+  "N2_no_candidate_hits_both_d_for_one_kp": false,
+  "N3_pleating_ratios_no_hit": true,
+  "N4_fcc_max_below_10": true
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "pure graph-conductance combinatorics; never reads q0"
+}

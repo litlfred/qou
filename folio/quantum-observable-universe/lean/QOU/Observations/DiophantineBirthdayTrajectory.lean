@@ -94,6 +94,18 @@
   on day `ω` is **cited, not proved** — `SurrealField` does not pin the birthday of an
   irrational.  `DiophantineBirthdayScope` says so too.
 
+  ═══ SPLIT (2026-12-06, issue 12311) ═══
+
+  This module used to live under `QOU/Transcendental/` with eight per-theorem debts.  Every
+  statement here is stated through Mathlib's `LiouvilleWith` / `Transcendental` and uses no
+  limit, derivative, `exp`/`log` or completion token itself, so the audit classes them as
+  algebraic and they belong outside the boundary.  The **one** archimedean step the file needed —
+  the real-power / `∃ᶠ n in atTop` form of `LiouvilleWith` — is now the
+  single archimedean statement of
+  `QOU.Transcendental.Observations.DiophantineBirthdayTrajectory`
+  (`liouvilleWith_of_dyadic_runs`), and `liouvilleWith_of_frequent_runs` below calls it.
+  Nothing was inlined or reworded: statements, names and namespace are unchanged.
+
   -- Ref: [conway1976] On Numbers and Games, Ch. 0–2
   -- Ref: [gonshor1986] An Introduction to the Theory of Surreal Numbers
 -/
@@ -101,10 +113,9 @@ import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleWith
 import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber
 import QOU.Observations.DiophantineBirthdayScope
 import QOU.Observations.GonshorConvergence
+import QOU.Transcendental.Observations.DiophantineBirthdayTrajectory
 
 namespace QOU.AppendixSurreals
-
-open Filter
 
 /-! ### §1 — the criterion is invariant under the trajectory's ambiguity, and still separates
 
@@ -232,21 +243,12 @@ theorem liouvilleWith_of_frequent_runs (α : ℝ) (t : ℕ) (hirr : Irrational �
       ∧ (expandState α n).gap ≤ 1
       ∧ ∀ j, j < n * t → ((expandState α (n + j)).value : ℝ) < α) :
     LiouvilleWith (t : ℝ) α := by
-  refine ⟨2, Filter.frequently_atTop.mpr fun a => ?_⟩
-  obtain ⟨n, hn, hb, hg, hrun⟩ := hfreq a
+  refine liouvilleWith_of_dyadic_runs α t fun N => ?_
+  obtain ⟨n, hn, hb, hg, hrun⟩ := hfreq N
   obtain ⟨m, hm⟩ := approx_exponent_of_run α n (n * t) t hb hg hrun (le_refl _)
-  refine ⟨2 ^ n, le_trans hn (Nat.le_of_lt Nat.lt_two_pow_self), m, ?_, ?_⟩
-  · -- `α ≠ m / 2ⁿ`: the right-hand side is rational and `α` is not.
-    intro h
-    exact hirr ⟨(m : ℚ) / 2 ^ n, by rw [h]; push_cast; ring⟩
-  · -- `|α − m/2ⁿ| ≤ 1/(2ⁿ)ᵗ < 2/(2ⁿ)ᵗ`.
-    have hcast : ((2 ^ n : ℕ) : ℝ) = (2 : ℝ) ^ n := by push_cast; ring
-    rw [hcast, Real.rpow_natCast]
-    have hpos : (0 : ℝ) < ((2 : ℝ) ^ n) ^ t := by positivity
-    calc |α - (m : ℝ) / (2 : ℝ) ^ n|
-        ≤ 1 / ((2 : ℝ) ^ n) ^ t := hm
-      _ < 2 / ((2 : ℝ) ^ n) ^ t := by
-          rw [div_lt_div_iff_of_pos_right hpos]; norm_num
+  refine ⟨n, hn, m, ?_, hm⟩
+  intro h
+  exact hirr ⟨(m : ℚ) / 2 ^ n, by rw [h]; push_cast; ring⟩
 
 /-! ### §4 — the remaining input is a THEOREM, not a conjecture
 

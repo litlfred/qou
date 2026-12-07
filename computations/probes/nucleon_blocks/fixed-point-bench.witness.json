@@ -5,9 +5,9 @@
   {
    "A": 4,
    "word": "V1V4V2V5V5V7V8V1V7",
-   "mpf_s": 1.4,
-   "fixed_s": 0.31,
-   "speedup": 4.6,
+   "mpf_s": "1.48",
+   "fixed_s": "0.29",
+   "speedup": "5.2",
    "max_diff": "2.12e-41",
    "fixed_err_bound": "2.44e-73",
    "FX1": true,
@@ -16,9 +16,9 @@
   {
    "A": 5,
    "word": "V1V4V2V5V5V7V8V10V11V12V9",
-   "mpf_s": 38.21,
-   "fixed_s": 5.51,
-   "speedup": 6.9,
+   "mpf_s": "34.1",
+   "fixed_s": "4.62",
+   "speedup": "7.4",
    "max_diff": "4.18e-41",
    "fixed_err_bound": "1.52e-72",
    "FX1": true,
@@ -27,10 +27,12 @@
   {
    "A": 5,
    "words": 12,
-   "single_per_word_s": 2.96,
-   "batch_per_word_s": 1.45,
+   "single_per_word_s": "2.28",
+   "batch_per_word_s": "1.17",
    "FX3": true
   }
  ],
- "all_pass": true
+ "all_pass": true,
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

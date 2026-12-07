@@ -71,14 +71,14 @@ and an instance may still set `lr` to the Kronecker delta at a self-conjugate
 ## 2026-11-21 — `lr` is now the Littlewood–Richardson coefficient, and the
 ## conjecture is FALSE
 
-`lr` is no longer instance data: it is `QOU.Mathlib.lrCoeff`, the number of
+`lr` is no longer instance data: it is `LittlewoodRichardson.lrCoeff`, the number of
 LR tableaux (bean `qou-k7ra` item 6). With it the class is **empty at every
 `(Z, N)`** — `not_doubleMagicConjecture`. The reason is elementary LR theory:
 for nonempty `λ`, `μ` the row sum `λ + μ` always occurs
-(`QOU.Mathlib.lrCoeff_rowSum_pos`, via the highest-weight tableau), so
+(`LittlewoodRichardson.lrCoeff_rowSum_pos`, via the highest-weight tableau), so
 rigidity forces `ν_{ZN} = λ + μ`; but `λ + μ` is not self-conjugate when `λ`
 and `μ` are (first row `λ₁ + μ₁` against first column `max(λ₁, μ₁)`,
-`QOU.Mathlib.rowSum_transpose_ne`), contradicting `nu_selfConjugate`. Every
+`LittlewoodRichardson.rowSum_transpose_ne`), contradicting `nu_selfConjugate`. Every
 magic number is positive, so this covers every double-magic pair.
 
 **What the refutation rests on.** `nu_selfConjugate` uses `lr_conj`, the
@@ -97,9 +97,9 @@ tableau (for `λ ∪ μ = (λ + μ)'`), which is not built here.
 
 namespace QOU.LRFusion
 
--- Single source of truth: QOU.Common.magicSet (see PR #501
+-- Single source of truth: MagicNumbers.magicSet (see PR #501
 -- review). Re-exported here for local ergonomics.
-abbrev magicSet : Finset ℕ := QOU.Common.magicSet
+abbrev magicSet : Finset ℕ := MagicNumbers.magicSet
 
 /-- Both `Z` and `N` are saturated. -/
 def DoubleMagic (Z N : ℕ) : Prop := Z ∈ magicSet ∧ N ∈ magicSet
@@ -159,11 +159,11 @@ theorem not_selfConjugate_two (l : Partition 2) : ¬ SelfConjugate l := by
   simp at this
 
 /-- The **Littlewood–Richardson coefficient** `c^ν_{λ μ}` of genuine
-    partitions: `QOU.Mathlib.lrCoeff`, the number of LR tableaux of shape
+    partitions: `LittlewoodRichardson.lrCoeff`, the number of LR tableaux of shape
     `ν / λ` and content `μ` (defined 2026-11-21, bean `qou-k7ra`; until then
     `lr` was a free field of `LRFusionData`). -/
 def lr {a b c : ℕ} (l : Partition a) (m : Partition b) (n : Partition c) : ℕ :=
-  QOU.Mathlib.lrCoeff l.1 m.1 n.1
+  LittlewoodRichardson.lrCoeff l.1 m.1 n.1
 
 /-- Data of an LR-fusion outcome at level `Z + N`.
 
@@ -178,7 +178,7 @@ class LRFusionData (Z N : ℕ) where
 
       A theorem of Littlewood–Richardson theory (Macdonald I.5, the
       involution `ω`), not part of the conjecture. **GAP:** it is not yet
-      proved for `QOU.Mathlib.lrCoeff`, so it stays a hypothesis here. It is
+      proved for `LittlewoodRichardson.lrCoeff`, so it stays a hypothesis here. It is
       what makes `nu_selfConjugate` derivable instead of assumed. -/
   -- Ref: [macdonald1995] Macdonald, Symmetric Functions and Hall Polynomials, 2nd ed., OUP 1995, I.5
   -- Ref: [geckpfeiffer2000] Geck & Pfeiffer, LMS Monographs 21, OUP 2000
@@ -302,10 +302,10 @@ theorem pos_of_mem_magicSet {n : ℕ} (h : n ∈ magicSet) : 0 < n := by
     Littlewood–Richardson coefficient).
 
     `λ + μ` (rows added) has `c^{λ+μ}_{λ μ} ≥ 1`
-    (`QOU.Mathlib.lrCoeff_rowSum_pos`), so rigidity forces
+    (`LittlewoodRichardson.lrCoeff_rowSum_pos`), so rigidity forces
     `ν_{ZN} = λ + μ`; `nu_selfConjugate` then makes `λ + μ` self-conjugate,
     which fails for nonempty self-conjugate `λ`, `μ`
-    (`QOU.Mathlib.rowSum_transpose_ne`). Both are nonempty because magic
+    (`LittlewoodRichardson.rowSum_transpose_ne`). Both are nonempty because magic
     numbers are positive.
 
     Scope: in Lean this is unconditional (the class supplies `lr_conj`); as a
@@ -316,16 +316,16 @@ theorem not_doubleMagicConjecture (Z N : ℕ) (c : DoubleMagicConjecture Z N) : 
   have hZ : 0 < Z := pos_of_mem_magicSet c.doubleMagic.1
   have hN : 0 < N := pos_of_mem_magicSet c.doubleMagic.2
   let ν₁ : Partition (Z + N) :=
-    ⟨QOU.Mathlib.rowSum c.lambdaZ.1 c.muN.1, by
-      rw [QOU.Mathlib.card_rowSum, c.lambdaZ.2, c.muN.2]⟩
+    ⟨LittlewoodRichardson.rowSum c.lambdaZ.1 c.muN.1, by
+      rw [LittlewoodRichardson.card_rowSum, c.lambdaZ.2, c.muN.2]⟩
   have hne : lr c.lambdaZ c.muN ν₁ ≠ 0 :=
-    (QOU.Mathlib.lrCoeff_rowSum_pos c.lambdaZ.1 c.muN.1).ne'
+    (LittlewoodRichardson.lrCoeff_rowSum_pos c.lambdaZ.1 c.muN.1).ne'
   have hν : ν₁ = c.nuZN := nu_unique Z N ν₁ hne
   have hsc : conj c.nuZN = c.nuZN := nu_selfConjugate Z N
   rw [← hν] at hsc
-  have hT : (QOU.Mathlib.rowSum c.lambdaZ.1 c.muN.1).transpose =
-      QOU.Mathlib.rowSum c.lambdaZ.1 c.muN.1 := congrArg Subtype.val hsc
-  exact QOU.Mathlib.rowSum_transpose_ne
+  have hT : (LittlewoodRichardson.rowSum c.lambdaZ.1 c.muN.1).transpose =
+      LittlewoodRichardson.rowSum c.lambdaZ.1 c.muN.1 := congrArg Subtype.val hsc
+  exact LittlewoodRichardson.rowSum_transpose_ne
     (congrArg Subtype.val c.lambdaZ_selfConj) (congrArg Subtype.val c.muN_selfConj)
     (by rw [c.lambdaZ.2]; exact hZ) (by rw [c.muN.2]; exact hN) hT
 

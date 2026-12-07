@@ -1,0 +1,8 @@
+{
+  "T1_S2_equals_target_form": true,
+  "T2_S1_equals_target_form": false,
+  "S1_residual_pct": "2.39344",
+  "S2_residual_pct": "0.00557927",
+  "T3_S2_at_q1": "8/3",
+  "S1_minus_S2_factored": "(q - 1)**2*(q**2 + 1)**5*(q**2 - q + 1)*(q**4 + 3*q**3 + 5*q**2 + 3*q + 1)/(72*q**9)"
+}

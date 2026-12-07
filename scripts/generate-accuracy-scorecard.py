@@ -21,6 +21,7 @@ values; `--check` fails when that block drifts.
 from __future__ import annotations
 
 import argparse
+from decimal import Decimal
 from datetime import datetime, timezone
 import hashlib
 import html
@@ -72,6 +73,8 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/charge-coulomb-tn3he-derived.witness.json", "§2, §3.3a"),
     ("computations/mirror-nuclei-coulomb-systematics.witness.json", "§2, §3.3a"),
     ("computations/probes/coulomb_cell_radius_routes/coulomb-cell-radius-routes.witness.json", "§3.3a (mirror Coulomb at c = q0^2, conditional)"),
+    ("computations/probes/coulomb_lattice_strand_sum/lattice-strand-sum.witness.json", "§3.3a (mirror Coulomb site-pair sum, conditional)"),
+    ("computations/probes/coulomb_site_sum_all_mirror/site-sum-all-mirror.witness.json", "§3.3a (mirror Coulomb site-pair sum, all measured pairs, conditional)"),
     ("computations/beta-decay-from-q.witness.json", "§2, §3.4a, §5.1"),
     ("computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json", "§3.4a (9-strand row beside the T^3 split, conditional)"),
     ("computations/qbeta/qbeta-nine-strand-stinespring-volume.witness.json", "§3.4a (9-strand Weyl-balanced G_q^sinh & 15-strand 3H mirror-doublet rows, conditional)"),
@@ -85,7 +88,14 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/obs/collision_and_network_predictions_scorecard.witness.json", "§2, §3.7a–c"),
     ("computations/probes/high-energy-folding-rebound.witness.json", "§2, §3.7b"),
     ("computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json", "§2, §3.2c, §3.4b, §3.5b, §3.7a, §4, §5.1"),
-    ("computations/probes/extensive_term_contact/w6-reading.witness.json", "§3.2c (W6 row, conditional)"),
+    ("computations/probes/extensive_term_contact/w6-reading.witness.json", "§3.2c (W6 row, backup)"),
+    ("computations/probes/contact_dependent_budget/contact-dependent-budget.witness.json", "§3.2c (contact-budget row, conditional)"),
+    ("computations/probes/one_density_three_radii/one-density-three-radii.witness.json", "§3.2c (one-density row, conditional)"),
+    ("computations/probes/octahedral_cells/one-density-octahedral-row.witness.json", "§3.2c (one-density + octahedral row, conditional)"),
+    ("computations/probes/ladder_plus_edge_share/ladder-plus-edge-share.witness.json", "§3.2c (ladder plus edge share row, conditional)"),
+    ("computations/probes/ladder_plus_one_cell_edge_share/ladder-plus-one-cell-edge-share.witness.json", "§3.2c (one-cell edge share row, conditional)"),
+    ("computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json", "§3.2c (unknown-mechanism bulk share row, conditional)"),
+    ("computations/probes/strong_deficit_port_cap/min-rule-simplex-cap.witness.json", "§3.2c (min-rule row, conditional)"),
     ("computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json", "§3.7c"),
     ("computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json", "§3.5b, §4"),
     ("computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json", "§3.5a, §4"),
@@ -93,8 +103,11 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/neutron-outer-rc-and-ft-ratio-probe.witness.json", "§3.4a (tau_n outer-correction row, conditional)"),
     ("computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json", "§3.4a (mu_p/mu_n row, conditional)"),
     ("computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json", "§2, §3.3a, §3.7a, §4"),
+    ("computations/probes/beta_error_floor/beta-error-floor.witness.json", "§1b (error floors and what to expect for beta-decay Q)"),
     ("computations/pauli-ladder-conditional.witness.json", "§2b, §3.2b, §3.4b (Pauli-ladder rows and production-binding Q_beta row, conditional)"),
     ("computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json", "§2, §3.4b (production-binding beta row)"),
+    ("computations/probes/composite_beta_error_split/composite-beta-error-split-B_3d_cas_MeV.witness.json", "§3.4b (SU(4) Casimir column beta row, comparison only)"),
+    ("computations/probes/beta_difference_scaling/beta-difference-slope-cas.witness.json", "§3.4b (SU(4) Casimir column isospin slope, comparison only)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -108,6 +121,386 @@ FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 def _split_md_row(row: str) -> list[str]:
     """Split a Markdown table row on unescaped pipes; `\\|` is a literal `|`."""
     return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", row.strip().strip("|"))]
+
+
+_NEUTRON_BEST: dict[str, str] = {}
+_NEUTRON_ROWS = (('Neutron $m_n$', 'm_n_MeV'), ('Nucleon split', 'delta_m_np_MeV'))
+
+_PM_RE = re.compile(r"`?\s*([+-]?\d[\d.]*(?:[eE][+-]?\d+)?)\s*(?:±|\\pm)\s*([\d.]+(?:[eE][+-]?\d+)?)")
+
+
+def _target_cell(exp_cell: str) -> str:
+    """Observational target error sigma_exp/|O_exp| from an 'x ± s unit' cell."""
+    m = _PM_RE.search(exp_cell)
+    if not m:
+        return "n/a (no recorded uncertainty)"
+    x, sg = _m(m.group(1)), _m(m.group(2))
+    if x == 0:
+        return "n/a"
+    r = abs(sg / x)
+    if r < mpf("1e-6") and r * TEN_9 >= mpf("0.005"):
+        return f"`{_fmt_fixed(r * TEN_9, 2)} ppb`"
+    if mpf("1e-6") <= r < mpf("1e-3"):
+        return f"`{_fmt_fixed(r * TEN_6, 1)} ppm`"
+    if r < mpf("1e-3"):
+        sci = _fmt_sci(r * HUNDRED, 3)
+        if "e" not in sci:
+            return f"`{sci} %`"
+        mant, exp = sci.split("e")
+        return f"`{mant} × 10{str(int(exp)).translate(_SUP)} %`"
+    return f"`{_fmt_fixed(r * HUNDRED, 2)}%`"
+
+
+def _split_dc(hdr: list[str], cells: list[str], n: int) -> list[str]:
+    """Replace the Relative Error cell by Derived and Conditional cells, linked from Status."""
+    ri = next(k for k, h in enumerate(hdr) if "Relative Error" in h)
+    si = next(k for k, h in enumerate(hdr) if h.startswith("Status"))
+    if n == 0:
+        return cells[:ri] + ["Relative error"] + cells[ri + 1:]
+    if n == 1:
+        return cells[:ri] + ["---:"] + cells[ri + 1:]
+    rel, stc = cells[ri], cells[si]
+    m = re.search(r"\*\*\[(\w+)\]", stc)
+    word = m.group(1) if m else "Unclassified"
+    c = "input" if word == "Calibration" else rel
+    for lab, key in _NEUTRON_ROWS:
+        if cells[0].startswith(lab) and key in _NEUTRON_BEST:
+            c = f"{rel} (scored); best: " + _NEUTRON_BEST[key]
+    return cells[:ri] + [c] + cells[ri + 1:]
+
+
+def _add_target_columns(text: str) -> str:
+    """In every 'Table 3.x' table with an Experimental column, add the observational
+    target error column (sigma_exp / O_exp) computed from that column's own cells."""
+    lines = text.split("\n")
+    out: list[str] = []
+    in_t3 = False
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith("#### "):
+            in_t3 = ln.startswith("#### Table 3.")
+        if (in_t3 and ln.startswith("|") and i + 1 < len(lines)
+                and re.match(r"^\|[-:| ]+\|$", lines[i + 1])):
+            hdr = _split_md_row(ln)
+            idx = next((k for k, h in enumerate(hdr) if "Experimental" in h), None)
+            j = i
+            block = []
+            while j < len(lines) and lines[j].startswith("|"):
+                block.append(lines[j]); j += 1
+            if idx is None:
+                out.extend(block)
+            else:
+                esc = lambda c: c.replace("|", "\\|")
+                for n, row in enumerate(block):
+                    cells = _split_md_row(row)
+                    if n == 0:
+                        new = "Target error $\\sigma_{\\mathrm{exp}}/O_{\\mathrm{exp}}$"
+                    elif n == 1:
+                        new = "---:"
+                    else:
+                        new = _target_cell(cells[idx]) if idx < len(cells) else "n/a"
+                    cells.insert(idx + 1, new)
+                    if any("Relative Error" in h for h in hdr) and any(h.startswith("Status") for h in hdr):
+                        hh = list(hdr); hh.insert(idx + 1, "t")
+                        cells = _split_dc(hh, cells, n)
+                    if n == 1:
+                        out.append("|" + "|".join(cells) + "|")
+                    else:
+                        out.append("| " + " | ".join(esc(c) for c in cells) + " |")
+            i = j
+            continue
+        out.append(ln)
+        i += 1
+    return "\n".join(out)
+
+
+# ── Readability pass (owner, 2026-12-07: one unit on every table, percent with a power of ten;
+#    no ppQ column; pull only where sigma_exp is recorded; short status cell with notes) ────────
+_SUP = str.maketrans("0123456789-+", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺")
+_UNIT_RE = re.compile(r"([+\-−]?)(\d+(?:\.\d+)?)\s?(ppb|ppm|%)(?![\w])")
+_UNIT_SCALE = {"ppb": Decimal("1e-7"), "ppm": Decimal("1e-4"), "%": Decimal(1)}
+
+
+def _pct_token(sign: str, num: str, unit: str) -> str:
+    """'-0.365','ppb' -> '-3.65 × 10⁻⁸ %'. Exact decimal shift: no digit is added or lost."""
+    d = Decimal(num) * _UNIT_SCALE[unit]
+    sg = "-" if sign in ("-", "−") else ("+" if sign == "+" else "")
+    if d == 0:
+        return f"{sg}0 %"
+    if d >= Decimal("0.1"):
+        return f"{sg}{format(d.normalize() if unit != '%' else Decimal(num), 'f')} %"
+    mant, exp = format(d, "e").split("e")
+    return f"{sg}{mant} × 10{str(int(exp)).translate(_SUP)} %"
+
+
+def _to_percent(cell: str) -> str:
+    """Rewrite every ppb / ppm / % number inside the backtick spans of one table cell."""
+    def span(m: re.Match[str]) -> str:
+        inner = m.group(1)
+        if "ppQ" in inner or "/" in inner.replace("% /", "%,"):
+            pass
+        return "`" + _UNIT_RE.sub(lambda u: _pct_token(*u.groups()), inner) + "`"
+    cell = re.sub(r"\s*\(`[^`]*ppQ`\)", "", cell)
+    cell = re.sub(r"`[^`]*ppQ`,\s*|,\s*`[^`]*ppQ`", "", cell)
+    return re.sub(r"`([^`]*)`", span, cell)
+
+
+def _short_status(cell: str) -> tuple[str, str]:
+    """Status cell -> (status word with its links, the remark for the note). The remark keeps the full text."""
+    m = re.match(r"\s*(\*\*\[\w+\]\([^)]*\)\*\*)", cell)
+    if not m:
+        return cell, ""
+    links = re.findall(r"\[`conj:[^`]*`\]\([^)]*\)|\[main theorem or derivation\]\([^)]*\)", cell)
+    seen: list[str] = []
+    for l in links:
+        if l not in seen:
+            seen.append(l)
+    short = m.group(1) + ((" on " + ", ".join(seen)) if seen else "")
+    rest = cell[m.end():].strip()
+    rest = re.sub(r"^(?:on|via)\s+(?:\[[^\]]*\]\([^)]*\)(?:,\s*|\s+and\s+)?)+[:;]?\s*", "", rest)
+    return short, rest
+
+
+# Rows of §3 tables that have no sigma_pred column, keyed by their exact first cell, mapped to the
+# master-atlas observable whose Jacobian sigma_pred they report (owner, 2026-12-07: "fix ... keep going").
+_SIGMA_ROW_KEYS = {
+    "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ (Schwinger Form B, 4-topology)": "alpha_em_inv_form_b",
+    "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ (2-loop Bloch-$B_3$ Form C)": "alpha_em_inv_form_c_bloch_b3",
+    "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ ($8\\times 8$ Seifert $\\kappa_{\\mathrm{Seifert}}$)": "alpha_em_inv_cs_seifert",
+    "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ (legacy Witten $2\\times 2$ CS)": "alpha_em_inv_cs",
+    "Rydberg constant $R_\\infty h c$ (Schwinger Form B)": "rydberg_form_b_eV",
+    "Rydberg constant $R_\\infty h c$ (2-loop Bloch-$B_3$ Form C)": "rydberg_form_c_eV",
+    "$\\theta(\\mathrm{NH_3})$": "theta_nh3_deg",
+    "$\\theta(\\mathrm{H_2O})$": "theta_h2o_deg",
+    "$\\theta(\\mathrm{C_2H_4})$": "theta_c2h4_deg",
+    "$L_{\\mathrm{vap}}(\\mathrm{H_2O})$": "L_h2o_kJmol",
+    "Free neutron $n \\to p e^- \\bar\\nu_e$": "q_beta_base_MeV",
+    "${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$": "qbeta_3H_MeV",
+    "${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$": "qbeta_14C_MeV",
+    "${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$": "qbeta_60Co_MeV",
+    "${}^{90}\\mathrm{Sr} \\to {}^{90}\\mathrm{Y}$": "qbeta_90Sr_MeV",
+    "${}^{137}\\mathrm{Cs} \\to {}^{137}\\mathrm{Ba}$": "qbeta_137Cs_MeV",
+    "${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$": "qbeta_210Bi_MeV",
+    "Electroweak VEV $v_{\\mathrm{weak}}$ ($N_v = 262.418169$)": "v_ew_GeV",
+}
+# Fixed angles with no q: no calibration input enters, so sigma_pred is zero (the atlas stores a 1-degree sentinel).
+_NO_INPUT_ROWS = ("$\\theta(\\mathrm{CH_4})$", "$\\theta(\\mathrm{CO_2})$")
+_SIGMA_PRED: dict[str, str] = {}  # first cell -> "`sigma unit`", filled by render_all from the master atlas
+
+
+_NUM_UNIT = re.compile(r"^`([+\-−]?\d+(?:\.\d+)?)(?:\s+([A-Za-z/]+|°))?`$")
+
+
+def _with_sigma_pred(pred: str, sig: str) -> tuple[str, str]:
+    """('`938.27 MeV`', '`2.94e-7 MeV`') -> ('`938.27 ± 2.94e-7 MeV`', '`3.13 × 10⁻⁸ %`'): the input-propagated
+    uncertainty beside the value, and its scale sigma_pred/predicted in percent (owner, 2026-12-07)."""
+    if sig.startswith("0 (no input"):
+        return pred, "`0 %` (no input enters)"
+    pred, sig = pred.replace("°`", " °`"), sig.replace("°`", " °`")
+    mp_, ms = _NUM_UNIT.match(pred.strip()), re.match(r"^`(\d+(?:\.\d+)?(?:e[+\-]?\d+)?)(?:\s+([A-Za-z/]+|°))?`$", sig.strip())
+    if not mp_ or not ms or (mp_.group(2) or "") != (ms.group(2) or "") or Decimal(mp_.group(1).replace("−", "-")) == 0:
+        return pred, "not computed"
+    unit = ("°" if mp_.group(2) == "°" else f" {mp_.group(2)}") if mp_.group(2) else ""
+    rel = Decimal(ms.group(1)) / abs(Decimal(mp_.group(1).replace("−", "-"))) * 100
+    mant, exp = format(rel, ".2e").split("e")
+    scale = f"{format(rel, '.3g')} %" if rel >= Decimal("0.1") else f"{mant} × 10{str(int(exp)).translate(_SUP)} %"
+    return f"`{mp_.group(1)} ± {ms.group(1)}{unit}`", f"`{scale}`"
+
+
+def _readable(text: str) -> str:
+    lines = text.split("\n")
+    out: list[str] = []
+    zone = False
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith("## "):
+            zone = ln.startswith("## 2.") or ln.startswith("## 3.")
+        is_table = (zone and ln.startswith("|") and i + 1 < len(lines)
+                    and re.match(r"^\|[-:| ]+\|$", lines[i + 1]) is not None)
+        if not is_table:
+            out.append(ln)
+            i += 1
+            continue
+        j = i
+        block = []
+        while j < len(lines) and lines[j].startswith("|"):
+            block.append(_split_md_row(lines[j]))
+            j += 1
+        hdr = block[0]
+        prc0 = next((k for k, h in enumerate(hdr) if h.startswith(("Predicted", "Model Prediction"))), None)
+        if (prc0 is not None and not any("sigma_{\\mathrm{pred}}" in h for h in hdr)
+                and any(r[0] in _SIGMA_PRED or r[0] in _NO_INPUT_ROWS for r in block[2:])):
+            for n, r in enumerate(block):
+                cell = ("$\\sigma_{\\mathrm{pred}}$ (from inputs)" if n == 0 else "---:" if n == 1 else
+                        "0 (no input enters)" if r[0] in _NO_INPUT_ROWS else _SIGMA_PRED.get(r[0], "`—`"))
+                r.insert(prc0 + 1, cell)
+            hdr = block[0]
+        drop = {k for k, h in enumerate(hdr) if "ppQ" in h}
+        unit_cols = {k: u for k, h in enumerate(hdr) for u in ("ppb", "ppm") if f"(`{u}`)" in h}
+        pull = next((k for k, h in enumerate(hdr) if h.startswith("Pull")), None)
+        tgt = next((k for k, h in enumerate(hdr) if h.startswith("Measurement uncertainty") or h.startswith("Target error")), None)
+        st = next((k for k, h in enumerate(hdr) if h.startswith("Status")), None)
+        spc = next((k for k, h in enumerate(hdr) if "sigma_{\\mathrm{pred}}" in h), None)
+        prc = next((k for k, h in enumerate(hdr) if h.startswith("Predicted")), None)
+        notes: list[str] = []
+        esc = lambda c: c.replace("|", "\\|")
+        for n, cells in enumerate(block):
+            if n == 0:
+                cells = [c.replace("(`ppb`)", "(`%`)").replace("(`ppm`)", "(`%`)") for c in cells]
+                cells = ["Pull ($\\sigma_{\\mathrm{exp}}$)" if k == pull else
+                         ("Measurement uncertainty $\\sigma_{\\mathrm{exp}}$/measured" if k == tgt else
+                          ("Prediction uncertainty $\\sigma_{\\mathrm{pred}}$/predicted" if k == spc else
+                           (c + " $\\pm\\,\\sigma_{\\mathrm{pred}}$" if k == prc and spc is not None else c)))
+                         for k, c in enumerate(cells)]
+            elif n >= 2:
+                extra = []
+                if pull is not None and pull < len(cells):
+                    pc = cells[pull]
+                    no_sigma = tgt is not None and tgt < len(cells) and cells[tgt].startswith("n/a")
+                    if no_sigma or "σ" not in pc:
+                        if pc not in ("—", "", "n/a"):
+                            extra.append(f"Spread or comparison: {pc}.")
+                        cells[pull] = "—"
+                if spc is not None and prc is not None and max(spc, prc) < len(cells):
+                    cells[prc], cells[spc] = _with_sigma_pred(cells[prc], cells[spc])
+                cells = [_to_percent(c) if k not in (0, spc) else c for k, c in enumerate(cells)]
+                for k, u in unit_cols.items():
+                    if k < len(cells):
+                        cells[k] = re.sub(r"(?<![\w.])([+\-−]?)(\d+(?:\.\d+)?)(?![\w.%])",
+                                          lambda x: _pct_token(x.group(1), x.group(2), u), cells[k])
+                if st is not None and st < len(cells):
+                    short, rest = _short_status(cells[st])
+                    rest = rest.lstrip(":;, ").strip()
+                    if rest and extra and not rest.endswith((".", "!", ")")):
+                        rest += "."
+                    rest = " ".join([rest] + [_to_percent(e) for e in extra]).strip()
+                    if rest:
+                        notes.append(rest)
+                        short += f" [{len(notes)}]"
+                    cells[st] = short
+                elif extra:
+                    notes.append(" ".join(_to_percent(e) for e in extra))
+                    cells[0] += f" [{len(notes)}]"
+            cells = [c for k, c in enumerate(cells) if k not in drop]
+            if n == 1:
+                out.append("|" + "|".join(cells) + "|")
+            else:
+                out.append("| " + " | ".join(esc(c) for c in cells) + " |")
+        if notes:
+            out.append("")
+            out.append("*Notes to the table.*")
+            out.append("")
+            for k, t in enumerate(notes, 1):
+                out.append(f"[{k}] {t}  ")
+        i = j
+    return "\n".join(out)
+
+
+def _tables_by_heading(text: str) -> dict[str, tuple[list[str], list[list[str]]]]:
+    """'Table 3.1a' -> (header cells, data rows) for every '#### Table …' table of the rendered page."""
+    out: dict[str, tuple[list[str], list[list[str]]]] = {}
+    cur = None
+    lines = text.split("\n")
+    for i, ln in enumerate(lines):
+        if ln.startswith("#### Table "):
+            cur = ln[5:].split(":")[0].strip()
+        elif ln.startswith("## ") or ln.startswith("### "):
+            cur = None
+        elif cur and ln.startswith("|") and cur not in out and i + 1 < len(lines) and re.match(r"^\|[-:| ]+\|$", lines[i + 1]):
+            rows = []
+            j = i + 2
+            while j < len(lines) and lines[j].startswith("|"):
+                rows.append(_split_md_row(lines[j])); j += 1
+            out[cur] = (_split_md_row(ln), rows)
+    return out
+
+
+def _col(hdr: list[str], *starts: str) -> int | None:
+    return next((k for k, h in enumerate(hdr) if any(h.startswith(s) for s in starts)), None)
+
+
+def _within(pull_cell: str, rel_cell: str) -> str:
+    m = re.search(r"([+\-−]?\d+(?:\.\d+)?)σ", pull_cell)
+    if not m:
+        return "exact" if rel_cell.strip("` ") in ("0", "0 %") or "exact" in rel_cell else "no σ recorded"
+    p = abs(Decimal(m.group(1).replace("−", "-")))
+    v = m.group(1)
+    if p <= 1:
+        return f"**yes**, within 1σ ({v}σ)"
+    if p <= 3:
+        return f"within 3σ ({v}σ)"
+    return f"no ({v}σ)"
+
+
+_KEY_ROWS = [  # (table, first-cell prefix, label)
+    ("Table 3.1a", "Muon $m_\\mu$", "Muon mass"),
+    ("Table 3.1a", "Tau/electron", "Tau-to-electron mass ratio"),
+    ("Table 3.1a", "Meson ratio", "Kaon-to-pion mass ratio (hadrons)"),
+    ("Table 3.1a", "Charged kaon", "Charged kaon mass (hadrons)"),
+    ("Table 3.1a", "Neutron $m_n$", "Neutron mass"),
+    ("Table 3.1a", "Nucleon split", "Neutron − proton mass difference"),
+    ("Table 3.4a", "Free neutron $n \\to p", "Neutron β-decay energy $Q_\\beta$"),
+    ("Table 3.3a", "Electric charge", "Electric charge of p and n"),
+    ("Table 3.3a", "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ (2-loop", "Fine-structure constant 1/α (Form C)"),
+    ("Table 3.3a", "Watson–FCC Thomson–blob ${}^3\\mathrm{He}", "³He − ³H Coulomb energy"),
+]
+_KEY_AGG = [  # (table, first-cell prefix, label, error column start, status fallback)
+    ("Table 3.1b", "**All Measured", "Nuclear rest masses, 2542 nuclei (median)", "Median", "§2d"),
+    ("Table 3.2b", "**All Measured", "Nuclear binding energy, 2542 nuclei (median)", "Median", "§2d"),
+    ("Table 3.4b", "**3D $q$-Tetrahedral, production binding", "β⁻-decay energy, 1009 nuclei (median)", "Median", ""),
+    ("Table 3.5b", "**3D $q$-Tetrahedral Simplicial, smooth", "α-decay energy, 1051 nuclei (median)", "Relative", ""),
+]
+_D2 = "[§2d](#2d-mass-and-binding-rows-every-conditional-under-them)"
+
+
+def _status_word(cell: str) -> str:
+    """The linked status word alone: the key table points to §3 for the theorems and conjectures."""
+    m = re.match(r"\s*(\*\*\[\w+\]\([^)]*\)\*\*)", cell)
+    return m.group(1) if m else re.sub(r"\s*\[\d+\]$", "", cell)
+
+
+def _scored(rel: str) -> str:
+    """'`+1.77 × 10⁻² %` (scored); best: …' -> the scored value only; the alternatives stay in §3."""
+    return rel.split(" (scored)")[0]
+
+
+def _key_table(text: str) -> str:
+    """The key table up front (owner, 2026-12-07): one line per headline observable, read off the
+    rendered §3 tables so it can never quote a number they do not."""
+    t = _tables_by_heading(text)
+    rows = ["| Observable | Predicted $\\pm\\,\\sigma_{\\mathrm{pred}}$ | Prediction uncertainty $\\sigma_{\\mathrm{pred}}$/predicted | Measured $\\pm\\,\\sigma_{\\mathrm{exp}}$ | Measurement uncertainty $\\sigma_{\\mathrm{exp}}$/measured | Our relative error | Within the measurement error? | Status |",
+            "|---|---:|---:|---:|---:|---:|---|---|"]
+    for tab, pre, lab in _KEY_ROWS:
+        if tab not in t:
+            continue
+        hdr, body = t[tab]
+        r = next((x for x in body if x[0].startswith(pre)), None)
+        if r is None:
+            continue
+        g = lambda *s: (r[k] if (k := _col(hdr, *s)) is not None and k < len(r) else "—")
+        rel, pull = g("Relative error"), g("Pull")
+        st = _status_word(g("Status"))
+        sp = g("Prediction uncertainty")
+        cells = [lab, g('Predicted'), "not computed" if sp in ("—", "") else sp, g('Experimental'),
+                 g('Measurement uncertainty'), _scored(rel), _within(pull, rel), st]
+        rows.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
+    for tab, pre, lab, errc, fb in _KEY_AGG:
+        if tab not in t:
+            continue
+        hdr, body = t[tab]
+        r = next((x for x in body if x[0].startswith(pre)), None)
+        if r is None:
+            continue
+        k = _col(hdr, errc)
+        err = r[k] if k is not None else "—"
+        w = _col(hdr, "Within")
+        within = (f"no: {r[w].split('/')[0].strip(' `')} of {r[1].strip('`')} within 1σ" if w is not None else "no σ comparison (spread far above AME uncertainty)")
+        last = r[-1]
+        st = _status_word(last) if last.startswith("**[") else f"**Conditional**, see {_D2}"
+        rows.append(f"| {lab} | — | not computed | AME2020 | — | {err} | {within} | {st} |")
+    return "\n".join(rows)
 
 
 def _m(val: Any) -> mpf:
@@ -338,6 +731,231 @@ def _rel_to_repo(p: Path) -> str:
         return str(p)
 
 
+def _pct_s(x: Any) -> str:
+    """Relative error (decimal string or mpf) as a percent string, 2 significant figures."""
+    v = _m(x) * HUNDRED
+    return f"{_g(v, 2)}%"
+
+
+def _g(x: Any, sig: int = 3) -> str:
+    v = _m(x)
+    if abs(v) >= mpf(10) ** sig:
+        return str(int(nint(v)))
+    r = mp.nstr(v, sig, min_fixed=-6, max_fixed=sig + 3)
+    return r[:-2] if r.endswith(".0") else r
+
+
+def _ipct(x: Any) -> str:
+    return str(int(nint(_m(x) * HUNDRED)))
+
+
+def _e(x: Any, sig: int = 2) -> str:
+    return _fmt_sci(_m(x), sig)
+
+
+def _error_floor_block(ef: dict[str, Any]) -> str:
+    """Section 1b: what accuracy to expect, from the beta-error-floor witness."""
+    b = ef["bands"]
+    fn = b["A=1 free n"]
+    names = ["2-16", "17-56", "57-150", ">=151"]
+    lab = {"2-16": "Very low-$A$ ($2\\text{--}16$)", "17-56": "Low/mid-$A$ ($17\\text{--}56$)",
+           "57-150": "High-$A$ ($57\\text{--}150$)", ">=151": "Very high-$A$ ($\\ge 151$)"}
+    rows = []
+    for n in names:
+        r = b[n]
+        rows.append(
+            f"| {lab[n]} | `{r['N']}` | `{_g(r['amp_B_over_Q_med'])}` | "
+            f"`{_pct_s(r['F1_med'])}` (`{_pct_s(r['F1_p16'])}` to `{_pct_s(r['F1_p84'])}`) | "
+            f"`{_ipct(r['F1_below_1pct'])}%` | `{_e(r['F2_q0_med'])}` | "
+            f"`{_g(_m(r['req_binding_for_1pct_med'])*HUNDRED)}%` | `{_pct_s(r['model_err_med'])}` (`{r['N_model']}`) |"
+        )
+    al = ef["all"]
+    return rf"""## 1b. What Accuracy to Expect: Error Floors for Derived Formulas
+
+A derived formula cannot be shown more accurate than the data it is compared with, and a *difference* of large derived quantities magnifies any relative error in them. This section states, for each kind of derived quantity, the smallest spread a model could show **even if the theory were exact**. Measured values enter only as the comparison boundary, never as input to a derivation.
+
+**How a floor is built.** A model value carries three independent uncertainties. (1) The *calibration inputs* ($m_e$, $m_p/m_e$ through $q_0$): every energy is proportional to $m_e$, so an $m_e$ error moves all masses, binding energies and $Q$ together by the same fraction and is **not** magnified in a $Q$ value; the $q_0$ error is magnified by the amplification factor below. (2) The *experimental uncertainty of the comparison value* (AME2020), which is the resolution limit of any test. (3) The *amplification*: for a decay $Q = Q_n - \Delta B$ with $\Delta B = B(\text{{parent}}) - B(\text{{daughter}})$, a relative error $\epsilon$ in the binding energies $B$ appears in $Q$ as $\epsilon \cdot B/Q$.
+
+| Kind of derived quantity | Floor even if the theory is exact | Where the floor comes from | Reading |
+|---|---:|---|---|
+| Exact identities of the trace (Hecke, Markov, $q$-integer identities) | below `1e-50` | exact arithmetic | no empirical floor |
+| Dimensionless ratios built from $q_0$ | `{_e(ef['eps_q0'])}` times the sensitivity $s = d\ln O/d\ln q_0$ (`{ef['S_q0_assumed']}` assumed as an upper bound, so at most `{_e(_m(ef['eps_q0'])*ef['S_q0_assumed'], 1)}`) | propagated $m_p/m_e$ uncertainty (CODATA 2022) | far below every measured comparison |
+| Dimensional quantities in MeV | `{_e(ef['eps_me'], 3)}` (`{_g(_m(ef['eps_me'])*TEN_9, 3)} ppb`) | $m_e$ uncertainty (CODATA 2022), common to all energies | the floor of every mass row |
+| Free-neutron $Q_{{\beta^-}}$ ($782.347\;\mathrm{{keV}}$) | `{_e(fn['F1'], 3)}` (`{_g(_m(fn['F1'])*TEN_6, 3)} ppm`) | AME2020 uncertainty $0.0004\;\mathrm{{keV}}$ | the model's `+177 ppm` and `-486 ppm` cells are about `350` and `950` times this floor |
+| Nuclear $\beta^-$ $Q$ values, by mass band | table below | AME2020 uncertainty of $Q$, amplified binding errors | table below |
+
+**Nuclear $\beta^-$ decay, by mass band** (`{al['N']:,}` measured transitions with $Q > 10\;\mathrm{{keV}}$, exact fractions from AME2020). "Floor" is the median AME relative uncertainty of $Q$ (16th to 84th percentile in brackets): a model that is exactly right would still scatter about this much against the table. "Binding accuracy needed" is the relative accuracy of $B$ itself that a `1%` $Q$ requires, $1\% \cdot Q/B$. "Model error today" is the median $|\Delta Q|/Q$ of the production binding with the measured $Q_n$ (so only binding enters), with the number of transitions.
+
+| Mass band | $N$ | Amplification $B/Q$ (median) | Floor: AME resolution of $Q$ | Transitions resolved to `< 1%` | Floor from $q_0$ ($s = {ef['S_q0_assumed']}$) | Binding accuracy needed for `1%` in $Q$ | Model error today |
+|---|---:|---:|---:|---:|---:|---:|---:|
+{chr(10).join(rows)}
+
+**What to expect.**
+
+1. **Theory-limited spread of the beta-decay table: about `{_g(_m(al['F1_med'])*HUNDRED, 2)}%` median, and `{_ipct(al['F1_below_1pct'])}%` of transitions can be tested to better than `1%`.** If every derived $Q$ were exactly right, the median scatter against AME2020 would be this, rising from `{_g(_m(b['2-16']['F1_med'])*HUNDRED, 2)}%` for light nuclei to `{_g(_m(b['>=151']['F1_med'])*HUNDRED, 2)}%` for the heaviest bands, whose $Q$ values are measured least well.
+2. **The calibration inputs are not the limit.** The $q_0$ floor is $10^{{5}}$ to $10^{{7}}$ times smaller than the experimental floor in every band, and the $m_e$ floor cancels in $Q$. The beta-decay error the framework shows today is therefore model error, not calibration error: the share of the squared error that is irreducible is below `1e-5` in every band.
+3. **The price of the amplification is binding accuracy.** To reach the floor a derivation must get $B$ right to `{_g(_m(b['57-150']['req_binding_for_1pct_med'])*HUNDRED, 1)}%` (high-$A$ median) or better, against a present binding error of about `5%`. Each factor of ten in $B/Q$ costs a factor of ten in required binding accuracy, so heavier bands are harder, not easier.
+4. **One modelling choice sits near the floor.** $Q$ is a difference of atomic masses, so the change in electron binding energy between parent and daughter enters at about $34.3\,Z^{{1.39}}\;\mathrm{{eV}}$ (Thomas–Fermi estimate, comparison context only): median `{_g(_m(b['57-150']['F3_e_binding_med'])*HUNDRED, 2)}%` of $Q$ at high $A$ and `{_g(_m(b['>=151']['F3_e_binding_med'])*HUNDRED, 2)}%` at very high $A$. A model of nuclear masses that omits it cannot beat that level; it is a modelling term that can be added, not an irreducible floor.
+
+*Method and limits.* Witness: [`computations/probes/beta_error_floor/beta-error-floor.witness.json`](computations/probes/beta_error_floor/beta-error-floor.witness.json), preregistration beside it. The $q_0$ sensitivity bound $s$ is an assumption (not derived), stated in the table. The calibration era used is CODATA 2022 for $m_e$ and $m_p/m_e$ and AME2020 for the comparison values; a later evaluation lowers the floors above, the amplification factors do not change. The "Model error today" column uses the measured free-neutron $Q_n$ to isolate the binding part, so it differs from the composite rows of Table 3.4b, which use the model's own $Q_n$.
+"""
+
+
+_OBS_SOURCES = {
+    "m_e_MeV": ("CODATA 2022", "input"),
+    "m_mu_MeV": ("CODATA 2022", ""),
+    "m_p_MeV": ("CODATA 2022", "input"),
+    "m_n_MeV": ("CODATA 2022", ""),
+    "delta_m_np_MeV": ("CODATA 2022 ($m_n - m_p$)", ""),
+    "m_pi_pm_MeV": ("PDG 2024", "input"),
+    "mk_over_mpi": ("PDG 2024", ""),
+    "m_k_pm_MeV": ("PDG 2024", ""),
+    "alpha_em_inv_form_b": ("CODATA 2022", ""),
+    "alpha_em_inv_form_c_bloch_b3": ("CODATA 2022", ""),
+    "rydberg_form_b_eV": ("CODATA 2022", ""),
+    "rydberg_form_c_eV": ("CODATA 2022", ""),
+    "v_ew_GeV": ("PDG 2024 ($G_F$)", ""),
+    "q_beta_base_MeV": ("AME2020", ""),
+    "qbeta_3H_MeV": ("AME2020", ""),
+    "qbeta_14C_MeV": ("AME2020", ""),
+    "qbeta_60Co_MeV": ("AME2020", ""),
+    "qbeta_90Sr_MeV": ("AME2020", ""),
+    "qbeta_137Cs_MeV": ("AME2020", ""),
+    "qbeta_210Bi_MeV": ("AME2020", ""),
+    "theta_ch4_deg": ("as recorded in the witness", ""),
+    "theta_nh3_deg": ("as recorded in the witness", ""),
+    "theta_h2o_deg": ("as recorded in the witness", ""),
+    "theta_c2h4_deg": ("as recorded in the witness", ""),
+    "theta_co2_deg": ("as recorded in the witness", ""),
+    "theta_h2s_deg": ("as recorded in the witness", ""),
+    "L_h2o_kJmol": ("as recorded in the witness", ""),
+}
+_OBS_LABELS = {
+    "m_e_MeV": "Electron mass $m_e$", "m_mu_MeV": "Muon mass $m_\\mu$", "m_p_MeV": "Proton mass $m_p$",
+    "m_n_MeV": "Neutron mass $m_n$ (scored)", "delta_m_np_MeV": "$\\Delta m_{np}$ (scored)",
+    "m_pi_pm_MeV": "Charged-pion mass $m_{\\pi^\\pm}$", "mk_over_mpi": "$m_K/m_\\pi$", "m_k_pm_MeV": "Charged-kaon mass $m_{K^\\pm}$",
+    "alpha_em_inv_form_b": "$\\alpha_{\\mathrm{EM}}^{-1}$ Form B", "alpha_em_inv_form_c_bloch_b3": "$\\alpha_{\\mathrm{EM}}^{-1}$ Form C",
+    "rydberg_form_b_eV": "$R_\\infty h c$ Form B", "rydberg_form_c_eV": "$R_\\infty h c$ Form C", "v_ew_GeV": "Electroweak scale $v_{\\mathrm{weak}}$",
+    "q_beta_base_MeV": "Free-neutron $Q_{\\beta^-}$ (scored)", "qbeta_3H_MeV": "${}^3\\mathrm{H}$ $Q_{\\beta^-}$",
+    "qbeta_14C_MeV": "${}^{14}\\mathrm{C}$ $Q_{\\beta^-}$", "qbeta_60Co_MeV": "${}^{60}\\mathrm{Co}$ $Q_{\\beta^-}$",
+    "qbeta_90Sr_MeV": "${}^{90}\\mathrm{Sr}$ $Q_{\\beta^-}$", "qbeta_137Cs_MeV": "${}^{137}\\mathrm{Cs}$ $Q_{\\beta^-}$",
+    "qbeta_210Bi_MeV": "${}^{210}\\mathrm{Bi}$ $Q_{\\beta^-}$",
+    "theta_ch4_deg": "$\\theta(\\mathrm{CH_4})$", "theta_nh3_deg": "$\\theta(\\mathrm{NH_3})$", "theta_h2o_deg": "$\\theta(\\mathrm{H_2O})$",
+    "theta_c2h4_deg": "$\\theta(\\mathrm{C_2H_4})$", "theta_co2_deg": "$\\theta(\\mathrm{CO_2})$", "theta_h2s_deg": "$\\theta(\\mathrm{H_2S})$",
+    "L_h2o_kJmol": "Water latent heat $L_{\\mathrm{vap}}$",
+}
+
+
+def _shifted_consumer_rows(root: Path) -> tuple[list[str], list[str]]:
+    """Parse the committed outputs of the shifted-neutron-mass probe (comparison only)."""
+    txt = (root / "computations/probes/shifted_nucleon_mass/mass_beta_columns.out.txt").read_text()
+    mass_rows: list[str] = []
+    seen: dict[str, dict[str, tuple[str, str]]] = {}
+    for m in re.finditer(r"mass (\S+)\s+(scored|shifted)\s+n=(\d+) mean\|err\|=([\d.]+)% median=([\d.]+)%", txt):
+        seen.setdefault(m.group(1), {})[m.group(2)] = (m.group(4), m.group(5))
+    names = {"m_symbolic_MeV": "Rest mass, production ($m_{\\mathrm{symbolic}}$), 2542 nuclei",
+             "m_ruled_MeV": "Rest mass, ruled law without EM, 2542 nuclei"}
+    for k, v in seen.items():
+        if "scored" in v and "shifted" in v:
+            mass_rows.append(f"| {names.get(k, k)} | `{v['scored'][0]}%` / `{v['scored'][1]}%` | `{v['shifted'][0]}%` / `{v['shifted'][1]}%` |")
+    beta_rows: list[str] = []
+    bn = {"m_symbolic_MeV": "Composite $\\beta^-$ $Q$ (1009 AME2020), production $m_{\\mathrm{symbolic}}$",
+          "m_ruled_MeV": "Composite $\\beta^-$ $Q$, ruled law (Table 3.4b)",
+          "m_ruled_em_twist_MeV": "Composite $\\beta^-$ $Q$, ruled law with EM and twist"}
+    for m in re.finditer(r"^(m_\w+_MeV)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)", txt, re.M):
+        if m.group(1) in bn:
+            beta_rows.append(f"| {bn[m.group(1)]} | `{m.group(2)}%` / `{m.group(4)}%` | `{m.group(3)}%` / `{m.group(5)}%` |")
+    return mass_rows, beta_rows
+
+
+def _observational_target_block(root: Path, obs: dict[str, Any], ame: list[dict[str, Any]], ef: dict[str, Any],
+                                q_sc: mpf, o: mpf, gl_rel: str, es_rows: dict[str, Any]) -> str:
+    """Section 1c: two prediction columns (Derived, Conditional) beside the observational target error."""
+    rid_of = {"m_e_MeV": "m_e", "m_mu_MeV": "m_mu", "m_p_MeV": "m_p", "m_n_MeV": "m_n", "delta_m_np_MeV": "delta_m_np",
+              "m_pi_pm_MeV": "m_pi", "mk_over_mpi": "mk_over_mpi", "m_k_pm_MeV": "m_k",
+              "alpha_em_inv_form_b": "alpha_form_b", "alpha_em_inv_form_c_bloch_b3": "alpha_form_c",
+              "rydberg_form_b_eV": "rydberg_form_b", "rydberg_form_c_eV": "rydberg_form_c", "v_ew_GeV": "v_weak",
+              "q_beta_base_MeV": "q_beta_free_neutron"}
+    def relfloor(x: dict[str, Any]) -> mpf:
+        return _m(x["sigma_exp"]) / abs(_m(x["exp"]))
+    f = (1 + o) ** -2
+    q_v = q_sc * f
+    neutron_best = {"m_n_MeV": _m(obs["m_n_MeV"]["pred"]) - q_sc + q_v, "q_beta_base_MeV": q_v,
+                    "delta_m_np_MeV": _m(obs["delta_m_np_MeV"]["pred"]) - q_sc + q_v}
+    link = f"#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks"
+    rows: list[str] = []
+    for key, (src, tag) in _OBS_SOURCES.items():
+        x = obs[key]
+        fl = relfloor(x)
+        rid = rid_of.get(key)
+        er = es_rows.get(rid, {}) if rid else {}
+        st = er.get("status", "Unclassified")
+        if st == "Derived":
+            lk = f" [theorem]({er['basis']})" if er.get("basis") else " (no theorem link recorded)"
+        elif st == "Conditional":
+            cj = [f"[`{c['label']}`]({c['md']})" for c in er.get("conjectures", [])]
+            lk = " on " + ", ".join(cj) if cj else " (no paper conjecture link recorded)"
+        else:
+            lk = ""
+        if x.get("is_calibration_pin"):
+            cell_d, cell_c = "input", "input"
+        else:
+            e = abs(_m(x["rel_ppb"])) / TEN_9
+            val = f"`{_fmt_rel_human(e, signed=False)}`"
+            cell_d, cell_c = "—", "—"
+            if st == "Derived":
+                cell_d = val + lk
+            elif st == "Conditional":
+                cell_c = val + lk
+            else:
+                cell_c = f"{val} ({st}){lk}"
+            if key in neutron_best:
+                ev = es_rows.get("m_n_one_sided_vertex", {})
+                cjv = [f"[`{c['label']}`]({c['md']})" for c in ev.get("conjectures", [])]
+                lkv = " on " + ", ".join(cjv) if cjv else " (no paper conjecture link recorded)"
+                eb = abs(neutron_best[key] - _m(x["exp"])) / abs(_m(x["exp"]))
+                _NEUTRON_BEST[key] = (f"**`{_fmt_rel_human(eb, signed=False)}`** one-sided vertex $(1+o)^{{-2}}$ ([others]({link}))" + lkv)
+                cell_c = f"**`{_fmt_rel_human(eb, signed=False)}`** one-sided vertex $(1+o)^{{-2}}$ ([others]({link})){lkv}; scored `{_fmt_rel_human(e, signed=False)}`"
+        rows.append(f"| {_OBS_LABELS[key]} | {cell_d} | {cell_c} | `{_e(fl, 3)}` | {src} |")
+    b_rel, m_rel = [], []
+    for e in ame:
+        if e.get("binding_energy_estimated") or e.get("binding_energy_per_A_estimated") or not e.get("binding_energy_per_A_keV"):
+            continue
+        if int(e["A"]) < 2:
+            continue
+        b_rel.append(_m(e["binding_energy_per_A_unc_keV"]) / _m(e["binding_energy_per_A_keV"]))
+        if e.get("atomic_mass_unc_micro_u") is not None and not e.get("atomic_mass_estimated"):
+            m_rel.append(_m(e["atomic_mass_unc_micro_u"]) / _m(e["atomic_mass_micro_u"]))
+    b_med, m_med = _median(b_rel), _median(m_rel)
+    rows.append(f"| Binding energy $B$, nuclei $A \\ge 2$ (`{len(b_rel)}` measured), median | — | `5.43%` production ([other Conditional columns](#32-category-2--nuclear-binding-energy-bz-n)) | `{_e(b_med, 3)}` | AME2020 |")
+    rows.append(f"| Atomic mass, nuclei (`{len(m_rel)}` measured), median | — | `0.058%` production | `{_e(m_med, 3)}` | AME2020 |")
+    names = {"2-16": "Very low-$A$ ($2\\text{--}16$)", "17-56": "Low/mid-$A$ ($17\\text{--}56$)", "57-150": "High-$A$ ($57\\text{--}150$)", ">=151": "Very high-$A$ ($\\ge 151$)"}
+    for k, lab in names.items():
+        r = ef["bands"][k]
+        rows.append(f"| Composite $\\beta^-$ $Q$, {lab} (`{r['N']}`), median, measured $Q_n$ | — | `{_pct_s(r['model_err_med'])}` | `{_pct_s(r['F1_med'])}` | AME2020 |")
+    mass_rows, beta_rows = _shifted_consumer_rows(root)
+    return rf"""## 1c. Observational Target Error, Row by Row, and Conditional Improvements
+
+**Observational target.** For each compared row, the smallest relative error any model could show **even if the theory were exact** is the published uncertainty of the experimental value, $\sigma_{{\mathrm{{exp}}}}/|O_{{\mathrm{{exp}}}}|$. A row whose error is within a few times this target is limited by measurement; a row far above it is limited by the model. Calibration inputs add a second, smaller limit (Section 1: `3.13e-10` for MeV quantities from $m_e$, at most `8.3e-12` for dimensionless ones from $q_0$). All values are comparison-boundary quantities; none enters a derivation or a proof.
+
+| Row | Derived: error and main theorem | Conditional: error and conjecture (best or default; others linked) | Observational target error ($\sigma_{{\mathrm{{exp}}}}/O$) | Source of the target |
+|---|---:|---:|---:|---|
+{chr(10).join(rows)}
+
+*Rows with no observational target error.* Rows whose comparison is an exact identity (the charge $Q$, $\Gamma_p = 0$), a sign, a count or a qualitative criterion (BBN gaps, fusion signs, scattering-length signs, ${{}}^1S_0$ flip, VSEPR bond-count criteria, rank and multiplet structure) have no experimental interval to set against: the target is `0` for the exact ones and undefined for the qualitative ones. Rows whose experimental value is itself a model output or carries no recorded uncertainty in the witness (Seifert and Chern–Simons $\alpha^{{-1}}$, $\tau_n$, $g_A^{{(0)}}$, $|V_{{ud}}|$, $|V_{{us}}|$, the $\mu_p/\mu_n$ moments, $\alpha$-decay half-lives, the WKB and fusion rows, $\Gamma({{}}^8\mathrm{{Be}})$) are not in the table: their $\sigma_{{\mathrm{{exp}}}}$ is not carried in the scorecard witnesses, and adding them needs those witnesses extended, not a number typed here.
+
+**What the Conditional neutron improvement does and does not move.** The one-sided weak-vertex factor $(1+o)^{{-2}}$, $o = \tanh\ln q_0 = {_fmt_fixed(o, 6)}$, multiplies the free-neutron $Q$ only. It is Conditional on `conj:one-sided-vertex-normalisation` (exponent 2 and the replace-the-average step are not derived; selected after a first null, so a selection flag), never Derived. Its effect on the consumers, from the committed comparison run (scored / Conditional, mean and median error):
+
+| Consumer | Scored (mean / median) | With the Conditional neutron (mean / median) |
+|---|---:|---:|
+{chr(10).join(mass_rows)}
+{chr(10).join(beta_rows)}
+| Binding energy $B_{{\mathrm{{pred}}}}$, 2542 nuclei | `6.107%` mean | `6.107%` mean (byte-identical: $B$ does not use $m_n$) |
+
+Reading: the factor repairs the neutron rest mass (`+177 ppm` to `-4.5 ppm`) and with it every absolute nuclear mass, about `0.010` points of mean error; it does **not** change the binding error at all. For the composite $\beta^-$ $Q$ of nuclei it shifts every transition by the same `0.170 MeV`, which is `1.1%`, `2.0%`, `3.3%` and `8.7%` of the median $Q$ in the four mass bands (from the $Q_n/Q$ ratios of Section 1b), against model errors of `71%` to `301%`; the median ruled-law error rises from `82.0%` to `84.6%` while the mean falls, because the composite error is a binding difference. Comparison run and consumers: [`computations/probes/shifted_nucleon_mass/`](computations/probes/shifted_nucleon_mass/), [audit](docs/audits/2026-12-06-shifted-nucleon-mass-consumers.md); the weak-vertex candidates and their backups are in Table 3.4a.
+
+"""
+
 def render_scorecard(root: Path) -> tuple[str, list[str]]:
     """Render ACCURACY.md only (kept for callers that need the scorecard alone)."""
     scorecard, _dashboard, errors = render_all(root)
@@ -400,6 +1018,23 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     cc = loaded["computations/charge-coulomb-tn3he-derived.witness.json"]["data"]
     mn = loaded["computations/mirror-nuclei-coulomb-systematics.witness.json"]["data"]
     r5 = loaded["computations/probes/coulomb_cell_radius_routes/coulomb-cell-radius-routes.witness.json"]["data"]["mirror_systematics_at_R5"]
+    ss_rows = loaded["computations/probes/coulomb_lattice_strand_sum/lattice-strand-sum.witness.json"]["rows"]
+    ss_err = [_m(r["err"]["D2/a_half"]) for r in ss_rows]
+    ss_by = {r["pair"]: _m(r["err"]["D2/a_half"]) for r in ss_rows}
+    ss_med = _median([abs(e) for e in ss_err])
+    ss_mean = _mean(ss_err)
+    ss_heavy = [e for r, e in zip(ss_rows, ss_err) if int(r["A"]) >= 23]
+    # Owner card 2026-12-07 01:03Z ("Do both: column and trend probes"): the site sum on every measured
+    # T = 1/2 mirror pair (issue #12608, preregistered), Conditional comparison column; production unchanged.
+    _sa = loaded["computations/probes/coulomb_site_sum_all_mirror/site-sum-all-mirror.witness.json"]
+    _sa = _sa.get("data", _sa)
+    sa_rows = _sa["rows"]
+    sa_med = _m(_sa["median_abs_err_A7plus"]["S_half"])
+    sa_med_prod = _m(_sa["median_abs_err_A7plus"]["P"])
+    sa_med_sph = _m(_sa["median_abs_err_A7plus"]["S_half_sphere_density"])
+    sa_rho = _m(_sa["spearman_err_vs_A_A11plus"]["S_half"])
+    sa_19 = [_m(r["err"]["S_half"]) for r in sa_rows if int(r["A"]) >= 19]
+    sa_amax = max(int(r["A"]) for r in sa_rows)
     bd_top = loaded["computations/beta-decay-from-q.witness.json"]
     bd = bd_top.get("data", bd_top)
     ad = loaded["computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json"]["data"]
@@ -420,6 +1055,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     wfcc = loaded["computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json"]["data"]
     pl = loaded["computations/pauli-ladder-conditional.witness.json"]["data"]
     cbeta_prod = loaded["computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json"]["data"]
+    cbeta_cas = loaded["computations/probes/composite_beta_error_split/composite-beta-error-split-B_3d_cas_MeV.witness.json"]["data"]
+    slope_cas = loaded["computations/probes/beta_difference_scaling/beta-difference-slope-cas.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -467,8 +1104,28 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             out += f" (no paper conjecture yet for {r['conjecture_missing']})"
         return out
 
+    # A row says which other rows it is built on (owner, 2026-12-05: "If something is conditional on
+    # another entry in a table it should say so"). The edges are DEPENDS_ON in the epistemic-status
+    # witness; one that was inferred and not read off the row's basis says "presumed".
+    def _dep_names(rid: str, link) -> list[str]:
+        out = []
+        for d in es_rows.get(rid, {}).get("depends_on", []):
+            nm = es_rows.get(d["row"], {}).get("name", d["row"])
+            out.append(link(d["row"], nm) + ("" if d["verified"] else " (presumed)"))
+        return out
+
+    def _deps_md(rid: str) -> str:
+        names = _dep_names(rid, lambda r, n: n)
+        return ("; depends on rows: " + ", ".join(names)) if names else ""
+
+    def _derived_md(rid: str) -> str:
+        r = es_rows.get(rid, {})
+        if r.get("status") != "Derived" or not r.get("basis"):
+            return ""
+        return f" via [main theorem or derivation]({r['basis']})"
+
     def _st(rid: str) -> str:
-        return f"**[{_status(rid)}]({gl_rel})**{_conj_md(rid)}"
+        return f"**[{_status(rid)}]({gl_rel})**{_derived_md(rid)}{_conj_md(rid)}{_deps_md(rid)}"
 
     def _ag(rid: str | None, pull: Any) -> str:
         a = _agreement(rid, pull)
@@ -476,6 +1133,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     anc = ma["anchors"]
     obs = ma["observables"]
+    # Free-neutron Q_beta factor exp/pred, read from the witness (bean qou-v3oz / qou-ewhv).
+    _qb = obs["q_beta_base_MeV"]
+    qbeta_gap = _m(_qb["exp"]) / _m(_qb["pred"])
+    qbeta_gap_str = _fmt_fixed(qbeta_gap, 3)
+    qbeta_rel_pct = (_m(_qb["pred"]) / _m(_qb["exp"]) - 1) * HUNDRED
+    # Per-state classical value is 2 m_e (QBetaGapClassicalLocalization.classical_value_sector_normalised;
+    # owner 2026-12-05 "Per-state, divide by 3"). The Markov [2]^3 reading had 3/4 m_e.
+    qbeta_classical = _m(_qb["exp"]) / (mpf(2) * _m(anc["m_e_MeV"]))
     po_by_obs = {r["obs"]: r for r in po["rows"]}
 
     # ── Section 1: Calibration baseline & precision floors ────────────────────
@@ -562,6 +1227,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     m_p_sig = _m(obs["m_p_MeV"]["sigma_exp"])
     m_n_exp = _m(obs["m_n_MeV"]["exp"])
     m_n_sig = _m(obs["m_n_MeV"]["sigma_exp"])
+    _dn_mev = _m(obs["m_n_MeV"]["pred"]) - m_n_exp  # constituent neutron offset (pred - exp), MeV
+    _dp_mev = _m(obs["m_p_MeV"]["pred"]) - m_p_exp
+    _mn_ppm_txt = _fmt_fixed(_m(obs["m_n_MeV"]["rel_ppb"]) / TEN_3, 1, signed=True)
 
     nuclide_records: list[dict[str, Any]] = []
     for e in ame:
@@ -630,6 +1298,56 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             + (", ".join(f"`{c['lean_ref'].removeprefix('qou:')}`" for c in _cj) or "—") + " | "
             + (_r.get("conjecture_missing") or "—") + " |"
         )
+    # Mass and binding conditionals (owner, 2026-12-07): every mass and binding row with its status,
+    # the conjectures of 2b and the inventory items it also rests on; then the items themselves.
+    _inv = loaded["computations/scorecard-epistemic-status.witness.json"]["data"].get("mass_binding_inventory", {})
+    _inv_items = _inv.get("items", {})
+    _inv_used: dict[str, list[str]] = {}
+    mb_row_rows: list[str] = []
+    for _rid in _inv.get("rows", []):
+        _r = es_rows[_rid]
+        _cj = _r.get("conjectures", [])
+        _ids = _r.get("rests_on", [])
+        for _i in _ids:
+            _inv_used.setdefault(_i, []).append(_rid)
+        mb_row_rows.append(
+            f"| `{_rid}` | {_r['status']} | "
+            + (", ".join(f"`{c['label']}`" for c in _cj) or "—") + " | "
+            + ("; ".join(f"{_i} {_inv_items[_i]['item'].split(':')[0]}" for _i in _ids) or "—") + " |"
+        )
+    mb_item_rows: list[str] = [
+        f"| {_i} | {_it['item']} | {_it['where']} | {_it['status']} | "
+        + (", ".join(f"`{x}`" for x in _inv_used.get(_i, [])) or "none scored") + " |"
+        for _i, _it in _inv_items.items()
+    ]
+    # Row dependency ledger: every row that depends on another or is depended on. The paper copy
+    # defines each row's plain name as a glossary term (slug row-<id>) so the dashboard's
+    # "depends on rows" cells link to it; ACCURACY.md prints the same table with plain names.
+    _dep_rids: list[str] = []
+    for _rid, _r in es_rows.items():
+        if _r.get("depends_on"):
+            _dep_rids.append(_rid)
+            for _d in _r["depends_on"]:
+                if _d["row"] not in _dep_rids:
+                    _dep_rids.append(_d["row"])
+
+    def _ledger(paper: bool) -> str:
+        rows_ = []
+        for _rid in _dep_rids:
+            _r = es_rows[_rid]
+            nm = _r.get("name", _rid)
+            first = f":defterm[{nm}]{{#row-{_rid.replace('_','-')}}}" if paper else nm
+            parts = []
+            for _d in _r.get("depends_on", []):
+                dn = es_rows[_d["row"]].get("name", _d["row"])
+                dl = f":refterm[{dn}]{{#row-{_d['row'].replace('_','-')}}}" if paper else dn
+                parts.append(f"{dl} ({_d['note']}{'' if _d['verified'] else '; presumed, not read off the basis'})")
+            rows_.append(f"| {first} | `{_rid}` | {_r['status']} | " + ("; ".join(parts) or "no other row") + " |")
+        return "\n".join(rows_)
+
+    _DEP_SLUGS[:] = ["row-"+r.replace("_","-") for r in _dep_rids]
+    dep_ledger_md = _ledger(False)
+    dep_ledger_paper = _ledger(True)
     plb = pl["binding"]
     binding_band_rows.append(
         f"| Pauli-ladder variant: $B_{{\\mathrm{{pred}}}}$ minus the two-species ladder energy at $d = 8\\varepsilon_F/(3A)$ "
@@ -691,10 +1409,89 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     w6 = loaded["computations/probes/extensive_term_contact/w6-reading.witness.json"]["data"]
     w6_n = int(w6["count"])
     binding_3d_band_rows.append(
-        f"| W6 reading: bonds on one fundamental port, $\\mathrm{{cap}}=\\min(1, 6/\\deg)$ (all $A \\ge 2$) | `{w6_n}` | — | — | "
+        f"| W6 reading (**backup**, retired 2026-12-04; not scored): bonds on one fundamental port, $\\mathrm{{cap}}=\\min(1, 6/\\deg)$ (all $A \\ge 2$) | `{w6_n}` | — | — | "
         f"`{_fmt_fixed(_m(w6['mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(w6['median_abs_pct']), 2)}%` (`{int(w6['within_10pct'])}/{w6_n}` $\\le 10\\%$; "
         f"signed `{_fmt_fixed(_m(w6['signed_pct_2-16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(w6['signed_pct_151-400']), 1, signed=True)}%` $A > 150$) | "
         f"`{_fmt_ppq(_m(w6['median_abs_pct']) / HUNDRED)}` | {_st('binding_w6_fundamental_port')} |"
+    )
+    mr = loaded["computations/probes/strong_deficit_port_cap/min-rule-simplex-cap.witness.json"]["data"]
+    mr_n = int(mr["count"])
+    binding_3d_band_rows.append(
+        f"| Per-nucleon port budget: every simplex on the min of its vertex caps (all $A \\ge 2$; corpus Coulomb; production on the same Coulomb `{_fmt_fixed(_m(mr['production_same_coulomb_mean_abs_pct']), 2)}%`) | `{mr_n}` | — | — | "
+        f"`{_fmt_fixed(_m(mr['mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(mr['median_abs_pct']), 2)}%` "
+        f"(signed `{_fmt_fixed(_m(mr['signed_pct_2-16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(mr['signed_pct_151-400']), 1, signed=True)}%` $A > 150$) | "
+        f"`{_fmt_ppq(_m(mr['median_abs_pct']) / HUNDRED)}` | {_st('binding_min_port_budget')} |"
+    )
+    cb_w = loaded["computations/probes/contact_dependent_budget/contact-dependent-budget.witness.json"]
+    cb = cb_w["data"]["R-b s=1/2"]
+    cb_prod = cb_w["data"]["production"]
+    cb_n = len(cb_w["per_nucleus_Rb_half"]["rows"])
+    binding_3d_band_rows.append(
+        f"| Contact budget (route A, R-b): bonds keep share $1/2$ at every contact, cells keep the production cap (all $A \\ge 2$) | `{cb_n}` | — | — | "
+        f"`{_fmt_fixed(_m(cb['T2_mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(cb['T2_median_abs_pct']), 2)}%` "
+        f"(production on the same set `{_fmt_fixed(_m(cb_prod['T2_mean_abs_pct']), 2)}%`; "
+        f"signed `{_fmt_fixed(_m(cb['signed_pct_2-16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(cb['signed_pct_151-400']), 1, signed=True)}%` $A > 150$; "
+        f"flat remainder above $A=16$ is the open pair-weight scale) | "
+        f"`{_fmt_ppq(_m(cb['T2_median_abs_pct']) / HUNDRED)}` | {_st('binding_contact_budget')} |"
+    )
+
+    od_w = loaded["computations/probes/one_density_three_radii/one-density-three-radii.witness.json"]
+    od, od_p = od_w["variants"]["V5_one_density_site_sum"], od_w["variants"]["V0_production"]
+    od_b = od["binding_production_row_signed_mean_pct_by_band"]
+    binding_3d_band_rows.append(
+        f"| One density: Coulomb (site sum), shell term and Pauli ladder all read the FCC core folded with the Yukawa range $\\bar\\lambda_\\pi/2$ (all $A \\ge 2$; production strong part; production on the same set `{_fmt_fixed(_m(od_p['binding_production_row_mean_abs_pct']), 2)}%`; mirror pairs `{_fmt_fixed(_m(od['mirror_median_abs_pct']), 2)}%` against `{_fmt_fixed(_m(od_p['mirror_median_abs_pct']), 2)}%`) | `{int(od_w['sets']['binding'])}` | — | — | "
+        f"`{_fmt_fixed(_m(od['binding_production_row_mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(od['binding_production_row_median_abs_pct']), 2)}%` "
+        f"(signed `{_fmt_fixed(_m(od_b['A_2_to_16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(od_b['A_151_plus']), 1, signed=True)}%` $A > 150$; "
+        f"the production strong part is short by about $0.4\\,E_C$, which the three-coefficient row hides; comparison column, production unchanged) | "
+        f"`{_fmt_ppq(_m(od['binding_production_row_median_abs_pct']) / HUNDRED)}` | {_st('binding_one_density')} |"
+    )
+
+    oo_w = loaded["computations/probes/octahedral_cells/one-density-octahedral-row.witness.json"]
+    oo, oo_b5 = oo_w["variants"]["V5_plus_octahedra"], oo_w["variants"]["V5_one_density"]
+    oo_b = oo["signed_mean_pct_by_band"]
+    binding_3d_band_rows.append(
+        f"| One density plus octahedral cells: the one-density row above, and every complete octahedron of the FCC complex carries $b\\,\\rho_{{q,1}}^4$ times its capped vertex weight (no parameter; owner card 2026-12-07 \"Both, as Conditional rows\"; one-density row on the same set `{_fmt_fixed(_m(oo_b5['mean_abs_pct']), 2)}%`; production unchanged) | `{int(oo_w['sets']['binding'])}` | — | — | "
+        f"`{_fmt_fixed(_m(oo['mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(oo['median_abs_pct']), 2)}%` (`{_fmt_fixed(_m(oo['weighted_abs_pct']), 2)}%` weighted; "
+        f"signed `{_fmt_fixed(_m(oo_b['A_2_to_16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(oo_b['A_151_plus']), 1, signed=True)}%` $A > 150$) | "
+        f"`{_fmt_ppq(_m(oo['median_abs_pct']) / HUNDRED)}` | {_st('binding_one_density_octahedral')} |"
+    )
+    ot = oo_w["variants"]["V5_TF_edges_plus_octahedra"]
+    ot_b = ot["signed_mean_pct_by_band"]
+    binding_3d_band_rows.append(
+        f"| One density plus octahedral cells, TF edges: the row above with each edge share $(q^2/[2]_q)^{{1-\\varphi}}(1/2)^{{\\varphi}}$, $\\varphi$ the fraction of the dihedral angle $2\\pi$ around the edge filled by present cells (no parameter; owner card 2026-12-07 \"Add TF as a second row\"; production edges `{_fmt_fixed(_m(oo['mean_abs_pct']), 2)}%`; production unchanged) | `{int(oo_w['sets']['binding'])}` | — | — | "
+        f"`{_fmt_fixed(_m(ot['mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(ot['median_abs_pct']), 2)}%` (`{_fmt_fixed(_m(ot['weighted_abs_pct']), 2)}%` weighted; "
+        f"signed `{_fmt_fixed(_m(ot_b['A_2_to_16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(ot_b['A_151_plus']), 1, signed=True)}%` $A > 150$) | "
+        f"`{_fmt_ppq(_m(ot['median_abs_pct']) / HUNDRED)}` | {_st('binding_one_density_octahedral_tf')} |"
+    )
+
+    le_w = loaded["computations/probes/ladder_plus_edge_share/ladder-plus-edge-share.witness.json"]
+    # Domain A >= 4 (owner card 2026-12-07 01:36Z): the ladder's 1/A odd-odd step is untested at A <= 3 (PRs 12659, 12670).
+    le, le_e, le_p = le_w["LE|all A>=4"], le_w["E|all A>=4"], le_w["P|all A>=4"]
+    le_l, le_ln = le_w["LE|light 4<=A<=20"], le_w["E|light 4<=A<=20"]
+    le_a2 = le_w["LE|all"]
+    binding_3d_band_rows.append(
+        f"| Ladder plus edge share: bond share (Markov parameter to the triangle-per-edge power) and the Pauli-ladder energy (domain $A \\ge 4$: the ladder step is untested at $A \\le 3$, where it gives ²H `+23.3` MeV; all $A \\ge 2$ gives `{_fmt_fixed(_m(le_a2['mean_abs_pct']), 2)}%`; corpus Coulomb at its default cell; production on the same set `{_fmt_fixed(_m(le_p['mean_abs_pct']), 2)}%`, edge share alone `{_fmt_fixed(_m(le_e['mean_abs_pct']), 2)}%`) | `{int(le['n'])}` | — | — | "
+        f"`{_fmt_fixed(_m(le['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(le['weighted_abs_pct']), 2)}%` weighted "
+        f"(light $4 \\le A \\le 20$ `{_fmt_fixed(_m(le_l['mean_abs_pct']), 1)}%` from `{_fmt_fixed(_m(le_ln['mean_abs_pct']), 1)}%`) | "
+        f"`{_fmt_ppq(_m(le['mean_abs_pct']) / HUNDRED)}` | {_st('binding_pauli_ladder_edge_share')} |"
+    )
+
+    oc_w = loaded["computations/probes/ladder_plus_one_cell_edge_share/ladder-plus-one-cell-edge-share.witness.json"]
+    oc, oc_p, oc_l, oc_pl = oc_w["L1|all"], oc_w["P|all"], oc_w["L1|light A<=20"], oc_w["P|light A<=20"]
+    binding_3d_band_rows.append(
+        f"| One-cell edge share: bond share the Markov parameter on edges in at most one tetrahedron and $1/2$ on the others, no ladder (all $A \\ge 2$; corpus Coulomb at its default cell; shell term fixed per nucleus; production on the same set `{_fmt_fixed(_m(oc_p['mean_abs_pct']), 2)}%`) | `{int(oc['n'])}` | — | — | "
+        f"`{_fmt_fixed(_m(oc['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(oc['weighted_abs_pct']), 2)}%` weighted "
+        f"(light $A \\le 20$ `{_fmt_fixed(_m(oc_l['mean_abs_pct']), 1)}%` from `{_fmt_fixed(_m(oc_pl['mean_abs_pct']), 1)}%`; with the Pauli ladder added the same share gives `{_fmt_fixed(_m(oc_w['L1E|all']['mean_abs_pct']), 2)}%`) | "
+        f"`{_fmt_ppq(_m(oc['mean_abs_pct']) / HUNDRED)}` | {_st('binding_one_cell_edge_share')} |"
+    )
+
+    um_w = loaded["computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json"]["arms"]
+    um, um_l1, um_lt = um_w["U_sqrt2"]["all"], um_w["L1"]["all"], um_w["U_sqrt2"]["light A<=20"]
+    binding_3d_band_rows.append(
+        f"| Unknown-mechanism bulk share: bond share the Markov parameter on edges in at most one tetrahedron and the Markov parameter to the power $\\sqrt{{2}}$ on the others (equal to $1/2$ to `0.032%`), no ladder (all $A \\ge 2$; same set and conventions as the one-cell row, which gives `{_fmt_fixed(_m(um_l1['mean_abs_pct']), 2)}%`) | `{int(um['n'])}` | — | — | "
+        f"`{_fmt_fixed(_m(um['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(um['weighted_abs_pct']), 2)}%` weighted "
+        f"(light $A \\le 20$ `{_fmt_fixed(_m(um_lt['mean_abs_pct']), 1)}%`; the change from the one-cell row is arithmetic, not evidence) | "
+        f"`{_fmt_ppq(_m(um['mean_abs_pct']) / HUNDRED)}` | {_st('binding_edge_share_unknown_mechanism')} |"
     )
 
     binding_3d_bench_rows: list[str] = []
@@ -770,11 +1567,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}: canonical post-$\\tau$ module trace $\\operatorname{{tr}}_R$ on $\\operatorname{{End}}_R(\\tau(V)^{{\\otimes 3}})$ ([Koide fibre generation weight](folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md), `QOU.StandardModel.OpenStrandTraceUniqueness.tracial_eq_smul_trace`) with proved $\\dim\\tau(V) = 2$ and rational emergent unitarity forces $Q = 2/3$ identically at every $q$; welded to $(m_e, m_\\mu^{{\\mathrm{{QOU}}}})$ at proton-pinned $q_0$ (resolvent `R2a`; measured-$m_\\mu$ resolvent `R1` shows the same `{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm` Koide residual; `docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md`) |"
         ),
         _elem_row("Charged pion $m_{\\pi^\\pm}$", "m_pi_pm_MeV", None, _st("m_pi") + ": calibration input 3", rid="m_pi"),
-        _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`); conditional on the $q_0$ pin identity (owner 2026-12-04, `docs/audits/2026-12-04-gg-gap-q0-pin.md`)", rid="mk_over_mpi"),
+        _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`)", rid="mk_over_mpi"),
         _elem_row("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", None, _st("m_k") + " (dependent row, not an independent test: $m_K/m_\\pi$ times the $m_\\pi$ pin, same error; `< 0.002σ`)", rid="m_k"),
-        _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input 2 ($q_0$ pin, through the **asserted identity** $m_p/m_e = a\\,(\\operatorname{Vol}(4_1)/\\hbar_q^2)\\,\\lvert\\mathrm{tr}_M(\\beta_{\\mathrm{Bor}})\\rvert\\,q^{k}[3]_q! - c$; $a = 2$ and $k = -3$ are rulings, $c = 12$ is a fit; owner 2026-12-04, `docs/audits/2026-12-04-gg-gap-q0-pin.md`)", rid="m_p"),
-        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); unit $E_0$ in convention U-1, a Reading; **calibration cross-check**, fails $\\times 2.404$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="m_n"),
-        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); unit $E_0$ in convention U-1, a Reading; **calibration cross-check**, fails $\\times 2.404$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="delta_m_np"),
+        _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input 2 ($q_0$ pin)", rid="m_p"),
+        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); unit $E_0$ in convention U-1, a Reading; **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); per-state normalisation $([2]_q^3/3)\\,\\lvert\\operatorname{tr} V^3\\rvert$ (owner 2026-12-05)", rid="m_n"),
+        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); unit $E_0$ in convention U-1, a Reading; **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); per-state normalisation $([2]_q^3/3)\\,\\lvert\\operatorname{tr} V^3\\rvert$ (owner 2026-12-05)", rid="delta_m_np"),
     ]
 
     # ── Representative nuclide benchmarks (3.1c) ──────────────────────────────
@@ -912,7 +1709,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"${{}}^2\\mathrm{{H}}$ `{_fmt_fixed(v2, 4)}`, ${{}}^4\\mathrm{{He}}$ `{_fmt_fixed(v4, 4)}` MeV"
         for u, (v2, v4) in cf_alt.items())
     cf_unit_tex = {"Q_beta(n)": "$Q_\\beta(n) = m_n - m_p - m_e$", "E0_tower": "tower $E_0$",
-                   "U1_me_over_f": "the energy unit $U = m_e/f$, $f = q^2(q^2-1)/(q^4+1)$, tower-summed"}[cf_unit]
+                   "U1_me_over_f": "$m_e/f$ ($= E_0$ tower)"}[cf_unit]
 
     fewbody_rows = [
         (
@@ -936,7 +1733,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(ruled_r4, 3)}` (`{_fmt_fixed((ruled_r4 - ame_r4) / ame_r4 * HUNDRED, 2, signed=True)}%`) |"
         ),
         (
-            f"| Derived colour-fidelity tower (provisional; γγ $V^3$ bonds, $p=n$ cell) | "
+            f"| Derived colour-fidelity tower (**backup**, retired 2026-12-04; not scored; γγ $V^3$ bonds, $p=n$ cell) | "
             f"{_fb_cell(b2_cf, b2_ame)} | {_fb_cell(b3_cf, b3h_ame)} | "
             f"{_fb_cell(b3_cf, b3he_ame)} | {_fb_cell(b4_cf, b4_ame)} | "
             f"`{_fmt_fixed(cf_r3, 3)}` (`{_fmt_fixed((cf_r3 - ame_r3h) / ame_r3h * HUNDRED, 2, signed=True)}%`, `3H`) | "
@@ -1000,6 +1797,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     wf_3he_cont_pull = _m(wf_3b["coulomb_3He_3H_thomson_continuum_blob_pull_sigma"])
     wf_3he_wat = _m(wf_3b["coulomb_3He_3H_thomson_watson_blob_MeV"])
     wf_3he_wat_rel = _m(wf_3b["coulomb_3He_3H_thomson_watson_blob_rel_err"])
+    # PR #10883 reworked as Conditional (owner card 2026-12-07): FCC discrete Poisson Coulomb at grid step
+    # lambda_bar_pi, read from the nine-strand witness (value s (G(0) - 1), Watson origin constant).
+    _tri_k = loaded["computations/qbeta/qbeta-nine-strand-stinespring-volume.witness.json"]
+    _tri_k = _tri_k.get("data", _tri_k)["section6_fifteen_strand_tritium_mirror_doublet_bridge"]["kinematic_reduction_check_keV"]
+    fp_3he = _m(_tri_k["Delta_E_Coul_FccDiscretePoisson_lambda_pi_MeV"])
+    fp_3he_rel = fp_3he / wf_3he_ame - mpf(1)
+    fp_3he_pull = (fp_3he - wf_3he_ame) / _m(wf_3b["coulomb_3He_3H_AME2020_unc_MeV"])
     wf_dd_ame = _m(wf_3b["dd_mirror_split_AME2020_MeV"])
     wf_dd_unc = _m(wf_3b["dd_mirror_split_AME2020_unc_MeV"])
     wf_dd_cont_rel = _m(wf_3b["dd_mirror_split_thomson_continuum_blob_rel_err"])
@@ -1022,13 +1826,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Schwinger Form B, 4-topology) | `{_fmt_fixed(_m(alpha_fb['pred']), 9)}` | "
             f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_fb_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(alpha_fb_ppb / TEN_9)}` | `{_fmt_fixed(alpha_fb_pull, 2, signed=True)}σ` | "
-            f"{_st('alpha_form_b')} on the additive form $1/\\alpha = q[9]_q[10]_q + 2/(3\\pi) + \\alpha H(1 - h^2\\alpha)$, $H = [2]_q/(8\\pi)$, $h = q - q^{{-1}}$, with the $[10]_q$ tree coefficient and the $H$ normalisation; $2/(3\\pi)$ and the 4-topology vertex-pair scalar $-h^2$ (`barOdd_eq`) are proved, its use as the $\\alpha^2$ coefficient is the 2026-11-28 bar-odd ruling, and `ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass` no longer gate it (`docs/audits/2026-11-28-form-b-alpha-premise-status.md`); conditional on the $q_0$ pin identity (owner 2026-12-04, `docs/audits/2026-12-04-gg-gap-q0-pin.md`) |"
+            f"{_st('alpha_form_b')} on the additive form $1/\\alpha = q[9]_q[10]_q + 2/(3\\pi) + \\alpha H(1 - h^2\\alpha)$, $H = [2]_q/(8\\pi)$, $h = q - q^{{-1}}$, with the $[10]_q$ tree coefficient and the $H$ normalisation; $2/(3\\pi)$ and the 4-topology vertex-pair scalar $-h^2$ (`barOdd_eq`) are proved, its use as the $\\alpha^2$ coefficient is the 2026-11-28 bar-odd ruling, and `ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass` no longer gate it (`docs/audits/2026-11-28-form-b-alpha-premise-status.md`) |"
         ),
         (
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (2-loop Bloch-$B_3$ Form C) | `{_fmt_fixed(_m(alpha_fc['pred']), 9)}` | "
             f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_fc_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(alpha_fc_ppb / TEN_9)}` | **`{_fmt_fixed(alpha_fc_pull, 2, signed=True)}σ`** | "
-            f"{_st('alpha_form_c')}: two-loop Bloch-$B_3(\\mathbb{{C}})$ trilogarithm defect (within $1\\sigma_{{\\mathrm{{exp}}}}$!); conditional on the $q_0$ pin identity (owner 2026-12-04, `docs/audits/2026-12-04-gg-gap-q0-pin.md`) |"
+            f"{_st('alpha_form_c')}: two-loop Bloch-$B_3(\\mathbb{{C}})$ trilogarithm defect (within $1\\sigma_{{\\mathrm{{exp}}}}$!) |"
         ),
         (
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ ($8\\times 8$ Seifert $\\kappa_{{\\mathrm{{Seifert}}}}$) | `{_fmt_fixed(_m(alpha_seif['pred']), 9)}` | "
@@ -1065,6 +1869,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_ppq(wf_3he_cont_rel)}` | `{_fmt_fixed(wf_3he_cont_pull, 1, signed=True)}σ` | {_st('coulomb_3h_3he_watson_fcc')}: zero-fit $d_{{\\mathrm{{Bor}}}} = 8 G_q \\hbar c / m_p = {_fmt_fixed(wf_dbor, 4)}\\;\\mathrm{{fm}}$ + $q_0^{{-2}}$ annular blob (`WatsonFccThomsonBlobCoulombClass`) |"
         ),
         (
+            f"| FCC discrete-Poisson ${{}}^3\\mathrm{{He}}\\text{{--}}{{}}^3\\mathrm{{H}}$ Coulomb (grid step $\\bar\\lambda_\\pi$) | `{_fmt_fixed(fp_3he, 4)} MeV` | "
+            f"`{_fmt_fixed(wf_3he_ame, 4)} MeV` | `{_fmt_fixed(fp_3he_rel * HUNDRED, 2, signed=True)}%` | "
+            f"`{_fmt_ppq(fp_3he_rel)}` | `{_fmt_fixed(fp_3he_pull, 1, signed=True)}σ` | {_st('coulomb_3h_3he_fcc_poisson')}: zero-fit, no blob; one nearest-neighbour pair, $s\\,(G(0)-1)$ with Watson's $G(0)$ and $s = \\alpha m_\\pi \\cdot 2\\pi/3$; same lattice fact as the Watson–FCC row, different length (`FccDiscretePoissonCoulombClass`) |"
+        ),
+        (
             f"| Mirror-nuclei Coulomb systematics ($N={len(mn['mirror_pairs'])}$, $A=3\\text{{--}}39$) | "
             f"Ratio `{_fmt_fixed(mirror_mean, 4)}` | `1.0000` (AME2020 splits) | "
             f"`{_fmt_fixed(mirror_rel * HUNDRED, 2, signed=True)}%` mean | `{_fmt_ppq(mirror_rel)}` | "
@@ -1076,6 +1885,19 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed((_m(r5['ratio_mean']) - 1) * HUNDRED, 2, signed=True)}%` mean | `{_fmt_ppq(_m(r5['ratio_mean']) - 1)}` | "
             f"`±{_fmt_fixed(_m(r5['ratio_rms_scatter']) * HUNDRED, 2)}%` RMS | {_st('mirror_coulomb_cell_q0sq')}: same shapes, $R = q_0^2(\\hbar c/m_\\pi)A^{{1/3}}$, the unknot as two meridian steps in the exceptional divisor (holonomy $q$ per step proved; two steps assumed, `CellFibreSteps`, not blind; the count 2 is forced by one γγ vertex, PR #11013, and $c = q_0^2$ rather than $1$ rests on the owner's 2026-12-03 ruling that lengths use unsigned holonomy, which is a ruling, not a derivation); "
             f"${{}}^3\\mathrm{{H}}$ `{_fmt_fixed((1 / _m(r5['pairs'][0]['ratio_split_over_model']) - 1) * HUNDRED, 2, signed=True)}%`, ${{}}^7\\mathrm{{Li}}$ `{_fmt_fixed((1 / _m(r5['pairs'][1]['ratio_split_over_model']) - 1) * HUNDRED, 2, signed=True)}%`, ${{}}^{{39}}\\mathrm{{K}}$ `{_fmt_fixed((1 / _m(r5['pairs'][-1]['ratio_split_over_model']) - 1) * HUNDRED, 2, signed=True)}%` on $\\Delta E_C$; ratio still rises with $A$, so $A^{{1/3}}$ is the open part |"
+        ),
+        (
+            f"| Mirror-nuclei Coulomb, site-pair sum ($N={len(ss_rows)}$, $A=3\\text{{--}}39$) | "
+            f"Ratio `{_fmt_fixed(1 + ss_mean, 4)}` | `1.0000` (AME2020 splits) | "
+            f"**`{_fmt_fixed(ss_med * HUNDRED, 2)}%` med** (`{_fmt_fixed(ss_mean * HUNDRED, 2, signed=True)}%` mean) | `{_fmt_ppq(ss_med)}` | "
+            f"heavy $A\\ge 23$: `{_fmt_fixed(min(ss_heavy) * HUNDRED, 1, signed=True)}` to `{_fmt_fixed(max(ss_heavy) * HUNDRED, 1, signed=True)}%` | {_st('mirror_coulomb_site_sum')}: charge on the $A$ sites of the FCC ball, sum over distinct site pairs (no self-term, $Z(Z-1)$), spacing $d = \\tfrac32\\bar\\lambda_\\pi$ (the alpha touching radius) and range $\\bar\\lambda_\\pi/2$; spacing and placement are the hypothesis (`SitePackedCharge`); "
+            f"${{}}^3\\mathrm{{H}}$ `{_fmt_fixed(ss_by['3H/3He'] * HUNDRED, 1, signed=True)}%` (outlier), ${{}}^{{11}}\\mathrm{{B}}$ `{_fmt_fixed(ss_by['11B/11C'] * HUNDRED, 1, signed=True)}%`, ${{}}^{{39}}\\mathrm{{K}}$ `{_fmt_fixed(ss_by['39K/39Ca'] * HUNDRED, 1, signed=True)}%` on $\\Delta E_C$; preregistered, 3 of 5 predictions held |"
+        ),
+        (
+            f"| Mirror-nuclei Coulomb, site-pair sum, all measured pairs ($N={len(sa_rows)}$, $A=5\\text{{--}}{sa_amax}$) | "
+            f"`{_fmt_fixed(sa_med * HUNDRED, 2)}%` med abs, $A\\ge 7$ | AME2020 splits | "
+            f"**`{_fmt_fixed(sa_med * HUNDRED, 2)}%` med** (production `{_fmt_fixed(sa_med_prod * HUNDRED, 1)}%`) | `{_fmt_ppq(sa_med)}` | "
+            f"$A\\ge 19$: `{_fmt_fixed(min(sa_19) * HUNDRED, 1, signed=True)}` to `{_fmt_fixed(max(sa_19) * HUNDRED, 1, signed=True)}%` | {_st('mirror_coulomb_site_sum')}: same arm as the row above ($d = \\tfrac32\\bar\\lambda_\\pi$, FCC Wigner–Seitz $r_0 = 0.829\\,\\bar\\lambda_\\pi$, range $\\bar\\lambda_\\pi/2$), every AME2020 $T=\\tfrac12$ pair with both masses measured; at the $\\bar\\lambda_\\pi$ sphere density the same sum gives `{_fmt_fixed(sa_med_sph * HUNDRED, 1)}%`; residual trend $\\rho = {_fmt_fixed(sa_rho, 2, signed=True)}$ (preregistered flatness gate failed); comparison column, production unchanged |"
         ),
         (
             f"| Watson–FCC Thomson–blob mirror-nuclei Coulomb ($N={int(wf_mir['n_pairs'])}$, $A=3\\text{{--}}39$) | "
@@ -1119,7 +1941,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     nv_crossing = _m(bd["G_F_decomposition"]["N_v_crossing_count"])
 
     beta_bench_specs = [
-        ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`); unit $E_0$ in convention U-1, a Reading ([energy scale](folio/quantum-observable-universe/nuclear-interactions/energy-scale-planck.md)); **calibration cross-check**, fails $\\times 2.404$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md))"),
+        ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`); unit $E_0$ in convention U-1, a Reading ([energy scale](folio/quantum-observable-universe/nuclear-interactions/energy-scale-planck.md)); **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$, per-state normalisation $([2]_q^3/3)$ (owner 2026-12-05) ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md))"),
         ("${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$", "Bare monotone transfer-matrix skein shift", "qbeta_3H_MeV", "Zero-fit TM proxy"),
         ("${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$", "Bare monotone transfer-matrix skein shift", "qbeta_14C_MeV", "Zero-fit TM proxy (`-8.11%`)"),
         ("${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$", "Bare monotone transfer-matrix skein shift", "qbeta_60Co_MeV", "Zero-fit TM proxy"),
@@ -1177,23 +1999,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"$2\\sinh(\\tau/2)$-normalized quantum dilogarithm ($0$ circular $\\mathcal{{I}}_9$) | "
         f"`{_fmt_fixed(n9s_pred, 5)} MeV` | `{_fmt_fixed(n9_exp, 5)} MeV` | "
         f"`{_fmt_rel_human(n9s_rel)}` | `{_fmt_ppq(n9s_rel)}` | `{_fmt_fixed(n9s_pull, 1, signed=True)}σ` | "
-        f"{_st('q_beta_nine_strand_weyl_sinh')}: the scale $\\Lambda = 8G\\,m_e$ is the same one selected among corpus scales in the row above (this row is that row $\\times 1.000206$), and the $2\\sinh(\\tau/2)$ normaliser was chosen among four that bar parity allows (red team, issue #11257; owner card 2026-12-04); also conditional on `C9-F`, `C9-H` and `WeylBalancedHermitianScale` (`τ`-normalized arm gives `0.78121 MeV`, "
+        f"{_st('q_beta_nine_strand_weyl_sinh')}: conditional on `C9-F`, `C9-H` and `WeylBalancedFiniteQDilogScale` (`τ`-normalized arm gives `0.78121 MeV`, "
         f"`-0.14%`; unshifted asymmetric `PExp` refuted at `+4.45%`–`+10.04%`); gives $m_n = {_fmt_fixed(n9s_mn, 6)}\\;\\mathrm{{MeV}}$ "
         f"(`{_fmt_fixed(n9s_mn_ppm, 2, signed=True)} ppm`) and $\\Delta m_{{np}} = {_fmt_fixed(n9s_dm, 6)}\\;\\mathrm{{MeV}}$ "
         f"(`{_fmt_fixed(n9s_dm_ppm, 1, signed=True)} ppm`); agreement [discrepant]({gl_rel}) |"
     )
     tri15 = n9sv["section6_fifteen_strand_tritium_mirror_doublet_bridge"]["kinematic_reduction_check_keV"]
-    # Owner card 2026-12-04 (16:41Z): scored on the production derived Coulomb under chi_pp = chi_nn;
-    # the AME-mirror value only restates the neutron row (qValueTritium_eq_kinematic).
-    tri_pred = _m(tri15["Q_beta_3H_weyl_2sinh_at_production_Coul_MeV"])
+    tri_pred = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_mirror_Coul_MeV"])
     tri_exp = _m(tri15["Q_beta_3H_AME2020_measured_atomic_MeV"])
-    tri_rel = _m(tri15["Q_beta_3H_weyl_2sinh_at_production_rel_err_pct"]) / HUNDRED
-    tri_pull = _m(tri15["Q_beta_3H_weyl_2sinh_at_production_pull_sigma"])
-    tri_coul = _m(tri15["Delta_E_Coul_production_derived_MeV"])
-    tri_ame_restate = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_mirror_Coul_MeV"])
-    tri_coul_q0sq = _m(tri15["Delta_E_Coul_cell_q0sq_MeV"])
-    tri_q0sq = _m(tri15["Q_beta_3H_weyl_2sinh_at_cell_q0sq_Coul_MeV"])
-    tri_q0sq_pct = _m(tri15["Q_beta_3H_weyl_2sinh_at_cell_q0sq_rel_err_pct"])
+    tri_rel = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_rel_err_pct"]) / HUNDRED
+    tri_pull = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_pull_sigma"])
     tri_wat = _m(tri15["Q_beta_3H_weyl_2sinh_at_0p75783_Coul_MeV"])
     tri_wat_pct = _m(tri15["Q_beta_3H_weyl_2sinh_at_0p75783_rel_err_pct"])
     tri_fcc = _m(tri15["Q_beta_3H_weyl_2sinh_at_FccDiscretePoisson_MeV"])
@@ -1203,14 +2018,65 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"($\\Delta B_{{\\mathrm{{strong+Tellegen}}}} \\equiv 0$ on $K_3$) | "
         f"`{_fmt_fixed(tri_pred, 5)} MeV` | `{_fmt_fixed(tri_exp, 5)} MeV` | "
         f"`{_fmt_rel_human(tri_rel)}` | `{_fmt_ppq(tri_rel)}` | `{_fmt_fixed(tri_pull, 1, signed=True)}σ` | "
-        f"{_st('q_beta_tritium_15_strand')}: $Q_\\beta({{}}^3\\mathrm{{H}}) = Q_\\beta(n) - (B({{}}^3\\mathrm{{H}}) - B({{}}^3\\mathrm{{He}}))$ is kinematic (`qValueTritium_eq_kinematic`); "
-        f"conditional on `C9-F`, `C9-H`, the selected Weyl-balanced scale above and strong charge symmetry $\\chi_{{pp}} = \\chi_{{nn}}$ (`StrongChargeSymmetryK3`), "
-        f"scored on the production derived Coulomb at cell coefficient $c = 1$ (main) `{_fmt_fixed(tri_coul, 5)} MeV` (owner card 2026-12-04); "
-        f"with the owner-tapped cell $c = q_0^2$ (PR #11344, not yet merged) $\\Delta E_C$ = `{_fmt_fixed(tri_coul_q0sq, 5)} MeV` gives "
-        f"`{_fmt_fixed(tri_q0sq, 5)} MeV` (`{_fmt_fixed(tri_q0sq_pct, 2, signed=True)}%`); the AME2020 mirror split `0.76375 MeV` gives "
-        f"`{_fmt_fixed(tri_ame_restate, 5)} MeV`, which only restates the neutron row; "
+        f"{_st('q_beta_tritium_15_strand')}: strong+Tellegen determinants cancel identically (`fifteen_strand_tritium_qbeta_reduction`); "
+        f"conditional on `C9-F`, `C9-H`, `WeylBalancedFiniteQDilogScale` and `TritiumMirrorCoulombClosure` (at AME2020 mirror split `0.76375 MeV`; "
         f"Watson–FCC Thomson-blob `0.75783 MeV` gives `{_fmt_fixed(tri_wat, 5)} MeV`, `{_fmt_fixed(tri_wat_pct, 2, signed=True)}%`, and `FccDiscretePoissonCoulomb` `0.73521 MeV` gives `{_fmt_fixed(tri_fcc, 5)} MeV`, beside `+97.50%` TM); "
         f"agreement [discrepant]({gl_rel}) |"
+    )
+    _nmd = json.loads((REPO_ROOT / "computations/probes/neutron_mass_decomposition/result.json").read_text())["results"]
+    _em = _nmd["P3"]["candidates"]["raw all-pairs insertion (derived, comparison-only in corpus)"]
+    _mn_o = obs["m_n_MeV"]
+    _q_sc = _m(json.loads((REPO_ROOT / "computations/probes/neutron_mass_decomposition/result.json").read_text())["Q_scored"])
+    _mn_em = _m(_mn_o["pred"]) - _q_sc + _m(_em["Q_after"])
+    _mn_em_rel = (_mn_em - _m(_mn_o["exp"])) / _m(_mn_o["exp"])
+    _mn_em_pull = (_mn_em - _m(_mn_o["exp"])) / _m(_mn_o["sigma_exp"])
+    beta_bench_rows.append(
+        f"| Neutron $m_n$, labelled comparison with EM insertion | $m_p + m_e + Q + \\Delta_{{\\mathrm{{EM}}}}$, raw all-pairs charge insertion "
+        f"$\\Delta_{{\\mathrm{{EM}}}} = {_fmt_fixed(_m(_em['shift_MeV']), 4, signed=True)}\\;\\mathrm{{MeV}}$ (closed form `deltaT_allPairs_raw_eq`) | "
+        f"`{_fmt_fixed(_mn_em, 6)} MeV` | `{_fmt_fixed(_m(_mn_o['exp']), 6)} MeV` | "
+        f"`{_fmt_rel_human(_mn_em_rel)}` | `{_fmt_ppq(_mn_em_rel)}` | `{_fmt_fixed(_mn_em_pull, 1, signed=True)}σ` | "
+        f"{_st('m_n_em_insertion')}: conditional on `C1–C3` and `EMInsertionAddsToQ` (`conj:em-insertion-adds-to-qbeta`, assumption: the raw insertion adds to $Q$; the scored path adds none because the connected part vanishes on $V^3$); "
+        f"$Q$ moves `0.948344` to `{_fmt_fixed(_m(_em['Q_after']), 6)} MeV`, still `+{_fmt_fixed(_m(_em['vs_target_pct']), 1)}%` on $Q$, closing `{_fmt_fixed(_m(_em['fraction_of_needed']) * 100, 0)}%` of the offset; "
+        f"never Derived, the scored $m_n$ row is unchanged; decomposition in [the audit](docs/audits/2026-12-06-neutron-mass-offset-decomposition.md); agreement [discrepant]({gl_rel}) |"
+    )
+    _mn_sc_rel = (_m(_mn_o["pred"]) - _m(_mn_o["exp"])) / _m(_mn_o["exp"])
+    _vf = json.loads((REPO_ROOT / "computations/probes/neutron_vertex_factor/result.json").read_text())
+    _o = _m(_vf["o"])
+    _vf_note = (
+        "exponent 2 (vertex count) and the replace-the-average step are underived; selected after a first null "
+        f"(`{_vf['hits_within_1pct']}` hits within 1 % vs null `{_fmt_fixed(_m(_vf['null_hits_expected']), 2)}`), so a selection flag, not a prediction"
+    )
+    for _vlabel, _vmult, _vrole in (
+        ("(1+o)^{-2}", (1 + _o) ** -2, "principal: right-handed one-sided weight at both weak vertices (`TwoVertexOneSided`); **handed, not reversal-consistent as a factor on $Q$** (reversal acts as $q\\mapsto q^{-1}$ and maps it to $(1-o)^{-2}$; static reading only through $q^{-2}$ in $E_0$, [audit](docs/audits/2026-12-07-neutron-static-reading.md))"),
+        ("(1-o)^{2}", (1 - _o) ** 2, "backup: left-handed twin"),
+        ("1/(1+2o)", 1 / (1 + 2 * _o), "backup: first-order form of (1+o)^{-2}, no framework of its own"),
+        ("1/(1+o\\oplus o)", 1 / (1 + 2 * _o / (1 + _o ** 2)), "backup: composed-rapidity reading, differs from the product reading by exactly $1+o^2$ (Lean `sq_one_add_eq_compose`, class `ComposedRapidityVertex`)"),
+        ("1/((1+qo)(1+o/q))", 1 / ((1 + ((1 + _o) / (1 - _o)) ** _m("0.5") * _o) * (1 + _o / ((1 + _o) / (1 - _o)) ** _m("0.5"))), "backup: quantum Hilbert-series reading $1/(1+[2]_q o+o^2)$ from the $U_q(\\mathfrak{su}_2)$ Hilbert series $\\sum[n+1]_q t^n$ at $t=-o$ (Lean `hilbert_factor`, class `QuantumHilbertVertex`); counted in the selection null set, F_req was seen before it was written"),
+    ):
+        _q_v = _q_sc * _vmult
+        _mn_v = _m(_mn_o["pred"]) - _q_sc + _q_v
+        _dnp_exp = _m(obs["delta_m_np_MeV"]["exp"])
+        _dnp_v = _m(obs["delta_m_np_MeV"]["pred"]) - _q_sc + _q_v
+        _dnp_rel = (_dnp_v - _dnp_exp) / _dnp_exp
+        _mn_v_rel = (_mn_v - _m(_mn_o["exp"])) / _m(_mn_o["exp"])
+        _mn_v_pull = (_mn_v - _m(_mn_o["exp"])) / _m(_mn_o["sigma_exp"])
+        beta_bench_rows.append(
+            f"| Neutron $m_n$, labelled comparison with one-sided weak vertex ${_vlabel}$ | $m_p + m_e + Q\\cdot{_vlabel}$, $o = \\tanh\\ln q = {_fmt_fixed(_o, 6)}$ | "
+            f"`{_fmt_fixed(_mn_v, 6)} MeV` | `{_fmt_fixed(_m(_mn_o['exp']), 6)} MeV` | "
+            f"`{_fmt_rel_human(_mn_v_rel)}` | `{_fmt_ppq(_mn_v_rel)}` | `{_fmt_fixed(_mn_v_pull, 1, signed=True)}σ` | "
+            f"{_st('m_n_one_sided_vertex')}: {_vrole}; conditional on `C1–C3` and `{'ComposedRapidityVertex' if 'oplus' in _vlabel else ('QuantumHilbertVertex' if '(1+qo)' in _vlabel else 'TwoVertexOneSided')}` (`conj:one-sided-vertex-normalisation`); {_vf_note}; "
+            f"$Q$ moves `0.948344` to `{_fmt_fixed(_q_v, 6)} MeV`; downstream $\\Delta m_{{np}}$ becomes `{_fmt_fixed(_dnp_v, 6)} MeV` (`{_fmt_rel_human(_dnp_rel)}` against the scored `+12.84%`); never Derived, the scored $m_n$ row is unchanged; "
+            f"[audit](docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md); agreement [discrepant]({gl_rel}) |"
+        )
+    obs_target_section = _observational_target_block(REPO_ROOT, obs, ame, loaded["computations/probes/beta_error_floor/beta-error-floor.witness.json"]["data"], _q_sc, _o, gl_rel, es_rows)
+    _qb = obs["q_beta_base_MeV"]
+    _qb_v = _m(_qb["pred"]) - _q_sc + _q_sc * (1 + _o) ** -2
+    _qb_rel = (_qb_v - _m(_qb["exp"])) / _m(_qb["exp"])
+    beta_bench_rows.append(
+        f"| Neutron $\\beta$-decay $Q$, labelled comparison with one-sided weak vertex $(1+o)^{{-2}}$ | $Q\\cdot(1+o)^{{-2}}$ | "
+        f"`{_fmt_fixed(_qb_v, 5)} MeV` | `{_fmt_fixed(_m(_qb['exp']), 5)} MeV` | `{_fmt_rel_human(_qb_rel)}` | `{_fmt_ppq(_qb_rel)}` | "
+        f"n/a | "
+        f"{_st('m_n_one_sided_vertex')}: conditional on `C1–C3` and `TwoVertexOneSided`; exponent 2 underived, selection flag as in the $m_n$ rows; scored $Q$ row unchanged; never Derived; agreement [discrepant]({gl_rel}) |"
     )
     beta_bench_rows.append(
         f"| Electroweak VEV $v_{{\\mathrm{{weak}}}}$ ($N_v = {_fmt_fixed(nv_pred, 6)}$) | "
@@ -1271,6 +2137,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     mu_cl_rel = _m(mmw["mu_ratio_classical_rel_err"])
     mu_G_mu = _m(mmw["G_required_mu"])
     mu_G_A = _m(mmw["G_required_gA"])
+    mmw_gap = _m(mmw["shared_G_gap_rel"])
+    ga_shared = _m(mmw["G_qcg"]) * (ga_pred * 3 / 5)
+    ga_shared_rel = (ga_shared - ga_exp) / ga_exp
+    ga_shared_pull = (ga_shared - ga_exp) / ga_unc
+    ga_shared_lam_rel = (ga_shared - ga_lam) / ga_lam
     beta_bench_rows.extend([
         (
             f"| Nucleon axial coupling $g_A^{{(0)}}(q_0)$ | "
@@ -1282,6 +2153,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"this scheme assignment is a Reading. Against PDG $\\lambda = {_fmt_fixed(ga_lam, 4)} \\pm {_fmt_fixed(ga_lam_unc, 4)}$, which includes "
             f"$\\delta_{{\\mathrm{{RC}}}}^{{\\lambda}} \\in [1.4, 2.6]\\,\\%$ (Cirigliano et al. 2022), it is `{_fmt_rel_human(ga_lam_rel)}`, "
             f"`{_fmt_fixed(ga_lam_pull, 1, signed=True)}σ` |"
+        ),
+        (
+            f"| Nucleon axial coupling $g_A^{{(0)}}(q_0)$, shared-$G$ form | "
+            f"$G(q_0)\\,[3]_{{q_0}}/[2]_{{q_0}}^2$, $G = 3 - 4/[3]_{{q_0}}$ (the magnetic row's $G$ in place of $5/3$) | "
+            f"`{_fmt_fixed(ga_shared, 5)}` | `{_fmt_fixed(ga_exp, 4)} ± {_fmt_fixed(ga_unc, 4)}` | "
+            f"`{_fmt_rel_human(ga_shared_rel)}` | `{_fmt_ppq(ga_shared_rel)}` | `{_fmt_fixed(ga_shared_pull, 1, signed=True)}σ` | "
+            f"{_st('g_a_shared_g')}: on `SharedGWithinLargeNcBand` (`QOU.StandardModel.NucleonMagneticMoment`, no instance). "
+            f"Shown beside the $5/3$ row, not instead of it: the two forms of $G$ differ by "
+            f"`{_fmt_rel_human(mmw_gap)}` in the needed $G$, inside the large-$N_c$ relative band $1/N_c^2$, so neither is selected by accuracy. "
+            f"Against PDG $\\lambda$ it is `{_fmt_rel_human(ga_shared_lam_rel)}`. The $5/3$ form carries the Cayley skein link to $\\lvert V_{{us}}\\rvert$; this form does not |"
         ),
         (
             f"| Nucleon magnetic-moment ratio $\\mu_p/\\mu_n$ | "
@@ -1382,6 +2263,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     for _k, _lbl, _rid, _diag in (
         ("conditional", "**Production binding + Pauli ladder ($A \\ge 2$)**", "q_beta_pauli_ladder",
          "adds the Pauli occupation energy (asymmetry and mean-field odd-even); no pairing gap, no shell term"),
+        ("conditional_pair", "**Production binding + Pauli ladder + T = 1 pairing ($A \\ge 2$)**", "q_beta_pauli_pairing",
+         "adds one pair bonus $P = -\\mathrm{U}_1 \\ln \\mu_+ \\approx "
+         f"{_fmt_fixed(_m(pl['t1_pairing']['P_MeV']), 4)}$ MeV per completed like pair (test not blind: target known); "
+         f"light band $A$ 17–56 not helped (median `{_fmt_fixed(_m(plq['conditional_median_abs_pct_by_band']['A_17_to_56']), 1)}%` → "
+         f"`{_fmt_fixed(_m(plq['conditional_pair_median_abs_pct_by_band']['A_17_to_56']), 1)}%`): it needs about 2.12 MeV, so $P$ is about 40 % short there; no shell term"),
     ):
         beta_band_rows.append(
             f"| {_lbl} | `{plq_n}` | `{int(plq[_k + '_exothermic'])}/{plq_n}` | "
@@ -1403,6 +2289,27 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}%` | "
         f"`{_fmt_ppq(_m(t3d_qb_b['median_abs_rel_err']))}` | "
         f"{_st('tetrahedral_3d_simplicial')}: earlier lattice-Coulomb binding, kept for comparison (not the production binding); 3D Coulomb + Wigner quartet symmetry cuts median error from `{_fmt_fixed(_m(t3d_qbeta['legacy_1d_ruled']['median_abs_rel_err']) * HUNDRED, 1)}%` to `{_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}%`; discrete shell steps remain |"
+    )
+    # SU(4) Casimir column (PR 12527): comparison only, Conditional on a Lean class with no instance.
+    ccs = cbeta_cas["scored"]
+    ccs_n = int(cbeta_cas["n_transitions"])
+    _bands = ("1-19", "20-59", "60-149", "150-399")
+    _ms = ", ".join(f"`{_fmt_fixed(_m(slope_cas[b_]['slope_model']), 1)}`" for b_ in _bands[:-1])
+    _ms += f", `{_fmt_fixed(_m(slope_cas[_bands[-1]]['slope_model']), 1)} MeV`"
+    _as = [_m(slope_cas[b_]["slope_ame"]) for b_ in _bands]
+    beta_band_rows.append(
+        f"| 3D $q$-Tetrahedral, SU(4) Casimir column ($A \\ge 2$, comparison only) | `{ccs_n}` | "
+        f"`{int(ccs['exothermic'])}/{ccs_n}` | `{_fmt_fixed(_m(ccs['mean_abs_rel_err']) * HUNDRED, 1)}%` | "
+        f"`{_fmt_fixed(_m(ccs['median_abs_rel_err']) * HUNDRED, 1)}%` | "
+        f"`{_fmt_ppq(_m(ccs['median_abs_rel_err']))}` | "
+        "**[Conditional](folio/quantum-observable-universe/notation/glossary-estimate-status.md)** on the Lean class "
+        "`QOU.Nuclear.BetaDifferenceIsospinSlope.ContrastReading` "
+        "([`BetaDifferenceIsospinSlope.lean`](folio/quantum-observable-universe/lean/QOU/Nuclear/BetaDifferenceIsospinSlope.lean), no instance), "
+        "never Derived: the `B_3d_cas_MeV` column (lattice Casimir Coulomb). Its better median comes from the constant and Coulomb parts; "
+        f"its binding difference has no isospin slope (model slope {_ms} against AME2020 "
+        f"`{_fmt_fixed(min(_as), 1)}` to `{_fmt_fixed(max(_as), 1)} MeV` by mass band), as `casimir_limit_no_slope` proves for equal two-coupling weights. "
+        "Witness [`composite-beta-error-split-B_3d_cas_MeV.witness.json`](computations/probes/composite_beta_error_split/composite-beta-error-split-B_3d_cas_MeV.witness.json); "
+        "audit `docs/audits/2026-12-06-beta-difference-then-scale.md` |"
     )
 
     # ── Category 5: Alpha-decay Gamow WKB & 1,051 derived Q_alpha ────────────
@@ -1580,10 +2487,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # ── Pin sensitivity (3.6a): error at the held muon pin, from pred_at_muon_pin ──
     pin_specs = [
         ("Muon $m_\\mu$", "m_mu_MeV", "the muon pin itself; $0$ by construction"),
-        ("Proton $m_p$", "m_p_MeV", "the proton pin itself; $0$ at the active pin; the pin is an asserted identity"),
-        ("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "independent row; conditional on the $q_0$ pin identity"),
+        ("Proton $m_p$", "m_p_MeV", "the proton pin itself; $0$ at the active pin"),
+        ("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "independent row"),
         ("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", "dependent: same error as $m_K/m_\\pi$"),
-        ("$\\alpha_{\\mathrm{EM}}^{-1}$ (Form B)", "alpha_em_inv_form_b", "independent row; conditional on the $q_0$ pin identity"),
+        ("$\\alpha_{\\mathrm{EM}}^{-1}$ (Form B)", "alpha_em_inv_form_b", "independent row"),
         ("$\\alpha_{\\mathrm{EM}}^{-1}$ (Form C)", "alpha_em_inv_form_c_bloch_b3", "Form B plus the two-loop Bloch-$B_3$ term"),
         ("$R_\\infty h c$ (Form B)", "rydberg_form_b_eV", "dependent: $-2\\times$ the Form B $\\alpha^{-1}$ error"),
         ("$R_\\infty h c$ (Form C)", "rydberg_form_c_eV", "dependent: $-2\\times$ the Form C $\\alpha^{-1}$ error"),
@@ -1900,15 +2807,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| **1. Mass** (Elementary & Hadrons) | $m_\\mu, m_\\tau/m_e, m_K/m_\\pi, m_K, m_n$ (+ 3 pins) | `6` (+3 pins) | "
             f"`81.1 ppm` (`136 ppb` excl. $m_n, m_\\tau$) | `{_fmt_fixed(elem_med_ppm, 1)} ppm` (`211 ppb` $m_\\mu$) | `5.14e+07` to `4.86e+11` | "
             f"**`3 / 6`** ($m_K/m_\\pi, m_K, m_\\tau/m_e$) | **`3 / 6`** ($m_K/m_\\pi, m_K, m_\\tau/m_e$) | "
-            f"**High** on selected $m_K/m_\\pi$ (`{_fmt_fixed(mk_ppb_val, 3, signed=True)} ppb`, `<0.002σ`), $m_\\mu$ (`+211 ppb`), & derived $m_\\tau/m_e$ (`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ` / `{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24); $m_n$ (`-486 ppm`) open | "
+            f"**High** on selected $m_K/m_\\pi$ (`{_fmt_fixed(mk_ppb_val, 3, signed=True)} ppb`, `<0.002σ`), $m_\\mu$ (`+211 ppb`), & derived $m_\\tau/m_e$ (`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ` / `{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24); $m_n$ (`{_fmt_fixed(_mn_sc_rel * 1000000, 0, signed=True)} ppm` scored, `-460 ppm` Markov-normalisation cell) open | "
             f"**Not at `1 ppQ`** (input floor `3.13e5 ppQ`) | {_group(cat1_pairs)} |"
         ),
         (
             f"| **1. Mass** (Nuclear Rest Mass $A \\ge 2$) | 3D $q$-tetrahedral `m_symbolic_MeV` vs AME2020 | `{len(nuclide_records)}` | "
             f"`{_fmt_fixed(_mean(all_m_rels) * HUNDRED, 3)}%` | `{_fmt_fixed(_median(all_m_rels) * HUNDRED, 3)}%` | "
             f"`{_fmt_ppq(_median(all_m_rels))}` | `{nuc_m_1s} / {len(nuclide_records)}` | `{nuc_m_3s} / {len(nuclide_records)}` | "
-            f"**`~{_fmt_fixed((1 - _mean(all_m_rels)) * HUNDRED, 2)}%` rest-mass accuracy** (binding error dominates since the corpus-Coulomb switch, 2026-12-04; `-486 ppm` constituent $m_n$) | "
-            f"**Not at `1 ppQ`** (`~{_fmt_ppq(_median(all_m_rels))} ppQ`) | {_status('nuclear_rest_mass_3d')} (no fitted parameter, conditional on 3-strand port cap & linear spectral measure) |"
+            f"**`~{_fmt_fixed((1 - _mean(all_m_rels)) * HUNDRED, 2)}%` rest-mass accuracy** (binding error dominates since the corpus-Coulomb switch, 2026-12-04; `{_fmt_fixed(_mn_sc_rel * 1000000, 0, signed=True)} ppm` scored constituent $m_n$) | "
+            f"**Not at `1 ppQ`** (`~{_fmt_ppq(_median(all_m_rels))} ppQ`) | {_status('nuclear_rest_mass_3d')} (no fitted parameter, conditional on 3-strand port cap, linear spectral measure & strong charge symmetry for Z > N) |"
         ),
         (
             f"| **2. Binding Energy** ($A \\ge 2$, 3D $q$-Tetrahedral) | Production 3D FCC $q$-tetrahedral + TV hinge simplicial network (Table 3.2b–c) | "
@@ -1917,7 +2824,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**`{_fmt_fixed(_median(all_b_rels) * HUNDRED, 2)}%`** (mass table `B_pred_MeV`; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['median_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` 3D $\\beta$-gap, Table 3.2c) | `{_fmt_ppq(_median(all_b_rels))}` | "
             f"`{nuc_b_1s} / {len(nuclide_records)}` | `{nuc_b_3s} / {len(nuclide_records)}` | "
             f"**`{nuc_b_w10}/{len(nuclide_records)}` (`{_fmt_fixed(mpf(nuc_b_w10) / len(nuclide_records) * HUNDRED, 1)}%`) $\\le 10\\%$** ({_bsigned_examples}); $A \\le 4$ variants in Table 3.2a | "
-            f"**Not at `1 ppQ`** | {_status('tetrahedral_3d_simplicial')} (no fitted parameter, conditional on 3-strand port cap & linear spectral measure); shell closures open |"
+            f"**Not at `1 ppQ`** | {_status('tetrahedral_3d_simplicial')} (no fitted parameter, conditional on 3-strand port cap, linear spectral measure & strong charge symmetry for Z > N); shell closures open |"
         ),
         (
             f"| **3. Charge, $\\alpha_{{\\mathrm{{EM}}}}$, $R_\\infty$ & Geometry** | $Q$, $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Form B/C & Seifert), $R_\\infty h c$, Coulomb (`8`), VSEPR (`7`) | `22` | "
@@ -1930,7 +2837,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         (
             f"| **4. Weak $\\beta$-Decay & $v_{{\\mathrm{{weak}}}}$** | $v_{{\\mathrm{{weak}}}}$, $g_A^{{(0)}}$, $\\|V_{{ud}}\\|$, $\\Gamma_p = 0$, $\\tau_n$, free $n$, `6` TM, `{len(beta_records) - 1}` comp. $\\beta^-$ | `{len(beta_records) + 5}` | "
             f"`{_fmt_fixed(vew_ppb, 2, signed=True)} ppb` ($v_{{\\mathrm{{weak}}}}$), `+0.55%` ($\\|V_{{ud}}\\|$), `{_fmt_rel_human(vus_rel)}` ($\\|V_{{us}}\\|$), `{_fmt_rel_human(ga_rel)}` ($g_A^{{(0)}}$ vs lattice), `+5.85%` ($\\tau_n^{{f_C}}$) | "
-            f"`71.7%` (TM), `{_fmt_fixed(_median(all_beta_rels) * HUNDRED, 1)}%` (table) | `0` ($\\Gamma_p$), `2.94e+07` ($v_{{\\mathrm{{weak}}}}$) to `{_fmt_ppq(_median(all_beta_rels))}` | "
+            f"`71.7%` median error (TM), `{_fmt_fixed(_median(all_beta_rels) * HUNDRED, 1)}%` median error (ruled-law table 3.4b, not the production-binding row) | `0` ($\\Gamma_p$), `2.94e+07` ($v_{{\\mathrm{{weak}}}}$) to `{_fmt_ppq(_median(all_beta_rels))}` | "
             f"`2 / {len(beta_records) + 5}` ($\\Gamma_p = 0$, $v_{{\\mathrm{{weak}}}}$) | `2 / {len(beta_records) + 5}` ($\\Gamma_p = 0$, $v_{{\\mathrm{{weak}}}}$) | "
             f"**Exact $\\Gamma_p = 0$**, **sub-`30 ppb` $v_{{\\mathrm{{weak}}}}$ (`-0.11σ`)**, **`+0.55%` $\\|V_{{ud}}\\|$** (Cabibbo angle), **`{_fmt_rel_human(ga_rel)}` $g_A^{{(0)}}$** (vs lattice), **`+5.85%` $\\tau_n^{{f_C}}$ (`929.8 s`)** | "
             f"$\\Gamma_p$ exact (`0 ppQ`); `2.94e7 ppQ` on $v_{{\\mathrm{{weak}}}}$ | Cond. ($v_{{\\mathrm{{weak}}}}$, $g_A^{{(0)}}$, $\\|V_{{ud}}\\|$, $\\Gamma_p$, $\\tau_n$, `C1–C3` on $n$); Open ($A \\ge 2$) |"
@@ -1977,6 +2884,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     replacements: dict[str, str] = {
         "CALIBRATION_BASELINE_ROWS": "\n".join(calib_rows),
+        "OBSERVATIONAL_TARGET_SECTION": obs_target_section,
+        "ERROR_FLOOR_SECTION": _error_floor_block(loaded["computations/probes/beta_error_floor/beta-error-floor.witness.json"]["data"]),
         "Q0_FLOOR_PPQ": _fmt_fixed(q0_ppq, 1),
         "Q0_FLOOR_PPB": _fmt_fixed(q0_ppb, 6),
         "ME_FLOOR_PPQ": _fmt_sci(me_ppq, 4),
@@ -2010,6 +2919,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "MTAU_PDG24_PULL": _fmt_fixed(mtau_pull_p24, 2, signed=True),
         "MN_REL_PPM": _fmt_fixed(_m(obs["m_n_MeV"]["rel_ppb"]) / TEN_3, 1, signed=True),
         "N_MEAS_NUCLIDES": f"{len(nuclide_records):,}",
+        "MASS_MEAN_PCT_ROW": _fmt_fixed(_mean(all_m_rels) * HUNDRED, 3),
+        "MASS_MEDIAN_PCT_ROW": _fmt_fixed(_median(all_m_rels) * HUNDRED, 3),
+        "MASS_PROP_BINDING_PCT": _fmt_fixed(_mean(all_b_rels) * HUNDRED, 2),
+        "MASS_PROP_B_OVER_M_PCT": _fmt_fixed(_mean([x["b_exp"] / x["m_exp"] for x in nuclide_records]) * HUNDRED, 3),
+        "MASS_PROP_NEUTRON_FLOOR_PCT": _fmt_fixed(_mean([abs(mpf(x["N"]) * _dn_mev + mpf(x["Z"]) * _dp_mev) / x["m_exp"] for x in nuclide_records]) * HUNDRED, 4),
+        "MASS_PROP_BINDING_ONLY_PCT": _fmt_fixed(_mean([abs(x["b_pred"] - x["b_exp"]) / x["m_exp"] for x in nuclide_records]) * HUNDRED, 4),
+        "MASS_PROP_SAME_SIGN": f"{sum(1 for x in nuclide_records if (mpf(x['N']) * _dn_mev) * (x['b_exp'] - x['b_pred']) > 0):,}",
+        "MN_OFFSET_MEV": _fmt_fixed(_dn_mev, 4, signed=True),
         "NUCLEAR_MASS_BAND_ROWS": "\n".join(mass_band_rows),
         "REPRESENTATIVE_NUCLIDE_ROWS": "\n".join(rep_rows),
         "FEWBODY_BINDING_ROWS": "\n".join(fewbody_rows),
@@ -2032,11 +2949,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "CF_NOTE": (
             f"**Derived colour-fidelity tower (provisional, owner 2026-11-30).** "
             f"$M(W) = \\sum_{{k \\ge 1}} \\tau(P_k)\\,\\bigl(f(1/\\hat R_k(W)) - f(1)\\bigr) \\le 0$ with $\\tau(P_k) = [k+1]/[2]^k$, "
-            f"$f(x) = -\\mathrm{{Li}}_2^q(-x)$, vacuum $0$ (the form $S$, ruled 2026-12-01 to match the adopted stretch principle), and $\\hat R_k = [k+1]^n J_k(E_Z(W)^\\dagger E_Z(W))/J_k(W)^2$, $E_Z$ the conjugation average onto the centre (owner 2026-12-04); "
-            f"$B = M(\\text{{free}}) - M(\\text{{bound}})$ over the γγ $V^3$ bond pieces, in the $p = n$ cell, unit {cf_unit_tex}; "
-            f"each bond term reads the free nucleon on the bond's own strand space, $b(Y) = M(1 \\otimes Y) - M(\\text{{bond}}\\cdot Y)$ (owner 2026-12-04, common strand space; the centre chart is $1/(1+\\chi^2)$ from Plancherel and an idle strand lowers $\\chi^2$, `QOU.MassTheory.CentreFusionDataProcessing.chiSum_push_le`; backup: the per-piece reading). "
+            f"$f(x) = -\\mathrm{{Li}}_2^q(-x)$, vacuum $0$ (the form $S$, ruled 2026-12-01 to match the adopted stretch principle), and $\\hat R_k = [k+1]^n J_k(W^\\dagger W)/J_k(W)^2$; "
+            f"$B = M(\\text{{free}}) - M(\\text{{bound}})$ over the γγ $V^3$ bond pieces, in the $p = n$ cell, unit {cf_unit_tex}. "
             f"The unit is a **measured anchor**: $Q_\\beta(n)$, the second calibration's modulus, taken at its measured value (owner 2026-11-30; declared a measured anchor under option B′, 2026-12-01), so the MeV binding does not test the scale and only the chart-free ratios test the tower; the same $B$ in two unscored alternative units: {cf_alt_tex}. "
-            f"The fidelity chart is evaluated on the conjugation average $E_Z(W) = \\bigoplus_J (t_J/d_J)\\,\\mathrm{{id}}_{{M_J}}$, the trace-preserving conditional expectation onto the centre, so it is a braid-class invariant (`QOU.MassTheory.CentreAveraging.avg_conj`; former named choice N23); the former chart on $W^\\dagger W$, which depended on the presentation, is the backup. No stabilisation move occurs in the words. "
+            f"The fidelity chart $\\hat R_k$ is presentation-dependent, not a braid-class invariant (it is not conjugation-invariant at real $q$), "
+            f"so these values hold for the fixed nucleon and bond words recorded in the witness; no stabilisation move occurs in them. "
             f"The scored vacuum form is $S$; the form $D = -S$ (masses $\\ge 0$, scored until 2026-12-01) and the unsubtracted form $F$ are kept in the witness as flagged, unscored backups, with $B_S = B_F = -B_D$. "
             f"In this cell $S$ binds every nucleus and $D$ would unbind every one: the sign of the tower functional is ruled, not derived. "
             f"Every ruled-but-underived principle used here (the stretch principle, the vacuum form, the measure $\\tau(P_k)$, the normalised Markov state, the bond premise, the energy unit) is a relaxable assumption. "
@@ -2085,10 +3002,18 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "N_BETA_COMPOSITE_EXO": f"{sum(1 for x in beta_records if x['exo'] and x['A'] > 1):,}",
         "BETA_BAND_ROWS": "\n".join(beta_band_rows),
         "CONDITIONAL_LEDGER_ROWS": "\n".join(cond_ledger_rows),
+        "ROW_DEPENDENCY_ROWS": dep_ledger_md,
+        "MASS_BINDING_ROW_ROWS": "\n".join(mb_row_rows),
+        "MASS_BINDING_ITEM_ROWS": "\n".join(mb_item_rows),
+        "MASS_BINDING_SOURCE": _inv.get("source", ""),
         "N_CONDITIONAL": str(sum(1 for r in es_rows.values() if r["status"] == "Conditional")),
         "N_CONDITIONAL_UNSTATED": str(sum(1 for r in es_rows.values()
                                           if r["status"] == "Conditional" and not r.get("conjectures"))),
         "QBETA_BASE_MEV": _fmt_fixed(qbeta_base, 6),
+        "QBETA_BASE_REL_PCT": _fmt_fixed(qbeta_rel_pct, 2, signed=True),
+        "QBETA_BASE_GAP": qbeta_gap_str,
+        "QBETA_GAP_CLASSICAL": _fmt_fixed(qbeta_classical, 4),
+        "QBETA_GAP_FLOW": _fmt_fixed(qbeta_gap / qbeta_classical, 4),
         "BETA_PROD_MED_PCT": _fmt_fixed(_m(cbeta_prod["scored"]["median_abs_rel_err"]) * HUNDRED, 1),
         "BETA_PROD_EXO": f"{int(cbeta_prod['scored']['exothermic']):,}",
         "BETA_PROD_N": f"{int(cbeta_prod['n_transitions']):,}",
@@ -2138,6 +3063,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     for key, val in replacements.items():
         rendered = rendered.replace("{{" + key + "}}", val)
 
+    rendered = _add_target_columns(rendered)
+    for first, key in _SIGMA_ROW_KEYS.items():
+        o = obs[key]
+        u = {"deg": "°", "None": ""}.get(str(o["units"]), f" {o['units']}") if o["units"] else ""
+        _SIGMA_PRED[first] = f"`{_fmt_sci(_m(o['sigma_pred']), 3)}{u}`"
+    rendered = _readable(rendered)
+    rendered = rendered.replace("{{KEY_TABLE}}", _key_table(rendered))
+
     unreplaced = re.findall(r"\{\{[A-Z0-9_]+\}\}", rendered)
     if unreplaced:
         errors.append(f"unreplaced template placeholders: {', '.join(sorted(set(unreplaced)))}")
@@ -2175,6 +3108,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
                 cell += " on " + ", ".join(links)
             if r.get("conjecture_missing"):
                 cell += " (hypothesis not yet stated as a conjecture)" if not links else " and an unstated hypothesis"
+        dnames = _dep_names(rid or "", lambda r_, n: f":refterm[{n}]{{#row-{r_.replace('_','-')}}}")
+        if dnames:
+            cell += "; depends on rows " + ", ".join(dnames)
         return cell
 
     def _agree(rid: str | None, pull: Any) -> str:
@@ -2276,6 +3212,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"{_made('q_beta_pauli_ladder')} | {_ref('not compared', 'not-compared')} |"
         ),
         (
+            f"| $\\beta^-$ decays of nuclei, 3D $q$-tetrahedral, production binding with Pauli ladder and T = 1 pairing | ${int(plq['conditional_pair_exothermic'])}$ of ${plq_n}$ | "
+            f"${plq_n}$ of ${plq_n}${_src('ame2020')} | median ${_fmt_fixed(_m(plq['conditional_pair_median_abs_pct']), 0)}\\%$ in $Q$ | "
+            f"{_made('q_beta_pauli_pairing')} | {_ref('not compared', 'not-compared')} |"
+        ),
+        (
             f"| $\\beta^-$ decays of nuclei, 3D $q$-tetrahedral, earlier lattice-Coulomb binding (comparison) | ${int(t3d_qb_b['exothermic'])}$ of ${t3d_qb_n}$ | "
             f"${t3d_qb_n}$ of ${t3d_qb_n}${_src('ame2020')} | median ${_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}\\%$ in $Q$ | "
             f"{_made('tetrahedral_3d_simplicial')} | {_ref('not compared', 'not-compared')} |"
@@ -2284,7 +3225,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _bind_row("Deuteron binding, ruled trace pipeline (MeV)", b2_gg, b2_ame, 5, "ruled_trace_2h", 1, 1),
         _bind_row("Deuteron binding, counit skein through $\\sigma^3$ (MeV)", b2_skein, b2_ame, 5,
                   "deuteron_counit_skein", 1, 1),
-        _bind_row("Deuteron binding, derived colour-fidelity tower, provisional (MeV)", b2_cf, b2_ame, 4,
+        _bind_row("Deuteron binding, derived colour-fidelity tower, backup (retired 2026-12-04; MeV)", b2_cf, b2_ame, 4,
                   "colour_fidelity_tower", 1, 1),
         _bind_row("Helium-4 binding (MeV)", b4_m3a, b4_ame, 2, "ka_rows", 2, 2),
         (
@@ -2312,6 +3253,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ]
     dash_replacements: dict[str, str] = {
         "DASHBOARD_ROWS": "\n".join(dash_rows),
+        "ROW_DEPENDENCY_ROWS": dep_ledger_paper,
         "DASHBOARD_DIAG": _diag_dashboard_line(dg),
         "BINDING_MEDIAN_PCT": _fmt_fixed(_median(all_b_rels) * HUNDRED, 2),
         "BINDING_MEAN_PCT": _fmt_fixed(_mean(all_b_rels) * HUNDRED, 2),
@@ -2366,6 +3308,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "po212_qalpha_err_pct": _hv(abs((po212_q - po212_ame) / po212_ame) * HUNDRED),
         "beta_composite_n": int(t3d_qbeta["n_composite_transitions"]),
         "beta_composite_median_err_pct": _hv(_m(cbeta_prod["scored"]["median_abs_rel_err"]) * HUNDRED),
+        "beta_composite_headline_pauli_median_err_pct": _hv(_m(pl["composite_qbeta"]["conditional_median_abs_pct"])),
+        "beta_composite_pauli_pairing_median_err_pct": _hv(_m(pl["composite_qbeta"]["conditional_pair_median_abs_pct"])),
         "beta_composite_lattice_median_err_pct": _hv(_m(t3d_qbeta["zero_fit_3d_beta_coulomb"]["median_abs_rel_err"]) * HUNDRED),
         "alpha_emitters_n": int(t3d_qalpha["n_alpha_emitters"]),
         # Signed residuals (prediction minus measurement), for tables that quote a sign.
@@ -2389,9 +3333,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "m_n_rel_ppm": _hv(_m(obs["m_n_MeV"]["rel_ppb"]) / TEN_3),
         "ruled_trace_2h_binding_keV": _hv(b2_gg * TEN_3),
         "ruled_trace_2h_rel_pct": _hv((b2_gg - b2_ame) / b2_ame * HUNDRED),
+        # 9-strand free-neutron row: Conditional on C9-F, C9-H, C9-Lambda-e (ruled electron unit; 8G is backup).
         "deuteron_counit_skein_binding_keV": _hv(b2_skein * TEN_3),
         "deuteron_counit_skein_rel_pct": _hv((b2_skein - b2_ame) / b2_ame * HUNDRED),
-        # 9-strand free-neutron row: Conditional on C9-F, C9-H, C9-Lambda-e (ruled electron unit; 8G is backup).
         "q_beta_nine_strand_pred_MeV": _hv(n9_pred),
         "q_beta_nine_strand_exp_MeV": _hv(n9_exp),
         "q_beta_nine_strand_err_pct": _hv(abs(n9_rel) * HUNDRED),
@@ -2401,8 +3345,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     return rendered, dashboard, errors
 
 
+_DEP_SLUGS: list[str] = []  # glossary slugs row-<id>, set by render_all (the dashboard defines them)
+
+
 def dashboard_manifest() -> str:
-    """The `.ts` manifest of the dashboard block (fixed; written alongside the `.md`)."""
+    """The `.ts` manifest of the dashboard block (written alongside the `.md`)."""
+    defs = "".join(f'    "{x}",\n' for x in _DEP_SLUGS)
     return (
         'import { prose } from "../../schema/builders";\n'
         "\n"
@@ -2416,6 +3364,7 @@ def dashboard_manifest() -> str:
         '  label: "prose:accuracy-dashboard",\n'
         '  title: "Accuracy dashboard",\n'
         '  uses: ["rem:glossary-estimate-status"],\n'
+        "  defines: [\n" + defs + "  ],\n"
         "});\n"
     )
 

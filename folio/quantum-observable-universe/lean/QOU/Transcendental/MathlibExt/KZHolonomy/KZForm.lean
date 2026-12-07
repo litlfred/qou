@@ -4,6 +4,8 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Comp
+import QOU.Transcendental.MassTheory.KZHolonomy.ArnoldSumBridge
+import QOU.Core.KZLocalMonodromyAlgebra
 
 /-!
 # The Knizhnik–Zamolodchikov connection is flat
@@ -28,11 +30,19 @@ We prove:
 * `kzForm_equivariant`: `ρ(π) ω(z∘π)(u∘π) = ω(z)(u) ρ(π)` for every permutation `π`.
 * `IsTransport.comp_perm`: consequently, if `U` is the transport along a path `γ`, then
   `ρ(π)⁻¹ U ρ(π)` is the transport along the permuted path `γ ∘ π`.
+
+The forms are bundled as continuous `ℝ`-linear maps because the derivative API needs them. Their
+algebra lives in `QOU.Core.ArnoldFormLinear` (over a commutative ring, as linear maps). The one
+bridge is `coe_arnoldSum` (module `MassTheory.KZHolonomy.ArnoldSumBridge`): the underlying
+linear map of the bundled sum `Σ c_ab • (pairDiff a b).smulRight M_ab` is
+`ArnoldFormLinear.form c M`. `kzForm_apply`, `kzForm'_apply` (and `nbodyForm_apply`, `nbodyForm_eq_kzForm`, `colourFlavourForm_eq_nbodyForm`
+downstream) are that bridge followed by Core lemmas; `smulRight_smul_eq` is
+`ArnoldFormLinear.smul_decomp` at `w = re w + im w · i`.
 -/
 
 open Equiv Finset
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 variable {n : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
@@ -61,9 +71,7 @@ noncomputable def pairDiff (a b : Fin n) : (Fin n → ℂ) →L[ℝ] ℂ :=
 
 @[simp] lemma pairDiff_self (a : Fin n) : pairDiff a a = 0 := sub_self _
 
-/-- The residue `ρ(s_ab) - c`. -/
-noncomputable def resid (ρ : Equiv.Perm (Fin n) →* A) (c : ℂ) (a b : Fin n) : A :=
-  ρ (Equiv.swap a b) - algebraMap ℂ A c
+-- The residue `resid ρ c a b = ρ(s_ab) - c` is `KZHolonomy.resid` in `QOU.Core.KZLocalMonodromyAlgebra`.
 
 /-- `u ↦ (u_a - u_b) • (ρ(s_ab) - c)`. -/
 noncomputable def kzL (ρ : Equiv.Perm (Fin n) →* A) (c : ℂ) (a b : Fin n) :
@@ -92,20 +100,26 @@ noncomputable def kzForm' (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (z : Fin
 
 theorem kzForm_apply (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (z u : Fin n → ℂ) :
     kzForm ρ κ c z u = κ • kzOp ρ c z u := by
-  simp only [kzForm, kzOp, ContinuousLinearMap.coe_sum', Finset.sum_apply,
-    ContinuousLinearMap.coe_smul', Pi.smul_apply, kzL_apply, Finset.smul_sum, smul_smul,
-    dlogPair, resid]
+  rw [show kzForm ρ κ c z u = QOU.Core.ArnoldFormLinear.form (S := ℝ)
+      (fun a b => κ * (z a - z b)⁻¹) (resid ρ c) u from
+    LinearMap.congr_fun
+      (coe_arnoldSum _ (fun _ _ => rfl) (fun a b => κ * (z a - z b)⁻¹) (resid ρ c)) u,
+    QOU.Core.ArnoldFormLinear.form_apply]
+  simp only [kzOp, Finset.smul_sum, smul_smul, dlogPair, resid]
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-  congr 1
-  rw [div_eq_mul_inv]
-  ring
+  rw [div_eq_mul_inv, mul_left_comm, mul_comm (u a - u b)]
 
 lemma kzForm'_apply (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (z δ u : Fin n → ℂ) :
     kzForm' ρ κ c z δ u =
       ∑ a, ∑ b, (kzCoeff' κ z a b * (δ a - δ b) * (u a - u b)) • resid ρ c a b := by
-  simp only [kzForm', ContinuousLinearMap.coe_sum', Finset.sum_apply,
-    ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.coe_smul', Pi.smul_apply,
-    pairDiff_apply, kzL_apply, smul_smul, smul_eq_mul]
+  -- At `δ`, `kzForm'` is the Arnold-class form with coefficients `kzCoeff'_ab (δ_a - δ_b)`.
+  have hδ : kzForm' ρ κ c z δ =
+      ∑ a, ∑ b, (kzCoeff' κ z a b * (δ a - δ b)) • (pairDiff a b).smulRight (resid ρ c a b) := by
+    simp only [kzForm', ContinuousLinearMap.coe_sum', Finset.sum_apply,
+      ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.coe_smul', Pi.smul_apply,
+      pairDiff_apply, smul_eq_mul, kzL]
+  rw [hδ, ← ContinuousLinearMap.coe_coe, coe_arnoldSum _ (fun _ _ => rfl),
+    QOU.Core.ArnoldFormLinear.form_apply]
 
 lemma kzForm'_symm (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (z δ u : Fin n → ℂ) :
     kzForm' ρ κ c z δ u = kzForm' ρ κ c z u δ := by
@@ -142,11 +156,7 @@ lemma smulRight_smul_eq (w : ℂ) (P : (Fin n → ℂ) →L[ℝ] ℂ)
   refine ContinuousLinearMap.ext fun δ => ContinuousLinearMap.ext fun u => ?_
   simp only [ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.coe_smul',
     Pi.smul_apply, ContinuousLinearMap.add_apply, smul_eq_mul]
-  rw [← Complex.coe_smul, ← Complex.coe_smul,
-    smul_smul, smul_smul, ← add_smul]
-  congr 1
-  have := Complex.re_add_im w
-  linear_combination (-(P δ)) * this
+  exact QOU.Core.ArnoldFormLinear.smul_decomp (S := ℝ) (Complex.re_add_im w).symm (P δ) (L u)
 
 lemma continuousOn_kzTerm (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (a b : Fin n) :
     ContinuousOn
@@ -247,4 +257,4 @@ theorem IsTransport.comp_perm {ρ : Equiv.Perm (Fin n) →* A} {κ c : ℂ}
       _ = ρ π⁻¹ * (kzForm ρ κ c (γ t) (γ' t) * U t) * ρ π := by
           rw [h2, mul_one]; simp only [mul_assoc]
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

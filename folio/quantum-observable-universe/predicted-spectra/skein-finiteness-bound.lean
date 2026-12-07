@@ -64,17 +64,57 @@ noncomputable abbrev qInt (q : ℝ) (n : ℕ) : ℝ := QOU.QInteger.qIntBal q n
 noncomputable def qFactorial (q : ℝ) (n : ℕ) : ℝ :=
   (List.range n).foldl (fun acc k => acc * qInt q (k + 1)) 1
 
-/-- The critical condition: [A-1]_q! > [2]_q^{A-1}.
-    At A = 5: [4]_q! > [2]_q⁴ for q = 1.110. -/
--- Ref: [leitner2026] §6/skein-finiteness-bound
--- Ref: computations output: [4]! = 25.15 > [2]⁴ = 16.35
-axiom q_factorial_exceeds_at_5 (q : ℝ) (hq : 1 < q) (hq2 : q < 2) :
-    qFactorial q 4 > (qInt q 2) ^ 4
+/-- Closed forms of `[1]_q … [4]_q` for `q > 1`. -/
+theorem qInt_small_closed (q : ℝ) (hq : 1 < q) :
+    qInt q 1 = 1 ∧ qInt q 2 = q + q⁻¹ ∧ qInt q 3 = q ^ 2 + 1 + q⁻¹ ^ 2 ∧
+    qInt q 4 = q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 := by
+  have hq0 : q ≠ 0 := by positivity
+  have hd : q - q⁻¹ ≠ 0 := by
+    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+    linarith
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    (show (q ^ _ - q⁻¹ ^ _) / (q - q⁻¹) = _
+     rw [div_eq_iff hd]; field_simp; try ring)
 
-/-- Below A = 5: [A-1]_q! ≤ [2]_q^{A-1}. -/
--- Ref: [leitner2026] computations output
-axiom q_factorial_bounded_below_5 (q : ℝ) (hq : 1 < q) (hq2 : q < 2) :
-    qFactorial q 3 < (qInt q 2) ^ 3
+/-- The critical condition: [A-1]_q! > [2]_q^{A-1}.
+    At A = 5: [4]_q! > [2]_q⁴.  Proved for every `q > 1` (the former
+    unused hypothesis `q < 2` was dropped 2026-12-07): with `b = q⁻¹`,
+    `[3]_q[4]_q − [2]_q³ = [6]_q − [2]_q = q⁵ + q³ + b³ + b⁵ > 0`.
+    (Was an `axiom` citing a numerical evaluation until 2026-12-05,
+    bean `qou-i6cn`; owner card, option 2.) -/
+-- Ref: [leitner2026] §6/skein-finiteness-bound
+theorem q_factorial_exceeds_at_5 (q : ℝ) (hq : 1 < q) :
+    qFactorial q 4 > (qInt q 2) ^ 4 := by
+  obtain ⟨h1, h2, h3, h4⟩ := qInt_small_closed q hq
+  have hq0 : q ≠ 0 := by positivity
+  have e : (q ^ 2 + 1 + q⁻¹ ^ 2) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) - (q + q⁻¹) ^ 3
+      = q ^ 5 + q ^ 3 + q⁻¹ ^ 3 + q⁻¹ ^ 5 := by field_simp; ring
+  simp only [qFactorial, List.range_succ, List.range_zero, List.nil_append,
+    List.foldl_nil, List.foldl_append, List.foldl_cons]
+  rw [h1, h2, h3, h4]
+  have hb2 : 0 < q + q⁻¹ := by positivity
+  have hpos : 0 < q ^ 5 + q ^ 3 + q⁻¹ ^ 3 + q⁻¹ ^ 5 := by positivity
+  have : (q + q⁻¹) ^ 4 <
+      (q + q⁻¹) * ((q ^ 2 + 1 + q⁻¹ ^ 2) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3)) := by
+    nlinarith [mul_pos hb2 hpos, e]
+  simpa [mul_assoc] using this
+
+/-- Below A = 5: [A-1]_q! < [2]_q^{A-1}, i.e. `[3]_q < [2]_q² = [3]_q + 1`.
+    Proved for every `q > 1` (the unused hypothesis `q < 2` was dropped
+    2026-12-07). (Was an `axiom` until
+    2026-12-05, bean `qou-i6cn`.) -/
+-- Ref: [leitner2026] §6/skein-finiteness-bound
+theorem q_factorial_bounded_below_5 (q : ℝ) (hq : 1 < q) :
+    qFactorial q 3 < (qInt q 2) ^ 3 := by
+  obtain ⟨h1, h2, h3, _⟩ := qInt_small_closed q hq
+  have hq0 : q ≠ 0 := by positivity
+  have e : (q + q⁻¹) ^ 2 = q ^ 2 + 1 + q⁻¹ ^ 2 + 1 := by field_simp; ring
+  simp only [qFactorial, List.range_succ, List.range_zero, List.nil_append,
+    List.foldl_nil, List.foldl_append, List.foldl_cons]
+  rw [h1, h2, h3]
+  have hb2 : 0 < q + q⁻¹ := by positivity
+  have : (q + q⁻¹) * (q ^ 2 + 1 + q⁻¹ ^ 2) < (q + q⁻¹) ^ 3 := by nlinarith [hb2, e]
+  simpa [mul_assoc] using this
 
 /-- The closed-form bound A_max(q) ~ π / √(4 ln q) — axiomatized as an
     opaque approximation function (its asymptotics are the content of the

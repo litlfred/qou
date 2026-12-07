@@ -1,3 +1,5 @@
+import QOU.Transcendental.MassTheory.HyperbolicDihedralAngle.DihedralAngleEqEuclidean
+
 /-
 # File 3 — the hyperbolic dihedral angle along a vertical edge.
 
@@ -33,86 +35,16 @@ Archimedean (ℝ): `arccos`, `cos`, ordering — §7c.
 --   model measures them as Euclidean angles between face tangents)
 -- Ref: [milnor1982] Appendix
 -- Ref: [leitner2026] beans qou-473l (T2 File 3), qou-idvt (T2)
--/
 
-import QOU.Transcendental.MassTheory.GeodesicFaceH3
+The earlier steps of this file are a chain of modules under `HyperbolicDihedralAngle/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 dihedralAngle_edgePerp
+-/
 
 namespace QOU.Archimedean
 
 open RealInnerProductSpace
-
-/-! ### 2D inner-product helpers -/
-
-/-- An explicit horizontal Euclidean 2-vector. -/
-noncomputable def v2 (a b : ℝ) : EuclideanSpace ℝ (Fin 2) := ![a, b]
-
-/-- Embed a base direction `n : ℝ²` as a horizontal Euclidean 2-vector. -/
-noncomputable def embN (n : ℝ × ℝ) : EuclideanSpace ℝ (Fin 2) := v2 n.1 n.2
-
-/-- The inner product of two explicit horizontal 2-vectors is the dot product. -/
-theorem inner2 (a b c d : ℝ) : ⟪v2 a b, v2 c d⟫ = a * c + b * d := by
-  simp [v2, EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two]; ring
-
-/-- The norm of an explicit horizontal 2-vector. -/
-theorem norm2_one (a b : ℝ) (h : a ^ 2 + b ^ 2 = 1) : ‖v2 a b‖ = 1 := by
-  rw [EuclideanSpace.norm_eq]
-  have : ∑ i, ‖v2 a b i‖ ^ 2 = 1 := by
-    simp [v2, Fin.sum_univ_two, Real.norm_eq_abs, sq_abs]; linarith
-  rw [this, Real.sqrt_one]
-
-/-! ### The edge-perpendicular in-face tangent vector -/
-
-/-- **The interior edge-perpendicular in-face tangent vector** of a vertical face
-with base normal `n`, oriented by `s = ±1`.  It is the 90°-rotation
-`s·(−n.2, n.1)` of the normal: horizontal (so ⊥ the vertical edge), in the face
-plane (⊥ `n`, see `inner_edgePerp_self_normal`), and unit when `n` is unit and
-`s = ±1`.  The sign `s` is chosen (per wedge) so the vector points into the
-wedge, certified for a concrete wedge by `inner_edgePerp_normal`. -/
-noncomputable def edgePerp (n : ℝ × ℝ) (s : ℝ) : EuclideanSpace ℝ (Fin 2) :=
-  v2 (s * (-n.2)) (s * n.1)
-
-/-- **`edgePerp` is a unit vector** when the base normal is unit and `s = ±1`. -/
-theorem norm_edgePerp {n : ℝ × ℝ} {s : ℝ} (hn : n.1 ^ 2 + n.2 ^ 2 = 1)
-    (hs : s ^ 2 = 1) : ‖edgePerp n s‖ = 1 := by
-  rw [edgePerp]
-  apply norm2_one
-  nlinarith [hn, hs]
-
-/-- **`edgePerp n s` lies in its own face**: it is perpendicular to the face's
-base normal `n` (dot product zero) — the "in-face" certificate. -/
-theorem inner_edgePerp_self_normal (n : ℝ × ℝ) (s : ℝ) :
-    ⟪edgePerp n s, embN n⟫ = 0 := by
-  rw [edgePerp, embN, inner2]; ring
-
-/-- **The dot product of two `edgePerp` vectors.** -/
-theorem inner_edgePerp (n₁ n₂ : ℝ × ℝ) (s₁ s₂ : ℝ) :
-    ⟪edgePerp n₁ s₁, edgePerp n₂ s₂⟫
-      = s₁ * s₂ * (n₁.1 * n₂.1 + n₁.2 * n₂.2) := by
-  rw [edgePerp, edgePerp, inner2]; ring
-
-/-- **The dot product of an `edgePerp` vector with a neighbour's base normal** —
-the quantity whose SIGN certifies the interior orientation (negative = points
-into the neighbour's half-space, i.e. into the wedge). -/
-theorem inner_edgePerp_normal (n₁ n₂ : ℝ × ℝ) (s₁ : ℝ) :
-    ⟪edgePerp n₁ s₁, embN n₂⟫ = s₁ * (n₁.1 * n₂.2 - n₁.2 * n₂.1) := by
-  rw [edgePerp, embN, inner2]; ring
-
-/-! ### The dihedral angle -/
-
-/-- **The hyperbolic dihedral angle** along a common edge, between two
-edge-perpendicular in-face tangent vectors `e₁, e₂` at height `z`: the hyperbolic
-angle between them.  (For a vertical edge these are horizontal vectors; File 1
-makes the value height-independent and equal to the Euclidean angle.) -/
-noncomputable def dihedralAngle (z : ℝ) (e₁ e₂ : EuclideanSpace ℝ (Fin 2)) : ℝ :=
-  hypAngle z e₁ e₂
-
-/-- The hyperbolic dihedral angle equals the Euclidean angle between the two
-edge-perpendicular in-face tangent vectors (File 1, `z > 0`) — hence is
-height-independent. -/
-theorem dihedralAngle_eq_euclidean {z : ℝ} (hz : 0 < z)
-    (e₁ e₂ : EuclideanSpace ℝ (Fin 2)) :
-    dihedralAngle z e₁ e₂ = InnerProductGeometry.angle e₁ e₂ :=
-  hypAngle_eq_angle hz e₁ e₂
 
 /-- **The workhorse.**  If the two interior edge-perpendicular in-face vectors are
 unit (base normals unit, signs `±1`) and their dot product is `cos θ` for some

@@ -125,10 +125,10 @@ theorem eval_eq_evalWord (ρ : HeckeRep 3 d) (w : Archimedean.BraidWord 3) :
 
 /-- **`conj:t-from-trace-cyclicity` for three strands, unconditionally.** Every character of
 every 3-strand Hecke representation is invariant under braid-word reversal. -/
-theorem markovTrace_timeReversal_three (ρ : HeckeRep 3 d) (w : Archimedean.BraidWord 3) :
-    MathlibExt.MarkovTrace.markovTrace ρ (timeReversal w)
+theorem markovTrace_orientationReversal_three (ρ : HeckeRep 3 d) (w : Archimedean.BraidWord 3) :
+    MathlibExt.MarkovTrace.markovTrace ρ (orientationReversal w)
       = MathlibExt.MarkovTrace.markovTrace ρ w := by
-  simp only [MathlibExt.MarkovTrace.markovTrace, HeckeRep.character, timeReversal,
+  simp only [MathlibExt.MarkovTrace.markovTrace, HeckeRep.character, orientationReversal,
     eval_eq_evalWord]
   exact cyclic_reverse_two (genFamily3_hecke ρ) (Matrix.traceLinearMap (Fin d) R_t R_t)
     (fun x y => Matrix.trace_mul_comm x y) _ _ w
@@ -136,7 +136,7 @@ theorem markovTrace_timeReversal_three (ρ : HeckeRep 3 d) (w : Archimedean.Brai
 /-- `TFromTraceCyclicity 3 d` from the elementary three-strand argument. Not an instance: the
 general instance for every `n` is `TFromTraceCyclicityAll.tFromTraceCyclicity`. -/
 def tFromTraceCyclicity_three : TFromTraceCyclicity 3 d where
-  trace_reversal_invariant := markovTrace_timeReversal_three
+  trace_reversal_invariant := markovTrace_orientationReversal_three
 
 end ThreeStrands
 

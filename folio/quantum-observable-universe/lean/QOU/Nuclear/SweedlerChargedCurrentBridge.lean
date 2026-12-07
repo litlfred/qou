@@ -44,6 +44,8 @@ commutative rings and fields (§7c, zero `ℝ`, zero empirical literals, zero `s
 -- Ref: [kassel1995] Quantum Groups, Springer GTM 155, §III (Sweedler 4-dimensional Hopf algebra)
 -/
 
+noncomputable section
+
 namespace QOU.QBeta.SweedlerChargedCurrentBridge
 
 open Matrix
@@ -247,7 +249,8 @@ theorem epsFlavourDressed_scalar (q c : F) :
     ext i j; fin_cases i <;> fin_cases j <;> simp [leftCartanA]
   have hB : leftCartanB c c = c • (1 : Matrix (Fin 3) (Fin 3) F) := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [leftCartanB]
-  unfold epsFlavourDressed epsFlavourV3 epsN epsP
+  unfold epsFlavourDressed epsFlavourV3
+  simp only [epsN_eq, epsP_eq]
   rw [hA, hB, smul_mul_assoc, one_mul, smul_mul_assoc, one_mul, trace_smul, trace_smul]
   simp only [smul_eq_mul]
   ring
@@ -276,7 +279,7 @@ theorem trace_leftCartanA_V3 (q d₀ d₁ : F) (hq : q ≠ 0) :
       nfBorCs0 q * (q * d₀ + (q - q⁻¹) * d₁) +
       nfBorCs1 q * ((q - q⁻¹) * d₀ + q * d₁) +
       (nfBorCLplus q + nfBorCLminus q) * (q * (q - q⁻¹) * d₁) := by
-  rw [borromeanV3A_nf_expansion q hq]
+  rw [borromeanV3A_nf_expansion q hq.isUnit]
   simp [leftCartanA, A₁, A₂, mul_add, Matrix.trace_fin_three]
   ring
 
@@ -287,7 +290,7 @@ theorem trace_leftCartanB_V3 (q d₀ d₁ : F) (hq : q ≠ 0) :
       nfBorCs0 q * ((q - q⁻¹) * d₁ + q * d₁) +
       nfBorCs1 q * (q * d₀ + (q - q⁻¹) * d₁) +
       (nfBorCLplus q + nfBorCLminus q) * (q * (q - q⁻¹) * d₁) := by
-  rw [borromeanV3B_nf_expansion q hq]
+  rw [borromeanV3B_nf_expansion q hq.isUnit]
   simp [leftCartanB, B₁, B₂, mul_add, Matrix.trace_fin_three]
   ring
 
@@ -304,11 +307,14 @@ theorem trace_leftCartan_diff_V3 (q d₀ d₁ : F) (hq : q ≠ 0) :
 theorem rCondPairPos_eq (q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0)
     (hq2 : q ^ 2 + 1 ≠ 0) (_h2q : 2 * q - 1 ≠ 0) :
     e0FullOverMe q * (-epsFlavourDressed q (pairPosD0 q) (pairPosD1 q)) = rCondPairPos q := by
-  unfold epsFlavourDressed epsN epsP
+  unfold epsFlavourDressed
+  simp only [epsN_eq, epsP_eq]
   rw [trace_leftCartanA_V3 q (pairPosD0 q) (pairPosD1 q) hq,
     trace_leftCartanB_V3 q (pairPosD0 q) (pairPosD1 q) hq]
-  unfold qd2 e0FullOverMe rCondPairPos pairPosD0 pairPosD1
+  unfold e0FullOverMe rCondPairPos pairPosD0 pairPosD1
     nfBorC1 nfBorCs0 nfBorCs1 nfBorCLplus nfBorCLminus
+  simp only [Ring.inverse_eq_inv']
+  simp only [qd2_eq]
   have hd : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
   have ht : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by field_simp; ring
   rw [hd, ht]

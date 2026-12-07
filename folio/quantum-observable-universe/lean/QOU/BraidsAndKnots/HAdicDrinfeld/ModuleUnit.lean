@@ -34,7 +34,7 @@ namespace Rep
 variable {D : CasimirData k A} (U : CounitData D)
 
 /-- The unit representation: `k`, with `a` acting by `ε(a)`. -/
-noncomputable def unit : Rep.{u, w, u} D where
+def unit : Rep.{u, w, u} D where
   V := k
   ρ := (Algebra.ofId k (Module.End k k)).comp U.ε
 
@@ -77,7 +77,7 @@ theorem rid_pairAction (X : Rep.{u, w, u} D) (z : A ⊗[k] A) :
       LinearMap.add_comp, hx, hy]
 
 /-- The left unitor `k ⊗ X ≅ X`. -/
-noncomputable def leftUnitor (X : Rep.{u, w, u} D) : tensorObj (unit U) X ≅ X where
+def leftUnitor (X : Rep.{u, w, u} D) : tensorObj (unit U) X ≅ X where
   hom := ⟨(TensorProduct.lid k X.V).toLinearMap, fun a => by
     rw [tensorObj_ρ, lid_pairAction, U.counit_left]⟩
   inv := ⟨(TensorProduct.lid k X.V).symm.toLinearMap, fun a => by
@@ -95,7 +95,7 @@ noncomputable def leftUnitor (X : Rep.{u, w, u} D) : tensorObj (unit U) X ≅ X 
   inv_hom_id := hom_ext (LinearMap.ext fun x => (TensorProduct.lid k X.V).apply_symm_apply x)
 
 /-- The right unitor `X ⊗ k ≅ X`. -/
-noncomputable def rightUnitor (X : Rep.{u, w, u} D) : tensorObj X (unit U) ≅ X where
+def rightUnitor (X : Rep.{u, w, u} D) : tensorObj X (unit U) ≅ X where
   hom := ⟨(TensorProduct.rid k X.V).toLinearMap, fun a => by
     rw [tensorObj_ρ, rid_pairAction, U.counit_right]⟩
   inv := ⟨(TensorProduct.rid k X.V).symm.toLinearMap, fun a => by

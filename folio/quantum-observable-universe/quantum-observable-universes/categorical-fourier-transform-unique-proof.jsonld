@@ -14,7 +14,9 @@
   "kind": "proof",
   "title": "Proof of uniqueness of the categorical Fourier transform",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-fourier-unique"
+    "papers/quantum-observable-universe/blocks/prop-categorical-fourier-unique",
+    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-unique",
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal"
   ],
   "text": "categorical-fourier-transform-unique-proof.md",
   "provenance": "authored"

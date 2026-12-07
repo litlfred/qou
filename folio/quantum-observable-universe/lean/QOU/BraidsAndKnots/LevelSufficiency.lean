@@ -60,7 +60,7 @@ class HasMarkovTrace (P : ConfinedParticle) (q : R_q) where
   value : R_q
 
 /-- Markov trace accessor, backed by `HasMarkovTrace`. -/
-noncomputable def markovTrace (P : ConfinedParticle) (q : R_q)
+def markovTrace (P : ConfinedParticle) (q : R_q)
     [h : HasMarkovTrace P q] : R_q :=
   h.value
 

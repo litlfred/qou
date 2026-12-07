@@ -1,0 +1,48 @@
+224 II, 4. Das Problem der A.
+
+alle Fundamentalpunkte zweifach verschwindet, und kann also von B
+nur um einen Zahlenfactor verschieden sein. Auf solche Weise er-
+halten wir ohne Weiteres:
+(@— A)’ +kA(e— A)’ +1B(e— A)’ +mO(2— A)+(nB?+pAC)=0,
+wo k, l, m, n, p noch unbekannte Zahlencoefficienten sind, die wir
+hinterher mit Leichtigkeit bestimmen, indem wir auf die expliciten Werthe
+der vorkommenden Grössen in den A zurückgreifen. Die Ueberein-
+stimmung mit Formel (26) liegt auf der Hand. Bemerken wir noch,
+dass (26) in der That in die früher aufgestellte Resolvente sechsten
+Grades der Ikosaedergleichung übergeht, wenn wir in Uebereinstim-
+mung mit (24) und (15)
+
+4A=0, B=-f, (=-H z=p9
+setzen.
+
+Was die Gruppe der Gleichung (26) [im Galois’schen Sinne] an-
+geht, so ist dieselbe durch unsere früheren Erläuterungen über den
+Fall A= 0, auf die wir hier verweisen (I, 4, $ 15), mitbestimmt.
+Es ist eine Gruppe von 60 Vertauschungen, welche mit der Sub-
+stitutionsgruppe der A heloedrisch isomorph ist. Daher muss es mög-
+lich sein, die A rational durch unsere z auszudrücken. Wir erreichen
+dies am einfächsten, wenn wir aus den Gleichungen (25) zuvörderst
+die Quadrate der A und die Producte je zweier berechnen, hieraus die .
+Quotienten A,: A,: A, ableiten und dann genau so, wie eben in $ 4,
+verfahren. Dabei müssen wir neben A, B, C, die allein in den Coeffi-
+cienten von (26) auftreten, selbstverständlich das D benutzen. Wir
+können also sagen: .
+
+Die Jacobi’sche Gleichung (26) ist ein Aequivalent des Problems der
+‘A, sobald wir ausser ihren Coefficienten auch noch D gegeben denken,
+d. h. nach (16): die Quadratwurzel aus einer bestimmten ganzen Funetion
+der A, B, C.
+
+Wir fragen, wie D? sich als rationale Funetion der Wurzeln z
+mag darstellen lassen. Zu dem Zwecke bilden wir uns aus (25) die
+Differenz irgend zweier z als Function der A und finden, dass dieselbe,
+als Differenz zweier Quadrate, nach Abtrennung eines 'constanten
+Factors, immer in solche zwei Linearfactoren zerlegt werden kann,
+welche, Formel (13) zufolge, auch in D auftreten. Wir bekommen z. B.
+
+2 = (er) (OA — A) ((LHYÖ)An+ EA, + rA,)
+fürv—1, 2, 3,4, w+YV5 frv=2,83, — W% füv=1,4 m
+nehmen ist. — Multiplieiren wir nun alle diese Differenzen (jede ein-
+
+mal genommen) mit einander, so erhalten wir linker Hand die Quadrat-
+wurzel aus der Discriminante von (26), welche wir früher bereits

@@ -1,0 +1,48 @@
+24 . I, 1. Die regulären Körper
+
+‚finden sich unter ihnen, entsprechend den Ecken der Fundamental-
+bereiche, des Weiteren die speciellen soeben genannten Punktgruppen
+von zZ Punkten wieder. j
+
+Wir würden jetzt unsere neuen, die erweiterten Gruppen, in dem-
+selben Sinne gruppentheoretisch untersuchen können, wie wir dies in
+den vorhergehenden Paragraphen bei den ursprünglichen Gruppen aus-
+geführt haben. Ich möchte eine solche Discussion dem Leser als eine
+geeignete Uebungsaufgabe empfehlen und beschränke mich hier in dieser
+Richtung nur auf folgende Angabe: Selbstverständlich ist innerhalb
+der erweiterten Gruppe die. ursprüngliche Gruppe jedesmal ausgezeichnet
+enthalten. Aber ausserdem enthalten die erweiterte Oktaeder- und Iko-
+saedergruppe, sowie. die erweiterte Diedergruppe bei geradem n eine
+ausgezeichnete Untergruppe von nur 2 Operationen. Dieselbe er-
+wächst durch zweimalige Anwendung derjenigen Transformation, welche
+jeden Kugelpunkt durch den diametral gegenüberliegenden ersetzt*).
+
+$ 12. Erzeugung der Ikosaedergruppe.
+
+Rei unseren bisherigen Gruppenbetrachtungen dachten wir uns die
+
+einzelnen Gruppen fertig gegeben und suchten gleichmässigen Ueber-
+blick über ihre verschiedenen Operationen und deren gegenseitige
+Stellung zu gewinnen. In der Folge wird aber ein mehr einseitiges
+Verfahren von praktischer Bedeutung werden. Es wird sich darum
+handeln, die Gruppen durch geeignete erzeugende Operationen einzuführen,
+d. h. Operationen anzugeben, aus denen durch Wiederholung und Com-
+bination die jedesmalige Gruppe entsteht.
+
+Wir behandeln in diesem Sinne voran die Gruppe der Ikosaeder-
+drehungen, indem wir dabei noch einmal die Gebietseintheilung des
+8 9, bez. die Fundamentalbereiche des $ 10 verwerthen. Das Princip,
+welches wir dabei zu Grunde legen, haben wir implicite bereits im
+vorhergehenden Paragraphen verwandt. Da jeder Fundamentalbereich
+einer Gruppe aus jedem anderen nur je durch eine Operation der Gruppe
+gewonnen wird, so können wir die verschiedenen Fundamentalbereiche
+durch die Operationen benennen, vermöge deren sie aus einem beliebigen
+
+*) Als besonders merkwürdig will ich noch anführen, dass die aus 48 Opera-
+tionen bestehende erweiterte Oktaedergruppe dreierlei ausgezeichnete Untergruppen
+von 24 Üperationen enthält. Es sind dies zunächst, wie selbstverständlich, die
+ursprüngliche Oktaedergruppe und die erweiterte Tetraedergruppe, dann aber die-
+jenige Gruppe, welche durch Verbindung der ursprünglichen Tetraedergruppe mit
+der gerade im Texte genannten Operation ‚entsteht. Nur letztere Gruppe, nicht
+aber die „erweiterte“ Tetraedergruppe, ist Untergruppe der „erweiterten“ Iko-
+saedergruppe.

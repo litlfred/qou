@@ -35,14 +35,12 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
   [Preadditive C] [Linear F C] {fh : FrobeniusHopfData C}
 
 /-- The weighted Coulomb difference `q⁻¹·tr(Q V³_B) − q·tr(Q V³_A)`. -/
-theorem weighted_QAdj_diff_borromeanV3 (q : F) (hq : q ≠ 0) (h3 : (3 : F) ≠ 0) :
+theorem weighted_QAdj_diff_borromeanV3 (q : F) (hq : q ≠ 0) :
     q⁻¹ * trace ((Q12n + Q23n) * borromeanV3B q) - q * trace ((Q12p + Q23p) * borromeanV3A q) =
       (2 * q ^ 14 - 2 * q ^ 12 - 9 * q ^ 10 + 20 * q ^ 8 - 26 * q ^ 6 + 18 * q ^ 4
-        - 13 * q ^ 2 + 4) / (9 * q ^ 7) := by
-  rw [trace_QAdjn_borromeanV3 q hq h3, trace_QAdjp_borromeanV3 q hq h3]
-  have h9 : (9 : F) ≠ 0 := by
-    have : (9 : F) = 3 * 3 := by norm_num
-    rw [this]; exact mul_ne_zero h3 h3
+        - 13 * q ^ 2 + 4) / q ^ 7 := by
+  rw [trace_QAdjn_borromeanV3 q hq.isUnit, trace_QAdjp_borromeanV3 q hq.isUnit]
+  simp only [Ring.inverse_eq_inv']
   field_simp
   ring
 
@@ -50,7 +48,7 @@ theorem weighted_QAdj_diff_borromeanV3 (q : F) (hq : q ≠ 0) (h3 : (3 : F) ≠ 
 theorem trace_lagrangian_diff_weighted_borromean
     (τ : (fh.obj ⟶ fh.obj) →ₗ[F] F)
     (L_n L_p : CategoricalLagrangian F C fh)
-    (q c : F) (hq : q ≠ 0) (h3 : (3 : F) ≠ 0)
+    (q c : F) (hq : q ≠ 0)
     (hQn : L_n.dirac.qinv = q⁻¹)
     (hQp : L_p.dirac.qinv = q⁻¹)
     (hNabla : L_n.dirac.nablaEndo = L_p.dirac.nablaEndo)
@@ -73,13 +71,14 @@ theorem trace_lagrangian_diff_weighted_borromean
       (q⁻¹ ^ 2 - 1) * c +
       (1 - q⁻¹) *
         ((2 * q ^ 14 - 2 * q ^ 12 - 9 * q ^ 10 + 20 * q ^ 8 - 26 * q ^ 6 + 18 * q ^ 4
-          - 13 * q ^ 2 + 4) / (9 * q ^ 7)) := by
+          - 13 * q ^ 2 + 4) / q ^ 7) := by
   have hQinv : L_n.dirac.qinv = L_p.dirac.qinv := hQn.trans hQp.symm
   rw [trace_lagrangian_diff_shared_spatial_closure τ L_n L_p hQinv hNabla hCross,
     trace_matter_two_term_expansion τ L_n, trace_matter_two_term_expansion τ L_p,
     hQn, hQp, hHorizP, hHorizN, hReebN, hReebP, hMatReebN, hMatReebP,
-    trace_borromeanV3B q hq, trace_borromeanV3A q hq]
-  have hW := weighted_QAdj_diff_borromeanV3 q hq h3
+    trace_borromeanV3B q hq.isUnit, trace_borromeanV3A q hq.isUnit]
+  simp only [Ring.inverse_eq_inv']
+  have hW := weighted_QAdj_diff_borromeanV3 q hq
   have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
   linear_combination (1 - q⁻¹) * hW + (-c) * hqq
 

@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-brings-surface"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lagrange-resolvent-transform"
+  ],
   "examples": [
     "papers/quantum-observable-universe/blocks/rem-lagrange-resolvents"
   ],

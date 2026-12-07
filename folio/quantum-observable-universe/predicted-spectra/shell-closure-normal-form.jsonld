@@ -12,7 +12,7 @@
   ],
   "label": "prop:shell-closure-normal-form",
   "kind": "proposition",
-  "title": "Shell closure as symmetric Poincaré distribution in the Hecke normal form",
+  "title": "Hecke normal form of the sequential nuclear build, with a palindromic histogram at A = 4, 6",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-skein-polynomial-transfer-matrix"
   ],

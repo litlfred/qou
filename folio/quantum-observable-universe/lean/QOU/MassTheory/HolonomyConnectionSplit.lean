@@ -25,6 +25,8 @@ intertwines them. The nucleon holonomy is `B₃ = (σ₀σ₁⁻¹)³`, here `Vp
 No numerical value enters.
 -/
 
+noncomputable section
+
 namespace QOU.MassTheory.HolonomyConnectionSplit
 
 open Matrix
@@ -41,7 +43,7 @@ def Vn (q : R) : Matrix (Fin 3) (Fin 3) R := B₁ q * B₂Inv q
 
 theorem intertwine_V (q : R) (hq : q ≠ 0) : P q * Vp q = Vn q * P q := by
   unfold Vp Vn
-  rw [← mul_assoc, intertwine₁ q hq, mul_assoc, intertwine₂Inv q hq, mul_assoc]
+  rw [← mul_assoc, intertwine₁ q hq.isUnit, mul_assoc, intertwine₂Inv q hq.isUnit, mul_assoc]
 
 theorem intertwine_Vpow (q : R) (hq : q ≠ 0) (n : ℕ) : P q * Vp q ^ n = Vn q ^ n * P q := by
   induction n with
@@ -56,8 +58,8 @@ theorem intertwine_V3 (q : R) (hq : q ≠ 0) : P q * Vp q ^ 3 = Vn q ^ 3 * P q :
 theorem Vn3_conj (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     Vn q ^ 3 = P q * Vp q ^ 3 * (P q)⁻¹ := by
   have hdet : IsUnit (P q).det := by
-    rw [det_P q hq]
-    exact isUnit_iff_ne_zero.mpr (div_ne_zero (neg_ne_zero.mpr hq2) (pow_ne_zero 4 hq))
+    rw [det_P q hq.isUnit]
+    exact (neg_ne_zero.mpr hq2).isUnit.mul (hq.isUnit.ringInverse.pow 4)
   rw [intertwine_V3 q hq, mul_assoc, Matrix.mul_nonsing_inv _ hdet, mul_one]
 
 /-- Eigenvectors transfer from proton to neutron with the same eigenvalue. -/
@@ -68,7 +70,7 @@ theorem eigen_transfer (q : R) (hq : q ≠ 0) (ψ : Matrix (Fin 3) (Fin 1) R) (l
 /-- Sum of `μ = λ − 1` over the proton weight space. -/
 theorem trace_Vp3_sub_three (q : R) (hq : q ≠ 0) :
     trace (Vp q ^ 3) - 3 = -((q ^ 2 - 1) ^ 4 * (q ^ 4 + q ^ 2 + 1)) / q ^ 6 := by
-  simp only [Vp, A₁, A₂Inv, pow_succ, pow_zero, one_mul, Matrix.trace, Matrix.diag,
+  simp only [Vp, A₁, A₂Inv, Ring.inverse_eq_inv', pow_succ, pow_zero, one_mul, Matrix.trace, Matrix.diag,
     Fin.sum_univ_three, Matrix.mul_apply, Matrix.of_apply, Matrix.cons_val',
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
     Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.tail_cons, Matrix.head_fin_const]

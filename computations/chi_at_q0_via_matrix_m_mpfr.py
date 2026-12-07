@@ -87,7 +87,7 @@ from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 from derived_chi_catalogue_matrix_m_mpfr import (  # noqa: E402
     precompute_block_tables_mpfr,
     chi_via_numerical_matrix_m_mpfr,
-    chi_rust_at_q_mpf,
+    chi_rust_at_q_mpf_batch,
 )
 from derived_chi_catalogue_matrix_m import (  # noqa: E402
     ISOSPIN_DEGENERACY_NOTE,
@@ -523,13 +523,14 @@ def main() -> int:
         n_match = 0
         n_total = 0
         n_skipped = 0
-        for entry in cache_data["by_partition"]:
-            if entry["chi_lambda"] == "skipped-max-dim":
-                n_skipped += 1
-                continue
-            shape = tuple(entry["partition"])
+        # One Geck–Pfeiffer reduction for every checked shape (bean qou-mtx9).
+        checked = [e for e in cache_data["by_partition"]
+                   if e["chi_lambda"] != "skipped-max-dim"]
+        n_skipped = len(cache_data["by_partition"]) - len(checked)
+        rust_vals = chi_rust_at_q_mpf_batch(
+            [tuple(e["partition"]) for e in checked], n_strands, word, q_mpf)
+        for entry, chi_rust in zip(checked, rust_vals):
             chi_mpf = mp.mpf(entry["chi_lambda"])
-            chi_rust = chi_rust_at_q_mpf(shape, n_strands, word, q_mpf)
             n_total += 1
             if abs(chi_mpf - chi_rust) < tol:
                 n_match += 1

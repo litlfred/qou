@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "meyer1996-q-minkowski-wave",
+  "type": "article-journal",
+  "title": "Wave equations on q-Minkowski space",
+  "author": [
+    {
+      "family": "Meyer",
+      "given": "Ulrich"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "174",
+  "issue": "3",
+  "page": "457-475",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02101524",
+  "URL": "https://arxiv.org/abs/hep-th/9404054",
+  "note": "arXiv:hep-th/9404054. Metadata read 2026-12-07 from the arXiv abstract page by web fetch (arxiv.org is refused by this session's egress, so no full text is held; library ingest still open). Added from the outside citation review of docs/coordination/2026-12-07-open-questions-literature-leads.md; authors checked against the source. Journal data from Crossref for the DOI. q-exterior derivative, q-Hodge star, q-d'Alembert and q-Maxwell equations with plane-wave solutions. The leads doc first credited this paper to Majid, in error."
+}

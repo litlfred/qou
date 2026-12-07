@@ -13,7 +13,7 @@ in the complex plane with:
 
 Parametrize q(θ) = center + radius · e^(iθ); CAL-2 holds for all θ.
 Then CAL-3 becomes a 1D problem in θ:
-  g(θ) := |Q_β(q(θ))| - 0.78233341 MeV
+  g(θ) := |Q_β(q(θ))| - 0.78233356 MeV
   Q_β(q) = m_e · |(q² − 2q − 1)(q+1) / (2q³)|   (ansatz, full modulus)
 
 Scan θ ∈ [0, 2π], locate zeros of g(θ). The real solution is at θ ≈ 0
@@ -24,6 +24,9 @@ Audit-only; ansatz-dependent per PR #1127 fitting-finding audit.
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import sys
@@ -45,7 +48,7 @@ def main() -> int:
     # Vol(4_1) EXACT = 2*Cl_2(pi/3); the literal printed 53 digits, correct to 19 (qou-ckbv)
     Vol_4_1 = 2 * mp.clsin(2, mp.pi / 3)
     cal2_target = M_MU_OVER_M_E
-    cal3_target = mp.mpf("0.78233341")
+    cal3_target = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
     m_e = M_E_MEV
 
     # Apollonius circle from CAL-2
@@ -100,7 +103,7 @@ def main() -> int:
     for i in range(0, N + 1, 30):
         theta, r, rf = residuals[i]
         q = q_on_circle(theta)
-        deg = float(theta) * 180 / 3.141592653589793
+        deg = float(theta) * 180 / _NI.PI
         print(f"  {deg:7.1f}    {float(q.real):+.8f} {float(q.imag):+.8f}j     {float(cal3_target + r):.8f}      {rf:+.6e}")
 
     # Locate sign changes (= zeros of g(θ))
@@ -114,8 +117,8 @@ def main() -> int:
             continue
         if rf1 * rf2 < 0:
             sign_changes.append((i, thetas[i], thetas[i + 1], rf1, rf2))
-            deg1 = float(thetas[i]) * 180 / 3.141592653589793
-            deg2 = float(thetas[i + 1]) * 180 / 3.141592653589793
+            deg1 = float(thetas[i]) * 180 / _NI.PI
+            deg2 = float(thetas[i + 1]) * 180 / _NI.PI
             print(f"  sign change between θ={deg1:.2f}° and θ={deg2:.2f}° (residuals {rf1:+.2e} → {rf2:+.2e})")
 
     if not sign_changes:
@@ -124,7 +127,7 @@ def main() -> int:
         min_idx = min(range(N + 1), key=lambda i: abs(residuals[i][2]) if residuals[i][2] is not None else float('inf'))
         theta_min = thetas[min_idx]
         r_min = residuals[min_idx][2]
-        deg_min = float(theta_min) * 180 / 3.141592653589793
+        deg_min = float(theta_min) * 180 / _NI.PI
         print(f"  Closest approach at θ={deg_min:.2f}°: residual = {r_min:+.6e} MeV")
 
     # Refine each sign change to high precision
@@ -139,7 +142,7 @@ def main() -> int:
             cal2_check = Vol_4_1 * mp.fabs(q_zero)**2 / mp.fabs(q_zero - 1)**2 - cal2_target
             refined.append({
                 "theta": str(theta_zero),
-                "theta_deg": float(theta_zero) * 180 / 3.141592653589793,
+                "theta_deg": float(theta_zero) * 180 / _NI.PI,
                 "q_real": str(q_zero.real),
                 "q_imag": str(q_zero.imag),
                 "cal2_residual": str(cal2_check),
@@ -147,7 +150,7 @@ def main() -> int:
                 "abs_q": str(mp.fabs(q_zero)),
                 "is_real_axis": float(mp.fabs(q_zero.imag)) < 1e-15,
             })
-            deg = float(theta_zero) * 180 / 3.141592653589793
+            deg = float(theta_zero) * 180 / _NI.PI
             print(f"  θ = {deg:+.6f}°  =>  q = {float(q_zero.real):+.10f} + {float(q_zero.imag):+.10f}i")
             print(f"     CAL-2 residual = {float(cal2_check):+.4e}   CAL-3 residual = {float(r_check):+.4e} MeV")
             print(f"     |q| = {float(mp.fabs(q_zero)):.10f}, on-axis = {float(mp.fabs(q_zero.imag)) < 1e-15}")

@@ -116,7 +116,7 @@ if __name__ == "__main__":
         Z = 2 * n
         r = ev.evaluate(Z, Z)
         Bstr[Z] = r["b_strong_MeV"]
-        Bmod[Z] = r["b_strong_MeV"] - mp.mpf(coulomb_energy_mev(Z, 2 * Z))
+        Bmod[Z] = r["b_strong_MeV"] - mp.mpf(coulomb_energy_mev(Z, 2 * Z, cell="one"))
         comp = ev.complex_for_a(2 * Z)
         cells[Z] = {k: len(comp[k]) for k in ("edge_caps", "tri_caps", "tet_caps", "hinge_caps")}
     D1 = max(abs(Bmod[Z] - wit[Z]) for Z in wit if Z in Bmod)

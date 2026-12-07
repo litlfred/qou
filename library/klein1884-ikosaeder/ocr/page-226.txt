@@ -1,0 +1,51 @@
+1I, 4. Das Problem der A. 217
+
+und diese Gleichung wird befriedigt, wenn wir für die A die Aus-
+drücke (1) und für die A’ die Ausdrücke (7), oder die entsprechen-
+den, in denen A’ statt A geschrieben ist, substituiren.
+
+Die Punkte des Fundamentalkegelschnitts gruppiren sich natür-
+lich so, dass unter ihnen Aggregate von 12, 20, 30 ausgezeichneten
+sind, welche beziehungsweise durch
+
+fvi)=0, HA, A)=0, Ta, A)=0
+dargestellt werden; es sind dies zugleich die Schnittpunkte von A=0
+mit den Curven B=0, C=0, D=0. Wir wollen von diesen
+Punkten diejenigen zwei, welche je bei derselben Collineation fest-
+bleiben, durch eine gerade Linie verbinden. So bekommen wir, den
+Formen f, H, T entsprechend, beziehungsweise 6, 10 und 15 gerade
+Linien. Indem wir sodann zu jeder dieser Linien den Pol in Bezug auf
+den Fundamentalkegelschnitt construiren, erhalten wir ausgezeichnete
+Gruppen von 6, 10 und 15 Punkten der Ebene.
+Betrachten wir jetzt die Gleichungsform
+
+A=A!+AR=(.
+Offenbar sind die beiden Ecken des Coordinatensystems
+A=09,A=-0ımdA=0,A=0,
+
+welche A=(0 angehören, zusammengehörige Verschwindungspunkte
+von f; denn beide bleiben bei der Collineation S [siehe oben, Formel
+(41)] ungeändert. Daher ist A, = 0 eine der sechs Geraden, die zu f
+gehören, A, = 0, A, = 0 ist der entsprechende Pol. Uebereinstimmend
+hiermit nimmt A, bei unseren 60 Substitutionen nur folgende 12,
+paarweise bis auf das Vorzeichen übereinstimmende Werthe an:
+
+di) A, FE At+EAte’A,),
+
+und es gruppiren sich, in Folge derselben Formeln, mit dem Punkte
+
+A,=0, A,=0 nur folgende fünf zusammen:
+
+(12) A,:A,L:A=1:24’:28.
+
+Ich will die sechs solchergestalt ausgezeichneten Punkte als Funda-
+
+mentalpunkte der Ebene bezeichnen. Verbinden wir den ersten Fun-
+
+damentalpunkt mit den fünf anderen, so erhalten wir die fünf Geraden:
+ea — OA—0.
+
+Offenbar sind die linken Seiten dieser Gleichungen sämmtlich als
+Factoren in dem soeben mitgetheilten Werthe von D enthalten. Die
+Curve D=0 muss sich aber nothwendig gegen alle Fundamen-
+talpunkte gleichförmig verhalten. Die Curve D= 0 zerfällt daher in

@@ -30,7 +30,7 @@ LaTeX label: `lem:addable-cell-indexing`
 
 namespace QOU.SchurWeyl
 
-open YoungDiagram Finset QOU.Mathlib
+open YoungDiagram Finset QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio
 
 /-- An addable cell sits in row `≤ colLen 0`: either it is in row `0`, or the cell above it is in
 `μ`, which bounds its row by the column height. -/

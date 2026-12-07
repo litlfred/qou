@@ -1,0 +1,58 @@
+in functionentheoretischem Sinne behandelt. 81
+
+Wenn ich den hiermit bezeichneten Schritt nicht mehr explicite
+ausführe, auch die Convergenz und die analytische Fortsetzung der
+angedeuteten Entwickelungen nicht näher discutire, so geschieht es,
+weil wir mittlerweile alle Vorbedingungen gewonnen haben, um die
+Untersuchung der Functionen z,, #, an eine fertige und wohlgekannte
+Theorie anzuschliessen. Es ist die Lehre von den Riemann’schen
+
+P-Functionen:
+pP W By x
+AA)
+
+und der Darstellung ihrer verschiedenen Zweige durch Gaussische hyper-
+geometrische Reihen“).
+
+Ich habe bereits gesagt, dass ich betreffs der P-Functionen keinerlei
+speeifische Vorkenntnisse voraussetzen will. So mögen wir diese
+Funetionen hier in derjenigen Weise definiren, die sich an unsere bis-
+herigen Entwickelungen am bequemsten anschliesst, nämlich als Lösungen
+der folgenden linearen Differentialgleichung zweiter Ordnung:
+
+BE) Pt za (le) AH+R+ENE)
+P ‚ , ‚ , ,
++ aan es — (ae + BP yr)a+ BB) 0,
+(we @+@’+ß+B’+9-+Y’ immer gleich 1 genommen ist).**)
+Offenbar ist (38) ein specieller Fall von (39); wir haben, um (38) zu
+gewinnen, in (39) nur zu schreiben:
+
+1 1 ‚_ 1
+IT Air 7 er Tre)
+was mit der Bedingung @+«a’+ß+ß’+y»+y’=1 verträglich
+ist, weil v, in allen unseren Fälleu—=2 ist. Es sind also 2, , 2,, mit Rück-
+sicht auf den besonderen Werth von v,, specielle Fälle der Function:
+
+„A ’
+P=y, a=Z, u——a ET) B=—B —
+
+ı 1 1
+%, m 4
+(40) P ?
+
+1 1
+
+*) Wer in diese Theorie eindringen will, thut wohl noch immer am Besten
+neben Gauss’ Disquisitiones generales circa seriem infinitam etc. (1812, Werke t. III)
+und Kummer’s Abhandlungen über die hypergeometrische Reihe (1836, Crelle's
+Journal Bd. 15) die Originalarbeit von Riemann zu studiren: Beiträge zur Theorie
+der durch die Gauss’sche Reihe T («, ß, y, &) darstellbaren Functionen (Bd. 7 der
+Göttinger Abhandlungen (1857), oder Werke, p. 62—82).
+
+**) Man gewinnt diese Differentialgleichung durch leichte Umsetzung aus der-
+
+« 0 2 e
+jenigen, welche Riemanhı 1. c. speciell für P ( A y :) mittheilt (Werke,
+pP. 75).
+
+Klein, Gleichungen 5. Grades. 6

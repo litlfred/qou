@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Gauge conformal invariance",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-gauge-conformal-invariance"
+    "papers/quantum-observable-universe/blocks/thm-gauge-conformal-invariance",
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator"
   ],
   "text": "gauge-conformal-invariance-proof.md",
   "provenance": "authored"

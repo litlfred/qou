@@ -38,9 +38,11 @@ separation axiom read inside each `T.H n`. Every other field is unchanged.
 ## What is derived (sorry-free, no new axiom)
 
 * `gen_eq_kzHeckeC` — `φ m (g j)` is the image of the Hecke generator under `kzHeckeC`.
-* `heckeMonodromy` — **the level-wise class still implies `HeckeMonodromy T q ε`.**
-* `ofGlobal` — every instance of the old class gives one of the new class (restrict `φ m` to
-  `T.H m`). So nothing the old class proved is lost.
+* **The level-wise class still implies `HeckeMonodromy T q ε`:** feed `gen_eq_kzHeckeC` to the
+  algebraic `SeparatedLevel.heckeMonodromy_of_heckeImages` (over a commutative ring) with
+  `ρ m = kzHeckeC m c κ`.
+* `KZMonodromyTowerOfGlobal.ofGlobal` — every instance of the old class gives one of the new class
+  (restrict `φ m` to `T.H m`). So nothing the old class proved is lost.
 
 ## What this does NOT do
 
@@ -62,7 +64,8 @@ Base ring: generic `CommRing R`, `Ring A`, `Ring B`; the analysis is confined to
 over `ℂ`, as in `KZMonodromyTower`.
 
 Archimedean step: T2 `KZMonodromyTowerLevel.gen_eq_kzHeckeC` (KZ transport along the half-turn,
-via `localMonodromy_eq`); every other declaration is the Hecke presentation pulled back.
+via `localMonodromy_eq`); the Hecke presentation pulled back is algebraic and lives in
+`HeckeTemperleyLieb/SeparatedLevelRelations`.
 
 -- Ref: [kohno1987] Kohno, Ann. Inst. Fourier 37 (1987), Thm 1.2.8; held copy `library/kohno1987-aif`.
 -- Ref: [jimbo1986] Jimbo, A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang–Baxter equation,
@@ -71,7 +74,7 @@ via `localMonodromy_eq`); every other declaration is the Hecke presentation pull
 
 namespace QOU.Mass.KZGeom
 
-open QOU.Mass.KohnoAssembly QOU.Mass.KZHolonomy QOU.MathlibExt.Braid
+open QOU.Mass.KohnoAssembly _root_.KZHolonomy QOU.MathlibExt.Braid
 open QOU.MathlibExt.OcneanuTrace QOU.SchurWeyl QOU.MathlibExt.SeparatedLevel
 open Complex
 
@@ -110,51 +113,6 @@ variable {κ c : ℂ} {φ : ∀ m : ℕ, T.H m →+* Mat m} {U : ∀ m : ℕ, Fi
 theorem gen_eq_kzHeckeC [h : KZMonodromyTowerLevel T q ε χ κ c φ U] (m : ℕ) (j : Fin m) :
     φ m (genAt T j) = kzHeckeC m c κ (KZMonodromyTower.hσ κ m j) := by
   rw [h.gen m j, localMonodromy_eq κ c j (h.transport m j), kzHeckeC_σ]
-
-/-- **The level-wise class implies `HeckeMonodromy`.** Every relation is pulled back from the KZ
-Hecke representation `kzHeckeC` through the separating family, inside the level where it lives
-(`SeparatedLevel.heckeMonodromy_of_separates`, algebraic). -/
-theorem heckeMonodromy [h : KZMonodromyTowerLevel T q ε χ κ c φ U] : HeckeMonodromy T q ε := by
-  have hsmul : ∀ m (r : R) (a : T.H m), φ m (r • a) = χ r • φ m a := fun m r a => by
-    rw [Algebra.smul_def, map_mul, h.scalar, Algebra.algebraMap_eq_smul_one, smul_mul_assoc,
-      one_mul]
-  have hqi : χ ((q⁻¹ : Rˣ) : R) = (qC κ)⁻¹ := by
-    have h1 : χ (q : R) * χ ((q⁻¹ : Rˣ) : R) = 1 := by
-      rw [← map_mul, Units.mul_inv, map_one]
-    rw [h.χ_q] at h1
-    exact eq_inv_of_mul_eq_one_right h1
-  refine heckeMonodromy_of_separates h.separating q ε h.shadow_at_one (fun m j => ?_)
-    (fun m i hi => ?_) (fun m i j hij hj => ?_)
-  · have hq := congrArg (kzHeckeC m c κ)
-      (Hecke.σ_quadratic_qou (K := ℂ) (q := qC κ) (qi := (qC κ)⁻¹) (n := m)
-        (mul_inv_cancel₀ (qC_ne_zero κ)) j)
-    rw [map_mul, map_add, map_smul, map_one] at hq
-    rw [map_mul, map_add, map_one, hsmul, map_sub, h.χ_q, hqi, gen_eq_kzHeckeC (h := h)]
-    exact hq
-  · have hbr := congrArg (kzHeckeC m c κ)
-      (Hecke.σ_braid ℂ (qC κ) (qC κ)⁻¹ m ⟨i, by omega⟩ hi)
-    simp only [map_mul] at hbr
-    rw [map_mul, map_mul, map_mul, map_mul, gen_eq_kzHeckeC (h := h), gen_eq_kzHeckeC (h := h)]
-    exact hbr
-  · have hc := congrArg (kzHeckeC m c κ)
-      (Hecke.σ_commute ℂ (qC κ) (qC κ)⁻¹ m ⟨j, hj⟩ ⟨i, by omega⟩ hij)
-    simp only [map_mul] at hc
-    rw [map_mul, map_mul, gen_eq_kzHeckeC (h := h), gen_eq_kzHeckeC (h := h)]
-    exact hc.symm
-
-/-- **The old class gives the new one.** Restrict each `φ m : A →+* Mat m` to `T.H m`. -/
-theorem ofGlobal {φ' : ∀ m : ℕ, A →+* Mat m}
-    [h : KZMonodromyTower T q ε χ κ c φ' U] :
-    KZMonodromyTowerLevel T q ε χ κ c (fun m => (φ' m).comp (T.H m).val.toRingHom) U where
-  transport := h.transport
-  gen m j := h.gen m j
-  scalar m r := h.scalar m r
-  χ_q := h.χ_q
-  separating n a b ha hb hab := by
-    obtain ⟨N, hN⟩ := hab
-    exact h.separating a b ⟨max N n, fun m hm =>
-      hN m (le_of_max_le_right hm) (le_of_max_le_left hm)⟩
-  shadow_at_one := h.shadow_at_one
 
 end KZMonodromyTowerLevel
 

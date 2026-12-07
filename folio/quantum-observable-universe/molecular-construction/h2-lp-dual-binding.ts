@@ -1,10 +1,11 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
 /**
  * LP dual binding optimization for H₂.
  */
-export default proposition({
-  label: "prop:h2-lp-dual-binding",
+export default conjecture({
+  label: "conj:h2-lp-dual-binding",
+  renamedFrom: ["prop:h2-lp-dual-binding"],
   lean: { ref: "qou:QOU.Observations.h2_lp_dual_binding", validation: "not_checked" },
   title: "LP dual gives optimal $H_2$ binding",
   uses: [

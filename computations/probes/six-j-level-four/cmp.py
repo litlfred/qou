@@ -1,7 +1,8 @@
 import sys, itertools, mpmath as mp
 sys.path.insert(0,'../mtower/m3_fusion')
 from fusion_engine import Fusion  # PR 11620
-mp.mp.dps=30
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)
 E=Fusion(mp.mpf('1.3'))
 qi=E.qi; qf=E.qfac
 def d2(a,b,c): return E.delta(a,b,c)**2

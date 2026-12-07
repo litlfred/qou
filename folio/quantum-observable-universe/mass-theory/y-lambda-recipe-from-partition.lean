@@ -295,20 +295,27 @@ noncomputable def jonesMarkovTagged {R : Type u} [Field R]
       MarkovTraceConvention.wenzlSchur :=
   rfl
 
-/-- **External axiom (Wenzl 1988):** y_λ recipe matches the canonical
-    Jones-Markov coefficient via Macdonald hook telescope. -/
+/-- **Wenzl recipe specification (named hypothesis class).**
+
+    The y_λ recipe matches the canonical Jones–Markov coefficient on
+    genuine partitions (Wenzl 1988, Invent. Math. 92, via the Macdonald
+    hook telescope, see `macdonald-hook-telescope.lean`).  This was a
+    global `axiom`; it is now a class field, so `y_lambda_recipe_correct`
+    states the assumption in its signature (strangler bean `qou-i6cn`).
+    No instance is declared; no numbers depend on it. -/
 -- Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors," Invent. Math. 92 (1988). Verified-clean — see folio/bib-qa-verifications.json
-axiom y_lambda_recipe_correct_axiom :
-    ∀ {R : Type u} [Field R] (q : R) (lam : List ℕ),
+class WenzlRecipeSpec (R : Type u) [Field R] : Prop where
+  y_lambda_recipe_correct_axiom :
+    ∀ (q : R) (lam : List ℕ),
       (∀ p ∈ lam, 0 < p) → List.Sorted (· ≥ ·) lam →
       JonesMarkovCoefficient q lam = yLambdaRecipe lam q
 
-theorem y_lambda_recipe_correct {R : Type u} [Field R]
+theorem y_lambda_recipe_correct {R : Type u} [Field R] [WenzlRecipeSpec R]
     (q : R) (lam : List ℕ)
     (_hpos : ∀ p ∈ lam, 0 < p)
     (_hnonincr : List.Sorted (· ≥ ·) lam) :
     JonesMarkovCoefficient q lam = yLambdaRecipe lam q :=
-  y_lambda_recipe_correct_axiom q lam _hpos _hnonincr
+  WenzlRecipeSpec.y_lambda_recipe_correct_axiom q lam _hpos _hnonincr
 
 /-- **External axiom (Wenzl 1988):** Plancherel completeness
     `Σ_λ⊢n d_λ · y_λ(q) = 1`. -/

@@ -10,6 +10,8 @@ Same normalisation as f6b_framed_mass_probe.Jfr: J^fr = [2]^(kn) W_k (no writhe 
 import sys
 from functools import lru_cache
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
 
 
 class Fusion:
@@ -96,8 +98,8 @@ class Fusion:
 
 
 if __name__ == "__main__":
-    mp.mp.dps = 40
-    E = Fusion(mp.mpf("1.109978582751380807591669"))
+    set_compute_dps(40)
+    E = Fusion(mp.mpf(Q_50_DIGIT_STR))
     # orthogonality check
     for k in (1, 2, 3):
         for j, (A, Fm, _) in E.blocks(k).items():

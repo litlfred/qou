@@ -33,7 +33,8 @@ label-dependent coefficients, `Y_{ab} = α_{ab} • 1 + β_{ab} • σ`. A QED i
   (`beta_eq_zero_of_covariant`): the only crossing-covariant local insertion is a **scalar**.
 * **§B — the fixed-position charge insertion is not covariant.** Using the position operators
   `Q₁₂, Q₂₃` (which do commute with their own crossing) as `Y` gives a first-order defect with
-  `(2,2)` entry `−(2/3)(q − q⁻¹)(q² + 1)` (`posDefect_22`), nonzero for `q⁴ ≠ 1`. On the weight space the
+  `(2,2)` entry `−6(q − q⁻¹)(q² + 1)` in the ninth-units of `NucleonWeightSpaceTwoTerm` §8
+  (`−(2/3)(q − q⁻¹)(q² + 1)` in charge units, `posDefect_22`), nonzero for `q⁴ ≠ 1`. On the weight space the
   flavour does **not** travel with the strand at `q ≠ 1`, because `Ř` is not the permutation.
 * **§C — the scalar insertion is a colored writhe.** With a scalar `Y`, the deformed word is the
   undeformed word times a scalar factor (`defWord_eq_smul`), whose first-order coefficient is the
@@ -72,6 +73,8 @@ derived), and it is not fitted here.
 -- [milnor1957] (`μ̄` invariants; antisymmetry under odd relabelling).
 -/
 
+noncomputable section
+
 namespace QOU.BraidsAndKnots.CrossingCovariantQED
 
 open Matrix
@@ -90,8 +93,10 @@ def G₁ {S : Type*} [CommRing S] (h q : S) : Matrix (Fin 3) (Fin 3) S := !![q, 
 /-- See `G₁`. -/
 def G₂ {S : Type*} [CommRing S] (h q : S) : Matrix (Fin 3) (Fin 3) S := !![0, 1, 0; 1, h, 0; 0, 0, q]
 
-theorem A₁_eq_G₁ (q : R) : A₁ q = G₁ (q - q⁻¹) q := rfl
-theorem A₂_eq_G₂ (q : R) : A₂ q = G₂ (q - q⁻¹) q := rfl
+theorem A₁_eq_G₁ (q : R) : A₁ q = G₁ (q - q⁻¹) q := by
+  simp only [A₁, Ring.inverse_eq_inv']; rfl
+theorem A₂_eq_G₂ (q : R) : A₂ q = G₂ (q - q⁻¹) q := by
+  simp only [A₂, Ring.inverse_eq_inv']; rfl
 
 /-- The local insertion over a commutative ring. -/
 def localInsG {S : Type*} [CommRing S] (a b : S) (X : Matrix (Fin 3) (Fin 3) S) :
@@ -150,12 +155,12 @@ def r3Defect (q aab bab aac bac abc bbc : R) : Matrix (Fin 3) (Fin 3) R :=
 theorem r3Defect_eq (q aab bab aac bac abc bbc : R) (hq : q ≠ 0) :
     r3Defect q aab bab aac bac abc bbc
       = bac • (A₁ q * A₂ q * A₂ q * A₁ q - A₂ q * A₁ q * A₁ q * A₂ q) := by
-  rw [r3Defect, r3DefectG_eq _ _ _ _ _ _ _ _ (by field_simp; ring)]; rfl
+  rw [r3Defect, r3DefectG_eq _ _ _ _ _ _ _ _ (by field_simp; ring), A₁_eq_G₁, A₂_eq_G₂]
 
 /-- The `(0,0)` entry of `σ₁σ₂²σ₁ − σ₂σ₁²σ₂` on the `(2,1)` weight space. -/
 theorem sq_diff_00 (q : R) :
-    (A₁ q * A₂ q * A₂ q * A₁ q - A₂ q * A₁ q * A₁ q * A₂ q) 0 0 = q ^ 2 - 1 :=
-  mid_diff_00 (q - q⁻¹) q
+    (A₁ q * A₂ q * A₂ q * A₁ q - A₂ q * A₁ q * A₁ q * A₂ q) 0 0 = q ^ 2 - 1 := by
+  rw [A₁_eq_G₁, A₂_eq_G₂]; exact mid_diff_00 (q - q⁻¹) q
 
 /-- **Covariance ⇔ the middle pair's `σ`-coefficient vanishes** (for `q² ≠ 1`). -/
 theorem r3Defect_eq_zero_iff (q aab bab aac bac abc bbc : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
@@ -203,13 +208,11 @@ def posDefect (q : R) : Matrix (Fin 3) (Fin 3) R :=
   (A₁ q * Q12p * A₂ q * A₁ q + A₁ q * A₂ q * Q23p * A₁ q + A₁ q * A₂ q * A₁ q * Q12p)
   - (A₂ q * Q23p * A₁ q * A₂ q + A₂ q * A₁ q * Q12p * A₂ q + A₂ q * A₁ q * A₂ q * Q23p)
 
-theorem posDefect_22 (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
-    posDefect q 2 2 = -(2 / 3) * (q - q⁻¹) * (q ^ 2 + 1) := by
+theorem posDefect_22 (q : R) (hq : q ≠ 0) :
+    posDefect q 2 2 = -6 * (q - q⁻¹) * (q ^ 2 + 1) := by
   simp only [posDefect, A₁, A₂, Q12p, Q23p, Matrix.sub_apply, Matrix.add_apply,
-    Matrix.mul_apply, Fin.sum_univ_three]
+    Matrix.mul_apply, Fin.sum_univ_three, Ring.inverse_eq_inv']
   simp
-  have h9 : (9 : R) ≠ 0 := by
-    rw [show (9 : R) = 3 * 3 by norm_num]; exact mul_ne_zero h3 h3
   field_simp
   ring
 
@@ -217,15 +220,16 @@ theorem posDefect_ne_zero (q : R) (hq : q ≠ 0) (h2 : (2 : R) ≠ 0) (h3 : (3 :
     (hq2 : q ^ 2 ≠ 1) (hq2' : q ^ 2 + 1 ≠ 0) : posDefect q ≠ 0 := by
   intro h
   have h22 := congrFun (congrFun h 2) 2
-  rw [posDefect_22 q hq h3, Matrix.zero_apply] at h22
+  rw [posDefect_22 q hq, Matrix.zero_apply] at h22
   have hh : q - q⁻¹ ≠ 0 := by
     intro h0
     apply hq2
     have : q * (q - q⁻¹) = q ^ 2 - 1 := by field_simp
     rw [h0, mul_zero] at this
     linear_combination -this
-  have h23 : (2 / 3 : R) ≠ 0 := div_ne_zero h2 h3
-  exact mul_ne_zero (mul_ne_zero (neg_ne_zero.mpr h23) hh) hq2' h22
+  have h6 : (6 : R) ≠ 0 := by
+    rw [show (6 : R) = 2 * 3 by norm_num]; exact mul_ne_zero h2 h3
+  exact mul_ne_zero (mul_ne_zero (neg_ne_zero.mpr h6) hh) hq2' h22
 
 /-! ## §C. The scalar insertion is a colored writhe, and it vanishes on `V³` -/
 

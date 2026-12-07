@@ -16,7 +16,7 @@ This file takes that last step. Everything general it needs is already proved:
 | | |
 |---|---|
 | the annulus argument principle, factors off the contours | `argumentPrinciple_annulus_filter` |
-| analytic functions factorise over their zeros | `QOU.Mathlib.exists_finset_factorisation` |
+| analytic functions factorise over their zeros | `CircleIntegralFinsetSum.exists_finset_factorisation` |
 | the contour identity for `θ_P` | `qTheta_winding_step` |
 | `θ_P(−P^{2k}) = 0` | `qTheta_neg_zpow_eq_zero` |
 
@@ -195,7 +195,7 @@ theorem qThetaC_factorisation_annulus (P : ℝ) (hP : 1 < P) (c d : ℝ) (hc : 0
     have := hfV.eqOn_zero_of_preconnected_of_eventuallyEq_zero hVconn hu hcon hmidV
     exact hmidne (by simpa using this)
   obtain ⟨S, m, g, hg, hgne, hmpos, hSV, hEq⟩ :=
-    QOU.Mathlib.exists_finset_factorisation hVopen hVconn hVne hK hVK hf hord
+    CircleIntegralFinsetSum.exists_finset_factorisation hVopen hVconn hVne hK hVK hf hord
   refine ⟨S, m, g, hg, fun z h1 h2 => hgne ⟨z, ?_⟩, hmpos, fun a ha => ?_, hEq⟩
   · rw [hVdef]; exact ⟨h1, h2⟩
   · have := hSV a ha; rw [hVdef] at this; exact this
@@ -295,7 +295,7 @@ theorem qThetaC_zeros_annulus (P : ℝ) (hP : 1 < P) (r R : ℝ) (hr : 0 < r) (h
     fun a ha => ⟨fun h => hnr a h (hSzero a ha), fun h => hnR a h (hSzero a ha)⟩
   refine ⟨S.filter (fun a => r < ‖a‖ ∧ ‖a‖ < R), m, fun a ha => (Finset.mem_filter.1 ha).2,
     fun a ha => hmpos a (Finset.mem_filter.1 ha).1,
-    fun a ha => QOU.Mathlib.analyticOrderAt_eq_of_finset_factorisation hVopen hg hgV hSVmem hEq
+    fun a ha => CircleIntegralFinsetSum.analyticOrderAt_eq_of_finset_factorisation hVopen hg hgV hSVmem hEq
       (Finset.mem_filter.1 ha).1, ?_, ?_⟩
   · -- the zeros in the annulus are exactly the filtered factors
     intro z hz1 hz2

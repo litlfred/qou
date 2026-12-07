@@ -1,0 +1,90 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-07T07:21:06.479263+00:00",
+  "commitSha": "7e6e52c8564f1f5e8d2243bff95dd66259def51f",
+  "assertions": [
+    {
+      "name": "v5_reproduced",
+      "computed": "16.16",
+      "expected": "16.16",
+      "passed": true,
+      "source": "one-density-three-radii.witness.json V5 production-row mean (16.16 %)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 5,
+  "computation": "one-density-octahedral-row",
+  "scriptFile": "one_density_octahedral_row.py",
+  "scriptHash": "a5576e023635",
+  "scriptCommitSha": "c38ba4f4e9e3baf480f7dafaaa5d1aec17a730db",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/octahedral_cells/one_density_octahedral_row.py"
+    ],
+    "reproduce": "python3 -u computations/probes/octahedral_cells/one_density_octahedral_row.py"
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluator proton pin",
+  "weight_family": "markov_y_lambda_convention_D",
+  "description": "CONDITIONAL ROWS: one-density (V5) binding + octahedral cell term b rho^4 on every complete octahedron, with production edges (V5_plus_octahedra) and with TF edges (V5_TF_edges_plus_octahedra, PREREGISTRATION-row-tf.md); conditional on OctahedralCellTerm, EdgeShareLogAffineInClosure (TF row) and OneDensity, no instance; production unchanged.",
+  "id": "one-density-octahedral-row",
+  "prereg": [
+    "PREREGISTRATION-row.md",
+    "PREREGISTRATION-row-tf.md"
+  ],
+  "sets": {
+    "binding": 2542
+  },
+  "w_oct_MeV": "5.05330678626",
+  "variants": {
+    "V5_one_density": {
+      "mean_abs_pct": "16.1595",
+      "median_abs_pct": "16.5485",
+      "weighted_abs_pct": "16.7009",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "-4.3132",
+        "A_17_to_56": "-11.721",
+        "A_57_to_150": "-15.402",
+        "A_151_plus": "-17.542"
+      }
+    },
+    "V5_plus_octahedra": {
+      "mean_abs_pct": "7.90088",
+      "median_abs_pct": "7.72205",
+      "weighted_abs_pct": "7.45758",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "3.3805",
+        "A_17_to_56": "-4.8283",
+        "A_57_to_150": "-7.3078",
+        "A_151_plus": "-7.572"
+      }
+    },
+    "V5_TF_edges_plus_octahedra": {
+      "mean_abs_pct": "4.76834",
+      "median_abs_pct": "4.1946",
+      "weighted_abs_pct": "4.07574",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "10.277",
+        "A_17_to_56": "0.0052514",
+        "A_57_to_150": "-3.543",
+        "A_151_plus": "-4.1545"
+      }
+    }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

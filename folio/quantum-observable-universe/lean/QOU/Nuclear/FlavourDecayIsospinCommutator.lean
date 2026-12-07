@@ -52,6 +52,8 @@ No numerical value enters. No `sorry`, no axiom, no `ℝ`.
 -- Ref: [reshetikhin-turaev1990] Commun. Math. Phys. 127 (1990) (pivotal quantum trace)
 -/
 
+noncomputable section
+
 namespace QOU.QBeta.FlavourDecayIsospinCommutator
 
 open Matrix
@@ -95,9 +97,10 @@ theorem commutator_n (q : R) : EFn q - FEn q = -1 := by
 /-- **`epsIso` satisfies the defining equation of C1 for every pair of elements.** -/
 theorem epsIso_eq_weight_trace (q : R) (Mp Mn : Matrix (Fin 3) (Fin 3) R) :
     epsIso q Mp Mn = epsN q Mn - epsP q Mp := by
-  unfold epsIso epsN epsP
+  unfold epsIso
+  simp only [epsN_eq, epsP_eq]
   rw [commutator_p, commutator_n]
-  simp only [Kp, Kn, Matrix.mul_one, Matrix.mul_neg, Matrix.neg_mul, Matrix.smul_mul,
+  simp only [Kp, Kn, Ring.inverse_eq_inv', Matrix.mul_one, Matrix.mul_neg, Matrix.neg_mul, Matrix.smul_mul,
     Matrix.one_mul, trace_neg, trace_smul, smul_eq_mul]
   ring
 
@@ -132,15 +135,16 @@ theorem epsIso_photonPair (q : R) (hq : q ≠ 0) (φ₀ φ₁ φ₀₁ ψ₀ ψ�
     epsIso q (photonPairP q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) (photonPairN q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) =
       -(q - q⁻¹) * trace (photonPairP q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) / qd2 q ^ 3 := by
   rw [epsIso_eq_weight_trace]
-  unfold epsN epsP
+  simp only [epsN_eq, epsP_eq]
   rw [trace_photonPairN_eq_P q hq]
   ring
 
 /-- **On the scored element `V³` the flavour functional is `−h·tr V³ / [2]³`.** -/
 theorem epsFlavourV3_eq_neg_h_trace (q : R) (hq : q ≠ 0) :
     epsFlavourV3 q = -(q - q⁻¹) * trace (borromeanV3A q) / qd2 q ^ 3 := by
-  unfold epsFlavourV3 epsN epsP
-  rw [trace_borromeanV3B q hq, ← trace_borromeanV3A q hq]
+  unfold epsFlavourV3
+  simp only [epsN_eq, epsP_eq]
+  rw [trace_borromeanV3B q hq.isUnit, ← trace_borromeanV3A q hq.isUnit]
   ring
 
 /-! ## 3. Scope-(b) negatives -/
@@ -171,7 +175,8 @@ theorem orientation_swap_photonPair (q : R) (hq : q ≠ 0) (φ₀ φ₁ φ₀₁
     epsSwapped q (photonPairP q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) (photonPairN q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) =
       -epsIso q (photonPairP q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) (photonPairN q φ₀ φ₁ φ₀₁ ψ₀ ψ₁ ψ₀₁) := by
   rw [epsIso_eq_weight_trace]
-  unfold epsSwapped epsN epsP
+  unfold epsSwapped
+  simp only [epsN_eq, epsP_eq]
   rw [trace_photonPairN_eq_P q hq]
   ring
 
