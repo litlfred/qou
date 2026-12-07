@@ -18,8 +18,9 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-zeta8-witness-level2-su2",
   "cites": [
-    "references/wenzl1987",
+    "references/wenzl1988",
     "references/jones1987",
+    "references/goodman-delaharpe-jones1989",
     "references/witten1989"
   ],
   "tags": [
