@@ -1,23 +1,11 @@
-By [Abelianisation of the MI integral on exceptional divisors](#prop:mi-sw-abelianisation), for each vertical
-degree $n\geq 0$ the Killing-norm projection of the surface-ordered
-multiplicative integral onto the $n$-jet component equals the prolonged
-Seiberg--Witten period, $\lVert\mathrm{MI}\!\int_{\mathcal{S}_c}\rVert_{J^n} =
-\lvert a_D^{(n)}\rvert$. The jet prolongation tower $\{J^n E\}_{n\geq 0}$ is
-exhaustive — every vertical component of the connection lives at some finite jet
-degree — so the surface-ordered integral is the (convergent) sum of its jet
-components.
+**Proof (conditional).** Once the realised integral is split by jet degree and each piece is matched with a period, the identity is just linearity of $\tau$. Both of those steps are assumptions, and the argument below says where each one enters.
 
-The Archimedean realisation $\tau$ is additive on the graded pieces of the jet
-filtration (it is exact on the associated graded of the prolongation tower), so
-it commutes with the degree sum:
+*Splitting by jet degree.* The jet prolongation tower $\{J^nE\}_{n\ge0}$ grades the vertical components of the connection, and the first hypothesis is that the multiplicative integral over $\mathcal{S}_c$ is the sum of its jet components: $\mathrm{MI}\!\int_{\mathcal{S}_c}=\sum_n(\text{$n$-jet component})$. For a tower truncated at a finite order $N$ this is a finite sum. For the full sum over $n\ge0$ it also requires convergence of the series in the target of $\tau$, which is not established here.
 
-$$
-\tau\!\left(\mathrm{MI}\!\!\int_{\mathcal{S}_c}\bigl(\nabla_A q,\,L\wedge F^+\bigr)\right)
-= \sum_{n\geq 0}\tau\bigl(\text{$n$-jet component}\bigr)
-= \sum_{n\geq 0} a_D^{(n)}.
-$$
+*Passing $\tau$ through the sum.* The realisation $\tau$ is linear, so on a finite sum it gives $\tau(\mathrm{MI}\!\int_{\mathcal{S}_c})=\sum_{n<N}\tau(\text{$n$-jet component})$. Extending this to $n\ge0$ needs $\tau$ to be continuous for the topology in which the series converges, which is part of the same convergence hypothesis.
 
-Rewriting each period as its residue sum
-([The Seiberg–Witten period is an algebraic residue sum](#prop:sw-period-residue-sum)) gives the second
-equality. Exhaustiveness and additivity of the decomposition enter as hypotheses, from
-which the graded-sum identity follows. $\qquad\blacksquare$
+*Matching each piece with a period.* The second hypothesis is that $\tau$ of the $n$-jet component equals the prolonged period $a_D^{(n)}$. The [MI--SW abelianisation](#prop:mi-sw-abelianisation), itself conditional on its abelianisation hypothesis, gives only the absolute value, $\lVert\mathrm{MI}\!\int\rVert_{J^n}=\lvert a_D^{(n)}\rvert$. A sum of complex numbers is not determined by their absolute values, so the signed identity $\tau(\text{$n$-jet component})=a_D^{(n)}$ is a further assumption about phases, not a consequence of the abelianisation. Granted it, the two hypotheses give $\tau(\mathrm{MI}\!\int_{\mathcal{S}_c})=\sum_n a_D^{(n)}$.
+
+*Residue form.* By [the Seiberg--Witten residue sum](#prop:sw-period-residue-sum), each $a_D^{(n)}$ is $2\pi i$ times the sum of the residues of $\lambda_{\mathrm{SW}}^{(n)}$ at the poles enclosed by a chosen cycle $\gamma$. The integral written $\oint_{\mathcal{S}_c}$ in the statement is to be read this way: $\mathcal{S}_c$ is a closed surface with $H_1=0$, so a $1$-form has a period only along such a $\gamma$. With the enclosed set fixed independently of $n$, a finite sum over $n$ and a finite sum over the enclosed poles can be interchanged, so the realised integral is also $2\pi i$ times the sum over enclosed poles of the total residue $\sum_n\mathrm{Res}_p\lambda_{\mathrm{SW}}^{(n)}$.
+
+The Lean declaration has exactly this shape for a tower truncated at a finite order: given a linear $\tau$, a decomposition of the integral into finitely many jet pieces, and the hypothesis that $\tau$ of each piece is the enclosed residue sum, it derives the graded sum and the interchange of the two sums. It does not treat the infinite sum, and it does not derive the per-piece identification. The reading of the $n=0$ term as an electron period, and the interpretation of the grading as the order of observation, are not part of what is proved. $\qquad\blacksquare$
