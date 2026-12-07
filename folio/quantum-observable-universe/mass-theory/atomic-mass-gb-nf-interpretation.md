@@ -60,7 +60,7 @@ $$
   \;+\; \dots
 $$
 
-**The LO piece is no longer an ansatz.** It constitutes the categorical
+**The LO piece is not an ansatz.** It constitutes the categorical
 consequence of \[Wenzl 1988] Markov multiplicativity for disjoint
 braids ($\mathrm{tr}_M(\mathcal{B}_p \otimes \mathcal{B}_n) = \mathrm{tr}_M(\mathcal{B}_p) \mathrm{tr}_M(\mathcal{B}_n)$,
 verified numerically to $3.2 \times 10^{-14}$)

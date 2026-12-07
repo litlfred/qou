@@ -197,6 +197,23 @@
         "reviewed_at": "2026-12-07T14:49:17.000Z",
         "reviewed_sha": "3c2a9a7ea47f5efa29a2a72fa6c45154fce9f938",
         "evidence": "Statement now names its inputs (owner card): the mass formula is a definition resting on (W) chosen weights -2[3]_q, h_A^2 and (C) alpha conditional on conj:binding-scale-catalan; the proved content is the extremal-block correspondence. The proof proves exactly that (Step 2: T is the regular representation of R[sigma], so M_i = T(X_i) with eigenvalues the two characters; Step 3: Phi_1 = sum ln|tr_M X_i|, det = sym x alt, ratio = sym/alt) and the opening and closing say the formula is definitional and the scale conditional; no step now claims the mass identity follows."
+      },
+      {
+        "field_hash": {
+          "md": "7ef10a21a3d4",
+          "ts": "85bd5fbc4b23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:28.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. Statement now names its inputs (owner card): the mass formula is a definition resting on (W) chosen weights -2[3]_q, h_A^2 and (C) alpha conditional on conj:binding-scale-catalan; the proved content is the extremal-block correspondence. The proof proves exactly that (Step 2: T is the regular representation of R[sigma], so M_i = T(X_i) with eigenvalues the two characters; Step 3: Phi_1 = sum ln|tr_M X_i|, det = sym x alt, ratio = sym/alt) and the opening and closing say the formula is definitional and the scale conditional; no step now claims the mass identity follows."
       }
     ],
     "da-lean-narrative-divergence": [

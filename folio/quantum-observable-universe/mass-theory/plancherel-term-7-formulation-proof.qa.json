@@ -285,6 +285,23 @@
         "reviewed_at": "2026-12-07T14:27:44.000Z",
         "reviewed_sha": "26d99fedfd17a716241c73c77615a2b41ba9ebdd",
         "evidence": "Objection no longer applies: the empirical k_* = 4, the old-weight sum ~1.51 at n = 12, the B_nucl data comparison and the open-step section are gone. The statement is a definition and the proof checks exactly what a definition needs: each Phi_k is a finite sum (finitely many partitions of n), the sum over k >= 4 has finitely many non-zero terms, the logarithm is taken only where the block pairing is non-zero, and the Molien weight is a positive probability weight for q > 0 by the fake-degree identity (steinberg1964). Wording fixed: q^{-kappa} is a power of q, not necessarily a positive power."
+      },
+      {
+        "field_hash": {
+          "md": "007016ce632a",
+          "ts": "768df130b8c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:27.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. Objection no longer applies: the empirical k_* = 4, the old-weight sum ~1.51 at n = 12, the B_nucl data comparison and the open-step section are gone. The statement is a definition and the proof checks exactly what a definition needs: each Phi_k is a finite sum (finitely many partitions of n), the sum over k >= 4 has finitely many non-zero terms, the logarithm is taken only where the block pairing is non-zero, and the Molien weight is a positive probability weight for q > 0 by the fake-degree identity (steinberg1964). Wording fixed: q^{-kappa} is a power of q, not necessarily a positive power."
       }
     ],
     "da-lean-narrative-divergence": [

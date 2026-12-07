@@ -191,6 +191,23 @@
         "reviewed_at": "2026-12-07T14:29:03.000Z",
         "reviewed_sha": "2e546189b15ef1b99533f4f1f9ad1d96d6f6671e",
         "evidence": "All three earlier findings addressed. (1) chi_std is now defined explicitly as the Markov-weighted value tr_M(c sigma + d) = cz + d of the crossing element (the transfer-matrix datum of def:transfer-matrix-operator), and the proof notes it is not the ordinary (2,1) character, which vanishes on sigma - h_A/2; the value z - h_A/2 follows by substitution. (2) The statement now fixes the Wedderburn weights w_lambda, for which W_sym = W_alt = 1/[3]_q!; the proof says the argument fails for the Markov weights. (3) The telescoped product is no longer in the proof. The cancellation is derived: chi_sym + chi_alt = c h_A + 2d, zero exactly at the midpoint d = -c h_A/2. Suggested statement clarification (not a mathematical change): define chi_std(c,d) := cz + d in the statement."
+      },
+      {
+        "field_hash": {
+          "md": "ce714ec6403e",
+          "ts": "ef80c9495adc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:27.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. All three earlier findings addressed. (1) chi_std is now defined explicitly as the Markov-weighted value tr_M(c sigma + d) = cz + d of the crossing element (the transfer-matrix datum of def:transfer-matrix-operator), and the proof notes it is not the ordinary (2,1) character, which vanishes on sigma - h_A/2; the value z - h_A/2 follows by substitution. (2) The statement now fixes the Wedderburn weights w_lambda, for which W_sym = W_alt = 1/[3]_q!; the proof says the argument fails for the Markov weights. (3) The telescoped product is no longer in the proof. The cancellation is derived: chi_sym + chi_alt = c h_A + 2d, zero exactly at the midpoint d = -c h_A/2. Suggested statement clarification (not a mathematical change): define chi_std(c,d) := cz + d in the statement."
       }
     ],
     "da-lean-narrative-divergence": [

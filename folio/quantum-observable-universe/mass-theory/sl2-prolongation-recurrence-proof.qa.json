@@ -987,6 +987,23 @@
         "reviewed_at": "2026-12-07T14:46:55.000Z",
         "reviewed_sha": "e27d47ff97c59a371910ba6b42778a2d5fddce56",
         "evidence": "Statement restated as an implication under the named hypothesis (P): a_D^(n) = phi(B^n v_0) for one 2x2 operator B on the W-Hodge plane, supplied by prop:prolonged-periods-fixed-depth for n <= 4 only. The proof uses exactly (P), then symplectic form => det B = 1, Cayley-Hamilton => B^2 = tau B - 1, multiply by B^n, apply phi. The n >= 5 failure in the statement's table is now a failure of (P), not a contradiction with the claim."
+      },
+      {
+        "field_hash": {
+          "md": "d6a9179bb33a",
+          "ts": "776ebef268a0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:28.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. Statement restated as an implication under the named hypothesis (P): a_D^(n) = phi(B^n v_0) for one 2x2 operator B on the W-Hodge plane, supplied by prop:prolonged-periods-fixed-depth for n <= 4 only. The proof uses exactly (P), then symplectic form => det B = 1, Cayley-Hamilton => B^2 = tau B - 1, multiply by B^n, apply phi. The n >= 5 failure in the statement's table is now a failure of (P), not a contradiction with the claim."
       }
     ],
     "da-lean-narrative-divergence": [

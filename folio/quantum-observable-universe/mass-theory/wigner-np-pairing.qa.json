@@ -2009,6 +2009,23 @@
         "reviewed_at": "2026-12-07T14:59:22.000Z",
         "reviewed_sha": "b007a3d464547b4fda3fdb08a55960bb9a48c1f4",
         "evidence": "Reclassified to remark (owner card): the asserted m_e x hook-product identification is labelled as an identification with data-only support, not a proved result; the exact part (hook product [3][2]^2, dim_q = q^2 + q^-2, branching to (2,1)) is stated with its reason."
+      },
+      {
+        "field_hash": {
+          "md": "8d7380ae0eb1",
+          "ts": "f241b788ffeb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:28.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. Reclassified to remark (owner card): the asserted m_e x hook-product identification is labelled as an identification with data-only support, not a proved result; the exact part (hook product [3][2]^2, dim_q = q^2 + q^-2, branching to (2,1)) is stated with its reason."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -2663,6 +2680,23 @@
         "reviewed_at": "2026-12-07T14:59:22.000Z",
         "reviewed_sha": "b007a3d464547b4fda3fdb08a55960bb9a48c1f4",
         "evidence": "Reclassified to a remark; the text now says the identification is not derived and that its only support is the comparison remark; no accuracy claim remains."
+      },
+      {
+        "field_hash": {
+          "md": "8d7380ae0eb1",
+          "ts": "f241b788ffeb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:28.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. Reclassified to a remark; the text now says the identification is not derived and that its only support is the comparison remark; no accuracy claim remains."
       }
     ],
     "trap-nonspeakable": [
