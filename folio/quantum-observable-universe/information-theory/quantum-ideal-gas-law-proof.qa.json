@@ -170,6 +170,21 @@
         "severity": "major",
         "evidence": "Lean ref is a structure `IdealKnotGas`; no equation of state is asserted. Proof: with Z = (\\|U\\|z_q)^N/N! and V_q ∝ \\|U\\|, P = T ∂lnZ/∂V = NT/V regardless of z_q, so a V-independent shift δ ln z_q = ħ²⟨S⟩/[2] cannot produce the factor (1 + ħ²⟨S⟩/[2]) in PV. The correction step is a non-sequitur; V_q = \\|U\\|π²[2]_q is unexplained",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "f39b9d4d0193",
+          "ts": "2c0eb4626312"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:37:59Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Objection no longer applies: the anomaly-corrected law is now stated as a conjecture, and the proof proves only PV = NT, observing (as the reviewer did) that a V-independent shift of ln z_q cannot produce the correction; the Lean ref is now the theorem IdealGasSiteCounting.pV_eq_NT, not the structure. Fix: the proof now explains V_q = |U| pi^2[2]_q (site count times the q-deformed S^3 fibre volume, 2pi^2 at q = 1) and says only V_q proportional to |U| is used."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -987,7 +1002,7 @@
           "in_degree": 0,
           "cone_size": 156,
           "depth": 29,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1534,8 +1549,25 @@
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5",
         "notes": "block has no .lean sibling"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f39b9d4d0193",
+          "ts": "2c0eb4626312"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:38:07Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Matches: the narrative reduces F_q to -T(N ln V_q + const) and differentiates; Lean IdealGasSiteCounting (partitionSum_eq, factorial_mul_dpPartition, freeEnergy_eq) gives the same reduction in the site count with divided powers, and pV_eq_NT proves -x F'(x) = NT for F = -T(N log x + c). The narrative's V_q is |U| times a constant, and -V d/dV equals -x d/dx under that rescaling, so the two statements coincide. The conjectured anomaly correction is in neither (freeGas_anomaly_iff shows it is zero for the free gas)."
+      }
     ]
   },
-  "updated_at": "2026-11-15T21:55:09.597Z",
+  "updated_at": "2026-12-07T18:38:07Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

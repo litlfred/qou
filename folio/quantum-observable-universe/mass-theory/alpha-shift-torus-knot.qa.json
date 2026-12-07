@@ -157,6 +157,24 @@
         "reviewed_at": "2026-12-07T15:49:26.000Z",
         "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
         "evidence": "Re-stamped after removing construction-history notes. Unchanged gap: Lean is definitional (rfl), the narrative maximality argument is not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "bf0eb11f5ac6",
+          "ts": "2c8516cd2bf5",
+          "lean": "279d1b03b505",
+          "lean_statement": "8bcca07138b4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:33.496Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "severity": "major",
+        "evidence": "Still applies. Narrative re-checked and sound (Delta^2 = L_2...L_p acts on V_lambda by q^{2c(lambda)}; eigenvalues mu of the Coxeter element have v(mu) = 2c(lambda)/p; ultrametric bound gives pole order <= -2k c(lambda)/p; the single column uniquely minimises the content sum). The Lean alpha_shift_torus_knot is rfl on alphaShift p k := k*(p-1) and formalises neither the alternating-channel character nor the maximality. A faithful formalisation needs the seminormal Hecke representations, Jucys-Murphy action and a q-adic valuation on the algebraic closure of Q(q): too large for this pass; left as a gap."
       }
     ],
     "proof-statement-integrity": [
@@ -4960,6 +4978,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T16:07:04.000Z",
+  "updated_at": "2026-12-07T18:40:33.496Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

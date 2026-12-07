@@ -7,4 +7,5 @@ export default proof({
   ],
   title: "Proof of Fermions are knots, bosons are links",
   uses: ["prop:fermion-boson-knot-link"],
+  lean: { ref: "qou:QOU.BraidsAndKnots.FermionBosonKnotLink.t2_knot_iff_odd_link_iff_even" },
 });

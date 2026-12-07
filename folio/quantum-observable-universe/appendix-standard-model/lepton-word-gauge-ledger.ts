@@ -8,7 +8,7 @@ import { remark } from "../../schema/builders";
  */
 export default remark({
   label: "rem:lepton-word-gauge-ledger",
-  title: "What a charged-lepton word carries",
+  title: "Gauge content of a charged-lepton word",
   interprets: "prop:neutral-lepton-fixes-charges",
   uses: [
     "prop:neutral-lepton-fixes-charges",

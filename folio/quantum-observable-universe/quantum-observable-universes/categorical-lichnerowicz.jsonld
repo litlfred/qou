@@ -37,7 +37,7 @@
     "self-duality",
     "clifford"
   ],
-  "leanRef": "qou:QOU.Lichnerowicz.qDirac",
+  "leanRef": "qou:QOU.CategoricalLichnerowicz.categorical_lichnerowicz",
   "text": "categorical-lichnerowicz.md",
   "leanSource": "categorical-lichnerowicz.lean",
   "provenance": "authored"

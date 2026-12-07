@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:colour-factor-nucleon-blind",
-  title: "What a separating invariant of the nucleons would need",
+  title: "Conditions on an invariant separating the nucleons",
   interprets: "prop:colour-factor-nucleon-blind",
   uses: [
     "prop:colour-factor-nucleon-blind",

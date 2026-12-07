@@ -1,6 +1,7 @@
 import QOU.Transcendental.MassTheory.BridgeADeligneKZ
 import QOU.MassTheory.LagrangianKZIdentification
 import QOU.BraidsAndKnots.ColourFlavourMirror
+import QOU.Core.BridgeAStokesNBody
 
 /-!
 # Bridge A without `hL`: the `n`-body connection of `𝒟_∇`, its local monodromy, colour singlets
@@ -60,6 +61,9 @@ named analytic assumption, and proves the rest.
 No empirical number enters. `q` is a free complex parameter, constrained only to not be a root
 of unity.
 
+The pair residue `pairResid` and `quad_of_conj` live in `QOU.Core.BridgeAStokesNBody`, same
+namespace, same names, over any commutative ring.
+
 -- Ref: [kohno1987] Kohno, Ann. Inst. Fourier 37 (1987).
 -- Ref: [drinfeld1990] Drinfeld, Quasi-Hopf algebras, Leningrad Math. J. 1 (1990).
 -/
@@ -76,14 +80,6 @@ open Complex Set
 section NBody
 
 variable {n : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
-
-/-- P3: the pair residue `α + β·ρ(s_ab)`. -/
-noncomputable def pairResid (ρ : Equiv.Perm (Fin n) →* A) (α β : ℂ) (a b : Fin n) : A :=
-  algebraMap ℂ A α + β • ρ (Equiv.swap a b)
-
-theorem pairResid_symm (ρ : Equiv.Perm (Fin n) →* A) (α β : ℂ) (a b : Fin n) :
-    pairResid ρ α β a b = pairResid ρ α β b a := by
-  simp only [pairResid, Equiv.swap_comm]
 
 /-- P2: the Arnold-class form with constant residues `M`,
 `ω_M(z)(u) = ½ Σ_{a,b} (u_a − u_b)/(z_a − z_b) · M_ab`, as a real-linear map of `u`. -/
@@ -163,25 +159,6 @@ theorem nbody_generator_monodromy (hβ : β ≠ 0) (j : Fin m) {U : ℝ → A}
 
 end Monodromy
 
-/-! ## Two strands' worth of algebra: conjugation preserves a quadratic relation -/
-
-section Quad
-
-variable {B : Type*} [Ring B] [Algebra ℂ B]
-
-theorem quad_of_conj (W : Bˣ) {X Y : B} (a b : ℂ) (hW : (W : B) * X = Y * W)
-    (hY : Y * Y = a • Y + b • (1 : B)) : X * X = a • X + b • (1 : B) := by
-  have hX : X = ((W⁻¹ : Bˣ) : B) * Y * W := by
-    rw [mul_assoc, ← hW, ← mul_assoc, Units.inv_mul, one_mul]
-  have key : X * X = ((W⁻¹ : Bˣ) : B) * (Y * Y) * W := by
-    rw [hX]
-    simp only [mul_assoc]
-    rw [← mul_assoc (W : B) ((W⁻¹ : Bˣ) : B), Units.mul_inv, one_mul]
-  rw [key, hY, mul_add, add_mul, mul_smul_comm, smul_mul_assoc, mul_smul_comm, smul_mul_assoc,
-    mul_one, Units.inv_mul, ← hX]
-
-end Quad
-
 /-! ## `V = ℂ²`: conjugacy to Jimbo and the Hecke quadratic -/
 
 section Jimbo
@@ -223,7 +200,7 @@ theorem nbody_monodromy_hecke (hβ : β ≠ 0)
       (qC (β / 2) - (qC (β / 2))⁻¹) • jimboNormalised α β (genMonodromy permRep (U j) j) +
         (1 : ℂ) • (1 : Mat m) := by
   obtain ⟨W, hW⟩ := nbody_monodromy_conj_jimbo hβ hκ U hU
-  have hq := strandBraid_quad (m := m) (qC_ne_zero (β / 2)) j
+  have hq := strandBraid_quad (m := m) (mul_inv_cancel₀ (qC_ne_zero (β / 2))) j
   rw [mul_inv_cancel₀ (qC_ne_zero (β / 2))] at hq
   exact quad_of_conj W _ _ (hW j) hq
 

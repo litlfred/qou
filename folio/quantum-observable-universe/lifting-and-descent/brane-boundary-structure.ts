@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:brane-boundary",
-  lean: { ref: "qou:QOU.LiftingDescent.brane_boundary_structure",
+  lean: { ref: "qou:QOU.Torsion.BraneBoundary.brane_boundary_structure_of_splitting",
     validation: "not_checked",
   },
   title: "Structure of the defining boundary",

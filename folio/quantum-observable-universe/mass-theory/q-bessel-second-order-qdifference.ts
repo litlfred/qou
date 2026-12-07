@@ -4,7 +4,7 @@ export default proof({
   label: "prf:q-bessel-second-order-qdifference",
   of: "lem:hahn-exton-second-order-qdifference",
   uses: [
-    "prf:q-bessel-c-k-recurrence-cfinite",
+    "rem:q-bessel-c-k-recurrence-cfinite",
   ],
   lean: {
     ref: "qou:QBesselContiguityRecurrence.qbessel_second_order_recurrence",

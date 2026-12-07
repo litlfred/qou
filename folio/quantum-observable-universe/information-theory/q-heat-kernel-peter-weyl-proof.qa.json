@@ -577,6 +577,21 @@
         "reviewed_sha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf",
         "severity": "minor",
         "evidence": "folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl-proof.md:1: Schur lemma — named result, no citation in block"
+      },
+      {
+        "field_hash": {
+          "md": "734a8c560204",
+          "ts": "332704786882"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:29:41Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Objection no longer applies: Schur's lemma is now cited as \\cite[Lemma 1.7]{fulton-harris1991} (fulton-harris1991 in the proof's cites), and the block carries \\cite{drinfeld1990,kohno1987}; the script checker checkCiteNamedTheorem returns pass on the current text. No edit needed."
       }
     ],
     "voice-agent-speak": [
@@ -1747,8 +1762,41 @@
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5",
         "notes": "block has no .lean sibling"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "734a8c560204",
+          "ts": "332704786882"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:30:34Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "evidence": "Part 2 (eigenvalue on a JM weight vector) is backed: library QOU.BraidKnot.Hecke.reebLaplacianB_smul_of_weight gives the summand (a-b)(qa - q^-1 b) for L_k acting by a^2, and the new QOU.reeb_weight_summand_eq_symInt in information-theory/q-heat-kernel-peter-weyl.lean (verified exit 0, sorry-free) identifies it with (q-q^-1)^2[c][c+1]. Not equivalent overall: lean.ref names the def qHeatKernelPeterWeyl : Prop (the heat-series summability, unproved), and statement part 1 is proved by neither the narrative (which says so) nor Lean. Needs the owner to move part 1 out of the proposition and repoint lean.ref to the part-2 theorems.",
+        "notes": "Part 2 (eigenvalue on a JM weight vector) is backed: library QOU.BraidKnot.Hecke.reebLaplacianB_smul_of_weight gives the summand (a-b)(qa - q^-1 b) for L_k acting by a^2, and the new QOU.reeb_weight_summand_eq_symInt in information-theory/q-heat-kernel-peter-weyl.lean (verified exit 0, sorry-free) identifies it with (q-q^-1)^2[c][c+1]. Not equivalent overall: lean.ref names the def qHeatKernelPeterWeyl : Prop (the heat-series summability, unproved), and statement part 1 is proved by neither the narrative (which says so) nor Lean. Needs the owner to move part 1 out of the proposition and repoint lean.ref to the part-2 theorems."
+      },
+      {
+        "field_hash": {
+          "md": "d472f09611b9",
+          "ts": "3a089bf98725"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:04:13.031Z",
+        "reviewed_sha": "1a9f91891e6ef84b50d66e7753a0f10ba120a59f",
+        "notes": "Statement fix 14: the unproved heat-kernel decomposition (old part 1) moved to conj:q-heat-kernel-spectral-decomposition; the proposition is now the content-Casimir eigenvalue formula only, and lean.ref is QOU.reeb_weight_summand_eq_symInt. The narrative's eigenvalue computation on a Jucys-Murphy weight vector matches reeb_weight_summand_eq_symInt together with the library reebLaplacianB_smul_of_weight (summand (a-b)(qa - q^-1 b)) and contentCasimir_comm_σ (centrality). The Reeb-holonomy identification of the full twists is an assumption the proof states, and the weight-1 argument is a short derivation in the narrative, not in Lean."
+      }
     ]
   },
-  "updated_at": "2026-11-21T07:51:52.833Z",
+  "updated_at": "2026-12-07T19:04:13.031Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -25,7 +25,7 @@
     "independence",
     "strong-force"
   ],
-  "leanRef": "qou:QOU.Confinement.confinementUniversality",
+  "leanRef": "qou:QOU.Interactions.confinementUniversality",
   "text": "confinement-universality.md",
   "provenance": "authored"
 }

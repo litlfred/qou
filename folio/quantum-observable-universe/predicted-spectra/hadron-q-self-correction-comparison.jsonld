@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of the hadron self-deformation at the aether parameter",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-hadron-q-self-correction"
+    "papers/quantum-observable-universe/blocks/def-hadron-q-self-correction"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-hadron-q-self-correction",
+  "interprets": "papers/quantum-observable-universe/blocks/def-hadron-q-self-correction",
   "text": "hadron-q-self-correction-comparison.md",
   "provenance": "authored"
 }

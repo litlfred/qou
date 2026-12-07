@@ -92,6 +92,12 @@ compares against an origin/main that is ahead of HEAD.
   write `exact absurd h (by omega)` rather than letting `omega` close a goal that
   is not arithmetic (that reaches `Classical.choice`). After a drop, lower the
   baseline with `scripts/local-classical-ratchet.py --shrink`.
+- **result-completeness** (owner 2026-12-07, issue #13032): every result is
+  proved here (statement, narrative proof, resolving `lean.ref`, a current
+  agreeing QA verdict), a conjecture with a bean, or `provedIn` an external
+  paper. The fix for each finding is in
+  [`result-completeness`](result-completeness.md). After a drop, lower the
+  baseline with `scripts/result-completeness-ratchet.py --update`.
 - **baseline grew:** never absorb growth. The only legitimate growth is a
   designed admit (`base-ring-audit.py --shrink` admitting a module that left the
   transcendental baseline, `coev-routing-audit.py --admit-moved` on a git
