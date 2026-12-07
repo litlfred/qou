@@ -1735,3 +1735,10 @@ cable pieces. Tested under qou-sv7h (`computations/probes/cable_cut_rank/RESULTS
 sequential-capture (all-pairs) word the cut rank at the middle nucleon boundary grows with A
 (5 at A = 5, 10 at A = 6; 8 at A = 7, 8 on physical blocks), so no fixed-width cable cut exists.
 Not unblocked by this route.
+
+## 2026-12-07 — convention D removes the p(3A) wall; the gating pole is Φ_q-only (PR #10488)
+
+Probe `computations/probes/heavy_atoms/convention_d_tower_heavy_atoms.py` (owner's plan of 2026-11-29, rank 3).
+- Under convention D the H_{3A} slot volumes have an O(A) closed form (`_V_hat_3A_jones_wenzl_exact`), matching the character sum to 3.7e-16 at A ≤ 3. 56Fe, 208Pb and 238U run in seconds. The p(3A) wall in this bean's title applies only to the retired non-Markov weight schemes.
+- On D volumes the paper's tower (−Li₂^q(−x), the default `tower_term`) is finite: p 3.2517, n 2.9397, 2H 5.4340, 4He 10.697. Only the historical Φ_q form diverges (about 1e7). So the pole that gated the 2026-11-20 ruling ("keep the mixture until the Φ_q pole is resolved") is absent on the paper's tower.
+- Not resolved: whether mass context may use the Li₂^q tower (the `_li_2_q_util` rule reserves Li₂^q for binding). Under every weight scheme the paper tower gives n/p ≈ 0.90–0.91, so the tower puts the neutron below the proton. Switching the eight labelled producers is an owner decision.
