@@ -67,7 +67,7 @@ P31_CODATA_LITERALS = (
     "938.27208816",   # m_p (MeV) — 10-digit variant in older scripts
     "939.565421",     # m_n (MeV)
     "939.56542",      # m_n (MeV) — short variant
-    "0.78233",        # Q_β (MeV) — covers 0.78233, 0.7823, 0.78233341
+    "0.78233",        # Q_β (MeV) — covers 0.78233, 0.7823, 0.78233356
     "206.7682830",    # m_μ / m_e
     "206.768283",     # m_μ / m_e — short variant
 )

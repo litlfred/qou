@@ -151,7 +151,7 @@ def main():
     print(f"    m_p_pred  = {mp.nstr(m_p_pred, 15)} MeV  (Δ = {mp.nstr((m_p_pred - m_p_codata)/m_p_codata * 1e6, 8)} ppm)")
     print(f"    m_n_pred  = {mp.nstr(m_n_pred, 15)} MeV  (Δ = {mp.nstr((m_n_pred - m_n_codata)/m_n_codata * 1e6, 8)} ppm)")
     print(f"    Δ_pn      = {mp.nstr(Delta_pred, 12)} MeV")
-    print(f"    Q_β       = {mp.nstr(Q_beta_pred, 12)} MeV  (Δ = {mp.nstr((Q_beta_pred - mp.mpf('0.78233341'))/mp.mpf('0.78233341') * 1e6, 8)} ppm)")
+    print(f"    Q_β       = {mp.nstr(Q_beta_pred, 12)} MeV  (Δ = {mp.nstr((Q_beta_pred - mp.mpf(str(__import__("codata_constants").Q_BETA_MEV)))/mp.mpf(str(__import__("codata_constants").Q_BETA_MEV)) * 1e6, 8)} ppm)")
     print()
 
     # ── 4. Per-h-order MeV contribution to m_n ─────────────────
