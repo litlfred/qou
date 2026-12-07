@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:sdp-regime-switch",
+export default remark({
+  label: "rem:sdp-regime-switch",
+  renamedFrom: ["prop:sdp-regime-switch"],
   title:
     "Discrete regime switches in SDP cross-channel couplings across isotopes",
   lean: { ref: "qou:QOU.Observations.SDPRegimeSwitch",

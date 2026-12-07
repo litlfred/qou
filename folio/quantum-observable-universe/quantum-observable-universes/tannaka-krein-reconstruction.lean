@@ -6,6 +6,7 @@ import Mathlib.CategoryTheory.NatTrans
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 import Mathlib.CategoryTheory.Limits.Preserves.Finite
+import MathlibExt.TannakaCoendOneObject
 
 
 /-!
@@ -175,31 +176,38 @@ had matured; the file had not been re-checked.
 changed is that it is now assumed *under the hypotheses the literature
 states*, so an instance cannot be obtained for free. -/
 
--- PROVED CASE (2026-11-27). The one-object, finite-free case of this axiom is now a
--- theorem, not an assumption, over a generic commutative ring:
---   * MathlibExt/TannakaCoendOneObject.lean: the coend of any intertwiner family is a
---     bialgebra. Its coproduct descends (coendComul, instBialgebraCoend), and its points
---     are the intertwining matrices (pointEquiv).
---   * MathlibExt/TannakaFibreFunctor.lean: for τ : C ⥤ ModuleCat R on the tensor powers of
---     V, the coaction is natural (coaction_natural) and monoidal (coaction_monoidal_μ).
---   * QOU/LiftingDescent/OqSU2FRTCoend.lean: for the fundamental representation the coend
---     is O_q(SU(2)) (coendEquiv), and its Δ is OqSU2.coprod (coendEquiv_comul).
--- The axiom below is kept for the general rigid braided case, which those files do not
--- cover. Nothing in the corpus depends on it.
+/-! ## 2026-12-07: the axiom is replaced by the proved one-object case
+
+`tannaka_krein_reconstruction` was an `axiom` concluding `∃ R, R.universal_property`
+for every rigid braided `C` with a fibre functor. That conclusion is degenerate: the
+structure carries `RepCat`, `equiv` and `universal_property : Prop` as fields, so
+`RepCat := C`, `equiv := 𝟭`, carrier `k` and `universal_property := True` would inhabit
+it whatever `C` is. Owner card 2026-12-07 ("Restate on real definitions"; bean
+qou-zfhp): the declaration now states the case the corpus has proved, over a generic
+commutative ring and with no axiom. The general rigid braided case (antipode, and
+`C ≃ Rep(H)` as monoidal categories) is not stated here; it needs `Rep` of a Hopf
+algebra, which Mathlib does not have (see `universal_property` above).
+The structure `TannakaKreinReconstruction` is kept as the vocabulary for that case. -/
+
+/-- **Tannaka–Krein reconstruction, one-object finite-free case (proved).** Let the
+    fibre functor send `V` to `Rⁿ`, and let `D` be any family of matrices by which
+    morphisms `V^{⊗a} ⟶ V^{⊗b}` act. The coend `End⊗(τ)` (`Coproduct.Coend D`) is an
+    `R`-bialgebra, its coproduct derived rather than assumed, and its points in any
+    `R`-algebra `B` are exactly the matrices over `B` that intertwine `D`, i.e. the
+    tensor-natural endomorphisms of `τ ⊗ B`.
+
+    Proved in `MathlibExt/TannakaCoendOneObject.lean` (`instBialgebraCoend`,
+    `pointEquiv`). The natural and monoidal coaction is in
+    `MathlibExt/TannakaFibreFunctor.lean`, and the `O_q(SU(2))` instance is in
+    `QOU/LiftingDescent/OqSU2FRTCoend.lean`. -/
 -- Ref: [woronowicz1988] https://doi.org/10.1007/BF01219077  Theorem 1.1
 -- Ref: [deligne1990] https://doi.org/10.1007/978-0-8176-4575-5_3  Théorème 7.1
 -- Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2  Theorem XI.4.1
-axiom tannaka_krein_reconstruction
-    (C : Type u) [Category.{v} C] [MonoidalCategory C]
-    [RigidCategory C]
-    [BraidedCategory C]
-    (k : Type w) [CommRing k]
-    -- The fibre functor: a strong monoidal functor C → k-Mod, with its
-    -- three properties as real Mathlib typeclasses.
-    (τ : C ⥤ ModuleCat.{w} k)
-    [τ.Faithful] [τ.Monoidal]
-    [PreservesFiniteLimits τ] [PreservesFiniteColimits τ]
-    : ∃ R : TannakaKreinReconstruction.{u, v, w} C k,
-        R.universal_property
+theorem tannaka_krein_reconstruction
+    {R : Type*} [CommRing R] {n : Type*} [Fintype n] [DecidableEq n]
+    (D : Coproduct.IntertwinerData.{u} R n) (B : Type*) [Semiring B] [Algebra R B] :
+    Nonempty (Bialgebra R (Coproduct.Coend D)) ∧
+      Nonempty ((Coproduct.Coend D →ₐ[R] B) ≃ {M : Matrix n n B // Coproduct.Intertwines D M}) :=
+  ⟨⟨Coproduct.instBialgebraCoend D⟩, ⟨Coproduct.pointEquiv D B⟩⟩
 
 end QOU

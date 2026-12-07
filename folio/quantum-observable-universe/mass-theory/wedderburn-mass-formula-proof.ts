@@ -5,6 +5,9 @@ export default proof({
   title: "Proof of Three-invariant atomic mass formula",
   uses: ["thm:wedderburn-mass-formula"],
   authorNotes: [
-    { kind: "caveat", body: "The nuclide-table cross-check has no certifying witness: atom-mass-complete-wedderburn.witness.json is absent from computations/; regenerating it is open." },
+    {
+      kind: "caveat",
+      body: "The nuclide-table cross-check has no certifying witness: atom-mass-complete-wedderburn.witness.json is not in computations/ and needs to be regenerated.",
+    },
   ],
 });
