@@ -936,6 +936,21 @@
         "reviewed_at": "2026-12-07T14:24:38.000Z",
         "reviewed_sha": "ed6303b712672534f7625d56060763a2039d0a6f",
         "notes": "Items 1-2 now derived: deviation lies in the central kernel, satisfies the Cech cocycle identity on quadruple overlaps, changes by a coboundary under change of lifts and under the 2-morphism twist (so the class is level-independent). Item 3 is proved for an explicit reading of 'globally consistent' (transition data correctable to a cocycle at each level, so A_infinity is untwisted), via the lifting criterion (Lean exists_lift_iff). Warn: the statement does not define global consistency, and Lean descent_condition assumes item 3 via the field global_iff_vanishing; the proof says both."
+      },
+      {
+        "field_hash": {
+          "md": "07843f4d8180",
+          "ts": "cdfe333d18f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "Item 3 now defines global consistency as correctability of the transition data to a cocycle at every level; with items 1-2 (central deviation, Cech cocycle, coboundary change) the equivalence with kappa_n = 0 is the lifting criterion. Lean descent_condition still assumes item 3 via a field, as the proof says."
       }
     ],
     "da-lean-narrative-divergence": [
