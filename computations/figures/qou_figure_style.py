@@ -1,5 +1,5 @@
-"""qou figure style v1 (owner card 2026-12-07, plan A). One source for every paper figure and simulator snapshot.
-Simulator pages read the same values from simulators/lib/qou-figure.css.
+"""qou figure style, draft v0 (2026-12-07). One source for every paper figure and simulator snapshot.
+Proposed home: computations/figures/qou_figure_style.py (not committed yet; owner approves the plan first).
 Method: folio-assistant-sci skill `mathematical-illustration` (Tufte rules: one accent, greys for context,
 direct labels, vector output) + dataviz validator (palette below: all checks PASS on white;
 orange is under 3:1 contrast, so orange is a line colour only, never text)."""
@@ -31,7 +31,7 @@ def apply():
 # Rules every figure follows (checked in review):
 # - Output: SVG (site) + PDF (LaTeX) + PNG at device scale 2 (preview), from one generator.
 # - The generator asserts its exact identities (sympy / mpmath) before drawing and writes a JSON witness.
-# - Any q is illustrative and labelled so; never the q0 pin. A q-deformed object is ACCENT, its q = 1 form CONTEXT.
+# - Any q is illustrative and labelled so. The q0 pin appears only in a snapshot of a computation that uses it, labelled "the model's calibrated pin". A q-deformed object is ACCENT, its q = 1 form CONTEXT.
 # - Hyperbolic pictures: Poincare disk, unit circle in INK at LW["context"], geodesics as true circle arcs.
 # - Labels are direct, in INK, italic for variables, never in a series colour; at least 8 pt at print width.
 # - Meaning survives greyscale: pair colour with dash, width or a label.
