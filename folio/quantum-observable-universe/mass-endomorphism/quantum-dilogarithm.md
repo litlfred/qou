@@ -1,4 +1,4 @@
-In the archimedean realisation, the transient trace contribution $\mathrm{tr}_{\mathrm{trans}}(\varrho, p_i)$ at the blow-up centre $p_i$, as defined in the [topological mass upper bound](#prop:topological-mass-upper-bound), evaluates to the quantum dilogarithm $\Phi_q(z_i)$. Here, $z_i$ denotes the exact spectral coordinate of $p_i$ within the Briggs–Klein chart ([Briggs–Klein chart](#def:briggs-klein-chart)).
+In the archimedean realisation, the transient trace contribution $\mathrm{tr}_{\mathrm{trans}}(\varrho, p_i)$ at the blow-up centre $p_i$, as defined in the [topological mass upper bound](#prop:topological-mass-upper-bound), evaluates to the quantum dilogarithm $\Phi_q(z_i)$. Here, $z_i$ denotes the spectral coordinate of $p_i$ within the Briggs–Klein chart ([Briggs–Klein chart](#def:briggs-klein-chart)).
 
 *Evidence.* The right-hand side has an integral form. With $\ln_q(1+t) = \sum_{n \geq 1} (-1)^{n+1} t^n/[n]_q$, termwise integration of $t^{n-1}$ from $0$ to $z_i$ contributes the factor $1/n$, so
 
