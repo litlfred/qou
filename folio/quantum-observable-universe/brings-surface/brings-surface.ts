@@ -230,6 +230,7 @@ export default chapter({
         "bring-harmonic-types",
         "bring-harmonic-types-proof",
         "bring-symmetry-character-table",
+        "bring-first-eigenvalue-cuts",
         "hopf-trace-formula",
         "quaternion-conjugation-orientation",
         "bring-cone-2i-action",

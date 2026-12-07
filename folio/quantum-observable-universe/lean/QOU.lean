@@ -2486,6 +2486,7 @@ import QOU.StandardModel.HyperchargeFermatCubic
 import QOU.Lichnerowicz.DolbeaultDiracSquare
 import QOU.BringsSurface.BringSymmetryCharacterTable
 import QOU.BringsSurface.BringDualLaplacianSpectrum
+import QOU.BringsSurface.BringFirstEigenvalueCuts
 import QOU.StandardModel.HopfFramingAndHirzebruchDefect
 import QOU.StandardModel.DrinfeldKohnoAlgebra
 import QOU.StandardModel.OddExteriorAnomalyFreedom
