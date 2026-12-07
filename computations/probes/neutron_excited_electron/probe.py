@@ -84,9 +84,10 @@ for a in ame:
     if a.get("beta_decay_energy_estimated") or a.get("beta_decay_energy_keV") is None: continue
     qq = mp.mpf(str(a["beta_decay_energy_keV"])) / 1000
     if qq > mp.mpf("0.01") and (z, n) in R and (z + 1, n - 1) in R and n >= 2 and z >= 1: tr.append((z, n, qq))
-def fermi(D):  # no-Coulomb Fermi integral in electron units, W0 = D/me
+def fermi(D):  # no-Coulomb Fermi integral ∫_1^W0 w·p·(W0−w)² dw, closed form (no quadrature)
     W0 = D / me
-    return mp.quad(lambda w: w * mp.sqrt(w**2 - 1) * (W0 - w)**2, [1, W0])
+    p0 = mp.sqrt(W0**2 - 1)
+    return p0 * (2 * W0**4 - 9 * W0**2 - 8) / 60 + W0 * mp.log(W0 + p0) / 4
 Dexp = mnv - mpv; fexp = fermi(Dexp)
 s3 = {}
 for k, f in variants.items():
