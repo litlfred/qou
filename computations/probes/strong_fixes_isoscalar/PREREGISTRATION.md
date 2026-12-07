@@ -36,3 +36,6 @@ Predictions: P5: K2's heavy band is within 1 point of K1's (the surface differen
 
 ## Rules
 mpmath / exact counts only; precision via `set_compute_dps`; no polyfit / lstsq / linspace / argmin. Nothing wired. Decide nothing for production.
+
+## Addendum 1 (written before any β number): the β step, cheap form
+For every isobaric pair (Z, N) → (Z+1, N−1) with both members in the set, the binding step δ = B(Z+1, N−1) − B(Z, N) is what the β⁻ Q value takes from the binding (Q_β⁻ = δ + (m_n − m_H)c²). Diagnostic, no bar: median |δ_pred − δ_AME| overall and by band (band of A), for B0, each fix alone, C* and C* + K1/K2. No prediction is made for F1 and F3; P7: F2 changes the median by less than 0.1 MeV.
