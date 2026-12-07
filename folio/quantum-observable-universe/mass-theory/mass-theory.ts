@@ -545,7 +545,6 @@ export default chapter({
       blocks: [
         "vertex-factorisation-feynman-intro",
         "feynman-trace-collapse",
-        "feynman-trace-collapse-proof",
         "feynman-markov-identification",
         "feynman-markov-identification-proof",
         "feynman-categorical-trace",
