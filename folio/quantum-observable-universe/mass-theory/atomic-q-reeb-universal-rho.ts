@@ -1,4 +1,4 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
 /**
  * Rewritten 2026-08-21 (bean qou-6y28). The original imported `ContentBlock`
@@ -27,8 +27,8 @@ import { proposition } from "../../schema/builders";
  * has never been reviewed, and wiring unreviewed content into the paper is
  * a content decision, not a manifest repair.
  */
-export default proposition({
-  label: "prop:atomic-q-reeb-universal-rho",
+export default conjecture({
+  label: "conj:atomic-q-reeb-universal-rho",
   title: "Universal-ρ normalisation on the atomic q-Reeb object (Lever 3)",
   tags: ["mass-theory", "q-reeb", "binding", "lever-3"],
 });

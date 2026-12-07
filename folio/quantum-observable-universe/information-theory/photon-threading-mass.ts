@@ -1,6 +1,6 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
+export default conjecture({
   authorNotes: [
     {
       kind: "caveat",
@@ -22,7 +22,7 @@ export default proposition({
         "Not a gratuitous specialisation.",
     },
   ],
-  label: "prop:photon-threading-mass",
+  label: "conj:photon-threading-mass",
   lean: { ref: "qou:QOU.InformationTheory.photon_threading_mass", validation: "not_checked" },
   title: "Mass as photon threading cost",
   tags: [
