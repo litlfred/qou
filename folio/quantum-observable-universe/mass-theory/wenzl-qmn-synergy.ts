@@ -12,6 +12,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:y-lambda-recipe-from-partition"],
+  proofs: ["prf:wenzl-qmn-synergy"],
   cites: ["wenzl1988", "halverson_ram_1998", "ram1991"],
   tags: [
     "wenzl-bridge",

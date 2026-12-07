@@ -19,6 +19,7 @@ Usage: cable_cut_rank_probe.py [A_MAX] [--workers K]   (defaults 6, 4)
 from __future__ import annotations
 
 import itertools
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import json
 import multiprocessing as mpool
 import os
@@ -259,7 +260,7 @@ def main():
                         prefix = {J: rk(range(J + 1)) for J in range(A - 1)}
                         sprefix = {J: rks(range(J + 1)) for J in range(A - 1)}
                         row = {"A": A, "route": route, "variant": variant, "field": field,
-                               "cells": 5**A, "seconds": secs,
+                               "cells": 5**A, "elapsed_seconds": secs,
                                "prefix_cut_rank": {str(J): r for J, r in prefix.items()},
                                "min_rank_over_bipartitions": min(ranks.values()),
                                "best_order_max_prefix_rank": best_order_width(A, rk),
@@ -271,8 +272,7 @@ def main():
                             f"best order {row['best_order_max_prefix_rank']}; species prefix "
                             f"{list(sprefix.values())} best order "
                             f"{row['species_best_order_max_prefix_rank']} ({secs}s)")
-                        with open(os.path.join(HERE, "cable-cut-rank.witness.json"), "w") as fh:
-                            json.dump(out, fh, indent=1, ensure_ascii=False)
+                        _awj(os.path.join(HERE, "cable-cut-rank.witness.json"), q0_stamped(out, "proton"), indent=1)
 
 
 if __name__ == "__main__":

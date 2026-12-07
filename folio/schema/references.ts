@@ -3977,6 +3977,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "drinfeld1991-gal-qbar" },
   { id: "huybrechts2005-complex-geometry" },
   { id: "yang-yau1980" },
+  // 2026-12-07: Fefferman fibre obstruction to the gravitational-coupling conjecture (bean qou-5fdx).
+  { id: "graham1987" },
+  { id: "cap-gover2006" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

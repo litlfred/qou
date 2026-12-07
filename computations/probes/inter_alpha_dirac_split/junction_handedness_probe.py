@@ -1,6 +1,7 @@
 """Junction increment J(a,b) vs block size (PREREGISTRATION.md). Arb-exact, no AME."""
 import sys, os, inspect, json, time
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj  # noqa: E402,F401
 from qou_substrate.witness import q0_stamped  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", "..")); sys.path.insert(0, os.path.join(COMPD, "probes", "quartet_junction_weight")); sys.path.insert(0, os.path.join(COMPD,"probes"))
 sys.path.insert(0, COMPD)
@@ -37,6 +38,5 @@ with ctx.workprec(prec):
         J11 = 2*M[1]-M[2]; J22 = 2*M[2]-M[4]
         out[name] = dict(J11=mp.nstr(f(J11), 15), J22=mp.nstr(f(J22), 15), J22_over_J11=mp.nstr(f(J22)/f(J11), 12))
         print(name, out[name], flush=True)
-print(json.dumps(out, indent=1))
-json.dump(q0_stamped(dict(probe="inter_alpha_dirac_split/junction_handedness", result=out), "proton"),
-          open(os.path.join(HERE, "junction-handedness.witness.json"), "w"), indent=1, default=_mpf_json_default)
+print(json.dumps(out, indent=1, default=_mpfj))
+_awj(os.path.join(HERE, "junction-handedness.witness.json"), q0_stamped(dict(probe="inter_alpha_dirac_split/junction_handedness", result=out), "proton"), indent=1, default=_mpf_json_default)

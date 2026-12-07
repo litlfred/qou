@@ -81,6 +81,7 @@ export default proposition({
     "lem:pair-skein-mass-formula",
     "prop:terminal-resolution",
   ],
+  proofs: ["prf:flavor-dressed-mass-from-aether-split"],
   computation: {
     engine: "mpmath",
     script: "computations/probe_flavor_dressed_mass_from_substrate_split.py",
