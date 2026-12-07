@@ -24,7 +24,7 @@
   "kind": "proposition",
   "title": "Equation of state: Borromean hadronic matter vs CFL quark matter",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-borromean-hopf-energy-crossover"
+    "papers/quantum-observable-universe/blocks/rem-borromean-hopf-energy-crossover"
   ],
   "tags": [
     "equation-of-state",
@@ -121,27 +121,13 @@ addEventListener("DOMContentLoaded", () => {
   \frac{M_B}{M_D} \cdot 3^{5/3}
   + 
   \frac{3\Delta_{\mathrm{CFL}}^2 \mu_q^2}{\pi^2 P_B}.</code></pre>
-<p><em>The first term gives the dominant contribution. At <code class="language-math math-inline">q = q_0</code>:</em></p>
-<pre><code class="language-math math-display">  \frac{M_B}{M_D}
-  = 
-  \frac{V_B / \hbar_q^2}{\frac{1}{3}(q + q^{-1})}
-  = 
-  \frac{746.4}{0.670}
-   \approx  1114.</code></pre>
-<p><em>Including the <code class="language-math math-inline">3^{5/3} \approx 6.24</code> factor gives:</em></p>
-<pre><code class="language-math math-display">  \frac{P_D}{P_B}
-   \approx 
-  1118 \times 6.24
-   \approx  6977.</code></pre>
-<p><em>The CFL equation of state is nearly <code class="language-math math-inline">7000\times</code> stiffer than the Borromean EOS at equal baryon density.</em></p>
-<p><em>4. Speed of sound and the conformal limit</em>
-<em>In the CFL phase at high density, <code class="language-math math-inline">E_F \gg M_D</code> and</em></p>
-<pre><code class="language-math math-display">  c_{s,D}^2
-   \to 
-  \frac{1}{3}
-  \qquad (\text{as } n_B \to \infty).</code></pre>
-<p><em>This is the conformal limit <code class="language-math math-inline">c_s^2 = 1/3</code>. The CFL phase approaches this limit because its mass contribution is constant (<code class="language-math math-inline">M_D = (q + q^{-1})/3</code> is independent of density). At high density, the kinetic term dominates. This renders the fluid approximately conformal.</em></p>
-<p><em>In contrast, the Borromean phase approaches <code class="language-math math-inline">c_{s,B}^2 \to 1/3</code> only at extreme densities where <code class="language-math math-inline">E_F \sim M_B = 749</code> Skein units. This lies far beyond physical baryon density. At nuclear saturation density <code class="language-math math-inline">\rho_0</code>, <code class="language-math math-inline">c_{s,B}^2 \sim 0.01</code>. It remains deeply non-relativistic.</em></p>
+<p><em>The first term is independent of density; the gap term falls off as <code class="language-math math-inline">n_B^{-1}</code> relative to it.</em></p>
+<p><em>4. Speed of sound at high density</em>
+<em>Both equations of state are non-relativistic in form: in each phase the energy density is a constant mass term plus a kinetic term <code class="language-math math-inline">\tfrac{3}{2}P</code>. Hence, in the Borromean phase, and in the CFL phase up to the gap term,</em></p>
+<pre><code class="language-math math-display">  c_s^2 \,=\, \frac{dP/dn_B}{d\varepsilon/dn_B} \,=\, \frac{2}{3}\,\frac{E_F}{M + E_F}
+  \;\longrightarrow\; \frac{2}{3}
+  \qquad (\text{as } n_B \to \infty),</code></pre>
+<p><em>with <code class="language-math math-inline">M = M_B</code> or <code class="language-math math-inline">M_D</code> and <code class="language-math math-inline">E_F</code> the Fermi energy of that phase. The gap term contributes a correction of relative order <code class="language-math math-inline">n_B^{-1}</code> to <code class="language-math math-inline">dP/dn_B</code> and to <code class="language-math math-inline">d\varepsilon/dn_B</code>, so it does not change the limit. The limit <code class="language-math math-inline">2/3</code> lies outside the range in which a non-relativistic equation of state applies; the conformal value <code class="language-math math-inline">c_s^2 = 1/3</code> is the ultra-relativistic limit of a Fermi gas, <code class="language-math math-inline">\varepsilon = 3P</code>, which these formulas do not describe. Since <code class="language-math math-inline">M_D &#x3C; M_B</code>, the CFL phase reaches a given ratio <code class="language-math math-inline">E_F/M</code> at a lower density than the Borromean phase.</em></p>
 <p><strong>Summary.</strong>
 See <a href="../../../../../en/quantum-observable-universe/#tbl:eos-borromean-cfl-table-data">Table</a>.</p>
 </div>
@@ -154,7 +140,7 @@ See <a href="../../../../../en/quantum-observable-universe/#tbl:eos-borromean-cf
 <dt>label</dt><dd>prop:eos-borromean-cfl</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Equation of state: Borromean hadronic matter vs CFL quark matter</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-borromean-hopf-energy-crossover</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-borromean-hopf-energy-crossover</dd>
 <dt>tags</dt><dd><ul><li>equation-of-state</li><li>pressure</li><li>energy-density</li><li>speed-of-sound</li><li>conformal-limit</li><li>neutron-star</li><li>borromean</li><li>CFL</li><li>fermi-gas</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Transcendental.MassTheory.eos_borromean_cfl</dd>
 <dt>text</dt><dd>eos-borromean-cfl.md</dd>

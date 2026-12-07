@@ -61,18 +61,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-q-beta-c-2-eq-neg-one-structural</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:q-beta-c-2-eq-neg-one-structural">en/quantum-observable-universe/#prf:q-beta-c-2-eq-neg-one-structural</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of <code class="language-math math-inline">c_2 = -1</code> in the <code class="language-math math-inline">\mathfrak{Q}_\beta</code> precision ladder is structural.</strong> <em>(Algebraic identity.)</em></p>
-<p>The operator-valued <code class="language-math math-inline">N{=}2</code> correction to <code class="language-math math-inline">\mathfrak{Q}_\beta</code> (per the brane-tower
-truncation of the canonical formalism)
-is the factor <code class="language-math math-inline">(1 - b^2 \cdot \hbar_q^4)</code>. With <code class="language-math math-inline">u_{\text{ladder}} = b \cdot \hbar_q^2</code>,
-direct expansion gives</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of <code class="language-math math-inline">c_2 = -1</code> in the <code class="language-math math-inline">\mathfrak{Q}_\beta</code> precision ladder is structural.</strong> <em>Proof.</em> The point is that the <code class="language-math math-inline">N{=}2</code> factor is already a function of the ladder variable: <code class="language-math math-inline">b^2\hbar_q^4</code> is the square of <code class="language-math math-inline">u_{\text{ladder}} = b\,\hbar_q^2</code>. Once the <code class="language-math math-inline">N{=}2</code> correction is taken to be the factor <code class="language-math math-inline">1 - b^2\hbar_q^4</code>, matching it with the ladder product leaves no freedom in <code class="language-math math-inline">c_2</code>. This proof is conditional on that identification of the <code class="language-math math-inline">N{=}2</code> correction, which the statement records is not derived here.</p>
+<p>Expanding the square,</p>
 <pre><code class="language-math math-display">1 - b^2 \cdot \hbar_q^4
 \;=\; 1 - (b \cdot \hbar_q^2)^2
-\;=\; 1 - u_{\text{ladder}}^2.</code></pre>
-<p>This is a polynomial identity in any commutative ring containing
-<code class="language-math math-inline">b</code> and <code class="language-math math-inline">\hbar_q</code>. Comparing to the ladder ansatz
-<code class="language-math math-inline">1 + c_2 \cdot u_{\text{ladder}}^2 + O(u_{\text{ladder}}^3)</code> at order <code class="language-math math-inline">u_{\text{ladder}}^2</code>
-forces <code class="language-math math-inline">c_2 = -1</code>. <code class="language-math math-inline">\blacksquare</code></p>
+\;=\; 1 - u_{\text{ladder}}^2 ,</code></pre>
+<p>a polynomial identity in any commutative ring containing <code class="language-math math-inline">b</code> and <code class="language-math math-inline">\hbar_q</code>.</p>
+<p>In the ladder product <code class="language-math math-inline">\prod_{k \ge 2}(1 + c_k\,u_{\text{ladder}}^k)</code>, the only factor that contributes to order <code class="language-math math-inline">u_{\text{ladder}}^2</code> is the <code class="language-math math-inline">k = 2</code> factor, since every other factor starts at <code class="language-math math-inline">u_{\text{ladder}}^3</code> or higher. The coefficient of <code class="language-math math-inline">u_{\text{ladder}}^2</code> in the product is therefore exactly <code class="language-math math-inline">c_2</code>. Setting the <code class="language-math math-inline">k = 2</code> factor equal to the <code class="language-math math-inline">N{=}2</code> correction <code class="language-math math-inline">1 - u_{\text{ladder}}^2</code> forces <code class="language-math math-inline">c_2 = -1</code>, with no reference to a value of <code class="language-math math-inline">q</code>. <code class="language-math math-inline">\blacksquare</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

@@ -82,24 +82,29 @@ addEventListener("DOMContentLoaded", () => {
 <code class="language-math math-inline">\mathrm{tr}_M(T_w, q) = p_w(u)/d_w(u)</code> in lowest terms, with
 <code class="language-math math-inline">p_w, d_w \in \mathbb{Z}[u]</code>. The trace itself is not a polynomial in <code class="language-math math-inline">u</code>:
 at <code class="language-math math-inline">z = q^3/(q^2+1)</code>, <code class="language-math math-inline">\mathrm{tr}_M(\sigma_1) = z = u^6/(u^4+1)</code>. The
-denominator-cleared numerator <code class="language-math math-inline">p_w</code> admits a finite Habiro expansion with
-integer coefficients,</em></p>
+denominator-cleared numerator <code class="language-math math-inline">p_w</code> admits a unique finite Habiro expansion
+with integer coefficients of bounded degree,</em></p>
 <pre><code class="language-math math-display">  p_w(u) \;=\; \sum_{m=0}^{M} a_m(u) \cdot (u;\,u)_m,
   \qquad
   a_m \in \mathbb{Z}[u],
+  \qquad \deg_u a_m \le m,
   \qquad M &#x3C; \infty,</code></pre>
-<p><em>where <code class="language-math math-inline">(u;\,u)_m = \prod_{k=1}^{m}(1-u^{k})</code> is the <code class="language-math math-inline">q</code>-Pochhammer symbol.
+<p><em>where <code class="language-math math-inline">(u;\,u)_m = \prod_{k=1}^{m}(1-u^{k})</code> is the <code class="language-math math-inline">q</code>-Pochhammer symbol,
+and <code class="language-math math-inline">M</code> is the largest <code class="language-math math-inline">m</code> with <code class="language-math math-inline">m(m+1)/2 \le \deg_u p_w</code>.
 It is an exact, finite rational evaluation, not a truncated series.</em></p>
 <p><em>For the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a>–<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> difference the expansion is applied to the
 numerator of <code class="language-math math-inline">\mathrm{tr}_M(\beta_n) - \mathrm{tr}_M(\beta_p)</code> over a common
 denominator. Subtracting the two coefficient lists directly is not valid at
 <code class="language-math math-inline">z = q^3/(q^2+1)</code>, because the denominators differ: <code class="language-math math-inline">d_p = 4u^{18}(u^4+1)^2</code> and
 <code class="language-math math-inline">d_n = 4u^{18}</code>.</em></p>
-<p><em>Under the archimedean evaluation <code class="language-math math-inline">u \mapsto u_0</code> at the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a>
-square-root, each <code class="language-math math-inline">(u_0;\,u_0)_m</code> with <code class="language-math math-inline">m \ll 1/(u_0 - 1) \approx 19</code>
-contributes a factor that shrinks like <code class="language-math math-inline">\sim \hbar_q^m</code>, where <code class="language-math math-inline">\hbar_q</code> is the universal aether
-Planck quantum (categorical; the exact algebraic values at the aether <code class="language-math math-inline">q_0</code> are not
-reproduced here).</em></p>
+<p><em>Under the archimedean evaluation <code class="language-math math-inline">u \mapsto u_0 = 1 + \varepsilon</code> with
+<code class="language-math math-inline">\varepsilon > 0</code> small, <code class="language-math math-inline">(u_0;\,u_0)_m = (-1)^m\, m!\,\varepsilon^m\bigl(1 + O(m^2\varepsilon)\bigr)</code>,
+so each <code class="language-math math-inline">(u_0;\,u_0)_m</code> with <code class="language-math math-inline">m \ll 1/\varepsilon</code> contributes a factor that
+shrinks like <code class="language-math math-inline">\sim \hbar_q^m</code>, where <code class="language-math math-inline">\hbar_q = q - q^{-1} = 4\varepsilon + O(\varepsilon^2)</code>
+is the universal aether Planck quantum.</em></p>
+<p>At the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> square-root <code class="language-math math-inline">u_0</code> the range is
+<code class="language-math math-inline">m \ll 1/(u_0 - 1) \approx 19</code>; the exact algebraic values at the aether
+<code class="language-math math-inline">q_0</code> are not reproduced here.</p>
 <p>The verified proton Habiro coefficients, the uniqueness of the archimedean
 evaluation, and the scope of the exact evaluation are collected in
 <a href="../../../../../en/quantum-observable-universe/#rem:habiro-precision-ladder-equivalence-context">the Habiro precision-ladder context</a>.</p>

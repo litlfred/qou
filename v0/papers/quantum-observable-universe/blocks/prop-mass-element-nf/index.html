@@ -25,7 +25,11 @@
   "title": "Normal form of the Hecke mass element",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-mass-endomorphism",
-    "papers/quantum-observable-universe/blocks/def-hecke-mass-element"
+    "papers/quantum-observable-universe/blocks/def-hecke-mass-element",
+    "papers/quantum-observable-universe/blocks/prop-descent-eigenspaces"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-mass-element-nf"
   ],
   "tags": [
     "mass",
@@ -79,32 +83,36 @@ specific normal form structure determined by the <strong>word
 length filtration</strong> on the NF basis.</p>
 <h2>Statement</h2>
 <p><strong>Proposition (conditional on <a href="../../../../../en/quantum-observable-universe/#conj:mass-endomorphism">Mass endomorphism conjecture</a>).</strong>
-<em>For any particle with braid representative <code class="language-math math-inline">\beta</code> in
-<code class="language-math math-inline">H_3(R, q)</code>, the Hecke mass element has the NF decomposition:</em></p>
-<pre><code class="language-math math-display">  \Phi_{\mathrm{mass}}(\beta)
+<em>Let <code class="language-math math-inline">\beta</code> be the braid representative of a particle in <code class="language-math math-inline">H_3(R, q)</code>, with normal-form basis <code class="language-math math-inline">\{\gamma = \mathbf{1},\ \sigma_0,\ \sigma_1,\ L_+ = \sigma_0\sigma_1,\ L_- = \sigma_1\sigma_0,\ e^- = \sigma_0\sigma_1\sigma_0\}</code>, and write <code class="language-math math-inline">\Phi_{\mathrm{mass}}(\beta) = \Phi^{\mathrm{desc}}(\beta) + \Phi^{\mathrm{trans}}(\beta)</code> for its descended and transient parts. Assume:</em></p>
+<ol>
+<li><em>(Level-<code class="language-math math-inline">0</code> filtration.) The fibre functor carries the descended summand <code class="language-math math-inline">\mathrm{im}\,\hat\tau_0</code> into <code class="language-math math-inline">H_1(q) = \mathrm{span}\{\gamma\}</code> and the transient summand <code class="language-math math-inline">\ker\hat\tau_0</code> into <code class="language-math math-inline">\mathrm{span}\{\sigma_0, \sigma_1, L_+, L_-, e^-\}</code>.</em></li>
+<li><em>(Swap symmetry.) <code class="language-math math-inline">\Phi_{\mathrm{mass}}(\beta)</code> is fixed by the swap automorphism <code class="language-math math-inline">s</code> of <code class="language-math math-inline">H_3(R, q)</code> with <code class="language-math math-inline">s(\sigma_0) = \sigma_1</code>, <code class="language-math math-inline">s(\sigma_1) = \sigma_0</code>.</em></li>
+</ol>
+<p><em>Then there are <code class="language-math math-inline">a_0, a_1, a_3, a_5 \in R</code> with <code class="language-math math-inline">\Phi^{\mathrm{desc}}(\beta) = a_0\,\gamma</code> and</em></p>
+<pre><code class="language-math math-display">  \Phi^{\mathrm{trans}}(\beta)
   =
   a_1(\beta)\,(\sigma_0 + \sigma_1)
   +
   a_3(\beta)\,(L_+ + L_-)
   +
-  a_5(\beta)\, e^-</code></pre>
-<p><em>with <code class="language-math math-inline">a_0 = 0</code> (<code class="language-math math-inline">\gamma</code> coefficient vanishes).  The
-coefficients <code class="language-math math-inline">a_1, a_3, a_5 > 0</code> depend on the specific
-particle through its brane tower weights.</em></p>
+  a_5(\beta)\, e^- ,</code></pre>
+<p><em>so the transient part has zero <code class="language-math math-inline">\gamma</code> coefficient, and <code class="language-math math-inline">\Phi_{\mathrm{mass}}(\beta) = a_0\,\gamma + \Phi^{\mathrm{trans}}(\beta)</code>.</em></p>
+<p>For the particles evaluated below the three transient coefficients are positive, <code class="language-math math-inline">a_1, a_3, a_5 > 0</code>, and they depend on the particle through its brane-tower weights; this is a numerical reading at the aether parameter, not part of the proposition.</p>
 <h2>Vanishing of <code class="language-math math-inline">\gamma</code> (photon masslessness)</h2>
-<p>The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a> <code class="language-math math-inline">\hat\tau_n</code> at the first brane level
+<p>Hypothesis 1 says that the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a> <code class="language-math math-inline">\hat\tau_0</code> at the first brane level
 projects onto the <code class="language-math math-inline">H_1(q)</code> content of <code class="language-math math-inline">H_3(R, q)</code>.  Since
 <code class="language-math math-inline">H_1(q) = \mathrm{span}\{\gamma\}</code> (the identity is the
 only degree-0 element), the descended component at level
 0 is <code class="language-math math-inline">\gamma</code>.  The <strong>transient</strong> component at level 0
 therefore has zero <code class="language-math math-inline">\gamma</code> coefficient — it lives in
 <code class="language-math math-inline">\ker(\hat\tau_0) = \mathrm{span}\{\sigma_0, \sigma_1, L_+, L_-, e^-\}</code>.</p>
-<p>Since all brane levels <code class="language-math math-inline">n \geq 1</code> contribute to
-<code class="language-math math-inline">\ker(\hat\tau_{n-1})</code>, and the accumulated mass element is
-the sum over all levels, the total <code class="language-math math-inline">\Phi_{\mathrm{mass}}</code>
-inherits <code class="language-math math-inline">a_0 = 0</code> from the first-level filtration.</p>
+<p>The descended part is not zero: it is the multiple <code class="language-math math-inline">a_0\,\gamma</code>
+of the identity. The vanishing is a statement about the transient
+part, the genuinely new content of <code class="language-math math-inline">\Phi_{\mathrm{mass}}</code> at the
+first level.</p>
 <p>This is the <strong>NF statement that the photon is massless</strong>:
-the mass endomorphism has zero projection onto <code class="language-math math-inline">\gamma</code>.</p>
+the transient part of the mass endomorphism has zero projection
+onto <code class="language-math math-inline">\gamma</code>.</p>
 <h2>Degree filtration and cycling</h2>
 <p>The NF basis has word lengths (degrees):</p>
 <table>
@@ -138,13 +146,14 @@ the mass endomorphism has zero projection onto <code class="language-math math-i
 </tr>
 </tbody>
 </table>
-<p>The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a> at level <code class="language-math math-inline">n</code> kills elements of degree
+<p>In the brane-tower reading, which is not derived here, the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a> at level <code class="language-math math-inline">n</code> kills elements of degree
 <code class="language-math math-inline">\leq (n-1) \bmod 3</code>, so the transient contribution at level
 <code class="language-math math-inline">n</code> lives in degree <code class="language-math math-inline">(n \bmod 3)</code> elements.  The tower cycles
 through degrees <code class="language-math math-inline">1 \to 2 \to 3 \to 1 \to 2 \to 3 \to \cdots</code>,
 accumulating contributions to <code class="language-math math-inline">\sigma_i</code>, then <code class="language-math math-inline">L_\pm</code>, then
 <code class="language-math math-inline">e^-</code>, repeating.</p>
 <h2>Explicit NF for the electron</h2>
+<p>The following evaluation is a numerical reading of the degree-cycling picture, not part of the proposition. It groups the whole series, descended and transient parts together, so its coefficients are not those of <code class="language-math math-inline">\Phi^{\mathrm{trans}}</code> alone.</p>
 <p>For the electron (trefoil, <code class="language-math math-inline">\mathrm{Li}_2(q^{-2})/\hbar_q^2</code>
 mass formula), grouping the <code class="language-math math-inline">\mathrm{Li}_2</code> series by
 <code class="language-math math-inline">n \bmod 3</code>:</p>
@@ -190,7 +199,7 @@ mass element norm.</p>
 <p><strong>Witness</strong>: computed from <code class="language-math math-inline">\mathrm{Li}_2(q^{-2})</code> grouping
 at <code class="language-math math-inline">q_0 = 1.109978595642739\ldots</code> (muon pin, 16 dps).</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/mass-element-nf.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/mass-element-nf.md</a>.</p>
@@ -199,7 +208,8 @@ at <code class="language-math math-inline">q_0 = 1.109978595642739\ldots</code> 
 <dt>label</dt><dd>prop:mass-element-nf</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Normal form of the Hecke mass element</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-mass-endomorphism</li><li>papers/quantum-observable-universe/blocks/def-hecke-mass-element</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-mass-endomorphism</li><li>papers/quantum-observable-universe/blocks/def-hecke-mass-element</li><li>papers/quantum-observable-universe/blocks/prop-descent-eigenspaces</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-mass-element-nf</dd>
 <dt>tags</dt><dd><ul><li>mass</li><li>hecke-algebra</li><li>normal-form</li><li>degree-filtration</li><li>brane-tower</li><li>photon-massless</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidKnot.HeckeMassNF</dd>
 <dt>text</dt><dd>mass-element-nf.md</dd>

@@ -61,7 +61,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-frobenius-codim-universal</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:frobenius-codim-universal">en/quantum-observable-universe/#prf:frobenius-codim-universal</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Universal Frobenius co-dimension trace: <code class="language-math math-inline">\tau(C_{\dim_q}) = \sum_\lambda 1/\dim_q(\lambda)</code>.</strong> <em>Since <code class="language-math math-inline">p_\lambda</code> is central and primitive in <code class="language-math math-inline">Z(A)</code>, and each
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Universal Frobenius co-dimension trace: <code class="language-math math-inline">\tau(C_{\dim_q}) = \sum_\lambda 1/\dim_q(\lambda)</code>.</strong> The computation is one line once <code class="language-math math-inline">C_{\dim_q}</code> is written in the basis of central primitive idempotents: each coefficient was chosen to cancel the block's own trace, so each block contributes <code class="language-math math-inline">1/\dim_q(\lambda)</code>. The rest of the block records what this does and does not determine, and evaluates the sum in examples.</p>
+<p><em>Since <code class="language-math math-inline">p_\lambda</code> is central and primitive in <code class="language-math math-inline">Z(A)</code>, and each
 <code class="language-math math-inline">p_\lambda</code> is <code class="language-math math-inline">\tau</code>-dual to itself up to the scalar
 <code class="language-math math-inline">\tau(p_\lambda)</code>, linearity of <code class="language-math math-inline">\tau</code> gives</em></p>
 <pre><code class="language-math math-display">  \tau(C_{\dim_q})
@@ -80,7 +81,7 @@ is a morphism in the <a class="refterm" href="../../../../../en/quantum-observab
 (central idempotents + duality).</em></li>
 <li><em>The <code class="language-math math-inline">q</code>-dimension <code class="language-math math-inline">\dim_q(\lambda)</code> is the categorical
 <strong>quantum trace</strong> of the identity on the simple module
-<code class="language-math math-inline">V_\lambda</code> — intrinsic to a ribbon-category / rigid-monoidal
+<code class="language-math math-inline">V_\lambda</code>, defined by the ribbon (rigid-monoidal)
 structure.</em></li>
 <li><em>In the equivalence between Frobenius algebras and 2D TQFTs
 (Atiyah–Segal / Abrams 1996 / Kock 2004 §2), every element of
@@ -121,7 +122,7 @@ blocks.</em></li>
 <li><em><code class="language-math math-inline">A = </code> group algebra <code class="language-math math-inline">\mathbb{C}[G]</code> with <code class="language-math math-inline">\tau = </code> uniform
 (Haar) trace.  <code class="language-math math-inline">\dim_q = \dim</code> (classical). Then
 <code class="language-math math-inline">\tau(C_{\dim_q}) = \sum_\lambda 1/\dim(\lambda)</code>, the
-<strong>reciprocal-dimension character sum</strong> — a known group-theoretic
+reciprocal-dimension character sum, a known group-theoretic
 invariant related to the number of conjugacy classes via the
 first-orthogonality identity.</em></li>
 </ol>
@@ -153,14 +154,13 @@ At the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)<
 and must be dropped, so the bound <code class="language-math math-inline">\geq 2</code> does not hold there; at <code class="language-math math-inline">n = 3</code>
 the sum over <code class="language-math math-inline">\widehat{A}^{\circ} = \{(3), (2,1)\}</code> is <code class="language-math math-inline">1 + 1/[2]_q</code>.</em></p>
 <p><strong>Independence of the vortex <code class="language-math math-inline">\varrho</code>.</strong>
-<em><code class="language-math math-inline">\tau(C_{\dim_q}^{(A)})</code> is <strong>independent of the
-specific vortex <code class="language-math math-inline">\varrho</code></strong> — it depends only on the algebra
+<em><code class="language-math math-inline">\tau(C_{\dim_q}^{(A)})</code> does not depend on the
+vortex <code class="language-math math-inline">\varrho</code>: it depends only on the algebra
 <code class="language-math math-inline">A</code> (equivalently on <code class="language-math math-inline">n</code> and <code class="language-math math-inline">q</code>), not on the braid word
-<code class="language-math math-inline">\sigma_w</code> representing <code class="language-math math-inline">\varrho</code>.  This is both a <strong>feature</strong> and a
-<strong>limitation</strong>:</em></p>
+<code class="language-math math-inline">\sigma_w</code> representing <code class="language-math math-inline">\varrho</code>.  This has two consequences:</em></p>
 <ul>
-<li><em>Feature (universality):</em> <em>Every vortex on <code class="language-math math-inline">H_3(R, q)</code> —
-<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> <code class="language-math math-inline">(uud)</code>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> <code class="language-math math-inline">(udd)</code>, any nucleon-like trefoil —
+<li><em>Feature (universality):</em> <em>Every vortex on <code class="language-math math-inline">H_3(R, q)</code>, whether
+<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> <code class="language-math math-inline">(uud)</code>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> <code class="language-math math-inline">(udd)</code> or any other nucleon-like trefoil,
 inherits the same additive offset, <code class="language-math math-inline">(2 + 1/[2]_q) \cdot m_e</code> with
 every block included (not available at <code class="language-math math-inline">z = q^3/(q^2+1)</code>, see above).  Mass differences between nucleons come entirely
 from the descended <code class="language-math math-inline">|\mathrm{tr}_M|</code> and brane-tower pieces,
@@ -168,12 +168,12 @@ not from the Frobenius correction.</em></li>
 <li><em>Limitation (vortex-blind):</em> <em>The Frobenius correction cannot
 by itself distinguish <code class="language-math math-inline">\varrho_{\mathfrak{p}}</code> from
 <code class="language-math math-inline">\varrho_{\mathfrak{n}}</code> or any other trefoil-like vortex.
-Vortex-dependent corrections — e.g. chirality factors
+Vortex-dependent corrections, such as the chirality factors
 <code class="language-math math-inline">\{1+h, 1-h^2, (1-h^2)^2\}</code> per
 (<a href="../../../../../en/quantum-observable-universe/#conj:six-term-mass-formula-complete">figure-eight BW coefficients</a>)
 or knot-factor Frobenius pairings per
 (<a href="../../../../../en/quantum-observable-universe/#conj:knot-factor-frobenius-pairing">knot-factor Frobenius pairing</a>)
-— are separate structural terms beyond <code class="language-math math-inline">\tau(C_{\dim_q})</code>.</em></li>
+are separate structural terms beyond <code class="language-math math-inline">\tau(C_{\dim_q})</code>.</em></li>
 </ul>
 <p><em>The unified mass formula
 (<a href="../../../../../en/quantum-observable-universe/#conj:knot-mass-formula-unified">unified knot mass</a>) therefore has
@@ -192,7 +192,7 @@ the <a href="../../../../../en/quantum-observable-universe/#conj:six-term-mass-f
 <li><em>At <code class="language-math math-inline">q = 1</code> (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">classical limit</a>): <code class="language-math math-inline">\dim_q \to d_\lambda</code> and
 <code class="language-math math-inline">\tau(p_\lambda) \to d_\lambda^2/|G|</code> (normalised group-algebra trace), so
 <code class="language-math math-inline">C_{\dim_q}</code> reduces to <code class="language-math math-inline">\sum_\lambda |G|/d_\lambda^3 \cdot p_\lambda</code>
-and its trace is <code class="language-math math-inline">\sum_\lambda 1/d_\lambda</code> — the classical
+and its trace is <code class="language-math math-inline">\sum_\lambda 1/d_\lambda</code>, the classical
 reciprocal-dimension sum.</em></li>
 <li><em>In the "single-vortex" case <code class="language-math math-inline">A = H_3(R, q)</code>, three blocks
 <code class="language-math math-inline">\{(3), (2,1), (1,1,1)\}</code> with <code class="language-math math-inline">q</code>-dims <code class="language-math math-inline">\{1, [2]_q, 1\}</code>
@@ -200,12 +200,10 @@ give <code class="language-math math-inline">\tau(C_{\dim_q}) = 2 + 1/[2]_q</cod
 included. At <code class="language-math math-inline">z = q^3/(q^2+1)</code>, <code class="language-math math-inline">\tau(p_{(1,1,1)}) = 0</code>, so the
 <code class="language-math math-inline">(1,1,1)</code> term is undefined and the sum over the surviving blocks
 is <code class="language-math math-inline">1 + 1/[2]_q</code>.</em></li>
-<li><em>The self-duality <code class="language-math math-inline">\lambda \leftrightarrow \lambda'</code> is the
-<strong>categorical shadow</strong> of the Young-diagram transpose
+<li><em>The self-duality <code class="language-math math-inline">\lambda \leftrightarrow \lambda'</code> comes from the Young-diagram transpose
 symmetry of the Hecke algebra, which in turn descends from
 the Hecke relation <code class="language-math math-inline">\sigma_i^2 = (q - q^{-1}) \sigma_i + 1</code> admitting
-two eigenvalues <code class="language-math math-inline">(q, -q^{-1})</code> — the source of all
-<code class="language-math math-inline">q</code>-deformation structure in the paper.</em></li>
+two eigenvalues <code class="language-math math-inline">(q, -q^{-1})</code>.</em></li>
 </ol>
 <h2>Explicit closures by partition count <code class="language-math math-inline">n</code></h2>
 <p>For each <code class="language-math math-inline">n</code>, the Frobenius co-Casimir trace
@@ -238,7 +236,7 @@ which reduces to the classical <code class="language-math math-inline">S_n</code
 <td align="right"><code class="language-math math-inline">11</code></td>
 <td align="right"><code class="language-math math-inline">5</code></td>
 <td align="right"><code class="language-math math-inline">1</code> ((3,2,1))</td>
-<td><code class="language-math math-inline">{}^{4}</code>He (H_{12} block; )</td>
+<td><code class="language-math math-inline">{}^{4}</code>He (<code class="language-math math-inline">H_{12}</code> block)</td>
 </tr>
 <tr>
 <td align="right"><code class="language-math math-inline">7</code></td>

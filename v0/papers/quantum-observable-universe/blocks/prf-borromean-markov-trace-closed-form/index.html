@@ -61,8 +61,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-borromean-markov-trace-closed-form</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:borromean-markov-trace-closed-form">en/quantum-observable-universe/#prf:borromean-markov-trace-closed-form</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Borromean Markov trace <code class="language-math math-inline">\mathrm{tr}_M(\beta_{\mathrm{Bor}}) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)</code>.</strong> The Jones polynomial of the Borromean rings is
-<span class="cite" data-keys="murasugi1996">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/murasugi1996/">Murasugi 1996</a>]</span>:</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Borromean Markov trace <code class="language-math math-inline">\mathrm{tr}_M(\beta_{\mathrm{Bor}}) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)</code>.</strong> The closed form comes from rewriting the Jones polynomial in the symmetric variable <code class="language-math math-inline">u = q^2 + q^{-2}</code> and dividing by the closure normalisation <code class="language-math math-inline">[2]_q^2 = u + 2</code>; substituting <code class="language-math math-inline">u = h^2 + 2</code> then makes the evenness in <code class="language-math math-inline">h</code> and the vanishing <code class="language-math math-inline">h^2</code> term visible. The second half explains that vanishing through the Frobenius decomposition of the trace.</p>
+<p>The Jones polynomial of the Borromean rings is
+<span class="cite" data-keys="murasugi1996">[<a href="../../../../../en/folio-assistant-core/bibliography/references/murasugi1996/">Murasugi 1996</a>]</span>:</p>
 <pre><code class="language-math math-display">  V(\mathcal{B}_3, t)
   = -t^{-3} + 3t^{-2} - 2t^{-1} + 4 - 2t + 3t^2 - t^3.</code></pre>
 <p>Setting <code class="language-math math-inline">t = q^2</code> and introducing <code class="language-math math-inline">u := q^2 + q^{-2}</code>, this becomes
@@ -92,44 +93,19 @@ long division yields:</p>
 are both even polynomials in <code class="language-math math-inline">h</code>). The higher-order coefficients
 follow a geometric tail from the remainder term <code class="language-math math-inline">16/(h^2 + 4)</code>.</p>
 <h2>The <code class="language-math math-inline">h^2</code> coefficient is exactly zero</h2>
-<p>The vanishing of the <code class="language-math math-inline">h^2</code> term is a <strong>non-trivial cancellation</strong>:
-the numerator HAS an <code class="language-math math-inline">h^2</code> coefficient (<code class="language-math math-inline">+1</code>), but the denominator's
-<code class="language-math math-inline">h^2</code> coefficient (<code class="language-math math-inline">+1</code>) cancels it exactly:</p>
+<p>The numerator has an <code class="language-math math-inline">h^2</code> coefficient <code class="language-math math-inline">+1</code>, and the denominator's
+<code class="language-math math-inline">h^2</code> coefficient, also <code class="language-math math-inline">+1</code>, cancels it exactly:</p>
 <pre><code class="language-math math-display">  \frac{4 + h^2 - 3h^4 - h^6}{4 + h^2}
   = \frac{(4 + h^2) + (-3h^4 - h^6)}{4 + h^2}
   = 1 + \frac{-3h^4 - h^6}{h^2 + 4}.</code></pre>
 <p>The first non-trivial correction appears at <code class="language-math math-inline">h^4</code> with coefficient
-<code class="language-math math-inline">-3/4</code>: the <strong>first topological invariant</strong> of the Borromean linking
-structure — the part of the Jones polynomial that distinguishes
-<code class="language-math math-inline">\mathcal{B}_3</code> from the trivial 3-component unlink.</p>
+<code class="language-math math-inline">-3/4</code>. This is the lowest-order term in which the trace of
+<code class="language-math math-inline">\mathcal{B}_3</code> differs from that of the 3-component unlink, whose trace is <code class="language-math math-inline">1</code>.</p>
 <h2>Per-representation decomposition and exact <code class="language-math math-inline">h^2</code> budget</h2>
 <p>The three irreps of <code class="language-math math-inline">S_3</code> / <code class="language-math math-inline">H_3(q)</code> contribute distinctly to the
 Frobenius expansion <code class="language-math math-inline">\mathrm{tr}_M = \sum_\lambda y_\lambda \chi^\lambda</code>.</p>
-<blockquote>
-<p><strong>Convention note.</strong> Two distinct
-Markov-trace normalisations are in use for <code class="language-math math-inline">H_3(q)</code>, and
-they have <strong>different</strong> Wenzl weights and different per-partition
-budgets:</p>
-<ol>
-<li>the <strong>Jones-closure</strong> normalisation
-<code class="language-math math-inline">\mathrm{tr}_M = V_{\mathrm{Jones}} / [2]_q^{\,c-1}</code> — the
-convention of <em>the closed form above</em> — with weights
-<code class="language-math math-inline">y_{(3)} = [4]_q/[2]_q^3</code>, <code class="language-math math-inline">y_{(2,1)} = 1/[2]_q^2</code>,
-<code class="language-math math-inline">y_{(1^3)} = 0</code> identically
-(<a href="../../../../../en/quantum-observable-universe/h3-markov-wenzl-weights.md">Closed-form Jones/Temperley–Lieb weights on <code class="language-math math-inline">H_3(q)</code> (Borromean Jones polynomial)</a>);</li>
-<li>the <strong>Wenzl-bridge / Ocneanu</strong> normalisation (used by
-the formal derivation), whose
-weights are all non-zero and whose trace value on
-<code class="language-math math-inline">\beta_{\mathrm{Bor}}</code> <strong>differs</strong> from the closed form above
-(e.g. <code class="language-math math-inline">0.91926</code> vs <code class="language-math math-inline">0.93917</code> at <code class="language-math math-inline">q = 1.3</code>).</li>
-</ol>
-<p>The bridge-convention budget <code class="language-math math-inline">(5/128, -20/128, 15/128)</code> decomposes the
-<em>bridge</em> trace, <strong>not</strong> the closed form above. Both budgets sum to zero (each
-trace separately has <code class="language-math math-inline">h^2 = 0</code>), so the two conventions differ only in their
-per-partition breakdown.</p>
-</blockquote>
-<p>In the <strong>Jones-closure convention used here</strong>, the per-partition
-decomposition is:</p>
+<p>The decomposition depends on the normalisation of the trace. Here it is the Jones-closure normalisation <code class="language-math math-inline">\mathrm{tr}_M = V_{\mathrm{Jones}}/[2]_q^{\,c-1}</code> of the closed form above, whose weights are <code class="language-math math-inline">y_{(3)} = [4]_q/[2]_q^3</code>, <code class="language-math math-inline">y_{(2,1)} = 1/[2]_q^2</code> and <code class="language-math math-inline">y_{(1^3)} = 0</code> (<a href="../../../../../en/quantum-observable-universe/h3-markov-wenzl-weights.md">Closed-form Jones/Temperley–Lieb weights on <code class="language-math math-inline">H_3(q)</code> (Borromean Jones polynomial)</a>). The Wenzl-bridge (Ocneanu) normalisation has non-zero weights on all three partitions and gives a different trace value on <code class="language-math math-inline">\beta_{\mathrm{Bor}}</code>, so its per-partition numbers do not apply to the closed form.</p>
+<p>In this convention the per-partition decomposition is:</p>
 <ul>
 <li>
 <p><strong><code class="language-math math-inline">\lambda = (3)</code> [trivial, dim 1]:</strong> <code class="language-math math-inline">\chi^{(3)}(\beta_{\mathrm{Bor}}) = 1</code>
@@ -140,19 +116,17 @@ Per-partition <code class="language-math math-inline">h^2</code> coefficient of 
 <li>
 <p><strong><code class="language-math math-inline">\lambda = (1^3)</code> [sign, dim 1]:</strong> <code class="language-math math-inline">\chi^{(1^3)}(\beta_{\mathrm{Bor}}) = 1</code>
 exactly (writhe-zero, sign eigenvalue <code class="language-math math-inline">(-q^{-1})^0 = 1</code>); weight
-<code class="language-math math-inline">y_{(1^3)} = 0</code> <strong>identically</strong> — the Jones polynomial factors
-through Temperley–Lieb, which annihilates the 3-row partition.
+<code class="language-math math-inline">y_{(1^3)} = 0</code> identically, because the Jones polynomial factors
+through the Temperley–Lieb quotient, which annihilates the 3-row partition.
 Per-partition <code class="language-math math-inline">h^2</code> coefficient: <code class="language-math math-inline">\;0</code>.</p>
 </li>
 <li>
-<p><strong><code class="language-math math-inline">\lambda = (2,1)</code> [standard, dim 2]:</strong> The <strong>only non-abelian
-irrep</strong>, with exact rational character</p>
+<p><strong><code class="language-math math-inline">\lambda = (2,1)</code> [standard, dim 2]:</strong> The one irreducible of dimension greater than one, with exact rational character</p>
 <pre><code class="language-math math-display">  \chi^{(2,1)}(\beta_{\mathrm{Bor}})
   = \frac{-q^{12} + 3q^{10} - 3q^8 + 4q^6 - 3q^4 + 3q^2 - 1}{q^6}
   \;=\; 2 - 3h^4 - h^6;</code></pre>
-<p>weight <code class="language-math math-inline">y_{(2,1)} = 1/[2]_q^2</code>. ALL correction terms
-(<code class="language-math math-inline">h^4, h^6, \ldots</code>) of <code class="language-math math-inline">\mathrm{tr}_M</code> originate from this
-partition alone.
+<p>weight <code class="language-math math-inline">y_{(2,1)} = 1/[2]_q^2</code>. Since the other two contributions are
+<code class="language-math math-inline">y_{(3)}</code> and <code class="language-math math-inline">0</code>, every correction term beyond those of <code class="language-math math-inline">y_{(3)}</code> comes from this partition.
 Per-partition <code class="language-math math-inline">h^2</code> coefficient of <code class="language-math math-inline">y_{(2,1)} \cdot \chi^{(2,1)}</code>: <code class="language-math math-inline">\;-1/8</code>.</p>
 </li>
 </ul>
@@ -161,17 +135,13 @@ Per-partition <code class="language-math math-inline">h^2</code> coefficient of 
   \;+\; \underbrace{\left(-\frac{1}{8}\right)}_{(2,1)}
   \;+\; \underbrace{0}_{(1^3)}
   \;=\; 0.</code></pre>
-<p>(For the record, the bridge-convention budget is
-<code class="language-math math-inline">(5/128, -20/128, 15/128)</code>, also summing to zero — but it decomposes
-the bridge-normalised trace, a different functional.)</p>
 <h2>Vanishing of <code class="language-math math-inline">h^2</code>: universal identity + Borromean symmetry</h2>
-<p>The cancellation follows from two independent facts:</p>
+<p>The cancellation follows from one universal fact and two facts about this braid:</p>
 <p><strong>Fact 1 (universal).</strong> The Markov trace normalization
 <code class="language-math math-inline">\sum_\lambda y_\lambda(q) \cdot d_\lambda = 1</code> holds identically
-in <code class="language-math math-inline">q</code>. Differentiating twice in <code class="language-math math-inline">h</code> at <code class="language-math math-inline">h = 0</code>:</p>
+in <code class="language-math math-inline">q</code> (it is <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>). Differentiating twice in <code class="language-math math-inline">h</code> at <code class="language-math math-inline">h = 0</code>:</p>
 <pre><code class="language-math math-display">  \sum_\lambda \bigl[h^2\text{-coeff of } y_\lambda\bigr] \cdot d_\lambda = 0.</code></pre>
-<p>This is a <strong>knot-independent</strong> identity — it constrains the Wenzl
-weights regardless of which braid is traced.</p>
+<p>This identity is independent of the braid: it constrains the weights alone.</p>
 <p><strong>Fact 2 (Borromean-specific).</strong> The braid <code class="language-math math-inline">\beta_{\mathrm{Bor}} =
 (\sigma_1^{-1}\sigma_2)^3</code> maps under <code class="language-math math-inline">\pi\colon B_3 \to S_3</code> to
 <code class="language-math math-inline">(s_1 s_2)^3 = (1\,2\,3)^3 = \mathrm{id}</code>. Since it also has

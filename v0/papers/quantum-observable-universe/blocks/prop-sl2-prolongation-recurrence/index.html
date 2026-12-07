@@ -67,11 +67,15 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-sl2-prolongation-recurrence</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:sl2-prolongation-recurrence">en/quantum-observable-universe/#prop:sl2-prolongation-recurrence</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Symplectic prolongation (det B = 1) gives a one-parameter recurrence.</strong> The recurrence on the prolonged Seiberg--Witten periods has depth <code class="language-math math-inline">2</code>
-(<a href="../../../../../en/quantum-observable-universe/#prop:prolonged-periods-fixed-depth">A fixed-depth recurrence for the prolonged periods exists (Cayley–Hamilton)</a>
-together with the <code class="language-math math-inline">S_5</code>-Hodge count <code class="language-math math-inline">H^1 = 2(W \otimes \mathrm{sgn})</code>, <a href="../../../../../en/quantum-observable-universe/#rem:equivariant-hodge-moduli-calibration-reading">sign-twisted module</a>): the <code class="language-math math-inline">2\times 2</code> prolongation
-operator <code class="language-math math-inline">B</code> on the Hodge multiplicity plane carries the whole kernel,
-<code class="language-math math-inline">R = x^2 - \mathrm{tr}(B)\,x + \det(B)</code>.</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Symplectic prolongation (det B = 1) gives a one-parameter recurrence.</strong> Assume (P) that the prolonged Seiberg--Witten periods are the values
+<code class="language-math math-inline">a_D^{(n)} = \varphi(B^n v_0)</code> of a single <code class="language-math math-inline">2\times 2</code> prolongation operator <code class="language-math math-inline">B</code>
+on the <code class="language-math math-inline">W</code>-isotypic Hodge plane, for a fixed vector <code class="language-math math-inline">v_0</code> and period functional
+<code class="language-math math-inline">\varphi</code>, over a range of <code class="language-math math-inline">n</code>. (The <code class="language-math math-inline">S_5</code>-Hodge count <code class="language-math math-inline">H^1 = 2(W \otimes \mathrm{sgn})</code>,
+<a href="../../../../../en/quantum-observable-universe/#rem:equivariant-hodge-moduli-calibration-reading">sign-twisted module</a>, makes this plane
+<code class="language-math math-inline">2</code>-dimensional, and
+<a href="../../../../../en/quantum-observable-universe/#prop:prolonged-periods-fixed-depth">A fixed-depth recurrence for the prolonged periods exists (Cayley–Hamilton)</a>
+supplies (P) for <code class="language-math math-inline">n \le 4</code> only.) Then the kernel of the recurrence is
+<code class="language-math math-inline">R = x^2 - \mathrm{tr}(B)\,x + \det(B)</code>, and the following holds over that range.</p>
 <p>The Gauss--Manin monodromy <strong>preserves the principal polarisation</strong> of the
 curve — the cup-product symplectic form on <code class="language-math math-inline">H^1</code>, which restricts
 non-degenerately to the rank-<code class="language-math math-inline">2</code> <code class="language-math math-inline">W</code>-isotypic Hodge plane (the polarisation is
@@ -79,7 +83,7 @@ non-degenerately to the rank-<code class="language-math math-inline">2</code> <c
 <pre><code class="language-math math-display">\boxed{\;\det B = 1\;}
 \qquad\Longrightarrow\qquad
 R = x^2 - \tau\,x + 1,\quad \tau := \mathrm{tr}\, B,</code></pre>
-<p>consequently the prolonged periods satisfy the one-parameter "Lucas/Chebyshev" recurrence</p>
+<p>consequently, wherever (P) holds, the prolonged periods satisfy the one-parameter "Lucas/Chebyshev" recurrence</p>
 <pre><code class="language-math math-display">a_D^{(n+2)} = \tau\,a_D^{(n+1)} - a_D^{(n)} .</code></pre>
 <p>The kernel <code class="language-math math-inline">R</code> is therefore reduced to the <strong>single</strong> number <code class="language-math math-inline">\tau = \mathrm{tr}\, B</code>,
 the trace of the prolongation monodromy. The non-hyperbolic torus sector

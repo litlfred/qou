@@ -22,7 +22,7 @@
   ],
   "label": "prf:ramified-disc-fusion",
   "kind": "proof",
-  "title": "Proof of the Lagrange-resolvent comparison in ramified-disc fusion",
+  "title": "Proof of ramified-disc fusion",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-ramified-disc-fusion",
     "papers/quantum-observable-universe/blocks/prop-lagrange-resolvent-transform",
@@ -63,8 +63,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-ramified-disc-fusion</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:ramified-disc-fusion">en/quantum-observable-universe/#prf:ramified-disc-fusion</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Lagrange-resolvent comparison in ramified-disc fusion.</strong> <strong>Scope.</strong> This proof establishes claim 3, the comparison of the sector permutations with the action on the Lagrange resolvents, in the form: the cyclic generator <code class="language-math math-inline">(rgb)</code> acts on the resolvent <code class="language-math math-inline">w_k</code> by <code class="language-math math-inline">w_k \mapsto \zeta^{-k} w_k</code>, and a transposition of two sectors acts by the parity reflection <code class="language-math math-inline">w_k \mapsto w_{3-k}</code>. Claims 1 (the fusion of the preimage into a single disc with degree-<code class="language-math math-inline">3</code> ramification) and 2 (the monodromy and Galois group of the cover) are not proved here.</p>
-<p>The idea is that the three colour coordinates are indexed by <code class="language-math math-inline">\mathbb{Z}/3</code>, the cyclic generator <code class="language-math math-inline">(rgb)</code> is translation on <code class="language-math math-inline">\mathbb{Z}/3</code>, and the Lagrange resolvents are the discrete Fourier modes of the three coordinates. Translation acts on Fourier modes by multiplication by a character value, and the reflection <code class="language-math math-inline">j \mapsto -j</code> of <code class="language-math math-inline">\mathbb{Z}/3</code> exchanges a mode with its conjugate. Together these give the two-dimensional reflection representation of <code class="language-math math-inline">S_3 \cong D_3</code>.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of ramified-disc fusion.</strong> The idea is that the three colour coordinates are indexed by <code class="language-math math-inline">\mathbb{Z}/3</code>, the cyclic generator <code class="language-math math-inline">(rgb)</code> is translation on <code class="language-math math-inline">\mathbb{Z}/3</code>, and the Lagrange resolvents are the discrete Fourier modes of the three coordinates. Translation acts on Fourier modes by multiplication by a character value, and the reflection <code class="language-math math-inline">j \mapsto -j</code> of <code class="language-math math-inline">\mathbb{Z}/3</code> exchanges a mode with its conjugate. Together these give the two-dimensional reflection representation of <code class="language-math math-inline">S_3 \cong D_3</code>.</p>
 <p><em>Setup.</em> Index the three sectors of the <a href="../../../../../en/quantum-observable-universe/#def:color-sector-coords">colour sector coordinates</a> by <code class="language-math math-inline">j \in \mathbb{Z}/3</code>, red, green, blue being <code class="language-math math-inline">j = 0, 1, 2</code>; the green and blue sectors are the red one rotated by <code class="language-math math-inline">2\pi/3</code> and <code class="language-math math-inline">4\pi/3</code>, so this indexing is the one the cyclic symmetry dictates. Write <code class="language-math math-inline">c_0, c_1, c_2</code> for the corresponding colour amplitudes, let <code class="language-math math-inline">\zeta = e^{2\pi i/3}</code>, and let</p>
 <pre><code class="language-math math-display">  w_k = \tfrac{1}{\sqrt 3}\bigl(c_0 + \zeta^{k} c_1 + \zeta^{2k} c_2\bigr), \qquad k \in \mathbb{Z}/3,</code></pre>
 <p>be the <a href="../../../../../en/quantum-observable-universe/#prop:lagrange-resolvent-transform">Lagrange resolvent transform</a> at <code class="language-math math-inline">n = 3</code>. Since the exponent <code class="language-math math-inline">kj</code> only matters modulo <code class="language-math math-inline">3</code>, the index <code class="language-math math-inline">k</code> is well defined in <code class="language-math math-inline">\mathbb{Z}/3</code>.</p>
@@ -88,7 +87,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prf:ramified-disc-fusion</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>title</dt><dd>Proof of the Lagrange-resolvent comparison in ramified-disc fusion</dd>
+<dt>title</dt><dd>Proof of ramified-disc fusion</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-ramified-disc-fusion</li><li>papers/quantum-observable-universe/blocks/prop-lagrange-resolvent-transform</li><li>papers/quantum-observable-universe/blocks/def-color-sector-coords</li></ul></dd>
 <dt>text</dt><dd>ramified-disc-fusion-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

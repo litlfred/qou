@@ -28,12 +28,12 @@
      },
      "usedBy": [
       {
-       "label": "prop:q-plancherel-asymptotic-skeleton",
+       "label": "conj:q-plancherel-asymptotic-skeleton",
        "title": "Asymptotic skeleton of the q-Plancherel measure $\\\\mathbb{M}_{n,q}$ — convergence on a continuous Young-diagram space",
        "document": "quantum-observable-universe",
        "path": "folio/quantum-observable-universe/observations/q-plancherel-asymptotic-skeleton.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:q-plancherel-asymptotic-skeleton"
+       "href": "en/quantum-observable-universe/#conj:q-plancherel-asymptotic-skeleton"
       }
      ]
     }

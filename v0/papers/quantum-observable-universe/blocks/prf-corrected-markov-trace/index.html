@@ -61,7 +61,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-corrected-markov-trace</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:corrected-markov-trace">en/quantum-observable-universe/#prf:corrected-markov-trace</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Markov trace of <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code>.</strong> Use the properties of the Markov trace
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Markov trace of <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code>.</strong> The idea is to rewrite the word so that the Markov property can be
+applied to the one generator that is entitled to it, <code class="language-math math-inline">\sigma_1</code>, and to
+let the Hecke relation absorb the repeated <code class="language-math math-inline">\sigma_0</code> that is left behind.</p>
+<p>Recall the properties of the Markov trace
 (<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov trace</a>): it is linear, satisfies
 <code class="language-math math-inline">\mathrm{tr}_M(ab) = \mathrm{tr}_M(ba)</code> and <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>, and
 satisfies <code class="language-math math-inline">\mathrm{tr}_M(x\sigma_n) = z\,\mathrm{tr}_M(x)</code> only when
@@ -69,24 +72,31 @@ satisfies <code class="language-math math-inline">\mathrm{tr}_M(x\sigma_n) = z\,
 word and does not occur in <code class="language-math math-inline">x</code>.</p>
 <ol>
 <li>
-<p>By cyclicity,
+<p>In <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> the largest generator <code class="language-math math-inline">\sigma_1</code> sits
+between two copies of <code class="language-math math-inline">\sigma_0</code>, so the Markov property does not yet
+apply. Cyclicity moves the final <code class="language-math math-inline">\sigma_0</code> to the front:
 <code class="language-math math-inline">\mathrm{tr}_M(\sigma_0 \sigma_1 \sigma_0)
 = \mathrm{tr}_M(\sigma_0^2 \sigma_1)</code>.</p>
 </li>
 <li>
-<p>Here <code class="language-math math-inline">\sigma_0^2 \in H_2(q)</code> and <code class="language-math math-inline">\sigma_1</code> is the largest generator,
-so the Markov property gives
+<p>Now <code class="language-math math-inline">\sigma_1</code> stands alone at the right and <code class="language-math math-inline">x = \sigma_0^2</code> lies in
+<code class="language-math math-inline">H_2(q)</code>, which is exactly the hypothesis of the Markov property:
 <code class="language-math math-inline">\mathrm{tr}_M(\sigma_0^2 \sigma_1) = z\,\mathrm{tr}_M(\sigma_0^2)</code>.</p>
 </li>
 <li>
-<p>By the Hecke relation <code class="language-math math-inline">\sigma_0^2 = h\sigma_0 + 1</code>,
+<p>The square <code class="language-math math-inline">\sigma_0^2</code> is not a basis word, but the Hecke relation
+<code class="language-math math-inline">\sigma_0^2 = h\sigma_0 + 1</code> reduces it to one, and linearity with
+<code class="language-math math-inline">\mathrm{tr}_M(\sigma_0) = z</code>, <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code> gives
 <code class="language-math math-inline">\mathrm{tr}_M(\sigma_0^2) = hz + 1</code>.</p>
 </li>
 </ol>
-<p>Therefore <code class="language-math math-inline">\mathrm{tr}_M(\sigma_0 \sigma_1 \sigma_0) = z(hz + 1) = hz^2 + z</code>.
-The value <code class="language-math math-inline">z^3</code> would come from peeling the outer <code class="language-math math-inline">\sigma_0</code> with the
-Markov property, which is invalid because <code class="language-math math-inline">\sigma_0</code> is not the
-largest generator of <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code>. <code class="language-math math-inline">\square</code></p>
+<p>Combining the three steps,
+<code class="language-math math-inline">\mathrm{tr}_M(\sigma_0 \sigma_1 \sigma_0) = z(hz + 1) = hz^2 + z</code>.</p>
+<p>The value <code class="language-math math-inline">z^3</code> arises if one instead peels the outer <code class="language-math math-inline">\sigma_0</code> with the
+Markov property. That step is invalid, because <code class="language-math math-inline">\sigma_0</code> is not the
+largest generator of <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code>; the extra term <code class="language-math math-inline">hz^2</code>
+is the contribution of the Hecke relation, which the invalid step
+never meets. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

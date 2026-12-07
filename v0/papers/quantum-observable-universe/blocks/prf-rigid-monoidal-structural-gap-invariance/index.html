@@ -71,18 +71,26 @@ rule for evaluating the divergent <a class="refterm" href="../../../../../en/qua
 (i) which tower summands enter and with what weights or depths, and
 (ii) which operator data feed the tower argument. The only
 quantity in the definition of <code class="language-math math-inline">\Delta_{F,G}</code> that could
-conceivably depend on such a rule is <code class="language-math math-inline">\tau(\beta_{\mathfrak{H}})</code>.
-The proof factors into three steps.</p>
+conceivably depend on such a rule is <code class="language-math math-inline">\tau(\beta_{\mathfrak{H}})</code>.</p>
+<p>The idea is that a convention can only change how the divergent tower is
+regularised, while the braid itself is always evaluated by a functional
+obeying the Markov axioms; since such a functional is unique, every
+convention feeds the same number into <code class="language-math math-inline">G</code>. The proof has three steps:
+uniqueness of the trace, a check that each convention leaves the trace
+functional alone, and substitution into <code class="language-math math-inline">\Delta_{F,G}</code>. The convention
+families are taken from their definitions in
+<a href="../../../../../en/quantum-observable-universe/#conj:brane-tower-z-habiro">Brane tower lives in the <code class="language-math math-inline">z</code>-Habiro ring</a>;
+only those definitions are used, not the conjecture stated there.</p>
 <p><strong>Step 1: uniqueness of the Markov trace.</strong>  For <code class="language-math math-inline">H_n(q)</code> at
 generic <code class="language-math math-inline">q</code>, the functional satisfying M1 (<code class="language-math math-inline">\mathrm{tr}(1) = 1</code>),
 M2 (cyclicity) and M3 (the Markov axiom
 <code class="language-math math-inline">\mathrm{tr}^{(n)}(x \cdot \sigma_{n-1}) = z \cdot \mathrm{tr}^{(n-1)}(x)</code>
 with the framework parameter <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code>) is unique
 (<a href="../../../../../en/quantum-observable-universe/#prop:markov-trace-frobenius-selection">Markov-trace uniqueness</a>;
-Jones <span class="cite" data-keys="jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>, Wenzl <span class="cite" data-keys="wenzl1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>). Consequently any
-two evaluation routes that compute a functional obeying M1–M3 —
-seminormal-form evaluation, recursive Markov peeling, or the Wenzl
-bridge — return the <em>same</em> value <code class="language-math math-inline">\tau(\beta)</code> on any given braid
+Jones <span class="cite" data-keys="jones1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>, Wenzl <span class="cite" data-keys="wenzl1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>). Consequently any
+two evaluation routes that compute a functional obeying M1–M3, such as
+seminormal-form evaluation, recursive Markov peeling or the Wenzl
+bridge, return the same value <code class="language-math math-inline">\tau(\beta)</code> on any given braid
 <code class="language-math math-inline">\beta</code>, and in particular the same magnitude <code class="language-math math-inline">|\tau(\beta)|</code>.</p>
 <p><strong>Step 2: each of the six conventions factors through the same
 categorical trace.</strong>  Each of the six brane-tower convention
@@ -116,12 +124,13 @@ same categorical evaluation: none of the six prescriptions modifies
 the functional applied to <code class="language-math math-inline">\beta_{\mathfrak{H}}</code>, which in each
 family obeys M1–M3 and therefore, by Step 1, equals the canonical
 Markov trace. The conventions differ only in how the divergent
-tower — a quantity that does not appear in the definition of
-<code class="language-math math-inline">\Delta_{F,G}</code> — is regularized.</p>
+tower is regularized, and the tower does not appear in the definition of
+<code class="language-math math-inline">\Delta_{F,G}</code>.</p>
 <p><strong>Step 3: convention-independence of <code class="language-math math-inline">\Delta_{F,G}</code>.</strong>
 Let <code class="language-math math-inline">c</code> and <code class="language-math math-inline">c'</code> be any two of these conventions. By Steps 1 and 2,
 the categorical factor computed under either convention is the
-canonical value, so
+canonical value: Step 2 says each convention applies an M1–M3 functional
+to <code class="language-math math-inline">\beta_{\mathfrak{H}}</code>, and Step 1 says there is only one. Hence
 <code class="language-math math-inline">|\tau(\beta_{\mathfrak{H}})|_c = |\tau(\beta_{\mathfrak{H}})|_{c'}</code>.
 The remaining ingredients <code class="language-math math-inline">F</code> and <code class="language-math math-inline">G</code> make no reference to the convention. Substituting into
 the defining formula,</p>

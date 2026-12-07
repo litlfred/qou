@@ -61,80 +61,37 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-vhat-pair-commutation-trace</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:vhat-pair-commutation-trace">en/quantum-observable-universe/#prf:vhat-pair-commutation-trace</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Pair commutation at the traced-volume level: <code class="language-math math-inline">\hat V_i \hat V_j = \hat V_j \hat V_i</code> in <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1/2}, z]</code>.</strong> <strong>Proof.</strong> The traced volume <code class="language-math math-inline">\hat V_i(q) = z(q)\,a_i(q) + b_i(q)</code> is, by
-construction
-(<a href="../../../../../en/quantum-observable-universe/#def:algebraic-quantum-volume">algebraic quantum volume <code class="language-math math-inline">\mathrm{Vol}_q(K)</code></a>, partial-product expansion),
-an element of the <strong>commutative</strong> Laurent polynomial ring
-<code class="language-math math-inline">\mathbb{Z}[q^{\pm 1/2}, z]</code> — the coefficients <code class="language-math math-inline">a_i, b_i</code> are
-polynomials in <code class="language-math math-inline">q^{\pm 1/2}</code> and <code class="language-math math-inline">z</code> is a single transcendental
-parameter (the Markov parameter, eliminated by
-<code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> at the end of every Markov peel,
-<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Existence and non-degeneracy of the Markov trace (Jones, 1987)</a>).</p>
-<p>Two elements of a commutative ring commute. Hence</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Pair commutation at the traced-volume level: <code class="language-math math-inline">\hat V_i \hat V_j = \hat V_j \hat V_i</code> in <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1/2}, z]</code>.</strong> <strong>Proof.</strong> The lemma is a statement about scalars, not operators: each
+traced volume is already the output of a trace, so it lives in a
+commutative ring, and commutation is automatic. The second display
+follows because a trace normalised by <code class="language-math math-inline">\mathrm{tr}_M(\mathbf{1}) = 1</code>
+acts on scalars as the identity.</p>
+<p>By construction
+(<a href="../../../../../en/quantum-observable-universe/#def:algebraic-quantum-volume">algebraic quantum volume <code class="language-math math-inline">\mathrm{Vol}_q(K)</code></a>,
+partial-product expansion), <code class="language-math math-inline">\hat V_i(q) = z(q)\,a_i(q) + b_i(q)</code> with
+<code class="language-math math-inline">a_i, b_i</code> Laurent polynomials in <code class="language-math math-inline">q^{1/2}</code> and <code class="language-math math-inline">z</code> the Markov parameter
+of the <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov trace</a>, treated as an
+independent variable. So <code class="language-math math-inline">\hat V_i</code> and <code class="language-math math-inline">\hat V_j</code> are elements of the
+commutative ring <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1/2}, z]</code>, and</p>
 <pre><code class="language-math math-display">  \hat V_i \cdot \hat V_j \;=\; \hat V_j \cdot \hat V_i.</code></pre>
-<p>The Markov trace is <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1/2}, z]</code>-linear with
-<code class="language-math math-inline">\mathrm{tr}_M(\mathbf{1}) = 1</code>, so on these scalars
-<code class="language-math math-inline">\mathrm{tr}_M(\hat V_i \hat V_j) = \hat V_i \hat V_j
-= \hat V_j \hat V_i = \mathrm{tr}_M(\hat V_j \hat V_i)</code>.
-This value is not <code class="language-math math-inline">z^2</code> in general: the identity <code class="language-math math-inline">\mathrm{tr}_M(\sigma_i\sigma_j) = z^2</code>
-(<a href="../../../../../en/quantum-observable-universe/#prop:markov-pair-z2">the all-pairs Markov-trace identity</a>) concerns the generators
-<code class="language-math math-inline">\sigma_i \sigma_j</code>, and for a single <code class="language-math math-inline">\mathfrak{p}</code>-<code class="language-math math-inline">\mathfrak{p}</code> crossing
-<code class="language-math math-inline">\hat V_0 = (q^4+1)/(q^2+1)</code> one has <code class="language-math math-inline">\hat V_0^2 \neq z^2</code>.</p>
-<h2>Validity of the pentagon ascension</h2>
-<p>The pentagon identity
-<code class="language-math math-inline">\Phi_q(v)\,\Phi_q(u) = \Phi_q(u)\,\Phi_q(uv)\,\Phi_q(v)</code>
-holds for operators <code class="language-math math-inline">u, v</code> satisfying <code class="language-math math-inline">uv = q\,vu</code> — for instance
-the canonical pair on the <strong>quantum plane</strong>
-<code class="language-math math-inline">\mathbb{C}\langle u, v \rangle/(uv - q vu)</code>. For commuting
-scalars, the pentagon identity collapses to
-<code class="language-math math-inline">\Phi_q(uv) = 1</code>, which is non-trivial only at very specific
-<code class="language-math math-inline">uv</code> values and <strong>does not hold generically</strong>. So the pentagon
-identity does <em>not</em> apply to scalar <code class="language-math math-inline">\hat V</code>'s.</p>
-<p>Hence the pentagon ascension argument as stated in
-<a href="../../../../../en/quantum-observable-universe/#rem:mass-endomorphism-jet-tower">Jet-brane reformulation of the mass tower</a>
-<strong>describes the correct structure</strong> (singletons + pairs at level <code class="language-math math-inline">n</code>,
-defects of order <code class="language-math math-inline">\geq 3</code> ascending to level <code class="language-math math-inline">n+1</code>) but is <strong>not
-derived from the operator pentagon</strong>. The actual derivation goes
-through
-Markov-trace factorization
-(<a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-factorization">Exact factorization of the nuclear Markov trace</a>):</p>
-<ol>
-<li>The traced product <code class="language-math math-inline">\mathrm{tr}_M(\prod_i \hat V_i)</code> factors
-as a sum over subset structures on <code class="language-math math-inline">\{i_1, \dots, i_n\}</code>, with
-subset weights determined by the Markov parameter <code class="language-math math-inline">z</code>.</li>
-<li>Singletons contribute <code class="language-math math-inline">\sum_i \Phi_q(|\hat V_i|)</code>.</li>
-<li>Pairs contribute <code class="language-math math-inline">z^2 \sum_{i &#x3C; j} \Phi_q(|\hat V_i \hat V_j|)</code>.</li>
-<li>Order-<code class="language-math math-inline">\geq 3</code> subsets do <strong>not</strong> contribute as new level-<code class="language-math math-inline">n</code>
-terms; instead, they reorganise into singleton/pair structures
-at jet level <code class="language-math math-inline">n+1</code> via the brane-tower <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> (which carries
-an explicit <code class="language-math math-inline">q</code>-grading separating levels).</li>
-</ol>
-<p>Step 4 is the categorical content of "ascension". The operator
-pentagon is a heuristic; the rigorous version uses the
-brane-tower's <code class="language-math math-inline">q</code>-graded jet ascension, not a non-commutative
-operator identity on <code class="language-math math-inline">\hat V</code>'s.</p>
-<h2>Operator lift (where pentagon would apply)</h2>
-<p>For completeness: the <code class="language-math math-inline">q</code>-deformed brane tower
-(<a href="../../../../../en/lifting-and-descent/recursive-brane-tower.md">the recursive brane tower</a>)
-admits a non-commutative quantization in which the level-shift
-operator <code class="language-math math-inline">\hat\tau_n</code> supplies the canonical pair <code class="language-math math-inline">u, v</code>
-satisfying <code class="language-math math-inline">uv = q\,vu</code>. Specifically, if <code class="language-math math-inline">\widehat U_i</code> and
-<code class="language-math math-inline">\widehat V_j</code> denote level-shift conjugates of <code class="language-math math-inline">\hat V_i</code> and
-<code class="language-math math-inline">\hat V_j</code> at adjacent jet levels <code class="language-math math-inline">n</code> and <code class="language-math math-inline">n+1</code>, the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a>
-induces</p>
-<pre><code class="language-math math-display">  \widehat U_i \widehat V_j
-  \;=\;
-  q\, \widehat V_j \widehat U_i.</code></pre>
-<p>In this <strong>operator lift</strong> the pentagon does apply, and gives the
-ascension between adjacent jet levels.  The traced volumes
-<code class="language-math math-inline">\hat V_i</code> are the <strong>scalar projections</strong> of <code class="language-math math-inline">\widehat U_i</code> and
-<code class="language-math math-inline">\widehat V_j</code> onto a single level (level <code class="language-math math-inline">n</code>, say); in this
-projection the q-grading collapses, the operators become scalars,
-and the pentagon collapses to a tautology.</p>
-<p>The apparent tension is therefore resolved as follows: the pentagon
-identity is a feature of the <strong>operator lift</strong> (between adjacent
-jet levels), not of the scalar <code class="language-math math-inline">\hat V_i</code>'s within a single jet
-level. <code class="language-math math-inline">\square</code></p>
+<p>For the trace, regard the product <code class="language-math math-inline">\hat V_i \hat V_j</code> as the scalar
+multiple <code class="language-math math-inline">(\hat V_i \hat V_j)\cdot\mathbf{1}</code> of the identity. Linearity over
+<code class="language-math math-inline">\mathbb{Z}[q^{\pm 1/2}, z]</code> and <code class="language-math math-inline">\mathrm{tr}_M(\mathbf{1}) = 1</code> give
+<code class="language-math math-inline">\mathrm{tr}_M(\hat V_i \hat V_j) = \hat V_i \hat V_j</code>, and the same for
+<code class="language-math math-inline">\hat V_j \hat V_i</code>; the two agree by the first display.</p>
+<p>The value is <code class="language-math math-inline">\hat V_i \hat V_j</code> itself, not <code class="language-math math-inline">z^2</code> in general. The identity
+<code class="language-math math-inline">\mathrm{tr}_M(\sigma_i\sigma_j) = z^2</code>
+(<a href="../../../../../en/quantum-observable-universe/#prop:markov-pair-z2">all-pairs Markov-trace identity</a>) concerns the
+generators, not their traced volumes: for a single
+<code class="language-math math-inline">\mathfrak{p}</code>-<code class="language-math math-inline">\mathfrak{p}</code> crossing, <code class="language-math math-inline">\hat V_0 = (q^4+1)/(q^2+1)</code> and
+<code class="language-math math-inline">\hat V_0^2 \neq z^2</code>.</p>
+<p>This is also why the pentagon identity
+<code class="language-math math-inline">\Phi_q(v)\,\Phi_q(u) = \Phi_q(u)\,\Phi_q(uv)\,\Phi_q(v)</code>, which needs
+<code class="language-math math-inline">uv = q\,vu</code>, says nothing about the traced volumes. For commuting <code class="language-math math-inline">u, v</code>
+the factors <code class="language-math math-inline">\Phi_q(u)</code> and <code class="language-math math-inline">\Phi_q(v)</code> cancel and the identity reduces to
+<code class="language-math math-inline">\Phi_q(uv) = 1</code>, which fails for generic <code class="language-math math-inline">uv</code>. Any use of the pentagon
+must therefore take place on non-commuting operator lifts of the
+<code class="language-math math-inline">\hat V_i</code>, not on the <code class="language-math math-inline">\hat V_i</code> themselves. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
 

@@ -72,20 +72,20 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/lem-pair-skein-mass-formula</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#lem:pair-skein-mass-formula">en/quantum-observable-universe/#lem:pair-skein-mass-formula</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Lemma</span> <strong>Pair Skein mass and crossing-by-crossing recursion.</strong> The Borromean braid of a nucleon with quarks <code class="language-math math-inline">(q_1, q_2, q_3)</code> contributes a pair Skein mass at each pair of strands. Each pair meets at one positive crossing <code class="language-math math-inline">\sigma</code> and one negative crossing <code class="language-math math-inline">\sigma^{-1}</code>, and the pair Skein mass is the Markov trace of the weighted crossing element at the canonical Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>:</p>
+<p><span class="fa-block-kind">Lemma</span> <strong>Pair Skein mass and crossing-by-crossing recursion.</strong> The Borromean braid of a nucleon with quarks <code class="language-math math-inline">(q_1, q_2, q_3)</code> has three pairs of strands, and each pair meets at one positive crossing <code class="language-math math-inline">\sigma</code> and one negative crossing <code class="language-math math-inline">\sigma^{-1}</code>. To each strand <code class="language-math math-inline">a</code> attach a weight <code class="language-math math-inline">\mu_a</code>, an element of the coefficient field of <code class="language-math math-inline">H_2(q)</code>; the weights are parameters of the lemma and are not fixed by it. Define the <strong>pair Skein mass</strong> of the pair <code class="language-math math-inline">(a, b)</code> as the Markov trace, at the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>, of the crossing element that weights the positive crossing by <code class="language-math math-inline">\mu_a</code> and the negative crossing by <code class="language-math math-inline">\mu_b</code>. It has the closed form</p>
 <pre><code class="language-math math-display">  \mathcal{S}_{ab}(q)
   =
   \mathrm{tr}_M\!\left(\mu_a\,\sigma + \mu_b\,\sigma^{-1}\right)
   =
   \frac{q^{3}\mu_a + q^{-1}\mu_b}
        {q^{2} + 1}.</code></pre>
-<p>The total nucleon mass is:</p>
+<p>The nucleon's pair Skein mass is <strong>defined</strong> as the sum over the three pairs:</p>
 <pre><code class="language-math math-display">  m_N
   =
   \mathcal{S}_{q_1 q_2}(q)
   + \mathcal{S}_{q_1 q_3}(q)
   + \mathcal{S}_{q_2 q_3}(q).</code></pre>
-<p>At <code class="language-math math-inline">q = 1</code> the pair Skein mass is the mean <code class="language-math math-inline">(\mu_a + \mu_b)/2</code>. Exchanging the two species gives <code class="language-math math-inline">\mathcal{S}_{ab} - \mathcal{S}_{ba} = (q - q^{-1})(\mu_a - \mu_b)</code>, the Skein coefficient.</p>
+<p>The sum is a definition: the Markov trace of the full three-strand braid is not in general the sum of the traces of its crossing pairs. At <code class="language-math math-inline">q = 1</code> the pair Skein mass is the mean <code class="language-math math-inline">(\mu_a + \mu_b)/2</code>. Exchanging the two species gives <code class="language-math math-inline">\mathcal{S}_{ab} - \mathcal{S}_{ba} = (q - q^{-1})(\mu_a - \mu_b)</code>, the Skein coefficient.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 

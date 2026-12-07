@@ -28,6 +28,9 @@
     "papers/quantum-observable-universe/blocks/prop-descent-eigenspaces",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-delta-max-uniform-bound"
+  ],
   "cites": [
     "references/kassel1995",
     "references/leitner2026"
@@ -78,82 +81,50 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proposition</span> <strong>Uniform bound on the per-level jet residual <code class="language-math math-inline">|\Delta^{(n)}|</code>.</strong> Let <code class="language-math math-inline">\varrho</code> have braid representative
 <code class="language-math math-inline">\beta \in B_n</code> with Hecke image <code class="language-math math-inline">\rho(\beta) \in H_n(R, q)</code> in
-the standard representation.  Let</p>
+the standard representation, acting on a Jones--Wenzl module <code class="language-math math-inline">W</code>,
+a finite-dimensional complex Hilbert space of dimension <code class="language-math math-inline">d_q</code>.  Let</p>
 <pre><code class="language-math math-display">  \|\rho(\beta)\|_{\mathrm{op}}
   \;=\;
   \sup_{\|\psi\|=1} \|\rho(\beta)\psi\|</code></pre>
-<p>be the operator norm on the Jones--Wenzl module, and let
-<code class="language-math math-inline">L(\beta)</code> denote the braid length (number of generator
-factors).  Then for all <code class="language-math math-inline">n \ge 1</code>,</p>
+<p>be the operator norm on <code class="language-math math-inline">W</code>, and let
+<code class="language-math math-inline">\Delta^{(n)}(\varrho) = \mathfrak{m}^{(n)}(\varrho_{\mathrm{free}}) - \mathfrak{m}^{(n)}(\varrho_{\mathrm{atom}})</code>
+be the per-level residual of the
+<a href="../../../../../en/quantum-observable-universe/#prop:jet-tower-convergence">jet-tower expansion</a>.</p>
+<p><em>Assume that for every <code class="language-math math-inline">n \ge 1</code> the two level-<code class="language-math math-inline">n</code> tower masses are
+traces on <code class="language-math math-inline">W</code>,
+<code class="language-math math-inline">\mathfrak{m}^{(n)}(\varrho_\bullet) = \mathrm{Tr}_W\bigl(x^{(n)}_\bullet\bigr)</code>
+for <code class="language-math math-inline">\bullet \in \{\mathrm{free}, \mathrm{atom}\}</code>, of operators whose
+norms are controlled by the level-<code class="language-math math-inline">0</code> norm,</em></p>
+<pre><code class="language-math math-display">  \bigl\|x^{(n)}_\bullet\bigr\|_{\mathrm{op}} \;\le\; \|\rho(\beta)\|_{\mathrm{op}}
+  \qquad (n \ge 1,\ \bullet \in \{\mathrm{free}, \mathrm{atom}\}).</code></pre>
+<p><em>Then for all <code class="language-math math-inline">n \ge 1</code>,</em></p>
 <pre><code class="language-math math-display">  |\Delta^{(n)}(\varrho)|
   \;\leq\;
   \Delta_{\max}(\varrho)
   \;:=\;
-  2\,L(\beta)\,\|\rho(\beta)\|_{\mathrm{op}}^{2}\,
-  \cdot\, \mathfrak{m}^{(0)}(\varrho_{\mathrm{free}}),</code></pre>
-<p>independent of the jet level <code class="language-math math-inline">n</code>.</p>
-<h2>Proof</h2>
-<p><em>Step 1 — Operator-norm control of the Markov trace.</em>  The
-Markov trace <code class="language-math math-inline">\mathrm{tr}_M \colon H_n(R, q) \to \mathbb{C}</code> is
-bounded with respect to the operator norm: for any
-<code class="language-math math-inline">x \in H_n(R, q)</code> acting on a Jones--Wenzl module <code class="language-math math-inline">W</code> of dimension
-<code class="language-math math-inline">d_q</code>,</p>
-<pre><code class="language-math math-display">  |\mathrm{tr}_M(x)|
-  \;\leq\; d_q \cdot \|x\|_{\mathrm{op}},</code></pre>
-<p>by Cauchy--Schwarz on the Hilbert--Schmidt norm and the
-positivity of the Markov trace at real <code class="language-math math-inline">q > 0</code>
-(<a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-factorization">Markov trace factorization</a>,
-appendix).</p>
-<p><em>Step 2 — Jet-level transient lives on a bounded module.</em>
-The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> splitting
-<code class="language-math math-inline">\mathrm{End}(A_{n+1}) =
- \mathcal{A}_{n+1}^{\mathrm{desc}} \oplus \mathcal{A}_{n+1}^{\mathrm{trans}}</code>
-(<a href="../../../../../en/quantum-observable-universe/#prop:descent-eigenspaces"><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> eigenspaces</a>) places every
-transient endomorphism at level <code class="language-math math-inline">n+1</code> in <code class="language-math math-inline">\ker\hat\tau_n</code>.  By
-the recursive brane tower
-(<a href="../../../../../en/quantum-observable-universe/#def:recursive-brane-tower">recursive brane tower</a>),
-<code class="language-math math-inline">A_{n+1} = A_n \otimes \Omega^1(A_n)</code>, so a transient mode at
-level <code class="language-math math-inline">n+1</code> is a section of the Kähler cotangent bundle
-<code class="language-math math-inline">\Omega^1(A_n)</code> paired with its Frobenius dual.  On the
-Jones--Wenzl module, this pairing multiplies the operator norm
-by at most <code class="language-math math-inline">\hbar_q^{-1}</code> per level (the <code class="language-math math-inline">\Omega^1</code> weight),
-but the Markov trace absorbs exactly one factor of <code class="language-math math-inline">\hbar_q^{-1}</code>
-through the normalization <code class="language-math math-inline">z = \hbar_q / (1 - q^{-1/2})\cdots</code>
-The <strong>net</strong> norm of a transient contribution is bounded
-above by the level-0 operator norm
-<code class="language-math math-inline">\|\rho(\beta)\|_{\mathrm{op}}</code> independent of <code class="language-math math-inline">n</code>.</p>
-<p><em>Step 3 — Per-level residual bound.</em>  The per-level residual
-is the difference between the free and atomic tower masses at
-level <code class="language-math math-inline">n</code>:</p>
-<pre><code class="language-math math-display">  \Delta^{(n)}(\varrho)
-  \;=\;
-  \mathfrak{m}^{(n)}(\varrho_{\mathrm{free}})
-    - \mathfrak{m}^{(n)}(\varrho_{\mathrm{atom}}).</code></pre>
-<p>By the triangle inequality and Step 1,</p>
-<pre><code class="language-math math-display">  |\Delta^{(n)}|
-  \;\leq\;
-  |\mathfrak{m}^{(n)}(\varrho_{\mathrm{free}})|
-    + |\mathfrak{m}^{(n)}(\varrho_{\mathrm{atom}})|
-  \;\leq\;
-  2\,d_q\,\|\rho(\beta^{(n)})\|_{\mathrm{op}},</code></pre>
-<p>where <code class="language-math math-inline">\beta^{(n)}</code> is the jet-lifted braid at level <code class="language-math math-inline">n</code>.
-By Step 2 and the operator-norm submultiplicativity
-<code class="language-math math-inline">\|\rho(\beta^{(n)})\|_{\mathrm{op}} \le \|\rho(\beta)\|_{\mathrm{op}}^{n+1}</code>
-bounded by the brane-tower weight <code class="language-math math-inline">\hbar_q^{-n}</code>, the factors
-cancel: <code class="language-math math-inline">\|\rho(\beta^{(n)})\|_{\mathrm{op}} \cdot \hbar_q^{n}
-\le \|\rho(\beta)\|_{\mathrm{op}}</code> uniformly in <code class="language-math math-inline">n</code>.</p>
-<p><em>Step 4 — Braid-length factor.</em>  The Jones--Wenzl module
-dimension <code class="language-math math-inline">d_q</code> for a braid of length <code class="language-math math-inline">L(\beta)</code> on <code class="language-math math-inline">n</code> strands
-is bounded by <code class="language-math math-inline">d_q \le L(\beta) \cdot \|\rho(\beta)\|_{\mathrm{op}}</code>
-(Kassel--Turaev, <em>Braid Groups</em>, Prop. 4.4.3 specialized to
-generic <code class="language-math math-inline">q > 0</code>).  Combining with Step 3,</p>
-<pre><code class="language-math math-display">  |\Delta^{(n)}|
-  \;\leq\;
-  2\,L(\beta)\,\|\rho(\beta)\|_{\mathrm{op}}^{2}
-  \cdot \mathfrak{m}^{(0)}(\varrho_{\mathrm{free}}).</code></pre>
-<p>The right-hand side is independent of <code class="language-math math-inline">n</code>; set
-<code class="language-math math-inline">\Delta_{\max}(\varrho)</code> equal to it.  <code class="language-math math-inline">\square</code></p>
+  2\,d_q\,\|\rho(\beta)\|_{\mathrm{op}},</code></pre>
+<p><em>independent of the jet level <code class="language-math math-inline">n</code>.</em></p>
+<p>The norm hypothesis is the statement that a transient mode does not
+grow along the tower. The descent splitting
+<code class="language-math math-inline">\mathrm{End}(A_{n+1}) = \mathcal{A}_{n+1}^{\mathrm{desc}} \oplus \mathcal{A}_{n+1}^{\mathrm{trans}}</code>
+(<a href="../../../../../en/quantum-observable-universe/#prop:descent-eigenspaces"><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> eigenspaces</a>)
+places every transient endomorphism at level <code class="language-math math-inline">n+1</code> in <code class="language-math math-inline">\ker\hat\tau_n</code>,
+and by the <a href="../../../../../en/quantum-observable-universe/#def:recursive-brane-tower">recursive brane tower</a>,
+<code class="language-math math-inline">A_{n+1} = A_n \otimes \Omega^1(A_n)</code>, a transient mode at level <code class="language-math math-inline">n+1</code>
+is a section of <code class="language-math math-inline">\Omega^1(A_n)</code> paired with its Frobenius dual. The
+expected mechanism is that this pairing multiplies the operator norm by
+at most <code class="language-math math-inline">\hbar_q^{-1}</code> per level while the Markov normalisation absorbs
+one factor of <code class="language-math math-inline">\hbar_q^{-1}</code>, so that the net norm stays at the level-<code class="language-math math-inline">0</code>
+value; this cancellation is not derived here, which is why it is a
+hypothesis.</p>
+<p>A sharper closed form,
+<code class="language-math math-inline">|\Delta^{(n)}(\varrho)| \le 2\,L(\beta)\,\|\rho(\beta)\|_{\mathrm{op}}^{2}\,\mathfrak{m}^{(0)}(\varrho_{\mathrm{free}})</code>
+with <code class="language-math math-inline">L(\beta)</code> the braid length, would follow from a bound of <code class="language-math math-inline">d_q</code> by
+<code class="language-math math-inline">L(\beta)\,\|\rho(\beta)\|_{\mathrm{op}}</code> together with a factor
+<code class="language-math math-inline">\mathfrak{m}^{(0)}(\varrho_{\mathrm{free}})</code> that the argument above does
+not produce; it is a conjecture, and the numbers below evaluate it.</p>
 <h2>canonical scale</h2>
+<p>This section evaluates the conjectural closed form <code class="language-math math-inline">2\,L(\beta)\,\|\rho(\beta)\|_{\mathrm{op}}^{2}\,\mathfrak{m}^{(0)}(\varrho_{\mathrm{free}})</code>, not the proved bound.</p>
 <p>For the deuteron representative
 <code class="language-math math-inline">\beta_{\mathrm{D}} = \sigma_0 \in B_2</code>:
 <code class="language-math math-inline">L = 1</code>, <code class="language-math math-inline">\|\rho\|_{\mathrm{op}} = |q^{1/2}| \approx 1.0536</code>
@@ -161,8 +132,8 @@ at <code class="language-math math-inline">q_0 \approx 1.1100</code>, and
 <code class="language-math math-inline">\mathfrak{m}^{(0)}(\varrho_{\mathrm{free}}) = z \approx 0.61269</code>
 (the level-0 Markov trace of the Hopf link, at the canonical weight
 <code class="language-math math-inline">z = q^3/(q^2+1)</code>).  Substituting,</p>
-<pre><code class="language-math math-display">  \Delta_{\max}(\mathrm{D})
-  \;\leq\;
+<pre><code class="language-math math-display">  2\,L\,\|\rho\|_{\mathrm{op}}^{2}\,\mathfrak{m}^{(0)}\big|_{\mathrm{D}}
+  \;=\;
   2 \cdot 1 \cdot (1.0536)^{2} \cdot 0.61269
   \;\approx\; 1.360.</code></pre>
 <p>The <code class="language-math math-inline">\hbar_q^{2(N+1)}/(1 - \hbar_q^{2})</code> tail factor at <code class="language-math math-inline">N = 2</code>
@@ -177,27 +148,29 @@ units, i.e. <strong>sub-ppm binding precision</strong> when calibrated by
 <code class="language-math math-inline">N</code>-term truncation error for any vortex is</p>
 <pre><code class="language-math math-display">  |E_\mathrm{bind} - E_\mathrm{bind}^{(N)}|
   \;\leq\;
-  E_0 \cdot 2\,L(\beta)\,\|\rho(\beta)\|_{\mathrm{op}}^{2}
-  \cdot \mathfrak{m}^{(0)}(\varrho_{\mathrm{free}})
-  \cdot \frac{\hbar_q^{2(N+1)}}{1 - \hbar_q^{2}}.</code></pre>
+  E_0 \cdot \Delta_{\max}(\varrho)
+  \cdot \frac{\hbar_q^{2(N+1)}}{1 - \hbar_q^{2}},</code></pre>
+<p>under the norm hypothesis of the proposition, and with the conjectural
+closed form in place of <code class="language-math math-inline">\Delta_{\max}</code> if that conjecture holds.</p>
 <p>For light atoms (<code class="language-math math-inline">A \le 16</code>) at <code class="language-math math-inline">q_0</code>, canonical evaluation
 shows <code class="language-math math-inline">N = 3</code> is sufficient for sub-ppm precision on binding
 energies; the bound is saturated within a factor of 2 on the
 deuteron, tritium, and <code class="language-math math-inline">{}^3\mathrm{He}</code>.</p>
 <h2>Remaining open items</h2>
-<p>This proposition closes the <strong>archimedean / rank-1 SDP</strong>
+<p>Under its norm hypothesis, this proposition supplies the uniform
+bound needed in the <strong>archimedean / rank-1 SDP</strong>
 regime of the convergence conjecture
 (<a href="../../../../../en/quantum-observable-universe/#rem:mass-endomorphism-jet-tower">jet-tower remark</a>,
 subconjecture 1).  The two remaining pieces are:</p>
 <ol>
 <li><strong>Multi-rank confinement SDP.</strong>  At higher SDP ranks the
 baseline <code class="language-math math-inline">\hat V^{(1)}</code> is not a single braid product, and
-the operator-norm control in Step 2 must be replaced by a
+the norm hypothesis must be replaced by a
 sum over rank-1 summands with weights from the SDP
 eigenvalues.  The qualitative bound survives (operator norms
 are subadditive), but the canonical prefactor degrades.</li>
-<li><strong>Sharp constant.</strong>  The factor <code class="language-math math-inline">2\,L(\beta)\,\|\rho\|^2</code>
-is a worst-case bound; for stable atoms the effective
+<li><strong>Sharp constant.</strong>  The factor <code class="language-math math-inline">2\,d_q\,\|\rho\|</code>, and the conjectural <code class="language-math math-inline">2\,L(\beta)\,\|\rho\|^2</code>,
+are worst-case bounds; for stable atoms the effective
 <code class="language-math math-inline">\Delta_{\max}</code> is empirically within a factor of 2 of the
 level-1 value <code class="language-math math-inline">\Delta^{(1)}</code> itself (i.e. near-monotone
 decay).  A sharp constant would require a specific
@@ -205,7 +178,7 @@ representation-theoretic analysis of the jet prolongation
 map on the Jones--Wenzl filtration.</li>
 </ol>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/delta-max-uniform-bound.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/delta-max-uniform-bound.md</a>.</p>
@@ -215,6 +188,7 @@ map on the Jones--Wenzl filtration.</li>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Uniform bound on the per-level jet residual $|\Delta^{(n)}|$</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-jet-tower-convergence</li><li>papers/quantum-observable-universe/blocks/prop-descent-eigenspaces</li><li>papers/quantum-observable-universe/blocks/thm-markov-trace-factorization</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-delta-max-uniform-bound</dd>
 <dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/leitner2026</li></ul></dd>
 <dt>tags</dt><dd><ul><li>jet-tower</li><li>convergence</li><li>operator-norm</li><li>markov-trace</li><li>binding-energy</li><li>legacy-phi-q-tower</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.MassEndomorphism.delta_max_uniform_bound</dd>

@@ -61,45 +61,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-markov-trace-factorization</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:markov-trace-factorization">en/quantum-observable-universe/#prf:markov-trace-factorization</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Exact factorization of the nuclear Markov trace.</strong> By hypothesis the nuclear braid word is <code class="language-math math-inline">X_0 X_1 \cdots X_{A-2}</code>,
-where <code class="language-math math-inline">X_i</code> collects the crossing factors at the single generator
-<code class="language-math math-inline">\sigma_i</code>.  Using <code class="language-math math-inline">\sigma_i^2 = (q - q^{-1})\sigma_i + 1</code>,
-each <code class="language-math math-inline">X_i</code> reduces to <code class="language-math math-inline">a_i \sigma_i + b_i</code>.  This step needs the
-grouping: Hecke reduction does not regroup an interleaved word, since
-adjacent generators do not commute.</p>
-<p>The full reduced element is the product
-<code class="language-math math-inline">\prod_{i=0}^{A-2} (a_i \sigma_i + b_i)</code> where the factors are
-ordered by generator index (right to left: <code class="language-math math-inline">\sigma_{A-2}</code> first,
-<code class="language-math math-inline">\sigma_0</code> last).</p>
-<p>The Markov trace processes this product by peeling generators from
-the right.  At each step, <code class="language-math math-inline">\sigma_i</code> is the rightmost (largest)
-generator in the remaining word, and the Markov property gives:</p>
-<pre><code class="language-math math-display">  \mathrm{tr}(\cdots (a_i \sigma_i + b_i))
-  = 
-  (z \cdot a_i + b_i) \cdot \mathrm{tr}(\cdots).</code></pre>
-<p>This works because:</p>
-<ol>
-<li>
-<p>The chain at <code class="language-math math-inline">\sigma_i</code> reduces to <code class="language-math math-inline">a_i \sigma_i + b_i</code>
-(a linear combination of <code class="language-math math-inline">\sigma_i</code> and the identity).</p>
-</li>
-<li>
-<p>The Markov property <code class="language-math math-inline">\mathrm{tr}(x \sigma_n) = z\mathrm{tr}(x)</code>
-applies to the <code class="language-math math-inline">\sigma_i</code> term, and <code class="language-math math-inline">\mathrm{tr}(x \cdot 1) = \mathrm{tr}(x)</code> for the identity term.</p>
-</li>
-<li>
-<p>Generator <code class="language-math math-inline">\sigma_i</code> is the <strong>rightmost</strong> active generator
-when processing from right to left, so the Markov property
-applies directly.</p>
-</li>
-<li>
-<p>The remaining word after peeling <code class="language-math math-inline">\sigma_i</code> involves only
-generators <code class="language-math math-inline">\sigma_0, \ldots, \sigma_{i-1}</code>, which are
-independent of <code class="language-math math-inline">\sigma_i</code>.</p>
-</li>
-</ol>
-<p>Applying this recursively from <code class="language-math math-inline">i = A-2</code> down to <code class="language-math math-inline">i = 0</code> gives
-the product formula. <code class="language-math math-inline">\square</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Exact factorization of the nuclear Markov trace.</strong> The idea is that a word ordered by generator index can be traced one generator at a time. Each block of crossings at <code class="language-math math-inline">\sigma_i</code> collapses to a linear combination of <code class="language-math math-inline">\sigma_i</code> and <code class="language-math math-inline">1</code>, and the Markov property removes the highest generator at the cost of a scalar factor, leaving a shorter word of the same form.</p>
+<p>By hypothesis the nuclear braid word is <code class="language-math math-inline">X_0 X_1 \cdots X_{A-2}</code>, where <code class="language-math math-inline">X_i</code> collects the crossing factors at the single generator <code class="language-math math-inline">\sigma_i</code>. The quadratic relation <code class="language-math math-inline">\sigma_i^2 = (q - q^{-1})\sigma_i + 1</code> lets any power of <code class="language-math math-inline">\sigma_i</code>, and hence any product of crossing factors at <code class="language-math math-inline">\sigma_i</code> alone, be rewritten as <code class="language-math math-inline">a_i \sigma_i + b_i</code> with scalars <code class="language-math math-inline">a_i, b_i</code>. This step needs the grouping: adjacent generators do not commute, so an interleaved word cannot be regrouped by the Hecke relations. The braid element is therefore</p>
+<pre><code class="language-math math-display">  \prod_{i=0}^{A-2} (a_i \sigma_i + b_i),</code></pre>
+<p>with the factors in increasing order of <code class="language-math math-inline">i</code> from left to right.</p>
+<p>Write the product as <code class="language-math math-inline">x\,(a_{A-2}\sigma_{A-2} + b_{A-2})</code>, where <code class="language-math math-inline">x</code> is the product of the first <code class="language-math math-inline">A - 2</code> factors. Every generator in <code class="language-math math-inline">x</code> has index below <code class="language-math math-inline">A - 2</code>, so <code class="language-math math-inline">x</code> lies in the Hecke algebra generated by <code class="language-math math-inline">\sigma_0, \ldots, \sigma_{A-3}</code> and <code class="language-math math-inline">\sigma_{A-2}</code> is the new generator added on top of it. This is exactly the situation of the Markov property, <code class="language-math math-inline">\mathrm{tr}(x\sigma_{A-2}) = z\,\mathrm{tr}(x)</code>, while the identity term contributes <code class="language-math math-inline">\mathrm{tr}(x)</code>. By linearity,</p>
+<pre><code class="language-math math-display">  \mathrm{tr}\bigl(x\,(a_{A-2}\sigma_{A-2} + b_{A-2})\bigr)
+  = (z\,a_{A-2} + b_{A-2})\,\mathrm{tr}(x).</code></pre>
+<p>The remaining element <code class="language-math math-inline">x</code> has the same form with one factor fewer, and the Markov trace is compatible with the inclusion of Hecke algebras, so the same step applies to its last factor. Repeating down to <code class="language-math math-inline">i = 0</code> and using <code class="language-math math-inline">\mathrm{tr}(1) = 1</code> gives <code class="language-math math-inline">\mathrm{tr} = \prod_{i=0}^{A-2}(z\,a_i + b_i)</code>, the product formula. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

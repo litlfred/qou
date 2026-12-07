@@ -18,7 +18,7 @@
   "dcterms:identifier": "qou-vvpi",
   "dcterms:title": "Restate gb-residue-spectral-sum: the decomposition is assumed, not derived",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T15:00:00Z",
   "dcterms:modified": "2026-12-07T15:00:00Z",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vvpi--restate-gb-residue-spectral-sum-the-decomposition.md"
   },
-  "dcterms:description": "`prop:gb-residue-spectral-sum` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\nThe decomposition m = |int_A T_w| + sum_l r_l is a class field in Lean (spectral_decomposition) and `mass` is a free field; gradedTrace and residue are unrelated to tr_M. It conflicts with the mass definition |int_A rho(beta)| of prop:categorical-mass-markov unless sum r_l = 0. Residues depend on conj:gs-residue-at-root-existence, finiteness on conj:gs-spectral-sum-finite. 1/(q0 - zeta_l) is called a formal symbol in a Grothendieck group that is never defined, and the Lean residue drops that factor.\n\n## Suggested fix\n\nReclassify as a conjecture, or as the definition of a multi-level mass. The only provable case is the classical limit (all residues zero).\n\n## Done when\n\nThe statement is restated (owner card) or reclassified, and a `prf:` block is written for what is then provable, or the block is marked open with the reason."
+  "dcterms:description": "`prop:gb-residue-spectral-sum` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\nThe decomposition m = |int_A T_w| + sum_l r_l is a class field in Lean (spectral_decomposition) and `mass` is a free field; gradedTrace and residue are unrelated to tr_M. It conflicts with the mass definition |int_A rho(beta)| of prop:categorical-mass-markov unless sum r_l = 0. Residues depend on conj:gs-residue-at-root-existence, finiteness on conj:gs-spectral-sum-finite. 1/(q0 - zeta_l) is called a formal symbol in a Grothendieck group that is never defined, and the Lean residue drops that factor.\n\n## Suggested fix\n\nReclassify as a conjecture, or as the definition of a multi-level mass. The only provable case is the classical limit (all residues zero).\n\n## Done when\n\nThe statement is restated (owner card) or reclassified, and a `prf:` block is written for what is then provable, or the block is marked open with the reason.\n\n## Outcome (2026-12-07)\n\nRestated with owner approval and proved in litlfred/qou#13017 (merged)."
 }
 </script>
 <style>
@@ -1184,7 +1184,7 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-vvpi</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>Restate gb-residue-spectral-sum: the decomposition is assumed, not derived</h1>
@@ -1201,7 +1201,7 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-vvpi</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-uisz/">Fill missing narrative proofs in the QOU paper</a> <a href="../qou-uisz/"><code>qou-uisz</code></a></td></tr>
@@ -1227,6 +1227,8 @@ details.bb-more > .bb-log-list {
 <p>Reclassify as a conjecture, or as the definition of a multi-level mass. The only provable case is the classical limit (all residues zero).</p>
 <h2>Done when</h2>
 <p>The statement is restated (owner card) or reclassified, and a <code>prf:</code> block is written for what is then provable, or the block is marked open with the reason.</p>
+<h2>Outcome (2026-12-07)</h2>
+<p>Restated with owner approval and proved in <a href="https://github.com/litlfred/qou/issues/13017">litlfred/qou#13017</a> (merged).</p>
 
 
 </section>

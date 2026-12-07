@@ -61,8 +61,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-wigner-2-coefficient</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:wigner-2-coefficient">en/quantum-observable-universe/#prf:wigner-2-coefficient</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Wigner-2 coefficient <code class="language-math math-inline">C_{[3,2,1]} = w_{[3,2,1]} \cdot h/2</code> from self-conjugate trace pairing.</strong> The argument has three steps: a pairing identity, a counting
-argument, and an algebraic simplification.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Wigner-2 coefficient <code class="language-math math-inline">C_{[3,2,1]} = w_{[3,2,1]} \cdot h/2</code> from self-conjugate trace pairing.</strong> In the seminormal form the trace of <code class="language-math math-inline">\sigma_g</code> is a sum of diagonal entries, one per standard tableau, and each entry depends only on an axial distance <code class="language-math math-inline">\rho</code>. Two entries with opposite axial distances always add up to <code class="language-math math-inline">h</code>. For a self-conjugate shape, transposing tableaux pairs every tableau with one of opposite axial distance, so the trace is <code class="language-math math-inline">h</code> times the number of pairs.</p>
 <p><strong>Step 1 (Paired sum identity).</strong>
 In the <a href="../../../../../en/quantum-observable-universe/#prop:hoefsmit-seminormal-form">seminormal form</a>, the
 diagonal entry for standard tableau <code class="language-math math-inline">T</code> at generator <code class="language-math math-inline">\sigma_g</code>
@@ -89,8 +88,10 @@ of shape <code class="language-math math-inline">\lambda</code>.  Under this inv
 <li>Therefore <code class="language-math math-inline">\rho(T^\vee, g) = -\rho(T, g)</code> for every generator <code class="language-math math-inline">g</code>.</li>
 <li>Since <code class="language-math math-inline">\lambda</code> is self-conjugate, <code class="language-math math-inline">T^\vee</code> is again a valid SYT
 of shape <code class="language-math math-inline">\lambda</code>.</li>
-<li>The involution is fixed-point-free on axes: <code class="language-math math-inline">\rho(T,g) \neq 0</code>
-implies <code class="language-math math-inline">T^\vee \neq T</code> in the relevant entry positions.</li>
+<li>The involution has no fixed points: the cells <code class="language-math math-inline">(1,2)</code> and <code class="language-math math-inline">(2,1)</code> of
+<code class="language-math math-inline">\lambda</code> hold different entries of <code class="language-math math-inline">T</code>, and transposition swaps them, so
+<code class="language-math math-inline">T^\vee \neq T</code>. (Also <code class="language-math math-inline">\rho(T, g) \neq 0</code> always, since consecutive entries
+never lie on the same diagonal.)</li>
 </ul>
 <p>The <code class="language-math math-inline">\dim(\lambda)</code> tableaux pair into <code class="language-math math-inline">\dim(\lambda)/2</code> conjugate
 pairs <code class="language-math math-inline">\{T, T^\vee\}</code>.</p>
@@ -105,10 +106,10 @@ diagonal entries:</p>
 <p>Dividing by <code class="language-math math-inline">\dim(\lambda)</code>:</p>
 <pre><code class="language-math math-display">  \frac{\mathrm{tr}(\sigma_g^{(\lambda)})}{\dim(\lambda)}
   = \frac{h}{2}</code></pre>
-<p>This is independent of <code class="language-math math-inline">g</code> (since all generators are conjugate in
-<code class="language-math math-inline">S_k</code>, and the trace is conjugation-invariant).</p>
+<p>This is independent of <code class="language-math math-inline">g</code>, as it must be: all generators <code class="language-math math-inline">\sigma_g</code> are
+conjugate in the braid group, and the trace is conjugation-invariant.</p>
 <p><strong>Corollary (BW coefficient).</strong>
-By the <a href="../../../../../en/quantum-observable-universe/#prop:mass-coefficient-shadow-price">shadow price proposition</a>,
+Conditionally on the <a href="../../../../../en/quantum-observable-universe/#conj:mass-coefficient-shadow-price">shadow-price conjecture</a>,
 <code class="language-math math-inline">C_\lambda = w_\lambda \cdot \mathrm{tr}(\sigma_g)/\dim</code>.
 Substituting <code class="language-math math-inline">\mathrm{tr}/\dim = h/2</code>:</p>
 <pre><code class="language-math math-display">  C_\lambda = \frac{\dim_q(\lambda)^2}{[k]_q!} \cdot \frac{h}{2}</code></pre>

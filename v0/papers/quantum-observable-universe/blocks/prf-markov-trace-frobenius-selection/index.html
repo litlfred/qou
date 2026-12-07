@@ -61,13 +61,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-markov-trace-frobenius-selection</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:markov-trace-frobenius-selection">en/quantum-observable-universe/#prf:markov-trace-frobenius-selection</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Markov-trace selection on <code class="language-math math-inline">H_n(R, q)</code> — the row cap, not non-degeneracy.</strong> Throughout, <code class="language-math math-inline">R</code> is a field containing <code class="language-math math-inline">\mathbb{Q}(q)</code> and <code class="language-math math-inline">q</code> is
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Markov-trace selection on <code class="language-math math-inline">H_n(R, q)</code> — the row cap, not non-degeneracy.</strong> The proof separates two questions: which trace is fixed once <code class="language-math math-inline">z</code> is fixed, and which <code class="language-math math-inline">z</code> is fixed by the fibre. The first is answered by the Markov axioms alone, through an induction that peels the top generator. The second needs two further inputs, the row cap and faithfulness, which turn the level-3 axioms into equations whose only admissible solution is <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code>. Along the way, the trace at that parameter is degenerate on <code class="language-math math-inline">H_n</code>, and Step 1 shows why that does no harm.</p>
+<p>Throughout, <code class="language-math math-inline">R</code> is a field containing <code class="language-math math-inline">\mathbb{Q}(q)</code> and <code class="language-math math-inline">q</code> is
 generic: no quantum integer
 <code class="language-math math-inline">[k]_q = (q^k - q^{-k})/(q - q^{-1})</code> vanishes for <code class="language-math math-inline">k \geq 1</code>. (Because <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> is rational in <code class="language-math math-inline">q</code>, nothing below requires adjoining <code class="language-math math-inline">q^{1/2}</code> or leaving
 <code class="language-math math-inline">\mathbb{Q}(q)</code>.) Write
 <code class="language-math math-inline">z</code> for the Markov parameter of the framework normalisation
-<code class="language-math math-inline">\mathrm{tr}_M(\sigma_i) = z</code> — deliberately left <strong>undetermined</strong>
-here, since Step 3b derives it rather than stipulating it — and a
+<code class="language-math math-inline">\mathrm{tr}_M(\sigma_i) = z</code>, left undetermined
+here because Step 3b derives it rather than stipulating it, and a
 <em>Markov trace</em> means a compatible family of linear functionals
 <code class="language-math math-inline">\tau \colon H_n(R, q) \to R</code>, one for each level <code class="language-math math-inline">n</code> of the tower
 <code class="language-math math-inline">H_1 \subset H_2 \subset \cdots</code>, satisfying</p>
@@ -83,7 +84,7 @@ Wedderburn–Artin decomposition</p>
 <pre><code class="language-math math-display">  H_n(R, q) \;\cong\; \bigoplus_{\lambda \vdash n} M_{d_\lambda}(R),</code></pre>
 <p>one matrix block per partition <code class="language-math math-inline">\lambda \vdash n</code>, where <code class="language-math math-inline">d_\lambda</code>
 is the number of standard Young tableaux of shape <code class="language-math math-inline">\lambda</code> (Wenzl
-<span class="cite" data-keys="wenzl1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>). The irreducible characters
+<span class="cite" data-keys="wenzl1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>). The irreducible characters
 <code class="language-math math-inline">\chi_\lambda</code> form a basis of the space of cyclic functionals on a
 split semisimple algebra, so every functional <code class="language-math math-inline">\tau</code> satisfying M2
 admits a unique expansion</p>
@@ -98,13 +99,11 @@ which is non-degenerate. Hence, sharply,</p>
   \;=\;
   \bigoplus_{\lambda \,:\, w_\lambda = 0} M_{d_\lambda}(R),</code></pre>
 <p>so the form is non-degenerate exactly when every <code class="language-math math-inline">w_\lambda \neq 0</code>,
-and in general its radical is the <em>sum of the annihilated blocks</em> — a
-two-sided ideal, on which <code class="language-math math-inline">\tau</code> itself vanishes identically (the
-surviving characters <code class="language-math math-inline">\chi_\mu</code> are zero there). This is the statement
-that matters below: the radical is not an obstruction to determining
-<code class="language-math math-inline">\tau</code>, it is a set of blocks <code class="language-math math-inline">\tau</code> ignores.</p>
+and in general its radical is the sum of the annihilated blocks. This is a
+two-sided ideal on which <code class="language-math math-inline">\tau</code> itself vanishes identically, since the
+surviving characters <code class="language-math math-inline">\chi_\mu</code> are zero there. So a degenerate form does not prevent <code class="language-math math-inline">\tau</code> from being determined: the radical consists of blocks on which <code class="language-math math-inline">\tau</code> is zero, and Step 2 uses this when the radical of <code class="language-math math-inline">\mathrm{tr}_M</code> turns out to be non-zero.</p>
 <p><strong>Step 2: existence, and the radical of <code class="language-math math-inline">\mathrm{tr}_M</code>.</strong>
-Jones (<span class="cite" data-keys="jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>, Theorem 6.1) constructs, for the parameter
+Jones (<span class="cite" data-keys="jones1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>, Theorem 6.1) constructs, for the parameter
 <code class="language-math math-inline">z</code>, a Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code> on the tower satisfying M1–M3.
 Its block weights admit the hook–content closed form</p>
 <pre><code class="language-math math-display">  w_\lambda
@@ -116,10 +115,10 @@ Its block weights admit the hook–content closed form</p>
 <p>where <code class="language-math math-inline">c(x)</code> and <code class="language-math math-inline">h(x)</code> are the content and hook length of the cell
 <code class="language-math math-inline">x</code> and <code class="language-math math-inline">z_{-} = z - (q - q^{-1})</code> is the negative-crossing loop
 value (<a href="../../../../../en/quantum-observable-universe/#rem:markov-axioms-primitive">Markov axioms</a>). This is the
-Ocneanu weight formula at framing ratio <code class="language-math math-inline">a^2 = z/z_{-}</code> <span class="cite" data-keys="jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>.</p>
+Ocneanu weight formula at framing ratio <code class="language-math math-inline">a^2 = z/z_{-}</code> <span class="cite" data-keys="jones1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>.</p>
 <p>A numerator factor vanishes exactly when <code class="language-math math-inline">z/z_{-} = q^{-2c(x)}</code>. The
-argument that this fails at generic <code class="language-math math-inline">q</code> is a statement about generic
-<code class="language-math math-inline">z</code>, and the QOU parameter is <strong>not</strong> generic: at
+usual argument that this never happens is a statement about generic
+<code class="language-math math-inline">z</code>, and the parameter here is not generic: at
 <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> one computes <code class="language-math math-inline">z_{-} = 1/(q(q^{2}+1))</code> and
 therefore</p>
 <pre><code class="language-math math-display">  \frac{z}{z_{-}}
@@ -129,7 +128,7 @@ therefore</p>
   q^{4},</code></pre>
 <p>an identity in <code class="language-math math-inline">q</code>, with no <code class="language-math math-inline">q_0</code> involved. So the vanishing
 condition reads <code class="language-math math-inline">q^{4} = q^{-2c(x)}</code>, i.e. <code class="language-math math-inline">c(x) = -2</code>: the numerator
-vanishes on cells of content <code class="language-math math-inline">-2</code> — those in position <code class="language-math math-inline">(r+2, r)</code> —
+vanishes on cells of content <code class="language-math math-inline">-2</code>, those in position <code class="language-math math-inline">(r+2, r)</code>,
 and on no others, and a Young diagram contains such a cell if and
 only if it has at least three rows. Hence</p>
 <pre><code class="language-math math-display">  \mathrm{tr}_M(p_\lambda) = 0 \iff \ell(\lambda) \geq 3,</code></pre>
@@ -137,8 +136,8 @@ only if it has at least three rows. Hence</p>
 <code class="language-math math-inline">\langle x, y \rangle = \mathrm{tr}_M(xy)</code> is exactly
 <code class="language-math math-inline">\bigoplus_{\ell(\lambda) \geq 3} M_{d_\lambda}(R)</code>, the
 Temperley–Lieb ideal <code class="language-math math-inline">I_n</code>. Wenzl's non-degeneracy lemma
-(<span class="cite" data-keys="wenzl1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>, Lemma 2.4) applies to the generic-<code class="language-math math-inline">z</code> Ocneanu
-trace and is <strong>not</strong> available at the QOU parameter; the
+(<span class="cite" data-keys="wenzl1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>, Lemma 2.4) applies to the generic-<code class="language-math math-inline">z</code> Ocneanu
+trace and is not available at this parameter; the
 corresponding true statement is that the descended pairing on
 <code class="language-math math-inline">\mathrm{TL}_n(q) = H_n(q)/I_n</code> is non-degenerate.</p>
 <p><strong>Step 3: uniqueness.</strong>
@@ -171,11 +170,10 @@ On the second summand, take <code class="language-math math-inline">x, y \in H_{
   \mathrm{tr}_M(x \, \sigma_{n-1} \, y),</code></pre>
 <p>using M2, then M3, then the inductive hypothesis, then M3 and M2
 again for <code class="language-math math-inline">\mathrm{tr}_M</code>. By linearity, <code class="language-math math-inline">\tau = \mathrm{tr}_M</code> on
-<code class="language-math math-inline">H_n(R, q)</code>. Note what this induction does <strong>not</strong> use: at no point
-is non-degeneracy of either functional invoked. Uniqueness at a fixed
+<code class="language-math math-inline">H_n(R, q)</code>. The induction never invokes non-degeneracy of either functional. Uniqueness at a fixed
 <code class="language-math math-inline">z</code> is a consequence of M1–M3 alone, which is why it is untouched by
-the degeneracy that <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> introduces — and equally why it cannot,
-by itself, select <code class="language-math math-inline">z</code>. Note also that no separate axiom is needed for negative
+the degeneracy that <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> introduces, and also why it cannot
+by itself select <code class="language-math math-inline">z</code>. Note also that no separate axiom is needed for negative
 crossings: the quadratic relation
 <code class="language-math math-inline">\sigma_{n-1}^{-1} = \sigma_{n-1} - (q - q^{-1})</code> yields the
 negative-stabilisation value
@@ -198,8 +196,8 @@ faithfulness <code class="language-math math-inline">y_{(2,1)} \neq 0</code> (a 
 genuinely carried). Eliminating gives <code class="language-math math-inline">y_{(3)} = 1 - 2 y_{(2,1)}</code>,
 then <code class="language-math math-inline">z = q - [2]_q \, y_{(2,1)}</code>, then
 <code class="language-math math-inline">y_{(2,1)} \bigl([2]_q^{2} y_{(2,1)}\bigr) = y_{(2,1)}</code>; cancelling
-the nonzero <code class="language-math math-inline">y_{(2,1)}</code> — the one place faithfulness is used, and
-where the spurious branch dies — yields</p>
+the nonzero <code class="language-math math-inline">y_{(2,1)}</code>, which is the one place faithfulness is used and
+the step that removes the spurious branch, yields</p>
 <pre><code class="language-math math-display">  [2]_q^{2} \, y_{(2,1)} \;=\; 1,
   \qquad
   y_{(3)} \;=\; 1 - 2 y_{(2,1)},
@@ -207,9 +205,9 @@ where the spurious branch dies — yields</p>
   z \, [2]_q \;=\; q^{2},</code></pre>
 <p>that is, <code class="language-math math-inline">y = \bigl([4]_q/[2]_q^{3}, \ 1/[2]_q^{2}, \ 0\bigr)</code> and
 <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code>. Without faithfulness the
-system also admits <code class="language-math math-inline">y = (1, 0, 0)</code> at <code class="language-math math-inline">z = q</code> — the trivial
+system also admits <code class="language-math math-inline">y = (1, 0, 0)</code> at <code class="language-math math-inline">z = q</code>. This is the trivial
 character, which annihilates the two-row block as well and gives
-<code class="language-math math-inline">z [2]_q = q^{2}+1</code> — so the hypothesis is load-bearing and its
+<code class="language-math math-inline">z [2]_q = q^{2}+1</code>, so the hypothesis is load-bearing and its
 omission makes the conclusion false rather than unprovable.</p>
 <p>Level <code class="language-math math-inline">3</code> is the first level at which this argument can run: at
 <code class="language-math math-inline">n \leq 2</code> the row cap is vacuous, and M1 together with M3 leaves one
@@ -256,11 +254,10 @@ Step 3b the Markov axioms together with those last two conditions
 force <code class="language-math math-inline">z \, [2]_q = q^{2}</code> and the weight
 vector; by Steps 1–3 the functional is then unique on the whole
 tower; by Step 2 its form has radical exactly <code class="language-math math-inline">I_n</code>, on which the
-functional vanishes, so it descends to a non-degenerate — indeed
-symmetric Frobenius — pairing on <code class="language-math math-inline">\mathrm{TL}_n(q)</code>.</p>
+functional vanishes, so it descends to a non-degenerate pairing on <code class="language-math math-inline">\mathrm{TL}_n(q)</code>, which is a symmetric Frobenius form.</p>
 <p>What is <em>not</em> claimed: that <code class="language-math math-inline">\mathrm{tr}_M</code> is non-degenerate on
 <code class="language-math math-inline">H_n(R, q)</code> (it is not, for <code class="language-math math-inline">n \geq 3</code>), that non-degeneracy selects
-it (it does not — every nowhere-vanishing weight vector gives a
+it (it does not: every nowhere-vanishing weight vector gives a
 non-degenerate form), or that the antecedent is established (the
 fibre-categorical premise is open). <code class="language-math math-inline">\blacksquare</code></p>
 </div>

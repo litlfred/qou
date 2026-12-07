@@ -62,8 +62,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-sl2-prolongation-recurrence</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:sl2-prolongation-recurrence">en/quantum-observable-universe/#prf:sl2-prolongation-recurrence</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the symplectic one-parameter recurrence.</strong> By <a href="../../../../../en/quantum-observable-universe/#prop:prolonged-periods-fixed-depth">A fixed-depth recurrence for the prolonged periods exists (Cayley–Hamilton)</a>
-the prolongation acts through a <code class="language-math math-inline">2\times 2</code> operator <code class="language-math math-inline">B</code> on the <code class="language-math math-inline">W</code>-Hodge plane,
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the symplectic one-parameter recurrence.</strong> The recurrence is the Cayley--Hamilton identity of a <code class="language-math math-inline">2 \times 2</code> matrix whose determinant is forced to be <code class="language-math math-inline">1</code> by a symplectic form. The statement is an implication: under hypothesis (P), that the prolonged periods are the values <code class="language-math math-inline">a_D^{(n)} = \varphi(B^n v_0)</code> of one <code class="language-math math-inline">2 \times 2</code> operator <code class="language-math math-inline">B</code> on the <code class="language-math math-inline">W</code>-Hodge plane, they obey a one-parameter recurrence. The proof uses (P) and nothing else about the periods; the <a href="../../../../../en/quantum-observable-universe/#prop:prolonged-periods-fixed-depth">fixed-depth proposition</a> supplies (P) for <code class="language-math math-inline">n \le 4</code>.</p>
+<p>By (P) the prolongation acts through a <code class="language-math math-inline">2\times 2</code> operator <code class="language-math math-inline">B</code> on the <code class="language-math math-inline">W</code>-Hodge plane,
 and Cayley--Hamilton gives <code class="language-math math-inline">B^2 = \mathrm{tr}(B)\,B - \det(B)\,\mathbf 1</code>.</p>
 <p>The cup-product pairing <code class="language-math math-inline">\langle\alpha,\beta\rangle = \int \alpha\wedge\beta</code> on
 <code class="language-math math-inline">H^1</code> is a symplectic form preserved by the Gauss--Manin monodromy (it is
@@ -81,7 +81,14 @@ space, i.e. <code class="language-math math-inline">B \in \mathrm{Sp}(2) = \math
 period functional <code class="language-math math-inline">\varphi(\,\cdot\,v_0)</code> gives
 <code class="language-math math-inline">a_D^{(n+2)} = \tau\,a_D^{(n+1)} - a_D^{(n)}</code>, leaving the single unknown
 <code class="language-math math-inline">\tau</code>, recoverable from any three consecutive periods as
-<code class="language-math math-inline">\tau = (a_D^{(n)} + a_D^{(n+2)})/a_D^{(n+1)}</code>. <code class="language-math math-inline">\qquad\blacksquare</code></p>
+<code class="language-math math-inline">\tau = (a_D^{(n)} + a_D^{(n+2)})/a_D^{(n+1)}</code>.</p>
+<p>Each step after (P) is unconditional: the symplectic form gives
+<code class="language-math math-inline">\det B = 1</code>, and Cayley--Hamilton propagates to every power. So wherever the
+recurrence fails for the actual periods, it is (P) that fails. The
+closed form <code class="language-math math-inline">a_D^{(n)} = S(n)/n</code> in the statement's scope section grows faster
+than any geometric sequence, so it is not of the form <code class="language-math math-inline">\varphi(B^n v_0)</code> for a
+fixed <code class="language-math math-inline">2 \times 2</code> operator, and the recurrence holds for the actual periods
+only in the range where the premise does. <code class="language-math math-inline">\qquad\blacksquare</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

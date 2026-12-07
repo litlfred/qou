@@ -61,11 +61,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-cyclotomic-cl3-orbit-sum-general</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:cyclotomic-cl3-orbit-sum-general">en/quantum-observable-universe/#prf:cyclotomic-cl3-orbit-sum-general</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of General orbit-sum identity: <code class="language-math math-inline">\sum_k \mathrm{Cl}_3(2\pi k/N) = -(N^2-1)/N^2 \cdot \zeta(3)</code> at every <code class="language-math math-inline">N \geq 2</code>.</strong> <strong>Step 1 (multiplication formula).</strong> The classical <code class="language-math math-inline">N</code>-th roots-of-unity
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of General orbit-sum identity: <code class="language-math math-inline">\sum_k \mathrm{Cl}_3(2\pi k/N) = -(N^2-1)/N^2 \cdot \zeta(3)</code> at every <code class="language-math math-inline">N \geq 2</code>.</strong> The orbit sum is the real part of a sum of trilogarithms over the nontrivial <code class="language-math math-inline">N</code>-th roots of unity, and that sum is fixed by the distribution (multiplication) relation for polylogarithms. Taking real parts gives the full sum, and the symmetry <code class="language-math math-inline">\mathrm{Cl}_3(2\pi - \theta) = \mathrm{Cl}_3(\theta)</code> halves it, with a separate middle term when <code class="language-math math-inline">N</code> is even.</p>
+<p><strong>Step 1 (multiplication formula).</strong> The classical <code class="language-math math-inline">N</code>-th roots-of-unity
 multiplication identity for <code class="language-math math-inline">\mathrm{Li}_n</code>:</p>
 <pre><code class="language-math math-display">  \sum_{k = 1}^{N - 1} \mathrm{Li}_n(\zeta_N^k)
   \;=\;
   \bigl( N^{1 - n} - 1 \bigr) \cdot \zeta(n).</code></pre>
+<p>It follows from the series <code class="language-math math-inline">\mathrm{Li}_n(x) = \sum_{j \ge 1} x^j/j^n</code> (absolutely convergent on <code class="language-math math-inline">|x| = 1</code> for <code class="language-math math-inline">n \ge 2</code>): summing <code class="language-math math-inline">\zeta_N^{kj}</code> over all <code class="language-math math-inline">k = 0, \ldots, N-1</code> gives <code class="language-math math-inline">N</code> when <code class="language-math math-inline">N \mid j</code> and <code class="language-math math-inline">0</code> otherwise, so <code class="language-math math-inline">\sum_{k=0}^{N-1}\mathrm{Li}_n(\zeta_N^k) = \sum_{m \ge 1} N/(Nm)^n = N^{1-n}\zeta(n)</code>, and removing the <code class="language-math math-inline">k = 0</code> term <code class="language-math math-inline">\zeta(n)</code> gives the identity.</p>
 <p>For <code class="language-math math-inline">n = 3</code>:</p>
 <pre><code class="language-math math-display">  \sum_{k = 1}^{N - 1} \mathrm{Li}_3(\zeta_N^k)
   \;=\;
@@ -114,7 +116,7 @@ pairs contribute symmetrically, so</p>
 <p>At <code class="language-math math-inline">N = 2</code>, the sum has a single term <code class="language-math math-inline">\mathrm{Cl}_3(\pi)</code>:</p>
 <pre><code class="language-math math-display">  \mathrm{Cl}_3(\pi) \;=\; -\frac{3}{4} \zeta(3).</code></pre>
 <p>This is the classical evaluation <code class="language-math math-inline">\mathrm{Li}_3(-1) = -\frac{3}{4}\zeta(3)</code>
-(real, no imaginary part — consistent with
+(it is real, consistent with
 <a href="../../../../../en/quantum-observable-universe/#prop:cyclotomic-trilog-imaginary-closed-form">Trilogarithm imaginary part at <code class="language-math math-inline">\zeta_n</code>: closed form <code class="language-math math-inline">(n - 1)(n - 2)\pi^3 / (3 n^3)</code> for every root of unity</a>
 giving <code class="language-math math-inline">\mathrm{Im}\,\mathrm{Li}_3(\zeta_2) = 0</code>).</p>
 <h3>Asymptotic behaviour</h3>
@@ -122,13 +124,7 @@ giving <code class="language-math math-inline">\mathrm{Im}\,\mathrm{Li}_3(\zeta_
 <pre><code class="language-math math-display">  \sum_{k = 1}^{N - 1} \mathrm{Cl}_3(2\pi k/N)
   \;\to\;
   -\zeta(3),</code></pre>
-<p>approaching from above, since <code class="language-math math-inline">-\frac{N^2-1}{N^2}\zeta(3) = -\zeta(3) + \frac{\zeta(3)}{N^2}</code>.  The fractional remainder <code class="language-math math-inline">\frac{1}{N^2}\zeta(3)</code>
-captures how close to "saturating" <code class="language-math math-inline">\zeta(3)</code> the orbit sum is.  This
-reflects the Riemann-sum interpretation:</p>
-<pre><code class="language-math math-display">  \int_0^{2\pi} \mathrm{Cl}_3(\theta) \,d\theta \;=\; 0,</code></pre>
-<p>so as the discretisation tightens, the sum tends to the integral
-modulo boundary corrections, which include <code class="language-math math-inline">\zeta(3)</code> from the <code class="language-math math-inline">k = 0</code>
-contribution <code class="language-math math-inline">\mathrm{Cl}_3(0) = \zeta(3)</code>. <code class="language-math math-inline">\square</code></p>
+<p>approaching from above, since <code class="language-math math-inline">-\frac{N^2-1}{N^2}\zeta(3) = -\zeta(3) + \frac{\zeta(3)}{N^2}</code>. Adding the <code class="language-math math-inline">k = 0</code> term <code class="language-math math-inline">\mathrm{Cl}_3(0) = \zeta(3)</code> gives the full orbit sum <code class="language-math math-inline">\sum_{k=0}^{N-1}\mathrm{Cl}_3(2\pi k/N) = \zeta(3)/N^2</code>, which tends to <code class="language-math math-inline">0</code>. This matches the Riemann-sum picture: <code class="language-math math-inline">\frac{2\pi}{N}</code> times the full orbit sum approximates <code class="language-math math-inline">\int_0^{2\pi}\mathrm{Cl}_3(\theta)\,d\theta = 0</code>, the integral vanishing because each <code class="language-math math-inline">\cos(j\theta)</code> integrates to zero over a period. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
 

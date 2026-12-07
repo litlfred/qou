@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1850,
+      "count": 1844,
       "unit": "open beans"
     }
   },
@@ -10199,14 +10199,14 @@
     {
       "id": "qou-0uph",
       "title": "Repair the inline proof of delta-max-uniform-bound",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-uisz",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T15:00:00Z",
-      "updatedAt": "2026-12-07T15:00:00Z",
+      "updatedAt": "2026-12-07T17:40:00Z",
       "preview": "`prop:delta-max-uniform-bound` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\nThe Lean returns a hypothesis field of OperatorNormB",
       "file": "beans/defs/qou-0uph--repair-the-inline-proof-of-delta-max-uniform-bound.md",
       "page": "qou-0uph/"
@@ -11855,14 +11855,14 @@
     {
       "id": "qou-1kfi",
       "title": "Make knot-indexed-convolution-grid well-posed: define the placement depth of an operation",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-uisz",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T15:00:00Z",
-      "updatedAt": "2026-12-07T15:00:00Z",
+      "updatedAt": "2026-12-07T17:40:00Z",
       "preview": "`prop:knot-indexed-convolution-grid` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\n'Operational non-tensor product linking two mo",
       "file": "beans/defs/qou-1kfi--make-knot-indexed-convolution-grid-well-posed-defi.md",
       "page": "qou-1kfi/"
@@ -20224,7 +20224,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T17:05:00Z",
-      "updatedAt": "2026-11-29T10:25:10Z",
+      "updatedAt": "2026-12-07T18:10:00Z",
       "preview": "The single blocker behind `qou-idvt` **T2**, `qou-7y3g`, and `qou-krvm` **(iv)**.\nAll three are stuck on the same thing: **Mathlib has no hyperbolic geometry at\nall**, so \"the hyperbolic volume of an ideal tetrahedron\" cannot even be\n*stated*, let alone proved.\n\n## The gap, measured (2026-08-08) — not assumed\n\nEnumerated over the restored Mathlib olean tree (`lake-cache/qou-v4-24-0`),\n**6990 modul",
       "file": "beans/defs/qou-5gai--epic-hyperbolic-volume-theory-mathlib-infra-tiered.md",
       "page": "qou-5gai/"
@@ -24008,14 +24008,14 @@
     {
       "id": "qou-7501",
       "title": "Restate mass-element-nf to the transient part",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-uisz",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T15:00:00Z",
-      "updatedAt": "2026-12-07T15:00:00Z",
+      "updatedAt": "2026-12-07T17:40:00Z",
       "preview": "`prop:mass-element-nf` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\n(a) a_0 = 0 is shown only for the transient part (it lies in",
       "file": "beans/defs/qou-7501--restate-mass-element-nf-to-the-transient-part.md",
       "page": "qou-7501/"
@@ -27410,7 +27410,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-10T18:00:39Z",
-      "updatedAt": "2026-11-29T10:23:44Z",
+      "updatedAt": "2026-12-07T18:10:00Z",
       "preview": "**The gap the exposition arc made visible but did not narrow.**\n\n`QOU/MathlibExt/IdealTriangulation.lean` now defines the volume **of a triangulation** —\n`IdealTetrahedron.volume = D(z)`, `IdealTriangulation.volume = Σᵢ D(zᵢ)` — with\n`volume_rotate` proving it independent of the edge labelling, so it is a property of the\ntetrahedron rather than of the bookkeeping. All sorry-free and pinned in the ",
       "file": "beans/defs/qou-8mtd--define-the-volume-of-a-topological-3-manifold-and.md",
       "page": "qou-8mtd/"
@@ -34723,7 +34723,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-31T04:01:44Z",
-      "updatedAt": "2026-12-07T16:34:06Z",
+      "updatedAt": "2026-12-07T18:10:00Z",
       "preview": "## The gap is a DEFINITION, not a proof\n\n`QOU/Archimedean/BlochWignerLobachevsky.FiveTwoTriangulation` is the last\nnon-analytic input to `FiveTwoOhtsukiBridge.volume_conjecture_five_two_cLiTwoExt`.\nIts three fields are:\n\n    shape_im_pos    : 0 < shape.im\n    shape_root      : fiveTwoSaddleCubic shape = 0\n    vol_eq_three_D  : vol = 3 * BlochWigner_lob shape\n\nThe first two are **already theorems**",
       "file": "beans/defs/qou-b84o--gap-d-vol5-2-is-blocked-on-a-missing-definition-of.md",
       "page": "qou-b84o/"
@@ -48638,7 +48638,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-10T03:30:00Z",
-      "updatedAt": "2026-11-20T18:52:58Z",
+      "updatedAt": "2026-12-07T18:10:00Z",
       "preview": "The one gap left in **H2** of `qou-5gai`, and the reason every PR in the H4 tier\nhas to carry the caveat *\"H2 remains partial — dilation ✅, translation ✅,\nMöbius ✗, so 'hyperbolic volume' is a name backed by two generators.\"*\n\n`Isom(H³)` acting on upper half-space is generated by horizontal translation,\ndilation, rotation about the vertical axis, **and inversion in the unit\nhemisphere**. The first",
       "file": "beans/defs/qou-h2mb--h2-the-mobius-generator-inversion-invariance-of-hypvolume.md",
       "page": "qou-h2mb/"
@@ -50319,7 +50319,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-29T18:40:00Z",
-      "updatedAt": "2026-08-29T18:40:00Z",
+      "updatedAt": "2026-12-07T18:10:00Z",
       "preview": "Child of `qou-8mtd`, taking its open half: \"hyperbolic 3-manifolds in Mathlib,\nMostow rigidity, Thurston hyperbolisation — add needed Mathlib infra.\"\n\n## What the corpus ALREADY has (measured, not assumed)\n\n`qou-8mtd`'s framing — and the header I wrote for `ManifoldVolumeBridge` — says\nMathlib has no hyperbolic 3-manifolds. True of Mathlib. **Badly misleading about\nthis corpus**, which carries a s",
       "file": "beans/defs/qou-hq3m--hyperbolic-3-manifold-quotient-volume-mathlib-infra.md",
       "page": "qou-hq3m/"
@@ -73376,7 +73376,7 @@
     {
       "id": "qou-qsti",
       "title": "Restate knot-operator-transition: title, table and text disagree",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-uisz",
@@ -77086,14 +77086,14 @@
     {
       "id": "qou-sbd4",
       "title": "Restate confinement-nf-partial-proof over the actual operator-selection LP",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-uisz",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T15:00:00Z",
-      "updatedAt": "2026-12-07T15:00:00Z",
+      "updatedAt": "2026-12-07T17:40:00Z",
       "preview": "`prop:confinement-nf-partial-proof` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\n(a) T1 needs 'tight constraint => positive dual",
       "file": "beans/defs/qou-sbd4--restate-confinement-nf-partial-proof-over-the-actu.md",
       "page": "qou-sbd4/"
@@ -86827,7 +86827,7 @@
     {
       "id": "qou-vvpi",
       "title": "Restate gb-residue-spectral-sum: the decomposition is assumed, not derived",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-uisz",
@@ -94860,14 +94860,14 @@
     {
       "id": "qou-z4ti",
       "title": "Retire or restate five conjectures whose own notes call them superseded",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "b9cj",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T14:20:00Z",
-      "updatedAt": "2026-12-07T14:20:00Z",
+      "updatedAt": "2026-12-07T17:45:00Z",
       "preview": "Follow-up of `qou-za1a` (closed 2026-12-07). Each block below is still kind `conjecture`, but its own text or authorNotes says the claim is superseded or is not a conjecture. Each needs an owner choice (retire to fsh-guts, restate, or keep with a caveat):\n\n- `mass-theory/weak-symmetric-normalization`: the bar-self-dual cell trace \"supersedes both this proposition and the upstream conjecture\"; the ",
       "file": "beans/defs/qou-z4ti--retire-or-restate-five-conjectures-their-own-notes-call-superseded.md",
       "page": "qou-z4ti/"
@@ -95499,7 +95499,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T17:05:00Z",
-      "updatedAt": "2026-12-03T13:56:00Z",
+      "updatedAt": "2026-12-07T20:00:00Z",
       "preview": "Nine Lean axioms declared in qou, which 17 declarations depend on: HoefsmitMatrix_hecke_relation and HoefsmitMatrix_braid_relation (QOU.HeckeAlgebra.Hoefsmit), heckeFormalGenerator_T_relation (QOU.HeckeAlgebra.Formal), MarkovTrace_markov_axiom (QOU.HeckeAlgebra.MarkovTrace), three IwahoriHeckeAlgebra central-idempotent axioms (QOU.BraidKnot.IwahoriHeckeAPI), weierstrass_diff_eq_axiom (QOU.Archimed",
       "file": "beans/defs/qou-zfhp--the-9-project-axioms-outside-every-stratum.md",
       "page": "qou-zfhp/"
@@ -97317,14 +97317,14 @@
     {
       "id": "rtkb",
       "title": "RT-3: Kirby calculus (surgery presentation + Kirby-move invariance of the RT sum)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-o9ge",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-02T09:20:00Z",
-      "updatedAt": "2026-11-29T10:24:06Z",
+      "updatedAt": "2026-12-07T19:30:00Z",
       "preview": "Parent: rtep. TIER: RESEARCH WALL (3-manifold topology, essentially absent from Mathlib). The RT\n3-manifold invariant τ(M) = Kirby-colored sum over a surgery link, WELL-DEFINED because it is\ninvariant under the two Kirby moves (handle slide K1, blow-up/stabilization K2). Needs: surgery\npresentation of 3-manifolds, the Kirby-move equivalence, and the invariance proof (uses the Kirby\ncolor ω=Σ d_λ λ",
       "file": "beans/defs/rtkb--kirby-calculus-surgery-invariance.md",
       "page": "rtkb/"
@@ -102307,13 +102307,13 @@
         "status": "todo",
         "epics": 10,
         "total": 584,
-        "closed": 368,
-        "open": 216,
+        "closed": 374,
+        "open": 210,
         "inProgress": 4,
-        "todo": 212,
+        "todo": 206,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6301369863013698,
+        "share": 0.6404109589041096,
         "page": "qou-lpep/"
       },
       {
@@ -102341,8 +102341,8 @@
         "total": 482,
         "closed": 269,
         "open": 204,
-        "inProgress": 7,
-        "todo": 195,
+        "inProgress": 8,
+        "todo": 194,
         "draft": 2,
         "unclassified": 9,
         "share": 0.5687103594080338,
@@ -102405,8 +102405,8 @@
         "total": 526,
         "closed": 177,
         "open": 341,
-        "inProgress": 8,
-        "todo": 332,
+        "inProgress": 9,
+        "todo": 331,
         "draft": 1,
         "unclassified": 8,
         "share": 0.3416988416988417,
@@ -102462,8 +102462,8 @@
       }
     ],
     "orphanOpen": 58,
-    "openTotal": 1850,
-    "coveredOpen": 1781,
+    "openTotal": 1844,
+    "coveredOpen": 1775,
     "duplicateIds": 0
   }
 }

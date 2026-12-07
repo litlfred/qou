@@ -12,7 +12,7 @@
   ],
   "label": "cor:knot-factor-shell-closed",
   "kind": "corollary",
-  "title": "Shell-closed $Z = N$ even-even nuclei give $a = 1$ exactly",
+  "title": "Under the shell-closure equilibrium hypothesis the knot factor is the trivial-block weight",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-knot-factor-spectral-form"
   ],

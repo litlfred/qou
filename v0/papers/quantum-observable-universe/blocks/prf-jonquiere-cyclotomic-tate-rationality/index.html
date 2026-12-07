@@ -61,7 +61,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-jonquiere-cyclotomic-tate-rationality</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:jonquiere-cyclotomic-tate-rationality">en/quantum-observable-universe/#prf:jonquiere-cyclotomic-tate-rationality</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of General Jonquière Tate-rationality.</strong> <strong>Step 1 (Jonquière inversion formula <span class="cite" data-keys="lewin1981">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lewin1981/">Lewin 1981</a>]</span>).</strong> For
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of General Jonquière Tate-rationality.</strong> The inversion formula relates <code class="language-math math-inline">\mathrm{Li}_n(z)</code> and <code class="language-math math-inline">\mathrm{Li}_n(1/z)</code> through a Bernoulli polynomial in <code class="language-math math-inline">\log(-z)</code>. On the unit circle <code class="language-math math-inline">1/z</code> is the complex conjugate of <code class="language-math math-inline">z</code>, so the left side becomes twice the real or the imaginary part, depending on the parity of <code class="language-math math-inline">n</code>; at a root of unity the Bernoulli argument is the rational number <code class="language-math math-inline">1/K</code>, which makes the right side a rational multiple of <code class="language-math math-inline">\pi^n</code>.</p>
+<p><strong>Step 1 (Jonquière inversion formula <span class="cite" data-keys="lewin1981">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lewin1981/">Lewin 1981</a>]</span>).</strong> For
 <code class="language-math math-inline">z \notin (0, 1)</code> and <code class="language-math math-inline">n \geq 1</code>:</p>
 <pre><code class="language-math math-display">  \mathrm{Li}_n(z) \;=\; (-1)^{n - 1}\,\mathrm{Li}_n(z^{-1})
   \;-\; \frac{(2\pi i)^n}{n!} B_n\!\left(\tfrac{1}{2} + \tfrac{\log(-z)}{2\pi i}\right),</code></pre>
@@ -91,7 +92,7 @@ Here <code class="language-math math-inline">-\zeta_K = e^{i (2\pi/K + \pi)}</co
 <p>Therefore:</p>
 <pre><code class="language-math math-display">  \mathrm{Im}\,\mathrm{Li}_n(\zeta_K) \;=\; -\frac{(2\pi i)^n}{2 i \cdot n!}\,B_n(1/K), \qquad n \text{ odd},</code></pre>
 <pre><code class="language-math math-display">  \mathrm{Re}\,\mathrm{Li}_n(\zeta_K) \;=\; -\frac{(2\pi i)^n}{2 \cdot n!}\,B_n(1/K), \qquad n \text{ even}.</code></pre>
-<p>Both expressions are rational multiples of <code class="language-math math-inline">\pi^n</code> — <strong>Tate-rational</strong>.</p>
+<p>Since <code class="language-math math-inline">B_n</code> has rational coefficients, <code class="language-math math-inline">B_n(1/K)</code> is rational, and both expressions are rational multiples of <code class="language-math math-inline">\pi^n</code>, that is, Tate-rational.</p>
 <h3>Verification at low depths</h3>
 <p><strong><code class="language-math math-inline">n = 2</code> (even, Re part):</strong> <code class="language-math math-inline">B_2(x) = x^2 - x + 1/6</code>.</p>
 <pre><code class="language-math math-display">  \mathrm{Re}\,\mathrm{Li}_2(\zeta_K)

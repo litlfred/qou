@@ -62,13 +62,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-electron-period-base</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:electron-period-base">en/quantum-observable-universe/#prf:electron-period-base</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof that the electron period is the n=0 base.</strong> The recurrence (<a href="../../../../../en/quantum-observable-universe/#prop:sl2-prolongation-recurrence">Symplectic prolongation (det B = 1) gives a one-parameter recurrence</a>)
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the electron period is the n=0 base.</strong> A second-order recurrence is determined by its two initial values, so the claim reduces to identifying the base period. The base is the unprolonged Seiberg–Witten period, which is the electron period, and its scale is fixed by calibration; the recurrence then carries that value into every higher period.</p>
+<p>The recurrence (<a href="../../../../../en/quantum-observable-universe/#prop:sl2-prolongation-recurrence">Symplectic prolongation (det B = 1) gives a one-parameter recurrence</a>)
 fixes <code class="language-math math-inline">a_D^{(n+2)} = \tau\,a_D^{(n+1)} - a_D^{(n)}</code> for all <code class="language-math math-inline">n</code>, with base data
 <code class="language-math math-inline">(a_D^{(0)}, a_D^{(1)})</code>. By
 <a href="../../../../../en/quantum-observable-universe/#prop:jet-sw-tau-decomposition">The Seiberg–Witten differential is the jet decomposition of the Archimedean realisation</a> the <code class="language-math math-inline">n=0</code>
 period is the unprolonged Seiberg--Witten period, i.e. the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> period
-<code class="language-math math-inline">a_D^{(e)}</code>; the calibration <code class="language-math math-inline">a_D^{(0)} = m_e</code> sets the leptonic scale (CAL-1).
-The base value is then <code class="language-math math-inline">a_D^{(0)} = m_e</code>, by the CAL-1 normalisation, which is part of the definition of the tower. Evaluating the recurrence at <code class="language-math math-inline">n=0</code>,</p>
+<code class="language-math math-inline">a_D^{(e)}</code>. Its value is not derived here: the base value <code class="language-math math-inline">a_D^{(0)} = m_e</code> is the CAL-1 normalisation, a named calibration that is part of the definition of the tower and fixes the leptonic scale. Evaluating the recurrence at <code class="language-math math-inline">n=0</code>,</p>
 <pre><code class="language-math math-display">a_D^{(2)} = \tau\,a_D^{(1)} - a_D^{(0)} = \tau\,a_D^{(1)} - m_e,</code></pre>
 <p>so <code class="language-math math-inline">m_e</code> enters the higher periods through the recurrence rather than as a
 prefactor.

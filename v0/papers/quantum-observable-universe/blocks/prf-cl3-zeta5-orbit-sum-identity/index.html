@@ -61,7 +61,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-cl3-zeta5-orbit-sum-identity</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:cl3-zeta5-orbit-sum-identity">en/quantum-observable-universe/#prf:cl3-zeta5-orbit-sum-identity</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Cl<code class="language-math math-inline">_3</code>(2<code class="language-math math-inline">\pi</code>/5) + Cl<code class="language-math math-inline">_3</code>(4<code class="language-math math-inline">\pi</code>/5) = <code class="language-math math-inline">-</code>(12/25)<code class="language-math math-inline">\zeta</code>(3) — depth-3 reduces to a 1-dim antisymmetric generator.</strong> <strong>Step 1 (multiplication formula).</strong> The classical <code class="language-math math-inline">N</code>-th roots-of-unity
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Cl<code class="language-math math-inline">_3</code>(2<code class="language-math math-inline">\pi</code>/5) + Cl<code class="language-math math-inline">_3</code>(4<code class="language-math math-inline">\pi</code>/5) = <code class="language-math math-inline">-</code>(12/25)<code class="language-math math-inline">\zeta</code>(3) — depth-3 reduces to a 1-dim antisymmetric generator.</strong> The identity is the case <code class="language-math math-inline">N = 5</code>, <code class="language-math math-inline">n = 3</code> of the distribution relation for polylogarithms at roots of unity. Taking real parts turns trilogarithms into <code class="language-math math-inline">\mathrm{Cl}_3</code> values, and the reflection <code class="language-math math-inline">\theta \mapsto 2\pi - \theta</code> folds the four roots into two pairs.</p>
+<p><strong>Step 1 (multiplication formula).</strong> The classical <code class="language-math math-inline">N</code>-th roots-of-unity
 multiplication identity for <code class="language-math math-inline">\mathrm{Li}_n</code>:</p>
 <pre><code class="language-math math-display">  \sum_{k = 1}^{N - 1} \mathrm{Li}_n(\zeta_N^k)
   \;=\;
@@ -115,22 +116,15 @@ following decomposition:</p>
 </tr>
 </tbody>
 </table>
-<p>The genuinely-new content of the depth correspondence at depth 3 over <code class="language-math math-inline">\mathbb{Q}(\zeta_5)</code>
-is therefore <strong>one specific real number</strong>:</p>
+<p>What the identity leaves undetermined at depth 3 over <code class="language-math math-inline">\mathbb{Q}(\zeta_5)</code>
+is the antisymmetric combination:</p>
 <pre><code class="language-math math-display">  \mathrm{Cl}_3\!\left(\tfrac{2\pi}{5}\right) - \mathrm{Cl}_3\!\left(\tfrac{4\pi}{5}\right)
   \;=\; 0.95572314353826862475076392705832322282974187981191\ldots</code></pre>
 <p>Whether this admits a closed form modulo <code class="language-math math-inline">\zeta(3)</code> + Tate is open.
 Neither the reflection formula nor the multiplication formula (the
 present proposition) reduces it further at depth 3 over <code class="language-math math-inline">\mathbb{Q}(\zeta_5)</code>;
 a further reduction would require Goncharov's 22-term relation or a
-similar weight-3 functional equation.</p>
-<h3>Reduction of the depth-3 surface</h3>
-<p>At depth 3 over <code class="language-math math-inline">\mathbb{Q}(\zeta_5)</code>, <code class="language-math math-inline">\mathrm{Im}\,\mathrm{Li}_3(\zeta_5)</code> is
-Tate-rational by the reflection formula,
-<code class="language-math math-inline">\mathrm{Im}\,\mathrm{Li}_3(\zeta_5^2) = 2\pi^3/125</code> is Tate-rational, and
-<code class="language-math math-inline">\mathrm{Cl}_3(2\pi/5) + \mathrm{Cl}_3(4\pi/5) = -12\zeta(3)/25</code> by the identity
-above. The only quantity not determined is the single real number
-<code class="language-math math-inline">\mathrm{Cl}_3(2\pi/5) - \mathrm{Cl}_3(4\pi/5) \approx 0.955</code>. <code class="language-math math-inline">\square</code></p>
+similar weight-3 functional equation. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

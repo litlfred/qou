@@ -61,21 +61,37 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-cyclotomic-orbit-sum-all-depths</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:cyclotomic-orbit-sum-all-depths">en/quantum-observable-universe/#prf:cyclotomic-orbit-sum-all-depths</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of General orbit-sum at every depth: <code class="language-math math-inline">\sum_k \mathrm{Cl}_n(2\pi k/N) = (N^{1-n} - 1)\zeta(n)</code> for <code class="language-math math-inline">n</code> odd, <code class="language-math math-inline">0</code> for <code class="language-math math-inline">n</code> even.</strong> <strong>Step 1 (multiplication formula).</strong> The classical <code class="language-math math-inline">N</code>-th
-roots-of-unity multiplication identity:</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of General orbit-sum at every depth: <code class="language-math math-inline">\sum_k \mathrm{Cl}_n(2\pi k/N) = (N^{1-n} - 1)\zeta(n)</code> for <code class="language-math math-inline">n</code> odd, <code class="language-math math-inline">0</code> for <code class="language-math math-inline">n</code> even.</strong> The idea is to sum the polylogarithm over all <code class="language-math math-inline">N</code>-th roots of unity at
+once: the character sum <code class="language-math math-inline">\sum_k \zeta_N^{km}</code> keeps only the terms with
+<code class="language-math math-inline">N \mid m</code>, which rebuilds a rescaled copy of <code class="language-math math-inline">\zeta(n)</code>. The Clausen
+function is the real or the imaginary part of <code class="language-math math-inline">\mathrm{Li}_n</code> on the unit
+circle, and the result is read off by taking the matching part.</p>
+<p><strong>Step 1 (multiplication formula).</strong> For <code class="language-math math-inline">n \ge 2</code> the series
+<code class="language-math math-inline">\mathrm{Li}_n(x) = \sum_{m \ge 1} x^m/m^n</code> converges absolutely on
+<code class="language-math math-inline">|x| = 1</code>, so sums may be exchanged. With <code class="language-math math-inline">\zeta_N = e^{2\pi i/N}</code>,</p>
+<pre><code class="language-math math-display">  \sum_{k = 0}^{N - 1} \mathrm{Li}_n(\zeta_N^k)
+  = \sum_{m \ge 1} \frac{1}{m^n} \sum_{k=0}^{N-1} \zeta_N^{km}
+  = \sum_{j \ge 1} \frac{N}{(Nj)^n}
+  = N^{1-n}\,\zeta(n),</code></pre>
+<p>because the inner sum is <code class="language-math math-inline">N</code> when <code class="language-math math-inline">N \mid m</code> and <code class="language-math math-inline">0</code> otherwise (it is a
+geometric series in the root of unity <code class="language-math math-inline">\zeta_N^m</code>). Removing the <code class="language-math math-inline">k = 0</code>
+term <code class="language-math math-inline">\mathrm{Li}_n(1) = \zeta(n)</code> gives</p>
 <pre><code class="language-math math-display">  \sum_{k = 1}^{N - 1} \mathrm{Li}_n(\zeta_N^k)
   \;=\;
-  \bigl(N^{1 - n} - 1\bigr)\, \zeta(n).</code></pre>
-<p>The RHS is real (<code class="language-math math-inline">\zeta(n) \in \mathbb{R}</code>).</p>
-<p><strong>Step 2 (extract Re / Im).</strong></p>
+  \bigl(N^{1 - n} - 1\bigr)\, \zeta(n),</code></pre>
+<p>and the right-hand side is a real number.</p>
+<p><strong>Step 2 (real and imaginary parts).</strong> On the unit circle,
+<code class="language-math math-inline">\mathrm{Li}_n(e^{i\theta}) = \sum_m \cos(m\theta)/m^n + i\sum_m \sin(m\theta)/m^n</code>.
+The Clausen function <code class="language-math math-inline">\mathrm{Cl}_n(\theta)</code> is the cosine series for odd
+<code class="language-math math-inline">n</code> and the sine series for even <code class="language-math math-inline">n</code>, so it is
+<code class="language-math math-inline">\mathrm{Re}\,\mathrm{Li}_n(e^{i\theta})</code> or
+<code class="language-math math-inline">\mathrm{Im}\,\mathrm{Li}_n(e^{i\theta})</code> respectively.</p>
 <ul>
-<li><em><code class="language-math math-inline">n</code> odd:</em> <code class="language-math math-inline">\mathrm{Cl}_n = \mathrm{Re}\,\mathrm{Li}_n</code>. Taking real
-part of both sides:
+<li><em><code class="language-math math-inline">n</code> odd:</em> taking real parts of Step 1 gives
 <code class="language-math math-inline">\sum_k \mathrm{Cl}_n(2\pi k/N) = (N^{1 - n} - 1)\, \zeta(n)</code>.</li>
-<li><em><code class="language-math math-inline">n</code> even:</em> <code class="language-math math-inline">\mathrm{Cl}_n = \mathrm{Im}\,\mathrm{Li}_n</code>. Taking
-imaginary part of both sides:
-<code class="language-math math-inline">\sum_k \mathrm{Cl}_n(2\pi k/N) = \mathrm{Im}((N^{1 - n} - 1)\,\zeta(n)) = 0</code>
-(since <code class="language-math math-inline">\zeta(n) \in \mathbb{R}</code>).</li>
+<li><em><code class="language-math math-inline">n</code> even:</em> taking imaginary parts gives <code class="language-math math-inline">0</code>, since the right-hand side
+of Step 1 is real. This is also visible directly: the sine series is odd
+in <code class="language-math math-inline">\theta</code>, and the angles <code class="language-math math-inline">2\pi k/N</code> and <code class="language-math math-inline">2\pi(N-k)/N</code> cancel in pairs.</li>
 </ul>
 <p>Sample values are listed in <a href="../../../../../en/quantum-observable-universe/#tbl:cyclotomic-orbit-sum-all-depths-table1-data">Table 1</a>. <code class="language-math math-inline">\square</code></p>
 </div>

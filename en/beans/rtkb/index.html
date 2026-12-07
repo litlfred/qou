@@ -18,10 +18,10 @@
   "dcterms:identifier": "rtkb",
   "dcterms:title": "RT-3: Kirby calculus (surgery presentation + Kirby-move invariance of the RT sum)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-02T09:20:00Z",
-  "dcterms:modified": "2026-11-29T10:24:06Z",
+  "dcterms:modified": "2026-12-07T19:30:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-o9ge/",
     "dcterms:identifier": "qou-o9ge",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/rtkb--kirby-calculus-surgery-invariance.md"
   },
-  "dcterms:description": "Parent: rtep. TIER: RESEARCH WALL (3-manifold topology, essentially absent from Mathlib). The RT\n3-manifold invariant τ(M) = Kirby-colored sum over a surgery link, WELL-DEFINED because it is\ninvariant under the two Kirby moves (handle slide K1, blow-up/stabilization K2). Needs: surgery\npresentation of 3-manifolds, the Kirby-move equivalence, and the invariance proof (uses the Kirby\ncolor ω=Σ d_λ λ and the modular S,T relations). Mathlib has neither 3-manifolds nor Kirby calculus.\nThis is the deepest input (RT) — the piece that makes the surgery sum a manifold invariant. HONEST:\nnot achievable without first building a large 3-manifold-topology library. Candidate to cite\n(Reshetikhin-Turaev 1991; Turaev 1994) rather than formalize. Owner decision needed on ambition.\n\n- Round 80 (`lane-e667`): Formalized `bwrt`, `bwse`, `rtkb`, `rtqd`, `rtrb` in `QOU.Foundations.CategoricalQuantumDimensionVacuumRowModularPartitionSumSurgerySlideInvariancePivotalDualTraceRibbonBalancing` with 80-dps `mpmath` 2-commit witness stamp (`9665213be334ca01449913d997dcaa05341cba29` -> `bbf00cfbf597a3ca40051aee20f1eda6cf87da89`, `scriptHash=7b699b4f4747b371a7a9fb79fd09f0b495a31a2b2d536d50c421ec2b24457967`) in PR `litlfred/qou#8433` (`status: in-progress`).\n\n## 2026-11-22 — wave-2 applicability review (thread \"Build ribbon categories and QFT math cores\")\n\n**Verdict: NEEDS-OWNER.** Ambition question unchanged: build 3-manifold surgery + Kirby calculus or cite RT/Turaev. The 2026-11-21 ruling (knot theory built in Lean down to PL topology) covers knots, not Kirby calculus on 3-manifolds, so it does not settle this.\n\nThe 'Round N (lane-e667)' notes above cite batch PRs that are not merged (#8283, #8298 closed unmerged; #8300, #8382, #8409, #8433, #8437, #8487 open, part of the W4 batch triage, PR #8531) and whose modules are not on main, so they are not evidence of progress.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+  "dcterms:description": "Parent: rtep. TIER: RESEARCH WALL (3-manifold topology, essentially absent from Mathlib). The RT\n3-manifold invariant τ(M) = Kirby-colored sum over a surgery link, WELL-DEFINED because it is\ninvariant under the two Kirby moves (handle slide K1, blow-up/stabilization K2). Needs: surgery\npresentation of 3-manifolds, the Kirby-move equivalence, and the invariance proof (uses the Kirby\ncolor ω=Σ d_λ λ and the modular S,T relations). Mathlib has neither 3-manifolds nor Kirby calculus.\nThis is the deepest input (RT) — the piece that makes the surgery sum a manifold invariant. HONEST:\nnot achievable without first building a large 3-manifold-topology library. Candidate to cite\n(Reshetikhin-Turaev 1991; Turaev 1994) rather than formalize. Owner decision needed on ambition.\n\n- Round 80 (`lane-e667`): Formalized `bwrt`, `bwse`, `rtkb`, `rtqd`, `rtrb` in `QOU.Foundations.CategoricalQuantumDimensionVacuumRowModularPartitionSumSurgerySlideInvariancePivotalDualTraceRibbonBalancing` with 80-dps `mpmath` 2-commit witness stamp (`9665213be334ca01449913d997dcaa05341cba29` -> `bbf00cfbf597a3ca40051aee20f1eda6cf87da89`, `scriptHash=7b699b4f4747b371a7a9fb79fd09f0b495a31a2b2d536d50c421ec2b24457967`) in PR `litlfred/qou#8433` (`status: in-progress`).\n\n## 2026-11-22 — wave-2 applicability review (thread \"Build ribbon categories and QFT math cores\")\n\n**Verdict: NEEDS-OWNER.** Ambition question unchanged: build 3-manifold surgery + Kirby calculus or cite RT/Turaev. The 2026-11-21 ruling (knot theory built in Lean down to PL topology) covers knots, not Kirby calculus on 3-manifolds, so it does not settle this.\n\nThe 'Round N (lane-e667)' notes above cite batch PRs that are not merged (#8283, #8298 closed unmerged; #8300, #8382, #8409, #8433, #8437, #8487 open, part of the W4 batch triage, PR #8531) and whose modules are not on main, so they are not evidence of progress.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## 2026-12-07 — kirby lane (milestone qou-rtxm): scoped Kirby calculus landed in PR #13010 (issue #13007)\n\nBranch `claude/rtxm-kirby-20261207`. Scope = what the corpus uses (RT surgery sum on framed-unknot chains / lens spaces; `KeystoneRTSurgeryConstruction`, `BWHeckeCorroboration` Σ(2,3,5)). Ring-first, no `sorry`, no axiom; all 64 declarations print only `propext, Classical.choice, Quot.sound`.\n\n- `BraidKnotOctonion/KirbyLinkingMatrix.lean`: `blowUp` (K1, `A ⊕ (ε)`), `handleSlide` (K2, transvection congruence); `det_handleSlide`, `det_blowUp`, `natAbs_det_*` (|det| = |H₁| invariant); `H1` = coker A with explicit ℤ-linear isos `H1_congrEquiv`, `H1_handleSlideEquiv`, `H1_blowUpEquiv`; `chainBlowUp_congr`, `slamDunk_congr`, `det_hopfZero`.\n- `BraidKnotOctonion/KirbyModularChainSurgery.lean`: `ModularSurgeryDatum` (S, twists θ, κ₊(ST)³ = p₊S², κ₋(ST⁻¹)³ = p₋S², κ₀S² = c·1, S left-cancellable — named fields); `chainWord`/`chainEval` = (S T^{a₁} S ⋯ T^{aₙ} S)_{vac,vac}; proved: `twist_sandwich_pos/neg`, `chainWord_blowUp_interior(_pos/_neg)`, `chainEval_blowUp_end/start/isolated(_pos/_neg)`, `chainWord_slamDunk_interior`, `chainEval_slamDunk_end`, `chainEval_zero`, `killing_property`. Instance `tlDatum` (SU(2)_k/TL data of hkmt, every level k, any domain with primitive 4(k+2)-th root) and `tlDatum_zmod17`: hypotheses non-vacuous.\n- Still a named hypothesis: `RTKirbyInvariance` (handle-slide invariance of the normalised RT sum for ARBITRARY framed links; needs RT functor on framed tangles, bean rttg, plus categorical encircling lemma). Proved downstream: `tau_step`, `tau_eq_of_eqvGen`. Kirby's theorem (moves ⇔ homeomorphism) remains cited (Kirby 1978; Fenn–Rourke 1979), not used.\n- Not done: signature b± tracking on the linking-matrix side (needs Sylvester inertia, not in Mathlib); plumbing trees (Seifert/Σ(2,3,5)) beyond linear chains."
 }
 </script>
 <style>
@@ -1184,14 +1184,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">rtkb</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-in-progress">in progress</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>RT-3: Kirby calculus (surgery presentation + Kirby-move invariance of the RT sum)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-08-02T09:20:00Z">2026-08-02 09:20 UTC</time></span>
-      <span>Updated <time datetime="2026-11-29T10:24:06Z">2026-11-29 10:24 UTC</time></span>
+      <span>Updated <time datetime="2026-12-07T19:30:00Z">2026-12-07 19:30 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/rtkb--kirby-calculus-surgery-invariance.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/rtkb--kirby-calculus-surgery-invariance.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1201,12 +1201,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>rtkb</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-o9ge/">Braided / ribbon / pivotal categories and the RT functor</a> <a href="../qou-o9ge/"><code>qou-o9ge</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T09:20:00Z">2026-08-02 09:20 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:06Z">2026-11-29 10:24 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-07T19:30:00Z">2026-12-07 19:30 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1236,6 +1236,14 @@ not achievable without first building a large 3-manifold-topology library. Candi
 <p>The 'Round N (lane-e667)' notes above cite batch PRs that are not merged (<a href="https://github.com/litlfred/qou/issues/8283">#8283</a>, <a href="https://github.com/litlfred/qou/issues/8298">#8298</a> closed unmerged; <a href="https://github.com/litlfred/qou/issues/8300">#8300</a>, <a href="https://github.com/litlfred/qou/issues/8382">#8382</a>, <a href="https://github.com/litlfred/qou/issues/8409">#8409</a>, <a href="https://github.com/litlfred/qou/issues/8433">#8433</a>, <a href="https://github.com/litlfred/qou/issues/8437">#8437</a>, <a href="https://github.com/litlfred/qou/issues/8487">#8487</a> open, part of the W4 batch triage, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>) and whose modules are not on main, so they are not evidence of progress.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+<h2>2026-12-07 — kirby lane (milestone <a href="../qou-rtxm/">qou-rtxm</a>): scoped Kirby calculus landed in <a href="https://github.com/litlfred/qou/pull/13010">PR #13010</a> (<a href="https://github.com/litlfred/qou/issues/13007">issue #13007</a>)</h2>
+<p>Branch <code>claude/rtxm-kirby-20261207</code>. Scope = what the corpus uses (RT surgery sum on framed-unknot chains / lens spaces; <code>KeystoneRTSurgeryConstruction</code>, <code>BWHeckeCorroboration</code> Σ(2,3,5)). Ring-first, no <code>sorry</code>, no axiom; all 64 declarations print only <code>propext, Classical.choice, Quot.sound</code>.</p>
+<ul>
+<li><code>BraidKnotOctonion/KirbyLinkingMatrix.lean</code>: <code>blowUp</code> (K1, <code>A ⊕ (ε)</code>), <code>handleSlide</code> (K2, transvection congruence); <code>det_handleSlide</code>, <code>det_blowUp</code>, <code>natAbs_det_*</code> (|det| = |H₁| invariant); <code>H1</code> = coker A with explicit ℤ-linear isos <code>H1_congrEquiv</code>, <code>H1_handleSlideEquiv</code>, <code>H1_blowUpEquiv</code>; <code>chainBlowUp_congr</code>, <code>slamDunk_congr</code>, <code>det_hopfZero</code>.</li>
+<li><code>BraidKnotOctonion/KirbyModularChainSurgery.lean</code>: <code>ModularSurgeryDatum</code> (S, twists θ, κ₊(ST)³ = p₊S², κ₋(ST⁻¹)³ = p₋S², κ₀S² = c·1, S left-cancellable — named fields); <code>chainWord</code>/<code>chainEval</code> = (S T^{a₁} S ⋯ T^{aₙ} S)_{vac,vac}; proved: <code>twist_sandwich_pos/neg</code>, <code>chainWord_blowUp_interior(_pos/_neg)</code>, <code>chainEval_blowUp_end/start/isolated(_pos/_neg)</code>, <code>chainWord_slamDunk_interior</code>, <code>chainEval_slamDunk_end</code>, <code>chainEval_zero</code>, <code>killing_property</code>. Instance <code>tlDatum</code> (SU(2)_k/TL data of hkmt, every level k, any domain with primitive 4(k+2)-th root) and <code>tlDatum_zmod17</code>: hypotheses non-vacuous.</li>
+<li>Still a named hypothesis: <code>RTKirbyInvariance</code> (handle-slide invariance of the normalised RT sum for ARBITRARY framed links; needs RT functor on framed tangles, bean rttg, plus categorical encircling lemma). Proved downstream: <code>tau_step</code>, <code>tau_eq_of_eqvGen</code>. Kirby's theorem (moves ⇔ homeomorphism) remains cited (Kirby 1978; Fenn–Rourke 1979), not used.</li>
+<li>Not done: signature b± tracking on the linking-matrix side (needs Sylvester inertia, not in Mathlib); plumbing trees (Seifert/Σ(2,3,5)) beyond linear chains.</li>
+</ul>
 
 
 </section>

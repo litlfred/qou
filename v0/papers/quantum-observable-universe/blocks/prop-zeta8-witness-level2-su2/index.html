@@ -22,7 +22,7 @@
   ],
   "label": "prop:zeta8-witness-level2-su2",
   "kind": "proposition",
-  "title": "Level-2 SU(2) Verlinde witness at $q = \\zeta_8$: $(\\zeta_8;\\zeta_8)_7 = 8$, $\\mathrm{ord}(\\sigma_i) = 8$, $[4]_q = 0$, and the Wenzl annihilator",
+  "title": "Level-2 SU(2) Verlinde witness at $q = \\zeta_8$: $(\\zeta_8;\\zeta_8)_7 = 8$, $\\mathrm{ord}(\\sigma_i) = 8$, and $[4]_q = 0$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cyclotomic-strand-doubling",
     "papers/quantum-observable-universe/blocks/prop-habiro-pochhammer-bridge"
@@ -78,9 +78,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-zeta8-witness-level2-su2</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:zeta8-witness-level2-su2">en/quantum-observable-universe/#prop:zeta8-witness-level2-su2</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Level-2 SU(2) Verlinde witness at <code class="language-math math-inline">q = \zeta_8</code>: <code class="language-math math-inline">(\zeta_8;\zeta_8)_7 = 8</code>, <code class="language-math math-inline">\mathrm{ord}(\sigma_i) = 8</code>, <code class="language-math math-inline">[4]_q = 0</code>, and the Wenzl annihilator.</strong> <em>Let <code class="language-math math-inline">\zeta</code> be a primitive 8th root of unity in a field <code class="language-math math-inline">R</code>,</em></p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Level-2 SU(2) Verlinde witness at <code class="language-math math-inline">q = \zeta_8</code>: <code class="language-math math-inline">(\zeta_8;\zeta_8)_7 = 8</code>, <code class="language-math math-inline">\mathrm{ord}(\sigma_i) = 8</code>, and <code class="language-math math-inline">[4]_q = 0</code>.</strong> <em>Let <code class="language-math math-inline">\zeta</code> be a primitive 8th root of unity in a field <code class="language-math math-inline">R</code>,</em></p>
 <pre><code class="language-math math-display">  \zeta_8 = e^{i\pi/4} \in \mathbb{C} \quad (\text{analytic model}).</code></pre>
-<p><em>Then the following three algebraic facts hold:</em></p>
+<p><em>Then the following three algebraic facts hold (for item 2, <code class="language-math math-inline">n \geq 2</code>):</em></p>
 <ol>
 <li><em><code class="language-math math-inline">(\zeta_8;\zeta_8)_7 \;=\; \prod_{k=1}^{7}\,(1 - \zeta_8^k) \;=\; 8</code>.</em></li>
 <li><em>The Hecke generator <code class="language-math math-inline">\sigma_i</code> has order <code class="language-math math-inline">8</code> in <code class="language-math math-inline">H_n(q)</code> at
@@ -88,43 +88,6 @@ addEventListener("DOMContentLoaded", () => {
 <li><em>The quantum integer <code class="language-math math-inline">[4]_q := (q^4 - q^{-4})/(q - q^{-1})</code> vanishes
 at <code class="language-math math-inline">q = \zeta_8</code>.</em></li>
 </ol>
-<p><em>Together with the WZW correspondence <code class="language-math math-inline">q = e^{i\pi/(k+2)} \Rightarrow k = 2</code>
-for <code class="language-math math-inline">q = \zeta_8</code>, these identities witness the level-2 <code class="language-math math-inline">\mathrm{SU}(2)</code>
-Verlinde truncation of <code class="language-math math-inline">H_n(q)</code> at <code class="language-math math-inline">q = \zeta_8</code>: irreducible
-representations <code class="language-math math-inline">S^\lambda</code> for partitions <code class="language-math math-inline">\lambda</code> with first-column
-length <code class="language-math math-inline">\geq k + 2 = 4</code> are negligible (Wenzl projector kernel).</em></p>
-<h2>Categorical content — universal Δa_m cancellation</h2>
-<p>The three identities above produce the categorical structure observed
-empirically:</p>
-<ul>
-<li>
-<p><code class="language-math math-inline">(\zeta_8;\zeta_8)_7 = 8</code> provides the natural integer normalisation
-in the universal cancellation
-<code class="language-math math-inline">S_6(\zeta_8) + \Delta a_7(\zeta_8) \cdot 8 = 0</code>
-(where <code class="language-math math-inline">S_M = \sum_{m=0}^{M} \Delta a_m \cdot (u;u)_m</code> is the partial
-sum of any atomic-step Habiro element).</p>
-</li>
-<li>
-<p><code class="language-math math-inline">\mathrm{ord}(\sigma_i) = 8</code> explains the universal boundary
-<code class="language-math math-inline">M_{\text{first }\Phi_8} \;=\; 7 \;=\; \mathrm{ord}(\sigma_i) - 1</code>
-observed across all three pair classes (D <code class="language-math math-inline">-</code> n), (<code class="language-math math-inline">^3</code>He <code class="language-math math-inline">-</code> D), (<code class="language-math math-inline">^4</code>He <code class="language-math math-inline">-</code> <code class="language-math math-inline">^3</code>He).</p>
-</li>
-<li>
-<p><code class="language-math math-inline">[4]_q = 0</code> is the Wenzl projector boundary: partitions <code class="language-math math-inline">\lambda</code> with
-first-column length <code class="language-math math-inline">\geq 4</code> are annihilated in the level-<code class="language-math math-inline">k = 2</code>
-<code class="language-math math-inline">\mathrm{SU}(2)</code> Verlinde truncation. The Markov-trace decomposition
-<code class="language-math math-inline">\mathrm{tr}_M(\beta_K) = \sum_\lambda y_\lambda \cdot \chi^\lambda(\beta_K)</code>
-must respect <code class="language-math math-inline">\sum_{\lambda:\, \text{first col} \geq 4}
-y_\lambda(\zeta_8) \cdot \chi^\lambda(\beta_K;\zeta_8) = 0</code>,
-forcing the empirical Δa_m interference.</p>
-</li>
-</ul>
-<h2>Relation to the earlier level-2 reading</h2>
-<p>An earlier reading ruled the level-2 <code class="language-math math-inline">\mathrm{SU}(2)</code> hypothesis (a)
-out as "FALSE in naive form". The hypothesis holds provided the categorical framing is the
-<strong>Wenzl annihilator forcing Δa_m interference</strong> rather than "level-2
-truncation acting directly on <code class="language-math math-inline">(\mathfrak{D} - \mathfrak{n})</code>" (which is
-indeed not how the truncation interacts with Habiro elements).</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -134,7 +97,7 @@ indeed not how the truncation interacts with Habiro elements).</p>
 <dl>
 <dt>label</dt><dd>prop:zeta8-witness-level2-su2</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>Level-2 SU(2) Verlinde witness at $q = \zeta_8$: $(\zeta_8;\zeta_8)_7 = 8$, $\mathrm{ord}(\sigma_i) = 8$, $[4]_q = 0$, and the Wenzl annihilator</dd>
+<dt>title</dt><dd>Level-2 SU(2) Verlinde witness at $q = \zeta_8$: $(\zeta_8;\zeta_8)_7 = 8$, $\mathrm{ord}(\sigma_i) = 8$, and $[4]_q = 0$</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-cyclotomic-strand-doubling</li><li>papers/quantum-observable-universe/blocks/prop-habiro-pochhammer-bridge</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/wenzl1987</li><li>references/jones1987</li><li>references/witten1989</li></ul></dd>
 <dt>tags</dt><dd><ul><li>habiro-ring</li><li>hecke</li><li>wenzl-projector</li><li>level-2-su2</li><li>verlinde-truncation</li><li>1ppQ</li><li>categorical-witness</li></ul></dd>

@@ -26,12 +26,12 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-atomic-mass-gb-nf",
     "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
-    "papers/quantum-observable-universe/blocks/prop-rho-k-graded-expansion",
+    "papers/quantum-observable-universe/blocks/rem-rho-k-graded-expansion",
     "papers/quantum-observable-universe/blocks/prop-alpha-shift-torus-knot",
     "papers/quantum-observable-universe/blocks/prop-alpha-em-shift-multiplicative-chain",
     "papers/quantum-observable-universe/blocks/conj-binding-scale-catalan",
     "papers/quantum-observable-universe/blocks/sec-atomic-braid-mass-foundations",
-    "papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity",
+    "papers/quantum-observable-universe/blocks/conj-per-nucleon-shift-additive-linearity",
     "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula",
     "papers/quantum-observable-universe/blocks/conj-knot-mass-formula-unified"
   ],
@@ -109,7 +109,7 @@ Each exposes different structure:</p>
 <tr>
 <td><strong>(muon-anchored)</strong> <code class="language-math math-inline">m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)</code></td>
 <td><code class="language-math math-inline">m_e</code>, <code class="language-math math-inline">q_0</code>, <code class="language-math math-inline">m_\mu</code></td>
-<td>Exact canonical derivation matching CODATA <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> (<a href="../../../../../en/quantum-observable-universe/#conj:knot-mass-formula-unified">unified mass formula</a>)</td>
+<td>Exact canonical derivation matching CODATA <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> (<a href="../../../../../en/quantum-observable-universe/#conj:knot-mass-formula-unified">unified mass formula</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -185,14 +185,14 @@ braid-class invariant:</p>
 reduces to a unique normal form <code class="language-math math-inline">\mathrm{NF}_{\mathrm{GS}}(\mathcal{B}_K)</code> in
 <code class="language-math math-inline">H_n(q_0)</code>, and its Markov trace is computable directly from braid
 data alone. The categorical-density derivation lives in
-<a href="../../../../../en/quantum-observable-universe/#prop:rho-k-graded-expansion">graded ρ_K expansion</a>:</p>
+<a href="../../../../../en/quantum-observable-universe/#rem:rho-k-graded-expansion">graded ρ_K expansion</a>:</p>
 <pre><code class="language-math math-display">  m_e \cdot |\!\mathrm{tr}_M(\mathcal{B}_K)| \cdot \rho_K
   \;=\;
   \underbrace{Z m_{\mathfrak{p}} + N m_{\mathfrak{n}} + Z m_e}_{\rho_K^{\mathrm{LO}}\text{-piece}}
   \;+\; \underbrace{\tfrac{\alpha}{2} \sum_i \ln\bigl(\hat V_i^{\mathrm{full}} \cdot \overline{\hat V_i^{\mathrm{full}}}\bigr)}_{\rho_K^{\text{single-gen}}\text{-piece}}
   \;+\; \underbrace{\tfrac{\alpha\, z^2}{2}\!\!\sum_{i&#x3C;j}\!\ln\bigl(\hat V_i \hat V_j \cdot \overline{\hat V_i \hat V_j}\bigr)\!\big|_{\mathrm{Wedd}}}_{\rho_K^{\text{pair-gen}}\text{-piece (open)}}
   \;+\; \dots</code></pre>
-<p><strong>The LO piece is no longer an ansatz.</strong> It constitutes the categorical
+<p><strong>The LO piece is not an ansatz.</strong> It constitutes the categorical
 consequence of [Wenzl 1988] Markov multiplicativity for disjoint
 braids (<code class="language-math math-inline">\mathrm{tr}_M(\mathcal{B}_p \otimes \mathcal{B}_n) = \mathrm{tr}_M(\mathcal{B}_p) \mathrm{tr}_M(\mathcal{B}_n)</code>,
 verified numerically to <code class="language-math math-inline">3.2 \times 10^{-14}</code>)
@@ -208,7 +208,7 @@ with <code class="language-math math-inline">\alpha = m_e \cdot 8G</code> (<a hr
 takes <code class="language-math math-inline">\rho_K</code> to <code class="language-math math-inline">0.18\%</code> mean accuracy across <code class="language-math math-inline">Z = 1..20</code>
 (<a href="../../../../../en/quantum-observable-universe/#sec:atomic-braid-mass-foundations">atomic braid mass</a>). The pair-gen and
 higher pieces require the proper Wedderburn-coupling structure
-(open work; see <a href="../../../../../en/quantum-observable-universe/#prop:rho-k-graded-expansion">graded ρ_K expansion</a>).</p>
+(open work; see <a href="../../../../../en/quantum-observable-universe/#rem:rho-k-graded-expansion">graded ρ_K expansion</a>).</p>
 <p><strong>Mirror-pair check</strong> (T and <code class="language-math math-inline">{}^3\mathrm{He}</code>, both <code class="language-math math-inline">A=3</code>, <code class="language-math math-inline">n=9</code>
 strands): the categorical density factors <code class="language-math math-inline">\rho_K(T) / \rho_K({}^3\mathrm{He}) = 1.9853</code>
 exactly compensate <code class="language-math math-inline">|\!\mathrm{tr}_M({}^3\mathrm{He})| / |\!\mathrm{tr}_M(T)| = 1.9850</code>,
@@ -264,7 +264,7 @@ PBW relations.</p>
 <dt>label</dt><dd>rem:atomic-mass-gb-nf-interpretation</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Three equivalent forms, the density factor $\rho_K$, and Class-A discipline status</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-atomic-mass-gb-nf</li><li>papers/quantum-observable-universe/blocks/prop-categorical-mass-markov</li><li>papers/quantum-observable-universe/blocks/prop-rho-k-graded-expansion</li><li>papers/quantum-observable-universe/blocks/prop-alpha-shift-torus-knot</li><li>papers/quantum-observable-universe/blocks/prop-alpha-em-shift-multiplicative-chain</li><li>papers/quantum-observable-universe/blocks/conj-binding-scale-catalan</li><li>papers/quantum-observable-universe/blocks/sec-atomic-braid-mass-foundations</li><li>papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity</li><li>papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula</li><li>papers/quantum-observable-universe/blocks/conj-knot-mass-formula-unified</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-atomic-mass-gb-nf</li><li>papers/quantum-observable-universe/blocks/prop-categorical-mass-markov</li><li>papers/quantum-observable-universe/blocks/rem-rho-k-graded-expansion</li><li>papers/quantum-observable-universe/blocks/prop-alpha-shift-torus-knot</li><li>papers/quantum-observable-universe/blocks/prop-alpha-em-shift-multiplicative-chain</li><li>papers/quantum-observable-universe/blocks/conj-binding-scale-catalan</li><li>papers/quantum-observable-universe/blocks/sec-atomic-braid-mass-foundations</li><li>papers/quantum-observable-universe/blocks/conj-per-nucleon-shift-additive-linearity</li><li>papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula</li><li>papers/quantum-observable-universe/blocks/conj-knot-mass-formula-unified</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-atomic-mass-gb-nf</dd>
 <dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/jones1987</li><li>references/codata2022</li></ul></dd>
 <dt>tags</dt><dd><ul><li>mass</li><li>atomic-mass</li><li>markov-trace</li><li>categorical-density</li><li>three-calibration-discipline</li></ul></dd>

@@ -61,29 +61,41 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-tower-pair-equality-fixed-level</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:tower-pair-equality-fixed-level">en/quantum-observable-universe/#prf:tower-pair-equality-fixed-level</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Pair-contribution equality at a fixed jet level.</strong> <strong>Proof sketch.</strong> What is missing, mathematically, is a derivation from the factorization theorem that the two-factor subset term of the level-<code class="language-math math-inline">n</code> trace equals <code class="language-math math-inline">z^2\,\Phi_q(|\hat V_i^{(n)} \hat V_j^{(n)}|)</code>; the argument below names the weight <code class="language-math math-inline">z^2</code> and the regularisation <code class="language-math math-inline">\Phi_q</code> but does not show that they combine in this way.</p>
-<p>By the Markov-trace factorization theorem
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Pair-contribution equality at a fixed jet level.</strong> The idea is that the pair contribution is, by its definition, a finite sum
+of two-factor terms of the level-<code class="language-math math-inline">n</code> trace, and hypothesis (I) of the lemma
+evaluates each of those terms exactly. So the proof reduces to checking that
+the sum runs over each unordered pair once and that no step replaces an
+equality by a bound.</p>
+<p><em>Where the pair terms come from.</em> By the Markov-trace factorization theorem
 (<a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-factorization">Exact factorization of the nuclear Markov trace</a>),
-the level-<code class="language-math math-inline">n</code> Markov trace of a product of factors decomposes as a
-sum over subset structures with weights determined by the Markov
-parameter <code class="language-math math-inline">z</code>. For a pair <code class="language-math math-inline">(i, j) \in \mathcal{P}_n</code>, the
-two-factor subset contributes the weight <code class="language-math math-inline">z^2</code> (from
-<a href="../../../../../en/quantum-observable-universe/#prop:markov-pair-z2">All-pairs Markov-trace identity <code class="language-math math-inline">\mathrm{tr}_M(\sigma_i\sigma_j) = z^2</code></a>: <code class="language-math math-inline">\mathrm{tr}_M(\sigma_i \sigma_j) = z \cdot z = z^2</code>,
-adjacent or not). The dilogarithm <code class="language-math math-inline">\Phi_q</code> applied to the absolute
-value of the pair product <code class="language-math math-inline">|\hat V_i^{(n)} \hat V_j^{(n)}|</code> is the
-quantum-dilogarithm regularization of the pair's contribution to the
-jet-tower mass.</p>
-<p>Pair commutativity
-<a href="../../../../../en/quantum-observable-universe/#lem:vhat-pair-commutation-trace">Pair commutation at the traced-volume level</a>
-ensures the pair index <code class="language-math math-inline">(i, j)</code> vs <code class="language-math math-inline">(j, i)</code> does not double-count
-(the absolute value <code class="language-math math-inline">|\hat V_i^{(n)} \hat V_j^{(n)}| = |\hat V_j^{(n)} \hat V_i^{(n)}|</code>
-is symmetric). Summing over <code class="language-math math-inline">\mathcal{P}_n</code> — the set of unordered
-pairs — gives the level-<code class="language-math math-inline">n</code> pair contribution</p>
+the level-<code class="language-math math-inline">n</code> Markov trace of a product of factors decomposes as a sum over
+subset structures, each weighted by a power of the Markov parameter <code class="language-math math-inline">z</code>.
+The pair contribution <code class="language-math math-inline">\mathrm{pairs}_n</code> is the part of this sum carried by
+the two-element subsets <code class="language-math math-inline">\{i, j\}</code> of the <code class="language-math math-inline">N_n</code> centres, so it is a sum of
+<code class="language-math math-inline">\binom{N_n}{2}</code> terms, finite because <code class="language-math math-inline">N_n</code> is.</p>
+<p><em>Why the weight is <code class="language-math math-inline">z^2</code>.</em> For a two-factor subset the weight is that of a
+pair of generators, <code class="language-math math-inline">\mathrm{tr}_M(\sigma_i \sigma_j) = z^2</code> for <code class="language-math math-inline">i &#x3C; j</code>
+(<a href="../../../../../en/quantum-observable-universe/#prop:markov-pair-z2">All-pairs Markov-trace identity</a>): the larger
+generator <code class="language-math math-inline">\sigma_j</code> does not occur in <code class="language-math math-inline">\sigma_i</code>, so the Markov property
+peels it off as a factor <code class="language-math math-inline">z</code>, and <code class="language-math math-inline">\mathrm{tr}_M(\sigma_i) = z</code> supplies the
+other. This holds whether or not <code class="language-math math-inline">i</code> and <code class="language-math math-inline">j</code> are adjacent, so every pair in
+<code class="language-math math-inline">\mathcal{P}_n</code> carries the same weight. Hypothesis (I) says that the rest
+of the pair term is <code class="language-math math-inline">\Phi_q(|\hat V_i^{(n)} \hat V_j^{(n)}|)</code>; the proof
+uses this as given and does not derive it.</p>
+<p><em>Each unordered pair once.</em> By
+<a href="../../../../../en/quantum-observable-universe/#lem:vhat-pair-commutation-trace">pair commutation at the traced-volume level</a>,
+<code class="language-math math-inline">|\hat V_i^{(n)} \hat V_j^{(n)}| = |\hat V_j^{(n)} \hat V_i^{(n)}|</code>, so the
+term attached to a pair does not depend on the order of its two centres,
+and indexing by <code class="language-math math-inline">i &#x3C; j</code> counts each subset <code class="language-math math-inline">\{i, j\}</code> exactly once.</p>
+<p><em>Summation.</em> Replacing each of the finitely many pair terms by its value
+from (I) and adding gives</p>
 <pre><code class="language-math math-display">  \mathrm{pairs}_n
   \;=\;
   z^2 \sum_{(i, j) \in \mathcal{P}_n}
-    \Phi_q\!\bigl(\bigl|\hat V_i^{(n)} \hat V_j^{(n)}\bigr|\bigr),</code></pre>
-<p>as an exact equality. <code class="language-math math-inline">\square</code></p>
+    \Phi_q\!\bigl(\bigl|\hat V_i^{(n)} \hat V_j^{(n)}\bigr|\bigr).</code></pre>
+<p>Each step is an equality: the decomposition of the trace, the Markov
+peeling, the identification (I) and a finite sum. This is why the formula
+is an equality rather than a bound. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

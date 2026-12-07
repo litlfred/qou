@@ -61,13 +61,31 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-knot-factor-amphicheiral</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:knot-factor-amphicheiral">en/quantum-observable-universe/#prf:knot-factor-amphicheiral</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Knot factor for Markov-amphicheiral knots: sum of positive squares.</strong> By trace cyclicity,
-<code class="language-math math-inline">\chi_\lambda(\beta_\mathcal{K}^*) = \chi_\lambda(w\,\beta_\mathcal{K}\, w^{-1}) = \chi_\lambda(\beta_\mathcal{K})</code>
-for every <code class="language-math math-inline">\lambda</code>.  Substituting in
-(<a href="../../../../../en/quantum-observable-universe/#prop:knot-factor-spectral-form">knot factor</a>)
-<code class="language-math math-inline">a_\mathcal{K} = \sum_\lambda w_\lambda \cdot
-\chi_\lambda(\beta_\mathcal{K})\,\chi_\lambda(\beta_\mathcal{K}^*) / \chi_\lambda(\mathbf{1})^2</code>
-yields the displayed expression, each summand being <code class="language-math math-inline">w_\lambda\,\chi_\lambda(\beta_\mathcal{K})^2/\chi_\lambda(\mathbf{1})^2</code>. <code class="language-math math-inline">\square</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Knot factor for Markov-amphicheiral knots: sum of positive squares.</strong> The knot factor pairs the character of <code class="language-math math-inline">\beta_\mathcal{K}</code> with that of its
+mirror, block by block. Characters cannot tell conjugate elements apart,
+so for a Markov-amphicheiral knot the mirror contributes the same number
+as <code class="language-math math-inline">\beta_\mathcal{K}</code> in every block, and each term of the pairing
+becomes a square.</p>
+<p>Since <code class="language-math math-inline">\beta_\mathcal{K}^* = w\,\beta_\mathcal{K}\,w^{-1}</code> with <code class="language-math math-inline">w</code>
+invertible, cyclicity of each character gives</p>
+<pre><code class="language-math math-display">\chi_\lambda(\beta_\mathcal{K}^*)
+= \chi_\lambda\bigl(w\,(\beta_\mathcal{K} w^{-1})\bigr)
+= \chi_\lambda\bigl((\beta_\mathcal{K} w^{-1})\,w\bigr)
+= \chi_\lambda(\beta_\mathcal{K})
+\qquad \text{for every } \lambda \vdash n .</code></pre>
+<p>The <a href="../../../../../en/quantum-observable-universe/#prop:knot-factor-spectral-form">spectral form of the knot factor</a>
+writes
+<code class="language-math math-inline">a_\mathcal{K} = \sum_\lambda w_\lambda\,
+\chi_\lambda(\beta_\mathcal{K})\,\chi_\lambda(\beta_\mathcal{K}^*)/\chi_\lambda(\mathbf{1})^2</code>;
+substituting the equality above turns the <code class="language-math math-inline">\lambda</code>-th summand into
+<code class="language-math math-inline">w_\lambda\,\chi_\lambda(\beta_\mathcal{K})^2/\chi_\lambda(\mathbf{1})^2</code>,
+which is the displayed formula.</p>
+<p>For the sign, use the further hypotheses of the corollary: <code class="language-math math-inline">R = \mathbb{R}</code>,
+<code class="language-math math-inline">q > 0</code> and <code class="language-math math-inline">w_\lambda \ge 0</code>. Over <code class="language-math math-inline">\mathbb{R}</code> the character values are
+real, so <code class="language-math math-inline">\chi_\lambda(\beta_\mathcal{K})^2 \ge 0</code>, and the denominator
+<code class="language-math math-inline">\chi_\lambda(\mathbf{1})^2</code> is the square of a non-zero real number.
+Each summand is therefore the non-negative weight <code class="language-math math-inline">w_\lambda</code> times a
+non-negative quotient, hence non-negative. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

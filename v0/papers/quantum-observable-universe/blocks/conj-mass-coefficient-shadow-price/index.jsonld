@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-mass-coefficient-shadow-price",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:mass-coefficient-shadow-price",
+  "kind": "conjecture",
+  "title": "Mass-formula coefficients as shadow prices of the Frobenius positivity constraints",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-wigner-coefficient-derivation",
+    "papers/quantum-observable-universe/blocks/prop-operator-selection-lp",
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical"
+  ],
+  "tags": [
+    "mass-formula",
+    "shadow-price",
+    "lp-duality",
+    "frobenius-positivity",
+    "wedderburn",
+    "derived-coefficient"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.MassCoefficientShadowPrice",
+  "text": "mass-coefficient-shadow-price.md",
+  "leanSource": "mass-coefficient-shadow-price.lean",
+  "provenance": "authored"
+}

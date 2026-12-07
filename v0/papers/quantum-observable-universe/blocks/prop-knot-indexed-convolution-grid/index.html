@@ -22,7 +22,15 @@
   ],
   "label": "prop:knot-indexed-convolution-grid",
   "kind": "proposition",
-  "title": "Placement of paper's existing knot-indexed convolutions in the bi-filtration grid",
+  "title": "Placement of the algebraic knot-indexed convolutions at depth 0 of the bi-filtration grid",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hq-bi-filtration",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-knot-indexed-convolution-grid"
+  ],
   "tags": [
     "bi-filtration",
     "knot-indexed-convolution",
@@ -68,12 +76,17 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-knot-indexed-convolution-grid</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:knot-indexed-convolution-grid">en/quantum-observable-universe/#prop:knot-indexed-convolution-grid</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Placement of paper's existing knot-indexed convolutions in the bi-filtration grid.</strong> <em>Each operational non-tensor product linking two morphisms in the QOU occupies a specific <code class="language-math math-inline">(n, K)</code> stratum in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hq-bi-filtration">bi-filtration</a> grid <code class="language-math math-inline">\mathcal{H}_q^{(n, K)}</code>.</em></p>
-<p>The grid structure and its role in separating input shape from output
+<p><span class="fa-block-kind">Proposition</span> <strong>Placement of the algebraic knot-indexed convolutions at depth 0 of the bi-filtration grid.</strong> <em>Say that an operation on Hecke-algebra data has</em> placement depth <code class="language-math math-inline">n</code> <em>if <code class="language-math math-inline">n</code> is the least depth such that it sends inputs whose coefficients lie in the field <code class="language-math math-inline">\mathbb{Q}(q)</code> of rational functions of <code class="language-math math-inline">q</code> (scalars, hence depth <code class="language-math math-inline">0</code> in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hq-bi-filtration">bi-filtration</a> grid <code class="language-math math-inline">\mathcal{H}_q^{(n, K)}</code>) to values of depth at most <code class="language-math math-inline">n</code>. Then each of the following operations has placement depth <code class="language-math math-inline">0</code>, with values whose coefficients again lie in <code class="language-math math-inline">\mathbb{Q}(q)</code>:</em></p>
+<ol>
+<li><em>the Markov trace <code class="language-math math-inline">\mathrm{tr}_M \colon H_m(q) \to \mathbb{Q}(q)</code>, <code class="language-math math-inline">m \ge 1</code>, with loop value <code class="language-math math-inline">z = q^3/(q^2+1)</code>;</em></li>
+<li><em>the Hoefsmit pairing <code class="language-math math-inline">x \mapsto \chi_\lambda(x)</code> of <code class="language-math math-inline">x \in H_m(q)</code> with the character of the irreducible representation <code class="language-math math-inline">\lambda \vdash m</code>;</em></li>
+<li><em>the electroweak interface coupling <code class="language-math math-inline">\bowtie_K</code>, which sends an electroweak braid word in <code class="language-math math-inline">B_6</code> with interface <code class="language-math math-inline">I</code> to its image in <code class="language-math math-inline">H_6(q)</code>.</em></li>
+</ol>
+<p>The knot index <code class="language-math math-inline">K</code> of the stratum is read off from the input: a closed braid for the trace, a partition for the pairing, the electroweak braid for the coupling. The placement table also lists categorical linking <code class="language-math math-inline">\mathrm{Lk}_R^{(k)}</code> at depth <code class="language-math math-inline">0</code>, which rests on a conjectural operation, and places the hyperbolic volume at depth <code class="language-math math-inline">2</code>, the Chern–Simons invariant and the Bring trilogarithm at depth <code class="language-math math-inline">3</code>; those placements concern archimedean values or conjectural operations and are not part of the proposition. The grid structure and its role in separating input shape from output
 transcendence depth are described in
 <a href="../../../../../en/quantum-observable-universe/#rem:knot-indexed-convolution-grid-context">the convolution-grid context</a>.</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/knot-indexed-convolution-grid.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/knot-indexed-convolution-grid.md</a>.</p>
@@ -81,7 +94,9 @@ transcendence depth are described in
 <dl>
 <dt>label</dt><dd>prop:knot-indexed-convolution-grid</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>Placement of paper's existing knot-indexed convolutions in the bi-filtration grid</dd>
+<dt>title</dt><dd>Placement of the algebraic knot-indexed convolutions at depth 0 of the bi-filtration grid</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-hq-bi-filtration</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-knot-indexed-convolution-grid</dd>
 <dt>tags</dt><dd><ul><li>bi-filtration</li><li>knot-indexed-convolution</li><li>placement-table</li><li>categorical-linking</li><li>EW-interface-knot</li><li>graded-mikusinski</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidKnot.KnotIndexedConvolutionGrid.placement_depth</dd>
 <dt>text</dt><dd>knot-indexed-convolution-grid.md</dd>

@@ -87,13 +87,20 @@ interleaved, tail-packed arrangement</em></p>
     0 \text{ (neutron)} &#x26; \text{otherwise.}
   \end{cases}</code></pre>
 <p><em>This arrangement does <strong>not</strong> minimise <code class="language-math math-inline">\Phi_q</code>.  Explicitly, at
-<code class="language-math math-inline">A = 5</code>, <code class="language-math math-inline">Z = 1</code>, <code class="language-math math-inline">N = 4</code> it is the strict maximiser: the sorted
-arrangement <code class="language-math math-inline">p\,n\,n\,n\,n</code> satisfies</em></p>
+<code class="language-math math-inline">A = 5</code>, <code class="language-math math-inline">Z = 1</code>, <code class="language-math math-inline">N = 4</code> the sorted arrangement <code class="language-math math-inline">p\,n\,n\,n\,n</code>
+satisfies</em></p>
 <pre><code class="language-math math-display">  \Phi_q(p\,n\,n\,n\,n) &#x3C; \Phi_q(n\,p\,n\,n\,n)</code></pre>
-<p><em>for every <code class="language-math math-inline">q</code> in an interval containing the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> anchor
-<code class="language-math math-inline">q_0 \approx 1.10998</code> and for every Markov parameter lying strictly
-between the two transfer-matrix eigenvalues, with equality only in the
-undeformed limit <code class="language-math math-inline">q \to 1</code>.</em></p>
+<p><em>for every <code class="language-math math-inline">1 &#x3C; q \le 6/5</code> at the canonical Markov parameter
+<code class="language-math math-inline">z = q^3/(q^2+1)</code>.  More generally the inequality holds for every
+<code class="language-math math-inline">q > 1</code> and every Markov parameter <code class="language-math math-inline">z</code> strictly between the two
+transfer-matrix eigenvalues, <code class="language-math math-inline">-q^{-1} &#x3C; z &#x3C; q</code>, at which the sorted
+readout at position <code class="language-math math-inline">1</code> is non-negative and the shared readouts at
+positions <code class="language-math math-inline">2</code> and <code class="language-math math-inline">3</code> are non-zero.  At <code class="language-math math-inline">q = 1</code> the two volumes are
+equal.</em></p>
+<p>Numerically, near the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> anchor the interleaved
+arrangement is in fact the strict maximiser of <code class="language-math math-inline">\Phi_q</code> among all five
+arrangements with <code class="language-math math-inline">A = 5</code>, <code class="language-math math-inline">Z = 1</code>; this is read off the sweep described
+below and is not part of the proposition.</p>
 <p>The eigenvalue relation <code class="language-math math-inline">\lambda_+\lambda_- = -1</code> for the transfer
 matrix survives; the ordering claim does not.</p>
 <h2>Status of the three rules</h2>
@@ -152,15 +159,24 @@ inside the product <code class="language-math math-inline">c_+c_-</code>:</p>
   \qquad
   4\,c_+c_- = \frac{4q\,(q - z)(qz + 1)}{(q^2 + 1)^2},</code></pre>
 <p>the fourth power being the mixed proton–neutron eigenfactor, which carries
-no <code class="language-math math-inline">z</code>.  For <code class="language-math math-inline">q > 1</code> every other factor is positive, so the counterexample
-holds exactly when <code class="language-math math-inline">-q^{-1} &#x3C; z &#x3C; q</code> — the Markov parameter strictly
-between the two eigenvalues.  The canonical Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code> lies in that window for every <code class="language-math math-inline">q > 1</code> (since <code class="language-math math-inline">-q^{-1} &#x3C; 0 &#x3C; q^3/(q^2+1) &#x3C; q</code>), so the refutation is a fact about the readout across the entire admissible interval <code class="language-math math-inline">(-q^{-1}, q)</code> rather than an artefact of a particular parameter choice; it degenerates to equality only
-at <code class="language-math math-inline">q = 1</code>, where the deformation switches off, which is why it holds on a
-whole interval rather than at a single anchor.</p>
+no <code class="language-math math-inline">z</code>.  For <code class="language-math math-inline">q > 1</code> every other factor is positive, so the signed gap is
+positive exactly when <code class="language-math math-inline">-q^{-1} &#x3C; z &#x3C; q</code> — the Markov parameter strictly
+between the two eigenvalues.  Since <code class="language-math math-inline">\Phi_q</code> compares absolute values,
+the signed gap becomes the counterexample wherever the sorted
+position-<code class="language-math math-inline">1</code> readout is also non-negative; near <code class="language-math math-inline">z = -q^{-1}</code> that
+readout is negative and the comparison can fail (at <code class="language-math math-inline">q = 11/10</code>, <code class="language-math math-inline">z = 0</code>,
+for instance).  The canonical Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code> lies in
+the window for every <code class="language-math math-inline">q > 1</code> (since <code class="language-math math-inline">-q^{-1} &#x3C; 0 &#x3C; q^3/(q^2+1) &#x3C; q</code>), and
+its sorted position-<code class="language-math math-inline">1</code> readout is non-negative for <code class="language-math math-inline">1 &#x3C; q \le 6/5</code>.  The
+gap degenerates to equality only at <code class="language-math math-inline">q = 1</code>, where the deformation
+switches off, which is why the inequality holds on a whole interval rather
+than at a single anchor.</p>
 <h2>Scope</h2>
 <p>The <code class="language-math math-inline">A \geq 4</code> refutation is a structural exclusion: an explicit
-arrangement with strictly smaller <code class="language-math math-inline">\Phi_q</code>, proved for an interval of <code class="language-math math-inline">q</code>
-containing the anchor and for every Markov parameter in the window above.
+arrangement with strictly smaller <code class="language-math math-inline">\Phi_q</code>, proved for <code class="language-math math-inline">1 &#x3C; q \le 6/5</code> at
+the canonical Markov parameter and, more generally, for every Markov
+parameter in the window above at which the sorted position-<code class="language-math math-inline">1</code> readout is
+non-negative.
 The description of the actual minimising family
 is empirical, covering <code class="language-math math-inline">A \leq 16</code> only, and no claim is made beyond that
 range.  Which ordering the mass and binding computations should use is a

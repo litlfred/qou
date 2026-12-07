@@ -61,7 +61,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-hecke-1d-irrep-closed-form-character</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:hecke-1d-irrep-closed-form-character">en/quantum-observable-universe/#prf:hecke-1d-irrep-closed-form-character</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Universal closed form for 1-d Hecke irrep characters.</strong> A 1-dimensional irrep <code class="language-math math-inline">V_\lambda</code> of <code class="language-math math-inline">H_n(q)</code> is determined by the
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Universal closed form for 1-d Hecke irrep characters.</strong> On a one-dimensional representation every generator acts by the same scalar, and the quadratic relation leaves only two possible scalars. A braid word then acts by the product of the scalars of its letters, so the character depends only on how many letters of each crossing type occur, counted with sign.</p>
+<p>A 1-dimensional irrep <code class="language-math math-inline">V_\lambda</code> of <code class="language-math math-inline">H_n(q)</code> is determined by the
 generator-image scalar <code class="language-math math-inline">\rho_\lambda(\sigma_i) = \lambda_\sigma</code>,
 which by the Iwahori-Hecke relation
 <code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code> must satisfy
@@ -90,10 +91,8 @@ trivial and sign 1-d irreps respectively (per the
 <pre><code class="language-math math-display">  \chi^{(n)}_q(\beta) \;=\; q^{w(\beta)} \cdot \bigl(\tfrac{[2]_q}{2}\bigr)^{m(\beta)}.</code></pre>
 <p>Similarly <code class="language-math math-inline">\lambda_\sigma = -q^{-1}</code> gives <code class="language-math math-inline">-q^{-1} - h/2 = -[2]_q/2</code>, so</p>
 <pre><code class="language-math math-display">  \chi^{(1^n)}_q(\beta) \;=\; (-q^{-1})^{w(\beta)} \cdot \bigl(-\tfrac{[2]_q}{2}\bigr)^{m(\beta)}.</code></pre>
-<p>The formulas hold for every <code class="language-math math-inline">n</code> because the 1-d Hecke irreps' generator
-eigenvalues <code class="language-math math-inline">\pm q^{\pm 1}</code> are <em>aether-derived</em> — they come from the
-Hecke quadratic relation, not from any <code class="language-math math-inline">n</code>-specific representation
-combinatorics.</p>
+<p>The formulas hold for every <code class="language-math math-inline">n</code> because the generator scalars <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>
+come from the quadratic relation alone, which is the same at every <code class="language-math math-inline">n</code>.</p>
 <h2>Role in the τ_M decomposition</h2>
 <p>The full Markov trace at any <code class="language-math math-inline">n</code> decomposes as</p>
 <pre><code class="language-math math-display">  \mathrm{tr}_M(\beta)
@@ -104,24 +103,18 @@ combinatorics.</p>
      y_\lambda \cdot \chi^\lambda_q(\beta)
    \;+\;
    y_{(1^n)} \cdot \chi^{(1^n)}_q(\beta),</code></pre>
-<p>where the <strong>1-d backbone</strong>
-(<code class="language-math math-inline">y_{(n)} \chi^{(n)} + y_{(1^n)} \chi^{(1^n)}</code>) is fully closed-form
-aether-derivable for any <code class="language-math math-inline">n</code> via the formulas above, and the
+<p>where the one-dimensional part
+<code class="language-math math-inline">y_{(n)} \chi^{(n)} + y_{(1^n)} \chi^{(1^n)}</code> is given in closed form for any <code class="language-math math-inline">n</code> by the formulas above, and the
 <code class="language-math math-inline">\dim \geq 2</code> middle terms require the Hoefsmit seminormal matrix
 characters (per the <a href="../../../../../en/quantum-observable-universe/#prop:hecke-branching-trace-decomposition">Hecke branching trace decomposition</a>).</p>
 <h2>Recursion to higher <code class="language-math math-inline">n</code></h2>
 <p>For <code class="language-math math-inline">n \geq 4</code> the trivial and sign irreps remain 1-dimensional with the
 same generator eigenvalues, so this closed form extends without
 modification to <code class="language-math math-inline">{}^{4}</code>He (<code class="language-math math-inline">H_{12}</code>), <code class="language-math math-inline">{}^{6}</code>Li (<code class="language-math math-inline">H_{18}</code>), and all heavier
-isotopes.  Higher-dimensional irreps grow combinatorially (per
-Robinson-Schensted), but their contribution to the 1-d backbone of
-<code class="language-math math-inline">\mathrm{tr}_M</code> is captured by exactly the same closed forms — only the
-<code class="language-math math-inline">y_\lambda</code> weights and the Hoefsmit matrices of the <code class="language-math math-inline">\dim \geq 2</code>
-blocks change with <code class="language-math math-inline">n</code>.</p>
-<p>The entire
-1-d slice of the Wedderburn decomposition of <code class="language-math math-inline">\mathrm{tr}_M</code> is therefore a finite
-closed-form expression in <code class="language-math math-inline">(q, w, m)</code>, with <strong>no <code class="language-math math-inline">n</code>-dependence in
-the formula</strong> beyond the choice of trivial-vs-sign irrep. <code class="language-math math-inline">\blacksquare</code></p>
+isotopes. The higher-dimensional irreducibles grow in number and size with <code class="language-math math-inline">n</code>,
+but they do not enter the one-dimensional part of <code class="language-math math-inline">\mathrm{tr}_M</code>; what changes
+with <code class="language-math math-inline">n</code> is only the weights <code class="language-math math-inline">y_\lambda</code> and the seminormal matrices of the
+blocks of dimension at least <code class="language-math math-inline">2</code>. <code class="language-math math-inline">\blacksquare</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

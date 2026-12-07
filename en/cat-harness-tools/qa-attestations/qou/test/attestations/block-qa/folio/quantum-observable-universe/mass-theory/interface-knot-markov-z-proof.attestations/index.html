@@ -808,6 +808,40 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;\&quot;Max rel. err. across all 4 atoms: ~10^{-15} -- **exact at f64 precision**.\&quot; Agreement at 1e-15 in float64 is the FLOOR of the arithmetic, not evidence about the mathematics, and AGENTS.md forbids reporting such agreement as \&quot;exact\&quot; in as many words. Reinforced by \&quot;equals the Markov parameter z exactly\&quot; in the title and \&quot;factor z exactly\&quot; / \&quot;factor z - h exactly\&quot; in the structural reading.&quot;,
       &quot;notes&quot;: &quot;NOT fixed (the phrase is a precision claim, not prose). Proposed fix: \&quot;Max rel. err. across all 4 atoms: ~1e-15, which is the resolution floor of the float64 arithmetic used and cannot distinguish exact agreement from a discrepancy below that scale.\&quot; The identity itself IS exact as an algebraic consequence of the Markov axiom, so the theorem survives; only the numerical wording overclaims.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7c75c37abfd3&quot;,
+        &quot;ts&quot;: &quot;fd5ebd3e3948&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:narrative-proofs-B-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-07&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T14:30:14.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;410e3de5e24b63491da826b444b39400fb72567c&quot;,
+      &quot;evidence&quot;: &quot;&#39;exact at f64 precision&#39; is gone; &#39;exactly&#39; intensifiers, &#39;manifestly&#39;, &#39;literal rather than descriptive&#39;, &#39;the entire obstruction&#39;, bolded &#39;exists&#39;/&#39;iff&#39;/&#39;tilted&#39; and &#39;not phenomenologically fit&#39; removed or replaced by plain statements.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7c75c37abfd3&quot;,
+        &quot;ts&quot;: &quot;1931f12d7e7f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:narrative-proofs-B-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-07&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T15:46:51.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2f4b88be8b2ac6cd3535ca191d5c6353c142746d&quot;,
+      &quot;evidence&quot;: &quot;re-stamped after removing construction-history notes&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [
@@ -827,6 +861,40 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;The section heading \&quot;### categorical verification (4 atoms, exact representation Rust kernel)\&quot; does not parse -- \&quot;exact representation Rust kernel\&quot; is a four-noun chain with no head, and the lower-case \&quot;categorical\&quot; reads as a substituted token. The body then says \&quot;Computed via **the canonical formalism** using pyhecke_native\&quot;, where a script name plainly belonged.&quot;,
       &quot;notes&quot;: &quot;NOT fixed (the original tokens cannot be recovered from context). Proposed fix: \&quot;### Numerical verification (4 atoms, exact-arithmetic Rust kernel)\&quot; and name the producing script in place of \&quot;the canonical formalism\&quot;. SEPARATE FINDINGS, all recomputed at 25 dps against the proton pin q_0 = 1.1099785827513808 (h = 0.2090602988). (1) CONVENTION C, LOAD-BEARING, THE WHOLE TABLE. The closing display states z = 1/(q^{1/2} + q^{-1/2}), an excised convention-C spelling; z_C = 0.4993203342 while canonical z_D = q^3/(q^2+1) = 0.6126880371. Every row of the verification table reproduces z_C and only z_C: D z = 0.49932033 (C) vs 0.61268804 (D); T z(z-h) = 0.14493274 (C) vs 0.24729789 (D); 3He z^2 = 0.24932080 (C) vs 0.37538663 (D); 4He z^2(z-h) = 0.07236786 (C) vs 0.15151646 (D). The table matches the block to all eight quoted digits under C and is off by 23% to 110% under D, so this is not a cosmetic z-substitution -- the \&quot;verification\&quot; does not survive the canonical convention and must be re-derived. (2) SWEEP DAMAGE, DELETED TOKEN: \&quot;This locks &#39;s interface-knot factorisation as *derivation-grade*\&quot; -- a possessive with nothing in front of it. (3) The Markov axiom is overstated: the display asserts tr_M(alpha sigma_g) = z tr_M(alpha) \&quot;for all alpha in H_n(q)\&quot; for a GENERIC interface generator sigma_g, whereas the axiom holds for the topmost generator with alpha in the subalgebra below it. The prose aside (\&quot;each one is topmost relative to the constituent sub-braid below it\&quot;) is the real hypothesis and belongs in the displayed statement. (4) VERIFIED CORRECT: the skein sigma^{-1} = sigma - h follows from sigma^2 = h sigma + 1; sigma_bar = (sigma + sigma^{-1})/2 = sigma - h/2 is right; and the per-atom interface census is consistent with the producer -- gens sigma_3, sigma_6, sigma_9 are the 1-based rendering of the 0-based \&quot;gen 3k+2\&quot; in mass_at_3A_proper.atom_braid_word_3A, matching prop:he4-two-row-dominance (\&quot;pp at gen 2, pn at gen 5, nn at gen 8\&quot;), and the p/n compositions of D, T, 3He and 4He are all correct.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7c75c37abfd3&quot;,
+        &quot;ts&quot;: &quot;fd5ebd3e3948&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:narrative-proofs-B-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-07&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T14:30:14.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;410e3de5e24b63491da826b444b39400fb72567c&quot;,
+      &quot;evidence&quot;: &quot;The &#39;categorical verification (4 atoms, exact representation Rust kernel)&#39; heading and &#39;the canonical formalism using pyhecke_native&#39; sentence are gone; census bullets and structural reading now read aloud (em-dashes replaced). Opening paragraph states the block-multiplicativity idea.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7c75c37abfd3&quot;,
+        &quot;ts&quot;: &quot;1931f12d7e7f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:narrative-proofs-B-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-07&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T15:46:51.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2f4b88be8b2ac6cd3535ca191d5c6353c142746d&quot;,
+      &quot;evidence&quot;: &quot;re-stamped after removing construction-history notes&quot;
     }
   ]
 }</pre></dd>

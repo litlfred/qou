@@ -61,11 +61,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-eigenvalue-product-expansion</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:eigenvalue-product-expansion">en/quantum-observable-universe/#prf:eigenvalue-product-expansion</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Eigenvalue product expansion of the nuclear braid Markov trace.</strong> The nuclear braid has three types of pairwise crossings.  In the
-Hoefsmit seminormal basis
-(<a href="../../../../../en/quantum-observable-universe/#prop:hoefsmit-seminormal-form">Hoefsmit seminormal form</a>),
-each crossing <code class="language-math math-inline">c \cdot T_g + d \cdot I</code> on the diagonal generator
-<code class="language-math math-inline">T_1 = \mathrm{diag}(q, -q^{-1})</code> contributes eigenvalues:</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Eigenvalue product expansion of the nuclear braid Markov trace.</strong> The symmetric channel product is a product of one eigenvalue per crossing, and there are only three kinds of crossing. So <code class="language-math math-inline">\Lambda_{\mathrm{sym}}</code> is a monomial in three eigenvalues whose exponents are the crossing counts, and the logarithmic expansion is the algebra of rewriting those counts in terms of <code class="language-math math-inline">A</code> and <code class="language-math math-inline">T</code>.</p>
+<p><strong>Eigenvalues per crossing.</strong> In the Hoefsmit seminormal basis (<a href="../../../../../en/quantum-observable-universe/#prop:hoefsmit-seminormal-form">Hoefsmit seminormal form</a>) the generator is diagonal, <code class="language-math math-inline">T_1 = \mathrm{diag}(q, -q^{-1})</code>, so a crossing of the form <code class="language-math math-inline">c\,T_1 + d\,I</code> has symmetric eigenvalue <code class="language-math math-inline">cq + d</code> and antisymmetric eigenvalue <code class="language-math math-inline">-cq^{-1} + d</code>:</p>
 <table>
 <thead>
 <tr>
@@ -96,48 +93,25 @@ each crossing <code class="language-math math-inline">c \cdot T_g + d \cdot I</c
 </tr>
 </tbody>
 </table>
-<p>The pn row uses <code class="language-math math-inline">d = -h/2</code>, the <code class="language-math math-inline">\delta = 0</code> convention. Under the
-colour-tube-weighted interface factor <code class="language-math math-inline">d = -h(1/2 - \delta/4)</code>, with
-<code class="language-math math-inline">\delta</code> the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> flavour split of
-<a href="../../../../../en/quantum-observable-universe/#conj:flavor-split-aether-mass">the aether flavor split conjecture</a>, <em>both</em> pn
-eigenvalues shift by the same <code class="language-math math-inline">+h\delta/4</code>:</p>
-<pre><code class="language-math math-display">  \lambda_{\mathrm{sym}} = \frac{[2]}{2} + \frac{h\delta}{4},
-  \qquad
-  \lambda_{\mathrm{anti}} = -\frac{[2]}{2} + \frac{h\delta}{4},
-  \qquad
-  \lambda_{\mathrm{sym}} + \lambda_{\mathrm{anti}}
-    = \frac{h\delta}{2}
-    = \frac{(q-1)^4 (q+1)^2 (q^2+1)}{6 q^5}.</code></pre>
-<p>So the exact antisymmetry <code class="language-math math-inline">\lambda_{\mathrm{anti}} = -\lambda_{\mathrm{sym}}</code>
-is a property of <code class="language-math math-inline">\delta = 0</code>, not of the pn crossing as such, and the
-factorisation of <code class="language-math math-inline">\Lambda_{\mathrm{sym}}</code> below as a power of <code class="language-math math-inline">[2]/2</code> is
-conditional on that convention.</p>
-<p>The symmetric channel product over all crossings on <code class="language-math math-inline">T_1</code>:</p>
+<p>The nn row is the quadratic relation <code class="language-math math-inline">\sigma^{-1} = \sigma - h</code> with <code class="language-math math-inline">h = q - q^{-1}</code>. The pn row takes the mixed crossing halfway between, <code class="language-math math-inline">d = -h/2</code>; this is the <code class="language-math math-inline">\delta = 0</code> case of the colour-tube interface factor <code class="language-math math-inline">d = -h(1/2 - \delta/4)</code>, and the proof is stated for that case. For <code class="language-math math-inline">\delta \neq 0</code> both pn eigenvalues shift by <code class="language-math math-inline">h\delta/4</code>, the pn factor is no longer <code class="language-math math-inline">[2]/2</code>, and the closed form below changes accordingly.</p>
+<p><strong>The product.</strong> Multiplying one symmetric eigenvalue per crossing,</p>
 <pre><code class="language-math math-display">  \Lambda_{\mathrm{sym}}
   = q^{n_{\mathrm{pp}}} \cdot (q^{-1})^{n_{\mathrm{nn}}}
     \cdot ([2]/2)^{n_{\mathrm{pn}}}
   = q^{n_{\mathrm{pp}} - n_{\mathrm{nn}}}
-    \cdot ([2]/2)^{n_{\mathrm{pn}}}</code></pre>
-<p>The crossing counts are:
-<code class="language-math math-inline">n_{\mathrm{pp}} = Z(Z{-}1)/2</code>,
-<code class="language-math math-inline">n_{\mathrm{nn}} = N(N{-}1)/2</code>,
-<code class="language-math math-inline">n_{\mathrm{pn}} = ZN</code>.</p>
-<p>The exponent simplifies:</p>
+    \cdot ([2]/2)^{n_{\mathrm{pn}}}.</code></pre>
+<p>Every pair of nucleons crosses once, so <code class="language-math math-inline">n_{\mathrm{pp}} = Z(Z{-}1)/2</code>, <code class="language-math math-inline">n_{\mathrm{nn}} = N(N{-}1)/2</code> and <code class="language-math math-inline">n_{\mathrm{pn}} = ZN</code>. The pp and nn crossings enter with opposite powers of <code class="language-math math-inline">q</code>, so only their difference matters:</p>
 <pre><code class="language-math math-display">  n_{\mathrm{pp}} - n_{\mathrm{nn}}
-  = \frac{Z(Z{-}1) - N(N{-}1)}{2}
+  = \frac{Z^2 - N^2 - (Z - N)}{2}
   = \frac{(Z{-}N)(Z{+}N{-}1)}{2}
-  = T \cdot (A - 1)</code></pre>
-<p>where <code class="language-math math-inline">T = (Z - N)/2</code> (signed isospin).</p>
-<p>Taking the logarithm and substituting <code class="language-math math-inline">Z = A/2 + T</code>, <code class="language-math math-inline">N = A/2 - T</code>:</p>
+  = T \cdot (A - 1),</code></pre>
+<p>with the signed <code class="language-math math-inline">T = (Z - N)/2</code>. This gives the first display of the statement.</p>
+<p><strong>The expansion.</strong> For <code class="language-math math-inline">q > 0</code> both factors are positive, so <code class="language-math math-inline">\ln|\Lambda_{\mathrm{sym}}| = \ell \cdot T(A - 1) + \ell_2 \cdot ZN</code>. Substituting <code class="language-math math-inline">Z = A/2 + T</code> and <code class="language-math math-inline">N = A/2 - T</code> gives <code class="language-math math-inline">ZN = A^2/4 - T^2</code>, and expanding,</p>
 <pre><code class="language-math math-display">  \ln|\Lambda_{\mathrm{sym}}|
-  = \ell \cdot T(A - 1) +
-  \ell_2 \cdot (A^2/4 - T^2)</code></pre>
-<p>Since <code class="language-math math-inline">ZN = (A/2 + T)(A/2 - T) = A^2/4 - T^2</code>, expanding gives</p>
-<pre><code class="language-math math-display">  \ln|\Lambda_{\mathrm{sym}}|
-  = \ell_2 \cdot \frac{A^2}{4} + \ell \cdot T \cdot A - \ell \cdot T - \ell_2 \cdot T^2,</code></pre>
-<p>the four terms of the statement. <code class="language-math math-inline">\square</code></p>
+  = \ell_2 \cdot \frac{A^2}{4} + \ell \cdot T \cdot A - \ell \cdot T - \ell_2 \cdot T^2.</code></pre>
+<p>The sign of <code class="language-math math-inline">T</code> matters: the term <code class="language-math math-inline">\ell\,T(A-1)</code> records whether pp or nn crossings are in excess, so replacing <code class="language-math math-inline">T</code> by <code class="language-math math-inline">|T|</code> would give the wrong answer whenever <code class="language-math math-inline">N > Z</code>. <code class="language-math math-inline">\square</code></p>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/eigenvalue-product-expansion-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/eigenvalue-product-expansion-proof.md</a>.</p>

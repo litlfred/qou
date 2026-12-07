@@ -77,14 +77,15 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-molecular-bond-binding-from-trefoil-insertion</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:molecular-bond-binding-from-trefoil-insertion">en/quantum-observable-universe/#prop:molecular-bond-binding-from-trefoil-insertion</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Molecular bond binding energy from inverse-trefoil insertion.</strong> <em>A <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-covalent-bond-types">covalent bond</a> functions categorically as an inverse trefoil <code class="language-math math-inline">T^{-1}</code> inserted between two atomic braids <code class="language-math math-inline">\mathcal{A}</code> and <code class="language-math math-inline">\mathcal{B}</code>. The molecular binding energy scales via the per-channel volume shifts:</em></p>
-<pre><code class="language-math math-display">  E_{\mathrm{bond}}
+<p><span class="fa-block-kind">Proposition</span> <strong>Molecular bond binding energy from inverse-trefoil insertion.</strong> <em>Model a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-covalent-bond-types">covalent bond</a> of order <code class="language-math math-inline">n \ge 1</code> as <code class="language-math math-inline">n</code> inverse trefoils <code class="language-math math-inline">T^{-1}</code> inserted between two atomic braids <code class="language-math math-inline">\mathcal{A}</code> and <code class="language-math math-inline">\mathcal{B}</code>. Let <code class="language-math math-inline">W_{\mathrm{sym}}, W_{\mathrm{std}}, W_{\mathrm{alt}}</code> be the Wedderburn weights of <a href="../../../../../en/quantum-observable-universe/#prop:confined-knot-binding">confined-knot binding</a>, let <code class="language-math math-inline">E_{\mathrm{mol}}</code> be a fixed energy scale, and let <code class="language-math math-inline">\Delta\Phi^{(n)}_\lambda</code> be the per-channel volume shift that the <code class="language-math math-inline">n</code> insertions produce in the Wedderburn channel <code class="language-math math-inline">\lambda \in \{\mathrm{sym}, \mathrm{std}, \mathrm{alt}\}</code>, all in a commutative ring <code class="language-math math-inline">R</code>. Define the bond energy as the weighted channel sum</em></p>
+<pre><code class="language-math math-display">  E^{(n)}_{\mathrm{bond}}
   = \bigl(
-      W_{\mathrm{sym}} \cdot \Delta\Phi_{\mathrm{sym}}
-    + W_{\mathrm{std}} \cdot \Delta\Phi_{\mathrm{std}}
-    + W_{\mathrm{alt}} \cdot \Delta\Phi_{\mathrm{alt}}
-    \bigr) \times E_{\mathrm{mol}},</code></pre>
-<p><em>where <code class="language-math math-inline">E_{\mathrm{mol}} = m_e \alpha^2 / 2</code> supplies the Hartree energy scale. Double and triple bonds insert multiple inverse trefoils, driving the <code class="language-math math-inline">1 : 2 : 3</code> bond-energy scaling directly from the categorical multiplier.</em></p>
+      W_{\mathrm{sym}} \cdot \Delta\Phi^{(n)}_{\mathrm{sym}}
+    + W_{\mathrm{std}} \cdot \Delta\Phi^{(n)}_{\mathrm{std}}
+    + W_{\mathrm{alt}} \cdot \Delta\Phi^{(n)}_{\mathrm{alt}}
+    \bigr) \times E_{\mathrm{mol}}.</code></pre>
+<p><em>If each inserted inverse trefoil adds the same shift in every channel, <code class="language-math math-inline">\Delta\Phi^{(n)}_\lambda = n\,\Delta\Phi^{(1)}_\lambda</code> for each <code class="language-math math-inline">\lambda</code>, then <code class="language-math math-inline">E^{(n)}_{\mathrm{bond}} = n\,E^{(1)}_{\mathrm{bond}}</code>; in particular single, double and triple bonds have energies in the ratio <code class="language-math math-inline">1 : 2 : 3</code>.</em></p>
+<p>In physical units the scale is the Hartree energy, <code class="language-math math-inline">E_{\mathrm{mol}} = m_e \alpha^2 / 2</code>. Additivity of the shift is automatic in the two one-dimensional channels when the shift is a logarithm of the channel scalar; in the two-dimensional standard channel it is the content of the hypothesis.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 

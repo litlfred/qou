@@ -61,17 +61,28 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-q-beta-c-k-leading-bias-correction-identity</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:q-beta-c-k-leading-bias-correction-identity">en/quantum-observable-universe/#prf:q-beta-c-k-leading-bias-correction-identity</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Leading-bias correction identity for joint-fit extraction of the <code class="language-math math-inline">c_k</code> ladder.</strong> <em>(One-line ring identity.)</em></p>
-<p>Substitute the bias hypothesis for both <code class="language-math math-inline">\hat c_k</code> and <code class="language-math math-inline">\hat c_{k+1}</code>:</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Leading-bias correction identity for joint-fit extraction of the <code class="language-math math-inline">c_k</code> ladder.</strong> The leading bias of <code class="language-math math-inline">\hat c_k</code> is <code class="language-math math-inline">c_{k+1}^{\mathrm{alg}}\,u_0</code>, which involves
+the next algebraic coefficient. That coefficient is not known, but its
+extracted value <code class="language-math math-inline">\hat c_{k+1}</code> is, and it differs from
+<code class="language-math math-inline">c_{k+1}^{\mathrm{alg}}</code> only by a term of order <code class="language-math math-inline">u_0</code>. Subtracting
+<code class="language-math math-inline">\hat c_{k+1}\,u_0</code> therefore removes the bias up to an error of order
+<code class="language-math math-inline">u_0 \cdot u_0</code>. The computation makes this exact.</p>
+<p>Write the bias hypothesis, <code class="language-math math-inline">\hat c_j = c_j^{\mathrm{alg}} + c_{j+1}^{\mathrm{alg}}\,u_0</code>,
+for <code class="language-math math-inline">j = k</code> and for <code class="language-math math-inline">j = k+1</code>, and substitute both into the definition of
+the corrected value:</p>
 <pre><code class="language-math math-display">\hat c_k^{\mathrm{corr}}
-\;=\; \hat c_k - \hat c_{k+1} \cdot u_0
-\;=\; (c_k^{\mathrm{alg}} + c_{k+1}^{\mathrm{alg}} \cdot u_0)
-    - (c_{k+1}^{\mathrm{alg}} + c_{k+2}^{\mathrm{alg}} \cdot u_0) \cdot u_0</code></pre>
-<pre><code class="language-math math-display">\;=\; c_k^{\mathrm{alg}} + c_{k+1}^{\mathrm{alg}} \cdot u_0
-    - c_{k+1}^{\mathrm{alg}} \cdot u_0 - c_{k+2}^{\mathrm{alg}} \cdot u_0^2
-\;=\; c_k^{\mathrm{alg}} - c_{k+2}^{\mathrm{alg}} \cdot u_0^2.</code></pre>
-<p>The cross-talk at order <code class="language-math math-inline">u_0^2</code> remains; modulo <code class="language-math math-inline">u_0^2</code>, the
-bias-corrected value equals <code class="language-math math-inline">c_k^{\mathrm{alg}}</code>. <code class="language-math math-inline">\blacksquare</code></p>
+\;=\; \hat c_k - \hat c_{k+1}\,u_0
+\;=\; \bigl(c_k^{\mathrm{alg}} + c_{k+1}^{\mathrm{alg}}\,u_0\bigr)
+    - \bigl(c_{k+1}^{\mathrm{alg}} + c_{k+2}^{\mathrm{alg}}\,u_0\bigr)\,u_0 .</code></pre>
+<p>Expanding, the two terms <code class="language-math math-inline">\pm\,c_{k+1}^{\mathrm{alg}}\,u_0</code> cancel, which is
+the purpose of the correction, and what is left is</p>
+<pre><code class="language-math math-display">\hat c_k^{\mathrm{corr}} \;=\; c_k^{\mathrm{alg}} - c_{k+2}^{\mathrm{alg}}\,u_0^2 .</code></pre>
+<p>The remainder is the bias of <code class="language-math math-inline">\hat c_{k+1}</code> carried along by the factor
+<code class="language-math math-inline">u_0</code>, so it is of order <code class="language-math math-inline">u_0^2</code>, and
+<code class="language-math math-inline">\hat c_k^{\mathrm{corr}} = c_k^{\mathrm{alg}} + O(u_0^2)</code>. Only ring
+operations are used, so the identity holds for any value of <code class="language-math math-inline">u_0</code> in any
+commutative ring; no extracted number enters the argument.
+<code class="language-math math-inline">\blacksquare</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

@@ -61,55 +61,58 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-figure-eight-branching-rule</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:figure-eight-branching-rule">en/quantum-observable-universe/#prf:figure-eight-branching-rule</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Figure-eight character from Young's lattice branching multiplicities.</strong> The figure-eight braid <code class="language-math math-inline">4_1</code> lives in <code class="language-math math-inline">H_3(R, q)</code> (three strands).  Its
-character in an irreducible representation <code class="language-math math-inline">\rho_\lambda</code> of <code class="language-math math-inline">H_k(R, q)</code>
-with <code class="language-math math-inline">k \geq 3</code> factors through the restriction <code class="language-math math-inline">H_k(R, q) \downarrow H_3(R, q)</code>:</p>
-<pre><code class="language-math math-display">  \chi(4_1, \lambda)
-  = \sum_{\mu \,\vdash\, 3} f^{\lambda/\mu} \cdot \chi(4_1, \mu)</code></pre>
-<p>where <code class="language-math math-inline">f^{\lambda/\mu}</code> is the branching multiplicity --- the number of
-standard Young tableaux of skew shape <code class="language-math math-inline">\lambda/\mu</code>, counting the
-distinct ways to remove <code class="language-math math-inline">k - 3</code> cells from <code class="language-math math-inline">\lambda</code> along a
-saturated chain in Young's lattice to arrive at <code class="language-math math-inline">\mu</code>.</p>
-<p>The three partitions of <code class="language-math math-inline">3</code> contribute:</p>
-<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:figure-eight-branching-rule-table1-data">Table 1</a>.</p>
-<p>Substituting:</p>
-<pre><code class="language-math math-display">  \chi(4_1, \lambda)
-  = f^{\lambda/[3]} \cdot 1
-  + f^{\lambda/[2{,}1]} \cdot (-1 - h^2)
-  + f^{\lambda/[1^3]} \cdot 1</code></pre>
-<p>Collecting the constant and <code class="language-math math-inline">h^2</code> terms gives the result.</p>
-<p><strong>Combinatorial structure of <code class="language-math math-inline">b_\lambda</code>.</strong>
-Since <code class="language-math math-inline">b_\lambda = -f^{\lambda/[2{,}1]}</code> is always non-positive, and
-<code class="language-math math-inline">f^{\lambda/[2{,}1]} = 0</code> if and only if <code class="language-math math-inline">\lambda</code> does not contain the
-Young diagram of <code class="language-math math-inline">[2{,}1]</code> (i.e. <code class="language-math math-inline">\lambda</code> is a single row <code class="language-math math-inline">[k]</code> or
-a single column <code class="language-math math-inline">[1^k]</code>), the <code class="language-math math-inline">q</code>-deformation correction vanishes
-precisely for the trivial and sign representations.</p>
-<p>For the dominant partitions at each level:</p>
-<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:figure-eight-branching-rule-table2-data">Table 2</a>.</p>
-<p>The BW scaling of each partition is determined by:</p>
-<ol>
-<li>
-<p><strong>Content sum</strong> <code class="language-math math-inline">c(\lambda) = \sum_{(i,j) \in \lambda} (j - i)</code>:
-positive <code class="language-math math-inline">\to</code> <code class="language-math math-inline">A</code>-dominated (volume/surface), negative <code class="language-math math-inline">\to</code> <code class="language-math math-inline">Z/N</code>-dominated
-(Coulomb/exchange), zero <code class="language-math math-inline">\to</code> isospin-sensitive (Wigner/hook).</p>
-</li>
-<li>
-<p><strong>Self-conjugacy</strong> (<code class="language-math math-inline">\lambda = \lambda'</code>):
-self-conjugate partitions contribute isospin Casimir terms
-(<code class="language-math math-inline">T(T+1)/A</code>, <code class="language-math math-inline">T(T+1)(T+2)/A^2</code>, etc.).</p>
-</li>
-<li>
-<p><strong>Conjugate pairing</strong> (<code class="language-math math-inline">\{\lambda, \lambda'\}</code> with <code class="language-math math-inline">\lambda \neq \lambda'</code>):
-the sum <code class="language-math math-inline">\lambda \oplus \lambda'</code> gives charge-symmetric corrections
-(form factor, pn correlation).</p>
-</li>
-<li>
-<p><strong>Hook partitions</strong> (<code class="language-math math-inline">[k-r, 1^r]</code>):
-the <code class="language-math math-inline">H_3 \hookrightarrow H_k</code> branching multiplicity determines
-shell effects via the nuclear magic numbers.
-<code class="language-math math-inline">\square</code></p>
-</li>
-</ol>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Figure-eight character from Young's lattice branching multiplicities.</strong> The braid word <code class="language-math math-inline">w = (\sigma_0\sigma_1^{-1})^2</code> uses only the first two
+generators, so it lies in the subalgebra <code class="language-math math-inline">H_3(R, q)</code> of <code class="language-math math-inline">H_k(R, q)</code>. Its
+trace in any representation of <code class="language-math math-inline">H_k</code> therefore sees only how that
+representation restricts to <code class="language-math math-inline">H_3</code>. The proof has two parts: the branching
+rule says how <code class="language-math math-inline">\rho_\lambda</code> restricts, and three small character values
+finish the computation.</p>
+<p><strong>Restriction.</strong> In the <a href="../../../../../en/quantum-observable-universe/#prop:hoefsmit-seminormal-form">seminormal form</a>,
+<code class="language-math math-inline">\rho_\lambda</code> has a basis indexed by standard Young tableaux <code class="language-math math-inline">T</code> of shape
+<code class="language-math math-inline">\lambda</code>, and <code class="language-math math-inline">\sigma_0, \sigma_1</code> act on <code class="language-math math-inline">T</code> through the positions of the
+entries <code class="language-math math-inline">1, 2, 3</code> only. Group the tableaux by the shape <code class="language-math math-inline">\mu \vdash 3</code>
+occupied by these three entries. Each group is stable under
+<code class="language-math math-inline">\sigma_0, \sigma_1</code>, and on it they act as on <code class="language-math math-inline">\rho_\mu</code>, once for each way
+of filling the remaining cells <code class="language-math math-inline">\lambda/\mu</code> with <code class="language-math math-inline">4, \dots, k</code>. The number
+of such fillings is <code class="language-math math-inline">f^{\lambda/\mu}</code>. Since <code class="language-math math-inline">q > 1</code> is not a root of unity,
+the algebras are semisimple and</p>
+<pre><code class="language-math math-display">  \rho_\lambda\big|_{H_3(R, q)} \;\cong\; \bigoplus_{\mu \vdash 3} \rho_\mu^{\oplus f^{\lambda/\mu}},
+  \qquad
+  \chi(w, \lambda) = \sum_{\mu \vdash 3} f^{\lambda/\mu}\, \chi(w, \mu).</code></pre>
+<p><strong>The three characters of <code class="language-math math-inline">H_3</code></strong> (<a href="../../../../../en/quantum-observable-universe/#tbl:figure-eight-branching-rule-table1-data">Table 1</a>).
+On the one-dimensional representations each <code class="language-math math-inline">\sigma_i</code> acts by a scalar:
+by <code class="language-math math-inline">q</code> on <code class="language-math math-inline">[3]</code> and by <code class="language-math math-inline">-q^{-1}</code> on <code class="language-math math-inline">[1^3]</code>. In both cases the two
+positive and two negative letters of <code class="language-math math-inline">w</code> cancel, so
+<code class="language-math math-inline">\chi(w, [3]) = \chi(w, [1^3]) = 1</code>.</p>
+<p>On the two-dimensional representation <code class="language-math math-inline">[2,1]</code>, write <code class="language-math math-inline">x = \sigma_0\sigma_1^{-1}</code>,
+so that <code class="language-math math-inline">w = x^2</code>. For a <code class="language-math math-inline">2 \times 2</code> matrix the Cayley–Hamilton theorem gives
+<code class="language-math math-inline">\operatorname{tr}(x^2) = (\operatorname{tr} x)^2 - 2\det x</code>, so it suffices
+to find the trace and determinant of <code class="language-math math-inline">x</code>. Each <code class="language-math math-inline">\sigma_i</code> has eigenvalues
+<code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code> on <code class="language-math math-inline">[2,1]</code>, hence determinant <code class="language-math math-inline">-1</code> and trace <code class="language-math math-inline">h</code>; so
+<code class="language-math math-inline">\det x = (-1)(-1)^{-1} = 1</code>. For the trace, the Hecke relation
+<code class="language-math math-inline">\sigma_1^2 = h\sigma_1 + 1</code> gives <code class="language-math math-inline">\sigma_1^{-1} = \sigma_1 - h</code>, and therefore
+<code class="language-math math-inline">\operatorname{tr} x = \operatorname{tr}(\sigma_0\sigma_1) - h\operatorname{tr}\sigma_0</code>.
+In the seminormal basis <code class="language-math math-inline">\sigma_0 = \mathrm{diag}(q, -q^{-1})</code> and the diagonal
+of <code class="language-math math-inline">\sigma_1</code> is <code class="language-math math-inline">\bigl(-\tfrac{1}{q(q^2+1)}, \tfrac{q^3}{q^2+1}\bigr)</code>, so
+<code class="language-math math-inline">\operatorname{tr}(\sigma_0\sigma_1) = -\tfrac{1}{q^2+1} - \tfrac{q^2}{q^2+1} = -1</code>
+and <code class="language-math math-inline">\operatorname{tr} x = -1 - h^2</code>. Together,</p>
+<pre><code class="language-math math-display">  \chi(w, [2,1]) = (1 + h^2)^2 - 2 = h^4 + 2h^2 - 1 .</code></pre>
+<p><strong>Assembly.</strong> Substituting the three values into the branching sum,</p>
+<pre><code class="language-math math-display">  \chi(w, \lambda)
+  = f^{\lambda/[3]} + f^{\lambda/[1^3]} + f^{\lambda/[2,1]}\,(h^4 + 2h^2 - 1)
+  = a_\lambda + f^{\lambda/[2,1]}\,(2h^2 + h^4),</code></pre>
+<p>which is the stated formula. At <code class="language-math math-inline">q = 1</code> the correction vanishes with <code class="language-math math-inline">h</code>,
+and <code class="language-math math-inline">w</code> becomes the square of the 3-cycle <code class="language-math math-inline">s_0 s_1</code>, again a 3-cycle in
+<code class="language-math math-inline">S_3 \subset S_k</code>; this is why <code class="language-math math-inline">a_\lambda</code> is the classical character of a
+3-cycle.</p>
+<p><strong>Sign of <code class="language-math math-inline">b_\lambda</code>.</strong> Since <code class="language-math math-inline">b_\lambda = f^{\lambda/[2,1]}</code> is a count,
+it is <code class="language-math math-inline">\ge 0</code>. It vanishes exactly when no standard filling of
+<code class="language-math math-inline">\lambda/[2,1]</code> exists, that is, when <code class="language-math math-inline">\lambda</code> does not contain the
+diagram <code class="language-math math-inline">[2,1]</code>; for <code class="language-math math-inline">k \ge 3</code> this means <code class="language-math math-inline">\lambda = [k]</code> or
+<code class="language-math math-inline">\lambda = [1^k]</code>. So the <code class="language-math math-inline">q</code>-correction is absent precisely in the
+trivial and sign representations and present in every other one.
+<a href="../../../../../en/quantum-observable-universe/#tbl:figure-eight-branching-rule-table2-data">Table 2</a> lists
+<code class="language-math math-inline">f^{\lambda/[2,1]}</code> for small <code class="language-math math-inline">k</code>. <code class="language-math math-inline">\square</code></p>
 </div>
 
 </section>

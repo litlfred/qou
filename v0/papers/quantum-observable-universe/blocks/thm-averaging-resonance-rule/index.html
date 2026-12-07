@@ -81,8 +81,8 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  k_{\mathrm{res}}
   \;=\;
   \left\lfloor \frac{n_{\mathrm{total}}}{2} \right\rfloor
-  \;+\; \mathbb{1}_{\mathrm{wrap}}(n_{\mathrm{total}}).</code></pre>
-<p><em>The wrap indicator <code class="language-math math-inline">\mathbb{1}_{\mathrm{wrap}}</code> adds one when the half-fill cycle closes through the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> recipe's inter-nucleon interface. It is zero otherwise.</em></p>
+  \;+\; \mathbb{1}_{\mathrm{wrap}}(\beta).</code></pre>
+<p><em>The wrap indicator <code class="language-math math-inline">\mathbb{1}_{\mathrm{wrap}}</code> adds one when the half-fill cycle closes through the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> recipe's inter-nucleon interface. It is zero otherwise. It depends on the braid <code class="language-math math-inline">\beta</code>, not on <code class="language-math math-inline">n_{\mathrm{total}}</code> alone: the proton and tritium braids both have <code class="language-math math-inline">n_{\mathrm{total}} = 9</code>, with wrap <code class="language-math math-inline">1</code> and <code class="language-math math-inline">0</code> respectively.</em></p>
 <h2>Structural content</h2>
 <ol>
 <li><strong>Half-fill cyclicity.</strong> The projection <code class="language-math math-inline">P_{\mathrm{avg}}</code> restricts to the typed-<code class="language-math math-inline">\mathbf{B}_3</code> braid to isolate the half-fill rung in the Markov-trace expansion. Rung positions above the floor see their bar-averaged amplitudes cancel by the crossing-cyclicity dual. This uniquely determines <code class="language-math math-inline">k_{\mathrm{res}}</code> from <code class="language-math math-inline">n_{\mathrm{total}}</code>.</li>
@@ -91,7 +91,7 @@ addEventListener("DOMContentLoaded", () => {
 <h2>The <code class="language-math math-inline">k = 5</code> selection</h2>
 <p>For the proton typed-<code class="language-math math-inline">\mathbf{B}_3</code> braid (<code class="language-math math-inline">n_{\mathrm{total}} = 9</code>), the half-fill floor is <code class="language-math math-inline">4</code>. The inter-nucleon interface contributes <code class="language-math math-inline">+1</code>. Hence <code class="language-math math-inline">k_{\mathrm{res}} = 5</code>. This wrap-around contribution ensures the recipe is canonical.</p>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/averaging-resonance-rule.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/averaging-resonance-rule.md</a>.</p>

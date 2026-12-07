@@ -85,21 +85,30 @@ addEventListener("DOMContentLoaded", () => {
 <p><em>The dimensionless content
 of the deuteron binding magnitude is fixed by three exact identities:</em></p>
 <ol>
-<li><em>(<strong>fusion</strong>) <code class="language-math math-inline">[2]_v^2 = [3]_v + 1</code> — the quantum-dimension form of the
-spin coupling <code class="language-math math-inline">\tfrac12 \otimes \tfrac12 = 1 \oplus 0</code>;</em></li>
-<li><em>(<strong>the classical <code class="language-math math-inline">5</code></strong>) <code class="language-math math-inline">1 + [2]_v^2 = 5 + (v - v^{-1})^2</code>, so the total
+<li>
+<p><em>(<strong>fusion</strong>) <code class="language-math math-inline">[2]_v^2 = [3]_v + 1</code> — the quantum-dimension form of the
+spin coupling <code class="language-math math-inline">\tfrac12 \otimes \tfrac12 = 1 \oplus 0</code>;</em></p>
+</li>
+<li>
+<p><em>(<strong>the classical <code class="language-math math-inline">5</code></strong>) <code class="language-math math-inline">1 + [2]_v^2 = 5 + (v - v^{-1})^2</code>, so the total
 quantum dimension of the two-nucleon channel decomposition is <code class="language-math math-inline">5</code> at
-<code class="language-math math-inline">v = 1</code>;</em></li>
-<li><em>(<strong>criticality</strong>) for the exchange rate <code class="language-math math-inline">g</code> with
-<code class="language-math math-inline">g^2 = z^2/(1 + z^2)</code> and <code class="language-math math-inline">z = [2]_v^{-1}</code>, one has
-<code class="language-math math-inline">g^2\,(1 + [2]_v^2) = 1</code>: the bond magnitude sits exactly at the
-marginal-stability point <code class="language-math math-inline">\det(1 + g\,M) = 0</code>.</em></li>
+<code class="language-math math-inline">v = 1</code>;</em></p>
+</li>
+<li>
+<p><em>(<strong>criticality</strong>) for the exchange rate <code class="language-math math-inline">g</code> with
+<code class="language-math math-inline">g^2 = z^2/(1 + z^2)</code> and the bond slope <code class="language-math math-inline">z = [2]_v^{-1}</code>, one has
+<code class="language-math math-inline">g^2\,(1 + [2]_v^2) = 1</code>; equivalently, with the channel matrix</em></p>
+<pre><code class="language-math math-display">  M = \begin{pmatrix} 1 &#x26; [2]_v \\ [2]_v &#x26; -1 \end{pmatrix},</code></pre>
+<p><em>the bond magnitude sits exactly at the marginal-stability point
+<code class="language-math math-inline">\det(1 + g\,M) = 0</code>.</em></p>
+</li>
 </ol>
 <h2>Rigidity of the integer <code class="language-math math-inline">5</code></h2>
-<p>The bond factor <code class="language-math math-inline">z = 1/[2]_v</code> is the Ocneanu–Markov normalization of the
-Hecke trace <code class="language-math math-inline">\mathrm{tr}_M</code> (the same <code class="language-math math-inline">z</code> that
-<a href="../../../../../en/braids-and-knots/three-strand-color-winding-rigidity.md">Rigidity of the three-strand color winding</a>
-and the reeb-flow magnitude use), not a modeling parameter. The quantity
+<p>The bond slope <code class="language-math math-inline">z = 1/[2]_v</code> is fixed by the quantum dimension of the
+spin-<code class="language-math math-inline">\tfrac12</code> channel, not a modeling parameter. It is not the Markov
+parameter <code class="language-math math-inline">q^3/(q^2+1)</code> of the Hecke trace <code class="language-math math-inline">\mathrm{tr}_M</code> used elsewhere in
+this chapter; reading it as a Markov normalization of <code class="language-math math-inline">\mathrm{tr}_M</code> is an
+interpretation, not part of the proposition. The quantity
 <code class="language-math math-inline">1 + [2]_v^2</code> is the total quantum dimension of the two-nucleon channels
 <code class="language-math math-inline">\{V_0\ (\text{direct}),\ V_0 \oplus V_1\ (\text{fused})\}</code>; by the fusion
 identity it equals <code class="language-math math-inline">2 + [3]_v</code>, whose classical value is <code class="language-math math-inline">5</code>. So the "5" in

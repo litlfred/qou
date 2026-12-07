@@ -67,21 +67,20 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-habiro-residue-sum-equivalence</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:habiro-residue-sum-equivalence">en/quantum-observable-universe/#prf:habiro-residue-sum-equivalence</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Habiro / residue-sum equivalence (Mittag-Leffler form).</strong> The two constructions agree because they are two ways of writing out one rational
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Habiro / residue-sum equivalence (Mittag-Leffler form).</strong> <strong>Scope.</strong> The identification of the principal parts below with the stratum residues
+of <a href="../../../../../en/quantum-observable-universe/#prop:gb-residue-spectral-sum">the Gröbner–Shirshov residue spectral sum</a> in its
+formal reading, where they carry the quantum dilogarithm <code class="language-math math-inline">\Phi_q</code> and a formal Cauchy
+kernel, is not proved here; its <a href="../../../../../en/quantum-observable-universe/#conj:gs-archimedean-agreement-residue">proton instance</a>
+is a conjecture.</p>
+<p>The two constructions agree because they are two ways of writing out one rational
 function. The Markov trace of a fixed braid word is an element of <code class="language-math math-inline">\mathbb{Q}(u)</code>,
 <code class="language-math math-inline">u = q^{1/2}</code>. The Habiro side expands its numerator in the cyclotomic basis
 <code class="language-math math-inline">(u;u)_m</code>. The residue side splits the same function into its polynomial part and its
 principal parts at its poles. Both are exact identities in <code class="language-math math-inline">\mathbb{Q}(u)</code>, so they
-remain equal after evaluation at any <code class="language-math math-inline">u_0</code> that is not a pole. This proof covers the
-residue spectral sum in this Mittag-Leffler form, which is how it is evaluated in the
-numerical comparison. It does not cover the formal reading of
-<a href="../../../../../en/quantum-observable-universe/#prop:gb-residue-spectral-sum">the Gröbner–Shirshov residue spectral sum</a>, where the
-stratum residues carry the quantum dilogarithm <code class="language-math math-inline">\Phi_q</code> and a formal Cauchy kernel.
-Identifying those residues with the principal parts below is not proved here, and
-neither is the <a href="../../../../../en/quantum-observable-universe/#conj:gs-archimedean-agreement-residue">proton instance</a>.</p>
+remain equal after evaluation at any <code class="language-math math-inline">u_0</code> that is not a pole.</p>
 <p><strong>Step 1: the trace is a rational function with known poles.</strong> Fix <code class="language-math math-inline">T_w \in H_n(q)</code>.
 By <a href="../../../../../en/quantum-observable-universe/#prop:full-pole-structure-mass-trace">the pole structure of the mass trace</a>, which
-rests on Jones's description of the Markov trace <span class="cite" data-keys="jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>,
+rests on Jones's description of the Markov trace <span class="cite" data-keys="jones1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>,
 <code class="language-math math-inline">\mathrm{tr}_M(T_w)</code> is a polynomial of degree at most <code class="language-math math-inline">n-1</code> in
 <code class="language-math math-inline">z = q^3/(q^2+1)</code> with coefficients in <code class="language-math math-inline">\mathbb{Z}[h]</code>, <code class="language-math math-inline">h = q - q^{-1}</code>. Substituting
 <code class="language-math math-inline">q = u^2</code> and clearing denominators gives</p>
@@ -106,7 +105,7 @@ cyclotomic expansion <code class="language-math math-inline">\widetilde N = \sum
 polynomials, and the Habiro value
 <code class="language-math math-inline">\sum_m a_m(u_0)(u_0;u_0)_m / D(u_0)</code> is <code class="language-math math-inline">f_w(u_0)</code>. Reading the expansion in the Habiro
 ring adds nothing at this stage: <code class="language-math math-inline">\mathbb{Z}[u]</code> embeds in its Habiro completion
-<span class="cite" data-keys="habiro2004">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/habiro2004/">Habiro 2008</a>]</span>, and on the image of a polynomial the archimedean realization is
+<span class="cite" data-keys="habiro2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/habiro2004/">Habiro 2008</a>]</span>, and on the image of a polynomial the archimedean realization is
 evaluation.</p>
 <p><strong>Step 3: the residue side is the partial-fraction decomposition of the same
 function.</strong> The factors <code class="language-math math-inline">u^{e}</code> and <code class="language-math math-inline">(u^4+1)^{n-1}</code> are coprime in <code class="language-math math-inline">\mathbb{Q}[u]</code>.
