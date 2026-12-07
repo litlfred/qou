@@ -22,9 +22,9 @@ here with its transcendental constant replaced by a formal period from
   `ThetaAtlas.ThetaConnection`.
 * **Rogers (anchor A1, through `ζ(2)`).** The five-term and reflection symbols vanish
   (`DilogAtlas`); the only constant is `L(1)`, and its twin is `6 L(1) = ϖ²`
-  (`rogers_constant_twin`, the `m = 1` case below).
+  (`rogers_constant_twin`, from the `m = 1` case `zetaTwinDP_one` below).
 * **`ζ(2m)` (anchor A1).** `2·(2m)!·ζ_ϖ(2m) = (−1)^{m+1}·2^{2m}·B_{2m}·ϖ^{2m}`
-  (`zetaTwin`, `zetaTwin_spec`), divided-power form, no fraction. The anchor evaluation
+  (`zetaTwinDP`, `IsZetaTwin`), divided-power form: no factorial is inverted. The anchor evaluation
   `ϖ ↦ π` sends it to `riemannZeta (2m)`
   (`QOU.Transcendental.Bridges.Periods.ZetaIntegerFE`).
 
@@ -74,27 +74,39 @@ section Zeta
 
 variable {A : Type*} [CommRing A] [Algebra ℚ A]
 
-/-- The formal value `ζ_ϖ(2m) = (−1)^{m+1} 2^{2m−1} B_{2m} ϖ^{2m}/(2m)!`, `ϖ` the Tate
-period (standing for `π`). The division is by a rational number, inside `ℚ`. -/
-noncomputable def zetaTwin (ϖ : A) (m : ℕ) : A :=
-  algebraMap ℚ A ((-1) ^ (m + 1) * 2 ^ (2 * m) * bernoulli (2 * m) / (2 * (2 * m).factorial))
-    * ϖ ^ (2 * m)
+/-- The **divided-power twin of `ζ(2m)`**: `Z_ϖ(m) = (−1)^{m+1}·2^{2m}·B_{2m}·ϖ^{2m}`, the
+element that stands for `2·(2m)!·ζ(2m)`, with `ϖ` the Tate period (standing for `π`). No
+factorial is inverted: `ζ_ϖ(2m)` itself is any `z` with `2·(2m)!·z = Z_ϖ(m)`
+(`IsZetaTwin`), the `(2m)!`-multiplied form used throughout the divided-power layer. -/
+noncomputable def zetaTwinDP (ϖ : A) (m : ℕ) : A :=
+  algebraMap ℚ A ((-1) ^ (m + 1) * 2 ^ (2 * m) * bernoulli (2 * m)) * ϖ ^ (2 * m)
 
-/-- **Divided-power form:** `2·(2m)!·ζ_ϖ(2m) = (−1)^{m+1}·2^{2m}·B_{2m}·ϖ^{2m}`. -/
-theorem zetaTwin_spec (ϖ : A) (m : ℕ) :
-    2 * ((2 * m).factorial : A) * zetaTwin ϖ m =
-      algebraMap ℚ A ((-1) ^ (m + 1) * 2 ^ (2 * m) * bernoulli (2 * m)) * ϖ ^ (2 * m) := by
-  have hf : (2 * ((2 * m).factorial : ℚ)) ≠ 0 := by positivity
-  rw [zetaTwin, ← mul_assoc, show (2 * ((2 * m).factorial : A)) =
-    algebraMap ℚ A (2 * ((2 * m).factorial : ℚ)) by rw [map_mul, map_natCast, map_ofNat], ← map_mul, mul_div_cancel₀ _ hf]
+/-- `z` is a formal value of `ζ(2m)` at the period `ϖ`: `2·(2m)!·z = Z_ϖ(m)`. -/
+def IsZetaTwin (ϖ : A) (m : ℕ) (z : A) : Prop :=
+  2 * ((2 * m).factorial : A) * z = zetaTwinDP ϖ m
 
-/-- **The Rogers constant twin** (`m = 1`): `6·ζ_ϖ(2) = ϖ²`, i.e. `6 L(1) = ϖ²`. -/
-theorem rogers_constant_twin (ϖ : A) : 6 * zetaTwin ϖ 1 = ϖ ^ 2 := by
+/-- **The Rogers constant, divided-power form** (`m = 1`): `3·Z_ϖ(1) = 2·ϖ²`, i.e.
+`3·(4ζ(2)) = 2π²`. -/
+theorem zetaTwinDP_one (ϖ : A) : 3 * zetaTwinDP ϖ 1 = 2 * ϖ ^ 2 := by
   have hb : bernoulli 2 = 1 / 6 := by
     rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_two]
-  have h6 : (6 : A) = algebraMap ℚ A 6 := by rw [map_ofNat]
-  rw [zetaTwin, hb, h6, ← mul_assoc, ← map_mul]
+  have h3 : (3 : A) = algebraMap ℚ A 3 := by rw [map_ofNat]
+  have h2 : (2 : A) = algebraMap ℚ A 2 := by rw [map_ofNat]
+  rw [zetaTwinDP, hb, h3, h2, ← mul_assoc, ← map_mul]
   norm_num
+
+/-- **The Rogers constant twin:** every formal value `z` of `ζ(2)` satisfies `6·z = ϖ²`,
+i.e. `6 L(1) = ϖ²`. -/
+theorem rogers_constant_twin (ϖ z : A) (hz : IsZetaTwin ϖ 1 z) : 6 * z = ϖ ^ 2 := by
+  have h := zetaTwinDP_one ϖ
+  rw [← hz] at h
+  -- `h : 3 * (2 * 2! * z) = 2 * ϖ²`, i.e. `2 * (6 * z) = 2 * ϖ²`; cancel the unit `2`.
+  have h' : (2 : A) * (6 * z) = 2 * ϖ ^ 2 := by
+    rw [← h]; norm_num [Nat.factorial]; ring
+  have hu : IsUnit (2 : A) := by
+    have : (2 : A) = algebraMap ℚ A 2 := by rw [map_ofNat]
+    rw [this]; exact (IsUnit.mk0 (2 : ℚ) two_ne_zero).map _
+  exact hu.mul_left_cancel h'
 
 end Zeta
 
