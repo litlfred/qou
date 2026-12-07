@@ -934,6 +934,21 @@
         "severity": "minor",
         "evidence": "folio/quantum-observable-universe/quantum-observable-universes/categorical-reeb-unique-proof.ts:1",
         "notes": "The argument flow in 'By the vertical-generator axiom,' is logically sound, mapping onto the cited dependencies."
+      },
+      {
+        "field_hash": {
+          "md": "bfd6cb2d8f2a",
+          "ts": "b33e52f8b37f"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T15:45:16.000Z",
+        "reviewed_sha": "9c4af644b5e92d602daee39c1876d677dd467173",
+        "notes": "Weight projections renamed to wt_0, wt_{!=0} (owner ruling 2026-12-07). Still a proof sketch: invertibility of wt_{!=0} o d on the non-zero-weight summand and uniqueness of the lift are asserted, as its first paragraph says."
       }
     ],
     "da-lean-narrative-divergence": [
