@@ -222,6 +222,21 @@
         "reviewed_at": "2026-12-07T14:19:48.000Z",
         "reviewed_sha": "a54a073a209ff88154b95c4e5a72c03045043ff4",
         "notes": "The objections are answered in the current proof: the cubic is derived by an explicit ideal-membership identity (checked symbolically), the two curves (plane cubic in (X,z) and fibrewise double cover) are kept apart, genus 1 follows from smoothness, the 50a1 isomorphism is given by an explicit matrix (checked), and j(E_z) is shown nonconstant. The monodromy = holonomy H1,H2 clause of the statement remains unproved and the proof says so, hence warn."
+      },
+      {
+        "field_hash": {
+          "md": "90b4cda127dd",
+          "ts": "a99a96fd6c6a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:54:30.000Z",
+        "reviewed_sha": "0721922645420654ac2aaa4df21af3a5acccd205",
+        "notes": "The unproved monodromy clause has been moved out of the statement into conj:color-elliptic-monodromy; every remaining claim (cubic by ideal membership, smooth genus-1 plane cubic isomorphic to 50a1, branch sextic, fibrewise curves with nonconstant j) is proved in the proof."
       }
     ],
     "da-lean-narrative-divergence": [
