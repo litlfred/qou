@@ -1,11 +1,11 @@
 ---
 # qou-9f4h
 title: 'GAP: derive a structural per-partition truncation selector lambda -> k_lambda, or prove none exists (the rule in the compute is FITTED)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-10-10T18:19:11Z
-updated_at: 2026-12-07T03:25:00Z
+updated_at: 2026-12-07T07:10:00Z
 parent: b9cj
 ---
 
@@ -497,3 +497,10 @@ finite k; removing the fitted rule then means k = ∞, an owner decision.
   relayed): k=1 0.4506/3.6886/1.5054, k=∞ 8.63e8/3.99e8/8.26e8.
 - Untested lead from the literature pass: a per-block depth from the principal specialisation,
   k_λ = ℓ(λ) (or λ₁). Must be preregistered before scoring.
+
+## 2026-12-07 — merged; claim released
+
+PRs #12705 (renewal proofs), #12721 (pressure depth) and #12726 (row-count depths ℓ(λ), λ₁)
+merged on owner taps. All preregistered q-only and shape-only depths fail; renewal fixes k = ∞
+and supplies no finite k. Status back to todo (rule 13a: open conjecture). Remaining untested
+direction: a per-block depth that distinguishes the two-row blocks among themselves.
