@@ -2789,6 +2789,8 @@ import QOU.Transcendental.MassTheory.BranchIntegerPinning
 import QOU.Transcendental.MassTheory.MarginalRatioExtensivity
 import QOU.Transcendental.MassTheory.MassVolDensity
 import QOU.Transcendental.MassTheory.SaddleOffsetZeroCut
+import QOU.Transcendental.MassTheory.FiveTwoOffset.ESum
+import QOU.Transcendental.MassTheory.FiveTwoOffset.Tower
 import QOU.MassTheory.InteractionFactorAlgebraicCore
 import QOU.MassTheory.TorusInflection
 import QOU.Transcendental.MassTheory.TorusInflectionReal
