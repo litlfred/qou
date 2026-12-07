@@ -306,3 +306,6 @@ Still tractable with existing tools: today 7 files call the batched `chi_lambdas
 
 ## 2026-12-07 — claimed (thread "Batch the chi computations")
 Claimed by branch `claude/project-thread-v9j24d`, session https://claude.ai/code/session_01Qmmkt7QwJrEfnNh2Tyq6iX. Task (owner card "Do all of these" on the bean scan): move per-shape `chi_q_via_gp` callers to the batched `chi_lambdas_via_gp`, with `support_split` and the row cap only where exact. Pass criterion, preregistered before code: byte-identical committed outputs.
+
+## 2026-12-07 — batched conversion done, PR #12734 (issue #12720)
+Five producers now make one `chi_lambdas_via_gp` call per word (⁴He lossless cache, general lossless gp backend, matrix-M cross-check, catalogue consumer, catalogue sweep default). Preregistered P1–P3 pass: exact Laurent equality per shape on D/T/³He/⁴He; 11 witnesses identical on main vs branch with timing fields dropped; ⁴He 466 s → 6.6 s (71×), 4-thread sweep 116 s → 6.6 s. Row cap already applied where exact; `support_split` does not apply to per-λ characters (atomic words also have full support). Evidence: `computations/probes/chi_batched_gp/RESULTS.md`. Left alone: per-shape benchmark harnesses and the n ≤ 6 bridge-factor harness. za3q's Plancherel-weight decision 1 is untouched (still open).
