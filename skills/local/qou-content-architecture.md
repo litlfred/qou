@@ -25,9 +25,11 @@ result) is exactly one of:
 3. **Cited:** a citation to an external paper that proves it (a `sorry` in its
    Lean sibling carries that citation, `qou-lean-rules` §1).
 
-A block that claims a result and is none of the three is a defect. It is not a
-hard pre-merge gate, because some results are not proved yet; the fix is to
+A block that claims a result and is none of the three is a defect. The existing
+backlog is never gated, because some results are not proved yet; the fix is to
 prove it, restate it as a conjecture with beans, or cite the external proof.
+Whether a NEW violation blocks in the merge queue is open on the owner's design
+card in the thread "Add a commit check for complete results".
 Owner, verbatim (18:08–18:09Z): *"we need to start putting in a commit check
 that a results schema has all of the narrative statement, the narrative proof
 and a lean proof and that they are consistent"*; *"It can't be an explicit gate
@@ -43,9 +45,13 @@ The rule applies at all three stages:
 | Review | PR review of a changed block | [`content-block-review`](content-block-review.md), [`proof-narrative-lean-equivalence`](proof-narrative-lean-equivalence.md) |
 | Post-publication QA | the QA run on `main` after merge | [`proof-integration-watcher`](proof-integration-watcher.md), [`qou-qa-gates`](qou-qa-gates.md) |
 
-The commit-time check for this rule is being built in the thread "Add a commit
-check for complete results"; until it lands, apply the rule by hand at each
-stage.
+The checker is `scripts/result-completeness-ratchet.py`, with its skill
+`result-completeness`, in PR #13040 (a strict row of `scripts/lean-qa.py`; a
+conjecture names its beans in a `tracking: [...]` field or in its notes). It runs
+at authoring (`--paths <block files>`, and `lean-qa.py --fast` through
+`check-sidecars.sh`), at commit (warn only), in the merge queue
+(`strangler-ratchet-diff.py`) and after publication (`lean-qa.py --all` on
+`main`). Until it lands, apply the rule by hand at each stage.
 
 ### 4. Formalization status is derived, not stored
 

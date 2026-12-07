@@ -51,10 +51,10 @@ link) and
 proved (explanatory narrative proof plus a consistent, non-vacuous Lean proof),
 a `conj:` with tracking beans, or cited to an external paper. Authors check it
 before commit, reviewers on the PR, and the post-publication QA run on `main`
-reports every block that is none of the three. It is not a pre-merge gate.
-Rule and stages: [`qou-content-architecture`](qou-content-architecture.md) §3;
-the commit check is being built in the thread "Add a commit check for complete
-results".
+reports every block that is none of the three. The backlog is never gated;
+whether a new violation blocks at merge is on the owner's design card. Rule,
+stages and checker (`scripts/result-completeness-ratchet.py`, PR #13040):
+[`qou-content-architecture`](qou-content-architecture.md) §3.
 
 **Probes are preregistered; measured values stay out of proofs.** A probe of an
 open gap commits its `PREREGISTRATION.md` (expected outcome, what refutes it,
