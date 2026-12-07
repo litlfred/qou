@@ -1330,6 +1330,7 @@ import QOU.Transcendental.Nuclear.DeltaCouplingSubstrateForm
 -- (`quantum-observable-universes/categorical-dq-squared-proof.lean`).
 -- See `AUDIT-REPORT.md §P3` for the open non-vanishing direction.
 import QOU.Core.CategoricalDqSquared
+import QOU.Core.QExtDerivUniversal
 import TwistedFrobeniusHopf.frobenius_relation
 import QOU.Core.dq_squared
 import QOU.Core.emergence_to_quantum_flat
