@@ -148,8 +148,6 @@ structure HopfHaarData (C : Type u) [Category.{v} C] [MonoidalCategory C] [Braid
   antipode_unit : unit ≫ antipode = unit
   /-- `S` fixes `ε`. -/
   antipode_counit : antipode ≫ counit = counit
-  /-- Involutivity `S ∘ S = id_A` on the untwisted / Cartan-centralizer sector. -/
-  antipode_involutive : antipode ≫ antipode = 𝟙 obj
   /-- `S`-invariance of the Haar integral `S ≫ ∫_A = ∫_A`. -/
   antipode_haarIntegral : antipode ≫ haarIntegral = haarIntegral
   /-- Left Haar invariance: `(A ◁ ∫_A) ∘ Δ = η ∘ ∫_A` (modulo `ρ_A`). -/
@@ -211,7 +209,6 @@ def unitHopfHaarDataOfUnitBraidingId (C : Type u) [Category.{v} C] [MonoidalCate
     coherence
   antipode_unit := Category.id_comp _
   antipode_counit := Category.id_comp _
-  antipode_involutive := Category.id_comp _
   antipode_haarIntegral := Category.id_comp _
   haar_left_invariant := by coherence
   haar_right_invariant := by coherence
@@ -623,7 +620,6 @@ def toQUModelFromLegacy {R : Type w} [CommRing R]
       antipode_anti_comul := QU.frobHopf.antipode_anti_comul
       antipode_unit := QU.frobHopf.antipode_unit
       antipode_counit := QU.frobHopf.antipode_counit
-      antipode_involutive := QU.frobHopf.antipode_involutive
       antipode_haarIntegral := QU.frobHopf.antipode_frobeniusForm
       haar_left_invariant := hHaarLeft
       haar_right_invariant := hHaarRight }
