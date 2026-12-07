@@ -137,3 +137,5 @@ Prereg a27c2a012, exact over Q(q,t), computations/probes/colour_w_a2_spider/RESU
 - W = V ⊕ 1 (sl2) / V ⊕ det⁻¹ (gl2): all web relations hold exactly (t = q), faithful (Levi restriction), but not pivotal under convention D (loop [3] needs the rank-3 z₃ pivotal) and not full (3 or 4 colour singlets vs 1).
 - Lean QOU.StandardModel.ColourKazhdanWenzlTwist: KW ℤ/3 cocycle is non-trivial, pulls back to a coboundary on ℤ; Conditional class ColourKazhdanWenzlTwist (no instance).
 N34 not discharged. Bean stays open.
+
+2026-12-07 follow-ups (PR #12772, prereg 5e6e1e85e, computations/probes/colour_w_a2_followups/RESULT.md): the z₃ pivotal on the Levi W restricts to convention D on V^⊗n (same normalised trace, z_D), so the trace is not the obstruction. The aether braiding on W⊗W has ≤ 2 eigenvalues only at q² = 1 (any U(1) bicharacter), so W is not a Hecke strand of the aether; H_n reaches W^⊗n only via the gl₃ Jimbo braiding. Bean stays open; N34 restatement on an owner card.
