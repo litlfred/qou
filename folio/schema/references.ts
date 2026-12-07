@@ -2704,6 +2704,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "rossmann-invariant-eigendistributions-2" },
   { id: "ki6c" },
   { id: "kirby1978" },
+  { id: "fennrourke1979" },
   { id: "lee-vanderveen-colored-jones-polynomials-wit" },
 
   // ── Library intake batch 6 (2026-08-16) ─────────────────────────────
