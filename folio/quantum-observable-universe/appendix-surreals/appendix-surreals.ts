@@ -31,6 +31,7 @@ export default chapter({
             "grothendieck-period-proton-pin-bridge-proof",
             "k-theory-period-rosetta",
             "borel-partial-resolution",
+            "borel-partial-resolution-proof",
             "borel-partial-resolution-table2-data",
             "borel-partial-resolution-table1-data",
             "depth-2-identification-bloch-suslin",
