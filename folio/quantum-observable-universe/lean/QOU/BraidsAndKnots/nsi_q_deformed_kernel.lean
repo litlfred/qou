@@ -134,19 +134,17 @@ class NsiQDeformedKernelContext
   /-- The `q`-deformed commutator matches `qDeformedKernel q r` for `q ≠ 1`. -/
   qDeformedCommutator_eq : ∀ r, q ≠ 1 → qDeformedCommutator q r = qDeformedKernel q r
 
+section OrderedField
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
 /-- **Identification of the inherited kernel** (§3b-conditional on `NsiQDeformedKernelContext`). -/
 -- Ref: [leitner2026] lem:nsi-q-deformed-kernel, quantum-observable-universe/climax-volume-mass/nsi-q-deformed-kernel.md
 theorem nsi_q_kernel_identification
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {E : Type*} [AddCommGroup E]
     [ctx : NsiQDeformedKernelContext K E] (s t : K) (hq1 : ctx.q ≠ 1) :
     ctx.K_cat s t = qDeformedKernel ctx.q (ctx.chordSep (ctx.ϱ s - ctx.ϱ t)) := by
   rw [ctx.K_cat_eq, ctx.qDeformedCommutator_eq _ hq1]
-
-/-- The kernel depends on `r` only through `r²`. -/
-theorem qDeformedKernel_neg {K : Type*} [Field K] (q r : K) :
-    qDeformedKernel q (-r) = qDeformedKernel q r := by
-  unfold qDeformedKernel; rw [neg_sq]
 
 /-- **Hard singularity at the distance `r = |ℏ_q|`.**  A distance is
 non-negative, and for `q < 1` the parameter `ℏ_q = 1 − q⁻¹` is negative, so
@@ -154,7 +152,6 @@ the pole a distance reaches is `|ℏ_q|`.  For every `M > 0` there is `δ > 0`
 with `M < |[2]_q / (r² − ℏ_q²)|` whenever `0 < |r − |ℏ_q|| < δ`. -/
 -- Ref: [leitner2026] lem:nsi-q-deformed-kernel, quantum-observable-universe/climax-volume-mass/nsi-q-deformed-kernel.md
 theorem nsi_q_kernel_hard_singularity_abs
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {q : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1) (M : K) (hM : 0 < M) :
     ∃ δ : K, 0 < δ ∧
       ∀ r : K, r ≠ |hbarQ q| → abs (r - |hbarQ q|) < δ → M < |qDeformedKernel q r| := by
@@ -164,7 +161,9 @@ theorem nsi_q_kernel_hard_singularity_abs
   · rw [h] at hr hlt
     exact hb r hr hlt
   · rw [h] at hr hlt
-    rw [← qDeformedKernel_neg]
+    have hneg : qDeformedKernel q (-r) = qDeformedKernel q r := by
+      unfold qDeformedKernel; rw [neg_sq]
+    rw [← hneg]
     refine hb (-r) (fun hc => hr (by rw [← hc, neg_neg])) ?_
     rwa [show -r - hbarQ q = -(r - -hbarQ q) by ring, abs_neg]
 
@@ -178,7 +177,6 @@ categorical-mass kernel has a hard singularity at separation `|ℏ_q|`: for ever
 is within `δ` of `|ℏ_q|` and different from it. -/
 -- Ref: [leitner2026] lem:nsi-q-deformed-kernel, quantum-observable-universe/climax-volume-mass/nsi-q-deformed-kernel.md
 theorem nsi_q_deformed_kernel
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {E : Type*} [AddCommGroup E]
     {q : K} (ϱ : K → E) (chordSep : E → K) (K_cat : K → K → K)
     (hq0 : q ≠ 0) (hq1 : q ≠ 1)
@@ -192,7 +190,6 @@ theorem nsi_q_deformed_kernel
 
 /-- The same statement with (K) supplied by a `NsiQDeformedKernelContext`. -/
 theorem nsi_q_deformed_kernel_of_context
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {E : Type*} [AddCommGroup E]
     [ctx : NsiQDeformedKernelContext K E] (hq0 : ctx.q ≠ 0) (hq1 : ctx.q ≠ 1) :
     ∀ M : K, 0 < M → ∃ δ : K, 0 < δ ∧
@@ -200,6 +197,8 @@ theorem nsi_q_deformed_kernel_of_context
         abs (ctx.chordSep (ctx.ϱ s - ctx.ϱ t) - |hbarQ ctx.q|) < δ → M < |ctx.K_cat s t| :=
   nsi_q_deformed_kernel ctx.ϱ ctx.chordSep ctx.K_cat hq0 hq1
     (fun s t => nsi_q_kernel_identification s t hq1)
+
+end OrderedField
 
 /-- At `q = 1`, `ℏ_1 = 0`. -/
 theorem hbarQ_one {K : Type*} [Field K] : hbarQ (1 : K) = 0 := by

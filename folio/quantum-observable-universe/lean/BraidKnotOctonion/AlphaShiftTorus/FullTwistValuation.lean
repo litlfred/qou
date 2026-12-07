@@ -38,22 +38,26 @@ namespace QOU.BraidKnot.TorusFullTwist
 open Polynomial
 
 
+/- The one field binder of the file.  The statements are field-bound in substance: a valuation
+on a field, the algebraic closure of that field, and the seminormal modules of `H_n(q)`, which
+are built over a field because the seminormal coefficients divide by `[d]_q`. -/
+variable {K : Type*} [Field K] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-theorem root_pow_of_pow_eq_smul {L : Type*} [Field L] (B : Matrix n n L) (p : ℕ) (c : L)
-    (hB : B ^ p = c • (1 : Matrix n n L)) (μ : L) (hμ : B.charpoly.IsRoot μ) : μ ^ p = c := by
+theorem root_pow_of_pow_eq_smul (B : Matrix n n K) (p : ℕ) (c : K)
+    (hB : B ^ p = c • (1 : Matrix n n K)) (μ : K) (hμ : B.charpoly.IsRoot μ) : μ ^ p = c := by
   rcases isEmpty_or_nonempty n with hn | hn
   · rw [Matrix.charpoly, Matrix.det_isEmpty] at hμ
     simp at hμ
-  · have hs : μ ∈ spectrum L B := Matrix.mem_spectrum_of_isRoot_charpoly hμ
-    have hp : μ ^ p ∈ spectrum L (B ^ p) := by
+  · have hs : μ ∈ spectrum K B := Matrix.mem_spectrum_of_isRoot_charpoly hμ
+    have hp : μ ^ p ∈ spectrum K (B ^ p) := by
       have := spectrum.subset_polynomial_aeval B (X ^ p) ⟨μ, hs, rfl⟩
       simpa using this
     rw [hB, ← Algebra.algebraMap_eq_smul_one, spectrum.scalar_eq] at hp
     exact hp
 
 /-- An element integral over the valuation integers has valuation `≤ 1`. -/
-theorem v_le_one_of_isIntegral {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀]
+theorem v_le_one_of_isIntegral
     (v : Valuation K Γ₀) {x : K} (hx : IsIntegral v.integer x) : v x ≤ 1 := by
   obtain ⟨f, hm, hf⟩ := hx
   by_cases hn : f.natDegree = 0
@@ -81,7 +85,7 @@ theorem v_le_one_of_isIntegral {K Γ₀ : Type*} [Field K] [LinearOrderedCommGro
 with `γ ^ p = c` each `μ / γ` is a root of unity and hence integral over the valuation integers;
 `tr B / γ` is their sum, so `(tr B) ^ p / c = (tr B / γ) ^ p` is integral, lies in `K`, and
 therefore has valuation `≤ 1`. -/
-theorem valuation_trace_pow_le {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀]
+theorem valuation_trace_pow_le
     (v : Valuation K Γ₀) (B : Matrix n n K) (p : ℕ) (hp : 0 < p) (c : K) (hc : c ≠ 0)
     (hB : B ^ p = c • (1 : Matrix n n K)) : v B.trace ^ p ≤ v c := by
   let L := AlgebraicClosure K
@@ -371,7 +375,7 @@ section Hecke
 
 open QOU.SchurWeyl QOU.SchurWeyl.TableauCells QOU.SchurWeyl.SeminormalRep
 
-variable {K : Type*} [Field K] (q : K) (m : ℕ)
+variable (q : K) (m : ℕ)
 
 /-- The generators of `H_{m+1}(q)`, extended by `0` past the last one.  The extension keeps the
 braid and far-commutation relations for every index (a product with a `0` factor is `0`). -/
@@ -449,7 +453,6 @@ section Character
 
 open QOU.SchurWeyl QOU.SchurWeyl.TableauCells QOU.SchurWeyl.SeminormalRep
 
-variable {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀]
 
 /-- **The full-twist valuation bound.**  For the seminormal module `V_λ` of `H_{m+1}(q)` and the
 torus braid `β_{m+1,k} = γ^k`, `v(χ_λ(β))^{m+1} ≤ v(q)^{k · 2c(λ)}`. -/

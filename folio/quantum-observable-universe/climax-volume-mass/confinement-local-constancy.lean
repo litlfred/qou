@@ -55,7 +55,6 @@ theorem card_image_eq_of_iff {α β γ : Type*} [DecidableEq α] [DecidableEq β
     largest energy of a carrying block, i.e. the least `ℓ` with every carrying
     block in `J^ℓ` (for `T_w` carried by a block of nonzero energy). -/
 noncomputable def confinementLevel (E : ι → ℝ) (S : Finset ι) : ℕ := by
-  classical
   exact ((Finset.univ.filter (fun l => 0 < E l ∧ ∃ c ∈ S, E l ≤ E c)).image E).card
 
 /-- The level depends only on the order pattern of the energies, which of
@@ -63,7 +62,6 @@ noncomputable def confinementLevel (E : ι → ℝ) (S : Finset ι) : ℕ := by
 theorem confinementLevel_congr (E E' : ι → ℝ) (S : Finset ι)
     (hle : ∀ l m, E l ≤ E m ↔ E' l ≤ E' m) (hpos : ∀ l, 0 < E l ↔ 0 < E' l) :
     confinementLevel E S = confinementLevel E' S := by
-  classical
   unfold confinementLevel
   have hfil : Finset.univ.filter (fun l => 0 < E l ∧ ∃ c ∈ S, E l ≤ E c) =
       Finset.univ.filter (fun l => 0 < E' l ∧ ∃ c ∈ S, E' l ≤ E' c) := by
@@ -94,7 +92,6 @@ def blockZeroSet (comp : ι → ℝ → ℝ) (Q : Set ℝ) : Set ℝ :=
 
 /-- The blocks carrying `T_w` at `q`. -/
 noncomputable def carriers (comp : ι → ℝ → ℝ) (q : ℝ) : Finset ι := by
-  classical
   exact Finset.univ.filter (fun l => comp l q ≠ 0)
 
 /-- The confinement level `ℓ(K, q)` with block energies `E(λ, q) = |u_λ(q)|`. -/
@@ -165,7 +162,6 @@ theorem ConfinementLocalConstancy (u comp : ι → ℝ → ℝ) (Q : Set ℝ) (h
   obtain ⟨h1, h2, h3⟩ := hUsub hq'
   -- Step 3: the level is read off from these data.
   have hS : carriers comp q' = carriers comp q := by
-    classical
     unfold carriers
     ext l
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, ne_eq]

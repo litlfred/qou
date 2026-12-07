@@ -135,9 +135,9 @@ theorem knot_factor_amphicheiral
     `w_λ ≥ 0`, each summand of the amphicheiral knot factor is non-negative,
     so `a_K ≥ 0`. -/
 theorem knot_factor_amphicheiral_nonneg
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {A : Type*} [Ring A] {n : ℕ} (β β_mirror : HeckeExpansion K n)
-    (χ : List ℕ → A → K) (hχ : ∀ lam x y, χ lam (x * y) = χ lam (y * x))
+    [LinearOrder R] [IsStrictOrderedRing R]
+    {A : Type*} [Ring A] {n : ℕ} (β β_mirror : HeckeExpansion R n)
+    (χ : List ℕ → A → R) (hχ : ∀ lam x y, χ lam (x * y) = χ lam (y * x))
     (b b_mirror : A)
     (hc : ∀ lam ∈ β.partitions, β.c lam = χ lam b)
     (hc_mirror : ∀ lam ∈ β.partitions, β_mirror.c lam = χ lam b_mirror)
