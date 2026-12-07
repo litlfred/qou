@@ -248,6 +248,26 @@ theorem slaterStrict_is_freely_dischargeable (n : ℕ) :
      PosDef := fun _ => True, Feasible := fun _ => True },
    ⟨0, trivial, trivial⟩⟩
 
+/-- **No theorem can discharge `HasConfinementSDPStrongDuality` from Slater alone.**
+
+    `primalOpt`, `nTarget` and `y0Star` are free fields of `HasConfinementSDPData`, tied
+    neither to `sdpCost` nor to `Feasible`, and `R_q = LaurentPolynomial ℤ` has no order in
+    which "optimal" could be stated.  So Slater's condition holds while the identity fails:
+    take the trivial cone with `primalOpt = 1`, `nTarget = 0`.  This is why
+    `ConfinementSDP` is not instantiated from the SDP strong-duality theorems
+    (`QOU.Mathlib.SDPStrongDuality.exists_optimal_pair'`, over `ℝ`, which need the
+    optimum to BE the infimum of `⟨T, Φ⟩` over a PSD feasible set) nor from LP duality.
+    The real program `prop:confinement-sdp` describes is proved strongly dual in
+    `QOU.Mathlib.SDPStrongDuality.confinement_strong_duality`. -/
+theorem not_forall_hasConfinementSDPStrongDuality (n : ℕ) :
+    ∃ (inst : HasConfinementSDPData n) (h : @slaterStrict n inst),
+      ¬ @HasConfinementSDPStrongDuality n inst h := by
+  refine ⟨{ sdpCost := 0, primalOpt := 1, nTarget := 0, y0Star := 0,
+            PosDef := fun _ => True, Feasible := fun _ => True },
+    ⟨0, trivial, trivial⟩, ?_⟩
+  rintro ⟨h⟩
+  exact one_ne_zero (h.trans (zero_mul _))
+
 -- The deprecated universal axiom `ConfinementSDP_axiom` has been
 -- removed. Use `ConfinementSDP` (typeclass-backed) instead.
 
