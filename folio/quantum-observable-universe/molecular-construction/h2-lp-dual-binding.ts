@@ -13,15 +13,6 @@ export default conjecture({
     "def:h2-molecular-braid",
     "prop:shell-filling-rule",
   ],
-  authorNotes: [
-    {
-      kind: "status",
-      date: "2026-12-07",
-      body:
-        "**Demoted from prop: to conj: (owner card 2026-12-07, \"Draft all fixes as PRs\").** " +
-        "The selection of the interleaved ordering is the field `ground_state_minimises` of the Lean hypothesis class `H2GroundStateSelection`, which has no instance, so a proof would assume its conclusion. The dual optimum Φ₁^sep − min_π Φ₁(π) is unconditional and is stated after the conjecture.",
-    },
-  ],
   tags: ["H2", "LP-dual", "binding", "optimal"],
   computation: {
     engine: "python",

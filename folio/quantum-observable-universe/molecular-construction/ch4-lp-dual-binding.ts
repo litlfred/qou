@@ -13,13 +13,6 @@ export default conjecture({
   tags: ["CH4", "LP-dual", "tetrahedral", "S4-symmetry"],
   authorNotes: [
     {
-      kind: "status",
-      date: "2026-12-07",
-      body:
-        "**Demoted from prop: to conj: (owner card 2026-12-07, \"Draft all fixes as PRs\").** " +
-        "The S₄ selection and the positive symmetry premium are the Lean hypothesis class `Ch4BondSymmetry`, which has no instance. The shadow prices are named as the model's counterparts of bond energies, not identified with measured values.",
-    },
-    {
       kind: "note",
       date: "2026-08-08",
       body:

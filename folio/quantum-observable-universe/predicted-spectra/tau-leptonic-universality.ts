@@ -19,7 +19,6 @@ export default proposition({
   },
   uses: ["prop:lepton-continuant-recurrence", "rem:force-knot-identification"],
   authorNotes: [
-    { kind: "status", date: "2026-12-07", body: "Statement wording (owner card 2026-12-07, 'Draft all fixes as PRs'): the modelling postulate the proof rests on is now stated in the statement, and 'emerges'/'predicts'/'governs' wording that presented it as derived is dropped." },
     {
       kind: "note",
       date: "2026-08-07",

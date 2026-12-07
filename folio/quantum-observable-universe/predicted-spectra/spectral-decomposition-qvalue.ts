@@ -2,7 +2,6 @@ import { corollary } from "../../schema/builders";
 
 export default corollary({
   authorNotes: [
-    { kind: "status", date: "2026-12-07", body: "Part (v) reworded (owner card 2026-12-07, 'Draft all fixes as PRs'): the claim that the embeddable torus knots form a complete basis of the representation ring of H_n(q), making the decomposition exact, is false for general n (six knots, rank p(n)). Part (v) is now the finiteness statement on Sigma_4 that the proof establishes." },
     {
       kind: "caveat",
       date: "2026-11-29",
