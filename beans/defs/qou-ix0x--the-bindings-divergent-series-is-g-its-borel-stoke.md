@@ -1,13 +1,13 @@
 ---
 # qou-ix0x
 title: The binding's divergent series is G, its Borel-Stokes plane is EMPTY, and the untried summation is the Habiro/cyclotomic one
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T08:46:20Z
-updated_at: 2026-12-07T07:50:00Z
+updated_at: 2026-12-07T07:48:00Z
 parent: qou-v2om
 ---
 
@@ -571,3 +571,6 @@ The derived period `a_D^{(n)} = S^bal(n;q)/n` is not q-holonomic: its level-1 q-
 ## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
 
 Verdict: **ALREADY-DONE (close candidate, owner card).** The title's untried summation, Habiro/cyclotomic, is answered in the negative twice: cyclotomic on 2026-10-12 (entry above), Habiro by #12727 (`f_m(−1) = 2^{⌊m/2⌋}`, proof, so `G` does not converge in the Habiro ring at ℏ_q, ℏ_q² or any x with x(−1) ≠ 0). The q-Borel–Laplace sum of `G` exists (#12727) but is not a binding value, and #12768 shows the derived binding period is not q-holonomic. What remains is the owner's named choice of a q-holonomic period (`f_n/[n]_q` or `f_n/n`), which is not this bean's question. The `L_K` connection matrix stays open in `qou-dk8a`.
+
+## 2026-12-07 — closed (owner card)
+Owner tapped "Close all five" (07:46Z) on "Close the five beans the q-Borel no-gos answer?", thread "Close the resurgence and answered beans". Status → completed; evidence in the applicability review entry above. Recorded in `docs/coordination/owner-rulings.md`.

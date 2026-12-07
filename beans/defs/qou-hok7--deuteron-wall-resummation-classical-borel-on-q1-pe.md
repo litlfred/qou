@@ -1,14 +1,14 @@
 ---
 # qou-hok7
 title: 'Deuteron-wall resummation: classical Borel on q=1 period is the WRONG transform (substrate object is q-Gevrey) -> reopen; needs q-Borel of Z_n(q0)'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-21T15:02:55Z
-updated_at: 2026-12-07T07:50:00Z
+updated_at: 2026-12-07T07:48:00Z
 parent: qou-3e6w
 ---
 
@@ -2232,3 +2232,6 @@ The derived period `a_D^{(n)} = S^bal(n;q)/n` is not q-holonomic: its level-1 q-
 ## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
 
 Verdict: **ALREADY-DONE (close candidate, owner card).** The title's open step, the q-Borel–Laplace resummation of `Z_n(q0)`, is answered: no positive-kernel q-Borel–Laplace sum exists at the q-Gevrey divisor q0^{n²} (#12706: entire transform, sum +∞ for every x > 0) or at the exact-growth divisor q0^{deg Z_n} (#12727: positive direction singular, order-3 Hankel determinant −0.04853 certified). The remaining REV_n asymptotics are combinatorics questions held by `qou-3e6w`, `qou-0ie7` and `qou-fxym`; they no longer gate a resummation. Closing keeps this file as the arc's ledger; nothing in it is deleted.
+
+## 2026-12-07 — closed (owner card)
+Owner tapped "Close all five" (07:46Z) on "Close the five beans the q-Borel no-gos answer?", thread "Close the resurgence and answered beans". Status → completed; evidence in the applicability review entry above. Recorded in `docs/coordination/owner-rulings.md`.
