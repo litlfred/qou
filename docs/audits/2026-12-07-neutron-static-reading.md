@@ -51,3 +51,20 @@ Before writing the preregistration, a hand estimate noted that `([5]/5)⁻⁴ �
 2. Move the handed piece into the E₀ unit as a labelled comparison reading (E₀·q⁻² with [2]²/4 on the functional). This gives the same numbers and an honest location, but it needs a derivation of q⁻² in the unit.
 3. Spend the next effort on the ruled E₀ links (the tower mode k = 1 and the class unit), because they limit the resolution more than any vertex choice does.
 4. Retire the column to fsh-guts. Not recommended: it is still the best-scoring reading, and no result excludes it as an amplitude statement.
+
+## E₀ links, first pass: all handedness of the cell sits in the unit (issue #12625)
+
+Owner card 2026-12-07 00:58Z: "Label it + attack E0 links". This pass is exact algebra only, so no preregistration was needed: nothing is scored and nothing is selected. Lean `QOU/Nuclear/NeutronCellHandedness.lean` (generic commutative ring, lean-direct exit 0, sorry-free). Check `computations/probes/neutron_cell_handedness/{check.py,check_out.json}`.
+
+Literature and corpus first: `2026-12-04-e0-tower-sum-filament-length.md` §4b. There the tower is the Frobenius self-pairing of the generator's jet expansion in `Δ₋ = ℏ_q`, the coordinate where every jet level is populated. Also `E0BraidClassUnit` (T12: U-1 = m_e/f, f the rewrite share) and beans qou-y3bm and qou-mc6a. PR 12585 (forward versus average step) works on the same step question from the p/n side.
+
+**Result.** The scored per-state cell in electron units has the closed form
+
+  Q/m_e = ([2]³/3)·ε_flavour(V³)·T/f = P(q)(q⁴+1) / (3q⁷(2q−1)) = S(q) / (1+ℏ_q),
+
+with S = (P/q⁶)(q²+q⁻²)/3 bar-invariant (`polyP_palindromic`, `cell_eq_invariant_div`). It agrees with `derived_masses.q_beta_scored_mev` at the proton pin to working precision (|ε| is used there, since P < 0 on (1, 23/20]).
+- The flavour split and the per-state factor carry **no** handedness: ε_flavour is exactly bar-odd, [2]³/3 is bar-invariant, and the (q − q⁻¹) of ε cancels against the one in f.
+- The **only** handed factor is 1/(1+ℏ_q) = q/(2q−1) = 0.909850 at q₀. It is the product of the q⁻¹ in 1/f (since 1/f = q⁻¹·(q²+q⁻²)/(q − q⁻¹)) and the tower 1/(1 − ℏ_q²) in the backward step. Its bar image is 1/(2 − q), which is the same tower in the forward step Δ₊.
+- So the two "E₀ links" (the class unit and the tower coordinate) are one handed choice: the unit is read in the backward step Δ₋. The wired column multiplies this by a further q⁻²·[2]²/4 (T3 above), so the cell's handed content would become q⁻²/(1+ℏ_q).
+
+**What this narrows.** The open E₀ question is now a single statement: why the unit of the β-decay channel is read in the backward step Δ₋ (the full-tower coordinate), with handed content exactly 1/(1+ℏ_q). The static reading of the wired column needs that handed content to be q⁻²/(1+ℏ_q), and no corpus step gives an extra q⁻². Not tested, and left for a preregistered next pass: whether any corpus object gives the unit a handed content other than 1/(1+ℏ_q).
