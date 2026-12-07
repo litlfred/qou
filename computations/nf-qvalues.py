@@ -26,7 +26,7 @@ Free-neutron calibration
 
   The calibration defines the quark-level energy per unit net change:
     E_q = Q_NEUTRON / Δ_q
-  Q_NEUTRON = m_n − m_p − m_e = 0.78233341 ± 6.1e-7 MeV
+  Q_NEUTRON = m_n − m_p − m_e = 0.78233356 ± 3.8e-7 MeV
   Source: CODATA 2022, https://physics.nist.gov/cgi-bin/cuu/Value?mnmpm
 
 Nucleon-level prediction (Stage 2)

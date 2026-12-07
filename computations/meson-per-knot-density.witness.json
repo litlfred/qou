@@ -1,7 +1,7 @@
 {
   "engine": "python",
   "engineVersion": "50dps",
-  "computedAt": "2026-08-24T10:55:47.688281+00:00",
+  "computedAt": "2026-12-06T14:43:14.453739+00:00",
   "computation": "meson-per-knot-density",
   "scriptFile": "meson_per_knot_density.py",
   "description": "Meson-sector mass ratios (per-knot twin). Baryon reference routes through the canonical muon-anchored facade (canonical_mass.proton_mass_mev; \u03bb_A excised 2026-06-24); mesons use m=m_\u03c0\u00d7Geom_meson where m_\u03c0 is CAL-3. Tests three m_K candidates. Also cross-checks Q_\u03b2 as derived from CAL-1+CAL-2.",
@@ -14,8 +14,8 @@
     "baryon_geom": {
       "route": "canonical_mass.proton_mass_mev",
       "m_p_over_m_e": 1836.152673426,
-      "m_p_pred": 938.2720894273243,
-      "err_ppm": 2.8517314221991692e-06
+      "m_p_pred": 938.2720894273242,
+      "err_ppm": 2.8517875211288857e-06
     },
     "meson_geom_candidates": {
       "A_nf_ratio": {
@@ -36,8 +36,8 @@
     },
     "q_beta_crosscheck": {
       "pred": 0.7836458273746212,
-      "codata": 0.78233341,
-      "err_ppm": 1677.567847474663
+      "codata": 0.78233355931,
+      "err_ppm": 1677.376675210767
     },
     "proton_pion_ratio": {
       "pdg": 6.722572670535635,
@@ -55,9 +55,9 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "bd907a16e065",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
-  "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+  "scriptHash": "45e4e810fddf",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

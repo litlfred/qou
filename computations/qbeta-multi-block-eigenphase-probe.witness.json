@@ -1,12 +1,12 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T10:09:24.181216+00:00",
-  "commitSha": "3e7979d60e365b22d6b6192b31106291894ff96f",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-06T14:44:00.480430+00:00",
+  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
   "assertions": [
     {
       "name": "q0_drift_within_discipline_lock_threshold",
-      "computed": "0.00027522255",
+      "computed": "0.00027521814",
       "expected": "0",
       "passed": true,
       "tolerance": "0.01",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 0,
+  "durationMs": 3,
   "computation": "qbeta-multi-block-eigenphase-probe",
   "scriptFile": "qbeta_multi_block_eigenphase_probe.py",
-  "scriptHash": "1a604f585a88",
-  "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+  "scriptHash": "b56774752a86",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,14 +36,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -74,13 +75,13 @@
       "alpha_eff_LO_stale": "-0.164818497522715490091453961383"
     },
     "residuals": {
-      "Q_codata_MeV": "0.78233341",
+      "Q_codata_MeV": "0.78233355931",
       "Q_A_MeV": "0.783645827374621213",
       "Q_bridge_canonical_MeV": "0.773025980152947493",
       "Q_bridge_stale_MeV": "0.773025954536801481",
-      "err_canonical_ppb": "-11897011.847",
-      "err_stale_ppb": "-11897044.5902",
-      "q0_drift_pct": 0.00027522255266233705
+      "err_canonical_ppb": "-11897200.4285",
+      "err_stale_ppb": "-11897233.1718",
+      "q0_drift_pct": 0.0002752181376067523
     },
     "verdict": {
       "classification": "open (q₀-stable but not Taylor-exact)",
@@ -90,7 +91,7 @@
     }
   },
   "caveats": [
-    "The bridge does NOT close: residual -1.1897e+7 ppb at the canonical pin, against a 0.001 ppb compute-precision bar. Verdict 'open (q₀-stable but not Taylor-exact)'. The q₀-stability assertion above says only that the candidate is not form-fitted to one pin; it is not evidence that the candidate is right."
+    "The bridge does NOT close: residual -1.18972e+7 ppb at the canonical pin, against a 0.001 ppb compute-precision bar. Verdict 'open (q₀-stable but not Taylor-exact)'. The q₀-stability assertion above says only that the candidate is not form-fitted to one pin; it is not evidence that the candidate is right."
   ],
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

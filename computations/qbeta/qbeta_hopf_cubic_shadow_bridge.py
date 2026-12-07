@@ -32,7 +32,7 @@ HERE = Path(__file__).resolve().parent
 Q_PROTON = D("1.1099785827513808075916690956107688798744991218736")
 Q_MUON = D("1.10997859555733471989976322048322502665620840878015368660798114614493")
 # c_3 at each anchor (from the 2026-07-06 c3-not-exact verdict / production routine).
-C3_PROTON = D("-2.06934257711516784")
+C3_PROTON = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(60)
 C3_MUON = D("-2.02018812814143946")
 
 
