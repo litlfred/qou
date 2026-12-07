@@ -1,14 +1,14 @@
 ---
 # qou-sv7h
 title: 'Binding compute cannot scale: sparse path unreachable, zero Rust, float64 straddle'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T15:41:58Z
-updated_at: 2026-11-29T10:24:55Z
+updated_at: 2026-12-07T02:55:00Z
 parent: qou-v2om
 ---
 
@@ -1093,3 +1093,13 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
 
 Cable cut (PR #12649, `QOU/MassTheory/MTower/CableCut.lean`): `cable_chain` factorises the trace of pieces glued along a k-strand cable carrying an absorbing P, one `tr(P)` per interface, and `two_symmetriser_absorbs` gives the colour-2 case with no division by [2]. Convention D is the TL / sl2 quotient, so colour 2 is the case that is already proved. With `pyhecke.support_split` (2026-12-06, one-strand gaps), this is the candidate route from the measured x4.6-per-nucleon cost of the `hecke_tl.py` sweep (12C 15,500 s at 3072 bits) to a cost linear in A. First step: a preregistered exact test of whether the gamma-gamma chain cells cut across 2-strand cables, checked against the A = 6..12 witness `binding-scale-tl.witness.json`. Also unblocks qou-2tuv and qou-53p1 if it holds.
+
+## CLAIMED 2026-12-07 — cable-cut rank test (issue #12702)
+
+Thread "Speed up binding sweeps with cable cuts", session_01Qmmkt7hEahuyVxCnUfJHPD, branch
+`claude/cable-cut-rank-test-2026-12-07`. Scope: the preregistered exact test from the bean-scan note
+above. Already known before any number: the gg-chain cells are one-strand connected sums
+(`towerTr_ggChain`), so the ratio is a product of per-nucleon factors and is already linear in A;
+the 15,500 s cost is the sequential-capture route. The test is the exact rank of the multilinear
+flattening of the cell trace at nucleon bipartitions (blocks over a TL₃ basis); a 2-strand cable
+cut needs rank ≤ 2 there.
