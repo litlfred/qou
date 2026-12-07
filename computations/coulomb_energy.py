@@ -334,16 +334,17 @@ def nuclear_radius_fm(A: int, cell: str = "q0sq") -> "mp.mpf":
 # ── production for A ≥ 5: the FCC site sum (owner card 2026-12-07 13:37Z) ──────────────
 # Owner tap "Coulomb only, show binding cost" on "How should production Coulomb move to the
 # site-sum calculation?" (thread "Derive the mirror Coulomb shape factors", issue #12889).
-# Charges sit on the first A sites of the site-centred FCC ball (sites sorted by radius, ties
-# by coordinates), nearest-neighbour spacing d = (3/2)·λ̄_π, each a normalised Yukawa of range
+# Charges sit on the first A sites of the site-centred FCC ball: closed radial shells filled, the
+# open shell averaged over every choice of its filled sites (no tie-break), nearest-neighbour spacing d = (3/2)·λ̄_π, each a normalised Yukawa of range
 # a = λ̄_π/2 (strand-pair range, `CrossingStrandBondRangeHypothesis`). Two such charges repel by
 #     V(r) = (α ħc/r)·[1 − e^{−r/a}(1 + r/(2a))],
 # and the isospin average puts a proton pair on a given site pair with probability
 # Z(Z−1)/(A(A−1)) (Lean `pairProb_mul`), so E_C = Z(Z−1)·S(A)/(A(A−1)), S(A) = Σ_{i<j} V(r_ij).
-# Conditional on `QOU.Nuclear.CoulombSiteSum.SitePackedCharge` (no instance). Same numbers as
-# computations/probes/one_density_three_radii/one_density_probe.py::coulomb_site_sum (PR #12624,
-# docs/audits/2026-12-07-coulomb-site-sum-all-mirror-pairs.md): 36 mirror pairs, median 1.8 %
-# against the ball's 23.2 %.
+# Conditional on `QOU.Nuclear.CoulombSiteSum.SitePackedCharge` (no instance). The site sum of
+# PR #12624 (docs/audits/2026-12-07-coulomb-site-sum-all-mirror-pairs.md; 36 mirror pairs, median
+# 1.8 % against the ball's 23.2 %) filled the open shell by coordinate order; production averages
+# the open shell instead (preregistered, adopted whatever it scored): median 2.09 %, trend
+# ρ = +0.54, closed-shell A (13, 19, 43, 55) unchanged, A = 5 / 7 lower by 8.4 / 5.5 %.
 #   NOT DERIVED: the spacing d = (3/2)λ̄_π (bean qou-mbfv; no route derives it, 2026-12-07
 #   reports in the project files); the residual A-trend (ρ = +0.57) and the light p-shell
 #   odd-even staggering (A = 9 +10 %, A = 11 −10 %) are open.
@@ -360,30 +361,65 @@ SITE_YUKAWA_RANGE_OVER_LAMBDA_PI = mp.mpf(1) / 2
 
 
 @functools.lru_cache(maxsize=None)
-def _fcc_ball_sites(n: int) -> tuple:
-    """First n sites of the site-centred FCC ball {x+y+z even}, by radius then coordinates."""
+def _fcc_shells(n: int) -> tuple:
+    """Radial shells of the site-centred FCC ball {x+y+z even}, innermost first, enough to hold n
+    sites: a tuple of (squared radius, tuple of sites)."""
     import itertools
     L = 2
     while True:
         pts = [p for p in itertools.product(range(-L, L + 1), repeat=3) if sum(p) % 2 == 0]
-        pts.sort(key=lambda p: (p[0] ** 2 + p[1] ** 2 + p[2] ** 2, p))
-        # every site of squared radius ≤ L² is in the cube, so the order is final below it
-        if len([p for p in pts if p[0] ** 2 + p[1] ** 2 + p[2] ** 2 <= L * L]) >= n:
-            return tuple(pts[:n])
+        shells: dict = {}
+        for p in pts:
+            r2 = p[0] ** 2 + p[1] ** 2 + p[2] ** 2
+            if r2 <= L * L:  # every site of squared radius <= L^2 lies in the cube
+                shells.setdefault(r2, []).append(p)
+        out, tot = [], 0
+        for r2 in sorted(shells):
+            out.append((r2, tuple(sorted(shells[r2]))))
+            tot += len(shells[r2])
+            if tot >= n:
+                return tuple(out)
         L += 2
 
 
 @functools.lru_cache(maxsize=None)
 def _site_pair_distances(A: int) -> tuple:
-    """Multiset {squared distance (lattice units, NN = 2): count} over distinct site pairs."""
-    pts = _fcc_ball_sites(A)
+    """Pair-distance weights {squared distance (lattice units, NN = 2): weight} for A sites.
+
+    Closed radial shells are filled; the m sites of the open shell (n sites) are AVERAGED over
+    all C(n, m) choices (2026-12-07, braid audit row 3: the former coordinate-order tie-break was
+    an arbitrary choice that moved ΔE_C by up to 12 % at A = 5). The average is the exchangeable
+    (S_A, q = 1) one production already uses for isospin: an inner-shell pair has weight 1,
+    an inner–open pair m/n, an open–open pair m(m−1)/(n(n−1)). Weights are exact Fractions.
+    Preregistration: project files coulomb-shape-2026-12-07/shell-average/PREREGISTRATION.md."""
+    from fractions import Fraction
+    shells = _fcc_shells(A)
+    inner: list = []
+    for _r2, sites in shells[:-1]:
+        inner.extend(sites)
+    open_shell = shells[-1][1]
+    m, n = A - len(inner), len(open_shell)
+    w_io = Fraction(m, n)
+    w_oo = Fraction(m * (m - 1), n * (n - 1)) if n > 1 else Fraction(0)
+
+    def d2(a, b):
+        return (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2
+
     cnt: dict = {}
-    for i in range(A):
-        xi, yi, zi = pts[i]
-        for j in range(i + 1, A):
-            xj, yj, zj = pts[j]
-            s = (xi - xj) ** 2 + (yi - yj) ** 2 + (zi - zj) ** 2
-            cnt[s] = cnt.get(s, 0) + 1
+
+    def add(key, w):
+        if w:
+            cnt[key] = cnt.get(key, Fraction(0)) + w
+
+    for i in range(len(inner)):
+        for j in range(i + 1, len(inner)):
+            add(d2(inner[i], inner[j]), Fraction(1))
+    for a in inner:
+        for b in open_shell:
+            add(d2(a, b), w_io)
+    for i in range(n):
+        for j in range(i + 1, n):
+            add(d2(open_shell[i], open_shell[j]), w_oo)
     return tuple(sorted(cnt.items()))
 
 
@@ -396,9 +432,9 @@ def _site_pair_sum_mev(A: int, dps: int) -> "mp.mpf":
         a = SITE_YUKAWA_RANGE_OVER_LAMBDA_PI * lam
         ahc = alpha_em_hbar_c_mev_fm()
         tot = mp.mpf(0)
-        for s, n in _site_pair_distances(A):
+        for s, w in _site_pair_distances(A):
             r = d * mp.sqrt(mp.mpf(s) / 2)
-            tot += n * ahc / r * (1 - mp.exp(-r / a) * (1 + r / (2 * a)))
+            tot += (mp.mpf(w.numerator) / w.denominator) * ahc / r * (1 - mp.exp(-r / a) * (1 + r / (2 * a)))
         return +tot
 
 

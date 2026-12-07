@@ -1,8 +1,8 @@
 {
   "engine": "python-flint arb, certified cuts",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T15:22:25.887837+00:00",
-  "commitSha": "a90035bb26677d81e1b0e4b783ac332ed3ad45df",
+  "computedAt": "2026-12-07T16:42:36.392395+00:00",
+  "commitSha": "9699aac34ee63c9c072a85919dcbdf7f105971d6",
   "assertions": [
     {
       "name": "a_kin_is_eps_F_over_3",
@@ -38,7 +38,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 5,
   "computation": "pauli-ladder-conditional",
   "scriptFile": "pauli_ladder_conditional.py",
   "scriptHash": "9ac962514256",
@@ -59,10 +59,9 @@
   },
   "invocation": {
     "argv": [
-      "computations/pauli_ladder_conditional.py",
-      "--help"
+      "computations/pauli_ladder_conditional.py"
     ],
-    "reproduce": "python3 -u computations/pauli_ladder_conditional.py --help"
+    "reproduce": "python3 -u computations/pauli_ladder_conditional.py"
   },
   "description": "Production binding B_pred plus the Pauli-ladder occupation energy at the Fermi-gas spacing d = 8 eps_F/(3A) (FCC network density); Conditional on conj:pauli-ladder-fermi-spacing. Also the composite Q_beta- row on the production binding (owner tap 2026-12-04, qou-isow). Also the composite Q_beta- row with the T = 1 interface pair bonus on top; Conditional on conj:t1-interface-pairing (owner card 2026-12-05).",
   "data": {
@@ -86,17 +85,17 @@
     },
     "binding": {
       "count": 2542,
-      "production_mean_abs_pct": "15.974099",
-      "production_median_abs_pct": "16.360191",
-      "conditional_mean_abs_pct": "21.035275",
-      "conditional_median_abs_pct": "20.419996",
+      "production_mean_abs_pct": "15.92231",
+      "production_median_abs_pct": "16.316115",
+      "conditional_mean_abs_pct": "20.980033",
+      "conditional_median_abs_pct": "20.393161",
       "conditional_within_10pct": 3,
       "conditional_bound": 2540,
       "conditional_signed_mean_pct_by_band": {
-        "A_2_to_16": "-49.3036",
-        "A_17_to_56": "-18.1848",
-        "A_57_to_150": "-18.8655",
-        "A_151_plus": "-22.3891"
+        "A_2_to_16": "-49.1766",
+        "A_17_to_56": "-18.1122",
+        "A_57_to_150": "-18.7876",
+        "A_151_plus": "-22.3666"
       }
     },
     "t1_pairing": {
@@ -116,32 +115,32 @@
     },
     "composite_qbeta": {
       "count": 1009,
-      "production_mean_abs_pct": "745.91656",
-      "production_median_abs_pct": "200.238",
+      "production_mean_abs_pct": "744.29541",
+      "production_median_abs_pct": "198.85181",
       "production_exothermic": 227,
       "production_median_abs_pct_by_band": {
         "A_2_to_16": "73.0119",
-        "A_17_to_56": "85.0915",
-        "A_57_to_150": "178.828",
-        "A_151_plus": "568.738"
+        "A_17_to_56": "84.7753",
+        "A_57_to_150": "178.573",
+        "A_151_plus": "567.665"
       },
-      "conditional_mean_abs_pct": "229.26209",
-      "conditional_median_abs_pct": "58.112335",
-      "conditional_exothermic": 826,
+      "conditional_mean_abs_pct": "228.60174",
+      "conditional_median_abs_pct": "57.828642",
+      "conditional_exothermic": 827,
       "conditional_median_abs_pct_by_band": {
         "A_2_to_16": "26.8806",
-        "A_17_to_56": "25.8539",
-        "A_57_to_150": "45.7507",
-        "A_151_plus": "148.824"
+        "A_17_to_56": "25.8842",
+        "A_57_to_150": "45.1239",
+        "A_151_plus": "148.171"
       },
-      "conditional_pair_mean_abs_pct": "234.83295",
-      "conditional_pair_median_abs_pct": "56.439548",
+      "conditional_pair_mean_abs_pct": "234.20633",
+      "conditional_pair_median_abs_pct": "56.451138",
       "conditional_pair_exothermic": 841,
       "conditional_pair_median_abs_pct_by_band": {
         "A_2_to_16": "29.8466",
         "A_17_to_56": "25.6377",
-        "A_57_to_150": "44.4041",
-        "A_151_plus": "153.79"
+        "A_57_to_150": "43.9684",
+        "A_151_plus": "154.402"
       }
     },
     "coordination_conditional": {

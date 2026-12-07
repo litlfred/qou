@@ -49,3 +49,11 @@ f = (E_u/g)/(α m_π) = 8√2π λ̄_π/d = 8π λ̄_π/u (u = d/√2, the D3 un
 * **Production finding (q-independent).** In a partly filled shell the choice of equal-radius sites is arbitrary (production breaks ties by coordinates); other choices move ΔE_C by up to −12 % (A = 5), −8 % (A = 7), −3.6 % (A = 9), −2 % (A = 31). A symmetric (orbit-averaged) placement rule is needed.
 
 Scripts, outputs and witnesses for §5–§6: project files `coulomb-shape-2026-12-07/route-constant/` and `braid-audit/`.
+
+## 7. Open-shell average replaces the tie-break (owner, 15:30Z: "keep going")
+
+Preregistered (project files `coulomb-shape-2026-12-07/shell-average/PREREGISTRATION.md`, adopted whatever it scored): production now fills closed radial shells and averages the open shell over every choice of its filled sites (inner–open pair weight m/n, open–open m(m−1)/(n(n−1)), exact Fractions), the same exchangeable average already used for isospin. All four predictions held: closed-shell A (13, 19, 43, 55) unchanged; heavy pairs move < 2 %; A = 5 / 7 fall 8.4 / 5.5 %; staggering not removed (−10.3 → −11.3 pt). 36-pair median 1.78 → 2.09 %, ρ 0.566 → 0.54; 8-pair trend r = 0.0005. Binding mean 15.97 → 15.92 %.
+
+## 8. Valence orbit from the shell term (preregistered, negative)
+
+ΔE_C as the Coulomb energy of the shell term's valence orbit with the core site charge: 12.8–15.7 % low, ρ +0.50 to +0.63, because the shell-term well puts the Fermi-surface orbit at +1 to −5 MeV (several unbound, rms 3.5–8.7 fm). Derived identity: production ΔE_C = S(A)/A, i.e. the odd proton at the mean site potential. Orbits bound by ≥ 2 MeV fall −6.7 % short (post hoc, Nolen–Schiffer sized). Next lead: tie the orbit's decay to the model's own proton separation energy (new preregistration). Report: project files `coulomb-shape-2026-12-07/valence-orbit/`.
