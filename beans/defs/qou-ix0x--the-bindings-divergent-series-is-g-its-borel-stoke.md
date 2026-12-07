@@ -1,7 +1,7 @@
 ---
 # qou-ix0x
 title: The binding's divergent series is G, its Borel-Stokes plane is EMPTY, and the untried summation is the Habiro/cyclotomic one
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -557,3 +557,7 @@ The deuteron-wall series `Σ Z_n(q0) x^n` of `qou-hok7` solves **no** linear q0-
 
 ## 2026-12-07 — PR #12706 merged; claim released
 Status in-progress → todo. The q0^{n^2} q-Borel–Laplace question is answered (entire transform, divergent sum); the remaining open items are listed in the result entry above. The bean is not closed (arc directive).
+
+
+## 2026-12-07 — re-claimed (owner: "Keep closing gaps")
+Thread "Research q-Borel–Laplace on located cuts". Items: exact-growth divisor q0^{deg Z_n} (hok7) and the Habiro route for G (ix0x). Branch claude/qborel-open-items.

@@ -1,7 +1,7 @@
 ---
 # qou-hok7
 title: 'Deuteron-wall resummation: classical Borel on q=1 period is the WRONG transform (substrate object is q-Gevrey) -> reopen; needs q-Borel of Z_n(q0)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -2218,3 +2218,7 @@ Open: the kernel matched to the full growth, `q0^{deg Z_n}` (radius 1 if REV_n =
 
 ## 2026-12-07 — PR #12706 merged; claim released
 Status in-progress → todo. The q0^{n^2} q-Borel–Laplace question is answered (entire transform, divergent sum); the remaining open items are listed in the result entry above. The bean is not closed (arc directive).
+
+
+## 2026-12-07 — re-claimed (owner: "Keep closing gaps")
+Thread "Research q-Borel–Laplace on located cuts". Items: exact-growth divisor q0^{deg Z_n} (hok7) and the Habiro route for G (ix0x). Branch claude/qborel-open-items.
