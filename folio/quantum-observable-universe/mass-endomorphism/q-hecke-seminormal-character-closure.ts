@@ -41,6 +41,7 @@ export default proposition({
     ref: "qou:QOU.BraidKnot.QHeckeSeminormalCharacterClosure.character_closure",
     validation: "not_checked",
   },
+  proofs: ["prf:q-hecke-seminormal-character-closure"],
   uses: [],
   cites: [
     "wenzl1988",
