@@ -4219,7 +4219,7 @@
    "field-tactic": 2
   },
   "QOU/StandardModel/ElectroweakSweedlerScaleAndRGThresholds.lean": {
-   "field-class": 15,
+   "field-class": 14,
    "field-tactic": 6
   },
   "QOU/StandardModel/ElectroweakVevFixedPointDecomposition.lean": {
