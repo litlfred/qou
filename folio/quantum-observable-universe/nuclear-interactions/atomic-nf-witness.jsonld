@@ -5,18 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-atomic-nf-witness",
+  "@id": "papers/quantum-observable-universe/blocks/rem-atomic-nf-witness",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prop:atomic-nf-witness",
-  "kind": "proposition",
+  "label": "rem:atomic-nf-witness",
+  "kind": "remark",
   "title": "Atomic braid normal form witness",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-atomic-braid"
   ],
-  "leanRef": "qou:QOU.Confinement.atomic_nf_witness",
+  "leanRef": "qou:QOU.ParticleInteractions.atomic_nf_witness",
   "text": "atomic-nf-witness.md",
   "provenance": "authored"
 }

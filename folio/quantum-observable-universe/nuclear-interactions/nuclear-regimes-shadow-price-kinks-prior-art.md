@@ -1,4 +1,4 @@
-The regime transitions in [Three operator regimes for nuclear binding](#prop:nuclear-operator-regimes) and the integer cluster assembly in [Physical cluster chamber, drip-line monomer reduction, and the Hoyle triple-alpha bottleneck](#prop:nuclear-chamber-groebner-basis) realize a sharp geometric mechanism that connects combinatorial optimization, density-functional theory, and nuclear shell physics.
+The regime transitions in [Three operator regimes for nuclear binding](#rem:nuclear-operator-regimes) and the integer cluster assembly in [Physical cluster chamber, drip-line monomer reduction, and the Hoyle triple-alpha bottleneck](#prop:nuclear-chamber-groebner-basis) realize a sharp geometric mechanism that connects combinatorial optimization, density-functional theory, and nuclear shell physics.
 
 ## Two-layer Gröbner architecture: microscopic $\mathrm{HeckeGS}$ versus macroscopic $\mathrm{ChamberGS}$
 

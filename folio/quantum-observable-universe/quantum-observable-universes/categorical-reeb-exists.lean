@@ -65,17 +65,19 @@ structure MaximalTorus (C : Type u) [Category.{v} C]
   rank : ℕ
 
 /-- **Weight decomposition** (inlined from `def:weight-decomposition`):
-    the `T`-weight decomposition of differential forms into horizontal
-    (weight-0) and vertical (non-zero weight) components.
+    the `T`-weight decomposition of differential forms into weight-zero
+    and non-zero-weight components, with projections `wt₀` (field `proj_H`)
+    and `wt_{≠0}` (field `proj_V`). These are distinct from the contact
+    projections `π_H`, `π_V = θ_A ∧ ι_ξ` of `def:categorical-reeb`.
 
     Ref: [lusztig1993] https://doi.org/10.1007/978-0-8176-4717-9 -/
 structure WeightDecomposition (C : Type u) [Category.{v} C]
     [MonoidalCategory C] [Preadditive C] where
   /-- The object of `k`-forms `Ω^k(A)` in `C`. -/
   forms : C
-  /-- The horizontal projection `π_H` (weight-0). -/
+  /-- The weight-zero projection `wt₀`. -/
   proj_H : forms ⟶ forms
-  /-- The vertical projection `π_V` (non-zero weight). -/
+  /-- The non-zero-weight projection `wt_{≠0}`. -/
   proj_V : forms ⟶ forms
   /-- Complementarity: `π_H + π_V = id`. -/
   complementary : proj_H + proj_V = 𝟙 forms

@@ -15,7 +15,8 @@
   "title": "Demand profile determines nuclear and atomic stability",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-derived-atom",
-    "papers/quantum-observable-universe/blocks/def-demand-profile"
+    "papers/quantum-observable-universe/blocks/def-demand-profile",
+    "papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-demand-stability"

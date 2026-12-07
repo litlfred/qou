@@ -7,13 +7,17 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 /-!
 # QOU.Archimedean.skein_coulomb_enhancement — Coulomb enhancement from electron-proton Skein crossings
 
-The Fermi function F_q(Z,E) = 2πη_q / (1 - e^{-2πη_q}) arises from
-evaluating the Skein polynomial on the full outgoing link (electron ∪
-nucleus) rather than the nucleus alone. Each electron-proton crossing
-carries Skein weight q, and the coherent product of Z such crossings
-gives the Sommerfeld factor.
+**Remark, heuristic** (the block is `rem:skein-coulomb-enhancement`). The
+block identifies the Fermi function F_q(Z,E) = 2πη_q / (1 - e^{-2πη_q}) with
+an evaluation of the Skein polynomial on the full outgoing link (electron ∪
+nucleus) rather than the nucleus alone, reading each electron-proton crossing
+as carrying Skein weight q. That Skein-to-phase-shift step is a modelling
+identification; nothing in this file derives the Sommerfeld factor from
+crossings. What is proved here are elementary analytic facts about the
+function `skeinCoulombFactor` itself (`≥ 1` for `η > 0`, limit `1` at `0⁺`,
+monotonicity); `skein_coulomb_enhancement` is a definition.
 
-LaTeX label: `prop:skein-coulomb-enhancement`
+LaTeX label: `rem:skein-coulomb-enhancement`
 
 ## References
 - [leitner2026] §6/skein-coulomb-enhancement

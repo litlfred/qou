@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.join(ROOT, "computations")); sys.path.insert(0, HERE)
 import mpmath as mp
 from mass_table_comprehensive import borromean_mass_prediction, M_E_MEV, COMPUTE_DPS
 from qou_substrate.constants import q_at
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 from qou_substrate.witness import atomic_write_json
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator
 from _exact_data import load_rows, measured_set, show
@@ -94,7 +95,7 @@ cl, rl = fit([mp.mpf(xx.numerator) / xx.denominator for xx in x], [t[2] for t in
 ce, re_ = fit(x, [t[4] for t in T])                                                     # AME, exact in Q
 out = dict(n=len(T), E1_exact_cell_identity=e1_all, E1_max_abs_local_minus_absolute_MeV=mp.nstr(maxdiff, 5),
            slope_local=mp.nstr(cl, 5), r2_local=mp.nstr(rl, 4), slope_ame=show(ce), r2_ame=show(re_, 4))
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpfj))
 atomic_write_json(os.path.join(HERE, "beta-word-difference.witness.json"), dict(
     description="Local word-difference vs absolute, A<=20, strong part only (scope a); E1 exact as a cell identity",
     q0Anchor="proton", checks={"E1_exact": e1_all}, allPassed=e1_all, data=out), indent=1, ensure_ascii=True)

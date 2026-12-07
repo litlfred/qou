@@ -41,7 +41,7 @@ $$
 $$
 
 on the transient summand $\ker \hat\tau_n$ between the two
-levels, where the :refterm[descent]{#descent} involution $\hat\tau_n$ separates the
+levels, where the :refterm[descent projection]{#descent-involution} $\hat\tau_n$ separates the
 descended part (where the residual $R_q$ lives) from the
 transient part (where the pentagon $q$-factor is exact).
 
@@ -64,7 +64,7 @@ $q$-graded jet stratification, not of the scalar $\hat V_i$'s:
 1. **Hecke braid relation** at the operator level (before
    :refterm[descent]{#descent} to scalars): $\sigma_s \sigma_{s+1} \sigma_s =
    \sigma_{s+1} \sigma_s \sigma_{s+1}$ in $H_n(R, q)$.
-2. **:refterm[Descent]{#descent} involution split**: $\hat\tau_n$ separates
+2. **:refterm[Descent projection]{#descent-involution} split**: $\hat\tau_n$ separates
    $H_n(R, q)$ into $\mathrm{im}\,\hat\tau_n$ (descended,
    level-$n$ contribution) and $\ker\,\hat\tau_n$ (transient,
    ascends to level $n+1$).

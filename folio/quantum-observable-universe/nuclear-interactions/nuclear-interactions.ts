@@ -52,6 +52,7 @@ export default chapter({
           label: "sec:confinement-selection-lp",
           blocks: [
             "confinement-lp",
+            "confinement-lp-proof",
             "confinement-nucleon-unit",
             "confinement-operator-selection",
             "confinement-operator-selection-proof",
@@ -239,6 +240,7 @@ export default chapter({
       blocks: [
         "atomic-braid-mass-intro",
         "atomic-lp-stability",
+        "atomic-lp-stability-proof",
         "atomic-lp-stability-dressing",
         "gram-matrix-h3-symbolic",
         "gram-matrix-h3-symbolic-proof",

@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ideal-tetrahedron-relabelling-invariance"
+  ],
   "cites": [
     "references/thurston1978",
     "references/neumann-zagier1985"

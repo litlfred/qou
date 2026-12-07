@@ -32,7 +32,7 @@ namespace QOU
 
     m(γ) = ‖MI∫_Σ (∇_A q, L ∧ F⁺)‖ = ‖Hol_{∇_A}(γ; 𝔊)‖
 
-    LaTeX: `\label{cor:mass-identity-C}`
+    LaTeX: `\label{def:mass-identity-C}`
     Ref: [yekutieli2015] -/
 -- Ref: [yekutieli2015] Yekutieli, "Nonabelian Multiplicative Integration on Surfaces," World Scientific 2015 (DOI: 10.1142/9537)
 structure ArchimedeanMassData where
@@ -61,7 +61,7 @@ non-negative and says nothing about the other two.  So
       data.categorical_mass_norm = data.mult_integral_norm
 
 both fail at the record `⟨0, 1, 0, le_refl 0⟩`, and so did
-`mass_is_holonomy` -- the Lean backing `cor:mass-identity-C` -- which
+`mass_is_holonomy` -- the Lean backing `def:mass-identity-C` -- which
 was derived from the two.
 
 The mathematics is not in dispute.  Yekutieli's nonabelian Stokes
@@ -98,7 +98,7 @@ theorem not_categorical_equals_multiplicative_integral :
   intro h
   simpa [freeNormData] using h freeNormData
 
-/-- **And so was the corollary derived from them**, `cor:mass-identity-C`. -/
+/-- **And so was the corollary derived from them**, `def:mass-identity-C`. -/
 theorem not_mass_is_holonomy :
     ¬ (∀ data : ArchimedeanMassData,
         data.categorical_mass_norm = data.holonomy_norm) := by

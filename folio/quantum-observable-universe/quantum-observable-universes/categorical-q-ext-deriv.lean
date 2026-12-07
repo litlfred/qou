@@ -44,10 +44,11 @@ universe u v
 
 /-- **Categorical q-deformed exterior derivative**.
 
-    On a quantum observable universe with weight decomposition `π_H, π_V`
-    and substrate parameter `q`, the q-deformed exterior derivative is
-    `d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d`.  It acts as `q⁻¹ d` on horizontal
-    forms and as `d` on vertical forms.
+    On a quantum observable universe with contact projections
+    `π_V = θ_A ∧ ι_ξ`, `π_H = id − π_V` and substrate parameter `q`, the
+    q-deformed exterior derivative is `d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d`.
+    Its output components are `π_H ∘ d_q = q⁻¹ π_H ∘ d` and
+    `π_V ∘ d_q = π_V ∘ d`.
 
     LaTeX: `\label{def:categorical-q-ext-deriv}` -/
 structure CategoricalQExtDeriv (C : Type u) [CategoryTheory.Category.{v} C]
@@ -56,7 +57,7 @@ structure CategoricalQExtDeriv (C : Type u) [CategoryTheory.Category.{v} C]
   frobHopf : @FrobeniusHopfData C _ _ _
   /-- The classical differential `d : Ωᵏ(A) → Ωᵏ⁺¹(A)`. -/
   d_classical : frobHopf.obj ⟶ frobHopf.obj
-  /-- The vertical projection `π_V`. -/
+  /-- The vertical contact projection `π_V = θ_A ∧ ι_ξ`. -/
   proj_V : frobHopf.obj ⟶ frobHopf.obj
   /-- The deformation parameter `q`. -/
   q : R_q
