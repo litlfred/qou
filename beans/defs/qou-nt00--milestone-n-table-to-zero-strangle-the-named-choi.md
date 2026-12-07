@@ -13,7 +13,7 @@ updated_at: 2026-12-07T13:50:00Z
 
 Owner, 2026-12-04 15:52Z (msg cmsg_01CLiYvjTLE97k3bqmy2GDQM9hnUueyp8VBtbJWs9miYp7), verbatim: "make that a milestone-- Ntable to strangle". Goal: the register of named choices (folio/quantum-observable-universe/introduction/intro-named-choices.md) drains to zero: every choice is derived, merged, or moved to a cited premise. Ratchet: scripts/named-choices-ratchet.py --check (baseline scripts/named-choices-baseline.json, strict gate `named-choices` in scripts/lean-qa.py); the active count only goes down. Changing or retiring a choice needs the owner's card.
 
-Count history: 27 (Dec 3) → 23 (Dec 4, owner card "All three": N27 from N28, N10 into N9, N6/N7 into N5; PR #11326).  → 24 counted after N30–N45 were registered (Dec 5–7) → 22 (Dec 7, owner card option A: N3 derived from N1/N2, N40 relabelled a fit; PR #12869).
+Count history: 27 (Dec 3) → 23 (Dec 4, owner card "All three": N27 from N28, N10 into N9, N6/N7 into N5; PR #11326).  → 24 counted after N30–N45 were registered (Dec 5–7) → 22 (Dec 7, owner card option A: N3 derived from N1/N2, N40 relabelled a fit; PR #12869).  → 20 (Dec 7, owner card option A: N32 derived under Route A, N11 into N35/N36; PR #12910).
 
 One epic per group: qou-nt01 Orientation (N29), qou-nt02 Neutral words (N1–N3), qou-nt03 Lepton words (N5, N8), qou-nt04 Quark and hadron words (N4, N9, N11, N26), qou-nt05 States and electroweak (N12, N13, N15), qou-nt06 Mass tower (N16–N21, N23–N25), qou-nt07 Gravity (N28; research child qou-nt09 Clifford route).
 
