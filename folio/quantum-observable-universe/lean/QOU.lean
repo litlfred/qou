@@ -1432,6 +1432,7 @@ import QOU.FluidDynamics.IntegerSpin
 import QOU.FluidDynamics.AetherNetworkShunt
 import QOU.FluidDynamics.AetherFusionCited
 import QOU.FluidDynamics.AetherFusionSl3
+import QOU.FluidDynamics.AetherJonesTrace
 -- Anchor-followups cluster (beans qou-o3ta / qou-4g4a): the interface scalar,
 -- the Markov-Gram signature, and the Temperley-Lieb tower. Added to the root
 -- import list 2026-08-09 -- all three were ORPHANS, compiling only when named
