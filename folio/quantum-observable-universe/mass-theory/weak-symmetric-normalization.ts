@@ -33,12 +33,12 @@ export default definition({
     {
       kind: "status",
       date: "2026-12-07",
-      body: "Restated from `conj:weak-symmetric-normalization` to a definition (owner card 2026-12-07 15:34Z, \"Make it a definition plus a remark\"; bean `qou-z4ti`). The block now defines only the polynomial, which is unconditional algebra. Its former reading as the electroweak symmetric-channel weight, now superseded, is in `rem:weak-symmetric-normalization-reading`, which carries the former `uses[]`.",
+      body: "Restated from `conj:weak-symmetric-normalization` to a definition (owner card 2026-12-07 15:34Z, \"Make it a definition plus a remark\"; bean `qou-z4ti`). The block now defines only the polynomial, which is unconditional algebra. Its former reading as the electroweak symmetric-channel weight was superseded; the remark that briefly carried it (`rem:weak-symmetric-normalization-reading`) was retired to fsh-guts (`retired-blocks/mass-theory/`) under the owner's ruling of 2026-12-07 15:40Z that the paper keeps no history of its own construction.",
     },
     {
       kind: "caveat",
       date: "2026-12-07",
-      body: "**Superseded (bean `qou-z4ti`).** By this block's own 2026-11-21 status note, the bar-self-dual cell trace $\\mathrm{tr}_{\\rm pure}$ supersedes this conjecture. Restated the same day: the polynomial stays here as a definition, and the superseded reading is in `rem:weak-symmetric-normalization-reading`.",
+      body: "**Superseded (bean `qou-z4ti`).** By this block's own 2026-11-21 status note, the bar-self-dual cell trace $\\mathrm{tr}_{\\rm pure}$ supersedes this conjecture. Restated the same day: the polynomial stays here as a definition; the superseded reading is retired to fsh-guts.",
     },
     { kind: "status", date: "2026-11-21", body: "Demoted from `conj:weak-symmetric-normalization` (owner, #8526, 2026-11-21; bean qou-tm3c). The identity $(q^4+q^6+q^8)/3 = q^4(1+q^2+q^4)/3$ is unconditional algebra. Its reading as the electroweak symmetric-channel weight is not derived (the block says so), and an earlier note already called the block demoted and open." },
     {

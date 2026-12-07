@@ -12,4 +12,4 @@ $$
 
 *an element of any commutative ring in which $3$ is invertible.*
 
-The two forms agree by unconditional algebra. Its earlier reading as the electroweak symmetric-channel weight is superseded; the remark that follows records it.
+The two forms agree by unconditional algebra.
