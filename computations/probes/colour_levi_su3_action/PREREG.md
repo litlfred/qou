@@ -49,3 +49,12 @@ Pass = all exactly zero. Any nonzero entry is a failure and is reported as such.
 
 No instance of the class; nothing about α_s, masses, the colour-tube monodromy (`qou-et5f`
 geometric half) or the double centraliser.
+
+## Result (2026-12-07, after the run)
+
+- `probe.py`: C1 passes for `n = 2, 3, 4`; all 14 commutators of `R₁₂`, `R₂₃` with `Δ²E_i`,
+  `Δ²F_i`, `Δ²L_j` on `W^⊗3` are exactly zero. ALL PASS.
+- Lean `QOU/StandardModel/ColourLeviGl3Action.lean`: C1 `jimbo_eq_reindex_rCheckN`, C2
+  `reindex_embedPair`, C3 `colourStrand_commute_raise/_lower/_cartan`,
+  `adjoin_colourStrand_le_centralizer`, `h3_colour_le_centralizer`. Sorry-free (lean-direct,
+  `autoImplicit=false`); axioms `propext`, `Classical.choice`, `Quot.sound`.
