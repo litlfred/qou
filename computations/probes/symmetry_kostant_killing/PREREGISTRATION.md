@@ -49,3 +49,12 @@ mpmath at 80 dps.
 ## Success criterion for the lead (fixed now)
 c = 16 or c = 4 in the top decile of the c-grid on r1 for both all rows and A <= 40, with positive ε. Otherwise the
 lead is reported as negative for the beta step, whatever P1-P4 give.
+
+## Outcome (written after `score_probe.py`; result in `score_result.json`)
+- P1 mostly held: on r1 all R^2 < 0.06 (K16 0.018 all rows, 0.048 odd A; K4 0.032 / 0.056, slightly over the 0.02 bound with ε > 0).
+- P2 FALSE: on r0 K16 beats W0 by 0.17 (all rows, intercept: 0.403 vs 0.236; A <= 40: 0.669 vs 0.333). It does not beat the ladder column itself (0.450; A <= 40: 0.750), and is close to the classical C2 (0.373).
+- P3 split: A <= 40, r0, intercept: c = 16 ranks 18/101 (held); without intercept c = 16 ranks 1/101 (failed).
+- P4 held: required ε(K16, r0, all, intercept) = 36.7 MeV (> 0); without intercept 15.5 MeV. Not derived, not adopted.
+- Success criterion FAILED: on r1 (after the ladder) c = 4 ranks 3/101 on all rows but 94/101 at A <= 40; c = 16 ranks 17 and 87.
+Verdict: the Killing-form 1/(A+16) is a better-shaped 1/A term than the bare Wigner Casimir before the Pauli ladder, but after the
+ladder it explains nothing more: the ladder already carries this counting. Lead 4 is negative for the beta step.
