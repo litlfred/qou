@@ -1,6 +1,7 @@
 import QOU.MassTheory.FiveTwoOffset.Bounds
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Normed.Group.FunctionSeries
+import QOU.Core.CutLimit
 
 /-!
 # The `E`-sums of the 5₂ towers (bean qou-sdx1)
@@ -15,17 +16,19 @@ geometric rate `1/5`).
 
 namespace QOU.Transcendental.FiveTwoOffset
 
-open QOU.Mass.FiveTwoOffset
+open QOU.Mass.FiveTwoOffset QOU.Core.CutLimit
 
 /-- `E_l⁽ⁿ⁾(q)`. -/
 noncomputable def eSum (l n : ℕ) (q : ℝ) : ℝ := ∑' s, eTerm l n s q
 
-/-- **The `E`-sums on `[0, 1/10]`**: continuous, between `0` and `5/18`, and within
-`(25/18)(1/5)^{S+1}` of the partial sum of their first `S` summands. -/
+/-- **The `E`-sums on `[0, 1/10]`**: continuous, between `0` and `5/18`, within
+`(25/18)(1/5)^{S+1}` of the partial sum of their first `S` summands, and so the located cut of
+those partial sums (geometric rate `1/5`). -/
 theorem eSum_facts {l : ℕ} (hl : l ≤ 2) (n : ℕ) :
     ContinuousOn (eSum l n) (Set.Icc 0 (1 / 10)) ∧
     ∀ q ∈ Set.Icc (0 : ℝ) (1 / 10), 0 ≤ eSum l n q ∧ eSum l n q ≤ 5 / 18 ∧
-      ∀ S : ℕ, |eSum l n q - ∑ s ∈ Finset.range S, eTerm l n s q| ≤ 25 / 18 * (1 / 5) ^ (S + 1) := by
+      (∀ S : ℕ, |eSum l n q - ∑ s ∈ Finset.range S, eTerm l n s q| ≤ 25 / 18 * (1 / 5) ^ (S + 1)) ∧
+      ConvergesTo (fun S => ∑ s ∈ Finset.range S, eTerm l n s q) (eSum l n q) := by
   have hg : Summable (fun s : ℕ => (10 / 9 : ℝ) * (1 / 5) ^ (s + 1)) := by
     have h := (summable_geometric_of_lt_one (r := (1 / 5 : ℝ)) (by norm_num) (by norm_num)).mul_left
       (10 / 9 * (1 / 5))
@@ -40,7 +43,22 @@ theorem eSum_facts {l : ℕ} (hl : l ≤ 2) (n : ℕ) :
   have hs : ∀ q ∈ Set.Icc (0 : ℝ) (1 / 10), Summable (fun s => eTerm l n s q) := fun q hq =>
     Summable.of_nonneg_of_le (fun s => eTerm_nonneg hq.1 hq.2 l n s)
       (fun s => eTerm_le hq.1 hq.2 hl n s) hg
-  refine ⟨?_, fun q hq => ⟨tsum_nonneg (fun s => eTerm_nonneg hq.1 hq.2 l n s), ?_, fun S => ?_⟩⟩
+  have htail : ∀ q ∈ Set.Icc (0 : ℝ) (1 / 10), ∀ S : ℕ,
+      |eSum l n q - ∑ s ∈ Finset.range S, eTerm l n s q| ≤ 25 / 18 * (1 / 5) ^ (S + 1) := by
+    intro q hq S
+    have hsplit := (hs q hq).sum_add_tsum_nat_add S
+    have htail0 : 0 ≤ ∑' s, eTerm l n (s + S) q :=
+      tsum_nonneg (fun s => eTerm_nonneg hq.1 hq.2 l n _)
+    have htail : ∑' s, eTerm l n (s + S) q ≤ 25 / 18 * (1 / 5) ^ (S + 1) := by
+      rw [← hgsum S]
+      exact ((summable_nat_add_iff S).mpr (hs q hq)).tsum_le_tsum
+        (fun s => eTerm_le hq.1 hq.2 hl n (s + S)) ((summable_nat_add_iff S).mpr hg |>.congr
+          (fun s => by ring_nf))
+    unfold eSum
+    rw [← hsplit, add_sub_cancel_left, abs_of_nonneg htail0]
+    exact htail
+  refine ⟨?_, fun q hq => ⟨tsum_nonneg (fun s => eTerm_nonneg hq.1 hq.2 l n s), ?_, htail q hq,
+    convergesTo_of_geometric (r := 1 / 5) (C := 5 / 18) (K₀ := 0) (by norm_num) (by norm_num) fun S _ => ?_⟩⟩
   · apply continuousOn_tsum (u := fun s : ℕ => (10 / 9 : ℝ) * (1 / 5) ^ (s + 1)) _ hg
     · intro s q hq
       rw [Real.norm_eq_abs, abs_of_nonneg (eTerm_nonneg hq.1 hq.2 l n s)]
@@ -55,16 +73,8 @@ theorem eSum_facts {l : ℕ} (hl : l ≤ 2) (n : ℕ) :
     have h0 := hgsum 0
     simp only [add_zero] at h0
     unfold eSum; linarith
-  · have hsplit := (hs q hq).sum_add_tsum_nat_add S
-    have htail0 : 0 ≤ ∑' s, eTerm l n (s + S) q :=
-      tsum_nonneg (fun s => eTerm_nonneg hq.1 hq.2 l n _)
-    have htail : ∑' s, eTerm l n (s + S) q ≤ 25 / 18 * (1 / 5) ^ (S + 1) := by
-      rw [← hgsum S]
-      exact ((summable_nat_add_iff S).mpr (hs q hq)).tsum_le_tsum
-        (fun s => eTerm_le hq.1 hq.2 hl n (s + S)) ((summable_nat_add_iff S).mpr hg |>.congr
-          (fun s => by ring_nf))
-    unfold eSum
-    rw [← hsplit, add_sub_cancel_left, abs_of_nonneg htail0]
-    exact htail
+  · rw [abs_sub_comm, Nat.sub_zero]
+    calc _ ≤ 25 / 18 * (1 / 5 : ℝ) ^ (S + 1) := htail q hq S
+      _ = 5 / 18 * (1 / 5) ^ S := by rw [pow_succ]; ring
 
 end QOU.Transcendental.FiveTwoOffset

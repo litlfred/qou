@@ -13,7 +13,7 @@ Archimedean step: T2 `tower_facts` (integer-index towers summed at a point, rate
 
 namespace QOU.Transcendental.FiveTwoOffset
 
-open QOU.Mass.FiveTwoOffset
+open QOU.Mass.FiveTwoOffset QOU.Core.CutLimit
 
 /-- The `E`-values at `q`. -/
 noncomputable def eVals (q : ℝ) : ℕ → ℕ → ℝ := fun l n => eSum l n q
@@ -24,14 +24,17 @@ noncomputable def towerP (k j : ℕ) (q : ℝ) : ℝ := ∑' n, termP (eVals q) 
 /-- `H⁻_{k, j−1}(q)`. -/
 noncomputable def towerM (k j : ℕ) (q : ℝ) : ℝ := ∑' n, termM (eVals q) q k j n
 
-/-- **The towers on `[0, 1/10]`**: continuous, and within `10⁻¹²` of their first six summands;
-the `E`-values satisfy the bounds `EBounds` used by the summand majorant. -/
+/-- **The towers on `[0, 1/10]`**: continuous, within `10⁻¹²` of their first six summands, and
+the located cuts of their partial sums (geometric rate `1/2`); the `E`-values satisfy the bounds
+`EBounds` used by the summand majorant. -/
 theorem tower_facts {k j : ℕ} (hk : k ≤ 2) (hj : j ≤ 2) :
     (∀ q ∈ Set.Icc (0 : ℝ) (1 / 10), EBounds (eVals q)) ∧
     ContinuousOn (towerP k j) (Set.Icc 0 (1 / 10)) ∧ ContinuousOn (towerM k j) (Set.Icc 0 (1 / 10)) ∧
     ∀ q ∈ Set.Icc (0 : ℝ) (1 / 10),
       |towerP k j q - ∑ n ∈ Finset.range 6, termP (eVals q) q k j n| ≤ 1 / 10 ^ 12 ∧
-      |towerM k j q - ∑ n ∈ Finset.range 6, termM (eVals q) q k j n| ≤ 1 / 10 ^ 12 := by
+      |towerM k j q - ∑ n ∈ Finset.range 6, termM (eVals q) q k j n| ≤ 1 / 10 ^ 12 ∧
+      ConvergesTo (fun N => ∑ n ∈ Finset.range N, termP (eVals q) q k j n) (towerP k j q) ∧
+      ConvergesTo (fun N => ∑ n ∈ Finset.range N, termM (eVals q) q k j n) (towerM k j q) := by
   set I := Set.Icc (0 : ℝ) (1 / 10) with hI
   have hE : ∀ q ∈ I, EBounds (eVals q) := by
     intro q hq
@@ -53,9 +56,10 @@ theorem tower_facts {k j : ℕ} (hk : k ≤ 2) (hj : j ≤ 2) :
     rw [tsum_mul_left, tsum_geometric_of_lt_one (by norm_num) (by norm_num)]; norm_num
   have key : ∀ f : ℕ → ℝ → ℝ, (∀ n, ContinuousOn (f n) I) → (∀ n, ∀ q ∈ I, |f n q| ≤ towerMaj n) →
       ContinuousOn (fun q => ∑' n, f n q) I ∧
-        ∀ q ∈ I, |∑' n, f n q - ∑ n ∈ Finset.range 6, f n q| ≤ 1 / 10 ^ 12 := by
+        (∀ q ∈ I, |∑' n, f n q - ∑ n ∈ Finset.range 6, f n q| ≤ 1 / 10 ^ 12) ∧
+        ∀ q ∈ I, ConvergesTo (fun N => ∑ n ∈ Finset.range N, f n q) (∑' n, f n q) := by
     intro f hc hb
-    refine ⟨continuousOn_tsum hc hmaj (fun n q hq => ?_), fun q hq => ?_⟩
+    refine ⟨continuousOn_tsum hc hmaj (fun n q hq => ?_), fun q hq => ?_, fun q hq => ?_⟩
     · rw [Real.norm_eq_abs]; exact le_trans (hb n q hq) (towerMaj_le n)
     · have hs : Summable (fun n => f n q) :=
         Summable.of_norm_bounded hmaj (fun n => by
@@ -70,6 +74,24 @@ theorem tower_facts {k j : ℕ} (hk : k ≤ 2) (hj : j ≤ 2) :
             hs6.norm.tsum_le_tsum (fun m => by
               rw [Real.norm_eq_abs]; exact le_trans (hb (m + 6) q hq) (towerMaj_tail_le m)) hg
         _ ≤ 1 / 10 ^ 12 := htailsum
+    · have hs : Summable (fun n => f n q) :=
+        Summable.of_norm_bounded hmaj (fun n => by
+          rw [Real.norm_eq_abs]; exact le_trans (hb n q hq) (towerMaj_le n))
+      refine convergesTo_of_geometric (r := 1 / 2) (C := 224) (K₀ := 0) (by norm_num) (by norm_num)
+        fun N _ => ?_
+      rw [Nat.sub_zero, abs_sub_comm, ← hs.sum_add_tsum_nat_add N, add_sub_cancel_left]
+      have hsN : Summable (fun n => f (n + N) q) := (summable_nat_add_iff N).mpr hs
+      have hg : Summable (fun m : ℕ => (112 * (1 / 2) ^ N : ℝ) * (1 / 2) ^ m) :=
+        (summable_geometric_of_lt_one (by norm_num) (by norm_num)).mul_left _
+      calc |∑' n, f (n + N) q| = ‖∑' n, f (n + N) q‖ := (Real.norm_eq_abs _).symm
+        _ ≤ ∑' n, ‖f (n + N) q‖ := norm_tsum_le_tsum_norm hsN.norm
+        _ ≤ ∑' m : ℕ, (112 * (1 / 2) ^ N : ℝ) * (1 / 2) ^ m :=
+            hsN.norm.tsum_le_tsum (fun m => by
+              rw [Real.norm_eq_abs]
+              refine le_trans (hb (m + N) q hq) (le_trans (towerMaj_le _) (le_of_eq ?_))
+              rw [pow_add]; ring) hg
+        _ = 224 * (1 / 2) ^ N := by
+            rw [tsum_mul_left, tsum_geometric_of_lt_one (by norm_num) (by norm_num)]; norm_num; ring
   have hcP : ∀ n, ContinuousOn (fun q => termP (eVals q) q k j n) I := by
     intro n
     have h1 := hEc 1 (by norm_num) n
@@ -88,10 +110,10 @@ theorem tower_facts {k j : ℕ} (hk : k ≤ 2) (hj : j ≤ 2) :
     apply ContinuousOn.mul
     · exact ContinuousOn.div (by fun_prop) (by fun_prop) (fun q hq => hpoch0 n q hq)
     · interval_cases k <;> simp only [pk] <;> fun_prop
-  obtain ⟨cP, tP⟩ := key (fun n q => termP (eVals q) q k j n) hcP
+  obtain ⟨cP, tP, gP⟩ := key (fun n q => termP (eVals q) q k j n) hcP
     (fun n q hq => abs_termP_le (hE q hq) hq.1 hq.2 hk hj n)
-  obtain ⟨cM, tM⟩ := key (fun n q => termM (eVals q) q k j n) hcM
+  obtain ⟨cM, tM, gM⟩ := key (fun n q => termM (eVals q) q k j n) hcM
     (fun n q hq => abs_termM_le (hE q hq) hq.1 hq.2 hk hj n)
-  exact ⟨hE, cP, cM, fun q hq => ⟨tP q hq, tM q hq⟩⟩
+  exact ⟨hE, cP, cM, fun q hq => ⟨tP q hq, tM q hq, gP q hq, gM q hq⟩⟩
 
 end QOU.Transcendental.FiveTwoOffset
