@@ -840,6 +840,7 @@ import QOU.MassTheory.LinkingWeightWedderburn
 -- imported it, so it was invisible to blueprint/doc-gen import walks.
 import QOU.MassTheory.BondFactorClassicalFloor
 import QOU.MassTheory.TwoRowTwoColumnCollision
+import QOU.MassTheory.TwoTermTowerCounts
 import QOU.MassTheory.TraceConventionGate
 import QOU.MassTheory.NeutronProtonEMSign
 import QOU.MassTheory.PhotonClaspChargeForm
@@ -2480,6 +2481,8 @@ import QOU.StandardModel.BringConjugationOnGm
 import QOU.StandardModel.ColourStrandCount
 import QOU.StandardModel.OrderTwentyFourSubgroupsArePointStabilisers
 import QOU.StandardModel.ComplexVolumeSignPlacement
+import QOU.StandardModel.QuarkWordMassDeterminant
+import QOU.StandardModel.QuarkTopRowFromWeightSymmetry
 import QOU.Confinement.HopfElectronTwoTermMass
 import QOU.Nuclear.LeptonTwoTermStokesCovariance
 import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
@@ -2926,6 +2929,9 @@ import QOU.BraidsAndKnots.HabiroAdicCutAndHahnTransseriesError
 import QOU.Observations.QCltTouchardRiordanMarkovTower
 import QOU.MassTheory.MTower.ChebyshevStates
 import QOU.MassTheory.MTower.ColourFidelity
+import QOU.MassTheory.MTower.ChainChartRecursion
+import QOU.MassTheory.MTower.ChainChartFactorisation
+import QOU.MassTheory.MTower.FilteredLocality
 import QOU.MassTheory.MTower.SlotDividedPower
 import QOU.MassTheory.MTower.ContactSpectralFunctional
 import QOU.MassTheory.MTower.LogDetSubmodular
