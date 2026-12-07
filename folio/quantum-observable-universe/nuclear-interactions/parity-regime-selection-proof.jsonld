@@ -14,7 +14,9 @@
   "kind": "proof",
   "title": "Proof of Parity regime selection for Q-values",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-parity-regime-selection"
+    "papers/quantum-observable-universe/blocks/thm-parity-regime-selection",
+    "papers/quantum-observable-universe/blocks/def-spectator-normalization",
+    "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization"
   ],
   "text": "parity-regime-selection-proof.md",
   "provenance": "authored"

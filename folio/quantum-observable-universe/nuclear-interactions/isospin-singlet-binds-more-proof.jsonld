@@ -22,7 +22,7 @@
     "nn-channel",
     "convention-d"
   ],
-  "leanRef": "qou:QOU.Nuclear.InterfaceScalar.singlet_binds_more",
+  "leanRef": "qou:QOU.QBeta.InterfaceScalar.singlet_binds_more",
   "text": "isospin-singlet-binds-more-proof.md",
   "provenance": "authored"
 }

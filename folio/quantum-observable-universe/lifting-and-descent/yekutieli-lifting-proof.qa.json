@@ -1131,6 +1131,21 @@
         "reviewed_at": "2026-11-24T09:46:03.347Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "d4633ae0c62f",
+          "ts": "1dce1065ac28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "The gerbe and central-extension hypothesis is now in the statement; from it the lifts of an object form a B-gerbe classified in H^2(M,B), so a lift exists iff kappa_n = 0, and the archimedean band has H^2 = 0 on a closed surface by the exponential sequence."
       }
     ],
     "da-lean-narrative-divergence": [

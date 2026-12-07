@@ -1,11 +1,9 @@
-**Proof sketch.** Monoidality, the intertwining of $\ast_q$ with composition, is asserted to follow from the coproduct axiom without the computation. Moreover the construction below produces, for each $s$, an element of $\mathrm{Hom}(\mathbf{1}, A)$, whereas the statement asks for a functor $\mathrm{End}_{\mathbf{C}}(A) \to \mathrm{End}_{\mathbf{C}}(A)$; the passage from one to the other is not given.
+**Proof.** The claim is that the defining formula $\mathcal{L}[f](s) = \mathrm{tr}_M\bigl(\exp_q(-s\cdot)\cdot f\bigr)$ makes sense for each endomorphism $f$ and each $s$, and that it is linear in $f$. Each ingredient of the formula has to be shown to exist and to have the right source and target.
 
-The grouplike $\exp_q(-s\cdot) \in G(\mathcal{H}_q)$ exists by
-[existence of the $q$-exponential](#prop:q-exponential-exists).  The Markov
-trace $\mathrm{tr}_M \colon \mathrm{End}_{\mathbf{C}}(A) \to \mathbf{1}$
-exists by the rigid structure and :refterm[Frobenius pairing]{#frobenius-pairing}.  For each $s$,
-the morphism
-$\mathcal{L}[f](s) = \mathrm{tr}_M(\exp_q(-s\cdot) \cdot f)$ is
-therefore a well-defined element of $\mathrm{Hom}(\mathbf{1}, A)$.
-Functoriality in $f$ and monoidality (intertwining $\ast_q$ with
-$\cdot$) follow from the coproduct axiom on $\exp_q$.
+*The exponential gives an endomorphism.* By [existence of the $q$-exponential](#prop:q-exponential-exists), for each $s$ there is a grouplike element $\exp_q(-s\cdot)$ of $\mathcal{H}_q$, and its action on $A$ gives an endomorphism of $A$. Composing it with $f \in \mathrm{End}_{\mathbf{C}}(A)$ gives another endomorphism of $A$.
+
+*The trace lands in the scalars.* Because $A$ is rigid, it has a Markov trace $\mathrm{tr}_M \colon \mathrm{End}_{\mathbf{C}}(A) \to \mathrm{End}(\mathbf{1})$, built from the evaluation and coevaluation maps that the [Frobenius pairing](#def:frobenius-pairing) supplies. Applied to the composite of the previous step, it gives an element $\mathcal{L}[f](s)$ of $\mathrm{End}(\mathbf{1})$.
+
+*Linearity.* Composition with the fixed endomorphism $\exp_q(-s\cdot)$ is linear in $f$, and $\mathrm{tr}_M$ is linear, so $f \mapsto \mathcal{L}[f](s)$ is linear for each $s$.
+
+*What is not claimed.* Monoidality, $\mathcal{L}[f \ast_q g] = \mathcal{L}[f]\cdot\mathcal{L}[g]$, is where the grouplike property of the exponential should enter, as $e^{-s(x+y)} = e^{-sx}e^{-sy}$ does classically. It needs $\ast_q$ to be fixed as the product dual to the coproduct of $\mathcal{H}_q$, and it is stated separately as [a conjecture](#conj:categorical-laplace-monoidal). The Lean witness is the identity map, which satisfies the formal structure only because that structure quantifies over every binary operation in place of $\ast_q$ and so forces the transform to be the identity; it does not formalise the Laplace transform. $\square$

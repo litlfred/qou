@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-skein-binding-lagrangian"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-beta-stability"
+  ],
   "tags": [
     "stability",
     "beta-decay",

@@ -40,14 +40,15 @@ structure DescentTower where
 structure BranchData where
   /-- Degree of the branched covering π : S → P(V). -/
   degree : ℕ
-  /-- Euler characteristic χ(A) = tr(id_A). -/
+  /-- Euler characteristic χ(S) of the covering surface S. -/
   eulerChar : ℤ
   /-- Number of branch points. -/
   numBranchPoints : ℕ
-  /-- Total ramification R_tot = 2d + |χ(A)| (Riemann–Hurwitz). -/
+  /-- Total ramification R_tot = 2d − χ(S) (Riemann–Hurwitz over P(V), χ(P(V)) = 2). -/
   totalRamification : ℕ
-  /-- The Riemann–Hurwitz identity. -/
-  riemann_hurwitz : totalRamification = 2 * degree + eulerChar.natAbs
+  /-- The Riemann–Hurwitz identity χ(S) = d · 2 − R_tot, solved for R_tot.
+      It agrees with 2d + |χ(S)| only when χ(S) ≤ 0. -/
+  riemann_hurwitz : (totalRamification : ℤ) = 2 * (degree : ℤ) - eulerChar
 
 /-- **Terminal fiber data** at a branch point. -/
 structure TerminalFiber where
@@ -148,8 +149,8 @@ theorem qu_to_qou_chi_neg_six (X : QuToQou) (hχ : X.eulerChar = -6) :
 
 /-- Property (4): the Riemann–Hurwitz branch-point identity. -/
 theorem qu_to_qou_riemann_hurwitz (X : QuToQou) :
-    X.branchData.totalRamification
-      = 2 * X.branchData.degree + X.branchData.eulerChar.natAbs :=
+    (X.branchData.totalRamification : ℤ)
+      = 2 * (X.branchData.degree : ℤ) - X.branchData.eulerChar :=
   X.branchData.riemann_hurwitz
 
 end QOU
