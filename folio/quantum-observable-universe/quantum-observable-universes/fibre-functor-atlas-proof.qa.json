@@ -266,6 +266,36 @@
         "severity": "critical",
         "evidence": "\"Any two fibre functors are isomorphic\" is false in general. Over ℚ, fibre functors of Rep(μ₂) correspond to μ₂-torsors, classified by ℚ^×/(ℚ^×)², so they are not all isomorphic. The gerbe claim holds only fpqc-locally. Iso(τ',τ'') is an Aut(τ'')-torsor, not an Aut(τ)-torsor. The proof also cites su2-emergence as \"Tannaka–Krein\".",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "f4c56ea72dad",
+          "ts": "20d439ccacca"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:21:05.000Z",
+        "reviewed_sha": "7c039ef27015b7b292693f25f773516b3fd6667b",
+        "notes": "Rewritten: the torsor is now under Aut(tau') with the identification to G via a chosen tau iso tau' made explicit; Tannaka-Krein is cited to Deligne 1990 rather than su2-emergence; the proof is restricted to algebraically closed R as the statement now is. Warn: Deligne's connectedness theorem needs a symmetric (Tannakian) category, and for q^2 != 1 the braiding is not a symmetry, so the gerbe claim is conditional; owner item."
+      },
+      {
+        "field_hash": {
+          "md": "ad7682b798af",
+          "ts": "20d439ccacca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:25.000Z",
+        "reviewed_sha": "e3a0fa1fdb9ca9f4b31525328dbd0d8f483e9c66",
+        "notes": "Statement now says the isomorphism sets are empty or G-torsors and assumes connectedness for the gerbe clause, naming Deligne's symmetric case; the proof's torsor and cocycle steps and its connectedness discussion match."
       }
     ],
     "da-lean-narrative-divergence": [

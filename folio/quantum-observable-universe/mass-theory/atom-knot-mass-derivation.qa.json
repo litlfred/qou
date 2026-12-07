@@ -1487,7 +1487,7 @@
           "pagerank": 0.000732,
           "edge_span_max": 5,
           "edge_span_mean": 5,
-          "worst_target": "emits fwd-ref to quantum-observable-universe/appendix-knot-periodic-table: prop:recursive-atom-knot-atlas"
+          "worst_target": "emits fwd-ref to quantum-observable-universe/appendix-knot-periodic-table: def:recursive-atom-knot-atlas"
         }
       }
     ],

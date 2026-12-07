@@ -1020,6 +1020,21 @@
         "severity": "critical",
         "evidence": "Step (1) says \"the set of such projectors is precisely P(V)\". That is false without ρ† = ρ: the oblique idempotent [[1,1],[0,0]] has rank 1 and trace 1 and the same image as an orthogonal projector. The (2σ)² = id computation is correct.",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "a42b01b54652",
+          "ts": "a2c4afee3a00"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:20:15.000Z",
+        "reviewed_sha": "753c0fc8265cd240a09af1434482e081451274eb",
+        "notes": "The objection (rank-1 idempotents are not P(V) without rho dagger = rho) no longer applies: the proof defines a projector as a self-adjoint idempotent throughout, uses orthogonal projection onto the image for the bijection with lines, and now explains the oblique counterexample in the opening paragraph. The Lean coverage (involution; unitary conjugacy to diag(1/2,-1/2); G/T not formalised) is stated."
       }
     ],
     "da-lean-narrative-divergence": [
