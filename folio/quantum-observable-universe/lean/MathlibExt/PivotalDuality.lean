@@ -21,6 +21,14 @@ theorem endUnit_comm (f g : 𝟙_ C ⟶ 𝟙_ C) : f ≫ g = g ≫ f := by
   simp only [← Category.assoc] at h
   exact ((cancel_mono _).mp h).symm
 
+/-- A scalar `c : 𝟙 ⟶ 𝟙`, whiskered onto `Y` and pushed through a map `Y ⟶ 𝟙`, comes out as
+post-composition with `c`. -/
+theorem whiskerRight_scalar_leftUnitor {Y : C} (c : 𝟙_ C ⟶ 𝟙_ C) (h : Y ⟶ 𝟙_ C) :
+    (c ▷ Y) ≫ (λ_ Y).hom ≫ h = (λ_ Y).hom ≫ h ≫ c := by
+  rw [← leftUnitor_naturality, ← whisker_exchange_assoc, ← leftUnitor_naturality_assoc,
+    whiskerRight_id, unitors_equal]
+  simp
+
 end Scalars
 
 section Pivotal
@@ -158,6 +166,40 @@ theorem rightAdjointMate_evaluation (X : C) :
           ⊗≫ ε_ X (HasRightDual.rightDual X) := by
         rw [ExactPairing.evaluation_coevaluation'']; monoidal
     _ = _ := by monoidal
+
+/-- The scalar the unit's transported evaluation produces. -/
+noncomputable def pivScalar : 𝟙_ C ⟶ 𝟙_ C :=
+  (ρ_ (𝟙_ C)).inv ≫ (𝟙_ C ◁ unitCoev) ≫ pivEv (𝟙_ C)
+
+/-- Naturality against `λ_ Z` together with monoidality at `(𝟙, Z)`: the scalar is absorbed. -/
+theorem pivEv_comp_pivScalar (Z : C) : pivEv Z ≫ pivScalar = pivEv Z := by
+  have hd := pivEv_dinat (λ_ Z).hom
+  rw [pivEv_tensor, ← MonoidalCategory.whiskerLeft_comp_assoc, rightAdjointMate_leftUnitor] at hd
+  rw [← cancel_epi ((λ_ Z).hom ▷ (HasRightDual.rightDual Z)), ← hd]
+  unfold pivScalar
+  calc _ = 𝟙 _ ⊗≫ (((𝟙_ C ◁ pivEv Z) ▷ 𝟙_ C) ≫ (𝟙_ C ⊗ 𝟙_ C) ◁ unitCoev)
+          ⊗≫ pivEv (𝟙_ C) := by monoidal
+    _ = 𝟙 _ ⊗≫ ((𝟙_ C ⊗ (Z ⊗ HasRightDual.rightDual Z)) ◁ unitCoev
+          ≫ (𝟙_ C ◁ pivEv Z) ▷ unitDual C) ⊗≫ pivEv (𝟙_ C) := by rw [whisker_exchange]
+    _ = _ := by monoidal
+
+/-- **The pivotor is normalised on the unit**: the scalar is `1`.  Snake at `𝟙`, then the
+absorption above, then cancel the pivotor. -/
+theorem pivScalar_eq_id : (pivScalar : 𝟙_ C ⟶ 𝟙_ C) = 𝟙 _ := by
+  have hs := pivEv_snake (𝟙_ C)
+  have ha := pivEv_comp_pivScalar (𝟙_ C)
+  have key : (ρ_ (𝟙_ C)).hom ≫ (pivotorApp (𝟙_ C)).hom
+      = ((ρ_ (𝟙_ C)).hom ≫ (pivotorApp (𝟙_ C)).hom) ≫ (pivotorApp (𝟙_ C)).inv ≫ pivScalar
+          ≫ (pivotorApp (𝟙_ C)).hom := by
+    conv_lhs => rw [← hs, ← ha, comp_whiskerRight]
+    rw [← hs]
+    simp only [Category.assoc]
+    congr 3
+    have hw := whiskerRight_scalar_leftUnitor pivScalar (pivotorApp (𝟙_ C)).inv
+    rw [← reassoc_of% hw]
+    simp
+  simp only [Category.assoc, Iso.hom_inv_id_assoc, cancel_epi] at key
+  exact (cancel_mono (pivotorApp (𝟙_ C)).hom).mp (key.symm.trans (Category.id_comp _).symm)
 
 end Pivotal
 
