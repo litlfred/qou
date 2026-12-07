@@ -17,7 +17,6 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:mass-volume-factorization",
     "def:crossing-energy",
     "prop:descartes-elliptic-curve",
   ],

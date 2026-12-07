@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Explicit $\\sqrt q$-bearing instance of $\\mathbf{CanonicalMarkovWeightsH3}$ (class is inhabitable)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-qbeta-per-block-chi-closed-forms",
+    "papers/quantum-observable-universe/blocks/conj-qbeta-per-block-chi-closed-forms",
     "papers/quantum-observable-universe/blocks/prop-qbeta-delta-tau-canonical-conditional-q2-minus-1-factor"
   ],
   "cites": [
