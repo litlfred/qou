@@ -43,7 +43,7 @@ def Vn (q : R) : Matrix (Fin 3) (Fin 3) R := B₁ q * B₂Inv q
 
 theorem intertwine_V (q : R) (hq : q ≠ 0) : P q * Vp q = Vn q * P q := by
   unfold Vp Vn
-  rw [← mul_assoc, intertwine₁ q hq.isUnit, mul_assoc, intertwine₂Inv q hq, mul_assoc]
+  rw [← mul_assoc, intertwine₁ q hq.isUnit, mul_assoc, intertwine₂Inv q hq.isUnit, mul_assoc]
 
 theorem intertwine_Vpow (q : R) (hq : q ≠ 0) (n : ℕ) : P q * Vp q ^ n = Vn q ^ n * P q := by
   induction n with

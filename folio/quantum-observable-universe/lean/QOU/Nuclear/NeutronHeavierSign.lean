@@ -297,11 +297,11 @@ theorem V3_sectors (q : ℝ) (hq : q ≠ 0) :
   refine ⟨by rw [epsP_eq, qd2_eq]; rfl, ?_⟩
   unfold secN d3
   simp only [epsN_eq, qd2_eq]
-  rw [trace_borromeanV3B q hq, trace_borromeanV3A q hq]
+  rw [trace_borromeanV3B q hq.isUnit, trace_borromeanV3A q hq.isUnit]
 
 theorem trace_V3_pos {q : ℝ} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) : 0 < trace (borromeanV3A q) := by
   have hq : q ≠ 0 := by positivity
-  rw [trace_borromeanV3A q hq]
+  rw [trace_borromeanV3A q hq.isUnit, Ring.inverse_eq_inv, inv_pow, ← div_eq_mul_inv]
   have := polyP_neg hq1 hq2
   unfold polyP at this
   apply div_pos _ (by positivity)

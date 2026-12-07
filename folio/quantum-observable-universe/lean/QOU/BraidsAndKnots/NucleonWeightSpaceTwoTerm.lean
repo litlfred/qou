@@ -44,7 +44,9 @@ open QOU.BraidsAndKnots.NucleonWeightSpaceSecondOrder
 section Defs
 
 /-! The matrices are defined over any commutative ring, with `q⁻¹` read as `Ring.inverse q`
-(`q⁻¹` over a field, by the simp lemma `Ring.inverse_eq_inv'`); the theorems are over a field. -/
+(`q⁻¹` over a field, by the simp lemma `Ring.inverse_eq_inv'`). The Cartan, Borromean,
+projector, normal-form and photon theorems are over any commutative ring with `q` a unit; the
+charge-operator theorems are still over a field. -/
 
 variable {R : Type*} [CommRing R]
 
@@ -80,33 +82,385 @@ noncomputable def borromeanV3B (q : R) : Matrix (Fin 3) (Fin 3) R :=
 
 end Defs
 
-variable {R : Type*} [Field R]
+section Ring
 
-theorem A₁_mul_A₁Inv (q : R) (hq : q ≠ 0) : A₁ q * A₁Inv q = 1 := by
+variable {R : Type*} [CommRing R]
+
+theorem A₁_mul_A₁Inv (q : R) (hq : IsUnit q) : A₁ q * A₁Inv q = 1 := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    (simp [A₁, A₁Inv, Matrix.mul_apply, Fin.sum_univ_three]; try field_simp)
+    simp [A₁, A₁Inv, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply] <;> grind
 
-theorem A₂_mul_A₂Inv (q : R) (hq : q ≠ 0) : A₂ q * A₂Inv q = 1 := by
+theorem A₂_mul_A₂Inv (q : R) (hq : IsUnit q) : A₂ q * A₂Inv q = 1 := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    (simp [A₂, A₂Inv, Matrix.mul_apply, Fin.sum_univ_three]; try field_simp)
+    simp [A₂, A₂Inv, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply] <;> grind
 
-theorem intertwine₁Inv (q : R) (hq : q ≠ 0) : P q * A₁Inv q = B₁Inv q * P q := by
+theorem intertwine₁Inv (q : R) (hq : IsUnit q) : P q * A₁Inv q = B₁Inv q * P q := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [P, A₁Inv, B₁Inv, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    field_simp <;> ring
+    simp [P, A₁Inv, B₁Inv, Matrix.mul_apply, Fin.sum_univ_three] <;> grind
 
-theorem intertwine₂Inv (q : R) (hq : q ≠ 0) : P q * A₂Inv q = B₂Inv q * P q := by
+theorem intertwine₂Inv (q : R) (hq : IsUnit q) : P q * A₂Inv q = B₂Inv q * P q := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [P, A₂Inv, B₂Inv, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    field_simp <;> ring
+    simp [P, A₂Inv, B₂Inv, Matrix.mul_apply, Fin.sum_univ_three] <;> grind
 
-/-! ## 2. Weight-Space Charge Operators: `K^{⊗3}`, `Q_self`, `Q_pair`, `Q₁₂`, `Q₂₃`, `Q₁₃` -/
+/-! ## 2. Cartan Weight `K^{⊗3}` on the Weight Spaces -/
 
 /-- Cartan quantum-trace weight `K^{⊗3}` on the proton `(2,1)` weight space (`q • 1`). -/
 def Kp (q : R) : Matrix (Fin 3) (Fin 3) R := q • (1 : Matrix (Fin 3) (Fin 3) R)
 
-/-- Cartan quantum-trace weight `K^{⊗3}` on the neutron `(1,2)` weight space (`q⁻¹ • 1`). -/
-def Kn (q : R) : Matrix (Fin 3) (Fin 3) R := q⁻¹ • (1 : Matrix (Fin 3) (Fin 3) R)
+/-- Cartan quantum-trace weight `K^{⊗3}` on the neutron `(1,2)` weight space (`q⁻¹ • 1`, with
+`q⁻¹` read as `Ring.inverse q`). -/
+noncomputable def Kn (q : R) : Matrix (Fin 3) (Fin 3) R :=
+  Ring.inverse q • (1 : Matrix (Fin 3) (Fin 3) R)
+
+/-! ## 3. Cartan Trace Decomposition on Any Braid Word `w` -/
+
+theorem trace_Kp_word (q : R) (w : List Bool) :
+    trace (Kp q * word (A₁ q) (A₂ q) w) = q * trace (word (A₁ q) (A₂ q) w) := by
+  rw [Kp, Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, smul_eq_mul]
+
+theorem trace_Kn_word (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (w : List Bool) :
+    trace (Kn q * word (B₁ q) (B₂ q) w) = Ring.inverse q * trace (word (A₁ q) (A₂ q) w) := by
+  rw [Kn, Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, smul_eq_mul,
+      ← trace_word_eq q hq hq2 w]
+
+theorem trace_K_diff_word (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (w : List Bool) :
+    trace (Kn q * word (B₁ q) (B₂ q) w) - trace (Kp q * word (A₁ q) (A₂ q) w) =
+      (Ring.inverse q - q) * trace (word (A₁ q) (A₂ q) w) := by
+  rw [trace_Kn_word q hq hq2 w, trace_Kp_word q w]
+  ring
+
+/-! ## 4. Closed-Form Evaluations on Half-Twist `Δ₃` and Borromean `V³ = (σ₁ σ₂⁻¹)³` -/
+
+theorem halfTwistA_eq_halfTwistB (q : R) (hq : IsUnit q) : halfTwistA q = halfTwistB q := by
+  have h := Ring.mul_inverse_cancel q hq
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [halfTwistA, halfTwistB, A₁, A₂, B₁, B₂, Matrix.mul_apply, Fin.sum_univ_three] <;>
+    grind
+
+theorem trace_halfTwistA (q : R) (hq : IsUnit q) : trace (halfTwistA q) = q ^ 3 := by
+  have h := Ring.mul_inverse_cancel q hq
+  simp [halfTwistA, A₁, A₂, Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
+  grind
+
+/-- The proton Borromean trace `tr(V_p³) = -(q¹² - 3q¹⁰ + 3q⁸ - 5q⁶ + 3q⁴ - 3q² + 1) q⁻⁶`. -/
+theorem trace_borromeanV3A (q : R) (hq : IsUnit q) :
+    trace (borromeanV3A q) =
+      -(q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) *
+        Ring.inverse q ^ 6 := by
+  have h := Ring.mul_inverse_cancel q hq
+  simp [borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.trace_fin_three, Matrix.mul_apply,
+    Fin.sum_univ_three]
+  grind
+
+/-- The neutron Borromean trace `tr(V_n³)` equals the proton Borromean trace `tr(V_p³)`. -/
+theorem trace_borromeanV3B (q : R) (hq : IsUnit q) :
+    trace (borromeanV3B q) =
+      -(q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) *
+        Ring.inverse q ^ 6 := by
+  have h := Ring.mul_inverse_cancel q hq
+  simp [borromeanV3B, borromeanVB, B₁, B₂Inv, Matrix.trace_fin_three, Matrix.mul_apply,
+    Fin.sum_univ_three]
+  grind
+
+/-! ## 5. Central Idempotent Projections `e_{(3)}` and `e_{(2,1)}` on the Borromean Trace -/
+
+/-- Quantum integer `[3]_q = q² + 1 + q⁻²` (`q⁻¹` read as `Ring.inverse q`). -/
+noncomputable def qInt3 (q : R) : R := q ^ 2 + 1 + Ring.inverse q ^ 2
+
+/-- Central idempotent `e_{(3)}` (`I = 3/2` decuplet projector) on the proton `(2,1)` weight space. -/
+noncomputable def e3p (q : R) : Matrix (Fin 3) (Fin 3) R := Ring.inverse (qInt3 q) • FEp q
+
+/-- Central idempotent `e_{(2,1)}` (`I = 1/2` nucleon projector) on the proton `(2,1)` weight space. -/
+noncomputable def e21p (q : R) : Matrix (Fin 3) (Fin 3) R := 1 - e3p q
+
+/-- Central idempotent `e_{(3)}` (`I = 3/2` decuplet projector) on the neutron `(1,2)` weight space. -/
+noncomputable def e3n (q : R) : Matrix (Fin 3) (Fin 3) R := Ring.inverse (qInt3 q) • EFn q
+
+/-- Central idempotent `e_{(2,1)}` (`I = 1/2` nucleon projector) on the neutron `(1,2)` weight space. -/
+noncomputable def e21n (q : R) : Matrix (Fin 3) (Fin 3) R := 1 - e3n q
+
+/-- `q² [3]_q = q⁴ + q² + 1`. -/
+theorem sq_mul_qInt3 (q : R) (hq : IsUnit q) : q ^ 2 * qInt3 q = q ^ 4 + q ^ 2 + 1 := by
+  have h := Ring.mul_inverse_cancel q hq
+  unfold qInt3; grind
+
+/-- `[3]_q⁻¹ = q² (q⁴ + q² + 1)⁻¹`. -/
+theorem qInt3_inverse_eq (q : R) (hq : IsUnit q) :
+    Ring.inverse (qInt3 q) = q ^ 2 * Ring.inverse (q ^ 4 + q ^ 2 + 1) := by
+  have h2 := Ring.mul_inverse_cancel (q ^ 2) (hq.pow 2)
+  rw [← sq_mul_qInt3 q hq, Ring.mul_inverse_rev]
+  linear_combination (-(Ring.inverse (qInt3 q))) * h2
+
+theorem isUnit_q4_add_q2_add_one (q : R) (hq : IsUnit q) (hq3 : IsUnit (qInt3 q)) :
+    IsUnit (q ^ 4 + q ^ 2 + 1) := by
+  rw [← sq_mul_qInt3 q hq]; exact (hq.pow 2).mul hq3
+
+theorem FEp_comm_A₂Inv (q : R) (hq : IsUnit q) : FEp q * A₂Inv q = A₂Inv q * FEp q := by
+  have h := Ring.mul_inverse_cancel q hq
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [FEp, A₂Inv, Matrix.mul_apply, Fin.sum_univ_three] <;> grind
+
+theorem EFn_comm_B₂Inv (q : R) (hq : IsUnit q) : EFn q * B₂Inv q = B₂Inv q * EFn q := by
+  have h := Ring.mul_inverse_cancel q hq
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [EFn, B₂Inv, Matrix.mul_apply, Fin.sum_univ_three] <;> grind
+
+theorem FEp_comm_borromeanV3A (q : R) (hq : IsUnit q) :
+    FEp q * borromeanV3A q = borromeanV3A q * FEp q := by
+  have hV : Commute (FEp q) (borromeanVA q) :=
+    Commute.mul_right (FEp_comm₁ q hq) (FEp_comm_A₂Inv q hq)
+  exact ((hV.mul_right hV).mul_right hV).eq
+
+theorem EFn_comm_borromeanV3B (q : R) (hq : IsUnit q) :
+    EFn q * borromeanV3B q = borromeanV3B q * EFn q := by
+  have hV : Commute (EFn q) (borromeanVB q) :=
+    Commute.mul_right (EFn_comm₁ q hq) (EFn_comm_B₂Inv q hq)
+  exact ((hV.mul_right hV).mul_right hV).eq
+
+theorem e21p_comm_borromeanV3A (q : R) (hq : IsUnit q) :
+    e21p q * borromeanV3A q = borromeanV3A q * e21p q := by
+  simp only [e21p, e3p, Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one,
+    Matrix.smul_mul, Matrix.mul_smul, FEp_comm_borromeanV3A q hq]
+
+theorem e21n_comm_borromeanV3B (q : R) (hq : IsUnit q) :
+    e21n q * borromeanV3B q = borromeanV3B q * e21n q := by
+  simp only [e21n, e3n, Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one,
+    Matrix.smul_mul, Matrix.mul_smul, EFn_comm_borromeanV3B q hq]
+
+theorem trace_FEp_borromeanV3 (q : R) (hq : IsUnit q) :
+    trace (FEp q * borromeanV3A q) = qInt3 q := by
+  have h := Ring.mul_inverse_cancel q hq
+  simp [FEp, qInt3, borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.trace_fin_three,
+    Matrix.mul_apply, Fin.sum_univ_three]
+  grind
+
+theorem trace_EFn_borromeanV3 (q : R) (hq : IsUnit q) :
+    trace (EFn q * borromeanV3B q) = qInt3 q := by
+  have h := Ring.mul_inverse_cancel q hq
+  simp [EFn, qInt3, borromeanV3B, borromeanVB, B₁, B₂Inv, Matrix.trace_fin_three,
+    Matrix.mul_apply, Fin.sum_univ_three]
+  grind
+
+/-- On the `I = 3/2` decuplet sector `e_{(3)}`, the proton Borromean trace is identically `1`. -/
+theorem trace_e3p_borromeanV3 (q : R) (hq : IsUnit q) (hq3 : IsUnit (qInt3 q)) :
+    trace (e3p q * borromeanV3A q) = 1 := by
+  rw [e3p, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul,
+      trace_FEp_borromeanV3 q hq, Ring.inverse_mul_cancel _ hq3]
+
+/-- On the `I = 3/2` decuplet sector `e_{(3)}`, the neutron Borromean trace is identically `1`. -/
+theorem trace_e3n_borromeanV3 (q : R) (hq : IsUnit q) (hq3 : IsUnit (qInt3 q)) :
+    trace (e3n q * borromeanV3B q) = 1 := by
+  rw [e3n, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul,
+      trace_EFn_borromeanV3 q hq, Ring.inverse_mul_cancel _ hq3]
+
+/-- On the `I = 1/2` nucleon sector `e_{(2,1)}`, the proton Borromean trace equals `tr(V_p³) - 1`. -/
+theorem trace_e21p_borromeanV3 (q : R) (hq : IsUnit q) (hq3 : IsUnit (qInt3 q)) :
+    trace (e21p q * borromeanV3A q) =
+      -(q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 2 * q ^ 6 - 2 * q ^ 2 + 1) * Ring.inverse q ^ 6 := by
+  have h := Ring.mul_inverse_cancel q hq
+  rw [e21p, Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub,
+      trace_borromeanV3A q hq, trace_e3p_borromeanV3 q hq hq3]
+  grind
+
+/-- On the `I = 1/2` nucleon sector `e_{(2,1)}`, the neutron Borromean trace equals `tr(V_n³) - 1`. -/
+theorem trace_e21n_borromeanV3 (q : R) (hq : IsUnit q) (hq3 : IsUnit (qInt3 q)) :
+    trace (e21n q * borromeanV3B q) =
+      -(q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 2 * q ^ 6 - 2 * q ^ 2 + 1) * Ring.inverse q ^ 6 := by
+  have h := Ring.mul_inverse_cancel q hq
+  rw [e21n, Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub,
+      trace_borromeanV3B q hq, trace_e3n_borromeanV3 q hq hq3]
+  grind
+
+/-- Strong Cartan `(n - p)` trace difference on the `I = 1/2` nucleon sector `e_{(2,1)}`. -/
+theorem trace_e21_strong_cartan_diff_borromeanV3 (q : R) (hq : IsUnit q)
+    (hq3 : IsUnit (qInt3 q)) :
+    trace (Kn q * (e21n q * borromeanV3B q)) - trace (Kp q * (e21p q * borromeanV3A q)) =
+      (Ring.inverse q - q) *
+        (-(q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 2 * q ^ 6 - 2 * q ^ 2 + 1) * Ring.inverse q ^ 6) := by
+  rw [Kn, Kp, Matrix.smul_mul, Matrix.smul_mul, Matrix.one_mul, Matrix.one_mul,
+      Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul,
+      trace_e21n_borromeanV3 q hq hq3, trace_e21p_borromeanV3 q hq hq3]
+  ring
+
+/-- Hadronic energy scale `E₀ = m_e (q (q - 1))⁻¹`. -/
+noncomputable def hadronicScaleE0 (m_e q : R) : R := m_e * Ring.inverse (q * (q - 1))
+
+/-- Scale-hierarchy identity (Gap 5): `E₀ * (q² (1 - q⁻¹)) = m_e`. -/
+theorem hadronicScaleE0_mul_hbar_eq_me (m_e q : R) (hq : IsUnit q) (hq1 : IsUnit (q - 1)) :
+    hadronicScaleE0 m_e q * (q ^ 2 * (1 - Ring.inverse q)) = m_e := by
+  have h := Ring.inverse_mul_cancel (q * (q - 1)) (hq.mul hq1)
+  have h1 := Ring.mul_inverse_cancel q hq
+  unfold hadronicScaleE0
+  linear_combination m_e * h - m_e * Ring.inverse (q * (q - 1)) * q * h1
+
+/-! ## 6. Gröbner Normal-Form Channel Collapse on the Borromean Nucleon `V³`
+
+In the 6-element Hecke normal-form basis `{1, σ₀, σ₁, L₊ = σ₀σ₁, L₋ = σ₁σ₀, e⁻ = σ₀σ₁σ₀}`:
+1. Because `A₁, A₂` (and `B₁, B₂`) are symmetric matrices, `L₋ = (L₊)ᵀ`, so `L₊` and `L₋` share
+   identical diagonal entries and identical traces against ANY diagonal charge operator `D`
+   (`trace_diag_LminusA_eq_LplusA`, `trace_diag_LminusB_eq_LplusB`).
+2. On the Borromean nucleon `V³ = (σ₀ σ₁⁻¹)³`, the electron-word coefficient `c_{e⁻}` (`e⁻ = σ₀σ₁σ₀`, closure the Hopf link) is
+   identically `0`, and the `L₊` and `L₋` coefficients `c_{L₊} = h²(h² + 1)` and `c_{L₋} = -h²`
+   cancel their `O(h²)` pieces under any diagonal trace, collapsing to `c_{L₊} + c_{L₋} = h⁴`
+   (`borromeanV3A_nf_expansion`, `borromeanV3B_nf_expansion`, `borromeanV3_nf_cL_sum`). -/
+
+/-- For any diagonal operator `Matrix.diagonal d` on the proton `(2,1)` weight space,
+`L₋ = A₂ A₁` and `L₊ = A₁ A₂` have identical traces because `A₂ A₁ = (A₁ A₂)ᵀ`. -/
+theorem trace_diag_LminusA_eq_LplusA (q : R) (d : Fin 3 → R) :
+    trace (Matrix.diagonal d * (A₂ q * A₁ q)) =
+      trace (Matrix.diagonal d * (A₁ q * A₂ q)) := by
+  simp [A₁, A₂, Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
+  ring
+
+/-- For any diagonal operator `Matrix.diagonal d` on the neutron `(1,2)` weight space,
+`L₋ = B₂ B₁` and `L₊ = B₁ B₂` have identical traces because `B₂ B₁ = (B₁ B₂)ᵀ`. -/
+theorem trace_diag_LminusB_eq_LplusB (q : R) (d : Fin 3 → R) :
+    trace (Matrix.diagonal d * (B₂ q * B₁ q)) =
+      trace (Matrix.diagonal d * (B₁ q * B₂ q)) := by
+  simp [B₁, B₂, Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
+  ring
+
+/-- Normal-form coefficients of the Borromean braid `V³ = (σ₀ σ₁⁻¹)³` in the 6D Hecke basis
+`{γ = 1, σ₀, σ₁, L₊ = σ₀σ₁, L₋ = σ₁σ₀, e⁻ = σ₀σ₁σ₀}` (with `c_{e⁻} = 0`). -/
+noncomputable def nfBorC1 (q : R) : R :=
+  -(q ^ 2 - q - 1) * (q ^ 2 + q - 1) * (q ^ 4 - q ^ 2 + 1) * Ring.inverse q ^ 4
+noncomputable def nfBorCs0 (q : R) : R :=
+  -(q - 1) ^ 3 * (q + 1) ^ 3 * (q ^ 4 - q ^ 2 + 1) * Ring.inverse q ^ 5
+noncomputable def nfBorCs1 (q : R) : R := (q - 1) ^ 3 * (q + 1) ^ 3 * Ring.inverse q ^ 3
+noncomputable def nfBorCLplus (q : R) : R :=
+  (q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 4 - q ^ 2 + 1) * Ring.inverse q ^ 4
+noncomputable def nfBorCLminus (q : R) : R := -(q - 1) ^ 2 * (q + 1) ^ 2 * Ring.inverse q ^ 2
+
+/-- When `L₊` and `L₋` combine under any diagonal trace on `V³`, their `O(h²)` pieces cancel
+identically, leaving purely fourth order `c_{L₊} + c_{L₋} = (q - q⁻¹)⁴ = (q - 1)⁴(q + 1)⁴ q⁻⁴`. -/
+theorem borromeanV3_nf_cL_sum (q : R) (hq : IsUnit q) :
+    nfBorCLplus q + nfBorCLminus q = (q - 1) ^ 4 * (q + 1) ^ 4 * Ring.inverse q ^ 4 := by
+  have h := Ring.mul_inverse_cancel q hq
+  unfold nfBorCLplus nfBorCLminus
+  grind
+
+/-- Exact 5-term Gröbner normal-form matrix decomposition of `V_p³ = (A₁ A₂⁻¹)³` on `(2,1)`
+(with zero `e⁻ = A₁ A₂ A₁` component). -/
+theorem borromeanV3A_nf_expansion (q : R) (hq : IsUnit q) :
+    borromeanV3A q =
+      nfBorC1 q • (1 : Matrix (Fin 3) (Fin 3) R) +
+      nfBorCs0 q • A₁ q +
+      nfBorCs1 q • A₂ q +
+      nfBorCLplus q • (A₁ q * A₂ q) +
+      nfBorCLminus q • (A₂ q * A₁ q) := by
+  have h := Ring.mul_inverse_cancel q hq
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [borromeanV3A, borromeanVA, A₁, A₂, A₂Inv,
+      nfBorC1, nfBorCs0, nfBorCs1, nfBorCLplus, nfBorCLminus,
+      Matrix.mul_apply, Fin.sum_univ_three] <;>
+    grind
+
+/-- Exact 5-term Gröbner normal-form matrix decomposition of `V_n³ = (B₁ B₂⁻¹)³` on `(1,2)`
+(with zero `e⁻ = B₁ B₂ B₁` component). -/
+theorem borromeanV3B_nf_expansion (q : R) (hq : IsUnit q) :
+    borromeanV3B q =
+      nfBorC1 q • (1 : Matrix (Fin 3) (Fin 3) R) +
+      nfBorCs0 q • B₁ q +
+      nfBorCs1 q • B₂ q +
+      nfBorCLplus q • (B₁ q * B₂ q) +
+      nfBorCLminus q • (B₂ q * B₁ q) := by
+  have h := Ring.mul_inverse_cancel q hq
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [borromeanV3B, borromeanVB, B₁, B₂, B₂Inv,
+      nfBorC1, nfBorCs0, nfBorCs1, nfBorCLplus, nfBorCLminus,
+      Matrix.mul_apply, Fin.sum_univ_three] <;>
+    grind
+
+/-! ## 7. Switched Four-Term Photon Factorisation `γ'(φ) = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁(σ₀σ₁⁻¹)` (`qou-99qc`)
+
+Recorded as a `qou-99qc` working assumption on 2026-11-18; it is an owner RULING
+(dated 2026-11-18, confirmed 2026-11-20): `def:photon`'s fourth term is the
+elementary Borromean step / chiral vertex `V = σ₀σ₁⁻¹`, not `L₊ = σ₀σ₁`. So the
+"switched photon" of this section IS `def:photon` (`QOU.Photon.photon`) on the
+weight space:
+1. The Borromean nucleon `V³ = (σ₀σ₁⁻¹)³` is the exact product of two pure fourth-term
+   switched photons (`φ₀ = φ₁ = 0`, `φ₀₁⁺ = +q h`, `φ₀₁⁻ = -q⁻¹ h`, `h = q - q⁻¹`):
+   `V³ = (1 + q h V) (1 - q⁻¹ h V) = 1 + h² V - h² V²`
+   (`borromeanV3A_eq_switched_photon_product`, `borromeanV3B_eq_switched_photon_product`,
+    `borromeanV3A_eq_one_add_h_sq_V_sub_V_sq`, `borromeanV3B_eq_one_add_h_sq_V_sub_V_sq`).
+2. Tracing `(Q₁₂ + Q₂₃)` against a single switched step `V` and its square `V²` yields
+   `O(h²)` on both proton and connected neutron (`trace_QAdjp_borromeanVA`,
+   `trace_QAdjn_borromeanVB_connected`), which multiplied by the two-photon factor `h²`
+   in `V³ = 1 + h² (V - V²)` immediately produces the `O(h⁴) = O((q - 1)⁴)` fourth-order
+   scaling without ever invoking `L₊` or `L₋` separately. -/
+
+/-- Switched four-term photon `γ'(φ₀, φ₁, φ₀₁) = 1 + φ₀ σ₀ + φ₁ σ₁ + φ₀₁ (σ₀ σ₁⁻¹)` on the
+proton `(2,1)` weight space (`V_p = A₁ A₂⁻¹`). -/
+def switchedPhotonA (q φ₀ φ₁ φ₀₁ : R) : Matrix (Fin 3) (Fin 3) R :=
+  (1 : Matrix (Fin 3) (Fin 3) R) + φ₀ • A₁ q + φ₁ • A₂ q + φ₀₁ • borromeanVA q
+
+/-- Switched four-term photon `γ'(φ₀, φ₁, φ₀₁) = 1 + φ₀ σ₀ + φ₁ σ₁ + φ₀₁ (σ₀ σ₁⁻¹)` on the
+neutron `(1,2)` weight space (`V_n = B₁ B₂⁻¹`). -/
+def switchedPhotonB (q φ₀ φ₁ φ₀₁ : R) : Matrix (Fin 3) (Fin 3) R :=
+  (1 : Matrix (Fin 3) (Fin 3) R) + φ₀ • B₁ q + φ₁ • B₂ q + φ₀₁ • borromeanVB q
+
+/-- Exact two-photon factorisation of the Borromean proton braid `V_p³ = (A₁ A₂⁻¹)³` into two
+pure fourth-term switched photons (`φ₀ = φ₁ = 0`) with weights `+q(q - q⁻¹)` and `-q⁻¹(q - q⁻¹)`. -/
+theorem borromeanV3A_eq_switched_photon_product (q : R) (hq : IsUnit q) :
+    borromeanV3A q =
+      switchedPhotonA q 0 0 (q * (q - Ring.inverse q)) *
+        switchedPhotonA q 0 0 (-Ring.inverse q * (q - Ring.inverse q)) := by
+  have h := Ring.mul_inverse_cancel q hq
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [borromeanV3A, borromeanVA, switchedPhotonA, A₁, A₂, A₂Inv,
+      Matrix.mul_apply, Fin.sum_univ_three] <;>
+    grind
+
+/-- Exact two-photon factorisation of the Borromean neutron braid `V_n³ = (B₁ B₂⁻¹)³` into two
+pure fourth-term switched photons (`φ₀ = φ₁ = 0`) with weights `+q(q - q⁻¹)` and `-q⁻¹(q - q⁻¹)`. -/
+theorem borromeanV3B_eq_switched_photon_product (q : R) (hq : IsUnit q) :
+    borromeanV3B q =
+      switchedPhotonB q 0 0 (q * (q - Ring.inverse q)) *
+        switchedPhotonB q 0 0 (-Ring.inverse q * (q - Ring.inverse q)) := by
+  have h := Ring.mul_inverse_cancel q hq
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [borromeanV3B, borromeanVB, switchedPhotonB, B₁, B₂, B₂Inv,
+      Matrix.mul_apply, Fin.sum_univ_three] <;>
+    grind
+
+/-- Expanded cubic identity `V_p³ = I₃ + h² V_p - h² V_p²` (`h = q - q⁻¹`) on `(2,1)`. -/
+theorem borromeanV3A_eq_one_add_h_sq_V_sub_V_sq (q : R) (hq : IsUnit q) :
+    borromeanV3A q =
+      (1 : Matrix (Fin 3) (Fin 3) R) +
+        (q - Ring.inverse q) ^ 2 • borromeanVA q -
+        (q - Ring.inverse q) ^ 2 • (borromeanVA q * borromeanVA q) := by
+  have h := Ring.mul_inverse_cancel q hq
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [borromeanV3A, borromeanVA, A₁, A₂Inv,
+      Matrix.mul_apply, Fin.sum_univ_three] <;>
+    grind
+
+/-- Expanded cubic identity `V_n³ = I₃ + h² V_n - h² V_n²` (`h = q - q⁻¹`) on `(1,2)`. -/
+theorem borromeanV3B_eq_one_add_h_sq_V_sub_V_sq (q : R) (hq : IsUnit q) :
+    borromeanV3B q =
+      (1 : Matrix (Fin 3) (Fin 3) R) +
+        (q - Ring.inverse q) ^ 2 • borromeanVB q -
+        (q - Ring.inverse q) ^ 2 • (borromeanVB q * borromeanVB q) := by
+  have h := Ring.mul_inverse_cancel q hq
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [borromeanV3B, borromeanVB, B₁, B₂Inv,
+      Matrix.mul_apply, Fin.sum_univ_three] <;>
+    grind
+
+end Ring
+
+section ChargeField
+
+/-! ## 8. Weight-Space Charge Operators `Q_self`, `Q_pair`, `Q₁₂`, `Q₂₃`, `Q₁₃`
+
+These are still stated over a field; their restatement in whole-number charge units is the next
+step of the base-ring migration. -/
+
+variable {R : Type*} [Field R]
 
 /-- Diagonal self-energy charge-squared sum `Q₁² + Q₂² + Q₃²` on `(2,1)`. -/
 def QSelfP : Matrix (Fin 3) (Fin 3) R := (1 : Matrix (Fin 3) (Fin 3) R)
@@ -187,7 +541,7 @@ theorem trace_Q13n_eq (h3 : (3 : R) ≠ 0) :
   simp [Q13n, Matrix.trace_fin_three]
   rw [h9]; field_simp; ring
 
-/-! ## 3. Local Crossing Commutation Laws (`[Q₁₂, σ₁^{±1}] = 0` and `[Q₂₃, σ₂^{±1}] = 0`) -/
+/-! ### 8a. Local Crossing Commutation Laws (`[Q₁₂, σ₁^{±1}] = 0` and `[Q₂₃, σ₂^{±1}] = 0`) -/
 
 theorem Q12p_comm_A1 (q : R) : (Q12p : Matrix (Fin 3) (Fin 3) R) * A₁ q = A₁ q * Q12p := by
   ext i j; fin_cases i <;> fin_cases j <;>
@@ -225,7 +579,7 @@ theorem Q23n_comm_B2Inv (q : R) :
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [Q23n, B₂Inv, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
-/-! ## 4. Hypercharge Breaking of the Intertwiner `P(q)` -/
+/-! ### 8b. Hypercharge Breaking of the Intertwiner `P(q)` -/
 
 /-- `P(q)` fails to intertwine `QSelfP` and `QSelfN` by `(1/3) • P(q)`. -/
 theorem intertwine_QSelf_defect (q : R) (h3 : (3 : R) ≠ 0) :
@@ -289,23 +643,6 @@ theorem intertwine_QAdj_ne (q : R) (h3 : (3 : R) ≠ 0) :
   rw [intertwine_QAdj_defect_22 q h3] at h22
   exact one_div_ne_zero h3 h22
 
-/-! ## 5. Two-Term Trace Decompositions on Any Braid Word `w` -/
-
-theorem trace_Kp_word (q : R) (w : List Bool) :
-    trace (Kp q * word (A₁ q) (A₂ q) w) = q * trace (word (A₁ q) (A₂ q) w) := by
-  rw [Kp, Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, smul_eq_mul]
-
-theorem trace_Kn_word (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (w : List Bool) :
-    trace (Kn q * word (B₁ q) (B₂ q) w) = q⁻¹ * trace (word (A₁ q) (A₂ q) w) := by
-  rw [Kn, Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, smul_eq_mul,
-      ← trace_word_eq q hq.isUnit hq2.isUnit w]
-
-theorem trace_K_diff_word (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (w : List Bool) :
-    trace (Kn q * word (B₁ q) (B₂ q) w) - trace (Kp q * word (A₁ q) (A₂ q) w) =
-      (q⁻¹ - q) * trace (word (A₁ q) (A₂ q) w) := by
-  rw [trace_Kn_word q hq hq2 w, trace_Kp_word q w]
-  ring
-
 theorem trace_QSelf_diff_word (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     (h3 : (3 : R) ≠ 0) (w : List Bool) :
     trace (QSelfN * word (B₁ q) (B₂ q) w) - trace (QSelfP * word (A₁ q) (A₂ q) w) =
@@ -329,7 +666,7 @@ theorem trace_twoTerm_QPair_diff_word (q c_em : R) (hq : q ≠ 0) (hq2 : q ^ 2 +
       (q⁻¹ - q - c_em / 3) * trace (word (A₁ q) (A₂ q) w) := by
   rw [Matrix.add_mul, Matrix.add_mul, Matrix.trace_add, Matrix.trace_add,
       Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul,
-      smul_eq_mul, smul_eq_mul, trace_Kn_word q hq hq2 w, trace_Kp_word q w,
+      smul_eq_mul, smul_eq_mul, trace_Kn_word q hq.isUnit hq2.isUnit w, Ring.inverse_eq_inv, trace_Kp_word q w,
       QPairN, QPairP, Matrix.smul_mul, Matrix.one_mul, Matrix.zero_mul,
       Matrix.trace_smul, Matrix.trace_zero, smul_eq_mul, ← trace_word_eq q hq.isUnit hq2.isUnit w]
   ring
@@ -342,7 +679,7 @@ theorem trace_twoTerm_QSelf_diff_word (q c_em : R) (hq : q ≠ 0) (hq2 : q ^ 2 +
       (q⁻¹ - q - c_em / 3) * trace (word (A₁ q) (A₂ q) w) := by
   rw [Matrix.add_mul, Matrix.add_mul, Matrix.trace_add, Matrix.trace_add,
       Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul,
-      smul_eq_mul, smul_eq_mul, trace_Kn_word q hq hq2 w, trace_Kp_word q w,
+      smul_eq_mul, smul_eq_mul, trace_Kn_word q hq.isUnit hq2.isUnit w, Ring.inverse_eq_inv, trace_Kp_word q w,
       QSelfN, QSelfP, Matrix.smul_mul, Matrix.one_mul, Matrix.one_mul,
       Matrix.trace_smul, smul_eq_mul, ← trace_word_eq q hq.isUnit hq2.isUnit w]
   field_simp; ring
@@ -357,7 +694,7 @@ theorem trace_twoTerm_QAdj_diff_word (q c_em : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 
           trace ((Q12p + Q23p) * word (A₁ q) (A₂ q) w)) := by
   rw [Matrix.add_mul, Matrix.add_mul, Matrix.trace_add, Matrix.trace_add,
       Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul,
-      smul_eq_mul, smul_eq_mul, trace_Kn_word q hq hq2 w, trace_Kp_word q w]
+      smul_eq_mul, smul_eq_mul, trace_Kn_word q hq.isUnit hq2.isUnit w, Ring.inverse_eq_inv, trace_Kp_word q w]
   ring
 
 /-- Adding the symmetric second-order weak insertion `c_weak • (FE + EF)` of
@@ -371,18 +708,6 @@ theorem trace_twoTerm_with_secondOrder_eq (q c_em c_weak : R) (hq : q ≠ 0) (hq
   simp only [Matrix.add_mul, Matrix.trace_add, Matrix.smul_mul, Matrix.trace_smul,
     smul_eq_mul, trace_FEn_eq_EFp q hq.isUnit hq2.isUnit w, trace_EFn_eq_FEp q hq.isUnit hq2.isUnit w]
   ring
-
-/-! ## 6. Closed-Form Evaluations on Half-Twist `Δ₃` and Borromean `V³ = (σ₁ σ₂⁻¹)³` -/
-
-
-theorem halfTwistA_eq_halfTwistB (q : R) (hq : q ≠ 0) : halfTwistA q = halfTwistB q := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    (simp [halfTwistA, halfTwistB, A₁, A₂, B₁, B₂, Matrix.mul_apply, Fin.sum_univ_three];
-      try field_simp; try ring)
-
-theorem trace_halfTwistA (q : R) (hq : q ≠ 0) : trace (halfTwistA q) = q ^ 3 := by
-  simp [halfTwistA, A₁, A₂, Matrix.trace_fin_three]
-  field_simp; ring
 
 theorem trace_Q12_diff_halfTwist (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
     trace (Q12n * halfTwistB q) - trace (Q12p * halfTwistA q) =
@@ -408,13 +733,6 @@ theorem trace_QAdj_diff_halfTwist (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
     rw [Matrix.add_mul, Matrix.add_mul, Matrix.trace_add, Matrix.trace_add]; ring
   rw [hsub, trace_Q12_diff_halfTwist q hq h3, trace_Q23_diff_halfTwist q hq h3]
   ring
-
-
-theorem trace_borromeanV3A (q : R) (hq : q ≠ 0) :
-    trace (borromeanV3A q) =
-      -(q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 6 := by
-  simp [borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.trace_fin_three]
-  field_simp; ring
 
 theorem trace_Q12p_borromeanV3 (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
     trace (Q12p * borromeanV3A q) =
@@ -473,13 +791,6 @@ theorem trace_QAdj_diff_borromeanV3 (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) 
   rw [trace_QAdjn_borromeanV3 q hq h3, trace_QAdjp_borromeanV3 q hq h3]
   rw [h9]; field_simp; ring
 
-/-- The neutron Borromean trace `tr(V_n³)` equals the proton Borromean trace `tr(V_p³)`. -/
-theorem trace_borromeanV3B (q : R) (hq : q ≠ 0) :
-    trace (borromeanV3B q) =
-      -(q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 6 := by
-  simp [borromeanV3B, borromeanVB, B₁, B₂Inv, Matrix.trace_fin_three]
-  field_simp; ring
-
 /-- Exact decomposition of the neutron adjacent-crossing charge matrix `Q₁₂^{(n)} + Q₂₃^{(n)}`
 into its static scalar `q = 1` component `(-2/9) I₃` (of trace `-2/3`) plus `1/2` of the
 traceless proton adjacent-crossing charge matrix `Q₁₂^{(p)} + Q₂₃^{(p)}`. -/
@@ -500,7 +811,7 @@ theorem trace_QAdjn_borromeanV3_connected (q : R) (hq : q ≠ 0) (h3 : (3 : R) �
     trace ((Q12n + Q23n) * borromeanV3B q) + (2 / 9 : R) * trace (borromeanV3B q) =
       (q - 1) ^ 4 * (q + 1) ^ 4 * (2 * q ^ 4 - q ^ 2 + 2) / (9 * q ^ 6) := by
   have h9 : (9 : R) = 3 * 3 := by ring
-  rw [trace_QAdjn_borromeanV3 q hq h3, trace_borromeanV3B q hq]
+  rw [trace_QAdjn_borromeanV3 q hq h3, trace_borromeanV3B q hq.isUnit, Ring.inverse_eq_inv]
   rw [h9]; field_simp; ring
 
 /-- Connected fourth-order `(n - p)` electromagnetic trace difference on the Borromean
@@ -537,106 +848,6 @@ theorem trace_borromeanV3B_six_crossing_sum (q : R) :
   simp [borromeanV3B, borromeanVB, Q12n, Q23n, B₁, B₂Inv, Matrix.trace_fin_three]
   ring
 
-/-! ## Section 7: Central Idempotent Projections `e_{(3)}` and `e_{(2,1)}` on the Borromean Two-Term Trace (Gaps 3 & 4) -/
-
-/-- Quantum integer `[3]_q = q² + 1 + q⁻²`. -/
-def qInt3 (q : R) : R := q ^ 2 + 1 + q⁻¹ ^ 2
-
-/-- Central idempotent `e_{(3)}` (`I = 3/2` decuplet projector) on the proton `(2,1)` weight space. -/
-noncomputable def e3p (q : R) : Matrix (Fin 3) (Fin 3) R := (qInt3 q)⁻¹ • FEp q
-
-/-- Central idempotent `e_{(2,1)}` (`I = 1/2` nucleon projector) on the proton `(2,1)` weight space. -/
-noncomputable def e21p (q : R) : Matrix (Fin 3) (Fin 3) R := 1 - e3p q
-
-/-- Central idempotent `e_{(3)}` (`I = 3/2` decuplet projector) on the neutron `(1,2)` weight space. -/
-noncomputable def e3n (q : R) : Matrix (Fin 3) (Fin 3) R := (qInt3 q)⁻¹ • EFn q
-
-/-- Central idempotent `e_{(2,1)}` (`I = 1/2` nucleon projector) on the neutron `(1,2)` weight space. -/
-noncomputable def e21n (q : R) : Matrix (Fin 3) (Fin 3) R := 1 - e3n q
-
-theorem qInt3_eq_div (q : R) (hq : q ≠ 0) :
-    qInt3 q = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by
-  unfold qInt3; field_simp
-
-theorem qInt3_inv_eq_div (q : R) (hq : q ≠ 0) :
-    (qInt3 q)⁻¹ = q ^ 2 / (q ^ 4 + q ^ 2 + 1) := by
-  rw [qInt3_eq_div q hq, inv_div]
-
-theorem q4_add_q2_add_one_ne_zero (q : R) (hq : q ≠ 0) (hq3 : qInt3 q ≠ 0) :
-    q ^ 4 + q ^ 2 + 1 ≠ 0 := by
-  intro h
-  apply hq3
-  rw [qInt3_eq_div q hq, h, zero_div]
-
-theorem FEp_comm_borromeanV3A (q : R) (hq : q ≠ 0) :
-    FEp q * borromeanV3A q = borromeanV3A q * FEp q := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    (simp [FEp, borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.mul_apply, Fin.sum_univ_three];
-      try field_simp; try ring)
-
-theorem EFn_comm_borromeanV3B (q : R) (hq : q ≠ 0) :
-    EFn q * borromeanV3B q = borromeanV3B q * EFn q := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    (simp [EFn, borromeanV3B, borromeanVB, B₁, B₂Inv, Matrix.mul_apply, Fin.sum_univ_three];
-      try field_simp; try ring)
-
-theorem e21p_comm_borromeanV3A (q : R) (hq : q ≠ 0) :
-    e21p q * borromeanV3A q = borromeanV3A q * e21p q := by
-  simp only [e21p, e3p, Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one,
-    Matrix.smul_mul, Matrix.mul_smul, FEp_comm_borromeanV3A q hq]
-
-theorem e21n_comm_borromeanV3B (q : R) (hq : q ≠ 0) :
-    e21n q * borromeanV3B q = borromeanV3B q * e21n q := by
-  simp only [e21n, e3n, Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one,
-    Matrix.smul_mul, Matrix.mul_smul, EFn_comm_borromeanV3B q hq]
-
-theorem trace_FEp_borromeanV3 (q : R) (hq : q ≠ 0) :
-    trace (FEp q * borromeanV3A q) = qInt3 q := by
-  simp [FEp, qInt3, borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.trace_fin_three]
-  field_simp; ring
-
-theorem trace_EFn_borromeanV3 (q : R) (hq : q ≠ 0) :
-    trace (EFn q * borromeanV3B q) = qInt3 q := by
-  simp [EFn, qInt3, borromeanV3B, borromeanVB, B₁, B₂Inv, Matrix.trace_fin_three]
-  field_simp; ring
-
-/-- On the `I = 3/2` decuplet sector `e_{(3)}`, the proton Borromean trace is identically `1`. -/
-theorem trace_e3p_borromeanV3 (q : R) (hq : q ≠ 0) (hq3 : qInt3 q ≠ 0) :
-    trace (e3p q * borromeanV3A q) = 1 := by
-  rw [e3p, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul,
-      trace_FEp_borromeanV3 q hq, inv_mul_cancel₀ hq3]
-
-/-- On the `I = 3/2` decuplet sector `e_{(3)}`, the neutron Borromean trace is identically `1`. -/
-theorem trace_e3n_borromeanV3 (q : R) (hq : q ≠ 0) (hq3 : qInt3 q ≠ 0) :
-    trace (e3n q * borromeanV3B q) = 1 := by
-  rw [e3n, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul,
-      trace_EFn_borromeanV3 q hq, inv_mul_cancel₀ hq3]
-
-/-- On the `I = 1/2` nucleon sector `e_{(2,1)}`, the proton Borromean trace equals `tr(V_p³) - 1`. -/
-theorem trace_e21p_borromeanV3 (q : R) (hq : q ≠ 0) (hq3 : qInt3 q ≠ 0) :
-    trace (e21p q * borromeanV3A q) =
-      -(q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 2 * q ^ 6 - 2 * q ^ 2 + 1) / q ^ 6 := by
-  rw [e21p, Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub,
-      trace_borromeanV3A q hq, trace_e3p_borromeanV3 q hq hq3]
-  field_simp; ring
-
-/-- On the `I = 1/2` nucleon sector `e_{(2,1)}`, the neutron Borromean trace equals `tr(V_n³) - 1`. -/
-theorem trace_e21n_borromeanV3 (q : R) (hq : q ≠ 0) (hq3 : qInt3 q ≠ 0) :
-    trace (e21n q * borromeanV3B q) =
-      -(q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 2 * q ^ 6 - 2 * q ^ 2 + 1) / q ^ 6 := by
-  rw [e21n, Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub,
-      trace_borromeanV3B q hq, trace_e3n_borromeanV3 q hq hq3]
-  field_simp; ring
-
-/-- Strong Cartan `(n - p)` trace difference on the `I = 1/2` nucleon sector `e_{(2,1)}`. -/
-theorem trace_e21_strong_cartan_diff_borromeanV3 (q : R) (hq : q ≠ 0) (hq3 : qInt3 q ≠ 0) :
-    trace (Kn q * (e21n q * borromeanV3B q)) - trace (Kp q * (e21p q * borromeanV3A q)) =
-      (q⁻¹ - q) * (-(q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 2 * q ^ 6 - 2 * q ^ 2 + 1) / q ^ 6) := by
-  rw [Kn, Kp, Matrix.smul_mul, Matrix.smul_mul, Matrix.one_mul, Matrix.one_mul,
-      Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul,
-      trace_e21n_borromeanV3 q hq hq3, trace_e21p_borromeanV3 q hq hq3]
-  ring
-
 /-- `e_{(3)}` (`FEp`) adjacent-crossing electromagnetic trace on the proton Borromean braid `V_p³`. -/
 theorem trace_FEp_QAdjp_borromeanV3 (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
     trace (FEp q * (Q12p + Q23p) * borromeanV3A q) =
@@ -659,11 +870,11 @@ theorem trace_e21p_QAdjp_borromeanV3 (q : R) (hq : q ≠ 0) (hq3 : qInt3 q ≠ 0
       -2 * (q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 12 - q ^ 6 + 1) /
         (9 * q ^ 6 * (q ^ 4 + q ^ 2 + 1)) := by
   have h9 : (9 : R) = 3 * 3 := by ring
-  have hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0 := q4_add_q2_add_one_ne_zero q hq hq3
+  have hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0 := (isUnit_q4_add_q2_add_one q hq.isUnit hq3.isUnit).ne_zero
   rw [e21p, e3p, Matrix.sub_mul, Matrix.sub_mul, Matrix.one_mul,
       Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_sub, Matrix.trace_smul, smul_eq_mul,
       trace_QAdjp_borromeanV3 q hq h3, trace_FEp_QAdjp_borromeanV3 q hq h3,
-      qInt3_inv_eq_div q hq]
+      qInt3_inverse_eq q hq.isUnit, Ring.inverse_eq_inv]
   generalize hD_eq : q ^ 4 + q ^ 2 + 1 = D at hq4 ⊢
   rw [h9]; field_simp
   subst hD_eq; ring
@@ -674,11 +885,11 @@ theorem trace_e21n_QAdjn_borromeanV3 (q : R) (hq : q ≠ 0) (hq3 : qInt3 q ≠ 0
       (4 * q ^ 16 - 11 * q ^ 14 + 13 * q ^ 12 - 22 * q ^ 10 + 20 * q ^ 8 - 22 * q ^ 6 +
         13 * q ^ 4 - 11 * q ^ 2 + 4) / (9 * q ^ 6 * (q ^ 4 + q ^ 2 + 1)) := by
   have h9 : (9 : R) = 3 * 3 := by ring
-  have hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0 := q4_add_q2_add_one_ne_zero q hq hq3
+  have hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0 := (isUnit_q4_add_q2_add_one q hq.isUnit hq3.isUnit).ne_zero
   rw [e21n, e3n, Matrix.sub_mul, Matrix.sub_mul, Matrix.one_mul,
       Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_sub, Matrix.trace_smul, smul_eq_mul,
       trace_QAdjn_borromeanV3 q hq h3, trace_EFn_QAdjn_borromeanV3 q hq h3,
-      qInt3_inv_eq_div q hq]
+      qInt3_inverse_eq q hq.isUnit, Ring.inverse_eq_inv]
   generalize hD_eq : q ^ 4 + q ^ 2 + 1 = D at hq4 ⊢
   rw [h9]; field_simp
   subst hD_eq; ring
@@ -691,47 +902,11 @@ theorem trace_e21_QAdj_diff_borromeanV3 (q : R) (hq : q ≠ 0) (hq3 : qInt3 q �
       (2 * q ^ 16 - 5 * q ^ 14 + 5 * q ^ 12 - 8 * q ^ 10 + 8 * q ^ 8 - 8 * q ^ 6 +
         5 * q ^ 4 - 5 * q ^ 2 + 2) / (3 * q ^ 6 * (q ^ 4 + q ^ 2 + 1)) := by
   have h9 : (9 : R) = 3 * 3 := by ring
-  have hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0 := q4_add_q2_add_one_ne_zero q hq hq3
+  have hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0 := (isUnit_q4_add_q2_add_one q hq.isUnit hq3.isUnit).ne_zero
   rw [trace_e21n_QAdjn_borromeanV3 q hq hq3 h3, trace_e21p_QAdjp_borromeanV3 q hq hq3 h3]
   generalize hD_eq : q ^ 4 + q ^ 2 + 1 = D at hq4 ⊢
   rw [h9]; field_simp
   subst hD_eq; ring
-
-/-- Hadronic energy scale `E₀ = m_e / (q (q - 1))`. -/
-def hadronicScaleE0 (m_e q : R) : R := m_e / (q * (q - 1))
-
-/-- Scale-hierarchy identity (Gap 5): `E₀ * (q² (1 - q⁻¹)) = m_e`. -/
-theorem hadronicScaleE0_mul_hbar_eq_me (m_e q : R) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) :
-    hadronicScaleE0 m_e q * (q ^ 2 * (1 - q⁻¹)) = m_e := by
-  unfold hadronicScaleE0
-  field_simp
-
-/-! ## Section 8: Gröbner Normal-Form Channel Collapse on the Borromean Nucleon `V³`
-
-In the 6-element Hecke normal-form basis `{1, σ₀, σ₁, L₊ = σ₀σ₁, L₋ = σ₁σ₀, e⁻ = σ₀σ₁σ₀}`:
-1. Because `A₁, A₂` (and `B₁, B₂`) are symmetric matrices, `L₋ = (L₊)ᵀ`, so `L₊` and `L₋` share
-   identical diagonal entries and identical traces against ANY diagonal charge operator `D`
-   (`trace_diag_LminusA_eq_LplusA`, `trace_diag_LminusB_eq_LplusB`).
-2. On the Borromean nucleon `V³ = (σ₀ σ₁⁻¹)³`, the electron-word coefficient `c_{e⁻}` (`e⁻ = σ₀σ₁σ₀`, closure the Hopf link) is
-   identically `0`, and the `L₊` and `L₋` coefficients `c_{L₊} = h²(h² + 1)` and `c_{L₋} = -h²`
-   cancel their `O(h²)` pieces under any diagonal trace, collapsing to `c_{L₊} + c_{L₋} = h⁴`
-   (`borromeanV3A_nf_expansion`, `borromeanV3B_nf_expansion`, `borromeanV3_nf_cL_sum`). -/
-
-/-- For any diagonal operator `Matrix.diagonal d` on the proton `(2,1)` weight space,
-`L₋ = A₂ A₁` and `L₊ = A₁ A₂` have identical traces because `A₂ A₁ = (A₁ A₂)ᵀ`. -/
-theorem trace_diag_LminusA_eq_LplusA (q : R) (d : Fin 3 → R) :
-    trace (Matrix.diagonal d * (A₂ q * A₁ q)) =
-      trace (Matrix.diagonal d * (A₁ q * A₂ q)) := by
-  simp [A₁, A₂, Matrix.trace_fin_three]
-  left; ring
-
-/-- For any diagonal operator `Matrix.diagonal d` on the neutron `(1,2)` weight space,
-`L₋ = B₂ B₁` and `L₊ = B₁ B₂` have identical traces because `B₂ B₁ = (B₁ B₂)ᵀ`. -/
-theorem trace_diag_LminusB_eq_LplusB (q : R) (d : Fin 3 → R) :
-    trace (Matrix.diagonal d * (B₂ q * B₁ q)) =
-      trace (Matrix.diagonal d * (B₁ q * B₂ q)) := by
-  simp [B₁, B₂, Matrix.trace_fin_three]
-  left; ring
 
 /-- In particular, `(Q₁₂^{(p)} + Q₂₃^{(p)})` has identical traces against `L₋ = A₂ A₁` and `L₊ = A₁ A₂`. -/
 theorem trace_QAdjp_LminusA_eq_LplusA (q : R) :
@@ -746,123 +921,6 @@ theorem trace_QAdjn_LminusB_eq_LplusB (q : R) :
       trace ((Q12n + Q23n) * (B₁ q * B₂ q)) := by
   simp [Q12n, Q23n, B₁, B₂, Matrix.trace_fin_three]
   left; ring
-
-/-- Normal-form coefficients of the Borromean braid `V³ = (σ₀ σ₁⁻¹)³` in the 6D Hecke basis
-`{γ = 1, σ₀, σ₁, L₊ = σ₀σ₁, L₋ = σ₁σ₀, e⁻ = σ₀σ₁σ₀}` (with `c_{e⁻} = 0`). -/
-def nfBorC1 (q : R) : R := -(q ^ 2 - q - 1) * (q ^ 2 + q - 1) * (q ^ 4 - q ^ 2 + 1) / q ^ 4
-def nfBorCs0 (q : R) : R := -(q - 1) ^ 3 * (q + 1) ^ 3 * (q ^ 4 - q ^ 2 + 1) / q ^ 5
-def nfBorCs1 (q : R) : R := (q - 1) ^ 3 * (q + 1) ^ 3 / q ^ 3
-def nfBorCLplus (q : R) : R := (q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 4 - q ^ 2 + 1) / q ^ 4
-def nfBorCLminus (q : R) : R := -(q - 1) ^ 2 * (q + 1) ^ 2 / q ^ 2
-
-/-- When `L₊` and `L₋` combine under any diagonal trace on `V³`, their `O(h²)` pieces cancel
-identically, leaving purely fourth order `c_{L₊} + c_{L₋} = (q - q⁻¹)⁴ = (q - 1)⁴(q + 1)⁴ / q⁴`. -/
-theorem borromeanV3_nf_cL_sum (q : R) (hq : q ≠ 0) :
-    nfBorCLplus q + nfBorCLminus q = (q - 1) ^ 4 * (q + 1) ^ 4 / q ^ 4 := by
-  unfold nfBorCLplus nfBorCLminus
-  field_simp; ring
-
-/-- Exact 5-term Gröbner normal-form matrix decomposition of `V_p³ = (A₁ A₂⁻¹)³` on `(2,1)`
-(with zero `e⁻ = A₁ A₂ A₁` component). -/
-theorem borromeanV3A_nf_expansion (q : R) (hq : q ≠ 0) :
-    borromeanV3A q =
-      nfBorC1 q • (1 : Matrix (Fin 3) (Fin 3) R) +
-      nfBorCs0 q • A₁ q +
-      nfBorCs1 q • A₂ q +
-      nfBorCLplus q • (A₁ q * A₂ q) +
-      nfBorCLminus q • (A₂ q * A₁ q) := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [borromeanV3A, borromeanVA, A₁, A₂, A₂Inv,
-      nfBorC1, nfBorCs0, nfBorCs1, nfBorCLplus, nfBorCLminus,
-      Matrix.mul_apply, Fin.sum_univ_three] <;>
-    field_simp <;> ring
-
-/-- Exact 5-term Gröbner normal-form matrix decomposition of `V_n³ = (B₁ B₂⁻¹)³` on `(1,2)`
-(with zero `e⁻ = B₁ B₂ B₁` component). -/
-theorem borromeanV3B_nf_expansion (q : R) (hq : q ≠ 0) :
-    borromeanV3B q =
-      nfBorC1 q • (1 : Matrix (Fin 3) (Fin 3) R) +
-      nfBorCs0 q • B₁ q +
-      nfBorCs1 q • B₂ q +
-      nfBorCLplus q • (B₁ q * B₂ q) +
-      nfBorCLminus q • (B₂ q * B₁ q) := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [borromeanV3B, borromeanVB, B₁, B₂, B₂Inv,
-      nfBorC1, nfBorCs0, nfBorCs1, nfBorCLplus, nfBorCLminus,
-      Matrix.mul_apply, Fin.sum_univ_three] <;>
-    field_simp <;> ring
-
-/-! ## Section 9: Switched Four-Term Photon Factorisation `γ'(φ) = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁(σ₀σ₁⁻¹)` (`qou-99qc`)
-
-Recorded as a `qou-99qc` working assumption on 2026-11-18; it is an owner RULING
-(dated 2026-11-18, confirmed 2026-11-20): `def:photon`'s fourth term is the
-elementary Borromean step / chiral vertex `V = σ₀σ₁⁻¹`, not `L₊ = σ₀σ₁`. So the
-"switched photon" of this section IS `def:photon` (`QOU.Photon.photon`) on the
-weight space:
-1. The Borromean nucleon `V³ = (σ₀σ₁⁻¹)³` is the exact product of two pure fourth-term
-   switched photons (`φ₀ = φ₁ = 0`, `φ₀₁⁺ = +q h`, `φ₀₁⁻ = -q⁻¹ h`, `h = q - q⁻¹`):
-   `V³ = (1 + q h V) (1 - q⁻¹ h V) = 1 + h² V - h² V²`
-   (`borromeanV3A_eq_switched_photon_product`, `borromeanV3B_eq_switched_photon_product`,
-    `borromeanV3A_eq_one_add_h_sq_V_sub_V_sq`, `borromeanV3B_eq_one_add_h_sq_V_sub_V_sq`).
-2. Tracing `(Q₁₂ + Q₂₃)` against a single switched step `V` and its square `V²` yields
-   `O(h²)` on both proton and connected neutron (`trace_QAdjp_borromeanVA`,
-   `trace_QAdjn_borromeanVB_connected`), which multiplied by the two-photon factor `h²`
-   in `V³ = 1 + h² (V - V²)` immediately produces the `O(h⁴) = O((q - 1)⁴)` fourth-order
-   scaling without ever invoking `L₊` or `L₋` separately. -/
-
-/-- Switched four-term photon `γ'(φ₀, φ₁, φ₀₁) = 1 + φ₀ σ₀ + φ₁ σ₁ + φ₀₁ (σ₀ σ₁⁻¹)` on the
-proton `(2,1)` weight space (`V_p = A₁ A₂⁻¹`). -/
-def switchedPhotonA (q φ₀ φ₁ φ₀₁ : R) : Matrix (Fin 3) (Fin 3) R :=
-  (1 : Matrix (Fin 3) (Fin 3) R) + φ₀ • A₁ q + φ₁ • A₂ q + φ₀₁ • borromeanVA q
-
-/-- Switched four-term photon `γ'(φ₀, φ₁, φ₀₁) = 1 + φ₀ σ₀ + φ₁ σ₁ + φ₀₁ (σ₀ σ₁⁻¹)` on the
-neutron `(1,2)` weight space (`V_n = B₁ B₂⁻¹`). -/
-def switchedPhotonB (q φ₀ φ₁ φ₀₁ : R) : Matrix (Fin 3) (Fin 3) R :=
-  (1 : Matrix (Fin 3) (Fin 3) R) + φ₀ • B₁ q + φ₁ • B₂ q + φ₀₁ • borromeanVB q
-
-/-- Exact two-photon factorisation of the Borromean proton braid `V_p³ = (A₁ A₂⁻¹)³` into two
-pure fourth-term switched photons (`φ₀ = φ₁ = 0`) with weights `+q(q - q⁻¹)` and `-q⁻¹(q - q⁻¹)`. -/
-theorem borromeanV3A_eq_switched_photon_product (q : R) (hq : q ≠ 0) :
-    borromeanV3A q =
-      switchedPhotonA q 0 0 (q * (q - q⁻¹)) *
-        switchedPhotonA q 0 0 (-q⁻¹ * (q - q⁻¹)) := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [borromeanV3A, borromeanVA, switchedPhotonA, A₁, A₂, A₂Inv,
-      Matrix.mul_apply, Fin.sum_univ_three] <;>
-    field_simp <;> ring
-
-/-- Exact two-photon factorisation of the Borromean neutron braid `V_n³ = (B₁ B₂⁻¹)³` into two
-pure fourth-term switched photons (`φ₀ = φ₁ = 0`) with weights `+q(q - q⁻¹)` and `-q⁻¹(q - q⁻¹)`. -/
-theorem borromeanV3B_eq_switched_photon_product (q : R) (hq : q ≠ 0) :
-    borromeanV3B q =
-      switchedPhotonB q 0 0 (q * (q - q⁻¹)) *
-        switchedPhotonB q 0 0 (-q⁻¹ * (q - q⁻¹)) := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [borromeanV3B, borromeanVB, switchedPhotonB, B₁, B₂, B₂Inv,
-      Matrix.mul_apply, Fin.sum_univ_three] <;>
-    field_simp <;> ring
-
-/-- Expanded cubic identity `V_p³ = I₃ + h² V_p - h² V_p²` (`h = q - q⁻¹`) on `(2,1)`. -/
-theorem borromeanV3A_eq_one_add_h_sq_V_sub_V_sq (q : R) (hq : q ≠ 0) :
-    borromeanV3A q =
-      (1 : Matrix (Fin 3) (Fin 3) R) +
-        (q - q⁻¹) ^ 2 • borromeanVA q -
-        (q - q⁻¹) ^ 2 • (borromeanVA q * borromeanVA q) := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [borromeanV3A, borromeanVA, A₁, A₂Inv,
-      Matrix.mul_apply, Fin.sum_univ_three] <;>
-    field_simp <;> ring
-
-/-- Expanded cubic identity `V_n³ = I₃ + h² V_n - h² V_n²` (`h = q - q⁻¹`) on `(1,2)`. -/
-theorem borromeanV3B_eq_one_add_h_sq_V_sub_V_sq (q : R) (hq : q ≠ 0) :
-    borromeanV3B q =
-      (1 : Matrix (Fin 3) (Fin 3) R) +
-        (q - q⁻¹) ^ 2 • borromeanVB q -
-        (q - q⁻¹) ^ 2 • (borromeanVB q * borromeanVB q) := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [borromeanV3B, borromeanVB, B₁, B₂Inv,
-      Matrix.mul_apply, Fin.sum_univ_three] <;>
-    field_simp <;> ring
 
 /-- On a single switched-photon fourth term `V_p = A₁ A₂⁻¹`, the proton adjacent-charge trace
 is strictly `O(h²)`: `tr((Q₁₂^{(p)} + Q₂₃^{(p)}) V_p) = -2(q - 1)²(q + 1)² / (9 q²)`. -/
@@ -882,5 +940,7 @@ theorem trace_QAdjn_borromeanVB_connected (q : R) (hq : q ≠ 0) (h3 : (3 : R) �
   have h9 : (9 : R) = 3 * 3 := by ring
   simp [Q12n, Q23n, borromeanVB, B₁, B₂Inv, Matrix.trace_fin_three]
   rw [h9]; field_simp; ring
+
+end ChargeField
 
 end QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
