@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
 -/
+import Mathlib.CategoryTheory.Preadditive.Basic
 import MathlibExt.PivotalCategory
 
 namespace MathlibExt
@@ -28,6 +29,16 @@ theorem whiskerRight_scalar_leftUnitor {Y : C} (c : 𝟙_ C ⟶ 𝟙_ C) (h : Y 
   rw [← leftUnitor_naturality, ← whisker_exchange_assoc, ← leftUnitor_naturality_assoc,
     whiskerRight_id, unitors_equal]
   simp
+
+/-- **The scalars `End (𝟙_ C)` of a monoidal category form a commutative monoid.** -/
+instance endUnitCommMonoid : CommMonoid (End (𝟙_ C)) where
+  __ := End.monoid
+  mul_comm f g := endUnit_comm g f
+
+/-- **In a preadditive monoidal category the scalars form a commutative ring.** -/
+instance endUnitCommRing [Preadditive C] : CommRing (End (𝟙_ C)) where
+  __ := (inferInstance : Ring (End (𝟙_ C)))
+  mul_comm f g := endUnit_comm g f
 
 end Scalars
 
@@ -245,6 +256,35 @@ theorem pivotor_rightDual (X : C) :
     rw [← comp_rightAdjointMate, Iso.inv_hom_id, rightAdjointMate_id]
   rw [← Category.comp_id (pivotorApp _).hom, ← h1, ← Category.assoc, pivotor_rightDual_comp,
     Category.id_comp]
+
+/-! ### Quantum traces and the left/right swap -/
+
+/-- **The right quantum trace** of `f : X ⟶ X` in a pivotal category: open with the coevaluation
+of `X ⊣ Xᘁ`, apply `f`, cross to the double dual with the pivotor, close with the evaluation of
+`Xᘁ ⊣ Xᘁᘁ`.  A scalar in the commutative monoid `End (𝟙_ C)`. -/
+noncomputable def qTrRight {X : C} (f : X ⟶ X) : 𝟙_ C ⟶ 𝟙_ C :=
+  η_ X (HasRightDual.rightDual X) ≫ ((f ≫ (pivotorApp X).hom) ▷ (HasRightDual.rightDual X))
+    ≫ ε_ (HasRightDual.rightDual X) (HasRightDual.rightDual (HasRightDual.rightDual X))
+
+/-- **The left quantum trace**: the mirror image, through the inverse pivotor. -/
+noncomputable def qTrLeft {X : C} (f : X ⟶ X) : 𝟙_ C ⟶ 𝟙_ C :=
+  η_ (HasRightDual.rightDual X) (HasRightDual.rightDual (HasRightDual.rightDual X))
+    ≫ ((HasRightDual.rightDual X) ◁ ((pivotorApp X).inv ≫ f)) ≫ ε_ X (HasRightDual.rightDual X)
+
+/-- **Left/right swap for traces**: the right trace of the mate is the left trace. -/
+theorem qTrRight_rightAdjointMate {X : C} (f : X ⟶ X) :
+    qTrRight (rightAdjointMate f) = qTrLeft f := by
+  unfold qTrRight qTrLeft
+  rw [pivotor_rightDual, ← comp_rightAdjointMate, rightAdjointMate_comp_evaluation]
+
+/-- **Left/right swap for traces**, the other way: the left trace of the mate is the right trace. -/
+theorem qTrLeft_rightAdjointMate {X : C} (f : X ⟶ X) :
+    qTrLeft (rightAdjointMate f) = qTrRight f := by
+  unfold qTrRight qTrLeft
+  have h : (pivotorApp (HasRightDual.rightDual X)).inv = rightAdjointMate (pivotorApp X).hom := by
+    rw [← cancel_epi (pivotorApp (HasRightDual.rightDual X)).hom, Iso.hom_inv_id,
+      pivotor_rightDual_comp]
+  rw [h, ← comp_rightAdjointMate, coevaluation_comp_rightAdjointMate_assoc]
 
 end Pivotal
 
