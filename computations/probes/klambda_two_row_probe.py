@@ -233,7 +233,7 @@ def main() -> int:
                 d[k] = {"count": len(d[k]), "first": d[k][:40]}
     out["post_hoc_sizes"] = post_sizes
     dst = HERE / "klambda-two-row.witness.json"
-    _awj(dst, out, indent=1)
+    _awj(dst, q0_stamped(out, "proton"), indent=1)
     print(f"\nwrote {dst}")
     return 0
 

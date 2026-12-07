@@ -117,6 +117,8 @@ def median(v):
     v = sorted(v, key=lambda x: float(x.mid())); n = len(v)
     return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()  # before fl() lifts arb midpoints to mpf
 fl = lambda x: mp.mpf(x.mid().str(60, radius=False))  # exact midpoint as mpf (was float64)
 def _dec(x, k):  # exact k-decimal string for the witness (replaces float round; raw-float64 ratchet)
     x = mp.mpf(x.numerator) / x.denominator if hasattr(x, "denominator") else mp.mpf(x)

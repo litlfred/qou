@@ -90,7 +90,7 @@ def main() -> int:
         for k, v in tow.items():
             print(f"  {k:>10}: {v.real.str(12):>40}  |.| = {abs(v).str(8)}")
     dst = HERE / "klambda-rowcount.witness.json"
-    _awj(dst, out, indent=1)
+    _awj(dst, q0_stamped(out, "proton"), indent=1)
     print(f"\nwrote {dst}")
     return 0
 
