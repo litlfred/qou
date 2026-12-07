@@ -61,3 +61,15 @@ itself underbinds (signed mean −3 % at A 4–8, −7 % at 17–40, −9 % at 4
 right its shape, raises mean |%| on this row until the strong-volume deficit is closed. The F2 failure measures the
 deficit, not the P-label. A curvature term such as F2 can only be judged now by a finite-difference statistic (the
 four-point Δ, isobaric curvature), which cancels the A-smooth deficit; on Δ it passes (+2.98 → −1.75, AME −1.85).
+
+## F2 on finite-difference statistics (addendum 2, `PREREGISTRATION-diff.md`, own commit b8f038d05)
+`diff_score_probe.py` → `diff-score.json`, F1 table, P step on A ≥ 4 only.
+
+| statistic | ladder counts T | ladder counts P |
+|---|---:|---:|
+| four-point Δ miss, odd-odd N = Z (13) | 3.97 | **3.55** |
+| four-point Δ miss, all odd-odd (509) | 2.073 | **2.063** |
+| isobaric Wigner cusp miss, odd-odd N = Z (14) | 4.91 | **4.87** |
+| mean cusp W (AME 1.05) | 2.69 | 0.47 |
+
+V1–V3 held: **F2 passes the difference score.** It is not wired here; that is on the owner card.
