@@ -168,4 +168,40 @@ theorem lowest_charpoly_beta (qinv b : R) :
     zero_smul, add_zero, zero_add, smul_add, one_smul, neg_smul]
   ext <;> simp <;> module
 
+/-! ## The Levi-Civita lift factor from the Beggs–Majid connection (audit §9)
+
+Beggs–Majid (arXiv 0904.0539, Thm 6.2.3) give the torsion-free, metric-preserving,
+`*`-compatible connection on `C_q[SU_2]` with the 3D calculus, for the diagonal left-invariant,
+right-`U(1)`-invariant metric `(g₊₊, g₀₀, g₋₋) = (a, g, b)`. Its fibre coefficient `n₊`
+(`∇e^± ∋ n_± e⁰ ⊗ e^±`) is a root of a quadratic. Writing the lift factor as
+`m = 1 − q⁴ n₊ / (1 + q²)` (the share of the left Maurer–Cartan value `n₊ = (1 + q²)/q⁴` that is
+not taken), the quadratic becomes `bmQuad = 0` below. The connection data are cited; what is
+proved here is ring arithmetic on them. -/
+
+section LeviCivita
+
+variable {S : Type*} [CommRing S]
+
+/-- The lift-factor quadratic `a(1 − q²)(1 + q²)² m² − (1 + q²)(a + b + g q²(1 − q²)) m + g q²`. -/
+def bmQuad (q a b g m : S) : S :=
+  a * (1 - q ^ 2) * (1 + q ^ 2) ^ 2 * m ^ 2 - (1 + q ^ 2) * (a + b + g * q ^ 2 * (1 - q ^ 2)) * m +
+    g * q ^ 2
+
+/-- **Classical limit.** At `q = 1` the quadratic is linear: `g − 2(a + b) m`, so
+`2(a + b) m = g`, and the round metric `g = a + b` gives `m = ½` (stated as `2m = 1`). -/
+theorem bmQuad_one (a b g m : S) : bmQuad 1 a b g m = g - 2 * (a + b) * m := by
+  simp only [bmQuad]; ring
+
+/-- **The `q`-round metric gives the `q`-half.** If `q⁴ g₀₀ = q² g₊₊ + g₋₋` and
+`(1 + q²) m = 1`, then `m` solves the quadratic: the Levi-Civita lift factor is
+`m = 1/(1 + q²) = q⁻¹/[2]_q`, the ratio `[1; q²]/[2; q²]` of Majid's monopole on spinors and on
+forms. At `q = 1` the metric condition is `g₀₀ = g₊₊ + g₋₋` and `m = ½`. -/
+theorem bmQuad_qhalf {q a b g m : S} (hm : (1 + q ^ 2) * m = 1)
+    (hg : q ^ 4 * g = q ^ 2 * a + b) : bmQuad q a b g m = 0 := by
+  simp only [bmQuad]
+  linear_combination (a * (1 - q ^ 2) * ((1 + q ^ 2) * m + 1) -
+    (a + b + g * q ^ 2 * (1 - q ^ 2))) * hm + hg
+
+end LeviCivita
+
 end QOU.QuantumGroup.PodlesSpinorQReeb

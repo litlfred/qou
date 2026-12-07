@@ -169,6 +169,44 @@ So the ruling yields a definite answer in reading 1 (`m = 1`, `q`-integer chiral
 reduces the question to one construction: the spin lift of the `q`-Levi-Civita connection of
 `SU_q(2)`.
 
+## §9 The `q`-Levi-Civita factor on `SU_q(2)` (owner, 18:49Z: *"Start"*)
+
+**Literature.** Beggs–Majid, *\*-compatible connections in noncommutative Riemannian geometry*,
+[arXiv 0904.0539](https://arxiv.org/abs/0904.0539), §6. On `C_q[SU_2]` with the 3D calculus
+(`e^±, e⁰`, `de⁰ = q³ e⁺∧e⁻`, `q² e⁺∧e⁻ + e⁻∧e⁺ = 0`), for the 3-parameter family of diagonal
+metrics `(g₊₊, g₀₀, g₋₋)`, left-invariant and right-`U(1)`-invariant, Thm 6.2.3 gives the
+torsion-free, metric-preserving, `*`-compatible connection. Only one of the solutions has a classical
+limit. Its fibre coefficient `n₊` (`∇e^± ∋ n_± e⁰ ⊗ e^±`) satisfies
+`n₊(1 − q²) = −1 − (g₋₋ − g₊₊ + g₀₀q²(1 − q²) ± √disc)/(2q⁴g₊₊)`, with
+`n₋ = −n₊/(1 + (1 − q²)n₊)` (Prop. 6.2.2) and classical limit `n₊ → 2 − g₀₀/(g₊₊ + g₋₋)`.
+The left Maurer–Cartan connection (`r = 0`, Cor. 6.2.4) has `n₊ = (1 + q²)/q⁴`, `n₋ = −(1 + q²)`.
+*Caveat:* these formulas were read from extracts of §6 (the full PDF could not be downloaded here).
+I checked them against the stated classical limit below.
+
+**Derivation.** Write `y = 1 + (1 − q²)n₊`. Squaring away the root gives
+`q⁸g₊₊y² + q⁴(g₋₋ − g₊₊ + g₀₀q²(1 − q²))y − g₋₋ = 0`, with no square root. Expanding to first order
+in `1 − q²` recovers `n₊ → 2 − g₀₀/(g₊₊ + g₋₋)`, which agrees with the paper. Define the lift factor as
+the share of the left Maurer–Cartan value that the Levi-Civita connection does not take,
+`m = 1 − q⁴n₊/(1 + q²)`. At `q = 1` this is §7's `m = 1 − s`. Then
+
+`a(1 − q²)(1 + q²)²m² − (1 + q²)(a + b + gq²(1 − q²))m + gq² = 0`, with `(a, g, b) = (g₊₊, g₀₀, g₋₋)`.
+
+| # | Statement | Lean | Label |
+|---|---|---|---|
+| L1 | At `q = 1` the equation is `2(a + b)m = g`. The round metric `g₀₀ = g₊₊ + g₋₋` gives `m = ½` (§7). A squashed (Berger) metric gives `m = g₀₀/(2(g₊₊ + g₋₋))`: the fibre length sets the factor. | `bmQuad_one` | **Derived** from the cited connection |
+| L2 | For `q⁴g₀₀ = q²g₊₊ + g₋₋`, `m = 1/(1 + q²) = q⁻¹/[2]_q` solves the equation. It is the classical branch (`→ ½`). This is the ratio `[1; q²]/[2; q²]` of Majid's monopole on spinors to that on forms. | `bmQuad_qhalf` | **Derived** from the cited connection |
+| L3 | For that metric, `n₊ = q⁻²` and `y = q⁻²`, so `n₋ = −1` and the negative-chirality factor is `m₋ = 1 − n₋/n₋^L = q²/(1 + q²)`. So `m₊ + m₋ = 1`: a `q`-split of ½ + ½. | — (exact sympy check) | **Derived** from the cited connection |
+| L4 | With the `q`-orbital lift `Γ_q = diag(1, −q²)` of §8, the Levi-Civita lift on Podleś spinors is `diag(m₊, −q²m₋) = (1 + q²)⁻¹ diag(1, −q⁴)`. That is `(1 + q²)⁻¹ Γ_{q⁴}`, again a `q`-chirality, so `corpus_q_sq` applies with `t = q⁴`. Fraction-free: `(1 + q²)𝒟 = (1 + q²)q⁻¹D + ℏ_q Γ_{q⁴}`. | `corpus_q_sq` (with `t = q⁴`) | **Reading**: it assumes the spin lift scales the form connection's fibre part per chirality by the same factor |
+
+**Open.**
+1. Read Beggs–Majid §6.2 in full and confirm Thm 6.2.3 and Prop. 6.2.2 exactly (only extracts were read).
+2. Decide whether `q⁴g₀₀ = q²g₊₊ + g₋₋` is *the* `q`-round metric, i.e. the bi-invariant one. The
+   family is only right-`U(1)`-invariant, so full bi-invariance should select a ratio. If it selects
+   another ratio, `m` is the classical root of the quadratic and lies in a quadratic extension
+   `R[√disc]`, not in `R`. **Reading** until checked.
+3. Construct the spin lift itself: a `q`-Clifford action on `SU_q(2)` spinors that intertwines the
+   form connection with a spinor connection. L4 assumes its outcome.
+
 ## Not done, and next steps
 
 1. Done in §5–§6: the twisted derivations exist and give `D`. Left: match it with
