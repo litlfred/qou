@@ -6,6 +6,8 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Logic.Equiv.Fintype
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -37,7 +39,10 @@ Proved, over any commutative ring:
   every bond's occupancy is `cap3Strand d = min(1, 3·d⁻¹)`.
 
 So the production share is not a free formula: it is the per-bond occupancy of a saturated,
-permutation-invariant placement of three strand pairs. The conjecture is reduced to P1–P3.
+permutation-invariant placement of three strand pairs. The conjecture is reduced to P1–P3: the
+premise class `SymmetricSaturatedStrandPlacement` (no instance) gives
+`ThreeStrandPortCap` by `threeStrandPortCap_of_placement`, and `cap3Strand_placement` shows the
+premises are satisfiable (uniform placement).
 
 ## The edge rule (no-go for the geometric mean)
 
@@ -236,5 +241,69 @@ theorem geomean_not_joint [LinearOrder K] [IsStrictOrderedRing K] {J : Finset (F
   (geomean_gt_frechet ha hab hg hgg (joint_le_left hJ i j)).ne
 
 end EdgeRule
+
+section Instance
+
+open QOU.Nuclear.ProductionBindingHypotheses
+
+/-- **Premises P1–P3 (no instance).** For every degree `d ≥ 1` the share `share d` is the
+occupancy of a bond under a saturated (`min(3, d)` pairs, one per bond), permutation-invariant
+placement of total weight `1`; a nucleon with no bond keeps the full share `1`. -/
+class SymmetricSaturatedStrandPlacement (K : Type*) [CommRing K] (share : ℕ → K) : Prop where
+  share_zero : share 0 = 1
+  placement : ∀ d : ℕ, 1 ≤ d → ∃ w : Finset (Fin d) → K, Saturated w (min 3 d) ∧
+    PermInvariant w ∧ totalWeight w = 1 ∧ ∀ i : Fin d, share d = occupancy w i
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **The port cap is derived from P1–P3.** -/
+instance threeStrandPortCap_of_placement (share : ℕ → K)
+    [h : SymmetricSaturatedStrandPlacement K share] : ThreeStrandPortCap K share where
+  share_eq d := by
+    rcases Nat.eq_zero_or_pos d with rfl | hd
+    · rw [h.share_zero]; unfold cap3Strand; simp
+    · obtain ⟨w, hs, hp, ht, hw⟩ := h.placement d hd
+      have hu : IsUnit (d : K) := isUnit_iff_ne_zero.mpr (by positivity)
+      rw [hw ⟨0, hd⟩]
+      exact occupancy_eq_cap3Strand hs hp ht hd hu ⟨0, hd⟩
+
+/-- The uniform placement: every set of `m` bonds gets weight `1 / C(d, m)`. -/
+noncomputable def uniformPlacement (d m : ℕ) : Finset (Fin d) → K :=
+  fun S => if S.card = m then ((d.choose m : ℕ) : K)⁻¹ else 0
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem uniformPlacement_saturated (d m : ℕ) : Saturated (uniformPlacement (K := K) d m) m :=
+  fun S hS => by simp [uniformPlacement, hS]
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem uniformPlacement_permInvariant (d m : ℕ) :
+    PermInvariant (uniformPlacement (K := K) d m) :=
+  fun σ S => by simp [uniformPlacement, Finset.card_map]
+
+theorem uniformPlacement_total {d m : ℕ} (hm : m ≤ d) :
+    totalWeight (uniformPlacement (K := K) d m) = 1 := by
+  unfold totalWeight uniformPlacement
+  rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul]
+  have hc : (Finset.univ.filter fun S : Finset (Fin d) => S.card = m).card = d.choose m := by
+    rw [← Finset.powerset_univ, ← Finset.powersetCard_eq_filter, Finset.card_powersetCard,
+      Finset.card_univ, Fintype.card_fin]
+  rw [hc]
+  have : ((d.choose m : ℕ) : K) ≠ 0 := by
+    exact_mod_cast (Nat.choose_pos hm).ne'
+  field_simp
+
+/-- **The premises are satisfiable**: the share `cap3Strand` itself, realised by the uniform
+placement, satisfies P1–P3. So `SymmetricSaturatedStrandPlacement` is not vacuous. -/
+theorem cap3Strand_placement :
+    SymmetricSaturatedStrandPlacement K (fun d : ℕ => cap3Strand (d : K)) where
+  share_zero := by unfold cap3Strand; simp
+  placement d hd := by
+    refine ⟨uniformPlacement d (min 3 d), uniformPlacement_saturated d _,
+      uniformPlacement_permInvariant d _, uniformPlacement_total (min_le_right 3 d), fun i => ?_⟩
+    have hu : IsUnit (d : K) := isUnit_iff_ne_zero.mpr (by positivity)
+    exact (occupancy_eq_cap3Strand (uniformPlacement_saturated d _)
+      (uniformPlacement_permInvariant d _) (uniformPlacement_total (min_le_right 3 d)) hd hu i).symm
+
+end Instance
 
 end QOU.Nuclear.ThreeStrandPortCapDerivation

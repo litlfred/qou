@@ -65,6 +65,14 @@ reading, not a proof. The Haar state does not supply the weight. Further routes:
 large-`k` ratio of the Haar moments is `−q⁻¹` per `ζ = βγ` (two generators) in the Woronowicz convention; which
 of the corpus's `q` conventions that matches is not settled here, so it is recorded only.
 
+## Restatement (owner card, 2026-12-07 07:46Z)
+
+Owner chose *"PR plus restate the port-cap class"*. `ThreeStrandPortCap` now quantifies over natural
+degrees (`share : ℕ → K`). The premise class `SymmetricSaturatedStrandPlacement` (P1–P3, no instance) gives it
+by `threeStrandPortCap_of_placement`; `cap3Strand_placement` shows the premises are satisfiable (the uniform
+placement, weight `1/C(d, min(3,d))` per set). The conjecture block `conj:three-strand-port-cap` now states the
+derivation and keeps the geometric-mean clause as the part not derived. Rows stay Conditional.
+
 ## Coordination
 
 The mass-tower thread owns R̂_k / E_Z vs a trace; P3 (a trace on bond labels is permutation invariant) is the
