@@ -1,14 +1,14 @@
 ---
 # qou-1kfi
 title: "Make knot-indexed-convolution-grid well-posed: define the placement depth of an operation"
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - narrative-proof
     - owner-statement-fix
 created_at: 2026-12-07T15:00:00Z
-updated_at: 2026-12-07T15:00:00Z
+updated_at: 2026-12-07T17:40:00Z
 parent: qou-uisz
 ---
 
@@ -25,3 +25,7 @@ Define an operation's placement depth (e.g. the depth of its output on depth-0 i
 ## Done when
 
 The statement is restated (owner card) or reclassified, and a `prf:` block is written for what is then provable, or the block is marked open with the reason.
+
+## Result
+
+Done in litlfred/qou#12946 (merged 2026-12-07): statement restated to what is provable (owner card "Approve all 28 as drafted", 15:44Z) and a prf: block written.
