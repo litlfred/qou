@@ -2,7 +2,8 @@
  "results": {
   "sigma_over_lambda": "0.58786676667984251002",
   "c_fcc": "0.82900418571000854761",
-  "max_normalisation_error": "4.0732e-45",
+  "max_normalisation_error": "0.0",
+  "max_certified_radius_g": "1.8621e-82",
   "g_by_A": {
    "6": "0.5193059385",
    "16": "0.6421252596",
@@ -31,7 +32,7 @@
   "H4": true,
   "H5": false
  },
- "inputs_note": "per_row.json float64 comparison rows; g(A) by mp.quad at 80 dps",
+ "inputs_note": "per_row.json float64 comparison rows; g(A) by certified ball integration (python-flint acb.integral, 280 bits); scoring at 80 dps",
  "scope": "(a) diagnostic; nothing wired",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736"

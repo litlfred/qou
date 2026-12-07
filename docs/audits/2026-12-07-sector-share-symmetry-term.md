@@ -102,7 +102,7 @@ about a 0.19 chance under the null.
    change of the ruled density goes to the owner on a card, with this hazard stated.
 
 ## 8. The ladder scale from the Law H density (owner card 00:50Z, "A: record + derive shared density"; preregistered 039717745)
-Probe `computations/probes/ladder_scale_law_h/` (witness `law-h-ladder.witness.json`, 80 dps).
+Probe `computations/probes/ladder_scale_law_h/` (witness `law-h-ladder.witness.json`; g(A) by certified ball integration, python-flint `acb.integral` at 280 bits, radius below 1e-80; scoring at 80 dps).
 
 The density is the one Law H already uses for the Coulomb term (`2026-12-05-one-radius-law-two-moments.md`): the FCC
 core R0 = c_fcc λ_π A^(1/3) folded with a Gaussian of width σ = 0.58787 λ_π, fixed by the corpus anchor c_eq(3) = q0².
@@ -136,3 +136,7 @@ H5 failed: 85.6 % of decoys are worse, below the 95 % bar.
    (PR 11819). That is the same core density as here. So one density, the FCC core plus the Law H surface, now serves
    Coulomb (point-charge sites) and the ladder (local density) with no fitted number. Nothing is wired. A Conditional
    row would need a Lean class for the local-density reading, and that is the owner's call.
+4. Related, from the extensivity thread (PR #12656): a bond sum of braid conjugates of T_1 averages over the isospin-T
+   multiplet to |E|[(q−q⁻¹)/2 + (q+q⁻¹)/2 · C(λ)/binom(A,2)]. Bounded coordination therefore gives a T²/A term with no
+   inserted normalisation (`bond_average`, `bounded_of_coordination`). Surface bonds reduce it by the factor
+   1 − 2s(A)/(zA). That has the same form as g(A) here: both are surface reductions of a bulk coefficient.
