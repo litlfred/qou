@@ -3,7 +3,7 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 1139,
+  "tactic": 1136,
   "open": 198,
   "constant": 89
  },
@@ -1516,9 +1516,6 @@
   },
   "lean/QOU/Transcendental/BringsSurface/LogUniquenessNeedsRegularity.lean": {
    "tactic": 1
-  },
-  "lean/QOU/Transcendental/CompactQuantumMetrics/SDPStrongDuality.lean": {
-   "tactic": 3
   },
   "lean/QOU/Transcendental/HeckeTemperleyLieb/KZHolonomy/BraidRep.lean": {
    "constant": 2
