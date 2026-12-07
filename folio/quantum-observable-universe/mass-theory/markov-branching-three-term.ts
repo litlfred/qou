@@ -9,6 +9,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:convention-d-kills-antisymmetriser"],
+  proofs: ["prf:markov-branching-three-term"],
   tags: [
     "branching",
     "q-integer",
