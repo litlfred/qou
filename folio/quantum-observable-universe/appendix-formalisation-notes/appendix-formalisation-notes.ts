@@ -66,6 +66,7 @@ export default chapter({
           label: "sec:lean-mathlib-bloch-pentagon",
           blocks: [
             "bloch-group-quotient-construction",
+            "bloch-group-quotient-construction-proof",
             "bloch-group-quotient-construction-table-data",
             "cl2-pentagon-and-faddeev-partial-table1-data",
             "cl2-pentagon-and-faddeev-partial-table2-data",
