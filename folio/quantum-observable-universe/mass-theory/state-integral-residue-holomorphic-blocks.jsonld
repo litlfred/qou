@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-state-integral-residue-holomorphic-blocks"
+  ],
   "cites": [
     "references/andersen-kashaev2014",
     "references/garoufalidis-kashaev2015",

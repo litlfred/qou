@@ -72,14 +72,14 @@ variable {R : Type*} [Field R]
 def wt (q : R) : Fin 2 → R := ![1, q ^ 2]
 
 /-- The site weight `W` on `V^{⊗n}`. -/
-noncomputable abbrev W (q : R) (n : ℕ) : Matrix (Fin n → Fin 2) (Fin n → Fin 2) R :=
+abbrev W (q : R) (n : ℕ) : Matrix (Fin n → Fin 2) (Fin n → Fin 2) R :=
   siteWeight (n := n) (wt q)
 
 /-- Convention D's Markov parameter. -/
-noncomputable def zD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
+def zD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
 
 /-- The strand braiding `σ_i` on `V^{⊗(N+1)}`, ℕ-indexed (`0` from `N` on). -/
-noncomputable def S (q : R) (N : ℕ) (i : ℕ) :
+def S (q : R) (N : ℕ) (i : ℕ) :
     Matrix (Fin (N + 1) → Fin 2) (Fin (N + 1) → Fin 2) R :=
   if h : i < N then strandBraid q q⁻¹ (⟨i, h⟩ : Fin N) else 0
 
@@ -179,7 +179,7 @@ theorem S_mem (q : R) (N i : ℕ) : S q N i ∈ A q N := by
   · exact Subalgebra.zero_mem _
 
 /-- The Hecke family inside the model algebra. -/
-noncomputable def sA (q : R) (N : ℕ) (i : ℕ) : A q N := ⟨S q N i, S_mem q N i⟩
+def sA (q : R) (N : ℕ) (i : ℕ) : A q N := ⟨S q N i, S_mem q N i⟩
 
 @[simp] theorem sA_val (q : R) (N i : ℕ) : ((sA q N i : A q N) : Matrix _ _ R) = S q N i := rfl
 
@@ -198,7 +198,7 @@ theorem trace_W (q : R) (n : ℕ) : Matrix.trace (W q n) = (q ^ 2 + 1) ^ n := by
 
 /-- **The normalised quantum trace** on the model algebra,
 `τ(x) = (1 + q²)^{−(N+1)} · tr(W · x)`. -/
-noncomputable def tau (q : R) (N : ℕ) : A q N →ₗ[R] R where
+def tau (q : R) (N : ℕ) : A q N →ₗ[R] R where
   toFun x := ((q ^ 2 + 1) ^ (N + 1))⁻¹ * Matrix.trace (W q (N + 1) * (x : Matrix _ _ R))
   map_add' x y := by
     simp only [Subalgebra.coe_add, mul_add, Matrix.trace_add]

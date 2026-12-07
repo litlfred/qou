@@ -16,5 +16,6 @@ export default theorem({
     validation: "leanok",
   },
   uses: ["prop:thurston-volume-additivity"],
+  proofs: ["prf:flat-tetrahedron-zero-volume"],
   cites: ["thurston1978", "milnor1982", "zagier1986"],
 });
