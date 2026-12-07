@@ -25,6 +25,7 @@ export default theorem({
     validation: "leanok",
   },
   uses: ["thm:flat-tetrahedron-zero-volume"],
+  proofs: ["prf:gluing-equations-do-not-detect-hyperbolicity"],
   authorNotes: [
     {
       kind: "note",

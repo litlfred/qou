@@ -13,6 +13,7 @@ export default proposition({
     "def:atomic-mass-gb-nf",
     "thm:jones-markov-trace",
   ],
+  proofs: ["prf:block-multiplicativity-v-free"],
   computation: {
     engine: "python",
     script:

@@ -10,6 +10,7 @@ export default proposition({
   uses: [
     "thm:jones-markov-trace",
   ],
+  proofs: ["prf:habiro-precision-ladder-equivalence"],
   cites: [
     "habiro2004",
     "jones1987",
