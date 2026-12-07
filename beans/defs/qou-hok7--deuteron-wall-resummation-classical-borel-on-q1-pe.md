@@ -8,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-21T15:02:55Z
-updated_at: 2026-12-07T02:45:00Z
+updated_at: 2026-12-07T07:50:00Z
 parent: qou-3e6w
 ---
 
@@ -2228,3 +2228,7 @@ Thread "Research q-Borel–Laplace on located cuts". Items: exact-growth divisor
 
 ## 2026-12-07 — no derived q-holonomic binding period (PR #12768; owner card "Look for a derived period")
 The derived period `a_D^{(n)} = S^bal(n;q)/n` is not q-holonomic: its level-1 q-Borel transform is entire of infinite q-order, so it solves no linear q-difference equation (Ramis 1992 Thm 4.8) and its theta q-Laplace sum is +∞. S^bal is not the q-holonomic carrier f_n (S^bal/f_n is never a monomial for 3 ≤ n ≤ 14), and it satisfies no recurrence of degree ≤ 2 in q^n. Every q-holonomic period (f_n/[n]_q, f_n/n) rests on a chosen q-lift, so nothing was summed; a sum now needs the owner's named choice. Audit `docs/audits/2026-12-07-qborel-derived-period.md`.
+
+## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
+
+Verdict: **ALREADY-DONE (close candidate, owner card).** The title's open step, the q-Borel–Laplace resummation of `Z_n(q0)`, is answered: no positive-kernel q-Borel–Laplace sum exists at the q-Gevrey divisor q0^{n²} (#12706: entire transform, sum +∞ for every x > 0) or at the exact-growth divisor q0^{deg Z_n} (#12727: positive direction singular, order-3 Hankel determinant −0.04853 certified). The remaining REV_n asymptotics are combinatorics questions held by `qou-3e6w`, `qou-0ie7` and `qou-fxym`; they no longer gate a resummation. Closing keeps this file as the arc's ledger; nothing in it is deleted.

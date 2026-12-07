@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T08:46:20Z
-updated_at: 2026-12-07T02:45:00Z
+updated_at: 2026-12-07T07:50:00Z
 parent: qou-v2om
 ---
 
@@ -567,3 +567,7 @@ On the q-involution numbers f_m (f_{m+2} = f_{m+1} + [m+1]_q f_m): `f_m(−1) = 
 
 ## 2026-12-07 — no derived q-holonomic binding period (PR #12768; owner card "Look for a derived period")
 The derived period `a_D^{(n)} = S^bal(n;q)/n` is not q-holonomic: its level-1 q-Borel transform is entire of infinite q-order, so it solves no linear q-difference equation (Ramis 1992 Thm 4.8) and its theta q-Laplace sum is +∞. S^bal is not the q-holonomic carrier f_n (S^bal/f_n is never a monomial for 3 ≤ n ≤ 14), and it satisfies no recurrence of degree ≤ 2 in q^n. Every q-holonomic period (f_n/[n]_q, f_n/n) rests on a chosen q-lift, so nothing was summed; a sum now needs the owner's named choice. Audit `docs/audits/2026-12-07-qborel-derived-period.md`.
+
+## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
+
+Verdict: **ALREADY-DONE (close candidate, owner card).** The title's untried summation, Habiro/cyclotomic, is answered in the negative twice: cyclotomic on 2026-10-12 (entry above), Habiro by #12727 (`f_m(−1) = 2^{⌊m/2⌋}`, proof, so `G` does not converge in the Habiro ring at ℏ_q, ℏ_q² or any x with x(−1) ≠ 0). The q-Borel–Laplace sum of `G` exists (#12727) but is not a binding value, and #12768 shows the derived binding period is not q-holonomic. What remains is the owner's named choice of a q-holonomic period (`f_n/[n]_q` or `f_n/n`), which is not this bean's question. The `L_K` connection matrix stays open in `qou-dk8a`.

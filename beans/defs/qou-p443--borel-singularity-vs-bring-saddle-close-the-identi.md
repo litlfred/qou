@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T09:30:03Z
-updated_at: 2026-11-29T10:23:36Z
+updated_at: 2026-12-07T07:50:00Z
 parent: qou-frzo
 ---
 
@@ -66,3 +66,7 @@ is missing was wrong.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
+
+Verdict: **ANSWERED in the negative for the binding period (close candidate, owner card).** Classical-jet side: the thimble action is Lean-proved zero (`ddz_residue_slot_eq_zero`, recorded above). q side: the derived binding period has an entire q-Borel transform of infinite q-order (#12768, D1, proof), so it has no q-Borel singularity to identify with a saddle. The involution series `G` does have q-Borel poles (±RQ^k, R = 0.3230914…, #12727), but `G` is not the binding period, so an identification for `G` would be a new question under a named q-lift, not this bean. The PR #8246 progress block above cites a PR closed unmerged.
