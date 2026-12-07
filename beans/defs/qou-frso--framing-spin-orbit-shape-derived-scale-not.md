@@ -132,3 +132,6 @@ Preregistered (`computations/probes/edge_energy_unit/PREREGISTRATION.md`, 98f3d1
 
 ## 2026-12-07 — sign test excludes the half for the shell term (PR #12953)
 On the detrended magic +-2 score the full C = -(q0-1) beats no shell term by 6.4 %; C/2 is 4.9 % worse than no shell term; C = 0 is 22 % worse. With D20 this retires the N43 half as a shell-term candidate. C = -(q0-1) itself is still a premise. Next derivation lead (literature: RMF, nucl-th/0502014; Ginocchio pseudospin): l.s strength = gradient of V - S over (2M - (V - S)), central well = V + S; in the oscillator limit C_sigma/hbar omega = kappa hbar omega/(4 M), kappa = Delta/Sigma. A derivation needs two separate corpus fields; test whether the edge and cell budgets (or ribbon twist vs cell well) are such a pair.
+
+## 2026-12-07 — Dirac tensor mapping (PR #12953, Lean QOU/Nuclear/ReebTensorSpinOrbitReading.lean, sorry-free)
+Reading f = (q-1) omega (Reeb cross term as a Moshinsky tensor at the well frequency) with c = -f sigma.L gives C = -2(q-1); the corpus C = -(q-1) holds iff f = (q-1) omega / 2. Sign test: 2C is worse than no shell term (12.83 vs 12.61 on magic +-2), C/2 too (13.27), C wins (11.91). The data bracket C; the factor 1/2 in the tensor frequency is the open premise. Stays todo.

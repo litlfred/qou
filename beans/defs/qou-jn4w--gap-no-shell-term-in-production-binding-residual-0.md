@@ -56,3 +56,6 @@ Owner thread 'Close the pairing, shell and spin-orbit gaps' is resolved; PR #126
 
 ## 2026-12-07 — sign test (issue #12947, PR #12953): the shell term beats zero; scale is the open item
 Preregistered (`computations/probes/shell_sign_test/PREREGISTRATION.md`, a844b8821). Detrended on the D1 smooth basis, A >= 16: RMS on magic +-2 (916 nuclides) zero 12.93, production 12.17 (-5.9 %), Kruppa C = -(q0-1) 12.10 (-6.4 %), C/2 13.56 (+4.9 %), C = 0 15.83 (+22 %); off-magic improves too (11.87 -> 10.86). So do NOT demote the shell term to a free datum (gap-status §6.5 decision rule, second branch). Diagnostic s* = 1.40 (term wants to be larger, as D16). Open: scale, N = 126 overshoot; re-run on the site-sum Coulomb baseline after PR #12890. Audit docs/audits/2026-12-07-shell-sign-test.md. Nothing wired.
+
+## 2026-12-07 — scale follow-ups (PR #12953)
+Addendum R: s* = 1.41 survives pairing/Wigner/curvature in the detrend. Exploratory: s* 0.17 on magic +-2, 2.03 off-magic, so no single scale; the 1.4 is mid-shell. Addendum D (zero-stiffness deformed arm) stopped for cost (~7 h); D18 M3 already shows s* 0.99 -> 1.57 with deformation. Missing derived object: deformation stiffness. Re-run on site-sum Coulomb after PR #12890.
