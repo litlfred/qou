@@ -1,5 +1,7 @@
 -- Quantum Observable Universe — Lean 4 Formalization
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.MassTheory.FiveTwoOffset.Defs
+import QOU.MassTheory.FiveTwoOffset.Bounds
 --
 import QOU.BringsSurface.QGenericBase
 import QOU.BringsSurface.QGenericBaseReal
