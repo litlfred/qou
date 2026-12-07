@@ -8,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-08-30T14:27:45Z
-updated_at: 2026-12-07T13:55:00Z
+updated_at: 2026-12-07T14:20:00Z
 parent: b9cj
 ---
 
@@ -95,3 +95,5 @@ no invariant has been cited that would justify that.
 ## 2026-12-07 claim (thread "Close open formal conjectures", session https://claude.ai/code/session_01Qmmkt5578rmTPRfWrgoQPV)
 
 Claimed by the b9cj milestone sibling. Finding: the checker is wrong, not the identities. `hook_lengths` adds 1 twice (arm+leg+2), so `dim_specht` returns 0 for every λ and I.1/I.2 compare against 0. I.3's ℤ[δ_n] test is also mis-coded (half-integer coefficients of √(n²+4)). Fix + regenerated witness + assertions on a PR.
+
+2026-12-07: PR https://github.com/litlfred/qou/pull/12871 (issue #12870). The same off-by-one hook and a nonstandard q_dim are in `metallic_q_n4_character_sweep.py` and `metallic_q_wenzl_sign_sweep.py`; not changed, noted on #12870.
