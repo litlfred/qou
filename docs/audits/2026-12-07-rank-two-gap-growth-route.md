@@ -6,7 +6,7 @@ Scope: structural gap 1 of the 2026-12-07 audit. Rank two, `dim τ(V) = 2`, rest
 
 - Bichon 2003 (`bichon2003`, arXiv math/0111114): for every `n ≥ 2` and every invertible `E ∈ GL_n` with `tr(E⁻¹Eᵀ) = −(q + q⁻¹)` there is a Hopf algebra `B(E)` monoidally equivalent to `O_q(SL₂)`, so `Rep U_q(sl₂)` has a fibre functor of rank `n`. Etingof–Ostrik 2004 (`etingof-ostrik2004`): these are all of them.
 - Bichon–De Rijdt–Vaes 2006 (`bichon-derijdt-vaes2006`): the unitary ones have `n ≤ |q + q⁻¹|`. This bound depends on the value of `q`, so it is not a q-free route, and with `q₀` it would bring a measured value into a proof.
-- Walton–Wang 2016, Math. Z. (doi 10.1007/s00209-016-1666-1, arXiv 1503.09185): the universal quantum groups coacting on the dimension-2 regular algebra `A(E)` in `n` generators have finite GK dimension if and only if `n = 2`. Chirvasitu–Walton–Wang 2019 (arXiv 1807.01894), Example 3.10 and Lemma 3.6: for cosemisimple `B(E)` with `n > 2`, `GKdim = ∞`, because the simple comodules grow exponentially in dimension; `GKdim B(E) = 3` at `n = 2`. Not yet in `folio/references/`; ingestion is a follow-up.
+- Walton–Wang 2016, Math. Z. (doi 10.1007/s00209-016-1666-1, arXiv 1503.09185): the universal quantum groups coacting on the dimension-2 regular algebra `A(E)` in `n` generators have finite GK dimension if and only if `n = 2`. Chirvasitu–Walton–Wang 2019 (arXiv 1807.01894), Example 3.10 and Lemma 3.6: for cosemisimple `B(E)` with `n > 2`, `GKdim = ∞`, because the simple comodules grow exponentially in dimension; `GKdim B(E) = 3` at `n = 2`. Added to `folio/references/` as `walton-wang2016` and `chirvasitu-walton-wang2019` (metadata checked against the publisher records).
 
 ## 1. The gap cannot be closed from the axioms
 
@@ -31,7 +31,7 @@ Lean, `QOU/BraidsAndKnots/FibreRankGrowth.lean`, lean-verify clean, sorry-free, 
 | `polyBounded_iff_eq_two` | for non-negative ranks, (G) holds exactly when `n = 2` |
 | `rank_three_not_polyBounded` | the rank-3 sequence meets every categorical count and non-negativity, and fails only (G) |
 
-What this narrows: the hypothesis moves from a comparison with a classical symmetry at `q = 1` to a growth property of the object `τ(A)` that axiom 2 already speaks about. `n ≥ 2` and the ranks `k + 1` are now proved, not argued. What it does not do: (G) is still a hypothesis; the step from Clebsch–Gordan to the rank recurrence is stated in prose, as `FibreRanks`, not proved from a Lean model of `C`.
+What this narrows: the hypothesis moves from a comparison with a classical symmetry at `q = 1` to a growth property of the object `τ(A)` that axiom 2 already speaks about. `n ≥ 2` and the ranks `k + 1` are now proved, not argued. What it does not do: (G) is still a hypothesis. Follow-up (same day): `fibreRanks_of_clebschGordan` derives the recurrence from the Clebsch–Gordan isomorphisms for any isomorphism-invariant, additive, multiplicative rank with rank one on the unit, and `rankNaturality_of_polyBounded` shows (G) implies rank-naturality, so the six blocks stated under rank-naturality now cite N46. That a fibre functor gives such a rank (rank of free modules over a nonzero commutative ring) is not formalised.
 
 ## 3. Options for the owner
 

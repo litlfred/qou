@@ -18,7 +18,9 @@
     "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality"
   ],
   "cites": [
-    "references/bichon2003"
+    "references/bichon2003",
+    "references/walton-wang2016",
+    "references/chirvasitu-walton-wang2019"
   ],
   "tags": [
     "fibre-functor",

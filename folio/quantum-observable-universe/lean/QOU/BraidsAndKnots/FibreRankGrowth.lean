@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import QOU.BraidsAndKnots.WeakDoubletRankNaturality
 
 /-!
 # Fibre rank two from polynomial growth of the simple fibres
@@ -174,5 +175,67 @@ theorem rank_three_not_polyBounded : ¬ PolyBounded (ranks 3) := by
   have := eq_two_of_polyBounded (ranks_fibreRanks 3)
     (ranks_nonneg_of_two_le (by norm_num)) hp
   norm_num at this
+
+/-! ### From the Clebsch–Gordan rule to the rank recurrence
+
+An abstract rank datum: a type of objects with tensor product, direct sum,
+unit and an isomorphism relation, and a rank that is invariant under
+isomorphism, additive and multiplicative, with rank one on the unit. This is
+what an additive strong monoidal fibre functor to free modules over a nonzero
+commutative ring gives. With the Clebsch–Gordan isomorphisms for the simple
+objects `V k` it yields `FibreRanks`. -/
+
+/-- Rank data of an additive strong monoidal functor, on an abstract type of
+objects. -/
+structure RankDatum (Obj : Type*) where
+  tensor : Obj → Obj → Obj
+  sum : Obj → Obj → Obj
+  unit : Obj
+  Iso : Obj → Obj → Prop
+  rank : Obj → ℤ
+  rank_iso : ∀ {X Y}, Iso X Y → rank X = rank Y
+  rank_tensor : ∀ X Y, rank (tensor X Y) = rank X * rank Y
+  rank_sum : ∀ X Y, rank (sum X Y) = rank X + rank Y
+  rank_unit : rank unit = 1
+
+/-- The Clebsch–Gordan rule for a family of simple objects:
+`V 0 ≅ 𝟙` and `V 1 ⊗ V (k+1) ≅ V k ⊕ V (k+2)`. -/
+structure ClebschGordan {Obj : Type*} (D : RankDatum Obj) (V : ℕ → Obj) : Prop where
+  zero : D.Iso (V 0) D.unit
+  step : ∀ k, D.Iso (D.tensor (V 1) (V (k + 1))) (D.sum (V k) (V (k + 2)))
+
+/-- **Clebsch–Gordan gives the rank recurrence.** -/
+theorem fibreRanks_of_clebschGordan {Obj : Type*} (D : RankDatum Obj) (V : ℕ → Obj)
+    (hCG : ClebschGordan D V) : FibreRanks (D.rank (V 1)) (fun k => D.rank (V k)) where
+  zero := by rw [D.rank_iso hCG.zero, D.rank_unit]
+  one := rfl
+  step k := by
+    have h := D.rank_iso (hCG.step k)
+    rw [D.rank_tensor, D.rank_sum] at h
+    linarith
+
+/-- **Rank two from the Clebsch–Gordan rule and polynomial growth.** -/
+theorem rank_two_of_clebschGordan {Obj : Type*} (D : RankDatum Obj) (V : ℕ → Obj)
+    (hCG : ClebschGordan D V) (hd : ∀ k, 0 ≤ D.rank (V k))
+    (hpoly : PolyBounded (fun k => D.rank (V k))) : D.rank (V 1) = 2 :=
+  eq_two_of_polyBounded (fibreRanks_of_clebschGordan D V hCG) hd hpoly
+
+/-! ### Growth gives rank-naturality
+
+Under polynomial growth, with the antisymmetric channel of rank one (the
+volume axiom) and the two channels spanning `τ(V) ⊗ τ(V)`, the channel
+ranks are those of a symmetry, so every block stated under
+`RankNaturality` holds under the growth hypothesis. -/
+
+theorem rankNaturality_of_polyBounded {n s : ℕ} {d : ℕ → ℤ}
+    (h : FibreRanks (n : ℤ) d) (hd : ∀ k, 0 ≤ d k) (hpoly : PolyBounded d)
+    (hspan : s + 1 = n ^ 2) :
+    QOU.BraidsAndKnots.WeakDoublet.RankNaturality n s 1 := by
+  have h2 : (n : ℤ) = 2 := eq_two_of_polyBounded h hd hpoly
+  have hn : n = 2 := by exact_mod_cast h2
+  subst hn
+  have hs : s = 3 := by omega
+  subst hs
+  exact ⟨by norm_num, by norm_num⟩
 
 end QOU.BraidsAndKnots.FibreRankGrowth
