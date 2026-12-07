@@ -425,7 +425,7 @@ if command -v bun >/dev/null 2>&1 && [ -e "$(dirname "$0")/../folio-assistant" ]
     echo "    → bun run scripts/refresh-authors-note.ts   (rewrites note + lean-coverage.json; commit both)"
   fi
 else
-  echo "  (authors-note drift check skipped: bun or folio-assistant/ missing — scripts/setup-folio-assistant.sh)"
+  echo "  (authors-note drift check skipped: bun or the root-mounted platform missing — scripts/mount-fsh-guts.sh)"
 fi
 
 echo

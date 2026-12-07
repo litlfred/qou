@@ -18,7 +18,7 @@ export default proposition({
   proofs: ["prf:q-laplacian-spectral-tower"],
   lean: {
     ref:
-      "qou:QOU.QuantumObservableUniverses.qIntegerNumerator_vanishes_at_truncRoot",
+      "qou:QOU.QLaplacianSpectralTower.q_laplacian_spectral_tower",
   },
   tags: [
     "q-laplacian",
@@ -35,7 +35,7 @@ export default proposition({
       kind: "note",
       date: "2026-08-07",
       body:
-        "**§7c base-ring note (archimedean specialisation).** " +
+        "(Resolved 2026-12-07: the Lean module is now ring-first (q, q⁻¹ with qq⁻¹ = 1, no Real.pi or Complex); QOU.QLaplacianSpectralTower.q_laplacian_spectral_tower proves the truncation for any q with q^{2r} = 1.) **§7c base-ring note (archimedean specialisation).** " +
         "The Lean module " +
         "`quantum-observable-universes/q-laplacian-spectral-tower.lean` " +
         "uses `Real.pi`, `Complex.*`. These are real-analytic constructs " +

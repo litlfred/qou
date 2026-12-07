@@ -105,7 +105,7 @@ const REPO_ROOT = resolve(import.meta.dir, "..", "..");
  * left `needs-agent` at 1 immediately after being written.
  *
  * Resolution is DELEGATED, not reimplemented. `resolveCanonicalLean` is the
- * resolver the sweep itself uses (`folio-assistant/cat-harness-tools/pipeline/qa-utils.ts`
+ * resolver the sweep itself uses (`cat-harness-tools/pipeline/qa-utils.ts`
  * §"Canonical lean.ref resolution (single source of truth)"), and its rules
  * are not obvious — it rejects a direct module-path hit whose file does not
  * declare the named decl, so an import-only aggregator like `QOU/BraidKnot.lean`
