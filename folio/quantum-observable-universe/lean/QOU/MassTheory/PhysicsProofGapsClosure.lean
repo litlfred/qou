@@ -42,8 +42,7 @@ physics-tied `qou-ijoi` cohort (`neutron_proton_splitting`, `atomic_lp_stability
      * **Exact Isospin-Breaking Factorization (`conventionD_quark_traced_volumes_closed_form`):**
        `q² * (q⁴ + q² + 2) * (q⁴ + 1) - (q² + 1)³ = (q² - 1) * (q⁸ + 2q⁶ + 4q⁴ + 2q² + 1)`,
        proving exact `uud = udd` volume equality (`= 1/2`) at `q = 1` and strict hyperbolic
-       ordering `0 < V̂_D(udd) < V̂_D(uud)` for all `1 < q` (`V̂_D(udd) < 1` for all `1 < q`, and
-       `V̂_D(uud) < 1` certified on the proton-pin interval `uudTracedVolProtonCut` of width `2 × 10⁻¹⁵`).
+       ordering `0 < V̂_D(udd) < V̂_D(uud)` for all `1 < q` (`V̂_D(udd) < 1` for all `1 < q`).
 
 2. **§2 `H₂(q)` Bare vs `𝓑₃`-Dressed Markov-Trace Kernel Disjointness (`atomic_lp_stability`, `[CommRing R]`):**
    - Resolves the open `H₂(q)` representation-theoretic kernel gap noted in
@@ -188,87 +187,9 @@ theorem conventionD_quark_volumes_ordered_ring_bounds
     have hprod := mul_pos hpos1 hpos3
     linarith
 
-/-- Proton-pinned `LawvereCut.Cut ℚ` (`width = 2 × 10⁻¹⁵`) for Convention-D `V̂_D(uud)(q₀^{(p)})`. -/
-def uudTracedVolProtonCut : Cut ℚ :=
-  Cut.ofInterval (540702540575408 / 1000000000000000) (540702540575410 / 1000000000000000)
-    (by norm_num)
-
-/-- Proton-pinned `LawvereCut.Cut ℚ` (`width = 2 × 10⁻¹⁵`) for Convention-D `V̂_D(udd)(q₀^{(p)})`. -/
-def uddTracedVolProtonCut : Cut ℚ :=
-  Cut.ofInterval (408037997876293 / 1000000000000000) (408037997876295 / 1000000000000000)
-    (by norm_num)
-
-/-- **Certified `2 × 10⁻¹⁵` Proton-Pinned `LawvereCut`s for `V̂_D(uud)` and `V̂_D(udd)` (`0 Real.*`):**
-For every `q ∈ [11099785827513808 / 10¹⁶, 11099785827513809 / 10¹⁶]`, `(q⁴ + q² + 2)(q⁴ + 1) / (4 q (q² + 1)²)`
-lies inside `uudTracedVolProtonCut` and `(q² + 1) / (4 q³)` lies inside `uddTracedVolProtonCut`. -/
-theorem conventionD_quark_volumes_proton_cuts_certified :
-    uudTracedVolProtonCut.WithinResolution (2 / 1000000000000000) ∧
-    uddTracedVolProtonCut.WithinResolution (2 / 1000000000000000) ∧
-    (∀ q : ℚ,
-      11099785827513808 / 10000000000000000 ≤ q →
-      q ≤ 11099785827513809 / 10000000000000000 →
-      uudTracedVolProtonCut.Contains (((q ^ 4 + q ^ 2 + 2) * (q ^ 4 + 1)) / (4 * q * (q ^ 2 + 1) ^ 2)) ∧
-      uddTracedVolProtonCut.Contains ((q ^ 2 + 1) / (4 * q ^ 3))) := by
-  set qLo : ℚ := 11099785827513808 / 10000000000000000
-  set qHi : ℚ := 11099785827513809 / 10000000000000000
-  refine ⟨?_, ?_, ?_⟩
-  · exact (Cut.ofInterval_withinResolution _ _ (by norm_num)).mono (by norm_num)
-  · exact (Cut.ofInterval_withinResolution _ _ (by norm_num)).mono (by norm_num)
-  · intro q hlo hhi
-    have hq0 : 0 < qLo := by dsimp only [qLo]; norm_num
-    have hq_pos : 0 < q := lt_of_lt_of_le hq0 hlo
-    have hq2_lo : qLo ^ 2 ≤ q ^ 2 := pow_le_pow_left₀ hq0.le hlo 2
-    have hq2_hi : q ^ 2 ≤ qHi ^ 2 := pow_le_pow_left₀ hq_pos.le hhi 2
-    have hq3_lo : qLo ^ 3 ≤ q ^ 3 := pow_le_pow_left₀ hq0.le hlo 3
-    have hq3_hi : q ^ 3 ≤ qHi ^ 3 := pow_le_pow_left₀ hq_pos.le hhi 3
-    have hq4_lo : qLo ^ 4 ≤ q ^ 4 := pow_le_pow_left₀ hq0.le hlo 4
-    have hq4_hi : q ^ 4 ≤ qHi ^ 4 := pow_le_pow_left₀ hq_pos.le hhi 4
-    have huud_num_lo : (qLo ^ 4 + qLo ^ 2 + 2) * (qLo ^ 4 + 1) ≤ (q ^ 4 + q ^ 2 + 2) * (q ^ 4 + 1) :=
-      mul_le_mul (by linarith) (by linarith) (by positivity) (by positivity)
-    have huud_num_hi : (q ^ 4 + q ^ 2 + 2) * (q ^ 4 + 1) ≤ (qHi ^ 4 + qHi ^ 2 + 2) * (qHi ^ 4 + 1) :=
-      mul_le_mul (by linarith) (by linarith) (by positivity) (by positivity)
-    have huud_den_lo : 4 * qLo * (qLo ^ 2 + 1) ^ 2 ≤ 4 * q * (q ^ 2 + 1) ^ 2 := by
-      have hsq : (qLo ^ 2 + 1) ^ 2 ≤ (q ^ 2 + 1) ^ 2 :=
-        pow_le_pow_left₀ (by positivity) (by linarith) 2
-      exact mul_le_mul (by linarith) hsq (by positivity) (by positivity)
-    have huud_den_hi : 4 * q * (q ^ 2 + 1) ^ 2 ≤ 4 * qHi * (qHi ^ 2 + 1) ^ 2 := by
-      have hsq : (q ^ 2 + 1) ^ 2 ≤ (qHi ^ 2 + 1) ^ 2 :=
-        pow_le_pow_left₀ (by positivity) (by linarith) 2
-      exact mul_le_mul (by linarith) hsq (by positivity) (by positivity)
-    have huud_lo :
-        540702540575408 / 1000000000000000 ≤
-          ((q ^ 4 + q ^ 2 + 2) * (q ^ 4 + 1)) / (4 * q * (q ^ 2 + 1) ^ 2) := by
-      have hbox :
-          540702540575408 / 1000000000000000 ≤
-            ((qLo ^ 4 + qLo ^ 2 + 2) * (qLo ^ 4 + 1)) / (4 * qHi * (qHi ^ 2 + 1) ^ 2) := by
-        dsimp only [qLo, qHi]; norm_num
-      refine le_trans hbox ?_
-      rw [div_le_div_iff₀ (by dsimp only [qHi]; positivity) (by positivity)]
-      exact mul_le_mul huud_num_lo huud_den_hi (by positivity) (by positivity)
-    have huud_hi :
-        ((q ^ 4 + q ^ 2 + 2) * (q ^ 4 + 1)) / (4 * q * (q ^ 2 + 1) ^ 2) ≤
-          540702540575410 / 1000000000000000 := by
-      have hbox :
-          ((qHi ^ 4 + qHi ^ 2 + 2) * (qHi ^ 4 + 1)) / (4 * qLo * (qLo ^ 2 + 1) ^ 2) ≤
-            540702540575410 / 1000000000000000 := by
-        dsimp only [qLo, qHi]; norm_num
-      refine le_trans ?_ hbox
-      rw [div_le_div_iff₀ (by positivity) (by dsimp only [qLo]; positivity)]
-      exact mul_le_mul huud_num_hi huud_den_lo (by dsimp only [qLo]; positivity) (by positivity)
-    have hudd_lo : 408037997876293 / 1000000000000000 ≤ (q ^ 2 + 1) / (4 * q ^ 3) := by
-      have hbox : 408037997876293 / 1000000000000000 ≤ (qLo ^ 2 + 1) / (4 * qHi ^ 3) := by
-        dsimp only [qLo, qHi]; norm_num
-      refine le_trans hbox ?_
-      rw [div_le_div_iff₀ (by dsimp only [qHi]; positivity) (by positivity)]
-      exact mul_le_mul (by linarith) (by linarith) (by positivity) (by positivity)
-    have hudd_hi : (q ^ 2 + 1) / (4 * q ^ 3) ≤ 408037997876295 / 1000000000000000 := by
-      have hbox : (qHi ^ 2 + 1) / (4 * qLo ^ 3) ≤ 408037997876295 / 1000000000000000 := by
-        dsimp only [qLo, qHi]; norm_num
-      refine le_trans ?_ hbox
-      rw [div_le_div_iff₀ (by positivity) (by dsimp only [qLo]; positivity)]
-      exact mul_le_mul (by linarith) (by linarith) (by dsimp only [qLo]; positivity) (by positivity)
-    exact ⟨⟨fun a ha => le_trans ha huud_lo, fun b hb => le_trans huud_hi hb⟩,
-      ⟨fun a ha => le_trans ha hudd_lo, fun b hb => le_trans hudd_hi hb⟩⟩
+-- The proton-pinned cuts `uudTracedVolProtonCut`, `uddTracedVolProtonCut` and
+-- `conventionD_quark_volumes_proton_cuts_certified` (evaluations at a q₀ window) are retired to the
+-- Recycle Bin: fsh-guts/deprecated/lean-q0-window-2026-12-07 (bin commit 771c48bcf); owner card 2026-12-07.
 
 end QuarkTransferMatrixTracedVolumes
 
