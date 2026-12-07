@@ -308,6 +308,23 @@
         "reviewed_at": "2026-12-07T14:52:14.000Z",
         "reviewed_sha": "4d62aa53014262e02a7b25db4513dda46fed4233",
         "evidence": "The '## Status' section (proof-status list) and the inline '## Proof' are removed; the proof lives in prf:explicit-central-idempotent-cross-checks. What remains under '## Remarks' is mathematics: ground field, which involution pairs lambda with lambda', content range."
+      },
+      {
+        "field_hash": {
+          "md": "b04cda05cd7a",
+          "ts": "8637147ae105"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:16.000Z",
+        "reviewed_sha": "9bf0cb0102535ed5c1cbe608ed3d14089ccdc135",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "framework-canonical": [
