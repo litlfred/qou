@@ -356,4 +356,84 @@ theorem toffoli_lp_stability [LinearOrder R] [IsStrictOrderedRing R] {q qi di : 
 
 end LPStability
 
+/-! ## `prop:toffoli-transfer-matrix` item 2: no universal core -/
+
+section NoUniversalCore
+
+variable {R : Type*} [CommRing R]
+
+/-- **Item 2, the three target flips in closed form.** The flip of the target strand from a
+neutron to a proton, `8 P_flip = offDiagTransfer8 k₀ k₁ false k₀ k₁ true`, for the `𝔭𝔭`, both
+mixed and the `𝔫𝔫` control pairs, over any commutative ring:
+`8 P(𝔭𝔭) = −4h(z²+1)`, `8 P(mixed) = −h(3h² − 6hz + 4z² + 4)`, `8 P(𝔫𝔫) = −4h(2h² − 3hz + z² + 1)`. -/
+theorem toffoli_flip_closed_forms (z h : R) :
+    offDiagTransfer8 true true false true true true z h = -(4 * h * (z ^ 2 + 1)) ∧
+    offDiagTransfer8 true false false true false true z h =
+      -(h * (3 * h ^ 2 - 6 * h * z + 4 * z ^ 2 + 4)) ∧
+    offDiagTransfer8 false true false false true true z h =
+      -(h * (3 * h ^ 2 - 6 * h * z + 4 * z ^ 2 + 4)) ∧
+    offDiagTransfer8 false false false false false true z h =
+      -(4 * h * (2 * h ^ 2 - 3 * h * z + z ^ 2 + 1)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+  · simp only [offDiagTransfer8, tracedVol0_4, tracedVol1_2, chain0Scaled, chain1Scaled,
+      crossing2]
+    ring
+
+/-- The cleared signs behind item 2: with `z = q³·di`, `h = q − qi`,
+`(h − 2z)·q(q²+1) = −(q⁴+1)`, `(5h − 6z)·q(q²+1) = −(q⁴+5)`, and `h·q = q² − 1`. -/
+theorem toffoli_flip_gap_cleared {q qi di : R} (hqi : q * qi = 1) (hdi : (q ^ 2 + 1) * di = 1) :
+    ((q - qi) - 2 * (q ^ 3 * di)) * (q * (q ^ 2 + 1)) = -(q ^ 4 + 1) ∧
+    (5 * (q - qi) - 6 * (q ^ 3 * di)) * (q * (q ^ 2 + 1)) = -(q ^ 4 + 5) ∧
+    (q - qi) * q = q ^ 2 - 1 := by
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination (-(q ^ 2 + 1)) * hqi + (-2 * q ^ 4) * hdi
+  · linear_combination (-5 * (q ^ 2 + 1)) * hqi + (-6 * q ^ 4) * hdi
+  · linear_combination (-1 : R) * hqi
+
+/-- **Item 2 (no universal core).** In every ordered commutative ring, for `q > 0`, `q ≠ 1`, with
+witnesses `q · qi = 1`, `(q² + 1) · di = 1`, `z = q³·di`, `h = q − qi`, the three target flips are
+strictly ordered, `P(𝔭𝔭) < P(mixed) < P(𝔫𝔫)`, hence pairwise distinct: the differences are
+`3h²(h − 2z)` and `h²(5h − 6z)` (times `8`), with `h ≠ 0` and `h − 2z`, `5h − 6z` negative. -/
+theorem toffoli_item2_no_universal_core [LinearOrder R] [IsStrictOrderedRing R] {q qi di : R}
+    (hq : 0 < q) (hq1 : q ≠ 1) (hqi : q * qi = 1) (hdi : (q ^ 2 + 1) * di = 1) :
+    let z := q ^ 3 * di
+    let h := q - qi
+    offDiagTransfer8 true true false true true true z h <
+        offDiagTransfer8 true false false true false true z h ∧
+      offDiagTransfer8 true false false true false true z h <
+        offDiagTransfer8 false false false false false true z h ∧
+      offDiagTransfer8 true false false true false true z h =
+        offDiagTransfer8 false true false false true true z h := by
+  intro z h
+  obtain ⟨epp, emx, emx', enn⟩ := toffoli_flip_closed_forms z h
+  obtain ⟨g1, g2, g3⟩ := toffoli_flip_gap_cleared hqi hdi
+  have hd : 0 < q * (q ^ 2 + 1) := by positivity
+  have n1 : h - 2 * z < 0 := by
+    by_contra hc; push_neg at hc
+    have := mul_nonneg hc hd.le
+    have : (0 : R) < q ^ 4 + 1 := by positivity
+    linarith
+  have n2 : 5 * h - 6 * z < 0 := by
+    by_contra hc; push_neg at hc
+    have := mul_nonneg hc hd.le
+    have : (0 : R) < q ^ 4 + 5 := by positivity
+    linarith
+  have hh : h ≠ 0 := by
+    intro h0
+    have : q ^ 2 - 1 = 0 := by rw [← g3]; exact mul_eq_zero_of_left h0 q
+    have hq' : (q - 1) * (q + 1) = 0 := by linear_combination this
+    rcases mul_eq_zero.1 hq' with h1 | h1
+    · exact hq1 (by linarith)
+    · linarith
+  have hh2 : 0 < h ^ 2 := by positivity
+  refine ⟨?_, ?_, by rw [emx, emx']⟩
+  · rw [epp, emx]
+    have : 0 < h ^ 2 * (2 * z - h) := mul_pos hh2 (by linarith)
+    nlinarith
+  · rw [emx, enn]
+    have : 0 < h ^ 2 * (6 * z - 5 * h) := mul_pos hh2 (by linarith)
+    nlinarith
+
+end NoUniversalCore
+
 end QOU.InformationTheory
