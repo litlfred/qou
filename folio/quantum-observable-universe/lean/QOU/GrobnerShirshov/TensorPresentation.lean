@@ -1,5 +1,6 @@
 import UGB.GrobnerShirshov.DiamondLemma
 import QOU.GrobnerShirshov.QSerreGS
+import Mathlib.Algebra.Field.IsField
 
 /-!
 # The tensor product of two Gröbner–Shirshov presentations
@@ -1127,15 +1128,41 @@ end Tensor
 
 The hypotheses of `tensor_isGrobnerShirshovBasis` are met by the q-Serre system, which is a
 Gröbner–Shirshov basis with monic rules (`qSerre_is_gs_basis`, `qSerre_rules_monic`). So the
-theorem is not vacuous: it presents the tensor product of two quantum `su(2)`s. -/
+theorem is not vacuous: it presents the tensor product of two quantum `su(2)`s.
+
+Ring first (`qou-lean-rules` §7c): the base is a commutative ring, and the one field step is
+the named hypothesis `hk : IsField k`. It is needed only because `QSerreRelations` and the
+q-Serre system (`UGB/GrobnerShirshov/NormalForms.lean`) are still stated over a field, to
+divide by `q − q⁻¹`; the tensor theorem itself needs only unit leading coefficients. -/
+
+/-- The field structure that the named hypothesis `IsField k` gives a commutative ring `k`,
+    built on top of the ring's own `CommRing` instance. Unlike Mathlib's `IsField.toField`, which
+    rebuilds the ring from `Ring`, its ring is that instance on the nose, so statements that mix
+    the ring and the field (the tensor theorem over `[CommRing k]`, the q-Serre system over
+    `[Field k]`) elaborate without an instance diamond. -/
+noncomputable abbrev fieldOfIsField (k : Type*) [CommRing k] (hk : IsField k) : Field k where
+  __ := ‹CommRing k›
+  inv a := haveI := Classical.dec (a = 0); if ha : a = 0 then 0 else
+    Classical.choose (hk.mul_inv_cancel ha)
+  inv_zero := by classical exact dif_pos rfl
+  mul_inv_cancel a ha := by convert Classical.choose_spec (hk.mul_inv_cancel ha); exact dif_neg ha
+  exists_pair_ne := hk.exists_pair_ne
+  nnqsmul := _
+  nnqsmul_def _ _ := rfl
+  qsmul := _
+  qsmul_def _ _ := rfl
 
 /-- The q-Serre systems of `U_q(su(2))` and `U_{q'}(su(2))`, with the commutators, form a
-    Gröbner–Shirshov basis of their tensor product. -/
-theorem qSerre_tensor_isGrobnerShirshovBasis (k : Type*) [Field k]
-    (qs qs' : QSerreRelations k) :
-    IsGrobnerShirshovBasis (SU2Gen ⊕ SU2Gen) k (tensorOrder degLexOrder degLexOrder)
-      (tensorSystem (qSerreRewritingSystem k qs) (qSerreRewritingSystem k qs')) :=
-  tensor_isGrobnerShirshovBasis degLexOrder degLexOrder (qSerre_is_gs_basis k qs)
+    Gröbner–Shirshov basis of their tensor product. Stated over a commutative ring `k`; the
+    field step of the q-Serre presentation is the named hypothesis `hk : IsField k`. -/
+theorem qSerre_tensor_isGrobnerShirshovBasis (k : Type*) [CommRing k] (hk : IsField k) :
+    letI : Field k := fieldOfIsField k hk
+    ∀ qs qs' : QSerreRelations k,
+      IsGrobnerShirshovBasis (SU2Gen ⊕ SU2Gen) k (tensorOrder degLexOrder degLexOrder)
+        (tensorSystem (qSerreRewritingSystem k qs) (qSerreRewritingSystem k qs')) := by
+  letI : Field k := fieldOfIsField k hk
+  intro qs qs'
+  exact tensor_isGrobnerShirshovBasis degLexOrder degLexOrder (qSerre_is_gs_basis k qs)
     (qSerre_is_gs_basis k qs') (qSerre_rules_monic k qs) (qSerre_rules_monic k qs')
 
 end QOU.GrobnerShirshov.Tensor
