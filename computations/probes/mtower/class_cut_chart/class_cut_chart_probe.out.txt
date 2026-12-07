@@ -1,0 +1,72 @@
+q0 = 1.10997858275138080759166909561   K = 6   KC = 3
+letters per piece: {'p': 11, 'n': 11, 'G': 6, 'bond.p': 17, 'bond.n': 17, 'bond.G': 12, 'spect.p': 11, 'spect.n': 11, 'spect.G': 6}
+
+(i) class invariance: Rhat(y W y^-1) - Rhat(W), pieces p n G bond.*, y in ['s0', 's0^-1', 's1', 's0 s1^-1'] k = 1..3
+      Z: PASS   max|diff| = 4.939e-107  max radius = 1.57e-100   max relative move = 0.0
+      h: FAIL   max|diff| = 1435.0  max radius = 1.46e-95   max relative move = 15.91
+     sq: PASS   max|diff| = 2.834e-105  max radius = 2.55e-96   max relative move = 0.0
+   iota: PASS   max|diff| = 1.172e-102  max radius = 5.69e-94   max relative move = 0.0
+  omega: PASS   max|diff| = 1.172e-102  max radius = 5.69e-94   max relative move = 0.0
+
+(ii) cut law on x = Y1 . shift(bond.Y2, 2), k = 1..3
+      Z: Rhat(x) = Rhat(Y1) Rhat(bond.Y2): FAIL   max|diff| = 3.85  max radius = 7.29e-100   max relative defect = 0.4675   | preregistered [k+1]-form: FAIL (max|diff| 8.393)
+      h: Rhat(x) = Rhat(Y1) Rhat(bond.Y2): PASS   max|diff| = 9.428e-102  max radius = 4.08e-93   max relative defect = 0.0   | preregistered [k+1]-form: FAIL (max|diff| 4890.0)
+     sq: Rhat(x) = Rhat(Y1) Rhat(bond.Y2): FAIL   max|diff| = 9.934  max radius = 6.33e-94   max relative defect = 0.1727   | preregistered [k+1]-form: FAIL (max|diff| 151.1)
+   iota: Rhat(x) = Rhat(Y1) Rhat(bond.Y2): PASS   max|diff| = 5.831e-100  max radius = 4.16e-91   max relative defect = 0.0   | preregistered [k+1]-form: FAIL (max|diff| 4.686e+4)
+  omega: Rhat(x) = Rhat(Y1) Rhat(bond.Y2): PASS   max|diff| = 5.831e-100  max radius = 4.16e-91   max relative defect = 0.0   | preregistered [k+1]-form: FAIL (max|diff| 4.686e+4)
+
+(iii) idle strand: Rhat(spect.Y) - Rhat(Y), Y in p n G, k = 1..6
+      Z: FAIL   max|diff| = 1542.0  max radius = 1.54e-97
+      h: PASS   max|diff| = 1.313e-100  max radius = 3.95e-94
+     sq: PASS   max|diff| = 7.046e-103  max radius = 8.42e-95
+   iota: PASS   max|diff| = 1.462e-98  max radius = 6.61e-90
+  omega: PASS   max|diff| = 1.462e-98  max radius = 6.61e-90
+
+Non-degeneracy over the 9 pieces, k = 1..6: N1 not constant, N2 Rhat > 0, N3 Rhat >= 1; x = 1/Rhat in the disc |x| < q0
+      Z: N1 PASS  N2 PASS  N3 PASS  disc ok
+      h: N1 PASS  N2 PASS  N3 PASS  disc ok
+     sq: N1 PASS  N2 FAIL  N3 FAIL  disc out
+         Rhat <= 0 at [('G', 4), ('spect.G', 4)]
+         Rhat < 1 at 11 (piece, k)
+         x outside the disc at [('G', 3), ('G', 4), ('bond.G', 2), ('bond.G', 3), ('spect.G', 3), ('spect.G', 4)]
+   iota: N1 PASS  N2 PASS  N3 FAIL  disc out
+         Rhat < 1 at [('n', 5), ('n', 6), ('bond.n', 5), ('bond.n', 6), ('bond.G', 5), ('bond.G', 6), ('spect.n', 5), ('spect.n', 6)]
+         x outside the disc at [('n', 5), ('n', 6), ('bond.n', 5), ('bond.n', 6), ('bond.G', 5), ('bond.G', 6), ('spect.n', 5), ('spect.n', 6)]
+  omega: N1 PASS  N2 FAIL  N3 FAIL  disc out
+         Rhat <= 0 at [('p', 1), ('p', 2), ('p', 3), ('p', 4), ('p', 5), ('p', 6), ('n', 1), ('n', 2), ('n', 3), ('n', 4), ('n', 5), ('n', 6), ('bond.p', 1), ('bond.p', 2), ('bond.p', 3), ('bond.p', 4), ('bond.p', 5), ('bond.p', 6), ('bond.n', 1), ('bond.n', 2), ('bond.n', 3), ('bond.n', 4), ('bond.n', 5), ('bond.n', 6), ('spect.p', 1), ('spect.p', 2), ('spect.p', 3), ('spect.p', 4), ('spect.p', 5), ('spect.p', 6), ('spect.n', 1), ('spect.n', 2), ('spect.n', 3), ('spect.n', 4), ('spect.n', 5), ('spect.n', 6)]
+         Rhat < 1 at 38 (piece, k)
+         x outside the disc at [('p', 1), ('p', 2), ('p', 3), ('p', 4), ('p', 5), ('p', 6), ('n', 1), ('n', 2), ('n', 3), ('n', 4), ('n', 5), ('n', 6), ('bond.p', 1), ('bond.p', 2), ('bond.p', 3), ('bond.p', 4), ('bond.p', 5), ('bond.p', 6), ('bond.n', 1), ('bond.n', 2), ('bond.n', 3), ('bond.n', 4), ('bond.n', 5), ('bond.n', 6), ('bond.G', 5), ('bond.G', 6), ('spect.p', 1), ('spect.p', 2), ('spect.p', 3), ('spect.p', 4), ('spect.p', 5), ('spect.p', 6), ('spect.n', 1), ('spect.n', 2), ('spect.n', 3), ('spect.n', 4), ('spect.n', 5), ('spect.n', 6)]
+
+Chart values Rhat_k (k = 1..3) on the bare pieces
+        p: Z 2.5334328, 3.982587, 2.8345205   h 4.039081, 8.5931456, 14.216299   sq 3.9909897, 7.251496, 5.3064026   iota 9.6722512, 71.81118, 408.05763   omega -9.6722512, -71.81118, -408.05763
+        n: Z 2.7686433, 3.4355091, 2.1175322   h 5.4490633, 20.842151, 109.60294   sq 5.1721002, 10.65566, 9.0512044   iota 6.9111965, 25.656447, 38.710195   omega -6.9111965, -25.656447, -38.710195
+        G: Z 1.0000021, 1.0004423, 1.0194001   h 1.0031451, 1.0818598, 2.1028695   sq 0.99712235, 0.94124024, 0.53954993   iota 1.0028819, 1.0599944, 1.5520527   omega 1.0028819, 1.0599944, 1.5520527
+   bond.p: Z 1.7781891, 2.2087056, 2.2073514   h 4.0379725, 8.4453086, 14.347456   sq 3.9869103, 7.1264536, 5.2450113   iota 9.6535685, 69.58833, 343.25514   omega -9.6535685, -69.58833, -343.25514
+   bond.n: Z 1.9057698, 2.0679007, 2.4671271   h 5.4329794, 19.227257, 90.22159   sq 5.165807, 10.482989, 10.84067   iota 6.9062953, 25.449563, 36.927979   omega -6.9062953, -25.449563, -36.927979
+   bond.G: Z 1.0000069, 1.0013053, 1.1001774   h 1.0061917, 1.1684141, 4.8934186   sq 0.99412625, 0.8777758, 0.35642913   iota 1.005903, 1.1327133, 2.7792197   omega 1.005903, 1.1327133, 2.7792197
+
+(iv) dimensionless bindings B (K = 6 partial sums), cells P and G
+     sq: not computed (x leaves the disc of f; listed above)
+   iota: not computed (x leaves the disc of f; listed above)
+  omega: not computed (x leaves the disc of f; listed above)
+  B( 2H, P)  Z 0.4464694147   h -0.003028024432
+  B( 3H, P)  Z 0.8929388294   h -0.006056048863
+  B(3He, P)  Z 0.7245123328   h 0.01373402128
+  B(4He, P)  Z 1.170981748   h 0.01070599685
+  B( 2H, G)  Z 0.2399033069   h 0.1608843586
+  B( 3H, G)  Z 0.4798066138   h 0.3217687173
+  B(3He, G)  Z 0.4798066138   h 0.3217687173
+  B(4He, G)  Z 0.7197099207   h 0.4826530759
+
+(v) word vs operator: Q(W + r) - Q(W) at colour 1, n = 3, W = sigma_1, rho_1(phi_B r) = 0
+  check rho(r) = 0: tau(r) = [+/- 1.35e-105], tau(r sigma_1) = [+/- 5.11e-105]
+      h: Q(W + r) - Q(W) = [+/- 2.52e-104]   operator-level
+   iota: Q(W + r) - Q(W) = [2.61506542434 +/- 4.07e-12]   word-level
+  omega: Q(W + r) - Q(W) = [3.29750179038 +/- 3.88e-12]   word-level
+
+Summary (preregistered gate: (i), (ii), (iii), N1, N2)
+      Z: (i)  True  (ii) False  (iii) False  N1  True  N2  True  N3  True  -> does not
+      h: (i) False  (ii)  True  (iii)  True  N1  True  N2  True  N3  True  -> does not
+     sq: (i)  True  (ii) False  (iii)  True  N1  True  N2 False  N3 False  -> does not
+   iota: (i)  True  (ii)  True  (iii)  True  N1  True  N2  True  N3 False  -> answers the question
+  omega: (i)  True  (ii)  True  (iii)  True  N1  True  N2 False  N3 False  -> does not
