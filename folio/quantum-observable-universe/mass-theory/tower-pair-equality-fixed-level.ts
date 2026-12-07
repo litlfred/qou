@@ -22,6 +22,7 @@ export default lemma({
     "narrative-replacement",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Statement restated (owner-approved) to name its hidden hypotheses: (I) the pair-term identification, and a finite upper bound $N_n$ on the centres, so that $\\mathcal{P}_n$ is finite. The \"Status: provable\" note below predates this: the lemma is conditional on (I). Lean TowerPairEqualityFixedLevel holds by the definition of pairContribTotal and does not state (I) or the bound $N_n$." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration TowerPairEqualityFixedLevel proves the identity for pairContribTotal, which is defined as $z^2$ times the sum of pair contributions, so the equality holds by construction; that the pair contribution at level $n$ is this sum of $\\Phi_q(|\\hat V_i^{(n)} \\hat V_j^{(n)}|)$ is not formalised." },
     {
       kind: "status",
