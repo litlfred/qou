@@ -10,7 +10,7 @@ Families
 --------
 * Hasse / Knopp series for ``η(s) = (1 − 2^{1−s}) ζ(s)`` at an integer ``s ≥ 1``:
   ``S_N ≤ η(s) ≤ S_N + 2^{−N} D_N(s)``, with ``D_N`` the next forward difference
-  (``QOU.Transcendental.Zeta.HasseGeometricCut.hasse_cut``, ``eta_eq_tsum``). Geometric in ``N``.
+  (``QOU.Transcendental.Zeta.HasseGeometricCut.eta_geometric_cut``). Geometric in ``N``.
 * Mass-tower observation law ``Σ_r (1 − ρ) ρʳ c_r`` with ``|c_r| ≤ B``: the part beyond depth
   ``N`` is at most ``ρᴺ B`` (``QOU.MassTheory.MTower.RenewalTail.obs_tail_le'``), and the slot
   ``h Σ_m F(x qi^{2m+1})`` with ``|F(y)| ≤ K|y|``: at most ``|h| K |x| qi^{2N+1}/(1 − qi²)``
@@ -99,7 +99,7 @@ def hasse_eta_cut(s: int, N: int) -> Cut:
     """``η(s) = (1 − 2^{1−s}) ζ(s)`` (``log 2`` at ``s = 1``) on the cut
     ``[S_N, S_N + 2^{−N} D_N(s)]``, integer ``s ≥ 1``.
 
-    Lean: ``QOU.Transcendental.Zeta.HasseGeometricCut.hasse_cut`` and ``eta_eq_tsum``.
+    Lean: ``QOU.Transcendental.Zeta.HasseGeometricCut.eta_geometric_cut``.
     """
     if s < 1 or N < 0:
         raise ValueError("integer s >= 1 and N >= 0 only")

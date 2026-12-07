@@ -24,7 +24,7 @@ namespace QOU.Transcendental.Zeta.HasseDifferenceNonneg
 open QOU.Core.NewtonDifference QOU.Transcendental.Zeta.SondowIdentity Finset
 
 /-- The real forward difference `D_n(s, x) = Δ_n (l ↦ (x + l)^{−s})`. -/
-noncomputable def D (s : ℝ) (n : ℕ) (x : ℝ) : ℝ := fwdDiff n fun l : ℕ => Real.rpow (x + l) (-s)
+noncomputable def hasseDiff (s : ℝ) (n : ℕ) (x : ℝ) : ℝ := fwdDiff n fun l : ℕ => Real.rpow (x + l) (-s)
 
 /-- The real box integral `∫_{[0,1]^k} (x + t_1 + ⋯ + t_k)^c dt`, one coordinate at a time. -/
 noncomputable def rbox : ℕ → ℝ → ℝ → ℝ
@@ -34,8 +34,8 @@ noncomputable def rbox : ℕ → ℝ → ℝ → ℝ
 /-- **Complete monotonicity.** For real `s > 0`: `D_n(s, x) ≥ 0` for every `x > 0`, and
 `n ↦ D_n(s, x)` is nonincreasing. -/
 theorem D_nonneg_antitone {s : ℝ} (hs : 0 < s) :
-    (∀ n : ℕ, ∀ x : ℝ, 0 < x → 0 ≤ D s n x) ∧
-      ∀ n : ℕ, ∀ x : ℝ, 0 < x → D s (n + 1) x ≤ D s n x := by
+    (∀ n : ℕ, ∀ x : ℝ, 0 < x → 0 ≤ hasseDiff s n x) ∧
+      ∀ n : ℕ, ∀ x : ℝ, 0 < x → hasseDiff s (n + 1) x ≤ hasseDiff s n x := by
   -- the complex box integral at a real exponent is the real one
   have rbox_zero : ∀ c x, rbox 0 c x = x ^ c := fun _ _ => rfl
   have rbox_succ : ∀ k c x, rbox (k + 1) c x = ∫ t in (0 : ℝ)..1, rbox k c (x + t) :=
@@ -64,9 +64,9 @@ theorem D_nonneg_antitone {s : ℝ} (hs : 0 < s) :
       exact intervalIntegral.integral_nonneg zero_le_one fun t ht => ih (by linarith [ht.1])
   -- `D` is the real form of the complex difference in Sondow's identity
   have hD : ∀ (n : ℕ) {x : ℝ}, 0 < x →
-      ((D s n x : ℝ) : ℂ) = fwdDiff n (fun l : ℕ => (((x + l : ℝ)) : ℂ) ^ (-(s : ℂ))) := by
+      Complex.ofReal (hasseDiff s n x) = fwdDiff n (fun l : ℕ => (((x + l : ℝ)) : ℂ) ^ (-(s : ℂ))) := by
     intro n x hx
-    unfold D fwdDiff
+    unfold hasseDiff fwdDiff
     simp only [Real.rpow_eq_pow]
     rw [Complex.ofReal_sum]
     refine sum_congr rfl fun l _ => ?_
@@ -74,7 +74,7 @@ theorem D_nonneg_antitone {s : ℝ} (hs : 0 < s) :
     rw [Complex.ofReal_mul, Complex.ofReal_mul, Complex.ofReal_cpow hl]
     push_cast
     ring
-  have hpos : ∀ (n : ℕ) (x : ℝ), 0 < x → 0 ≤ D s n x := by
+  have hpos : ∀ (n : ℕ) (x : ℝ), 0 < x → 0 ≤ hasseDiff s n x := by
     intro n x hx
     have h := fwdDiff_cpow_eq_boxIntegral n (s : ℂ) hx
     rw [← hD n hx] at h
@@ -86,8 +86,8 @@ theorem D_nonneg_antitone {s : ℝ} (hs : 0 < s) :
     rw [Complex.ofReal_injective h]
     exact mul_nonneg (prod_nonneg fun l _ => add_nonneg hs.le (Nat.cast_nonneg l)) (hnn _ _ hx)
   refine ⟨hpos, fun n x hx => ?_⟩
-  have hsucc : D s (n + 1) x = D s n x - D s n (x + 1) := by
-    unfold D
+  have hsucc : hasseDiff s (n + 1) x = hasseDiff s n x - hasseDiff s n (x + 1) := by
+    unfold hasseDiff
     simp only [Real.rpow_eq_pow]
     rw [fwdDiff_succ]
     congr 2

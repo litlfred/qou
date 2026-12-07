@@ -33,7 +33,7 @@ open QOU.Core.NewtonDifference QOU.Transcendental.Zeta.HasseConvergence
 open QOU.Transcendental.Zeta.HasseDifferenceNonneg Finset
 
 /-- The real Hasse terms `a_n = 2^{−n−1} D_n(s, 1)`. -/
-noncomputable def a (s : ℝ) (n : ℕ) : ℝ := (1 / 2 : ℝ) ^ (n + 1) * D s n 1
+noncomputable def a (s : ℝ) (n : ℕ) : ℝ := (1 / 2 : ℝ) ^ (n + 1) * hasseDiff s n 1
 
 /-- **The eta value on a geometric cut.** For real `s > 0`, `s ≠ 1`, the Hasse series sums to
 the real number `Σ_n a_n = (1 − 2^{1−s}) ζ(s)`, and for every `N`
@@ -41,13 +41,13 @@ the real number `Σ_n a_n = (1 − 2^{1−s}) ζ(s)`, and for every `N`
 theorem eta_geometric_cut {s : ℝ} (hs : 0 < s) (hs1 : s ≠ 1) :
     (1 - 2 ^ (1 - (s : ℂ))) * riemannZeta s = ((∑' n, a s n : ℝ) : ℂ) ∧
       ∀ N : ℕ, ∑ n ∈ range N, a s n ≤ ∑' n, a s n ∧
-        ∑' n, a s n ≤ ∑ n ∈ range N, a s n + (1 / 2 : ℝ) ^ N * D s N 1 := by
+        ∑' n, a s n ≤ ∑ n ∈ range N, a s n + (1 / 2 : ℝ) ^ N * hasseDiff s N 1 := by
   obtain ⟨hpos, hstep⟩ := D_nonneg_antitone hs
-  have hd0 : ∀ n, 0 ≤ D s n 1 := fun n => hpos n 1 one_pos
-  have hd : ∀ n, D s (n + 1) 1 ≤ D s n 1 := fun n => hstep n 1 one_pos
-  have hD1 : ∀ n, D s n 1 ≤ 1 := fun n => by
+  have hd0 : ∀ n, 0 ≤ hasseDiff s n 1 := fun n => hpos n 1 one_pos
+  have hd : ∀ n, hasseDiff s (n + 1) 1 ≤ hasseDiff s n 1 := fun n => hstep n 1 one_pos
+  have hD1 : ∀ n, hasseDiff s n 1 ≤ 1 := fun n => by
     induction n with
-    | zero => simp [D, fwdDiff_zero, Real.rpow_eq_pow]
+    | zero => simp [hasseDiff, fwdDiff_zero, Real.rpow_eq_pow]
     | succ n ih => exact (hd n).trans ih
   have ha0 : ∀ n, 0 ≤ a s n := fun n => mul_nonneg (by positivity) (hd0 n)
   have hsum : Summable (a s) := by
@@ -59,8 +59,8 @@ theorem eta_geometric_cut {s : ℝ} (hs : 0 < s) (hs1 : s ≠ 1) :
     nlinarith [hd0 n, hD1 n]
   refine ⟨?_, fun N => ?_⟩
   · -- the complex Hasse series is the real one
-    have hdelta : ∀ n, delta n (s : ℂ) = ((D s n 1 : ℝ) : ℂ) := fun n => by
-      unfold D fwdDiff delta
+    have hdelta : ∀ n, delta n (s : ℂ) = Complex.ofReal (hasseDiff s n 1) := fun n => by
+      unfold hasseDiff fwdDiff delta
       simp only [Real.rpow_eq_pow]
       rw [fwdDiff, Complex.ofReal_sum]
       refine sum_congr rfl fun l _ => ?_
@@ -86,10 +86,10 @@ theorem eta_geometric_cut {s : ℝ} (hs : 0 < s) (hs1 : s ≠ 1) :
       | zero => simp
       | succ m ih => rw [sum_range_succ, ih]; ring
     -- every finite window of the tail is at most `2^{−N} D_N`
-    have hwin : ∀ m, ∑ j ∈ range m, a s (j + N) ≤ (1 / 2 : ℝ) ^ N * D s N 1 := fun m => by
+    have hwin : ∀ m, ∑ j ∈ range m, a s (j + N) ≤ (1 / 2 : ℝ) ^ N * hasseDiff s N 1 := fun m => by
       have hw := (QOU.Core.AntitoneWeightedTail.weighted_tail_le hd0 hd
         (w := fun n => (1 / 2 : ℝ) ^ (n + 1)) (fun n => by positivity) N (N + m)).2
-      have hre : ∑ j ∈ range m, a s (j + N) = ∑ n ∈ Ico N (N + m), (1 / 2 : ℝ) ^ (n + 1) * D s n 1 := by
+      have hre : ∑ j ∈ range m, a s (j + N) = ∑ n ∈ Ico N (N + m), (1 / 2 : ℝ) ^ (n + 1) * hasseDiff s n 1 := by
         rw [sum_Ico_eq_sum_range, Nat.add_sub_cancel_left]
         exact sum_congr rfl fun j _ => by rw [a, add_comm j N]
       have hgeom : ∑ n ∈ Ico N (N + m), (1 / 2 : ℝ) ^ (n + 1) ≤ (1 / 2) ^ N := by
