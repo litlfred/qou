@@ -1,0 +1,48 @@
+II, 4. Das Problem der A. 223
+
+Hiermit aber haben wir genau die in II, 1, $ 3 gegebenen Definitionsgleichungen
+der Jacobischen Gleichungen sechsten Grades; wir hätten höchstens den
+einen Unterschied zu markiren, dass hier «= da steht, wo damals
+8”, und umgekehrt. Aber dies ist eine Abweichung bloss in der Be-
+nennung der Wurzeln 2,. Recurriren wir auf die Formeln, welche
+wir l.c. $5 des Ferneren bei Besprechung der Jacobi’schen Gleichungen
+mittheilten, so erkennen wir zunächst, dass unsere jetzigen Grössen
+A, B, C mit den dort ebenso bezeichneten .genau übereinstimmen.
+Wir können also die Form der früher mitgetheilten Jacobi’schen
+Gleichung ohne Weiteres herübernehmen:
+
+(26) @—-AY—44@—A)P+10B@—A)’—C(e—4A)+(5.B’—AC)=0;
+es fragt sich nur, wie wir dieselbe von unserem Standpunkte aus be-
+gründen wollen. Es fragt sich ferner, inwieweit man das Problem der
+
+A durch die Gleichung (26) ersetzen kann, und insbesondere, welche
+Bedeutung dabei unsere Form .D gewinnt.
+
+$ 6. Die allgemeine Jacobi’sche Gleichung sechsten Grades.
+
+Die linearen Functionen der A, deren Quadrate die Wurzeln z
+(25) der Jacobi’chen Gleichung sechsten Grades vorstellen, sind uns
+schon in Formel (11) begegnet; wir sahen dort, dass dieselben gleich
+Null gesetzt die Polaren der sechs Fundamentalpunkte in Bezug auf
+den Kegelschnitt A=0, also gerade Linien repräsentiren, die nicht
+etwa selbst durch die Fundamentalpunkte hindurchlaufen. Inzwischen
+können wir statt ihrer Curven einführen, bei denen letzteres der Fall
+ist. Wir erkennen nämlich sofort, dass die Kegelschnitte:
+
+„—-—4A=0 (v=0,1,2,3, 4) .
+sämmtlich durch A,=0, A,=0 hindurchgehen, dass also von den
+‚Kegelschmitten
+
+.—-A=0I, » -—A=0
+
+jeder diejenigen fünf Fundamentalpunkte enthält, deren Index von dem sei-
+nigen verschieden ist, Wir wollen jetzt die (« — A) als die eigentlichen
+Unbekannten betrachten. Dann gestattet uns der angegebene Satz
+mit Rücksicht auf die in $ 3 enthaltene Definition der B, C sofort,
+die Coefficienten der zugehörigen Gleichung der Art nach hinzu-
+schreiben. ‘Betrachten wir z. B. die Summe:
+(a — A)(& — A) (4 — 4)
+
+(summirt über alle von einander verschiedenen Werthe der i, A, 2), die
+den dritten Coeffieienten jener Gleichung abgeben wird: sie muss
+einer invarianten Form sechsten Grades der A gleich sein, welche für

@@ -45,7 +45,7 @@ open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 theorem epsN_V3B_eq {q : ℝ} (hq : q ≠ 0) :
     epsN q (borromeanV3B q) = epsP q (borromeanV3A q) / q ^ 2 := by
   simp only [epsN_eq, epsP_eq]
-  rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq]
+  rw [trace_borromeanV3A q hq.isUnit, trace_borromeanV3B q hq.isUnit]
   field_simp
 
 /-- `f = q/[2]⁴ < q⁻²` for `q > 1`. -/

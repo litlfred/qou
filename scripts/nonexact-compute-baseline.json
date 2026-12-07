@@ -551,9 +551,6 @@
     "computations/canonical_isotope_witness.py": {
       "precision": 2
     },
-    "computations/canonical_mass.py": {
-      "precision": 1
-    },
     "computations/canonical_mass_table_nucleon_rows_test.py": {
       "literal": 2
     },

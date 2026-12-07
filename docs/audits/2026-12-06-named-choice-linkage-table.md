@@ -87,4 +87,4 @@ the orientation law (`stripOnly_strip`, `stripOnly_faithful`) but fails the rest
 
 So the restart stays a hypothesis. It is already implied by the open conjecture C-FW1
 (`FoldSlotShift`, `leptonSlotRestart_of_foldSlotShift`), so it need not be a new named choice:
-it can be recorded as part of C-FW1. Which of the two (new row, or part of C-FW1) is the owner's call.
+it can be recorded as part of C-FW1. **Ruled (owner card 2026-12-07 ~02:04Z, "Apply both")**: filed under C-FW1; no new named choice.

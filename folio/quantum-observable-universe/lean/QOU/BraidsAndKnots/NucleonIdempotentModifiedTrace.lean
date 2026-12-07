@@ -67,19 +67,19 @@ def qInt3 (q : R) : R := q ^ 2 + 1 + q⁻¹ ^ 2
 
 /-- Symmetric decuplet `(3)` central idempotent on the proton `(2,1)` weight space:
 `e_{(3)}^p = [3]_q⁻¹ · FE_p`. -/
-def e3p (q : R) : Matrix (Fin 3) (Fin 3) R := (qInt3 q)⁻¹ • FEp q
+noncomputable def e3p (q : R) : Matrix (Fin 3) (Fin 3) R := (qInt3 q)⁻¹ • FEp q
 
 /-- Mixed-symmetry nucleon `(2,1)` central idempotent on the proton `(2,1)` weight space:
 `e_{(2,1)}^p = 1 - [3]_q⁻¹ · FE_p`. -/
-def e21p (q : R) : Matrix (Fin 3) (Fin 3) R := 1 - e3p q
+noncomputable def e21p (q : R) : Matrix (Fin 3) (Fin 3) R := 1 - e3p q
 
 /-- Symmetric decuplet `(3)` central idempotent on the neutron `(1,2)` weight space:
 `e_{(3)}^n = [3]_q⁻¹ · EF_n`. -/
-def e3n (q : R) : Matrix (Fin 3) (Fin 3) R := (qInt3 q)⁻¹ • EFn q
+noncomputable def e3n (q : R) : Matrix (Fin 3) (Fin 3) R := (qInt3 q)⁻¹ • EFn q
 
 /-- Mixed-symmetry nucleon `(2,1)` central idempotent on the neutron `(1,2)` weight space:
 `e_{(2,1)}^n = 1 - [3]_q⁻¹ · EF_n`. -/
-def e21n (q : R) : Matrix (Fin 3) (Fin 3) R := 1 - e3n q
+noncomputable def e21n (q : R) : Matrix (Fin 3) (Fin 3) R := 1 - e3n q
 
 /-- Completeness on the proton weight space: `e_{(3)}^p + e_{(2,1)}^p = 1`. -/
 theorem e3p_add_e21p (q : R) : e3p q + e21p q = 1 := by
@@ -94,14 +94,14 @@ theorem e3n_add_e21n (q : R) : e3n q + e21n q = 1 := by
 /-- Quadratic relation `FE_p * FE_p = [3]_q • FE_p` on the proton weight space. -/
 theorem FEp_mul_self (q : R) (hq : q ≠ 0) :
     FEp q * FEp q = qInt3 q • FEp q := by
-  have hsec := FEp_sector q hq
+  have hsec := FEp_sector q hq.isUnit
   rw [mul_sub, Matrix.mul_smul, mul_one, sub_eq_zero] at hsec
   simpa [qInt3] using hsec
 
 /-- Quadratic relation `EF_n * EF_n = [3]_q • EF_n` on the neutron weight space. -/
 theorem EFn_mul_self (q : R) (hq : q ≠ 0) :
     EFn q * EFn q = qInt3 q • EFn q := by
-  have hsec := EFn_sector q hq
+  have hsec := EFn_sector q hq.isUnit
   rw [mul_sub, Matrix.mul_smul, mul_one, sub_eq_zero] at hsec
   simpa [qInt3] using hsec
 
@@ -177,31 +177,31 @@ theorem e21n_annihilates_EFn (q : R) (hq : q ≠ 0) (hq3 : qInt3 q ≠ 0) :
 theorem e21p_comm_A1 (q : R) (hq : q ≠ 0) :
     e21p q * A₁ q = A₁ q * e21p q := by
   unfold e21p e3p
-  rw [sub_mul, mul_sub, one_mul, mul_one, Matrix.smul_mul, Matrix.mul_smul, FEp_comm₁ q hq]
+  rw [sub_mul, mul_sub, one_mul, mul_one, Matrix.smul_mul, Matrix.mul_smul, FEp_comm₁ q hq.isUnit]
 
 /-- `e_{(2,1)}^p` commutes with the Hecke generator `A₂` on `W_{(2,1)}`. -/
 theorem e21p_comm_A2 (q : R) (hq : q ≠ 0) :
     e21p q * A₂ q = A₂ q * e21p q := by
   unfold e21p e3p
-  rw [sub_mul, mul_sub, one_mul, mul_one, Matrix.smul_mul, Matrix.mul_smul, FEp_comm₂ q hq]
+  rw [sub_mul, mul_sub, one_mul, mul_one, Matrix.smul_mul, Matrix.mul_smul, FEp_comm₂ q hq.isUnit]
 
 /-- `e_{(2,1)}^n` commutes with the Hecke generator `B₁` on `W_{(1,2)}`. -/
 theorem e21n_comm_B1 (q : R) (hq : q ≠ 0) :
     e21n q * B₁ q = B₁ q * e21n q := by
   unfold e21n e3n
-  rw [sub_mul, mul_sub, one_mul, mul_one, Matrix.smul_mul, Matrix.mul_smul, EFn_comm₁ q hq]
+  rw [sub_mul, mul_sub, one_mul, mul_one, Matrix.smul_mul, Matrix.mul_smul, EFn_comm₁ q hq.isUnit]
 
 /-- `e_{(2,1)}^n` commutes with the Hecke generator `B₂` on `W_{(1,2)}`. -/
 theorem e21n_comm_B2 (q : R) (hq : q ≠ 0) :
     e21n q * B₂ q = B₂ q * e21n q := by
   unfold e21n e3n
-  rw [sub_mul, mul_sub, one_mul, mul_one, Matrix.smul_mul, Matrix.mul_smul, EFn_comm₂ q hq]
+  rw [sub_mul, mul_sub, one_mul, mul_one, Matrix.smul_mul, Matrix.mul_smul, EFn_comm₂ q hq.isUnit]
 
 /-- The weight-space intertwiner `P` transports `e_{(3)}^p` to `e_{(3)}^n`. -/
 theorem intertwine_e3 (q : R) (hq : q ≠ 0) :
     P q * e3p q = e3n q * P q := by
   unfold e3p e3n
-  rw [Matrix.mul_smul, Matrix.smul_mul, intertwine_FE_EF q hq]
+  rw [Matrix.mul_smul, Matrix.smul_mul, intertwine_FE_EF q hq.isUnit]
 
 /-- The weight-space intertwiner `P` transports `e_{(2,1)}^p` to `e_{(2,1)}^n`. -/
 theorem intertwine_e21 (q : R) (hq : q ≠ 0) :
@@ -212,7 +212,7 @@ theorem intertwine_e21 (q : R) (hq : q ≠ 0) :
 /-- The trace of `FE_p` on `W_{(2,1)}` is `[3]_q`. -/
 theorem trace_FEp (q : R) : (FEp q).trace = qInt3 q := by
   rw [Matrix.trace, Fin.sum_univ_three]
-  have h0 : (FEp q).diag 0 = q⁻¹ ^ 2 := rfl
+  have h0 : (FEp q).diag 0 = q⁻¹ ^ 2 := by simp [FEp]
   have h1 : (FEp q).diag 1 = 1 := rfl
   have h2 : (FEp q).diag 2 = q ^ 2 := rfl
   rw [h0, h1, h2]
@@ -222,7 +222,7 @@ theorem trace_FEp (q : R) : (FEp q).trace = qInt3 q := by
 /-- The trace of `EF_n` on `W_{(1,2)}` is `[3]_q`. -/
 theorem trace_EFn (q : R) : (EFn q).trace = qInt3 q := by
   rw [Matrix.trace, Fin.sum_univ_three]
-  have h0 : (EFn q).diag 0 = q⁻¹ ^ 2 := rfl
+  have h0 : (EFn q).diag 0 = q⁻¹ ^ 2 := by simp [EFn]
   have h1 : (EFn q).diag 1 = 1 := rfl
   have h2 : (EFn q).diag 2 = q ^ 2 := rfl
   rw [h0, h1, h2]

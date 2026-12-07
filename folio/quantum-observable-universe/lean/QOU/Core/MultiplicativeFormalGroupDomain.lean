@@ -45,7 +45,7 @@ end Algebra
 
 section Radius
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- Radius map of the local group: `F` sends the `r`-disc into the `ρ r`-disc. -/
 def ρ (r : K) : K := r * (r + 2)

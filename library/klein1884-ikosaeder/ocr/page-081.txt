@@ -1,0 +1,54 @@
+12 I, 3. Die Fundamentalaufgaben,
+
+müssen. Was zunächst 2, betrifft, so verschwindet es, und zwar je einfach ®),
+für alle Punkte von F, = 0 und überdies für z—= ©, im Ganzen also
+
+für (G- + ) Punkte; dagegen wird es für alle Punkte von F,=0
+
+und diejenigen Punkte von F,=0, die nicht nach z2= fallen,
+je einfach unendlich; die Zahl der Unendlichkeitspunkte ist also
+
+(G- + ei N), was in der That, vermöge der bei uns in Betracht
+
+v v;
+kommenden Zahlenwerthe der N und v mit (+ + 3) übereinstimmt.
+ı
+
+Ganz ähnlich bei z,, nur dass die beiden Punkte z=0 und z=x
+(welche beide zu den Wurzelpunkten von F, = 0 gehören) ilire Rolle
+vertauscht haben.
+
+Wir können jetzt die Art der Reihenentwickelungen, welche unsere
+drei Functionen 2, 2,, 2, in der Nähe der singulären Stellen Z=1, 0, ©
+gestatten, mit leichter Mühe angeben. Ich bringe dies hier nur so
+weit zur Ausführung, als wir es in den folgenden Paragraphen ge-
+brauchen. Verabreden wir für einen Augenblick (wie es auch sonst
+
+üblich ist), dass Z—Z, für Z,=® den Werth - 2— 2, ent-
+sprechend für 2, = © den Werth — bedeuten soll. Sei ferner z, einer
+
+der Werthe von z, welche Z= Z, zugehören. So haben wir aus der
+conformen Abbildung des vorigen Paragraphen unmittelbar den fol-
+genden allgemeinen Satz: °
+In der Nähe von Z,=1,0, © lässt sich (2 — 2,) in eine an-
+steigende Potenzreihe entwickeln:
+1 2
+1) nal A +2 te,
+wo v der Reihe nach die Zahlen v,, v,, v, bedeuten soll, und der Coöfficient a
+von Null verschieden ist. j
+Wir betrachten jetzt insbesondere den Fall = ®, ,—= (0 und
+die zugehörigen Entwickelungen von 2,, 2,. Die Formel (2), auf welche
+wir hier zurückgreifen müssen:
+e- Eis —=Z,
+Fy%
+
+*) Man sagt von einer Function, die auf einer zweiblättrigen Fläche in einem
+Verzweigungspunkte 2, Null oder unendlich wird, dass sie einfach Null oder un-
+1
+
+endlich werde, wenn sie in erster Ahnäherung sich wie CO (2 — 2% bez. wie
+1
+
+7 1
+C@— 2) ” verhält. Ist z,=00, so haben wir statt („— 2,) den Ausdruck 7;
+in Betracht zu ziehen.

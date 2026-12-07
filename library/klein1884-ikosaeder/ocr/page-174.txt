@@ -1,0 +1,48 @@
+1, 2. Geometrische Interpretation. 165
+
+hängt die Frage, ob diese Curve oder Fläche reducibel ist oder nicht,
+auf das Genaueste mit der Gruppe der vorgelegten Gleichung fünften
+Grades zusammen. Um die Ideen zu fixiren will ich annehmen, dass
+unsere Parameter rational in die Coefficienten der Gleichung eingehen.
+Zugleich wollen wir auf bloss numerische Irrationalitäten kein Gewicht
+legen: wir werden also beliebige rationale Functionen der Parameter
+als rational bekannt bezeichnen. Dann geht die Galois’sche Gruppe
+der Gleichung [in Uebereinstimmung mit I, 4] in diejenige über,
+welche Hermite bezeichnender Weise als Gruppe der Monodromie be-
+nannt hat*), d. h. in den Inbegriff derjenigen Vertauschungen der
+Wurzeln x, welche entstehen, wenn man die « als algebraische
+Functionen der Parameter betrachtet und nun letztere, von irgend
+welchen Anfangswerthen beginnend, auf beliebigem Wege sich so im
+complexen Gebiete ändern lässt, dass sie schliesslich zu ihren Anfangs-
+werthen zurückkehren. Der Raumpunkt x bewegt sich bei diesem
+Aenderungsprocesse fortwährend auf demselben irredueibelen Bestand-
+theile des der Gleichung entsprechenden geometrischen Bildes, nimmt
+auch auf demselben bei gehöriger Variirung des Weges alle möglichen
+Lagen. an. Wir schliessen hieraus, dass der in Red> stehende irreduci-
+bele Bestandtheil durch genau so viele Collineationen von den 120 über-
+haupt ewistirenden in sich verwandelt wird, als Vertauschungen der & in
+der Gruppe der Monodromie enthalten sind. Es wird nicht schwer sein,
+diesen allgemeinen Satz an den besonderen Beispielen, die wir nun
+zur Sprache bringen, zu bestätigen.
+
+$ 3. Die einfachsten Specialfälle der Gleichungen fünften Grades.
+
+Mit Rücksicht auf unsere späteren Entwickelungen betrachten wir
+nunmehr die einfachsten Speeialfälle der Gleichungen fünften Grades,
+nämlich diejenigen, welche aus (2) entstehen, wenn wir einen
+oder mehrere Coeffieienten gleich Null setzen, worauf die übrigen
+Coefficienten (insofern sie die Verhältnisse der Wurzeln & beein-
+flussen) als Parameter zu gelten haben werden.
+
+Sei zunächst a= 0, so haben wir, vermöge (1)**):
+
+(4) Zz’=(0,
+
+*) Comptes Rendus t. 32 (1851): Sur les fonchions algebriques; siche auch
+
+C. Jordan, Traite des substitutions ete. pag. 227 ff. .
+*=*), Man erinnere sich im Folgenden der Newton’schen Formeln, welche die
+
+Gleichungscoefficienten mit den Potenzsummen 8, — 2a” verbinden. Für unsere
+Gleichung (2) werden diese Formeln:
+s=0,, +2%a=0,, +30=0, tag +4e=0, vie. etc.

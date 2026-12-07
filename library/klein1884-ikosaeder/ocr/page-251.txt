@@ -1,0 +1,48 @@
+242 IT, 5. Die allgemeinen Gleichungen fünften Grades.
+
+Construction mit der covarianten Raumgeraden zurück, die wir soeben
+bezeichneten und für welche wir in II, 2, $ 6 bereits die nöthigen
+Formeln gegeben haben. Es seien:
+Pi, Qu Ru Si; Pa, %&, Ro, 8;
+zwei Reihen von vier Grössen, welche von den x rational und derart
+abhängen, dass sie sich bei den geraden Vertauschungen der & nicht
+ändern, die also rationale Fünctionen der Coefficienten «a, b, c, d von
+(1) und der Quadratwurzel aus der zugehörigen Diseriminante sind.
+Wir setzen dann in (2) wie früher:
+
+4) r=aPh+taP, 1=a94+9:9%, r=aR +,
+s=gq8ı + 9$;-
+
+Hierdurch verwandelt sich ® [Formel (3)] in eine binäre quadratische
+Form der g,, @,, deren Coefficienten rationale Functionen der be-
+kannten Grössen sind: wir setzen ®= (0 und bestimmen g,:0, aus
+der entstehenden quadratischen Gleichung, wodurch die in Aussicht
+genommene accessorische Quadratwurzel eingeführt wird. Sodann sub-
+stituiren wir zugehörige Werthe von o,, @, in (4), resp. (2) und be-
+rechnen die für die y resultirende Hauptgleichung, die wir folgender-
+maassen abkürzend bezeichnen wollen:
+
+(&) PHtöay Hey tr—N.
+
+Hiermit haben wir Alles zugerichtet, um die Entwickelungen von
+U, 3 unmittelbar verwenden zu können. Haben wir sodann mit Hülfe
+dieser Entwickelungen die Wurzeln y, von (5) berechnet, so finden
+wir die zugehörigen x, durch Umkehr von (2). —
+
+Ich möchte dabei hinsichtlich der Umkehr der Tschirnhaustrans-
+formation eine beiläufige Bemerkung machen. Man sagt gewöhnlich,
+und so haben wir es früher auch ausgedrückt (I, 1, $ 1), dass man
+das gesuchte x, rational als gemeinsame Wurzel der Gleichungen (1)
+und (2) [wo jetzt y, als bekannte Grösse zu erachten ist] berechnet.
+Im Wesentlichen dasselbe, aber mehr im Sinne unserer sonstigen Be-
+trachtungen ist es, wenn wir der Formel (2) folgende andere explicite
+gegenüberstellen:
+
+(6) ee,
+
+der in Rede stehenden Quadratwurzel haben. Liesse sich nämlich aus (1) ohne
+Benutzung. accessorischer Irrationalitäten eine Ikosaedergleichung herstellen, so
+würde man von dieser eine der unendlich vielen zugehörigen Hauptresolventen
+fünften Grades bilden können und erhielte dann durch Zusammenziehen der
+Formeln eint Transformation (2), deren Coefficienten p, q. r, s rationale Func-
+tionen der. & wären, die sich bei den geraden Vertauschungeu der « nicht änderten.

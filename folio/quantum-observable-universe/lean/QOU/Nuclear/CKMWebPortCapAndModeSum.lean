@@ -21,7 +21,8 @@ import Mathlib.Tactic.Ring
 # Cautis–Kamnitzer–Morrison `𝔰𝔩₃` Web Port-Cap Theorem, `S₃`/`S₄` Invariance, & 3D Orbital Mode Sum
 
 Pure commutative-ring, matrix, formal-power-series, and ordered-ring formalisation
-(the `cap3Strand` port-sharing factor `min(1, 3/deg)` stays over an ordered field) (`0 sorry`,
+(the `cap3Strand` port-sharing factor `min(1, 3·deg⁻¹)` uses `Ring.inverse` over an ordered
+commutative ring; owner ruling 2026-12-07: no fractions) (`0 sorry`,
 `0` custom axioms, `0` `ℝ`/`ℂ` imports, `outside boundary == 0`) proving:
 
 1. **§1. Cautis–Kamnitzer–Morrison (`CKM 2014`) `𝔰𝔩₃` Web Valence & Port-Cap Theorem:**
@@ -205,14 +206,45 @@ theorem siteIncidentSum_eq_two_mul_unorderedBondSum
   rw [hswap]
   ring
 
-/-- Vertex port-sharing factor `cap3Strand(d) := min(1, 3 / d)` (`1` when `d = 0`) from the `3`
-conjugate `(ket, bra)` strand-pair ports of a CKM `(3, 3)` baryon density operator. -/
-def cap3Strand {K : Type*} [Field K] [LinearOrder K] (deg : K) : K :=
-  if deg ≤ 0 then 1 else min 1 (3 / deg)
+/-- Vertex port-sharing factor `cap3Strand(d) := min(1, 3 · d⁻¹)` (`1` when `d ≤ 0`) from the `3`
+conjugate `(ket, bra)` strand-pair ports of a CKM `(3, 3)` baryon density operator. The inverse is
+`Ring.inverse`, so the definition lives over an ordered commutative ring; over a field it is
+`min(1, 3/d)`. -/
+noncomputable def cap3Strand {K : Type*} [CommRing K] [LinearOrder K] (deg : K) : K :=
+  if deg ≤ 0 then 1 else min 1 (3 * Ring.inverse deg)
+
+section CapInverse
+
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- A positive unit has a positive inverse. -/
+theorem ring_inverse_pos {d : K} (hu : IsUnit d) (hd : 0 < d) : 0 < Ring.inverse d := by
+  have e : d * Ring.inverse d = 1 := Ring.mul_inverse_cancel d hu
+  by_contra h
+  push_neg at h
+  have : d * Ring.inverse d ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hd.le h
+  rw [e] at this
+  exact absurd this (not_le.mpr one_pos)
+
+/-- `1 ≤ c · d⁻¹` when `0 < d ≤ c` and `d` is a unit. -/
+theorem one_le_mul_inverse {c d : K} (hu : IsUnit d) (hd : 0 < d) (hdc : d ≤ c) :
+    1 ≤ c * Ring.inverse d := by
+  have e : d * Ring.inverse d = 1 := Ring.mul_inverse_cancel d hu
+  have hi := ring_inverse_pos hu hd
+  nlinarith
+
+/-- `c · d⁻¹ < 1` when `0 ≤ c < d` and `d` is a unit. -/
+theorem mul_inverse_lt_one {c d : K} (hu : IsUnit d) (hd : 0 < d) (hcd : c < d) :
+    c * Ring.inverse d < 1 := by
+  have e : d * Ring.inverse d = 1 := Ring.mul_inverse_cancel d hu
+  have hi := ring_inverse_pos hu hd
+  nlinarith
+
+end CapInverse
 
 /-- For every nonnegative degree `deg ≥ 0`, `deg * cap3Strand(deg) ≤ 3`. -/
 theorem mul_cap3Strand_le_three
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {deg : K} (hdeg : 0 ≤ deg) :
     deg * cap3Strand deg ≤ 3 := by
   unfold cap3Strand
@@ -221,11 +253,15 @@ theorem mul_cap3Strand_le_three
     rw [hdeg0]
     norm_num
   · push_neg at h0
-    have hmin : min (1 : K) (3 / deg) ≤ 3 / deg := min_le_right 1 (3 / deg)
-    have hmul : deg * min (1 : K) (3 / deg) ≤ deg * (3 / deg) :=
+    have hmin : min (1 : K) (3 * Ring.inverse deg) ≤ 3 * Ring.inverse deg := min_le_right _ _
+    have hmul : deg * min (1 : K) (3 * Ring.inverse deg) ≤ deg * (3 * Ring.inverse deg) :=
       mul_le_mul_of_nonneg_left hmin (le_of_lt h0)
-    have hcancel : deg * (3 / deg) = 3 := mul_div_cancel₀ 3 (ne_of_gt h0)
-    linarith
+    by_cases hu : IsUnit deg
+    · have hcancel : deg * (3 * Ring.inverse deg) = 3 := by
+        rw [mul_left_comm, Ring.mul_inverse_cancel _ hu, mul_one]
+      linarith
+    · rw [Ring.inverse_non_unit _ hu, mul_zero, min_eq_right zero_le_one, mul_zero]
+      norm_num
 
 /-- **CKM `(3, 3)` Discharge of the `3A` Port-Cap Premise
 (`ckm_discharges_three_strand_port_cap`).**
@@ -235,12 +271,13 @@ Over any strict ordered field `K`:
    `unorderedBondSum W ≤ 3 * (A : K)`.
 2. (**Conjugate strand-pair port-sharing `cap_v = min(1, 3 / deg(v))`**): for any symmetric
    zero-diagonal nonnegative adjacency matrix `Adj` (`deg i := ∑_j Adj i j ≥ 0`) and any effective
-   bond matrix `W_eff` dominated by `Adj i j * (cap3Strand (deg i) + cap3Strand (deg j)) / 2`
+   bond matrix `W_eff` with `2 · W_eff i j ≤ Adj i j * (cap3Strand (deg i) + cap3Strand (deg j))`
+   (the arithmetic mean, cleared of its denominator)
    (including `Adj i j * min (cap_i) (cap_j)` and geometric-mean `Adj i j * √(cap_i cap_j)`),
    `unorderedBondSum W_eff ≤ 3 * (A : K)`, directly discharging `hE : E_eff ≤ 3 * A` in
    `ThreeDimTetrahedralVsOneDimChainSaturation.threeDimTetrahedralCluster_saturation`! -/
 theorem ckm_discharges_three_strand_port_cap
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {A : ℕ} :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {A : ℕ} :
     (∀ (W : Matrix (Fin A) (Fin A) K),
       (∀ i j, W i j = W j i) → (∀ i, W i i = 0) →
       (∀ i, ∑ j : Fin A, W i j ≤ (baryonDensityWeb.totalPorts : K)) →
@@ -248,8 +285,8 @@ theorem ckm_discharges_three_strand_port_cap
     (∀ (Adj W_eff : Matrix (Fin A) (Fin A) K),
       (∀ i j, Adj i j = Adj j i) → (∀ i, Adj i i = 0) → (∀ i j, 0 ≤ Adj i j) →
       (∀ i j, W_eff i j = W_eff j i) → (∀ i, W_eff i i = 0) →
-      (∀ i j, W_eff i j ≤
-        Adj i j * (cap3Strand (∑ k, Adj i k) + cap3Strand (∑ k, Adj j k)) / 2) →
+      (∀ i j, 2 * W_eff i j ≤
+        Adj i j * (cap3Strand (∑ k, Adj i k) + cap3Strand (∑ k, Adj j k))) →
       unorderedBondSum W_eff ≤ 3 * (A : K)) := by
   refine ⟨?_, ?_⟩
   · intro W hSym hDiag hCap
@@ -266,21 +303,22 @@ theorem ckm_discharges_three_strand_port_cap
     have hdegNN : ∀ i, 0 ≤ deg i := fun i =>
       Finset.sum_nonneg fun k _ => hAdjNN i k
     have h2W := siteIncidentSum_eq_two_mul_unorderedBondSum W_eff hWSym hWDiag
-    have hdom_sum : siteIncidentSum W_eff ≤
-        ∑ i : Fin A, ∑ j : Fin A, Adj i j * (cap3Strand (deg i) + cap3Strand (deg j)) / 2 := by
+    have hdom_sum : 2 * siteIncidentSum W_eff ≤
+        ∑ i : Fin A, ∑ j : Fin A, Adj i j * (cap3Strand (deg i) + cap3Strand (deg j)) := by
       unfold siteIncidentSum
-      exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hWDom i j
+      rw [Finset.mul_sum]
+      exact Finset.sum_le_sum fun i _ => by
+        rw [Finset.mul_sum]; exact Finset.sum_le_sum fun j _ => hWDom i j
     have hrhs_eq :
-        (∑ i : Fin A, ∑ j : Fin A, Adj i j * (cap3Strand (deg i) + cap3Strand (deg j)) / 2) =
-          ∑ i : Fin A, deg i * cap3Strand (deg i) := by
+        (∑ i : Fin A, ∑ j : Fin A, Adj i j * (cap3Strand (deg i) + cap3Strand (deg j))) =
+          2 * ∑ i : Fin A, deg i * cap3Strand (deg i) := by
       have hsplit :
-          (∑ i : Fin A, ∑ j : Fin A, Adj i j * (cap3Strand (deg i) + cap3Strand (deg j)) / 2) =
-            (1 / 2 : K) * (∑ i : Fin A, ∑ j : Fin A, Adj i j * cap3Strand (deg i)) +
-            (1 / 2 : K) * (∑ i : Fin A, ∑ j : Fin A, Adj i j * cap3Strand (deg j)) := by
-        rw [← mul_add, ← Finset.sum_add_distrib]
-        rw [Finset.mul_sum]
+          (∑ i : Fin A, ∑ j : Fin A, Adj i j * (cap3Strand (deg i) + cap3Strand (deg j))) =
+            (∑ i : Fin A, ∑ j : Fin A, Adj i j * cap3Strand (deg i)) +
+            (∑ i : Fin A, ∑ j : Fin A, Adj i j * cap3Strand (deg j)) := by
+        rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun i _ => ?_
-        rw [← Finset.sum_add_distrib, Finset.mul_sum]
+        rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun j _ => ?_
         ring
       have hfirst :

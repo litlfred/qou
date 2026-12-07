@@ -78,7 +78,8 @@ theorem trace_lagrangian_diff_weighted_borromean
   rw [trace_lagrangian_diff_shared_spatial_closure τ L_n L_p hQinv hNabla hCross,
     trace_matter_two_term_expansion τ L_n, trace_matter_two_term_expansion τ L_p,
     hQn, hQp, hHorizP, hHorizN, hReebN, hReebP, hMatReebN, hMatReebP,
-    trace_borromeanV3B q hq, trace_borromeanV3A q hq]
+    trace_borromeanV3B q hq.isUnit, trace_borromeanV3A q hq.isUnit]
+  simp only [Ring.inverse_eq_inv']
   have hW := weighted_QAdj_diff_borromeanV3 q hq h3
   have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
   linear_combination (1 - q⁻¹) * hW + (-c) * hqq

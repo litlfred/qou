@@ -743,6 +743,11 @@
    "pr": "#11513",
    "reason": "the real place: K is the ordered field the q-tower is realised in, and its Cut K / seqCut (QOU.Core.LawvereCut, CutLimit) are defined over an ordered field; the finite places stay over the commutative ring R"
   },
+  "QOU/Core/BinomialProductDiv.lean": {
+   "field-class": 1,
+   "pr": "base-ring regressions batch (2026-12-07)",
+   "reason": "Hand-reviewed 2026-12-07: the lemma is about quotients ∏ (n−j)/(j+1) in a characteristic-zero field (the ℝ form of a QBinomialHornSplit step); its denominator-free content is Mathlib's Nat.descFactorial_eq_factorial_mul_choose, so nothing remains to restate."
+  },
   "QOU/Core/BracketCut.lean": {
    "field-class": 1,
    "pr": "#11510",
@@ -768,6 +773,12 @@
    "field-tactic": 14,
    "pr": "#11549",
    "reason": "Upstream-bound: built on the MathlibExt.Electrical Network / effRes / effCond API (MathlibExt/Electrical/Kirchhoff.lean, KronSchur.lean, Exhaustion.lean, already field-bound exceptions), which divides by arbitrary positive conductances over a strictly ordered field. Counts assume #11536 (two binders already restated)."
+  },
+  "QOU/Core/Fig8Shadow.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "pr": "base-ring regressions batch (2026-12-07)",
+   "reason": "Hand-reviewed 2026-12-07: the statement is field theory (IntermediateField ℚ K, IsAlgebraic over F, adjoin F⟮V⟯), so the field binder is intrinsic; the one field_simp clears q₀⁻¹ inside that field."
   },
   "QOU/Core/FiveTwoFormalGaussian.lean": {
    "field-class": 1,
@@ -1137,6 +1148,26 @@
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
   },
+  "QOU/MassTheory/FiveTwoOffset/Bounds.lean": {
+   "field-class": 1,
+   "pr": "#12666 (qou-sdx1)",
+   "reason": "Ordered-field certificate of the 5_2 offset sign (bean qou-sdx1): the summands divide by (q;q)_n^3 and 1-q^s and the ball bounds use 1/10, 729/512 and rational centres, so a restatement over a ring needs those denominators cleared by hand."
+  },
+  "QOU/MassTheory/FiveTwoOffset/Defs.lean": {
+   "field-class": 1,
+   "pr": "#12666 (qou-sdx1)",
+   "reason": "Ordered-field certificate of the 5_2 offset sign (bean qou-sdx1): the summands divide by (q;q)_n^3 and 1-q^s and the ball bounds use 1/10, 729/512 and rational centres, so a restatement over a ring needs those denominators cleared by hand."
+  },
+  "QOU/MassTheory/FiveTwoOffset/Perturb.lean": {
+   "field-class": 1,
+   "pr": "#12666 (qou-sdx1)",
+   "reason": "Ordered-field certificate of the 5_2 offset sign (bean qou-sdx1): the summands divide by (q;q)_n^3 and 1-q^s and the ball bounds use 1/10, 729/512 and rational centres, so a restatement over a ring needs those denominators cleared by hand."
+  },
+  "QOU/MassTheory/FiveTwoOffset/Signs.lean": {
+   "field-class": 1,
+   "pr": "#12666 (qou-sdx1)",
+   "reason": "Ordered-field certificate of the 5_2 offset sign (bean qou-sdx1): the summands divide by (q;q)_n^3 and 1-q^s and the ball bounds use 1/10, 729/512 and rational centres, so a restatement over a ring needs those denominators cleared by hand."
+  },
   "QOU/MassTheory/InvariantsBeyondMassTrace.lean": {
    "field-class": 9,
    "field-tactic": 11,
@@ -1230,21 +1261,10 @@
    "pr": "#11587",
    "reason": "Young's seminormal (4,2) block for every q > 1 divides by its common denominator dY(q); the polynomial intertwiner identities above it are over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
   },
-  "QOU/Nuclear/BondFundamentalPortConjecture.lean": {
-   "field-class": 5,
-   "field-tactic": 1,
-   "pr": "#11896 (base-ring Nuclear batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (4 errors; first: failed to synthesize HDiv ℕ K K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "QOU/Nuclear/BondLetterPositiveBasisNoGo.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (12 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/Nuclear/CKMWebPortCapAndModeSum.lean": {
-   "field-class": 3,
-   "pr": "#11426",
-   "reason": "cap3Strand = min 1 (3/deg) divides by an arbitrary vertex degree deg, which need not be a unit of a general ordered ring"
   },
   "QOU/Nuclear/CoulombShellShapeFactor.lean": {
    "field-class": 1,
@@ -1315,8 +1335,7 @@
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (6 errors; first: failed to synthesize HDiv ℕ ℕ R). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Nuclear/ProductionBindingHypotheses.lean": {
-   "field-class": 5,
-   "field-tactic": 1,
+   "field-class": 2,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (4 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1325,11 +1344,6 @@
    "field-tactic": 4,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (82 errors; first: failed to synthesize Inv F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/Nuclear/StrandPairCapHalfBudget.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Nuclear batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (25 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Nuclear/TermCompleteness.lean": {
    "field-class": 4,
