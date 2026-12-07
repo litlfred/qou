@@ -1,8 +1,8 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:quantum-dilogarithm-volume",
+  interprets: "conj:quantum-dilogarithm-binding-energy",
   label: "rem:quantum-dilogarithm-volume-consequences",
   title: "$Q$-value, half-life, and cosimplicial two-level structure",
-  uses: ["prop:quantum-dilogarithm-volume", "prop:hadron-half-life"],
+  uses: ["conj:quantum-dilogarithm-binding-energy", "def:quantum-dilogarithm-volume", "def:hadron-half-life"],
 });

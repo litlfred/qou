@@ -29,7 +29,7 @@
     "equality",
     "narrative-replacement"
   ],
-  "leanRef": "qou:QOU.MassTheory.Backing.TowerPairEqualityFixedLevel.tower_pair_equality_fixed_level",
+  "leanRef": "qou:QOU.BraidKnot.TowerPairEqualityFixedLevel",
   "text": "tower-pair-equality-fixed-level.md",
   "leanSource": "tower-pair-equality-fixed-level.lean",
   "provenance": "authored"
