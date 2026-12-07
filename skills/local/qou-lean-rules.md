@@ -598,11 +598,21 @@ fields, following the field-based APIs it built on, and its base-ring crossings 
 exceptions instead of being designed away. Field-first signatures spread downstream and
 cost the strangulation milestone a refactor later.
 
-**Lean integer / rational literals** — `(2 : R)`, `((3 : ℕ) : R)`,
-`((p / q : ℚ) : R)` — are uniformly available over any `CommRing R`
-(via `Nat.cast`, `Int.cast`, `Rat.cast`), so concrete combinatorial
-identities like `[2]_q = q + q⁻¹` state cleanly over generic `R` with
-`q : R`.
+**No fractions in a ring statement; use divided powers (STRICT, owner 2026-12-07).**
+Owner, 02:09:57Z: *"Yes ... No fractions.  Lots doing divided powers.   Follow corpus"*.
+Integer literals `(2 : R)`, `((3 : ℕ) : R)` are available over any `CommRing R` and
+state identities like `[2]_q = q + q⁻¹` (with `q` a unit) cleanly. A rational constant
+such as 1/2, 3/8 or 2/3 is **not**: do not bring it in as `⅟2`, `[Invertible 2]`,
+`Ring.inverse 2` or `((p / q : ℚ) : R)` (which needs a division ring anyway). Clear the
+denominator, or state the quantity as a divided power (`x^[n] = xⁿ/n!` as the corpus's
+`MathlibExt/DividedPowerHurwitzRing.lean` and the q-divided-power files do), and follow
+the divided-power conventions already in the corpus. The `divided-power` strangler
+ratchet ([`strangler-guard`](strangler-guard.md)) holds the line.
+
+**Measured values never enter a formal proof** (`req:content-lifecycle#no-measured-values-in-proofs`;
+the owner is a mathematician). The CODATA row of the table above is for a labelled
+input definition behind the archimedean wall, read only by compute and witnesses;
+no theorem's hypotheses or proof may use it.
 
 **Archimedean specialisation** — when a generic-`R` block needs to
 specialise to `ℝ` for a numerical evaluation (e.g. computing the
