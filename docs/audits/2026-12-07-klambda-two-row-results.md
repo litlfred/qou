@@ -7,7 +7,9 @@ pushed in `1cfec9f83` before any table was computed; its ⁴He addendum in `796e
 [`klambda_two_row_he4_probe.py`](../../computations/probes/klambda_two_row_he4_probe.py),
 witnesses `klambda-two-row.witness.json` and `klambda-two-row-he4.witness.json` (ball arithmetic,
 256 bits, no float64 in any certified step, no AME input). Lean:
-[`TwoRowDepth.lean`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MTower/TwoRowDepth.lean),
+[`MTower/TwoRowDepth.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/TwoRowDepth.lean)
+(algebra, over an absolute value on a commutative ring) and its one T2 step
+[`Transcendental/…/TwoRowDepth.lean`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MTower/TwoRowDepth.lean),
 sorry-free, standard axioms only.
 
 ## Outcome in one line
@@ -71,13 +73,15 @@ at `n = 12`, so this pass is not evidence for P. The four preregistered rules fa
 
 ## 4. The q-generic step, in Lean
 
-`TwoRowDepth.norm_prod_inv_sub_one_le`: in any normed field, if every `2‖x_j‖ ≤ 1` then
-`‖Π_{j∈s}(1 − x_j)⁻¹ − 1‖ ≤ exp(2 Σ_{j∈s}‖x_j‖) − 1`; with `geom_tail_le`
-(`Σ_{j<n} r^{K+1+j} ≤ r^{K+1}/(1 − r)`) this is the bound the probe uses to stand one option
-for all depths `k ≥ K`, so test E covers infinitely many functions with finitely many values.
-Supporting lemmas: `norm_prod_one_add_sub_one_le`, `prod_one_add_le_exp_sum`,
-`norm_inv_one_sub_sub_one_le`. No measured value and no `q₀` enter the Lean; `q₀` enters only
-the certified numerics.
+`TwoRowDepth.norm_prod_inv_sub_one_le` (the one archimedean step, T2): in any normed field, if
+every `2‖x_j‖ ≤ 1` then `‖Π_{j∈s}(1 − x_j)⁻¹ − 1‖ ≤ exp(2 Σ_{j∈s}‖x_j‖) − 1`. It is the
+exponential bound `Π(1 + a_j) ≤ exp(Σ a_j)` on top of Core algebra over an absolute value:
+`abv_prod_one_add_sub_one_le`, `abv_inv_sub_one_le`, `abv_prod_inv_sub_one_le`
+(`abv(Π w_j − 1) ≤ Π(1 + 2 abv x_j) − 1` for `w_j` inverse to `1 − x_j`), and
+`geom_tail_mul_le` (`(Σ_{j<n} r^{K+1+j})(1 − r) ≤ r^{K+1}`, so the sum is at most
+`q^{−K}/(q − 1)` at `r = q⁻¹`). Together they let the probe stand one option for all depths
+`k ≥ K`, so test E covers infinitely many functions with finitely many values. No measured value
+and no `q₀` enter the Lean; `q₀` enters only the certified numerics.
 
 ## What this leaves
 

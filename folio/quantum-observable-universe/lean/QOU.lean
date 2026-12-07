@@ -2987,6 +2987,7 @@ import QOU.MassTheory.MTower.CableSymmetriserEq
 import QOU.MassTheory.MTower.ColourAntisymmetriser
 import QOU.MassTheory.MTower.LocalityRenewal
 import QOU.MassTheory.MTower.PressureDepth
+import QOU.MassTheory.MTower.TwoRowDepth
 import QOU.MassTheory.MTower.RenewalTail
 import QOU.MassTheory.MTower.TruncationRenewal
 import QOU.MassTheory.MTower.ColourWalkSortedWords

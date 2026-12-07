@@ -12,7 +12,7 @@ function k : blocks -> N, which keep |tower| <= W (W = 2, 10, 100):
 * For every k >= K one option "tail" stands for all of them: c_lambda(k) lies in the ball
   c_lambda(K) +/- r_lambda, with r_lambda = |y| sum_a |Phi^{<=K}(mu_a)| (exp(2 s_a) - 1),
   s_a = |mu_a| q^{-K}/(q - 1), valid when |mu_a| q^{-K-1} <= 1/2. This is the q-generic bound
-  QOU.MassTheory.MTower.TwoRowDepth.norm_prod_inv_sub_one_le (Lean), applied at q0.
+  QOU.Transcendental.MassTheory.MTower.TwoRowDepth.norm_prod_inv_sub_one_le (Lean), applied at q0.
 * The enumeration runs over exact integers (midpoints rounded to 2^-S) as a superset filter;
   every candidate it keeps is then decided in ball arithmetic.
 
