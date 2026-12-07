@@ -165,6 +165,7 @@ theorem delta_one (n : ℕ) : delta n 1 = 1 / ((n : ℂ) + 1) := by
   rw [delta, ← h1]
   refine Finset.sum_congr rfl fun k _ => ?_
   have hk : ((k : ℂ) + 1) ≠ 0 := by norm_cast
+  beta_reduce
   rw [cpow_neg_one]; field_simp
 
 /-! ## The coefficient side and Ramanujan's master theorem -/
@@ -179,6 +180,7 @@ theorem delta_neg_nat (n m : ℕ) :
   · rw [delta, HasseNewton.d]
     push_cast
     refine Finset.sum_congr rfl fun k _ => ?_
+    beta_reduce
     rw [neg_neg, cpow_natCast]
   · have := congrArg (fun q : ℚ => (q : ℂ)) (HasseDividedPower.d_eq_stirlingSecond n m)
     simpa using this

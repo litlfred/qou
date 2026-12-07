@@ -127,6 +127,7 @@ export default chapter({
       blocks: [
         "conditional-hypotheses-intro",
         "pauli-ladder-fermi-spacing",
+        "layer-spacing-law",
         "fold-level-ladder-scaling",
         "fold-level-ladder-how-it-fits",
         "edge-share-markov-power-uncapped",
@@ -137,6 +138,7 @@ export default chapter({
         "coulomb-cell-fibre-steps",
         "site-packed-charge",
         "watson-fcc-thomson-blob-coulomb",
+        "fcc-discrete-poisson-coulomb",
         "alpha-em-two-loop-bloch-schwinger",
         "electroweak-vev-fixed-point",
         "weak-axial-cabibbo-cayley",

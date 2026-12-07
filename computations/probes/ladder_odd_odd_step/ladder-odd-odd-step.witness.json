@@ -1,0 +1,56 @@
+{
+ "eps_F_MeV": "35.01963902",
+ "odd_odd_points": 509,
+ "S1 A<=40": {
+  "n": 48,
+  "list": null,
+  "M_E_MeV": "2.9236203",
+  "M_LE_MeV": "2.510418",
+  "mean_DeltaAME_MeV": "-2.4917986",
+  "mean_DeltaE_MeV": "-0.63175563",
+  "mean_DeltaLE_minus_AME_MeV": "0.8044822"
+ },
+ "S2 all": {
+  "n": 509,
+  "list": null,
+  "M_E_MeV": "2.2949469",
+  "M_LE_MeV": "2.1474815",
+  "mean_DeltaAME_MeV": "-1.7939615",
+  "mean_DeltaE_MeV": "0.0018856264",
+  "mean_DeltaLE_minus_AME_MeV": "1.5208556"
+ },
+ "S3 N=Z": {
+  "n": 13,
+  "list": [
+   "Z5N5",
+   "Z7N7",
+   "Z9N9",
+   "Z11N11",
+   "Z13N13",
+   "Z15N15",
+   "Z17N17",
+   "Z19N19",
+   "Z21N21",
+   "Z23N23",
+   "Z25N25",
+   "Z27N27",
+   "Z29N29"
+  ],
+  "M_E_MeV": "7.0136651",
+  "M_LE_MeV": "6.4756396",
+  "mean_DeltaAME_MeV": "-1.8537616",
+  "mean_DeltaE_MeV": "3.9519907",
+  "mean_DeltaLE_minus_AME_MeV": "4.9055327"
+ },
+ "slope_left_staggering": "-0.164785",
+ "slope_ladder_step_check": "-1.00158",
+ "predictions": {
+  "P1": true,
+  "P2": true,
+  "P3": false,
+  "P4": false
+ },
+ "verdict": "step supported",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

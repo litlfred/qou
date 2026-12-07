@@ -47,12 +47,33 @@ print("1-D chain decay 2 ln q0 =", mp.nstr(2 * mp.log(q0), 15), "; acosh(1+h^2/2
 checks.append(("P1 chain kappa = 2 ln q0", abs(mp.acosh(1 + h ** 2 / 2) - 2 * mp.log(q0)) < mp.mpf(10) ** -45))
 
 
-def kappa(m2, d):
+def _decay_residual(k, m2, d):
+    """sum_e (cosh(k n.e) - 1) - m^2 over the 12 FCC neighbours, n = d/|d|."""
     n = [mp.mpf(x) for x in d]
     nr = mp.sqrt(sum(x * x for x in n))
     n = [x / nr for x in n]
-    f = lambda k: sum(mp.cosh(k * sum(a * b for a, b in zip(n, e))) - 1 for e in NN) - m2
-    return mp.findroot(f, mp.sqrt(m2 / 2))
+    return sum(mp.cosh(k * sum(a * b for a, b in zip(n, e))) - 1 for e in NN) - m2
+
+
+def kappa(m2, d):
+    """Decay rate kappa(n) solving sum_e (cosh(kappa n.e) - 1) = m^2, in closed form.
+
+    The projections n.e over the 12 FCC neighbours (nn distance 1) take few values, and
+    the equation is a quadratic or linear in one cosh:
+      100: n.e = +-1/sqrt2 (8 times), 0 (4)  ->  8(cosh(k/sqrt2) - 1) = m^2
+      110: n.e = +-1 (2), +-1/2 (8), 0 (2)    ->  y = cosh(k/2): 4y^2 + 8y - 12 = m^2
+      111: n.e = +-2/sqrt6 (6), 0 (6)         ->  6(cosh(2k/sqrt6) - 1) = m^2
+    (was: mp.findroot from sqrt(m^2/2); bean qou-sdx5). The residual is asserted below."""
+    if d == (1, 0, 0):
+        k = mp.sqrt(2) * mp.acosh(1 + m2 / 8)
+    elif d == (1, 1, 0):
+        k = 2 * mp.acosh(mp.sqrt(16 + m2) / 2 - 1)
+    elif d == (1, 1, 1):
+        k = mp.sqrt(6) / 2 * mp.acosh(1 + m2 / 6)
+    else:
+        raise ValueError(f"no closed form recorded for direction {d}")
+    assert abs(_decay_residual(k, m2, d)) < mp.mpf(10) ** -45 * max(1, m2)
+    return k
 
 
 rows = {}
