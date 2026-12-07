@@ -91,7 +91,7 @@ theorem complete_graph_casimir {R : Type*} [CommRing R] (Z N : R) :
 
 /-- **L4.** Variational (sudden) bound: a weighted average of values each at most `M`, with
 nonnegative weights summing to one, is at most `M`. -/
-theorem sudden_step_le {ι K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem sudden_step_le {ι K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (s : Finset ι) (w x : ι → K) (M : K)
     (hw : ∀ i ∈ s, 0 ≤ w i) (hsum : ∑ i ∈ s, w i = 1) (hx : ∀ i ∈ s, x i ≤ M) :
     ∑ i ∈ s, w i * x i ≤ M := by
