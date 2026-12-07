@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "vacuous-theorem",
+  "title": "Theorems carrying a syntactic tautology",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-vacuous-theorem-scan.py",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 14.2,
+  "output_sha256": "a8f1cd2f5691909f745924327ccef18dc7ae8b640d046d7db974e88ccaf0ef9c",
+  "output_head": "theorems whose statement carries a whole-slot tautology: 0\nself-test against the embedded pre-fix fixture:\n  ok   figure_eight_branching_rule (pre-fix fixture) -> chi_actual = chi_actual\nself-test passed",
+  "counts": {
+    "pass": 1
+  }
+}

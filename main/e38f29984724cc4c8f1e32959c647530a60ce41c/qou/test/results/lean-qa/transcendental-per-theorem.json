@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "transcendental-per-theorem",
+  "title": "Per-theorem transcendental strangler (each Transcendental module reduces to one archimedean statement)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: strangle each transcendental proof individually; tiny-Transcendental layout card; merge-time warning like every strangler",
+  "command": "python3 scripts/transcendental-per-theorem-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 108.3,
+  "output_sha256": "6575b04b3215aee11068ead033d1a06374beef846a8f68b45cfacaa8d053fe70",
+  "output_head": "GREW   QOU/Transcendental/Zeta/SpectralLinearIndependence.lean  0 -> 5\nGREW   QOU/Transcendental/Zeta/WeilPositivity.lean  0 -> 5\nGREW   QOU/Transcendental/Zeta/ZetaGrowth.lean  0 -> 7\nDRAINED QOU/Transcendental/BraidKnotOctonion/CechSplit.lean  3 -> 1  (lower the baseline)\nDRAINED QOU/Transcendental/MassTheory/FHWExponentWindow.lean  3 -> 2  (lower the baseline)\nDRAINED QOU/Transcendental/MathlibExt/CechChernClassH2.lean  15 -> 13  (lower the baseline)\nDRAINED QOU/Transcendental/MathlibExt/CechPrincipalCircleClassification.lean  29 -> 11  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/FiveTwoEnvelopeInstance.lean  71 -> 61  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/FiveTwoPairSaddle.lean  23 -> 12  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/FiveTwoRootLabelling.lean  56 -> 37  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/FiveTwoTransport.lean  23 -> 10  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/QTetFccDeficitClosedForm.lean  5 -> 4  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/SingleCrossingAlwaysBinds.lean  6 -> 0  (lower the baseline)\nper-theorem debt: 7570 (baseline 6905), grew 104, drained 10, bridge leaks 0",
+  "counts": {
+    "fail": 1
+  }
+}

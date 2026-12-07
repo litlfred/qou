@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "lean-no-definitional-laundering",
+ "family": "proof-lean",
+ "commit": "e38f29984724cc4c8f1e32959c647530a60ce41c",
+ "counts": {
+  "pass": 179,
+  "warn": 1
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 179,
+  "script:n/a": 75,
+  "script:warn": 1
+ }
+}

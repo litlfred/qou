@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "base-ring",
+  "title": "Generic base ring, not ℝ, on the algebraic side (AGENTS.md §7c)",
+  "mode": "strict",
+  "because": "",
+  "command": "python3 scripts/base-ring-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 11.5,
+  "output_sha256": "7c950e88763c2ab4770719b8db41cb61e5712b42ab271b132a8551c98a81ce42",
+  "output_head": "NEW  QOU/Nuclear/FoldedYukawaShellTerm.lean  field-class: 0 -> 2\nNEW  QOU/Nuclear/MarkovLensBernoulliTwist.lean  field-class: 0 -> 2\nNEW  QOU/Nuclear/MarkovLensBernoulliTwist.lean  field-tactic: 0 -> 7\nNEW  QOU/Nuclear/SecondOrderGPMTCabledAlphaAndCarbon12.lean  field-class: 0 -> 2\nNEW  QOU/Nuclear/SecondOrderGPMTCabledAlphaAndCarbon12.lean  field-tactic: 0 -> 13\nNEW  QOU/Nuclear/SpinOrbitPremiseTanh.lean  field-class: 0 -> 1\nNEW  QOU/Nuclear/SpinOrbitPremiseTanh.lean  field-tactic: 0 -> 5\nNEW  QOU/Nuclear/SpinOrbitReadingsReduction.lean  field-class: 0 -> 3\nNEW  QOU/Nuclear/SpinOrbitReadingsReduction.lean  field-tactic: 0 -> 5\nNEW  QOU/Nuclear/UqSU4CasimirContentIdentity.lean  field-class: 0 -> 2\nNEW  QOU/Observations/QCltMarkovJonesRootPath.lean  field-tactic: 0 -> 7\nSTALE BraidKnotOctonion/QuantumGLIsotypic.lean  field-tactic: 2 -> 1  (run --shrink)\nSTALE QOU/Nuclear/ProductionBindingHypotheses.lean  field-class: 2 -> 0  (run --shrink)\nalgebraic side: 1615 files (baseline 1264, field-bound exceptions 294); totals {'field-class': 3486, 'field-tactic': 3741}; grew 94, stale 2",
+  "counts": {
+    "fail": 1
+  }
+}

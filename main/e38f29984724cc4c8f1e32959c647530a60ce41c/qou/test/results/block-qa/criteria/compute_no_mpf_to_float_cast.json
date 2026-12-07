@@ -1,0 +1,11 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "compute_no_mpf_to_float_cast",
+ "family": "other",
+ "commit": "e38f29984724cc4c8f1e32959c647530a60ce41c",
+ "counts": {},
+ "stale": 0,
+ "by_reviewer": {
+  "agent:n/a": 4
+ }
+}

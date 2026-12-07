@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-rater-goal-plausibility",
+ "family": "proof-integrity",
+ "commit": "e38f29984724cc4c8f1e32959c647530a60ce41c",
+ "counts": {
+  "pass": 20,
+  "unknown": 1042
+ },
+ "stale": 1042,
+ "by_reviewer": {
+  "agent:unknown": 1042,
+  "script:n/a": 25,
+  "agent:pass": 20
+ }
+}
