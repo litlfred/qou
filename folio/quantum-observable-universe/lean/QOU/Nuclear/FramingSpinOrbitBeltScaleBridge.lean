@@ -251,7 +251,7 @@ theorem protonPin_spinOrbit_couplings_placement
   have h4u : IsUnit (qFour q) :=
     isUnit_iff_ne_zero.mpr (by unfold qFour; rw [Ring.inverse_eq_inv']; positivity)
   have ⟨hsimp_rho, _, _, htv_gt', htv_lt'⟩ :=
-    shermanMorrisonSpectralCushion_and_qtet_enclosures.2.2 (by linarith only [hq_lo])
+    kenyonRho_turaevViro_q0_window_evaluation (by linarith only [hq_lo])
       (by linarith only [hq_hi])
       (isUnit_iff_ne_zero.mpr hqpos.ne') h3u h4u hρ0 hρsq
   have htv_gt : (1 / 10 : K) < turaevViroHinge q := by linarith only [htv_gt']

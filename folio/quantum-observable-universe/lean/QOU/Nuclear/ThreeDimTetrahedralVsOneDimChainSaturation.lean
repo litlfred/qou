@@ -512,11 +512,8 @@ hypothesis below is the original nonvanishing / positivity hypothesis):
 2. Over any strict ordered commutative ring, if `0 < α`, `0 < β`, `1 ≤ A`, `μ ⟨0, _⟩ = 0`, and
    `∀ m, 0 ≤ μ m` (with `A`, `β`, `1 + β μ m` units), the total passive 1-skeleton Kirchhoff
    Cushion drop satisfies `(∑ m : Fin A, α * μ m / (1 + β * μ m)) / (A : K) < α / β`.
-3. On the rational substrate bracket `110997 ≤ 10⁵ q ≤ 110998` (`q`, `[3]_q`, `[4]_q` units):
-   - `kenyonRhoSq q = 1 + (q ^ 2 + q⁻²)⁻¹` and `36 < 25 kenyonRhoSq q` (so any `0 ≤ ρ` with
-     `ρ ^ 2 = kenyonRhoSq q` satisfies `6 < 5 ρ`, discharging the hypothesis of
-     `threeDimTetrahedralCluster_saturation`);
-   - `1 < 10 turaevViroHinge q` and `100 turaevViroHinge q < 11`. -/
+3. If `q` and `[4]_q` are units, `kenyonRhoSq q = 1 + (q ^ 2 + q⁻²)⁻¹`. The numerical values at
+   the input `q₀` are an evaluation (see `kenyonRho_turaevViro_q0_window_evaluation`). -/
 theorem shermanMorrisonSpectralCushion_and_qtet_enclosures.{u} :
     (∀ {K : Type u} [CommRing K] {A : ℕ} (α β : K) (μ : Fin A → K),
       IsUnit β → (∀ m, IsUnit (1 + β * μ m)) →
@@ -528,15 +525,8 @@ theorem shermanMorrisonSpectralCushion_and_qtet_enclosures.{u} :
       IsUnit (A : K) → IsUnit β → (∀ m, IsUnit (1 + β * μ m)) →
       (∑ m : Fin A, α * μ m * Ring.inverse (1 + β * μ m)) * Ring.inverse (A : K) <
         α * Ring.inverse β) ∧
-    (∀ {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {q ρ : K},
-      (110997 : K) ≤ 100000 * q → 100000 * q ≤ 110998 →
-      IsUnit q → IsUnit (qThree q) → IsUnit (qFour q) →
-      0 ≤ ρ → ρ ^ 2 = kenyonRhoSq q →
-      kenyonRhoSq q = 1 + Ring.inverse (q ^ 2 + Ring.inverse q ^ 2) ∧
-      (36 : K) < 25 * kenyonRhoSq q ∧
-      (6 : K) < 5 * ρ ∧
-      (1 : K) < 10 * turaevViroHinge q ∧
-      100 * turaevViroHinge q < (11 : K)) := by
+    (∀ {K : Type u} [CommRing K] {q : K}, IsUnit q → IsUnit (qFour q) →
+      kenyonRhoSq q = 1 + Ring.inverse (q ^ 2 + Ring.inverse q ^ 2)) := by
   -- termwise Sherman–Morrison step
   have hterm : ∀ {K : Type u} [CommRing K] (α β x : K), IsUnit β → IsUnit (1 + β * x) →
       α * x * Ring.inverse (1 + β * x) =
@@ -578,17 +568,8 @@ theorem shermanMorrisonSpectralCushion_and_qtet_enclosures.{u} :
     have r : α * Ring.inverse β * (A : K) * Ring.inverse (A : K) = α * Ring.inverse β := by
       linear_combination (α * Ring.inverse β) * eA
     linarith
-  · intro K _ _ _ q ρ hlo hhi hqu h3u h4u hρ0 hρsq
-    have hq0 : 0 < q := by linarith
+  · intro K _ q hqu h4u
     have eq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hqu
-    have hiq : 0 < Ring.inverse q := pos_of_mul_pos_right (by rw [eq]; exact one_pos) hq0.le
-    have hiq_hi : (110997 : K) * Ring.inverse q ≤ 100000 := by
-      nlinarith [mul_le_mul_of_nonneg_right hlo hiq.le]
-    have hiq_lo : (100000 : K) ≤ 110998 * Ring.inverse q := by
-      nlinarith [mul_le_mul_of_nonneg_right hhi hiq.le]
-    -- `t = [2]_q`, `s = q² + q⁻²`
-    have ht_gt : (20108 : K) < 10000 * qTwo q := by unfold qTwo; linarith
-    have ht_lt : 10000 * qTwo q < (20110 : K) := by unfold qTwo; linarith
     have hs_def : q ^ 2 + Ring.inverse q ^ 2 = qTwo q ^ 2 - 2 := by
       unfold qTwo; linear_combination (-2) * eq
     have h3_def : qThree q = qTwo q ^ 2 - 1 := by
@@ -611,56 +592,106 @@ theorem shermanMorrisonSpectralCushion_and_qtet_enclosures.{u} :
           + iq) - iq*Ring.inverse (q ^ 2 + iq ^ 2)*Ring.inverse (q + iq) + Ring.inverse (q ^ 2
           + iq ^ 2) + 1) * es + (Ring.inverse (q ^ 2 + iq ^ 2)*(q^2
           + iq^2)*(Ring.inverse (q ^ 2 + iq ^ 2) + 1)) * et
-    set t := qTwo q with ht
-    have ht_pos : 0 < t := by linarith
-    have p2l := pow_lt_pow_left₀ ht_gt (by norm_num) (by norm_num : (2 : ℕ) ≠ 0)
-    have p2u := pow_lt_pow_left₀ ht_lt (by positivity) (by norm_num : (2 : ℕ) ≠ 0)
-    have p3l := pow_lt_pow_left₀ ht_gt (by norm_num) (by norm_num : (3 : ℕ) ≠ 0)
-    have p3u := pow_lt_pow_left₀ ht_lt (by positivity) (by norm_num : (3 : ℕ) ≠ 0)
-    have p5l := pow_lt_pow_left₀ ht_gt (by norm_num) (by norm_num : (5 : ℕ) ≠ 0)
-    have p5u := pow_lt_pow_left₀ ht_lt (by positivity) (by norm_num : (5 : ℕ) ≠ 0)
-    have p7l := pow_lt_pow_left₀ ht_gt (by norm_num) (by norm_num : (7 : ℕ) ≠ 0)
-    have p7u := pow_lt_pow_left₀ ht_lt (by positivity) (by norm_num : (7 : ℕ) ≠ 0)
-    simp only [mul_pow] at p2l p2u p3l p3u p5l p5u p7l p7u
-    norm_num at p2l p2u p3l p3u p5l p5u p7l p7u
-    have hs_pos : 0 < q ^ 2 + Ring.inverse q ^ 2 := by rw [hs_def]; linarith
-    have his : 0 < Ring.inverse (q ^ 2 + Ring.inverse q ^ 2) :=
-      pos_of_mul_pos_right (by rw [es]; exact one_pos) hs_pos.le
-    have hrho_gt : (36 : K) < 25 * kenyonRhoSq q := by
-      rw [hsimp_rho]
-      have hlt : 11 * (q ^ 2 + Ring.inverse q ^ 2) < 25 := by rw [hs_def]; linarith
-      have hm := mul_lt_mul_of_pos_right hlt his
-      have r : 11 * (q ^ 2 + Ring.inverse q ^ 2) * Ring.inverse (q ^ 2 + Ring.inverse q ^ 2) =
-          11 := by linear_combination 11 * es
-      linarith
-    have hρ_gt : (6 : K) < 5 * ρ := by
-      by_contra hle
-      push_neg at hle
-      have hsq_le : (5 * ρ) ^ 2 ≤ 6 ^ 2 := pow_le_pow_left₀ (by positivity) hle 2
-      linarith
-    -- Turaev–Viro hinge: `D = [3]² [4] = (t² - 1)² t (t² - 2)`
-    have hDu : IsUnit ((qThree q) ^ 2 * qFour q) := (h3u.pow 2).mul h4u
-    have eD := Ring.mul_inverse_cancel _ hDu
-    have hD_t : (qThree q) ^ 2 * qFour q = t ^ 7 - 4 * t ^ 5 + 5 * t ^ 3 - 2 * t := by
-      rw [h3_def, h4_def]; ring
-    have hD_pos : 0 < (qThree q) ^ 2 * qFour q := by rw [hD_t]; linarith
-    have hiD : 0 < Ring.inverse ((qThree q) ^ 2 * qFour q) :=
-      pos_of_mul_pos_right (by rw [eD]; exact one_pos) hD_pos.le
-    have b1 : 0 < 10 * t ^ 2 - (qThree q) ^ 2 * qFour q := by rw [hD_t]; linarith
-    have b2 : 0 < 11 * ((qThree q) ^ 2 * qFour q) - 100 * t ^ 2 := by rw [hD_t]; linarith
-    have htv_gt : (1 : K) < 10 * turaevViroHinge q := by
-      unfold turaevViroHinge
-      rw [← ht, ← sub_pos, show 10 * (t ^ 2 * Ring.inverse ((qThree q) ^ 2 * qFour q)) - 1 =
-        (10 * t ^ 2 - (qThree q) ^ 2 * qFour q) * Ring.inverse ((qThree q) ^ 2 * qFour q) by
-          linear_combination eD]
-      exact mul_pos b1 hiD
-    have htv_lt : 100 * turaevViroHinge q < (11 : K) := by
-      unfold turaevViroHinge
-      rw [← ht, ← sub_pos, show (11 : K) - 100 * (t ^ 2 * Ring.inverse ((qThree q) ^ 2 * qFour q)) =
-        (11 * ((qThree q) ^ 2 * qFour q) - 100 * t ^ 2) *
-          Ring.inverse ((qThree q) ^ 2 * qFour q) by linear_combination (-11) * eD]
-      exact mul_pos b2 hiD
-    exact ⟨hsimp_rho, hrho_gt, hρ_gt, htv_gt, htv_lt⟩
+    exact hsimp_rho
+
+/-- **Evaluation on the `q₀` window (retirement candidate).** On the rational window
+`110997 ≤ 10⁵ q ≤ 110998` around the input `q₀`: `36 < 25 kenyonRhoSq q`, `6 < 5 ρ` for any
+`0 ≤ ρ` with `ρ² = kenyonRhoSq q`, and `1/10 < η_TV(q) < 11/100`. Split out of
+`shermanMorrisonSpectralCushion_and_qtet_enclosures`, which is now symbolic in `q`; per the owner
+ruling of 2026-12-07 these values are an evaluation at the input `q₀`, not a theorem, and this
+declaration is kept only until it is retired. -/
+theorem kenyonRho_turaevViro_q0_window_evaluation
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {q ρ : K}
+    (hlo : (110997 : K) ≤ 100000 * q) (hhi : 100000 * q ≤ 110998)
+    (hqu : IsUnit q) (h3u : IsUnit (qThree q)) (h4u : IsUnit (qFour q))
+    (hρ0 : 0 ≤ ρ) (hρsq : ρ ^ 2 = kenyonRhoSq q) :
+    kenyonRhoSq q = 1 + Ring.inverse (q ^ 2 + Ring.inverse q ^ 2) ∧
+      (36 : K) < 25 * kenyonRhoSq q ∧
+      (6 : K) < 5 * ρ ∧
+      (1 : K) < 10 * turaevViroHinge q ∧
+      100 * turaevViroHinge q < (11 : K) := by
+  have hq0 : 0 < q := by linarith
+  have eq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hqu
+  have hiq : 0 < Ring.inverse q := pos_of_mul_pos_right (by rw [eq]; exact one_pos) hq0.le
+  have hiq_hi : (110997 : K) * Ring.inverse q ≤ 100000 := by
+    nlinarith [mul_le_mul_of_nonneg_right hlo hiq.le]
+  have hiq_lo : (100000 : K) ≤ 110998 * Ring.inverse q := by
+    nlinarith [mul_le_mul_of_nonneg_right hhi hiq.le]
+  -- `t = [2]_q`, `s = q² + q⁻²`
+  have ht_gt : (20108 : K) < 10000 * qTwo q := by unfold qTwo; linarith
+  have ht_lt : 10000 * qTwo q < (20110 : K) := by unfold qTwo; linarith
+  have hs_def : q ^ 2 + Ring.inverse q ^ 2 = qTwo q ^ 2 - 2 := by
+    unfold qTwo; linear_combination (-2) * eq
+  have h3_def : qThree q = qTwo q ^ 2 - 1 := by
+    unfold qThree qTwo; linear_combination (-2) * eq
+  have h4_def : qFour q = qTwo q * (qTwo q ^ 2 - 2) := by
+    unfold qFour; rw [hs_def]; rfl
+  have hsu : IsUnit (q ^ 2 + Ring.inverse q ^ 2) := by
+    unfold qFour at h4u; exact isUnit_of_mul_isUnit_right h4u
+  have htu : IsUnit (qTwo q) := by
+    unfold qFour at h4u; exact isUnit_of_mul_isUnit_left h4u
+  have es := Ring.mul_inverse_cancel _ hsu
+  have et := Ring.mul_inverse_cancel _ htu
+  have e4 := Ring.mul_inverse_cancel _ h4u
+  have hsimp_rho : kenyonRhoSq q = 1 + Ring.inverse (q ^ 2 + Ring.inverse q ^ 2) := by
+    unfold kenyonRhoSq qFour qThree
+    rw [Ring.mul_inverse_rev]
+    unfold qTwo at et ⊢
+    generalize Ring.inverse q = iq at *
+    linear_combination (-q*Ring.inverse (q ^ 2 + iq ^ 2)*Ring.inverse (q
+        + iq) - iq*Ring.inverse (q ^ 2 + iq ^ 2)*Ring.inverse (q + iq) + Ring.inverse (q ^ 2
+        + iq ^ 2) + 1) * es + (Ring.inverse (q ^ 2 + iq ^ 2)*(q^2
+        + iq^2)*(Ring.inverse (q ^ 2 + iq ^ 2) + 1)) * et
+  set t := qTwo q with ht
+  have ht_pos : 0 < t := by linarith
+  have p2l := pow_lt_pow_left₀ ht_gt (by norm_num) (by norm_num : (2 : ℕ) ≠ 0)
+  have p2u := pow_lt_pow_left₀ ht_lt (by positivity) (by norm_num : (2 : ℕ) ≠ 0)
+  have p3l := pow_lt_pow_left₀ ht_gt (by norm_num) (by norm_num : (3 : ℕ) ≠ 0)
+  have p3u := pow_lt_pow_left₀ ht_lt (by positivity) (by norm_num : (3 : ℕ) ≠ 0)
+  have p5l := pow_lt_pow_left₀ ht_gt (by norm_num) (by norm_num : (5 : ℕ) ≠ 0)
+  have p5u := pow_lt_pow_left₀ ht_lt (by positivity) (by norm_num : (5 : ℕ) ≠ 0)
+  have p7l := pow_lt_pow_left₀ ht_gt (by norm_num) (by norm_num : (7 : ℕ) ≠ 0)
+  have p7u := pow_lt_pow_left₀ ht_lt (by positivity) (by norm_num : (7 : ℕ) ≠ 0)
+  simp only [mul_pow] at p2l p2u p3l p3u p5l p5u p7l p7u
+  norm_num at p2l p2u p3l p3u p5l p5u p7l p7u
+  have hs_pos : 0 < q ^ 2 + Ring.inverse q ^ 2 := by rw [hs_def]; linarith
+  have his : 0 < Ring.inverse (q ^ 2 + Ring.inverse q ^ 2) :=
+    pos_of_mul_pos_right (by rw [es]; exact one_pos) hs_pos.le
+  have hrho_gt : (36 : K) < 25 * kenyonRhoSq q := by
+    rw [hsimp_rho]
+    have hlt : 11 * (q ^ 2 + Ring.inverse q ^ 2) < 25 := by rw [hs_def]; linarith
+    have hm := mul_lt_mul_of_pos_right hlt his
+    have r : 11 * (q ^ 2 + Ring.inverse q ^ 2) * Ring.inverse (q ^ 2 + Ring.inverse q ^ 2) =
+        11 := by linear_combination 11 * es
+    linarith
+  have hρ_gt : (6 : K) < 5 * ρ := by
+    by_contra hle
+    push_neg at hle
+    have hsq_le : (5 * ρ) ^ 2 ≤ 6 ^ 2 := pow_le_pow_left₀ (by positivity) hle 2
+    linarith
+  -- Turaev–Viro hinge: `D = [3]² [4] = (t² - 1)² t (t² - 2)`
+  have hDu : IsUnit ((qThree q) ^ 2 * qFour q) := (h3u.pow 2).mul h4u
+  have eD := Ring.mul_inverse_cancel _ hDu
+  have hD_t : (qThree q) ^ 2 * qFour q = t ^ 7 - 4 * t ^ 5 + 5 * t ^ 3 - 2 * t := by
+    rw [h3_def, h4_def]; ring
+  have hD_pos : 0 < (qThree q) ^ 2 * qFour q := by rw [hD_t]; linarith
+  have hiD : 0 < Ring.inverse ((qThree q) ^ 2 * qFour q) :=
+    pos_of_mul_pos_right (by rw [eD]; exact one_pos) hD_pos.le
+  have b1 : 0 < 10 * t ^ 2 - (qThree q) ^ 2 * qFour q := by rw [hD_t]; linarith
+  have b2 : 0 < 11 * ((qThree q) ^ 2 * qFour q) - 100 * t ^ 2 := by rw [hD_t]; linarith
+  have htv_gt : (1 : K) < 10 * turaevViroHinge q := by
+    unfold turaevViroHinge
+    rw [← ht, ← sub_pos, show 10 * (t ^ 2 * Ring.inverse ((qThree q) ^ 2 * qFour q)) - 1 =
+      (10 * t ^ 2 - (qThree q) ^ 2 * qFour q) * Ring.inverse ((qThree q) ^ 2 * qFour q) by
+        linear_combination eD]
+    exact mul_pos b1 hiD
+  have htv_lt : 100 * turaevViroHinge q < (11 : K) := by
+    unfold turaevViroHinge
+    rw [← ht, ← sub_pos, show (11 : K) - 100 * (t ^ 2 * Ring.inverse ((qThree q) ^ 2 * qFour q)) =
+      (11 * ((qThree q) ^ 2 * qFour q) - 100 * t ^ 2) *
+        Ring.inverse ((qThree q) ^ 2 * qFour q) by linear_combination (-11) * eD]
+    exact mul_pos b2 hiD
+  exact ⟨hsimp_rho, hrho_gt, hρ_gt, htv_gt, htv_lt⟩
 
 end SpectralCushionAndQTetEnclosures
 
