@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T07:25:33.255027+00:00",
-  "commitSha": "7e6e52c8564f1f5e8d2243bff95dd66259def51f",
+  "computedAt": "2026-12-07T07:59:29.707480+00:00",
+  "commitSha": "be625c1517d09f608a8faf999c29e28968d6bcce",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 6,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "a1fb98bdbd46",
-  "scriptCommitSha": "c38ba4f4e9e3baf480f7dafaaa5d1aec17a730db",
+  "scriptHash": "893003c90cb8",
+  "scriptCommitSha": "e7a14387111f2e66e679b013d790d37a296cd785",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -106,6 +106,9 @@
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "CAL-2 numerical anchor",
         "gloss": "q0 pin; not scored",
+        "rests_on": [
+          "D7"
+        ],
         "name": "proton-to-electron mass ratio"
       },
       "m_pi": {
@@ -138,6 +141,10 @@
             "verified": true,
             "note": "the proton calibration fixes the base point q0"
           }
+        ],
+        "rests_on": [
+          "D6",
+          "D7"
         ],
         "name": "muon mass"
       },
@@ -225,6 +232,12 @@
             "note": "inherits the conditional beta-decay Q-value"
           }
         ],
+        "rests_on": [
+          "D1",
+          "D2",
+          "D5",
+          "D7"
+        ],
         "name": "neutron mass"
       },
       "delta_m_np": {
@@ -250,6 +263,11 @@
             "note": "inherits the conditional beta-decay Q-value"
           }
         ],
+        "rests_on": [
+          "D1",
+          "D2",
+          "D5"
+        ],
         "name": "neutron-proton mass difference"
       },
       "ka_rows": {
@@ -274,6 +292,9 @@
             "lean_ref": "qou:QOU.MassTheory.DeuteronConwaySkeinJet.DeuteronCounitSkeinBinding",
             "title": "Deuteron binding on the counit skein"
           }
+        ],
+        "rests_on": [
+          "C1"
         ]
       },
       "ruled_trace_2h": {
@@ -290,6 +311,9 @@
             "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.RuledTraceDeuteronBond",
             "title": "The ruled-trace deuteron bond"
           }
+        ],
+        "rests_on": [
+          "C2"
         ]
       },
       "colour_fidelity_tower": {
@@ -342,6 +366,13 @@
             "note": "production binding minus the ladder energy"
           }
         ],
+        "rests_on": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A11"
+        ],
         "name": "binding with Pauli ladder"
       },
       "binding_pauli_ladder_edge_share": {
@@ -384,6 +415,13 @@
             "note": "production binding with bond share Markov parameter to the power n_t/n_e and minus the ladder energy"
           }
         ],
+        "rests_on": [
+          "A1",
+          "A2",
+          "A4",
+          "A11",
+          "A14"
+        ],
         "name": "binding with Pauli ladder and edge share"
       },
       "binding_one_cell_edge_share": {
@@ -419,6 +457,11 @@
             "verified": true,
             "note": "production binding with bond share the Markov parameter on edges in at most one tetrahedron and 1/2 on the others"
           }
+        ],
+        "rests_on": [
+          "A1",
+          "A2",
+          "A14"
         ],
         "name": "binding with one-cell edge share"
       },
@@ -456,6 +499,11 @@
             "note": "same one-cell edge share with the bulk 1/2 replaced by the Markov parameter to the power sqrt 2"
           }
         ],
+        "rests_on": [
+          "A1",
+          "A2",
+          "A14"
+        ],
         "name": "binding with unknown-mechanism bulk share"
       },
       "q_beta_pauli_ladder": {
@@ -491,6 +539,13 @@
             "verified": true,
             "note": "composite Q-value computed on the Pauli-ladder binding"
           }
+        ],
+        "rests_on": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A11"
         ],
         "name": "beta-decay Q-values with Pauli ladder"
       },
@@ -534,6 +589,14 @@
             "note": "adds one isospin-one pair bonus to the Pauli-ladder composite"
           }
         ],
+        "rests_on": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A11",
+          "A12"
+        ],
         "name": "beta-decay Q-values with Pauli ladder and pairing"
       },
       "binding_w6_fundamental_port": {
@@ -564,6 +627,10 @@
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
           }
+        ],
+        "rests_on": [
+          "A2",
+          "A14"
         ]
       },
       "binding_contact_budget": {
@@ -592,6 +659,11 @@
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
           }
+        ],
+        "rests_on": [
+          "A1",
+          "A2",
+          "A3"
         ]
       },
       "kashaev_hbar_readout": {
@@ -608,6 +680,9 @@
             "lean_ref": "qou:QOU.Transcendental.MassTheory.HbarCarrier.HbarDerivativeCarrier",
             "title": "The hbar-derivative of the stripped log-mass reads as Vol over hbar squared"
           }
+        ],
+        "rests_on": [
+          "D8"
         ],
         "name": "Kashaev hbar-derivative readout of the muon relation"
       },
@@ -643,6 +718,15 @@
             "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
             "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
           }
+        ],
+        "rests_on": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A8",
+          "A9",
+          "A15"
         ],
         "name": "3D tetrahedral production binding"
       },
@@ -695,6 +779,17 @@
             "verified": false,
             "note": "the 3D binding is presumed to be this row; the basis does not name it"
           }
+        ],
+        "rests_on": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A8",
+          "A9",
+          "A15",
+          "D1",
+          "D7"
         ],
         "name": "nuclear rest masses"
       },
@@ -834,6 +929,9 @@
             "title": "Watson–FCC Thomson ground state with the annular blob"
           }
         ],
+        "rests_on": [
+          "C3"
+        ],
         "name": "helium-3 to tritium Coulomb split"
       },
       "coulomb_3h_3he_fcc_poisson": {
@@ -850,6 +948,9 @@
             "lean_ref": "qou:QOU.Nuclear.FccDiscretePoissonCoulomb.FccDiscretePoissonCoulombClass",
             "title": "FCC discrete Poisson Coulomb for the helium-3 to tritium split"
           }
+        ],
+        "rests_on": [
+          "C3"
         ],
         "name": "helium-3 to tritium Coulomb split, FCC discrete Poisson"
       },
@@ -875,6 +976,9 @@
             "lean_ref": "qou:QOU.Nuclear.CoulombCellFibreSteps.CellFibreSteps",
             "title": "The Coulomb cell is two meridian steps"
           }
+        ],
+        "rests_on": [
+          "C3"
         ]
       },
       "mirror_coulomb_site_sum": {
@@ -891,6 +995,10 @@
             "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
             "title": "Nuclear charge sits on packed sites one bond apart"
           }
+        ],
+        "rests_on": [
+          "C3",
+          "A13"
         ]
       },
       "binding_one_density": {
@@ -913,6 +1021,13 @@
             "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
             "title": "Nuclear charge sits on packed sites one bond apart"
           }
+        ],
+        "rests_on": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A13"
         ]
       },
       "binding_one_density_octahedral": {
@@ -936,7 +1051,16 @@
             "title": "Nuclear charge sits on packed sites one bond apart"
           }
         ],
-        "conjecture_missing": "the reading that every complete FCC octahedron carries a cell weight b rho^4 (Lean class OctahedralCellTerm)"
+        "conjecture_missing": "the reading that every complete FCC octahedron carries a cell weight b rho^4 (Lean class OctahedralCellTerm)",
+        "rests_on": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A13",
+          "A6",
+          "A7"
+        ]
       },
       "binding_one_density_octahedral_tf": {
         "status": "Conditional",
@@ -959,7 +1083,16 @@
             "title": "Nuclear charge sits on packed sites one bond apart"
           }
         ],
-        "conjecture_missing": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share, log-affine in the closed-dihedral fraction (Lean class EdgeShareLogAffineInClosure)"
+        "conjecture_missing": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share, log-affine in the closed-dihedral fraction (Lean class EdgeShareLogAffineInClosure)",
+        "rests_on": [
+          "A1",
+          "A2",
+          "A4",
+          "A13",
+          "A6",
+          "A7",
+          "A5"
+        ]
       },
       "mirror_coulomb_watson_fcc": {
         "status": "Conditional",
@@ -975,6 +1108,9 @@
             "lean_ref": "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass",
             "title": "Watson–FCC Thomson ground state with the annular blob"
           }
+        ],
+        "rests_on": [
+          "C3"
         ]
       },
       "vsepr": {
@@ -1017,6 +1153,11 @@
           }
         ],
         "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+        "rests_on": [
+          "D1",
+          "D2",
+          "D5"
+        ],
         "name": "neutron beta-decay Q-value"
       },
       "m_n_em_insertion": {
@@ -1039,6 +1180,10 @@
             "lean_ref": "qou:QOU.Nuclear.EMInsertionNeutronMass.EMInsertionAddsToQ",
             "title": "The raw all-pairs charge insertion adds to $Q_\\beta$"
           }
+        ],
+        "rests_on": [
+          "D1",
+          "D4"
         ]
       },
       "m_n_one_sided_vertex": {
@@ -1061,6 +1206,10 @@
             "lean_ref": "qou:QOU.Nuclear.OneSidedVertexNormalisation.TwoVertexOneSided",
             "title": "A one-sided right-handed weight replaces the symmetric average at both weak vertices of $Q_\\beta$"
           }
+        ],
+        "rests_on": [
+          "D1",
+          "D3"
         ]
       },
       "q_beta_nine_strand": {
@@ -1545,7 +1694,202 @@
       "Conditional": 45,
       "Unclassified": 9
     },
-    "conditional_without_paper_conjecture": []
+    "conditional_without_paper_conjecture": [],
+    "mass_binding_inventory": {
+      "source": "docs/audits/2026-12-07-mass-binding-conditionals-inventory.md (PR #12784), as of 2026-12-07",
+      "items": {
+        "A1": {
+          "item": "`ThreeStrandPortCap`: bond share cap3Strand d = min(1, 3/d)",
+          "where": "`QOU/Nuclear/ProductionBindingHypotheses.lean`",
+          "status": "Open PR #12800: derived from three placement premises, P1 one strand pair per bond, P2 saturation (min(3, d) pairs), P3 permutation invariance (premise class `SymmetricSaturatedStrandPlacement`, no instance). The production geometric-mean edge rule is not a joint occupancy when the end caps differ (`geomean_not_joint`)."
+        },
+        "A2": {
+          "item": "`LinearSpectralMeasure`: pair weight m_e·q·M₁(q⁻¹)·b₁",
+          "where": "`QOU/Nuclear/ProductionBindingHypotheses.lean`",
+          "status": "Open PR #12800: holds exactly when the per-strand weight is q⁻¹ (`linearSpectralMeasure_rayleigh_iff`); one first-order 𝒟 step derives it, one 𝒟² step refutes it. The 1/ħ_q³ pole is proved."
+        },
+        "A3": {
+          "item": "`BondShareIsContactCount`: share 1/2 at every contact",
+          "where": "`QOU/Nuclear/ContactDependentBudgetConjecture.lean`",
+          "status": "Open. The lone-edge share 1/2 (the Markov parameter at q = 1) is derived; the bulk share is not."
+        },
+        "A4": {
+          "item": "`ShellTerm` (with `CrossingStrandBondRangeHypothesis`, `RadialSpinOrbitReductionHypothesis`)",
+          "where": "`QOU/Nuclear/FoldedYukawaShellTerm.lean`, `QOU/MassTheory/FramingSpinOrbitDiracScale.lean`",
+          "status": "Open. Wired by owner card 2026-12-04 (\"Switch, as a Conditional row\"). As stated the class has a trivial instance; open PR #12799 restates it with its data as parameters (owner card 2026-12-07 07:46Z)."
+        },
+        "A5": {
+          "item": "`EdgeShareLogAffineInClosure`: TF edge share, log-affine in the closed-dihedral fraction",
+          "where": "`QOU/Nuclear/EdgeLinkClosureShare.lean`",
+          "status": "Open. Its Conditional row (one density + octahedra + TF edges, 4.77 % mean) merged in PR #12792."
+        },
+        "A6": {
+          "item": "`OctahedralCellTerm`: every complete octahedron carries b·ρ⁴ × its cap",
+          "where": "`QOU/Nuclear/OctahedralCellTerm.lean`",
+          "status": "Open. Open PR #12802: no-go, the face and tetrahedron pattern does not force b·ρ⁴ (per-vertex rule class `PerVertexKenyonFactor` gives ρ⁴, per-dimension `PerDimensionKenyonFactor` gives ρ²; no instances); under `ShellingProductWeight` (no instance) the octahedron is forced to b·ρ⁴."
+        },
+        "A7": {
+          "item": "`ClosedLinkShareIsFramedAndMirrorInvariant`: closed-link share is framed and mirror invariant",
+          "where": "`QOU/Nuclear/ClosedLinkMirrorShare.lean` (PR #12776)",
+          "status": "Open; the balanced case t·u = 1 is proved. An instance from the turnback trace E = q − g is on a branch, resting on the reading that the closed share is tr E (no PR yet)."
+        },
+        "A8": {
+          "item": "G5, isospin energy reads the bond tree: `TwistGroundState` (G5a, G5b), `SpinReadingPShellPair`",
+          "where": "`QOU/Nuclear/IsospinGroundBlock.lean`, `QOU/Nuclear/SpinReadingSWaveIsospin.lean`",
+          "status": "Open. Open PR #12786: the bond reading is exact at first order in every isospin sector and fails at full order (`sector_cut_defect`); G5 stays open (owner card 2026-12-07 07:34Z)."
+        },
+        "A9": {
+          "item": "`UqSU4CasimirOfYoungShape`: Casimir difference = 2 × JM content difference",
+          "where": "`QOU/Nuclear/UqSU4CasimirOfYoungShape.lean`",
+          "status": "Open. Open PR #12786 shows the class is vacuous as stated (`uqSU4_instance_twice_jm`); not yet restated."
+        },
+        "A10": {
+          "item": "`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
+          "where": "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
+          "status": "Ruled a Conditional row 2026-12-05 (PR #11776). Dropped from production by commit 284522f70e; restoration with the paper conjecture `conj:strong-charge-symmetric` is in flight. Not wired on main, so no row rests on it yet."
+        },
+        "A11": {
+          "item": "`FermiSpacing`: Pauli-ladder spacing",
+          "where": "`QOU/Nuclear/PauliLadderFermiSpacing.lean`",
+          "status": "Open. Open PR #12799: 3A·d = 8ε from the 3D Weyl count (`FermiSpacingFromWeylCount.lean`); class restated with its data as parameters (it had a trivial instance)."
+        },
+        "A12": {
+          "item": "`PairBonus`: one like-pair bonus from the T = 1 interface",
+          "where": "`QOU/Nuclear/T1InterfacePairing.lean`",
+          "status": "Open. As stated it had a trivial instance; restated in open PR #12799."
+        },
+        "A13": {
+          "item": "`OneDensity`, `SitePackedCharge`: one density for Coulomb, shell and ladder; site spacing d = (3/2)λ̄_π",
+          "where": "`QOU/Nuclear/OneDensityThreeReadings.lean`, `QOU/Nuclear/CoulombSiteSum.lean`",
+          "status": "Open. Open PR #12799: the site sum's pair density has mean radius exactly 3a, so 2d = 3λ̄_π under the reading that the spacing is the mean; both classes restated (they had trivial instances)."
+        },
+        "A14": {
+          "item": "Edge-share alternatives: `EdgeShareIsMarkovPowerOfCellsUncapped`, `OneCellEdgeShareRule`, `BulkShareIsMarkovPowerSqrtTwo`, `PerNucleonPortBudget`",
+          "where": "`QOU/Transcendental/Nuclear/…Uncapped.lean`, `QOU/Core/OneCellEdgeShareRule.lean`, `QOU/Core/BulkShareUnknownMechanism.lean`, `QOU/Nuclear/NuclearBindingConjectures.lean`",
+          "status": "Open; settled together with A3 and A5."
+        },
+        "A15": {
+          "item": "Odd-odd N = Z sign (T → P label in the ladder)",
+          "where": "`docs/audits/2026-12-07-odd-odd-nz-sign.md`",
+          "status": "Open; derive the label from the isospin channel."
+        },
+        "B1": {
+          "item": "Mass tower chart R̂_k uses the centre average E_Z, which is not a trace; the per-bond sum is a definition",
+          "where": "`QOU/MassTheory/MTower/ChainChartFactorisation.lean`, `ChainChartRecursion.lean`",
+          "status": "Open (`const_of_deficit_zero`, `exists_deficit_ne_zero`: it cannot be derived as is). Not on a scored row."
+        },
+        "B2": {
+          "item": "Colour k ≥ 2: the k-cabled trace is a braided Markov tower",
+          "where": "same",
+          "status": "Open. Not on a scored row."
+        },
+        "B3": {
+          "item": "Hecke relation and Ocneanu expectation wired for every tower instance",
+          "where": "`HeckeTemperleyLieb/OcneanuExpectationLadder.lean`, `OcneanuExpectationHecke.lean`",
+          "status": "Open. Not on a scored row."
+        },
+        "B4": {
+          "item": "Jones–Wenzl sorted-word rule τ_k = [k+1]/[2]ᵏ used as an input",
+          "where": "`docs/audits/2026-12-07-mass-tower-colour-walk-and-cabled-cut.md`",
+          "status": "Open. Not on a scored row."
+        },
+        "B5": {
+          "item": "E_Z not invariant under Markov stabilisation (M5)",
+          "where": "ruling 2026-12-04 (b = L)",
+          "status": "Open; same as B1."
+        },
+        "B6": {
+          "item": "Verma origin: slot additivity (principle 2) and P+ (principle 5); N18 slot-level half not reached",
+          "where": "`prop:mtower-verma-origin` (PR #11621), `ClusterLocality` (PR #12694)",
+          "status": "Open."
+        },
+        "C1": {
+          "item": "`DeuteronCounitSkeinBinding`: 3B_d = m_e[3][4](q² − 1 + q⁻²)",
+          "where": "`QOU/MassTheory/DeuteronConwaySkeinJet.lean`",
+          "status": "Open. The skein reading matches none of the other deuteron producers (+2.45 %, +6.8 %, −99.7 %)."
+        },
+        "C2": {
+          "item": "`RuledTraceDeuteronBond`",
+          "where": "`QOU/Nuclear/NuclearBindingConjectures.lean`",
+          "status": "Open."
+        },
+        "C3": {
+          "item": "Coulomb for ³He–³H and mirror pairs: `CellFibreSteps`, `WatsonFccThomsonBlobCoulombClass`, `FccDiscretePoissonCoulombClass`, `UniformSphereFccCharge`",
+          "where": "`QOU/Nuclear/CoulombCellFibreSteps.lean`, `KashiwaraCrystalAndA3D3RootLattice.lean`, `FccDiscretePoissonCoulomb.lean`, `NuclearBindingConjectures.lean`",
+          "status": "Open; shares A13's site spacing (open PR #12799)."
+        },
+        "D1": {
+          "item": "C3 `DecayEnergyScale`: Q_β = |ε|·E₀",
+          "where": "`QOU/Nuclear/DecayConjectures.lean`",
+          "status": "Open."
+        },
+        "D2": {
+          "item": "Neutron offset: [2]/2 per strand, [2]⁶, loop release",
+          "where": "PR #12778 (passes 6–7), pass 8 merged",
+          "status": "Open: [2]⁶ is not a normalisation double count; one cause on the doubled space is being tested."
+        },
+        "D3": {
+          "item": "One-sided vertex `OneSidedVertexNormalised` / `TwoVertexOneSided`",
+          "where": "`QOU/Nuclear/OneSidedVertexNormalisation.lean`",
+          "status": "Open (labelled comparison column)."
+        },
+        "D4": {
+          "item": "`EMInsertionAddsToQ`: all-pairs charge insertion adds to Q_β",
+          "where": "`QOU/Nuclear/EMInsertionNeutronMass.lean`",
+          "status": "Open (labelled comparison column)."
+        },
+        "D5": {
+          "item": "n above p: the u/d split of the nucleon word",
+          "where": "PR #10488, `computations/probes/np_ordering/`",
+          "status": "Open PR #10488: every word has equal trace on p and n (`WeightSpaceWordIsospin.word_trace_eq`); the split is the pivot q^{2T³} forced by the ruled pivotal convention (owner card 2026-12-07 07:21Z, \"Derive u/d from the J4 label\")."
+        },
+        "D6": {
+          "item": "`MuonLeptonRelation`: m_μ = m_e·Vol(4₁)/ħ_q² (ruled a calibration, #9952)",
+          "where": "`QOU/MassTheory/MuonLeptonRelation.lean`",
+          "status": "Open. Not a mass of the ruled tower: 9.4× over the tower bound."
+        },
+        "D7": {
+          "item": "Proton identity: m_p/m_e = 2(Vol/ħ_q²)F_Bor − 12; the 12 is a fitted integer (ruling 2026-11-18), 12 = 2·F_Bor(1) a reading",
+          "where": "`ACCURACY.md` §1; audits `2026-12-06-proton-twelve-*.md`, `2026-12-07-proton-identity-vs-ruled-tower.md`",
+          "status": "Conditional, not refuted: it holds at the proton pin by construction (q₀ is solved from it) and misses m_p by −244 ppb at the muon pin. It is not derivable from the ruled tower: 83× over the tower bound, and the reversed orientation f(R̂) also fails (82–98 % short)."
+        },
+        "D8": {
+          "item": "`HbarDerivativeCarrier`: the ħ-derivative of the stripped log-mass is Vol/ħ²",
+          "where": "`QOU/Transcendental/MassTheory/HbarCarrier/Defs.lean`",
+          "status": "Open."
+        }
+      },
+      "rows": [
+        "m_p",
+        "m_mu",
+        "m_n",
+        "delta_m_np",
+        "q_beta_free_neutron",
+        "m_n_em_insertion",
+        "m_n_one_sided_vertex",
+        "kashaev_hbar_readout",
+        "deuteron_counit_skein",
+        "ruled_trace_2h",
+        "tetrahedral_3d_simplicial",
+        "nuclear_rest_mass_3d",
+        "binding_contact_budget",
+        "binding_min_port_budget",
+        "binding_one_cell_edge_share",
+        "binding_edge_share_unknown_mechanism",
+        "binding_pauli_ladder",
+        "binding_pauli_ladder_edge_share",
+        "q_beta_pauli_ladder",
+        "q_beta_pauli_pairing",
+        "binding_one_density",
+        "binding_one_density_octahedral",
+        "binding_one_density_octahedral_tf",
+        "coulomb_3h_3he_watson_fcc",
+        "coulomb_3h_3he_fcc_poisson",
+        "mirror_coulomb_cell_q0sq",
+        "mirror_coulomb_site_sum",
+        "mirror_coulomb_watson_fcc"
+      ]
+    }
   },
   "q0Anchor": "independent",
   "q0AnchorReason": "labels only: reads no q0 and computes no number"
