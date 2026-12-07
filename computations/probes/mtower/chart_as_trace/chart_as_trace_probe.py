@@ -24,6 +24,7 @@ for _p in (str(REPO / "computations"), str(REPO / "computations" / "substrate"),
         sys.path.insert(0, _p)
 
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 import f2c_gg_bond_links_probe as F2C  # noqa: E402
 import mtower_fusion_engine as E  # noqa: E402
@@ -32,7 +33,7 @@ from _divided_power_commring import colour_weight_ladder_mpf, qi_ladder_mpf, slo
 from _li_2_q_util import load_q_50dps  # noqa: E402
 
 WORK_DPS = 90
-mp.mp.dps = WORK_DPS
+set_compute_dps(WORK_DPS)  # canonical precision setter (qou_substrate.precision)
 K = int(sys.argv[1]) if len(sys.argv) > 1 else 6
 X = F2C.X
 NUCLEI = (("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2))

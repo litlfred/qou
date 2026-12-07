@@ -185,8 +185,5 @@
   "crates/hecke-engine/src/kg.rs": {
    "float": "the KG-to-f64 boundary: parses KG decimal strings into exact BigRational, does all arithmetic exactly, and rounds to f64 once for the f64 bins; the only f64 here are the return types of that single rounding (API boundary to the deliberate f64 bins)"
   }
- },
- "computations/probes/mtower/chart_as_trace/chart_as_trace_probe.py": {
-  "precision": "mp.dps only sets the working precision of the production mtower engine it calls; every reported quantity is an arb ball (python-flint, 360 bits) and the identity checks are made against the ball radius, so the result is an enclosure, not a value to N digits"
  }
 }
