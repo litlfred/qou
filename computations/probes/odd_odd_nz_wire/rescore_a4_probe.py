@@ -6,7 +6,9 @@ H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.j
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate")]
 import _path_bridge  # noqa: F401
 import mpmath as mp
-mp.mp.dps = 40
+sys.path.insert(0, os.path.join(os.path.dirname(COMP), 'tools', 'qou-substrate', 'python'))
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(40)
 from flint import arb, ctx
 ctx.prec = 256
 from coulomb_energy import HBAR_C_MEV_FM, R0_FM

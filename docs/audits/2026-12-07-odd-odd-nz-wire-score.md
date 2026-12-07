@@ -44,3 +44,12 @@ first.
 Production binding 6.11 % → 5.84 % mean, 5.43 % → 5.41 % median, within 10 %: 2240 → 2266 of 2542 (`ACCURACY.md`).
 Pauli-ladder Conditional row 11.17 % → 10.85 %. Only proton-rich rows of `mass-table-comprehensive.witness.json`
 changed (3758 of 14972, all Z > N).
+
+## Prior ruling: this is a restore
+The mirror rule was already ruled on 2026-12-05 (owner-rulings row "Production strong binding is mirror-symmetric",
+Conditional on `StrongChargeSymmetric`, `QOU/Nuclear/MirrorPlacementSymmetry.lean`) and wired in PR 11776 (5739ae4766).
+Commit 284522f70e (radial placement + shell term) rewrote the `B_pred` block and dropped the mirror branch and its
+caveat. PR 12725 and the corpus grep for this thread missed both. This PR restores the rule in
+`strong_contact_budget_mev` (the function production now calls), the per-row caveat in `mass_table_comprehensive.py`,
+and the "strong charge symmetry for Z > N" wording in the scorecard; the Conditional list entry is done by the thread
+"Restore the mirror charge row".
