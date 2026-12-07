@@ -1,9 +1,11 @@
-1. *Compute the normal form $T_w \in H_{n(K)}(q)$ via Gröbner–Shirshov reduction ([hecke normal form](#def:hecke-normal-form)). This terminates in finite time by the Diamond Lemma.*
-2. *Compute the confinement level ([confinement level](#def:confinement-level)) $\ell(K, q)$. Sort the finite set of shadow prices and find the smallest $\ell$ such that $T_w \in J^\ell(q)$.*
-3. *Construct the LP-dual constraint matrix $\mathrm{G}(q) \in R^{N \times N}$, where $N$ is the number of primitive operators in $J^{\ell(K, q)}(q)$. This set is finite by [confinement-level-exists](#prop:confinement-level-exists).*
-4. *Read off the coefficient vector $x(K, q)$ of $T_w$ in the primitive basis, check that it lies in $\mathbb{Z}_{\geq 0}^N$, and evaluate the $N$ coordinates of $\mathrm{G}(q)\,x(K, q)$. Over a ring with decidable order this is a finite computation.*
+*Fix $q$ and work over a linearly ordered commutative ring $R$ with a floor function, such as $\mathbb{Q}$, so that $\leq$ and equality are decidable and so is the test "$x$ is a natural number" ($0 \leq x$ and $\lfloor x \rfloor = x$). The algorithm has four steps.*
 
-*Each step is decidable. Their composition is decidable.*
+1. *Compute the normal form $T_w = \sum_v a_v T_v \in H_{n(K)}(q)$ via Gröbner–Shirshov reduction ([hecke normal form](#def:hecke-normal-form)). This terminates in finite time by the Diamond Lemma (cited \cite{bergman1978}, \cite{bokut2001}; Lean statement pending). The coefficient vector $x(K, q)$ of $T_w$ in the primitive basis $\{e_\lambda\}$ is the image of $(a_v)_v$ under the change of basis to $\{e_\lambda\}$.*
+2. *Compute the confinement level ([confinement level](#def:confinement-level)) $\ell(K, q)$. Sort the finite set of distinct positive energies $E_1(q) < \cdots < E_m(q)$; the operator $e_\lambda$ enters $J^\ell(q)$ when $0 < E(\lambda, q) \leq E_\ell(q)$, that is, when its energy rank is at most $\ell$. Then $T_w \in J^\ell(q)$ for some $\ell$ if and only if every $e_\lambda$ in the support of $x(K, q)$ has positive energy, and in that case $\ell(K, q)$ is the largest energy rank over the support. It is at most $m$, so the filtration has finitely many levels and this step is a finite computation. If the support contains an operator of energy zero, there is no level, and $K$ is not stable.*
+3. *Construct the LP-dual constraint matrix $\mathrm{G}(q) \in R^{N \times N}$, where $N$ is the number of primitive operators in $J^{\ell(K, q)}(q)$. This set is finite by step 2 ([confinement-level-exists](#prop:confinement-level-exists)).*
+4. *Check that the $N$ coordinates of $x(K, q)$ lie in $\mathbb{Z}_{\geq 0}$, and evaluate the $N$ coordinates of $\mathrm{G}(q)\,x(K, q)$. Over a ring with decidable order this is a finite computation.*
+
+*The procedure returns `True` exactly when both checks of step 4 pass at the level of step 2, which is the definition of [stability](#def:stable-atom). Each step is decidable, and their composition is decidable.*
 
 **Complexity.**
-*The bottleneck is step 1, the normal-form reduction. Step 4 is one matrix-vector product of size $N$. No integer-programming search is needed, because the vector being tested is fixed by $T_w$.* $\square$
+*The bottleneck is step 1, the normal-form reduction. Step 2 sorts at most as many energies as there are primitive operators. Step 4 is one matrix-vector product of size $N$. No integer-programming search is needed, because the vector being tested is fixed by $T_w$.* $\square$
