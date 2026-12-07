@@ -13,17 +13,20 @@ export default lemma({
   ],
   proofs: ["prf:topological-mass-cat-eigenspace"],
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration cat_eigenspace_decomposition is a definition of a proposition and proves nothing, and it adds the two norms linearly rather than in quadrature as the statement does; the orthogonal decomposition of $\\alpha$ and the Pythagorean identity for $\\mathfrak{m}(\\varrho)^2$ are not formalised." },
+    {
+      kind: "note",
+      date: "2026-12-07",
+      body: "The Lean declaration cat_eigenspace_decomposition does not carry (S) or the trace condition Re(a conj b) = 0, and adds the norms linearly; the formaliser should state the image/kernel orthogonality from (S) and the Pythagorean identity under the trace condition.",
+    },
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration cat_eigenspace_decomposition is a definition of a proposition and proves nothing, and it adds the two norms linearly rather than in quadrature as the statement does; the orthogonal decomposition of $\\alpha$ and the Pythagorean identity for $\\mathfrak{m}(\\varrho)^2$ are not formalised.",
+    },
     {
       kind: "note",
       date: "2026-08-08",
-      body:
-        "**§7c base-ring note (archimedean specialisation).** " +
-        "The Lean module `lean/QOU/TopologicalMass/cat_eigenspace_decomposition.lean` " +
-        "carries a norm `nrm : ℝ → ℝ` and the mass `m_rho`; a norm is archimedean by definition. " +
-        "The `ℝ` is therefore forced by the statement itself rather than " +
-        "chosen, so the block sits on the archimedean side of the §7c wall " +
-        "by construction.",
+      body: "**§7c base-ring note (archimedean specialisation).** The Lean module `lean/QOU/TopologicalMass/cat_eigenspace_decomposition.lean` carries a norm `nrm : ℝ → ℝ` and the mass `m_rho`; a norm is archimedean by definition. The `ℝ` is therefore forced by the statement itself rather than chosen, so the block sits on the archimedean side of the §7c wall by construction.",
     },
   ],
 
