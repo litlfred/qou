@@ -154,3 +154,29 @@ intruder orbits (g9/2, h11/2) put a large level degeneracy at the Fermi surface;
 spin-orbit class of qou-jn4w) is the next candidate; it ties the pairing shape to the shell term.
 
 Scope (a). Nothing wired, no Lean class, no measured value in any proof. Bean qou-r6r0 stays open.
+
+## Addendum 7: a j-resolved pair capacity at the Fermi level (preregistration 8, 3 trials) — negative
+`PREREGISTRATION_JSHELL.md` committed and pushed first (b73c5d072); probe `jshell_probe.py`, witness `jshell.witness.json`. Conditional on
+`RadialSpinOrbitReductionHypothesis` (C = −(q−1), D = −(q−1)/4, no instance) for the level order of the corpus Nilsson centroid
+`nilssonCentroidLevel`; Fermi orbit = the orbit holding the odd nucleon of its own species. Literature: Racah/Talmi single-j seniority
+(gap GΩ_j/2, Ω_j = (2j+1)/2); Bertsch et al. 2009 (gap follows the 2j+1 degeneracy at the Fermi surface).
+
+| trial | capacity Ω | spread | mean c | fall 101–150 → 221–400 | rise 17–30 → 101–150 |
+|---|---|---|---|---|---|
+| J0 | whole oscillator shell of the species' own Fermi shell (step) | 54.7 % | 26.5 | −18.4 % | +44.1 % |
+| J1 | (2j+1)/2 of the Fermi orbit, class (C, D) | 83.7 % | 98.9 | −10.2 % | +118.7 % |
+| J2 | (2j+1)/2 of the Fermi orbit, C only | 133.2 % | 115.3 | +52.6 % | +132.7 % |
+
+P1 (J1 spread < 25 %) failed, P2 (J1 better than J0) failed, P3 (J1 heavy fall within 15 %) held. **Verdict: a single-j capacity makes the
+shape much worse** (c then rises roughly like A^{1/3}, because Ω_j grows more slowly than the shell). With Addendum 5 this brackets the
+capacity question: the pair closure sees a smoothly mixed shell (V1, 35 %), not the step shell (61 % at A/2, 55 % per species) and not the
+Fermi j-orbit (84 %). Counting the species' own Fermi shell instead of A/2 is also worse (J0 55 % against the A/2 step's 61 % and V1's 35 %).
+
+**Where the pairing A-shape stands after Addenda 3–7.** Ruled out as the remaining shape, each preregistered: surface fractions of the
+placed network (Addendum 3), output-braiding averages (4), the isospin factor applied to all nuclei (6), j-resolved capacity (7). About
+half the original modulation is the shell-capacity step (5). What remains is a peak of c near A ≈ 101–150 (+14 % over the light bin, up to
++28 % once the heavy fall is read as isospin, post hoc) and a heavy fall of −27 %. No corpus object tested so far carries either; the bean
+stays open. The one structural lead left from the literature is the level density at the Fermi surface *of a mixed shell* (BCS rather than
+seniority), which needs a corpus pairing interaction G that the corpus does not define (scope-(a) negative of 2026-12-04 stands).
+
+Scope (a). Nothing wired, no Lean class, no measured value in any proof.
