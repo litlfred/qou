@@ -329,7 +329,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-07 (commit \href{https://github.com/litlfred/qou/commit/4afba95f6f3e1a9ba4ea6e2ac2b9c71aee9d7609}{\texttt{4afba95f6}})}
+\date{2026-12-07 (commit \href{https://github.com/litlfred/qou/commit/e38f29984724cc4c8f1e32959c647530a60ce41c}{\texttt{e38f29984}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -348,7 +348,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-07 (commit \href{https://github.com/litlfred/qou/commit/4afba95f6f3e1a9ba4ea6e2ac2b9c71aee9d7609}{\texttt{4afba95f6}})}
+{\large 2026-12-07 (commit \href{https://github.com/litlfred/qou/commit/e38f29984724cc4c8f1e32959c647530a60ce41c}{\texttt{e38f29984}})}
 \end{center}
 
 \vspace{0.8em}
@@ -15672,7 +15672,7 @@ Klein's icosahedral generators on $\mathbb{P}(V)$ incorporate the $\zeta_5$ pent
 The $\zeta_5$ pentad and the colour trefoil are both parity-even, generating $A_5$. The EM involution $z\mapsto 1/z$ is parity-odd, falling in the coset $S_5\setminus A_5$. This establishes that the weak/colour sector corresponds to the even $A_5$ group, while EM relates to the odd coset. The single remaining component is the spectral identification associating the $\zeta_5$ pentad coordinate ratio $w$ to the spectral ratio $\eta$.
 \end{conjecture}
 
-\begin{proposition}[{Kirillov–Ostrik algebras at the icosahedral level: $E_8$ at $k = 28$ carries the Fibonacci twist}]
+\phantomsection\label{rem:bring-kepler-small-stellated}\begin{proposition}[{Kirillov–Ostrik algebras at the icosahedral level: $E_8$ at $k = 28$ carries the Fibonacci twist}]
   \label{prop:kirillov-ostrik-ade-bring}
   \blockannot[compiled]{prop:kirillov-ostrik-ade-bring}{QOU.BringsSurface.KirillovOstrikADE.kirillovOstrik_icosahedral_level}{quantum-observable-universe/brings-surface/kirillov-ostrik-ade-bring.md}
   \uses{conj:klein-bring-icosahedral-bridge}
@@ -55327,6 +55327,23 @@ The decay functional is the \hyperref[def:sector-labelled-mass]{sector mass} of 
   = -\frac{h\,\chi(V^3)}{[2]_q^3},
 \]
 where $\chi(V^3)$ is the trace of $V^3$ on $W_{\mathfrak{p}}$, equal to its trace on $W_{\mathfrak{n}}$ (\texttt{eps\allowbreak{}Flavour\allowbreak{}V3\_\allowbreak{}eq\_\allowbreak{}neg\_\allowbreak{}h\_\allowbreak{}trace}). All flavour content of the scored functional is the factor $-h/[2]_q^3$.
+
+\paragraph{The pivot does not commute with the weak vertex (comparison)}
+
+The pivot of the convention-D trace is $K = \mathrm{diag}(q, q^{-1})$ on each strand, and the $\beta^-$ vertex is the lowering operator $F$. They do not commute:
+
+\[
+  K F K^{-1} = q^{-2} F,
+  \qquad
+  K E K^{-1} = q^{2} E,
+\]
+so the $\beta^+$ relation is the bar image ($q \leftrightarrow q^{-1}$) of the $\beta^-$ one (\texttt{QOU.\allowbreak{}Nuclear.\allowbreak{}Pivot\allowbreak{}Vertex.\allowbreak{}pivot\_\allowbreak{}conj\_\allowbreak{}lower}, \texttt{bar\_\allowbreak{}lower\_\allowbreak{}eq\_\allowbreak{}raise\_\allowbreak{}coeff}). A static cell that reads the two nucleon weights without moving the pivot past the vertex leaves out the factor $q^{-2}$. The same cell counts each of the three strands as $2$, the trace of the identity, where the pivotal trace of $K \otimes K \otimes K$ is $[2]_q^3$ (\texttt{pivot\_\allowbreak{}trace\_\allowbreak{}three}). Restoring both multiplies the static cell by
+
+\[
+  c(q) = q^{-2}\Bigl(\frac{[2]_q}{2}\Bigr)^{3} = 0.82499 \quad (q = q_0).
+\]
+
+Applied to the per-state cell $0.9483442$ MeV this gives $\mathfrak{Q}_\beta = 0.7823772$ MeV ($+0.0056\%$ against $0.7823336$ MeV) and $\mathfrak{m}_n -\allowbreak{} \mathfrak{m}_p =\allowbreak{} 1.2933762$ MeV ($+0.0034\%$). Applied to the weight-space log splitting $2E_0 \ln q = 0.9484638$ MeV it gives $0.7824759$ MeV ($+0.018\%$). The two static cells differ by $1.3 \times 10^{-4}$ and neither is yet derived as the decay functional, so these are comparisons, not predictions. The side is fixed by the label ruling: $d$ sits on the $K = q$ line, so $\beta^-$ ($d \to u$) is $F$, not $E$. In the pivotal functional $X \mapsto \mathrm{tr}(KX)$ the factor is a twisted-trace (KMS) property, $\mathrm{tr}(K F X) =\allowbreak{} q^{-2}\,\mathrm{tr}(K X F)$ (\texttt{lower\_\allowbreak{}kms}): the vertex read before and after the state differ by $q^{-2}$, and $\beta^+$ carries $q^{2}$. Because the factor reverses under $q \leftrightarrow q^{-1}$ it belongs to the transition, not to either static sector mass. With the static splitting $\Delta = 2E_0 \ln q$ the factor reads $q^{-2} = e^{-\Delta/E_0}$, a detailed-balance weight at scale $E_0$; this reading is a remark, not a step of the comparison. Which ordering is the forward decay is a premise of the comparison.
 
 \paragraph{Retired Form A (historical cross-check only)}
 
