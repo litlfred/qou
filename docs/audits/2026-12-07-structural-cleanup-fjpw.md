@@ -60,8 +60,9 @@ refs are `BraidKnotOctonion.r_matrix_braiding_structure`,
 `BraidKnotOctonion.SixTermPerDerivationWeights.binding_assembly`,
 `BraidKnotOctonion.knot_mass_unified`.
 
-**Left, with the reason.** The restored cache is old against `main`: of 3,282 cached oleans
-1,357 have a different source sha and 3,910 sources have no olean. A full check of the other
+**Left, with the reason.** The restored cache is old against `main`: of 3,913 cached modules
+with a recorded source sha, 1,925 match, 1,357 differ and 631 no longer exist; 3,910 current
+sources have no olean. A full check of the other
 951 needs a fresh `lake build` of `QOU` and `QOUBlocks` (hours on 4 cores), then the same
 command. The 46 refs the index cannot find may be macro-generated names or real dangling refs;
 `scripts/lean-ref-check.py` is the tool for them. List in the appendix.
