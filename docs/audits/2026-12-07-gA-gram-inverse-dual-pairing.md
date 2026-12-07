@@ -10,12 +10,12 @@ The 2026-12-03 nine-gap review ([`2026-12-03-nine-gap-external-review.md`](2026-
 | Reading (fixed in the preregistration) | g_A | Status |
 |---|---:|---|
 | R1: the master formula on the LP-active set as implemented (A = {γ}) | `1` exactly, for every q | fails |
-| R2: full basis, Moore–Penrose, u = e_γ | `0` (8e-81 at 80 dps) | fails |
-| R3: full basis, Moore–Penrose, u = tr_M row | `0` (5e-82 at 80 dps) | fails |
+| R2: full basis, Moore–Penrose, u = e_γ | `0` exactly | fails |
+| R3: full basis, Moore–Penrose, u = tr_M row | `0` exactly | fails |
 | R4 (a decoy census over the 62 invertible restrictions G_A) | from `0.535` to `70.0`; 0 within 1 % of PDG, 0 in the FLAG band | cannot pass by design |
 | Reference: the corpus 5/3 form (5/3)[3]/[2]^2 | `1.25450` | unchanged |
 
-Exact in q (sympy): det G = 0, rank 5, and G·χ_A = 0 identically. The axial character spans the radical, so every reading that uses the full basis gives an axial pairing of 0. On the active set {γ}, both characters equal 1, so R1 is 1 by construction. Neither depends on q, so the pairing cannot supply an O(hbar) correction.
+Everything is exact. The identities hold in Q(q) (sympy): det G = 0 and G·χ_A = 0 identically. The numbers are computed in Q at the proton pin, taken as the exact rational of its 50-digit string, with an exact Moore–Penrose inverse whose Penrose identities are checked. This is stricter than the 80-dps mpmath evaluation the preregistration named. Rank 5. The axial character spans the radical, so every reading that uses the full basis gives an axial pairing of 0. On the active set {γ}, both characters equal 1, so R1 is 1 by construction. Neither depends on q, so the pairing cannot supply an O(hbar) correction.
 
 **Verdict: lead 1C is a scope-(a) negative.** The Gram-inverse dual pairing gives no axial coupling other than the trivial values 0 and 1. Under convention D the trace form cannot see the sign channel at all. Any non-trivial value has to come from a restricted subset A, and choosing A is a selection: the census shows such values range over two orders of magnitude.
 
