@@ -12,7 +12,7 @@
   ],
   "label": "prop:complex-volume-sign-placement",
   "kind": "proposition",
-  "title": "Where the complex volume can carry the hypercharge sign",
+  "title": "The hypercharge sign in the complex volume",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hypercharge-sign-is-bring-orientation",
     "papers/quantum-observable-universe/blocks/prop-braid-chirality-blind-to-hypercharge-sign"

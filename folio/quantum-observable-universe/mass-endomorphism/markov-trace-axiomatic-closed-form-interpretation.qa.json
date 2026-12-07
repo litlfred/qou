@@ -110,6 +110,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f403c0f28381",
+          "ts": "62732c115c0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:21:14.000Z",
+        "reviewed_sha": "68afb3937bd3967c774042bf93043970374eab6b",
+        "evidence": "Fixed: removed the claim that a trace is anti-self-reciprocal; prop:markov-trace-antipode-polynomial-symmetry is only the polynomial identity q^20 p(1/q) = -p(q). Factored closed form and non-reciprocity checked with sympy (denominator q^7(q^2+1)^2, tr(1/q)/tr(q) not +-1)."
       }
     ],
     "da-vacuous": [
@@ -194,6 +211,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f403c0f28381",
+          "ts": "62732c115c0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:21:14.000Z",
+        "reviewed_sha": "68afb3937bd3967c774042bf93043970374eab6b",
+        "evidence": "Fixed: 'transcribes verbatim to any closed braid' and 'genuinely different categorical objects' removed; the polynomial symmetry is stated to transfer to no statement about this trace."
       }
     ],
     "da-hidden-dof": [
@@ -306,6 +340,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f403c0f28381",
+          "ts": "62732c115c0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:21:14.000Z",
+        "reviewed_sha": "68afb3937bd3967c774042bf93043970374eab6b",
+        "evidence": "Fixed: the link to prop:markov-trace-antipode-polynomial-symmetry uses its current title and cites it only for the polynomial identity it states."
       }
     ],
     "da-definitional-ambiguity": [
@@ -684,6 +735,23 @@
           "id": "one-voice-audit",
           "version": "gemini-3.1-pro"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f403c0f28381",
+          "ts": "62732c115c0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:21:06.000Z",
+        "reviewed_sha": "68afb3937bd3967c774042bf93043970374eab6b",
+        "evidence": "Scholarly declarative voice in the rewritten paragraph."
       }
     ],
     "voice-title-scholarly": [
@@ -735,6 +803,23 @@
           "id": "one-voice-audit",
           "version": "gemini-3.1-pro"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f403c0f28381",
+          "ts": "62732c115c0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:21:06.000Z",
+        "reviewed_sha": "68afb3937bd3967c774042bf93043970374eab6b",
+        "evidence": "No filler; the rewritten paragraph gives the factored closed form and a checkable substitution."
       }
     ],
     "voice-author-notes-pollution": [
@@ -1225,7 +1310,7 @@
           "in_degree": 0,
           "cone_size": 181,
           "depth": 33,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 25,
           "edge_span_mean": 14.25,
           "worst_target": "emits fwd-ref to quantum-observable-universe/mass-theory: prop:mass-coefficient-shadow-price"
@@ -1451,6 +1536,23 @@
         "severity": "minor",
         "evidence": "\"The contrast with the Plancherel-trace closed form is strict. The Plancherel trace behaves anti-self-reciprocally under q <-> 1/q. This Markov-trace closed form does not.\" The three-sentence build - announce a contrast, state the positive case, then assert the negative - is the negation-contrast shape spread across sentences, and the announcement sentence (\"The contrast ... is strict\") carries no content of its own.",
         "notes": "STRUCTURAL (removing the announcement changes the paragraph's opening and the following sentences are load-bearing mathematics), not edited. Proposed: drop the first sentence and open with the fact - \"The Plancherel trace behaves anti-self-reciprocally under q <-> 1/q; this Markov-trace closed form does not.\" The remaining negation is then load-bearing disambiguation between two genuinely different objects, which the paragraph goes on to justify via the differing weights (w_lambda Plancherel vs y_lambda Jones-Markov), and would pass."
+      },
+      {
+        "field_hash": {
+          "md": "f403c0f28381",
+          "ts": "62732c115c0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:21:06.000Z",
+        "reviewed_sha": "68afb3937bd3967c774042bf93043970374eab6b",
+        "evidence": "Fixed: the contrast paragraph is rewritten as positive statements (the polynomial identity, the factored closed form, its denominator, a substitution check); no announce-then-deny build."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -1486,6 +1588,23 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "No setup-then-reframe.",
         "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "f403c0f28381",
+          "ts": "62732c115c0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:21:06.000Z",
+        "reviewed_sha": "68afb3937bd3967c774042bf93043970374eab6b",
+        "evidence": "Edited block re-read in full; no trap-rhetorical-pivot construction."
       }
     ],
     "trap-em-dash": [
@@ -1521,6 +1640,23 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "Zero em-dashes.",
         "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "f403c0f28381",
+          "ts": "62732c115c0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:21:06.000Z",
+        "reviewed_sha": "68afb3937bd3967c774042bf93043970374eab6b",
+        "evidence": "Edited block re-read in full; no trap-em-dash construction."
       }
     ],
     "trap-triples": [
@@ -1556,6 +1692,23 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "No list.",
         "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "f403c0f28381",
+          "ts": "62732c115c0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:21:06.000Z",
+        "reviewed_sha": "68afb3937bd3967c774042bf93043970374eab6b",
+        "evidence": "Edited block re-read in full; no trap-triples construction."
       }
     ],
     "trap-closing-aphorism": [
@@ -1591,6 +1744,23 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "Closes on the differing-weights parenthetical with a cross-reference; bookkeeping, not a quotable line.",
         "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "f403c0f28381",
+          "ts": "62732c115c0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:21:06.000Z",
+        "reviewed_sha": "68afb3937bd3967c774042bf93043970374eab6b",
+        "evidence": "Edited block re-read in full; no trap-closing-aphorism construction."
       }
     ],
     "trap-meta-commentary": [
@@ -1626,6 +1796,23 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "None.",
         "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "f403c0f28381",
+          "ts": "62732c115c0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:21:06.000Z",
+        "reviewed_sha": "68afb3937bd3967c774042bf93043970374eab6b",
+        "evidence": "Edited block re-read in full; no trap-meta-commentary construction."
       }
     ],
     "trap-thesis-restatement": [
@@ -1661,6 +1848,23 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "Sections add content.",
         "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "f403c0f28381",
+          "ts": "62732c115c0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:21:06.000Z",
+        "reviewed_sha": "68afb3937bd3967c774042bf93043970374eab6b",
+        "evidence": "Edited block re-read in full; no trap-thesis-restatement construction."
       }
     ],
     "trap-performed-warmth": [
@@ -1696,6 +1900,23 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "No personal register.",
         "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "f403c0f28381",
+          "ts": "62732c115c0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:21:06.000Z",
+        "reviewed_sha": "68afb3937bd3967c774042bf93043970374eab6b",
+        "evidence": "Edited block re-read in full; no trap-performed-warmth construction."
       }
     ],
     "trap-superlative": [
@@ -1732,6 +1953,23 @@
         "severity": "minor",
         "evidence": "\"The proof transcribes verbatim to any closed braid K in B_n whose word factors as sigma_{i_1}^{k_1} sigma_{i_2}^{k_2} ... with disjoint or commuting generator clusters.\" \"Verbatim\" and \"any\" are unqualified, and the very next sentence walks the claim back for non-disjoint clusters (the neutron example needs an extra step, sigma_i^{-1} = sigma_i - h). So the generalisation is not verbatim even within the block's own paragraph.",
         "notes": "STRUCTURAL / math-adjacent, not edited. Proposed: \"The same reduction applies to any closed braid whose word factors into disjoint or commuting generator clusters; non-disjoint clusters need one extra step ...\". Separate item: \"The axiomatic derivation makes the construction independent of any representation-theoretic parameterisation\" is a strong unqualified claim, but it is the parent proposition's actual content and the proof does avoid representation theory, so it stands."
+      },
+      {
+        "field_hash": {
+          "md": "f403c0f28381",
+          "ts": "62732c115c0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:21:06.000Z",
+        "reviewed_sha": "68afb3937bd3967c774042bf93043970374eab6b",
+        "evidence": "Fixed: 'transcribes verbatim to any closed braid' replaced by 'the same reduction applies to a closed braid ...', with the non-disjoint case stated as needing an extra step."
       }
     ],
     "trap-nonspeakable": [
@@ -1767,6 +2005,23 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "\"the canonical atomic-braid representative of the proton's GB-filtration normal form\" is a four-modifier chain but is one phrase in the block.",
         "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "f403c0f28381",
+          "ts": "62732c115c0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:21:06.000Z",
+        "reviewed_sha": "68afb3937bd3967c774042bf93043970374eab6b",
+        "evidence": "Edited block re-read in full; no trap-nonspeakable construction."
       }
     ],
     "wall-base-ring-minimal": [

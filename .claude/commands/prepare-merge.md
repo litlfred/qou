@@ -704,11 +704,10 @@ doing this step. You can fire off the review requests while the build runs.
   applies the branch's structured commits to `main` as a linear
   sequence. Do not restate the policy here; read rule 8.
   - `rebase` (**default**) — keeps every commit, no merge commit
-  - `merge` — only for a sub-merge of already-merged sibling branches,
-    where the merge commit is a useful boundary marker
-  - `squash` — **never** without explicit per-PR permission
-    ("squash this one" / "squash OK"). Treat it as destructive: do not
-    infer it from "merge", "ship", "land", or any generic verb.
+  - `merge` — when GitHub refuses the rebase because the branch has
+    `main` merged into it, or for a sub-merge of already-merged sibling
+    branches
+  - `squash` — **never**.
 
 ## Failure handling
 

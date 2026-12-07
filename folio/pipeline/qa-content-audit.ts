@@ -90,7 +90,9 @@ export function scanBlock(md: string, opts: { title?: string; intro?: boolean })
   prose(md).forEach((raw, i) => {
     const line = i + 1;
     for (const m of raw.matchAll(NOT_PROVED_RE)) hits.push({ cls: "Q2", sub: "not-proved-here", line, text: m[0] });
-    for (const { sub, re } of TIER_RES) for (const m of raw.matchAll(re)) hits.push({ cls: "Q3", sub, line, text: m[0] });
+    // a link target (`](speculative-open-problems:conj:…)`, `](#sec:surreal-speculative)`) names a paper or an anchor, not a tier
+    const tierText = raw.replace(/\]\([^)]*\)/g, "]()");
+    for (const { sub, re } of TIER_RES) for (const m of tierText.matchAll(re)) hits.push({ cls: "Q3", sub, line, text: m[0] });
     for (const { sub, re } of AUDIT_RES) for (const m of raw.matchAll(re)) hits.push({ cls: "Q4", sub, line, text: m[0] });
   });
   if (opts.intro) {
