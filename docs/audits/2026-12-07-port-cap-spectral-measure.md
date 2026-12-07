@@ -23,6 +23,7 @@ Peter–Weyl for `O_q(SL₂)` (Stanley; Klimyk–Schmüdgen 1997, ch. 4); Haar s
 | T4 independent ends | **Proved.** Independent placements give the product `c_u · c_v` | `joint_of_independent` |
 | T5 structural count | **Holds.** 50–89 % of FCC edges have unequal caps for A ≥ 8 (table below) | probe `edge_rule_probe.py` |
 | T6 spectral reduction | **Proved.** With the corpus Rayleigh product shape, the class holds iff the per-strand weight `x` equals `q⁻¹`; `ℳ₁` is injective on `[0,1)`, so no other argument gives the same pair weight | `linearSpectralMeasure_iff_step_weight`, `linearSpectralMeasure_rayleigh_iff` |
+| T6b Dirac dichotomy | **Proved.** The corpus Dirac operator `𝒟 = q⁻¹∇_H + ∇_V` (`dirac_split`) fixes both candidates: one first-order step per strand gives `x = q⁻¹` and the class; one Laplacian (`𝒟²`) step gives `x = q⁻²` and the class fails for every `q > 1` | `linearSpectralMeasure_of_dirac_step`, `not_linearSpectralMeasure_of_laplacian_step` |
 | T7 Haar state | **Outcome C.** The Haar moments `h((βγ)^k) = (−q)^k/[k+1]_{q²}` are not geometric for any unit `q`, so the Haar state supplies no per-generator weight; T6's premise is not derived from it | `haarMoment_not_geometric` |
 
 Files: `QOU/Nuclear/ThreeStrandPortCapDerivation.lean`, `QOU/Nuclear/LinearSpectralMeasureReduction.lean`.
@@ -54,7 +55,11 @@ Edge sums on the production FCC clusters (exact caps, edges only; not binding, n
 allows.
 
 **Spectral measure.** The conjecture is now exactly one scalar premise: one strand step weighs `q⁻¹`. The
-Haar state does not supply it. Two routes remain: (i) the KMS reading of the Rayleigh loop-current twist
+corpus Dirac operator supplies `q⁻¹` per first-order step and `q⁻²` per Laplacian step (pointer from the
+mass-tower thread: `DiracHorizontalVerticalWeights.dirac_split`, used with ρ = q⁻¹ in
+`FilteredLocality.observation_mass`), so the open question is only whether a strand applies `𝒟` or `𝒟²`.
+Note the Rayleigh current is a second-order quantity (I², stiffness), which leans toward `𝒟²`; that is a
+reading, not a proof. The Haar state does not supply the weight. Further routes: (i) the KMS reading of the Rayleigh loop-current twist
 `D(u)` at `u = q` (a mode with `k` steps carries `u^{−k}`), (ii) the tension with `conj:coulomb-cell-fibre-steps`
 (two meridian steps per unknot would give `q⁻²`), already recorded in the 2026-12-04 conjecture tests. The
 large-`k` ratio of the Haar moments is `−q⁻¹` per `ζ = βγ` (two generators) in the Woronowicz convention; which

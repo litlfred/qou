@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity
 import QOU.Nuclear.ProductionBindingHypotheses
 import QOU.Nuclear.NuclearBindingConjectures
 import CompactQuantumMetrics.HaarMomentKernel
@@ -27,7 +28,11 @@ strictly increasing on `[0, 1)` (`spectralMultiplierM1_strictMono`), it is injec
   `LinearSpectralMeasure ↔ x = q⁻¹`   (`linearSpectralMeasure_iff_step_weight`).
 
 The whole conjecture is the one premise "one strand step weighs `q⁻¹`"; no other argument in
-`[0, 1)` gives the same pair weight.
+`[0, 1)` gives the same pair weight. The corpus Dirac operator `𝒟 = q⁻¹∇_H + ∇_V` fixes both
+candidate weights: one first-order step weighs `q⁻¹` (class holds,
+`linearSpectralMeasure_of_dirac_step`), one Laplacian (`𝒟²`) step weighs `q⁻²` (class fails,
+`not_linearSpectralMeasure_of_laplacian_step`). What remains is which operator one strand
+applies.
 
 ## T7: the Haar state does not supply a per-generator weight
 
@@ -97,6 +102,34 @@ theorem linearSpectralMeasure_rayleigh_iff {q me b1 x I0 Rsep Rjoin : K} (hq : 1
     LinearSpectralMeasure K q me b1
         (spectralScaledBinding I0 (q * spectralMultiplierM1 x) Rsep Rjoin) ↔ x = q⁻¹ :=
   linearSpectralMeasure_iff_step_weight hq hx0 hx1 hme hb1 (pairWeight_of_rayleigh hI hR)
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- **Dirac reading: one first-order step per strand derives the class.** The corpus Dirac operator
+weighs each horizontal step by `q⁻¹` (`QOU.Core.DiracHorizontalVerticalWeights.dirac_split`). If
+one strand is one such step, `x = q⁻¹` and the class holds. -/
+theorem linearSpectralMeasure_of_dirac_step {q me b1 pairWeight : K}
+    (hpw : pairWeight = me * (q * spectralMultiplierM1 q⁻¹) * b1) :
+    LinearSpectralMeasure K q me b1 pairWeight :=
+  ⟨hpw⟩
+
+/-- **Laplacian reading: one second-order step per strand refutes the class.** In `𝒟²` the
+horizontal weight squares to `q⁻²` (`squared_weights`). If one strand is one Laplacian step,
+`x = q⁻²` and the class fails for every `q > 1`. -/
+theorem not_linearSpectralMeasure_of_laplacian_step {q me b1 pairWeight : K} (hq : 1 < q)
+    (hme : me ≠ 0) (hb1 : b1 ≠ 0)
+    (hpw : pairWeight = me * (q * spectralMultiplierM1 (q⁻¹ ^ 2)) * b1) :
+    ¬ LinearSpectralMeasure K q me b1 pairWeight := by
+  have hq0 : 0 < q := lt_trans zero_lt_one hq
+  have hi0 : 0 < q⁻¹ := inv_pos.mpr hq0
+  have hi1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have hs0 : 0 ≤ q⁻¹ ^ 2 := by positivity
+  have hs1 : q⁻¹ ^ 2 < 1 := by nlinarith
+  rw [linearSpectralMeasure_iff_step_weight hq hs0 hs1 hme hb1 hpw]
+  intro h
+  have : q⁻¹ * (q⁻¹ - 1) = 0 := by linear_combination h
+  rcases mul_eq_zero.mp this with h0 | h1
+  · exact absurd h0 (ne_of_gt hi0)
+  · exact absurd (sub_eq_zero.mp h1) (ne_of_lt hi1)
 
 end Reduction
 
