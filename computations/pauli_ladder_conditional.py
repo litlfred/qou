@@ -229,6 +229,21 @@ def main() -> int:
         "U1_MeV": s(pair["U1_MeV"], 20), "P_MeV": s(p_pair, 20),
     })
     wb.add_data("composite_qbeta", qbeta)
+    # Conditional comparison columns (additive; no production number changes): ladder spacing scaled by the FCC
+    # coordination factor. Values are read from the committed probe, not recomputed here.
+    # Lean class QOU.Nuclear.SymmetryContentIdentities.CoordinationStiffnessReading (no instance); scope (a);
+    # the same improvement is reached by decoy suppression factors (decoy percentile recorded), so it is NOT evidence for the reading.
+    coord = HERE / "probes/symmetry_strategy_d0/coordination_ladder_result.json"
+    if coord.exists():
+        cj = json.loads(coord.read_text())
+        wb.add_data("coordination_conditional", {
+            "conjecture": "coordination-stiffness reading (strategy file qou-8d6i, Prop 6)",
+            "lean_class": "QOU.Nuclear.SymmetryContentIdentities.CoordinationStiffnessReading",
+            "derived_part": "sq_sum_le_weighted, weighted_equality (SymmetryContentIdentities.lean)",
+            "readings": ["stiffness of a site proportional to z_i/12", "charge relaxes (Kron reduction)", "ladder spacing times F(A)"],
+            "status": "Conditional comparison column; nothing in production changed; decoy-matched",
+            "columns": {k: cj[k] for k in ("radius", "radius*F_harm", "radius*F_arith")},
+            "null_range": cj["null_range"]})
     wb.add_assertion("a_kin_is_eps_F_over_3", computed=s(a_kin, 12), expected=s(eps_f / 3, 12),
                      tolerance="0", source="sym_energy_even with d = 8 eps_F/(3A)")
     wb.add_assertion("binding_set_is_production_set", computed=str(len(keys)),

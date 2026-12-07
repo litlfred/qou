@@ -11,7 +11,7 @@ from qou_substrate.constants import q_at
 mp.mp.dps = 40
 q = mp.mpf(str(q_at()))
 me = mp.mpf("0.51099895069")
-Qc = mp.mpf("0.78233341")
+Qc = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
 mpi = mp.mpf("139.57039")
 alpha = 1/mp.mpf("137.035999177")
 h = q - 1/q
