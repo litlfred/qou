@@ -1,13 +1,13 @@
 ---
 # qou-mtx9
 title: the chi bottleneck is the Geck-Pfeiffer reduction, it scales with WORD LENGTH, and a batched entry point already exists unused in 9 producers
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T07:11:37Z
-updated_at: 2026-11-29T10:24:54Z
+updated_at: 2026-12-07T02:45:00Z
 parent: qou-5vkl
 ---
 
@@ -303,3 +303,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
 
 Still tractable with existing tools: today 7 files call the batched `chi_lambdas_via_gp` and 26 call the per-shape path. Add `pyhecke.support_split.factored_trace` (2026-12-06): a word whose generator support has a gap splits into shorter-strand runs before any GP reduction, which also shortens the word length that drives the cliff. Pairs with qou-za3q (row cap: 7 shapes, not 77).
+
+## 2026-12-07 — claimed (thread "Batch the chi computations")
+Claimed by branch `claude/project-thread-v9j24d`, session https://claude.ai/code/session_01Qmmkt7QwJrEfnNh2Tyq6iX. Task (owner card "Do all of these" on the bean scan): move per-shape `chi_q_via_gp` callers to the batched `chi_lambdas_via_gp`, with `support_split` and the row cap only where exact. Pass criterion, preregistered before code: byte-identical committed outputs.
