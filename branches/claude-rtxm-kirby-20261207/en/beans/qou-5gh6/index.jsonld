@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5gh6",
+  "dcterms:title": "GAP: my own qou-ynff guard over-claims — 'n-tetrahedron knot has degree-n trace field' is false (Whitehead, Borromean)",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-18T21:12:11Z",
+  "dcterms:modified": "2026-08-18T21:38:31Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5gh6--gap-my-own-qou-ynff-guard-over-claims-n-tetrahedro.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-29hy",
+  "dcterms:title": "law-of-sines Lean module has no lean.ref: QOU.Knot.IdealTetLawOfSines uncited corpus-wide",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T16:32:33Z",
+  "dcterms:modified": "2026-08-25T18:29:53Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-29hy--law-of-sines-lean-module-has-no-leanref-qouknotide.md"
+  },
+  "dcterms:description": "## Measured 2026-08-25 (fresh container, corrects my own earlier claim)\n\nI previously reported the law of sines as \"genuinely uncovered — nothing on main\ncites norm_eq_sin_div_sin\". **That was wrong on the content half.** Measured:\n\n- `mass-theory/ideal-tetrahedron-relabelling-invariance.md:32` carries a whole\n  `## The law of sines` section, and its `.ts:11` `defines: [\"law-of-sines\"]`.\n- `mass-theory/kummer-bloch-wigner-identity.md:18` states the identity\n  `‖z‖ = sin θ₂ / sin θ₃` and explains its role in the radial argument.\n\nSo the law of sines HAS paper presence. Authoring a new block for it would\nduplicate existing prose — do not.\n\n**The real gap is narrower and is purely wiring.** `grep -rn IdealTetLawOfSines\ncontent/ --include=*.ts --include=*.md` returns **zero**: the proved module\n`content/quantum-observable-universe/lean/QOU/Knot/IdealTetLawOfSines.lean`\n(9 theorems incl. `norm_eq_sin_div_sin` at :118) is cited by no `lean.ref`\nanywhere in `content/`.\n\n**Why it is not a one-liner.** `lean.ref` is singular. The two blocks that\ndiscuss the law of sines already point their refs at their own claims\n(`QOU.MathlibExt.IdealTetrahedron.volume_rotate` and\n`QOU.Knot.KummerRadial.kummer`), and neither should be repointed — those are\nthe claims those blocks actually make. Wiring `norm_eq_sin_div_sin` therefore\nneeds an authoring decision: give it its own `lemma` block, or leave the module\nas a support lemma reached through `KummerRadial`.\n\nBeing a standalone library `.lean` with no `.qa.json` sidecar, it is invisible\nto every per-block checker — nothing but an agent will notice it drift.\n\n\n## RESOLVED 2026-08-25 — support-lemma disposition (owner call)\n\nOwner chose \"support lemma\": no new content block. Verified the premise\nrather than assuming it — `KummerRadial.lean:41` imports the module and its\ndocstring names `log_sin_sub_log_sin` as the mechanism.\n\nEnforcement added instead of a block: all 9 declarations pinned in\n`scripts/lean-axiom-guard.py`, measured by `#print axioms` against a\nlean-direct build of the 3-module cone. All return\n`[propext, Classical.choice, Quot.sound]` — zero `sorryAx`.\n`--filter IdealTet` green.\n\nFull guard still rc=2 on missing/stale `QOU.Mathlib*` oleans — pre-existing\n`qou-agrd`, stash-proved identical with and without these entries.\n\nNote for the next agent: the lean-direct oleans built here (3 modules) were\nNOT seeded to a `lake-cache/*` addon branch. Doing so would save the ~40s\nrebuild; skipped as out of scope."
+}

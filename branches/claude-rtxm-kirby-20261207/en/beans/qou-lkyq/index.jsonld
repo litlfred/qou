@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lkyq",
+  "dcterms:title": "Deuteron-wall alien resummation: higher Stokes S_m / fluctuations Phi_m beyond m=1",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T15:06:53Z",
+  "dcterms:modified": "2026-07-13T15:51:56Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-d5je/",
+    "dcterms:identifier": "qou-d5je",
+    "dcterms:title": "Session: c_k leverage — resummation + H4 rung + w(q) bridge + q* + registry pass"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lkyq--deuteron-wall-alien-resummation-higher-stokes-s-m.md"
+  },
+  "dcterms:description": "superseded: full-transseries negative (see 2026-07-13 audit)"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qcz4",
+  "dcterms:title": "Probe: q-Collatz divergence half — forward-orbit boundedness from Skein seeds",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-07-24T15:48:40Z",
+  "dcterms:modified": "2026-07-24T16:25:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qcz1/",
+    "dcterms:identifier": "qcz1",
+    "dcterms:title": "Session: q-Collatz status — content-bearing class, no-cycles re-scope, cycle census"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qcz4--task-divergence-boundedness-probe.md"
+  },
+  "dcterms:description": "The hard half. Reuse exact Laurent arithmetic (computations/qcollatz_cycle_census.py):\niterate C_q forward from many positive Skein seeds (P with P(-1) ∈ {0,-1}), track\na valuation/degree measure, test whether every orbit descends to the 2-cycle.\nEmit a witness. Negative-outcome-friendly: either finds a divergent/rogue orbit\n(major) or accumulates descent evidence with the v_[2]>=2 contact statistic.\n\nDONE: forward-orbit probe (6045 seeds). KEY FINDING: domain {P(-1)∈{0,-1}} NOT forward-invariant — 6042/6045 escape (most in 1 step); 0 divergent, 0 rogue. Conjecture cone must be domain-stable (no classical analog). Encoded pos_domain_stable field in QCollatz.lean + narrative note + witness. Also qcz5 resolved: owner chose content-bearing template."
+}

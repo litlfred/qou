@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a8rj",
+  "dcterms:title": "Intake: library/arxiv-1108.5286v3/1108.5286v3.pdf (Solleveld, Hochschild homology of affine Hecke algebras) — references.ts entry + sm-uploads-style registry row + targeted read: which trace functionals on H(R,q) exist (HH0), relevance to per-pair EM trace channel + Markov trace uniqueness",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T15:18:09Z",
+  "dcterms:modified": "2026-11-24T13:50:40Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a8rj--intake-uploads11085286v3pdf-solleveld-hochschild-h.md"
+  },
+  "dcterms:description": "Closed post-merge: landed on origin/main in PR #9344 (0ab6f377e99)."
+}

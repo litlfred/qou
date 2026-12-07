@@ -1,0 +1,2105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEFINE ϑ_K: the channel has no definition for it, only a docstring phrase (qou-8vt2)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8vt2",
+  "dcterms:title": "DEFINE ϑ_K: the channel has no definition for it, only a docstring phrase",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:critical",
+  "dcterms:created": "2026-08-08T00:00:00Z",
+  "dcterms:modified": "2026-11-28T21:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8vt2--define-theta-k-the-channel-has-no-definition-only-a.md"
+  },
+  "dcterms:description": "Successor to `qou-5nzf` (settled, PR #4513). That bean asked whether the T5\nchannel's `u` is the substrate-matched Murakami meridian. The answer is **no**,\nand the reason reframes the whole ϑ arc:\n\n> **`SDeformedVolumeChannel.u` is a free class field.** Zero instances exist in\n> the corpus; the class's only axiom is `S_eq`. `channelFree`\n> (`QOU/QBeta/ChannelMeridianIdentification.lean`, sorry-free) proves the class\n> is inhabited for *any* `u`. The words \"log meridian holonomy\" in its docstring\n> are a **phrase, not a definition** — nothing in the corpus constrains `u`.\n\nSo `ϑ_K = Im(u(q₀))` names a component of an unconstrained function. Every\nreading tested against it was being compared to a quantity that had no\ndefinition to be right or wrong about. That is why nine readings across four\nSDP probes all missed, and why the scale filter (ϑ is `O(ln q₀)`, logarithmic)\nwas the only thing that ever bit: it is a property of the *shape* `ln²q₀ − ϑ²`,\nnot of any defined `ϑ`.\n\n## THE TASK\n\nState a definition of `ϑ_K` — i.e. pin `u` — from an object that is itself\nderived, then check it. Not \"find a geometric quantity of about the right\nsize\": that is the search this replaces.\n\n## WHAT IS ALREADY EXCLUDED (do not re-run)\n\n* **`u` = the substrate-matched Murakami meridian.** Excluded three ways, all\n  Lean-proved sorry-free in `ChannelMeridianIdentification.lean`:\n  its real part is `N·t`, so the T5 hypothesis `hRe : Re u = ln q₀` forces the\n  degenerate colour `N = 1` (`color_eq_one_of_re_eq_log`); boost dominance then\n  forces `k = 0` hence `ϑ = 0` (`winding_eq_zero_of_boost_dominated`); and\n  `ϑ = 0` at both anchors admits no sign flip\n  (`no_sign_flip_of_theta_zero`), contradicting the measured `S_μ > 0 > S_p`.\n  Scope (a) — the Murakami theorem and the T5 assembly each stand; only their\n  conjunction is excluded.\n\n* **Any ratio-shaped candidate.** `AfreeThetaConstraint.ratio_attained` proves\n  a witness `A` exists for every `y > 1`, so ratio-shaped candidates are\n  unfalsifiable. `exists_angle_assignment` proves more anchors never help:\n  `n` anchors give `n` equations in `n+1` unknowns for every `n`.\n\n## THE CONSTRAINT ANY CANDIDATE MUST MEET\n\n`hRe` is **not free either** — it is undischarged, and its only cited\njustification (`meridian_holonomy_boost`) does not exist. So a candidate `u`\nowes **two** things, not one: the imaginary part `ϑ_K`, *and* an actual\nderivation of `Re u(q₀) = ln q₀` — or an honest replacement for the T5 shape if\nits real part is something else. Pinning only `Im u` and inheriting `hRe` on the\nstrength of a docstring repeats the error this bean exists to correct.\n\n## GUARD\n\nA `u` obtained by inverting the anchors is a **fit** and is already covered by\n`ratio_attained`. It may be labelled a candidate; it may not be wired as\ncanonical, and it does not close this bean.\n\n---\n\n# ATTACK VECTORS — the canonical-derivation walk (2026-08-08)\n\nWalked the chain slowly, asking at each step: does `theta_K` appear here?\n\n## Where it pops out: NOWHERE ON THE CHAIN\n\n    q_0 -> C categorical action -> Yekutieli non-abelian Stokes -> H_n(q) Hecke\n       -> Wedderburn (lambda |- n) -> Frobenius tr_M = sum_lambda y_lambda chi_lambda\n       -> confinement SDP -> canonical T_w -> Archimedean functor at q_0 -> MeV\n\n`theta_K` appears at **no step of this chain**. What the chain produces, at the\nFrobenius/SDP step, is the CATEGORICAL complex observable of\n`conj:binding-qbeta-complex-volume`:\n\n    frakV_cat(K) = E_0 * tr_M((Pi_free - 1) o M)  in  C,\n    Re frakV_cat = binding,   Im frakV_cat = Q_beta.\n\n`theta_K` lives somewhere else entirely: in `SDeformedVolumeChannel`, as\n`Im u(q_0)`, feeding the GEOMETRIC Neumann-Zagier object\n\n    V_41(u) = Vol(4_1) + a_2 * u^2,   a_2 = i*sqrt3/4  (purely imaginary),\n    Im V_41(u) = kappa * (Re^2 u - Im^2 u),   kappa = sqrt3/4 = |a_2|.\n\n## What it intervenes between\n\n**`u` is not a step in a chain — it is the CROSS-LINK BETWEEN TWO CHAINS.**\n\n    upstream    q_0, the substrate modulus        (algebraic / Hecke-Wedderburn side,\n                                                   the H^1(Bring) datum, CAL-2 pin)\n        |\n        |  u : R -> C          <-- THE BRIDGE. theta_K = Im of it.\n        v\n    downstream  frakV_geo(u) = Vol + i*CS         (hyperbolic geometry / NZ side,\n                                                   character variety of K)\n\nIt is the ONLY place the algebraic substrate and the hyperbolic geometry touch.\nThat is exactly why it has no definition: `conj:binding-qbeta-complex-volume`\nNAMES the bridge (it asserts frakV_cat is \"the QOU analogue of\" the NZ complex\nvolume) without CONSTRUCTING it. The channel class then carries the bridge as a\nfree field. Naming an analogy is not defining a map.\n\n## AV1 (highest value, cheap, possibly decisive) — the glyph collision\n\n**`frakV` denotes TWO DIFFERENT OBJECTS** and the channel does not say which:\n\n  * `frakV_cat` = E_0 tr_M((Pi_free-1) o M)   — categorical, Im = Q_beta\n  * `frakV_geo` = V_41(u) = Vol + a_2 u^2     — geometric, Im = CS\n\n`DeltaLambdaT5Assembly` picks the geometric one (`hV : ch.V = V_41`). But\n`SDeformedVolumeChannel.S_eq` is stated abstractly as `S = A_omega * (V (u q0)).im`,\nand the conjecture it cites defines frakV categorically. The two readings give\nDIFFERENT equations:\n\n    geometric   S = A_omega * kappa * (ln^2 q0 - theta^2)     <- theta appears\n    categorical S = A_omega * Im frakV_cat = A_omega * Q_beta <- NO THETA AT ALL\n\nIf the categorical reading is the intended one, **theta_K is a notation artifact\nand the entire nine-reading search was chasing a glyph collision.**\n\nDECISIVE TEST, cheap: is `S_K / Q_beta(K)` the same constant (= A_omega) across\nboth anchors? Needs the per-knot Q_beta(K) = Im frakV_cat(K), which the\ncategorical side can compute. This is the single highest-value check on this bean.\n\n## AV2 (STRUCTURAL, and it follows from work already landed) — the anchors sit at u = 0\n\nPR #4513 + #4725 proved both anchors sit at the REGULAR IDEAL CELL (m004 = 2\nregular ideal tetrahedra; L6a4 = regular ideal octahedron), i.e. at the COMPLETE\nhyperbolic structure. In Neumann-Zagier coordinates the complete structure is\n`u = 0` — and `V_41(0) = Vol(4_1)` is real, so `Im V_41(0) = 0`.\n\n    => if `u` were the geometric deformation of the ANCHOR'S OWN structure,\n       then u = 0, hence S = A_omega * Im V_41(0) = 0,\n       CONTRADICTING the measured S_muon = +0.00968 and S_proton = -0.03946.\n\nSo **the channel's `u` is NOT the anchor's own geometric deformation parameter.**\nThis is a second exclusion, independent of #4513's Murakami-meridian one, and it\ncomes for free from the angle-structure work. It is one line to Lean-prove\n(`imV_41` at 0) and should be.\n\nBetween AV2 and #4513's result, the \"geometric reading\" is now boxed in hard: u\nis neither the substrate-matched Murakami meridian NOR the anchor's own NZ\ndeformation. Enumerate what is left before proposing anything new.\n\n## AV3 — derive BOTH parts of u, not just Im\n\n`Re u = ln q0` is the T5 hypothesis `hRe`, and it is UNDISCHARGED with a phantom\ncitation (#4513). A candidate that pins only `Im u` and inherits `hRe` on a\ndocstring's word repeats the exact error #4513 corrected. The bridge owes both\ncomponents.\n\nNote the tension AV2 sharpens: the complete structure has `u = 0`, so `Re u = 0`,\nbut `hRe` demands `Re u = ln q0 != 0`. Any construction must say which structure\nits `u` deforms, and that structure is NOT the complete one.\n\n## AV4 — the cusp modulus already ties theta to geometry\n\n`kappa = sqrt3/4 = |a_2|` is the magnitude of the purely-imaginary leading NZ\ncoefficient, i.e. a GEOMETRIC datum (cusp shape), not fitted. And\n`signflip_forces_diagonal_cross` proves the measured sign flip forces `u` to\ncross the diagonal `|Re u| = |Im u|`. That is a hard, A_omega-free constraint on\nthe bridge that any candidate must satisfy: **the two anchors lie on opposite\nsides of |Re u| = |Im u|.** Use it as an up-front filter, the way the scale\nfilter was used.\n\n## GUARD (unchanged)\n\nA `u` obtained by inverting the anchors is a fit, is covered by\n`ratio_attained`, and does not close this bean. Per `qou-qmnb`, any candidate\nmust yield theta ABSOLUTELY, per knot — not as a ratio.\n\n---\n\n# AV1 RESOLVED — NEGATIVE. And the corpus already had the answer. (2026-08-08)\n\n**AV1's premise was WRONG, and I nearly re-derived an established result.**\nRecording it in full because the failure mode is the one this bean exists to\npolice, and it caught me.\n\n## There is no glyph collision\n\n`conj:binding-qbeta-complex-volume` §\"The S channel through Phi_b\" states it\noutright:\n\n> \"the conjecture's decay side takes the concrete form\n>  `S(q_0) = Im frakV(u(q_0))`: the Chern-Simons part of the **deformed**\n>  complex volume at the substrate deformation u(q_0). The deformed volume\n>  itself is a theorem for 4_1 and explicitly computable via Neumann-Zagier\"\n\nSo the corpus PROSE already commits the S-channel `frakV` to the GEOMETRIC NZ\nobject. The ambiguity I posited exists only in the Lean class field (`V : C -> C`\nis unconstrained, per this bean's headline finding), not in the conjecture. The\n\"categorical reading gives no theta\" alternative is not live.\n\n## What is actually true, and was already in the corpus\n\n`S` is not an abstract leak. It is\n\n    S_leak(q_0) := c_3(q_0) + Vol(4_1)\n\n— the **bar-odd residual of the Q_beta c_3 coefficient** after removing the\nbar-even amphichiral `-Vol(4_1)` face. `QOU/QBeta/SLeakZeroCrossing.lean`\nalready carries the exact table:\n\n    | anchor | c_3          | S_leak = c_3 + Vol(4_1) |\n    | muon   | -2.02020024  | +0.00968298             |\n    | proton | -2.06934258  | -0.03945936             |\n\nI recomputed both from `S - Vol(4_1)` and got exactly these, then found the file.\nThat is a corpus-grep miss on my part: the identity was Lean-side the whole time,\nand `SLeakZeroCrossing` even carries an explicit notation-collision guard warning\nagainst conflating this `S` with `SRigidity.S = Q_beta/E_0`.\n\n## AV5 (supersedes AV1) — theta_K and c_3 ARE THE SAME OPEN QUESTION\n\nUnder `S = c_3 + Vol(4_1)` and `S = A_omega * kappa * (ln^2 q_0 - theta^2)`,\n\n    **theta_K is an affine reparametrisation of c_3.**\n\n\"Derive theta_K\" and \"derive c_3\" are one question. And the two arcs have been\nrunning on SEPARATE bean/doc trails without citing each other — which is why\nthis bean was posed as if theta were a fresh unknown. It is not: the c_3 arc is\nsubstantially further along and carries structure this bean should inherit\nbefore proposing anything new:\n\n  * `docs/audits/2026-05-31-qbeta-ck-truncation-order-canonical-framing.md`\n    — the CANONICAL framing. AGENTS.md says read it before any c_3 decision.\n  * The 6-entry flip-flop history in `docs/coordination/1ppq-qbeta.md`.\n  * AGENTS.md's own numbers corroborate the identification: it states c_3\n    \"swings up to 3.47% at m_p-pin q_0\". My computed proton deviation from -2 is\n    3.467%. Same quantity.\n  * `docs/audits/2026-06-03-l2-closure-habiro-3-q-25-universal-template.md`\n    reports **c_3 = -2.069348 vs target -2.069343, 2.65 ppm** at proton-pinned\n    q_0. If that holds up it is far closer to a c_3 closure than anything the\n    theta arc produced in nine readings.\n  * AGENTS.md names the intended permanent fix: the **Q_beta Habiro element**\n    (parallel to alpha_EM's `[2]_q(1 - h^2 alpha)`).\n\n## THE ACTIONABLE REORIENTATION\n\nStop searching for theta. **Read the c_3 arc first**, and specifically:\n\n  1. Check whether the 2.65 ppm Habiro-template c_3 result is live or was\n     retracted (the c_3 arc has a documented flip-flop history — do NOT assume).\n  2. If live, push it through `theta^2 = ln^2 q_0 - (c_3 + Vol(4_1))/(A_omega*kappa)`\n     and see what theta it implies — that would be a DERIVED theta, from the c_3\n     side, not an anchor inversion.\n  3. Carry this bean's exclusions across as filters on any such theta: it must\n     put the anchors on opposite sides of |Re u| = |Im u|\n     (`CompleteStructureExclusion.opposite_sides_of_diagonal`), and must not be\n     the anchor's own NZ deformation (`u_ne_zero_of_S_ne_zero`) nor the\n     substrate-matched Murakami meridian (`ChannelMeridianIdentification`).\n\n## Lesson recorded\n\nThis bean's own headline is \"theta_K has no definition\". That remains true of the\nLean class. But the QUESTION it names was already posed, better, elsewhere. The\ncorpus-grep checklist (AGENTS.md) is meant to catch exactly this and I ran it\nagainst \"theta\", not against \"S\" or \"c_3\". Grep the OBJECT's aliases, not the\nsymbol you happen to be holding.\n\n---\n\n# LITERATURE CHECK DONE — NZ 1985 read; AV2's premise is SOURCED (2026-08-08)\n\nThe owner uploaded the papers (commit abb217cb / c055a0f5). Read\n`library/1-s20-0040938385900047-main/1-s2.0-0040938385900047-main.pdf` = Neumann-Zagier, \"Volumes of\nhyperbolic three-manifolds\", Topology 24 (1985) 307-332. Three results, all from\n§1:\n\n## 1. `u = 0 <=> complete structure` — CONFIRMED, and it is an IFF\n\n    \"Let u_i = 1/2 log(lambda(m_i)) where m_i is the chosen meridian at the i-th\n     cusp. Since lambda(m_i) = 1 for the complete hyperbolic structure on M, we\n     may choose the branch of logarithm so (u_1,...,u_h) = 0 for this structure.\"\n\n    \"The hyperbolic structure M_u is complete at the i-th end of M (i.e. this end\n     is still a true cusp) IF AND ONLY IF u_i = 0.\"\n\nSo `CompleteStructureExclusion`'s premise is NOT an inference from\n`V_41(0) = Vol(4_1)` being real — it is NZ's definition, and the iff is stronger\nthan the exclusion needs. The exclusion stands, now sourced.\n\n## 2. The half-factor sharpens AV3\n\n`u = 1/2 log lambda(m)`, so the T5 hypothesis `hRe : Re u = ln q_0` is the\ncondition **|lambda(meridian)| = q_0^2**, NOT `= q_0`. Any candidate bridge owes\nthat factor of 2. Nothing in the corpus states it; a candidate that pins\n`|lambda(m)| = q_0` would be off by a square and would look like a near-miss.\n\n## 3. Two corroborations of surrounding machinery\n\n  * NZ prove the cusp shape `tau_i(u)` is an EVEN function of each `u_i` — the\n    source of the corpus's `no_cubic_rung` and `no_odd_rung`\n    (`QOU/Knot/NeumannZagierParity.lean`). Those are faithful. (An earlier draft\n    of this line cited `V_41_even`; no such declaration exists anywhere in the\n    corpus — see the verification section at the end of this bean.)\n  * `u` is a local coordinate valid only \"in a neighborhood of 0 in C^h\", and\n    deformations are parametrized `2^h : 1`. That is exactly why the Murakami\n    substrate-matched meridian at `|u| >= 2*pi` is off the controlled\n    neighbourhood, independently confirming `FigureEightDeformedMeridianWinding`.\n\n## NOT checked\n\nNZ Theorem 1A/1B (`Vol(M_u) = Vol(M) - (1/2) sum L_i(u) + eps(u)`, `eps = O(|u|^4)`)\nvs the corpus's quadratic `V_41(u) = Vol + a_2 u^2`. These are consistent in\nprinciple — NZ's statement is about the REAL volume, the corpus's `a_2` is purely\nimaginary so it contributes to CS — but the exact relation between NZ's potential\nand the corpus's complex-volume Taylor coefficient was NOT verified. If a\ncandidate leans on `a_2`, verify that first. The OCR also mangled the displayed\nformulae in Theorem 1A, so the constants there were not readable.\n\n---\n\n# THE c₃ ARC CHECKED — 2.65 ppm is NOT live, and the arc hands ϑ a hard filter (2026-08-08)\n\nRan the reorientation this bean recommended. Both halves answered.\n\n## 1. The 2.65 ppm Habiro result is FALSIFIED, not live\n\nThe bean said \"check whether it is live or was retracted; the c_3 arc has a\nflip-flop history — do NOT assume.\" Correct caution: it was falsified **the next\nday**. `docs/coordination/ck-dk-canonical-registry.md` §c_3 records:\n\n  c_3 | EMPIRICAL — near-match, **REFUTED as real-q fibre element**\n      | 2.65 ppm (`[3]_q/25` at proton **ONLY**)\n      | cross-anchor: **NO** — swings −2.88% to muon; `dc_3/dq ≈ 4.6e6`\n      | falsification: `2026-06-04-c3-habiro-3rung-crossanchor-rigidity-falsification.md`\n\nThe 06-03 audit that reported 2.65 ppm itself says the `[3]_q/25` factor is\n\"empirically discovered, not predicted\". It is a single-anchor fit. Registry also\nnotes a B1 re-run with the canonical GGM V₃ = −7.693 gives **0 assembly hits in\n180 candidates** — the old near-misses were artifacts of a wrong V₃.\n\n**So there is no closer-to-closure c_3 result to inherit.** The real-q family is\ndead on both sides.\n\n## 2. But the c_3 arc's OBSTRUCTION transfers to ϑ, and it is a strong filter\n\n`dc_3/dq ≈ 4.6e6` was the thing that killed the real-q c_3 family (\"impossible\nfor smooth real f\"). Via `S_leak = c_3 + Vol(4_1)` and\n`S = A_ω·κ·(ln²q_0 − ϑ²)`, it lands directly on ϑ:\n\n    anchors apart          1.28e-8   (11.54 ppb — the muon/proton PINS)\n    dS/dq = dc_3/dq        3.84e6    (recomputed; registry quotes ~4.6e6)\n    dϑ/dq                  −2.5e7 (muon)   −7.3e6 (proton)\n    smooth geometric qty   d(ln q_0)/dq = 0.90  — O(1)\n\nSeven orders of magnitude. **Lean-proved sorry-free** in\n`QOU/QBeta/ThetaLipschitzObstruction.lean`, as a Lipschitz bound needing no\ndifferentiability:\n\n    |S₁ − S₂| ≤ A·κ·( |L₁ − L₂| + K·|Δq|·(|ϑ₁| + |ϑ₂|) )\n\nwith the numeric bite bracketed: every `K ≤ 1e7` is EXCLUDED, `K = 1.1e7` clears.\nSo the forced Lipschitz constant is in `[1e7, 1.1e7]`.\n\n## 3. THIS IS A NEW UP-FRONT FILTER — use it like the scale filter\n\nThe scale filter (ϑ is `O(ln q_0) ≈ 0.1`) prunes by MAGNITUDE and excluded 8 of 9\nreadings before measuring. This one prunes by DERIVATIVE and is **orthogonal**:\nit kills candidates the scale filter passes. Any ϑ of the right size that also\nvaries smoothly in q_0 is dead, whatever its value.\n\nApply it first, alongside the two exclusions already on main:\n  * `opposite_sides_of_diagonal` — anchors on opposite sides of |Re u| = |Im u|\n  * `u_ne_zero_of_S_ne_zero` — u is not the anchor's own NZ deformation\n  * `ChannelMeridianIdentification` — u is not the substrate-matched Murakami meridian\n  * **NEW: `ThetaLipschitzObstruction`** — ϑ is not Lipschitz-in-q_0 below ~1e7\n\n## 4. Where that leaves the bean\n\nThe live reading is AGENTS.md's fibre-vs-observable distinction: c_3 (hence ϑ) is\n**not a real function of q_0 at all**. Each anchor is a different archimedean\nevaluation of one fibre-level object. So:\n\n  ✗ do NOT look for a real formula ϑ(q_0) — the Lipschitz result now makes that\n    a proved exclusion for the ϑ side too, not just a c_3 heuristic\n  ✓ DO look for a fibre-level element whose evaluation at each anchor gives that\n    anchor's ϑ\n\nThat is the same conclusion the c_3 arc reached, now inherited rather than\nrediscovered — which was the point of noticing the two arcs are one question.\n\n## Correction recorded\n\nA first draft of the Lean asserted `K = 1e7` would clear the bound. It does not —\nthe threshold is `1.07e7`. The guess was wrong by that factor and `norm_num`\ncaught it; the file now brackets the threshold rather than asserting one side.\n\n---\n\n# FILTER VERIFICATION — all four exclusions confirmed Lean-backed (2026-08-10)\n\nThis bean's pruning strategy is its most reusable output: a later agent is meant\nto inherit four exclusions as settled and not re-run them. That only works if\nthey are real, so they were checked against `origin/main` @ 69fb34e4 rather than\ntaken from this bean's own prose.\n\n## The four filter files — all clean\n\n| file | lines | real sorries | axioms |\n|---|---|---|---|\n| `QBeta/ThetaLipschitzObstruction.lean` | 195 | **0** | 0 |\n| `QBeta/CompleteStructureExclusion.lean` | 166 | **0** | 0 |\n| `QBeta/ChannelMeridianIdentification.lean` | 195 | **0** | 0 |\n| `QBeta/SLeakZeroCrossing.lean` | 147 | **0** | 0 |\n\n(\"real sorries\" = `\\bsorry\\b` occurrences minus the phrase *\"sorry-free\"*, which\notherwise inflates the count — the trap that made `SeminormalBaseExists` look\nsorry-bearing under `qou-2ryn`.)\n\n## Declaration-level check — 10 of 11 cited names resolve\n\nEvery filter lemma this bean tells a successor to apply exists:\n\n    ✓ opposite_sides_of_diagonal          CompleteStructureExclusion:145\n    ✓ u_ne_zero_of_S_ne_zero              CompleteStructureExclusion:117\n    ✓ color_eq_one_of_re_eq_log           ChannelMeridianIdentification:109\n    ✓ winding_eq_zero_of_boost_dominated  ChannelMeridianIdentification:136\n    ✓ no_sign_flip_of_theta_zero          ChannelMeridianIdentification:173\n    ✓ channelFree                         ChannelMeridianIdentification:86\n    ✓ ratio_attained                      AfreeThetaConstraint:107\n    ✓ exists_angle_assignment             AfreeThetaConstraint:156\n    ✓ signflip_forces_diagonal_cross      Knot/FigureEightComplexVolume:204\n    ✓ no_cubic_rung                       Knot/NeumannZagierParity:86\n    ✗ V_41_even                           DOES NOT EXIST\n\n## The one defect: this bean carried its own phantom citation\n\n`V_41_even` appears nowhere in the corpus — the sole occurrence was this bean's\nown line 300. The *substance* is fine and lives under different names:\n`no_cubic_rung` (coeff 3 = 0) and `no_odd_rung` (every odd coefficient vanishes),\nboth sorry-free over a generic `[CommRing R] [NoZeroDivisors R] [NeZero (2:R)]`\n— correct §7c hygiene, no gratuitous `ℝ`. The citation is now corrected in place.\n\nWorth naming plainly: this is the same defect class the bean itself polices two\nsections earlier, where it faults `hRe` for resting on `meridian_holonomy_boost`,\n\"which does not exist\". A bean that catches a phantom citation can carry one.\n\n## `meridian_holonomy_boost` — the bean's claim is right, and already recorded\n\nConfirmed absent, and the corpus does not merely lack it, it *documents* the\nabsence in two docstrings:\n\n  * `ChannelMeridianIdentification.lean:40` — \"...to a lemma\n    `meridian_holonomy_boost`, which does not [exist]\"\n  * `DeltaLambdaT5Assembly.lean:27` — \"an earlier version of this docstring\n    attributed it to a lemma `meridian_holonomy_boost`; no such [lemma]\"\n\nSo AV3's premise (`hRe` is undischarged with a phantom citation) is sound and\nindependently corroborated on main.\n\n## The Lipschitz result is exemplary, and its self-correction is in the file\n\n`ThetaLipschitzObstruction.lean` brackets the threshold rather than asserting one\nside of it — `bound_excludes_K_1e7` and `bound_clears_K_1p1e7` are both proved,\npinning the forced constant to `[1e7, 1.1e7]`. The file records its own wrong\nguess in a docstring: *\"a draft asserted `K = 1e7` would clear. It does not — the\nthreshold is ≈ 1.07e7, and the guess was wrong.\"* It also carries the explicit\n**scope (a)** label per AGENTS.md's refutation-scoping rule, so it excludes\n\"Lipschitz-with-moderate-constant ϑ\", not \"any ϑ\".\n\n## What this changes about the bean's state\n\nNothing about the open question. ϑ_K still has no definition; the fibre-level\nroute recommended in §\"THE ACTIONABLE REORIENTATION\" is still the live one, and\nthis pass produced **no** progress toward it. What changed is only that the four\nfilters can now be inherited on evidence instead of on assertion — which is what\nsaves the next agent the nine-reading search this bean was opened to stop.\n\nStatus stays `todo`.\n\n---\n\n# THE FIBRE-LEVEL ROUTE — what theory exists to derive from (2026-08-10)\n\nAnswering the owner's question directly: *what theory do we have to derive a\nfibre-level element with?* Surveyed the corpus rather than reasoning from\nmemory. The answer is that **almost the whole apparatus exists and is proved;\nexactly one object is missing, and it is a better-placed object than ϑ_K.**\n\n## What exists, verified\n\n**The fibre home.** `def:habiro-ring`, `def:z-habiro-ring`,\n`def:qz-bicompletion` — the cyclotomic completion `ℤ[q,q⁻¹]^` where an element\ncan have different archimedean evaluations at each anchor. This is the formal\nhome AGENTS.md's fibre-vs-observable table demands.\n\n**The engine.** `prop:q-beta-c-k-recursion-from-habiro-q-difference` states the\nimplication we need: if `F(qξ) = R(q,ξ)·F(ξ)` has depth `d`, then\n\n    c_{k+1} = Σ_{j=1..d} a_j(q₀)·c_{k+1-j},   a_j ∈ ℚ(q₀) extracted from R.\n\n**The engine's lower half is PROVED, sorry-free, over a generic ring.**\n`QOU/BraidKnot/QBetaPreArchHeatDepthOneKernel.lean` (0 real sorries, 0 axioms,\n`{R : Type*} [CommRing R]` — correct §7c, no gratuitous `ℝ`):\n\n    jackson_fixed_shift_kernel          the fixed q-shift kernel\n    heat_mode_depth_one_kernel          each heat mode is depth-1 Jackson\n    two_mode_depth_two_composition      two depth-1s compose to depth-2\n    heat_two_mode_composition           …for the heat modes specifically\n\nSo \"the q-difference equation derives from the depth-1 Jackson equations of each\nmode\" is not a hope — the mode-level and two-mode composition steps are theorems.\nKernel-side constraints additionally live in\n`QOU/BraidKnot/QBetaCKRecursionKernelConstraints.lean`.\n\n**Free filters on any candidate kernel**, all already in the corpus:\n  * bar-parity law — `a_j = e_j({r_λ})`, `r_λ = (q−1)μ_λ` bar-odd, so `a_j`\n    alternates bar-parity;\n  * cyclotomic self-reciprocality `Φ_n(1/q)·q^{φ(n)} = Φ_n(q)` ⇒ period-3 closure;\n  * `prop:q-beta-q-eq-one-shadow-gate` + the machine-checked rule that\n    `parity: exactly-odd` with a nonzero q=1 shadow is impossible\n    (`fixed_eval_two_mul_kills_bar_odd`);\n  * the proved seed `c₂ = −1` (Taylor-exact);\n  * the worked precedent AGENTS.md points at: `prop:alpha-em-habiro-bar-involution`,\n    i.e. `[2]_q(1 − h²α)`.\n\n## The one missing object — and why its placement matters\n\nThe author's own status note on the recursion prop is explicit:\n\n> \"the compute scaffold demonstrates two toy kernels (depth-1 geometric, depth-2\n> **underdetermined-from-seeds-alone**). The categorical `F(q)` construction\n> remains the **open keystone** for the 1 ppQ target.\"\n\nSo `c₂ = −1` does not close even a depth-2 recursion; the `a_j` are needed, hence\nthe per-mode rates `μ_λ(q)` and the mode set `Λ` (which fixes `d = |Λ|`).\n\n**Why this is a materially better position than the geometric route.** This bean\nalready established that `ϑ_K` \"appears at **no step** of the canonical chain\" —\nit is a cross-link *between* two chains, which is precisely why it has no\ndefinition and why nine readings had nothing to be right or wrong about.\n\n`μ_λ` is not like that. It is a **Hecke/Wedderburn spectral quantity — squarely\nON the chain**, at the step that already produces `y_λ`, `χ_λ`, `d_λ`:\n\n    … → H_n(q) Hecke → Wedderburn (λ ⊢ n) → Frobenius tr_M = Σ_λ y_λ χ_λ → …\n\nSo the fibre route converts *\"undefined off-chain bridge\"* into *\"not-yet-extracted\non-chain spectrum\"*. That is the whole gain, and it is why this route deserves the\nnext session rather than another ϑ search.\n\n## Concrete next step (formalize-first order)\n\n1. **Derive `μ_λ(q)`** as the q-heat-kernel rates over the Wedderburn blocks,\n   from the Hecke module structure — not from the anchors.\n2. `a_j = e_j({(q−1)μ_λ})` is then **forced**, and `d = |Λ|`.\n3. **Filter before any numerics**, using the already-proved constraints above:\n   the derived `a_j` must alternate bar-parity, must respect the q=1 shadow gate,\n   and must satisfy period-3 closure. Any of these kills a wrong `μ_λ` for free —\n   the formalize-first pruning AGENTS.md §3.3 asks for.\n4. Only then evaluate at both anchors and compare to `c₃`, carrying this bean's\n   ϑ-side filters across via `ϑ² = ln²q₀ − (c₃ + Vol(4₁))/(A_ω·κ)`.\n\n**Guard, unchanged and it applies here too:** a `μ_λ` fitted to reproduce the\nmeasured `c₃` is a fit, is covered by `ratio_attained`, and closes nothing. The\nLipschitz obstruction already forbids a smooth real `ϑ(q₀)`, so a `μ_λ` that is a\nsmooth real function of `q₀` inherits that exclusion — check it early.\n\n## Defect found while surveying\n\n`prop:q-beta-c-k-recursion-from-habiro-q-difference` carries\n`lean: { ref: \"qou:QOU.QBeta.CKRecursion.CKRecursion\", validation: \"not_checked\" }`.\n**No such declaration exists.** The only occurrence of that name is a *comment*\nin `QBetaPerBlockChiClosedForms.lean:1108` describing it as a \"Sibling on main\n(2026-06-03)\". The real, verifiable Lean is the two files named above. So the\nnote's \"working recursion engine\" is not checkable at the cited ref — the\nmanifest's own `not_checked` is the honest flag, and the ref should be repointed\nto what exists. Not fixed here: repointing a `lean.ref` is a content change and\nthis is a beans-only pass.\n\nStatus stays `todo`. No derivation attempted; this records the route and its\none keystone.\n\n---\n\n# μ_λ FIRST FILTER — the parity law forces a half-integer power, and prunes the\n# obvious candidate (2026-08-10)\n\nFormalize-first pass on the keystone identified above, per AGENTS.md §3.3: find\nthe invariant that prunes the class **before** running any search. One was\navailable for free, from the recursion prop's own asserted law. No anchor input,\nno numerics.\n\n## The derivation\n\n`prop:q-beta-c-k-recursion-from-habiro-q-difference` asserts two things:\n\n  (i)  the rates `r_λ = (q−1)·μ_λ` are **bar-odd**;\n  (ii) `a_j = e_j({r_λ})` **alternates bar-parity**.\n\nNote first that `(q−1)` is *not itself* bar-odd: under `q ↦ 1/q` it goes to\n`−(q−1)/q`, i.e. it is bar-anti-homogeneous of weight −1. So (i) is a constraint\non `μ_λ`, and solving it gives\n\n    **μ_λ(1/q) = q · μ_λ(q)**\n\nFor a pure power `μ = q^a` this forces `−a = 1 + a`, i.e. **a = −1/2**. The\ngeneral solution is\n\n    **μ_λ(q) = q^{−1/2} · g_λ(q),  with g_λ bar-even.**\n\nVerified symbolically (sympy) on `g ∈ {1, q+q⁻¹, [3]_q}` — all bar-even, all\nsatisfy the μ-law and make `r_λ` exactly bar-odd — and falsified on `g = q`,\nwhich is not bar-even.\n\n## Claim (ii) is what forces the strict reading\n\nThere is a weaker reading in which `μ_λ` is merely bar-even and `r_λ` is\n\"bar-odd up to weight\". The two readings are distinguished by (ii), and the test\nis decisive:\n\n| reading | `a_j` behaviour under bar | matches claim (ii)? |\n|---|---|---|\n| **strict**: `μ = q^{−1/2}·(bar-even)` | `a_j(1/q) = (−1)^j a_j(q)` — clean | **yes**, j = 1,2,3 |\n| weak: `μ` bar-even | `a_j(1/q) = (−1)^j q^{−j} a_j(q)` | no — carries `q^{−j}` |\n\nSo the block's own clean-alternation claim **commits it to the strict reading**,\nhence to the half-integer power.\n\n## Consequence, and a fork the corpus should resolve\n\nStrictly read, the per-mode rates live in `ℤ[q^{±1/2}]`, **not** `ℤ[q^{±1}]`.\nThat is in real tension with AGENTS.md §7a, which fixes the Hecke convention as\neigenvalues `(q, −q⁻¹)` — integer powers — and names Kauffman's\n`(q^{1/2}, −q^{−1/2})` as the *wrong* convention for this corpus.\n\nTwo honest resolutions, and they give **different** filters, so this is a fork\nrather than a detail:\n\n  (a) the rates genuinely carry `q^{−1/2}` — the framing/Kauffman normalisation\n      enters at the heat-kernel level even though the Hecke generators do not\n      need it. Then every candidate `μ_λ` must be built in `ℤ[q^{±1/2}]`.\n  (b) \"bar-odd\" in (i) is loose and the clean alternation in (ii) is the\n      misstatement. Then `μ_λ` is bar-even and the alternation carries `q^{−j}`.\n\nAs written the block asserts both (i) and (ii), and only (a) makes both true.\nNot silently picking one: this is flagged for the owner. Per\n§\"Conditional-proved ≠ premise-established\", everything below is **conditional on\n(a)**, which the corpus asserts and has *not* proved.\n\n## The prune — and it hits the obvious candidate\n\nThe natural first guess for an on-chain `μ_λ` is the `C₂` / Jucys–Murphy block\nscalar: `C₂ = Σ_k X_k²` acts on block λ as `contentSqSum λ · 1`. It is exactly\nthe object PR #4876's residual item 4 names, and it is squarely on the chain.\n\nIt is **excluded**, conditional on (a): `contentSqSum` is\n`(μ : YoungDiagram) : ℤ` (`QOU/BraidKnot/JucysMurphy.lean:175`) — a plain\ninteger, entirely `q`-independent. A constant is bar-even, which is the *weak*\nreading, so it cannot make `r_λ` bar-odd and breaks (ii).\n\n**Scope: (a)-conditional, not structural.** The invariant used is the corpus's\nasserted parity law, not a Lean theorem. If the owner resolves the fork toward\n(b), this prune dissolves and `contentSqSum` returns as a live candidate. Stated\nthat way deliberately — this bean exists because nine readings were tested\nagainst an undefined target, and a prune resting on an unproved premise must\nwear that premise.\n\n## What a surviving candidate looks like\n\n`μ_λ(q) = q^{−1/2} · g_λ(q)` with `g_λ` bar-even. Bar-even objects already on the\nchain: `[n]_q` (verified bar-even), the Wenzl/Hoefsmit q-dimensions `d_λ(q)`, and\nsums of squares of `[content]_q` (bar-even, being a sum of squares of bar-even\nterms). So the shape to try first is the **q-deformed** content-square sum,\n\n    μ_λ(q) = q^{−1/2} · Σ_{c ∈ λ} [cellContent c]_q²,\n\nwhich is the minimal q-deformation of the excluded candidate that satisfies the\nforced law. That is a *prediction of shape*, not a fit — no anchor was used to\nobtain it.\n\n## Guard, restated\n\nIf this shape is then tuned to reproduce the measured `c₃`, it becomes a fit and\ncloses nothing. The next step is to **derive** `μ_λ` from the q-heat-kernel\nconstruction and check whether it lands in this class — not to select within the\nclass by matching.\n\nStatus stays `todo`.\n\n---\n\n# OWNER RULING + the q-content convention is now FORCED (2026-08-10)\n\n## 🟧 Owner ruling: the heat-kernel rates MAY live in ℤ[q^{±1/2}]\n\nAsked and answered. The fork left open by the previous section resolves to **(a)**:\nhalf-integer powers of `q` are permitted for the per-mode rates, notwithstanding\nAGENTS.md §7a fixing the Hecke *generator* eigenvalues at `(q, −q⁻¹)`. §7a governs\nthe generators; it does not forbid `q^{1/2}` in the heat-kernel layer.\n\nConsequences, no longer conditional on the fork:\n\n  * `μ_λ(1/q) = q·μ_λ(q)`, i.e. **μ_λ = q^{−1/2}·g_λ(q) with g_λ bar-even** — stands.\n  * The `contentSqSum` prune stands: `contentSqSum : YoungDiagram → ℤ` is\n    q-independent, hence bar-even, hence the weak reading; it cannot make `r_λ`\n    bar-odd.\n\n## Which q-content convention can supply `g_λ`? — measured\n\nThe corpus already has a q-deformation of cell content, and it is **`q^{cellContent}`**:\n\n    QOU/MathlibExt/WenzlSchurElement.lean:78     a * (1 - X * Q ^ (cellContent i j))\n    QOU/BraidKnot/QSchurWeightsGeneral.lean:54   weight λ = weight μ * q ^ cellContent i j / …\n    QOU/HeckeAlgebra/JonesMarkovWenzl.lean:220   q ^ ((n : ℝ) * (cellContent λ i j : ℝ))\n\n(The corpus's `jucysMurphy` at `JucysMurphy.lean:123` is over\n`MonoidAlgebra k (Equiv.Perm (Fin n))` — the **classical S_n** element. That is\n*why* `contentSqSum` is q-independent, and it is consistent with the prune.)\n\nTested both candidate conventions for bar-evenness, symbolically, over\nλ ∈ {(1),(2),(1,1),(2,1),(3),(1³),(2,2),(3,1),(2,1,1)}:\n\n| convention | bar-even? |\n|---|---|\n| `Σ_{c∈λ} q^c` — the corpus's | **only when λ is self-conjugate** |\n| `Σ_{c∈λ} [c]_q²` — bracket form | **bar-even for every λ** |\n\nThe reason is structural, not numerical: the content multisets of `λ` and `λ'`\nare negatives of one another, so `Σ q^c` is bar-invariant exactly on the\ntranspose-fixed partitions. `[c]_q = (q^c − q^{−c})/(q − q⁻¹)` is bar-even for\nevery `c`, so any sum of its even powers is bar-even unconditionally.\n\n## The self-conjugate branch is REFUTED — scope (b), structural\n\nThat left a genuinely interesting possibility: keep the corpus's `q^c`\nconvention and let the parity law **select** the mode set, restricting `Λ` to\nself-conjugate λ. It even resonates with AGENTS.md §7b (Type B folding; \"stable\nmatter = fixed points of the folded crystal\").\n\nIt is false, and cheaply:\n\n| n | partitions | self-conjugate |\n|---|---|---|\n| 1 | 1 | 1 |\n| **2** | **2** | **0** |\n| 3 | 3 | 1 |\n| 4 | 5 | 1 |\n| 8 | 22 | 2 |\n\n**`n = 2` admits no self-conjugate partition at all** — `(2)` and `(1,1)` are\neach other's transpose. A mode set restricted to self-conjugate λ is therefore\n*empty* at n = 2, making `Z_q ≡ 0` and the depth `|Λ| = 0`: no recursion, no\n`c_k`, nothing. This is a **scope (b) structural exclusion** — an orbit-count\nbound, which AGENTS.md accepts as justifying (b) — not merely a bad fit.\n\n## Conclusion: the bracket form is forced\n\nGiven (i)+(ii), the owner's ℤ[q^{±1/2}] ruling, and non-emptiness of `Λ` at\nn = 2, the per-mode rates **cannot** use the corpus's `q^{cellContent}`\nconvention. They must be built from **bar-even q-brackets**. The minimal\ncandidate in the forced class is\n\n    **μ_λ(q) = q^{−1/2} · Σ_{c ∈ λ} [cellContent c]_q²**\n\n— the bracket-form q-deformation of the (excluded) classical `contentSqSum`.\n\nReached with **no anchor input and no numerics against `c₃`**: purely from the\nasserted parity law, the owner's ruling, and a partition count. That is the\nformalize-first narrowing §3.3 asks for.\n\n**Residual scope.** This narrows the *form*; it does not derive `μ_λ`. Two things\nare still open and must not be conflated with the above:\n  1. the actual q-heat-kernel generator whose block eigenvalue `μ_λ` *is* — the\n     candidate above is shape-forced, not constructed;\n  2. whether `[c]_q` or some other bar-even bracket (e.g. `[c]_q` vs `[2c]_q`,\n     or a `q^{−1/2}`-twisted variant) is the right one — the parity law fixes\n     bar-evenness, not the specific bracket.\n\n**Guard.** Selecting among bar-even brackets by matching the measured `c₃` would\nbe a fit and closes nothing. The next step is to construct the generator and read\n`μ_λ` off it, then check it lands in this class.\n\nStatus stays `todo`.\n\n---\n\n# THE GENERATOR IS BLOCKED ON MISSING INFRA — and the bracket ambiguity collapses\n# (2026-08-10)\n\nWent to construct the q-heat-kernel generator whose block eigenvalue is `μ_λ`.\nTwo results: the construction is blocked, but not on research — and the \"which\nbracket\" ambiguity flagged in the previous section is smaller than stated.\n\n## 1. There is no q-deformed central element in the corpus\n\nSearched the whole Hecke + Schur–Weyl tree, including the `SW-1..SW-9` work that\nlanded today (`QOU/SchurWeyl/{HeckeAlgebra,HoefsmitRep,YoungTableaux}.lean`,\n`QOU/HeckeAlgebra/{Common,Demazure,Formal,Hoefsmit,JonesMarkovWenzl,MarkovTrace}.lean`):\n\n    q-deformed Casimir / central element / Jucys–Murphy family:  NONE\n\nThe corpus's only Jucys–Murphy is `JucysMurphy.lean:123`, over\n`MonoidAlgebra k (Equiv.Perm (Fin n))` — the **classical S_n** family. That is\nboth why `contentSqSum` is q-independent (hence pruned) and why `μ_λ` cannot be\nread off anything currently in the tree.\n\n**So the generator is blocked on infrastructure, not on open mathematics.** What\nis missing is the q-JM family `L_1 … L_n ∈ H_n(q)` and its seminormal\neigenvalues — standard, citable material (Dipper–James; Murphy; Ram), and the\n`SW-4` Hoefsmit seminormal reps that just landed are the natural substrate to\nbuild it on. That is a well-posed formalisation task, not a research gap, and it\nshould be filed as such rather than left inside this bean.\n\n## 2. The bar-symmetrised JM sum is the principled generator\n\nIn `H_n(q)` the JM element `L_k` acts on the seminormal basis with eigenvalue\n`q^{2c}`, `c` the content of the cell holding `k` (standard convention — **not**\ncurrently stated anywhere in this corpus, so it must be cited when built).\n\nA single `L_k` is **not** bar-even. Its bar-symmetrisation is:\n\n    L_k + L_k⁻¹   ↦   q^{2c} + q^{−2c}          — the *cosh* form.\n\nThis is the first thing that **selects** a bracket rather than merely permitting\none, and it selects on a corpus-internal principle: the bar-even ↔ `cosh` /\nbar-odd ↔ `sinh` dictionary AGENTS.md already uses for the meson scale (`m_π`,\nbar-even cosh) against `Q_β` (bar-odd sinh). Bar-symmetrising the canonical\ncentral family is the natural way to land in the bar-even class the parity law\ndemands.\n\n## 3. The two bar-even candidates are the SAME object — identity\n\nThe previous section listed `Σ_c [c]_q²` and left \"which bracket\" open. It is\nnarrower than that. Per cell,\n\n    q^{2c} + q^{−2c} = (q − q⁻¹)² · [c]_q² + 2\n\n(immediate: `(q^c − q^{−c})² = q^{2c} − 2 + q^{−2c}`, and\n`[c]_q = (q^c − q^{−c})/(q − q⁻¹)`). Summing over the `n` cells of λ:\n\n    **Σ_{c∈λ} (q^{2c} + q^{−2c}) = (q − q⁻¹)² · Σ_{c∈λ} [c]_q² + 2n**\n\nVerified symbolically per-cell, and numerically on λ = (2), (2,1), (3,1) where\nthe residuals are exactly 4, 6, 8 = 2n.\n\nConsequence: the two candidates differ by a **bar-even scalar** `(q − q⁻¹)²` and\na **λ-independent** additive `2n`. The scalar is absorbed into normalisation; the\nadditive shift moves every rate equally, which in the heat trace\n`Z_q = Σ_λ d_λ exp_q(−μ_λ t)` is an overall factor, not a change to the relative\nspectrum. **So the bracket choice is not a real degree of freedom** — it is a\nnormalisation convention. One line of Lean.\n\n## Net position\n\n  * forced: `μ_λ = q^{−1/2}·g_λ`, `g_λ` bar-even  (owner ruling + parity law)\n  * forced: `g_λ` is *not* the corpus's `Σ q^{c}`  (bar-even only on\n    self-conjugate λ; refuted structurally at n = 2)\n  * now also: the two natural bar-even `g_λ` coincide up to bar-even scale and a\n    λ-independent shift, so no choice remains to be made there\n  * still missing: the q-JM family in `H_n(q)` — **infrastructure**, and the one\n    thing standing between this and a derived `μ_λ`\n\n**Guard.** Everything above is shape and structure. None of it evaluates `c₃`, and\nfixing the normalisation by matching the measured `c₃` would convert the whole\nchain into a fit.\n\nStatus stays `todo`.\n\n---\n\n# PARITY-SCOPE FINDING — the bar-parity law holds exactly for 2×2-box partitions\n# (2026-08-22, claude/mu-lambda-heat-kernel-2026-08-12)\n\n## The test\n\nThe content-Casimir formula `μ_λ = ℏ_q² · Σ [c]_q[c+1]_q` was tested numerically\n(270 partitions, n=2..12, 50 dps) and symbolically (SymPy) for the bar-parity\nproperty `μ_λ(1/q) = q · μ_λ(q)`.\n\n## Result\n\nThe parity law holds **exactly** for partitions fitting in a **2×2 box**\n(equivalently: max |cell content| ≤ 1). These are: (2), (1,1), (2,1), (2,2).\n\nSymbolic proof for (2): `μ_{(2)}(1/q) / μ_{(2)}(q) = q` identically (SymPy,\nexact rational simplification). The single contributing cell has content 1; the\nproduct `[1]_q · [2]_q = 1 + q` transforms as `(1+1/q) = (1+q)/q`, and\n`ℏ_{1/q}² / ℏ_q² = q²`, giving ratio = q.\n\nFor non-2×2 partitions the ratio is a q-dependent rational function ≠ q:\n\n    μ_{(3)}(1/q)/μ_{(3)}(q) = (2q² + q + 1) / (q³ + q² + 2q) ≈ 0.949\n    μ_{(1³)}(1/q)/μ_{(1³)}(q) ≈ 2.076\n\n## Interpretation\n\nThe parity law from `prop:q-beta-c-k-recursion-from-habiro-q-difference` is\n**correct but scoped**: it applies to the **SU_q(2)-relevant representations**\n(partitions with at most 2 rows and 2 columns), not to arbitrary λ ∈ Ŝ_n. This\naligns with:\n\n  - the QOU framework operating on SU_q(2) (rank 2)\n  - the formalized Hoefsmit cases being exactly λ = (2,1) and (2,2)\n  - the q-beta recursion involving only low-N modes (N ≤ 4)\n\nThe content-Casimir formula is **not excluded** by the parity law within its\napplicable scope. The earlier exclusion of `contentSqSum` (q-independent Σc²)\nremains valid — it is excluded for a different reason (bar-even, not the right\nbar-weight).\n\n## Consequence for the \"normalisation convention\" finding above\n\nThe claim that `Σ [c]_q²` and `Σ (q^{2c} + q^{-2c})` differ only by a bar-even\nscalar + constant remains true and useful. The parity-scope result says that\nthe strict-reading constraint (`μ = q^{-1/2} · g_λ`, `g_λ` bar-even) is a valid\nfilter only on 2×2-box partitions. For broader λ, the content-Casimir has a\nricher bar-transformation that depends on the cell-content multiset.\n\n**Guard.** This is a structural finding (exact symbolic identity + exhaustive\nnumerical verification), not a fit. No anchor input used.\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: OPEN.** Still open: u is a free class field. Add that the sign-flip antecedent of two of its four filters is not established by data (sign_flip_resolved=False). Also, the Lipschitz filter is convention-C-conditional and is the extractor's 1/u³ amplification (see qou-4kr1). Its theorems hold; whether they apply is open.\n\nEvidence: The exclusions it relies on are sorry-free (real-sorry scan = 0): ChannelMeridianIdentification, CompleteStructureExclusion, ThetaLipschitzObstruction (folio/.../lean/QOU/QBeta/). The c3 arc check (2.65 ppm falsified) is consistent with ck-dk registry. Caveat: `no_sign_flip_of_theta_zero` and `opposite_sides_of_diagonal` take the anchor signs as hypotheses, and witness `sign_flip_resolved=False`. ThetaLipschitzObstruction's bite uses the swing, which is resolved but convention-C.\n\nStatus: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.\n\n## 2026-11-17 — Round 53 formalization & probe witness (PR #8245, status: in-progress)\n\n- [x] PR #8245 (`dea5885f0b662330ff1d63757512b50427bbc370`): formalized `harmonic_sign_flip_forces_diagonal_straddle` and `murakami_colour_boost_forces_n_eq_one` in `QOU/QBeta/ThetaKChannelC3BarParityAndHabiroRigidity.lean` (`0 sorry`, `0 axiom`, `0 vacuity`), backed by 80-dps witness `round53-thetak-c3-barparity-habiro-fermat-fivetwo.witness.json`.\n- [ ] Awaiting Merge Manager integration and owner review (kept `in-progress` per no-unilateral-closure policy).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8245, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-08-08: \"beans(qou-8vt2): AV1 resolved NEGATIVE — no glyph collision, and theta_K IS c_3\"). The work may be partly or fully done. Read the bean before you close it.\n\n## 2026-11-27 — fibre route: the infrastructure blocker is gone; μ_λ derived (PR #9736)\n\nThe \"net position\" above said the one thing missing was the q-JM family and its block eigenvalue. Both are on main: `qJM`, `barSymJMSum` (central), and `barSymJMSum_block_eigenvalue_of_pos` (`HeckeTemperleyLieb/QJucysMurphyEigen.lean`, all λ ⊢ N ≥ 1, generic q).\n\nPR [#9736](https://github.com/litlfred/qou/pull/9736) adds `HeckeTemperleyLieb/QHeatKernelRate.lean` (sorry-free, standard axioms, lean-verify green):\n* `g_λ(q) = Σ_c (q^c − q^{−c})²` is the block eigenvalue of the central element `Θ − 2N` (`heatRate_block`), so g_λ is derived, not chosen;\n* `g_λ` is bar-even for **every** λ (`cellBracketSqSum_inv`);\n* `μ_λ := q^{−1/2} g_λ` satisfies `μ_λ(1/q) = q·μ_λ(q)` for **every** λ (`heatRate_bar`). The 2026-08-22 \"2×2-box only\" scope belonged to the `ℏ_q² Σ[c][c+1]` form, not to the Hecke-derived form;\n* over ℝ, `g_λ = 0` iff all contents are 0 (`cellBracketSqSum_eq_zero_iff`), so the shift 2N is pinned by \"vacuum has zero rate\".\n\nStill open (unchanged guard: no anchor matching): the mode set Λ (hence d = |Λ| and a_j = e_j({(q−1)μ_λ})), then c₃, then ϑ_K via the AV5 reparametrisation. ϑ_K is **still undefined**. Status unchanged.\n\n## 2026-11-27 (later) — mode set Λ: rates are blind to conjugation (PR #9751). #9736 merged.\n\n* Lean `HeckeTemperleyLieb/QHeatKernelModeSet.lean` (sorry-free): g_{λᵀ} = g_λ, so conjugate partitions share μ_λ, and the q-difference depth |Λ| (= number of distinct rates in Z_q(t) = Σ_λ d_λ exp_q(−μ_λ t)) is at most the number of partitions up to conjugation.\n* Probe `qbeta_thetak_mode_set_depth_probe.py` (exact): for n ≤ 7 the bound is attained, |Λ| = 1,1,2,3,4,6,8. The first collision is at n = 8 (|Λ| = 10 < 12). At n = 3 the depth is 2.\n* Still open: whether Λ = all of Irr H_n(q) (the proposition's wording; not derived), which n, then the a_j, c₃ and ϑ_K. No anchor input. Status unchanged.\n\n* (same PR, 2nd commit) `QHeatKernelRecursion.lean`: r_λ = (q−1)μ_λ is exactly bar-odd, so a_j(1/q) = (−1)^j a_j(q) for any mode set. The prop's \"up to q^j twist\" and \"μ_λ bar-even\" hypotheses are both discharged. Probe: n = 3 gives a₁ = (t²−1)³(t²+1)²(t⁸+5t⁴+1)/t⁹ and a₂ = 2(t²−1)⁶(t²+1)⁴(t⁸+3t⁴+1)/t¹⁴, with t = q^{1/2}. Carl chose to keep n general (card, 2026-11-27).\n\n## 2026-11-27 — c₃(q) from the recursion: determined from c₂ alone ONLY at depth 1\n\nThe recursion c_{k+1} = Σ_{j≤d} a_j c_{k+1−j} needs d seeds, and the ladder supplies only c₂ = −1 (structural). So:\n* n = 2 (depth 1, one rate g_(2) = (q−q⁻¹)²): c₃(q) = a₁·c₂ = −(q−1)³(q+1)²/q^{5/2}, fully derived, no anchor. It vanishes at q = 1. That is recorded but not interpreted as a shadow-gate pass.\n* n ≥ 3: c₃ = a₁c₂ + a₂c₁ + …, which needs |Λ_n| − 1 further seeds (c₁, c₀, …) that the k ≥ 2 ladder does not define. This quantifies the earlier \"underdetermined from seeds alone\" note.\nϑ_K would then follow by AV5, ϑ² = ln²q − (c₃ + Vol(4₁))/(A_ω κ). That step needs A_ω κ and Vol(4₁) (Transcendental/), and it is not taken here.\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10145 (`39ddd9f8470d08cefc3e267c7412832b92f3afa4`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-8vt2/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-8vt2</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-critical">priority: critical</span>
+  </div>
+  <h1>DEFINE ϑ_K: the channel has no definition for it, only a docstring phrase</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-08T00:00:00Z">2026-08-08 00:00 UTC</time></span>
+      <span>Updated <time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8vt2--define-theta-k-the-channel-has-no-definition-only-a.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-8vt2--define-theta-k-the-channel-has-no-definition-only-a.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-8vt2</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>critical</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-08T00:00:00Z">2026-08-08 00:00 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Successor to <a href="../qou-5nzf/"><code>qou-5nzf</code></a> (settled, <a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a>). That bean asked whether the T5
+channel's <code>u</code> is the substrate-matched Murakami meridian. The answer is <strong>no</strong>,
+and the reason reframes the whole ϑ arc:</p>
+<blockquote>
+<p><strong><code>SDeformedVolumeChannel.u</code> is a free class field.</strong> Zero instances exist in
+the corpus; the class's only axiom is <code>S_eq</code>. <code>channelFree</code>
+(<code>QOU/QBeta/ChannelMeridianIdentification.lean</code>, sorry-free) proves the class
+is inhabited for <em>any</em> <code>u</code>. The words "log meridian holonomy" in its docstring
+are a <strong>phrase, not a definition</strong> — nothing in the corpus constrains <code>u</code>.</p>
+</blockquote>
+<p>So <code>ϑ_K = Im(u(q₀))</code> names a component of an unconstrained function. Every
+reading tested against it was being compared to a quantity that had no
+definition to be right or wrong about. That is why nine readings across four
+SDP probes all missed, and why the scale filter (ϑ is <code>O(ln q₀)</code>, logarithmic)
+was the only thing that ever bit: it is a property of the <em>shape</em> <code>ln²q₀ − ϑ²</code>,
+not of any defined <code>ϑ</code>.</p>
+<h2>THE TASK</h2>
+<p>State a definition of <code>ϑ_K</code> — i.e. pin <code>u</code> — from an object that is itself
+derived, then check it. Not "find a geometric quantity of about the right
+size": that is the search this replaces.</p>
+<h2>WHAT IS ALREADY EXCLUDED (do not re-run)</h2>
+<ul>
+<li>
+<p><strong><code>u</code> = the substrate-matched Murakami meridian.</strong> Excluded three ways, all
+Lean-proved sorry-free in <code>ChannelMeridianIdentification.lean</code>:
+its real part is <code>N·t</code>, so the T5 hypothesis <code>hRe : Re u = ln q₀</code> forces the
+degenerate colour <code>N = 1</code> (<code>color_eq_one_of_re_eq_log</code>); boost dominance then
+forces <code>k = 0</code> hence <code>ϑ = 0</code> (<code>winding_eq_zero_of_boost_dominated</code>); and
+<code>ϑ = 0</code> at both anchors admits no sign flip
+(<code>no_sign_flip_of_theta_zero</code>), contradicting the measured <code>S_μ > 0 > S_p</code>.
+Scope (a) — the Murakami theorem and the T5 assembly each stand; only their
+conjunction is excluded.</p>
+</li>
+<li>
+<p><strong>Any ratio-shaped candidate.</strong> <code>AfreeThetaConstraint.ratio_attained</code> proves
+a witness <code>A</code> exists for every <code>y > 1</code>, so ratio-shaped candidates are
+unfalsifiable. <code>exists_angle_assignment</code> proves more anchors never help:
+<code>n</code> anchors give <code>n</code> equations in <code>n+1</code> unknowns for every <code>n</code>.</p>
+</li>
+</ul>
+<h2>THE CONSTRAINT ANY CANDIDATE MUST MEET</h2>
+<p><code>hRe</code> is <strong>not free either</strong> — it is undischarged, and its only cited
+justification (<code>meridian_holonomy_boost</code>) does not exist. So a candidate <code>u</code>
+owes <strong>two</strong> things, not one: the imaginary part <code>ϑ_K</code>, <em>and</em> an actual
+derivation of <code>Re u(q₀) = ln q₀</code> — or an honest replacement for the T5 shape if
+its real part is something else. Pinning only <code>Im u</code> and inheriting <code>hRe</code> on the
+strength of a docstring repeats the error this bean exists to correct.</p>
+<h2>GUARD</h2>
+<p>A <code>u</code> obtained by inverting the anchors is a <strong>fit</strong> and is already covered by
+<code>ratio_attained</code>. It may be labelled a candidate; it may not be wired as
+canonical, and it does not close this bean.</p>
+<hr>
+<h1>ATTACK VECTORS — the canonical-derivation walk (2026-08-08)</h1>
+<p>Walked the chain slowly, asking at each step: does <code>theta_K</code> appear here?</p>
+<h2>Where it pops out: NOWHERE ON THE CHAIN</h2>
+<pre><code>q_0 -> C categorical action -> Yekutieli non-abelian Stokes -> H_n(q) Hecke
+   -> Wedderburn (lambda |- n) -> Frobenius tr_M = sum_lambda y_lambda chi_lambda
+   -> confinement SDP -> canonical T_w -> Archimedean functor at q_0 -> MeV
+</code></pre>
+<p><code>theta_K</code> appears at <strong>no step of this chain</strong>. What the chain produces, at the
+Frobenius/SDP step, is the CATEGORICAL complex observable of
+<code>conj:binding-qbeta-complex-volume</code>:</p>
+<pre><code>frakV_cat(K) = E_0 * tr_M((Pi_free - 1) o M)  in  C,
+Re frakV_cat = binding,   Im frakV_cat = Q_beta.
+</code></pre>
+<p><code>theta_K</code> lives somewhere else entirely: in <code>SDeformedVolumeChannel</code>, as
+<code>Im u(q_0)</code>, feeding the GEOMETRIC Neumann-Zagier object</p>
+<pre><code>V_41(u) = Vol(4_1) + a_2 * u^2,   a_2 = i*sqrt3/4  (purely imaginary),
+Im V_41(u) = kappa * (Re^2 u - Im^2 u),   kappa = sqrt3/4 = |a_2|.
+</code></pre>
+<h2>What it intervenes between</h2>
+<p><strong><code>u</code> is not a step in a chain — it is the CROSS-LINK BETWEEN TWO CHAINS.</strong></p>
+<pre><code>upstream    q_0, the substrate modulus        (algebraic / Hecke-Wedderburn side,
+                                               the H^1(Bring) datum, CAL-2 pin)
+    |
+    |  u : R -> C          &#x3C;-- THE BRIDGE. theta_K = Im of it.
+    v
+downstream  frakV_geo(u) = Vol + i*CS         (hyperbolic geometry / NZ side,
+                                               character variety of K)
+</code></pre>
+<p>It is the ONLY place the algebraic substrate and the hyperbolic geometry touch.
+That is exactly why it has no definition: <code>conj:binding-qbeta-complex-volume</code>
+NAMES the bridge (it asserts frakV_cat is "the QOU analogue of" the NZ complex
+volume) without CONSTRUCTING it. The channel class then carries the bridge as a
+free field. Naming an analogy is not defining a map.</p>
+<h2>AV1 (highest value, cheap, possibly decisive) — the glyph collision</h2>
+<p><strong><code>frakV</code> denotes TWO DIFFERENT OBJECTS</strong> and the channel does not say which:</p>
+<ul>
+<li><code>frakV_cat</code> = E_0 tr_M((Pi_free-1) o M)   — categorical, Im = Q_beta</li>
+<li><code>frakV_geo</code> = V_41(u) = Vol + a_2 u^2     — geometric, Im = CS</li>
+</ul>
+<p><code>DeltaLambdaT5Assembly</code> picks the geometric one (<code>hV : ch.V = V_41</code>). But
+<code>SDeformedVolumeChannel.S_eq</code> is stated abstractly as <code>S = A_omega * (V (u q0)).im</code>,
+and the conjecture it cites defines frakV categorically. The two readings give
+DIFFERENT equations:</p>
+<pre><code>geometric   S = A_omega * kappa * (ln^2 q0 - theta^2)     &#x3C;- theta appears
+categorical S = A_omega * Im frakV_cat = A_omega * Q_beta &#x3C;- NO THETA AT ALL
+</code></pre>
+<p>If the categorical reading is the intended one, <strong>theta_K is a notation artifact
+and the entire nine-reading search was chasing a glyph collision.</strong></p>
+<p>DECISIVE TEST, cheap: is <code>S_K / Q_beta(K)</code> the same constant (= A_omega) across
+both anchors? Needs the per-knot Q_beta(K) = Im frakV_cat(K), which the
+categorical side can compute. This is the single highest-value check on this bean.</p>
+<h2>AV2 (STRUCTURAL, and it follows from work already landed) — the anchors sit at u = 0</h2>
+<p><a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a> + <a href="https://github.com/litlfred/qou/issues/4725">#4725</a> proved both anchors sit at the REGULAR IDEAL CELL (m004 = 2
+regular ideal tetrahedra; L6a4 = regular ideal octahedron), i.e. at the COMPLETE
+hyperbolic structure. In Neumann-Zagier coordinates the complete structure is
+<code>u = 0</code> — and <code>V_41(0) = Vol(4_1)</code> is real, so <code>Im V_41(0) = 0</code>.</p>
+<pre><code>=> if `u` were the geometric deformation of the ANCHOR'S OWN structure,
+   then u = 0, hence S = A_omega * Im V_41(0) = 0,
+   CONTRADICTING the measured S_muon = +0.00968 and S_proton = -0.03946.
+</code></pre>
+<p>So <strong>the channel's <code>u</code> is NOT the anchor's own geometric deformation parameter.</strong>
+This is a second exclusion, independent of <a href="https://github.com/litlfred/qou/issues/4513">#4513</a>'s Murakami-meridian one, and it
+comes for free from the angle-structure work. It is one line to Lean-prove
+(<code>imV_41</code> at 0) and should be.</p>
+<p>Between AV2 and <a href="https://github.com/litlfred/qou/issues/4513">#4513</a>'s result, the "geometric reading" is now boxed in hard: u
+is neither the substrate-matched Murakami meridian NOR the anchor's own NZ
+deformation. Enumerate what is left before proposing anything new.</p>
+<h2>AV3 — derive BOTH parts of u, not just Im</h2>
+<p><code>Re u = ln q0</code> is the T5 hypothesis <code>hRe</code>, and it is UNDISCHARGED with a phantom
+citation (<a href="https://github.com/litlfred/qou/issues/4513">#4513</a>). A candidate that pins only <code>Im u</code> and inherits <code>hRe</code> on a
+docstring's word repeats the exact error <a href="https://github.com/litlfred/qou/issues/4513">#4513</a> corrected. The bridge owes both
+components.</p>
+<p>Note the tension AV2 sharpens: the complete structure has <code>u = 0</code>, so <code>Re u = 0</code>,
+but <code>hRe</code> demands <code>Re u = ln q0 != 0</code>. Any construction must say which structure
+its <code>u</code> deforms, and that structure is NOT the complete one.</p>
+<h2>AV4 — the cusp modulus already ties theta to geometry</h2>
+<p><code>kappa = sqrt3/4 = |a_2|</code> is the magnitude of the purely-imaginary leading NZ
+coefficient, i.e. a GEOMETRIC datum (cusp shape), not fitted. And
+<code>signflip_forces_diagonal_cross</code> proves the measured sign flip forces <code>u</code> to
+cross the diagonal <code>|Re u| = |Im u|</code>. That is a hard, A_omega-free constraint on
+the bridge that any candidate must satisfy: <strong>the two anchors lie on opposite
+sides of |Re u| = |Im u|.</strong> Use it as an up-front filter, the way the scale
+filter was used.</p>
+<h2>GUARD (unchanged)</h2>
+<p>A <code>u</code> obtained by inverting the anchors is a fit, is covered by
+<code>ratio_attained</code>, and does not close this bean. Per <a href="../qou-qmnb/"><code>qou-qmnb</code></a>, any candidate
+must yield theta ABSOLUTELY, per knot — not as a ratio.</p>
+<hr>
+<h1>AV1 RESOLVED — NEGATIVE. And the corpus already had the answer. (2026-08-08)</h1>
+<p><strong>AV1's premise was WRONG, and I nearly re-derived an established result.</strong>
+Recording it in full because the failure mode is the one this bean exists to
+police, and it caught me.</p>
+<h2>There is no glyph collision</h2>
+<p><code>conj:binding-qbeta-complex-volume</code> §"The S channel through Phi_b" states it
+outright:</p>
+<blockquote>
+<p>"the conjecture's decay side takes the concrete form
+<code>S(q_0) = Im frakV(u(q_0))</code>: the Chern-Simons part of the <strong>deformed</strong>
+complex volume at the substrate deformation u(q_0). The deformed volume
+itself is a theorem for 4_1 and explicitly computable via Neumann-Zagier"</p>
+</blockquote>
+<p>So the corpus PROSE already commits the S-channel <code>frakV</code> to the GEOMETRIC NZ
+object. The ambiguity I posited exists only in the Lean class field (<code>V : C -> C</code>
+is unconstrained, per this bean's headline finding), not in the conjecture. The
+"categorical reading gives no theta" alternative is not live.</p>
+<h2>What is actually true, and was already in the corpus</h2>
+<p><code>S</code> is not an abstract leak. It is</p>
+<pre><code>S_leak(q_0) := c_3(q_0) + Vol(4_1)
+</code></pre>
+<p>— the <strong>bar-odd residual of the Q_beta c_3 coefficient</strong> after removing the
+bar-even amphichiral <code>-Vol(4_1)</code> face. <code>QOU/QBeta/SLeakZeroCrossing.lean</code>
+already carries the exact table:</p>
+<pre><code>| anchor | c_3          | S_leak = c_3 + Vol(4_1) |
+| muon   | -2.02020024  | +0.00968298             |
+| proton | -2.06934258  | -0.03945936             |
+</code></pre>
+<p>I recomputed both from <code>S - Vol(4_1)</code> and got exactly these, then found the file.
+That is a corpus-grep miss on my part: the identity was Lean-side the whole time,
+and <code>SLeakZeroCrossing</code> even carries an explicit notation-collision guard warning
+against conflating this <code>S</code> with <code>SRigidity.S = Q_beta/E_0</code>.</p>
+<h2>AV5 (supersedes AV1) — theta_K and c_3 ARE THE SAME OPEN QUESTION</h2>
+<p>Under <code>S = c_3 + Vol(4_1)</code> and <code>S = A_omega * kappa * (ln^2 q_0 - theta^2)</code>,</p>
+<pre><code>**theta_K is an affine reparametrisation of c_3.**
+</code></pre>
+<p>"Derive theta_K" and "derive c_3" are one question. And the two arcs have been
+running on SEPARATE bean/doc trails without citing each other — which is why
+this bean was posed as if theta were a fresh unknown. It is not: the c_3 arc is
+substantially further along and carries structure this bean should inherit
+before proposing anything new:</p>
+<ul>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-31-qbeta-ck-truncation-order-canonical-framing.md"><code>docs/audits/2026-05-31-qbeta-ck-truncation-order-canonical-framing.md</code></a>
+— the CANONICAL framing. AGENTS.md says read it before any c_3 decision.</li>
+<li>The 6-entry flip-flop history in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/1ppq-qbeta.md"><code>docs/coordination/1ppq-qbeta.md</code></a>.</li>
+<li>AGENTS.md's own numbers corroborate the identification: it states c_3
+"swings up to 3.47% at m_p-pin q_0". My computed proton deviation from -2 is
+3.467%. Same quantity.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-03-l2-closure-habiro-3-q-25-universal-template.md"><code>docs/audits/2026-06-03-l2-closure-habiro-3-q-25-universal-template.md</code></a>
+reports <strong>c_3 = -2.069348 vs target -2.069343, 2.65 ppm</strong> at proton-pinned
+q_0. If that holds up it is far closer to a c_3 closure than anything the
+theta arc produced in nine readings.</li>
+<li>AGENTS.md names the intended permanent fix: the <strong>Q_beta Habiro element</strong>
+(parallel to alpha_EM's <code>[2]_q(1 - h^2 alpha)</code>).</li>
+</ul>
+<h2>THE ACTIONABLE REORIENTATION</h2>
+<p>Stop searching for theta. <strong>Read the c_3 arc first</strong>, and specifically:</p>
+<ol>
+<li>Check whether the 2.65 ppm Habiro-template c_3 result is live or was
+retracted (the c_3 arc has a documented flip-flop history — do NOT assume).</li>
+<li>If live, push it through <code>theta^2 = ln^2 q_0 - (c_3 + Vol(4_1))/(A_omega*kappa)</code>
+and see what theta it implies — that would be a DERIVED theta, from the c_3
+side, not an anchor inversion.</li>
+<li>Carry this bean's exclusions across as filters on any such theta: it must
+put the anchors on opposite sides of |Re u| = |Im u|
+(<code>CompleteStructureExclusion.opposite_sides_of_diagonal</code>), and must not be
+the anchor's own NZ deformation (<code>u_ne_zero_of_S_ne_zero</code>) nor the
+substrate-matched Murakami meridian (<code>ChannelMeridianIdentification</code>).</li>
+</ol>
+<h2>Lesson recorded</h2>
+<p>This bean's own headline is "theta_K has no definition". That remains true of the
+Lean class. But the QUESTION it names was already posed, better, elsewhere. The
+corpus-grep checklist (AGENTS.md) is meant to catch exactly this and I ran it
+against "theta", not against "S" or "c_3". Grep the OBJECT's aliases, not the
+symbol you happen to be holding.</p>
+<hr>
+<h1>LITERATURE CHECK DONE — NZ 1985 read; AV2's premise is SOURCED (2026-08-08)</h1>
+<p>The owner uploaded the papers (commit abb217cb / c055a0f5). Read
+<code>library/1-s20-0040938385900047-main/1-s2.0-0040938385900047-main.pdf</code> = Neumann-Zagier, "Volumes of
+hyperbolic three-manifolds", Topology 24 (1985) 307-332. Three results, all from
+§1:</p>
+<h2>1. <code>u = 0 &#x3C;=> complete structure</code> — CONFIRMED, and it is an IFF</h2>
+<pre><code>"Let u_i = 1/2 log(lambda(m_i)) where m_i is the chosen meridian at the i-th
+ cusp. Since lambda(m_i) = 1 for the complete hyperbolic structure on M, we
+ may choose the branch of logarithm so (u_1,...,u_h) = 0 for this structure."
+
+"The hyperbolic structure M_u is complete at the i-th end of M (i.e. this end
+ is still a true cusp) IF AND ONLY IF u_i = 0."
+</code></pre>
+<p>So <code>CompleteStructureExclusion</code>'s premise is NOT an inference from
+<code>V_41(0) = Vol(4_1)</code> being real — it is NZ's definition, and the iff is stronger
+than the exclusion needs. The exclusion stands, now sourced.</p>
+<h2>2. The half-factor sharpens AV3</h2>
+<p><code>u = 1/2 log lambda(m)</code>, so the T5 hypothesis <code>hRe : Re u = ln q_0</code> is the
+condition <strong>|lambda(meridian)| = q_0^2</strong>, NOT <code>= q_0</code>. Any candidate bridge owes
+that factor of 2. Nothing in the corpus states it; a candidate that pins
+<code>|lambda(m)| = q_0</code> would be off by a square and would look like a near-miss.</p>
+<h2>3. Two corroborations of surrounding machinery</h2>
+<ul>
+<li>NZ prove the cusp shape <code>tau_i(u)</code> is an EVEN function of each <code>u_i</code> — the
+source of the corpus's <code>no_cubic_rung</code> and <code>no_odd_rung</code>
+(<code>QOU/Knot/NeumannZagierParity.lean</code>). Those are faithful. (An earlier draft
+of this line cited <code>V_41_even</code>; no such declaration exists anywhere in the
+corpus — see the verification section at the end of this bean.)</li>
+<li><code>u</code> is a local coordinate valid only "in a neighborhood of 0 in C^h", and
+deformations are parametrized <code>2^h : 1</code>. That is exactly why the Murakami
+substrate-matched meridian at <code>|u| >= 2*pi</code> is off the controlled
+neighbourhood, independently confirming <code>FigureEightDeformedMeridianWinding</code>.</li>
+</ul>
+<h2>NOT checked</h2>
+<p>NZ Theorem 1A/1B (<code>Vol(M_u) = Vol(M) - (1/2) sum L_i(u) + eps(u)</code>, <code>eps = O(|u|^4)</code>)
+vs the corpus's quadratic <code>V_41(u) = Vol + a_2 u^2</code>. These are consistent in
+principle — NZ's statement is about the REAL volume, the corpus's <code>a_2</code> is purely
+imaginary so it contributes to CS — but the exact relation between NZ's potential
+and the corpus's complex-volume Taylor coefficient was NOT verified. If a
+candidate leans on <code>a_2</code>, verify that first. The OCR also mangled the displayed
+formulae in Theorem 1A, so the constants there were not readable.</p>
+<hr>
+<h1>THE c₃ ARC CHECKED — 2.65 ppm is NOT live, and the arc hands ϑ a hard filter (2026-08-08)</h1>
+<p>Ran the reorientation this bean recommended. Both halves answered.</p>
+<h2>1. The 2.65 ppm Habiro result is FALSIFIED, not live</h2>
+<p>The bean said "check whether it is live or was retracted; the c_3 arc has a
+flip-flop history — do NOT assume." Correct caution: it was falsified <strong>the next
+day</strong>. <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/ck-dk-canonical-registry.md"><code>docs/coordination/ck-dk-canonical-registry.md</code></a> §c_3 records:</p>
+<p>c_3 | EMPIRICAL — near-match, <strong>REFUTED as real-q fibre element</strong>
+| 2.65 ppm (<code>[3]_q/25</code> at proton <strong>ONLY</strong>)
+| cross-anchor: <strong>NO</strong> — swings −2.88% to muon; <code>dc_3/dq ≈ 4.6e6</code>
+| falsification: <code>2026-06-04-c3-habiro-3rung-crossanchor-rigidity-falsification.md</code></p>
+<p>The 06-03 audit that reported 2.65 ppm itself says the <code>[3]_q/25</code> factor is
+"empirically discovered, not predicted". It is a single-anchor fit. Registry also
+notes a B1 re-run with the canonical GGM V₃ = −7.693 gives <strong>0 assembly hits in
+180 candidates</strong> — the old near-misses were artifacts of a wrong V₃.</p>
+<p><strong>So there is no closer-to-closure c_3 result to inherit.</strong> The real-q family is
+dead on both sides.</p>
+<h2>2. But the c_3 arc's OBSTRUCTION transfers to ϑ, and it is a strong filter</h2>
+<p><code>dc_3/dq ≈ 4.6e6</code> was the thing that killed the real-q c_3 family ("impossible
+for smooth real f"). Via <code>S_leak = c_3 + Vol(4_1)</code> and
+<code>S = A_ω·κ·(ln²q_0 − ϑ²)</code>, it lands directly on ϑ:</p>
+<pre><code>anchors apart          1.28e-8   (11.54 ppb — the muon/proton PINS)
+dS/dq = dc_3/dq        3.84e6    (recomputed; registry quotes ~4.6e6)
+dϑ/dq                  −2.5e7 (muon)   −7.3e6 (proton)
+smooth geometric qty   d(ln q_0)/dq = 0.90  — O(1)
+</code></pre>
+<p>Seven orders of magnitude. <strong>Lean-proved sorry-free</strong> in
+<code>QOU/QBeta/ThetaLipschitzObstruction.lean</code>, as a Lipschitz bound needing no
+differentiability:</p>
+<pre><code>|S₁ − S₂| ≤ A·κ·( |L₁ − L₂| + K·|Δq|·(|ϑ₁| + |ϑ₂|) )
+</code></pre>
+<p>with the numeric bite bracketed: every <code>K ≤ 1e7</code> is EXCLUDED, <code>K = 1.1e7</code> clears.
+So the forced Lipschitz constant is in <code>[1e7, 1.1e7]</code>.</p>
+<h2>3. THIS IS A NEW UP-FRONT FILTER — use it like the scale filter</h2>
+<p>The scale filter (ϑ is <code>O(ln q_0) ≈ 0.1</code>) prunes by MAGNITUDE and excluded 8 of 9
+readings before measuring. This one prunes by DERIVATIVE and is <strong>orthogonal</strong>:
+it kills candidates the scale filter passes. Any ϑ of the right size that also
+varies smoothly in q_0 is dead, whatever its value.</p>
+<p>Apply it first, alongside the two exclusions already on main:</p>
+<ul>
+<li><code>opposite_sides_of_diagonal</code> — anchors on opposite sides of |Re u| = |Im u|</li>
+<li><code>u_ne_zero_of_S_ne_zero</code> — u is not the anchor's own NZ deformation</li>
+<li><code>ChannelMeridianIdentification</code> — u is not the substrate-matched Murakami meridian</li>
+<li><strong>NEW: <code>ThetaLipschitzObstruction</code></strong> — ϑ is not Lipschitz-in-q_0 below ~1e7</li>
+</ul>
+<h2>4. Where that leaves the bean</h2>
+<p>The live reading is AGENTS.md's fibre-vs-observable distinction: c_3 (hence ϑ) is
+<strong>not a real function of q_0 at all</strong>. Each anchor is a different archimedean
+evaluation of one fibre-level object. So:</p>
+<p>✗ do NOT look for a real formula ϑ(q_0) — the Lipschitz result now makes that
+a proved exclusion for the ϑ side too, not just a c_3 heuristic
+✓ DO look for a fibre-level element whose evaluation at each anchor gives that
+anchor's ϑ</p>
+<p>That is the same conclusion the c_3 arc reached, now inherited rather than
+rediscovered — which was the point of noticing the two arcs are one question.</p>
+<h2>Correction recorded</h2>
+<p>A first draft of the Lean asserted <code>K = 1e7</code> would clear the bound. It does not —
+the threshold is <code>1.07e7</code>. The guess was wrong by that factor and <code>norm_num</code>
+caught it; the file now brackets the threshold rather than asserting one side.</p>
+<hr>
+<h1>FILTER VERIFICATION — all four exclusions confirmed Lean-backed (2026-08-10)</h1>
+<p>This bean's pruning strategy is its most reusable output: a later agent is meant
+to inherit four exclusions as settled and not re-run them. That only works if
+they are real, so they were checked against <code>origin/main</code> @ 69fb34e4 rather than
+taken from this bean's own prose.</p>
+<h2>The four filter files — all clean</h2>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>lines</th>
+<th>real sorries</th>
+<th>axioms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QBeta/ThetaLipschitzObstruction.lean</code></td>
+<td>195</td>
+<td><strong>0</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>QBeta/CompleteStructureExclusion.lean</code></td>
+<td>166</td>
+<td><strong>0</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>QBeta/ChannelMeridianIdentification.lean</code></td>
+<td>195</td>
+<td><strong>0</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>QBeta/SLeakZeroCrossing.lean</code></td>
+<td>147</td>
+<td><strong>0</strong></td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>("real sorries" = <code>\bsorry\b</code> occurrences minus the phrase <em>"sorry-free"</em>, which
+otherwise inflates the count — the trap that made <code>SeminormalBaseExists</code> look
+sorry-bearing under <a href="../qou-2ryn/"><code>qou-2ryn</code></a>.)</p>
+<h2>Declaration-level check — 10 of 11 cited names resolve</h2>
+<p>Every filter lemma this bean tells a successor to apply exists:</p>
+<pre><code>✓ opposite_sides_of_diagonal          CompleteStructureExclusion:145
+✓ u_ne_zero_of_S_ne_zero              CompleteStructureExclusion:117
+✓ color_eq_one_of_re_eq_log           ChannelMeridianIdentification:109
+✓ winding_eq_zero_of_boost_dominated  ChannelMeridianIdentification:136
+✓ no_sign_flip_of_theta_zero          ChannelMeridianIdentification:173
+✓ channelFree                         ChannelMeridianIdentification:86
+✓ ratio_attained                      AfreeThetaConstraint:107
+✓ exists_angle_assignment             AfreeThetaConstraint:156
+✓ signflip_forces_diagonal_cross      Knot/FigureEightComplexVolume:204
+✓ no_cubic_rung                       Knot/NeumannZagierParity:86
+✗ V_41_even                           DOES NOT EXIST
+</code></pre>
+<h2>The one defect: this bean carried its own phantom citation</h2>
+<p><code>V_41_even</code> appears nowhere in the corpus — the sole occurrence was this bean's
+own line 300. The <em>substance</em> is fine and lives under different names:
+<code>no_cubic_rung</code> (coeff 3 = 0) and <code>no_odd_rung</code> (every odd coefficient vanishes),
+both sorry-free over a generic <code>[CommRing R] [NoZeroDivisors R] [NeZero (2:R)]</code>
+— correct §7c hygiene, no gratuitous <code>ℝ</code>. The citation is now corrected in place.</p>
+<p>Worth naming plainly: this is the same defect class the bean itself polices two
+sections earlier, where it faults <code>hRe</code> for resting on <code>meridian_holonomy_boost</code>,
+"which does not exist". A bean that catches a phantom citation can carry one.</p>
+<h2><code>meridian_holonomy_boost</code> — the bean's claim is right, and already recorded</h2>
+<p>Confirmed absent, and the corpus does not merely lack it, it <em>documents</em> the
+absence in two docstrings:</p>
+<ul>
+<li><code>ChannelMeridianIdentification.lean:40</code> — "...to a lemma
+<code>meridian_holonomy_boost</code>, which does not [exist]"</li>
+<li><code>DeltaLambdaT5Assembly.lean:27</code> — "an earlier version of this docstring
+attributed it to a lemma <code>meridian_holonomy_boost</code>; no such [lemma]"</li>
+</ul>
+<p>So AV3's premise (<code>hRe</code> is undischarged with a phantom citation) is sound and
+independently corroborated on main.</p>
+<h2>The Lipschitz result is exemplary, and its self-correction is in the file</h2>
+<p><code>ThetaLipschitzObstruction.lean</code> brackets the threshold rather than asserting one
+side of it — <code>bound_excludes_K_1e7</code> and <code>bound_clears_K_1p1e7</code> are both proved,
+pinning the forced constant to <code>[1e7, 1.1e7]</code>. The file records its own wrong
+guess in a docstring: <em>"a draft asserted <code>K = 1e7</code> would clear. It does not — the
+threshold is ≈ 1.07e7, and the guess was wrong."</em> It also carries the explicit
+<strong>scope (a)</strong> label per AGENTS.md's refutation-scoping rule, so it excludes
+"Lipschitz-with-moderate-constant ϑ", not "any ϑ".</p>
+<h2>What this changes about the bean's state</h2>
+<p>Nothing about the open question. ϑ_K still has no definition; the fibre-level
+route recommended in §"THE ACTIONABLE REORIENTATION" is still the live one, and
+this pass produced <strong>no</strong> progress toward it. What changed is only that the four
+filters can now be inherited on evidence instead of on assertion — which is what
+saves the next agent the nine-reading search this bean was opened to stop.</p>
+<p>Status stays <code>todo</code>.</p>
+<hr>
+<h1>THE FIBRE-LEVEL ROUTE — what theory exists to derive from (2026-08-10)</h1>
+<p>Answering the owner's question directly: <em>what theory do we have to derive a
+fibre-level element with?</em> Surveyed the corpus rather than reasoning from
+memory. The answer is that <strong>almost the whole apparatus exists and is proved;
+exactly one object is missing, and it is a better-placed object than ϑ_K.</strong></p>
+<h2>What exists, verified</h2>
+<p><strong>The fibre home.</strong> <code>def:habiro-ring</code>, <code>def:z-habiro-ring</code>,
+<code>def:qz-bicompletion</code> — the cyclotomic completion <code>ℤ[q,q⁻¹]^</code> where an element
+can have different archimedean evaluations at each anchor. This is the formal
+home AGENTS.md's fibre-vs-observable table demands.</p>
+<p><strong>The engine.</strong> <code>prop:q-beta-c-k-recursion-from-habiro-q-difference</code> states the
+implication we need: if <code>F(qξ) = R(q,ξ)·F(ξ)</code> has depth <code>d</code>, then</p>
+<pre><code>c_{k+1} = Σ_{j=1..d} a_j(q₀)·c_{k+1-j},   a_j ∈ ℚ(q₀) extracted from R.
+</code></pre>
+<p><strong>The engine's lower half is PROVED, sorry-free, over a generic ring.</strong>
+<code>QOU/BraidKnot/QBetaPreArchHeatDepthOneKernel.lean</code> (0 real sorries, 0 axioms,
+<code>{R : Type*} [CommRing R]</code> — correct §7c, no gratuitous <code>ℝ</code>):</p>
+<pre><code>jackson_fixed_shift_kernel          the fixed q-shift kernel
+heat_mode_depth_one_kernel          each heat mode is depth-1 Jackson
+two_mode_depth_two_composition      two depth-1s compose to depth-2
+heat_two_mode_composition           …for the heat modes specifically
+</code></pre>
+<p>So "the q-difference equation derives from the depth-1 Jackson equations of each
+mode" is not a hope — the mode-level and two-mode composition steps are theorems.
+Kernel-side constraints additionally live in
+<code>QOU/BraidKnot/QBetaCKRecursionKernelConstraints.lean</code>.</p>
+<p><strong>Free filters on any candidate kernel</strong>, all already in the corpus:</p>
+<ul>
+<li>bar-parity law — <code>a_j = e_j({r_λ})</code>, <code>r_λ = (q−1)μ_λ</code> bar-odd, so <code>a_j</code>
+alternates bar-parity;</li>
+<li>cyclotomic self-reciprocality <code>Φ_n(1/q)·q^{φ(n)} = Φ_n(q)</code> ⇒ period-3 closure;</li>
+<li><code>prop:q-beta-q-eq-one-shadow-gate</code> + the machine-checked rule that
+<code>parity: exactly-odd</code> with a nonzero q=1 shadow is impossible
+(<code>fixed_eval_two_mul_kills_bar_odd</code>);</li>
+<li>the proved seed <code>c₂ = −1</code> (Taylor-exact);</li>
+<li>the worked precedent AGENTS.md points at: <code>prop:alpha-em-habiro-bar-involution</code>,
+i.e. <code>[2]_q(1 − h²α)</code>.</li>
+</ul>
+<h2>The one missing object — and why its placement matters</h2>
+<p>The author's own status note on the recursion prop is explicit:</p>
+<blockquote>
+<p>"the compute scaffold demonstrates two toy kernels (depth-1 geometric, depth-2
+<strong>underdetermined-from-seeds-alone</strong>). The categorical <code>F(q)</code> construction
+remains the <strong>open keystone</strong> for the 1 ppQ target."</p>
+</blockquote>
+<p>So <code>c₂ = −1</code> does not close even a depth-2 recursion; the <code>a_j</code> are needed, hence
+the per-mode rates <code>μ_λ(q)</code> and the mode set <code>Λ</code> (which fixes <code>d = |Λ|</code>).</p>
+<p><strong>Why this is a materially better position than the geometric route.</strong> This bean
+already established that <code>ϑ_K</code> "appears at <strong>no step</strong> of the canonical chain" —
+it is a cross-link <em>between</em> two chains, which is precisely why it has no
+definition and why nine readings had nothing to be right or wrong about.</p>
+<p><code>μ_λ</code> is not like that. It is a <strong>Hecke/Wedderburn spectral quantity — squarely
+ON the chain</strong>, at the step that already produces <code>y_λ</code>, <code>χ_λ</code>, <code>d_λ</code>:</p>
+<pre><code>… → H_n(q) Hecke → Wedderburn (λ ⊢ n) → Frobenius tr_M = Σ_λ y_λ χ_λ → …
+</code></pre>
+<p>So the fibre route converts <em>"undefined off-chain bridge"</em> into <em>"not-yet-extracted
+on-chain spectrum"</em>. That is the whole gain, and it is why this route deserves the
+next session rather than another ϑ search.</p>
+<h2>Concrete next step (formalize-first order)</h2>
+<ol>
+<li><strong>Derive <code>μ_λ(q)</code></strong> as the q-heat-kernel rates over the Wedderburn blocks,
+from the Hecke module structure — not from the anchors.</li>
+<li><code>a_j = e_j({(q−1)μ_λ})</code> is then <strong>forced</strong>, and <code>d = |Λ|</code>.</li>
+<li><strong>Filter before any numerics</strong>, using the already-proved constraints above:
+the derived <code>a_j</code> must alternate bar-parity, must respect the q=1 shadow gate,
+and must satisfy period-3 closure. Any of these kills a wrong <code>μ_λ</code> for free —
+the formalize-first pruning AGENTS.md §3.3 asks for.</li>
+<li>Only then evaluate at both anchors and compare to <code>c₃</code>, carrying this bean's
+ϑ-side filters across via <code>ϑ² = ln²q₀ − (c₃ + Vol(4₁))/(A_ω·κ)</code>.</li>
+</ol>
+<p><strong>Guard, unchanged and it applies here too:</strong> a <code>μ_λ</code> fitted to reproduce the
+measured <code>c₃</code> is a fit, is covered by <code>ratio_attained</code>, and closes nothing. The
+Lipschitz obstruction already forbids a smooth real <code>ϑ(q₀)</code>, so a <code>μ_λ</code> that is a
+smooth real function of <code>q₀</code> inherits that exclusion — check it early.</p>
+<h2>Defect found while surveying</h2>
+<p><code>prop:q-beta-c-k-recursion-from-habiro-q-difference</code> carries
+<code>lean: { ref: "qou:QOU.QBeta.CKRecursion.CKRecursion", validation: "not_checked" }</code>.
+<strong>No such declaration exists.</strong> The only occurrence of that name is a <em>comment</em>
+in <code>QBetaPerBlockChiClosedForms.lean:1108</code> describing it as a "Sibling on main
+(2026-06-03)". The real, verifiable Lean is the two files named above. So the
+note's "working recursion engine" is not checkable at the cited ref — the
+manifest's own <code>not_checked</code> is the honest flag, and the ref should be repointed
+to what exists. Not fixed here: repointing a <code>lean.ref</code> is a content change and
+this is a beans-only pass.</p>
+<p>Status stays <code>todo</code>. No derivation attempted; this records the route and its
+one keystone.</p>
+<hr>
+<h1>μ_λ FIRST FILTER — the parity law forces a half-integer power, and prunes the</h1>
+<h1>obvious candidate (2026-08-10)</h1>
+<p>Formalize-first pass on the keystone identified above, per AGENTS.md §3.3: find
+the invariant that prunes the class <strong>before</strong> running any search. One was
+available for free, from the recursion prop's own asserted law. No anchor input,
+no numerics.</p>
+<h2>The derivation</h2>
+<p><code>prop:q-beta-c-k-recursion-from-habiro-q-difference</code> asserts two things:</p>
+<p>(i)  the rates <code>r_λ = (q−1)·μ_λ</code> are <strong>bar-odd</strong>;
+(ii) <code>a_j = e_j({r_λ})</code> <strong>alternates bar-parity</strong>.</p>
+<p>Note first that <code>(q−1)</code> is <em>not itself</em> bar-odd: under <code>q ↦ 1/q</code> it goes to
+<code>−(q−1)/q</code>, i.e. it is bar-anti-homogeneous of weight −1. So (i) is a constraint
+on <code>μ_λ</code>, and solving it gives</p>
+<pre><code>**μ_λ(1/q) = q · μ_λ(q)**
+</code></pre>
+<p>For a pure power <code>μ = q^a</code> this forces <code>−a = 1 + a</code>, i.e. <strong>a = −1/2</strong>. The
+general solution is</p>
+<pre><code>**μ_λ(q) = q^{−1/2} · g_λ(q),  with g_λ bar-even.**
+</code></pre>
+<p>Verified symbolically (sympy) on <code>g ∈ {1, q+q⁻¹, [3]_q}</code> — all bar-even, all
+satisfy the μ-law and make <code>r_λ</code> exactly bar-odd — and falsified on <code>g = q</code>,
+which is not bar-even.</p>
+<h2>Claim (ii) is what forces the strict reading</h2>
+<p>There is a weaker reading in which <code>μ_λ</code> is merely bar-even and <code>r_λ</code> is
+"bar-odd up to weight". The two readings are distinguished by (ii), and the test
+is decisive:</p>
+<table>
+<thead>
+<tr>
+<th>reading</th>
+<th><code>a_j</code> behaviour under bar</th>
+<th>matches claim (ii)?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>strict</strong>: <code>μ = q^{−1/2}·(bar-even)</code></td>
+<td><code>a_j(1/q) = (−1)^j a_j(q)</code> — clean</td>
+<td><strong>yes</strong>, j = 1,2,3</td>
+</tr>
+<tr>
+<td>weak: <code>μ</code> bar-even</td>
+<td><code>a_j(1/q) = (−1)^j q^{−j} a_j(q)</code></td>
+<td>no — carries <code>q^{−j}</code></td>
+</tr>
+</tbody>
+</table>
+<p>So the block's own clean-alternation claim <strong>commits it to the strict reading</strong>,
+hence to the half-integer power.</p>
+<h2>Consequence, and a fork the corpus should resolve</h2>
+<p>Strictly read, the per-mode rates live in <code>ℤ[q^{±1/2}]</code>, <strong>not</strong> <code>ℤ[q^{±1}]</code>.
+That is in real tension with AGENTS.md §7a, which fixes the Hecke convention as
+eigenvalues <code>(q, −q⁻¹)</code> — integer powers — and names Kauffman's
+<code>(q^{1/2}, −q^{−1/2})</code> as the <em>wrong</em> convention for this corpus.</p>
+<p>Two honest resolutions, and they give <strong>different</strong> filters, so this is a fork
+rather than a detail:</p>
+<p>(a) the rates genuinely carry <code>q^{−1/2}</code> — the framing/Kauffman normalisation
+enters at the heat-kernel level even though the Hecke generators do not
+need it. Then every candidate <code>μ_λ</code> must be built in <code>ℤ[q^{±1/2}]</code>.
+(b) "bar-odd" in (i) is loose and the clean alternation in (ii) is the
+misstatement. Then <code>μ_λ</code> is bar-even and the alternation carries <code>q^{−j}</code>.</p>
+<p>As written the block asserts both (i) and (ii), and only (a) makes both true.
+Not silently picking one: this is flagged for the owner. Per
+§"Conditional-proved ≠ premise-established", everything below is <strong>conditional on
+(a)</strong>, which the corpus asserts and has <em>not</em> proved.</p>
+<h2>The prune — and it hits the obvious candidate</h2>
+<p>The natural first guess for an on-chain <code>μ_λ</code> is the <code>C₂</code> / Jucys–Murphy block
+scalar: <code>C₂ = Σ_k X_k²</code> acts on block λ as <code>contentSqSum λ · 1</code>. It is exactly
+the object <a href="https://github.com/litlfred/qou/pull/4876">PR #4876</a>'s residual item 4 names, and it is squarely on the chain.</p>
+<p>It is <strong>excluded</strong>, conditional on (a): <code>contentSqSum</code> is
+<code>(μ : YoungDiagram) : ℤ</code> (<code>QOU/BraidKnot/JucysMurphy.lean:175</code>) — a plain
+integer, entirely <code>q</code>-independent. A constant is bar-even, which is the <em>weak</em>
+reading, so it cannot make <code>r_λ</code> bar-odd and breaks (ii).</p>
+<p><strong>Scope: (a)-conditional, not structural.</strong> The invariant used is the corpus's
+asserted parity law, not a Lean theorem. If the owner resolves the fork toward
+(b), this prune dissolves and <code>contentSqSum</code> returns as a live candidate. Stated
+that way deliberately — this bean exists because nine readings were tested
+against an undefined target, and a prune resting on an unproved premise must
+wear that premise.</p>
+<h2>What a surviving candidate looks like</h2>
+<p><code>μ_λ(q) = q^{−1/2} · g_λ(q)</code> with <code>g_λ</code> bar-even. Bar-even objects already on the
+chain: <code>[n]_q</code> (verified bar-even), the Wenzl/Hoefsmit q-dimensions <code>d_λ(q)</code>, and
+sums of squares of <code>[content]_q</code> (bar-even, being a sum of squares of bar-even
+terms). So the shape to try first is the <strong>q-deformed</strong> content-square sum,</p>
+<pre><code>μ_λ(q) = q^{−1/2} · Σ_{c ∈ λ} [cellContent c]_q²,
+</code></pre>
+<p>which is the minimal q-deformation of the excluded candidate that satisfies the
+forced law. That is a <em>prediction of shape</em>, not a fit — no anchor was used to
+obtain it.</p>
+<h2>Guard, restated</h2>
+<p>If this shape is then tuned to reproduce the measured <code>c₃</code>, it becomes a fit and
+closes nothing. The next step is to <strong>derive</strong> <code>μ_λ</code> from the q-heat-kernel
+construction and check whether it lands in this class — not to select within the
+class by matching.</p>
+<p>Status stays <code>todo</code>.</p>
+<hr>
+<h1>OWNER RULING + the q-content convention is now FORCED (2026-08-10)</h1>
+<h2>🟧 Owner ruling: the heat-kernel rates MAY live in ℤ[q^{±1/2}]</h2>
+<p>Asked and answered. The fork left open by the previous section resolves to <strong>(a)</strong>:
+half-integer powers of <code>q</code> are permitted for the per-mode rates, notwithstanding
+AGENTS.md §7a fixing the Hecke <em>generator</em> eigenvalues at <code>(q, −q⁻¹)</code>. §7a governs
+the generators; it does not forbid <code>q^{1/2}</code> in the heat-kernel layer.</p>
+<p>Consequences, no longer conditional on the fork:</p>
+<ul>
+<li><code>μ_λ(1/q) = q·μ_λ(q)</code>, i.e. <strong>μ_λ = q^{−1/2}·g_λ(q) with g_λ bar-even</strong> — stands.</li>
+<li>The <code>contentSqSum</code> prune stands: <code>contentSqSum : YoungDiagram → ℤ</code> is
+q-independent, hence bar-even, hence the weak reading; it cannot make <code>r_λ</code>
+bar-odd.</li>
+</ul>
+<h2>Which q-content convention can supply <code>g_λ</code>? — measured</h2>
+<p>The corpus already has a q-deformation of cell content, and it is <strong><code>q^{cellContent}</code></strong>:</p>
+<pre><code>QOU/MathlibExt/WenzlSchurElement.lean:78     a * (1 - X * Q ^ (cellContent i j))
+QOU/BraidKnot/QSchurWeightsGeneral.lean:54   weight λ = weight μ * q ^ cellContent i j / …
+QOU/HeckeAlgebra/JonesMarkovWenzl.lean:220   q ^ ((n : ℝ) * (cellContent λ i j : ℝ))
+</code></pre>
+<p>(The corpus's <code>jucysMurphy</code> at <code>JucysMurphy.lean:123</code> is over
+<code>MonoidAlgebra k (Equiv.Perm (Fin n))</code> — the <strong>classical S_n</strong> element. That is
+<em>why</em> <code>contentSqSum</code> is q-independent, and it is consistent with the prune.)</p>
+<p>Tested both candidate conventions for bar-evenness, symbolically, over
+λ ∈ {(1),(2),(1,1),(2,1),(3),(1³),(2,2),(3,1),(2,1,1)}:</p>
+<table>
+<thead>
+<tr>
+<th>convention</th>
+<th>bar-even?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Σ_{c∈λ} q^c</code> — the corpus's</td>
+<td><strong>only when λ is self-conjugate</strong></td>
+</tr>
+<tr>
+<td><code>Σ_{c∈λ} [c]_q²</code> — bracket form</td>
+<td><strong>bar-even for every λ</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The reason is structural, not numerical: the content multisets of <code>λ</code> and <code>λ'</code>
+are negatives of one another, so <code>Σ q^c</code> is bar-invariant exactly on the
+transpose-fixed partitions. <code>[c]_q = (q^c − q^{−c})/(q − q⁻¹)</code> is bar-even for
+every <code>c</code>, so any sum of its even powers is bar-even unconditionally.</p>
+<h2>The self-conjugate branch is REFUTED — scope (b), structural</h2>
+<p>That left a genuinely interesting possibility: keep the corpus's <code>q^c</code>
+convention and let the parity law <strong>select</strong> the mode set, restricting <code>Λ</code> to
+self-conjugate λ. It even resonates with AGENTS.md §7b (Type B folding; "stable
+matter = fixed points of the folded crystal").</p>
+<p>It is false, and cheaply:</p>
+<table>
+<thead>
+<tr>
+<th>n</th>
+<th>partitions</th>
+<th>self-conjugate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>22</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>n = 2</code> admits no self-conjugate partition at all</strong> — <code>(2)</code> and <code>(1,1)</code> are
+each other's transpose. A mode set restricted to self-conjugate λ is therefore
+<em>empty</em> at n = 2, making <code>Z_q ≡ 0</code> and the depth <code>|Λ| = 0</code>: no recursion, no
+<code>c_k</code>, nothing. This is a <strong>scope (b) structural exclusion</strong> — an orbit-count
+bound, which AGENTS.md accepts as justifying (b) — not merely a bad fit.</p>
+<h2>Conclusion: the bracket form is forced</h2>
+<p>Given (i)+(ii), the owner's ℤ[q^{±1/2}] ruling, and non-emptiness of <code>Λ</code> at
+n = 2, the per-mode rates <strong>cannot</strong> use the corpus's <code>q^{cellContent}</code>
+convention. They must be built from <strong>bar-even q-brackets</strong>. The minimal
+candidate in the forced class is</p>
+<pre><code>**μ_λ(q) = q^{−1/2} · Σ_{c ∈ λ} [cellContent c]_q²**
+</code></pre>
+<p>— the bracket-form q-deformation of the (excluded) classical <code>contentSqSum</code>.</p>
+<p>Reached with <strong>no anchor input and no numerics against <code>c₃</code></strong>: purely from the
+asserted parity law, the owner's ruling, and a partition count. That is the
+formalize-first narrowing §3.3 asks for.</p>
+<p><strong>Residual scope.</strong> This narrows the <em>form</em>; it does not derive <code>μ_λ</code>. Two things
+are still open and must not be conflated with the above:</p>
+<ol>
+<li>the actual q-heat-kernel generator whose block eigenvalue <code>μ_λ</code> <em>is</em> — the
+candidate above is shape-forced, not constructed;</li>
+<li>whether <code>[c]_q</code> or some other bar-even bracket (e.g. <code>[c]_q</code> vs <code>[2c]_q</code>,
+or a <code>q^{−1/2}</code>-twisted variant) is the right one — the parity law fixes
+bar-evenness, not the specific bracket.</li>
+</ol>
+<p><strong>Guard.</strong> Selecting among bar-even brackets by matching the measured <code>c₃</code> would
+be a fit and closes nothing. The next step is to construct the generator and read
+<code>μ_λ</code> off it, then check it lands in this class.</p>
+<p>Status stays <code>todo</code>.</p>
+<hr>
+<h1>THE GENERATOR IS BLOCKED ON MISSING INFRA — and the bracket ambiguity collapses</h1>
+<h1>(2026-08-10)</h1>
+<p>Went to construct the q-heat-kernel generator whose block eigenvalue is <code>μ_λ</code>.
+Two results: the construction is blocked, but not on research — and the "which
+bracket" ambiguity flagged in the previous section is smaller than stated.</p>
+<h2>1. There is no q-deformed central element in the corpus</h2>
+<p>Searched the whole Hecke + Schur–Weyl tree, including the <code>SW-1..SW-9</code> work that
+landed today (<code>QOU/SchurWeyl/{HeckeAlgebra,HoefsmitRep,YoungTableaux}.lean</code>,
+<code>QOU/HeckeAlgebra/{Common,Demazure,Formal,Hoefsmit,JonesMarkovWenzl,MarkovTrace}.lean</code>):</p>
+<pre><code>q-deformed Casimir / central element / Jucys–Murphy family:  NONE
+</code></pre>
+<p>The corpus's only Jucys–Murphy is <code>JucysMurphy.lean:123</code>, over
+<code>MonoidAlgebra k (Equiv.Perm (Fin n))</code> — the <strong>classical S_n</strong> family. That is
+both why <code>contentSqSum</code> is q-independent (hence pruned) and why <code>μ_λ</code> cannot be
+read off anything currently in the tree.</p>
+<p><strong>So the generator is blocked on infrastructure, not on open mathematics.</strong> What
+is missing is the q-JM family <code>L_1 … L_n ∈ H_n(q)</code> and its seminormal
+eigenvalues — standard, citable material (Dipper–James; Murphy; Ram), and the
+<code>SW-4</code> Hoefsmit seminormal reps that just landed are the natural substrate to
+build it on. That is a well-posed formalisation task, not a research gap, and it
+should be filed as such rather than left inside this bean.</p>
+<h2>2. The bar-symmetrised JM sum is the principled generator</h2>
+<p>In <code>H_n(q)</code> the JM element <code>L_k</code> acts on the seminormal basis with eigenvalue
+<code>q^{2c}</code>, <code>c</code> the content of the cell holding <code>k</code> (standard convention — <strong>not</strong>
+currently stated anywhere in this corpus, so it must be cited when built).</p>
+<p>A single <code>L_k</code> is <strong>not</strong> bar-even. Its bar-symmetrisation is:</p>
+<pre><code>L_k + L_k⁻¹   ↦   q^{2c} + q^{−2c}          — the *cosh* form.
+</code></pre>
+<p>This is the first thing that <strong>selects</strong> a bracket rather than merely permitting
+one, and it selects on a corpus-internal principle: the bar-even ↔ <code>cosh</code> /
+bar-odd ↔ <code>sinh</code> dictionary AGENTS.md already uses for the meson scale (<code>m_π</code>,
+bar-even cosh) against <code>Q_β</code> (bar-odd sinh). Bar-symmetrising the canonical
+central family is the natural way to land in the bar-even class the parity law
+demands.</p>
+<h2>3. The two bar-even candidates are the SAME object — identity</h2>
+<p>The previous section listed <code>Σ_c [c]_q²</code> and left "which bracket" open. It is
+narrower than that. Per cell,</p>
+<pre><code>q^{2c} + q^{−2c} = (q − q⁻¹)² · [c]_q² + 2
+</code></pre>
+<p>(immediate: <code>(q^c − q^{−c})² = q^{2c} − 2 + q^{−2c}</code>, and
+<code>[c]_q = (q^c − q^{−c})/(q − q⁻¹)</code>). Summing over the <code>n</code> cells of λ:</p>
+<pre><code>**Σ_{c∈λ} (q^{2c} + q^{−2c}) = (q − q⁻¹)² · Σ_{c∈λ} [c]_q² + 2n**
+</code></pre>
+<p>Verified symbolically per-cell, and numerically on λ = (2), (2,1), (3,1) where
+the residuals are exactly 4, 6, 8 = 2n.</p>
+<p>Consequence: the two candidates differ by a <strong>bar-even scalar</strong> <code>(q − q⁻¹)²</code> and
+a <strong>λ-independent</strong> additive <code>2n</code>. The scalar is absorbed into normalisation; the
+additive shift moves every rate equally, which in the heat trace
+<code>Z_q = Σ_λ d_λ exp_q(−μ_λ t)</code> is an overall factor, not a change to the relative
+spectrum. <strong>So the bracket choice is not a real degree of freedom</strong> — it is a
+normalisation convention. One line of Lean.</p>
+<h2>Net position</h2>
+<ul>
+<li>forced: <code>μ_λ = q^{−1/2}·g_λ</code>, <code>g_λ</code> bar-even  (owner ruling + parity law)</li>
+<li>forced: <code>g_λ</code> is <em>not</em> the corpus's <code>Σ q^{c}</code>  (bar-even only on
+self-conjugate λ; refuted structurally at n = 2)</li>
+<li>now also: the two natural bar-even <code>g_λ</code> coincide up to bar-even scale and a
+λ-independent shift, so no choice remains to be made there</li>
+<li>still missing: the q-JM family in <code>H_n(q)</code> — <strong>infrastructure</strong>, and the one
+thing standing between this and a derived <code>μ_λ</code></li>
+</ul>
+<p><strong>Guard.</strong> Everything above is shape and structure. None of it evaluates <code>c₃</code>, and
+fixing the normalisation by matching the measured <code>c₃</code> would convert the whole
+chain into a fit.</p>
+<p>Status stays <code>todo</code>.</p>
+<hr>
+<h1>PARITY-SCOPE FINDING — the bar-parity law holds exactly for 2×2-box partitions</h1>
+<h1>(2026-08-22, claude/mu-lambda-heat-kernel-2026-08-12)</h1>
+<h2>The test</h2>
+<p>The content-Casimir formula <code>μ_λ = ℏ_q² · Σ [c]_q[c+1]_q</code> was tested numerically
+(270 partitions, n=2..12, 50 dps) and symbolically (SymPy) for the bar-parity
+property <code>μ_λ(1/q) = q · μ_λ(q)</code>.</p>
+<h2>Result</h2>
+<p>The parity law holds <strong>exactly</strong> for partitions fitting in a <strong>2×2 box</strong>
+(equivalently: max |cell content| ≤ 1). These are: (2), (1,1), (2,1), (2,2).</p>
+<p>Symbolic proof for (2): <code>μ_{(2)}(1/q) / μ_{(2)}(q) = q</code> identically (SymPy,
+exact rational simplification). The single contributing cell has content 1; the
+product <code>[1]_q · [2]_q = 1 + q</code> transforms as <code>(1+1/q) = (1+q)/q</code>, and
+<code>ℏ_{1/q}² / ℏ_q² = q²</code>, giving ratio = q.</p>
+<p>For non-2×2 partitions the ratio is a q-dependent rational function ≠ q:</p>
+<pre><code>μ_{(3)}(1/q)/μ_{(3)}(q) = (2q² + q + 1) / (q³ + q² + 2q) ≈ 0.949
+μ_{(1³)}(1/q)/μ_{(1³)}(q) ≈ 2.076
+</code></pre>
+<h2>Interpretation</h2>
+<p>The parity law from <code>prop:q-beta-c-k-recursion-from-habiro-q-difference</code> is
+<strong>correct but scoped</strong>: it applies to the <strong>SU_q(2)-relevant representations</strong>
+(partitions with at most 2 rows and 2 columns), not to arbitrary λ ∈ Ŝ_n. This
+aligns with:</p>
+<ul>
+<li>the QOU framework operating on SU_q(2) (rank 2)</li>
+<li>the formalized Hoefsmit cases being exactly λ = (2,1) and (2,2)</li>
+<li>the q-beta recursion involving only low-N modes (N ≤ 4)</li>
+</ul>
+<p>The content-Casimir formula is <strong>not excluded</strong> by the parity law within its
+applicable scope. The earlier exclusion of <code>contentSqSum</code> (q-independent Σc²)
+remains valid — it is excluded for a different reason (bar-even, not the right
+bar-weight).</p>
+<h2>Consequence for the "normalisation convention" finding above</h2>
+<p>The claim that <code>Σ [c]_q²</code> and <code>Σ (q^{2c} + q^{-2c})</code> differ only by a bar-even
+scalar + constant remains true and useful. The parity-scope result says that
+the strict-reading constraint (<code>μ = q^{-1/2} · g_λ</code>, <code>g_λ</code> bar-even) is a valid
+filter only on 2×2-box partitions. For broader λ, the content-Casimir has a
+richer bar-transformation that depends on the cell-content multiset.</p>
+<p><strong>Guard.</strong> This is a structural finding (exact symbolic identity + exhaustive
+numerical verification), not a fit. No anchor input used.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: OPEN.</strong> Still open: u is a free class field. Add that the sign-flip antecedent of two of its four filters is not established by data (sign_flip_resolved=False). Also, the Lipschitz filter is convention-C-conditional and is the extractor's 1/u³ amplification (see <a href="../qou-4kr1/">qou-4kr1</a>). Its theorems hold; whether they apply is open.</p>
+<p>Evidence: The exclusions it relies on are sorry-free (real-sorry scan = 0): ChannelMeridianIdentification, CompleteStructureExclusion, ThetaLipschitzObstruction (folio/.../lean/QOU/QBeta/). The c3 arc check (2.65 ppm falsified) is consistent with ck-dk registry. Caveat: <code>no_sign_flip_of_theta_zero</code> and <code>opposite_sides_of_diagonal</code> take the anchor signs as hypotheses, and witness <code>sign_flip_resolved=False</code>. ThetaLipschitzObstruction's bite uses the swing, which is resolved but convention-C.</p>
+<p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-11-17 — Round 53 formalization &#x26; probe witness (<a href="https://github.com/litlfred/qou/pull/8245">PR #8245</a>, status: in-progress)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> <a href="https://github.com/litlfred/qou/pull/8245">PR #8245</a> (<a href="https://github.com/litlfred/qou/commit/dea5885f0b662330ff1d63757512b50427bbc370"><code>dea5885f0b662330ff1d63757512b50427bbc370</code></a>): formalized <code>harmonic_sign_flip_forces_diagonal_straddle</code> and <code>murakami_colour_boost_forces_n_eq_one</code> in <code>QOU/QBeta/ThetaKChannelC3BarParityAndHabiroRigidity.lean</code> (<code>0 sorry</code>, <code>0 axiom</code>, <code>0 vacuity</code>), backed by 80-dps witness <code>round53-thetak-c3-barparity-habiro-fermat-fivetwo.witness.json</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager integration and owner review (kept <code>in-progress</code> per no-unilateral-closure policy).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8245">#8245</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-08: "beans(<a href="./">qou-8vt2</a>): AV1 resolved NEGATIVE — no glyph collision, and theta_K IS c_3"). The work may be partly or fully done. Read the bean before you close it.</p>
+<h2>2026-11-27 — fibre route: the infrastructure blocker is gone; μ_λ derived (<a href="https://github.com/litlfred/qou/pull/9736">PR #9736</a>)</h2>
+<p>The "net position" above said the one thing missing was the q-JM family and its block eigenvalue. Both are on main: <code>qJM</code>, <code>barSymJMSum</code> (central), and <code>barSymJMSum_block_eigenvalue_of_pos</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/HeckeTemperleyLieb/QJucysMurphyEigen.lean"><code>HeckeTemperleyLieb/QJucysMurphyEigen.lean</code></a>, all λ ⊢ N ≥ 1, generic q).</p>
+<p>PR <a href="https://github.com/litlfred/qou/pull/9736">#9736</a> adds <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/HeckeTemperleyLieb/QHeatKernelRate.lean"><code>HeckeTemperleyLieb/QHeatKernelRate.lean</code></a> (sorry-free, standard axioms, lean-verify green):</p>
+<ul>
+<li><code>g_λ(q) = Σ_c (q^c − q^{−c})²</code> is the block eigenvalue of the central element <code>Θ − 2N</code> (<code>heatRate_block</code>), so g_λ is derived, not chosen;</li>
+<li><code>g_λ</code> is bar-even for <strong>every</strong> λ (<code>cellBracketSqSum_inv</code>);</li>
+<li><code>μ_λ := q^{−1/2} g_λ</code> satisfies <code>μ_λ(1/q) = q·μ_λ(q)</code> for <strong>every</strong> λ (<code>heatRate_bar</code>). The 2026-08-22 "2×2-box only" scope belonged to the <code>ℏ_q² Σ[c][c+1]</code> form, not to the Hecke-derived form;</li>
+<li>over ℝ, <code>g_λ = 0</code> iff all contents are 0 (<code>cellBracketSqSum_eq_zero_iff</code>), so the shift 2N is pinned by "vacuum has zero rate".</li>
+</ul>
+<p>Still open (unchanged guard: no anchor matching): the mode set Λ (hence d = |Λ| and a_j = e_j({(q−1)μ_λ})), then c₃, then ϑ_K via the AV5 reparametrisation. ϑ_K is <strong>still undefined</strong>. Status unchanged.</p>
+<h2>2026-11-27 (later) — mode set Λ: rates are blind to conjugation (<a href="https://github.com/litlfred/qou/pull/9751">PR #9751</a>). <a href="https://github.com/litlfred/qou/issues/9736">#9736</a> merged.</h2>
+<ul>
+<li>
+<p>Lean <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/HeckeTemperleyLieb/QHeatKernelModeSet.lean"><code>HeckeTemperleyLieb/QHeatKernelModeSet.lean</code></a> (sorry-free): g_{λᵀ} = g_λ, so conjugate partitions share μ_λ, and the q-difference depth |Λ| (= number of distinct rates in Z_q(t) = Σ_λ d_λ exp_q(−μ_λ t)) is at most the number of partitions up to conjugation.</p>
+</li>
+<li>
+<p>Probe <code>qbeta_thetak_mode_set_depth_probe.py</code> (exact): for n ≤ 7 the bound is attained, |Λ| = 1,1,2,3,4,6,8. The first collision is at n = 8 (|Λ| = 10 &#x3C; 12). At n = 3 the depth is 2.</p>
+</li>
+<li>
+<p>Still open: whether Λ = all of Irr H_n(q) (the proposition's wording; not derived), which n, then the a_j, c₃ and ϑ_K. No anchor input. Status unchanged.</p>
+</li>
+<li>
+<p>(same PR, 2nd commit) <code>QHeatKernelRecursion.lean</code>: r_λ = (q−1)μ_λ is exactly bar-odd, so a_j(1/q) = (−1)^j a_j(q) for any mode set. The prop's "up to q^j twist" and "μ_λ bar-even" hypotheses are both discharged. Probe: n = 3 gives a₁ = (t²−1)³(t²+1)²(t⁸+5t⁴+1)/t⁹ and a₂ = 2(t²−1)⁶(t²+1)⁴(t⁸+3t⁴+1)/t¹⁴, with t = q^{1/2}. Carl chose to keep n general (card, 2026-11-27).</p>
+</li>
+</ul>
+<h2>2026-11-27 — c₃(q) from the recursion: determined from c₂ alone ONLY at depth 1</h2>
+<p>The recursion c_{k+1} = Σ_{j≤d} a_j c_{k+1−j} needs d seeds, and the ladder supplies only c₂ = −1 (structural). So:</p>
+<ul>
+<li>n = 2 (depth 1, one rate g_(2) = (q−q⁻¹)²): c₃(q) = a₁·c₂ = −(q−1)³(q+1)²/q^{5/2}, fully derived, no anchor. It vanishes at q = 1. That is recorded but not interpreted as a shadow-gate pass.</li>
+<li>n ≥ 3: c₃ = a₁c₂ + a₂c₁ + …, which needs |Λ_n| − 1 further seeds (c₁, c₀, …) that the k ≥ 2 ladder does not define. This quantifies the earlier "underdetermined from seeds alone" note.
+ϑ_K would then follow by AV5, ϑ² = ln²q − (c₃ + Vol(4₁))/(A_ω κ). That step needs A_ω κ and Vol(4₁) (Transcendental/), and it is not taken here.</li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10145">PR #10145</a> (<a href="https://github.com/litlfred/qou/commit/39ddd9f8470d08cefc3e267c7412832b92f3afa4"><code>39ddd9f8470d08cefc3e267c7412832b92f3afa4</code></a>).</li>
+</ul>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-equivariant-hodge-moduli-three-parameters",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:equivariant-hodge-moduli-three-parameters",
+  "kind": "theorem",
+  "title": "Equivariant polarised Hodge data on 2W and on 2(W ⊗ sgn) form a three-parameter family",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-equivariant-polarised-hodge-datum"
+  ],
+  "tags": [
+    "hodge-theory",
+    "representation-theory",
+    "s5",
+    "bring-curve",
+    "calibration",
+    "lean-proved"
+  ],
+  "leanRef": "qou:HodgeTheory.EquivariantPolarisedPlane.equiv",
+  "text": "equivariant-hodge-moduli-three-parameters.md",
+  "provenance": "authored"
+}

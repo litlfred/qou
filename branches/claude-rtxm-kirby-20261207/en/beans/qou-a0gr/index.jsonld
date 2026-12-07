@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a0gr",
+  "dcterms:title": "Session: eightfold-way / SU3 queue attack",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T17:29:23Z",
+  "dcterms:modified": "2026-10-04T15:11:27Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a0gr--session-eightfold-way-su3-queue-attack.md"
+  },
+  "dcterms:description": "Near term: drain qou-ahbp by reading the cited SU(3)/U(1) literature and recording exactly what is and is not derived.\n\nMedium term: use the existing colour-action route bean qou-1gix to separate the already-closed octonion base-module fact from the still-open Hecke-state action.\n\nLong term: scope qou-d7h1 for a genuine Eightfold-Way flavor SU(3) derivation, kept distinct from colour SU(3).\n\n\n\n## Summary of Changes\n\nSession log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted."
+}

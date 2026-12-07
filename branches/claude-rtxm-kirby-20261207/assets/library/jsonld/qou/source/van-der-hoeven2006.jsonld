@@ -1,0 +1,88 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/van-der-hoeven2006",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "van-der-hoeven2006",
+  "contains": [
+    "library/van-der-hoeven2006/sections/sec-front-matter",
+    "library/van-der-hoeven2006/sections/sec-000",
+    "library/van-der-hoeven2006/sections/sec-001",
+    "library/van-der-hoeven2006/sections/sec-002",
+    "library/van-der-hoeven2006/sections/sec-003",
+    "library/van-der-hoeven2006/sections/sec-004",
+    "library/van-der-hoeven2006/sections/sec-005",
+    "library/van-der-hoeven2006/sections/sec-006",
+    "library/van-der-hoeven2006/sections/sec-007",
+    "library/van-der-hoeven2006/sections/sec-008",
+    "library/van-der-hoeven2006/sections/sec-009",
+    "library/van-der-hoeven2006/sections/sec-010",
+    "library/van-der-hoeven2006/sections/sec-011",
+    "library/van-der-hoeven2006/sections/sec-012",
+    "library/van-der-hoeven2006/sections/sec-013",
+    "library/van-der-hoeven2006/sections/sec-014",
+    "library/van-der-hoeven2006/sections/sec-015",
+    "library/van-der-hoeven2006/sections/sec-016",
+    "library/van-der-hoeven2006/sections/sec-017",
+    "library/van-der-hoeven2006/sections/sec-018",
+    "library/van-der-hoeven2006/sections/sec-019",
+    "library/van-der-hoeven2006/sections/sec-020",
+    "library/van-der-hoeven2006/sections/sec-021",
+    "library/van-der-hoeven2006/sections/sec-022",
+    "library/van-der-hoeven2006/sections/sec-023",
+    "library/van-der-hoeven2006/sections/sec-024",
+    "library/van-der-hoeven2006/sections/sec-025",
+    "library/van-der-hoeven2006/sections/sec-026",
+    "library/van-der-hoeven2006/sections/sec-027",
+    "library/van-der-hoeven2006/sections/sec-028",
+    "library/van-der-hoeven2006/sections/sec-029",
+    "library/van-der-hoeven2006/sections/sec-030",
+    "library/van-der-hoeven2006/sections/sec-031",
+    "library/van-der-hoeven2006/sections/sec-032",
+    "library/van-der-hoeven2006/sections/sec-033",
+    "library/van-der-hoeven2006/sections/sec-034",
+    "library/van-der-hoeven2006/sections/sec-035",
+    "library/van-der-hoeven2006/sections/sec-036",
+    "library/van-der-hoeven2006/sections/sec-037",
+    "library/van-der-hoeven2006/sections/sec-038",
+    "library/van-der-hoeven2006/sections/sec-039",
+    "library/van-der-hoeven2006/sections/sec-040",
+    "library/van-der-hoeven2006/sections/sec-041",
+    "library/van-der-hoeven2006/sections/sec-042",
+    "library/van-der-hoeven2006/sections/sec-043",
+    "library/van-der-hoeven2006/sections/sec-044",
+    "library/van-der-hoeven2006/sections/sec-045",
+    "library/van-der-hoeven2006/sections/sec-046",
+    "library/van-der-hoeven2006/sections/sec-047",
+    "library/van-der-hoeven2006/sections/sec-048",
+    "library/van-der-hoeven2006/sections/sec-049",
+    "library/van-der-hoeven2006/sections/sec-050",
+    "library/van-der-hoeven2006/sections/sec-051"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "Transseries and Real Diﬀerential Algebra — 53 sections: Front matter; Foreword; Orderings\n\n**Transseries and Real Diﬀerential Algebra**\n\n*Real Differential Algebra*\n\n267 pp, 53 sections.\n\n**Outline.** Front matter; Foreword; 1 Orderings; 1 . 1 Quasi-orderings; 1 . 2 Ordinal numbers; 1 . 3 Well-quasi-orderings; 1 . 4 Kruskal’s theorem; 1 . 5 Ordered structures; 1 . 6 Asymptotic relations; 1 . 7 Hahn spaces; 1 . 8 Groups and rings with generalized powers; 2 Grid-based series; 2 1 Grid-based sets; 2 2 Grid-based series; 2 3 Asymptotic relations; 2 3. 1 Dominance and neglection relations; 2 3. 2 Flatness relations; 2 3. 3 Truncations\n\n**Extracted claims (proposals, not verified).**\n- Theorem 1: 1 . Every set can be well-ordered.\n- Theorem 1: 2. ( Zorn’s lemma) Let E be a non-empty ordered set, such\n- Theorem 1: 3. Each well-ordered set is isomorphic to a unique ordinal.\n- Theorem 1: 4. Let α < ωω be a countable ordinal. Then there exists a unique\n- Theorem 1: 8. (Higman) Let E is be a well-quasi-ordered set. Then E∗is\n- Theorem 1: 1 0. If E is a well-quasi-ordered set, then so is E⊤.",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "meta": {
+    "doc_id": "van-der-hoeven2006",
+    "source_file": "van-der-hoeven2006.pdf",
+    "source_sha256": "f0ed93e43258b9b284a266d882c9f0669205eada6ef85b93c79886f26acb368c",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

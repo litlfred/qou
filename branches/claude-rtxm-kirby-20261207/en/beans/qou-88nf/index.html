@@ -1,0 +1,1378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjecture carrier: BlowupYekutieli — fabricated trivial-zero instance, asserts nothing (qou-88nf)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-88nf",
+  "dcterms:title": "Conjecture carrier: BlowupYekutieli — fabricated trivial-zero instance, asserts nothing",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T19:46:36Z",
+  "dcterms:modified": "2026-08-30T13:07:33Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rq9n/",
+    "dcterms:identifier": "qou-rq9n",
+    "dcterms:title": "Five q-NS conjecture carriers carry a FABRICATED trivial-zero instance"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-88nf--conjecture-carrier-blowupyekutieli-fabricated-triv.md"
+  },
+  "dcterms:description": "Carrier at ConditionalClasses.lean:79; instance `blowup_yekutieli_canonical` at :113.\nField: `exists_blowup_rate : forall (T : R), 0 <= T -> exists r : R, 0 <= r /\\ r <= 1 + T`.\nDischarged `<0, le_refl 0, by linarith>`.\n\nDocstring promises \"the blow-up exponent is bounded above by an explicit\nconstant determined by the substrate scale\"; the encoded bound is `1 + T`,\nwhich involves no substrate scale, and is satisfied by r = 0 -- i.e. by NO\nblow-up, the negation of the claim the class is named for.\n\nBound as `[BlowupYekutieli]` in **4** files (the only one of the five not at 5).\nLedger entries: 0. Parent: qou-rq9n.\n\n\n\n## STILL OPEN 2026-08-30 — and now the ONLY vacuous carrier in the file (PR #6122)\n\nIts three siblings were re-encoded and left the vacuous population; `CriticalExponent`\nhad already. This one could not be, and the reason is specific rather than effort:\n\n**The docstring names a bound it never gives.** \"An explicit constant determined by\nthe substrate scale\" says a constant exists and not which. The encoded bound\n`1 + T` involves no substrate scale at all and is satisfied by `r = 0` — by NO\nblow-up, the negation of the claim the carrier is named for.\n\nThe other three were fixed by transcribing a claim their docstrings already made.\nWriting a bound here would mean **choosing the constant myself**, which is the step\nseparating transcription from invention: `r <= f(q0)` for an `f` I picked would\nlook exactly like the other three fixes and be a fitted value wearing their clothes.\n\n**What closing it needs**, so this is not re-derived: the Yekutieli blow-up rate as\nan explicit function of the substrate modulus, from the source `conj:blowup-yekutieli`\npoints at. With that in hand the encoding is the same shape as its siblings — the\nexponent as a class parameter, the field bounding it by that function, and the gate\na refutation probe showing some rate is excluded.\n\nStated at the declaration in ConditionalClasses.lean so a reader hits it there.\n\n\n\n## MEASURED 2026-08-30 — the rate is NOT IN THE CORPUS, and the name is borrowed\n\nFull write-up: `docs/audits/2026-08-30-blowup-yekutieli-has-no-source.md`.\n\nI went looking for \"the Yekutieli rate as an explicit function of the substrate\nmodulus\", which is what I said this bean needed. **It is not there, and the\nreason is structural rather than a gap in my search.**\n\n**The corpus's Yekutieli is Amnon Yekutieli, *Central Extensions of Gerbes*\n(Adv. Math. 2010) — pure algebra.** Counted over live content: \"Yekutieli\nlifting\" 92, `YekutieliTriple` 86, \"Yekutieli obstruction\" 45, \"Yekutieli\nStokes\" 29, \"Yekutieli tower\" 6, \"Yekutieli volume\" 2. **Yekutieli blow-up\nrate or exponent: 0.** Every use is the gerbe-lifting/obstruction framework or\nthe non-abelian Stokes theorem in the derivation chain.\n\n**Six-path corpus-grep, all negative:** docs/audits (only this carrier's own\ntrail); content (`blow-up exponent` appears ONCE, in the carrier's own\ndocstring); computations (a volume witness, rest `_deprecated/`);\ndocs/coordination (one hit and it says *\"Not the q-NS PDE solve (blowup\nexponent) — survey research target\"*, i.e. recorded as NOT DONE); library —\n3 ingested docs mention Yekutieli, **none** pairs him with blow-up; beans.\n\n**The sharper finding: its conjecture block does not exist.** The four siblings\neach have one — q-aubin-lions.ts, p5-counterexample.ts, p2-critical-exponent.ts,\nregularity-breakdown.ts. **Zero `.ts` blocks declare `conj:blowup-yekutieli`**,\nyet the Lean cites it. That is exactly why transcription was impossible here and\nworked for the other four: there was no upstream statement.\n\nA `p3-blowup-yekutieli` block DID once exist (ch10-fluid-dynamics/,\nch6-descartes-universe/, plus a .lean) and is gone. Recovering its last\ncommitted .md does not help — its content is the REGULARITY-BREAKDOWN argument\n(smoothness as lifting, `v` smooth iff `kappa_n(v) = 0`), with no blow-up\nexponent in it.\n\n**This is the borrowed-name class** that sibling bean `qou-0avp` targets: named\nafter an external theory whose statement is entirely local. Scope (a), not (b) —\nthis says the rate is not HERE, not that none exists.\n\n**AUTHORIAL, three options, none mine:**\n1. Write the missing conjecture block stating the rate; then transcribe as with\n   the other four.\n2. **Rename** — if the intended content is the lifting obstruction (which is\n   what the corpus's Yekutieli material IS, and what the deleted p3 block\n   contained), the encoding should be against `kappa_n`, not a blow-up bound.\n3. **Retire it** — one live consumer leg remains, the fourth conjunct of\n   `qNS_cone_full_composition`, which is the one conjunct still satisfied by zero.\n\n**Recommendation (my judgement, not a finding): option 2.** The corpus has\nsubstantial Yekutieli *lifting* material and none about blow-up, so the name most\nlikely drifted from the obstruction framework onto a blow-up claim it never\ndescribed. But renaming a conjecture carrier is an authoring decision.\n\n## 🛑 CORRECTION 2026-08-30 (bean `qou-4670`) — the block is NOT deleted, and this changes the disposition\n\n`docs/audits/2026-08-30-blowup-yekutieli-has-no-source.md` asserted that the\n`p3-blowup-yekutieli` block \"did once exist ... none of which is on disk now\".\n**Wrong.** It moved. It is live at\n`content/quantum-observable-universe/lifting-and-descent/p3-blowup-yekutieli.{ts,md,lean,qa.json}`.\n\nHow the error happened: I grepped for `conj:blowup-yekutieli` and for the old\nchapter directories, found nothing, and stopped. The live block's label is\n**`prop:blowup-yekutieli`** — a proposition, not a conjecture — and ten other\nblocks `interprets`/`uses` it. So \"0 .ts blocks declare `conj:blowup-yekutieli`\"\nwas literally true and the inference from it (\"the citation resolves to\nnothing\", \"there was no upstream statement to transcribe\") was false.\n\n**What the live upstream carrier holds** (`QOU.FluidDynamics.BlowupYekutieli`,\n`lifting-and-descent/p3-blowup-yekutieli.lean:49`):\n\n    class BlowupYekutieli where\n      obstruction : ℕ → ℕ\n      smooth : Prop\n      smooth_iff_all_obstructions_vanish : smooth ↔ ∀ n : ℕ, obstruction n = 0\n\nwith a derived, sorry-free `theorem blowup_yekutieli` getting the blow-up\ndirection by contraposition + `not_forall`. A §3b-cond non-degenerate carrier.\n\nThe local `QOU.AlgebraicSubstrate.BlowupYekutieli` is `∃ r, 0 ≤ r ∧ r ≤ 1 + T`.\nThese are not weakening and strengthening of one proposition; they are two\ndifferent propositions sharing a name.\n\n**What survives:** the six-path grep and the headline finding are unaffected —\nthere is no Yekutieli blow-up RATE anywhere in the corpus, so no bound can be\ntranscribed. The borrowed-name observation (`qou-0avp`) stands.\n\n**Recommended disposition — my judgement, not a finding.** Option 2, and it is\nno longer speculative: re-encode the local class against the upstream\nobstruction statement, and correct its `-- Ref:` from the non-existent\n`conj:blowup-yekutieli` to the live `prop:blowup-yekutieli`. That needs no new\nmathematics, no rate, and no number chosen by an agent — the statement exists,\nis proved-from upstream, and is refutable.\n\nWhether the NAME should survive is separate, is the borrowed-name question, and\nis genuinely authorial. Transcribing the content does not settle it and can be\ndone under either name.\n\nNot done on this branch: it is a distinct encoding change with its own consumer\nupdates (`blowup_yekutieli_r_exists`, `qNS_combined`, the fourth conjunct of\n`qNS_cone_full_composition`), and the branch it would ride on is already\ncarrying the CriticalExponent de-boxing.\n\n## CLOSED 2026-08-30 — REPLACED, not re-encoded\n\nThe carrier now states the upstream `prop:blowup-yekutieli` claim:\n\n    class BlowupYekutieli (obstruction : ℕ → ℕ) (smooth : Prop) : Prop where\n      smooth_iff_all_obstructions_vanish : smooth ↔ ∀ n : ℕ, obstruction n = 0\n\nTranscribed verbatim from `QOU.FluidDynamics.BlowupYekutieli`; both parameters\nare class parameters because `Prop` classes cannot carry data.\n\n**This is a REPLACEMENT and the distinction matters for anyone reading old\ncode.** The previous field was about a blow-up *rate*\n(`∀ T ≥ 0, ∃ r, 0 ≤ r ∧ r ≤ 1 + T`, satisfied by `r = 0` — by *no blow-up*).\nThe new one is about obstruction-class *vanishing*. Two different propositions\nthat shared a name, so a `[BlowupYekutieli …]` binder written before today does\nnot mean what one written after it means.\n\n**What unblocked it.** The audit finding that \"the rate is not in the corpus\"\nstands and no bound was invented. What was wrong was the companion claim that\n\"its conjecture block does not exist\" — true of the `conj:` label, false of the\ncorpus. The block is live in `lifting-and-descent/` under `prop:`, with ten\nblocks interpreting or using it; it had moved chapters. Once found, the\ntranscription needed no rate at all.\n\n**Refutable and satisfiable**, in\n`docs/audits/2026-08-30-qns-carriers-are-refutable.lean`:\n`¬ BlowupYekutieli (fun _ => 0) False`; satisfiable trivially by\n`(fun _ => 0, True)` and *substantively* by an obstruction nonzero at level 3\nagainst `smooth = False` — the actual blow-up case.\n\nConsumers updated: `blowup_yekutieli_r_exists` → `blowup_yekutieli_iff_obstruction`\n(derives the blow-up characterisation by `not_forall`, mirroring upstream),\nplus `qNS_combined` and `qNS_cone_full_composition`, whose fourth conjunct was\nthe last leg in the file still satisfied by zero. The `-- Ref:` is corrected\nfrom the non-existent `conj:blowup-yekutieli` to `prop:blowup-yekutieli`.\n\n**All five carriers under `qou-rq9n` are now done.**\n\nVerified lean-direct, exit 0 / 0 errors on all four affected files."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-88nf/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rq9n/">Five q-NS conjecture carriers carry a FABRICATED trivial-zero instance</a> <a href="../qou-rq9n/"><code>qou-rq9n</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-88nf</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Conjecture carrier: BlowupYekutieli — fabricated trivial-zero instance, asserts nothing</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-29T19:46:36Z">2026-08-29 19:46 UTC</time></span>
+      <span>Updated <time datetime="2026-08-30T13:07:33Z">2026-08-30 13:07 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-88nf--conjecture-carrier-blowupyekutieli-fabricated-triv.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-88nf--conjecture-carrier-blowupyekutieli-fabricated-triv.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-88nf</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rq9n/">Five q-NS conjecture carriers carry a FABRICATED trivial-zero instance</a> <a href="../qou-rq9n/"><code>qou-rq9n</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-29T19:46:36Z">2026-08-29 19:46 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-30T13:07:33Z">2026-08-30 13:07 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Carrier at ConditionalClasses.lean:79; instance <code>blowup_yekutieli_canonical</code> at :113.
+Field: <code>exists_blowup_rate : forall (T : R), 0 &#x3C;= T -> exists r : R, 0 &#x3C;= r /\ r &#x3C;= 1 + T</code>.
+Discharged <code>&#x3C;0, le_refl 0, by linarith></code>.</p>
+<p>Docstring promises "the blow-up exponent is bounded above by an explicit
+constant determined by the substrate scale"; the encoded bound is <code>1 + T</code>,
+which involves no substrate scale, and is satisfied by r = 0 -- i.e. by NO
+blow-up, the negation of the claim the class is named for.</p>
+<p>Bound as <code>[BlowupYekutieli]</code> in <strong>4</strong> files (the only one of the five not at 5).
+Ledger entries: 0. Parent: <a href="../qou-rq9n/">qou-rq9n</a>.</p>
+<h2>STILL OPEN 2026-08-30 — and now the ONLY vacuous carrier in the file (<a href="https://github.com/litlfred/qou/pull/6122">PR #6122</a>)</h2>
+<p>Its three siblings were re-encoded and left the vacuous population; <code>CriticalExponent</code>
+had already. This one could not be, and the reason is specific rather than effort:</p>
+<p><strong>The docstring names a bound it never gives.</strong> "An explicit constant determined by
+the substrate scale" says a constant exists and not which. The encoded bound
+<code>1 + T</code> involves no substrate scale at all and is satisfied by <code>r = 0</code> — by NO
+blow-up, the negation of the claim the carrier is named for.</p>
+<p>The other three were fixed by transcribing a claim their docstrings already made.
+Writing a bound here would mean <strong>choosing the constant myself</strong>, which is the step
+separating transcription from invention: <code>r &#x3C;= f(q0)</code> for an <code>f</code> I picked would
+look exactly like the other three fixes and be a fitted value wearing their clothes.</p>
+<p><strong>What closing it needs</strong>, so this is not re-derived: the Yekutieli blow-up rate as
+an explicit function of the substrate modulus, from the source <code>conj:blowup-yekutieli</code>
+points at. With that in hand the encoding is the same shape as its siblings — the
+exponent as a class parameter, the field bounding it by that function, and the gate
+a refutation probe showing some rate is excluded.</p>
+<p>Stated at the declaration in ConditionalClasses.lean so a reader hits it there.</p>
+<h2>MEASURED 2026-08-30 — the rate is NOT IN THE CORPUS, and the name is borrowed</h2>
+<p>Full write-up: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-blowup-yekutieli-has-no-source.md"><code>docs/audits/2026-08-30-blowup-yekutieli-has-no-source.md</code></a>.</p>
+<p>I went looking for "the Yekutieli rate as an explicit function of the substrate
+modulus", which is what I said this bean needed. <strong>It is not there, and the
+reason is structural rather than a gap in my search.</strong></p>
+<p><strong>The corpus's Yekutieli is Amnon Yekutieli, <em>Central Extensions of Gerbes</em>
+(Adv. Math. 2010) — pure algebra.</strong> Counted over live content: "Yekutieli
+lifting" 92, <code>YekutieliTriple</code> 86, "Yekutieli obstruction" 45, "Yekutieli
+Stokes" 29, "Yekutieli tower" 6, "Yekutieli volume" 2. <strong>Yekutieli blow-up
+rate or exponent: 0.</strong> Every use is the gerbe-lifting/obstruction framework or
+the non-abelian Stokes theorem in the derivation chain.</p>
+<p><strong>Six-path corpus-grep, all negative:</strong> docs/audits (only this carrier's own
+trail); content (<code>blow-up exponent</code> appears ONCE, in the carrier's own
+docstring); computations (a volume witness, rest <code>_deprecated/</code>);
+docs/coordination (one hit and it says <em>"Not the q-NS PDE solve (blowup
+exponent) — survey research target"</em>, i.e. recorded as NOT DONE); library —
+3 ingested docs mention Yekutieli, <strong>none</strong> pairs him with blow-up; beans.</p>
+<p><strong>The sharper finding: its conjecture block does not exist.</strong> The four siblings
+each have one — q-aubin-lions.ts, p5-counterexample.ts, p2-critical-exponent.ts,
+regularity-breakdown.ts. <strong>Zero <code>.ts</code> blocks declare <code>conj:blowup-yekutieli</code></strong>,
+yet the Lean cites it. That is exactly why transcription was impossible here and
+worked for the other four: there was no upstream statement.</p>
+<p>A <code>p3-blowup-yekutieli</code> block DID once exist (ch10-fluid-dynamics/,
+ch6-descartes-universe/, plus a .lean) and is gone. Recovering its last
+committed .md does not help — its content is the REGULARITY-BREAKDOWN argument
+(smoothness as lifting, <code>v</code> smooth iff <code>kappa_n(v) = 0</code>), with no blow-up
+exponent in it.</p>
+<p><strong>This is the borrowed-name class</strong> that sibling bean <a href="../qou-0avp/"><code>qou-0avp</code></a> targets: named
+after an external theory whose statement is entirely local. Scope (a), not (b) —
+this says the rate is not HERE, not that none exists.</p>
+<p><strong>AUTHORIAL, three options, none mine:</strong></p>
+<ol>
+<li>Write the missing conjecture block stating the rate; then transcribe as with
+the other four.</li>
+<li><strong>Rename</strong> — if the intended content is the lifting obstruction (which is
+what the corpus's Yekutieli material IS, and what the deleted p3 block
+contained), the encoding should be against <code>kappa_n</code>, not a blow-up bound.</li>
+<li><strong>Retire it</strong> — one live consumer leg remains, the fourth conjunct of
+<code>qNS_cone_full_composition</code>, which is the one conjunct still satisfied by zero.</li>
+</ol>
+<p><strong>Recommendation (my judgement, not a finding): option 2.</strong> The corpus has
+substantial Yekutieli <em>lifting</em> material and none about blow-up, so the name most
+likely drifted from the obstruction framework onto a blow-up claim it never
+described. But renaming a conjecture carrier is an authoring decision.</p>
+<h2>🛑 CORRECTION 2026-08-30 (bean <a href="../qou-4670/"><code>qou-4670</code></a>) — the block is NOT deleted, and this changes the disposition</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-blowup-yekutieli-has-no-source.md"><code>docs/audits/2026-08-30-blowup-yekutieli-has-no-source.md</code></a> asserted that the
+<code>p3-blowup-yekutieli</code> block "did once exist ... none of which is on disk now".
+<strong>Wrong.</strong> It moved. It is live at
+<code>content/quantum-observable-universe/lifting-and-descent/p3-blowup-yekutieli.{ts,md,lean,qa.json}</code>.</p>
+<p>How the error happened: I grepped for <code>conj:blowup-yekutieli</code> and for the old
+chapter directories, found nothing, and stopped. The live block's label is
+<strong><code>prop:blowup-yekutieli</code></strong> — a proposition, not a conjecture — and ten other
+blocks <code>interprets</code>/<code>uses</code> it. So "0 .ts blocks declare <code>conj:blowup-yekutieli</code>"
+was literally true and the inference from it ("the citation resolves to
+nothing", "there was no upstream statement to transcribe") was false.</p>
+<p><strong>What the live upstream carrier holds</strong> (<code>QOU.FluidDynamics.BlowupYekutieli</code>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lifting-and-descent/p3-blowup-yekutieli.lean#L49"><code>lifting-and-descent/p3-blowup-yekutieli.lean:49</code></a>):</p>
+<pre><code>class BlowupYekutieli where
+  obstruction : ℕ → ℕ
+  smooth : Prop
+  smooth_iff_all_obstructions_vanish : smooth ↔ ∀ n : ℕ, obstruction n = 0
+</code></pre>
+<p>with a derived, sorry-free <code>theorem blowup_yekutieli</code> getting the blow-up
+direction by contraposition + <code>not_forall</code>. A §3b-cond non-degenerate carrier.</p>
+<p>The local <code>QOU.AlgebraicSubstrate.BlowupYekutieli</code> is <code>∃ r, 0 ≤ r ∧ r ≤ 1 + T</code>.
+These are not weakening and strengthening of one proposition; they are two
+different propositions sharing a name.</p>
+<p><strong>What survives:</strong> the six-path grep and the headline finding are unaffected —
+there is no Yekutieli blow-up RATE anywhere in the corpus, so no bound can be
+transcribed. The borrowed-name observation (<a href="../qou-0avp/"><code>qou-0avp</code></a>) stands.</p>
+<p><strong>Recommended disposition — my judgement, not a finding.</strong> Option 2, and it is
+no longer speculative: re-encode the local class against the upstream
+obstruction statement, and correct its <code>-- Ref:</code> from the non-existent
+<code>conj:blowup-yekutieli</code> to the live <code>prop:blowup-yekutieli</code>. That needs no new
+mathematics, no rate, and no number chosen by an agent — the statement exists,
+is proved-from upstream, and is refutable.</p>
+<p>Whether the NAME should survive is separate, is the borrowed-name question, and
+is genuinely authorial. Transcribing the content does not settle it and can be
+done under either name.</p>
+<p>Not done on this branch: it is a distinct encoding change with its own consumer
+updates (<code>blowup_yekutieli_r_exists</code>, <code>qNS_combined</code>, the fourth conjunct of
+<code>qNS_cone_full_composition</code>), and the branch it would ride on is already
+carrying the CriticalExponent de-boxing.</p>
+<h2>CLOSED 2026-08-30 — REPLACED, not re-encoded</h2>
+<p>The carrier now states the upstream <code>prop:blowup-yekutieli</code> claim:</p>
+<pre><code>class BlowupYekutieli (obstruction : ℕ → ℕ) (smooth : Prop) : Prop where
+  smooth_iff_all_obstructions_vanish : smooth ↔ ∀ n : ℕ, obstruction n = 0
+</code></pre>
+<p>Transcribed verbatim from <code>QOU.FluidDynamics.BlowupYekutieli</code>; both parameters
+are class parameters because <code>Prop</code> classes cannot carry data.</p>
+<p><strong>This is a REPLACEMENT and the distinction matters for anyone reading old
+code.</strong> The previous field was about a blow-up <em>rate</em>
+(<code>∀ T ≥ 0, ∃ r, 0 ≤ r ∧ r ≤ 1 + T</code>, satisfied by <code>r = 0</code> — by <em>no blow-up</em>).
+The new one is about obstruction-class <em>vanishing</em>. Two different propositions
+that shared a name, so a <code>[BlowupYekutieli …]</code> binder written before today does
+not mean what one written after it means.</p>
+<p><strong>What unblocked it.</strong> The audit finding that "the rate is not in the corpus"
+stands and no bound was invented. What was wrong was the companion claim that
+"its conjecture block does not exist" — true of the <code>conj:</code> label, false of the
+corpus. The block is live in <code>lifting-and-descent/</code> under <code>prop:</code>, with ten
+blocks interpreting or using it; it had moved chapters. Once found, the
+transcription needed no rate at all.</p>
+<p><strong>Refutable and satisfiable</strong>, in
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-qns-carriers-are-refutable.lean"><code>docs/audits/2026-08-30-qns-carriers-are-refutable.lean</code></a>:
+<code>¬ BlowupYekutieli (fun _ => 0) False</code>; satisfiable trivially by
+<code>(fun _ => 0, True)</code> and <em>substantively</em> by an obstruction nonzero at level 3
+against <code>smooth = False</code> — the actual blow-up case.</p>
+<p>Consumers updated: <code>blowup_yekutieli_r_exists</code> → <code>blowup_yekutieli_iff_obstruction</code>
+(derives the blow-up characterisation by <code>not_forall</code>, mirroring upstream),
+plus <code>qNS_combined</code> and <code>qNS_cone_full_composition</code>, whose fourth conjunct was
+the last leg in the file still satisfied by zero. The <code>-- Ref:</code> is corrected
+from the non-existent <code>conj:blowup-yekutieli</code> to <code>prop:blowup-yekutieli</code>.</p>
+<p><strong>All five carriers under <a href="../qou-rq9n/"><code>qou-rq9n</code></a> are now done.</strong></p>
+<p>Verified lean-direct, exit 0 / 0 errors on all four affected files.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bhzt",
+  "dcterms:title": "M1: what replaces the multiplicative assembly — attack the s10a Cauchy independence hypothesis",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T04:17:55Z",
+  "dcterms:modified": "2026-08-30T04:50:54Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bhzt--m1-what-replaces-the-multiplicative-assembly-attac.md"
+  },
+  "dcterms:description": ""
+}

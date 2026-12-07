@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cog1",
+  "dcterms:title": "B2-lift MOC (2): attack the functorial period map Phi via the genus-1 E(q) Gauss-Manin family (keystone reduction) — derive or scope the minimal open core",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T19:31:32Z",
+  "dcterms:modified": "2026-08-02T19:48:14Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cog1--b2-lift-moc-2-attack-the-functorial-period-map-phi.md"
+  },
+  "dcterms:description": "## Scope (the foundational bridge)\nMOC = existence of the categorical tau-functor's holomorphic period map\nPhi: q |-> H^1(E_{tau(q)}) subset H^1(Bring), nome-normalized (tau(q0)=tau0). The audit\n2026-08-02-hodge-lift-bring-h1-model.md reduced the whole B2 lift to THIS. It equals the\nframework-foundational q<->period dictionary (the keystone `identify E(q) + check\ntr_M(q0)=2.6424` genus-1 Gauss-Manin reduction). Bring Jac ~ E^4 (E non-CM, conductor-50\n50a, j=-121945/32; X0(5)). Attack:\n- Survey the keystone E(q) Gauss-Manin reduction (docs/coordination/s5-so3-keystone.md +\n  the E(q)/tr_M audits). What exactly does it already establish about Phi?\n- The rank-2 sub-object narrowing: Phi need only hit ONE elliptic factor's period domain,\n  not the full 8-dim HS. Does that make the genus-1 E(q) family sufficient?\n- Is there a route from the categorical Markov-trace tr_M(q) to the period of E_{tau(q)}\n  (both are functions of q; the dictionary claims they correspond)? Test numerically\n  whether tr_M(q0) relates to the E period at tau0 -- honestly, no fitting.\nDISCIPLINE: this is the deepest open bridge; the honest likely outcome is a precise\nscoping of what Phi requires, NOT a closure. Anti-fit: do not reverse-engineer Phi from\nperiods to hit a target. A derived correspondence or a precise obstruction, both valuable."
+}

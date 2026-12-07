@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pkf3",
+  "dcterms:title": "Wire BalancedCategory twist onto QuantumUniverse so q is derived not carried",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-17T01:45:48Z",
+  "dcterms:modified": "2026-08-17T17:40:29Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pkf3--wire-balancedcategory-twist-onto-quantumuniverse-s.md"
+  },
+  "dcterms:description": ""
+}

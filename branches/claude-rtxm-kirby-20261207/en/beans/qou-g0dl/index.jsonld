@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-g0dl",
+  "dcterms:title": "SF6: amplitude-step probe — does dOmega_tail/dt <= F*a - D*Omega_tail hold along the actual DN tail evolution? Measure effective damping D_eff = (F*a - dOmt/dt)/Omt; validated iff min D_eff > 0 uniformly in eps (interior cascade production vs tail dissipation is the honest risk) [epic qou-a3n3]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T00:49:46Z",
+  "dcterms:modified": "2026-08-15T00:52:40Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g0dl--sf6-amplitude-step-probe-does-domega-taildt-fa-dom.md"
+  },
+  "dcterms:description": ""
+}

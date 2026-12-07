@@ -1,0 +1,509 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "leitner2005-thesis",
+  "blocks": [
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 7,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "Deformation Theory of Non-Commutative\nFormal Groups in Positive Characteristic\nItem Type\ntext; Electronic Dissertation\nAuthors\nLeitner, Frederick Carl\nPublisher\nThe University of Arizona.\nRights\nCopyright © is held by the author. Digital access to this material\nis made possible by the University Libraries, University of Arizona.\nFurther transmission, reproduction or presentation (such as\npublic display or performance) of protected items is prohibited\nexcept with permission of the author.\nDownload date\n20/03/2026 12:06:15\nLink to Item\nhttp://hdl.handle.net/10150/193802\nDeformation Theory of Non",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/table-001",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../tables/table-1.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Abstract",
+      "pageStart": 7,
+      "pageEnd": 8,
+      "target": "../sections/sec-000-abstract.md",
+      "narrative": null,
+      "content": "Abstract\nWe discuss the deformation theory of smooth non-commutative formal groups G in\npositive characteristic.\nUnder a geometric assumption on G, we produce a com-\nmutative formal group H whose distribution bialgebra (hyper-algebra) has a certain\nskewed-Poisson structure π<. This structure gives ﬁrst order deformation data which\nintegrates to the distribution bialgebra of G.\n7",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/table-002",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../tables/table-2.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 8,
+      "pageEnd": 15,
+      "target": "../sections/sec-001-1-introduction.md",
+      "narrative": null,
+      "content": "Introduction\nWe discuss the deformation theory of a smooth ﬁnite-dimensional non-commutative\nformal group G in positive characteristic. Under a geometric assumption on G, we\ncan ﬁnd a commutative formal group such that its associated distribution (or hy-\nper) bialgebra carries a certain skewed-Poisson structure which integrates to give the\noriginal group G. Moreover, if we consider such a skewed-Poisson structure on such\na commutative formal group, we will be able to integrate it to a non-commutative\ngroup. All formal groups G will be assumed to be connected and smooth so that the\nring of form",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Deformation Theory",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/sec-002-2-deformation-theory.md",
+      "narrative": null,
+      "content": "Deformation Theory",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Generalities",
+      "pageStart": 15,
+      "pageEnd": 18,
+      "target": "../sections/sec-003-21-generalities.md",
+      "narrative": null,
+      "content": "Generalities\nIn this section we recall the language of deformation theory (c.f. [2], [8]). We will\nalways assume that k is a commutative ring with unity, and all tensor products are\nover k unless otherwise indicated. All algebras are assumed to be associative with\nunity.\nDeﬁnition 2.1.1.\nAssume that A is a k-algebra. Denote the multiplication of A by ·. Let n ∈Z≥1∪\n{∞}, and denote k[λ]/λ∞:= k[[λ]]. Denote also A[λ]/λn+1 := A⊗kk[λ]/λn+1.\n2.1.1.1 Suppose that for 1 ≤i < n + 1 there is a series ⋆i of k[λ]/λn+1-linear\nmaps\n⋆i : A[λ]/λn+1⊗A[λ]/λn+1→A[λ]/λn+1\nsuch that\n⋆λ\n:=\n· + P\n1≤i<n+1 λi⋆i\ndeﬁne",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Deformation of Sg",
+      "pageStart": 18,
+      "pageEnd": 21,
+      "target": "../sections/sec-004-22-deformation-of-sg.md",
+      "narrative": null,
+      "content": "Deformation of Sg\nAs indicated in the introduction, the motivation for our results in the positive charac-\nteristic case is to consider the universal enveloping algebra Ug of a ﬁnite dimensional\nLie algebra g as a deformation of the symmetric algebra Sg. Speciﬁcally, we take\n⋆1 to be the KKS-Poisson bracket induced by the Lie bracket [ , ] of g as in (Eqn.\n1.0.3).\nRemark 2.2.1.\nTo understand the naturalness of considering the KKS-Poisson bracket on Sg,\nlet us assume for this section that A is commutative k-algebra with multiplica-\ntion ·. We follow [2, 19.4].\n2.2.1.1. Suppose that ⋆1 : A⊗A→A i",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Gr¨obner-Shirshov Bases",
+      "pageStart": 21,
+      "pageEnd": 21,
+      "target": "../sections/sec-005-3-grobner-shirshov-bases.md",
+      "narrative": null,
+      "content": "Gr¨obner-Shirshov Bases\nWe will use Gr¨obner-Shirshov bases to control the structure of the algebras Dist(G)\nand to show that they may be obtained through deformations of commutative alge-\nbras. In this chapter we will recall the language and basic results of noncommutative\nGr¨obner-Shirshov bases needed in the following as well as describe its relation to the\ndeformation theory of Sg to Ug. We will make use of Gr¨obner-Shirshov basis tech-\nniques for k not necessarily a ﬁeld, details of which may be found in [17]. See also\n[18] for the case where k is a ﬁeld. We will content ourselves here wi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Generalities",
+      "pageStart": 21,
+      "pageEnd": 24,
+      "target": "../sections/sec-006-31-generalities.md",
+      "narrative": null,
+      "content": "Generalities\nAssume for the remainder of this section that A is an associative unital k-algebra\nwhich is free as a k-module and k is a commutative ring with one. We also assume\nthat A does not have any quasi-zeros which are elements a ∈A \\ {0} such that for\nall b, c ∈A not both 1 we have bac = 0. We clarify notation: if Λ is an k-module, we\nwill indicate a spanning set X as Λ = k⟨X⟩; if A is a k-algebra, which is generated,\nas a k-algebra, by a set X we shall indicate this by A = k (X); more generally, if I\nis an ideal of a k-algebra A which is generated by a set X, we shall indicate this by\nI",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "PBW for Ug",
+      "pageStart": 24,
+      "pageEnd": 30,
+      "target": "../sections/sec-007-32-pbw-for-ug.md",
+      "narrative": null,
+      "content": "PBW for Ug\nWe now illustrate the connection between Gr¨obner-Shirshov bases and the Jacobi\nidentity (c.f. [21]). For this section, we shall assume that k is a ﬁeld of zero charac-\nteristic. Again, all algebras are associative with unity.\nProposition 3.2.1. Let g be a free module over k, a commutative ring with unity,\nand assume that g has a skew-symmetric pairing:\n[ , ] : g⊗g→g\nChoose a basis g = k⟨xα⟩α∈A and suppose that A is well ordered by <. Let J be the\ntwo sided-ideal of Tg:\nJ := (xy −yx −[x, y] | x, y ∈g)\nand impose a graded lexicographic ordering on Tg via < with deg(xα) = 1 for α ∈A.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/table-003",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 29,
+      "pageEnd": 29,
+      "target": "../tables/table-3.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Formal Groups",
+      "pageStart": 30,
+      "pageEnd": 30,
+      "target": "../sections/sec-008-4-formal-groups.md",
+      "narrative": null,
+      "content": "Formal Groups\nIn this section we brieﬂy recall the notion and language of smooth connected formal\ngroups. For ease of exposition, let us assume that k is a ﬁeld.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Formal Group Laws",
+      "pageStart": 30,
+      "pageEnd": 35,
+      "target": "../sections/sec-009-41-formal-group-laws.md",
+      "narrative": null,
+      "content": "Formal Group Laws\nDeﬁnition 4.1.1.\n4.1.1.1 An n-dimensional formal group law is a system of power series F =\n{Fi}n\ni=1 in k[[x1, . . . , xn, y1, . . . , yn]] = k[[x, y]] of the form\nFi(x, y) = xi + yi +\nX\nJ,K\nci\nJ,KxJyK\nwhere we impose the conditions:\n(a) ci\nJ,K = 0 if J or K = 0\n(b) The Fi are assumed to satisfy the associativity condition:\nF(x, F(y, z)) = F(F(x, y), z)\n4.1.1.2 We say that a formal group law F is commutative if ci\nJ,K = ci\nK,J for all\ni and all J, K.\n4.1.1.3 A morphism φ of formal group laws F and G is an n-tuple φ = {φi}n\ni=1\nof power series φi ∈k[[x]] such that:\nF(φ(x), φ(y",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Bialgebras of Formal Groups",
+      "pageStart": 35,
+      "pageEnd": 41,
+      "target": "../sections/sec-010-42-bialgebras-of-formal-groups.md",
+      "narrative": null,
+      "content": "Bialgebras of Formal Groups\nIn this section we will assume that G is a smooth ﬁnite dimensional connected formal\ngroup over k, a commutative ring with unity.\nRemark 4.2.1. If A is a topological k-algebra, then we may form the continuous\nlinear dual:\nA∗c := Homc\nk(A, k)\nwhere k is considered to have the discrete topology. We have a natural pairing:\nA∗c × A\n⟨, ⟩\n/ k\n(X, x) \u001f\n/ ⟨X, x⟩= X(x)\nDeﬁnition 4.2.2.\nLet k be a commutative ring with one. Let C be one of the following categories:\n• The category of k-modules with the usual tensor product and usual mor-\nphisms.\n• The category of proﬁnite-k-mo",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Deformations and Gn a",
+      "pageStart": 41,
+      "pageEnd": 41,
+      "target": "../sections/sec-011-5-deformations-and-gn-a.md",
+      "narrative": null,
+      "content": "a\nAssume for the remainder of this section that k is an Fp-algebra. Let G be a (smooth\nconnected) formal group over k. Denote by g the formal completion at 0 of the Lie\nalgebra Lie(G). Denote by ga the formal variety g with the structure of a formal\ngroup variety induced by the diagonal map of Lie(G). We discuss some generalities\non and introduce notation for Dist(G).",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Multiplicative Basis",
+      "pageStart": 41,
+      "pageEnd": 44,
+      "target": "../sections/sec-012-51-multiplicative-basis.md",
+      "narrative": null,
+      "content": "Multiplicative Basis\nWe denote the co-multiplication of k[[G]] by m and the co-multiplication of Dist(G) by\n∆. As the co-multiplications are obtained as the transpose of the algebra structures of\nDist(G) and k[[G]] respectively, by virtue of Cartier duality, the non-commutativity of\nG is reﬂected equally in the non-co-commutativity of m and in the non-commutativity\nof the algebra structure of Dist(G). As the existence of a unique antipode is guar-\nanteed in this setting [5, II.2.8], we shall ignore the Hopf algebra structure almost\ncompletely and concentrate only on the k-bialgebra structure.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Dist(G) as a Quotient",
+      "pageStart": 44,
+      "pageEnd": 48,
+      "target": "../sections/sec-013-52-distg-as-a-quotient.md",
+      "narrative": null,
+      "content": "Dist(G) as a Quotient\nWe continue the assumption that G is a smooth connected ﬁnite dimensional formal\ngroup over an Fp-algebra k.\nRemark 5.2.1. We would like to identify Dist(G) as the quotient of a free associative\nalgebra in a manner analogous to identifying in the zero characteristic case:\nDist(G) = ULie(G) = TLie(G)/(ηζ −ζη −[η, ζ] | η, ζ ∈Lie(G))\nWe have two main problems. The ﬁrst, indicated by the example of (Eqn. 1.0.2), is\nthat Lie algebra of a formal group in characteristic p does not carry enough informa-\ntion to recover the group.\n44\nThe second main problem is that although the di",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/table-004",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 46,
+      "pageEnd": 46,
+      "target": "../tables/table-4.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Commutative Approximation",
+      "pageStart": 48,
+      "pageEnd": 48,
+      "target": "../sections/sec-014-6-commutative-approximation.md",
+      "narrative": null,
+      "content": "Commutative Approximation\nIn characteristic zero, one knows that any commutative formal group is isomorphic\nto Gn\na for some n. The deformation theory for Dist(G) in the preceding sections\nrelates Dist(G) to Dist(ga) via a deformation as k-bialgebras.\nHowever, as not\nevery commutative formal group of dimension dim(G) is isomorphic to Gn\na, one may\nconsider this deformation too course. For this reason, we shall drop the desire to have\na deformation as a k-bialgebra and only examine weak deformations of the algebra\nstructure of Dist(G). The goal of this chapter is to describe certain not necessa",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Categories",
+      "pageStart": 48,
+      "pageEnd": 52,
+      "target": "../sections/sec-015-61-the-categories.md",
+      "narrative": null,
+      "content": "The Categories\nLet us now introduce formally the three categories under consideration, FG1 and\nFGL1.\nDeﬁnition 6.1.1.\n6.1.1.1 Let G be a formal group over k of (ﬁnite) dimension n. We say that G is\n1-geometric) if there are n one-dimensional formal subgroups Hi whose images\nin G generate G. More precisely, we are saying that there exists an isomorphism\nφ of formal varieties such that the following diagram commutes:\nQ Hi\nφ\n/\n\u000f\nG\nHi\n?\u001f\nO\n={\n{\n{\n{\n{\n{\n{\n{\n{\n48\nwhere the vertical and diagonal arrows are homomorphisms of formal groups.\n6.1.1.2 Suppose that G is 1-geometric. We say that a choice of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Constructing Formal Groups",
+      "pageStart": 52,
+      "pageEnd": 62,
+      "target": "../sections/sec-016-62-constructing-formal-groups.md",
+      "narrative": null,
+      "content": "Constructing Formal Groups\nFor this section, we denote by G a 1-geometric formal group and ﬁx {Hi}i∈I a gener-\nating family of formal one-dimensional formal subgroups. We denote by Lie(G) the\nLie algebra of G, and denote by g the formal variety obtained by the completion of\nLie(G) at 0. We denote by ga the formal variety g together with the additive formal\ngroup structure given by the diagonal map. In this section we construct on g a sec-\nond formal group structure, given by the {Hi}i∈I. It is on gc that our skew-Poisson\nstructure π< will live. Our construction proceeds roughly as follows:\n1.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Morphisms",
+      "pageStart": 62,
+      "pageEnd": 67,
+      "target": "../sections/sec-017-63-morphisms.md",
+      "narrative": null,
+      "content": "Morphisms\nSuppose that G is a 1-geometric formal group with a generating family Hi,→G of\none-parameter subgroups. In the previous section, under the choice of a geometric\nordered coordinate system x< = {x1 < · · · < xn} for the Hi we showed that Dist(Hi)\nhas a skewed-Poisson structure π< which weakly integrates to Dist(G). Moreover,\nthe pair (Dist(Q\ni Hi), π<) was an element of the category SPL1. We now show that\nif y< = {y1 < · · · < yn} is another choice of a geometric ordered coordinate system,\nwith the same ordering then we have an isomorphism of SPL1. We will also discuss\nmorphisms and th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Special Linear Group",
+      "pageStart": 67,
+      "pageEnd": 70,
+      "target": "../sections/sec-018-64-special-linear-group.md",
+      "narrative": null,
+      "content": "Special Linear Group\nWe now give an example of π< for the case where G is the formal completion of\nthe special linear group, SL2. As noted above (Rmk. 6), there are many choices of\ngenerating family of one parameter subgroups. For example, we have {Gm, Ga, Ga}\ngiven (in coordinates) by:\n\u0012 x + 1\ny\nz\n1 + w\n\u0013\nwith 1 + w = 1 + yz\n1 + x\nand {Ga, Ga, Ga} given by:\n\u0012 1\n0\nz\n1\n\u0013 \u0012 1 + x\n−x\nx\n1 −x\n\u0013 \u0012 1\ny\n0\n1\n\u0013\nWe will content ourselves with a description of the ﬁrst case as the second, at least\nfor this choice of coordinates, is highly combinatorial and unenlightening.\nFor the ﬁrst we the co-multiplica",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Concluding Remarks",
+      "pageStart": 70,
+      "pageEnd": 72,
+      "target": "../sections/sec-019-7-concluding-remarks.md",
+      "narrative": null,
+      "content": "Concluding Remarks\nWe wish to describe a few generalizations of the above result, as well as indicate areas\nof future work. In the preceding chapter, we only made of the assumption that k is\na ﬁeld for two purposes: to guarantee that the one parameter subgroups Hi were\ncommutative; and to assert in (Prop. 5.2.2) that we had a Gr¨obner-Shirshov basis\nfor the ideal I. This gives two immediate possibilities for generalization. First, We\ncould more generally assume that there are some commutative formal subgroups Hi\nfor 1 ≤i ≤k which generate G and such that P\ni dim(Hi) = dim(G). The analysis\nfor",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 72,
+      "pageEnd": 73,
+      "target": "../sections/sec-020-references.md",
+      "narrative": null,
+      "content": "References\n[1] Abe, E.; “Hopf Algebras.” Cambridge University Press, New York, 1977.\n[2] Cannas da Silva, A; Weinstein, A; “Geometric models for noncommutative\nalgebras.” Berkeley Mathematics Lecture Notes, 10 American Mathematical\nSociety, Providence, RI; Berkeley Center for Pure and Applied Mathematics,\nBerkeley, CA, 1999.\n[3] Corti˜nas, G; “An Explicit Formula for PBW Quantization.” math.QA/0001127.\n[4] Demazure, M; Gabriel, P; “Introduction to algebraic geometry and algebraic\ngroups.” North-Holland Mathematics Studies, 39 North-Holland Publishing\nCo., Amsterdam-New York, 1980.\n[5] Dieudonn",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/leitner2005-thesis/blocks/table-005",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 72,
+      "pageEnd": 73,
+      "target": "../tables/table-5.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    }
+  ]
+}

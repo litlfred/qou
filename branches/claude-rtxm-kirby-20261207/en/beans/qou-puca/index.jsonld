@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-puca",
+  "dcterms:title": "R4: A~4 carrier saturation crossover — structural origin (new datum from 6Li discriminator)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T20:19:40Z",
+  "dcterms:modified": "2026-07-13T20:41:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-puca--r4-a4-carrier-saturation-crossover-structural-orig.md"
+  },
+  "dcterms:description": ""
+}

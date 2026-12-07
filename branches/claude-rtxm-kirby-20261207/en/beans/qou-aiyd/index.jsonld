@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-aiyd",
+  "dcterms:title": "Remark interpreting [bufetov2020] at rem:hecke-markov-interpretation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:34:22Z",
+  "dcterms:modified": "2026-11-29T10:24:07Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-aqfj/",
+    "dcterms:identifier": "qou-aqfj",
+    "dcterms:title": "Remark-interpreting queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aiyd--remark-interpreting-bufetov2020-at-remhecke-markov.md"
+  },
+  "dcterms:description": "Record the q-convention check: which of the paper's two q-ranges (convergence of sum q^{-l(w)} vs the later q in [0,1)) applies to Prop 2.3, and whether the substrate q_0 > 1 sits inside it, before the Mallows-measure statement is relied on at q_0.\n\n**From the source**\n- Prop. 2.3 (Sec. 2.3) — The Mallows measure is a reversible stationary measure of any random walk on a Hecke algebra of a Coxeter group.\n  Use here: Sources the 'targets the Mallows measure' assertion in the probability picture of rem:hecke-markov-interpretation.\n\nSource: `bufetov2020` (bib key; PDF not committed to this repo)\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

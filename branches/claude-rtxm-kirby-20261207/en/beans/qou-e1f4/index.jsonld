@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-e1f4",
+  "dcterms:title": "4891 merged (0942cd1e30, rebase). Precision gates were RED on merge but attributed INHERITED from main, not the PR: route75 not flagged; NEW raw-float64 = cross-check-trM-1ppb only; q0 gate NEW=0. Root lake build NOT verifiable in sandbox. Copilot review requested but NOT waited for -- user authorised",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T02:46:36Z",
+  "dcterms:modified": "2026-10-04T15:16:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e1f4--4891-merged-0942cd1e30-rebase-precision-gates-were.md"
+  },
+  "dcterms:description": "## Summary of Changes\n\nSession log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted."
+}

@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUDIT: a convention-C dependency can survive as a derived IDENTITY — invisible to every detector class (qou-u5z0)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u5z0",
+  "dcterms:title": "AUDIT: a convention-C dependency can survive as a derived IDENTITY — invisible to every detector class",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T17:24:15Z",
+  "dcterms:modified": "2026-11-29T10:26:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cdx1/",
+    "dcterms:identifier": "qou-cdx1",
+    "dcterms:title": "MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u5z0--audit-a-convention-c-dependency-can-survive-as-a-d.md"
+  },
+  "dcterms:description": "Found while sweeping for convention-C spellings during the `qou-cds1` excision.\n**The instance is low-stakes; the class is not.**\n\n## The instance\n\n[`computations/qbeta/toroidal_harmonics.py:48-52`](../computations/qbeta/toroidal_harmonics.py):\n\n    # The Markov parameter is z = sqrt(q)/(1+q). Let q = e^(-eta).\n    # Then z = 1 / (2 cosh(eta/2)).\n    # w = z^2 = 1 / (4 cosh^2(eta/2)) = 1 / (2 (cosh(eta) + 1))\n    # Therefore, x = cosh(eta) maps to:\n    x_w = 1/(2*w) - 1\n\nThe live line is `x_w = 1/(2*w) - 1`. That identity is **exact under convention\nC and simply wrong under D** — measured at the proton pin, with `eta = -ln q`:\n\n    C:  z = 0.49932033418369   w = z^2   1/(2w)-1 = 1.005448433353561 == cosh(eta)   TRUE\n    D:  z = 0.61268803714647   w = z^2   1/(2w)-1 = 0.331960061687155  vs 1.005448…  FALSE\n\nOff by a factor of 3, not a perturbation. The derivation is\n`cosh(η) = 2cosh²(η/2) − 1` composed with `z_C = 1/(2cosh(η/2))`; neither step\nsurvives `z_D = q³/(q²+1)`.\n\n**Scope, stated honestly: LOW.** The module emits **no witness**, and its\napparent importer (`qbeta_toroidal_harmonics_basis_probe.py`) only names it in\nits own docstring — it does not import it, and carries no `cosh`, no\n`sqrt(q)` and no `z` of its own. So this is exploratory/standalone code, not\nfeeding production. Fix it when the file is next touched; it does not gate the\nexcision.\n\n## The class — this is why it is filed\n\n**A convention-C dependency can survive as a *derived identity*: no z\nexpression, no z literal, no witness edge.** Every detector deployed on this\ncampaign is blind to it:\n\n| detector | keys on | sees this? |\n|---|---|---|\n| expression scan (mine) | `1/(sqrt q + …)`, `sqrt(q)/(q+1)`, return forms | **no** — no z expression in the code |\n| value-literal scan (mine, `486178eb26`) | the decimal `0.49932…` | **no** — no literal |\n| witness-layer intersection (sibling) | witnesses carrying the C fingerprint | **no** — emits no witness |\n| consumer read-edge (sibling, #5669) | who *reads* a C-frame witness | **no** — no read edge |\n\nThe C-ness lives entirely in a **comment plus an arithmetic identity**. Only\nre-deriving the mathematics finds it.\n\n## How it was found, and the cheap generalisation\n\nBy enumerating **mathematically equivalent spellings of z_C** and grepping for\neach, rather than grepping for the spellings already known. Seven forms all\nevaluate to `0.499320334183694452` at the proton pin:\n\n    1/(sqrt q + 1/sqrt q)      sqrt(q)/(q+1)        q**0.5/(1+q)\n    (q**0.5 + q**-0.5)**-1     1/(2*cosh(ln q/2))   0.5/cosh(0.5*log q)\n    Re 1/(2*cos(-i*ln q/2))\n\nThe **hyperbolic** family is the one that pays: `z_C = 1/(2 cosh(η/2))` with\n`η = ln q`. Nothing in the campaign greps `cosh`.\n\nTwo notes for whoever automates this:\n\n- **Narrow to the reciprocal shape.** Bare `cosh(` is **873** hits corpus-wide\n  (toroidal harmonics, Ohtsuki ladders); `1/(2 cosh(…))` is 17, of which 15 are\n  the harmonic normaliser `1/(2 cosh η)` — **no half-argument**, a different\n  quantity. `z_C` needs `η/2`. The half is the discriminator.\n- **Selftest with a negative case.** My first cut of the regex failed its own\n  positive selftest (`mp.mpf(1) / (…)` is not a bare `1`), and would have\n  reported a clean surface. Include the negative `two_cosh_u = 2 * mp.cosh(u)`\n  so a widened pattern cannot silently swallow the normaliser.\n\n\n## Second sweep round — three more equivalence classes, all CLEAN\n\nContinued the method. Verified numerically that these also equal\n`z_C = 0.499320334183694452` at the proton pin, then greped each with\nselftests:\n\n| spelling | corpus hits | verdict |\n|---|---|---|\n| `1/sqrt([2]_q + 2)` (also `1/sqrt(q + 1/q + 2)`, `1/sqrt((q+1)^2/q)`) | **0** | clean |\n| `0.5*sech(ln q / 2)` | **0** | clean |\n| `1/[2]_{sqrt q}` — reciprocal of `sqrt(q) + 1/sqrt(q)` | 2 files define it, **0 invert it** | clean |\n\nThe third needs the detail, because it is the near miss:\n\n    qbeta_cosh_q_sinh_q_candidate_scan.py:72   two_q_half = mp.sqrt(q) + 1/mp.sqrt(q)\n    qbeta_sym_part_hecke_natural_form.py:97    two_q_half = sp.sqrt(q) + 1/sp.sqrt(q)   # [2]_{q^(1/2)}\n\n`1/two_q_half` **is** z_C exactly. Neither file takes that reciprocal — the\nfirst only records it as witness data, the second **multiplies**\n(`form_2 = -two_q_half * h_tilde**2 / 2`). So `[2]_{q^(1/2)}` is a quantity in\nits own right here, a Hecke natural form, and both are legitimate.\n\n**They are one reciprocal away, though.** A future edit that divides by\n`two_q_half` becomes a convention-C site under a name containing no `z`, no\n`sqrt(q)/(q+1)`, and no `0.49932`. Worth a watch pattern rather than a fix:\nflag `/\\s*two_q_half` or `two_q_half\\s*\\*\\*\\s*-1`.\n\n**Net across both rounds:** ten equivalence classes enumerated, one live site\nfound (the hyperbolic identity above), one near-miss class recorded, the rest\nclean. Recording the negatives so the next agent does not re-sweep them — the\nvalue of the method is knowing which forms are *excluded*, not only which hit.\n\n\n## 2026-10-10 re-audit verdict: **LIVE** (bean `qou-am5t`)\n\nA convention-C dependency surviving as a DERIVED IDENTITY, invisible to every\ndetector. Live, and the bean's own framing is right: the instance is low-\nstakes, the class is not. No value-based detector can see an identity that no\nlonger mentions `z`.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9.\n\n---\n\n## 2026-10-10 — the class has a SECOND, bigger member, and it is now drained: 4 producers wrote convention C into their own witnesses as a STRING\n\nRe-audit of the C→D migration tracker (session epic `qou-am5t`). This bean\nfiled the *derived-identity* shape. Chasing its own recommended discriminator —\nthe hyperbolic family, `z_C = 1/(2 cosh(η/2))` — turned up a different and more\nconsequential shape in the same family: **a convention surviving as a string\nliteral bound for a witness field.**\n\n### What was found\n\nNine committed non-`_deprecated` witnesses carry the C formula as text:\n\n```sh\ngrep -rln \"sqrt(q)+1/sqrt(q)\\|sqrt(q) + 1/sqrt(q)\" --include=*.witness.json computations/ | grep -v _deprecated\n```\n\nThey split three ways, and the split is the finding:\n\n**(A) Correct records — 3 files, no action.**\n\n| witness | why it is correct |\n|---|---|\n| `cal4-disguise-hunt` | the string is the **detector's own finding text** about C-blindness. Same adjudication as `intra_ordering_value_fingerprint_audit.py` in the comparison ledger: a detector must carry the value it detects with. |\n| `h4-markov-weights-closed-form` | `markov_z_convention = \"C (…) — deliberately, and ONLY here: this arm reproduces a C-era artifact and must be evaluated at the z that artifact used\"`. **Exemplary** — this is exactly what a declared comparison arm should look like. |\n| `qbeta/gram-mp-path-convention-d-migration` | `description` narrating the straddle that was **fixed**. Historical. |\n\n**(B) Four producers whose live `z` is convention D and whose witness label was convention C — ALL FOUR FIXED HERE.**\n\n| producer | live `z` (D) | C label site(s) | witness field |\n|---|---|---|---|\n| `qbeta/qbeta_symbolic_chain_alpha_b.py` | `:114` | `:233` | `/data/symbolic_closed_forms/z` |\n| `qbeta/qbeta_alpha_eff_hoefsmit_symbolic_probe.py` | `:71` | `:16` docstring, `:107` banner, `:166` | `/data/alpha_eff_symbolic` |\n| `deltalambda/nuclear_quotient_jones_torus_link_probe.py` | `:59` | `:16` docstring, `:146` | `/context/markov_parameter` |\n| `rigid_monoidal_gap_invariance_check.py` | `:72` (as `Z`) | `:29` docstring, `:228-230` | `/data/hecke_convention` |\n\nAll four re-run after the fix: **exit 0, and the semantic diff of each witness\nis EXACTLY ONE LINE — the label. Every number byte-identical.** That is the\ncleanest available confirmation of the diagnosis: these producers have been\ncomputing convention D all along and only *describing* themselves as C.\n\n**(C) Two residual items, not fixed, recorded.**\n\n- `demazure-markov-trace.witness.json` — producer `:167` is D, but the witness\n  is genuinely `scriptHash`-stale (`f5171246af95` → `9a3af82f7874`) and\n  `computedAt 2026-07-05`, i.e. **pre-ruling**. Its `sqrt(q)+1/sqrt(q)` is not\n  a label: it is **substituted into every published `w0`** across every\n  partition, so the whole symbolic payload is a C-frame object. This one the\n  existing staleness gate *can* see; a re-run is a real recompute with real\n  output changes and is **not** in scope for a label fix.\n- `constit_factor_and_volhyp_test.py:98` — **not a defect.** Live `z` is D at\n  `:86`; `\"sqrt(q)+1/sqrt(q)\"` is a **search-basis label** in a factor search,\n  commented `# = 1/z`. The *comment* is now wrong (under D,\n  `1/z_D = (q²+1)/q³ ≠ √q + 1/√q`) while the basis element is a perfectly\n  legitimate expression to search over. Cosmetic; flagged, not changed.\n\n### Why this bean is the right home: EVERY detector is blind, and for a NEW reason\n\nThe table in this bean's own §class section holds, and a fifth row is worse than\nthe four already there:\n\n| detector | keys on | sees a C string in a witness field? |\n|---|---|---|\n| expression / shape scan | `z` **assignment and return expressions** | **no** — a string literal is not an expression |\n| **value audit** (`scripts/convention-c-value-audit.py`) | compiles the RHS and **evaluates** it | **no** — the RHS is a Python `str`; it evaluates to **itself**, never to `0.4993…` |\n| witness-layer intersection | witnesses carrying the C **fingerprint value** | **no** — there is no number, only text |\n| witness staleness (`witness_dependency_drift.py`) | `scriptHash` drift | **no** — three of the four **MATCHED**, so it reported them *fresh*, and it was right: the witness faithfully recorded a producer that misdescribed itself |\n| algebraic-signature counter-move (`(q²+1)` divides the peel denominator) | the **answer's** factorisation | **no** — no answer to factor |\n\nThe value audit is the one that matters, because it is the campaign's\nevasion-proof detector: it cannot be beaten by re-spelling `z`, since it\nevaluates rather than matches. **It is beaten by not being an expression at\nall.**\n\n**And this is the exact MIRROR IMAGE of the recorded root of taxonomy rows\n22 / 25 / 26** — *\"the interesting text is assumed to be a `str` in the AST, at\nthe call.\"* There, the interesting text was a `str` and the detector read it\npositionally as an expression. Here the interesting text **is** a `str` and\nevery detector assumes it is an expression. Same assumption, opposite polarity,\nand it hid the opposite half of the surface.\n\n### Two smaller traps caught while measuring, each of which cost a wrong claim\n\nBoth are recorded because I made them, not because I avoided them:\n\n1. **`computation.script` is the witness STEM, not a path.** A stem→producer\n   resolver that transforms `nuclear-quotient-jones-torus-link` →\n   `nuclear_quotient_jones_torus_link.py` reports **PRODUCER NOT IN TREE** for\n   three of these six, because the producers carry suffixes the stem drops\n   (`_probe`, `_check`, `_test`). All three are right there. A \"producer\n   missing\" verdict from a stem transform is a statement about the transform.\n2. **The identifier's CASE.** `rigid_monoidal_gap_invariance_check.py` binds\n   `Z = Q**3 / (Q**2 + 1)` at `:72` — capital. A grep for a lowercase `z`\n   assignment reports the file as having **no `z` binding at all**, and I wrote\n   exactly that into its docstring before re-checking and correcting it in the\n   same session. Same class as the Lean-side `markovZC` / `markovZc` collision.\n\n### The original instance is STILL LIVE and is unchanged\n\n`computations/qbeta/toroidal_harmonics.py:48-52` still carries\n`x_w = 1/(2*w) - 1`, exact under C and off by a factor of 3 under D, with the\nC derivation in the comment above it. Scope unchanged and still **LOW** (emits\nno witness; its apparent importer only names it in a docstring). Left alone\nper this bean's own instruction: *\"Fix it when the file is next touched; it\ndoes not gate the excision.\"*\n\n### One figure in this bean has moved — re-measure, do not quote\n\nThis bean records *\"bare `cosh(` is **873** hits corpus-wide\"*. Measured\n2026-10-10, excluding `.claude/worktrees/` and `_deprecated`: **473**. Whether\nthat is drain or a different exclusion set is **not** established here — the\nbean does not say what its own scan excluded, and a live agent worktree inflates\nany repo-root walk. The *discriminator* is unaffected and still works: the\nreciprocal half-argument shape `1/(2*cosh(…))` returns **10 hits**, of which 7\nare `scripts/convention-c-triage.py`'s own selftest and documentation, 1 is the\n`pm_qm_pythagorean_identity` normaliser `1/(2 cosh η)` (**no half-argument** — a\ndifferent quantity, exactly as this bean warns), and 2 are the C sites named\nabove.\n\n### Status\n\nStaying `todo`. Part (B) is drained and part (A) needs nothing, but the bean's\n**original** instance is still live by its own triage, and part (C) carries one\ngenuine stale-payload witness (`demazure-markov-trace`) whose re-run is a real\nrecompute. The class statement — *a convention can survive with no expression,\nno literal, and no witness edge* — is what this bean is for, and it now has two\nconfirmed shapes rather than one.\n\nReproduce:\n\n```sh\ngrep -rln \"sqrt(q)+1/sqrt(q)\\|sqrt(q) + 1/sqrt(q)\" --include=*.witness.json computations/ | grep -v _deprecated\ngrep -rnE \"1\\s*/\\s*\\(\\s*2\\s*\\*?\\s*(mp\\.)?cosh\" --include=*.py . | grep -v worktrees | grep -v _deprecated\n```\n\n## Round 86 Progress (PR #8398)\n- Branch: `feat/round86-irrcubic-resolvent3-dimsum5-tau1-satdiff-43c1`\n- Commit 1 (code + probe): `b5de63778dc1a1dd5f06089955f845fb94bba20f`\n- Commit 2 (witness): `cda43c1b21fb03c917cb1d6c4ebc184aeff1e706` (`scriptSha256 = d48339de07d62c85bc2a014c14ff39ca61b8c6091d44dbc01d9abdb15245ae18`)\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-u5z0/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-u5z0</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>AUDIT: a convention-C dependency can survive as a derived IDENTITY — invisible to every detector class</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-24T17:24:15Z">2026-08-24 17:24 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:26:24Z">2026-11-29 10:26 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u5z0--audit-a-convention-c-dependency-can-survive-as-a-d.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-u5z0--audit-a-convention-c-dependency-can-survive-as-a-d.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-u5z0</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-24T17:24:15Z">2026-08-24 17:24 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:24Z">2026-11-29 10:26 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Found while sweeping for convention-C spellings during the <a href="../qou-cds1/"><code>qou-cds1</code></a> excision.
+<strong>The instance is low-stakes; the class is not.</strong></p>
+<h2>The instance</h2>
+<p><a href="../computations/qbeta/toroidal_harmonics.py"><code>computations/qbeta/toroidal_harmonics.py:48-52</code></a>:</p>
+<pre><code># The Markov parameter is z = sqrt(q)/(1+q). Let q = e^(-eta).
+# Then z = 1 / (2 cosh(eta/2)).
+# w = z^2 = 1 / (4 cosh^2(eta/2)) = 1 / (2 (cosh(eta) + 1))
+# Therefore, x = cosh(eta) maps to:
+x_w = 1/(2*w) - 1
+</code></pre>
+<p>The live line is <code>x_w = 1/(2*w) - 1</code>. That identity is <strong>exact under convention
+C and simply wrong under D</strong> — measured at the proton pin, with <code>eta = -ln q</code>:</p>
+<pre><code>C:  z = 0.49932033418369   w = z^2   1/(2w)-1 = 1.005448433353561 == cosh(eta)   TRUE
+D:  z = 0.61268803714647   w = z^2   1/(2w)-1 = 0.331960061687155  vs 1.005448…  FALSE
+</code></pre>
+<p>Off by a factor of 3, not a perturbation. The derivation is
+<code>cosh(η) = 2cosh²(η/2) − 1</code> composed with <code>z_C = 1/(2cosh(η/2))</code>; neither step
+survives <code>z_D = q³/(q²+1)</code>.</p>
+<p><strong>Scope, stated honestly: LOW.</strong> The module emits <strong>no witness</strong>, and its
+apparent importer (<code>qbeta_toroidal_harmonics_basis_probe.py</code>) only names it in
+its own docstring — it does not import it, and carries no <code>cosh</code>, no
+<code>sqrt(q)</code> and no <code>z</code> of its own. So this is exploratory/standalone code, not
+feeding production. Fix it when the file is next touched; it does not gate the
+excision.</p>
+<h2>The class — this is why it is filed</h2>
+<p><strong>A convention-C dependency can survive as a <em>derived identity</em>: no z
+expression, no z literal, no witness edge.</strong> Every detector deployed on this
+campaign is blind to it:</p>
+<table>
+<thead>
+<tr>
+<th>detector</th>
+<th>keys on</th>
+<th>sees this?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>expression scan (mine)</td>
+<td><code>1/(sqrt q + …)</code>, <code>sqrt(q)/(q+1)</code>, return forms</td>
+<td><strong>no</strong> — no z expression in the code</td>
+</tr>
+<tr>
+<td>value-literal scan (mine, <a href="https://github.com/litlfred/qou/commit/486178eb26"><code>486178eb26</code></a>)</td>
+<td>the decimal <code>0.49932…</code></td>
+<td><strong>no</strong> — no literal</td>
+</tr>
+<tr>
+<td>witness-layer intersection (sibling)</td>
+<td>witnesses carrying the C fingerprint</td>
+<td><strong>no</strong> — emits no witness</td>
+</tr>
+<tr>
+<td>consumer read-edge (sibling, <a href="https://github.com/litlfred/qou/issues/5669">#5669</a>)</td>
+<td>who <em>reads</em> a C-frame witness</td>
+<td><strong>no</strong> — no read edge</td>
+</tr>
+</tbody>
+</table>
+<p>The C-ness lives entirely in a <strong>comment plus an arithmetic identity</strong>. Only
+re-deriving the mathematics finds it.</p>
+<h2>How it was found, and the cheap generalisation</h2>
+<p>By enumerating <strong>mathematically equivalent spellings of z_C</strong> and grepping for
+each, rather than grepping for the spellings already known. Seven forms all
+evaluate to <code>0.499320334183694452</code> at the proton pin:</p>
+<pre><code>1/(sqrt q + 1/sqrt q)      sqrt(q)/(q+1)        q**0.5/(1+q)
+(q**0.5 + q**-0.5)**-1     1/(2*cosh(ln q/2))   0.5/cosh(0.5*log q)
+Re 1/(2*cos(-i*ln q/2))
+</code></pre>
+<p>The <strong>hyperbolic</strong> family is the one that pays: <code>z_C = 1/(2 cosh(η/2))</code> with
+<code>η = ln q</code>. Nothing in the campaign greps <code>cosh</code>.</p>
+<p>Two notes for whoever automates this:</p>
+<ul>
+<li><strong>Narrow to the reciprocal shape.</strong> Bare <code>cosh(</code> is <strong>873</strong> hits corpus-wide
+(toroidal harmonics, Ohtsuki ladders); <code>1/(2 cosh(…))</code> is 17, of which 15 are
+the harmonic normaliser <code>1/(2 cosh η)</code> — <strong>no half-argument</strong>, a different
+quantity. <code>z_C</code> needs <code>η/2</code>. The half is the discriminator.</li>
+<li><strong>Selftest with a negative case.</strong> My first cut of the regex failed its own
+positive selftest (<code>mp.mpf(1) / (…)</code> is not a bare <code>1</code>), and would have
+reported a clean surface. Include the negative <code>two_cosh_u = 2 * mp.cosh(u)</code>
+so a widened pattern cannot silently swallow the normaliser.</li>
+</ul>
+<h2>Second sweep round — three more equivalence classes, all CLEAN</h2>
+<p>Continued the method. Verified numerically that these also equal
+<code>z_C = 0.499320334183694452</code> at the proton pin, then greped each with
+selftests:</p>
+<table>
+<thead>
+<tr>
+<th>spelling</th>
+<th>corpus hits</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1/sqrt([2]_q + 2)</code> (also <code>1/sqrt(q + 1/q + 2)</code>, <code>1/sqrt((q+1)^2/q)</code>)</td>
+<td><strong>0</strong></td>
+<td>clean</td>
+</tr>
+<tr>
+<td><code>0.5*sech(ln q / 2)</code></td>
+<td><strong>0</strong></td>
+<td>clean</td>
+</tr>
+<tr>
+<td><code>1/[2]_{sqrt q}</code> — reciprocal of <code>sqrt(q) + 1/sqrt(q)</code></td>
+<td>2 files define it, <strong>0 invert it</strong></td>
+<td>clean</td>
+</tr>
+</tbody>
+</table>
+<p>The third needs the detail, because it is the near miss:</p>
+<pre><code>qbeta_cosh_q_sinh_q_candidate_scan.py:72   two_q_half = mp.sqrt(q) + 1/mp.sqrt(q)
+qbeta_sym_part_hecke_natural_form.py:97    two_q_half = sp.sqrt(q) + 1/sp.sqrt(q)   # [2]_{q^(1/2)}
+</code></pre>
+<p><code>1/two_q_half</code> <strong>is</strong> z_C exactly. Neither file takes that reciprocal — the
+first only records it as witness data, the second <strong>multiplies</strong>
+(<code>form_2 = -two_q_half * h_tilde**2 / 2</code>). So <code>[2]_{q^(1/2)}</code> is a quantity in
+its own right here, a Hecke natural form, and both are legitimate.</p>
+<p><strong>They are one reciprocal away, though.</strong> A future edit that divides by
+<code>two_q_half</code> becomes a convention-C site under a name containing no <code>z</code>, no
+<code>sqrt(q)/(q+1)</code>, and no <code>0.49932</code>. Worth a watch pattern rather than a fix:
+flag <code>/\s*two_q_half</code> or <code>two_q_half\s*\*\*\s*-1</code>.</p>
+<p><strong>Net across both rounds:</strong> ten equivalence classes enumerated, one live site
+found (the hyperbolic identity above), one near-miss class recorded, the rest
+clean. Recording the negatives so the next agent does not re-sweep them — the
+value of the method is knowing which forms are <em>excluded</em>, not only which hit.</p>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
+<p>A convention-C dependency surviving as a DERIVED IDENTITY, invisible to every
+detector. Live, and the bean's own framing is right: the instance is low-
+stakes, the class is not. No value-based detector can see an identity that no
+longer mentions <code>z</code>.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+<hr>
+<h2>2026-10-10 — the class has a SECOND, bigger member, and it is now drained: 4 producers wrote convention C into their own witnesses as a STRING</h2>
+<p>Re-audit of the C→D migration tracker (session epic <a href="../qou-am5t/"><code>qou-am5t</code></a>). This bean
+filed the <em>derived-identity</em> shape. Chasing its own recommended discriminator —
+the hyperbolic family, <code>z_C = 1/(2 cosh(η/2))</code> — turned up a different and more
+consequential shape in the same family: <strong>a convention surviving as a string
+literal bound for a witness field.</strong></p>
+<h3>What was found</h3>
+<p>Nine committed non-<code>_deprecated</code> witnesses carry the C formula as text:</p>
+<pre><code class="language-sh">grep -rln "sqrt(q)+1/sqrt(q)\|sqrt(q) + 1/sqrt(q)" --include=*.witness.json computations/ | grep -v _deprecated
+</code></pre>
+<p>They split three ways, and the split is the finding:</p>
+<p><strong>(A) Correct records — 3 files, no action.</strong></p>
+<table>
+<thead>
+<tr>
+<th>witness</th>
+<th>why it is correct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cal4-disguise-hunt</code></td>
+<td>the string is the <strong>detector's own finding text</strong> about C-blindness. Same adjudication as <code>intra_ordering_value_fingerprint_audit.py</code> in the comparison ledger: a detector must carry the value it detects with.</td>
+</tr>
+<tr>
+<td><code>h4-markov-weights-closed-form</code></td>
+<td><code>markov_z_convention = "C (…) — deliberately, and ONLY here: this arm reproduces a C-era artifact and must be evaluated at the z that artifact used"</code>. <strong>Exemplary</strong> — this is exactly what a declared comparison arm should look like.</td>
+</tr>
+<tr>
+<td><code>qbeta/gram-mp-path-convention-d-migration</code></td>
+<td><code>description</code> narrating the straddle that was <strong>fixed</strong>. Historical.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>(B) Four producers whose live <code>z</code> is convention D and whose witness label was convention C — ALL FOUR FIXED HERE.</strong></p>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>live <code>z</code> (D)</th>
+<th>C label site(s)</th>
+<th>witness field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_symbolic_chain_alpha_b.py"><code>qbeta/qbeta_symbolic_chain_alpha_b.py</code></a></td>
+<td><code>:114</code></td>
+<td><code>:233</code></td>
+<td><code>/data/symbolic_closed_forms/z</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_alpha_eff_hoefsmit_symbolic_probe.py"><code>qbeta/qbeta_alpha_eff_hoefsmit_symbolic_probe.py</code></a></td>
+<td><code>:71</code></td>
+<td><code>:16</code> docstring, <code>:107</code> banner, <code>:166</code></td>
+<td><code>/data/alpha_eff_symbolic</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/nuclear_quotient_jones_torus_link_probe.py"><code>deltalambda/nuclear_quotient_jones_torus_link_probe.py</code></a></td>
+<td><code>:59</code></td>
+<td><code>:16</code> docstring, <code>:146</code></td>
+<td><code>/context/markov_parameter</code></td>
+</tr>
+<tr>
+<td><code>rigid_monoidal_gap_invariance_check.py</code></td>
+<td><code>:72</code> (as <code>Z</code>)</td>
+<td><code>:29</code> docstring, <code>:228-230</code></td>
+<td><code>/data/hecke_convention</code></td>
+</tr>
+</tbody>
+</table>
+<p>All four re-run after the fix: <strong>exit 0, and the semantic diff of each witness
+is EXACTLY ONE LINE — the label. Every number byte-identical.</strong> That is the
+cleanest available confirmation of the diagnosis: these producers have been
+computing convention D all along and only <em>describing</em> themselves as C.</p>
+<p><strong>(C) Two residual items, not fixed, recorded.</strong></p>
+<ul>
+<li><code>demazure-markov-trace.witness.json</code> — producer <code>:167</code> is D, but the witness
+is genuinely <code>scriptHash</code>-stale (<a href="https://github.com/litlfred/qou/commit/f5171246af95"><code>f5171246af95</code></a> → <a href="https://github.com/litlfred/qou/commit/9a3af82f7874"><code>9a3af82f7874</code></a>) and
+<code>computedAt 2026-07-05</code>, i.e. <strong>pre-ruling</strong>. Its <code>sqrt(q)+1/sqrt(q)</code> is not
+a label: it is <strong>substituted into every published <code>w0</code></strong> across every
+partition, so the whole symbolic payload is a C-frame object. This one the
+existing staleness gate <em>can</em> see; a re-run is a real recompute with real
+output changes and is <strong>not</strong> in scope for a label fix.</li>
+<li><code>constit_factor_and_volhyp_test.py:98</code> — <strong>not a defect.</strong> Live <code>z</code> is D at
+<code>:86</code>; <code>"sqrt(q)+1/sqrt(q)"</code> is a <strong>search-basis label</strong> in a factor search,
+commented <code># = 1/z</code>. The <em>comment</em> is now wrong (under D,
+<code>1/z_D = (q²+1)/q³ ≠ √q + 1/√q</code>) while the basis element is a perfectly
+legitimate expression to search over. Cosmetic; flagged, not changed.</li>
+</ul>
+<h3>Why this bean is the right home: EVERY detector is blind, and for a NEW reason</h3>
+<p>The table in this bean's own §class section holds, and a fifth row is worse than
+the four already there:</p>
+<table>
+<thead>
+<tr>
+<th>detector</th>
+<th>keys on</th>
+<th>sees a C string in a witness field?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>expression / shape scan</td>
+<td><code>z</code> <strong>assignment and return expressions</strong></td>
+<td><strong>no</strong> — a string literal is not an expression</td>
+</tr>
+<tr>
+<td><strong>value audit</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-value-audit.py"><code>scripts/convention-c-value-audit.py</code></a>)</td>
+<td>compiles the RHS and <strong>evaluates</strong> it</td>
+<td><strong>no</strong> — the RHS is a Python <code>str</code>; it evaluates to <strong>itself</strong>, never to <code>0.4993…</code></td>
+</tr>
+<tr>
+<td>witness-layer intersection</td>
+<td>witnesses carrying the C <strong>fingerprint value</strong></td>
+<td><strong>no</strong> — there is no number, only text</td>
+</tr>
+<tr>
+<td>witness staleness (<code>witness_dependency_drift.py</code>)</td>
+<td><code>scriptHash</code> drift</td>
+<td><strong>no</strong> — three of the four <strong>MATCHED</strong>, so it reported them <em>fresh</em>, and it was right: the witness faithfully recorded a producer that misdescribed itself</td>
+</tr>
+<tr>
+<td>algebraic-signature counter-move (<code>(q²+1)</code> divides the peel denominator)</td>
+<td>the <strong>answer's</strong> factorisation</td>
+<td><strong>no</strong> — no answer to factor</td>
+</tr>
+</tbody>
+</table>
+<p>The value audit is the one that matters, because it is the campaign's
+evasion-proof detector: it cannot be beaten by re-spelling <code>z</code>, since it
+evaluates rather than matches. <strong>It is beaten by not being an expression at
+all.</strong></p>
+<p><strong>And this is the exact MIRROR IMAGE of the recorded root of taxonomy rows
+22 / 25 / 26</strong> — <em>"the interesting text is assumed to be a <code>str</code> in the AST, at
+the call."</em> There, the interesting text was a <code>str</code> and the detector read it
+positionally as an expression. Here the interesting text <strong>is</strong> a <code>str</code> and
+every detector assumes it is an expression. Same assumption, opposite polarity,
+and it hid the opposite half of the surface.</p>
+<h3>Two smaller traps caught while measuring, each of which cost a wrong claim</h3>
+<p>Both are recorded because I made them, not because I avoided them:</p>
+<ol>
+<li><strong><code>computation.script</code> is the witness STEM, not a path.</strong> A stem→producer
+resolver that transforms <code>nuclear-quotient-jones-torus-link</code> →
+<code>nuclear_quotient_jones_torus_link.py</code> reports <strong>PRODUCER NOT IN TREE</strong> for
+three of these six, because the producers carry suffixes the stem drops
+(<code>_probe</code>, <code>_check</code>, <code>_test</code>). All three are right there. A "producer
+missing" verdict from a stem transform is a statement about the transform.</li>
+<li><strong>The identifier's CASE.</strong> <code>rigid_monoidal_gap_invariance_check.py</code> binds
+<code>Z = Q**3 / (Q**2 + 1)</code> at <code>:72</code> — capital. A grep for a lowercase <code>z</code>
+assignment reports the file as having <strong>no <code>z</code> binding at all</strong>, and I wrote
+exactly that into its docstring before re-checking and correcting it in the
+same session. Same class as the Lean-side <code>markovZC</code> / <code>markovZc</code> collision.</li>
+</ol>
+<h3>The original instance is STILL LIVE and is unchanged</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/toroidal_harmonics.py#L48"><code>computations/qbeta/toroidal_harmonics.py:48-52</code></a> still carries
+<code>x_w = 1/(2*w) - 1</code>, exact under C and off by a factor of 3 under D, with the
+C derivation in the comment above it. Scope unchanged and still <strong>LOW</strong> (emits
+no witness; its apparent importer only names it in a docstring). Left alone
+per this bean's own instruction: <em>"Fix it when the file is next touched; it
+does not gate the excision."</em></p>
+<h3>One figure in this bean has moved — re-measure, do not quote</h3>
+<p>This bean records <em>"bare <code>cosh(</code> is <strong>873</strong> hits corpus-wide"</em>. Measured
+2026-10-10, excluding <code>.claude/worktrees/</code> and <code>_deprecated</code>: <strong>473</strong>. Whether
+that is drain or a different exclusion set is <strong>not</strong> established here — the
+bean does not say what its own scan excluded, and a live agent worktree inflates
+any repo-root walk. The <em>discriminator</em> is unaffected and still works: the
+reciprocal half-argument shape <code>1/(2*cosh(…))</code> returns <strong>10 hits</strong>, of which 7
+are <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-triage.py"><code>scripts/convention-c-triage.py</code></a>'s own selftest and documentation, 1 is the
+<code>pm_qm_pythagorean_identity</code> normaliser <code>1/(2 cosh η)</code> (<strong>no half-argument</strong> — a
+different quantity, exactly as this bean warns), and 2 are the C sites named
+above.</p>
+<h3>Status</h3>
+<p>Staying <code>todo</code>. Part (B) is drained and part (A) needs nothing, but the bean's
+<strong>original</strong> instance is still live by its own triage, and part (C) carries one
+genuine stale-payload witness (<code>demazure-markov-trace</code>) whose re-run is a real
+recompute. The class statement — <em>a convention can survive with no expression,
+no literal, and no witness edge</em> — is what this bean is for, and it now has two
+confirmed shapes rather than one.</p>
+<p>Reproduce:</p>
+<pre><code class="language-sh">grep -rln "sqrt(q)+1/sqrt(q)\|sqrt(q) + 1/sqrt(q)" --include=*.witness.json computations/ | grep -v _deprecated
+grep -rnE "1\s*/\s*\(\s*2\s*\*?\s*(mp\.)?cosh" --include=*.py . | grep -v worktrees | grep -v _deprecated
+</code></pre>
+<h2>Round 86 Progress (<a href="https://github.com/litlfred/qou/pull/8398">PR #8398</a>)</h2>
+<ul>
+<li>Branch: <code>feat/round86-irrcubic-resolvent3-dimsum5-tau1-satdiff-43c1</code></li>
+<li>Commit 1 (code + probe): <a href="https://github.com/litlfred/qou/commit/b5de63778dc1a1dd5f06089955f845fb94bba20f"><code>b5de63778dc1a1dd5f06089955f845fb94bba20f</code></a></li>
+<li>Commit 2 (witness): <a href="https://github.com/litlfred/qou/commit/cda43c1b21fb03c917cb1d6c4ebc184aeff1e706"><code>cda43c1b21fb03c917cb1d6c4ebc184aeff1e706</code></a> (<code>scriptSha256 = d48339de07d62c85bc2a014c14ff39ca61b8c6091d44dbc01d9abdb15245ae18</code>)</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

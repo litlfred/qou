@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9s4f",
+  "dcterms:title": "Remark interpreting modular.qholonomic.modules.pdf at rem:phi-q-aj-machinery-identification-details",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:37:00Z",
+  "dcterms:modified": "2026-11-21T13:32:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vva9/",
+    "dcterms:identifier": "qou-vva9",
+    "dcterms:title": "Remark-interpreting queue (P5.CITE)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9s4f--remark-interpreting-modularqholonomicmodulespdf-at.md"
+  },
+  "dcterms:description": "The improved analyticity across |q| = 1 is directly about the boundary between the corpus's fibre-level formal q and its archimedean real q_0, a distinction AGENTS.md flags as a recurring source of confusion; a remark connecting modularity to that boundary would be more useful than a bare citation.\n\n**From the source**\n- Def. 1.1 with Thm 1.2 (the slash operator), and Thm 1.4 — A q-difference equation is modular when the monodromy relation holds for all of SL(2,Z); it suffices to check the generators S and T, and the generalised q-hypergeometric equation is modular and self-dual with the two natural cocycles equal.\n  Use here: A checkable criterion (two generators) for the modularity of the q-difference equations the corpus works with, and with it the effective solution method the Stokes-matrix work currently lacks.\n\nSource: `library/modularqholonomicmodules/modular.qholonomic.modules.pdf` — no `references.ts` entry yet\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/modularqholonomicmodules/  ->  [garoufalidis-wheeler-modular]\n  Modular q-holonomic modules\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [garoufalidis-wheeler-modular] as the citation key when you do it.\n\n## 2026-11-21 — cite-remarks bean drain (thread \"Interpret citation remarks\", issue litlfred/qou#8806)\n\nrem:phi-q-aj-machinery-identification-details: paragraph citing garoufalidis-wheeler-modular Def. 1.1 + comment 1, Thm 1.2(a), Thm 1.4, §1.5 Thms 1.5-1.7; records that modularity of A-hat_K is the source's conjecture (comment 5), not a theorem.\n\nDone on branch `claude/cite-remarks-2026-11-21` at 3b2491716; status stays in-progress until that branch merges.\nOwner-ruling check (docs/coordination/owner-rulings.md, main 2ae54ab40): no superseded premise found; this is a citation item and touches none of the photon, electron, trace, convention, chi or T(2,n_s) rulings.\n\nPR #8828 merged 2026-11-21 (rebased onto main as a8b394e108). Completed."
+}

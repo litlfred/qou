@@ -1,0 +1,1731 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>f-a-sci should own the math/science schemas: cat-harness holds MATH_BLOCK_KINDS and DAK_BLOCK_KINDS as closed enums while its newer registries are open (qou-7ko6)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7ko6",
+  "dcterms:title": "f-a-sci should own the math/science schemas: cat-harness holds MATH_BLOCK_KINDS and DAK_BLOCK_KINDS as closed enums while its newer registries are open",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-27T05:52:03Z",
+  "dcterms:modified": "2026-11-21T13:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4r9/",
+    "dcterms:identifier": "qou-n4r9",
+    "dcterms:title": "EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7ko6--f-a-sci-should-own-the-mathscience-schemas-cat-har.md"
+  },
+  "dcterms:description": "## 2026-09-27 — measured, on platform pin `37a36ce9296`\n\nOwner, verbatim, two messages: *\"f-a-sci __should__ have scehams for\nmath/science papers.\"* and *\"(like proposition. theorem, proof, etc.... some\nschemas exist somewhere, may ned to be ingreated/updated to cat-harness\nf-a-c)\"*.\n\nThey do exist, and they are in **neither** `folio-assistant-core/` nor\n`folio-assistant-sci/`. They are in `cat-harness/schemas/`.\n\n### Where the theorem/proposition/proof vocabulary actually lives\n\n| what | file | evidence |\n|---|---|---|\n| the kind names | `cat-harness/schemas/block-kinds.ts:42` | `BLOCK_KINDS = [\"definition\",\"theorem\",\"lemma\",\"proposition\",\"corollary\",…,\"conjecture\",…,\"proof\",…]` |\n| the math subset, already named | same file, `:223` | `MATH_BLOCK_KINDS = [\"definition\",\"theorem\",\"lemma\",\"proposition\",\"corollary\",\"conjecture\",\"proof\"]` |\n| the block types carrying `lean` | `cat-harness/schemas/types.ts` | `:691 lean: LeanRef` (required), `:704/:769/:778/:803/:837 lean?: LeanRef`, `:706 proofs?: string[]`, `:99 sorryFree?: boolean` |\n| narrative statement / narrative proof | `types.ts:1028 narrative?: Narrative` + `schemas/narrative.ts` | `:248` comment *\"The proof's .md file contains the narrative proof.\"*; `narrative.ts` is a 4-state machine `not-authored \\| draft \\| confirmed \\| rejected` where `confirmed_by.kind` must structurally be `\"human\"` |\n| the validation rules | `cat-harness/schemas/constraints.ts` (933 lines, 105 math hits) | e.g. `definition-lean-exists` at `:722` |\n| formalization status / review records | `cat-harness/schemas/formalization-types.ts` (695 lines, 104 hits) | `FormalizationStatus`, `LeanReference`, `LeanReviewStatus`, `ReviewRecord` |\n| the `lean.ref` grammar | `cat-harness/schemas/lean-packages.ts` | see the sibling bean |\n| `mpf`-style exact scalars | `cat-harness/schemas/precision-scalar.ts` (71 lines) | `precisionScalar`, `precisionScalarOrNumber` |\n\n`folio-assistant-core/schemas/` (22 files) is **platform infrastructure** —\n`adjudication`, `catalogue`, `changeset`, `dublin-core`, `extraction`,\n`fhir-artifact-index`, `glossary`, `library-ref`, `masked-region`,\n`materialization`, `review-comment`, `review-verdict`. Not one math kind.\n\n`folio-assistant-sci/` has **no `schemas/` directory at all** — only\n`AGENTS.md`, `README.md`, `content`, `contributions.ts`, two config files,\n`library`, `skills`. Its `folio-assistant-sci.json` describes itself as\n*\"Scientific source material used by folios that formalise mathematics — one\ndocument today\"*, i.e. a **library**, not a schema layer. Nothing in its\n`AGENTS.md` mentions schemas (grep: 0 hits).\n\n### The sharp finding: the pattern is already established, and was not applied here\n\n`cat-harness` has TWO open registries, both built precisely to stop a layer's\nvocabulary living in the platform, and both carrying the rule in their own\ndocstrings:\n\n- `content-type.ts` — *\"a registry rather than an enum … each type declares its\n  own filename\"*, owner's rule 2026-09-20.\n- `content-types-base.ts` — *\"the registry is a mechanism and the entries are a\n  layer's opinion. **A layer that does not own a type must not be the place it\n  is declared**, and the split is what makes that enforceable rather than\n  merely stated.\"*\n- `graph-kind-registry.ts` — same shape; `folio-graph-kind.ts` registers `folio`\n  rather than the harness declaring a kind it cannot serve.\n\n`block-kinds.ts` is **not** one of them. It is a closed `as const` tuple, and it\nhardcodes **two downstream layers' vocabularies side by side**:\n`MATH_BLOCK_KINDS` (:223) and `DAK_BLOCK_KINDS` (:327), plus\n`CONTENT_ADAPTERS = [\"paper\",\"dak\"]` (:85). So the exact thing three other\nmodules were refactored to prevent is still true of the one that names theorems.\n\n### What makes the move non-trivial\n\n`types.ts:1068` carries a **compile-time mutual-exhaustiveness proof**:\n\n```ts\ntype _MutuallyExhaustive<A, B> = [A] extends [B] ? ([B] extends [A] ? true : never) : never;\nconst _blockKindsAreExhaustive: _MutuallyExhaustive<Block[\"kind\"], BlockKind> = true;\n```\n\n`BLOCK_KINDS` and the `Block` discriminated union are pinned to each other at\nthe type level. A science layer cannot *add* kinds at load time the way\n`content-type.ts` allows without either (a) breaking that proof, or (b) the\n`Block` union itself becoming extensible. That is the real design question, and\nit is the owner's / platform's call, not a mechanical move.\n\n`MATH_BLOCK_KINDS` / `DOCUMENT_BLOCK_KINDS` (:247, derived by filtering) plus\n`CONTENT_PROFILES = [\"document\",\"paper\"]` and `DOCUMENT_FORBIDS_LEAN = true`\n(:269) mean the *profile* mechanism is already doing some of the work a layer\nsplit would do — a document-profile folio is already forbidden from using\n`lean`. So one honest option is that the current design is **deliberate** and\nthe split should be documented rather than performed.\n\n### Options, and my recommendation\n\n1. **Open `block-kinds.ts` into a registry** like `content-type.ts`, and have\n   `folio-assistant-sci` register the seven math kinds. *Costs:* the\n   exhaustiveness proof must be reworked or dropped; `Block` must become\n   extensible; every `PROFILE_BLOCK_KINDS` / `ADAPTER_BLOCK_KINDS` consumer\n   re-checked. *Risks:* dropping `_blockKindsAreExhaustive` removes the one\n   compile-time guarantee that a kind cannot be added to the union without a\n   name, which `types.ts:933` records as a scar already paid for once.\n   *Commits to:* `Block` as an open union forever.\n2. **Move the pure-science schemas only**, leaving the kind names in core:\n   `formalization-types.ts` (695 lines), `lean-packages.ts` (134),\n   `precision-scalar.ts` (71) → `folio-assistant-sci/schemas/`. *Costs:* 21\n   importers of `lean-packages` alone, all inside `cat-harness`, would import\n   upward from core into sci — which inverts the layering and is probably\n   worse than the status quo. *This is why `lean-packages.ts`'s own docstring\n   argues it belongs in core*: `lean` sits on shared kinds (`remark`,\n   `example`, `algorithm`, `simulator`), so the grammar goes where the field\n   does and only the package LIST is folio data.\n3. **Document the split instead of moving anything** — record in\n   `cat-harness/schemas/block-kinds.ts` and `folio-assistant-sci/AGENTS.md`\n   that the math kinds are core-by-decision (the profile mechanism already\n   fences them), and create `folio-assistant-sci/schemas/` only for genuinely\n   sci-specific things with no core consumer.\n4. **No-op** — nothing changes; the vocabulary stays in `cat-harness` and\n   `folio-assistant-sci` stays a library layer.\n\n**My judgement, not a finding:** option **3**, and only then option 1 if a\nsecond science folio with different kinds actually appears. The reason is\n`lean-packages.ts`'s own argument, which I did not expect and which survived\nchecking: the `lean` field is on *shared* kinds, so the grammar genuinely is\ncore, and the thing that was correctly pushed out was the **list**, not the\nschema. Option 1 buys extensibility nobody has yet asked for at the price of\nthe one compile-time proof in the file. Option 2 inverts the layering outright.\n\n**Default if nothing is decided:** the vocabulary stays where it is, no count\nmoves, and `folio-assistant-sci/` keeps no `schemas/`.\n\n**Blast radius in real terms.** Everything above is in the **platform repo**\n(`litlfred/folio-assistant`), reached here through the symlink and pinned at\n`.folio-assistant-pin` = `37a36ce9296b95a9ad4862d51dc496ac44053143`. qou reads\nit and cannot change it; any move lands there and then needs a pin bump here.\nqou's exposure is **1,306 content blocks carrying a `lean.ref`** — every one of\nthem types against `types.ts` and validates against `constraints.ts`.\n\n## 🟧 OWNER RULING 2026-09-27 — the `lean` grammar goes to f-a-sci; my recommendation is OVERRULED\n\nVerbatim: *\"field sits on shared kinds (remark, example, algorithm, simulator),\nso the grammar genuinely is  vocabulary that goes tp f-a-sci\"*, following\n*\"f-a-sci __should__ have scehams for math/science papers.\"*\n\n**What is overruled.** The recommendation above (option 3, document the split)\nrested on `lean-packages.ts`'s own docstring section *\"Why this is core and not\nthe science layer\"*, which argues: the `lean` field is on **shared** kinds\n(`remark`, `example`, `algorithm`, `simulator`), therefore *\"the grammar\nbelongs wherever the field does, which is core\"*. The owner reverses the\ninference. A `lean` field appearing on a shared kind does **not** make the\ngrammar core; it makes **that field on those kinds** part of the science\nvocabulary. The platform docstring's argument is rejected at its premise, not\nat its conclusion.\n\n**So `lean-packages.ts` carries a superseded rationale**, and it is the module\nwhose docstring a future agent will read first when deciding where any of this\nbelongs. Fixing that docstring is part of enacting the ruling.\n\n### The obstacle, stated precisely\n\nTwo things describe one set of block kinds:\n\n- `Block` (`types.ts:1027-1049`) — a discriminated union of 19 interfaces.\n  `Block[\"kind\"]` is therefore the compile-time type\n  `\"definition\" | \"theorem\" | … | \"figure\"`.\n- `BLOCK_KINDS` (`block-kinds.ts:42`) — a runtime array of the same 19 strings.\n\n`types.ts:1067` makes the compiler refuse to build if they disagree:\n\n```ts\ntype _MutuallyExhaustive<A, B> = [A] extends [B] ? ([B] extends [A] ? true : never) : never;\nconst _blockKindsAreExhaustive: _MutuallyExhaustive<Block[\"kind\"], BlockKind> = true;\n```\n\n**It is not decoration.** `types.ts:933` records what its absence cost:\n`algorithm` and `table` reached the union and never reached **five\nhand-maintained copies** of the kind list, with no error anywhere, excluding\n**461 qou blocks — 13 % of the corpus — from every sweep.**\n\nA registry in the shape of `content-type.ts` accepts entries **at load time**.\nA union is fixed **at compile time**. So \"sci registers `theorem` at runtime\"\nand \"the compiler proves the list matches the union\" cannot both hold in the\npresent shape — that is the whole difficulty, and it is a real one rather than\na preference.\n\n### Options, with what each buys and gives up\n\n**A — parameterise `Block`; the math union and its kind list BOTH move to\nf-a-sci, each layer keeping its own closed proof.**\nCore becomes `Block<Extra = never> = DocumentBlock | Extra`; f-a-sci declares\n`MathBlock`, `MATH_BLOCK_KINDS`, and its own `_MutuallyExhaustive` over them.\n- *Buys:* honours the ruling in full; **keeps the 461-block guarantee**, one\n  closed proof per layer; DAK can follow the same route, so\n  `DAK_BLOCK_KINDS` leaves core too.\n- *Costs:* every core consumer of `Block` becomes generic. `constraints.ts`\n  rules keyed `appliesTo: [\"definition\"]` need the same treatment.\n  Type-level surgery across `types.ts` (1500) + `constraints.ts` (933) and\n  every pipeline consumer.\n- *Risks:* a half-done generic `Block` is worse than either end state —\n  `unknown`/`any` leaks at the boundary would silently re-admit drift.\n- *Commits to:* a generic `Block` permanently.\n\n**B — open registry, drop the proof.**\n- *Buys:* matches `content-type.ts`; cheapest to write.\n- *Costs / risks:* **hands back exactly the guarantee that 461 blocks paid\n  for.** A kind in the union with no registry entry silently drops out of every\n  sweep again, with no error. **Do not take this one.**\n\n**C — open registry plus a RUNTIME exhaustiveness check** (startup assertion +\na test asserting every `Block` variant's `kind` is registered).\n- *Buys:* open registry; the guarantee survives in weaker form.\n- *Costs:* moves the failure from compile time to run time, and only where the\n  check actually runs. This corpus's own repeated lesson is that a gate nobody\n  invokes is documentation — `precision-gates.sh` sat unrun in prose while\n  three dirty witnesses reached `main`.\n\n**D — move the science MACHINERY now, leave the vocabulary in core.**\nMeasured, the unambiguously science-only modules under `cat-harness` are\n**9 files / 4,579 lines**: `content/pipeline/lean-lexer.ts` (289),\n`conditional-class-banner-audit.ts` (473), `conjectural-propagation-audit.ts`\n(324), `migrate-lean-refs.ts` (219), `witness-address.ts` (65),\n`scripts/check-duplicate-decls.ts` (375),\n`scripts/check-self-discharging-instances.ts` (444),\n`scripts/check-mirror-drift.ts` (711), `scripts/partition/instance-rules.ts`\n(1679) — plus three schemas, `formalization-types.ts` (695),\n`lean-packages.ts` (134), `precision-scalar.ts` (71). **≈ 5,479 lines.**\n- *Buys:* no type surgery, no proof change, immediately doable; f-a-sci gets a\n  real `schemas/` + pipeline instead of being a library-only layer.\n- *Costs:* does **not** satisfy the ruling as stated — `theorem`,\n  `proposition`, `proof` and the `lean` field stay in core.\n- *Note:* the remaining core importers of `lean-packages` are the genuinely\n  mixed ones — `types.ts`, `constraints.ts`, `render-latex.ts`, `qa-utils.ts`,\n  `export-json.ts`, the three `adapters/` files — so D does not invert the\n  layering for the 9; it removes them from the count entirely.\n\n**E — D now, A next.**\nD is a no-regret prefix of A: those 5,479 lines have to move under A anyway,\nand moving them first shrinks A's surface and *reveals empirically* which core\nconsumers actually need the math arms of `Block`.\n\n**My judgement, marked as judgement, not a finding:** **E**. D is mechanical,\nlarge, and satisfies *\"f-a-sci should have schemas for math/science papers\"* in\nsubstance this week; A is then the only route that honours the ruling on the\n**vocabulary** without giving back the 461-block guarantee. **B is the option to\nrefuse**, and it is the one that will look most attractive to whoever picks this\nup, because it is a one-file change that appears to match an existing pattern.\n\n**Default if nothing further is decided:** nothing moves. `f-a-sci` stays\nlibrary-only, the math vocabulary stays in `cat-harness`, and\n`lean-packages.ts` keeps a docstring the owner has now rejected.\n\n### One measured absence worth recording\n\nThere is an extension-namespace mechanism (`schemas/namespaces.ts`:\n`CANONICAL_EXTENSION_PREFIX = \"folio\"`, `isOwnExtensionNamespace`,\n`extension-namespace.test.ts`) and `convention.ts:87` uses it\n(`CONVENTION_EXT = \"folio:convention\"`) — but it is **BPMN**-side. Grepped\n`types.ts` for an extension field on `BlockBase`: **zero hits**. So \"make\n`lean` a sci-namespace extension rather than a base field\" has **no precedent\non blocks**; it is a sub-question of A, not a shortcut past it.\n\n### Where this lands\n\nAll of it is the **platform** repo (`litlfred/folio-assistant`), pinned here at\n`.folio-assistant-pin` = `37a36ce9296b95a9ad4862d51dc496ac44053143`, plus a pin\nbump in qou afterwards. qou's exposure is the same 1,306 blocks carrying a\n`lean.ref`.\n\n## 🟧 OWNER DIRECTIVE 2026-09-27 (same session, after the ruling above)\n\nVerbatim: *\"if gaps, generalize from qou content types so not qou specific and\nmove to f-a-sci\"*.\n\nThis settles the direction — **move** — and adds the constraint that decides how:\n**generalise on the way out.** A module does not go to `f-a-sci` as-is if it\ncarries qou specifics; it gets de-qou-ified first, so `f-a-sci` ends up with\nschemas for *mathematics/science papers*, not schemas for *this* paper.\n\nRead against the options above, this is **E** with D's contents filtered: the\n5,479 lines are the candidate set, and each one needs a qou-specificity check\nbefore it moves. Note the trap the directive is guarding against — the same one\n`lean-packages.ts` already fell into once and was repaired for on 2026-09-18,\nwhen `DEFAULT_LEAN_PACKAGES = [qou, ugb, fred2005]` shipped inside the platform.\nMoving a module from `cat-harness` to `f-a-sci` **without** that check relocates\nthe defect rather than fixing it: `f-a-sci` is still a platform layer, so one\nfolio family's data is just as wrong there.\n\nPer-module qou-specificity triage is the next step and is recorded as it is done.\n\n## 2026-09-27 — MEASURED: the ruling costs exactly six edges, and two modules move free\n\nPlatform PR: **litlfred/folio-assistant#1453** (branch\n`claude/sci-owns-lean-grammar-probe-2026-09-27`). The options analysis above is\nsuperseded on one point — **the layering was already declared**, so this was\nnever a question of inventing a target, only of correcting one assignment.\n\n### What was already true before touching anything\n\n`cat-harness/scripts/partition/` is a partition engine (`check:partition` →\n`scripts/repo-partition.ts`) that assigns every module to a target repo and\nreports wrong-direction imports against a declared DAG\n(`ALLOWED`: `sci -> [sci, core, harness]`, `harness -> [harness]`). Baseline on\nthe pin:\n\n```\nPartition — 1172 modules, 2638 internal import edges\n  cat-harness           310     folio-assistant-core  256\n  folio-assistant-sci    39     smart-base             11\nWrong-direction edges: 0\n```\n\nSo `folio-assistant-sci` **already had 39 modules assigned** — `adapters/paper/`,\nthe LaTeX pipeline, `schemas/formalization-types.ts`,\n`schemas/precision-scalar.ts`, `schemas/refactor-strategy.ts`,\n`scripts/check-duplicate-decls.ts`, `check-mirror-drift.ts`,\n`check-self-discharging-instances.ts`, and a keyword rule\n`/(lean|latex|tex|proof|witness|simulator|sage|formaliz|knot)/i`. My\n\"option D mover set\" was, near enough, a rediscovery of that list.\n\n**Correction to this bean's own earlier entry:** it says the vocabulary \"is in\n`cat-harness/schemas/`\". That is the *physical directory* and is correct; the\n**declared target layer** for `types.ts`, `constraints.ts`, `block-kinds.ts`,\n`narrative.ts` is **`folio-assistant-core`**, not `cat-harness`. Say which you\nmean — the split's whole point is that the two differ today.\n\n### The ruling reaches FOUR entries, because the overruled test was applied five times\n\n`instance-rules.ts` has a core triage block whose header states the test in\nwords and then says *\"Same test again\"* and *\"Same test a third time\"*:\n\n> *\"The test applied is not 'does the name mention Lean' but 'would core\n> compile and function without the science layer installed'. For\n> `lean-packages.ts` it would not: `BlockBase` carries an optional `lean` field\n> … the field is on shared block kinds by design … **So the grammar belongs\n> wherever the field does.** Only the package list is a property of a folio,\n> and that is injected.\"*\n\nThat is the ruling's target verbatim, in the platform's own words. Entries\nresting on it: `schemas/lean-packages.ts`, `content/pipeline/lean-signature.ts`,\n`content/pipeline/lean-lexer.ts`, `content/pipeline/witness-address.ts`.\n\nTwo entries in the same block are **not** affected and were left alone —\n`validate-simulator.ts` (core on a *measured* argument: `simulator` is in\n`DOCUMENT_BLOCK_KINDS`, not `MATH_BLOCK_KINDS`) and `qa-witness.ts` (core\nbecause it imports only `block-qa`/`kg-qa`/`script-qa`). Neither cites the\nrejected test.\n\n### The probe, and the price\n\nReassigning all four and re-running the engine:\n\n```\nWrong-direction edges: 6      folio-assistant-core → folio-assistant-sci: 6\n\n  schemas/constraints.ts        -> schemas/lean-packages.ts\n  adapters/mcp-server/server.ts -> schemas/lean-packages.ts\n  adapters/document/resolver.ts -> schemas/lean-packages.ts\n  adapters/manifest-entries.ts  -> schemas/lean-packages.ts\n  content/pipeline/qa-utils.ts  -> schemas/lean-packages.ts\n  content/pipeline/qa-utils.ts  -> content/pipeline/lean-signature.ts\n```\n\n**Five of the six point at one target.** `lean-lexer.ts` and\n`witness-address.ts` cost **zero** — so the ruling splits cleanly into a free\nhalf and a priced half, which is not something the options above anticipated.\n\n**Landed (#1453):** the two free ones move to `sci`; the core triage header is\ncorrected to record the ruling, name the six edges, and tell the next reader\nthat the two remaining entries are core **because of the six edges, not because\nof the test**. Verified `sci 39 → 41`, `core 256 → 254`,\n**wrong-direction 0**, `--strict` exit 0, and `repo-partition.test.ts` +\n`partition-imports.test.ts` + `partition-names.test.ts` **28 pass / 0 fail**.\n\n**Held:** `lean-packages.ts` and `lean-signature.ts`. The six edges exist\nbecause the overruled header is, *as a statement of fact about today's code*,\n**correct** — core really does reach into the grammar. Honouring the ruling on\nthem needs `lean` off `BlockBase`, with the grammar behind the same injection\n`configureLeanPackages` already established for the package **list**, extended\nto the **grammar**. That changes `BlockBase`, so it is an owner call.\n\n### The de-qou-ification the second directive asked for is nearly free\n\nMeasured across all 12 candidate modules (~5,479 lines), separating hits in\n**code** from hits in **prose**: only **4 qou-specific lines of code** exist.\n\n| site | what |\n|---|---|\n| `content/pipeline/migrate-lean-refs.ts:48` | `visualizer: \"qou\"` — a genuine hardcode |\n| `scripts/check-self-discharging-instances.ts:423` | a qou bean id in a `console.log` |\n| `scripts/check-mirror-drift.ts:116` | imports `ARCHIMEDEAN_TYPE_RE` (qou vocabulary) |\n| `scripts/partition/instance-rules.ts:1398` | a path string, not qou-specific |\n\n`schemas/lean-packages.ts`, `precision-scalar.ts`, `lean-lexer.ts`,\n`conditional-class-banner-audit.ts`, `conjectural-propagation-audit.ts`,\n`witness-address.ts`, `check-duplicate-decls.ts` have **zero** code-level qou\nhits. `formalization-types.ts`'s single hit is `| \"BraidedMonoidal\"` — general\ncategory theory, not qou. So the raw grep counts (2–12 per file) are almost\nentirely **docstring examples**, and the generalisation burden is four lines,\nnot a rewrite.\n\n### Open, and it is the one thing waiting on the owner\n\nWhether to take `lean` off `BlockBase` and put the grammar behind injection.\n**What it costs:** `constraints.ts`, `adapters/mcp-server/server.ts`,\n`adapters/document/resolver.ts`, `adapters/manifest-entries.ts` and\n`content/pipeline/qa-utils.ts` rewired, plus a `.folio-assistant-pin` bump here.\n**What it risks:** a half-done injection leaks `unknown` at the boundary and\nsilently re-admits the drift `_blockKindsAreExhaustive` exists to stop — the\n461-block failure mode. **What it commits to:** core never naming a\nformal-reference vocabulary again. **Default if nothing is decided:** the two\nstay in core under a header that flags itself as overruled; nothing breaks, and\nthe note directs the next agent to cite the six edges.\n\n---\n\n## 2026-09-27 (later) — 🟩 DONE on the platform side: the six edges are PAID, and `BlockBase` never had to change\n\nPushed as `folio-assistant` `claude/sci-owns-lean-grammar-probe-2026-09-27`\n(`c9b5781fdb3` + `fef2f9e6ecf`). Partition: **6 wrong-direction edges → 0**;\ncore 258 → 256, sci 41 → 44.\n\n### The earlier note's blocker did not exist\n\n`partition/instance-rules.ts` recorded that honouring the ruling *\"needs core to\ncarry a formal reference whose vocabulary it does not own — `lean` off\n`BlockBase` … That changes `BlockBase`, so it is the owner's call and is not made\nhere.\"*\n\n**`BlockBase` is unchanged.** Core still carries a field named `lean` with a\n`ref` string; it simply no longer knows the grammar of that string. The whole\nprice was five call sites, one of which dissolved:\n\n| site | what it needed | how |\n|---|---|---|\n| `schemas/constraints.ts` | the ref pattern + candidate paths | injected |\n| `adapters/document/resolver.ts` | candidate paths | injected |\n| `adapters/mcp-server/server.ts` | candidate paths | injected |\n| `adapters/manifest-entries.ts` | a parse helper | **`tryParseLeanRef` DELETED** — its only two consumers were the two resolvers above |\n| `content/pipeline/qa-utils.ts` | canonical resolution, statement hash, source listing | injected; ~327 lines moved verbatim to sci |\n\nNew: `schemas/formal-ref.ts` (core socket, third instance of the\n`references-registry-di` / `value-registry-di` pattern) and\n`content/pipeline/lean-formal-ref.ts` (sci plug).\n\n### Three things worth carrying forward\n\n1. **`LeanRefSchema` had to stop using `.regex()`.** A `z.object({...})` literal\n   evaluates at module init, strictly before any layer can install itself, so\n   `.regex(pattern)` freezes the unconfigured fallback forever. It is now\n   `superRefine`, which runs per `parse()`. This is why the pattern could not be\n   injected before.\n2. **The resolution record carries TWO path lists.** Merging `candidatePaths`\n   and `fallbackPaths` was the obvious move and is a behaviour change in the\n   worse direction: the module-path candidate may be an import-only aggregator\n   (`qou-cu0a`, 65 of 1220 blocks), and merging would put it AHEAD of the real\n   declaration file for the two resolvers — so the MCP server would start\n   serving an `import` list as a block's source. `constraints.ts` accepted that\n   file before and still does; neither resolver did and neither now does.\n3. **NINE core modules import `lean-packages`, not six.** `export-json.ts`,\n   `conjectural-propagation-audit.ts` and `conditional-class-banner-audit.ts`\n   are composition roots (`import.meta.main`), which `partition/engine.ts`\n   exempts from the direction rule while still counting the edge in\n   `totalEdges`. Re-measure with `--edges`, never by grep.\n\n### 🛑 The qou side is BLOCKED on the pin, and must land as ONE commit\n\nTwo lines — `configureLeanPackages` imported from `lean-formal-ref` instead of\n`lean-packages` in `scripts/preload-registry.ts` and `scripts/run-validate.ts` —\nand they **must be in the same commit as the `.folio-assistant-pin` advance**.\nSplit them and validation regresses in the window between: after the platform\ncommit, configuring the package list without importing the installer leaves\n`lean-file-exists` failing CLOSED for every `definition` whose formalisation\nlives in the library tree. Same rule as the q₀-sweep constraint 4 in AGENTS.md,\nfor the same reason.\n\nqou keeps working unchanged at the current pin, so there is no urgency and no\nhalf-state.\n\n### Measured while here: `qou-i2ed` is bigger than its own title says\n\n`0 of 1301` `lean.ref`s resolve in `check-base-ring.ts`, `check-wall-side.ts`\nand `content/pipeline/qa-agent-entry.ts` (which configure nothing), against\n**745** with the layer installed. Both directions of that correction are on\n`qou-i2ed`; that bean's title is wrong and should not be quoted.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n\n## 2026-11-21 — status check (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.\n\n- Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-7ko6/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-7ko6</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>f-a-sci should own the math/science schemas: cat-harness holds MATH_BLOCK_KINDS and DAK_BLOCK_KINDS as closed enums while its newer registries are open</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-27T05:52:03Z">2026-09-27 05:52 UTC</time></span>
+      <span>Updated <time datetime="2026-11-21T13:00:00Z">2026-11-21 13:00 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7ko6--f-a-sci-should-own-the-mathscience-schemas-cat-har.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7ko6--f-a-sci-should-own-the-mathscience-schemas-cat-har.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-7ko6</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-27T05:52:03Z">2026-09-27 05:52 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T13:00:00Z">2026-11-21 13:00 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>2026-09-27 — measured, on platform pin <a href="https://github.com/litlfred/qou/commit/37a36ce9296"><code>37a36ce9296</code></a></h2>
+<p>Owner, verbatim, two messages: <em>"f-a-sci <strong>should</strong> have scehams for
+math/science papers."</em> and <em>"(like proposition. theorem, proof, etc.... some
+schemas exist somewhere, may ned to be ingreated/updated to cat-harness
+f-a-c)"</em>.</p>
+<p>They do exist, and they are in <strong>neither</strong> <code>folio-assistant-core/</code> nor
+<code>folio-assistant-sci/</code>. They are in <code>cat-harness/schemas/</code>.</p>
+<h3>Where the theorem/proposition/proof vocabulary actually lives</h3>
+<table>
+<thead>
+<tr>
+<th>what</th>
+<th>file</th>
+<th>evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the kind names</td>
+<td><code>cat-harness/schemas/block-kinds.ts:42</code></td>
+<td><code>BLOCK_KINDS = ["definition","theorem","lemma","proposition","corollary",…,"conjecture",…,"proof",…]</code></td>
+</tr>
+<tr>
+<td>the math subset, already named</td>
+<td>same file, <code>:223</code></td>
+<td><code>MATH_BLOCK_KINDS = ["definition","theorem","lemma","proposition","corollary","conjecture","proof"]</code></td>
+</tr>
+<tr>
+<td>the block types carrying <code>lean</code></td>
+<td><code>cat-harness/schemas/types.ts</code></td>
+<td><code>:691 lean: LeanRef</code> (required), <code>:704/:769/:778/:803/:837 lean?: LeanRef</code>, <code>:706 proofs?: string[]</code>, <code>:99 sorryFree?: boolean</code></td>
+</tr>
+<tr>
+<td>narrative statement / narrative proof</td>
+<td><code>types.ts:1028 narrative?: Narrative</code> + <code>schemas/narrative.ts</code></td>
+<td><code>:248</code> comment <em>"The proof's .md file contains the narrative proof."</em>; <code>narrative.ts</code> is a 4-state machine <code>not-authored | draft | confirmed | rejected</code> where <code>confirmed_by.kind</code> must structurally be <code>"human"</code></td>
+</tr>
+<tr>
+<td>the validation rules</td>
+<td><code>cat-harness/schemas/constraints.ts</code> (933 lines, 105 math hits)</td>
+<td>e.g. <code>definition-lean-exists</code> at <code>:722</code></td>
+</tr>
+<tr>
+<td>formalization status / review records</td>
+<td><code>cat-harness/schemas/formalization-types.ts</code> (695 lines, 104 hits)</td>
+<td><code>FormalizationStatus</code>, <code>LeanReference</code>, <code>LeanReviewStatus</code>, <code>ReviewRecord</code></td>
+</tr>
+<tr>
+<td>the <code>lean.ref</code> grammar</td>
+<td><code>cat-harness/schemas/lean-packages.ts</code></td>
+<td>see the sibling bean</td>
+</tr>
+<tr>
+<td><code>mpf</code>-style exact scalars</td>
+<td><code>cat-harness/schemas/precision-scalar.ts</code> (71 lines)</td>
+<td><code>precisionScalar</code>, <code>precisionScalarOrNumber</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>folio-assistant-core/schemas/</code> (22 files) is <strong>platform infrastructure</strong> —
+<code>adjudication</code>, <code>catalogue</code>, <code>changeset</code>, <code>dublin-core</code>, <code>extraction</code>,
+<code>fhir-artifact-index</code>, <code>glossary</code>, <code>library-ref</code>, <code>masked-region</code>,
+<code>materialization</code>, <code>review-comment</code>, <code>review-verdict</code>. Not one math kind.</p>
+<p><code>folio-assistant-sci/</code> has <strong>no <code>schemas/</code> directory at all</strong> — only
+<a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/README.md"><code>README.md</code></a>, <code>content</code>, <code>contributions.ts</code>, two config files,
+<code>library</code>, <code>skills</code>. Its <code>folio-assistant-sci.json</code> describes itself as
+<em>"Scientific source material used by folios that formalise mathematics — one
+document today"</em>, i.e. a <strong>library</strong>, not a schema layer. Nothing in its
+<a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> mentions schemas (grep: 0 hits).</p>
+<h3>The sharp finding: the pattern is already established, and was not applied here</h3>
+<p><code>cat-harness</code> has TWO open registries, both built precisely to stop a layer's
+vocabulary living in the platform, and both carrying the rule in their own
+docstrings:</p>
+<ul>
+<li><code>content-type.ts</code> — <em>"a registry rather than an enum … each type declares its
+own filename"</em>, owner's rule 2026-09-20.</li>
+<li><code>content-types-base.ts</code> — <em>"the registry is a mechanism and the entries are a
+layer's opinion. <strong>A layer that does not own a type must not be the place it
+is declared</strong>, and the split is what makes that enforceable rather than
+merely stated."</em></li>
+<li><code>graph-kind-registry.ts</code> — same shape; <code>folio-graph-kind.ts</code> registers <code>folio</code>
+rather than the harness declaring a kind it cannot serve.</li>
+</ul>
+<p><code>block-kinds.ts</code> is <strong>not</strong> one of them. It is a closed <code>as const</code> tuple, and it
+hardcodes <strong>two downstream layers' vocabularies side by side</strong>:
+<code>MATH_BLOCK_KINDS</code> (:223) and <code>DAK_BLOCK_KINDS</code> (:327), plus
+<code>CONTENT_ADAPTERS = ["paper","dak"]</code> (:85). So the exact thing three other
+modules were refactored to prevent is still true of the one that names theorems.</p>
+<h3>What makes the move non-trivial</h3>
+<p><code>types.ts:1068</code> carries a <strong>compile-time mutual-exhaustiveness proof</strong>:</p>
+<pre><code class="language-ts">type _MutuallyExhaustive&#x3C;A, B> = [A] extends [B] ? ([B] extends [A] ? true : never) : never;
+const _blockKindsAreExhaustive: _MutuallyExhaustive&#x3C;Block["kind"], BlockKind> = true;
+</code></pre>
+<p><code>BLOCK_KINDS</code> and the <code>Block</code> discriminated union are pinned to each other at
+the type level. A science layer cannot <em>add</em> kinds at load time the way
+<code>content-type.ts</code> allows without either (a) breaking that proof, or (b) the
+<code>Block</code> union itself becoming extensible. That is the real design question, and
+it is the owner's / platform's call, not a mechanical move.</p>
+<p><code>MATH_BLOCK_KINDS</code> / <code>DOCUMENT_BLOCK_KINDS</code> (:247, derived by filtering) plus
+<code>CONTENT_PROFILES = ["document","paper"]</code> and <code>DOCUMENT_FORBIDS_LEAN = true</code>
+(:269) mean the <em>profile</em> mechanism is already doing some of the work a layer
+split would do — a document-profile folio is already forbidden from using
+<code>lean</code>. So one honest option is that the current design is <strong>deliberate</strong> and
+the split should be documented rather than performed.</p>
+<h3>Options, and my recommendation</h3>
+<ol>
+<li><strong>Open <code>block-kinds.ts</code> into a registry</strong> like <code>content-type.ts</code>, and have
+<code>folio-assistant-sci</code> register the seven math kinds. <em>Costs:</em> the
+exhaustiveness proof must be reworked or dropped; <code>Block</code> must become
+extensible; every <code>PROFILE_BLOCK_KINDS</code> / <code>ADAPTER_BLOCK_KINDS</code> consumer
+re-checked. <em>Risks:</em> dropping <code>_blockKindsAreExhaustive</code> removes the one
+compile-time guarantee that a kind cannot be added to the union without a
+name, which <code>types.ts:933</code> records as a scar already paid for once.
+<em>Commits to:</em> <code>Block</code> as an open union forever.</li>
+<li><strong>Move the pure-science schemas only</strong>, leaving the kind names in core:
+<code>formalization-types.ts</code> (695 lines), <code>lean-packages.ts</code> (134),
+<code>precision-scalar.ts</code> (71) → <code>folio-assistant-sci/schemas/</code>. <em>Costs:</em> 21
+importers of <code>lean-packages</code> alone, all inside <code>cat-harness</code>, would import
+upward from core into sci — which inverts the layering and is probably
+worse than the status quo. <em>This is why <code>lean-packages.ts</code>'s own docstring
+argues it belongs in core</em>: <code>lean</code> sits on shared kinds (<code>remark</code>,
+<code>example</code>, <code>algorithm</code>, <code>simulator</code>), so the grammar goes where the field
+does and only the package LIST is folio data.</li>
+<li><strong>Document the split instead of moving anything</strong> — record in
+<code>cat-harness/schemas/block-kinds.ts</code> and <code>folio-assistant-sci/AGENTS.md</code>
+that the math kinds are core-by-decision (the profile mechanism already
+fences them), and create <code>folio-assistant-sci/schemas/</code> only for genuinely
+sci-specific things with no core consumer.</li>
+<li><strong>No-op</strong> — nothing changes; the vocabulary stays in <code>cat-harness</code> and
+<code>folio-assistant-sci</code> stays a library layer.</li>
+</ol>
+<p><strong>My judgement, not a finding:</strong> option <strong>3</strong>, and only then option 1 if a
+second science folio with different kinds actually appears. The reason is
+<code>lean-packages.ts</code>'s own argument, which I did not expect and which survived
+checking: the <code>lean</code> field is on <em>shared</em> kinds, so the grammar genuinely is
+core, and the thing that was correctly pushed out was the <strong>list</strong>, not the
+schema. Option 1 buys extensibility nobody has yet asked for at the price of
+the one compile-time proof in the file. Option 2 inverts the layering outright.</p>
+<p><strong>Default if nothing is decided:</strong> the vocabulary stays where it is, no count
+moves, and <code>folio-assistant-sci/</code> keeps no <code>schemas/</code>.</p>
+<p><strong>Blast radius in real terms.</strong> Everything above is in the <strong>platform repo</strong>
+(<code>litlfred/folio-assistant</code>), reached here through the symlink and pinned at
+<code>.folio-assistant-pin</code> = <a href="https://github.com/litlfred/qou/commit/37a36ce9296b95a9ad4862d51dc496ac44053143"><code>37a36ce9296b95a9ad4862d51dc496ac44053143</code></a>. qou reads
+it and cannot change it; any move lands there and then needs a pin bump here.
+qou's exposure is <strong>1,306 content blocks carrying a <code>lean.ref</code></strong> — every one of
+them types against <code>types.ts</code> and validates against <code>constraints.ts</code>.</p>
+<h2>🟧 OWNER RULING 2026-09-27 — the <code>lean</code> grammar goes to f-a-sci; my recommendation is OVERRULED</h2>
+<p>Verbatim: <em>"field sits on shared kinds (remark, example, algorithm, simulator),
+so the grammar genuinely is  vocabulary that goes tp f-a-sci"</em>, following
+<em>"f-a-sci <strong>should</strong> have scehams for math/science papers."</em></p>
+<p><strong>What is overruled.</strong> The recommendation above (option 3, document the split)
+rested on <code>lean-packages.ts</code>'s own docstring section <em>"Why this is core and not
+the science layer"</em>, which argues: the <code>lean</code> field is on <strong>shared</strong> kinds
+(<code>remark</code>, <code>example</code>, <code>algorithm</code>, <code>simulator</code>), therefore <em>"the grammar
+belongs wherever the field does, which is core"</em>. The owner reverses the
+inference. A <code>lean</code> field appearing on a shared kind does <strong>not</strong> make the
+grammar core; it makes <strong>that field on those kinds</strong> part of the science
+vocabulary. The platform docstring's argument is rejected at its premise, not
+at its conclusion.</p>
+<p><strong>So <code>lean-packages.ts</code> carries a superseded rationale</strong>, and it is the module
+whose docstring a future agent will read first when deciding where any of this
+belongs. Fixing that docstring is part of enacting the ruling.</p>
+<h3>The obstacle, stated precisely</h3>
+<p>Two things describe one set of block kinds:</p>
+<ul>
+<li><code>Block</code> (<code>types.ts:1027-1049</code>) — a discriminated union of 19 interfaces.
+<code>Block["kind"]</code> is therefore the compile-time type
+<code>"definition" | "theorem" | … | "figure"</code>.</li>
+<li><code>BLOCK_KINDS</code> (<code>block-kinds.ts:42</code>) — a runtime array of the same 19 strings.</li>
+</ul>
+<p><code>types.ts:1067</code> makes the compiler refuse to build if they disagree:</p>
+<pre><code class="language-ts">type _MutuallyExhaustive&#x3C;A, B> = [A] extends [B] ? ([B] extends [A] ? true : never) : never;
+const _blockKindsAreExhaustive: _MutuallyExhaustive&#x3C;Block["kind"], BlockKind> = true;
+</code></pre>
+<p><strong>It is not decoration.</strong> <code>types.ts:933</code> records what its absence cost:
+<code>algorithm</code> and <code>table</code> reached the union and never reached <strong>five
+hand-maintained copies</strong> of the kind list, with no error anywhere, excluding
+<strong>461 qou blocks — 13 % of the corpus — from every sweep.</strong></p>
+<p>A registry in the shape of <code>content-type.ts</code> accepts entries <strong>at load time</strong>.
+A union is fixed <strong>at compile time</strong>. So "sci registers <code>theorem</code> at runtime"
+and "the compiler proves the list matches the union" cannot both hold in the
+present shape — that is the whole difficulty, and it is a real one rather than
+a preference.</p>
+<h3>Options, with what each buys and gives up</h3>
+<p><strong>A — parameterise <code>Block</code>; the math union and its kind list BOTH move to
+f-a-sci, each layer keeping its own closed proof.</strong>
+Core becomes <code>Block&#x3C;Extra = never> = DocumentBlock | Extra</code>; f-a-sci declares
+<code>MathBlock</code>, <code>MATH_BLOCK_KINDS</code>, and its own <code>_MutuallyExhaustive</code> over them.</p>
+<ul>
+<li><em>Buys:</em> honours the ruling in full; <strong>keeps the 461-block guarantee</strong>, one
+closed proof per layer; DAK can follow the same route, so
+<code>DAK_BLOCK_KINDS</code> leaves core too.</li>
+<li><em>Costs:</em> every core consumer of <code>Block</code> becomes generic. <code>constraints.ts</code>
+rules keyed <code>appliesTo: ["definition"]</code> need the same treatment.
+Type-level surgery across <code>types.ts</code> (1500) + <code>constraints.ts</code> (933) and
+every pipeline consumer.</li>
+<li><em>Risks:</em> a half-done generic <code>Block</code> is worse than either end state —
+<code>unknown</code>/<code>any</code> leaks at the boundary would silently re-admit drift.</li>
+<li><em>Commits to:</em> a generic <code>Block</code> permanently.</li>
+</ul>
+<p><strong>B — open registry, drop the proof.</strong></p>
+<ul>
+<li><em>Buys:</em> matches <code>content-type.ts</code>; cheapest to write.</li>
+<li><em>Costs / risks:</em> <strong>hands back exactly the guarantee that 461 blocks paid
+for.</strong> A kind in the union with no registry entry silently drops out of every
+sweep again, with no error. <strong>Do not take this one.</strong></li>
+</ul>
+<p><strong>C — open registry plus a RUNTIME exhaustiveness check</strong> (startup assertion +
+a test asserting every <code>Block</code> variant's <code>kind</code> is registered).</p>
+<ul>
+<li><em>Buys:</em> open registry; the guarantee survives in weaker form.</li>
+<li><em>Costs:</em> moves the failure from compile time to run time, and only where the
+check actually runs. This corpus's own repeated lesson is that a gate nobody
+invokes is documentation — <code>precision-gates.sh</code> sat unrun in prose while
+three dirty witnesses reached <code>main</code>.</li>
+</ul>
+<p><strong>D — move the science MACHINERY now, leave the vocabulary in core.</strong>
+Measured, the unambiguously science-only modules under <code>cat-harness</code> are
+<strong>9 files / 4,579 lines</strong>: <code>content/pipeline/lean-lexer.ts</code> (289),
+<code>conditional-class-banner-audit.ts</code> (473), <code>conjectural-propagation-audit.ts</code>
+(324), <code>migrate-lean-refs.ts</code> (219), <code>witness-address.ts</code> (65),
+<code>scripts/check-duplicate-decls.ts</code> (375),
+<code>scripts/check-self-discharging-instances.ts</code> (444),
+<code>scripts/check-mirror-drift.ts</code> (711), <code>scripts/partition/instance-rules.ts</code>
+(1679) — plus three schemas, <code>formalization-types.ts</code> (695),
+<code>lean-packages.ts</code> (134), <code>precision-scalar.ts</code> (71). <strong>≈ 5,479 lines.</strong></p>
+<ul>
+<li><em>Buys:</em> no type surgery, no proof change, immediately doable; f-a-sci gets a
+real <code>schemas/</code> + pipeline instead of being a library-only layer.</li>
+<li><em>Costs:</em> does <strong>not</strong> satisfy the ruling as stated — <code>theorem</code>,
+<code>proposition</code>, <code>proof</code> and the <code>lean</code> field stay in core.</li>
+<li><em>Note:</em> the remaining core importers of <code>lean-packages</code> are the genuinely
+mixed ones — <code>types.ts</code>, <code>constraints.ts</code>, <code>render-latex.ts</code>, <code>qa-utils.ts</code>,
+<code>export-json.ts</code>, the three <code>adapters/</code> files — so D does not invert the
+layering for the 9; it removes them from the count entirely.</li>
+</ul>
+<p><strong>E — D now, A next.</strong>
+D is a no-regret prefix of A: those 5,479 lines have to move under A anyway,
+and moving them first shrinks A's surface and <em>reveals empirically</em> which core
+consumers actually need the math arms of <code>Block</code>.</p>
+<p><strong>My judgement, marked as judgement, not a finding:</strong> <strong>E</strong>. D is mechanical,
+large, and satisfies <em>"f-a-sci should have schemas for math/science papers"</em> in
+substance this week; A is then the only route that honours the ruling on the
+<strong>vocabulary</strong> without giving back the 461-block guarantee. <strong>B is the option to
+refuse</strong>, and it is the one that will look most attractive to whoever picks this
+up, because it is a one-file change that appears to match an existing pattern.</p>
+<p><strong>Default if nothing further is decided:</strong> nothing moves. <code>f-a-sci</code> stays
+library-only, the math vocabulary stays in <code>cat-harness</code>, and
+<code>lean-packages.ts</code> keeps a docstring the owner has now rejected.</p>
+<h3>One measured absence worth recording</h3>
+<p>There is an extension-namespace mechanism (<code>schemas/namespaces.ts</code>:
+<code>CANONICAL_EXTENSION_PREFIX = "folio"</code>, <code>isOwnExtensionNamespace</code>,
+<code>extension-namespace.test.ts</code>) and <code>convention.ts:87</code> uses it
+(<code>CONVENTION_EXT = "folio:convention"</code>) — but it is <strong>BPMN</strong>-side. Grepped
+<code>types.ts</code> for an extension field on <code>BlockBase</code>: <strong>zero hits</strong>. So "make
+<code>lean</code> a sci-namespace extension rather than a base field" has <strong>no precedent
+on blocks</strong>; it is a sub-question of A, not a shortcut past it.</p>
+<h3>Where this lands</h3>
+<p>All of it is the <strong>platform</strong> repo (<code>litlfred/folio-assistant</code>), pinned here at
+<code>.folio-assistant-pin</code> = <a href="https://github.com/litlfred/qou/commit/37a36ce9296b95a9ad4862d51dc496ac44053143"><code>37a36ce9296b95a9ad4862d51dc496ac44053143</code></a>, plus a pin
+bump in qou afterwards. qou's exposure is the same 1,306 blocks carrying a
+<code>lean.ref</code>.</p>
+<h2>🟧 OWNER DIRECTIVE 2026-09-27 (same session, after the ruling above)</h2>
+<p>Verbatim: <em>"if gaps, generalize from qou content types so not qou specific and
+move to f-a-sci"</em>.</p>
+<p>This settles the direction — <strong>move</strong> — and adds the constraint that decides how:
+<strong>generalise on the way out.</strong> A module does not go to <code>f-a-sci</code> as-is if it
+carries qou specifics; it gets de-qou-ified first, so <code>f-a-sci</code> ends up with
+schemas for <em>mathematics/science papers</em>, not schemas for <em>this</em> paper.</p>
+<p>Read against the options above, this is <strong>E</strong> with D's contents filtered: the
+5,479 lines are the candidate set, and each one needs a qou-specificity check
+before it moves. Note the trap the directive is guarding against — the same one
+<code>lean-packages.ts</code> already fell into once and was repaired for on 2026-09-18,
+when <code>DEFAULT_LEAN_PACKAGES = [qou, ugb, fred2005]</code> shipped inside the platform.
+Moving a module from <code>cat-harness</code> to <code>f-a-sci</code> <strong>without</strong> that check relocates
+the defect rather than fixing it: <code>f-a-sci</code> is still a platform layer, so one
+folio family's data is just as wrong there.</p>
+<p>Per-module qou-specificity triage is the next step and is recorded as it is done.</p>
+<h2>2026-09-27 — MEASURED: the ruling costs exactly six edges, and two modules move free</h2>
+<p>Platform PR: <strong><a href="https://github.com/litlfred/folio-assistant/issues/1453">litlfred/folio-assistant#1453</a></strong> (branch
+<code>claude/sci-owns-lean-grammar-probe-2026-09-27</code>). The options analysis above is
+superseded on one point — <strong>the layering was already declared</strong>, so this was
+never a question of inventing a target, only of correcting one assignment.</p>
+<h3>What was already true before touching anything</h3>
+<p><code>cat-harness/scripts/partition/</code> is a partition engine (<code>check:partition</code> →
+<code>scripts/repo-partition.ts</code>) that assigns every module to a target repo and
+reports wrong-direction imports against a declared DAG
+(<code>ALLOWED</code>: <code>sci -> [sci, core, harness]</code>, <code>harness -> [harness]</code>). Baseline on
+the pin:</p>
+<pre><code>Partition — 1172 modules, 2638 internal import edges
+  cat-harness           310     folio-assistant-core  256
+  folio-assistant-sci    39     smart-base             11
+Wrong-direction edges: 0
+</code></pre>
+<p>So <code>folio-assistant-sci</code> <strong>already had 39 modules assigned</strong> — <code>adapters/paper/</code>,
+the LaTeX pipeline, <code>schemas/formalization-types.ts</code>,
+<code>schemas/precision-scalar.ts</code>, <code>schemas/refactor-strategy.ts</code>,
+<code>scripts/check-duplicate-decls.ts</code>, <code>check-mirror-drift.ts</code>,
+<code>check-self-discharging-instances.ts</code>, and a keyword rule
+<code>/(lean|latex|tex|proof|witness|simulator|sage|formaliz|knot)/i</code>. My
+"option D mover set" was, near enough, a rediscovery of that list.</p>
+<p><strong>Correction to this bean's own earlier entry:</strong> it says the vocabulary "is in
+<code>cat-harness/schemas/</code>". That is the <em>physical directory</em> and is correct; the
+<strong>declared target layer</strong> for <code>types.ts</code>, <code>constraints.ts</code>, <code>block-kinds.ts</code>,
+<code>narrative.ts</code> is <strong><code>folio-assistant-core</code></strong>, not <code>cat-harness</code>. Say which you
+mean — the split's whole point is that the two differ today.</p>
+<h3>The ruling reaches FOUR entries, because the overruled test was applied five times</h3>
+<p><code>instance-rules.ts</code> has a core triage block whose header states the test in
+words and then says <em>"Same test again"</em> and <em>"Same test a third time"</em>:</p>
+<blockquote>
+<p><em>"The test applied is not 'does the name mention Lean' but 'would core
+compile and function without the science layer installed'. For
+<code>lean-packages.ts</code> it would not: <code>BlockBase</code> carries an optional <code>lean</code> field
+… the field is on shared block kinds by design … <strong>So the grammar belongs
+wherever the field does.</strong> Only the package list is a property of a folio,
+and that is injected."</em></p>
+</blockquote>
+<p>That is the ruling's target verbatim, in the platform's own words. Entries
+resting on it: <a href="https://github.com/litlfred/qou/blob/HEAD/schemas/lean-packages.ts"><code>schemas/lean-packages.ts</code></a>, <code>content/pipeline/lean-signature.ts</code>,
+<code>content/pipeline/lean-lexer.ts</code>, <code>content/pipeline/witness-address.ts</code>.</p>
+<p>Two entries in the same block are <strong>not</strong> affected and were left alone —
+<code>validate-simulator.ts</code> (core on a <em>measured</em> argument: <code>simulator</code> is in
+<code>DOCUMENT_BLOCK_KINDS</code>, not <code>MATH_BLOCK_KINDS</code>) and <code>qa-witness.ts</code> (core
+because it imports only <code>block-qa</code>/<code>kg-qa</code>/<code>script-qa</code>). Neither cites the
+rejected test.</p>
+<h3>The probe, and the price</h3>
+<p>Reassigning all four and re-running the engine:</p>
+<pre><code>Wrong-direction edges: 6      folio-assistant-core → folio-assistant-sci: 6
+
+  schemas/constraints.ts        -> schemas/lean-packages.ts
+  adapters/mcp-server/server.ts -> schemas/lean-packages.ts
+  adapters/document/resolver.ts -> schemas/lean-packages.ts
+  adapters/manifest-entries.ts  -> schemas/lean-packages.ts
+  content/pipeline/qa-utils.ts  -> schemas/lean-packages.ts
+  content/pipeline/qa-utils.ts  -> content/pipeline/lean-signature.ts
+</code></pre>
+<p><strong>Five of the six point at one target.</strong> <code>lean-lexer.ts</code> and
+<code>witness-address.ts</code> cost <strong>zero</strong> — so the ruling splits cleanly into a free
+half and a priced half, which is not something the options above anticipated.</p>
+<p><strong>Landed (<a href="https://github.com/litlfred/qou/issues/1453">#1453</a>):</strong> the two free ones move to <code>sci</code>; the core triage header is
+corrected to record the ruling, name the six edges, and tell the next reader
+that the two remaining entries are core <strong>because of the six edges, not because
+of the test</strong>. Verified <code>sci 39 → 41</code>, <code>core 256 → 254</code>,
+<strong>wrong-direction 0</strong>, <code>--strict</code> exit 0, and <code>repo-partition.test.ts</code> +
+<code>partition-imports.test.ts</code> + <code>partition-names.test.ts</code> <strong>28 pass / 0 fail</strong>.</p>
+<p><strong>Held:</strong> <code>lean-packages.ts</code> and <code>lean-signature.ts</code>. The six edges exist
+because the overruled header is, <em>as a statement of fact about today's code</em>,
+<strong>correct</strong> — core really does reach into the grammar. Honouring the ruling on
+them needs <code>lean</code> off <code>BlockBase</code>, with the grammar behind the same injection
+<code>configureLeanPackages</code> already established for the package <strong>list</strong>, extended
+to the <strong>grammar</strong>. That changes <code>BlockBase</code>, so it is an owner call.</p>
+<h3>The de-qou-ification the second directive asked for is nearly free</h3>
+<p>Measured across all 12 candidate modules (~5,479 lines), separating hits in
+<strong>code</strong> from hits in <strong>prose</strong>: only <strong>4 qou-specific lines of code</strong> exist.</p>
+<table>
+<thead>
+<tr>
+<th>site</th>
+<th>what</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>content/pipeline/migrate-lean-refs.ts:48</code></td>
+<td><code>visualizer: "qou"</code> — a genuine hardcode</td>
+</tr>
+<tr>
+<td><code>scripts/check-self-discharging-instances.ts:423</code></td>
+<td>a qou bean id in a <code>console.log</code></td>
+</tr>
+<tr>
+<td><code>scripts/check-mirror-drift.ts:116</code></td>
+<td>imports <code>ARCHIMEDEAN_TYPE_RE</code> (qou vocabulary)</td>
+</tr>
+<tr>
+<td><code>scripts/partition/instance-rules.ts:1398</code></td>
+<td>a path string, not qou-specific</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/schemas/lean-packages.ts"><code>schemas/lean-packages.ts</code></a>, <code>precision-scalar.ts</code>, <code>lean-lexer.ts</code>,
+<code>conditional-class-banner-audit.ts</code>, <code>conjectural-propagation-audit.ts</code>,
+<code>witness-address.ts</code>, <code>check-duplicate-decls.ts</code> have <strong>zero</strong> code-level qou
+hits. <code>formalization-types.ts</code>'s single hit is <code>| "BraidedMonoidal"</code> — general
+category theory, not qou. So the raw grep counts (2–12 per file) are almost
+entirely <strong>docstring examples</strong>, and the generalisation burden is four lines,
+not a rewrite.</p>
+<h3>Open, and it is the one thing waiting on the owner</h3>
+<p>Whether to take <code>lean</code> off <code>BlockBase</code> and put the grammar behind injection.
+<strong>What it costs:</strong> <code>constraints.ts</code>, <code>adapters/mcp-server/server.ts</code>,
+<code>adapters/document/resolver.ts</code>, <code>adapters/manifest-entries.ts</code> and
+<code>content/pipeline/qa-utils.ts</code> rewired, plus a <code>.folio-assistant-pin</code> bump here.
+<strong>What it risks:</strong> a half-done injection leaks <code>unknown</code> at the boundary and
+silently re-admits the drift <code>_blockKindsAreExhaustive</code> exists to stop — the
+461-block failure mode. <strong>What it commits to:</strong> core never naming a
+formal-reference vocabulary again. <strong>Default if nothing is decided:</strong> the two
+stay in core under a header that flags itself as overruled; nothing breaks, and
+the note directs the next agent to cite the six edges.</p>
+<hr>
+<h2>2026-09-27 (later) — 🟩 DONE on the platform side: the six edges are PAID, and <code>BlockBase</code> never had to change</h2>
+<p>Pushed as <code>folio-assistant</code> <code>claude/sci-owns-lean-grammar-probe-2026-09-27</code>
+(<a href="https://github.com/litlfred/qou/commit/c9b5781fdb3"><code>c9b5781fdb3</code></a> + <a href="https://github.com/litlfred/qou/commit/fef2f9e6ecf"><code>fef2f9e6ecf</code></a>). Partition: <strong>6 wrong-direction edges → 0</strong>;
+core 258 → 256, sci 41 → 44.</p>
+<h3>The earlier note's blocker did not exist</h3>
+<p><code>partition/instance-rules.ts</code> recorded that honouring the ruling <em>"needs core to
+carry a formal reference whose vocabulary it does not own — <code>lean</code> off
+<code>BlockBase</code> … That changes <code>BlockBase</code>, so it is the owner's call and is not made
+here."</em></p>
+<p><strong><code>BlockBase</code> is unchanged.</strong> Core still carries a field named <code>lean</code> with a
+<code>ref</code> string; it simply no longer knows the grammar of that string. The whole
+price was five call sites, one of which dissolved:</p>
+<table>
+<thead>
+<tr>
+<th>site</th>
+<th>what it needed</th>
+<th>how</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schemas/constraints.ts</code></td>
+<td>the ref pattern + candidate paths</td>
+<td>injected</td>
+</tr>
+<tr>
+<td><code>adapters/document/resolver.ts</code></td>
+<td>candidate paths</td>
+<td>injected</td>
+</tr>
+<tr>
+<td><code>adapters/mcp-server/server.ts</code></td>
+<td>candidate paths</td>
+<td>injected</td>
+</tr>
+<tr>
+<td><code>adapters/manifest-entries.ts</code></td>
+<td>a parse helper</td>
+<td><strong><code>tryParseLeanRef</code> DELETED</strong> — its only two consumers were the two resolvers above</td>
+</tr>
+<tr>
+<td><code>content/pipeline/qa-utils.ts</code></td>
+<td>canonical resolution, statement hash, source listing</td>
+<td>injected; ~327 lines moved verbatim to sci</td>
+</tr>
+</tbody>
+</table>
+<p>New: <code>schemas/formal-ref.ts</code> (core socket, third instance of the
+<code>references-registry-di</code> / <code>value-registry-di</code> pattern) and
+<code>content/pipeline/lean-formal-ref.ts</code> (sci plug).</p>
+<h3>Three things worth carrying forward</h3>
+<ol>
+<li><strong><code>LeanRefSchema</code> had to stop using <code>.regex()</code>.</strong> A <code>z.object({...})</code> literal
+evaluates at module init, strictly before any layer can install itself, so
+<code>.regex(pattern)</code> freezes the unconfigured fallback forever. It is now
+<code>superRefine</code>, which runs per <code>parse()</code>. This is why the pattern could not be
+injected before.</li>
+<li><strong>The resolution record carries TWO path lists.</strong> Merging <code>candidatePaths</code>
+and <code>fallbackPaths</code> was the obvious move and is a behaviour change in the
+worse direction: the module-path candidate may be an import-only aggregator
+(<a href="../qou-cu0a/"><code>qou-cu0a</code></a>, 65 of 1220 blocks), and merging would put it AHEAD of the real
+declaration file for the two resolvers — so the MCP server would start
+serving an <code>import</code> list as a block's source. <code>constraints.ts</code> accepted that
+file before and still does; neither resolver did and neither now does.</li>
+<li><strong>NINE core modules import <code>lean-packages</code>, not six.</strong> <code>export-json.ts</code>,
+<code>conjectural-propagation-audit.ts</code> and <code>conditional-class-banner-audit.ts</code>
+are composition roots (<code>import.meta.main</code>), which <code>partition/engine.ts</code>
+exempts from the direction rule while still counting the edge in
+<code>totalEdges</code>. Re-measure with <code>--edges</code>, never by grep.</li>
+</ol>
+<h3>🛑 The qou side is BLOCKED on the pin, and must land as ONE commit</h3>
+<p>Two lines — <code>configureLeanPackages</code> imported from <code>lean-formal-ref</code> instead of
+<code>lean-packages</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/preload-registry.ts"><code>scripts/preload-registry.ts</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts"><code>scripts/run-validate.ts</code></a> —
+and they <strong>must be in the same commit as the <code>.folio-assistant-pin</code> advance</strong>.
+Split them and validation regresses in the window between: after the platform
+commit, configuring the package list without importing the installer leaves
+<code>lean-file-exists</code> failing CLOSED for every <code>definition</code> whose formalisation
+lives in the library tree. Same rule as the q₀-sweep constraint 4 in AGENTS.md,
+for the same reason.</p>
+<p>qou keeps working unchanged at the current pin, so there is no urgency and no
+half-state.</p>
+<h3>Measured while here: <a href="../qou-i2ed/"><code>qou-i2ed</code></a> is bigger than its own title says</h3>
+<p><code>0 of 1301</code> <code>lean.ref</code>s resolve in <code>check-base-ring.ts</code>, <code>check-wall-side.ts</code>
+and <code>content/pipeline/qa-agent-entry.ts</code> (which configure nothing), against
+<strong>745</strong> with the layer installed. Both directions of that correction are on
+<a href="../qou-i2ed/"><code>qou-i2ed</code></a>; that bean's title is wrong and should not be quoted.</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<h2>2026-11-21 — status check (bean drain wave 1, cat-harness-migr)</h2>
+<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/2ae54ab4010"><code>2ae54ab4010</code></a>. Status unchanged.</p>
+<ul>
+<li>Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.</li>
+</ul>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>
