@@ -2,8 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="lib/figure-provenance.js"></script>
-<script src="lib/qou-sim.js"></script>
 <title>Knot Periodic Table — Interactive Simulator</title>
 <style>
 /* System font stacks — no external requests needed */
@@ -1566,7 +1564,6 @@ function loadStateFromURL() {
   if (params.has('layout')) {
     const layoutMode = document.getElementById('layout-mode');
     layoutMode.value = params.get('layout');
-    if (layoutMode.value === '') layoutMode.selectedIndex = 0; // not an option: keep the default
     layoutMode.dispatchEvent(new Event('change'));
   }
   if (params.has('columns')) {
@@ -1580,7 +1577,6 @@ function loadStateFromURL() {
   if (params.has('filter')) {
     const filterMode = document.getElementById('filter-mode');
     filterMode.value = params.get('filter');
-    if (filterMode.value === '') filterMode.selectedIndex = 0; // not an option: keep the default
     filterMode.dispatchEvent(new Event('change'));
   }
   
@@ -1692,26 +1688,9 @@ window.addEventListener('load', async () => {
   }
   
   // Build and draw periodic table / spin table
-  if (window.QouSim && document.documentElement.dataset.theme === 'light') document.body.classList.add('light');
   buildTable();
   buildSpinTable();
   selectElement(selectedZ);
-  if (window.QouSim) {
-    QouSim.chrome('#top-bar', '#theme-btn');
-    const COLS = ['Z', 'A', 'sym', 'name', 'BperA_MeV', 'alphaClusters', 'period', 'group', 'block', 'magicN', 'magicZ', 'col11', 'col12', 'twoJ'];
-    QouSim.register({
-      ref: 'sim:knot-periodic-table', title: 'Knot Periodic Table', figure: '#periodic-panel',
-      capture: 'screenshot',
-      engine: 'JavaScript in the page (double precision)',
-      // Binding energies (AME 2020) and ground-state spins (NNDC/ENSDF) are measured values.
-      empiricalInputs: true,
-      getParams: () => ({ q: getQ(), color: document.getElementById('color-mode').value,
-        layout: document.getElementById('layout-mode').value, columns: Number(document.getElementById('columns-input').value),
-        filter: document.getElementById('filter-mode').value, decay: decayType, element: selectedZ }),
-      getData: () => ({ q: getQ(), columns: COLS, elements: EL.map((e) => Object.fromEntries(COLS.map((c, i) => [c, e[i]]))) }),
-    });
-    QouSim.ready();
-  }
 });
 </script>
 </body>

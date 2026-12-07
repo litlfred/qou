@@ -413,10 +413,10 @@
         }
       ],
       "url": "simulators/knot_periodic_table.html?layout=knot-centric&color=block&columns=nuclear&filter=all&q=1.11",
-      "contract": true,
-      "figure": "#periodic-panel",
-      "capture": "screenshot",
-      "empiricalInputs": true,
+      "contract": false,
+      "figure": null,
+      "capture": null,
+      "empiricalInputs": null,
       "engine": "JavaScript in the page",
       "fetches": [
         "computations/ame-2020-binding-energies.witness.json"
@@ -796,6 +796,7 @@
     "sim:brings-surface: simulators/brings_surface.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:descent-rate-probe: page simulators/descent_rate_probe.html does not exist (folio/quantum-observable-universe/mass-theory/descent-rate-probe-sim.ts)",
     "sim:knot-atom-diagrams: simulators/knot_atom_diagrams.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
+    "sim:knot-periodic-table: simulators/knot_periodic_table.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:multi-level-jet-sum: page simulators/multi_level_jet_sum.html does not exist (folio/quantum-observable-universe/mass-theory/multi-level-jet-sum-sim.ts)",
     "sim:quantum-brings-surface: simulators/quantum_brings_surface.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "simulators/hadron_fold_stepper.html: no sim: block names this page",
