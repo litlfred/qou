@@ -2691,6 +2691,8 @@ import QOU.Core.FigureEightCriticalPoints
 import QOU.Core.FigureEightGevreyMajorants
 import QOU.Core.FigureEightGevreyVertices
 import QOU.Core.FigureEightGevreyExponential
+import QOU.Core.FigureEightGevreyInduction
+import QOU.Core.FigureEightGevreyBound
 import BraidKnotOctonion.jet_convergence_classical_limit
 import QOU.BraidsAndKnots.FourOneAJSaddleParityAndConvDRung
 import QOU.Transcendental.BraidsAndKnots.ConfinementPhaseStratificationReal

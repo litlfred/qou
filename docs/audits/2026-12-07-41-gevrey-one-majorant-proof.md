@@ -102,7 +102,14 @@ values. `check_majorants.py` still checks the vertex bounds of §1.
 | `ν(G′_k) ≤ 5·3^k` | `FigureEightGevreyMajorants.gPrime_bound` |
 | Todd `|b_n| ≤ 3^n`, `ν(G_n) ≤ 5·3^{n−1}/n` | `todd_bound`, `g_bound` |
 | derivatives `(f^{(s)})_j = (j+1)⋯(j+s)·f_{j+s}`; vertex bounds V1, V2, V3 for every coefficient of `p_m` | `FigureEightGevreyVertices.derivN_at`, `pTerm_bound` |
-| §2 invariant `ν(e_{n,d})·h(d) ≤ 52^n·h(n)` | to do |
-| §3 Gaussian sum and `|D_k| ≤ 3·k!·2704^k` | to do |
+| recursion in coefficient form `e_{n+1,d} = Σ ((i+1)/(n+1)) Σ_t p_{i+1,t} e_{n−i,d−t}` | `FigureEightGevreyExponential.eAt_succ_at`, `nu_eAt_succ_le` |
+| §2 pairing, the three factorial ratios, one order `≤ (61/8)(6/52)^m`, the invariant | `FigureEightGevreyInduction.asc_pair`, `fact_v1/v2/v3`, `term_v1/v2/v3`, `order_bound`, `eAt_bound` |
+| §3–4 Gaussian sum, `ν(D_k) ≤ 6·k!·2704^k` for every `k` | `FigureEightGevreyBound.nu_zAt_le`, `gevrey_one`, `gevrey_one_rat` |
+
+All steps are proved in Lean, sorry-free, with only the standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`). Lean proves the constant 6 in place of 3, because it bounds
+the Gaussian sum by `Σ_d (5/6)^d ≤ 6` over all `d`, not only even `d`. The radius
+`r₀ = 1/2704` is the same. `unloggedAt` is the Lean definition of `D_k`. It is checked by the
+kernel against A301732/A301733 for `k ≤ 6` (`unloggedAt_one … unloggedAt_six`).
 
 No measured value enters.
