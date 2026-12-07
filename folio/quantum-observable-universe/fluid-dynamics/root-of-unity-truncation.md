@@ -2,7 +2,7 @@
 [q-deformed Aubin--Lions lemma: compactness of the solution family as $q \to 1$](#conj:q-aubin-lions),
 [Conjectural anti-parallel vortex-collision singularity in the $q \to 1^+$ limit](#conj:ns-counterexample),
 [Critical exponent of the enstrophy divergence at $q = 1$](#conj:critical-exponent),
-[Blowup mechanism as Yekutieli lifting obstruction in the brane tower](#prop:blowup-yekutieli),
+[Smoothness through the brane tower and obstruction level](#def:blowup-yekutieli),
 [Vorticity lower bound for anti-parallel filament collision as $q \to 1$](#conj:vorticity-lower-bound),
 and
 [Regularity breakdown at $q = 1$ and a discretely self-similar blow-up scenario](#conj:regularity-breakdown).**

@@ -1,1 +1,1 @@
-The :refterm[categorical Laplace transform]{#categorical-laplace} exists as a :refterm[monoidal functor]{#monoidal-functor} $(\mathrm{End}_{\mathbf{C}}(A), \ast_q) \to (\mathrm{End}_{\mathbf{C}}(A), \cdot)$.
+For every endomorphism $f \in \mathrm{End}_{\mathbf{C}}(A)$ and every $s$, the value $\mathcal{L}[f](s) = \mathrm{tr}_M\bigl(\exp_q(-s\cdot)\cdot f\bigr)$ of the :refterm[categorical Laplace transform]{#categorical-laplace} is a well-defined element of $\mathrm{End}(\mathbf{1})$, and $f \mapsto \mathcal{L}[f](s)$ is linear.

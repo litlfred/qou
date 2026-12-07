@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-harmonic-form"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-laplacian-spectral-tower"
+  ],
   "cites": [
     "references/verlinde1988",
     "references/reshetikhin1991",
