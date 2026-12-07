@@ -22,4 +22,4 @@ $$
 (1 - p)^3 \sum_{n=1}^N n^2 p^n = p(1 + p) - p^{N+1}\bigl((N + 1)^2 - (2N^2 + 2N - 1)p + N^2 p^2\bigr).
 $$
 
-In the formal power-series ring $\mathbb{Q}[[X]]$, $(1 - X)^3 \sum_{n \ge 1} n^2 X^n = X(1 + X)$ and $\sum_{n \ge 1} n^2 X^n = X(1 + X) \sum_{k \ge 0} \frac{(k + 1)(k + 2)}{2} X^k$. Over $K$ at $p = q^{-1}$ ($q \neq 0, 1$, $\hbar_q := 1 - q^{-1}$) for the [substrate parameter](#def:aether-parameter), $\mathrm{Li}_{-2}(p) := p(1 + p)/(1 - p)^3$ and $\mathcal{M}_1(q) := q\,\mathrm{Li}_{-2}(q^{-1}) = (1 + q^{-1})/\hbar_q^3$; whenever $\frac{1109978}{1000000} \le q \le \frac{1109979}{1000000}$, $1760 < \mathrm{Li}_{-2}(q^{-1}) < 1761$ and $1954 < \mathcal{M}_1(q) < 1955$.
+In the formal power-series ring $\mathbb{Q}[[X]]$, $(1 - X)^3 \sum_{n \ge 1} n^2 X^n = X(1 + X)$ and $\sum_{n \ge 1} n^2 X^n = X(1 + X) \sum_{k \ge 0} \frac{(k + 1)(k + 2)}{2} X^k$. Over $K$ at $p = q^{-1}$ ($q \neq 0, 1$, $\hbar_q := 1 - q^{-1}$) for the [substrate parameter](#def:aether-parameter), $\mathrm{Li}_{-2}(p) := p(1 + p)/(1 - p)^3$ and $\mathcal{M}_1(q) := q\,\mathrm{Li}_{-2}(q^{-1}) = (1 + q^{-1})/\hbar_q^3$.

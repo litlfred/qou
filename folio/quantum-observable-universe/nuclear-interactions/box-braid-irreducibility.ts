@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `photon_neutrino_requires_T35` proves that $T_{3,5}$ is recorded with crossing number $10$, braid-word length $10$ and braid index $3$; that $\\gamma\\gamma \\to \\nu\\nu^\\sigma$ requires the $T_{3,5}$ topology and that no simpler mediator exists are not formalised." },
+    { kind: "caveat", date: "2026-12-07", body: "The Lean declaration `T35_box_braid_combinatorial_core` proves that $(\\sigma_0\\sigma_1)^5$ is a 10-letter word on the generators of $B_3$ whose closure is a knot, and that the 5-strand presentation has 12 letters. That the closure is $T_{3,5}$, its crossing number $c(T_{3,5}) = 10$ and braid index $3$ are cited (Murasugi; Morton, Franks--Williams); Lean statement pending (owner card 2026-12-07)." },
     {
       kind: "note",
       date: "2026-11-24",
@@ -34,4 +34,5 @@ export default proposition({
     "rem:virtual-particles-exceptional-divisor",
     "ex:photon-wavefront"
   ],
+  cites: ["murasugi1996", "morton1986", "franks1987"],
 });

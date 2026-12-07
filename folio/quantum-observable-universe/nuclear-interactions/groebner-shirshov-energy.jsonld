@@ -19,6 +19,9 @@
     "papers/quantum-observable-universe/blocks/def-habiro-ring",
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor"
   ],
+  "cites": [
+    "references/bergman1978"
+  ],
   "tags": [
     "groebner-shirshov",
     "hecke-algebra",

@@ -17,6 +17,11 @@
     "papers/quantum-observable-universe/blocks/rem-virtual-particles-exceptional-divisor",
     "papers/quantum-observable-universe/blocks/ex-photon-wavefront"
   ],
+  "cites": [
+    "references/murasugi1996",
+    "references/morton1986",
+    "references/franks1987"
+  ],
   "tags": [
     "neutrino",
     "stability",

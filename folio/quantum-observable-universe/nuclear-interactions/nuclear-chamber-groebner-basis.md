@@ -21,7 +21,7 @@ $$
   2 B_h < B_\alpha,
 $$
 
-all eleven binomials of the minimal reduced Gröbner basis $\mathcal{G}_{\mathrm{phys}}$ are simultaneously strictly cost-decreasing ($c \cdot g > 0$):
+all eleven binomials below are simultaneously strictly cost-decreasing ($c \cdot g > 0$). The exact enumeration attached to this proposition identifies them as the minimal reduced Gröbner basis $\mathcal{G}_{\mathrm{phys}}$ of the chamber:
 
 $$
   \begin{aligned}
@@ -41,4 +41,4 @@ $$
 
 3. **Drip-line dissociation and integer parity monomers.** Reduction modulo $\mathcal{G}_{\mathrm{phys}}$ carries ${}^5\mathrm{He}$ ($x_p^2 x_n^3$) deterministically to the irreducible degree-$2$ disconnected normal form $x_\alpha x_n$, while mapping ${}^{12}\mathrm{C}$ ($x_p^6 x_n^6 \mapsto x_\alpha^3$), ${}^{14}\mathrm{N}$ ($x_p^7 x_n^7 \mapsto x_d x_\alpha^3$), ${}^9\mathrm{Be}$ ($x_p^4 x_n^5 \mapsto x_n x_\alpha^2$), and ${}^9\mathrm{B}$ ($x_p^5 x_n^4 \mapsto x_p x_\alpha^2$) to integer cluster normal forms without fractional continuous-relaxation artifacts.
 
-4. **Degree-$3$ Hoyle bottleneck and capacitated shell confluence.** On the $(\alpha, {}^8\mathrm{Be}, {}^{12}\mathrm{C})$ baryon-number sublattice $A_{\mathrm{Hoyle}} = (4, 8, 12)$, the inequalities $2 c_\alpha < c_{{}^8\mathrm{Be}}$ and $c_{{}^{12}\mathrm{C}} < 3 c_\alpha$ simultaneously orient the endothermic fission binomial $x_{{}^8\mathrm{Be}} \to x_\alpha^2$ and the degree-$3$ fusion binomial $x_\alpha^3 \to x_{{}^{12}\mathrm{C}}$. Adjoining the seven Mayer--Jensen shell occupation and hole variables $u_s + w_s = C_s$ for $C_s \in \{2, 6, 12, 8, 22, 32, 44\}$ recovers cumulative magic closures $(2, 8, 20, 28, 50, 82, 126)$ and guarantees $u_s > 0$ or $w_s > 0$ on every physical fiber $C_s \ge 1$, so the $S - 1$ adjacent single-shell promotions $u_{s+1} w_s \to u_s w_{s+1}$ are globally confluent.
+4. **Degree-$3$ Hoyle bottleneck and capacitated shell confluence.** On the $(\alpha, {}^8\mathrm{Be}, {}^{12}\mathrm{C})$ baryon-number sublattice $A_{\mathrm{Hoyle}} = (4, 8, 12)$, the inequalities $2 c_\alpha < c_{{}^8\mathrm{Be}}$ and $c_{{}^{12}\mathrm{C}} < 3 c_\alpha$ simultaneously orient the endothermic fission binomial $x_{{}^8\mathrm{Be}} \to x_\alpha^2$ and the degree-$3$ fusion binomial $x_\alpha^3 \to x_{{}^{12}\mathrm{C}}$. Adjoining the seven Mayer--Jensen shell occupation and hole variables $u_s + w_s = C_s$ for $C_s \in \{2, 6, 12, 8, 22, 32, 44\}$ recovers cumulative magic closures $(2, 8, 20, 28, 50, 82, 126)$ and guarantees $u_s > 0$ or $w_s > 0$ on every physical fiber $C_s \ge 1$, so the $S - 1$ adjacent single-shell promotions $u_{s+1} w_s \to u_s w_{s+1}$ are never blocked by a shell that is both empty and full.
