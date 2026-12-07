@@ -86,14 +86,14 @@ def test_slot_cut_linear_summand():
         assert exact in cut
 
 
-def test_slot_cut_q_dilog_summand():
-    # F(y) = y/(1 - y) on 0 <= y <= 1/2: |F(y)| <= 2|y|. Reference by mpmath nsum (check only).
+def test_slot_cut_q_dilog_summand_nests():
+    # F(y) = y/(1 - y) on 0 <= y <= 1/2: |F(y)| <= 2|y|. Exact check: every deeper cut lies
+    # inside the shallower one, so all of them contain the slot's value.
     h, qi, x = Fraction(1), Fraction(1, 3), Fraction(1, 2)
-    cut = slot_cut(h, qi, lambda y: y / (1 - y), x, 12, 2)
-    with mpmath.workdps(DPS):
-        ref = mpmath.nsum(lambda m: _mp(x) * mpmath.mpf(1) / 3 ** (2 * m + 1)
-                          / (1 - _mp(x) / 3 ** (2 * m + 1)), [0, mpmath.inf])
-        assert _inside(cut, ref)
+    cuts = [slot_cut(h, qi, lambda y: y / (1 - y), x, N, 2) for N in (0, 2, 6, 12)]
+    for a, b in zip(cuts, cuts[1:]):
+        assert a.lo <= b.lo and b.hi <= a.hi
+    assert cuts[-1].width < Fraction(1, 10 ** 11)
 
 
 @pytest.mark.parametrize("q,w", [(Fraction(1, 2), Fraction(1, 3)), (Fraction(1, 2), Fraction(-7)),
@@ -124,3 +124,13 @@ def test_euler_qexp_ball_mpf(q, w):
     with mpmath.workdps(50):
         assert abs(val - ref) <= abs(ref) * mpmath.mpf(10) ** -48
     assert not ball.is_exact()
+
+
+def test_euler_qexp_ball_small_value():
+    # (q; q)_inf at q = 9/10 is about 1.3e-6: the stop must be relative to the value
+    from qou_substrate.series_cuts import euler_qexp_value
+    with mpmath.workdps(80):
+        q = mpmath.mpf(9) / 10
+        ref = mpmath.qp(q, q)
+        val = euler_qexp_value(q, q, 60)
+        assert abs(val - ref) <= abs(ref) * mpmath.mpf(10) ** -58

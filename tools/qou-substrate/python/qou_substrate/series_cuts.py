@@ -243,11 +243,13 @@ def euler_qexp_ball(q, w, dps: int):
 
     def build():
         qb, wb = arb(qb_exact), arb(wb_exact)
-        tol = arb(10) ** (-(dps + 8))
+        tol = arb(10) ** (-(dps + 8))       # relative to the partial sum
+        floor = arb(10) ** (-(4 * dps + 8))  # absolute, for a value at or near 0 (w = q^{-s})
         S, t, qk, k = arb(0), arb(1), arb(1), 0  # t = c_k w^k, qk = q^k
         while True:
-            if k >= N0 and (2 * abs(t)).upper() <= tol.lower():
-                return S + arb(0, (2 * abs(t)).upper())
+            r = (2 * abs(t)).upper()
+            if k >= N0 and (r <= (tol * abs(S)).lower() or r <= floor.lower()):
+                return S + arb(0, r)
             S += t
             t = t * (-qk * wb) / (1 - qk * qb)
             qk *= qb

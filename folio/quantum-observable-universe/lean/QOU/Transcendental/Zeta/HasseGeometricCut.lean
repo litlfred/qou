@@ -1,28 +1,26 @@
-import QOU.Transcendental.Zeta.SondowIdentity
+import QOU.Core.AntitoneWeightedTail
+import QOU.Transcendental.Zeta.HasseDifferenceNonneg
 import QOU.Transcendental.Zeta.HasseConvergence
 
 /-!
 # The Hasse series for real `s > 0`: a geometric located cut
 
-Archimedean step: T2 QOU.Transcendental.Zeta.HasseGeometricCut.hasse_cut
+Archimedean step: T2 QOU.Transcendental.Zeta.HasseGeometricCut.eta_geometric_cut
 
-For real `s > 0` the forward differences `D_n(s, x) = Δ_n (l ↦ (x + l)^{−s})` are
-nonnegative and nonincreasing in `n` (the sequence `(x + l)^{−s}` is completely monotone).
-So the Hasse series `Σ_n 2^{−n−1} D_n(s, 1)` has nonnegative terms bounded by
-`2^{−n−1} D_N(s, 1)` from `n = N` on, and after `N` terms
+For real `s > 0`, `s ≠ 1`, after `N` terms of the Hasse series
 
-`S_N(s) ≤ (1 − 2^{1−s}) ζ(s) ≤ S_N(s) + 2^{−N} D_N(s, 1)`  (`s ≠ 1`; at `s = 1` the sum is the
-Hasse value itself).
+`S_N(s) ≤ (1 − 2^{1−s}) ζ(s) ≤ S_N(s) + 2^{−N} D_N(s, 1)`,
 
-The remainder is geometric in `N`, and it is given by the next difference, which is computed with
-the partial sum. For an integer `s ≥ 1` both `S_N(s)` and `D_N(s, 1)` are rationals, so the value is
-a rational interval. The rate `C/(N+1)` of `QOU.Transcendental.Zeta.HasseRate` holds for every
-complex `s`; this file is the real, positive case, where the remainder is exact and geometric.
+with `S_N(s) = Σ_{n<N} 2^{−n−1} D_n(s, 1)` and `D_n(s, 1) = Σ_{i≤n} (−1)^i C(n,i) (i+1)^{−s}`.
+The remainder is geometric in `N` and is the next difference, computed with the partial sum.
+For an integer `s ≥ 1` both `S_N(s)` and `D_N(s, 1)` are rationals, so the value is a rational
+interval. The rate `C/(N+1)` of `QOU.Transcendental.Zeta.HasseRate` holds for every complex `s`;
+this is the real, positive case, where the remainder is exact and geometric.
 
-The proof: Sondow's identity (`QOU.Transcendental.Zeta.SondowIdentity`) writes `D_n(s, x)` as
-`s(s+1)⋯(s+n−1)` times a box integral of a positive function, so `D_n(s, x) ≥ 0`; and
-`D_{n+1}(s, x) = D_n(s, x) − D_n(s, x + 1)` (`QOU.Core.NewtonDifference.fwdDiff_succ`).
-[Sondow 1994, §3; Hasse 1930; Widder, *The Laplace Transform*, Ch. IV.]
+The algebra is `QOU.Core.AntitoneWeightedTail.weighted_tail_le`; positivity and monotonicity of
+the differences are `QOU.Transcendental.Zeta.HasseDifferenceNonneg.D_nonneg_antitone`; the sum is
+Hasse's (`QOU.Transcendental.Zeta.HasseConvergence.hasseZetaIdentity`).
+[Hasse 1930; Sondow 1994, §3.]
 
 No `sorry`, no axiom, no measured value.
 -/
@@ -31,142 +29,76 @@ set_option autoImplicit false
 
 namespace QOU.Transcendental.Zeta.HasseGeometricCut
 
-open QOU.Core.NewtonDifference QOU.Transcendental.Zeta.SondowIdentity
-open QOU.Transcendental.Zeta.HasseConvergence Finset
+open QOU.Core.NewtonDifference QOU.Transcendental.Zeta.HasseConvergence
+open QOU.Transcendental.Zeta.HasseDifferenceNonneg Finset
 
-/-- The real box integral `∫_{[0,1]^k} (x + t_1 + ⋯ + t_k)^c dt`, one coordinate at a time. -/
-noncomputable def rbox : ℕ → ℝ → ℝ → ℝ
-  | 0, c, x => x ^ c
-  | k + 1, c, x => ∫ t in (0 : ℝ)..1, rbox k c (x + t)
-
-/-- At a real exponent and a positive base point the complex box integral is real. -/
-theorem boxIntegral_ofReal (k : ℕ) (c : ℝ) {x : ℝ} (hx : 0 < x) :
-    boxIntegral k (c : ℂ) x = ((rbox k c x : ℝ) : ℂ) := by
-  induction k generalizing x with
-  | zero =>
-    simp only [boxIntegral, rbox]
-    exact (Complex.ofReal_cpow hx.le c).symm
-  | succ k ih =>
-    rw [boxIntegral, rbox, ← intervalIntegral.integral_ofReal]
-    refine intervalIntegral.integral_congr fun t ht => ?_
-    rw [Set.uIcc_of_le zero_le_one] at ht
-    exact ih (by linarith [ht.1])
-
-/-- The real box integral is nonnegative. -/
-theorem rbox_nonneg (k : ℕ) (c : ℝ) {x : ℝ} (hx : 0 < x) : 0 ≤ rbox k c x := by
-  induction k generalizing x with
-  | zero => exact Real.rpow_nonneg hx.le c
-  | succ k ih =>
-    rw [rbox]
-    exact intervalIntegral.integral_nonneg zero_le_one fun t ht => ih (by linarith [ht.1])
-
-/-- The real forward difference `D_n(s, x) = Δ_n (l ↦ (x + l)^{−s})`. -/
-noncomputable def D (s : ℝ) (n : ℕ) (x : ℝ) : ℝ := fwdDiff n fun l : ℕ => (x + l) ^ (-s)
-
-theorem D_ofReal (s : ℝ) (n : ℕ) {x : ℝ} (hx : 0 < x) :
-    ((D s n x : ℝ) : ℂ) = fwdDiff n (fun l : ℕ => (((x + l : ℝ)) : ℂ) ^ (-(s : ℂ))) := by
-  unfold D fwdDiff
-  rw [Complex.ofReal_sum]
-  refine sum_congr rfl fun l _ => ?_
-  have hl : (0 : ℝ) ≤ x + l := by positivity
-  rw [Complex.ofReal_mul, Complex.ofReal_mul, Complex.ofReal_cpow hl]
-  push_cast
-  ring
-
-/-- **Positivity.** For `s > 0` and `x > 0`, `D_n(s, x) ≥ 0`. -/
-theorem D_nonneg {s : ℝ} (hs : 0 < s) (n : ℕ) {x : ℝ} (hx : 0 < x) : 0 ≤ D s n x := by
-  have h := fwdDiff_cpow_eq_boxIntegral n (s : ℂ) hx
-  rw [← D_ofReal s n hx] at h
-  have hc : (-((s : ℂ) + n)) = ((-(s + n) : ℝ) : ℂ) := by push_cast; ring
-  rw [hc, boxIntegral_ofReal _ _ hx] at h
-  have hp : (∏ l ∈ range n, ((s : ℂ) + l)) = ((∏ l ∈ range n, (s + l) : ℝ) : ℂ) := by
-    rw [Complex.ofReal_prod]; push_cast; rfl
-  rw [hp, ← Complex.ofReal_mul] at h
-  rw [Complex.ofReal_injective h]
-  exact mul_nonneg (prod_nonneg fun l _ => add_nonneg hs.le (Nat.cast_nonneg l))
-    (rbox_nonneg _ _ hx)
-
-theorem D_succ (s : ℝ) (n : ℕ) (x : ℝ) : D s (n + 1) x = D s n x - D s n (x + 1) := by
-  unfold D
-  rw [fwdDiff_succ]
-  congr 2
-  funext l
-  rw [Nat.cast_succ]
-  ring_nf
-
-/-- **Monotonicity.** For `s > 0` and `x > 0`, `D_{n+1}(s, x) ≤ D_n(s, x)`. -/
-theorem D_succ_le {s : ℝ} (hs : 0 < s) (n : ℕ) {x : ℝ} (hx : 0 < x) :
-    D s (n + 1) x ≤ D s n x := by
-  rw [D_succ]
-  linarith [D_nonneg hs n (by linarith : (0 : ℝ) < x + 1)]
-
-theorem D_antitone {s : ℝ} (hs : 0 < s) {x : ℝ} (hx : 0 < x) : Antitone fun n => D s n x :=
-  antitone_nat_of_succ_le fun n => D_succ_le hs n hx
-
-theorem D_zero_one (s : ℝ) : D s 0 1 = 1 := by
-  simp [D, fwdDiff_zero]
-
-/-- The Hasse terms `a_n = 2^{−n−1} D_n(s, 1)`. -/
+/-- The real Hasse terms `a_n = 2^{−n−1} D_n(s, 1)`. -/
 noncomputable def a (s : ℝ) (n : ℕ) : ℝ := (1 / 2 : ℝ) ^ (n + 1) * D s n 1
 
-theorem a_nonneg {s : ℝ} (hs : 0 < s) (n : ℕ) : 0 ≤ a s n :=
-  mul_nonneg (by positivity) (D_nonneg hs n one_pos)
-
-theorem summable_a {s : ℝ} (hs : 0 < s) : Summable (a s) := by
-  refine Summable.of_nonneg_of_le (a_nonneg hs) (fun n => ?_) summable_geometric_two
-  have h1 : D s n 1 ≤ 1 := (D_antitone hs one_pos (Nat.zero_le n)).trans (D_zero_one s).le
-  have h2 : (1 / 2 : ℝ) ^ (n + 1) ≤ (1 / 2) ^ n :=
-    pow_le_pow_of_le_one (by norm_num) (by norm_num) (Nat.le_succ n)
-  have h3 : (0 : ℝ) ≤ (1 / 2) ^ (n + 1) := by positivity
-  unfold a
-  nlinarith [D_nonneg hs n one_pos]
-
-/-- **The geometric located cut.** For real `s > 0` and every `N`,
+/-- **The eta value on a geometric cut.** For real `s > 0`, `s ≠ 1`, the Hasse series sums to
+the real number `Σ_n a_n = (1 − 2^{1−s}) ζ(s)`, and for every `N`
 `S_N ≤ Σ_n a_n ≤ S_N + 2^{−N} D_N(s, 1)`. -/
-theorem hasse_cut {s : ℝ} (hs : 0 < s) (N : ℕ) :
-    ∑ n ∈ range N, a s n ≤ ∑' n, a s n ∧
-      ∑' n, a s n ≤ ∑ n ∈ range N, a s n + (1 / 2 : ℝ) ^ N * D s N 1 := by
-  have hsum := summable_a hs
-  rw [← hsum.sum_add_tsum_nat_add N]
-  have htail : Summable fun j => a s (j + N) := (summable_nat_add_iff N).2 hsum
-  refine ⟨le_add_of_nonneg_right (tsum_nonneg fun j => a_nonneg hs _), ?_⟩
-  refine add_le_add_left ?_ _
-  -- `a_{j+N} ≤ 2^{−j−N−1} D_N`
-  set c : ℝ := (1 / 2 : ℝ) ^ (N + 1) * D s N 1 with hc
-  have hg : HasSum (fun j : ℕ => c * (1 / 2 : ℝ) ^ j) (c * 2) := hasSum_geometric_two.mul_left c
-  have hle : ∀ j, a s (j + N) ≤ c * (1 / 2 : ℝ) ^ j := fun j => by
-    have hD : D s (j + N) 1 ≤ D s N 1 := D_antitone hs one_pos (Nat.le_add_left N j)
-    have he : (1 / 2 : ℝ) ^ (j + N + 1) = (1 / 2) ^ (N + 1) * (1 / 2) ^ j := by
-      rw [← pow_add]; congr 1; ring
+theorem eta_geometric_cut {s : ℝ} (hs : 0 < s) (hs1 : s ≠ 1) :
+    (1 - 2 ^ (1 - (s : ℂ))) * riemannZeta s = ((∑' n, a s n : ℝ) : ℂ) ∧
+      ∀ N : ℕ, ∑ n ∈ range N, a s n ≤ ∑' n, a s n ∧
+        ∑' n, a s n ≤ ∑ n ∈ range N, a s n + (1 / 2 : ℝ) ^ N * D s N 1 := by
+  obtain ⟨hpos, hstep⟩ := D_nonneg_antitone hs
+  have hd0 : ∀ n, 0 ≤ D s n 1 := fun n => hpos n 1 one_pos
+  have hd : ∀ n, D s (n + 1) 1 ≤ D s n 1 := fun n => hstep n 1 one_pos
+  have hD1 : ∀ n, D s n 1 ≤ 1 := fun n => by
+    induction n with
+    | zero => simp [D, fwdDiff_zero, Real.rpow_eq_pow]
+    | succ n ih => exact (hd n).trans ih
+  have ha0 : ∀ n, 0 ≤ a s n := fun n => mul_nonneg (by positivity) (hd0 n)
+  have hsum : Summable (a s) := by
+    refine Summable.of_nonneg_of_le ha0 (fun n => ?_) summable_geometric_two
+    have h2 : (1 / 2 : ℝ) ^ (n + 1) ≤ (1 / 2) ^ n :=
+      pow_le_pow_of_le_one (by norm_num) (by norm_num) (Nat.le_succ n)
+    have h3 : (0 : ℝ) ≤ (1 / 2) ^ (n + 1) := by positivity
     unfold a
-    rw [he, hc]
-    have h0 : (0 : ℝ) ≤ (1 / 2) ^ (N + 1) * (1 / 2) ^ j := by positivity
-    nlinarith [mul_le_mul_of_nonneg_left hD h0]
-  have := hasSum_le hle htail.hasSum hg
-  have hc2 : c * 2 = (1 / 2 : ℝ) ^ N * D s N 1 := by rw [hc, pow_succ]; ring
-  linarith
-
-/-- The complex Hasse series at a real `s > 0` is the real series `Σ a_n`. -/
-theorem delta_ofReal (s : ℝ) (n : ℕ) : delta n (s : ℂ) = ((D s n 1 : ℝ) : ℂ) := by
-  rw [D_ofReal s n one_pos, delta]
-  congr 1
-  funext k
-  push_cast
-  rw [add_comm]
-
-theorem hasSum_hasse_real {s : ℝ} (hs : 0 < s) :
-    HasSum (fun n : ℕ => (1 / 2 : ℂ) ^ (n + 1) * delta n (s : ℂ)) ((∑' n, a s n : ℝ) : ℂ) := by
-  have h := Complex.hasSum_ofReal.2 (summable_a hs).hasSum
-  refine h.congr_fun fun n => ?_
-  rw [delta_ofReal, a]
-  push_cast
-  ring
-
-/-- **The eta value on a geometric cut.** For real `s > 0`, `s ≠ 1`,
-`(1 − 2^{1−s}) ζ(s) = Σ_n a_n`, a real number with
-`S_N ≤ Σ_n a_n ≤ S_N + 2^{−N} D_N(s, 1)` (`hasse_cut`). -/
-theorem eta_eq_tsum {s : ℝ} (hs : 0 < s) (hs1 : s ≠ 1) :
-    (1 - 2 ^ (1 - (s : ℂ))) * riemannZeta s = ((∑' n, a s n : ℝ) : ℂ) :=
-  (hasseZetaIdentity s (by exact_mod_cast hs1)).unique (hasSum_hasse_real hs)
+    nlinarith [hd0 n, hD1 n]
+  refine ⟨?_, fun N => ?_⟩
+  · -- the complex Hasse series is the real one
+    have hdelta : ∀ n, delta n (s : ℂ) = ((D s n 1 : ℝ) : ℂ) := fun n => by
+      unfold D fwdDiff delta
+      simp only [Real.rpow_eq_pow]
+      rw [fwdDiff, Complex.ofReal_sum]
+      refine sum_congr rfl fun l _ => ?_
+      have hl : (0 : ℝ) ≤ 1 + l := by positivity
+      rw [Complex.ofReal_mul, Complex.ofReal_mul, Complex.ofReal_cpow hl]
+      push_cast
+      ring_nf
+    have hreal := Complex.hasSum_ofReal.2 hsum.hasSum
+    have hf : (fun n : ℕ => (1 / 2 : ℂ) ^ (n + 1) * delta n (s : ℂ))
+        = fun n => ((a s n : ℝ) : ℂ) := funext fun n => by
+      rw [hdelta, a]; push_cast; ring
+    have hc := hasseZetaIdentity s (by exact_mod_cast hs1)
+    rw [hf] at hc
+    exact hc.unique hreal
+  · -- the tail after `N` terms
+    rw [← hsum.sum_add_tsum_nat_add N]
+    have htail : HasSum (fun j => a s (j + N)) (∑' j, a s (j + N)) :=
+      ((summable_nat_add_iff N).2 hsum).hasSum
+    refine ⟨le_add_of_nonneg_right (tsum_nonneg fun j => ha0 _), add_le_add_left ?_ _⟩
+    have hgeo : ∀ m, ∑ j ∈ range m, (1 / 2 : ℝ) ^ (N + j + 1)
+        = (1 / 2) ^ N * (1 - (1 / 2) ^ m) := fun m => by
+      induction m with
+      | zero => simp
+      | succ m ih => rw [sum_range_succ, ih]; ring
+    -- every finite window of the tail is at most `2^{−N} D_N`
+    have hwin : ∀ m, ∑ j ∈ range m, a s (j + N) ≤ (1 / 2 : ℝ) ^ N * D s N 1 := fun m => by
+      have hw := (QOU.Core.AntitoneWeightedTail.weighted_tail_le hd0 hd
+        (w := fun n => (1 / 2 : ℝ) ^ (n + 1)) (fun n => by positivity) N (N + m)).2
+      have hre : ∑ j ∈ range m, a s (j + N) = ∑ n ∈ Ico N (N + m), (1 / 2 : ℝ) ^ (n + 1) * D s n 1 := by
+        rw [sum_Ico_eq_sum_range, Nat.add_sub_cancel_left]
+        exact sum_congr rfl fun j _ => by rw [a, add_comm j N]
+      have hgeom : ∑ n ∈ Ico N (N + m), (1 / 2 : ℝ) ^ (n + 1) ≤ (1 / 2) ^ N := by
+        rw [sum_Ico_eq_sum_range, Nat.add_sub_cancel_left]
+        rw [hgeo m]
+        have : (0 : ℝ) ≤ (1 / 2) ^ N * (1 / 2) ^ m := by positivity
+        nlinarith
+      rw [hre]
+      exact hw.trans (mul_le_mul_of_nonneg_right hgeom (hd0 N))
+    exact tsum_le_of_sum_range_le htail.summable hwin
 
 end QOU.Transcendental.Zeta.HasseGeometricCut
