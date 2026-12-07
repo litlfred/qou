@@ -1420,6 +1420,7 @@ import QOU.Confinement.even_tower_continuant_harmonics
 import QOU.FluidDynamics.q_bkm_criterion
 import QOU.FluidDynamics.TwoVortexChannelAlgebra
 import QOU.FluidDynamics.LambCalculus
+import QOU.FluidDynamics.NuQWhichHalf
 import QOU.Transcendental.FluidDynamics.LambCalculusArchimedean
 import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.FluidDynamics.IntegerSpin

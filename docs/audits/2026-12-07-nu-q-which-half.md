@@ -106,3 +106,19 @@ normalisation `κ = ℏ²/2m`, which is item 1 above.
 - `rem:madelung-fluid` / `rem:hamilton-jacobi-phase` could state the chart in which
   `Q_q = −(ℏ_q²/2)Δ_q√ρ/√ρ` follows from `rem:schrodinger-jet-coaction`.
 - `def:q-heat-equation` (`t` in Planck steps) should be checked against the same chart.
+
+## 6. Lean (owner, 19:21Z: *"Also derive what you can lean proof"*)
+
+`QOU/FluidDynamics/NuQWhichHalf.lean`. It is sorry-free and fraction-free over a commutative ring: no `½`, `1/m` or `1/ℏ` is formed. `#print axioms` gives only `propext`, `Classical.choice` and `Quot.sound`. It was checked with `scripts/lean-verify.sh` (exit 0).
+
+| check | Lean |
+|---|---|
+| P2 | `cv_eq`, `cv_eq_two_D_sq` (cancelling `2m²` needs a regularity hypothesis) |
+| P3 | `hbar_mul_D` |
+| P4, P5 | `chart_D`, `chart_tP` (`c·ℏ_q = 1 ⇒ 2D = ℏ_q`), `chart_one` (`c = 1 ⇒ 2D = 1`) |
+| P6 | `spinLift_root` |
+| P7 | `spinLift_eq_coin`, `spinLift_hop_share`, `spinLift_minus` |
+| P8 | `qhalf_sub_half` (ring), `qhalf_ne_half` (ordered field, `q > 1`) |
+| P9 | `walker_split` |
+
+P1, the Madelung split itself, is not formalised here: it is the standard computation, and the jet-level form of route C is already in `EuclideanColeHopf.lean`.
