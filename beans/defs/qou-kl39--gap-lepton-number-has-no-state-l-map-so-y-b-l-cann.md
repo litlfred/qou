@@ -1,14 +1,14 @@
 ---
 # qou-kl39
 title: 'GAP: lepton number has no state->L map, so Y = B - L cannot be assembled'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-ew
 created_at: 2026-08-09T11:07:51Z
-updated_at: 2026-12-07T13:51:35Z
+updated_at: 2026-12-07T14:00:25Z
 parent: qou-20sx
 ---
 
@@ -121,3 +121,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8211, closed o
 
 ## 2026-12-07 — state → L map now on main (triage, thread "Derive the Standard Model scope")
 `QOU/StandardModel/AnomalyInvertibleClassLeptonNumber.lean` (landed in #12860): on Λ^even(V ⊕ W*), quark blindness forces B − L = (X + 4Y)/5; L = 0,0,0,1,−1,−1 on Q, u^c, d^c, L, e^c, ν^c. This is reading (i) of the 2026-12-04 gap map (L on the slot, not the word), and it gives the neutrino L = ±1. What stays open is the bridge from ruled braid words (e = σ₀σ₁σ₀) to slots, shared with qou-h0zz (V6). Close candidate; owner card.
+
+## 2026-12-07 — closed (owner, 13:59Z, thread "Derive the Standard Model scope": "Can't you do all of those?" in answer to the card offering to close this bean)
+The state → L map is on main (AnomalyInvertibleClassLeptonNumber). Residual word → slot bridge tracked in qou-h0zz.

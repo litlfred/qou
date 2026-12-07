@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - 8f-open
 created_at: 2026-08-10T18:34:14Z
-updated_at: 2026-12-05T10:23:00Z
+updated_at: 2026-12-07T14:00:26Z
 parent: qou-8lxd
 ---
 
@@ -511,3 +511,6 @@ Kept open: Q_e = −1 is recorded as the working convention, but the owner then 
 ## 2026-12-05 — sign of hypercharge recorded as a convention (N41)
 
 PR #11805 (merged), `QOU.StandardModel.QuarkHyperchargeFromDeterminant`: the volume forms of V and W plus one neutral lepton fix −6Q̄·Q_e = 1 and every relative sign (hydrogen neutral). Reversing Y keeps every input and reverses every charge, so the sign of Y is the overall sign convention of charge. Owner card 2026-12-05 10:34Z, verbatim "A: convention tied to crossings". Recorded as named choice N41 (the electron, primal weights, has charge −1; tied to weights, not crossings, under Route A) in PR #11822 / issue #11820. The sign item of this bean is closed as a convention. Y = 1/3 stays Conditional (class `HyperchargeInputs`, no instance). The bean stays open for its other items (per-fermion braid words).
+
+## 2026-12-07 — inherits residual from closed beans
+qou-kl39 and qou-wqto were closed today (owner, thread "Derive the Standard Model scope"); their open remainder (word → slot bridge / Fock-space input) is tracked here.

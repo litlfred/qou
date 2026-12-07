@@ -1,7 +1,7 @@
 ---
 # qou-wqto
 title: 'V9: chirality grading u_L vs u_R -- no braid word distinguishes them'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - 8f-gen
     - 8f-open
 created_at: 2026-08-10T18:57:48Z
-updated_at: 2026-12-07T13:51:35Z
+updated_at: 2026-12-07T14:00:26Z
 parent: qou-8lxd
 ---
 
@@ -510,3 +510,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8200, closed o
 
 ## 2026-12-07 — triage (thread "Derive the Standard Model scope")
 On main: SlotFromEvenShape.slot_forced (the charges force the slot); MatterHalfFromParity (complement = antiparticle map; which half is matter is the sign convention N41; pair moves split ΛF into the two halves); ChiralityNeedsGmOrientation (any derivation needs an orientation of G_m). V9's open label is supplied. Residual: the Fock-space input (bean qou-qvpl) and the word → slot bridge (qou-h0zz). Close candidate; owner card.
+
+## 2026-12-07 — closed (owner, 13:59Z, thread "Derive the Standard Model scope": "Can't you do all of those?" in answer to the card offering to close this bean)
+V9's label is supplied on main (SlotFromEvenShape, MatterHalfFromParity, ChiralityNeedsGmOrientation). Residuals tracked in qou-qvpl (Fock-space input) and qou-h0zz (word → slot bridge).
