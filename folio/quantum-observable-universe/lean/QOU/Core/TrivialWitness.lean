@@ -92,8 +92,14 @@ def unitFrobHopf (C : Type*) [Category C] [MonoidalCategory C]
   antipode_anti_comul := by simp [MonoidalCategory.unitors_inv_equal]
   antipode_unit := by simp
   antipode_counit := by simp
-  antipode_involutive := by simp
   antipode_frobeniusForm := by simp
+
+/-- `S ∘ S = 𝟙` holds on this model: a theorem about it, no longer an aether axiom
+    (axiom 5 of `def:frobenius-hopf-aether` dropped, owner 2026-12-05). -/
+theorem unitFrobHopf_antipode_involutive (C : Type*) [Category C] [MonoidalCategory C]
+    [BraidedCategory C] :
+    (unitFrobHopf C).antipode ≫ (unitFrobHopf C).antipode = 𝟙 (unitFrobHopf C).obj := by
+  simp [unitFrobHopf]
 
 /-- **The trivial quantum universe.**  `C = ModuleCat R`, `A = 𝟙`.
 

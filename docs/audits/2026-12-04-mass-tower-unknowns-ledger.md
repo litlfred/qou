@@ -567,6 +567,23 @@ E_Z on connected sums (E_Z of a #-sum word is the tensor of the pieces' averages
 channel decomposition, which would make the chart multiplicative and f additive only up to
 the slot nonlinearity).
 
+### N17: the logarithm in the slot functional is forced (Dec 5, M5)
+
+`QOU/MassTheory/SlotLogUniqueness.lean` (any commutative ring, division-free, sorry-free). Write
+each slot site's factor as 1 + t (t = x q^{−(2m+1)}). Combining two independent sites multiplies the
+factors: (1 + s)(1 + t) = 1 + (s + t + st), the multiplicative formal group law Ĝ_m (corpus
+prop. aether-parameter-formal-group). Suppose a slot functional F ∈ R⟦t⟧ is additive over independent
+sites, F(s + t + st) = F(s) + F(t). Then F(0) = 0 (`primitive_coeff_zero`),
+(b+1)F_{b+1} + bF_b = 0 (`primitive_coeff_rec`), and (n+1)F_{n+1} = (−1)ⁿF_1
+(`primitive_coeff_cleared`). So F = F_1·log(1 + t): every morphism Ĝ_m → Ĝ_a is a multiple of the
+logarithm (Hazewinkel 1978 §1.6). Existence is already on main (`logOnePlus_subst_mulLaw`). The one
+free datum F_1 is the slot scale h.
+
+So N17's logarithm is derived. What N17 still chooses is that the slot sites are independent (their
+factors multiply) and that a slot's cost depends on the slot only through its factor. The same
+argument covers the bosonic slot product, so N20 is untouched. Count unchanged; a rewording of N17
+needs the owner's tap.
+
 ### Markov stabilisation on the centre chart (bean qou-jkyz): not fixed, and no longer universal
 
 Probe `computations/probes/mtower/m5_centre_stab_probe.py` (output `m5_centre_stab_probe.K3.out.txt`,
