@@ -1,5 +1,5 @@
-"""qou figure style, draft v0 (2026-12-07). One source for every paper figure and simulator snapshot.
-Proposed home: computations/figures/qou_figure_style.py (not committed yet; owner approves the plan first).
+"""qou figure style v1 (owner card 2026-12-07, plan A). One source for every paper figure and simulator snapshot.
+Simulator pages read the same values from simulators/lib/qou-figure.css.
 Method: folio-assistant-sci skill `mathematical-illustration` (Tufte rules: one accent, greys for context,
 direct labels, vector output) + dataviz validator (palette below: all checks PASS on white;
 orange is under 3:1 contrast, so orange is a line colour only, never text)."""
