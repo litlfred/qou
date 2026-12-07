@@ -17,7 +17,7 @@ $$
 
 The EM coupling projection is $\alpha_{\mathrm{EM}}(q) = q^{-1}/([9]_q \cdot [10]_q)$ ([EM coupling projection](#prop:em-coupling-projection)). The velocity of the emitted electron is $\beta_e = v_e / c$.
 
-**Derivation.**
+**Heuristic derivation.**
 Evaluate the canonical action $\mathfrak{S}_q$ ([canonical action](#prop:qou-canonical-action)) on the full outgoing state $\psi = e^- \cup \mathcal{N}(p\!+\!1, n\!-\!1)$. This decomposes as:
 
 $$
@@ -30,7 +30,7 @@ $$
   \mathfrak{S}_q\big|_{e^-}
 $$
 
-The middle sum runs over all electron-proton crossings. Each crossing contributes a Skein weight $\mathcal{S}_{e\text{-}p_j}(q) = q$. This is a positive crossing between two like-charge constituents. The electron radial wave function picks up a phase $e^{i\delta_\ell}$ at each proton. The phase shift is:
+The middle sum runs over all electron-proton crossings. Each crossing contributes a Skein weight $\mathcal{S}_{e\text{-}p_j}(q) = q$. This is a positive crossing between an electron and a proton, which carry opposite charge. The electron radial wave function picks up a phase $e^{i\delta_\ell}$ at each proton. The phase shift is:
 
 $$
   \delta_\ell
@@ -49,3 +49,5 @@ $$
 $$
 
 The decay rate is directly proportional to $|\psi_e(0)|^2$, the electron wave function at the nuclear origin. Thus, $F_q$ multiplies the leading-order rate.
+
+The last two steps import the Sommerfeld--Fermi factor of non-relativistic Coulomb scattering, with $\alpha$ replaced by $\alpha_{\mathrm{EM}}(q)$. The step from the Skein weight $q$ of each crossing to the Coulomb phase shift $\delta_\ell$ is not derived, so the factor $F_q$ is a modelling identification rather than a result.

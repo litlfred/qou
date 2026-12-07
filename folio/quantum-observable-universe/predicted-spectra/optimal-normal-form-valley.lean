@@ -4,10 +4,19 @@ import Mathlib.Tactic
 /-!
 # QOU.OptimalNF.optimal_nf_is_standard_basis — optimal `A`-term normal form
 
-After quotienting the raw Gröbner–Shirshov normal form by the adjacency /
-chain-collapse ideals `I₈ + I₉`, the normal form for any nucleus `N(Z, N)`
-in the valley of stability (`N ≥ Z - 1`, `A = Z + N ≥ 2`) has **exactly**
-`A = Z + N` terms:
+**The statement (2026-12-07)** is the support count
+`optimal_nf_prefix_closed_count` (the `lean.ref` target): for `A ≥ 2` and a
+prefix-closed support `S` in the generators `σ₀, …, σ_{A−2}` containing the
+empty word and every generator, the words of `S` surviving `I₈ + I₉` are
+exactly the `A` words `1, σ₀, …, σ_{A−2}`. It uses no valley-of-stability
+hypothesis. That the Gröbner–Shirshov normal form of a nucleus in the valley
+has such a support, and that its coefficients are the Markov-traced volumes,
+is the separate conjecture `conj:optimal-normal-form-valley-coefficients`,
+not proved here.
+
+The older `optimal_nf_is_standard_basis` (kept) carries a valley hypothesis
+`inValley Z N`, used only for the side inequality `2 Z ≤ A + 1`; it does not
+show that any nucleus has a prefix-closed support. The standard basis is
 
 ```
   standardBasis (Z + N - 1) = { [], [0], [1], …, [A - 2] }
@@ -113,6 +122,8 @@ theorem optimal_from_prefix_closed (n : ℕ) (support : List HeckeWord)
     whose generators are bounded by `Z + N - 1`, every `I₉`-unabsorbable
     word belongs to `standardBasis (Z + N - 1)`. -/
 -- Ref: [unital-groebner-bases:thm:ugb-main-theorem]
+-- Superseded as the lean.ref target by `optimal_nf_prefix_closed_count`; the
+-- valley hypothesis here is used only for `2 * Z ≤ A + 1`.
 theorem optimal_nf_is_standard_basis (Z N : ℕ)
     (hval : inValley Z N) (h_pos : Z + N ≥ 2) :
     (standardBasis (Z + N - 1)).length = massNumber Z N ∧
@@ -130,5 +141,26 @@ theorem optimal_nf_is_standard_basis (Z N : ℕ)
     omega
   · intro support h_closed h_bounded
     exact optimal_from_prefix_closed (Z + N - 1) support h_closed h_bounded
+
+/-- **Theorem `thm:optimal-normal-form-valley` (support count).** Let `A ≥ 2`
+    and let `S` be a finite set of words in the generators `σ₀, …, σ_{A−2}`
+    that is prefix-closed and contains the empty word and every generator.
+    Then the words of `S` absorbed by neither `I₈` nor `I₉` relative to `S`
+    are exactly `1, σ₀, …, σ_{A−2}` (`standardBasis (A − 1)`), which are `A`
+    words. No valley-of-stability hypothesis is used; that the nuclear normal
+    form has such a support is `conj:optimal-normal-form-valley-coefficients`. -/
+-- Ref: [leitner2026] quantum-observable-universe/predicted-spectra/optimal-normal-form-valley-proof.md
+theorem optimal_nf_prefix_closed_count (A : ℕ) (hA : 2 ≤ A) (S : List HeckeWord)
+    (h_closed : IsPrefixClosed S) (h_bounded : ∀ w ∈ S, ∀ g ∈ w, g < A - 1)
+    (h_nil : ([] : HeckeWord) ∈ S) (h_gen : ∀ i, i < A - 1 → [i] ∈ S) :
+    (∀ w, (w ∈ S ∧ ¬ IsAbsorbable S w) ↔ w ∈ standardBasis (A - 1)) ∧
+    (standardBasis (A - 1)).length = A := by
+  refine ⟨fun w => ⟨fun ⟨hw, hna⟩ => optimal_from_prefix_closed (A - 1) S h_closed h_bounded w hw
+      (fun h9 => hna (Or.inr h9)), fun hw => ?_⟩, by rw [standardBasis_length]; omega⟩
+  simp only [standardBasis, List.mem_append, List.mem_singleton, List.mem_map,
+    List.mem_range] at hw
+  rcases hw with rfl | ⟨i, hi, rfl⟩
+  · exact ⟨h_nil, by rintro (⟨j, h, -⟩ | ⟨h, -⟩) <;> simp at h⟩
+  · exact ⟨h_gen i hi, by rintro (⟨j, h, -⟩ | ⟨h, -⟩) <;> simp at h⟩
 
 end QOU.OptimalNF

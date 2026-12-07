@@ -10,7 +10,7 @@
 *For $CO_2$:*
 - *2 bond pairs (double bonds), 0 lone pairs on C*
 - *VSEPR predicts: linear, 180$^\circ$ bond angle*
-- *LP dual confirms: placing $O_1$ and $O_2$ on opposite sides of $C$ in the strand ordering minimises the $O$-$O$ :refterm[proton]{#categorical-proton} repulsion crossings*
+- *LP dual, conjecturally: placing $O_1$ and $O_2$ on opposite sides of $C$ in the strand ordering minimises the $O$-$O$ :refterm[proton]{#categorical-proton} repulsion crossings*
 
 *For $H_2O$:*
 - *2 bond pairs (single bonds), 2 lone pairs on O*

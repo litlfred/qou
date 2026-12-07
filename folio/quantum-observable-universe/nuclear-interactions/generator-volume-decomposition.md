@@ -1,4 +1,4 @@
-The canonical trace decomposes as a sum of generator volumes. A :refterm[transfer matrix]{#transfer-matrix-operator} product computes each generator's volume. These terms organize as a jet expansion in the nucleon count.
+For a nuclear word in ordered form, with the generators in increasing order and each in one contiguous block $a_i\sigma_i + b_i$, the canonical trace factorises over the generators, so its logarithm decomposes as a sum of generator volumes. Without the ordering the factorisation fails in general: the word $\sigma_0\sigma_1\sigma_0$ returns to $\sigma_0$ after $\sigma_1$, and $\mathrm{tr}_M(\sigma_0\sigma_1\sigma_0) = hz^2 + z \neq z^3$, with $h = q - q^{-1}$. A :refterm[transfer matrix]{#transfer-matrix-operator} product computes each generator's volume. These terms organize as a jet expansion in the nucleon count.
 
 At each generator $\sigma_i$, nucleon $i$ crosses with subsequent nucleons. These crossings act on $\sigma_i$ and reduce via the Hecke relation to a linear combination:
 
@@ -30,7 +30,7 @@ The generator volumes form a section of a jet bundle over the nuclear configurat
 
 ## Generator volume profile
 
-The Markov-traced volume at generator $\sigma_i$ is $\hat{V}_i = z \cdot a_i + b_i$. The canonical trace decomposes accordingly.
+The Markov-traced volume at generator $\sigma_i$ is $\hat{V}_i = z \cdot a_i + b_i$. For a word in ordered form the canonical trace is the product $\prod_i \hat{V}_i$.
 
 ## The volume of the ideal
 

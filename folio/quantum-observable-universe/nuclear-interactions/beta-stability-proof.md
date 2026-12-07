@@ -1,4 +1,4 @@
-The argument below is conditional. It assumes that, at fixed mass number, the part of the binding energy that depends on the proton number has the two-term Coulomb-plus-asymmetry shape stated in hypothesis (H). The [canonical binding Lagrangian](#def:skein-binding-lagrangian) supplies a Coulomb term but no asymmetry term, so (H) is an input taken from the semi-empirical mass formula, and the coefficient assignments for $a_C$ and $a_A$ are the $q$-integer assignments of the statement, adopted as given. With (H) in place, the stability line is an exact consequence.
+The statement is conditional. It assumes that, at fixed mass number, the part of the binding energy that depends on the proton number has the two-term Coulomb-plus-asymmetry shape of hypothesis (H). The [canonical binding Lagrangian](#def:skein-binding-lagrangian) supplies a Coulomb term but no asymmetry term, so (H) is an input taken from the semi-empirical mass formula, and the coefficient assignments for $a_C$ and $a_A$ are the $q$-integer assignments of the statement, adopted as given. With (H) in place, the stability line is an exact consequence.
 
 **The idea.** A $\beta^\pm$ decay trades a neutron for a proton or back and leaves $A = Z + N$ unchanged. So the decays move a nucleus along a line of fixed $A$, and the stable member of that line is the one whose energy cannot be lowered by such a trade. Two effects compete along the line. Coulomb repulsion grows with $Z$ and pushes the stable point towards fewer protons. The asymmetry term penalises any imbalance $N - Z$ and pulls the stable point back towards $Z = A/2$. The stability line is where the two forces balance.
 
@@ -23,7 +23,7 @@ $$
   p^*(A) \;=\; \frac{A}{2 + a_C A^{2/3}/(2a_A)} .
 $$
 
-This is the stated line. The condition $\partial\mathcal{L}_{\mathrm{bind}}/\partial n = 0$ of the statement is the same condition read along the isobar, since at fixed $A$ a change of $n$ is a change of $-Z$.
+This is the stated line. Read in terms of the neutron number it is the condition $\partial\mathcal{L}_{\mathrm{bind}}/\partial n = 0$ along the isobar, since at fixed $A$ a change of $n$ is a change of $-Z$.
 
 **Step 2: it is a minimum.** The second derivative is $E_A''(Z) = 2a_C/A^{1/3} + 8a_A/A > 0$, so $E_A$ is strictly convex in $Z$ and the critical point is its unique minimiser. Stability against decay in either direction is exactly this minimality.
 

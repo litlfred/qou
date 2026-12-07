@@ -12,7 +12,7 @@
   ],
   "label": "prf:shell-filling-rule",
   "kind": "proof",
-  "title": "Proof of Shell filling minimises $\\Phi_1$ (aufbau from LP dual)",
+  "title": "Proof of Shell filling minimises $\\Phi_1$: the LP dual of the electron assignment",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-filling-rule",
     "papers/quantum-observable-universe/blocks/def-electron-shell-braid-capacity",
