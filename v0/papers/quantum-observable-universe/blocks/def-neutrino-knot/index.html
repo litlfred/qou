@@ -27,7 +27,9 @@
     "papers/quantum-observable-universe/blocks/prop-torus-knot-generators",
     "papers/quantum-observable-universe/blocks/sec-knot-notation-convention",
     "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger",
-    "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges"
+    "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges",
+    "papers/quantum-observable-universe/blocks/prop-helicity-conservation",
+    "papers/quantum-observable-universe/blocks/def-antineutrino-knot"
   ],
   "tags": [
     "neutrino",
@@ -80,6 +82,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \nu =  K_{0_1} \qquad \text{(unknot, circle ○)}</code></pre>
 <p>The unknot has Seifert genus <code class="language-math math-inline">0</code>, crossing number <code class="language-math math-inline">0</code>, and a trivial Skein polynomial <code class="language-math math-inline">J_\nu(q) = 1</code>. It contributes no hyperbolic volume and thus carries no topological mass. Instead, neutrino mass arises entirely from vacuum drag.</p>
 <p>The neutrino is drawn as a simple circle.</p>
+<p>As a framed braid word the neutrino is the closure of <code class="language-math math-inline">\sigma_1 \in B_2</code>: the unknot with writhe <code class="language-math math-inline">\mathrm{Wr} = +1</code>, twist <code class="language-math math-inline">\mathrm{Tw} = 0</code> and framing <code class="language-math math-inline">\mathrm{Lk} = \mathrm{Tw} + \mathrm{Wr} = +1</code>. The <a href="../../../../../en/quantum-observable-universe/#def:antineutrino-knot">antineutrino</a> is the mirror <code class="language-math math-inline">\sigma_1^{-1}</code>, with framing <code class="language-math math-inline">-1</code>. Framing, not knot type, distinguishes the two. The charge-carrying strand twist is <code class="language-math math-inline">\mathrm{Tw} = 0</code>.</p>
 <p>The unknot dictates the neutrino's physical properties:</p>
 <ul>
 <li><strong>Electrical neutrality:</strong> <code class="language-math math-inline">Q(\nu) = 0</code>. The charge lives on the module, not on the word (<a href="../../../../../en/quantum-observable-universe/#rem:lepton-word-gauge-ledger">what a lepton word carries</a>), so neutrality is not read off the empty word. On the Standard Model content of one generation without a right-handed neutrino, the gravitational anomaly equals <code class="language-math math-inline">Q(\nu)</code>, so anomaly freedom gives <code class="language-math math-inline">Q(\nu) = 0</code>. On the even half of <code class="language-math math-inline">\Lambda(V \oplus W^*)</code>, which includes the right-handed neutrino, every anomaly cancels for every hypercharge scale, so there the anomaly does not force <code class="language-math math-inline">Q(\nu) = 0</code>. On <code class="language-math math-inline">5 = C \oplus V</code> a Higgs doublet leaves the photon massless only if one of its members is neutral, which holds exactly when one lepton is neutral (<a href="../../../../../en/quantum-observable-universe/#prop:neutral-lepton-fixes-charges">neutral lepton</a>).</li>
@@ -96,7 +99,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:neutrino-knot</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Neutrino</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-torus-knot-generators</li><li>papers/quantum-observable-universe/blocks/sec-knot-notation-convention</li><li>papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger</li><li>papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-torus-knot-generators</li><li>papers/quantum-observable-universe/blocks/sec-knot-notation-convention</li><li>papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger</li><li>papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges</li><li>papers/quantum-observable-universe/blocks/prop-helicity-conservation</li><li>papers/quantum-observable-universe/blocks/def-antineutrino-knot</li></ul></dd>
 <dt>tags</dt><dd><ul><li>neutrino</li><li>unknot</li><li>lepton</li><li>fermion</li><li>vacuum-drag</li></ul></dd>
 <dt>defines</dt><dd>neutrino-knot</dd>
 <dt>leanRef</dt><dd>qou:QOU.Archimedean.Neutrino</dd>

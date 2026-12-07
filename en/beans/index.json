@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1893,
+      "count": 1885,
       "unit": "open beans"
     }
   },
@@ -15543,7 +15543,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-10T07:01:20Z",
-      "updatedAt": "2026-11-28T17:00:00Z",
+      "updatedAt": "2026-12-07T07:50:00Z",
       "preview": "Arc-level container created 2026-10-10 on owner instruction (\"reorganize this Arc within\nthe bean reorg\").  Before this, the arc had **no epic** and was split across two levels\nof the 2026-10-04 reorg:\n\n| bean | was | what it is |\n|---|---|---|\n| `qou-hok7` | `parent: qou-v2om` (EPIC: low-isotope binding defect) | the arc's whole ledger, 1,967 lines, ~20 session appendices |\n| `qou-0ie7` | `parent",
       "file": "beans/defs/qou-3e6w--epic-rev-n-asymptotics-the-upper-bound-on-m-n-the.md",
       "page": "qou-3e6w/"
@@ -16218,7 +16218,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-06T09:11:28Z",
-      "updatedAt": "2026-11-29T10:24:28Z",
+      "updatedAt": "2026-12-07T07:50:00Z",
       "preview": "Owner question (2026-09-06): *\"Where are we alien calculus and resurgent\nfunctions? Some doors may have been closed due to incorrect compute or on\nconvention C. Please do exhaustive re-analysis on the divergent functions on the\nfull tower. Where are the divergent points? Are they related to saddle points on\nBrings?\"*\n\nFull write-up:\n[`docs/audits/2026-09-06-resurgence-arc-convention-d-reanalysis.m",
       "file": "beans/defs/qou-3qla--resurgence-arc-45-of-73-audits-are-convention-c-co.md",
       "page": "qou-3qla/"
@@ -20749,14 +20749,14 @@
     {
       "id": "qou-5nu1",
       "title": "GAP: no machine-checked non-faithfulness for the PRESENTED tower trace (~10-line wire via towerToColimit) + 3 stale claims in HeckeTowerWitness docstring",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-rtxm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T18:33:42Z",
-      "updatedAt": "2026-12-04T18:55:19Z",
+      "updatedAt": "2026-12-07T07:50:00Z",
       "preview": "Found 2026-12-04 by the S1 author (`qou-cins`, #7228) returning after ~3 months,\nauditing what the arc still owes. This **corrects an over-claim made earlier the\nsame day** in `qou-cins`'s reconciliation note (commit `cb4d5726c3`), which said\n\"faithfulness is settled as a proved negative\" without qualifying the carrier.\nIt is settled on the **colimit** carrier. It is not settled on the **presented",
       "file": "beans/defs/qou-5nu1--gap-no-machine-checked-non-faithfulness-for-the-pr.md",
       "page": "qou-5nu1/"
@@ -22033,7 +22033,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-24T16:34:38Z",
-      "updatedAt": "2026-11-29T10:25:29Z",
+      "updatedAt": "2026-12-07T08:30:00Z",
       "preview": "## Progress 2026-11-17 (Round 65 — PR #8331)\n\n- Formalized in `folio/quantum-observable-universe/lean/QOU/Foundations/CumulativeSwapCentralityTabloidTransitionCellProductFactorialCurlTrace.lean` (Lean 4.24.0, `0` `sorry`, `0` `axiom`, `0` warnings, `0` directory-mode static vacuity & borrowed-name advisories).\n- 80-dps `mpmath` numerical witness stamped in `computations/probes/cumulative-swap-cent",
       "file": "beans/defs/qou-68e1--b5b-hook-lengthcontent-product-identities-consolid.md",
       "page": "qou-68e1/"
@@ -24257,7 +24257,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-24T06:35:58Z",
-      "updatedAt": "2026-11-29T10:25:00Z",
+      "updatedAt": "2026-12-07T08:30:00Z",
       "preview": "WenzlAOperator.branching_recursion in OperatorValuedCombiner.lean. Check if WenzlBridgeConcrete provides the needed recursion.\n\n### Progress Update (Round 67 — PR litlfred/qou#8346)\n- **PR:** https://github.com/litlfred/qou/pull/8346 (`2c3a7bfb0c79ccd01acb2c398dcf5d428cbb2d13`)\n- **Lean 4 Module:** `QOU.Foundations.ProjectorBranchingThreeRowCornerDeletionGenerictyEquivalenceQuotientPairingDiagonal",
       "file": "beans/defs/qou-7crn--wenzl-branching-recursion-close-branching-recursio.md",
       "page": "qou-7crn/"
@@ -37259,14 +37259,14 @@
     {
       "id": "qou-cc97",
       "title": "Formalize Wenzl-bridge decomposition for markovTrace_branching",
-      "status": "todo",
+      "status": "completed",
       "type": "feature",
       "priority": "normal",
       "parent": "qou-rtxm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-21T18:18:23Z",
-      "updatedAt": "2026-11-29T10:25:43Z",
+      "updatedAt": "2026-12-07T08:30:00Z",
       "preview": "## Round 56 Progress (lane-e667)\n- **PR:** https://github.com/litlfred/qou/pull/8241 (`f5d60a0cc755a36459696dc679eebd3728acc344`)\n- **Module:** `QOU.Foundations.SymplecticAtomicityWenzlSemisimplicity` (`folio/quantum-observable-universe/lean/QOU/Foundations/SymplecticAtomicityWenzlSemisimplicity.lean`), wired into `QOU.lean`.\n- **Theorems:** `Hecke2Element.mul_assoc`, `hecke2_T_quad`, `hecke2_T_in",
       "file": "beans/defs/qou-cc97--formalize-wenzl-bridge-decomposition-for-markovtra.md",
       "page": "qou-cc97/"
@@ -40621,7 +40621,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-07T07:17:06Z",
-      "updatedAt": "2026-11-29T10:26:35Z",
+      "updatedAt": "2026-12-07T07:50:00Z",
       "preview": "**The target is the binding gap.** As of `docs/audits/2026-09-05-binding-gap-groupoids-derived-categories-full-tower.md` the gap is a SHAPE gap (22.5 % p5–p95), not a scale gap (0.99 %), and its one unlocated piece is the irreducibly many-body term: the connected 3-body cumulant `b3 = +1.4262 MeV` against a model value of exactly `0`. The audit locates the cause — `b3 = 0` is a shadow of semisimpl",
       "file": "beans/defs/qou-dk8a--open-the-connection-matrix-of-the-binding-kernel-l.md",
       "page": "qou-dk8a/"
@@ -40781,7 +40781,7 @@
     {
       "id": "qou-dmkk",
       "title": "Compute: Hurwitz B_3 orbit of Bring's dessin monodromy triple",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "low",
       "parent": "qou-tpzf",
@@ -47168,14 +47168,14 @@
     {
       "id": "qou-gh6m",
       "title": "Door-ii: Gevrey-1/2 reframe — q-lift kernel IS the binding resurgent object (half-slope = proved Gevrey-1/2), NOT the colored-Jones module (Route C); is C1 itself the prolongation-symbol carrier?",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-frzo",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-20T03:44:42Z",
-      "updatedAt": "2026-11-29T10:24:56Z",
+      "updatedAt": "2026-12-07T07:48:00Z",
       "preview": "## Progress (PR #8195)\n- [x] Formalized in `folio/quantum-observable-universe/lean/QOU/MassTheory/C1SingularLocusAndSlopeLevelBridge.lean` (`0` `sorry`, `0` `axiom`, `0 CRITICAL, 0 advisory` across all 7 static vacuity/borrowed-name audits) and wired into `QOU.lean`.\n- [x] Verified exact rational witness in `computations/probes/c1-singular-locus-and-slope-level-bridge.witness.json` (`scriptHash: f",
       "file": "beans/defs/qou-gh6m--door-ii-gevrey-12-reframe-q-lift-kernel-is-the-bin.md",
       "page": "qou-gh6m/"
@@ -48915,7 +48915,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-01T19:19:59Z",
-      "updatedAt": "2026-11-29T10:25:17Z",
+      "updatedAt": "2026-12-07T07:50:00Z",
       "preview": "## What proving Fantini–Wheeler Theorem 1.4 in Lean would take (honest map, NOT a closure)\n\nFW Thm 1.4 (arXiv:2410.20973, §3.2, ~pp. 16–20 plus Appendices A/B) is the\npremise that would discharge the conditional class `[BorelSummableToStateIntegral]`\n(PR #4476 — NOTE: not on `main` as of 2026-08-01; the class file\n`QOU/Mathlib/BorelStateIntegralSummability.lean` is absent from origin/main,\nso this",
       "file": "beans/defs/qou-h7yk--map-prove-fantiniwheeler-theorem-14-in-lean-thimbl.md",
       "page": "qou-h7yk/"
@@ -49570,6 +49570,21 @@
       "page": "qou-hhwe/"
     },
     {
+      "id": "qou-hib2",
+      "title": "Quantum Schur–Weyl over a commutative ring R (q a unit): End_H free = U_R image; H image = U commutant",
+      "status": "in-progress",
+      "type": "feature",
+      "priority": "",
+      "parent": "qou-ifwe",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T08:50:52Z",
+      "updatedAt": "2026-12-07T08:50:52Z",
+      "preview": "Owner (2026-12-07, thread 'Prove Schur–Weyl over a commutative ring'): 'can we do over comm ring R?', 'do in parralel', 'this is part of strangulation mileston'.\n\nBranch claude/schur-weyl-commring-2026-12-07. Plan: /mnt/project-files/schur-weyl-ring-2026-12-07/plan.md.\n\nDone (Lean, sorry-free, axioms propext/choice/Quot.sound):\n- M1 QSchurUpperBound over any CommRing (determining entries injective",
+      "file": "beans/defs/qou-hib2--quantum-schurweyl-over-a-commutative-ring-r-q-a-un.md",
+      "page": "qou-hib2/"
+    },
+    {
       "id": "qou-hihk",
       "title": "6th truncated-muon q0: clarabel_certify.rs:149 q_str=1.10998 feeds Stern-Brocot rationalisation (BLOCKED: no gfortran here)",
       "status": "completed",
@@ -50072,14 +50087,14 @@
     {
       "id": "qou-hok7",
       "title": "Deuteron-wall resummation: classical Borel on q=1 period is the WRONG transform (substrate object is q-Gevrey) -> reopen; needs q-Borel of Z_n(q0)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-3e6w",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-21T15:02:55Z",
-      "updatedAt": "2026-12-07T02:45:00Z",
+      "updatedAt": "2026-12-07T07:48:00Z",
       "preview": "DIAGNOSTIC DONE (2026-08-21). Confirmed the full-transseries negative resummed a_D^(n)=I(n)/n (q=1 telephone period) with classical Gamma(n/2+1) Borel; substrate object Z_n(q0) is q-Gevrey (log Z_n ~ Theta(n^2), lever1 order q0^{n^2/2}). classical Gamma-Borel coeff q0^{n^2/2}/Gamma(n/2+1) DIVERGES (1.15->7.3e17, n<=40) => wrong transform. Deuteron-wall resummation REOPENED. OPEN next step: q-Borel",
       "file": "beans/defs/qou-hok7--deuteron-wall-resummation-classical-borel-on-q1-pe.md",
       "page": "qou-hok7/"
@@ -52840,14 +52855,14 @@
     {
       "id": "qou-ix0x",
       "title": "The binding's divergent series is G, its Borel-Stokes plane is EMPTY, and the untried summation is the Habiro/cyclotomic one",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-v2om",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-07T08:46:20Z",
-      "updatedAt": "2026-12-07T02:45:00Z",
+      "updatedAt": "2026-12-07T07:48:00Z",
       "preview": "Owner pointer, 2026-09-07: *\"On A_infty there was a divergent series...\"*, against the standing target *\"ultimate target is to close gap in binding\"*.\n\n## Where the divergent series actually is\n\n**NOT in `B(K)` for a fixed nucleus.** `conj:binding-manybody-eq-jet-filtration` writes `B(K) = Σ_{n≥2} B_n(K)` and `jet-filtration-binding-extensive` writes `B(A) = Σ_{n=2}^{A}`. These look like they disa",
       "file": "beans/defs/qou-ix0x--the-bindings-divergent-series-is-g-its-borel-stoke.md",
       "page": "qou-ix0x/"
@@ -55369,14 +55384,14 @@
     {
       "id": "qou-juz3",
       "title": "Infra: Markov trace uniqueness + Wenzl embedding",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-rtxm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-04T01:39:43Z",
-      "updatedAt": "2026-11-29T10:26:17Z",
+      "updatedAt": "2026-12-07T08:30:00Z",
       "preview": "Blocks: prop_rigid_monoidal_structural_gap_invariance (1), markov_trace_recursive_reducer (1), delta_q_decoration (1). Need Jones Markov-trace uniqueness [jones1985] + Wenzl block decomposition [wenzl1988].\n\n## 2026-11-16 — Markov Trace Uniqueness & Wenzl Block Weights (`QOU.Foundations.ConventionDFrobeniusMarkovTower`, PR #8166)\n- Formalized `markovCosetEval`, `markov_trace_unique_on_coset_tower`",
       "file": "beans/defs/qou-juz3--infra-markov-trace-uniqueness-wenzl-embedding.md",
       "page": "qou-juz3/"
@@ -55468,7 +55483,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-20T03:44:42Z",
-      "updatedAt": "2026-11-29T10:24:04Z",
+      "updatedAt": "2026-12-07T07:50:00Z",
       "preview": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-20 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Progress (PR #8195)\n- [x] Formalized in `folio/quantum-observable-universe/lean/QOU/MassTheory/C1SingularLocusAndSlopeLevelBridge.lean` (`0` `sorry`, `0` `axiom`, `0 CRITICAL, 0 advisory` across ",
       "file": "beans/defs/qou-jwbq--door-i-analytic-summation-functor-rsz-ch5-transcen.md",
       "page": "qou-jwbq/"
@@ -61003,14 +61018,14 @@
     {
       "id": "qou-mbz4",
       "title": "V6 deuteron-wall alien resummation (binding, concrete parameter-free): compute bipartition-dual transseries S_m/Φ_m to reach B_D=2.225 (leading undershoots 1.987). bar-parity+Gevrey-1/2+A_ω=4√2·e^{−3/8} all proved. OPEN LEAD.",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-v2om",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-19T02:56:27Z",
-      "updatedAt": "2026-11-27T14:18:38Z",
+      "updatedAt": "2026-12-07T07:48:00Z",
       "preview": "## Progress Update (Round 90 — lane-cf11)\n- Formalized in `folio/quantum-observable-universe/lean/QOU/QBeta/BipartitionTransseriesAndCubicDimensionKernelBrick.lean` with 80-dps probe `computations/probes/bipartition_transseries_and_cubic_dimension_kernel_brick_probe.py` and witness `computations/probes/bipartition-transseries-and-cubic-dimension-kernel-brick.witness.json`.\n- PR: https://github.com",
       "file": "beans/defs/qou-mbz4--v6-deuteron-wall-alien-resummation-binding-concret.md",
       "page": "qou-mbz4/"
@@ -61177,7 +61192,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-03T22:47:17Z",
-      "updatedAt": "2026-12-04T06:41:56Z",
+      "updatedAt": "2026-12-07T07:50:00Z",
       "preview": "Related: qou-qhcr (Bring gaps), qou-khmu (G2 lift). Reading only, literature first. Degree-3 Bring map to icosahedral sphere has S3 Galois closure (genus 13); S3 = W(SU(3)); W(G2) = S3 x Z2; SU(3) subset G2 stabilises an imaginary octonion unit (eightfold-way/dictionary-flavor-layer.md). Not shown: S3 deck group and S5 parity combine into W(G2). Thread Close the Bring surface gaps, coordinator 202",
       "file": "beans/defs/qou-mdod--research-does-the-s3-galois-group-of-the-bring-cov.md",
       "page": "qou-mdod/"
@@ -61877,7 +61892,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T07:53:54Z",
-      "updatedAt": "2026-12-05T10:30:00Z",
+      "updatedAt": "2026-12-07T08:30:00Z",
       "preview": "Pairing degenerate under D (exists_nonzero_wtrace_orthogonal); int_A = eps assumed never built; equality with |tr_M| unformalised; 'modulus = bar-even' sentence false (owner excision 2026-11-15), needs consent. Report C.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\n\n2026-12-04 (commit 26bf9820a, PR #11213): steps 1-2 (quotient, nondegenerate trac",
       "file": "beans/defs/qou-mlun--gap-mass-tr-m-needs-frobenius-hopf-structure-on-h.md",
       "page": "qou-mlun/"
@@ -67974,14 +67989,14 @@
     {
       "id": "qou-p443",
       "title": "Borel singularity vs Bring saddle: close the identification or refute it with the thimble action",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-frzo",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-06T09:30:03Z",
-      "updatedAt": "2026-11-29T10:23:36Z",
+      "updatedAt": "2026-12-07T07:48:00Z",
       "preview": "## ANSWERED / RE-SCOPED (2026-09-06) — by an existing result, not by me\n\n`2026-09-03-enclosed-pole-set-E-is-not-identifiable.md` (bean `qou-qx7j`) proves,\nLean, sorry-free, `[propext]` only: **every residue of `λ_SW^(n)` vanishes at\nevery branch point for every `n ≥ 1`, independently of the Puiseux data**\n(`ddz_residue_slot_eq_zero`). Parity, not cancellation — the `t^{−2}` slot of a\n`z`-derivativ",
       "file": "beans/defs/qou-p443--borel-singularity-vs-bring-saddle-close-the-identi.md",
       "page": "qou-p443/"
@@ -75108,7 +75123,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-01T19:03:18Z",
-      "updatedAt": "2026-11-29T10:26:47Z",
+      "updatedAt": "2026-12-07T07:50:00Z",
       "preview": "## QUEUED — launch a dedicated agent AFTER the two in-flight agents land\n\nDo **not** start this while `claude/fw-thm14-realness-brick-2026-08-01` (FW Thm\n1.4 realness) and `claude/rhoF-vs-adjoint-torsion-2026-08-01` (torsion\ncross-check) are running — the realness brick is in the same FW↔GGM Stokes\nterritory and would collide. Launch on the second completion, own branch, own\ndraft PR, base main. I",
       "file": "beans/defs/qou-ri9w--gap-exact-fw-ggm-jacobian-zqpm-stokes-prefactor-li.md",
       "page": "qou-ri9w/"
@@ -75684,7 +75699,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T17:30:00Z",
-      "updatedAt": "2026-11-29T10:25:15Z",
+      "updatedAt": "2026-12-07T07:50:00Z",
       "preview": "## What this is, and what it is NOT\n\n**Not a route to proving the sum rule**, and nothing in the transport chain\ndepends on it. It is a proposal for an **independent check** on a relation the\nlane currently knows only from its own machinery:\n\n    S(0) = 3 · S(π) = −3π²/2\n\nThe factor **3** is suggestive: it is the number of saddles. The GGM\n(Garoufalidis–Gu–Mariño) deformed 5₂ curve is the native f",
       "file": "beans/defs/qou-rsrg--resurgence-stokes-independent-check-on-s0-equals-3-s-pi.md",
       "page": "qou-rsrg/"
@@ -76718,7 +76733,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-26T17:57:00Z",
-      "updatedAt": "2026-11-29T10:25:19Z",
+      "updatedAt": "2026-12-07T08:30:00Z",
       "preview": "Successor to qou-vndn, whose premise (\"Hecke radical vanishing\") is refuted at\nconvention D: the radical does not vanish on H_n, it IS the TL ideal. See\nqou-vndn for the proved invariant and the exact symbolic determinant.\n\n## The target\n\nDischarge `QOU.Machinery.HeckeTower.WenzlTowerStep`'s field at the MARKOV trace\nover the quotient TL_n(delta), where the pairing IS nondegenerate:\n`QOU.QBeta.Mar",
       "file": "beans/defs/qou-s7z2--wenzltowerstep-at-the-markov-trace-over-the-tl-n-q.md",
       "page": "qou-s7z2/"
@@ -81039,8 +81054,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T20:40:00Z",
-      "updatedAt": "2026-12-04T20:40:00Z",
-      "preview": "Faddeev 53, Borel 28, q-CLT 28, θ 21 modules; formal q-Pochhammer, Gevrey coefficients, moments, Gauss sums to Core; one step each (T2 / T1 Laplace / T3 moment determinacy / Poisson).\n\nRules: qou-lean-rules §7e. Gate: transcendental-per-theorem. Don't edit other threads' open PRs.",
+      "updatedAt": "2026-12-07T07:50:00Z",
+      "preview": "Faddeev 53, Borel 28, q-CLT 28, θ 21 modules; formal q-Pochhammer, Gevrey coefficients, moments, Gauss sums to Core; one step each (T2 / T1 Laplace / T3 moment determinacy / Poisson).\n\nRules: qou-lean-rules §7e. Gate: transcendental-per-theorem. Don't edit other threads' open PRs.\n\n## 2026-12-07 — applicability review after the q-Borel no-gos (thread \"Close the resurgence and answered beans\")\n\nVer",
       "file": "beans/defs/qou-tnz9--faddeev-b-borel-gevrey-q-clt-families.md",
       "page": "qou-tnz9/"
     },
@@ -88098,7 +88113,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T19:14:47Z",
-      "updatedAt": "2026-11-29T10:24:03Z",
+      "updatedAt": "2026-12-07T07:50:00Z",
       "preview": "Local Stokes/resurgence route WALLED (branch claude/deltalambda-stokes-amplitude-e-2026-08-08, StokesAmplitudeE.lean sorry-free, lean-direct exit 0, no sorryAx). Single-slope carrier (C1 at infinity, pure isoclinic) gives RSZ isoformal dim 0 so E=0 (no lift, scope-b); multi-slope leaves E free (surjective). Therefore E's value is NOT in local Stokes data. Next honest step: construct the GLOBAL 0-t",
       "file": "beans/defs/qou-wiub--gap-a3-amplitude-e-local-stokes-route-walled-deriv.md",
       "page": "qou-wiub/"
@@ -99850,7 +99865,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-06-23T14:19:27Z",
-      "updatedAt": "2026-11-29T10:24:06Z",
+      "updatedAt": "2026-12-07T07:50:00Z",
       "preview": "## Coordination breadcrumb (2026-06-24) — ⁴He binding falsification thread\n\nEmpirical input for the R(q,x) derivation + the magic-A ⁴He kill-switch, from the\nmerged binding thread (PRs #2630/#2681/#2703):\n\n- **B_joint^model (|χ| joint trace) is nearly A-INDEPENDENT**: ³H 3.25 → ³He 3.47 →\n  ⁴He 3.80 MeV, while B_AME explodes (8.48 / 7.72 / 28.30). ⁴He captures only **13%**\n  of its binding. The mu",
       "file": "beans/defs/z2bn--lever-1-focus-derivetest-fibre-q-difference-kernel.md",
       "page": "z2bn/"
@@ -101972,13 +101987,13 @@
         "status": "in-progress",
         "epics": 26,
         "total": 909,
-        "closed": 328,
-        "open": 581,
+        "closed": 331,
+        "open": 578,
         "inProgress": 23,
-        "todo": 558,
+        "todo": 555,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.36083608360836084,
+        "share": 0.3641364136413641,
         "page": "qou-10v9/"
       },
       {
@@ -101987,14 +102002,14 @@
         "file": "beans/defs/qou-ifwe--constructive-strata-isolate-choice-zorn-excluded-m.md",
         "status": "in-progress",
         "epics": 9,
-        "total": 49,
+        "total": 50,
         "closed": 23,
-        "open": 26,
-        "inProgress": 10,
+        "open": 27,
+        "inProgress": 11,
         "todo": 16,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.46938775510204084,
+        "share": 0.46,
         "page": "qou-ifwe/"
       },
       {
@@ -102036,13 +102051,13 @@
         "status": "in-progress",
         "epics": 24,
         "total": 481,
-        "closed": 244,
-        "open": 228,
+        "closed": 247,
+        "open": 225,
         "inProgress": 4,
-        "todo": 224,
+        "todo": 221,
         "draft": 0,
         "unclassified": 9,
-        "share": 0.5169491525423728,
+        "share": 0.5233050847457628,
         "page": "qou-rtxm/"
       },
       {
@@ -102100,13 +102115,13 @@
         "status": "in-progress",
         "epics": 28,
         "total": 522,
-        "closed": 172,
-        "open": 342,
+        "closed": 175,
+        "open": 339,
         "inProgress": 5,
-        "todo": 336,
+        "todo": 333,
         "draft": 1,
         "unclassified": 8,
-        "share": 0.3346303501945525,
+        "share": 0.3404669260700389,
         "page": "b9cj/"
       },
       {
@@ -102159,8 +102174,8 @@
       }
     ],
     "orphanOpen": 58,
-    "openTotal": 1893,
-    "coveredOpen": 1824,
+    "openTotal": 1885,
+    "coveredOpen": 1816,
     "duplicateIds": 0
   }
 }

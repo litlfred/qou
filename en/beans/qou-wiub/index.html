@@ -21,7 +21,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-08T19:14:47Z",
-  "dcterms:modified": "2026-11-29T10:24:03Z",
+  "dcterms:modified": "2026-12-07T07:50:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-v2om/",
     "dcterms:identifier": "qou-v2om",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wiub--gap-a3-amplitude-e-local-stokes-route-walled-deriv.md"
   },
-  "dcterms:description": "Local Stokes/resurgence route WALLED (branch claude/deltalambda-stokes-amplitude-e-2026-08-08, StokesAmplitudeE.lean sorry-free, lean-direct exit 0, no sorryAx). Single-slope carrier (C1 at infinity, pure isoclinic) gives RSZ isoformal dim 0 so E=0 (no lift, scope-b); multi-slope leaves E free (surjective). Therefore E's value is NOT in local Stokes data. Next honest step: construct the GLOBAL 0-to-infinity Birkhoff / q-monodromy connection matrix (theta-valued) of the C1 module via the DRSZ recipe (library/equations-aux-q-differences/Equations_aux_q-differences.pdf s3.3) and read E off it. This is NOT local Stokes data and is un-started (PR 4790 W2 successor). See docs/audits/2026-08-08-stokes-amplitude-e-local-wall.md and the no-instance class GlobalBirkhoffSuppliesAmplitude. Anti-fit stands: pinning E to r* is a fit, not a derivation.\n\n### Progress (Round 74 — PR litlfred/qou#8322)\n- Formalized in PR `litlfred/qou#8322` (`feat/round74-kashaev-stokes3-stokesamp-ohtsukinz-pauli-43c1`, Commit 1 `82ec77a3b69cc6d79a85c01e64b63d422fa51c45`, Head `d13ffedea3175ba61da12a5b2abf5cf08d471608`, `scriptHash: 79ed375a0246`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+  "dcterms:description": "Local Stokes/resurgence route WALLED (branch claude/deltalambda-stokes-amplitude-e-2026-08-08, StokesAmplitudeE.lean sorry-free, lean-direct exit 0, no sorryAx). Single-slope carrier (C1 at infinity, pure isoclinic) gives RSZ isoformal dim 0 so E=0 (no lift, scope-b); multi-slope leaves E free (surjective). Therefore E's value is NOT in local Stokes data. Next honest step: construct the GLOBAL 0-to-infinity Birkhoff / q-monodromy connection matrix (theta-valued) of the C1 module via the DRSZ recipe (library/equations-aux-q-differences/Equations_aux_q-differences.pdf s3.3) and read E off it. This is NOT local Stokes data and is un-started (PR 4790 W2 successor). See docs/audits/2026-08-08-stokes-amplitude-e-local-wall.md and the no-instance class GlobalBirkhoffSuppliesAmplitude. Anti-fit stands: pinning E to r* is a fit, not a derivation.\n\n### Progress (Round 74 — PR litlfred/qou#8322)\n- Formalized in PR `litlfred/qou#8322` (`feat/round74-kashaev-stokes3-stokesamp-ohtsukinz-pauli-43c1`, Commit 1 `82ec77a3b69cc6d79a85c01e64b63d422fa51c45`, Head `d13ffedea3175ba61da12a5b2abf5cf08d471608`, `scriptHash: 79ed375a0246`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## 2026-12-07 — applicability review after the q-Borel no-gos (thread \"Close the resurgence and answered beans\")\n\nVerdict: **APPLIES as mathematics; binding motivation NEEDS-OWNER.** The global Birkhoff connection matrix of the C1 carrier is a question about a q-difference module, which the no-gos (#12706, #12768) do not reach. Its link to a binding amplitude goes through a named q-lift, as in `qou-dk8a`. The Round 74 block above cites #8322, closed unmerged."
 }
 </script>
 <style>
@@ -1191,7 +1191,7 @@ details.bb-more > .bb-log-list {
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-08-08T19:14:47Z">2026-08-08 19:14 UTC</time></span>
-      <span>Updated <time datetime="2026-11-29T10:24:03Z">2026-11-29 10:24 UTC</time></span>
+      <span>Updated <time datetime="2026-12-07T07:50:00Z">2026-12-07 07:50 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wiub--gap-a3-amplitude-e-local-stokes-route-walled-deriv.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wiub--gap-a3-amplitude-e-local-stokes-route-walled-deriv.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1206,7 +1206,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T19:14:47Z">2026-08-08 19:14 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:03Z">2026-11-29 10:24 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-07T07:50:00Z">2026-12-07 07:50 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1227,6 +1227,8 @@ details.bb-more > .bb-log-list {
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+<h2>2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")</h2>
+<p>Verdict: <strong>APPLIES as mathematics; binding motivation NEEDS-OWNER.</strong> The global Birkhoff connection matrix of the C1 carrier is a question about a q-difference module, which the no-gos (<a href="https://github.com/litlfred/qou/issues/12706">#12706</a>, <a href="https://github.com/litlfred/qou/issues/12768">#12768</a>) do not reach. Its link to a binding amplitude goes through a named q-lift, as in <a href="../qou-dk8a/"><code>qou-dk8a</code></a>. The Round 74 block above cites <a href="https://github.com/litlfred/qou/issues/8322">#8322</a>, closed unmerged.</p>
 
 
 </section>
