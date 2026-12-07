@@ -9,7 +9,7 @@ tags:
     - 8f-gen
     - 8f-open
 created_at: 2026-08-10T18:57:48Z
-updated_at: 2026-12-07T13:40:03Z
+updated_at: 2026-12-07T13:51:35Z
 parent: qou-8lxd
 ---
 
@@ -507,3 +507,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8200, closed o
 2026-12-04 (PR 11197 audit Addendum 3): with Bring's S5 on the hyperplane S^3 and the photon's Hopf dictionary (ChiralityPolarizationHopf), the global L/R bit equals the choice of basepoint S5-orbit: 4-simplex vertices (1,1,1,1,-4) vs antivertices. Derived; does not fix the bit.
 
 ## 2026-12-07 — claimed (thread "Derive the Standard Model scope", owner: "Work all including the three generations")
+
+## 2026-12-07 — triage (thread "Derive the Standard Model scope")
+On main: SlotFromEvenShape.slot_forced (the charges force the slot); MatterHalfFromParity (complement = antiparticle map; which half is matter is the sign convention N41; pair moves split ΛF into the two halves); ChiralityNeedsGmOrientation (any derivation needs an orientation of G_m). V9's open label is supplied. Residual: the Fock-space input (bean qou-qvpl) and the word → slot bridge (qou-h0zz). Close candidate; owner card.
