@@ -122,3 +122,37 @@ normalisation `κ = ℏ²/2m`, which is item 1 above.
 | P9 | `walker_split` |
 
 P1, the Madelung split itself, is not formalised here: it is the standard computation, and the jet-level form of route C is already in `EuclideanColeHopf.lean`.
+
+## 7. Does the corpus fix the chart? Pre-registration (owner, 20:58Z: *"keep going"*)
+
+Written and committed before the probe `computations/probes/nu_q_which_half/charts.py` ran. The expected values
+below were worked out by hand while reading the blocks. The probe checks them; it does not choose them.
+
+**Setting.** `rem:schrodinger-jet-coaction` is read on a lattice: one Reeb step `s ↦ s + 1`, one edge `x ↦ x + 1`,
+`Ĥ_q = −½ℏ_qΔ`. In lattice units, §3 gives `D = ½`. A **chart** gives each edge a length `a` and each step a duration `c`.
+Then `ν = a²/(2c)` and the light speed of one edge per step is `a/c`. Rescaling length by `L` and time by `T` maps
+`ν ↦ ν T/L²`.
+
+Corpus statements that set `a` or `c`:
+
+| chart | source | a | c | ν expected |
+|---|---|---|---|---|
+| K1 | lattice units | 1 | 1 | ½ |
+| K2 | `rem:discrete-planck-step`: the Reeb phase advances `ℏ_q` per step and one circuit (`t_P = 1/ℏ_q` steps) is one unit of time | 1 | ℏ_q | 1/(2ℏ_q) |
+| K3 | `rem:speed-of-light-regimes-lieb-robinson` / `def:information-speed-of-light`: each step advances the Reeb phase by `ℏ_q` and reaches the adjacent fibre with weight `q⁻¹`, so `a/c = c_q` | q⁻¹ | ℏ_q | `q⁻²/(2ℏ_q) = ℏ_q c_q²/2` |
+| K4 | K3 in units with `c_q = 1` (length divided by `c_q`) | ℏ_q | ℏ_q | ℏ_q/2 |
+| K5 | §3 (iii): one step lasts `t_P` | 1 | 1/ℏ_q | ℏ_q/2 |
+
+Checks:
+
+| # | check | expected |
+|---|---|---|
+| R1 | the five `ν` values above | as tabulated |
+| R2 | light speed `a/c` per chart: K3 gives `c_q`, K4 gives 1, K1, K2 and K5 do not give `c_q` | as stated |
+| R3 | `ν/c_q²` (ν in units with `c_q = 1`) is the same for K3 and K4, equal to `ℏ_q/2` | holds |
+| R4 | `rem:planck-reynolds` writes `Re_q = c_q ℏ_q/ν_q` with velocity `c_q`, length `ℏ_q`, `ν_q = ℏ_q/2`. With all three taken in one chart: K4 (velocity 1, length `ℏ_q`) gives `Re = 2`; K3 (velocity `c_q`, length `ℏ_q c_q`, `ν = ℏ_q c_q²/2`) gives `Re = 2`. The block's `2/(q−1)` needs velocity from K3 and `ν` from K4. | `Re = 2` in both single charts; the block mixes charts |
+| R5 | the horizontal weight is the same `q⁻¹` as in PR #13054 (a): `|d_qK|² = q⁻²|dK|²` on horizontal edges, so K3's `a = q⁻¹` is the edge weight of `Δ_q` and must not be applied twice | `a² = q⁻²` = horizontal conductance scaling |
+
+Out of scope, stated before the run: K3 reads the speed-of-light block's "temporal weight `ℏ_q`" as the duration of a
+step. `def:categorical-q-ext-deriv` gives vertical edges weight `q⁻¹ + ℏ_q = 1`. That second reading is
+`c = 1`, a = q⁻¹, `ν = q⁻²/2`, and it is reported as K3′.
