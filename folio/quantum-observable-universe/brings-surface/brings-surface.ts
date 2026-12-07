@@ -245,6 +245,7 @@ export default chapter({
         "photon-stopping-depth",
         "borromean-photon-factorisations",
         "cohomological-embedding",
+        "cohomological-embedding-proof",
         "cohomological-embedding-table1-data",
         "cohomological-embedding-table2-data",
         "torus-knot-generators-interpretation",
