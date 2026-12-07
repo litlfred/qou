@@ -9,6 +9,7 @@ export default proposition({
   },
   uses: ["thm:wedderburn-mass-formula", "prop:confined-knot-binding"],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Hypothesis named (owner card, group B statement fixes): the statement now assumes the chain products are chains of the nucleon crossing primitives sigma, sigma - h_A, sigma - h_A/2 (bar-homogeneous), which is what the proof of the Phi_3 eigenvalue uses; it fails for sigma + 1. The Lean frobenius_s_classification works on an enumerated type of eigenvalue tags and carries no such hypothesis; a formalisation should state the scope." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `frobenius_s_classification` checks the products of $S$-eigenvalue tags $(+1)(+1)$, $(+1)(+1)$ and $(+1)(-1)$ on an enumerated type; that $\\Phi_2$, $\\Phi_3$ and $\\Phi_1^{+}$ have these eigenvalues under the antipode $S\\colon\\sigma \\leftrightarrow \\sigma^{-1}$ is not formalised by it." },
     {
       kind: "refined-framing",

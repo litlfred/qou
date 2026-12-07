@@ -1,4 +1,4 @@
-The antipode $S$ is the bar involution: it swaps $\sigma$ and $\sigma^{-1}$ and inverts $q$ in the coefficients. On the two one-dimensional characters it acts by an exchange, the symmetric character of $S X$ being, up to a sign, the alternating character of $X$. The classification follows from this one fact. A product of the two characters ($\Phi_2$) is unchanged by the exchange, a ratio ($\Phi_3$) is inverted, and the Markov datum ($\Phi_1$), which is not built from the two characters alone, is merely moved to the evaluation point $q^{-1}$. The exchange holds for chains of the three nucleon crossings, and the scope paragraph below shows it is not a property of every Hecke element. We check the coefficients first, then the three functionals.
+The antipode $S$ is the bar involution: it swaps $\sigma$ and $\sigma^{-1}$ and inverts $q$ in the coefficients. On the two one-dimensional characters it acts by an exchange, the symmetric character of $S X$ being, up to a sign, the alternating character of $X$. The classification follows from this one fact. A product of the two characters ($\Phi_2$) is unchanged by the exchange, a ratio ($\Phi_3$) is inverted, and the Markov datum ($\Phi_1$), which is not built from the two characters alone, is merely moved to the evaluation point $q^{-1}$. The exchange holds for chains of the three nucleon crossings, which is the hypothesis of the statement, and the scope paragraph below shows it is not a property of every Hecke element. We check the coefficients first, then the three functionals.
 
 **Coefficients.** The action $q \mapsto q^{-1}$ extends to the
 underlying field of fractions and acts on each coefficient:
@@ -63,7 +63,7 @@ $q - h_{\mathrm{A}} = q^{-1}$:
    and every monomial of the constant term has bar-sign $\varepsilon\varepsilon'$,
    so the product is homogeneous of sign $-\varepsilon\varepsilon'$.
 
-The three primitives $(1, 0)$, $(1, -h_{\mathrm{A}})$, $(1, -h_{\mathrm{A}}/2)$
+By hypothesis the chains are built from the three primitives $(1, 0)$, $(1, -h_{\mathrm{A}})$, $(1, -h_{\mathrm{A}}/2)$. These
 are homogeneous of sign $+1$ (the coefficient $1$ is bar-invariant and $0$,
 $-h_{\mathrm{A}}$, $-h_{\mathrm{A}}/2$ are bar-anti-invariant), and the unit
 $(0, 1)$ is homogeneous of sign $-1$. By closure every chain product $X_i$
