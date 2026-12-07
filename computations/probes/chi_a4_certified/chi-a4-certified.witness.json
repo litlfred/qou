@@ -1,8 +1,8 @@
 {
   "engine": "python+flint.arb+pyhecke_native",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T03:25:52.236168+00:00",
-  "commitSha": "e83a1235fe060b6b046343187adef9ef7777d11f",
+  "computedAt": "2026-12-07T03:55:31.931825+00:00",
+  "commitSha": "8fd4071f32e4d12dd2a4b313c9bf03ae85db3951",
   "assertions": [
     {
       "name": "P1 exact and certified balls overlap for all ten λ",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1736869,
+  "durationMs": 1757756,
   "computation": "chi-a4-certified",
   "scriptFile": "chi_a4_certified_probe.py",
-  "scriptHash": "0b5e2fa94338",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "e80b9799dc81",
+  "scriptCommitSha": "8fd4071f32e4d12dd2a4b313c9bf03ae85db3951",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -2664,7 +2664,7 @@
         "old_engine_85dps_rel_diff": "5.1959e-85",
         "float64_kernel_rel_err": "8.9100e-15",
         "float64_correct_digits": 14,
-        "certified_seconds": "4.8"
+        "certified_seconds": "4.4"
       },
       {
         "lambda": [
@@ -3088,7 +3088,7 @@
         "old_engine_85dps_rel_diff": "2.0131e-85",
         "float64_kernel_rel_err": "4.8692e-15",
         "float64_correct_digits": 14,
-        "certified_seconds": "5.9"
+        "certified_seconds": "5.6"
       },
       {
         "lambda": [
@@ -3513,7 +3513,7 @@
         "old_engine_85dps_rel_diff": "3.8228e-85",
         "float64_kernel_rel_err": "1.0206e-14",
         "float64_correct_digits": 13,
-        "certified_seconds": "10.7"
+        "certified_seconds": "10.8"
       },
       {
         "lambda": [
@@ -4362,11 +4362,11 @@
         "old_engine_85dps_rel_diff": "3.7540e-85",
         "float64_kernel_rel_err": "1.3952e-14",
         "float64_correct_digits": 13,
-        "certified_seconds": "35.9"
+        "certified_seconds": "34.2"
       }
     ],
-    "exact_route_seconds": "1579.1",
-    "wall_seconds": "1736.8"
+    "exact_route_seconds": "1604.4",
+    "wall_seconds": "1757.7"
   },
   "caveats": [
     "P4 (float64 error) has no threshold: it answers the bean's open question."
