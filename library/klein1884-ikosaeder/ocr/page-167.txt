@@ -1,0 +1,53 @@
+158 II, 1. Historische Einleitung.
+
+Gliede von (23) entgegengetreten. Man ersetze nun in der Resolvente
+der Gleichung fünften Grades die Ausdrücke A,, A,, A, (35) durch
+And! And! AA!
+D’ D’ D
+nullten Dimension. So treten an Stelle von A, B, C, D beziehungs-
+AS At2.B 40.0 48
+D "Ds "pe > De
+die ihm gleiche gauze Function der A, B, C substituiren. Dann hängen
+die neuen A, B, C, D in der That nur von zwei Parametern ab,
+nämlich den Quotienten nullter Dimension:
+
+B [4
+(36) = 75 =)
+
+‚ d. h. durch ihnen proportionale Functionen der
+
+weise Hier können wir für D? überall
+
+womit der verlangte Beweis erbracht ist.
+
+Der Beweis der zweiten Behauptung ist wesentlich schwieriger,
+und müssen wir denselben bis zum Schlusse unserer Gesammtdar-
+stellung vertagen. Er erscheint dort als Folge von Eigenschaften der
+Ikosaedersubstitutionen, die wir früher hervorgehoben haben, und er-
+gibt sich aus denselben so naturgemäss, dass durch sie der eigentliche
+Grund des in Rede stehenden Satzes aufgedeckt erscheint.
+
+Ich komme zur Conclusion der Kronecker’schen Arbeit. Herr
+Kronecker macht darauf aufmerksam, dass bei solchen algebraischen
+Gleichungen, welche sich durch Wurzelzeichen lösen lassen, und zwar
+auf Grund der ursprünglichen Abel’schen Entwickelungen, die accesso-
+rischen Irrationalitäten überhaupt vermieden werden können. Hier-
+nach postulirt er das Gleiche für die Auflösung der höheren Gleichungen:
+er will deren Reduction jeweils nur bis zu dem Punkte geführt sehen, bis
+zu welchem der Gebrauch der natürlichen Irrationalitäten überhaupt
+hinanreicht. Dann ist also der letzte Schritt der ursprünglichen Kro- -
+necker’chen Methode, wie wir denselben soeben kennen lernten: die
+Reduction auf eine Gleichung mit A= 0, zu verwerfen. Vielmehr
+hat sich die Theorie darauf zu beschränken, die Gleichungen fünften
+Grades (in der eben angedeuteten Weise) mit Jacobi’schen Gleichungen,
+die zwei Parameter enthalten, in Verbindung zu setzen, die verschie-
+denen Arten der hier möglichen Reduction zu untersuchen, endlich
+zuzusehen, wie sich nun umgekehrt die Wurzeln der Gleichung fünften
+Grades durch die Wurzeln der genannten Jacobi’schen Gleichung sechsten
+Grades darstellen*).
+
+*) Ich möchte hier auf den Schlussparagraphen von I, 5 erneut aufmerksam
+machen. Sind die dort gegebenen Anschauungen richtig, so kann man die Be-
+nutzung der elliptischen Functionen als Einführung accessorischer Irrationalitäten
+unendlich hoher Ordnung betrachten. Will man also an dem Kronecker’'schen
+Postulate festhalten, so darf man nicht etwa die Gleichungen mit zwei Parametern,

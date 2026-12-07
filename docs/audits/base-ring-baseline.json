@@ -975,9 +975,6 @@
    "field-class": 2,
    "field-tactic": 1
   },
-  "HeckeTemperleyLieb/BarWeightFamily.lean": {
-   "field-tactic": 7
-  },
   "HeckeTemperleyLieb/CasimirBlockScalar.lean": {
    "field-class": 1
   },
@@ -1794,12 +1791,6 @@
   "MathlibExt/RothAssembly.lean": {
    "field-class": 1
   },
-  "MathlibExt/RothAuxiliary.lean": {
-   "field-class": 2
-  },
-  "MathlibExt/RothAuxiliaryInt.lean": {
-   "field-class": 2
-  },
   "MathlibExt/RothAuxiliaryPolynomial.lean": {
    "field-tactic": 3
   },
@@ -1822,9 +1813,6 @@
   },
   "MathlibExt/RothRecursionArith.lean": {
    "field-tactic": 1
-  },
-  "MathlibExt/RothSiegelBound.lean": {
-   "field-class": 1
   },
   "MathlibExt/RothVariableSplit.lean": {
    "field-class": 2
@@ -2073,17 +2061,9 @@
    "field-class": 1,
    "field-tactic": 8
   },
-  "QOU/BraidsAndKnots/NucleonWeightSpaceSecondOrder.lean": {
-   "field-class": 1,
-   "field-tactic": 8
-  },
-  "QOU/BraidsAndKnots/NucleonWeightSpaceTraces.lean": {
-   "field-class": 1,
-   "field-tactic": 3
-  },
   "QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean": {
    "field-class": 1,
-   "field-tactic": 52
+   "field-tactic": 29
   },
   "QOU/BraidsAndKnots/PhotonWeightsForcedProton.lean": {
    "field-class": 1,
@@ -2371,9 +2351,6 @@
   "QOU/Confinement/QBetaChiralityReduction.lean": {
    "field-class": 2,
    "field-tactic": 11
-  },
-  "QOU/Confinement/QIntegerMassFormula.lean": {
-   "field-tactic": 2
   },
   "QOU/Confinement/RightHandedSingletChannel.lean": {
    "field-class": 1,
@@ -3978,10 +3955,6 @@
   "QOU/Nuclear/PairReadoutTensorReduction.lean": {
    "field-class": 3
   },
-  "QOU/Nuclear/PairTermSectorSymmetry.lean": {
-   "field-class": 3,
-   "field-tactic": 1
-  },
   "QOU/Nuclear/ParityMapCandidates.lean": {
    "field-class": 4,
    "field-tactic": 2
@@ -4141,10 +4114,6 @@
   "QOU/Nuclear/WeightSpaceNucleon.lean": {
    "field-class": 1,
    "field-tactic": 2
-  },
-  "QOU/Nuclear/WeightedTraceSide.lean": {
-   "field-class": 1,
-   "field-tactic": 6
   },
   "QOU/Nuclear/WeylSymmetricPairNotCoulomb.lean": {
    "field-class": 1,
@@ -4351,7 +4320,7 @@
    "field-class": 1
   },
   "QOU/StandardModel/ThetaQcdFramingCp.lean": {
-   "field-class": 5
+   "field-class": 1
   },
   "QOU/StandardModel/TorusFamilyTrace.lean": {
    "field-class": 1

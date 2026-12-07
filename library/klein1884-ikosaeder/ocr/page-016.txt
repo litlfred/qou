@@ -1,0 +1,49 @@
+und die Gruppentheorie. 7
+
+T’ von T verschieden; wir sagen dann, dass T aus T durch Trans-
+formation hervorgehe, und nennen T und 7’ innerhalb der Gesammt-
+gruppe gleichberechtigt. In der That wird 7” mit 7 in allen wesentlichen
+Eingenschaften übereinstimmen, z. B. (wie man sofort sieht*)) dieselbe
+Periodicität besitzen.
+
+Es durchlaufe jetzt T die Operationen 7;, Ty, + Ta, irgend einer
+Untergruppe. Dann geschieht (indem wir bei allen 7’ jedesmal das
+nämliche $ verwenden) dasselbe mit dem zugehörigen 7’, so zwar, dass
+T; T;— T; ist, sobald 7;T; mit 7, zusammenfällt**). Die Gruppen der
+T und der 7’ nennen wir dann ihrerseits innerhalb der Gesammtgruppe
+gleichberechtigt.
+
+Wir müssen nun insbesondere den Fall betrachten, dass beiderlei
+Untergruppen (die ursprüngliche und die transformirte) zusammenfallen.
+Geschieht dies bei sämmtlichen Operationen S, die wir aus der Ge-
+sammtgruppe zur Transformation unserer Untergruppe auswählen mögen,
+erweist sich unsere Untergruppe somit als nur mit sich selbst gleich-
+berechtigt, so nennen wir sie eine ausgezeichnete Untergruppe. Jede
+Gruppe enthält, sofern wir diese Definition urgiren wollen, zwei aus-
+gezeichnete Untergruppen: das ist einmal’ die Gesammtheit aller ihrer
+Operationen, d. h. die Gruppe selbst, und andererseits jene einfachste
+Gruppe, die allein aus der identischen Operation besteht. Umfasst eine
+Gruppe von diesen beiden, uneigentlichen Fällen abgesehen, keinerlei
+ausgezeichnete Untergruppe, so heisst sie einfach, andernfalls zu-
+sammengesetzt. j
+
+Bei den zusammengesetzten Gruppen erforschen wir insbesondere
+deren Zerlegung. Man zerlegt eine Gruppe, indem man eine möglichst
+ausgedehnte***) in ihr enthaltene ausgezeichnete Untergruppe angiebt,
+dann weiter eine neue, in der so gewonnenen Untergruppe ausgezeichnet
+enthaltene und dabei möglichst ausgedehnte Untergruppe, etc. und so
+fortfährt, bis man zur Identität gekommen ist. Es braucht kaum ge-
+sagt zu werden, dass sich unter Umständen dieser Zerlegungsprocess
+auf mannigfache Weise abändern lässt.
+
+Ueber diese einfachsten, bei der einzelnen Gruppe in Betracht
+kommenden .Definitionen hinaus muss ich noch derjenigen Beziehung
+zwischen zwei Gruppen gedenken; die man als Isomorphismus bezeichnet.
+
+*) It 7=STS-!, 50 ist (PJr= 878-1 STS-I= STTS-N, über-
+haupt (7? = ST’S”!. Wird also 7" = 1, so ist auch (7’)"= 1, und umge-
+kehrt, w. z. b. w.
+
+**) Denn es ist wieder UT, = ST,S"!. STST'=-STT,STI=STLST.
+*®*) D. h. eine solche, welche nicht noch in einer umfassenderen und eben-
+falls ausgezeichneten Untergruppe enthalten ist.

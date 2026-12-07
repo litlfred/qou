@@ -1,5 +1,5 @@
 /-
-# Weighted normalisation `Σ_λ d_λ w_λ = 1` at `n = 3`, over a generic field
+# Weighted normalisation `Σ_λ d_λ w_λ = 1` at `n = 3`, over a commutative ring
 
 `JonesMarkovSumCounterexample` proves that the **unweighted** sum `Σ_λ y_λ = 1` is false, and
 its docstring names the weighted form `Σ_λ y_λ · d_λ` as the real normalisation while leaving
@@ -8,7 +8,7 @@ form at `n = 3`, but over `ℝ` (with `q² ≠ 1`), because it routes through th
 `markovWeight0/1/2`.
 
 This module proves the same identity directly from the closed form `ocneanuWeight`, over a
-generic `[Field R]` (AGENTS §7c), with the three hook denominators as the only hypotheses:
+generic `[CommRing R]` (AGENTS §7c), with the three hook denominators units as the only hypotheses:
 
 `w_{(3)}(q,z) + 2·w_{(2,1)}(q,z) + w_{(1³)}(q,z) = 1`
 
@@ -44,14 +44,14 @@ private theorem hook_oneCubed :
       hookLength (ofRowLens [1, 1, 1] (by decide)) (1, 0) = 2 ∧
       hookLength (ofRowLens [1, 1, 1] (by decide)) (2, 0) = 1 := by decide
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- Closed form of `w_{(3)}`. -/
 theorem ocneanuWeight_three (q z : R) :
     ocneanuWeight q z (ofRowLens [3] (by decide))
       = ((q ^ 2 - 1 - q * z + q * z) * (q ^ 2 - 1 - q * z + q ^ 3 * z)
           * (q ^ 2 - 1 - q * z + q ^ 5 * z))
-        / ((q ^ 6 - 1) * (q ^ 4 - 1) * (q ^ 2 - 1)) := by
+        * Ring.inverse ((q ^ 6 - 1) * (q ^ 4 - 1) * (q ^ 2 - 1)) := by
   obtain ⟨k0, k1, k2⟩ := hook_three
   rw [ocneanuWeight,
     show (ofRowLens [3] (by decide : _)).cells = {(0, 0), (0, 1), (0, 2)} from by decide]
@@ -62,7 +62,7 @@ theorem ocneanuWeight_twoOne (q z : R) :
     ocneanuWeight q z (ofRowLens [2, 1] (by decide))
       = ((q ^ 2 - 1 - q * z + q * z) * (q ^ 2 - 1 - q * z + q ^ 3 * z)
           * (q ^ 2 * (q ^ 2 - 1 - q * z) + q * z))
-        / ((q ^ 6 - 1) * (q ^ 2 - 1) * (q ^ 2 - 1)) := by
+        * Ring.inverse ((q ^ 6 - 1) * (q ^ 2 - 1) * (q ^ 2 - 1)) := by
   obtain ⟨k0, k1, k2⟩ := hook_twoOne
   rw [ocneanuWeight,
     show (ofRowLens [2, 1] (by decide : _)).cells = {(0, 0), (0, 1), (1, 0)} from by decide]
@@ -73,22 +73,25 @@ theorem ocneanuWeight_oneCubed (q z : R) :
     ocneanuWeight q z (ofRowLens [1, 1, 1] (by decide))
       = ((q ^ 2 - 1 - q * z + q * z) * (q ^ 2 * (q ^ 2 - 1 - q * z) + q * z)
           * (q ^ 4 * (q ^ 2 - 1 - q * z) + q * z))
-        / ((q ^ 6 - 1) * (q ^ 4 - 1) * (q ^ 2 - 1)) := by
+        * Ring.inverse ((q ^ 6 - 1) * (q ^ 4 - 1) * (q ^ 2 - 1)) := by
   obtain ⟨k0, k1, k2⟩ := hook_oneCubed
   rw [ocneanuWeight,
     show (ofRowLens [1, 1, 1] (by decide : _)).cells = {(0, 0), (1, 0), (2, 0)} from by decide]
   simp [Finset.prod_insert, k0, k1, k2, mul_assoc]
 
-/-- **Weighted normalisation at `n = 3`, generic field.** For every `z`,
+/-- **Weighted normalisation at `n = 3`, over a commutative ring.** For every `z`,
 `w_{(3)} + 2·w_{(2,1)} + w_{(1³)} = 1`, provided the hook denominators `q² − 1`, `q⁴ − 1`,
-`q⁶ − 1` are nonzero. -/
+`q⁶ − 1` are units (over a field: nonzero). -/
 theorem ocneanuWeight_normalisation_three_field (q z : R)
-    (h2 : q ^ 2 - 1 ≠ 0) (h4 : q ^ 4 - 1 ≠ 0) (h6 : q ^ 6 - 1 ≠ 0) :
+    (h2 : IsUnit (q ^ 2 - 1)) (h4 : IsUnit (q ^ 4 - 1)) (h6 : IsUnit (q ^ 6 - 1)) :
     ocneanuWeight q z (ofRowLens [3] (by decide))
         + 2 * ocneanuWeight q z (ofRowLens [2, 1] (by decide))
         + ocneanuWeight q z (ofRowLens [1, 1, 1] (by decide)) = 1 := by
   rw [ocneanuWeight_three, ocneanuWeight_twoOne, ocneanuWeight_oneCubed]
-  field_simp
-  ring
+  simp only [Ring.mul_inverse_rev]
+  have i2 := Ring.mul_inverse_cancel _ h2
+  have i4 := Ring.mul_inverse_cancel _ h4
+  have i6 := Ring.mul_inverse_cancel _ h6
+  grind
 
 end QOU.SchurWeyl.NormalisationThreeField

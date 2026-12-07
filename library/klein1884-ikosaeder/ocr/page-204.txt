@@ -1,0 +1,50 @@
+II, 3. Theorie der Hauptgleichungen. 195
+
+Machen wir uns zunächst die Schwierigkeiten deutlich, welche
+einer directen Berechnung der Grössen Z,, m,, n, entgegenstehen.
+Wir hatten z. B. für Z, die Definitionsgleichung:
+
+_ _#@
+1 728 fa)’
+wo wir für A den einen Werth:
+i=—_ PM
+P2
+
+substituiren mögen. So haben wir in Z, eine rationale Function der
+fünf Wurzeln y,---y, vor uns, welche bei allen geraden Vertauschun-
+gen der y ungeändert bleibt. Nun geschieht aber das letztere nur,
+weil die y an die Bedingungsgleichungen &y = 0, Zy? = (0) gebunden
+sind, es geschieht keineswegs, wenn wir die y als willkürlich veränder-
+liche Grössen betrachten wollen. Anders ausgedrückt: das Z, ist bei
+den geraden Vertauschungen der y allerdings thatsächlich aber nicht
+formal invariant. Nun beziehen sich alle Regeln, die man in den ge-
+wöhnlichen Darstellungen zur Berechnung symmetrischer Functionen etc.
+findet, auf Functionen von formaler Symmetrie; es sind diese Regeln
+also für unseren Zweck nicht unmittelbar zu gebrauchen.
+
+Hr. Gordan umgeht diese Schwierigkeit, indem er die Bedingungs-
+gleichungen Zy —= 0, Zy? = 0 in allgemeiner Weise durch Funetionen
+unabhängiger Grössen befriedigt. Er hat dann weiterhin überhaupt
+mit Functionen independenter Variabler zu thun und kann für sie einen
+Algorithmus aufstellen, der dem gerade genannten, auf symmetrische
+Functionen bezüglichen Verfahren gewissermassen analog ist.
+
+Die unabhängigen Variabelen, welche Hr. Gordan zu Grunde legt,
+sind im Wesentlichen keine anderen als die homogenen Parameter
+Ay, Ag und it, ii. Wir haben schon oben die Verhältnisse der p, und
+andererseits die Verhältnisse der y, durch diese Grössen ausgedrückt
+[Formel (16), (17)]. Hr. Gordan präcisirt die betreffenden Formeln,
+indem er sich die absoluten Werthe der A, u in geeigneter Weise be-
+stimmt denkt und dementsprechend folgendermassen schreibt:
+
+(39) md, m——Öhter m—dhler, M— DAytz,
+worauf y, dem folgenden Ausdrucke gleich wird:
+(40) Va es JE "7 Tan EEE a [17%
+
+Ehe wir in Besprechung des Gordan’schen Verfahrens weiter
+gehen, wollen wir die gegebenen und die gesuchten Grössen alle
+durch die hiermit eingeführten A, # ausdrücken. Ich stelle zunächst
+die Formeln für die Coefficienten «, ß, y der vorgelegten Gleichung
+
+fünften Grades und das zugehörige V zusammen. Wir nu
+13

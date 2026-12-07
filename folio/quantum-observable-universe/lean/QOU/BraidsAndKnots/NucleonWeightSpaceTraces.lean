@@ -1,7 +1,7 @@
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 
@@ -28,7 +28,7 @@ section Defs
 
 /-! The matrices are defined over any commutative ring, with `q⁻¹` read as `Ring.inverse q`
 (over a field this is `q⁻¹`, by the simp lemma `Ring.inverse_eq_inv'`). The theorems below
-are stated over a field. -/
+are stated over a commutative ring with `q` a unit (owner ruling 2026-12-07: no fractions). -/
 
 variable {R : Type*} [CommRing R]
 
@@ -56,20 +56,24 @@ def word (X Y : Matrix (Fin 3) (Fin 3) R) : List Bool → Matrix (Fin 3) (Fin 3)
 
 end Defs
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-theorem intertwine₁ (q : R) (hq : q ≠ 0) : P q * A₁ q = B₁ q * P q := by
+theorem intertwine₁ (q : R) (hq : IsUnit q) : P q * A₁ q = B₁ q * P q := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [P, A₁, B₁, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [P, A₁, B₁, Matrix.mul_apply, Fin.sum_univ_three] <;> grind
 
-theorem intertwine₂ (q : R) (hq : q ≠ 0) : P q * A₂ q = B₂ q * P q := by
+theorem intertwine₂ (q : R) (hq : IsUnit q) : P q * A₂ q = B₂ q * P q := by
+  have h := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [P, A₂, B₂, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [P, A₂, B₂, Matrix.mul_apply, Fin.sum_univ_three] <;> grind
 
-theorem det_P (q : R) (hq : q ≠ 0) : (P q).det = -(q ^ 2 + 1) / q ^ 4 := by
-  simp [P, Matrix.det_fin_three]; field_simp; ring
+theorem det_P (q : R) (hq : IsUnit q) :
+    (P q).det = -(q ^ 2 + 1) * Ring.inverse q ^ 4 := by
+  have h := Ring.mul_inverse_cancel q hq
+  simp [P, Matrix.det_fin_three]; grind
 
-theorem intertwine_word (q : R) (hq : q ≠ 0) (w : List Bool) :
+theorem intertwine_word (q : R) (hq : IsUnit q) (w : List Bool) :
     P q * word (A₁ q) (A₂ q) w = word (B₁ q) (B₂ q) w * P q := by
   induction w with
   | nil => simp [word]
@@ -80,13 +84,13 @@ theorem intertwine_word (q : R) (hq : q ≠ 0) (w : List Bool) :
     · simp only [word, if_true]
       rw [← mul_assoc, intertwine₁ q hq, mul_assoc, ih, mul_assoc]
 
-/-- **Equal plain traces.** For `q ≠ 0` and `q² + 1 ≠ 0`, every braid word has the same
+/-- **Equal plain traces.** For `q` and `q² + 1` units, every braid word has the same
 trace on the proton-type `(2,1)` and the neutron-type `(1,2)` weight spaces. -/
-theorem trace_word_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (w : List Bool) :
+theorem trace_word_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (w : List Bool) :
     trace (word (A₁ q) (A₂ q) w) = trace (word (B₁ q) (B₂ q) w) := by
   have hdet : IsUnit (P q).det := by
     rw [det_P q hq]
-    exact isUnit_iff_ne_zero.mpr (div_ne_zero (neg_ne_zero.mpr hq2) (pow_ne_zero 4 hq))
+    exact (hq2.neg.mul (hq.ringInverse.pow 4))
   have key : word (B₁ q) (B₂ q) w = P q * word (A₁ q) (A₂ q) w * (P q)⁻¹ := by
     rw [intertwine_word q hq w, mul_assoc, Matrix.mul_nonsing_inv _ hdet, mul_one]
   rw [key, Matrix.trace_mul_cycle, Matrix.nonsing_inv_mul _ hdet, one_mul]

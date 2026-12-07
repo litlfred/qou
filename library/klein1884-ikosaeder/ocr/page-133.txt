@@ -1,0 +1,46 @@
+124 I, 5. Allgemeine Theoreme und Gesichtspunkte.
+
+die Zahlenwerthe der F', in Uebereinstimmung mit diesen Identitäten,
+aber sonst irgendwie gegeben. Dann haben wir das Formenproblem, welches
+unserer Gruppe entspricht, indem wir verlangen, aus diesen Zahlen-
+werthen die zugehörigen %,, 2, --- &2—ı zu berechnen. Das Formen-
+problem hat so viele Lösungssysteme, als die vorgegebene Gruppe
+Operationen umfasst, und gehen alle diese Lösungssysteme aus einem
+beliebigen derselben durch die Operationen der Gruppe hervor.
+
+Neben diese formentheoretische Auffassung stellt sich die andere,
+welche nur die Verhältnisse der 2,, 2, - - - ?#—ı in Betracht zieht,
+also mit (n — 1) absoluten Variablen und gebrochenen linearen Substi-
+tutionen arbeitet. Statt der Formen F\, F,,... werden wir jetzt
+gewisse rationale Functionen Z,, Za, . . . in Betracht zu ziehen haben,
+die sich aus den F — oder auch aus solchen Formen, welche sich bei
+den homogenen Substitutionen um einen Factor ändern — als Quo-
+tienten nullter Dimension zusammensetzen, und die so ausgewählt
+werden müssen, dass alle anderen ungeändert bleibenden rationalen
+Functionen sich aus ihnen rational zusammensetzen. Indem wir so-
+dann noch alle zwischen diesen Z bestehenden Identitäten aufsuchen,
+denken wir uns die Zahlenwerthe der Z in Uebereinstimmung mit
+diesen Identitäten, oder sonst irgendwie gegeben. Wir verlangen, aus
+ihnen die Verhältnisse der z zu berechnen. So haben wir, was ich
+allgemein als das zu der Gruppe gehörige Gleichungssystem benennen
+will. Das Gleichungssystem hat in Bezug auf die nicht homogenen
+Substitutionen der Gruppe ganz ähnliche Eigenschaften, wie das For-
+menproblem in Bezug auf die homogenen.
+
+Beiderlei Aufgaben: das Formenproblem und das Gleichungs-
+system können wir dann in den Schematismus der Galois’schen Theorie
+einordnen. Offenbar dürfen wir sagen, indem wir uns der allgemeinen
+in $ 6 des vorigen Kapitels eingeführten Redeweise bedienen, dass
+beide ihre eigenen Galois’schen Resolventen sind. Ausserdem liegt
+auf der Hand, dass die Auflösung des Formenproblems diejenige des
+Gleichungssystems nach sich zieht, während das Umgekehrte nicht ohne
+weiteres der Fall zu sein braucht.
+
+Wir wollen bei solchen Allgemeinheiten nicht zu lange verweilen.
+Dagegen mögen wir uns noch überzeugen, dass in einem gewissen
+Sinne mit diesen Formulirungen die gesammte gewöhnlich sogenannte
+Gleichungstheorie umspannt wird. Handelt es sich darum, eine Glei-
+chung n‘" Grades f(x) = 0 zu lösen, so können wir die Sache so
+fassen, als sei uns für die » Variabelen ©, &,...&n—ı (d. h. die
+Wurzeln der Gleichung) ein Formenproblem vorgelegt. Die Gruppe
+der zugehörigen linearen Substitutionen wird einfach von denjenigen

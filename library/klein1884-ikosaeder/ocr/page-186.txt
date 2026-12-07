@@ -1,0 +1,54 @@
+IT, 2. Geometrische Interpretation. 177
+
+bezeichnen werden, wobei wir gelegentlich, der Formel (20) entspre-
+chend, neben den a; auch noch a;; einführen mögen:
+
+(25) Gr = — pi.
+Ist
+(26) Gl Gl + A = 0,
+
+so können wir die a;, durch die 9% der Formel (23) ersetzen, der
+Complex ist dann ein specieller und besteht, wie ersichtlich, aus allen
+Geraden, welche die feste Gerade p’ schneiden. Fügen wir zwei spe-
+cielle Complexe p’, p” additiv zusammen, bilden also
+ar = A pa + A pi,
+
+so haben wir, von besonderen Fällen abgesehen, einen allgemeinen
+Complex. Jeder allgemeine Complex kann erhalten werden, wenn wir
+sechs vorgegebene specielle Complexe mit Hülfe geeigneter Multiplicatoren
+zusammenaddiren. Es müssen die speciellen Complexe nur linear un-
+abhängig sein, d. h. sie dürfen mit ihren Coordinaten nicht sämmt-
+lich dieselbe lineare homogene Gleichung befriedigen. In diesem
+Sinne brauchbar sind insbesondere solche sechs gerade Linien, welche
+die Kanten eines Tetraeders bilden.
+
+So viel über die gewöhnlichen Begriffsbestimmungen der Linien-
+geometrie. Ersetzen wir jetzt das Coordinatentetraeder durch ein
+Pentaeder, so ist die einzige Modification diese, dass die Zahl der
+Coordinaten vermehrt erscheint, dafür aber neue Bedingungsgleichungen
+hinzutreten. Was zunächst die Punkteoordinaten angeht, so haben
+wir für X, Y jetzt in früherer Weise:
+
+X X, X, X, X; Yu, Yı Yo Yo, Yı
+mit 2X=0, 2Y=0. Dann aber haben wir zwanzig Determinanten:
+
+ee) Pik =XY — YıX,
+
+zu unterscheiden. Natürlich ist wiederum:
+
+(28) PR — Pir
+
+überdies aber, wie ersichtlich:
+
+(29) Ep = (0, oder auch pr =(,
+
+wo Jie Summe über diejenigen vier Werthe von i, resp. k zu er-
+strecken ist, die von dem jedesmaligen k, bez. ö verschieden sind.
+Daneben besteht dann noch die quadratische Relation (22) nebst den
+anderen, die aus ihr durch (28), (29) hervorgehen. Wiederum können
+wir auch von Coordinaten des linegren Complexes reden. Es sind zwanzig
+Grössen a;r, die ebenfalls den linearen Relationen (28), (29) genügen,
+sonst aber unbeschränkt veränderlich sind. Was über die Zusammen-
+setzung allgemeiner linearer Complexe aus speciellen Complexen ge-
+sagt wurde, behält ungeändert seine Gültigkeit. Alle diese Dinge sind
+Klein, Gleichungen 5. Grades. 12

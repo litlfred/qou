@@ -1,7 +1,6 @@
 import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic
 import Mathlib.Tactic.Ring
 
 /-!
@@ -19,36 +18,38 @@ scalar.
 * `classical_trace_scalar_iff` : the classical trace `A = 1` qualifies exactly when `s⁴ = 1`,
   i.e. `q² = 1`.
 
-This is an algebraic identity over a field.  It is a derivation of the quantum trace *from*
+This is an algebraic identity over a commutative ring `R` with `s` a unit; `s⁻¹` is
+`Ring.inverse s`, so no field and no fraction is used.  It is a derivation of the quantum trace *from*
 bimodularity (locality of the removed strand) and from closure of the braid algebra under strand
 removal; it is not a derivation of those two hypotheses.
 -/
 
 namespace QOU.MassTheory.StrandRemoval
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- The singlet `ξ` of `V ⊗ V` as a `2 × 2` matrix, with `q = s²`. -/
-def Xi (s : F) : Matrix (Fin 2) (Fin 2) F := !![0, s⁻¹; -s, 0]
+noncomputable def Xi (s : F) : Matrix (Fin 2) (Fin 2) F := !![0, Ring.inverse s; -s, 0]
 
 /-- Its transpose, written out. -/
-def XiT (s : F) : Matrix (Fin 2) (Fin 2) F := !![0, -s; s⁻¹, 0]
+noncomputable def XiT (s : F) : Matrix (Fin 2) (Fin 2) F := !![0, -s; Ring.inverse s, 0]
 
 /-- Image of `e = |ξ⟩⟨ξ|` under `id ⊗ ψ`, `ψ(y) = Tr(A y)`, where `B = Aᵀ`. -/
-def removalOfE (s : F) (B : Matrix (Fin 2) (Fin 2) F) : Matrix (Fin 2) (Fin 2) F :=
+noncomputable def removalOfE (s : F) (B : Matrix (Fin 2) (Fin 2) F) : Matrix (Fin 2) (Fin 2) F :=
   Xi s * B * XiT s
 
 theorem removalOfE_entries (s b11 b12 b21 b22 : F) :
     removalOfE s !![b11, b12; b21, b22] =
-      !![s⁻¹ ^ 2 * b22, -(s⁻¹ * s) * b21; -(s⁻¹ * s) * b12, s ^ 2 * b11] := by
+      !![Ring.inverse s ^ 2 * b22, -(Ring.inverse s * s) * b21;
+        -(Ring.inverse s * s) * b12, s ^ 2 * b11] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [removalOfE, Xi, XiT, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
-theorem strandRemoval_scalar_iff (s : F) (hs : s ≠ 0) (b11 b12 b21 b22 : F) :
+theorem strandRemoval_scalar_iff (s : F) (hs : IsUnit s) (b11 b12 b21 b22 : F) :
     (∃ c : F, removalOfE s !![b11, b12; b21, b22] = c • (1 : Matrix (Fin 2) (Fin 2) F)) ↔
       b12 = 0 ∧ b21 = 0 ∧ b22 = s ^ 4 * b11 := by
-  have hu : s⁻¹ * s = 1 := inv_mul_cancel₀ hs
+  have hu : Ring.inverse s * s = 1 := Ring.inverse_mul_cancel s hs
   rw [removalOfE_entries]
   constructor
   · rintro ⟨c, h⟩
@@ -58,20 +59,19 @@ theorem strandRemoval_scalar_iff (s : F) (hs : s ≠ 0) (b11 b12 b21 b22 : F) :
     have h11 := congrFun (congrFun h 1) 1
     simp [hu] at h00 h01 h10 h11
     refine ⟨h10, h01, ?_⟩
-    have h : s⁻¹ ^ 2 * b22 = s ^ 2 * b11 := by
-      rw [inv_pow]; exact h00.trans h11.symm
+    have h : Ring.inverse s ^ 2 * b22 = s ^ 2 * b11 := h00.trans h11.symm
     have h2 : b22 = s ^ 2 * (s ^ 2 * b11) := by
-      calc b22 = s ^ 2 * (s⁻¹ ^ 2 * b22) := by field_simp
+      calc b22 = s ^ 2 * (Ring.inverse s ^ 2 * b22) := by grind
         _ = _ := by rw [h]
     rw [h2]; ring
   · rintro ⟨h12, h21, h22⟩
     refine ⟨s ^ 2 * b11, ?_⟩
     ext i j
     fin_cases i <;> fin_cases j <;> simp [hu, h12, h21, h22]
-    field_simp
+    grind
 
 /-- The classical trace is an admissible removal exactly when `q² = s⁴ = 1`. -/
-theorem classical_trace_scalar_iff (s : F) (hs : s ≠ 0) :
+theorem classical_trace_scalar_iff (s : F) (hs : IsUnit s) :
     (∃ c : F, removalOfE s !![1, 0; 0, 1] = c • (1 : Matrix (Fin 2) (Fin 2) F)) ↔
       s ^ 4 = 1 := by
   rw [strandRemoval_scalar_iff s hs]

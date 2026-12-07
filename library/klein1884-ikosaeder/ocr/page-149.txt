@@ -1,0 +1,47 @@
+140 ll, 1. Historische Einleitung.
+
+fünfter Ordnung für die Auflösung der Gleichungen fünften Grades
+zu verwenden: nicht als ob in der Folge die Benutzung invarianten-
+theoretischer Processe überhaupt vermieden werden sollte, nur dass
+sich dieselben bei uns, wie schon im’ vorigen Abschnitte, durchweg auf
+solche Formen beziehen, die durch bestimmte lineare Substitutionen
+in sich übergehen, nicht aber auf binäre Formen der fünften Ordnung.
+Wir lassen endlich die Frage nach der Realität der Wurzeln der
+Gleichungen fünften Grades bei Seite, insbesondere also die aus-
+gedehnten Untersuchungen, vermöge deren Sylvester und Hermite die
+Realität der Wurzeln von den Invarianten der binären Form fünfter
+Ordnung abhängig gemacht haben.
+
+Umgrenzen wir unsere Aufgabe in der hiermit bezeichneten Weise,
+so bleiben noch zweierlei Arbeitsrichtungen, deren wir zu gedenken
+haben. Bei ihnen handelt es sich gemeinsam darum, die Wurzeln der
+allgemeinen Gleichungen fünften Grades als Functionen der Gleichungs-
+coöfficienten zu studiren. Beide auch gehen darauf aus, die betreffen-
+den Functionen dadurch zu vereinfachen, dass statt der unabhängigen
+fünf Gleichungscoöfficienten eine geringere Zahl independenter Grössen
+eingeführt wir. Nur die Mittel, welche zu diesem Zwecke in An-
+spruch genommen werden, sind verschieden: das eine Mal ist es die
+Transformation der Gleichungen, das andere Mal die Resolventenbildung.
+
+Die Methode der Transformation geht bekanntlich bis auf T'schirn-
+haus zurück*). Sei
+
+(l) a" + Ax=!+ Ba"? +...:-Me + N=0
+die vorgelegte Gleichung n‘”* Grades, so setzte Tschirnhaus:
+0) y-atße trat went,
+
+worauf er durch Elimination der & zwischen (1) und (2) eine Gleichung
+für y ebenfalls vom n'°" Grade erhielt, der er durch geeignete Annahme
+der Coöfficienten «a, ß, y, «-- irgend welche specielle Eigenschaften zu
+ertheilen bemüht war. Wir werden sogleich die Resultate bezeichnen,
+welche, speciell bei den Gleichungen fünften Grades, durch diesen An-
+satz gefunden worden sind. Constatiren wir hier vorab, dass mit den
+y zusammen auch die x gefunden sind, so lange wenigstens die
+Gleichung für die y, wie wir dies von der Gleichung (1) selbstver-
+ständlich voraussetzen, verschiedene Wurzeln besitzt. Denn in diesem
+Falle haben die Gleichungen (1) und (2) [in denen wir jetzt das y als
+
+*) Nova methodus auferendi omnes terminos intermedios ex data aequatione.
+Acta eruditorum, t. II, p. 204 ff. (Leipzig, 1683). — Schon aus dem Titel geht Ker-
+vor, dass sich Tschirnhaus (wie später Jerrard) über die Tragweite seiner
+Methode täuschte.

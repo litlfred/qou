@@ -1,0 +1,47 @@
+unserer Fundamentalaufgaben. 95
+
+Untergruppe von 2.60 Vertauschungen und dann eine von 60 Ver-
+tauschungen ausgezeichnet ist. Diese neue Gruppe der Ikosaeder-
+gleichung braucht sich also keineswegs ungeändert auf die einzelne -
+Resolvente der Ikosaedergleichung zu übertragen. Bei den Resolventen
+fünften Grades ist dies sogar von vorneherein nicht möglich, da deren
+Gruppe doch niemals. mehr als 5!=2.60 Vertauschungen umfassen
+kann. In der That tritt in den Formeln, welche wir in $ 14 für
+die Differenzenproducte unserer Resolventen fünften Grades aufstellen
+werden, als numerische Irrationalität nur Y5 auf, sodass keineswegs
+die Adjunetion der einzelnen fünften Einheitswurzel nöthig ist, um die
+Gruppe der Resolventen auf nur 60 Vertauschungen zu redueiren. —
+Wir verfolgen diesen Gegenstand nicht weiter, da er uns zu sehr in
+zahlentheoretische Betrachtungen hineinführen würde*).
+
+$ 6. Betrachtung der Formenprobleme.
+
+Wir gedenken noch mit wenigen Worten der Formenprobleme,
+die unseren Gleichungen parallel laufen. Es sind dies Gleichungs-
+systeme mit jedesmal 2 Unbekannten 2, #. Man wird auf solche
+Gleichungssysteme durchweg die Grundbegriffe der Galois’schen Theorie
+übertragen können, indem man überall, wo in letzterer von den Wurzeln
+einer Gleichung die Rede ist, die einzelnen Lösungspaare 2,, 2, sub-
+stituirt. Insbesondere werden wir dann sagen können, dass unsere
+Formenprobleme ihre eigenen Galois’schen Resolventen sind. In der That
+leiten sich alle 2N Lösungssysteme, welche unsere Formenprobleme
+besitzen, aus dem einzelnen Lösungssysteme durch 2N a priori be-
+kannte lineare, homogene Substitutionen ab**). Es sind hier also die
+homogenen linearen Substitutionsgruppen unserer früheren Darstellung,
+welche die Galois’sche Gruppe des jedesmaligen Problems bestimmen.
+
+Diese homogenen Gruppen waren alle zusammengesetzt, indem
+sie eine ausgezeichnete Untergruppe umfassten, die aus der Identität
+und folgender Operation:
+a=—h, =
+bestand. Wir schliessen daraus, dass sich unsere Formenprobleme
+
+*) Im Texte haben wir die Galois’sche Theorie als im Wesentlichen bekannt
+vorausgestellt und nun aus ihr Eigenschaften der Ikosaedergleichung etc. dedueirt.
+Im Gegensatze dazu kann es dem Anfänger nicht genugsam empfohlen werden,
+die ganze Betrachtungsweise umzukehren, und die Bigenschaften der Ikosaeder-
+gleichung etc. zu benutzen, um sich aus ihnen, als einem einfachen Beispiele,
+die allgemeinen Ideen der Galoib’schen Theorie zu Abstrahiren. . .
+
+**) Die dabei auftretenden Einheitswurzeln gelten im Texte wiederum als ad-
+Jungirt. .
