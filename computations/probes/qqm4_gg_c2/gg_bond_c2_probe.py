@@ -22,11 +22,13 @@ for _p in (str(_COMP), str(_COMP / "hecke"), str(_COMP / "markov"),
 
 import _path_bridge  # noqa: E402,F401
 import sympy as sp  # noqa: E402
-from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
+from canonical_braid_crossings import atom_canonical_crossings, d_for_ctype  # noqa: E402
+from _li_2_q_util import flavor_split_leading  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at, Q_SYM  # noqa: E402
 
 q = Q_SYM
 h = q - 1 / q
+DELTA_SYM = flavor_split_leading(q)   # closed form, exact in Q(q)
 N = 6
 ORDER = 7  # eps^0 .. eps^6
 
@@ -91,20 +93,18 @@ def check(mats):
 
 
 def word_mat(mats, letters):
-    """letters: list of (gen_index_0based, kind); kind in sigma / sigma_inv / averaged / 'd' value."""
+    """letters: list of (gen_index_0based, kind); kind is any ctype in CTYPES."""
     d = mats[0].shape[0]
     M = sp.eye(d)
     I = sp.eye(d)
     for g, kind in letters:
         S = mats[g]
-        if kind == "sigma":
-            L = S
-        elif kind == "sigma_inv":
-            L = S - h * I
-        elif kind == "averaged":
-            L = S - (h / 2) * I
-        else:
-            raise ValueError(kind)
+        # Every ctype through the canonical `d_for_ctype` (bean qou-odkf), with
+        # the closed-form symbolic delta so `averaged_weighted` stays a rational
+        # function of q rather than baking in the q0-pinned constant. The old
+        # private chain stopped at `averaged` and raised on the weighted kind.
+        # An unknown ctype still raises (inside d_for_ctype).
+        L = S + d_for_ctype(kind, h, delta=DELTA_SYM) * I
         M = sp.simplify(M * L)
     return M
 

@@ -1225,6 +1225,7 @@ import QOU.BraidsAndKnots.MesonFusionIndexSelection
 import QOU.BraidsAndKnots.ElectronWordCandidates
 import QOU.BraidsAndKnots.WeakVertexElectronFactor
 import QOU.Nuclear.WeakVertexTwoTerm
+import QOU.Nuclear.ReebTensorSpinOrbitReading
 import QOU.BraidsAndKnots.ElectronPositronWrithe
 import QOU.BraidsAndKnots.ElectronLevelWord
 import QOU.BraidsAndKnots.BraidWordOnShellAndMagicReadout
@@ -2403,6 +2404,8 @@ import QOU.MassTheory.LagrangianKZInputs
 import QOU.MassTheory.TripleCollisionResidueConstant
 import QOU.MassTheory.LogPoleAtInfinityPolynomialForm
 import QOU.MassTheory.BridgeADeligneGauge
+import QOU.MassTheory.BridgeAHeckeFromLocalResidue
+import QOU.Nuclear.NucleonSplitScale
 import QOU.Transcendental.MassTheory.BridgeADeligneKZ
 import QOU.Transcendental.MassTheory.BridgeAMultiplicativeIntegral
 import QOU.Transcendental.MassTheory.BridgeAStokesNBody
@@ -3031,6 +3034,8 @@ import QOU.MassTheory.MTower.TruncationRenewal
 import QOU.MassTheory.MTower.ColourWalkSortedWords
 import QOU.MassTheory.MTower.ColourWeightFromTrace
 import QOU.MassTheory.MTower.CentreChartVsTrace
+import QOU.MassTheory.MTower.CentreTraceChart
+import QOU.MassTheory.MTower.ClassCutChart
 import QOU.MassTheory.MTower.ColourWeightWenzl
 import QOU.MassTheory.MTower.CableTransferCut
 import QOU.MassTheory.MTower.SlotDividedPower
@@ -3322,3 +3327,4 @@ import QOU.Transcendental.Zeta.KowalskiFamilyLimit
 import QOU.Transcendental.Zeta.KowalskiFamilyLimitHigherGenus
 import QOU.MassTheory.MayerPenroseFourSite
 import QOU.Nuclear.BetaAnalogIsospinSplit
+import QOU.Nuclear.BetaAverageVsArranged

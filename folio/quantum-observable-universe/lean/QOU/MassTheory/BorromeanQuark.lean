@@ -97,7 +97,7 @@ def baryon_mass (q : ℝ) (_hq : q > 1) : ℝ :=
 
     **What is NOT claimed here, and was not claimed before.** That the
     physical nucleon mass is `borromean_volume / (1 - 1/q)²`. That is
-    `conj:borromean-quark`, it lives in the narrative, and no Lean
+    `def:borromean-quark`, it lives in the narrative, and no Lean
     declaration in this file asserts it. -/
 theorem baryon_mass_from_volume (q : ℝ) (hq : q > 1) :
     baryon_mass q hq = borromean_volume / (1 - 1/q)^2 :=
