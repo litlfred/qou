@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic
+import QOU.Core.QStep
 
 /-!
 # Closed form for the weak-vertex form factor `W(q) = tr_M((σ₀σ₁)⁵)` in `H₃(q)`
@@ -153,8 +154,7 @@ theorem chi21_T35 (q : K) (hq : q ≠ 0) :
 noncomputable def zD (q : K) : K := q ^ 3 / (q ^ 2 + 1)
 
 /-- Hecke parameter `h = q − q⁻¹`. -/
-noncomputable def hq (q : K) : K := q - q⁻¹
-
+noncomputable def hq (q : K) : K := QStep.stepTwo q q⁻¹
 /-- Wedderburn weight of the trivial block `(3)`. -/
 noncomputable def yTriv (q : K) : K := (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2
 

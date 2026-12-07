@@ -5,7 +5,7 @@ import Mathlib.Tactic
 /-!
 # Graded expansion of the categorical density ρ_K
 
-The categorical-mass identity from `prop:atomic-mass-gb-nf` reads
+The categorical-mass identity from `def:atomic-mass-gb-nf` reads
 
   M(K) = m_e · ρ_K · |tr_M(NF_GS(β_K))|.
 
@@ -39,7 +39,7 @@ This file axiomatizes:
 
 Ref: [wenzl1988] Hecke algebras of type A_n and subfactors,
 Inventiones Math. 92, 349-383. Theorem 5 (Markov multiplicativity).
-LaTeX label: `prop:rho-k-graded-expansion`.
+LaTeX label: `rem:rho-k-graded-expansion`.
 -/
 
 namespace QOU.BraidKnot

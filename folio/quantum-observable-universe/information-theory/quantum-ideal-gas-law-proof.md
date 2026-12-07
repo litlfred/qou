@@ -1,4 +1,4 @@
-**Proof.** The single-particle partition function in a single $S^3$ fibre is
+**Proof.** The idea is the classical one: for knots that do not interact, the volume enters the partition function only through the number of places a knot can sit, so the free energy depends on $V_q$ only through a term $N\ln V_q$, and differentiating that term gives the ideal-gas law. The single-particle partition function in a single $S^3$ fibre is
 
 $$
   z_q
@@ -25,4 +25,4 @@ $$
 
 $\square$
 
-A shift of $\ln z_q$ independent of $V_q$ at fixed $T_q$ leaves $\partial F_q/\partial V_q$ unchanged, so the anomaly-corrected form of the statement needs a $V_q$-dependent boundary term whose volume derivative is $NT_q\hbar_q^2\langle\mathfrak{S}_q\rangle/([2]_qV_q)$.
+A shift of $\ln z_q$ independent of $V_q$ at fixed $T_q$ leaves $\partial F_q/\partial V_q$ unchanged, so the anomaly-corrected form of the statement needs a $V_q$-dependent boundary term whose volume derivative is $NT_q\hbar_q^2\langle\mathfrak{S}^{\mathrm{ex}}_q\rangle/([2]_qV_q)$.

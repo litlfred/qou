@@ -42,6 +42,7 @@ No `ℝ`. No `sorry`, no axiom.
 -/
 import QOU.Confinement.RightLineTraceObstruction
 import Mathlib.Algebra.Order.Field.Basic
+import QOU.Core.QStep
 
 namespace QOU.QuarkState.QBetaChiralityReduction
 
@@ -52,8 +53,7 @@ section Field
 variable {K : Type*} [Field K] {q : K}
 
 /-- `h = q − q⁻¹`. -/
-def hh (q : K) : K := q - q⁻¹
-
+def hh (q : K) : K := QStep.stepTwo q q⁻¹
 /-- `[2]_q = q + q⁻¹`. -/
 def b2 (q : K) : K := q + q⁻¹
 

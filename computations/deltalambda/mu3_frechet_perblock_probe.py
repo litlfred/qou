@@ -66,9 +66,8 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 set_compute_dps(30)
 q0 = mp.mpf(str(Q0))
-q0f = float(Q0)
 E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))
-H = float(q0 - 1 / q0)
+H = q0 - 1 / q0
 # EXPERIMENTAL-LAYER ANCHOR (owner directive 2026-08-07).  y_lambda is computed LIVE at the
 # proton-pinned q0 rather than read from `y-lambda-at-q0.witness.json`, which is built at the
 # IDEAL 3-CAL muon pin.  Mixing the two layers inside one Delta^2 g was a real defect --
@@ -83,9 +82,12 @@ TOL = mp.mpf("1e-20")
 
 def chi_dict(word):
     """Per-Wedderburn-block |χ_λ(w)| — the GEOMETRY, stripped of the weight y_λ."""
-    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
-    cp = pyhecke_native.chi_q_atomic_all_partitions(9, factors, q0f)
-    return {tuple(s): abs(mp.mpf(repr(chi))) for s, chi in cp if tuple(s) in _Y9}
+    dps = mp.mp.dps
+    factors = [(mp.nstr(mp.mpf(c), dps + 5), mp.nstr(mp.mpf(d), dps + 5), int(g) + 1)
+               for (c, d, g) in word]
+    cp = pyhecke_native.chi_q_atomic_all_partitions_mpfr(
+        9, factors, mp.nstr(q0, dps + 5), dps)
+    return {tuple(s): abs(mp.mpf(chi)) for s, chi in cp if tuple(s) in _Y9}
 
 
 def classify(chi2, ra, rb, rab):
@@ -101,7 +103,7 @@ def main() -> int:
     print("=" * 92)
     print(" Per-block Fréchet test on the μ₃ sign door (adjacent H₉ joint-trace)")
     print("=" * 92)
-    print(f" E₀ = {float(E0):.4f} MeV   q₀ = {float(q0):.6f}   h = {H:.6f}")
+    print(f" E₀ = {float(E0):.4f} MeV   q₀ = {float(q0):.6f}   h = {mp.nstr(H, 6)}")  # float64-ok: display-only print
     n_neg_y = sum(1 for v in _Y9.values() if v < 0)
     # The verdict follows the COUNT. It used to be appended unconditionally, so
     # under convention D it read "0 with y_λ < 0 → NOT weight-non-negative",
@@ -110,7 +112,7 @@ def main() -> int:
     print(f" Wedderburn weights at n=9: {len(_Y9)} blocks, {n_neg_y} with y_λ < 0"
           f"  → the spectrum {_wnn} weight-non-negative")
 
-    expect_c3 = {"T": -1.769, "3He": -1.405}
+    expect_c3 = {"T": mp.mpf("-1.769"), "3He": mp.mpf("-1.405")}
     results, all_gates = {}, True
     tally_all = {}
 
@@ -151,7 +153,7 @@ def main() -> int:
 
         # ---- GATE 2: baseline c₃ reproduces #4404 ----
         c3 = -E0 * d2_total
-        base_ok = abs(float(c3) - expect_c3[name]) < 0.01
+        base_ok = abs(c3 - expect_c3[name]) < mp.mpf("0.01")
         all_gates = all_gates and lin_ok and base_ok and fact_ok
 
         tally = {}
@@ -162,8 +164,8 @@ def main() -> int:
         negw = [r for r in rows if r[1] < 0]
         negw_push = [r for r in negw if r[3] < 0]   # negative weight pushing total submodular
 
-        print(f"\n── {name} ── blocks={len(rows)}  Δ²g(total)={float(d2_total):+.6f}"
-              f"  c₃={float(c3):+.4f} MeV (expect {expect_c3[name]:+.3f})")
+        print(f"\n── {name} ── blocks={len(rows)}  Δ²g(total)={float(d2_total):+.6f}"  # float64-ok: display-only print
+              f"  c₃={float(c3):+.4f} MeV (expect {mp.nstr(expect_c3[name], 4)})")  # float64-ok: display-only print
         print(f"   gates: linearity {'OK' if lin_ok else 'FAIL'} |"
               f" factorisation {'OK' if fact_ok else 'FAIL'} |"
               f" baseline c₃ {'OK' if base_ok else 'FAIL'}")
@@ -176,11 +178,11 @@ def main() -> int:
         print(hdr)
         for lam, y, chi2, d2, ra, rb, rab, slack, reg in sorted(rows, key=lambda r: r[3]):
             def f(x):
-                return f"{float(x):>9.5f}" if x is not None else f"{'--':>9}"
-            sl = f"{float(slack):>12.3e}" if slack is not None else f"{'--':>12}"
+                return f"{float(x):>9.5f}" if x is not None else f"{'--':>9}"  # float64-ok: display-only print
+            sl = f"{float(slack):>12.3e}" if slack is not None else f"{'--':>12}"  # float64-ok: display-only print
             mark = "  ← VIOLATES" if reg == "frechet-violating" else ""
-            print(f"   {str(lam):<20}{float(y):>+12.4e}{float(chi2):>+13.4e}"
-                  f"{float(d2):>+13.4e}{f(ra)}{f(rb)}{f(rab)}{sl}  {reg}{mark}")
+            print(f"   {str(lam):<20}{float(y):>+12.4e}{float(chi2):>+13.4e}"  # float64-ok: display-only print
+                  f"{float(d2):>+13.4e}{f(ra)}{f(rb)}{f(rab)}{sl}  {reg}{mark}")  # float64-ok: display-only print
 
         results[name] = {
             "n_blocks": len(rows),

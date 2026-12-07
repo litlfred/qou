@@ -30,10 +30,11 @@ $\Sigma^{*0}\ (uds)$ at the centre:
 Each decuplet state is a Borromean baryon: three quark-unknots joined
 by the Borromean link $\mathcal{B}_3$.  The symmetric partition
 $\lambda = (3)$ corresponds to the Hecke symmetrizer
-$e_{(3)} = \sum_{\sigma \in S_3} T_\sigma$, which --- once normalized ---
+$e_{(3)} = \sum_{\sigma \in S_3} q^{\ell(\sigma)} T_\sigma$ (in the normalisation
+$(T_i - q)(T_i + q^{-1}) = 0$), which --- once normalized ---
 projects onto the subspace where all three strands are interchangeable.
 The normalization is not bookkeeping: $e_{(3)}$ satisfies
-$e_{(3)}^2 = c\, e_{(3)}$ with $c = \sum_{\sigma \in S_3} q^{\ell(\sigma)}$,
+$e_{(3)}^2 = c\, e_{(3)}$ with $c = \sum_{\sigma \in S_3} q^{2\ell(\sigma)} = (1 + q^2)(1 + q^2 + q^4)$,
 equal to $|S_3| = 6$ in the :refterm[classical limit]{#classical-limit-functor}, so $e_{(3)}$ is idempotent
 only after division by $c$ and the symmetric channel is identifiable with
 $\mathrm{Sym}^3$ only where $c$ is invertible.  In characteristic $2$ or
@@ -86,7 +87,9 @@ $w_{(3)} + 2\,w_{(2,1)} + w_{(1^3)} = 1$ ($10.6690 + 2 \times 8.2641 + 1
 
 **Conditional on $N = 3$.**
 As with all eightfold-way content, this derivation is conditional on
-the flavor fundamental being three-dimensional
+the rank-three object $W$ being three-dimensional (read as the colour
+triple since the 2026-12-05 owner ruling, so $\mathrm{Sym}^3 W$ counts colour
+monomials; the flavour triple is derived and approximate)
 ([Proposition](#prop:schur-weyl-eightfold)).  Realised on degree-$3$
 homogeneous polynomials, $\dim_K \mathrm{Sym}^3(W_3^*) = \binom{5}{3}
 = 10$ whereas $\dim_K \mathrm{Sym}^3(V_2^*) = \binom{4}{3} = 4$, so at

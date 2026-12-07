@@ -1,0 +1,27 @@
+=== Part A: candidate words vs forced criteria ===
+| word | strands | crossings | components (a) | link class (c) | SL2 tr word (d) | class | corpus role |
+|---|---|---|---|---|---|---|---|
+| G1 σ₀² ∈ B₂ | 2 | 2 | 2 | Hopf link T(2,2) | 2 (B₂, R^k) | parabolic | gluon (borromean-quark), meson π± (gg table) |
+| G1' σ₀² ∈ B₃ | 3 | 2 | 3 | Hopf ⊔ unknot (split) | 2 | parabolic | gluon record 'σ₀σ₀' (OR:123) |
+| G1'' σ₀²σ₁ ∈ B₃ | 3 | 3 | 2 | Hopf link (stabilisation of σ₀²) | 0 | elliptic | Markov-equivalent of G1 |
+| G2 L₊ = σ₀σ₁ | 3 | 2 | 1 | unknot (destabilises to 1 strand) | 1 | elliptic | gluon (particle-nf-table) |
+| G2 L₋ = σ₁σ₀ | 3 | 2 | 1 | unknot | 1 | elliptic | gluon (OR:123 record) |
+| G3 V = σ₀σ₁⁻¹ | 3 | 2 | 1 | unknot | 3 | hyperbolic | 'gluon unit' (hecke table) = photon term |
+| G4 σ₁ ∈ B₃ | 3 | 1 | 2 | 2-component unlink (split) | 2 | parabolic | gluon record (OR:123) |
+| G7 empty (no gluon) | 1 | 0 | 1 | unknot | — | — | model A |
+| M1 (σ₀σ₁)²σ₁σ₀ | 3 | 6 | 1 | T(2,5) knot (corpus, reduced Burau) | -3 | hyperbolic | def:categorical-meson |
+| M2 π± = σ₀^{±2} ∈ B₂ | 2 | 2 | 2 | Hopf link (±) | 2 (B₂, R^k) | parabolic | gg-hadron table |
+
+=== Part B: H4(q) at q = 2, the two 3-dimensional blocks ===
+  central z = L1+L2+L3+L4, eigenvalues (multiplicity = dim² of the block):
+    85/64  ×1
+    85/16  ×9
+    25/4  ×4
+    85/4  ×9
+    85  ×1
+  the two 9-multiplicity (3×3 = M₃) blocks: z-eigenvalues [85/16, 85/4]
+  ψ(T_s) = h − T_s satisfies the Hecke quadratic; ψ swaps the two M₃ idempotents: True
+    block z = 85/16: rank of right-mult by e = 9 (= 3·3)
+    block z = 85/4: rank of right-mult by e = 9 (= 3·3)
+    block z = 85/16: [eσ₀, eV] = 0 ? False
+    block z = 85/4: [eσ₀, eV] = 0 ? False

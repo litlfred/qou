@@ -14,7 +14,13 @@ export default chapter({
         "millennium-unification-table1-data",
         "qou-obstruction-millennium-specializations",
         "skein-filtration-trichotomy",
+        "open-problems-liouville-dichotomies",
       ],
+    }),
+    section({
+      title: "Primes, continued fractions, and triple symbols",
+      label: "sec:primes-continued-fraction-links",
+      blocks: ["q-redei-triple-symbol", "two-bridge-shell-volume", "continued-fraction-prime-claims"],
     }),
   ],
 });

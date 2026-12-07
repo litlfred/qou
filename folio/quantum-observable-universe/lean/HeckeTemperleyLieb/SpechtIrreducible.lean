@@ -114,9 +114,9 @@ qou-rc7b on the build-closure gap.
 | Module | What it supplies |
 |---|---|
 | `QOU.BraidKnot.SpechtBaseChange` | polytabloid integrality; `ℚ`-relations survive base change |
-| `QOU.MathlibExt.RankMinor` | independent rows ⇒ some maximal minor is nonzero |
-| `QOU.MathlibExt.CauchyBinet` | that minor ⇒ `det (N Nᵀ) ≠ 0` over any `CharZero` field |
-| `QOU.MathlibExt.GramNondegenerate` | invertible Gram ⇒ `W ⊓ Wᗮ = ⊥` |
+| `RankMinor` | independent rows ⇒ some maximal minor is nonzero |
+| `CauchyBinet` | that minor ⇒ `det (N Nᵀ) ≠ 0` over any `CharZero` field |
+| `GramNondegenerate` | invertible Gram ⇒ `W ⊓ Wᗮ = ⊥` |
 
 The last three are Mathlib gaps, stated and proved generically; none mentions
 Specht modules.
@@ -127,6 +127,14 @@ Specht modules.
 - [sagan2001] Sagan, *The Symmetric Group*, §2.4 — irreducibility of `S^μ` and the
   bilinear form.
 -/
+
+/- Prefer the instances that do not use Zorn's lemma (bean `qou-wb99`): `K` is free and finite
+over itself by `Module.Free.self` / `Module.Finite.self`, and a module over a division ring has
+no zero smul divisors by `GroupWithZero.toNoZeroSMulDivisors`. Otherwise instance search can
+reach these through `Module.Free.of_divisionRing` or `Module.instFiniteDimensionalOfIsReflexive`,
+which choose a basis by Zorn's lemma. -/
+attribute [local instance high] Module.Free.self Module.Finite.self
+  GroupWithZero.toNoZeroSMulDivisors
 
 open QOU.BraidKnot.Specht
 open scoped BigOperators
@@ -1156,21 +1164,21 @@ theorem specht_form_nondegenerate {k : Type} [Field k] [CharZero k] (μ : YoungD
     refine hind.map' _ (LinearMap.ker_eq_bot.mpr ?_)
     exact (Finsupp.linearEquivFunOnFinite ℚ ℚ (Specht.Tabloid μ)).injective
   -- 3. + 4. the Gram matrix of the family is `N Nᵀ`, and its determinant is nonzero
-  have hgram : QOU.MathlibExt.GramNondegenerate.gramMatrix (bilinM (k := k) μ)
+  have hgram : GramNondegenerate.gramMatrix (bilinM (k := k) μ)
         (fun i : b => polytabloid (k := k) (i : Specht.Tableau μ))
       = (Mz.map (Int.cast : ℤ → k)) * Matrix.transpose (Mz.map (Int.cast : ℤ → k)) := by
     ext i j
-    rw [Matrix.mul_apply, QOU.MathlibExt.GramNondegenerate.gramMatrix_apply, bilinM_apply,
+    rw [Matrix.mul_apply, GramNondegenerate.gramMatrix_apply, bilinM_apply,
       Finsupp.sum_fintype _ _ (by simp)]
     refine Finset.sum_congr rfl (fun d _ => ?_)
     simp only [hMz, Matrix.map_apply, Matrix.transpose_apply, SpechtBaseChange.coordMatrix,
       ← SpechtBaseChange.polytabloid_apply_eq_intCast]
-  have hdet : (QOU.MathlibExt.GramNondegenerate.gramMatrix (bilinM (k := k) μ)
+  have hdet : (GramNondegenerate.gramMatrix (bilinM (k := k) μ)
       (fun i : b => polytabloid (k := k) (i : Specht.Tableau μ))).det ≠ 0 := by
     rw [hgram]
-    exact QOU.MathlibExt.RankMinor.det_gram_map_ne_zero_of_linearIndependent' (k := k) Mz hrows
+    exact RankMinor.det_gram_map_ne_zero_of_linearIndependent' (k := k) Mz hrows
   -- 5. invertible Gram ⇒ the radical is trivial
-  exact QOU.MathlibExt.GramNondegenerate.inf_orthogonalBilin_eq_bot _ _ _ hspan hdet
+  exact GramNondegenerate.inf_orthogonalBilin_eq_bot _ _ _ hspan hdet
 
 /-! ### 4.4-bis. The orthogonal decomposition `M^μ = S^μ ⊕ (S^μ)ᗮ`
 

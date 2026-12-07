@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/prop-mass-identity-unique",
-    "papers/quantum-observable-universe/blocks/thm-knot-mass-formula-unified",
+    "papers/quantum-observable-universe/blocks/conj-knot-mass-formula-unified",
     "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
     "papers/quantum-observable-universe/blocks/prop-borromean-markov-trace-closed-form"
   ],

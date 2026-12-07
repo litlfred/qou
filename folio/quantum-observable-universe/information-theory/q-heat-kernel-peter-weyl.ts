@@ -10,7 +10,7 @@ export default proposition({
   lean: { ref: "qou:QOU.qHeatKernelPeterWeyl",
     validation: "not_checked",
   },
-  uses: [
+  uses: ["def:q-step", 
     "def:categorical-fourier",
     "prop:q-gaussian-solves-q-heat",
   ],

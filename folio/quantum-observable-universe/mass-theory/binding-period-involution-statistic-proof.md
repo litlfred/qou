@@ -1,3 +1,12 @@
+The identity rests on one observation: each balanced quantum dimension is,
+up to an explicit power of $q$, Stanley's fake degree evaluated at $q^2$.
+The fake degree is the major-index generating function of standard Young
+tableaux, and RSK matches tableaux with involutions while preserving
+descents. Summing over shapes turns the dimension sum into the involution
+statistic. Since every fake degree has non-negative coefficients, the
+degree of the sum is read off from the extreme shape, which reduces to a
+minimum of total hook length.
+
 Write $b(\lambda) = \sum_{i \geq 1} (i-1)\lambda_i$, so that
 $\mathrm{content}(\lambda) = b(\lambda') - b(\lambda)$ with $\lambda'$ the
 conjugate partition, and let
@@ -5,9 +14,17 @@ $[k]_q = 1 + q + \cdots + q^{k-1}$ denote the unbalanced quantum integer and
 $\tilde f^{\lambda}(q) = q^{b(\lambda)} [n]_q! / \prod_{c \in \lambda} [h(c)]_q$
 the fake degree of $\lambda \vdash n$ \cite{stanley1999}.
 
-**Step 1 (balanced twist).** From
-$[k] = (q^k - q^{-k})/(q - q^{-1}) = q^{-(k-1)}[k]_{q^2}$ and the hook-length
-identity $\sum_{c \in \lambda} h(c) = b(\lambda) + b(\lambda') + n$,
+**Step 1 (balanced twist).** Each balanced integer is an unbalanced one in
+$q^2$ shifted to be symmetric about zero:
+$[k] = (q^k - q^{-k})/(q - q^{-1}) = q^{-(k-1)}[k]_{q^2}$. Applying this to
+every factor of $\dim_q^{\mathrm{bal}}(\lambda)$, the numerator contributes
+$q^{-\sum_k (k-1)} = q^{-n(n-1)/2}$ and the denominator
+$q^{+\sum_c (h(c)-1)}$. By the hook-length identity
+$\sum_{c \in \lambda} h(c) = b(\lambda) + b(\lambda') + n$ the latter is
+$q^{b(\lambda) + b(\lambda')}$; splitting it as
+$q^{2b(\lambda)} \cdot q^{b(\lambda') - b(\lambda)}$, the first factor is exactly
+the prefactor of the fake degree at $q^2$ and the second is
+$q^{\mathrm{content}(\lambda)}$:
 
 $$
 \dim_q^{\mathrm{bal}}(\lambda)
@@ -16,11 +33,13 @@ $$
 = q^{\,\mathrm{content}(\lambda) - n(n-1)/2}\; \tilde f^{\lambda}(q^2).
 $$
 
-**Step 2 (q-hook-maj).** Stanley's formula gives, for every $\lambda \vdash n$,
+**Step 2 (q-hook-maj).** The fake degree has a combinatorial meaning.
+Stanley's formula gives, for every $\lambda \vdash n$,
 $\sum_{T \in \mathrm{SYT}(\lambda)} q^{\mathrm{maj}(T)} = \tilde f^{\lambda}(q)$
 \cite{stanley1999}.
 
-**Step 3 (descent preservation on involutions).** RSK restricts to a
+**Step 3 (descent preservation on involutions).** It remains to move the
+major index from tableaux to involutions. RSK restricts to a
 bijection $w \mapsto P(w)$ from the involutions of RSK shape $\lambda$ onto
 $\mathrm{SYT}(\lambda)$, and $\mathrm{Des}(w) = \mathrm{Des}(P(w))$
 (Schützenberger) \cite{sagan2001}; hence $\mathrm{maj}(w) = \mathrm{maj}(P(w))$ and

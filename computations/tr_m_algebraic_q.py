@@ -112,7 +112,8 @@ def build_atom_symbolic_q(Z: int, N: int, q=None, *, include_inter: bool = True,
     by concatenating them has the same defect by construction; the mechanical
     detector is `audits/intra_ordering_structural_assembly_audit.py`.
     """
-    from q_parameter import HA as _h_num
+    import mpmath as _mp
+    from q_parameter import HA_MP as _h_mp
     from hecke_symbolic import SymbolicHeckeDivision, SymbolicHeckeElement
     from pyhecke.atom import nucleon_word_letters
 
@@ -123,14 +124,14 @@ def build_atom_symbolic_q(Z: int, N: int, q=None, *, include_inter: bool = True,
         q = sp.Symbol("q", positive=True)
     h = q - 1 / q
     delta = flavor_split_leading_sym(q)
-    h_num = float(_h_num)
 
-    def _intra_d(dn: float):
-        if abs(dn) < 1e-9:
+    def _intra_d(dn):
+        dn_mp = dn if isinstance(dn, _mp.mpf) else _mp.mpf(str(dn))
+        if abs(dn_mp) < _mp.mpf("1e-9"):
             return sp.Integer(0)
-        if abs(dn + h_num) < 1e-5:
+        if abs(dn_mp + _h_mp) < _mp.mpf("1e-5"):
             return -h
-        if abs(dn + h_num / 2) < 1e-5:
+        if abs(dn_mp + _h_mp / 2) < _mp.mpf("1e-5"):
             return -h / 2
         raise ValueError(f"unmapped intra crossing d={dn} (not in 0,−h/2,−h)")
 
@@ -140,7 +141,7 @@ def build_atom_symbolic_q(Z: int, N: int, q=None, *, include_inter: bool = True,
     for k, nuc in enumerate(ordering):
         quarks = ["u", "u", "d"] if nuc == "p" else ["u", "d", "d"]
         for _c, d, off in nucleon_word_letters(quarks, intra_order=intra_order):
-            factors.append((_intra_d(float(d)), 3 * k + off))
+            factors.append((_intra_d(d), 3 * k + off))
         if include_inter and k < A - 1:
             nxt = ordering[k + 1]
             if nuc == "p" and nxt == "p":
@@ -183,7 +184,6 @@ def main() -> int:
                     help="also cross-check ³He (n=9, slower symbolic trace)")
     args = ap.parse_args()
 
-    from q_parameter import Q as Q0
     from tr_m_atom_via_transfer import tr_m_atom_zn
     try:
         from witness_base import WitnessBuilder
@@ -211,7 +211,7 @@ def main() -> int:
     atoms = [("D", 1, 1), ("T", 1, 2)] + ([("3He", 2, 1)] if args.full else [])
 
     rows = []
-    print(f"algebraic tr_M(q) ∈ ℚ(q)  — q₀ cross-check vs transfer  (q₀={float(q0):.6f})")
+    print(f"algebraic tr_M(q) ∈ ℚ(q)  — q₀ cross-check vs transfer  (q₀={float(q0):.6f})")  # float64-ok: display-only print
     print(f"  intra-nucleon ordering frame: {frame}")
     for nm, Z, N in atoms:
         ta_q = tr_M_algebraic(Z, N, q, include_inter=True)
@@ -226,8 +226,8 @@ def main() -> int:
                      "abs_diff_atom": fmt(d_atom), "abs_diff_free": fmt(d_free)})
         diffs_atom_free = (d_atom, d_free)
         rows[-1]["_d"] = diffs_atom_free
-        print(f"  {nm:>4}: tr_atom {float(ta0):.9f} vs {float(ta_ref):.9f} (Δ={mp.nstr(d_atom, 3)})  "
-              f"tr_free {float(tf0):.9f} vs {float(tf_ref):.9f} (Δ={mp.nstr(d_free, 3)})")
+        print(f"  {nm:>4}: tr_atom {float(ta0):.9f} vs {float(ta_ref):.9f} (Δ={mp.nstr(d_atom, 3)})  "  # float64-ok: display-only print
+              f"tr_free {float(tf0):.9f} vs {float(tf_ref):.9f} (Δ={mp.nstr(d_free, 3)})")  # float64-ok: display-only print
 
     # δ symbolic matches the production helper at q0
     from _li_2_q_util import flavor_split_leading
@@ -247,8 +247,8 @@ def main() -> int:
                                    intra_order="grouped"))
     _ta_ref = mp.mpf(rows[0]["tr_atom_transfer"])
     grouped_gap = abs(g_atom - _ta_ref)
-    print(f"  falsification: grouped {atoms[0][0]} tr_atom {float(g_atom):.9f} "
-          f"vs transfer {float(_ta_ref):.9f} (Δ={mp.nstr(grouped_gap, 3)}, must be ≫ 0)")
+    print(f"  falsification: grouped {atoms[0][0]} tr_atom {float(g_atom):.9f} "  # float64-ok: display-only print
+          f"vs transfer {float(_ta_ref):.9f} (Δ={mp.nstr(grouped_gap, 3)}, must be ≫ 0)")  # float64-ok: display-only print
 
     if WitnessBuilder is not None:
         w = WitnessBuilder("tr-m-algebraic-q", engine="sympy")

@@ -78,8 +78,8 @@ end Trace
 
 section Braiding
 
-variable {K : Type*} [Field K] {δ ε A : K} (T : MarkovTower δ ε) (hA : A ≠ 0)
-  (hδ : δ = A ^ 2 + A⁻¹ ^ 2)
+variable {K : Type*} [Field K] {δ ε A : K} (T : MarkovTower δ ε) (hA : IsUnit A)
+  (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
 
 variable (A) in
 /-- The crossing `σᵢ` in the quotient. -/

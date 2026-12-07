@@ -19,7 +19,7 @@ export default conjecture({
   uses: [
     "def:borromean-baryon",
     "def:typed-crossing-operator",
-    "prop:graded-hecke-energy-truncation-bound",
+    "conj:graded-hecke-energy-truncation-bound",
   ],
   cites: [
     "thurston1978",

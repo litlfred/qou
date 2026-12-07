@@ -1,8 +1,8 @@
 {
   "engine": "python+numpy+scipy+sympy",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-28T02:21:04.721361+00:00",
-  "commitSha": "1f0c01b3cefcaa3bb1e23201747048648c0da8dc",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-02T20:28:06.071654+00:00",
+  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "assertions": [
     {
       "name": "hoefsmit_chi_finite_per_block_for_n3",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 21,
   "computation": "qbeta-hoefsmit-tbeta-matrix-build-probe",
   "scriptFile": "qbeta_hoefsmit_tbeta_matrix_build_probe.py",
-  "scriptHash": "dfdec750b0ae",
-  "scriptCommitSha": "c4888b0e524235b23cdb51520a0887669e8a7554",
+  "scriptHash": "c7ddb6ed7184",
+  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "a22b08f9db48ed97"
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
@@ -70,20 +70,20 @@
         "lambda": [
           3
         ],
-        "dim_q": "0.9999999999999997357809734",
+        "dim_q": "1.0",
         "chi_identity": "1.0",
-        "chi_hopf": "1.2320524541667646",
-        "chi_electron_trefoil": "1.3675518369513862"
+        "chi_hopf": "1.232052454166763931269805",
+        "chi_electron_trefoil": "1.367551836951385187966724"
       },
       {
         "lambda": [
           2,
           1
         ],
-        "dim_q": "2.010896866707121768435279",
+        "dim_q": "2.010896866707122299752492",
         "chi_identity": "2.0",
-        "chi_hopf": "-1.0000000000000002",
-        "chi_electron_trefoil": "1.1102230246251565e-16"
+        "chi_hopf": "-1.0",
+        "chi_electron_trefoil": "-7.121675809319849060604932e-66"
       },
       {
         "lambda": [
@@ -91,13 +91,13 @@
           1,
           1
         ],
-        "dim_q": "0.9999999999999997357809734",
+        "dim_q": "1.0",
         "chi_identity": "1.0",
-        "chi_hopf": "0.8116537543657586",
-        "chi_electron_trefoil": "-0.7312337075494344"
+        "chi_hopf": "0.8116537543657580581322148",
+        "chi_electron_trefoil": "-0.7312337075494336740413528"
       }
     ],
-    "q_0_numeric": "1.1099785827513808075916690956107688798744991218735787360728142402",
+    "q_0_numeric": "1.1099785827513808075916690956107688798744991218736",
     "stage_a_status": "computed only — per-block χ at q_0 (canonical Δ(net) absent/null in upstream witness; recombination check deferred to when canonical values are populated)",
     "stage_b_next": "build per-block operator T_β,λ via Hoefsmit + confinement SDP; read N=k correction levels off the matrix expansion in b(q)·ℏ_q² scaling; extract c_4..c_8 as the N=k operator-trace components."
   },

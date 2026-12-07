@@ -2,6 +2,8 @@
 name: qou-subagents
 description: "The five subagents under .claude/agents/ with project memory, what each remembers, and how a session hands them context."
 roles: [collaborator]
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # QOU subagents with persistent memory

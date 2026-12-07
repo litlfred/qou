@@ -90,7 +90,10 @@ def main() -> int:
     d_table = mp.mpf(by[(0, 1)]["m_symbolic_MeV"]) - mp.mpf(by[(1, 0)]["m_symbolic_MeV"])
     m_p = mp.mpf(by[(1, 0)]["m_symbolic_MeV"])
     m_n = mp.mpf(by[(0, 1)]["m_symbolic_MeV"])
+    # The table keeps the twist in its own columns (B_twist_MeV, m_ruled_em_twist_MeV);
+    # m_ruled_em_MeV stays EM-only, so the no-twist reproduction check below still applies.
     twist_in_table = any("B_twist_MeV" in r for r in rows)
+    twist_in_em_column = False
 
     def tt(z, n):
         t = mp.mpf(abs(n - z)) / 2
@@ -115,7 +118,7 @@ def main() -> int:
     worst = mp.mpf(0)
     n_cmp = 0
     for (z, n), r in by.items():
-        if r.get("m_ruled_em_MeV") and z + n >= 2 and not twist_in_table:
+        if r.get("m_ruled_em_MeV") and z + n >= 2 and not twist_in_em_column:
             # witness prints 6 decimals; m_p, m_n rounding scales with A
             worst = max(worst, abs(M(z, n, twist=False) - mp.mpf(r["m_ruled_em_MeV"])) / (z + n + 1))
             n_cmp += 1

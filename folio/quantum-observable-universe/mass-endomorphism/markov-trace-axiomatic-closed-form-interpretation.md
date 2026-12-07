@@ -4,7 +4,7 @@ The proof transcribes verbatim to any closed braid $K \in B_n$ whose word factor
 
 ## Categorical interpretation
 
-This proposition provides the direct categorical-mass anchor for the proton. The formula $\mathrm{tr}_M(\sigma_1^7\sigma_2^4)(q)$ evaluates the Frobenius integral on $H_3(q)$ applied to the canonical atomic-braid representative of the proton's GB-filtration normal form ([Atomic mass as Markov trace of the Gröbner–Shirshov normal form](#prop:atomic-mass-gb-nf)). The axiomatic derivation makes the construction independent of any representation-theoretic parameterisation.
+This proposition provides the direct categorical-mass anchor for the proton. The formula $\mathrm{tr}_M(\sigma_1^7\sigma_2^4)(q)$ evaluates the Frobenius integral on $H_3(q)$ applied to the canonical atomic-braid representative of the proton's GB-filtration normal form ([Atomic mass as Markov trace of the Gröbner–Shirshov normal form](#def:atomic-mass-gb-nf)). The axiomatic derivation makes the construction independent of any representation-theoretic parameterisation.
 
 The contrast with the q-Plancherel-measure trace closed form is strict. The q-Plancherel-measure trace behaves anti-self-reciprocally under $q \leftrightarrow 1/q$ ([Antipode-induced polynomial symmetry $q^{20} p(1/q) = -p(q)$ of the proton Markov trace closed form](#prop:markov-trace-antipode-polynomial-symmetry)). This Markov-trace closed form does not. The two traces constitute genuinely different categorical objects. Both expand as finite linear combinations of irreducible characters, but they carry different weights ($w_\lambda$ Plancherel vs $y_\lambda$ Jones-Markov).
 
@@ -18,7 +18,7 @@ $$
 
 The closed form is an identity in $\mathbb{Q}(q)$, so the only approximation in this line is the decimal evaluation of $q_0$. The seminormal route, with Hoefsmit representations and the Markov weights $y_\lambda$ solved from the same three axioms, reproduces this value to fourteen digits; that is the precision floor of the comparison, not a bound on the agreement.
 
-**Comparison with measurement.** This is the only point where the block meets data. Dividing the CODATA ratio $m_p/m_e \approx 1836.15$ by the trace gives
+**Comparison with measurement.** This is the only point where the block meets data. Dividing the CODATA \cite{codata2022} ratio $m_p/m_e \approx 1836.15$ by the trace gives
 
 $$
   \rho_p^{\mathrm{CODATA}}

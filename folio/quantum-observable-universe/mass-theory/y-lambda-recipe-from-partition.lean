@@ -90,6 +90,7 @@
 -/
 
 import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Data.List.Basic
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Data.List.Sort
@@ -97,6 +98,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import BraidKnotOctonion.IdentityIContentDecomposition
 import HeckeTemperleyLieb.YoungDiagramCells
+import BraidKnotOctonion.PartitionsOfBridge
 
 namespace QOU.BraidsAndKnots
 
@@ -295,60 +297,107 @@ noncomputable def jonesMarkovTagged {R : Type u} [Field R]
       MarkovTraceConvention.wenzlSchur :=
   rfl
 
-/-- **External axiom (Wenzl 1988):** y_λ recipe matches the canonical
-    Jones-Markov coefficient via Macdonald hook telescope. -/
+/-- **Wenzl recipe specification (named hypothesis class).**
+
+    The y_λ recipe matches the canonical Jones–Markov coefficient on
+    genuine partitions (Wenzl 1988, Invent. Math. 92, via the Macdonald
+    hook telescope, see `macdonald-hook-telescope.lean`).  This was a
+    global `axiom`; it is now a class field, so `y_lambda_recipe_correct`
+    states the assumption in its signature (strangler bean `qou-i6cn`).
+    No instance is declared; no numbers depend on it. -/
 -- Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors," Invent. Math. 92 (1988). Verified-clean — see folio/bib-qa-verifications.json
-axiom y_lambda_recipe_correct_axiom :
-    ∀ {R : Type u} [Field R] (q : R) (lam : List ℕ),
+class WenzlRecipeSpec (R : Type u) [Field R] : Prop where
+  y_lambda_recipe_correct_axiom :
+    ∀ (q : R) (lam : List ℕ),
       (∀ p ∈ lam, 0 < p) → List.Sorted (· ≥ ·) lam →
       JonesMarkovCoefficient q lam = yLambdaRecipe lam q
 
-theorem y_lambda_recipe_correct {R : Type u} [Field R]
+theorem y_lambda_recipe_correct {R : Type u} [Field R] [WenzlRecipeSpec R]
     (q : R) (lam : List ℕ)
     (_hpos : ∀ p ∈ lam, 0 < p)
     (_hnonincr : List.Sorted (· ≥ ·) lam) :
     JonesMarkovCoefficient q lam = yLambdaRecipe lam q :=
-  y_lambda_recipe_correct_axiom q lam _hpos _hnonincr
+  WenzlRecipeSpec.y_lambda_recipe_correct_axiom q lam _hpos _hnonincr
 
-/-- **External axiom (Wenzl 1988):** Plancherel completeness
-    `Σ_λ⊢n d_λ · y_λ(q) = 1`. -/
+/-- `Z_n` is the sum `Σ_{µ ⊢ n} d_µ · s_µ` written as a list sum. -/
+theorem partitionFunctionZ_eq_sum {R : Type u} [Field R] (n : ℕ) (q : R) :
+    partitionFunctionZ n q =
+      ((partitionsOf n).map (fun mu => (hookDim mu : R) * schurPrincipal mu q)).sum := by
+  unfold partitionFunctionZ
+  induction partitionsOf n with
+  | nil => simp
+  | cons mu t ih => simp [List.foldr_cons, ih, add_comm]
+
+/-- **Plancherel completeness of the recipe**: `Σ_{λ ⊢ n} d_λ · y_λ(q) = 1`, summed over
+    the genuine partitions of `n` (`partitionsOf n`: weakly decreasing positive lists
+    summing to `n`), wherever `Z_n(q) ≠ 0`.
+
+    Proved from the definitions: `y_λ = s_λ / Z_n` and `Z_n = Σ_µ d_µ s_µ`, so the sum is
+    `Z_n / Z_n`. Until 2026-12-07 this was `plancherel_via_recipe_axiom`, whose
+    hypothesis asked a finite duplicate-free list to contain every list summing to `n`,
+    including the infinitely many with trailing zeros, so it could never be met (owner
+    card 2026-12-07, "Restate on real definitions"; bean qou-zfhp). Under the recipe
+    the identity is the normalisation itself; that `y_λ` is the Jones–Markov
+    coefficient is the separate hypothesis `WenzlRecipeSpec`. -/
 -- Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors," Invent. Math. 92 (1988). Verified-clean — see folio/bib-qa-verifications.json
-axiom plancherel_via_recipe_axiom :
-    ∀ {R : Type u} [Field R] (q : R) (n : ℕ)
-      (parts : List (List ℕ)),
-      (∀ lam : List ℕ, lam.foldr (· + ·) 0 = n → lam ∈ parts) →
-      parts.Nodup →
-      (parts.map (fun lam => (hookDim lam : R) * yLambdaRecipe lam q)).sum
-        = (1 : R)
-
-/-- **Plancherel completeness**: Σ_λ⊢n d_λ · y_λ(q) = 1 for every n. -/
 theorem plancherel_via_recipe {R : Type u} [Field R]
-    (q : R) (n : ℕ)
-    (parts : List (List ℕ))
-    (_parts_complete : ∀ lam : List ℕ,
-      lam.foldr (· + ·) 0 = n → lam ∈ parts)
-    (_parts_nodup : parts.Nodup) :
-    (parts.map
-      (fun lam => (hookDim lam : R) * yLambdaRecipe lam q)).sum
-        = (1 : R) :=
-  plancherel_via_recipe_axiom q n parts _parts_complete _parts_nodup
+    (q : R) (n : ℕ) (hZ : partitionFunctionZ n q ≠ 0) :
+    ((partitionsOf n).map
+      (fun lam => (hookDim lam : R) * yLambdaRecipe lam q)).sum = (1 : R) := by
+  have hrw : ∀ lam ∈ partitionsOf n,
+      (hookDim lam : R) * yLambdaRecipe lam q =
+        (hookDim lam : R) * schurPrincipal lam q * (partitionFunctionZ n q)⁻¹ := by
+    intro lam hlam
+    have hsum : lam.foldr (· + ·) 0 = n := by
+      rw [← List.sum_eq_foldr]
+      exact (QOU.Mathlib.PartitionsOfBridge.mem_partitionsOf.mp hlam).2.2
+    rw [yLambdaRecipe, hsum, div_eq_mul_inv, mul_assoc]
+  rw [List.map_congr_left hrw, List.sum_map_mul_right, ← partitionFunctionZ_eq_sum,
+    mul_inv_cancel₀ hZ]
 
-/-- **Cyclotomic factorisation**: the recipe output factors as
-    P_λ(v) / D_n(v) where D_n is a pure product of cyclotomic
-    polynomials Φ_d(v). -/
-opaque YLambdaRecipeCyclotomicFactor : Prop
+/-- The **cyclotomic denominator** of `y_λ`:
+    `D_λ(q) = (1 + q²)^n · ∏_{(i,j) ∈ λ} (1 − q^{2 h(i,j)})`, with `n = |λ|`.
+    Every factor is, up to sign, a product of cyclotomic polynomials `Φ_d(q)`:
+    `1 + q² = Φ₄(q)` and `1 − q^{2h} = −∏_{d ∣ 2h} Φ_d(q)`. -/
+noncomputable def yLambdaCyclotomicDenominator {R : Type u} [Field R]
+    (lam : List ℕ) (q : R) : R :=
+  (1 + q ^ 2) ^ (lam.foldr (· + ·) 0) *
+    (lam.zip (List.range lam.length)).foldr
+      (fun (p : ℕ × ℕ) acc =>
+        acc * (List.range p.1).foldr
+          (fun j inner => inner * (1 - q ^ (2 * cellHook lam p.2 j))) 1) 1
 
-/-- **External axiom (Wenzl 1988):** cyclotomic factorisation of the
-    y_λ recipe denominator. -/
+/-- **Cyclotomic factorisation of the recipe (named hypothesis class).** For every
+    genuine partition `λ` there is an integer polynomial `P_λ` with
+    `y_λ(q) · D_λ(q) = P_λ(q)` in every field, wherever the recipe's denominators are
+    nonzero. So the reduced denominator of `y_λ` divides `D_λ`, which is a product of
+    cyclotomic polynomials.
+
+    Until 2026-12-07 the conclusion was `opaque YLambdaRecipeCyclotomicFactor : Prop`,
+    asserted by `y_lambda_cyclotomic_via_recipe_axiom`. Neither said anything (owner
+    card 2026-12-07, "Restate on real definitions", with named classes as the fallback;
+    bean qou-zfhp). The statement is now real. It is a class and not yet a theorem,
+    because the proof needs the closed form `Z_n = [2]_{q²}^n = (1 + q²)^n`.
+    That closed form is `QOU.SchurWeyl.sum_dim_schurPrincipal`, stated for
+    `YoungDiagram` and a different `schurPrincipal`, and it still needs a bridge to
+    this file's list-based recipe. Exact rational-function checks for every
+    `λ ⊢ n ≤ 7` find the reduced denominator cyclotomic. -/
 -- Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors," Invent. Math. 92 (1988). Verified-clean — see folio/bib-qa-verifications.json
-axiom y_lambda_cyclotomic_via_recipe_axiom :
-    ∀ {R : Type u} [Field R] (q : R) (lam : List ℕ),
-      YLambdaRecipeCyclotomicFactor
+class YLambdaRecipeCyclotomicFactor : Prop where
+  factor : ∀ (n : ℕ), ∀ lam ∈ partitionsOf n, ∃ P : Polynomial ℤ,
+    ∀ {R : Type u} [Field R] (q : R), partitionFunctionZ n q ≠ 0 →
+      yLambdaCyclotomicDenominator lam q ≠ 0 →
+      yLambdaRecipe lam q * yLambdaCyclotomicDenominator lam q =
+        Polynomial.eval₂ (Int.castRingHom R) q P
 
-theorem y_lambda_cyclotomic_via_recipe {R : Type u} [Field R]
-    (q : R) (lam : List ℕ) :
-    YLambdaRecipeCyclotomicFactor :=
-  y_lambda_cyclotomic_via_recipe_axiom q lam
+theorem y_lambda_cyclotomic_via_recipe [h : YLambdaRecipeCyclotomicFactor.{u}]
+    (n : ℕ) (lam : List ℕ) (hlam : lam ∈ partitionsOf n) :
+    ∃ P : Polynomial ℤ,
+      ∀ {R : Type u} [Field R] (q : R), partitionFunctionZ n q ≠ 0 →
+        yLambdaCyclotomicDenominator lam q ≠ 0 →
+        yLambdaRecipe lam q * yLambdaCyclotomicDenominator lam q =
+          Polynomial.eval₂ (Int.castRingHom R) q P :=
+  h.factor n lam hlam
 
 /-! ## Worked example: n = 2 -/
 

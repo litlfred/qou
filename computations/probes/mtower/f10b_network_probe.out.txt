@@ -1,0 +1,38 @@
+q = 1.109978582751380807591669  h = 0.20906029879563931543  dps = 70
+
+== N1: ladder J (Jacobi matrix of the Haar measure), f = h ln det(1 + xJ/q) ==
+  a_0..3 = 0.551981855026205, 0.540177304077922, 0.517556856193685, 0.485926917063594
+  b_0..3 = 0.316390501280367, 0.27398763254296, 0.255132622472257, 0.235740406570643
+  x = 0.3: h ln det(1 + xJ/q) [60 rungs] = 0.28016134547642184993   f = 0.28016353524083985815   diff -2.19e-6
+  x = 1.0: h ln det(1 + xJ/q) [60 rungs] = 0.82304401538059323629   f = 0.8230513145803342989   diff -7.3e-6
+  x = 2.5: h ln det(1 + xJ/q) [60 rungs] = 1.700663290036455335   f = 1.700681537955528899   diff -1.82e-5
+  truncation convergence at x = 1 (Gauss-quadrature nodes of J_n -> spec J = {p^k}):
+    n = 15: diff -0.0812
+    n = 30: diff -0.00381
+    n = 45: diff -0.000167
+    n = 60: diff -7.3e-6
+  (J is bounded and the moment problem is determinate, so J = multiplication by zeta on L^2(mu)
+   and det(1 + xJ/q) = prod_k (1 + x q^-(2k+1)) exactly for the infinite ladder.)
+
+== N2: Kirchhoff form of the gauged ladder (off-diag -b_n, shunt s_n = a_n - b_{n-1} - b_n) ==
+  s_0..5 = 0.2355913537, -0.05020082975, -0.01156339882, -0.004946111979, -0.002703732772, -0.001759194217
+  negative shunts among first 59 nodes: 58 (first: [1, 2, 3, 4, 5])
+  closed forms checked: a_n, b_n^2 vs little q-Jacobi (a=b=1) recurrence below
+  max |a_n - (A_n + C_n)|, |b_n^2 - A_(n-1) C_n|, n < 10: 1.5e-82
+
+== N3: Kron rung at the input node vs the q-difference ==
+  x = 0.3: Z = 0.86370532959236535788 = H(1/(1+x zeta)) 0.86370532959236535788 (diff 2.34e-82)
+     Kron ratio det/det_(>=1) = 1/Z = 1.1578022801734479491;  q-difference det(1+xJ)/det(1+xpJ) = 1.2999971533119054216;  1+x = 1.3
+  x = 1.0: Z = 0.67350838301746724225 = H(1/(1+x zeta)) 0.67350838301746724225 (diff 1.83e-82)
+     Kron ratio det/det_(>=1) = 1/Z = 1.48476251404589465;  q-difference det(1+xJ)/det(1+xpJ) = 1.9999854016970782069;  1+x = 2.0
+  x = 2.5: Z = 0.47944846195717850465 = H(1/(1+x zeta)) 0.47944846195717850465 (diff 1.3e-82)
+     Kron ratio det/det_(>=1) = 1/Z = 2.085729915407078882;  q-difference det(1+xJ)/det(1+xpJ) = 3.4999361333393499748;  1+x = 3.5
+  -> 1/Z != 1+x: the q-difference step is NOT the Kron rung of this (connected) ladder.
+     It removes the top EIGENVALUE (a spectral Darboux/Christoffel step, the p-dilation
+     self-similarity of the Jackson measure), not the input NODE. Lean: kron_rung_forces_point_mass.
+
+== N4: #10498 ASEP R3/A9 reading ==
+  Xi(x) = prod_y (1 + x q^-(1+2y)) on sites y = 0,1,2,... (exclusion gas, energies y + 1/2).
+  Xi(qx)/Xi(x/q) = 2.0   1+x = 2.0
+  -> the q-difference = the gas on the half-line vs the same gas with site y = 0 removed
+     (fugacity rescaled by q^-2 = one-site shift); site 0 holds the factor (1+x).

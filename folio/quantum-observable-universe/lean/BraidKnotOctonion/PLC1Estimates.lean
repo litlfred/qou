@@ -51,22 +51,33 @@ theorem exists_pos_mul_le_norm_smul_sub {u w : F} (hu : u ≠ 0) (hw : w ≠ 0)
     rw [le_div_iff₀ (by positivity)]
     have := abs_real_inner_le_norm u w
     linarith [neg_abs_le p]
-  refine ⟨Real.sqrt ((1 - c) / 2), Real.sqrt_pos.mpr (by linarith), fun α β hα hβ => ?_⟩
+  set κ := (1 - c) / 2
+  have hκ0 : 0 < κ := by simp only [κ]; linarith
+  have hκ1 : κ ≤ 1 := by simp only [κ]; linarith
+  refine ⟨κ, hκ0, fun α β hα hβ => ?_⟩
   set X := α * a
   set Y := β * b
   have hX : 0 ≤ X := by positivity
   have hY : 0 ≤ Y := by positivity
   have hsq : ‖α • u - β • w‖ ^ 2 = X ^ 2 + Y ^ 2 - 2 * c * X * Y := by
-    rw [norm_sub_sq_real, norm_smul, norm_smul, real_inner_smul_left, real_inner_smul_right,
+    have hab : a * b ≠ 0 := mul_ne_zero ha.ne' hb.ne'
+    have hcx : c * (a * b) = p := div_mul_cancel₀ p hab
+    have h2c : 2 * c * X * Y = 2 * (α * (β * p)) :=
+      calc 2 * c * X * Y = 2 * α * β * (c * (a * b)) := by simp only [X, Y]; ring
+        _ = 2 * (α * (β * p)) := by rw [hcx]; ring
+    rw [h2c, norm_sub_sq_real, norm_smul, norm_smul, real_inner_smul_left, real_inner_smul_right,
       Real.norm_of_nonneg hα, Real.norm_of_nonneg hβ]
-    simp only [c, X, Y]
-    field_simp
+    simp only [X, Y, a, b, p]
     ring
-  have key : (1 - c) / 2 * (X + Y) ^ 2 ≤ ‖α • u - β • w‖ ^ 2 := by
-    rw [hsq]; nlinarith [sq_nonneg (X - Y)]
-  have := Real.sqrt_le_sqrt key
-  rwa [Real.sqrt_mul (by linarith), Real.sqrt_sq (by positivity),
-    Real.sqrt_sq (norm_nonneg _)] at this
+  have key : κ * (X + Y) ^ 2 ≤ ‖α • u - β • w‖ ^ 2 := by
+    rw [hsq]; simp only [κ]; nlinarith [sq_nonneg (X - Y)]
+  have hκsq : (κ * (X + Y)) ^ 2 ≤ ‖α • u - β • w‖ ^ 2 := by
+    have hκ2 : κ ^ 2 ≤ κ := by nlinarith
+    have hXY2 : 0 ≤ (X + Y) ^ 2 := sq_nonneg (X + Y)
+    nlinarith [mul_le_mul_of_nonneg_right hκ2 hXY2]
+  have hnnL : 0 ≤ κ * (X + Y) := by positivity
+  have hnnR : 0 ≤ ‖α • u - β • w‖ := norm_nonneg _
+  nlinarith [sq_nonneg (‖α • u - β • w‖ - κ * (X + Y))]
 
 end Angle
 

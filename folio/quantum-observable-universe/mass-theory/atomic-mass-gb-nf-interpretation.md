@@ -7,7 +7,7 @@ Each exposes different structure:
 |---|---|---|
 | **(GB-NF)** $\mathfrak{m} = m_e \cdot \rho_K \cdot \lvert\!\mathrm{tr}_M\!\bigl(\mathrm{NF}_{\mathrm{GS}}(\mathcal{B}_K)\bigr)\!\rvert$ | $m_e$, $\mathcal{B}_K$, $q_0$, $\rho_K$ | algebraic |
 | **(constituent)** $\mathfrak{m} = Z m_{\mathfrak{p}} + N m_{\mathfrak{n}} + Z m_e + \alpha \sum_i \ln\lvert\hat{V}_i^{\mathrm{full}}\rvert$ | $m_e$, $\mathcal{B}_K$, $q_0$, $m_\mu$ | $0.18\%$ mean error, $Z\!=\!1\!\dots\!20$, utilizing the exact muon-anchored Hecke energy |
-| **(muon-anchored)** $m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)$ | $m_e$, $q_0$, $m_\mu$ | Exact canonical derivation matching CODATA ([unified mass formula](#thm:knot-mass-formula-unified)) |
+| **(muon-anchored)** $m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)$ | $m_e$, $q_0$, $m_\mu$ | Exact canonical derivation matching CODATA \cite{codata2022} ([unified mass formula](#conj:knot-mass-formula-unified)) |
 
 The (GB-NF) form constitutes the abstract algebraic statement. The
 other two constitute concrete evaluations that fix $\rho_K$ via different
@@ -49,7 +49,7 @@ The (GB-NF) form makes the algebraic structure manifest: $\mathcal{B}_K$
 reduces to a unique normal form $\mathrm{NF}_{\mathrm{GS}}(\mathcal{B}_K)$ in
 $H_n(q_0)$, and its Markov trace is computable directly from braid
 data alone. The categorical-density derivation lives in
-[graded ρ_K expansion](#prop:rho-k-graded-expansion):
+[graded ρ_K expansion](#rem:rho-k-graded-expansion):
 
 $$
   m_e \cdot |\!\mathrm{tr}_M(\mathcal{B}_K)| \cdot \rho_K
@@ -60,7 +60,7 @@ $$
   \;+\; \dots
 $$
 
-**The LO piece is no longer an ansatz.** It constitutes the categorical
+**The LO piece is not an ansatz.** It constitutes the categorical
 consequence of \[Wenzl 1988] Markov multiplicativity for disjoint
 braids ($\mathrm{tr}_M(\mathcal{B}_p \otimes \mathcal{B}_n) = \mathrm{tr}_M(\mathcal{B}_p) \mathrm{tr}_M(\mathcal{B}_n)$,
 verified numerically to $3.2 \times 10^{-14}$)
@@ -80,7 +80,7 @@ with $\alpha = m_e \cdot 8G$ ([binding scale](#conj:binding-scale-catalan))
 takes $\rho_K$ to $0.18\%$ mean accuracy across $Z = 1..20$
 ([atomic braid mass](#sec:atomic-braid-mass-foundations)). The pair-gen and
 higher pieces require the proper Wedderburn-coupling structure
-(open work; see [graded ρ_K expansion](#prop:rho-k-graded-expansion)).
+(open work; see [graded ρ_K expansion](#rem:rho-k-graded-expansion)).
 
 **Mirror-pair check** (T and ${}^3\mathrm{He}$, both $A=3$, $n=9$
 strands): the categorical density factors $\rho_K(T) / \rho_K({}^3\mathrm{He}) = 1.9853$

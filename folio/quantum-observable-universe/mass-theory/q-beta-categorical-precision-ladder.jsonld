@@ -5,19 +5,20 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-q-beta-categorical-precision-ladder",
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prop:q-beta-categorical-precision-ladder",
-  "kind": "proposition",
+  "label": "rem:q-beta-categorical-precision-ladder",
+  "kind": "remark",
   "title": "$\\mathfrak{Q}_\\beta$ categorical-derivation precision ladder",
   "cites": [
     "references/jones1985",
     "references/wenzl1988",
     "references/kashiwara1990",
-    "references/hoefsmit1974"
+    "references/hoefsmit1974",
+    "references/codata2022"
   ],
   "tags": [
     "q-beta",

@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/def-information-speed-of-light",
     "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
-    "papers/quantum-observable-universe/blocks/def-contact-affine-chart"
+    "papers/quantum-observable-universe/blocks/def-contact-affine-chart",
+    "papers/quantum-observable-universe/blocks/prop-q-heat-kernel-peter-weyl"
   ],
   "tags": [
     "mass-energy",

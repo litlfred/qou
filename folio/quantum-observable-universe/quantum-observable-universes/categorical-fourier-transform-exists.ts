@@ -12,6 +12,8 @@ export default proposition({
   uses: [
     "def:categorical-fourier",
     "prop:categorical-laplace-exists",
+    "prop:categorical-coordinate-ring",
+    "conj:categorical-laplace-monoidal",
   ],
   proofs: ["prf:categorical-fourier-exists"],
   tags: ["existence", "fourier", "peter-weyl"],

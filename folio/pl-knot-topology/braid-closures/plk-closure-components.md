@@ -1,3 +1,0 @@
-The :refterm[geometric braid closure]{#geometric-braid-closure} of $w$ is a :refterm[polygonal link]{#polygonal-link}, and its components correspond to the cycles of the :refterm[strand permutation]{#strand-permutation} $\pi_w$.
-
-The proof decodes the crossing index, the strand position and the parameter from the coordinates of a point. The $x$-coordinate gives the slab or the closing rectangle, the closing rectangles at different levels are disjoint, and within a slab the heights of distinct strands differ except at a crossing, where the $z$-coordinates differ. So the half-open pieces of all components are jointly injective, and [the injectivity criterion](#prop:plk-link-of-piece-injective) applies.

@@ -1,0 +1,202 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-1602.00764v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "861a472e1d7c54fe342b368196f422aa8c9f1483a7f7b9dc74482bd3ea8f526f",
+  "file": "arxiv-1602.00764v1.pdf"
+ },
+ "provenance": {
+  "title": "INHOMOGENEOUS GENERALIZATION OF MULTISPECIES TOTALLY ASYMMETRIC ZERO RANGE PROCESS",
+  "authors": "ATSUO KUNIBA, SHOUYA MARUYAMA, AND MASATO OKADO",
+  "arxiv": {
+   "id": "1602.00764",
+   "version": "1",
+   "primary_class": "math-ph",
+   "stamp_date": "2 Feb 2016"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 10,
+  "by_kind": {
+   "example": 3,
+   "theorem": 2,
+   "lemma": 1,
+   "proposition": 1,
+   "corollary": 2,
+   "remark": 1
+  },
+  "formalization_candidates": 6
+ },
+ "candidates": [
+  {
+   "kind": "example",
+   "source_kind": "example",
+   "number": "2.1",
+   "name": null,
+   "statement": "We present the steady state in small sectors of 2-iTAZRP and 3-iTA ZRP in the",
+   "section_file": "sections/sec-003-22-steady-state.md",
+   "section_title": "Steady state",
+   "pages": "4-6",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "3.1",
+   "name": null,
+   "statement": "The steady state probability of the n-iTAZRP in basic sectors is given in the matrix",
+   "section_file": "sections/sec-004-3-matrix-product-formula.md",
+   "section_title": "Matrix product formula",
+   "pages": "6-10",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "proof we check basic properties of the formula.",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "3.2",
+   "name": null,
+   "statement": "The quantity (w2 \u00b7 \u00b7 \u00b7 wn)\u22121Tr",
+   "section_file": "sections/sec-004-3-matrix-product-formula.md",
+   "section_title": "Matrix product formula",
+   "pages": "6-10",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof. From (3.3) the trace Tr ( X\u03c31 \u00b7 \u00b7 \u00b7 X\u03c3L ) is expanded as \u2211 TrF ( A(2) \u00b5(1) 1 ,\u00b5(2) 1 \u00b7 \u00b7 \u00b7A(2) \u00b5(1) L ,\u00b5(2) L ) \u00b7 \u00b7 \u00b7 TrF \u2297n\u22121 ( A(n) \u00b5(n\u22121) 1 ,\u03c31 \u00b7 \u00b7 \u00b7A(n) \u00b5(n\u22121) L ,\u03c3L ) , (3.5) where the sums extend over \u00b5(a) i \u2208 (Z\u22650)a for each (",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "3.3",
+   "name": "Generalized hat relation",
+   "statement": "Let n \u2265 2. For any \u03b1, \u03b2 \u2208 (Z\u22650)n and \u00b5, \u03bd \u2208",
+   "section_file": "sections/sec-004-3-matrix-product-formula.md",
+   "section_title": "Matrix product formula",
+   "pages": "6-10",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof of Theorem 3.1 . In view of (2.8) we are to show the \ufb01rst line of the following for any \u03c3 = (\u03c31, . . . , \u03c3L) \u2208 S(m1, . . . , mn): 0 = \u2211 i\u2208ZL \u2211 \u03c3\u2032 i,\u03c3\u2032 i+1 h\u03c3i,\u03c3i+1 \u03c3\u2032 i,\u03c3\u2032 i+1 Tr ( X\u03c31 \u00b7 \u00b7 \u00b7 X\u03c3\u2032 i X\u03c3\u2032 i+1 \u00b7 \u00b7 \u00b7 X\u03c3L ) = \u2211 \u00b5 \u2208S(m) Tr(X ",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "corollary",
+   "source_kind": "corollary",
+   "number": "3.4",
+   "name": null,
+   "statement": "The steady state probabilities P(\u03c31, . . . , \u03c3L) of the n-iTAZRP in the basic sector",
+   "section_file": "sections/sec-004-3-matrix-product-formula.md",
+   "section_title": "Matrix product formula",
+   "pages": "6-10",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "corollary",
+   "source_kind": "corollary",
+   "number": "3.4",
+   "name": null,
+   "statement": "is a recursion relation between the polynomials P \u2208 Z[w1, . . . , wn] and P \u2208",
+   "section_file": "sections/sec-004-3-matrix-product-formula.md",
+   "section_title": "Matrix product formula",
+   "pages": "6-10",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "example",
+   "source_kind": "example",
+   "number": "3.6",
+   "name": null,
+   "statement": "Let us con\ufb01rm P(\u2205, 123) = ( w1 + w2)(w1 + w2 + w3), which is contained in the",
+   "section_file": "sections/sec-004-3-matrix-product-formula.md",
+   "section_title": "Matrix product formula",
+   "pages": "6-10",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "4.1",
+   "name": null,
+   "statement": "The steady state probability in Theorem 3.1 in the sector S(m) is expressed as",
+   "section_file": "sections/sec-006-41-combinatorial-formula.md",
+   "section_title": "Combinatorial formula",
+   "pages": "10-14",
+   "evidence_location": "both",
+   "external_refs": [
+    {
+     "marker": "[16]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": "proof will be given after Remark 4.2. 5 The convention of labeling the particle species here is oppo site from [16] causing many changes. INHOMOGENEOUS TAZRP 11 4.2. Construction of the maps \u03c0 and W . The map \u03c0 has been constructed in [16, ",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "4.2",
+   "name": null,
+   "statement": "(i) Step 1 is a part of the algorithm for the combinatorial R for Uq( \u02c6slL) known as the NY-rule",
+   "section_file": "sections/sec-006-41-combinatorial-formula.md",
+   "section_title": "Combinatorial formula",
+   "pages": "10-14",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof of Theorem 4.1 . The claim is actually the combinatorial interpretation of the matrix product formula in Theorem 3.1. We explain it along the factor A(a) \u00b5(a\u22121) i ,\u00b5(a) i in (3.5). For simplicity write it as A(a) (\u00b51,...,\u00b5a\u22121),(\u03b11,...",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "example",
+   "source_kind": "example",
+   "number": "4.3",
+   "name": null,
+   "statement": "Let us consider 4-iTAZRP on the length L = 4 chain and the con\ufb01guration \u03c3 =",
+   "section_file": "sections/sec-006-41-combinatorial-formula.md",
+   "section_title": "Combinatorial formula",
+   "pages": "10-14",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  }
+ ]
+}

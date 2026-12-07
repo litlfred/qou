@@ -187,7 +187,7 @@ def main() -> int:
         "m_n_codata_MeV": str(M_N_MEV_CODATA),
         "std_vs_full_m_p_verdict": verdict,
     })
-    builder.set_content_block("prop:mass-endomorphism-tower")
+    builder.set_content_block("conj:mass-endomorphism-tower")
     out = builder.save()
     print(f"  Witness: {Path(out).name}")
     return 0

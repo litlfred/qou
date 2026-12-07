@@ -125,27 +125,19 @@ def torus_knot_properties(n, q):
         'abs_tr_M': float(fabs(tr)),
     }
 
-# ---------- H_3(q) meson braid ----------
+# ---------- Meson word (Hopf class) ----------
 def meson_nf_h3(q):
     """
-    Universal meson NF coefficients in H_3(q).
+    Meson NF coefficients: the Hopf class pi+ = sigma_0^2 (def:categorical-meson).
 
-    Braid: M = T_01 * L_H * T_10 = (sigma_0*sigma_1)^2 * sigma_1*sigma_0
-    NF(M) = h*sigma_1 + (h^2+1)*L+ + h^2*L- + (h^3+h)*e-
-
-    This is flavor-independent topology. Flavor enters via typed
-    crossing eigenvalues, not via NF structure (same as proton vs neutron).
+    Hecke relation sigma^2 = h*sigma + 1 gives NF(pi+) = 1 + h*sigma_0,
+    net = 1 + h. The mirror pi- = sigma_0^{-2} has NF (1+h^2) - h*sigma_0.
+    (Former word (sigma_0 sigma_1)^2 sigma_1 sigma_0 had net ~1.515.)
     """
     h = q - 1/q
-    h2 = h*h
-    h3 = h2*h
-
-    # Universal meson NF (from categorical-meson.md)
     nf = {
-        'sigma_1': float(h),
-        'L+': float(h2 + 1),
-        'L-': float(h2),
-        'e-': float(h3 + h),
+        '1': float(1),
+        'sigma_0': float(h),
     }
     net = sum(nf.values())
     return nf, net
@@ -195,12 +187,12 @@ print("  BUT: s (93 MeV) shares T_{2,5}^σ with b (4180 MeV) — same knot, fact
 print()
 
 # 3. Meson braid analysis
-print("### Meson braid words in H_3(q_0) ###\n")
-print("Universal meson braid: M = (σ_0σ_1)² · σ_1σ_0  [6 crossings, 3 strands]")
+print("### Meson braid word (Hopf class) ###\n")
+print("Meson braid: π+ = σ_0²  [Hopf link T(2,2), 2 crossings, 2 strands]")
 print()
 
 nf_pi, net_pi = meson_nf_h3(q0)
-print(f"PION π± (ūd):  NF = {nf_pi['sigma_1']:+.4f}σ₁ + {nf_pi['L+']:+.4f}L₊ + {nf_pi['L-']:+.4f}L₋ + {nf_pi['e-']:+.4f}e⁻")
+print(f"PION π+ (ūd):  NF = {nf_pi['1']:+.4f}·1 {nf_pi['sigma_0']:+.4f}σ₀")
 print(f"  net = {net_pi:.6f}")
 print(f"  Quark content: u̅ = T_{2,3}^σ (3 crossings) + d = T_{2,3}^σ (3 crossings)")
 print()
@@ -347,7 +339,7 @@ witness = {
         ],
     },
     'assertions': [
-        {'label': 'pion net matches paper (±0.01)', 'passed': abs(net_pi - 1.515) < 0.01},
+        {'label': 'pion net = 1 + h (Hopf word, ±1e-9)', 'passed': abs(net_pi - (1 + float(q0 - 1/q0))) < 1e-9},
         {'label': 'lepton net order e < mu < tau', 'passed': net_e < net_mu < net_tau},
         {'label': 'tr_M ratio misses m_K/m_pi by >50%', 'passed': abs(float(tr5/tr3) - mk_mpi) / mk_mpi > 0.5},
     ],

@@ -1,5 +1,16 @@
-*Evaluating the mass functional $\mathfrak{m}$ on the terminal Skein
-resolution of a :refterm[hadron]{#hadron} $H$ gives*
+*Let $H$ be a :refterm[hadron]{#hadron} with constituent knots
+$K_1, \dots, K_n$, and assume:*
+
+- *(T) the Skein resolution of $H$ terminates in terms each of which is
+  either a Hopf-linked pair or the disjoint union of the constituents
+  $K_1, \dots, K_n$;*
+- *(L) the mass functional $\mathfrak{m}$ is linear along that terminal
+  resolution, with the constituents $K_i$ left unresolved;*
+- *(V) $\mathfrak{m}$ takes the value $\mathrm{Vol}(K_i)/\hbar_q^{2}$ on
+  the constituent $K_i$.*
+
+*Then evaluating $\mathfrak{m}$ on the terminal Skein resolution of $H$
+gives*
 
 $$
   \mathfrak{m}(H)

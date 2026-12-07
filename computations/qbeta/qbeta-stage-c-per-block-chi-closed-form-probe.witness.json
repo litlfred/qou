@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-04T06:47:21.458219+00:00",
-  "commitSha": "7437fb0e029fb39e9fee7337adae7f6c374fc775",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-02T20:28:07.280674+00:00",
+  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "assertions": [
     {
       "name": "stage_c_per_block_chi_symbolic_matches_pyhecke",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 338,
+  "durationMs": 351,
   "computation": "qbeta-stage-c-per-block-chi-closed-form-probe",
   "scriptFile": "qbeta_stage_c_per_block_chi_closed_form_probe.py",
-  "scriptHash": "9d1d9a031c82",
-  "scriptCommitSha": "2d6e5ccf518f037cab0d4bc091c269d667a6412e",
+  "scriptHash": "c7166e2797f5",
+  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
@@ -70,7 +71,7 @@
         ],
         "chi_symbolic_q": "q**3",
         "chi_at_q_0_symbolic": "1.367551836951385187966724",
-        "chi_at_q_0_pyhecke": "1.3675518369513862",
+        "chi_at_q_0_pyhecke": "1.367551836951385187966724",
         "match_at_q_0": true
       },
       {
@@ -80,7 +81,7 @@
         ],
         "chi_symbolic_q": "0",
         "chi_at_q_0_symbolic": "0.0",
-        "chi_at_q_0_pyhecke": "1.1102230246251565e-16",
+        "chi_at_q_0_pyhecke": "-3.340955887615244557675671e-51",
         "match_at_q_0": true
       },
       {
@@ -91,7 +92,7 @@
         ],
         "chi_symbolic_q": "-1/q**3",
         "chi_at_q_0_symbolic": "-0.7312337075494336740413528",
-        "chi_at_q_0_pyhecke": "-0.7312337075494344",
+        "chi_at_q_0_pyhecke": "-0.7312337075494336740413528",
         "match_at_q_0": true
       }
     ],

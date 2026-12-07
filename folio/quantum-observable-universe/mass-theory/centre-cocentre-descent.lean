@@ -1,6 +1,8 @@
 import Mathlib.LinearAlgebra.Projection
 import Mathlib.Algebra.Algebra.Subalgebra.Basic
+import Mathlib.Algebra.Algebra.Pi
 import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.LinearCombination
@@ -8,6 +10,8 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Algebra.Bilinear
+
+set_option autoImplicit false
 
 /-!
 # QOU.MassCore.CentreCocentre — the provable core of `conj:mass-categorical-descent`
@@ -19,10 +23,7 @@ no physical constants.
 ## Part I — centre / commutator splitting (positive core)
 
 Hypothesis: the centre `Z(A)` and the `K`-span `[A,A]` of commutators are
-complementary submodules, `A = Z(A) ⊕ [A,A]`.  (Classical instance, not
-formalised here: `A` split semisimple over a field `K` with every block
-dimension `d_λ` invertible in `K`, e.g. `A = H_n(q)` over `ℚ(q)`; then
-`[A,A] = ⊕_λ sl_{d_λ}` and `Z(A) = ⊕_λ K·1_λ`.)
+complementary submodules, `A = Z(A) ⊕ [A,A]`.
 
 Under it, with `desc x := π_Z x` (projection along `[A,A]`) and
 `trans x := x - desc x`:
@@ -35,6 +36,18 @@ Under it, with `desc x := π_Z x` (projection along `[A,A]`) and
 * `desc_map_auto`, `desc_map_anti` : `desc` commutes with every algebra
   automorphism and every algebra anti-automorphism;
 * `refl_involutive` : `θ_Z := 2·desc − id` is an involution.
+
+## Part IA — matrix-algebra and Wedderburn-product splitting (item 6)
+
+Over any commutative ring `K`:
+
+* `centreSub_matrix_eq_span_one` : `Z(M_n(K)) = K · 1`;
+* `commSpan_matrix_eq_ker_trace` : `[M_n(K), M_n(K)] = ker tr = sl_n(K)`;
+* `isCompl_matrix`, `isCompl_matrix_fin` : when `|n|` (resp. `d`) is invertible in `K`,
+  `M_d(K) = K · 1 ⊕ [M_d(K), M_d(K)]`;
+* `desc_matrix_eq`, `desc_matrix_fin_eq` : `π_Z(M) = (d⁻¹ · tr M) • 1`;
+* `isCompl_pi_matrix`, `desc_pi_matrix_eq` : for any finite product `∏_λ M_{d_λ}(K)` with
+  every `d_λ` invertible in `K`, `π_Z(x) = ∑_λ (d_λ⁻¹ · tr(x_λ)) • e_λ`.
 
 ## Part II — the corpus descent idempotent is not central (negative)
 
@@ -226,6 +239,410 @@ theorem refl_involutive (x : A) : refl h (refl h x) = x := by
   abel
 
 end Split
+
+section MatrixSplit
+
+/-- Elementary matrix unit `v · E_{i,j}` over `K`. -/
+def eMat {K n : Type*} [Zero K] [DecidableEq n] (i j : n) (v : K) : Matrix n n K :=
+  fun r c => if r = i ∧ c = j then v else 0
+
+lemma matrix_eq_sum_eMat {K n : Type*} [CommRing K] [Fintype n] [DecidableEq n]
+    (M : Matrix n n K) : M = ∑ i : n, ∑ j : n, eMat i j (M i j) := by
+  ext r c
+  simp only [Matrix.sum_apply, eMat]
+  rw [Finset.sum_eq_single r]
+  · rw [Finset.sum_eq_single c]
+    · simp
+    · intro j _ hj; simp [Ne.symm hj]
+    · intro hc; exact absurd (Finset.mem_univ c) hc
+  · intro i _ hi
+    apply Finset.sum_eq_zero
+    intro j _; simp [Ne.symm hi]
+  · intro hr; exact absurd (Finset.mem_univ r) hr
+
+lemma mul_eMat_one {K n : Type*} [CommRing K] [Fintype n] [DecidableEq n]
+    (M : Matrix n n K) (i j r c : n) :
+    (M * eMat i j (1 : K)) r c = if c = j then M r i else 0 := by
+  simp only [Matrix.mul_apply, eMat]
+  rw [Finset.sum_eq_single i]
+  · by_cases hcj : c = j <;> simp [hcj]
+  · intro k _ hk; simp [hk]
+  · intro hi; exact absurd (Finset.mem_univ i) hi
+
+lemma eMat_one_mul {K n : Type*} [CommRing K] [Fintype n] [DecidableEq n]
+    (M : Matrix n n K) (i j r c : n) :
+    (eMat i j (1 : K) * M) r c = if r = i then M j c else 0 := by
+  simp only [Matrix.mul_apply, eMat]
+  rw [Finset.sum_eq_single j]
+  · by_cases hri : r = i <;> simp [hri]
+  · intro k _ hk; simp [hk]
+  · intro hj; exact absurd (Finset.mem_univ j) hj
+
+lemma eMat_mul_eMat {K n : Type*} [CommRing K] [Fintype n] [DecidableEq n]
+    (a b c d : n) (u v : K) :
+    eMat a b u * eMat c d v = if b = c then eMat a d (u * v) else 0 := by
+  ext r s
+  simp only [Matrix.mul_apply]
+  rw [Finset.sum_eq_single b]
+  · by_cases hbc : b = c
+    · subst hbc
+      simp only [↓reduceIte, eMat]
+      by_cases hra : r = a <;> by_cases hsd : s = d <;> simp [hra, hsd]
+    · simp only [hbc, ↓reduceIte, Matrix.zero_apply, eMat]
+      by_cases hra : r = a <;> simp [hra]
+  · intro k _ hk
+    simp only [eMat]
+    by_cases hra : r = a <;> simp [hk, hra]
+  · intro hb; exact absurd (Finset.mem_univ b) hb
+
+/-- The centre of `M_n(K)` over any commutative ring `K` is `K · 1`. -/
+theorem centreSub_matrix_eq_span_one (K n : Type*) [CommRing K] [Fintype n] [DecidableEq n] :
+    centreSub K (Matrix n n K) = Submodule.span K {(1 : Matrix n n K)} := by
+  apply le_antisymm
+  · intro Z hZ
+    by_cases hne : Nonempty n
+    · obtain ⟨i₀⟩ := hne
+      rw [Submodule.mem_span_singleton]
+      refine ⟨Z i₀ i₀, ?_⟩
+      have hcomm := (mem_centreSub_iff).1 hZ
+      ext r c
+      by_cases hrc : r = c
+      · subst hrc
+        have h1 := congrFun (congrFun (hcomm (eMat r i₀ (1 : K))) r) i₀
+        rw [eMat_one_mul, mul_eMat_one] at h1
+        simpa [Matrix.one_apply] using h1
+      · have h2 := congrFun (congrFun (hcomm (eMat c c (1 : K))) r) c
+        rw [eMat_one_mul, mul_eMat_one] at h2
+        simp only [hrc, ↓reduceIte] at h2
+        simpa [Matrix.one_apply, hrc] using h2
+    · haveI : IsEmpty n := not_nonempty_iff.mp hne
+      have hZ0 : Z = 0 := by ext r; exact isEmptyElim r
+      rw [hZ0]; exact Submodule.zero_mem _
+  · rw [Submodule.span_singleton_le_iff_mem, mem_centreSub_iff]
+    intro B; simp
+
+/-- `K`-linear matrix trace `M ↦ tr(M)`. -/
+def matrixTraceLinear (K n : Type*) [CommRing K] [Fintype n] : Matrix n n K →ₗ[K] K where
+  toFun M := M.trace
+  map_add' A B := by simp [Matrix.trace, Matrix.diag, Finset.sum_add_distrib]
+  map_smul' c A := by simp [Matrix.trace, Matrix.diag, Finset.mul_sum]
+
+lemma matrixTraceLinear_comm {K n : Type*} [CommRing K] [Fintype n] (A B : Matrix n n K) :
+    matrixTraceLinear K n (A * B) = matrixTraceLinear K n (B * A) := by
+  simp only [matrixTraceLinear, LinearMap.coe_mk, AddHom.coe_mk, Matrix.trace, Matrix.diag,
+    Matrix.mul_apply]
+  rw [Finset.sum_comm]
+  congr 1; ext i; congr 1; ext j; ring
+
+lemma eMat_offdiag_mem_commSpan {K n : Type*} [CommRing K] [Fintype n] [DecidableEq n]
+    {i j : n} (hij : i ≠ j) (v : K) :
+    eMat i j v ∈ commSpan K (Matrix n n K) := by
+  apply Submodule.subset_span
+  refine ⟨eMat i i 1, eMat i j v, ?_⟩
+  rw [eMat_mul_eMat, eMat_mul_eMat]
+  simp [hij.symm]
+
+lemma eMat_diag_sub_mem_commSpan {K n : Type*} [CommRing K] [Fintype n] [DecidableEq n]
+    (i i₀ : n) (v : K) :
+    eMat i i v - eMat i₀ i₀ v ∈ commSpan K (Matrix n n K) := by
+  by_cases hi : i = i₀
+  · subst hi; rw [sub_self]; exact Submodule.zero_mem _
+  · apply Submodule.subset_span
+    refine ⟨eMat i i₀ v, eMat i₀ i 1, ?_⟩
+    rw [eMat_mul_eMat, eMat_mul_eMat]
+    simp
+
+/-- Over any commutative ring `K`, `[M_n(K), M_n(K)]` is precisely the submodule of
+    traceless matrices `sl_n(K) = ker tr`. -/
+theorem mem_commSpan_matrix_iff_trace_eq_zero {K n : Type*} [CommRing K] [Fintype n]
+    [DecidableEq n] {M : Matrix n n K} :
+    M ∈ commSpan K (Matrix n n K) ↔ M.trace = 0 := by
+  constructor
+  · intro hM
+    exact trace_vanish_commSpan (matrixTraceLinear K n) matrixTraceLinear_comm hM
+  · intro htr
+    by_cases hne : Nonempty n
+    · obtain ⟨i₀⟩ := hne
+      have hsplit : M = (∑ i : n, eMat i i (M i i)) +
+          ∑ i : n, ∑ j ∈ Finset.univ.erase i, eMat i j (M i j) := by
+        conv_lhs => rw [matrix_eq_sum_eMat M]
+        rw [← Finset.sum_add_distrib]
+        congr 1; ext i
+        rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i)]
+      have hdiag : ∑ i : n, eMat i i (M i i) =
+          (∑ i : n, (eMat i i (M i i) - eMat i₀ i₀ (M i i))) + eMat i₀ i₀ M.trace := by
+        ext r c
+        simp only [Matrix.add_apply, Matrix.sum_apply, Matrix.sub_apply, Finset.sum_sub_distrib,
+          eMat, Matrix.trace, Matrix.diag]
+        by_cases hrc : r = i₀ ∧ c = i₀
+        · simp [hrc]
+        · simp [hrc]
+      have hz0 : eMat i₀ i₀ (0 : K) = (0 : Matrix n n K) := by
+        ext r c; simp [eMat]
+      rw [hsplit, hdiag, htr, hz0, add_zero]
+      refine Submodule.add_mem _ ?_ ?_
+      · exact Submodule.sum_mem _ fun i _ => eMat_diag_sub_mem_commSpan i i₀ (M i i)
+      · refine Submodule.sum_mem _ fun i _ => Submodule.sum_mem _ fun j hj => ?_
+        exact eMat_offdiag_mem_commSpan (Finset.ne_of_mem_erase hj).symm (M i j)
+    · haveI : IsEmpty n := not_nonempty_iff.mp hne
+      have hM0 : M = 0 := by ext r; exact isEmptyElim r
+      rw [hM0]; exact Submodule.zero_mem _
+
+theorem commSpan_matrix_eq_ker_trace (K n : Type*) [CommRing K] [Fintype n] [DecidableEq n] :
+    commSpan K (Matrix n n K) = LinearMap.ker (matrixTraceLinear K n) := by
+  ext M
+  exact mem_commSpan_matrix_iff_trace_eq_zero
+
+lemma trace_one_matrix (K n : Type*) [CommRing K] [Fintype n] [DecidableEq n] :
+    (1 : Matrix n n K).trace = (Fintype.card n : K) := by
+  simp [Matrix.trace, Matrix.diag]
+
+/-- **Single matrix-algebra centre–cocentre splitting (item 6):**
+    whenever `|n|` is invertible in `K`, `M_n(K) = K · 1 ⊕ [M_n(K), M_n(K)]`. -/
+theorem isCompl_matrix {K n : Type*} [CommRing K] [Fintype n] [DecidableEq n]
+    (hu : IsUnit (Fintype.card n : K)) :
+    IsCompl (centreSub K (Matrix n n K)) (commSpan K (Matrix n n K)) := by
+  refine ⟨?_, ?_⟩
+  · rw [disjoint_iff_inf_le]
+    intro M hM
+    rcases Submodule.mem_inf.mp hM with ⟨hZ, hC⟩
+    rw [centreSub_matrix_eq_span_one, Submodule.mem_span_singleton] at hZ
+    obtain ⟨c, rfl⟩ := hZ
+    rw [mem_commSpan_matrix_iff_trace_eq_zero] at hC
+    have htr : (c • (1 : Matrix n n K)).trace = c * (Fintype.card n : K) := by
+      rw [Matrix.trace_smul, trace_one_matrix, smul_eq_mul]
+    rw [htr] at hC
+    have hc0 : c = 0 := by
+      calc c = c * ((Fintype.card n : K) * ↑hu.unit⁻¹) := by
+            rw [IsUnit.mul_val_inv hu, mul_one]
+        _ = (c * (Fintype.card n : K)) * ↑hu.unit⁻¹ := by ring
+        _ = 0 := by rw [hC, zero_mul]
+    simp [hc0]
+  · rw [codisjoint_iff_le_sup]
+    intro M _
+    let dInv : K := ↑hu.unit⁻¹
+    let z : Matrix n n K := (M.trace * dInv) • 1
+    have hz : z ∈ centreSub K (Matrix n n K) := by
+      rw [centreSub_matrix_eq_span_one, Submodule.mem_span_singleton]
+      exact ⟨M.trace * dInv, rfl⟩
+    have hc : M - z ∈ commSpan K (Matrix n n K) := by
+      rw [mem_commSpan_matrix_iff_trace_eq_zero, Matrix.trace_sub, Matrix.trace_smul,
+        trace_one_matrix, smul_eq_mul]
+      calc M.trace - M.trace * dInv * (Fintype.card n : K)
+          = M.trace - M.trace * ((Fintype.card n : K) * dInv) := by ring
+        _ = M.trace - M.trace * 1 := by rw [IsUnit.mul_val_inv hu]
+        _ = 0 := by ring
+    have hsum : z + (M - z) = M := add_sub_cancel z M
+    rw [← hsum]
+    exact Submodule.add_mem_sup hz hc
+
+/-- Explicit central projection `π_Z(M) = (tr(M) · |n|⁻¹) • 1` on `M_n(K)`. -/
+theorem desc_matrix_eq {K n : Type*} [CommRing K] [Fintype n] [DecidableEq n]
+    (hu : IsUnit (Fintype.card n : K)) (M : Matrix n n K) :
+    desc (isCompl_matrix hu) M = (M.trace * ↑hu.unit⁻¹) • (1 : Matrix n n K) := by
+  let z : Matrix n n K := (M.trace * ↑hu.unit⁻¹) • 1
+  have hz : z ∈ centreSub K (Matrix n n K) := by
+    rw [centreSub_matrix_eq_span_one, Submodule.mem_span_singleton]
+    exact ⟨M.trace * ↑hu.unit⁻¹, rfl⟩
+  have hc : M - z ∈ commSpan K (Matrix n n K) := by
+    rw [mem_commSpan_matrix_iff_trace_eq_zero, Matrix.trace_sub, Matrix.trace_smul,
+      trace_one_matrix, smul_eq_mul]
+    calc M.trace - M.trace * ↑hu.unit⁻¹ * (Fintype.card n : K)
+        = M.trace - M.trace * ((Fintype.card n : K) * ↑hu.unit⁻¹) := by ring
+      _ = M.trace - M.trace * 1 := by rw [IsUnit.mul_val_inv hu]
+      _ = 0 := by ring
+  exact (decomp_unique (isCompl_matrix hu) hz hc (add_sub_cancel z M).symm).1
+
+/-- `Fin d` specialization: `M_d(K) = K · 1 ⊕ [M_d(K), M_d(K)]` when `d` is invertible in `K`. -/
+theorem isCompl_matrix_fin {K : Type*} [CommRing K] {d : ℕ} (hd : IsUnit (d : K)) :
+    IsCompl (centreSub K (Matrix (Fin d) (Fin d) K))
+      (commSpan K (Matrix (Fin d) (Fin d) K)) := by
+  apply isCompl_matrix
+  simpa [Fintype.card_fin] using hd
+
+/-- `Fin d` central projection formula `π_Z(M) = (tr(M) · d⁻¹) • 1`. -/
+theorem desc_matrix_fin_eq {K : Type*} [CommRing K] {d : ℕ} (hd : IsUnit (d : K))
+    (M : Matrix (Fin d) (Fin d) K) :
+    desc (isCompl_matrix_fin hd) M = (M.trace * ↑hd.unit⁻¹) • (1 : Matrix (Fin d) (Fin d) K) := by
+  let z : Matrix (Fin d) (Fin d) K := (M.trace * ↑hd.unit⁻¹) • 1
+  have hz : z ∈ centreSub K (Matrix (Fin d) (Fin d) K) := by
+    rw [centreSub_matrix_eq_span_one, Submodule.mem_span_singleton]
+    exact ⟨M.trace * ↑hd.unit⁻¹, rfl⟩
+  have hc : M - z ∈ commSpan K (Matrix (Fin d) (Fin d) K) := by
+    rw [mem_commSpan_matrix_iff_trace_eq_zero, Matrix.trace_sub, Matrix.trace_smul,
+      trace_one_matrix, Fintype.card_fin, smul_eq_mul]
+    calc M.trace - M.trace * ↑hd.unit⁻¹ * (d : K)
+        = M.trace - M.trace * ((d : K) * ↑hd.unit⁻¹) := by ring
+      _ = M.trace - M.trace * 1 := by rw [IsUnit.mul_val_inv hd]
+      _ = 0 := by ring
+  exact (decomp_unique (isCompl_matrix_fin hd) hz hc (add_sub_cancel z M).symm).1
+
+/-- Coordinate embedding into a finite Wedderburn product `∏_i M_{d_i}(K)`. -/
+def blockEmbed {K ι : Type*} [CommRing K] [DecidableEq ι] {d : ι → ℕ}
+    (i : ι) (M : Matrix (Fin (d i)) (Fin (d i)) K) :
+    ∀ j : ι, Matrix (Fin (d j)) (Fin (d j)) K :=
+  fun j => if h : j = i then h ▸ M else 0
+
+/-- Central idempotent `e_i` of block `i` in `∏_j M_{d_j}(K)`. -/
+def blockIdempotent {K ι : Type*} [CommRing K] [DecidableEq ι] {d : ι → ℕ} (i : ι) :
+    ∀ j : ι, Matrix (Fin (d j)) (Fin (d j)) K :=
+  blockEmbed i 1
+
+lemma blockEmbed_apply_same {K ι : Type*} [CommRing K] [DecidableEq ι] {d : ι → ℕ}
+    (i : ι) (M : Matrix (Fin (d i)) (Fin (d i)) K) :
+    blockEmbed i M i = M := by
+  simp [blockEmbed]
+
+lemma blockEmbed_apply_ne {K ι : Type*} [CommRing K] [DecidableEq ι] {d : ι → ℕ}
+    {i j : ι} (hij : j ≠ i) (M : Matrix (Fin (d i)) (Fin (d i)) K) :
+    blockEmbed i M j = 0 := by
+  simp [blockEmbed, hij]
+
+lemma blockEmbed_mul {K ι : Type*} [CommRing K] [DecidableEq ι] {d : ι → ℕ}
+    (i : ι) (A B : Matrix (Fin (d i)) (Fin (d i)) K) :
+    blockEmbed i A * blockEmbed i B = blockEmbed i (A * B) := by
+  funext j
+  by_cases hj : j = i
+  · subst hj; simp [blockEmbed]
+  · simp [blockEmbed, hj]
+
+lemma pi_eq_sum_blockEmbed {K ι : Type*} [CommRing K] [Fintype ι] [DecidableEq ι] {d : ι → ℕ}
+    (x : ∀ i : ι, Matrix (Fin (d i)) (Fin (d i)) K) :
+    x = ∑ i : ι, blockEmbed i (x i) := by
+  funext j
+  rw [Finset.sum_apply, Finset.sum_eq_single j]
+  · exact (blockEmbed_apply_same j (x j)).symm
+  · intro i _ hij; exact blockEmbed_apply_ne hij.symm (x i)
+  · intro hj; exact absurd (Finset.mem_univ j) hj
+
+lemma mem_centreSub_pi_matrix_iff {K ι : Type*} [CommRing K] [DecidableEq ι] {d : ι → ℕ}
+    {z : ∀ i : ι, Matrix (Fin (d i)) (Fin (d i)) K} :
+    z ∈ centreSub K (∀ i : ι, Matrix (Fin (d i)) (Fin (d i)) K) ↔
+      ∀ i : ι, z i ∈ centreSub K (Matrix (Fin (d i)) (Fin (d i)) K) := by
+  simp only [mem_centreSub_iff]
+  constructor
+  · intro hz i b
+    have h := congrFun (hz (blockEmbed i b)) i
+    simpa [Pi.mul_apply, blockEmbed_apply_same] using h
+  · intro hz y
+    funext i
+    exact hz i (y i)
+
+lemma blockEmbed_mem_commSpan {K ι : Type*} [CommRing K] [DecidableEq ι] {d : ι → ℕ}
+    (i : ι) {M : Matrix (Fin (d i)) (Fin (d i)) K}
+    (hM : M ∈ commSpan K (Matrix (Fin (d i)) (Fin (d i)) K)) :
+    blockEmbed i M ∈ commSpan K (∀ j : ι, Matrix (Fin (d j)) (Fin (d j)) K) := by
+  let liftLin : Matrix (Fin (d i)) (Fin (d i)) K →ₗ[K]
+      (∀ j : ι, Matrix (Fin (d j)) (Fin (d j)) K) :=
+    { toFun := blockEmbed i
+      map_add' := fun A B => by
+        funext j
+        by_cases hj : j = i
+        · subst hj; simp [blockEmbed]
+        · simp [blockEmbed, dif_neg hj]
+      map_smul' := fun c A => by
+        funext j
+        by_cases hj : j = i
+        · subst hj; simp [blockEmbed]
+        · simp [blockEmbed, dif_neg hj] }
+  have hle : commSpan K (Matrix (Fin (d i)) (Fin (d i)) K) ≤
+      (commSpan K (∀ j : ι, Matrix (Fin (d j)) (Fin (d j)) K)).comap liftLin := by
+    unfold commSpan
+    rw [Submodule.span_le]
+    rintro _ ⟨a, b, rfl⟩
+    simp only [SetLike.mem_coe, Submodule.mem_comap, liftLin, LinearMap.coe_mk, AddHom.coe_mk]
+    apply Submodule.subset_span
+    refine ⟨blockEmbed i a, blockEmbed i b, ?_⟩
+    rw [blockEmbed_mul, blockEmbed_mul]
+    funext j
+    by_cases hj : j = i
+    · subst hj; simp [blockEmbed]
+    · simp [blockEmbed, dif_neg hj]
+  exact hle hM
+
+lemma mem_commSpan_pi_matrix_iff {K ι : Type*} [CommRing K] [Fintype ι] [DecidableEq ι]
+    {d : ι → ℕ} {c : ∀ i : ι, Matrix (Fin (d i)) (Fin (d i)) K} :
+    c ∈ commSpan K (∀ i : ι, Matrix (Fin (d i)) (Fin (d i)) K) ↔
+      ∀ i : ι, c i ∈ commSpan K (Matrix (Fin (d i)) (Fin (d i)) K) := by
+  constructor
+  · intro hc i
+    let evalLin : (∀ j : ι, Matrix (Fin (d j)) (Fin (d j)) K) →ₗ[K]
+        Matrix (Fin (d i)) (Fin (d i)) K :=
+      { toFun := fun x => x i
+        map_add' := fun _ _ => rfl
+        map_smul' := fun _ _ => rfl }
+    have hle : commSpan K (∀ j : ι, Matrix (Fin (d j)) (Fin (d j)) K) ≤
+        (commSpan K (Matrix (Fin (d i)) (Fin (d i)) K)).comap evalLin := by
+      unfold commSpan
+      rw [Submodule.span_le]
+      rintro _ ⟨a, b, rfl⟩
+      exact Submodule.subset_span ⟨a i, b i, rfl⟩
+    exact hle hc
+  · intro hc
+    rw [pi_eq_sum_blockEmbed c]
+    exact Submodule.sum_mem _ fun i _ => blockEmbed_mem_commSpan i (hc i)
+
+/-- **Split-semisimple Wedderburn product centre–cocentre splitting (item 6):**
+    for `A = ∏_i M_{d_i}(K)` with every `d_i` invertible in `K`, `A = Z(A) ⊕ [A,A]`. -/
+theorem isCompl_pi_matrix {K ι : Type*} [CommRing K] [Fintype ι] [DecidableEq ι]
+    {d : ι → ℕ} (hd : ∀ i : ι, IsUnit (d i : K)) :
+    IsCompl (centreSub K (∀ i : ι, Matrix (Fin (d i)) (Fin (d i)) K))
+      (commSpan K (∀ i : ι, Matrix (Fin (d i)) (Fin (d i)) K)) := by
+  refine ⟨?_, ?_⟩
+  · rw [disjoint_iff_inf_le]
+    intro x hx
+    rcases Submodule.mem_inf.mp hx with ⟨hZ, hC⟩
+    rw [mem_centreSub_pi_matrix_iff] at hZ
+    rw [mem_commSpan_pi_matrix_iff] at hC
+    funext i
+    have hi : x i ∈ centreSub K (Matrix (Fin (d i)) (Fin (d i)) K) ⊓
+        commSpan K (Matrix (Fin (d i)) (Fin (d i)) K) := Submodule.mem_inf.mpr ⟨hZ i, hC i⟩
+    exact (disjoint_iff_inf_le.mp (isCompl_matrix_fin (hd i)).disjoint) hi
+  · rw [codisjoint_iff_le_sup]
+    intro x _
+    let z : ∀ i : ι, Matrix (Fin (d i)) (Fin (d i)) K :=
+      fun i => desc (isCompl_matrix_fin (hd i)) (x i)
+    let c : ∀ i : ι, Matrix (Fin (d i)) (Fin (d i)) K :=
+      fun i => trans (isCompl_matrix_fin (hd i)) (x i)
+    have hz : z ∈ centreSub K (∀ i : ι, Matrix (Fin (d i)) (Fin (d i)) K) :=
+      mem_centreSub_pi_matrix_iff.mpr fun i => desc_mem_centreSub (isCompl_matrix_fin (hd i)) (x i)
+    have hc : c ∈ commSpan K (∀ i : ι, Matrix (Fin (d i)) (Fin (d i)) K) :=
+      mem_commSpan_pi_matrix_iff.mpr fun i => trans_mem_commSpan (isCompl_matrix_fin (hd i)) (x i)
+    have hsum : z + c = x := by
+      funext i; exact (decomp (isCompl_matrix_fin (hd i)) (x i)).symm
+    rw [← hsum]
+    exact Submodule.add_mem_sup hz hc
+
+/-- **Wedderburn central projection formula (item 6):**
+    `π_Z(x) = ∑_i (tr(x_i) · d_i⁻¹) • e_i` on `∏_i M_{d_i}(K)`. -/
+theorem desc_pi_matrix_eq {K ι : Type*} [CommRing K] [Fintype ι] [DecidableEq ι]
+    {d : ι → ℕ} (hd : ∀ i : ι, IsUnit (d i : K))
+    (x : ∀ i : ι, Matrix (Fin (d i)) (Fin (d i)) K) :
+    desc (isCompl_pi_matrix hd) x =
+      ∑ i : ι, ((x i).trace * ↑(hd i).unit⁻¹) • blockIdempotent i := by
+  let z : ∀ i : ι, Matrix (Fin (d i)) (Fin (d i)) K :=
+    ∑ i : ι, ((x i).trace * ↑(hd i).unit⁻¹) • blockIdempotent i
+  have hzi : ∀ i : ι, z i = desc (isCompl_matrix_fin (hd i)) (x i) := by
+    intro i
+    simp only [z, Finset.sum_apply, Pi.smul_apply]
+    rw [Finset.sum_eq_single i]
+    · rw [blockIdempotent, blockEmbed_apply_same, desc_matrix_fin_eq]
+    · intro j _ hji
+      rw [blockIdempotent, blockEmbed_apply_ne hji.symm, smul_zero]
+    · intro hi; exact absurd (Finset.mem_univ i) hi
+  have hz : z ∈ centreSub K (∀ i : ι, Matrix (Fin (d i)) (Fin (d i)) K) := by
+    rw [mem_centreSub_pi_matrix_iff]
+    intro i; rw [hzi i]
+    exact desc_mem_centreSub (isCompl_matrix_fin (hd i)) (x i)
+  have hc : x - z ∈ commSpan K (∀ i : ι, Matrix (Fin (d i)) (Fin (d i)) K) := by
+    rw [mem_commSpan_pi_matrix_iff]
+    intro i
+    change x i - z i ∈ _
+    rw [hzi i]
+    exact trans_mem_commSpan (isCompl_matrix_fin (hd i)) (x i)
+  exact (decomp_unique (isCompl_pi_matrix hd) hz hc (add_sub_cancel z x).symm).1
+
+end MatrixSplit
 
 section Negative
 

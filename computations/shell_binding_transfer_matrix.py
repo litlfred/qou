@@ -11,6 +11,9 @@ No magic = one unfold, one magic = two unfold, double magic = closure.
 
 From shell-construction-rules.md §Algorithm.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
 import time
@@ -136,10 +139,10 @@ def main():
         ("⁴He", 2, 2, float(AME_B_HE4_MEV_VALIDATION)),
         ("⁶Li", 3, 3, float(AME_B_LI6_MEV_VALIDATION)),
         ("⁷Li", 3, 4, float(AME_B_LI7_MEV_VALIDATION)),
-        ("⁹Be", 4, 5, 58.165),
-        ("¹²C", 6, 6, 92.163),
-        ("¹⁶O", 8, 8, 127.621),
-        ("⁴⁰Ca", 20, 20, 342.052),
+        ("⁹Be", 4, 5, _NI.AME2020_B_Be9_MEV),
+        ("¹²C", 6, 6, _NI.AME2020_B_C12_MEV),
+        ("¹⁶O", 8, 8, _NI.AME2020_B_O16_MEV),
+        ("⁴⁰Ca", 20, 20, _NI.AME2020_B_Ca40_MEV),
     ]
 
     print("SHELL-BASED BINDING: transfer-matrix unfold approach")

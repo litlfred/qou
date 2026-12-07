@@ -20,19 +20,14 @@ Induction along the 19-link derivation chain. At each step:
 * **Markov trace.** $\mathrm{tr}_M : H_n(q) \to \mathbb{Q}(q)$
   ([jones-markov-trace](#thm:jones-markov-trace)).
 * **Tower.** The mass-tower formula
-  ([mass-endomorphism-tower](#prop:mass-endomorphism-tower)) is
+  ([mass-endomorphism-tower](#conj:mass-endomorphism-tower)) is
   built from Markov-trace expressions, $\Phi_q$-tower terms, and
   rational coefficients in $z$ — all in $\mathbb{Q}(q)$.
 * **Meson sector.** The orthogonal $\mathrm{Vol}(\mathrm{Hopf}) = 0$
   class supplies the single meson scale $m_\pi$, independent of
   $(m_e, q_0)$ (the Hopf-link complement has zero hyperbolic volume).
-  $\mathfrak{Q}_\beta$, the CAL-2 proxy, is computed from $m_e$ and
-  the already-pinned $q_0$ via the Markov-trace $\Delta$ base at $z = q_0^3/(q_0^2+1)$:
-  $$
-    \mathfrak{Q}_\beta^{\Delta} \;=\; \Bigl\lvert \tfrac{h^2}{2} - h\,z \Bigr\rvert\,\frac{m_e}{q_0(q_0-1)(1-\hbar_q^2)}
-    \;\approx\; 0.4491\ \text{MeV}\quad(-42.59\%\text{ vs CODATA}),
-  $$
-  with $h = q_0 - q_0^{-1}$ and $\hbar_q = 1 - q_0^{-1}$ (tower-summed $E_0$; the order-zero form gives $0.4447$ MeV; the $z = 1$ coordinate-sum Form A gives $0.784$ MeV, $+0.17\%$, [cos-resummation](#prop:q-beta-cos-resummation)). The scored value applies the $T^3$ weight split of the $z = q_0^3/(q_0^2+1)$ trace to the $\gamma\gamma$ base $V^3 = (\sigma_0\sigma_1^{-1})^3$, giving $\mathfrak{Q}_\beta \approx 0.3254$ MeV ($-58.40\%$) ([Symbolic $Q$-value of free neutron decay](../nuclear-interactions/neutron-qvalue-symbolic.md)), while the $z = q^3/(q^2+1)$ $c_k$ ladder remains open. The base uses only fixed scales,
+  $\mathfrak{Q}_\beta$, the CAL-2 proxy, is reproduced from $m_e$ and the
+  already-pinned $q_0$ only as a calibration cross-check ([calibration inputs](#rem:calibration-inputs)). That cross-check uses only fixed scales,
   so the :refterm[descent]{#descent} obstruction
   class
   ([motivic perpetual obstruction theorem](#thm:motivic-perpetual-obstruction))
@@ -40,7 +35,7 @@ Induction along the 19-link derivation chain. At each step:
 
 The dimensional factors $m_e$ and $m_\pi$ enter only at the final
 reporting step
-([tower-binding-energy](#prop:tower-binding-energy)),
+([tower-binding-energy](#rem:tower-binding-energy)),
 multiplying the dimensionless tower expression to give a value in
 energy units. The composite functional is therefore
 $\mathfrak{m}(X) = m_e^a m_\pi^c \cdot Q_X(q_0)$ with

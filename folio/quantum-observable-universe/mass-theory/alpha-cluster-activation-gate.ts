@@ -28,8 +28,9 @@ export default proposition({
     ref: "qou:QOU.Mass.MilnorIndeterminacyGate.gate_open_iff_brunnian",
     validation: "not_checked",
   },
-  cites: ["milnor1954"],
+  cites: ["milnor1954", "ame2020"],
   uses: [],
+  proofs: ["prf:alpha-cluster-activation-gate"],
   tags: [
     "binding",
     "alpha-cluster",

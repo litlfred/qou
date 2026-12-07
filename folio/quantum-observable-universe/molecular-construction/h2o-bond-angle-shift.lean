@@ -11,11 +11,11 @@ harmonic: a **quadratic** restoring term `a·(θ-θ₀)²` with stiffness
 
     argmin_θ [ a(θ-θ₀)² + b·θ ]  =  θ₀ − b/(2a)  =  θ₀ − s,
 
-a LINEAR response set by the quadratic stiffness `a`. For water the
-lone-pair term has `b > 0` (it penalises the wider symmetric angle), so
-`s > 0` and `θ* < θ₀`: the `109.5° → 104.5°` reduction is exactly the
-quadratic well's minimum displaced by the lone-pair term. The sign is
-structural; the magnitude `s = b/(2a)` is the compute/experimental input.
+a LINEAR response set by the quadratic stiffness `a`. Assuming the
+lone-pair term has `b > 0` (it penalises the wider symmetric angle),
+`s > 0` and `θ* < θ₀`: the minimum is displaced below the tetrahedral
+angle. The sign is structural; the magnitude `s = b/(2a)` is not
+computed here.
 
 This file states the energy with `b = 2·a·s` to stay division-free.
 

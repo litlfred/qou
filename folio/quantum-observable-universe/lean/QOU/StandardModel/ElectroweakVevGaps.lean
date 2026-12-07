@@ -60,9 +60,7 @@ Audit: `docs/audits/2026-11-20-ew-vev-gaps.md`; probe:
 namespace QOU.StandardModel.EwVevGaps
 
 open QOU.QInteger (qIntBal)
-open QOU.Archimedean (gaussBonnetArea bringZeroModeValue)
-open QOU.StandardModel.EwVevDecomposition
-  (EwVevHypotheses carrierRuleZeroMode carrierRule_ew)
+open QOU.Archimedean (gaussBonnetAreaP)
 
 /-! ## Section 1: bar parity of the tree term -/
 
@@ -146,16 +144,16 @@ theorem treeK_strictMono (q : ℝ) (hB : 0 < ewBareCrossingComplexity q)
 
 /-! ## Section 3: a uniform zero-mode counting rule -/
 
-/-- Per-carrier rule: `Z = n · g / Area(Σ_g)` (each carrier contributes `g/Area`,
-i.e. `dim H^{1,0}(Σ_g) / Area`). -/
-noncomputable def perCarrierZeroMode (n g : ℝ) : ℝ := n * g / gaussBonnetArea g
+/-- Symbolic per-carrier rule `Z(p) = n · g / gaussBonnetAreaP p g` over `[Field K] [CharZero K]`. -/
+def perCarrierZeroModeP {K : Type*} [Field K] [CharZero K] (p n g : K) : K :=
+  n * g / gaussBonnetAreaP p g
 
 /-- **Uniqueness among genus-affine rules.** Suppose each carrier of Seifert genus `g_i`
 contributes `a·g_i + b` (then divided by the common area). The EM carriers have genera
 `4, 4` and must total `8`; the EW carriers have genera `1, 2, 3` and must total `12`. Then
 `a = 0` and `b = 4`: the contribution is independent of the carrier genus and equals
 `g(Σ₄) = 4`. -/
-theorem genusAffine_unique {K : Type*} [Field K] [CharZero K] (a b : K)
+theorem genusAffine_unique {K : Type*} [CommRing K] [IsDomain K] [CharZero K] (a b : K)
     (hem : (a * 4 + b) + (a * 4 + b) = 8)
     (hew : (a * 1 + b) + (a * 2 + b) + (a * 3 + b) = 12) : a = 0 ∧ b = 4 := by
   have h12 : (12 : K) * a = 0 := by linear_combination 3 * hem - 2 * hew

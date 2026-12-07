@@ -1,0 +1,68 @@
+{
+ "schema": "qou-probe-witness",
+ "probe": "cluster_fusion.py",
+ "bean": "qou-brng",
+ "q0Anchor": "proton",
+ "checks": [
+  {
+   "name": "F1_fused_characters_equal_full_GT",
+   "pass": true,
+   "detail": "max diff 1.84e-39 over A3 b2 V[2], A3 b2 V[1, 2, 1], A4 b2 V[2, 1], A4 b3 V[2, 5], A4 b3 V[1, 4, 2]"
+  },
+  {
+   "name": "F2_free_nucleus_markov_trace_is_product",
+   "pass": true,
+   "detail": "A = 2, 3, 4 mixed words; 4.59e-41"
+  },
+  {
+   "name": "F4_QA_linear_relations_hold_on_nucleus_words",
+   "pass": true,
+   "detail": "free nucleus A = 2, 3, 8, 20: max rel residual 4.61e-42; a bond across a junction breaks them (A = 2: ['0.000824346']), so the relations detect non-nucleus content"
+  },
+  {
+   "name": "F3_scale_run_A56",
+   "pass": true,
+   "detail": "A = 56 in 0.067 s (full route would need lambda of dim 214487... digits 49)"
+  }
+ ],
+ "scale_run": [
+  {
+   "A": 4,
+   "seconds": "0.005",
+   "two_row_blocks": 7,
+   "markov_ratio_bonded_over_free": "0.2434340728720333796164733",
+   "top_level_negative_twice_spins": [],
+   "largest_lambda_dim_avoided": "297"
+  },
+  {
+   "A": 8,
+   "seconds": "0.007",
+   "two_row_blocks": 13,
+   "markov_ratio_bonded_over_free": "0.2434340728720333796164733",
+   "top_level_negative_twice_spins": [],
+   "largest_lambda_dim_avoided": "653752"
+  },
+  {
+   "A": 16,
+   "seconds": "0.013",
+   "two_row_blocks": 25,
+   "markov_ratio_bonded_over_free": "0.2434340728720333796164733",
+   "top_level_negative_twice_spins": [],
+   "largest_lambda_dim_avoided": "5578559816632"
+  },
+  {
+   "A": 56,
+   "seconds": "0.067",
+   "two_row_blocks": 85,
+   "markov_ratio_bonded_over_free": "0.2434340728720333796164733",
+   "top_level_negative_twice_spins": [],
+   "largest_lambda_dim_avoided": "2144874542409691863075492758119161211479583016160"
+  }
+ ],
+ "notes": [
+  "The Markov ratio bonded/free does not depend on the spectator nucleons (the Markov trace is multiplicative over the cluster/rest split); the individual two-row characters do.",
+  "Top-level two-row characters and Markov trace only; reading-3 lower levels not computed.",
+  "Cluster = nucleons 1, 2 with gamma-gamma words V(0)^3 and bond V(2); the rest free V(0)^3.",
+  "Nothing fitted; AME not read."
+ ]
+}

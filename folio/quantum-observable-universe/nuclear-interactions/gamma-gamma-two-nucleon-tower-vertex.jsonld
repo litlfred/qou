@@ -19,8 +19,7 @@
     "papers/quantum-observable-universe/blocks/def-braid-group",
     "papers/quantum-observable-universe/blocks/def-photon",
     "papers/quantum-observable-universe/blocks/prop-borromean-two-photon-factorisation",
-    "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights",
-    "papers/quantum-observable-universe/blocks/conj-symmetric-crystal-pair-production"
+    "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-gamma-gamma-two-nucleon-tower-vertex"

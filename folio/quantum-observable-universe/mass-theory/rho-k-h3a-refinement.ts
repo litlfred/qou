@@ -12,6 +12,7 @@ export default proposition({
     // conj:hoefsmit-scattering-pipeline removed (qou-tm3c): the statement supposes the refinement balance and divides by |tr_M|; the Hoefsmit pipeline is not used.
     "prop:y-lambda-closed-form-wenzl-bridge",
   ],
+  proofs: ["prf:rho-k-h3a-refinement"],
   cites: ["wenzl1988", "hoefsmit1974", "kassel1995"],
   tags: [
     "rho-k",

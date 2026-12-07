@@ -17,4 +17,4 @@
 | :refterm[Instanton]{#categorical-instanton} number $n = \tfrac{1}{8\pi^2}\int \mathrm{tr}(F\wedge F)$ | second Pontryagin | topological charge |
 | Hopf invariant | $S^3 \to S^2$ winding | bundle classification |
 | Helicity (right- vs left-handed) | chirality direction | parity-violating amplitudes |
-| Chirality residue | residue at chirality pole | [chirality-residue mass term](#prop:chirality-residue-mass-term) |
+| Chirality residue | residue at chirality pole | [chirality-residue mass term](#conj:chirality-residue-mass-term) |

@@ -1,0 +1,1 @@
+**:defterm[Semiring]{#semiring}.** A semiring is a set with an addition that makes it a commutative monoid with zero and an associative multiplication with identity $1$, such that multiplication distributes over addition on both sides and $0 \cdot a = a \cdot 0 = 0$.

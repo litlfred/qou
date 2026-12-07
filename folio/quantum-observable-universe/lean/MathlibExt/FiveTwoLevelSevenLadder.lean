@@ -32,8 +32,10 @@ and the certificate is
     7·T₂ = 4·hA − 2·hB +   hC
     7·T₃ = 2·hA −   hB + 4·hC
 
-The coefficient triples are cyclic shifts of `(1, 2, 4)` — the quadratic residues
-mod 7 — which is where the `/7` in `mₖ/7` comes from.
+The `7` is the determinant of the 3×3 system the reflected instances form; the
+certificate rows are its adjugate rows up to sign. The coefficient magnitudes in
+each row are `1, 2, 4` (the quadratic residues mod 7, each once): cyclic shifts of
+`(1, 4, 2)`, with the `hB` coefficient negative in every row.
 
 **Scope.** This derives the three numerators *given* the five-term instances and
 reflection.  It does **not** prove the five-term relation, the inversion/Landen
@@ -42,7 +44,7 @@ extensions, or Route 8's transport.  **The 5₂ sum rule is PROVED**:
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 -/
 
-namespace QOU.QBeta.FiveTwoLevelSevenLadder
+namespace FiveTwoLevelSevenLadder
 
 variable {R : Type*} [CommRing R]
 
@@ -166,4 +168,4 @@ theorem char_seven_forces (L : R → R) (L1 w2 q r s : R) (h7 : (7 : R) = 0)
   rw [hrw, hrs, hrr] at hC
   linear_combination -hA + 4 * hB - 2 * hC + (2 * L w2 - L q) * h7
 
-end QOU.QBeta.FiveTwoLevelSevenLadder
+end FiveTwoLevelSevenLadder

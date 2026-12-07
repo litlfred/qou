@@ -1,0 +1,87 @@
+q = 1.109978582751380807591669  h = 0.2090602987956393154308462  z = 0.6126880371464652515958299  dps = 70
+
+== P1a: connected moments relative to the grouping (exact, Ocneanu on H_3) ==
+  tau(s0 s1 s0) - tau(s0^2) tau(s1) = 0   (m = 1 after cyclic rotation: not connected)
+  kappa_4 = tau(s0 s1 s0 s1) - tau(s0^2) tau(s1^2) = (-q + z)*(q*z + 1)/q
+          at convention D = -(q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2  = -[3]/[2]^2 = -tau(P_+)
+          numeric -0.7527021132519654015937794 ; -[3]/[2]^2 = -0.7527021132519654015937794
+          check on H_3 basis: -0.7527021132519654015937794
+
+== P1: D = ln tau(x_word) - Sum ln tau(W_i) per nucleus ==
+  D_p = -0.5991699603165203210379002   D_n = -0.7318273858219822521618083   (direct on H_3)
+  p: 8 cyclic runs; tau(x) = 0.6293284022029219181653 (expansion 1.81e-71); tau(x_g) = 1.145759692457300869689 (expansion 1.81e-71)
+     m = 0: Delta_m = 0.0
+     m = 1: Delta_m = 7.893177150179279730639e-75
+     m = 2: Delta_m = -0.1832649066960240991461
+     m = 3: Delta_m = -0.2473015412284501555498
+     m = 4: Delta_m = -0.08586484232990469682789
+     Sum Delta = -0.5164312902543789515237  vs tau(x) - tau(x_g) = -0.5164312902543789515237
+  n: 8 cyclic runs; tau(x) = 0.4751335171556822125061 (expansion 9.06e-72); tau(x_g) = 0.987743688115809571634 (expansion 2.72e-71)
+     m = 0: Delta_m = 0.0
+     m = 1: Delta_m = 1.748746643285299935451e-74
+     m = 2: Delta_m = -0.1878022219639007099514
+     m = 3: Delta_m = -0.3248079489962266491766
+     Sum Delta = -0.5126101709601273591279  vs tau(x) - tau(x_g) = -0.5126101709601273591279
+  2H atom: |D(H_6 direct) - D(pieces)| = 1.81e-71
+  2H free: |D(H_6 direct) - D(pieces)| = 1.81e-71
+
+  nucleus |  D_atom/A                D_free/A                (D_atom-D_free)/A | (Z D_p + N D_n)/A - D_atom/A | bond pieces
+      p | -0.59916996031652032104 -0.59916996031652032104          0.0 |          0.0 | 0
+      n | -0.73182738582198225216 -0.73182738582198225216          0.0 |          0.0 | 0
+     2H | -0.6654986730692512866 -0.6654986730692512866          0.0 |    -9.06e-72 | 1
+     3H | -0.68760824398682827512 -0.68760824398682827512          0.0 |    -9.06e-72 | 2
+    3He | -0.64338910215167429808 -0.64338910215167429808          0.0 |          0.0 | 2
+    4He | -0.6654986730692512866 -0.6654986730692512866    -9.06e-72 |          0.0 | 3
+    6Li | -0.6654986730692512866 -0.6654986730692512866     6.04e-72 |    -9.06e-72 | 5
+    7Li | -0.67497420346249856739 -0.67497420346249856739          0.0 |    -9.06e-72 | 6
+    8Be | -0.6654986730692512866 -0.6654986730692512866          0.0 |    -9.06e-72 | 7
+    9Be | -0.67286853004177694944 -0.67286853004177694944    -8.05e-72 |          0.0 | 8
+    10B | -0.6654986730692512866 -0.6654986730692512866    -7.24e-72 |          0.0 | 9
+    11B | -0.67152855604677228347 -0.67152855604677228347          0.0 |          0.0 | 10
+    12C | -0.6654986730692512866 -0.6654986730692512866    -6.04e-72 |          0.0 | 11
+
+== P2: reconciliation with F3b's Sum f(R_k) ==
+  exact: Sum ln R_k(x) - Sum ln R_k(x_g) = D2 - 2D  (Prod_k R_k = tau(x^+x)/tau(x)^2)
+  nucleus tag | identity dev | D2              D               | dA_word = Sf(R(x)) - Sf(R(x_g))   F3b A - C
+      p atom |   6.34e-71 | -0.46355654732537 -0.59916996031652 |   0.916323058792491252      2.11354782381194458
+      p free |   6.34e-71 | -0.46355654732537 -0.59916996031652 |   0.916323058792491252      2.11354782381194458
+      n atom |   1.81e-71 | -0.5135439017329 -0.73182738582198 |    1.40544583789708658      2.83559338479158905
+      n free |   1.81e-71 | -0.5135439017329 -0.73182738582198 |    1.40544583789708658      2.83559338479158905
+     2H atom |        0.0 | -0.97710044905827 -1.3309973461385 |    2.32176889668957783      6.00877383765201003
+     2H free |   1.81e-71 | -0.97710044905827 -1.3309973461385 |    2.32176889668957783      4.12608989402319933
+    4He atom |   1.45e-70 | -1.9542008981165 -2.661994692277 |    4.64353779337915565      13.3167431972232023
+    4He free |   3.62e-71 | -1.9542008981165 -2.661994692277 |    4.64353779337915565      7.42912847346606437
+    12C atom |    5.8e-70 | -5.8626026943496 -7.985984076831 |     13.930613380137467      42.5486206355079714
+    12C free |    2.9e-70 | -5.8626026943496 -7.985984076831 |     13.930613380137467      20.6412827912375245
+  binding parts (atom - free) per nucleon:
+      2H: D        0.0   D2                    0.0   dA_word -3.62227163153068495e-71   A - C    0.94134197181440535
+     4He: D  -9.06e-72   D2                    0.0   dA_word -3.62227163153068495e-71   A - C    1.47190368093928448
+     12C: D  -6.04e-72   D2 -6.03711938588447491e-72   dA_word                    0.0   A - C    1.82561148702253724
+
+== P3: Markov moves on the proton word (H_3 -> H_4 for stabilisation) ==
+  D(x) = -0.5991699603165203210379
+  x s_3           : D = -0.5991699603165203210379   dD = 0.0
+  x s_3^-1        : D = -0.5991699603165203210379   dD = 1.81e-71
+  x (x) 1 in H_4  : D = -0.5991699603165203210379   dD = 0.0
+  conj s0 . s0^-1 : dtau = -9.06e-72   D = -0.59916996031652032104   dD = -9.05567907882671e-72
+  conj s0^-1 . s0 : dtau =       0.0   D = -0.59916996031652032104   dD = 0.0
+  conj s1 . s1^-1 : dtau =       0.0   D = -0.59916996031652032104   dD = 0.0
+  conj s1^-1 . s1 : dtau = -9.06e-72   D = -0.59916996031652032104   dD = -3.62227163153068e-71
+  cyclic rotations (11): max|dD| = 3.62e-71  (a rotation is conjugation by letters; grouping is unchanged by it)
+  why conjugation is exact: y x y^-1 puts s_j and s_j^-1 = s_j - h in the SAME commuting
+  slot, s_j (s_j - h) = 1, so every W_i is unchanged; tau is a trace. By induction D is
+  invariant under conjugation by any braid word. [Pre-registered prediction 5 was WRONG.]
+
+== P3b: is D a function of the ELEMENT? braid-relation rewrite s0 s1 s0 -> s1 s0 s1 ==
+  prefix: |tau diff| = 0.0   D(s0s1s0 . x) = 0.29460507615263046023   D(s1s0s1 . x) = -0.87322299793735312663   dD = -1.16782807408998
+  suffix: |tau diff| = 0.0   D(s0s1s0 . x) = 0.29460507615263046023   D(s1s0s1 . x) = -0.87322299793735312663   dD = -1.16782807408998
+  bare s0s1s0 vs s1s0s1: dD = 0.0 (both slots are powers of one generator)
+
+SUMMARY (numbers above; verdicts in the report)
+  P1: D splits over pieces, bonds add 0, D_atom - D_free = 0: the word-order term
+      renormalises the nucleon and carries no binding.
+  P2: the exact log identity ties D to F3b's R_k; the f-level quantities are listed.
+  P3: stabilisation, identity slot AND conjugation by any braid word leave D fixed
+      (prediction 5 was wrong: s_j and s_j^-1 cancel inside one commuting slot).
+  P3b: a braid-relation rewrite of the same element changes D (dD = -1.168), so D is
+      a function of the WORD, not of the braid: not a Markov invariant of the closure.

@@ -1,13 +1,13 @@
 {
   "engine": "python",
   "engineVersion": "50dps",
-  "computedAt": "2026-07-18T14:57:44.373546+00:00",
+  "computedAt": "2026-12-01T19:05:57.623335+00:00",
   "computation": "meson-lepton-knot-dictionary-probe",
   "description": "Full knot-particle dictionary validation. Documents torus-knot \u2192 particle assignments for all leptons + quarks + mesons. Validates b/c generation assignment (paper puts c=T_{2,7}, b=T_{2,5} \u2014 swapped vs SM generations). Computes H_2 Markov traces, meson NF coefficients in H_3, and crossing-count ratios for mass sweep. Key finding: tr_M(\u03c3^5)/tr_M(\u03c3^3) = 1.36, misses m_K/m_\u03c0 = 3.54 by 63% \u2014 confirming m_\u03c0 is independent (CAL-3).",
   "parameters": {
     "q0_50dps": "1.1099785827513808075916690956107688798744991218736",
-    "h_q": "0.20906029879563931543084621312967494385975749526306",
-    "m_e_MeV": "0.51099895069"
+    "h_q": "0.2090602987956393154308462131296749438597574952630630782552146963416779",
+    "m_e_MeV": "0.5109989506900000000000000000000000000000000000000005654434719000544678"
   },
   "data": {
     "torus_knot_properties": {
@@ -126,12 +126,10 @@
       "hecke_level": 3,
       "crossings": 6,
       "pion_nf": {
-        "sigma_1": 0.2090602987956393,
-        "L+": 1.043706208532522,
-        "L-": 0.04370620853252199,
-        "e-": 0.2181975318106729
+        "1": 1.0,
+        "sigma_0": 0.2090602987956393
       },
-      "pion_net": 1.514670247671356,
+      "pion_net": 1.2090602987956394,
       "pion_quark_crossings": "3+3=6 (u=3, d=3)",
       "kaon_quark_crossings": "3+5=8 (u=3, s=5)",
       "phi_quark_crossings": "5+5=10 (s=5, s=5)"
@@ -157,7 +155,7 @@
   },
   "assertions": [
     {
-      "label": "pion net matches paper (\u00b10.01)",
+      "label": "pion net = 1 + h (Hopf word, \u00b11e-9)",
       "passed": true
     },
     {
@@ -170,12 +168,11 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "5cc016f55a6e",
-  "scriptCommitSha": "c790dd29fe3c151500e51500414ca4efd38d2fa9",
-  "commitSha": "26973183b25852920493b30c3687548ecfdc582e",
-  "durationMs": 0,
   "scriptFile": "meson_lepton_knot_dictionary_probe.py",
+  "scriptHash": "dd60a2520f59",
+  "scriptCommitSha": "a6524972ad2a02359b902c2a538e277e6abf3c7d",
+  "commitSha": "158afd8e1e13281df5bd8428269ef8d4c0d4cf12",
+  "durationMs": 0,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "q0AnchorReason": "recovered by transcription from this witness's own payload (key(s): parameters.q0_50dps). No producer was re-run and no number changed; the pin was always recorded, under a non-canonical key."
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

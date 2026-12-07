@@ -97,6 +97,7 @@ def main():
     checks["conjugator_without_Phi_any_F"] = len(solve(e1, e2, False)[3])
     witness = {"computation": "formal-bridge-a-three-strand-conj", "engine": "sympy " + sp.__version__,
                "exact": True, "measured_values_used": False, "checks": checks,
+               "q0Anchor": "independent", "q0AnchorReason": "exact symbolic sympy algebra mod c^3; no q0 is read",
                "X1": entries(x1s), "X2": entries(x2s)}
     Path(__file__).with_name("formal-bridge-a-three-strand-conj.witness.json").write_text(
         json.dumps(witness, indent=2) + "\n")

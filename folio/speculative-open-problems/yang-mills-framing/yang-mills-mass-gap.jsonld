@@ -18,7 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-crossing-energy-gap",
     "papers/quantum-observable-universe/blocks/rem-aether-gm-torsion",
     "papers/quantum-observable-universe/blocks/rem-kummer-filtration-obstruction",
-    "papers/quantum-observable-universe/blocks/thm-qou-obstruction-reduction"
+    "papers/quantum-observable-universe/blocks/conj-qou-obstruction-reduction"
   ],
   "cites": [
     "references/jaffe2006",

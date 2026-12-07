@@ -1,0 +1,311 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-02T20:16:36.666113+00:00",
+  "commitSha": "c0938f53b8c7d714220f096c5878db5a8e4a5acc",
+  "assertions": [
+    {
+      "name": "symbolic_jk_dual_prime_fraction_and_degree_laws_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "NucleonColourTowerRecurrence.{symbolic_j1_nucleon_identities_and_link_separation, nucleon_not_qAskey_or_torus_span}"
+    },
+    {
+      "name": "symbolic_vs_85dps_6j_and_qaskey_torus_recurrences_exact",
+      "computed": "7.41148960241317747e-93",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "NucleonColourTowerRecurrence.{unknotColouredJones_three_term, hopfColouredJones_order_two_qholonomic, hahnExtonSeries_three_term_recurrence}"
+    },
+    {
+      "name": "jacobi_triple_product_symmetric_and_gw_on_tower_ratios_85dps",
+      "computed": "1.73287616266241527e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "MathlibExt.JacobiTripleProduct.{formal_jacobi_triple_product_symmetric, formal_jacobi_triple_product_gw}"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 9,
+  "computation": "nucleon-colour-tower-symbolic-recurrence",
+  "scriptFile": "nucleon_colour_tower_symbolic_recurrence_probe.py",
+  "scriptHash": "c208ff0fbca2",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 65,
+    "guard_digits": 20,
+    "truncation_bound": "1e-65"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/nucleon_colour_tower_symbolic_recurrence_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/nucleon_colour_tower_symbolic_recurrence_probe.py"
+  },
+  "description": "85-dps and exact dual-prime NTT symbolic verification of the nucleon coloured Jones polynomials J_k(q) (k = 1..6), q-Askey / q-Bessel and T(2, 2) recurrence benchmarks, framing-invariant degree-span obstructions (qou-mtrc), and formal Jacobi triple product inversion duality (qou-tpjl) at proton-pinned q_0.",
+  "contentBlock": "prop:mtower-nucleon-colour-recurrence-and-jtp",
+  "parameters": {
+    "q0": "1.1099785827513808075916690956107688798744991218735787360728142402",
+    "h_q0": "0.20906029879563931543084621312967494385975749526302455538169605446",
+    "work_dps": 85,
+    "out_dps": 65,
+    "symbolic_max_colour_k": 6
+  },
+  "data": {
+    "symbolic_laurent_polynomials_k1_to_k6": {
+      "proton": {
+        "k_1": {
+          "deg_min": -18,
+          "deg_max": 8,
+          "span": 26,
+          "nonzero_terms": 14,
+          "trailing_coeff": "-1/2",
+          "leading_coeff": "1/4",
+          "value_at_q_eq_1": "4"
+        },
+        "k_2": {
+          "deg_min": -50,
+          "deg_max": 24,
+          "span": 74,
+          "nonzero_terms": 37,
+          "trailing_coeff": "1/2",
+          "leading_coeff": "1/4",
+          "value_at_q_eq_1": "9"
+        },
+        "k_3": {
+          "deg_min": -96,
+          "deg_max": 48,
+          "span": 144,
+          "nonzero_terms": 73,
+          "trailing_coeff": "-1/2",
+          "leading_coeff": "1/4",
+          "value_at_q_eq_1": "16"
+        },
+        "k_4": {
+          "deg_min": -156,
+          "deg_max": 80,
+          "span": 236,
+          "nonzero_terms": 117,
+          "trailing_coeff": "1/2",
+          "leading_coeff": "1/4",
+          "value_at_q_eq_1": "25"
+        },
+        "k_5": {
+          "deg_min": -230,
+          "deg_max": 120,
+          "span": 350,
+          "nonzero_terms": 176,
+          "trailing_coeff": "-1/2",
+          "leading_coeff": "1/4",
+          "value_at_q_eq_1": "36"
+        },
+        "k_6": {
+          "deg_min": -318,
+          "deg_max": 168,
+          "span": 486,
+          "nonzero_terms": 243,
+          "trailing_coeff": "1/2",
+          "leading_coeff": "1/4",
+          "value_at_q_eq_1": "49"
+        }
+      },
+      "neutron": {
+        "k_1": {
+          "deg_min": -18,
+          "deg_max": 12,
+          "span": 30,
+          "nonzero_terms": 15,
+          "trailing_coeff": "-1/4",
+          "leading_coeff": "1/4",
+          "value_at_q_eq_1": "4"
+        },
+        "k_2": {
+          "deg_min": -50,
+          "deg_max": 36,
+          "span": 86,
+          "nonzero_terms": 43,
+          "trailing_coeff": "1/4",
+          "leading_coeff": "1/4",
+          "value_at_q_eq_1": "9"
+        },
+        "k_3": {
+          "deg_min": -96,
+          "deg_max": 72,
+          "span": 168,
+          "nonzero_terms": 84,
+          "trailing_coeff": "-1/4",
+          "leading_coeff": "1/4",
+          "value_at_q_eq_1": "16"
+        },
+        "k_4": {
+          "deg_min": -156,
+          "deg_max": 120,
+          "span": 276,
+          "nonzero_terms": 138,
+          "trailing_coeff": "1/4",
+          "leading_coeff": "1/4",
+          "value_at_q_eq_1": "25"
+        },
+        "k_5": {
+          "deg_min": -230,
+          "deg_max": 180,
+          "span": 410,
+          "nonzero_terms": 201,
+          "trailing_coeff": "-1/4",
+          "leading_coeff": "1/4",
+          "value_at_q_eq_1": "36"
+        },
+        "k_6": {
+          "deg_min": -318,
+          "deg_max": 252,
+          "span": 570,
+          "nonzero_terms": 282,
+          "trailing_coeff": "1/4",
+          "leading_coeff": "1/4",
+          "value_at_q_eq_1": "49"
+        }
+      },
+      "dual_prime_ntt_moduli": [
+        998244353,
+        1004535809
+      ],
+      "dual_prime_mismatches": 0,
+      "exact_fraction_mismatches_k1_to_k4": 0,
+      "proton_span_formula": "11*k^2 + 15*k (Delta^2 = 22, outer slopes {8, 14})",
+      "neutron_span_formula": "13*k^2 + 17*k (Delta^2 = 26, outer slopes {12, 14})"
+    },
+    "q_askey_and_torus_recurrence_tests": {
+      "unknot_chebyshev_r2_residual": "1.49813643350150346e-95",
+      "hopf_closed_form_residual": "3.74534108375375866e-96",
+      "hopf_order2_deg8_qholonomic_residual": "4.62077478611998313e-93",
+      "hahn_exton_qbessel_r2_residual": "2.67459049560052346e-97",
+      "modp_guesser_q3_P1004535809": {
+        "hopf_recovered": {
+          "order": 2,
+          "z_degree": 8,
+          "held_out_rows": 19,
+          "upper_slopes": [
+            "4",
+            "0"
+          ]
+        },
+        "trefoil_recovered": {
+          "order": 2,
+          "z_degree": 10,
+          "held_out_rows": 13,
+          "upper_slopes": [
+            "6",
+            "0"
+          ]
+        },
+        "proton_low_deg_order2_found": false,
+        "neutron_low_deg_order2_found": false
+      }
+    },
+    "archimedean_colour_tower_and_jtp_85dps": {
+      "max_symbolic_vs_direct_6j_rel_err": "2.77172065182486549e-93",
+      "max_jtp_symmetric_and_gw_rel_err": "1.73287616266241527e-86",
+      "proton_colour_tower": {
+        "k_1": {
+          "J_k_q0": "2.7015564973984245386391719306832716123143719025444396084910113516",
+          "ratio_r_k": "2.7015564973984245386391719306832716123143719025444396084910113516",
+          "growth_stripped_rhat_k": "1.1724579121475026870436169636075282177759316961477158534686536916",
+          "slot_term_inv_r_k": "0.34071400126767246597833874127197540579974431046268084502162987077"
+        },
+        "k_2": {
+          "J_k_q0": "4.2118198472683538397942729232166611341427056912062228913819577390",
+          "ratio_r_k": "1.5590345237363348870035060219992056784322719351916756636298475637",
+          "growth_stripped_rhat_k": "0.29364468689981973212361859493348382026460052176143267540255343431",
+          "slot_term_inv_r_k": "0.56063845542463655163359471277823747983806160211476505302279665407"
+        },
+        "k_3": {
+          "J_k_q0": "7.9376177288612817775668893117805300090569177931271503519285575210",
+          "ratio_r_k": "1.8846052340081346139600025780899739256482036437697788156042086420",
+          "growth_stripped_rhat_k": "0.15405294859284012921766490831394975000855527939664229477658128451",
+          "slot_term_inv_r_k": "0.47333586612170273466294961783442795258660893509045762741835544434"
+        },
+        "k_4": {
+          "J_k_q0": "37.469309859212440097301393498994645248924328474531849497043023581",
+          "ratio_r_k": "4.7204729604165163892101985508134742166195759421953396517636172403",
+          "growth_stripped_rhat_k": "0.16746279828613101022703484543017538411482682916176048381975612708",
+          "slot_term_inv_r_k": "0.20161753988766592579579540682574409645866528331795433061572138951"
+        },
+        "k_5": {
+          "J_k_q0": "740.67057993244730079905943244873959446038761623040923602905633312",
+          "ratio_r_k": "19.767393173651992827057260730682795320646987036076481275294596878",
+          "growth_stripped_rhat_k": "0.30434448585772323783659223798919357461450912138042758199436979414",
+          "slot_term_inv_r_k": "0.049965823623745837717204680988293818794474551475500011367940044938"
+        },
+        "k_6": {
+          "J_k_q0": "52027.111912659104432791600268647298370473012933191036149817949728",
+          "ratio_r_k": "70.243254318815020116886080109665571339456645480125783026808798122",
+          "growth_stripped_rhat_k": "0.46935761504680949171642723024019680374916819885803731792512612801",
+          "slot_term_inv_r_k": "0.014186162883651570036016319822425891895043801819519948910612423976"
+        }
+      },
+      "neutron_colour_tower": {
+        "k_1": {
+          "J_k_q0": "3.1982300859515434779194971901584421409178152978422651366969891460",
+          "ratio_r_k": "3.1982300859515434779194971901584421409178152978422651366969891460",
+          "growth_stripped_rhat_k": "0.91439641676387050361913111010096226938221391897916272381889005268",
+          "slot_term_inv_r_k": "0.29122512587098975021484302955143582904383109820131985590190907966"
+        },
+        "k_2": {
+          "J_k_q0": "7.2165588413849498627269079156963139779891312537496681983799994908",
+          "ratio_r_k": "2.2564226611100325498057156094104148935679007058348817305047870405",
+          "growth_stripped_rhat_k": "0.18444635403904591340492304276216573054253264591034228557292238387",
+          "slot_term_inv_r_k": "0.40203414221966916880492902824817724751077055427629158498488665969"
+        },
+        "k_3": {
+          "J_k_q0": "30.785009541812299760012738931514682912052504151395080376637897837",
+          "ratio_r_k": "4.2658849208391215756355990668717995526315073251993262341347670636",
+          "growth_stripped_rhat_k": "0.099697339471571157966130714649262907280011092472161785317180422740",
+          "slot_term_inv_r_k": "0.22200491299343089114558094373378414074819325540526214959510119185"
+        },
+        "k_4": {
+          "J_k_q0": "624.01787470549942936764972578143897702405921732548639933540054525",
+          "ratio_r_k": "20.270186171550680501544352880756788290421171578559259337901754988",
+          "growth_stripped_rhat_k": "0.13544313016667110972305227933213353656193833243890376127427311843",
+          "slot_term_inv_r_k": "0.048741185457677926497748555343116553321890624593765705877029804338"
+        },
+        "k_5": {
+          "J_k_q0": "79135.695194948576762146916811339621185698858694895603013245569506",
+          "ratio_r_k": "126.81639164951176513727872282657212383028780067331989722464244029",
+          "growth_stripped_rhat_k": "0.24226989302340556464868680267158515000570797932957807945699030785",
+          "slot_term_inv_r_k": "0.0078700087235629678849961764860035503483450152945819536571709991655"
+        },
+        "k_6": {
+          "J_k_q0": "51671522.450959711968613942887744379401771955147049038997702032668",
+          "ratio_r_k": "652.94836070711653381681479646009514221258149515432700110368822026",
+          "growth_stripped_rhat_k": "0.35663807144146968555705309873228530218112045754064389395685608298",
+          "slot_term_inv_r_k": "0.0015309318667812437991061852721856439351224515578553965180940142577"
+        }
+      },
+      "single_bond_diagnostic_K6": {
+        "p_S_K6": "1.6404578492090750858238994795211046453725984842808778163570558276",
+        "n_S_K6": "0.97340630713211194834720391863470296490815299932907664653419174895",
+        "2H_B_per_A_K6": "0.91345154516804507651683639370371577646598876032867817854892199063",
+        "4He_B_per_A_K6": "1.2052219565675559880973792855741497608192905300877251336281517545",
+        "12C_B_per_A_K6": "1.3023397556288364124773250251802736787732571339977035297578054178"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218735787360728142402"
+}

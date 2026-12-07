@@ -16,7 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-braid-fluid",
     "papers/quantum-observable-universe/blocks/prop-discrete-vortex-spectrum",
-    "papers/quantum-observable-universe/blocks/prop-closure-unseen-subword"
+    "papers/quantum-observable-universe/blocks/prop-closure-unseen-subword",
+    "papers/quantum-observable-universe/blocks/prop-alexander-theorem",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
   ],
   "cites": [
     "references/moffatt-ricca-helicity",

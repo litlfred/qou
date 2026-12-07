@@ -1,0 +1,46 @@
+{
+ "T(2,2)": {
+  "contains degenerate tetrahedra": 25
+ },
+ "T(2,3)": {
+  "contains flat tetrahedra": 22,
+  "contains degenerate tetrahedra": 3
+ },
+ "T(2,4)": {
+  "contains flat tetrahedra": 9,
+  "contains degenerate tetrahedra": 16
+ },
+ "T(2,5)": {
+  "contains degenerate tetrahedra": 7,
+  "contains flat tetrahedra": 18
+ },
+ "T(2,6)": {
+  "contains flat tetrahedra": 12,
+  "contains degenerate tetrahedra": 13
+ },
+ "T(2,7)": {
+  "contains degenerate tetrahedra": 9,
+  "contains flat tetrahedra": 16
+ },
+ "T(3,4)": {
+  "contains flat tetrahedra": 25
+ },
+ "T(3,5)": {
+  "contains flat tetrahedra": 25
+ },
+ "V^2": {
+  "all tetrahedra positively oriented": 25
+ },
+ "V^3": {
+  "all tetrahedra positively oriented": 25
+ },
+ "V^4": {
+  "all tetrahedra positively oriented": 25
+ },
+ "V^5": {
+  "all tetrahedra positively oriented": 25
+ },
+ "V^6": {
+  "all tetrahedra positively oriented": 25
+ }
+}

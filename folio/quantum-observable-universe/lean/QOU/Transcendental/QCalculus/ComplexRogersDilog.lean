@@ -11,7 +11,7 @@ The five-term (pentagon) identity for a complex dilogarithm is the analytic
 input the 5₂ sum-rule lane is missing (bean `qou-xblo`). Its standard proof is:
 differentiate in one variable, show the derivative vanishes identically, then
 pin the constant. The algebraic half of step one is
-`QOU.QBeta.FiveTwo.pentagon_deriv_x_eq_zero`; **this module supplies the
+`FiveTwo.pentagon_deriv_x_eq_zero`; **this module supplies the
 analytic half**, namely that `cRogersL` really has the derivative that lemma
 assumes:
 
@@ -34,9 +34,13 @@ formality.
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 
 -- Ref: [neumann2004] library/0307092v2/0307092v2.pdf, Prop 2.5 (Rogers `R`, and `R(z;p,q)`)
+
+Archimedean step: T1 `hasDerivAt_cRogersL` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
+import QOU.Core.ComplexCutDomains
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
 import QOU.Transcendental.QCalculus.ComplexDilogarithmInversion
+import QOU.Core.DilogArgumentMaps
 
 namespace QOU.MathlibExt
 
@@ -50,11 +54,6 @@ Neumann writes `R(z) = ½·log z·log(1−z) − ∫₀^z log(1−t)/t dt`; the 
 noncomputable def cRogersL (z : ℂ) : ℂ :=
   cLiTwoExt z + Complex.log z * Complex.log (1 - z) / 2
 
-/-- `1 − z ≠ 0` from `1 − z ∈ slitPlane`. -/
-theorem one_sub_ne_zero_of_mem_slitPlane {z : ℂ} (h : (1 : ℂ) - z ∈ slitPlane) :
-    (1 : ℂ) - z ≠ 0 :=
-  Complex.slitPlane_ne_zero h
-
 /-- **The derivative of the Rogers dilogarithm.**
 
     L′(z) = −½·( log(1−z)/z + log z/(1−z) )
@@ -62,7 +61,7 @@ theorem one_sub_ne_zero_of_mem_slitPlane {z : ℂ} (h : (1 : ℂ) - z ∈ slitPl
 The `Li₂` term contributes `−log(1−z)/z` and the `½·log·log` term contributes
 `½·log(1−z)/z − ½·log z/(1−z)`; the two `log(1−z)/z` pieces combine to halve it.
 This is exactly the `rogersDeriv` that
-`QOU.QBeta.FiveTwo.pentagon_deriv_x_eq_zero` takes as given. -/
+`FiveTwo.pentagon_deriv_x_eq_zero` takes as given. -/
 theorem hasDerivAt_cRogersL {z : ℂ} (hz : z ∈ notCut) (hz0 : z ≠ 0)
     (hs : z ∈ slitPlane) (hs1 : (1 : ℂ) - z ∈ slitPlane) :
     HasDerivAt cRogersL
@@ -90,33 +89,8 @@ independent: `1 − z ∈ slitPlane` says exactly `z ∉ [1,∞)`, which is `not
 and `z ∈ slitPlane` already gives `z ≠ 0`. So the domain is the plane with
 **both** real cuts removed, and that is what `rogersDomain` names. -/
 
-/-- `1 − z ∈ slitPlane ↔ z ∈ notCut` — both say `z ∉ [1,∞)`. -/
-theorem one_sub_mem_slitPlane_iff {z : ℂ} : (1 : ℂ) - z ∈ slitPlane ↔ z ∈ notCut := by
-  rw [Complex.mem_slitPlane_iff, mem_notCut_iff]
-  simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im, zero_sub,
-    neg_ne_zero, sub_pos]
-  exact or_comm
-
-/-- **The domain of `cRogersL`**: `ℂ` with both real cuts `(−∞,0]` and `[1,∞)`
-removed. `slitPlane` handles `log z`, `notCut` handles both `cLiTwoExt` and
-`log (1−z)`. -/
-def rogersDomain : Set ℂ := Complex.slitPlane ∩ notCut
-
 theorem isOpen_rogersDomain : IsOpen rogersDomain :=
   Complex.isOpen_slitPlane.inter isOpen_notCut
-
-theorem ne_zero_of_mem_rogersDomain {z : ℂ} (hz : z ∈ rogersDomain) : z ≠ 0 :=
-  Complex.slitPlane_ne_zero hz.1
-
-theorem one_sub_ne_zero_of_mem_rogersDomain {z : ℂ} (hz : z ∈ rogersDomain) :
-    (1 : ℂ) - z ≠ 0 :=
-  Complex.slitPlane_ne_zero (one_sub_mem_slitPlane_iff.mpr hz.2)
-
-/-- A real point of `(0,1)` is in the domain — the base region the pentagon is
-continued from. -/
-theorem ofReal_mem_rogersDomain {t : ℝ} (h0 : 0 < t) (h1 : t < 1) :
-    (t : ℂ) ∈ rogersDomain :=
-  ⟨Complex.ofReal_mem_slitPlane.2 h0, Or.inr (by simpa using h1)⟩
 
 /-- `hasDerivAt_cRogersL`, with the four hypotheses collapsed to membership of
 `rogersDomain`. -/
@@ -180,20 +154,12 @@ theorem clog_div_of_pos {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
   push_cast
   ring
 
-/-- **On `0 < x, y < 1` every pentagon argument is a positive real.**
-
-The five are `x`, `y`, `(1−x)/(1−xy)`, `1−xy`, `(1−y)/(1−xy)`, and the two
-`1 − aᵢ` that the Rogers derivative also needs are `x(1−y)/(1−xy)` and
-`y(1−x)/(1−xy)`. Positivity of all of them is what makes the log expansions
-unconditional there. -/
-theorem pentagon_args_pos {x y : ℝ} (hx0 : 0 < x) (hx1 : x < 1)
-    (hy0 : 0 < y) (hy1 : y < 1) :
-    0 < 1 - x * y ∧ 0 < (1 - x) / (1 - x * y) ∧ 0 < (1 - y) / (1 - x * y)
-      ∧ 0 < x * (1 - y) / (1 - x * y) ∧ 0 < y * (1 - x) / (1 - x * y) := by
-  have hxy : x * y < 1 := by nlinarith
-  have h0 : 0 < 1 - x * y := by linarith
-  refine ⟨h0, div_pos (by linarith) h0, div_pos (by linarith) h0,
-    div_pos (by nlinarith) h0, div_pos (by nlinarith) h0⟩
+/-! **On `0 < x, y < 1` every pentagon argument is a positive real.** The five are
+`x`, `y`, `(1−x)/(1−xy)`, `1−xy`, `(1−y)/(1−xy)`, and the two `1 − aᵢ` that the Rogers
+derivative also needs are `x(1−y)/(1−xy)` and `y(1−x)/(1−xy)`. Their positivity
+(`pentagon_args_pos`) is order algebra, proved over an ordered commutative ring in
+`QOU.Core.DilogArgumentMaps` and re-exported here. -/
+export QOU.Core.DilogArgumentMaps (pentagon_args_pos)
 
 /-- **The three log expansions hold on the positive real square.**
 
@@ -457,22 +423,5 @@ theorem branch_im {y : ℂ} :
     (2 * Complex.log y - 3 * Complex.log (1 - y)).im
       = 2 * y.arg - 3 * ((1 : ℂ) - y).arg := by
   simp [Complex.sub_im, Complex.mul_im, Complex.log_im, Complex.log_re]
-
-/-- `Im(p/q) > 0` for a positive real `p` and a `q` below the axis. -/
-theorem im_div_ofReal_pos {p : ℝ} (hp : 0 < p) {q : ℂ} (hq : q ≠ 0) (hqim : q.im < 0) :
-    0 < ((p : ℂ) / q).im := by
-  have hns : 0 < Complex.normSq q := Complex.normSq_pos.2 hq
-  rw [Complex.div_im]
-  simp only [Complex.ofReal_im, Complex.ofReal_re, zero_mul, zero_div, zero_sub, neg_pos]
-  exact div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg hp hqim) hns
-
-/-- `Im(p/q) < 0` for a positive real `p` and a `q` above the axis. -/
-theorem im_div_ofReal_neg {p : ℝ} (hp : 0 < p) {q : ℂ} (hq : q ≠ 0) (hqim : 0 < q.im) :
-    ((p : ℂ) / q).im < 0 := by
-  have hns : 0 < Complex.normSq q := Complex.normSq_pos.2 hq
-  rw [Complex.div_im]
-  simp only [Complex.ofReal_im, Complex.ofReal_re, zero_mul, zero_div, zero_sub,
-    neg_lt_zero]
-  exact div_pos (mul_pos hp hqim) hns
 
 end QOU.MathlibExt

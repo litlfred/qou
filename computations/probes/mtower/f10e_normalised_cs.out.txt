@@ -1,0 +1,10 @@
+q0 = 1.109978582751380807591669  (rows read from f10e_paired_word_probe.out.txt at 10 digits)
+        p (n = 3): R^_k = 4.039081 8.5931456 14.216299 26.446543   ladder r^_k(x^+ x) [Markov state] = 0.44583266 0.43003468 0.96971023 9.8664215
+        n (n = 3): R^_k = 5.4490633 20.842151 109.60294 359.03576   ladder r^_k(x^+ x) [Markov state] = 0.84295128 1.6195113 15.793004 320.35925
+        G (n = 3): R^_k = 1.0031451 1.0818598 2.1028695 83.700044   ladder r^_k(x^+ x) [Markov state] = 1.0002625 1.02036 1.3275121 4.2586145
+   bond.p (n = 4): R^_k = 4.0379725 8.4453086 14.347456 84.147021   ladder r^_k(x^+ x) [Markov state] = 0.4465729 0.43541361 1.1471383 47.738175
+   bond.n (n = 4): R^_k = 5.4329794 19.227257 90.22159 1075.3987   ladder r^_k(x^+ x) [Markov state] = 0.84105961 1.509561 14.653179 1443.6971
+   bond.G (n = 4): R^_k = 1.0061917 1.168414 4.8934186 2764.469   ladder r^_k(x^+ x) [Markov state] = 1.0002869 1.031222 1.7069182 19.78837
+
+  per-colour CS, R^_k >= 1 on every piece and k: True
+  signs of ln r^_k(x^+ x) in the Markov-normalised state: [-1, 1]

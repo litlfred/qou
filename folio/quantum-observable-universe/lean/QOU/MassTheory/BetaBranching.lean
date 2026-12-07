@@ -91,7 +91,9 @@ theorem w_up {B : Finset ℕ} {b : ℕ} (hb : b ∈ B) (hb1 : b + 1 ∉ B) :
   have hf : (b.factorial : ℚ) ≠ 0 := by positivity
   have hfA : ∏ x ∈ A, (x.factorial : ℚ) ≠ 0 := prod_ne_zero_iff.mpr (fun _ _ => by positivity)
   push_cast
-  field_simp
+  simp only [div_eq_mul_inv, mul_inv]
+  linear_combination (-(D A * ((-1 : ℚ) ^ #({x ∈ A | b < x}) * ∏ x ∈ A, ((b : ℚ) + 1 - x))) *
+    ((b : ℚ) + 1)⁻¹ * ((b.factorial : ℚ))⁻¹ * (∏ x ∈ A, (x.factorial : ℚ))⁻¹) * mul_inv_cancel₀ hne
 
 /-- Moving bead `b ↦ b-1` multiplies the weight by `wDown`. -/
 theorem w_down {B : Finset ℕ} {b : ℕ} (hb : b ∈ B) (h1 : 1 ≤ b) (hb1 : b - 1 ∉ B) :
@@ -119,7 +121,12 @@ theorem w_down {B : Finset ℕ} {b : ℕ} (hb : b ∈ B) (h1 : 1 ≤ b) (hb1 : b
   have hfA : ∏ x ∈ A, (x.factorial : ℚ) ≠ 0 := prod_ne_zero_iff.mpr (fun _ _ => by positivity)
   rw [Nat.cast_sub h1]
   push_cast
-  field_simp
+  simp only [div_eq_mul_inv, mul_inv]
+  linear_combination (-(D A * ((-1 : ℚ) ^ #({x ∈ A | b < x}) * ∏ x ∈ A, ((b : ℚ) - 1 - x))) *
+      (((b - 1).factorial : ℚ))⁻¹ * (∏ x ∈ A, (x.factorial : ℚ))⁻¹) * mul_inv_cancel₀ hne
+    + (-(D A * ((-1 : ℚ) ^ #({x ∈ A | b < x}) * ∏ x ∈ A, ((b : ℚ) - 1 - x))) *
+      (((b - 1).factorial : ℚ))⁻¹ * (∏ x ∈ A, (x.factorial : ℚ))⁻¹ *
+      ((∏ c ∈ A, ((b : ℚ) - c)) * (∏ c ∈ A, ((b : ℚ) - c))⁻¹)) * mul_inv_cancel₀ hb0
 
 /-- Hooks: `∏_{b∈B} ∏_{g<b, g∉B} (b - g)`. -/
 def hookProd (B : Finset ℕ) : ℚ := ∏ b ∈ B, ∏ g ∈ (range b).filter (· ∉ B), ((b : ℚ) - g)
@@ -143,7 +150,7 @@ theorem w_eq_inv_hookProd (B : Finset ℕ) : w B = (hookProd B)⁻¹ := by
   have hF : ∏ b ∈ B, (b.factorial : ℚ) ≠ 0 := prod_ne_zero_iff.mpr (fun _ _ => by positivity)
   have hH : hookProd B ≠ 0 := fun h0 => hF (by rw [← h, h0, zero_mul])
   have hD : D B ≠ 0 := fun h0 => hF (by rw [← h, h0, mul_zero])
-  unfold w; rw [← h]; field_simp
+  unfold w; rw [← h, mul_comm, ← div_div, div_self hD, one_div]
 
 /-! ### Moves on beta-sets: size, contents, card -/
 

@@ -1434,15 +1434,6 @@
       "lean": "qou:QOU.Core.AlgebraicSubstrate.LocalCohomologyGroup"
     },
     {
-      "slug": "local-q-zeta-function",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "Geometric stability via the Weil bound",
-      "block": "def:local-q-zeta-function",
-      "kind": "definition",
-      "lean": "qou:QOU.BringsSurface.LocalQZetaFunction"
-    },
-    {
       "slug": "local-shadow-ordering",
       "chapter": "climax-volume-mass",
       "chapterTitle": "q-Hyperbolic Geometry",
@@ -1884,15 +1875,6 @@
       "lean": "qou:QOU.QCasimir"
     },
     {
-      "slug": "q-chebyshev-function",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "Spectral trace and Tannaka--Krein duality",
-      "block": "def:q-chebyshev-function",
-      "kind": "definition",
-      "lean": "qou:QOU.BringsSurface.QChebyshevFunction"
-    },
-    {
       "slug": "q-deformed-commutator",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
@@ -1938,15 +1920,6 @@
       "lean": "qou:QOU.QExponential"
     },
     {
-      "slug": "q-flat-connection",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "$\\mathbb{G}_m$-torsors and $q$-local systems",
-      "block": "def:q-flat-connection",
-      "kind": "definition",
-      "lean": "qou:QOU.QFlatConnection"
-    },
-    {
       "slug": "q-from-epsilon",
       "chapter": "stochastic-mechanics",
       "chapterTitle": "Stochastic Mechanics",
@@ -1974,24 +1947,6 @@
       "lean": "qou:QOU.QHeatEquation"
     },
     {
-      "slug": "q-hecke-eigensheaf",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "$q$-Hecke correspondences",
-      "block": "def:q-hecke-eigensheaf",
-      "kind": "definition",
-      "lean": "qou:QOU.QHeckeEigensheaf"
-    },
-    {
-      "slug": "q-hecke-operator",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "$q$-Hecke correspondences",
-      "block": "def:q-hecke-operator",
-      "kind": "definition",
-      "lean": "qou:QOU.QHeckeOperator"
-    },
-    {
       "slug": "q-hodge-star",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
@@ -1999,24 +1954,6 @@
       "block": "def:q-hodge-star",
       "kind": "definition",
       "lean": "qou:QOU.QHodgeStar"
-    },
-    {
-      "slug": "q-langlands-dual",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "The $q$-Geometric Langlands conjecture",
-      "block": "def:q-langlands-dual",
-      "kind": "definition",
-      "lean": "qou:QOU.QLanglandsDual"
-    },
-    {
-      "slug": "q-local-system",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "$\\mathbb{G}_m$-torsors and $q$-local systems",
-      "block": "def:q-local-system",
-      "kind": "definition",
-      "lean": "qou:QOU.QLocalSystem"
     },
     {
       "slug": "q-logarithm",
@@ -2044,15 +1981,6 @@
       "block": "def:q-navier-stokes",
       "kind": "definition",
       "lean": "qou:QOU.FluidDynamics.QNavierStokes"
-    },
-    {
-      "slug": "q-oper",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "The $q$-Geometric Langlands conjecture",
-      "block": "def:q-oper",
-      "kind": "definition",
-      "lean": "qou:QOU.QOper"
     },
     {
       "slug": "q-pochhammer-partial-product",
@@ -2089,15 +2017,6 @@
       "block": "def:Q-value-transition",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.Archimedean.QqValue.value"
-    },
-    {
-      "slug": "q-von-mangoldt-function",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "Spectral trace and Tannaka--Krein duality",
-      "block": "def:q-von-mangoldt-function",
-      "kind": "definition",
-      "lean": "qou:QOU.BringsSurface.QVonMangoldtFunction"
     },
     {
       "slug": "q-yang-mills-levi",

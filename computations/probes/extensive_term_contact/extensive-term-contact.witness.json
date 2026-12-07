@@ -1,0 +1,56 @@
+{
+  "probe": "extensive_term_contact",
+  "beans": [
+    "qou-brng",
+    "qou-h1e0"
+  ],
+  "q0_pin": "proton",
+  "result": {
+    "rows_A_ge_16": 2484,
+    "b_pair_MeV": "2.27828018651",
+    "P1_edge_per_A_relative_spread": "0.0663788",
+    "P1_pass": false,
+    "P2_w_per_contact_MeV": "0.5663",
+    "P2_R2_contacts": "0.984946",
+    "P2_w_per_nucleon_MeV": "2.58759",
+    "P2_R2_A": "0.981338",
+    "P2_pass": true,
+    "P2_w_over_b_pair": "0.248565",
+    "P3_mV_MeV": "3.8574",
+    "P3_mS_MeV": "6.82472",
+    "P3_pass": true,
+    "bands": {
+      "16-40": {
+        "n": 192,
+        "mean_R_per_contact_MeV": "0.395737",
+        "mean_R_per_A_MeV": "1.37346"
+      },
+      "41-100": {
+        "n": 598,
+        "mean_R_per_contact_MeV": "0.570059",
+        "mean_R_per_A_MeV": "2.31808"
+      },
+      "101-160": {
+        "n": 760,
+        "mean_R_per_contact_MeV": "0.573282",
+        "mean_R_per_A_MeV": "2.54389"
+      },
+      "161-300": {
+        "n": 934,
+        "mean_R_per_contact_MeV": "0.567112",
+        "mean_R_per_A_MeV": "2.6278"
+      }
+    },
+    "note": "Diagnostic shape measurement against AME2020 (comparison boundary). Not a fit that enters anything."
+  },
+  "scriptFile": "extensive_term_contact_probe.py",
+  "scriptHash": "c31e2b2e056d",
+  "scriptCommitSha": "4dc868cc3ebed3690945a9b394a53174c7bbde1a",
+  "commitSha": "4dac080a39729ec3128ea9ea21a42f16f8fedfff",
+  "engine": "python",
+  "computedAt": "2026-12-05T11:09:37.244998+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "evaluator built at q_at(85), the proton pin"
+}

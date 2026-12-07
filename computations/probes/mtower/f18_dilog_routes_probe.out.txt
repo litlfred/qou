@@ -1,0 +1,91 @@
+q0 = 1.109978582751380807591669, h = 0.209060298795639, p = q^-2 = 0.811653754365758, ln q = 0.10434072031952
+
+=== Route 4: multi-slot quantum-cluster dilog (Nahm sum of the ordered Psi-product) ===
+  dictionary: Lam_il = -eps_il/2 for X_i X_l = q^{2 eps_il} X_l X_i (ordered product i < l)
+  [PASS] M0 Weyl factor: q^{a b eps} == p^{-a b eps/2}
+  [PASS] M1 cluster decomposition: Phi(block) = product (|diff| < 1e-40)
+  [PASS] M1 one slot: Nahm(x, A=1) = E(x)
+  [PASS] M6 over/under eps vanishes on every pure test braid (incl. full twist, Borromean)
+  [PASS] M6 eps respects the braid relation (s1s2s1 vs s2s1s2)
+  [PASS] M6 eps of s1 s1^-1 = 0 (Reidemeister II)
+  charts (k = 1): def x_p = 0.24758107, x_n = 0.18351778;  bar x_p = 1.690564, x_n = 2.3659521
+  def chart 1/R^, lambda = 1.0: B(2H) = 0.029488224, B(3H) = 0.073344846, B(3He) = 0.086511496, B(4He) = 0.14499278
+     ratios 3H/2H, 3He/2H, 4He/2H = 2.4873, 2.9338, 4.917   (AME 3.81, 3.47, 12.72)
+     4He Ursell per subset: u2 = [0.038186, 0.029488, 0.029488, 0.029488, 0.029488, 0.022809]
+                            u3 = [-0.010651, -0.010651, -0.0084409, -0.0084409]
+                            u4 = 0.0042282
+  def chart 1/R^, lambda = 0.5: B(2H) = 0.016457775, B(3H) = 0.042655058, B(3He) = 0.050643014, B(4He) = 0.087666008
+     ratios 3H/2H, 3He/2H, 4He/2H = 2.5918, 3.0771, 5.3267   (AME 3.81, 3.47, 12.72)
+     4He Ursell per subset: u2 = [0.021438, 0.016458, 0.016458, 0.016458, 0.016458, 0.012644]
+                            u3 = [-0.0037101, -0.0037101, -0.0029047, -0.0029047]
+                            u4 = 0.00098267
+  def chart 1/R^ (J+15 check), lambda = 0.5: B(2H) = 0.016457775, B(3H) = 0.042655058, B(3He) = 0.050643014, B(4He) = 0.087666008
+     ratios 3H/2H, 3He/2H, 4He/2H = 2.5918, 3.0771, 5.3267   (AME 3.81, 3.47, 12.72)
+     4He Ursell per subset: u2 = [0.021438, 0.016458, 0.016458, 0.016458, 0.016458, 0.012644]
+                            u3 = [-0.0037101, -0.0037101, -0.0029047, -0.0029047]
+                            u4 = 0.00098267
+  [PASS] truncation stable at J vs J+15 (1e-30)
+  def chart 1/R^, lambda = -0.5: Nahm matrix not positive semidefinite for n = 4 (eigenvalue 1+3lam = -0.5) -> 4He sum DIVERGES; not computed
+  def chart 1/R^, lambda = -1.0: Nahm matrix not positive semidefinite for n = 4 (eigenvalue 1+3lam = -2.0) -> 4He sum DIVERGES; not computed
+  bar chart 1/R*, lambda = 1: needs x < 1 per slot for the j-direction sums; x_n = 2.3659521 -> DIVERGES
+  bar chart 1/R*, lambda = 0.5: B(2H) = 0.44642417, B(3H) = 1.1753181, B(3He) = 1.0393771, B(4He) = 1.8904767
+     ratios 3H/2H, 3He/2H, 4He/2H = 2.6327, 2.3282, 4.2347   (AME 3.81, 3.47, 12.72)
+     4He Ursell per subset: u2 = [0.36972, 0.44642, 0.44642, 0.44642, 0.44642, 0.54263]
+                            u3 = [-0.22319, -0.22319, -0.26016, -0.26016]
+                            u4 = 0.15913
+  bar chart 1/R*, lambda = -0.5: Nahm matrix not positive semidefinite for n = 4 (eigenvalue 1+3lam = -0.5) -> 4He sum DIVERGES; not computed
+  bar chart 1/R*, lambda = -1.0: Nahm matrix not positive semidefinite for n = 4 (eigenvalue 1+3lam = -2.0) -> 4He sum DIVERGES; not computed
+  (c) u4 > u3 > 0 holds for: NONE
+  u3 sign by case: [('def chart 1/R^', '1.0', 'u3<0'), ('def chart 1/R^', '0.5', 'u3<0'), ('bar chart 1/R*', '0.5', 'u3<0')]
+  [PASS] M2 sign rule: every convergent uniform case has all u3 < 0
+  M5 extensivity, lambda = 1/2, A identical p-slots (def chart):
+     A = 2: B = 0.021437529, B/A = 0.010718764, B/C(A,2) = 0.021437529
+     A = 3: B = 0.059569069, B/A = 0.019856356, B/C(A,2) = 0.019856356
+     A = 4: B = 0.1112061, B/A = 0.027801526, B/C(A,2) = 0.018534351
+     A = 5: B = 0.17407554, B/A = 0.034815109, B/C(A,2) = 0.017407554
+     A = 6: B = 0.24648541, B/A = 0.041080901, B/C(A,2) = 0.01643236
+  M4 per-bond variant, 3 nucleons (triangle of bonds), x_b = def x_p (illustrative):
+     lambda = 0.5: first-order 3-body u3 = 0.059569069 (sign +; prediction sign(lambda))
+  [PASS] M4 per-bond u3 has the sign of lambda = 0.5
+     lambda = -0.5: first-order 3-body u3 = -0.098831741 (sign -; prediction sign(lambda))
+  [PASS] M4 per-bond u3 has the sign of lambda = -0.5
+     4He per-bond u4: leading order is a product of two bond-bond edges along a path of 4 nucleons,
+     i.e. second order, coefficient -h (ln p)^2 lam^2 <j><j>Var(j) < 0 for either sign: predicted u4 < 0.
+  exploratory (not pre-registered): oriented 3-cycle eps -> Lam = (+1/2, +1/2, -1/2) in order (1,2,3):
+     u2 = 0.016457775, -0.021471984, 0.012644176;  u3 = 0.0014046944  (one pair anti-binds; order-dependent)
+
+=== Route 1: modularity ===
+  [PASS] N1 E(1) = p^{1/48} f_Weber(tau) (|diff| < 1e-40)
+  [PASS] N1 Weber f is S-invariant: f(-1/tau) = f(tau)
+  f(1) = 0.823051314580334298898792813195;  closed form h(pi^2/(24 ln q) - ln q/24) = 0.823051314580334298898792813195
+  dual-nome remainder e^(-pi^2/ln q) = 8.318e-42
+  [PASS] N1 f(1) = h(pi^2/(24 ln q) - ln q/24) + O(e^{-pi^2/ln q})
+  [PASS] N2 sum_j tau(P_j) y^j = 1/((1 - qY)(1 - Y/q)), Y = y/[2] (rational in q)
+  x = 0.2475: f(x)+f(1/x) - 2f(1) - h ln^2x/(4 ln q) = -4.732e-42;  f(x) - f(1/x) = -2.155298779
+  [PASS] N3 Gaussian inversion exact to the dual nome at x = 0.2475
+  x = 1.69: f(x)+f(1/x) - 2f(1) - h ln^2x/(4 ln q) = -6.941e-42;  f(x) - f(1/x) = 0.740262085
+  [PASS] N3 Gaussian inversion exact to the dual nome at x = 1.69
+  x = 5.0: f(x)+f(1/x) - 2f(1) - h ln^2x/(4 ln q) = -4.292e-42;  f(x) - f(1/x) = 2.561911581
+  [PASS] N3 Gaussian inversion exact to the dual nome at x = 5.0
+
+=== Route 2: pentagon / quantum exponential ===
+  [PASS] P1 E(U+V) = E(U)E(V) (UV = Q VU) has a unique solution given c1, consistent for all k, n <= 6
+  [PASS] P1 c_n = c1^n (1-t)^n/(t;t)_n, t = Q^-1: Euler's 1/(x;t)_inf exponential
+  [PASS] P1 reversed ordering gives the other Euler exponential, p^{n(n+1)/2}/(p;p)_n with p = Q^-1 (our E-type)
+  => the level product of E (per-level additivity of f) is DERIVED from the quantum-exponential law,
+     and the ORDER of the Weyl pair selects (-x;p)_inf [f = -Li2^q(-x)] vs 1/(x;p)_inf [Li2^q(x)]:
+     the pentagon converts the polylog SIGN into an ordering, not the x <-> 1/x orientation.
+
+=== Route 3: Bloch-Wigner / volume ===
+  Vol(4_1) = 2 D(e^(i pi/3)) = 2.02988321281930725;  Re Li2(e^(i pi/3)) = 0.27415567780803773941 = pi^2/36 = 0.27415567780803773941
+  [PASS] V2 Re Li2(e^{i pi/3}) = pi^2/36
+  q0: f(-e^(i pi/3)) = (-0.275562299424918 - 1.01520591318525j);  classical -Li2(e^(i pi/3)) = (-0.274155677808038 - 1.01494160640965j)
+  -2 Im f_q0(-w) = 2.0304118263705 vs Vol(4_1) = 2.02988321281931 (ratio 1.00026041575)
+     q = 1.01: -2 Im f(-w) = 2.02988812653872
+     q = 1.001: -2 Im f(-w) = 2.02988326240835
+  [PASS] V1 classical limit: -2 Im f(-w) -> Vol(4_1) (q = 1.001 within 1e-3)
+  integers from dilog torsion identities are rationals times pi^2 (Rogers L at torsion Bloch elements);
+  CS(4_1) = 0 (amphichiral): the real part of 4_1's complex volume carries no integer. Neither 12 nor the
+  explicit factor 2 of m_p/m_e = 2(Vol/hbar_q^2)F_Bor - 12 is output; Vol = 2D(w) is the tetrahedron count.
+
+SUMMARY: 22/22 checks PASS

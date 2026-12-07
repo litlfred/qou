@@ -45,6 +45,7 @@ export default chapter({
       blocks: [
         "quantum-universe-intro",
         "frobenius-hopf-substrate",
+        "frobenius-hopf-two-coproducts",
         "quantum-universe",
         // Light-touch physical motivation for each axiom, and the
         // foreshadow of ch:knots-particles-confinement §1 (the braiding's
@@ -102,6 +103,8 @@ export default chapter({
         "positive-definite-dagger-proof",
         "positive-dagger-su2",
         "dagger-notation",
+        "transcription-naturality-and-tannakian-comparison",
+        "transcription-naturality-and-tannakian-comparison-proof",
         "tannaka-krein-overview",
         "axiom-independence",
       ],

@@ -104,11 +104,22 @@ from __future__ import annotations
 
 import argparse
 import ast
+import json
 import re
+import sys
+import warnings
 from pathlib import Path
+
+warnings.filterwarnings("ignore", category=SyntaxWarning)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+DEFAULT_CAST_BASELINE = HERE / "f64-cast-baseline.json"
+
+#: Inline suppression marker: requires `# float64-ok: <non-empty reason>` on the
+#: offending line. Bare `# float64-ok` with no explanation is ignored. Never
+#: exempts `LAUNDERED` (`mpf(str(<f64>))` has no legitimate use).
+_FLOAT64_OK_RE = re.compile(r"#.*\bfloat64-ok\s*:\s*\S+")
 
 # f64-valued substrate names. Their high-precision partners are the `_MP`
 # suffix and `Q_50_DIGIT_STR`; anything here is a double by construction.
@@ -559,6 +570,13 @@ def native_f64_entry_calls(tree: ast.AST) -> list:
     return hits
 
 
+def _line_has_float64_ok(lines: list[str], lineno: int) -> bool:
+    """True when 1-based `lineno` carries `# float64-ok: <non-empty reason>`."""
+    if 1 <= lineno <= len(lines):
+        return bool(_FLOAT64_OK_RE.search(lines[lineno - 1]))
+    return False
+
+
 def scan_source(src: str) -> dict:
     """Classify one module. Pure over text — self-tested below.
 
@@ -572,7 +590,12 @@ def scan_source(src: str) -> dict:
         tree = ast.parse(src)
     except SyntaxError:
         return blank
-    native = native_f64_entry_calls(tree) + wrapper_default_f64_calls(tree)
+    src_lines = src.splitlines()
+    raw_native = native_f64_entry_calls(tree) + wrapper_default_f64_calls(tree)
+    native = [
+        (ln, why) for ln, why in raw_native
+        if not _line_has_float64_ok(src_lines, ln)
+    ]
     names = f64_imports(tree)
     mods = f64_module_aliases(tree)
     if not names and not mods:
@@ -586,7 +609,11 @@ def scan_source(src: str) -> dict:
     aliases = _mpmath_aliases(tree)
     parents = _parents(tree)
     laundered = laundered_calls(tree, names, aliases)
-    casts, display = f64_casts(tree, names, mods, parents)
+    raw_casts, display = f64_casts(tree, names, mods, parents)
+    casts = [
+        (ln, orig) for ln, orig in raw_casts
+        if not _line_has_float64_ok(src_lines, ln)
+    ]
     numpy = numpy_kernel_ops(tree, *_numpy_aliases(tree))
 
     if laundered:
@@ -737,9 +764,45 @@ CASES = [
     ("f64 import beside mpmath, no cast, no kernel, is the weakest tier",
      "import mpmath as mp\nfrom q_parameter import Q\nQ_LOCAL = Q\n",
      "F64_IMPORT"),
+    # --- inline `# float64-ok: <reason>` exemptions (bean qou-f64g) ---
+    ("# float64-ok: <reason> exempts a deliberate F64_CAST (e.g. SDP solver input)",
+     "import mpmath as mp\nfrom q_parameter import Q\n"
+     "x = float(Q)  # float64-ok: Clarabel SDP solver float64 input\n",
+     "F64_IMPORT"),
+    ("bare `# float64-ok` with NO reason is NOT exempted",
+     "import mpmath as mp\nfrom q_parameter import Q\n"
+     "x = float(Q)  # float64-ok\n",
+     "F64_CAST"),
+    ("`# float64-ok: ...` NEVER exempts LAUNDERED (`mpf(str(<f64>))`)",
+     "import mpmath as mp\nfrom q_parameter import Q\n"
+     "x = mp.mpf(str(Q))  # float64-ok: never valid\n",
+     "LAUNDERED"),
+    ("# float64-ok: <reason> exempts a deliberate F64_ENGINE_ENTRY line",
+     "import pyhecke_native\n"
+     "c = pyhecke_native.chi_lambda_braid([2, 1], w, 1.1)  # float64-ok: f64 floor test\n",
+     None),
     ("a module touching neither is silent", "x = 1\n", None),
     ("unparseable source is skipped, not guessed", "def (\n", None),
 ]
+
+
+def _check_cast_ratchet(
+    live_casts: dict[str, int],
+    baseline_casts: dict[str, int],
+) -> tuple[list[tuple[str, int]], list[tuple[str, int, int]], int]:
+    """Compare live `{relpath: cast_count}` against `baseline_casts`."""
+    new_files: list[tuple[str, int]] = []
+    grown_files: list[tuple[str, int, int]] = []
+    for rel, cnt in sorted(live_casts.items()):
+        if rel not in baseline_casts:
+            new_files.append((rel, cnt))
+        elif cnt > baseline_casts[rel]:
+            grown_files.append((rel, baseline_casts[rel], cnt))
+    drained = sum(
+        1 for rel, b_cnt in baseline_casts.items()
+        if live_casts.get(rel, 0) < b_cnt
+    )
+    return new_files, grown_files, drained
 
 
 def self_test() -> int:
@@ -784,6 +847,25 @@ def self_test() -> int:
                 print(f"        MISSING from the table: {k} -> {derived[k]}")
             for k in sorted(set(NATIVE_EXACT_SIBLING) - set(derived)):
                 print(f"        STALE in the table:     {k}")
+
+    # Test native_entry_disposition + _check_cast_ratchet (bean qou-f64g).
+    disp_ok = (
+        native_entry_disposition("pyhecke_native.chi_lambda_braid_mpfr(s,w,q,50)\nfmt(x)\n") == "deliberate"
+        and native_entry_disposition("mp.nstr(x, 16)\n") == "harmless"
+        and native_entry_disposition("mp.nstr(x, 25)\n") == "actionable"
+        and native_entry_disposition("fmt(x)\n") == "actionable"
+    )
+    fails += not disp_ok
+    total += 1
+    print(f"  {'ok  ' if disp_ok else 'FAIL'}  native_entry_disposition classifies deliberate/harmless/actionable")
+
+    r_ok = (
+        _check_cast_ratchet({"a.py": 1}, {"a.py": 2, "b.py": 1}) == ([], [], 2)
+        and _check_cast_ratchet({"a.py": 3, "c.py": 1}, {"a.py": 2}) == ([("c.py", 1)], [("a.py", 2, 3)], 0)
+    )
+    fails += not r_ok
+    total += 1
+    print(f"  {'ok  ' if r_ok else 'FAIL'}  F64_CAST ratchet passes on drain and fires on new/grown")
 
     print(f"\n{total - fails}/{total} passed")
     return 1 if fails else 0
@@ -848,7 +930,28 @@ def main() -> int:
     ap.add_argument("--tier", choices=("LAUNDERED", "F64_CAST",
                                        "F64_ENGINE_ENTRY", "NUMPY_ON_Q",
                                        "F64_DISPLAY", "F64_IMPORT"))
-    ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--self-test", "--selftest", action="store_true", dest="self_test")
+    ap.add_argument(
+        "--strict",
+        "--check",
+        action="store_true",
+        dest="strict",
+        help=(
+            "blocking gate mode: fail if LAUNDERED > 0, actionable "
+            "F64_ENGINE_ENTRY > 0, or any F64_CAST file is new/grown vs "
+            "computations/f64-cast-baseline.json"
+        ),
+    )
+    ap.add_argument(
+        "--baseline",
+        default=str(DEFAULT_CAST_BASELINE),
+        help="path to F64_CAST draining baseline JSON",
+    )
+    ap.add_argument(
+        "--rebaseline",
+        action="store_true",
+        help="shrink F64_CAST baseline to live counts (refuses to grow)",
+    )
     a = ap.parse_args()
     if a.self_test:
         return self_test()
@@ -1000,10 +1103,74 @@ def main() -> int:
         print(f"  … and {len(imports) - _cap} more; pass --tier for the full list")
 
     print("\nFix by reading the high-precision name: Q_50_DIGIT_STR / the _MP\n"
-          "family / flavor_split_leading(q) — not by widening a tolerance.\n"
-          "Exit status reflects LAUNDERED + F64_CAST only; "
-          "F64_ENGINE_ENTRY,\n"
-          "NUMPY_ON_Q, F64_DISPLAY and F64_IMPORT never fail a run.")
+          "family / flavor_split_leading(q) — not by widening a tolerance.")
+
+    live_casts = {path: len(r["casts"]) for _, path, r in casts}
+    baseline_path = Path(a.baseline)
+
+    if a.rebaseline:
+        if baseline_path.exists():
+            raw_b = json.loads(baseline_path.read_text(encoding="utf-8"))
+            old_b = dict(raw_b.get("files", raw_b))
+            new_f, grown_f, _ = _check_cast_ratchet(live_casts, old_b)
+            if new_f or grown_f:
+                print("REFUSING --rebaseline: baselines drain, never grow.",
+                      file=sys.stderr)
+                for rel, cnt in new_f:
+                    print(f"  NEW:   {rel} ({cnt} site(s))", file=sys.stderr)
+                for rel, oc, nc in grown_f:
+                    print(f"  GROWN: {rel} ({oc} -> {nc})", file=sys.stderr)
+                return 1
+        payload = {
+            "_comment": (
+                "Draining baseline for F64_CAST in computations/f64_into_mpmath_audit.py "
+                "(bean qou-f64g). Maps repo-relative path -> max value-position float(<f64>) "
+                "site count for remaining numpy/Clarabel/SDP/legacy float64-engine modules. "
+                "Counts may only shrink; never metric-game by deleting casts without "
+                "migrating the underlying engine to exact mpf/MPFR."
+            ),
+            "total_files": len(live_casts),
+            "total_sites": sum(live_casts.values()),
+            "files": dict(sorted(live_casts.items())),
+        }
+        baseline_path.write_text(
+            json.dumps(payload, indent=2, sort_keys=False) + "\n",
+            encoding="utf-8",
+        )
+        print(f"\nWrote {baseline_path} ({len(live_casts)} files, "
+              f"{sum(live_casts.values())} sites).")
+        return 0
+
+    if a.strict:
+        if not baseline_path.exists():
+            print(f"\nMISSING BASELINE: {baseline_path} (required for --strict).",
+                  file=sys.stderr)
+            return 1
+        raw_b = json.loads(baseline_path.read_text(encoding="utf-8"))
+        base_casts = dict(raw_b.get("files", raw_b))
+        new_f, grown_f, drained = _check_cast_ratchet(live_casts, base_casts)
+        actionable_native = split["actionable"]
+        print(
+            f"\nSTRICT GATE SUMMARY (vs {baseline_path.name}):\n"
+            f"  LAUNDERED (max 0):                  {len(laundered)} file(s)\n"
+            f"  F64_ENGINE_ENTRY actionable (max 0): {len(actionable_native)} file(s)\n"
+            f"  F64_CAST ratchet:                   {len(new_f)} NEW, "
+            f"{len(grown_f)} GROWN, {drained} drained "
+            f"(live {len(live_casts)}/{sum(live_casts.values())} vs baseline "
+            f"{len(base_casts)}/{sum(base_casts.values())})"
+        )
+        for rel, cnt in new_f:
+            print(f"    NEW F64_CAST:   {rel} ({cnt} site(s))")
+        for rel, oc, nc in grown_f:
+            print(f"    GROWN F64_CAST: {rel} ({oc} -> {nc} site(s))")
+        for rel, cnt in actionable_native:
+            print(f"    ACTIONABLE F64_ENGINE_ENTRY: {rel} ({cnt} site(s))")
+        if laundered or actionable_native or new_f or grown_f:
+            return 1
+        return 0
+
+    print("Exit status (unflagged mode) reflects LAUNDERED + F64_CAST; pass "
+          "--strict for the blocking ratchet.")
     return 1 if (laundered or casts) else 0
 
 

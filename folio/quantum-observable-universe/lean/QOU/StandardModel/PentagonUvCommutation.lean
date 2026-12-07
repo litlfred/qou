@@ -46,9 +46,9 @@ every `k : ℕ` (`jetAscend_pow_ne_zero`), commutative level-0 compression
 
 ## References
 
-- [prop:pentagon-uv-commutation]
+- [conj:pentagon-uv-commutation]
 - [def:quantum-bloch-group]
-- [prop:descended-level-zero]
+- [conj:descended-level-zero]
 -/
 
 namespace QOU.QuantumBloch
@@ -74,7 +74,7 @@ def hatV
     any Hecke algebra `H_n(q)`. Consequently any non-vanishing quantum-torus
     defect `u v - v u` is localized to triples with at least one adjacent
     pair. -/
--- Ref: [prop:pentagon-uv-commutation] Step 1
+-- Ref: [conj:pentagon-uv-commutation] Step 1
 theorem hatV_pair_commutes_of_farCommuting
     {R : Type u} {n : ℕ} (q : R) {A : Type u}
     [CommRing R] [Inv R] [Ring A] [Algebra R A]
@@ -106,7 +106,7 @@ theorem hatV_pair_commutes_of_farCommuting
 /-- **Step 2/3 (Level-internal scalar commutation).**
     At a single jet level, scalar traced volumes `u₀, v₀ ∈ R` embedded into
     any `R`-algebra `A` commute unconditionally without any `q`-factor. -/
--- Ref: [prop:pentagon-uv-commutation] Step 3; [lem:vhat-pair-commutation-trace]
+-- Ref: [conj:pentagon-uv-commutation] Step 3; [lem:vhat-pair-commutation-trace]
 theorem descended_scalars_commute
     {R : Type u} (A : Type u) [CommRing R] [Ring A] [Algebra R A]
     (u₀ v₀ : R) :
@@ -119,7 +119,7 @@ theorem descended_scalars_commute
     relation `σ_i σ_j σ_i = σ_j σ_i σ_j` on the left by `σ_i` and applying
     the Hecke quadratic relation `σ_i² = (q - q⁻¹) • σ_i + 1` expands
     `σ_i (σ_j σ_i σ_j)` as `(q - q⁻¹) • (σ_i σ_j σ_i) + σ_j σ_i`. -/
--- Ref: [prop:pentagon-uv-commutation] Step 3
+-- Ref: [conj:pentagon-uv-commutation] Step 3
 theorem hatV_braid_quadratic_swap
     {R : Type u} {n : ℕ} (q : R) {A : Type u}
     [CommRing R] [Inv R] [Ring A] [Algebra R A]
@@ -164,7 +164,7 @@ theorem hatV_braid_quadratic_swap
     `tau_hat x := tau_desc x - tau_trans x`. When the quantum-torus residual
     `R_q := u * v - q • (v * u)` lies in the descended image
     (`tau_desc R_q = R_q`), its transient component vanishes. -/
--- Ref: [prop:pentagon-uv-commutation] Steps 2, 4; [leitner2026] docs/audits/2026-05-02-r7-pentagon-trace-vs-operator.md
+-- Ref: [conj:pentagon-uv-commutation] Steps 2, 4; [leitner2026] docs/audits/2026-05-02-r7-pentagon-trace-vs-operator.md
 structure PentagonInterLevelDescent (R : Type u) (A : Type u)
     [CommRing R] [Ring A] [Algebra R A] where
   /-- Quantum deformation parameter `q`. -/
@@ -199,11 +199,11 @@ def tau_trans (d : PentagonInterLevelDescent R A) (x : A) : A :=
 def tau_hat (d : PentagonInterLevelDescent R A) (x : A) : A :=
   d.tau_desc x - d.tau_trans x
 
-/-- **Step 2 (Descent involution proved from projection idempotence).**
+/-- **Step 2 (Descent projection proved from projection idempotence).**
     Over any `[CommRing R]` (without needing `2` invertible), the reflection
     `τ̂_n(x) = τ_desc(x) - τ_trans(x)` squares to the identity:
     `τ̂_n(τ̂_n(x)) = x`. -/
--- Ref: [prop:pentagon-uv-commutation] Step 2
+-- Ref: [conj:pentagon-uv-commutation] Step 2
 theorem tau_hat_involutive (d : PentagonInterLevelDescent R A) (x : A) :
     d.tau_hat (d.tau_hat x) = x := by
   unfold tau_hat tau_trans
@@ -245,7 +245,7 @@ theorem tau_trans_residual_eq_zero (d : PentagonInterLevelDescent R A) :
     Applying the transient projection `τ_trans` to `u * v` and `v * u`
     yields the exact quantum-torus relation
     `τ_trans (u * v) = q • τ_trans (v * u)`. -/
--- Ref: [prop:pentagon-uv-commutation] Step 4
+-- Ref: [conj:pentagon-uv-commutation] Step 4
 theorem pentagon_uv_commutation_on_transient
     (d : PentagonInterLevelDescent R A) :
     d.tau_trans (d.u * d.v) = d.q • d.tau_trans (d.v * d.u) := by
@@ -269,7 +269,7 @@ theorem pentagon_uv_commutation_on_transient
 /-- **Exact inter-level quantum-torus commutation on the transient kernel.**
     When the descended residual vanishes (`tau_desc R_q = 0`), the lifted
     operators satisfy `u * v = q • (v * u)` on the nose. -/
--- Ref: [prop:pentagon-uv-commutation]
+-- Ref: [conj:pentagon-uv-commutation]
 theorem pentagon_uv_commutation_inter_level
     (d : PentagonInterLevelDescent R A)
     (hker : d.tau_desc d.residual = 0) :
@@ -339,7 +339,7 @@ def jetDelta0 (R : Type u) [CommRing R] : JetSeq R
 
 /-- **Exact graded jet-tower quantum-torus relation in `Module.End R (JetSeq R)`:**
     `jetScaleQ q * jetAscend R = q • (jetAscend R * jetScaleQ q)` over any `[CommRing R]`. -/
--- Ref: [prop:pentagon-uv-commutation] Step 4
+-- Ref: [conj:pentagon-uv-commutation] Step 4
 theorem jetScaleQ_mul_jetAscend_eq_q_smul {R : Type u} [CommRing R] (q : R) :
     jetScaleQ q * jetAscend R = q • (jetAscend R * jetScaleQ q) := by
   ext f m
@@ -489,7 +489,7 @@ def weylV (R : Type u) [CommRing R] : WeylMat2 R :=
   (0, 1, 0, 0)
 
 /-- **Concrete quantum-torus identity:** `U(q) · V = q • (V · U(q)) = [[0, q], [0, 0]]`. -/
--- Ref: [prop:pentagon-uv-commutation]
+-- Ref: [conj:pentagon-uv-commutation]
 theorem weylU_mul_weylV_eq_q_smul {R : Type u} [CommRing R] (q : R) :
     weylMul (weylU q) (weylV R) = weylSmul q (weylMul (weylV R) (weylU q)) ∧
     weylMul (weylU q) (weylV R) = (0, q, 0, 0) ∧

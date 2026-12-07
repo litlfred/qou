@@ -755,7 +755,7 @@ noncomputable def heckeActionN (hqi : q * qi = 1) :
 /-! ### On the genuine `PiTensorProduct`
 
 The action above lives in the coordinate model `V^{⊗n} = ((Fin n → Fin 2) → R)`.
-`QOU.MassTheory.monoEquiv` identifies that with `⨂[R] _ : Fin n, (Fin 2 → R)` — the
+`PiTensorMonomialBasis.monoEquiv` identifies that with `⨂[R] _ : Fin n, (Fin 2 → R)` — the
 monomial basis Mathlib does not supply — so the action transports along it. -/
 
 /-- **The Hecke action on the genuine tensor power.** `H_{m+1}(q)` acting on
@@ -770,12 +770,12 @@ noncomputable def heckeActionTensor (hqi : q * qi = 1) :
       Module.End R (⨂[R] _ : Fin (m + 1), (Fin 2 → R)) :=
   AlgHom.comp
     (AlgEquiv.toAlgHom
-      ((QOU.MassTheory.monoEquiv (R := R) (α := Fin (m + 1)) (κ := Fin 2)).symm.algConj R))
+      ((PiTensorMonomialBasis.monoEquiv (R := R) (α := Fin (m + 1)) (κ := Fin 2)).symm.algConj R))
     (AlgHom.comp (AlgEquiv.toAlgHom Matrix.toLinAlgEquiv') (heckeActionN q qi hqi))
 
 @[simp] theorem heckeActionTensor_sigma (hqi : q * qi = 1) (a : Fin m) :
     heckeActionTensor q qi hqi (QOU.IwahoriHecke.Balanced.sigma (coxA m) q qi a)
-      = ((QOU.MassTheory.monoEquiv (R := R) (α := Fin (m + 1)) (κ := Fin 2)).symm.algConj R)
+      = ((PiTensorMonomialBasis.monoEquiv (R := R) (α := Fin (m + 1)) (κ := Fin 2)).symm.algConj R)
           (Matrix.toLinAlgEquiv' (strandBraid q qi a)) := by
   simp [heckeActionTensor]
 

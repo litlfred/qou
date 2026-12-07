@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "Pauli factor $F_{\\mathrm{Pauli}}$ is the alt/sym Wedderburn-block trace ratio",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-confinement-categorical",
-    "papers/quantum-observable-universe/blocks/rem-gram-matrix-spectral-connection"
+    "papers/quantum-observable-universe/blocks/prop-confinement-categorical"
   ],
   "tags": [
     "pauli-factor",

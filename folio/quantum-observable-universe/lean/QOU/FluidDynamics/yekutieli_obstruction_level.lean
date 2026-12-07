@@ -1,5 +1,4 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.Order.Floor.Semiring
 
 /-!
@@ -42,18 +41,20 @@ open Clay content, `conj:regularity-breakdown` R1/R2). It fixes the *bookkeeping
 between the two sides once a terminal `s` is given.
 
 ## Base ring (§7c)
-Genuinely archimedean: `s : ℝ` is the (real) Sobolev exponent and the argument
-uses the order structure and `Nat.floor`. `ℝ` is correct here — this block lives
-on the archimedean side of the substrate wall.
+The argument uses only the order structure and `Nat.floor`, so the Sobolev
+exponent `s` lives in any ordered commutative ring `K` with a floor (`FloorSemiring`).
+`ℝ` is one instance; nothing here needs it. No `ℝ`.
 
 ## References
-- [leitner2026] lifting-and-descent/p3-blowup-yekutieli (`prop:blowup-yekutieli`)
+- [leitner2026] lifting-and-descent/p3-blowup-yekutieli (`def:blowup-yekutieli`)
 - [leitner2026] fluid-dynamics/ns-obstruction-tower, regularity-breakdown
 - Yekutieli, *Nonabelian multiplicative integration on surfaces* / the lifting
   framework (DOI 10.1007/s00029-010-0029-8, `yekutieli2010`)
 -/
 
 namespace QOU.FluidDynamics
+
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [FloorSemiring K]
 
 /-- Yekutieli obstruction–Sobolev correspondence at a fixed time.
 
@@ -64,49 +65,50 @@ namespace QOU.FluidDynamics
     single field `obstruction_iff_exceeds` is the manuscript's mechanism
     (`p3-blowup-yekutieli`): the level-`n` class is nonzero exactly when `n`
     exceeds the Sobolev regularity, so the `n`-th jet is undefined. -/
-class YekutieliObstructionLevel where
+class YekutieliObstructionLevel (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] where
   /-- Terminal Sobolev regularity `s(t)` of the velocity field. -/
-  sobolev : ℝ
+  sobolev : K
   /-- Regularity is non-negative. -/
   sobolev_nonneg : 0 ≤ sobolev
   /-- "`κ_n(v) ≠ 0`": lifting fails at brane-tower level `n`. -/
   obstruction : ℕ → Prop
   /-- **Mechanism (`p3-blowup-yekutieli`):** the level-`n` obstruction class is
       nonzero iff `n` exceeds the Sobolev regularity. -/
-  obstruction_iff_exceeds : ∀ n : ℕ, obstruction n ↔ sobolev < (n : ℝ)
+  obstruction_iff_exceeds : ∀ n : ℕ, obstruction n ↔ sobolev < (n : K)
 
 /-- **The Yekutieli obstruction level** `n* = ⌊s⌋ + 1`. -/
-noncomputable def obstructionLevel [ctx : YekutieliObstructionLevel] : ℕ :=
+noncomputable def obstructionLevel (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    [FloorSemiring K] [ctx : YekutieliObstructionLevel K] : ℕ :=
   ⌊ctx.sobolev⌋₊ + 1
 
 /-- **Lifting fails at `n*`.** The obstruction class `κ_{n*}` does not vanish,
     because `s < ⌊s⌋ + 1 = n*`. -/
 -- Ref: [leitner2026] lifting-and-descent/p3-blowup-yekutieli
-theorem yekutieli_obstruction_at_level [ctx : YekutieliObstructionLevel] :
-    ctx.obstruction obstructionLevel := by
+theorem yekutieli_obstruction_at_level [ctx : YekutieliObstructionLevel K] :
+    ctx.obstruction (obstructionLevel K) := by
   rw [ctx.obstruction_iff_exceeds]
-  have h : ctx.sobolev < (⌊ctx.sobolev⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one _
+  have h : ctx.sobolev < (⌊ctx.sobolev⌋₊ : K) + 1 := Nat.lt_floor_add_one _
   simpa [obstructionLevel] using h
 
 /-- **Every level below `n*` lifts cleanly.** For `n < n* = ⌊s⌋ + 1`, i.e.
     `n ≤ ⌊s⌋ ≤ s`, the obstruction class vanishes (`¬ (s < n)`). -/
 -- Ref: [leitner2026] lifting-and-descent/p3-blowup-yekutieli
-theorem yekutieli_no_obstruction_below [ctx : YekutieliObstructionLevel]
-    (n : ℕ) (hn : n < obstructionLevel) : ¬ ctx.obstruction n := by
+theorem yekutieli_no_obstruction_below [ctx : YekutieliObstructionLevel K]
+    (n : ℕ) (hn : n < obstructionLevel K) : ¬ ctx.obstruction n := by
   rw [ctx.obstruction_iff_exceeds]
-  -- n < ⌊s⌋ + 1  ⇒  n ≤ ⌊s⌋  ⇒  (n : ℝ) ≤ s  ⇒  ¬ (s < n)
+  -- n < ⌊s⌋ + 1  ⇒  n ≤ ⌊s⌋  ⇒  (n : K) ≤ s  ⇒  ¬ (s < n)
   have hle : n ≤ ⌊ctx.sobolev⌋₊ := Nat.lt_succ_iff.mp hn
-  have h1 : (n : ℝ) ≤ (⌊ctx.sobolev⌋₊ : ℝ) := by exact_mod_cast hle
-  have h2 : (⌊ctx.sobolev⌋₊ : ℝ) ≤ ctx.sobolev := Nat.floor_le ctx.sobolev_nonneg
+  have h1 : (n : K) ≤ (⌊ctx.sobolev⌋₊ : K) := by exact_mod_cast hle
+  have h2 : (⌊ctx.sobolev⌋₊ : K) ≤ ctx.sobolev := Nat.floor_le ctx.sobolev_nonneg
   exact not_lt.mpr (le_trans h1 h2)
 
 /-- **`n*` is the least failing level.** It is nonzero at `n*` and vanishes at
     every smaller level — the manuscript's `n* = ⌊s*⌋ + 1` is exactly the
     minimal brane-tower level at which the classical velocity ceases to lift. -/
 -- Ref: [leitner2026] lifting-and-descent/p3-blowup-yekutieli, regularity-breakdown
-theorem yekutieli_obstruction_level_least [ctx : YekutieliObstructionLevel] :
-    ctx.obstruction obstructionLevel ∧
-      ∀ n : ℕ, n < obstructionLevel → ¬ ctx.obstruction n :=
-  ⟨yekutieli_obstruction_at_level, yekutieli_no_obstruction_below⟩
+theorem yekutieli_obstruction_level_least [ctx : YekutieliObstructionLevel K] :
+    ctx.obstruction (obstructionLevel K) ∧
+      ∀ n : ℕ, n < obstructionLevel K → ¬ ctx.obstruction n :=
+  ⟨yekutieli_obstruction_at_level, yekutieli_no_obstruction_below (K := K)⟩
 
 end QOU.FluidDynamics

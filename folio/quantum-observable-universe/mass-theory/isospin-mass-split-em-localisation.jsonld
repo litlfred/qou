@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Mirror-isobar mass split lives outside the spin-/sign-invariant sector",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-crystal-isospin-degeneracy",
+    "papers/quantum-observable-universe/blocks/conj-crystal-isospin-degeneracy",
     "papers/quantum-observable-universe/blocks/def-coulomb-charge"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-crystal-isospin-degeneracy",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-crystal-isospin-degeneracy",
   "tags": [
     "isospin",
     "tritium",

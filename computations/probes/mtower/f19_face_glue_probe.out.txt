@@ -1,0 +1,11 @@
+tau(s0) - z = 0
+P1 tau(P-) * [2]^2 = 1
+P2 tau(p0 p1 p0)/(tau(p0)/[2]^2) = 1
+P2 tau(p0 p1)*[2]^4 = 1
+P4 tau_e = 0.691166478358445  -ln[2]^2 per projector = 1.39716164978835
+P4 energy per projector Phi(P-) = 1.93285681663 MeV
+   k=1 proj/face: 2H(1 face)=1.93286  4He(4 faces)=7.73143  ratio=4
+   k=1 proj/face: 2H(1 face)=1.93286  4He(6 faces)=11.5971  ratio=6
+   k=3 proj/face: 2H(1 face)=5.79857  4He(4 faces)=23.1943  ratio=4
+   k=3 proj/face: 2H(1 face)=5.79857  4He(6 faces)=34.7914  ratio=6
+P3 AME ratio 4He/2H = 12.7196   max face ratio = 6

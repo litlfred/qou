@@ -25,13 +25,13 @@ sys.path.insert(0, 'markov')
 from binding_canonical import build_atom_symbolic
 from markov_trace_canonical import tr_M_element
 from hecke_symbolic import SymbolicHeckeDivision, q as q_sym
-from q_parameter import Q as Q0
+from q_parameter import Q_50_DIGIT_STR
 import sympy as sp
-q0=float(Q0); div=SymbolicHeckeDivision()
+q0 = sp.Float(Q_50_DIGIT_STR, 50); div = SymbolicHeckeDivision()
 
 def trM(elem, n):
-    s=tr_M_element(elem, n, simplify=False)
-    return complex(sp.N(s.subs(q_sym, q0))).real
+    s = tr_M_element(elem, n, simplify=False)
+    return sp.re(sp.N(s.subs(q_sym, q0), 50))
 
 def core_and_square(Z,N):
     # single-nucleon core on H_3

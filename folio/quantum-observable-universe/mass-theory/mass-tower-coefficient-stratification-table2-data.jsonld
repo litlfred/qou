@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Spectral integral expressions and verification status of stratified mass-tower coefficients",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-mass-tower-coefficient-stratification"
+    "papers/quantum-observable-universe/blocks/conj-mass-tower-coefficient-stratification"
   ],
   "tags": [
     "extracted-table"

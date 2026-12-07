@@ -163,38 +163,65 @@ end Legendre
 
 section Canonical
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
-/-- **Canonical unit-clock energy on a weight state is a perfect square.** On a product weight
-vector `⟨R²⟩ = ⟨R⟩²`, so `a₂ = a₁²`, and `H = a₂ − a₁ + a₁²/(4a₂) = (a₁ − 1/2)²`, stated
-without division as `4H = (2a₁ − 1)²`. -/
-theorem canonical_unit_clock_weight_state (a₁ : K) (h2 : (2 : K) ≠ 0) (ha : a₁ ≠ 0) :
-    4 * canonicalHamiltonian (a₁ ^ 2) a₁ 0 (2 * a₁ ^ 2) = (2 * a₁ - 1) ^ 2 := by
-  have h4 : (4 : K) ≠ 0 := by
-    have e : (4 : K) = 2 * 2 := by norm_num
-    rw [e]; exact mul_ne_zero h2 h2
-  rw [canonicalHamiltonian_unit_clock _ _ _ h2 (pow_ne_zero 2 ha)]
-  field_simp [h4, ha]
+/-- Division-free cleared phase-space canonical Reeb-momentum Hamiltonian
+$4 a_2 H_{\mathrm{can}}(a_2, a_1, a_0; p_{\mathrm{reeb}}) = (p_{\mathrm{reeb}} - a_1)^2 - 4 a_2 a_0$
+over `[CommRing R]`. -/
+def clearedCanonicalHamiltonian (a₂ a₁ a₀ p_reeb : R) : R :=
+  (p_reeb - a₁) ^ 2 - 4 * a₂ * a₀
+
+/-- Exact division-free Fenchel–Legendre square-completion identity over `[CommRing R]`:
+$(p_{\mathrm{reeb}} - a_1)^2 - 4 a_2 a_0 - 4 a_2 (p_{\mathrm{reeb}} \omega - L_{\mathrm{clock}}(\omega))
+ = (2 a_2 \omega + a_1 - p_{\mathrm{reeb}})^2$. -/
+theorem clearedCanonicalHamiltonian_gap_eq_sq (a₂ a₁ a₀ p_reeb ω : R) :
+    clearedCanonicalHamiltonian a₂ a₁ a₀ p_reeb -
+        4 * a₂ * (p_reeb * ω - lagrangianClock a₂ a₁ a₀ ω) =
+      (2 * a₂ * ω + a₁ - p_reeb) ^ 2 := by
+  unfold clearedCanonicalHamiltonian lagrangianClock
   ring
 
-/-- **Cartan reading**: `a₁ = h` (proton, weight `+1`), `a₁ = −h` (neutron, weight `−1`).
-The neutron–proton difference of the canonical energy is `2h`, exactly (stated as `4·Δ = 8h`). -/
-theorem canonical_diff_cartan (h : K) (h2 : (2 : K) ≠ 0) (hh : h ≠ 0) :
-    4 * (canonicalHamiltonian ((-h) ^ 2) (-h) 0 (2 * (-h) ^ 2) -
-      canonicalHamiltonian (h ^ 2) h 0 (2 * h ^ 2)) = 8 * h := by
-  rw [mul_sub, canonical_unit_clock_weight_state _ h2 (neg_ne_zero.mpr hh),
-    canonical_unit_clock_weight_state _ h2 hh]
+/-- **Canonical unit-clock energy on a weight state is a perfect square (`[CommRing R]`).**
+On a product weight vector `⟨R²⟩ = ⟨R⟩²`, `a₂ = a₁²`, `a₀ = 0`, and at unit clock `p_reeb = 2 a₂`,
+`clearedCanonicalHamiltonian (a₁²) a₁ 0 (2 a₁²) = a₁² (2 a₁ - 1)²` (cancelling `a₁²` when `a₁ ∈ Rˣ`
+gives `4 H = (2 a₁ - 1)²`). -/
+theorem canonical_unit_clock_weight_state (a₁ : R) :
+    clearedCanonicalHamiltonian (a₁ ^ 2) a₁ 0 (2 * a₁ ^ 2) = a₁ ^ 2 * (2 * a₁ - 1) ^ 2 := by
+  unfold clearedCanonicalHamiltonian
+  ring
+
+/-- Unit-cancelled form: when `ua₁ : Rˣ` satisfies `(ua₁ : R) = a₁`, multiplying by `(a₁⁻¹)²`
+yields `(2 a₁ - 1)²` over `[CommRing R]`. -/
+theorem canonical_unit_clock_weight_state_unit (ua₁ : Rˣ) :
+    (((ua₁⁻¹ : Rˣ) : R) ^ 2) *
+        clearedCanonicalHamiltonian ((ua₁ : R) ^ 2) (ua₁ : R) 0 (2 * (ua₁ : R) ^ 2) =
+      (2 * (ua₁ : R) - 1) ^ 2 := by
+  rw [canonical_unit_clock_weight_state]
+  have h1 : (((ua₁⁻¹ : Rˣ) : R) ^ 2) * (ua₁ : R) ^ 2 = 1 := by
+    calc (((ua₁⁻¹ : Rˣ) : R) ^ 2) * (ua₁ : R) ^ 2
+        = (((ua₁⁻¹ : Rˣ) : R) * (ua₁ : R)) ^ 2 := by ring
+      _ = 1 := by rw [ua₁.inv_mul, one_pow]
+  linear_combination ((2 * (ua₁ : R) - 1) ^ 2) * h1
+
+/-- **Cartan reading (`[CommRing R]`)**: `a₁ = h` (proton, weight `+1`), `a₁ = −h` (neutron,
+weight `−1`). The neutron–proton difference of `(2 a₁ - 1)²` (`= 4 H`) is `8 h` (`Δ H = 2 h`). -/
+theorem canonical_diff_cartan (h : R) :
+    (2 * (-h) - 1) ^ 2 - (2 * h - 1) ^ 2 = 8 * h ∧
+      clearedCanonicalHamiltonian ((-h) ^ 2) (-h) 0 (2 * (-h) ^ 2) -
+        clearedCanonicalHamiltonian (h ^ 2) h 0 (2 * h ^ 2) = h ^ 2 * (8 * h) := by
+  refine ⟨by ring, ?_⟩
+  rw [canonical_unit_clock_weight_state, canonical_unit_clock_weight_state]
   ring
 
 /-- **The charge reading is singular for the neutron.** Its total charge is `0`, so `a₁ = a₂ = 0`
-and the canonical Hamiltonian (with Lean's `x / 0 = 0`) is `0`, not the value `1/4` that the
-perfect square `(a₁ − 1/2)²` tends to. The Legendre transform is undefined there. -/
-theorem canonicalHamiltonian_zero : canonicalHamiltonian (0 : K) 0 0 (2 * 0) = 0 := by
-  simp [canonicalHamiltonian]
+and the cleared canonical Hamiltonian vanishes (`0`), whereas `(2 a₁ - 1)²` evaluates to `1` at
+`a₁ = 0`. -/
+theorem canonicalHamiltonian_zero : clearedCanonicalHamiltonian (0 : R) 0 0 (2 * 0) = 0 := by
+  simp [clearedCanonicalHamiltonian]
 
 /-- Continuous extension of the charge reading: `(2·0 − 1)² − (2h − 1)² = 4(h − h²)`. -/
-theorem canonical_diff_charge_extension (h : K) :
-    (2 * 0 - 1 : K) ^ 2 - (2 * h - 1) ^ 2 = 4 * (h - h ^ 2) := by ring
+theorem canonical_diff_charge_extension (h : R) :
+    (2 * 0 - 1 : R) ^ 2 - (2 * h - 1) ^ 2 = 4 * (h - h ^ 2) := by ring
 
 end Canonical
 
@@ -206,10 +233,13 @@ behind the transcendental boundary, in
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- The charge reading is below the Cartan reading: `h − h² < 2h` for `0 < h`. -/
-theorem charge_lt_cartan (h : K) (hh : 0 < h) : h - h ^ 2 < 2 * h := by nlinarith
+/-- The charge reading is below the Cartan reading: `h − h² < 2h` for `0 < h` in any strictly
+ordered commutative ring. -/
+theorem charge_lt_cartan (h : R) (hh : 0 < h) : h - h ^ 2 < 2 * h := by
+  have hsq : 0 ≤ h ^ 2 := sq_nonneg h
+  linarith
 
 end Ordered
 

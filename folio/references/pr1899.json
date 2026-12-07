@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "pr1899",
   "type": "webpage",
-  "title": "Mass-side kernel §4 formalize-first gate (q=1 anchor hunt: Σ f^λ/4 = 5/2)",
+  "title": "Mass-side kernel §4 formalize-first gate ($q=1$ anchor hunt: $\\sum f^\\lambda/4 = 5/2$)",
   "author": [
     {
       "literal": "QOU project (litlfred/qou)"

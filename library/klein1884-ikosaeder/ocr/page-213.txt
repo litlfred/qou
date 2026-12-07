@@ -1,0 +1,51 @@
+204 II, 6. Theorie der Hauptgleichungen.
+
+abgesehen, f die Discriminante dieser Form dritter Ordnung. Wir bestä-
+tigen dies durch directe Ausrechnung. Den gewöhnlichen Regeln
+folgend bilden wir zunächst die Hesse’sche Form von « und finden
+bis auf einen Zahlenfactor die folgende, in den # quadratische Invariante:
+(60) == u? (A — 32,459) + 100 AA? + 0? (32°, — 2,0),
+die wir später noch gebrauchen werden. Wir berechnen ferner die
+Determinante von v und kommen in der That, von einem numerischen
+Coefficienten abgesehen, auf
+
+f- A''h, Zr 112,°2,° — Adgt
+zurück.
+
+Erläutern wir ferner, wie Hr. Gordan die Umkehrformeln ge-
+winnt, die wir in $ 4 aufstellen konnten, indem wir diejenigen Kennt-
+nisse, ‘die wir früher (I, 4, $ 12) gewissermassen zufälligerweise durch
+Aufstellung der Hauptresolvente der Ikosaedergleichung gewonnen
+haben, in Anwendung brachten. Bei Hrn. Gordan bilden diejenigen
+Invarianten, die in w,, u, linear sind, den Ausgangspunkt. Er zeigt,
+dass vier verschiedene dieser Invarianten existiren, unter welchen die-
+jenigen beiden, die in den A vom niedrigsten Grade sind, genau mit
+unseren N,, M, zusammenfallen*), Nun sind die y, der Formel (40)
+zufolge:
+
+vi — EA + "A, + E’Aye
+
+selber lineare Formen der -u, 4. Daher können wir von vorne-
+herein schreiben:
+
+(61) ay=b:M+0o:N,
+wo die Üoefficienten a, b,, c, der Identität zu entnehmen sein werden:
+
+Yr M, N,
+
+öy 0M, on,
+
+7 77 u =).
+öM, on,
+m 0m,
+
+Hier ist « als Functionaldeterminante der M,, N, selbst eine Inva-
+riante; wir sahen bereits oben, dass sie mit H (A,, A,) zusammenfällt.
+Dagegen sind b,, c,, wie die y, selbst, nothwendig fünfwerthig. Indem
+wir sie als Functionaldeterminanten von y, und N,, bez. y, und M,
+
+*) Eine dieser 4 Invarianten ist, wenn wir sie mit 7, multiplieiren, in der
+allgemeinen Form m- 7, - N, + 12n - f,’- M, enthalten, deren Verschwinden
+jene Curven 38. Ordnung vorstellt, die wir früher betrachtet haben. Unter diesen
+Curven ist also neben M, =0, N, = 0 noch eine dritte vorhanden, deren Ord-
+nung sich auf eine niedere Zahl, nämlich auf 18, reducirt.

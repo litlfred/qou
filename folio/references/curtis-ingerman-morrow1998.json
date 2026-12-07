@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "curtis-ingerman-morrow1998",
+  "type": "article-journal",
+  "title": "Circular planar graphs and resistor networks",
+  "author": [
+    {
+      "family": "Curtis",
+      "given": "E. B."
+    },
+    {
+      "family": "Ingerman",
+      "given": "D."
+    },
+    {
+      "family": "Morrow",
+      "given": "J. A."
+    }
+  ],
+  "container-title": "Linear Algebra and its Applications",
+  "volume": "283",
+  "page": "115-150",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there.",
+  "DOI": "10.1016/S0024-3795(98)10087-3"
+}

@@ -9,6 +9,6 @@
 | Hilbert space $\mathcal{H}$ | Algebraic direct limit $V_{\mathrm{phys}} = \varinjlim V^{\otimes n}$ (no metric completion) | [knot eigenbasis](#prop:knot-eigenbasis-complete) |
 | Basis states $|n\rangle$ | Irreducible summands $V_\lambda \otimes S_\lambda$ | [knot eigenbasis](#prop:knot-eigenbasis-complete) |
 | Planck constant $\hbar$ | :refterm[Quantum Planck constant]{#quantum-planck-constant} $\hbar_q = 1 - q^{-1}$ | [$q$-energy](#def:q-energy) |
-| :refterm[Classical limit]{#classical-limit-functor} $\hbar \to 0$ | $q \to 1$ limit | [classical limit](#prop:feynman-classical-limit) |
+| :refterm[Classical limit]{#classical-limit-functor} $\hbar \to 0$ | $q \to 1$ limit | [classical limit](#conj:feynman-classical-limit) |
 | Partition function $Z$ | $\dim_q(V^{\otimes n}) = \sum_\lambda \dim_q(V_\lambda)\dim(S_\lambda)$ | [knot eigenbasis](#prop:knot-eigenbasis-complete) |
 | Regularisation / renormalisation | Absent (finite sum, no divergences) | — |

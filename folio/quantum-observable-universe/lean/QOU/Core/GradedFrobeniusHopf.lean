@@ -193,11 +193,13 @@ structure TwistedGradedFrobeniusHopf (C : Type u) [CategoryTheory.Category.{v} C
   high_retraction : highInclusion ≫ highProjection = 𝟙 highComponent
   sym_idempotent : symProjection ≫ symInclusion ≫ symProjection = symProjection
 
-/-- Every `GradedFrobeniusHopf` embeds canonically into `TwistedGradedFrobeniusHopf`. -/
-def GradedFrobeniusHopf.toTwisted {C : Type u} [CategoryTheory.Category.{v} C]
+/-- Every `GradedFrobeniusHopf` whose antipode has invertible square embeds canonically into
+    `TwistedGradedFrobeniusHopf`. -/
+noncomputable def GradedFrobeniusHopf.toTwisted {C : Type u} [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    (G : GradedFrobeniusHopf C) : TwistedGradedFrobeniusHopf C :=
-  { G.toFrobeniusHopfData.toTwistedPivotal with
+    (G : GradedFrobeniusHopf C) (hS : G.toFrobeniusHopfData.AntipodeSqIso) :
+    TwistedGradedFrobeniusHopf C :=
+  { G.toFrobeniusHopfData.toTwistedPivotal hS with
     symComponent := G.symComponent
     highComponent := G.highComponent
     symProjection := G.symProjection

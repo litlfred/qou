@@ -1,0 +1,210 @@
+{
+ "probe": "computations/probes/qborel_derived_period/probe.py",
+ "D1": [
+  {
+   "n": 1,
+   "deg": 0,
+   "low_degree": 0,
+   "pred": 0,
+   "top": 1,
+   "nonneg": true
+  },
+  {
+   "n": 2,
+   "deg": 0,
+   "low_degree": 0,
+   "pred": 0,
+   "top": 2,
+   "nonneg": true
+  },
+  {
+   "n": 3,
+   "deg": 1,
+   "low_degree": -1,
+   "pred": 1,
+   "top": 1,
+   "nonneg": true
+  },
+  {
+   "n": 4,
+   "deg": 2,
+   "low_degree": -2,
+   "pred": 2,
+   "top": 3,
+   "nonneg": true
+  },
+  {
+   "n": 5,
+   "deg": 4,
+   "low_degree": -4,
+   "pred": 4,
+   "top": 3,
+   "nonneg": true
+  },
+  {
+   "n": 6,
+   "deg": 7,
+   "low_degree": -7,
+   "pred": 7,
+   "top": 1,
+   "nonneg": true
+  },
+  {
+   "n": 7,
+   "deg": 10,
+   "low_degree": -10,
+   "pred": 10,
+   "top": 4,
+   "nonneg": true
+  },
+  {
+   "n": 8,
+   "deg": 14,
+   "low_degree": -14,
+   "pred": 14,
+   "top": 6,
+   "nonneg": true
+  },
+  {
+   "n": 9,
+   "deg": 19,
+   "low_degree": -19,
+   "pred": 19,
+   "top": 4,
+   "nonneg": true
+  },
+  {
+   "n": 10,
+   "deg": 25,
+   "low_degree": -25,
+   "pred": 25,
+   "top": 1,
+   "nonneg": true
+  },
+  {
+   "n": 11,
+   "deg": 31,
+   "low_degree": -31,
+   "pred": 31,
+   "top": 5,
+   "nonneg": true
+  },
+  {
+   "n": 12,
+   "deg": 38,
+   "low_degree": -38,
+   "pred": 38,
+   "top": 10,
+   "nonneg": true
+  },
+  {
+   "n": 13,
+   "deg": 46,
+   "low_degree": -46,
+   "pred": 46,
+   "top": 10,
+   "nonneg": true
+  },
+  {
+   "n": 14,
+   "deg": 55,
+   "low_degree": -55,
+   "pred": 55,
+   "top": 5,
+   "nonneg": true
+  }
+ ],
+ "D2": [
+  {
+   "n": 3,
+   "Sbal_over_f_is_monomial": false,
+   "Sbal_at_q=2": "9/2",
+   "f_at_q=2": 5
+  },
+  {
+   "n": 4,
+   "Sbal_over_f_is_monomial": false,
+   "Sbal_at_q=2": "67/4",
+   "f_at_q=2": 19
+  },
+  {
+   "n": 5,
+   "Sbal_over_f_is_monomial": false,
+   "Sbal_at_q=2": "1411/16",
+   "f_at_q=2": 94
+  },
+  {
+   "n": 6,
+   "Sbal_over_f_is_monomial": false,
+   "Sbal_at_q=2": "97189/128",
+   "f_at_q=2": 683
+  },
+  {
+   "n": 7,
+   "Sbal_over_f_is_monomial": false,
+   "Sbal_at_q=2": "5228213/512",
+   "f_at_q=2": 6605
+  },
+  {
+   "n": 8,
+   "Sbal_over_f_is_monomial": false,
+   "Sbal_at_q=2": "1882720835/8192",
+   "f_at_q=2": 93346
+  },
+  {
+   "n": 9,
+   "Sbal_over_f_is_monomial": false,
+   "Sbal_at_q=2": "2210112060495/262144",
+   "f_at_q=2": 1777621
+  },
+  {
+   "n": 10,
+   "Sbal_over_f_is_monomial": false,
+   "Sbal_at_q=2": "17657714957138465/33554432",
+   "f_at_q=2": 49477427
+  },
+  {
+   "n": 11,
+   "Sbal_over_f_is_monomial": false,
+   "Sbal_at_q=2": "118500330919679191397/2147483648",
+   "f_at_q=2": 1867983710
+  },
+  {
+   "n": 12,
+   "Sbal_over_f_is_monomial": false,
+   "Sbal_at_q=2": "1370916935941342009203859/137438953472",
+   "f_at_q=2": 103148276779
+  },
+  {
+   "n": 13,
+   "Sbal_over_f_is_monomial": false,
+   "Sbal_at_q=2": "108689437985666299644466291537/35184372088832",
+   "f_at_q=2": 7752541569229
+  },
+  {
+   "n": 14,
+   "Sbal_over_f_is_monomial": false,
+   "Sbal_at_q=2": "60004914370239714395281096223573085/36028797018963968",
+   "f_at_q=2": 852640076666018
+  }
+ ],
+ "D3": {
+  "2": {
+   "equations": 13,
+   "unknowns": 7,
+   "rank": 7
+  },
+  "3": {
+   "equations": 13,
+   "unknowns": 7,
+   "rank": 7
+  }
+ },
+ "checks": {
+  "D1": true,
+  "D2": true,
+  "D3": true
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact integer, fmpz_poly and Fraction arithmetic in the symbol q; no pin is read"
+}

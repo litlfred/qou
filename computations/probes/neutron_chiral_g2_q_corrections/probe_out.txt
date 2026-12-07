@@ -1,0 +1,57 @@
+{
+ "F_req": "0.824946708",
+ "weak_vertex": {
+  "n": 12,
+  "null_hits_expected": "0.327",
+  "hits_within_1pct": 1,
+  "best": [
+   {
+    "cand": "1/(1+2o)",
+    "mult": "0.827864",
+    "dev_pct": "0.3537"
+   },
+   {
+    "cand": "1-2o",
+    "mult": "0.792073",
+    "dev_pct": "3.985"
+   },
+   {
+    "cand": "1-o",
+    "mult": "0.896036",
+    "dev_pct": "8.617"
+   },
+   {
+    "cand": "1/(1+o)",
+    "mult": "0.905827",
+    "dev_pct": "9.804"
+   }
+  ]
+ },
+ "g2_twist": {
+  "n": 10,
+  "null_hits_expected": "0.3195",
+  "hits_within_1pct": 0,
+  "best": [
+   {
+    "cand": "q^(-2c), c=3/4",
+    "mult": "0.855122",
+    "dev_pct": "3.658"
+   },
+   {
+    "cand": "q^(-4c), c=3/4",
+    "mult": "0.731234",
+    "dev_pct": "11.36"
+   },
+   {
+    "cand": "q^(-1c), c=3/4",
+    "mult": "0.924728",
+    "dev_pct": "12.1"
+   },
+   {
+    "cand": "q^(-c), c=T=1/2",
+    "mult": "0.949167",
+    "dev_pct": "15.06"
+   }
+  ]
+ }
+}

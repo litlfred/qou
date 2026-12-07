@@ -26,7 +26,7 @@ Implements prop:categorical-mass-markov's FULL mass formula:
 Level 0 (canonical): via markov_trace_canonical.tr_M_element —
 matches prop explicit-values table exactly.
 
-Level n ≥ 1 (tower): per prop:mass-endomorphism-tower, each brane
+Level n ≥ 1 (tower): per conj:mass-endomorphism-tower, each brane
 level contributes
 
    𝔪^{(n)} = |Π V̂_i^{(n)}| + Σ Φ_q(|V̂_i^{(n)}|)
@@ -38,7 +38,7 @@ letter — Φ_q acts AFTER Plancherel summation, not per-irrep).
 
 Binding:
    B(Z, N) = E_0 · ( 𝔪(W_free) − 𝔪(W_atom) )
-   E_0 = 0.78233341 MeV  (free-neutron β-decay Q, per prop).
+   E_0 = 0.78233356 MeV  (free-neutron β-decay Q, per prop).
 
 SCOPE & CAVEATS:
   1. V̂_i^{(n)} jet-lifting uses the MARKOV STABILIZATION rule
@@ -48,12 +48,15 @@ SCOPE & CAVEATS:
   2. Level 0 canonical trace is O(100s) per atom; level-n tower
      per brane adds additive cost.  N ≤ 5 is practical on D; heavy
      atoms need per-level caching.
-  3. E_0 = 0.78233341 MeV is the PROP's calibration for |tr_M| ≲ 1;
+  3. E_0 = 0.78233356 MeV is the PROP's calibration for |tr_M| ≲ 1;
      tower Φ_q values may be larger, so the SUM can exceed the
      bounded-trace regime.  An alternative calibration via proton-
      tower is also implemented (`E_0_calibration="proton_tower"`).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402 — full-precision m_p per-nucleon scale
@@ -82,7 +85,7 @@ from canonical_tower import per_irrep_V_hat, eigen_multiplicities
 from experimental_constants import Q_NEUTRON_MEV  # noqa: E402
 from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
 E_0_BETA_DECAY_MEV = Q_NEUTRON_MEV  # prop:categorical-mass-markov E_0
-                                     # = 0.78233341 MeV (CODATA-derived)
+                                     # = 0.78233356 MeV (CODATA-derived)
 
 
 # ── Aggregated V̂ (Wedderburn sum BEFORE Φ_q) ────────────────
@@ -164,19 +167,19 @@ def _li2q_sym(z: float, *, max_n: int = 500, tol: float = 1e-30,
 def tower_mass_level(V: list[float], *, pair_mode: str = "full",
                        cap_frac: float = 0.98,
                        tower_mode: str = "li2q") -> float:
-    """Single-level prop:mass-endomorphism-tower formula on aggregated V̂.
+    """Single-level conj:mass-endomorphism-tower formula on aggregated V̂.
 
     `tower_mode` controls the per-V̂ analytic function:
       "li2q" (default, 2026-05-03):
           uses `-Li_2^q(-|V|)` (the actual Kashaev integration limit
-          per `prop:mass-endomorphism-tower`'s corrected proof,
+          per `conj:mass-endomorphism-tower`'s corrected proof,
           commit a43d7f1fa on the divergence-audit branch).  Bounded
           for |V| < 1; predicts atomic mass within sub-percent across
           the proton..⁹Be spectrum (see
           `docs/audits/2026-05-03-li2q-a5-a6-mass-predictions.md`).
       "brane" (legacy):
           uses `Φ_q(|V|)` via `phi_q_safe` — the form claimed in the
-          original `prop:mass-endomorphism-tower` boxed identity but
+          original `conj:mass-endomorphism-tower` boxed identity but
           empirically wrong (the integration ∫_0^V (ln_q(1+t)/t) dt
           does NOT equal Φ_q(V); the integral is bounded ~0.1-0.8
           while Φ_q(V) → ∞ as V → 1).  Drives `binding_full`'s
@@ -189,7 +192,7 @@ def tower_mass_level(V: list[float], *, pair_mode: str = "full",
     prescribe 𝒫_n = all pairs (i, j) at every level, with Markov weight
     tr_M(σ_i σ_j) = z² uniform in distance (two successive Markov peels
     each contribute z).  The earlier "adjacent" default corresponded to
-    a since-retracted adjacency claim in prop:mass-endomorphism-tower.
+    a since-retracted adjacency claim in conj:mass-endomorphism-tower.
     """
     if tower_mode == "li2q":
         # -Li_2^q(-|V|) per the Kashaev integration identity.
@@ -491,7 +494,7 @@ def binding_canonical_plus_multibrane(
 
 if __name__ == "__main__":
     ATOMS = [
-        ("D", 1, 1, 2.22452),
+        ("D", 1, 1, _NI.AME2020_B_H2_MEV),
     ]
     print("=" * 100)
     print("CANONICAL MARKOV + MULTI-BRANE Φ_q TOWER")

@@ -2,6 +2,8 @@
 name: qou-content-architecture
 description: "How qou's content is laid out: content-object triples, type system, pipeline, key files, bibliography, dependency graph, cross-paper references, markdown and TeX authoring patterns, formalization status and to-dos, authorNotes, and the project structure."
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # QOU content-object architecture
@@ -306,6 +308,27 @@ author approval per the skill's §3 "Apply mechanical fixes").
 Prior to that, banners lived in prose; the migration is gradual —
 new authoring should use `authorNotes` from the start.
 
+## Highlighting key results (owner, 2026-12-03) — STRICT
+
+- **Key results are named in the chapter introduction.** Tag a chapter's key
+  results `key-result` in their `.ts` manifest and link each from the
+  chapter's introduction block (the first block of the chapter manifest's
+  first section) with `[text](#<label>)`.
+- **A classical recovery gets a remark.** Where a result derives or recovers a
+  classical formula (for example q₀² acting as a spring constant in all but
+  name), write a `remark` tagged `classical-recovery` whose `interprets` names
+  the result, saying which classical formula is recovered and in what sense.
+  Classical recoveries count as key results: the chapter intro links the remark
+  or the result it interprets.
+- **Checked** by
+  [`scripts/chapter-intro-highlight-check.py`](../../scripts/chapter-intro-highlight-check.py)
+  (in `scripts/check-sidecars.sh`): a tagged block not linked from its chapter
+  intro, a `classical-recovery` tag on a non-remark, or a recovery remark with
+  no `interprets` is a finding.
+- Tagging existing results and rewriting intros is a content change; put the
+  proposed list to the owner first
+  ([`ask-owner-before-changing`](ask-owner-before-changing.md)).
+
 ## Content-object architecture
 
 Content is organized as **atomic knowledge units** — each definition,
@@ -514,7 +537,7 @@ and alignments). Only `&` in prose text causes LaTeX errors.
 | `simulators/` | Interactive HTML simulators |
 | `computations/` | Computation scripts and witness data (Layer 3 in-repo path; see `docs/ARCHITECTURE.md`) |
 | `qou-mass/` | `qou-mass` package — external-researcher facade (`predict()`, `compute_tr_M()`, `canonical_braid()`). **v1.0.0; NOT on PyPI** (`pypi.org/pypi/qou-mass/json` → 404). 5 in-repo importers. Its `_internal/` is **generated** — see the note below. |
-| `Cargo.toml`, `crates/` | **Top-level Rust Cargo workspace** (owner rulings A1/A2/A3, 2026-11-28; skill [`.claude/skills/local/rust-crates-and-values.md`](../../.claude/skills/local/rust-crates-and-values.md), process [`processes/tools/rust-crates-and-values.bpmn`](../../processes/tools/rust-crates-and-values.bpmn)): general domain-neutral math (`crates/gs-basis`, reusable by `folio-assistant-sci`), QOU $\gamma\gamma$ / atomic-chart / Clarabel / 80-dps proton-pinned witnessed-value crates (`crates/qou-gg-core`, `crates/qou-gg-eval`, `crates/qou-clarabel`, `crates/qou-values`), `crates/hecke-engine`, `crates/pyhecke-native`, `crates/borromean-recurrence-crt`, and `crates/hecke-engine-{c,wasm,node,jvm}`. Always build with `CARGO_TARGET_DIR=/tmp/qou-shared-cargo-target CARGO_BUILD_JOBS=2 nice -n 15`. Every crate under `crates/*` is registered in `tool-defs/` via `bun run scripts/gen-crate-tools.ts` (`bun run cat check:tools`). |
+| `Cargo.toml`, `crates/` | **Top-level Rust Cargo workspace** (owner rulings A1/A2/A3, 2026-11-28; skill [`.claude/skills/local/rust-crates-and-values.md`](rust-crates-and-values.md), process [`processes/tools/rust-crates-and-values.bpmn`](../../processes/tools/rust-crates-and-values.bpmn)): general domain-neutral math (`crates/gs-basis`, reusable by `folio-assistant-sci`), QOU $\gamma\gamma$ / atomic-chart / Clarabel / 80-dps proton-pinned witnessed-value crates (`crates/qou-gg-core`, `crates/qou-gg-eval`, `crates/qou-clarabel`, `crates/qou-values`), `crates/hecke-engine`, `crates/pyhecke-native`, `crates/borromean-recurrence-crt`, and `crates/hecke-engine-{c,wasm,node,jvm}`. Always build with `CARGO_TARGET_DIR=/tmp/qou-shared-cargo-target CARGO_BUILD_JOBS=2 nice -n 15`. Every crate under `crates/*` is registered in `tool-defs/` via `bun run scripts/gen-crate-tools.ts` (`bun run cat check:tools`). |
 | `tools/qou-substrate/` | `qou-substrate` package — Layer 2a (q₀, mpmath precision, `WitnessBuilder`). **Not on PyPI** (404). 309 in-repo importers. |
 | `tools/pyhecke/` | `pyhecke` — Layer 2b (Hecke / Gram / Markov trace). **Not on PyPI** (404). 70 in-repo importers. |
 | `crates/pyhecke-native/` | `pyhecke-native` — PyO3 bindings into `hecke-engine` (moved from `tools/pyhecke-native/` on 2026-11-28, ruling A2). **Not on PyPI** (404); [`pyhecke-native-wheel.yml`](../../.github/workflows/pyhecke-native-wheel.yml) builds a wheel (`--out target/wheels`) and `scripts/build-pyhecke-native.sh` restores/builds from `wheel-cache`. 89 in-repo importers. |

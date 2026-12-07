@@ -1,0 +1,26 @@
+=== B1/B2 recap (Lean f18b_braid_dilog.lean): spin 1/2, c1 = h is the corpus block [[0,1],[1,h]] ===
+  [PASS] spin 1/2: q^{1/2}·Ř equals the corpus S (q on v+v+, v-v-; block [[0,1],[1,h]])
+  [PASS] spin 1/2 braid relation
+
+=== B3: spin 1 (symmetric 2-cable), c2 free ===
+  6 distinct nonzero defect entries; solutions for c2: [{c2: (q - 1)**2*(q + 1)**2/(q**2 + 1)}]
+  [PASS] B3 braid relation has a unique solution c2
+  [PASS] B3 it is the quasi-R value q·h²/[2]
+  [PASS] B3 bar image of c2 = q^{-1} h^2/[2] = h^4 × [x^2]E(x)  (our slot coefficient, fugacity h^2, sign (-1)^2)
+
+=== B4: spin 3/2 (3-cable), c2 at its forced value, c3 free; exact rational q ===
+  [PASS] B4 q = 2: braid relation forces c3 = q^3 h^3/[3]! uniquely
+  [PASS] B4 q = 3/2: braid relation forces c3 = q^3 h^3/[3]! uniquely
+  [PASS] B4 q = 5/3: braid relation forces c3 = q^3 h^3/[3]! uniquely
+  [PASS] B4 q = 2: at spin 3/2 the braid relation also forces c2 to the same value
+  joint solve at q = 2, spin 3/2, (c2, c3) free: [{c2: 9/5, c3: 72/35}]
+  [PASS] B4 q = 2: joint solve forces (c2, c3) uniquely to the quasi-R values
+
+=== B4': is c1 itself forced? spin 1/2 with free c1 ===
+  solutions for c1: [{c1: 0}, {c1: (q - 1)*(q + 1)/q}]
+  [PASS] B4' braid relation alone forces c1 in {0, h} (given q^{H⊗H/2})
+
+=== B5: q-commutation of the arguments ===
+  [PASS] B5 Δ(E) = E⊗K + 1⊗E: (E⊗K)(1⊗E) = q² (1⊗E)(E⊗K)  (from K E K⁻¹ = q² E)
+
+SUMMARY: 12/12 checks PASS

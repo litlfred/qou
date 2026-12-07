@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "conj:borromean-bloch-group-element",
-    "prop:reeb-bundle-complement-equals-volume",
+    "conj:reeb-bundle-complement-equals-volume",
   ],
   cites: [
     "lefschetz1926",
@@ -27,6 +27,11 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict KNOWN-THEOREM. Poincare-Lefschetz duality plus the tautology int vol = Vol; the md wrongly calls H^3(M) the top cohomology of an open manifold. Relabel as a remark.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): 1. Verify that the Borromean volume $8G$ arises as a Poincaré–\n   Lefschetz pairing in Lean — partial Mathlib infrastructure\n   exists (Mathlib's `Topology.Manifold` library).\n\n3. Closing the conjecture needs a Lean class for manifold-with-cusps\n   Poincaré–Lefschetz (partial in Mathlib)." },
   ],
 });

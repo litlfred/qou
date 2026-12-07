@@ -1,0 +1,148 @@
+{
+ "preregistration_commit": "705b9c391",
+ "tr_e": "q**3*(q**4 + 1)/(q**2 + 1)**2",
+ "tr_e_s": "q**2*(q**6 + q**2 - 1)/(q**2 + 1)**2",
+ "tr_e_V": "q**3*(q**4 + 1)/(q**2 + 1)**2",
+ "channels": {
+  "s0": {
+   "F1": "q**4*(q**4 + 1)/(q**2 + 1)**2",
+   "F2": "-q**2/(q**2 + 1)**2",
+   "a": "-1/(q**2*(q**4 + 1))",
+   "a_at_q1": "-1/2",
+   "F2_by_block_unweighted": {
+    "3": "0",
+    "21": "-1",
+    "111": "0"
+   }
+  },
+  "s1": {
+   "F1": "q**4*(q**4 + 1)/(q**2 + 1)**2",
+   "F2": "-q**2/(q**2 + 1)**2",
+   "a": "-1/(q**2*(q**4 + 1))",
+   "a_at_q1": "-1/2",
+   "F2_by_block_unweighted": {
+    "3": "0",
+    "21": "-1",
+    "111": "0"
+   }
+  },
+  "V": {
+   "F1": "q**3*(q**4 + 1)/(q**2 + 1)**2",
+   "F2": "0",
+   "a": "0",
+   "a_at_q1": "0",
+   "F2_by_block_unweighted": {
+    "3": "0",
+    "21": "0",
+    "111": "0"
+   }
+  }
+ },
+ "Z_Q_block_values": {
+  "3": "(q - 1)*(q + 1)*(3*q**4 + 4*q**2 + 3)/(2*(q**2 + 1)*(q**4 + 1))",
+  "21": "(q - 1)*(q + 1)/(2*(q**2 + 1))"
+ },
+ "central_values": {
+  "s0": {
+   "3": "q",
+   "21": "(q - 1)*(q + 1)/(2*q)",
+   "111": "-1/q"
+  },
+  "V": {
+   "3": "1",
+   "21": "-(q**4 - q**2 + 1)/(2*q**2)",
+   "111": "1"
+  }
+ },
+ "post_registration_commutes_with_e": {
+  "s0": false,
+  "s1": false,
+  "V": false,
+  "s0_plus_s1": true
+ },
+ "orientation_at_proton_q0_not_compared": {
+  "s0": "-1/(q**2*(q**4 + 1.0))",
+  "s1": "-1/(q**2*(q**4 + 1.0))",
+  "V": "0"
+ },
+ "checks": [
+  {
+   "name": "hecke_3",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "braid_3",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "hecke_21",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "braid_21",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "hecke_111",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "braid_111",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "P1_tr_e_s0_eq_tr_e_s1",
+   "pass": true,
+   "detail": "q**2*(q**6 + q**2 - 1)/(q**2 + 1)**2"
+  },
+  {
+   "name": "P1_tr_eV_eq_tr_eVmirror",
+   "pass": true,
+   "detail": "q**3*(q**4 + 1)/(q**2 + 1)**2"
+  },
+  {
+   "name": "P2_s0_F2_only_in_21",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "P3_s0_F2_nonzero",
+   "pass": true,
+   "detail": "-q**2/(q**2 + 1)**2"
+  },
+  {
+   "name": "P2_s1_F2_only_in_21",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "P3_s1_F2_nonzero",
+   "pass": true,
+   "detail": "-q**2/(q**2 + 1)**2"
+  },
+  {
+   "name": "P2_V_F2_only_in_21",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "P3_V_F2_nonzero",
+   "pass": false,
+   "detail": "0"
+  },
+  {
+   "name": "P4_some_a_nonzero_at_q1",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "q0AnchorReason": "q0 is read only for the labelled orientation values at the proton pin; the checks are exact in Q(q)"
+}

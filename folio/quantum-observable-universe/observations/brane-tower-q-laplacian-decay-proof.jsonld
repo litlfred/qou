@@ -15,7 +15,7 @@
   "title": "Proof of the brane-tower convergence bound",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-brane-tower-q-laplacian-decay",
-    "papers/quantum-observable-universe/blocks/prop-delta-max-uniform-bound"
+    "papers/quantum-observable-universe/blocks/def-q-resolvent"
   ],
   "text": "brane-tower-q-laplacian-decay-proof.md",
   "provenance": "authored"

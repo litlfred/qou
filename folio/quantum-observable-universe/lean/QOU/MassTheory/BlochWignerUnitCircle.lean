@@ -36,9 +36,10 @@
   Ref: lemmas in QOU/Archimedean/BlochWignerMathlibFiller.lean (block appendix-formalisation-notes/bloch-wigner-mathlib-filler.md)
   Ref: [suslin1991], [bloch2000] for the Bloch-Suslin K-theory framework
 -/
-import MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 
 namespace QOU.Archimedean
+open _root_.ClausenFunctionMathlibFiller
 
 /-- The Bloch-Wigner dilogarithm on the unit circle:
     `D(e^{iθ}) = Cl_2 θ`, where `Cl_2` is the Clausen function

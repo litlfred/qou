@@ -9,6 +9,8 @@ description: >
   prior art, or authoring/updating content blocks grounded in external papers
   or reference datasets.
 allowed-tools: Read Write Edit Bash Grep Glob Agent WebFetch
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Evidence Gathering, Multi-Database KG Ingestion & Authoring Provenance
@@ -17,6 +19,32 @@ Governing BPMN process: [`processes/content/evidence-gathering-and-provenance.bp
 
 Owner directive (`2026-11-28`, verbatim):
 > *"research agents need to also use evidence gathering skills and process (may need to add this / update this in KG) when researching a topic... write up topic areas of research, for each, develop a short list of papers, data etc needed, retrieve and ingest into KG, assess for relevancy. also make use of other databases that agent or user may have access to google scholar, DOI, arxiv, pubmed, etc... this should be a part of document authoring. provenance of paper recorded as part of notes in authoring process and linked in paper as relevant"*
+
+## 0. Literature First, Always (owner ruling 2026-12-03)
+
+Owner, verbatim: *"look lit first (always - update skills)"*.
+
+Before you write a preregistration, fix candidate principles, write a probe, or start a Lean
+scaffold for a new research route, do a literature pass and record it:
+
+1. **Held library first, re-read for THIS question** (owner, 2026-12-04): run
+   `scripts/library-question-scan.py "<the question's key terms>"`. It ranks every held
+   document (titles, `library/INDEX.md` briefs, manifest narratives, candidate statements,
+   reference notes) against the new question, whatever the document was first ingested for.
+   Open the top hits, and record one verdict per hit (on point / background / not relevant)
+   in the audit doc's literature section; "nothing held on point" is a verdict too. A
+   `[referenced]` hit holds only identity and a result index: read its uploaded copy in
+   qou-private before judging. Then grep `library/*/sections/` and `library/*/ocr/`
+   (corpus-grep path 5) for the route's key terms.
+2. **External next**: arXiv (`export.arxiv.org`), INSPIRE, Semantic Scholar / OpenAlex, web
+   search, for how the literature handles the same structural question.
+3. **Write down what the literature says the answer usually is** (for example "dimensional
+   transmutation always leaves one dimensionful datum to be fixed"), with citations, in the
+   preregistration **before** the candidate list. The candidates must follow from that pass.
+4. Literature readings are readings: they shape which candidates are tested and never enter a
+   formal proof as an input.
+
+A preregistration with no literature section fails this step.
 
 ## 1. Scope Topic Areas & Build an Evidence Shortlist First
 
@@ -33,7 +61,7 @@ Use every bibliographic, preprint, and reference database available to the agent
 | Database / Registry | Primary Use in QOU |
 |---|---|
 | **Crossref / DOI (`doi.org`)** | Authoritative CSL-JSON bibliographic metadata, journal/volume/page verification, exact DOI resolution. |
-| **arXiv** | Mathematics (`math.QA`, `math.GT`, `math.RT`, `math.OA`) and physics (`hep-th`, `nucl-th`, `math-ph`) preprints + LaTeX source bundles. |
+| **arXiv** | Mathematics (`math.QA`, `math.GT`, `math.RT`, `math.OA`) and physics (`hep-th`, `nucl-th`, `math-ph`) preprints + LaTeX source bundles. **In cloud sessions fetch from `export.arxiv.org`** (`/api/query`, `/pdf/<id>`, `/src/<id>`, 3 s apart; owner 2026-11-30), not `arxiv.org`, which is blocked; see [`sandbox-egress.md`](sandbox-egress.md#arxiv-via-exportarxivorg-owner-2026-11-30). For a journal paper on a blocked host, look for its arXiv preprint first. |
 | **INSPIRE-HEP** | High-energy, nuclear, and mathematical-physics citation graphs, PDG cross-links, and exact preprint-to-published joins. |
 | **Semantic Scholar / OpenAlex / Google Scholar** | Forward/backward citation traversal, theorem-statement discovery across adjacent subfields, and interdisciplinary literature search. |
 | **PubMed / PMC** | Biophysics, molecular/chemical spectroscopy, radiobiology, and WHO/clinical reference literature where applicable. |
@@ -48,8 +76,8 @@ Retrieved sources MUST enter the Knowledge Graph rather than remaining ephemeral
 
 1. **Bibliography node (`references` KG):**
    - Create `folio/references/<key>.json` (`folio-reference/v1` CSL-JSON) and register `<key>` in `folio/schema/references.ts` (`ORDER`), then regenerate/check `references.bib` (`bun run scripts/check-references-bib.ts`; see [`bib-qa.md`](bib-qa.md)).
-2. **Full-text / dataset intake (`library` KG):**
-   - Place raw PDFs/sources in `uploads/` and ingest into `library/<doc-id>/` (`structure.json`, `sections/*.md`, `candidates.json`) via [`document-intake.md`](document-intake.md), then sync `library` blocks in `folio/references/<key>.json` (`python3 scripts/sync-references-library.py --check`).
+2. **Full-text / dataset intake (`library` KG) & `qou-private` / fair-use rule (owner, 2026-12-01):**
+   - Full non-open-access PDFs go ONLY to `litlfred/qou-private`, NEVER into public `litlfred/qou`! On `litlfred/qou`, place open-access / arXiv PDFs in `uploads/` and ingest into `library/<doc-id>/` (`structure.json`, `sections/*.md`, `candidates.json`) via [`document-intake.md`](document-intake.md), OR under scholarly **fair use** ingest ONLY the directly cited result (`structure.json` + focused section/theorem excerpt + page snapshot around the cited theorem/lemma per [`bib-qa.md`](bib-qa.md)), then sync `library` blocks in `folio/references/<key>.json` (`python3 scripts/sync-references-library.py --check`).
 3. **Source-ledger attestation (`attestations` KG):**
    - Record the join and examination state in `test/attestations/bib-verification/<key>.json` (`source-ledger/v1`, read/written through `cat-harness/schemas/bib-attestations.ts`).
 

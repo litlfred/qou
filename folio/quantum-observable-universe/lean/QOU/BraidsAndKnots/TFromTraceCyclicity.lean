@@ -2,9 +2,11 @@ import QOU.Core.MarkovTrace
 import HeckeTemperleyLieb.HeckeH3AlgebraInstance
 
 /-!
-# QOU.BraidsAndKnots.TFromTraceCyclicity — time reversal as word reversal
+# QOU.BraidsAndKnots.TFromTraceCyclicity — orientation reversal as word reversal
 
-Formalisation of [`conj:t-from-trace-cyclicity`]: time reversal `T` acts on
+Formalisation of [`prop:t-from-trace-cyclicity`]: orientation reversal (until 2026-12-05 called
+time reversal `T`; owner card that day: `T` is braid inversion, see
+`QOU.BraidsAndKnots.TwoTimeReversals`) acts on
 braid words by **word reversal**,
 
 `T : σ_{i₁}^{ε₁} ⋯ σ_{i_ℓ}^{ε_ℓ} ↦ σ_{i_ℓ}^{ε_ℓ} ⋯ σ_{i₁}^{ε₁}`,
@@ -16,8 +18,8 @@ and the Markov trace is invariant under it.
 The block's structural claims about `T` itself — that it is an involution,
 that it preserves `q`, the colour-sheet flavours, the Hecke generator signs,
 and acts purely on the ordering of crossings — are **unconditional
-theorems** below (`timeReversal_involutive`, `timeReversal_crossings`,
-`timeReversal_perm`). They need no hypothesis: on
+theorems** below (`orientationReversal_involutive`, `orientationReversal_crossings`,
+`orientationReversal_perm`). They need no hypothesis: on
 `BraidWord n = List (Fin (n-1) × Bool)` reversal is `List.reverse`, which
 keeps every `(generator, sign)` pair and only permutes their order.
 
@@ -62,35 +64,35 @@ Everything below is therefore fully qualified. -/
 
 variable {n d : ℕ}
 
-/-- **Time reversal** on braid words: reverse the order of the crossings,
+/-- **Orientation reversal** on braid words: reverse the order of the crossings,
     keeping each generator index and each sign. -/
-def timeReversal (w : Archimedean.BraidWord n) : Archimedean.BraidWord n :=
+def orientationReversal (w : Archimedean.BraidWord n) : Archimedean.BraidWord n :=
   w.reverse
 
-@[simp] theorem timeReversal_nil :
-    timeReversal ([] : Archimedean.BraidWord n) = [] := rfl
+@[simp] theorem orientationReversal_nil :
+    orientationReversal ([] : Archimedean.BraidWord n) = [] := rfl
 
 /-- **`T` is an involution**, `T² = id` — unconditional. -/
-@[simp] theorem timeReversal_involutive (w : Archimedean.BraidWord n) :
-    timeReversal (timeReversal w) = w :=
+@[simp] theorem orientationReversal_involutive (w : Archimedean.BraidWord n) :
+    orientationReversal (orientationReversal w) = w :=
   List.reverse_reverse w
 
 /-- **`T` preserves the crossing count** (it only reorders crossings). -/
-@[simp] theorem timeReversal_crossings (w : Archimedean.BraidWord n) :
-    (timeReversal w).length = w.length :=
+@[simp] theorem orientationReversal_crossings (w : Archimedean.BraidWord n) :
+    (orientationReversal w).length = w.length :=
   List.length_reverse
 
 /-- **`T` preserves generator indices and signs**: the reversed word is a
     permutation of the original as a multiset of `(generator, sign)` pairs.
     This is the precise sense in which `T` "acts purely on the ordering of
     crossings" and "preserves Hecke generator signs". -/
-theorem timeReversal_perm (w : Archimedean.BraidWord n) :
-    (timeReversal w).Perm w :=
+theorem orientationReversal_perm (w : Archimedean.BraidWord n) :
+    (orientationReversal w).Perm w :=
   List.reverse_perm w
 
 /-- `T` reverses concatenation: `(v ++ w)^T = w^T ++ v^T`. -/
-theorem timeReversal_append (v w : Archimedean.BraidWord n) :
-    timeReversal (v ++ w) = timeReversal w ++ timeReversal v :=
+theorem orientationReversal_append (v w : Archimedean.BraidWord n) :
+    orientationReversal (v ++ w) = orientationReversal w ++ orientationReversal v :=
   List.reverse_append
 
 /-- **Time-reversal closure (conjecture).**
@@ -106,25 +108,25 @@ class TFromTraceCyclicity (n d : ℕ) where
       its time reversal, for every representation and every word. -/
   trace_reversal_invariant :
     ∀ (ρ : Archimedean.HeckeRep n d) (w : Archimedean.BraidWord n),
-      MathlibExt.MarkovTrace.markovTrace ρ (timeReversal w)
+      MathlibExt.MarkovTrace.markovTrace ρ (orientationReversal w)
         = MathlibExt.MarkovTrace.markovTrace ρ w
 
 namespace TFromTraceCyclicity
 
 /-- Conditional consequence: assuming the conjecture, a word and its time
     reversal are Markov-trace indistinguishable. -/
-theorem markovTrace_timeReversal_eq [T : TFromTraceCyclicity n d]
+theorem markovTrace_orientationReversal_eq [T : TFromTraceCyclicity n d]
     (ρ : Archimedean.HeckeRep n d) (w : Archimedean.BraidWord n) :
-    MathlibExt.MarkovTrace.markovTrace ρ (timeReversal w)
+    MathlibExt.MarkovTrace.markovTrace ρ (orientationReversal w)
       = MathlibExt.MarkovTrace.markovTrace ρ w :=
   T.trace_reversal_invariant ρ w
 
 /-- Conditional: the same invariance stated in the other direction. -/
-theorem markovTrace_eq_timeReversal [TFromTraceCyclicity n d]
+theorem markovTrace_eq_orientationReversal [TFromTraceCyclicity n d]
     (ρ : Archimedean.HeckeRep n d) (w : Archimedean.BraidWord n) :
     MathlibExt.MarkovTrace.markovTrace ρ w
-      = MathlibExt.MarkovTrace.markovTrace ρ (timeReversal w) :=
-  (markovTrace_timeReversal_eq ρ w).symm
+      = MathlibExt.MarkovTrace.markovTrace ρ (orientationReversal w) :=
+  (markovTrace_orientationReversal_eq ρ w).symm
 
 end TFromTraceCyclicity
 
@@ -239,24 +241,24 @@ theorem evalH3Word_append {R : Type*} [CommRing R] (h : R)
   | cons p tl ih => simp [evalH3Word, ih, mul_assoc]
 
 /-- Word reversal on `Archimedean.BraidWord 3` intertwines directly with `revH3` on `H3A R h`. -/
-theorem evalH3Word_timeReversal {R : Type*} [CommRing R] (h : R)
+theorem evalH3Word_orientationReversal {R : Type*} [CommRing R] (h : R)
     (w : Archimedean.BraidWord 3) :
-    evalH3Word h (timeReversal w) = revH3 (evalH3Word h w) := by
+    evalH3Word h (orientationReversal w) = revH3 (evalH3Word h w) := by
   induction w with
-  | nil => simp [timeReversal, evalH3Word]
+  | nil => simp [orientationReversal, evalH3Word]
   | cons p tl ih =>
-    have hrev : timeReversal (p :: tl) = timeReversal tl ++ [p] := List.reverse_cons
+    have hrev : orientationReversal (p :: tl) = orientationReversal tl ++ [p] := List.reverse_cons
     rw [hrev, evalH3Word_append, ih]
     have hsingle : evalH3Word h [p] = evalH3Letter h p := by simp [evalH3Word]
     rw [hsingle, ← revH3_evalH3Letter h p, ← revH3_mul]
     rfl
 
-/-- **Unconditional Markov-trace invariance under `timeReversal`** for every 3-strand
+/-- **Unconditional Markov-trace invariance under `orientationReversal`** for every 3-strand
     signed braid word `w : Archimedean.BraidWord 3` over any `[CommRing R]`. -/
-theorem trace_evalH3Word_timeReversal {R : Type*} [CommRing R] (z h : R)
+theorem trace_evalH3Word_orientationReversal {R : Type*} [CommRing R] (z h : R)
     (w : Archimedean.BraidWord 3) :
-    H3A.trace z (evalH3Word h (timeReversal w)) = H3A.trace z (evalH3Word h w) := by
-  rw [evalH3Word_timeReversal, trace_revH3]
+    H3A.trace z (evalH3Word h (orientationReversal w)) = H3A.trace z (evalH3Word h w) := by
+  rw [evalH3Word_orientationReversal, trace_revH3]
 
 end H3WordReversalTraceInvariance
 

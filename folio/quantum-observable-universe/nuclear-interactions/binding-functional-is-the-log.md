@@ -42,9 +42,9 @@ cannot produce a binding energy above $\alpha \approx 4.19\ \mathrm{MeV}$, which
 already excludes ${}^{3}\mathrm{H}$, ${}^{4}\mathrm{He}$ and ${}^{7}\mathrm{Li}$
 against their measured values. Two separate reasons therefore point the same way.
 
-**Scope.** The uniqueness step — that Cauchy's equation admits no continuous
-solutions beyond $c \ln x$ — is classical and is not proved here, so the
-stronger reading, that the logarithmic form is *forced* rather than merely
-preferred among the two candidates, rests on it. What is proved is the
-comparison. Nothing here bears on the value of $\alpha$, which is fixed
+**Scope.** The uniqueness step, that Cauchy's equation admits no continuous
+solutions beyond $c \ln x$, is [the logarithm's uniqueness](#prop:cauchy-log-uniqueness).
+The stronger reading, that the logarithmic form is *forced* rather than merely
+preferred among the two candidates, rests on it together with the comparison
+proved here. Nothing here bears on the value of $\alpha$, which is fixed
 elsewhere, nor on whether the trace ratio entering the formula is the right one.

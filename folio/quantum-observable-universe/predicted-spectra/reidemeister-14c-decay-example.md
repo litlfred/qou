@@ -1,6 +1,6 @@
 ## Tracking the ${}^{14}\mathrm{C}$ decay
 
-The move accounting of [the Reidemeister action table](#prop:reidemeister-action-table) tracks each contribution to the ${}^{14}\mathrm{C} \to {}^{14}\mathrm{N}$ beta decay:
+The move accounting of [the Reidemeister action table](#rem:reidemeister-action-table) tracks each contribution to the ${}^{14}\mathrm{C} \to {}^{14}\mathrm{N}$ beta decay:
 
 | Quantity | Formula | Source moves |
 |----------|---------|:---:|

@@ -1,0 +1,1 @@
+**:defterm[Quaternion]{#quaternion}.** A quaternion over a commutative ring $R$ is an element $a + b\,i + c\,j + d\,k$ of the algebra with basis $1, i, j, k$ and relations $i^2 = j^2 = k^2 = ijk = -1$.

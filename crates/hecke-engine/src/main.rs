@@ -495,7 +495,7 @@ fn main() {
             // Numerically: log_q × κ_q = ln × κ  (the ln(q) cancels), so the
             // final Q-value prediction is unchanged from the bare-ln formulation.
             let ln_q = engine.q.ln();
-            let kappa_q = 0.510999 / 3.0 * ln_q;  // κ_q = ln(q) × m_e/3
+            let kappa_q = hecke_engine::kg::value_f64(&qou_constants::codata::M_E_MEV) / 3.0 * ln_q;  // κ_q = ln(q) × m_e/3, m_e from the KG (issue #11247)
             let f_deg2 = 0.5904_f64; let f_pauli = 0.6382_f64;
             let magic = [2,8,20,28,50,82,126];
             let shell_degree = |n: usize| -> usize {
@@ -506,9 +506,9 @@ fn main() {
 
             struct B { z: usize, n: usize, name: &'static str, q_exp: f64 }
             let benchmarks = [
-                B{z:1,n:2,name:"³H→³He",q_exp:0.01861},B{z:6,n:8,name:"¹⁴C→¹⁴N",q_exp:0.15648},
-                B{z:27,n:33,name:"⁶⁰Co→⁶⁰Ni",q_exp:0.31817},B{z:38,n:52,name:"⁹⁰Sr→⁹⁰Y",q_exp:0.54590},
-                B{z:55,n:82,name:"¹³⁷Cs→¹³⁷Ba",q_exp:0.51400},B{z:83,n:127,name:"²¹⁰Bi→²¹⁰Po",q_exp:1.16270},
+                B{z:1,n:2,name:"³H→³He",q_exp:qou_named_inputs::AME2020_QBETA_H3_MEV},B{z:6,n:8,name:"¹⁴C→¹⁴N",q_exp:qou_named_inputs::AME2020_QBETA_C14_MEV},
+                B{z:27,n:33,name:"⁶⁰Co→⁶⁰Ni",q_exp:qou_named_inputs::Q_CO60_MEV},B{z:38,n:52,name:"⁹⁰Sr→⁹⁰Y",q_exp:qou_named_inputs::AME2020_QBETA_Sr90_MEV},
+                B{z:55,n:82,name:"¹³⁷Cs→¹³⁷Ba",q_exp:0.51400},B{z:83,n:127,name:"²¹⁰Bi→²¹⁰Po",q_exp:qou_named_inputs::Q_BI210_MEV},
             ];
             println!("Q-VALUES (transfer matrix, log_q basis, κ_q={:.6} MeV, ln(q)={:.6}, q₀={:.5})", kappa_q, ln_q, engine.q);
             println!("{:>16} {:>8} {:>8} {:>8} {:>8} {:>7}", "Decay","Q_pred","Q_exp","log_q","F","Error");
@@ -567,7 +567,7 @@ fn main() {
             //
             // The neutrino term vanishes: S_q(unknot) = 1, ln(1) = 0.
 
-            let m_e_mev = 0.510999_f64;
+            let m_e_mev = hecke_engine::kg::value_f64(&qou_constants::codata::M_E_MEV); // KG, default CODATA edition (issue #11247)
             let kappa = m_e_mev / 3.0;                     // κ = m_e / 3
             let hbar_q = 1.0 - engine.qi;                  // ℏ_q = 1 − q⁻¹
 
@@ -615,12 +615,12 @@ fn main() {
 
             struct B { z: usize, n: usize, name: &'static str, q_exp: f64 }
             let benchmarks = [
-                B{z:1,n:2,name:"³H→³He",q_exp:0.01861},
-                B{z:6,n:8,name:"¹⁴C→¹⁴N",q_exp:0.15648},
-                B{z:27,n:33,name:"⁶⁰Co→⁶⁰Ni",q_exp:0.31817},
-                B{z:38,n:52,name:"⁹⁰Sr→⁹⁰Y",q_exp:0.54590},
+                B{z:1,n:2,name:"³H→³He",q_exp:qou_named_inputs::AME2020_QBETA_H3_MEV},
+                B{z:6,n:8,name:"¹⁴C→¹⁴N",q_exp:qou_named_inputs::AME2020_QBETA_C14_MEV},
+                B{z:27,n:33,name:"⁶⁰Co→⁶⁰Ni",q_exp:qou_named_inputs::Q_CO60_MEV},
+                B{z:38,n:52,name:"⁹⁰Sr→⁹⁰Y",q_exp:qou_named_inputs::AME2020_QBETA_Sr90_MEV},
                 B{z:55,n:82,name:"¹³⁷Cs→¹³⁷Ba",q_exp:0.51400},
-                B{z:83,n:127,name:"²¹⁰Bi→²¹⁰Po",q_exp:1.16270},
+                B{z:83,n:127,name:"²¹⁰Bi→²¹⁰Po",q_exp:qou_named_inputs::Q_BI210_MEV},
             ];
 
             println!("{:>16} {:>8} {:>8} {:>8} {:>8} {:>7} {:>7} {:>7} {:>10} {:>8}",
@@ -729,13 +729,13 @@ fn main() {
             println!("    |ΔS(D)| × κ = {:.6} MeV", delta_binding_D.abs() * kappa);
             println!();
 
-            // Deuterium binding energy: B = m_p + m_n − m_D = 2.22457 MeV
-            let b_deuterium_exp = 2.22457_f64;
+            // Deuterium binding energy, AME2020 mass-excess route (library/mass_1.mas20.txt): 2.224566229 MeV
+            let b_deuterium_exp = hecke_engine::kg::value_f64(&qou_constants::ame2020::B_2H_MEV); // KG library/ame-2020 (issue #11247)
             let b_deuterium_pred = delta_binding_D.abs() * kappa;
             let err_d = (b_deuterium_pred - b_deuterium_exp) / b_deuterium_exp * 100.0;
             println!("  Deuterium binding energy:");
             println!("    B(D)_pred = |ΔS(D)| × κ = {:.6} MeV", b_deuterium_pred);
-            println!("    B(D)_exp  = 2.22457 MeV");
+            println!("    B(D)_exp  = {} MeV (AME2020)", qou_constants::ame2020::B_2H_MEV.value);
             println!("    Error: {:+.1}%", err_d);
             println!();
 
@@ -762,8 +762,8 @@ fn main() {
             // Method: same log-ratio transfer-matrix approach as L0 `qvalues`,
             // but with 3A strands and quark-level type classification.
 
-            let m_e_mev = 0.510999_f64;            // electron rest mass (CODATA 2022)
-            let q_neutron_mev = 0.78233341_f64;    // Q(n→p e⁻ ν̄) (CODATA 2022)
+            let m_e_mev = hecke_engine::kg::value_f64(&qou_constants::codata::M_E_MEV); // electron rest mass, KG default CODATA edition (issue #11247)
+            let q_neutron_mev = hecke_engine::kg::neutron_beta_q_mev(); // Q(n→p e⁻ ν̄) = m_n − m_p − m_e from the KG, exact difference, one rounding
             let min_q_threshold = 0.001_f64;        // MeV, filter near-zero noise
 
             let ln_q = engine.q.ln();
@@ -845,12 +845,12 @@ fn main() {
             // ── Benchmark nuclei ────────────────────────────────────
             struct B { z: usize, n: usize, name: &'static str, q_exp: f64 }
             let benchmarks = [
-                B{z:1,n:2,name:"³H→³He",q_exp:0.01861},
-                B{z:6,n:8,name:"¹⁴C→¹⁴N",q_exp:0.15648},
-                B{z:27,n:33,name:"⁶⁰Co→⁶⁰Ni",q_exp:0.31817},
-                B{z:38,n:52,name:"⁹⁰Sr→⁹⁰Y",q_exp:0.54590},
+                B{z:1,n:2,name:"³H→³He",q_exp:qou_named_inputs::AME2020_QBETA_H3_MEV},
+                B{z:6,n:8,name:"¹⁴C→¹⁴N",q_exp:qou_named_inputs::AME2020_QBETA_C14_MEV},
+                B{z:27,n:33,name:"⁶⁰Co→⁶⁰Ni",q_exp:qou_named_inputs::Q_CO60_MEV},
+                B{z:38,n:52,name:"⁹⁰Sr→⁹⁰Y",q_exp:qou_named_inputs::AME2020_QBETA_Sr90_MEV},
                 B{z:55,n:82,name:"¹³⁷Cs→¹³⁷Ba",q_exp:0.51400},
-                B{z:83,n:127,name:"²¹⁰Bi→²¹⁰Po",q_exp:1.16270},
+                B{z:83,n:127,name:"²¹⁰Bi→²¹⁰Po",q_exp:qou_named_inputs::Q_BI210_MEV},
             ];
 
             println!("{:>16} {:>4} {:>5} {:>10} {:>10} {:>10} {:>10} {:>7} {:>10} {:>7}",

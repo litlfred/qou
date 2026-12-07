@@ -76,11 +76,13 @@
   -- Ref: [leitner2026] QOU/Knot/LobTaylorSaddle.lean
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianThetaSum.lean
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianSumBound.lean
+
+Archimedean step: T2 kashaev_le_argmax_mul (Gaussian tails from the concavity of log(2 sin θ)).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle
-import MathlibExt.TrapezoidRule
-import MathlibExt.GaussianSumBound
+import QOU.Transcendental.MathlibExt.TrapezoidRule
+import QOU.Transcendental.MathlibExt.GaussianSumBound
 import Mathlib.Analysis.Calculus.MeanValue
 
 namespace QOU.Knot.FigureEightVolume
@@ -99,18 +101,18 @@ theorem cot_antitoneOn {c d : ℝ} (hc : 0 < c) (hd : d < π) :
   refine antitoneOn_of_deriv_nonpos (convex_Icc c d) ?_ ?_ ?_
   · intro x hx
     obtain ⟨h0, hpi⟩ := hmem x hx
-    exact ((QOU.MathlibExt.hasDerivAt_cos_div_sin
+    exact ((MathlibExt.hasDerivAt_cos_div_sin
       (ne_of_gt (Real.sin_pos_of_pos_of_lt_pi h0 hpi))).continuousAt).continuousWithinAt
   · intro x hx
     rw [interior_Icc, Set.mem_Ioo] at hx
     obtain ⟨h0, hpi⟩ := hmem x (Set.mem_Icc.mpr ⟨le_of_lt hx.1, le_of_lt hx.2⟩)
-    exact (QOU.MathlibExt.hasDerivAt_cos_div_sin
+    exact (MathlibExt.hasDerivAt_cos_div_sin
       (ne_of_gt (Real.sin_pos_of_pos_of_lt_pi h0 hpi))).differentiableAt.differentiableWithinAt
   · intro x hx
     rw [interior_Icc, Set.mem_Ioo] at hx
     obtain ⟨h0, hpi⟩ := hmem x (Set.mem_Icc.mpr ⟨le_of_lt hx.1, le_of_lt hx.2⟩)
     have hs : Real.sin x ≠ 0 := ne_of_gt (Real.sin_pos_of_pos_of_lt_pi h0 hpi)
-    rw [(QOU.MathlibExt.hasDerivAt_cos_div_sin hs).deriv]
+    rw [(MathlibExt.hasDerivAt_cos_div_sin hs).deriv]
     have : (0 : ℝ) < Real.sin x ^ 2 := pow_pos (Real.sin_pos_of_pos_of_lt_pi h0 hpi) 2
     have : (0 : ℝ) < 1 / Real.sin x ^ 2 := by positivity
     linarith
@@ -134,7 +136,7 @@ theorem log_two_sin_le_tangent {θ : ℝ} (h0 : 0 < θ) (hπ : θ < π) :
       HasDerivAt (fun y => Real.log (2 * Real.sin y) + Real.sqrt 3 * (y - 5 * π / 6))
         (Real.cos x / Real.sin x + Real.sqrt 3) x := by
     intro x hx0 hxpi
-    have h1 := QOU.MathlibExt.hasDerivAt_log_two_sin
+    have h1 := MathlibExt.hasDerivAt_log_two_sin
       (ne_of_gt (Real.sin_pos_of_pos_of_lt_pi hx0 hxpi))
     have h2 : HasDerivAt (fun y : ℝ => Real.sqrt 3 * (y - 5 * π / 6)) (Real.sqrt 3) x := by
       simpa using ((hasDerivAt_id x).sub_const (5 * π / 6)).const_mul (Real.sqrt 3)
@@ -345,7 +347,7 @@ theorem le_log_two_sin_secant {θ : ℝ} (h1 : 2 * π / 3 ≤ θ) (h2 : θ ≤ 5
       HasDerivAt (fun y => Real.log (2 * Real.sin y) + (y - 5 * π / 6) / Real.sqrt 3)
         (Real.cos x / Real.sin x + 1 / Real.sqrt 3) x := by
     intro x hx0 hxpi
-    have hA := QOU.MathlibExt.hasDerivAt_log_two_sin
+    have hA := MathlibExt.hasDerivAt_log_two_sin
       (ne_of_gt (Real.sin_pos_of_pos_of_lt_pi hx0 hxpi))
     have hB : HasDerivAt (fun y : ℝ => (y - 5 * π / 6) / Real.sqrt 3)
         (1 / Real.sqrt 3) x := by
@@ -540,7 +542,7 @@ theorem sum_kashaevProd_right_le {N : ℕ} (hN : 6 ≤ N) :
   refine le_trans (Finset.sum_le_sum hterm) ?_
   rw [← Finset.mul_sum]
   refine mul_le_mul_of_nonneg_left ?_ (kashaevProd_nonneg N _)
-  have hb := QOU.MathlibExt.sum_exp_neg_mul_mul_pred_le
+  have hb := MathlibExt.sum_exp_neg_mul_mul_pred_le
     (a := Real.sqrt 3 * π / N) ha (N - 5 * N / 6)
   have hval : π / (Real.sqrt 3 * π / N) = (N : ℝ) / Real.sqrt 3 := by
     field_simp
@@ -584,7 +586,7 @@ theorem sum_kashaevProd_left_window_le {N : ℕ} (hN : 6 ≤ N) (m : ℕ)
   refine le_trans (Finset.sum_le_sum hterm) ?_
   rw [← Finset.mul_sum]
   refine mul_le_mul_of_nonneg_left ?_ (kashaevProd_nonneg N _)
-  have hb := QOU.MathlibExt.sum_exp_neg_mul_mul_pred_le
+  have hb := MathlibExt.sum_exp_neg_mul_mul_pred_le
     (a := π / (Real.sqrt 3 * (N : ℝ))) ha m
   have hval : π / (π / (Real.sqrt 3 * (N : ℝ))) = Real.sqrt 3 * (N : ℝ) := by
     field_simp
@@ -598,45 +600,14 @@ the sequence falls on `[0, ⌊N/6⌋]` and rises on `[⌈N/6⌉, w]`, so every t
 dominated by one of the two ENDS of that stretch.  No analysis is needed, only
 the monotonicity runs from `KashaevArgmax`. -/
 
-/-- Below the window, every term is dominated by an endpoint: `g_k ≤ max 1 g_w`
-for `k ≤ w ≤ 5N/6`.  `1 = kashaevProd N 0` covers the falling stretch and `g_w`
-the rising one. -/
-theorem kashaevProd_le_max_of_le {N k w : ℕ} (hN : N ≠ 0) (hkw : k ≤ w)
-    (hw : 6 * w ≤ 5 * N) :
-    kashaevProd N k ≤ max 1 (kashaevProd N w) := by
-  rcases le_or_gt (6 * k) N with hlow | hhigh
-  · have h := kashaevProd_le_of_falling_small hN (Nat.zero_le k) (fun j _ hj2 => by
-      have hj : 6 * j ≤ N := by omega
-      exact_mod_cast hj)
-    rw [kashaevProd_zero] at h
-    exact le_trans h (le_max_left _ _)
-  · have h := kashaevProd_le_of_rising hN hkw (fun j hj1 hj2 => ⟨by
-      have hj : N ≤ 6 * j := by omega
-      exact_mod_cast hj, by
-      have hj : 6 * j ≤ 5 * N := by omega
-      exact_mod_cast hj⟩)
-    exact le_trans h (le_max_right _ _)
-
-/-- **The whole region below the secant window is at most `w · max 1 g_w`.**
-
-That is `O(N)` times an endpoint value, not `O(√N)` times the peak — but the
-endpoint `g_w` is itself exponentially below the peak (`kashaevProd_left_tail`
-at distance `k* − w ≈ N/6`), so the region contributes `O(1)` relative to
-`g_{k*}` rather than `O(√N)`.  Turning that into a single numeric constant is
-arithmetic over `e^{−x} ≤ 1/x` and `N² ≤ g_{k*}`; it is NOT done here, and this
-lemma alone does not bound `⟨4₁⟩_N`. -/
-theorem sum_kashaevProd_below_window_le {N w : ℕ} (hN : N ≠ 0) (hw : 6 * w ≤ 5 * N) :
-    ∑ k ∈ Finset.range w, kashaevProd N k
-      ≤ (w : ℝ) * max 1 (kashaevProd N w) := by
-  calc ∑ k ∈ Finset.range w, kashaevProd N k
-      ≤ ∑ _k ∈ Finset.range w, max 1 (kashaevProd N w) :=
-        Finset.sum_le_sum (fun k hk =>
-          kashaevProd_le_max_of_le hN (le_of_lt (Finset.mem_range.mp hk)) hw)
-    _ = (w : ℝ) * max 1 (kashaevProd N w) := by
-        rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+/-! The below-window bound `∑_{k<w} g_k ≤ w·max 1 g_w` and the distance reindex
+are `Core.KashaevLevelProduct.sum_levelProd_below_le` and
+`sum_Icc_eq_sum_range_reflect` (the Real copies `kashaevProd_le_max_of_le`,
+`sum_kashaevProd_below_window_le`, `sum_kashaevProd_Icc_eq` were retired with a
+Recycle Bin copy, owner card 2026-12-04 23:26Z). -/
 
 /-- `N² ≤ kashaevProd N ⌊5N/6⌋` — the peak dominates the exact endpoint value
-`kashaevProd N (N−1) = N²`.  Sharper than `one_le_kashaevProd_argmax`, and it
+`kashaevProd N (N−1) = N²`.  Sharper than `1 ≤ g_{k*}`, and it
 is what makes the `k ≤ N/6` terms (each `≤ 1`) negligible against the peak. -/
 theorem sq_le_kashaevProd_argmax {N : ℕ} (hN : 6 ≤ N) :
     ((N : ℝ)) ^ 2 ≤ kashaevProd N (5 * N / 6) := by
@@ -646,9 +617,9 @@ theorem sq_le_kashaevProd_argmax {N : ℕ} (hN : 6 ≤ N) :
   have hdiv := Nat.div_add_mod (5 * N) 6
   have hmod : 5 * N % 6 < 6 := Nat.mod_lt _ (by norm_num)
   have hfall : kashaevProd N (N - 1) ≤ kashaevProd N (5 * N / 6) := by
-    refine kashaevProd_le_of_falling hN0 (by omega) (by omega) (fun j hj1 _ => ?_)
-    have hj : 5 * N < 6 * j := by omega
-    exact_mod_cast Nat.le_of_lt hj
+    exact QOU.Core.KashaevLevelProduct.levelProd_le_of_falling
+      (fun j => (kashaevFactor_signs hN0 j).1) (by omega)
+      fun j hj1 hj2 => ((kashaevFactor_signs hN0 j).2 (by omega)).2.2 (by omega)
   rwa [kashaevProd_endpoint hN0] at hfall
 
 /-! ## Part 7 — the first LOWER bound: the peak is not a spike
@@ -820,21 +791,6 @@ Gaussian bounds apply with no reindexing); `⟨4₁⟩_N` is indexed by `k`.  Mo
 between them is one order-reversing reindex, and then the three regions are an
 exact three-way split of `Finset.range N`. -/
 
-/-- The distance-indexed window sum IS the interval sum, reflected. -/
-theorem sum_kashaevProd_Icc_eq {N w : ℕ} (hw : w ≤ 5 * N / 6) :
-    ∑ k ∈ Finset.Icc w (5 * N / 6), kashaevProd N k
-      = ∑ d ∈ Finset.range (5 * N / 6 - w + 1), kashaevProd N (5 * N / 6 - d) := by
-  have h1 : Finset.Icc w (5 * N / 6) = Finset.Ico w (5 * N / 6 + 1) :=
-    (Finset.Ico_succ_right_eq_Icc w (5 * N / 6)).symm
-  rw [h1, Finset.sum_Ico_eq_sum_range]
-  have h2 : 5 * N / 6 + 1 - w = 5 * N / 6 - w + 1 := by omega
-  rw [h2, ← Finset.sum_range_reflect (fun i => kashaevProd N (w + i))
-    (5 * N / 6 - w + 1)]
-  refine Finset.sum_congr rfl (fun j hj => ?_)
-  rw [Finset.mem_range] at hj
-  congr 1
-  omega
-
 /-- **The three regions, recombined.**  An exact split of `Finset.range N` into
 `[0, w)`, `[w, k*]` and `(k*, N)`, each bounded by the corresponding lemma.
 
@@ -869,11 +825,15 @@ theorem sum_kashaevProd_le_split {N w : ℕ} (hN : 6 ≤ N) (hw1 : 6 * w ≤ 5 *
     rw [e2, Finset.range_eq_Ico]
     linarith [s1, s2]
   rw [hsplit]
-  have hbelow := sum_kashaevProd_below_window_le (N := N) (w := w) hN0 hw1
+  have hbelow : ∑ k ∈ Finset.range w, kashaevProd N k ≤ (w : ℝ) * max 1 (kashaevProd N w) :=
+    QOU.Core.KashaevLevelProduct.sum_levelProd_below_le (n₁ := N / 6)
+      (fun j => (kashaevFactor_signs hN0 j).1)
+      (fun j _ hj2 => ((kashaevFactor_signs hN0 j).2 (by omega)).1 (by omega))
+      (fun j hj1 hj2 => ((kashaevFactor_signs hN0 j).2 (by omega)).2.1 (by omega) (by omega))
   have hmid : ∑ k ∈ Finset.Icc w (5 * N / 6), kashaevProd N k
       ≤ kashaevProd N (5 * N / 6)
         * (2 + Real.sqrt (Real.sqrt 3 * (N : ℝ)) / 2) := by
-    rw [sum_kashaevProd_Icc_eq hwk]
+    rw [QOU.Core.KashaevLevelProduct.sum_Icc_eq_sum_range_reflect (fun k => kashaevProd N k) hwk]
     exact sum_kashaevProd_left_window_le hN (5 * N / 6 - w + 1) (by omega) (by omega)
   have hright : ∑ k ∈ Finset.Ico (5 * N / 6 + 1) N, kashaevProd N k
       ≤ kashaevProd N (5 * N / 6)
@@ -888,7 +848,7 @@ theorem sum_kashaevProd_le_split {N w : ℕ} (hN : 6 ≤ N) (hw1 : 6 * w ≤ 5 *
 /-- **The whole sum, from below.**  `⟨4₁⟩_N ≥ e^{−1}·m·g_{k*}` whenever
 `√3·π·m² ≤ N`; taking `m ≈ √(N/(√3π))` makes that `≥ c√N·g_{k*}`.
 
-Nearly free once `sum_kashaevProd_Icc_eq` exists: the window sum is a sub-sum of
+Nearly free once the distance reindex exists: the window sum is a sub-sum of
 the whole sum and every term is nonnegative.  Unlike the upper bound, this needs
 NO region decomposition — dropping terms only helps. -/
 theorem le_sum_kashaevProd {N m : ℕ} (hN : 6 ≤ N) (hm : m ≤ 5 * N / 6)
@@ -903,7 +863,8 @@ theorem le_sum_kashaevProd {N m : ℕ} (hN : 6 ≤ N) (hm : m ≤ 5 * N / 6)
     simpa using Finset.sum_nonneg (fun k _ => kashaevProd_nonneg N k)
   have heq : ∑ d ∈ Finset.range m, kashaevProd N (5 * N / 6 - d)
       = ∑ k ∈ Finset.Icc (5 * N / 6 - m + 1) (5 * N / 6), kashaevProd N k := by
-    rw [sum_kashaevProd_Icc_eq (N := N) (w := 5 * N / 6 - m + 1) (by omega)]
+    rw [QOU.Core.KashaevLevelProduct.sum_Icc_eq_sum_range_reflect (fun k => kashaevProd N k)
+      (w := 5 * N / 6 - m + 1) (K := 5 * N / 6) (by omega)]
     -- `congr 1` here would leave a FINSET equation, which omega cannot touch;
     -- rewrite the range's argument instead
     have hr : 5 * N / 6 - (5 * N / 6 - m + 1) + 1 = m := by omega
@@ -940,7 +901,7 @@ theorem kashaev_le_split {N w : ℕ} (hN : 6 ≤ N) (hw1 : 6 * w ≤ 5 * N)
 
 /-! ## Part 10 — collapsing the below-window region against the peak
 
-`sum_kashaevProd_below_window_le` bounds that region by `w·max 1 g_w`, which is
+`Core.sum_levelProd_below_le` bounds that region by `w·max 1 g_w`, which is
 `O(N)` times an ENDPOINT value.  Two facts turn it into `O(1)` times the PEAK:
 
   * `N² ≤ g_{k*}` (`sq_le_kashaevProd_argmax`), so the `1` costs `g_{k*}/N²`;
@@ -1029,7 +990,10 @@ theorem sum_kashaevProd_below_window_le_argmax {N w : ℕ} (hN : 6 ≤ N)
   have hN0 : N ≠ 0 := by omega
   have hwR : (0 : ℝ) ≤ (w : ℝ) := Nat.cast_nonneg w
   have hmax := max_one_kashaevProd_le hN hw1 hw2 hwk hD
-  refine le_trans (sum_kashaevProd_below_window_le hN0 hw1) ?_
+  refine le_trans (QOU.Core.KashaevLevelProduct.sum_levelProd_below_le (n₁ := N / 6)
+    (fun j => (kashaevFactor_signs hN0 j).1)
+    (fun j _ hj2 => ((kashaevFactor_signs hN0 j).2 (by omega)).1 (by omega))
+    (fun j hj1 hj2 => ((kashaevFactor_signs hN0 j).2 (by omega)).2.1 (by omega) (by omega))) ?_
   calc (w : ℝ) * max 1 (kashaevProd N w)
       ≤ (w : ℝ) * (kashaevProd N (5 * N / 6) / (N : ℝ) ^ 2
           + kashaevProd N (5 * N / 6)

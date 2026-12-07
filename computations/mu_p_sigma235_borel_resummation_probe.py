@@ -91,13 +91,12 @@ def chi(n: int) -> int:
     return 0
 
 
-# ---------- exact Bernoulli machinery (Fractions) ----------
-def bernoulli_numbers(m: int) -> list[F]:
-    B = [F(0)] * (m + 1)
-    B[0] = F(1)
-    for n in range(1, m + 1):
-        B[n] = -sum(comb(n + 1, k) * B[k] for k in range(n)) / F(n + 1)
-    return B
+# ---------- exact Bernoulli machinery (via Lean-proved dyadicToddInt integer recurrence) ----------
+import sys as _dp_sys
+from pathlib import Path as _DpPath
+_dp_sys.path.insert(0, str(_DpPath(__file__).resolve().parents[1] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.divided_powers import bernoulli_minus_table as bernoulli_numbers  # noqa: E402
+del _dp_sys, _DpPath
 
 
 def L_neg(m: int, B: list[F]) -> F:

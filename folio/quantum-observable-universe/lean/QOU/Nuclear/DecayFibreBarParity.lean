@@ -43,6 +43,7 @@ import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import QOU.Core.QStep
 
 namespace QOU.QBeta.DecayFibreBarParity
 
@@ -50,8 +51,7 @@ namespace QOU.QBeta.DecayFibreBarParity
 variable {R : Type*} [Field R] [CharZero R]
 
 /-- `h = q − q⁻¹`. -/
-def hq (q : R) : R := q - q⁻¹
-
+def hq (q : R) : R := QStep.stepTwo q q⁻¹
 /-- The decay carrier scalar `g(z) = y_(3)(z) − y_(1³)(z)`, from
 `DecayBlockCarrier`. -/
 def g (q z : R) : R := (2 * q * z - q ^ 2 + 1) / (q ^ 2 + 1)

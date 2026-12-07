@@ -2,6 +2,8 @@
 name: corpus-grep-checklist
 description: "QOU's instance of claim-status discipline: the seven corpus paths with qou's paths, counts and worked cases, the refuted (a)/(b) scope, defined residual and conditional-proved incidents, and the formalize-first precedent table."
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Corpus-grep checklist and claim status in QOU
@@ -9,6 +11,29 @@ roles: [collaborator]
 > **The general rule is [`claim-status-discipline`](https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/claim-status-discipline.md) in folio-assistant-sci.** This file is qou's instance of it: qou's paths, counts, rulings and worked cases. Where the two differ, the general skill wins unless an owner ruling below says otherwise.
 
 > Moved verbatim from qou `AGENTS.md` (issue #10342, 2026-11-29). Relative links are rebased to this file location.
+
+## Literature first (owner, 2026-12-03) — STRICT
+
+Look at the literature first, always, before deriving anything or exploring a
+gap. Before the first Lean scaffold, probe or derivation:
+
+1. Search what the corpus already holds. Start with
+   `scripts/library-question-scan.py "<question terms>"`, which re-reads the whole
+   library against the new question (owner, 2026-12-04: much of it was ingested
+   "for only very specific context"), then `library/*/sections/` **and**
+   `library/*/ocr/` (path 5 below), and `corpus_search` (path 0) with
+   `--provenance ingested`. Record a verdict for each top hit.
+2. Search outside it when the held library is silent: the databases in
+   [`evidence-gathering-and-provenance`](evidence-gathering-and-provenance.md)
+   (arXiv, zbMATH, MathSciNet, OEIS, KnotInfo, LMFDB), and ingest what is on
+   point.
+3. Record what you searched and what you found, including "nothing on point",
+   in a `## Literature checked` section of the audit doc (or a `Literature:`
+   line in the bean or PR body). A held result is cited, not re-derived.
+
+Checked: [`scripts/literature-first-check.py`](../../scripts/literature-first-check.py)
+flags a new `docs/audits/*.md` without a literature section (advisory in
+`scripts/check-sidecars.sh`; exit 1 when run directly).
 
 ## Before declaring "open" math / questions / gaps (STRICT)
 
@@ -324,7 +349,7 @@ witness" cross-leg identification, and a set-level-to-truth-value
 inference written into a content block *while the audit doc three files
 away named that exact fallacy*. Each survived a topic-grep. Recorded as
 the `da-arity-conflation` criterion in
-[`local/devils-advocate-watcher`](../../.claude/skills/local/devils-advocate-watcher.md),
+[`local/devils-advocate-watcher`](devils-advocate-watcher.md),
 which carries the worked examples and the measured reason a machine
 checker cannot do this for you.
 
@@ -571,4 +596,6 @@ possible, [PR #1805](https://github.com/litlfred/qou/pull/1805)).
 is cheap and decisive, just run the probe — this rule targets
 wide/expensive searches, not every one-off check. Full protocol +
 precedent table:
-[`.claude/skills/local/compute-author.md §3.3`](../../.claude/skills/local/compute-author.md#formalize-first).
+[`.claude/skills/local/compute-author.md §3.3`](compute-author.md#formalize-first).
+
+**Strand counts.** Strands, crossings and folds are different numbers; take the count from the word, never guess: see [`docs/coordination/strand-count-determination.md`](../../docs/coordination/strand-count-determination.md).

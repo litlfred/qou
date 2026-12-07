@@ -1,10 +1,10 @@
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Ring.Basic
 
 /-!
 # The γγ bond combined with the isospin projectors
@@ -31,8 +31,10 @@ number:
   weights are positive and `μ_G > 1`, **at least one** channel is unbound
   (`some_channel_unbound_of_bare_unbound`).
 
-Both are linear algebra over a generic ring / ordered field (§7c); `ℝ` enters only where
-`Real.log` does. Nothing here asserts a value of any trace.
+Both are linear algebra over a commutative ring / ordered commutative ring (§7c), with
+`Ring.inverse` for the ratios. The deuteron floor, where `Real.log` enters, is in
+`QOU.Transcendental.MassTheory.GammaGammaIsospinChannel`. Nothing here asserts a value of
+any trace.
 
 ## What the probe measured (recorded for context; not used by any proof)
 
@@ -84,27 +86,32 @@ end Linear
 
 section Ratios
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- **The C1 sum rule.** Dividing `trace_splits` by the free trace: the `T = 1` and `T = 0`
-ratios of composition C1 sum to the bare γγ ratio `μ_G = tr(W·G)/tr(W)`. -/
+ratios of composition C1 sum to the bare γγ ratio `μ_G = tr(W·G)/tr(W)`. Division is
+`Ring.inverse`, so no hypothesis on `tr W` is needed. -/
 theorem channel_ratio_sum (tPlus tMinus tG tW : F) (hsplit : tPlus + tMinus = tG) :
-    tPlus / tW + tMinus / tW = tG / tW := by
-  rw [← add_div, hsplit]
+    tPlus * Ring.inverse tW + tMinus * Ring.inverse tW = tG * Ring.inverse tW := by
+  rw [← add_mul, hsplit]
 
 /-- **The C4/C5 average.** With channel weights `w_T = tr(W·P_T)/tr(W)` and relative ratios
-`μ_Tʳᵉˡ = tr(W·G·P_T)/tr(W·P_T)`, the bare ratio is their weighted sum. -/
+`μ_Tʳᵉˡ = tr(W·G·P_T)/tr(W·P_T)`, the bare ratio is their weighted sum (the channel traces
+`tr(W·P_T)` are units). -/
 theorem relative_channel_average (tPlus tMinus tWPlus tWMinus tW : F)
-    (hWp : tWPlus ≠ 0) (hWm : tWMinus ≠ 0) :
-    (tWPlus / tW) * (tPlus / tWPlus) + (tWMinus / tW) * (tMinus / tWMinus)
-      = (tPlus + tMinus) / tW := by
-  field_simp
+    (hWp : IsUnit tWPlus) (hWm : IsUnit tWMinus) :
+    (tWPlus * Ring.inverse tW) * (tPlus * Ring.inverse tWPlus) +
+        (tWMinus * Ring.inverse tW) * (tMinus * Ring.inverse tWMinus)
+      = (tPlus + tMinus) * Ring.inverse tW := by
+  have hp := Ring.mul_inverse_cancel _ hWp
+  have hm := Ring.mul_inverse_cancel _ hWm
+  linear_combination (Ring.inverse tW * tPlus) * hp + (Ring.inverse tW * tMinus) * hm
 
 end Ratios
 
 section Order
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- In a sum rule `μ₊ + μ₋ = μ_G`, the `T = 1` channel is unbound and the `T = 0` channel
 has positive ratio only if `μ₋ < μ_G − 1`. -/
@@ -133,35 +140,5 @@ theorem some_channel_unbound_of_bare_unbound (wp wm μp μm μG : F)
   linarith
 
 end Order
-
-section Binding
-
-/-- **The deuteron floor forced by the C1 sign pattern.** Under the live law
-`B = −α·log μ` with `α > 0`: if `μ₊ + μ₋ = μ_G`, the `T = 1` channel is unbound
-(`μ₊ > 1`) and the `T = 0` ratio is positive, then the `T = 0` binding exceeds
-`α·log(1/(μ_G − 1))`. With `μ_G − 1 = h⁴·c(q)` of order `10⁻³` at the anchor, this is a
-deuteron bound by several `α`, which is what the pattern costs under C1. -/
-theorem signPattern_forces_deuteron_floor (α μp μm μG : ℝ) (hα : 0 < α)
-    (hsum : μp + μm = μG) (hp : 1 < μp) (hm : 0 < μm) :
-    α * Real.log (1 / (μG - 1)) < -α * Real.log μm := by
-  have hlt : μm < μG - 1 := minus_lt_of_signPattern μp μm μG hsum hp
-  have hG1 : 0 < μG - 1 := lt_trans hm hlt
-  have hlog : Real.log μm < Real.log (μG - 1) := Real.log_lt_log hm hlt
-  rw [one_div, Real.log_inv]
-  nlinarith
-
-/-- The same floor stated against a ceiling on the bare deviation: if `μ_G − 1 ≤ ε`,
-the C1 sign pattern forces `B_{T=0} > α·log(1/ε)`. -/
-theorem signPattern_forces_deuteron_floor_of_le (α μp μm μG ε : ℝ) (hα : 0 < α)
-    (hsum : μp + μm = μG) (hp : 1 < μp) (hm : 0 < μm) (hε : μG - 1 ≤ ε) :
-    α * Real.log (1 / ε) < -α * Real.log μm := by
-  have hlt : μm < μG - 1 := minus_lt_of_signPattern μp μm μG hsum hp
-  have hG1 : 0 < μG - 1 := lt_trans hm hlt
-  have hmε : μm < ε := lt_of_lt_of_le hlt hε
-  have hlog : Real.log μm < Real.log ε := Real.log_lt_log hm hmε
-  rw [one_div, Real.log_inv]
-  nlinarith
-
-end Binding
 
 end QOU.Mass.GammaGammaIsospinChannel

@@ -1,4 +1,4 @@
-import QOU.BraidsAndKnots.FuchsianAnalytic
+import QOU.Transcendental.BraidsAndKnots.FuchsianAnalytic
 import Mathlib.Analysis.ODE.Gronwall
 
 /-!
@@ -43,6 +43,11 @@ The asymptotic `Φ_KZ = lim_{ε→0} ε^{-B} G(1−ε)…` normalisation is not 
 `G₀`, `G₁`); hexagon and pentagon are later bricks. Base: complete normed `ℝ`-algebra. Sorry-free.
 
 -- Ref: [leitner2026] docs/audits/2026-10-11-drinfeld-kohno-sl2-via-emvz.md §2 Step 1, §5
+
+Archimedean step: T2 kz_associator (KZ holonomy: the renormalised connection matrix
+`Φ_KZ = G₁(t)⁻¹ G₀(t)` from `0` to `1`; this is the one archimedean step of the KZ/Drinfeld family,
+bean `qou-tnz5`). The algebraic Drinfeld category over `k⟦h⟧` from a rational associator is
+`QOU/BraidsAndKnots/HAdicDrinfeld/`.
 -/
 
 namespace QOU.KZ.AssociatorKZ

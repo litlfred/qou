@@ -87,10 +87,9 @@ theorem mono_smul (r : R) (f : ℤ → R) : mono (r • f) = r • mono f := by
 
 theorem mono_sum {ι : Type*} (s : Finset ι) (g : ι → ℤ → R) :
     mono (∑ i ∈ s, g i) = ∑ i ∈ s, mono (g i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => funext e; simp [mono]
-  | insert a s ha ih => rw [sum_insert ha, sum_insert ha, mono_add, ih]
+  | cons a s ha ih => rw [sum_cons, sum_cons, mono_add, ih]
 
 /-! ## Finite sums of shift operators -/
 

@@ -6,7 +6,7 @@ export default remark({
     "Kernel axiom ceiling, non-vacuity invariants, and the `[CommRing R]` constructivist transcription boundary",
   interprets: "def:quantum-observable-universe",
   uses: ["def:quantum-universe", "def:quantum-observable-universe", "prose:formalisation-coverage"],
-  cites: ["maclane1971", "lawvere1973", "conway1976", "grothendieck1966"],
+  cites: ["maclane1971", "lawvere1973", "conway1976", "grothendieck1966", "ame2020", "pdg2024", "codata2022"],
   tags: [
     "lean-infrastructure",
     "trust-boundary",

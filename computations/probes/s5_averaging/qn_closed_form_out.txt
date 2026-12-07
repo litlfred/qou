@@ -1,0 +1,6 @@
+Q_A/m_e (no abs): mirror-even at g=1: [{r: -5/8, s_: 3/8}]; real parts g=1,3: 0.2135254916, -1.463525492; ratio -0.14589803375031545539; |ratio|-sqrt5 = -2.09017
+z_D: mirror-even at g=1: [{r: 3/4, s_: -1/4}]; real parts g=1,3: 0.1909830056, 1.309016994; ratio 0.14589803375031545539; |ratio|-sqrt5 = -2.09017
+E0 scale m_e/E0 = q(q-1): mirror-even at g=1: [{r: -1/2, s_: 0}]; real parts g=1,3: -0.5000000000, -0.5000000000; ratio 1.0000000000000000000; |ratio|-sqrt5 = -1.23607
+[2]_q: mirror-even at g=1: [{r: 1/2, s_: 1/2}]; real parts g=1,3: 1.618033989, -0.6180339888; ratio -2.6180339887498948482; |ratio|-sqrt5 = 0.381966
+tr(s0 s1^-1): mirror-even at g=1: [{r: 3/2, s_: -1/2}]; real parts g=1,3: 0.3819660112, 2.618033989; ratio 0.14589803375031545539; |ratio|-sqrt5 = -2.09017
+flag rule: any |ratio-sqrt5| < 2.5e-5 listed above must be read as a selection flag, not a derivation.

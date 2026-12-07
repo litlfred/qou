@@ -35,6 +35,7 @@ export default chapter({
       blocks: [
         "eightfold-intro",
         "a2-from-three-strands",
+        "a2-from-three-strands-proof",
         // TODO: a2-root-system-proof, hexagonal-weight-lattice,
         // weyl-group-symmetry (Phase 2 continuation)
       ],
@@ -48,6 +49,7 @@ export default chapter({
       title: "$q$-Deformation and the hyperbolic weight lattice",
       label: "sec:q-deformed-eightfold",
       blocks: [
+        "quantum-weight-multiplicities",
         "q-deformation-weight-lattice",
         // TODO: thurston-relaxation (from brings-surface)
       ],
@@ -75,6 +77,7 @@ export default chapter({
       label: "sec:meson-octet",
       blocks: [
         "meson-octet-decomposition",
+        "meson-octet-decomposition-proof",
         "meson-mass-splitting",
         // The vector nonet. Placed after the GMO null result it contrasts
         // with, so both uses[] edges run backward. Takes this section from
@@ -94,8 +97,11 @@ export default chapter({
       blocks: [
         // Owner ruling 2026-11-27: the flavour fundamental W as an axiom datum.
         "flavoured-quantum-observable-universe",
+        "quantum-schur-weyl-duality",
         "schur-weyl-eightfold",
+        "schur-weyl-eightfold-proof",
         "borromean-decuplet-derivation",
+        "borromean-decuplet-derivation-proof",
         // The N = 2 Delta quartet with its faithful 2I3 labelling (owner
         // decision 5b, bean qou-nmib). Not gated on N = 3. Placed after the
         // decuplet it contrasts with; its one uses[] edge (schur-weyl-eightfold)
@@ -116,6 +122,13 @@ export default chapter({
         // 77 MeV). Last, so all four uses[] edges run backward. 4 -> 5
         // blocks, inside the band. Closes qou-wd07.
         "baryon-octet-decomposition",
+        "baryon-octet-decomposition-proof",
+        // Magnetic moments (issue #10950): definition, conjecture, criterion, comparison.
+        "constituent-magnetic-moment",
+        "shared-spin-isospin-element",
+        "shared-g-within-large-nc-band",
+        "magnetic-axial-joint-closure",
+        "magnetic-axial-g-tension",
       ],
     }),
 
@@ -128,6 +141,7 @@ export default chapter({
       blocks: [
         "octonion-algebra",
         "color-su3-from-g2",
+        "color-su3-from-g2-proof",
         // SU(N) framing of sigma: color factors (bean qou-sl3f, PR #7830)
         "sl-n-color-framing",
         "sl-n-color-frame-scope",

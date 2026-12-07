@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kenyon2002",
+  "type": "article-journal",
+  "title": "The Laplacian and Dirac operators on critical planar graphs",
+  "author": [
+    {
+      "family": "Kenyon",
+      "given": "Richard"
+    }
+  ],
+  "container-title": "Inventiones Mathematicae",
+  "volume": "150",
+  "page": "409-439",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00222-002-0249-4",
+  "URL": "https://arxiv.org/abs/math-ph/0202018"
+}

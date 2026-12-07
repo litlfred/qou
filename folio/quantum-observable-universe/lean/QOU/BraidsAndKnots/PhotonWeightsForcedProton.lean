@@ -65,7 +65,8 @@ theorem borromeanVA_photon_weights_forced (q : R) (hq : q ≠ 0) (c d e f : R)
   have hcube : borromeanVA q * borromeanVA q * borromeanVA q =
       (1 : Matrix (Fin 3) (Fin 3) R) + (q - q⁻¹) ^ 2 • borromeanVA q +
         (-(q - q⁻¹) ^ 2) • (borromeanVA q * borromeanVA q) := by
-    have := borromeanV3A_eq_one_add_h_sq_V_sub_V_sq q hq
+    have := borromeanV3A_eq_one_add_h_sq_V_sub_V_sq q hq.isUnit
+    simp only [Ring.inverse_eq_inv'] at this
     rw [borromeanV3A] at this
     rw [this, neg_smul, sub_eq_add_neg]
   exact vOnly_factorisation_forced (borromeanVA q) q hq

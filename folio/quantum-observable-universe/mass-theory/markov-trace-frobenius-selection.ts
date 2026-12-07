@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:markov-trace-frobenius-selection",
   title: "Markov-trace selection on $H_n(R, q)$ — the row cap, not non-degeneracy",
-  cites: ["jones1987", "wenzl1988", "yekutieli2015", "kimlee2018", "webster-williamson-2014-markov"],
+  cites: ["jones1987", "wenzl1988", "yekutieli2015", "kimlee2018", "webster-williamson-2014-markov", "codata2022"],
   uses: [
     "lem:feynman-eigenbasis-decomposition",
     "prop:convention-d-kills-antisymmetriser",
@@ -30,6 +30,11 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-03",
+      body: "The open antecedent `MassTraceIsFibreCategorical` now has an instance: `QOU.BraidsAndKnots.FibreQuantumDimension.fibreQuantumDimensionTrace` (lean/BraidKnotOctonion/FibreQuantumDimensionTrace.lean, sorry-free, axioms propext/Classical.choice/Quot.sound) builds it from the quantum dimensions [dim V_λ]_q/[2]_q^3, checks the three Markov equations at z = q^3/(q^2+1), and composes with the forcing theorem. What remains assumed: the mass channel is read on the closed-diagram layer (named choice N13), and closure = quantum trace is cited (Turaev), not formalised.",
+    },
     {
       kind: "caveat",
       date: "2026-11-29",

@@ -1,0 +1,30 @@
+q0 = 1.109978582751380807591669  dps = 70
+check P_+^2 = P_+: tau-free identity (sigma + q^-1)^2/[2]^2 = (sigma + q^-1)/[2] on H_2: 0.0
+
+== (1) Markov moves on the colour-(2) trace: beta in B_2 -> beta s_1^{+-1} in B_3 (H_4 -> H_6) ==
+  beta = 1                    W_2 =     0.5665604712939745   S+ ratio 0.4624960198153987   S- ratio 0.1322308564178644
+  beta = s0                   W_2 =     0.3481217314856735   S+ ratio 0.4624960198153987   S- ratio 0.1322308564178644
+  beta = s0^-1                W_2 =    0.09953044506284373   S+ ratio 0.4624960198153987   S- ratio 0.1322308564178644
+  beta = s0^3                 W_2 =     0.9632245660841478   S+ ratio 0.4624960198153987   S- ratio 0.1322308564178644
+  beta = s0^2 s0^-1... s0^-2  W_2 =     0.4175318433438938   S+ ratio 0.4624960198153987   S- ratio 0.1322308564178644
+  spread S+ ratio 5.43e-71   spread S- ratio 3.85e-71
+
+== (2) lift dependence of the letter sigma - h/2 (equal in H_n) ==
+  (sigma + sigma^-1)/2 : W_2 = 0.22382608827425859868
+  sigma - (h/2) 1      : W_2 = 0.2888990807784151879   difference -0.065073
+  colour-(1) (Ocneanu) check, both lifts: 0.0 (equal)
+
+== (3) framing per colour (from B_1 -> B_2), and checks ==
+  (1)    kappa+ = 0.6126880371464653  kappa- = 0.4036277383508259  a = 2.010896866707122  b = q^-2.0   a/[2]^|lam| = 1.0
+  (2)    kappa+ = 0.4624960198153987  kappa- = 0.1322308564178644  a = 4.043706208532522  b = q^-6.0   a/[2]^|lam| = 1.0
+  (1,1)  kappa+ = 0.3046839682781705  kappa- = 0.2007202582257603  a = 4.043706208532522  b = q^-2.0   a/[2]^|lam| = 1.0
+
+== (4) framed colour values of the nucleon elements (sign-weighted lift) ==
+  p: 4 braid terms; colour-(1) lift check |tau(lift) - tau(x)| = 1.81e-71
+    (1)    framed value =      2.7015564973984245386   conj s1: 0.0  S+: 7.24e-71  S-: 1.09e-70
+    (2)    framed value =      4.2118198472683538398   conj s1: 1.45e-70
+    (1,1)  framed value =                        1.0   conj s1: 5.43e-71
+  n: 4 braid terms; colour-(1) lift check |tau(lift) - tau(x)| = 4.53e-72
+    (1)    framed value =      3.1982300859515434779   conj s1: 0.0  S+: 7.24e-71  S-: 1.45e-70
+    (2)    framed value =      7.2165588413849498627   conj s1: 1.16e-69
+    (1,1)  framed value =                        1.0   conj s1: 3.62e-71

@@ -2,6 +2,8 @@
 name: calibration-and-fitting
 description: "QOU's instance of the fitting discipline: the model-by-default ruling, no fitting except CAL-1/2/3, the canonical derivation chain cheat sheet, and the ≈ convention with its surreal-equality form."
 roles: [collaborator]
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Calibration and fitting in QOU
@@ -82,6 +84,16 @@ are the ones that recur:
   else's fit.
 - **A tolerance sized to its own miss.** Already flagged in
   `unified-iterative-correction-proof`: "A bound sized to its own miss is a fit."
+
+### What does NOT count as fitting — Canonical / Appropriate Mathematical Objects (owner directive, 2026-12-01)
+
+> Owner, verbatim (2026-12-01): *"Skill update. It doesn't necessarily count as fitting if a constant is determined from an appropriate mathematical object that 'is natural' Or 'beautiful' which includes some notion of canonicity and fitting for the description of the problem, not contrived"*
+
+Determining a constant, operator, state, or invariant from an **appropriate mathematical object** that is *natural*, *beautiful*, *canonical*, and *suited ("fitting") to the description of the problem — not contrived* does **not** count as empirical fitting:
+
+1. **Domain-intrinsic canonicity:** The object or functional is singled out by a universal property, a classification or uniqueness theorem (e.g. `tracial_eq_smul_trace` singling out the standard module trace $\mathrm{tr}_R$ up to scale on post-$\tau$ matrix algebras, Haar / Molien invariance, Kennelly star–triangle / Dirichlet energy), or maximal geometric/algebraic symmetry (e.g. Bring's $S_5$ genus-4 curve, the Palatini connection–frame functional).
+2. **Layer-appropriate mathematical type:** The construction lives on the mathematical carrier native to that layer of the problem (e.g. closed diagram evaluation $\mathrm{End}_{\mathbf{C}}(\mathbf{1}) \to R$ on pre-$\tau$ single-particle links versus canonical module trace $\mathrm{tr}_R$ on post-$\tau$ multi-particle / generation operators).
+3. **Zero contrivance:** Zero tuned continuous parameters, zero per-case dispatches, and zero ad-hoc combinations engineered backward from a target residual. When adopting or reviewing such an object, state its canonical / uniqueness characterization explicitly rather than misclassifying it as an empirical fit.
 
 ### The ranking rule agents get backwards
 
@@ -260,7 +272,7 @@ When working on math-affecting code or content, **trace the change to a step in 
 
 > **🛑 ABSOLUTE MASS EXCISED (owner ruling 2026-08-11, bean `qou-exam`).** The framework no longer claims, targets, or scores an **absolute** nucleon or atomic mass in MeV (m_p, m_n, m_⁴He) as a prediction. Absolute mass is `m_e · (dimensionless ratio)`, and m_e (CAL-1) sets the MeV scale *by fiat* — so the MeV number double-counts the calibration and carries no content beyond the ratio. **The mass-formula shape and the `canonical_mass` facade in the two banners below remain valid — but as `m_e`-scaled *realizations* of the dimensionless ratio / binding, NOT as absolute-mass predictions.** Report ratios (`m_p/m_e`, `m_μ/m_e`, `m_K/m_π`), binding `B(K)`, decay Q-values (`Q_β`), and splittings (`Δ_pn`); do **not** present `m_p ≈ 938.27 MeV` as a framework *prediction* (it remains derivable as `m_e × ratio`, but that is a rendering, not a claim). Broader than the 2026-08-02 q₀-derivation forever-gate — that closed one route; this closes the absolute-mass *target*. Full ruling: [`docs/audits/2026-08-11-excise-absolute-mass-notion.md`](../../docs/audits/2026-08-11-excise-absolute-mass-notion.md).
 
-> **⚠ Critical framing — the mass formula is `m(K) = m_e · Vol(K) · ρ(K) / ℏ_q²`; do NOT reintroduce `λ_scale` OR the `Geom_full` wrapper.** Two standing purges: (1) the factor once called `λ_scale` was **absorbed** 2026-05-23 (commit `ffdd84409`) — not a separate constant to derive; (2) the opaque `Geom_full(K)` wrapper was **PURGED 2026-06-06** (owner directive, repeated — it obscured) in favour of its explicit meaning, the **volume–density product** `Vol(K)·ρ(K)/ℏ_q²`. So the per-knot mass is `m(K) = m_e · Vol(K) · ρ(K) / ℏ_q²` (electron scale × hyperbolic volume × per-block density). Compute uses `vol_density_borromean` / `vol_density_per_block` / `vol_density` (`_li_2_q_util.py`, `mass_vol_density.py`). The Yekutieli per-cell variant was tried then PURGED 2026-05-24 (`71d674da1`). The "2.89% m_p gap" is between the current categorical `Vol(𝓑₃)·ρ` value and its exact value — **not** a "λ_scale closure" problem. **Do not write `Geom_full` in paper, audit doc, or compute — write the explicit `Vol(K)·ρ(K)/ℏ_q²`.**
+> **⚠ Critical framing — `Vol(K)·ρ(K)` is for scale-cancelling binding/mirror ratios ONLY (never write `m(K) = m_e · Vol(K) · ρ(K) / ℏ_q²` for particle/nucleon mass, and never reintroduce `λ_scale` OR `Geom_full`).** Three standing guardrails (`2026-05-23`, `2026-06-06`, `2026-06-24`, reaffirmed `2026-12-01` A4): (1) the factor once called `λ_scale` was **absorbed** 2026-05-23 (commit `ffdd84409`) — not a separate constant to derive; (2) the opaque `Geom_full(K)` wrapper was **PURGED 2026-06-06** (owner directive, repeated — it obscured) in favour of the explicit **volume–density product** `Vol(K)·ρ(K)`; (3) **do NOT divide `Vol(K)·ρ(K)` by `ℏ_q²` to state a particle or nucleon mass formula `m(K)/m_e = Vol(K)·ρ(K)/ℏ_q²`** — on hyperbolic complements the topological mass carrier is `Vol(K)/ℏ_q²` anchored on `Vol(4₁)/ℏ_q²` and dressed on the Borromean nucleon by dimensionless `F_Bor(q)` (`m_p/m_e = 2·(Vol(4₁)/ℏ_q²)·F_Bor(q) − 12`; see `2026-06-24` correction immediately below), whereas `Vol(K)·ρ(K)` (`vol_density_per_block` in `_li_2_q_util.py`, `mass_vol_density.py`) enters **scale-cancelling relative binding and mirror ratios only**. The Yekutieli per-cell variant was tried then PURGED 2026-05-24 (`71d674da1`). **Do not write `Geom_full` or `m(K)/m_e = Vol(K)·ρ(K)/ℏ_q²` in paper prose, audit doc, or compute.**
 
 > **🛑 CORRECTION (owner ruling 2026-06-24) — `m_e·Vol(𝓑₃)·ρ/ℏ_q²` is NOT the canonical ABSOLUTE nucleon mass. Use the muon-anchored Hecke energy via the `canonical_mass` facade.** The banner above describes the *general* volume–density shape, but read with `K = 𝓑₃` (Borromean) and `ρ ∈ {λ_A, tr_M}` it is the **wrong absolute-mass form** — it applies `1/ℏ_q² (= c_q²)` to the Borromean volume and yields **m_p ≈ 966 (+2.96%, λ_A is a CODATA-implied FIT)** or **≈ 406 (−57%, naive tr_M)**. The canonical absolute nucleon mass is the **muon-anchored** Hecke energy:
 > `m_p = 2·(m_μ·F_Bor − 6·m_e)`, `m_μ = m_e·Vol(4₁)/ℏ_q²`, `F_Bor = |tr_M(β_Bor)|·[3]_q!/q³` → **m_p ≈ 938.27, m_n ≈ 939.56 (CODATA)**. The `c_q²` belongs in the **muon** anchor `Vol(4₁)`, then dressed by the *dimensionless* `F_Bor` — not on `Vol(𝓑₃)`.
@@ -347,7 +359,7 @@ When working on math-affecting code or content, **trace the change to a step in 
 > for C** and are kept as recorded — they need *scoping*, not correction; do
 > **not** "fix" them. **The ladder must be RE-DERIVED under D, and that is not
 > a z-swap** — `QOU.QBeta.decayLadder_zC_threeRow_ne_zero`
-> ([`MarkovZFullBarCondition.lean`](../../folio/quantum-observable-universe/lean/QOU/QBeta/MarkovZFullBarCondition.lean),
+> ([`MarkovZFullBarCondition.lean`](../../folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovZFullBarCondition.lean),
 > sorry-free) makes the C-frame ladder and the mass channel's three-row forcing
 > mutually exclusive, so substituting `z_D` into the existing ladder is not a
 > valid move. Until the re-derivation lands, treat every `c_k` conclusion —

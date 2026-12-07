@@ -1,0 +1,473 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1102.4148v4",
+ "source": {
+  "file": "arxiv-1102.4148v4.pdf",
+  "sha256": "9ea5263756e61a422064e069f740eda6b648e126cfb3458d0f38d012d04c8b7e",
+  "bytes": 403269,
+  "pages": 32,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T17:44:26Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1102.4148",
+   "version": "4",
+   "primary_class": "math.RT",
+   "stamp_date": "13 Oct 2011"
+  },
+  "doi": null,
+  "title": "On cluster theory and quantum dilogarithm identities",
+  "authors_raw": "Bernhard Keller",
+  "title_lines": [
+   "On cluster theory and quantum dilogarithm",
+   "identities"
+  ],
+  "abstract": "These are expanded notes from three survey lectures given at the 14th In- ternational Conference on Representations of Algebras (IC RA XIV) held in Tokyo in August 2010. We \ufb01rst study identities between products of qu antum dilogarithm series associated with Dynkin quivers following Reineke. We then e xamine similar identities for quivers with potential and link them to Fomin-Zelevinsky\u2019s theory of cluster algebras. Here we mainly follow ideas due to Bridgeland, Fock-Gonchar ov, Kontsevich-Soibelman and Nagao.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20180528035925-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "On cluster theory and quantum dilogarithm identities",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Quantum dilogarithm identities from Dynkin quivers, after Reineke",
+   "text": "On cluster theory and quantum dilogarithm identities",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Quantum dilogarithm identities from Dynkin quivers, after Reineke",
+   "page": 3,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Sketch of proof of Reineke's theorem",
+   "page": 8,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Quantum dilogarithm identities from quivers with potential, after Kontsevich-Soibelman",
+   "page": 10,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "DT-invariants and mutations",
+   "page": 12,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Compositions of mutations",
+   "page": 20,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Image of a non zero object under the central charge",
+   "page": 5,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Two di\ufb00erent generic stability functions for A2",
+   "page": 6,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Right and left mutation of a heart",
+   "page": 15,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "Stable objects in a heart and its right and left mutations",
+   "page": 17,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "The two maximal green sequences for A2",
+   "page": 29,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": null
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 17,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 18,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 19,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 20,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 21,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 22,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 23,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 24,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 25,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 26,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 27,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 28,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 29,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 30,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 31,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 32,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 3,
+   "n_chars": 7246,
+   "n_words": 1164,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-1-quantum-dilogarithm-identities-from-dynkin-qui",
+   "number": "1",
+   "title": "Quantum dilogarithm identities from Dynkin quivers, after Reineke",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 8,
+   "n_chars": 11853,
+   "n_words": 2131,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-2-sketch-of-proof-of-reinekes-theorem",
+   "number": "2",
+   "title": "Sketch of proof of Reineke's theorem",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 10,
+   "n_chars": 3175,
+   "n_words": 625,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-3-quantum-dilogarithm-identities-from-quivers-wi",
+   "number": "3",
+   "title": "Quantum dilogarithm identities from quivers with potential, after Kontsevich-Soibelman",
+   "level": 1,
+   "page_start": 10,
+   "page_end": 12,
+   "n_chars": 4144,
+   "n_words": 772,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-003-4-dt-invariants-and-mutations",
+   "number": "4",
+   "title": "DT-invariants and mutations",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 20,
+   "n_chars": 15769,
+   "n_words": 3092,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-004-5-compositions-of-mutations",
+   "number": "5",
+   "title": "Compositions of mutations",
+   "level": 1,
+   "page_start": 20,
+   "page_end": 32,
+   "n_chars": 31243,
+   "n_words": 5469,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 5,
+  "toc_inferred_entries": 0,
+  "figure_entries": 5,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 6,
+  "chars_total": 73430,
+  "furniture_lines_stripped": 0
+ }
+}

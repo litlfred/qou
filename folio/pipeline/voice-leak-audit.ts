@@ -228,6 +228,8 @@ export interface BlockRec {
   name: string;
   md: string;
   label?: string;
+  /** An introduction block (`introduction(...)` or `meta.position: "opening"`). */
+  intro?: boolean;
 }
 function collect(node: any, chapter: string, section: string, base: string, out: BlockRec[]) {
   if (!node || typeof node !== "object") return;
@@ -253,7 +255,10 @@ export async function readingOrder(paperDir: string): Promise<BlockRec[]> {
   }
   for (const b of out) {
     const ts = b.md.replace(/\.md$/, ".ts");
-    if (existsSync(ts)) b.label = readFileSync(ts, "utf8").match(/\blabel:\s*"([^"]+)"/)?.[1];
+    if (!existsSync(ts)) continue;
+    const src = readFileSync(ts, "utf8");
+    b.label = src.match(/\blabel:\s*"([^"]+)"/)?.[1];
+    b.intro = /\bintroduction\s*\(/.test(src) || /\bposition:\s*"opening"/.test(src);
   }
   return out;
 }
@@ -311,7 +316,13 @@ export async function audit(paperDir: string, classes: Set<LeakClass>): Promise<
       .filter((h) => !(REFERENCE_TABLES.has(b.chapter) && h.cls === "L2" && /^\s*\|/.test(srcLines[h.line - 1] ?? "")))
       .filter((h) => !(REFERENCE_TABLES.has(b.chapter) && (h.cls === "L1" || h.cls === "L2") && rowFromCodeChapter(srcLines[h.line - 1] ?? "")));
     const banners = bannerLines(src);
-    if (classes.has("L4") && !preview)
+    // An introduction that opens its section, chapter or paper may name what follows (owner, 2026-12-01:
+    // "need new content block called "intrdouction" that exists as first of section/chapter/paper and is
+    // allowed forward refs/ w/o flags"). Only when it is really first: otherwise it is flagged as before.
+    const prev = b.idx > 0 ? order[b.idx - 1] : undefined;
+    const opensContainer = !prev || prev.section !== b.section || prev.chapter !== b.chapter;
+    const introExempt = !!b.intro && opensContainer;
+    if (classes.has("L4") && !preview && !introExempt)
       unfence(src).forEach((raw, i) => {
         if (banners.has(i)) return;
         for (const m of raw.matchAll(LINK_RE)) {

@@ -1,92 +1,108 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import HeckeTemperleyLieb.QIntegerCanonical
 
 /-!
-# QOU.BraidKnot.eigenvalue_product_expansion — `Λ_sym(Z, N) = q^{(Z−N)(A−1)/2} · ([2]_q/2)^{ZN}`
+# QOU.BraidKnot.eigenvalue_product_expansion — Algebraic `[Field K]` Core (`qou-dk7p`)
 
 **Proposition** ([`prop:eigenvalue-product-expansion`](../../../quantum-observable-universe/braids-and-knots/eigenvalue-product-expansion.md)).
 
-*For a nucleus with `Z` protons and `N` neutrons (`A = Z + N`), the
-symmetric-channel eigenvalue product of the nuclear braid in the
-`[2,1]` representation of `H_3(R, q)` is*
+For any naturals `Z, N` (`A = Z + N`), `(Z − N)(A − 1)` is **always even**, so the
+half-crossing exponent `halfCrossingExp Z N := ((Z : ℤ) − N) * ((Z : ℤ) + N − 1) / 2`
+is an exact integer `ℤ` (`2 * halfCrossingExp Z N = (Z − N)(Z + N − 1)`). Hence the
+symmetric-channel eigenvalue product
 
-```
-  Λ_sym = q^((Z−N)(A−1)/2) · ([2]_q/2)^{Z·N}.
-```
+  `Λ_sym(q; Z, N) = q^{halfCrossingExp Z N} · ([2]_q / 2)^{Z · N}`
 
-The Lean encoding records the closed form as a real-valued
-function of `(Z, N, q)`.
+lives over **any field `K`** via integer power `zpow` (zero `Real.rpow`!). Likewise
+the four-term logarithmic decomposition is an exact polynomial identity over any
+characteristic-zero field `K` in the logarithmic ring symbols `(ℓ, ℓ₂)`.
+
+The `ℝ` `Real.rpow` / `Real.log` specialisation (`log_lambdaSym_expansion`) lives in
+`QOU.Transcendental.BraidsAndKnots.EigenvalueProductExpansionReal`.
 
 -- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/eigenvalue-product-expansion.md
 -/
 
 namespace QOU.BraidKnot
 
-/-- The q-integer `[2]_q = q + q⁻¹`. -/
-noncomputable def qInt2 (q : ℝ) : ℝ := q + q⁻¹
+/-- The `q`-integer `[2]_q = q + q⁻¹` over any field `K`. -/
+def qInt2 {K : Type*} [Field K] (q : K) : K := q + q⁻¹
 
-
-/-- **Bridge to the canonical bracket.** The longhand `q + q⁻¹` is this site's
-body and its proofs use it, so the consolidation is the identity, not an alias.
-Conditional: the two agree away from `q − q⁻¹ = 0`. -/
-theorem qInt2_eq_canonical (q : ℝ) (h : q - q⁻¹ ≠ 0) :
+/-- **Bridge to the canonical bracket.** -/
+theorem qInt2_eq_canonical {K : Type*} [Field K] (q : K) (h : q - q⁻¹ ≠ 0) :
     qInt2 q = QOU.QInteger.qIntBal q 2 := (QOU.QInteger.qIntBal_two q h).symm
 
-/-- The symmetric-channel eigenvalue product
-    `Λ_sym(Z, N) = q^{(Z−N)(A−1)/2} · ([2]_q/2)^{Z·N}`. -/
-noncomputable def lambdaSym (q : ℝ) (Z N : ℕ) : ℝ :=
-  let A : ℕ := Z + N
-  q ^ (((Z : ℝ) - N) * ((A : ℝ) - 1) / 2)
-    * (qInt2 q / 2) ^ ((Z : ℕ) * (N : ℕ))
+/-- Exact integer exponent `((Z − N)(Z + N − 1)) / 2 : ℤ`. -/
+def halfCrossingExp (Z N : ℕ) : ℤ :=
+  ((Z : ℤ) - N) * ((Z : ℤ) + N - 1) / 2
 
-/-- **Closed form of the symmetric-channel eigenvalue product**
-    ([`prop:eigenvalue-product-expansion`]). -/
--- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/eigenvalue-product-expansion.md
-theorem eigenvalue_product_expansion (q : ℝ) (Z N : ℕ) :
-    lambdaSym q Z N
-      = q ^ (((Z : ℝ) - N) * (((Z + N) : ℝ) - 1) / 2)
-        * (qInt2 q / 2) ^ (Z * N) := by
-  -- Definitional modulo `Nat.cast_add` (the `let A := Z + N` produces
-  -- `↑(Z + N)`, the statement uses `↑Z + ↑N`).
-  unfold lambdaSym
-  push_cast
-  ring_nf
+/-- `(Z − N)` and `(Z + N − 1)` always have opposite parity, so their product is even
+and `2 * halfCrossingExp Z N = (Z − N)(Z + N − 1)` identically in `ℤ`. -/
+theorem two_mul_halfCrossingExp (Z N : ℕ) :
+    2 * halfCrossingExp Z N = ((Z : ℤ) - N) * ((Z : ℤ) + N - 1) := by
+  unfold halfCrossingExp
+  have heven : Even (((Z : ℤ) - N) * ((Z : ℤ) + N - 1)) := by
+    rcases Int.even_or_odd ((Z : ℤ) - N) with ⟨k, hk⟩ | ⟨k, hk⟩
+    · refine ⟨k * ((Z : ℤ) + N - 1), ?_⟩
+      rw [hk]; ring
+    · refine ⟨((Z : ℤ) - N) * (k + N), ?_⟩
+      have hsum : (Z : ℤ) + N - 1 = 2 * (k + N) := by omega
+      rw [hsum]; ring
+  rcases heven with ⟨m, hm⟩
+  rw [show m + m = 2 * m by ring] at hm
+  rw [hm, Int.mul_ediv_cancel_left _ (by decide)]
 
-/-- **Boundary value at `Z = N`** (isospin-symmetric).
-    For `Z = N`, the `q^{(Z−N)(A−1)/2}` factor is `q^0 = 1`, so
-    `Λ_sym(Z, Z) = ([2]_q/2)^{Z²}`. -/
+/-- At `Z = N`, `halfCrossingExp Z Z = 0`. -/
+theorem halfCrossingExp_self (Z : ℕ) : halfCrossingExp Z Z = 0 := by
+  unfold halfCrossingExp
+  simp
+
+/-- The symmetric-channel eigenvalue product over any field `K`:
+`Λ_sym(q; Z, N) = q^{halfCrossingExp Z N} · ([2]_q / 2)^{Z · N}`. -/
+def lambdaSym {K : Type*} [Field K] (q : K) (Z N : ℕ) : K :=
+  q ^ (halfCrossingExp Z N) * (qInt2 q / 2) ^ (Z * N)
+
+/-- **Closed form of the symmetric-channel eigenvalue product** over `[Field K]`. -/
 -- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/eigenvalue-product-expansion.md
-theorem lambdaSym_at_isospin_symmetric (q : ℝ) (Z : ℕ) (_h_q_pos : 0 < q) :
+theorem eigenvalue_product_expansion {K : Type*} [Field K] (q : K) (Z N : ℕ) :
+    lambdaSym q Z N = q ^ (halfCrossingExp Z N) * (qInt2 q / 2) ^ (Z * N) := rfl
+
+/-- **Boundary value at `Z = N`** (isospin-symmetric) over `[Field K]`. -/
+-- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/eigenvalue-product-expansion.md
+theorem lambdaSym_at_isospin_symmetric {K : Type*} [Field K] (q : K) (Z : ℕ) :
     lambdaSym q Z Z = (qInt2 q / 2) ^ (Z * Z) := by
-  simp only [lambdaSym]
-  push_cast
-  -- The `((Z : ℝ) - Z) * _ / 2` exponent is `0`; `q^0 = 1`.
-  have h_zero : ((Z : ℝ) - Z) * (((Z : ℝ) + Z) - 1) / 2 = 0 := by ring
-  rw [h_zero, Real.rpow_zero, one_mul]
-
-/-- **Logarithmic four-term expansion** ([`prop:eigenvalue-product-expansion`]), for
-    `q > 0` and `Z ≥ N`, with `ℓ = ln q`, `ℓ₂ = ln([2]_q/2)`, `A = Z + N` and
-    `T = (Z − N)/2`:
-    `ln|Λ_sym| = ℓ₂·A²/4 + ℓ·T·A − ℓ·T − ℓ₂·T²`.
-    For `Z < N` the two terms linear in `ℓ` change sign, so the hypothesis `N ≤ Z`
-    cannot be dropped when `T` is read as `|Z − N|/2`. -/
--- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/eigenvalue-product-expansion.md
-theorem log_lambdaSym_expansion (q : ℝ) (hq : 0 < q) (Z N : ℕ) :
-    let A : ℝ := (Z : ℝ) + N
-    let T : ℝ := ((Z : ℝ) - N) / 2
-    Real.log |lambdaSym q Z N|
-      = Real.log (qInt2 q / 2) * A ^ 2 / 4 + Real.log q * T * A
-          - Real.log q * T - Real.log (qInt2 q / 2) * T ^ 2 := by
-  intro A T
-  have h2 : 0 < qInt2 q / 2 := by unfold qInt2; positivity
-  have hpos : 0 < lambdaSym q Z N := by
-    unfold lambdaSym; exact mul_pos (Real.rpow_pos_of_pos hq _) (pow_pos h2 _)
-  rw [abs_of_pos hpos]
   unfold lambdaSym
-  rw [Real.log_mul (Real.rpow_pos_of_pos hq _).ne' (pow_pos h2 _).ne',
-    Real.log_rpow hq, Real.log_pow]
-  simp only [A, T]
-  push_cast
+  rw [halfCrossingExp_self, zpow_zero, one_mul]
+
+/-- **Algebraic four-term logarithmic expansion** over any characteristic-zero field `K`
+in the logarithmic ring symbols `ℓ` (`ln q`) and `ℓ₂` (`ln([2]_q/2)`). -/
+-- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/eigenvalue-product-expansion.md
+theorem log_lambdaSym_expansion_alg {K : Type*} [Field K] [CharZero K]
+    (ell ell2 : K) (Z N : ℕ) :
+    let A : K := (Z : K) + N
+    let T : K := ((Z : K) - N) / 2
+    ell * (halfCrossingExp Z N : K) + ell2 * ((Z * N : ℕ) : K)
+      = ell2 * A ^ 2 / 4 + ell * T * A - ell * T - ell2 * T ^ 2 := by
+  intro A T
+  have h2 : (2 : K) ≠ 0 := by norm_num
+  have h4 : (4 : K) ≠ 0 := by norm_num
+  have hexp : (halfCrossingExp Z N : K) = T * (A - 1) := by
+    have hZ := congrArg (Int.cast : ℤ → K) (two_mul_halfCrossingExp Z N)
+    push_cast at hZ
+    simp only [A, T]
+    field_simp
+    linear_combination hZ
+  have hZN : ((Z * N : ℕ) : K) = A ^ 2 / 4 - T ^ 2 := by
+    simp only [A, T]
+    push_cast
+    field_simp
+    ring
+  rw [hexp, hZN]
   ring
 
 end QOU.BraidKnot

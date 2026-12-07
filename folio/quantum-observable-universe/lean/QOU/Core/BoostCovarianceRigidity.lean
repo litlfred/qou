@@ -32,7 +32,9 @@ forbids that. So route 2b needs a Dirac datum whose traces scale with `q` as
 
 namespace QOU.Core.BoostCovarianceRigidity
 
-variable {K : Type*} [Field K]
+section CommRing
+
+variable {K : Type*} [CommRing K]
 
 /-- The traced Dirac square as a binary quadratic form. -/
 def tracedSq (A B C ΩR ΩH : K) : K := A * ΩR ^ 2 + B * ΩR * ΩH + C * ΩH ^ 2
@@ -67,6 +69,12 @@ theorem covariant_iff' (A B C c : K) :
   · rintro ⟨hB, hA⟩
     refine ⟨-C, (covariant_iff A B C (-C) c).mpr ⟨hB, by ring, by rw [hA]; ring⟩⟩
 
+end CommRing
+
+section Field
+
+variable {K : Type*} [Field K]
+
 /-- **Rigidity.** If `q`-independent traces are boost-covariant at two cone speeds with
 `c₁² ≠ c₂²`, then `A = C = 0`: the datum is degenerate. -/
 theorem covariant_at_two_speeds_trivial {A B C c₁ c₂ : K} (hc : c₁ ^ 2 ≠ c₂ ^ 2)
@@ -100,5 +108,7 @@ theorem lightconeSpeed_sq_injective {L : Type*} [Field L] [LinearOrder L] [IsStr
     have := congrArg (fun x => 1 / x) heq
     simpa [one_div, inv_inv] using this
   linarith
+
+end Field
 
 end QOU.Core.BoostCovarianceRigidity

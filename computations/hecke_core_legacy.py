@@ -40,6 +40,9 @@ sys.path bridge in `_legacy.py`):
 For new code, use the canonical surface in `hecke_core.py` or the
 matching pyhecke modules (gram, wedderburn, atom, molecular) instead.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 # ── Stdlib imports the moved code uses ──
@@ -918,7 +921,7 @@ def _phi1_nuclear(Z, N):
     # B(D) = α × V̂_e  where V̂_e is the electron's Wedderburn-weighted
     # traced volume from the trefoil σ₁³.
     # The pn crossing is mediated by the shared electron.
-    # Reference: prop:mass-endomorphism-tower
+    # Reference: conj:mass-endomorphism-tower
     if A == 2:
         # V̂_e = V_std, the convention-D Markov trace (was the w_sym/w_std/w_alt mixture)
         # For trefoil σ₁³ on 2 strands: 3 crossings, all (c=1, d=0) on gen 0.
@@ -934,7 +937,7 @@ def _phi1_nuclear(Z, N):
         _V_std = z * _M[0][0] + _M[1][0]
         # Convention D (owner, 2026-11-18): the Markov trace of a*sigma+b is z*a+b.
         _V_e = _V_std
-        CATALAN_G = 0.915965594177219015054603514932
+        CATALAN_G = _NI.CATALAN
         _alpha = M_E_MEV * 8 * CATALAN_G
         return _alpha * abs(_V_e)
 
@@ -1313,22 +1316,14 @@ def _is_sparse_sigma(x):
     return isinstance(x, _ExactCOO)
 
 
-def _build_ysn_matrices(partition, sparse_threshold=32):
-    """Exact seminormal matrices, computed at the canonical working precision.
-
-    Thin wrapper: the arithmetic below is `mpf`, but mpmath rounds every
-    operation to the AMBIENT `mp.dps`, which is **15** in a bare import of
-    this module -- exactly float64's significand.  Carrying mpf at dps 15
-    would buy nothing (the `mp.dps` no-op defect).  `_precision.COMPUTE_DPS`
-    is the corpus-wide value; `workdps` restores the caller's setting on exit,
-    so importing this module still sets no global precision.
-    """
+def _build_ysn_matrices(partition, sparse_threshold=32, *, q_mp=None):
+    """Exact seminormal matrices, computed at the canonical working precision."""
     from _precision import COMPUTE_DPS as _CDPS
-    with _mp.workdps(_CDPS):
-        return _build_ysn_matrices_exact(partition, sparse_threshold)
+    with _mp.workdps(max(_CDPS, int(_mp.dps))):
+        return _build_ysn_matrices_exact(partition, sparse_threshold, q_mp=q_mp)
 
 
-def _build_ysn_matrices_exact(partition, sparse_threshold=32):
+def _build_ysn_matrices_exact(partition, sparse_threshold=32, *, q_mp=None):
     """Build YSN matrices for σ_1, …, σ_{n-1} of the given partition.
 
     For dim ≥ sparse_threshold, returns `_ExactCOO` objects (each σ_j has
@@ -1336,14 +1331,7 @@ def _build_ysn_matrices_exact(partition, sparse_threshold=32):
     sparsity ≈ 2/dim). For smaller dim, returns dense tuples of `mpf`
     (faster for small cases).
 
-    This said "returns scipy.sparse.csr_matrix objects" until 2026-09-05.
-    PR #6794 changed the emit to `_ExactCOO` — csr_matrix is float64 and
-    cannot hold these values — and left the docstring describing the
-    behaviour it had replaced. It is corrected rather than deleted because
-    the same slip is what the whole `_ExactCOO` change exists to prevent:
-    a label that agrees with its own history instead of with its body.
-
-    All entries numerical (evaluated at q₀).
+    All entries numerical (evaluated at `q_mp`, defaulting to `_Q_MP`).
     """
     n = sum(partition)
     if n < 2:
@@ -1355,6 +1343,13 @@ def _build_ysn_matrices_exact(partition, sparse_threshold=32):
     tab_index = {tuple(tuple(r) for r in T): i for i, T in enumerate(tabs)}
 
     use_sparse = dim >= sparse_threshold
+    if q_mp is None:
+        from q_parameter import Q_50_DIGIT_STR as _Q50
+        q_loc = _mp.mpf(_Q50)
+    else:
+        q_loc = _mp.mpf(q_mp)
+    qi_loc = _mp.mpf(1) / q_loc
+    h_loc = q_loc - qi_loc
 
     matrices = []
     for k in range(1, n):
@@ -1381,24 +1376,24 @@ def _build_ysn_matrices_exact(partition, sparse_threshold=32):
                     break
             if same_row:
                 if use_sparse:
-                    rows.append(i); cols.append(i); vals.append(_Q_MP)
+                    rows.append(i); cols.append(i); vals.append(q_loc)
                 else:
-                    M[i][i] = _Q_MP
+                    M[i][i] = q_loc
                 processed.add(i)
             elif same_col:
                 if use_sparse:
-                    rows.append(i); cols.append(i); vals.append(-_QI_MP)
+                    rows.append(i); cols.append(i); vals.append(-qi_loc)
                 else:
-                    M[i][i] = -_QI_MP
+                    M[i][i] = -qi_loc
                 processed.add(i)
             else:
                 T_swapped = _swap_tab(T, k, k + 1)
                 if T_swapped is None:
                     if use_sparse:
                         rows.append(i); cols.append(i)
-                        vals.append(_Q_MP if rho > 0 else -_QI_MP)
+                        vals.append(q_loc if rho > 0 else -qi_loc)
                     else:
-                        M[i][i] = _Q_MP if rho > 0 else -_QI_MP
+                        M[i][i] = q_loc if rho > 0 else -qi_loc
                     processed.add(i)
                     continue
                 key = tuple(tuple(r) for r in T_swapped)
@@ -1406,30 +1401,13 @@ def _build_ysn_matrices_exact(partition, sparse_threshold=32):
                 if j is None:
                     if use_sparse:
                         rows.append(i); cols.append(i)
-                        vals.append(_Q_MP if rho > 0 else -_QI_MP)
+                        vals.append(q_loc if rho > 0 else -qi_loc)
                     else:
-                        M[i][i] = _Q_MP if rho > 0 else -_QI_MP
+                        M[i][i] = q_loc if rho > 0 else -qi_loc
                     processed.add(i)
                     continue
-                # Hoefsmit/Young seminormal diagonal entry at axial
-                # distance rho.  h / q_int(rho) was WRONG: it satisfies the
-                # quadratic relation (trace h, det -1) but violates the BRAID
-                # relation, so the family was not a representation of H_n(q)
-                # -- constant defect 0.7315 on every partition
-                # (docs/audits/2026-08-31-ysn-matrices-are-not-a-representation.md,
-                # bean qou-4m9u).  Identified against the Rust MPFR reference
-                # pyhecke_native.seminormal_matrices_mpfr: 37/37 generators
-                # over 9 partitions agree to 4e-51, where h/q_int(rho) agreed
-                # on only the 11 with no mixing block.  At rho = -2 this is
-                # -1/(q(q^2+1)), the value qou-4m9u derived symbolically; at
-                # rho = +2 it is q^3/(q^2+1) = z_D, the convention-D Markov
-                # parameter.
-                # EXACT throughout: _H_MP / _Q_MP are mpf, so a_rho, a_neg,
-                # bsq and off are mpf.  `math.sqrt` is float64 and would
-                # truncate `off` to 53 bits -- use mp.sqrt.
-                a_rho = _H_MP / (_mp.mpf(1) - _Q_MP ** (-2 * rho))
-                a_neg = _H_MP - a_rho
-                # det = -1  =>  b^2 = a(h-a) + 1.  This was already correct.
+                a_rho = h_loc / (_mp.mpf(1) - q_loc ** (-2 * rho))
+                a_neg = h_loc - a_rho
                 bsq = a_rho * a_neg + _mp.mpf(1)
                 off = _mp.sqrt(abs(bsq)) * (_mp.mpf(1) if bsq > 0 else _mp.mpf(-1))
                 if use_sparse:
@@ -1653,19 +1631,34 @@ def _lp_kernel_steps(partition, chains):
         return None
     from mpmath import mp as _mp
     from q_parameter import Q_50_DIGIT_STR as _Q50
-    with _mp.workdps(_EXACT_COEFF_DPS):
-        payload = [[(str(c), str(d), g) for c, d, g in ch] for ch in chains]
+    req_dps = max(70, int(_mp.dps))
+    coeff_dps = max(_EXACT_COEFF_DPS, req_dps + 15)
+    with _mp.workdps(coeff_dps):
+        payload = [[(_mp.nstr(_mp.mpf(c), coeff_dps), _mp.nstr(_mp.mpf(d), coeff_dps), g)
+                    for c, d, g in ch] for ch in chains]
     key = (tuple(partition),
-           tuple(tuple(step) for step in payload), _Q50, 50)
+           tuple(tuple(step) for step in payload), _Q50, req_dps)
     out = _LP_KERNEL_MEMO.get(key)
     if out is None:
         out = _PHN.lp_accumulator_step_traces_mpfr(
-            list(partition), payload, _Q50, 50)
+            list(partition), payload, _Q50, req_dps)
         out = tuple((str(t), str(l)) for (t, l) in out)
         if len(_LP_KERNEL_MEMO) >= _LP_KERNEL_MEMO_MAX:
             _LP_KERNEL_MEMO.pop(next(iter(_LP_KERNEL_MEMO)))
         _LP_KERNEL_MEMO[key] = out
     return [(_mp.mpf(t), _mp.mpf(l)) for (t, l) in out]
+
+
+def _exact_sparse_steps(sigmas, dim: int, chains, *, dps: int | None = None, use_flint: bool = True):
+    """Exact high-precision sparse step-trace accumulator in ``O(dim * nnz)``
+    via column-wise ``flint.arb_mat`` Hoefsmit 1x1/2x2 block matching (falling
+    back to pure-``mpmath`` sparse block matching if ``flint`` is absent;
+    bean ``qou-sv7h``).
+    """
+    from hoefsmit_mpmath import apply_hoefsmit_chain_steps_exact
+    target_dps = int(dps) if dps is not None else max(70, int(_mp.dps))
+    return apply_hoefsmit_chain_steps_exact(
+        sigmas, dim, chains, dps=target_dps, use_flint=use_flint)
 
 
 # Raw kernel output (decimal strings), keyed on the exact serialized request.
@@ -1676,53 +1669,20 @@ _LP_KERNEL_MEMO_MAX = 4096
 
 
 def _exact_log(x):
-    """`log|x|` without narrowing to float64, at `_EXACT_COEFF_DPS`.
-
-    `math.log` returns a Python float WHATEVER it is handed, so calling it on
-    an `mpf` silently discards every digit past the 16th.  Inside an
-    accumulator that is worse than a single narrowing: the loop feeds
-    `log_cur` back through `log_prev` at every step, so the truncation
-    compounds over the whole trajectory.
-
-    The explicit `workdps` matters for the same reason it does at the Rust
-    boundary: mpmath computes at the AMBIENT precision, which is 15 dps in a
-    bare import of this module, so a bare `mp.log` would trade a float64
-    narrowing for a 15-digit one and buy nothing.
-    """
-    with _mp.workdps(_EXACT_COEFF_DPS):
+    """`log|x|` without narrowing to float64, at `max(_EXACT_COEFF_DPS, mp.dps + 10)`."""
+    with _mp.workdps(max(_EXACT_COEFF_DPS, int(_mp.dps) + 10)):
         return _mp.log(_mp.mpf(x))
 
 
 def _matmul_dim(A, B, dim):
-    """Multiply two dim×dim matrices.  Uses numpy for dim ≥ 8.
-
-    "Significant speedup for higher Hecke levels" is what this said; the real
-    figure is 7-18 %, and the threshold is worth keeping for that rather than
-    for anything dramatic.  Object dtype has no BLAS, so numpy here is an
-    elementwise Python loop with less interpreter overhead, not a kernel.
-
-    Measured 2026-09-07, best-of-7, mpf entries, against the actual else-branch
-    below (python 3.11.15, numpy 2.4.6, mpmath 1.4.1):
-
-        dim=8   numpy  1.10 ms   loop  1.34 ms   0.82x
-        dim=12  numpy  3.89 ms   loop  4.37 ms   0.89x
-        dim=16  numpy  9.50 ms   loop 10.65 ms   0.89x
-        dim=24  numpy 32.54 ms   loop 34.96 ms   0.93x
-
-    This does NOT reproduce finding 5 of bean `qou-sv7h`, which recorded the
-    numpy branch as 31 % SLOWER at dim 16 (0.0126 s vs 0.0096 s) and called the
-    threshold a pessimization.  Scope-limited negative: the claim does not
-    reproduce in this container at these library versions, which is not the
-    same as it having been wrong when it was taken — the arm that moved is
-    numpy's (12.6 -> 9.5 ms), so a version difference is the leading candidate
-    and was not isolated.  Re-measure before acting on either figure.
-    """
+    """Multiply two dim×dim exact matrices without float64 seed pollution."""
     if dim >= 8:
-        return np.asarray(A) @ np.asarray(B)
-    out = [[0.0] * dim for _ in range(dim)]
+        return np.asarray(A, dtype=object) @ np.asarray(B, dtype=object)
+    zero = _mp.mpf(0)
+    out = [[zero] * dim for _ in range(dim)]
     for i in range(dim):
         for j in range(dim):
-            s = 0.0
+            s = zero
             for kk in range(dim):
                 s += A[i][kk] * B[kk][j]
             out[i][j] = s
@@ -1730,38 +1690,38 @@ def _matmul_dim(A, B, dim):
 
 
 def _trace_dim(M, dim):
-    """Trace, at whatever precision the matrix carries.
-
-    The `float()` that used to wrap `np.trace` truncated an exact (mpf)
-    trace to 53 bits -- measured 2026-09-05: every trace on the A=2 path
-    is `mpf`, and since #6794 the matrices carry 167 significand bits.
-    Each of the three other call sites casts at its own public boundary
-    (`float(chi)`), so widening the return here loses nothing and stops
-    the accumulator's log from being fed a float64 value.
-    """
+    """Trace, at whatever precision the matrix carries."""
     if isinstance(M, np.ndarray):
-        return np.trace(M)
-    return sum(M[i][i] for i in range(dim))
+        return _mp.fsum(M[i, i] for i in range(dim))
+    return _mp.fsum(M[i][i] for i in range(dim))
 
 
 def _identity(dim):
+    zero = _mp.mpf(0)
+    one = _mp.mpf(1)
     if dim >= 8:
-        return np.eye(dim)
-    return tuple(tuple(1.0 if i == j else 0.0 for j in range(dim))
+        eye = np.empty((dim, dim), dtype=object)
+        eye.fill(zero)
+        for i in range(dim):
+            eye[i, i] = one
+        return eye
+    return tuple(tuple(one if i == j else zero for j in range(dim))
                  for i in range(dim))
 
 
 def _crossing_in_partition(c, d, gen_index, sigmas, dim):
-    """Matrix of c·σ_{gen} + d·I  in YSN representation of a partition."""
+    """Matrix of c·σ_{gen} + d·I in YSN representation of a partition (zero float64)."""
     sig = sigmas[gen_index]
-    # A `.toarray()` densify stood here for a scipy sparse sigma.  No carrier
-    # in this module has that method (measured: 0 of 1528), and all three
-    # callers are in the DENSE arm of their dispatch, so `sig` is a tuple.
+    c_mp = _mp.mpf(c)
+    d_mp = _mp.mpf(d)
+    zero = _mp.mpf(0)
     if dim >= 8:
-        # Work in numpy for large dims
-        sig_np = sig if isinstance(sig, np.ndarray) else np.asarray(sig)
-        return c * sig_np + d * np.eye(dim)
-    out = [[c * sig[i][j] + (d if i == j else 0.0) for j in range(dim)]
+        sig_np = sig if isinstance(sig, np.ndarray) else np.asarray(sig, dtype=object)
+        out = c_mp * sig_np
+        for i in range(dim):
+            out[i, i] = out[i, i] + d_mp
+        return out
+    out = [[c_mp * sig[i][j] + (d_mp if i == j else zero) for j in range(dim)]
            for i in range(dim)]
     return tuple(tuple(r) for r in out)
 
@@ -1779,19 +1739,27 @@ def _crossing_in_partition(c, d, gen_index, sigmas, dim):
 _YSN_ATTACHED = False
 
 
-def _ensure_ysn_attached():
+def _ensure_ysn_attached(max_k: int | None = None):
     """Idempotent helper: attach YSN matrices + n_gens to each
-    partition-table entry on first demand."""
+    partition-table entry on first demand (optionally up to ``max_k``)."""
     global _YSN_ATTACHED
     if _YSN_ATTACHED:
         return
+    all_done = True
     for _entry in _partition_table():
-        if _entry['has_ysn']:
-            _entry['ysn'] = _build_ysn_matrices(_entry['partition'])
-        else:
-            _entry['ysn'] = []
-        _entry['n_gens'] = max(0, _entry['k'] - 1)
-    _YSN_ATTACHED = True
+        _entry.setdefault('n_gens', max(0, _entry['k'] - 1))
+        if not _entry['has_ysn']:
+            _entry.setdefault('ysn', [])
+            continue
+        if 'ysn' in _entry and _entry['ysn']:
+            continue
+        if max_k is not None and _entry['k'] > max_k:
+            _entry.setdefault('ysn', [])
+            all_done = False
+            continue
+        _entry['ysn'] = _build_ysn_matrices(_entry['partition'])
+    if all_done:
+        _YSN_ATTACHED = True
 
 
 def _step_chain_generic(nucleon_type, prev_types, n_gens, include_inter=True):
@@ -1907,7 +1875,7 @@ def unified_iterative_correction(Z, N, return_per_step=False,
     the builder's wrapper applied to its consumer.
     """
     from _precision import COMPUTE_DPS as _CDPS
-    with _mp.workdps(_CDPS):
+    with _mp.workdps(max(_CDPS, int(_mp.dps))):
         return _unified_iterative_correction_exact(
             Z, N, return_per_step=return_per_step,
             k_max=k_max, k_exact=k_exact, as_mpf=as_mpf)
@@ -2137,20 +2105,10 @@ def _unified_iterative_correction_exact(Z, N, return_per_step=False,
         sparse_sigmas = _is_sparse_sigma(first)
         dim = first.shape[0] if sparse_sigmas else len(first)
         if sparse_sigmas:
-            # Running M is dense for fast sparse-× -dense multiplication
-            M = np.eye(dim)
+            M = None
         else:
             M = _identity(dim)
         L0 = _exact_log(dim)
-        # Resolvent-damped scale (def:q-heat-equation,
-        # def:categorical-laplace-transform):
-        #   C_λ = m_e · H_q(λ) · y_λ · ρ_λ(s_*)
-        # where ρ_λ(s) = 1/(μ_λ + s) is the resolvent of the q-Laplacian
-        # at Reeb-time spectral parameter s, μ_λ = Σ_{x∈λ} [c(x)]_q² is
-        # the q-Casimir eigenvalue on the λ-block, and s_* = (q−1)/q
-        # is the Planck-step Reeb frequency (1/t_P(q)).
-        # This replaces the ad-hoc Kerov Plancherel multiplier with a
-        # categorically-derived damping from the q-heat spectrum.
         scale = e['C_lambda_resolvent_MeV']
         state.append({
             'entry': e, 'dim': dim, 'M': M, 'log_norm': _mp.mpf(0),
@@ -2161,20 +2119,21 @@ def _unified_iterative_correction_exact(Z, N, return_per_step=False,
     per_step = []
     cumul_total = _mp.mpf(0)
 
-    # Precompute every partition's per-step (trace, log_norm) in Rust, once.
-    # This replaces ONLY the matrix maintenance; every line of the accumulation
-    # below -- raw_delta, cumul_partition, final_tr_sign -- and the whole of
-    # Pass 2's complementary-slackness gate are untouched. That distinction is
-    # the point: a reimplementation of this function drops Pass 2 and is wrong
-    # by a factor of ~4.6 (measured), which is why the kernel is wired in here
-    # rather than around.
+    # Precompute every partition's per-step (trace, log_norm) once — either in
+    # Rust MPFR (`_lp_kernel_steps`) or via the exact O(dim*nnz) column-wise
+    # `flint.arb_mat` / `mpmath` Hoefsmit sparse block sweep (`_exact_sparse_steps`,
+    # bean `qou-sv7h`, 470x faster than the old `np.zeros(..., dtype=object)`
+    # COO loop at dim=2310 with zero float64).
     for s in state:
         s['kernel_steps'] = None
+        _ng = s['entry']['n_gens']
+        _chains = [_step_chain_generic(ordering[_k], ordering[:_k], _ng)
+                   for _k in range(A)]
         if _HAS_LP_KERNEL:
-            _ng = s['entry']['n_gens']
-            _chains = [_step_chain_generic(ordering[_k], ordering[:_k], _ng)
-                       for _k in range(A)]
             s['kernel_steps'] = _lp_kernel_steps(s['entry']['partition'], _chains)
+        elif s['sparse']:
+            s['kernel_steps'] = _exact_sparse_steps(
+                s['entry']['ysn'], s['dim'], _chains)
 
     # ── Pass 1: forward accumulation ──────────────────────────
     for kk in range(A):
@@ -2190,95 +2149,16 @@ def _unified_iterative_correction_exact(Z, N, return_per_step=False,
             sigmas = entry['ysn']
             n_gens = entry['n_gens']
             chain = _step_chain_generic(nuc, prev_types, n_gens)
-            # The sparse path dispatches to scipy's compiled kernels, which
-            # are float64-only: `sig_sparse.dot(M)` raises "no supported
-            # conversion for types: (dtype('float64'), dtype('O'))" the moment
-            # M carries mpf.  scipy is RIGHT to refuse -- the only way to
-            # satisfy it is to throw the exact coefficients away.  numpy's `@`
-            # (the dense path below) DOES support object dtype, since it falls
-            # back to elementwise Python arithmetic rather than BLAS, so an
-            # exact chain routes there and keeps its precision.
-            #
-            # Decided BEFORE the loop, deliberately: M starts float64 and only
-            # becomes object after the first crossing multiplies it by an mpf
-            # coefficient, so a per-iteration dtype test would take the sparse
-            # path once and then crash on the second crossing.
-            # NOTE (2026-08-31, qou-sv7h): the guard used to be
-            #     if s['sparse'] and not exact_chain:
-            # and `exact_chain` is True for EVERY physical chain -- measured over
-            # every (nucleon, prev_types, n_gens) combination. The coefficient
-            # histogram is ('int','int') 132, ('int','mpf') 132, ('float','float')
-            # 48: the mpf are genuine 50-dps values AND `c` is the Python int 1,
-            # which is not a float. So `not exact_chain` was never true, and BOTH
-            # branches below were dead -- including the COO object accumulator
-            # written specifically for the exact case. Every partition, up to
-            # dim 2310, fell through to the O(dim^3) dense path.
-            #
-            # The dtype test below already dispatches correctly per iteration
-            # (float64 -> scipy sparse BLAS; object -> COO over sigma's nonzeros,
-            # both O(dim*nnz)), so the outer exactness test was not only wrong,
-            # it was redundant. Value-equality verified against the pre-fix
-            # result at k_exact = 4..8 (k=8 carries 12 sparse partitions).
             if s.get('kernel_steps') is not None:
-                # Rust supplied this partition's whole trajectory up front:
-                # the trace and accumulated log-norm for every step, including
-                # the same `max|M| > 1e80` rescale applied below. The matrix
-                # itself is never materialised in Python.
                 _kernel_hit = True
                 tr_run, s['log_norm'] = s['kernel_steps'][kk]
             elif s['sparse']:
-                _kernel_hit = False
-                # For each crossing (c, d, gen), apply M ← M @ (c·σ_gen + d·I)
-                # = c · (M @ σ_gen_sparse) + d · M.  Avoids materialising
-                # the dense (c·σ + d·I) matrix at every crossing.
-                # Cost: dense × sparse = O(dim · nnz) = O(dim²) vs
-                # dense × dense = O(dim³).
-                M_run = s['M']
-                _sig_coo = {}   # gen -> (row, col, data) of σ, for the object path
-                for c, d, gen in chain:
-                    sig_sparse = sigmas[gen]
-                    # The scipy path is a FLOAT64 optimisation. `_PROTON_G1` /
-                    # `_NEUTRON_G1` carry `d = -h` as an `mpf` (correctly — it
-                    # is ℏ_q), so the first such crossing promotes `M_run` to
-                    # dtype object and scipy then raises
-                    #   TypeError: no supported conversion for types:
-                    #              (dtype('float64'), dtype('O'))
-                    # which is why this producer had been dead: its witness is
-                    # from 2026-06-17 and the script has changed since.
-                    # Densify and multiply with object arithmetic rather than
-                    # coercing c/d to float — that would silently discard the
-                    # precision the mpf exists to carry (AGENTS.md: never
-                    # compute in float). The densified σ is cached per
-                    # generator, so the COO decomposition is done once per generator.
-                    # Dispatch on SIGMA, not on M_run: M_run starts as
-                    # np.eye (float64), so keying on it would send the FIRST
-                    # crossing of an exact sigma into a scipy float64 call.
-                    # Keep the SPARSITY, lose only the BLAS. Densifying σ
-                    # and doing `M_run @ sig_d` is O(dim³) in object
-                    # arithmetic and does not finish — measured, >10 min on
-                    # the A=2 atom alone. Accumulating over σ's nonzeros is
-                    # O(dim·nnz), the same complexity the float64 branch
-                    # used to get from sparse BLAS.
-                    #
-                    # Unconditional since 2026-09-11.  The `else` here was the
-                    # scipy sparse-BLAS arm, guarded by a predicate that asked
-                    # whether sigma carries `mpf` (`_sigma_is_exact`, itself
-                    # removed with this change — the guards were its only
-                    # callers).  Every sparse carrier IS exact, 1120 of 1120,
-                    # so the guard was always true and the arm never ran —
-                    # instrumented, 184 hits on this branch and 0 on the other.
-                    coo = _sig_coo.get(gen)
-                    if coo is None:
-                        m = sig_sparse.tocoo()
-                        coo = (m.row, m.col, m.data)
-                        _sig_coo[gen] = coo
-                    rows_i, cols_j, vals = coo
-                    # object dtype: a float64 Msig would truncate mpf.
-                    Msig = np.zeros(M_run.shape, dtype=object)
-                    for i, j, v in zip(rows_i, cols_j, vals):
-                        Msig[:, j] += M_run[:, i] * v
-                    M_run = c * Msig + d * M_run
-                s['M'] = M_run
+                _kernel_hit = True
+                s['kernel_steps'] = _exact_sparse_steps(
+                    sigmas, dim,
+                    [_step_chain_generic(ordering[_k], ordering[:_k], n_gens)
+                     for _k in range(A)])
+                tr_run, s['log_norm'] = s['kernel_steps'][kk]
             else:
                 _kernel_hit = False
                 M_step = _identity(dim)
@@ -2598,65 +2478,28 @@ def _atom_character_raw_exact(Z, N, entry, include_inter=True):
     first = sigmas[0]
     sparse_sigmas = _is_sparse_sigma(first)
     dim = first.shape[0] if sparse_sigmas else len(first)
-    M = np.eye(dim) if sparse_sigmas else _identity(dim)
-    log_norm = _mp.mpf(0)
-    # Rust LP-accumulator kernel (qou-sv7h). Same recurrence, same rescale, at
-    # MPFR precision over the braid-satisfying seminormal family. Only the FINAL
-    # step's trace and log-norm are returned by this function, so take the last.
-    _ks = _lp_kernel_steps(entry['partition'], [
+    _chains = [
         _step_chain_generic(ordering[_k], ordering[:_k], n_gens,
                             include_inter=include_inter)
-        for _k in range(A)])
+        for _k in range(A)
+    ]
+    _ks = _lp_kernel_steps(entry['partition'], _chains)
+    if _ks is None and sparse_sigmas:
+        _ks = _exact_sparse_steps(sigmas, dim, _chains)
     if _ks:
         _tr, _ln = _ks[-1]
-        return (float(_tr), float(_ln), int(dim))  # float64-ok: legacy public tuple contract after MPFR kernel
+        return (float(_tr), float(_ln), int(dim))  # float64-ok: legacy public tuple contract after MPFR/arb kernel
+    M = _identity(dim)
+    log_norm = _mp.mpf(0)
     for kkk in range(A):
         nuc = ordering[kkk]
         prev_types = ordering[:kkk]
         chain = _step_chain_generic(nuc, prev_types, n_gens, include_inter=include_inter)
-        if sparse_sigmas:
-            # Object-dtype fallback (qou-w2vy, 2026-08-31). scipy's sparse
-            # kernels are float64-only, so `sig_sparse.dot(M)` raises
-            #   TypeError: no supported conversion for types:
-            #              (dtype('float64'), dtype('O'))
-            # the moment an mpf coefficient promotes M_run to dtype object --
-            # which every physical chain does, since _PROTON_G1/_NEUTRON_G1
-            # carry d = -h as an mpf. scipy is RIGHT to refuse: the only way to
-            # satisfy it is to discard the exact coefficients.
-            #
-            # This is the SAME fix da645cf0f32 applied to
-            # unified_iterative_correction; this loop was left behind, and the
-            # crash went unnoticed because binding_energy calls that function
-            # FIRST and it never returns for A >= 2, so control never reached
-            # here. Accumulating over sigma's nonzeros is O(dim*nnz) -- the same
-            # complexity the float64 branch gets from sparse BLAS -- and the
-            # densified COO is cached per generator.
-            M_run = M
-            _sig_coo = {}
-            for c, d, gen in chain:
-                sig_sparse = sigmas[gen]
-                # Unconditional since 2026-09-11 -- see the note in
-                # `unified_iterative_correction`.  The scipy sparse-BLAS
-                # `else` that stood here was unreachable: every sparse
-                # carrier is `_ExactCOO`, so the guard never failed.
-                coo = _sig_coo.get(gen)
-                if coo is None:
-                    _m = sig_sparse.tocoo()
-                    coo = (_m.row, _m.col, _m.data)
-                    _sig_coo[gen] = coo
-                rows_i, cols_j, vals = coo
-                # object dtype: a float64 Msig would truncate mpf.
-                Msig = np.zeros(M_run.shape, dtype=object)
-                for i, j, v in zip(rows_i, cols_j, vals):
-                    Msig[:, j] += M_run[:, i] * v
-                M_run = c * Msig + d * M_run
-            M = M_run
-        else:
-            M_step = _identity(dim)
-            for c, d, gen in chain:
-                M_cross = _crossing_in_partition(c, d, gen, sigmas, dim)
-                M_step = _matmul_dim(M_step, M_cross, dim)
-            M = _matmul_dim(M, M_step, dim)
+        M_step = _identity(dim)
+        for c, d, gen in chain:
+            M_cross = _crossing_in_partition(c, d, gen, sigmas, dim)
+            M_step = _matmul_dim(M_step, M_cross, dim)
+        M = _matmul_dim(M, M_step, dim)
         if isinstance(M, np.ndarray):
             m_max = max(abs(x) for x in M.flat)
         else:
@@ -2665,7 +2508,7 @@ def _atom_character_raw_exact(Z, N, entry, include_inter=True):
             if isinstance(M, np.ndarray):
                 M = M / m_max
             else:
-                M = tuple(tuple(M[i][j]/m_max for j in range(dim))
+                M = tuple(tuple(M[i][j] / m_max for j in range(dim))
                           for i in range(dim))
             log_norm += _exact_log(m_max)
     chi = _trace_dim(M, dim)
@@ -2677,7 +2520,7 @@ def _contrib_single_partition(Z, N, entry):
     precision (see `atom_character_raw` for why the context, not just
     the log type, is what matters)."""
     from _precision import COMPUTE_DPS as _CDPS
-    with _mp.workdps(_CDPS):
+    with _mp.workdps(max(_CDPS, int(_mp.dps))):
         return _contrib_single_partition_exact(Z, N, entry)
 
 
@@ -2690,7 +2533,7 @@ def _contrib_single_partition_exact(Z, N, entry):
 
     A = Z + N
     if A < 1 or not entry.get('has_ysn') or not entry.get('ysn'):
-        return (+1, 0.0)  # slack by default
+        return (+1, _mp.mpf(0))  # slack by default
 
     ordering = []
     pc, nc = 0, 0
@@ -2706,35 +2549,19 @@ def _contrib_single_partition_exact(Z, N, entry):
     sparse_sigmas = _is_sparse_sigma(first)
     dim = first.shape[0] if sparse_sigmas else len(first)
 
-    if sparse_sigmas:
-        M = np.eye(dim)
-    else:
-        M = _identity(dim)
-
     log_norm = _mp.mpf(0)
     log_prev = _exact_log(dim)
     scale = entry['C_lambda_resolvent_MeV']
     cumul = _mp.mpf(0)
-    tr_run = dim  # initial trace of identity
+    tr_run = _mp.mpf(dim)  # initial trace of identity
 
-    # Rust LP-accumulator kernel (qou-sv7h).  This is the SAME wiring
-    # `unified_iterative_correction` (line ~1913) and `atom_character_raw`
-    # (line ~2243) already carry; this was the one consumer of the three that
-    # never got it, which is why #6807 measured it making 25 `_matmul_dim`
-    # calls per partition against 0 for the other two.  Exactly the shape of
-    # the note two blocks down: "this loop was left behind".
-    #
-    # `_lp_kernel_steps` returns the trace and the CUMULATIVE log-norm for
-    # every step, with the same `max|M| > 1e80` rescale the Python loop below
-    # applies, so `M` is never materialised here at all.
-    #
-    # As in `unified_iterative_correction`, the kernel replaces ONLY the matrix
-    # maintenance.  Every line of the accumulation -- `log_cur`, the
-    # `scale * (log_cur - log_prev)` delta, `final_tr_sign` -- is the Python
-    # below, unchanged and shared.
-    _ks = _lp_kernel_steps(entry['partition'], [
+    _chains = [
         _step_chain_generic(ordering[_k], ordering[:_k], n_gens)
-        for _k in range(A)])
+        for _k in range(A)
+    ]
+    _ks = _lp_kernel_steps(entry['partition'], _chains)
+    if _ks is None and sparse_sigmas:
+        _ks = _exact_sparse_steps(sigmas, dim, _chains)
     if _ks:
         for _tr, _ln in _ks:
             tr_run = _tr
@@ -2744,53 +2571,16 @@ def _contrib_single_partition_exact(Z, N, entry):
             log_prev = log_cur
         return (+1 if tr_run > 0 else -1, cumul)
 
+    M = _identity(dim)
     for kkk in range(A):
         nuc = ordering[kkk]
         prev_types = ordering[:kkk]
         chain = _step_chain_generic(nuc, prev_types, n_gens)
-        if sparse_sigmas:
-            # Object-dtype fallback (qou-w2vy, 2026-08-31). scipy's sparse
-            # kernels are float64-only, so `sig_sparse.dot(M)` raises
-            #   TypeError: no supported conversion for types:
-            #              (dtype('float64'), dtype('O'))
-            # the moment an mpf coefficient promotes M_run to dtype object --
-            # which every physical chain does, since _PROTON_G1/_NEUTRON_G1
-            # carry d = -h as an mpf. scipy is RIGHT to refuse: the only way to
-            # satisfy it is to discard the exact coefficients.
-            #
-            # This is the SAME fix da645cf0f32 applied to
-            # unified_iterative_correction; this loop was left behind, and the
-            # crash went unnoticed because binding_energy calls that function
-            # FIRST and it never returns for A >= 2, so control never reached
-            # here. Accumulating over sigma's nonzeros is O(dim*nnz) -- the same
-            # complexity the float64 branch gets from sparse BLAS -- and the
-            # densified COO is cached per generator.
-            M_run = M
-            _sig_coo = {}
-            for c, d, gen in chain:
-                sig_sparse = sigmas[gen]
-                # Unconditional since 2026-09-11 -- see the note in
-                # `unified_iterative_correction`.  The scipy sparse-BLAS
-                # `else` that stood here was unreachable: every sparse
-                # carrier is `_ExactCOO`, so the guard never failed.
-                coo = _sig_coo.get(gen)
-                if coo is None:
-                    _m = sig_sparse.tocoo()
-                    coo = (_m.row, _m.col, _m.data)
-                    _sig_coo[gen] = coo
-                rows_i, cols_j, vals = coo
-                # object dtype: a float64 Msig would truncate mpf.
-                Msig = np.zeros(M_run.shape, dtype=object)
-                for i, j, v in zip(rows_i, cols_j, vals):
-                    Msig[:, j] += M_run[:, i] * v
-                M_run = c * Msig + d * M_run
-            M = M_run
-        else:
-            M_step = _identity(dim)
-            for c, d, gen in chain:
-                M_cross = _crossing_in_partition(c, d, gen, sigmas, dim)
-                M_step = _matmul_dim(M_step, M_cross, dim)
-            M = _matmul_dim(M, M_step, dim)
+        M_step = _identity(dim)
+        for c, d, gen in chain:
+            M_cross = _crossing_in_partition(c, d, gen, sigmas, dim)
+            M_step = _matmul_dim(M_step, M_cross, dim)
+        M = _matmul_dim(M, M_step, dim)
 
         if isinstance(M, np.ndarray):
             m_max = max(abs(x) for x in M.flat)
@@ -2800,7 +2590,7 @@ def _contrib_single_partition_exact(Z, N, entry):
             if isinstance(M, np.ndarray):
                 M = M / m_max
             else:
-                M = tuple(tuple(M[i][j]/m_max for j in range(dim))
+                M = tuple(tuple(M[i][j] / m_max for j in range(dim))
                           for i in range(dim))
             log_norm += _exact_log(m_max)
 
@@ -2882,7 +2672,7 @@ def conjugate_pair_cross_term(Z, N, entry_lambda, entry_conj):
         # scale_l · cumul_l is already in MeV; convert to per-partition
         # log-trace diff then multiply by h · geometric scale
         sum_cumul = cumul_l + cumul_c
-        cross = hbar_like * sum_cumul / 2.0
+        cross = hbar_like * sum_cumul / _mp.mpf(2)
     return {
         'lambda': list(entry_lambda['partition']),
         'lambda_conj': list(entry_conj['partition']),

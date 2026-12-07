@@ -13,7 +13,7 @@ export default conjecture({
     "quantum-observable-universe:def:reeb-bundle",
     "quantum-observable-universe:prop:q-syracuse-lift",
     "quantum-observable-universe:prop:balanced-holonomy-exclusion",
-    "quantum-observable-universe:thm:qou-obstruction-reduction",
+    "quantum-observable-universe:conj:qou-obstruction-reduction",
   ],
   cites: [
     "collatz1937",

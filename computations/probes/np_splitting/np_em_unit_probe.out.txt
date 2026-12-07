@@ -1,0 +1,25 @@
+== 1. Unit U_C = alpha_EM^FormB * m_p(model) ==
+  muon pin (derived): q = 1.1099785956427390467  1/alpha = 137.0360100025955  m_p(model) = 938.27186062009 MeV  U_C = 6.8469000272434 MeV
+  proton pin (recorded): q = 1.1099785827513808076  1/alpha = 137.0359991269509  m_p(model) = 938.27208942732 MeV  U_C = 6.8469022403238 MeV
+  difference of U_C between the two pins (ppb): -323.224
+
+== other corpus units, for scale (they fail criterion C: not the nucleon's own length) ==
+  alpha*m_e          = 0.00372893950455 MeV
+  m_e                = 0.51099895069 MeV
+  m_e/hbar_q^2       = 52.0514663819 MeV
+  E0 = m_e/(q(q-1))  = 4.18598136329 MeV
+
+== 2. Dimensionless n-p charge factors (all normalised so q=1 static sum gives -1/3 where noted) ==
+  static sum Sum Q_aQ_b (n - p)                factor =  -0.333333333333   U_C*factor =   -2.282300747 MeV
+  type-A JM kernel, V3, halved                 factor =  -0.346473231128   U_C*factor =   -2.372268342 MeV
+  pole-strand kernel, V3, halved, pole u       factor =  -0.317680325913   U_C*factor =   -2.175126135 MeV
+  pole-strand kernel, V3, halved, pole d       factor =  -0.383655529664   U_C*factor =   -2.626851906 MeV
+  pole-strand kernel, V3, halved, pole sum     factor =  -0.347238414311   U_C*factor =   -2.377507477 MeV
+  Dt_raw all-pairs, V3 (E07 factor)            factor =  -0.110579214913   U_C*factor =  -0.7571250743 MeV
+  Dt_raw at q = 1 (limit, exact)               factor =           -0.125   U_C*factor =    -0.85586278 MeV
+  spread max/min of |U_C*factor|: 3.46951
+  Dt_raw normalisation: q->1 limit is -1/8, not the static -1/3 (ratio 3/8); its trace is
+  divided by [2]_q^3, the quantum dimension of three strands, unlike the kernel readouts.
+
+== post-hoc comparison only (NOT an input, NOT a selection) ==
+  Cottingham (Gasser-Leutwyler 1982) EM part of m_n - m_p: -0.76 +- 0.30 MeV (model estimate)

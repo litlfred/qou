@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:fivetwo-trace-field",
   lean: {
-    ref: "qou:QOU.QBeta.FiveTwo.disc_eq_neg_23",
+    ref: "qou:FiveTwo.disc_eq_neg_23",
     validation: "not_checked",
   },
   title:
@@ -16,13 +16,13 @@ export default proposition({
     "bar-odd",
     "quadratic-resolvent",
   ],
-  uses: [],
+  uses: ["prop:hyperbolic-knot-shape-fields"],
   authorNotes: [
     {
       kind: "status",
       date: "2026-08-19",
       body:
-        "**Proved sorry-free** — Lean `QOU.QBeta.FiveTwo.disc_eq_neg_23` " +
+        "**Proved sorry-free** — Lean `FiveTwo.disc_eq_neg_23` " +
         "(`FiveTwoSumRuleIntegrand.lean`). Stated over a generic " +
         "`CommRing R` with the three Vieta relations as hypotheses (§7c: no " +
         "ordering, no radical, no archimedean construct), discharged by " +

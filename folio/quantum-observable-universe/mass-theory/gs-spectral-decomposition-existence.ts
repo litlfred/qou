@@ -20,7 +20,7 @@ export default conjecture({
   uses: [
     "prop:graded-trace-residue-split",
     "conj:gs-residue-at-root-existence",
-    "thm:knot-mass-formula-unified",
+    "conj:knot-mass-formula-unified",
   ],
   tags: [
     "gs-filtration",

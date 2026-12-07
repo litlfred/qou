@@ -14,6 +14,7 @@
   "kind": "table",
   "title": "Iterated $(\\sigma_0\\sigma_1^{-1})^k$ Borromean confinement progression",
   "uses": [
+    "papers/quantum-observable-universe/blocks/tbl-knot-particle-dictionary-table1-data",
     "papers/quantum-observable-universe/blocks/rem-hecke-operations"
   ],
   "tags": [

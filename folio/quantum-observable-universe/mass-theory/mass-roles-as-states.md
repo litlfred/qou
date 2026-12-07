@@ -1,0 +1,7 @@
+The [classification of states](#prop:mass-states-classification) separates the roles the mass tower assigns to its traces. Each role uses one functional, fixed by its own axiom.
+
+- **Mass and binding.** The scalar mass is $\varphi_{\mathrm M}(\mathbf M(W))$, the normalised pivotal state, which is the Markov trace at the convention-D parameter $z_D = q^3/(q^2 + 1)$. Its weights are $\tau(P_k) = [k+1]_q/[2]_q^{\,k}$.
+- **Colour slot.** The weight carried inside a slot is the symmetrising trace $\tau_0$ of item 4, the Molien colour measure ([assumed principles](#rem:mtower-assumed-principles), item 11). Because $\tau_0$ is a trace on each $H_n(q)$ and not a state on $K_0$, it acts within a slot and cannot be the state that collapses $\mathbf M(W)$ to a number.
+- **Koide balance.** Inter-generation lepton operators act after transcription $\tau$, where the unique cyclic trace on $\operatorname{End}_R(\tau(V)^{\otimes 3})$ is the canonical module trace $\operatorname{tr}_R$, fixing $Q = n^2/(3(n^2-2)) = 2/3$ from the proved classical exterior-rank identity $\dim\tau(V) = 2$ ([post-transcription Koide trace](#prop:koide-fibre-generation-weight)), whereas on a single pre-$\tau$ closed braid the KMS-entangled pivotal state gives $Q_{\mathrm{piv}}(q) = 1/(3\,\operatorname{Tr}(\rho_K^2))$ and the Plancherel trace $\tau_0$ gives $(1 + 2q^2 + 2q^4)/3$.
+
+The passage from the $K_0$-valued mass to a scalar is therefore the choice of a state, and the two states used for mass and for the colour slot are distinct even at $q = 1$ (item 5).

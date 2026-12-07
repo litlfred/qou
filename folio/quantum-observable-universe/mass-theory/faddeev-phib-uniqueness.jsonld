@@ -13,6 +13,9 @@
   "label": "prop:faddeev-phib-uniqueness",
   "kind": "proposition",
   "title": "Uniqueness of the modular-double $\\Phi_b$: strip growth pins the quantum dilogarithm up to scale",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-faddeev-phib-uniqueness"
+  ],
   "cites": [
     "references/faddeev1995",
     "references/faddeev1994",
@@ -26,7 +29,7 @@
     "rigidity",
     "uniqueness"
   ],
-  "leanRef": "qou:QOU.QBeta.PhiBProdUniquenessMeromorphic.phiBProd_uniqueUpToScalar_of_meromorphic",
+  "leanRef": "qou:QOU.Transcendental.Nuclear.PhiBProdUniquenessMeromorphic.phiBProd_uniqueUpToScalar_of_meromorphic",
   "text": "faddeev-phib-uniqueness.md",
   "provenance": "authored"
 }

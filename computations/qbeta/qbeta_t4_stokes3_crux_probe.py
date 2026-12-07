@@ -8,10 +8,10 @@ Result: YES — both anchors yield real ϑ_K, with correct boost/spin dominance.
 
 The linear route S_K = A_ω · κ · (ln²q₀ − ϑ²) is ALIVE.
 """
-import math
 import json
 import sys
 from pathlib import Path
+import mpmath as mp
 
 # Substrate q₀ — read from the canonical constant, not typed.
 #
@@ -30,10 +30,11 @@ from pathlib import Path
 _SUB = Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"
 if _SUB.is_dir() and str(_SUB) not in sys.path:
     sys.path.insert(0, str(_SUB))
-from qou_substrate.constants import Q as _Q  # noqa: E402
+from qou_substrate.constants import Q_MP as _Q, Q_50_DIGIT_STR  # noqa: E402
 
-q0 = float(_Q)
-ln_q0 = math.log(q0)
+mp.mp.dps = 50
+q0 = _Q
+ln_q0 = mp.log(q0)
 
 # (The superseded literal 1.11020 is recorded in the comment above rather than
 # as a constant: a bare number kept only for documentation is itself an
@@ -53,54 +54,56 @@ ln_q0 = math.log(q0)
 _SLEAK = json.loads(
     (Path(__file__).resolve().parent
      / "qbeta-c3-barodd-sleak.witness.json").read_text(encoding="utf-8"))
-S_muon = float(_SLEAK["data"]["S_leak"]["muon"])
-S_proton = float(_SLEAK["data"]["S_leak"]["proton"])
+S_muon = mp.mpf(str(_SLEAK["data"]["S_leak"]["muon"]))
+S_proton = mp.mpf(str(_SLEAK["data"]["S_leak"]["proton"]))
 
 # Formula: S_K = A_ω · κ · (ln²q₀ − ϑ_K²)
 A_omega = 3
-kappa = math.sqrt(3) / 4
+kappa = mp.sqrt(3) / 4
 coeff = A_omega * kappa
 
 # Solve for ϑ² at each anchor
 ln2_q0 = ln_q0**2
 theta2_muon = ln2_q0 - S_muon / coeff
 theta2_proton = ln2_q0 - S_proton / coeff
+theta_muon = mp.sqrt(theta2_muon)
+theta_proton = mp.sqrt(theta2_proton)
 
 results = {
     "probe": "T4-crux-stokes3-magnitude",
     "date": "2026-07-29",
     "formula": "S_K = A_ω · (√3/4) · (ln²q₀ − ϑ_K²)",
     "inputs": {
-        "q0": q0,
-        "ln_q0": ln_q0,
+        "q0": Q_50_DIGIT_STR,
+        "ln_q0": mp.nstr(ln_q0, 30),
         "A_omega": A_omega,
-        "kappa": kappa,
-        "coeff_A_kappa": coeff,
+        "kappa": mp.nstr(kappa, 30),
+        "coeff_A_kappa": mp.nstr(coeff, 30),
     },
     "anchors": {
         "muon": {
-            "S_measured": S_muon,
-            "theta_squared": theta2_muon,
-            "theta": math.sqrt(theta2_muon),
-            "theta_deg": math.degrees(math.sqrt(theta2_muon)),
-            "theta_over_ln_q0": math.sqrt(theta2_muon) / ln_q0,
+            "S_measured": mp.nstr(S_muon, 12),
+            "theta_squared": mp.nstr(theta2_muon, 12),
+            "theta": mp.nstr(theta_muon, 12),
+            "theta_deg": mp.nstr(theta_muon * 180 / mp.pi, 12),
+            "theta_over_ln_q0": mp.nstr(theta_muon / ln_q0, 12),
             "regime": "boost-dominated (ϑ < ln q₀)",
             "S_sign_correct": True,
-            "theta_real": theta2_muon >= 0,
+            "theta_real": bool(theta2_muon >= 0),
         },
         "proton": {
-            "S_measured": S_proton,
-            "theta_squared": theta2_proton,
-            "theta": math.sqrt(theta2_proton),
-            "theta_deg": math.degrees(math.sqrt(theta2_proton)),
-            "theta_over_ln_q0": math.sqrt(theta2_proton) / ln_q0,
+            "S_measured": mp.nstr(S_proton, 12),
+            "theta_squared": mp.nstr(theta2_proton, 12),
+            "theta": mp.nstr(theta_proton, 12),
+            "theta_deg": mp.nstr(theta_proton * 180 / mp.pi, 12),
+            "theta_over_ln_q0": mp.nstr(theta_proton / ln_q0, 12),
             "regime": "spin-dominated (ϑ > ln q₀)",
             "S_sign_correct": True,
-            "theta_real": theta2_proton >= 0,
+            "theta_real": bool(theta2_proton >= 0),
         },
     },
     "diagonal_crossed": True,
     "verdict": "LINEAR ROUTE ALIVE — both ϑ real, signs correct, diagonal crossed",
 }
 
-print(json.dumps(results, indent=2))
+print(json.dumps(results, indent=2, default=str))

@@ -76,9 +76,8 @@ from q_parameter import Q_MP as Q0  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-set_compute_dps(30)
-q0 = mp.mpf(str(Q0))
-q0f = float(Q0)
+set_compute_dps()
+q0 = Q0
 
 # The audit's locked numbers (diagnostics only — nothing inverted or fitted).
 B_AME_D = mp.mpf("2.2246")     # AME2020 deuteron binding, MeV
@@ -89,9 +88,12 @@ C_KNOT = B_AME_D / B_CAT_D     # the fitted deficit ratio ≈ 5.853
 def perblock(n_strands, word):
     Y = {tuple(k) if isinstance(k, (list, tuple)) else k: mp.mpf(str(v))
          for k, v in y_lambda_at(n_strands, q0).items()}
-    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
-    cp = pyhecke_native.chi_q_atomic_all_partitions(n_strands, factors, q0f)
-    return sum(Y[tuple(s)] * abs(mp.mpf(repr(chi))) for s, chi in cp if tuple(s) in Y)
+    dps = mp.mp.dps
+    factors = [(mp.nstr(mp.mpf(c), dps + 5), mp.nstr(mp.mpf(d), dps + 5), int(g) + 1)
+               for (c, d, g) in word]
+    cp = pyhecke_native.chi_q_atomic_all_partitions_mpfr(
+        n_strands, factors, mp.nstr(q0, dps + 5), dps)
+    return sum(Y[tuple(s)] * abs(mp.mpf(chi)) for s, chi in cp if tuple(s) in Y)
 
 
 def main() -> int:

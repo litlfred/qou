@@ -20,13 +20,13 @@
   "tags": [
     "groebner-basis"
   ],
-  "leanRef": "ugb:UGB.GrobnerShirshov.IsGrobnerShirshovBasis",
+  "leanRef": "ugb:UGB.UnitalGroebner.Defs.IsGroebnerBasis",
   "text": "groebner-basis.md",
   "leanSource": "groebner-basis.lean",
   "meta": {
     "paperNumber": "5.1",
     "paperLocation": "§2, p. 5",
-    "formalStatus": "related-different-statement"
+    "formalStatus": "states-definition"
   },
   "provenance": "authored"
 }

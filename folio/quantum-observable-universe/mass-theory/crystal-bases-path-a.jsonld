@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Crystal bases: GS-reduction-free pole-order verification of $\\mathrm{shift}_{\\mathrm{NF}}(\\beta_K) = 18Z + 21N + 1$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity",
-    "papers/quantum-observable-universe/blocks/prop-crystal-isospin-degeneracy"
+    "papers/quantum-observable-universe/blocks/conj-per-nucleon-shift-additive-linearity",
+    "papers/quantum-observable-universe/blocks/conj-crystal-isospin-degeneracy"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-per-nucleon-shift-additive-linearity",
   "cites": [
     "references/kashiwara1991",
     "references/lecouvey2007",

@@ -625,7 +625,7 @@ def main() -> int:
             w_un = hk_p_125.eval_W_lambda(lam_b)
             z_4 = hk_p_125.eval_Z4(3 * A_b)
             p_4 = w_un / z_4
-            ec_b = mp.mpf(str(coulomb_energy_mev(Z_b, A_b)))
+            ec_b = mp.mpf(str(coulomb_energy_mev(Z_b, A_b, cell="one")))
             b_ame_b = ame_by_za[(Z_b, A_b)]
             b_unnorm_ec = -E0_0 * mp.log(w_un) - ec_b
             b_norm4_ec = -E0_inf * mp.log(p_4) - ec_b
@@ -685,7 +685,7 @@ def main() -> int:
             lam_i = ground_state_su4_partition_fast(Z_i, N_i)
             w_un = hk_p_125.eval_W_lambda(lam_i)
             p_4 = w_un / hk_p_125.eval_Z4(3 * A_i)
-            ec_i = mp.mpf(str(coulomb_energy_mev(Z_i, A_i)))
+            ec_i = mp.mpf(str(coulomb_energy_mev(Z_i, A_i, cell="one")))
 
             b_m0 = -E0_0 * mp.log(w_un) - ec_i
             b_m1 = -E0_inf * mp.log(p_4) - ec_i

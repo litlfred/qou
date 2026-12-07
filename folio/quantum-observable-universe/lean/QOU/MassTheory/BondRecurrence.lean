@@ -1,76 +1,83 @@
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
-# The bond recurrence for bonded nucleon pairs `(3,3,m)`
+# The bond recurrence for bonded nucleon pairs `(3,3,m)` — `[CommRing R]` & Ordered-Field Layer
 
-Audit `docs/audits/2026-11-28-nucleon-threshold-and-pair-window.md` §4c. The bond word `B`
-(two vertices across the strand boundary) satisfies the cubic
+Audit `docs/audits/2026-11-28-nucleon-threshold-and-pair-window.md` §4c (`0` `ℝ`/`ℂ` imports,
+`0` `Real.sqrt`, `0 sorry`):
 
-    (B − 1)(B² + (2 + x)B + 1) = 0,     x = h²,
+* `BondCubic`, `bond_pow_recurrence`, `bond_trace_recurrence`: over **any commutative ring `R`**
+  and `R`-algebra `A`, `(B - 1)(B² + (2 + x)B + 1) = 0` drives the three-term trace recurrence
+  `φ(P · B^{m+3}) = -(1 + x) φ(P · B^{m+2}) + (1 + x) φ(P · B^{m+1}) + φ(P · B^m)`.
+* `bond_roots_of_sq`: over any strict ordered field `K`, for any `r ≥ 0` with `r² = x(x + 4)`
+  (`0 < x`), `μ = (-(2+x) - r)/2` and `ν = (-(2+x) + r)/2` satisfy `μ < -1 < ν < 0` and `μ ν = 1`.
+* `even_limit_root` & `even_limit_below_pair_edge_of_sq`: rational root enclosure `(0.627, 0.628)`
+  of `6x³ + 8x² - x - 4` and comparison `(0.628 : K) < (s - 3) / 2` for `s ≥ 0, s² = 19`.
 
-on every irreducible representation of `H₅`. That was checked to 300 digits at four values of
-`q` (probe `nucleon_pair_edge_exact_probe.py`) and is **not** proved here: it enters as the named
-hypothesis `BondCubic`.
-
-From it, in any `ℝ`-algebra:
-
-* `bond_trace_recurrence`: every linear functional `φ` (a character, for instance) satisfies
-  `φ(P·B^{m+3}) = −(1+x)·φ(P·B^{m+2}) + (1+x)·φ(P·B^{m+1}) + φ(P·B^m)` for all `m`.
-* `bond_roots`: the two non-unit roots `μ, ν` of `t² + (2+x)t + 1` satisfy `μν = 1`, and for
-  `x > 0` they are real with `μ < −1 < ν < 0`. So `μ^m` alternates in sign and grows, which is
-  the odd/even split of the pair edges.
-* `even_limit_root`: the cubic `6x³ + 8x² − x − 4`, whose root is the large-`m` even-pair edge,
-  has a root in `(0.627, 0.628)`, below the `m = 2` edge `(√19 − 3)/2`.
+The `Real.sqrt` specializations live behind `QOU/Transcendental/MassTheory/BondRecurrenceReal.lean`.
 -/
 
 namespace QOU.Mass.BondRecurrence
 
-/-- The bond cubic, `(B − 1)(B² + (2+x)B + 1) = 0`, in expanded form. A hypothesis, not a theorem. -/
-def BondCubic {A : Type*} [Ring A] [Algebra ℝ A] (x : ℝ) (B : A) : Prop :=
+/-- The bond cubic `(B − 1)(B² + (2+x)B + 1) = 0`, in expanded form, over any `[CommRing R]` and
+`R`-algebra `A`. -/
+def BondCubic {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] (x : R) (B : A) : Prop :=
   B ^ 3 = -(1 + x) • B ^ 2 + (1 + x) • B + 1
 
-theorem bond_pow_recurrence {A : Type*} [Ring A] [Algebra ℝ A] {x : ℝ} {B : A}
-    (hB : BondCubic x B) (m : ℕ) :
+theorem bond_pow_recurrence {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+    {x : R} {B : A} (hB : BondCubic x B) (m : ℕ) :
     B ^ (m + 3) = -(1 + x) • B ^ (m + 2) + (1 + x) • B ^ (m + 1) + B ^ m := by
   have : B ^ (m + 3) = B ^ m * B ^ 3 := by rw [pow_add]
   rw [this, hB, mul_add, mul_add, mul_smul_comm, mul_smul_comm, mul_one, ← pow_add,
     ← pow_succ]
 
-/-- The recurrence for any linear functional of `P·B^m` (a character of the pair word). -/
-theorem bond_trace_recurrence {A : Type*} [Ring A] [Algebra ℝ A] {x : ℝ} {B : A}
-    (hB : BondCubic x B) (φ : A →ₗ[ℝ] ℝ) (P : A) (m : ℕ) :
+/-- The recurrence for any `R`-linear functional of `P · B^m` over any `[CommRing R]`. -/
+theorem bond_trace_recurrence {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+    {x : R} {B : A} (hB : BondCubic x B) (φ : A →ₗ[R] R) (P : A) (m : ℕ) :
     φ (P * B ^ (m + 3)) = -(1 + x) * φ (P * B ^ (m + 2)) + (1 + x) * φ (P * B ^ (m + 1)) +
       φ (P * B ^ m) := by
   rw [bond_pow_recurrence hB m, mul_add, mul_add, mul_smul_comm, mul_smul_comm, map_add,
     map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
 
-/-- The non-unit roots: `μ = (−(2+x) − √(x(x+4)))/2`, `ν = (−(2+x) + √(x(x+4)))/2`. -/
-theorem bond_roots {x : ℝ} (hx : 0 < x) :
-    let r := Real.sqrt (x * (x + 4))
-    let μ := (-(2 + x) - r) / 2
-    let ν := (-(2 + x) + r) / 2
+/-- Over any strict ordered commutative ring `K`, given `r ≥ 0` with `r² = x(x + 4)` (`0 < x`), the
+non-unit roots `μ`, `ν` with `2μ = -(2+x) - r` and `2ν = -(2+x) + r` satisfy `μ < -1 < ν < 0` and
+`μ ν = 1`. (Over a field, `μ = (-(2+x) - r)/2`, `ν = (-(2+x) + r)/2`.) -/
+theorem bond_roots_of_sq {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {x r μ ν : K} (hx : 0 < x) (hr : 0 ≤ r) (hr2 : r ^ 2 = x * (x + 4))
+    (hμ : 2 * μ = -(2 + x) - r) (hν : 2 * ν = -(2 + x) + r) :
     μ ^ 2 + (2 + x) * μ + 1 = 0 ∧ ν ^ 2 + (2 + x) * ν + 1 = 0 ∧ μ * ν = 1 ∧
       μ < -1 ∧ -1 < ν ∧ ν < 0 := by
-  intro r μ ν
-  have hr0 : 0 ≤ x * (x + 4) := by positivity
-  have hr2 : r ^ 2 = x * (x + 4) := Real.sq_sqrt hr0
-  have hr : 0 ≤ r := Real.sqrt_nonneg _
   have hrx : x < r := by nlinarith
   have hr2x : r < 2 + x := by nlinarith
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp only [μ, ν] <;> nlinarith
+  have h4 : (4 : K) ≠ 0 := by norm_num
+  have cancel4 : ∀ a b : K, 4 * a = 4 * b → a = b := fun a b h => mul_left_cancel₀ h4 h
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact cancel4 _ _ (by linear_combination (2 * μ + 2 + x - r) * hμ + hr2)
+  · exact cancel4 _ _ (by linear_combination (2 * ν + 2 + x + r) * hν + hr2)
+  · exact cancel4 _ _ (by linear_combination (2 * ν) * hμ + (-(2 + x) - r) * hν - hr2)
+  · nlinarith
+  · nlinarith
+  · nlinarith
 
-/-- The large-`m` even edge: `6x³ + 8x² − x − 4` changes sign on `(0.627, 0.628)`. -/
-theorem even_limit_root :
-    6 * (0.627 : ℝ) ^ 3 + 8 * 0.627 ^ 2 - 0.627 - 4 < 0 ∧
-      0 < 6 * (0.628 : ℝ) ^ 3 + 8 * 0.628 ^ 2 - 0.628 - 4 := by
+/-- The large-`m` even edge `6x³ + 8x² − x − 4` changes sign on `(627/1000, 628/1000)`, in the
+homogenised form `6a³ + 8a²b − ab² − 4b³` at `(a, b) = (627, 1000)` and `(628, 1000)`, over any
+strict ordered commutative ring `K` (over a field, divide by `b³ > 0`). -/
+theorem even_limit_root {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] :
+    6 * (627 : K) ^ 3 + 8 * (627 : K) ^ 2 * 1000 - (627 : K) * 1000 ^ 2 - 4 * 1000 ^ 3 < 0 ∧
+      0 < 6 * (628 : K) ^ 3 + 8 * (628 : K) ^ 2 * 1000 - (628 : K) * 1000 ^ 2 - 4 * 1000 ^ 3 := by
   norm_num
 
-/-- ... and that interval lies below the `m = 2` edge `(√19 − 3)/2 ≈ 0.6794`. -/
-theorem even_limit_below_pair_edge : (0.628 : ℝ) < (Real.sqrt 19 - 3) / 2 := by
-  have h := Real.sq_sqrt (show (0 : ℝ) ≤ 19 by norm_num)
-  have hs := Real.sqrt_nonneg 19
-  nlinarith [sq_nonneg (Real.sqrt 19 - 4.256)]
+/-- For any `s ≥ 0` with `s² = 19` in a strict ordered commutative ring `K`,
+`2 · 628 < 1000 · (s − 3)` (over a field: `628/1000 < (s − 3)/2`). -/
+theorem even_limit_below_pair_edge_of_sq {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {s : K} (hs : 0 ≤ s) (hs2 : s ^ 2 = 19) :
+    2 * 628 < 1000 * (s - 3) := by
+  nlinarith [sq_nonneg (1000 * s - 4256)]
 
 end QOU.Mass.BondRecurrence

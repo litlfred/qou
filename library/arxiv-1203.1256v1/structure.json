@@ -1,0 +1,2106 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1203.1256v1",
+ "source": {
+  "file": "arxiv-1203.1256v1.pdf",
+  "sha256": "12517b72c995e96b7e6830a51de25126735cf50672b5b78a16afd80050ff9ec4",
+  "bytes": 1595658,
+  "pages": 68,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T17:44:26Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1203.1256",
+   "version": "1",
+   "primary_class": "math.PR",
+   "stamp_date": "6 Mar 2012"
+  },
+  "doi": null,
+  "title": "The Laplacian on planar graphs and graphs on surfaces R. Kenyon \u2217",
+  "authors_raw": null,
+  "title_lines": [
+   "The Laplacian on planar graphs and graphs on",
+   "surfaces",
+   "R. Kenyon \u2217"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "GPL Ghostscript 10.01.2",
+   "CreationDate": "D:20241127003116-05'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "The Laplacian on planar graphs and graphs on surfaces R. Kenyon \u2217",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "The Laplacian on planar graphs and graphs on surfaces R. Kenyon \u2217",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 3,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Background",
+   "page": 4,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Electrical Impedance Tomography",
+   "page": 4,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Spanning trees",
+   "page": 4,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Characteristic polynomials",
+   "page": 5,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Networks",
+   "page": 7,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Laplacian",
+   "page": 7,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "The Laplacian with boundary",
+   "page": 8,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "The Dirichlet problem",
+   "page": 8,
+   "source": "outline",
+   "number": "3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "The Dirichlet problem and the response matrix",
+   "page": 9,
+   "source": "outline",
+   "number": "3.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Example",
+   "page": 10,
+   "source": "outline",
+   "number": "3.4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Electrical interpretation",
+   "page": 11,
+   "source": "outline",
+   "number": "3.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Circular planar networks",
+   "page": 12,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Conjugate harmonic function",
+   "page": 12,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Characterization of response matrices",
+   "page": 13,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Groves",
+   "page": 14,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Spanning trees",
+   "page": 14,
+   "source": "outline",
+   "number": "4.3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Groves from minors of L",
+   "page": 16,
+   "source": "outline",
+   "number": "4.3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Other groves",
+   "page": 20,
+   "source": "outline",
+   "number": "4.3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Minimality and electrical equivalence",
+   "page": 22,
+   "source": "outline",
+   "number": "4.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "22"
+  },
+  {
+   "level": 3,
+   "title": "Medial graph",
+   "page": 22,
+   "source": "outline",
+   "number": "4.4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "22"
+  },
+  {
+   "level": 3,
+   "title": "Minimality and electrical transformations",
+   "page": 24,
+   "source": "outline",
+   "number": "4.4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "24"
+  },
+  {
+   "level": 3,
+   "title": "Topological equivalence",
+   "page": 25,
+   "source": "outline",
+   "number": "4.4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "25"
+  },
+  {
+   "level": 3,
+   "title": "Well-connected and non-well-connected networks",
+   "page": 26,
+   "source": "outline",
+   "number": "4.4.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "26"
+  },
+  {
+   "level": 3,
+   "title": "Electrical equivalence",
+   "page": 27,
+   "source": "outline",
+   "number": "4.4.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "27"
+  },
+  {
+   "level": 2,
+   "title": "Reconstruction and the space of networks",
+   "page": 29,
+   "source": "outline",
+   "number": "4.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "29"
+  },
+  {
+   "level": 3,
+   "title": "Algorithm",
+   "page": 29,
+   "source": "outline",
+   "number": "4.5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "29"
+  },
+  {
+   "level": 3,
+   "title": "Partial order on networks",
+   "page": 30,
+   "source": "outline",
+   "number": "4.5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "30"
+  },
+  {
+   "level": 3,
+   "title": "Minimal sets of inequalities",
+   "page": 32,
+   "source": "outline",
+   "number": "4.5.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "32"
+  },
+  {
+   "level": 2,
+   "title": "The Jacobian",
+   "page": 37,
+   "source": "outline",
+   "number": "4.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "37"
+  },
+  {
+   "level": 1,
+   "title": "Networks on surfaces with nontrivial topology",
+   "page": 38,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "38"
+  },
+  {
+   "level": 2,
+   "title": "Vector bundle Laplacian",
+   "page": 39,
+   "source": "outline",
+   "number": "5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "39"
+  },
+  {
+   "level": 3,
+   "title": "Vector bundles and connections",
+   "page": 39,
+   "source": "outline",
+   "number": "5.1.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "39"
+  },
+  {
+   "level": 3,
+   "title": "Flat connections",
+   "page": 40,
+   "source": "outline",
+   "number": "5.1.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "40"
+  },
+  {
+   "level": 3,
+   "title": "The Laplacian",
+   "page": 40,
+   "source": "outline",
+   "number": "5.1.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "40"
+  },
+  {
+   "level": 3,
+   "title": "Edge bundle",
+   "page": 41,
+   "source": "outline",
+   "number": "5.1.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "41"
+  },
+  {
+   "level": 2,
+   "title": "Minimal networks",
+   "page": 42,
+   "source": "outline",
+   "number": "5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "42"
+  },
+  {
+   "level": 2,
+   "title": "Cycle-rooted spanning forests",
+   "page": 44,
+   "source": "outline",
+   "number": "5.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "44"
+  },
+  {
+   "level": 3,
+   "title": "Unitary connections and measures",
+   "page": 47,
+   "source": "outline",
+   "number": "5.3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "47"
+  },
+  {
+   "level": 2,
+   "title": "Cycle-rooted groves",
+   "page": 47,
+   "source": "outline",
+   "number": "5.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "47"
+  },
+  {
+   "level": 1,
+   "title": "Annular networks",
+   "page": 48,
+   "source": "outline",
+   "number": "6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "48"
+  },
+  {
+   "level": 2,
+   "title": "Laplacian determinant",
+   "page": 48,
+   "source": "outline",
+   "number": "6.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "48"
+  },
+  {
+   "level": 2,
+   "title": "Cylinder example",
+   "page": 52,
+   "source": "outline",
+   "number": "6.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "52"
+  },
+  {
+   "level": 2,
+   "title": "The response matrix",
+   "page": 53,
+   "source": "outline",
+   "number": "6.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "53"
+  },
+  {
+   "level": 2,
+   "title": "Minimality and reconstruction",
+   "page": 56,
+   "source": "outline",
+   "number": "6.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "56"
+  },
+  {
+   "level": 3,
+   "title": "Minimal networks on the annulus: landscapes",
+   "page": 56,
+   "source": "outline",
+   "number": "6.4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "56"
+  },
+  {
+   "level": 3,
+   "title": "Reconstruction",
+   "page": 57,
+   "source": "outline",
+   "number": "6.4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "57"
+  },
+  {
+   "level": 1,
+   "title": "Periodic networks and networks on the torus",
+   "page": 58,
+   "source": "outline",
+   "number": "7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "58"
+  },
+  {
+   "level": 2,
+   "title": "The spectral curve of",
+   "page": 59,
+   "source": "outline",
+   "number": "7.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "59"
+  },
+  {
+   "level": 2,
+   "title": "UST on the plane",
+   "page": 61,
+   "source": "outline",
+   "number": "7.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "61"
+  },
+  {
+   "level": 2,
+   "title": "Medial strands and minimality",
+   "page": 62,
+   "source": "outline",
+   "number": "7.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "62"
+  },
+  {
+   "level": 2,
+   "title": "Harnack curves and characterization of spectral curves",
+   "page": 63,
+   "source": "outline",
+   "number": "7.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "63"
+  },
+  {
+   "level": 1,
+   "title": "Other surfaces",
+   "page": 64,
+   "source": "outline",
+   "number": "8",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "64"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "The \u2018Y\u2019 network",
+   "page": 11,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "A grove of type 12",
+   "page": 16,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "The medial graph (dotted) for a 4-node network (solid)",
+   "page": 23,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "A network (solid) with a strand (dashed) and an equilibrium potential and dual which are zero on one side. In this example all conductances are 1",
+   "page": 24,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "24"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "They consist of: 1. Removing a \u201cdead branch\u201d (remove a non-node vertex of degree 1 and the edge connecting it to the rest of the graph) or a self-loop",
+   "page": 24,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "24"
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "The standard networks \u0393k for k = 2, . . . , 6. These are wellconnected",
+   "page": 27,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "27"
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "Some (almost) circularly symmetric well-connected graphs",
+   "page": 27,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "27"
+  },
+  {
+   "kind": "figure",
+   "number": "8",
+   "title": "A di\ufb00erent family of well-connected graphs for even n",
+   "page": 28,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "9",
+   "title": "When a conductance e goes to zero, comb strands left and down (left \ufb01gure); then resolve strand crossings between b and e (right \ufb01gure)",
+   "page": 31,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "10",
+   "title": "The partial order on circular planar networks with three nodes. Only the medial graphs are shown",
+   "page": 32,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "32"
+  },
+  {
+   "kind": "figure",
+   "number": "11",
+   "title": "The 21 central minors for a well-connected network on 7 nodes",
+   "page": 34,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "12",
+   "title": "The 15 central minors for a well-connected network on 6 nodes",
+   "page": 34,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "13",
+   "title": "Combing a river with three strands",
+   "page": 44,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "44"
+  },
+  {
+   "kind": "figure",
+   "number": "14",
+   "title": "A CRSF on a square grid",
+   "page": 45,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "15",
+   "title": "Every graph on an annulus can be minimized to a string of loops. Let a1, . . . , an",
+   "page": 49,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "16",
+   "title": "Intermediate stage in minimization of network on an annulus. (Medial strands dashed/red)",
+   "page": 50,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "17",
+   "title": "Passing from the intermediate stage to the string of loops: (1) From the network in Figure 16, use Delta-Y moves on the upper row of (1)-(2) Flatten the degree-2 vertices on the upper row and use",
+   "page": 51,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "18",
+   "title": "The probabilities of 1, 2, . . . , 6 cycles in a uniform random essential CRSF on a large annulus, as a function of the modulus \u03c4",
+   "page": 54,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "19",
+   "title": "The parallel transport on an annulus can be supported on a zipper",
+   "page": 56,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "56"
+  },
+  {
+   "kind": "figure",
+   "number": "20",
+   "title": "A landscape: the general form of a minimal network on an annulus (we show only the medial graph, and on the universal cover of the annulus)",
+   "page": 57,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "57"
+  },
+  {
+   "kind": "figure",
+   "number": "21",
+   "title": "Bow falls, Ban\ufb00",
+   "page": 57,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "57"
+  },
+  {
+   "kind": "figure",
+   "number": "22",
+   "title": "The \u201cgrid\u201d network on an annulus",
+   "page": 58,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "58"
+  },
+  {
+   "kind": "figure",
+   "number": "23",
+   "title": "The 2 tance 1 except for the one indicated which has conductance 3",
+   "page": 59,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "59"
+  },
+  {
+   "kind": "figure",
+   "number": "24",
+   "title": "The amoeba (shaded) of the curve of Figure 23 above. The boundary of the amoeba is the real locus of P = 0; a model of P = 0 can be obtained by gluing two copies of the shaded region together along their common boundary",
+   "page": 64,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "64"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 17,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 18,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 19,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 20,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 21,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "27",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 29,
+   "label": "29",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "30",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 32,
+   "label": "32",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 34,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 35,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 36,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 37,
+   "label": "37",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 38,
+   "label": "38",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": "39",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 40,
+   "label": "40",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 41,
+   "label": "41",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": "42",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 43,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 44,
+   "label": "44",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 45,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 46,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 47,
+   "label": "47",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 48,
+   "label": "48",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 49,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 50,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 51,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 52,
+   "label": "52",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 53,
+   "label": "53",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 54,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 55,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 56,
+   "label": "56",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 57,
+   "label": "57",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 58,
+   "label": "58",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 59,
+   "label": "59",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 60,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 61,
+   "label": "61",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 62,
+   "label": "62",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 63,
+   "label": "63",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 64,
+   "label": "64",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 65,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 66,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 67,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 68,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 3,
+   "n_chars": 3601,
+   "n_words": 1158,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 4,
+   "n_chars": 1904,
+   "n_words": 336,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-2-background",
+   "number": "2",
+   "title": "Background",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-21-electrical-impedance-tomography",
+   "number": "2.1",
+   "title": "Electrical Impedance Tomography",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 1273,
+   "n_words": 221,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-003-22-spanning-trees",
+   "number": "2.2",
+   "title": "Spanning trees",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 5,
+   "n_chars": 2405,
+   "n_words": 432,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-004-23-characteristic-polynomials",
+   "number": "2.3",
+   "title": "Characteristic polynomials",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 7,
+   "n_chars": 3059,
+   "n_words": 560,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-005-3-networks",
+   "number": "3",
+   "title": "Networks",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 7,
+   "n_chars": 430,
+   "n_words": 79,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-006-31-laplacian",
+   "number": "3.1",
+   "title": "Laplacian",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 1505,
+   "n_words": 308,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-007-32-the-laplacian-with-boundary",
+   "number": "3.2",
+   "title": "The Laplacian with boundary",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 363,
+   "n_words": 85,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-008-33-the-dirichlet-problem",
+   "number": "3.3",
+   "title": "The Dirichlet problem",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 1838,
+   "n_words": 359,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-009-34-the-dirichlet-problem-and-the-response-matrix",
+   "number": "3.4",
+   "title": "The Dirichlet problem and the response matrix",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 10,
+   "n_chars": 1687,
+   "n_words": 365,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-010-341-example",
+   "number": "3.4.1",
+   "title": "Example",
+   "level": 3,
+   "page_start": 10,
+   "page_end": 11,
+   "n_chars": 539,
+   "n_words": 128,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-011-35-electrical-interpretation",
+   "number": "3.5",
+   "title": "Electrical interpretation",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 12,
+   "n_chars": 1385,
+   "n_words": 260,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-012-4-circular-planar-networks",
+   "number": "4",
+   "title": "Circular planar networks",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 12,
+   "n_chars": 889,
+   "n_words": 171,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-013-41-conjugate-harmonic-function",
+   "number": "4.1",
+   "title": "Conjugate harmonic function",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 1281,
+   "n_words": 245,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-014-42-characterization-of-response-matrices",
+   "number": "4.2",
+   "title": "Characterization of response matrices",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 14,
+   "n_chars": 2023,
+   "n_words": 384,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-015-43-groves",
+   "number": "4.3",
+   "title": "Groves",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 14,
+   "n_chars": 565,
+   "n_words": 93,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-016-431-spanning-trees",
+   "number": "4.3.1",
+   "title": "Spanning trees",
+   "level": 3,
+   "page_start": 14,
+   "page_end": 16,
+   "n_chars": 3637,
+   "n_words": 721,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-017-432-groves-from-minors-of-l",
+   "number": "4.3.2",
+   "title": "Groves from minors of L",
+   "level": 3,
+   "page_start": 16,
+   "page_end": 20,
+   "n_chars": 6748,
+   "n_words": 1414,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-018-433-other-groves",
+   "number": "4.3.3",
+   "title": "Other groves",
+   "level": 3,
+   "page_start": 20,
+   "page_end": 22,
+   "n_chars": 3589,
+   "n_words": 785,
+   "label_start": null,
+   "label_end": "22"
+  },
+  {
+   "id": "sec-019-44-minimality-and-electrical-equivalence",
+   "number": "4.4",
+   "title": "Minimality and electrical equivalence",
+   "level": 2,
+   "page_start": 22,
+   "page_end": 22,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "22",
+   "label_end": "22"
+  },
+  {
+   "id": "sec-020-441-medial-graph",
+   "number": "4.4.1",
+   "title": "Medial graph",
+   "level": 3,
+   "page_start": 22,
+   "page_end": 24,
+   "n_chars": 2337,
+   "n_words": 460,
+   "label_start": "22",
+   "label_end": "24"
+  },
+  {
+   "id": "sec-021-442-minimality-and-electrical-transformations",
+   "number": "4.4.2",
+   "title": "Minimality and electrical transformations",
+   "level": 3,
+   "page_start": 24,
+   "page_end": 25,
+   "n_chars": 2176,
+   "n_words": 385,
+   "label_start": "24",
+   "label_end": "25"
+  },
+  {
+   "id": "sec-022-443-topological-equivalence",
+   "number": "4.4.3",
+   "title": "Topological equivalence",
+   "level": 3,
+   "page_start": 25,
+   "page_end": 26,
+   "n_chars": 2231,
+   "n_words": 405,
+   "label_start": "25",
+   "label_end": "26"
+  },
+  {
+   "id": "sec-023-444-well-connected-and-non-well-connected-networ",
+   "number": "4.4.4",
+   "title": "Well-connected and non-well-connected networks",
+   "level": 3,
+   "page_start": 26,
+   "page_end": 27,
+   "n_chars": 1435,
+   "n_words": 255,
+   "label_start": "26",
+   "label_end": "27"
+  },
+  {
+   "id": "sec-024-445-electrical-equivalence",
+   "number": "4.4.5",
+   "title": "Electrical equivalence",
+   "level": 3,
+   "page_start": 27,
+   "page_end": 29,
+   "n_chars": 1822,
+   "n_words": 314,
+   "label_start": "27",
+   "label_end": "29"
+  },
+  {
+   "id": "sec-025-45-reconstruction-and-the-space-of-networks",
+   "number": "4.5",
+   "title": "Reconstruction and the space of networks",
+   "level": 2,
+   "page_start": 29,
+   "page_end": 29,
+   "n_chars": 357,
+   "n_words": 58,
+   "label_start": "29",
+   "label_end": "29"
+  },
+  {
+   "id": "sec-026-451-algorithm",
+   "number": "4.5.1",
+   "title": "Algorithm",
+   "level": 3,
+   "page_start": 29,
+   "page_end": 30,
+   "n_chars": 1663,
+   "n_words": 309,
+   "label_start": "29",
+   "label_end": "30"
+  },
+  {
+   "id": "sec-027-452-partial-order-on-networks",
+   "number": "4.5.2",
+   "title": "Partial order on networks",
+   "level": 3,
+   "page_start": 30,
+   "page_end": 32,
+   "n_chars": 4140,
+   "n_words": 772,
+   "label_start": "30",
+   "label_end": "32"
+  },
+  {
+   "id": "sec-028-453-minimal-sets-of-inequalities",
+   "number": "4.5.3",
+   "title": "Minimal sets of inequalities",
+   "level": 3,
+   "page_start": 32,
+   "page_end": 37,
+   "n_chars": 6771,
+   "n_words": 1209,
+   "label_start": "32",
+   "label_end": "37"
+  },
+  {
+   "id": "sec-029-46-the-jacobian",
+   "number": "4.6",
+   "title": "The Jacobian",
+   "level": 2,
+   "page_start": 37,
+   "page_end": 38,
+   "n_chars": 1200,
+   "n_words": 243,
+   "label_start": "37",
+   "label_end": "38"
+  },
+  {
+   "id": "sec-030-5-networks-on-surfaces-with-nontrivial-topology",
+   "number": "5",
+   "title": "Networks on surfaces with nontrivial topology",
+   "level": 1,
+   "page_start": 38,
+   "page_end": 39,
+   "n_chars": 1467,
+   "n_words": 253,
+   "label_start": "38",
+   "label_end": "39"
+  },
+  {
+   "id": "sec-031-51-vector-bundle-laplacian",
+   "number": "5.1",
+   "title": "Vector bundle Laplacian",
+   "level": 2,
+   "page_start": 39,
+   "page_end": 39,
+   "n_chars": 802,
+   "n_words": 135,
+   "label_start": "39",
+   "label_end": "39"
+  },
+  {
+   "id": "sec-032-511-vector-bundles-and-connections",
+   "number": "5.1.1",
+   "title": "Vector bundles and connections",
+   "level": 3,
+   "page_start": 39,
+   "page_end": 40,
+   "n_chars": 1577,
+   "n_words": 314,
+   "label_start": "39",
+   "label_end": "40"
+  },
+  {
+   "id": "sec-033-512-flat-connections",
+   "number": "5.1.2",
+   "title": "Flat connections",
+   "level": 3,
+   "page_start": 40,
+   "page_end": 40,
+   "n_chars": 383,
+   "n_words": 72,
+   "label_start": "40",
+   "label_end": "40"
+  },
+  {
+   "id": "sec-034-513-the-laplacian",
+   "number": "5.1.3",
+   "title": "The Laplacian",
+   "level": 3,
+   "page_start": 40,
+   "page_end": 41,
+   "n_chars": 905,
+   "n_words": 183,
+   "label_start": "40",
+   "label_end": "41"
+  },
+  {
+   "id": "sec-035-514-edge-bundle",
+   "number": "5.1.4",
+   "title": "Edge bundle",
+   "level": 3,
+   "page_start": 41,
+   "page_end": 42,
+   "n_chars": 1863,
+   "n_words": 382,
+   "label_start": "41",
+   "label_end": "42"
+  },
+  {
+   "id": "sec-036-52-minimal-networks",
+   "number": "5.2",
+   "title": "Minimal networks",
+   "level": 2,
+   "page_start": 42,
+   "page_end": 44,
+   "n_chars": 4520,
+   "n_words": 839,
+   "label_start": "42",
+   "label_end": "44"
+  },
+  {
+   "id": "sec-037-53-cycle-rooted-spanning-forests",
+   "number": "5.3",
+   "title": "Cycle-rooted spanning forests",
+   "level": 2,
+   "page_start": 44,
+   "page_end": 47,
+   "n_chars": 3518,
+   "n_words": 713,
+   "label_start": "44",
+   "label_end": "47"
+  },
+  {
+   "id": "sec-038-531-unitary-connections-and-measures",
+   "number": "5.3.1",
+   "title": "Unitary connections and measures",
+   "level": 3,
+   "page_start": 47,
+   "page_end": 47,
+   "n_chars": 1410,
+   "n_words": 264,
+   "label_start": "47",
+   "label_end": "47"
+  },
+  {
+   "id": "sec-039-54-cycle-rooted-groves",
+   "number": "5.4",
+   "title": "Cycle-rooted groves",
+   "level": 2,
+   "page_start": 47,
+   "page_end": 48,
+   "n_chars": 395,
+   "n_words": 73,
+   "label_start": "47",
+   "label_end": "48"
+  },
+  {
+   "id": "sec-040-61-laplacian-determinant",
+   "number": "6.1",
+   "title": "Laplacian determinant",
+   "level": 2,
+   "page_start": 48,
+   "page_end": 48,
+   "n_chars": 281,
+   "n_words": 49,
+   "label_start": "48",
+   "label_end": "48"
+  },
+  {
+   "id": "sec-041-6-annular-networks",
+   "number": "6",
+   "title": "Annular networks",
+   "level": 1,
+   "page_start": 48,
+   "page_end": 52,
+   "n_chars": 4699,
+   "n_words": 923,
+   "label_start": "48",
+   "label_end": "52"
+  },
+  {
+   "id": "sec-042-62-cylinder-example",
+   "number": "6.2",
+   "title": "Cylinder example",
+   "level": 2,
+   "page_start": 52,
+   "page_end": 53,
+   "n_chars": 2064,
+   "n_words": 464,
+   "label_start": "52",
+   "label_end": "53"
+  },
+  {
+   "id": "sec-043-63-the-response-matrix",
+   "number": "6.3",
+   "title": "The response matrix",
+   "level": 2,
+   "page_start": 53,
+   "page_end": 56,
+   "n_chars": 4287,
+   "n_words": 866,
+   "label_start": "53",
+   "label_end": "56"
+  },
+  {
+   "id": "sec-044-64-minimality-and-reconstruction",
+   "number": "6.4",
+   "title": "Minimality and reconstruction",
+   "level": 2,
+   "page_start": 56,
+   "page_end": 56,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "56",
+   "label_end": "56"
+  },
+  {
+   "id": "sec-045-641-minimal-networks-on-the-annulus-landscapes",
+   "number": "6.4.1",
+   "title": "Minimal networks on the annulus: landscapes",
+   "level": 3,
+   "page_start": 56,
+   "page_end": 57,
+   "n_chars": 1290,
+   "n_words": 247,
+   "label_start": "56",
+   "label_end": "57"
+  },
+  {
+   "id": "sec-046-642-reconstruction",
+   "number": "6.4.2",
+   "title": "Reconstruction",
+   "level": 3,
+   "page_start": 57,
+   "page_end": 58,
+   "n_chars": 1231,
+   "n_words": 219,
+   "label_start": "57",
+   "label_end": "58"
+  },
+  {
+   "id": "sec-047-7-periodic-networks-and-networks-on-the-torus",
+   "number": "7",
+   "title": "Periodic networks and networks on the torus",
+   "level": 1,
+   "page_start": 58,
+   "page_end": 59,
+   "n_chars": 783,
+   "n_words": 149,
+   "label_start": "58",
+   "label_end": "59"
+  },
+  {
+   "id": "sec-048-71-the-spectral-curve-of",
+   "number": "7.1",
+   "title": "The spectral curve of",
+   "level": 2,
+   "page_start": 59,
+   "page_end": 61,
+   "n_chars": 2523,
+   "n_words": 576,
+   "label_start": "59",
+   "label_end": "61"
+  },
+  {
+   "id": "sec-049-72-ust-on-the-plane",
+   "number": "7.2",
+   "title": "UST on the plane",
+   "level": 2,
+   "page_start": 61,
+   "page_end": 62,
+   "n_chars": 1456,
+   "n_words": 299,
+   "label_start": "61",
+   "label_end": "62"
+  },
+  {
+   "id": "sec-050-73-medial-strands-and-minimality",
+   "number": "7.3",
+   "title": "Medial strands and minimality",
+   "level": 2,
+   "page_start": 62,
+   "page_end": 63,
+   "n_chars": 3016,
+   "n_words": 578,
+   "label_start": "62",
+   "label_end": "63"
+  },
+  {
+   "id": "sec-051-74-harnack-curves-and-characterization-of-spectr",
+   "number": "7.4",
+   "title": "Harnack curves and characterization of spectral curves",
+   "level": 2,
+   "page_start": 63,
+   "page_end": 64,
+   "n_chars": 1541,
+   "n_words": 300,
+   "label_start": "63",
+   "label_end": "64"
+  },
+  {
+   "id": "sec-052-8-other-surfaces",
+   "number": "8",
+   "title": "Other surfaces",
+   "level": 1,
+   "page_start": 64,
+   "page_end": 68,
+   "n_chars": 6072,
+   "n_words": 1015,
+   "label_start": "64",
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 53,
+  "toc_inferred_entries": 0,
+  "figure_entries": 24,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 0,
+    "items": []
+   },
+   "found_not_listed": {
+    "count": 23,
+    "items": [
+     "1 Introduction",
+     "2 Background",
+     "3 Networks",
+     "4 Circular planar networks",
+     "1 Introduction",
+     "2 Background",
+     "2.1 Electrical Impedance Tomography",
+     "2.2 Spanning trees",
+     "2.3 Characteristic polynomials",
+     "3 Networks",
+     "3.1 Laplacian",
+     "3.2 The Laplacian with boundary",
+     "3.3 The Dirichlet problem",
+     "3.4 The Dirichlet problem and the response matrix",
+     "3.4.1 Example",
+     "3.5 Electrical interpretation",
+     "4 Circular planar networks",
+     "4.1 Conjugate harmonic function",
+     "4.2 Characterization of response matrices",
+     "4.3 Groves",
+     "4.3.1 Spanning trees",
+     "4.3.2 Groves from minors of L",
+     "4.3.3 Other groves"
+    ]
+   },
+   "page_mismatch": {
+    "count": 0,
+    "items": []
+   }
+  },
+  "sections": 54,
+  "chars_total": 108936,
+  "furniture_lines_stripped": 0
+ }
+}

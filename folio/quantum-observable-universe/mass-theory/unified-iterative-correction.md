@@ -1,4 +1,4 @@
-*The unified iterative correction accumulates binding energy sequentially over the Young seminormal trace. For a partition $\lambda \vdash k$ write*
+The unified iterative correction accumulates binding energy sequentially over the Young seminormal trace. It is a definition, and its comparison with measured binding energies is recorded separately; the one mathematical fact it rests on, the minimality of the subtrahend, is shown below. For a partition $\lambda \vdash k$ write
 
 $$
   u_\lambda \;=\; \frac{w_\lambda}{d_\lambda} \;-\; \frac{1}{[k]_q!},
@@ -8,7 +8,7 @@ $$
   s_\ast \;=\; \frac{q_0 - 1}{q_0},
 $$
 
-*where $w_\lambda$ is the $q$-deformed Wedderburn weight, $d_\lambda = \dim V_\lambda$, and $\mu_\lambda = \sum_{\square \in \lambda} [c(\square)]_q\,[c(\square)+1]_q$ is the Jucys–Murphy $q$-Casimir eigenvalue on the $\lambda$-block, so that $\varrho_\lambda$ is the [$q$-resolvent](#def:q-resolvent) evaluated at the Planck-step Reeb frequency $s_\ast$. The per-partition contribution is*
+where $w_\lambda$ is the $q$-deformed Wedderburn weight, $d_\lambda = \dim V_\lambda$, and $\mu_\lambda = \sum_{\square \in \lambda} [c(\square)]_q\,[c(\square)+1]_q$ is the Jucys–Murphy $q$-Casimir eigenvalue on the $\lambda$-block, so that $\varrho_\lambda$ is the [$q$-resolvent](#def:q-resolvent) evaluated at the Planck-step Reeb frequency $s_\ast$. The per-partition contribution is
 
 $$
   B_\lambda(Z, N)
@@ -17,11 +17,19 @@ $$
           \ln d_\lambda \big),
 $$
 
-*and the total unified correction is the sum of $B_\lambda(Z, N)$ over every enumerated $\lambda$.*
+and the total unified correction is defined as the sum of $B_\lambda(Z, N)$ over every enumerated $\lambda$.
 
 Only multi-dimensional mixing partitions carry a non-zero $u_\lambda$: with $w_\lambda = \dim_q(\lambda)^2/[k]_q!$ and $q > 0$, one has $w_\lambda/d_\lambda \ge 1/[k]_q!$ for every $\lambda \vdash k$, with equality exactly when $d_\lambda = 1$, that is at $(k)$ and $(1^k)$. So $u_\lambda \ge 0$, and the subtrahend annihilates the two one-dimensional blocks at every level and nothing else.
 
-The formulation bypasses special-case branching entirely. Each atomic step computes an independent energy increment from the transition trace difference, and the increments telescope, so the per-partition total depends on the running product only through its final trace. The process extracts the binding increment via identical algebraic mechanisms across all values of $A$.
+The inequality holds because the quantum dimension $\dim_q(\lambda) = [k]_q!/\prod_{\square}[h(\square)]_q$ is a Laurent polynomial in $q$, invariant under $q \mapsto q^{-1}$, with non-negative integer coefficients summing to $d_\lambda$ (it counts the standard tableaux of shape $\lambda$ by a symmetric statistic). For $q > 0$, pairing $q^{e}$ with $q^{-e}$ and using $q^{e} + q^{-e} \ge 2$ gives $\dim_q(\lambda) \ge d_\lambda$, so
+
+$$
+  \frac{w_\lambda}{d_\lambda} = \frac{\dim_q(\lambda)^2}{d_\lambda\,[k]_q!} \;\ge\; \frac{d_\lambda}{[k]_q!} \;\ge\; \frac{1}{[k]_q!},
+$$
+
+with equality in the second step exactly when $d_\lambda = 1$, and then $\dim_q(\lambda) = 1$ gives equality in the first.
+
+The formulation has no special cases. Each atomic step computes an energy increment from the transition trace difference, and the increments telescope, so the per-partition total depends on the running product only through its final trace. The same algebraic step is used for every value of $A$.
 
 ## No sign selection on blocks
 
@@ -33,6 +41,6 @@ The [operator-selection programme](#prop:operator-selection-lp) is degenerate as
 
 Nor was the restriction a perturbation. Summing over all $\lambda$ instead gives a total larger by a factor of $1.93$ at $A = 2$ and $1.95$ at $A = 4$, evaluated at the production truncation $k_{\mathrm{exact}} = 11$; at $k_{\mathrm{exact}} = 4$ the same two factors are $4.60$ and $3.40$. The quantity is strongly truncation-dependent — the unrestricted $A = 2$ total spans a factor of $43$ across $k_{\mathrm{exact}} = 4 \ldots 11$ — so neither factor means anything quoted without its tier. The two readings coincide only when the excluded blocks happen to cancel exactly.
 
-Removing the restriction is not an accuracy improvement. At $A = 2$ the AME2020 binding is $+2.2246\;\mathrm{MeV}$, and the restricted and unrestricted totals are both negative, the unrestricted one lying further from the measured value. What the removal discards is a selection step whose stated justification is false, not a term that was bringing the prediction closer to the data.
+Removing the restriction is not an accuracy improvement. At $A = 2$ the AME2020 \cite{ame2020} binding is $+2.2246\;\mathrm{MeV}$, and the restricted and unrestricted totals are both negative, the unrestricted one lying further from the measured value. What the removal discards is a selection step whose stated justification is false, not a term that was bringing the prediction closer to the data.
 
-The name $u_\lambda$ is a per-partition weight in closed form. It is **not** a shadow price of any programme — it is not the net-constraint dual, which vanishes, and at $H_3$ it is $(0,\,0.16695,\,0)$ against the partition-indexed Frobenius duals $(1,\,1,\,0)$ of [the mass-coefficient block](#prop:mass-coefficient-shadow-price). It is written $y_\lambda$ in the compute, where it is evaluated by `hecke_core_legacy.lp_shadow_price`; that name is historical and is not the Markov partition weight of the same glyph.
+The name $u_\lambda$ is a per-partition weight in closed form. It is **not** a shadow price of any programme — it is not the net-constraint dual, which vanishes, and at $H_3$ it is $(0,\,0.16695,\,0)$ against the partition-indexed Frobenius duals $(1,\,1,\,0)$ of [the mass-coefficient block](#conj:mass-coefficient-shadow-price). It is written $y_\lambda$ in the compute, where it is evaluated by `hecke_core_legacy.lp_shadow_price`; that name is historical and is not the Markov partition weight of the same glyph.

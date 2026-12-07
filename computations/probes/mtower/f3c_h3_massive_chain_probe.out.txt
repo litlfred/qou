@@ -1,0 +1,9 @@
+q0 = 1.109978582751380807591669  lam = 0.10434072031951951232  dps = 70
+G1: [2] - 2 = 0.010896866707122299752;  4 sinh^2(lam/2) = 0.010896866707122299752
+    max |[k+1] - sinh(d_k)/sinh(lam)| (k < 20) = 1.16e-69
+    41-site chain: max |T^-1 - sinh(i< lam) sinh((N+1-i>) lam)/(sinh lam sinh((N+1) lam))| = 1.65e-69; N -> oo limit q^-|x|/(2 sinh lam) = q^-|x|/h (centre value now 4.665235643 vs 1/h = 4.783308958)
+G2: pivot-normalised ladder in the hyperbolic angles beta_k:
+    max |1/sqrt(r_k r_k+1) - tan(beta_k/2)| = 1.81e-71;  max |[2]/r_k - [2]^2 sin^2(beta_k/2)| = 5.43e-71
+    shunts s_k, k = 1..6: 0.4268099605, 0.05585187091, 0.02623414227, 0.01738619364, 0.01383744015, 0.0121589125 (massive: nonzero)
+    limits: coupling 0.900862962406 -> 1/q = 0.900918283956;  diag 1.81153093991 -> 1 + q^-2 = 1.81165375437;  shunt 0.00981801280601 -> (1 - 1/q)^2 = 0.00981718645428
+G3: fan Kron-reduced onto the rim (N = 8): max |entry beyond the tridiagonal band| = 0.117523 (> 0: not a ladder)

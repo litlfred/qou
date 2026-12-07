@@ -32,7 +32,7 @@ $\mathfrak{m}^{(k)}$ uniformly.*
 
 **Chirality / non-chirality refinement.**
 
-*Per [the chiral/non-chiral mass split](#prop:chirality-residue-mass-term),
+*Per [the chiral/non-chiral mass split](#conj:chirality-residue-mass-term),
 the mass tower further splits along the signed-content predicate
 $c_\lambda = 0$ (chirality cells, where $D_q^2(\lambda) = 0$):*
 

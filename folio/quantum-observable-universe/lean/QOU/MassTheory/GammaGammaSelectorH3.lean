@@ -60,6 +60,7 @@ Nothing here reads AME, CODATA, or a census.
 import QOU.MassTheory.GammaGammaWordSelection
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import QOU.Core.QStep
 
 namespace QOU.Mass.GammaGammaSelectorH3
 
@@ -292,8 +293,7 @@ relation holds -/
 section Hoefsmit
 
 /-- `h = q − q⁻¹`. -/
-noncomputable def hOf (q : ℝ) : ℝ := q - q⁻¹
-
+noncomputable def hOf (q : ℝ) : ℝ := QStep.stepTwo q q⁻¹
 /-- `a = h/(1 − q⁴)` (content distance `ρ = −2` for the swap `(2 3)` on the
 tableau `[[1,2],[3]]`). -/
 noncomputable def hoefsmitA (q : ℝ) : ℝ := hOf q / (1 - q ^ 4)

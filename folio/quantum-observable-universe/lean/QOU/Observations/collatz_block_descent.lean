@@ -75,7 +75,7 @@ universe u
     is automatically positive: `n = 0` would give `μ x < μ x`
     (`block_length_ne_zero`), so requiring `0 < n` as a hypothesis would be
     redundant and it is omitted. -/
-theorem reaches_of_block_descent {α : Type*} (f : α → α) (target : α)
+theorem reaches_of_block_descent {α : Type*} [DecidableEq α] (f : α → α) (target : α)
     (S : α → Prop) (μ : α → ℕ)
     (hblock : ∀ x, S x → x ≠ target →
       ∃ n : ℕ, S (f^[n] x) ∧ μ (f^[n] x) < μ x) :
@@ -153,7 +153,7 @@ theorem domainStable_iterate {Skein : Type u} [CommRing Skein]
     contact-boundary condition `⟨v_[2]⟩ ≥ 2` actually takes. It supplies no such
     measure. -/
 theorem reaches_cycle_of_block_descent_domainStable {Skein : Type u}
-    [CommRing Skein] [QCollatz Skein] (μ : Skein → ℕ)
+    [CommRing Skein] [QCollatz Skein] [DecidableEq Skein] (μ : Skein → ℕ)
     (hblock : ∀ P : Skein, QCollatz.domainStable P →
       P ≠ QCollatz.attractor →
       ∃ n : ℕ, μ (QCollatz.C^[n] P) < μ P) :
@@ -460,12 +460,16 @@ structure SkeinFiltrationDescent (S : Type*) where
   blockLen : ℕ
   blockLen_pos : 0 < blockLen
   block_descent : ∀ x : S, ¬ IsTerminal x → ell (step^[blockLen] x) < ell x
+  /-- Terminality is decidable, so the halting arguments below need no choice
+      (owner card 2026-12-05, epic qou-4ljd). -/
+  decTerminal : DecidablePred IsTerminal
 
 /-- No non-terminal state can be periodic of period `blockLen` under block descent. -/
 theorem no_nonterminal_block_fixed_of_descent {S : Type*}
     (sys : SkeinFiltrationDescent S) (x : S)
     (hfix : sys.step^[sys.blockLen] x = x) : sys.IsTerminal x := by
-  by_contra hnt
+  haveI := sys.decTerminal
+  refine Decidable.byContradiction fun hnt => ?_
   have hlt := sys.block_descent x hnt
   rw [hfix] at hlt
   exact Nat.lt_irrefl (sys.ell x) hlt
@@ -481,11 +485,13 @@ theorem reaches_terminal_within_blocks {S : Type*}
   | zero =>
     intro x hx
     refine ⟨0, le_rfl, ?_⟩
-    by_contra hnt
+    haveI := sys.decTerminal
+    refine Decidable.byContradiction fun hnt => ?_
     have hlt := sys.block_descent x hnt
     omega
   | succ n ih =>
     intro x hx
+    haveI := sys.decTerminal
     by_cases hterm : sys.IsTerminal x
     · exact ⟨0, Nat.zero_le (n + 1), hterm⟩
     · have hlt := sys.block_descent x hterm

@@ -2,13 +2,21 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:neutron-qvalue-symbolic",
-  lean: { ref: "qou:QOU.Confinement.neutron_qvalue_symbolic", validation: "not_checked" },
+  proofs: ["prf:neutron-qvalue-symbolic"],
+  lean: { ref: "qou:QOU.ParticleInteractions.neutron_qvalue_symbolic", validation: "not_checked" },
   title: "Symbolic $Q$-value of free neutron decay",
   uses: [
+    "def:sector-labelled-mass",
     "def:typed-crossing-operator",
     "rem:energy-scale-planck",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body:
+        "Owner, 2026-12-07: \"check didnt miss a non-comm factor somewhere\" then \"lean prove, update siblings, paper and comptute\". Added the comparison section on the pivot past the weak vertex: $K F K^{-1} = q^{-2} F$ and the three-strand pivotal trace $[2]_q^3$ (Lean `QOU.Nuclear.PivotVertex`, CommRing, sorry-free). Probe `computations/probes/pivot_vertex_qbeta/probe.py`. Comparison only; the scored cell is unchanged.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): (Lean `commutant_trace_eq` in `QOU/BraidsAndKnots/NucleonIsospinExclusions.lean`)." },
     {
       kind: "caveat",
@@ -19,7 +27,7 @@ export default proposition({
         "this proposition is stated **\"by construction\"** in " +
         "[`pre-archimedean-derivation-chain.md`](../braids-and-knots/pre-archimedean-derivation-chain.md):391 " +
         "and is **not derived** from the canonical per-braid mass " +
-        "formula ([`prop:per-braid-mass-tower`](../braids-and-knots/per-braid-mass-tower.md)), which uses " +
+        "formula ([`conj:per-braid-mass-tower`](../braids-and-knots/per-braid-mass-tower.md)), which uses " +
         "Markov-trace **weighted** sums (`tr_M(γ)=z`, `tr_M(σ_i)=z²`, " +
         "`tr_M(L_+)=z³`, …) — different from the unweighted `net` " +
         "sum used here. The +0.17% match between this proposition's " +

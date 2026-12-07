@@ -1,0 +1,37 @@
+q0 = 1.109978582751380807591669  dps = 70  KMAX = 4
+
+== symmetry checks on p, colours 1..3 ==
+  k = 1: J^fr =    5.117368889646256  conj 7.24e-71  framed S+ 1.45e-70  framed S- 0.0  plain S+ ratio 1.232052454 (= theta_k 1.232052454)
+  k = 2: J^fr =    31.70442224996922  conj 8.69e-70  framed S+ 5.8e-70  framed S- 5.8e-70  plain S+ ratio 1.870198027 (= theta_k 1.870198027)
+  k = 3: J^fr =    518.5728036590399  conj 1.85e-68  framed S+ 0.0  framed S- 3.71e-68  plain S+ ratio 3.497640659 (= theta_k 3.497640659)
+
+== bond lemma: J^fr(A . l . B) = J^fr(A) J^fr(B) beta_k(l)/[k+1] (A, B 2-braids, l on the shared pair) ==
+  k = 1 pp s     beta_k =    1.2320524541668  lhs    7.783557232210611  dev 7.24e-71
+  k = 1 nn s^-1  beta_k =   0.81165375436576  lhs    5.127665975972628  dev 1.45e-70
+  k = 1 pn       beta_k =    1.0219976910249  lhs    6.456525038667493  dev 7.24e-71
+  k = 2 pp s     beta_k =    1.8701980267491  lhs    66.07244783373818  dev 2.32e-69
+  k = 2 nn s^-1  beta_k =   0.53470273505649  lhs    18.89057632575323  dev 8.69e-70
+  k = 2 pn       beta_k =    1.2029096947292  lhs    42.49773923237803  dev 5.8e-70
+
+== colour tower on the framed mass, nuclei via the bond lemma (exact), K = 1..4 ==
+  k = 1: J^fr(p) =       5.1173688896462558  J^fr(n) =      3.86353686026186595  ratios p 5.11736888965  n 3.86353686026
+  k = 2: J^fr(p) =      31.7044222499692229  J^fr(n) =      12.3737134283305779  ratios p 6.19545374462  n 3.20269066295
+  k = 3: J^fr(p) =      518.572803659039887  J^fr(n) =       86.858616506836247  ratios p 16.3564817416  n 7.01960789782
+  k = 4: J^fr(p) =      29641.7434507710717  J^fr(n) =      2858.93427776163708  ratios p 57.1602352488  n 32.9148033061
+   nuc  tag |          S_1/A          S_2/A          S_3/A          S_4/A   bonds
+     p atom |    2.794623347    5.951543556     11.4494653    21.27749296   
+     p free |    2.794623347    5.951543556     11.4494653    21.27749296   
+     n atom |    2.317312711    4.351237136    7.761811442    15.49258759   
+     n free |    2.317312711    4.351237136    7.761811442    15.49258759   
+    2H atom |    2.107914029    4.774295516    11.59822365    28.74022688   a
+    2H free |    3.028512502    6.062473292    12.51618966    27.57685135   
+    2H (free-atom)/A |   0.9205984726    1.288177775   0.9179660059   -1.163375524   SUPERSEDED: free = disjoint union (one tower on prod J)
+    2H (sep -atom)/A |   0.4480539996   0.3770948293   -1.992585283    -10.3551866   free = SEPARATE nucleon towers (F2b correction; F11 audit I9)
+   4He atom |    2.305760441    5.716122999    16.35957377    45.45042421   +a-
+   4He free |    4.871765347      9.7542553    21.43578289    50.32306068   
+   4He (free-atom)/A |    2.566004906    4.038132301    5.076209125    4.872636463   SUPERSEDED: free = disjoint union (one tower on prod J)
+   4He (sep -atom)/A |    0.250207588  -0.5647326532   -6.753935395   -27.06538394   free = SEPARATE nucleon towers (F2b correction; F11 audit I9)
+   12C atom |    4.516488756    12.29547868    39.81107735    118.4948914   +++++a-----
+   12C free |    13.51981173    27.07178358    61.01902149    146.5834533   
+   12C (free-atom)/A |     9.00332297     14.7763049    21.20794415    28.08856195   SUPERSEDED: free = disjoint union (one tower on prod J)
+   12C (sep -atom)/A |   -1.960520728   -7.144088336   -30.20543898   -100.1098511   free = SEPARATE nucleon towers (F2b correction; F11 audit I9)

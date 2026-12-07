@@ -1,3 +1,5 @@
+import QOU.Transcendental.MassTheory.OrthoschemeLambdaSum.HypVolumeChimneyUnion₃
+
 /-
   H4-5c-ii (partial): THE Λ-SUM — three disjoint wedges, and Milnor's
   configuration.
@@ -50,147 +52,17 @@
   -- Ref: [milnor1982] Appendix (the circumcentre subdivision)
   -- Ref: [thurston1978] Ch. 7
   -- Ref: [leitner2026] beans qou-w3eg (H4-5), qou-5gai (H4)
--/
 
-import QOU.Transcendental.MassTheory.OrthoschemeRotation
+The earlier steps of this file are a chain of modules under `OrthoschemeLambdaSum/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 hypVolume_chimney_milnorWedges
+-/
 
 namespace QOU.Archimedean.HyperbolicVolume
 
 open Real MeasureTheory Set
-open QOU.Archimedean QOU.Archimedean.IdealTetrahedronConcavity
-
-/-! ### 1. Each wedge sits strictly inside a half-plane through each edge
-
-The identity that removes all angular reasoning from what follows. -/
-
-/-- **Rotating, then testing against the perpendicular of the `(θ+ψ)`
-direction, sees only `ψ`.**  The `θ` cancels — which is why the separation
-below is a linear inequality rather than an angular comparison. -/
-theorem inner_perp_rotL (θ ψ : ℝ) (v : ℝ × ℝ) :
-    -((rotL θ v).1 * Real.sin (θ + ψ)) + (rotL θ v).2 * Real.cos (θ + ψ)
-      = -(v.1 * Real.sin ψ) + v.2 * Real.cos ψ := by
-  have hpyth := Real.sin_sq_add_cos_sq θ
-  simp only [rotL_apply, Real.sin_add, Real.cos_add]
-  linear_combination (-(v.1 * Real.sin ψ) + v.2 * Real.cos ψ) * hpyth
-
-/-- **The wedge lies strictly below its upper edge**: the line through the
-origin in direction `θ + ψ`. -/
-theorem wedgeAt_upper {R θ ψ : ℝ} (hψ0 : 0 < ψ) (hψ : ψ < π / 2) :
-    ∀ w ∈ wedgeAt R θ ψ,
-      -(w.1 * Real.sin (θ + ψ)) + w.2 * Real.cos (θ + ψ) < 0 := by
-  intro w hw
-  rw [wedgeAt_eq_image] at hw
-  obtain ⟨v, hv, rfl⟩ := hw
-  rw [inner_perp_rotL]
-  have hπ : 0 < π := Real.pi_pos
-  have hcos : 0 < Real.cos ψ := Real.cos_pos_of_mem_Ioo ⟨by linarith, hψ⟩
-  have hx : 0 < v.1 := wedge_fst_pos hψ0 hψ hv
-  have habs : |v.2| < v.1 * Real.tan ψ := hv.2
-  rw [Real.tan_eq_sin_div_cos,
-    show v.1 * (Real.sin ψ / Real.cos ψ) = v.1 * Real.sin ψ / Real.cos ψ by ring,
-    lt_div_iff₀ hcos] at habs
-  have := mul_le_mul_of_nonneg_right (le_abs_self v.2) hcos.le
-  linarith
-
-/-- **The wedge lies strictly above its lower edge**: the line through the
-origin in direction `θ − ψ`. -/
-theorem wedgeAt_lower {R θ ψ : ℝ} (hψ0 : 0 < ψ) (hψ : ψ < π / 2) :
-    ∀ w ∈ wedgeAt R θ ψ,
-      0 < -(w.1 * Real.sin (θ - ψ)) + w.2 * Real.cos (θ - ψ) := by
-  intro w hw
-  rw [wedgeAt_eq_image] at hw
-  obtain ⟨v, hv, rfl⟩ := hw
-  have h := inner_perp_rotL θ (-ψ) v
-  rw [show θ + -ψ = θ - ψ by ring, Real.sin_neg, Real.cos_neg] at h
-  rw [h]
-  have hπ : 0 < π := Real.pi_pos
-  have hcos : 0 < Real.cos ψ := Real.cos_pos_of_mem_Ioo ⟨by linarith, hψ⟩
-  have hx : 0 < v.1 := wedge_fst_pos hψ0 hψ hv
-  have habs : |v.2| < v.1 * Real.tan ψ := hv.2
-  rw [Real.tan_eq_sin_div_cos,
-    show v.1 * (Real.sin ψ / Real.cos ψ) = v.1 * Real.sin ψ / Real.cos ψ by ring,
-    lt_div_iff₀ hcos] at habs
-  have := mul_le_mul_of_nonneg_right (neg_le_abs v.2) hcos.le
-  linarith
-
-/-! ### 2. Adjacent wedges are disjoint — separated by one line -/
-
-/-- **Two wedges sharing an edge direction are disjoint.**
-
-`W₁`'s upper edge and `W₂`'s lower edge are the same line through the origin;
-`W₁` is strictly on one side of it and `W₂` strictly on the other.  No angular
-arithmetic: the hypothesis `θ₁ + ψ₁ = θ₂ - ψ₂` is an equation between reals. -/
-theorem disjoint_wedgeAt_adjacent {R θ₁ ψ₁ θ₂ ψ₂ : ℝ}
-    (hψ₁0 : 0 < ψ₁) (hψ₁ : ψ₁ < π / 2) (hψ₂0 : 0 < ψ₂) (hψ₂ : ψ₂ < π / 2)
-    (hadj : θ₁ + ψ₁ = θ₂ - ψ₂) :
-    Disjoint (wedgeAt R θ₁ ψ₁) (wedgeAt R θ₂ ψ₂) := by
-  rw [Set.disjoint_left]
-  intro w hw₁ hw₂
-  have h₁ := wedgeAt_upper hψ₁0 hψ₁ w hw₁
-  have h₂ := wedgeAt_lower hψ₂0 hψ₂ w hw₂
-  rw [← hadj] at h₂
-  linarith
-
-/-- The wrap-around case: `W₂`'s upper edge is `W₁`'s lower edge, one turn on.
-`2π`-periodicity of `sin`/`cos` is the only place periodicity is used. -/
-theorem disjoint_wedgeAt_wrap {R θ₁ ψ₁ θ₂ ψ₂ : ℝ}
-    (hψ₁0 : 0 < ψ₁) (hψ₁ : ψ₁ < π / 2) (hψ₂0 : 0 < ψ₂) (hψ₂ : ψ₂ < π / 2)
-    (hwrap : θ₂ + ψ₂ = θ₁ - ψ₁ + 2 * π) :
-    Disjoint (wedgeAt R θ₁ ψ₁) (wedgeAt R θ₂ ψ₂) := by
-  rw [Set.disjoint_left]
-  intro w hw₁ hw₂
-  have h₁ := wedgeAt_lower hψ₁0 hψ₁ w hw₁
-  have h₂ := wedgeAt_upper hψ₂0 hψ₂ w hw₂
-  rw [hwrap, Real.sin_add_two_pi, Real.cos_add_two_pi] at h₂
-  linarith
-
-/-! ### 3. Three disjoint wedges carry the Λ-sum -/
-
-/-- **The Λ-sum for three pairwise-disjoint wedges.**
-
-Nothing here says the union is a triangle; the geometry lives entirely in the
-disjointness hypotheses and in whatever supplies the three axes. -/
-theorem hypVolume_chimney_union₃ {R θ₁ ψ₁ θ₂ ψ₂ θ₃ ψ₃ : ℝ} (hR : 0 < R)
-    (h₁0 : 0 < ψ₁) (h₁ : ψ₁ < π / 2) (h₂0 : 0 < ψ₂) (h₂ : ψ₂ < π / 2)
-    (h₃0 : 0 < ψ₃) (h₃ : ψ₃ < π / 2)
-    (d₁₂ : Disjoint (wedgeAt R θ₁ ψ₁) (wedgeAt R θ₂ ψ₂))
-    (d₁₃ : Disjoint (wedgeAt R θ₁ ψ₁) (wedgeAt R θ₃ ψ₃))
-    (d₂₃ : Disjoint (wedgeAt R θ₂ ψ₂) (wedgeAt R θ₃ ψ₃)) :
-    hypVolume (chimney (wedgeAt R θ₁ ψ₁ ∪ wedgeAt R θ₂ ψ₂ ∪ wedgeAt R θ₃ ψ₃) R)
-      = ENNReal.ofReal (Lob ψ₁ + Lob ψ₂ + Lob ψ₃) := by
-  have m₁ := measurableSet_wedgeAt R θ₁ ψ₁
-  have m₂ := measurableSet_wedgeAt R θ₂ ψ₂
-  have m₃ := measurableSet_wedgeAt R θ₃ ψ₃
-  have hsub : ∀ w ∈ wedgeAt R θ₁ ψ₁ ∪ wedgeAt R θ₂ ψ₂ ∪ wedgeAt R θ₃ ψ₃,
-      w.1 ^ 2 + w.2 ^ 2 < R ^ 2 := by
-    rintro w ((hw | hw) | hw)
-    · exact wedgeAt_subset_disk h₁0 h₁ w hw
-    · exact wedgeAt_subset_disk h₂0 h₂ w hw
-    · exact wedgeAt_subset_disk h₃0 h₃ w hw
-  rw [hypVolume_chimney_of_subset_disk ((m₁.union m₂).union m₃) hsub,
-    lintegral_union m₃ (Set.disjoint_union_left.mpr ⟨d₁₃, d₂₃⟩),
-    lintegral_union m₂ d₁₂,
-    lintegral_wedgeAt hR h₁0 h₁, lintegral_wedgeAt hR h₂0 h₂,
-    lintegral_wedgeAt hR h₃0 h₃]
-  have n₁ := Lob_nonneg_of_lt_pi_div_two h₁0 h₁
-  have n₂ := Lob_nonneg_of_lt_pi_div_two h₂0 h₂
-  have n₃ := Lob_nonneg_of_lt_pi_div_two h₃0 h₃
-  rw [← ENNReal.ofReal_add n₁ n₂, ← ENNReal.ofReal_add (by linarith) n₃]
-
-/-! ### 4. Milnor's configuration
-
-The three wedges his circumcentre subdivision produces from a triangle
-inscribed in the circle of radius `R` with inscribed angles `(α, β, γ)`.
-
-The axes and half-angles are read off the inscribed-angle theorem: the side
-opposite the vertex with inscribed angle `α` subtends the CENTRAL angle `2α`,
-so the wedge on that side has half-angle `α` and its axis points at that
-side's midpoint.  Starting the first vertex at `t`, the three wedges occupy
-the consecutive angular ranges
-
-    [t, t+2γ],  [t+2γ, t+2γ+2α],  [t+2γ+2α, t+2γ+2α+2β = t+2π],
-
-which is why `α + β + γ = π` is what closes the circle. -/
+open QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.IdealTetrahedronConcavity
 
 /-- The three wedges of Milnor's subdivision, for a triangle inscribed in the
 circle of radius `R` with inscribed angles `(α, β, γ)` and first vertex at

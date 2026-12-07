@@ -1,0 +1,46 @@
+und die Gruppentheorie. 23
+
+sind natürlich vermöge der Transformationen der Gruppe paarweise
+zusammengeordnet und können demselben nur zur Hälfte zugerechnet "
+werden. — Ich sage nun, dass wir bei unseren Gruppen als Fundamental-
+bereich jedesmal die Zusammenstellung eines schraffirten und eines an-
+grenzenden micht schraffirten Gebietes betrachten dürfen. In der That,
+wenn wir einen Punkt einmal über einen so definirten Bereich hin-
+wandern lassen, so überdecken die zugehörigen Punktgruppen gerade
+einmal die gesammte Kugelfläche.
+
+$ 11. Die erweiterten Gruppen.
+
+Anknüpfend an die Andeutungen des $ 1 erweitern wir jetzt die
+bisher von uns betrachteten Gruppen, indem wir mit den Drehungen
+derselben die Spiegelungen an den Symmetrieebenen der jedesmaligen Con-
+figuration verbinden.
+
+Auch hier wieder wird uns die Kugeltheilung, des $ 10 von Vor-
+theil. In der That erkennt man unmittelbar, dass das einzelne damals
+unterschiedene, schraffirte oder nicht schraffirte, Gebiet Fundamentalbereich
+der erweiterten Gruppe ist, und dass also die erweiterte Gruppe genau
+2N Operationen umfasst. Was den Beweis dieser Behauptung angeht,
+so beachte man erstens, dass eine Combination der bisher betrachteten
+Drehungen mit der Spiegelung an einer einzigen Symmetrieebene ge-
+nügt, um aus jedem unserer schraffirten Gebiete jedes nicht schraffirte
+Gebiet zu machen. Andererseits überlege man, dass eine Umformung
+der Kugel, von der bekannt ist, dass sie eine Drehung ist, oder dass
+sie aus Verbindung einer Drehung mit einer Spiegelung erwächst, voll-
+ständig bestimmt ist, sowie wir wissen, dass sie eines unserer Gebiete
+in ein bestimmtes anderes überführt.
+
+Die so gewonnenen Fundamentalbereiche haben im Gegensatze zu
+den im vorigen Paragraphen betrachteten das Besondere, in keiner
+Weise mehr willkürlich zu sein. In der That sind ihre Randpunkte
+von vornherein dadurch definirt, dass jeder bei einer bestimmten Ope-
+ration der erweiterten Gruppe, nämlich bei Spiegelung an.»einer Sym-
+metrieebene, ungeändert bleibt. Wir können die erweiterte Gruppe
+erzeugen, indem wir die anfängliche Rotationsgruppe mit der Spiege-
+lung gerade an derjenigen Symmetrieebene verbinden, in welcher der
+eben betrachtete Randpunkt enthalten ist. Daher sind die besonderen
+Gruppen von mır N Punkten, welche bei Anwendung der erweiterten Gruppe
+aus den Randpunkten der Fundamentalbereiche erwachsen, zugleich. allge-
+meine Punktgruppen im Sinne des vorigen Paragraphen. Dabei sind
+sie unter letzteren Punktgruppen die eineigen, die zugleich bei den
+Operationen der erweiterten Gruppe ungeändert bleiben. Natürlich -

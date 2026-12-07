@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:gravity-spectral-prefactor",
+  interprets: "conj:gravity-spectral-prefactor",
   label: "rem:gravity-spectral-prefactor-interpretation",
   title: "Newton's $G$ as the macroscopic-stratum signature of the mass functional",
   tags: [
@@ -12,5 +12,5 @@ export default remark({
     "macroscopic-stratum",
     "interpretation",
   ],
-  uses: ["prop:gravity-spectral-prefactor"],
+  uses: ["conj:gravity-spectral-prefactor"],
 });

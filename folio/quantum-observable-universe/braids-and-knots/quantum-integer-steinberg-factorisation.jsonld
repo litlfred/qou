@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-quantum-integer-steinberg-factorisation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quantum-integer-steinberg-factorisation",
+  "kind": "proposition",
+  "title": "Steinberg factorisation of quantum integers",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-q-casimir"
+  ],
+  "tags": [
+    "quantum-group",
+    "root-of-unity",
+    "steinberg",
+    "weyl-character",
+    "quantum-integer"
+  ],
+  "leanRef": "qou:QOU.QuantumGroup.u_steinberg",
+  "text": "quantum-integer-steinberg-factorisation.md",
+  "provenance": "authored"
+}

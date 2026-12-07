@@ -97,6 +97,14 @@ class BlockCache:
             a = h / denom_a
             a_prime = h / denom_ap
             b = _sqrt_for(a * a_prime + 1)
+        elif type(q).__module__.startswith("mpmath"):
+            import mpmath
+            eps = mpmath.mpf(10) ** (-(max(15, int(mpmath.mp.dps) - 5)))
+            zero = mpmath.mpf(0)
+            a = h / denom_a if abs(denom_a) > eps else zero
+            a_prime = h / denom_ap if abs(denom_ap) > eps else zero
+            b_sq = a * a_prime + 1
+            b = _sqrt_for(abs(b_sq))
         else:
             a = h / denom_a if abs(denom_a) > 1e-15 else 0.0
             a_prime = h / denom_ap if abs(denom_ap) > 1e-15 else 0.0
@@ -108,6 +116,62 @@ class BlockCache:
         entry = (a, a_prime, b)
         self._by_rho[rho] = entry
         return entry
+
+
+class ExactSparseMatrix:
+    """Exact sparse COO carrier for Hoefsmit seminormal matrices over
+    non-float64 scalars (``mpmath.mpf``, ``sympy.Expr``, ``Fraction``).
+
+    ``scipy.sparse`` containers only support machine numeric dtypes and raise
+    ``ValueError: scipy.sparse does not support dtype object`` whenever
+    ``BlockCache`` holds ``mpf`` entries at ``dim > 500`` (e.g. ``A = 4``,
+    12 strands, bean ``qou-fmoi``).  ``scipy.sparse.issparse`` is deliberately
+    ``False`` on this carrier so callers never route exact ``mpf`` entries into
+    float64 sparse BLAS.
+    """
+
+    __slots__ = ("row", "col", "data", "shape", "_is_exact_sparse")
+
+    def __init__(self, vals, rows, cols, shape):
+        self.row = tuple(int(r) for r in rows)
+        self.col = tuple(int(c) for c in cols)
+        self.data = tuple(vals)
+        self.shape = (int(shape[0]), int(shape[1]))
+        self._is_exact_sparse = True
+
+    @property
+    def nnz(self) -> int:
+        return len(self.data)
+
+    def tocoo(self):
+        return self
+
+    def diagonal(self):
+        import numpy as np
+        dim = min(self.shape)
+        zero = self.data[0] * 0 if self.data else 0
+        diag = np.empty(dim, dtype=object)
+        diag.fill(zero)
+        for r, c, v in zip(self.row, self.col, self.data):
+            if r == c:
+                diag[r] = v
+        return diag
+
+    def trace(self):
+        if not self.data:
+            return 0
+        diag_vals = [v for r, c, v in zip(self.row, self.col, self.data) if r == c]
+        if diag_vals and type(diag_vals[0]).__module__.startswith("mpmath"):
+            import mpmath
+            return mpmath.fsum(diag_vals)
+        return sum(diag_vals, self.data[0] * 0)
+
+    def toarray(self):
+        import numpy as np
+        out = np.zeros(self.shape, dtype=object)
+        for r, c, v in zip(self.row, self.col, self.data):
+            out[r, c] = v
+        return out
 
 
 def _value_dtype(vals):
@@ -155,7 +219,7 @@ def build_seminormal_matrices_cached(shape, *, cache: BlockCache,
 
     # Use a transient cache if q is overridden.
     if q_val is not None and q_val != cache.q:
-        local_cache = BlockCache(q_val, q_val - 1.0 / q_val)
+        local_cache = BlockCache(q_val, q_val - 1 / q_val)
     else:
         local_cache = cache
 
@@ -194,10 +258,14 @@ def build_seminormal_matrices_cached(shape, *, cache: BlockCache,
                 processed[i] = True
                 processed[j] = True
 
+        val_dtype = _value_dtype(vals)
         if use_sparse:
-            from scipy import sparse as sp_sparse
-            M = sp_sparse.csr_matrix(
-                (vals, (rows, cols)), shape=(dim, dim))
+            if val_dtype is object:
+                M = ExactSparseMatrix(vals, rows, cols, shape=(dim, dim))
+            else:
+                from scipy import sparse as sp_sparse
+                M = sp_sparse.csr_matrix(
+                    (vals, (rows, cols)), shape=(dim, dim))
         else:
             # `np.zeros((dim, dim))` is float64, and `M[r, c] = v` with an mpf
             # `v` DOWNCASTS IT SILENTLY. That made the seminormal matrices f64
@@ -216,7 +284,7 @@ def build_seminormal_matrices_cached(shape, *, cache: BlockCache,
             # that would be the direction the NO-FLOAT64 directive forbids.
             # An f64 `q` still allocates float64 and still hits BLAS, so
             # existing f64 callers are bit-identical and no slower.
-            M = np.zeros((dim, dim), dtype=_value_dtype(vals))
+            M = np.zeros((dim, dim), dtype=val_dtype)
             for r, c, v in zip(rows, cols, vals):
                 M[r, c] = v
         sigmas.append(M)

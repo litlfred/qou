@@ -4,7 +4,7 @@ Released under Apache 2.0 license.
 -/
 import QCalculus.FaddeevPhiFibreBranch
 import QCalculus.CyclicFaddeevZeta4RingBridge
-import QOU.MassTheory.ComplexVolumeZeta4Partner
+import QOU.Transcendental.MassTheory.ComplexVolumeZeta4Partner
 import Mathlib.Tactic.IntervalCases
 
 /-!
@@ -45,7 +45,7 @@ set_option autoImplicit false
 namespace QOU.Transcendental.MassTheory.CyclicFaddeevZeta4PartnerBridge
 
 open Complex
-open QOU.QBeta.CyclicQuantumDilog (cyclicDenom cyclicDilog cyclicDilog_shift)
+open CyclicQuantumDilog (cyclicDenom cyclicDilog cyclicDilog_shift)
 open QOU.QBeta.FaddeevPhiFibreBranch (CyclicFaddeevPhi cyclicFaddeevPhi_cyclic
   cyclicFaddeevPhi_cyclic_carrier_eq)
 open QOU.QBeta.CyclicFaddeevZeta4RingBridge (CyclicFaddeevPhiRing IsZeta4FaithfulMap

@@ -16,11 +16,12 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-kashiwara-jones-alternation-interpretation"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-q-beta-categorical-precision-ladder",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder",
   "cites": [
     "references/wenzl1988",
     "references/jones1985",
-    "references/hoefsmit1974"
+    "references/hoefsmit1974",
+    "references/codata2022"
   ],
   "tags": [
     "gamma-gamma",

@@ -7,7 +7,7 @@ export default conjecture({
     "Universality of the critical exponent: dependence on $\\chi(A)$ alone",
   uses: [
     "conj:critical-exponent",
-    "prop:blowup-yekutieli",
+    "def:blowup-yekutieli",
   ],
   tags: [
     "universality",

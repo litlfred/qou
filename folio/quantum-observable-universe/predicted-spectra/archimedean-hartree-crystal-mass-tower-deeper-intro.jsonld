@@ -13,5 +13,8 @@
   "label": "sec:archimedean-hartree-crystal-mass-tower-deeper-preamble",
   "kind": "prose",
   "text": "archimedean-hartree-crystal-mass-tower-deeper-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

@@ -1,0 +1,46 @@
+q = 1.109978582751380807591669  h = 0.2090602987956393154308462  z = 0.6126880371464652515958299  dps = 70
+
+== R1: radial weights as framing factors ==
+  max_m<50 |q^-(2m+1) - theta_1^-(m+1/2)| = 9.06e-72  (theta_1 = q^2 = sigma^2 on P+)
+  def:mass-identity framing factor q^(-n-2w) at n = 1, w = m: max diff = 0.0
+  colour ladder theta_k/theta_(k-1) = q^(2k): 1.2320525, 1.5179532, 1.870198, 2.3041821   vs constant radial step q^2 = 1.2320525
+  (also exact, as a rewriting: q^-(2m+1) = q * theta_m/theta_(m+1); numerology unless constructed)
+
+== R2: fermionic / Verma form ==
+  x = 0.3: Sum x^n q^-n^2/(q^-2;q^-2)_n = 3.8194588406587448705   E(x) = 3.8194588406587448705   diff -4.29e-71
+  x = 1.0: Sum x^n q^-n^2/(q^-2;q^-2)_n = 51.259897737630447795   E(x) = 51.259897737630447795   diff 8.65e-70
+  x = 2.5: Sum x^n q^-n^2/(q^-2;q^-2)_n = 3411.4245351212476651   E(x) = 3411.4245351212476651   diff 2.91e-67
+  => E(x) = det(1 + xK) on M(-1) (weights q^(-1-2m)); f = h Tr_{M(-1)} ln(1 + xK). Euler (1748).
+
+== R3: does the def's strand tower (H_n, tau at convention D) supply the exterior sector? ==
+  n = 1: tau(A_n) =                      1.0   tau(S_n) =                    1.0   (eigen checks 0.0, 0.0)
+  n = 2: tau(A_n) =     0.224009072486897464   tau(S_n) =   0.752702113251965402   (eigen checks 0.0, 0.0)
+  n = 3: tau(A_n) =                      0.0   tau(S_n) =   0.505404226503930803   (eigen checks 1.1e-72, 2.3e-72)
+  n = 4: tau(A_n) =                      0.0   tau(S_n) =   0.319262584545939951   (eigen checks 2.8e-73, 5.7e-73)
+  n = 5: tau(A_n) =  1.06121239205000536e-73   tau(S_n) =   0.194277187377992845   (eigen checks 7.1e-74, 1.4e-73)
+  tau(A_n) = 0 for n >= 3 -> the exterior sector of the strand tower stops at n = 2.
+  tau(S_n) = h_n(1, q^2)/(1+q^2)^n for n <= 5: max diff 1.81e-71; so Sum_n x^n tau(S_n) is the rational function below (partial sums to n = 5 shown, ratio q^2/(1+q^2) per order).
+  x = 0.3: 1+Sum_(n<=5) x^n tau(S_n) = 1.3844472248084  (rational prediction 1.3845490778644);  1+Sum x^n tau(A_n) = 1.3201608165238;  E(x) = 3.8194588406587
+  x = 1.0: 1+Sum_(n<=5) x^n tau(S_n) = 3.7716461116798  (rational prediction 4.0437062085325);  1+Sum x^n tau(A_n) = 2.2240090724869;  E(x) = 51.25989773763
+
+== R4: chirality ==
+  L = 20: prod (1 + x q^-(2m+1)) = 8.2412154853428   prod (1 + x q^+(2m+1)) = 1.0698e+15
+  L = 40: prod (1 + x q^-(2m+1)) = 8.5448886573628   prod (1 + x q^+(2m+1)) = 2.81009e+63
+  L = 80: prod (1 + x q^-(2m+1)) = 8.549733104702   prod (1 + x q^+(2m+1)) = 8.29051e+268
+  q > 1 forces the negative twist on P+ (sigma^-1), i.e. the def's framing correction direction q^(-2w); the bar-dual twist diverges.
+
+== R5 (F6b request): F3d C1 = Sum_i h ln tau E(X_i) under the braid relation ==
+  prefix []: tau diff 0.0   C1 diff 0.0
+  prefix [('1.0', '0.0', 0)]: tau diff 0.0   C1 diff -0.0268919891327
+  prefix [('1.0', '-0.209', 1)]: tau diff 0.0   C1 diff 0.0815844782813
+  prefix [('1.0', '0.0', 0), ('1.0', '0.0', 1)]: tau diff 0.0   C1 diff 0.0
+  prefix [('1.0', '-0.209', 0), ('1.0', '0.0', 1)]: tau diff 0.0   C1 diff -0.0546924891486
+  => C1 is invariant for the bare rewrite but not in context: per-generator grouping is not defined on braid classes (as for S). C1 is not a link invariant.
+
+== verdicts ==
+  R1 exact: offset q^-1 and step q^-2 are the def's own framing-correction exponents (n = 1 strand, writhe m); radial m is the framing of one strand, not the colour index k.
+  R2 exact (classical): E = det(1 + xK) on M(-1); f = h Tr ln(1 + xK).
+  R3 refuted-(a): the def's strand tower truncates the exterior sector (tau(A_n) = 0, n >= 3) and its symmetric colour sum is rational; the infinite product over m is not produced.
+  R4 exact: q > 1 fixes the twist direction (sigma^-1 on P+) = the def's framing sign.
+  R5 exact negative: C1 is not presentation-invariant (braid relation in context moves it by 0.027-0.082), so not a link invariant.
+  Open: why a product over framings m >= 0 with exclusion (each framing used once), and the prefactor h, from def:mass-identity. Owner call on adoption.

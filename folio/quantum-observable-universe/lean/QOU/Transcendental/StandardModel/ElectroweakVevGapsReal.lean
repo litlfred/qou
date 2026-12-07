@@ -1,4 +1,4 @@
-import QOU.StandardModel.ElectroweakVevGaps
+import QOU.Transcendental.StandardModel.ElectroweakVevGapsReal.PerCarrierEw
 
 /-!
 # QOU.Transcendental.StandardModel.ElectroweakVevGapsReal
@@ -8,31 +8,17 @@ rule evaluated at the EM and EW carriers on `Σ₄` (`2/(3π)` and `1/π`, throu
 Gauss–Bonnet area `4π(g − 1)`), and the reduced decomposition that rewrites through the EW
 value. Names and namespace are unchanged (transcendental-boundary strangler, bean
 `qou-dk7p`).
+
+The earlier steps of this file are a chain of modules under `ElectroweakVevGapsReal/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 ewVevReduced_imp_hypotheses
 -/
 
 namespace QOU.StandardModel.EwVevGaps
 
 open QOU.Archimedean (gaussBonnetArea bringZeroModeValue)
 open QOU.StandardModel.EwVevDecomposition
-  (EwVevHypotheses carrierRuleZeroMode carrierRule_ew)
-
-/-- At the two EM carriers on `Σ₄` the per-carrier rule gives `2/(3π)`. -/
-theorem perCarrier_em : perCarrierZeroMode 2 4 = bringZeroModeValue := by
-  unfold perCarrierZeroMode gaussBonnetArea bringZeroModeValue
-  have hπ : Real.pi ≠ 0 := Real.pi_ne_zero
-  field_simp
-  ring
-
-/-- At the three EW carriers on `Σ₄` the per-carrier rule gives `1/π`. -/
-theorem perCarrier_ew : perCarrierZeroMode 3 4 = ewBringZeroMode := by
-  rw [ewBringZeroMode_eq_one_div_pi]
-  unfold perCarrierZeroMode gaussBonnetArea
-  have hπ : Real.pi ≠ 0 := Real.pi_ne_zero
-  field_simp
-  ring
-
-/-! ## Section 6: reduced decomposition -/
-
 /-- **Reduced hypotheses (§3b-cond, NO instance).** Compared with `EwVevHypotheses`:
 the zero mode is the uniform per-carrier rule at three carriers (which also gives the EM
 value, `perCarrier_em`); the sign is the `b₀` rule applied to the sector's group, with the

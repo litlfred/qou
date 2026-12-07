@@ -1,0 +1,8 @@
+{
+  "id": "math0111114",
+  "source": { "type": "arxiv", "arxivId": "math/0111114", "fetchedFrom": "https://export.arxiv.org/e-print/math/0111114", "fetchedAt": "2026-12-01T14:30:00Z" },
+  "references": "bichon2003",
+  "format": "tex",
+  "pipeline": { "stage": "fetched", "errors": [] },
+  "passages": "see docs/audits/2026-12-01-peo-fibre-functor-lean.md (identified passages for P-EO)"
+}

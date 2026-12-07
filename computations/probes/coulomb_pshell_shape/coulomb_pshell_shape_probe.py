@@ -86,7 +86,7 @@ aHc = alpha_em_hbar_c_mev_fm()
 
 
 def EC(Z, A, f):
-    rrms = mp.sqrt(mp.mpf(3) / 5) * nuclear_radius_fm(A)
+    rrms = mp.sqrt(mp.mpf(3) / 5) * nuclear_radius_fm(A, cell="one")
     return f * Z * (Z - 1) * aHc / rrms
 
 
@@ -105,4 +105,29 @@ print()
 ok = all(c for _, c in checks)
 for n, c in checks:
     print(("PASS " if c else "FAIL ") + n)
+
+# Witness: the f(Z) strings coulomb_energy.shape_factor reads (primary n_p = 0 is the
+# pre-registered choice; alternates are recorded, never selected). Strings at 50 digits.
+import json  # noqa: E402
+WITNESS = COMP / "probes" / "coulomb-pshell-shape.witness.json"
+if ok:
+    payload = {
+        "description": "Derived p-shell Coulomb shape factor f(Z), 3 <= Z <= 8 (0s^2 0p^(Z-2) "
+                       "charge filling, nu = l + 1/2, step 1/q0, n = 0). Read by "
+                       "coulomb_energy.shape_factor(A, 'derived', Z) for 5 <= A <= 16.",
+        "producer": "computations/probes/coulomb_pshell_shape/coulomb_pshell_shape_probe.py",
+        "q0Anchor": "proton",
+        "q0Value": Q_50_DIGIT_STR,
+        "mp_dps": mp.mp.dps,
+        "data": {
+            "selected": "primary n_p = 0",
+            "f_s_shell": mp.nstr(f_s, 50),
+            "f_uniform_ball_import": mp.nstr(BALL, 50),
+            "rows": {tag: {str(Z): mp.nstr(row[Z], 50) for Z in row} for tag, row in results.items()},
+        },
+        "checks": {n: bool(c) for n, c in checks},
+    }
+    from qou_substrate.witness import atomic_write_json
+    atomic_write_json(WITNESS, payload, default=str)
+    print("wrote", WITNESS.relative_to(COMP.parent))
 sys.exit(0 if ok else 1)

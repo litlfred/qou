@@ -16,6 +16,6 @@ V = sp.integrate(sp.expand(integrand), (s, 0, s))
 print('V(H) =', sp.simplify(sp.expand(V)), '+ O(H^4)   (s = sqrt(H))')
 mp.mp.dps = 50
 f = lambda x: -3*mp.acosh((1 + x)/(1 - x))*mp.diff(lambda y: mp.acos((1 + y)/(3 + y)), x)
-Vid = mp.quad(f, [0, 0.5, 0.9, 0.99, 1])
+Vid = mp.quad(f, [0, mp.mpf('0.5'), mp.mpf('0.9'), mp.mpf('0.99'), 1])  # exact breakpoints, no float64
 print('V(H->1) by Schlafli quadrature =', mp.nstr(Vid, 30))
 print('Cl2(pi/3) (regular ideal)       =', mp.nstr(mp.clsin(2, mp.pi/3), 30))

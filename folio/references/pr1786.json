@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "pr1786",
   "type": "webpage",
-  "title": "Leading-bias correction identity for joint-fit c_k extraction",
+  "title": "Leading-bias correction identity for joint-fit $c_k$ extraction",
   "author": [
     {
       "literal": "QOU project (litlfred/qou)"

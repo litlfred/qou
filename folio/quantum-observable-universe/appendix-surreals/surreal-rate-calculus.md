@@ -2,7 +2,7 @@
 [q-deformed Aubin--Lions lemma: compactness of the solution family as $q \to 1$](#conj:q-aubin-lions),
 [Counter-example to Navier--Stokes regularity via $q \to 1$ degeneration](#conj:ns-counterexample),
 [Critical exponent of the enstrophy divergence at $q = 1$](#conj:critical-exponent),
-[Blowup mechanism as Yekutieli lifting obstruction in the brane tower](#prop:blowup-yekutieli),
+[Smoothness through the brane tower and obstruction level](#def:blowup-yekutieli),
 and
 [Regularity breakdown at $q = 1$: the classical limit as a phase transition](#conj:regularity-breakdown).**
 

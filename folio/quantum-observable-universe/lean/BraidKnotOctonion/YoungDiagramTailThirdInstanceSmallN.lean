@@ -40,7 +40,7 @@ theorem nuV_eq_numerator_div (k v : ℕ) :
   rw [Int.cast_list_sum, List.map_map]
   refine congrArg List.sum (List.map_congr_left fun l _ => ?_)
   simp only [Function.comp_apply]
-  rw [tilt_zero]
+  rw [tiltZero_eq]
   push_cast
   ring
 

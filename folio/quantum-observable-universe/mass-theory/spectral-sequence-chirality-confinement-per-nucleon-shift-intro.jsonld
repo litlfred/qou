@@ -13,5 +13,8 @@
   "label": "sec:spectral-sequence-chirality-confinement-per-nucleon-shift-preamble",
   "kind": "prose",
   "text": "spectral-sequence-chirality-confinement-per-nucleon-shift-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

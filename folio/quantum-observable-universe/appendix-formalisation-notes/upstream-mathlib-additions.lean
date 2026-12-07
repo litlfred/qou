@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.PSeries
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Tactic
-import MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 import QOU.Transcendental.MassTheory.ClausenDoubleAngleSeries
 
 
@@ -32,6 +32,7 @@ upstream-Mathlib gap).
 -/
 
 namespace QOU.Archimedean.UpstreamAdditions
+open _root_.ClausenFunctionMathlibFiller
 
 open Complex
 

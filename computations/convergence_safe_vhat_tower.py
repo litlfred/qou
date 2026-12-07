@@ -31,7 +31,7 @@ BECAUSE it converges/fits is a FIT (RED). Each candidate's categorical
 justification is stated, THEN finiteness is checked. The {e-, p, n}
 masses are the FALSIFICATION TEST, never fit targets. All values RAW.
 
-The canonical mass tower per prop:mass-endomorphism-tower uses
+The canonical mass tower per conj:mass-endomorphism-tower uses
 −Li_2^q(−|V̂_i|) (NEGATIVE argument); the production
 compute_t2_t3_from_vols uses +|V̂_i|. Both have radius |z| < q₀, so the
 proton σ₀ divergence is sign-independent for finiteness; we report both.
@@ -56,6 +56,7 @@ set_compute_dps()
 from _li_2_q_util import li_2_q, load_q_50dps  # noqa: E402
 from closed_form_tau_M import markov_z as _markov_z  # noqa: E402 — canonical convention-D z
 from _phi_q_util import phi_q  # noqa: E402
+from closed_form_cuts import li2q_pochhammer  # noqa: E402
 
 
 # ── Genuine derived per-crossing V̂_i (std channel) ────────────────────
@@ -129,34 +130,22 @@ def q_log_lambert(z, q, qi, m_terms=6000):
 
 
 def li_2_q_continued(z, q, qi):
-    """Analytic continuation of Li_2^q(z) past |z|=q via path integration of
-    d/dz Li_2^q = −ln_q(1−z)/z, deforming the contour around the pole at u=q.
+    """Analytic continuation of Li_2^q(z) past |z|=q, in CLOSED FORM.
 
-    Li_2^q(z) = −∫_0^z ln_q(1−u)/u du (prop:mass-endomorphism-tower proof).
-    For real z>q the segment [0,z] crosses the simple pole of ln_q at u=q;
-    we deform into the UPPER half plane (semicircle radius eps) — the +i0
-    principal-branch prescription standard for the dilogarithm. ZERO free
-    parameters (deformation side fixed by +i0). Returns complex value.
+    Li_2^q(z) = −∫_0^z ln_q(1−u)/u du (conj:mass-endomorphism-tower proof).
+    Integrating the Lambert form of ln_q termwise gives the q-Pochhammer log
+        Li_2^q(z) = −h·Σ_{m≥0} log(1 − z q^{-(2m+1)}) = −h·log(z/q; q^{-2})_∞,
+    whose only singularities are the branch points z = q^{2m+1}. The +i0
+    path (upper half plane, the standard dilogarithm principal branch) gives
+    log(1 − x − i0) = log|1 − x| − iπ for x > 1, so Im Li_2^q = π·h·#{m : z > q^{2m+1}}
+    exactly. ZERO free parameters. Replaces the former numeric contour
+    quadrature (eps-semicircle around u = q); milestone qou-sdx0, bean sdx9.
+    The real part is a closed-form cut with a proved geometric remainder
+    (computations/closed_form_cuts.py). Returns complex value.
     """
-    z = mp.mpf(z)
-    eps = mp.mpf("1e-7")
-
-    def integrand(u):
-        lg = q_log_lambert(u, q, qi)
-        return -lg / u
-
-    if z <= q:
-        return mp.quad(integrand, [mp.mpf("1e-30"), z])
-    part1 = mp.quad(integrand, [mp.mpf("1e-30"), q - eps])
-
-    def arc(theta):
-        u = q + eps * mp.e ** (1j * theta)
-        du = 1j * eps * mp.e ** (1j * theta)
-        return integrand(u) * du
-
-    part_arc = mp.quad(arc, [mp.pi, 0])
-    part3 = mp.quad(integrand, [q + eps, z])
-    return part1 + part_arc + part3
+    del qi  # the closed form needs q only
+    re, im = li2q_pochhammer(mp.mpf(z), q, branch=+1)
+    return mp.mpc(re.mid, im)
 
 
 # ── Candidates as per-generator functionals F(|V̂|) ───────────────────

@@ -23,9 +23,9 @@ fundamental group (Artin's pure braid generators), which is not proved here.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
-open Set Metric QOU.MathlibExt
+open Set Metric _root_.MathlibExt
 
 variable {E A : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
@@ -74,4 +74,4 @@ theorem flat_gauge_of_generators (hD : IsOpen D) (h₁ : IsFlatOn ω₁ ω₁' D
   rw [flatGauge_of_mem x₀.2, LocalCocycle.gauge_eq_along hconj (Path.refl x₀)]
   simp [LocalCocycle.gaugeAlong, LocalCocycle.transport_refl, c']
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

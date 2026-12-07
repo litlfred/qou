@@ -1,0 +1,156 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-02T20:42:16.874915+00:00",
+  "commitSha": "23e679a9d62cf66f317e75bbb571a2c640417329",
+  "assertions": [
+    {
+      "name": "parabolic_dipole_9_10_coset_and_lusztig_identities_85dps",
+      "computed": "1.02951151789360578e-84",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOU.StandardModel.AlphaEmParabolicCosetDim (qFactU_ten_parabolic_coset & parabolic_ind_ten_eight_lusztig_generic_sum)"
+    },
+    {
+      "name": "specht_6_4_strictly_exceeds_parabolic_9_10",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.AlphaEmParabolicCosetDim.specht_six_four_strict_excess"
+    },
+    {
+      "name": "verlinde_su2_g4_exact_16_136_800_3611_85dps",
+      "computed": "1.31777474290381540e-82",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "Beauville (1996) Verlinde formula & bring_spin_and_verlinde_counts"
+    },
+    {
+      "name": "hitchin_fuchsian_8_over_12pi_eq_2_over_3pi_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-81",
+      "source": "QOU.Transcendental.BringsSurface.ComplexifiedCartanHitchinArchimedean"
+    },
+    {
+      "name": "faddeev_s_dual_reduces_mtower_orientation_residual_below_1e81",
+      "computed": "2.25205644539226265e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-81",
+      "source": "Faddeev (1999) modular double & Jacobi theta Poisson inversion"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 5,
+  "computation": "complexified-cartan-modular-double-hitchin",
+  "scriptFile": "complexified_cartan_modular_double_hitchin_probe.py",
+  "scriptHash": "9b3223b68d6f",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/complexified_cartan_modular_double_hitchin_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/complexified_cartan_modular_double_hitchin_probe.py"
+  },
+  "description": "85-dps proton-pinned certificate for Q1-Option 2 ([9]_q0[10]_q0 = [10]_q0!/[8]_q0! parabolic dipole quantum dimension and Lusztig generic-degree sum) and W3-00 (Bring g=4 Verlinde 16/136/800/3611, Hitchin 8/(12*pi)=2/(3*pi), and Faddeev S-dual nome tilde_p = exp(-pi^2/ln q_0) reducing M_tower orientation residual below 1e-81).",
+  "contentBlock": "prop:complexified-cartan-modular-double-hitchin",
+  "parameters": {
+    "work_dps": 85,
+    "out_dps": 65,
+    "q0_proton": "1.1099785827513808075916690956107688798744991218735787360728142402"
+  },
+  "data": {
+    "parabolic_dipole_9_10": {
+      "q9_mul_q10": "123.26653052568763804546257187574009308262895784837175292036394845",
+      "qfact10_div_qfact8": "123.26653052568763804546257187574009308262895784837175292036394845",
+      "qSym2Dim_9": "61.299280219944183872015243518793546052569489020241536066337939312",
+      "qWedge2Dim_10": "61.299280219944183872015243518793546052569489020241536066337939312",
+      "lusztig_deg_10": "0.16968826756991525964441231970637407862753681486579071132248244857",
+      "lusztig_deg_9_1": "4.9923496590819105827576785142213200406833314754975777645035089619",
+      "lusztig_deg_8_2": "50.063604416822416193204043496400581034565492070611342019013617371",
+      "lusztig_deg_8_1_1": "63.048538523131485427098759031190497888069266011899464661020830707",
+      "specht_6_4_dq": "133.43229282400739028651244494347169114573731967044434129624892379",
+      "specht_6_4_excess_over_9_10": "10.165762298319752241049873067731598063108361822072588375884975344",
+      "coset_index_residual": "1.02951151789360578e-84",
+      "schur_weyl_residual": "1.02951151789360578e-84",
+      "lusztig_sum_residual": "1.02951151789360578e-84"
+    },
+    "bring_hitchin_and_verlinde_g4": {
+      "genus": 4,
+      "first_betti_b1": 8,
+      "gysin_torsion_order_2g_minus_2": 6,
+      "psl2_flag_index_S5": 120,
+      "goldman_total_strata": 13,
+      "goldman_even_w2_zero_strata": 7,
+      "goldman_odd_obstructed_strata": 6,
+      "shatz_jump": "(0,0) -> (3,-3)",
+      "even_spin_bundles_K_half": 136,
+      "odd_spin_bundles_K_half": 120,
+      "verlinde_su2_g4": {
+        "k_1": "16.000000000000000000000000000000000000000000000000000000000000000",
+        "k_2": "136.00000000000000000000000000000000000000000000000000000000000000",
+        "k_3": "800.00000000000000000000000000000000000000000000000000000000000000",
+        "k_4": "3611.0000000000000000000000000000000000000000000000000000000000000"
+      },
+      "verlinde_max_trig_residual": "1.31777474290381540e-82",
+      "fuchsian_chern_weil_curvature_12pi": "37.699111843077518861551720599354034610366032792501269851699335108",
+      "fuchsian_zero_mode_density_8_over_12pi": "0.21220659078919378102517835116335248271261286098727526499688979208",
+      "bring_zero_mode_2_over_3pi": "0.21220659078919378102517835116335248271261286098727526499688979208",
+      "hitchin_bridge_residual": "0.0"
+    },
+    "faddeev_modular_double_s_dual": {
+      "ln_q0": "0.10434072031951951231590627997307239705374428082898430325086225895",
+      "tilde_p_exp_neg_pi2_over_ln_q0": "8.3180159794949047148713155862744161116691482142557922005307434272e-42",
+      "single_slot_leading_residual": "3.47793381212021442e-42",
+      "two_slot_leading_residual": "6.95586762424042884e-42",
+      "bring_z5_dipole_leading_residual": "6.29164137143671338e-42",
+      "bring_z5_dipole_one_instanton_residual": "9.65167048025255422e-86",
+      "convention_d_z_leading_residual": "2.00151784007149299e-42",
+      "convention_d_z_one_instanton_residual": "1.60861174670875904e-86",
+      "leading_residuals_without_s_dual": {
+        "x_eq_1": "3.47793381212021442e-42",
+        "x_eq_q0": "3.47793381212021442e-42",
+        "x_eq_1p7": "3.35312336686216431e-42",
+        "x_eq_5": "8.13709535054307782e-43"
+      },
+      "one_instanton_s_dual_residuals": {
+        "x_eq_1": "9.65167048025255422e-86",
+        "x_eq_q0": "2.25205644539226265e-85",
+        "x_eq_1p7": "1.76947292137963494e-85",
+        "x_eq_5": "1.93033409605051084e-85"
+      },
+      "full_theta_s_dual_residuals": {
+        "x_eq_1": "9.65167048025255422e-86",
+        "x_eq_q0": "2.25205644539226265e-85",
+        "x_eq_1p7": "1.76947292137963494e-85",
+        "x_eq_5": "1.93033409605051084e-85"
+      },
+      "max_one_instanton_residual": "2.25205644539226265e-85",
+      "max_full_theta_residual": "2.25205644539226265e-85"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218735787360728142402"
+}

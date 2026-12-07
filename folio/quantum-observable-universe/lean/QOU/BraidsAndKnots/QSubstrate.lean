@@ -1,6 +1,6 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 import HeckeTemperleyLieb.Common
+import QOU.Core.QStep
 
 /-!
 # QOU.HeckeAlgebra.QSubstrate — q_0 specialisation
@@ -18,7 +18,7 @@ under the categorical mass-ratio formula (per
   yet; the Python compute layer derives the 50-dps value).
 - `c_q : ℝ` — speed of light in cat units, `c_q = 1 / (q_0 - 1)`.
 - `hbarQ : ℝ` — Planck constant in cat units, `(q_0 - 1) / q_0`.
-- `markovParameter : ℝ` — `z = 1 / (q_0^{1/2} + q_0^{-1/2})`.
+- `markovParameter : ℝ` — `z = q_0³ / (q_0² + 1)` (convention D; was convention C until 2026-12-04).
 - `eta_q : ℝ` — operational entropy, `(2q_0 - 1) / q_0³`.
 
 ## Categorical content
@@ -91,8 +91,7 @@ theorem c_q_pos : 0 < c_q := by
   exact div_pos one_pos q_0_sub_one_pos
 
 /-- **Planck constant in cat units**: `ℏ_q := 1 - q_0⁻¹` (`qou-6bla`). -/
-noncomputable def hbarQ : ℝ := 1 - q_0⁻¹
-
+noncomputable def hbarQ : ℝ := QStep.stepBwd q_0⁻¹
 /-- `ℏ_q > 0`. -/
 theorem hbarQ_pos : 0 < hbarQ := by
   unfold hbarQ
@@ -103,16 +102,25 @@ theorem c_q_mul_hbar_q : c_q * hbarQ = 1 / q_0 := by
   unfold c_q hbarQ
   field_simp [ne_of_gt q_0_sub_one_pos, q_0_ne_zero]
 
-/-- **Markov parameter**: `z := 1 / (q_0^{1/2} + q_0^{-1/2})`.  This
-    is the eigenvalue of the Markov-trace stabilisation operator
-    (per `prop:markov-trace-axioms`). -/
+/-- **Markov parameter**, convention D: `z := q_0³ / (q_0² + 1)` (owner
+    ruling 2026-08-15, convention C excised).  This is the eigenvalue of the
+    Markov-trace stabilisation operator (per `prop:markov-trace-axioms`).
+    Until 2026-12-04 this definition carried the excised convention-C value
+    `1 / (q_0^{1/2} + q_0^{-1/2})`; changed as a corpus-derived fix after the
+    2026-12-04 red team (`docs/audits/2026-12-04-gg-derivation-chain-red-team.md`, W6). -/
 noncomputable def markovParameter : ℝ :=
-  1 / (q_0 ^ ((1 : ℝ) / 2) + q_0 ^ (-(1 : ℝ) / 2))
+  q_0 ^ 3 / (q_0 ^ 2 + 1)
 
-/-- `√q_0 > 0` (immediate from `q_0 > 0`). -/
-theorem q_0_sqrt_pos : 0 < q_0 ^ ((1 : ℝ) / 2) := by
-  apply Real.rpow_pos_of_pos
-  exact lt_trans one_pos q_0_gt_one
+
+/-- **A square root of the substrate parameter** — a real `t` with `t² = q_0`.
+
+The Wenzl–Markov data lives in the half-power variable `t` (`q = t²`), but a
+square root of `q_0` is an analytic object, so this module only *asks* for one
+as a bundled hypothesis; `QOU.Transcendental.BraidsAndKnots.QSubstrateSqrt`
+supplies the positive root behind the cut. Nothing here depends on which root. -/
+structure SubstrateRoot where
+  t : ℝ
+  sq_eq : t ^ 2 = q_0
 
 /-- **Operational entropy**: `η_q := (2q_0 - 1) / q_0^3`. -/
 noncomputable def eta_q : ℝ := (2 * q_0 - 1) / q_0 ^ 3

@@ -55,7 +55,7 @@ structure JSJStratification (W : Braid) where
     The class is left abstract (`trM`, `phiQ`, `mark_z` are supplied
     by an instance); its purpose is to record the *per-braid*
     discipline that supersedes the per-generator
-    `prop:mass-endomorphism-tower`. -/
+    `conj:mass-endomorphism-tower`. -/
 class PerBraidMassTower (W : Braid) where
   /-- Markov trace of a sub-braid as a real value. -/
   trM : Braid → ℝ

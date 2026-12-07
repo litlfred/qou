@@ -14,6 +14,8 @@ description: >-
   front of a FALSE statement (§9) — so use it when planting or auditing a cited
   `sorry`. Emits per-block QA sidecar params under the `proof-no-*` criteria.
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # lean-proof-vacuity-audit
@@ -212,7 +214,7 @@ trivial sibling *shadows* the real library decl. Handle each by class — never
 silently bless a bare `: True`:
 
 - **Shadow** — the ref's decl-path resolves to a real library decl. The stub is
-  pure shadowing: **delete it** (the block then resolves to the real proof). Do
+  pure shadowing: **retire it to the Recycle Bin** with `scripts/retire-to-fsh-guts.sh` (never a bare delete; owner 2026-12-03, [`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md)); the block then resolves to the real proof. Do
   NOT exempt. See the **no-shadowing-stubs** directive in AGENTS.md §0a.
 - **Genuine placeholder** — no library formalisation exists. The block is an
   *unformalised* proposition asserting `: True` — **flag it** (honest fix: state

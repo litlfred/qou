@@ -1,3 +1,4 @@
+import QOU.Core.ComplexCutDomains
 import QOU.Transcendental.QCalculus.ComplexDilogarithmSlit
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 
@@ -61,6 +62,8 @@ primitive would have repeated it.
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms. `qou-clx8` is explicit
 that closing it does not move the sum rule; Route 5 is a restatement.
+
+Archimedean step: T1 `analyticOnNhd_cLiTwoExt` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.MathlibExt
@@ -68,9 +71,6 @@ namespace QOU.MathlibExt
 open Complex MeasureTheory Metric Set Interval
 
 /-! ### `ℂ ∖ [1,∞)` is open -/
-
-/-- The complement of the cut, as a predicate: `w.im ≠ 0 ∨ w.re < 1`. -/
-def notCut : Set ℂ := {w : ℂ | w.im ≠ 0 ∨ w.re < 1}
 
 /-- **`ℂ ∖ [1,∞)` is open.** Its complement `{w | w.im = 0 ∧ 1 ≤ w.re}` is the
 intersection of two closed preimages. -/
@@ -81,8 +81,6 @@ theorem isOpen_notCut : IsOpen notCut := by
   rw [← isClosed_compl_iff, hc]
   exact (isClosed_singleton.preimage Complex.continuous_im).inter
     (isClosed_Ici.preimage Complex.continuous_re)
-
-theorem mem_notCut_iff {w : ℂ} : w ∈ notCut ↔ (w.im ≠ 0 ∨ w.re < 1) := Iff.rfl
 
 /-! ### The uniform lower bound — the piece Mathlib does not supply -/
 

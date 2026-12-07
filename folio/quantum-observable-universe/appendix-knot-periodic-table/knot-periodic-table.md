@@ -31,7 +31,7 @@ and $m_{\mathfrak{n}} = 2\mathcal{S}_{\mathfrak{u}\mathfrak{d}} + \mathcal{S}_{\
 the nucleon masses from the pair Skein formula
 ([pair Skein mass formula](#lem:pair-skein-mass-formula)), $B/A$ is the
 binding energy per nucleon from the Skein polynomial of the
-multi-nucleon Hopf link (AME2020 values used here), and
+multi-nucleon Hopf link (AME2020 \cite{ame2020} values used here), and
 $m_e \approx 0.511$ MeV is the electron mass.
 
 All individual knot types satisfy the embeddability closure
@@ -112,7 +112,7 @@ with anomalously high $B/A$.
 $2, 8, 20, 28, 50, 82, 126$ (neutrons).
 
 **Input parameters** (legacy atlas evaluation):
-The monograph's primary :refterm[aether]{#aether} anchor is the proton-pinned $q_0 = 1.109978582751381\ldots$ (from $m_{\mathfrak{p}}/m_e$); the legacy element rows below were evaluated at the muon-pinned $q_0^{(\mu)} = 1.109978595642739\ldots$ (16 dps) and inject empirical CODATA nucleon masses and AME2020 $B/A$ values into the constituent-sum mass formula above:
+The monograph's primary :refterm[aether]{#aether} anchor is the proton-pinned $q_0 = 1.109978582751381\ldots$ (from $m_{\mathfrak{p}}/m_e$); the legacy element rows below were evaluated at the muon-pinned $q_0^{(\mu)} = 1.109978595642739\ldots$ (16 dps) and inject empirical CODATA \cite{codata2022} nucleon masses and AME2020 $B/A$ values into the constituent-sum mass formula above:
 $\hbar_q = 1 - q_0^{-1} \approx 0.09908$,
 $\mathfrak{E}_{\times} = \tfrac{1}{2}(q_0 - q_0^{-1}) \approx 0.10453$,
 $m_{\mathfrak{p}} \approx {{ folio-assistant-sci.library.codata-2022.proton-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}$,

@@ -10,6 +10,9 @@ The compute-integration-watcher I9 audit therefore classifies this
 script as `ok_acknowledged_anchor` rather than as a registry-bypass
 violation.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 #!/usr/bin/env python3
@@ -234,7 +237,7 @@ def markov_trace_symbolic_eval(Z, N, include_inter, m_pp, m_pn, m_nn,
 def tower_mass_symbolic_eval(Z, N, include_inter, m_pp, m_pn, m_nn,
                               q_val, precision=30):
     """Full tower mass 𝔪 = |ΠV̂| + ΣΦ_q(|V̂|) + z²ΣΦ_q(|V̂V̂|)
-    per prop:mass-endomorphism-tower.
+    per conj:mass-endomorphism-tower.
 
     Uses V_full = w_sym·V_sym + w_std·V_s + w_alt·V_alt per generator.
     Returns dict {desc, single, cross, total, V_full_list}.
@@ -461,7 +464,7 @@ def markov_trace_schur_weyl_eval(Z, N, include_inter, q_val, precision=50):
     intrinsically per-generator and don't have an immediate
     Schur-Weyl per-partition reformulation; they remain in
     `tower_mass_symbolic_eval` flagged for re-derivation. The
-    per-braid tower (`prop:per-braid-mass-tower`) replaces them.
+    per-braid tower (`conj:per-braid-mass-tower`) replaces them.
 
     Caveat: the underlying `mn_character` is the q=1 limit of the
     Hecke character (Murnaghan-Nakayama). The full q-deformed
@@ -507,8 +510,8 @@ def test_tower_binding():
         ("3He",  2,  1,   7.72,  1, 1, 1),
         ("4He",  2,  2,  28.30,  1, 1, 1),
         ("6Li",  3,  3,  32.00,  1, 1, 1),
-        ("12C",  6,  6,  92.16,  1, 1, 1),
-        ("16O",  8,  8, 127.62,  1, 1, 1),
+        ("12C",  6,  6,  _NI.AME2020_B_C12_MEV,  1, 1, 1),
+        ("16O",  8,  8, _NI.AME2020_B_O16_MEV,  1, 1, 1),
     ]
 
     print(f"  {'Atom':>6} {'A':>3} {'m_free':>15} {'m_atom':>15} "
@@ -540,33 +543,33 @@ if __name__ == "__main__":
         ("3He",  2,  1,   7.72,  1, 1, 1),
         ("4He",  2,  2,  28.30,  1, 1, 1),
         ("6Li",  3,  3,  32.00,  1, 1, 1),
-        ("7Li",  3,  4,  39.24,  1, 1, 1),
-        ("9Be",  4,  5,  58.17,  1, 1, 1),
-        ("10B",  5,  5,  64.75,  1, 1, 1),
+        ("7Li",  3,  4,  _NI.AME2020_B_Li7_MEV,  1, 1, 1),
+        ("9Be",  4,  5,  _NI.AME2020_B_Be9_MEV,  1, 1, 1),
+        ("10B",  5,  5,  _NI.AME2020_B_B10_MEV,  1, 1, 1),
         # A = 11-20
         ("11B",  5,  6,  76.20,  1, 1, 1),
-        ("12C",  6,  6,  92.16,  1, 1, 1),
-        ("13C",  6,  7,  97.11,  1, 1, 1),
+        ("12C",  6,  6,  _NI.AME2020_B_C12_MEV,  1, 1, 1),
+        ("13C",  6,  7,  _NI.AME2020_B_C13_MEV,  1, 1, 1),
         ("14C",  6,  8, 105.66,  1, 1, 1),
-        ("14N",  7,  7, 104.66,  1, 1, 1),
-        ("15N",  7,  8, 115.49,  1, 1, 1),
-        ("16O",  8,  8, 127.62,  1, 1, 1),
-        ("17O",  8,  9, 131.76,  1, 1, 1),
-        ("18O",  8, 10, 139.81,  1, 1, 1),
-        ("19F",  9, 10, 147.80,  1, 1, 1),
-        ("20Ne", 10, 10, 160.65, 1, 1, 1),
+        ("14N",  7,  7, _NI.AME2020_B_N14_MEV,  1, 1, 1),
+        ("15N",  7,  8, _NI.AME2020_B_N15_MEV,  1, 1, 1),
+        ("16O",  8,  8, _NI.AME2020_B_O16_MEV,  1, 1, 1),
+        ("17O",  8,  9, _NI.AME2020_B_O17_MEV,  1, 1, 1),
+        ("18O",  8, 10, _NI.AME2020_B_O18_MEV,  1, 1, 1),
+        ("19F",  9, 10, _NI.AME2020_B_F19_MEV,  1, 1, 1),
+        ("20Ne", 10, 10, _NI.AME2020_B_Ne20_MEV, 1, 1, 1),
         # A = 21-40
-        ("22Ne", 10, 12, 177.77, 1, 1, 1),
-        ("23Na", 11, 12, 186.56, 1, 1, 1),
-        ("24Mg", 12, 12, 198.26, 1, 1, 1),
-        ("27Al", 13, 14, 224.95, 1, 1, 1),
-        ("28Si", 14, 14, 236.54, 1, 1, 1),
-        ("31P",  15, 16, 262.92, 1, 1, 1),
-        ("32S",  16, 16, 271.78, 1, 1, 1),
-        ("35Cl", 17, 18, 298.21, 1, 1, 1),
-        ("36Ar", 18, 18, 306.72, 1, 1, 1),
-        ("39K",  19, 20, 333.72, 1, 1, 1),
-        ("40Ca", 20, 20, 342.05, 1, 1, 1),
+        ("22Ne", 10, 12, _NI.AME2020_B_Ne22_MEV, 1, 1, 1),
+        ("23Na", 11, 12, _NI.AME2020_B_Na23_MEV, 1, 1, 1),
+        ("24Mg", 12, 12, _NI.AME2020_B_Mg24_MEV, 1, 1, 1),
+        ("27Al", 13, 14, _NI.AME2020_B_Al27_MEV, 1, 1, 1),
+        ("28Si", 14, 14, _NI.AME2020_B_Si28_MEV, 1, 1, 1),
+        ("31P",  15, 16, _NI.AME2020_B_P31_MEV, 1, 1, 1),
+        ("32S",  16, 16, _NI.AME2020_B_S32_MEV, 1, 1, 1),
+        ("35Cl", 17, 18, _NI.AME2020_B_Cl35_MEV, 1, 1, 1),
+        ("36Ar", 18, 18, _NI.AME2020_B_Ar36_MEV, 1, 1, 1),
+        ("39K",  19, 20, _NI.AME2020_B_K39_MEV, 1, 1, 1),
+        ("40Ca", 20, 20, _NI.AME2020_B_Ca40_MEV, 1, 1, 1),
     ]
 
     print(f"  {'Atom':>6} {'A':>3} {'|tr_M(atom)|':>25} {'|tr_M(free)|':>25}")
@@ -595,7 +598,7 @@ if __name__ == "__main__":
     print(f"    |tr_M(p)|  = {abs(tr_p)!s}")
     print(f"    |tr_M(n)|  = {abs(tr_n)!s}")
     print(f"    Q_cat      = |tr_M(n)| - |tr_M(p)| = {Q_beta_cat!s}")
-    print(f"    E_0 (β)    = 0.78233341 / Q_cat = {E_0_cat!s} MeV/cat.unit")
+    print(f"    E_0 (β)    = 0.78233356 / Q_cat = {E_0_cat!s} MeV/cat.unit")
     print()
 
     print(f"  {'Atom':>6} {'Z':>3} {'N':>3} {'A':>3} "
@@ -657,7 +660,7 @@ if __name__ == "__main__":
             "Track A: CRT-style high-precision Markov trace evaluation "
             "via mpmath. Avoids float underflow/overflow for heavy atoms. "
             "Evaluates tr_M(W) at q_0 with 50-digit precision. "
-            "β-decay calibration: E_0 = 0.78233341 / (|tr_M(n)| - |tr_M(p)|)."
+            "β-decay calibration: E_0 = 0.78233356 / (|tr_M(n)| - |tr_M(p)|)."
         ),
         "timestamp": datetime.now(timezone.utc).isoformat(),
         # P2.5 marker — mpmath-only numerical path; polynomial-in-q

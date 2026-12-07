@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "barry-rodejohann2011",
+  "type": "article-journal",
+  "title": "Neutrino mass sum-rules in flavor symmetry models",
+  "author": [
+    {
+      "family": "Barry",
+      "given": "James"
+    },
+    {
+      "family": "Rodejohann",
+      "given": "Werner"
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "volume": "842",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1007.5217",
+  "note": "arXiv:1007.5217v2 (27 Sep 2010). UNVERIFIED: journal/volume from memory (Nucl. Phys. B 842), not checked against a publisher page. ACCESS: light ingest, no full text in public qou; PDF supplied by the owner 2026-12-06 and not committed. Topic: neutrino mass sum-rules from A4/S4/T' flavor models; particle-phenomenology, no QOU derivation depends on it."
+}

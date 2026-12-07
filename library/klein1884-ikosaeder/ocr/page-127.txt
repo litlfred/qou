@@ -1,0 +1,59 @@
+118° I, 5. Allgemeine Theoreme und Gesichtspunkte.
+
+(2) Z2 sein, weil jeder Summand (' _ „) selber 54 ist, und das
+
+wäre nicht minder ein Widerspruch.
+
+Wir nehmen jetzt erstens die Zahl der v; gleich 2, schreiben also
+statt (2) einfach:
+
+re)
+
+2
+
+1 1
+aruen
+
+oder:
+
+Nun kann, wie selbstverständlich, keines der v; > N sein; es ist also
+
+> Wir schliessen hiernach, dass im vorliegenden Falle L
+Fa 1
+
+£ en 1
+und 4 beide gleich ;; sein müssen. Also kommt:
+2
+
+(3) vw=Ww=N,
+wo N beliebig ist, und dies ist unser erstes Lösungssystem.
+
+Nehmen wir ferner die Zahl der v; gleich 3 und setzen also statt
+(2) die Gleichung:
+
+1 1 1 2
+
+(4) „r,.r,=!tr
+So sage ich zuvörderst: Mindestens eines der v; muss gleich 2 sein.
+Wäre nämlich jedes der drei », 23, so würde die linke Seite von (4)
+<1 werden, was unmöglich ist. Wir setzen also etwa v, —=2. So bleibt:
+
+1 1 1 2
+„tr, str
+
+Es ist nun möglich, dass noch ein zweites v, sagen wir v,, gleich 2
+ist. Wir finden dann:
+
+Hiermit haben wir unser zweites Lösungssystem, das wir folgendermassen
+bezeichnen wollen, unter n eine beliebige Zahl verstanden:
+
+(5) N=2n,v-23, ,-2 „=n.
+Ist aber keine der beiden Zahlen »,, v, gleich 2, so muss mindestens
+eine derselben 3 sein. Denn anderenfalls wäre — + „Sy n ,
+
+während es doch >4 — sein soll. Demnach setzen wir v, = "3. So bleibt:
+1
+nmetr
+Es ist also jedenfalls »; <6. Dagegen können wir nach Belieben
+v;—= 3,4, 5 wählen. Wir bekommen dementsprechend N = 12, 24, 60,
+womit jedesmal alle unsere Bedingungen befriedigt sind. ES gibt also

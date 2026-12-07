@@ -25,14 +25,14 @@ import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Algebra.CharZero.Defs
+import QOU.Core.QStep
 
 namespace QOU.QBeta.DFrame
 
 variable {K : Type*} [Field K]
 
 /-- `h = q - q⁻¹`, the substrate difference. Convention-free. -/
-def hq (q : K) : K := q - q⁻¹
-
+def hq (q : K) : K := QStep.stepTwo q q⁻¹
 /-- The convention-D Markov parameter `z_D = q³/(q²+1)` (owner ruling 2026-08-15 R1). -/
 noncomputable def zD (q : K) : K := q ^ 3 / (q ^ 2 + 1)
 

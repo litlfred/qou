@@ -66,6 +66,7 @@ import QOU.Confinement.FlavourDoubletFourStrands
 import QOU.Confinement.PhotonPairNormalForm
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Algebra.Order.Field.Basic
+import QOU.Core.QStep
 
 namespace QOU.QuarkState.DecayGammaGammaFourStrand
 
@@ -86,8 +87,7 @@ section Generic
 variable {K : Type*} [Field K]
 
 /-- `h = q − q⁻¹`. -/
-def hh (q : K) : K := q - q⁻¹
-
+def hh (q : K) : K := QStep.stepTwo q q⁻¹
 /-- The photon `γ(φ) = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹` in the `(3,1)` of `H₄`
 (`σ₀ ↦ F.s1`, `σ₁ ↦ F.s2`). -/
 def photonM (q a0 a1 a2 : K) : Matrix (Fin 3) (Fin 3) K :=

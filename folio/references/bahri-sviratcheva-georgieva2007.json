@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bahri-sviratcheva-georgieva2007",
+  "type": "article-journal",
+  "title": "Physical significance of q-deformation and many-body interactions in nuclei",
+  "author": [
+    {
+      "family": "Bahri",
+      "given": "C."
+    },
+    {
+      "family": "Sviratcheva",
+      "given": "K. D."
+    },
+    {
+      "family": "Georgieva",
+      "given": "A. I."
+    }
+  ],
+  "container-title": "arXiv preprint nucl-th/0703068",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/nucl-th/0703068",
+  "note": "sp_q(4) pairing model; kappa solved per nucleus from experimental energy (fit), strengths fixed. Additional authors not captured from the upload. Cited in the q-deformation audit (PR 12147). Light ingest (owner 2026-12-04): bib entry only, no full text in qou. ACCESS: arXiv preprint, open to read; arxiv.org not reachable from the agent container, so journal venue and full author list are UNVERIFIED; read from the user's upload 2026-12-05."
+}

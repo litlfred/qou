@@ -13,5 +13,8 @@
   "label": "sec:crossing-energy-intro",
   "kind": "prose",
   "text": "crossing-energy-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

@@ -1,0 +1,39 @@
+{
+ "results": {
+  "sigma_over_lambda": "0.58786676667984251002",
+  "c_fcc": "0.82900418571000854761",
+  "max_normalisation_error": "0.0",
+  "max_certified_radius_g": "1.8621e-82",
+  "g_by_A": {
+   "6": "0.5193059385",
+   "16": "0.6421252596",
+   "28": "0.7004562665",
+   "40": "0.7331349963",
+   "65": "0.772373064",
+   "100": "0.8025684933",
+   "120": "0.8141550672",
+   "150": "0.8274411496",
+   "200": "0.843209578",
+   "250": "0.8544590621"
+  },
+  "a_eff_mean_MeV": "9.274712981",
+  "SSE": {
+   "L_H": "13880.164",
+   "K1_fcc": "20537.138",
+   "K2_sphere": "11632.741",
+   "none": "56598.702"
+  },
+  "pct_decoys_worse_L_H": "0.856"
+ },
+ "predictions_held": {
+  "H1": true,
+  "H2": true,
+  "H3": true,
+  "H4": true,
+  "H5": false
+ },
+ "inputs_note": "per_row.json float64 comparison rows; g(A) by certified ball integration (python-flint acb.integral, 280 bits); scoring at 80 dps",
+ "scope": "(a) diagnostic; nothing wired",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

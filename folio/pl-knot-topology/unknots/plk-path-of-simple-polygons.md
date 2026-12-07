@@ -1,1 +1,0 @@
-Let $t \mapsto (v_0(t), \dots, v_{N-1}(t))$, $t \in [0,1]$, be a continuous family of vertex tuples in $\mathbb{R}^3$ such that each :refterm[polygon]{#polygon} $P_t$ with these vertices is simple. Then $P_0$ and $P_1$ are :refterm[Δ-equivalent]{#delta-equivalence}.

@@ -8,7 +8,8 @@ export default proposition({
     ref: "qou:QOU.BraidKnot.h3_trace_standard_basis",
     validation: "leanok",
   },
-  uses: ["prop:e-infinity-page-identifications"],
+  uses: [],
+  proofs: ["prf:spectral-sequence-h3-explicit"],
   tags: [
     "spectral-sequence",
     "explicit-differentials",
@@ -16,6 +17,7 @@ export default proposition({
     "computation",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:e-infinity-page-identifications` from uses: the pages are explicit identities in the cocentre of H_3 over a generic commutative ring; the E-infinity identification with mass-formula terms is a downstream reading, not an input (transitive step of the 2026-12-01 propagation pass)." },
     {
       kind: "status",
       date: "2026-11-27",

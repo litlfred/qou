@@ -1,1 +1,0 @@
-The :defterm[unknot]{#unknot} is the :refterm[polygonal link]{#polygonal-link} in $\mathbb{R}^3$ with one component, the triangle with vertices $(0,0,0)$, $(1,0,0)$ and $(0,1,0)$. A one-component link is unknotted when it is :refterm[Δ-equivalent]{#delta-equivalence} to the unknot.

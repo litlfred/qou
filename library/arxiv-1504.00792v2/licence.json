@@ -1,0 +1,6 @@
+{
+ "status": "unknown",
+ "id": null,
+ "basis": "arXiv 1504.00792v2 (submitted 3 Apr 2015, v2 16 Jan 2017; metadata from export.arxiv.org API this session). The export API does not report the licence and arxiv.org itself was not consulted (owner-ruled export.arxiv.org route); outside the 1991-2003 assumed-licence window, so the licence is not asserted here. Published as Invent. Math. 208 (2017) 109-189, doi:10.1007/s00222-016-0687-z. NB: the dispatch named arXiv:1504.05176, which the API resolves to a different paper (Boutillier-Bouttier-Chapuy-Corteel-Ramassamy, Dimers on Rail Yard Graphs); the title search resolves this paper to 1504.00792. PDF not committed (kept out of the public repo; derived KG only, owner ruling: derived KG is fair use).",
+ "written_by": "mtower F3c ingest child (session_01EucfRmdPJPaA1LWfsZ3Gyd)"
+}

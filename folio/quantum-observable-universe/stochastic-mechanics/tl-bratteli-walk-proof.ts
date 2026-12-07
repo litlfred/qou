@@ -1,0 +1,9 @@
+import { proof } from "../../schema/builders";
+
+export default proof({
+  label: "prf:tl-bratteli-walk",
+  of: "prop:tl-bratteli-walk",
+  title: "Proof of the Bratteli walk proposition",
+  uses: ["prop:tl-bratteli-walk"],
+  lean: { ref: "qou:QOU.Core.QStepIdentities.p_down_rate" },
+});

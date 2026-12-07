@@ -20,6 +20,9 @@
   "foreshadows": [
     "papers/quantum-observable-universe/blocks/conj-kashaev-volume-conjecture"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-vol-through-tau"
+  ],
   "cites": [
     "references/kashaev1997",
     "references/murakami-murakami2001"

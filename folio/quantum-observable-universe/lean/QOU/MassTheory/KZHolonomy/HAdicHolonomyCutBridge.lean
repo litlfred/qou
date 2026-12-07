@@ -8,7 +8,7 @@ import QOU.Core.LawvereCut
 import Mathlib.RingTheory.PowerSeries.Basic
 
 /-!
-# Constructive `Ψ`-Cocycle Braid Representations, `h`-Adic Jet Cuts, and `[Coev E]` Bridge
+# Constructive `Ψ`-Cocycle Braid Representations, `h`-Adic Jet Cuts, and the Archimedean Comparison
 
 Constructive replacement layer outside `QOU/Transcendental/` for Knizhnik–Zamolodchikov
 braid representations and trace observables (owner ruling 2026-11-27, bean `qou-dk7p`):
@@ -24,18 +24,19 @@ braid representations and trace observables (owner ruling 2026-11-27, bean `qou-
    `jetStage f n = ∑_{k < n} coeff_k(f) X^k` modulo `Ideal.span {X^n}`. Ultrametric
    locatedness `jetStage f m - jetStage f n ∈ (X^n)` (`n ≤ m`) holds constructively with
    **no non-constructive axiom**.
-3. **Archimedean comparison via `[Coev E]` (`braidObservable_interval_sound`,
-   `braidObservable_withinResolution_of_coev`, `braidObservable_unique_of_coev`):** Connects
-   ring-valued braid observables `τ : BraidGroup m → R` evaluated under `E : CutEvaluation R K`
-   to Lawvere's single `[Coev E]` axiom (`QOU.Core.LawvereCut`), keeping all Archimedean
-   locatedness isolated at the single class `[Coev E]`.
+3. **Archimedean comparison with no axiom (`braidObservable_interval_sound`,
+   `braidObservable_withinResolution_of_located`, `braidObservable_unique_of_located`,
+   `braidObservable_abs_sub_le`):** ring-valued braid observables `τ : BraidGroup m → R`
+   under `E : CutEvaluation R K` are compared by `ev`, by the locatedness of the one
+   observable in question, or at a finite resolution. No theorem takes `[Coev E]` (owner
+   ruling 2026-11-30, "push coev").
 -/
 
 set_option autoImplicit false
 
-namespace QOU.Mass.KZHolonomy.Constructive
+namespace KZHolonomy.Constructive
 
-open Finset QOU.Mass.KZHolonomy QOU.MathlibExt.Braid QOU.Core.LawvereCut
+open Finset _root_.KZHolonomy QOU.MathlibExt.Braid QOU.Core.LawvereCut
 
 /-! ## 1. Constructive `Ψ`-cocycle representation of `BraidGroup m` in any monoid -/
 
@@ -138,7 +139,7 @@ theorem jetStage_sub_mem_span_X_pow (f : PowerSeries R) {n m : ℕ} (h : n ≤ m
 
 end PowerSeriesAdicCut
 
-/-! ## 3. Archimedean comparison bridge via Lawvere's `[Coev E]` cut axiom -/
+/-! ## 3. Archimedean comparison bridge with no axiom -/
 
 section CoevComparisonBridge
 
@@ -151,23 +152,33 @@ theorem braidObservable_interval_sound {m : ℕ} {R K : Type*} [LE K]
     lo ≤ hi :=
   (E.cut (τ b)).ev lo hi hlo hhi
 
-/-- Under Lawvere's single `[Coev E]` axiom, every ring-valued braid observable `τ b`
-is located to any positive resolution `ε > 0` in `K`. -/
-theorem braidObservable_withinResolution_of_coev {m : ℕ} {R K : Type*}
-    [Field K] [LinearOrder K] (E : CutEvaluation R K) [Coev E]
-    (τ : BraidGroup m → R) (b : BraidGroup m) {ε : K} (hε : 0 < ε) :
-    (E.cut (τ b)).WithinResolution ε :=
-  Coev.located (E := E) (τ b) ε hε
+/-- A braid observable `τ b` whose cut is located (from an explicit modulus, no axiom) is known
+to every positive resolution. Replaces the former `[Coev E]` version (owner ruling
+2026-11-30, "push coev"). -/
+theorem braidObservable_withinResolution_of_located {m : ℕ} {R K : Type*}
+    [Field K] [LinearOrder K] (E : CutEvaluation R K)
+    (τ : BraidGroup m → R) (b : BraidGroup m) (hloc : (E.cut (τ b)).Located) {ε : K}
+    (hε : 0 < ε) : (E.cut (τ b)).WithinResolution ε :=
+  hloc ε hε
 
-/-- Under Lawvere's single `[Coev E]` axiom, any two `K`-values contained in the cut of a
-braid observable `τ b` coincide. -/
-theorem braidObservable_unique_of_coev {m : ℕ} {R K : Type*}
-    [Field K] [LinearOrder K] [IsStrictOrderedRing K] (E : CutEvaluation R K) [Coev E]
-    (τ : BraidGroup m → R) (b : BraidGroup m) {x y : K}
+/-- Two `K`-values contained in a located braid-observable cut coincide (no axiom). -/
+theorem braidObservable_unique_of_located {m : ℕ} {R K : Type*}
+    [Field K] [LinearOrder K] [IsStrictOrderedRing K] (E : CutEvaluation R K)
+    (τ : BraidGroup m → R) (b : BraidGroup m) (hloc : (E.cut (τ b)).Located) {x y : K}
     (hx : (E.cut (τ b)).Contains x) (hy : (E.cut (τ b)).Contains y) :
     x = y :=
-  Coev.unique_value E (τ b) hx hy
+  hloc.eq_of_contains hx hy
+
+/-- **Finite-resolution comparison (no axiom):** at resolution `ε`, two values in the cut of a
+braid observable differ by at most `ε`. -/
+theorem braidObservable_abs_sub_le {m : ℕ} {R K : Type*}
+    [Field K] [LinearOrder K] [IsStrictOrderedRing K] (E : CutEvaluation R K)
+    (τ : BraidGroup m → R) (b : BraidGroup m) {ε : K}
+    (hres : (E.cut (τ b)).WithinResolution ε) {x y : K}
+    (hx : (E.cut (τ b)).Contains x) (hy : (E.cut (τ b)).Contains y) :
+    |x - y| ≤ ε :=
+  hres.abs_sub_le hx hy
 
 end CoevComparisonBridge
 
-end QOU.Mass.KZHolonomy.Constructive
+end KZHolonomy.Constructive

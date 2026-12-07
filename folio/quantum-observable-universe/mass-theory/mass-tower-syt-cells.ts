@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:mass-tower-syt-cells",
-  uses: ["prop:mass-endomorphism-tower", "thm:markov-trace-factorization"],
+  uses: ["conj:mass-endomorphism-tower", "thm:markov-trace-factorization"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): Implementation is stubbed in the\n[multi-level jet sum simulator](#sim:multi-level-jet-sum)." },
   ],

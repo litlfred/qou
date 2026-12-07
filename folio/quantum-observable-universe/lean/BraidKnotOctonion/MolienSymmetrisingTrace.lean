@@ -59,7 +59,7 @@ LaTeX label: `thm:molien-symmetrising-trace`
 
 namespace QOU.SchurWeyl
 
-open YoungDiagram Finset Polynomial QOU.QBeta.WenzlWeight QOU.Mathlib
+open YoungDiagram Finset Polynomial QOU.QBeta.WenzlWeight QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio
 
 section Generic
 
@@ -72,7 +72,7 @@ noncomputable def molienWeight (Q : F) (μ : YoungDiagram) : F :=
 /-- **The Molien weight is the Ocneanu weight at Markov parameter `z = 0`.** -/
 theorem ocneanuWeight_zero_eq_molienWeight (q : F) (μ : YoungDiagram) :
     ocneanuWeight q 0 μ = molienWeight (q ^ 2) μ := by
-  unfold ocneanuWeight molienWeight nPart
+  unfold molienWeight nPart; simp only [ocneanuWeight_eq_div]
   simp only [mul_zero, sub_zero, add_zero]
   rw [← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib, ← Finset.prod_div_distrib]
   refine Finset.prod_congr rfl fun x hx => ?_
@@ -96,7 +96,7 @@ theorem eval_zero_wenzlPoly (Q : F) (μ : YoungDiagram) :
 theorem eval_pow_wenzlPoly (Q : F) (hQ0 : Q ≠ 0) {r : ℕ} (hbr : levelBracket r Q ≠ 0)
     (μ : YoungDiagram) :
     (wenzlPoly Q μ).eval (Q ^ r) = (1 - Q ^ r) ^ μ.cells.card * wenzlWeight r Q μ := by
-  rw [eval_wenzlPoly, wenzlWeight, schurPrincipal, one_sub_pow_eq_mul_levelBracket r Q, mul_pow]
+  rw [eval_wenzlPoly, wenzlWeight, schurPrincipal_def, one_sub_pow_eq_mul_levelBracket r Q, mul_pow]
   have key : ∀ x ∈ μ.cells, (1 - Q) / (1 - Q ^ hook μ x) * (1 - Q ^ content x * Q ^ r)
       = (1 - Q) * ((1 - Q ^ ((r : ℤ) + content x)) / (1 - Q ^ hook μ x)) := by
     intro x _

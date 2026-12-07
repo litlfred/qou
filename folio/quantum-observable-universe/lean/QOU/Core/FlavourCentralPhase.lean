@@ -41,6 +41,18 @@ Whether the aether's grouplikes can supply an order-3 central phase is the remai
 step; `fundamental_phase_cannot_separate` shows the `SU(2)` centre `{±1}` cannot.
 -/
 
+/-! ## Naming note (owner ruling 2026-12-05, card option B)
+
+Identifiers here say "flavour" (`flavourObj`, `flavourVolumeIso`, `Flavoured…`, `Flavour…`) for
+historical reasons. The object `W` they name is the **colour** fundamental: the one rank-three axiom
+datum with `Λ³W ≅ 𝟙`. The flavour triple `u, d, s` is derived (two weights of `V` plus the
+generation-two down strand) and flavour `SU(3)` is approximate. Read every "flavour" identifier in this
+file as "the rank-three colour object `W`". The names stay until the eightfold results are re-based on
+the derived flavour triple (`docs/audits/2026-12-05-colour-vs-flavour-w.md`); the reader-facing term is
+now "colour fundamental". Wording below that contrasts a "flavour phase" with colour predates the
+ruling: the phase is that of the rank-three object `W` itself. No statement in this file changes.
+-/
+
 namespace QOU.FlavourCentralPhase
 
 open CategoryTheory MonoidalCategory
@@ -156,7 +168,7 @@ def ofCentralPhase {R : Type*} [CommRing R] (Q : QuantumObservableUniverse.{u, v
     (W L3 : Q.C) (π₃ : (W ⊗ W) ⊗ W ⟶ L3) [Epi π₃] (vol : L3 ≅ 𝟙_ Q.C)
     (z : CentralPhase Q.C) (ω : R) (hW : z.app W = ω • 𝟙 W)
     (hreg : ∀ f : 𝟙_ Q.C ⟶ W ⊗ W, (1 - ω ^ 2) • f = 0 → f = 0)
-    (t c : R) (hθ : _root_.QOU.MathlibExt.BalancedCategory.twist W = t • 𝟙 W)
+    (t c : R) (hθ : _root_.MathlibExt.BalancedCategory.twist W = t • 𝟙 W)
     (h₁ : (β_ W W).hom ▷ W ≫ π₃ = c • π₃)
     (h₂ : (α_ W W W).hom ≫ W ◁ (β_ W W).hom ≫ (α_ W W W).inv ≫ π₃ = c • π₃)
     (hc : ∀ f : 𝟙_ Q.C ⟶ 𝟙_ Q.C, (1 - c) • f = 0 → f = 0) :

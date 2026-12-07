@@ -10,20 +10,7 @@ throughout this chapter. Its braiding is symmetric, which is the
 classical case; the one-parameter deformation that breaks the symmetry
 is extracted from the braiding in [Quantum Observable Universes](#chap:qou).
 
-This chapter introduces the **quantum universe** (QU): a
-:refterm[braided monoidal category]{#braided-monoidal-category} equipped with a Frobenius--Hopf object,
-a fibre functor, and a differential calculus.  Duals are not part of
-this definition.  They are imposed in [Quantum Observable Universes](#chap:qou), on the quantum
-observable universe, where they carry the antiparticles; the
-constructions later in this chapter that do use duals — the
-:refterm[involutive structure]{#involutive-structure}, the :refterm[categorical Hodge star]{#categorical-hodge-star}, the internal
-:refterm[Poisson object]{#poisson-object} — say so in their own hypotheses.  The chapter opens with
-categorical preliminaries
-([§ Rigid monoidal categories](#sec:rigid-monoidal)), state the
-core axioms ([§ The Quantum Universe](#sec:quantum-universe)),
-and derive their first consequences — the Frobenius relation,
-involutive structure, and Tannaka--Krein reconstruction
-([§ Consequences](#sec:qu-consequences)).
+This chapter introduces the **quantum universe** (QU) and its transcribed module models. A quantum universe is a ring-free pair $(\mathbf{C}, A)$ consisting of a balanced :refterm[braided monoidal category]{#braided-monoidal-category} $\mathbf{C}$ and a [Frobenius--Hopf aether](#def:frobenius-hopf-aether) object $A$ equipped with a natural frame coaction $\delta_X \colon X \to A \otimes X$. Equipping $(\mathbf{C}, A)$ with a faithful strong monoidal transcription functor $\tau$ over a commutative counting ring $R$ yields a **model** $(\mathbf{C}, A, \tau)$ in which unit simplicity and universal first-order differentials reside on the transcribed image. Duals for general objects are not part of this definition. They are imposed in [Quantum Observable Universes](#chap:qou), on models of a quantum observable universe, where they carry antiparticles; the constructions later in this chapter that do use duals — the :refterm[involutive structure]{#involutive-structure}, the :refterm[categorical Hodge star]{#categorical-hodge-star}, the internal :refterm[Poisson object]{#poisson-object} — say so in their own hypotheses. The chapter opens with categorical preliminaries ([§ Rigid monoidal categories](#sec:rigid-monoidal)), states the core axioms ([§ The Quantum Universe](#sec:quantum-universe)), and derives their first consequences — the Frobenius relation, involutive structure, Tannaka--Krein reconstruction, and [transcription naturality](#prop:transcription-naturality-tannakian-comparison) ([§ Consequences](#sec:qu-consequences)).
 
 The QU axioms also support differential-geometric structures:
 categorical connections, jet objects, and the Hodge star

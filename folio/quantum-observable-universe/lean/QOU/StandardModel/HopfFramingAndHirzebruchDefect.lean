@@ -61,6 +61,8 @@ items under the `2026-11-20..22` owner rulings (`docs/coordination/owner-rulings
 -- Ref: [colemanglashow1961] Coleman & Glashow, Phys. Rev. Lett. 6 (1961) 423.
 -/
 
+noncomputable section
+
 namespace QOU.StandardModel.HopfFramingAndHirzebruchDefect
 
 open Matrix
@@ -329,8 +331,8 @@ theorem hypercharge_of_ribbon [CharZero K]
     QOU.StandardModel.AnomalyFreeHypercharge.IsChiralSolution h.ribbonCharges ∧
       (h.ribbonCharges.yQ = 1 / 6 ∨ h.ribbonCharges.yQ = -1 / 6) :=
   let r := QOU.StandardModel.AnomalyFreeHypercharge.anomalyFree_neutral_forces_hypercharge
-    h.ribbonCharges h.anomalyFree h.neutral
-  ⟨r.1, r.2.1⟩
+    (isUnit_iff_ne_zero.mpr (by norm_num)) h.ribbonCharges h.anomalyFree h.neutral
+  ⟨r.1, by simpa only [Ring.inverse_eq_inv, one_div, one_mul, neg_mul, neg_div] using r.2.1⟩
 
 /-! ## Section 4: Charge-Value-Free U-Spin Coleman–Glashow Theorem (`qou-pwz4`, `qou-krgl`) -/
 
@@ -356,25 +358,19 @@ def QAdjABB (qa qb : K) : Matrix (Fin 3) (Fin 3) K :=
      0, 2 * qa * qb, 0;
      0, 0, qb * qb + qb * qa]
 
-/-- At `(qa, qb) = (2/3, -1/3)`, `QAdjAAB` and `QAdjABB` reproduce `QAdjp` and `QAdjn` of
-`USpinColemanGlashowLambdaSigma`. -/
+/-- At the third-unit charges `(qa, qb) = (2, -1)` (`3Q_u, 3Q_d`), `QAdjAAB` and `QAdjABB`
+reproduce the ninth-unit `QAdjp` and `QAdjn` of `USpinColemanGlashowLambdaSigma`. -/
 theorem QAdjAAB_at_ud_eq_QAdjp :
-    QAdjAAB ((2 : K) / 3) (-(1 : K) / 3) = QOU.Eightfold.USpinColemanGlashowLambdaSigma.QAdjp := by
-  have h9 : (9 : K)⁻¹ = (3 : K)⁻¹ * (3 : K)⁻¹ := by
-    rw [show (9 : K) = 3 * 3 by ring, _root_.mul_inv_rev]
+    QAdjAAB (2 : K) (-1) = QOU.Eightfold.USpinColemanGlashowLambdaSigma.QAdjp := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    (simp [QAdjAAB, QOU.Eightfold.USpinColemanGlashowLambdaSigma.QAdjp, Q12p, Q23p,
-      div_eq_mul_inv, h9]; try ring)
+    (simp [QAdjAAB, QOU.Eightfold.USpinColemanGlashowLambdaSigma.QAdjp, Q12p, Q23p]; try norm_num)
 
 theorem QAdjABB_at_ud_eq_QAdjn :
-    QAdjABB ((2 : K) / 3) (-(1 : K) / 3) = QOU.Eightfold.USpinColemanGlashowLambdaSigma.QAdjn := by
-  have h9 : (9 : K)⁻¹ = (3 : K)⁻¹ * (3 : K)⁻¹ := by
-    rw [show (9 : K) = 3 * 3 by ring, _root_.mul_inv_rev]
+    QAdjABB (2 : K) (-1) = QOU.Eightfold.USpinColemanGlashowLambdaSigma.QAdjn := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    (simp [QAdjABB, QOU.Eightfold.USpinColemanGlashowLambdaSigma.QAdjn, Q12n, Q23n,
-      div_eq_mul_inv, h9]; try ring)
+    (simp [QAdjABB, QOU.Eightfold.USpinColemanGlashowLambdaSigma.QAdjn, Q12n, Q23n]; try norm_num)
 
 /-- When `qa = qb` (as on `Σ⁻ = dds` and `Ξ⁻ = dss` whenever `qd = qs`), both `QAdjAAB` and
 `QAdjABB` collapse to the scalar matrix `(2 * qd²) • I₃`. -/

@@ -3,19 +3,26 @@
   "name": "witness-float64-padding-audit",
   "description": "Values serialized at high precision that are really float64 expansions \u2014 fake precision. Honest zero-padding of exact short values is not flagged.",
   "data": {
-    "occurrences": 0,
-    "distinct_values": 0,
-    "files": 0,
-    "live_files": 0,
-    "new_not_baselined": 0,
-    "rows": []
+    "occurrences": 1,
+    "distinct_values": 1,
+    "files": 1,
+    "live_files": 1,
+    "new_not_baselined": 1,
+    "rows": [
+      {
+        "file": "computations/c-alpha-from-Q-beta-trace.witness.json",
+        "field": "data.route_A_topological.c_alpha_MeV",
+        "value": "2.42698950704001203959592203318607062101364135742187500000000",
+        "real_value": "2.426989507040012"
+      }
+    ]
   },
   "scriptFile": "witness_float64_padding_audit.py",
   "scriptHash": "9248499631dc",
-  "scriptCommitSha": "c4888b0e524235b23cdb51520a0887669e8a7554",
-  "commitSha": "afd5b4e6b89a9993097f6d310b7e07a2163452ca",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "commitSha": "cd5c338782a6471cda22c6915341cbbc469e31a9",
   "engine": "python",
-  "computedAt": "2026-11-28T02:22:56.162951+00:00",
+  "computedAt": "2026-12-06T14:47:58.213361+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

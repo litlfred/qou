@@ -3,6 +3,9 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.JimboGL
+import BraidKnotOctonion.ExplicitCentralIdempotentGeneral
+
+set_option autoImplicit false
 
 /-!
 # Wenzl's weights from the tensor representation
@@ -43,7 +46,7 @@ unity.  No order.
 
 namespace QOU.SchurWeyl.JimboGL
 
-open QOU.SchurWeyl QOU.Mathlib YoungDiagram SeminormalRep
+open QOU.SchurWeyl QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion YoungDiagram SeminormalRep
 
 variable {K : Type*} [Field K] [CharZero K] {d : ℕ} [NeZero d]
 
@@ -106,12 +109,12 @@ satisfy.  The correct normaliser depends on the size `n = m + 1`, and it is not 
 Inputs: G1 (`jimboMarkov`, `jimboTrace_eq_wenzl`), G2 (`qtr_jimbo_blockIdempotent`),
 `heckeProduct` bijectivity and `markovTrace_unique`.  No fitted quantity enters. -/
 
-/-- A fixed block idempotent `E_{λ,t}`. -/
-noncomputable def blockE (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ)
+/-- Constructive block idempotent `E_{λ,t}` given by the explicit Murphy–Lagrange projector
+`ExplicitCentralIdempotentGeneral.proj q m t` (`0` `Classical.choose`). -/
+noncomputable def blockE (q : K) (_hq : q ≠ 0) (_hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ)
     (lam : Nat.Partition (m + 1)) (t : StandardYoungTableau (partitionShape lam)) :
     Hecke K q q⁻¹ m :=
-  Classical.choose
-    (heckeProduct_surjective q hq hq2 m (Function.update 0 lam (Matrix.single t t 1)))
+  QOU.BraidKnot.ExplicitCentralIdempotentGeneral.proj q m t
 
 theorem heckeProduct_blockE (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     (m : ℕ) (lam : Nat.Partition (m + 1)) (t : StandardYoungTableau (partitionShape lam))
@@ -119,9 +122,15 @@ theorem heckeProduct_blockE (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRo
     heckeProduct q hq hq2 m (blockE q hq hq2 m lam t) mu
       = Function.update (0 : ∀ ν : Nat.Partition (m + 1),
           Matrix (StandardYoungTableau (partitionShape ν))
-            (StandardYoungTableau (partitionShape ν)) K) lam (Matrix.single t t 1) mu :=
-  congrFun (Classical.choose_spec
-    (heckeProduct_surjective q hq hq2 m (Function.update 0 lam (Matrix.single t t 1)))) mu
+            (StandardYoungTableau (partitionShape ν)) K) lam (Matrix.single t t 1) mu := by
+  classical
+  have hF := congrFun (AnyChar.heckeProductF_jmProj q hq hq2 m lam t) mu
+  simp only [AnyChar.heckeProductF_apply, ← heckeProduct_apply] at hF
+  change heckeProduct q hq hq2 m (blockE q hq hq2 m lam t) mu = _ at hF
+  rw [hF]
+  by_cases h : mu = lam
+  · subst h; simp
+  · simp [Pi.single_eq_of_ne h, Function.update_of_ne h]
 
 theorem qtr_jimbo_blockE (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     (m : ℕ) (lam : Nat.Partition (m + 1)) (t : StandardYoungTableau (partitionShape lam)) :
@@ -138,6 +147,7 @@ theorem qtr_jimbo_blockE (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootO
     · rw [Function.update_of_ne h, h2 mu h]; rfl
   rw [hEq, hv]
 
+omit [CharZero K] in
 theorem sum_single_diag {ι : Type*} [Fintype ι] [DecidableEq ι] :
     (∑ t : ι, Matrix.single t t (1 : K)) = 1 := by
   ext i j

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kashaev1998",
+  "type": "article-journal",
+  "title": "Quantization of Teichmüller spaces and the quantum dilogarithm",
+  "author": [
+    {
+      "family": "Kashaev",
+      "given": "Rinat M."
+    }
+  ],
+  "container-title": "Letters in Mathematical Physics",
+  "volume": "43",
+  "issue": "2",
+  "page": "105-115",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "DOI": "10.1023/A:1007460128279",
+  "URL": "https://arxiv.org/abs/q-alg/9705021",
+  "note": "arXiv:q-alg/9705021, Lett. Math. Phys. 43 (1998) 105-115. Quantizes ideal-triangulated Teichmüller spaces via multiplicative q-Weyl edge operators and realizes Pachner 2-3 moves by the quantum dilogarithm pentagon identity."
+}

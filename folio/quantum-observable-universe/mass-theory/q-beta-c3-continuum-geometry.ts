@@ -7,7 +7,7 @@ import { remark } from "../../schema/builders";
 // Both are fixed and it is now sorry-free: `#print axioms` on all five
 // declarations returns {propext, Classical.choice, Quot.sound}.
 //
-// `remark` interpreting `prop:q-beta-c3-hopf-three-fold-markov`: the .md's own
+// `remark` interpreting `rem:q-beta-c3-hopf-three-fold-markov`: the .md's own
 // framing is "the canonical q=1 shadow is J_Hopf(1) = -2 … the question is
 // whether the residual gap admits a continuum-geometric description", which is
 // that proposition's residual. It matches the sibling
@@ -23,7 +23,7 @@ export default remark({
   label: "rem:q-beta-c3-continuum-geometry",
   title:
     "The $c_3$ mass gap and continuum hyperbolic geometry: the $\\pi/3$ Lobachevsky saddle as geometric envelope",
-  interprets: "prop:q-beta-c3-hopf-three-fold-markov",
+  interprets: "rem:q-beta-c3-hopf-three-fold-markov",
   tags: [
     "mass-theory",
     "q-beta",
@@ -32,7 +32,7 @@ export default remark({
     "hyperbolic-volume",
     "faddeev",
   ],
-  uses: ["prop:q-beta-c3-hopf-three-fold-markov"],
+  uses: ["rem:q-beta-c3-hopf-three-fold-markov"],
   lean: {
     ref: "qou:QOU.MassTheory.ContinuumGeometry.vol_4_1_is_twice_tetrahedron_at_saddle",
     validation: "leanok",
@@ -55,7 +55,7 @@ export default remark({
       kind: "refined-framing",
       date: "2026-07-11",
       body:
-        "**the `c_3 → −Vol(4₁)` identification is over-scoped.** `−Vol(4₁) ≈ −2.02988` is **anchor-blind** and misses **both** substrate anchors (muon **+0.479%**, proton **−1.907%**) while the actual $c_3$ **swings 2.43%** (muon −2.0202, proton −2.0693); at the muon (CAL-2) pin it is **6.9× worse** than the precision ladder's own `−Vol(4₁)+u−(10/3)u²` near-match. So the \"continuum limit is exactly −Vol(4₁), rigorously banishing all algebraic truncations\" claim is **not** supported — it makes the muon fit worse and fails cross-anchor (§8 guard). Moreover, `c_3 → −2 = J_Hopf(q=1)` is the **canonical** q=1 shadow (registry **KC10 / KC20** `C_Hopf(2)=−2`), **not** a \"hallucination.\" The hyperbolic geometry below is real and kept (`Vol(4₁)=2·Cl₂(π/3)`, Lobachevsky saddle at `π/3`); only the $c_3$ **identification** and the \"exact/rigorous\" tier are corrected.",
+        "**CODATA-2022 re-derivation (2026-12-06).** The figures in this note (muon +0.479%, proton −1.907%, swing 2.43%, c_3 −2.0202 / −2.0693) used the AME-2020 direct Q_β. On the live CODATA-2022 derived Q_β: c_3 = −1.7605 (proton), −1.7110 (muon), σ(c_3) ≈ 0.79; −Vol(4₁) misses by +15.3% / +18.6% (≈0.3–0.4σ), so the identification is neither supported nor excluded, and the prior near-match claims are withdrawn. Trace: docs/audits/2026-12-06-codata2022-c3-corpus-trace.md. Earlier text (2026-07-11) follows in the dated record. **the `c_3 → −Vol(4₁)` identification is over-scoped.** `−Vol(4₁) ≈ −2.02988` is **anchor-blind** and misses **both** substrate anchors (muon **+0.479%**, proton **−1.907%**) while the actual $c_3$ **swings 2.43%** (muon −2.0202, proton −2.0693); at the muon (CAL-2) pin it is **6.9× worse** than the precision ladder's own `−Vol(4₁)+u−(10/3)u²` near-match. So the \"continuum limit is exactly −Vol(4₁), rigorously banishing all algebraic truncations\" claim is **not** supported — it makes the muon fit worse and fails cross-anchor (§8 guard). Moreover, `c_3 → −2 = J_Hopf(q=1)` is the **canonical** q=1 shadow (registry **KC10 / KC20** `C_Hopf(2)=−2`), **not** a \"hallucination.\" The hyperbolic geometry below is real and kept (`Vol(4₁)=2·Cl₂(π/3)`, Lobachevsky saddle at `π/3`); only the $c_3$ **identification** and the \"exact/rigorous\" tier are corrected.",
     },
   ],
 });

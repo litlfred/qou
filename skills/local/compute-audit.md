@@ -8,6 +8,8 @@ description: >
   CORRECTNESS antipatterns (P1-P16) from PERFORMANCE antipatterns
   (P17-P30). Produces a ranked workplan citing concrete files+lines.
 allowed-tools: Read Bash Grep Glob Edit Write Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Compute Audit Skill

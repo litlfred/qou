@@ -340,7 +340,7 @@ def build_atom_nf(Z, N):
             nf = hm(nf, 1, 0, 0)            # pair(0,1) uu → σ₀
             nf = hm(nf, 1, -h/2, 0)         # pair(0,2) ud → σ₀ mixed
             nf = hm(nf, 1, -h/2, 1)         # pair(1,2) ud → σ₁ mixed
-            # Gluon self-coupling: 2 σ₀ (ILP-derived, prop:mass-endomorphism-tower)
+            # Gluon self-coupling: 2 σ₀ (ILP-derived, conj:mass-endomorphism-tower)
             nf = hm(nf, 1, 0, 0)            # gluon 1
             nf = hm(nf, 1, 0, 0)            # gluon 2
         else:
@@ -739,7 +739,7 @@ def atom_V_full(Z, N):
 
     Returns (V0_full, V1_full) as floats.
 
-    Reference: prop:mass-endomorphism-tower, thm:wedderburn-mass-formula
+    Reference: conj:mass-endomorphism-tower, thm:wedderburn-mass-formula
     """
     g0_chain, g1_chain = atom_gen_chains(Z, N)
     return _chain_V_full(g0_chain), _chain_V_full(g1_chain)
@@ -855,7 +855,7 @@ def atom_per_generator_volumes(Z, N, include_inter=True, crossings_per_pair=1,
     indexed by generator position i = 0, 1, ..., len-1.
 
     These are the V̂_i^full feeding the tower formula
-    (prop:mass-endomorphism-tower):
+    (conj:mass-endomorphism-tower):
         𝔪(W) = |Π V̂_i| + Σ Φ_q(|V̂_i|)
               + z² Σ_{|i-j|=1} Φ_q(|V̂_i V̂_j|).
 
@@ -1023,7 +1023,7 @@ def nucleon_braid_word(quarks, dps: int = 50):
 
         B_3 = (sigma_0 . sigma_1^-1)^3        6 crossings, ALTERNATING
         quark pairs (0,1)@0 (0,2)@0 (1,2)@1   3
-        gluon self-coupling 2 . sigma_0@0     2   (ILP, prop:mass-endomorphism-tower)
+        gluon self-coupling 2 . sigma_0@0     2   (ILP, conj:mass-endomorphism-tower)
 
     **Why the order is not free.** `sigma_0` and `sigma_1` do not commute, so
     re-sorting the crossings by generator is a different element of `H_3(q)` --

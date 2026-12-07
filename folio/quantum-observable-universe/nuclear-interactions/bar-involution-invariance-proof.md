@@ -1,4 +1,4 @@
-## Proofs
+## Argument sketches
 
 Throughout, $[k]_q = (q^k - q^{-k})/(q - q^{-1})$ is the balanced quantum integer and the Plancherel weight is $w_\lambda(q) = d_q(\lambda)^2/[n]_q!$ with $d_q(\lambda) = [n]_q!\,/\prod_{x \in \lambda}[h(x)]_q$, so that
 $$

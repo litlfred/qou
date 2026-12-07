@@ -44,23 +44,27 @@ from __future__ import annotations
 
 from mpmath import mp, mpf
 
+from _divided_power_commring import phi_q_divided_power
+
 
 def phi_q(z_val: mpf, q_inv: mpf, max_k: int = 2000, eps: mpf | None = None) -> mpf:
     """Quantum dilogarithm Φ_q(z) = ∏_{k≥1} (1 − q^{-k}·z)^{-1}.
 
-    Truncates the product when the term magnitude falls below ``eps``
-    or after ``max_k`` factors, whichever comes first.  Default eps is
-    10^{-(mp.dps − 5)} so the truncation floor stays well below the
-    current precision.
-
-    Returns ``mpf('inf')`` when the convergence radius is hit (``|z|
-    ≥ q``), surfacing real pole hits as infinities rather than
-    silently truncating.
+    Inside the fast divided-power disc (``|z| <= 3/4`` and ``|q^{-1} z| <= 3/4``),
+    dispatches to the cached `[CommRing R]` / `[Field K]` divided-power `q`-exponential
+    ladder `phi_q_divided_power` (`GaroufalidisWheelerPochhammerModule.qExp_divided_power_qdiff_trunc`),
+    eliminating per-factor divisions while agreeing to full `mp.dps`. Near the boundary
+    ``3/4 < |z| < q`` (or if `max_k` is explicitly capped small), evaluates the reciprocal
+    `q`-Pochhammer product directly.
     """
     if eps is None:
         eps = mpf(10) ** (5 - mp.dps)
     if mp.fabs(z_val) >= mpf(1) / q_inv:
         return mpf("inf")
+    if z_val == 0:
+        return mpf(1)
+    if max_k >= 2000 and mp.fabs(z_val) <= mpf(3) / 4 and mp.fabs(z_val * q_inv) <= mpf(3) / 4:
+        return phi_q_divided_power(z_val, q_inv, max_k=max_k * 2, eps=eps)
     product = mpf(1)
     qi_pow = q_inv
     for _ in range(max_k):

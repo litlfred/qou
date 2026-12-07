@@ -1,0 +1,418 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1602.00764v1",
+ "source": {
+  "file": "arxiv-1602.00764v1.pdf",
+  "sha256": "861a472e1d7c54fe342b368196f422aa8c9f1483a7f7b9dc74482bd3ea8f526f",
+  "bytes": 264745,
+  "pages": 15,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T13:48:29Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1602.00764",
+   "version": "1",
+   "primary_class": "math-ph",
+   "stamp_date": "2 Feb 2016"
+  },
+  "doi": null,
+  "title": "INHOMOGENEOUS GENERALIZATION OF MULTISPECIES TOTALLY ASYMMETRIC ZERO RANGE PROCESS",
+  "authors_raw": "ATSUO KUNIBA, SHOUYA MARUYAMA, AND MASATO OKADO",
+  "title_lines": [
+   "INHOMOGENEOUS GENERALIZATION OF",
+   "MULTISPECIES TOTALLY ASYMMETRIC ZERO RANGE PROCESS"
+  ],
+  "abstract": "The n-species totally asymmetric zero range process ( n-TAZRP) on one-dimensional periodic chain studied recently by the authors is a continuous time Markov proces s where arbitrary number of particles can occupy the same sites and hop to the adjacent sites o nly in one direction with a priority constraint according to their species. In this paper we introduce a n n-parameter generalization of the n-TAZRP having inhomogeneous transition rate. The steady state p robability is obtained in a matrix product form and also by an algorithm related to combinator ial R.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20180923024141-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "INHOMOGENEOUS GENERALIZATION OF MULTISPECIES TOTALLY ASYMMETRIC ZERO RANGE PROCESS",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "INHOMOGENEOUS GENERALIZATION OF MULTISPECIES TOTALLY ASYMMETRIC ZERO RANGE PROCESS",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "n-iTAZRP",
+   "page": 2,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Definition of n-iTAZRP",
+   "page": 2,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Steady state",
+   "page": 4,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Matrix product formula",
+   "page": 6,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Combinatorial construction of steady state",
+   "page": 10,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Combinatorial formula",
+   "page": 10,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Construction of the maps and W",
+   "page": 11,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Discussion",
+   "page": 14,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Acknowledgments",
+   "page": 14,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 14,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 753,
+   "n_words": 118,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 2915,
+   "n_words": 490,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-2-n-itazrp",
+   "number": "2",
+   "title": "n-iTAZRP",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 547,
+   "n_words": 104,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-21-definition-of-n-itazrp",
+   "number": "2.1",
+   "title": "Definition of n-iTAZRP",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 4,
+   "n_chars": 5547,
+   "n_words": 1205,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-003-22-steady-state",
+   "number": "2.2",
+   "title": "Steady state",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 6,
+   "n_chars": 6187,
+   "n_words": 1279,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-004-3-matrix-product-formula",
+   "number": "3",
+   "title": "Matrix product formula",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 10,
+   "n_chars": 9593,
+   "n_words": 2090,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-005-4-combinatorial-construction-of-steady-state",
+   "number": "4",
+   "title": "Combinatorial construction of steady state",
+   "level": 1,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 343,
+   "n_words": 66,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-006-41-combinatorial-formula",
+   "number": "4.1",
+   "title": "Combinatorial formula",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 14,
+   "n_chars": 10712,
+   "n_words": 2308,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-007-5-discussion",
+   "number": "5",
+   "title": "Discussion",
+   "level": 1,
+   "page_start": 14,
+   "page_end": 14,
+   "n_chars": 687,
+   "n_words": 137,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-008-acknowledgments",
+   "number": null,
+   "title": "Acknowledgments",
+   "level": 1,
+   "page_start": 14,
+   "page_end": 14,
+   "n_chars": 117,
+   "n_words": 18,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-009-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 14,
+   "page_end": 15,
+   "n_chars": 3727,
+   "n_words": 574,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 11,
+  "toc_inferred_entries": 0,
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 11,
+  "chars_total": 41128,
+  "furniture_lines_stripped": 1
+ }
+}

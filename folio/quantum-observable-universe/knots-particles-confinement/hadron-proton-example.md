@@ -1,7 +1,7 @@
 The :refterm[proton]{#categorical-proton} is a :refterm[hadron]{#hadron}. Its three constituents link in a Borromean configuration.
 
 **Constituent quarks as unknots.**
-Quarks are unknots $K_{0_1}$ distinguished by their crossing orientation within the Borromean link. The :refterm[up quark]{#up-quark} $\mathfrak{u}$ carries positive crossing orientation. The :refterm[down quark]{#down-quark} $\mathfrak{d}$ carries negative crossing orientation. The proton $\mathfrak{p}$ comprises two up quarks and one down quark:
+Quarks are unknots $K_{0_1}$ distinguished by their strand weight within the Borromean link. The :refterm[up quark]{#up-quark} $\mathfrak{u}$ carries $T_3 = +\tfrac12$. The :refterm[down quark]{#down-quark} $\mathfrak{d}$ carries $T_3 = -\tfrac12$. The proton $\mathfrak{p}$ comprises two up quarks and one down quark:
 
 $$
   \mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p \oplus \mathcal{L}_{\mathrm{Bor}},

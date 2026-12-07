@@ -1,0 +1,81 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-0801.0129v3",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "9bfbc3fdc8c09cdcffb95f4766a4fca046b7affc25cfb2e712c58ac666689c4c",
+  "file": "arxiv-0801.0129v3.pdf"
+ },
+ "provenance": {
+  "title": "Quantum geometry of 3-dimensional lattices",
+  "authors": "Vladimir V. Bazhanov, Vladimir V. Mangazeev and Sergey M. Sergeev",
+  "arxiv": {
+   "id": "0801.0129",
+   "version": "3",
+   "primary_class": "hep-th",
+   "stamp_date": "9 May 2008"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 2,
+  "by_kind": {
+   "remark": 2
+  },
+  "formalization_candidates": 0
+ },
+ "candidates": [
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": null,
+   "name": null,
+   "statement": "s. The equations (27) have been previously obtained in [34], s ee Eq.(7.20) therein.",
+   "section_file": "sections/sec-005-poisson-structure-of-circular-lattices.md",
+   "section_title": "Poisson structure of circular lattices",
+   "pages": "9-11",
+   "evidence_location": "elsewhere",
+   "external_refs": [
+    {
+     "marker": "[34]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null,
+   "claim_domain": "math",
+   "block_id": "rem-sec-005-01",
+   "block_iri": "library/arxiv-0801.0129v3/blocks/rem-sec-005-01",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": false
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": null,
+   "name": null,
+   "statement": "ably, the diﬀerential (33) depends on four independen t variables only. Indeed rewriting",
+   "section_file": "sections/sec-006-variational-principle-the-lagrangian-and-action.md",
+   "section_title": "Variational principle: the Lagrangian and action.",
+   "pages": "11-14",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null,
+   "claim_domain": "math",
+   "block_id": "rem-sec-006-01",
+   "block_iri": "library/arxiv-0801.0129v3/blocks/rem-sec-006-01",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": false
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-02T21:34:52.266299+00:00",
+  "commitSha": "e5436bdd39cfdf5883acbb5ebc4dc13440e78765",
+  "assertions": [
+    {
+      "name": "gb_nf_dense_permutahedron_exact_bigrational_laurent_parity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "hecke_engine::gb_nf_reducer::{DensePermutahedron, HeckeElement::reduce_braid_letters_hybrid}"
+    },
+    {
+      "name": "seminormal_path_sum_mpfr_85dps_parity_vs_hoefsmit_and_97dps_ref",
+      "computed": "4.56061634247659972e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "BraidKnotOctonion.LevelLocalPathSumContraction.trace_list_prod_eq_path_sum"
+    },
+    {
+      "name": "all_partition_wedderburn_markov_trace_connected_sum_identity_H9_to_H18_85dps",
+      "computed": "5.12649913439728646e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "hecke_engine::seminormal_path_sum_mpfr::chi_all_partitions_path_sum_mpfr"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 27,
+  "computation": "hecke-dense-and-seminormal-mpfr-speedup",
+  "scriptFile": "hecke_dense_and_seminormal_mpfr_speedup_probe.py",
+  "scriptHash": "36b251dbbe87",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 65,
+    "guard_digits": 20,
+    "truncation_bound": "1e-65"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/hecke_dense_and_seminormal_mpfr_speedup_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/hecke_dense_and_seminormal_mpfr_speedup_probe.py"
+  },
+  "description": "85-dps (325-bit MPFR) parity and wall-clock speedup certification of the DensePermutahedron hybrid Hecke normal-form reducer (qou-86d0) and the dimension-free Hoefsmit seminormal path-sum kernel (qou-s7ld) across H_6, H_7, H_9 (3H/3He), H_12 (4He), H_15 (5Li), and H_18 (6Li) at proton-pinned q_0.",
+  "contentBlock": "prop:hoefsmit-seminormal-form",
+  "parameters": {
+    "q0": "1.1099785827513808075916690956107688798744991218735787360728142402",
+    "h_q0": "0.20906029879563931543084621312967494385975749526302455538169605446",
+    "z_D": "0.61268803714646525159582986394589924802630839154506475972428668510",
+    "work_dps": 85,
+    "out_dps": 65,
+    "mpfr_work_bits_at_85dps": 325
+  },
+  "data": {
+    "gb_nf_dense_permutahedron_benchmarks": {
+      "saturated_H6": {
+        "n_strands": 6,
+        "word_len": 44,
+        "support_size": 720,
+        "sym_group_size": 720,
+        "legacy_ms": "4502.6545",
+        "hybrid_dense_ms": "448.53571",
+        "speedup_x": "10.038564",
+        "exact_laurent_match": true
+      },
+      "saturated_H7": {
+        "n_strands": 7,
+        "word_len": 50,
+        "support_size": 432,
+        "sym_group_size": 5040,
+        "legacy_ms": "1044.6559",
+        "hybrid_dense_ms": "108.16425",
+        "speedup_x": "9.6580517",
+        "exact_laurent_match": true
+      },
+      "2H_H6": {
+        "n_strands": 6,
+        "word_len": 23,
+        "atom_support_size": 72,
+        "expected_atom_support_6powA_2powBonds": 72,
+        "free_support_6_pow_A": 36,
+        "hybrid_ms": "8.7044160",
+        "legacy_ms": "34.005292",
+        "speedup_x": "3.9066713",
+        "exact_laurent_match": true
+      },
+      "3H_H9": {
+        "n_strands": 9,
+        "word_len": 35,
+        "atom_support_size": 864,
+        "expected_atom_support_6powA_2powBonds": 864,
+        "free_support_6_pow_A": 216,
+        "hybrid_ms": "305.07646",
+        "legacy_ms": "755.46979",
+        "speedup_x": "2.4763294",
+        "exact_laurent_match": true
+      },
+      "3He_H9": {
+        "n_strands": 9,
+        "word_len": 35,
+        "atom_support_size": 432,
+        "expected_atom_support_6powA_2powBonds": 432,
+        "free_support_6_pow_A": 216,
+        "hybrid_ms": "122.62271",
+        "legacy_ms": "391.58842",
+        "speedup_x": "3.1934413",
+        "exact_laurent_match": true
+      },
+      "4He_H12": {
+        "n_strands": 12,
+        "word_len": 47,
+        "atom_support_size": 5184,
+        "expected_atom_support_6powA_2powBonds": 5184,
+        "free_support_6_pow_A": 1296,
+        "hybrid_ms": "2042.5703",
+        "legacy_ms": "7141.0883",
+        "speedup_x": "3.4961285",
+        "exact_laurent_match": true
+      },
+      "5Li_H15": {
+        "n_strands": 15,
+        "word_len": 59,
+        "atom_support_size": 31104,
+        "expected_atom_support_6powA_2powBonds": 31104,
+        "free_support_6_pow_A": 7776,
+        "hybrid_ms": "16919.541"
+      }
+    },
+    "seminormal_path_sum_mpfr_benchmarks": {
+      "3He_H9": {
+        "n_strands": 9,
+        "num_partitions": 30,
+        "max_irrep_dim": 216,
+        "rust_path_sum_all_partitions_ms": "5.2266660",
+        "hoefsmit_checked_partitions": 30,
+        "hoefsmit_subset_ms": "1100.4306",
+        "max_rel_err_vs_hoefsmit_mpfr": "1.88011517445349756e-85",
+        "tr_M_wedderburn_85dps": "0.058596253654436380218956715452130256830877107284173468681008446468",
+        "tr_M_connected_sum_rel_err": "2.42722278439631552e-85",
+        "speedup_vs_rust_full_hoefsmit_x": "210.54159",
+        "python_mpmath_path_sum_ms": "525.05375",
+        "speedup_vs_python_mpmath_path_sum_x": "100.45673",
+        "max_rel_err_vs_python_97dps": "1.88011294935765450e-85"
+      },
+      "4He_H12": {
+        "n_strands": 12,
+        "num_partitions": 77,
+        "max_irrep_dim": 7700,
+        "rust_path_sum_all_partitions_ms": "25.497875",
+        "hoefsmit_checked_partitions": 26,
+        "hoefsmit_subset_ms": "5785.0467",
+        "max_rel_err_vs_hoefsmit_mpfr": "2.76189522997273400e-85",
+        "tr_M_wedderburn_85dps": "0.011237417659767421564199549374410607269662696081259795396526260795",
+        "tr_M_connected_sum_rel_err": "9.89953973255610416e-86",
+        "python_mpmath_path_sum_ms": "496.55633",
+        "speedup_vs_python_mpmath_path_sum_x": "19.474420",
+        "max_rel_err_vs_python_97dps": "2.68802818970935232e-85"
+      },
+      "5Li_H15": {
+        "n_strands": 15,
+        "num_partitions": 176,
+        "max_irrep_dim": 292864,
+        "rust_path_sum_all_partitions_ms": "104.49342",
+        "hoefsmit_checked_partitions": 10,
+        "hoefsmit_subset_ms": "1038.1939",
+        "max_rel_err_vs_hoefsmit_mpfr": "4.56061634247659972e-85",
+        "tr_M_wedderburn_85dps": "0.0043329457902915567632620215225927669514628666584312280596015923011",
+        "tr_M_connected_sum_rel_err": "3.85039486055930915e-86",
+        "python_mpmath_path_sum_ms": "2005.5500",
+        "speedup_vs_python_mpmath_path_sum_x": "19.193076",
+        "max_rel_err_vs_python_97dps": "3.55417915709286077e-85"
+      },
+      "6Li_H18": {
+        "n_strands": 18,
+        "num_partitions": 385,
+        "max_irrep_dim": 16336320,
+        "rust_path_sum_all_partitions_ms": "416.06754",
+        "hoefsmit_checked_partitions": 4,
+        "hoefsmit_subset_ms": "3.2635000",
+        "max_rel_err_vs_hoefsmit_mpfr": "7.06809934248908601e-86",
+        "tr_M_wedderburn_85dps": "0.00083095963489042603458454278929601607752388409635503613834898784376",
+        "tr_M_connected_sum_rel_err": "5.12649913439728646e-85"
+      }
+    },
+    "summary_checks": {
+      "gb_nf_exact_laurent_mismatches": 0,
+      "nuclear_chain_6_pow_A_support_verified": true,
+      "non_level_local_word_rejected": true,
+      "max_hoefsmit_mpfr_rel_err": "4.56061634247659972e-85",
+      "max_python_97dps_pathsum_rel_err": "3.55417915709286077e-85",
+      "max_connected_sum_tr_M_rel_err_up_to_H18": "5.12649913439728646e-85"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218735787360728142402"
+}

@@ -96,7 +96,7 @@ the same identity by the **representation-theoretic** route, and is closer: the
 regular module decomposes into isotypic components, each of type `S^μ`, with
 multiplicity `m_μ = dim Hom_G(k[G], S^μ) = dim S^μ` — the first equality from
 Schur orthonormality (`SpechtSchurDiagonal.finrank_homG_specht`, landed
-sorry-free), the second from `MathlibExt.RegularHom.homGRegularEquiv` (landed
+sorry-free), the second from `RegularHom.homGRegularEquiv` (landed
 sorry-free). Then `n! = dim_k k[S_n] = Σ_μ m_μ · dim S^μ = Σ_μ (dim S^μ)²`. As
 that bean records, the identity comes out as a **conclusion**, so it would retire
 the `sorryAx` in `OVTopAssembly.sum_numSYT_sq_eq_factorial` rather than route

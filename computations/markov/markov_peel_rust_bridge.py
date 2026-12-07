@@ -76,15 +76,14 @@ def _atomic_word_to_signed_gens(Z: int, N: int, *,
                                   include_inter: bool = True) -> list[tuple[int, int]]:
     """Translate `atom_braid_word_3A(Z, N)` (c, d, gen_0based) triples
     into the (sign, gen_1based) format expected by
-    `pyhecke_native.chi_lambda_all_partitions_f64`.
+    `pyhecke_native.chi_lambda_all_partitions_mpfr`.
     """
     from mass_at_3A_proper import atom_braid_word_3A
-    from hecke_core import h as _h_num
-    h_val = float(_h_num)
+    from q_parameter import HA_MP as _h_mp
 
     word = atom_braid_word_3A(Z, N, include_inter=include_inter)
     # Rust chi-bridge API uses 1-based generator indices.
-    return [(_crossing_sign(c, d, h_val), int(gen_0based + 1))
+    return [(_crossing_sign(c, d, _h_mp), int(gen_0based + 1))
             for c, d, gen_0based in word]
 
 
@@ -96,11 +95,10 @@ def _atomic_word_to_signed_gens_0based(Z: int, N: int, *,
     `hecke_laurent_fast.py`.
     """
     from mass_at_3A_proper import atom_braid_word_3A
-    from hecke_core import h as _h_num
-    h_val = float(_h_num)
+    from q_parameter import HA_MP as _h_mp
 
     word = atom_braid_word_3A(Z, N, include_inter=include_inter)
-    return [(_crossing_sign(c, d, h_val), int(gen_0based))
+    return [(_crossing_sign(c, d, _h_mp), int(gen_0based))
             for c, d, gen_0based in word]
 
 
@@ -162,8 +160,15 @@ def tr_M_atomic_rust(Z: int, N: int, *,
     # Rust call — single PyO3 boundary crossing; rayon-parallel inside;
     # MPFR throughout the rust side at `dps` precision; returns
     # decimal strings for each (partition, χ^λ).
+    # Only shapes with at most two rows carry weight: y_lambda_at is the
+    # convention-D (SU(2)) weight family, which vanishes on every shape
+    # with three or more rows
+    # (QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows).
+    # Those chi^lambda were computed and then dropped below, so skip them in
+    # Rust. Bean qou-xgtd. Needs pyhecke_native built from this tree
+    # (crates/pyhecke-native) — an older build raises TypeError here.
     chi_pairs_str = pyhecke_native.chi_lambda_all_partitions_mpfr(
-        n_strands, signed_word, Q_50_DIGIT_STR, dps
+        n_strands, signed_word, Q_50_DIGIT_STR, dps, max_rows=2
     )
 
     # Sum: tr_M(β, q) = Σ_λ y_λ(q) · χ^λ(β, q) at `dps` precision
@@ -423,11 +428,13 @@ if __name__ == "__main__":
     # Smoke test: cross-check Rust vs sympy + Phase-1 LaurentQ paths
     # on the canonical atom set.
     import time
-    from q_parameter import Q as Q0
-    q_val = float(Q0)
+    import mpmath as mp
+    from q_parameter import Q_50_DIGIT_STR
+    mp.mp.dps = 50
+    q_mp = mp.mpf(Q_50_DIGIT_STR)
 
     print("=" * 80)
-    print(f"tr_M_atomic_rust cross-check + bench at q₀ = {q_val:.10f}")
+    print(f"tr_M_atomic_rust cross-check + bench at q₀ = {mp.nstr(q_mp, 11)}")
     print("=" * 80)
 
     atoms = [
@@ -456,15 +463,16 @@ if __name__ == "__main__":
         from markov_peel import tr_M_atomic
         import sympy as sp
         from hecke_symbolic import q as q_sym, HA as h_sym, z_markov as z_sym
-        z_val = q_val**3 / (q_val**2 + 1)
-        h_val = q_val - 1.0 / q_val
+        q_sp = sp.Float(Q_50_DIGIT_STR, 50)
+        z_sp = q_sp**3 / (q_sp**2 + 1)
+        h_sp = q_sp - 1 / q_sp
         t0 = time.time()
         tr_sym_expr = tr_M_atomic(Z, N)
-        tr_sym = float(tr_sym_expr.subs([(q_sym, q_val),
-                                          (z_sym, z_val),
-                                          (h_sym, h_val)]).evalf(30))
+        tr_sym = mp.mpf(str(tr_sym_expr.subs([(q_sym, q_sp),
+                                              (z_sym, z_sp),
+                                              (h_sym, h_sp)]).evalf(50)))
         wall_sym = time.time() - t0
 
-        rel = abs(tr_rs - tr_sym) / max(abs(tr_sym), 1e-30)
-        print(f"  {label:<6} {tr_rs:<22.16f} {tr_sym:<22.16f} "
-              f"{rel:<10.2e} {wall_rs:<8.3f} {wall_sym:<8.3f}")
+        rel = abs(tr_rs - tr_sym) / max(abs(tr_sym), mp.mpf("1e-50"))
+        print(f"  {label:<6} {mp.nstr(tr_rs, 17):<22} {mp.nstr(tr_sym, 17):<22} "
+              f"{mp.nstr(rel, 3):<10} {wall_rs:<8.3f} {wall_sym:<8.3f}")

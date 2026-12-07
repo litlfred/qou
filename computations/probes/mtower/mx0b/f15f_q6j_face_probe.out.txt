@@ -1,0 +1,14 @@
+q0 = 1.109978582751380807591669;  AME (comparison only): 3H/2H = 3.8127878, 4He/2H = 12.719637
+F15e necessary conditions: face/pair gain b_f/b_e >= 0.81 (3H), >= 1.68 (4He)
+== Q1 Kenyon angle cot a2 / cot a1 = sqrt([2][3]/[4]): rho = 1.220371714060093647
+   (m^2, 1): B3/B2 = 4.25485430104019   B4/B2 = 10.6107729033842   face gain / pair gain (A=3) = 1.553739271
+   (2t, 1/t): B3/B2 = 3.7281314746108   B4/B2 = 8.5527725132684   face gain / pair gain (A=3) = 1.315890089
+   (0, 1): B3/B2 = 4.25289144496418   B4/B2 = 10.6026967774458   face gain / pair gain (A=3) = 1.552835696
+== Q2 Turaev-Viro (1/theta(2,2,2)) / Delta_1 = [2]^2/([3]^2[4]): rho = 0.10621011346601822028
+   (m^2, 1): B3/B2 = 2.90692723993033   B4/B2 = 5.75882146758355   face gain / pair gain (A=3) = 0.2058122096
+   (2t, 1/t): B3/B2 = 2.75991886078572   B4/B2 = 5.36205615385194   face gain / pair gain (A=3) = 0.3476774755
+   (0, 1): B3/B2 = 2.90615896066368   B4/B2 = 5.7565472259742   face gain / pair gain (A=3) = 0.2061032119
+== Q3 admissibility (half-integer nucleon spins) = 0: rho = 0.0
+   (m^2, 1): B3/B2 = 2.70111503035608   B4/B2 = 4.95298219499527   face gain / pair gain (A=3) = 0.0
+   (2t, 1/t): B3/B2 = 2.41224138527499   B4/B2 = 4.0994871017287   face gain / pair gain (A=3) = 0.0
+   (0, 1): B3/B2 = 2.70005574871404   B4/B2 = 4.94969217434781   face gain / pair gain (A=3) = 0.0

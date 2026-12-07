@@ -1,0 +1,32 @@
+q = 1.109978582751380807591669  h = 0.2090602987956393154308462  f(1) = 0.8230513145803342988987928  dps = 70
+
+== P1/P2: Pythagoras and the fidelity on p, n (direct H_3) and 2H (direct H_6) ==
+  p: max|<y,y> - <Ey,Ey> - <y-Ey,y-Ey>| = 3.62e-71;  cos^2 theta_k = ['1.0', '0.9277499896', '0.2839857481']
+      Z = prod 1/R_k = 0.26346777487022036712  |tau x|^2/tau(x+x) = 0.26346777487022036712  ln|m|^2 - ln Z - ln tau(x+x) = 9.06e-72
+  n: max|<y,y> - <Ey,Ey> - <y-Ey,y-Ey>| = 4.53e-71;  cos^2 theta_k = ['1.0', '0.9501190668', '0.1948842745']
+      Z = prod 1/R_k = 0.18516326498104678557  |tau x|^2/tau(x+x) = 0.18516326498104678557  ln|m|^2 - ln Z - ln tau(x+x) = 4.53e-72
+  2H: max|<y,y> - <Ey,Ey> - <y-Ey,y-Ey>| = 1.09e-70;  cos^2 theta_k = ['1.0', '0.9277499896', '0.2839857481', '0.255487253', '0.9501190668', '0.1948842745']
+      Z = prod 1/R_k = 0.012463831541598391473  |tau x|^2/tau(x+x) = 0.012463831541598391473  ln|m|^2 - ln Z - ln tau(x+x) = -3.62e-71
+
+== P3: Z multiplicative across cuts; M = h ln Z on the low hadrons (diagnostic) ==
+  2H: ln Z(atom) - [ln Z(p) + ln Z(n) + ln(1/R_pn)] = -1.81e-71
+| nucleus | B_AME | B_code (S) | B, slot = h ln Z (M = h ln Z) | B, slot = Sum g(1/R) | h ln-chart / AME | g(1/R)-chart / AME |
+|---|---|---|---|---|---|---|
+| 2H | 2.224 | 1.1680333 | 1.103507 | 1.3357906 | 0.4962 | 0.6006 |
+| 3H | 8.481 | 2.9992102 | 2.8618432 | 3.32219 | 0.3374 | 0.3917 |
+| 3He | 7.719 | 2.5610089 | 2.4536844 | 2.9084398 | 0.3179 | 0.3768 |
+| 4He | 28.296 | 4.9333712 | 4.7532059 | 5.4360246 | 0.168 | 0.1921 |
+| 6Li | 31.992 | 10.950859 | 10.655054 | 11.788408 | 0.3331 | 0.3685 |
+| 7Li | 39.242 | 15.23365 | 14.865005 | 16.226422 | 0.3788 | 0.4135 |
+  Spearman vs B/A (11 nuclei, slot term only, diagnostic): h ln-chart +0.682   g(1/R)-chart +0.718  (both are bond-count sums: (A-1)/A-shaped)
+
+== G: the g(1/R) chart ==
+  range: g(1/R) in (-f(1), 0] = (-0.82305131458, 0]; per-bond binding -g(1/R_b) < f(1), i.e. < E_0 f(1) = 0.643900541 MeV per bond (saturates as R_b -> oo)
+  small angle: g(1/R) = -f'(1) ln R + O(ln^2 R), f'(1) = 0.693950842069554 (h ln-chart slope is h = 0.209060298795639)
+  per bond (closed form via dual (b): g(1/R) = -g(R) + (h/4 ln q) ln^2 R + O(8e-42)):
+| bond | R_b | cos^2 theta = 1/R_b | -g(1/R_b) | h ln R_b | -g(R_b) | closed-form dev |
+|---|---|---|---|---|---|---|
+| pp | 3.00513830639828 | 0.332763386587 | 0.514403629567 | 0.230033978989 | -1.12085864864 | -3.97e-42 |
+| pn | 3.91408959993093 | 0.25548725303 | 0.58219133689 | 0.28528007972 | -1.51492468782 | -6.85e-42 |
+| nn | 5.62020373073422 | 0.177929492935 | 0.652431624636 | 0.360914991988 | -2.14531010017 | -3.97e-42 |
+  order of charts at fixed R_b > 1: 0 < h ln R_b < -g(1/R_b) < f(1); -g(R_b) < 0 (anti-binding).

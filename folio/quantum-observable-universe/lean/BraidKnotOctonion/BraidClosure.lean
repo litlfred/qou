@@ -80,7 +80,7 @@ theorem writhe_append (v w : BraidWord n) :
 /-- **The number of closure components.** Orbits of `closurePerm`: each
 nontrivial cycle is one component, and each fixed point is a component of its
 own (a strand that closes up alone). -/
-noncomputable def components (w : BraidWord n) : ℕ :=
+def components (w : BraidWord n) : ℕ :=
   (closurePerm w).cycleType.card + (n - (closurePerm w).support.card)
 
 /-- The identity braid closes to `n` disjoint circles — the `n`-component
@@ -647,7 +647,7 @@ cycleLen f p` bridge across a `DecidableRel` instance divergence. That bridge is
 now proved (`cycleLen_inv`, below), but phrasing every part of the traversal in
 the *same* permutation is still the better fix: it removes the need for the
 bridge rather than paying for it. -/
-noncomputable def stepPerm (w : BraidWord n) : Equiv.Perm (Fin n) :=
+def stepPerm (w : BraidWord n) : Equiv.Perm (Fin n) :=
   (closurePerm w)⁻¹
 
 @[simp] theorem stepPerm_apply (w : BraidWord n) (p : Fin n) :
@@ -694,7 +694,7 @@ This is the hypothesis the MFW base case is about, and it is now a definition
 rather than a research question: `verdictsFor` is well posed because the
 traversal is ordered (`exists_leader` + `leader_unique`) and because each
 crossing contributes exactly two entries (`card_involved`). -/
-noncomputable def Descending (w : BraidWord n) : Prop :=
+def Descending (w : BraidWord n) : Prop :=
   ∀ k, k < w.length → (verdictsFor w k).head? = some true
 
 /-- The identity braid is descending — vacuously, having no crossings. Recorded
@@ -729,18 +729,84 @@ theorem cycleLen_eq_card_support (f : Equiv.Perm (Fin n)) {p : Fin n}
 that into a *count* needs the assignment as a function, so that `Fin n` is cut
 into fibres one can sum over. -/
 
-open scoped Classical in
-/-- The leader of `p`'s component. -/
-noncomputable def leaderOf (f : Equiv.Perm (Fin n)) (p : Fin n) : Fin n :=
-  (exists_leader f p).choose
+/-- Computable cycle-orbit finset `({p} ∪ walk f p n)` of `p` in `Fin n` (`qou-9d8p`:
+`Fintype.card (Fin n) = n` bounds the cycle length, so `walk f p n` visits every element of `p`'s
+cycle without `Classical.choose`). -/
+def cycleOrbitFinset (f : Equiv.Perm (Fin n)) (p : Fin n) : Finset (Fin n) :=
+  (p :: walk f p n).toFinset
 
-open scoped Classical in
+theorem mem_cycleOrbitFinset_self (f : Equiv.Perm (Fin n)) (p : Fin n) :
+    p ∈ cycleOrbitFinset f p := by
+  simp [cycleOrbitFinset]
+
+theorem sameCycle_of_mem_cycleOrbitFinset {f : Equiv.Perm (Fin n)} {p q : Fin n}
+    (hq : q ∈ cycleOrbitFinset f p) : f.SameCycle p q := by
+  simp only [cycleOrbitFinset, List.mem_toFinset, List.mem_cons] at hq
+  rcases hq with hqp | hw
+  · subst hqp
+    exact Equiv.Perm.SameCycle.refl f _
+  · exact walk_sameCycle f p q n hw
+
+theorem mem_cycleOrbitFinset_of_sameCycle {f : Equiv.Perm (Fin n)} {p q : Fin n}
+    (h : f.SameCycle p q) : q ∈ cycleOrbitFinset f p := by
+  obtain ⟨i, rfl⟩ := h
+  set L := cycleLen f p
+  have hc_pos : 0 < L := orderOf_pos (f.cycleOf p)
+  have hc_le : L ≤ n := by
+    by_cases hp : f p = p
+    · dsimp [L]
+      rw [cycleLen_of_fixed f hp]
+      have := p.isLt
+      omega
+    · dsimp [L]
+      rw [cycleLen_eq_card_support f hp]
+      exact le_trans (Finset.card_le_univ _) (by simp)
+  have hpow_nat : ∀ m : ℕ, ((f ^ L) ^ m) p = p := by
+    intro m
+    induction m with
+    | zero => rfl
+    | succ m ih => rw [pow_succ', Equiv.Perm.mul_apply, ih, pow_cycleLen_apply]
+  have hpow_zpow : ∀ m : ℤ, ((f ^ L) ^ m) p = p := by
+    intro m
+    cases m with
+    | ofNat m => exact hpow_nat m
+    | negSucc m =>
+      rw [zpow_negSucc]
+      exact (Equiv.symm_apply_eq ((f ^ L) ^ (m + 1))).mpr (hpow_nat (m + 1)).symm
+  let k : ℕ := (i % (L : ℤ)).toNat
+  have hk_lt : k < L := by
+    have h1 : 0 ≤ i % (L : ℤ) := Int.emod_nonneg i (by omega)
+    have h2 : i % (L : ℤ) < (L : ℤ) := Int.emod_lt_of_pos i (by omega)
+    omega
+  have hi_eq : i = (k : ℤ) + (L : ℤ) * (i / (L : ℤ)) := by
+    have h1 : 0 ≤ i % (L : ℤ) := Int.emod_nonneg i (by omega)
+    have hdiv := Int.mul_ediv_add_emod i (L : ℤ)
+    omega
+  have hmod : (f ^ i) p = (f ^ k) p := by
+    conv_lhs => rw [hi_eq, zpow_add, zpow_natCast, zpow_mul, zpow_natCast, Equiv.Perm.mul_apply]
+    rw [hpow_zpow]
+  rw [hmod]
+  simp only [cycleOrbitFinset, List.mem_toFinset, List.mem_cons, walk, List.mem_map,
+    List.mem_range]
+  right
+  exact ⟨k, lt_of_lt_of_le hk_lt hc_le, rfl⟩
+
+/-- The leader of `p`'s component, computed choice-freely (`qou-9d8p`) as the minimum of
+`cycleOrbitFinset f p`. -/
+def leaderOf (f : Equiv.Perm (Fin n)) (p : Fin n) : Fin n :=
+  (cycleOrbitFinset f p).min' ⟨p, mem_cycleOrbitFinset_self f p⟩
+
 theorem leaderOf_isLeader (f : Equiv.Perm (Fin n)) (p : Fin n) :
-    IsLeader f (leaderOf f p) := (exists_leader f p).choose_spec.1
+    IsLeader f (leaderOf f p) := by
+  intro q hq
+  have hmem := (cycleOrbitFinset f p).min'_mem ⟨p, mem_cycleOrbitFinset_self f p⟩
+  have hsc : f.SameCycle p (leaderOf f p) := sameCycle_of_mem_cycleOrbitFinset hmem
+  exact Finset.min'_le _ q (mem_cycleOrbitFinset_of_sameCycle (hsc.trans hq))
 
-open scoped Classical in
 theorem leaderOf_sameCycle (f : Equiv.Perm (Fin n)) (p : Fin n) :
-    f.SameCycle (leaderOf f p) p := (exists_leader f p).choose_spec.2
+    f.SameCycle (leaderOf f p) p :=
+  (sameCycle_of_mem_cycleOrbitFinset
+    ((cycleOrbitFinset f p).min'_mem ⟨p, mem_cycleOrbitFinset_self f p⟩)).symm
 
 open scoped Classical in
 /-- **Two positions share a leader exactly when they share a cycle** — so the

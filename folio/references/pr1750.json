@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "pr1750",
   "type": "webpage",
-  "title": "Markov-trace SHAPE collapse: T_β = S · 1 (substrate min-norm Markov–Frobenius collapse theorem)",
+  "title": "Markov-trace SHAPE collapse: $T_\\beta = S \\cdot 1$ (substrate min-norm Markov–Frobenius collapse theorem)",
   "author": [
     {
       "literal": "QOU project (litlfred/qou)"

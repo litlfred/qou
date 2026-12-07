@@ -92,7 +92,7 @@ end Ring
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 theorem jk_ge {x : K} (hx : 1 ≤ x) (n : ℕ) : (n : K) ≤ jk x n := by
   induction n with

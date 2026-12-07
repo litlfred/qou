@@ -25,12 +25,14 @@
 
   -- Ref: [leitner2026] QOU/Knot/KashaevWindowAssembly.lean
   -- Ref: [leitner2026] QOU/Knot/KashaevRatioExpansion.lean
+
+Archimedean step: T2 abs_sum_kashaevProd_saddle_window_le (the saddle-window sum).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowAssembly
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.MathlibExt
+open Real _root_.MathlibExt
 
 /-- The Gaussian coefficient at index `k`: `a = −π·cot θ_k / N`. -/
 noncomputable def kashaevGaussCoeff (N k : ℕ) : ℝ :=

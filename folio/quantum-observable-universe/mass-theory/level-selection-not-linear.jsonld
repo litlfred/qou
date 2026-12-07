@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-tower-geometric-lower-bound"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-level-selection-not-linear"
+  ],
   "tags": [
     "binding",
     "level-selection",

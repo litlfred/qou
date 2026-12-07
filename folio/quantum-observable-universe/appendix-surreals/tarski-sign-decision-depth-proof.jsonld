@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-tarski-sign-decision-depth",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tarski-sign-decision-depth",
+  "kind": "proof",
+  "title": "Proof that finite-$ signs are decided at a finite birthday",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tarski-sign-decision-depth",
+    "papers/quantum-observable-universe/blocks/def-birthday-grading",
+    "papers/quantum-observable-universe/blocks/def-sign-sequence-of-braid"
+  ],
+  "text": "tarski-sign-decision-depth-proof.md",
+  "provenance": "authored"
+}

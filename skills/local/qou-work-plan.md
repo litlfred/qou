@@ -2,6 +2,8 @@
 name: qou-work-plan
 description: "Beans are the tracker and GitHub issues are intake only: the branch-mounted beans store, priorities, claiming, and closing rules for qou."
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # QOU work-plan policy (beans)
@@ -9,6 +11,12 @@ roles: [collaborator]
 > Moved verbatim from qou `AGENTS.md` (issue #10342, 2026-11-29). Relative links are rebased to this file location.
 
 ## Agent work-plan policy (STRICT)
+
+> **🟥 NEVER DELETE A BEAN (owner ruling 2026-12-03).** The beans branch is a KG store:
+> no agent deletes anything from it without the owner's explicit consent. Do not run
+> `beans delete`; set the bean to `scrapped` with a body note naming what superseded it.
+> Retired files go to fsh-guts, the Recycle Bin. Skill:
+> [`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md).
 
 > **🟥 BEANS ARE THE TRACKER; GITHUB ISSUES ARE INTAKE ONLY (owner ruling 2026-11-27).**
 > Every work item an agent plans, claims, works or closes is a **bean** on the beans
@@ -24,8 +32,8 @@ Every session must run from a **prioritized work-plan** maintained
 as **beans** — the [`beans`](https://github.com/hmans/beans) CLI
 flat-file issue tracker (data under `beans/defs/`; install via
 [`scripts/install-beans.sh`](../../scripts/install-beans.sh)). See
-[`.claude/skills/local/todo-manager.md`](../../.claude/skills/local/todo-manager.md)
-and [`.claude/skills/local/bean-coordination.md`](../../.claude/skills/local/bean-coordination.md).
+[`.claude/skills/local/todo-manager.md`](todo-manager.md)
+and [`.claude/skills/local/bean-coordination.md`](bean-coordination.md).
 The plan is the agent's source of truth for "what next" — not the
 user's last message, not the most recently mentioned file.
 
@@ -115,7 +123,7 @@ user's last message, not the most recently mentioned file.
    instead of no-op'ing. Before **every** `beans create`, including
    the session milestone, run the exact-title existence check in
    [`local/todo-manager` §Check before you
-   create](../../.claude/skills/local/todo-manager.md); on a match, claim
+   create](todo-manager.md); on a match, claim
    the existing bean with `beans update <id> --status in-progress`
    rather than creating a second one. History: an unguarded re-run of
    this very step ~980 times on 2026-08-04 produced **14,688**
@@ -146,7 +154,7 @@ user's last message, not the most recently mentioned file.
    > SHA, and continue from that branch's tip or from `main` — **never
    > force-push over a sibling's branch.** This is the one sanctioned
    > exception to "never touch a sibling's claim". Protocol:
-   > [`local/todo-manager` §Stalled-claim takeover](../../.claude/skills/local/todo-manager.md).
+   > [`local/todo-manager` §Stalled-claim takeover](todo-manager.md).
 
 3. **Say which bean you are on — every turn.** Claiming a bean records
    the work; *reporting* it is what lets the user steer and a sibling
@@ -203,7 +211,7 @@ user's last message, not the most recently mentioned file.
    for independent research / triage that does not block the
    foreground task.
 
-   **Research fronts are interactive child sessions, not background agents (owner directive 2026-11-25, STRICT).** A background `Agent` cannot be steered by the owner. Any research / derivation / open-question front that may need the owner's input is launched as an interactive child session (`mcp__claude-code-remote__create_session`) that the owner can see, talk to, and that asks the owner at forks. Background agents are only for mechanical work with one right answer. When unsure, launch interactive. Procedure: [`dispatch-agent.md` §0a](../../.claude/skills/local/dispatch-agent.md).
+   **Research fronts are interactive child sessions, not background agents (owner directive 2026-11-25, STRICT).** A background `Agent` cannot be steered by the owner. Any research / derivation / open-question front that may need the owner's input is launched as an interactive child session (`mcp__claude-code-remote__create_session`) that the owner can see, talk to, and that asks the owner at forks. Background agents are only for mechanical work with one right answer. When unsure, launch interactive. Procedure: [`dispatch-agent.md` §0a](dispatch-agent.md).
 
 5. **Work the queue while idle.** When you are waiting on a
    long-running script, a background agent, a Lean build, or a CI
@@ -232,7 +240,7 @@ user's last message, not the most recently mentioned file.
    summary ("⁶Li at H_{18} took 18 min wall, dominated by
    markov_peel.tr_M_atomic"). Full discipline:
    [`.claude/skills/local/compute-audit.md §Long-compute logging
-   discipline`](../../.claude/skills/local/compute-audit.md).
+   discipline`](compute-audit.md).
 
    **5-minute idle trigger (2026-05-19).** If you have produced no
    substantive output for > 5 minutes (just TICK heartbeats or
@@ -305,7 +313,7 @@ user's last message, not the most recently mentioned file.
       sidecar or witness gets a `chore(qa-sweep|witness)` commit
       naming the producer + criterion + count. Full discipline:
       [`.claude/skills/local/integration-watcher.md
-      §0b-idle-time-backlog-policy-5-minute-trigger`](../../.claude/skills/local/integration-watcher.md#0b-idle-time-backlog-policy-5-minute-trigger).
+      §0b-idle-time-backlog-policy-5-minute-trigger`](integration-watcher.md#0b-idle-time-backlog-policy-5-minute-trigger).
       This sits above cross-cutting cleanups because stale
       sidecars mislead all four watcher children's reads.
 

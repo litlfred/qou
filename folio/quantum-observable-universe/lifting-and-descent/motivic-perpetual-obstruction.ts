@@ -19,7 +19,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:motivic-perpetual-obstruction",
   title:
-    "Motivic perpetual obstruction: $\\chi^{\\mathrm{mot}}_A$ is non-trivial at almost every finite place when $\\chi(A) \\neq 0$",
+    "Motivic perpetual obstruction: $\\chi^{\\mathrm{mot}}_A$ is non-trivial at almost every finite place under a Frobenius trace bound",
   tags: [
     "tier:S",
     "motivic-galois",
@@ -32,6 +32,7 @@ export default theorem({
     "def:motivic-galois-character",
     "rem:kummer-tower",
   ],
+  proofs: ["prf:motivic-perpetual-obstruction"],
   cites: ["yekutieli2010"],
   lean: {
     // Take main's repoint, not this branch's. Earlier in this PR I set
@@ -48,6 +49,12 @@ export default theorem({
     validation: "not_checked",
   },
   authorNotes: [
+    {
+      kind: "refined-framing",
+      date: "2026-12-07",
+      body:
+        "Restated to what is proved (owner: \"Fix all as proposed\", 2026-12-07): the trace-growth bound of the Lean theorem is now a hypothesis and the conclusion is non-triviality outside a finite set of places. The previous statement, that $\\chi(A) \\neq 0$ forces non-triviality at every $p \\nmid \\chi(A)$ together with its Galois-cohomology form, its sketch and the subsumption paragraph, is kept in its original wording as conj:motivic-perpetual-obstruction-euler. Previous title: \"Motivic perpetual obstruction: $\\chi^{\\mathrm{mot}}_A$ is non-trivial at almost every finite place when $\\chi(A) \\neq 0$\".",
+    },
     {
       kind: "refined-framing",
       date: "2026-11-15",

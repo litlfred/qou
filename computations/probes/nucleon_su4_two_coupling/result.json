@@ -1,0 +1,17 @@
+{
+ "label": "Reading, mean-field uniform pair scale; not Derived; no instance wired",
+ "kappa_MeV": "0.001509481167289028204361883540943218314763",
+ "mu_MeV": "-0.001186575340749541389895392899139260443471",
+ "mu_over_kappa": "-0.7860815798587181991564887266363847301127",
+ "linear_over_quadratic_at_s0": "5.359309041457450801864827652430403751426",
+ "single_kappa_su4_ratio": 8,
+ "pair_class_needs_mu_over_kappa": 4,
+ "splitting_MeV_at_g_E0": "0.01898520545199266223832628638622816709554",
+ "n14_gap_MeV_in_audit": "0.018985205451992662238",
+ "open": [
+  "sign of D (which channel binds more: #11199)",
+  "absolute scale g (h^3, 122x)",
+  "contact P^r treatment"
+ ],
+ "fitted_parameters": 0
+}

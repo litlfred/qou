@@ -1,0 +1,432 @@
+{
+  "schema": "probe-witness/v1",
+  "probe": "qbeta_nine_strand_kms_amplitude_probe",
+  "issue": 10846,
+  "lean": [
+    "QOU/Nuclear/NineStrandBetaAmplitude.lean",
+    "QOU/Transcendental/Nuclear/NineStrandBetaAmplitudeReal.lean"
+  ],
+  "scriptFile": "qbeta_nine_strand_kms_amplitude_probe.py",
+  "q0Anchor": "proton",
+  "q0_proton": "1.1099785827513808075916690956107688798744991218736",
+  "ln_q0": "0.10434072031951951231590627997307239705374428082898",
+  "Vol_B3_8G": "7.3277247534177521204368281194590728861931949942534",
+  "m_e_MeV_CAL1": "0.510998950690000",
+  "comparison": {
+    "Q_beta_CODATA2022_MeV": "0.782333559310000",
+    "Q_beta_sigma_MeV": "3.80000e-7",
+    "Delta_m_np_CODATA2022_MeV": "1.29333251000000",
+    "Delta_m_np_sigma_MeV": "3.80000e-7"
+  },
+  "scored": {
+    "status": "Conditional",
+    "conditional_on": [
+      "C9-F",
+      "C9-H",
+      "C9-Lambda-e"
+    ],
+    "scale": "ruled electron unit m_e / (-ln tau_e) (owner card 2026-12-03, option B)",
+    "tau_e": "0.69116647835844452614771953097904620661424111867810",
+    "Lambda_over_me": "2.7072790256051522116860211178723910315905212465714",
+    "Q_beta_MeV": "0.28869339858058499157907427885191790887749157797854",
+    "Q_beta_rel_err_pct": "-63.0984258383",
+    "Q_beta_pull_sigma": "-1299052.93940",
+    "Delta_m_np_MeV": "0.79969234927058499157907427885191790887749157797854",
+    "Delta_m_np_rel_err_pct": "-38.1680779624",
+    "Q_beta_over_me": "0.56495888727513698288270408513139232504652088560346",
+    "Q_beta_over_me_exp": "1.53098858276248488943839400509",
+    "agreement": "discrepant (pull >> 3 sigma)"
+  },
+  "backup_8G": {
+    "status": "labelled backup reading (not scored); scale selected among corpus scales",
+    "conditional_on": [
+      "C9-F",
+      "C9-H",
+      "C9-Lambda"
+    ],
+    "Q_beta_MeV": "0.78139923625138140735240311161571740198298768613434",
+    "Q_beta_rel_err_pct": "-0.119427710533",
+    "Q_beta_pull_sigma": "-2458.74467315"
+  },
+  "arms": {
+    "ruled_electron_unit": {
+      "scale_label": "C9-Lambda-e: m_e / (-ln tau_e), ruled electron unit (scored arm)",
+      "Lambda_MeV": "1.3834167413092784224292895469739726224641229987481",
+      "release_2Lambda_ln_q0_MeV": "0.28869339858058499157907427885191790887749157797854",
+      "with_C9H": {
+        "Q_beta": {
+          "value_MeV": "0.28869339858058499157907427885191790887749157797854",
+          "rel_err_pct": "-63.0984258383",
+          "rel_err_ppm": "-630984.258383",
+          "pull_sigma": "-1299052.93940"
+        },
+        "Delta_m_np": {
+          "value_MeV": "0.79969234927058499157907427885191790887749157797854",
+          "rel_err_pct": "-38.1680779624",
+          "rel_err_ppm": "-381680.779624",
+          "pull_sigma": "-1299053.05455"
+        },
+        "Q_beta_over_me": "0.56495888727513698288270408513139232504652088560346"
+      },
+      "without_C9H_log_law_reading": {
+        "Q_beta": {
+          "value_MeV": "-0.22230555210941500842092572114808209112250842202146",
+          "rel_err_pct": "-128.415699348",
+          "rel_err_ppm": "-1284156.99348",
+          "pull_sigma": "-2643786.90096"
+        },
+        "Delta_m_np": {
+          "value_MeV": "0.28869339858058499157907427885191790887749157797854",
+          "rel_err_pct": "-77.6783312606",
+          "rel_err_ppm": "-776783.312606",
+          "pull_sigma": "-2643787.13531"
+        }
+      }
+    },
+    "alpha_bind_8G_me": {
+      "scale_label": "C9-Lambda: m_e * Vol(B3) = 8 G m_e (labelled backup reading)",
+      "Lambda_MeV": "3.7444596599416103247617416734754722152449524306820",
+      "release_2Lambda_ln_q0_MeV": "0.78139923625138140735240311161571740198298768613434",
+      "with_C9H": {
+        "Q_beta": {
+          "value_MeV": "0.78139923625138140735240311161571740198298768613434",
+          "rel_err_pct": "-0.119427710533",
+          "rel_err_ppm": "-1194.27710533",
+          "pull_sigma": "-2458.74467315"
+        },
+        "Delta_m_np": {
+          "value_MeV": "1.2923981869413814073524031116157174019829876861343",
+          "rel_err_pct": "-0.0722415195933",
+          "rel_err_ppm": "-722.415195933",
+          "pull_sigma": "-2458.74489110"
+        },
+        "Q_beta_over_me": "1.5291601581495635132502802353566950374102884366421"
+      },
+      "without_C9H_log_law_reading": {
+        "Q_beta": {
+          "value_MeV": "0.27040028556138140735240311161571740198298768613434",
+          "rel_err_pct": "-65.4367012199",
+          "rel_err_ppm": "-654367.012199",
+          "pull_sigma": "-1347192.70624"
+        },
+        "Delta_m_np": {
+          "value_MeV": "0.78139923625138140735240311161571740198298768613434",
+          "rel_err_pct": "-39.5824948179",
+          "rel_err_ppm": "-395824.948179",
+          "pull_sigma": "-1347192.82565"
+        }
+      }
+    },
+    "E0_tower": {
+      "scale_label": "ruled binding log-law scale (posited; per-observable witness)",
+      "Lambda_MeV": "4.2274833556290305502680560265872111536151841980647",
+      "release_2Lambda_ln_q0_MeV": "0.88219731693022504126232798758807518648658988065164",
+      "with_C9H": {
+        "Q_beta": {
+          "value_MeV": "0.88219731693022504126232798758807518648658988065164",
+          "rel_err_pct": "12.7648566819",
+          "rel_err_ppm": "127648.566819",
+          "pull_sigma": "262799.338863"
+        },
+        "Delta_m_np": {
+          "value_MeV": "1.3931962676202250412623279875880751864865898806516",
+          "rel_err_pct": "7.72142947371",
+          "rel_err_ppm": "77214.2947371",
+          "pull_sigma": "262799.362158"
+        },
+        "Q_beta_over_me": "1.7264170811681653264772734118509568998320439205746"
+      },
+      "without_C9H_log_law_reading": {
+        "Q_beta": {
+          "value_MeV": "0.37119836624022504126232798758807518648658988065164",
+          "rel_err_pct": "-52.5524168275",
+          "rel_err_ppm": "-525524.168275",
+          "pull_sigma": "-1081934.62270"
+        },
+        "Delta_m_np": {
+          "value_MeV": "0.88219731693022504126232798758807518648658988065164",
+          "rel_err_pct": "-31.7888238246",
+          "rel_err_ppm": "-317888.238246",
+          "pull_sigma": "-1081934.71860"
+        }
+      }
+    },
+    "E0_order0": {
+      "scale_label": "C3 scale m_e / (q0 (q0 - 1))",
+      "Lambda_MeV": "4.1859813632944758969450621587590084101434868908796",
+      "release_2Lambda_ln_q0_MeV": "0.87353662138045982174643407498457155367825941629599",
+      "with_C9H": {
+        "Q_beta": {
+          "value_MeV": "0.87353662138045982174643407498457155367825941629599",
+          "rel_err_pct": "11.6578230584",
+          "rel_err_ppm": "116578.230584",
+          "pull_sigma": "240008.036805"
+        },
+        "Delta_m_np": {
+          "value_MeV": "1.3845355720704598217464340749845715536782594162960",
+          "rel_err_pct": "7.05178763893",
+          "rel_err_ppm": "70517.8763893",
+          "pull_sigma": "240008.058080"
+        },
+        "Q_beta_over_me": "1.7094685227844921032129997992512542192012214605278"
+      },
+      "without_C9H_log_law_reading": {
+        "Q_beta": {
+          "value_MeV": "0.36253767069045982174643407498457155367825941629599",
+          "rel_err_pct": "-53.6594504510",
+          "rel_err_ppm": "-536594.504510",
+          "pull_sigma": "-1104725.92476"
+        },
+        "Delta_m_np": {
+          "value_MeV": "0.87353662138045982174643407498457155367825941629599",
+          "rel_err_pct": "-32.4584656593",
+          "rel_err_ppm": "-324584.656593",
+          "pull_sigma": "-1104726.02268"
+        }
+      }
+    },
+    "m_e": {
+      "scale_label": "CAL-1",
+      "Lambda_MeV": "0.51099895069000000000000000000000000000000000000000",
+      "release_2Lambda_ln_q0_MeV": "0.10663599719502646463681728172524271269973275007840",
+      "with_C9H": {
+        "Q_beta": {
+          "value_MeV": "0.10663599719502646463681728172524271269973275007840",
+          "rel_err_pct": "-86.3694972655",
+          "rel_err_ppm": "-863694.972655",
+          "pull_sigma": "-1778151.32163"
+        },
+        "Delta_m_np": {
+          "value_MeV": "0.61763494788502646463681728172524271269973275007840",
+          "rel_err_pct": "-52.2446901234",
+          "rel_err_ppm": "-522446.901234",
+          "pull_sigma": "-1778151.47925"
+        },
+        "Q_beta_over_me": "0.20868144063903902463181255994614479410748856165797"
+      },
+      "without_C9H_log_law_reading": {
+        "Q_beta": {
+          "value_MeV": "-0.40436295349497353536318271827475728730026724992160",
+          "rel_err_pct": "-151.686770775",
+          "rel_err_ppm": "-1516867.70775",
+          "pull_sigma": "-3122885.28319"
+        },
+        "Delta_m_np": {
+          "value_MeV": "0.10663599719502646463681728172524271269973275007840",
+          "rel_err_pct": "-91.7549434217",
+          "rel_err_ppm": "-917549.434217",
+          "pull_sigma": "-3122885.56001"
+        }
+      }
+    }
+  },
+  "C9F_uniform_K_weight_check": {
+    "t_L_2up": "1.8015206167980029964258338609111652664575056531354",
+    "t_Omega_3up": "0.37289001670898933563309892409662814876453156370492",
+    "ln_tL_over_tOmega": "1.5751028595688122295139938603135486059186643530635",
+    "two_ln_q0": "0.20868144063903902463181255994614479410748856165797",
+    "C9F_needs_tL_eq_q2_tOmega": "3.92129289246312358115600849678",
+    "arms": {
+      "ruled_electron_unit": {
+        "value_MeV": "2.1790236652116122073664984399090727191328402125128",
+        "rel_err_pct": "178.528722088",
+        "rel_err_ppm": "1785287.22088",
+        "pull_sigma": "3675499.95288"
+      },
+      "alpha_bind_8G_me": {
+        "value_MeV": "5.8979091179140926430927364577895466995526705793949",
+        "rel_err_pct": "653.886759391",
+        "rel_err_ppm": "6538867.59391",
+        "pull_sigma": "13462039.7504"
+      },
+      "E0_tower": {
+        "value_MeV": "6.6587211222308439958742073176278054501679614956911",
+        "rel_err_pct": "751.135815790",
+        "rel_err_ppm": "7511358.15790",
+        "pull_sigma": "15464176.4264"
+      },
+      "E0_order0": {
+        "value_MeV": "6.5933512154268840361443151106424197396995619393173",
+        "rel_err_pct": "742.780056788",
+        "rel_err_ppm": "7427800.56788",
+        "pull_sigma": "15292150.3711"
+      },
+      "m_e": {
+        "value_MeV": "0.80487590846848147513129031129132577201474980790173",
+        "rel_err_pct": "2.88142428383",
+        "rel_err_ppm": "28814.2428383",
+        "pull_sigma": "59321.9662112"
+      }
+    },
+    "note": "Under uniform K-weighting with Omega neutral the quark q^2 cancels and C9-F's Z_L = Z_Omega fails at q0 (t_L / (q^2 t_Omega) != 1). The 2 Lambda ln q release needs the lepton sector traced WITHOUT its K-weight. Scope (a)."
+  },
+  "C9F_extra_rule_candidates": {
+    "full_module_quantum_trace_V0sqV1": "12.151896427081629424762562766478194842033561749072",
+    "release_over_Lambda": {
+      "R1_closure_full_quantum_trace": "0.20868144063903902463181255994614479410748856165797",
+      "R2_conserved_K_charge": "1.5751028595688122295139938603135486059186643530635",
+      "R3_sector_trace_no_K_weight": "1.7837843002078512541458064202596934000261529147214"
+    },
+    "Q_beta_on_8G_me": {
+      "R1_closure_full_quantum_trace": {
+        "value_MeV": "0.78139923625138140735240311161571740198298768613434",
+        "rel_err_pct": "-0.119427710533",
+        "rel_err_ppm": "-1194.27710533",
+        "pull_sigma": "-2458.74467315"
+      },
+      "R2_conserved_K_charge": {
+        "value_MeV": "5.8979091179140926430927364577895466995526705793949",
+        "rel_err_pct": "653.886759391",
+        "rel_err_ppm": "6538867.59391",
+        "pull_sigma": "13462039.7504"
+      },
+      "R3_sector_trace_no_K_weight": {
+        "value_MeV": "6.6793083541654740504451395694052641015356582655293",
+        "rel_err_pct": "753.767331681",
+        "rel_err_ppm": "7537673.31681",
+        "pull_sigma": "15518353.3477"
+      }
+    },
+    "note": "Only R1 gives 2 Lambda ln q. R1 makes the lepton factor a closed (Markov) trace, the same for the charged and the neutral sector, so the weight does not conserve the K-charge. R2 conserves it and gives the trace ratio. Which bookkeeping is right is not derived. Scope (a)."
+  },
+  "R1_vs_C9H": {
+    "closure_V0sqV1": {
+      "components": [
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "twice_linking": {
+        "0-1": 2
+      }
+    },
+    "Q_beta_log_reading_8G_me": {
+      "value_MeV": "0.27040028556138140735240311161571740198298768613434",
+      "rel_err_pct": "-65.4367012199",
+      "rel_err_ppm": "-654367.012199",
+      "pull_sigma": "-1347192.70624"
+    },
+    "Lambda_needed_log_reading_over_me": "12.1284795380552921005943009493",
+    "note": "Closure = one 3-strand component linked once (lk = 1) with an unknot, plus two idle unknots: not a split union of two massless photons. Under R1 with a closure-invariant rest energy, C9-H fails and Q_beta = 2 Lambda ln q - m_e."
+  },
+  "unscored_comparison": {
+    "schwinger_dressed_release_MeV": "0.78230676092901744384236019992450995981136638411025",
+    "schwinger_rel_err_ppm": "-34.2544182895",
+    "note": "(1 + alpha/(2 pi)) is not derived for this release; reported, not scored."
+  },
+  "diagnostic": {
+    "Lambda_needed_for_exact_Q_beta_MeV": "3.74893692948583736615574547125",
+    "Lambda_needed_over_me": "7.33648655133960969143168451552",
+    "Vol_B3": "7.32772475341775212043682811946",
+    "note": "Diagnostic only: the scale that would close the gap. Not used anywhere."
+  },
+  "steps": [
+    {
+      "id": "S1",
+      "claim": "KMS energy additive over split unions",
+      "status": "lean-proved",
+      "decl": "QOU.Nuclear.NineStrandBetaAmplitude.kmsEnergy_split"
+    },
+    {
+      "id": "S2",
+      "claim": "core weights: eps_p = q^2 eps_n for every spectator",
+      "status": "lean-proved",
+      "decl": "QOU.Nuclear.NineStrandBetaAmplitude.epsPc_eq_sq_mul_epsNc"
+    },
+    {
+      "id": "S3",
+      "claim": "cost-minimal six-strand gamma-gamma lepton words share one W_L trace",
+      "status": "lean-proved",
+      "decl": "QOU.Nuclear.NineStrandBetaAmplitude.lepton_minimal_words_equal_trace"
+    },
+    {
+      "id": "S4",
+      "claim": "factorised saddle releases 2 Lambda L(q), independent of coupling and lepton trace",
+      "status": "lean-proved",
+      "decl": "QOU.Nuclear.NineStrandBetaAmplitude.nine_strand_release"
+    },
+    {
+      "id": "S5",
+      "claim": "connected 9-strand saddle factorises with a common coupling; release = pole - split threshold",
+      "status": "conjecture",
+      "label": "C9-F",
+      "class": "NineStrandSaddleFactorises"
+    },
+    {
+      "id": "S6",
+      "claim": "electron Hopf quantum carried through: m_n - m_p = m_e + Delta F (release is Q_beta, not Delta m_np)",
+      "status": "conjecture",
+      "label": "C9-H",
+      "class": "NineStrandHopfQuantum"
+    },
+    {
+      "id": "S7",
+      "claim": "Q_beta = 2 Lambda L(q) under C9-F and C9-H",
+      "status": "lean-proved (conditional)",
+      "decl": "QOU.Nuclear.NineStrandBetaAmplitude.qbeta_eq_release"
+    },
+    {
+      "id": "S8",
+      "claim": "without C9-H the same release gives Q_beta = 2 Lambda L(q) - m_e",
+      "status": "lean-proved (conditional)",
+      "decl": "QOU.Nuclear.NineStrandBetaAmplitude.qbeta_without_hopf"
+    },
+    {
+      "id": "S9",
+      "claim": "escape from monotone_excluded: lepton pair m_e > 0 and Q_beta > 0 together",
+      "status": "lean-proved (conditional)",
+      "decl": "QOU.Transcendental.Nuclear.NineStrandBetaAmplitudeReal.nine_strand_escapes_monotone"
+    },
+    {
+      "id": "S10",
+      "claim": "KMS scale of the core is Lambda = m_e Vol(B3) = 8 G m_e",
+      "status": "conjecture (selected among corpus scales)",
+      "label": "C9-Lambda",
+      "class": "NineStrandKMSScale"
+    },
+    {
+      "id": "S10e",
+      "claim": "one KMS temperature anchored on the electron: m_e = -Lambda ln tau_e (scored arm)",
+      "status": "conjecture (ruled unit, cal1_unique)",
+      "label": "C9-Lambda-e",
+      "class": "NineStrandElectronAnchor"
+    },
+    {
+      "id": "S11",
+      "claim": "Q_beta / m_e = 2 Vol(B3) ln q under C9-F, C9-H, C9-Lambda",
+      "status": "lean-proved (conditional)",
+      "decl": "QOU.Transcendental.Nuclear.NineStrandBetaAmplitudeReal.qbeta_over_me"
+    },
+    {
+      "id": "S12",
+      "claim": "uniform K-weighting cancels the quark q^2; release = Lambda (L t_L - L t_Omega)",
+      "status": "lean-proved",
+      "decl": "QOU.Nuclear.NineStrandBetaAmplitude.uniform_release_eq_lepton_ratio"
+    },
+    {
+      "id": "S13",
+      "claim": "fixed-sector core: release = 2 Lambda L q iff the lepton factors have equal log-weight",
+      "status": "lean-proved",
+      "decl": "QOU.Nuclear.NineStrandBetaAmplitude.release_eq_two_log_iff"
+    }
+  ],
+  "scriptHash": "a84988a9907b",
+  "scriptCommitSha": "1bc1b4b115ce93bfae97bbba6bb75fcb18761647",
+  "commitSha": "932baecd800da6ae9dfe166d7cc93856d0eda820",
+  "engine": "mpmath",
+  "computedAt": "2026-12-03T22:41:10.693145+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.3.0",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

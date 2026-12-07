@@ -1,0 +1,55 @@
+import QOU.Transcendental.MassTheory.Fig8PeriodConjecture.Fig8PeriodConjectureIffOpenHalf
+
+/-!
+# The period conjecture for weight-two extension motives, and its exact 4₁ instance
+
+A Bloch class `ξ ∈ P(ℂ)` gives (Suslin–Borel, cited) an extension motive
+`0 → ℚ(2) → E_ξ → ℚ(0) → 0`. Its periods generate the same algebraic closure as `π` and
+the real period `reg(ξ)` (the Bloch–Wigner regulator). If `E_ξ` is **non-split**, its
+motivic Galois group is `G_m ⋉ G_a`, of dimension two, and the Grothendieck period
+conjecture predicts that `π` and `reg(ξ)` are algebraically independent over `ℚ`.
+
+This file formalises that statement for an abstract weight-two extension and its 4₁
+instance:
+
+* `WeightTwoExtension`: a Bloch class with its real period `reg(ξ)`.
+* `NonSplit`: `ξ` has infinite order. `nonSplit_of_period_ne_zero` (proved): a nonzero
+  period forces infinite order, because the regulator is additive into the torsion-free
+  group `ℝ`.
+* `PeriodConjecture`: if `E` is non-split then `π` and its period are algebraically
+  independent over `ℚ`. **A conjecture: no instance is provided.**
+* `fig8Extension`: `ξ = 2[ζ₆]` with period `Vol(4₁)`; `fig8Extension_nonSplit` (proved).
+* `Fig8PeriodConjecture`, the exact 4₁ condition: `π` and `Vol(4₁)` are algebraically
+  independent over `ℚ`. `fig8Extension_periodConjecture_iff`: for 4₁ the general
+  conjecture is exactly this.
+* `fig8PeriodConjecture_iff`: it splits as `π` transcendental **and** `Vol(4₁)`
+  transcendental over `ℚ[π]`.
+* `PiTranscendental`: Lindemann (1882), cited as a named class because this Mathlib does
+  not contain it. Under it, `fig8PeriodConjecture_iff_open_half`: the 4₁ instance is
+  exactly the open statement `Fig8OpenHalf`, that `Vol(4₁)` is transcendental over `ℚ[π]`.
+* `FigureEightVolumeTranscendental` follows from `Fig8PeriodConjecture`.
+
+So of the predicted transcendence degree two, one unit (`π`) is a classical theorem and
+the other (`Vol(4₁)` over `ℚ[π]`) is open. Nothing here proves it.
+
+-- Ref: [lindemann1882] F. Lindemann, Über die Zahl π, Math. Ann. 20 (1882) 213–225.
+-- Ref: [suslin1991] Suslin, K_3 of a field, and the Bloch group.
+
+The earlier steps of this file are a chain of modules under `Fig8PeriodConjecture/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 figureEightVolumeTranscendental_of_periodConjecture
+-/
+
+namespace QOU.Archimedean.Fig8Motive
+
+open QOU.Archimedean.PreArchimedeanBloch QOU.Archimedean.NahmRegulator
+open QOU.Archimedean.Fig8WeightTwoPrimitive Algebra
+
+/-- The 4₁ instance implies `Vol(4₁)` transcendental. -/
+theorem figureEightVolumeTranscendental_of_periodConjecture (h : Fig8PeriodConjecture) :
+    FigureEightVolumeTranscendental := by
+  have := h.transcendental none
+  simpa [piWith, FigureEightVolumeTranscendental] using this
+
+end QOU.Archimedean.Fig8Motive

@@ -29,7 +29,7 @@ Proved here, sorry-free:
 **What this is for.** The last item is the algebraic half of the statement that the period of
 `Φ` on the vanishing cycle is the period of `𝔾ₘ` (`∮ dt/t`). That period, `2πi`, is analytic and
 belongs in `QOU/Transcendental/`; here only the algebraic identity `ω ↦ dt/t` is proved. The
-link `𝔾ₘ` ↔ the formal-group law `QOU.FormalGroups.multiplicative` is milestone M3.
+link `𝔾ₘ` ↔ the formal-group law `FormalGroups.multiplicative` is milestone M3.
 
 **What this is not.** It does not construct `Φ` from the categorical side. It does not identify
 the Hecke parameter with the Tate nome (that identification is milestone M4 and needs the
@@ -195,41 +195,45 @@ theorem cusp_Δ : cusp.Δ = 0 := by
   rw [cusp, WeierstrassCurve.map_Δ, ← PowerSeries.coeff_zero_eq_constantCoeff_apply]
   exact tate_Δ_coeff_zero
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+/-! Over a commutative ring, `a / b` is `a * Ring.inverse b` (the quotient over a field), and the
+point `t` must have `1 − t` a unit (over a field: `t ≠ 1`). -/
 
 /-- The `𝔾ₘ` parametrization of the nodal cubic: `x = t/(1−t)²`. -/
-def cuspX (t : K) : K := t / (1 - t) ^ 2
+noncomputable def cuspX (t : K) : K := t * Ring.inverse ((1 - t) ^ 2)
 
 /-- The `𝔾ₘ` parametrization of the nodal cubic: `y = t²/(1−t)³`. -/
-def cuspY (t : K) : K := t ^ 2 / (1 - t) ^ 3
+noncomputable def cuspY (t : K) : K := t ^ 2 * Ring.inverse ((1 - t) ^ 3)
 
 /-- `t ↦ (t/(1−t)², t²/(1−t)³)` lands on `y² + xy = x³`. -/
-theorem cusp_param (t : K) (ht : t ≠ 1) :
+theorem cusp_param (t : K) (ht : IsUnit (1 - t)) :
     cuspY t ^ 2 + cuspX t * cuspY t = cuspX t ^ 3 := by
-  have h : (1 - t) ≠ 0 := sub_ne_zero.mpr (Ne.symm ht)
+  have h : (1 - t) * Ring.inverse (1 - t) = 1 := Ring.mul_inverse_cancel _ ht
   unfold cuspX cuspY
-  field_simp
-  ring
+  simp only [← Ring.inverse_pow]
+  linear_combination (-(Ring.inverse (1 - t))^5*t^3) * h
 
 /-- The formal derivative of `x(t) = t/(1−t)²`, by the quotient rule on the polynomials
 `N = t`, `D = (1−t)²`: `x' = (N'D − ND')/D²`. -/
-def cuspXDeriv (t : K) : K :=
+noncomputable def cuspXDeriv (t : K) : K :=
   ((Polynomial.derivative (Polynomial.X : Polynomial K)).eval t * ((1 - t) ^ 2)
-    - t * (Polynomial.derivative ((1 - Polynomial.X) ^ 2 : Polynomial K)).eval t) / ((1 - t) ^ 2) ^ 2
+    - t * (Polynomial.derivative ((1 - Polynomial.X) ^ 2 : Polynomial K)).eval t) *
+      Ring.inverse (((1 - t) ^ 2) ^ 2)
 
 /-- **The invariant differential pulls back to `dt/t`.** On the nodal fibre,
 `t · x'(t) = 2y + x` (with `a₁ = 1`, `a₃ = 0`, the invariant differential is `dx/(2y + x)`), so
 `dx/(2y + x) = dt/t`, the invariant differential of `𝔾ₘ`. -/
-theorem cusp_invariant_differential (t : K) (ht : t ≠ 1) :
+theorem cusp_invariant_differential (t : K) (ht : IsUnit (1 - t)) :
     t * cuspXDeriv t = 2 * cuspY t + cuspX t := by
-  have h : (1 - t) ≠ 0 := sub_ne_zero.mpr (Ne.symm ht)
+  have h : (1 - t) * Ring.inverse (1 - t) = 1 := Ring.mul_inverse_cancel _ ht
   unfold cuspXDeriv cuspX cuspY
   simp only [Polynomial.derivative_X, Polynomial.eval_one, Polynomial.derivative_pow,
     Polynomial.derivative_sub, Polynomial.derivative_one, Polynomial.eval_mul,
     Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C,
     zero_sub, Polynomial.eval_neg]
-  field_simp
-  ring
+  simp only [← Ring.inverse_pow, ← pow_mul]
+  linear_combination ((Ring.inverse (1 - t))^3*t^2 + (Ring.inverse (1 - t))^3*t + (Ring.inverse (1 - t))^2*t) * h
 
 end
 

@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-feynman-classical-limit",
+  "@id": "papers/quantum-observable-universe/blocks/conj-feynman-classical-limit",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:feynman-classical-limit",
-  "kind": "proposition",
+  "label": "conj:feynman-classical-limit",
+  "kind": "conjecture",
   "title": "Classical limit: recovery of the symmetric path integral",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-feynman-categorical-trace",

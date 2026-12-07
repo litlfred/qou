@@ -21,12 +21,12 @@
     "groebner-basis",
     "monomial-ordering"
   ],
-  "leanRef": "ugb:UGB.GrobnerShirshov.AdmissibleOrder",
+  "leanRef": "ugb:UGB.UnitalGroebner.Defs.IsMonomialOrdering",
   "text": "monomial-ordering.md",
   "meta": {
     "paperNumber": "3.4",
     "paperLocation": "§2, pp. 3–4",
-    "formalStatus": "related-different-statement"
+    "formalStatus": "states-definition"
   },
   "provenance": "authored"
 }

@@ -1,0 +1,21 @@
+{
+ "H1_ptr_sigma_minus_q2": "0",
+ "H1_ptr_sigmainv_minus_qm2": "0",
+ "ex1": {
+  "closing_residual": "0",
+  "W": "-(q**2 + 1)/q**2",
+  "S=-q/W": "q**3/(q**2 + 1)",
+  "S_minus_zD": "0",
+  "S_minus_tau_e": "(q**3 - q)/(q**2 + 1)"
+ },
+ "ex2": {
+  "closing_residual": "0",
+  "W": "-q**2 - 1",
+  "S=-q/W": "q/(q**2 + 1)",
+  "S_minus_zD": "(-q**3 + q)/(q**2 + 1)",
+  "S_minus_tau_e": "0"
+ },
+ "ratio_ex1_over_ex2": "q**2",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy identities in the symbol q; no pin is read"
+}

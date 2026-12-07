@@ -1,0 +1,7 @@
+q0 = 1.109978582751380807591669  dps = 70
+R1: cumulative phi_k leaves (0, pi) at k = 4 (phi/pi = 1.21727471973): REFUTED
+R2: phi_k = 2 al_k in (0, pi) for k = 1..200: True; range phi/pi = [0.533152582, 0.6686566083] -> limit 2 atan(q)/pi = 0.533152581982
+    L-row conductances tan al_k (k = 1..4): 1.74462208187, 1.42958252946, 1.30964093826, 1.24675542431
+    R-row conductances cot al_k (k = 1..4): 0.57319003949, 0.699504910975, 0.763568067237, 0.802081932429
+    pivot-normalised couplings 1/sqrt(r_k r_k+1): 0.57319003949, 0.699504910975, 0.763568067237, 0.802081932429
+    -> R2 is KS-admissible and puts the ladder couplings on the R-row as Kenyon dual weights; whether the strip Kron-reduces to the ladder is OPEN (not attempted in the timebox).

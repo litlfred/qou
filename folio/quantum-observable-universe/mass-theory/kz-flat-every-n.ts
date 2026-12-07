@@ -4,10 +4,11 @@ export default proposition({
   label: "prop:kz-flat-every-n",
   title: "A KZ-type connection is flat exactly when its residues satisfy the infinitesimal pure braid relations",
   lean: { ref: "qou:QOU.Mass.InfinitesimalPureBraid.curvature_zero_iff_isFlat" },
-  uses: ["def:kz-connection-sl2", "conj:hecke-monodromy-step-two"],
+  uses: ["def:kz-connection-sl2"],
   cites: ["kohno1987", "drinfeld1991"],
   tags: ["kz-connection", "drinfeld-kohno", "lie-algebra", "flatness", "differential-equation"],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:hecke-monodromy-step-two` from uses: flatness is proved from invariance of the Casimir and the Arnold relation; the conjecture is the monodromy step that follows and is cited as not proved." },
     {
       kind: "status",
       date: "2026-11-28",

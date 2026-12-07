@@ -1,0 +1,20 @@
+q0 = 1.109978582751380807591669  dps = 70
+== K5: divided-power coefficients n! a_n ==
+  n = 1: arctan 1 (= (-1)^k (2k)! = 1; integer: True);  Ti_2 1 (integer: True)
+  n = 3: arctan -2 (= (-1)^k (2k)! = -2; integer: True);  Ti_2 -2/3 (integer: False)
+  n = 5: arctan 24 (= (-1)^k (2k)! = 24; integer: True);  Ti_2 24/5 (integer: False)
+  n = 7: arctan -720 (= (-1)^k (2k)! = -720; integer: True);  Ti_2 -720/7 (integer: False)
+  n = 9: arctan 40320 (= (-1)^k (2k)! = 40320; integer: True);  Ti_2 4480 (integer: True)
+== K6: Im f_q(ic) = h Sum arctan(c q^-(2m+1)); K_q = (2/pi) Im f_q(ic) ==
+  c = 0.5: h Sum arctan = 0.48737953028859707897  Im[h Sum ln(1 + i c q^-(2m+1))] = 0.48737953028859707897  K_q/(2/pi) = 0.48737953028859707897
+  c = 1.0: h Sum arctan = 0.91671845947555202922  Im[h Sum ln(1 + i c q^-(2m+1))] = 0.91671845947555202922  K_q/(2/pi) = 0.91671845947555202922
+  c = 2.0: h Sum arctan = 1.5781492635672495196  Im[h Sum ln(1 + i c q^-(2m+1))] = 1.5781492635672495196  K_q/(2/pi) = 1.5781492635672495196
+== K7: theta = (1/2i) log lambda^2 ==
+  theta = 0.3: (1/2i) log lambda^2 = (0.3 - 1.7213236214240520046e-72j)
+  theta = 1.2: (1/2i) log lambda^2 = (1.2 - 1.3903465943424005368e-72j)
+== C1: boundary turning of the q-tetrahedral ladder ==
+  al_k/pi, k = 0..5: 0.5, 0.3343283042, 0.3057056787, 0.2924211244, 0.2848196125, 0.2799727688
+  tau_k/pi, k = 1..6: 0.6686566083, 0.2800679656, 0.1962536062, 0.1544814738, 0.1295847625, 0.1132874724
+  tau_400/pi = 0.0663051639630891;  4 atan q - pi = 0.0663051639630891 pi;  2 gd(ln q) = 0.0663051639630891 pi;  h = 0.2090602988, h^2 = 0.04370620853
+  flat-strip test tan al_(k-1) tan al_k = 1: k = 2..5 products = 2.494081249, 1.872239805, 1.632801944, 1.50680594
+  cumulative turning reaches 2 pi between N = 11 (1.98883510851 pi) and N = 12 (2.0658029924 pi): integer closure False

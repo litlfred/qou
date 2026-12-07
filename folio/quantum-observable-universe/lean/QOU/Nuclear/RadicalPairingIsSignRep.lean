@@ -83,7 +83,7 @@ variable {F : Type*} [Field F]
     the antisymmetric eigenvalue of the Hecke relation
     `(σ - q)(σ + q⁻¹) = 0`. Graded by writhe, since each positive crossing
     contributes one factor and each negative crossing its inverse. -/
-noncomputable def signRepValue (q : F) (β : BraidWord) : F :=
+def signRepValue (q : F) (β : BraidWord) : F :=
   (-q⁻¹) ^ (writhe β)
 
 /-- **Multiplicative over concatenation.** Immediate from `writhe_append`;

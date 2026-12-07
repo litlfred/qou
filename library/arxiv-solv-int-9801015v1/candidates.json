@@ -1,0 +1,147 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-solv-int-9801015v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "ed1394c48ff1e0d01183087767a13b774feba6e732c5fb963059edbfae662e03",
+  "file": "arxiv-solv-int-9801015v1.pdf"
+ },
+ "provenance": {
+  "title": "arXiv:solv-int/9801015v1 13 Jan 1998",
+  "authors": "R.M. Kashaev",
+  "arxiv": {
+   "id": "solv-int/9801015",
+   "version": "1",
+   "primary_class": null,
+   "stamp_date": "13 Jan 1998"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 4,
+  "by_kind": {
+   "remark": 2
+  },
+  "formalization_candidates": 0
+ },
+ "candidates": [
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": null,
+   "name": null,
+   "statement": "If we now want to consider Figure 4 as the illustration to formula (4), we",
+   "section_file": "sections/sec-003-21-formulation-of-the-model.md",
+   "section_title": "Formulation of the model",
+   "pages": "6-7",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "proof of this statement is a routine exercise in matrix algebra (t o begin, one can unite, for a while, the strings c and d in the RHS of Figure 5 in one “thick” string, and then apply several times the uniqueness, up to gauge transforma ti",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null,
+   "claim_domain": "math",
+   "block_id": "rem-sec-003-01",
+   "block_iri": "library/arxiv-solv-int-9801015v1/blocks/rem-sec-003-01",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": false
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": null,
+   "name": null,
+   "statement": "Our model, being composed of a ﬁnite number of strings moving in the",
+   "section_file": "sections/sec-004-22-algebro-geometric-solutions.md",
+   "section_title": "Algebro-geometric solutions",
+   "pages": "7-10",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null,
+   "claim_domain": "math",
+   "block_id": "rem-sec-004-01",
+   "block_iri": "library/arxiv-solv-int-9801015v1/blocks/rem-sec-004-01",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": false
+  },
+  {
+   "kind": "equation",
+   "source_kind": "equation",
+   "number": "3",
+   "name": null,
+   "statement": "Functional tetrahedron equation (FTE): R_123 ∘ R_145 ∘ R_246 ∘ R_356 = R_356 ∘ R_246 ∘ R_145 ∘ R_123, where R_123 acts on the triple (X_1,X_2,X_3) = (X_ab,X_ac,X_bc) of a straight-string (kagome) configuration (Figures 5–6).",
+   "section_file": "sections/sec-001-1-classical-straight-string-model-and-functional.md",
+   "pages": "3-6",
+   "claim_domain": "math",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Cited result for the M_tower mass-formula fronts. Escalate per cited-result-escalation: Lean named hypothesis whose doc comment says \"Cited result: <claim_id>\", then a proof; never sorry/axiom.",
+   "route_to": "formalizer",
+   "block_id": "equ-f12-3",
+   "block_iri": "library/arxiv-solv-int-9801015v1/blocks/equ-f12-3",
+   "claim_id": "arxiv-solv-int-9801015v1#equation:3",
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:kksR_functional_tetrahedron"
+   ],
+   "needs_lean_proof": false,
+   "cited_for": "F8, F10",
+   "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
+   "lean_note": "FTE proved for the electric map (7); KKS leave this to the reader.",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
+  },
+  {
+   "kind": "equation",
+   "source_kind": "equation",
+   "number": "7",
+   "name": null,
+   "statement": "Case (ε), X(x) = [[x, 1+ix],[1−ix, x]]: the map R: (x_1,x_2,x_3) ↦ (x_1x_2/(x_1+x_3+x_1x_2x_3), x_1+x_3+x_1x_2x_3, x_2x_3/(x_1+x_3+x_1x_2x_3)) (7) is an involution (R² = 1) solving the FTE (3). It is the electric-network (star-triangle) transformation of Kashaev [LMP 35 (1996) 389], with x_1 = 1/r_1, x_2 = r_2, x_3 = 1/r_3, x′_1 = r′_1, x′_2 = 1/r′_2, x′_3 = r′_3. Note: (7) is the same rational map as the electrical braid relation of Lam–Pylyavskyy Thm 4.1(3) with (a,b,c) = (x_1,x_2,x_3), outputs in reverse order. The FTE check for (7) is left to the reader (\"easy exercise\").",
+   "section_file": "sections/sec-005-3-one-parametric-solutions-to-the-fte.md",
+   "pages": "10-13",
+   "claim_domain": "math",
+   "evidence_location": "both",
+   "external_refs": [
+    {
+     "marker": "[1]",
+     "locator": "Kashaev, Lett. Math. Phys. 35 (1996) 389-397, solv-int/9512005"
+    }
+   ],
+   "formalization_candidate": true,
+   "formalization_note": "Cited result for the M_tower mass-formula fronts. Escalate per cited-result-escalation: Lean named hypothesis whose doc comment says \"Cited result: <claim_id>\", then a proof; never sorry/axiom.",
+   "route_to": "formalizer",
+   "block_id": "equ-f12-7",
+   "block_iri": "library/arxiv-solv-int-9801015v1/blocks/equ-f12-7",
+   "claim_id": "arxiv-solv-int-9801015v1#equation:7",
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:kksR",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:kksR_involutive"
+   ],
+   "needs_lean_proof": false,
+   "cited_for": "F8, F10",
+   "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "linked_claims": [
+    {
+     "claim": "arxiv-1103.3475v3#theorem:4.1",
+     "relation": "same-rational-map (outputs reversed)",
+     "proved_by": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:lp_braid_params_eq_kks_reverse"
+    },
+    {
+     "claim": "corpus:MathlibExt.Electrical.elim_star_center",
+     "relation": "star-triangle-via-LP-braid (KKS (7) = LP Thm 4.1(3) proved; the Schur-complement derivation of the braid from elim_star_center is NOT formalised, see NonabelianKron.lean docstring)",
+     "proved_by": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:electrical_braid_kks"
+    }
+   ]
+  }
+ ]
+}

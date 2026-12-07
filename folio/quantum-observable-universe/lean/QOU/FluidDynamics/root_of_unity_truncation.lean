@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -12,6 +12,9 @@ Synchronised with the chapter sibling
 
 Ref: [leitner2026] §Fluid dynamics / Root-of-unity truncation,
      conj:root-of-unity-truncation
+
+Base ring (§7c): the quantities live in any ordered commutative ring `K`; no statement
+needs `ℝ` (the real realisation is behind the cut).
 -/
 
 namespace QOU.FluidDynamics
@@ -20,7 +23,7 @@ namespace QOU.FluidDynamics
 
     The proposition is conditional on the q-NS conjecture cone
     (`conj:q-aubin-lions`, `conj:ns-counterexample`,
-    `conj:critical-exponent`, `prop:blowup-yekutieli`,
+    `conj:critical-exponent`, `def:blowup-yekutieli`,
     `conj:regularity-breakdown`) and on the `q`-Laplacian spectral
     tower truncation (`prop:q-laplacian-spectral-tower`).  Rather than
     concluding the vacuous `True` or routing through a decoy
@@ -32,15 +35,15 @@ namespace QOU.FluidDynamics
     **2026-11-15 (owner decision, PR #7747, bean `qou-fm7s`).** The field
     `leviNonDegenerate` ("the Levi form stays non-degenerate at
     collision") is replaced by `coreBounded` ("`κ(t) = O(1)`"). -/
-class RootOfUnityTruncationContext where
+class RootOfUnityTruncationContext (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] where
   /-- Collision time `T*`. -/
-  tStar : ℝ
+  tStar : K
   /-- Universal Bernstein constant `C > 0`. -/
-  C : ℝ
+  C : K
   /-- Root-of-unity truncation level `κ` (`q = e^{iπ/κ}`). -/
-  truncationLevel : ℝ
+  truncationLevel : K
   /-- Vortex-core aspect ratio `κ(t) = a_⊥/a_∥`. -/
-  coreAspect : ℝ → ℝ
+  coreAspect : K → K
   /-- Proposition "NS blows up at the collision". -/
   nsBlowsUp : Prop
   /-- Proposition "the core aspect ratio stays bounded, `κ(t) = O(1)`". -/
@@ -51,7 +54,7 @@ class RootOfUnityTruncationContext where
       `κ(t) ≤ 1 + C·(κ-1)` for `t < T*` (the hard finite-rank cutoff,
       not the soft generic damping). -/
   core_bound :
-    ∀ t : ℝ, t < tStar → coreAspect t ≤ 1 + C * (truncationLevel - 1)
+    ∀ t : K, t < tStar → coreAspect t ≤ 1 + C * (truncationLevel - 1)
   /-- **Boxed equivalence (conditional).**  NS blows up at the
       collision **iff** the core aspect ratio stays bounded,
       `κ(t) = O(1)`.  Carried as a hypothesis from the conjectural
@@ -66,8 +69,8 @@ class RootOfUnityTruncationContext where
     `lean.ref` target `qou:QOU.FluidDynamics.root_of_unity_truncation_conditional`. -/
 -- Ref: [leitner2026] conj:root-of-unity-truncation
 theorem root_of_unity_truncation_conditional
-    [ctx : RootOfUnityTruncationContext] :
-    (∀ t : ℝ, t < ctx.tStar →
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : RootOfUnityTruncationContext K] :
+    (∀ t : K, t < ctx.tStar →
         ctx.coreAspect t ≤ 1 + ctx.C * (ctx.truncationLevel - 1)) ∧
     (ctx.nsBlowsUp ↔ ctx.coreBounded) := by
   exact ⟨ctx.core_bound, ctx.blowup_iff_coreBounded⟩
@@ -77,8 +80,8 @@ theorem root_of_unity_truncation_conditional
     from `[RootOfUnityTruncationContext]`. -/
 -- Ref: [leitner2026] conj:root-of-unity-truncation
 theorem root_of_unity_truncation
-    [ctx : RootOfUnityTruncationContext] :
-    (∀ t : ℝ, t < ctx.tStar →
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : RootOfUnityTruncationContext K] :
+    (∀ t : K, t < ctx.tStar →
         ctx.coreAspect t ≤ 1 + ctx.C * (ctx.truncationLevel - 1)) ∧
     (ctx.nsBlowsUp ↔ ctx.coreBounded) := by
   exact root_of_unity_truncation_conditional
@@ -88,8 +91,8 @@ theorem root_of_unity_truncation
     the core aspect ratio to obey `coreAspect t ≤ 1` for all `t < tStar`. -/
 -- Ref: [leitner2026] conj:root-of-unity-truncation
 theorem root_of_unity_truncation_core_at_one
-    [ctx : RootOfUnityTruncationContext]
-    (hκ : ctx.truncationLevel = 1) (t : ℝ) (ht : t < ctx.tStar) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : RootOfUnityTruncationContext K]
+    (hκ : ctx.truncationLevel = 1) (t : K) (ht : t < ctx.tStar) :
     ctx.coreAspect t ≤ 1 := by
   have hb := ctx.core_bound t ht
   rw [hκ] at hb

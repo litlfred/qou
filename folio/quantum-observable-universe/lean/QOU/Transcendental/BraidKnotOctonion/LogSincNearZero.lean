@@ -50,14 +50,16 @@
 
   -- Ref: [leitner2026] QOU/Knot/KashaevEndpointSplit.lean          (defines logSinc)
   -- Ref: [leitner2026] QOU/MathlibExt/CompositeEulerMaclaurin.lean (the rule applied)
+
+Archimedean step: T2 abs_sum_logSinc_sub_euler_maclaurin (Euler–Maclaurin for logSinc near zero).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevEndpointSplit
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.MeanValue
-import MathlibExt.TrapezoidRule
-import MathlibExt.SinCubeBounds
-import MathlibExt.CompositeEulerMaclaurin
+import QOU.Transcendental.MathlibExt.TrapezoidRule
+import QOU.Transcendental.MathlibExt.SinCubeBounds
+import QOU.Transcendental.MathlibExt.CompositeEulerMaclaurin
 
 namespace QOU.Knot.FigureEightVolume
 
@@ -247,7 +249,7 @@ theorem hasDerivAt_logSinc_deriv {x : ℝ} (hx : 0 < x) (hxpi : x < π) :
     HasDerivAt (fun y : ℝ => Real.cos y / Real.sin y - 1 / y)
       (1 / x ^ 2 - 1 / Real.sin x ^ 2) x := by
   have hsin : 0 < Real.sin x := Real.sin_pos_of_pos_of_lt_pi hx hxpi
-  have h1 := QOU.MathlibExt.hasDerivAt_cos_div_sin (ne_of_gt hsin)
+  have h1 := MathlibExt.hasDerivAt_cos_div_sin (ne_of_gt hsin)
   have h2 : HasDerivAt (fun y : ℝ => 1 / y) (-(1 / x ^ 2)) x := by
     simpa [one_div] using hasDerivAt_inv (ne_of_gt hx)
   have := h1.sub h2
@@ -317,10 +319,10 @@ theorem hasDerivAt_logSinc_deriv2 {x : ℝ} (hx : 0 < x) (hxpi : x < π) :
 /-- **`logSinc″` is antitone on any `[c,d] ⊆ (0, π)`.**
 
 `logSinc‴ ≤ 0` there, because `2cos x/sin³x ≤ 2/x³` is exactly
-`x³·cos x ≤ sin³x` — `QOU.MathlibExt.mul_cube_cos_lt_sin_cube`.
+`x³·cos x ≤ sin³x` — `MathlibExt.mul_cube_cos_lt_sin_cube`.
 
 This is the final hypothesis of
-`QOU.MathlibExt.abs_integral_sub_composite_le_osc`; with it, every input that
+`MathlibExt.abs_integral_sub_composite_le_osc`; with it, every input that
 composite rule asks for is available for `logSinc` on `[h, θ]`. -/
 theorem antitoneOn_logSinc_deriv {c d : ℝ} (hc : 0 < c) (hd : d < π) :
     AntitoneOn (fun y : ℝ => 1 / y ^ 2 - 1 / Real.sin y ^ 2) (Set.Icc c d) := by
@@ -345,7 +347,7 @@ theorem antitoneOn_logSinc_deriv {c d : ℝ} (hc : 0 < c) (hd : d < π) :
     rw [(hasDerivAt_logSinc_deriv2 h0 hpi).deriv]
     have hx3 : (0 : ℝ) < x ^ 3 := pow_pos h0 3
     have hs3 : (0 : ℝ) < Real.sin x ^ 3 := pow_pos hsin 3
-    have hkey := QOU.MathlibExt.mul_cube_cos_lt_sin_cube h0 hpi
+    have hkey := MathlibExt.mul_cube_cos_lt_sin_cube h0 hpi
     have hle : 2 * Real.cos x / Real.sin x ^ 3 ≤ 2 / x ^ 3 := by
       rw [div_le_div_iff₀ hs3 hx3]
       nlinarith [hkey]
@@ -368,7 +370,7 @@ reason no regularity at `0` is needed.
 i.e. the `B₂` term appears once and the error is `O(h²)` — an order below the
 `O(1/N)` term `qou-mlgp` (A) extracts.
 
-This is `QOU.MathlibExt.abs_integral_sub_composite_le_osc` at `g = logSinc`,
+This is `MathlibExt.abs_integral_sub_composite_le_osc` at `g = logSinc`,
 `a = h`, divided through by `h`.  The four hypotheses it needs are
 `hasDerivAt_logSinc`, `hasDerivAt_logSinc_deriv`, continuity of `logSinc″` (from
 `hasDerivAt_logSinc_deriv2`), and `antitoneOn_logSinc_deriv`. -/
@@ -388,7 +390,7 @@ theorem abs_sum_logSinc_sub_euler_maclaurin {h : ℝ} (hh : 0 < h) (m : ℕ)
     intro x hx
     rw [Set.mem_Icc] at hx
     exact ⟨lt_of_lt_of_le hh hx.1, lt_of_le_of_lt hx.2 hlt⟩
-  have hcomp := QOU.MathlibExt.abs_integral_sub_composite_le_osc
+  have hcomp := MathlibExt.abs_integral_sub_composite_le_osc
     (g := logSinc) (g₁ := fun x => Real.cos x / Real.sin x - 1 / x)
     (g₂ := fun x => 1 / x ^ 2 - 1 / Real.sin x ^ 2) (a := h) hh m
     (fun x hx => by

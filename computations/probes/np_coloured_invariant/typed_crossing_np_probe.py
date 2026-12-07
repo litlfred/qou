@@ -20,6 +20,10 @@ Functionals:
 import itertools
 import sympy as sp
 import mpmath as mp
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "computations" / "substrate"))  # registry
+from q_parameter import Q_MP  # noqa: E402  (proton pin, 71 digits)
 
 q = sp.symbols('q', positive=True)
 h = q - 1 / q
@@ -103,7 +107,7 @@ for j, name in [(0, 'F'), (1, 'U')]:
     checks.append((f'not_bar_image_{name}', sp.simplify(n - p.subs(q, 1 / q)) != 0))
 
 mp.mp.dps = 40
-q0 = mp.mpf('1.10997858275138080759')  # proton-pin q0 (display only)
+q0 = +Q_MP  # proton pin (registry; display only)
 rows = {}
 for name, (p, n) in avg.items():
     pv = sp.lambdify(q, p, 'mpmath')(q0)

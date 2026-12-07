@@ -10,7 +10,7 @@ export default remark({
     "prop:c5-involution-leibniz-decomposition",
     "prop:silver-ratio-beta-decay-null",
     "def:categorical-q-reeb-flow",
-    "prop:chirality-residue-mass-term",
+    "conj:chirality-residue-mass-term",
   ],
   tags: [
     "lean-infrastructure",

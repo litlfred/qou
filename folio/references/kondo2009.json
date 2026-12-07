@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kondo2009",
+  "type": "article",
+  "title": "Indecomposable decomposition of tensor products of modules over the restricted quantum universal enveloping algebra associated to sl2",
+  "author": [
+    {
+      "family": "Kondo",
+      "given": "H."
+    },
+    {
+      "family": "Saito",
+      "given": "Y."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0901.4221",
+  "note": "arXiv:0901.4221. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI not recorded. Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou."
+}

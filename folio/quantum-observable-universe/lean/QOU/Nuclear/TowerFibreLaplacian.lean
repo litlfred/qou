@@ -59,7 +59,7 @@ def qIntBal (q : R) (k : ℤ) : R := (q ^ k - q⁻¹ ^ k) / (q - q⁻¹)
 /-- **Bridge to the canonical `ℤ`-indexed balanced bracket** (`qou-qint`). -/
 theorem qInt_eq_canonical (q : R) (k : ℤ) :
     qIntBal q k = QOU.QInteger.qIntBalZ q k := by
-  simp [qIntBal, QOU.QInteger.qIntBalZ, zpow_neg]
+  simp [qIntBal, QOU.QInteger.qIntBalZ_def, zpow_neg]
 
 /-- The symmetric `q`-derivative `D_q f (z) = (f(qz) - f(q⁻¹z)) / ((q - q⁻¹) z)`. -/
 def qDeriv (q : R) (f : R → R) (z : R) : R :=

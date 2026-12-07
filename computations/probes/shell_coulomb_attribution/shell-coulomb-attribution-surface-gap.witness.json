@@ -1,0 +1,143 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-05T11:43:39.462881+00:00",
+  "commitSha": "a94bedbb9c39e21d741237c0081a685433e372dd",
+  "assertions": [
+    {
+      "name": "prediction_P33",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D19"
+    },
+    {
+      "name": "prediction_P34",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D19"
+    },
+    {
+      "name": "prediction_P35",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D19"
+    },
+    {
+      "name": "prediction_P36",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D19"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 7,
+  "computation": "shell-coulomb-attribution-surface-gap",
+  "scriptFile": "surface_gap_probe.py",
+  "scriptHash": "163debf68abe",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_coulomb_attribution/surface_gap_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_coulomb_attribution/surface_gap_probe.py"
+  },
+  "description": "D19: S2n drop G(N) at N = 20, 28, 50, 82, 126 from AME2020, the F1 production baseline and baseline + D12a shell energy at range lambda_bar_pi/k; nothing wired.",
+  "data": {
+    "G_MeV": {
+      "AME": {
+        "20": "6.3768458",
+        "28": "5.1081094",
+        "50": "4.49240866667",
+        "82": "4.4744906",
+        "126": "3.62538943333"
+      },
+      "PROD": {
+        "20": "13.2139215",
+        "28": "9.909704",
+        "50": "-0.763360222222",
+        "82": "-0.275653",
+        "126": "4.2583685"
+      },
+      "PROD+dB_k1": {
+        "20": "18.4733742102",
+        "28": "8.82107676083",
+        "50": "-1.32745076",
+        "82": "-0.35988659393",
+        "126": "4.62997787097"
+      },
+      "REFIT+dB_k1": {
+        "20": "20.9779797894",
+        "28": "10.3594404839",
+        "50": "-0.504876333087",
+        "82": "0.119881587021",
+        "126": "4.93407639847"
+      },
+      "PROD+dB_k2": {
+        "20": "22.1131141851",
+        "28": "12.2171364893",
+        "50": "3.02354327525",
+        "82": "4.82500191179",
+        "126": "8.48829469884"
+      },
+      "REFIT+dB_k2": {
+        "20": "24.4849373072",
+        "28": "13.673132151",
+        "50": "3.80238234664",
+        "82": "5.27940819911",
+        "126": "8.77641820791"
+      },
+      "PROD+dB_k3": {
+        "20": "21.1609089905",
+        "28": "13.9937854976",
+        "50": "4.66129536199",
+        "82": "5.78286003556",
+        "126": "6.84404667718"
+      },
+      "REFIT+dB_k3": {
+        "20": "23.5722153335",
+        "28": "15.4738507055",
+        "50": "5.45322881024",
+        "82": "6.24503676757",
+        "126": "7.13719100977"
+      },
+      "REFIT_noshell": {
+        "20": "15.5990899768",
+        "28": "11.373731116",
+        "50": "0.0198865162429",
+        "82": "0.181386587004",
+        "126": "4.54820534703"
+      }
+    },
+    "n_nuclides_per_N": {
+      "20": 2,
+      "28": 6,
+      "50": 9,
+      "82": 11,
+      "126": 6
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

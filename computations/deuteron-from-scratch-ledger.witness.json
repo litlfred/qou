@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy+rust",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-24T17:54:03.127193+00:00",
-  "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
+  "computedAt": "2026-12-07T03:16:41.217944+00:00",
+  "commitSha": "f49e5ff605b1505a27bfed102a02ad8246693c43",
   "assertions": [
     {
       "name": "q0_pin_roundtrip",
@@ -39,8 +39,8 @@
   "durationMs": 22,
   "computation": "deuteron-from-scratch-ledger",
   "scriptFile": "deuteron_from_scratch_ledger.py",
-  "scriptHash": "1a79fb3398af",
-  "scriptCommitSha": "4db77890a72ec5ffaddefafa437fc483b33bc5b8",
+  "scriptHash": "be0949e53eba",
+  "scriptCommitSha": "0f848035adcaaec4bd58e7437499b04527afcf3a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -172,16 +172,16 @@
     },
     "S5_binding_routes": {
       "R1_tower_level0_E0_dtr": {
-        "B_MeV": "0.61553465356035408362",
-        "err_rel_pct": "-72.330126495657711439495416434442709595659833466211",
-        "ratio_AME_over_pred": "3.614038928812117630469141919823979999887300345289",
+        "B_MeV": "0.61553465356035403321",
+        "err_rel_pct": "-72.330126495657713705675351565549136385340180463401",
+        "ratio_AME_over_pred": "3.6140389288121179264611891538475066824679205143274",
         "tier": "derived (E₀ = m_e/(q₀(q₀−1)), Markov Δtr; convention: transfer)",
         "error_source": "uniform E₀ where a per-λ weight (Δ_λ / FR projector) belongs; +12% overbind is the scalar-collapse signature"
       },
       "R1b_tower_with_pair_negarg": {
-        "B_MeV": "0.82408682331808325028",
-        "err_rel_pct": "-62.955167469591003842536988544532097050235903704823",
-        "ratio_AME_over_pred": "2.6994318281210473258674801533305883127574590354036",
+        "B_MeV": "0.8240868233180832527",
+        "err_rel_pct": "-62.955167469591003733517950425450849798006073186129",
+        "ratio_AME_over_pred": "2.6994318281210473179233367663084926024525617313",
         "tier": "derived (adds z²·(−Li₂^q(−·)) pair term, sign derived)",
         "error_source": "tower ADDS binding — the +33% shows the gap is not a truncation error of the tower"
       },
@@ -229,15 +229,15 @@
         "routes": {
           "R1_tower_level0_E0_dtr": {
             "m_D_MeV": "1877.2224478653607423",
-            "err_m_D_ppm": "858.12100500337624418769149844190755067765515055243",
+            "err_m_D_ppm": "858.12100500337627106566384476121665332994788536409",
             "error_from_nucleon_masses_MeV": "0.00047114892109633592736669959423145651504820035643838",
-            "error_from_binding_MeV": "1.6090315464396459163765484845498576760292053222656"
+            "error_from_binding_MeV": "1.6090315464396459667892213526583769324201794096078"
           },
           "R1b_tower_with_pair_negarg": {
             "m_D_MeV": "1877.0138956956030131",
-            "err_m_D_ppm": "746.92953007050880940104930298066610733793647091643",
+            "err_m_D_ppm": "746.92953007050880810803163639477187481997229359191",
             "error_from_nucleon_masses_MeV": "0.00047114892109633592736669959423145651504820035643838",
-            "error_from_binding_MeV": "1.400479376681916749721779069659532979130744934082"
+            "error_from_binding_MeV": "1.4004793766819167472965783960973358022192113780459"
           },
           "R2_borromean_level0": {
             "m_D_MeV": "1876.20533275360538",
@@ -276,15 +276,15 @@
         "routes": {
           "R1_tower_level0_E0_dtr": {
             "m_D_MeV": "1877.2219902508995662",
-            "err_m_D_ppm": "857.87702371587448447363257976403558561683981302042",
+            "err_m_D_ppm": "857.87702371587451135160492608334468826913254783208",
             "error_from_nucleon_masses_MeV": "0.000013534459920268697398293229312513794395241026850863",
-            "error_from_binding_MeV": "1.6090315464396459163765484845498576760292053222656"
+            "error_from_binding_MeV": "1.6090315464396459667892213526583769324201794096078"
           },
           "R1b_tower_with_pair_negarg": {
             "m_D_MeV": "1877.013438081141837",
-            "err_m_D_ppm": "746.68554878300704968699038430279414227712113338442",
+            "err_m_D_ppm": "746.6855487830070483939727177168999097591569560599",
             "error_from_nucleon_masses_MeV": "0.000013534459920268697398293229312513794395241026850863",
-            "error_from_binding_MeV": "1.400479376681916749721779069659532979130744934082"
+            "error_from_binding_MeV": "1.4004793766819167472965783960973358022192113780459"
           },
           "R2_borromean_level0": {
             "m_D_MeV": "1876.2048751391442039",

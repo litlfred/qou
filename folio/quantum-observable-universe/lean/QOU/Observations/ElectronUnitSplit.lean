@@ -30,6 +30,7 @@ And the gap on the mass-formula side:
 Everything here is over a generic field (§7c). No numerical value enters.
 -/
 import QOU.Nuclear.E0WeightCandidates
+import QOU.Core.QStep
 
 namespace QOU.Observations.ElectronUnitSplit
 
@@ -38,8 +39,7 @@ open QOU.QBeta.WeightSpaceMarkov QOU.QBeta.E0WeightCandidates
 variable {R : Type*} [Field R]
 
 /-- `ℏ_q = 1 − q⁻¹`. -/
-def hbarQ (q : R) : R := 1 - q⁻¹
-
+def hbarQ (q : R) : R := QStep.stepBwd q⁻¹
 /-- **The electron word has trace zero in the `(2,1)` block.** -/
 theorem electron_21_trace_zero (q : R) (hq : q ≠ 0) :
     (r21a q * r21b q * r21a q).trace = 0 := by

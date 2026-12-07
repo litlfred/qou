@@ -15,7 +15,7 @@
   "title": "Physics names $\\leftrightarrow$ categorical knot operations (table; depends on $q_0$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-borromean-baryon-interpretation",
-    "papers/quantum-observable-universe/blocks/prop-chirality-residue-mass-term",
+    "papers/quantum-observable-universe/blocks/conj-chirality-residue-mass-term",
     "papers/quantum-observable-universe/blocks/cor-gauge-coupling-uniqueness",
     "papers/quantum-observable-universe/blocks/conj-cp-violation-spectral-form",
     "papers/quantum-observable-universe/blocks/prop-force-carrier-bring-uniqueness"

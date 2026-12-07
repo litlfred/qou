@@ -15,7 +15,7 @@
   "title": "H₂S bond-angle residual $=$ chiral $S^3$ braid holonomy",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-symmetric-block-domain-weight",
-    "papers/quantum-observable-universe/blocks/prop-chirality-residue-mass-term",
+    "papers/quantum-observable-universe/blocks/conj-chirality-residue-mass-term",
     "papers/quantum-observable-universe/blocks/def-bar-involution",
     "papers/quantum-observable-universe/blocks/prop-bring-trefoil-cinquefoil-channel"
   ],

@@ -18,6 +18,8 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-upstream-mathlib-additions",
   "cites": [
+    "references/reidemeister1932",
+    "references/alexander1923",
     "references/lickorish1997",
     "references/rolfsen"
   ],

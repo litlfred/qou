@@ -1,4 +1,4 @@
-import MathlibExt.FiveTwoSaddleSumRule
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule
 
 /-!
 # 5₂ sum rule, Step A — the log-algebra identity `V − 3ℒ`
@@ -23,7 +23,7 @@ used.
 -- Ref: [leitner2026] 5₂ saddle sum rule (QOU/QBeta/FiveTwoSaddleSumRule.lean)
 -/
 
-namespace QOU.QBeta.FiveTwo
+namespace FiveTwo
 
 open Complex
 
@@ -78,4 +78,4 @@ theorem stepA_of_cubic {y : ℂ} (hcubic : y ^ 3 - 2 * y ^ 2 + 3 * y - 1 = 0) :
   exact ⟨ε, hε, fun L b m n hmn =>
     stepA_identity (Complex.log y) (Complex.log (1 - y)) L b ε m n hε hmn⟩
 
-end QOU.QBeta.FiveTwo
+end FiveTwo

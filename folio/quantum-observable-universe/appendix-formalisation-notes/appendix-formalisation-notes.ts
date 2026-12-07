@@ -27,6 +27,9 @@ export default chapter({
       blocks: [
         "formalisation-coverage",
         "commring-constructivist-trust-boundary",
+        "q-step-identities",
+        "q-step-identities-proof",
+        "base-ring-normalisation-constraint",
         "q-beta-bar-even-kernel-typeclass",
         "mass-side-kernel-formalize-first-gates",
         "mass-tower-deeper-fillers",
@@ -51,6 +54,7 @@ export default chapter({
             "bloch-wigner-mathlib-filler-table2-data",
             "bloch-wigner-mathlib-filler-table3-data",
             "upstream-mathlib-additions",
+            "upstream-mathlib-additions-proof",
             "upstream-mathlib-additions-detail",
             "upstream-mathlib-additions-table1-data",
             "upstream-mathlib-additions-table2-data",
@@ -62,6 +66,7 @@ export default chapter({
           label: "sec:lean-mathlib-bloch-pentagon",
           blocks: [
             "bloch-group-quotient-construction",
+            "bloch-group-quotient-construction-proof",
             "bloch-group-quotient-construction-table-data",
             "cl2-pentagon-and-faddeev-partial-table1-data",
             "cl2-pentagon-and-faddeev-partial-table2-data",

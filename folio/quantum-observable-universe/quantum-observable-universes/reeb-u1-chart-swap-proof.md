@@ -1,56 +1,19 @@
-The argument is the routine identification "$T_q$-orbits on the
-projective quotient are unique up to reparameterisation".
+The idea is that $\mathbb{P}(V) = G_q / T_q$ carries exactly one circle action that comes from the group itself, namely left multiplication by the :refterm[maximal torus]{#maximal-torus} $T_q$. Both the Reeb flow and the chart-swap rotation are circle actions built from $T_q$, so each must be that action, and two subgroups that both equal the image of $T_q$ are equal to each other.
 
-**Step 1: $T_q$ acts canonically on $\mathbb{P}(V)$.** The
-projective-line object $\mathbb{P}(V) = G_q / T_q$ is, by
-construction, the quotient of $G_q$ by the right action of $T_q$.
-The residual *left* $T_q$-action on $G_q$ descends to a well-defined
-$T_q$-action on the quotient, yielding a canonical homomorphism
-$T_q \hookrightarrow \mathrm{Aut}_{\mathbf{C}}(\mathbb{P}(V))$. The
-image is a one-dimensional connected subgroup, hence a $U(1)$.
+**Step 1: $T_q$ acts on $\mathbb{P}(V)$.** The projective-line object $\mathbb{P}(V) = G_q / T_q$ is the quotient of $G_q$ by the right action of $T_q$. Left multiplication commutes with right multiplication, so left multiplication by $T_q$ descends to the quotient and gives a homomorphism $T_q \to \mathrm{Aut}_{\mathbf{C}}(\mathbb{P}(V))$. Its kernel is the centre $\{\pm 1\}$, which acts trivially on the quotient, so the image is again a circle; this image is the subgroup written $T_q$ in the statement.
 
-**Step 2: the Reeb flow factors through this $T_q$.** By
-construction ([Constructive Reeb derivation on Bring's coordinate
-ring](#ex:categorical-reeb-brings)), the Reeb generator
-$\xi = e_3 \in \mathfrak{su}(2)$ is the infinitesimal generator of
-the :refterm[maximal torus]{#maximal-torus} $T_q \subset G_q$. The one-parameter group
-$\phi_t = \exp(t \xi) \subset G_q$ is therefore exactly $T_q$
-(as a real one-parameter group). Its induced action on
-$\mathbb{P}(V) = G_q / T_q$ is the standard $T_q$-action of Step 1.
-Hence $\langle \phi_t \rangle = T_q \subset \mathrm{Aut}_{\mathbf{C}}(\mathbb{P}(V))$.
+**Step 2: the Reeb flow is this action.** In the [constructive Reeb derivation on Bring's coordinate ring](#ex:categorical-reeb-brings) the Reeb generator is $\xi = e_3 = \tfrac{i}{2}\mathrm{diag}(1,-1) \in \mathfrak{su}(2)$, which spans the Lie algebra of $T_q$. A one-parameter group is determined by its generator, so $\{\phi_t = \exp(t\xi)\}$ is $T_q$ itself, and its action on $\mathbb{P}(V)$ is the left action of Step 1. Hence $\langle \phi_t \rangle = T_q$.
 
-**Step 3: the chart-swap factors through the same $T_q$.** By
-[affine-chart origin of $i$ and $q$](#rem:affine-chart-origin-of-i-and-q),
-the chart-swap family
-$\rho_\varTheta : Z \mapsto e^{i\varTheta} Z$
-on the affine coordinate $Z$ of the
-[contact affine chart](#def:contact-affine-chart) is the
-$U(1)$ acting on $\mathbb{P}(V)$ by scaling the standard affine
-chart at $0$. This scaling is, by construction of the projective
-quotient $\mathbb{P}(V) = G_q / T_q$, the induced left $T_q$-action
-of Step 1 (the $T_q$-grading on the affine coordinate $Z$ has weight
-$-1$ for $Z = y x^{-1}$, hence $T_q$ scales $Z$ by a phase). Hence
-$\langle \rho_\varTheta \rangle = T_q \subset \mathrm{Aut}_{\mathbf{C}}(\mathbb{P}(V))$.
+**Step 3: the chart-swap rotation is this action.** By the [affine-chart origin of $i$ and $q$](#rem:affine-chart-origin-of-i-and-q), the chart-swap family $\rho_\varTheta : Z \mapsto e^{i\varTheta} Z$ rotates the coordinate $Z = y x^{-1}$ of the [contact affine chart](#def:contact-affine-chart). The torus grades the generators, $x$ with weight $+\tfrac12$ and $y$ with weight $-\tfrac12$, so $Z$ has weight $-1$ and an element of $T_q$ multiplies $Z$ by a phase. Every phase occurs, so the left $T_q$-action of Step 1 is exactly the family of all rotations $\rho_\varTheta$, and $\langle \rho_\varTheta \rangle = T_q$.
 
-**Step 4: conclusion.** Both subgroups equal $T_q$ by Steps 2–3, so
-they are equal as subgroups of $\mathrm{Aut}_{\mathbf{C}}(\mathbb{P}(V))$.
+**Step 4: conclusion.** Steps 2 and 3 identify both subgroups with the same image of $T_q$, so they coincide in $\mathrm{Aut}_{\mathbf{C}}(\mathbb{P}(V))$.
 
-**Explicit parameterisation (corollary).** The two parameterisations
-differ only by a scale and sign determined by SU(2) conventions. With
-$\xi = e_3 = \tfrac{i}{2}\mathrm{diag}(1, -1) \in \mathfrak{su}(2)$ and
-$Z = y x^{-1}$ ($x$ weight $+\tfrac{1}{2}$, $y$ weight $-\tfrac{1}{2}$, so
-$Z$ has $T_q$-weight $-1$), $\exp(t\xi)$ multiplies $x$ by $e^{it/2}$ and
-$y$ by $e^{-it/2}$, so the flow acts as
+**The two parameterisations.** The weights of Step 3 also give the dictionary between the parameters. The element $\exp(t\xi)$ multiplies $x$ by $e^{it/2}$ and $y$ by $e^{-it/2}$, so
 
 $$
-  \phi_t \cdot Z  =  e^{-it}\, Z  =  \rho_{-t}(Z)
-  \qquad (\text{equivalently } \varTheta = -t),
+  \phi_t \cdot Z = e^{-it}\, Z = \rho_{-t}(Z),
 $$
 
-a phase rotation, as Steps 2–4 require. The real diagonal element
-$\tfrac{1}{2}\mathrm{diag}(1,-1) = -i\xi$ lies in the complexification
-$\mathfrak{sl}_2(\mathbb{C})$, not in $\mathfrak{su}(2)$; its flow
-$Z \mapsto e^{-t} Z = \rho_{it}(Z)$ is a real dilation, outside $T_q$.
-The two are related by the Wick rotation $t \mapsto -it$, under which
-real dilation time corresponds to the imaginary chart-swap angle
-$\varTheta = i\,t$ (the Bargmann–Hall–Wightman forward-tube reading). $\square$
+that is, $\varTheta = -t$. The flow is a rotation, as Step 2 requires, because $\xi$ is anti-Hermitian. The Hermitian element $\tfrac12\mathrm{diag}(1,-1) = -i\xi$ lies in the complexification $\mathfrak{sl}_2(\mathbb{C})$ and not in $\mathfrak{su}(2)$; its flow $Z \mapsto e^{-t} Z = \rho_{it}(Z)$ is a real dilation and is not in $T_q$. The two are exchanged by the Wick rotation $t \mapsto -it$, under which real dilation time corresponds to the imaginary chart-swap angle $\varTheta = i t$.
+
+**What the Lean declaration proves.** The record `ChartSwapReebData` takes the equalities of Steps 2 and 3 as two of its fields, because the quantum group $G_q$, its quotient $\mathbb{P}(V)$ and the automorphism group are not available in Mathlib. The theorem `eqReeb` therefore checks only Step 4, the transitivity through $T_q$; Steps 1 to 3 are carried by the argument above. $\square$

@@ -9,7 +9,7 @@ identified in `docs/audits/2026-05-25-t6-f-ell-derivation-attempt.md`:
 the framework had per-generator V̂_i for atomic braids only, blocking
 F_ℓ derivation for individual leptons.
 
-Per `prop:per-braid-mass-tower`:
+Per `conj:per-braid-mass-tower`:
   V̂_i = Σ_{λ ⊢ n}  w_λ · χ_λ(W_i) / d_λ
   w_λ = d_q(λ)² / [n]_q!     (Plancherel)
 

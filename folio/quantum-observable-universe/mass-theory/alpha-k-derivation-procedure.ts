@@ -9,7 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "prop:mass-tower-coefficient-stratification",
+    "conj:mass-tower-coefficient-stratification",
     "prop:spectral-sequence-h3-explicit",
   ],
   tags: [

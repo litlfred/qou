@@ -29,10 +29,10 @@ To form the meson, a quark from one production binds with an antiquark from the 
 $$
   \mathfrak{u} + \bar{\mathfrak{d}}
   \xrightarrow{\mathcal{L}_H}
-  \mathfrak{M}_+
-  = 
-  T_{01} \cdot \mathcal{L}_H \cdot T_{10}
+  \mathfrak{M}_+ = \sigma_0^2
 $$
+
+The bound pair is the Hopf link itself: two linked components, one for the quark and one for the antiquark ([meson](#def:categorical-meson)).
 
 **Summary chain.**
 
@@ -46,15 +46,10 @@ $$
   \mathfrak{M}
 $$
 
-Each arrow is a morphism in the Iwahori--Hecke algebra $H_3(q)$. Breit--Wheeler multiplies by $\sigma_0^2$. Quark creation left-multiplies by $L_+ = \sigma_0\sigma_1$. Meson binding inserts $\mathcal{L}_H = \sigma_0\sigma_1$ between the quark and antiquark crossing pairs. Evaluating at $q = q_0$ yields the meson normal form:
+Each arrow is a morphism in the Iwahori--Hecke algebra. Breit--Wheeler multiplies by $\sigma_0^2$. Quark creation left-multiplies by $L_+ = \sigma_0\sigma_1$. The meson is the Hopf class $\sigma_0^2$, and the Hecke relation gives its normal form:
 
 $$
-  \mathrm{NF}(\mathfrak{M}_+)
-  = 
-  +0.209\sigma_1
-  +  1.044 L_+
-  +  0.044 L_-
-  +  0.218 e^-
+  \mathrm{NF}(\mathfrak{M}_+) = \mathbf{1} + h\,\sigma_0 \approx \mathbf{1} + 0.209\,\sigma_0
 $$
 
-This produces the net value $\mathrm{net}(\mathfrak{M}_+) = +1.515$.
+This produces the net value $\mathrm{net}(\mathfrak{M}_+) = 1 + h \approx +1.209$ at $q_0$.

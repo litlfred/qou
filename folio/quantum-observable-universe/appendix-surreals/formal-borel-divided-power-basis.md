@@ -1,0 +1,18 @@
+Let $R$ be a commutative ring, let $R[[z]]$ be the formal power-series ring, and let $R\langle\langle\zeta\rangle\rangle_{\mathrm{DP}}$ be the Grothendieck--Berthelot divided-power (Hurwitz) series ring with basis $\gamma_n(\zeta) = \zeta^{[n]}$ ($n \ge 0$) and binomial Cauchy product $(g \star h)_n = \sum_{i=0}^n \binom{n}{i}\,g_i\,h_{n-i}$ \cite{berthelot1974,keigher1997}. Let $\iota_R : R[[\zeta]] \to R\langle\langle\zeta\rangle\rangle_{\mathrm{DP}}$ denote the factorial ring homomorphism $\sum_{n \ge 0} c_n \zeta^n \mapsto \sum_{n \ge 0} n!\,c_n\,\gamma_n(\zeta)$ induced by $\zeta^n = n!\,\gamma_n(\zeta)$.
+
+1. *Formal Borel module and convolution isomorphism.* The coefficient-preserving map
+   $$
+   \mathcal{B}_R : R[[z]] \xrightarrow{\;\sim\;} R\langle\langle\zeta\rangle\rangle_{\mathrm{DP}}, \qquad
+   \sum_{n \ge 0} a_n z^n \;\longmapsto\; \sum_{n \ge 0} a_n\,\gamma_n(\zeta),
+   $$
+   is an $R$-module isomorphism in every characteristic, sending $a\,z^n \mapsto a\,\gamma_n(\zeta)$ with inverse $\mathcal{L}_R\bigl(\sum_{n \ge 0} b_n \gamma_n(\zeta)\bigr) = \sum_{n \ge 0} b_n z^n$, and intertwining the binomial Borel convolution $(f \circledast_{\mathrm{B}} g)_n := \sum_{i=0}^n \binom{n}{i}\,f_i\,g_{n-i}$ on $R[[z]]$ with the Hurwitz product: $\mathcal{B}_R(f \circledast_{\mathrm{B}} g) = \mathcal{B}_R(f) \star \mathcal{B}_R(g)$.
+2. *Factorial taming and operational calculus over $R$.* For every $a \in R$, $\mathcal{B}_R\bigl(\sum_{n \ge 0} a^n z^n\bigr) = \exp_{\mathrm{DP}}(a\zeta) = \sum_{n \ge 0} a^n \gamma_n(\zeta)$ ([the divided-power exponential theorem](#thm:divided-power-exp-log)). For the factorial series $F_!(z) := \sum_{n \ge 0} n!\,z^n \in R[[z]]$,
+   $$
+   \iota_R\!\Bigl(\sum_{n \ge 0} \zeta^n\Bigr) = \mathcal{B}_R\bigl(F_!(z)\bigr),
+   $$
+   identifying $\mathcal{B}_R(F_!)$ with the geometric series $(1 - \zeta)^{-1}$ under $\iota_R$ without inverting $n!$ \cite{ecalle1981,sauzin2014,sokal1980}. Moreover, for every $f = \sum_{n \ge 0} f_n z^n \in R[[z]]$, the divided-power derivative $\partial_{\mathrm{DP}}(\gamma_{n+1}) = \gamma_n$ satisfies $\partial_{\mathrm{DP}}\bigl(\mathcal{B}_R(f)\bigr) = \mathcal{B}_R\bigl(\sum_{n \ge 0} f_{n+1} z^n\bigr)$ and $\bigl(\gamma_1(\zeta) \star \mathcal{B}_R(f)\bigr)_{n+1} = (n + 1)\,f_n$.
+3. *Compatibility over $\mathbb{Q}$-algebras.* When $A$ is a commutative $\mathbb{Q}$-algebra, writing $\mathcal{B}_A^{\mathrm{div}}(f) := \sum_{n \ge 0} (f_n / n!)\,\zeta^n \in A[[\zeta]]$ gives $\iota_A\bigl(\mathcal{B}_A^{\mathrm{div}}(f)\bigr) = \mathcal{B}_A(f)$ identically: classical Borel division by $n!$ is the coordinate representation of $\mathcal{B}_A$ relative to the monomial basis $\zeta^n = n!\,\gamma_n(\zeta)$.
+4. *Iterated Borel acceleration, $q$-divided-power specialization, and Gevrey-1 majorants.*
+   - The double-factorial basis map $\iota_R^{(2)}\bigl(\sum_{m \ge 0} c_m X^m\bigr) := \sum_{m \ge 0} (m!)^2 c_m\,\gamma_m(\zeta)$ satisfies $\bigl(\iota_R^{(2)}(f)\bigr)_m = m!\,\bigl(\iota_R(f)\bigr)_m$ and carries the alternating geometric series $\sum_{m \ge 0} (-1)^m X^m$ onto the figure-eight leading Vassiliev--Ohtsuki jet sequence $(-1)^m (m!)^2$.
+   - Putting $[n]_q := \sum_{j=0}^{n-1} q^j$ and $[n]_q! := \prod_{k=1}^{n} [k]_q$ in $R$, the $q$-divided-power map $\iota_{R, q}(f)_n := [n]_q!\,f_n$ satisfies $\iota_{R, q}\bigl(\sum_{n \ge 0} \zeta^n\bigr)_n = [n]_q!$ and specializes at $q = 1$ to $\iota_{R, 1}(f)_n = \bigl(\iota_R(f)\bigr)_n$.
+   - When $R$ is a strict ordered commutative ring, the cleared Gevrey-1 bound $|a_n| \le C\,A^n\,n!$ holds for all $n \ge 0$ if and only if $\bigl|\mathcal{B}_R(f)_n\bigr| \le \bigl(C \cdot \iota_R(\sum_{k \ge 0} A^k \zeta^k)\bigr)_n$ for all $n \ge 0$.

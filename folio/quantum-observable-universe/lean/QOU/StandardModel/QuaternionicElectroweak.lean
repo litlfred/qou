@@ -1,38 +1,18 @@
 import Mathlib.Algebra.Quaternion
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.LinearCombination
 
 /-!
-# Quaternionic electroweak alignment — SU(2)_L × SU(2)_R on the flavor doublet
+# Quaternionic Electroweak Alignment — `SU(2)_L × SU(2)_R` on the Flavor Doublet (`[CommRing R]`)
 
-An **honest** formalization of the Morita quaternionic-electroweak picture over
-the Bring tetraplectic boundary.  The flavor doublet is modelled as a single
-quaternion (its 4 real d.o.f. = the 2 complex d.o.f. of a standard SU(2)
-doublet).  The gauge group `SU(2)` is realized as the **unit quaternions**
-(`normSq = 1`), *not* the full quaternion algebra — this is the correction to
-the earlier draft, whose actions took arbitrary quaternions and so modelled the
-whole algebra, overclaiming the gauge structure.
+Algebraic `[CommRing R]` formalization of the unit-quaternion (`normSq = 1`) left/right gauge
+actions and the algebraic circle subgroup `c² + s² = 1` in the `i`-plane (`u1YAlg`).
+The trigonometric angle parametrization `u1Y (θ : ℝ)` lives in
+`QOU.Transcendental.StandardModel.QuaternionicElectroweakReal` (`epic qou-dk7p`).
 
-What is actually **proved** here is exactly the group-action content:
-
-* `QOU.Tetraplectic.mul` / `QOU.Tetraplectic.one` — the unit quaternions are closed under
-  multiplication and contain the identity (the `SU(2) ≅ S³` group);
-* `su2L_normSq` / `su2R_normSq` — the left and right actions are
-  **norm-preserving** (isometric / unitary): the defining property of a genuine
-  gauge action, and the substance the arbitrary-algebra version could not state;
-* `su2L_su2R_commute` — the two factors `SU(2)_L` and `SU(2)_R` act
-  independently (they commute);
-* `u1Y_isSU2` — the hypercharge phase `U(1)_Y` sits inside `SU(2)` as the
-  `i`-plane circle subgroup.
-
-Per the §7c base-ring convention the algebraic group/action content is stated
-over a generic `{R : Type*} [CommRing R]`; only the hypercharge phase `u1Y`,
-which uses `Real.cos`/`Real.sin`, specializes to `ℝ`.
-
-The *identification* of this algebraic structure with the physical electroweak
-sector is interpretive — see `rem:tetraplectic-su2-gauge-reading` and
-`knots-particles-confinement/hoefsmit-ew-cell-content.md` (Morita 1982; Cederwall–Preitschopf).
-No physical claim beyond the group-action content is asserted by this file.
+-- Ref: [leitner2026] rem:tetraplectic-su2-gauge-reading
 -/
+
+set_option autoImplicit false
 
 namespace QOU.Tetraplectic
 
@@ -63,8 +43,7 @@ def su2L (g psi : Quaternion R) : Quaternion R := g * psi
 /-- Right gauge action `SU(2)_R`. -/
 def su2R (g psi : Quaternion R) : Quaternion R := psi * g
 
-/-- **`SU(2)_L` acts by isometries** — a unit-quaternion left action preserves
-the flavor norm, the defining property of a unitary gauge action. -/
+/-- **`SU(2)_L` acts by isometries.** -/
 theorem su2L_normSq {g : Quaternion R} (hg : IsSU2 g) (psi : Quaternion R) :
     Quaternion.normSq (su2L g psi) = Quaternion.normSq psi := by
   unfold su2L
@@ -78,27 +57,19 @@ theorem su2R_normSq {g : Quaternion R} (hg : IsSU2 g) (psi : Quaternion R) :
   unfold IsSU2 at hg
   rw [map_mul, hg, mul_one]
 
-/-- **`SU(2)_L × SU(2)_R` commute** — the two gauge factors act independently.
-This is associativity of quaternion multiplication, now genuinely between the
-two group copies (left- vs right-multiplication). -/
+/-- **`SU(2)_L × SU(2)_R` commute** — associativity between left and right multiplication. -/
 theorem su2L_su2R_commute (gL gR psi : Quaternion R) :
     su2L gL (su2R gR psi) = su2R gR (su2L gL psi) := by
   simp only [su2L, su2R, mul_assoc]
 
+/-- Algebraic `U(1)_Y` element in the `i`-plane over `[CommRing R]` for coordinates `(c, s)`. -/
+def u1YAlg (c s : R) : Quaternion R := ⟨c, s, 0, 0⟩
+
+/-- Whenever `(c, s)` lies on the algebraic unit circle `c² + s² = 1`, `u1YAlg c s ∈ SU(2)`. -/
+theorem u1YAlg_isSU2 {c s : R} (hcs : c ^ 2 + s ^ 2 = 1) : IsSU2 (u1YAlg c s) := by
+  simp only [IsSU2, u1YAlg, Quaternion.normSq_def']
+  linear_combination hcs
+
 end GenericRing
-
-section Archimedean
-
-/-- The hypercharge phase `U(1)_Y` at angle `θ`: a unit quaternion in the
-`i`-plane.  Archimedean (uses `Real.cos`/`Real.sin`), hence stated over `ℝ`. -/
-noncomputable def u1Y (θ : ℝ) : Quaternion ℝ := ⟨Real.cos θ, Real.sin θ, 0, 0⟩
-
-/-- `U(1)_Y ⊂ SU(2)`: the hypercharge phase is a unit quaternion. -/
-theorem u1Y_isSU2 (θ : ℝ) : IsSU2 (u1Y θ) := by
-  simp only [IsSU2, u1Y, Quaternion.normSq_def']
-  ring_nf
-  exact Real.cos_sq_add_sin_sq θ
-
-end Archimedean
 
 end QOU.Tetraplectic

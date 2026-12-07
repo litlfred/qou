@@ -13,7 +13,7 @@
 
   Specialised to ⁴He with ρ_F = 2 gives B(⁴He) ≈ 29.956 MeV vs
   experimental 28.296 MeV (5.9% miss) — dramatically tighter than
-  the alpha-shift formula (prop:binding-alpha-shift-extension)
+  the alpha-shift formula (rem:binding-alpha-shift-extension)
   which misses ⁴He by -79%.
 
   Per AGENTS.md §3b-cond: the categorical derivation of ρ_F = 2
@@ -32,7 +32,7 @@
   nucleon count.
 
   Ref: [leitner2026] prop:magic-A-binding-formula
-       [leitner2026] prop:binding-alpha-shift-extension
+       [leitner2026] rem:binding-alpha-shift-extension
        [leitner2026] conj:diagrammatic-double-magic-lr-fusion
        [leitner2026] prop:gravity-spectral-prefactor
        [leitner2026] rem:strutinsky-from-graded-trace
@@ -48,7 +48,7 @@ namespace QOU.BraidKnot
 universe u
 
 /-- The set of magic numbers {2, 8, 20, 28, 50, 82, 126}. Mirrors
-    `QOU.Common.magicSet` (single source of truth referenced from
+    `MagicNumbers.magicSet` (single source of truth referenced from
     `magic-numbers-bring.lean`). Inlined here to keep this file
     standalone for the sibling-trace convention. -/
 def isMagic (n : ℕ) : Prop :=
@@ -153,7 +153,7 @@ theorem he4_is_doubly_magic : isDoublyMagic 2 2 := by
       single hyperbolic force-carrier torus knot `T(p, k)` whose
       per-rep Reeb phase `α_shift = k·(p−1)` sets the binding via
       `BindingForceCarrierKnot`
-      (`prop:binding-alpha-shift-extension`). -/
+      (`rem:binding-alpha-shift-extension`). -/
 inductive BindingRegime
   /-- Single-hyperbolic-knot regime (per-rep Reeb phase, `T(p, k)`). -/
   | AlphaShift

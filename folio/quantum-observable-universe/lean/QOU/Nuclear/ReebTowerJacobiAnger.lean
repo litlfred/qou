@@ -1,129 +1,181 @@
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.RingTheory.Ideal.Nonunits
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
+-/
 
+set_option autoImplicit false
+
+/-!
 # The Reeb tower three-term recurrence and the rotation/growth = `J_ν`/`I_ν` split
 
-The bar-graded Jacobi–Anger backbone of the Q_β `c_3` residue-A program, at the
-`q → 1` / real level that needs no Bessel library in Mathlib.
+The bar-graded Jacobi–Anger backbone of the Q_β `c_3` residue-A program, formulated
+over commutative rings `[CommRing K]` and ordered commutative rings `[CommRing K]
+[LinearOrder K] [IsStrictOrderedRing K]` (AGENTS.md §7c, bean qou-8318) via Laurent units
+`qCosh u = (u + u⁻¹)·2⁻¹`, `qSinh u = (u − u⁻¹)·2⁻¹`, where `x⁻¹` is `Ring.inverse x`
+(the honest inverse whenever `x` is a unit; over a field it is `x⁻¹`, `Ring.inverse_eq_inv'`), and Pell-circle pairs `c² + s² = 1` (zero transcendental imports).
 
-With `q = exp η`, the Reeb tower `sinh(kη)` (and `cosh(kη)`) satisfies a
-**constant-in-`k` three-term recurrence**
+For any Laurent unit `u ∈ Kˣ` (with `2` a unit), the powers `qSinh (u^k)` and `qCosh (u^k)` satisfy
+the constant-coefficient three-term recurrence
 
-    sinh((k+1)η) = 2 cosh η · sinh(kη) − sinh((k−1)η),
+    qSinh (a · u) + qSinh (a · u⁻¹) = 2 · qCosh u · qSinh a,
 
 which is simultaneously:
 
-* the **Chebyshev `U`** recurrence (`sinh(kη)/sinh η = U_{k−1}(cosh η)`), i.e. the
+* the **Chebyshev `U`** recurrence (`qSinh(u^k)/qSinh(u) = U_{k−1}(qCosh u)`), i.e. the
   `SU_q(2)` character recursion in the growth regime;
-* the `q → 1` limit of the **Bessel / q-Bessel three-term contiguity**
-  (`J_{ν−1} + J_{ν+1} = (2ν/x) J_ν`); and
+* the algebraic backbone of the **Bessel / q-Bessel three-term contiguity**; and
 * the **constant-coefficient kernel** that the C-finite degeneration of the
-  `c_k` ladder (#1839; `QOU/QBeta/RationalCoeffRecurrence.lean`,
-  `QOU/QBeta/QBesselContiguityRecurrence.lean`) collapses to.
+  `c_k` ladder (#1839; `QOU/Nuclear/RationalCoeffRecurrence.lean`,
+  `MathlibExt/QBesselContiguityRecurrence.lean`) collapses to.
 
-The bar-odd generating function `sinh(x sinh η) = 2 Σ_m J_{2m+1}(x) sinh((2m+1)η)`
-(verified numerically in
-`computations/qbeta/qbeta_reeb_tower_jacobi_anger.py`) is the
-exact content of the scope doc's "Bessel-like" tag: a superposition of these
-odd-order tower terms with ordinary-Bessel weights.
-
-**Rotation/growth = `J_ν`/`I_ν`.** The *same* recurrence
-`p_{k+1} = 2t·p_k − p_{k−1}` is solved by `sin(kθ)` at `t = cos θ` (bounded,
-`|t| ≤ 1`, the rotation / `J_ν` regime) and by `sinh(kη)` at `t = cosh η`
-(unbounded, `t ≥ 1`, the growth / `I_ν` regime) — one operator, two regimes by
-`|t| ⋚ 1`, distinguished by the circle `cos²+sin²=1` vs the hyperbola
-`cosh²−sinh²=1`. This is the algebraic core of the binding probe's
-rotation/growth split (`binding_reeb_phase_decomposition.py`, `arccos` vs
-`arccosh`); the analytic continuation `I_ν(x) = i^{−ν} J_ν(i x)` (`η ↦ iη`)
-is verified numerically in the companion compute.
-
-Built only on Mathlib's `Real.sinh`/`cosh`/`sin`/`cos` addition lemmas;
-sorry-free. Cross-refs: `QOU/QBeta/CoherentCollapseSinhCosh.lean` (the bar
-parity at the generator level),
-`docs/audits/2026-06-13-reeb-phase-qbessel-identification.md`.
+**Rotation/growth = Pell circle vs Laurent hyperbola.** The *same* three-term operator
+`p_{k+1} = 2t·p_k − p_{k−1}` governs Pell-circle rotation pairs `(c, s)` with `c² + s² = 1`
+(bounded multiplier `|c| ≤ 1`) and positive Laurent units `u > 0` with `qCosh² − qSinh² = 1`
+(growth multiplier `qCosh u ≥ 1`).
 -/
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
 
 namespace QOU.QBeta
 
-open Real
+/-- Algebraic Laurent bar-even half-sum `(u + u⁻¹) · 2⁻¹` (`Ring.inverse`). -/
+noncomputable def qCosh {K : Type*} [CommRing K] (u : K) : K :=
+  (u + Ring.inverse u) * Ring.inverse 2
 
-/-- **Bar-ODD tower three-term identity.** `sinh(a+η) + sinh(a−η) = 2 cosh η · sinh a`.
-At `a = kη` this is the recursion for the odd Reeb tower `sinh(kη)` (the `c_3`
-sector). -/
-theorem reeb_tower_sinh_three_term (a η : ℝ) :
-    sinh (a + η) + sinh (a - η) = 2 * cosh η * sinh a := by
-  rw [Real.sinh_add, Real.sinh_sub]; ring
+/-- Algebraic Laurent bar-odd half-difference `(u - u⁻¹) · 2⁻¹` (`Ring.inverse`). -/
+noncomputable def qSinh {K : Type*} [CommRing K] (u : K) : K :=
+  (u - Ring.inverse u) * Ring.inverse 2
 
-/-- **Bar-EVEN tower three-term identity.** `cosh(a+η) + cosh(a−η) = 2 cosh η · cosh a`
-(the `c_2` sector). -/
-theorem reeb_tower_cosh_three_term (a η : ℝ) :
-    cosh (a + η) + cosh (a - η) = 2 * cosh η * cosh a := by
-  rw [Real.cosh_add, Real.cosh_sub]; ring
+section LaurentRing
 
-/-- **The recurrence form** `p(a+η) = 2 cosh η · p(a) − p(a−η)` for `p = sinh`.
-With `a = kη`: `sinh((k+1)η) = 2 cosh η · sinh(kη) − sinh((k−1)η)` — the
-constant-`k` three-term kernel (Chebyshev `U` / `q→1` Bessel contiguity). -/
-theorem reeb_tower_sinh_step (a η : ℝ) :
-    sinh (a + η) = 2 * cosh η * sinh a - sinh (a - η) := by
-  have h := reeb_tower_sinh_three_term a η; linarith
+variable {K : Type*} [CommRing K]
 
-/-- The `cosh` recurrence form (bar-even sector). -/
-theorem reeb_tower_cosh_step (a η : ℝ) :
-    cosh (a + η) = 2 * cosh η * cosh a - cosh (a - η) := by
-  have h := reeb_tower_cosh_three_term a η; linarith
+/-- The ring inverse of a unit's ring inverse is the unit back. -/
+theorem inverse_inverse_of_isUnit {u : K} (hu : IsUnit u) : Ring.inverse (Ring.inverse u) = u := by
+  obtain ⟨v, rfl⟩ := hu
+  rw [Ring.inverse_unit, Ring.inverse_unit, inv_inv]
 
-/-- **Rotation (`J_ν`) analogue.** The *same* three-term recurrence holds for
-`sin` with multiplier `cos θ`: `sin(a+θ) + sin(a−θ) = 2 cos θ · sin a`. The
-rotation tower `sin(kθ)` and the growth tower `sinh(kη)` solve one operator
-`p_{k+1} = 2t·p_k − p_{k−1}`, with `t = cos θ` (`|t| ≤ 1`) vs `t = cosh η`
-(`t ≥ 1`). -/
-theorem reeb_rotation_sin_three_term (a θ : ℝ) :
-    sin (a + θ) + sin (a - θ) = 2 * cos θ * sin a := by
-  rw [Real.sin_add, Real.sin_sub]; ring
+/-- **Bar-ODD tower three-term identity.**
+`qSinh (a * u) + qSinh (a * u⁻¹) = 2 * qCosh u * qSinh a` for units `a, u` and `2`. -/
+theorem reeb_tower_sinh_three_term (a u : K) (ha : IsUnit a) (hu : IsUnit u)
+    (h2 : IsUnit (2 : K)) :
+    qSinh (a * u) + qSinh (a * Ring.inverse u) = 2 * qCosh u * qSinh a := by
+  unfold qSinh qCosh
+  have ea := Ring.mul_inverse_cancel _ ha
+  have eu := Ring.mul_inverse_cancel _ hu
+  have e2 := Ring.mul_inverse_cancel _ h2
+  rw [Ring.mul_inverse_rev, Ring.mul_inverse_rev, inverse_inverse_of_isUnit hu]
+  · linear_combination (Ring.inverse 2*(a - Ring.inverse a)*(u
+      + Ring.inverse u)*(2*Ring.inverse 2 - 1)) * ea
+      + (a*Ring.inverse a*Ring.inverse 2*(a - Ring.inverse a)*(u
+      + Ring.inverse u)*(2*Ring.inverse 2 - 1)) * eu
+      + (-a*u*Ring.inverse a*Ring.inverse u*Ring.inverse 2*(a - Ring.inverse a)*(u
+      + Ring.inverse u)) * e2
 
-/-- **Growth regime (`I_ν`): the multiplier is `≥ 1`.** `1 ≤ cosh η` always, so
-the growth-tower recurrence multiplier `t = cosh η` lies in the unbounded
-(`I_ν`, `arccosh`) regime. -/
-theorem reeb_growth_one_le_cosh (η : ℝ) : 1 ≤ cosh η := by
-  nlinarith [Real.cosh_sq_sub_sinh_sq η, sq_nonneg (Real.sinh η), Real.cosh_pos η]
+/-- **Bar-EVEN tower three-term identity.**
+`qCosh (a * u) + qCosh (a * u⁻¹) = 2 * qCosh u * qCosh a` for units `a, u` and `2`. -/
+theorem reeb_tower_cosh_three_term (a u : K) (ha : IsUnit a) (hu : IsUnit u)
+    (h2 : IsUnit (2 : K)) :
+    qCosh (a * u) + qCosh (a * Ring.inverse u) = 2 * qCosh u * qCosh a := by
+  unfold qCosh
+  have ea := Ring.mul_inverse_cancel _ ha
+  have eu := Ring.mul_inverse_cancel _ hu
+  have e2 := Ring.mul_inverse_cancel _ h2
+  rw [Ring.mul_inverse_rev, Ring.mul_inverse_rev, inverse_inverse_of_isUnit hu]
+  · linear_combination (Ring.inverse 2*(a + Ring.inverse a)*(u
+      + Ring.inverse u)*(2*Ring.inverse 2 - 1)) * ea + (a*Ring.inverse a*Ring.inverse 2*(a
+      + Ring.inverse a)*(u + Ring.inverse u)*(2*Ring.inverse 2 - 1)) * eu
+      + (-a*u*Ring.inverse a*Ring.inverse u*Ring.inverse 2*(a + Ring.inverse a)*(u
+      + Ring.inverse u)) * e2
 
-/-- **Rotation regime (`J_ν`): the multiplier is bounded by `1`.** `|cos θ| ≤ 1`,
-so the rotation-tower recurrence multiplier `t = cos θ` lies in the bounded
-(`J_ν`, `arccos`) regime. -/
-theorem reeb_rotation_abs_cos_le_one (θ : ℝ) : |cos θ| ≤ 1 := Real.abs_cos_le_one θ
+/-- **The recurrence form** `qSinh (a * u) = 2 * qCosh u * qSinh a - qSinh (a * u⁻¹)`. -/
+theorem reeb_tower_sinh_step (a u : K) (ha : IsUnit a) (hu : IsUnit u) (h2 : IsUnit (2 : K)) :
+    qSinh (a * u) = 2 * qCosh u * qSinh a - qSinh (a * Ring.inverse u) :=
+  eq_sub_of_add_eq (reeb_tower_sinh_three_term a u ha hu h2)
 
-/-- **The conic distinction.** The growth tower lives on the hyperbola
-`cosh²η − sinh²η = 1` (the `I_ν` world); the rotation tower lives on the circle
-`cos²θ + sin²θ = 1` (the `J_ν` world). Same recurrence, two conics — the
-elementary shadow of `I_ν(x) = i^{−ν} J_ν(i x)`. -/
-theorem reeb_growth_hyperbola (η : ℝ) : cosh η ^ 2 - sinh η ^ 2 = 1 :=
-  Real.cosh_sq_sub_sinh_sq η
+/-- The `qCosh` recurrence form (bar-even sector). -/
+theorem reeb_tower_cosh_step (a u : K) (ha : IsUnit a) (hu : IsUnit u) (h2 : IsUnit (2 : K)) :
+    qCosh (a * u) = 2 * qCosh u * qCosh a - qCosh (a * Ring.inverse u) :=
+  eq_sub_of_add_eq (reeb_tower_cosh_three_term a u ha hu h2)
 
-theorem reeb_rotation_circle (θ : ℝ) : cos θ ^ 2 + sin θ ^ 2 = 1 :=
-  Real.cos_sq_add_sin_sq θ
+/-- **Rotation (`J_ν` / Pell-circle) analogue.** For Pell-circle rotation steps
+`sin(a ± θ) = sa * cθ ± ca * sθ`, the same three-term recurrence holds with multiplier `cθ`. -/
+theorem reeb_rotation_sin_three_term (ca sa cθ sθ : K) :
+    (sa * cθ + ca * sθ) + (sa * cθ - ca * sθ) = 2 * cθ * sa := by
+  ring
 
-/-- **Parity-preserving two-step odd-tower recurrence (`t886`).** Stepping by `2 * η`
+/-- **The Laurent hyperbola identity:** `qCosh u ^ 2 - qSinh u ^ 2 = 1` for every unit `u`
+(with `2` a unit). -/
+theorem reeb_growth_hyperbola (u : K) (hu : IsUnit u) (h2 : IsUnit (2 : K)) :
+    qCosh u ^ 2 - qSinh u ^ 2 = 1 := by
+  unfold qCosh qSinh
+  have eu := Ring.mul_inverse_cancel _ hu
+  have e2 := Ring.mul_inverse_cancel _ h2
+  · linear_combination (1) * eu + (u*Ring.inverse u*(2*Ring.inverse 2 + 1)) * e2
+
+/-- **Pell-circle multiplication preserves `c² + s² = 1`** (Brahmagupta–Fibonacci identity). -/
+theorem reeb_rotation_circle (ca sa cθ sθ : K)
+    (ha : ca ^ 2 + sa ^ 2 = 1) (hθ : cθ ^ 2 + sθ ^ 2 = 1) :
+    (ca * cθ - sa * sθ) ^ 2 + (sa * cθ + ca * sθ) ^ 2 = 1 := by
+  calc (ca * cθ - sa * sθ) ^ 2 + (sa * cθ + ca * sθ) ^ 2
+      = (ca ^ 2 + sa ^ 2) * (cθ ^ 2 + sθ ^ 2) := by ring
+    _ = 1 * 1 := by rw [ha, hθ]
+    _ = 1 := by ring
+
+/-- **Parity-preserving two-step odd-tower recurrence (`t886`).** Stepping by `u ^ 2`
 preserves order parity in the odd tower:
-`sinh (a + 2 * η) + sinh (a - 2 * η) = (4 * cosh η ^ 2 - 2) * sinh a`. -/
-theorem reeb_tower_sinh_two_step (a η : ℝ) :
-    sinh (a + 2 * η) + sinh (a - 2 * η) = (4 * cosh η ^ 2 - 2) * sinh a := by
-  have h1 : a + 2 * η = (a + η) + η := by ring
-  have h2 : a - 2 * η = (a - η) - η := by ring
-  have h3 : (a + η) - η = a := by ring
-  have h4 : (a - η) + η = a := by ring
-  have s1 := reeb_tower_sinh_three_term (a + η) η
-  have s2 := reeb_tower_sinh_three_term (a - η) η
-  have s0 := reeb_tower_sinh_three_term a η
-  rw [← h1, h3] at s1
-  rw [← h2, h4] at s2
-  calc sinh (a + 2 * η) + sinh (a - 2 * η)
-      = (sinh (a + 2 * η) + sinh a) + (sinh a + sinh (a - 2 * η)) - 2 * sinh a := by ring
-    _ = 2 * cosh η * sinh (a + η) + 2 * cosh η * sinh (a - η) - 2 * sinh a := by rw [s1, s2]
-    _ = 2 * cosh η * (sinh (a + η) + sinh (a - η)) - 2 * sinh a := by ring
-    _ = 2 * cosh η * (2 * cosh η * sinh a) - 2 * sinh a := by rw [s0]
-    _ = (4 * cosh η ^ 2 - 2) * sinh a := by ring
+`qSinh (a * u ^ 2) + qSinh (a * (u⁻¹) ^ 2) = (4 * qCosh u ^ 2 - 2) * qSinh a`. -/
+theorem reeb_tower_sinh_two_step (a u : K) (ha : IsUnit a) (hu : IsUnit u)
+    (h2 : IsUnit (2 : K)) :
+    qSinh (a * u ^ 2) + qSinh (a * (Ring.inverse u) ^ 2) = (4 * qCosh u ^ 2 - 2) * qSinh a := by
+  have hui : IsUnit (Ring.inverse u) := hu.ringInverse
+  have s1 := reeb_tower_sinh_three_term (a * u) u (ha.mul hu) hu h2
+  have s2 := reeb_tower_sinh_three_term (a * Ring.inverse u) u (ha.mul hui) hu h2
+  have s0 := reeb_tower_sinh_three_term a u ha hu h2
+  have eu := Ring.mul_inverse_cancel _ hu
+  have h1 : a * u * u = a * u ^ 2 := by ring
+  have h2' : a * u * Ring.inverse u = a := by linear_combination a * eu
+  have h3 : a * Ring.inverse u * u = a := by linear_combination a * eu
+  have h4 : a * Ring.inverse u * Ring.inverse u = a * (Ring.inverse u) ^ 2 := by ring
+  rw [h1, h2'] at s1
+  rw [h3, h4] at s2
+  linear_combination s1 + s2 + 2 * qCosh u * s0
+
+end LaurentRing
+
+section OrderedRing
+
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **Growth regime (`I_ν`): the Laurent multiplier is `≥ 1` for every positive unit `u`.** -/
+theorem reeb_growth_one_le_cosh {u : K} (hu : 0 < u) (hu1 : IsUnit u) (h2 : IsUnit (2 : K)) :
+    1 ≤ qCosh u := by
+  have eu := Ring.mul_inverse_cancel _ hu1
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hiu : 0 < Ring.inverse u :=
+    pos_of_mul_pos_right (by rw [eu]; exact one_pos) hu.le
+  have hi2 : 0 < Ring.inverse (2 : K) :=
+    pos_of_mul_pos_right (by rw [e2]; exact one_pos) zero_le_two
+  have hkey : u + Ring.inverse u - 2 = (u - 1) ^ 2 * Ring.inverse u := by
+    linear_combination (2 - u) * eu
+  have hnn : 0 ≤ (u - 1) ^ 2 * Ring.inverse u := mul_nonneg (sq_nonneg _) hiu.le
+  have hge : 2 ≤ u + Ring.inverse u := by linarith
+  unfold qCosh
+  have : 2 * Ring.inverse (2 : K) ≤ (u + Ring.inverse u) * Ring.inverse 2 :=
+    mul_le_mul_of_nonneg_right hge hi2.le
+  rwa [e2] at this
+
+/-- **Rotation regime (`J_ν`): any Pell-circle cosine `c² + s² = 1` satisfies `|c| ≤ 1`.** -/
+theorem reeb_rotation_abs_cos_le_one {c s : K} (h : c ^ 2 + s ^ 2 = 1) : |c| ≤ 1 := by
+  have hsq : c ^ 2 ≤ (1 : K) ^ 2 := by nlinarith [sq_nonneg s]
+  have habs : |c| ≤ |(1 : K)| := sq_le_sq.mp hsq
+  rwa [abs_one] at habs
+
+end OrderedRing
 
 end QOU.QBeta

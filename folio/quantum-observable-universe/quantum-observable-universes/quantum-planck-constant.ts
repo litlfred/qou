@@ -8,7 +8,7 @@ export default definition({
   lean: { ref: "qou:QOU.quantumPlanckConstant",
     validation: "leanok",
   },
-  uses: ["def:aether-parameter"],
+  uses: ["def:q-step", "def:aether-parameter"],
   authorNotes: [
     {
       kind: "note",

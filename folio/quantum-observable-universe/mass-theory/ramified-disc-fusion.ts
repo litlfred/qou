@@ -28,4 +28,5 @@ export default proposition({
     "def:color-sector-coords",
     "rem:rho-s3-holonomy-exposition",
   ],
+  proofs: ["prf:ramified-disc-fusion"],
 });

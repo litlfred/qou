@@ -1,0 +1,601 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1602.04574v2",
+ "source": {
+  "file": "arxiv-1602.04574v2.pdf",
+  "sha256": "8d11e367a3ac9634cf22e73fbee5131ebfeddf357ce966b3bcb30019e7b3d41c",
+  "bytes": 301297,
+  "pages": 16,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T13:48:28Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1602.04574",
+   "version": "2",
+   "primary_class": "math-ph",
+   "stamp_date": "12 Oct 2016"
+  },
+  "doi": null,
+  "title": "MULTISPECIES TOTALLY ASYMMETRIC ZERO RANGE PROCESS: II. HA T RELATION AND TETRAHEDRON EQUATION",
+  "authors_raw": "ATSUO KUNIBA, SHOUYA MARUYAMA, AND MASATO OKADO",
+  "title_lines": [
+   "MULTISPECIES TOTALLY ASYMMETRIC ZERO RANGE PROCESS:",
+   "II. HA T RELATION AND TETRAHEDRON EQUATION"
+  ],
+  "abstract": "We consider a three-dimensional (3D) lattice model associated with the intertwiner of the quantized coordinate ring Aq(sl3), and introduce a family of layer to layer transfer matrices on m \u00d7 n square lattice. By using the tetrahedron equation we derive their commuta tivity and bilinear relations mixing various boundary conditions. At q = 0 and m = n, they lead to a new proof of the steady state probability of the n-species totally asymmetric zero range process obtained recently by the authors, revealing the 3D integrability in the matrix product constr uction.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20181005080230-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "MULTISPECIES TOTALLY ASYMMETRIC ZERO RANGE PROCESS: II. HA T RELATION AND TETRAHEDRON EQUATION",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "MULTISPECIES TOTALLY ASYMMETRIC ZERO RANGE PROCESS: II. HA T RELATION AND TETRAHEDRON EQUATION",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Definitions and main result",
+   "page": 2,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "n-TAZRP",
+   "page": 2,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Operators X and",
+   "page": 3,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Main result",
+   "page": 4,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "3D R-operators and tetrahedron equation",
+   "page": 5,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "q-oscillators",
+   "page": 5,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "3D R-operator with spectral parameter",
+   "page": 5,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Tetrahedron equation",
+   "page": 6,
+   "source": "outline",
+   "number": "3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Eigenvectors of the 3D R-operator",
+   "page": 7,
+   "source": "outline",
+   "number": "3.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Layer to Layer transfer matrices",
+   "page": 7,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Definition of layer to layer transfer matrices",
+   "page": 8,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Bilinear relations",
+   "page": 9,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Application to n-TAZRP",
+   "page": 11,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "R-operators at q=0",
+   "page": 11,
+   "source": "outline",
+   "number": "5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Layer to Layer transfer matrix at q=0",
+   "page": 12,
+   "source": "outline",
+   "number": "5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Bilinear relations at q=0",
+   "page": 13,
+   "source": "outline",
+   "number": "5.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Acknowledgments",
+   "page": 15,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 15,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 826,
+   "n_words": 132,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 3717,
+   "n_words": 658,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-21-n-tazrp",
+   "number": "2.1",
+   "title": "n-TAZRP",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 914,
+   "n_words": 176,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-2-definitions-and-main-result",
+   "number": "2",
+   "title": "Definitions and main result",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 4,
+   "n_chars": 6066,
+   "n_words": 1344,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-003-23-main-result",
+   "number": "2.3",
+   "title": "Main result",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 5,
+   "n_chars": 1773,
+   "n_words": 372,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-004-3-3d-r-operators-and-tetrahedron-equation",
+   "number": "3",
+   "title": "3D R-operators and tetrahedron equation",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 5,
+   "n_chars": 143,
+   "n_words": 28,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-005-31-q-oscillators",
+   "number": "3.1",
+   "title": "q-oscillators",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 5,
+   "n_chars": 535,
+   "n_words": 120,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-006-32-3d-r-operator-with-spectral-parameter",
+   "number": "3.2",
+   "title": "3D R-operator with spectral parameter",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 6,
+   "n_chars": 2526,
+   "n_words": 553,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-007-33-tetrahedron-equation",
+   "number": "3.3",
+   "title": "Tetrahedron equation",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 2160,
+   "n_words": 388,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-008-34-eigenvectors-of-the-3d-r-operator",
+   "number": "3.4",
+   "title": "Eigenvectors of the 3D R-operator",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 7,
+   "n_chars": 1112,
+   "n_words": 255,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-009-4-layer-to-layer-transfer-matrices",
+   "number": "4",
+   "title": "Layer to Layer transfer matrices",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 456,
+   "n_words": 119,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-010-41-definition-of-layer-to-layer-transfer-matrice",
+   "number": "4.1",
+   "title": "Definition of layer to layer transfer matrices",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 2716,
+   "n_words": 613,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-011-42-bilinear-relations",
+   "number": "4.2",
+   "title": "Bilinear relations",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 11,
+   "n_chars": 6050,
+   "n_words": 1388,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-012-5-application-to-n-tazrp",
+   "number": "5",
+   "title": "Application to n-TAZRP",
+   "level": 1,
+   "page_start": 11,
+   "page_end": 11,
+   "n_chars": 287,
+   "n_words": 68,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-013-51-r-operators-at-q0",
+   "number": "5.1",
+   "title": "R-operators at q=0",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 12,
+   "n_chars": 738,
+   "n_words": 148,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-014-52-layer-to-layer-transfer-matrix-at-q0",
+   "number": "5.2",
+   "title": "Layer to Layer transfer matrix at q=0",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 2322,
+   "n_words": 463,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-015-53-bilinear-relations-at-q0",
+   "number": "5.3",
+   "title": "Bilinear relations at q=0",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 15,
+   "n_chars": 5111,
+   "n_words": 1087,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-016-acknowledgments",
+   "number": null,
+   "title": "Acknowledgments",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 15,
+   "n_chars": 117,
+   "n_words": 18,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-017-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 16,
+   "n_chars": 3599,
+   "n_words": 555,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 19,
+  "toc_inferred_entries": 0,
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 19,
+  "chars_total": 41168,
+  "furniture_lines_stripped": 1
+ }
+}

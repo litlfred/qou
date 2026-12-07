@@ -1,0 +1,7 @@
+(i) J_k(a) == J_k(a') in GF(1000000007), q = 2, k = 1..12: True
+(ii) k = 1: a: delta_min = -18, lowest coeff = -1;  b: delta_min = -18, lowest coeff = -1   predicted (-1)^(7k^2) = -1
+(ii) k = 2: a: delta_min = -50, lowest coeff = 1;  b: delta_min = -50, lowest coeff = 1   predicted (-1)^(7k^2) = 1
+(ii) k = 3: a: delta_min = -96, lowest coeff = -1;  b: delta_min = -96, lowest coeff = -1   predicted (-1)^(7k^2) = -1
+(ii) k = 4: a: delta_min = -156, lowest coeff = 1;  b: delta_min = -156, lowest coeff = 1   predicted (-1)^(7k^2) = 1
+(ii) k = 5: a: delta_min = -230, lowest coeff = -1;  b: delta_min = -230, lowest coeff = -1   predicted (-1)^(7k^2) = -1
+(ii) k = 6: a: delta_min = -318, lowest coeff = 1;  b: delta_min = -318, lowest coeff = 1   predicted (-1)^(7k^2) = 1

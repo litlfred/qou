@@ -332,7 +332,7 @@ theorem hadronicScale_strong_to_matter_ratio (m_e q : F) (hq : q ≠ 0) (hq1 : q
 theorem trace_lagrangian_diff_concrete_borromean_weight_space
     (τ : (fh_F.obj ⟶ fh_F.obj) →ₗ[F] F)
     (L_n L_p : CategoricalLagrangian F C_F fh_F)
-    (q : F) (hq : q ≠ 0) (h3 : (3 : F) ≠ 0)
+    (q : F) (hq : q ≠ 0)
     (hQn : L_n.dirac.qinv = q⁻¹)
     (hQp : L_p.dirac.qinv = q⁻¹)
     (hNabla : L_n.dirac.nablaEndo = L_p.dirac.nablaEndo)
@@ -356,30 +356,33 @@ theorem trace_lagrangian_diff_concrete_borromean_weight_space
       (1 - q⁻¹) ^ 2 * (q⁻¹ - q) *
         (-(q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 6) +
       (1 - q⁻¹) *
-        ((2 * q ^ 12 - 7 * q ^ 10 + 10 * q ^ 8 - 12 * q ^ 6 + 10 * q ^ 4 - 7 * q ^ 2 + 2) /
-          (3 * q ^ 6)) := by
+        (3 * (2 * q ^ 12 - 7 * q ^ 10 + 10 * q ^ 8 - 12 * q ^ 6 + 10 * q ^ 4 - 7 * q ^ 2 + 2) /
+          q ^ 6) := by
   have hQinv : L_n.dirac.qinv = L_p.dirac.qinv := hQn.trans hQp.symm
   rw [trace_lagrangian_diff_shared_spatial_closure τ L_n L_p hQinv hNabla hCross,
     trace_matter_two_term_expansion τ L_n, trace_matter_two_term_expansion τ L_p,
     hQn, hQp, hHoriz, hReebN, hReebP, hMatReebN, hMatReebP]
   have hMatDiff :
       trace ((Q12n + Q23n) * borromeanV3B q) - trace ((Q12p + Q23p) * borromeanV3A q) =
-        (2 * q ^ 12 - 7 * q ^ 10 + 10 * q ^ 8 - 12 * q ^ 6 + 10 * q ^ 4 - 7 * q ^ 2 + 2) /
-          (3 * q ^ 6) :=
-    trace_QAdj_diff_borromeanV3 q hq h3
-  rw [trace_borromeanV3B q hq, trace_borromeanV3A q hq]
+        3 * (2 * q ^ 12 - 7 * q ^ 10 + 10 * q ^ 8 - 12 * q ^ 6 + 10 * q ^ 4 - 7 * q ^ 2 + 2) /
+          q ^ 6 := by
+    rw [trace_QAdj_diff_borromeanV3 q hq.isUnit, Ring.inverse_eq_inv, inv_pow,
+      ← div_eq_mul_inv]
+  rw [trace_borromeanV3B q hq.isUnit, trace_borromeanV3A q hq.isUnit]
+  simp only [Ring.inverse_eq_inv']
   linear_combination (1 - q⁻¹) * hMatDiff
 
 /-- **Gap 2 (Connected Fourth-Order `(q - 1)⁴` Decomposition of the Concrete Traced Lagrangian Difference):**
     Under the hypotheses of `trace_lagrangian_diff_concrete_borromean_weight_space`, separating
-    the static `q = 1` Coulomb background `(-2 / 9) * tr(V_n³)` from the neutron matter trace
+    the static `q = 1` Coulomb background `-2 * tr(V_n³)` (ninth-units; `-2/9` in charge units)
+    from the neutron matter trace
     via `trace_QAdj_connected_diff_borromeanV3` expresses `τ L_n.lagrangian - τ L_p.lagrangian`
     as the Cartan Reeb-spin term, the static `-2/9` Coulomb term, and the reinforcing
-    fourth-order connected quantum braid trace `(q - 1)⁴ (q + 1)⁴ (4 q⁴ + q² + 4) / (9 q⁶)`. -/
+    fourth-order connected quantum braid trace `(q - 1)⁴ (q + 1)⁴ (4 q⁴ + q² + 4) / q⁶`. -/
 theorem trace_lagrangian_diff_concrete_borromean_connected
     (τ : (fh_F.obj ⟶ fh_F.obj) →ₗ[F] F)
     (L_n L_p : CategoricalLagrangian F C_F fh_F)
-    (q : F) (hq : q ≠ 0) (h3 : (3 : F) ≠ 0)
+    (q : F) (hq : q ≠ 0)
     (hQn : L_n.dirac.qinv = q⁻¹)
     (hQp : L_p.dirac.qinv = q⁻¹)
     (hNabla : L_n.dirac.nablaEndo = L_p.dirac.nablaEndo)
@@ -401,19 +404,20 @@ theorem trace_lagrangian_diff_concrete_borromean_connected
       trace ((Q12p + Q23p) * borromeanV3A q)) :
     τ L_n.lagrangian - τ L_p.lagrangian =
       (1 - q⁻¹) ^ 2 * (q⁻¹ - q) * trace (borromeanV3A q) +
-      (1 - q⁻¹) * ((-2 / 9 : F) * trace (borromeanV3B q) +
-        (q - 1) ^ 4 * (q + 1) ^ 4 * (4 * q ^ 4 + q ^ 2 + 4) / (9 * q ^ 6)) := by
+      (1 - q⁻¹) * (-2 * trace (borromeanV3B q) +
+        (q - 1) ^ 4 * (q + 1) ^ 4 * (4 * q ^ 4 + q ^ 2 + 4) / q ^ 6) := by
   have hQinv : L_n.dirac.qinv = L_p.dirac.qinv := hQn.trans hQp.symm
   rw [trace_lagrangian_diff_shared_spatial_closure τ L_n L_p hQinv hNabla hCross,
     trace_matter_two_term_expansion τ L_n, trace_matter_two_term_expansion τ L_p,
     hQn, hQp, hHoriz, hReebN, hReebP, hMatReebN, hMatReebP]
   have hV3eq : trace (borromeanV3B q) = trace (borromeanV3A q) := by
-    rw [trace_borromeanV3B q hq, trace_borromeanV3A q hq]
+    rw [trace_borromeanV3B q hq.isUnit, trace_borromeanV3A q hq.isUnit]
   have hConn :
-      (trace ((Q12n + Q23n) * borromeanV3B q) + (2 / 9 : F) * trace (borromeanV3B q)) -
+      (trace ((Q12n + Q23n) * borromeanV3B q) + 2 * trace (borromeanV3B q)) -
         trace ((Q12p + Q23p) * borromeanV3A q) =
-        (q - 1) ^ 4 * (q + 1) ^ 4 * (4 * q ^ 4 + q ^ 2 + 4) / (9 * q ^ 6) :=
-    trace_QAdj_connected_diff_borromeanV3 q hq h3
+        (q - 1) ^ 4 * (q + 1) ^ 4 * (4 * q ^ 4 + q ^ 2 + 4) / q ^ 6 := by
+    rw [trace_QAdj_connected_diff_borromeanV3 q hq.isUnit, Ring.inverse_eq_inv, inv_pow,
+      ← div_eq_mul_inv]
   linear_combination (1 - q⁻¹) ^ 2 * q⁻¹ * hV3eq + (1 - q⁻¹) * hConn
 
 /-- **Gap 1 (Boundary 6-Crossing Cyclic Sum Bridge for Proton `V_p³ = (A₁ A₂⁻¹)³`):**

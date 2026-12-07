@@ -3,8 +3,8 @@ Everything described so far is mathematics. The words *:refterm[electron]{#elect
 model, and a statement about them is a statement about those
 constructions. The physical content of the paper is located in one
 place: where a quantity computed in the model is set beside a measured
-one — the CODATA fundamental constants, the Particle Data Group
-tables, the AME2020 atomic-mass evaluation. Those comparisons are the
+one — the CODATA \cite{codata2022} fundamental constants, the Particle Data Group
+tables, the AME2020 \cite{ame2020} atomic-mass evaluation. Those comparisons are the
 empirical claims, and the [Physical Observations](#chap:observations)
 chapter collects them.
 
@@ -17,8 +17,8 @@ of freedom of the first cohomology of the genus-four state space
 - the electron mass $m_e$ fixes the unit of mass, the *scale*;
 - the proton-to-electron mass ratio $m_{\mathfrak{p}}/m_e$ fixes the
   :refterm[aether parameter]{#aether-parameter} $q_0 \approx 1.10997858$, the *modulus*, through
-  the proton pin above; the older muon relation
-  $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is kept as a labelled
+  the proton pin above; the figure-eight muon relation
+  $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is recorded as a labelled
   calibration, not a derivation, and $m_\mu/m_e$ is scored as a
   forward comparison at $q_0$
   ([which pin the numbers use](#rem:epistemic-status-of-calibrations));
@@ -46,5 +46,5 @@ reported as a miss rather than tuned away, because only an untuned
 model can be corrected by what its errors teach.
 [Table](#tbl:intro-sm-26-parameters) groups all twenty-six parameters of
 the Standard Model (including massive neutrinos) against these three
-calibration pins, recording which relations are proved algebraically,
-which are conditional on named hypotheses, and which are open.
+calibrations, recording for each value whether it is a calibration,
+derived, conditional on named hypotheses, selected, or open.

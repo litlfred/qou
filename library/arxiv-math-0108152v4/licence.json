@@ -1,0 +1,6 @@
+{
+ "status": "stated",
+ "id": "http://arxiv.org/licenses/assumed-1991-2003/",
+ "basis": "arXiv abstract page (https://export.arxiv.org/abs/math/0108152v4), license link, read 2026-12-01. PDF fetched from https://export.arxiv.org/pdf/math/0108152v4 for ingestion and not committed anywhere (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\"); it is re-fetchable by its arXiv id.",
+ "written_by": "F12e ingest (session_01EucfRqbTahMRmJVKhaFcEe)"
+}

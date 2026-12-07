@@ -70,7 +70,7 @@ The lower bounds do not generalise for free either, and for a different reason:
 each is a *representation exhibited by hand*, of exactly the right dimension.
 General `n` wants the diagram basis again, from the other side.
 
--- Ref: [jones1985] https://doi.org/10.2307/1971403
+-- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
 
 namespace QOU.MathlibExt.TemperleyLiebSpanning
@@ -357,7 +357,7 @@ theorem tl3M₁_mul_tl3M₀ {δ c : R} (hc : c * δ = 1) :
 
 /-- The `2 × 2` family of `TemperleyLiebAlgebra` summed with the trivial
 representation `e_i ↦ 0`. -/
-noncomputable def tl3Fam5 (δ c : R) : Fin 2 → Matrix (Fin 2) (Fin 2) R × R :=
+def tl3Fam5 (δ c : R) : Fin 2 → Matrix (Fin 2) (Fin 2) R × R :=
   fun i => (tl3Fam δ c i, 0)
 
 theorem tl3Fam5_sq (δ c : R) (i : Fin 2) :

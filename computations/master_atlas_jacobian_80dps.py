@@ -176,15 +176,26 @@ def _mk_over_mpi_at(q: mpf) -> mpf:
 
 
 def _qbeta_base_mev_at(m_e: mpf, q: mpf) -> mpf:
-    """Conditional pivotal T^3 weight-trace base Q_beta(m_e, q) on Borromean V^3."""
+    """Conditional pivotal T^3 weight-trace base Q_beta(m_e, q) on Borromean V^3.
+
+    Per-state normalisation (owner rulings 2026-12-05: card
+    ``cmsg_01CLiYvjTLE97k3bqmy2GDQME7M5jDmrTtdWQQQr6e6fNF`` "Per-state expectation (/ dim W)",
+    and card ``cmsg_011bkBLBMGfXd4kzKFRJBWKuPTKzXm6bvwE7USSsfJUztR`` "Per-state, divide by 3"
+    for this row): each nucleon sector's K-weighted trace is divided by dim W = 3, not by the
+    Markov normalisation [2]^3 = (q^2+1)^3/q^3, so eps = ([2]^3/3) * eps_flavour(V^3). Same as
+    ``derived_masses.q_beta_scored_mev`` (default "per-state"); Lean
+    ``QOU.Nuclear.SectorStateNormalisation.perState_eq_share``. Still conditional on C1-C3
+    (``QOU.Nuclear.DecayConjectures``, classes with no instance).
+    """
     q2: mpf = q ** 2
     poly: mpf = (
         q ** 12 - mpf(3) * q ** 10 + mpf(3) * q ** 8 - mpf(5) * q ** 6
         + mpf(3) * q ** 4 - mpf(3) * q2 + mpf(1)
     )
     eps_flavour: mpf = abs((q2 - mpf(1)) * poly / (q ** 4 * (q2 + mpf(1)) ** 3))
+    per_state: mpf = (q2 + mpf(1)) ** 3 / (mpf(3) * q ** 3)
     e0_tower: mpf = qbeta_e0.canonical(q=q, m_e=m_e)
-    return eps_flavour * e0_tower
+    return per_state * eps_flavour * e0_tower
 
 
 def _tm_log_abs_skein(z_p: int, n_n: int, q: mpf) -> mpf:
@@ -1019,7 +1030,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$\\mathfrak{p}$ (proton, $\\mathcal{L}_1$)",
                 "Borromean $(\\sigma_0\\sigma_1^{-1})^3 \\in B_3$ ($\\mathrm{uud}$)",
-                "$m_e\\bigl[2(\\mathrm{Vol}(4_1)/\\hbar_{q_0}^2)F_{\\mathrm{Bor}}(q_0) - 12\\bigr]$; *Calibration Pin (Arm P)*",
+                "$m_e\\bigl[2(\\mathrm{Vol}(4_1)/\\hbar_{q_0}^2)F_{\\mathrm{Bor}}(q_0) - 12\\bigr]$; *Calibration Pin (Arm P); offset $12$ fitted*",
                 _pred_cell("atlas_m_p_MeV", "m_p_MeV", "MeV"),
                 "$938.27208943 \\pm 2.9 \\times 10^{-7}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
                 _pull_cell("m_p_MeV"),
@@ -1027,7 +1038,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$\\mathfrak{n}$ (neutron, $\\mathcal{L}_1$)",
                 "Borromean $(\\sigma_0\\sigma_1^{-1})^3 \\in B_3$ ($\\mathrm{udd}$)",
-                "$m_{\\mathfrak{p}} + m_e + \\mathfrak{Q}_\\beta^{\\mathrm{base}}$; *Conditional (C1--C3, base only)*",
+                "$m_{\\mathfrak{p}} + m_e + \\mathfrak{Q}_\\beta^{\\mathrm{base}}$; *Conditional (C1--C3, base only)* Calibration cross-check, fails $\\times 2.404$ ([calibration inputs](#rem:calibration-inputs)).",
                 _pred_cell("atlas_m_n_MeV", "m_n_MeV", "MeV"),
                 "$939.56542194 \\pm 4.8 \\times 10^{-7}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
                 _pull_cell("m_n_MeV", "ppm"),
@@ -1035,7 +1046,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$\\Delta m_{np} = m_{\\mathfrak{n}} - m_{\\mathfrak{p}}$ ($\\mathcal{L}_1$)",
                 "Pivotal $T^3$ weight-space trace difference on $\\mathcal{B}_3$",
-                "$m_e + |\\varepsilon_{\\mathfrak{n}} - \\varepsilon_{\\mathfrak{p}}|\\,\\mathfrak{E}_0^{\\mathrm{full}}$; *Conditional (C1--C3, base only)*",
+                "$m_e + |\\varepsilon_{\\mathfrak{n}} - \\varepsilon_{\\mathfrak{p}}|\\,\\mathfrak{E}_0^{\\mathrm{full}}$; *Conditional (C1--C3, base only)* Calibration cross-check, fails $\\times 2.404$ ([calibration inputs](#rem:calibration-inputs)).",
                 _pred_cell("atlas_delta_m_np_MeV", "delta_m_np_MeV", "MeV"),
                 "$1.29333251 \\pm 3.8 \\times 10^{-7}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
                 _pull_cell("delta_m_np_MeV", "pct"),
@@ -1065,7 +1076,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$\\mathfrak{n} \\to \\mathfrak{p} e^- \\bar\\nu_e$ ($\\mathcal{L}_1$ free $\\beta^-$)",
                 "$\\mathcal{B}_3$ ($\\gamma\\gamma$ Borromean $V^3$), pivotal $K^{\\otimes 3}/[2]_{q_0}^3$",
-                "$|\\varepsilon_{\\mathfrak{n}} - \\varepsilon_{\\mathfrak{p}}|\\,\\mathfrak{E}_0^{\\mathrm{full}}$ (zero $c_k$ rungs); *Conditional (C1--C3)*",
+                "$|\\varepsilon_{\\mathfrak{n}} - \\varepsilon_{\\mathfrak{p}}|\\,\\mathfrak{E}_0^{\\mathrm{full}}$ (zero $c_k$ rungs); *Conditional (C1--C3)* Calibration cross-check, fails $\\times 2.404$ ([calibration inputs](#rem:calibration-inputs)).",
                 _pred_cell("atlas_q_beta_base_MeV", "q_beta_base_MeV", "MeV"),
                 "$0.78233356 \\pm 3.8 \\times 10^{-7}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
                 _pull_cell("q_beta_base_MeV", "pct"),

@@ -1,0 +1,51 @@
+{
+ "F1_witness_used": true,
+ "before_T": {
+  "A>=4": {
+   "n": 2540,
+   "mean_abs_pct": "10.35859",
+   "median_abs_pct": "9.437044",
+   "rms_MeV": "103.3615"
+  },
+  "4<=A<=16": {
+   "n": 63,
+   "mean_abs_pct": "29.91788",
+   "median_abs_pct": "22.70673",
+   "rms_MeV": "17.1817"
+  }
+ },
+ "after_P": {
+  "A>=4": {
+   "n": 2540,
+   "mean_abs_pct": "10.37504",
+   "median_abs_pct": "9.44141",
+   "rms_MeV": "103.3648"
+  },
+  "4<=A<=16": {
+   "n": 63,
+   "mean_abs_pct": "30.46902",
+   "median_abs_pct": "23.90945",
+   "rms_MeV": "17.40434"
+  }
+ },
+ "nz_odd_odd": {
+  "n": 13,
+  "AME": "-1.85376",
+  "before_T": "0.0489002",
+  "after_P": "-1.75154"
+ },
+ "qbeta_A>=4_before_T": {
+  "n": 1009,
+  "mean_abs_pct": "382.9755"
+ },
+ "qbeta_A>=4_after_P": {
+  "n": 1009,
+  "mean_abs_pct": "386.0782"
+ },
+ "predictions": {
+  "W3'": false,
+  "W4": true,
+  "W5'": false
+ },
+ "wire_F2_A>=4": false
+}

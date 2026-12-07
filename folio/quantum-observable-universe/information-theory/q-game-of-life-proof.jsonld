@@ -14,7 +14,9 @@
   "kind": "proof",
   "title": "Proof of the quantum Game of Life (q-GoL) as a Toffoli-defined aether automaton",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-game-of-life"
+    "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
+    "papers/quantum-observable-universe/blocks/prop-toffoli-hadamard-universality",
+    "papers/quantum-observable-universe/blocks/rem-toffoli-q-and"
   ],
   "cites": [
     "references/squier1984",

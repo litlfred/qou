@@ -1,4 +1,4 @@
-Evaluating both the factorized and the product models at $q_0 \approx 1.1100$ allows comparison with the PDG experimental branching ratio.
+Evaluating both the factorized and the product models at $q_0 \approx 1.1100$ allows comparison with the PDG \cite{pdg2024} experimental branching ratio.
 
 ## Weak vertex data
 

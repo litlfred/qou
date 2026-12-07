@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T16:08:40.356234+00:00",
-  "commitSha": "6ed523fa472ebfa3a7f5732b5552543ba4974b8c",
+  "computedAt": "2026-12-03T14:13:46.495696+00:00",
+  "commitSha": "b0a94c9884b74678ed2aa6b7efa461ed10c6f469",
   "assertions": [
     {
       "name": "untwisted_8x8_schur_weyl_idempotent_rank_4_eq_4_at_q0",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 11,
   "computation": "koide-topological-protection-whitehead-probe",
   "scriptFile": "koide_topological_protection_whitehead_probe.py",
-  "scriptHash": "b371545da188",
-  "scriptCommitSha": "6ed523fa472ebfa3a7f5732b5552543ba4974b8c",
+  "scriptHash": "9e5b5fcf4b87",
+  "scriptCommitSha": "31f3c7f48f0751a9dd8b8ef4eefd8ae89404ec81",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,15 +58,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "1c30e8866fefd67e"
   },
   "invocation": {
     "argv": [

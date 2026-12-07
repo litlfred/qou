@@ -1,0 +1,493 @@
+{
+ "description": "Composite beta-minus Q accuracy: OLD/CAP/NEW binding (diagnostic; see PREREGISTRATION.md)",
+ "q0Anchor": "proton",
+ "checks": {
+  "n_is_1009": true
+ },
+ "allPassed": true,
+ "data": {
+  "OLD committed (pre-12115)": {
+   "column": "OLD committed (pre-12115)",
+   "n": 1009,
+   "Qn_model_MeV": "0.3498789749",
+   "dQn_MeV": "-0.43245103",
+   "mean_abs_rel": "6.0878321",
+   "median_abs_rel": "1.6617007",
+   "mean_abs_rel_with_exact_Qn": "5.7442909",
+   "median_abs_rel_with_exact_Qn": "1.5635408",
+   "share_dQn": "0.0020278",
+   "share_dDB": "0.921348",
+   "share_cross": "0.0766238",
+   "rms_total_MeV": "9.6033801",
+   "rms_dDB_MeV": "9.2179862",
+   "mean_dDB_MeV": "-8.1704342",
+   "n_exothermic": 229,
+   "amplification": {
+    "median_Q_exp_MeV": "4.2282",
+    "median_B_parent_MeV": "955.62",
+    "median_B_over_Q": "226.01",
+    "median_parent_binding_abs_rel_err": "0.29008",
+    "mean_parent_binding_abs_rel_err": "0.27605"
+   },
+   "pieces_rms_MeV": {
+    "dB_AME": "6.75873",
+    "d_strong_budget": "8.22539",
+    "d_minus_Coulomb": "11.9287",
+    "d_shell": "0.0"
+   },
+   "pieces_mean_MeV": {
+    "dB_AME": "4.74131",
+    "d_strong_budget": "7.72433",
+    "d_minus_Coulomb": "-11.1535",
+    "d_shell": "0.0"
+   },
+   "by_band": {
+    "1-19": {
+     "n": 37,
+     "mean_abs_rel": "1.397",
+     "median_abs_rel": "0.76052",
+     "rms_dDB": "12.742",
+     "mean_dDB": "-11.324"
+    },
+    "20-59": {
+     "n": 180,
+     "mean_abs_rel": "1.3619",
+     "median_abs_rel": "0.87406",
+     "rms_dDB": "9.5267",
+     "mean_dDB": "-7.6032"
+    },
+    "60-149": {
+     "n": 493,
+     "mean_abs_rel": "2.9778",
+     "median_abs_rel": "1.5278",
+     "rms_dDB": "8.4422",
+     "mean_dDB": "-7.6043"
+    },
+    "150-399": {
+     "n": 299,
+     "mean_abs_rel": "14.641",
+     "median_abs_rel": "4.37",
+     "rms_dDB": "9.7211",
+     "mean_dDB": "-9.055"
+    }
+   },
+   "by_parent_parity": {
+    "even-even parent (daughter odd-odd)": {
+     "n": 188,
+     "mean_dDB_MeV": "-6.6776",
+     "rms_dDB": "7.9571",
+     "median_abs_rel": "1.7079"
+    },
+    "odd-odd parent (daughter even-even)": {
+     "n": 320,
+     "mean_dDB_MeV": "-9.3647",
+     "rms_dDB": "10.25",
+     "median_abs_rel": "1.6374"
+    },
+    "odd-A parent": {
+     "n": 501,
+     "mean_dDB_MeV": "-7.9678",
+     "rms_dDB": "8.9588",
+     "median_abs_rel": "1.6575"
+    }
+   },
+   "shape_regression_diagnostic": {
+    "rms_before": "9.21799",
+    "each_alone": {
+     "asym": {
+      "coef": "10.4386",
+      "rms": "3.35983"
+     },
+     "pairing": {
+      "coef": "-12.054",
+      "rms": "8.98183"
+     },
+     "coulomb": {
+      "coef": "-0.393488",
+      "rms": "5.09752"
+     },
+     "const": {
+      "coef": "-8.17043",
+      "rms": "4.26794"
+     }
+    },
+    "cumulative": {
+     "asym": {
+      "rms": "3.35983",
+      "coefs": [
+       "10.4386"
+      ],
+      "median_rel": "0.50632"
+     },
+     "asym+pairing": {
+      "rms": "3.06786",
+      "coefs": [
+       "10.3008",
+       "-7.99248"
+      ],
+      "median_rel": "0.48258"
+     },
+     "asym+pairing+coulomb": {
+      "rms": "3.02818",
+      "coefs": [
+       "11.5996",
+       "-8.49156",
+       "0.0607314"
+      ],
+      "median_rel": "0.45248"
+     },
+     "asym+pairing+coulomb+const": {
+      "rms": "2.95611",
+      "coefs": [
+       "14.129",
+       "-9.14334",
+       "0.0114809",
+       "3.06455"
+      ],
+      "median_rel": "0.42522"
+     }
+    }
+   },
+   "Qn_sensitivity": {
+    "Qn=0.349879 (tetrahedral witness, used above)": {
+     "mean": "6.08783",
+     "median": "1.6617"
+    },
+    "Qn=0.325434 (ruled cell)": {
+     "mean": "6.10748",
+     "median": "1.66777"
+    },
+    "Qn=0.948344 (T^3 weight-trace split, scored)": {
+     "mean": "5.61411",
+     "median": "1.52307"
+    },
+    "Qn=0.78233 (exact)": {
+     "mean": "5.74429",
+     "median": "1.56354"
+    }
+   }
+  },
+  "CAP old rule, current Coulomb": {
+   "column": "CAP old rule, current Coulomb",
+   "n": 1009,
+   "Qn_model_MeV": "0.3498789749",
+   "dQn_MeV": "-0.43245103",
+   "mean_abs_rel": "4.0933378",
+   "median_abs_rel": "1.3221237",
+   "mean_abs_rel_with_exact_Qn": "3.8407879",
+   "median_abs_rel_with_exact_Qn": "1.2398936",
+   "share_dQn": "0.00314986",
+   "share_dDB": "0.909735",
+   "share_cross": "0.0871149",
+   "rms_total_MeV": "7.7053339",
+   "rms_dDB_MeV": "7.3493505",
+   "mean_dDB_MeV": "-5.9801029",
+   "n_exothermic": 401,
+   "amplification": {
+    "median_Q_exp_MeV": "4.2282",
+    "median_B_parent_MeV": "955.62",
+    "median_B_over_Q": "226.01",
+    "median_parent_binding_abs_rel_err": "0.23421",
+    "mean_parent_binding_abs_rel_err": "0.22396"
+   },
+   "pieces_rms_MeV": {
+    "dB_AME": "6.75873",
+    "d_strong_budget": "8.07975",
+    "d_minus_Coulomb": "9.68196",
+    "d_shell": "1.31955"
+   },
+   "pieces_mean_MeV": {
+    "dB_AME": "4.74131",
+    "d_strong_budget": "7.57207",
+    "d_minus_Coulomb": "-9.05275",
+    "d_shell": "0.241887"
+   },
+   "by_band": {
+    "1-19": {
+     "n": 37,
+     "mean_abs_rel": "1.1582",
+     "median_abs_rel": "0.64765",
+     "rms_dDB": "11.325",
+     "mean_dDB": "-9.5735"
+    },
+    "20-59": {
+     "n": 180,
+     "mean_abs_rel": "1.1977",
+     "median_abs_rel": "0.81721",
+     "rms_dDB": "8.569",
+     "mean_dDB": "-6.3444"
+    },
+    "60-149": {
+     "n": 493,
+     "mean_abs_rel": "2.4082",
+     "median_abs_rel": "1.2027",
+     "rms_dDB": "6.7573",
+     "mean_dDB": "-5.7317"
+    },
+    "150-399": {
+     "n": 299,
+     "mean_abs_rel": "8.9783",
+     "median_abs_rel": "3.1924",
+     "rms_dDB": "6.8489",
+     "mean_dDB": "-5.7258"
+    }
+   },
+   "by_parent_parity": {
+    "even-even parent (daughter odd-odd)": {
+     "n": 188,
+     "mean_dDB_MeV": "-4.8231",
+     "rms_dDB": "6.3665",
+     "median_abs_rel": "1.2261"
+    },
+    "odd-odd parent (daughter even-even)": {
+     "n": 320,
+     "mean_dDB_MeV": "-6.8465",
+     "rms_dDB": "8.1354",
+     "median_abs_rel": "1.3298"
+    },
+    "odd-A parent": {
+     "n": 501,
+     "mean_dDB_MeV": "-5.8609",
+     "rms_dDB": "7.1622",
+     "median_abs_rel": "1.3221"
+    }
+   },
+   "shape_regression_diagnostic": {
+    "rms_before": "7.34935",
+    "each_alone": {
+     "asym": {
+      "coef": "7.85574",
+      "rms": "3.50461"
+     },
+     "pairing": {
+      "coef": "-9.04501",
+      "rms": "7.18282"
+     },
+     "coulomb": {
+      "coef": "-0.276951",
+      "rms": "4.97914"
+     },
+     "const": {
+      "coef": "-5.9801",
+      "rms": "4.27216"
+     }
+    },
+    "cumulative": {
+     "asym": {
+      "rms": "3.50461",
+      "coefs": [
+       "7.85574"
+      ],
+      "median_rel": "0.48413"
+     },
+     "asym+pairing": {
+      "rms": "3.35094",
+      "coefs": [
+       "7.75246",
+       "-5.98828"
+      ],
+      "median_rel": "0.46343"
+     },
+     "asym+pairing+coulomb": {
+      "rms": "3.10041",
+      "coefs": [
+       "11.1097",
+       "-7.27835",
+       "0.156982"
+      ],
+      "median_rel": "0.51046"
+     },
+     "asym+pairing+coulomb+const": {
+      "rms": "3.01257",
+      "coefs": [
+       "13.9323",
+       "-8.00565",
+       "0.102025",
+       "3.41963"
+      ],
+      "median_rel": "0.48121"
+     }
+    }
+   },
+   "Qn_sensitivity": {
+    "Qn=0.349879 (tetrahedral witness, used above)": {
+     "mean": "4.09334",
+     "median": "1.32212"
+    },
+    "Qn=0.325434 (ruled cell)": {
+     "mean": "4.10795",
+     "median": "1.32543"
+    },
+    "Qn=0.948344 (T^3 weight-trace split, scored)": {
+     "mean": "3.74618",
+     "median": "1.21737"
+    },
+    "Qn=0.78233 (exact)": {
+     "mean": "3.84079",
+     "median": "1.23989"
+    }
+   }
+  },
+  "NEW contact budget (12115)": {
+   "column": "NEW contact budget (12115)",
+   "n": 1009,
+   "Qn_model_MeV": "0.3498789749",
+   "dQn_MeV": "-0.43245103",
+   "mean_abs_rel": "4.049562",
+   "median_abs_rel": "1.2946345",
+   "mean_abs_rel_with_exact_Qn": "3.8046852",
+   "median_abs_rel_with_exact_Qn": "1.2141043",
+   "share_dQn": "0.00322496",
+   "share_dDB": "0.909891",
+   "share_cross": "0.0868844",
+   "rms_total_MeV": "7.6150865",
+   "rms_dDB_MeV": "7.2638928",
+   "mean_dDB_MeV": "-5.8253869",
+   "n_exothermic": 417,
+   "amplification": {
+    "median_Q_exp_MeV": "4.2282",
+    "median_B_parent_MeV": "955.62",
+    "median_B_over_Q": "226.01",
+    "median_parent_binding_abs_rel_err": "0.053987",
+    "mean_parent_binding_abs_rel_err": "0.058386"
+   },
+   "pieces_rms_MeV": {
+    "dB_AME": "6.75873",
+    "d_strong_budget": "8.26485",
+    "d_minus_Coulomb": "9.68196",
+    "d_shell": "1.31955"
+   },
+   "pieces_mean_MeV": {
+    "dB_AME": "4.74131",
+    "d_strong_budget": "7.72678",
+    "d_minus_Coulomb": "-9.05275",
+    "d_shell": "0.241887"
+   },
+   "by_band": {
+    "1-19": {
+     "n": 37,
+     "mean_abs_rel": "1.1601",
+     "median_abs_rel": "0.6632",
+     "rms_dDB": "11.427",
+     "mean_dDB": "-9.6827"
+    },
+    "20-59": {
+     "n": 180,
+     "mean_abs_rel": "1.2203",
+     "median_abs_rel": "0.81981",
+     "rms_dDB": "8.5601",
+     "mean_dDB": "-6.2927"
+    },
+    "60-149": {
+     "n": 493,
+     "mean_abs_rel": "2.3479",
+     "median_abs_rel": "1.1906",
+     "rms_dDB": "6.6295",
+     "mean_dDB": "-5.5702"
+    },
+    "150-399": {
+     "n": 299,
+     "mean_abs_rel": "8.916",
+     "median_abs_rel": "3.1481",
+     "rms_dDB": "6.732",
+     "mean_dDB": "-5.4875"
+    }
+   },
+   "by_parent_parity": {
+    "even-even parent (daughter odd-odd)": {
+     "n": 188,
+     "mean_dDB_MeV": "-4.6644",
+     "rms_dDB": "6.2934",
+     "median_abs_rel": "1.2124"
+    },
+    "odd-odd parent (daughter even-even)": {
+     "n": 320,
+     "mean_dDB_MeV": "-6.691",
+     "rms_dDB": "8.0423",
+     "median_abs_rel": "1.2991"
+    },
+    "odd-A parent": {
+     "n": 501,
+     "mean_dDB_MeV": "-5.7082",
+     "rms_dDB": "7.0775",
+     "median_abs_rel": "1.3148"
+    }
+   },
+   "shape_regression_diagnostic": {
+    "rms_before": "7.26389",
+    "each_alone": {
+     "asym": {
+      "coef": "7.66868",
+      "rms": "3.60517"
+     },
+     "pairing": {
+      "coef": "-8.94111",
+      "rms": "7.09925"
+     },
+     "coulomb": {
+      "coef": "-0.268158",
+      "rms": "5.03677"
+     },
+     "const": {
+      "coef": "-5.82539",
+      "rms": "4.33924"
+     }
+    },
+    "cumulative": {
+     "asym": {
+      "rms": "3.60517",
+      "coefs": [
+       "7.66868"
+      ],
+      "median_rel": "0.48942"
+     },
+     "asym+pairing": {
+      "rms": "3.45752",
+      "coefs": [
+       "7.56591",
+       "-5.95794"
+      ],
+      "median_rel": "0.46772"
+     },
+     "asym+pairing+coulomb": {
+      "rms": "3.184",
+      "coefs": [
+       "11.1251",
+       "-7.3256",
+       "0.166424"
+      ],
+      "median_rel": "0.52451"
+     },
+     "asym+pairing+coulomb+const": {
+      "rms": "3.10308",
+      "coefs": [
+       "13.8725",
+       "-8.03353",
+       "0.11293",
+       "3.32857"
+      ],
+      "median_rel": "0.49595"
+     }
+    }
+   },
+   "Qn_sensitivity": {
+    "Qn=0.349879 (tetrahedral witness, used above)": {
+     "mean": "4.04956",
+     "median": "1.29463"
+    },
+    "Qn=0.325434 (ruled cell)": {
+     "mean": "4.06396",
+     "median": "1.2968"
+    },
+    "Qn=0.948344 (T^3 weight-trace split, scored)": {
+     "mean": "3.71556",
+     "median": "1.19866"
+    },
+    "Qn=0.78233 (exact)": {
+     "mean": "3.80469",
+     "median": "1.2141"
+    }
+   }
+  }
+ }
+}

@@ -25,8 +25,8 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "conj:binding-manybody-eq-jet-filtration",
   ],
+  proofs: ["prf:delta-lambda-dt-index-unification"],
   tags: [
     "delta-lambda",
     "dt-index",
@@ -36,6 +36,7 @@ export default proposition({
     "magnitude-open",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:binding-manybody-eq-jet-filtration` from uses: the per-partition value is proved unconditionally (Lean `dtEuler_eq_deltaLambda_unconditional`); the many-body magnitude conjecture is the open question this block explicitly does not settle (owner: propagation runs both ways)." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ### Consumers\n\nThe per-isotope binding discussion references $\\Delta_\\lambda$ through\n[Per-partition $\\Delta_\\lambda$ value versus open super-pairwise many-body binding magnitude](#rem:delta-lambda-value-vs-magnitude) (formerly `alg:delta-lambda-closure`)." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): ### Lean\n\n`QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional` proves the conjunction of both legs.\nThe value leg is `dtEulerG_eq_deltaLambdaG`; the chirality leg is\n`parity_eq_w0_sign_general`, which discharges $(\\dagger)$ via\n`aStat_eq_sumChoose2_conjugate`." },
   ],

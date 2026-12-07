@@ -17,12 +17,21 @@ non-negative entries and rows summing to $1$, so it is row-stochastic.
 
 Since $s_i$ acts by a permutation matrix, $K_i$ is symmetric, so its
 columns also sum to $1$: $K_i$ is doubly stochastic, and its stationary
-law is the uniform measure on $S_n$, not the Mallows measure
-$\pi(\sigma) \propto q^{\mathrm{inv}(\sigma)}$. The Diaconis--Ram
+law is the uniform measure on $S_n$, not a Mallows measure
+$\pi(\sigma) \propto Q^{\mathrm{inv}(\sigma)}$ with $Q \neq 1$. (In the
+normalisation $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ used here, the
+Hecke parameter of $(T - Q)(T + 1) = 0$ is $Q = q^2$, with $T = q\,\sigma_i$.) The Diaconis--Ram
 systematic-scan Metropolis chain \cite{diaconis-ram2000}, which does
 target the Mallows measure, accepts the transposition with a
 probability that depends on whether it creates an inversion; it is a
 different operator from $K_i$.
+
+The braid relation fails for $K_i$. Write $a = p_+$, $b = p_-$ and use
+$s_i^2 = 1$. Expanding,
+$K_1K_2K_1 = a^3 + a^2b\,(2s_1 + s_2) + ab^2\,(s_1s_2 + s_2s_1 + 1) + b^3\,s_1s_2s_1$,
+and $K_2K_1K_2$ is the same with $s_1 \leftrightarrow s_2$. Since
+$s_1s_2s_1 = s_2s_1s_2$, the difference is $a^2b\,(s_1 - s_2)$, which is
+non-zero because $a, b > 0$ and $s_1 \neq s_2$.
 
 **(iii)** This is the defining Markov property of the Jones--Markov
 trace with parameter $z$: $\mathrm{tr}_M(x \sigma_n) = z \cdot

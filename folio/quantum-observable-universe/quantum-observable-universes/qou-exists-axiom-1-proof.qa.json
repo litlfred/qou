@@ -1029,6 +1029,21 @@
         "severity": "major",
         "evidence": "Lean projects `Q.frobHopf` from an arbitrary QOU and says nothing about O_q(SU(2)). The proof is correct that the Haar state is faithful. But faithful does not give A ≅ A^∨ for infinite-dimensional A: the map is injective and not onto.",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "dfbac2fe03a7",
+          "ts": "c563bc245cb3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:22:27.000Z",
+        "reviewed_sha": "7c039ef27015b7b292693f25f773516b3fd6667b",
+        "notes": "Objection addressed: the proof now says faithfulness gives only an injective map A -> A-dual for infinite-rank A, and proves what the current axiom asks: trivial left radical (via b = a*) and a perfect pairing on each Peter-Weyl truncation (blocks pair only with dual blocks, all SU(2) irreps self-dual). States the Lean ref does not formalise the Haar state."
       }
     ],
     "da-lean-narrative-divergence": [

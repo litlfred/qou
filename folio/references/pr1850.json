@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "pr1850",
   "type": "webpage",
-  "title": "Q_β direction-sanity gate: §4(d) order-of-magnitude invariant (refuted the trace-level Markov-stabilization attack)",
+  "title": "$Q_\\beta$ direction-sanity gate: §4(d) order-of-magnitude invariant (refuted the trace-level Markov-stabilization attack)",
   "author": [
     {
       "literal": "QOU project (litlfred/qou)"

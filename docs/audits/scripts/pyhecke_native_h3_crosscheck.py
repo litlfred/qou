@@ -17,9 +17,12 @@ claim are cross-confirmed.  This is the build-validation companion to the
 sandbox build recipe documented in
 `docs/audits/2026-06-20-pyhecke-native-build-unblocked.md`.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import pyhecke_native as ph
 
-Q0 = 1.1099785955541805  # tools/hecke-engine/src/gram.rs::Q_0 (f64)
+Q0 = _NI.Q0_MUON_PIN_CODATA2018  # tools/hecke-engine/src/gram.rs::Q_0 (f64)
 
 # Borromean braid b = (s1^{-1} s2)^3 as [(sign, gen_1based), ...]
 BORROMEAN = [(-1, 1), (1, 2)] * 3

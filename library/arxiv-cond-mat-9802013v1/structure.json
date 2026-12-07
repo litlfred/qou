@@ -1,0 +1,485 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-cond-mat-9802013v1",
+ "source": {
+  "file": "arxiv-cond-mat-9802013v1.pdf",
+  "sha256": "cbb27d7fcb803604b322a140daf78548556018642c16f117b5af7892d50fd832",
+  "bytes": 238981,
+  "pages": 27,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T12:30:06Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "cond-mat/9802013",
+   "version": "1",
+   "primary_class": null,
+   "stamp_date": "2 Feb 1998"
+  },
+  "doi": null,
+  "title": "arXiv:cond-mat/9802013v1 2 Feb 1998",
+  "authors_raw": "Piotr Garbaczewski, Grzegorz Kondrat, Robert Olkiewicz",
+  "title_lines": [
+   "Burgers\u2019 Flows as Markovian Diffusion Processes"
+  ],
+  "abstract": "We analyze the unforced and deterministically forced Burge rs equation in the framework of the (di\ufb00usive) interpolating dynamics that solves the so- called Schr\u00a8 odinger boundary data problem for the random ma tter transport. This entails an exploration of the consistency conditions t hat allow to inter- pret dispersion of passive contaminants in the Burgers \ufb02ow a s a Markovian di\ufb00usion process. In general, the usage of a continuity equat ion \u2202t\u03c1 = \u2212\u2207(\u20d7 v\u03c1), where \u20d7 v= \u20d7 v(\u20d7 x, t) stands for the Burgers \ufb01eld and \u03c1 is the density of trans- ported matter, is at variance with the explicit di\ufb00usion scen ario. Under these circumstances, we give a complete characterisation of the d i\ufb00usive transport that is governed by Burgers velocity \ufb01elds. The result exten ds both to the ap- proximate description of the transport driven by an incompr essible \ufb02uid and to motions in an in\ufb01nitely compressible medium. Also, in con junction with the Born statistical postulate in quantum theory, it pertai ns to the probabilis- tic (di\ufb00usive) counterpart of the Schr\u00a8 odinger picture quan tum dynamics. We give a generalisation of this dynamical problem to cases g overned by non- conservative force \ufb01elds when it appears indispensable to r elax the gradient velocity \ufb01eld assumption. The Hopf-Cole procedure has been appropriately generalised to yield solutions in that case. 1",
+  "docinfo": {
+   "Producer": "GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20181117170249-05'00'",
+   "Creator": "dvips(k) 5.86 Copyright 1999 Radical Eye Software",
+   "Title": "arXiv:cond-mat/9802013v1  2 Feb 1998"
+  },
+  "title_raw": "Burgers\u2019 Flows as Markovian Diffusion Processes",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "arXiv:cond-mat/9802013v1 2 Feb 1998",
+   "text": "Burgers\u2019 Flows as Markovian Diffusion Processes",
+   "corroborated_by": [
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Burgers velocity \ufb01elds and the related stochastic transport processes",
+   "page": 2,
+   "source": "inferred",
+   "number": "1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "The problem of nonconservative forcing of Burgers velocity \ufb01elds",
+   "page": 9,
+   "source": "inferred",
+   "number": "2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "9"
+  },
+  {
+   "level": 1,
+   "title": "Forcing via Feynman-Kac semigroups",
+   "page": 13,
+   "source": "inferred",
+   "number": "3",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "13"
+  },
+  {
+   "level": 1,
+   "title": "Schr\u00a8odinger\u2019s interpolation in a constant magnetic \ufb01eld and quantally inspired generalisations",
+   "page": 18,
+   "source": "inferred",
+   "number": "4",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "18"
+  },
+  {
+   "level": 1,
+   "title": "Outlook",
+   "page": 22,
+   "source": "inferred",
+   "number": "5",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "22"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 23,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.65,
+   "evidence": [
+    "style",
+    "numbered-style",
+    "stock-name"
+   ],
+   "page_label": "23"
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 1701,
+   "n_words": 266,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-000-1-burgers-velocity-\ufb01elds-and-the-related-stochas",
+   "number": "1",
+   "title": "Burgers velocity \ufb01elds and the related stochastic transport processes",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 9,
+   "n_chars": 17061,
+   "n_words": 2849,
+   "label_start": "2",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-001-2-the-problem-of-nonconservative-forcing-of-burg",
+   "number": "2",
+   "title": "The problem of nonconservative forcing of Burgers velocity \ufb01elds",
+   "level": 1,
+   "page_start": 9,
+   "page_end": 13,
+   "n_chars": 11100,
+   "n_words": 1785,
+   "label_start": "9",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-002-3-forcing-via-feynman-kac-semigroups",
+   "number": "3",
+   "title": "Forcing via Feynman-Kac semigroups",
+   "level": 1,
+   "page_start": 13,
+   "page_end": 18,
+   "n_chars": 10613,
+   "n_words": 1873,
+   "label_start": "13",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-003-4-schrodingers-interpolation-in-a-constant-magne",
+   "number": "4",
+   "title": "Schr\u00a8odinger\u2019s interpolation in a constant magnetic \ufb01eld and quantally inspired generalisations",
+   "level": 1,
+   "page_start": 18,
+   "page_end": 22,
+   "n_chars": 10073,
+   "n_words": 1765,
+   "label_start": "18",
+   "label_end": "22"
+  },
+  {
+   "id": "sec-004-5-outlook",
+   "number": "5",
+   "title": "Outlook",
+   "level": 1,
+   "page_start": 22,
+   "page_end": 23,
+   "n_chars": 2516,
+   "n_words": 390,
+   "label_start": "22",
+   "label_end": "23"
+  },
+  {
+   "id": "sec-005-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 23,
+   "page_end": 27,
+   "n_chars": 5864,
+   "n_words": 987,
+   "label_start": "23",
+   "label_end": "27"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 6,
+  "toc_inferred_entries": 6,
+  "toc_inferred_mean_confidence": 0.733,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "font",
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 7,
+  "chars_total": 58928,
+  "furniture_lines_stripped": 0
+ }
+}

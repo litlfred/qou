@@ -45,18 +45,20 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 set_compute_dps(30)
 q0 = mp.mpf(str(Q0))
-q0f = float(Q0)
 E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))
 # EXPERIMENTAL-LAYER ANCHOR (owner directive 2026-08-07) — see the note in
 # mu3_frechet_perblock_probe.py.  y_lambda live at the proton q0, matching chi's anchor.
 _Y9 = y_lambda_at_q0_mpmath(9, q0)
-EXPECT = {"T": -1.769, "3He": -1.405}
+EXPECT = {"T": mp.mpf("-1.769"), "3He": mp.mpf("-1.405")}
 
 
 def chis(word):
-    f = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
-    return {tuple(s): mp.mpf(repr(c))
-            for s, c in pyhecke_native.chi_q_atomic_all_partitions(9, f, q0f)}
+    dps = mp.mp.dps
+    f = [(mp.nstr(mp.mpf(c), dps + 5), mp.nstr(mp.mpf(d), dps + 5), int(g) + 1)
+         for (c, d, g) in word]
+    return {tuple(s): mp.mpf(c)
+            for s, c in pyhecke_native.chi_q_atomic_all_partitions_mpfr(
+                9, f, mp.nstr(q0, dps + 5), dps)}
 
 
 def main() -> int:
@@ -84,18 +86,18 @@ def main() -> int:
                      for l in blocks)
             c3 = -E0 * d2
             door = "OPEN (submodular)" if d2 < 0 else "CLOSED (supermodular)"
-            print(f"   {label:<9} Δ²g = {float(d2):+12.6f}   c₃ = {float(c3):+9.4f} MeV"
+            print(f"   {label:<9} Δ²g = {float(d2):+12.6f}   c₃ = {float(c3):+9.4f} MeV"  # float64-ok: display-only print
                   f"   door {door}")
             row[key] = {"d2": mp.nstr(d2, 20), "c3_MeV": mp.nstr(c3, 20),
                         "submodular": bool(d2 < 0)}
-        base_ok = abs(float(mp.mpf(row["abs"]["c3_MeV"])) - EXPECT[name]) < 0.01
+        base_ok = abs(mp.mpf(row["abs"]["c3_MeV"]) - EXPECT[name]) < mp.mpf("0.01")
         gates_ok = gates_ok and base_ok
         row["baseline_gate_ok"] = bool(base_ok)
         shift = (abs(mp.mpf(row["raw"]["d2"]) - mp.mpf(row["abs"]["d2"]))
                  / abs(mp.mpf(row["abs"]["d2"])))
         row["relative_shift"] = mp.nstr(shift, 10)
-        print(f"   baseline gate vs #4404 ({EXPECT[name]:+.3f}): "
-              f"{'OK' if base_ok else 'FAIL'}   |Δ| shift = {float(shift):.2%}")
+        print(f"   baseline gate vs #4404 ({mp.nstr(EXPECT[name], 4)}): "
+              f"{'OK' if base_ok else 'FAIL'}   |Δ| shift = {float(shift):.2%}")  # float64-ok: display-only print
         results[name] = row
 
     same = all(results[k]["abs"]["submodular"] == results[k]["raw"]["submodular"]

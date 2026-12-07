@@ -128,13 +128,14 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import MathlibExt.QStep
 
 namespace QOU.Hecke.MarkovCrossingReversal
 
 variable {R : Type*} [Field R]
 
 /-- `h = q - q⁻¹`, the Hecke deformation parameter. -/
-noncomputable def hOf (q : R) : R := q - q⁻¹
+noncomputable def hOf (q : R) : R := QStep.stepTwo q q⁻¹
 
 /-- The Markov trace of the `k = 2` crossing reversal, at Markov parameter `z`.
 
@@ -181,7 +182,7 @@ theorem markovReversal_zD {q : R} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
 noncomputable def baselineX (q : R) : R := (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
 
 /-- `ℏ_q = 1 - q⁻¹`. -/
-noncomputable def hbarQ (q : R) : R := 1 - q⁻¹
+noncomputable def hbarQ (q : R) : R := QStep.stepBwd q⁻¹
 
 section CharZeroSection
 

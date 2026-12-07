@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Proof sketch: wedderburn bratteli recursion",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-wedderburn-bratteli-recursion"
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-bratteli-recursion"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-wedderburn-bratteli-recursion",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-wedderburn-bratteli-recursion",
   "text": "wedderburn-bratteli-recursion-proof.md",
   "provenance": "authored"
 }

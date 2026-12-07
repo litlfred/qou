@@ -1,0 +1,103 @@
+{
+ "zD": "0.612688037146465",
+ "N3|all": {
+  "n": 2542,
+  "mean_abs_pct": "3.4319",
+  "weighted_abs_pct": "1.9745",
+  "median_signed_pct": "-1.464"
+ },
+ "N3|light A<=8": {
+  "n": 16,
+  "mean_abs_pct": "101.68",
+  "weighted_abs_pct": "34.608",
+  "median_signed_pct": "-28.05"
+ },
+ "N3|A<=20": {
+  "n": 95,
+  "mean_abs_pct": "27.319",
+  "weighted_abs_pct": "11.177",
+  "median_signed_pct": "-10.03"
+ },
+ "N3|medium 20<A<60": {
+  "n": 325,
+  "mean_abs_pct": "5.949",
+  "weighted_abs_pct": "5.8464",
+  "median_signed_pct": "-5.56"
+ },
+ "N3|heavy A>=60": {
+  "n": 2122,
+  "mean_abs_pct": "1.977",
+  "weighted_abs_pct": "1.7815",
+  "median_signed_pct": "-1.031"
+ },
+ "D|all": {
+  "n": 2542,
+  "mean_abs_pct": "34.348",
+  "weighted_abs_pct": "37.644",
+  "median_signed_pct": "34.78"
+ },
+ "D|light A<=8": {
+  "n": 16,
+  "mean_abs_pct": "91.99",
+  "weighted_abs_pct": "24.326",
+  "median_signed_pct": "-17.09"
+ },
+ "D|A<=20": {
+  "n": 95,
+  "mean_abs_pct": "26.346",
+  "weighted_abs_pct": "14.119",
+  "median_signed_pct": "10.22"
+ },
+ "D|medium 20<A<60": {
+  "n": 325,
+  "mean_abs_pct": "20.403",
+  "weighted_abs_pct": "20.962",
+  "median_signed_pct": "20.88"
+ },
+ "D|heavy A>=60": {
+  "n": 2122,
+  "mean_abs_pct": "36.842",
+  "weighted_abs_pct": "38.427",
+  "median_signed_pct": "36.85"
+ },
+ "derived_fraction_by_band": {
+  "A<=6": {
+   "n": 6,
+   "mean_derived_fraction": "0.6167",
+   "min": "0.5"
+  },
+  "7-8": {
+   "n": 9,
+   "mean_derived_fraction": "0.4603",
+   "min": "0.4286"
+  },
+  "9-20": {
+   "n": 79,
+   "mean_derived_fraction": "0.3448",
+   "min": "0.2982"
+  },
+  "21-59": {
+   "n": 325,
+   "mean_derived_fraction": "0.2501",
+   "min": "0.2227"
+  },
+  ">=60": {
+   "n": 2122,
+   "mean_derived_fraction": "0.1925",
+   "min": "0.1765"
+  }
+ },
+ "n_t_equals_A_minus_2": {
+  "count": 1,
+  "of": 2542,
+  "max_A": 3,
+  "n_t_lt_A_minus_2_count": 0
+ },
+ "bulk_analytic": {
+  "N3": "0.520378",
+  "D": "0.921595",
+  "derived_fraction": "1/8"
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

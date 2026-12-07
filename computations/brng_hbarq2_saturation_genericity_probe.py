@@ -22,12 +22,16 @@ NO FLOAT64: all arithmetic in mpmath.mpf. Floats appear only inside display f-st
 """
 
 import mpmath as mp
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parent / "substrate"))  # registry
+from q_parameter import Q_MP  # noqa: E402  (proton pin, 71 digits)
 
 mp.mp.dps = 50
 
 # ── inputs (all as exact-string mpf) ───────────────────────────────────────────
 # proton-anchored substrate modulus q₀ (AGENTS.md: default experimental pin)
-Q0 = mp.mpf("1.1099785827513808")
+Q0 = +Q_MP  # proton pin (registry)
 HBAR_Q = 1 - 1 / Q0
 HBAR_Q2 = HBAR_Q ** 2
 

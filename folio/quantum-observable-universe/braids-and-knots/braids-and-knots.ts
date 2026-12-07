@@ -35,6 +35,7 @@ export default chapter({
         "categorical-braiding-intro",
         "braid-action-tensor",
         "braid-action-tensor-proof",
+        "braid-relations-as-structure-laws",
         "why-b3",
         "categorical-boson-fermion",
         "symmetric-quotient-colour",
@@ -74,6 +75,7 @@ export default chapter({
           blocks: [
             "markov-axioms-primitive",
             "jones-markov-trace",
+            "jones-markov-trace-proof",
             "jones-markov-trace-stabilisation",
             "jones-markov-trace-formalization-note",
             "markov-disambiguation",
@@ -96,9 +98,13 @@ export default chapter({
             "braid-group-n-strand",
             "h3-hecke-idempotents",
             "coxeter-strong-exchange",
+            "coxeter-strong-exchange-proof",
             "coxeter-parabolic-transversal",
+            "coxeter-parabolic-transversal-proof",
             "coxeter-tits-residue-collapse",
+            "coxeter-tits-residue-collapse-proof",
             "coxeter-geometric-representation",
+            "coxeter-geometric-representation-proof",
             "tau-assignment-tower-square",
             "braid-link-types",
           ],
@@ -125,12 +131,18 @@ export default chapter({
             "markov-moves-brane-tower",
             "polygonal-link-type",
             "topological-vs-pl-link-type",
+            "alexander-theorem",
+            "markov-theorem",
             "markov-trace-ambient-s3",
             "closure-unseen-subword",
             "braid-closure-physical-reading",
             "substrate-massive-regime",
+            "substrate-massive-regime-proof",
             "tl-is-the-xxz-chain",
+            "exclusion-forces-convention-d",
+            "stationary-measure-is-pivotal-trace",
             "chi-sym-alt-closed-form",
+            "chi-sym-alt-closed-form-proof",
           ],
         }),
         section({
@@ -186,6 +198,7 @@ export default chapter({
         // Emits new H2 to def:brings-surface @ archimedean-universe
         // (accepted §5).
         "lagrange-resolvent-transform",
+        "lagrange-resolvent-transform-proof",
         "braid-twist-flip",
         "braid-twist-flip-relations",
         "holonomy-trefoil",
@@ -211,12 +224,33 @@ export default chapter({
         "knot-complement-group",
         "kronheimer-mrowka",
         "reducible-reps",
+        "kirby-moves-chain-surgery",
         // conj:jsj-decomposition-linearity relocated to
         // knots-particles-confinement §9 sec:atom-isotope-knots (2026-08-09,
         // decision 5). It landed here as a 2026-07-12 Ledger §5 orphan
         // integration, i.e. its home here was recent and incidental; its
         // statement is over isotopes (Z, N) and its dep def:atom-knot lives
         // in that section, so the CONSUMER moved rather than the definition.
+      ],
+    }),
+
+    section({
+      title: "Quantum integers at a root of unity",
+      label: "sec:quantum-integers-root-of-unity",
+      blocks: [
+        "quantum-integer-steinberg-factorisation",
+        "uqsl2-roots-of-unity-sources",
+      ],
+    }),
+
+    // Closed braids in the solid torus (front F7, owner paste P14/P15, 2026-11-30).
+    section({
+      title: "Closed braids in the solid torus",
+      label: "sec:closed-braid-geometry",
+      blocks: [
+        "braid-closure-geometry",
+        "braid-closure-geometry-proof",
+        "braid-closure-sim",
       ],
     }),
 
@@ -231,13 +265,24 @@ export default chapter({
         "q-casimir",
         "q-casimir-remark",
         "q-casimir-classical-limit",
+        "q-casimir-classical-limit-proof",
         "q-casimir-exists",
         "q-casimir-exists-proof",
         "q-casimir-unique",
         "q-casimir-unique-proof",
         "r-matrix-braiding-structure",
+        "r-matrix-braiding-structure-proof",
         "r-matrix-braiding",
         "divided-power-and-q-exponential-tangent-dictionary",
+        "colour-tower-ladder",
+        "braid-operation-dispersion-table-data",
+        "pair-determines-dispersion-lit",
+        "colour-ladder-massive-kenyon-chain",
+        "colour-ladder-massive-kenyon-chain-proof",
+        "braid-stiffness-damping",
+        "braid-stiffness-damping-proof",
+        "braid-mechanics-reading",
+        "facet-capacitor-reading",
         "pontryagin-dual-coxeter-character",
         "pontryagin-dual-coxeter-character-proof",
       ],
@@ -267,12 +312,14 @@ export default chapter({
         // per-operation tick is the Compton time, not the Planck time.
         "cusp-shape-bar-parity",
         "meridian-holonomy-boost",
+        "meridian-holonomy-boost-proof",
         "meridian-exceptional-divisor-note",
         // Braid-word geodesic on the cusp torus: Im 𝔙₄₁ collapses onto the
         // disc-12 norm form of ℤ[√3] (Pell = the boost hyperbola), so the sign
         // is arithmetic in the winding class, not a function of q₀; the golden
         // order's N(φⁿ)=(−1)ⁿ is the parity mechanism the cusp torus lacks.
         "winding-lattice-norm-form",
+        "winding-lattice-norm-form-proof",
         "winding-parity-sign-transport",
         "meson-em-sinh-closed-form",
         "meson-em-sinh-closed-form-proof",
@@ -282,6 +329,7 @@ export default chapter({
         "meson-qcg-fusion-identity-mass-reading",
         "q-difference-viewpoint-method",
         "alpha-em-habiro-bar-involution",
+        "alpha-em-habiro-bar-involution-proof",
         "figure-eight-reeb-rotation",
         "figure-eight-reeb-rotation-proof",
         "figure-eight-reeb-rotation-reeb-reading",
@@ -351,5 +399,20 @@ export default chapter({
     //   crystal & isospin & chirality (~9) / beta-stability closure
     //   (~12). All within the 3-18 band.
 
+
+    // ── Arithmetic of the braid towers ───────────────────────────────
+    // Finite, kernel-checked arithmetic (owner, 2026-12-03, issue #11010).
+    // Moved here from the q-Langlands chapter, which moves to the
+    // speculative paper (owner decision 2026-12-03).
+    section({
+      title: "Arithmetic of the braid towers",
+      label: "sec:arithmetic-braid-towers",
+      blocks: [
+        "arithmetic-braid-towers-intro",
+        "bring-frobenius-traces",
+        "bring-frobenius-traces-proof",
+        "braid-prime-tests-are-frobenius-tests",
+      ],
+    }),
   ],
 });

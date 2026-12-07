@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kim2020-arith-cs1",
+  "type": "chapter",
+  "title": "Arithmetic Chern-Simons Theory I",
+  "author": [
+    {
+      "family": "Kim",
+      "given": "Minhyong"
+    }
+  ],
+  "container-title": "Galois Covers, Grothendieck-Teichmüller Theory and Dessins d'Enfants",
+  "collection-title": "Springer Proceedings in Mathematics & Statistics",
+  "collection-number": 330,
+  "publisher": "Springer",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "page": "155-180",
+  "DOI": "10.1007/978-3-030-51795-3_8",
+  "URL": "https://arxiv.org/abs/1510.05818",
+  "note": "arXiv:1510.05818, Springer Proc. Math. Stat. 330 (2020) 155-180. Introduces arithmetic Chern-Simons gauge theory for number-ring spectra Spec(O_F) with finite gauge group, formulating a Dijkgraaf-Witten-type action functional via étale fundamental groups and Galois cohomology."
+}

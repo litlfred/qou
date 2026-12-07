@@ -1,0 +1,16 @@
+| word | tr ρ(β) | class | tr ρ(β e⁻¹) | class | source |
+|---|---|---|---|---|---|
+| e = σ₀σ₁σ₀ (electron, Δ) | 0 | elliptic | 2 | parabolic | ruling 2026-11-28; def:electron-knot |
+| μ = σ₀⁴σ₁⁻¹ | 6 | hyperbolic | 3 | hyperbolic | ruling 2026-11-28 |
+| τ word K₅ = σ₀⁶σ₁⁻¹ | 8 | hyperbolic | 5 | hyperbolic | ruling 2026-11-29 (T(2,6) class) |
+| τ word K₇ = σ₀⁵σ₁σ₀ | -4 | hyperbolic | 2 | parabolic | ruling 2026-11-29 (T(2,6) class) |
+| C0 = σ₀²σ₁⁻¹σ₀σ₁⁻¹ (superseded τ, Whitehead) | 10 | hyperbolic | 2 | parabolic | ruling 2026-11-28, superseded 2026-11-29 |
+| σ₀ (photon φ₀ term) | 2 | parabolic | 1 | elliptic | def:photon |
+| σ₁ (photon φ₁ term) | 2 | parabolic | 1 | elliptic | def:photon |
+| V = σ₀σ₁⁻¹ (photon φ₀₁ term) | 3 | hyperbolic | 0 | elliptic | def:photon |
+| β_Bor = V³ (proton / γγ word) | 18 | hyperbolic | 0 | elliptic | ruling 2026-11-21 (γγ word) |
+| σ₀σ₁ (binding pair 𝓑) | 1 | elliptic | 2 | parabolic | owner-rulings, binding pair |
+| (σ₀σ₁)²σ₁σ₀ (binding full word, T(2,5)) | -3 | hyperbolic | 0 | elliptic | owner-rulings, binding pair |
+| σ₀²σ₁⁻¹ (backup μ, least-trace ladder) | 4 | hyperbolic | 1 | elliptic | ruling 2026-11-27, superseded (backup 5) |
+| Δ³ (backup μ, universality ladder) | 0 | elliptic | -2 | parabolic | ruling 2026-11-27, superseded (backup 1) |
+| Δ⁵ (backup τ, universality ladder) | 0 | elliptic | 2 | parabolic | ruling 2026-11-27, superseded (backup 1) |

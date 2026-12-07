@@ -1,0 +1,1 @@
+If $c_0a_0 + \cdots + c_na_n = 0$ with the $a_i$ units, then $\sum c_i f_i = \sum_{i<n} P_i S_{i,i+1}$, $P_i = c_0a_0 + \cdots + c_ia_i$, $S_{i,i+1} = a_i^{-1}f_i - a_{i+1}^{-1}f_{i+1}$, for every $n$, in any module over a commutative ring (`sum_eq_telescope` is the identity without the hypothesis).

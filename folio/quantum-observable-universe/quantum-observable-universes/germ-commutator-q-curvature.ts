@@ -6,9 +6,9 @@ export default proposition({
     "Germ-commutator of two observations equals the $q$-curvature on the loop",
   uses: [
     "def:observation",
-    "def:q-flat-connection",
     "rem:two-observer-parallelogram",
   ],
+  proofs: ["prf:germ-commutator-q-curvature"],
   lean: {
     ref: "qou:QOU.LocalQ.ObservationParallelogram.commutator_eq_curvature",
   },

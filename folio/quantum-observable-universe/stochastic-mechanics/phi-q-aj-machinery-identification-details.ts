@@ -4,9 +4,9 @@ export default remark({
   label: "rem:phi-q-aj-machinery-identification-details",
   title:
     "Quantum A-polynomial saddle regimes and the $\\Phi_q$--$\\mathrm{Li}_2^q$ correspondence",
-  interprets: "prop:phi-q-aj-machinery-identification",
+  interprets: "conj:phi-q-aj-machinery-identification",
   uses: [
-    "prop:phi-q-aj-machinery-identification",
+    "conj:phi-q-aj-machinery-identification",
   ],
   cites: ["garoufalidis-wheeler-modular"],
   tags: [

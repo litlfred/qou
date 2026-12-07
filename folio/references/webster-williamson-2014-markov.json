@@ -31,5 +31,5 @@
   },
   "container-title": "arXiv preprint",
   "URL": "https://arxiv.org/abs/0911.4494",
-  "note": "arXiv:0911.4494, Duke Math. J. 2014. Added 2026-05-19 from library/ gap audit. DIRECT fit with QOU's Markov-trace content (jones-markov-trace.lean, markov-trace-*.lean). Potential citation target."
+  "note": "arXiv:0911.4494, Duke Math. J. 2014. Added 2026-05-19 from library/ gap audit. DIRECT fit with QOU's Markov-trace content (jones-markov-trace.lean, markov-trace-*.lean). Potential citation target. | Normalisation erratum (QOU audit 2026-12-05): in the arXiv v2 source (markov.tex) the printed relation Tr_n(sigma_n^{-1} a) = q^{1/2} Tr_{n-1}(a) is inconsistent with the stated Hecke relation (sigma - q^{1/2})(sigma + q^{-1/2}) = 0 and the other two normalisation relations; q^{-1/2} is consistent for every t. v1 and the published version not checked. See docs/audits/2026-12-05-tetra-stokes-z-d-in-markov-family.md."
 }

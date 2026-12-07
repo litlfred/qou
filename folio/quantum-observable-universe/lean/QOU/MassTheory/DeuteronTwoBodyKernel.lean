@@ -1,11 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Push
+import QOU.Core.QStep
 
 /-!
 # QOU.MassTheory.DeuteronTwoBodyKernel
@@ -25,58 +26,39 @@ Coulomb term — as
   `L_pn = −log(z_D(q₀) − h(q₀)·t) − (t − ½)·log(1 − h(q₀))`,
 
 where `z_D(q) = q³/(q²+1)` is the **convention-D** Markov parameter (owner
-ruling R1, 2026-08-15), `h(q) = q − q⁻¹` is the Hecke skein parameter, the
-second term is the Lean-proved writhe normalisation
-(`QOU.QBeta.WritheNormalisation`, `(1−h)^(Δe/2)`), and `t` is the weight of the
-`σ⁻¹` branch in the p–n colour superposition `(1−t)·σ + t·σ⁻¹`.  The
-`bring_color_weighted` convention (owner ruling R3) fixes
+ruling R1, 2026-08-15), `h(q) = q − q⁻¹` is the Hecke skein parameter
+(`QStep.stepTwo q q⁻¹`), the second term is the Lean-proved writhe
+normalisation (`QOU.QBeta.WritheNormalisation`, `(1−h)^(Δe/2)`), and `t` is the
+weight of the `σ⁻¹` branch in the p–n colour superposition `(1−t)·σ + t·σ⁻¹`.
+The `bring_color_weighted` convention (owner ruling R3) fixes
 
   `t = ½ − δ(q)/4`,  `δ(q) = (q−1)²(1−q⁻⁴)/3`
 
 — the *bar-symmetric* weight `½`, split by the leading flavour asymmetry
 `δ = Δm/M_N` conjectured in `conj:flavor-split-aether-mass`.
 
-Numerically (mpmath, 60 dps, no float64), at the canonical proton pin
-`q₀ = 1.109978582751380807…` and CODATA `mₑ = 0.51099895069 MeV`:
-
-| quantity | value |
-|---|---|
-| `E₀` | `4.185981363294475896945 MeV` |
-| `z_D(q₀)` | `0.6126880371464652515958` |
-| `h(q₀)` | `0.2090602987956393154308` |
-| `δ(q₀)` | `0.001375710807027096009` |
-| `t = ½ − δ/4` | `0.4996560722982432259979` |
-| `E₀·L_pn` | **`2.832824919934573065733 MeV`** |
-| `B_AME(²H)` | `2.2245662 MeV` |
-| overshoot | **`+27.34 %`** |
-
-`²H` is the **only** negative residual in the low-isotope table
-(`R(²H) = −0.61`; every other isotope has `R > 0`), which is why it is
-logically prior to the additive-term programme: a correction that is
-non-negative for all `A` cannot simultaneously repair `⁴He` (which
-*under*-binds) and `²H` (which *over*-binds).
+Per the transcendental boundary ruling (`qou-dk7p`), this algebraic module works
+over an arbitrary ordered field `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`
+(and any `[Field K]` for the rational interface definitions), with the logarithm
+entering solely as a symbol `L : K → K` equipped with its algebraic tangent/order
+cut `IsLogCut L` (zero `Real.log` or analytic imports).
 
 ## What is proved here, sorry-free
 
 * `interfaceFactor_half` — the **exact** algebraic identity
-  `z_D(q) − h(q)/2 = (q⁴+1)/(2q(q²+1))`: the bar-symmetric p–n interface factor
-  is a rational function of `q` with no free constant in it.
+  `z_D(q) − h(q)/2 = (q⁴+1)/(2q(q²+1))` over every ordered field `K`.
 * `bondL_strictMono` — `t ↦ L(q,t)` is **strictly increasing** on the
-  admissible weight range.  Hence the whole one-parameter interface family is
-  swept monotonically by `t`, and a single evaluation at either endpoint bounds
-  every weight on that side.
+  admissible weight range for every `IsLogCut L` over `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`.
 * `overshoot_core` / `deuteron_overbinds` — for `q` in the proton-pin interval,
-  `mₑ` in the CODATA interval, and **any** near-balanced weight `t ∈ [0.499, ½]`,
-  `E₀·L(q,t) > 1.25 · B_AME(²H)`.  A strict, falsifiable numerical inequality:
-  the two-body kernel over-binds the deuteron by more than 25 %.
+  `mₑ` in the CODATA interval, `0.6931471803 < L 2`, and **any** near-balanced
+  weight `t ∈ [0.499, ½]`, `E₀·L(q,t) > 1.25 · B_AME(²H)`.
 * `required_weight_far_from_balanced` — conversely, **any** `t` reproducing a
-  deuteron binding `≤ 2.4 MeV` satisfies `t ≤ 0.4`.
-* `derived_weight_near_balanced` — the derived weight satisfies
-  `t = ½ − δ/4 ≥ 0.4996`.
+  deuteron binding `≤ 2.4` satisfies `t ≤ 0.4`.
+* `derived_weight_near_balanced` — the derived rational weight satisfies
+  `t = ½ − δ/4 ∈ [0.4996, ½]` over every ordered field `K`.
 * `no_flavour_split_rescue` — combining the last two: the departure from
   balance that the deuteron demands exceeds `250 ×` the derived flavour split
-  `δ/4`.  The colour weighting is a `10⁻³`-scale correction; the deuteron needs
-  a `10⁻¹`-scale one.
+  `δ/4`.
 
 ## Scope of the negative — scope (a), NOT scope (b)
 
@@ -88,35 +70,6 @@ proved here is a **scope-(a) scope-limited negative**:
 > reproduce `B_AME(²H)`; it over-binds by `+27 %`, and no interface weight
 > within `250 ×` the derived flavour split closes the gap.*
 
-It is **not** a scope-(b) structural exclusion of the `B_sym` construction.
-Two invariants would be needed for that and neither is in hand:
-
-1. The admissible interface family is `d ∈ [0, −h]`, i.e. `t ∈ [0, 1]`, and
-   `B_AME(²H)` **is inside** the band — `interfaceFactor` reaches it at
-   `t ≈ 0.268` (`required_weight_far_from_balanced` bounds this by `0.4`).
-   So no reachability invariant excludes the target; what is excluded is
-   reaching it *at the derived weight*.
-2. `t` enters only through the interface factor.  A term entering
-   **additively** (rather than by re-weighting the interface) is untouched by
-   everything proved here.
-
-Under the *excised* convention C (`z = √q/(q+1)`) the band was
-`[2.907, 5.178] MeV` and `B_AME(²H) = 2.225` sat **below all of it** — under C
-the deuteron was genuinely unreachable.  The convention-D ruling reversed that.
-Do not carry the older impossibility claim forward.
-
-## Convention-C staleness note (measured 2026-08-26)
-
-`QOU.Hecke.ClosedFormInterfaceFactors` — the only other Lean formalisation of
-the three named bond factors `f_pp`, `f_nn`, `f_pn` — defines its Markov
-parameter as `markovZ s = s/(s²+1)` in the square-root variable `q = s²`, i.e.
-`z = √q/(q+1)`: **convention C**, which owner ruling R1 excised.  That spelling
-is invisible to every convention-C detector in the tree (none of them scan a
-square-root-variable rational form), which is why it survived the 2026-08-10
-drain that AGENTS.md records as having cleared `.lean` to zero.  This module
-therefore does **not** import it, and states `zD` afresh; the two are not
-interchangeable.  Tracked separately — do not "reconcile" them by substitution.
-
 ## References
 
 - [jones1987] https://doi.org/10.2307/1971403
@@ -127,306 +80,363 @@ interchangeable.  Tracked separately — do not "reconcile" them by substitution
 - computations/deuteron_two_body_kernel_overshoot_probe.py (the mpf numbers)
 -/
 
+set_option autoImplicit false
+
 namespace QOU.MassTheory.DeuteronKernel
 
-open Real
+/-! ## §1. Rational kernel & algebraic logarithm-cut specification -/
 
-/-! ## §1. The kernel, written out -/
+section RationalKernel
+
+variable {K : Type*} [Field K]
 
 /-- **Convention-D** Markov parameter `z_D(q) = q³/(q²+1)` (owner ruling R1,
 2026-08-15).  NOT the excised convention-C `√q/(q+1)`. -/
-noncomputable def zD (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)
+def zD (q : K) : K := q ^ 3 / (q ^ 2 + 1)
 
 /-- Hecke skein parameter `h(q) = q − q⁻¹`. -/
-noncomputable def hq (q : ℝ) : ℝ := q - q⁻¹
+def hq (q : K) : K := QStep.stepTwo q q⁻¹
 
 /-- Leading flavour split `δ(q) = (q−1)²·(1 − q⁻⁴)/3`
 (`conj:flavor-split-aether-mass`, `_li_2_q_util.flavor_split_leading`). -/
-noncomputable def flavorDelta (q : ℝ) : ℝ := (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
+def flavorDelta (q : K) : K := (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
 
 /-- Interface factor of the p–n bond at colour weight `t`:
-`f(q,t) = z_D(q) − h(q)·t`.
-
-`t` is the weight of the `σ⁻¹` branch in the superposition `(1−t)·σ + t·σ⁻¹`;
-using the Hecke skein relation `σ⁻¹ = σ − h·1` this superposition is
-`σ − h·t·1`, so `t` is exactly the scalar dressing in units of `−h`.
-`t = 0` is the p–p bond (`σ`), `t = 1` the n–n bond (`σ⁻¹`). -/
-noncomputable def interfaceFactor (q t : ℝ) : ℝ := zD q - hq q * t
+`f(q,t) = z_D(q) − h(q)·t`. -/
+def interfaceFactor (q t : K) : K := zD q - hq q * t
 
 /-- The derived colour weight `t = ½ − δ(q)/4` (`bring_color_weighted`,
 owner ruling R3, 2026-08-15). -/
-noncomputable def tDerived (q : ℝ) : ℝ := 1 / 2 - flavorDelta q / 4
+def tDerived (q : K) : K := 1 / 2 - flavorDelta q / 4
 
-/-- The CAL-1 × CAL-2 energy unit `E₀ = mₑ/(q(q−1))`.  `mₑ` is CAL-1 (it fixes
-the MeV scale); `q` is pinned by CAL-2 through its proton proxy. -/
-noncomputable def E0 (me q : ℝ) : ℝ := me / (q * (q - 1))
+/-- The CAL-1 × CAL-2 energy unit `E₀ = mₑ/(q(q−1))`. -/
+def E0 (me q : K) : K := me / (q * (q - 1))
 
-/-- Writhe-normalised per-bond log-suppression
-`L(q,t) = −log f(q,t) − (t − ½)·log(1 − h(q))`.
+end RationalKernel
 
-The second term is the writhe normalisation `(1−h)^(Δe/2)` forced by Markov
-invariance (`QOU.QBeta.WritheNormalisation`, sorry-free, unique up to sign);
-for the colour superposition the exponent-sum expectation is `Δe = 2t − 1`. -/
-noncomputable def bondL (q t : ℝ) : ℝ :=
-  -Real.log (interfaceFactor q t) - (t - 1 / 2) * Real.log (1 - hq q)
+section OrderedFieldKernel
 
-/-- The two-body deuteron binding `B_sym(²H) = E₀ · L(q,t)`. -/
-noncomputable def BSymDeuteron (me q t : ℝ) : ℝ := E0 me q * bondL q t
-
-/-! ## §2. Two elementary logarithm bounds
-
-Both are consequences of `Real.log_le_sub_one_of_pos`; they are what turns the
-numerical claims below into rational arithmetic. -/
-
-/-- `−log x ≥ log 2 + 1 − 2x` for `x > 0`.  Tight near `x = ½`, which is where
-the deuteron interface factor sits — the bound loses only `1.7 × 10⁻⁴` there. -/
-theorem neg_log_lower {x : ℝ} (hx : 0 < x) :
-    Real.log 2 + 1 - 2 * x ≤ -Real.log x := by
-  have h2 : Real.log (2 * x) ≤ 2 * x - 1 := Real.log_le_sub_one_of_pos (by linarith)
-  rw [Real.log_mul (by norm_num) (ne_of_gt hx)] at h2
-  linarith
-
-/-- `log x ≥ 1 − x⁻¹` for `x > 0`. -/
-theorem log_ge_one_sub_inv {x : ℝ} (hx : 0 < x) : 1 - x⁻¹ ≤ Real.log x := by
-  have h := Real.log_le_sub_one_of_pos (inv_pos.mpr hx)
-  rw [Real.log_inv] at h
-  linarith
-
-/-! ## §3. The bar-symmetric interface factor is an exact rational function -/
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **The bar-symmetric p–n interface factor has a closed rational form.**
-
-At the bar-symmetric weight `t = ½` the writhe exponent `Δe = 2t − 1` vanishes,
-so the writhe factor is exactly `1` and the entire bond energy is
-`E₀ · log(1 / f)` with
-
-  `f = z_D(q) − h(q)/2 = (q⁴+1) / (2q(q²+1))`.
-
-Every constant on the right-hand side is fixed: there is no scale, no
-normalisation and no fitted coefficient anywhere in it. -/
-theorem interfaceFactor_half {q : ℝ} (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+`f = z_D(q) − h(q)/2 = (q⁴+1) / (2q(q²+1))` over every ordered field `K`. -/
+theorem interfaceFactor_half {q : K} (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     interfaceFactor q (1 / 2) = (q ^ 4 + 1) / (2 * q * (q ^ 2 + 1)) := by
-  unfold interfaceFactor zD hq
+  unfold interfaceFactor zD hq QStep.stepTwo
   field_simp
   ring
 
-/-- The writhe factor is exactly trivial at the bar-symmetric weight. -/
-theorem bondL_half (q : ℝ) :
-    bondL q (1 / 2) = -Real.log (interfaceFactor q (1 / 2)) := by
+/-- Algebraic logarithm-cut specification on the positive cone of an ordered field `K`
+(`qou-dk7p`: multiplicative on `(0, ∞)`, strictly increasing on `(0, ∞)`, and bounded above by
+its tangent line `L x ≤ x - 1`). -/
+structure IsLogCut (L : K → K) : Prop where
+  map_mul_pos : ∀ {x y : K}, 0 < x → 0 < y → L (x * y) = L x + L y
+  strictMono_pos : ∀ {x y : K}, 0 < x → x < y → L x < L y
+  le_sub_one : ∀ {x : K}, 0 < x → L x ≤ x - 1
+
+theorem IsLogCut.map_one {L : K → K} (hL : IsLogCut L) : L 1 = 0 := by
+  have h := hL.map_mul_pos (zero_lt_one (α := K)) zero_lt_one
+  rw [mul_one] at h
+  linarith
+
+theorem IsLogCut.map_inv {L : K → K} (hL : IsLogCut L) {x : K} (hx : 0 < x) :
+    L x⁻¹ = -L x := by
+  have h := hL.map_mul_pos hx (inv_pos.mpr hx)
+  rw [mul_inv_cancel₀ hx.ne', hL.map_one] at h
+  linarith
+
+theorem IsLogCut.neg_of_lt_one {L : K → K} (hL : IsLogCut L) {x : K}
+    (hx0 : 0 < x) (hx1 : x < 1) : L x < 0 := by
+  calc L x < L 1 := hL.strictMono_pos hx0 hx1
+    _ = 0 := hL.map_one
+
+theorem IsLogCut.nonpos_of_le_one {L : K → K} (hL : IsLogCut L) {x : K}
+    (hx0 : 0 < x) (hx1 : x ≤ 1) : L x ≤ 0 :=
+  (hL.le_sub_one hx0).trans (by linarith)
+
+/-- Writhe-normalised per-bond log-suppression
+`L_bond(q,t) = −L(f(q,t)) − (t − ½)·L(1 − h(q))`. -/
+def bondL (L : K → K) (q t : K) : K :=
+  -L (interfaceFactor q t) - (t - 1 / 2) * L (1 - hq q)
+
+/-- The two-body deuteron binding `B_sym(²H) = E₀ · bondL L q t`. -/
+def BSymDeuteron (L : K → K) (me q t : K) : K := E0 me q * bondL L q t
+
+/-! ## §2. Two elementary logarithm-cut bounds -/
+
+/-- `−L x ≥ L 2 + 1 − 2x` for `x > 0`.  Tight near `x = ½`, where the deuteron
+interface factor sits. -/
+theorem neg_log_lower {L : K → K} (hL : IsLogCut L) {x : K} (hx : 0 < x) :
+    L 2 + 1 - 2 * x ≤ -L x := by
+  have h2x : (0 : K) < 2 * x := by positivity
+  have h2 : L (2 * x) ≤ 2 * x - 1 := hL.le_sub_one h2x
+  rw [hL.map_mul_pos zero_lt_two hx] at h2
+  linarith
+
+/-- `L x ≥ 1 − x⁻¹` for `x > 0`. -/
+theorem log_ge_one_sub_inv {L : K → K} (hL : IsLogCut L) {x : K} (hx : 0 < x) :
+    1 - x⁻¹ ≤ L x := by
+  have h := hL.le_sub_one (inv_pos.mpr hx)
+  rw [hL.map_inv hx] at h
+  linarith
+
+/-! ## §3. Writhe triviality at `t = ½` -/
+
+/-- The writhe factor is exactly trivial at the bar-symmetric weight `t = ½`. -/
+theorem bondL_half (L : K → K) (q : K) :
+    bondL L q (1 / 2) = -L (interfaceFactor q (1 / 2)) := by
   unfold bondL
   norm_num
 
 /-! ## §4. Monotonicity of the bond energy in the colour weight -/
 
-/-- **The bond energy is strictly increasing in the colour weight `t`.**
-
-Both terms increase with `t`: the interface factor `z − h·t` decreases (so
-`−log` of it increases), and `−(t − ½)·log(1 − h)` increases because
-`log(1 − h) < 0`.  Consequently the admissible interface family is swept
-monotonically, `t = 0` (p–p) is its minimum and `t = 1` (n–n) its maximum, and
-a bound at one weight bounds every weight on that side. -/
-theorem bondL_strictMono {q : ℝ} (hh0 : 0 < hq q) (hh1 : hq q < 1)
-    {t₁ t₂ : ℝ} (hlt : t₁ < t₂) (hpos : 0 < interfaceFactor q t₂) :
-    bondL q t₁ < bondL q t₂ := by
-  have hpos₁ : 0 < interfaceFactor q t₁ := by
-    unfold interfaceFactor at hpos ⊢
-    nlinarith [mul_lt_mul_of_pos_left hlt hh0]
+/-- **The bond energy is strictly increasing in the colour weight `t`.** -/
+theorem bondL_strictMono {L : K → K} (hL : IsLogCut L) {q : K}
+    (hh0 : 0 < hq q) (hh1 : hq q < 1)
+    {t₁ t₂ : K} (hlt : t₁ < t₂) (hpos : 0 < interfaceFactor q t₂) :
+    bondL L q t₁ < bondL L q t₂ := by
   have hlt' : interfaceFactor q t₂ < interfaceFactor q t₁ := by
     unfold interfaceFactor
     nlinarith [mul_lt_mul_of_pos_left hlt hh0]
-  have hlog : Real.log (interfaceFactor q t₂) < Real.log (interfaceFactor q t₁) :=
-    Real.log_lt_log hpos hlt'
-  have hlw : Real.log (1 - hq q) < 0 := Real.log_neg (by linarith) (by linarith)
-  have hw : (t₂ - 1 / 2) * Real.log (1 - hq q) < (t₁ - 1 / 2) * Real.log (1 - hq q) := by
-    exact mul_lt_mul_of_neg_right (by linarith) hlw
+  have hlog : L (interfaceFactor q t₂) < L (interfaceFactor q t₁) :=
+    hL.strictMono_pos hpos hlt'
+  have hlw : L (1 - hq q) < 0 := hL.neg_of_lt_one (by linarith) (by linarith)
+  have hw : (t₂ - 1 / 2) * L (1 - hq q) < (t₁ - 1 / 2) * L (1 - hq q) :=
+    mul_lt_mul_of_neg_right (by linarith) hlw
   unfold bondL
   linarith
 
-/-! ## §5. The overshoot
+/-! ## §5. The overshoot over any ordered field `K` -/
 
-The numerical core is stated on abstract reals with interval hypotheses, so
-that the arithmetic is separated from the substrate instantiation and each half
-is checkable on its own. -/
-
-/-- **Numerical core of the deuteron overshoot.**
-
-For a Markov parameter, skein parameter and energy unit inside the intervals
-that the proton-pinned substrate and CODATA `mₑ` actually determine, and for
-**any** near-balanced colour weight `t ∈ [0.499, ½]`, the two-body bond energy
-exceeds `1.25 ×` the experimental deuteron binding.
-
-The bound is proved through the rational chain
-
-  `f ≤ 0.5083671`,
-  `−log f ≥ log 2 + 1 − 2f ≥ 0.6764130`,
-  `(½ − t)·log(1 − h) ≥ 0.001 · (1 − (1 − h)⁻¹) ≥ −0.0002644`,
-  `E · L ≥ 4.185980 × 0.6761486 = 2.83034 > 2.78071 = 1.25 × 2.2245666`. -/
-theorem overshoot_core {z hh E t B : ℝ}
-    (hzlo : (0.6126879 : ℝ) ≤ z) (hzhi : z ≤ 0.6126881)
-    (hhlo : (0.2090601 : ℝ) ≤ hh) (hhhi : hh ≤ 0.2090604)
-    (hE : (4.185980 : ℝ) ≤ E)
-    (htlo : (0.499 : ℝ) ≤ t) (hthi : t ≤ 1 / 2)
+/-- **Numerical core of the deuteron overshoot** over any ordered field `K`. -/
+theorem overshoot_core {L : K → K} (hL : IsLogCut L)
+    (hlog2 : (0.6931471803 : K) < L 2) {z hh E t B : K}
+    (hzlo : (0.6126879 : K) ≤ z) (hzhi : z ≤ 0.6126881)
+    (hhlo : (0.2090601 : K) ≤ hh) (hhhi : hh ≤ 0.2090604)
+    (hE : (4.185980 : K) ≤ E)
+    (htlo : (0.499 : K) ≤ t) (hthi : t ≤ 1 / 2)
     (hB : B ≤ 2.2245666) :
-    1.25 * B < E * (-Real.log (z - hh * t) - (t - 1 / 2) * Real.log (1 - hh)) := by
-  -- the interface factor, bracketed
-  have hht : (0.2090601 : ℝ) * 0.499 ≤ hh * t :=
-    mul_le_mul hhlo htlo (by norm_num) (by linarith)
+    1.25 * B < E * (-L (z - hh * t) - (t - 1 / 2) * L (1 - hh)) := by
+  have hht : (0.2090601 : K) * 0.499 ≤ hh * t :=
+    mul_le_mul hhlo htlo (by norm_num) (le_trans (by norm_num : (0 : K) ≤ 0.2090601) hhlo)
   have hht' : hh * t ≤ 0.2090604 * (1 / 2) :=
-    mul_le_mul hhhi hthi (by linarith) (by norm_num)
-  have hfhi : z - hh * t ≤ 0.5083672 := by nlinarith
-  have hflo : (0.5081577 : ℝ) ≤ z - hh * t := by nlinarith
-  have hfpos : 0 < z - hh * t := by linarith
-  -- lower bound on −log f, via `log 2 + 1 − 2f ≤ −log f`
-  have h1 : Real.log 2 + 1 - 2 * (z - hh * t) ≤ -Real.log (z - hh * t) :=
-    neg_log_lower hfpos
-  have h2 : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
-  have hneg : (0.6764129 : ℝ) ≤ -Real.log (z - hh * t) := by linarith
-  -- lower bound on the writhe term, via `1 − x⁻¹ ≤ log x`
-  have hone : (0 : ℝ) < 1 - hh := by linarith
-  have hipos : 0 < (1 - hh)⁻¹ := inv_pos.mpr hone
-  have hcan : (1 - hh) * (1 - hh)⁻¹ = 1 := mul_inv_cancel₀ (ne_of_gt hone)
-  have hinv : (1 - hh)⁻¹ ≤ 1.2643191 := by nlinarith
-  have hlw : (-0.2643191 : ℝ) ≤ Real.log (1 - hh) := by
-    have hlog := Real.log_le_sub_one_of_pos hipos
-    rw [Real.log_inv] at hlog
-    linarith
-  have hlwn : Real.log (1 - hh) ≤ 0 := Real.log_nonpos (by linarith) (by linarith)
-  have hwrithe : (-0.0002644 : ℝ) ≤ -(t - 1 / 2) * Real.log (1 - hh) := by
-    nlinarith
-  -- assemble
-  have hbond : (0.6761485 : ℝ) ≤
-      -Real.log (z - hh * t) - (t - 1 / 2) * Real.log (1 - hh) := by linarith
-  have hprod : (4.185980 : ℝ) * 0.6761485 ≤
-      E * (-Real.log (z - hh * t) - (t - 1 / 2) * Real.log (1 - hh)) :=
-    mul_le_mul hE hbond (by norm_num) (by linarith)
-  nlinarith
+    mul_le_mul hhhi hthi (le_trans (by norm_num : (0 : K) ≤ 0.499) htlo)
+      (le_trans (by norm_num : (0 : K) ≤ 0.2090601) hhlo |>.trans hhhi |>.trans le_rfl)
+  have hfhi : z - hh * t ≤ 0.5083672 := by
+    have hc : (0.6126881 : K) - 0.2090601 * 0.499 ≤ 0.5083672 := by norm_num
+    linarith only [hzhi, hht, hc]
+  have hflo : (0.5081577 : K) ≤ z - hh * t := by
+    have hc : (0.5081577 : K) ≤ 0.6126879 - 0.2090604 * (1 / 2) := by norm_num
+    linarith only [hzlo, hht', hc]
+  have hfpos : 0 < z - hh * t := lt_of_lt_of_le (by norm_num) hflo
+  have h1 : L 2 + 1 - 2 * (z - hh * t) ≤ -L (z - hh * t) :=
+    neg_log_lower hL hfpos
+  have hneg : (0.6764127 : K) ≤ -L (z - hh * t) := by
+    have h2f : 2 * (z - hh * t) ≤ 2 * 0.5083672 :=
+      mul_le_mul_of_nonneg_left hfhi (by norm_num)
+    calc (0.6764127 : K)
+        ≤ 0.6931471803 + 1 - 2 * 0.5083672 := by norm_num
+      _ ≤ L 2 + 1 - 2 * (z - hh * t) := sub_le_sub (add_le_add_right hlog2.le 1) h2f
+      _ ≤ -L (z - hh * t) := h1
+  have hone : (0 : K) < 1 - hh := by
+    have hc : (0 : K) < 1 - 0.2090604 := by norm_num
+    linarith only [hhhi, hc]
+  have hinv : (1 - hh)⁻¹ ≤ 1.2643192 := by
+    rw [inv_le_comm₀ hone (by norm_num)]
+    have hc : (1.2643192 : K)⁻¹ ≤ 1 - 0.2090604 := by norm_num
+    linarith only [hhhi, hc]
+  have hlw : (-0.2643192 : K) ≤ L (1 - hh) := by
+    have hlog := log_ge_one_sub_inv hL hone
+    have hc : (-0.2643192 : K) ≤ 1 - 1.2643192 := by norm_num
+    linarith only [hlog, hinv, hc]
+  have hlwn : L (1 - hh) ≤ 0 :=
+    hL.nonpos_of_le_one hone (by
+      have hc : (1 : K) - 0.2090601 ≤ 1 := by norm_num
+      linarith only [hhlo, hc])
+  have hwrithe : (-0.0002644 : K) ≤ -(t - 1 / 2) * L (1 - hh) := by
+    have hsub_hi : 1 / 2 - t ≤ 0.001 := by
+      have hc : (1 : K) / 2 - 0.499 = 0.001 := by norm_num
+      linarith only [htlo, hc]
+    have hmul : (1 / 2 - t) * (-L (1 - hh)) ≤ 0.001 * 0.2643192 :=
+      mul_le_mul hsub_hi (by linarith only [hlw]) (by linarith only [hlwn]) (by norm_num)
+    have hc2 : (0.001 : K) * 0.2643192 ≤ 0.0002644 := by norm_num
+    have hrew : (1 / 2 - t) * (-L (1 - hh)) = (t - 1 / 2) * L (1 - hh) := by ring
+    linarith only [hmul, hc2, hrew]
+  have hbond : (0.6761480 : K) ≤
+      -L (z - hh * t) - (t - 1 / 2) * L (1 - hh) := by
+    have hc : (0.6761480 : K) ≤ 0.6764127 - 0.0002644 := by norm_num
+    linarith only [hneg, hwrithe, hc]
+  have hprod : (4.185980 : K) * 0.6761480 ≤
+      E * (-L (z - hh * t) - (t - 1 / 2) * L (1 - hh)) :=
+    mul_le_mul hE hbond (by norm_num) (le_trans (by norm_num : (0 : K) ≤ 4.185980) hE)
+  have hB_hi : 1.25 * B < (4.185980 : K) * 0.6761480 := by
+    have hc : (1.25 : K) * 2.2245666 < 4.185980 * 0.6761480 := by norm_num
+    have hBm : (1.25 : K) * B ≤ 1.25 * 2.2245666 :=
+      mul_le_mul_of_nonneg_left hB (by norm_num)
+    exact lt_of_le_of_lt hBm hc
+  exact lt_of_lt_of_le hB_hi hprod
 
-/-- **The two-body Markov-trace kernel over-binds the deuteron by more than
-25 %.**
-
-Stated at the canonical proton pin `q₀ ∈ [1.1099785, 1.1099786]` and CODATA
-`mₑ ∈ [0.5109989, 0.5109990]`, for any near-balanced colour weight.  The
-measured value is `+27.34 %`; `1.25` is the margin that survives the rational
-bounding chain above. -/
-theorem deuteron_overbinds {me q t B : ℝ}
-    (hzlo : (0.6126879 : ℝ) ≤ zD q) (hzhi : zD q ≤ 0.6126881)
-    (hhlo : (0.2090601 : ℝ) ≤ hq q) (hhhi : hq q ≤ 0.2090604)
-    (hE : (4.185980 : ℝ) ≤ E0 me q)
-    (htlo : (0.499 : ℝ) ≤ t) (hthi : t ≤ 1 / 2)
+/-- **The two-body Markov-trace kernel over-binds the deuteron by more than 25 %.** -/
+theorem deuteron_overbinds {L : K → K} (hL : IsLogCut L)
+    (hlog2 : (0.6931471803 : K) < L 2) {me q t B : K}
+    (hzlo : (0.6126879 : K) ≤ zD q) (hzhi : zD q ≤ 0.6126881)
+    (hhlo : (0.2090601 : K) ≤ hq q) (hhhi : hq q ≤ 0.2090604)
+    (hE : (4.185980 : K) ≤ E0 me q)
+    (htlo : (0.499 : K) ≤ t) (hthi : t ≤ 1 / 2)
     (hB : B ≤ 2.2245666) :
-    1.25 * B < BSymDeuteron me q t := by
+    1.25 * B < BSymDeuteron L me q t := by
   unfold BSymDeuteron bondL interfaceFactor
-  exact overshoot_core hzlo hzhi hhlo hhhi hE htlo hthi hB
+  exact overshoot_core hL hlog2 hzlo hzhi hhlo hhhi hE htlo hthi hB
 
 /-! ## §6. The weight the deuteron would demand -/
 
 /-- **Any colour weight reproducing a deuteron binding of at most `2.4 MeV`
-lies at or below `0.4`.**
-
-Contrapositive of the same bounding chain evaluated at `t = 0.4`, where the
-bond energy is already `≥ 2.547 MeV`.  Since `B_AME(²H) = 2.2246 < 2.4`, the
-experimental deuteron is reachable in this family only at `t ≤ 0.4` — a
-departure of at least `0.0996` from the bar-symmetric weight `½`. -/
-theorem required_weight_far_from_balanced {me q t : ℝ}
-    (hzlo : (0.6126879 : ℝ) ≤ zD q) (hzhi : zD q ≤ 0.6126881)
-    (hhlo : (0.2090601 : ℝ) ≤ hq q) (hhhi : hq q ≤ 0.2090604)
-    (hE : (4.185980 : ℝ) ≤ E0 me q)
+lies at or below `0.4`.** -/
+theorem required_weight_far_from_balanced {L : K → K} (hL : IsLogCut L)
+    (hlog2 : (0.6931471803 : K) < L 2) {me q t : K}
+    (hzlo : (0.6126879 : K) ≤ zD q) (hzhi : zD q ≤ 0.6126881)
+    (hhlo : (0.2090601 : K) ≤ hq q) (hhhi : hq q ≤ 0.2090604)
+    (hE : (4.185980 : K) ≤ E0 me q)
     (hthi : t ≤ 1 / 2)
-    (hbind : BSymDeuteron me q t ≤ 2.4) :
+    (hbind : BSymDeuteron L me q t ≤ 2.4) :
     t ≤ 0.4 := by
   by_contra hcon
   push_neg at hcon
   set hh := hq q with hhdef
   set z := zD q with hzdef
   set E := E0 me q with hEdef
-  have hht : (0.2090601 : ℝ) * 0.4 ≤ hh * t :=
-    mul_le_mul hhlo (le_of_lt hcon) (by norm_num) (by linarith)
+  have hht : (0.2090601 : K) * 0.4 ≤ hh * t :=
+    mul_le_mul hhlo (le_of_lt hcon) (by norm_num) (le_trans (by norm_num : (0 : K) ≤ 0.2090601) hhlo)
   have hht' : hh * t ≤ 0.2090604 * (1 / 2) :=
-    mul_le_mul hhhi hthi (by linarith) (by norm_num)
-  have hfhi : z - hh * t ≤ 0.5290641 := by nlinarith
-  have hfpos : (0 : ℝ) < z - hh * t := by nlinarith
-  have h1 : Real.log 2 + 1 - 2 * (z - hh * t) ≤ -Real.log (z - hh * t) :=
-    neg_log_lower hfpos
-  have h2 : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
-  have hneg : (0.6350190 : ℝ) ≤ -Real.log (z - hh * t) := by linarith
-  have hone : (0 : ℝ) < 1 - hh := by linarith
-  have hipos : 0 < (1 - hh)⁻¹ := inv_pos.mpr hone
-  have hcan : (1 - hh) * (1 - hh)⁻¹ = 1 := mul_inv_cancel₀ (ne_of_gt hone)
-  have hinv : (1 - hh)⁻¹ ≤ 1.2643191 := by nlinarith
-  have hlw : (-0.2643191 : ℝ) ≤ Real.log (1 - hh) := by
-    have hlog := Real.log_le_sub_one_of_pos hipos
-    rw [Real.log_inv] at hlog
-    linarith
-  have hlwn : Real.log (1 - hh) ≤ 0 := Real.log_nonpos (by linarith) (by linarith)
-  have hwrithe : (-0.0264320 : ℝ) ≤ -(t - 1 / 2) * Real.log (1 - hh) := by
-    nlinarith
-  have hbond : (0.6085870 : ℝ) ≤
-      -Real.log (z - hh * t) - (t - 1 / 2) * Real.log (1 - hh) := by linarith
-  have hprod : (4.185980 : ℝ) * 0.6085870 ≤
-      E * (-Real.log (z - hh * t) - (t - 1 / 2) * Real.log (1 - hh)) :=
-    mul_le_mul hE hbond (by norm_num) (by linarith)
+    mul_le_mul hhhi hthi (le_trans (by norm_num : (0 : K) ≤ 0.4) (le_of_lt hcon))
+      (le_trans (by norm_num : (0 : K) ≤ 0.2090601) hhlo |>.trans hhhi |>.trans le_rfl)
+  have hfhi : z - hh * t ≤ 0.5290641 := by
+    have hc : (0.6126881 : K) - 0.2090601 * 0.4 ≤ 0.5290641 := by norm_num
+    linarith only [hzhi, hht, hc]
+  have hflo : (0.5081577 : K) ≤ z - hh * t := by
+    have hc : (0.5081577 : K) ≤ 0.6126879 - 0.2090604 * (1 / 2) := by norm_num
+    linarith only [hzlo, hht', hc]
+  have hfpos : (0 : K) < z - hh * t := lt_of_lt_of_le (by norm_num) hflo
+  have h1 : L 2 + 1 - 2 * (z - hh * t) ≤ -L (z - hh * t) :=
+    neg_log_lower hL hfpos
+  have hneg : (0.6350189 : K) ≤ -L (z - hh * t) := by
+    have h2f : 2 * (z - hh * t) ≤ 2 * 0.5290641 :=
+      mul_le_mul_of_nonneg_left hfhi (by norm_num)
+    calc (0.6350189 : K)
+        ≤ 0.6931471803 + 1 - 2 * 0.5290641 := by norm_num
+      _ ≤ L 2 + 1 - 2 * (z - hh * t) := sub_le_sub (add_le_add_right hlog2.le 1) h2f
+      _ ≤ -L (z - hh * t) := h1
+  have hone : (0 : K) < 1 - hh := by
+    have hc : (0 : K) < 1 - 0.2090604 := by norm_num
+    linarith only [hhhi, hc]
+  have hinv : (1 - hh)⁻¹ ≤ 1.2643192 := by
+    rw [inv_le_comm₀ hone (by norm_num)]
+    have hc : (1.2643192 : K)⁻¹ ≤ 1 - 0.2090604 := by norm_num
+    linarith only [hhhi, hc]
+  have hlw : (-0.2643192 : K) ≤ L (1 - hh) := by
+    have hlog := log_ge_one_sub_inv hL hone
+    have hc : (-0.2643192 : K) ≤ 1 - 1.2643192 := by norm_num
+    linarith only [hlog, hinv, hc]
+  have hlwn : L (1 - hh) ≤ 0 :=
+    hL.nonpos_of_le_one hone (by
+      have hc : (1 : K) - 0.2090601 ≤ 1 := by norm_num
+      linarith only [hhlo, hc])
+  have hwrithe : (-0.0264320 : K) ≤ -(t - 1 / 2) * L (1 - hh) := by
+    have hsub_hi : 1 / 2 - t ≤ 0.1 := by
+      have hc : (1 : K) / 2 - 0.4 = 0.1 := by norm_num
+      linarith only [hcon, hc]
+    have hmul : (1 / 2 - t) * (-L (1 - hh)) ≤ 0.1 * 0.2643192 :=
+      mul_le_mul hsub_hi (by linarith only [hlw]) (by linarith only [hlwn]) (by norm_num)
+    have hc2 : (0.1 : K) * 0.2643192 ≤ 0.0264320 := by norm_num
+    have hrew : (1 / 2 - t) * (-L (1 - hh)) = (t - 1 / 2) * L (1 - hh) := by ring
+    linarith only [hmul, hc2, hrew]
+  have hbond : (0.6085860 : K) ≤
+      -L (z - hh * t) - (t - 1 / 2) * L (1 - hh) := by
+    have hc : (0.6085860 : K) ≤ 0.6350189 - 0.0264320 := by norm_num
+    linarith only [hneg, hwrithe, hc]
+  have hprod : (4.185980 : K) * 0.6085860 ≤
+      E * (-L (z - hh * t) - (t - 1 / 2) * L (1 - hh)) :=
+    mul_le_mul hE hbond (by norm_num) (le_trans (by norm_num : (0 : K) ≤ 4.185980) hE)
   unfold BSymDeuteron bondL interfaceFactor at hbind
   rw [← hhdef, ← hzdef, ← hEdef] at hbind
-  nlinarith
+  have hc_end : (2.4 : K) < 4.185980 * 0.6085860 := by norm_num
+  linarith only [hbind, hprod, hc_end]
 
-/-! ## §7. The derived colour weight is not the demanded one -/
+/-! ## §7. Purely rational derived colour weight bounds over any ordered field `K` -/
 
-/-- The derived weight `t = ½ − δ(q)/4` is near-balanced: on the proton-pin
-interval `δ(q)/4 < 3.45 × 10⁻⁴`, so `t ≥ 0.4996`. -/
-theorem flavorDelta_small {q : ℝ}
-    (hq1 : (1.1099785 : ℝ) ≤ q) (hq2 : q ≤ 1.1099786) :
+/-- The derived weight `t = ½ − δ(q)/4` is near-balanced over every ordered field `K`:
+on the proton-pin interval `0 ≤ δ(q) ≤ 0.001377`. -/
+theorem flavorDelta_small {q : K}
+    (hq1 : (1.1099785 : K) ≤ q) (hq2 : q ≤ 1.1099786) :
     0 ≤ flavorDelta q ∧ flavorDelta q ≤ 0.001377 := by
-  have hq0 : (0 : ℝ) ≤ q := by linarith
-  have hq4pos : (0 : ℝ) < q ^ 4 := by positivity
+  have hq0 : (0 : K) < q := lt_of_lt_of_le (by norm_num) hq1
+  have hq4pos : (0 : K) < q ^ 4 := pow_pos hq0 4
   have hq4hi : q ^ 4 ≤ 1.5180 := by
-    calc q ^ 4 ≤ (1.1099786 : ℝ) ^ 4 := by gcongr
+    calc q ^ 4 ≤ (1.1099786 : K) ^ 4 := pow_le_pow_left₀ hq0.le hq2 4
       _ ≤ 1.5180 := by norm_num
-  have hipos : 0 < (q ^ 4)⁻¹ := inv_pos.mpr hq4pos
-  have hcan : q ^ 4 * (q ^ 4)⁻¹ = 1 := mul_inv_cancel₀ (ne_of_gt hq4pos)
-  have hinvlo : (0.6587 : ℝ) ≤ (q ^ 4)⁻¹ := by nlinarith
-  have hq4lo : (1 : ℝ) ≤ q ^ 4 := one_le_pow₀ (by linarith)
-  have hinvhi : (q ^ 4)⁻¹ ≤ 1 := by nlinarith
-  have hsq : (q - 1) ^ 2 ≤ 0.01209530 := by nlinarith
-  have hsq0 : (0 : ℝ) ≤ (q - 1) ^ 2 := sq_nonneg _
+  have hinvlo : (0.6587 : K) ≤ (q ^ 4)⁻¹ := by
+    rw [le_inv_comm₀ (by norm_num) hq4pos]
+    exact le_trans hq4hi (by norm_num)
+  have hq4lo : (1 : K) ≤ q ^ 4 := one_le_pow₀ (le_trans (by norm_num) hq1)
+  have hinvhi : (q ^ 4)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hq4lo
+  have hsub_nn : (0 : K) ≤ 1 - (q ^ 4)⁻¹ := sub_nonneg.mpr hinvhi
+  have hsub_hi : 1 - (q ^ 4)⁻¹ ≤ 1 - 0.6587 := sub_le_sub_left hinvlo 1
+  have hsq : (q - 1) ^ 2 ≤ 0.01209530 := by
+    have hq_sub_nn : (0 : K) ≤ q - 1 := by
+      have hc : (0 : K) ≤ 1.1099785 - 1 := by norm_num
+      linarith only [hq1, hc]
+    have hq_sub_hi : q - 1 ≤ 0.1099786 := by
+      have hc : (1.1099786 : K) - 1 = 0.1099786 := by norm_num
+      linarith only [hq2, hc]
+    calc (q - 1) ^ 2 ≤ (0.1099786 : K) ^ 2 := pow_le_pow_left₀ hq_sub_nn hq_sub_hi 2
+      _ ≤ 0.01209530 := by norm_num
+  have hsq0 : (0 : K) ≤ (q - 1) ^ 2 := sq_nonneg _
   constructor
-  · unfold flavorDelta; nlinarith
-  · unfold flavorDelta; nlinarith
+  · unfold flavorDelta
+    positivity
+  · unfold flavorDelta
+    have hprod_sq : (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) ≤ 0.01209530 * (1 - 0.6587) :=
+      mul_le_mul hsq hsub_hi hsub_nn (by norm_num)
+    calc (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
+        ≤ 0.01209530 * (1 - 0.6587) / 3 := div_le_div_of_nonneg_right hprod_sq (by norm_num)
+      _ ≤ 0.001377 := by norm_num
 
-/-- **The derived colour weight is bar-balanced to one part in a thousand.**
-
-`t = ½ − δ(q)/4 ∈ [0.4996, ½]` on the proton-pin interval: the
-`bring_color_weighted` convention displaces the p–n interface from the
-bar-symmetric superposition by less than `3.5 × 10⁻⁴`. -/
-theorem derived_weight_near_balanced {q : ℝ}
-    (hq1 : (1.1099785 : ℝ) ≤ q) (hq2 : q ≤ 1.1099786) :
-    (0.4996 : ℝ) ≤ tDerived q ∧ tDerived q ≤ 1 / 2 := by
+/-- **The derived colour weight is bar-balanced to one part in a thousand** over every
+ordered field `K`: `t = ½ − δ(q)/4 ∈ [0.4996, ½]` on `[1.1099785, 1.1099786]`. -/
+theorem derived_weight_near_balanced {q : K}
+    (hq1 : (1.1099785 : K) ≤ q) (hq2 : q ≤ 1.1099786) :
+    (0.4996 : K) ≤ tDerived q ∧ tDerived q ≤ 1 / 2 := by
   obtain ⟨hd0, hdhi⟩ := flavorDelta_small hq1 hq2
   constructor
-  · unfold tDerived; linarith
-  · unfold tDerived; linarith
+  · unfold tDerived
+    have h4 : flavorDelta q / 4 ≤ 0.001377 / 4 := div_le_div_of_nonneg_right hdhi (by norm_num)
+    calc (0.4996 : K) ≤ 1 / 2 - 0.001377 / 4 := by norm_num
+      _ ≤ 1 / 2 - flavorDelta q / 4 := sub_le_sub_left h4 (1 / 2)
+  · unfold tDerived
+    have h4 : (0 : K) ≤ flavorDelta q / 4 := div_nonneg hd0 (by norm_num)
+    linarith only [h4]
 
-/-- **The flavour split cannot rescue the deuteron.**
-
-The derived colour weight sits within `δ/4 < 3.5 × 10⁻⁴` of the bar-symmetric
-value `½`; any weight reproducing a deuteron binding of at most `2.4 MeV` lies
-at or below `0.4`, i.e. at least `0.0996` below balance.  The departure the
-deuteron demands therefore exceeds `250 ×` the entire derived flavour split.
-
-This is the sharp form of the negative.  The p–n colour weighting is a
-`10⁻³`-scale structure and the deuteron gap is a `10⁻¹`-scale one, so no
-refinement of `δ` — subleading corrections included — reaches it. -/
-theorem no_flavour_split_rescue {me q t : ℝ}
-    (hq1 : (1.1099785 : ℝ) ≤ q) (hq2 : q ≤ 1.1099786)
-    (hzlo : (0.6126879 : ℝ) ≤ zD q) (hzhi : zD q ≤ 0.6126881)
-    (hhlo : (0.2090601 : ℝ) ≤ hq q) (hhhi : hq q ≤ 0.2090604)
-    (hE : (4.185980 : ℝ) ≤ E0 me q)
+/-- **The flavour split cannot rescue the deuteron.** -/
+theorem no_flavour_split_rescue {L : K → K} (hL : IsLogCut L)
+    (hlog2 : (0.6931471803 : K) < L 2) {me q t : K}
+    (hq1 : (1.1099785 : K) ≤ q) (hq2 : q ≤ 1.1099786)
+    (hzlo : (0.6126879 : K) ≤ zD q) (hzhi : zD q ≤ 0.6126881)
+    (hhlo : (0.2090601 : K) ≤ hq q) (hhhi : hq q ≤ 0.2090604)
+    (hE : (4.185980 : K) ≤ E0 me q)
     (hthi : t ≤ 1 / 2)
-    (hbind : BSymDeuteron me q t ≤ 2.4) :
+    (hbind : BSymDeuteron L me q t ≤ 2.4) :
     250 * (flavorDelta q / 4) < tDerived q - t := by
   have hle : t ≤ 0.4 :=
-    required_weight_far_from_balanced hzlo hzhi hhlo hhhi hE hthi hbind
+    required_weight_far_from_balanced hL hlog2 hzlo hzhi hhlo hhhi hE hthi hbind
   have hd := (derived_weight_near_balanced hq1 hq2).1
   have hdhi := (flavorDelta_small hq1 hq2).2
-  linarith
+  have h250 : 250 * (flavorDelta q / 4) ≤ 250 * (0.001377 / 4) := by
+    have h4 : flavorDelta q / 4 ≤ 0.001377 / 4 := div_le_div_of_nonneg_right hdhi (by norm_num)
+    exact mul_le_mul_of_nonneg_left h4 (by norm_num)
+  have hc : (250 : K) * (0.001377 / 4) < 0.4996 - 0.4 := by norm_num
+  have hgap : (0.4996 : K) - 0.4 ≤ tDerived q - t := sub_le_sub hd hle
+  exact lt_of_le_of_lt h250 (lt_of_lt_of_le hc hgap)
+
+end OrderedFieldKernel
 
 end QOU.MassTheory.DeuteronKernel

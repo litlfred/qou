@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pasol-popa2013",
+  "type": "article-journal",
+  "title": "Modular forms and period polynomials",
+  "author": [
+    {
+      "family": "Paşol",
+      "given": "Vicenţiu"
+    },
+    {
+      "family": "Popa",
+      "given": "Alexandru A."
+    }
+  ],
+  "container-title": "Proceedings of the London Mathematical Society",
+  "volume": "107",
+  "issue": "4",
+  "page": "713-743",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1202.5802"
+}

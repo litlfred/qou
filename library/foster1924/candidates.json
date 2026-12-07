@@ -1,0 +1,52 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "foster1924",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "3b2592155aa65ca9911c33b26356ea486ab75aa5f748459236c7c9f07cf2a4e7",
+  "file": "bstj3-2-259.pdf"
+ },
+ "provenance": {
+  "title": "A reactance theorem",
+  "authors": "Ronald M. Foster",
+  "arxiv": null,
+  "doi": "10.1002/j.1538-7305.1924.tb01358.x"
+ },
+ "disposition": "fair-use directly cited results \u2014 full PDF stored in litlfred/qou-private",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "theorem": 1
+  },
+  "formalization_candidates": 1
+ },
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1",
+   "name": "Foster's Reactance Theorem (interlaced resonance poles/zeros and dX/domega > 0)",
+   "statement": "The driving-point impedance of any finite lossless network of inductances and capacitances is purely reactive Z = i X(omega) with rational X(omega) having simple, strictly alternating zeros and poles along omega >= 0 and strict positive slope dX/domega > 0 at every non-singular frequency.",
+   "section_file": null,
+   "section_title": "Foster's Reactance Theorem (interlaced resonance poles/zeros and dX/domega > 0)",
+   "pages": "259-261",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Diagonalizes the kinetic (magnetic inductance) and potential (capacitive) quadratic forms into normal coordinates, expressing Z^{-1} or Z as a positive-residue partial fraction expansion whose derivative w.r.t. omega is a positive sum of squares.",
+   "formalization_candidate": true,
+   "formalization_note": "Directly cited fair-use result; cropped PDF snapshot around this theorem is stored at folio/bib-qa-images/foster1924.png.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "thm-cited-01",
+   "block_iri": "library/foster1924/blocks/thm-cited-01",
+   "claim_id": "foster1924#theorem:1",
+   "lean_status": "formalized",
+   "lean_decls": [
+    "ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty"
+   ],
+   "needs_lean_proof": false
+  }
+ ]
+}

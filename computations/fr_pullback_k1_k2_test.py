@@ -25,8 +25,12 @@ via hyperbolic volume.
   Ref: PR #819 Phase 5d.5 — torus-knot candidates
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+import functools
 import json
 import sys
 from pathlib import Path
@@ -40,9 +44,9 @@ import pyhecke_native  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import M_E_MEV, AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
-from mass_at_3A_proper import dim_q, qfac  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
+from hecke.hecke_characters import dim_q, qfac  # noqa: E402
+from q_parameter import Q_MP as Q0, Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.constants import Q_MP as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
 
 
 B_AME = {
@@ -67,9 +71,9 @@ ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
 CANDIDATE_KNOTS_CONWAY = {
     "unknot": ((), 0.0),
     "3_1":    ((1, 1, 1), 0.0),                # (2,3)-torus = electron
-    "4_1":    ((1, -2, 1, -2), 2.0298832),     # figure-eight
+    "4_1":    ((1, -2, 1, -2), _NI.VOL_4_1_7DP),     # figure-eight
     "5_1":    ((1, 1, 1, 1, 1), 0.0),          # (2,5)-torus = muon
-    "5_2":    ((1, 1, 1, -2, 1, -2), 2.8281220),
+    "5_2":    ((1, 1, 1, -2, 1, -2), _NI.VOL_THREE_TWIST_7DP),
     "6_1":    ((1, 1, -2, 1, -2, -2), 3.1639633),
     "7_1":    ((1, 1, 1, 1, 1, 1, 1), 0.0),    # (2,7)-torus = tau
 }
@@ -106,17 +110,31 @@ def alpha_k(k: int) -> mp.mpf:
     return M_E_MEV * 8 * G
 
 
-def chi_lambda_braid_via_rust(shape, braid_word_signed, q_f64: float) -> float:
-    """Compute χ^λ(β) at q (f64) via pyhecke_native."""
-    word = [(int(s), int(g)) for (s, g) in braid_word_signed]
-    return pyhecke_native.chi_lambda_braid(list(shape), word, float(q_f64))
+@functools.lru_cache(maxsize=None)
+def _chi_lambda_braid_mpfr_cached(
+    shape: tuple[int, ...],
+    word_tuple: tuple[tuple[int, int], ...],
+    dps: int,
+) -> str:
+    word = [(int(s), int(g)) for (s, g) in word_tuple]
+    return pyhecke_native.chi_lambda_braid_mpfr(
+        list(shape), word, Q_50_DIGIT_STR, dps
+    )
+
+
+def chi_lambda_braid_via_rust(shape, braid_word_signed) -> mp.mpf:
+    """Compute χ^λ(β) at q₀ via `pyhecke_native.chi_lambda_braid_mpfr`."""
+    dps = max(50, mp.mp.dps)
+    s_str = _chi_lambda_braid_mpfr_cached(
+        tuple(shape), tuple((int(s), int(g)) for (s, g) in braid_word_signed), dps
+    )
+    return mp.mpf(s_str)
 
 
 def fr_pullback_weights_per_depth(
     by_partition: list,
     n_strands: int,
     K_per_depth: dict,
-    q_f64: float,
 ) -> tuple[dict, dict]:
     """Compute per-partition weights with FR pullback at the depths
     specified by `K_per_depth` (a mapping {k: knot_word}).
@@ -143,11 +161,12 @@ def fr_pullback_weights_per_depth(
         shape = tuple(p["partition"])
         depth = len(shape) - 1
         dq = dim_q(shape, Q0_PROTON)
+        dq_sq = dq * dq
         if depth not in K_per_depth:
-            weights[shape] = mp.mpf(str(dq * dq)) / qfact
+            weights[shape] = dq_sq / qfact
             continue
         knot_word = K_per_depth[depth]
-        s_uniform_per_depth[depth] += mp.mpf(str(dq * dq)) / qfact
+        s_uniform_per_depth[depth] += dq_sq / qfact
         if not knot_word:
             # unknot baseline: set χ^λ = 1 constant so that the FR
             # pullback weight reduces to uniform Plancherel.  With
@@ -157,15 +176,15 @@ def fr_pullback_weights_per_depth(
             # #831 Copilot review (the previous chi_K = dq made
             # weights proportional to dim_q^3, not the uniform
             # Plancherel claim in this comment).
-            chi_K = 1.0
+            chi_K = mp.mpf(1)
         else:
             try:
-                chi_K = chi_lambda_braid_via_rust(list(shape), knot_word, q_f64)
+                chi_K = chi_lambda_braid_via_rust(list(shape), knot_word)
             except (ValueError, RuntimeError, OverflowError) as exc:
-                chi_K = 0.0
+                chi_K = mp.mpf(0)
                 errors[shape] = f"{type(exc).__name__}: {exc}"
         chi_per_depth[depth][shape] = chi_K
-        z_norm_per_depth[depth] += mp.mpf(str(dq * dq)) * mp.fabs(chi_K)
+        z_norm_per_depth[depth] += dq_sq * mp.fabs(chi_K)
 
     # Apply normalization per depth.
     for k in K_per_depth:
@@ -174,13 +193,12 @@ def fr_pullback_weights_per_depth(
         if z < eps:
             for shape in chi_per_depth[k]:
                 dq = dim_q(shape, Q0_PROTON)
-                weights[shape] = mp.mpf(str(dq * dq)) / qfact
+                weights[shape] = (dq * dq) / qfact
         else:
             scale = s / z
             for shape, chi_K in chi_per_depth[k].items():
                 dq = dim_q(shape, Q0_PROTON)
-                weights[shape] = (mp.mpf(str(dq * dq)) * mp.fabs(chi_K)
-                                   * scale)
+                weights[shape] = (dq * dq) * mp.fabs(chi_K) * scale
     return weights, errors
 
 
@@ -213,12 +231,11 @@ def compute_B_with_K(atom: str, K_per_depth: dict) -> dict:
     w = json.loads(w_path.read_text())
     atom_data = w["data"]["atom"]
     free_data = w["data"]["free"]
-    q_f64 = float(Q0)
 
     w_atom, _ = fr_pullback_weights_per_depth(
-        atom_data["by_partition"], n_strands, K_per_depth, q_f64)
+        atom_data["by_partition"], n_strands, K_per_depth)
     w_free, _ = fr_pullback_weights_per_depth(
-        free_data["by_partition"], n_strands, K_per_depth, q_f64)
+        free_data["by_partition"], n_strands, K_per_depth)
 
     B_dim = mp.mpf(0)
     per_depth_contrib: dict = {}
@@ -240,15 +257,17 @@ def compute_B_with_K(atom: str, K_per_depth: dict) -> dict:
     # MeV.  Do NOT multiply by M_E_MEV again — see #831 Copilot review.
     B_MeV = B_dim
     B_ame = B_AME[atom]
+    ratio_mp = B_MeV / B_ame
     return {
         "B_MeV": fmt(B_MeV), "B_AME_MeV": fmt(B_ame),
-        "ratio_pred_over_AME": float(B_MeV / B_ame),
+        "ratio_pred_over_AME": fmt(ratio_mp),
+        "_ratio_mp": ratio_mp,
         "per_depth_contrib": per_depth_contrib,
     }
 
 
 def main() -> int:
-    set_compute_dps(30)
+    set_compute_dps()
     builder = WitnessBuilder("fr-pullback-k1-k2")
     builder.set_description(
         "Phase 5f: FR-pullback variance test at k=1 and k=2, "
@@ -260,10 +279,10 @@ def main() -> int:
         "variance across D / T / ³He / ⁴He."
     )
     builder.set_content_block("conj:depth-stratified-frobenius-reciprocity")
-    builder.add_parameter("q_0", str(Q0))
+    builder.add_parameter("q_0", Q_50_DIGIT_STR)
     builder.add_parameter("K_3_star_fixed", "4_1")
 
-    print(f"  q_0 = {Q0}")
+    print(f"  q_0 = {Q_50_DIGIT_STR}")
     print(f"  K_3* fixed = 4_1 (per PR #826 empirical resolution)\n")
 
     # Baseline: K_3* = 4_1 only (matches #826's best result).
@@ -272,18 +291,19 @@ def main() -> int:
 
     print("=== Baseline (FR at k=3 only, K_3* = 4_1) ===")
     baseline_per_atom = {}
-    baseline_ratios = []
+    baseline_ratios: list[mp.mpf] = []
     for atom in ("D", "T", "3He", "4He"):
         r = compute_B_with_K(atom, baseline_K)
         if "deferred" not in r:
+            rmp = r.pop("_ratio_mp")
             baseline_per_atom[atom] = r
-            baseline_ratios.append(r["ratio_pred_over_AME"])
-            print(f"    {atom}: ratio = {r['ratio_pred_over_AME']:.6f}")
+            baseline_ratios.append(rmp)
+            print(f"    {atom}: ratio = {mp.nstr(rmp, 7)}")
     baseline_var = max(baseline_ratios) / min(baseline_ratios) if baseline_ratios else None
-    print(f"    baseline variance (K_3* = 4_1 only): {baseline_var:.4f}×\n")
+    print(f"    baseline variance (K_3* = 4_1 only): {mp.nstr(baseline_var, 5)}×\n")
     builder.add_data("baseline_K_3_only", {
         "per_atom": baseline_per_atom,
-        "variance_max_min": baseline_var,
+        "variance_max_min": fmt(baseline_var) if baseline_var is not None else None,
     })
 
     # Sweep (K_1*, K_2*) candidate pairs with K_3* = 4_1.
@@ -302,91 +322,101 @@ def main() -> int:
                 3: K_3,
             }
             per_atom = {}
-            ratios = []
+            ratios: list[mp.mpf] = []
             for atom in ("D", "T", "3He", "4He"):
                 r = compute_B_with_K(atom, K_per_depth)
                 if "deferred" not in r:
+                    rmp = r.pop("_ratio_mp")
                     per_atom[atom] = r
-                    ratios.append(r["ratio_pred_over_AME"])
+                    ratios.append(rmp)
             if len(ratios) >= 2:
                 pos = [x for x in ratios if x > 0]
-                var = max(pos) / min(pos) if len(pos) >= 2 else float("inf")
+                var = max(pos) / min(pos) if len(pos) >= 2 else mp.inf
             else:
-                var = float("inf")
+                var = mp.inf
             results.append({
                 "K_1_star": K1_name, "K_2_star": K2_name, "K_3_star": "4_1",
-                "variance_max_min": var, "per_atom": per_atom,
+                "_var_mp": var,
+                "variance_max_min": fmt(var) if mp.isfinite(var) else "inf",
+                "per_atom": per_atom,
             })
 
-    results.sort(key=lambda r: r["variance_max_min"]
-                 if r["variance_max_min"] != float("inf") else 1e9)
+    results.sort(key=lambda r: r["_var_mp"] if mp.isfinite(r["_var_mp"]) else mp.mpf("1e9"))
+
+    print(f"\n  {'K_1*':<8} {'K_2*':<8} {'variance':>10}  vs baseline ({mp.nstr(baseline_var, 4)}×)")
+    for r in results[:10]:
+        v = r["_var_mp"]
+        v_str = mp.nstr(v, 5) if mp.isfinite(v) else "INF"
+        delta = ((baseline_var - v) / baseline_var * 100) if mp.isfinite(v) else None
+        delta_str = f"({mp.nstr(delta, 3)}%)" if delta is not None else ""
+        print(f"  {r['K_1_star']:<8} {r['K_2_star']:<8} {v_str:>10}  {delta_str}")
+
+    best = results[0]
+    best_var_mp = best["_var_mp"]
+    for r in results:
+        r.pop("_var_mp", None)
+
     builder.add_data("k1_k2_grid_results_top_15",
                      [{k: v for k, v in r.items() if k != "per_atom"}
                       for r in results[:15]])
     # Keep full data for the top 5 only (size budget).
     builder.add_data("top_5_full", results[:5])
 
-    print(f"\n  {'K_1*':<8} {'K_2*':<8} {'variance':>10}  vs baseline ({baseline_var:.3f}×)")
-    for r in results[:10]:
-        v = r["variance_max_min"]
-        v_str = f"{v:.4f}" if v != float("inf") else "INF"
-        delta = ((baseline_var - v) / baseline_var * 100) if v != float("inf") else None
-        delta_str = f"({delta:+.1f}%)" if delta is not None else ""
-        print(f"  {r['K_1_star']:<8} {r['K_2_star']:<8} {v_str:>10}  {delta_str}")
-
-    best = results[0]
     print(f"\n  BEST: K_1* = {best['K_1_star']}, K_2* = {best['K_2_star']}, "
-          f"K_3* = 4_1; variance = {best['variance_max_min']:.4f}×")
+          f"K_3* = 4_1; variance = {mp.nstr(best_var_mp, 5)}×")
+    improvement_pct_mp = (
+        ((baseline_var - best_var_mp) / baseline_var * 100)
+        if mp.isfinite(best_var_mp) else None
+    )
     builder.add_data("best", {
         "K_1_star": best["K_1_star"], "K_2_star": best["K_2_star"],
         "K_3_star": "4_1",
         "variance_max_min": best["variance_max_min"],
         "improvement_over_baseline_pct":
-            ((baseline_var - best["variance_max_min"]) / baseline_var * 100)
-            if best["variance_max_min"] != float("inf") else None,
+            fmt(improvement_pct_mp) if improvement_pct_mp is not None else None,
     })
 
     builder.add_assertion(
         "best_variance_below_two_x",
-        computed=float(best["variance_max_min"]),
-        expected=0.0,
-        tolerance=2.0,
+        computed=fmt(best_var_mp),
+        expected="0.0",
+        tolerance="2.0",
         unit="variance",
         source=(
             f"FR pullback grid scan finds best (K_1*, K_2*) pair at "
-            f"variance {best['variance_max_min']:.4f}×, well below the "
+            f"variance {mp.nstr(best_var_mp, 5)}×, well below the "
             f"structural 2× ceiling. K_3* = 4_1 baseline is "
-            f"{baseline_var:.4f}× (matches PR #826)."
+            f"{mp.nstr(baseline_var, 5)}× (matches PR #826)."
         ),
     )
     # Cross-validation: this script's K_3* = 4_1 baseline should match
     # PR #826's reported 1.551× to within numerical noise.
     builder.add_assertion(
         "baseline_matches_PR_826",
-        computed=float(baseline_var),
-        expected=1.551,
-        tolerance=0.005,  # 0.3% absolute
+        computed=fmt(baseline_var),
+        expected="1.551",
+        tolerance="0.005",  # 0.3% absolute
         unit="variance",
         source=(
             f"K_3* = 4_1 baseline (FR at k=3 only) computed here: "
-            f"{baseline_var:.4f}×; PR #826 reported 1.551×. "
+            f"{mp.nstr(baseline_var, 5)}×; PR #826 reported 1.551×. "
             f"Cross-validates the FR-pullback formula implementation."
         ),
     )
     # Marginal-improvement assertion: phase 5f best should be at least
     # the k=3-only baseline (no regression).
-    improvement_pct = ((baseline_var - best["variance_max_min"])
-                        / baseline_var * 100) if best["variance_max_min"] != float("inf") else 0.0
+    imp = improvement_pct_mp if improvement_pct_mp is not None else mp.mpf(0)
+    reg_mp = max(mp.mpf(0), -imp)
     builder.add_assertion(
         "no_regression_vs_baseline",
-        computed=float(max(0.0, -improvement_pct)),  # if negative pct, computed = |improvement_pct|
-        expected=0.0,
-        tolerance=0.1,  # at most 0.1% absolute regression tolerated
+        computed=fmt(reg_mp),  # if negative pct, computed = |improvement_pct|
+        expected="0.0",
+        tolerance="0.1",  # at most 0.1% absolute regression tolerated
         unit="percent_regression",
         source=(
-            f"Best (K_1*, K_2*) variance {best['variance_max_min']:.4f}× vs "
-            f"K_3*-only baseline {baseline_var:.4f}×: "
-            f"improvement = {improvement_pct:+.2f}% "
+            f"Best (K_1*, K_2*) variance {mp.nstr(best_var_mp, 5)}× vs "
+            f"K_3*-only baseline {mp.nstr(baseline_var, 5)}×: "
+            f"improvement = {mp.nstr(imp, 3)}% "
             f"(positive = better; negative = regression — would fail this assertion)."
         ),
     )

@@ -2,10 +2,10 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:isovector-chiral-residue",
+  proofs: ["prf:isovector-chiral-residue"],
   title: "Binding isovector coefficient as the $W_\\lambda$ chiral residue (conditional)",
   uses: [
     "prop:mirror-baseline-cancellation",
-    "prop:chirality-residue-mass-term",
     "rem:archimedean-chirality",
   ],
   lean: {
@@ -19,6 +19,7 @@ export default proposition({
     "conditional",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:chirality-residue-mass-term` from uses: the mirror slope is derived from the hypothesis class `WLambdaChiralBinding` alone (Lean `binding_isovector_mirror_from_chiral`); the chiral/non-chiral split is cited to name the chiral component, and the prose link is kept (owner: propagation runs both ways)." },
     {
       kind: "note",
       date: "2026-11-24",

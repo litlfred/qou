@@ -52,6 +52,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+import QOU.Core.QStep
 
 namespace QOU.QuarkState.IsospinRaisingRoundTrip
 
@@ -116,7 +117,7 @@ def Eu (q : K) : Matrix (Fin 3) (Fin 3) K := !![0, 1, q; 1, 0, 1; q⁻¹, 1, 0]
 def Fd (q : K) : Matrix (Fin 3) (Fin 3) K := !![0, 1, q⁻¹; 1, 0, 1; q, 1, 0]
 
 /-- `h = q − q⁻¹`. -/
-def hh (q : K) : K := q - q⁻¹
+def hh (q : K) : K := QStep.stepTwo q q⁻¹
 /-- `[2] = q + q⁻¹`. -/
 def b2 (q : K) : K := q + q⁻¹
 

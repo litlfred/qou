@@ -1,0 +1,5 @@
+weights: {wa: 0, ws: (q**4 + 1)/(q**4 + 2*q**2 + 1), wt: q**2/(q**4 + 2*q**2 + 1)}
+check tau(s1) = zD: True  tau(s0^-1) = zD - h: True
+dagger mode 'same': words with R^(bar W)(q) == R^(W)(1/q): 340; fail: 0; tau(W)=0 skipped: 0; first failures: []
+dagger mode 'inverse': words with R^(bar W)(q) == R^(W)(1/q): 340; fail: 0; tau(W)=0 skipped: 0; first failures: []
+tau bar-covariant on all words of length <= 4: ok 340, fail 0

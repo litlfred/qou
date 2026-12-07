@@ -1,143 +1,148 @@
-import MathlibExt.QPochhammerTheta
-import Mathlib.Analysis.Meromorphic.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Field.Defs
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 
 /-!
-# QCalculus.GaroufalidisWheelerPochhammerModule — the infinite-Pochhammer modular q-holonomic module
+# QCalculus.GaroufalidisWheelerPochhammerModule — algebraic q-Pochhammer difference module (`[CommRing R]` / `[Field K]`)
 
--- Ref: [garoufalidis-wheeler-modular-q-holonomic] Theorem 1.5 (§1.5, p. 8); proof §4.1,
+-- Ref: [garoufalidis-wheeler-modular] Theorem 1.5 (§1.5, p. 8); proof §4.1,
 -- eqs. (153)–(164), pp. 31–32.
 
-The q-difference equation (19) is `(1 − qt) f(qt) − f(t) = 0`. Its solution at `t = 0` is
-`f⁽⁰⁾(t) = (qt; q)_∞` (156), its solution at `t = ∞` is `g⁽¹⁾(t) = θ(t; q)/((t⁻¹; q)_∞ (q; q)_∞)`
-(161), and Theorem 1.5 says:
+Pure algebraic core (§7c / `qou-dk7p`) of `QCalculus/GaroufalidisWheelerPochhammerModule.lean`,
+with **zero** complex-analytic or transcendental imports (`0` `Complex.exp`, `0` `Real.pi`,
+`0` `MeromorphicOn`, `0` `QPochhammerTheta`):
 
-* the monodromy `M = V⁻¹U = f⁽⁰⁾/g⁽¹⁾` is the `1 × 1` identity (162);
-* the two cocycles coincide, are modular, and
-  `Ω_S(z, τ) = (ẽq ẽt; ẽq)_∞ / (qt; q)_∞` (163), which the paper identifies with
-  `Φ_b(iz/b + ib/2 + 1/(2ib))⁻¹` (164).
+1. **Over `[CommRing R]` (`qPochFin`, `qPochFin_shift`, `qPochFin_solves_residual`):**
+   Finite Pochhammer `(x; q)_k = ∏_{i < k} (1 - x q^i)` satisfies the multiplicative shift
+   `(1 - x) (q x; q)_k = (1 - x q^k) (x; q)_k`, so `(q t; q)_k` solves `(1 - qt) f(qt) - f(t) = 0`
+   modulo `q^{k+1} t` (`0` `noncomputable`, `0` division).
+2. **Over `[Field K]` (`f0Alg`, `g1Alg`, `f0Alg_solves`, `g1Alg_solves`, `monodromyAlg_eq_one_iff`,
+   `f0Alg_eq_g1Alg`):**
+   For any `poch theta : K → K → K` satisfying the algebraic 1-step shift laws
+   `poch x q = (1 - x) * poch (q * x) q` and `theta (q * t) q = -(t⁻¹ * theta t q)`, both
+   `f⁽⁰⁾(t) = poch (qt) q` and `g⁽¹⁾(t) = theta t q / (poch t⁻¹ q · poch q q)` solve
+   `(1 - qt) f(qt) - f(t) = 0`, and the monodromy `M(t) = f⁽⁰⁾(t) / g⁽¹⁾(t)` equals `1` if and only
+   if the Jacobi triple product relation `theta t q = poch (qt) q · poch t⁻¹ q · poch q q` holds.
 
-**What is proved here, sorry-free.**
-
-* `f0_solves`, `g1_solves`: both functions satisfy (19). The second uses the theta functional
-  equation `MathlibExt.QPochhammerTheta.jacobiTheta_mul_q`, proved from the series.
-* `monodromy_eq_one_iff`: at any `t` with `θ(t; q) ≠ 0`, `M(t) = 1` **iff** the Jacobi triple
-  product holds at `t`. So the `M = (1)` clause of Theorem 1.5 *is* the triple product (46), which
-  the paper uses as the definition of its theta function rather than proving.
-* `monodromy_of_JTP`: the named hypothesis `JacobiTripleProduct` gives `M = 1` on the locus
-  `θ(t; q) ≠ 0`, `t ≠ 0`, `0 < |q| < 1`.
-* `f0_eq_g1_of_JTP`: `M = 1` forces `U = V`, so the two cocycles are built from one function.
-
-**What is a named hypothesis.** `JacobiTripleProduct` (Mathlib does not have it), and
-`OmegaSModular`: the meromorphic continuation of the explicit `Ω_S` of (163) in `z` for each
-`τ ∈ ℂ ∖ (−∞, 0]`, with poles only in `ℤ_{≥0} + ℤ_{≥0} τ`. The paper itself defers the details of
-that continuation to forthcoming work [31], and its identification with Faddeev's `Φ_b` needs `Φ_b`
-on complex arguments, which the corpus has only for real ones
-(`Transcendental/QCalculus/FaddeevPhiBRealIntegral.lean`).
-
-§7c: the q-series are over `ℂ` with `|q| < 1`, as in the source.
+The complex-analytic instantiation (`qPochInf`, `jacobiTheta`, `omegaS`, `OmegaSModular`,
+`GWTheorem15`) lives in `QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal.lean`.
 -/
+
+set_option autoImplicit false
 
 namespace QOU.QCalculus.GaroufalidisWheelerPochhammerModule
 
-open MathlibExt.QPochhammerTheta Complex
+section CommRingPochhammer
 
-/-- The solution at `t = 0`, `f⁽⁰⁾(t; q) = (qt; q)_∞` (eq. (156)). -/
-noncomputable def f0 (t q : ℂ) : ℂ := qPochInf (q * t) q
+variable {R : Type*} [CommRing R]
 
-/-- The solution at `t = ∞`, `g⁽¹⁾(t; q) = θ(t; q) / ((t⁻¹; q)_∞ (q; q)_∞)` (eq. (161)). -/
-noncomputable def g1 (t q : ℂ) : ℂ := jacobiTheta t q / (qPochInf t⁻¹ q * qPochInf q q)
+/-- Computable finite `q`-Pochhammer symbol `(x; q)_k = ∏_{i < k} (1 - x q^i)` over `[CommRing R]`. -/
+def qPochFin (x q : R) (k : ℕ) : R :=
+  ∏ i ∈ Finset.range k, (1 - x * q ^ i)
 
-/-- `f⁽⁰⁾` solves (19): `(1 − qt) f(qt) − f(t) = 0`. -/
-theorem f0_solves (t : ℂ) {q : ℂ} (hq : ‖q‖ < 1) : (1 - q * t) * f0 (q * t) q - f0 t q = 0 := by
-  rw [f0, f0, qPochInf_eq_mul_shift (q * t) hq]
-  rw [show q * t * q = q * (q * t) by ring]
+/-- One-step `q`-shift identity `(1 - x) (q x; q)_k = (1 - x q^k) (x; q)_k` over `[CommRing R]`. -/
+theorem qPochFin_shift (x q : R) (k : ℕ) :
+    (1 - x) * qPochFin (q * x) q k = (1 - x * q ^ k) * qPochFin x q k := by
+  induction k with
+  | zero => simp [qPochFin]
+  | succ k ih =>
+    simp only [qPochFin, Finset.prod_range_succ] at ih ⊢
+    calc (1 - x) * ((∏ i ∈ Finset.range k, (1 - q * x * q ^ i)) * (1 - q * x * q ^ k))
+        = ((1 - x) * ∏ i ∈ Finset.range k, (1 - q * x * q ^ i)) * (1 - q * x * q ^ k) := by ring
+      _ = ((1 - x * q ^ k) * ∏ i ∈ Finset.range k, (1 - x * q ^ i)) * (1 - q * x * q ^ k) := by
+          rw [ih]
+      _ = (1 - x * q ^ (k + 1)) * ((∏ i ∈ Finset.range k, (1 - x * q ^ i)) * (1 - x * q ^ k)) := by
+          rw [pow_succ]; ring
+
+/-- Exact `q^{k+1}` residual of the truncated `t = 0` solution `(qt; q)_k` in eq. (19) over `[CommRing R]`. -/
+theorem qPochFin_solves_residual (t q : R) (k : ℕ) :
+    (1 - q * t) * qPochFin (q * (q * t)) q k - qPochFin (q * t) q k =
+      -(q ^ (k + 1) * t) * qPochFin (q * t) q k := by
+  rw [qPochFin_shift (q * t) q k, pow_succ]
   ring
 
-/-- `g⁽¹⁾` solves (19), for `t ≠ 0`, `0 < |q| < 1`, `qt ≠ 1`. -/
-theorem g1_solves {t q : ℂ} (ht : t ≠ 0) (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (h1 : q * t ≠ 1) :
-    (1 - q * t) * g1 (q * t) q - g1 t q = 0 := by
+/-- **Divided-power `q`-exponential recurrence residual (`_phi_q_util.phi_q` algebraic core):**
+Over any `[CommRing R]`, if `c : ℕ → R` satisfies the divided-power recurrence
+`(1 - p ^ (n + 1)) * c (n + 1) = p * c n`, then the degree-`N` polynomial
+`S_N(z) = ∑_{n ≤ N} c n * z ^ n` satisfies the compact `q`-dilogarithm `q`-difference equation
+`(1 - p z) Φ(z) = Φ(p z)` up to the single degree-`(N + 1)` monomial `- p * c N * z ^ (N + 1)`. -/
+theorem qExp_divided_power_qdiff_trunc (p z : R) (c : ℕ → R)
+    (hc : ∀ n, (1 - p ^ (n + 1)) * c (n + 1) = p * c n) (N : ℕ) :
+    (1 - p * z) * (∑ n ∈ Finset.range (N + 1), c n * z ^ n) -
+        (∑ n ∈ Finset.range (N + 1), c n * (p * z) ^ n) =
+      -(p * c N * z ^ (N + 1)) := by
+  induction N with
+  | zero =>
+    rw [show 0 + 1 = 1 from rfl, Finset.sum_range_one, Finset.sum_range_one]
+    ring
+  | succ N ih =>
+    rw [Finset.sum_range_succ _ (N + 1), Finset.sum_range_succ _ (N + 1), mul_pow,
+      pow_succ z (N + 1)]
+    linear_combination ih + z ^ (N + 1) * hc N
+
+end CommRingPochhammer
+
+section FieldMonodromy
+
+variable {K : Type*} [Field K]
+
+/-- Algebraic `t = 0` solution `f⁽⁰⁾(t; q) = poch(qt; q)` (eq. (156)). -/
+def f0Alg (poch : K → K → K) (t q : K) : K := poch (q * t) q
+
+/-- Algebraic `t = ∞` solution `g⁽¹⁾(t; q) = theta(t; q) / (poch(t⁻¹; q) poch(q; q))` (eq. (161)). -/
+def g1Alg (poch theta : K → K → K) (t q : K) : K := theta t q / (poch t⁻¹ q * poch q q)
+
+/-- `f⁽⁰⁾` solves `(1 − qt) f(qt) − f(t) = 0` from the Pochhammer 1-step shift over `[Field K]`. -/
+theorem f0Alg_solves (poch : K → K → K) (t q : K)
+    (hshift : poch (q * t) q = (1 - q * t) * poch (q * t * q) q) :
+    (1 - q * t) * f0Alg poch (q * t) q - f0Alg poch t q = 0 := by
+  rw [f0Alg, f0Alg, hshift, show q * t * q = q * (q * t) by ring]
+  ring
+
+/-- `g⁽¹⁾` solves `(1 − qt) g(qt) − g(t) = 0` from the Pochhammer and Jacobi-theta shift laws over `[Field K]`. -/
+theorem g1Alg_solves (poch theta : K → K → K) {t q : K} (ht : t ≠ 0) (hq0 : q ≠ 0)
+    (h1 : q * t ≠ 1)
+    (hpoch : poch (q * t)⁻¹ q = (1 - (q * t)⁻¹) * poch ((q * t)⁻¹ * q) q)
+    (htheta : theta (q * t) q = -theta t q / (q * t)) :
+    (1 - q * t) * g1Alg poch theta (q * t) q - g1Alg poch theta t q = 0 := by
   have hqt : q * t ≠ 0 := mul_ne_zero hq0 ht
-  have hshift : qPochInf (q * t)⁻¹ q = (1 - (q * t)⁻¹) * qPochInf t⁻¹ q := by
-    rw [qPochInf_eq_mul_shift _ hq]
-    congr 2
-    field_simp
-  rw [g1, g1, jacobiTheta_mul_q ht hq0 hq, hshift]
-  have hne : (1 : ℂ) - (q * t)⁻¹ ≠ 0 := by
+  have hshift : poch (q * t)⁻¹ q = (1 - (q * t)⁻¹) * poch t⁻¹ q := by
+    rw [hpoch]; congr 2; field_simp
+  rw [g1Alg, g1Alg, htheta, hshift]
+  have hne : (1 : K) - (q * t)⁻¹ ≠ 0 := by
     rw [sub_ne_zero]; intro h; apply h1; rw [eq_comm, inv_eq_one] at h; exact h
-  by_cases hP : qPochInf t⁻¹ q * qPochInf q q = 0
+  by_cases hP : poch t⁻¹ q * poch q q = 0
   · rcases mul_eq_zero.mp hP with h | h <;> simp [h]
-  · have hP' : (1 - (q * t)⁻¹) * qPochInf t⁻¹ q * qPochInf q q ≠ 0 := by
-      rw [mul_assoc]; exact mul_ne_zero hne hP
-    have h1' : q * t - 1 ≠ 0 := sub_ne_zero.mpr h1
-    obtain ⟨hA, hB⟩ := mul_ne_zero_iff.mp hP
+  · obtain ⟨hA, hB⟩ := mul_ne_zero_iff.mp hP
+    have h1' : -1 + q * t ≠ 0 := by intro e; exact h1 (by linear_combination e)
+    have h1'' : q * t - 1 ≠ 0 := sub_ne_zero.mpr h1
     rw [inv_eq_one_div] at hne ⊢
     field_simp
     ring
 
-/-- The monodromy `M(t; q) = V⁻¹U = f⁽⁰⁾/g⁽¹⁾ = (qt; q)_∞ (t⁻¹; q)_∞ (q; q)_∞ / θ(t; q)` (162). -/
-noncomputable def monodromy (t q : ℂ) : ℂ := f0 t q / g1 t q
+/-- Algebraic monodromy `M(t; q) = f⁽⁰⁾ / g⁽¹⁾` (eq. (162)). -/
+def monodromyAlg (poch theta : K → K → K) (t q : K) : K :=
+  f0Alg poch t q / g1Alg poch theta t q
 
-theorem monodromy_eq (t q : ℂ) :
-    monodromy t q = qPochInf (q * t) q * qPochInf t⁻¹ q * qPochInf q q / jacobiTheta t q := by
-  rw [monodromy, f0, g1, div_div_eq_mul_div, mul_assoc]
+theorem monodromyAlg_eq (poch theta : K → K → K) (t q : K) :
+    monodromyAlg poch theta t q = poch (q * t) q * poch t⁻¹ q * poch q q / theta t q := by
+  rw [monodromyAlg, f0Alg, g1Alg, div_div_eq_mul_div, mul_assoc]
 
-/-- **The `M = (1)` clause of Theorem 1.5 is the Jacobi triple product**, pointwise on
-`θ(t; q) ≠ 0`. -/
-theorem monodromy_eq_one_iff {t q : ℂ} (hθ : jacobiTheta t q ≠ 0) :
-    monodromy t q = 1 ↔
-      jacobiTheta t q = qPochInf (q * t) q * qPochInf t⁻¹ q * qPochInf q q := by
-  rw [monodromy_eq, div_eq_one_iff_eq hθ, eq_comm]
+/-- **Pointwise equivalence of `M = 1` and the Jacobi triple product over `[Field K]`.** -/
+theorem monodromyAlg_eq_one_iff (poch theta : K → K → K) {t q : K} (hθ : theta t q ≠ 0) :
+    monodromyAlg poch theta t q = 1 ↔
+      theta t q = poch (q * t) q * poch t⁻¹ q * poch q q := by
+  rw [monodromyAlg_eq, div_eq_one_iff_eq hθ, eq_comm]
 
-/-- The `M = (1)` clause of Theorem 1.5, on the locus where the fundamental solutions are
-invertible. Cited result: modularqholonomicmodules#theorem:1.5 (monodromy part) -/
-def GWTheorem15Monodromy : Prop :=
-  ∀ t q : ℂ, t ≠ 0 → q ≠ 0 → ‖q‖ < 1 → jacobiTheta t q ≠ 0 → monodromy t q = 1
+theorem f0Alg_eq_g1Alg (poch theta : K → K → K) {t q : K}
+    (hθ : theta t q ≠ 0) (hg : g1Alg poch theta t q ≠ 0)
+    (hJTP : theta t q = poch (q * t) q * poch t⁻¹ q * poch q q) :
+    f0Alg poch t q = g1Alg poch theta t q := by
+  have hM := (monodromyAlg_eq_one_iff poch theta hθ).mpr hJTP
+  rwa [monodromyAlg, div_eq_one_iff_eq hg] at hM
 
-theorem monodromy_of_JTP (h : JacobiTripleProduct) : GWTheorem15Monodromy :=
-  fun t q ht hq0 hq hθ => (monodromy_eq_one_iff hθ).mpr (h t q ht hq0 hq)
-
-/-- Conversely, the monodromy clause gives the triple product wherever `θ ≠ 0`. -/
-theorem JTP_of_monodromy (h : GWTheorem15Monodromy) {t q : ℂ} (ht : t ≠ 0) (hq0 : q ≠ 0)
-    (hq : ‖q‖ < 1) (hθ : jacobiTheta t q ≠ 0) :
-    jacobiTheta t q = qPochInf (q * t) q * qPochInf t⁻¹ q * qPochInf q q :=
-  (monodromy_eq_one_iff hθ).mp (h t q ht hq0 hq hθ)
-
-/-- With `M = 1` the two fundamental solutions coincide, `U = V`, wherever `g⁽¹⁾ ≠ 0`; so the
-two cocycles `Ω_U = (U|S)U⁻¹` and `Ω_V = (V|S)V⁻¹` are built from the same function. -/
-theorem f0_eq_g1_of_JTP (h : JacobiTripleProduct) {t q : ℂ} (ht : t ≠ 0) (hq0 : q ≠ 0)
-    (hq : ‖q‖ < 1) (hθ : jacobiTheta t q ≠ 0) (hg : g1 t q ≠ 0) : f0 t q = g1 t q := by
-  have hM := monodromy_of_JTP h t q ht hq0 hq hθ
-  rwa [monodromy, div_eq_one_iff_eq hg] at hM
-
-/-- `e(x) = exp(2πix)`. -/
-noncomputable def e (x : ℂ) : ℂ := Complex.exp (2 * Real.pi * Complex.I * x)
-
-/-- The explicit cocycle value at `S` (eq. (163)): with `q = e(τ)`, `t = e(z)`, `q̃ = e(−1/τ)`,
-`t̃ = e(z/τ)`, `Ω_S(z, τ) = (q̃ t̃; q̃)_∞ / (qt; q)_∞`. -/
-noncomputable def omegaS (z τ : ℂ) : ℂ :=
-  qPochInf (e (-1 / τ) * e (z / τ)) (e (-1 / τ)) / qPochInf (e τ * e z) (e τ)
-
-/-- **Modularity of `Ω_S`** (the "modular" clause of Theorem 1.5, after (164)): a function `F`
-agreeing with (163) for `Im τ > 0`, meromorphic in `z` on all of `ℂ` for each `τ` in the cut
-plane, with poles only at `z ∈ ℤ_{≥0} + ℤ_{≥0} τ`. Named hypothesis.
-
-Cited result: modularqholonomicmodules#theorem:1.5 (cocycle part) -/
-def OmegaSModular : Prop :=
-  ∃ F : ℂ → ℂ → ℂ,
-    (∀ z τ, 0 < τ.im → F z τ = omegaS z τ) ∧
-    ∀ τ ∈ Complex.slitPlane,
-      MeromorphicOn (fun z => F z τ) Set.univ ∧
-      ∀ z, (∀ m n : ℕ, z ≠ m + n * τ) → AnalyticAt ℂ (fun w => F w τ) z
-
-/-- **Theorem 1.5** of Garoufalidis–Wheeler, as proved here up to its two named inputs: the
-monodromy is trivial and the cocycle `Ω_S` is modular.
-
-Cited result: modularqholonomicmodules#theorem:1.5 -/
-def GWTheorem15 : Prop := GWTheorem15Monodromy ∧ OmegaSModular
-
-theorem GWTheorem15_of (hJ : JacobiTripleProduct) (hΩ : OmegaSModular) : GWTheorem15 :=
-  ⟨monodromy_of_JTP hJ, hΩ⟩
+end FieldMonodromy
 
 end QOU.QCalculus.GaroufalidisWheelerPochhammerModule

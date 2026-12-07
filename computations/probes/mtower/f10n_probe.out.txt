@@ -1,0 +1,29 @@
+q0 = 1.109978582751380807591669
+
+== H1: positivity of the *-form <x, y> = omega^_1(x* y) on H_3 (basis T_w) ==
+  Gram asymmetry max |G_ij - G_ji| = 0.322;  eigenvalues of the symmetric part: -0.0086304032, 0.73097966, 0.75270211, 0.75270211, 0.77464407, 2.9976025
+  positive definite: False
+  k = 1: R*_state = p 9.6722512  n 6.9111965  G 1.0028819  s0 s1^-1 s0 7.321665  s0^2 s1 7.321665   all >= 1: True
+  k = 2: R*_state = p 71.81118  n 25.656447  G 1.0599944  s0 s1^-1 s0 39.303895  s0^2 s1 39.303895   all >= 1: True
+  k = 3: R*_state = p 408.05763  n 38.710195  G 1.5520527  s0 s1^-1 s0 183.7119  s0^2 s1 183.7119   all >= 1: True
+
+== H2: split union (side-by-side) ==
+  k = 1: R*(p ⊔ n) = 0.0618276634085  [k+1]^(2-2A) R*(p) R*(n) = 0.0618276634085   R*_state(p ⊔ n) / (R*_state(p) R*_state(n)) = 1.0
+
+== H3/H4: kappa_k = R*(unlinked)/R*(bound) (= the R*_state ratio), whole words, T1/T2 ==
+  2H [pn] T1: kappa_1 = 0.00875237611233  (no binding under the ruling)   x_state(bound) = 0.00013093181  x_state(unlinked) = 0.014959573  (both in (0,1]: True)
+  3H [pnn] T1: kappa_1 = 1.03035175192e-6  (no binding under the ruling)   x_state(bound) = 2.2302393e-9  x_state(unlinked) = 0.0021645417  (both in (0,1]: True)
+  3H [pnn] T2: kappa_1 = 7.63646857965e-5  (no binding under the ruling)   x_state(bound) = 1.6529455e-7  x_state(unlinked) = 0.0021645417  (both in (0,1]: True)
+  3He [ppn] T1: kappa_1 = 9.83847930807e-7  (no binding under the ruling)   x_state(bound) = 1.5216669e-9  x_state(unlinked) = 0.0015466485  (both in (0,1]: True)
+  3He [ppn] T2: kappa_1 = 7.33342458042e-5  (no binding under the ruling)   x_state(bound) = 1.134223e-7  x_state(unlinked) = 0.0015466485  (both in (0,1]: True)
+  4He [pnpn] T1: kappa_1 = 2.10519830599e-12  (no binding under the ruling)   x_state(bound) = 4.7111984e-16  x_state(unlinked) = 0.00022378882  (both in (0,1]: True)
+  4He [pnpn] T2: kappa_1 = 6.39921605239e-7  (no binding under the ruling)   x_state(bound) = 1.432073e-10  x_state(unlinked) = 0.00022378882  (both in (0,1]: True)
+
+== chart-free ratios ln kappa(A)/ln kappa(2H) (AME 3H 3.81, 3He 3.47, 4He 12.72) ==
+  T1: ln kappa(2H) = -4.7384301  3H/2H = 2.90932  3He/2H = 2.91907  4He/2H = 5.67416
+  T2: ln kappa(2H) = -4.7384301  3H/2H = 2.00066  3He/2H = 2.00921  4He/2H = 3.00984
+
+== 2H kappa_k at k = 1, 2, 3 (F7 engine) ==
+  k = 1: kappa = 0.00875237611233
+  k = 2: kappa = 4.54003069716e-5
+  k = 3: kappa = 6.58420162064e-8

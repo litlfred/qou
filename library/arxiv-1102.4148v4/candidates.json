@@ -1,0 +1,589 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-1102.4148v4",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "9ea5263756e61a422064e069f740eda6b648e126cfb3458d0f38d012d04c8b7e",
+  "file": "arxiv-1102.4148v4.pdf"
+ },
+ "provenance": {
+  "title": "On cluster theory and quantum dilogarithm identities",
+  "authors": "Bernhard Keller",
+  "arxiv": {
+   "id": "1102.4148",
+   "version": "4",
+   "primary_class": "math.RT",
+   "stamp_date": "13 Oct 2011"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 19,
+  "by_kind": {
+   "remark": 2,
+   "theorem": 10,
+   "proposition": 2,
+   "corollary": 2,
+   "lemma": 2,
+   "conjecture": 1
+  },
+  "formalization_candidates": 16
+ },
+ "candidates": [
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "3.3",
+   "name": null,
+   "statement": "). The quantum dilogarithm has many remarkable propert ies ( cf. e.g.",
+   "section_file": "sections/sec-000-1-quantum-dilogarithm-identities-from-dynkin-qui.md",
+   "section_title": "Quantum dilogarithm identities from Dynkin quivers, after Reineke",
+   "pages": "3-8",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null,
+   "claim_domain": "math",
+   "block_id": "rem-sec-000-01",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/rem-sec-000-01",
+   "claim_id": "arxiv-1102.4148v4#remark:3.3",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": false
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1.2",
+   "name": "Sch¨ utzenberger [61], Faddeev-Volkov [15], Faddeev-Kashaev[16]",
+   "statement": "(Schützenberger; Faddeev–Volkov; Faddeev–Kashaev.) With E(y) = Σ_n q^{n²/2} yⁿ / ((qⁿ−1)(qⁿ−q)···(qⁿ−q^{n−1})) ∈ Q(q^{1/2})[[y]] (eq. 1.1), for q-commuting y_1y_2 = q y_2y_1: E(y_1)E(y_2) = E(y_2)E(q^{−1/2}y_1y_2)E(y_1) (eq. 1.3). This implies the classical pentagon identity for Rogers' dilogarithm [Faddeev–Kashaev].",
+   "section_file": "sections/sec-000-1-quantum-dilogarithm-identities-from-dynkin-qui.md",
+   "section_title": "Quantum dilogarithm identities from Dynkin quivers, after Reineke",
+   "pages": "3-8",
+   "evidence_location": "elsewhere",
+   "external_refs": [
+    {
+     "marker": "[61]",
+     "locator": null
+    },
+    {
+     "marker": "[15]",
+     "locator": null
+    },
+    {
+     "marker": "[16]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "thm-sec-000-01",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/thm-sec-000-01",
+   "claim_id": "arxiv-1102.4148v4#theorem:1.2",
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:pentagon_coeff"
+   ],
+   "needs_lean_proof": false,
+   "extracted_statement": "For two indeterminates y1 and y2 which q-commute in the sense that",
+   "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
+   "cited_for": "F10",
+   "lean_note": "Proved in normal-ordered coefficient form for all (m,n); the operator identity in a completed q-Weyl algebra is not formalised (the reduction is in the module doc and was checked by brute force to order 5).",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "linked_claims": [
+    {
+     "claim": "F10:no_qWeyl_of_character",
+     "relation": "premise-fails-for-adjacent-Hecke-letters",
+     "proved_by": "computations/probes/mtower/f10_suq2_haar.lean (branch claude/mtower-f10-suq2-haar):no_qWeyl_of_character"
+    }
+   ]
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "1.4",
+   "name": "King [47]",
+   "statement": "Let Z : K0(A)→ C be a stability function. For",
+   "section_file": "sections/sec-000-1-quantum-dilogarithm-identities-from-dynkin-qui.md",
+   "section_title": "Quantum dilogarithm identities from Dynkin quivers, after Reineke",
+   "pages": "3-8",
+   "evidence_location": "elsewhere",
+   "external_refs": [
+    {
+     "marker": "[47]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "prop-sec-000-01",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/prop-sec-000-01",
+   "claim_id": "arxiv-1102.4148v4#proposition:1.4",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1.6",
+   "name": "Reineke [57]",
+   "statement": "Let k be a ﬁeld, Q a Dynkin quiver and",
+   "section_file": "sections/sec-000-1-quantum-dilogarithm-identities-from-dynkin-qui.md",
+   "section_title": "Quantum dilogarithm identities from Dynkin quivers, after Reineke",
+   "pages": "3-8",
+   "evidence_location": "elsewhere",
+   "external_refs": [
+    {
+     "marker": "[57]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "thm-sec-000-02",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/thm-sec-000-02",
+   "claim_id": "arxiv-1102.4148v4#theorem:1.6",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true
+  },
+  {
+   "kind": "corollary",
+   "source_kind": "corollary",
+   "number": "1.7",
+   "name": null,
+   "statement": "If Q is a Dynkin quiver, we have",
+   "section_file": "sections/sec-000-1-quantum-dilogarithm-identities-from-dynkin-qui.md",
+   "section_title": "Quantum dilogarithm identities from Dynkin quivers, after Reineke",
+   "pages": "3-8",
+   "evidence_location": "both",
+   "external_refs": [
+    {
+     "marker": "[26]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": "proof of the identity between the expressions (1.5) and (1.6) can be found in Appendix A o f [26].",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "cor-sec-000-01",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/cor-sec-000-01",
+   "claim_id": "arxiv-1102.4148v4#corollary:1.7",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "2.1",
+   "name": null,
+   "statement": "The integration map is an algebra homomorphism.",
+   "section_file": "sections/sec-001-2-sketch-of-proof-of-reinekes-theorem.md",
+   "section_title": "Sketch of proof of Reineke's theorem",
+   "pages": "8-10",
+   "evidence_location": "both",
+   "external_refs": [
+    {
+     "marker": "[60]",
+     "locator": null
+    },
+    {
+     "marker": "[56]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": "proof, see for example Lemma 1.7 of [60] or Lemma 6.1 of [56]. One easily computes that if M is a module with End(M ) = k, then we have ∫ ∑ [M n] = E(ydim M ). Hence if we apply the integration map to the identity (2.1) and use the fact tha",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "lem-sec-001-01",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/lem-sec-001-01",
+   "claim_id": "arxiv-1102.4148v4#lemma:2.1",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true
+  },
+  {
+   "kind": "conjecture",
+   "source_kind": "conjecture",
+   "number": "3.2",
+   "name": null,
+   "statement": "Suppose that k = C and that W is a polynomial potential. Sup-",
+   "section_file": "sections/sec-002-3-quantum-dilogarithm-identities-from-quivers-wi.md",
+   "section_title": "Quantum dilogarithm identities from quivers with potential, after Kontsevich-Soibelman",
+   "pages": "10-12",
+   "evidence_location": "both",
+   "external_refs": [
+    {
+     "marker": "[33, 34, 35, 37]",
+     "locator": null
+    },
+    {
+     "marker": "[51]",
+     "locator": null
+    },
+    {
+     "marker": "[8]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": "proof is simila r to Reineke’s but • we have to work over the complex numbers and have to replace the H all algebra by the ‘motivic Hall algebra’, cf. [33, 34, 35, 37] as well as [51] [8], • the existence of the integration map remains conj",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null,
+   "claim_domain": "math",
+   "block_id": "conj-sec-002-01",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/conj-sec-002-01",
+   "claim_id": "arxiv-1102.4148v4#conjecture:3.2",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": false
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "4.6",
+   "name": null,
+   "statement": "IfA admits a discrete stability function with ﬁnitely many stab les,",
+   "section_file": "sections/sec-003-4-dt-invariants-and-mutations.md",
+   "section_title": "DT-invariants and mutations",
+   "pages": "12-20",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof. Under the hypothesis, the automorphism Ad(EQ,W ) is a composition of ﬁnitely many automorphisms of the form Ad(E(yα )) and so it is enough to check that such an automorphism preserves Frac(AQ). Indeed, one checks from the deﬁ- nition",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "lem-sec-003-01",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/lem-sec-003-01",
+   "claim_id": "arxiv-1102.4148v4#lemma:4.6",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": null,
+   "name": null,
+   "statement": "ably, as we will see in lemma 4.9 below, the right and left intertwin ers (4.9)",
+   "section_file": "sections/sec-003-4-dt-invariants-and-mutations.md",
+   "section_title": "DT-invariants and mutations",
+   "pages": "12-20",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null,
+   "claim_domain": "math",
+   "block_id": "rem-sec-003-01",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/rem-sec-003-01",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": false
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "5.2",
+   "name": null,
+   "statement": "The image of a morphism α : S→ S′ of the groupoid of cluster",
+   "section_file": "sections/sec-004-5-compositions-of-mutations.md",
+   "section_title": "Compositions of mutations",
+   "pages": "20-32",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "proof in section 5.13 below. Notice that already the st atement that the image of α only depends on S′ is very strong. By the easy Lemma 4.9, it implies the statement of the theorem. As an example, consider the two mor- phisms (5.1) and (5.",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "thm-sec-004-01",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/thm-sec-004-01",
+   "claim_id": "arxiv-1102.4148v4#theorem:5.2",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "5.4",
+   "name": null,
+   "statement": "Suppose that the inverse suspension functor Σ −1 :Df dΓ→D f dΓ",
+   "section_file": "sections/sec-004-5-compositions-of-mutations.md",
+   "section_title": "Compositions of mutations",
+   "pages": "20-32",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "thm-sec-004-02",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/thm-sec-004-02",
+   "claim_id": "arxiv-1102.4148v4#theorem:5.4",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "5.6",
+   "name": "Keller-Nicol´ as [43]",
+   "statement": "There is a canonical bijection from the set of",
+   "section_file": "sections/sec-004-5-compositions-of-mutations.md",
+   "section_title": "Compositions of mutations",
+   "pages": "20-32",
+   "evidence_location": "both",
+   "external_refs": [
+    {
+     "marker": "[43]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": "proof of Theorem 8.4 in [loc. cit.]) Za = 1⊗ τ , (5.8) we ﬁnd that Zah′ = 1⊗ τ h′ = 1⊗ Σ −2 = Σ −2. (5.9) Notice that this implies in particular that Σ −2 is reachable and yields a sequence of mutations whose composition is the square of th",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "thm-sec-004-03",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/thm-sec-004-03",
+   "claim_id": "arxiv-1102.4148v4#theorem:5.6",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "5.9",
+   "name": "Nagao [52]",
+   "statement": "a) LetA be the initial heart andA′ a nearby heart.",
+   "section_file": "sections/sec-004-5-compositions-of-mutations.md",
+   "section_title": "Compositions of mutations",
+   "pages": "20-32",
+   "evidence_location": "both",
+   "external_refs": [
+    {
+     "marker": "[52]",
+     "locator": null
+    },
+    {
+     "marker": "[55]",
+     "locator": null
+    },
+    {
+     "marker": "[43]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": "proof of Theorem 2.18 in [55] and the generaliz ation of theorem 5.6 to quivers with potential which are not necessarily Jaco bi-ﬁnite, cf. [43].",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "thm-sec-004-04",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/thm-sec-004-04",
+   "claim_id": "arxiv-1102.4148v4#theorem:5.9",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "5.10",
+   "name": null,
+   "statement": "a) Each cluster collection S′ belongs to the Braid(Q)-orbit of",
+   "section_file": "sections/sec-004-5-compositions-of-mutations.md",
+   "section_title": "Compositions of mutations",
+   "pages": "20-32",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "thm-sec-004-05",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/thm-sec-004-05",
+   "claim_id": "arxiv-1102.4148v4#theorem:5.10",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "5.11",
+   "name": "[40]",
+   "statement": "The element EU ,α does not depend on the choice of α.",
+   "section_file": "sections/sec-004-5-compositions-of-mutations.md",
+   "section_title": "Compositions of mutations",
+   "pages": "20-32",
+   "evidence_location": "both",
+   "external_refs": [
+    {
+     "marker": "[40]",
+     "locator": null
+    },
+    {
+     "marker": "[52]",
+     "locator": null
+    },
+    {
+     "marker": "[55]",
+     "locator": null
+    },
+    {
+     "marker": "[54]",
+     "locator": null
+    },
+    {
+     "marker": "[13]",
+     "locator": null
+    },
+    {
+     "marker": "[14]",
+     "locator": null
+    },
+    {
+     "marker": "[7]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": "proof of the theorem is independent of conjecture 3.2. It is ba sed on the work of Nagao [52], Plamondon [55] [54], Derksen-Weyman-Zelevinsky [13] [14], Berenstein-Zelevinsky [7], . . . . We put EU = EU ,α for any α. Notice that if the clus",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "thm-sec-004-06",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/thm-sec-004-06",
+   "claim_id": "arxiv-1102.4148v4#theorem:5.11",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "5.12",
+   "name": "[40]",
+   "statement": "Suppose that the ground ﬁeld equals C and that conjec-",
+   "section_file": "sections/sec-004-5-compositions-of-mutations.md",
+   "section_title": "Compositions of mutations",
+   "pages": "20-32",
+   "evidence_location": "both",
+   "external_refs": [
+    {
+     "marker": "[40]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": "proof of the main theorem. To prove theorem 5.2, by lemma 4.9, it suﬃces to show that if α : S→ S′ is a morphism of Ccl to a reachable nearby cluster collection, then FG(α) only depends on S′. The proof [40] of this fact uses 1) the techniq",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "thm-sec-004-07",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/thm-sec-004-07",
+   "claim_id": "arxiv-1102.4148v4#theorem:5.12",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true
+  },
+  {
+   "kind": "corollary",
+   "source_kind": "corollary",
+   "number": "5.15",
+   "name": null,
+   "statement": "a) The quiver q(S′) uniquely determines S′.",
+   "section_file": "sections/sec-004-5-compositions-of-mutations.md",
+   "section_title": "Compositions of mutations",
+   "pages": "20-32",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "cor-sec-004-01",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/cor-sec-004-01",
+   "claim_id": "arxiv-1102.4148v4#corollary:5.15",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "5.16",
+   "name": null,
+   "statement": "If there is an isomorphism of quivers",
+   "section_file": "sections/sec-004-5-compositions-of-mutations.md",
+   "section_title": "Compositions of mutations",
+   "pages": "20-32",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "thm-sec-004-08",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/thm-sec-004-08",
+   "claim_id": "arxiv-1102.4148v4#theorem:5.16",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "5.17",
+   "name": null,
+   "statement": "Suppose the ~Q admits a maximal green sequence k. Then the",
+   "section_file": "sections/sec-004-5-compositions-of-mutations.md",
+   "section_title": "Compositions of mutations",
+   "pages": "20-32",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "prop-sec-004-01",
+   "block_iri": "library/arxiv-1102.4148v4/blocks/prop-sec-004-01",
+   "claim_id": "arxiv-1102.4148v4#proposition:5.17",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": true
+  }
+ ]
+}

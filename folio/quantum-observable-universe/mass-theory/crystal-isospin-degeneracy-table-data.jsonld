@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Two-row Wedderburn mass fractions for $\\mathfrak{p}$, $\\mathfrak{n}$, and $D$ at $q_0$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-crystal-isospin-degeneracy"
+    "papers/quantum-observable-universe/blocks/conj-crystal-isospin-degeneracy"
   ],
   "tags": [
     "extracted-table"
