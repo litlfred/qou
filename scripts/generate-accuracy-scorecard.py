@@ -262,16 +262,46 @@ def _short_status(cell: str) -> tuple[str, str]:
     return short, rest
 
 
-_NUM_UNIT = re.compile(r"^`([+\-−]?\d+(?:\.\d+)?)(?:\s+([A-Za-z]+))?`$")
+# Rows of §3 tables that have no sigma_pred column, keyed by their exact first cell, mapped to the
+# master-atlas observable whose Jacobian sigma_pred they report (owner, 2026-12-07: "fix ... keep going").
+_SIGMA_ROW_KEYS = {
+    "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ (Schwinger Form B, 4-topology)": "alpha_em_inv_form_b",
+    "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ (2-loop Bloch-$B_3$ Form C)": "alpha_em_inv_form_c_bloch_b3",
+    "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ ($8\\times 8$ Seifert $\\kappa_{\\mathrm{Seifert}}$)": "alpha_em_inv_cs_seifert",
+    "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ (legacy Witten $2\\times 2$ CS)": "alpha_em_inv_cs",
+    "Rydberg constant $R_\\infty h c$ (Schwinger Form B)": "rydberg_form_b_eV",
+    "Rydberg constant $R_\\infty h c$ (2-loop Bloch-$B_3$ Form C)": "rydberg_form_c_eV",
+    "$\\theta(\\mathrm{NH_3})$": "theta_nh3_deg",
+    "$\\theta(\\mathrm{H_2O})$": "theta_h2o_deg",
+    "$\\theta(\\mathrm{C_2H_4})$": "theta_c2h4_deg",
+    "$L_{\\mathrm{vap}}(\\mathrm{H_2O})$": "L_h2o_kJmol",
+    "Free neutron $n \\to p e^- \\bar\\nu_e$": "q_beta_base_MeV",
+    "${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$": "qbeta_3H_MeV",
+    "${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$": "qbeta_14C_MeV",
+    "${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$": "qbeta_60Co_MeV",
+    "${}^{90}\\mathrm{Sr} \\to {}^{90}\\mathrm{Y}$": "qbeta_90Sr_MeV",
+    "${}^{137}\\mathrm{Cs} \\to {}^{137}\\mathrm{Ba}$": "qbeta_137Cs_MeV",
+    "${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$": "qbeta_210Bi_MeV",
+    "Electroweak VEV $v_{\\mathrm{weak}}$ ($N_v = 262.418169$)": "v_ew_GeV",
+}
+# Fixed angles with no q: no calibration input enters, so sigma_pred is zero (the atlas stores a 1-degree sentinel).
+_NO_INPUT_ROWS = ("$\\theta(\\mathrm{CH_4})$", "$\\theta(\\mathrm{CO_2})$")
+_SIGMA_PRED: dict[str, str] = {}  # first cell -> "`sigma unit`", filled by render_all from the master atlas
+
+
+_NUM_UNIT = re.compile(r"^`([+\-−]?\d+(?:\.\d+)?)(?:\s+([A-Za-z/]+|°))?`$")
 
 
 def _with_sigma_pred(pred: str, sig: str) -> tuple[str, str]:
     """('`938.27 MeV`', '`2.94e-7 MeV`') -> ('`938.27 ± 2.94e-7 MeV`', '`3.13 × 10⁻⁸ %`'): the input-propagated
     uncertainty beside the value, and its scale sigma_pred/predicted in percent (owner, 2026-12-07)."""
-    mp_, ms = _NUM_UNIT.match(pred.strip()), re.match(r"^`(\d+(?:\.\d+)?(?:e[+\-]?\d+)?)(?:\s+([A-Za-z]+))?`$", sig.strip())
+    if sig.startswith("0 (no input"):
+        return pred, "`0 %` (no input enters)"
+    pred, sig = pred.replace("°`", " °`"), sig.replace("°`", " °`")
+    mp_, ms = _NUM_UNIT.match(pred.strip()), re.match(r"^`(\d+(?:\.\d+)?(?:e[+\-]?\d+)?)(?:\s+([A-Za-z/]+|°))?`$", sig.strip())
     if not mp_ or not ms or (mp_.group(2) or "") != (ms.group(2) or "") or Decimal(mp_.group(1).replace("−", "-")) == 0:
         return pred, "not computed"
-    unit = f" {mp_.group(2)}" if mp_.group(2) else ""
+    unit = ("°" if mp_.group(2) == "°" else f" {mp_.group(2)}") if mp_.group(2) else ""
     rel = Decimal(ms.group(1)) / abs(Decimal(mp_.group(1).replace("−", "-"))) * 100
     mant, exp = format(rel, ".2e").split("e")
     scale = f"{format(rel, '.3g')} %" if rel >= Decimal("0.1") else f"{mant} × 10{str(int(exp)).translate(_SUP)} %"
@@ -299,6 +329,14 @@ def _readable(text: str) -> str:
             block.append(_split_md_row(lines[j]))
             j += 1
         hdr = block[0]
+        prc0 = next((k for k, h in enumerate(hdr) if h.startswith(("Predicted", "Model Prediction"))), None)
+        if (prc0 is not None and not any("sigma_{\\mathrm{pred}}" in h for h in hdr)
+                and any(r[0] in _SIGMA_PRED or r[0] in _NO_INPUT_ROWS for r in block[2:])):
+            for n, r in enumerate(block):
+                cell = ("$\\sigma_{\\mathrm{pred}}$ (from inputs)" if n == 0 else "---:" if n == 1 else
+                        "0 (no input enters)" if r[0] in _NO_INPUT_ROWS else _SIGMA_PRED.get(r[0], "`—`"))
+                r.insert(prc0 + 1, cell)
+            hdr = block[0]
         drop = {k for k, h in enumerate(hdr) if "ppQ" in h}
         unit_cols = {k: u for k, h in enumerate(hdr) for u in ("ppb", "ppm") if f"(`{u}`)" in h}
         pull = next((k for k, h in enumerate(hdr) if h.startswith("Pull")), None)
@@ -314,7 +352,7 @@ def _readable(text: str) -> str:
                 cells = ["Pull ($\\sigma_{\\mathrm{exp}}$)" if k == pull else
                          ("Measurement uncertainty $\\sigma_{\\mathrm{exp}}$/measured" if k == tgt else
                           ("Prediction uncertainty $\\sigma_{\\mathrm{pred}}$/predicted" if k == spc else
-                           ("Predicted $\\pm\\,\\sigma_{\\mathrm{pred}}$" + c[len("Predicted"):] if k == prc and spc is not None else c)))
+                           (c + " $\\pm\\,\\sigma_{\\mathrm{pred}}$" if k == prc and spc is not None else c)))
                          for k, c in enumerate(cells)]
             elif n >= 2:
                 extra = []
@@ -3026,6 +3064,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         rendered = rendered.replace("{{" + key + "}}", val)
 
     rendered = _add_target_columns(rendered)
+    for first, key in _SIGMA_ROW_KEYS.items():
+        o = obs[key]
+        u = {"deg": "°", "None": ""}.get(str(o["units"]), f" {o['units']}") if o["units"] else ""
+        _SIGMA_PRED[first] = f"`{_fmt_sci(_m(o['sigma_pred']), 3)}{u}`"
     rendered = _readable(rendered)
     rendered = rendered.replace("{{KEY_TABLE}}", _key_table(rendered))
 
