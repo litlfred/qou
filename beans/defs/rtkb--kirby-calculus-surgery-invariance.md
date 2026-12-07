@@ -42,3 +42,13 @@ Branch `claude/rtxm-kirby-20261207`. Scope = what the corpus uses (RT surgery su
 - Still a named hypothesis: `RTKirbyInvariance` (handle-slide invariance of the normalised RT sum for ARBITRARY framed links; needs RT functor on framed tangles, bean rttg, plus categorical encircling lemma). Proved downstream: `tau_step`, `tau_eq_of_eqvGen`. Kirby's theorem (moves ⇔ homeomorphism) remains cited (Kirby 1978; Fenn–Rourke 1979), not used.
 - Not done: signature b± tracking on the linking-matrix side (needs Sylvester inertia, not in Mathlib); plumbing trees (Seifert/Σ(2,3,5)) beyond linear chains.
 
+
+## 2026-12-07 — kirby2 lane (round 2): plumbing trees landed in PR #13069 (issue #13068)
+
+Branch `claude/rtxm-kirby2-20261207`, file `BraidKnotOctonion/KirbyPlumbingTree.lean`. Ring-first, no `sorry`, no axiom; all 62 declarations print only `propext, Classical.choice, Quot.sound`.
+
+- `PlumbingDatum` (= ModularSurgeryDatum + S symmetric + vacuum row S_{0λ} as units, named fields); `planted`/`eval` = tree contraction of Σ_λ Π θ^{a_v} S_{0λ}^{2−deg v} Π S_{λuλv}; `eval_chainTree` (= chainEval); `planted_perm`.
+- Neumann moves at any vertex (`PCtx`, `eval_fill`): `eval_leafBlowUp(_pos/_neg)`, `eval_edgeBlowUp(_pos/_neg)`, `eval_zeroAbsorb`, `eval_zeroLeaf`, `eval_zeroLeaf_root`.
+- Σ(2,3,5): `PTree.linkMat`, `e8Tree`, `e8_linkMat_mul_inv`, `isUnit_det_linkMat_e8`, `H1_e8_subsingleton`; star (−1;−2,−3,−5): `isUnit_det_linkMat_star235` (opposite orientation in Neumann normal form; only homology proved).
+- Instance `tlPlumbing` (SU(2)_k over any field with primitive 4(k+2)-th root); `qIntBal_succ_ne_zero`.
+- Still open: signature b± (Sylvester inertia not in Mathlib); `RTKirbyInvariance` for arbitrary links (bean rttg).
