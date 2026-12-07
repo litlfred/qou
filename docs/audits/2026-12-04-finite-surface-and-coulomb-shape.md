@@ -448,6 +448,31 @@ Profile ratio ρ = ⟨(1/r)V'⟩/(mω²) of the lowest orbit: 0p at A = 16: **0.
   two cheap routes to the half (a universal factor; the Thomas profile). Scope (a), comparison only, nothing wired, no measured value in a
   proof. Conditional on `CrossingStrandBondRangeHypothesis` and the C premise, as D19.
 
+## D22 (2026-12-07): the N = 126 overshoot is in the baseline, not in the shell term (P50–P52 hold; P53 fails at the margin)
+
+Owner card 2026-12-07 01:22Z ("Do all of these"). Preregistered as addendum D22 (commit 43ccfb6c1, pushed before the run); probe
+`gap_attribution_probe.py`, witness `shell-coulomb-attribution-gap-attribution.witness.json`. Literature: Strutinsky 1967, Brack et al.
+1972 (shell part = total minus a shell-free smooth part). Shell part S_X(N) = G_X(N) − G of the projection of X onto the D1 smooth basis
+(comparison-side detrend, as D15).
+
+| (MeV) | N = 20 | 28 | 50 | 82 | 126 |
+|---|---|---|---|---|---|
+| S_AME (shell part of the data) | 1.79 | 2.28 | 2.97 | 3.58 | 3.05 |
+| S_PROD (shell part of the F1 baseline, no shell term) | 11.01 | 8.55 | −1.50 | −0.72 | **3.97** |
+| shell term's own contribution G_{PROD+dB} − G_PROD (k = 2, corpus C) | 8.90 | 2.31 | 3.79 | 5.10 | **4.23** |
+| ratio shell term / S_AME | 5.0 | 1.0 | 1.28 | 1.43 | **1.39** |
+
+- **P50 holds: the F1 baseline carries a spurious 4.0 MeV gap at N = 126** (and 11.0, 8.5 at N = 20, 28), the layered-placement double
+  count found in D13/D15. At N = 50 and 82 it has none (P53 fails only because S_PROD(50) = −1.503 sits 0.003 past the 1.5 bound).
+- **P51 and P52 hold: the shell term itself is uniform across 50, 82 and 126**, 1.28–1.43 times the data's shell part. So the D19
+  "126 overshoot" (8.49 against 3.63) is about 4.0 MeV of baseline plus a shell term that is 1.4× too large everywhere, not a 126-specific
+  failure of the spin-orbit or of the surface. This also explains why D20/D21 could not fix 126 through C.
+- **Consequences.** (1) The N = 126 fix belongs to the macroscopic part: the shell term must sit on a shell-free baseline (the open owner
+  question of D13 and the contact-budget thread, bean qou-brng), not on F1. (2) The remaining shell-term excess is a uniform factor of about
+  1.4 at the heavy closures (down from about 2 in D13), which points at the shell-energy depth rule, not at C. (3) At N = 20 the shell term
+  is 5× the data's shell part: the light closures are where the term is wrong.
+- Scope (a), comparison only, nothing fitted into the model, nothing wired, no measured value in any proof. Conditional as D19.
+
 ## Note 2026-12-05: γγ production forces the two-strand bond
 
 D12 takes `p = 2` from production's port-cap rule. `QOU/Nuclear/BondStrandDecay.lean` (sorry-free;
