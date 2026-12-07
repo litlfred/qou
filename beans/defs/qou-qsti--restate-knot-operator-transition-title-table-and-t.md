@@ -1,7 +1,7 @@
 ---
 # qou-qsti
 title: "Restate knot-operator-transition: title, table and text disagree"
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -25,3 +25,7 @@ Restate the transition table at generic q with correct closures, or reclassify a
 ## Done when
 
 The statement is restated (owner card) or reclassified, and a `prf:` block is written for what is then provable, or the block is marked open with the reason.
+
+## Outcome (2026-12-07)
+
+Restated with owner approval and proved in litlfred/qou#13017 (merged).

@@ -1,7 +1,7 @@
 ---
 # qou-vvpi
 title: "Restate gb-residue-spectral-sum: the decomposition is assumed, not derived"
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -25,3 +25,7 @@ Reclassify as a conjecture, or as the definition of a multi-level mass. The only
 ## Done when
 
 The statement is restated (owner card) or reclassified, and a `prf:` block is written for what is then provable, or the block is marked open with the reason.
+
+## Outcome (2026-12-07)
+
+Restated with owner approval and proved in litlfred/qou#13017 (merged).

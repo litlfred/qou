@@ -25,3 +25,7 @@ Restate to the figure-eight identities and fix the definition of beta*; then wri
 ## Done when
 
 The statement is restated (owner card) or reclassified, and a `prf:` block is written for what is then provable, or the block is marked open with the reason.
+
+## Note (2026-12-07)
+
+No honest definition makes this provable (see litlfred/qou#13017 body). Handed to thread "Critically audit and narrow the conjectures" for a kind change.
