@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-15T18:12:20Z
-updated_at: 2026-12-07T14:55:00Z
+updated_at: 2026-12-07T15:10:00Z
 parent: qou-r9ih
 ---
 
@@ -57,3 +57,4 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 `no_uniformFaddeevLimit_of_one_lt` (new `QOU/Transcendental/MassTheory/ArchimedeanLimitAboveOne.lean`, sorry-free, standard axioms): for x > 1 no real target, LiTwo x or Re Li2(x) included, makes the uniform limit hold; the zeros x^{-1/k} of D_n accumulate at q = 1. PR https://github.com/litlfred/qou/pull/12892, issue #12891. Every case of ArchimedeanLimit is now settled. Open owner choices: a replacement statement for x > 1 (pointwise off resonances / principal value / in measure) and a sentence in conj:dilogarithm-archimedean-limit. Close this bean when #12892 merges.
 
+2026-12-07 15:10Z: owner card 14:16Z "Do all of these". PR #12892 now also states the off-resonance conjecture `OffResonanceArchimedeanLimit` (block + Lean class), and proves brick B1 `archimedeanLimit_band`. Remaining bricks: qou-ikc9, qou-rgmv, qou-lpl9.
