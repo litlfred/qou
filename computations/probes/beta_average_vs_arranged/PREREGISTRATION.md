@@ -36,3 +36,6 @@ Literature basis: the arranged state is a classically ordered isospin "alloy" (L
 * L4 variational (sudden) bound: average of values each ≤ M is ≤ M.
 
 No measured value enters Lean. Comparison numbers use AME only through the existing need / Q_AME fields. No polyfit/lstsq/linspace.
+
+## Amendment 1 (after A2, C1, C2, C4 were computed; before any C3 number)
+C3 as written needs S_gs(A, ⌊A/2⌋), which PR #12901's table holds only where that nuclide has an AME mass: 175 isobars (A ≥ 78) have none, so the heavy band would drop out and the run stopped on an empty band. The definition of S_H is unchanged; the missing S_gs(A, ⌊A/2⌋) is computed with PR #12901's own search (`ground_state(A, Z0, pref_placement(A, Z0))`, re-scored with `strong_mp`), a model count with no measured input. Predictions and the pass bar of C3 are unchanged. Also reported: a check that the search reproduces the table where it exists (10 isobars).
