@@ -1,3 +1,5 @@
+The formula is a restriction argument: an irreducible representation of a larger Hecke algebra, restricted to the copy of $H_3$ on the first three strands, splits into the three irreducibles of $H_3$ with multiplicities given by skew tableau counts, and characters add over direct sums. The base characters are then explicit $2 \times 2$ computations in the seminormal form.
+
 The braid $K$ lives in $H_3(R, q)$ (generators $T_1, T_2$).  The
 representation $\rho_\lambda$ of $H_k(R, q)$ restricts to $H_3(R, q)$
 via the standard inclusion $H_3(R, q) \hookrightarrow H_k(R, q)$
@@ -12,8 +14,8 @@ Taking characters and using additivity yields the formula.
 
 **Base characters (symbolic proofs).**
 
-*Figure-eight.*
-$4_1 = T_1 T_2^{-1} T_1^{-1} T_2$ is the commutator $[T_1, T_2^{-1}]$.
+*The commutator word.*
+Consider $T_1 T_2^{-1} T_1^{-1} T_2$, the commutator $[T_1, T_2^{-1}]$.
 In the symmetric and alternating channels ($\dim = 1$), the eigenvalue
 products are $q \cdot q^{-1} \cdot q^{-1} \cdot q = 1$ and
 $(-q^{-1})(-q)(-q)(-q^{-1}) = 1$ respectively.
@@ -40,10 +42,12 @@ $$
   \qquad\square
 $$
 
+*The factor $T_1 T_2^{-1}$.* Both the figure-eight and the Borromean words are built from $M = T_1 T_2^{-1}$, so its standard character is computed first. The quadratic relation gives $T_2^{-1} = T_2 - h$, hence $\mathrm{tr}(M) = \mathrm{tr}(T_1 T_2) - h\,\mathrm{tr}(T_1)$. With $T_1$ diagonal, $\mathrm{tr}(T_1 T_2) = q\alpha - q^{-1}\gamma = -\frac{1}{q^2+1} - \frac{q^2}{q^2+1} = -1$, and $\mathrm{tr}(T_1) = h$, so $\mathrm{tr}(M) = -1 - h^2 = 2 - [3]_q$. Since $\det T_1 = \det T_2 = -1$, $M$ has determinant $1$, so the powers of $M$ obey the Chebyshev recurrence $\mathrm{tr}(M^{k+1}) = t\,\mathrm{tr}(M^k) - \mathrm{tr}(M^{k-1})$ with $t = \mathrm{tr}(M)$.
+
+The figure-eight is the closure of $M^2 = (T_1 T_2^{-1})^2$, whose standard character is $t^2 - 2 = (2 - [3]_q)^2 - 2$. The value $2 - [3]_q$ computed above for the commutator word $T_1 T_2^{-1} T_1^{-1} T_2$ equals $\mathrm{tr}(M)$, not $\mathrm{tr}(M^2)$. The two standard characters differ, so the commutator word is not conjugate to $M^2$, and the value $2 - [3]_q$ is the standard character of the commutator word rather than of the figure-eight braid.
+
 *Borromean.*
-$B_3 = (T_1 T_2^{-1})^3$.  Since $T_1 T_2^{-1} \in \mathrm{SL}(2)$
-with trace $t = 2 - [3]_q$ (same computation as the first factor of
-$4_1$), the Chebyshev recurrence gives:
+$B_3 = (T_1 T_2^{-1})^3 = M^3$, and the Chebyshev recurrence gives:
 
 $$
   \mathrm{tr}(M^3) = t^3 - 3t
