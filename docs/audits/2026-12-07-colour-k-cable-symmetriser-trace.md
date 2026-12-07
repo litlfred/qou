@@ -57,9 +57,9 @@ With balanced `[n] = (q^n − q^{−n})/(q − q^{−1})` one has `[m+1]_{q²} =
 
 and `tr(SymL b k) = q^{k(k+1)/2} [N+1][N+2] ⋯ [N+k] / [N]^k
 = q^{k(k+1)/2} [k+1]! · dim_q Sym^{k+1}(V_N) / [N]^{k+1}`, with
-`dim_q Sym^n V_N = [N][N+1]⋯[N+n−1]/[n]!`. The factor `[k+1]!` (times the power of `q`) is
+`dim_q Sym^n V_N = [N][N+1]⋯[N+n−1]/[n]!`. Checked in exact rationals at `q = 3/2`, `N ≤ 4`, `k ≤ 5`. The factor `[k+1]!` (times the power of `q`) is
 `Σ_w q^{2ℓ(w)}`, the scalar by which the unnormalised symmetriser exceeds the idempotent, and
-`[N]^{k+1}` is the normalisation `tr(1) = 1`. For `N = 2`: `tr = q^{k(k+1)/2}[k+2]!/[2]^{k}`,
+`[N]^{k+1}` is the normalisation `tr(1) = 1`. For `N = 2`: `tr = q^{k(k+1)/2}[k+2]!/[2]^{k+1}`,
 the `[k+2]`-type quantum dimension of the spin-`(k+1)/2` representation. Whether the corpus's `z`
 takes the value `q^N/[N]` is a property of the tower, not of this lemma; the theorem holds for every
 `z`.
