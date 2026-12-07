@@ -1030,13 +1030,13 @@ noncomputable instance : MonoidalCategory (TLMonObj T hε) :=
         ← Category.assoc, ← tensHom_comp, ← tensHom_comp, uR_nat P.p, Category.assoc, P.idem,
         Category.comp_id, Q.idem]))
 
-noncomputable instance : MonoidalPreadditive (TLMonObj T hε) where
+instance : MonoidalPreadditive (TLMonObj T hε) where
   whiskerLeft_zero := TLMonHom.ext (tensHom_zero_right _)
   zero_whiskerRight := TLMonHom.ext (tensHom_zero_left _)
   whiskerLeft_add f g := TLMonHom.ext (tensHom_add_right _ f.f g.f)
   add_whiskerRight f g := TLMonHom.ext (tensHom_add_left f.f g.f _)
 
-noncomputable instance : MonoidalLinear K (TLMonObj T hε) where
+instance : MonoidalLinear K (TLMonObj T hε) where
   whiskerLeft_smul X {_ _} r f := TLMonHom.ext (tensHom_smul_right r X.p f.f)
   smul_whiskerRight r {_ _} f X := TLMonHom.ext (tensHom_smul_left r f.f X.p)
 
