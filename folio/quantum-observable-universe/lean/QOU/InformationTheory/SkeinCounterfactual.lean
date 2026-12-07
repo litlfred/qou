@@ -91,7 +91,7 @@ variable {S : Type u} {V : Type v} (sys : SkeinObservationSystem S V)
     `halts_of_len_descent`: the open content of q-Collatz is the *existence* of
     such a descent, so a single non-halting orbit destroys every candidate at
     once — not merely the one being tested. -/
-theorem not_descent_of_not_halts (C : S → Prop) (P : S) (hC : C P)
+theorem not_descent_of_not_halts [DecidableEq S] (C : S → Prop) (P : S) (hC : C P)
     (hfwd : ∀ x, C x → x ≠ sys.normalForm → C (sys.step x))
     (hnot : ¬ sys.Halts P) :
     ¬ (∀ x, C x → x ≠ sys.normalForm → sys.len (sys.step x) < sys.len x) := by
@@ -152,7 +152,7 @@ theorem exists_descent_of_halts (C : S → Prop)
 /-- **Descent ⟺ halting on the cone.** Combining with `halts_of_len_descent`:
     the existence of a strict descent measure is not a sufficient condition that
     might be easier to verify — it carries exactly the conjecture's content. -/
-theorem exists_descent_iff_halts (C : S → Prop)
+theorem exists_descent_iff_halts [DecidableEq S] (C : S → Prop)
     (hfwd : ∀ x, C x → x ≠ sys.normalForm → C (sys.step x)) :
     (∃ μ : S → ℕ, ∀ x, C x → x ≠ sys.normalForm → μ (sys.step x) < μ x) ↔
       (∀ x, C x → sys.Halts x) := by
@@ -188,7 +188,7 @@ shared ingredient, hence removes the common route to the **other**. -/
     the normal form) fails at `P`. A q-NS singularity and a q-Collatz divergent
     orbit cannot both be ruled out by one descent lemma — whichever appears first
     destroys the route to both. -/
-theorem not_orbit_descent_of_counterexample (P : S)
+theorem not_orbit_descent_of_counterexample [DecidableEq S] (P : S)
     (hcex : sys.BlowsUp P ∨ ¬ sys.Halts P) :
     ¬ ((∀ k : ℕ, sys.len (sys.step^[k + 1] P) ≤ sys.len (sys.step^[k] P)) ∧
        (∀ k : ℕ, sys.step^[k] P ≠ sys.normalForm →

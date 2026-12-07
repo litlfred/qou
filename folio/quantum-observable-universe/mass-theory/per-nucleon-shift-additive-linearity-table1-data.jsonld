@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Closed-form pole-order shifts $18Z + 21N + 1$ versus recursive Markov-peel evaluations",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity"
+    "papers/quantum-observable-universe/blocks/conj-per-nucleon-shift-additive-linearity"
   ],
   "tags": [
     "extracted-table"

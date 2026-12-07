@@ -22,5 +22,5 @@ export default proposition({
   lean: { ref: "qou:QOU.Transcendental.MassTheory.eos_borromean_cfl",
     validation: "not_checked",
   },
-  uses: ["prop:borromean-hopf-energy-crossover"],
+  uses: ["rem:borromean-hopf-energy-crossover"],
 });

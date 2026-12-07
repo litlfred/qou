@@ -1,0 +1,7 @@
+import { proof } from "../../schema/builders";
+
+export default proof({
+  label: "prf:crystal-photon-collision-invariant",
+  title: "Proof of the hidden collision invariant of a photon on a three-site crystal",
+  uses: ["prop:crystal-photon-collision-invariant", "def:photon", "def:observation"],
+});

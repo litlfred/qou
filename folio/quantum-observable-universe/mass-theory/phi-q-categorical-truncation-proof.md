@@ -57,8 +57,8 @@ where $\mathfrak{m}^{(k)}_{q,\mathcal{K}}$ is the depth-$k$ centre
 projection
 ([unified mass formula](#conj:unified-curvature-rank-mass-formula)).
 
-*Step 4 ($\Phi_q$-product representation).* By
-[quantum dilogarithm = localized torsion volume](#cor:quantum-dilogarithm),
+*Step 4 ($\Phi_q$-product representation).* Conditionally on the conjecture
+[quantum dilogarithm = localized torsion volume](#conj:quantum-dilogarithm),
 the transient trace contribution at $p_i$ evaluates to $\Phi_q(z_i)$.
 That identity is **unstratified** — it equates the whole transient
 trace with the whole dilogarithm and says nothing about levels. The
@@ -107,7 +107,7 @@ contribution. $\square$
 
 **Proof gap closure (partial).**
 The structural bridge for Step 4 — identifying the level-$k$ factor of
-$\Phi_q$ with the depth-$k$ centre stratum — is now provided by
+$\Phi_q$ with the depth-$k$ centre stratum — is provided by
 [partition-depth stratification of $\Phi_q$](#conj:quantum-dilogarithm-stratified).
 That proposition gives the depth-$k$ Frobenius-dual coefficients
 $\phi_q^{(k)}(z_i) \in Z^{(k)}(A)$ such that the partial product
