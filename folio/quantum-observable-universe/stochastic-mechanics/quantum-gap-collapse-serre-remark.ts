@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:quantum-gap-collapse-serre-duality",
-  title: "The classical limit of the aether algebra is the canonical ring of Bring's curve, with Gorenstein duality",
+  title: "The classical limit of the aether algebra is expected to be the canonical ring of Bring's curve, with Gorenstein duality",
   lean: { ref: "qou:QOU.AlgebraicSubstrate.bring_canonical_ring_hilbert_function" },
   uses: ["thm:quantum-gap-collapse"],
   cites: ["edge1978", "hartshorne-1977", "goto-watanabe-1978"],

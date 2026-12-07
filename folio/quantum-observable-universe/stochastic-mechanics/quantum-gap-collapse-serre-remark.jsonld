@@ -12,7 +12,7 @@
   ],
   "label": "rem:quantum-gap-collapse-serre-duality",
   "kind": "remark",
-  "title": "The classical limit of the aether algebra is the canonical ring of Bring's curve, with Gorenstein duality",
+  "title": "The classical limit of the aether algebra is expected to be the canonical ring of Bring's curve, with Gorenstein duality",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-quantum-gap-collapse"
   ],
