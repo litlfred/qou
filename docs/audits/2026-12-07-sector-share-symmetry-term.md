@@ -100,3 +100,39 @@ about a 0.19 chance under the null.
 4. The corpus now uses three different nuclear densities: Coulomb at q0²λ_π, the ladder at the FCC network, and the data
    optimum at λ_π. Deriving one density shared by the Coulomb term and the ladder is the open step. Nothing is wired. A
    change of the ruled density goes to the owner on a card, with this hazard stated.
+
+## 8. The ladder scale from the Law H density (owner card 00:50Z, "A: record + derive shared density"; preregistered 039717745)
+Probe `computations/probes/ladder_scale_law_h/` (witness `law-h-ladder.witness.json`, 80 dps).
+
+The density is the one Law H already uses for the Coulomb term (`2026-12-05-one-radius-law-two-moments.md`): the FCC
+core R0 = c_fcc λ_π A^(1/3) folded with a Gaussian of width σ = 0.58787 λ_π, fixed by the corpus anchor c_eq(3) = q0².
+The Coulomb radius is its rms moment, and the ladder's FCC density is its core. The kinetic symmetry energy is taken in
+local density: a_eff(A) = 11.6732·g(A), with g(A) = (1/A)∫ρ(ρ/ρ_core)^(2/3). Nothing is fitted. The normalisation
+∫ρ = A is checked to 4e-45.
+
+| A | 6 | 16 | 28 | 40 | 65 | 120 | 200 | 250 |
+|---|---|---|---|---|---|---|---|---|
+| g(A) | 0.519 | 0.642 | 0.700 | 0.733 | 0.772 | 0.814 | 0.843 | 0.854 |
+
+| ladder | SSE on r0 | decoys worse |
+|---|---|---|
+| none | 56599 | |
+| K1 FCC continuum (ruled) | 20537 | 71.6 % |
+| **L_H, Law H local density** | **13880** | 85.6 % |
+| K2 sphere r0 = λ_π (post-hoc winner) | 11633 | 99.75 % |
+
+H1 to H4 held: g lies in (0,1) and increases with A, the mean a_eff is 9.27 MeV, L_H beats K1, and it does not beat K2.
+H5 failed: 85.6 % of decoys are worse, below the 95 % bar.
+
+**Reading (scope a).**
+1. With no new parameter, the density the Coulomb thread already uses moves the ladder from 11.67 toward the data. It
+   closes 75 % of the SSE gap between the ruled FCC scale and the sphere optimum, (20537 − 13880)/(20537 − 11633).
+   So the surface of the one Law H density accounts for most of why the ruled FCC continuum overshoots.
+2. What is left is a shape difference. g(A) rises with A (0.70 at A = 28, 0.84 at A = 200), whereas the data prefer
+   an A-flat 8.0. The heavy end is therefore still about 4 % too large in a_eff, and the light end is a little too
+   small. Two pieces are not included: the lattice band mass (§7, K4) and the potential part of the symmetry energy
+   (the like/pn edges, already in `model`).
+3. Coordination: the Coulomb thread reports that mirror pairs with A ≥ 7 sit on the FCC (3/2)λ_π site lattice
+   (PR 11819). That is the same core density as here. So one density, the FCC core plus the Law H surface, now serves
+   Coulomb (point-charge sites) and the ladder (local density) with no fitted number. Nothing is wired. A Conditional
+   row would need a Lean class for the local-density reading, and that is the owner's call.
