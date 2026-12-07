@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T16:52:09.234533+00:00",
-  "commitSha": "beea6df89de4f81e65fc6a95184fc96b3e4b1677",
+  "computedAt": "2026-12-07T17:49:01.476175+00:00",
+  "commitSha": "ba01ba5da9033ceb0cd45e22c878d6b01b46acaf",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,10 +14,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 9,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "4044e1e5c950",
+  "scriptHash": "10cf8924f37c",
   "scriptCommitSha": "cc4a3050b9ec22ff9118b16a9b8f5d4d7d0e49aa",
   "precisionMetadata": {
     "compute_dps": 70,
@@ -30,8 +30,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -210,8 +213,8 @@
           {
             "label": "conj:decay-energy-scale",
             "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
-            "title": "C3: the β-decay energy scale"
+            "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
+            "title": "C3: the nucleon mass-split scale"
           }
         ],
         "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
@@ -251,8 +254,8 @@
           {
             "label": "conj:decay-energy-scale",
             "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
-            "title": "C3: the β-decay energy scale"
+            "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
+            "title": "C3: the nucleon mass-split scale"
           }
         ],
         "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
@@ -1205,8 +1208,8 @@
           {
             "label": "conj:decay-energy-scale",
             "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
-            "title": "C3: the β-decay energy scale"
+            "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
+            "title": "C3: the nucleon mass-split scale"
           }
         ],
         "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
@@ -1228,8 +1231,8 @@
           {
             "label": "conj:decay-energy-scale",
             "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
-            "title": "C3: the β-decay energy scale"
+            "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
+            "title": "C3: the nucleon mass-split scale"
           },
           {
             "label": "conj:em-insertion-adds-to-qbeta",
@@ -1241,32 +1244,6 @@
         "rests_on": [
           "D1",
           "D4"
-        ]
-      },
-      "m_n_one_sided_vertex": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
-        "basis_excerpt": "class OneSidedVertexNormalised",
-        "gloss": "labelled comparison column for m_n: scored Q times (1+o)^-2, o = tanh(ln q), one-sided right-handed weight at two weak vertices; conditional on C1-C3 and TwoVertexOneSided; exponent 2 underived, selected after a first null; never Derived",
-        "conjectures": [
-          {
-            "label": "conj:decay-energy-scale",
-            "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
-            "title": "C3: the β-decay energy scale"
-          },
-          {
-            "label": "conj:one-sided-vertex-normalisation",
-            "md": "folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md",
-            "lean_ref": "qou:QOU.Nuclear.OneSidedVertexNormalisation.TwoVertexOneSided",
-            "title": "A one-sided right-handed weight replaces the symmetric average at both weak vertices of $Q_\\beta$"
-          }
-        ],
-        "rests_on": [
-          "D1",
-          "D3"
         ]
       },
       "q_beta_nine_strand": {
@@ -1748,7 +1725,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 46,
+      "Conditional": 45,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": [],
@@ -1876,8 +1853,8 @@
           "status": "Open; shares A13's site spacing (PR #12799, merged)."
         },
         "D1": {
-          "item": "C3 `DecayEnergyScale`: Q_β = |ε|·E₀",
-          "where": "`QOU/Nuclear/DecayConjectures.lean`",
+          "item": "C3 `NucleonSplitScale` (reading R2, owner 2026-12-07): m_n − m_p = |ε|·Λ, so Q_β = |ε|·Λ − m_e",
+          "where": "`QOU/Nuclear/NucleonSplitScale.lean`",
           "status": "Open."
         },
         "D2": {
@@ -1923,7 +1900,6 @@
         "delta_m_np",
         "q_beta_free_neutron",
         "m_n_em_insertion",
-        "m_n_one_sided_vertex",
         "kashaev_hbar_readout",
         "deuteron_counit_skein",
         "ruled_trace_2h",

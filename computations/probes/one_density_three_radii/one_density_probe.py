@@ -43,6 +43,23 @@ from surface_width_probe import selfenergy_ball_yukawa  # noqa: E402
 
 MASS_TABLE = REPO / "computations/mass-table-comprehensive.witness.json"
 T3D = REPO / "computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json"
+# A cached part is reused only if its inputs match the run that wrote it (issue #12961: the 2026-12-07 mass-table
+# change left stale parts that a plain run silently reused). Witnesses are keyed on their payload, not their
+# provenance stamps; code files on their bytes.
+PART_WITNESSES = [MASS_TABLE, T3D, REPO / "computations/pauli-ladder-conditional.witness.json"]
+PART_CODE = [REPO / "computations/nuclear_shell_term.py", REPO / "computations/coulomb_energy.py",
+             REPO / "computations/pauli_ladder_conditional.py", Path(__file__).resolve()]
+
+
+def _inputs_key() -> str:
+    import hashlib
+    h = hashlib.sha256()
+    for f in PART_WITNESSES:
+        d = json.loads(f.read_text())
+        h.update(json.dumps(d.get("data", d), sort_keys=True).encode())
+    for f in PART_CODE:
+        h.update(f.read_bytes())
+    return h.hexdigest()[:16]
 AME = REPO / "computations/data/ame2020.json"
 BANDS = [("A_2_to_16", 2, 16), ("A_17_to_56", 17, 56), ("A_57_to_150", 57, 150), ("A_151_plus", 151, 10_000)]
 H = mpf(100)
@@ -215,13 +232,17 @@ def main() -> int:
     only = [a for a in sys.argv[1:] if a in variants]
     parts = HERE / "parts"
     parts.mkdir(exist_ok=True)
+    key = _inputs_key()
     for name, v in variants.items():
         part = parts / f"{name}.json"
         if only and name not in only:
             continue
         if not only and part.exists():
-            out["variants"][name] = json.loads(part.read_text())
-            continue
+            cached = json.loads(part.read_text())
+            if cached.pop("_inputs_key", None) == key:
+                out["variants"][name] = cached
+                continue
+            print(name, "cached part is stale (inputs changed); recomputing", flush=True)
         B, Bl, shell_rms, ec208 = {}, {}, [], None
         sh = shells[v["shell"]]
         for (A, Z), (bp, ec, bs) in rows.items():
@@ -262,7 +283,7 @@ def main() -> int:
                                "A_16_56_208": [mp.nstr(g_yukawa(A), 8) for A in (16, 56, 208)],
                                "a_eff_mean_on_qbeta_rows_MeV": mp.nstr(mean([eps_fcc * gs[a] / 3 for a, _ in trans]), 8)}
         out["variants"][name] = res
-        _awj(part, res, indent=1)
+        _awj(part, {**res, "_inputs_key": key}, indent=1)
         print(name, {k: v_ for k, v_ in res.items() if k != "mirror_rows"}, flush=True)
 
     if only:
