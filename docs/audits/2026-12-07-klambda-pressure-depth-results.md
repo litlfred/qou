@@ -24,8 +24,7 @@ All towers are real to the printed precision (imaginary parts are enclosed aroun
   here rather than relayed.
 - **P1, P2, P3 all give towers of order 10⁶**, so none is O(1) and the May `|tower| < 2`
   diagnostic fails by six orders of magnitude. Scope (a): this refutes the pressure rule only.
-- The real-depth tower P1 sits between the two integer cuts, as `Φ(μ)/Φ(q^{−k}μ)` is monotone
-  in `k` for these spectra.
+- For all three atoms the real-depth tower P1 lies between the two integer cuts.
 
 ## Why it had to fail (exact, no data)
 
