@@ -89,3 +89,20 @@ Negative for colour, as predicted: under N30 the colour factor is 1 on all four 
 (`colour_factor_one_lepton_boson`). The lepton/boson separation in `def:labelled-mass-trace`
 rests on the weak 2-cable label, so both N30 and N31 separate them through strand count.
 `computations/probes/lepton_boson_colour_label/`.
+
+## 6. Generations through the tanh/arctan formal group laws, on the tower (owner 2026-12-07 01:59–02:03Z)
+
+Preregistered (`computations/probes/fgl_generation_tower/PREREGISTRATION.md`, own commits), exact.
+Corpus: `TanhChartGroupLaw.lean` already has both laws as one formula; audit
+`2026-12-06-quantum-hyperbolic-functions-and-formal-group-laws.md`. **No quantum function ring on
+Bring's surface is defined in the corpus** (the only `O_q` object is `O_q(S²)` in `PhotonWave.lean`;
+Bring is a degree-3 cover of `S²` branched at the 12 icosahedral vertices, so a candidate is a
+degree-3 branched extension of the Podleś sphere; not constructed, no literature source found yet
+beyond Klimek–Lesniewski's quantum disc, CMP 146 (1992)).
+
+What it shows (RESULT.md): (i) across arctan, `[p]` reduces to Frobenius times the q-involution
+exactly at `p ≡ 3 (mod 4)`, first at 3; (ii) the ladder filter gives three on `S₅` only, because μ,
+τ need its odd permutations; through the `SU(2)` lift it gives `{1, 2, 3, 5}`; (iii) the Hecke/TL
+tower at the icosahedral level `q = e^{iπ/5}` saturates at exactly three strands (principal graph
+`A₄`, depth 3), the one saturating three-level filtration found; (iv) none of these puts one
+generation on each level. Reading only; nothing wired.
