@@ -1,5 +1,9 @@
 -- Quantum Observable Universe — Lean 4 Formalization
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.MassTheory.FiveTwoOffset.Defs
+import QOU.MassTheory.FiveTwoOffset.Bounds
+import QOU.MassTheory.FiveTwoOffset.Perturb
+import QOU.MassTheory.FiveTwoOffset.Signs
 import QOU.MassTheory.LeptonBundleNahmTauSelector
 --
 import QOU.BringsSurface.QGenericBase
@@ -2485,6 +2489,9 @@ import QOU.StandardModel.HyperchargeSignIsBringOrientation
 import QOU.StandardModel.BraidChiralityBlindToHyperchargeSign
 import QOU.StandardModel.HyperchargeWittClass
 import QOU.StandardModel.HyperchargeZ16Count
+import QOU.StandardModel.AnomalyInvertibleClassLeptonNumber
+import QOU.MassTheory.AnnularLabelStrandCount
+import QOU.QuantumGroup.FormalProjectiveCayleyTower
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
 import QOU.StandardModel.CharacterCompletenessTable
 import QOU.StandardModel.Sl5BrokenRoots
@@ -2798,6 +2805,9 @@ import QOU.Transcendental.MassTheory.BranchIntegerPinning
 import QOU.Transcendental.MassTheory.MarginalRatioExtensivity
 import QOU.Transcendental.MassTheory.MassVolDensity
 import QOU.Transcendental.MassTheory.SaddleOffsetZeroCut
+import QOU.Transcendental.MassTheory.FiveTwoOffset.ESum
+import QOU.Transcendental.MassTheory.FiveTwoOffset.Tower
+import QOU.Transcendental.MassTheory.FiveTwoOffset.Zero
 import QOU.Transcendental.MassTheory.LeptonBundleNahmTauSelector
 import QOU.MassTheory.InteractionFactorAlgebraicCore
 import QOU.MassTheory.TorusInflection
