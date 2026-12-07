@@ -12,7 +12,7 @@ import Mathlib.Tactic.NoncommRing
 # The field-sum quantum pressure on an electrical network
 
 Owner question, 2026-12-07 (thread "Restate quantum pressure and explore the field-sum
-version"): the quantum pressure at a point as the sum, over all particles in the ether, of
+version"): the quantum pressure at a point as the sum, over all particles in the aether, of
 their attractive and repulsive fields; finite because the fields decay, so a given precision
 needs only a causally connected region; with confinement levels as the cutoffs.
 
