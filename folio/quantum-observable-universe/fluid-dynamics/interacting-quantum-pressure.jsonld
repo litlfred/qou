@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-interacting-quantum-pressure",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:interacting-quantum-pressure",
+  "kind": "proposition",
+  "title": "The interacting quantum partition function and the exact one-site link to the field-sum pressure",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/prop-field-sum-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "cites": [
+    "references/widom1963",
+    "references/dorfler-bullo2013"
+  ],
+  "tags": [
+    "quantum-pressure",
+    "fluid-dynamics",
+    "partition-function",
+    "divided-powers",
+    "schur-complement",
+    "insertion"
+  ],
+  "leanRef": "qou:QOU.Information.InteractingQuantumPressure.interactingZ_step",
+  "text": "interacting-quantum-pressure.md",
+  "provenance": "authored"
+}
