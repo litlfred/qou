@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-07T17:16:36.996194+00:00",
-  "commitSha": "a044c95f57a1a2924ca3a322a5becd930e4d4a48",
+  "computedAt": "2026-12-07T17:33:56.765756+00:00",
+  "commitSha": "e33af587503fb40dcb33e116991ee8dfbedd5fd8",
   "assertions": [
     {
       "name": "m_p_matches_codata_within_1ppm",
@@ -46,7 +46,7 @@
   "computation": "m-p-substrate-identity-50dps",
   "scriptFile": "m_p_substrate_identity_50dps.py",
   "scriptHash": "d434326e7068",
-  "scriptCommitSha": "c7db7d4bd963898c80c2704a6b2ff51a5b2f3b26",
+  "scriptCommitSha": "d21e0fe09faf91c881d4f4c85702f0cb26f870bb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
