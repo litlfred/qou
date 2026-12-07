@@ -1040,6 +1040,23 @@
         "reviewed_at": "2026-12-07T14:47:35.000Z",
         "reviewed_sha": "5765be3d6bad0f286d9a2b85de77887f8ad177b3",
         "evidence": "Statement now names the hypotheses the proof uses: the kernel lemma's two reductions, (R) regularisation by the antipode self-pairing, (N) the 1/4 prefactor. Step 1 uses the kernel lemma, Step 2 cites (R), Step 3 explains why the wedge factor alone does not fix the prefactor and cites (N); the conclusion and the inherited Moebius invariance follow from these. Proof is conditional on the named hypotheses, and says so."
+      },
+      {
+        "field_hash": {
+          "md": "89ac7fe51d57",
+          "ts": "883da525aa5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:46:59.000Z",
+        "reviewed_sha": "30f76f18bfd292a59240b78c933e8fd314197c58",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "da-lean-narrative-divergence": [

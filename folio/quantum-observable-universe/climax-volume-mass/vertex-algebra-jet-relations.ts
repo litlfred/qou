@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "note", date: "2026-12-07", body: "J-5 restated (owner card, group B statement fixes): conjugation-invariant elements of H^(n)(q) are central, not scalar. The inline proof moved to `prf:vertex-algebra-jet-relations`. The Lean sibling has no observability declaration to update." },
+    { kind: "note", date: "2026-12-07", body: "The Lean sibling has no declaration for J-5 (conjugation-invariant elements of H^(n)(q) are central)." },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:vertex-algebra-jet-relations",

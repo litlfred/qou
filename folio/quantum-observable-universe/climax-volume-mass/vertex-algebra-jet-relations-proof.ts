@@ -9,7 +9,7 @@ export default proof({
     "rem:prolongation-categorical",
   ],
   authorNotes: [
-    { kind: "note", date: "2026-12-07", body: "Moved from an inline `## Proof` section of the statement block (owner card, group B statement fixes). J-5 restated to 'w is central in H^(n)(q)', imposed level by level; the earlier propagation argument from level 0 is withdrawn because the centre is not preserved by the jet embedding." },
+    { kind: "note", date: "2026-12-07", body: "J-5 is imposed level by level: centrality does not propagate from level 0, because the jet embedding does not preserve the centre." },
   ],
   lean: { ref: "qou:QOU.VertexAlgebra.JetRelations.euler_level_stable",
     validation: "not_checked",

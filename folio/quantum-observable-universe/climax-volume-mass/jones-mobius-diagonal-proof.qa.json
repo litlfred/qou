@@ -1050,6 +1050,23 @@
         "reviewed_at": "2026-12-07T14:48:37.000Z",
         "reviewed_sha": "5765be3d6bad0f286d9a2b85de77887f8ad177b3",
         "evidence": "Statement now names the contact hypothesis C(rho) = tr_M(rho(beta_K)); the proof cites it, applies the Jones-Markov theorem to get C = J_K, and rearranges E_cat = T_reg - C. Each step follows; conditional on the named hypothesis."
+      },
+      {
+        "field_hash": {
+          "md": "4866684a3a33",
+          "ts": "cb2c4e3eefed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:46:59.000Z",
+        "reviewed_sha": "30f76f18bfd292a59240b78c933e8fd314197c58",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "da-lean-narrative-divergence": [
