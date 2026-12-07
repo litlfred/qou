@@ -377,6 +377,8 @@ blocks and extrapolate.
 ## Checklist
 
 - [ ] Dual-sibling blocks enumerated
+- [ ] Result blocks with no Lean sibling are a `conj:` with beans or cite an
+      external paper; otherwise flagged ([`qou-content-architecture`](qou-content-architecture.md) §3)
 - [ ] Class-A stubs identified via bulk grep
 - [ ] Class-B/C/D findings produced with quoted statements
 - [ ] Each finding has verified file paths + line numbers
