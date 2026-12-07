@@ -33,8 +33,8 @@ Riley's parabolic representations (`QOU.Core.RileyParabolicRepresentation`):
 
 * `FigureEightFundamentalDomain` — the two regular ideal tetrahedra
   `T₁ = (∞, −ω, 0, 1)`, `T₂ = (∞, −1, 0, ω)` (placed concretely below as images of
-  Milnor's normalized chimney) overlap in a null set and form a fundamental domain for
-  `rileyGroup₄₁`. Proved toward it, in `QOU.Core.RileyParabolicRepresentation`: the four
+  Milnor's normalized chimney; proved disjoint, `figureEightT₁_disjoint_T₂`) form a
+  fundamental domain for `rileyGroup₄₁`. Proved toward it, in `QOU.Core.RileyParabolicRepresentation`: the four
   face pairings on ideal vertices and the two edge cycles of length six with identity
   cycle transformation — the combinatorial hypotheses of Poincaré's polyhedron theorem.
   What stays named: Poincaré's theorem itself (with its completeness and side
@@ -187,13 +187,77 @@ noncomputable def figureEightT₂ : Set (Fin 3 → ℝ) :=
   placedIdealTet (placeAt ⟨-(1 / 2), Real.sqrt 3 / 6⟩) (Real.pi / 2)
     (Real.pi / 3) (Real.pi / 3) (Real.pi / 3)
 
+/-! ### `T₁` and `T₂` are disjoint: `T₁` lies below the real axis, `T₂` above -/
+
+theorem placeAt_apply_one (m : ℂ) {q : Fin 3 → ℝ} (hq : q ∈ upperHalfSpace) :
+    poincareExt (placeAt m : Matrix (Fin 2) (Fin 2) ℂ) q 1 = m.im + (Real.sqrt 3)⁻¹ * q 1 := by
+  have hs : 0 < Real.sqrt (Real.sqrt 3) := Real.sqrt_pos.mpr (Real.sqrt_pos.mpr (by norm_num))
+  have hc : ((Real.sqrt (Real.sqrt 3))⁻¹ : ℂ) ≠ 0 := by exact_mod_cast (inv_pos.mpr hs).ne'
+  show poincareExt (translation m * QOU.Core.MobiusDivisionRing.diagonal _ _) q 1 = _
+  rw [poincareExt_mul (det_translation m) (det_diagonal hc) hq, poincareExt_diagonal hc,
+    poincareExt_translation]
+  simp only [Pi.add_apply]
+  rw [diagLin_apply]
+  have h2 : (Real.sqrt (Real.sqrt 3))⁻¹ ^ 2 = (Real.sqrt 3)⁻¹ := by
+    rw [inv_pow, Real.sq_sqrt (Real.sqrt_nonneg 3)]
+  simp [horiz, ← Complex.ofReal_inv, h2]
+
+theorem mem_chordHalfplane_pi_div_two {w : ℝ × ℝ}
+    (hw : w ∈ chordHalfplane 1 (Real.pi / 2) (Real.pi / 3)) : w.2 < 1 / 2 := by
+  simpa [chordHalfplane, Real.cos_pi_div_three] using hw
+
+theorem mem_chordHalfplane_three_pi_div_two {w : ℝ × ℝ}
+    (hw : w ∈ chordHalfplane 1 (Real.pi / 2 + Real.pi) (Real.pi / 3)) : -(1 / 2) < w.2 := by
+  simp [chordHalfplane, Real.cos_pi_div_three, Real.cos_add_pi, Real.sin_add_pi] at hw
+  linarith
+
+theorem sqrt_three_div_six : (Real.sqrt 3)⁻¹ * (1 / 2) = Real.sqrt 3 / 6 := by
+  have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hp : 0 < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
+  field_simp
+  nlinarith [h3]
+
+theorem figureEightT₁_subset : figureEightT₁ ⊆ {p | p 1 < 0} := by
+  rintro _ ⟨q, hq, rfl⟩
+  have hqH := chimney_subset_upperHalfSpace _ _ hq
+  have hb : (q 0, q 1) ∈ chordHalfplane 1 (Real.pi / 2) (Real.pi / 3) := by
+    have := hq.1.1.1
+    rwa [show Real.pi / 6 + Real.pi / 3 = Real.pi / 2 by ring] at this
+  have h := mem_chordHalfplane_pi_div_two hb
+  show poincareExt _ q 1 < 0
+  rw [placeAt_apply_one _ hqH]
+  have hp : 0 < (Real.sqrt 3)⁻¹ := inv_pos.mpr (Real.sqrt_pos.mpr (by norm_num))
+  have := mul_lt_mul_of_pos_left h hp
+  rw [sqrt_three_div_six] at this
+  simp only at this ⊢
+  linarith
+
+theorem figureEightT₂_subset : figureEightT₂ ⊆ {p | 0 < p 1} := by
+  rintro _ ⟨q, hq, rfl⟩
+  have hqH := chimney_subset_upperHalfSpace _ _ hq
+  have hb : (q 0, q 1) ∈ chordHalfplane 1 (Real.pi / 2 + Real.pi) (Real.pi / 3) := by
+    have := hq.1.1.2
+    rwa [show Real.pi / 2 + 2 * (Real.pi / 3) + Real.pi / 3 = Real.pi / 2 + Real.pi by ring]
+      at this
+  have h := mem_chordHalfplane_three_pi_div_two hb
+  show 0 < poincareExt _ q 1
+  rw [placeAt_apply_one _ hqH]
+  have hp : 0 < (Real.sqrt 3)⁻¹ := inv_pos.mpr (Real.sqrt_pos.mpr (by norm_num))
+  have := mul_lt_mul_of_pos_left h hp
+  rw [mul_neg, sqrt_three_div_six] at this
+  simp only at this ⊢
+  linarith
+
+/-- **`T₁` and `T₂` are disjoint** (so in particular they overlap in a null set). -/
+theorem figureEightT₁_disjoint_T₂ : Disjoint figureEightT₁ figureEightT₂ :=
+  Set.disjoint_left.mpr fun p h₁ h₂ =>
+    lt_asymm (show p 1 < 0 from figureEightT₁_subset h₁) (show 0 < p 1 from figureEightT₂_subset h₂)
+
 /-- **The named hypothesis for `4₁`** (Poincaré's polyhedron theorem applied to Riley's
 face pairings; Thurston notes Ch. 4). A `Prop`-valued class with **no instance**: the
 face pairings and edge cycles are proved in `QOU.Core.RileyParabolicRepresentation`;
 the conclusion of Poincaré's theorem is not. -/
 class FigureEightFundamentalDomain : Prop where
-  /-- `T₁` and `T₂` overlap in a null set. -/
-  aedisjoint : AEDisjoint hypVolume figureEightT₁ figureEightT₂
   /-- `T₁ ∪ T₂` is a fundamental domain for Riley's group. -/
   isFundamentalDomain : IsFundamentalDomain rileyGroup₄₁ (figureEightT₁ ∪ figureEightT₂) hypVolume
 
@@ -220,8 +284,8 @@ theorem quotientVolume_figureEight [h : FigureEightFundamentalDomain] :
     intro i j hij
     fin_cases i <;> fin_cases j
     · exact absurd rfl hij
-    · exact h.aedisjoint
-    · exact h.aedisjoint.symm
+    · exact figureEightT₁_disjoint_T₂.aedisjoint
+    · exact figureEightT₁_disjoint_T₂.symm.aedisjoint
     · exact absurd rfl hij
   have hT : ∀ (m : ℂ) (t : ℝ), hypVolume (placedIdealTet (placeAt m) t (Real.pi / 3)
       (Real.pi / 3) (Real.pi / 3)) = ENNReal.ofReal (Cl_2 (Real.pi / 3)) := by

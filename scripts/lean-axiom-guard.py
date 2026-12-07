@@ -777,6 +777,7 @@ QOU.Transcendental.MassTheory.HyperbolicManifoldVolume | QOU.Archimedean.Hyperbo
 QOU.Transcendental.MassTheory.HyperbolicManifoldVolume | QOU.Archimedean.HyperbolicManifoldVolume.isFundamentalDomain_slab | clean
 QOU.Transcendental.MassTheory.HyperbolicManifoldVolume | QOU.Archimedean.HyperbolicManifoldVolume.quotientVolume_parabolicGroup | clean
 QOU.Transcendental.MassTheory.KnotComplementVolume | QOU.Archimedean.KnotComplementVolume.omega_sq_add | clean
+QOU.Transcendental.MassTheory.KnotComplementVolume | QOU.Archimedean.KnotComplementVolume.figureEightT₁_disjoint_T₂ | clean
 QOU.Transcendental.MassTheory.KnotComplementVolume | QOU.Archimedean.KnotComplementVolume.rileyHolonomy₄₁ | clean
 QOU.Transcendental.MassTheory.KnotComplementVolume | QOU.Archimedean.KnotComplementVolume.rileyHolonomy₅₂ | clean
 QOU.Transcendental.MassTheory.KnotComplementVolume | QOU.Archimedean.KnotComplementVolume.quotientVolume_figureEight | clean

@@ -176,10 +176,6 @@ theorem quotientVolume_eq_sum [Countable Γ] {ι : Type*} [Fintype ι] (P : ι �
 
 /-! ## §3 — ideal tetrahedra placed in `H³` -/
 
-theorem chimney_subset_upperHalfSpace (T : Set (ℝ × ℝ)) (R : ℝ) :
-    chimney T R ⊆ upperHalfSpace := fun _ hp =>
-  lt_of_le_of_lt (Real.sqrt_nonneg _) hp.2
-
 /-- **An ideal tetrahedron placed by `g ∈ SL(2, ℂ)`**: the image under the Poincaré
 extension of `g` of Milnor's normalized ideal tetrahedron with vertex `∞` and dihedral
 angles `(α, β, γ)` — the chimney over the triangle inscribed in the unit circle
