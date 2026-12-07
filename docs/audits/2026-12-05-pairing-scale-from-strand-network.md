@@ -125,3 +125,32 @@ beyond 220 remain unexplained (deformation or the A^{−1/3} radius law are unte
 (±12 %), so the dim_q(27) = 29.43 match (Addendum 2) is within that convention spread and cannot discriminate. The structure that fixes the size is
 therefore still open; what this adds is that any candidate must reproduce level and shape together, and the step in Ω_F is not it.
 Scope (a): V1 vs V2 chosen after seeing both (both reported); nothing wired; no Lean class.
+
+## Addendum 6: is the remaining A-shape the isospin dependence of the gap? (preregistration 7, 3 trials) — negative
+`PREREGISTRATION_ISOSPIN.md` committed and pushed first (021e2d975); probe `isospin_probe.py`, witness `isospin.witness.json`. Exact
+arithmetic (Fractions; the V1 capacity in Cardano closed form, evaluated at the end).
+
+**Literature.** Hove, Jensen and Riisager 2014 (arXiv 1408.6166): A^{1/3}Δ = a·((N−Z)/A)² + b, a ≈ −43 MeV, b ≈ 6.9 MeV for even-even
+A > 50, slope small or zero for Z < 50; a linear |N−Z|/A form fits about as well. Bertsch, Bertulani, Nazarewicz, Schunck and Stoitsov 2009
+(arXiv 0812.0747): Δ̃ = c/A^{0.31}; the gap follows the single-particle level density at the Fermi surface, is quenched at N = 15, 29, 51,
+83, 125 and lowered by deformation. The literature coefficients were used as a comparison factor only, not fitted, not proposed for wiring.
+
+| trial | factor dividing c_i | spread of 12 bin medians | mean c | fall 101–150 → 221–400 | rise 17–30 → 101–150 |
+|---|---|---|---|---|---|
+| I0 | none (reproduces V1) | 35.4 % | 33.1 | −26.8 % | +13.8 % |
+| I1 | 1 − (43/6.9)x², x = (N−Z)/A | 33.0 % | 40.5 | −16.3 % | +4.8 % |
+| I2 | 1 − (12/7.5)\|x\| | 35.3 % | 44.2 | −18.4 % | +8.8 % |
+
+P1 (I1 spread < 25 %) failed, P2 (I1 heavy fall within 10 %) failed, P3 (rise stays > 15 %) failed, P4 (I2 gives the same verdict) held.
+**Verdict: the isospin factor, applied to every nucleus as preregistered, is not the remaining half of the A-shape.** It removes about 40 %
+of the heavy fall, but it also lifts the light bins (light AME nuclei with odd N or Z reach x ≈ 0.3), so the spread barely moves.
+
+**Post hoc, not preregistered (`isospin_posthoc_z50_probe.py`, `isospin-posthoc-z50.witness.json`).** Applying the factor only for Z > 50,
+where the literature reports a nonzero slope: the heavy fall becomes −9.9 % (I1) and −8.9 % (I2), but the spread grows to 39 % and 51 %
+because the peak at A ≈ 101–150 is then +28.5 % and +37.7 % above the light bin. This look was chosen after seeing the result and is not
+evidence. What it suggests, for a future preregistration: the shape that remains is a *peak* at A ≈ 100–150, which is where high-j
+intruder orbits (g9/2, h11/2) put a large level degeneracy at the Fermi surface; the literature attributes the gap to that level density
+(Bertsch et al. 2009). The oscillator-shell capacity Ω_V1 has no j-resolution, so a j-resolved capacity at the Fermi level (with the
+spin-orbit class of qou-jn4w) is the next candidate; it ties the pairing shape to the shell term.
+
+Scope (a). Nothing wired, no Lean class, no measured value in any proof. Bean qou-r6r0 stays open.
