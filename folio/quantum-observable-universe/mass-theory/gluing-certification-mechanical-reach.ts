@@ -26,5 +26,6 @@ export default theorem({
     validation: "leanok",
   },
   uses: ["thm:gluing-equations-do-not-detect-hyperbolicity"],
+  proofs: ["prf:gluing-certification-mechanical-reach"],
   cites: ["thurston1978", "neumann-zagier1985"],
 });

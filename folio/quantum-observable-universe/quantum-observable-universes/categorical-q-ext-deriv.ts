@@ -10,6 +10,7 @@ export default definition({
   },
   uses: [
     "def:categorical-connection",
+    "def:categorical-reeb",
     "def:aether-parameter",
     "prop:positive-definite-dagger",
   ],
