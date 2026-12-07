@@ -9,6 +9,7 @@ export default proposition({
     "prop:hoefsmit-binding-amplitude",
     "prop:meson-kaon-pion-hecke-seifert",
   ],
+  proofs: ["prf:gen3-meson-phi-hecke-seifert"],
   cites: [
     "jones1987",
     "kassel1995",

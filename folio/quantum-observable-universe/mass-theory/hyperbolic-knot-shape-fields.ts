@@ -25,5 +25,6 @@ export default proposition({
     validation: "leanok",
   },
   uses: ["prop:thurston-volume-additivity"],
+  proofs: ["prf:hyperbolic-knot-shape-fields"],
   cites: ["thurston1978", "neumann-zagier1985", "martelli2016"],
 });

@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hyperbolic-knot-shape-fields"
+  ],
   "cites": [
     "references/thurston1978",
     "references/neumann-zagier1985",

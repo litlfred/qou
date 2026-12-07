@@ -1,6 +1,7 @@
 """Arms P, L1, L1E, LE of PREREGISTRATION.md on the 2542-nucleus table. mpmath only, scope (a).
 Needs binding_error_budget/rows_cache.json. Splits each nucleus's unshared edge sum by edge class (tetrahedra containing the edge)."""
 from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj  # noqa: E402,F401
 from qou_substrate.witness import q0_stamped
 import os, sys, json
 from collections import defaultdict
@@ -49,4 +50,4 @@ if __name__ == "__main__":
     with Pool(4) as p:
         for z, n, a, b in p.imap_unordered(_job, [(r["Z"], r["N"]) for r in order], chunksize=4): sp[(z, n)] = (a, None)
     half = mp.mpf(1) / 2
-    json.dump({f"{z},{n}": v[0] for (z, n), v in sp.items()}, open(os.path.join(H, "edge_buckets_cache.json"), "w"))
+    _awj(os.path.join(H, "edge_buckets_cache.json"), {f"{z},{n}": v[0] for (z, n), v in sp.items()})
