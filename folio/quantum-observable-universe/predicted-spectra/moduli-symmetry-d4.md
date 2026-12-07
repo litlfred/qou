@@ -1,4 +1,4 @@
-The two natural involutions on the :refterm[aether]{#aether} moduli line $\mathbb{C}^\times$,
+The two natural symmetries of the :refterm[aether]{#aether} moduli line $\mathbb{C}^\times$, a rotation $\sigma$ of order $4$ and an involution $\tau$,
 
 $$
   \sigma\colon q \mapsto iq

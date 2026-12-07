@@ -455,7 +455,7 @@ to analysis. -/
     If the Yekutieli obstruction class κ_n is non-trivial, then
     the Chern–Simons period integral at level n is non-zero.
 
-    LaTeX: `\label{prop:cs-evaluation-faithfulness}` -/
+    LaTeX: `\label{conj:cs-evaluation-faithfulness}` -/
 structure CSEvaluationFaithful where
   /-- The lifting condition with obstruction classes. -/
   ylc : QOU.Torsion.YekutieliLiftingCondition ℝ

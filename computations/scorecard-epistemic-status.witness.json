@@ -3,6 +3,8 @@
   "engineVersion": "python 3.13.18",
   "computedAt": "2026-12-07T15:45:02.071167+00:00",
   "commitSha": "561293aeffb8470d000db2b0aed2276cb34bb9fa",
+  "computedAt": "2026-12-07T13:22:02.232621+00:00",
+  "commitSha": "69f31ae259fb7dbddf6b147714cbb17b34653b1e",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -19,6 +21,8 @@
   "scriptFile": "scorecard_epistemic_status.py",
   "scriptHash": "4044e1e5c950",
   "scriptCommitSha": "b940df7461a1986987dfe939f4ed0f5b27d1a879",
+  "scriptHash": "bd8871f51b9f",
+  "scriptCommitSha": "d26002907b3e7374e80b876a2cfc726e03125138",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

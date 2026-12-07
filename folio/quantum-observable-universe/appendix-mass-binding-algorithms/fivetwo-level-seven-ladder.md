@@ -38,10 +38,13 @@ $$
 7T_3 = 2h_A - h_B + 4h_C .
 $$
 
-The three coefficient triples are cyclic shifts of $(1,2,4)$ — the **quadratic
-residues mod $7$**. That is where the $7$ in $m_k/7$ originates: not from an
-identity that happens to have a seven in it, but from the multiplicative
-structure of $(\mathbb{Z}/7)^{\times}$ acting on the three real conjugates.
+The $7$ in $m_k/7$ is the determinant of the linear system that the three
+five-term instances become after reflection; the certificate rows are the rows
+of its adjugate, up to sign. In every row the coefficient magnitudes are $1$,
+$2$ and $4$, the quadratic residues mod $7$, each used once: the magnitude
+triples are cyclic shifts of $(1,4,2)$, and the $h_B$ coefficient is negative
+in every row. Reading this as the action of $(\mathbb{Z}/7)^{\times}$ on the
+three real conjugates is an observation; the certificate does not prove it.
 
 ## Why the cleared form, and not the divided one
 

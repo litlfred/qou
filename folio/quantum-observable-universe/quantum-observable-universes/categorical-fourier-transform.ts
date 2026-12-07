@@ -10,6 +10,7 @@ export default definition({
   },
   uses: [
     "def:categorical-laplace",
+    "conj:categorical-laplace-monoidal",
     "prop:tannaka-krein-reconstruction",
     "rem:brings-smoothness",
   ],

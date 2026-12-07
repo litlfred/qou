@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-gram-degeneracy-blocks-connes"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-finite-connes-forces-trivial-kernel"
+  ],
   "tags": [
     "connes-distance",
     "radical-quotient",
