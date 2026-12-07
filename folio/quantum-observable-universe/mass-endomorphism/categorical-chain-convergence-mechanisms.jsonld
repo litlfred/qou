@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Convergence of $\\mathfrak{Q}_\\beta^{\\text{cat}}$'s infinite product: per-knot c(K) brane-tower bound + inter-knot linking-number locality (Habiro-ring interpretation)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-beta-categorical-precision-ladder"
+    "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder"
   ],
   "cites": [
     "references/habiro2002",

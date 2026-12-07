@@ -1,4 +1,4 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
 /**
  * The unified ρ_K formula — graded expansion replacing the empirical
@@ -16,8 +16,8 @@ import { proposition } from "../../schema/builders";
  *     log-additive form fails (`rho-k-pair-gen-extension.witness.json`);
  *     proper Wedderburn-block coupling needed.
  */
-export default proposition({
-  label: "prop:rho-k-graded-expansion",
+export default remark({
+  label: "rem:rho-k-graded-expansion",
   title:
     "Graded expansion of the categorical density $\\rho_K = \\rho_K^{\\mathrm{LO}} + \\rho_K^{\\text{single-gen}} + \\rho_K^{\\text{pair-gen}} + \\dots$",
   cites: ["wenzl1988"],
@@ -52,6 +52,7 @@ export default proposition({
     "wedderburn-coupling",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Reclassified from a proposition to a remark: its only support is a fit or a comparison with measured data, so it is not proved (owner card 2026-12-07, thread \"Write mass-theory narrative proofs\")." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The script `rho-k-markov-multiplicativity.witness.json` numerically verifies the\n\n (see `atomic-braid-mass-paper-formula.witness.json` and the `rho-k-pair-gen-extension.witness.json` table)." },
     {
       kind: "note",

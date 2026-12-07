@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-atomic-mass-gb-nf",
     "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
-    "papers/quantum-observable-universe/blocks/prop-rho-k-graded-expansion",
+    "papers/quantum-observable-universe/blocks/rem-rho-k-graded-expansion",
     "papers/quantum-observable-universe/blocks/prop-alpha-shift-torus-knot",
     "papers/quantum-observable-universe/blocks/prop-alpha-em-shift-multiplicative-chain",
     "papers/quantum-observable-universe/blocks/conj-binding-scale-catalan",
