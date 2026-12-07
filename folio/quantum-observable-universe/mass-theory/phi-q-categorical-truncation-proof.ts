@@ -9,7 +9,7 @@ export default remark({
     "prop:categorical-mass-markov",
     // Step 4's starting identity: the transient trace at p_i evaluates to
     // Phi_q(z_i). Unstratified, which is why the next entry is also needed.
-    "cor:quantum-dilogarithm",
+    "conj:quantum-dilogarithm",
     // The level-by-level refinement Step 4 actually consumes, and which the
     // gap-closure section already names as the structural bridge for it.
     "conj:quantum-dilogarithm-stratified",

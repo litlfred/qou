@@ -40,14 +40,23 @@ that is checked here: a companion result
 exhibits $S(\varphi) = \varphi^{2}$ satisfying both hypotheses, with the
 conclusion reading $\pi^{2} = 0 + \pi^{2}$.
 
-That example is deliberately trivial — its purpose is to rule out the vacuous
-reading, not to supply evidence. The check with real content is numerical: on
-the actual arc, $S' = 2\varphi$ holds per root to $4.6 \times 10^{-41}$ and
-summed to $9.2 \times 10^{-41}$.
+That example is deliberately trivial: its purpose is to rule out the vacuous
+reading, not to supply evidence. The content check is the actual envelope, below.
 
 ## Scope
 
-The derivative hypothesis is an input. What is proved here is the passage from
-that hypothesis to the total $\pi^{2}$, tolerating one exceptional point — the
-integration step, not the identification of the integrand. The numerical
-measurement above is what supports the integrand; the integrand itself is not proved.
+As stated, the proposition is the integration step: it takes the derivative
+and continuity as hypotheses and passes from them to the total $\pi^{2}$,
+tolerating one exceptional point.
+
+For the concrete labelling of the three roots along the arc, both hypotheses
+are now proved in Lean
+(`FiveTwoEnvelopeInstance.lean`). There $S' = 2\varphi$ holds at every
+$\varphi \in (0,\pi)$ where the pair discriminant is nonzero
+(`hasDerivAt_envelopeS_concrete_of_ne`), and $S$ is continuous on $[0,\pi]$,
+including the endpoint $\varphi = \pi$ where two dilogarithm arguments lie on
+the cut (`continuousOn_envelopeS_concrete`). The collision exists by the
+intermediate value theorem and is unique, because the discriminant reduces to a
+quartic with a single minimum in the relevant range. Together these give
+$S(\pi) - S(0) = \pi^{2}$ for the actual envelope with no remaining hypothesis
+(`envelopeS_total_concrete_final`).

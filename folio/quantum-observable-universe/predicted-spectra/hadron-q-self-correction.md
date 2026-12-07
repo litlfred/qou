@@ -8,7 +8,7 @@ $$
 
 with background value $q_0$ and hadron self-deformation $\delta q(p, n)$.
 
-Let $\mathcal{N}(Z, N) = Z\mathfrak{p} \oplus N\mathfrak{n}$ be a nucleus ([stable nucleus](#def:stable-nucleus)). The signed crossing excess—the imbalance between positive ($\mathfrak{p}$--$\mathfrak{p}$) and negative ($\mathfrak{n}$--$\mathfrak{n}$) Hopf crossings—determines the self-deformation of the aether parameter:
+Let $\mathcal{N}(Z, N) = Z\mathfrak{p} \oplus N\mathfrak{n}$ be a nucleus ([stable nucleus](#def:stable-nucleus)). The signed crossing excess, the imbalance between positive ($\mathfrak{p}$--$\mathfrak{p}$) and negative ($\mathfrak{n}$--$\mathfrak{n}$) Hopf crossings, is taken as a modelling postulate to determine the self-deformation of the aether parameter:
 
 $$
   \delta q(p, n)

@@ -32,8 +32,17 @@ $$
 W_{-1}(0) = \begin{pmatrix} 0 & -2 \\ 1 & 1 \end{pmatrix},
 \quad \det W_{-1}(0) = 2,
 \qquad
-S^{+}(0) = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix},
+2S^{+}(0) = \begin{pmatrix} 2 & 6 \\ 0 & 2 \end{pmatrix},
 \quad
+2S^{-}(0) = \begin{pmatrix} 2 & 0 \\ -6 & 2 \end{pmatrix}.
+$$
+
+*If $2$ is not a zero divisor in the coefficient ring, for example over
+$\mathbb{Z}$, it follows that*
+
+$$
+S^{+}(0) = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix},
+\qquad
 S^{-}(0) = \begin{pmatrix} 1 & 0 \\ -3 & 1 \end{pmatrix}.
 $$
 

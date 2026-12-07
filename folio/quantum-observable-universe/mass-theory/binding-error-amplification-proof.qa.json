@@ -1937,7 +1937,7 @@
           "in_degree": 0,
           "cone_size": 4,
           "depth": 4,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1968,7 +1968,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 0.000075,
+          "pagerank": 7.5e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -2729,6 +2729,23 @@
         "severity": "minor",
         "evidence": "Full read at b7fc183094e: rename to M_bound; table relabelled nuclear mass (values match AME nuclear masses); the corollary now says the mass needs relative precision eps*B/M_bound, i.e. 130 to 840 times finer than the binding target (B/M = 0.119 % deuteron, 0.759 % He-4, checked). 'canonical hostile' is now 'numerically hostile'.",
         "notes": "'Binding is the amplified shadow of the bound-state mass error: any residual ... is magnified by A' restates the proposition just proved. Pre-existing."
+      },
+      {
+        "field_hash": {
+          "md": "3e57ce1bf05a",
+          "ts": "3adb6da38f5a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:30:24.000Z",
+        "reviewed_sha": "0d5d72b4b35eec4625b9296c1fd4d2f9ea230149",
+        "evidence": "The Corollary paragraph with its restating closer is no longer in the proof; the proof is the two-line identity with one opening sentence stating the idea. No measured values in the proof."
       }
     ],
     "trap-performed-warmth": [
@@ -2878,6 +2895,23 @@
         "reviewed_at": "2026-11-21T16:07:04.000Z",
         "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
         "evidence": "Full read at b7fc183094e: rename to M_bound; table relabelled nuclear mass (values match AME nuclear masses); the corollary now says the mass needs relative precision eps*B/M_bound, i.e. 130 to 840 times finer than the binding target (B/M = 0.119 % deuteron, 0.759 % He-4, checked). 'canonical hostile' is now 'numerically hostile'. The 'canonical hostile' substitution is gone."
+      },
+      {
+        "field_hash": {
+          "md": "3e57ce1bf05a",
+          "ts": "3adb6da38f5a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:30:24.000Z",
+        "reviewed_sha": "0d5d72b4b35eec4625b9296c1fd4d2f9ea230149",
+        "evidence": "'canonical hostile' is gone; em-dash replaced; every sentence reads aloud."
       }
     ],
     "wall-base-ring-minimal": [

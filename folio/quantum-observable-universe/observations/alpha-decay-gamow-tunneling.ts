@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:alpha-decay-gamow-tunneling",
+export default remark({
+  label: "rem:alpha-decay-gamow-tunneling",
+  renamedFrom: ["prop:alpha-decay-gamow-tunneling"],
   title:
     "Zero-parameter Gamow--Gurney--Condon $\\alpha$-decay tunneling and the $N=126$ shell-closure hindrance",
   lean: {

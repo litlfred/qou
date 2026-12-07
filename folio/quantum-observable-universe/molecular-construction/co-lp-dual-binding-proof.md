@@ -4,7 +4,7 @@ The bond-selection program has a positive reward for every channel it opens and 
 $$
   \max_x \sum_i b_i x_i \quad\text{subject to}\quad \sum_i x_i \le V_{CO}, \qquad 0 \le x_i \le 1 .
 $$
-Each channel is a copy of the covalent channel of [$H_2$](#prop:h2-lp-dual-binding), and we assume, as the hypothesis of this proposition, that it binds: $b_i > 0$. The values of $b_i$ come from [the $q$-integer mass formula](#conj:q-integer-mass-formula), which is where the conditional status of the statement enters; the count below depends on their signs alone.
+Each channel is a copy of the covalent channel of [$H_2$](#conj:h2-lp-dual-binding), and we assume, as the hypothesis of this proposition, that it binds: $b_i > 0$. The values of $b_i$ come from [the $q$-integer mass formula](#conj:q-integer-mass-formula), which is where the conditional status of the statement enters; the count below depends on their signs alone.
 
 **The budget.** A covalent channel uses one bonding capacity at each end, so the number of channels is at most the capacity of each atom, and $V_{CO} = \min(\mathrm{cap}_C, \mathrm{cap}_O)$. The capacity of a second-row atom of atomic number $Z$ is the octet count $\mathrm{cap}(Z) = \min(v, 8 - v)$, where $v = Z - 2$ is its number of valence electrons outside the $1s^2$ core: the atom can pair each unpaired valence electron, and it cannot accept more pairs than it lacks for a closed octet. Carbon ($v = 4$) has capacity $4$ and oxygen ($v = 6$) has capacity $2$, so $V_{CO} = 2$.
 

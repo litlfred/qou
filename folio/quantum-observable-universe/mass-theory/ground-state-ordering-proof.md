@@ -1,5 +1,3 @@
-**Scope.** This proof establishes the inequality $\Phi_q(p\,n\,n\,n\,n) < \Phi_q(n\,p\,n\,n\,n)$ for every $1 < q \le 6/5$ at the canonical Markov parameter $z = q^3/(q^2+1)$. More generally, it holds for every $z$ in the window $-q^{-1} < z < q$ at which the sorted readout at position $1$ is non-negative (Step 4). It does not establish that the interleaved arrangement is the maximiser among all five arrangements, and it does not cover the tallies quoted for $A \le 16$.
-
 The idea is that every transfer factor is a polynomial in one fixed $2\times 2$ matrix. So all factors commute, and each readout is a weighted sum of two eigenvalue products. The two arrangements differ only at their first two positions, and there the difference of the readout products factors into terms whose signs can be read off.
 
 **Step 1: the readout in eigen-coordinates.** By the [transfer-matrix construction](#prop:beta-decay-transfer-matrix), the [typed crossings](#def:typed-crossing-operator) give the factors $T(d) = S + d\,\mathbf{1}$, where
@@ -55,4 +53,6 @@ $$
 \Phi_q(p\,n\,n\,n\,n) - \Phi_q(n\,p\,n\,n\,n) = \log R_{\mathrm{sort}} - \log R_{\mathrm{int}} < 0 .
 $$
 
-The sorted arrangement therefore has strictly smaller volume, and the interleaved, tail-packed arrangement is not the minimiser at $A = 5$, $Z = 1$. The window condition alone is not enough for this. When $z$ is close to $-q^{-1}$, $R_{\mathrm{sort}}$ is negative and its absolute value can exceed $R_{\mathrm{int}}$. ∎
+The sorted arrangement therefore has strictly smaller volume, and the interleaved, tail-packed arrangement is not the minimiser at $A = 5$, $Z = 1$.
+
+The same last step proves the general clause. For any $q > 1$ and any $z$ in the window, Step 3 gives $R_{\mathrm{int}} > R_{\mathrm{sort}}$; if in addition the sorted position-$1$ readout is non-negative, then $0 \le R_{\mathrm{sort}} < R_{\mathrm{int}}$, and if the shared readouts $\hat V_2, \hat V_3$ are non-zero, multiplying both sides by $|\hat V_2\hat V_3|$ and taking logarithms gives the same strict inequality of volumes. The window condition alone is not enough. When $z$ is close to $-q^{-1}$, $R_{\mathrm{sort}}$ is negative and its absolute value can exceed $R_{\mathrm{int}}$; at $q = 11/10$, $z = 0$ both products are negative and $|R_{\mathrm{sort}}| > |R_{\mathrm{int}}|$. The equality at $q = 1$ is the vanishing of the gap noted in Step 3. ∎
