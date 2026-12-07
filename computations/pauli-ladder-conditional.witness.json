@@ -1,8 +1,8 @@
 {
   "engine": "python-flint arb, certified cuts",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T01:36:01.013583+00:00",
-  "commitSha": "bb6381029c96bf9328fb446cac7095dd27fe36f7",
+  "computedAt": "2026-12-07T07:27:57.152528+00:00",
+  "commitSha": "2a7eb6415fdb6c04831a76f983c70c8100d7871a",
   "assertions": [
     {
       "name": "a_kin_is_eps_F_over_3",
@@ -42,7 +42,7 @@
   "computation": "pauli-ladder-conditional",
   "scriptFile": "pauli_ladder_conditional.py",
   "scriptHash": "f6c352f3a238",
-  "scriptCommitSha": "b885299e923bea4e283ae13098a01901b35b9916",
+  "scriptCommitSha": "f7dcd936e99e95343f5b60d4c5b2e0a8bc3e006d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -52,8 +52,6 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "1.18.1",
-    "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "cvxpy": "absent"
   },
@@ -85,16 +83,16 @@
     },
     "binding": {
       "count": 2542,
-      "production_mean_abs_pct": "6.107266",
-      "production_median_abs_pct": "5.4324513",
-      "conditional_mean_abs_pct": "11.173049",
-      "conditional_median_abs_pct": "9.442767",
-      "conditional_within_10pct": 1481,
-      "conditional_bound": 2539,
+      "production_mean_abs_pct": "5.8433044",
+      "production_median_abs_pct": "5.4147323",
+      "conditional_mean_abs_pct": "10.848349",
+      "conditional_median_abs_pct": "9.4392268",
+      "conditional_within_10pct": 1485,
+      "conditional_bound": 2540,
       "conditional_signed_mean_pct_by_band": {
-        "A_2_to_16": "-53.0082",
-        "A_17_to_56": "-16.1843",
-        "A_57_to_150": "-10.2508",
+        "A_2_to_16": "-48.4693",
+        "A_17_to_56": "-14.5902",
+        "A_57_to_150": "-10.2424",
         "A_151_plus": "-8.02479"
       }
     },

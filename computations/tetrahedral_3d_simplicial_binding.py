@@ -857,8 +857,13 @@ class TetrahedralSimplicialEvaluator:
         s = mp.mpf(1) / 2 if bond_share is None else mp.mpf(bond_share)
         comp = self.complex_for_a(a_val)
         pp, npf = comp["p_pref"], comp["n_pref"]
+        # Charge-symmetric labelling (owner card 2026-12-07 06:45Z, full-table score in
+        # computations/probes/odd_odd_nz_wire): the minority species takes the p_pref sites. Every
+        # strong count below depends only on like/unlike structure, so a nuclide and its mirror get
+        # the same strong part; before, proton-rich nuclides got other counts than their mirrors.
+        z_lab = min(z_val, n_val)
         is_p = [False] * a_val
-        for idx in (pp[:z_val] if z_val <= len(pp) else pp + npf[: z_val - len(pp)]):
+        for idx in (pp[:z_lab] if z_lab <= len(pp) else pp + npf[: z_lab - len(pp)]):
             is_p[idx] = True
         b_like = self.b_pair_mev * self.w_like_ratio
         w_face = self.b_pair_mev * self.rho_q1
