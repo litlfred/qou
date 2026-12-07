@@ -11,7 +11,7 @@ import Mathlib.Tactic.Positivity
 (from `conj:qbeta-per-block-chi-closed-forms`, PR #1764) and the
 generic $c_k$ depth-$d$ ladder recursion structure
 `QOU.QBeta.CKRecursion.CKRecursion` (from
-`prop:q-beta-c-k-recursion-from-habiro-q-difference`, landed on main
+`conj:q-beta-c-k-recursion-from-habiro-q-difference`, landed on main
 2026-06-03).**
 
 The two recursions are STRUCTURALLY DIFFERENT — the z-recursion has
