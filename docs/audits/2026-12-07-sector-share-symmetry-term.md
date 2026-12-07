@@ -68,3 +68,35 @@ is added and nothing is wired.
 ## 6. Literature
 The binomial or Fermi-gas origin of the (N−Z)²/A term is the textbook one (Weizsäcker 1935; Bethe–Bacher 1936, the
 symmetry term as a statistical effect). It is cited here as context and was not used to choose anything.
+
+## 7. Follow-up: which corpus density sets the ladder scale? (preregistered 548e9e635)
+Probe `computations/probes/ladder_scale_density/` (witness `ladder-scale-density.witness.json`, 80 dps). Each candidate
+is the ladder at the kinetic scale of a corpus density; none is fitted. Target r0 = need − model on 1009 β⁻ rows; null =
+2000 log-uniform scales on [1, 30] MeV.
+
+| candidate | a_kin (MeV) | SSE (all) | decoys worse | SSE (odd A) | decoys worse |
+|---|---|---|---|---|---|
+| K2 sphere, r0 = λ_π | 8.0224 | 11633 | **99.75 %** | 5309 | 98.95 % |
+| K3 Coulomb cell, r0 = q0²λ_π | 5.2850 | 17007 | 77.9 % | 7539 | 79.6 % |
+| K4 FCC lattice band (DOS mass 2.4366) | 4.7908 | 19077 | 74.1 % | 8488 | 75.1 % |
+| K1 FCC continuum (ruled 2026-12-04) | 11.6732 | 20537 | 71.6 % | 10313 | 68.5 % |
+| no ladder | 0 | 56599 | | 26348 | |
+
+The diagnostic optimum is a* = 8.078 MeV on all rows and 7.844 on odd A. It is not proposed.
+
+All four predictions Q1 to Q4 held. Q3 held only on its letter: K2 clears 99 % on all rows, but the other candidates sit
+near 70 to 80 %, not below 50 %.
+
+**Selection hazard, stated plainly.** The preregistration was written after §3's post-hoc fit had shown a_eff ≈ 8.025
+on the same rows. So K2's win is not a blind test. There are 4 candidates, so a single pass at the 95th percentile has
+about a 0.19 chance under the null.
+
+**Reading (scope a).**
+1. The data prefer the sphere density r0 = λ_π, the value used before the owner's FCC tap of 2026-12-04. The optimum
+   lies within 0.7 % of it.
+2. The ruled FCC continuum scale (11.67) is the worst of the four, which is the overshoot seen in r1.
+3. Two derived corrections overcorrect to 4.8 to 5.3: the FCC band mass and the Coulomb cell. Neither combination is
+   tested here.
+4. The corpus now uses three different nuclear densities: Coulomb at q0²λ_π, the ladder at the FCC network, and the data
+   optimum at λ_π. Deriving one density shared by the Coulomb term and the ladder is the open step. Nothing is wired. A
+   change of the ruled density goes to the owner on a card, with this hazard stated.
