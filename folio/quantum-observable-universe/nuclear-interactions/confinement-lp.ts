@@ -15,7 +15,7 @@ export default proposition({
     "lp-duality",
   ],
   lean: {
-    ref: "qou:QOU.Interactions.lp_achieves_zero_trace",
+    ref: "qou:QOU.Interactions.confinement_lp_parts",
     validation: "not_checked",
   },
   uses: ["prop:confinement-operator-selection"],

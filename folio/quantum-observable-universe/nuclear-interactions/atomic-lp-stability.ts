@@ -6,7 +6,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:atomic-lp-stability",
   proofs: ["prf:atomic-lp-stability"],
-  lean: { ref: "qou:QOU.ParticleInteractions.atomic_lp_stability", validation: "not_checked" },
+  lean: { ref: "qou:QOU.ParticleInteractions.atomic_lp_stability_solvable", validation: "not_checked" },
   title: "LP stability of the atomic braid",
   uses: ["def:atomic-braid", "def:borromean-baryon", "prop:markov-stabilisation-needs-a-fresh-generator"],
   authorNotes: [

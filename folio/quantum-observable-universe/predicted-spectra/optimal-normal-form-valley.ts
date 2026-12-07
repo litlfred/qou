@@ -18,7 +18,7 @@ export default theorem({
     "nuclear-structure",
   ],
   lean: {
-    ref: "qou:QOU.OptimalNF.optimal_nf_is_standard_basis",
+    ref: "qou:QOU.OptimalNF.optimal_nf_prefix_closed_count",
     validation: "stub",
   },
   uses: [
