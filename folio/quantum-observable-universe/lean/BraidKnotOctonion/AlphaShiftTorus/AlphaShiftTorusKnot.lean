@@ -10,19 +10,21 @@ For T_{p,k} = closure of (σ_1 σ_2 ⋯ σ_{p-1})^k in B_p,
 
   α_shift(T_{p,k}) := max_{λ ⊢ p} ord_{q=0}^{(-)} χ_λ((σ_1 ⋯ σ_{p-1})^k).
 
-Conjecturally (verified at the test bench (p,k) ∈ {(2,3), (2,5),
-(2,9), (3,4), (3,5), (3,7)}):
+Proved for every p, k ≥ 1 (block sibling
+`mass-theory/alpha-shift-torus-knot.lean`, theorem
+`alpha_shift_torus_knot_seminormal`, sorry-free, using
+`BraidKnotOctonion.AlphaShiftTorus.FullTwistValuation`):
 
-  • The maximizer is V_{(1^p)}.
-  • α_shift(T_{p,k}) = k(p-1).
+  • The maximizer is V_{(1^p)}, uniquely.
+  • α_shift(β_{p,k}) = k(p-1).
 
-Following the convention in AGENTS.md §3b-cond (conditional class
-exception), the proposition is axiomatized as a Lean class
-`HasAlphaShiftTorus` whose instance encodes the witness-verified
-closed form. Downstream propositions (e.g.
-prop:alpha-em-shift-multiplicative-chain) take this class as a
-`[HasAlphaShiftTorus p k]` hypothesis and prove fully verified
-conditional results.
+The test bench (p,k) ∈ {(2,3), (2,5), (2,9), (3,4), (3,5), (3,7)} is an
+independent exact-computation check.
+
+Downstream propositions (e.g. prop:alpha-em-shift-multiplicative-chain)
+take the class `HasAlphaShiftTorus` as a `[HasAlphaShiftTorus p k]`
+hypothesis; since the closed form is now proved, that hypothesis is
+always satisfiable and assumes nothing beyond the proposition.
 -/
 
 import Mathlib.Data.Nat.Basic
@@ -42,23 +44,22 @@ structure CoprimePair where
 
 /-- The shift exponent of a torus knot T_{p,k}.
 
-The conjectured closed form
+The closed form
 `max_{λ ⊢ p} ord_{q=0}^{(-)} χ_λ((σ_1 ⋯ σ_{p-1})^k) = k(p-1)`
-is taken here as the definition.  This collapses the genuine
-combinatorial maximisation over partitions of `p` (verified by the
-`alpha_shift_torus.py` witness on the test bench `(p,k) ∈ {(2,3),
-(2,5), (2,9), (3,4), (3,5), (3,7)}`) into a structural identity.
-A direct Lean derivation from the q-deformed Specht modules with
-their seminormal Hoefsmit basis is not yet possible — those modules
-are not in Mathlib — so we elevate the witness-verified closed form
-to the definition.  The accompanying class `HasAlphaShiftTorus`
-remains, and every instance now closes by `rfl`.
+is used here as the definition, for downstream callers that need
+only the number.  The maximisation itself is proved on the
+seminormal modules by `alpha_shift_torus_knot_seminormal` in the
+block sibling `mass-theory/alpha-shift-torus-knot.lean`: the column
+`(1^p)` has valuation exactly `v(q)^{−k(p−1)}` and every other shape
+strictly less, for any valuation with `v(q) < 1`.  The class
+`HasAlphaShiftTorus` remains for call-site compatibility; every
+instance closes by `rfl`.
 
 -- Ref: [leitner2026] §def α_shift in the alpha-shift-torus-knot.md proof
 -/
 def alphaShift (p k : ℕ) : ℕ := k * (p - 1)
 
-/-- Class axiomatising the witness-verified closed-form
+/-- Class recording the closed form (proved: `alpha_shift_torus_knot_seminormal`)
 α_shift(T_{p,k}) = k(p − 1) on the maximizer V_{(1^p)}.
 
 For each `CoprimePair`, an instance asserts:
