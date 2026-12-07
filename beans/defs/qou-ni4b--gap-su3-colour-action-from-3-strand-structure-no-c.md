@@ -129,3 +129,11 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-04 — owner ruling + new exclusion (PR #11305)
 Owner card 15:21Z: W with Λ³W ≅ 𝟙 stays a named hypothesis (no colour axiom datum, no reuse of flavour W, K0 not counted). New exclusion (argument, not yet Lean; gap map §3b): Rep U_q(sl₂) at generic q has no three-dimensional Hecke-type object — V_j⊗V_j has 2j+1 distinct braiding eigenvalues, and 𝟙³, V⊕𝟙 fail. So W must come from outside the single-fibre category. Once W exists, Kazhdan–Wenzl (1993) pins the colour category to Rep U_q(sl₃) twisted by ω ∈ ℤ/3: a gerbe route (qou-y7vg) must produce a ℤ/3 class.
 Update (same day): the exclusion is now Lean, `QOU/StandardModel/HeckeTypeColourExclusion.lean` (0 sorry; the U_q(sl₂) eigenvalue formula is the cited input), PR #11305 head 498617095ac.
+
+## 2026-12-07 — Kuperberg A₂ spider test (issue #12650, PR #12664)
+
+Prereg a27c2a012, exact over Q(q,t), computations/probes/colour_w_a2_spider/RESULT.md; audit docs/audits/2026-12-07-colour-w-a2-spider.md.
+- W = Sym²_q V (spin 1): CKM web relations only at q, t = ±1. Negative.
+- W = V ⊕ 1 (sl2) / V ⊕ det⁻¹ (gl2): all web relations hold exactly (t = q), faithful (Levi restriction), but not pivotal under convention D (loop [3] needs the rank-3 z₃ pivotal) and not full (3 or 4 colour singlets vs 1).
+- Lean QOU.StandardModel.ColourKazhdanWenzlTwist: KW ℤ/3 cocycle is non-trivial, pulls back to a coboundary on ℤ; Conditional class ColourKazhdanWenzlTwist (no instance).
+N34 not discharged. Bean stays open.
