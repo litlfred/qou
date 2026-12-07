@@ -312,6 +312,21 @@
         "reviewed_at": "2026-12-07T14:22:56.000Z",
         "reviewed_sha": "6809966d8146f693f0ffc1e025b7abf39f32cbf9",
         "notes": "The invalid Step 4 (replacing q^-2 nabla^2 and -hbar^2 nabla_xi^2 by the rough Laplacian, and defining Sc_q to match) is removed. The proof now keeps only the algebraic expansion of D^2, explains via the classical Lichnerowicz argument why the Clifford relation is the missing ingredient (iota_xi squares to zero), and states the result is conditional on the Weitzenbock assembly and the cross-term identification, which are the fields of Lean's QDiracLichnerowiczData; Sc_q = 0 on Bring is likewise a hypothesis. Owner item: statement is unproved."
+      },
+      {
+        "field_hash": {
+          "md": "c88a2d363179",
+          "ts": "fc4a3e818b40"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:48:54.000Z",
+        "reviewed_sha": "1878495ae1a70464ca6dd47cc0e290f515da64ea",
+        "notes": "The statement now assumes the q-Weitzenboeck identity Delta = D^2 + C and C = Sc_q/4 on the instanton saddle; the proof substitutes one into the other, as the Lean record QDiracLichnerowiczData does with its fields weitzenbock and cartan_and_clifford, and explains why neither hypothesis follows from the algebra of D alone. The unconditional form and the Bring case are conj:categorical-lichnerowicz."
       }
     ],
     "da-lean-narrative-divergence": [
