@@ -5,8 +5,8 @@ The depth correspondence ([GS-depth $\leftrightarrow$ Goncharov period-depth cor
 $$
 \dim_{\mathbb{Q}} \bigl( K_{2n-1}(F) \otimes \mathbb{Q} \bigr) =
 \begin{cases}
-  r_1 + r_2 & \text{if } n \text{ even}, \\
-  r_2 & \text{if } n \text{ odd}.
+  r_2 & \text{if } n \text{ even}, \\
+  r_1 + r_2 & \text{if } n \text{ odd}.
 \end{cases}
 $$
 

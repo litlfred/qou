@@ -1627,6 +1627,36 @@
         "reviewed_sha": "f1dd59aff4ed174281d361c4d7533738ac1d1d9c",
         "severity": "major",
         "evidence": "Re-stamp after PR #8818 (cite re-key only; no change to the argument). The 2026-11-15 finding stands: the Lean sibling returns Nonempty CrossedModule from the crossedMod field, and the proof's 'Peiffer identity automatic for the central extension' is not derived from the stated data. Pre-existing on main, not introduced by this PR."
+      },
+      {
+        "field_hash": {
+          "md": "6e500748acf9",
+          "ts": "3f19591b7cfa"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:21:42.000Z",
+        "reviewed_sha": "36e67cd7263240b5b53e541c50b5df2d1f0830cc",
+        "notes": "Peiffer identity and equivariance are now derived: the boundary a -> a.1 lands in the centre, so the conjugation action is trivial and both axioms reduce to commutativity of O_M^x. Warn because the boundary is well defined only if G contains the scalars a.1, i.e. G read as invertible sections of the level-n algebra; for the matrix group SU(2) only a = +-1 qualifies. The proof states this; Lean ccg_crossed_module_structure reads the axioms off structure fields."
+      },
+      {
+        "field_hash": {
+          "md": "9d47f8c7771e",
+          "ts": "3f19591b7cfa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "Statement now takes G_n to be the invertible sections of the level-n algebra containing the scalars; the boundary is then a central homomorphism, the induced action is trivial and both crossed-module axioms reduce to centrality and commutativity of O_M^x."
       }
     ],
     "da-lean-narrative-divergence": [

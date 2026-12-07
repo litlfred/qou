@@ -6,7 +6,7 @@ export default proposition({
   ],
   label: "prop:descent-eigenspaces",
   examples: ["ex:descent-eigenspaces-su2"],
-  title: "Eigenspaces of the descent involution",
+  title: "Eigenspaces of the descent projection",
   tags: ["descent", "eigenspace", "bosonic", "fermionic"],
   // Was `qou:QOU.Torsion.idempotent_direct_sum_decomposition`. No declaration
   // of that name exists anywhere in the tree and the canonical resolver returns

@@ -12,7 +12,7 @@
   ],
   "label": "prop:jet-sw-tau-decomposition",
   "kind": "proposition",
-  "title": "The Seiberg–Witten differential is the jet decomposition of the Archimedean realisation",
+  "title": "Jet decomposition of the realised multiplicative integral into Seiberg–Witten periods",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation",
     "papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum"
