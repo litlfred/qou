@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-10-10T18:19:11Z
-updated_at: 2026-12-07T02:55:00Z
+updated_at: 2026-12-07T03:25:00Z
 parent: b9cj
 ---
 
@@ -486,3 +486,14 @@ Claimed by thread "Replace the fitted k_λ selector with renewal". Preregistered
 `docs/audits/2026-12-07-klambda-renewal-prereg.md` before any proof. Proving H1–H3 in
 `MTower/TruncationRenewal.lean`. Predicted: renewal gives the k = ∞ value exactly but no
 finite k; removing the fitted rule then means k = ∞, an owner decision.
+
+## 2026-12-07 — results: renewal (PR #12705) and the pressure depth (PR #12721)
+
+- Renewal (Lean, commutative ring + one T2 limit step): the k-cut is exactly a renewal depth,
+  the infinite-depth value is exact, and every finite cut is Φ(z)/Φ(q^{-k}z). Renewal supplies
+  no finite k. Owner tapped "Merge proofs only (PR 12705)"; the fitted rule stays, labelled a fit.
+- Pressure depth k⋆ = q/(q−1) (mean renewal depth, Σ j q^{-j} = 1/P), preregistered in
+  e89edecc4: fails, towers ~1e6 for D/T/³He. Computed here in ball arithmetic (no longer
+  relayed): k=1 0.4506/3.6886/1.5054, k=∞ 8.63e8/3.99e8/8.26e8.
+- Untested lead from the literature pass: a per-block depth from the principal specialisation,
+  k_λ = ℓ(λ) (or λ₁). Must be preregistered before scoring.
