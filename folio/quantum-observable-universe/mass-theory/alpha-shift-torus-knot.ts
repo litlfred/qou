@@ -62,7 +62,7 @@ export default proposition({
     "force-carrier",
   ],
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration alpha_shift_torus_knot holds by definition, since alphaShift p k is defined as k(p − 1); the computation of α_shift(β_{p,k}) as the maximal order at q = 0 of the characters χ_λ(β_{p,k}) is not formalised." },
-    { kind: "caveat", date: "2026-11-21", body: "$\\alpha_{\\mathrm{shift}}$ is an invariant of the braid $\\beta_{p,k}$, not of the knot: $T_{p,k} \\cong T_{k,p}$ gives $k(p-1)$ against $p(k-1)$. The maximality argument (the valuation bound via the central full twist) is not formalised; the six pairs of the test bench are an exact-computation check." },
+    { kind: "note", date: "2026-12-07", body: "Lean (block sibling): alternating_character computes $\\chi_{(1^p)}(\\beta_{p,k}) = (-1)^{k(p-1)} q^{-k(p-1)}$ (item 1); contentSum2_bound proves $2c(\\lambda) + p(p-1) \\geq 0$ with equality only at $(1^p)$; alpha_shift_torus_knot derives that $(1^p)$ is the unique maximiser with pole order $k(p-1)$ (item 2), taking as hypotheses the full-twist valuation bound $p \\cdot \\mathrm{ord} \\leq -2k\\,c(\\lambda)$ (from $\\Delta^2|_{V_\\lambda} = q^{2c(\\lambda)}$, since the seminormal modules and Puiseux valuations are not formalised) and the pole order $k(p-1)$ of the alternating monomial. The canonical module `BraidKnotOctonion/AlphaShiftTorus/AlphaShiftTorusKnot.lean` still defines alphaShift as $k(p-1)$ for its downstream callers." },
+    { kind: "caveat", date: "2026-11-21", body: "$\\alpha_{\\mathrm{shift}}$ is an invariant of the braid $\\beta_{p,k}$, not of the knot: $T_{p,k} \\cong T_{k,p}$ gives $k(p-1)$ against $p(k-1)$. The six pairs of the test bench are an exact-computation check." },
   ],
 });
