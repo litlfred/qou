@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Repulsive strength c from network conductance? See PREREGISTRATION.md (committed first). mpmath exact-ish."""
+from qou_substrate.witness import _mpf_strict_json_default
 import itertools, json
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import q0_stamped  # noqa: E402
 from fractions import Fraction
 from pathlib import Path
 import mpmath as mp
@@ -60,5 +62,5 @@ chk = {"N1_hits_within_3x_of_chance": bool(nh <= 3 * chance),
        "N2_no_candidate_hits_both_d_for_one_kp": all(not (set(hits[f"k'={k},d=3/2"]) & set(hits[f"k'={k},d*"])) for k in (3, 4)),
        "N3_pleating_ratios_no_hit": all(not any(l.startswith(("pleat", "1/pleat")) for l in v) for v in hits.values()),
        "N4_fcc_max_below_10": bool(max(v for l, v in cands.items() if l.startswith("FCC A=")) < mp.mpf("10.04277"))}
-print(json.dumps(chk, indent=1))
-Path(__file__).resolve().parent.joinpath("network-conductance.witness.json").write_text(json.dumps({"cands": {k: n(v, 10) for k, v in cands.items()}, "hits": hits, "trials": n_trials, "chance": n(chance, 4), "checks": chk}, indent=1) + "\n")
+print(json.dumps(chk, indent=1, default=_mpf_strict_json_default))
+Path(__file__).resolve().parent.joinpath("network-conductance.witness.json").write_text(json.dumps(q0_stamped({"cands": {k: n(v, 10) for k, v in cands.items()}, "hits": hits, "trials": n_trials, "chance": n(chance, 4), "checks": chk}, 'independent', 'pure graph-conductance combinatorics; never reads q0'), indent=1, default=_mpf_strict_json_default) + "\n")

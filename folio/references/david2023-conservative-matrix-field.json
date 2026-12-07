@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "david2023-conservative-matrix-field",
+  "type": "article-journal",
+  "title": "The conservative matrix field",
+  "author": [
+    {
+      "family": "David",
+      "given": "Ofir"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "number": "arXiv:2303.09318",
+  "note": "ACCESS: arXiv open page (v3, 4 Dec 2023); owner-supplied copy 2026-12-06, not placed in library/. UNVERIFIED: journal venue. Ramanujan Machine framework behind Apery-type recurrences for zeta(3), e, pi, ln 2; no Carlson or Hasse mention (keyword pass). Relevance: context for the polynomial-continued-fraction / recurrence side of the gamma and zeta threads only."
+}

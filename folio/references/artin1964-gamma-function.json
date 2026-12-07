@@ -1,0 +1,20 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "artin1964-gamma-function",
+  "type": "book",
+  "title": "The Gamma Function",
+  "author": [
+    {
+      "family": "Artin",
+      "given": "Emil"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1964
+      ]
+    ]
+  },
+  "note": "ACCESS: Holt, Rinehart and Winston, Athena Series Selected Topics in Mathematics, translated by Michael Butler; owner-supplied PDF (23 pp text, 2026-12-06). Copyrighted translation: NOT placed in library/ (light ingest, owner 2026-12-04). UNVERIFIED: original German Einfuehrung in die Theorie der Gammafunktion (Teubner 1931). Source of the Bohr-Mollerup characterisation for the GammaMultiplication item; snapshot of the specific theorem only if a derivation relies on it."
+}

@@ -1,5 +1,6 @@
 """Step 1 of PREREGISTRATION.md: single-particle levels of the contact graph, A = 2..270, both operators. mpmath + arb only (no float64).
 Writes /tmp/ddhd_levels.json (cache, not committed; 30-digit strings). Usage: python3 levels_probe.py"""
+from qou_substrate.witness import _mpf_strict_json_default
 import os, sys, json, time
 H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate")]
@@ -28,5 +29,5 @@ for A in As:
     for kind in ("GD", "GN"):
         ne, deg, lv = levels(A, kind); LV[str(A)][kind] = [mp.nstr(x, 32) for x in lv]; LV[str(A)]["ne"] = ne
         LV[str(A)]["exposed"] = sum(12 - x for x in deg)
-    if A % 10 == 0: print("A", A, round(time.time() - t0), flush=True); json.dump(LV, open(cache, "w"))
-json.dump(LV, open(cache, "w")); print("done", round(time.time() - t0))
+    if A % 10 == 0: print("A", A, round(time.time() - t0), flush=True); json.dump(LV, open(cache, "w"), default=_mpf_strict_json_default)
+json.dump(LV, open(cache, "w"), default=_mpf_strict_json_default); print("done", round(time.time() - t0))

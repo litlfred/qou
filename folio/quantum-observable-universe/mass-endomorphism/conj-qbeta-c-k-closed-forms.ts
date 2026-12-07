@@ -56,8 +56,8 @@ export default conjecture({
         "z_D base with ZERO c_k rungs, a different object from the +6.02 ppb " +
         "five-rung figure on the retired z = 1 cell. (3) The c₃ value −2.0098 " +
         "recorded in the Evidence table is the pre-PR-#1422 figure; the live " +
-        "convention-C extractions are proton −2.06934257711516783787971951725, " +
-        "muon CODATA-2022 −2.019860311874005, muon CODATA-2018 −2.020200233. " +
+        "convention-C extractions on the CODATA-2022 Q_β are proton −1.7604548583324411373, " +
+        "muon CODATA-2022 −1.7109727797319518, σ(c_3) ≈ 0.79 (the earlier AME-2020-Q values −2.0693 / −2.0202 are withdrawn). " +
         "Proton is named in the block per the owner directive of 2026-08-07 " +
         "(production compute defaults to the proton pin). (4) The other five table " +
         "entries have no live producer: measured 2026-09-14, no file under " +

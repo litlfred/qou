@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T11:16:55.800771+00:00",
-  "commitSha": "125b980adafecc04478c324ccfe3775f40d41b47",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-06T12:40:39.874994+00:00",
+  "commitSha": "2ba9ae737585c6f25ff0c94c6fc9a097b7d3759a",
   "assertions": [
     {
       "name": "qstar_is_simple_zero_no_pole",
@@ -22,27 +22,27 @@
     },
     {
       "name": "swing_is_ladder_1_over_u3_smooth_prefactor",
-      "computed": "2.3716291316445136469108487425964283619864165595564856825345",
-      "expected": 2.37,
+      "computed": "2.37162920025297513867343646864490896885001945269503608063580",
+      "expected": "2.37000000000000000000000000000000000000000000000000000000000",
       "passed": true,
       "tolerance": "0.5",
       "source": "S'(q*) = 2.37 x (1/u^3), smooth O(1) prefactor -- the merged 1/u^3 capstone (#3636) stands; the swing is a representation artifact, not a self-dual pole"
     },
     {
       "name": "anchors_reproduced_exactly",
-      "computed": 0.0,
+      "computed": 1.0,
       "expected": 1.0,
-      "passed": false,
+      "passed": true,
       "tolerance": "0.5",
-      "source": "S(proton)/S(muon) from c3_target_at match the committed anchor-blind witness (genuine opposite-sign crossing at q*)"
+      "source": "S(proton)/S(muon) from c3_target_at match the committed anchor-blind witness (measured at the live CODATA 2022 pins)"
     }
   ],
-  "allPassed": false,
-  "durationMs": 6,
+  "allPassed": true,
+  "durationMs": 4,
   "computation": "qbeta-c3-swing-selfdual-pole-vs-ladder",
   "scriptFile": "qbeta_c3_swing_selfdual_pole_vs_ladder_probe.py",
-  "scriptHash": "de70a9a006ab",
-  "scriptCommitSha": "820230f04daccea1088cfaf5025bd624ec287a6c",
+  "scriptHash": "81eee20f1da9",
+  "scriptCommitSha": "997594c1a63f1d18d3c7457a257358a906f09d81",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,14 +50,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -69,30 +67,30 @@
   "contentBlock": "conj:im-q-physical-role",
   "data": {
     "q_star": {
-      "value": "1.109978593031523288402328",
-      "frac_muon_ward_pct": "79.744448",
-      "S_at_qstar": "-8.042e-56",
-      "anchors_reproduced": false,
+      "value": "1.109978512558623839574375",
+      "frac_muon_ward_pct": "-544.49466",
+      "S_at_qstar": "1.36517e-55",
+      "anchors_reproduced": true,
       "meaning": "S=0: c3 = -Vol(4_1) exactly (pure bar-even, eps=0, CS->0 locus)"
     },
     "finding1_simple_zero": {
-      "S_prime_qstar": "3838404.458",
-      "S_double_prime_qstar": "-370304982.9",
+      "S_prime_qstar": "3838419.78",
+      "S_double_prime_qstar": "-370306764.4",
       "is_simple_zero": true,
       "verdict": "finite S', S'' => analytic simple zero, no pole/branch point; Phi_odd ∝ S does not diverge at q* (rigidity-divergence mechanism unsupported)"
     },
     "finding2_pole_vs_ladder": {
-      "u": "0.00851723598737",
-      "u_squared": "7.25433088645e-5",
-      "pole_form_1_over_abs_u2_minus_1": "1.00007254857",
-      "inv_u_cubed": "1618467.41",
-      "measured_swing_S_prime": "3838404.458",
-      "scale_gap_uladder_over_pole": "1618350.001",
+      "u": "0.0085172247369",
+      "u_squared": "7.25431172189e-5",
+      "pole_form_1_over_abs_u2_minus_1": "1.00007254838",
+      "inv_u_cubed": "1618473.824",
+      "measured_swing_S_prime": "3838419.78",
+      "scale_gap_uladder_over_pole": "1618356.414",
       "pole_form_dead": true,
       "verdict": "1/|u^2-1| ~ 1 is ~6 orders below the swing; q0 not near a u^2->1 self-dual locus; pole reinterpretation refuted (scope-(a))"
     },
     "finding3_ladder_form": {
-      "smooth_prefactor": "2.3716291",
+      "smooth_prefactor": "2.3716292",
       "ladder_form_ok": true,
       "verdict": "S'(q*) = 2.37 x (1/u^3), smooth O(1) prefactor -- the 1/u^3 capstone (merged #3636) stands"
     },

@@ -1,0 +1,32 @@
+muon pin q = 1.1099785956427390467  c_need = 11.9995522354199  s = 12 - c_need = 0.0004477645801  s/12 = 3.73137e-5
+
+== Part 1: integer readings and which have a corpus structure behind them ==
+V_ideal_tet = 1.01494160640965  Vol(4_1)/V_tet = 2.0 (Lean-proved: 2)
+V_oct (ideal regular) = 3.66386237670888  Vol(Borromean)=2 V_oct = 7.32772475341775
+Borromean / V_tet = 7.219848617  (integer? no)   Borromean / Vol(4_1) = 3.609924309
+V_oct / V_tet = 3.609924309
+  3 tetrahedra x 4 vertices                  =  12   source: asserted: no corpus object with 3 tetrahedra
+  6 edges x 2 tetrahedra (4_1)               =  12   source: 2 tets = Lean (FigureEightVolumeSqueeze); 6 edges/tet is textbook
+  2 (outer) x 3 strands x 2 tets of 4_1      =  12   source: strands 3 and 4_1 = 2 tets corpus; product is a reading
+  4 up-tets x 3 edges (FCC site)             =  12   source: Lean FccUpTetrahedraCounting: 4 up-tets per site; 12 edges per site
+  FCC coordination 12                        =  12   source: Lean/textbook; different object (lattice site, not nucleon strand)
+  2 |S_3| = 2 F_Bor(1)                       =  12   source: 2026-11-21 audit: reading
+  every row is q-independent and all equal 12: the count does not discriminate among them
+
+== Part 2: q-dependent tetrahedron pieces at the muon pin vs s ==
+validation: V_T(edge 30) = 1.0149416064  ideal = 1.01494160641
+edge l = 2 ln q = 0.208681463867
+  V_T(q) volume of q-tetrahedron       = 0.001057720464   x/s =    2.36222   |x|/s in powers of h: ln|x/s|/ln h = -0.54922
+  delta FCC edge deficit               =  0.01522382392   x/s =    33.9996   |x|/s in powers of h: ln|x/s|/ln h = -2.2531
+  theta_T(q) - arccos(1/3)             = -0.002539574699   x/s =   -5.67167   |x|/s in powers of h: ln|x/s|/ln h = -1.1088
+  h^2                                  =   0.0437062183   x/s =    97.6098   |x|/s in powers of h: ln|x/s|/ln h = -2.9269
+  hbar_q^2                             = 0.009817188528   x/s =    21.9249   |x|/s in powers of h: ln|x/s|/ln h = -1.9728
+
+trials 25, hits at |ln ratio| < 0.01: 0 (null expectation about 0.0362)
+closest trial (not a result): V_T(q) volume of q-tetrahedron x 1 ratio to s = 2.36222
+for scale, s/h^k: k=2: 0.010245, k=3: 0.049004, k=4: 0.2344, k=5: 1.1212, k=6: 5.3632, k=7: 25.654, k=8: 122.71
+
+== Part 3: integer vs pin-dependent shortfall ==
+c_need at proton pin = 12.0  (round trip, shift 12 - c = 7.28018e-46 )
+c_need at muon pin   = 11.9995522354199  shift = 0.000447765
+shortfall differs between pins by -0.000447765 m_e: a q-independent integer n cannot produce a pin-dependent shift; it fixes the pin-independent 12 only.

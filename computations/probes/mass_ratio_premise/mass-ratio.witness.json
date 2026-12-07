@@ -5,5 +5,7 @@
  "checks": {
   "M2_ten_pct_gives_4p7pct": true,
   "M3_roundtrip_under_0p1pct": true
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "plain MeV mass-premise sensitivity; never reads q0"
 }

@@ -232,11 +232,11 @@ def main() -> int:
                    "Step 15)"},
         {"name": "c3_and_above_rest_on_a_one_sigma_residue",
          "passed": bool(mp.fabs(leftover) / SIGMA < 3
-                        and mp.fabs(dc3 - mp.mpf("1.2619")) < mp.mpf("0.01")),
+                        and mp.fabs(dc3 - mp.mpf("0.7861")) < mp.mpf("0.01")),  # CODATA-2022 sigma(c3); AME-2020 was 1.2619
          "detail": f"what is left for c_3 and every coefficient above is "
                    f"{mp.nstr(leftover, 8)} = {mp.nstr(mp.fabs(leftover) / SIGMA, 4)} sigma; the "
-                   f"absolute bar sigma/u^3 = {mp.nstr(dc3, 6)} reproduces Step 15's "
-                   "independently-propagated 1.2619"},
+                   f"absolute bar sigma/u^3 = {mp.nstr(dc3, 6)} reproduces the CODATA-2022 "
+                   "propagated sigma(c_3) = 0.786 (AME-2020 gave 1.2619)"},
         {"name": "c3_central_value_is_parametrisation_dependent",
          "passed": bool(mp.fabs(c3_corpus - c3_quad) / mp.fabs(c3_corpus) > mp.mpf("0.2")),
          "detail": f"c_3 = {mp.nstr(c3_corpus, 8)} via cos, {mp.nstr(c3_quad, 8)} via "

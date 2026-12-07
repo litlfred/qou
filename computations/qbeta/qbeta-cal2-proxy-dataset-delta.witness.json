@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T14:24:02.724843+00:00",
-  "commitSha": "a887b738d50de18b183f19bda31380997368a24c",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-06T04:45:53.081472+00:00",
+  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
   "assertions": [
     {
       "name": "registry value is route-independent (does not inherit the stale proton)",
@@ -45,7 +45,7 @@
   "computation": "qbeta-cal2-proxy-dataset-delta",
   "scriptFile": "qbeta_cal2_proxy_dataset_delta_probe.py",
   "scriptHash": "40fcc179e163",
-  "scriptCommitSha": "a887b738d50de18b183f19bda31380997368a24c",
+  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -57,11 +57,8 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "832ce4e14a00d523"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
