@@ -1,13 +1,13 @@
 ---
 # qou-mhzl
 title: Choose the Lean successor for prop TLIsXXZChain (substrate-massive-regime)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean
 created_at: 2026-11-22T09:20:30Z
-updated_at: 2026-12-07T17:22:14Z
+updated_at: 2026-12-07T18:35:52Z
 parent: qou-uwyf
 ---
 
@@ -26,3 +26,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
 Owner card 'Apply all three' (17:10Z). PR https://github.com/litlfred/qou/pull/13003 (issue #13001). Complete when it merges.
+
+
+## Closed 2026-12-07
+Done by PR #13003, merged by the owner 2026-12-07.
