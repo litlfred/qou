@@ -1073,6 +1073,7 @@ export default chapter({
         "gram-matrix-spectral-connection",
         "weak-spectral-completeness",
         "weak-symmetric-normalization",
+        "weak-symmetric-normalization-reading",
         "knot-operator-lp-selection",
       ],
     }),

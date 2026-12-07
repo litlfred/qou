@@ -1,18 +1,16 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:weak-symmetric-normalization",
+export default definition({
+  label: "def:weak-symmetric-normalization",
+  defines: ["weak-symmetric-normalization"],
+  renamedFrom: ["conj:weak-symmetric-normalization"],
   title:
-    "Weak-sector symmetric-channel Plancherel normalization $\\mathcal{N}_{\\rm sym}(q)$",
+    "Symmetric-channel polynomial $\\mathcal{N}_{\\rm sym}(q)$",
   lean: {
     ref: "qou:QOU.BraidsAndKnots.weak_symmetric_normalization",
     validation: "not_checked",
   },
-  uses: [
-    "conj:gram-determinant-plancherel-ratio",
-    "prop:weak-spectral-completeness",
-    "conj:electroweak-higgs-torus-link-triplet",
-  ],
+  uses: [],
   tags: [
     "plancherel",
     "weak-coupling",
@@ -33,9 +31,14 @@ export default conjecture({
   },
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Restated from `conj:weak-symmetric-normalization` to a definition (owner card 2026-12-07 15:34Z, \"Make it a definition plus a remark\"; bean `qou-z4ti`). The block now defines only the polynomial, which is unconditional algebra. Its former reading as the electroweak symmetric-channel weight, now superseded, is in `rem:weak-symmetric-normalization-reading`, which carries the former `uses[]`.",
+    },
+    {
       kind: "caveat",
       date: "2026-12-07",
-      body: "**Superseded (bean `qou-z4ti`).** By this block's own 2026-11-21 status note, the bar-self-dual cell trace $\\mathrm{tr}_{\\rm pure}$ supersedes this conjecture. The statement is kept as written, pending a restatement decision by the owner.",
+      body: "**Superseded (bean `qou-z4ti`).** By this block's own 2026-11-21 status note, the bar-self-dual cell trace $\\mathrm{tr}_{\\rm pure}$ supersedes this conjecture. Restated the same day: the polynomial stays here as a definition, and the superseded reading is in `rem:weak-symmetric-normalization-reading`.",
     },
     { kind: "status", date: "2026-11-21", body: "Demoted from `conj:weak-symmetric-normalization` (owner, #8526, 2026-11-21; bean qou-tm3c). The identity $(q^4+q^6+q^8)/3 = q^4(1+q^2+q^4)/3$ is unconditional algebra. Its reading as the electroweak symmetric-channel weight is not derived (the block says so), and an earlier note already called the block demoted and open." },
     {
