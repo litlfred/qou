@@ -1,7 +1,7 @@
 # N18 from locality? Cluster locality on link pieces (2026-12-07)
 
 Issue #12692. Scope (a): diagnostic, nothing is wired, and no measured value enters any statement. Lean:
-`QOU/MassTheory/MTower/ClusterLocality.lean`, sorry-free. Exact check:
+`QOU/MassTheory/MTower/ClusterLocality.lean`, sorry-free and division-free over an Archimedean ordered commutative ring. Exact check:
 `computations/probes/n18_cluster_locality/`, whose preregistration was committed first (7841febd8).
 
 ## 1. Question
@@ -33,7 +33,7 @@ and PR #12649 proved the cable cut and exact renewal. Do these give N18?
 | statement | Lean | prereg |
 |---|---|---|
 | An invariant cross term that gets below every positive bound at some separation is zero | `additive_of_cluster` | P1 |
-| The same with `\|K_d\| ≤ C ρᵈ`, `ρ < 1` | `additive_of_geometric` | P1 |
+| The same with `\|K_d\| ≤ C ρᵈ`, `0 ≤ ρ < 1` (division-free, via a Bernoulli bound) | `additive_of_geometric` | P1 |
 | For a mass with a composition at separation `d` (`⊔` or `#`): invariance plus cluster locality give `M(A ∘ B) = M(A) + M(B)` | `PieceComposition.additive` | P1 |
 | A bounded function, nonzero somewhere on a set closed under products, is not additive there | `not_additive_of_bounded` | P2 |
 | `n ↦ n + [n ≥ 1]` has unit 0 and `n ≤ M(n) ≤ 2n` but is not additive | `growth_not_additive` | P3 |
