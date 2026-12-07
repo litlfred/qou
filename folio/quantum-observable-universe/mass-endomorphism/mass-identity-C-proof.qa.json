@@ -266,6 +266,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "(S↔P column of cor:mass-identity-C row) `.ts` ref `qou:QOU.MassIdentityC` resolves to the library `structure QOU.Torsion.MassIdentityC` (lean/QOU/Torsion/ArchimedeanMassIdentity.lean:65), a data record with no asserted conclusion (only `integrand_nonneg`); the sibling `mass-identity-C.lean` declares no `MassIdentityC` at all and now holds only refutations (`not_nonabelian_stokes`, `not_mass_is_holonomy`) of the old axioms. Nothing in Lean says the categorical mass equals the multiplicative integral. Proof: asserts \"the categorical mass is realised as\" ‖MI∫(∇_A q, L∧F⁺)‖ without any argument linking it to def:mass-identity (‖∫_A∘Ψ∘ϱ‖, an element of End(1)); the realisation is posited, then Stokes is cited"
+      },
+      {
+        "field_hash": {
+          "md": "ef5211cfa3fd",
+          "ts": "f5fee24999d3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:20:47.000Z",
+        "reviewed_sha": "0fcce86eb4d04df025e01c1fefc7ab8eda332804",
+        "evidence": "Gap still applies and the sketch now says so plainly: the identification of ‖∫_A∘Ψ∘ϱ‖ (def:mass-identity, a scalar in End(1)) with ‖MI∫_Σ(∇_A q, L∧F^+)‖ is posited, not derived, and the Kapranov–Yekutieli hypotheses for the nonabelian Stokes step (connection–curvature pair, flatness on Σ) are not checked. Lean holds only refutations of the former axioms. Not fixable in the proof; the corollary is really a choice of realisation. Statement change needed (owner card): reclassify cor:mass-identity-C as a definition of the archimedean realisation (or a conjecture), with Stokes as a remark."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1174,7 +1191,7 @@
           "in_degree": 0,
           "cone_size": 20,
           "depth": 13,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
