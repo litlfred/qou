@@ -929,6 +929,36 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] library ref `global_gluing` is an `instance` returning the `instGlobalRing` field: it says only that a supplied ring is a ring. \"Uniqueness\" is encoded as `numPatches > 0`; the gluing condition is \"each local-to-global map is injective\" (overlaps never appear); the vacuum's existence is a `Nonempty` field. S↔P: \\cite{yekutieli2008, yekutieli2015} construct *twisted* deformation quantizations of Poisson structures on algebraic varieties, whose global object is in general a stack/gerbe of algebroids, not a sheaf of algebras; the proof's conclusion \"patch together into a global sheaf of algebras\" is exactly what \"twisted\" says can fail, and \"Hom(𝟏,Ad A)=0 ⇒ the band is trivial\" is a non-sequitur (the band of a gerbe is a sheaf of groups, not a Hom-space). 𝒪_q(SU(2)) as a \"pronilpotent deformation in ħ_q = 1−q⁻¹\" needs a formal parameter; q(p) is a point value"
+      },
+      {
+        "field_hash": {
+          "md": "bdf6d6da73a8",
+          "ts": "6acc35c05c4d"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:27:13.000Z",
+        "reviewed_sha": "7ce3ed0f74776cece25986566045b076d6503273",
+        "notes": "Non-sequiturs removed: the proof no longer claims Hom(1,Ad A)=0 trivialises the band, distinguishes twisted deformations (stacks of algebroids) from sheaves (not really twisted = gauge gerbe has a global object, which holds in the smooth setting), and reads uniqueness as uniqueness up to twisted gauge equivalence via the twisted quantization bijection. Warn: conditional on the pointwise family O_q(p)(SU(2)) forming a formal twisted deformation and on A_infinity being its global sections; Lean global_gluing only reads a ring field."
+      },
+      {
+        "field_hash": {
+          "md": "fbb9246bb503",
+          "ts": "6acc35c05c4d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "Statement now assumes the twisted-deformation input and the smooth setting, asserts uniqueness up to twisted gauge equivalence, and makes the A_infinity identification conditional; gluing follows from absence of really twisted deformations in the smooth setting, uniqueness from the twisted quantization bijection."
       }
     ],
     "da-lean-narrative-divergence": [

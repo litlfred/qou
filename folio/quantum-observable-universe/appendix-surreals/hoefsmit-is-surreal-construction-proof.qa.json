@@ -1016,6 +1016,36 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: Mathlib and Lean references reworded; the embedding is still taken as a hypothesis. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] The channel labelling is false (counterexample above). \"Compatibility with sums is forced\" refers to no stated sum structure. Self-described \"proof sketch\", with the embedding axiomatised in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "9d0e2af3c74a",
+          "ts": "208bf8549c73"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:15:58.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "Rewritten: Phi is now defined explicitly as the row-choice word s(t) evaluated by Gonshor's map; injectivity is argued in two stages (word records the tableau; Gonshor evaluation separates words at the first difference), item 3 via Gonshor's birthday = word length, and the false channel-as-eigenvalue reading and the undefined 'compatibility with sums' are removed, with the channel names explained as row choices. The Lean theorem is now a sorry-free proof of the combinatorial part; the proof says the surreal/birthday identification rests on Gonshor."
+      },
+      {
+        "field_hash": {
+          "md": "8b4613481685",
+          "ts": "208bf8549c73"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:35.000Z",
+        "reviewed_sha": "4e35f7e9f9d34112c36a79318165236811706d58",
+        "notes": "The statement now names the channels by the row receiving the new box and has codomain No^dy of birthday at most max(n-1,0); the proof's ballot-word argument and Gonshor evaluation prove exactly that, with eigenvalues explicitly not used."
       }
     ],
     "da-lean-narrative-divergence": [

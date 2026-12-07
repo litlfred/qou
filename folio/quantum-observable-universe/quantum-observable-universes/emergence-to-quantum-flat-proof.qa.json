@@ -1895,6 +1895,21 @@
         "reviewed_at": "2026-08-15T10:30:59.951Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no thesis restatement"
+      },
+      {
+        "field_hash": {
+          "md": "5e73b452eba1",
+          "ts": "347872d972a6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:23:31.000Z",
+        "reviewed_sha": "f1bbaff3542ace0af5f46b0a1f3020a9e79252db",
+        "notes": "The closing 'Step 1 guarantees ... dictated by the categorical axioms' sentence (restatement plus flourish, with a TeX em-dash) is removed; Step 3 now ends at F_A^- = 0 plus the crossed-module scope remark, and the opening says what each step contributes."
       }
     ],
     "trap-performed-warmth": [

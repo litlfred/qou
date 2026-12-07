@@ -15,6 +15,7 @@ export default proposition({
     "hecke-algebra",
     "categorical",
   ],
+  proofs: ["prf:braiding-eigenvalue-extraction"],
   lean: { ref: "qou:QOU.braiding_eigenvalue_extraction",
     validation: "not_checked",
   },

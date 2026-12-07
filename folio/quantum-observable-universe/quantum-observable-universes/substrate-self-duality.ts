@@ -25,6 +25,7 @@ export default theorem({
   label: "thm:aether-self-duality",
   renamedFrom: ["thm:substrate-self-duality"],
   title: "Self-duality of the algebraic layer",
+  proofs: ["prf:aether-self-duality"],
   lean: { ref: "qou:QOU.AlgebraicSubstrate.SelfDualPairingData",
     validation: "not_checked",
   },
