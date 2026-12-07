@@ -1,7 +1,7 @@
 import { proposition } from "../../schema/builders";
 
 /**
- * LP dual binding for CO: optimal triple bond.
+ * LP dual binding for CO: covalent active set 2, plus a dative pair for the triple bond.
  */
 export default proposition({
   label: "prop:co-lp-dual-binding",
@@ -18,7 +18,7 @@ export default proposition({
   uses: [
     "conj:q-integer-mass-formula",
     "def:co-molecular-braid",
-    "prop:h2-lp-dual-binding",
+    "conj:h2-lp-dual-binding",
   ],
   tags: ["CO", "LP-dual", "triple-bond", "optimal"],
 });
