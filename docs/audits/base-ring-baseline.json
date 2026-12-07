@@ -3978,10 +3978,6 @@
   "QOU/Nuclear/PairReadoutTensorReduction.lean": {
    "field-class": 3
   },
-  "QOU/Nuclear/PairTermSectorSymmetry.lean": {
-   "field-class": 3,
-   "field-tactic": 1
-  },
   "QOU/Nuclear/ParityMapCandidates.lean": {
    "field-class": 4,
    "field-tactic": 2
