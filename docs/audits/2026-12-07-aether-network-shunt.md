@@ -27,3 +27,21 @@ sl₃, checked symbolically (`computations/probes/aether_network_shunt/sl3_sourc
 - **Open:** what the particle sources J are on this network. The natural candidate is the colour content of a Hecke charge, paired with d by the Markov trace. That is not worked out here. Green's identity has a non-vanishing far-field term, because d grows like qⁿ and G decays like q⁻ⁿ.
 
 No measured value enters any statement.
+
+## Follow-up: every generator, the trace pairing, and the cited facts proved (owner 20:29Z, 20:30Z)
+
+Preregistrations `PREREGISTRATION_SOURCES.md` and `PREREGISTRATION_ALL_REPS.md` were each committed alone before their probe ran. Outputs: `sources_pairing.out.txt` (0 failures, symbolic difference 0) and `all_reps.out.txt` (ALL PASS).
+
+| | Statement | Lean |
+|---|---|---|
+| (e) | `Σ_{n≤N} [n+1] J_n = q C − P₀` (trace read from the far field) | `halfLine_green_identity`, `quantumDim_casoratian_step`, `source_pairing_far_field` |
+| (f) | X = V_k: `m² = [k+1] − (k+1) = dim_q − dim`; sources `−(k−n)[n+1]` for n < k; `0` at q = 1 | `qd_clebschGordan`, `vk_defect`, `vk_shunt_unique`, `vk_wall_sources`, `vk_shunt_classical` |
+| sl₃ fundamental | fusion rule of `[a+1][b+1][a+b+2]`; shunt `(q−t)²`; walls `−d`, vacuum `−2` | `sl3_fund_fusion`, `sl3_fund_defect`, `sl3_fund_wall_sources` |
+| Jones at x = 1 | `Σ_j paths(M,j)[j+1] = [2]^M` | `markov_paths`, `pairing_step` |
+
+All are over a commutative ring with only `qt = 1`, sorry-free, with the standard axioms.
+
+Probe only, not in Lean:
+- The sl₃ adjoint (dimension 8): its shunt is `dim_q − 8`, and its sources lie in the first two layers next to the walls.
+- Unitary characters (z on the unit circle): `m² = χ_X(z) − dim X ≤ 0`, so they give no screening.
+- Jones's formula for a general x ∈ TL_M is still cited. Only x = 1 is proved.
