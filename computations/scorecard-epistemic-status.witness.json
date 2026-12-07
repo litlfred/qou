@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T01:46:00.514596+00:00",
-  "commitSha": "6a1aaa4964fe0d0f39656b16e855bc7f4bde3d1a",
+  "computedAt": "2026-12-07T03:25:29.363230+00:00",
+  "commitSha": "3ebc43f0c3dcc8204000981f008fff0df1c9ee2c",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 70,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "421cd3a8ce68",
-  "scriptCommitSha": "cb9ffcec124aa0de702ba81254d495b5c1c4faba",
+  "scriptHash": "97bc22193002",
+  "scriptCommitSha": "a14711017bf6573e7f43559bae2a7c815dd77885",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,6 +28,7 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -892,6 +893,28 @@
           }
         ]
       },
+      "binding_one_density": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/OneDensityThreeReadings.lean",
+        "basis_excerpt": "class OneDensity",
+        "gloss": "conditional on OneDensity (one density per nucleus: FCC core c_fcc folded with the Yukawa range lambda_pi/2, read by Coulomb, shell term and ladder; no instance) and on the production strong part; units scaling proved, density assumed",
+        "conjectures": [
+          {
+            "label": "conj:one-nuclear-density",
+            "md": "folio/quantum-observable-universe/observations/one-nuclear-density.md",
+            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
+            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
+          },
+          {
+            "label": "conj:site-packed-charge",
+            "md": "folio/quantum-observable-universe/observations/site-packed-charge.md",
+            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
+            "title": "Nuclear charge sits on packed sites one bond apart"
+          }
+        ]
+      },
       "mirror_coulomb_watson_fcc": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -1473,7 +1496,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 42,
+      "Conditional": 43,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []

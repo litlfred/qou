@@ -43,8 +43,8 @@ theorem delta_np_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h2 : (2 : R)
     trace (Dblock q (-(1 / 2)) (Vn q) ^ 2) - trace (Dblock q (1 / 2) (Vp q) ^ 2) =
       2 * q⁻¹ * (1 - q⁻¹) * ((q ^ 2 - 1) ^ 4 * (q ^ 4 + q ^ 2 + 1)) / q ^ 6 := by
   have hdet : IsUnit (P q).det := by
-    rw [det_P q hq]
-    exact isUnit_iff_ne_zero.mpr (div_ne_zero (neg_ne_zero.mpr hq2) (pow_ne_zero 4 hq))
+    rw [det_P q hq.isUnit]
+    exact (neg_ne_zero.mpr hq2).isUnit.mul (hq.isUnit.ringInverse.pow 4)
   set X := Vp q ^ 3 - 1 with hX
   have hXn : Vn q ^ 3 - 1 = P q * X * (P q)⁻¹ := by
     rw [Vn3_conj q hq hq2, hX, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one,

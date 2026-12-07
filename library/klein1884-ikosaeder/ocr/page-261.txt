@@ -1,0 +1,47 @@
+252 II, 5. Die allgemeinen Gleichungen fünften Grades.
+
+Hieraus:
+Be) I re,
+2
+wo die Summe rechter Hand über alle Combinationen (u, v) = (v, u)
+zu erstrecken ist, und nun, indem wir die einzelne Gleichung mit c»”
+multiplieiren und über (l, m) = (m, I) addiren:
+(28) Bay (ein erimuh). Au,,
+Ay?
+was die gesuchte Formel ist.
+
+Ich möchte zum Schlusse den geometrischen Gedanken, der unserer
+Behandlung der Kronecker’schen Methode zu Grunde liegt und der viel-
+leicht weitertragende Bedeutung hat, noch einmal scharf formuliren.
+Das Erste ist, dass wir dem Punkte x überhaupt einen linearen
+Complex substituiren, also statt der Gleichung 5. Grades eine Glei-
+chung 20. Grades in Betracht ziehen, deren Wurzeln a; der wiederholt
+genannten Relationen 4,—= — @;, Zar = Zar = (0 genügen. Das
+
+Zweite ist, dass wir diesen Complex durch (18), (19) auf ein neues
+Coordinatensystem beziehen. Ich will betreffs der Bedeutung der
+A, A’ in keine Einzelheiten eingehen*), sondern nur bemerken, dass
+die erste der beiden Gleichungen (17) identisch verschwindet, wenn
+sämmtliche A, die zweite, wenn sämmtliche A’ gleich Null sind. Für
+die Erzeugenden erster Art der Hauptfläche ist also-A, = A, =, —=(0,
+für die Erzeugenden zweiter Art A) =A) =Ay = 0. — Welches ist
+nun der Zweck dieser Coordinatenverwandlung? Wir erreichen da-
+durch, dass die Gleichung 20. Grades der a;, durch das Formenproblem
+der A oder der A’ ersetzt, werden kann. In der That haben wir ja
+gesehen, dass bei den 60 geraden Collineationen des Raumes sich die
+Ay, A,, A, und ebenso die A,, A,', Ay für sich genommen, also ternär,
+linear substituiren. Bemerken wir jetzt, dass wir dieses Verhalten
+von unserer geometrischen Auffassung aus a priori hätten erschliessen
+können. Bei den geraden Collineationen des Raumes wird nämlich,
+wie wir wissen, jedes der beiden Systeme geradliniger Erzeugender
+der Hauptfläche in sich verwandelt. Daher werden bei diesen Uolli-
+neationen nothwendig auch die beiden dreigliedrigen Schaaren linearer
+Complexe, denen diese Erzeugendensysteme beziehungsweise angehören, in
+sich transformirt. Hieraus felgt aber ohne Weiteres das bezeichnete
+Verhalten der A, A’, sofern wir noch hinzunehmen, dass jeder Raum-
+
+*) Man vergleiche meinen Aufsatz im zweiten Annalenbande (1869): Die
+allgemeine lineare Transformation der Liniencoordinaten. Insbesondere beachte
+man, dass der lineare Complex speciell, d. h. eine gerade Linie, wird, wenn
+
+AP+AA =A/?+ AA, ist.

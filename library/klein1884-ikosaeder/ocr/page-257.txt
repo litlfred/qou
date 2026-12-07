@@ -1,0 +1,49 @@
+248 II, 5. Die allgemeinen Gleichungen fünften Grades.
+
+$: A =A, A=EA, Ach;
+VA= AHA A,
+
+T:\V5 A = 2A+( HA +(c+ A,
+
+V-AYy—=2A+(+s)A+(®+e)A,,
+d. h. genau dieselben Substitutionen, die wir in II, 4, $ 2 angegeben
+haben*). — Was aber die Contragredienz der Grössen A’ (19) und
+der A (18) angeht, so genügt es, zu bemerken, dass die Werthe der
+A’ aus denen der A hervorgehen, wenn wir in letzteren & durchweg
+in e verwandeln. —
+
+Wir denken uns jetzt aus den A, A’ (18), (19) irgendwelche der
+invarianten Formen gebildet, die wir im vorigen Kapitel besprachen,
+also entweder aus den A allein die Ausdrücke A, B, ©, D, oder auch
+aus den A, A’ simultan die in den A’ linearen Functionen F,, F,, F},
+die wir in $ 9 daselbst betrachtet haben [siehe insbesondere Formel
+(45), (46) und (47)]. Indem wir für die A, A’ die entsprechenden
+Werthe in &,, %, '- x, eintragen, erhalten wir durchweg solche
+rationale Functionen der x, welche sich bei den geraden Vertauschungen
+der & nicht ändern, welche sich also mit Hülfe elementarer Methoden,
+die wir nicht ausführen, als rationale Functionen der in (1) vor-
+kommenden Coefficienten a, b, c, d und der Quadratwurzel aus der
+zugehörigen Diseriminante darstellen lassen. Um unsere zweite Me-
+thode in definitiver Weise zu formuliren, gebrauchen wir zunächst nur
+das Problem der A und also die Werthe der gerade genannten Grössen
+4, B, 0, D. Wir folgen dann genau den Entwickelungen, die wir in
+den beiden Schlussparagraphen des vorigen Kapitels gegeben haben,
+und bilden uns, indem wir die accessorische Irrationalität YA ad-
+jungiren, eine zugehörige Ikosaedergleichung zur Bestimmung von A.
+Es fragt sich nur noch, wie wir rückwärts mit Hülfe dieses A die
+Wurzeln ©), &, - - 2, darstellen wollen. Hiervon soll erst im folgen-
+den Paragraphen gehandelt werden.
+
+(1)
+
+$ 6. Die Umkehrformeln der zweiten Methode.
+
+Um die noch restirende Aufgabe zu lösen, bieten sich nicht we-
+niger als dreierlei Ansätze, jenachdem wir nämlich unsere Aufgabe
+mit einem Schlage erledigen oder in zwei oder drei Schritte zer-
+legen wollen.
+
+*) Die Buchstaben A,', A,’, A,’ sind in (21) in ganz anderer Bedeutung ge-
+braucht, wie in (19); da ich auf (21) nicht mehr recurrire, so wird daraus,
+
+hoffe ich, kein Missverständniss entstehen.

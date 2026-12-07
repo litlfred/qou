@@ -1,0 +1,51 @@
+130 I, 5. Allgemeine Theoreme und Gesichtspunkte.
+
+schraffirt und nicht schraffirt. Die Gruppe besteht alsdann aus allen
+linearen Substitutionen von 2, welche ein schraffirtes Dreieck in ein
+anderes schraffirtes Dreieck (oder ein nicht schraffirtes in ein nicht
+schraffirtes) verwandeln.
+
+Unter den hiermit eingeführten Functionen bilden nun die ellip-
+tischen Modulfunctionen (sofern wir uns auf deren einfachste Art be-
+schränken wollen) einen besonderen Fall: den Falv=2,,=3,
+v;,—= ©. Das Kreisbogendreieck der z-Kugel hat dann, dem Werthe
+von v, entsprechend, einen Winkel gleich Null. Indem wir den Grenz-
+kreis, den Z(2) auf der z-Kugel besitzt, mit dem Meridiane der reellen
+Zahlen zusammenfallen lassen, vermögen wir zu erreichen, dass die
+Gesammtheit der zugehörigen linearen Substitutionen durch diejenigen
+ganzzahligen, reellen Substitutionen
+
+vet
+y2+ .
+gegeben ist, deren Determinante («ö — By) =1 ist. Es seien g,, 9,
+die Invarianten einer binären biquadratischen Form F(x,, 23) (s.$ 11
+des zweiten Kapitels), so ist bekanntlich 4 —= 9° — 279,? die zuge-
+hörige Diseriminante. Man setze jetzt das in Rede stehende Z gleich
+
+der absoluten Invariante ®°. So ist das 2(Z) nichts Anderes, als das
+d 2
+
+Verhältniss zweier primitiver Perioden des elliptischen Integrals:
+2,da, — 2,da,
+ar VF(a,2)
+also das u der Jacobischen Bezeichnung *).
+
+Es ist an dieser Stelle unmöglich, auf die verschiedenen hiermit
+berührten Beziehungen genauer einzugehen. Nur dieses wollen wir
+noch hervorheben, dass vermöge der entwickelten Auffassung die el-
+liptischen Modulfunetionen genau so, wie eben die Exponentialfunction
+und der Cosinus, als letztes Glied einer Reihe von unendlich vielen,
+analog gebildeten Functionen erscheinen. Man setze in Formel (18)
+v, durchweg gleich 2, v, gleich 3 und lasse nun v, von 2 beginnend
+alle ganzzahligen positiven Werthe durchlaufen. Dann hat man für
+v,—=2 einen Fall des Dieders**) (nur dass »,>», genommen ist,
+
+*) Man sche Dedekind in Borchardt’s Journal Bd. 83 (1877), sowie meinen Auf-
+satz: Ueber. die Transformationen der elliptischen Frunttionen etc. in Bd. 14 der
+Mathem. Annalen (1878). Wer sich eingehender für diese Theorie interessirt,
+möge vor allem die Abhandlung von Hın. Hurwitz im 18. Bande der Mathem.
+Annalen (1881) zu Rathe ziehen (Grundlagen einer independenten Theorie der el-
+liptischen Modulfunctionen etec.). .
+
+**) Es ist derselbe Fall, auf welchen, wie in $ 7 des zweiten Kapitels er-
+wähnt, die Berechnung des Doppelverhältnisses von’4 Punkten oder auch des Mo-

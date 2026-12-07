@@ -1,0 +1,54 @@
+in functionentheoretischem Sinne behandelt. 13
+
+enthält linker Hand den Factor _ mit einer rationalen Function von
+F2
+
+2" multiplieirt, welche für z=0 den Werth +1, beziehungsweise
+beim Ikosaeder den Werth — 1 annimmt. Daher haben wir zunächst
+für z die Entwickelung:
+
+0)
+
+wo das Minuszeichen allein beim . Tkosaeder zur Anwendung kommt,
+
+und ® (z) eine nach ganzen -Potenzen von — fortschreitende Reihen-
+
+entwickelung bedeutet, deren erster Coötfeiont gleich + 1 ist. Wir
+betrachten jetzt die Formeln (17). Der in ihnen auftretende Quotient
+F, (2, m
+F@a,D)-F,(,
+
+NR 1 . . ß
+zexlegt sich in das Product von —- in eine rationale Function von 2”,
+
+welche wiederum für z= 0 in den übrigen Fällen gleich + 1, beim
+Ikosaeder ®ber gleich — 1 ist. Indem wir jetzt für # die Reihen-
+entwickelung (20) eintragen, zerstören sich offenbar die beiden beim
+Ikosaeder auftretenden Minuszeichen, insofern v; beim Ikosaeder eine
+ungerade Zahl ist. Daher erhalten wir aus (17) und (20) für z,, 2, in
+allen Fällen folgende Reihenentwickelung:
+
+1
+
+en re)
+
+1
+
+OWL.
+
+wo.®B,, ®, Potenzreihen sind, die nach ganzen Potenzen von % fort-
+schreiten und mit dem Terme + 1 beginnen.
+
+Wir werden erst in '$ 10 auf die hiermit gewonnenen Formeln
+zurückkommen. Erinnern wir uns einstweilen, dass c beim Dieder
+= — 1, beim Tetraeder = + 1 ist, es beim Oktaeder den
+
+1 £
+Werth —— UT und beim Nu den Werth — — ah besitzt. ,
+
+$ 6. Uebergang zu den Differentialgleichungen dritter Ordnung.
+
+Wir wenden uns jetzt zur Betrachtung derjenigen Differential-
+gleichung dritter Ordnung mit rationalen Coöfficienten, welcher z, wie
+oben behauptet wurde, in Bezug auf Z genügt. Dieselbe entsteht da-
+durch, dass alle N Zweige von z lineare Functionen des einzelnen unter

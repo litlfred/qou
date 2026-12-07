@@ -143,17 +143,19 @@
     "Beta-decay energy",
     "Atomic mass"
   ],
-  "narrative": {
-    "text": "Atomic Mass Evaluation 2020, every nuclide row of the AMDC file. Fields: `nuclide`, `Z`, `N`, `A`; `mass_excess_keV` and `atomic_mass_micro_u` with their uncertainties, as the file prints them; `binding_energy_per_A_keV` as printed; `beta_decay_energy_keV` where the file gives one; `origin` the file's origin code (null when blank); a value the file marks '*' (not calculable) is null, not zero; `estimated` true when the file marks any of the row's values with '#' (an estimate from systematics, not a measurement). `binding_energy_keV` is NOT in the source: it is derived as Z*Delta(1H) + N*Delta(n) - Delta from the mass excesses (Delta(1H) and Delta(n) are the AME2020 mass excesses of the rows `h-1` and `n-1` of this same record; the unit is keV throughout, as the field names say and the file's header states), with the uncertainty AME gives for B/A times A (see `binding_energy_derivation`). Values are decimal strings and never floats.",
-    "lang": "en",
-    "state": "draft",
-    "drafted_by": {
-      "kind": "agent",
-      "id": "claude-code",
-      "model": "claude-sonnet-5-5",
-      "date": "2026-12-06",
-      "skill": "remote-data-access"
-    },
-    "drafted_at": "2026-12-06"
-  }
+  "narrative": [
+    {
+      "text": "Atomic Mass Evaluation 2020, every nuclide row of the AMDC file. Fields: `nuclide`, `Z`, `N`, `A`; `mass_excess_keV` and `atomic_mass_micro_u` with their uncertainties, as the file prints them; `binding_energy_per_A_keV` as printed; `beta_decay_energy_keV` where the file gives one; `origin` the file's origin code (null when blank); a value the file marks '*' (not calculable) is null, not zero; `estimated` true when the file marks any of the row's values with '#' (an estimate from systematics, not a measurement). `binding_energy_keV` is NOT in the source: it is derived as Z*Delta(1H) + N*Delta(n) - Delta from the mass excesses (Delta(1H) and Delta(n) are the AME2020 mass excesses of the rows `h-1` and `n-1` of this same record; the unit is keV throughout, as the field names say and the file's header states), with the uncertainty AME gives for B/A times A (see `binding_energy_derivation`). Values are decimal strings and never floats.",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "agent",
+        "id": "claude-code",
+        "model": "claude-sonnet-5-5",
+        "date": "2026-12-06",
+        "skill": "remote-data-access"
+      },
+      "drafted_at": "2026-12-06"
+    }
+  ]
 }

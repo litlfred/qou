@@ -1,0 +1,62 @@
+132 I, 5. Allgemeine Theoreme ‚und Gesichtspunkte.
+
+dulfunction 'eindeutig darstellen, und eben dieses ist, was man als Lösung
+der betreffenden Gleichungen mit Hülfe der elliptischen Modulfunction be-
+zeichnet.
+
+Ich theile hier obne Beweis die einfachsten Formeln mit, welche
+sich in dieser Richtung für Tetraeder, Oktaeder, Ikosaeder -ergeben *).
+Wir schreiben die dreierlei Fundamentalgleichungen, wie immer, in
+folgender Weise:
+
+[3 Ww® H:
+
+nd pt pt
+
+s
+Sodann sei Z, wie eben, die absolute Invariante = eines elliptischen In-
+
+tegrals erster Gattung, u dessen Periodenverhältniss, ge
+
+K
+
+Dann haben wir zunächst für die Wurzel der Oktaedergleichung die
+einfache Formel:
+
+j Kart 2x
+(19) Pape? Zee SEE,
+
+2 Pa
+
+_o
+
+dieselbe entsteht aus der bekannten Gleichung:
+
+indem wir statt q rechter Hand q? eintragen **).
+Wir finden ferner für die Ikosaeder - Irrationalität:
+
++»
+
+a 93% Km,
+
+) ed un q )
+= —— en’
+Ser. (le)
+
+*) Vergl. Bd. 14 der Mathem. Annalen $. 157. 158, sowie den Aufsatz von
+Hrn. Bianchi: Ueber die Normalformen dritter und fünfter Stufe, des elliptischen
+Integrals erster Gattung und meine eigene Note: Ueber gewisse Theilwerthe der
+©- Functionen im 17. Bande ebenda (1880—81).
+
+**) Es entspricht dies der Bemerkung, die wir oben (8. 44 des Textes) über
+gewisse Untersuchungen von Abel machten. Um den in dieser Richtung vorlie-
+genden Zusammenhang völlig zu verstehen, berechne man für die biquadratische
+
+a
+Form (1— 2?) (1—k?x?) die absolute Invariante m. Man erhält dann:
+j A+1r+Ay8
+108 RP (1 — Ami?’
+und trägt man hier für Y% den Buchstaben z ein, so hat man genau die linke
+
+Seite der Oktaedergleichung. — Die Bezeichnungen #,, 9,, sowie ‚fernerhin 9,,
+die ich im Texte verwende, sind die bekannten Jacobi’schen. i

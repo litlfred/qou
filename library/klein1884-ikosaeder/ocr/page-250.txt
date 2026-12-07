@@ -1,0 +1,46 @@
+U, 5. Die allgemeinen Gleichungen fünften Grades. 241
+
+welche diesem linearen Complexe angehören. Die explieiten Formeln,
+welche wir später behufs Präeisirung der zweiten Methode aufstellen
+werden, bleiben von dieser Verallgemeinerung unberührt; wir werden
+also auf die specielle Formulirung, mit der wir gerade begonnen
+haben, überhaupt nur beiläufig zurückkommen.
+
+Wir haben für die folgenden Paragraphen nunmehr eine doppelte
+Aufgabe. Einmal werden wir noch die genauen Formeln aufstellen
+müssen, welche den zweierlei Lösungsmethoden, deren Möglichkeit wir
+erkannten, entsprechen, — dann aber wollen wir die Gesammtheit
+jener Untersuchungen, über die wir in II, 1 Bericht erstatteten,
+in unsere eigenen Ueberlegungen einordnen. In letzterer Hinsicht ist
+von vorneherein die Verwandtschaft unserer ersten Lösungsmethode
+mit derjenigen von Bring, unserer zweiten Methode mit derjenigen
+von Kronecker evident. Durch Benutzung eines Satzes, den wir früher
+(I, 2, $ 8) über die Ikosaedersubstitutionen aufgestellt haben, gelingt
+es denn auch, jenen Fundamentalsatz der Kronecker'schen Theorie zu
+beweisen, über den wir in II, 1, $ 7 referirt haben.
+
+$ 2. Durehführung unserer ersten Methode.
+Um unsere erste Methode zu fixiren, sei
+[69] tar +b? Her Hd=0
+die vorgelegte Gleichung fünften Grades (bei der wir Z=0 ge-
+nommen haben). Wir setzen ferner nach 11,2, 8 5:
+@ +,
+
+k 1 5 . B
+wo Von; zr, und berechnen 2&y’. Dasselbe wird eine
+
+homogene ganze Function zweiten Grades der p, q, ?, s:
+(8) ©(p, % r, 9),
+deren Coeffieienten symmetrische, ganze Functionen der x und also
+ganze Functionen der in (1) auftretenden Coefficienten a, b, c, d sind.
+Wir wünschen ein Lösungssystem der Gleichung D= 0 zu finden,
+welches bei den geraden Vertauschungen der x ungeändert bleibt.
+Bemerken wir vorab, dass die gesuchten p, g, r, s unmöglich
+gleich rationalen Functionen der &,, %,,- x, sein können. Es geht
+dies aus dem später zu erbringenden Beweise hervor, demzufolge bei
+Durchführung unserer Methoden die Benutzung einer accessorischen
+Irrationalität, zum Mindesten also einer accessorischen Quadratwurzel,
+
+*) Umgekehrt würde man, wenn man den Satz des Textes (betreffs der Irra-
+tionalität der p, q, r, 8) direct nachwiese, einen neuen Beweis für die Nothwendigkeit
+Klein, Gleichungen 5. Grades. 16

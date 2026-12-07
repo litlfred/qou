@@ -1,0 +1,49 @@
+200 U, 3. Theorie der Hauptgleichungen.
+
+$ 9. Neuberechnung der Grösse m,.
+
+Es ist m, in unserer neuen Schreibweise:
+M,
+(53) m, = if, '
+Hier werden wir jetzt zunächst Zähler und Nenner mit einer solchen
+invarianten Form multiplieiren, dass beiderseits gleicher Grad in den
+A, uw resultirt. Offenbar ist es am einfachsten (ob auch durchaus
+nicht nothwendig), f, als solchen Factor zu wählen. Wir schreiben
+demnach:
+
+" M;fh
+69 m a “
+
+In dieser Formel ist der Nenner an sich eine vollkommene Invariante;
+den Zähler aber unterwerfen wir dem eben bezeichneten Spaltungs-
+processe. Wir erhalten so:
+(55) m = MRh+ m ul Mh) i
+ı7a
+die Berechnung von m, ist also darauf zurückgeführt, die beiden voll-
+kommenen Invarianten:
+MR+Mf ud ff
+sowie die alternirende Invariante:
+MR — Myf,
+
+durch geeignete ganze Fumctionen von a, ß, y bez. von a, ß, y und V zu ersetzen.
+
+Wir erledigen die nun noch vorliegende Aufgabe, indem wir ein-
+mal den Grad der zu Vergleich kommenden Formen in den A, u in
+Betracht ziehen, andererseits auf die explieiten Werthe unserer Formen
+in den A, u (wie wir dieselben in $ 6 mittheilten) zurückgreifen. Die
+soeben genannten Invarianten (M,f; + M;fı) ete. sind in den A, wu
+beziehungsweise vom Grade 13, 12 und 13. Andererseits weisen
+@, ß, 9, V betreffs derselben Variabelen die Gradzahlen 3, 4, 5, 10
+auf. Daher schliessen wir zunächst, dass (M,f, + M,f}) eine lineare
+Combination der Terme a°ß, «y?, ß?y sein muss, dann ferner, dass
+fıfs einer ebensolchen Verbindung von «*, ß°, aßy gleich wird, end-
+lich, dass (M,f, — M,f,) bis auf einen numerischen Factor mit «V zu-
+sammenfällt. Um die hier noch unbestimmten Zahlencoefficienten zu
+berechnen, genügt es, bei den explieciten Werthen der einzelnen
+Formen auf nur einige Terme zu achten, also etwa auf die An-
+fangsterme, die sich ergeben, wenn wir die Formen nach absteigen-
+den Potenzen von A, und aufsteigenden von A, ordnen. Ich theile
+hier, der Vollständigkeit halber, die Anfangsterme der von uns in
+Betracht zu ziehenden Formen je bis zu derjenigen Grenze mit, bis
+zu der wir sie wirklich gebrauchen. Wir finden nach $ 6:
+

@@ -1,0 +1,48 @@
+1I, 3. Theorie der Hauptgleichungen. 209
+
+$ 14. Die Normalgleichung von Hermite.
+
+Nun wir die Bring’sche Theorie so einfach mit unseren Ent-
+wiekelungen in Zusammenhang gebracht haben, wollen wir das Gleiche
+mit der Normalform versuchen, welche Hermite der Lösung durch
+elliptische Functionen zu Grunde legt. Wie wir oben sahen (II, 1,
+$ 4), lautet dieselbe folgendermassen:
+
+6-2 Y- IV LH) =,
+wo “=x Wir werden fragen, ob diese Gleichung in der allgemei-
+nen Hauptresolvente der Ikosaedergleichung als specieller Fall ent-
+halten ist, sobald wir Z (die rechte Seite der Ikosaedergleichung) gleich
+8 4 1 448
+(68) a ae
+setzen, wie wir dies oben (I, 5, $ 7) thaten, als es sich um die Auf-
+lösung der Ikosaedergleichung durch elliptische Modulfunctionen han-
+delte, — wir werden fragen, weshalb Hermite bei seinen Unter-
+suchungen gleich anfangs zur Bring’schen Form geführt werden
+konnte, während doch jede Hauptgleichung fünften Grades (durch Ver-
+mittelung der Ikosaedergleichung) mit Hülfe der elliptischen Func-
+tionen gelöst werden kann, und die Bring’sche Form unter den
+unendlich vielen Hauptgleichungen mit einem Parameter, die es gibt,
+keineswegs die einfachste ist.
+
+Zur Beantwortung dieser Fragen setzen wir in (66) für Z die in
+(68) angegebene Function von x? ein. Der Erfolg ist, dass die cubische
+Gleichung (66) reducibel wird. In der That genügen wir derselben,
+wie man sofort bestätigt, wenn wir
+
+mın —=3n°:2 (2 — 5a’ + 2x‘)
+
+wählen. Ich will dementsprechend setzen:
+(69) m-3#(1+m), n=2(1+#)(2 —5# + 2%").
+Die Coeffieienten der in I, 4, $ 12 gegebenen Hauptresolvente ziehen
+sich dann beträchtlich zusammen, so dass wir die Gleichung erhalten:
+0) PR AH)-N.
+Hier brauchen wir nun für y nur noch zu substituiren:
+(1) y- W .Y,
+
+. 9%
+
+um genau die Hermite’sche Gleichung zu finden. . j
+Unsere erste Frage ist also zu bejahen. Zugleich wird man die Be-
+antwortung der zweiten Frage in dem Umstande erblicken, dass Hermite
+
+Klein, Gleichungen 5. Grades. 14

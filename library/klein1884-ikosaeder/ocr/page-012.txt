@@ -1,0 +1,40 @@
+Kapitel I.
+Die regulären Körper und die Gruppentheorie.
+
+$ 1. Die Fragestellung.
+
+Wenn wir im Folgenden von dem Ikosaeder, oder überhaupt einem
+regulären Körper sprechen, so ist dieser Ausdruck in übertragenem
+Sinne zu verstehen. Wir operiren nämlich nicht eigentlich mit allge-
+meinen Raumconstructionen, sondern beschränken uns im Wesentlichen
+auf die Kugeloberfläche, welche durch die Ecken des regulären Körpers
+hindurchgelegt ist, und auf die wir die Kanten und Seitenflächen des
+regulären Körpers durch geradlinige Projection vom Mittelpunkte der
+Kugel aus übertragen denken. Das nähere Object unserer Betrachtung
+ist also eine bestimmte Kugeltheilung, und nur der bequemeren Aus-
+drucksweise wegen greifen wir-auf die Benennungen und zum Theil
+auch die Constructionen der Raumgeometrie zurück.
+
+Den regulären Körpern, wie sie die Alten kannten, rechnet man
+in neuerer Zeit gewöhnlich noch die Kepler’schen Körper (deren Seiten-
+flächen sich wechselseitig durchdringen) hinzu. Wollte man sie in der
+erwähnten Weise durch Oentralprojeetion auf die Oberfläche der Kugel
+übertragen, so würde eine mehrfache Ueberdeckung der Kugel ent-
+stehen. Es ist sogar nicht schwer zu sehen, dass es ähnlicher Ueber-
+deckungen von regulärem Charakter unendlich viele giebt*). Aber
+derartige relativ complieirte Verhältnisse sollen in der Folge bei Seite
+gelassen werden. Wir untersuchen allein jene einfachen Figuren, welche
+in dem genannten Sinne dem regulären Tetraeder, dem Oktaeder, dem Würfel,
+dem Ikosaeder und dem Pentagondodekaeder entsprechen. Ihnen werden
+wir dann noch eine sechste Configuration hinzurechnen, welche dem
+ebenen regulären n Eck correspondirt. In der That können wir letzteres,
+indem wir uns den von den Seiten des regulären n Ecks begrenzten
+Ebenentheil als doppelt denken, als einen regulären Körper, als Dieder,
+wie wir sagen wollen, bezeichnen: nur dass dieser Körper, der elemen-
+
+*) Vgl. hierzu das neue Werk von Hess: Einleitung in die Lehre von der
+Kugeltheilung mit besonderer Berücksichtigung ihrer Anwendung auf die Theorie
+der gleichflächigen und der gleicheckigen Polyeder. Leipzig 1883.
+
+1*
+

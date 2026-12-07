@@ -101,6 +101,7 @@ import QOU.Core.BarWeightAlgebra
 import QOU.Core.MobiusMutualChannelAlgebra
 import QOU.Core.ZagierCaseCCertificate
 import QOU.Core.KashaevLevelProduct
+import QOU.Core.KZLocalMonodromyAlgebra
 import QOU.Core.Cech.CoefficientChange
 import QOU.Core.Cech.DominantCover
 import QOU.Core.Cech.CofinalCover
@@ -245,6 +246,7 @@ import QOU.Core.BondLengthSumTail
 import QOU.Core.LagrangeSpectralWeight
 import QOU.Core.WeightedBorelCoeff
 import QOU.Core.QPochhammerThetaTerm
+import QOU.Core.QThetaPairing
 import QOU.Core.BalancedThetaRecentring
 import QOU.Core.CrossingDiscriminant
 import QOU.Core.QHankelPochhammer
@@ -299,6 +301,7 @@ import QOU.Transcendental.Bridges.Periods.ComplexLog
 import QOU.Core.TowerProfile
 import QOU.Core.QExpAtlas
 import QOU.Core.QExpEulerStep
+import QOU.Core.AntitoneWeightedTail
 import QOU.Core.CutAtlasCech
 import QOU.Core.LiouvilleStep
 import QOU.Transcendental.Bridges.Liouville.Liouville
@@ -2497,6 +2500,8 @@ import QOU.QuantumGroup.PodlesStrongGrading
 import QOU.QuantumGroup.GaloisOuterSwap
 import QOU.QuantumGroup.CayleyArgWrap
 import QOU.Transcendental.QuantumGroup.ArgLikeArg
+import QOU.QuantumGroup.QuantumPlaneFrobenius
+import QOU.QuantumGroup.GreitherPareigisDegreeThree
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
 import QOU.StandardModel.CharacterCompletenessTable
 import QOU.StandardModel.Sl5BrokenRoots
@@ -2691,6 +2696,7 @@ import QOU.BraidsAndKnots.HabiroJetGsFiltrationBridge
 import QOU.Core.HyperbolicVolumeAndPeriodConjectureBridge
 import QOU.BringsSurface.BringTetraplecticMotivicBridge
 import MathlibExt.DividedPowerHurwitzRing
+import MathlibExt.HurwitzBessel
 import QOU.Core.DenominatorFreeCommRingFormulations
 import QOU.InformationTheory.QGameOfLife
 import HeckeTemperleyLieb.BeasleyWittenHeckeModularCorroboration
@@ -2964,8 +2970,12 @@ import QOU.MassTheory.MTower.ChainChartRecursion
 import QOU.MassTheory.MTower.ChainChartFactorisation
 import QOU.MassTheory.MTower.FilteredLocality
 import QOU.MassTheory.MTower.CableCut
+import QOU.MassTheory.MTower.CableSymmetriser
+import QOU.MassTheory.MTower.CableSymmetriserTrace
+import QOU.MassTheory.MTower.CableSymmetriserEq
 import QOU.MassTheory.MTower.LocalityRenewal
 import QOU.MassTheory.MTower.PressureDepth
+import QOU.MassTheory.MTower.RenewalTail
 import QOU.MassTheory.MTower.TruncationRenewal
 import QOU.MassTheory.MTower.ColourWalkSortedWords
 import QOU.MassTheory.MTower.SlotDividedPower
@@ -3185,6 +3195,10 @@ import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn
 import QOU.Core.BlochDefectJet
 import QOU.Transcendental.Core.HasseControl
 import QOU.Transcendental.Core.EulerTransform
+import QOU.Transcendental.Zeta.SondowIdentity
+import QOU.Transcendental.Zeta.HasseDifferenceNonneg
+import QOU.Transcendental.Zeta.HasseGeometricCut
+import QOU.Transcendental.Zeta.BoxIntegralBound
 import QOU.Transcendental.Zeta.SondowBound
 import QOU.Transcendental.Core.HasseControlTsum
 import QOU.Transcendental.Core.HasseControlSummable

@@ -1,0 +1,48 @@
+Il, 4. Das Problem der A. 227
+
+Hierbei wird der Schnitt der Diagonalfläche mit der Hauptfläche, wie
+aus (29) hervorgeht, durch B= 0 abgebildet, während die Curven
+A=0,C=0 zusammengenommen jene beiden Raumeurven sechster
+Ordnung der Diagonalfläche vorstellen, die der geometrische Ort für
+Punkte mit den Pentaedereoordinaten t, sind (II, 3, $ 4). Hiermit
+stimmt, dass wir das Geschlecht p der Curven B= 0, A=0,0=0
+in $ 3 des gegenwärtigen Kapitels gleich 4, 0, 0 gefunden haben.
+
+8 8. Vorbemerkungen zur rationalen Transformation unseres
+Problems.
+
+Von den früher besprochenen, auf Jacobi’sche Gleichungen sechsten
+Grades bezüglichen Untersuchungen restiren jetzt noch diejenigen,
+welche sich auf die Aufgabe beziehen, aus einer ersten Jacobi’schen
+Gleichung sechsten Grades durch möglichst allgemeine, in den Yz
+rationale Transformation eine zweite herzustellen. Ich werde diese
+Untersuchungen von unserem Standpunkte aus darlegen, ohne weiter
+auf die historisch gegebenen Beziehungen einzugehen. Es handelt
+sich für uns darum: drei Grössen B,, B,, B, in möglichst allgemeiner
+Weise so als rationale homogene Functionen der A,, A,, A, zu be-
+
+stimmen, dass sie selbst die linearen Substitutionen des $ 2 erfahren, wenn
+“wir die A,, A,, A, denselben unterwerfen*).
+
+Durch unsere Forderung ist, wohlverstanden, keineswegs ver-
+langt, dass die einzelne Substitution der B mit derjenigen der A
+identisch sei, es ist nur nothwendig, dass die Gesammtheit der Sub-
+stitutionen beiderseits übereinstimme. Wir kennen bisher zwei Mög-
+lichkeiten, um eine solche Uebereinstimmung zu erzielen: das eine Mal
+setzen wir die Substitution der B mit derjenigen der A in der That
+identisch, das andere Mal lassen wir sie aus der Substitution der A
+hervorgehen, indem wir überall &? statt & schreiben: das eine Mal
+sprechen wir von cogredienten, das andere Mal von contragredienten
+Variabelen. Im zweitfolgenden Paragraphen werde ich zeigen, wie so
+man a priori zur Unterscheidung gerade dieser beiden Fälle gelangen
+muss, und dass ausser ihnen keine weiteren, die selbständige Bedeu-
+tung hätten, existiren. Einstweilen nehmen wir unsere Fälle als er-
+fahrungsgemäss gegeben und fragen, wie wir sie durch bestimmte
+Formeln zu erledigen haben.
+
+*) Dass wir gerade homogene Functionen verlangen, ist, wenn man will, eine
+unnöthige Beschränkung, die wir hinterher aufheben können, an der wir aber
+bei unserer Darstellung, um immer unsere geometrische Ausdrucksweise benutzen
+
+zu können, festhalten. Siehe die analoge Bemerkung in I, 2,8 7.
+15*

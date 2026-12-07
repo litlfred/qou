@@ -1,0 +1,47 @@
+170 II, 2. Geometrische Interpretation.
+
+ben ist). Dann ist die allgemeinste Transformation, die wir in Be-
+tracht ziehen wollen, diese:
+
+(14) var te Pt PH,
+unter 9, q, r, sirgend welche, zunächst unbestimmte, Grössen verstanden.
+
+Wir haben bisher immer nur solche Ausdrücke betrachtet, die
+bei den der jedesmaligen Untersuchung zu Grunde liegenden Vertau-
+schungen oder linearen Transformationen in sich selbst verwandelt
+werden, also, mit Rücksicht auf die Transformationsgruppe, Invarianten
+sind. In entsprechendem Sinne könnte man die Ausdrücke (13) als
+Covarianten der x, bezeichnen, insofern sich dieselben mit den x, zu-
+sammen, und in gleicher Weise wie diese, permutiren. Ich will hier
+nicht weiter erläutern, wie man am zweckmässigsten aus dem gegebe-
+nen Punkte 2 = x die covarianten Punkte z®, «9, x® geometrisch
+construirt. Dagegen möchte ich darauf aufmerksam machen, dass
+vermöge (14) ein beliebiger Punkt y aus den vier Fundamentalpunkten
+amd, 29, x, x) genau so mit Hülfe geeigneter Multiplicatoren p,
+q, r, s zusammengesetzt wird, wie dies allgemein in der projectiven
+Geometrie (seit Möbius’ barycentrischem Calcul) üblich ist. Die p,
+g, r, s sind also nichts anderes, als neue projective Coordinaten des
+Punktes y, die sich auf Covarianten von & beziehen, oder, um es noch
+prägnanter im Sinne der modernen Terminologie auszudrücken: der
+Ansatz (14) bedeutet, dass statt des ursprünglichen Coordinatensystems der
+x ein typisches Coordinatensystem eingeführt wird *).
+
+Bei den Anwendungen der Tschirnhaustransformation handelt es
+sich um die Aufgabe, die p, q, r, s so zu bestimmen, dass die für die
+y resultirende transformirte Gleichung mit Rücksicht auf die Ver-
+änderlichkeit ihrer Coefficienten irgend welche specielle Eigenschaften
+hat. Das heisst geometrisch: wir sollen den Punkt y zwingen, sich
+nur auf vorgegebenen Flächen oder Curven zu bewegen. Wir werden
+also die Gleichungen dieser Flächen oder Curven, bezogen auf unser
+typisches Coordinatensystem, hinschreiben und zusehen, wie wir irgend
+ein Werthsystem », q, r, s finden, das diesen Gleichungen genügt.
+
+Elementare Bemerkungen über die hiermit präcisirte Aufgabe
+haben wir schon in $ 2 des vorigen Kapitels gegeben. Des Weiteren
+werden hier die Unterscheidungen von Wichtigkeit, welche soeben in
+& 3 entwickelt wurden. Denn offenbar genügt es, wenn die Gesammt-
+fläche oder -Curve, die in Betracht kommt, redueibel ist, nur die Glei-
+chung eines einzelnen irreducibelen Bestandtheils der Fläche oder Curve
+enzuschreiben. Sei'm die Zahl derjenigen unter den 120 Collineationen,
+
+*) Vergl. Clebsch, Theorie der binären algebraischen Formen, pag. 300 ff.

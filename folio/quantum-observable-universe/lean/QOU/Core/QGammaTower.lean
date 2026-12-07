@@ -1,9 +1,8 @@
 import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Tactic.FieldSimp
+import HeckeTemperleyLieb.RingZpow
 import Mathlib.RingTheory.Ideal.Span
 import MathlibExt.SymmetricGroupPoincare
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -195,111 +194,118 @@ theorem cPoch_eq_zero_iff [IsDomain R] (a : R) (j : ℕ) :
 
 end CommRing
 
-section Field
-variable {K : Type*} [Field K] (q : K)
+section Units
+variable {K : Type*} [CommRing K] (q : K)
 
-/-- The divided power `X^{(n)} = Xⁿ / [n]_q!`. -/
-noncomputable def dpow (X : K) (n : ℕ) : K := X ^ n / qFact q n
+/-! Divided powers, the integer-point beta function and the finite theta function over a
+commutative ring: every denominator is inverted through `Ring.inverse`, and each statement
+assumes only that the denominators it inverts are units (over a field: nonzero). Base-ring
+strangler, milestone `qou-ifwe`, owner ruling 2026-12-07 ("No fractions"). -/
 
-/-- **Divided-power recursion**: `[n+1]_q · X^{(n+1)} = X · X^{(n)}` (when `[n+1]_q! ≠ 0`). -/
-theorem dpow_succ_mul (X : K) (n : ℕ) (h : qFact q (n + 1) ≠ 0) :
+/-- The divided power `X^{(n)} = Xⁿ / [n]_q!` (through the ring inverse). -/
+noncomputable def dpow (X : K) (n : ℕ) : K := X ^ n * Ring.inverse (qFact q n)
+
+/-- **Divided-power recursion**: `[n+1]_q · X^{(n+1)} = X · X^{(n)}` (when `[n+1]_q!` is a unit). -/
+theorem dpow_succ_mul (X : K) (n : ℕ) (h : IsUnit (qFact q (n + 1))) :
     qInt q (n + 1) * dpow q X (n + 1) = X * dpow q X n := by
-  have hn : qFact q n ≠ 0 := left_ne_zero_of_mul (by rwa [qFact_succ] at h)
-  have hi : qInt q (n + 1) ≠ 0 := right_ne_zero_of_mul (by rwa [qFact_succ] at h)
+  rw [qFact_succ] at h
+  have hn : IsUnit (qFact q n) := isUnit_of_mul_isUnit_left h
+  have hi : IsUnit (qInt q (n + 1)) := isUnit_of_mul_isUnit_right h
+  have e1 := Ring.mul_inverse_cancel _ hn
+  have e2 := Ring.mul_inverse_cancel _ hi
   unfold dpow
-  rw [qFact_succ]
-  field_simp
-  ring
+  rw [qFact_succ, Ring.mul_inverse_rev]
+  grind
 
 /-- `X^{(n)} · [n]_q! = Xⁿ`. -/
-theorem dpow_mul_fact (X : K) (n : ℕ) (h : qFact q n ≠ 0) : dpow q X n * qFact q n = X ^ n := by
-  unfold dpow; field_simp
+theorem dpow_mul_fact (X : K) (n : ℕ) (h : IsUnit (qFact q n)) :
+    dpow q X n * qFact q n = X ^ n := by
+  unfold dpow; rw [mul_assoc, Ring.inverse_mul_cancel _ h, mul_one]
 
-
-/-- **Symmetry of the q-binomial**: `[k+m choose k] = [k+m choose m]`, when `[k+m]_q! ≠ 0`. -/
-theorem qBinom_comm (k m : ℕ) (h : qFact q (k + m) ≠ 0) : qBinom q k m = qBinom q m k := by
+/-- **Symmetry of the q-binomial**: `[k+m choose k] = [k+m choose m]`, when `[k+m]_q!` is a unit. -/
+theorem qBinom_comm (k m : ℕ) (h : IsUnit (qFact q (k + m))) : qBinom q k m = qBinom q m k := by
   have h1 := qBinom_mul_fact q k m
   have h2 := qBinom_mul_fact q m k
   rw [add_comm m k] at h2
-  have hk : qFact q k ≠ 0 := fun e => h (by rw [← h1, e]; ring)
-  have hm : qFact q m ≠ 0 := fun e => h (by rw [← h1, e]; ring)
+  have hkm : IsUnit (qFact q k * qFact q m) := by
+    rw [← h1, mul_assoc] at h; exact isUnit_of_mul_isUnit_right h
   have : (qBinom q k m - qBinom q m k) * (qFact q k * qFact q m) = 0 := by
     linear_combination h1 - h2
-  have hne : qFact q k * qFact q m ≠ 0 := mul_ne_zero hk hm
-  exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_right hne)
+  exact sub_eq_zero.mp ((hkm.mul_left_eq_zero).mp this)
 
 /-- **Bar involution** (`q ↦ q⁻¹`): `q^{n} [n+1]_{q⁻¹} = [n+1]_q`, i.e.
 `[m]_{q⁻¹} = q^{−(m−1)} [m]_q`. -/
-theorem qInt_inv (hq : q ≠ 0) (n : ℕ) : q ^ n * qInt q⁻¹ (n + 1) = qInt q (n + 1) := by
+theorem qInt_inv (hq : IsUnit q) (n : ℕ) :
+    q ^ n * qInt (Ring.inverse q) (n + 1) = qInt q (n + 1) := by
+  have hqi : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
   induction n with
-  | zero => simp
+  | zero => simp [qInt]
   | succ n ih =>
-    have e : qInt q⁻¹ (n + 1 + 1) = 1 + q⁻¹ * qInt q⁻¹ (n + 1) := by
-      rw [show n + 1 + 1 = 1 + (n + 1) by ring, qInt_add]; simp
+    have e : qInt (Ring.inverse q) (n + 1 + 1) = 1 + Ring.inverse q * qInt (Ring.inverse q) (n + 1) := by
+      rw [show n + 1 + 1 = 1 + (n + 1) by ring, qInt_add]; simp [qInt]
     rw [e, qInt_succ q (n + 1), ← ih]
-    field_simp
-    ring
-
+    grind
 
 /-- The integer-point beta function `B_q(m, n) = [m]!·[n]!/[m+n]!`
 (`= Γ_q(m+1)Γ_q(n+1)/Γ_q(m+n+2)` up to the shift; it is `1/qBinom` by `qBinom_mul_fact`). -/
-noncomputable def qBeta (m n : ℕ) : K := qFact q m * qFact q n / qFact q (m + n)
+noncomputable def qBeta (m n : ℕ) : K := qFact q m * qFact q n * Ring.inverse (qFact q (m + n))
 
 /-- **Cocycle identity** at integers: `B(x,y)·B(x+y,z) = B(y,z)·B(x,y+z)`, when the
-q-factorials involved are nonzero. -/
-theorem qBeta_cocycle (x y z : ℕ) (hx : qFact q x ≠ 0) (hy : qFact q y ≠ 0)
-    (hz : qFact q z ≠ 0) (hxy : qFact q (x + y) ≠ 0) (hyz : qFact q (y + z) ≠ 0)
-    (hxyz : qFact q (x + y + z) ≠ 0) :
+q-factorials inverted are units. -/
+theorem qBeta_cocycle (x y z : ℕ) (hxy : IsUnit (qFact q (x + y)))
+    (hyz : IsUnit (qFact q (y + z))) :
     qBeta q x y * qBeta q (x + y) z = qBeta q y z * qBeta q x (y + z) := by
   unfold qBeta
   rw [show x + (y + z) = x + y + z by ring]
-  field_simp
+  have e1 := Ring.mul_inverse_cancel _ hxy
+  have e2 := Ring.mul_inverse_cancel _ hyz
+  grind
 
 /-- **Stage identity, division-free form**: `Pₙ(a)·c_n(a) = (q;q)_n` for the factors
-`(1 − q^{k+1})/(1 − a q^k)` of `G_q`, when `c_n(a) ≠ 0`. -/
-theorem stage_mul_cPoch (a : K) (n : ℕ) (hc : cPoch q a n ≠ 0) :
-    (∏ k ∈ range n, ((1 - q ^ (k + 1)) / (1 - a * q ^ k))) * cPoch q a n = qPoch q n := by
+`(1 − q^{k+1})/(1 − a q^k)` of `G_q`, when `c_n(a)` is a unit. -/
+theorem stage_mul_cPoch (a : K) (n : ℕ) (hc : IsUnit (cPoch q a n)) :
+    (∏ k ∈ range n, ((1 - q ^ (k + 1)) * Ring.inverse (1 - a * q ^ k))) * cPoch q a n =
+      qPoch q n := by
   unfold cPoch qPoch at *
-  rw [← Finset.prod_mul_distrib]
-  refine Finset.prod_congr rfl fun k hk => ?_
-  have : 1 - a * q ^ k ≠ 0 := fun h => hc (Finset.prod_eq_zero hk h)
-  field_simp
-
+  rw [Finset.prod_mul_distrib, ← QOU.QInteger.inverse_prod, mul_assoc,
+    Ring.inverse_mul_cancel _ hc, mul_one]
 
 /-- The finite theta function `θₙ(a) = Π_{i<n} (1 − a qⁱ)(1 − q^{i+1}/a)`, truncation of the
 Jacobi triple-product theta `(a;q)_∞ (q/a;q)_∞`. -/
 noncomputable def theta (n : ℕ) (a : K) : K :=
-  ∏ i ∈ range n, ((1 - a * q ^ i) * (1 - q ^ (i + 1) / a))
+  ∏ i ∈ range n, ((1 - a * q ^ i) * (1 - q ^ (i + 1) * Ring.inverse a))
 
 /-- **Reflection `θ(q/a) = θ(a)`, exact at every finite `n`** (no boundary term). -/
-theorem theta_reflect (hq : q ≠ 0) (a : K) (ha : a ≠ 0) (n : ℕ) :
-    theta q n (q / a) = theta q n a := by
+theorem theta_reflect (hq : IsUnit q) (a : K) (ha : IsUnit a) (n : ℕ) :
+    theta q n (q * Ring.inverse a) = theta q n a := by
+  have hqi : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  have hai : a * Ring.inverse a = 1 := Ring.mul_inverse_cancel a ha
+  have hinv : Ring.inverse (q * Ring.inverse a) = Ring.inverse q * a := by
+    obtain ⟨u, rfl⟩ := ha
+    rw [Ring.mul_inverse_rev, Ring.inverse_unit, Ring.inverse_unit, inv_inv, mul_comm]
   unfold theta
   refine Finset.prod_congr rfl fun i _ => ?_
-  have h1 : q ^ (i + 1) / (q / a) = a * q ^ i := by
-    rw [pow_succ]; field_simp
-  have h2 : q / a * q ^ i = q ^ (i + 1) / a := by
-    rw [pow_succ]; field_simp
-  rw [h1, h2]
-  ring
+  rw [hinv]
+  grind
 
 /-- **Quasi-periodicity with explicit boundary terms**:
 `θₙ(qa)·(1 − qⁿ/a) = −a⁻¹ (1 − a qⁿ)·θₙ(a)`. As `n → ∞` with `0<q<1`, `qⁿ → 0` gives the
 infinite-product law `θ(qa) = −a⁻¹ θ(a)`, which is stated, not proved, here. -/
-theorem theta_shift (hq : q ≠ 0) (a : K) (ha : a ≠ 0) (n : ℕ) :
-    theta q n (q * a) * (1 - q ^ n / a) = -(a⁻¹) * (1 - a * q ^ n) * theta q n a := by
+theorem theta_shift (hq : IsUnit q) (a : K) (ha : IsUnit a) (n : ℕ) :
+    theta q n (q * a) * (1 - q ^ n * Ring.inverse a) =
+      -(Ring.inverse a) * (1 - a * q ^ n) * theta q n a := by
+  have hqi : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  have hai : a * Ring.inverse a = 1 := Ring.mul_inverse_cancel a ha
+  have hinv : Ring.inverse (q * a) = Ring.inverse q * Ring.inverse a := by
+    rw [Ring.mul_inverse_rev, mul_comm]
   induction n with
-  | zero => unfold theta; simp; field_simp; ring
+  | zero => unfold theta; simp; grind
   | succ n ih =>
     unfold theta at *
-    rw [Finset.prod_range_succ, Finset.prod_range_succ]
-    have e1 : (1 - q * a * q ^ n) = (1 - a * q ^ (n + 1)) := by ring
-    have e2 : q ^ (n + 1) / (q * a) = q ^ n / a := by rw [pow_succ]; field_simp
-    rw [e1, e2]
-    rw [pow_succ] at *
-    field_simp at ih ⊢
-    linear_combination ((1 - q * a * q ^ n) * (a - q * q ^ n)) * ih
+    rw [Finset.prod_range_succ, Finset.prod_range_succ, hinv]
+    rw [hinv] at ih
+    grind
 
-end Field
+end Units
 
 end QOU.Core.QGammaTower

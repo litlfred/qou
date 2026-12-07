@@ -73,6 +73,7 @@ theorem deltaT_adjacent_raw_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h
   rw [Kn, Kp, Matrix.smul_mul, Matrix.smul_mul, Matrix.one_mul, Matrix.one_mul,
     Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul,
     trace_QAdjn_borromeanV3 q hq h3, trace_QAdjp_borromeanV3 q hq h3, qdim_eq q hq]
+  simp only [Ring.inverse_eq_inv']
   rw [h9]; field_simp; ring
 
 /-- The connected adjacent insertion: static `(−2/9)·1` removed from the neutron side. -/
@@ -122,7 +123,8 @@ theorem deltaT_allPairs_raw_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h
   rw [QPairN_eq_sum h3, QPairP_eq_sum, QPairN, QPairP, Kn, Kp]
   simp only [Matrix.smul_mul, Matrix.one_mul, Matrix.zero_mul, Matrix.mul_zero,
     Matrix.trace_smul, Matrix.trace_zero, smul_eq_mul]
-  rw [trace_borromeanV3B q hq, qdim_eq q hq]
+  rw [trace_borromeanV3B q hq.isUnit, qdim_eq q hq]
+  simp only [Ring.inverse_eq_inv']
   field_simp; ring
 
 /-- The connected part of the permutation-complete insertion vanishes on `V³`. -/

@@ -1,0 +1,47 @@
+84 I, 4. Ueber den algebraischen Charakter
+
+ausführlicher auf die principielle Bedeutung dieses Resultates aufmerk-
+sam machen.
+
+Inzwischen genügt es nicht, bei irgend welcher gegebenen alge-
+braischen Aufgabe die Art der Resolventen zu kennen; wir verlangen
+darüber hinaus, diese Resolventen wirklich und zwar in einfachster Weise zu
+berechnen. Hiermit beschäftigt sich der zweite Theil des gegenwärtigen
+Kapitels, unter strenger Beschränkung auf die bei unseren Fundamental-
+aufgaben zunächst liegenden Probleme. Ich zeige vor Allem ($ 7),
+wie man die Hülfsresolventen wirklich bilden kann, vermöge deren die
+Auflösung der Dieder-, Tetraeder- und Oktaedergleichung zu erfolgen
+hat, Ich beschäftige mich sodann ausführlich mit den Resolventen
+fünften und sechsten Grades der Ikosaedergleichung ($ 8—15). Die
+particulären Gleichungen fünften und sechsten Grades, welche wir so
+gewinnen, werden für unsere späteren Entwickelungen von wesent-
+licher Bedeutung werden. Dabei ist es vor allen Dingen die Methode,
+auf welche ich hier Nachdruck legen möchte: eine Methode, welche
+bald functionentheoretische bald invariantentheoretische Momente benutzt
+und in beiderlei Richtung einer Ausdehnung auf höhere Problefhe
+fähig scheint.
+
+$ 2. Ueber die Gruppe einer algebraischen Gleichung.
+
+Handelt es sich darum, die Gruppe zu definiren, welche jeder ein-
+zelnen algebraischen Gleichung im Sinne der Galois’schen Theorie
+eignet, so wollen wir zuvörderst der Classification gedenken, welche
+man für die rationalen Functionen von n veränderlichen Grössen:
+
+FIRE RER ni
+
+aus ihrem Verhalten gegen die Vertauschungen der # ableiten kann.
+Es ist a priori klar, dass alle Vertauschungen der x, welche eine
+solche rationale Function ungeändert lassen, eine Gruppe bilden, die
+als Untergruppe in der Gesammtheit aller Vertauschungen enthalten
+ist (vielleicht auch mit dieser Gesammtheit zusammenfällt). Aber auch
+das Umgekehrte ist der Fall: Sobald uns irgend eine Gruppe von Ver-
+tauschungen der x gegeben ist, können wir immer solche rationale-
+Functionen der x bilden, welche bei den Vertauschungen dieser Gruppe,
+aber bei keinen anderen Vertauschungen, ungeändert bleiben. Wir
+nennen diese rationalen Functionen der x der Gruppe der Vertauschungen
+zugehörig und celassifieiren nun überhaupt alle rationalen 'Funetionen
+der x,.welche es gibt, nach der Gruppe von Vertauschungen, zu der
+sie gehören.
+
+Wir müssen ferner den sogenannten Satz des Lagrange kennen

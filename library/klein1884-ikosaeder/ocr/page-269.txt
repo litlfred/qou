@@ -1,0 +1,49 @@
+260 Il, 5. Die allgemeinen Gleichungen fünften Grades.
+
+X, überhaupt herausfallen könnte, brauchen wir nicht zu berück-
+sichtigen, da wir ein solches Ereigniss augenscheinlich immer ver-
+meiden können. Es sind also in der That die Prämissen des vorigen
+Paragraphen gegeben. Wir schliessen, dass wir eine rationale Function
+der X, aufstellen können, welche bei den geraden Vertauschungen der
+X, die ‚Ikosaedersubstitutionen erleidet. Diese Function würde vermöge
+(35) auch von den x, in der Weise rational abhängen, dass sie bei den
+geraden Vertauschungen der x, ikosaedrisch substituirt würde. Nun haben
+wir aber in $ 9 ausdrücklich bewiesen, dass eine solche rationale Function
+der &, unmöglich ist. Wir kommen also zu vollem Widerspruche und
+müssen unsere Annahme, es gäbe eine Tschirnhaustransformation (35)
+von der oben näher bezeichneten Eigenschaft, fallen lassen, w. z. b. w.
+
+Ich schliesse, indem ich noch einige allgemeine Bemerkungen zur
+Gleichungstheorie hinzufüge.
+
+Zunächst, wenn wir in den vorstehenden Erläuterungen dem Iko-
+saeder überall das Oktaeder oder Tetraeder substituiren, so können
+wir alle Betrachtungen ungeändert für die Gleichungen vierten Grades
+wiederholen bis auf die eine, die von der Einfachheit der zugehörigen
+Gruppe handelte. Die Gruppe der Gleichungen vierten Grades ist
+zusammengesetzt. Wollen wir also bei den Gleichungen vierten Grades
+den Kronecker’schen Satz wiederfinden, so müssen wir demselben aus-
+drücklich die Bedingung hinzufügen, dass die Gruppe der in Betracht
+au siehenden Resolvente mit der Gruppe der 24 oder der 12 Vertauschungen
+der %g, %, &g, &, holoedrisch isomorph sein solle. Lassen wir diese
+Bedingung fallen, so gibt es sehr wohl rationale Resolventen der all-
+gemeinen Gleichung vierten Grades, welche nur einen Parameter ent-
+halten. Der empirische Beweis hierfür wird durch die gewöhnliche
+Auflösung der Gleichungen vierten Grades erbracht. In der ‚That
+operirt dieselbe ja mit lauter Hülfsgleichungen, die nur einen Parameter
+enthalten, nämlich mit binomischen Gleichungen.
+
+Bei den Gleichungen dritten Grades kann auf Grund unserer
+früheren Bemerkungen von einem Satze, der dem Kronecker’schen ‘'ent-
+spräche, natürlich keine Rede sein.
+
+Ueber Gleichungen höheren Grades will ich hier, um nicht zu weit-
+läufig zu sein, nur Eins bemerken, indem ich dabei der Einfachheit
+wegen an der Beschränkung festhalte, die wir eben für den vierten
+Grad formulirten. Unter der genannten Voraussetzung sind Resol-
+venten mit nur einem Parameter — von ganz speciellen und leicht
+erkennbaren Fällen abgesehen — bei der allgemeinen Gleichung schon
+deshalb: unmöglich, weil nach der Bemerkung von $ 10 unter den
+zugehörigen invarianten Curven keine rationalen existiren können,
+
+a

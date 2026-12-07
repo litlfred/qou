@@ -55,3 +55,22 @@ Q_beta: inputs are witness rationals, transcendentals are π, √2, cube roots, 
 `canonical_mass.py`, `binding_canonical.py`, `mass_table_comprehensive.py`,
 `deuteron_from_scratch_ledger.py`, as their helpers (F_Bor, q_beta_scored_mev, the Wenzl trace)
 gain ball versions.
+
+## Addendum 2026-12-07: trace engines (preregistered before the engine edits)
+
+Owner direction 2026-12-07 03:12Z, "Keep closing gaps". The χ engines (`chi_general_word`,
+window transfer, block kernel) belong to the threads "Compute chi exactly at A equals 4" and
+"Batch the chi computations"; this work does not edit them.
+
+Engines taken here, in order: the nucleon H₃ trace `compute_tau_M_nucleon_H3` and its
+`closed_form_tau_M` neighbours (`markov_z`, `hecke_h`), then the Borromean binding and the
+Li₂^q deuteron tower.
+
+Method: an exact `Fraction` q takes an exact path; an `mpf` q keeps the existing path untouched.
+For the nucleon trace the exact path is the H₃ Hecke-algebra trace over Q(q)
+(`probes/he4_closed_form/hecke_exact.Ring`, whose `proton()`/`neutron()` words are the
+production `atom_braid_word_3A` blocks), evaluated at the rational q.
+
+Pass criteria: E1 every current `mpf` caller unchanged (same code path); E2 the exact value
+agrees with the 50-digit χ pipeline to at least 45 significant digits for both nucleons, and the
+exact Q(q) form is recorded; E3 strangler diff exit 0, non-exact ratchet not grown.
