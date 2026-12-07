@@ -612,7 +612,7 @@
           "in_degree": 0,
           "cone_size": 20,
           "depth": 15,
-          "pagerank": 0.000079,
+          "pagerank": 7.9e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -938,6 +938,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "proof.md:9-12 `the coordinate ring O(G_q), which is the structure sheaf of the exceptional divisor S_p ≅ P¹` — O(G_q) is the quantum group's coordinate ring; P¹ is the flag variety G/B; :32-36 `Since each generator acts within R_p, so does every finite product` proves closure, not the .md:11 claim that every quantum-number-changing interaction `is realised by a finite braid word`",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: other"
+      },
+      {
+        "field_hash": {
+          "md": "efe1a37da4f0",
+          "ts": "24b8360044cb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:27:27.000Z",
+        "reviewed_sha": "ad4e26dff821e2c997e6dd552200ae1928687982",
+        "evidence": "Re-read; both earlier findings stand and cannot be repaired in the proof alone. (1) Localisation rests on 'O(G_q) is the structure sheaf of the exceptional divisor S_p = P^1': O(G_q) is the quantum coordinate ring of the group, P^1 is the flag variety G/B, and no map between the U_q-module V^{(x)n} and sections over S_p is defined, so 'sigma_i is supported on S_p' does not follow. (3) Completeness shows closure of H_n under products, not the statement's claim that every quantum-number-changing interaction is a finite braid word; 'interaction' is undefined, so the claim is either a definition or unproved. Needs a statement change: define the vertex operator's support and 'interaction' (e.g. as elements of H_n(R,q)), after which (3) is a tautology and (1) needs a real construction of the sheaf."
       }
     ],
     "da-lean-narrative-divergence": [
