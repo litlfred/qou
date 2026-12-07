@@ -162,7 +162,7 @@ inventory entries.
   # this gate unpassable: no qou branch could ever reach Step 2.
   python3 -c "
   import re, glob
-  pkgs = re.findall(r'name:\s*\"(\w+)\"', open('folio-assistant/schemas/lean-packages.ts').read())
+  pkgs = re.findall(r'name:\s*\"(\w+)\"', open('schemas/lean-packages.ts').read())
   bad = []
   for f in glob.glob('content/*/*/*.ts'):
       txt = open(f).read()
@@ -176,7 +176,7 @@ inventory entries.
 
 - If any check is non-zero, **do not proceed to Step 2**. Either run
   the migration with `--write`, register the missing package in
-  `folio-assistant/schemas/lean-packages.ts` + root `lakefile.toml`, or
+  `schemas/lean-packages.ts` + root `lakefile.toml`, or
   fix the offending block before continuing.
 
 ## 2. Integrate new content from upstream
@@ -704,11 +704,10 @@ doing this step. You can fire off the review requests while the build runs.
   applies the branch's structured commits to `main` as a linear
   sequence. Do not restate the policy here; read rule 8.
   - `rebase` (**default**) — keeps every commit, no merge commit
-  - `merge` — only for a sub-merge of already-merged sibling branches,
-    where the merge commit is a useful boundary marker
-  - `squash` — **never** without explicit per-PR permission
-    ("squash this one" / "squash OK"). Treat it as destructive: do not
-    infer it from "merge", "ship", "land", or any generic verb.
+  - `merge` — when GitHub refuses the rebase because the branch has
+    `main` merged into it, or for a sub-merge of already-merged sibling
+    branches
+  - `squash` — **never**.
 
 ## Failure handling
 

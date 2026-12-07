@@ -1,7 +1,11 @@
 import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.Complex.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FinCases
+import Mathlib.Logic.Function.Iterate
 
 
 /-!
@@ -107,5 +111,64 @@ theorem moduli_symmetry_d4 :
   ⟨sigma_pow_four,
    tau_pow_two,
    sigma_tau_involution⟩
+
+/-- The element `σᵏ τᵉ` of `D₄` acting on `ℂ^×`. -/
+noncomputable def d4Act (k : Fin 4) (e : Bool) (q : ℂ) : ℂ :=
+  I ^ (k : ℕ) * (if e then q⁻¹ else q)
+
+/-- `d4Act k e` is the composite `σᵏ ∘ τᵉ` of the two generators. -/
+theorem d4Act_eq (k : Fin 4) (e : Bool) (q : ℂ) :
+    d4Act k e q = sigma^[k] (if e then tau q else q) := by
+  have it : ∀ (n : ℕ) (w : ℂ), sigma^[n] w = I ^ n * w := by
+    intro n
+    induction n with
+    | zero => intro w; simp
+    | succ n ih =>
+      intro w
+      rw [Function.iterate_succ_apply', ih]; unfold sigma; ring
+  unfold d4Act
+  cases e <;> simp [tau, it]
+
+/-- **Faithfulness and the golden octet.** For a real `x > 0` with `x ≠ 1`
+    (in particular `x = φ`), the eight elements `σᵏ τᵉ` of `D₄` send `x` to
+    eight distinct points.  An orbit of size `8` under a quotient of `D₄`
+    forces the acting group to have order `8`, so the action is faithful and
+    free on the orbit. -/
+theorem d4_orbit_injective (x : ℝ) (hx : 0 < x) (hx1 : x ≠ 1) :
+    Function.Injective (fun p : Fin 4 × Bool => d4Act p.1 p.2 (x : ℂ)) := by
+  have hxi : 0 < x⁻¹ := inv_pos.mpr hx
+  have hne : x⁻¹ ≠ x := by
+    intro h
+    have : x * x = 1 := by
+      have := congrArg (· * x) h; simp only at this
+      rw [inv_mul_cancel₀ hx.ne'] at this; exact this.symm
+    have : (x - 1) * (x + 1) = 0 := by nlinarith
+    rcases mul_eq_zero.mp this with h' | h'
+    · exact hx1 (by linarith)
+    · linarith
+  rintro ⟨k, e⟩ ⟨l, f⟩ h
+  simp only [d4Act] at h
+  fin_cases k <;> fin_cases l <;> cases e <;> cases f <;>
+    simp [Complex.ext_iff, pow_succ, ← Complex.ofReal_inv] at h ⊢ <;>
+    first
+    | linarith
+    | exact hne h
+    | exact hne h.symm
+
+/-- **Dihedral `D₄`-action on `ℂ^×`, faithful, with the golden octet as a
+    free orbit** (`prop:moduli-symmetry-d4`): the relations
+    `σ⁴ = τ² = (στ)² = 1`, and the eight elements `σᵏ τᵉ` send
+    `φ = (1 + √5)/2` to eight distinct points. -/
+theorem moduli_symmetry_d4_faithful :
+    ((∀ q : ℂ, sigma (sigma (sigma (sigma q))) = q) ∧
+      (∀ q : ℂ, q ≠ 0 → tau (tau q) = q) ∧
+      (∀ q : ℂ, q ≠ 0 → sigma (tau (sigma (tau q))) = q)) ∧
+    Function.Injective
+      (fun p : Fin 4 × Bool => d4Act p.1 p.2 (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ)) := by
+  have h5 : 1 < Real.sqrt 5 := by
+    rw [show (1 : ℝ) = Real.sqrt 1 by simp]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  refine ⟨moduli_symmetry_d4, d4_orbit_injective _ (by linarith) ?_⟩
+  intro h; linarith
 
 end QOU.Archimedean.ModuliSymmetryD4

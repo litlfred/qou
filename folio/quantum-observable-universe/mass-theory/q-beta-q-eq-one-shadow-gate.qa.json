@@ -66,6 +66,24 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "q-beta-q-eq-one-shadow-gate.lean:86-89 `def qbeta_q_eq_one_shadow_anchors … := ⟨hC.c2_at_one_eq_neg_one, hC.c3_at_one_eq_jones_hopf⟩` (class-field projection); :46 `def hopfJonesAtQOne : ℝ := -2`",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "02283a35c30d",
+          "ts": "760a046e9541",
+          "lean": "9a6786a3d59e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:22:33.000Z",
+        "reviewed_sha": "3fa167cfb114d465f6322c5e13bf43a3b63d71a3",
+        "evidence": "q-beta-q-eq-one-shadow-gate.lean: qbeta_q_eq_one_shadow_anchors (b ħ c2 c3) (hu: u=bħ²≠0 near 1) (hH2: 1 + c2 u² = 1 − b²ħ⁴ near 1) (hH3: c3 → hopfJonesAtQOne) : c2 → −1 ∧ c3 → −2; hopfJonesAtQOne = hopfJones 1 with hopfJones s = −s − s^5, value −2 by norm_num; qbeta_shadow_refutes_c2 gives the refutation. Matches (H2),(H3) and the conclusion."
       }
     ],
     "milnor-amalgamated-flow": [

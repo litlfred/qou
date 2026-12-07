@@ -61,7 +61,8 @@ if command -v bun >/dev/null 2>&1; then
     timeout 600 ./scripts/mount-platform-lite.sh >"${TMPDIR:-/tmp}/qou-mount-platform-lite.log" 2>&1 \
       || echo "mount-fsh-guts: light platform install failed (log: ${TMPDIR:-/tmp}/qou-mount-platform-lite.log)" >&2
   fi
-  [ -z "$STATE" ] && [ -d folio-assistant/cat-harness-tools/scripts ] && STATE=folio-assistant/cat-harness-tools/scripts/state-mount.ts
+  [ -z "$STATE" ] && PLAT=$(. scripts/lib/platform-root.sh && qou_platform_root "$ROOT") \
+    && [ -f "$PLAT/cat-harness-tools/scripts/state-mount.ts" ] && STATE=$PLAT/cat-harness-tools/scripts/state-mount.ts
   if [ -n "$STATE" ]; then
     bun "$STATE"
     # state:mount exits non-zero for graphs it does not mount (lake-cache is

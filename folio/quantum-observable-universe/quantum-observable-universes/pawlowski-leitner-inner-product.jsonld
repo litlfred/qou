@@ -31,7 +31,7 @@
     "orthogonality",
     "pawlowski-leitner"
   ],
-  "leanRef": "qou:QOU.PawLeiInnerProduct",
+  "leanRef": "qou:QOU.PawLeiInnerProduct.pawLei_pos_def",
   "text": "pawlowski-leitner-inner-product.md",
   "leanSource": "pawlowski-leitner-inner-product.lean",
   "provenance": "authored"

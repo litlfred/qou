@@ -15,7 +15,8 @@
   "title": "Classical specialization forces fibre rank two and rational emergent unitarity",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
-    "papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity"
+    "papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity",
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-transcription-fibre-rank-two"

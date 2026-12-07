@@ -32,7 +32,12 @@ namespace QOU.LiftingDescent
     At every level `n`, the cosimplicial crossed groupoid yields a
     `CrossedModule` whose carriers package the level-`n` analogues
     of `SU_qₙ(2)` and `𝒪_M^×`.  Equivariance and the Peiffer identity are
-    fields of the `CrossedModule` structure, so every instance carries them. -/
+    fields of the `CrossedModule` structure, so every instance carries them.
+
+    Not derived here: this returns the structure field
+    `CosimplicialCrossedGroupoid.crossedMod` as it is, so the content is
+    carried by that structure argument. A derivation is pending (§3b
+    placeholder). -/
 -- Ref: [yekutieli2014-descent] Def 1.2 (crossed groupoid; one object = crossed module, Rem 1.3)
 -- Ref: [leitner2026] §3, Lemma: CCG crossed-module structure
 theorem ccg_crossed_module_structure
