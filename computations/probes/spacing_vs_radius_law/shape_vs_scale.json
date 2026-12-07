@@ -1,0 +1,32 @@
+{
+ "radius": {
+  "best_scale": "0.7",
+  "qbeta_median_pct": "47.5435",
+  "binding_median_pct": "8.13954"
+ },
+ "fixed40": {
+  "best_scale": "0.5",
+  "qbeta_median_pct": "48.0052",
+  "binding_median_pct": "8.14649"
+ },
+ "radius*(A/40)^-0.5": {
+  "best_scale": "1.0",
+  "qbeta_median_pct": "65.1741",
+  "binding_median_pct": "7.64738"
+ },
+ "radius*(A/40)^-0.25": {
+  "best_scale": "1.0",
+  "qbeta_median_pct": "49.3673",
+  "binding_median_pct": "8.27102"
+ },
+ "radius*(A/40)^0.25": {
+  "best_scale": "0.5",
+  "qbeta_median_pct": "48.4871",
+  "binding_median_pct": "8.0252"
+ },
+ "radius*(A/40)^0.5": {
+  "best_scale": "0.4",
+  "qbeta_median_pct": "50.537",
+  "binding_median_pct": "8.56596"
+ }
+}
