@@ -356,7 +356,7 @@ theorem meson_cube_eq [IsDomain R] (D₁ D₂ : MesonDatum R) (hq : D₁.q = D�
   linear_combination D₂.m ^ 3 * e₁ - D₁.m ^ 3 * e₂
 
 /-- **Over a linearly ordered field the meson factor is unique**: no cube-root choice is left. -/
-theorem meson_unique_ordered {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem meson_unique_ordered {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (D₁ D₂ : MesonDatum K) (hq : D₁.q = D₂.q)
     (h₁ : D₁.d ≠ 1) (h₁' : D₁.q ^ 2 + 1 ≠ 0) (h₂ : D₂.d ≠ 1) (h₂' : D₂.q ^ 2 + 1 ≠ 0) :
     D₁.m = D₂.m :=
