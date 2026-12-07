@@ -54,7 +54,7 @@ the tree, `heckeTowerMarkovTrace`, factors through the rank-2 quotient and is no
 bond product holds for the production trace **once that bridge is built**, and the bridge is
 a packaging statement, not new mathematics. (Update 2026-12-07: the presented tower now carries the pulled-back
 Ocneanu trace, `PresentedHeckeMarkovTrace.presentedMarkovTrace`, with `TowerSpan` and the
-disjoint-block law; `toLim` is not yet shown injective.) This file removes the bespoke hypothesis
+disjoint-block law, and `toLim_injective` shows the presented tower embeds in the colimit.) This file removes the bespoke hypothesis
 `qou-gr3t` carried; what is left is the one packaging gap the corpus already names. The
 `InteriorMarkov` counter-model `cmTower` is unaffected: it is not braided (`σ_n = 1` for
 `n ≥ 3` and `X 2 * X 1 * X 2 ≠ X 1 * X 2 * X 1`), which is why it could refute the rule.

@@ -1,5 +1,7 @@
 import BraidKnotOctonion.HeckeColimitMarkovTrace
 import HeckeTemperleyLieb.HeckeTowerWitness
+import BraidKnotOctonion.HeckeTowerWitnessStrict
+import BraidKnotOctonion.HeckeColimitFaithful
 
 /-!
 # The Ocneanu trace on the presented Hecke tower
@@ -14,21 +16,24 @@ infinite Iwahori–Hecke tower:
 
 The only `MarkovTrace` on the presented tower so far, `heckeTowerMarkovTrace`, factors through
 the rank-2 quotient and is not faithful. This file supplies the genuine one, by pulling the
-colimit trace back along the algebra map `toLim : HeckeTower → HeckeLim` that sends `σ_m` to
-`σ_m` (it exists because the colimit generators satisfy the defining relations).
+colimit trace back along `towerToColimit : HeckeTower → HeckeLim`, `σ_m ↦ σ_m`, already
+constructed in `HeckeTowerWitnessStrict` (where it separates the levels of the filtration).
 
 ## Results
 
 * `MarkovTrace.comap`: a Markov trace pulls back along any algebra map that carries a
   filtration into the target filtration and generators to generators. Generic, no Hecke input.
-* `toLim`, `toLim_twGen`, `toLim_twGenInv`, `twH_le_comap`: the map and its compatibility.
+* `toLim` (the existing `towerToColimit` of `HeckeTowerWitnessStrict`), `toLim_twGenInv`,
+  `twH_le_comap`: the map and its compatibility with the filtrations.
 * `presentedMarkovTrace`: the Ocneanu trace on the presented tower, `z = q³/(q²+1)`.
 * `braidedTower_presented`, `towerSpan_presented`, `disjointBlock_presented`: the tower results
   proved from the braid relations hold for it.
 
-What this does not do: it does not show that `toLim` is injective (that is the `n!` lower
-bound of bean `qou-p8yg`), and it does not identify any physical amplitude with this trace;
-that identification is a definition, as bean `qou-301d` records. No empirical value enters.
+* `toLim_injective`: at a generic parameter the presented tower embeds in the colimit, via
+  the finite levels `toTower` and the injectivity of `ofLimₐ` (`HeckeColimitFaithful`).
+
+What this does not do: it does not identify any physical amplitude with this trace; that
+identification is a definition, as bean `qou-301d` records. No empirical value enters.
 -/
 
 namespace QOU.SchurWeyl.PresentedHeckeMarkovTrace
@@ -36,7 +41,7 @@ namespace QOU.SchurWeyl.PresentedHeckeMarkovTrace
 open QOU.MathlibExt.OcneanuTrace QOU.MathlibExt.HeckeSandwichReduces
 open QOU.MathlibExt.TowerSpanReduction QOU.MathlibExt.DisjointBlockTrace
 open QOU.MathlibExt.HeckeTowerWitness
-open QOU.SchurWeyl.HeckeColimit QOU.SchurWeyl.HeckeColimitMarkovTrace
+open QOU.SchurWeyl.HeckeColimit QOU.SchurWeyl.HeckeColimitMarkovTrace QOU.SchurWeyl.HeckeTowerWitnessStrict
 
 section Comap
 
@@ -78,23 +83,13 @@ end Comap
 variable (q : ℝ) (hq0 : q ≠ 0)
 include hq0
 
-/-- The colimit generators satisfy the defining relations of the presented tower. -/
-theorem gLim_rel : ∀ ⦃x y : FreeAlgebra ℝ ℕ⦄, QOU.MathlibExt.HeckeTowerWitness.HeckeRel (q - q⁻¹) x y →
-    FreeAlgebra.lift ℝ (gLim ℝ q q⁻¹) x = FreeAlgebra.lift ℝ (gLim ℝ q q⁻¹) y := by
-  rintro _ _ (m | m | ⟨m, k, hk⟩)
-  · simp only [fgen, map_mul, map_add, map_smul, map_one, FreeAlgebra.lift_ι_apply]
-    rw [gLim_quadratic, mul_inv_cancel₀ hq0, one_smul]
-  · simp only [fgen, map_mul, FreeAlgebra.lift_ι_apply]
-    exact gLim_braid ℝ q q⁻¹ m
-  · simp only [fgen, map_mul, FreeAlgebra.lift_ι_apply]
-    exact gLim_far ℝ q q⁻¹ m k hk
+/-- The algebra map from the presented tower to the colimit, `σ_m ↦ σ_m`: the existing
+`towerToColimit` of `HeckeTowerWitnessStrict`, at `K = ℝ`. -/
+noncomputable abbrev toLim : QOU.MathlibExt.HeckeTowerWitness.HeckeTower ℝ (q - q⁻¹) →ₐ[ℝ] HeckeLim ℝ q q⁻¹ :=
+  towerToColimit (K := ℝ) (q := q) hq0
 
-/-- The algebra map from the presented tower to the colimit, `σ_m ↦ σ_m`. -/
-noncomputable def toLim : QOU.MathlibExt.HeckeTowerWitness.HeckeTower ℝ (q - q⁻¹) →ₐ[ℝ] HeckeLim ℝ q q⁻¹ :=
-  RingQuot.liftAlgHom ℝ ⟨FreeAlgebra.lift ℝ (gLim ℝ q q⁻¹), gLim_rel q hq0⟩
-
-theorem toLim_twGen (m : ℕ) : toLim q hq0 (twGen (q - q⁻¹) m) = gLim ℝ q q⁻¹ m := by
-  simp [toLim, twGen, fgen, RingQuot.liftAlgHom_mkAlgHom_apply]
+theorem toLim_twGen (m : ℕ) : toLim q hq0 (twGen (q - q⁻¹) m) = gLim ℝ q q⁻¹ m :=
+  towerToColimit_twGen hq0 m
 
 theorem toLim_twGenInv (m : ℕ) :
     toLim q hq0 (twGenInv (q - q⁻¹) m) = ginvLim ℝ q q⁻¹ m := by
@@ -113,6 +108,73 @@ theorem twH_le_comap (n : ℕ) : twH (q - q⁻¹) n ≤ (H ℝ q q⁻¹ n).comap
   show toLim q hq0 (twGen (q - q⁻¹) m) ∈ H ℝ q q⁻¹ n
   rw [toLim_twGen]
   exact H_mono ℝ q q⁻¹ (Nat.succ_le_of_lt hm) (gLim_mem ℝ q q⁻¹ m)
+
+/-! ## The presented tower is the colimit
+
+Each finite Hecke algebra maps into the presented tower (`toTower`, by its universal
+property), and composing with `toLim` gives the colimit inclusion `ofLimₐ`. Every element of
+the presented tower lies in some finite level `twH N` (`exists_mem_twH`), and `twH N` is the
+image of `toTower N` (`mem_range_toTower`). Since `ofLimₐ` is injective at a generic parameter
+(`HeckeColimitFaithful.ofLimₐ_injective`), so is `toLim`. -/
+
+/-- The finite Hecke algebra `H_n(q)` mapped into the presented tower, `σ_i ↦ σ_i`. -/
+noncomputable def toTower (n : ℕ) :
+    Hecke ℝ q q⁻¹ n →ₐ[ℝ] QOU.MathlibExt.HeckeTowerWitness.HeckeTower ℝ (q - q⁻¹) :=
+  Hecke.lift ℝ q q⁻¹ n (fun i => twGen (q - q⁻¹) i)
+    (fun i => by rw [mul_inv_cancel₀ hq0, one_smul]; exact twGen_quad _ i)
+    (fun i _ => (twGen_braid _ i).symm)
+    (fun i j h => twGen_far _ i j (by omega))
+
+theorem toLim_comp_toTower (n : ℕ) :
+    (toLim q hq0).comp (toTower q hq0 n) = ofLimₐ ℝ q q⁻¹ n := by
+  apply Hecke.hom_ext
+  intro i
+  rw [AlgHom.comp_apply, toTower, Hecke.lift_σ, toLim_twGen, gLim_eq ℝ q q⁻¹ i.val n i.isLt]
+
+theorem mem_range_toTower (n : ℕ) {x : QOU.MathlibExt.HeckeTowerWitness.HeckeTower ℝ (q - q⁻¹)}
+    (hx : x ∈ twH (q - q⁻¹) n) : ∃ y, toTower q hq0 n y = x := by
+  have hle : twH (q - q⁻¹) n ≤ (toTower q hq0 n).range := by
+    refine Algebra.adjoin_le ?_
+    rintro _ ⟨m, hm, rfl⟩
+    exact ⟨Hecke.σ ℝ q q⁻¹ n ⟨m, hm⟩, by
+      show toTower q hq0 n (Hecke.σ ℝ q q⁻¹ n ⟨m, hm⟩) = _
+      rw [toTower, Hecke.lift_σ]⟩
+  exact hle hx
+
+omit hq0 in
+theorem exists_mem_twH (x : QOU.MathlibExt.HeckeTowerWitness.HeckeTower ℝ (q - q⁻¹)) :
+    ∃ N, x ∈ twH (q - q⁻¹) N := by
+  obtain ⟨f, rfl⟩ := RingQuot.mkAlgHom_surjective ℝ
+    (QOU.MathlibExt.HeckeTowerWitness.HeckeRel (q - q⁻¹)) x
+  induction f using FreeAlgebra.induction with
+  | grade0 r => exact ⟨0, by rw [AlgHom.commutes]; exact Subalgebra.algebraMap_mem _ r⟩
+  | grade1 m => exact ⟨m + 1, twGen_mem _ m⟩
+  | add a b ha hb =>
+      obtain ⟨N, hN⟩ := ha; obtain ⟨M, hM⟩ := hb
+      refine ⟨max N M, ?_⟩
+      rw [map_add]
+      exact Subalgebra.add_mem _ (twH_mono _ (le_max_left N M) hN)
+        (twH_mono _ (le_max_right N M) hM)
+  | mul a b ha hb =>
+      obtain ⟨N, hN⟩ := ha; obtain ⟨M, hM⟩ := hb
+      refine ⟨max N M, ?_⟩
+      rw [map_mul]
+      exact Subalgebra.mul_mem _ (twH_mono _ (le_max_left N M) hN)
+        (twH_mono _ (le_max_right N M) hM)
+
+/-- **The presented tower embeds in the colimit** at a generic parameter: `toLim` is
+injective, so the presented tower is (isomorphic to) the colimit of the finite Hecke
+algebras, and `presentedMarkovTrace` is the Ocneanu trace on the genuine tower. -/
+theorem toLim_injective (hq2 : GenericParameter.NotRootOfUnity q) :
+    Function.Injective (toLim q hq0) := by
+  rw [injective_iff_map_eq_zero]
+  intro x hx
+  obtain ⟨N, hN⟩ := exists_mem_twH q x
+  obtain ⟨y, rfl⟩ := mem_range_toTower q hq0 N hN
+  have h0 : ofLimₐ ℝ q q⁻¹ N y = 0 := by
+    rw [← toLim_comp_toTower q hq0 N, AlgHom.comp_apply, hx]
+  have hy : y = 0 := ofLimₐ_injective hq0 hq2 N (by rw [h0, map_zero])
+  rw [hy, map_zero]
 
 variable (hq2 : GenericParameter.NotRootOfUnity q)
   (hq21 : q ^ 2 + 1 ≠ 0) (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : ℝ) ^ i ≠ 1)
