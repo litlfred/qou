@@ -14,7 +14,7 @@ export default proposition({
     "lean",
   ],
   lean: {
-    ref: "qou:QOU.QBeta.qbeta_c10_at_silver",
+    ref: "qou:QOU.MassTheory.Backing.QBetaC8C10SilverRationals.qbeta_c8_c10_silver_rationals",
     validation: "not_checked",
   },
   computation: {

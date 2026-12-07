@@ -7,7 +7,7 @@ export default definition({
   title:
     "Unit layers of the $q$-NS classical limit: aether (vanishing $\\nu_q$) and physical ($c_q$-rescaled, $\\nu_{\\mathrm{phys}} = 1/(2q)$)",
   uses: [
-    "thm:q-ns-wellposedness",
+    "conj:q-ns-wellposedness",
   ],
   tags: [
     "navier-stokes",

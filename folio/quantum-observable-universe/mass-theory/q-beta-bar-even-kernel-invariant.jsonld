@@ -31,7 +31,7 @@
     "no-fit",
     "formalize-first"
   ],
-  "leanRef": "qou:QOU.QBeta.BarEvenInvariant.bar_even_quadratic_term_in_t_squared",
+  "leanRef": "qou:QOU.MassTheory.Backing.QBetaBarEvenKernelInvariant.q_beta_bar_even_kernel_invariant",
   "text": "q-beta-bar-even-kernel-invariant.md",
   "leanSource": "q-beta-bar-even-kernel-invariant.lean",
   "provenance": "authored"

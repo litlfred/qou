@@ -6,7 +6,7 @@ export default conjecture({
   title:
     "Vorticity lower bound for anti-parallel filament collision as $q \\to 1$",
   uses: [
-    "thm:q-bkm",
+    "conj:q-bkm",
     "conj:q-aubin-lions",
   ],
   tags: [

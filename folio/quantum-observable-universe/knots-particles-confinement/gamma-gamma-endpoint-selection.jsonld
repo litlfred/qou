@@ -32,7 +32,8 @@
     "borromean",
     "photon"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.GammaGammaEndpointSelection.gamma_gamma_endpoint_selection",
+  "leanRef": "qou:QOU.Confinement.gamma_gamma_endpoint_selection_full",
   "text": "gamma-gamma-endpoint-selection.md",
+  "leanSource": "gamma-gamma-endpoint-selection.lean",
   "provenance": "authored"
 }

@@ -500,5 +500,44 @@ theorem garoufalidis_den_dvd_1925 :
       Nat.Coprime 1925 6 := by
   decide
 
+/-! ## Bundled statement of `thm:garoufalidis-zagier-torsion-denominators` -/
+
+/-- **`thm:garoufalidis-zagier-torsion-denominators`, parts 1–3.**
+1. `ω̂_k = z_k · û^k` in `ℚ[√3]` for `k = 1..9` (agreeing with `omega41Quad` on `k = 1..8`), every
+   `z_k` is a positive rational, and `z₁ = 11/24 = 2/24 + 9/24`.
+2. `24^k z_k` has reduced denominator `1, 1, 5, 1, 35, 5, 25, 35, 385`, coprime to `6`; and
+   `(2m)! z_{2m} = 1, 147, 155919, 627382323`.
+3. The exponential recurrence gives `A301732(n) / A301733(n)` in lowest terms for `n = 0..9`, and
+   `A₂ = 697 ↔ z₂ = 1/2`. -/
+theorem garoufalidis_zagier_torsion_denominators :
+    -- Part 1
+    (∀ k ∈ ([1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ),
+      omega41QuadNine k = QuadThree.smul (z41 k) (quadThreePow torsionUnitQuad k) ∧ 0 < z41 k) ∧
+    (∀ k ∈ ([1, 2, 3, 4, 5, 6, 7, 8] : List ℕ),
+      omega41Quad k = QuadThree.smul (z41 k) (quadThreePow torsionUnitQuad k)) ∧
+    (((-3 / 4 : ℚ) + 5 / 6 = 2 / 24) ∧ ((3 / 2 : ℚ) - 3 / 8 - 3 / 4 = 9 / 24) ∧
+      (((-3 / 4 : ℚ) + 5 / 6) + (3 / 2 - 3 / 8 - 3 / 4) = z41 1)) ∧
+    -- Part 2
+    (∀ k ∈ ([1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ),
+      ((24 : ℚ) ^ k * z41 k).den = scaled24DenExpected k ∧
+        Nat.Coprime ((24 : ℚ) ^ k * z41 k).den 6) ∧
+    (((Nat.factorial 2 : ℚ) * z41 2 = 1 ∧ ((Nat.factorial 2 : ℚ) * z41 2).den = 1) ∧
+      ((Nat.factorial 4 : ℚ) * z41 4 = 147 ∧ ((Nat.factorial 4 : ℚ) * z41 4).den = 1) ∧
+      ((Nat.factorial 6 : ℚ) * z41 6 = 155919 ∧ ((Nat.factorial 6 : ℚ) * z41 6).den = 1) ∧
+      ((Nat.factorial 8 : ℚ) * z41 8 = 627382323 ∧ ((Nat.factorial 8 : ℚ) * z41 8).den = 1)) ∧
+    -- Part 3
+    (∀ n ∈ ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ),
+      (garoufalidisExpCoeff n).num = oeisA301732 n ∧
+        (garoufalidisExpCoeff n).den = oeisA301733 n ∧
+        garoufalidisExpCoeff n = (oeisA301732 n : ℚ) / (oeisA301733 n : ℚ)) ∧
+    (∀ z2 : ℚ, (11 : ℚ) ^ 2 + 2 * (24 : ℚ) ^ 2 * z2 = 697 ↔ z2 = 1 / 2) := by
+  refine ⟨?_, omega41Quad_eq_z41_torsionUnit, z41_one_feynman_euler_maclaurin_split,
+    scaled24_z41_den_coprime_six, even_rung_factorial_integral, oeis_A301732_A301733_bridge,
+    fun z2 => (oeis_A301732_k2_cumulant_iff z2).2.2⟩
+  intro k hk
+  refine ⟨omega41QuadNine_eq_z41_torsionUnit k hk, ?_⟩
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hk
+  rcases hk with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num [z41]
+
 end GaroufalidisZagierTorsionDenominators
 end QOU.Core

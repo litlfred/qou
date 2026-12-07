@@ -25,7 +25,7 @@
     "pentagon-relation",
     "lean-construction"
   ],
-  "leanRef": "qou:QOU.Archimedean.PreArchimedeanBloch.BlochGroup",
+  "leanRef": "qou:QOU.Archimedean.BlochQuotient.bloch_group_quotient_construction",
   "text": "bloch-group-quotient-construction.md",
   "leanSource": "bloch-group-quotient-construction.lean",
   "provenance": "authored"

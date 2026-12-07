@@ -1619,6 +1619,24 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "90c4d8f78cc5",
+          "ts": "01f88bfcc385",
+          "lean": "da0cf2dd8f70",
+          "lean_statement": "e28afa6b685d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:31:30.689Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New QOU.MassTheory.Backing.MarkovBranchingThreeTerm.markov_branching_three_term (Field, q ne 0, [2]_q ne 0): integer-index [m]_q three-term recursion for all m, branching coherence y_(n+1-k,k)+y_(n-k,k+1)=y_(n-k,k) for all n,k, and the clearing identity making coherence equivalent to the recursion at m=n-2k."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2251,5 +2269,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:06:11.012Z"
+  "updated_at": "2026-12-07T19:31:30.689Z"
 }

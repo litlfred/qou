@@ -1743,6 +1743,24 @@
         "reviewed_at": "2026-11-24T13:11:25.836Z",
         "reviewed_tree": "4f07a5d4d4e74ba72b2debf461688d529f049da5",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "f9515337d14f",
+          "ts": "be570c221165",
+          "lean": "eea8d483ccc2",
+          "lean_statement": "34b571fffb0d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:32:10.509Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Lean (OneLoopPrefactorInvariance) proves the structural parts: exponent normalisation invariance, k-constancy iff p=-1/2, k^2=1/2 from the saddle hypotheses, vdv algebra. The proposition also asserts measurements (17-digit agreement), cited DGLZ/van der Veen content and analytic asymptotics that no Lean can back."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2374,5 +2392,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T13:11:25.836Z"
+  "updated_at": "2026-12-07T19:32:10.509Z"
 }

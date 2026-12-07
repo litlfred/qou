@@ -2,7 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   label: "lem:topological-mass-cat-descended",
-  lean: { ref: "qou:QOU.MassTheory.cat_descended_is_base_mass",
+  lean: { ref: "qou:QOU.TopologicalMass.CatDescended.cat_descended_trace_eq_of_descent",
     validation: "not_checked",
   },
   title: "Descended term equals the base-level mass",
