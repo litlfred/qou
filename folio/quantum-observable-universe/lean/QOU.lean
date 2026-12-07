@@ -1444,6 +1444,7 @@ import QOU.Transcendental.Nuclear.FiveTwoBranchByArgument
 import QOU.Transcendental.Nuclear.FiveTwoArgSector
 import QOU.Nuclear.FiveTwoUnitCubic
 import QOU.Nuclear.FiveTwoRealRoot
+import QOU.Nuclear.FiveTwoEnvelopeAlgebra
 import QOU.Transcendental.Nuclear.FiveTwoRootStructure
 import QOU.Transcendental.Nuclear.FiveTwoRootLabelling
 import QOU.Transcendental.Nuclear.FiveTwoBranchPinned
