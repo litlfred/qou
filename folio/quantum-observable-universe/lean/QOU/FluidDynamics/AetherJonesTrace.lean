@@ -28,9 +28,11 @@ statement is about the unnormalised `Tr_M = [2]^M tr_M` and needs no inverse.
   (namespace `QOU.MathlibExt.TemperleyLiebMarkov`): `MarkovTower` (a Markov trace on the `TLFin` tower,
   taken as a hypothesis structure), Jones–Wenzl projectors `jw` with `tau_jw`, and
   `nondegenerate_iff`. This is over a field, with division.
-* No cell modules, cell characters or Bratteli restriction rule for `TL_M`, and no
-  decomposition of a trace into characters, anywhere in `QOU/`, `MathlibExt/` or
-  `HeckeTemperleyLieb/`.
+* Decompositions of the Markov trace into characters do exist, over a field and with units:
+  `QOU/Information/AdjointTraceSpinOne.lean` (`trM_eq_sum_spinTrace`),
+  `QOU/MassTheory/TwoRowBratteliWeights.lean` (`y_bratteli`, `twoRow_weight_eq_y`) and
+  `HeckeTemperleyLieb/MarkovTraceUnique.lean`. What is new here is the ring-first form, with only
+  `q * t = 1`. There are no TL cell modules with a path basis in the corpus.
 
 So the formula cannot yet be stated as a corollary about elements of `TLFin`. It is proved here
 on the Bratteli diagram, the half-line `ℕ`. The one property of the cell modules it uses, the

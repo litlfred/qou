@@ -44,4 +44,6 @@ All are over a commutative ring with only `qt = 1`, sorry-free, with the standar
 Probe only, not in Lean:
 - The sl₃ adjoint (dimension 8): its shunt is `dim_q − 8`, and its sources lie in the first two layers next to the walls.
 - Unitary characters (z on the unit circle): `m² = χ_X(z) − dim X ≤ 0`, so they give no screening.
-- Jones's formula for a general x ∈ TL_M is still cited. Only x = 1 is proved.
+- Jones's formula: `AetherJonesTrace` proves the Bratteli form for every x. Given cell characters that branch as Res W_j = W_{j−1} ⊕ W_{j+1}, the weighted sum Σ c_j χ_j is compatible with inclusion iff c_j = c_0 [j+1]. The corpus also has the character decomposition over a field (`trM_eq_sum_spinTrace`, `twoRow_weight_eq_y`). Still not formalised: TL cell modules on `TLFin` with a path basis, i.e. the branching rule enters as a structure field.
+- No result here assumes that vertex operators commute. K holds only scalars (q, t, quantum dimensions, multiplicities, character values). Particles enter only through characters, which are linear. The commutativity used is that of the fusion ring, which holds because the category is braided. A product charge x·y has J(xy), which is not J(x) + J(y). Hecke-valued conductances are out of scope.
+- In the block, "vacuum" is replaced by "the unit object V₀", following `2026-12-07-vacuum-quantum-pressure-language.md`.
