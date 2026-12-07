@@ -58,7 +58,7 @@ def hits(qv):
         for k in range(-4, 0):
             v = r ** k
             if abs(v / F_REQ - 1) < mpf("0.01"):
-                h.append((n, k, float(v / F_REQ - 1)))  # float only for the JSON report
+                h.append((n, k, mp.nstr(v / F_REQ - 1, 12)))
     return h
 
 
