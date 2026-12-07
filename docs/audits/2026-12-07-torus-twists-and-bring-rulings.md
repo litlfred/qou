@@ -104,3 +104,42 @@ Categorical description. Let `C_q` be the category of comodules of `O_q(SU(2))` 
 
 None blocking. No content block changed; a remark in the Bring chapter recording §2 would need the
 owner's go.
+
+## 6. Follow-up (owner, 13:49Z): survivors, Dirac, photon tangent, tetrahedral tessellation
+
+Owner, verbatim: *"Where is q-brings and suq2 deformation work? What structures survive
+deformation/chMge of coordiantes? What happens to Dirac opeatoe through this? We have braid to
+tangent photon. Can we track through .... Is there a tetrahedral tessational that we can use?"*
+
+**Survivors.** At every unit `q`: the Cartan/Reeb torus and its grading (Hopf–Galois over the
+Podleś sphere, `PodlesStrongGrading`), the antipode on the torus (duality audit C1), the arctan
+chart on the torus (`FormalProjectiveCayleyTower`). Lost at generic `q`: `A₅`, `2I` (duality audit
+R11; `QuantumPlaneFrobenius.subst_forces`).
+
+**Dirac.** The corpus operator has no spinor module (duality audit B1, Derived). The bridge
+`𝒟_q = q⁻¹D + ℏ_q ∂` stays Conditional (B3). Since `q⁻¹ + ℏ_q = 1`, it reads `D + ℏ_q(∂ − D)`:
+linear in the `Ĝ_m` coordinate `ℏ_q` of the parameter torus, deforming along the Cartan grading
+`∂`. Reading, not wired. On Bring the `S₅`-invariant Dirac kernel is `0` (B4;
+`2026-12-05-bring-flat-twisted-dirac.md`).
+
+**Photon tangent (T2, Lean).** `PhotonTangent.photon_mul_photon_of_sq_eq_zero` is the `ε = 0` chart.
+Along one generator, `photon_line_mul`: `(c + aσ)(c' + a'σ)` is the chart law `hmul h` of
+`R[x]/(x² − hx − 1)`; `photon_line_characters`: its characters are `c + aq`, `c − aq⁻¹` (the Hecke
+eigenvalues), so the line is the split torus at every unit `q`; `photon_line_tanh`: at `h = 0` it
+is the tanh law. The third direction `σ₀σ₁⁻¹` is cubic (corpus probe), so it is not a chart.
+
+**Tessellation (T1, Lean).** The `S₅` Coxeter complex on `S³` (barycentric subdivision of the
+boundary of the 4-simplex; Abramenko–Brown §1.5, §3.1): `coxeter_f_vector` `(30, 150, 240, 120)`,
+`coxeter_euler`, `coxeter_chambers` (one tetrahedron per element of `S₅`), `coxeter_vertex_link`
+(the link of a simplex vertex is the `S₄` complex: 24 triangles, `χ = 2`). The `S₄` here is the
+stabiliser of duality audit D4–D5 and `A₃` is the FCC root system; placing the binding model's FCC
+tetrahedra as this vertex link is a **Reading**. Under `q`-deformation the geometric `S₅` action is
+lost but chambers survive as the Hecke basis `T_w` (standard, not formalised here). The tessellation
+lives on the group `S³` (`Σx² = 1`), not on Bring's cone (`Σx² = 0`).
+
+**Cross-check from the Bring sources thread (PR #12863).** Bring's Fuchsian group is `O¹` in the
+quaternion algebra `(−1, φ / ℚ(√5))`: base field `ℚ(√5)` (this audit's `ε = 5`) and a `−1` in the
+Hilbert symbol (the compact `ε = −1` form). Consistent with §2; identifying it with the even
+Clifford algebra of the `A₄` form is not checked. That thread's `q` is the quantum-torus parameter
+of the Bonahon–Wong traces and is not identified with `q₀` or the Hecke `q`; the `(2,4,5)` tiling
+is rigid, so a `q`-deformation can only deform the function algebra.

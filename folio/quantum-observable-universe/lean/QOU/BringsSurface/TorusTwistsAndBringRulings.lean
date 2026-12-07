@@ -374,5 +374,83 @@ theorem param_mul {q' qi' : R} :
 
 end Param
 
+/-! ## T2: a photon along one generator is a point of the split torus
+
+`(c + a σ)(c' + a' σ) = (cc' + aa') + (ac' + a'c + h aa') σ` when `σ² = hσ + 1`: the chart law of
+`R[x]/(x² − hx − 1)`. Its two characters send `σ` to the Hecke eigenvalues `q` and `−q⁻¹`. At
+`h = 0` the law is the tanh law (`ε = 1`); its first-order part is `PhotonTangent`'s addition. -/
+
+section PhotonLine
+
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+
+/-- The Hecke chart law on pairs `(a, c) = c + a σ`. -/
+def hmul (h : R) (p p' : R × R) : R × R := (p.1 * p'.2 + p'.1 * p.2 + h * (p.1 * p'.1), p.2 * p'.2 + p.1 * p'.1)
+
+theorem photon_line_mul {h : R} {σ : A} (hs : σ * σ = h • σ + 1) (p p' : R × R) :
+    (p.2 • (1 : A) + p.1 • σ) * (p'.2 • (1 : A) + p'.1 • σ)
+      = (hmul h p p').2 • (1 : A) + (hmul h p p').1 • σ := by
+  simp only [hmul, add_mul, mul_add, smul_mul_smul_comm, one_mul, mul_one, hs, smul_add,
+    add_smul, mul_smul]
+  simp only [smul_smul]
+  abel_nf
+  module
+
+/-- The two characters: `σ ↦ q` and `σ ↦ −q⁻¹` (`h = q − qi`, `q qi = 1`). -/
+theorem photon_line_characters {q qi : R} (hq : q * qi = 1) (p p' : R × R) :
+    (hmul (q - qi) p p').2 + (hmul (q - qi) p p').1 * q = (p.2 + p.1 * q) * (p'.2 + p'.1 * q) ∧
+    (hmul (q - qi) p p').2 - (hmul (q - qi) p p').1 * qi = (p.2 - p.1 * qi) * (p'.2 - p'.1 * qi) := by
+  simp only [hmul]
+  constructor
+  · linear_combination (-(p.1 * p'.1)) * hq
+  · linear_combination (-(p.1 * p'.1)) * hq
+
+/-- At `h = 0` the Hecke chart law is the tanh chart law (`ε = 1`). -/
+theorem photon_line_tanh (p p' : R × R) : hmul 0 p p' = mul 1 p p' := by
+  simp only [hmul, mul, Prod.mk.injEq]; constructor <;> ring
+
+end PhotonLine
+
+/-! ## T1: the `S₅` Coxeter complex on `S³`: 120 tetrahedra
+
+The hyperplanes `xᵢ = xⱼ` cut `S³ = {Σx = 0, Σx² = 1}` into the Coxeter complex of `A₄`, which is the
+barycentric subdivision of the boundary of the 4-simplex (cited: Abramenko–Brown, *Buildings*,
+§1.5, §3.1). Its `k`-simplices are chains of `k+1` proper nonempty subsets of a 5-set. Subsets are
+5-bit masks; `chains m a` counts strictly increasing chains of length `m` of proper subsets above `a`. -/
+
+section Coxeter
+
+/-- `a ⊊ b` on bit masks. -/
+def ssub (a b : ℕ) : Bool := (a &&& b == a) && (a != b)
+
+/-- Proper and nonempty subset of `{0,…,4}`. -/
+def proper (b : ℕ) : Bool := (b != 0) && (b != 31)
+
+/-- Strictly increasing chains of `m` proper subsets, each strictly containing `a`. -/
+def chains : ℕ → ℕ → ℕ
+  | 0, _ => 1
+  | m + 1, a => ((List.range 32).filter (fun b => proper b && ssub a b)).foldl
+      (fun acc b => acc + chains m b) 0
+
+/-- f-vector `(30, 150, 240, 120)`: vertices, edges, triangles, tetrahedra. -/
+theorem coxeter_f_vector : chains 1 0 = 30 ∧ chains 2 0 = 150 ∧ chains 3 0 = 240 ∧ chains 4 0 = 120 := by
+  decide
+
+/-- Euler characteristic `0`, as for `S³`. -/
+theorem coxeter_euler : (30 : ℤ) - 150 + 240 - 120 = 0 := by norm_num
+
+/-- One tetrahedron per element of `S₅`. -/
+theorem coxeter_chambers : Fintype.card (Equiv.Perm (Fin 5)) = chains 4 0 := by
+  rw [Fintype.card_perm, Fintype.card_fin]; decide
+
+/-- The link of a simplex vertex (the singleton `{0}`, mask `1`) is the barycentric subdivision of a
+tetrahedron's boundary: 14 vertices, 36 edges, 24 triangles, Euler characteristic 2 (`S²`). This is
+the `S₄` (tetrahedral, `A₃`) Coxeter complex. -/
+theorem coxeter_vertex_link : chains 1 1 = 14 ∧ chains 2 1 = 36 ∧ chains 3 1 = 24 ∧
+    (14 : ℤ) - 36 + 24 = 2 := by
+  refine ⟨by decide, by decide, by decide, by norm_num⟩
+
+end Coxeter
+
 end QOU.BringsSurface.TorusTwists
 
