@@ -63,7 +63,7 @@ ORIENT = {"1/r": lambda r: g(1 / r), "r": lambda r: g(r)}
 
 
 def main():
-    print(f"q0 = {e(q, 25)}  h = {e(h, 20)}  dps = {mp.mp.dps}  KMAX = {KMAX}  E0 = {E0} MeV")
+    print(f"q0 = {e(q, 25)}  h = {e(h, 20)}  dps = {mp.mp.dps}  KMAX = {KMAX}  Q_beta(n) = {E0} MeV (CAL-2 unit; not E0)")
 
     print("\n== (ii) extensivity: J_k(atom) = [k+1] Prod_pieces J~_k(piece) (link chart, cell P, 2H; F2c P1.1 also) ==")
     for nm, Z, N in (("2H", 1, 1),):
@@ -117,7 +117,7 @@ def main():
         print(f"  r = {e(rr, 6)}: g(r)+g(1/r) = {e(lhs, 20)}  (h/4lnq) ln^2 r = {e(rhs, 20)}  dev {e(abs(lhs - rhs), 3)}")
     print("  so the r column = -(1/r column) + (h/(4 ln q)) Sum_k [ln^2 r~_k(free) - ln^2 r~_k(atom)] per piece.")
 
-    print(f"\n== evaluation: B = Sum_(i>=2) b(Y_i), production nucleon order; MeV with E0; AME diagnostic ==")
+    print(f"\n== evaluation: B = Sum_(i>=2) b(Y_i), production nucleon order; MeV with Q_beta(n) (CAL-2 unit; not E0); AME diagnostic ==")
     print("| nucleus | cell | orientation | B (MeV) at K = 1.." + str(KMAX) + " | B/A (MeV) at K=" + str(KMAX) + " | AME B (MeV) |")
     print("|---|---|---|---|---|---|")
     for nm, Z, N in (("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2), ("12C", 6, 6)):
