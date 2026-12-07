@@ -1075,7 +1075,8 @@ theorem fundMat2_step_of_satisfiesRamifiedC1 {p z : ℂ} {y₁ y₂ : ℂ → �
   unfold SatisfiesRamifiedC1At at h1 h2
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [fundMat2, ramifiedCompanion, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [fundMat2, ramifiedCompanion, Matrix.mul_apply, Fin.sum_univ_two, Ring.inverse_eq_inv,
+      ← div_eq_mul_inv]
   · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, eq_div_iff hden]
     linear_combination h1
   · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, eq_div_iff hden]
@@ -1117,7 +1118,7 @@ theorem c1ConnMatrix_elliptic {P : ℝ} (hP1 : 1 < P) (hP5 : P ^ 4 < 5) {t₁ t�
   have hY0 := fundMat2_step_of_satisfiesRamifiedC1 hy01 hy02 hden
   have hYi := fundMat2_step_of_satisfiesRamifiedC1 hyi1 hyi2 hden
   have hdetA : IsUnit (ramifiedCompanion p z).det := by
-    rw [det_ramifiedCompanion]
+    rw [det_ramifiedCompanion, Ring.inverse_eq_inv, ← div_eq_mul_inv]
     exact Ne.isUnit (div_ne_zero (neg_ne_zero.mpr hp2_ne) hden)
   exact connectionMatrix2_elliptic p z (ramifiedCompanion p) (c1FundZero P t₁ t₂)
     (c1FundInf P T) hY0 hYi hdetA
@@ -1785,7 +1786,7 @@ theorem connChi_c1ConnMatrix_eq_closedForm {P : ℝ} (hP1 : 1 < P) (hP5 : P ^ 4 
   have hz0 : z ≠ 0 := by simpa using hzD.2
   obtain ⟨h00, h01, h10, h11⟩ := hcf z hzD hθz hθ₁ hθ₂
   unfold connChi c1ChiClosedForm
-  rw [h00, h01, h10, h11]
+  rw [Ring.inverse_eq_inv, ← div_eq_mul_inv, h00, h01, h10, h11]
   have ha1 : (t₁ / T) * z = p ^ 3 * (z / α) := by rw [hrel1]; ring
   have ha2 : -(t₁ / T) * z = p ^ 3 * (-z / α) := by rw [hrel1]; ring
   have hb1 : t₂ / T * z = p ^ 3 * (z / (starRingEnd ℂ) α) := by rw [hrel2]; ring

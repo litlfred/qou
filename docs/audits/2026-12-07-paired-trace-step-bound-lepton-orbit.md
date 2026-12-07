@@ -27,7 +27,11 @@ Proof idea: R = s + p⁻¹ and S = p − s are self-adjoint with R² = (p + p⁻
 s² = p⁻² + (p − p⁻¹)R; then (p + p⁻¹)τ(xx*R) = τ((Rx)(Rx)*) ≥ 0, likewise for S, and positivity gives both bounds.
 For the H₃(q) Markov trace the hypotheses are the trace property and
 [`prop:markov-gram-star-positive`](../../folio/quantum-observable-universe/mass-theory/markov-gram-star-positive.md);
-the instance is not yet stated in Lean.
+the instance is [`HeckeTemperleyLieb/MarkovPairedTraceStepBound.lean`](../../folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovPairedTraceStepBound.lean)
+(2026-12-07). It builds the block model K × M₂(K) × K of H₃(q) with the orthogonal form on (2,1), proves the Hecke
+quadratic and the braid relation there (`heckeLetter_σ₀`, `heckeLetter_σ₁`, `braid`), shows that the convention-D
+weights reproduce `H3.TRM` on the normal-form basis (`trM_values`: 1, z, z, z², z², hz² + z with z = q³/(q² + 1)),
+and concludes `trM_word_le`, `le_trM_word` and `trM_coxeter_le` (one C-step: at most q⁴).
 
 ## Consequences for the τ routes
 
