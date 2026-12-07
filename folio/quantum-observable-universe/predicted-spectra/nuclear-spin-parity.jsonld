@@ -26,7 +26,7 @@
     "nitrogen-14",
     "statistics"
   ],
-  "leanRef": "qou:QOU.Archimedean.nuclear_spin_parity_weights",
+  "leanRef": "qou:QOU.Archimedean.nuclear_spin_parity_of_clebsch_gordan",
   "text": "nuclear-spin-parity.md",
   "leanSource": "nuclear-spin-parity.lean",
   "provenance": "authored"

@@ -12,7 +12,7 @@
   ],
   "label": "rem:fold-level-ladder-how-it-fits",
   "kind": "remark",
-  "title": "How the Fermi gas, the fold ladder and the Casimir fit together",
+  "title": "The Fermi gas, the fold ladder and the Casimir together",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fold-level-ladder-scaling",
     "papers/quantum-observable-universe/blocks/conj-pauli-ladder-fermi-spacing"

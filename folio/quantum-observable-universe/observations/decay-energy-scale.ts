@@ -7,8 +7,8 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:decay-energy-scale",
-  title: "C3: the \u03b2-decay energy scale",
-  lean: { ref: "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale" },
+  title: "C3: the nucleon mass-split scale",
+  lean: { ref: "qou:QOU.Nuclear.SplitScale.NucleonSplitScale" },
   tags: ["beta-decay"],
   uses: ["def:sector-labelled-mass"],
 });

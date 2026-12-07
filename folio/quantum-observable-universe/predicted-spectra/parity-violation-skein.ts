@@ -17,7 +17,7 @@ export default proposition({
     "crossing-chirality",
     "symmetry-breaking",
   ],
-  lean: { ref: "qou:QOU.Archimedean.skein_mirror_proportional_iff",
+  lean: { ref: "qou:QOU.Archimedean.parity_violation_skein_of_hecke",
     validation: "not_checked",
   },
   uses: [

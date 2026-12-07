@@ -39,7 +39,12 @@ class NonSelfIntersectionContext where
 
     For every threshold `M`, there exists a separation tolerance `ε`
     such that any knot whose strand separation is below `ε` has
-    Möbius energy above `M`. -/
+    Möbius energy above `M`.
+
+    Not derived here: this returns the class field
+    `NonSelfIntersectionContext.claim_energy_diverges` as it is, so the
+    content is carried by that hypothesis. A derivation is pending (§3b
+    placeholder). -/
 -- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/non-self-intersection.md
 theorem non_self_intersection
     [ctx : NonSelfIntersectionContext] (M : ℝ) :
