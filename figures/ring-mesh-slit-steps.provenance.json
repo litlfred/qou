@@ -27,14 +27,14 @@
     "ref": "sim:ring-mesh-stepper",
     "title": "Ring Mesh Stepper",
     "path": "simulators/qou_ring_mesh.html",
-    "commit": "c4b7cd951e3becc97b8252c114a34040ce1c3f17",
+    "commit": "7ffaf433ef2a07057b382aff7b8df415ec09a14c",
     "uncommittedChanges": [],
     "files": {
       "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
-      "simulators/lib/qou-sim.js": "1e9c1177e32b6a5fa5eaeee332b8f4d4f6a0d0a4466ae797c021950d7171a914",
-      "simulators/pkg-mesh/qou_mesh_wasm.js": "ae9e6ebb21a364d6887a09f69f77270de05cf1a8fec3450e75b12336dbf939bf",
-      "simulators/pkg-mesh/qou_mesh_wasm_bg.wasm": "709c60ed247365e4d4bc00824c318b24c40a3eb2151528a91f36c691bd271545",
-      "simulators/qou_ring_mesh.html": "e752fcfe2332ffd49651002eeac1731e61aac38b285cc90a2f0ebe1f8b6cf72d"
+      "simulators/lib/qou-sim.js": "b1df4204016da967fca4079c76e0c11d78b1b70687a0cfe9a09affeff14b7de0",
+      "simulators/pkg-mesh/qou_mesh_wasm.js": "8ff3842e641b760caf6b3636a49c09ae1a5fe9780fe5b980fa4e133bafa23791",
+      "simulators/pkg-mesh/qou_mesh_wasm_bg.wasm": "6e6213461e22580bff7b6e7751b670c3e6c43791932305390f58cab3a9393244",
+      "simulators/qou_ring_mesh.html": "db05be58e0c363a360e4ab5ff1ec105c4785432502f4a07d556991d562ee8779"
     },
     "engine": "qou-mesh 0.1.0"
   },
@@ -59,7 +59,7 @@
     "sha256": "f61e2805e489ba635f7bb585ae7de11d9a863f7de19a953e4498426f52c7b3c6"
   },
   "sceneUrl": "simulators/qou_ring_mesh.html?mod=101&model=step&q=3&rule=pressure&scene=slit&steps=60",
-  "generatedAt": "2026-12-03T22:30:16Z",
-  "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 158.0.8127.36)",
-  "generatedWith": "Generated with: Ring Mesh Stepper (sim:ring-mesh-stepper), view slit-60-steps, mod = 101, model = step, q = 3, rule = pressure, scene = slit, steps = 60; simulators/qou_ring_mesh.html at c4b7cd9 (qou-mesh 0.1.0); no random seed; output sha256 f61e2805e489; 2026-12-03."
+  "generatedAt": "2026-12-07T19:01:46Z",
+  "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 158.0.8127.88)",
+  "generatedWith": "Generated with: Ring Mesh Stepper (sim:ring-mesh-stepper), view slit-60-steps, mod = 101, model = step, q = 3, rule = pressure, scene = slit, steps = 60; simulators/qou_ring_mesh.html at 7ffaf43 (qou-mesh 0.1.0); no random seed; output sha256 f61e2805e489; 2026-12-07."
 }
