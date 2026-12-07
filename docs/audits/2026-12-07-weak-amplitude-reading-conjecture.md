@@ -194,6 +194,10 @@ still apply, on `τ_n`.
 Not an owner choice in this bean: the scale `Λ` (gap 2) and whether premise R is itself derived
 (it is a theorem for `ε`; for an added factor it is the premise).
 
+**Owner ruling (2026-12-07 21:39Z): option A.** The scorecard cells had already been binned the same day
+(`fsh-guts/retired-blocks/accuracy/2026-12-07/2026-12-07-vertex-on-q-accuracy-rows.md`); the D3
+dependency row now records the retirement and points at `premiseR_forces_exponent_zero`.
+
 ## 7. Literature
 
 * Tracial states on a full matrix algebra are unique (the normalised trace): standard, e.g.

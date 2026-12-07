@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T17:49:01.476175+00:00",
-  "commitSha": "ba01ba5da9033ceb0cd45e22c878d6b01b46acaf",
+  "computedAt": "2026-12-07T21:41:02.674051+00:00",
+  "commitSha": "6aa7968794c9718a24f2ffb144d0219a97323a61",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "10cf8924f37c",
-  "scriptCommitSha": "cc4a3050b9ec22ff9118b16a9b8f5d4d7d0e49aa",
+  "scriptHash": "f8ca749cfd64",
+  "scriptCommitSha": "d02b06bf16a75e692497014186e391c47ab7c9bd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -1865,7 +1865,7 @@
         "D3": {
           "item": "One-sided vertex `OneSidedVertexNormalised` / `TwoVertexOneSided`",
           "where": "`QOU/Nuclear/OneSidedVertexNormalisation.lean`",
-          "status": "Open (labelled comparison column)."
+          "status": "Retired on Q (owner card 2026-12-07): premise R forces exponent 0 (`QOU/Nuclear/WeakAmplitudeWeightTrace.lean`, `premiseR_forces_exponent_zero`); kept as a candidate rate factor (tau_n) only."
         },
         "D4": {
           "item": "`EMInsertionAddsToQ`: all-pairs charge insertion adds to Q_β",
