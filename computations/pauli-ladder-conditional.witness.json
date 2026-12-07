@@ -1,8 +1,8 @@
 {
-  "engine": "mpmath 50 dps",
+  "engine": "python-flint arb, certified cuts",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T21:04:15.885740+00:00",
-  "commitSha": "41b8441eb99d441085448f5312d6f013ed7d626f",
+  "computedAt": "2026-12-07T01:36:01.013583+00:00",
+  "commitSha": "bb6381029c96bf9328fb446cac7095dd27fe36f7",
   "assertions": [
     {
       "name": "a_kin_is_eps_F_over_3",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 4,
   "computation": "pauli-ladder-conditional",
   "scriptFile": "pauli_ladder_conditional.py",
-  "scriptHash": "8b1e5692de7a",
-  "scriptCommitSha": "76862fa5f0b72074ed3f5046cc0fe22c30283b62",
+  "scriptHash": "f6c352f3a238",
+  "scriptCommitSha": "b885299e923bea4e283ae13098a01901b35b9916",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -52,6 +52,8 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "cvxpy": "absent"
   },
