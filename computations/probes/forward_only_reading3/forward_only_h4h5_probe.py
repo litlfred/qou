@@ -1,3 +1,4 @@
+from qou_substrate.witness import q0_stamped
 import sys, json, itertools, warnings
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
@@ -135,4 +136,4 @@ out["T-S1_exceptions"] = [str(b) for b in bad_S1]
 out["T-S2_backward_survives_symmetrisation"] = bool(bad_S2)
 out["T-S2_cases"] = [str(b) for b in bad_S2]
 print({k: v for k, v in out.items() if k.startswith("T-")})
-json.dump(out, open(H / "forward-only-h4h5.witness.json", "w"), indent=1)
+json.dump(q0_stamped(out, "proton"), open(H / "forward-only-h4h5.witness.json", "w"), indent=1)

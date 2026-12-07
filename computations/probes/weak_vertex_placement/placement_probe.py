@@ -1,4 +1,5 @@
 import json, os, sys
+from qou_substrate.witness import q0_stamped
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'chirality_audit'))
 import sympy as sp
 import chirality_audit_probe as C   # reuses exact H_3 trace (prints its own table on import)
@@ -28,6 +29,6 @@ P3 = all(sp.simplify(v.subs(u, 1)) != 0 for v in vals.values())
 print('local h/[2] at q=11/10:', sp.N(local.subs(u, sp.sqrt(sp.Rational(11,10))), 15))
 for r in rep: print(r)
 print({'P1': bool(P1), 'P2': bool(P2), 'P3': bool(P3), 'n_distinct': len(distinct)})
-json.dump({'local_ratio': str(local), 'distinct': rep, 'P1': bool(P1), 'P2': bool(P2), 'P3': bool(P3),
-           'scope': '(a) exact, no measured input, nothing selected, nothing wired'},
+json.dump(q0_stamped({'local_ratio': str(local), 'distinct': rep, 'P1': bool(P1), 'P2': bool(P2), 'P3': bool(P3),
+           'scope': '(a) exact, no measured input, nothing selected, nothing wired'}, 'independent', 'exact symbolic H_3 trace in generic q; never reads q0'),
           open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'placement.witness.json'), 'w'), indent=1)

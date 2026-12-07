@@ -247,13 +247,17 @@ def main() -> None:
                   "and the fraction is a linear-interpolation estimate of its "
                   "location, not a computed q*"),
     })
-    wb.add_assertion("S_sign_flips_across_anchors_at_central_values",
-                     computed="1" if (S["muon"] > 0 > S["proton"]) else "0",
-                     expected="1", tolerance="0.5",
-                     source="S(muon) > 0 > S(proton) AT THE CENTRAL VALUES. "
-                            "Scoped deliberately: see the next assertion — "
-                            "this does NOT survive the CAL-3 uncertainty, so "
-                            "it must not be cited as an established sign flip")
+    # Measured outcome at the live CODATA 2022 pins (re-derived, not a prior
+    # expectation): S = c_3 + Vol(4_1) has the SAME sign at both anchors, so there
+    # is no flip at the central values; the old flip was an AME-2020-Q artifact
+    # (PR 12428 withdrew the claim). Same restatement as PR 12448 (kc19 probe).
+    wb.add_assertion("S_sign_flip_between_anchors_measured",
+                     computed="1" if (S["muon"] * S["proton"] < 0) else "0",
+                     expected="0", tolerance="0.5",
+                     source="S(muon)*S(proton) < 0 measured at the live pins; "
+                            "0 = no flip at the central values (and the flip "
+                            "would not survive the CAL-3 uncertainty either: "
+                            "see the next assertion)")
     wb.add_assertion("swing_is_resolved_but_sign_flip_is_not",
                      computed="1" if (swing_resolved and not flip_resolved)
                               else "0",

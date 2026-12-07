@@ -5,12 +5,12 @@
   "tier": "convention-provenance audit (exact symbolic + 60-dps measurement; no fit)",
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669",
-  "computedAt": "2026-08-31T18:23:49.203197+00:00",
-  "commitSha": "6a7e5f6ac5b3d8fd787ff2aa37e37983c91044c8",
+  "computedAt": "2026-12-06T13:57:04.320212+00:00",
+  "commitSha": "7b9b838ee3acf6e8fcd22812f92b786e60e488ba",
   "engine": "mpmath+sympy",
   "engineVersion": "1.4.1",
   "scriptFile": "qbeta_c3_ladder_trace_convention_sensitivity_probe.py",
-  "scriptHash": "08bad77e0fbb",
+  "scriptHash": "b10d62b27bd7",
   "assertions": [
     {
       "name": "C_frame_regression_matches_committed_corpus_values",
@@ -20,7 +20,7 @@
     {
       "name": "muon_anchor_has_not_slid_back_to_codata_2018",
       "passed": true,
-      "detail": "distance from the SUPERSEDED 2018 target = 0.000339928 \u2014 guards the straddle that produced qou-cds1 Finding B"
+      "detail": "distance from the SUPERSEDED 2018 target = 0.309227 \u2014 guards the straddle that produced qou-cds1 Finding B"
     },
     {
       "name": "zC_bar_even_exact",
@@ -68,35 +68,35 @@
       "D": "0.6126880371464652516"
     },
     "c3": {
-      "C_proton": "-2.069342577115168",
-      "C_muon": "-2.019860311874005",
-      "D_proton": "-974.4318877467484",
-      "D_muon": "-974.3821470795362"
+      "C_proton": "-1.760454858332441",
+      "C_muon": "-1.710972779731952",
+      "D_proton": "-974.1231856054315",
+      "D_muon": "-974.0734451248106"
     },
     "n1_residual": {
-      "C": "-7.3821773e-5",
-      "D": "-0.00067457005"
+      "C": "-7.3630934e-5",
+      "D": "-0.00067437933"
     },
     "n2_residual": {
-      "C": "-1.2785809e-6",
-      "D": "-0.00060207045"
+      "C": "-1.087729e-6",
+      "D": "-0.00060187971"
     },
     "c2_implied": {
-      "C": "-1.017623798",
-      "D": "-9.298862871"
+      "C": "-1.014993119",
+      "D": "-9.296233773"
     },
     "swing": {
-      "C": "0.0494822652412",
-      "D": "0.0497406672122",
-      "ratio_D_over_C": "1.00522211281"
+      "C": "0.0494820786005",
+      "D": "0.0497404806209",
+      "ratio_D_over_C": "1.0052221335"
     },
     "extraction_shift_D_minus_C": {
-      "proton": "-972.36254517",
-      "muon": "-972.362286768"
+      "proton": "-972.362730747",
+      "muon": "-972.362472345"
     },
     "h1_distance_under_D": {
-      "proton": "972.402004534",
-      "muon": "972.352263867"
+      "proton": "972.093302393",
+      "muon": "972.043561912"
     },
     "vol_4_1": "2.029883212819307",
     "bar_parity_exact": {
@@ -110,7 +110,7 @@
     "convention_sites": [
       "computations/qbeta/qbeta_utils.py:124-125 (z_C in alpha; the extractor)",
       "computations/qbeta/qbeta_ck_sseries_exact_rational.py:20,248 (z_C in the KC21/KC22 D-ladder core)",
-      "content/quantum-observable-universe/lean/QOU/QBeta/ZBarParity.lean:59-79 (KC13 bar-even z is z_C = s/(1+s^2), s = sqrt(q))",
+      "folio/quantum-observable-universe/lean/QOU/QBeta/ZBarParity.lean:59-79 (KC13 bar-even z is z_C = s/(1+s^2), s = sqrt(q))",
       "docs/coordination/trace-convention-registry.json (channels: mass, binding, borromean only \u2014 Q_beta channel MISSING)"
     ],
     "convention_immune_pillars": [
@@ -122,5 +122,5 @@
     "scope": "Scope-(a). No convention is adjudicated for the Q_beta channel; C's excision from mass/binding (owner 2026-08-09) is untouched; whether the two-row forcing transfers to the decay channel is an OPEN item (new bean). No c_k wired; no tier change."
   },
   "durationMs": 0,
-  "scriptCommitSha": "138ab4aa9afd49759062c24a3e53e2683144aac0"
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c"
 }

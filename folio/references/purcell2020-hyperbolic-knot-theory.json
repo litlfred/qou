@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "purcell2020-hyperbolic-knot-theory",
+  "type": "book",
+  "title": "Hyperbolic Knot Theory",
+  "author": [
+    {
+      "family": "Purcell",
+      "given": "Jessica S."
+    }
+  ],
+  "publisher": "American Mathematical Society (Graduate Studies in Mathematics 209)",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2002.12652",
+  "note": "arXiv:2002.12652v1 [math.GT], 28 Feb 2020. ACCESS: arXiv preprint of a book; held by the owner as a PDF, NOT placed in library/ (light ingest, owner rule 2026-12-04). AMS series number and year are from memory, UNVERIFIED (arxiv.org and Crossref blocked). Textbook on ideal triangulations, angle structures, Dehn filling, Neumann-Zagier potential; background for TwistFillingNZ."
+}

@@ -1,4 +1,5 @@
 """Word scan on V_(2,1); see PREREGISTRATION.md."""
+from qou_substrate.witness import _mpf_strict_json_default
 import itertools, json, pathlib, sys
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 R = pathlib.Path(__file__).resolve().parents[3]
@@ -34,5 +35,5 @@ chance = len(vals)*mpf("2e-3")/pi
 out = {"q0": mp.nstr(q,20), "n_complex_distinct_phases": len(vals),
        "phases": [[mp.nstr(k,10), v] for k, v in vals],
        "hits_within_1e-3": hits, "chance_expectation": mp.nstr(chance, 4)}
-print(json.dumps(out, indent=1))
-(pathlib.Path(__file__).parent/"word-scan.witness.json").write_text(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+(pathlib.Path(__file__).parent/"word-scan.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default))

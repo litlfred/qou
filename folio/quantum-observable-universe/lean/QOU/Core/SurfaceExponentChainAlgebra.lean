@@ -1,5 +1,4 @@
 import QOU.Core.CoordinationSurfaceDeficit
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
@@ -26,7 +25,6 @@ theorem chain_bondCount (A : ℝ) : bondCount 2 1 (A - 2) 2 = A - 1 := by
 /-- **The chain's per-nucleon binding is `ε − ε/A`:** exponent `p = 1`. -/
 theorem chain_perNucleon (ε A : ℝ) (hA : A ≠ 0) :
     ε * bondCount 2 1 (A - 2) 2 / A = ε - ε / A := by
-  rw [chain_bondCount]
-  field_simp
+  rw [chain_bondCount, mul_sub, mul_one, sub_div, mul_div_assoc, div_self hA, mul_one]
 
 end QOU.Mass.SurfaceExponentIsDimension

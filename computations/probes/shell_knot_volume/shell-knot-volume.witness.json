@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-05T20:15:40.411807+00:00",
-  "commitSha": "16c4b166ae7ecd2b88b5628ceb42fcfcb438096f",
+  "computedAt": "2026-12-06T03:34:37.311767+00:00",
+  "commitSha": "c905ea6f38dea12b75f19dd0524ba8fe7c0e4df6",
   "assertions": [
     {
       "name": "prediction_P1",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 16,
   "computation": "shell-knot-volume",
   "scriptFile": "shell_knot_volume_probe.py",
-  "scriptHash": "b8b2e91fe6d7",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "bcd34db5cec7",
+  "scriptCommitSha": "c905ea6f38dea12b75f19dd0524ba8fe7c0e4df6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -263,5 +263,7 @@
         "P3": true
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

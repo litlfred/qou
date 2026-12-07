@@ -1,4 +1,6 @@
 """PREREGISTRATION_REP.md. Exact q-dimensions (sympy), evaluated at q0."""
+from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.witness import q0_stamped
 import sys, os, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..")))
 import sympy as sp
@@ -29,4 +31,4 @@ K = {"K1": vq["27"], "K2": vq2["27"], "K3": K3s["q"]}
 res.update({k: mp.nstr(v, 30) for k, v in K.items()})
 res["in_window"] = {k: bool(mp.mpf("28.5") <= v <= mp.mpf("31.0")) for k, v in K.items()}
 res["needed_c_wide_bands"] = ["29.66", "30.25", "29.38"]
-print(json.dumps(res, indent=1)); json.dump(res, open(os.path.join(HERE, "rep.witness.json"), "w"), indent=1)
+print(json.dumps(res, indent=1, default=_mpf_strict_json_default)); json.dump(q0_stamped(res, "proton"), open(os.path.join(HERE, "rep.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

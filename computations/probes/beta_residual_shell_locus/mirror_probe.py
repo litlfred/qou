@@ -1,4 +1,5 @@
 """Charge-symmetrised strong term vs beta- residual. See MIRROR_PREREGISTRATION.md."""
+from qou_substrate.witness import _mpf_strict_json_default
 import json, statistics as st, sys, pathlib
 HERE = pathlib.Path(__file__).resolve().parent; BS = HERE.parent/"beta_isospin_step"
 sys.path.insert(0, str(HERE.parents[1])); import _path_bridge  # noqa: F401
@@ -29,4 +30,4 @@ out = dict(n=n, median_rel_before=st.median(rel0), median_rel_after=st.median(re
            rms_drop_frac=1-rms(r1)/rms(r0), corr=corr(cx, cy), mean_shift=st.mean(cy), rms_shift=rms(cy))
 out['T1_pass'] = out['median_rel_after'] < out['median_rel_before'] and out['rms_drop_frac'] >= .10
 out['T2_pass'] = out['corr'] > .3
-json.dump(out, open(HERE/'mirror_result.json', 'w'), indent=1); print(json.dumps(out, indent=1))
+json.dump(out, open(HERE/'mirror_result.json', 'w'), indent=1, default=_mpf_strict_json_default); print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
