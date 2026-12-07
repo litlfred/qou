@@ -1,0 +1,38 @@
+none (no ladder)             B mean   6.1073 med   5.4325 | Q med   129.46 mean   404.96
+    B band mean {'A2-16': '17.63', 'A17-56': '11.5', 'A57-150': '6.683', 'A151+': '3.168'}  Q band med {'A2-16': '72.67', 'A17-56': '80.42', 'A57-150': '118.5', 'A151+': '320.3'}
+R radius law a_kin           B mean   11.173 med   9.4428 | Q med   69.235 mean   382.98
+    B band mean {'A2-16': '53.01', 'A17-56': '16.18', 'A57-150': '10.25', 'A151+': '8.025'}  Q band med {'A2-16': '27.02', 'A17-56': '26.49', 'A57-150': '58.92', 'A151+': '206.9'}
+F(eps_F=35.02)               B mean   13.964 med    13.24 | Q med   205.13 mean   980.34
+    B band mean {'A2-16': '44.35', 'A17-56': '17.12', 'A57-150': '12.49', 'A151+': '12.64'}  Q band med {'A2-16': '28.6', 'A17-56': '36.62', 'A57-150': '170.3', 'A151+': '734.7'}
+M(eps_F)                     B mean   19.499 med   17.331 | Q med   405.46 mean   1706.7
+    B band mean {'A2-16': '91.41', 'A17-56': '22.98', 'A57-150': '16.06', 'A151+': '17.54'}  Q band med {'A2-16': '89.97', 'A17-56': '129.5', 'A57-150': '346.3', 'A151+': '1269.0'}
+F(E0[3]q=12.74)              B mean    8.744 med   7.8146 | Q med   53.003 mean   213.06
+    B band mean {'A2-16': '22.28', 'A17-56': '12.93', 'A57-150': '8.797', 'A151+': '6.584'}  Q band med {'A2-16': '40.96', 'A17-56': '47.04', 'A57-150': '46.38', 'A151+': '113.9'}
+M(E0[3]q)                    B mean   14.202 med   12.484 | Q med   192.82 mean   860.61
+    B band mean {'A2-16': '66.98', 'A17-56': '18.66', 'A57-150': '12.36', 'A151+': '11.49'}  Q band med {'A2-16': '41.11', 'A17-56': '59.13', 'A57-150': '160.1', 'A151+': '602.2'}
+F(a_kin=11.67)               B mean   8.5095 med   7.6371 | Q med   58.248 mean   202.11
+    B band mean {'A2-16': '21.64', 'A17-56': '12.76', 'A57-150': '8.62', 'A151+': '6.294'}  Q band med {'A2-16': '43.28', 'A17-56': '49.89', 'A57-150': '50.29', 'A151+': '102.2'}
+M(a_kin)                     B mean   13.948 med   12.225 | Q med   182.91 mean   820.11
+    B band mean {'A2-16': '65.81', 'A17-56': '18.45', 'A57-150': '12.19', 'A151+': '11.2'}  Q band med {'A2-16': '38.83', 'A17-56': '56.17', 'A57-150': '152.3', 'A151+': '578.0'}
+F(E0=4.186)                  B mean   6.9346 med   6.2704 | Q med   99.174 mean   301.26
+    B band mean {'A2-16': '18.69', 'A17-56': '11.86', 'A57-150': '7.378', 'A151+': '4.26'}  Q band med {'A2-16': '62.13', 'A17-56': '69.16', 'A57-150': '90.41', 'A151+': '211.9'}
+M(E0)                        B mean   12.168 med   10.471 | Q med   107.79 mean   537.22
+    B band mean {'A2-16': '57.6', 'A17-56': '17.0', 'A57-150': '10.95', 'A151+': '9.162'}  Q band med {'A2-16': '32.06', 'A17-56': '33.21', 'A57-150': '92.16', 'A151+': '348.2'}
+S(a_inf=a_kin)               B mean   8.3032 med   7.5972 | Q med   61.113 mean   201.35
+    B band mean {'A2-16': '17.2', 'A17-56': '12.66', 'A57-150': '8.599', 'A151+': '6.127'}  Q band med {'A2-16': '53.39', 'A17-56': '52.0', 'A57-150': '51.05', 'A151+': '106.6'}
+S(a_inf=eps_F)               B mean   13.138 med   12.842 | Q med   199.23 mean   922.32
+    B band mean {'A2-16': '24.72', 'A17-56': '16.44', 'A57-150': '12.43', 'A151+': '12.14'}  Q band med {'A2-16': '25.88', 'A17-56': '31.18', 'A57-150': '167.5', 'A151+': '675.7'}
+decoy: decoys beating F(eps_F) on B mean: 100 /200; on Q med: 100 /200
+decoy best B mean w= 3.502 6.794  best Q med w= 16.13 44.216
+R radius law a_kin {'flat_decoys_beating_on_B': 100, 'flat_decoys_beating_on_Q': 31, 'w_decoys_beating_on_B': 82, 'w_decoys_beating_on_Q': 32}
+F(eps_F=35.02) {'flat_decoys_beating_on_B': 118, 'flat_decoys_beating_on_Q': 122, 'w_decoys_beating_on_B': 100, 'w_decoys_beating_on_Q': 100}
+F(E0[3]q=12.74) {'flat_decoys_beating_on_B': 75, 'flat_decoys_beating_on_Q': 16, 'w_decoys_beating_on_B': 56, 'w_decoys_beating_on_Q': 17}
+F(a_kin=11.67) {'flat_decoys_beating_on_B': 71, 'flat_decoys_beating_on_Q': 22, 'w_decoys_beating_on_B': 53, 'w_decoys_beating_on_Q': 21}
+F(E0=4.186) {'flat_decoys_beating_on_B': 30, 'flat_decoys_beating_on_Q': 78, 'w_decoys_beating_on_B': 8, 'w_decoys_beating_on_Q': 76}
+S(a_inf=a_kin) {'flat_decoys_beating_on_B': 68, 'flat_decoys_beating_on_Q': 24, 'w_decoys_beating_on_B': 49, 'w_decoys_beating_on_Q': 23}
+S(a_inf=eps_F) {'flat_decoys_beating_on_B': 113, 'flat_decoys_beating_on_Q': 122, 'w_decoys_beating_on_B': 95, 'w_decoys_beating_on_Q': 99}
+best flat-a decoy on B mean: a= 1.1673 6.5122  on Q med: a= 9.1551 43.371
+A2-16 best flat decoy band B mean 19.105 Q band med 22.098
+A17-56 best flat decoy band B mean 11.721 Q band med 23.476
+A57-150 best flat decoy band B mean 7.0399 Q band med 36.434
+A151+ best flat decoy band B mean 3.6131 Q band med 99.828
