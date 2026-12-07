@@ -1,0 +1,75 @@
+# A quantum volume in the muon relation (2026-12-07)
+
+Thread "Make the muon relation fully quantum". Source: conjecture audit 2026-12-07, row
+`muon-lepton-relation` ("mixes a classical invariant with a q-deformed one"). Preregistration:
+[`computations/probes/muon_quantum_volume/PREREGISTRATION.md`](../../computations/probes/muon_quantum_volume/PREREGISTRATION.md),
+output `probe.out.txt` beside it. Lean:
+[`QOU/MassTheory/MuonQuantumVolume.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/MuonQuantumVolume.lean).
+Nothing is wired; no measured value enters a proof.
+
+## Literature (read first)
+
+- Corpus 2026-12-05/06 (Kashaev audits): the Kashaev invariant, the coloured Jones at
+  e^{2πi/N} and the Turaev–Viro invariant at e^{2πi/r} live at roots of unity; a real
+  q₀ > 1 is never one (`real_gt_one_not_rootOfUnity`). None of them can be evaluated at q₀.
+- Corpus 2026-11-29 (carrier-gap route 1): −log(x; q⁻¹)_∞ = Li₂^J(x)/ħ_q exactly, the
+  Faddeev–Kashaev quantum dilogarithm at real q in the ħ_q chart.
+- Thurston: S³∖4₁ is two regular ideal tetrahedra of shape ζ₆, Vol(4₁) = 2·Cl₂(π/3).
+  Faddeev–Kashaev 1994: the quantum dilogarithm Ψ(U), UV = qVU, satisfies the pentagon.
+
+## The replacement
+
+The relation needs a q-object of 4₁ that is defined at real q, tends to Vol(4₁) at q = 1 and
+lives in the same chart as ħ_q = 1 − q⁻¹. One tetrahedron is one quantum dilogarithm, so:
+
+    Q_J(q) = 2·Im Li₂^J(ζ₆),   Li₂^J(x) = Σ xⁿ/(n·[n]_{q⁻¹}),   [n]_p = 1 + p + ⋯ + p^{n−1},
+
+and Q_J/ħ_q = −2·Σ_{k≥0} arg(1 − ζ₆ q⁻ᵏ) exactly. The quantum relation reads
+m_μ/m_e = Q_J(q)/ħ_q². A bar-symmetric alternative uses the quantum dimension
+[n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹): Q_S(q) = 2·Σ sin(nπ/3)/(n·[n]_q). Its own chart is q − q⁻¹, not
+ħ_q, so it is a labelled alternative.
+
+## Noncommutative evaluation (owner check)
+
+- The muon relation contains no 6j symbol and no vertex operator. Its only q-object is ħ_q.
+- Upstream, the only noncommutative evaluation is the Markov trace tr_M(β_Bor) in the proton
+  pin (Hecke algebra H₃, used in closed form). Not re-checked here.
+- Q_J is the scalar value of Ψ(U) at the shape ζ₆. Its noncommutative content is the
+  pentagon (the 2–3 move); one scalar relation for one knot does not test it. A
+  noncommutative evaluation of 4₁ at real q is the Andersen–Kashaev state integral, which the
+  2026-11-29 route 2 already tested against a different bar (one-loop term), with a negative.
+
+## Results (all four predictions hold)
+
+| | Q_J (ħ_q chart) | Q_S (quantum dimension) |
+|---|---|---|
+| first-order term, predicted | +ħ_q·(π/3 − Cl₂(π/3)) = +0.032256·ħ_q | +(t²/3)(Cl₂(π/3) − √3/2) = +0.049639·t², q = eᵗ |
+| scaling check, q = 1 + 10⁻⁴ | 0.032253 | 0.049639 |
+| V(q₀)/Vol − 1 | +1.448 × 10⁻³ | +2.604 × 10⁻⁴ |
+| m_μ, muon-only replacement | +0.1449 % (6,859× today's residual) | +0.0261 % (1,234×) |
+| m_μ, same replacement in the proton pin | +0.0186 % (881×) | +0.0034 % (159×) |
+
+Today: +2.112 × 10⁻⁵ % (Conditional). The bar was "no worse than today"; every reading fails
+it. This is scope (a): these two objects alone do not keep the accuracy. It does not refute a
+quantum relation; whether to accept the accuracy cost is a modelling choice for the owner.
+
+Why the two-pin reading is milder (proved, `two_pin_elimination_div`): with one carrier X in
+both relations, m_μ/m_e = (m_p/m_e + 12)/(2·F_Bor(q₀')). The carrier drops out; it moves m_μ
+only through q₀', which damps the shift by D = −0.128.
+
+Direction (proved, `jacksonInt_le`, `one_le_jacksonInt`, `le_balancedInt`): for q > 1 every
+term of the Jackson series is at least the classical 1/n² term, and every term of the
+quantum-dimension series is at most it.
+
+## Evaluator note
+
+A first confirmatory run used `mpmath.nsum`; it returned wrong values for these slowly
+convergent alternating series (V/Vol − 1 = −2.6 % for Q_J). The script now sums Q_J in its
+product form and Q_S directly, both geometric, and the q → 1 scaling check (B1) confirms the
+predicted coefficients to five digits. Script: `/mnt/project-files/muon-quantum-volume-2026-12-07/probe.py`.
+
+## Open
+
+- Whether the owner adopts Q_J (accuracy cost, chart-consistent) or keeps Vol(4₁) with the
+  audit's mixed-chart caveat.
+- The 4₁ versus T(2,4) gap (the muon word closes to T(2,4)) is untouched.
