@@ -37,3 +37,11 @@ RMS over O and over all rows, and the joint scale s* of dB_X with the smooth bas
 If no frozen arm beats zero on M, recommend to the owner (card) that the shell term become a free-datum Conditional row
 and the 1/2 hunt stop. If KR(C) beats zero on M without making O worse by more than 2 %, recommend it as the shell rule
 candidate, Conditional on its named premises, and the open item becomes its scale (s*), not its shape.
+
+## Addendum R (2026-12-07, after the main run, before this run): is s* ≈ 1.4 a detrend artefact?
+Main run: s*(KR(C)) = 1.40, s*(PROD) = 1.37 on the four-term basis. Re-score every arm with the extended comparison-side
+basis D1 + A^(1/3) (curvature) + |N − Z|/A (Wigner) + pairing sign δ/√A (δ = +1 even-even, −1 odd-odd, 0 odd A). Same sets,
+same 2 % rule. These terms are comparison-side only; none enters a shell rule.
+- R1: s*(KR(C)) stays in [1.1, 1.5] (I expect part, not all, of the excess to be absorbed).
+- R2: KR(C) still beats zero on M.
+- R3: KR(C/2) and KR(0) still do not.
