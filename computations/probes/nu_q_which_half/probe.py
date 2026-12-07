@@ -61,10 +61,10 @@ ok("P5 D m/hbar invariant", sp.simplify(D5*m5/(lam*hb) - sp.Rational(1, 2)) == 0
 
 # P6 spin lift quadratic of #13051 section 9
 A, B, G, M = sp.symbols('a b g m')
-quad = A*(1-q**2)*(1+q**2)**2*M**2 - (1+q**2)*(A+B+G*q**2*(1-q**2))*M + G*q**2
+lift_eq = A*(1-q**2)*(1+q**2)**2*M**2 - (1+q**2)*(A+B+G*q**2*(1-q**2))*M + G*q**2
 mplus = 1/(1+q**2)
 ok("P6 m+ root at q^4 g = q^2 a + b",
-   sp.simplify(quad.subs(G, (q**2*A+B)/q**4).subs(M, mplus)) == 0)
+   sp.simplify(lift_eq.subs(G, (q**2*A+B)/q**4).subs(M, mplus)) == 0)
 
 # P7 identifications
 q2 = q + 1/q

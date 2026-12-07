@@ -99,8 +99,8 @@ theorem qhalf_sub_half (q hq m : R) (hh : q * hq = q - 1) (hm : (1 + q ^ 2) * m 
     q * (1 + q ^ 2) * (2 * hq * m - hq) = -(q - 1) ^ 2 * (q + 1) := by
   linear_combination (2 * q * hq) * hm + (1 - q ^ 2) * hh
 
-/-- P8: over an ordered field, for `q > 1` the q-half viscosity `ℏ_q m₊` is not `ℏ_q/2`. -/
-theorem qhalf_ne_half {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+/-- P8: over an ordered commutative ring, for `q > 1` the q-half viscosity `ℏ_q m₊` is not `ℏ_q/2`. -/
+theorem qhalf_ne_half {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (q hq m : K) (hq1 : 1 < q) (hh : q * hq = q - 1) (hm : (1 + q ^ 2) * m = 1) :
     2 * hq * m ≠ hq := by
   intro h

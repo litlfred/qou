@@ -118,7 +118,7 @@ normalisation `κ = ℏ²/2m`, which is item 1 above.
 | P4, P5 | `chart_D`, `chart_tP` (`c·ℏ_q = 1 ⇒ 2D = ℏ_q`), `chart_one` (`c = 1 ⇒ 2D = 1`) |
 | P6 | `spinLift_root` |
 | P7 | `spinLift_eq_coin`, `spinLift_hop_share`, `spinLift_minus` |
-| P8 | `qhalf_sub_half` (ring), `qhalf_ne_half` (ordered field, `q > 1`) |
+| P8 | `qhalf_sub_half` (ring), `qhalf_ne_half` (ordered commutative ring, `q > 1`) |
 | P9 | `walker_split` |
 
 P1, the Madelung split itself, is not formalised here: it is the standard computation, and the jet-level form of route C is already in `EuclideanColeHopf.lean`.
