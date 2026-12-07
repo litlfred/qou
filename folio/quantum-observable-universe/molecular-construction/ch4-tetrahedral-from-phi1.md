@@ -1,6 +1,6 @@
 ### Tetrahedral symmetry
 
-*The LP dual selects a strand ordering with $S_4$ symmetry (permuting the four hydrogens). In the optimal ordering, the four H atoms are distributed **symmetrically** around carbon's strands. This maximises the inter-hydrogen distance (number of intervening strands). This provides the braid-theoretic origin of the tetrahedral geometry of methane.*
+*Conjecturally, the LP dual selects a strand ordering with $S_4$ symmetry (permuting the four hydrogens). In the optimal ordering, the four H atoms are distributed **symmetrically** around carbon's strands. This maximises the inter-hydrogen distance (number of intervening strands). This provides the braid-theoretic origin of the tetrahedral geometry of methane.*
 
 *The $H$-$H$ interactions are:*
 - *$\mathfrak{p}_{H_i}\mathfrak{p}_{H_j}$: EM repulsion ($\sigma$)*

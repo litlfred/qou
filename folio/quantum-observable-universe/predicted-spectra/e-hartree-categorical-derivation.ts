@@ -38,8 +38,8 @@ export default conjecture({
   uses: [
     "prop:em-coupling-projection",
     "prop:alpha-em-shift-multiplicative-chain",
-    "prop:h2-lp-dual-binding",
-    "prop:ilp-covalent-bond",
+    "conj:h2-lp-dual-binding",
+    "rem:ilp-covalent-bond",
     "prop:lp-dual-stability",
     "prop:spectral-sequence-collapse",
     "cor:commutative-chirality-vanishes",
@@ -72,8 +72,8 @@ export default conjecture({
       date: "2026-11-28",
       body: "Conjecture audit 2026-11-28 (chunk C): **VACUOUS-LEAN.** `canonical` instance sets every field to 0; two `def`s return `True`. After unfolding α := 1/(q[9][10]) the claim is χ^{dressed}_{(2,2)} = h·(dim_q V_{(2,2)})², which is precise once the dressed character is defined; it is not stated in Lean. Residual items (CAL-1) are by design. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
     },
-    { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: break each loop): ($T_1 = T_{e_2 \\mathfrak{p}_2}^{\\mathrm{dressed}}$ in [LP dual gives optimal $H_2$ binding](#prop:h2-lp-dual-binding), with eigenvalues $q^{5}, -q^{-5}$)" },
-    { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: break each loop): The $H_2$ molecular braid and its primal/dual program are set up rigorously in [LP dual binding](#prop:h2-lp-dual-binding) and [ILP covalent bond](#prop:ilp-covalent-bond)." },
+    { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: break each loop): ($T_1 = T_{e_2 \\mathfrak{p}_2}^{\\mathrm{dressed}}$ in [LP dual gives optimal $H_2$ binding](#conj:h2-lp-dual-binding), with eigenvalues $q^{5}, -q^{-5}$)" },
+    { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: break each loop): The $H_2$ molecular braid and its primal/dual program are set up rigorously in [LP dual binding](#conj:h2-lp-dual-binding) and [ILP covalent bond](#rem:ilp-covalent-bond)." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The $H_2$ witness ([`h2-molecular-binding.witness.json`](../../../computations/h2-molecular-binding.witness.json)) gives" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): — [`MarkovGramDegenerate.lean`](../lean/QOU/QBeta/MarkovGramDegenerate.lean))" },
     {
