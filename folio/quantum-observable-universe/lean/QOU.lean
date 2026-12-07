@@ -2,6 +2,8 @@
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.MassTheory.FiveTwoOffset.Defs
 import QOU.MassTheory.FiveTwoOffset.Bounds
+import QOU.MassTheory.FiveTwoOffset.Perturb
+import QOU.MassTheory.FiveTwoOffset.Signs
 --
 import QOU.BringsSurface.QGenericBase
 import QOU.BringsSurface.QGenericBaseReal
@@ -2791,6 +2793,7 @@ import QOU.Transcendental.MassTheory.MassVolDensity
 import QOU.Transcendental.MassTheory.SaddleOffsetZeroCut
 import QOU.Transcendental.MassTheory.FiveTwoOffset.ESum
 import QOU.Transcendental.MassTheory.FiveTwoOffset.Tower
+import QOU.Transcendental.MassTheory.FiveTwoOffset.Zero
 import QOU.MassTheory.InteractionFactorAlgebraicCore
 import QOU.MassTheory.TorusInflection
 import QOU.Transcendental.MassTheory.TorusInflectionReal
