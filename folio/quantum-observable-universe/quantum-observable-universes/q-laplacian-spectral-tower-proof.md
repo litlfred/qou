@@ -1,10 +1,10 @@
 The proof has two halves. The tower comes from the fact that the symmetric $q$-derivative acts on monomials by $q$-integers, so its square acts by squares of $q$-integers. The truncation comes from a periodicity of the $q$-integers at a root of unity, which leaves only finitely many distinct values.
 
-*The tower.* The statement concerns $\Delta_q$ in its realisation on the monomial basis $z^k$, the one in which it is computed in the [Kelvin dispersion derivation](#prop:kelvin-dispersion-derivation): $\Delta_q = -(zD_q)^2$ with the symmetric $q$-derivative $D_q f(z) = \bigl(f(qz) - f(q^{-1}z)\bigr)/\bigl((q - q^{-1})z\bigr)$. On a monomial,
+*The tower.* The statement concerns $\Delta_q$ in its monomial realisation $\Delta_q = -(zD_q)^2$, the one in which it is also computed in the [Kelvin dispersion derivation](#prop:kelvin-dispersion-derivation). On a monomial,
 $$
   zD_q\,z^k = \frac{q^k - q^{-k}}{q - q^{-1}}\,z^k = [k]_q\,z^k ,
 $$
-so each $z^k$ is an eigenvector of $zD_q$ with eigenvalue $[k]_q$, and of $\Delta_q$ with eigenvalue $-[k]_q^2$. The magnitudes $[k]_q^2$, $k = 1, 2, 3, \ldots$, are the tower; the sign is the usual one for a Laplacian written as minus a square, and $k = 0$ gives the constant, $q$-harmonic, mode. At $q = 1$ the $q$-integer $[k]_q$ becomes $k$ and the tower becomes the classical spectrum $k^2$. For a general quantum observable universe, where $\Delta_q = d_q\delta_q + \delta_q d_q$ is defined by the [$q$-harmonic forms](#def:q-harmonic-form) without a chosen basis, the statement is read in this realisation.
+so each $z^k$ is an eigenvector of $zD_q$ with eigenvalue $[k]_q$, and of $\Delta_q$ with eigenvalue $-[k]_q^2$. The magnitudes $[k]_q^2$, $k = 1, 2, 3, \ldots$, are the tower; the sign is the usual one for a Laplacian written as minus a square, and $k = 0$ gives the constant, $q$-harmonic, mode. At $q = 1$ the $q$-integer $[k]_q$ becomes $k$ and the tower becomes the classical spectrum $k^2$. The abstract operator $\Delta_q = d_q\delta_q + \delta_q d_q$ of the [$q$-harmonic forms](#def:q-harmonic-form) is defined without a chosen basis, which is why the statement names the monomial realisation in which the spectrum is computed.
 
 *Vanishing at the root of unity.* Put $q = \zeta_r = e^{i\pi/r}$. Then $q^r = e^{i\pi} = -1$, and $q^{-r} = -1$ as well, so the numerator $q^r - q^{-r}$ of $[r]_q$ is $0$ while the denominator $q - q^{-1} = 2i\sin(\pi/r)$ is not, for $r \geq 2$. Hence $[r]_q = 0$.
 
