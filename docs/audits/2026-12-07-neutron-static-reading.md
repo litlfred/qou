@@ -105,3 +105,26 @@ Predictions: P0 and P1 are class-invariant (held). P2 and P3 are not (held). P4 
 - `prop:tower-quantum-pressure`: the bulk pressure of the sl₂ fusion graph is P = [2] − 2 = (q−1)²/q = ℏ_q²·q (Lean `qp_fusion`). **P = 0 exactly when q = 1**, so a nonzero pressure gives q ≠ 1 as a result. Habbestad–Neshveyev Lemma 1.4 (PR #12600): a uniform weight on C² forces [2] = 2, i.e. P = 0. So **the uniform vertex state is the zero-pressure state**.
 - **Dividing by the pressure:** E₀ = m_e/(q(q−1)) = m_e·(q⁻¹ℏ_q)/P exactly. The order-zero unit is the D² mixed weight (per term) divided by the pressure.
 - In terms of P, the near hits are q⁻²·(1 + κP + O(P²)): the product reading has κ = 1, the composed reading κ = 2, and q⁻²([2]/2)³ has κ = 3/2. The target gives κ = (F_req q² − 1)/P = 1.503. Selection flag: this was read off after the T2 scan of pass 2.
+
+## Pass 4: the excited electron and the pressure (preregistered)
+
+Preregistration `computations/probes/neutron_excited_electron/PREREGISTRATION.md` (commit e8d4f5ca33e, pushed before the probe). Probe and result: `computations/probes/neutron_excited_electron/{probe.py,result.json}`. Lean `QOU/Nuclear/NeutronPressureUnit.lean` (sorry-free, generic ring): `pressure_mul` (qP = (q−1)²), `pressure_eq_zero_iff` (P = 0 ⟺ q = 1 for q > 0), `dirac_weights_sum`, `e0_eq_mixed_over_pressure` (E₀/m_e = q⁻¹ℏ_q/P).
+
+**Step 0 (operation that raised the electron).** V = σ₀σ₁⁻¹ = T₀₁ − hT₀ exactly: a degree-raising part plus −h times a degree-lowering ("derivative") part. The prediction that **the electron word T₀₁₀ appears in V² with coefficient −h failed as stated**. Its net coefficient is **0** in V, V² and V³. Term by term in V² (step 0b, added after the run and reported as found):
+- raise² (T₀₁T₀₁) contributes **+h·e⁻**, so the electron is made by what goes up;
+- the mixed or derivative term −h(T₀₁T₀ + T₀T₀₁) contributes **−h·e⁻**;
+- lower² contributes none.
+
+So two γγ steps create the electron and its negative in two different terms, and they cancel. This is the "adding zero in a clever way" of the owner ruling of 2026-11-29 (virtual subwords, PR #10328), now exact for the electron in V². Its amplitude h = q − q⁻¹ satisfies h² = P(P + 4), so **the virtual electron pair is nonzero exactly when the pressure is**. A reading (not derived) in the owner's terms: β⁻ is the step in which the raised +h·e⁻ is released and the −h·e⁻ stays absorbed in the derivative term.
+
+**Step 3 (second anchor).** Both predictions held.
+- Bound β⁻ table (1009 transitions, ruled masses): the medians are 84.48 % to 84.81 % across the variants. The spread is **0.33 points**, against 82 % from the scored cell, so this table is binding-dominated and cannot separate κ.
+- τ_n reads Δ = m_n − m_p, with d ln f/d ln Δ = 6.54. It ranks the variants exactly as m_n does: q⁻²([2]/2)³ gives τ_n −0.02 %, the product +2.15 %, the composed −2.10 %, and q⁻² alone +6.6 %. It is the **same datum**, not an independent anchor.
+- κ needed = 1.50298. q⁻²([2]/2)³ (κ = 3/2) is +0.0056 % from F_req. This is still the post-hoc hit of pass 2, with a selection flag, and it is not wired.
+
+**Conclusion of pass 4.** The owner's picture now has exact anchors in the corpus:
+- the 𝒟² weights: up ℏ² (the tower) and down q⁻² (the framing a);
+- the pressure: P ≠ 0 ⟺ q ≠ 1, the uniform state is the P = 0 state, and E₀ = m_e·q⁻¹ℏ/P;
+- the γγ step: V = raise − h·lower, and in V² the electron is ±h·e⁻, split between the raise² and derivative terms.
+
+No independent anchor in the corpus separates κ = 1, 3/2 and 2. The neutron gives one constraint, κ ≈ 1.503. A derivation must fix κ from the model, for example one pressure factor [2]/2 per strand released in the de-excitation. It cannot be selected from the data.

@@ -1,0 +1,98 @@
+{
+ "step0": {
+  "V": {
+   "T01": "1",
+   "T0": "-(q - 1)*(q + 1)/q"
+  },
+  "V^2": {
+   "T10": "1",
+   "T01": "-(q - 1)**2*(q + 1)**2/q**2",
+   "T1": "-(q - 1)*(q + 1)/q",
+   "T0": "(q - 1)**3*(q + 1)**3/q**3",
+   "Te": "(q - 1)**2*(q + 1)**2/q**2"
+  },
+  "V^3": {
+   "Te": "-(q**2 - q - 1)*(q**2 + q - 1)*(q**4 - q**2 + 1)/q**4",
+   "T10": "-(q - 1)**2*(q + 1)**2/q**2",
+   "T01": "(q - 1)**2*(q + 1)**2*(q**4 - q**2 + 1)/q**4",
+   "T1": "(q - 1)**3*(q + 1)**3/q**3",
+   "T0": "-(q - 1)**3*(q + 1)**3*(q**4 - q**2 + 1)/q**5"
+  },
+  "coef_electron_in_V": "0",
+  "coef_electron_in_V2": "0",
+  "coef_electron_in_V3": "0",
+  "V_eq_T01_minus_hT0": true
+ },
+ "P_at_q0": "0.0108968667071",
+ "F_req": "0.824946866666",
+ "kappa_needed": "1.5029836",
+ "step3": {
+  "scored": {
+   "F": "1.0",
+   "vs_F_req_pct": "21.2199",
+   "beta_ruled_mean_pct": 109.44316038185987,
+   "beta_ruled_median_pct": 81.99091320534188,
+   "n": 1009,
+   "Delta_MeV": "1.45934313",
+   "tau_n_shift_pct_if_Delta_from_cell": "-53.5631"
+  },
+  "q^-2": {
+   "F": "0.8116537544",
+   "vs_F_req_pct": "-1.61139",
+   "beta_ruled_mean_pct": 103.14073526674304,
+   "beta_ruled_median_pct": 84.80983728461308,
+   "n": 1009,
+   "Delta_MeV": "1.280726064",
+   "tau_n_shift_pct_if_Delta_from_cell": "6.63031"
+  },
+  "q^-2([2]/2)^2 (kappa 1, product)": {
+   "F": "0.8205223314",
+   "vs_F_req_pct": "-0.536342",
+   "beta_ruled_mean_pct": 103.43061918156691,
+   "beta_ruled_median_pct": 84.64386115174324,
+   "n": 1009,
+   "Delta_MeV": "1.289136528",
+   "tau_n_shift_pct_if_Delta_from_cell": "2.14892"
+  },
+  "q^-2([2]/2)^3 (kappa 3/2)": {
+   "F": "0.8249928927",
+   "vs_F_req_pct": "0.00557927",
+   "beta_ruled_mean_pct": 103.57674677161505,
+   "beta_ruled_median_pct": 84.56019423867386,
+   "n": 1009,
+   "Delta_MeV": "1.293376158",
+   "tau_n_shift_pct_if_Delta_from_cell": "-0.0220597"
+  },
+  "q^-2(q^2+q^-2)/2 (kappa 2, composed)": {
+   "F": "0.8293909085",
+   "vs_F_req_pct": "0.538706",
+   "beta_ruled_mean_pct": 103.7205030963908,
+   "beta_ruled_median_pct": 84.4778850188734,
+   "n": 1009,
+   "Delta_MeV": "1.297546991",
+   "tau_n_shift_pct_if_Delta_from_cell": "-2.10259"
+  }
+ },
+ "beta_median_spread_pts": 0.3319522657396874,
+ "dlnf_dlnDelta": "6.53732",
+ "step0b_V2_terms": {
+  "raise^2 (T01 T01)": {
+   "T010": "(q - 1)*(q + 1)/q",
+   "T10": "1"
+  },
+  "mixed -h(T01 T0 + T0 T01)": {
+   "T010": "-(q - 1)*(q + 1)/q",
+   "T01": "-(q - 1)**2*(q + 1)**2/q**2",
+   "T1": "-(q - 1)*(q + 1)/q"
+  },
+  "lower^2 h^2 T0 T0": {
+   "T0": "(q - 1)**3*(q + 1)**3/q**3",
+   "Te": "(q - 1)**2*(q + 1)**2/q**2"
+  },
+  "electron coef: raise^2, mixed, lower^2": [
+   "(q - 1)*(q + 1)/q",
+   "-(q - 1)*(q + 1)/q",
+   "0"
+  ]
+ }
+}
