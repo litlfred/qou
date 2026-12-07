@@ -1423,7 +1423,7 @@
       {
         "file": "computations/binding-canonical.witness.json",
         "field": "parameters.q0",
-        "value": "1.109978582751380807591669095610768879874499121873577636056718792510176",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
         "class": "proton-pin",
         "ppb_vs_canonical": -11.61406020773339
       },
@@ -3662,6 +3662,20 @@
       },
       {
         "file": "computations/canonical-mass-table-extended.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/canonical-plus-multibrane.witness.json",
+        "field": "parameters.q0",
+        "value": "1.1099785827513808",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.614060214572863
+      },
+      {
+        "file": "computations/canonical-plus-multibrane.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -9968,6 +9982,13 @@
         "ppb_vs_canonical": -11.614060214572863
       },
       {
+        "file": "computations/multi-level-jet-sum.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/multiterm-cost-deuteron-hopf-probe.witness.json",
         "field": "data.derived_inputs_60dps.q0",
         "value": "1.10997858275138080759166909561076887987449912187357873607281",
@@ -13314,13 +13335,6 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
-        "file": "computations/probes/edge_share_final_attempt/final-attempt.witness.json",
-        "field": "q0Value",
-        "value": "1.1099785827513808075916690956107688798744991218736",
-        "class": "proton-pin",
-        "ppb_vs_canonical": -11.61406020773339
-      },
-      {
         "file": "computations/probes/edge_share_isolated_edges/alpha-cluster-share.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -13476,20 +13490,6 @@
       },
       {
         "file": "computations/probes/edge_share_triangle_count/yd-fresh.witness.json",
-        "field": "q0Value",
-        "value": "1.1099785827513808075916690956107688798744991218736",
-        "class": "proton-pin",
-        "ppb_vs_canonical": -11.61406020773339
-      },
-      {
-        "file": "computations/probes/edge_share_unknown_mechanism/downstream.witness.json",
-        "field": "q0Value",
-        "value": "1.1099785827513808075916690956107688798744991218736",
-        "class": "proton-pin",
-        "ppb_vs_canonical": -11.61406020773339
-      },
-      {
-        "file": "computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -17927,6 +17927,13 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/qbeta-li2q-spectral-combiner-crossanchor.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/qbeta-operator-identification-probe.witness.json",
         "field": "parameters.q_0",
         "value": "1.1099785956427390467",
@@ -20093,13 +20100,6 @@
         "file": "computations/probes/y-lambda-cyclotomic-factorization-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
-        "class": "proton-pin",
-        "ppb_vs_canonical": -11.61406020773339
-      },
-      {
-        "file": "computations/probes/yd_star_triangle/yd-exact.witness.json",
-        "field": "q0.q0",
-        "value": "1.109978582751380807591669",
         "class": "proton-pin",
         "ppb_vs_canonical": -11.61406020773339
       },
@@ -25385,10 +25385,10 @@
   },
   "scriptFile": "q0_value_drift_audit.py",
   "scriptHash": "37db3c7ebc85",
-  "scriptCommitSha": "45526a636d6f6b5fdc3bddbad49ab3ced5b1e6b7",
-  "commitSha": "3b833a1e972e30cf4604503f603b3d07b6bac39c",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "commitSha": "cd5c338782a6471cda22c6915341cbbc469e31a9",
   "engine": "python",
-  "computedAt": "2026-12-06T20:11:07.256542+00:00",
+  "computedAt": "2026-12-06T14:50:24.986189+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

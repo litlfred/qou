@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T20:05:18.662610+00:00",
-  "commitSha": "e0b6e10900975f82f71ab6ecf47026563448bca1",
+  "computedAt": "2026-12-06T14:46:41.391970+00:00",
+  "commitSha": "cd5c338782a6471cda22c6915341cbbc469e31a9",
   "assertions": [
     {
       "name": "no_q0_flip",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "q0-anchor-consistency-audit",
   "scriptFile": "q0_anchor_consistency_audit.py",
   "scriptHash": "e7ef14f0a293",
-  "scriptCommitSha": "45526a636d6f6b5fdc3bddbad49ab3ced5b1e6b7",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -44,8 +44,13 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -60,12 +65,12 @@
       "Q0_OK": 2165,
       "Q0_AMBIGUOUS": 20,
       "Q0_AMBIGUOUS_NO_REASON": 10,
-      "Q0_INDEPENDENT": 396,
+      "Q0_INDEPENDENT": 397,
       "Q0_INDEPENDENT_NO_REASON": 6,
       "Q0_COMPARISON": 60,
       "Q0_COMPARISON_NO_REASON": 0,
       "Q0_COMPARISON_NO_VALUES": 7,
-      "Q0_ANCHOR_MISSING": 1371,
+      "Q0_ANCHOR_MISSING": 1367,
       "Q0_VALUE_MISSING": 183,
       "Q0_AUDIT_EXEMPT": 102,
       "Q0_PARSE_ERROR": 0,
@@ -2272,10 +2277,6 @@
           "detail": ""
         },
         {
-          "witness": "multi-level-jet-sum.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "multiterm-cost-deuteron-psd-gate.witness.json",
           "detail": ""
         },
@@ -2757,6 +2758,10 @@
         },
         {
           "witness": "difference-knot-volume-prefactor.witness.json",
+          "detail": ""
+        },
+        {
+          "witness": "final-attempt.witness.json",
           "detail": ""
         },
         {
@@ -3504,10 +3509,6 @@
           "detail": ""
         },
         {
-          "witness": "qbeta-li2q-spectral-combiner-crossanchor.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "qbeta-lorentzian-gram-offset.witness.json",
           "detail": ""
         },
@@ -3692,15 +3693,7 @@
           "detail": ""
         },
         {
-          "witness": "mass-ratio-vs-filling.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "x050-50a-hecke-gate-probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "yd-exact.witness.json",
           "detail": ""
         },
         {
@@ -4433,10 +4426,6 @@
         },
         {
           "witness": "qbeta-hoefsmit-stage-b-per-block-crossanchor-probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "qbeta-hopf-cubic-shadow-bridge.witness.json",
           "detail": ""
         },
         {
@@ -6586,6 +6575,10 @@
           "detail": ""
         },
         {
+          "witness": "canonical-plus-multibrane.witness.json",
+          "detail": ""
+        },
+        {
           "witness": "canonical-tr-m-via-chi-cache-muon.witness.json",
           "detail": ""
         },
@@ -8670,6 +8663,10 @@
           "detail": ""
         },
         {
+          "witness": "multi-level-jet-sum.witness.json",
+          "detail": ""
+        },
+        {
           "witness": "multiterm-cost-deuteron-hopf-probe.witness.json",
           "detail": ""
         },
@@ -9858,10 +9855,6 @@
           "detail": ""
         },
         {
-          "witness": "final-attempt.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "alpha-cluster-share.witness.json",
           "detail": ""
         },
@@ -9947,14 +9940,6 @@
         },
         {
           "witness": "yd-fresh.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "downstream.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "edge-share-unknown-mechanism.witness.json",
           "detail": ""
         },
         {
@@ -11487,6 +11472,10 @@
         },
         {
           "witness": "qbeta-habiro-residual.witness.json",
+          "detail": ""
+        },
+        {
+          "witness": "qbeta-li2q-spectral-combiner-crossanchor.witness.json",
           "detail": ""
         },
         {
@@ -15933,6 +15922,10 @@
         },
         {
           "witness": "qbeta-habiro-f-from-shape-collapse.witness.json",
+          "detail": ""
+        },
+        {
+          "witness": "qbeta-hopf-cubic-shadow-bridge.witness.json",
           "detail": ""
         },
         {

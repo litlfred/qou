@@ -101,132 +101,147 @@ theorem sd_classicalCasimir (T : R) : sd classicalCasimir T 1 = 2 := by
 
 end Generic
 
-/-! ### 3 to 5. Flavour weight, `q`-Casimir, linkage over a field -/
+/-! ### 3 to 5. Flavour weight, `q`-Casimir, linkage (unit `x` of a commutative ring) -/
 
-section FieldPart
+section UnitPart
 
-variable {F : Type*} [Field F]
+variable {R : Type*} [CommRing R]
 
-/-- Flavour weight `K = q^H` on the weight `t`: `x^(2t)`. -/
-def flavourWeight (x : F) (t : ℤ) : F := x ^ (2 * t)
+/-- Flavour weight `K = q^H` on the weight `t`: `x^(2t)`, for a unit `x`. -/
+def flavourWeight (x : Rˣ) (t : ℤ) : R := ((x ^ (2 * t) : Rˣ) : R)
 
 /-- Log-linear: `w (t+1) w (t-1) = w t ^ 2`, i.e. the second difference of `ln K` is zero. -/
-theorem flavour_logLinear {x : F} (hx : x ≠ 0) (t : ℤ) :
+theorem flavour_logLinear (x : Rˣ) (t : ℤ) :
     flavourWeight x (t + 1) * flavourWeight x (t - 1) = flavourWeight x t ^ 2 := by
+  have h : x ^ (2 * (t + 1)) * x ^ (2 * (t - 1)) = (x ^ (2 * t)) ^ 2 := by
+    rw [← zpow_add, ← zpow_natCast, ← zpow_mul]
+    congr 1
+    push_cast; ring
   simp only [flavourWeight]
-  rw [← zpow_add₀ hx, ← zpow_natCast, ← zpow_mul]
-  congr 1
-  push_cast; ring
+  rw [← Units.val_mul, h, Units.val_pow_eq_pow_val]
 
 /-- Ratio of consecutive weights is the constant `x^2`. -/
-theorem flavour_ratio {x : F} (hx : x ≠ 0) (t : ℤ) :
-    flavourWeight x (t + 1) = x ^ 2 * flavourWeight x t := by
+theorem flavour_ratio (x : Rˣ) (t : ℤ) :
+    flavourWeight x (t + 1) = (x : R) ^ 2 * flavourWeight x t := by
+  have h : x ^ (2 * (t + 1)) = x ^ 2 * x ^ (2 * t) := by
+    have : (2 : ℤ) * (t + 1) = 2 + 2 * t := by ring
+    rw [this, zpow_add]
+    norm_cast
   simp only [flavourWeight]
-  have : (2 : ℤ) * (t + 1) = 2 + 2 * t := by ring
-  rw [this, zpow_add₀ hx]
-  norm_cast
+  rw [h, Units.val_mul, Units.val_pow_eq_pow_val]
 
 /-- `q`-Casimir of spin `T` (twice-spin variable `m = 2T + 1`): `x^m + x^-m`. -/
-def qCasimirM (x : F) (m : ℤ) : F := x ^ m + x ^ (-m)
+def qCasimirM (x : Rˣ) (m : ℤ) : R := ((x ^ m : Rˣ) : R) + ((x ^ (-m) : Rˣ) : R)
 
 /-- Bar involution `x ↦ x⁻¹` leaves the `q`-Casimir unchanged. -/
-theorem qCasimir_bar (x : F) (m : ℤ) : qCasimirM x⁻¹ m = qCasimirM x m := by
+theorem qCasimir_bar (x : Rˣ) (m : ℤ) : qCasimirM (R := R) x⁻¹ m = qCasimirM x m := by
   simp only [qCasimirM, inv_zpow', zpow_neg, inv_inv]
   ring
 
 /-- Linkage at a root of unity: if `x^(2l) = 1` then `m` and `2l - m` share a Casimir value. -/
-theorem qCasimir_linkage {x : F} (hx : x ≠ 0) (l : ℕ) (h : x ^ (2 * l) = 1) (m : ℤ) :
-    qCasimirM x (2 * l - m) = qCasimirM x m := by
+theorem qCasimir_linkage (x : Rˣ) (l : ℕ) (h : x ^ (2 * l) = 1) (m : ℤ) :
+    qCasimirM (R := R) x (2 * l - m) = qCasimirM x m := by
   have h1 : x ^ ((2 : ℤ) * l) = 1 := by exact_mod_cast h
   simp only [qCasimirM]
   have e1 : x ^ ((2 : ℤ) * l - m) = x ^ (-m) := by
-    rw [sub_eq_add_neg, zpow_add₀ hx, h1, one_mul]
+    rw [sub_eq_add_neg, zpow_add, h1, one_mul]
   have e2 : x ^ (-((2 : ℤ) * l - m)) = x ^ m := by
     have : -((2 : ℤ) * l - m) = m + -(2 * l) := by ring
-    rw [this, zpow_add₀ hx, zpow_neg, h1, inv_one, mul_one]
+    rw [this, zpow_add, zpow_neg, h1, inv_one, mul_one]
   rw [e1, e2]; ring
 
 /-- Second difference of a pure exponential: `y^(T+1) + y^(T-1) - 2 y^T = y^(T-1) (y-1)^2`. -/
-theorem sd_exp {y : F} (hy : y ≠ 0) (T : ℤ) :
-    y ^ (T + 1) + y ^ (T - 1) - 2 * y ^ T = y ^ (T - 1) * (y - 1) ^ 2 := by
+theorem sd_exp (y : Rˣ) (T : ℤ) :
+    ((y ^ (T + 1) : Rˣ) : R) + ((y ^ (T - 1) : Rˣ) : R) - 2 * ((y ^ T : Rˣ) : R) =
+      ((y ^ (T - 1) : Rˣ) : R) * ((y : R) - 1) ^ 2 := by
   have h1 : y ^ (T + 1) = y ^ (T - 1) * y ^ 2 := by
-    rw [← zpow_natCast, ← zpow_add₀ hy]; congr 1; push_cast; ring
+    rw [← zpow_natCast, ← zpow_add]; congr 1; push_cast; ring
   have h2 : y ^ T = y ^ (T - 1) * y := by
-    rw [← zpow_add_one₀ hy]; congr 1; ring
-  rw [h1, h2]; ring
+    rw [← zpow_add_one]; congr 1; ring
+  rw [h1, h2]
+  simp only [Units.val_mul, Units.val_pow_eq_pow_val]
+  ring
 
 /-- Consecutive second differences of an exponential differ by the ratio `y`. -/
-theorem sd_exp_succ {y : F} (hy : y ≠ 0) (T : ℤ) :
-    y ^ (T + 1 + 1) + y ^ (T + 1 - 1) - 2 * y ^ (T + 1) =
-      y * (y ^ (T + 1) + y ^ (T - 1) - 2 * y ^ T) := by
-  rw [sd_exp hy, sd_exp hy]
+theorem sd_exp_succ (y : Rˣ) (T : ℤ) :
+    ((y ^ (T + 1 + 1) : Rˣ) : R) + ((y ^ (T + 1 - 1) : Rˣ) : R) - 2 * ((y ^ (T + 1) : Rˣ) : R) =
+      (y : R) * (((y ^ (T + 1) : Rˣ) : R) + ((y ^ (T - 1) : Rˣ) : R) - 2 * ((y ^ T : Rˣ) : R)) := by
+  rw [sd_exp, sd_exp]
   have h : y ^ (T + 1 - 1) = y ^ (T - 1) * y := by
-    rw [← zpow_add_one₀ hy]; congr 1; ring
-  rw [h]; ring
+    rw [← zpow_add_one]; congr 1; ring
+  rw [h, Units.val_mul]
+  ring
 
-end FieldPart
+end UnitPart
 
-/-! ### 6. Ladder scaling -/
+/-! ### 6. Ladder scaling (division-free: the spacing `d` is given by `d * (n (n+1)) = ω`) -/
 
 section Ladder
 
-variable {R : Type*} [Field R] [CharZero R]
+variable {R : Type*} [CommRing R]
 
 /-- Conditional (Reading, no instance): the single-particle spacing per layer is a fixed `ω`,
 independent of the layer. This is the oscillator ladder with a layer-independent `ħω`. -/
 class UniformLayerSpacing (ω : R) : Prop where
-  pos : ω ≠ 0
+  nontrivial : ∃ r : R, r * ω ≠ 0
 
 /-- Conditional (Reading, no instance): spacing times `(n+2)` is a constant `c`, which is the
 saturating Fermi gas with the radius law `ħω ∝ 1/(n+2)`. -/
 class FermiGasSpacing (ω : ℕ → R) (c : R) : Prop where
   flat : ∀ n : ℕ, ω n * ((n : R) + 2) = c
 
-/-- Level spacing at layer `n` for `n(n+1)` states per species and layer energy gap `ω`. -/
-noncomputable def levelSpacing (ω : R) (n : ℕ) : R := ω / ((n : R) * ((n : R) + 1))
-
-/-- `A · d` at the closure `n`: `3 · closure · spacing = 2 (n+2) ω`, hence `A · d = (2/3)(n+2) ω`.
-At fixed `ω` it grows like `n`, i.e. like `A^(1/3)`. -/
-theorem closure_mul_spacing (ω : R) {n : ℕ} (hn : 1 ≤ n) :
-    3 * ((foldClosure n : R) * levelSpacing ω n) = 2 * ((n : R) + 2) * ω := by
+/-- `A · d` at the closure `n`: if the level spacing `d` satisfies `d · n (n+1) = ω` (`n (n+1)`
+states per species and layer gap `ω`) then `3 · closure · d = 2 (n+2) ω`, hence
+`A · d = (2/3)(n+2) ω`. At fixed `ω` it grows like `n`, i.e. like `A^(1/3)`. -/
+theorem closure_mul_spacing (ω d : R) (n : ℕ) (hd : d * ((n : R) * ((n : R) + 1)) = ω) :
+    3 * ((foldClosure n : R) * d) = 2 * ((n : R) + 2) * ω := by
   have h3 : (3 : R) * (foldClosure n : R) = 2 * n * (n + 1) * (n + 2) := by
-    exact_mod_cast three_mul_foldClosure n
-  have hn0 : (n : R) ≠ 0 := by exact_mod_cast (by omega : n ≠ 0)
-  have hn1 : (n : R) + 1 ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
-  simp only [levelSpacing]
-  field_simp
-  linear_combination ω * h3
+    have := congrArg (Nat.cast : ℕ → R) (three_mul_foldClosure n)
+    push_cast at this
+    exact this
+  linear_combination d * h3 + 2 * ((n : R) + 2) * hd
 
 /-- If `ω (n+2)` is constant `c`, then `3 · A · d = 2 c`: flat, the Fermi-gas saturation. -/
-theorem closure_mul_spacing_flat {ω : ℕ → R} {c : R} [h : FermiGasSpacing ω c] {n : ℕ}
-    (hn : 1 ≤ n) :
-    3 * ((foldClosure n : R) * levelSpacing (ω n) n) = 2 * c := by
-  rw [closure_mul_spacing (ω n) hn, ← h.flat n]
+theorem closure_mul_spacing_flat {ω : ℕ → R} {c : R} [h : FermiGasSpacing ω c] (n : ℕ) (d : R)
+    (hd : d * ((n : R) * ((n : R) + 1)) = ω n) :
+    3 * ((foldClosure n : R) * d) = 2 * c := by
+  rw [closure_mul_spacing (ω n) d n hd, ← h.flat n]
   ring
 
 end Ladder
 
-/-! ### 7. Ordered-field part: growth of the `q`-Casimir second difference -/
+/-! ### 7. Ordered part: growth of the `q`-Casimir second difference -/
 
 section Ordered
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- A unit above `1` has every integer power positive. -/
+theorem unit_zpow_pos {y : Rˣ} (hy : 1 < (y : R)) (k : ℤ) : 0 < ((y ^ k : Rˣ) : R) := by
+  have h0 : 0 < (y : R) := by linarith
+  have hinv : 0 < ((y⁻¹ : Rˣ) : R) := by
+    have h1 : (y : R) * ((y⁻¹ : Rˣ) : R) = 1 := by rw [← Units.val_mul]; simp
+    by_contra hneg
+    have : (y : R) * ((y⁻¹ : Rˣ) : R) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos h0.le (not_lt.mp hneg)
+    rw [h1] at this; linarith
+  cases k with
+  | ofNat n => simpa using pow_pos h0 n
+  | negSucc n =>
+    rw [zpow_negSucc, ← inv_pow]
+    simpa using pow_pos hinv (n + 1)
 
 /-- For `y > 1` the step-one second difference of `y^T` is positive. -/
-theorem sd_exp_pos {y : F} (hy : 1 < y) (T : ℤ) :
-    0 < y ^ (T + 1) + y ^ (T - 1) - 2 * y ^ T := by
-  have hy0 : y ≠ 0 := by intro h; rw [h] at hy; linarith
-  rw [sd_exp hy0]
-  have h1 : 0 < y - 1 := by linarith
-  have h0 : 0 < y := by linarith
-  exact mul_pos (zpow_pos h0 _) (pow_pos h1 2)
+theorem sd_exp_pos {y : Rˣ} (hy : 1 < (y : R)) (T : ℤ) :
+    0 < ((y ^ (T + 1) : Rˣ) : R) + ((y ^ (T - 1) : Rˣ) : R) - 2 * ((y ^ T : Rˣ) : R) := by
+  rw [sd_exp]
+  have h1 : 0 < (y : R) - 1 := by linarith
+  exact mul_pos (unit_zpow_pos hy _) (pow_pos h1 2)
 
 /-- For `y > 1` the second difference grows strictly with `T` (ratio `y > 1`). -/
-theorem sd_exp_strictMono {y : F} (hy : 1 < y) (T : ℤ) :
-    y ^ (T + 1) + y ^ (T - 1) - 2 * y ^ T <
-      y ^ (T + 1 + 1) + y ^ (T + 1 - 1) - 2 * y ^ (T + 1) := by
-  have hy0 : y ≠ 0 := by intro h; rw [h] at hy; linarith
-  rw [sd_exp_succ hy0]
+theorem sd_exp_strictMono {y : Rˣ} (hy : 1 < (y : R)) (T : ℤ) :
+    ((y ^ (T + 1) : Rˣ) : R) + ((y ^ (T - 1) : Rˣ) : R) - 2 * ((y ^ T : Rˣ) : R) <
+      ((y ^ (T + 1 + 1) : Rˣ) : R) + ((y ^ (T + 1 - 1) : Rˣ) : R) - 2 * ((y ^ (T + 1) : Rˣ) : R) := by
+  rw [sd_exp_succ]
   have h := sd_exp_pos hy T
   nlinarith
 

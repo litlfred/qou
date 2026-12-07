@@ -26,10 +26,10 @@
   },
   "scriptFile": "mpf_mixed_arithmetic_audit.py",
   "scriptHash": "d7e9d09508b5",
-  "scriptCommitSha": "45526a636d6f6b5fdc3bddbad49ab3ced5b1e6b7",
-  "commitSha": "3b833a1e972e30cf4604503f603b3d07b6bac39c",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "commitSha": "cd5c338782a6471cda22c6915341cbbc469e31a9",
   "engine": "python",
-  "computedAt": "2026-12-06T20:17:21.799243+00:00",
+  "computedAt": "2026-12-06T14:59:01.427955+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

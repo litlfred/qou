@@ -41,7 +41,7 @@ from codata_constants import M_P_MEV_VALIDATION
 M_P = M_P_MEV_VALIDATION
 M_E = mpf("0.51099895069")
 M_N_CODATA = mpf("939.56542194")
-QB_PDG = mpf("0.78233341")
+QB_PDG = mpf(str(__import__("codata_constants").Q_BETA_MEV))
 
 
 def qb_from_split(split):

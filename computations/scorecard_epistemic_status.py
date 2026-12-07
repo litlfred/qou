@@ -84,7 +84,6 @@ MIRROR = "computations/mirror-nuclei-coulomb-systematics.witness.json"
 WATSON_FCC_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean"
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
 WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
-LAYER_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/LayerSpacingConjectures.lean"
 PAULI_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean"
 T1_PAIRING_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/T1InterfacePairing.lean"
 OUTER_RC_LEAN = "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean"
@@ -170,17 +169,6 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                     "the data fix the bulk exponent only to about 1.44-1.47 (weighted optimum 1.47, sqrt 2 = 1.414 is not the optimum); the constant-sqrt2 rule has no classical limit equal to 1/2 "
                                     "(proved: (1/2)^sqrt2 < 1/2); the q-dependent exponent x(q) = log_zD(1/2) is a definition (proved), not content; selection hazard: about 6 % chance a "
                                     "nice exponent lands this close by luck in the grammar tested; 4He and light nuclei unchanged from the one-cell row"),
-    # 2026-12-06 owner card "How should the spacing conditionals be wired?" -> "One family row, both instances"
-    # (thread "Conjecture layer spacing and radius law", bean qou-8d6i). Fixed layer spacing instance of the
-    # family; the radius law is the existing binding_pauli_ladder row. Shape null: a flat coefficient does as well.
-    "binding_layer_spacing": ("Conditional", LAYER_LEAN, "class LayerSpacingLaw",
-                              "production binding minus the Pauli-ladder energy at the fixed layer spacing a(A) = (L(A)+2) w / 12, w = E0 [3]_q; "
-                              "conditional on LayerSpacingLaw (no instance) and on the production binding's own port cap and spectral measure; "
-                              "w is one of four candidates scored, not derived (selection hazard); a flat coefficient of the same size scores as well, "
-                              "so the layer shape is not supported by the data; no fitted parameter"),
-    "q_beta_layer_spacing": ("Conditional", LAYER_LEAN, "class LayerSpacingLaw",
-                             "composite Q_beta- on the layer-spacing binding; conditional on LayerSpacingLaw and the production binding; "
-                             "same selection hazard and shape null as binding_layer_spacing"),
     "q_beta_pauli_ladder": ("Conditional", PAULI_LEAN, "class FermiSpacing",
                             "composite Q_beta- on the Pauli-ladder binding; the A-only reference cancels "
                             "(ladderShift_isobar_diff); conditional on FermiSpacing and the production binding"),
@@ -422,8 +410,6 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_one_cell_edge_share": ["conj:one-cell-edge-share-rule", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "binding_edge_share_unknown_mechanism": ["conj:edge-share-unknown-mechanism", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "binding_pauli_ladder_edge_share": ["conj:pauli-ladder-fermi-spacing", "conj:edge-share-markov-power-uncapped", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "binding_layer_spacing": ["conj:layer-spacing-law", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "q_beta_layer_spacing": ["conj:layer-spacing-law", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
@@ -492,8 +478,6 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
     "m_n": [("m_p", True, "proton mass plus electron mass plus the beta-decay Q-value"), ("m_e", True, "proton mass plus electron mass plus the beta-decay Q-value"),
             ("q_beta_free_neutron", True, "inherits the conditional beta-decay Q-value")],
     "delta_m_np": [("q_beta_free_neutron", True, "inherits the conditional beta-decay Q-value")],
-    "q_beta_layer_spacing": [("binding_layer_spacing", True, "composite Q-value computed on the layer-spacing binding")],
-    "binding_layer_spacing": [("tetrahedral_3d_simplicial", True, "production binding minus the ladder energy at the layer spacing")],
     "q_beta_pauli_ladder": [("binding_pauli_ladder", True, "composite Q-value computed on the Pauli-ladder binding")],
     "q_beta_pauli_pairing": [("q_beta_pauli_ladder", True, "adds one isospin-one pair bonus to the Pauli-ladder composite")],
     "binding_pauli_ladder": [("tetrahedral_3d_simplicial", True, "production binding minus the ladder energy")],
@@ -523,7 +507,6 @@ NAMES: dict[str, str] = {
     "m_mu": "muon mass", "m_tau_over_m_e": "tau-to-electron mass ratio",
     "mk_over_mpi": "kaon-to-pion mass ratio", "m_k": "charged-kaon mass", "m_n": "neutron mass",
     "delta_m_np": "neutron-proton mass difference", "q_beta_free_neutron": "neutron beta-decay Q-value",
-    "q_beta_layer_spacing": "beta-decay Q-values with layer-spacing ladder", "binding_layer_spacing": "binding with layer-spacing ladder",
     "q_beta_pauli_ladder": "beta-decay Q-values with Pauli ladder",
     "q_beta_pauli_pairing": "beta-decay Q-values with Pauli ladder and pairing",
     "binding_pauli_ladder": "binding with Pauli ladder", "binding_pauli_ladder_edge_share": "binding with Pauli ladder and edge share", "binding_one_cell_edge_share": "binding with one-cell edge share", "binding_edge_share_unknown_mechanism": "binding with unknown-mechanism bulk share", "tetrahedral_3d_simplicial": "3D tetrahedral production binding",

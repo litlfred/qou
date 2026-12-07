@@ -91,7 +91,7 @@ def main() -> int:
         "docs/audits/2026-06-01-qbeta-complex-c3-fibre-diagnostic.md"
     )
 
-    EMPIRICAL_C3_PROTON = mp.mpf("-2.0693")
+    EMPIRICAL_C3_PROTON = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(60)
     from qbeta.qbeta_utils import c3_muon_extracted
     EMPIRICAL_C3_MUON = c3_muon_extracted()
 

@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 import QOU.Transcendental.MassTheory.QWalkBesselAlgebra
+import QOU.Core.QWalkKernelFactor
 
 /-!
 # The exact q-walk heat kernel and its Doob factorisation
@@ -28,9 +29,9 @@ function in the `2t` normalisation, defined here by its power series, `besselI`)
   through the bijection `ℕ × ℕ ≃ ℤ × ℕ`, `(j, k) ↦ (j − k, min j k)` (`diagEquiv`).
 * `qWalkKernel_hasSum_one` — at `z = 1`: `Σ_n P_t(n) = 1` (the kernel is a probability
   kernel, mass conservation of the semigroup).
-* `qWalkKernel_doob` — the **Doob factorisation**
+* `QOU.Core.QWalkKernelFactor.kernG_doob` — the **Doob factorisation**
   `P_t(n) = qⁿ · (e^{−([2]_q − 2) t} · P_t^{flat}(n))`, with `P^{flat} = P` at `q = 1`.
-* `qWalkKernel_diag`, `qWalkKernel_diag_doob` — the **diagonal** `P_t(0) = e^{−[2]_q t} I_0(2t)`
+* `kernG_diag`, `kernG_diag_doob` (same file; the real kernel is `qWalkKernel_eq_kernG`) — the **diagonal** `P_t(0) = e^{−[2]_q t} I_0(2t)`
   and `P_t(0) = e^{−([2]_q − 2) t} · P_t^{flat}(0)`: the return probability sees `q` only
   through the mass factor.
 
@@ -152,27 +153,20 @@ theorem flatKernel_hasSum_genFun (t z : ℝ) (hz : z ≠ 0) :
   rw [show (1 : ℝ) + 1 = 2 by norm_num] at h
   exact h
 
-/-! ## Doob factorisation and the diagonal -/
+/-! ## Doob factorisation and the diagonal
 
-/-- **Doob factorisation of the kernel.**
-`P_t(n) = qⁿ · (e^{−([2]_q − 2) t} · P_t^{flat}(n))`. -/
-theorem qWalkKernel_doob (q t : ℝ) (n : ℤ) :
-    qWalkKernel q t n = q ^ n * (Real.exp (-((qTwo q - 2) * t)) * flatKernel t n) := by
-  unfold flatKernel qWalkKernel
-  rw [one_zpow, show qTwo (1 : ℝ) = 2 by unfold qTwo; norm_num]
-  have : Real.exp (-(qTwo q * t)) = Real.exp (-((qTwo q - 2) * t)) * Real.exp (-(2 * t)) := by
-    rw [← Real.exp_add]; ring_nf
-  rw [this]; ring
+The Doob factorisation `P_t(n) = qⁿ · (e^{−([2]_q−2)t} · P_t^{flat}(n))`, the diagonal
+`P_t(0) = e^{−[2]_q t} I_0(2t)` and its mass dependence
+`P_t(0) = e^{−([2]_q−2)t} · P_t^{flat}(0)` are formal and live in
+`QOU.Core.QWalkKernelFactor` (`kernG_doob`, `kernG_diag`, `kernG_diag_doob`), over any
+commutative ring with `q` a unit and any exponential-like `E`. The real kernel is the instance
+`E = exp` (`Real.exp_add`), `I = besselI`: -/
 
-/-- **The diagonal.** `P_t(0) = e^{−[2]_q t} I_0(2t)`. -/
-theorem qWalkKernel_diag (q t : ℝ) :
-    qWalkKernel q t 0 = Real.exp (-(qTwo q * t)) * besselI 0 t := by
-  unfold qWalkKernel; simp
-
-/-- **The diagonal sees `q` only through the mass.**
-`P_t(0) = e^{−([2]_q − 2) t} · P_t^{flat}(0)`. -/
-theorem qWalkKernel_diag_doob (q t : ℝ) :
-    qWalkKernel q t 0 = Real.exp (-((qTwo q - 2) * t)) * flatKernel t 0 := by
-  rw [qWalkKernel_doob]; simp
+/-- **The real kernel is the abstract kernel at `E = exp`.** -/
+theorem qWalkKernel_eq_kernG (q t : ℝ) (hq : q ≠ 0) (n : ℤ) :
+    qWalkKernel q t n
+      = QOU.Core.QWalkKernelFactor.kernG Real.exp (Units.mk0 q hq) t (fun m => besselI m t) n := by
+  unfold qWalkKernel QOU.Core.QWalkKernelFactor.kernG QOU.Core.QWalkDoobTransform.qTwo qTwo
+  simp [Units.val_zpow_eq_zpow_val]
 
 end QOU.Transcendental.MassTheory.QWalkHeatKernel

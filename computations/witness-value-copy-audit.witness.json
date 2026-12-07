@@ -4,7 +4,7 @@
   "scriptFile": "witness_value_copy_audit.py",
   "description": "Source literals of >= 11 significant digits that also appear in a *.witness.json the script does not itself produce \u2014 a value copied instead of loaded. Such a copy goes stale silently when the producer is re-run.",
   "min_sig_digits": 11,
-  "indexed_literals": 378297,
+  "indexed_literals": 378330,
   "total": 310,
   "narrow_total": 153,
   "narrow_files": 98,
@@ -914,7 +914,7 @@
         "computations/binding-combiner-markov-peel-fallback.witness.json",
         "computations/branching-qvalue-chain.witness.json"
       ],
-      "witness_count": 9,
+      "witness_count": 8,
       "deprecated_source": false
     },
     {
@@ -1188,11 +1188,11 @@
       "spread": "SHARED",
       "witnesses": [
         "computations/binding-canonical.witness.json",
-        "computations/fitted-ideal-low-isotope-calibration.witness.json",
-        "computations/lambda-scale-proof-step5-skein-anchor.witness.json",
-        "computations/mtower-colour-fidelity.witness.json"
+        "computations/canonical-with-proper-tower.witness.json",
+        "computations/derive-binding-per-block-archimedean.witness.json",
+        "computations/fitted-ideal-low-isotope-calibration.witness.json"
       ],
-      "witness_count": 17,
+      "witness_count": 19,
       "deprecated_source": false
     },
     {
@@ -1853,11 +1853,11 @@
       "spread": "SHARED",
       "witnesses": [
         "computations/binding-canonical.witness.json",
-        "computations/fitted-ideal-low-isotope-calibration.witness.json",
-        "computations/lambda-scale-proof-step5-skein-anchor.witness.json",
-        "computations/mtower-colour-fidelity.witness.json"
+        "computations/canonical-with-proper-tower.witness.json",
+        "computations/derive-binding-per-block-archimedean.witness.json",
+        "computations/fitted-ideal-low-isotope-calibration.witness.json"
       ],
-      "witness_count": 18,
+      "witness_count": 20,
       "deprecated_source": false
     },
     {
@@ -1868,11 +1868,11 @@
       "spread": "SHARED",
       "witnesses": [
         "computations/binding-canonical.witness.json",
-        "computations/fitted-ideal-low-isotope-calibration.witness.json",
-        "computations/lambda-scale-proof-step5-skein-anchor.witness.json",
-        "computations/mtower-colour-fidelity.witness.json"
+        "computations/canonical-with-proper-tower.witness.json",
+        "computations/derive-binding-per-block-archimedean.witness.json",
+        "computations/fitted-ideal-low-isotope-calibration.witness.json"
       ],
-      "witness_count": 18,
+      "witness_count": 20,
       "deprecated_source": false
     },
     {
@@ -1883,11 +1883,11 @@
       "spread": "SHARED",
       "witnesses": [
         "computations/binding-canonical.witness.json",
-        "computations/fitted-ideal-low-isotope-calibration.witness.json",
-        "computations/lambda-scale-proof-step5-skein-anchor.witness.json",
-        "computations/mtower-colour-fidelity.witness.json"
+        "computations/canonical-with-proper-tower.witness.json",
+        "computations/derive-binding-per-block-archimedean.witness.json",
+        "computations/fitted-ideal-low-isotope-calibration.witness.json"
       ],
-      "witness_count": 18,
+      "witness_count": 20,
       "deprecated_source": false
     },
     {
@@ -1913,11 +1913,11 @@
       "spread": "SHARED",
       "witnesses": [
         "computations/binding-canonical.witness.json",
-        "computations/fitted-ideal-low-isotope-calibration.witness.json",
-        "computations/lambda-scale-proof-step5-skein-anchor.witness.json",
-        "computations/mtower-colour-fidelity.witness.json"
+        "computations/canonical-with-proper-tower.witness.json",
+        "computations/derive-binding-per-block-archimedean.witness.json",
+        "computations/fitted-ideal-low-isotope-calibration.witness.json"
       ],
-      "witness_count": 18,
+      "witness_count": 20,
       "deprecated_source": false
     },
     {
@@ -3306,11 +3306,11 @@
       "spread": "SHARED",
       "witnesses": [
         "computations/binding-canonical.witness.json",
-        "computations/fitted-ideal-low-isotope-calibration.witness.json",
-        "computations/lambda-scale-proof-step5-skein-anchor.witness.json",
-        "computations/mtower-colour-fidelity.witness.json"
+        "computations/canonical-with-proper-tower.witness.json",
+        "computations/derive-binding-per-block-archimedean.witness.json",
+        "computations/fitted-ideal-low-isotope-calibration.witness.json"
       ],
-      "witness_count": 18,
+      "witness_count": 20,
       "deprecated_source": false
     },
     {
@@ -3392,7 +3392,7 @@
         "computations/extensive-carrier-scale-inversion-probe.witness.json",
         "computations/m-p-substrate-identity-50dps.witness.json"
       ],
-      "witness_count": 21,
+      "witness_count": 31,
       "deprecated_source": false
     },
     {
@@ -3407,7 +3407,7 @@
         "computations/binding-combiner-markov-peel-fallback.witness.json",
         "computations/branching-qvalue-chain.witness.json"
       ],
-      "witness_count": 9,
+      "witness_count": 8,
       "deprecated_source": false
     },
     {
@@ -3612,11 +3612,11 @@
       "spread": "SHARED",
       "witnesses": [
         "computations/binding-canonical.witness.json",
-        "computations/fitted-ideal-low-isotope-calibration.witness.json",
-        "computations/lambda-scale-proof-step5-skein-anchor.witness.json",
-        "computations/mtower-colour-fidelity.witness.json"
+        "computations/canonical-with-proper-tower.witness.json",
+        "computations/derive-binding-per-block-archimedean.witness.json",
+        "computations/fitted-ideal-low-isotope-calibration.witness.json"
       ],
-      "witness_count": 17,
+      "witness_count": 19,
       "deprecated_source": false
     },
     {
@@ -3666,11 +3666,11 @@
       "spread": "SHARED",
       "witnesses": [
         "computations/binding-canonical.witness.json",
-        "computations/fitted-ideal-low-isotope-calibration.witness.json",
-        "computations/lambda-scale-proof-step5-skein-anchor.witness.json",
-        "computations/mtower-colour-fidelity.witness.json"
+        "computations/canonical-with-proper-tower.witness.json",
+        "computations/derive-binding-per-block-archimedean.witness.json",
+        "computations/fitted-ideal-low-isotope-calibration.witness.json"
       ],
-      "witness_count": 17,
+      "witness_count": 19,
       "deprecated_source": false
     },
     {
