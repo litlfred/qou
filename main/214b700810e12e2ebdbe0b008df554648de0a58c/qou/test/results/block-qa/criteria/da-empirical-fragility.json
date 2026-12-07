@@ -1,0 +1,20 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "da-empirical-fragility",
+ "family": "other",
+ "commit": "214b700810e12e2ebdbe0b008df554648de0a58c",
+ "counts": {
+  "pass": 153,
+  "warn": 2,
+  "fail": 2,
+  "unknown": 2221
+ },
+ "stale": 2221,
+ "by_reviewer": {
+  "agent:unknown": 2221,
+  "script:n/a": 421,
+  "agent:pass": 153,
+  "agent:warn": 2,
+  "agent:fail": 2
+ }
+}

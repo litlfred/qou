@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "voice-time-stamped-notes",
+ "family": "one-voice",
+ "commit": "214b700810e12e2ebdbe0b008df554648de0a58c",
+ "counts": {
+  "pass": 3500,
+  "fail": 1
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3500,
+  "script:fail": 1
+ }
+}

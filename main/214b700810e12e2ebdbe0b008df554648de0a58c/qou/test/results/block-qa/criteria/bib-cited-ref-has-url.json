@@ -1,0 +1,14 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "bib-cited-ref-has-url",
+ "family": "other",
+ "commit": "214b700810e12e2ebdbe0b008df554648de0a58c",
+ "counts": {
+  "pass": 1175
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 2326,
+  "script:pass": 1175
+ }
+}

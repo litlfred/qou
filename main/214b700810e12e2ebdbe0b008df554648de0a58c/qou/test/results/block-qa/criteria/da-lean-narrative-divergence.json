@@ -1,0 +1,21 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "da-lean-narrative-divergence",
+ "family": "proof-lean",
+ "commit": "214b700810e12e2ebdbe0b008df554648de0a58c",
+ "counts": {
+  "pass": 127,
+  "warn": 11,
+  "fail": 9,
+  "unknown": 2215
+ },
+ "stale": 2215,
+ "by_reviewer": {
+  "agent:unknown": 2215,
+  "script:n/a": 420,
+  "agent:pass": 127,
+  "agent:n/a": 17,
+  "agent:warn": 11,
+  "agent:fail": 9
+ }
+}

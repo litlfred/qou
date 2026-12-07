@@ -1,0 +1,13 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "clarity-defn-misplaced",
+ "family": "statement",
+ "commit": "214b700810e12e2ebdbe0b008df554648de0a58c",
+ "counts": {
+  "pass": 2
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 2
+ }
+}
