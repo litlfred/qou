@@ -3961,6 +3961,20 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "joyce1998" },
   // ── A2 planar algebras, colour W spider test (issue #12650, 2026-12-07) ──
   { id: "evans-pugh2010a2planar" },
+  // ── Outside citation review of the 2026-12-07 open-questions leads (verified 2026-12-07) ──
+  { id: "kasahara2008-jones-faithfulness" },
+  { id: "meyer1996-q-minkowski-wave" },
+  { id: "bharathram-birman-brendle2026-burau4" },
+  { id: "lohitsiri-tong2020-hypercharge-flt" },
+  { id: "geng-marshak1989" },
+  { id: "minahan-ramond-warner1990" },
+  { id: "etingof-kannan2021-symmetric-tensor-categories" },
+  { id: "candelori2018-chevalley-weil" },
+  { id: "strohmaier-uski2013" },
+  { id: "novichkov-penedo-petcov-titov2019-modular-a5" },
+  { id: "feruglio2017-modular-neutrinos" },
+  { id: "connes-marcolli2004-motivic-galois" },
+  { id: "drinfeld1991-gal-qbar" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
