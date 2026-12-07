@@ -159,7 +159,6 @@ section({
         "computational-horizon",
         "computational-horizon-remark",
         "p-bandwidth-bound",
-        "p-bandwidth-bound-proof",
         "p-bandwidth-interpretation",
         "polynomial-observable-subcategory",
         "polynomial-observable-subcategory-remark",
