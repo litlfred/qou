@@ -20,3 +20,7 @@ Edges only (pair term with weight b_pair − b_like as on main) for A ≤ 12 on 
 - **T1 (comparison):** on the measured β⁻ transitions with A ≤ 12, compare the per-conversion edge step of three arms against the edge share of the need: (a) p_pref placement, (b) S_A average, (c) lift ground-state isospin step. Report mean and rms. Pass for (c) if its rms is below both (a) and (b). The small sample (A ≤ 12) makes this a lead at most.
 
 The lift is a Reading (the strong part is assumed to see isospin pairs through the swap operator); it is not derived here.
+
+## Clarification (before the run)
+
+"Edge share of the need" in T1 is made concrete as follows. Each arm's total step is route C's P2 step (S_A-averaged face, tetra and hinge terms plus the Pauli ladder, as in PR #12867) with only the **edge** term taken from the arm: (a) p_pref edge step, (b) S_A edge step (this is P2 itself), (c) lift edge step. T1 compares rms(need − total step) and the median |ΔQ|/Q over the A ≤ 12 transitions. Eigenvalues are computed in float64 (numpy) on matrices with exact rational entries; E1 and E2 are checked in exact rationals. Float64 is a comparison tool here, and no eigenvalue is reported as exact.
