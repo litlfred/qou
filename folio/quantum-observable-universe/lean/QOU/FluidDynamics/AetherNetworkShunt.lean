@@ -19,7 +19,7 @@ is a field-sum pressure whose sources sit exactly where `deg A ≠ d_X − m²`.
 **Shunt (`shunt_unique`).** If `d_A` is not a zero divisor, the source at `A` vanishes iff
 `m² = d_X − deg A`. One uniform shunt is source-free at every vertex of a given degree `k`, and
 only `m² = d_X − k`. On the fusion graph of `V₁` for `U_q(sl₂)` the bulk degree is `2` and
-`d_X = q + q⁻¹`, so `m² = [2] − 2` (`sl2_shunt`); this is the colour-ladder shunt of
+`d_X = q + q⁻¹`, so `m² = [2] − 2` (`sl2_shunt`, `sl2_halfLine_defect`, `sl2_shunt_unique`); this is the colour-ladder shunt of
 `prop:colour-ladder-massive-kenyon-chain`, now forced rather than read off.
 
 **The vacuum is the only source (`sl2_quantumDim_source`).** On the half-line `V₀ − V₁ − ⋯`
@@ -106,6 +106,27 @@ def halfLineOp (m2 : K) (a : ℕ → K) : ℕ → K
 `d_X − 2 = [2] − 2`; over a ring with `q t = 1` it equals `t (q − 1)²`. -/
 theorem sl2_shunt (q t : K) (hqt : q * t = 1) : (q + t) - 2 = t * (q - 1) ^ 2 := by
   linear_combination (-(q) + 2) * hqt
+
+/-- **Half-line defect law.** On the half-line the fusion rule of `V₁` makes the shunted operator
+act at `V_{n+1}` (degree `2`) by the scalar `2 + m² − [2]`, for every shunt `m²`. -/
+theorem sl2_halfLine_defect (q t m2 : K) (d : ℕ → K)
+    (hrec : ∀ n, d (n + 2) = (q + t) * d (n + 1) - d n) (n : ℕ) :
+    halfLineOp m2 d (n + 1) = (2 + m2 - (q + t)) * d (n + 1) := by
+  simp only [halfLineOp, hrec n]; ring
+
+/-- **The `sl₂` shunt is forced.** If `d_{n+1}` is not a zero divisor, `d` is source-free at
+`V_{n+1}` iff `m² = [2] − 2`. -/
+theorem sl2_shunt_unique (q t m2 : K) (d : ℕ → K)
+    (hrec : ∀ n, d (n + 2) = (q + t) * d (n + 1) - d n) (n : ℕ)
+    (hreg : ∀ x : K, x * d (n + 1) = 0 → x = 0) :
+    halfLineOp m2 d (n + 1) = 0 ↔ m2 = (q + t) - 2 := by
+  rw [sl2_halfLine_defect q t m2 d hrec n]
+  constructor
+  · intro h
+    have := hreg _ h
+    linear_combination this
+  · intro h
+    rw [h]; ring
 
 /-- **The vacuum is the only source.** If `d₀ = 1`, `d₁ = [2]` and `d` obeys the fusion rule
 `d_{n+2} = [2] d_{n+1} − d_n` of `V₁`, then with `m² = [2] − 2` the quantum dimensions are the

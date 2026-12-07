@@ -22,7 +22,8 @@ export default proposition({
         "free shunt of the field-sum quantum pressure (PR #12980) on the fusion-graph network. " +
         "Lean, sorry-free, CommRing: `QOU/FluidDynamics/AetherNetworkShunt.lean` — " +
         "(a) `fieldSum_fusion_defect`; (b) `shunt_unique`, `shunt_not_uniform`; " +
-        "(c) `sl2_shunt`, `sl2_quantumDim_source`; (d) `sl2_vacuum_green`, " +
+        "(c) `sl2_shunt`, `sl2_halfLine_defect`, `sl2_shunt_unique`, `sl2_quantumDim_source`; " +
+        "(d) `sl2_vacuum_green`, " +
         "`sl2_vacuum_green_step`. Axioms: propext, Quot.sound (and Classical.choice for (c), (d)). " +
         "The sl3 wall sources of the closing paragraph are checked symbolically in " +
         "`computations/probes/aether_network_shunt/sl3_sources.py`, not in Lean. " +
