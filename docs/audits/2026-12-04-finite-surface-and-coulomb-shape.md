@@ -425,6 +425,29 @@ gaps are opened by the intruders g9/2, h11/2, i13/2, so their size follows C.
 - Scope (a). Comparison only, nothing fitted, nothing wired, no measured value in any proof. Conditional on
   `CrossingStrandBondRangeHypothesis` and the premises of `RadialSpinOrbitReductionHypothesis`, as D19.
 
+## D21 (2026-12-07): the Thomas-form spin-orbit on the corpus well does not give the 1/2 and does not fix N = 126 (P41 holds; P42–P45 fail)
+
+Preregistered as addendum D21 (commit 950a04c14, pushed before the run); probe `thomas_profile_probe.py`, witness
+`shell-coulomb-attribution-thomas-profile.witness.json`. Literature: the Thomas form V_so ∝ (1/r)V'(r) l·s of a central mean field
+(Bohr–Mottelson vol. 1, ch. 2; relativistic mean field, Sulaksono et al. nucl-th/0502014). Normalisation with no new number:
+V_so = C·ħω·(l·s)·(1/r)V'/(mω²), which equals the constant-C arm exactly for the oscillator; first-order shifts on the radial eigenvectors.
+
+| | N = 20 | 28 | 50 | 82 | 126 | Σ\|G − AME\| (50, 82, 126) |
+|---|---|---|---|---|---|---|
+| AME2020 | 6.38 | 5.11 | 4.49 | 4.47 | 3.63 | 0 |
+| constant C (D19 k = 2, H1) | 22.11 | 12.22 | 3.02 | 4.83 | 8.49 | 6.68 |
+| Thomas form, same C | 22.03 | 12.43 | 3.73 | 5.86 | 9.04 | 7.57 |
+
+Profile ratio ρ = ⟨(1/r)V'⟩/(mω²) of the lowest orbit: 0p at A = 16: **0.78**; 0g at A = 90: 1.07; 0h at A = 132: 1.15; 0i at A = 208: 1.17.
+
+- P41 held (the 50 and 82 gaps stay, 3.73 and 5.86). P42 and P43 failed: N = 126 gets worse (9.04), and the summed deviation grows.
+- **P44 failed: the well shape gives 0.78, not about 1/2, for the light p-orbit.** P45 failed: the heavy intruders see a *stronger*
+  effective coupling than the oscillator (ρ > 1), rising with l, which is the opposite of what N = 126 needs.
+- **Verdict.** The surface-derivative profile of the corpus well is a corpus source for an l- and A-dependent spin-orbit strength, but
+  not for the N43 half: it reduces light-nucleus strength only to 0.78 C and strengthens the heavy intruders. With D20 this closes the
+  two cheap routes to the half (a universal factor; the Thomas profile). Scope (a), comparison only, nothing wired, no measured value in a
+  proof. Conditional on `CrossingStrandBondRangeHypothesis` and the C premise, as D19.
+
 ## Note 2026-12-05: γγ production forces the two-strand bond
 
 D12 takes `p = 2` from production's port-cap rule. `QOU/Nuclear/BondStrandDecay.lean` (sorry-free;
