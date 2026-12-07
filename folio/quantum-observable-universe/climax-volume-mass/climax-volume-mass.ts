@@ -59,6 +59,7 @@ export default chapter({
         "coulomb-strong-ratio-q-rational",
         "coulomb-strong-ratio-q-rational-proof",
         "skein-crossing-asymmetry-prop",
+        "skein-crossing-asymmetry-prop-proof",
         "skein-crossing-asymmetry",
         "skein-bar-antisymmetry",
         "skein-bar-antisymmetry-proof",
@@ -95,6 +96,7 @@ export default chapter({
         "knot-operator-energy-unique",
         "local-shadow-ordering",
         "shadow-price-continuity",
+        "shadow-price-continuity-proof",
         "phase-boundary-variety",
         "confinement-local-constancy",
         "shadow-ordering-compute-shortcut",
@@ -102,7 +104,9 @@ export default chapter({
         // c=1 (muon/knot) and c=3 (proton/Borromean 3-link) exact anchors,
         // and the c=2 prediction proved from them.
         "selection-rule-anchors-c1-c3",
+        "selection-rule-anchors-c1-c3-proof",
         "selection-rule-c2-prediction",
+        "selection-rule-c2-prediction-proof",
       ],
     }),
     section({

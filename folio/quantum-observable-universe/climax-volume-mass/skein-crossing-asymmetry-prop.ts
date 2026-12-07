@@ -8,6 +8,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["def:coulomb-charge"],
+  proofs: ["prf:skein-crossing-asymmetry"],
   authorNotes: [
     {
       kind: "status",
