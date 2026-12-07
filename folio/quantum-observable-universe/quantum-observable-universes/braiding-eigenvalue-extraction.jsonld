@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-su2-emergence"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-braiding-eigenvalue-extraction"
+  ],
   "cites": [
     "references/kassel1995",
     "references/woronowicz1988"

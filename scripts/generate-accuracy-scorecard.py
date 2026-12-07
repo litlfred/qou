@@ -21,6 +21,7 @@ values; `--check` fails when that block drifts.
 from __future__ import annotations
 
 import argparse
+from decimal import Decimal
 from datetime import datetime, timezone
 import hashlib
 import html
@@ -137,10 +138,16 @@ def _target_cell(exp_cell: str) -> str:
     if x == 0:
         return "n/a"
     r = abs(sg / x)
-    if r < mpf("1e-6"):
+    if r < mpf("1e-6") and r * TEN_9 >= mpf("0.005"):
         return f"`{_fmt_fixed(r * TEN_9, 2)} ppb`"
-    if r < mpf("1e-3"):
+    if mpf("1e-6") <= r < mpf("1e-3"):
         return f"`{_fmt_fixed(r * TEN_6, 1)} ppm`"
+    if r < mpf("1e-3"):
+        sci = _fmt_sci(r * HUNDRED, 3)
+        if "e" not in sci:
+            return f"`{sci} %`"
+        mant, exp = sci.split("e")
+        return f"`{mant} × 10{str(int(exp)).translate(_SUP)} %`"
     return f"`{_fmt_fixed(r * HUNDRED, 2)}%`"
 
 
@@ -149,27 +156,17 @@ def _split_dc(hdr: list[str], cells: list[str], n: int) -> list[str]:
     ri = next(k for k, h in enumerate(hdr) if "Relative Error" in h)
     si = next(k for k, h in enumerate(hdr) if h.startswith("Status"))
     if n == 0:
-        return cells[:ri] + ["Derived error (main theorem linked)", "Conditional error (conjecture linked; best or default, others linked)"] + cells[ri + 1:]
+        return cells[:ri] + ["Relative error"] + cells[ri + 1:]
     if n == 1:
-        return cells[:ri] + ["---:", "---:"] + cells[ri + 1:]
+        return cells[:ri] + ["---:"] + cells[ri + 1:]
     rel, stc = cells[ri], cells[si]
     m = re.search(r"\*\*\[(\w+)\]", stc)
     word = m.group(1) if m else "Unclassified"
-    conj = re.findall(r"\[`conj:[^`]*`\]\([^)]*\)", stc)
-    thm = re.search(r"\[main theorem or derivation\]\([^)]*\)", stc)
-    d, c = "—", "—"
-    if word == "Derived":
-        d = rel + (" " + thm.group(0) if thm else " (no theorem link recorded)")
-    elif word == "Conditional":
-        c = rel + (" on " + ", ".join(conj) if conj else " (no paper conjecture link recorded)")
-    elif word == "Calibration":
-        d, c = "input", "input"
-    else:
-        c = f"{rel} ({word})"
+    c = "input" if word == "Calibration" else rel
     for lab, key in _NEUTRON_ROWS:
         if cells[0].startswith(lab) and key in _NEUTRON_BEST:
-            c = _NEUTRON_BEST[key] + f"; scored {rel}"
-    return cells[:ri] + [d, c] + cells[ri + 1:]
+            c = f"{rel} (scored); best: " + _NEUTRON_BEST[key]
+    return cells[:ri] + [c] + cells[ri + 1:]
 
 
 def _add_target_columns(text: str) -> str:
@@ -216,6 +213,220 @@ def _add_target_columns(text: str) -> str:
         out.append(ln)
         i += 1
     return "\n".join(out)
+
+
+# ── Readability pass (owner, 2026-12-07: one unit on every table, percent with a power of ten;
+#    no ppQ column; pull only where sigma_exp is recorded; short status cell with notes) ────────
+_SUP = str.maketrans("0123456789-+", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺")
+_UNIT_RE = re.compile(r"([+\-−]?)(\d+(?:\.\d+)?)\s?(ppb|ppm|%)(?![\w])")
+_UNIT_SCALE = {"ppb": Decimal("1e-7"), "ppm": Decimal("1e-4"), "%": Decimal(1)}
+
+
+def _pct_token(sign: str, num: str, unit: str) -> str:
+    """'-0.365','ppb' -> '-3.65 × 10⁻⁸ %'. Exact decimal shift: no digit is added or lost."""
+    d = Decimal(num) * _UNIT_SCALE[unit]
+    sg = "-" if sign in ("-", "−") else ("+" if sign == "+" else "")
+    if d == 0:
+        return f"{sg}0 %"
+    if d >= Decimal("0.1"):
+        return f"{sg}{format(d.normalize() if unit != '%' else Decimal(num), 'f')} %"
+    mant, exp = format(d, "e").split("e")
+    return f"{sg}{mant} × 10{str(int(exp)).translate(_SUP)} %"
+
+
+def _to_percent(cell: str) -> str:
+    """Rewrite every ppb / ppm / % number inside the backtick spans of one table cell."""
+    def span(m: re.Match[str]) -> str:
+        inner = m.group(1)
+        if "ppQ" in inner or "/" in inner.replace("% /", "%,"):
+            pass
+        return "`" + _UNIT_RE.sub(lambda u: _pct_token(*u.groups()), inner) + "`"
+    cell = re.sub(r"\s*\(`[^`]*ppQ`\)", "", cell)
+    cell = re.sub(r"`[^`]*ppQ`,\s*|,\s*`[^`]*ppQ`", "", cell)
+    return re.sub(r"`([^`]*)`", span, cell)
+
+
+def _short_status(cell: str) -> tuple[str, str]:
+    """Status cell -> (status word with its links, the remark for the note). The remark keeps the full text."""
+    m = re.match(r"\s*(\*\*\[\w+\]\([^)]*\)\*\*)", cell)
+    if not m:
+        return cell, ""
+    links = re.findall(r"\[`conj:[^`]*`\]\([^)]*\)|\[main theorem or derivation\]\([^)]*\)", cell)
+    seen: list[str] = []
+    for l in links:
+        if l not in seen:
+            seen.append(l)
+    short = m.group(1) + ((" on " + ", ".join(seen)) if seen else "")
+    rest = cell[m.end():].strip()
+    rest = re.sub(r"^(?:on|via)\s+(?:\[[^\]]*\]\([^)]*\)(?:,\s*|\s+and\s+)?)+[:;]?\s*", "", rest)
+    return short, rest
+
+
+def _readable(text: str) -> str:
+    lines = text.split("\n")
+    out: list[str] = []
+    zone = False
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith("## "):
+            zone = ln.startswith("## 2.") or ln.startswith("## 3.")
+        is_table = (zone and ln.startswith("|") and i + 1 < len(lines)
+                    and re.match(r"^\|[-:| ]+\|$", lines[i + 1]) is not None)
+        if not is_table:
+            out.append(ln)
+            i += 1
+            continue
+        j = i
+        block = []
+        while j < len(lines) and lines[j].startswith("|"):
+            block.append(_split_md_row(lines[j]))
+            j += 1
+        hdr = block[0]
+        drop = {k for k, h in enumerate(hdr) if "ppQ" in h}
+        unit_cols = {k: u for k, h in enumerate(hdr) for u in ("ppb", "ppm") if f"(`{u}`)" in h}
+        pull = next((k for k, h in enumerate(hdr) if h.startswith("Pull")), None)
+        tgt = next((k for k, h in enumerate(hdr) if h.startswith("Measurement uncertainty") or h.startswith("Target error")), None)
+        st = next((k for k, h in enumerate(hdr) if h.startswith("Status")), None)
+        notes: list[str] = []
+        esc = lambda c: c.replace("|", "\\|")
+        for n, cells in enumerate(block):
+            if n == 0:
+                cells = [c.replace("(`ppb`)", "(`%`)").replace("(`ppm`)", "(`%`)") for c in cells]
+                cells = ["Pull (σ_exp)" if k == pull else
+                         ("Measurement uncertainty σ_exp/measured" if k == tgt else c) for k, c in enumerate(cells)]
+            elif n >= 2:
+                extra = []
+                if pull is not None and pull < len(cells):
+                    pc = cells[pull]
+                    no_sigma = tgt is not None and tgt < len(cells) and cells[tgt].startswith("n/a")
+                    if no_sigma or "σ" not in pc:
+                        if pc not in ("—", "", "n/a"):
+                            extra.append(f"Spread or comparison: {pc}.")
+                        cells[pull] = "—"
+                cells = [_to_percent(c) if k != 0 else c for k, c in enumerate(cells)]
+                for k, u in unit_cols.items():
+                    if k < len(cells):
+                        cells[k] = re.sub(r"(?<![\w.])([+\-−]?)(\d+(?:\.\d+)?)(?![\w.%])",
+                                          lambda x: _pct_token(x.group(1), x.group(2), u), cells[k])
+                if st is not None and st < len(cells):
+                    short, rest = _short_status(cells[st])
+                    rest = rest.lstrip(":;, ").strip()
+                    if rest and extra and not rest.endswith((".", "!", ")")):
+                        rest += "."
+                    rest = " ".join([rest] + [_to_percent(e) for e in extra]).strip()
+                    if rest:
+                        notes.append(rest)
+                        short += f" [{len(notes)}]"
+                    cells[st] = short
+                elif extra:
+                    notes.append(" ".join(_to_percent(e) for e in extra))
+                    cells[0] += f" [{len(notes)}]"
+            cells = [c for k, c in enumerate(cells) if k not in drop]
+            if n == 1:
+                out.append("|" + "|".join(cells) + "|")
+            else:
+                out.append("| " + " | ".join(esc(c) for c in cells) + " |")
+        if notes:
+            out.append("")
+            out.append("*Notes to the table.*")
+            out.append("")
+            for k, t in enumerate(notes, 1):
+                out.append(f"[{k}] {t}  ")
+        i = j
+    return "\n".join(out)
+
+
+def _tables_by_heading(text: str) -> dict[str, tuple[list[str], list[list[str]]]]:
+    """'Table 3.1a' -> (header cells, data rows) for every '#### Table …' table of the rendered page."""
+    out: dict[str, tuple[list[str], list[list[str]]]] = {}
+    cur = None
+    lines = text.split("\n")
+    for i, ln in enumerate(lines):
+        if ln.startswith("#### Table "):
+            cur = ln[5:].split(":")[0].strip()
+        elif ln.startswith("## ") or ln.startswith("### "):
+            cur = None
+        elif cur and ln.startswith("|") and cur not in out and i + 1 < len(lines) and re.match(r"^\|[-:| ]+\|$", lines[i + 1]):
+            rows = []
+            j = i + 2
+            while j < len(lines) and lines[j].startswith("|"):
+                rows.append(_split_md_row(lines[j])); j += 1
+            out[cur] = (_split_md_row(ln), rows)
+    return out
+
+
+def _col(hdr: list[str], *starts: str) -> int | None:
+    return next((k for k, h in enumerate(hdr) if any(h.startswith(s) for s in starts)), None)
+
+
+def _within(pull_cell: str, rel_cell: str) -> str:
+    m = re.search(r"([+\-−]?\d+(?:\.\d+)?)σ", pull_cell)
+    if not m:
+        return "exact" if rel_cell.strip("` ") in ("0", "0 %") or "exact" in rel_cell else "no σ recorded"
+    p = abs(Decimal(m.group(1).replace("−", "-")))
+    v = m.group(1)
+    if p <= 1:
+        return f"**yes**, within 1σ ({v}σ)"
+    if p <= 3:
+        return f"within 3σ ({v}σ)"
+    return f"no ({v}σ)"
+
+
+_KEY_ROWS = [  # (table, first-cell prefix, label)
+    ("Table 3.1a", "Muon $m_\\mu$", "Muon mass"),
+    ("Table 3.1a", "Tau/electron", "Tau-to-electron mass ratio"),
+    ("Table 3.1a", "Meson ratio", "Kaon-to-pion mass ratio (hadrons)"),
+    ("Table 3.1a", "Charged kaon", "Charged kaon mass (hadrons)"),
+    ("Table 3.1a", "Neutron $m_n$", "Neutron mass"),
+    ("Table 3.1a", "Nucleon split", "Neutron − proton mass difference"),
+    ("Table 3.4a", "Free neutron $n \\to p", "Neutron β-decay energy Q_β"),
+    ("Table 3.3a", "Electric charge", "Electric charge of p and n"),
+    ("Table 3.3a", "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ (2-loop", "Fine-structure constant 1/α (Form C)"),
+    ("Table 3.3a", "Watson–FCC Thomson–blob ${}^3\\mathrm{He}", "³He − ³H Coulomb energy"),
+]
+_KEY_AGG = [  # (table, first-cell prefix, label, error column start, status fallback)
+    ("Table 3.1b", "**All Measured", "Nuclear rest masses, 2542 nuclei (median)", "Median", "§2d"),
+    ("Table 3.2b", "**All Measured", "Nuclear binding energy, 2542 nuclei (median)", "Median", "§2d"),
+    ("Table 3.4b", "**3D $q$-Tetrahedral, production binding", "β⁻-decay energy, 1009 nuclei (median)", "Median", ""),
+    ("Table 3.5b", "**3D $q$-Tetrahedral Simplicial, smooth", "α-decay energy, 1051 nuclei (median)", "Relative", ""),
+]
+_D2 = "[§2d](#2d-mass-and-binding-rows-every-conditional-under-them)"
+
+
+def _key_table(text: str) -> str:
+    """The key table up front (owner, 2026-12-07): one line per headline observable, read off the
+    rendered §3 tables so it can never quote a number they do not."""
+    t = _tables_by_heading(text)
+    rows = ["| Observable | Predicted | Measured | Measurement uncertainty σ_exp/measured | Our relative error | Within the measurement error? | Status |",
+            "|---|---:|---:|---:|---:|---|---|"]
+    for tab, pre, lab in _KEY_ROWS:
+        if tab not in t:
+            continue
+        hdr, body = t[tab]
+        r = next((x for x in body if x[0].startswith(pre)), None)
+        if r is None:
+            continue
+        g = lambda *s: (r[k] if (k := _col(hdr, *s)) is not None and k < len(r) else "—")
+        rel, pull = g("Relative error"), g("Pull")
+        st = re.sub(r"\s*\[\d+\]$", "", g("Status"))
+        cells = [lab, g('Predicted'), g('Experimental'), g('Measurement uncertainty'), rel, _within(pull, rel), st]
+        rows.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
+    for tab, pre, lab, errc, fb in _KEY_AGG:
+        if tab not in t:
+            continue
+        hdr, body = t[tab]
+        r = next((x for x in body if x[0].startswith(pre)), None)
+        if r is None:
+            continue
+        k = _col(hdr, errc)
+        err = r[k] if k is not None else "—"
+        w = _col(hdr, "Within")
+        within = (f"no: {r[w].split('/')[0].strip(' `')} of {r[1].strip('`')} within 1σ" if w is not None else "no σ comparison (spread far above AME uncertainty)")
+        last = r[-1]
+        st = re.sub(r"\s*\[\d+\]$", "", last) if last.startswith("**[") else f"**Conditional**, see {_D2}"
+        rows.append(f"| {lab} | — | AME2020 | — | {err} | {within} | {st} |")
+    return "\n".join(rows)
 
 
 def _m(val: Any) -> mpf:
@@ -2530,7 +2741,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(_mean(all_m_rels) * HUNDRED, 3)}%` | `{_fmt_fixed(_median(all_m_rels) * HUNDRED, 3)}%` | "
             f"`{_fmt_ppq(_median(all_m_rels))}` | `{nuc_m_1s} / {len(nuclide_records)}` | `{nuc_m_3s} / {len(nuclide_records)}` | "
             f"**`~{_fmt_fixed((1 - _mean(all_m_rels)) * HUNDRED, 2)}%` rest-mass accuracy** (binding error dominates since the corpus-Coulomb switch, 2026-12-04; `{_fmt_fixed(_mn_sc_rel * 1000000, 0, signed=True)} ppm` scored constituent $m_n$) | "
-            f"**Not at `1 ppQ`** (`~{_fmt_ppq(_median(all_m_rels))} ppQ`) | {_status('nuclear_rest_mass_3d')} (no fitted parameter, conditional on 3-strand port cap & linear spectral measure) |"
+            f"**Not at `1 ppQ`** (`~{_fmt_ppq(_median(all_m_rels))} ppQ`) | {_status('nuclear_rest_mass_3d')} (no fitted parameter, conditional on 3-strand port cap, linear spectral measure & strong charge symmetry for Z > N) |"
         ),
         (
             f"| **2. Binding Energy** ($A \\ge 2$, 3D $q$-Tetrahedral) | Production 3D FCC $q$-tetrahedral + TV hinge simplicial network (Table 3.2b–c) | "
@@ -2539,7 +2750,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**`{_fmt_fixed(_median(all_b_rels) * HUNDRED, 2)}%`** (mass table `B_pred_MeV`; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['median_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` 3D $\\beta$-gap, Table 3.2c) | `{_fmt_ppq(_median(all_b_rels))}` | "
             f"`{nuc_b_1s} / {len(nuclide_records)}` | `{nuc_b_3s} / {len(nuclide_records)}` | "
             f"**`{nuc_b_w10}/{len(nuclide_records)}` (`{_fmt_fixed(mpf(nuc_b_w10) / len(nuclide_records) * HUNDRED, 1)}%`) $\\le 10\\%$** ({_bsigned_examples}); $A \\le 4$ variants in Table 3.2a | "
-            f"**Not at `1 ppQ`** | {_status('tetrahedral_3d_simplicial')} (no fitted parameter, conditional on 3-strand port cap & linear spectral measure); shell closures open |"
+            f"**Not at `1 ppQ`** | {_status('tetrahedral_3d_simplicial')} (no fitted parameter, conditional on 3-strand port cap, linear spectral measure & strong charge symmetry for Z > N); shell closures open |"
         ),
         (
             f"| **3. Charge, $\\alpha_{{\\mathrm{{EM}}}}$, $R_\\infty$ & Geometry** | $Q$, $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Form B/C & Seifert), $R_\\infty h c$, Coulomb (`8`), VSEPR (`7`) | `22` | "
@@ -2779,6 +2990,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         rendered = rendered.replace("{{" + key + "}}", val)
 
     rendered = _add_target_columns(rendered)
+    rendered = _readable(rendered)
+    rendered = rendered.replace("{{KEY_TABLE}}", _key_table(rendered))
 
     unreplaced = re.findall(r"\{\{[A-Z0-9_]+\}\}", rendered)
     if unreplaced:

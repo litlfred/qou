@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:grothendieck-period-proton-pin-bridge",
   title:
-    "Unconditional proton-anchor transcendence equivalence and conditional " +
+    "Unconditional transcendence transfer through a rational volume relation and conditional " +
     "Grothendieck period independence across the Kummer–Bloch tuple",
   tags: [
     "transcendental-accounting",
