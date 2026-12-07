@@ -1,0 +1,38 @@
+Kapitel II.
+Einführung von (x + iy).
+
+& 1. Erster Ansatz und Uebersicht der Entwickelungen
+dieses Kapitels.
+
+Das entscheidende Moment für den Fortgang unserer Gedanken- '
+entwickelung ist jetzt dieses, dass wir dieselbe Kugel, welche wir
+vorhin den Gruppen von Drehungen ete. unterwarfen nnd auf der wir
+die zugehörigen Punktgruppen und Fundamentalbereiche studirten,
+nunmehr als Trägerin der Werthe einer complexen Variabelen z=(x-+iy)
+betrachten. Diese von Riemann herrührende Vorstellungsweise, welche
+zuerst von Hrn. O. Neumann in seinen „Vorlesungen über Riemann’s Theorie
+der Abel’schen Integrale“ ausführlich dargelegt wurde*), ist heutzutage
+bekannt genug, so dass ich unmittelbar von ihr Gebrauch machen
+kann; übrigens sind die im folgenden Paragraphen mitgetheilten Formeln
+an sich hinreichend, um in die Theorie einzuführen.
+
+Auf Grund der somit eingeführten Repräsentation erscheint das
+einzelne bisher von uns betrachtete Punktsystem durch eine algebraische
+Gleichung f(z) = 0 definirt, wobei der Grad von f mit der Zahl der
+Punkte übereinstimmt, sofern nicht etwa einer dieser Punkte in z= oo
+hineinrückt, was sich in bekannter Weise durch Erniedrigung des
+Grades um eine Einheit kund gibt. Wir fragen, welche Eigenschaften
+diese Gleichungen dem Umstande entsprechend besitzen, dass die durch
+sie repräsentirten Punktgruppen bei gewissen Drehungen der Kugel,
+oder auch bei gewissen Spiegelungen etc., in sich übergehen.
+
+In dieser Beziehung haben wir zunächst das fundamentale Theorem,
+welches ich sogleich eingehender begründen und präeisiren werde,
+
+*) Leipzig, 1865. — Man vgl. wegen der allgemeinen Auffassung Riemann’s
+meine Schrift: Ueber Riemann’s Theorie der algebraischen Fumctionen und ihrer
+Integrale (Leipzig, 1882), vgl. andererseits, was den Zusammenhang dieser Ein-
+führung von (© + iy) mit der projectiven Auffassung der Flächen zweiten Grades
+angeht, meine noch öfter zu nennende Arbeit „Ueber binäre Formen. mit linearen
+Transformationen in sich selbst“ im 9. Bande der Mathem. Annalen (1875), ins-
+besondere pag. 189 daselbst.

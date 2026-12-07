@@ -1,0 +1,50 @@
+UI, 5. Die allgemeinen Gleichungen fünften Grades. 249
+
+Im ersteren Falle machen wir unmittelbar von der Formel (7)
+Gebrauch, die ich noch einmal hersetze, indem ich jetzt die damals
+bei 9, 9, r, s gebrauchten Accente weglasse:
+
+(22) pw +++ sn — 4 zu).
+
+Hier sind die p, q, ?, s rationale Funetionen der a, b, c, d, der Quadrat-
+wurzel aus der zugehörigen Discriminante und der accessorischen
+Quadratwurzel YA.
+
+Im zweiten Falle drücken wir zunächst, wie wir dies in $ 12 des
+vorigen Kapitels ausführten, die A,, A,, A, selbst durch die Wurzel
+A der Ikosaedergleichung aus. Wir nehmen dann ferner die niedrig-
+sten fünfwerthigen ganzen Functionen der A zu Hülfe. Nach $ 5 des
+vorigen Kapitels sind dies:
+
+0,
+
+Hier ist wieder 20 = 26’ = 260’ = 0, dagegen &0? von Null ver-
+schieden, so dass wir, zur Darstellung der x,, statt des einzelnen 6,?
+
+die Combination (2 — + ze) einführen wollen. Wir haben dann
+wieder Formeln folgender Art:
+
+1
+
+a) rt ln),
+
+wo p', q’, r', s’ rationale Functionen der a, b, c, d ünd der Quadrat-
+wurzel aus der Diseriminante sind, die accessorische Irrationalität
+YA aber nicht mehr enthalten.
+
+Im dritten Falle endlich denken wir uns aus der Wurzel A der Iko-
+saedergleichung zunächst wieder die A,, A,, A, berechnet, suchen dann
+aber nicht die x, direct, sondern vorab die zugehörigen Ay, Ay’, Ay
+(19). Wir erreichen dies, nach Analogie von Rechnungen, die wir
+früher. ausführten, indem wir die soeben genannten, "von den A und A’
+abhängenden Formen F,, F,, F, als Functionen der a, b, c, d und der
+Quadratwurzel aus der Discriminante darstellen und aus den so ent-
+stehenden Gleichungen die A,, A,, A, als linear vorkommende Unbe-
+kannte bestimmen. Ist dies geschehen, so suchen wir möglichst
+einfache Functionen der A, A’, die fünfwerthig und dabei in den .
+A, A’ symmetrisch sind. Wir finden eine erste derartige Function,
+wenn wir das y, von II, 3:
+
+ya — EA + 8" Ay HE" Ayt
+
+quadriren und dem in $ 2 des vorigen Kapitels etc. fortwährend

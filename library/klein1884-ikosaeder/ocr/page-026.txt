@@ -1,0 +1,50 @@
+und die Gruppentheorie. 17
+
+Behufs Untersuchung der Ikosaedergruppe denken wir uns auf
+unserer Kugelfläche zu den 12 Ikosaedereckpunkten, wie wir schon
+sagten, die 20 Eckpunkte des zugehörigen Pentagondodekaeders (die
+den Mittelpunkten der Seitenflächen des Ikosaeders entsprechen) hinzu-
+construirt, übrigens aber auch die 30 Punkte, welche, auf der Kugel,
+den Kantenhalbirungspunkten des Ikosaeders correspondiren. Die 12
+Ikosaedereckpunkte vertheilen sich paarweise auf 6 Durchmesser, welche
+wir kurz als Diagonalen des Ikosaeders bezeichnen wollen. Ebenso
+reden wir, den 20 Eckpunkten des Pentagondodekaeders entsprechend,
+von 10 Diagonalen des Pentagondodekaeders und endlich von 15, die
+Kantenhalbirungspunkte zu je zwei enthaltenden Querlinien.
+
+Wir überzeugen uns zunächst, dass die Gesammtzahl der Ikosaeder-
+drehungen 60 beträgt. In der That bleibt jeder der 12, offenbar unter
+sich gleichberechtigten, Ikosaedereckpunkte im Ganzen bei 5 Drehungen
+ungeändert. Wir haben damit zugleich (indem wir die identische
+Drehung natürlich jeweils bei Seite lassen), jeder der 6 Ikosaeder-
+diagonalen entsprechend, 4 Drehungen von der Periode 5, überhaupt
+also 24 derartige Drehungen. In demselben Sinne liefern die 10 Dia-
+gonalen des Petagondodekaeders 10-.2=20 Drehungen von der Periode 3
+und die 15 Querlinien 15 Drehungen von der Periode 2, womit, wenn
+wir noch die Identität zuzählen, die Gesammtheit der 60 Drehungen
+erschöpft ist:
+
+24 +20 +#+15+1=60.
+
+Von den hiermit aufgezählten Drehungen erweisen sich die 15 der
+Periode 2, und ebenso die 20 von der Periode 3, beziehungsweise als
+gleichberechtigt; denn die 15 Querlinien und die 10 Diagonalen des
+Pentagondodekaeders sind es, und, ob wir um eine dieser Diagonalen
+
+durch _. oder - drehen, kommt insofern für die Gesatnmtgruppe
+
+auf dasselbe hinaus, als ihre beiden Endpunkte wiederum gleich-
+berechtigt sind. Auf Grund derselben Ueberlegungen trennen sich die
+Drehungen von der Periode 5 in zwei Kategorien von je 12 gleich-
+berechtigten. Die erste Kategorie umfasst alle Rotationen, welche um
+
+eine der Ikosaederdiagonalen durch einen Winkel gleich + _ drehen,
+die andere diejenigen, deren Drehwinkel + -. beträgt.
+
+Mit diesen Angaben haben wir zugleich die cyclischen Untergruppen
+bestimmt, die in der Ikosaedergruppe enthalten sind. Es giebt, wie
+man sieht, 15 derartige Gruppen n = 2, 10 Gruppen n = 3, 6 Gruppen
+n =; eyclische Gruppen desselben n sind immer gleichberechtigt.
+
+Diese Angaben genügen bereits, um die Einfachheit der Tkosaeder-
+Klein, Gleichungen 5. Grades. 2

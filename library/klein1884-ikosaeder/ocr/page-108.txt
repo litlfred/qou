@@ -1,0 +1,49 @@
+unserer Fundamentalaufgaben. 99
+
+bleibende Tetraederform ist also eine beliebige (in den z,, 2, homogene)
+ganze Function von t, W und f.
+
+Sei @ eine solche Form. Indem wir annehmen, dass dieselbe
+nicht zugleich bei den Ikosaedersubstitutionen ungeändert bleibt, er-
+halten wir aus ihr eben vermöge der Ikosaedersubstitutionen 5 ver-
+schiedene Formen, die wir mit G@,, @,, ...G@, bezeichnen wollen.
+Wir bilden uns das Product:
+
+Il«-.
+
+Hier sind die Coeffieienten der verschiedenen Potenzen von @ syın-
+metrische Functionen der @,, d. h. Ikosaederformen. Daher wird G
+einer Gleichung fünften Grades genügen:
+
+(16) @+aat+b@® +ce®+dG+te=0,
+
+in welcher die Coefficienten a, b,.... ganze Functionen der f, H, T
+sind. Es gelingt sofort, diese Coeffieienten zu berechnen. Denn da wir
+den Grad der @, in den z,, 2, kennen, so wissen wir von vorneherein,
+dass sich a,b, c,... nur aus bestimmten Combinationen der f, I, Tin
+endlicher Zahl linear zusammensetzen können, und es bedarf dann, um die
+noch unbekannten numerischen Coeffieienten zu bestimmen, nur.noch des
+Vergleichs weniger Glieder in den explieiten Formeln für f, I/, T und @.
+
+Um jetzt die Gleichung (16) in eine Resolvente der Ikosaeder-
+gleichung zu verwandeln, werden wir G mit solchen Potenzen von
+f, H, T multiplieiren, beziehungsweise. dividiren, dass eine rationale
+Fuuetion nullten Grades von 2,, 2,, d. h. eine rationale Function von 2
+resultirt. Wir haben dann einfach diese Function in (16) statt @ als
+Unbekannte einzuführen, worauf sich die Coeffieienten a,b, c... von
+selbst in rationale Funetionen von Z verwandeln werden.
+
+So viel über die invariantentheoretische Methode*). Um dieselbe
+durchzuführen, berechne ich in $ 10 zunächst die explieiten Werthe
+von t und W. Sodann gebe ich in $ 11, 12 die fertigen Gleichungen,
+von denen einerseits i, andererseits eine beliebige lineare Gombination
+von W und tW abhängt, Gleichungen, die sich dann sofort in Re-
+solventen der Ikosaedergleichung umsetzen lassen. Die erstere dieser
+Gleichungen ist zumal auch dadurch bemerkenswerth, dass sie (bei
+freilich ganz anderem Ansatze) schon in den anfänglichen Unter-
+suchungen Brioschi’s über die Auflösung der Gleichungen fünften
+Grades aufgetreten ist**), wie wir später noch ausführlich zu besprechen
+
+*) Ich gab dieselbe in der hier benutzten Form zuerst in Bd. XII der Mathem.
+Annalen (1877), pag. 517 ff. daselbst.
+**) Siehe Annali di Matematica, ser. 1, t. I (1858).

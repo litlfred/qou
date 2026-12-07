@@ -1,0 +1,49 @@
+32 1, 2. Einführung von & + iy.
+
+$ 2. Ueber diejenigen linearen Transformationen von (2 + iy), welche
+den Drehungen um den Kugelmittelpunkt entsprechen.
+
+Sei die Gleichung unserer Kugel bezogen auf ein rechtwinkliges
+centrales Coordinatensystem:
+
+(6) a a a
+
+Wir führen dann die complexe Grösse 2=x-t iy etwa in der
+Weise ein, dass wir (= + iy) zunächst in gewöhnlicher Weise in der
+&n-Ebene (der Aequatorebene) deuten und diese Ebene sodann durch
+stereographische Projection vom Pole &=0,9=0, $=1 aus mit
+
+der Oberfläche der Kugel in ein-eindeutige Beziehung setzen. Man ge-
+winnt so die Formeln:
+
+(6) = .n vo, aty-itR,
+oder auch:
+
+22 2Y te ty
+()) = Ipargp I Tgaag I Iitary
+
+Da wir vor allen Dingen jene linearen Substitutionen von 2 be-
+stimmen wollen, welche den Drehungen der Kugel entsprechen, so
+interessiren uns die diametralen Punkte der Kugel als solche (insofern
+von ihnen immer ein Paar bei jeder Drehung festbleibt). Um bezüg-
+lich derselben einen vorläufigen Satz abzuleiten, substituiren wir in
+(6) statt &, n, & deren negative Werthe. Dann kommt für den diame-
+tralen Punkt:
+
+Kay nit,
+und also durch Multiplication mit dem Werthe 6) von @ + iy), mit
+Rücksicht auf (5): j
+
+& ery@zi)=-—L
+oder auch, indem wir (=’-+ iy) = res setzen:
+(9) a +iy — + eat).
+
+Diametrale Punkte erhalten also Argumente, deren absolitte Beträge reciprok
+sind, während die Amplituden um m differiren.
+
+Wir betrachten nun zunächst den Fall, dass um die Axe 0—
+(welche senkrecht zur Aequatorebene steht) durch einen. Winkel « «
+gedreht wird, und zwar mag diese Drehung, weun man von aussen
+auf den Punkt oo (den wir uns oberhalb der Aequatorebene ge-
+legen denken) hinabblickt, entgegen dem Drehsinne des Uhrzeigers
+stattfinden. Ein Punkt, der ursprünglich das Argument # hatte, wird

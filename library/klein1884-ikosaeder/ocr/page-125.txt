@@ -1,0 +1,51 @@
+116 1,5. Allgemeine Theoreme und Gesichtspunkte.
+
+der allgemeine Ansatz von Hrn. C. Jordan*), vermöge dessen Letzterer
+in der Lage ist, auch bei grösserer Variablenzahl die entsprechende
+Fragestellung zu erledigen. Ich werde hier eine functionentheoretische
+Betrachtungsweise benutzen, welche ich bereits bei Gelegenheit an-
+deutete**). Dieselbe geht darauf aus, sofort die Gleichungen in Be-
+tracht zu ziehen, deren Wurzeln durch die Substitutionen der Gruppe
+in einander transformirt werden, — worauf sich mit leichter Mühe
+zeigen lässt, dass diese Gleichungen im Wesentlichen auf die bisher
+untersuchten Fundamentalgleichungen zurückkommen. Der Gedanken-
+gang, den Hr. Halphen neuerdings zu gleichem Zwecke eingeschlagen
+hat***), ist von dem hier gegebenen nicht wesentlich verschieden.
+Uebrigens ist eine Bestimmung aller endlichen Gruppen linearer Sub-
+stitutionen einer Veränderlichen implieite auch in den Untersuchungen
+von Hrn. Fuchs über algebraisch integrirbare lineare Differential-
+gleichungen zweiter Ordnung enthalten}), Untersuchungen, die wir
+schon mehrfach in Kap. II und III eitirten, und auf welche wir im
+folgenden Paragraphen wieder Bezug nehmen werden. Man kann sagen,
+dass diese Arbeiten von Hrn. Fuchs sich dadurch von den meinigen
+unterscheiden, dass er gleich anfangs den formentheoretischen Stand-
+punkt hervorkehrt, während ich mit functionentheoretischen Betrach-
+tungen beginne.
+Es seien
+HERUM ud... dn-ı(®)
+
+die N linearen Functionen, welche, gleich x’ gesetzt, eine endliche
+Gruppe von N linearen Substitutionen der Variabelen & vorstellen.
+Es seien ferner a, b irgend zwei Grössen, in der Art ausgewählt, dass
+keiner der Ausdrücke % (a) gleich b, oder, was dasselbe ist, keiner
+der Ausdrücke »(b) gleich « ist. Wir bilden uns dann die Gleichung:
+MAMA. ne
+
+BI-HHI—-D....-- Yr-ı@W—b)
+So haben wir offenbar eine Gleichung N" Grades, welche bei den
+N Substitutionen unserer Gruppe ungeändert bleibt, und deren N, einem
+beliebigen Werth von X entsprechende Wurzeln daher jedesmal aus
+einer derselben durch unsere N Substitutionen hervorgehen. In der
+
+=X.
+
+*) Memoire sur les equations differentielles lindaires & integrale algebrique,
+Borchardt’s Journal Bd. 84 (1878), sowie: Sur la determination des groupes d’ördre
+fini contenus dans le groupe lindaire, Atti della Reale Accademia di Napoli (1880).
+
+**) Math. Annalen Bd. 14, pag. 149—150 (1878).
+‚***) Siehe das Citat auf p. 114.
+
+}) Göttinger Nachrichten vom August 1875, Borchardt’s Journal Band 81, 85
+
+(1875, 77).

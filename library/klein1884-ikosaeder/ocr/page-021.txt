@@ -1,0 +1,50 @@
+12 I, 1. Die regulären Körper
+
+auf zwei Arten gleichberechtigter Linien vertheilen. Hierüber hinaus
+bringen wir in beiden Fällen ein allgemeines Princip zur Verwendung,
+das wir dahin aussprechen können, dass wir sagen: Solche zwei Ope-
+rationen sind. jedesmal ‚gleichberechtigt, welche resp. zwei gleichberechtigte
+Gebilde in analoger Weise in sich selbst überführen. Ich unterlasse es,
+des Längeren beim Beweise dieses Prineips zu verweilen.
+
+Sollen wir endlich eine Zerlegung der Diedergruppe angeben, so
+ist eine solche in dem früher Gesagten bereits implieite enthalten. Als
+umfassendste und zugleich ausgezeichnete Untergruppe wählen wir die
+Gruppe der #» Drehungen um die Hauptaxe. Diese selbst aber be-
+handeln wir weiter nach den Angaben des vorigen Paragraphen.
+
+Wir definiren noch eine Gruppe von Buchstabenvertauschungen,
+die-mit der Diedergruppe holoedrisch isomorph ist. Zu dem Zwecke
+wollen wir jetzt die n Eckpunkte des Dieders in ihrer natürlichen
+Reihenfolge mit
+
+bezeichnen. So haben wir zunächst, wie im vorigen Paragraphen, den
+n Drehungen um die Hauptaxe entsprechend, diejenigen eyclischen Ver-
+tauschungen der a,, welche bez. a, durch a, +, ersetzen (die Indices
+modulo n» genommen). Wir finden ferner, dass bei der Umklappung
+um diejenige Nebenaxe, welche durch den Punkt a, hindurchläuft,
+a, durch u,_, ersetzt wird. Aus beiden Operationen zusammen er-
+wächst die metacyclische Gruppe*),. welche durch folgende Trans-
+formation der Indices vorgestellt wird:
+
+v=-+v+ k (mod.n),
+und diese also ist mit unserer Diedergruppe holoedrisch isomorph, oder,
+was dasselbe ist, in abstractem Sinne identisch.
+
+$ 5. Die Vierergruppe.
+
+Die Erläuterungen des vorigen Paragraphen, wie schon die De-
+
+.„finition des Dieders in $ 1, setzen n>2 voraus. Ist n=2, so ver-
+
+liert die Figur des Dieders "ihre Bestimmtheit, insofern dann As Eek-
+punkte des Dieders durch unendlich viele grösste Kreise verbunden
+werden können. Dem entsprechend erhalten wir als zugehörige Ro-
+tationsgruppe zunächst eine sogenannte continwirliche**) Gruppe. So
+
+*) Allgemein bezeichnet man so nach Kronecker jede Gruppe von Vertauschungen
+der @,, @, °': @,, welche durch »°’ = c# + k (mod. n) gegeben ist.
+
+**) Man vergl. die ausgedehnten Untersuchungen von Lie im norwegischen
+Archiv (von 1873 an) und inBd. XVI der Math. Annalen. Neuerdings hat Mr. Poincare
+in seinen noch öfter zu nennenden Untersuchungen über eindeutige Functionen mit

@@ -1,0 +1,52 @@
+II, 1. Historische Einleitung. 145
+
+der Transformationstheorie. Es sei, in gewöhnlicher Bezeichnungsweise,
+# der Modul eines elliptischen Integrals:
+
+(6)
+4 der Modul, welcher bei Transformation n" Ordnung resultirt, wo
+n eine ungerade Primzahl bedeuten soll. Dann besteht nach Jacobi*),
+
+bez. Sohnke**), zwischen Vi = u und yi =v eine Gleichung (n + 1)"
+Grades in jeder dieser Grössen, die sogenannte Modulargleichung:
+
+(6) Fw)=P0,
+welche z. B. für n = 5 folgendermassen lautet:
+(7) Wr +5 — 9) + wm (l u) 0.
+
+2
+Hier lässt sich « in verschiedener Weise durch g=e”"& aus-
+drücken, z. B. folgendermassen:
+
+ı 2m? -+m
+Ö) vn
+
+wir erhalten die (a + 1) Werthe von v, welche die Modulargleichung
+1
+
+befriedigen, indem wir in diese Formel statt q% der Reihe nach
+eintragen:
+(9) 8 8n 8n Pater
+
+2in
+wo a=e",. Die Modulargleichung gibt ums also das Beispiel einer
+Gleichung mit einem Parameter, welche durch elliptische Modulfunctionen
+gelöst werden kann***). Der Parameter ist u: aus ihm finden wir
+das zugehörige q, indem wir entweder Formel (8) umkehren, oder aus
+(5) die Grössen K, K’ berechnen:
+
+wo «?=1—.x. Die (n + 1) Wurzeln v erhalten wir dann vermöge
+der Substitutionen (9).
+
+Wir fragen jetzt, ob es nicht gelingt, durch Vermittelung der
+
+*) Fundamenta nova theoriae functionum ellipticarum (1829).
+
+**) Aequationes modulares pro transformatione functionum ellipticarum (Crelle’s
+Journal t. 12, 1834).
+
+*®t) Andere Beispiele haben wir schon oben, I, 5. 8 7, 8, kennen gelernt; da
+wir aber hier die historische Entwickelung der Theorie zu schildern haben, so
+bleiben dieselben bis auf Weiteres ausser Betracht.
+
+Klein, Gleichungen 5. Grades. 10

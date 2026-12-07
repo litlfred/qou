@@ -1,0 +1,54 @@
+36 I, 2. Einführung von & + iy.
+
+drigues*) (1840) entdeckt wurden. Dieselben Formeln hat dann Hamilton
+seinem Quaternionencaleul zu Grunde gelegt**), ohne zunächst ihre Be-
+deutung für die Zusammensetzung von Drehungen zu kennen, die bald
+darauf von Cayley hervorgehoben wurde***). Aber die Beziehung dieser
+Formeln zur Zusammensetzung binärer linearer Substitutionen blieb da-
+mals noch unbemerkt; Hrn. Zaguerre gebührt das Verdienst, diesen Zu-
+sammenhang zuerst von der formalen Seite her erkannt zu haben). Eine
+reale Bedeutung hat derselbe erst durch die Riemann’sche Interpretation
+von (2 + iy) auf der Kugel und insbesondere durch Cayley’'s Formel (14)
+erhalten ff).
+
+$ 4. Uebergang zu den Substitutionsgruppen. Die eyclischen Gruppen
+und die Diedergruppen.
+
+Wir schreiten nunmehr dazu, die homogenen linearen Substitu-
+tionen von der Determinante 1 aufzustellentf}), welche im Sinne der
+Formeln (14), (16) den früher untersuchten Rotationsgruppen ent-
+sprechen. Natürlich sind die Substitutionen, welche wir in solcher
+Weise gewinnen, wegen des doppelten Vorzeichens der Parameter
+a, b, c, d, doppelt so zahlreich als die Rotationen, von denen wir aus-
+gehen. Die Substitutionsgruppe ist also zuvörderst mit der Rotations-
+gruppe hemiedrisch isomorph; die Frage, ob wir die Substitutionsgruppe
+nicht derart einschränken oder modifieiren können, dass holoedrischer
+Isomorphismus eintritt, soll erst in einem späteren Paragraphen unter-
+sucht werden.
+
+*) Journal de Liouville, 1. serie, tome V. Des lois geometriques qui regissent
+
+le deplacement etc.
+
+**) In der That, betrachten wir die Quaternionen q, q’:
+
+g=aitbj+tck+d, J=aitbjtek+d,
+so ist das Product derselben
+g=g"=aritb"jreikrd”
+
+genau durch die Formeln (17) des Textes gegeben. Es ist interessant, hier die
+ersten Mittheilungen von Hamilton über seinen Quaternionencaleul, insbesondere
+seinen Brief an Graves im Philosophical Magazine 1844, 2, p. 489 zu vergleichen.
+
+*®*) Philosophical Magazine 1843, I, pag. 141.
+
++) Journal de l’Ecole polytechnique, cah. 42 (1867): Sur le calcul des systömes
+lineaires.
+
+++) Vgl. namentlich auch Hrn. Stephanos’ Abhandlung: Memoire sur la repre-
+sentation des homographies binaires par des points de l’espace avec application &
+Vetude des rotations spheriques, Math. Annalen Bd. XXII (1883), sowie auch dessen
+Note: Sur la theorie des quaternions (ebenda).
+
++rf) Oder auch, wie ich im Folgenden kurz sagen werde, wo kein Missver-
+ständniss zu befürchten ist: die „homogenen Substitutionen“ schlechthin.

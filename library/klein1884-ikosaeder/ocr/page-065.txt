@@ -1,0 +1,50 @@
+56 1, 2. Einführung vom © + iy.
+
+Daher können wir die gesuchte Form f gleich folgendem Produete
+nehmen:
+
+Ayty* Ile -?e+:3%) Ile -ee+E)%),
+
+ar EN) +2)
+oder endlich:
+(55) f=a% (a + 11292, — 2,9).
+Wir wollen nun sofort wieder aus dem so gewonnenen f, unter
+Abtrennung geeigneter Zahlenfactoren, die Hesse'sche Form und von
+
+dieser und f die Fanctionaldeterminante berechnen. So gewinnen wir
+die beiden Formen:
+
+oder:
+
+of of
+1 02,° 02,02,
+(56) He4+tg| ar P
+02,02, 02,?
+= — (a9 +2) + 228 (2,2 — 282) — 4940,
+
+of of
+ZT
+a) T-4%|:u au
+ö 2a 9
+
+= (a9 + 2”) + 522 (2° — 2°”) — 10008 (2,2, + 2'023”),
+und ich behaupte betrefis ihrer, dass H=0 die 20 Ecken des Penta-
+gondodekaeders, T = 0 die 30 Kantenhalbirungspunkte (die Endpunkte der
+15 Querlinien) repräsentirt.
+
+Um diese Behauptung etwas ausführlicher zu beweisen, als Ce
+im analogen Falle bei Tetraeder und Oktaeder geschehen ist, bemerken
+wir zunächst, dass H und 7 als Oovarianten von f, gleich Null ge-.
+setzt, sicher solche 20 bez. 30 Punkte der Kugeloberfläche repräsen-
+tiren, deren Gesammtheit bei den 60 Ikosaederdrehungen ungeändert
+bleibt. Nun ordnen sich aber die Punkte der z-Kugel bei diesen
+Drehungen im Allgemeinen zu je 60 zusammen, und die Zahl der zu-
+sammengehörigen Punkte sinkt dann und nur dann herab, und zwar
+beziehungsweise auf 12, 20, 30, wenn wir es mit den Eckpunkten des
+Ikosaeders, des Pentagondodekaeders und den Kantenhalbirungspunkten
+zu thun haben. Ein Aggregat von Punkten, das bei den 60 Ikosaeder-
+drehungen ungeändert bleibt, muss eine Zusammenfassung solcher ein-
+zelner Punktgruppen sein. Die Anzahl der Punkte, die es umfasst,
+lässt sich also nothwendig in die Gestalt setzen:
+
+0-60 +B-12+9:20+8-30,

@@ -1,0 +1,58 @@
+122 1,5. Allgemeine Theoreme und Gesichtspunkte.
+
+welche aus n, beim Ueberschreiten der Querschnitte entstehen, und
+somit auch die Zahl der linearen Substitutionen, welche n, erfährt,
+endlich sein. Wir kommen also unmittelbar auf die Fragestellung des
+vorigen Paragraphen zurück und können das Resultat desselben sofort
+in folgender Form aussprechen:
+
+Soll n, in Z algebraisch sein, so gibt es eine lineare Function z von n,,
+
+für welche entweder z"
+
+beim Ueberschreiten beliebiger Querschmitte der Z-Ebene ungeändert bleibt.
+
+Dieses 2 ist natürlich selbst eine Lösung von (8). Andererseits
+wird der ungeändert bleibende Ausdruck, weil er eine algebraische
+Function von Z sein soll, eine rationale Funetion von Z sein müssen.
+Daher haben wir:
+
+Soll Gleichung (8) algebraisch integrirbar sein, so muss sich bei geeig-
+neter Auswahl der Particularlösung 2 die Integralgleichung in einer der
+5 Formen schreiben:
+
+ELMONEEN Tr, 2),
+
+N —
+(10) ER,
+
+unter R(Z) eine rationale Function von Z verstanden.
+Wir leiten nun umgekehrt aus einer beliebigen der Gleichungen (10)
+den Werth von [2]z ab. Wir schreiben zu dem Zwecke einen Augenblick:
+Fr(
+= Z,, bez. c Fr no- =Z2;
+
+so ist nach unseren früheren Untersuchungen:
+L 4
+
+N®—1ı DEE
+[la = ar. zp ber Bun oa - ut" \ en =yZ
+Nun fanden wir andererseits in $ 6 des dritten Kapitels die allge-
+meine Formel:
+
+Bl (32) [dz + [Zl-
+
+Indem wir hier für Z, seinen Werth R(Z) eintragen, gewinnen wir
+die folgenden Differentialgleichungen, denen 7 = 2 genügt:
+
+[= - R®+ {Ra ;
+dl) Enz Add
+
+—o—1
+| nz —=RE- ante R mt" er +[Rl.
+
+Offenbar, subsumiren sich diese Dißferentialgleichungen unter die Formel
+(8), indem "auch, bei ihnen rechter Hand eine rationale Fuhetion von Z
+steht. Daher schliessen wir, dass die in Formel (10) eingeführte ratio-
+nale Function R (2) überhaitpt jede" beliebige rationale ‚Function sein darf,
+
