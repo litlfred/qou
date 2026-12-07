@@ -37,7 +37,7 @@ Two further statements locate the missing principle (locality):
 
 * `c20_pos`, `c11_pos`, `c02_pos`, `kappa_pos`, `two_term_binding_not_affine`: for the two-term
   tower of `TwoTermTowerCounts`, if `g` is strictly increasing on `(0, ∞)`, `w > 0`, the nucleon
-  slots are positive and every bond slot lies in `(0, 1)`, then `κ > 0`, so its binding is not
+  slots are positive and every bond slot lies in `(0, 1)`, then `κ > 0` (the doubled coefficient of `TwoTermTowerCounts`), so its binding is not
   affine in `A`. No choice of slot values with nontrivial bonds saturates it.
 * `adjSum_snoc_append`, `adjTower_affine`: with the pair sum restricted to adjacent slots, appending
   a fixed block adds a fixed amount (one boundary pair), so the tower of a chain grown block by
@@ -211,6 +211,7 @@ theorem c11_pos (hg : StrictMonoOn g (Set.Ioi 0)) (hw : 0 < w) (hp₁ : 0 < p₁
   have e4 := gap g hg hn₂ ha0 ha1
   unfold c11
   simp only [one_mul] at e0 ⊢
+  apply mul_pos two_pos
   apply mul_pos hw
   nlinarith
 
