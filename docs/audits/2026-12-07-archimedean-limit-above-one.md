@@ -32,8 +32,15 @@ The proof never evaluates Lean's `log 0` or `0⁻¹`: it uses only points with `
 - a limit of a regularised or principal-value product;
 - convergence in measure in `q`.
 
-Any of these would be a new statement, and which one to adopt is the owner's call.
+## The open statement for x > 1 (owner card 2026-12-07 14:16Z)
 
-## Content
+`OffResonanceArchimedeanLimit x η` (class, no instance): the same uniform limit, with target `Re Li₂(x) = π²/3 − log²x/2 − Li₂(1/x)` (`reLiTwoAboveOne`), over the window restricted to `|1 − x qᵏ| ≥ η(1 − q)` for all `k < n`. The block `conj:dilogarithm-archimedean-limit` now states it, with the negative result.
 
-The block `conj:dilogarithm-archimedean-limit` does not mention `x > 1`. A sentence recording this result there is a content change, so it is not made here.
+**Proof route.** Let `s = log x / (−log q)`, so that `x q^s = 1`.
+
+1. For `k < s`, write `1 − x qᵏ = −x qᵏ (1 − x⁻¹ q⁻ᵏ)`. Then `log|1 − x qᵏ| = log x + k log q + log(1 − q^(s−k))`. The linear terms sum to `(1 − q)·Σ_{k<s}(log x + k log q) → log²x / 2`.
+2. For `k > s`, `1 − x qᵏ = 1 − q^(k−s)`.
+3. Both halves are products `∏(1 − q^(j+θ))` with offset `θ = {s}` or `1 − {s}`. The off-resonance condition keeps `θ` at least about `η` away from `0`. Under the scaling, the first half tends to `π²/6 − Li₂(1/x)` (truncated where `q^j = 1/x`), and the second tends to `π²/6`.
+4. Summing, `−(1 − q) log|D_n| → π²/3 − log²x/2 − Li₂(1/x)`.
+
+The input still missing in Lean is the offset form of `archimedeanLimit_shifted_one`: `(1 − q)·Σ_j −log(1 − q^(j+θ)) → π²/6`, uniformly for `θ ∈ [η, 1]`, together with its truncated version.

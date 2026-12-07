@@ -19,8 +19,8 @@ such points. So the uniform limit fails for every target `c`
 
 The argument never evaluates `log 0` or `0⁻¹`: it uses only points where `D_n(q) ≠ 0`.
 
-A pointwise statement off the resonances (or a principal-value form) is not ruled out;
-that is a different statement and is not made here.
+What survives is the limit off the resonances, stated as the conjecture
+`OffResonanceArchimedeanLimit` below (no instance; the class is the conjecture).
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
@@ -183,5 +183,33 @@ theorem no_uniformFaddeevLimit_of_one_lt {x : ℝ} (hx : 1 < x) :
     have := le_abs_self c
     linarith
   exact ⟨main, fun h => main (LiTwo x) h.faddeev_limit⟩
+
+/-- The real part of the dilogarithm above `1`:
+    `Re Li₂(x) = π²/3 - (log x)²/2 - Li₂(1/x)` for `x > 1` (inversion formula;
+    Zagier, *The dilogarithm function*, §I.1). Equivalently
+    `-∫₀¹ log|1 - x t| dt / t`. -/
+-- Ref: [zagier1986] conj:dilogarithm-archimedean-limit
+noncomputable def reLiTwoAboveOne (x : ℝ) : ℝ :=
+  Real.pi ^ 2 / 3 - Real.log x ^ 2 / 2 - LiTwo x⁻¹
+
+/-- **Conjecture (off-resonance Faddeev limit above `1`).** For `x > 1` and `η > 0`,
+    the rescaled log partial product tends to `Re Li₂(x)` uniformly over the scaling
+    window restricted to `q` whose grid `x qᵏ` keeps a relative distance `η (1 - q)`
+    from the resonance `x qᵏ = 1`.
+
+    This is what survives `no_uniformFaddeevLimit_of_one_lt`: the uniform limit fails
+    only because of the resonances, and this statement removes them. No instance is
+    given; the class is the conjecture (§3b). Proof route recorded in
+    `docs/audits/2026-12-07-archimedean-limit-above-one.md`: split the product at the
+    resonance index, write `1 - x qᵏ = -x qᵏ (1 - x⁻¹ q⁻ᵏ)`, and reduce both halves
+    to offset forms `∏ (1 - q^(j + θ))` of the proved shifted limit at `x = 1`. -/
+-- Ref: [leitner2026] conj:dilogarithm-archimedean-limit
+class OffResonanceArchimedeanLimit (x η : ℝ) : Prop where
+  /-- The off-resonance uniform limit. -/
+  off_resonance_limit :
+    ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ (q : ℝ) (n : ℕ),
+      (1 - δ < q) ∧ (q < 1) ∧ (n : ℝ) * (1 - q) > δ⁻¹ ∧
+      (∀ k < n, η * (1 - q) ≤ |1 - x * q ^ k|) →
+        ‖(1 - q) * Real.log (partialProductLocal q x n) - reLiTwoAboveOne x‖ < ε
 
 end QOU.Archimedean
