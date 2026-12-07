@@ -3032,6 +3032,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dolgushev-rubtsov-2005" },
   { id: "kontsevich-2003" },
   { id: "hartshorne-1977" },
+  { id: "goto-watanabe-1978" },
   { id: "jones1987-cyclic" },
   { id: "orlov1997" },
   { id: "bondal-orlov2001" },
@@ -3045,6 +3046,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dolgachev1975automorphic" },
   { id: "klein1884ikosaeder" },
   { id: "neumann-raymond1978seifert" },
+  { id: "neumann1981" },
   { id: "brieskorn1966beispiele" },
   { id: "milnor1968" },
   // ── Added 2026-10-05 (C9, #7528): works cited by Lean `-- Ref:` keys that the bibliography lacked ──
