@@ -621,6 +621,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5dfc1d872192",
+          "ts": "5387ae2789db"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:10:14.000Z",
+        "reviewed_sha": "5050c8e97a2f836c90726eedc097d8a890d2fc77",
+        "evidence": "knot_factor_amphicheiral now takes conjugacy β* = wβw⁻¹ and trace-property characters, derives χ_λ(β*) = χ_λ(β), and concludes the statement's sum of squares; knot_factor_amphicheiral_nonneg gives a_K ≥ 0 under w_λ ≥ 0 over an ordered field. Compiles with lean-direct, no sorry."
       }
     ],
     "da-citation-misuse": [

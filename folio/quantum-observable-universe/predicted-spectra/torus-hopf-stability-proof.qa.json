@@ -718,7 +718,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -975,6 +975,21 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "(S↔P column of prop:torus-hopf-stability row) Sibling `.lean:56` (ref resolves only there): hypothesis `crossing_sum < vol_binding·q⁻²`, conclusion `−vol_binding·q⁻² + crossing_sum < 0`: the conclusion is the hypothesis rearranged (tautology). No baryon, generator set, Hopf link or χ(A)=−6. Proof: step 1 calls ½(n₊+n₋)(q+q⁻¹) a \"negative baseline crossing energy\" (prf:4), but that expression is positive for q>0; step 2 \\ | Q\\ | ≤ 1 is asserted from an unstated \"genus constraint\"; step 3 uses tanh(ln q₀) ≈ 0.104 (correct at q₀: (q₀²−1)/(q₀²+1)), so the argument is numerical at one q while the statement has no q-range and quantifies over every baryon. No bound relating the Coulomb term to the baseline is derived"
+      },
+      {
+        "field_hash": {
+          "md": "7b0203dc878e",
+          "ts": "25ccc65dd89d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:26:46Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Current proof derives E_cross = n_+ q - n_- q^{-1} from def:crossing-energy and shows E_cross < 0 iff n_+ q^2 < n_- by multiplying by q > 0; the q > 1 and all-positive corollaries follow by stated steps. No numerics, no tanh step, no unstated genus constraint. The tautological volume form the objection named is no longer the ref target: QOU.Archimedean.torus_hopf_stability is now the crossing-count iff over an ordered commutative ring."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1533,8 +1548,25 @@
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5",
         "notes": "block has no .lean sibling"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7b0203dc878e",
+          "ts": "25ccc65dd89d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:26:46Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Narrative matches QOU.Archimedean.torus_hopf_stability (iff n_+ q^2 < n_- for a unit q > 0 in an ordered commutative ring, via crossingEnergyR_mul_q) and the corollaries torus_hopf_stable_more_negative, torus_hopf_all_positive_unstable. Verified exit 0 with a freshly compiled QOU.Observations.CrossingEnergyBarSplit olean (the cached olean predates crossingEnergyR)."
+      }
     ]
   },
-  "updated_at": "2026-11-15T21:56:03.409Z",
+  "updated_at": "2026-12-07T18:26:46Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
