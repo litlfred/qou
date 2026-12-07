@@ -8,10 +8,8 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["def:coulomb-charge"],
+  proofs: ["prf:skein-crossing-asymmetry"],
   authorNotes: [
-    {
-      kind: "status",
-      body: "The companion Lean `skein_crossing_asymmetry` currently encodes a placeholder (`: True`); the intended statement ($q > 1 \\Rightarrow \\tfrac{1}{2}(q - q^{-1}) > 0$) is sketched in-file and deferred via `sorry` (`-- Ref: [leitner2026]`).",
-    },
+    { kind: "status", date: "2026-12-07", body: "Lean `skein_crossing_asymmetry` (sibling `skein-crossing-asymmetry-prop.lean`) is sorry-free and proves q^-1 < q, the correction identity and its positivity from q > 1; the ratio and the two limits are not formalised." },
   ],
 });

@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-momentum"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-momentum-properties"
+  ],
   "tags": [
     "momentum",
     "q-deformed",

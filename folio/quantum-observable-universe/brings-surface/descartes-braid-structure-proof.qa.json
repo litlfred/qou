@@ -942,6 +942,36 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] **Statement is internally inconsistent.** Item 1 says ρ₃: B₃ → Aut(V^⊗3) is faithful; item 2 says its image is Dic₃, order 12. B₃ is infinite, so a faithful image cannot be finite. Counterexample to item 2 in a Descartes universe (real q > 1): ρ₃(σ₁) has eigenvalue q with \\ | q\\ | ≠1, so it has infinite order and the image is infinite. \"Image in SU(2)\" of an 8-dim rep is not defined. Lean (`QOU/Archimedean/archimedean_braid_structure.lean:49`) takes `himg : G ≃* Dic3` as a hypothesis and concludes `card G = 12`: a transport of cardinality, with the braid group, ρ₃, faithfulness and item 3 absent. prf: \"faithfulness follows from distinct eigenvalues q, −q⁻¹\" is a non-sequitur (distinct eigenvalues of one generator say nothing about the kernel). Item 3: the setwise stabiliser in S₅ of a pair of coordinates is S₂×S₃ (order 12), not S₃."
+      },
+      {
+        "field_hash": {
+          "md": "cac396af8014",
+          "ts": "a32cb0cfaa30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:22:41.000Z",
+        "reviewed_sha": "ba2ae34a145f4bebb0659b88a64501c445e8b8c2",
+        "notes": "The statement now separates the faithful rho_3 (item 1) from psi with image Dic3 (items 2-3), and the proof keeps them apart. Faithfulness is argued from the V_{3/2} exponent-sum constraint plus Magnus-Peluso faithfulness of reduced Burau, not from distinct eigenvalues; the braid relation and generation of Dic3 are computed; the wrong 'stabiliser of a pair' description is replaced by S3 acting on three coordinates and fixing two pointwise, with the colour assignment named as a choice. Matches the substantive sibling Lean."
+      },
+      {
+        "field_hash": {
+          "md": "bf6ed3461977",
+          "ts": "a32cb0cfaa30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:54:30.000Z",
+        "reviewed_sha": "0721922645420654ac2aaa4df21af3a5acccd205",
+        "notes": "Re-stamped after the item 3 wording fix: item 3 now states surjectivity onto S3 and conjugate copies in S5 with the colour-sector assignment as a choice, which is what the proof shows."
       }
     ],
     "da-lean-narrative-divergence": [

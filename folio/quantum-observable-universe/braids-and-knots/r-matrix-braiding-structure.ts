@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:r-matrix-braiding-structure",
+  proofs: ["prf:r-matrix-braiding-structure"],
   title: "Yang--Baxter equation and braid operator from the $R$-matrix",
   tags: ["r-matrix", "yang-baxter", "quantum-group", "braiding"],
   lean: { ref: "qou:BraidKnotOctonion.r_matrix_braiding_structure",

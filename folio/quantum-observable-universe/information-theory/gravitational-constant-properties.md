@@ -67,7 +67,7 @@ $$
 
 where $\eta_q^{(k)}$ is the entropy contributed by sections at jet
 level $k$.  The sum converges because sections at level $k$ are
-exponentially suppressed by the :refterm[descent]{#descent} involution $\hat{\tau}_k$
+exponentially suppressed by the :refterm[descent projection]{#descent-involution} $\hat{\tau}_k$
 ([:refterm[descent]{#descent} eigenspaces](#prop:descent-eigenspaces)): the transient
 component at each level has support localised to exceptional
 divisors of codimension $\geq 2$.
@@ -80,7 +80,7 @@ braids whose **information surface area** scales as $\hbar_q^2$
 heuristically, information on the exceptional divisor lives on
 $2$-surfaces, and area is quadratic in the linear scale; this is an
 analogy with area-law entropy, not a holographic statement proved
-about the :refterm[descent]{#descent} involution.
+about the :refterm[descent projection]{#descent-involution}.
 
 Concretely, the entropy at jet level $k$ is suppressed by the
 **area** of the transient shell, not its radius:

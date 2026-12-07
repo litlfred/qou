@@ -4,7 +4,7 @@ $$
   \mathfrak m_s(\beta) = F_{\mathrm{colour}}(\beta)\,\frac{\operatorname{Tr}_s\!\bigl(K^{\otimes 3}\beta\bigr)}{[2]_q^{3}},
 $$
 
-with $F_{\mathrm{colour}}$ the colour factor of the labelled mass (N30). On a sector $K^{\otimes 3}$ is the scalar $q^{3}$, $q$, $q^{-1}$ or $q^{-3}$, so $\mathfrak m_{uud}(\beta) = F\,q^{-1}\operatorname{tr}_{W_p}(\beta)/[2]_q^3$ and $\mathfrak m_{udd}(\beta) = F\,q\operatorname{tr}_{W_n}(\beta)/[2]_q^3$. The four sector masses sum to the mass, so this definition stands beside the [mass](#def:mass-identity) and changes no particle's mass and not $q_0$.
+with $F_{\mathrm{colour}}$ the colour factor of the labelled mass (N30). On a sector $K^{\otimes 3}$ is the scalar $q^{3}$, $q$, $q^{-1}$ or $q^{-3}$, so $\mathfrak{m}_{uud}(\beta) = F\,q^{-1}\operatorname{tr}_{W_p}(\beta)/[2]_q^3$ and $\mathfrak{m}_{udd}(\beta) = F\,q\operatorname{tr}_{W_n}(\beta)/[2]_q^3$. The four sector masses sum to the mass, so this definition stands beside the [mass](#def:mass-identity) and changes no particle's mass and not $q_0$.
 
 **Per-state sector mass and the β-decay functional** (owner ruling 2026-12-05). A particle's mass is an expectation in its own states, so a sector is normalised by its own size, not by the whole space:
 

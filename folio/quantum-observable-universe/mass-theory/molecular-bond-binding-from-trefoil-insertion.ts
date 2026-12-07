@@ -8,6 +8,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:confined-knot-binding"],
+  proofs: ["prf:molecular-bond-binding-from-trefoil-insertion"],
   cites: ["adams1985hyperbolic"],
   tags: [
     "binding-mechanism",

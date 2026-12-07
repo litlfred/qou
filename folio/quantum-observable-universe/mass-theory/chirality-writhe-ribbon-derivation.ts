@@ -9,6 +9,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [],
+  proofs: ["prf:chirality-writhe-ribbon-derivation"],
   computation: {
     engine: "mpmath",
     script: "computations/chirality_avg_content.py",

@@ -794,7 +794,7 @@
         "tbl:neutron-prediction-comparison-table-data"
       ]
     },
-    "prop:noble-gas-characterization": {
+    "rem:noble-gas-characterization": {
       "derived": [
         "tbl:noble-gas-characterization-table-data"
       ],
@@ -866,7 +866,7 @@
         "rem:q-beta-over-e0-classical-vanishing-ladder-reading"
       ]
     },
-    "prop:recursive-atom-knot-atlas": {
+    "def:recursive-atom-knot-atlas": {
       "derived": [
         "rem:recursive-atom-knot-atlas-registry"
       ],

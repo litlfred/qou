@@ -1,3 +1,5 @@
+import QOU.Transcendental.MassTheory.OrthoschemeBaseIntegral.IntegrableOnOrthoscheme
+
 /-
   H4-4 (reduced form): the ORTHOSCHEME BASE INTEGRAL is `½Λ(ψ)`.
 
@@ -74,174 +76,17 @@
   -- Ref: [milnor1982] Appendix (the orthoscheme computation, value `Λ(a)/2`)
   -- Ref: [thurston1978] Ch. 7 (computation of volume)
   -- Ref: [leitner2026] beans qou-w3eg (H4-4), qou-5gai (H4), qou-idvt (T1/T2)
--/
 
-import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
-import QOU.Transcendental.BraidKnotOctonion.LobachevskyMaximum
-import Mathlib.Analysis.SpecialFunctions.Integrals.LogTrigonometric
+The earlier steps of this file are a chain of modules under `OrthoschemeBaseIntegral/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 integral_orthoscheme
+-/
 
 namespace QOU.Archimedean.HyperbolicVolume
 
 open Real MeasureTheory intervalIntegral Set
 open QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.IdealTetrahedronConcavity
-
-/-! ### 1. `Λ` is the primitive of `−log(2 sin)`
-
-T1 gave `Λ' = −log(2 sin t)` pointwise on the OPEN interval `(0,π)`.  Getting the
-integral form across the closed interval is not bookkeeping: `Λ'` is unbounded at
-both endpoints, so the fundamental theorem is applied in its
-`hasDeriv_right_of_le` form (continuity on `[a,b]`, derivative on `(a,b)` only),
-and the integrand's integrability has to be established rather than inherited
-from continuity. -/
-
-/-- The zero set of `sin` is null — it is contained in the countable set `πℤ`. -/
-theorem measure_sin_eq_zero : volume {t : ℝ | Real.sin t = 0} = 0 := by
-  have hsub : {t : ℝ | Real.sin t = 0} ⊆ Set.range (fun n : ℤ => (n : ℝ) * π) := by
-    intro t ht
-    obtain ⟨n, hn⟩ := Real.sin_eq_zero_iff.mp ht
-    exact ⟨n, hn⟩
-  exact measure_mono_null hsub ((Set.countable_range _).measure_zero volume)
-
-/-- Almost every real has `sin t ≠ 0`.  This is what lets `log (2 sin t)` be
-split as `log 2 + log (sin t)` under an integral, even though the splitting fails
-pointwise exactly where `sin` vanishes. -/
-theorem ae_sin_ne_zero : ∀ᵐ t : ℝ, Real.sin t ≠ 0 := by
-  rw [MeasureTheory.ae_iff]
-  simpa using measure_sin_eq_zero
-
-/-- `log (2 sin ·)` is interval-integrable on ANY interval.
-
-The log singularities at the zeros of `sin` are integrable; Mathlib proves this
-for `log ∘ sin` (`intervalIntegrable_log_sin`) with no hypothesis on the
-endpoints, and the constant `log 2` splits off almost everywhere. -/
-theorem intervalIntegrable_log_two_sin (a b : ℝ) :
-    IntervalIntegrable (fun t => Real.log (2 * Real.sin t)) volume a b := by
-  have hbase : IntervalIntegrable (fun t => Real.log 2 + Real.log (Real.sin t)) volume a b :=
-    (intervalIntegral.intervalIntegrable_const).add intervalIntegrable_log_sin
-  have hae : ∀ᵐ t : ℝ, Real.log 2 + Real.log (Real.sin t) = Real.log (2 * Real.sin t) := by
-    filter_upwards [ae_sin_ne_zero] with t ht
-    exact (Real.log_mul two_ne_zero ht).symm
-  exact ⟨hbase.1.congr (ae_restrict_of_ae hae), hbase.2.congr (ae_restrict_of_ae hae)⟩
-
-/-- **`Λ` is the primitive of `−log(2 sin)`:**
-
-    ∫_a^b −log(2 sin t) dt = Λ(b) − Λ(a)   for  0 ≤ a ≤ b ≤ π.
-
-This is the integral form of T1's `hasDerivAt_Lob`, and the form in which `Λ` is
-classically *defined*.  The endpoints are included: `Λ'` blows up at `0` and `π`,
-so the fundamental theorem is used with the derivative required only on the open
-interval, and the integrability across the singularity is
-`intervalIntegrable_log_two_sin`. -/
-theorem integral_neg_log_two_sin {a b : ℝ} (h0 : 0 ≤ a) (hab : a ≤ b) (hbπ : b ≤ π) :
-    ∫ t in a..b, -Real.log (2 * Real.sin t) = Lob b - Lob a := by
-  refine integral_eq_sub_of_hasDeriv_right_of_le hab continuous_Lob.continuousOn
-    (fun x hx => ?_) ((intervalIntegrable_log_two_sin a b).neg)
-  exact (hasDerivAt_Lob (lt_of_le_of_lt h0 hx.1) (lt_of_lt_of_le hx.2 hbπ)).hasDerivWithinAt
-
-/-- **`Λ(x) = −∫₀ˣ log(2 sin t) dt` on `[0, π]`** — the classical definition of
-the Lobachevsky function, recovered as a theorem from the `Cl₂` series
-definition rather than assumed. -/
-theorem Lob_eq_integral {x : ℝ} (h0 : 0 ≤ x) (hπ : x ≤ π) :
-    Lob x = ∫ t in (0:ℝ)..x, -Real.log (2 * Real.sin t) := by
-  rw [integral_neg_log_two_sin le_rfl h0 hπ]
-  simp
-
-/-- The `log sin` form, with the `log 2` from the normalization made explicit.
-This is the shape the orthoscheme computation consumes three times. -/
-theorem integral_log_sin_eq {a b : ℝ} (h0 : 0 ≤ a) (hab : a ≤ b) (hbπ : b ≤ π) :
-    ∫ t in a..b, Real.log (Real.sin t) = Lob a - Lob b - (b - a) * Real.log 2 := by
-  have hls : IntervalIntegrable (fun t => Real.log (Real.sin t)) volume a b :=
-    intervalIntegrable_log_sin
-  have hneg := integral_neg_log_two_sin h0 hab hbπ
-  rw [intervalIntegral.integral_neg] at hneg
-  have hsplit : ∫ t in a..b, Real.log (2 * Real.sin t)
-      = ∫ t in a..b, (Real.log 2 + Real.log (Real.sin t)) := by
-    refine intervalIntegral.integral_congr_ae ?_
-    filter_upwards [ae_sin_ne_zero] with t ht _
-    exact Real.log_mul two_ne_zero ht
-  have hsplit2 : ∫ t in a..b, (Real.log 2 + Real.log (Real.sin t))
-      = (b - a) * Real.log 2 + ∫ t in a..b, Real.log (Real.sin t) := by
-    rw [intervalIntegral.integral_add intervalIntegral.intervalIntegrable_const hls,
-      intervalIntegral.integral_const, smul_eq_mul]
-  linarith [hneg, hsplit, hsplit2]
-
-/-! ### 2. The trig factorization
-
-The identity that makes `Λ` appear: the orthoscheme integrand's numerator is a
-product of two sines, so its log is a sum of two `log sin` terms. -/
-
-/-- `cos²φ − cos²ψ = sin(ψ+φ)·sin(ψ−φ)`. -/
-theorem cos_sq_sub_cos_sq (ψ φ : ℝ) :
-    Real.cos φ ^ 2 - Real.cos ψ ^ 2 = Real.sin (ψ + φ) * Real.sin (ψ - φ) := by
-  have hψ := Real.sin_sq_add_cos_sq ψ
-  have hφ := Real.sin_sq_add_cos_sq φ
-  rw [Real.sin_add, Real.sin_sub]
-  linear_combination (-(Real.cos φ ^ 2)) * hψ + (Real.cos ψ ^ 2) * hφ
-
-/-! ### 3. The orthoscheme value
-
-Milnor's Appendix reports the value `Λ(a)/2` for the orthoscheme; this is that
-computation, in the reduced one-dimensional form. -/
-
-/-- **The three-log decomposition of the orthoscheme integrand**, valid pointwise
-on the OPEN interval `0 ≤ φ < ψ < π/2`.
-
-It fails at `φ = ψ` — there the left side is `log 0 = 0` by Lean's convention
-while the right side is not — which is exactly why the integral identity below
-needs an `a.e.` rewrite and why the integrability statement is about `Ioo`. -/
-theorem log_orthoscheme_eq {ψ φ : ℝ} (hψ : ψ < π / 2) (hφ0 : 0 ≤ φ) (hφψ : φ < ψ) :
-    Real.log ((Real.cos φ ^ 2 - Real.cos ψ ^ 2) / Real.cos φ ^ 2)
-      = Real.log (Real.sin (ψ + φ)) + Real.log (Real.sin (ψ - φ))
-        - 2 * Real.log (Real.cos φ) := by
-  have hπ : 0 < π := Real.pi_pos
-  have hcos : 0 < Real.cos φ := Real.cos_pos_of_mem_Ioo ⟨by linarith, by linarith⟩
-  have hs1 : 0 < Real.sin (ψ + φ) :=
-    Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
-  have hs2 : 0 < Real.sin (ψ - φ) :=
-    Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
-  rw [cos_sq_sub_cos_sq ψ φ,
-    Real.log_div (by positivity) (by positivity),
-    Real.log_mul (ne_of_gt hs1) (ne_of_gt hs2),
-    show Real.cos φ ^ 2 = Real.cos φ ^ (2 : ℕ) from rfl, Real.log_pow]
-  push_cast
-  ring
-
-/-! The three translated integrands, and their integrability.  Each is a
-translate or reflection of `log ∘ sin` or `log ∘ cos`, both of which Mathlib
-integrates on any interval. -/
-
-theorem intervalIntegrable_log_sin_add {ψ : ℝ} :
-    IntervalIntegrable (fun φ => Real.log (Real.sin (ψ + φ))) volume 0 ψ := by
-  have := (intervalIntegrable_log_sin (a := ψ) (b := 2 * ψ)).comp_add_left ψ
-  simpa [Function.comp, two_mul] using this
-
-theorem intervalIntegrable_log_sin_sub {ψ : ℝ} :
-    IntervalIntegrable (fun φ => Real.log (Real.sin (ψ - φ))) volume 0 ψ := by
-  have := (intervalIntegrable_log_sin (a := ψ) (b := 0)).comp_sub_left ψ
-  simpa [Function.comp] using this
-
-/-- **The orthoscheme integrand is integrable on the open interval `(0, ψ)`.**
-
-Stated for `Ioo` rather than `Icc`/`Ioc` on purpose: the three-log decomposition
-holds pointwise only where `φ < ψ` strictly, and `φ = ψ` is where the integrand
-blows up.  This is what makes the improper integral in `integral_orthoscheme` a
-real number rather than Lean's junk value. -/
-theorem integrableOn_orthoscheme {ψ : ℝ} (hψ0 : 0 < ψ) (hψ : ψ < π / 2) :
-    IntegrableOn
-      (fun φ => (-(1/4 : ℝ)) * Real.log ((Real.cos φ ^ 2 - Real.cos ψ ^ 2) / Real.cos φ ^ 2))
-      (Set.Ioo 0 ψ) volume := by
-  have hthree : IntegrableOn (fun φ => (-(1/4 : ℝ)) *
-      (Real.log (Real.sin (ψ + φ)) + Real.log (Real.sin (ψ - φ))
-        - 2 * Real.log (Real.cos φ))) (Set.Ioo 0 ψ) volume := by
-    have h : IntervalIntegrable (fun φ => (-(1/4 : ℝ)) *
-        (Real.log (Real.sin (ψ + φ)) + Real.log (Real.sin (ψ - φ))
-          - 2 * Real.log (Real.cos φ))) volume 0 ψ :=
-      (((intervalIntegrable_log_sin_add.add intervalIntegrable_log_sin_sub).sub
-        (intervalIntegrable_log_cos.const_mul 2)).const_mul _)
-    exact ((intervalIntegrable_iff_integrableOn_Ioc_of_le hψ0.le).mp h).mono_set
-      Set.Ioo_subset_Ioc_self
-  refine hthree.congr_fun (fun φ hφ => ?_) measurableSet_Ioo
-  rw [log_orthoscheme_eq hψ hφ.1.le hφ.2]
 
 /-- **H4-4 (reduced) — the orthoscheme base integral is `½Λ(ψ)`:**
 
