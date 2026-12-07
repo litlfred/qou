@@ -549,3 +549,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-07 — claimed (thread "Research q-Borel–Laplace on located cuts")
 Status todo → in-progress. Owner tapped "Do all of these" on the bean-scan card. Work: q-Borel–Laplace resummation with divisor q0^{n^2}, built on the Euler q-exponential on located cuts (PR #12683); literature first (Ramis, Zhang, Sauloy, Di Vizio); preregister before computing; exact arithmetic only. Joint with qou-hok7 / qou-ix0x.
+
+## 2026-12-07 — contrast with the deuteron-wall series (PR #12706)
+
+The deuteron-wall series `Σ Z_n(q0) x^n` of `qou-hok7` solves **no** linear q0-difference equation (its q0^{n²}-Borel transform is entire of infinite q-order; Ramis 1992 Thm 4.8), so Ramis–Zhang summation does not apply to it. `G` here is different: it carries the q-difference module `L_K` (pure, slope 1/2), so the Ramis–Sauloy–Zhang theory does apply to `G`, and purity means its summation has no q-Stokes data. The Habiro/cyclotomic route of this bean is untouched by #12706. Audit: `docs/audits/2026-12-07-qborel-deuteron-wall-entire-transform.md`.

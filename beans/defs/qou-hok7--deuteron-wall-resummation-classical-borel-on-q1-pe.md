@@ -2201,3 +2201,16 @@ The q-Borel kernel for divisor q0^{n^2} is a theta / Euler q-exponential object.
 
 ## 2026-12-07 — claimed (thread "Research q-Borel–Laplace on located cuts")
 Status todo → in-progress. Owner tapped "Do all of these" on the bean-scan card. Work: q-Borel–Laplace resummation with divisor q0^{n^2}, built on the Euler q-exponential on located cuts (PR #12683); literature first (Ramis, Zhang, Sauloy, Di Vizio); preregister before computing; exact arithmetic only. Joint with qou-hok7 / qou-ix0x.
+
+## 2026-12-07 — RESULT: with divisor q0^{n^2} the q-Borel transform is ENTIRE and the theta q-Laplace sum is +∞ (PR #12706, issue #12704)
+
+Preregistered (P1–P7), all pass. Audit `docs/audits/2026-12-07-qborel-deuteron-wall-entire-transform.md`; probe `computations/probes/qborel_deuteron_wall_entire/probe.py` (exact: integers, fmpz_poly, Arb q0 ball).
+
+- `H_min(n) = n + (m−1)m(m+1)/3 + m(n − T_m)` (greedy antidiagonals; equals this bean's 2026-09-07 formula for n ≤ 2000) and `deg Z_n = n² − H_min(n)` follows from Stanley's q-hook-length formula (proof, not only a check).
+- So `b_n = Z_n(q0)/(n q0^{n²}) ≤ n^n q0^{−H_min(n)}`: the q-Borel transform φ is **entire** for every q > 1, and of **infinite q-exponential order** (`log M(r) ≳ (log r)³`).
+- By Ramis 1992 Thm 4.8 the series solves **no linear q0-difference equation** with polynomial coefficients: Ramis–Zhang–Di Vizio summation does not apply at this level.
+- By Tonelli and the theta moment, the theta q-Laplace sum equals `Σ a_n x^n = +∞` for **every x > 0**. A single certified term exceeds 10⁶ at n = 33 (x = ℏ_q, ln q0) and n = 55 (x = ℏ_q²).
+
+**Correction to the 2026-09-07 MAJOR CORRECTION entry and to `qou-3e6w`'s applicability note:** "best 2.745 % of B_D, reaching B_D only through the Borel singularity" is a Padé / theta-cutoff artefact. There is no Borel singularity (radius 0.955 was the root test at the truncation n = 30: exact `b_30^{1/30} = 1.0466`, falling to 0.9490 at n = 40). The negative stands, stronger: the resummation gives no finite value at all. The bean-scan plan (certify the step on the Euler q-exponential cuts of PR #12683) has nothing to certify at this level.
+
+Open: the kernel matched to the full growth, `q0^{deg Z_n}` (radius 1 if REV_n = o(n); positive direction singular by Pringsheim; not a q-Gevrey level). Status stays in-progress until the PR is merged.
