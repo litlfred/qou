@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-s5-equivariant-torus-knots"
   ],
+  "leanRef": "qou:QOU.s5_torus_knot_tests",
   "text": "s5-equivariant-torus-knots-proof.md",
   "provenance": "authored"
 }

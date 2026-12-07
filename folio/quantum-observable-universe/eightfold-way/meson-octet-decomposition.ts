@@ -26,8 +26,9 @@ export default proposition({
   // Gordan 𝟑⊗𝟑̄ = 𝟖⊕𝟏 nor the weight/quantum-number assignments (SU(3) content,
   // a Mathlib gap — as on the baryon side, RowCapObstruction); this backs the
   // dimension arithmetic only.
-  lean: { ref: "qou:QOU.Eightfold.MesonOctet.meson_octet_at_three" },
+  lean: { ref: "qou:QOU.Eightfold.MesonOctet.meson_octet_splitting" },
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "The Lean ref now points to `QOU.Eightfold.MesonOctet.meson_octet_splitting`, which bundles the canonical trace splitting (complementary idempotents through coevaluation and killed by evaluation, from `QOU.Eightfold.TraceSplitting`), $[3]_q \\neq 0$ for real $q \\neq 0$, and $9 = 8 + 1$. The previous ref `meson_octet_at_three` checked only the dimension count. Irreducibility of the octet is not formalised." },
     { kind: "note", date: "2026-12-07", body: "Provenance relocated from the block prose by the voice-leak drain (qou-d4kh, 2026-12-07); see docs/coordination/owner-rulings.md for each ruling: triple since the 2026-12-05 owner ruling, or" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The idempotent algebra is formalised for any $k$-linear category:\n\nThe Lean does not\nprove that the octet is irreducible, and it does not construct" },
     {
