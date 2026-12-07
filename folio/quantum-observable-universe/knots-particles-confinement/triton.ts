@@ -6,5 +6,5 @@ export default definition({
   tags: ["triton", "nucleus", "borromean"],
   defines: ["triton"],
   lean: { ref: "qou:QOU.StandardModel.Particles.triton", validation: "not_checked" },
-  uses: ["def:deuteron"],
+  uses: ["def:nuclide"],
 });

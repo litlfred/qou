@@ -27,8 +27,7 @@
   "defines": [
     "categorical-neutron"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Torsion.CategoricalNeutron",
+  "leanRef": "qou:QOU.StandardModel.Particles.neutronContent",
   "text": "categorical-neutron.md",
-  "leanSource": "categorical-neutron.lean",
   "provenance": "authored"
 }

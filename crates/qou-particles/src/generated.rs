@@ -413,7 +413,7 @@ pub const KAON_PLUS: Particle = Particle {
 /// p (`proton`), defined in `def:categorical-proton`.
 ///
 /// defined-in: def:categorical-proton
-/// lean-ref: qou:QOU.LiftingDescent.Torsion.CategoricalProton defines
+/// lean-ref: qou:QOU.StandardModel.Particles.protonContent defines
 /// lean-ref: qou:QOU.StandardModel.Particles.protonContent
 /// lean-ref: qou:QOU.BraidKnot.borromeanBraidWord3
 /// data-ref: qou.library.codata-2022.proton-mass-energy-equivalent-in-mev
@@ -422,7 +422,7 @@ pub const PROTON: Particle = Particle {
     label: "def:categorical-proton",
     symbol: "p",
     kind: Kind::Baryon,
-    lean_ref: "qou:QOU.LiftingDescent.Torsion.CategoricalProton",
+    lean_ref: "qou:QOU.StandardModel.Particles.protonContent",
     lean_data: &["qou:QOU.StandardModel.Particles.protonContent", "qou:QOU.BraidKnot.borromeanBraidWord3"],
     word: Some(BraidWord { strands: 3, letters: &[1, -2, 1, -2, 1, -2] }),
     element: None,
@@ -438,7 +438,7 @@ pub const PROTON: Particle = Particle {
 /// n (`neutron`), defined in `def:categorical-neutron`.
 ///
 /// defined-in: def:categorical-neutron
-/// lean-ref: qou:QOU.LiftingDescent.Torsion.CategoricalNeutron defines
+/// lean-ref: qou:QOU.StandardModel.Particles.neutronContent defines
 /// lean-ref: qou:QOU.StandardModel.Particles.neutronContent
 /// lean-ref: qou:QOU.BraidKnot.borromeanBraidWord3
 /// data-ref: qou.library.codata-2022.neutron-mass-energy-equivalent-in-mev
@@ -447,7 +447,7 @@ pub const NEUTRON: Particle = Particle {
     label: "def:categorical-neutron",
     symbol: "n",
     kind: Kind::Baryon,
-    lean_ref: "qou:QOU.LiftingDescent.Torsion.CategoricalNeutron",
+    lean_ref: "qou:QOU.StandardModel.Particles.neutronContent",
     lean_data: &["qou:QOU.StandardModel.Particles.neutronContent", "qou:QOU.BraidKnot.borromeanBraidWord3"],
     word: Some(BraidWord { strands: 3, letters: &[1, -2, 1, -2, 1, -2] }),
     element: None,
@@ -584,7 +584,7 @@ pub static PARTICLES: [Particle; 23] = [
 ];
 
 /// The definitions of a class of objects (atoms, molecules, …) that carry no single word.
-pub static FAMILIES: [Family; 24] = [
+pub static FAMILIES: [Family; 25] = [
     // defined-in: def:lepton
     // lean-ref: qou:QOU.StandardModel.Particles.Lepton defines
     Family { label: "def:lepton", kind: Kind::Lepton, lean_ref: "qou:QOU.StandardModel.Particles.Lepton" },
@@ -615,6 +615,9 @@ pub static FAMILIES: [Family; 24] = [
     // defined-in: def:localized-hadron
     // lean-ref: qou:QOU.LocalizedHadron defines
     Family { label: "def:localized-hadron", kind: Kind::Hadron, lean_ref: "qou:QOU.LocalizedHadron" },
+    // defined-in: def:nuclide
+    // lean-ref: qou:QOU.StandardModel.Particles.Nucleus defines
+    Family { label: "def:nuclide", kind: Kind::Nucleus, lean_ref: "qou:QOU.StandardModel.Particles.Nucleus" },
     // defined-in: def:stable-nucleus
     // lean-ref: qou:QOU.Torsion.StableNucleus defines
     Family { label: "def:stable-nucleus", kind: Kind::Nucleus, lean_ref: "qou:QOU.Torsion.StableNucleus" },

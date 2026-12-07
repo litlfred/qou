@@ -15,10 +15,8 @@ arises from the linking number orientation.
 - [alford1999] https://doi.org/10.1016/S0550-3213(98)00668-3
 - [leitner2026] Ch. 7, §Strangelet Stability
 
-**Ground ring**: `ℝ` (archimedean realisation).
-Evaluates formal results at q₀ ≈ 1.1098 for comparison with
-experimental data. NOT part of the formal proof chain.
-See `GroundRingAnnotations.lean`.
+**Ground ring**: `ℝ` (archimedean realisation). No value of `q` is fixed
+here and no measured value enters this file.
 -/
 
 noncomputable section
@@ -88,13 +86,6 @@ def hopf_crossing_energy (q : ℝ) : ℝ := q + q⁻¹
 -- Ref: [alford1999]
 def cfl_gap (q : ℝ) : ℝ := hopf_crossing_energy q
 
-/-- At q = 1.1097, the CFL gap is approximately 2.011 Skein units. -/
--- Ref: [leitner2026] Ch. 7
-theorem cfl_gap_approx :
-    cfl_gap 1.1097 > 2 ∧ cfl_gap 1.1097 < 2.1 := by
-  unfold cfl_gap hopf_crossing_energy
-  constructor <;> norm_num
-
 /-- Borromean binding per baryon number at substrate parameter q.
     Uses the topological mass formula with V_B = 7.32772. -/
 -- Ref: [leitner2026] Ch. 7
@@ -106,13 +97,6 @@ def borromean_binding_per_baryon (q : ℝ) (hq : q > 1) : ℝ :=
 -- Ref: [leitner2026] Ch. 7
 def diquark_binding_per_baryon (q : ℝ) : ℝ :=
   (3 / 2) * (q + q⁻¹)
-
-/-- At q = 1.1097, Borromean binding vastly exceeds diquark binding. -/
--- Ref: [leitner2026] Ch. 7
-theorem borromean_dominates_diquark :
-    diquark_binding_per_baryon 1.1097 < 4 := by
-  unfold diquark_binding_per_baryon
-  norm_num
 
 end QOU.Archimedean
 

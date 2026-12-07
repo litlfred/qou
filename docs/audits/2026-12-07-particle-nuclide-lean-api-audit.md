@@ -103,3 +103,23 @@ open proof in the target file.
    Deuteron, triton, helion and alpha then `uses` it.
 4. **Measured numbers in other targets (math).** borromean-baryon,
    borromean-quark, categorical-meson, hopf-diquark: same treatment as 2.
+
+## Correction after reading each file (same day)
+
+The first scan counted decimal literals, so it over-counted. Reading each file:
+
+| File | What the decimals are | Measured? | Action |
+|---|---|---|---|
+| `categorical-proton.lean` | q₀ = 1.10998, 938.272 MeV | yes | retired to fsh-guts; block points at `protonContent` |
+| `categorical-neutron.lean` | q₀ = 1.10998, 939.565 MeV, 1.293 MeV | yes | retired to fsh-guts; block points at `neutronContent` |
+| `hopf-diquark.lean` | two theorems at q = 1.1097 (the numerical q₀) | yes | the two theorems removed (whole-file copy in fsh-guts) |
+| `borromean-baryon.lean`, `borromean-quark.lean` | 7.32772, a truncated Vol(Borromean) | no: a mathematical constant, not a measurement | unchanged (an exactness issue, not an empirical one) |
+| `categorical-meson.lean` | a DOI | no | unchanged |
+| up/down quark, neutrino, positron, hadron | comments or DOIs | no | unchanged |
+
+So three Lean targets carried measured values, not six. None is left in a Lean target of a particle block.
+
+## Done on this branch
+
+- `def:nuclide` (Lean `Nucleus`): isotope, isobar and isotone as decidable relations; any two force equality (`Nucleus.eq_of_isotope_of_isotone`, `eq_of_isotope_of_isobar`, `eq_of_isobar_of_isotone`); `triton_helion_isobar`, `deuteron_triton_isotope`. Deuteron, triton, helion and alpha now use it.
+- Open: the antineutrino word σ₁⁻¹ (N8) has no Lean declaration.

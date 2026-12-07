@@ -92,17 +92,17 @@ PARTICLES = (
     # data-ref: qou.library.pdg-2024.k-pm-mass
     {'id': 'kaon-plus', 'label': 'def:kaon', 'symbol': 'K⁺', 'kind': 'meson', 'lean_ref': 'qou:QOU.StandardModel.Particles.kaonPlus', 'lean_data': ('qou:QOU.StandardModel.Particles.kaonPlus',), 'word': (2, (1, 1)), 'element': None, 'charge': None, 'isospin_weight': None, 'generation': None, 'antiparticle': None, 'content': ('up-quark', 'anti:strange-quark'), 'nuclide': None, 'comparison': ('qou.library.pdg-2024.k-pm-mass',)},
     # defined-in: def:categorical-proton
-    # lean-ref: qou:QOU.LiftingDescent.Torsion.CategoricalProton defines
+    # lean-ref: qou:QOU.StandardModel.Particles.protonContent defines
     # lean-ref: qou:QOU.StandardModel.Particles.protonContent
     # lean-ref: qou:QOU.BraidKnot.borromeanBraidWord3
     # data-ref: qou.library.codata-2022.proton-mass-energy-equivalent-in-mev
-    {'id': 'proton', 'label': 'def:categorical-proton', 'symbol': 'p', 'kind': 'baryon', 'lean_ref': 'qou:QOU.LiftingDescent.Torsion.CategoricalProton', 'lean_data': ('qou:QOU.StandardModel.Particles.protonContent', 'qou:QOU.BraidKnot.borromeanBraidWord3'), 'word': (3, (1, -2, 1, -2, 1, -2)), 'element': None, 'charge': None, 'isospin_weight': 1, 'generation': None, 'antiparticle': None, 'content': ('up-quark', 'up-quark', 'down-quark'), 'nuclide': None, 'comparison': ('qou.library.codata-2022.proton-mass-energy-equivalent-in-mev',)},
+    {'id': 'proton', 'label': 'def:categorical-proton', 'symbol': 'p', 'kind': 'baryon', 'lean_ref': 'qou:QOU.StandardModel.Particles.protonContent', 'lean_data': ('qou:QOU.StandardModel.Particles.protonContent', 'qou:QOU.BraidKnot.borromeanBraidWord3'), 'word': (3, (1, -2, 1, -2, 1, -2)), 'element': None, 'charge': None, 'isospin_weight': 1, 'generation': None, 'antiparticle': None, 'content': ('up-quark', 'up-quark', 'down-quark'), 'nuclide': None, 'comparison': ('qou.library.codata-2022.proton-mass-energy-equivalent-in-mev',)},
     # defined-in: def:categorical-neutron
-    # lean-ref: qou:QOU.LiftingDescent.Torsion.CategoricalNeutron defines
+    # lean-ref: qou:QOU.StandardModel.Particles.neutronContent defines
     # lean-ref: qou:QOU.StandardModel.Particles.neutronContent
     # lean-ref: qou:QOU.BraidKnot.borromeanBraidWord3
     # data-ref: qou.library.codata-2022.neutron-mass-energy-equivalent-in-mev
-    {'id': 'neutron', 'label': 'def:categorical-neutron', 'symbol': 'n', 'kind': 'baryon', 'lean_ref': 'qou:QOU.LiftingDescent.Torsion.CategoricalNeutron', 'lean_data': ('qou:QOU.StandardModel.Particles.neutronContent', 'qou:QOU.BraidKnot.borromeanBraidWord3'), 'word': (3, (1, -2, 1, -2, 1, -2)), 'element': None, 'charge': None, 'isospin_weight': -1, 'generation': None, 'antiparticle': None, 'content': ('up-quark', 'down-quark', 'down-quark'), 'nuclide': None, 'comparison': ('qou.library.codata-2022.neutron-mass-energy-equivalent-in-mev',)},
+    {'id': 'neutron', 'label': 'def:categorical-neutron', 'symbol': 'n', 'kind': 'baryon', 'lean_ref': 'qou:QOU.StandardModel.Particles.neutronContent', 'lean_data': ('qou:QOU.StandardModel.Particles.neutronContent', 'qou:QOU.BraidKnot.borromeanBraidWord3'), 'word': (3, (1, -2, 1, -2, 1, -2)), 'element': None, 'charge': None, 'isospin_weight': -1, 'generation': None, 'antiparticle': None, 'content': ('up-quark', 'down-quark', 'down-quark'), 'nuclide': None, 'comparison': ('qou.library.codata-2022.neutron-mass-energy-equivalent-in-mev',)},
     # defined-in: def:deuteron
     # lean-ref: qou:QOU.StandardModel.Particles.deuteron defines
     # lean-ref: qou:QOU.StandardModel.Particles.deuteron
@@ -156,6 +156,9 @@ FAMILIES = (
     # defined-in: def:localized-hadron
     # lean-ref: qou:QOU.LocalizedHadron defines
     {'label': 'def:localized-hadron', 'kind': 'hadron', 'lean_ref': 'qou:QOU.LocalizedHadron'},
+    # defined-in: def:nuclide
+    # lean-ref: qou:QOU.StandardModel.Particles.Nucleus defines
+    {'label': 'def:nuclide', 'kind': 'nucleus', 'lean_ref': 'qou:QOU.StandardModel.Particles.Nucleus'},
     # defined-in: def:stable-nucleus
     # lean-ref: qou:QOU.Torsion.StableNucleus defines
     {'label': 'def:stable-nucleus', 'kind': 'nucleus', 'lean_ref': 'qou:QOU.Torsion.StableNucleus'},

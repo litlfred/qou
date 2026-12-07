@@ -103,6 +103,7 @@
     {"label": "def:categorical-meson", "kind": "meson"},
     {"label": "def:hopf-diquark", "kind": "hadron"},
     {"label": "def:localized-hadron", "kind": "hadron"},
+    {"label": "def:nuclide", "kind": "nucleus"},
     {"label": "def:stable-nucleus", "kind": "nucleus"},
     {"label": "def:isotope-knot", "kind": "nucleus"},
     {"label": "def:atom-knot", "kind": "atom"},
