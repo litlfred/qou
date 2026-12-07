@@ -924,6 +924,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     m_p_sig = _m(obs["m_p_MeV"]["sigma_exp"])
     m_n_exp = _m(obs["m_n_MeV"]["exp"])
     m_n_sig = _m(obs["m_n_MeV"]["sigma_exp"])
+    _dn_mev = _m(obs["m_n_MeV"]["pred"]) - m_n_exp  # constituent neutron offset (pred - exp), MeV
+    _dp_mev = _m(obs["m_p_MeV"]["pred"]) - m_p_exp
+    _mn_ppm_txt = _fmt_fixed(_m(obs["m_n_MeV"]["rel_ppb"]) / TEN_3, 1, signed=True)
 
     nuclide_records: list[dict[str, Any]] = []
     for e in ame:
@@ -2521,6 +2524,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "MTAU_PDG24_PULL": _fmt_fixed(mtau_pull_p24, 2, signed=True),
         "MN_REL_PPM": _fmt_fixed(_m(obs["m_n_MeV"]["rel_ppb"]) / TEN_3, 1, signed=True),
         "N_MEAS_NUCLIDES": f"{len(nuclide_records):,}",
+        "MASS_MEAN_PCT_ROW": _fmt_fixed(_mean(all_m_rels) * HUNDRED, 3),
+        "MASS_MEDIAN_PCT_ROW": _fmt_fixed(_median(all_m_rels) * HUNDRED, 3),
+        "MASS_PROP_BINDING_PCT": _fmt_fixed(_mean(all_b_rels) * HUNDRED, 2),
+        "MASS_PROP_B_OVER_M_PCT": _fmt_fixed(_mean([x["b_exp"] / x["m_exp"] for x in nuclide_records]) * HUNDRED, 3),
+        "MASS_PROP_NEUTRON_FLOOR_PCT": _fmt_fixed(_mean([abs(mpf(x["N"]) * _dn_mev + mpf(x["Z"]) * _dp_mev) / x["m_exp"] for x in nuclide_records]) * HUNDRED, 4),
+        "MASS_PROP_BINDING_ONLY_PCT": _fmt_fixed(_mean([abs(x["b_pred"] - x["b_exp"]) / x["m_exp"] for x in nuclide_records]) * HUNDRED, 4),
+        "MASS_PROP_SAME_SIGN": f"{sum(1 for x in nuclide_records if (mpf(x['N']) * _dn_mev) * (x['b_exp'] - x['b_pred']) > 0):,}",
+        "MN_OFFSET_MEV": _fmt_fixed(_dn_mev, 4, signed=True),
         "NUCLEAR_MASS_BAND_ROWS": "\n".join(mass_band_rows),
         "REPRESENTATIVE_NUCLIDE_ROWS": "\n".join(rep_rows),
         "FEWBODY_BINDING_ROWS": "\n".join(fewbody_rows),
