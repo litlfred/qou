@@ -9,7 +9,7 @@ tags:
     - lean
     - cache
 created_at: 2026-12-07T21:15:00Z
-updated_at: 2026-12-07T22:25:00Z
+updated_at: 2026-12-07T23:45:00Z
 parent: qou-8h7w
 ---
 
@@ -24,3 +24,7 @@ Running: `scripts/lean-direct-cone.sh --all -k -j4` on main 81793729054 (7,078 m
 ## 2026-12-07T22:25Z progress
 
 581 of 7,078 modules done (the build resumes where it stopped; detached runs are stopped when the cloud session idles, so it now runs attended). ETA unchanged: about 2026-12-08T02:30Z. Failure deadline unchanged: 04:00Z.
+
+## 2026-12-07T23:45Z progress
+
+2,243 of 7,078 modules done; the later modules are heavier, so the rate has dropped. **New ETA: about 2026-12-08T05:30Z. New failure deadline: 07:30Z** (replaces 02:30Z / 04:00Z).
