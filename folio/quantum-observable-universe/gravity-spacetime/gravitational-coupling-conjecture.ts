@@ -17,12 +17,17 @@ export default conjecture({
     "prose:cr-structure-lorentzian-lift",
     "rem:gravitational-coupling-routes",
   ],
-  cites: ["fefferman1976", "lee1986"],
+  cites: ["fefferman1976", "lee1986", "graham1987", "cap-gover2006"],
   authorNotes: [
     {
       kind: "note",
       date: "2026-11-29",
       body: "Added for owner choice B on issue #10362. No Lean sibling: the statement needs the Fefferman metric and its Ricci tensor, which are not in Mathlib.",
+    },
+    {
+      kind: "note",
+      date: "2026-12-07",
+      body: "Restated on the owner's card (13:58Z, thread 'Derive the Standard Model scope', bean qou-5fdx). The 2026-11-29 form (source T^(q) alone) has no solution for any kappa or Lambda: on the null fibre generator K, Ric(K,K) > 0 while every stress pulled back from M vanishes. Lean: QOU.GravitySpacetime.FeffermanFibreSourceObstruction.no_einstein_pulledBack (constant Webster curvature models). Audit: docs/audits/2026-12-07-gravity-route-b-fibre-obstruction.md. The conjecture now carries a fibre-coupled source T^fib.",
     },
   ],
   tags: ["gravity", "newton-constant", "fefferman-metric", "conjecture", "scope"],
