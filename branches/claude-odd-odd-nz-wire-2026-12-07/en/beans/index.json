@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1885,
+      "count": 1883,
       "unit": "open beans"
     }
   },
@@ -9520,7 +9520,7 @@
     {
       "id": "qou-0ig1",
       "title": "Exposition: Bring's curve as Kepler's small stellated dodecahedron (icosahedral A5) beside the Klein-Bring icosahedral bridge",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-tpzf",
@@ -24869,7 +24869,7 @@
     {
       "id": "qou-7mhu",
       "title": "Remark interpreting [klein1888] at conj:magic-numbers-bring",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-vva9",
@@ -40781,7 +40781,7 @@
     {
       "id": "qou-dmkk",
       "title": "Compute: Hurwitz B_3 orbit of Bring's dessin monodromy triple",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "low",
       "parent": "qou-tpzf",
@@ -49568,6 +49568,21 @@
       "preview": "## Summary of Changes\n\nSession log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted.",
       "file": "beans/defs/qou-hhwe--session-claudesorry-resolve-refutable-leaf-2026-08.md",
       "page": "qou-hhwe/"
+    },
+    {
+      "id": "qou-hib2",
+      "title": "Quantum Schur–Weyl over a commutative ring R (q a unit): End_H free = U_R image; H image = U commutant",
+      "status": "in-progress",
+      "type": "feature",
+      "priority": "",
+      "parent": "qou-ifwe",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T08:50:52Z",
+      "updatedAt": "2026-12-07T08:50:52Z",
+      "preview": "Owner (2026-12-07, thread 'Prove Schur–Weyl over a commutative ring'): 'can we do over comm ring R?', 'do in parralel', 'this is part of strangulation mileston'.\n\nBranch claude/schur-weyl-commring-2026-12-07. Plan: /mnt/project-files/schur-weyl-ring-2026-12-07/plan.md.\n\nDone (Lean, sorry-free, axioms propext/choice/Quot.sound):\n- M1 QSchurUpperBound over any CommRing (determining entries injective",
+      "file": "beans/defs/qou-hib2--quantum-schurweyl-over-a-commutative-ring-r-q-a-un.md",
+      "page": "qou-hib2/"
     },
     {
       "id": "qou-hihk",
@@ -101987,14 +102002,14 @@
         "file": "beans/defs/qou-ifwe--constructive-strata-isolate-choice-zorn-excluded-m.md",
         "status": "in-progress",
         "epics": 9,
-        "total": 49,
+        "total": 50,
         "closed": 23,
-        "open": 26,
-        "inProgress": 10,
+        "open": 27,
+        "inProgress": 11,
         "todo": 16,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.46938775510204084,
+        "share": 0.46,
         "page": "qou-ifwe/"
       },
       {
@@ -102004,13 +102019,13 @@
         "status": "todo",
         "epics": 10,
         "total": 573,
-        "closed": 367,
-        "open": 206,
+        "closed": 368,
+        "open": 205,
         "inProgress": 2,
-        "todo": 204,
+        "todo": 203,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6404886561954625,
+        "share": 0.6422338568935427,
         "page": "qou-lpep/"
       },
       {
@@ -102100,13 +102115,13 @@
         "status": "in-progress",
         "epics": 28,
         "total": 522,
-        "closed": 174,
-        "open": 340,
+        "closed": 176,
+        "open": 338,
         "inProgress": 5,
-        "todo": 334,
+        "todo": 332,
         "draft": 1,
         "unclassified": 8,
-        "share": 0.33852140077821014,
+        "share": 0.3424124513618677,
         "page": "b9cj/"
       },
       {
@@ -102159,8 +102174,8 @@
       }
     ],
     "orphanOpen": 58,
-    "openTotal": 1885,
-    "coveredOpen": 1816,
+    "openTotal": 1883,
+    "coveredOpen": 1814,
     "duplicateIds": 0
   }
 }

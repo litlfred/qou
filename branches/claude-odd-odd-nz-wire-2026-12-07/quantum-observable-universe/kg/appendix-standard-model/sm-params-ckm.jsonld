@@ -13,6 +13,9 @@
   "label": "prose:sm-params-ckm",
   "kind": "prose",
   "title": "Quark mixing (4)",
+  "cites": [
+    "references/kobayashi-maskawa1973"
+  ],
   "tags": [
     "appendix",
     "standard-model",
