@@ -1,11 +1,11 @@
 ---
 # qou-9f4h
 title: 'GAP: derive a structural per-partition truncation selector lambda -> k_lambda, or prove none exists (the rule in the compute is FITTED)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-10-10T18:19:11Z
-updated_at: 2026-11-29T10:24:42Z
+updated_at: 2026-12-07T02:55:00Z
 parent: b9cj
 ---
 
@@ -479,3 +479,10 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
 
 `LocalityRenewal.lean` (PR #12649): `slot_renewal` gives f_{N+j}(x) = f_N(x) + f_j(q^{-2N} x) and `observation_renewal` gives the remainder beyond radius N as the same law scaled by rho^N. If k_lambda is a depth cut-off of this slot, the remainder is a known computation, so the infinite-depth value can be computed and no per-partition selector is needed. Check first that the brane-tower k_lambda is this slot depth.
+
+## 2026-12-07 — claimed: renewal test (issue #12699, branch claude/klambda-renewal)
+
+Claimed by thread "Replace the fitted k_λ selector with renewal". Preregistered in
+`docs/audits/2026-12-07-klambda-renewal-prereg.md` before any proof. Proving H1–H3 in
+`MTower/TruncationRenewal.lean`. Predicted: renewal gives the k = ∞ value exactly but no
+finite k; removing the fitted rule then means k = ∞, an owner decision.
