@@ -93,6 +93,14 @@ dispatchable route is `build.yml`, which calls the platform's
 - **Small-moderate fixes for related bugs ride on the active PR.** When working on PR X surfaces a bug in adjacent code (a sibling probe, an upstream stale witness, a producer-vs-manifest mismatch, an invalid Hecke representation in a related script, etc.), default to fixing it inline on PR X — do **not** spawn a new branch / PR Y unless the fix is large or in a clearly unrelated domain. The reviewer is already loaded on the area; an extra 1-3 commit fix is far cheaper to review than a separate PR that re-establishes the context. State the bug + chosen scope in the PR description or a top comment so the reviewer sees the rationale; file the lower-priority leftover (e.g. "centralise the Hoefsmit utility module") as a follow-up. This rule complements "combine related work into one branch" above, applying it specifically to bugs surfaced mid-review.
 ## Branch + PR workflow (STRICT — supersedes default "no auto-PR" guidance for this repo)
 
+**Ask before any math PR (owner card, 2026-12-07 18:47Z, *"Ask before any math PR"*).**
+A math PR is one that changes paper content (`folio/`), Lean, or a computed or
+scored result. Before opening one, post a decision card offering the PR (what it
+adds, what moves), and open it only on the owner's tap. This replaces the
+2026-12-03 rule that every new result opens a PR without asking. Branches,
+commits and pushes stay pre-authorised, and a PR that changes only process,
+tooling or docs (skills, scripts, ledgers, audits) still opens without asking.
+
 **Always create a branch and open a PR at the start of every work
 tranche.** Don't accumulate uncommitted work on `main` or on a stale
 branch — push intent visibility to the PR layer from the first
@@ -123,7 +131,7 @@ ephemeral.
    `claude/laurent-q-trace-optimization-2026-05-20`, not
    `claude/respond-to-user-2026-05-20`.
 
-2. **Open the PR FIRST — ASAP, and NEVER ask permission.** The PR
+2. **Open the PR FIRST — ASAP; for a math PR, after the owner's tap (box above).** The PR
    is the very first action after the first commit — before any
    further work. Create the branch, make the first commit (even a
    stub), open the PR immediately. Then continue working. The PR body
@@ -131,9 +139,10 @@ ephemeral.
    accumulate multiple commits before opening the PR** — the PR is
    the visibility artifact, not the code.
 
-   **Do NOT ask "want me to open the PR?" / "should I open a PR?".**
-   Asking is itself a policy violation: branch + PR creation carries a
-   standing authorization (supersession note above), so just do it.
+   **For a non-math PR, do NOT ask "want me to open the PR?".**
+   Branch + PR creation for process, tooling and docs carries a standing
+   authorization (supersession note above), so just do it. A math PR is
+   offered on a decision card first (owner card 2026-12-07).
    The branch, the commits, the push, and the PR are **all
    pre-authorized** — the only git action that ever requires explicit
    user permission is the **merge** (rule 7). If you catch yourself
