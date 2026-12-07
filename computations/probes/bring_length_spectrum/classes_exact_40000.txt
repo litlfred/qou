@@ -1,0 +1,6 @@
+t =     (2+5φ)  elements   280  oriented classes   40  geodesics 20
+t =     (3+5φ)  elements   352  oriented classes   60  geodesics 30
+t =    (8+10φ)  elements    76  oriented classes   20  geodesics 10
+t =    (8+15φ)  elements   384  oriented classes  120  geodesics 60
+t =   (12+20φ)  elements   296  oriented classes  120  geodesics 60
+t =   (17+25φ)  elements   240  oriented classes  120  geodesics 60
