@@ -1,6 +1,6 @@
 import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -79,16 +79,6 @@ section RealPlace
 restricted to the pairs whose product also lies in `D`. -/
 def AdditiveOn {K : Type*} [CommRing K] (D : Set K) (f : K → K) : Prop :=
   ∀ x ∈ D, ∀ y ∈ D, F x y ∈ D → f (F x y) = f x + f y
-
-/-- At the real place the domain `(-1, ∞)` is a full group under `F`: `x ↦ log (1 + x)` is
-additive there. -/
-theorem log_one_add_additiveOn :
-    AdditiveOn (Set.Ioi (-1 : ℝ)) (fun s => Real.log (1 + s)) := by
-  intro x hx y hy _
-  have hx' : 0 < 1 + x := by have := Set.mem_Ioi.mp hx; linarith
-  have hy' : 0 < 1 + y := by have := Set.mem_Ioi.mp hy; linarith
-  simp only [one_add_F]
-  exact Real.log_mul hx'.ne' hy'.ne'
 
 end RealPlace
 

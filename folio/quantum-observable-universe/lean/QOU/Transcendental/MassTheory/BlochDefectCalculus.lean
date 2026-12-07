@@ -6,6 +6,7 @@ import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.NumberTheory.ZetaValues
 import Mathlib.Analysis.PSeries
 import QOU.Transcendental.Core.InvSquareRateLocatedCut
+import QOU.Core.BlochDefectCalculusAlgebra
 
 /-!
 # The calculus of the weight-three defect `ζ(3) − Li₃(e^{−x})`
@@ -70,17 +71,6 @@ noncomputable def F2 (y : ℝ) : ℝ := log (1 - exp (-y))
 
 /-! ## Elementary facts -/
 
-theorem succ_pos' (n : ℕ) : (0 : ℝ) < (n : ℝ) + 1 := by positivity
-
-/-- `e^{−(n+1)y} = (e^{−y})^{n+1}`. -/
-theorem exp_neg_mul_eq_pow (n : ℕ) (y : ℝ) :
-    exp (-(((n : ℝ) + 1) * y)) = exp (-y) ^ (n + 1) := by
-  rw [← Real.exp_nat_mul]; push_cast; ring_nf
-
-/-- For `y ≥ 0`, `e^{−(n+1)y} ≤ 1`. -/
-theorem exp_neg_mul_le_one (n : ℕ) {y : ℝ} (hy : 0 ≤ y) : exp (-(((n : ℝ) + 1) * y)) ≤ 1 := by
-  rw [exp_le_one_iff]; have := succ_pos' n; nlinarith
-
 /-- `∑ 1/(n+1)^p` is summable for `p ≥ 2`. -/
 theorem summable_inv_succ_pow {p : ℕ} (hp : 1 < p) :
     Summable (fun n : ℕ => 1 / ((n : ℝ) + 1) ^ p) := by
@@ -107,38 +97,23 @@ theorem hasDerivAt_g1 (n : ℕ) (y : ℝ) : HasDerivAt (g1 n) (g2 n y) y := by
   unfold g2
   field_simp
 
-/-! ## Bounds -/
+/-! ## Bounds
 
-theorem abs_g0_le (n : ℕ) {y : ℝ} (hy : 0 ≤ y) : ‖g0 n y‖ ≤ 1 / ((n : ℝ) + 1) ^ 3 := by
-  have hc := succ_pos' n
-  have he := exp_neg_mul_le_one n hy
-  have hp := exp_pos (-(((n : ℝ) + 1) * y))
-  rw [Real.norm_eq_abs, g0, abs_div, abs_of_pos (by positivity : (0:ℝ) < ((n:ℝ)+1)^3)]
-  apply div_le_div_of_nonneg_right _ (by positivity)
-  rw [abs_le]; constructor <;> linarith
+The term bounds `|g0 n y| ≤ 1/(n+1)³`, `|g1 n y| ≤ 1/(n+1)²`, `|g2 n y| ≤ (e^{−a})^{n+1}` and
+`e^{−(n+1)y} ≤ 1` are algebra of any sum-to-product `E` and live in
+`QOU.Core.BlochDefectCalculusAlgebra` (`mul_succ_mem_Ioc`, `abs_one_sub_div_le`,
+`abs_div_sq_le`, `abs_neg_div_le`); here they are applied to `Real.exp`. -/
 
-theorem abs_g1_le (n : ℕ) {y : ℝ} (hy : 0 ≤ y) : ‖g1 n y‖ ≤ 1 / ((n : ℝ) + 1) ^ 2 := by
-  have hc := succ_pos' n
-  have he := exp_neg_mul_le_one n hy
-  have hp := exp_pos (-(((n : ℝ) + 1) * y))
-  rw [Real.norm_eq_abs, g1, abs_div, abs_of_pos hp,
-    abs_of_pos (by positivity : (0:ℝ) < ((n:ℝ)+1)^2)]
-  exact div_le_div_of_nonneg_right he (by positivity)
-
-/-- On `y > a > 0`, `|g2 n y| ≤ (e^{−a})^{n+1}`. -/
-theorem abs_g2_le (n : ℕ) {a y : ℝ} (hy : a < y) :
-    ‖g2 n y‖ ≤ exp (-a) ^ (n + 1) := by
-  have hc := succ_pos' n
-  have hp := exp_pos (-(((n : ℝ) + 1) * y))
-  rw [Real.norm_eq_abs, g2, abs_neg, abs_div, abs_of_pos hp, abs_of_pos hc,
-    ← exp_neg_mul_eq_pow]
-  calc exp (-(((n : ℝ) + 1) * y)) / ((n : ℝ) + 1) ≤ exp (-(((n : ℝ) + 1) * y)) := by
-        apply div_le_self hp.le; linarith
-    _ ≤ exp (-(((n : ℝ) + 1) * a)) := by
-        apply exp_le_exp.mpr; nlinarith
+/-- `0 < e^{−(n+1)y} ≤ 1` for `y ≥ 0` (`Real.exp_add` into the Core law). -/
+theorem exp_mem (n : ℕ) {y : ℝ} (hy : 0 ≤ y) :
+    0 < exp (-(((n : ℝ) + 1) * y)) ∧ exp (-(((n : ℝ) + 1) * y)) ≤ 1 :=
+  mul_succ_mem_Ioc exp Real.exp_add n y (exp_pos _) (by rw [exp_le_one_iff]; linarith)
 
 theorem summable_g0 (y : ℝ) (hy : 0 ≤ y) : Summable (fun n => g0 n y) :=
-  Summable.of_norm_bounded (summable_inv_succ_pow (by norm_num)) (fun n => abs_g0_le n hy)
+  Summable.of_norm_bounded (summable_inv_succ_pow (p := 3) (by norm_num))
+    (fun n => by
+      have h := exp_mem n hy
+      exact abs_one_sub_div_le n h.1 h.2)
 
 /-! ## The three derivative laws -/
 
@@ -147,7 +122,7 @@ theorem hasDerivAt_F0 {x : ℝ} (hx : 0 < x) : HasDerivAt F0 (F1 x) x := by
   unfold F0 F1
   exact hasDerivAt_tsum_of_isPreconnected (summable_inv_succ_pow (p := 2) (by norm_num))
     isOpen_Ioi isPreconnected_Ioi (fun n y _ => hasDerivAt_g0 n y)
-    (fun n y hy => abs_g1_le n (le_of_lt hy)) (y₀ := x) hx (summable_g0 x hx.le) hx
+    (fun n y hy => abs_div_sq_le n (exp_mem n (le_of_lt hy)).1 (exp_mem n (le_of_lt hy)).2) (y₀ := x) hx (summable_g0 x hx.le) hx
 
 /-- `∑ g2 n y = log(1 − e^{−y})` for `y > 0`. -/
 theorem hasSum_g2 {y : ℝ} (hy : 0 < y) : HasSum (fun n => g2 n y) (F2 y) := by
@@ -158,7 +133,7 @@ theorem hasSum_g2 {y : ℝ} (hy : 0 < y) : HasSum (fun n => g2 n y) (F2 y) := by
   rw [neg_neg] at h
   convert h using 1
   funext n
-  rw [g2, exp_neg_mul_eq_pow]
+  rw [g2, multiplicative_succ_mul exp Real.exp_add n y]
 
 /-- **`F₁′ = F₂` on `x > 0`.** -/
 theorem hasDerivAt_F1 {x : ℝ} (hx : 0 < x) : HasDerivAt F1 (F2 x) x := by
@@ -169,9 +144,11 @@ theorem hasDerivAt_F1 {x : ℝ} (hx : 0 < x) : HasDerivAt F1 (F2 x) x := by
       (summable_geometric_of_lt_one (exp_pos _).le hr)
   have hx2 : x ∈ Ioi (x / 2) := by simp only [mem_Ioi]; linarith
   have h := hasDerivAt_tsum_of_isPreconnected hu isOpen_Ioi isPreconnected_Ioi
-    (fun n y _ => hasDerivAt_g1 n y) (fun n y hy => abs_g2_le n hy) hx2
+    (fun n y _ => hasDerivAt_g1 n y) (fun n y hy => abs_neg_div_le n (exp_pos _) (by
+      rw [← multiplicative_succ_mul exp Real.exp_add n _]
+      exact exp_le_exp.mpr (by nlinarith [succ_pos' n, mul_pos (succ_pos' n) (sub_pos.mpr (mem_Ioi.mp hy))]))) hx2
     (Summable.of_norm_bounded (summable_inv_succ_pow (p := 2) (by norm_num))
-      (fun n => abs_g1_le n hx.le)) hx2
+      (fun n => abs_div_sq_le n (exp_mem n hx.le).1 (exp_mem n hx.le).2)) hx2
   unfold F1
   rwa [(hasSum_g2 hx).tsum_eq] at h
 
@@ -193,13 +170,13 @@ theorem hasDerivAt_F2 {x : ℝ} (hx : 0 < x) : HasDerivAt F2 (1 / (exp x - 1)) x
 theorem continuousOn_F0 : ContinuousOn F0 (Ici 0) := by
   unfold F0
   refine continuousOn_tsum (fun n => ?_) (summable_inv_succ_pow (p := 3) (by norm_num))
-    (fun n y hy => abs_g0_le n hy)
+    (fun n y hy => abs_one_sub_div_le n (exp_mem n hy).1 (exp_mem n hy).2)
   exact (by unfold g0; fun_prop : Continuous (g0 n)).continuousOn
 
 theorem continuousOn_F1 : ContinuousOn F1 (Ici 0) := by
   unfold F1
   refine continuousOn_tsum (fun n => ?_) (summable_inv_succ_pow (p := 2) (by norm_num))
-    (fun n y hy => abs_g1_le n hy)
+    (fun n y hy => abs_div_sq_le n (exp_mem n hy).1 (exp_mem n hy).2)
   exact (by unfold g1; fun_prop : Continuous (g1 n)).continuousOn
 
 theorem F0_zero : F0 0 = 0 := by
@@ -251,7 +228,7 @@ theorem deltaB3_exp_half (y : ℝ) :
   congr 1; funext n
   have : (exp (y / 2) ^ 2)⁻¹ = exp (-y) := by
     rw [← Real.exp_nat_mul, ← Real.exp_neg]; congr 1; push_cast; ring
-  rw [this, ← exp_neg_mul_eq_pow]; push_cast; ring_nf
+  rw [this, ← multiplicative_succ_mul exp Real.exp_add n _]; push_cast; ring_nf
 
 theorem deltaB3_exp_half_fun :
     (fun y => AlphaEmFormCConditionalContent.deltaB3 (exp (y / 2))) = F0 :=
@@ -267,14 +244,14 @@ theorem F0_convergesTo {y : ℝ} (hy : 0 ≤ y) :
     have hk : (1 : ℝ) ≤ (k : ℝ) + 1 := by linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
     have h3 : 1 / ((k : ℝ) + 1) ^ 3 ≤ 1 / ((k : ℝ) + 1) ^ 2 :=
       one_div_pow_le_one_div_pow_of_le hk (by norm_num)
-    exact (Real.norm_eq_abs _ ▸ abs_g0_le k hy).trans h3
+    exact (Real.norm_eq_abs _ ▸ abs_one_sub_div_le k (exp_mem k hy).1 (exp_mem k hy).2).trans h3
 
 /-- **`F₁(y) = Li₂(e^{−y})` is a located cut for `y ≥ 0`, by the rate `2/(n+1)`**
 (coev routing, route (a)): `|g1 n y| ≤ 1/(n+1)²`. -/
 theorem F1_convergesTo {y : ℝ} (hy : 0 ≤ y) :
     QOU.Core.CutLimit.ConvergesTo (fun n => ∑ k ∈ Finset.range n, g1 k y) (F1 y) :=
   QOU.Transcendental.InvSquareRateLocatedCut.convergesTo_tsum_of_abs_le_inv_sq fun k =>
-    Real.norm_eq_abs _ ▸ abs_g1_le k hy
+    Real.norm_eq_abs _ ▸ abs_div_sq_le k (exp_mem k hy).1 (exp_mem k hy).2
 
 end BlochDefectCalculus
 end QOU.Archimedean

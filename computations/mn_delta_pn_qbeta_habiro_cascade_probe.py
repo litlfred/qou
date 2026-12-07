@@ -91,7 +91,7 @@ DELTA_PN_SIGMA = "5.4e-7"  # dominated by m_n σ (m_p far better known)
 # Q_β ladder rung values from qbeta/qbeta-ck-cache.witness.json.
 Q_N2 = "0.782334410277840137760143636388"  # c_2 only, DERIVED
 Q_N3_CAL = "0.78233341"                     # c_3 cal-anchored
-C3_TARGET = "-2.06934257711516783787971951725"  # cal-anchored c_3
+C3_TARGET = __import__("qbeta_utils").c3_proton_str(50)  # cal-anchored c_3
 
 
 def quantum_int(n: int, q: mpf) -> mpf:

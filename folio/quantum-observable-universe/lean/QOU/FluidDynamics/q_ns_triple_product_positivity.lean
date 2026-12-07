@@ -170,7 +170,7 @@ noncomputable def WN (la lb : K) (s i : ℕ) : K :=
   else PP * (qi * qi) ^ (i - (s + 1)) * muC q la (i - (s + 2)) * nuC q lb (i - (s + 2))
 
 /-- The tail `span {u^±_i : i > s}`. -/
-noncomputable def Ytail (a b : OqSU2 K q) (s : ℕ) : Submodule K (OqSU2 K q) :=
+def Ytail (a b : OqSU2 K q) (s : ℕ) : Submodule K (OqSU2 K q) :=
   Submodule.span K {x | ∃ i, s < i ∧ (x = uP q a b i ∨ x = uM q a b i)}
 
 /-! ## A column of a tridiagonal matrix -/

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "honda1970",
+  "type": "article-journal",
+  "title": "On the theory of commutative formal groups",
+  "author": [
+    {
+      "family": "Honda",
+      "given": "Taira"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1970
+      ]
+    ]
+  },
+  "container-title": "Journal of the Mathematical Society of Japan",
+  "volume": "22",
+  "issue": "2",
+  "page": "213-246",
+  "DOI": "10.2969/jmsj/02220213",
+  "URL": "https://www.jstage.jst.go.jp/article/jmath1948/22/2/22_2_213/_pdf/-char/en",
+  "note": "Light-ingest 2026-12-06: open access (J-STAGE, journal free access). Bibliographic data read from the J-STAGE page; PDF text not read."
+}

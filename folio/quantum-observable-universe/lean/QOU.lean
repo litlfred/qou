@@ -92,6 +92,7 @@ import QOU.Core.RegularityAlgebra
 import QOU.Core.ColourFidelityRealAlgebra
 import QOU.Core.KenyonChainKronRealAlgebra
 import QOU.Core.A4InterfaceMagnitudeAlgebra
+import QOU.Core.BarWeightAlgebra
 import QOU.Core.MobiusMutualChannelAlgebra
 import QOU.Core.ZagierCaseCCertificate
 import QOU.Core.KashaevLevelProduct
@@ -159,10 +160,8 @@ import QOU.Core.UniformShuntPressure
 import QOU.Core.TwoChannelTotalBindingFloor
 import QOU.Core.TowerHeightAttack
 import QOU.Core.TowerDissipativeReadings
-import QOU.Core.SuqHaarReal
 import QOU.Core.SqueezeModulus
 import QOU.Core.SpuriousClosureBinding
-import QOU.Core.SlotOriginReal
 import QOU.Core.SingleCrossingAlwaysBinds
 import QOU.Core.RingMassLinkingThreeStrand
 import QOU.Core.RelativeReebDatum
@@ -187,10 +186,18 @@ import QOU.Core.GammaGammaIsospinChannel
 import QOU.Core.GammaGammaVertexEigenvalues
 import QOU.Core.CoordinationSurfaceDeficit
 import QOU.Core.CoordinationBulkCriterion
+import QOU.Core.SurfaceExponentChainAlgebra
+import QOU.Core.PeriodPhaseAlgebra
+import QOU.Core.BlochDefectCalculusAlgebra
+import QOU.Core.FiveTwoHornAlgebra
+import QOU.Core.FiveTwoHornGeneric
 import QOU.Core.IntegerComplementIm
 import QOU.Core.BringCycleCount
 import QOU.Core.Fig8Li2Zeta6Motivic
 import QOU.Core.B3AggSecantCharacterisation
+import QOU.Core.IntegerStabilityAlgebra
+import QOU.Transcendental.MassTheory.B3AggSecantExponent
+import QOU.Transcendental.MassTheory.IntegerStability
 import QOU.Core.GammaGammaEscapesSingleCrossing
 import QOU.Core.FiveTwoFlattenedPentagon
 import QOU.Core.FiveTwoExtendIdentification
@@ -252,6 +259,11 @@ import QOU.Transcendental.Bridges.Liouville.CuspExcursion
 import QOU.Core.ConjectureCutForms
 import QOU.Transcendental.Realisation.ConjectureCutRealisation
 import QOU.Core.AlternatingSeriesStep
+import QOU.Core.KashaevSaddleFloor
+import QOU.Core.KashaevWindow
+import QOU.Core.LogSinCut
+import QOU.Core.SinPiCut
+import QOU.Core.CutLeOrder
 import QOU.Core.PeriodConjectureCuts
 import QOU.Transcendental.Bridges.Periods.Catalan
 import QOU.Transcendental.Bridges.Periods.ClausenPiThird
@@ -305,7 +317,8 @@ import QOU.Core.GammaMonomialCuts
 import QOU.Core.GammaMonomialAlgebra
 import QOU.Core.BraidSpectralConjectures
 import QOU.Core.PolylogTermAlgebra
-import QOU.Core.PolylogBernoulliCoeff
+import QOU.Core.PolylogCoefficientIdentities
+import QOU.Transcendental.Core.PolylogBernoulliCoeff
 import QOU.Transcendental.Bridges.Gamma.GammaMonomial
 import QOU.Core.CutArithmeticSigned
 import QOU.Transcendental.Realisation.CutArithmeticSignedRealisation
@@ -386,7 +399,11 @@ import QOU.Transcendental.MassTheory.Cl2PentagonFromBlochWigner
 import QOU.Transcendental.MassTheory.BlochGroupComplex
 import QOU.Transcendental.MassTheory.QWalkHeatKernel
 import QOU.Transcendental.MassTheory.MuonCarrierHeckeObstruction
+import QOU.Core.NonnegSumProd
 import QOU.Transcendental.MassTheory.KashaevValueCarrier
+import QOU.Transcendental.MassTheory.KashaevCarrierFacts
+import QOU.Transcendental.MassTheory.KashaevCarrierBridge
+import QOU.Transcendental.MassTheory.HbarDerivativeCarrier
 import QOU.Transcendental.MassTheory.LevelWeightSign
 import QOU.MassTheory.LevelWeightEnergy
 import QOU.MassTheory.MuonLevelRatio
@@ -792,6 +809,7 @@ import QOU.Transcendental.BraidKnotOctonion.LobNearZero
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingVolume
+import QOU.Core.TwistFillingNZAlgebra
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingNZ
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.KashaevFactorSigns
@@ -1961,6 +1979,7 @@ import QOU.Observations.GenuineDyadicBirthday
 import QOU.Observations.DyadicBirthdayHyperreal
 import QOU.Observations.DiophantineBirthday
 import QOU.Observations.DiophantineBirthdayScope
+import QOU.Observations.DiophantineBirthdayTrajectory
 import QOU.Transcendental.Observations.DiophantineBirthdayTrajectory
 import QOU.Observations.GonshorConvergence
 import QOU.Transcendental.BirthdayAxiomAudit
@@ -2083,7 +2102,7 @@ import MathlibExt.RothGammaProducer
 import MathlibExt.RothAuxiliaryPolynomial
 import MathlibExt.RothHouseBound
 import MathlibExt.RothAuxiliaryConstruction
-import MathlibExt.RothAuxiliary
+import QOU.Transcendental.MathlibExt.RothAuxiliary
 -- Roth's theorem step 2, arithmetic half: a translated coefficient at a rational
 -- point has denominator dividing prod q_h^{r_h}, so any bound below its reciprocal
 -- forces it to vanish -- which is a lower bound on the index there, the statement
@@ -2136,7 +2155,7 @@ import MathlibExt.RothAssembly
 -- Siegel over Z is in Mathlib and everything from step 2 onward already works over Z.
 -- One O_K-linear vanishing condition is finrank Q K integer ones, so deg(alpha) comes
 -- back into the count and "take m large" becomes m > deg(alpha)/(4 eps^2).
-import MathlibExt.RothAuxiliaryInt
+import QOU.Transcendental.MathlibExt.RothAuxiliaryInt
 -- THE CHAIN CLOSES: steps 1 -> 2 -> 3 -> 4 with the coefficient rings agreeing.
 -- Two pieces of glue, both small enough to be invisible and large enough to be wrong:
 -- Siegel states its height bound over R while InRothPolySet wants an integer, so the
@@ -2157,7 +2176,8 @@ import MathlibExt.RothSelection
 -- Both constants are inert in r, so log b is LINEAR in sum r_h -- which is what lets
 -- the log N on the two sides of b^{mq} <= H_0^{r_0 p} cancel.  The coordinate-vs-house
 -- comparison is Mathlib's basis_repr_norm_le_const_mul_house, so the arc assumes nothing.
-import MathlibExt.RothSiegelBound
+import QOU.Core.RothArithmetic
+import QOU.Transcendental.MathlibExt.RothSiegelBound
 -- The exchange between the two currencies the chain is stated in.  The selection produces
 -- heights and a threshold N; roth_contradiction_of_normalisation consumes real constants
 -- cH, theta, L' and one inequality.  Every conversion turns out to be a FLOOR on the heights
@@ -2233,7 +2253,7 @@ import HeckeTemperleyLieb.ChannelRangeGrowthClass
 -- for every `k`.  The corpus's averaging rule is the `k = 0` member, pinned only
 -- by the unstated assumption that `w` carries no `q`.  `w_1` is the geometric
 -- mean (zero symmetry term); `k > 1` is the SEMF-signed region.
-import HeckeTemperleyLieb.BarWeightFamily
+import QOU.Transcendental.HeckeTemperleyLieb.BarWeightFamily
 -- `SelfConjugateRowCap`: self-conjugacy forces `ell(lambda) = lambda_1`, so the
 -- fibre-dimension cap `ell <= 2` leaves exactly THREE self-conjugate shapes --
 -- (1), (2,1), (2,2), all of size <= 4, and none at any level >= 5.  Relevant
@@ -2567,6 +2587,12 @@ import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
 import QOU.Transcendental.StandardModel.AlphaEmBlochSuslinRealBridge
 import QOU.Transcendental.StandardModel.AlphaEmDysonChain
 import QOU.Transcendental.StandardModel.AlphaEmFormBFormCExclusive
+import QOU.Transcendental.StandardModel.AlphaEmFormCDefectPositivity
+import QOU.Transcendental.StandardModel.AlphaEmFormBIsZeroDefectFormC
+import QOU.Transcendental.StandardModel.AlphaEmFormBQedTwoLoopComparison
+import QOU.Core.AlphaEmFormBFormCAlgebra
+import QOU.Core.InnerRadiativeBoxAlgebra
+import QOU.Core.TwoStageFunctionalAdd
 import QOU.Transcendental.MassTheory.DeltaB3DilogIntegral
 import QOU.MassTheory.PhysicsProofGapsClosure
 import QOU.Observations.NVTowerDepthNinetyBridge
@@ -3083,6 +3109,7 @@ import QOU.Core.FourOneShapeDilogJet
 import QOU.Core.OctahedralShapeDilogJet
 import QOU.Core.FiveTwoShapeDilogJet
 import QOU.Core.WeightTwoMotivicLayer
+import QOU.Core.WeightTwoPeriodEval
 import QOU.Transcendental.BraidKnotOctonion.SchwarzChristoffelVolumeSqueeze
 import QOU.Nuclear.NineStrandConditionalDischarge
 import QOU.MassTheory.TriangulationBlochClass
@@ -3110,7 +3137,9 @@ import QOU.Transcendental.MathlibExt.Polylog.Clausen
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn
 import QOU.Core.BlochDefectJet
-import QOU.Core.BlochDefectJetTaylor
+import QOU.Core.PadicNatDensity
+import QOU.Transcendental.Core.GammaLocatedCut
+import QOU.Transcendental.Core.BlochDefectJetTaylor
 import QOU.Transcendental.Core.BlochDefectJet
 import QOU.Transcendental.MassTheory.BlochDefectExactJet
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian

@@ -76,7 +76,8 @@ CLASSES = {
 TARGET = {"1": sp.Integer(1), "s0": z, "s0s1": z ** 2}
 
 # beta_Bor = (sigma_0 sigma_1^-1)^3 -- writhe 0, pi = id in S_3.
-BOR = [(0, "sigma"), (1, "sigma_inv")] * 3
+import named_braid_words as NBW  # noqa: E402
+BOR = NBW.borromean_core("gen_name")
 
 
 def qint(n):

@@ -122,7 +122,8 @@ def main() -> int:
     # y_λ symbolic via the Wenzl bridge (witness-cached), χ^λ symbolic
     # via Hoefsmit matrices; crossings tagged "sigma" / "sigma_inv". ──
     qs = sp.symbols("q", positive=True)
-    bor_crossings = [(0, "sigma"), (1, "sigma_inv")] * 3
+    import named_braid_words as NBW  # noqa: E402
+    bor_crossings = NBW.borromean_core("gen_name")
     tr_w_sym = sp.Integer(0)
     for lam in ((3,), (2, 1), (1, 1, 1)):
         y_l = y_lambda_wenzl_bridge_symbolic(lam)

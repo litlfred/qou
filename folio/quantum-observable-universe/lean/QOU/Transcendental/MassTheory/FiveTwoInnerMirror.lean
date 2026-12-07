@@ -14,29 +14,11 @@
   constant loss, and only the boundary values F(1), F(ζ) remain.
 -/
 import QOU.Transcendental.MassTheory.FiveTwoInnerGronwall
+import QOU.Core.FiveTwoGronwallDiscrete
+import QOU.Core.GeometricPochhammerSucc
 
 namespace QOU.Knot.FiveTwoHorn
 open Real QOU.Archimedean QOU.Knot.FigureEightVolume
-
-/-- Generic contracted step: from `c·D = a·D' + b·R' − P` with `‖a‖ ≤ κ‖c‖`,
-`‖b‖ ≤ ε‖c‖`, `1 ≤ ‖c‖`, get `‖D‖ ≤ κ‖D'‖ + ε‖R'‖ + ‖P‖`. -/
-theorem step_of_rec {c a b P D D' R' : ℂ} {κ e : ℝ}
-    (hrec : c * D = a * D' + b * R' - P) (ha : ‖a‖ ≤ κ * ‖c‖) (hb : ‖b‖ ≤ e * ‖c‖)
-    (hc : 1 ≤ ‖c‖) :
-    ‖D‖ ≤ κ * ‖D'‖ + e * ‖R'‖ + ‖P‖ := by
-  have hcpos : 0 < ‖c‖ := by linarith
-  have h : ‖c‖ * ‖D‖ ≤ ‖c‖ * (κ * ‖D'‖ + e * ‖R'‖ + ‖P‖) := by
-    rw [← norm_mul, hrec]
-    calc ‖a * D' + b * R' - P‖ ≤ ‖a‖ * ‖D'‖ + ‖b‖ * ‖R'‖ + ‖P‖ := by
-          refine le_trans (norm_sub_le _ _) ?_
-          gcongr
-          refine le_trans (norm_add_le _ _) ?_
-          rw [norm_mul, norm_mul]
-      _ ≤ κ * ‖c‖ * ‖D'‖ + e * ‖c‖ * ‖R'‖ + ‖c‖ * ‖P‖ := by
-          gcongr
-          nlinarith [norm_nonneg P]
-      _ = _ := by ring
-  exact le_of_mul_le_mul_left h hcpos
 
 /-! ## The mirror half: `s = e^{iπ/N}`, `s² = ζ`, running up from `y = ζ` -/
 
@@ -86,15 +68,14 @@ theorem norm_one_add_sN_pow {N k : ℕ} (hN : N ≠ 0) (hk : k ≤ N) :
 /-- `Π_j = ∏_{1≤m<j} (1 + s^m)`, `|Π_j| = ∏_{1≤m<j} 2 cos(πm/2N)`. -/
 noncomputable def sProd (N j : ℕ) : ℂ := ∏ m ∈ Finset.Ico 1 j, (1 + sN N ^ m)
 
-theorem sProd_succ {N j : ℕ} (hj : 1 ≤ j) : sProd N (j + 1) = sProd N j * (1 + sN N ^ j) := by
-  unfold sProd; rw [Finset.prod_Ico_succ_top hj]
-
 theorem one_le_norm_sProd {N : ℕ} (hN : N ≠ 0) : ∀ j, 2 * j ≤ N + 2 → 1 ≤ ‖sProd N j‖
   | 0, _ => by simp [sProd]
   | 1, _ => by simp [sProd]
   | j + 2, hj => by
     have ih := one_le_norm_sProd hN (j + 1) (by omega)
-    rw [sProd_succ (by omega), norm_mul, norm_one_add_sN_pow hN (by omega)]
+    have hsp : sProd N (j + 2) = sProd N (j + 1) * (1 + sN N ^ (j + 1)) :=
+      QOU.Core.geomPoch_add_succ (sN N) (by omega : 1 ≤ j + 1)
+    rw [hsp, norm_mul, norm_one_add_sN_pow hN (by omega)]
     have hpi := Real.pi_pos
     have hNR : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
     have hθ : ((j + 1 : ℕ) : ℝ) * π / (2 * N) ≤ π / 4 := by
@@ -132,8 +113,8 @@ theorem Useq_rec {N m : ℕ} (hN : N ≠ 0) (hm : 2 * (m + 2) ≤ N) :
   have hP1 := sProd_ne_zero hN (j := m + 1) (by omega)
   have hP2 := sProd_ne_zero hN (j := m + 2) (by omega)
   have hP3 := sProd_ne_zero hN (j := m + 3) (by omega)
-  have e2 : sProd N (m + 2) = sProd N (m + 1) * (1 + sN N ^ (m + 1)) := sProd_succ (by omega)
-  have e3 : sProd N (m + 3) = sProd N (m + 2) * (1 + sN N ^ (m + 2)) := sProd_succ (by omega)
+  have e2 : sProd N (m + 2) = sProd N (m + 1) * (1 + sN N ^ (m + 1)) := QOU.Core.geomPoch_add_succ (sN N) (by omega)
+  have e3 : sProd N (m + 3) = sProd N (m + 2) * (1 + sN N ^ (m + 2)) := QOU.Core.geomPoch_add_succ (sN N) (by omega)
   have ez : 1 - zetaN N ^ (m + 1) = (1 - sN N ^ (m + 1)) * (1 + sN N ^ (m + 1)) := by
     rw [← sN_sq, ← pow_mul]; ring
   have ha2 : (1 + sN N ^ (m + 2)) ≠ 0 := by

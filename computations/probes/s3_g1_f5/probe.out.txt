@@ -1,0 +1,4 @@
+order c 3 order K 2 parity K 0 parity J 0
+|PGL2(F5)| 120
+inverters of c: 6 even: 3 odd: 3
+|<c,K>| 6 contained in A5: True

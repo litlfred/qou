@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T23:59:34.264035+00:00",
-  "commitSha": "a6a1f52d0708fe773d516cf8a40d0bdc56b5ff47",
+  "computedAt": "2026-12-05T21:47:41.466840+00:00",
+  "commitSha": "aded60e239ff78870657ab551c4e53b7938a38f9",
   "assertions": [
     {
       "name": "summary_total_observables",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 19,
   "computation": "per-observable-100x-status",
   "scriptFile": "per_observable_100x_status.py",
-  "scriptHash": "798c7243397b",
-  "scriptCommitSha": "3e607223c665aee2f671602191a5dbb7ed8c847b",
+  "scriptHash": "a617eee58392",
+  "scriptCommitSha": "7939e4d5005289d5d27c0a5b39610717b3700d91",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,8 +28,10 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -281,13 +283,13 @@
           "pred_two_term_plain_MeV": "939.132635657",
           "err_two_term_plain_ppb": "4.606e+5",
           "primary_ruled_zD_score_untouched": true,
-          "substrate_identity_m_n_1term_MeV": "939.108522307",
-          "substrate_identity_m_n_1term_err_ppb": "-4.863e+5",
-          "substrate_identity_m_n_2term_scored_MeV": "939.108522307",
-          "substrate_identity_m_n_2term_scored_err_ppb": "-4.863e+5",
-          "substrate_identity_m_n_2term_derived_adjacent_err_ppb": "-4.864e+5",
-          "substrate_identity_m_n_2term_plain_MeV": "939.108190611",
-          "substrate_identity_m_n_2term_plain_err_ppb": "-4.866e+5",
+          "substrate_identity_m_n_1term_MeV": "939.731432557",
+          "substrate_identity_m_n_1term_err_ppb": "1.767e+5",
+          "substrate_identity_m_n_2term_scored_MeV": "939.731432557",
+          "substrate_identity_m_n_2term_scored_err_ppb": "1.767e+5",
+          "substrate_identity_m_n_2term_derived_adjacent_err_ppb": "1.766e+5",
+          "substrate_identity_m_n_2term_plain_MeV": "939.731100861",
+          "substrate_identity_m_n_2term_plain_err_ppb": "1.763e+5",
           "substrate_identity_residual_reduction_pct": "0.0"
         },
         "one_term": {
@@ -500,7 +502,7 @@
         "note": null,
         "beats_1x_experimental": true,
         "beats_100x_experimental": true,
-        "source_witness": "[3]_q·[4]_q + (α_em/π)·(1+log(1+ℏ_q)) — closed form. Strong core Lean-proved (qou:QOU.BraidKnot.meson_qCG_3x4). EM factor is the FULL series: the two-term truncation (3q²−1)/(2q²) was removed 2026-08-22 as a data-selected stopping point (owner directive 2026-08-09), costing 23.45 → 51.48 ppb — still inside the 263.6 ppb target at 5.1× margin. NOT parameter-free: α_em is a CLASS-A acknowledged anchor (CS ansatz conditional on the open Witten-κ sorry) and the (3,4) pair is scan-selected — see docs/audits/2026-08-22-mK-mpi-l2-red-team.md",
+        "source_witness": "[3]_q·[4]_q + (α_em/π)·(1+log(1+ℏ_q)) — closed form. Strong core Lean-proved (qou:QOU.BraidKnot.meson_qCG_3x4). EM factor is the FULL series: the two-term truncation (3q²−1)/(2q²) was removed 2026-08-22 as a data-selected stopping point (owner directive 2026-08-09), costing 23.45 → 51.48 ppb — still inside the 263.6 ppb target at 5.1× margin. NOT parameter-free: α_em is the Form B cubic (one-loop truncation of the Form C conjecture; Form C would move the row by −3.5e-5 ppb), and the (3,4) pair and the EM addend are scan-selected — see docs/audits/2026-12-04-alpha-em-chain-and-meson-leg.md",
         "sigma_source": "PDG 2024: m_K±/m_π± = 493.677/139.57039; σ propagated in quadrature",
         "compute_truncation_ppb": "2.827e-52",
         "compute_output_dps": 60,
@@ -693,11 +695,11 @@
     "upstream_witness_hashes": [
       {
         "path": "m-p-substrate-identity-50dps.witness.json",
-        "sha256": "393ca8d255c5ce0970d64871aaad4be84164cc9f06494cdf522b26222cc92732",
-        "size_bytes": 12672,
-        "commitSha": "5ff5816dee7d6c44e6fe19f391401f072171f70f",
-        "scriptCommitSha": "55ca73e75d5a1a020cd996effddd5a5f5c2762b2",
-        "computedAt": "2026-11-22T15:05:16.039918+00:00"
+        "sha256": "0276cb8aa32efbe77a55c2cfb9666366d34392552b46484303d5a757ac2c22a5",
+        "size_bytes": 12904,
+        "commitSha": "268997fab5027dbc4699592dd19699faadbf6b44",
+        "scriptCommitSha": "3ae35348fe79327877325592c8aef649feb134e1",
+        "computedAt": "2026-12-05T09:12:07.958045+00:00"
       },
       {
         "path": "m-p-borromean-verification-50dps.witness.json",
@@ -741,11 +743,11 @@
       },
       {
         "path": "alpha-em-schwinger-ladder.witness.json",
-        "sha256": "ea2dde2dea79436a409297d04f4abb40fbc0e9c94d321e5d0ec685bc54fd03bc",
-        "size_bytes": 7198,
-        "commitSha": "001fdd153ad88f8cb4adf519dd029ccceef4c035",
-        "scriptCommitSha": "001fdd153ad88f8cb4adf519dd029ccceef4c035",
-        "computedAt": "2026-11-24T16:16:04.491940+00:00"
+        "sha256": "e80e079b1431a107b16689e497e61347303461b5b87def0630537f7e86b4cab0",
+        "size_bytes": 7145,
+        "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+        "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
+        "computedAt": "2026-12-04T18:38:32.652948+00:00"
       }
     ]
   },

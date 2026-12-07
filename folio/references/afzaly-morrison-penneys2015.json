@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "afzaly-morrison-penneys2015",
+  "type": "article-journal",
+  "title": "The classification of subfactors with index at most 5 1/4",
+  "author": [
+    {
+      "family": "Afzaly",
+      "given": "Narjess"
+    },
+    {
+      "family": "Morrison",
+      "given": "Kim"
+    },
+    {
+      "family": "Penneys",
+      "given": "David"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "number": "arXiv:1509.00038",
+  "note": "ACCESS: arXiv open page; PDF read for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number from the PDF itself). Recalled venue (UNVERIFIED). Verdict at full-read depth: Odometer enumeration plus triple point obstruction and case analysis in Mathematica/Scala. No QOU gap."
+}

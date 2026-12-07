@@ -1,5 +1,5 @@
 {
- "a_kin_MeV": "8.025053401",
+ "a_kin_MeV": "8.022391591",
  "trials": 6,
  "nuclei": 561,
  "scope": "diagnostic scope (a); nothing wired",
@@ -103,27 +103,27 @@
   "T3": {
    "all": {
     "n": 561,
-    "mean_abs": "0.29164",
-    "weighted": "0.25125",
-    "signed_weighted": "-0.25102"
+    "mean_abs": "0.29153",
+    "weighted": "0.25123",
+    "signed_weighted": "-0.25101"
    },
    "A16-60": {
     "n": 500,
-    "mean_abs": "0.24648",
-    "weighted": "0.25345",
-    "signed_weighted": "-0.25345"
+    "mean_abs": "0.24646",
+    "weighted": "0.25344",
+    "signed_weighted": "-0.25344"
    },
    "A5-15": {
     "n": 61,
-    "mean_abs": "0.66175",
-    "weighted": "0.1504",
-    "signed_weighted": "-0.13995"
+    "mean_abs": "0.66089",
+    "weighted": "0.15036",
+    "signed_weighted": "-0.1399"
    },
    "|N-Z|>=4": {
     "n": 365,
-    "mean_abs": "0.25333",
-    "weighted": "0.26156",
-    "signed_weighted": "-0.26148"
+    "mean_abs": "0.25331",
+    "weighted": "0.26154",
+    "signed_weighted": "-0.26146"
    },
    "|N-Z|<=1": {
     "n": 84,
@@ -135,27 +135,27 @@
   "T4": {
    "all": {
     "n": 561,
-    "mean_abs": "0.31059",
-    "weighted": "0.22914",
-    "signed_weighted": "-0.22881"
+    "mean_abs": "0.31067",
+    "weighted": "0.22912",
+    "signed_weighted": "-0.2288"
    },
    "A16-60": {
     "n": 500,
-    "mean_abs": "0.22063",
-    "weighted": "0.23158",
-    "signed_weighted": "-0.23158"
+    "mean_abs": "0.22061",
+    "weighted": "0.23157",
+    "signed_weighted": "-0.23157"
    },
    "A5-15": {
     "n": 61,
-    "mean_abs": "1.0479",
-    "weighted": "0.11715",
-    "signed_weighted": "-0.10192"
+    "mean_abs": "1.0488",
+    "weighted": "0.11712",
+    "signed_weighted": "-0.10187"
    },
    "|N-Z|>=4": {
     "n": 365,
-    "mean_abs": "0.22345",
-    "weighted": "0.23812",
-    "signed_weighted": "-0.23804"
+    "mean_abs": "0.22342",
+    "weighted": "0.2381",
+    "signed_weighted": "-0.23802"
    },
    "|N-Z|<=1": {
     "n": 84,
@@ -167,34 +167,36 @@
   "T5": {
    "all": {
     "n": 561,
-    "mean_abs": "0.2909",
-    "weighted": "0.28422",
-    "signed_weighted": "-0.28412"
+    "mean_abs": "0.29097",
+    "weighted": "0.28421",
+    "signed_weighted": "-0.2841"
    },
    "A16-60": {
     "n": 500,
-    "mean_abs": "0.27964",
-    "weighted": "0.28697",
-    "signed_weighted": "-0.28697"
+    "mean_abs": "0.27963",
+    "weighted": "0.28696",
+    "signed_weighted": "-0.28696"
    },
    "A5-15": {
     "n": 61,
-    "mean_abs": "0.38318",
-    "weighted": "0.15834",
-    "signed_weighted": "-0.15338"
+    "mean_abs": "0.38394",
+    "weighted": "0.15829",
+    "signed_weighted": "-0.15333"
    },
    "|N-Z|>=4": {
     "n": 365,
-    "mean_abs": "0.30175",
-    "weighted": "0.31003",
-    "signed_weighted": "-0.31003"
+    "mean_abs": "0.30172",
+    "weighted": "0.31001",
+    "signed_weighted": "-0.31001"
    },
    "|N-Z|<=1": {
     "n": 84,
-    "mean_abs": "0.18887",
+    "mean_abs": "0.18886",
     "weighted": "0.21517",
     "signed_weighted": "-0.2145"
    }
   }
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
