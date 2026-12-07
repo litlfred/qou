@@ -11,6 +11,7 @@ export default lemma({
   proofs: ["prf:ccg-crossed-module-structure"],
   cites: ["yekutieli2014-descent"],
   authorNotes: [
+    { kind: "refined-framing", date: "2026-12-07", body: "Statement narrowed (owner: \"Fix all as proposed\", 2026-12-07): the boundary $\\partial(a) = a \\cdot \\mathbf{1}$ needs the scalars in the group, which holds for the group of invertible sections of the level-$n$ algebra and fails for the compact group $\\mathrm{SU}(2)$, whose only scalars are $\\pm\\mathbf{1}$. The previous text read: \"At each level $n$, the pair $(\\mathrm{SU}_{q_n}(2), \\mathcal{O}_M^{\\times})$ is a crossed module, with boundary $\\partial(a) = a \\cdot \\mathbf{1}$ and conjugation action $g \\cdot a = g a g^{-1}$.\"" },
     {
       kind: "caveat",
       date: "2026-11-29",

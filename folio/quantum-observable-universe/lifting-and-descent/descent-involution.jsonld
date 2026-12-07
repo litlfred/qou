@@ -12,7 +12,7 @@
   ],
   "label": "def:descent-involution",
   "kind": "definition",
-  "title": "Descent involution",
+  "title": "Descent projection",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-descent"
   ],

@@ -1,4 +1,4 @@
-**Conjecture (ħ-derivative readout).** Let $L(\hbar)$ be the log-mass of a family of ring homomorphisms $\varphi_\hbar$ with the logarithmic prefactor stripped, and let $V$ be a hyperbolic volume. The conjecture is that $L$ is differentiable at $\hbar$ and $-L'(\hbar) = V/\hbar^2$.
+**Conjecture ($\hbar$-derivative readout).** Let $L(\hbar)$ be the log-mass of a family of ring homomorphisms $\varphi_\hbar$ with the logarithmic prefactor stripped, and let $V$ be a hyperbolic volume. The conjecture is that $L$ is differentiable at $\hbar$ and $-L'(\hbar) = V/\hbar^2$.
 
 For the figure-eight knot, Kashaev's invariant at $N = 2\pi/\hbar$ has $\log\langle 4_1\rangle_N = V N/2\pi + \tfrac32\log N + c + o(1)$ with $V = \mathrm{Vol}(4_1)$, a proved asymptotic. The value itself grows exponentially and cannot carry $V/\hbar^2$; the log carries $V/\hbar$; only the $\hbar$-derivative of the stripped log carries $V/\hbar^2$, and only as a limit. The central difference converges to $V$ with error of order $\hbar^2$ (probe: $-0.07\%$ at $N = 63$). With the prefactor the reading is $V/\hbar^2 + 3/(2\hbar)$, strictly larger.
 

@@ -297,6 +297,12 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                        "conditional on OctahedralCellTerm (every complete FCC octahedron carries b rho^4 times its capped "
                                        "vertex weight; no instance) and on the one-density row's classes; weight from the per-vertex rho "
                                        "pattern, not derived"),
+    # 2026-12-07 owner card ("Add TF as a second row", 07:13:23Z): the same row with TF edges.
+    "binding_one_density_octahedral_tf": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/EdgeLinkClosureShare.lean",
+                                          "class EdgeShareLogAffineInClosure",
+                                          "conditional on EdgeShareLogAffineInClosure (edge share log-affine in the closed-dihedral "
+                                          "fraction between z_D and 1/2; no instance), on OctahedralCellTerm and on the one-density "
+                                          "row's classes; endpoints from the corpus, the interpolation is not derived"),
     "mirror_coulomb_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
                                   "zero-parameter Thomson electrostatic ground-state minimization on Lambda_FCC with Watson Green's function "
                                   "& q_0^{-2} annular blob across A=3..39; conditional on WatsonFccThomsonBlobCoulombClass"),
@@ -434,11 +440,11 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_pauli_ladder_edge_share": ["conj:pauli-ladder-fermi-spacing", "conj:edge-share-markov-power-uncapped", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
-    "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
+    "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
+    "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
     "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure"],
     "kashaev_hbar_readout": ["conj:hbar-derivative-reading"],
-    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_free_neutron": ["conj:decay-energy-scale"],
     "m_n": ["conj:decay-energy-scale"],
     "m_n_em_insertion": ["conj:decay-energy-scale", "conj:em-insertion-adds-to-qbeta"],
@@ -466,6 +472,7 @@ CONJECTURES: dict[str, list[str]] = {
     "mirror_coulomb_site_sum": ["conj:site-packed-charge"],
     "binding_one_density": ["conj:one-nuclear-density", "conj:site-packed-charge"],
     "binding_one_density_octahedral": ["conj:one-nuclear-density", "conj:site-packed-charge"],
+    "binding_one_density_octahedral_tf": ["conj:one-nuclear-density", "conj:site-packed-charge"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
@@ -484,11 +491,144 @@ CONJECTURES: dict[str, list[str]] = {
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
 NOT_YET: dict[str, str] = {
     "binding_one_density_octahedral": "the reading that every complete FCC octahedron carries a cell weight b rho^4 (Lean class OctahedralCellTerm)",
+    "binding_one_density_octahedral_tf": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share, log-affine in the closed-dihedral fraction (Lean class EdgeShareLogAffineInClosure)",
     # owner card 2026-12-04 16:40Z "C1 definition, C2 selection": C1/C2 are now def: blocks; the
     # open step is the reading below, not yet stated as its own conjecture.
     "q_beta_free_neutron": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
     "m_n": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
     "delta_m_np": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+}
+
+# Mass and binding conditionals inventory (owner, 2026-12-07 07:51Z: "update accuracy.md w' all
+# conditionals"). Source: docs/audits/2026-12-07-mass-binding-conditionals-inventory.md (PR #12784),
+# with the same day's results. Each item: (class or reading, where it lives, where it stands on
+# 2026-12-07). Labels only: nothing here moves a number. Paths are under
+# folio/quantum-observable-universe/lean/ unless they say otherwise.
+INVENTORY: dict[str, tuple[str, str, str]] = {
+    "A1": ("`ThreeStrandPortCap`: bond share cap3Strand d = min(1, 3/d)", "`QOU/Nuclear/ProductionBindingHypotheses.lean`",
+           "PR #12800 (merged): derived from three placement premises, P1 one strand pair per bond, P2 saturation (min(3, d) pairs), "
+           "P3 permutation invariance (premise class `SymmetricSaturatedStrandPlacement`, no instance). The production "
+           "geometric-mean edge rule is not a joint occupancy when the end caps differ (`geomean_not_joint`)."),
+    "A2": ("`LinearSpectralMeasure`: pair weight m_e·q·M₁(q⁻¹)·b₁", "`QOU/Nuclear/ProductionBindingHypotheses.lean`",
+           "PR #12800 (merged): holds exactly when the per-strand weight is q⁻¹ (`linearSpectralMeasure_rayleigh_iff`); "
+           "one first-order 𝒟 step derives it, one 𝒟² step refutes it. The 1/ħ_q³ pole is proved."),
+    "A3": ("`BondShareIsContactCount`: share 1/2 at every contact", "`QOU/Nuclear/ContactDependentBudgetConjecture.lean`",
+           "Open. The lone-edge share 1/2 (the Markov parameter at q = 1) is derived; the bulk share is not."),
+    "A4": ("`ShellTerm` (with `CrossingStrandBondRangeHypothesis`, `RadialSpinOrbitReductionHypothesis`)",
+           "`QOU/Nuclear/FoldedYukawaShellTerm.lean`, `QOU/MassTheory/FramingSpinOrbitDiracScale.lean`",
+           "Open. Wired by owner card 2026-12-04 (\"Switch, as a Conditional row\"). As stated the class has a trivial "
+           "instance; PR #12799 (merged) restates it with its data as parameters (owner card 2026-12-07 07:46Z)."),
+    "A5": ("`EdgeShareLogAffineInClosure`: TF edge share, log-affine in the closed-dihedral fraction",
+           "`QOU/Nuclear/EdgeLinkClosureShare.lean`",
+           "Open. Its Conditional row (one density + octahedra + TF edges, 4.77 % mean) merged in PR #12792."),
+    "A6": ("`OctahedralCellTerm`: every complete octahedron carries b·ρ⁴ × its cap", "`QOU/Nuclear/OctahedralCellTerm.lean`",
+           "Open. PR #12802 (merged): no-go, the face and tetrahedron pattern does not force b·ρ⁴ (per-vertex rule class "
+           "`PerVertexKenyonFactor` gives ρ⁴, per-dimension `PerDimensionKenyonFactor` gives ρ²; no instances); "
+           "under `ShellingProductWeight` (no instance) the octahedron is forced to b·ρ⁴."),
+    "A7": ("`ClosedLinkShareIsFramedAndMirrorInvariant`: closed-link share is framed and mirror invariant",
+           "`QOU/Nuclear/ClosedLinkMirrorShare.lean` (PR #12776)",
+           "Open; the balanced case t·u = 1 is proved. An instance from the turnback trace E = q − g is on a branch, "
+           "resting on the reading that the closed share is tr E (no PR yet)."),
+    "A8": ("G5, isospin energy reads the bond tree: `TwistGroundState` (G5a, G5b), `SpinReadingPShellPair`",
+           "`QOU/Nuclear/IsospinGroundBlock.lean`, `QOU/Nuclear/SpinReadingSWaveIsospin.lean`",
+           "Open. Open PR #12786: the bond reading is exact at first order in every isospin sector and fails at full "
+           "order (`sector_cut_defect`); G5 stays open (owner card 2026-12-07 07:34Z)."),
+    "A9": ("`UqSU4CasimirOfYoungShape`: Casimir difference = 2 × JM content difference",
+           "`QOU/Nuclear/UqSU4CasimirOfYoungShape.lean`",
+           "Open. Open PR #12786 shows the class is vacuous as stated (`uqSU4_instance_twice_jm`); not yet restated."),
+    "A10": ("`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
+            "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
+            "Ruled a Conditional row 2026-12-05 (PR #11776). Dropped from production by commit 284522f70e; restoration "
+            "with the paper conjecture `conj:strong-charge-symmetric` is in flight. Not wired on main, so no row rests on it yet."),
+    "A11": ("`FermiSpacing`: Pauli-ladder spacing", "`QOU/Nuclear/PauliLadderFermiSpacing.lean`",
+            "Open. PR #12799 (merged): 3A·d = 8ε from the 3D Weyl count (`FermiSpacingFromWeylCount.lean`); class "
+            "restated with its data as parameters (it had a trivial instance)."),
+    "A12": ("`PairBonus`: one like-pair bonus from the T = 1 interface", "`QOU/Nuclear/T1InterfacePairing.lean`",
+            "Open. As stated it had a trivial instance; restated in PR #12799 (merged)."),
+    "A13": ("`OneDensity`, `SitePackedCharge`: one density for Coulomb, shell and ladder; site spacing d = (3/2)λ̄_π",
+            "`QOU/Nuclear/OneDensityThreeReadings.lean`, `QOU/Nuclear/CoulombSiteSum.lean`",
+            "Open. PR #12799 (merged): the site sum's pair density has mean radius exactly 3a, so 2d = 3λ̄_π under the "
+            "reading that the spacing is the mean; both classes restated (they had trivial instances)."),
+    "A14": ("Edge-share alternatives: `EdgeShareIsMarkovPowerOfCellsUncapped`, `OneCellEdgeShareRule`, "
+            "`BulkShareIsMarkovPowerSqrtTwo`, `PerNucleonPortBudget`",
+            "`QOU/Transcendental/Nuclear/…Uncapped.lean`, `QOU/Core/OneCellEdgeShareRule.lean`, "
+            "`QOU/Core/BulkShareUnknownMechanism.lean`, `QOU/Nuclear/NuclearBindingConjectures.lean`",
+            "Open; settled together with A3 and A5."),
+    "A15": ("Odd-odd N = Z sign (T → P label in the ladder)", "`docs/audits/2026-12-07-odd-odd-nz-sign.md`",
+            "Open; derive the label from the isospin channel."),
+    "B1": ("Mass tower chart R̂_k uses the centre average E_Z, which is not a trace; the per-bond sum is a definition",
+           "`QOU/MassTheory/MTower/ChainChartFactorisation.lean`, `ChainChartRecursion.lean`",
+           "Open (`const_of_deficit_zero`, `exists_deficit_ne_zero`: it cannot be derived as is). Not on a scored row."),
+    "B2": ("Colour k ≥ 2: the k-cabled trace is a braided Markov tower", "same", "Open. Not on a scored row."),
+    "B3": ("Hecke relation and Ocneanu expectation wired for every tower instance",
+           "`HeckeTemperleyLieb/OcneanuExpectationLadder.lean`, `OcneanuExpectationHecke.lean`", "Open. Not on a scored row."),
+    "B4": ("Jones–Wenzl sorted-word rule τ_k = [k+1]/[2]ᵏ used as an input",
+           "`docs/audits/2026-12-07-mass-tower-colour-walk-and-cabled-cut.md`", "Open. Not on a scored row."),
+    "B5": ("E_Z not invariant under Markov stabilisation (M5)", "ruling 2026-12-04 (b = L)", "Open; same as B1."),
+    "B6": ("Verma origin: slot additivity (principle 2) and P+ (principle 5); N18 slot-level half not reached",
+           "`prop:mtower-verma-origin` (PR #11621), `ClusterLocality` (PR #12694)", "Open."),
+    "C1": ("`DeuteronCounitSkeinBinding`: 3B_d = m_e[3][4](q² − 1 + q⁻²)", "`QOU/MassTheory/DeuteronConwaySkeinJet.lean`",
+           "Open. The skein reading matches none of the other deuteron producers (+2.45 %, +6.8 %, −99.7 %)."),
+    "C2": ("`RuledTraceDeuteronBond`", "`QOU/Nuclear/NuclearBindingConjectures.lean`", "Open."),
+    "C3": ("Coulomb for ³He–³H and mirror pairs: `CellFibreSteps`, `WatsonFccThomsonBlobCoulombClass`, "
+           "`FccDiscretePoissonCoulombClass`, `UniformSphereFccCharge`",
+           "`QOU/Nuclear/CoulombCellFibreSteps.lean`, `KashiwaraCrystalAndA3D3RootLattice.lean`, "
+           "`FccDiscretePoissonCoulomb.lean`, `NuclearBindingConjectures.lean`",
+           "Open; shares A13's site spacing (PR #12799, merged)."),
+    "D1": ("C3 `DecayEnergyScale`: Q_β = |ε|·E₀", "`QOU/Nuclear/DecayConjectures.lean`", "Open."),
+    "D2": ("Neutron offset: [2]/2 per strand, [2]⁶, loop release", "PR #12778 (passes 6–7), pass 8 merged",
+           "Open: [2]⁶ is not a normalisation double count; one cause on the doubled space is being tested."),
+    "D3": ("One-sided vertex `OneSidedVertexNormalised` / `TwoVertexOneSided`", "`QOU/Nuclear/OneSidedVertexNormalisation.lean`",
+           "Open (labelled comparison column)."),
+    "D4": ("`EMInsertionAddsToQ`: all-pairs charge insertion adds to Q_β", "`QOU/Nuclear/EMInsertionNeutronMass.lean`",
+           "Open (labelled comparison column)."),
+    "D5": ("n above p: the u/d split of the nucleon word", "PR #10488, `computations/probes/np_ordering/`",
+           "PR #10488 (merged): every word has equal trace on p and n (`WeightSpaceWordIsospin.word_trace_eq`); the split "
+           "is the pivot q^{2T³} forced by the ruled pivotal convention (owner card 2026-12-07 07:21Z, \"Derive u/d from the J4 label\")."),
+    "D6": ("`MuonLeptonRelation`: m_μ = m_e·Vol(4₁)/ħ_q² (ruled a calibration, #9952)", "`QOU/MassTheory/MuonLeptonRelation.lean`",
+           "Open. Not a mass of the ruled tower: 9.4× over the tower bound."),
+    "D7": ("Proton identity: m_p/m_e = 2(Vol/ħ_q²)F_Bor − 12; the 12 is a fitted integer (ruling 2026-11-18), 12 = 2·F_Bor(1) a reading",
+           "`ACCURACY.md` §1; audits `2026-12-06-proton-twelve-*.md`, `2026-12-07-proton-identity-vs-ruled-tower.md`",
+           "Conditional, not refuted: it holds at the proton pin by construction (q₀ is solved from it) and misses m_p by "
+           "−2.44 × 10⁻⁵ % at the muon pin. It is not derivable from the ruled tower: 83× over the tower bound, and the reversed "
+           "orientation f(R̂) also fails (82–98 % short)."),
+    "D8": ("`HbarDerivativeCarrier`: the ħ-derivative of the stripped log-mass is Vol/ħ²",
+           "`QOU/Transcendental/MassTheory/HbarCarrier/Defs.lean`", "Open."),
+}
+# Production strong binding: every scored binding and rest-mass row passes through these. A10 (mirror
+# placement) is ruled to join them but is not wired on main, so it sits on no row here.
+_PROD = ["A1", "A2", "A3", "A4"]
+# Mass and binding rows (calibration pins included, so their status shows), in scorecard order, with
+# the inventory items each rests on beyond the conjectures in CONJECTURES.
+RESTS_ON: dict[str, list[str]] = {
+    "m_p": ["D7"],
+    "m_mu": ["D6", "D7"],
+    "m_n": ["D1", "D2", "D5", "D7"],
+    "delta_m_np": ["D1", "D2", "D5"],
+    "q_beta_free_neutron": ["D1", "D2", "D5"],
+    "m_n_em_insertion": ["D1", "D4"],
+    "m_n_one_sided_vertex": ["D1", "D3"],
+    "kashaev_hbar_readout": ["D8"],
+    "deuteron_counit_skein": ["C1"],
+    "ruled_trace_2h": ["C2"],
+    "tetrahedral_3d_simplicial": _PROD + ["A8", "A9", "A15"],
+    "nuclear_rest_mass_3d": _PROD + ["A8", "A9", "A15", "D1", "D7"],
+    "binding_contact_budget": ["A1", "A2", "A3"],
+    "binding_min_port_budget": ["A2", "A14"],
+    "binding_one_cell_edge_share": ["A1", "A2", "A14"],
+    "binding_edge_share_unknown_mechanism": ["A1", "A2", "A14"],
+    "binding_pauli_ladder": _PROD + ["A11"],
+    "binding_pauli_ladder_edge_share": ["A1", "A2", "A4", "A11", "A14"],
+    "q_beta_pauli_ladder": _PROD + ["A11"],
+    "q_beta_pauli_pairing": _PROD + ["A11", "A12"],
+    "binding_one_density": _PROD + ["A13"],
+    "binding_one_density_octahedral": _PROD + ["A13", "A6", "A7"],
+    "binding_one_density_octahedral_tf": ["A1", "A2", "A4", "A13", "A6", "A7", "A5"],
+    "coulomb_3h_3he_watson_fcc": ["C3"],
+    "coulomb_3h_3he_fcc_poisson": ["C3"],
+    "mirror_coulomb_cell_q0sq": ["C3"],
+    "mirror_coulomb_site_sum": ["C3", "A13"],
+    "mirror_coulomb_watson_fcc": ["C3"],
 }
 
 # Row -> the other scorecard rows its value or status is built on (owner, 2026-12-05: "If something is
@@ -626,6 +766,14 @@ def main() -> int:
             if dep not in NAMES:
                 failures.append(f"{rid}: dependency {dep} has no plain name in NAMES")
         rows_out[rid]["depends_on"] = [{"row": d, "verified": v, "note": n} for d, v, n in deps]
+    for rid, ids in RESTS_ON.items():
+        if rid not in rows_out:
+            failures.append(f"{rid}: inventory map names an unknown row")
+            continue
+        for i in ids:
+            if i not in INVENTORY:
+                failures.append(f"{rid}: unknown inventory item {i}")
+        rows_out[rid]["rests_on"] = list(ids)
     for rid in NAMES:
         if rid not in rows_out:
             failures.append(f"NAMES names an unknown row {rid}")
@@ -654,6 +802,11 @@ def main() -> int:
     wb.add_data("rows", rows_out)
     wb.add_data("counts", counts)
     wb.add_data("conditional_without_paper_conjecture", missing)
+    wb.add_data("mass_binding_inventory", {
+        "source": "docs/audits/2026-12-07-mass-binding-conditionals-inventory.md (PR #12784), as of 2026-12-07",
+        "items": {k: {"item": a, "where": b, "status": c} for k, (a, b, c) in INVENTORY.items()},
+        "rows": list(RESTS_ON),
+    })
     wb.add_assertion("every_basis_present_and_quoting", computed=str(len(failures)), expected="0",
                      tolerance="0", source="each basis file exists and contains its excerpt")
     wb.save({"q0Anchor": "independent",

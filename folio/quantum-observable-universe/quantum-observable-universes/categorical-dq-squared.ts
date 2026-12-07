@@ -8,7 +8,7 @@ export default proposition({
   lean: { ref: "qou:QOU.categorical_dq_squared",
     validation: "not_checked",
   },
-  title: "Non-vanishing of $d_q^2$",
+  title: "The square of $d_q$ and its vanishing cases",
   tags: ["exterior-derivative", "deformation"],
   uses: ["def:categorical-q-ext-deriv"],
   proofs: ["prf:categorical-dq-squared"],

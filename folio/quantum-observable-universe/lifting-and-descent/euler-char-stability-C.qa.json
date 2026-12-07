@@ -929,6 +929,21 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] both the sibling (`trace_stable` field) and the library ref (`EulerCharStability.stable` field, `BraneTower.lean:112`) take stability as a field and prove only the induction χ_n = χ_0; `eulerChar : ℕ → ℤ` is tied to nothing. S↔P item (1) is **false as stated**: J¹(A) := A⊗Ω¹(A) and the quantum dimension is multiplicative under ⊗, so dim J¹(A) = dim A · dim Ω¹(A). Counterexample at q = 1, C = Vect, A = k[ℤ/2]: dim A = 2, Ω¹(A) = ker(m : A⊗A→A) has dim 4−2 = 2, so dim J¹(A) = 4 ≠ 2. The proof's step \"ev_{n+1} = ev_n and coev_{n+1} = coev_n as elements of Hom(𝟏,𝟏)\" is ill-typed (ev_n ∈ Hom(A_n⊗A_n^∨,𝟏)). Item (2) is right but trivial (M_0 never changes); the remark that multiplicativity of χ needs trivial monodromy \"because Hom(𝟏,Ad A)=0\" is unneeded (χ(E)=χ(F)χ(B) holds for any fibration with finite-CW fibre and base) and not an argument"
+      },
+      {
+        "field_hash": {
+          "md": "43931802ccc0",
+          "ts": "b06af5a3f46e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:19:47.000Z",
+        "reviewed_sha": "ba19ed1f0285cb34efd50d49a262a6409135e16f",
+        "notes": "Objection addressed: the monodromy/observability argument is replaced by the standard multiplicativity of chi for fibre bundles over finite CW complexes (Serre spectral sequence with local coefficients, no monodromy condition), giving chi(S_{n+1}) = 2 chi(S_n); stability of chi(M_0) is argued from the base being unchanged, matching the restated proposition."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1490,6 +1505,21 @@
         "severity": "minor",
         "evidence": "Heaviest intensifier flood in the batch: 'independently verifies', 'mathematically acts', 'unconditionally satisfies', 'strictly gives chi(S^2)=2', 'rigidly persists', 'cleanly collapses', 'remains strictly trivial', 'exact obstructions'. Whole-block density -> structural, not edited (proof block, math-adjacent).",
         "notes": "proposed: strip all eight intensifiers; the sentences are complete without them. Likely prior de-hedging sweep damage. Separate math concern (multiplicativity chi(S_{n+1})=chi(S_n)*chi(S^2)=2*chi(S_n) vs the claimed stability) reported to coordinator, not part of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "43931802ccc0",
+          "ts": "b06af5a3f46e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:19:47.000Z",
+        "reviewed_sha": "ba19ed1f0285cb34efd50d49a262a6409135e16f",
+        "notes": "Block rewritten: none of the flagged intensifiers (independently, strictly, rigidly, cleanly, unconditionally, exact) remain; sentences state the facts plainly."
       }
     ],
     "trap-nonspeakable": [

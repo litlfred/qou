@@ -9,6 +9,44 @@ This scorecard is deterministically generated from the repository's machine-veri
 - **Two statuses per row:** every compared row carries how its value was made (Calibration, Derived, Conditional, Selected, which is a fit, or Unclassified) and how well it agrees (by construction, within 1σ, within 3σ, discrepant, or not compared). The two are independent: a close agreement does not make a value derived. Each status word links to its definition in the [estimate-status glossary block](folio/quantum-observable-universe/notation/glossary-estimate-status.md); the terms are the concepts of the `estimate-status` SKOS scheme in [`folio-assistant-sci`](https://github.com/litlfred/folio-assistant-sci/blob/main/glossary/estimate-status.glossary.json), the labels come from [`computations/scorecard_epistemic_status.py`](computations/scorecard_epistemic_status.py), and agreement is read off the pull by that witness's rule. "Open" means agreement is discrepant.
 - **Full-spectrum reporting:** Both sub-part-per-billion successes and large multi-percent structural deficits are reported side by side so that open mathematical derivations remain visible and falsifiable.
 
+### Key results
+
+How close each headline prediction is to experiment. *Measurement uncertainty* is the experiment's own relative 1σ; *our relative error* is (predicted − measured)/measured; a prediction is **within** the measurement error when it differs from the measured value by at most 1σ_exp. The three calibration inputs (m_e, m_p/m_e, m_π) are matched by construction and are not listed. Full rows, notes and links are in §3.
+
+{{KEY_TABLE}}
+
+### How to read this page
+
+**How it is organised.** §1 gives the three calibration inputs and the precision floor. §2 gives one summary line per category, then which rows are Conditional and on what (§2b), which rows are built on other rows (§2c), and every conditional under each mass and binding row (§2d). §3 has one table per category, one row per observable. §4 states the scope; §5 lists the open derivations and how this page is regenerated.
+
+**Columns.** In every table of §2 and §3 a relative error is (predicted − measured)/measured in **percent**, written with a power of ten when it is below 0.1 % (so `-3.65 × 10⁻⁸ %` is −0.365 parts per billion). *Measurement uncertainty* is σ_exp/|measured|, in the same unit. *Pull* is (predicted − measured)/σ_exp, in units of σ_exp, and is shown only where the measurement records a σ_exp. *dex* (α-decay tables only) is log₁₀(predicted/measured). Long remarks sit in numbered notes under each table.
+
+**Status of a row.** Each row says how its value was made; the word links to its definition in the [estimate-status glossary](folio/quantum-observable-universe/notation/glossary-estimate-status.md), and the row links the theorem or conjecture it rests on.
+
+| Status | Meaning |
+|---|---|
+| **Calibration** | A measured input (m_e, m_p/m_e, m_π); compared to itself by construction. |
+| **Derived** | Computed with no fitted parameter, and every step is proved; the row links the theorem. |
+| **Conditional** | Computed with no fitted parameter, but one step is an unproved conjecture (a Lean class with no instance); the row links the conjecture. A proof makes it Derived, a refutation removes it. |
+| **Selected** | A choice made among options by how well it matches (a fit); not a prediction. |
+| **Unclassified** | Not yet given a status. |
+
+**Notation.**
+
+| Symbol | Meaning |
+|---|---|
+| $q_0$ | The deformation parameter, solved from the measured m_p/m_e (the proton calibration). |
+| $\hbar_q$, $h_A$ | $\hbar_q = 1 - q_0^{-1}$ and $h_A = q_0 - q_0^{-1}$. |
+| $[n]_q$ | The q-integer of $n$ at $q = q_0$, in the convention of the paper's notation chapter. |
+| $z$ | The Markov trace weight $q_0^3/(q_0^2 + 1)$. |
+| $\bar\lambda_\pi$ | The reduced Compton wavelength of the charged pion, ħc/m_π. |
+| $A$, $Z$, $N$ | Mass number, proton number, neutron number. |
+| $B$, $Q_\beta$, $Q_\alpha$ | Nuclear binding energy; β-decay and α-decay energy release. |
+| σ_exp | The 1σ uncertainty of the measured value. |
+| Form B, Form C | The one-loop and two-loop forms of the fine-structure formula (Form B is Form C truncated). |
+| AME2020, CODATA 2022, PDG 2024 | The atomic-mass evaluation, the fundamental-constants table, and the particle-data tables the predictions are compared with. |
+| ppb, ppm, ppQ | Parts per 10⁹, 10⁶, 10¹⁵; used only in §1 and in prose, never in table cells. |
+
 ---
 
 ## 1. Calibration Baseline & the `1 ppQ` ($10^{-15}$) Precision Floor
@@ -59,6 +97,20 @@ A row can be built on another row of the scorecard: an inherited value, a pin, o
 | Row | Key | Status | Depends on rows |
 |---|---|---|---|
 {{ROW_DEPENDENCY_ROWS}}
+
+### 2d. Mass and binding rows: every conditional under them
+
+Each mass and binding row with its status, the paper conjectures of §2b, and every further Lean class or reading its value passes through. Production strong binding (A1–A4) sits under every scored binding and rest-mass row; the mirror placement A10 is ruled to join it but is not wired on main. A **Calibration** row is listed when a conditional identity fixes it. Source: {{MASS_BINDING_SOURCE}}. No number in this scorecard depends on this table; it labels, it does not compute.
+
+| Row | Status | Paper conjecture(s) | Further classes and readings |
+|---|---|---|---|
+{{MASS_BINDING_ROW_ROWS}}
+
+Every item, where it lives and where it stands. "Open PR" results are not on main yet; the row keeps its main-branch status until they merge.
+
+| Item | Class or reading | Where | Status, 2026-12-07 | Rows |
+|---|---|---|---|---|
+{{MASS_BINDING_ITEM_ROWS}}
 
 ---
 
