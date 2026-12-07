@@ -26,6 +26,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-quantum-peter-weyl"
   ],
+  "cites": [
+    "references/woronowicz1987",
+    "references/klimyk-schmudgen1997"
+  ],
   "text": "quantum-peter-weyl-proof.md",
   "provenance": "authored"
 }
@@ -71,17 +75,10 @@ representation morphism <code class="language-math math-inline">\rho_j \colon A 
 <p>By Schur's lemma in <code class="language-math math-inline">\mathbf{C}</code> (which holds because the
 <code class="language-math math-inline">V_j</code> are simple objects):
 <code class="language-math math-inline">\mathrm{Hom}_{\mathbf{C}}(V_j, V_{j'}) = 0</code> for <code class="language-math math-inline">j \neq j'</code>.
-Composing with the Frobenius trace:</p>
+The Haar state <code class="language-math math-inline">\int_A</code> is not a trace for <code class="language-math math-inline">q \ne 1</code>: it satisfies <code class="language-math math-inline">\int_A ab = \int_A b\,\sigma(a)</code> with the modular automorphism <code class="language-math math-inline">\sigma</code> given on matrix coefficients by conjugation with the pivotal matrix <code class="language-math math-inline">F_j</code>. Schur orthogonality for such a twisted trace gives</p>
 <pre><code class="language-math math-display">  \int_A (D^j_{mn})^\dagger \cdot D^{j'}_{m'n'}
-  = \mathrm{tr}_A(\rho_j(e^j_m, e^j_n)^\dagger \circ
-    \rho_{j'}(e^{j'}_{m'}, e^{j'}_{n'}))
-  = \frac{\delta_{jj'}\delta_{mm'}\delta_{nn'}}
-    {\mathrm{tr}_A(\mathrm{id}_{V_j})}</code></pre>
-<p>and <code class="language-math math-inline">\mathrm{tr}_A(\mathrm{id}_{V_j}) = [2j+1]_q</code> (quantum
-dimension from the <a href="../../../../../en/quantum-observable-universe/#prop:pawlowski-leitner-inner-product">Pawlowski--Leitner
-norm</a>).</p>
-<p>The result uses only Schur's lemma (which holds in
-any semisimple abelian category) and the Frobenius trace.</p>
+  = \delta_{jj'}\delta_{mm'}\delta_{nn'}\,\frac{(F_j^{\mp1})_{nn}}{\mathrm{tr}\,F_j},</code></pre>
+<p>with <code class="language-math math-inline">\mathrm{tr}\,F_j = [2j+1]_q</code> the quantum dimension <span class="cite" data-keys="woronowicz1987 klimyk-schmudgen1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/woronowicz1987/">Woronowicz 1987</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/klimyk-schmudgen1997/">Klimyk and Schmüdgen 1997</a>]</span>. The twist cannot be dropped: at <code class="language-math math-inline">j = \tfrac12</code> the two diagonal values are <code class="language-math math-inline">q^{\pm1}/[2]_q</code>.</p>
 <p><em>Step 2: Completeness (b).</em>
 The proof uses the <strong>Tannaka--Krein
 reconstruction</strong>.  The fibre functor
@@ -125,6 +122,7 @@ lemma, and the Casimir computation.</p>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of Quantum Peter--Weyl theorem: completeness of the $\mathrm{SU}_q(2)$ eigenbasis</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-quantum-peter-weyl</dd>
+<dt>cites</dt><dd><ul><li>references/woronowicz1987</li><li>references/klimyk-schmudgen1997</li></ul></dd>
 <dt>text</dt><dd>quantum-peter-weyl-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

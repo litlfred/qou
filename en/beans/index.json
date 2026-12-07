@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1836,
+      "count": 1840,
       "unit": "open beans"
     }
   },
@@ -15624,6 +15624,21 @@
       "page": "qou-3e6w/"
     },
     {
+      "id": "qou-3egm",
+      "title": "Lean backing gap: Specht-module trace formula in prop:nucleon-block-spectral-coordinates",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T21:00:00Z",
+      "updatedAt": "2026-12-07T21:00:00Z",
+      "preview": "Block `knots-particles-confinement/nucleon-block-spectral-coordinates`. Lean bundle `QOU.Confinement.nucleon_block_spectral_coordinates` (branch `claude/lean-backing-knots-1207`) states items 1, 2, 4, 5 and item 3 for the sum `blockTrace`, which is *defined* as the formula.\n\nMissing: that tr_lambda(x^k) on the two-row Specht module S^lambda equals that sum (Gelfand-Tsetlin splitting along H_3 ⊂ H_",
+      "file": "beans/defs/qou-3egm--lean-backing-gap-specht-module-trace-formula-in-pr.md",
+      "page": "qou-3egm/"
+    },
+    {
       "id": "qou-3ent",
       "title": "CORRECTION: A_omega = 3 is the OFF-DIAGONAL Stokes constant, NOT a 3d-index coefficient — eq (21) is diagonal-only",
       "status": "completed",
@@ -15772,6 +15787,21 @@
       "preview": "Audit: `docs/audits/2026-08-16-unlabelled-prose-coverage.md`.\n\nChapter manifests list **3571** slugs; `walkBlocks` yields **63 fewer**. Every\none of the 63 is listed in a chapter (so it renders into the paper), calls\n`prose(...)`, has a `.md` narrative — **27,390 words** across them — and carries\na `.qa.json` sidecar.\n\nThey are the connective tissue: `outro-*`, `intro-*`, `chapter-overview`,\n`auth",
       "file": "beans/defs/qou-3fui--63-unlabelled-prose-blocks-are-unreachable-by-qa-s.md",
       "page": "qou-3fui/"
+    },
+    {
+      "id": "qou-3fxj",
+      "title": "Formalise the classical-limit identification L(A_q) = O(B_cl) and Serre-duality descent",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T19:30:00Z",
+      "updatedAt": "2026-12-07T19:30:00Z",
+      "preview": "`thm:quantum-gap-collapse` (folio/quantum-observable-universe/stochastic-mechanics) states four degenerations under the classical limit functor $\\mathcal{L}$; items 1-4 are now proved in Lean (`QOU.AlgebraicSubstrate.quantum_gap_collapse`, `braiding_monodromy_collapse`, branch `claude/lean-backing-stoch-fluid-1207`). The closing paragraph, that $\\mathcal{L}(A_q)$ is the coordinate ring $\\mathcal{O",
+      "file": "beans/defs/qou-3fxj--formalise-the-classical-limit-identification-l-a-q.md",
+      "page": "qou-3fxj/"
     },
     {
       "id": "qou-3g5m",
@@ -17246,6 +17276,21 @@
       "page": "qou-455w/"
     },
     {
+      "id": "qou-45cr",
+      "title": "Formalise the TL Bratteli walk as a process and its almost-sure infinite reversals",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T19:30:00Z",
+      "updatedAt": "2026-12-07T19:30:00Z",
+      "preview": "`prop:tl-bratteli-walk` item 4 says a path of the Temperley-Lieb Bratteli walk reverses infinitely often almost surely. Lean now proves the deterministic input, `p_down_ge`: for $q > 1$, $p_\\downarrow(n) \\ge 1/[2]^2$ for all $n \\ge 1$ (bundled in `QOU.Core.QStepIdentities.tl_bratteli_walk`, branch `claude/lean-backing-stoch-fluid-1207`). The almost-sure step is cited to Mathlib's Levy Borel-Cantel",
+      "file": "beans/defs/qou-45cr--formalise-the-tl-bratteli-walk-as-a-process-and-it.md",
+      "page": "qou-45cr/"
+    },
+    {
       "id": "qou-4670",
       "title": "CriticalExponent carrier boxed alpha=4/3, a value p2-critical-exponent.md calls OPEN",
       "status": "completed",
@@ -17499,6 +17544,21 @@
       "preview": "BLOCKER CLEARED 2026-08-29. This bean's stated blocker was: 'qTwoValuation is Polynomial-only; cycle lives in Laurent (q^-1) -- needs Laurent v_[2] extension (Mathlib-gap)'. That extension LANDED: QOU/MathlibExt/LaurentTwoValuation.lean defines laurentTwoVal = emultiplicity (T 1 + 1) on LaurentPolynomial Z, sorry-free, with laurentTwoVal_qinv = 0 and laurentTwoVal_one_add_qinv = 1.\nThe corroborati",
       "file": "beans/defs/qou-4atn--open-path-q-collatz-leg-v-2-descent-on-d-infty-1-c.md",
       "page": "qou-4atn/"
+    },
+    {
+      "id": "qou-4b23",
+      "title": "Lean backing gap: second paragraph of prop:collision-no-metastability",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T21:00:00Z",
+      "updatedAt": "2026-12-07T21:00:00Z",
+      "preview": "Block `knots-particles-confinement/collision-no-metastability`. Lean `QOU.Confinement.collision_no_metastability` (branch `claude/lean-backing-knots-1207`) states the first paragraph under the hypothesis that a bottom state z exists.\n\nMissing: the claim that the hypothesis holds when the height is the crossing count and moves change one power by one (lowering every power to its least value never r",
+      "file": "beans/defs/qou-4b23--lean-backing-gap-second-paragraph-of-prop-collisio.md",
+      "page": "qou-4b23/"
     },
     {
       "id": "qou-4b6g",
@@ -18409,14 +18469,14 @@
     {
       "id": "qou-4q7e",
       "title": "Agent-voiced block titles (QA Q1): 12 to rename",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-ufju",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-03T13:45:00Z",
-      "updatedAt": "2026-12-07T14:05:00Z",
+      "updatedAt": "2026-12-07T19:30:00Z",
       "preview": "Owner, 2026-12-01, verbatim: \"titles like \\\"Why this universe\\\" are bad... need QA check for agetnic title names.\" and \"another bad title Why Vol(4_1) appears in m_μ/m_e\". Source: docs/coordination/owner-rulings.md, row 2026-12-01 \"Site and paper presentation feedback (screenshots)\".\n\nThe QA check exists: folio/pipeline/qa-content-audit.ts, class Q1. Run 2026-12-03: 12 hits (e.g. \"Why not the real",
       "file": "beans/defs/qou-4q7e--agent-voiced-block-titles-qa-q1-12-to-rename.md",
       "page": "qou-4q7e/"
@@ -19947,14 +20007,14 @@
     {
       "id": "qou-5br2",
       "title": "Epistemic tier words: align the paper's vocabulary with the SKOS schemes (QA Q3): 12 hits",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-ufju",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-03T13:45:00Z",
-      "updatedAt": "2026-12-07T14:05:00Z",
+      "updatedAt": "2026-12-07T19:30:00Z",
       "preview": "Owner, 2026-12-01, verbatim: \"are these same as in intro -- are they in SKOS.  align plesae\". Source: docs/coordination/owner-rulings.md, row 2026-12-01 \"Site and paper presentation feedback (screenshots)\".\n\nQA class Q3 in folio/pipeline/qa-content-audit.ts: 12 off-vocabulary tier words (run 2026-12-03). Replace each by the SKOS term (derivation status / agreement / conjecture status); corpus-deri",
       "file": "beans/defs/qou-5br2--epistemic-tier-words-align-the-paper-s-vocabulary.md",
       "page": "qou-5br2/"
@@ -26915,7 +26975,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T17:05:00Z",
-      "updatedAt": "2026-12-03T13:56:00Z",
+      "updatedAt": "2026-12-07T20:25:00Z",
       "preview": "There are 4,074 noncomputable definitions. 2,280 touch ℝ or ℂ, and those belong to qou-dk7p and qou-b86f. The other 1,794 are noncomputable for algebraic reasons, such as Classical.choose, Polynomial and Finsupp operations, or a choice-based instance. Triage them by cause, using decls.csv.gz in /mnt/project-files/constructive-strata-2026-11-29/. Make a def computable where the cause is local (a mi",
       "file": "beans/defs/qou-8h7w--noncomputable-defs-that-do-not-touch-r-or-c.md",
       "page": "qou-8h7w/"
@@ -28050,6 +28110,21 @@
       "preview": "",
       "file": "beans/defs/qou-8v5n--notation-disambiguation-entry-for-bar-evenbar-odd.md",
       "page": "qou-8v5n/"
+    },
+    {
+      "id": "qou-8vil",
+      "title": "Lean backing gap: prop:confinement-universality is true by construction",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T21:00:00Z",
+      "updatedAt": "2026-12-07T21:00:00Z",
+      "preview": "Block `knots-particles-confinement/confinement-universality` (lean.ref repointed to `QOU.Interactions.confinementUniversality`). That theorem assumes `ConfinementUniversalityConjecture`, whose field `h_N_F` is the conclusion; `ofFlavourInput` shows the class holds when the nucleon NF is constant by definition. So the Lean is a self-assuming projection (qou-lean-rules §3b-cond item 5) and the narra",
+      "file": "beans/defs/qou-8vil--lean-backing-gap-prop-confinement-universality-is-.md",
+      "page": "qou-8vil/"
     },
     {
       "id": "qou-8vou",
@@ -30608,6 +30683,21 @@
       "preview": "## Round 51 Formalization & 50-dps Witness (PR #8228)\n- [x] **Lean 4 Module (`0 sorry`, `0 axiom`, `0 vacuity`):** `folio/quantum-observable-universe/lean/QOU/AlphaEM/TwoLoopFlatTorusThetaAndWeightTriage.lean` (`emFermionLoop_H1_clearing_identity`, `schwinger_geom_minus_linear_identity`, `schwinger_resummation_shift_lt_residual`).\n- [x] **50-dps Witness:** `computations/probes/round51-two-loop-fla",
       "file": "beans/defs/qou-9y43--gap-alpha-em-residual-is-the-uncomputed-2-loop-c2.md",
       "page": "qou-9y43/"
+    },
+    {
+      "id": "qou-9y6i",
+      "title": "Lean backing gap: fermion/boson identification in prop:fermion-boson-knot-link",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T21:00:00Z",
+      "updatedAt": "2026-12-07T21:00:00Z",
+      "preview": "Block `knots-particles-confinement/fermion-boson-knot-link`. On branch `claude/lean-backing-knots-1207` the topological half is now derived (`QOU.BraidsAndKnots.FermionBosonKnotLink.t2_knot_iff_odd_link_iff_even`: closure of sigma_0^n in B_2 has gcd(2,n) components, from the strand permutation).\n\nMissing: the identification one component <-> alpha_{!=0} != 0 (fermion) and two components with antip",
+      "file": "beans/defs/qou-9y6i--lean-backing-gap-fermion-boson-identification-in-p.md",
+      "page": "qou-9y6i/"
     },
     {
       "id": "qou-9ym0",
@@ -53612,14 +53702,14 @@
     {
       "id": "qou-j45n",
       "title": "Intro: say where the photon lives and where the Dirac operator and other named objects live",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-ufju",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-03T13:45:00Z",
-      "updatedAt": "2026-12-03T13:45:00Z",
+      "updatedAt": "2026-12-07T19:55:00Z",
       "preview": "Owner, 2026-12-01, verbatim: \"also , dirac opeators and others are not said where they live\" and \"intro need to say where photon lives\". Source: docs/coordination/owner-rulings.md, row 2026-12-01 \"Site and paper presentation feedback (screenshots)\".\n\nThe abstract now states D_∇: A → A and ψ: 1 → A (published page, 2026-12-03). The introduction was not checked line by line here. Content change: nee",
       "file": "beans/defs/qou-j45n--intro-say-where-the-photon-lives-and-where-the-dir.md",
       "page": "qou-j45n/"
@@ -54034,6 +54124,21 @@
       "page": "qou-ja0k/"
     },
     {
+      "id": "qou-ja3t",
+      "title": "Lean backing gap: prop:stable-atom-decidable",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T21:00:00Z",
+      "updatedAt": "2026-12-07T21:00:00Z",
+      "preview": "Block `knots-particles-confinement/stable-atom-decidable`, Lean `QOU.BraidKnot.StableAtom.decidable` proves only `Nonempty (StableAtom R)` with `feasible := false` (vacuous). The narrative algorithm: (1) Hecke normal form by Gröbner-Shirshov reduction, (2) confinement level, (3) Gram matrix G(q), (4) check x >= 0 and G x >= 0.\n\nMissing: a computable formalisation. Step 4 alone is a decidable predi",
+      "file": "beans/defs/qou-ja3t--lean-backing-gap-prop-stable-atom-decidable.md",
+      "page": "qou-ja3t/"
+    },
+    {
       "id": "qou-ja5q",
       "title": "W5: assemble sn_isotypic_specht_split from W1-W4; then re-run scripts/lean-axiom-guard.py — a sorryAx->clean PROMOTION on OVTopAssembly.sum_numSYT_sq_eq_factorial is the success signal",
       "status": "completed",
@@ -54444,6 +54549,21 @@
       "preview": "## 2026-09-16 — derived half landed; conjecture half held for the owner\n\nLANDED: folio/quantum-observable-universe/lean/QOU/MassTheory/BlockMeasureFromFrobeniusPairing.lean — FrobeniusPairingData (trM = Σ y χ, χ(1)=dim, trM 1 = 1); blockMass_sum_eq_one; trM_eq_expectation; trM_le_of_normalised_le / le_trM_of_le_normalised (needs IsProbability, a HYPOTHESIS — positivity of convention-D y_λ is measu",
       "file": "beans/defs/qou-jfx8--formalize-first-state-the-structural-claims-the-pi.md",
       "page": "qou-jfx8/"
+    },
+    {
+      "id": "qou-jg3y",
+      "title": "Lean backing gap: prop:atom-knot-exists",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T21:00:00Z",
+      "updatedAt": "2026-12-07T21:00:00Z",
+      "preview": "Block `folio/quantum-observable-universe/knots-particles-confinement/atom-knot-exists` (lean.ref repointed on branch `claude/lean-backing-knots-1207` to `QOU.BraidKnot.AtomKnot.exists`, which exists but is vacuous: an `AtomKnot` record with empty braid blocks).\n\nMissing: a Lean construction of the atom-knot element of type (Z, N): the product of the Z proton and N neutron Borromean normal forms, e",
+      "file": "beans/defs/qou-jg3y--lean-backing-gap-prop-atom-knot-exists.md",
+      "page": "qou-jg3y/"
     },
     {
       "id": "qou-jg83",
@@ -60019,14 +60139,14 @@
     {
       "id": "qou-lvpi",
       "title": "Classical theorems easier in QOU: relevant ones in the paper, the rest in an annex",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "low",
       "parent": "qou-ufju",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-03T13:45:00Z",
-      "updatedAt": "2026-12-03T13:45:00Z",
+      "updatedAt": "2026-12-07T20:20:00Z",
       "preview": "Owner, 2026-12-01, verbatim: \"for the \\\"classical theorems that can be done easier in qou\\\". certianly all that are relvant ot QOU should be directly in paper.  if not specifically relvant, put in annex as refernce.\" Source: docs/coordination/owner-rulings.md, row 2026-12-01 \"Site and paper presentation feedback (screenshots)\".\n\nNot located in this pass: which section the owner screenshotted. Need",
       "file": "beans/defs/qou-lvpi--classical-theorems-easier-in-qou-relevant-ones-in.md",
       "page": "qou-lvpi/"
@@ -64469,7 +64589,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-03T13:45:00Z",
-      "updatedAt": "2026-12-07T14:30:00Z",
+      "updatedAt": "2026-12-07T19:30:00Z",
       "preview": "Owner, 2026-12-01, verbatim: \"\\\"not proved here\\\" ---> we need to lean formalize all we rest upon, so its more that lean is pending/sorry\" and \"just say pending and link to rmk/section with explanation\". Source: docs/coordination/owner-rulings.md, row 2026-12-01 \"Site and paper presentation feedback (screenshots)\".\n\nQA class Q2 in folio/pipeline/qa-content-audit.ts: 42 hits (run 2026-12-03). Each ",
       "file": "beans/defs/qou-nnct--not-proved-here-say-pending-and-link-the-remark-qa.md",
       "page": "qou-nnct/"
@@ -69383,7 +69503,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T16:35:58Z",
-      "updatedAt": "2026-12-07T16:40:00Z",
+      "updatedAt": "2026-12-07T19:00:00Z",
       "preview": "From the REST migration analysis (2026-10-04), story S-REST-1. Full report: docs/audits/2026-10-04-workplan-and-migration/REST_report.md.\n\n1. S-REST-1: Declare qou's undeclared directories. - Scope: add `docs` (split into `notes`/`archive` context kinds), `uploads`, `schemas` and `figures` entries to `qou.json`. - Done when: `harness:dirs:check` and `audit:coverage` list them; `git diff --stat` to",
       "file": "beans/defs/qou-pjfi--rest-s-rest-1-1-s-rest-1-declare-qous-undeclared-d.md",
       "page": "qou-pjfi/"
@@ -76505,7 +76625,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:10:15Z",
-      "updatedAt": "2026-12-07T19:10:00Z",
+      "updatedAt": "2026-12-07T19:00:00Z",
       "preview": "Size M. 87 tracked files reference folio-assistant/cat-harness via a gitignored symlink; 10 blocks bypass the ../schema/builders shim (import line only). Blocked on folio-assistant resolving adapters by dependency name and on the sci repo being seeded.\n\nOwner hard rule: no math or physics content is changed. Every story ends with a parity check: block, chapter and .lean counts unchanged, statement",
       "file": "beans/defs/qou-s12u--s2-retire-the-folio-assistant-symlink-and-monorepo.md",
       "page": "qou-s12u/"
@@ -102466,19 +102586,19 @@
         "status": "in-progress",
         "epics": 0,
         "total": 16,
-        "closed": 8,
-        "open": 8,
-        "inProgress": 5,
-        "todo": 3,
+        "closed": 12,
+        "open": 4,
+        "inProgress": 3,
+        "todo": 1,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.5,
+        "share": 0.75,
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 58,
-    "openTotal": 1836,
-    "coveredOpen": 1767,
+    "orphanOpen": 66,
+    "openTotal": 1840,
+    "coveredOpen": 1763,
     "duplicateIds": 0
   }
 }

@@ -26,6 +26,11 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-aether-line-bundle"
   ],
+  "cites": [
+    "references/lusztig1989",
+    "references/rosso1988",
+    "references/andersen1992"
+  ],
   "tags": [
     "observability",
     "q-independent",
@@ -75,7 +80,8 @@ addEventListener("DOMContentLoaded", () => {
   = 
   \mathrm{Hom}_{\mathbf{C}_{q_2}}\!
   \bigl(\mathbf{1}, \mathrm{Ad}(A)\bigr).</code></pre>
-<p>If <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> sustains the observability axiom over one section <code class="language-math math-inline">q > 1</code>, it sustains the axiom over <strong>every</strong> section, unconditionally including <code class="language-math math-inline">q = 1</code>.</p>
+<p>Here <code class="language-math math-inline">\mathbf{C}_q</code> is the fixed category <code class="language-math math-inline">\mathbf{C}</code> equipped with the differential <code class="language-math math-inline">d_q</code>; the section changes <code class="language-math math-inline">d_q</code> and nothing else. Under that reading, if <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> satisfies the observability axiom over one section <code class="language-math math-inline">q > 1</code>, it satisfies it over every section, including <code class="language-math math-inline">q = 1</code>.</p>
+<p>The statement does not cover a category that itself depends on <code class="language-math math-inline">q</code>. If <code class="language-math math-inline">\mathbf{C}_q</code> is the representation category of <code class="language-math math-inline">U_q</code>, the dimension of <code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A))</code> is the same for every <code class="language-math math-inline">q</code> that is not a nontrivial root of unity, <code class="language-math math-inline">q = 1</code> included, because type-1 modules at generic <code class="language-math math-inline">q</code> deform the classical ones <span class="cite" data-keys="lusztig1989 rosso1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lusztig1989/">Lusztig 1989</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/rosso1988/">Rosso 1988</a>]</span>. At a root of unity Weyl modules stop being simple and invariant dimensions can change <span class="cite" data-keys="andersen1992">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/andersen1992/">Andersen 1992</a>]</span>, which is the regime of the quantum gap collapse.</p>
 <p><strong>Mathematical novelty.</strong> That the Hom-spaces are independent of the differential layer <code class="language-math math-inline">d_q</code> is a triviality; the point is that this independence carries the observability property across the transition from the regular deformed phase (<code class="language-math math-inline">q > 1</code>) to the singular aether (<code class="language-math math-inline">q = 1</code>).</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
@@ -88,6 +94,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>theorem</dd>
 <dt>title</dt><dd>Observability is a base property: $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ is independent of the aether section</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-aether-line-bundle</dd>
+<dt>cites</dt><dd><ul><li>references/lusztig1989</li><li>references/rosso1988</li><li>references/andersen1992</li></ul></dd>
 <dt>tags</dt><dd><ul><li>observability</li><li>q-independent</li><li>base-property</li><li>categorical</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.FluidDynamics.observability_q_independent</dd>
 <dt>text</dt><dd>observability-q-independent.md</dd>

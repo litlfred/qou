@@ -407,6 +407,11 @@ async function init() {
     QouSim.register({
       ref: "sim:ring-mesh-stepper", title: "Ring Mesh Stepper", figure: "#cv",
       engine: `qou-mesh ${mod.qou_mesh_version()}`, empiricalInputs: false,
+      mirrors: ["crates/qou-mesh", "crates/qou-mesh-wasm"],
+      getData: () => ({ engine: mod.qou_mesh_version(), modulus: eng.modulus(), size: eng.len(),
+        qOrder: eng.q_order(), steps: Number(eng.steps()), edges: JSON.parse(eng.edges_json()),
+        amplitude: Array.from(eng.amplitude(), Number), pressure: Array.from(eng.pressure(), (v) => (v < 0n ? null : Number(v))),
+        ...($("model").value === "kirchhoff" ? { src, snk, resistance: JSON.parse(eng.resistance_json(src, snk)) } : {}) }),
       getParams: () => ({ scene: $("scene").value, model: $("model").value, mod: +$("mod").value,
         q: +$("q").value, rule: $("rule").value, steps: Number(eng.steps()), kron: kronDone,
         ...($("model").value === "kirchhoff" ? { src, snk } : {}) }),

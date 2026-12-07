@@ -345,13 +345,13 @@ tranche.</strong> No commits direct to <code>main</code>.</li>
 <li><strong>Commit early + commit often</strong>: small structured
 commits (1 logical unit per commit) so cherry-pick, bisect, and focused
 review work cleanly.</li>
-<li><strong>Default merge method: rebase-merge</strong> (preserves the
-per-commit structure). The skill docs say "merge-commit" but
-<code>qou-merge-workflow</code> §"Branch + PR workflow" rule 7 overrides
-that.</li>
-<li><strong>Don't squash</strong> unless the branch has noisy
-<code>wip</code> / <code>oops</code> commits the owner explicitly asks
-to collapse.</li>
+<li><strong>Merges go through the merge steward</strong>: hand the ready
+PR's head to the session holding the merge-steward lane; never merge
+your own PR.</li>
+<li><strong>Merge method: rebase-merge; a merge commit when GitHub
+refuses the rebase</strong> (the branch has <code>main</code> merged
+into it). <strong>Never squash.</strong> See
+<code>qou-merge-workflow</code> §"Branch + PR workflow" rule 8.</li>
 </ul>
 <h2 id="ci-gates">CI gates</h2>
 <table>

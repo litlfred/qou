@@ -2,23 +2,31 @@
  "$schema": "site-parity-report/v1",
  "outcome": "published-with-shortfall",
  "shortfall": [
-  "directories the current root serves and the candidate does not: lean/",
-  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, rust-api/, schema-docs/, slices/ (against the last clean publish)"
+  "directories the current root serves and the candidate does not: lean/, qa-data/",
+  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, rust-api/, schema-docs/, slices/ (against the last clean publish)"
  ],
  "droppedByRuling": [
   {
    "what": "cat-harness-tools/",
    "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
+  },
+  {
+   "what": "code/",
+   "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
+  },
+  {
+   "what": "the theme's side bar (#site-nav)",
+   "ruling": "owner, 2026-10-15, \"Replace sidebar after build\": the rail pass replaces the theme's side bar on every page (one rail everywhere)"
   }
  ],
  "current": {
-  "pages": 81152,
+  "pages": 83029,
   "counts": {
-   "siteNav": 0,
-   "search": 73096,
-   "navbarRow": 73096,
-   "rail": 75779,
-   "translationMeta": 2823
+   "siteNav": 1,
+   "search": 74205,
+   "navbarRow": 74205,
+   "rail": 76907,
+   "translationMeta": 3609
   },
   "dirs": [
    "about",
@@ -28,6 +36,7 @@
    "attestation",
    "cat-harness",
    "cat-harness-tools",
+   "code",
    "computations",
    "contributing",
    "directory",
@@ -43,6 +52,7 @@
    "leitner2005-formal-groups",
    "ns",
    "process",
+   "qa-data",
    "qou",
    "quantum-observable-universe",
    "ru",
@@ -64,12 +74,12 @@
   ]
  },
  "candidate": {
-  "pages": 81373,
+  "pages": 81416,
   "counts": {
    "siteNav": 0,
-   "search": 73319,
-   "navbarRow": 73319,
-   "rail": 76001,
+   "search": 73360,
+   "navbarRow": 73360,
+   "rail": 76042,
    "translationMeta": 2817
   },
   "dirs": [

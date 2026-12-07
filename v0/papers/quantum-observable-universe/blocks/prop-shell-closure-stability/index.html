@@ -22,7 +22,7 @@
   ],
   "label": "prop:shell-closure-stability",
   "kind": "proposition",
-  "title": "Shell closure stability: categorical shell closures are local terminal objects",
+  "title": "Shell closure stability: monotone stability index and tight dual blocks at closures",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-dressed-particle",
     "papers/quantum-observable-universe/blocks/prop-confinement-topological",
@@ -71,7 +71,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-shell-closure-stability</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:shell-closure-stability">en/quantum-observable-universe/#prop:shell-closure-stability</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Shell closure stability: categorical shell closures are local terminal objects.</strong> <em>Fix a bare nuclear <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-confined-particle">confined particle</a> <code class="language-math math-inline">P_{\mathrm{bare}}</code> at level <code class="language-math math-inline">\ell = 2</code> with atomic number <code class="language-math math-inline">Z_{\max}</code>. Consider the dressing chain in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-confinement-category">confinement category</a>:</em></p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Shell closure stability: monotone stability index and tight dual blocks at closures.</strong> <em>Fix a bare nuclear <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-confined-particle">confined particle</a> <code class="language-math math-inline">P_{\mathrm{bare}}</code> at level <code class="language-math math-inline">\ell = 2</code> with atomic number <code class="language-math math-inline">Z_{\max}</code>. Consider the dressing chain in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-confinement-category">confinement category</a>:</em></p>
 <pre><code class="language-math math-display">  P_{\mathrm{bare}}
   \;\xrightarrow{\mathrm{dress}_{S_1}}\;
   P^{(1)}
@@ -87,7 +87,7 @@ addEventListener("DOMContentLoaded", () => {
 <ol>
 <li><em><strong>Monotone non-decrease.</strong> Conditional on dual block domination on newly opened Wedderburn summands, <code class="language-math math-inline">\sigma_F(P^{(Z)}, q)</code> is non-decreasing in <code class="language-math math-inline">Z</code> along the dressing chain for every real <code class="language-math math-inline">q > 1</code> in the generic locus.</em></li>
 <li><em><strong>Marginal gain at closures.</strong> Let <code class="language-math math-inline">\Delta\sigma_F(Z) := \sigma_F(P^{(Z)}, q) - \sigma_F(P^{(Z-1)}, q)</code> be the marginal stability gain, and call <code class="language-math math-inline">Z \in \{2, 10, 18, 36, 54, 86\}</code> a closure index when the binding multiplicity satisfies <code class="language-math math-inline">\mu(S_Z, q) \ge 2</code>. Under the hypothesis of claim 1 every increment is non-negative. If, in addition, the increment at a closure index exceeds both neighbours, <code class="language-math math-inline">\Delta\sigma_F(Z \pm 1) &#x3C; \Delta\sigma_F(Z)</code>, then <code class="language-math math-inline">\sigma_F</code> still rises through <code class="language-math math-inline">Z</code> while its second difference there is negative, so a strict peak of <code class="language-math math-inline">\Delta\sigma_F</code> at a closure is compatible with monotone <code class="language-math math-inline">\sigma_F</code>.</em></li>
-<li><em><strong>Terminality.</strong> At every closure index <code class="language-math math-inline">Z</code>, <code class="language-math math-inline">P^{(Z)}</code> is a local terminal object of the dressing sub-diagram: any outgoing arrow <code class="language-math math-inline">\mathrm{dress}_{S'}: P^{(Z)} \to P'</code> must simultaneously break <code class="language-math math-inline">\mu(S_Z, q) \ge 2</code> tight dual blocks of the confinement semidefinite program.</em></li>
+<li><em><strong>Tight blocks at closures.</strong> At every closure index <code class="language-math math-inline">Z</code>, any outgoing arrow <code class="language-math math-inline">\mathrm{dress}_{S'}: P^{(Z)} \to P'</code> leaves a dual optimum with at least <code class="language-math math-inline">\mu(S_Z, q) \ge 2</code> tight blocks of the confinement semidefinite program.</em></li>
 </ol>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
@@ -98,7 +98,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:shell-closure-stability</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>Shell closure stability: categorical shell closures are local terminal objects</dd>
+<dt>title</dt><dd>Shell closure stability: monotone stability index and tight dual blocks at closures</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-dressed-particle</li><li>papers/quantum-observable-universe/blocks/prop-confinement-topological</li><li>papers/quantum-observable-universe/blocks/prop-confinement-sdp</li></ul></dd>
 <dt>tags</dt><dd><ul><li>stability</li><li>shell-closure</li><li>terminal-object</li><li>frobenius-stability</li><li>multi-operator-binding</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidKnot.shell_closure_terminality</dd>

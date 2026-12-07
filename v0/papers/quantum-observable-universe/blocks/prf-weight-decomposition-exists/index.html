@@ -65,6 +65,7 @@ addEventListener("DOMContentLoaded", () => {
 each weight <code class="language-math math-inline">\lambda</code> of the <code class="language-math math-inline">T</code>-action, the <code class="language-math math-inline">\lambda</code>-isotypic
 projector <code class="language-math math-inline">e_\lambda</code> is idempotent, and
 <code class="language-math math-inline">\mathrm{wt}_0 = e_0</code>, <code class="language-math math-inline">\mathrm{wt}_{\neq 0} = \mathrm{id} - e_0</code>.</p>
+<p>With the weights in hand the construction needs no averaging: on <code class="language-math math-inline">\Omega^k(A) = \bigoplus_{\lambda \in \mathbb{Z}} \Omega^k(A)_\lambda</code>, <code class="language-math math-inline">\mathrm{wt}_0</code> is the projection onto the weight-<code class="language-math math-inline">0</code> summand. The Lean theorem <code>weight_decomposition_exists</code> proves, over any ring, that <code class="language-math math-inline">\mathrm{wt}_0</code> and <code class="language-math math-inline">\mathrm{wt}_{\neq 0} = \mathrm{id} - \mathrm{wt}_0</code> are idempotent, sum to the identity and annihilate each other.</p>
 </div>
 <div class="fa-block fa-block-example" markdown="1">
 

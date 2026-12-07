@@ -25,7 +25,8 @@
   "title": "Volume form from rigidity and symplectic self-duality",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
-    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality"
+    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-volume-from-rigidity"
@@ -40,7 +41,7 @@
     "category-theory",
     "volume"
   ],
-  "leanRef": "qou:QOU.Core.volume_from_rigidity",
+  "leanRef": "qou:QOU.volume_from_rigidity_conditional",
   "text": "volume-from-rigidity.md",
   "leanSource": "volume-from-rigidity.lean",
   "provenance": "authored"
@@ -77,7 +78,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/lem-volume-from-rigidity</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#lem:volume-from-rigidity">en/quantum-observable-universe/#lem:volume-from-rigidity</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Lemma I.2.14</span> <strong>Volume form from rigidity and symplectic self-duality.</strong> <strong>Lemma (conditional on <a href="../../../../../en/quantum-observable-universe/#conj:fibre-rank-naturality"><code>conj:fibre-rank-naturality</code></a>).</strong> The forcing of <code class="language-math math-inline">\mathrm{rank}(V) = 2</code> below uses the classical count of the antisymmetric channel.</p>
+<p><span class="fa-block-kind">Lemma I.2.14</span> <strong>Volume form from rigidity and symplectic self-duality.</strong> <strong>Lemma (derived given <a href="../../../../../en/quantum-observable-universe/#conj:fibre-polynomial-growth">named choice N46</a>, through the equivalent <a href="../../../../../en/quantum-observable-universe/#conj:fibre-rank-naturality"><code>conj:fibre-rank-naturality</code></a>).</strong> The forcing of <code class="language-math math-inline">\mathrm{rank}(V) = 2</code> below uses the classical count of the antisymmetric channel.</p>
 <p>Let <code class="language-math math-inline">(\mathbf{C}, \otimes, \mathbf{1})</code> be an <code class="language-math math-inline">R</code>-linear <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-rigid-monoidal-category">rigid monoidal category</a>, with <code class="language-math math-inline">2</code> invertible in <code class="language-math math-inline">R</code>, and let <code class="language-math math-inline">V</code> be a simple object that is symplectically self-dual: there exists an isomorphism <code class="language-math math-inline">\phi \colon V \xrightarrow{\sim} V^{\vee}</code> satisfying <code class="language-math math-inline">\phi^{\vee} = -\phi</code>. The alternating condition makes the pairing <code class="language-math math-inline">\mathrm{ev}_V \circ (\mathrm{id} \otimes \phi)</code> factor through <code class="language-math math-inline">\Lambda^2 V</code>, producing an epimorphism <code class="language-math math-inline">\epsilon \colon \Lambda^2 V \to \mathbf{1}</code>. If moreover <code class="language-math math-inline">\epsilon</code> is an isomorphism, <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code>, then <code class="language-math math-inline">\mathrm{rank}(\Lambda^2 V) = 1</code>, and, for a fibre whose braiding deforms the symmetry flatly (so that <code class="language-math math-inline">\mathrm{rank}(\Lambda^2 V) = \binom{\mathrm{rank}(V)}{2}</code> as at <code class="language-math math-inline">q = 1</code>), this forces <code class="language-math math-inline">\mathrm{rank}(V) = 2</code>; at <code class="language-math math-inline">q \neq 1</code> without flatness only the categorical dimension <code class="language-math math-inline">q + q^{-1}</code> is fixed. The alternating condition alone does not fix the rank: symplectically self-dual simple objects of every even rank exist. The volume form factorization is:</p>
 <div class="fa-tex"><a id="eq:volume-form-factorisation"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/quantum-universes/rendered/volume-from-rigidity-0.svg" alt="\begin{equation}\label{eq:volume-form-factorisation}
 \begin{tikzcd}[row sep=2.5em, column sep=3em]
@@ -103,11 +104,11 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>lem:volume-from-rigidity</dd>
 <dt>kind</dt><dd>lemma</dd>
 <dt>title</dt><dd>Volume form from rigidity and symplectic self-duality</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality</li><li>papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-volume-from-rigidity</dd>
 <dt>examples</dt><dd><ul><li>papers/quantum-observable-universe/blocks/ex-frobenius-su2</li><li>papers/quantum-observable-universe/blocks/ex-dagger-su2</li><li>papers/quantum-observable-universe/blocks/ex-su2-volume-from-rigidity</li><li>papers/quantum-observable-universe/blocks/rem-spin-half-representation</li></ul></dd>
 <dt>tags</dt><dd><ul><li>category-theory</li><li>volume</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Core.volume_from_rigidity</dd>
+<dt>leanRef</dt><dd>qou:QOU.volume_from_rigidity_conditional</dd>
 <dt>text</dt><dd>volume-from-rigidity.md</dd>
 <dt>leanSource</dt><dd>volume-from-rigidity.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

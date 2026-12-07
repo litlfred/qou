@@ -74,10 +74,10 @@ The categorical volume constraint provides a non-degenerate epimorphism
 <code class="language-math math-inline">\mathfrak{su}_q(2)</code>. This is the Lie algebra of the reconstructed
 group <code class="language-math math-inline">G_q</code>, and hence of the identity crossed module
 <code class="language-math math-inline">\partial \colon G_q \xrightarrow{\mathrm{id}} G_q</code> defining the strict inner-automorphism <code class="language-math math-inline">2</code>-group
-<code class="language-math math-inline">\mathrm{INN}(G_q)</code> under the crossed-module classification of John C. Baez and Aaron D. Lauda <span class="cite" data-keys="baez2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/baez2004/">Baez and Lauda 2004</a>]</span>.</p>
+<code class="language-math math-inline">\mathrm{INN}(G_q)</code> under the crossed-module classification of John C. Baez and Aaron D. Lauda <span class="cite" data-keys="baez2004">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/baez2004/">Baez and Lauda 2004</a>]</span>.</p>
 <p><em>Step 2: The determinant-one condition descends to the
 2-form datum.</em>
-For a general crossed module <code class="language-math math-inline">\partial \colon H \to G_q</code>, vanishing fake curvature <span class="cite" data-keys="baez-schreiber2007">[<a href="../../../../../en/folio-assistant-core/bibliography/references/baez-schreiber2007/">Baez and Schreiber 2007</a>, §4]</span> imposes <code class="language-math math-inline">F_A = \mathrm{d}\partial(B)</code>; for <code class="language-math math-inline">\mathrm{INN}(G_q)</code> (<code class="language-math math-inline">\partial = \mathrm{id}_{G_q}</code>), a <code class="language-math math-inline">2</code>-connection <code class="language-math math-inline">(A, B)</code> takes values in
+For a general crossed module <code class="language-math math-inline">\partial \colon H \to G_q</code>, vanishing fake curvature <span class="cite" data-keys="baez-schreiber2007">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/baez-schreiber2007/">Baez and Schreiber 2007</a>, §4]</span> imposes <code class="language-math math-inline">F_A = \mathrm{d}\partial(B)</code>; for <code class="language-math math-inline">\mathrm{INN}(G_q)</code> (<code class="language-math math-inline">\partial = \mathrm{id}_{G_q}</code>), a <code class="language-math math-inline">2</code>-connection <code class="language-math math-inline">(A, B)</code> takes values in
 <code class="language-math math-inline">\mathfrak{g}_q = \mathfrak{su}_q(2)</code> and quantum
 flatness sets <code class="language-math math-inline">B = F_A</code> directly, so <code class="language-math math-inline">B</code> inherits the
 tracelessness forced by the determinant constraint
@@ -98,7 +98,15 @@ satisfies the simplicity constraint and the vanishing fake-curvature
 condition <code class="language-math math-inline">F_A = B</code>, i.e. quantum flatness; and by Step 3 this is the only
 simple <code class="language-math math-inline">B</code> with vanishing fake curvature for the given <code class="language-math math-inline">A</code>. So quantum
 flatness is a consequence of the instanton axiom, and under simplicity the
-two conditions are equivalent. <code class="language-math math-inline">\square</code></p>
+two conditions are equivalent.</p>
+<p>The Lean theorems prove Steps 3 and 4 over any ring, with the curvature
+and the <code class="language-math math-inline">2</code>-form field in a module split by the anti-self-dual projection:
+<code>instanton_of_flat_simple</code> is Step 3 for any crossed module whose
+differential commutes with the projections,
+<code>existsUnique_flat_simple</code> is Step 4 with uniqueness when the differential
+is a linear isomorphism, and <code>emergence_to_quantum_flat</code> is the
+equivalence for <code class="language-math math-inline">\partial = \mathrm{id}</code>. Steps 1 and 2 rest on
+<a href="../../../../../en/quantum-observable-universe/#thm:su2-emergence"><code class="language-math math-inline">\mathrm{SU}(2)</code> emergence</a> and are not re-proved here. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

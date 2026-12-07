@@ -28,6 +28,9 @@
     "papers/quantum-observable-universe/blocks/def-positron-knot",
     "papers/quantum-observable-universe/blocks/sec-knot-notation-convention"
   ],
+  "cites": [
+    "references/kazhdan-lusztig1979"
+  ],
   "tags": [
     "breit-wheeler",
     "pair-production",
@@ -87,7 +90,9 @@ addEventListener("DOMContentLoaded", () => {
   e^+ = (\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1};\ -\lambda),</code></pre>
 <p>with closures the positive and the negative Hopf link.</p>
 <p>The lepton channel of the product is its coefficient on <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code>, which is <code class="language-math math-inline">\varphi_{01}\psi_0 + \varphi_1\psi_{01}</code>: it needs the vertex term <code class="language-math math-inline">\sigma_0\sigma_1^{-1}</code> of one photon and a single-crossing term of the other. A single crossing <code class="language-math math-inline">\sigma_i</code> is a term of a photon, not a photon, and two bare photons fuse to <code class="language-math math-inline">\gamma(0)\gamma(0) = \mathbf{1}</code>.</p>
-<p>The product lives in <code class="language-math math-inline">H_3(q)</code>, which carries no strand weights. The coefficient <code class="language-math math-inline">\varphi_{01}\psi_0 + \varphi_1\psi_{01}</code> is the amplitude of the electron's word. The positron's word <code class="language-math math-inline">\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}</code> is not a normal-form basis element of <code class="language-math math-inline">H_3(q)</code>, and its amplitude in the product is open. Which strand carries <code class="language-math math-inline">\lambda</code> and which <code class="language-math math-inline">-\lambda</code> is weight data outside the Hecke product, and charge conservation in <code class="language-math math-inline">\gamma\gamma \to e^-e^+</code> is the weight statement <code class="language-math math-inline">\lambda + (-\lambda) = 0</code>.</p>
+<p>The product lives in <code class="language-math math-inline">H_3(q)</code>, which carries no strand weights. The coefficient <code class="language-math math-inline">\varphi_{01}\psi_0 + \varphi_1\psi_{01}</code> is the amplitude of the electron's word. The positron's word <code class="language-math math-inline">\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}</code> is not a standard normal-form basis element of <code class="language-math math-inline">H_3(q)</code>. It is the top element of the mirror basis <code class="language-math math-inline">\{\mathbf 1, \sigma_0^{-1}, \sigma_1^{-1}, \sigma_0^{-1}\sigma_1^{-1}, \sigma_1^{-1}\sigma_0^{-1}, \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}\}</code>, the crossing reversal of the standard basis, and in that basis its coefficient in the product is</p>
+<pre><code class="language-math math-display">  A_{e^+}(\varphi, \psi) = \varphi_{01}\psi_0 + \varphi_1\psi_{01} = A_{e^-}(\varphi, \psi).</code></pre>
+<p>The reason is that the mirror basis is unitriangular over the standard basis: each crossing-reversed word is its standard word plus a combination of shorter ones <span class="cite" data-keys="kazhdan-lusztig1979">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kazhdan-lusztig1979/">Kazhdan and Lusztig 1979</a>]</span>, and <code class="language-math math-inline">\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} = \sigma_0\sigma_1\sigma_0 - h(\sigma_0\sigma_1 + \sigma_1\sigma_0) + h^2(\sigma_0 + \sigma_1) - h(1 + h^2)\mathbf 1</code> with <code class="language-math math-inline">h = q - q^{-1}</code>. So the coordinate on the positron's word in the mirror basis and the coordinate on the electron's word in the standard basis are one linear functional on <code class="language-math math-inline">H_3(q)</code>, and the product supplies the two words with equal amplitude. The Hecke product cannot distinguish the lepton channel from the antilepton channel. Which strand carries <code class="language-math math-inline">\lambda</code> and which <code class="language-math math-inline">-\lambda</code> is weight data outside the Hecke product, and charge conservation in <code class="language-math math-inline">\gamma\gamma \to e^-e^+</code> is the weight statement <code class="language-math math-inline">\lambda + (-\lambda) = 0</code>.</p>
 <p><strong>Archimedean specialisation.</strong> What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q_0</code>. The underlying categorical identities hold over an abstract coefficient ring. Only their archimedean realisation is specialised.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
@@ -100,6 +105,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Breit--Wheeler pair production (categorical)</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-photon</li><li>papers/quantum-observable-universe/blocks/def-positron-knot</li><li>papers/quantum-observable-universe/blocks/sec-knot-notation-convention</li></ul></dd>
+<dt>cites</dt><dd>references/kazhdan-lusztig1979</dd>
 <dt>tags</dt><dd><ul><li>breit-wheeler</li><li>pair-production</li><li>photon</li><li>electron</li><li>positron</li><li>hecke-algebra</li><li>colored-photon</li><li>normal-form</li></ul></dd>
 <dt>defines</dt><dd>breit-wheeler-pair-production</dd>
 <dt>leanRef</dt><dd>qou:QOU.MassTheory.BreitWheelerPairProduction</dd>

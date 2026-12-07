@@ -30,7 +30,7 @@
     "frobenius",
     "dualizing-complex"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.SelfDualPairingData",
+  "leanRef": "qou:QOU.FrobeniusSelfDuality.selfDual_bimodule",
   "text": "substrate-self-duality.md",
   "leanSource": "substrate-self-duality.lean",
   "provenance": "authored"

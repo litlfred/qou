@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of the half-life sensitivity at the aether parameter",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-hadron-half-life"
+    "papers/quantum-observable-universe/blocks/def-hadron-half-life"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-hadron-half-life",
+  "interprets": "papers/quantum-observable-universe/blocks/def-hadron-half-life",
   "text": "hadron-half-life-comparison.md",
   "provenance": "authored"
 }

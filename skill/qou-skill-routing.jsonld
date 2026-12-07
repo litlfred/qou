@@ -10,7 +10,7 @@
       "title": "QOU skill routing",
       "description": "\"Which qou skill handles which request, the three skill tiers, role assignments, and coding conventions.\"",
       "instructionsPath": "skills/local/qou-skill-routing.md",
-      "instructionLines": 176,
+      "instructionLines": 178,
       "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,

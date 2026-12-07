@@ -73,27 +73,16 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:generator-volume-decomposition">en/quantum-observable-universe/#prop:generator-volume-decomposition</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Nuclear energy as a sum of generator volumes via Chebyshev recurrence.</strong> For a nuclear word in ordered form, with the generators in increasing order and each in one contiguous block <code class="language-math math-inline">a_i\sigma_i + b_i</code>, the canonical trace factorises over the generators, so its logarithm decomposes as a sum of generator volumes. Without the ordering the factorisation fails in general: the word <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> returns to <code class="language-math math-inline">\sigma_0</code> after <code class="language-math math-inline">\sigma_1</code>, and <code class="language-math math-inline">\mathrm{tr}_M(\sigma_0\sigma_1\sigma_0) = hz^2 + z \neq z^3</code>, with <code class="language-math math-inline">h = q - q^{-1}</code>. A <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a> product computes each generator's volume. These terms organize as a jet expansion in the nucleon count.</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Nuclear energy as a sum of generator volumes via Chebyshev recurrence.</strong> For a nuclear word in ordered form, with the generators in increasing order and each in one contiguous block <code class="language-math math-inline">a_i\sigma_i + b_i</code>, the canonical trace factorises over the generators, so its logarithm decomposes as a sum of generator volumes. Without the ordering the factorisation fails in general: the word <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> returns to <code class="language-math math-inline">\sigma_0</code> after <code class="language-math math-inline">\sigma_1</code>, and <code class="language-math math-inline">\mathrm{tr}_M(\sigma_0\sigma_1\sigma_0) = hz^2 + z \neq z^3</code>, with <code class="language-math math-inline">h = q - q^{-1}</code>. A <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a> product computes each generator's volume.</p>
 <p>At each generator <code class="language-math math-inline">\sigma_i</code>, nucleon <code class="language-math math-inline">i</code> crosses with subsequent nucleons. These crossings act on <code class="language-math math-inline">\sigma_i</code> and reduce via the Hecke relation to a linear combination:</p>
 <pre><code class="language-math math-display">  \prod_{j=i+1}^{A-1} C_{ij}(\sigma_i)
   = 
   a_i  \sigma_i + b_i</code></pre>
 <p>The coefficients <code class="language-math math-inline">(a_i, b_i)</code> satisfy a recurrence, defining a <code class="language-math math-inline">2 \times 2</code> transfer matrix <code class="language-math math-inline">T_j</code> at each crossing.</p>
-<h2>Jet expansion in the nucleon count</h2>
-<p>The transfer matrix product <code class="language-math math-inline">M_i = \prod_{j=i+1}^{A-1} T_j</code> admits a jet expansion. Each order corresponds to a color degree. The total step count across all generators matches the number of nucleon pairs, <code class="language-math math-inline">\binom{A}{2}</code>.</p>
-<h2>Beta decay as the 1-jet variation</h2>
-<p>Single beta decay changes one nucleon type. The trace variation represents the 1-jet of the volume functional in the nucleon-type variable.</p>
-<h2>Double beta decay as the 2-jet variation</h2>
-<p>Double beta decay changes two nucleons simultaneously. The trace variation includes a 2-jet cross-term encoding the correlation between the converting nucleons.</p>
-<p>For neutrinoless double beta decay, the 2-jet cross-term adopts a different structure, corresponding to a single unknot threading both crossing changes.</p>
-<h2>The jet bundle structure</h2>
-<p>The generator volumes form a section of a jet bundle over the nuclear configuration space. The base is the space of nucleon-type assignments.</p>
 <h2>Generator volume profile</h2>
 <p>The Markov-traced volume at generator <code class="language-math math-inline">\sigma_i</code> is <code class="language-math math-inline">\hat{V}_i = z \cdot a_i + b_i</code>. For a word in ordered form the canonical trace is the product <code class="language-math math-inline">\prod_i \hat{V}_i</code>.</p>
-<h2>The volume of the ideal</h2>
-<p>The Gröbner--Shirshov ideal absorbs the difference between the unreduced weight and the reduced weight. The total ideal volume measures the portion of the naive crossing count absorbed by double-crossing resolutions.</p>
-<h2>Connection to the Reeb decomposition</h2>
-<p>The color degree at each generator corresponds to the vertical degree of the Reeb flow. The jet expansion provides the Taylor series of the transfer matrix product along the Reeb flow direction.</p>
+<h2>Step count</h2>
+<p>The transfer matrix product at <code class="language-math math-inline">\sigma_i</code> is <code class="language-math math-inline">M_i = \prod_{j=i+1}^{A-1} T_j</code>, one step per crossing. The total step count across all generators matches the number of nucleon pairs, <code class="language-math math-inline">\binom{A}{2}</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 

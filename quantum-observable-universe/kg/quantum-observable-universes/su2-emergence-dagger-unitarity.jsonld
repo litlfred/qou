@@ -25,7 +25,7 @@
     "unitarity",
     "u2"
   ],
-  "leanRef": "qou:QOU.StandardModel.su2_emergence_dagger_unitarity",
+  "leanRef": "qou:QOU.su2_emergence_dagger_unitarity",
   "text": "su2-emergence-dagger-unitarity.md",
   "provenance": "authored"
 }

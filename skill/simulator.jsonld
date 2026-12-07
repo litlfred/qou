@@ -9,7 +9,7 @@
       "name": "simulator",
       "title": "Simulator Skill",
       "instructionsPath": "skills/local/simulator.md",
-      "instructionLines": 222,
+      "instructionLines": 233,
       "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,

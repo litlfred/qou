@@ -23,7 +23,7 @@
   "label": "prf:q-bessel-second-order-qdifference",
   "kind": "proof",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prf-q-bessel-c-k-recurrence-cfinite"
+    "papers/quantum-observable-universe/blocks/rem-q-bessel-c-k-recurrence-cfinite"
   ],
   "leanRef": "qou:QBesselContiguityRecurrence.qbessel_second_order_recurrence",
   "text": "q-bessel-second-order-qdifference.md",
@@ -66,7 +66,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">g(w) \;=\; \sum_{k \ge 0} c_k\, w^{k},
 \qquad
 c_k \;=\; \frac{(-1)^k\, q^{k(k-1)/2}}{(q;q)_k\,\bigl(q^{\nu+1};q\bigr)_k},</code></pre>
-<p>be the generating function of the Hahn–Exton <code class="language-math math-inline">q</code>-Bessel coefficients of order <code class="language-math math-inline">\nu</code>. By the <a href="../../../../../en/quantum-observable-universe/#prf:q-bessel-c-k-recurrence-cfinite">contiguity recurrence</a>, the coefficients satisfy the first-order relation</p>
+<p>be the generating function of the Hahn–Exton <code class="language-math math-inline">q</code>-Bessel coefficients of order <code class="language-math math-inline">\nu</code>. By the <a href="../../../../../en/quantum-observable-universe/#rem:q-bessel-c-k-recurrence-cfinite">contiguity recurrence</a>, the coefficients satisfy the first-order relation</p>
 <pre><code class="language-math math-display">c_k\,\bigl(1 - q^{k}\bigr)\bigl(1 - q^{\nu+k}\bigr) \;=\; -\,q^{k-1}\, c_{k-1},
 \qquad k \ge 1. \qquad (\star)</code></pre>
 <p><strong>Step 1 (assemble the three <code class="language-math math-inline">q</code>-shifts).</strong> The <code class="language-math math-inline">q</code>-shifted series are <code class="language-math math-inline">g(qw) = \sum_{k} c_k\, q^{k} w^{k}</code> and <code class="language-math math-inline">g(q^2 w) = \sum_{k} c_k\, q^{2k} w^{k}</code>. Hence</p>
@@ -100,7 +100,7 @@ q^{\nu+2k+2} - q^{k+1} - q^{\nu+k+1} + 1 = \bigl(1 - q^{k+1}\bigr)\bigl(1 - q^{\
 <dl>
 <dt>label</dt><dd>prf:q-bessel-second-order-qdifference</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prf-q-bessel-c-k-recurrence-cfinite</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-q-bessel-c-k-recurrence-cfinite</dd>
 <dt>leanRef</dt><dd>qou:QBesselContiguityRecurrence.qbessel_second_order_recurrence</dd>
 <dt>text</dt><dd>q-bessel-second-order-qdifference.md</dd>
 <dt>provenance</dt><dd>authored</dd>

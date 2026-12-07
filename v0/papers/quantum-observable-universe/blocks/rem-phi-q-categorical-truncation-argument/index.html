@@ -26,7 +26,6 @@
     "papers/quantum-observable-universe/blocks/conj-phi-q-categorical-truncation",
     "papers/quantum-observable-universe/blocks/prop-cell-depth-truncation",
     "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
-    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm",
     "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-phi-q-categorical-truncation",
@@ -71,128 +70,13 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:phi-q-categorical-truncation-argument">en/quantum-observable-universe/#rem:phi-q-categorical-truncation-argument</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Remark</span> <strong>Argument for <a href="../../../../../en/quantum-observable-universe/#conj:phi-q-categorical-truncation"><code class="language-math math-inline">\Phi_q</code> categorical truncation depth</a>.</strong></p>
-<p><em>Step 1 (spectral-sequence reduction).</em> By
-<a href="../../../../../en/quantum-observable-universe/#prop:spectral-sequence-collapse">GB spectral sequence collapse</a>, for
-<code class="language-math math-inline">A = H_n(R, q)</code> semisimple at generic <code class="language-math math-inline">q</code>,</p>
-<pre><code class="language-math math-display">  E_\infty^{p, *}
-  \;=\;
-  \begin{cases} Z(A) = \bigoplus_{\lambda \vdash n} R \cdot e_\lambda &#x26; p = 0, \\ 0 &#x26; p \geq 1. \end{cases}</code></pre>
-<p>In particular, every Hochschild cocycle of degree <code class="language-math math-inline">\geq 1</code> is a
-coboundary; the entire mass functional content is concentrated in
-<code class="language-math math-inline">E_\infty^{0, *} = Z(A)</code>.</p>
-<p><em>Step 2 (centre projection of the mass functional).</em> By
-<a href="../../../../../en/quantum-observable-universe/#prop:categorical-mass-markov">categorical mass = Markov trace</a>
-and <a href="../../../../../en/quantum-observable-universe/#prop:spectral-sequence-collapse">Plancherel-weighted centre projection</a>,</p>
-<pre><code class="language-math math-display">  \mathfrak{m}_{q,\mathcal{K}}(T_w)
-  \;=\;
-  \sum_{\lambda \vdash n}
-    w_\lambda \cdot \frac{\chi_\lambda(\rho(\beta))}{\dim_q V_\lambda},
-  \qquad
-  w_\lambda \;=\; \frac{\dim_q^2 V_\lambda}{[n]_q!}.</code></pre>
-<p>This sum is intrinsically finite (over partitions <code class="language-math math-inline">\lambda \vdash n</code>)
-and supported on <code class="language-math math-inline">\mathrm{supp}(T_w) = \{\lambda : \chi_\lambda(\rho(\beta)) \neq 0\}</code>.</p>
-<p><em>Step 3 (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-curvature-rank">curvature-rank</a> stratification).</em>
-<a href="../../../../../en/quantum-observable-universe/#conj:curvature-rank-gb-stratification">Curvature-rank stratification</a>
-supplies the filtration of <code class="language-math math-inline">H_n(R, q)</code> by the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-curvature-rank">curvature rank</a> <code class="language-math math-inline">r(T_w)</code> of
-<strong>words</strong>. The grading of the centre by <em>partition</em> depth used below is a
-further step, not stated there and assumed here.
-Granting it, the centre <code class="language-math math-inline">Z(A)</code> admits a GB-depth filtration</p>
-<pre><code class="language-math math-display">  Z(A) \;=\; \bigoplus_{k = 0}^{k_\star(T_w)} Z^{(k)}(A),
-  \qquad
-  Z^{(k)}(A) \;=\; \mathrm{span}\bigl\{e_\lambda : \mathrm{depth}_{\mathrm{GB}}(\lambda) = k\bigr\},</code></pre>
-<p>with <code class="language-math math-inline">k_\star(T_w) := \max_{\lambda \in \mathrm{supp}(T_w)} \mathrm{depth}_{\mathrm{GB}}(\lambda)</code>
-finite by NF support finiteness. The mass decomposes as the
-finite sum</p>
-<pre><code class="language-math math-display">  \mathfrak{m}_{q,\mathcal{K}}(T_w)
-  \;=\;
-  \sum_{k = 0}^{k_\star(T_w)} \alpha_k \cdot \mathfrak{m}^{(k)}_{q,\mathcal{K}}(T_w),</code></pre>
-<p>where <code class="language-math math-inline">\mathfrak{m}^{(k)}_{q,\mathcal{K}}</code> is the depth-<code class="language-math math-inline">k</code> centre
-projection
-(<a href="../../../../../en/quantum-observable-universe/#conj:unified-curvature-rank-mass-formula">unified mass formula</a>).</p>
-<p><em>Step 4 (<code class="language-math math-inline">\Phi_q</code>-product representation).</em> Conditionally on the conjecture
-<a href="../../../../../en/quantum-observable-universe/#conj:quantum-dilogarithm">quantum dilogarithm = localized torsion volume</a>,
-the transient trace contribution at <code class="language-math math-inline">p_i</code> evaluates to <code class="language-math math-inline">\Phi_q(z_i)</code>.
-That identity is <strong>unstratified</strong> — it equates the whole transient
-trace with the whole dilogarithm and says nothing about levels. The
-level-by-level refinement this step needs is
-<a href="../../../../../en/quantum-observable-universe/#conj:quantum-dilogarithm-stratified">partition-depth stratification of <code class="language-math math-inline">\Phi_q</code></a>,
-and with it the analytic representation of the curvature-rank-<code class="language-math math-inline">k</code>
-stratum on the <code class="language-math math-inline">i</code>-th <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exceptional-divisor">exceptional divisor</a> is</p>
-<pre><code class="language-math math-display">  \mathfrak{m}^{(k)}_{q,\mathcal{K}}\big|_{i\text{-th divisor}}
-  \;=\;
-  \bigl[\Phi_q^{[\leq k]}(z_i) - \Phi_q^{[\leq k-1]}(z_i)\bigr],</code></pre>
-<p>where <code class="language-math math-inline">\Phi_q^{[\leq k]}(z) = \prod_{j=1}^{k}(1 - q^{-j}z)^{-1}</code> is
-the depth-<code class="language-math math-inline">k</code> truncation. Telescoping the sum over <code class="language-math math-inline">k = 0, \ldots, k_\star(T_w)</code>
-gives</p>
-<pre><code class="language-math math-display">  \sum_{k=0}^{k_\star(T_w)} \alpha_k \cdot \mathfrak{m}^{(k)}_{q,\mathcal{K}}\big|_i
-  \;=\;
-  \Phi_q^{[\leq k_\star(T_w)]}(z_i),</code></pre>
-<p>The brane-tower contribution from the <code class="language-math math-inline">i</code>-th divisor is
-<code class="language-math math-inline">\Phi_q^{[\leq k_\star(T_w)]}(z_i)</code>, a <strong>finite product</strong> of
-<code class="language-math math-inline">k_\star(T_w)</code> factors.</p>
-<p><em>Step 5 (truncation invariance for <code class="language-math math-inline">k \geq k_\star</code>).</em> For any
-<code class="language-math math-inline">k \geq k_\star(T_w)</code>, the additional factors
-<code class="language-math math-inline">(1 - q^{-j}z)^{-1}</code> for <code class="language-math math-inline">j > k_\star(T_w)</code> correspond by Step 4 to
-strata <code class="language-math math-inline">Z^{(j)}(A)</code> with <code class="language-math math-inline">j > k_\star(T_w)</code>, on which <code class="language-math math-inline">T_w</code> has zero
-projection by definition of <code class="language-math math-inline">k_\star</code>. Therefore</p>
-<pre><code class="language-math math-display">  \Phi_q^{[\leq k]}(z_i) \cdot \mathrm{proj}_{\mathrm{supp}(T_w)}
-  \;=\;
-  \Phi_q^{[\leq k_\star(T_w)]}(z_i) \cdot \mathrm{proj}_{\mathrm{supp}(T_w)}</code></pre>
-<p>inside <code class="language-math math-inline">Z(A)</code>, where <code class="language-math math-inline">\mathrm{proj}_{\mathrm{supp}(T_w)}</code> projects onto
-the NF-support stratum. Combined with Step 1's vanishing
-<code class="language-math math-inline">E_\infty^{\geq 1, *} = 0</code>, this gives the corollary: any
-<code class="language-math math-inline">k \geq k_\star(T_w)</code> yields the same categorical brane-tower
-contribution. <code class="language-math math-inline">\square</code></p>
-<p><strong>Proof gap closure (partial).</strong>
-The structural bridge for Step 4 — identifying the level-<code class="language-math math-inline">k</code> factor of
-<code class="language-math math-inline">\Phi_q</code> with the depth-<code class="language-math math-inline">k</code> centre stratum — is provided by
-<a href="../../../../../en/quantum-observable-universe/#conj:quantum-dilogarithm-stratified">partition-depth stratification of <code class="language-math math-inline">\Phi_q</code></a>.
-That proposition gives the depth-<code class="language-math math-inline">k</code> Frobenius-dual coefficients
-<code class="language-math math-inline">\phi_q^{(k)}(z_i) \in Z^{(k)}(A)</code> such that the partial product
-<code class="language-math math-inline">\Phi_q^{[\leq k]}(z_i) = \sum_{j \leq k} \phi_q^{(j)}(z_i)</code> on the
-nose, and the truncation identity</p>
-<pre><code class="language-math math-display">  \mathrm{tr}_M\!\bigl(\Phi_q(z_i) \cdot T_w\bigr)
-  \;=\;
-  \mathrm{tr}_M\!\bigl(\Phi_q^{[\leq k_\star(T_w)]}(z_i) \cdot T_w\bigr)</code></pre>
-<p>holds as a Frobenius-paired equality, derived from depth-orthogonality
-under the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-pairing">Frobenius pairing</a> on <code class="language-math math-inline">Z(A)</code>.</p>
-<p><strong>Remaining gap (canonical, not structural).</strong>
-The Frobenius-paired identity above is a <strong>categorical equality</strong>: the
-sums <code class="language-math math-inline">\sum_k \langle \phi_q^{(k)}(z_i), T_w \rangle</code> and the analytic
-<code class="language-math math-inline">\mathrm{tr}_M(\Phi_q(z_i) \cdot T_w)</code> agree as elements of <code class="language-math math-inline">R</code>. To
-conclude that the <em>canonical</em> mass formula at <code class="language-math math-inline">q = q_0</code> with <code class="language-math math-inline">\Phi_q</code>
-replaced by <code class="language-math math-inline">\Phi_q^{[\leq k_\star(T_w)]}</code> gives the same real-valued
-answer, one needs the depth-<code class="language-math math-inline">k</code> projections
-<code class="language-math math-inline">\mathrm{proj}_{Z^{(k)}}(\Phi_q(z_i))</code> to be uniformly bounded as
-<code class="language-math math-inline">|z_i| \to q</code>. The analytic infinite product diverges in this limit;
-the Frobenius-paired identity says that whatever divergent content
-<code class="language-math math-inline">\Phi_q(z_i)</code> accumulates above depth <code class="language-math math-inline">k_\star(T_w)</code> pairs to zero
-with <code class="language-math math-inline">T_w</code>, but the <strong>uniform canonical bound</strong> on the truncated
-remainder is the open part — the conjectural target of
-<a href="../../../../../en/quantum-observable-universe/#conj:brane-tower-z-habiro"><code class="language-math math-inline">z</code>-Habiro completion</a>.</p>
-<p>The structural content of the proposition — that the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> tower is
-centre-stratified, truncates categorically at a finite depth
-<code class="language-math math-inline">k_\star(T_w)</code> structurally determined by NF support, and the analytic
-<code class="language-math math-inline">\Phi_q</code> infinite product is a faithful Frobenius-pairing
-representation up to the depth-<code class="language-math math-inline">k_\star</code> truncation — is closed
-modulo the depth-stratified version of <code class="language-math math-inline">\Phi_q</code>
-(<a href="../../../../../en/quantum-observable-universe/#conj:quantum-dilogarithm-stratified">partition-depth stratification of the quantum dilogarithm</a>).
-The remaining gap is between the categorical equality and its
-real-valued canonical evaluation at <code class="language-math math-inline">|\hat{V}|\approx 1</code>.</p>
-<p><em>Comparison, not part of the proof.</em> The empirical <code class="language-math math-inline">k=2</code> subtractive cut-off
-(<a href="../../../../../en/quantum-observable-universe/#conj:brane-tower-z-habiro">brane-tower in <code class="language-math math-inline">z</code>-Habiro §"Empirical observation"</a>)
-for D, T, <code class="language-math math-inline">{}^3\mathrm{He}</code> is not supported by this argument: with GB-depth
-fixed as the <code class="language-math math-inline">a</code>-function, <code class="language-math math-inline">k_\star(T_w)=\binom n2</code>, and under the max-hook depth
-<code class="language-math math-inline">k_\star(T_w)=n</code>; neither is <code class="language-math math-inline">\le 2</code> at the relevant <code class="language-math math-inline">n</code>. The witness value
-<code class="language-math math-inline">k_{\max}=9</code> for tritium is a Coxeter-length quantity and is not compared with
-<code class="language-math math-inline">k_\star</code> here.</p>
-<p><em>Scope of Steps 4–5.</em> Steps 4–5 together assert that the level-<code class="language-math math-inline">K</code> partial
-sum equals <code class="language-math math-inline">\sum_i\Phi_q^{[\le K]}(z_i)</code> for every <code class="language-math math-inline">K</code> and is constant for
-<code class="language-math math-inline">K\ge k_\star</code>. These cannot both hold, since
-<code class="language-math math-inline">\Phi_q^{[\le K+1]}(z)\ne\Phi_q^{[\le K]}(z)</code> for <code class="language-math math-inline">z\ne0</code>
-(<a href="../../../../../en/quantum-observable-universe/#prop:cell-depth-truncation">Cell-depth truncation of a trace</a>, item 5). The
-correct centre-projection statement, with its proof, is items 1–3 of that
-proposition; Step 1's spectral-sequence reduction is not needed for it.</p>
+<p>The idea is that a trace on a split semisimple Hecke algebra only sees the blocks on which its argument has a non-zero character, so cutting the centre into depth strata and discarding the strata that <code class="language-math math-inline">T_w</code> does not reach changes nothing. This settles the centre-projection half of the conjecture. The second equality, which matches each depth stratum with one factor of the quantum dilogarithm, is a separate claim: it rests on a stated condition, and as a level-by-level identity it is incompatible with the stabilisation that the first half proves. Throughout, GB-depth is Lusztig's <code class="language-math math-inline">a</code>-function, <code class="language-math math-inline">a(\lambda) = \sum_i \binom{\lambda_i}{2}</code>, as fixed in the statement's scope, and <code class="language-math math-inline">A = H_n(K, q)</code> is split semisimple.</p>
+<p><em>Step 1 (the trace splits over blocks).</em> Every trace on <code class="language-math math-inline">A</code>, in particular the Markov trace of <a href="../../../../../en/quantum-observable-universe/#prop:categorical-mass-markov">categorical mass = Markov trace</a>, has the form <code class="language-math math-inline">\tau = \sum_\mu y_\mu \chi_\mu</code>, and <code class="language-math math-inline">\chi_\mu(e_\lambda x) = \delta_{\lambda\mu}\chi_\lambda(x)</code>. Hence <code class="language-math math-inline">\tau(e_\lambda x) = y_\lambda \chi_\lambda(x)</code>: the contribution of a block is its weight times the character of <code class="language-math math-inline">x</code> on that block. Grouping blocks by depth, with <code class="language-math math-inline">E_k = \sum_{a(\lambda) = k} e_\lambda</code>, the depth-<code class="language-math math-inline">k</code> term is <code class="language-math math-inline">\mathfrak{m}^{(k)}(T_w) = \tau(E_k T_w) = \sum_{a(\lambda) = k} y_\lambda \chi_\lambda(T_w)</code>.</p>
+<p><em>Step 2 (nothing above <code class="language-math math-inline">k_\star</code>).</em> By definition <code class="language-math math-inline">k_\star(T_w)</code> is the largest depth of a partition with <code class="language-math math-inline">\chi_\lambda(T_w) \neq 0</code>. Every block of depth <code class="language-math math-inline">k > k_\star(T_w)</code> therefore has <code class="language-math math-inline">\chi_\lambda(T_w) = 0</code>, so by Step 1 its term vanishes. This is item 1 of <a href="../../../../../en/quantum-observable-universe/#prop:cell-depth-truncation">cell-depth truncation of a trace</a>, and it gives item 2: for any weights <code class="language-math math-inline">\alpha_k</code>, the weighted sum <code class="language-math math-inline">\sum_{k \le K'} \alpha_k \mathfrak{m}^{(k)}(T_w)</code> is the same for every cut-off <code class="language-math math-inline">K' \ge k_\star(T_w)</code>, because the extra terms are zero. This is the truncation-invariance part of the conjecture.</p>
+<p><em>Step 3 (the strata recover the trace).</em> The depth idempotents add up to the identity, <code class="language-math math-inline">\sum_k E_k = \sum_\lambda e_\lambda = 1</code>, so with all weights <code class="language-math math-inline">\alpha_k = 1</code> the strata add up to <code class="language-math math-inline">\tau(T_w)</code> (item 3). With other weights the sum is a reweighting of the strata, and no telescoping identifies it with a single product; the identities below are stated for unit weights.</p>
+<p><em>Step 4 (what the truncation removes on braids).</em> On <code class="language-math math-inline">T_w</code> the index character <code class="language-math math-inline">T_s \mapsto q</code> takes the unit value <code class="language-math math-inline">q^{\ell(w)}</code>, so the trivial partition <code class="language-math math-inline">(n)</code> lies in the support, and it has the largest depth <code class="language-math math-inline">a((n)) = \binom{n}{2}</code>. Hence <code class="language-math math-inline">k_\star(T_w) = \binom{n}{2}</code> (item 4). The truncation depth is finite, as the conjecture asserts, but it is the whole depth range, so Steps 2 and 3 cut nothing away from a braid.</p>
+<p><em>Step 5 (the <code class="language-math math-inline">\Phi_q</code> side, under a stated condition).</em> This step is conditional on <a href="../../../../../en/quantum-observable-universe/#conj:quantum-dilogarithm-stratified">partition-depth stratification of <code class="language-math math-inline">\Phi_q</code></a>. Granting it, <code class="language-math math-inline">\mathrm{tr}_M(\Phi_q(z_i)\,T_w) = \sum_k \langle \phi_q^{(k)}(z_i), T_w\rangle</code> with the depth-<code class="language-math math-inline">k</code> coefficient lying in the stratum <code class="language-math math-inline">E_k Z(A)</code>, and Step 2 applied to these pairings gives the Frobenius-paired truncation <code class="language-math math-inline">\mathrm{tr}_M(\Phi_q(z_i)\,T_w) = \mathrm{tr}_M(\Phi_q^{[\le k_\star(T_w)]}(z_i)\,T_w)</code>, the consequence stated with that conjecture. The stronger reading, in which the level-<code class="language-math math-inline">K</code> partial sum equals <code class="language-math math-inline">\sum_i \Phi_q^{[\le K]}(z_i)</code> for every <code class="language-math math-inline">K</code>, cannot be combined with Step 2. Each further factor changes the truncated product, <code class="language-math math-inline">\Phi_q^{[\le K+1]}(z) \neq \Phi_q^{[\le K]}(z)</code> for <code class="language-math math-inline">z \neq 0</code> (item 5), whereas Step 2 makes the partial sums constant from <code class="language-math math-inline">k_\star</code> on. Since the partial sums are constant from <code class="language-math math-inline">k_\star(T_w)</code> on and the truncated products are not, the second equality can hold for at most one level <code class="language-math math-inline">K \ge k_\star(T_w)</code>; at a single level it serves as the definition of a residual between the stratified trace and the truncated product, and carries no further content.</p>
+<p>The argument thus proves the centre-projection half (Steps 1–4, with the proof in <a href="../../../../../en/quantum-observable-universe/#prop:cell-depth-truncation">cell-depth truncation of a trace</a>); the <code class="language-math math-inline">\Phi_q</code> half holds only as the paired truncation of Step 5 and only under the stated condition. A separate question, not addressed here, is whether the real-valued evaluation of the truncated product agrees with the analytic one, which needs a uniform bound on the depth projections of <code class="language-math math-inline">\Phi_q(z_i)</code> as <code class="language-math math-inline">|z_i| \to q</code>.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -202,7 +86,7 @@ proposition; Step 1's spectral-sequence reduction is not needed for it.</p>
 <dl>
 <dt>label</dt><dd>rem:phi-q-categorical-truncation-argument</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-phi-q-categorical-truncation</li><li>papers/quantum-observable-universe/blocks/prop-cell-depth-truncation</li><li>papers/quantum-observable-universe/blocks/prop-categorical-mass-markov</li><li>papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm</li><li>papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-phi-q-categorical-truncation</li><li>papers/quantum-observable-universe/blocks/prop-cell-depth-truncation</li><li>papers/quantum-observable-universe/blocks/prop-categorical-mass-markov</li><li>papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-phi-q-categorical-truncation</dd>
 <dt>tags</dt><dd><ul><li>brane-tower</li><li>spectral-sequence</li><li>centre-stratification</li></ul></dd>
 <dt>text</dt><dd>phi-q-categorical-truncation-proof.md</dd>

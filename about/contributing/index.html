@@ -89,7 +89,7 @@
 <meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;]"><meta name="fa-baseurl" content="../.."><meta name="fa-staging" content=""><meta name="fa-search-index" content="">
 
 <meta name="fa-beans-src" content="../../assets/beans/index.json"><meta name="fa-processes-src" content="../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../build.json"><link rel="stylesheet" href="../../assets/css/navbar-row.css?v=b7ee519fdc92">
-<link rel="stylesheet" href="../../assets/css/docs-ui.css?v=277f34f85c34"><link rel="stylesheet" href="../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../assets/css/themes.css?v=5c199f8420d3"><link rel="stylesheet" href="../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../assets/css/avatars.css?v=33c9c412bc43"><script type="application/json" id="fa-declared-kinds">["attestations","beans","code","computation-witness","figure-provenance","folio","fsh-guts","glossary","lake-cache","lean","library","mn-chi-cache","processes","qa","references","tools","trace-cache","translation-sources","typologies","wheel-cache","xbot-relaxation-ckpt"]</script><script src="../../assets/js/harness-data.js" defer></script><script src="../../assets/js/kg-render.js" defer></script><script src="../../assets/js/navbar-row.js?v=b33363d36e84" defer></script>
+<link rel="stylesheet" href="../../assets/css/docs-ui.css?v=277f34f85c34"><link rel="stylesheet" href="../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../assets/css/themes.css?v=5c199f8420d3"><link rel="stylesheet" href="../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../assets/css/avatars.css?v=33c9c412bc43"><script type="application/json" id="fa-declared-kinds">["attestations","beans","code","computation-witness","figure-provenance","folio","fsh-guts","glossary","lake-cache","lean","library","mn-chi-cache","processes","qa","references","tools","trace-cache","translation-sources","typologies","uploads","wheel-cache","xbot-relaxation-ckpt"]</script><script src="../../assets/js/harness-data.js" defer></script><script src="../../assets/js/kg-render.js" defer></script><script src="../../assets/js/navbar-row.js?v=b33363d36e84" defer></script>
 <script src="../../assets/js/docs-ui.js?v=4d2945856c11" defer></script><script src="../../assets/js/edit-links.js?v=156f2296372b" defer></script><script src="../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
   .folio-landing { position: relative; margin: 0 0 2rem; }
 
@@ -544,8 +544,8 @@ cd content &#x26;&#x26; bun run validate
 <li><strong>Always create a branch + PR at the start of every work tranche.</strong> No commits direct to <code>main</code>.</li>
 <li><strong>Branch naming</strong>: <code>claude/&#x3C;theme&gt;-&#x3C;utc-ymd&gt;</code> (e.g. <code>claude/lean-cache-hybrid-2026-05-24</code>).</li>
 <li><strong>Commit early + commit often</strong>: small structured commits (1 logical unit per commit) so cherry-pick, bisect, and focused review work cleanly.</li>
-<li><strong>Default merge method: rebase-merge</strong> (preserves the per-commit structure). The skill docs say "merge-commit" but <code>qou-merge-workflow</code> §"Branch + PR workflow" rule 7 overrides that.</li>
-<li><strong>Don't squash</strong> unless the branch has noisy <code>wip</code> / <code>oops</code> commits the owner explicitly asks to collapse.</li>
+<li><strong>Merges go through the merge steward</strong>: hand the ready PR's head to the session holding the merge-steward lane; never merge your own PR.</li>
+<li><strong>Merge method: rebase-merge; a merge commit when GitHub refuses the rebase</strong> (the branch has <code>main</code> merged into it). <strong>Never squash.</strong> See <code>qou-merge-workflow</code> §"Branch + PR workflow" rule 8.</li>
 </ul>
 <h2>
   

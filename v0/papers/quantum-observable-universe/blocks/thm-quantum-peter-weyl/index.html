@@ -27,6 +27,10 @@
     "papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-inner-product",
     "papers/quantum-observable-universe/blocks/prop-q-spectral-sobolev"
   ],
+  "cites": [
+    "references/woronowicz1987",
+    "references/klimyk-schmudgen1997"
+  ],
   "tags": [
     "peter-weyl",
     "completeness",
@@ -71,7 +75,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-quantum-peter-weyl</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:quantum-peter-weyl">en/quantum-observable-universe/#thm:quantum-peter-weyl</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Theorem IV.1.37</span> <strong>Quantum Peter--Weyl theorem: completeness of the <code class="language-math math-inline">\mathrm{SU}_q(2)</code> eigenbasis.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> define a <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">QOU</a> with <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a> <code class="language-math math-inline">q > 1</code>. Let <code class="language-math math-inline">\{V_j\}_{j \in \frac{1}{2}\mathbb{Z}_{\geq 0}}</code> denote the simple objects of <code class="language-math math-inline">\mathbf{C}</code> indexed by spin <code class="language-math math-inline">j</code>, with categorical dimension <code class="language-math math-inline">\dim(V_j) = 2j + 1</code>. For indices <code class="language-math math-inline">-j \leq m, n \leq j</code>, define the <strong>matrix coefficient</strong></p>
+<p><span class="fa-block-kind">Theorem IV.1.37</span> <strong>Quantum Peter--Weyl theorem: completeness of the <code class="language-math math-inline">\mathrm{SU}_q(2)</code> eigenbasis.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> define a <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">QOU</a> with <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a> <code class="language-math math-inline">q > 1</code>, generic (not a root of unity). Let <code class="language-math math-inline">\{V_j\}_{j \in \frac{1}{2}\mathbb{Z}_{\geq 0}}</code> denote the simple objects of <code class="language-math math-inline">\mathbf{C}</code> indexed by spin <code class="language-math math-inline">j</code>, with vector-space dimension <code class="language-math math-inline">2j + 1</code> and categorical (quantum) dimension <code class="language-math math-inline">\dim_q(V_j) = [2j+1]_q</code>. For indices <code class="language-math math-inline">-j \leq m, n \leq j</code>, define the <strong>matrix coefficient</strong></p>
 <pre><code class="language-math math-display">  D^j_{mn}
   = 
   (\mathrm{ev}_{V_j} \otimes \mathrm{id})
@@ -80,18 +84,15 @@ addEventListener("DOMContentLoaded", () => {
    \in  A,</code></pre>
 <p>where <code class="language-math math-inline">\{e^j_m\}</code> forms an orthonormal basis of <code class="language-math math-inline">\tau(V_j)</code>, and <code class="language-math math-inline">\mathrm{ev}, \mathrm{coev}</code> represent the rigid evaluation and coevaluation maps.</p>
 <p>Then:</p>
-<p><em>(a) Orthogonality.</em> Under the <a href="../../../../../en/quantum-observable-universe/#def:frobenius-pairing">Frobenius pairing</a>:</p>
+<p><em>(a) Twisted orthogonality.</em> The Haar state <code class="language-math math-inline">\int_A</code> is not a trace for <code class="language-math math-inline">q \ne 1</code>, and orthogonality carries the pivotal twist. Let <code class="language-math math-inline">F_j</code> be the pivotal (Woronowicz) matrix on <code class="language-math math-inline">\tau(V_j)</code>, diagonal in the weight basis with entries <code class="language-math math-inline">q^{\pm 2n}</code> and <code class="language-math math-inline">\mathrm{tr}\,F_j = [2j+1]_q</code>. Then</p>
 <pre><code class="language-math math-display">  \int_A (D^j_{mn})^\dagger \cdot D^{j'}_{m'n'}
   = 
-  \frac{\delta_{jj'}\delta_{mm'}\delta_{nn'}}{[2j+1]_q},</code></pre>
-<p>where <code class="language-math math-inline">[2j+1]_q</code> is the quantum dimension.</p>
-<p><em>(b) Completeness.</em> The set <code class="language-math math-inline">\{[2j+1]_q^{1/2}D^j_{mn}\}</code> constitutes a complete orthonormal system over the Hilbert completion <code class="language-math math-inline">L^2(A) = \overline{A}^{\int_A}</code>:</p>
-<pre><code class="language-math math-display">  \sum_{j \geq 0} [2j+1]_q
-  \sum_{m,n=-j}^{j} D^j_{mn} \otimes (D^j_{mn})^\dagger
-  =  \mathrm{id}_A.</code></pre>
+  \delta_{jj'}\delta_{mm'}\delta_{nn'}\,\frac{(F_j^{\mp 1})_{nn}}{[2j+1]_q},</code></pre>
+<p>the sign of the exponent being fixed by the order of the product <span class="cite" data-keys="woronowicz1987 klimyk-schmudgen1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/woronowicz1987/">Woronowicz 1987</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/klimyk-schmudgen1997/">Klimyk and Schmüdgen 1997</a>]</span>. The untwisted value <code class="language-math math-inline">1/[2j+1]_q</code> for every <code class="language-math math-inline">(m, n)</code> is false: at <code class="language-math math-inline">j = \tfrac12</code>, with <code class="language-math math-inline">D^{1/2}</code> the fundamental matrix <code class="language-math math-inline">\begin{pmatrix} a &#x26; -qc^\ast \\ c &#x26; a^\ast\end{pmatrix}</code>, the Haar state gives <code class="language-math math-inline">\int_A c^\ast c = q^{\mp1}/[2]_q</code> and <code class="language-math math-inline">\int_A a^\ast a = q^{\pm1}/[2]_q</code>, which differ.</p>
+<p><em>(b) Completeness at generic <code class="language-math math-inline">q</code>.</em> The matrix coefficients of all <code class="language-math math-inline">V_j</code> span a dense subalgebra of the Hilbert completion <code class="language-math math-inline">L^2(A) = \overline{A}^{\int_A}</code>, and the rescaled coefficients <code class="language-math math-inline">[2j+1]_q^{1/2}\,(F_j^{\mp 1})_{nn}^{-1/2} D^j_{mn}</code> form an orthonormal basis <span class="cite" data-keys="woronowicz1987 klimyk-schmudgen1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/woronowicz1987/">Woronowicz 1987</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/klimyk-schmudgen1997/">Klimyk and Schmüdgen 1997</a>]</span>. This uses every spin <code class="language-math math-inline">j \in \tfrac12\mathbb{Z}_{\ge 0}</code>, so it is a statement about the generic-<code class="language-math math-inline">q</code> category, which has infinitely many simple objects and is not a finite modular category. At a root of unity only finitely many <code class="language-math math-inline">j</code> occur and no such infinite decomposition holds.</p>
 <p><em>(c) <code class="language-math math-inline">\Delta_q</code>-eigendecomposition.</em> Each coefficient <code class="language-math math-inline">D^j_{mn}</code> is an eigenfunction of <code class="language-math math-inline">\Delta_q</code> with eigenvalue <code class="language-math math-inline">[j]_q[j+1]_q</code> (the <code class="language-math math-inline">q</code>-Casimir):</p>
 <pre><code class="language-math math-display">  \Delta_qD^j_{mn} = [j]_q[j+1]_qD^j_{mn}.</code></pre>
-<p>The dimension of the corresponding eigenspace evaluates exactly to <code class="language-math math-inline">(2j+1)^2</code>.</p>
+<p>The eigenspace has vector-space dimension <code class="language-math math-inline">(2j+1)^2</code>, a count of matrix coefficients, and quantum dimension <code class="language-math math-inline">[2j+1]_q^2</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -103,6 +104,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>theorem</dd>
 <dt>title</dt><dd>Quantum Peter--Weyl theorem: completeness of the $\mathrm{SU}_q(2)$ eigenbasis</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-inner-product</li><li>papers/quantum-observable-universe/blocks/prop-q-spectral-sobolev</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/woronowicz1987</li><li>references/klimyk-schmudgen1997</li></ul></dd>
 <dt>tags</dt><dd><ul><li>peter-weyl</li><li>completeness</li><li>orthonormal-basis</li><li>matrix-coefficients</li><li>quantum-group</li><li>spectral-theory</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.FluidDynamics.quantum_peter_weyl</dd>
 <dt>text</dt><dd>quantum-peter-weyl.md</dd>

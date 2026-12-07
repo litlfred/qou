@@ -9,7 +9,7 @@
       "name": "md-authoring",
       "title": "Markdown Authoring Conventions",
       "instructionsPath": "skills/local/md-authoring.md",
-      "instructionLines": 232,
+      "instructionLines": 239,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
