@@ -55,52 +55,51 @@ theorem pairCount_step_oddA_z (a b : ℕ) :
   unfold pairCount; omega
 
 /-- **Conjecture (no instance).** Each completed like pair (T = 1, J = 0) adds one pair bonus `P`
-common to all nuclei: the binding missing from the bond network is `P·pairCount N Z` plus a
-function `ref A` of the mass number alone. The paper reads `P = −U₁·ln μ₊(q₀)` with `μ₊` the
-isospin-triplet interface scalar (`conj:t1-interface-pairing`); that reading is not part of the
-class. -/
-class PairBonus (R : Type*) [CommRing R] where
-  /-- the pair bonus of one completed like pair -/
-  P : R
+common to all nuclei: the binding `correction N Z` missing from the bond network is
+`P·pairCount N Z` plus a function `ref A` of the mass number alone. The paper reads
+`P = −U₁·ln μ₊(q₀)` with `μ₊` the isospin-triplet interface scalar (`conj:t1-interface-pairing`);
+that reading is not part of the class. `P` and `correction` are parameters, so an instance is a
+claim about that bonus and that correction, not a choice of them (2026-12-07, issue #12798). -/
+class PairBonus (R : Type*) [CommRing R] (P : R) (correction : ℕ → ℕ → R) where
   /-- the `A`-only part, absorbed by the bond network -/
   ref : ℕ → R
-  /-- the conditional binding correction (added to the production binding) -/
-  correction : ℕ → ℕ → R
   /-- one bonus per completed like pair, plus an `A`-only part -/
   correction_eq : ∀ N Z : ℕ, correction N Z = P * (pairCount N Z : R) + ref (N + Z)
 
+variable {P : R} {correction : ℕ → ℕ → R}
+
 /-- The `A`-only part cancels in a β⁻ (isobaric) difference. -/
-theorem correction_isobar [h : PairBonus R] (N Z : ℕ) :
-    h.correction N (Z + 1) - h.correction (N + 1) Z =
-      h.P * ((pairCount N (Z + 1) : R) - (pairCount (N + 1) Z : R)) := by
+theorem correction_isobar [h : PairBonus R P correction] (N Z : ℕ) :
+    correction N (Z + 1) - correction (N + 1) Z =
+      P * ((pairCount N (Z + 1) : R) - (pairCount (N + 1) Z : R)) := by
   rw [h.correction_eq, h.correction_eq]
   have hA : N + (Z + 1) = N + 1 + Z := by omega
   rw [hA]; ring
 
 /-- Odd-odd parent: the conditional `Q_β⁻` rises by `P`. -/
-theorem qbeta_shift_oddOdd [h : PairBonus R] (a b : ℕ) :
-    h.correction (2 * a) (2 * b + 1 + 1) - h.correction (2 * a + 1) (2 * b + 1) = h.P := by
-  have := correction_isobar (R := R) (2 * a) (2 * b + 1)
+theorem qbeta_shift_oddOdd [h : PairBonus R P correction] (a b : ℕ) :
+    correction (2 * a) (2 * b + 1 + 1) - correction (2 * a + 1) (2 * b + 1) = P := by
+  have := correction_isobar (P := P) (correction := correction) (2 * a) (2 * b + 1)
   rw [this, show 2 * b + 1 + 1 = 2 * b + 2 by omega, pairCount_step_oddOdd]
   push_cast; ring
 
 /-- Even-even parent: the conditional `Q_β⁻` falls by `P`. -/
-theorem qbeta_shift_evenEven [h : PairBonus R] (a b : ℕ) :
-    h.correction (2 * a + 1) (2 * b + 1) - h.correction (2 * a + 1 + 1) (2 * b) = -h.P := by
-  have := correction_isobar (R := R) (2 * a + 1) (2 * b)
+theorem qbeta_shift_evenEven [h : PairBonus R P correction] (a b : ℕ) :
+    correction (2 * a + 1) (2 * b + 1) - correction (2 * a + 1 + 1) (2 * b) = -P := by
+  have := correction_isobar (P := P) (correction := correction) (2 * a + 1) (2 * b)
   rw [this, show 2 * a + 1 + 1 = 2 * a + 2 by omega, ← pairCount_step_evenEven]
   push_cast; ring
 
 /-- Odd-A parent (odd N): no shift. -/
-theorem qbeta_shift_oddA_n [h : PairBonus R] (a b : ℕ) :
-    h.correction (2 * a) (2 * b + 1) - h.correction (2 * a + 1) (2 * b) = 0 := by
-  have := correction_isobar (R := R) (2 * a) (2 * b)
+theorem qbeta_shift_oddA_n [h : PairBonus R P correction] (a b : ℕ) :
+    correction (2 * a) (2 * b + 1) - correction (2 * a + 1) (2 * b) = 0 := by
+  have := correction_isobar (P := P) (correction := correction) (2 * a) (2 * b)
   rw [this, pairCount_step_oddA_n]; ring
 
 /-- Odd-A parent (odd Z): no shift. -/
-theorem qbeta_shift_oddA_z [h : PairBonus R] (a b : ℕ) :
-    h.correction (2 * a + 1) (2 * b + 1 + 1) - h.correction (2 * a + 1 + 1) (2 * b + 1) = 0 := by
-  have := correction_isobar (R := R) (2 * a + 1) (2 * b + 1)
+theorem qbeta_shift_oddA_z [h : PairBonus R P correction] (a b : ℕ) :
+    correction (2 * a + 1) (2 * b + 1 + 1) - correction (2 * a + 1 + 1) (2 * b + 1) = 0 := by
+  have := correction_isobar (P := P) (correction := correction) (2 * a + 1) (2 * b + 1)
   rw [this, show 2 * b + 1 + 1 = 2 * b + 2 by omega, show 2 * a + 1 + 1 = 2 * a + 2 by omega,
     pairCount_step_oddA_z]; ring
 

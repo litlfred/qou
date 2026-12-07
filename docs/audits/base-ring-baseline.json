@@ -1100,24 +1100,12 @@
   "HeckeTemperleyLieb/HeckeH2Wedderburn.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/HeckeH3BlockCharacter.lean": {
-   "field-class": 1,
-   "field-tactic": 4
-  },
-  "HeckeTemperleyLieb/HeckeH3BlockRep.lean": {
-   "field-class": 1,
-   "field-tactic": 5
-  },
   "HeckeTemperleyLieb/HeckeH3GramNondegeneracy.lean": {
    "field-class": 2,
    "field-tactic": 2
   },
   "HeckeTemperleyLieb/HeckeH3Semisimple.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/HeckeH3Wedderburn.lean": {
-   "field-class": 1,
-   "field-tactic": 13
   },
   "HeckeTemperleyLieb/HeckeH4BlockMap211.lean": {
    "field-class": 1
@@ -2044,10 +2032,6 @@
   },
   "QOU/BraidsAndKnots/NonResonantInt.lean": {
    "field-tactic": 1
-  },
-  "QOU/BraidsAndKnots/NucleonIdempotentModifiedTrace.lean": {
-   "field-class": 5,
-   "field-tactic": 17
   },
   "QOU/BraidsAndKnots/NucleonIsospinExclusions.lean": {
    "field-class": 1,
@@ -3061,7 +3045,7 @@
   },
   "QOU/MassTheory/H4GPMTModifiedDimensionCumulants.lean": {
    "field-class": 5,
-   "field-tactic": 21
+   "field-tactic": 8
   },
   "QOU/MassTheory/HadronicMass.lean": {
    "field-class": 8,
@@ -3647,8 +3631,8 @@
    "field-tactic": 1
   },
   "QOU/Nuclear/CoshHolonomyAndGPMTBaseBridge.lean": {
-   "field-class": 3,
-   "field-tactic": 9
+   "field-class": 1,
+   "field-tactic": 2
   },
   "QOU/Nuclear/CoulombNeedsZRemoval.lean": {
    "field-class": 1,

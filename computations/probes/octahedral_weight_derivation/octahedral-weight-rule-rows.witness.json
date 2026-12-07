@@ -1,0 +1,90 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-07T07:31:11.654733+00:00",
+  "commitSha": "45ac18c46acb4c7f8ec6e88d7fabb64bbc80e309",
+  "assertions": [
+    {
+      "name": "per_vertex_reproduces_pr12776",
+      "computed": "7.9",
+      "expected": "7.9",
+      "passed": true,
+      "source": "one-density-octahedral-row.witness.json V5_plus_octahedra mean (7.90 %)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 7,
+  "computation": "octahedral-weight-rule-rows",
+  "scriptFile": "rule_rows.py",
+  "scriptHash": "c2cfcb3e9a94",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/octahedral_weight_derivation/rule_rows.py"
+    ],
+    "reproduce": "python3 -u computations/probes/octahedral_weight_derivation/rule_rows.py"
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluator proton pin",
+  "weight_family": "markov_y_lambda_convention_D",
+  "description": "DIAGNOSTIC (scope a): one-density + octahedral row under three octahedral-weight rules; no rule is selected by score; production unchanged.",
+  "id": "octahedral-weight-rule-rows",
+  "prereg": "PREREGISTRATION.md",
+  "sets": {
+    "binding": 2542
+  },
+  "w_oct_over_b": {
+    "per_vertex_rho4": "2.21803569910639",
+    "per_dimension_rho2": "1.48930712047797",
+    "kenyon_ladder": "1.44352831826295"
+  },
+  "variants": {
+    "per_vertex_rho4": {
+      "mean_abs_pct": "7.90088",
+      "median_abs_pct": "7.72205",
+      "weighted_abs_pct": "7.45758",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "3.3805",
+        "A_17_to_56": "-4.8283",
+        "A_57_to_150": "-7.3078",
+        "A_151_plus": "-7.572"
+      }
+    },
+    "per_dimension_rho2": {
+      "mean_abs_pct": "10.5908",
+      "median_abs_pct": "10.5694",
+      "weighted_abs_pct": "10.4908",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "0.85326",
+        "A_17_to_56": "-7.0921",
+        "A_57_to_150": "-9.9669",
+        "A_151_plus": "-10.85"
+      }
+    },
+    "kenyon_ladder": {
+      "mean_abs_pct": "10.7606",
+      "median_abs_pct": "10.758",
+      "weighted_abs_pct": "10.6816",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "0.69448",
+        "A_17_to_56": "-7.2343",
+        "A_57_to_150": "-10.134",
+        "A_151_plus": "-11.056"
+      }
+    }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
