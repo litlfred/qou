@@ -14,7 +14,7 @@ cumulant, in **opposite directions**:
   (`PairwiseCumulantVanishing.b3_eq_zero_ofBondFunctional`, and the
   4-body analogue `QOU.MassTheory.BodyOrderCumulant.fourthDiff_pairwise`);
 * AME2020 requires `b₃ = +1.4262225 > 0`
-  (`QOU.MassTheory.AmeBindingNotPairwise.ame_b3_eq`).
+  (`computations/ame_binding_not_pairwise_check.py`).
 
 Read as two separate failures, the natural next move is to try a third assembly.
 This file says that is the wrong move, because **both failures are the same

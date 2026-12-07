@@ -17,7 +17,7 @@ consequence of putting them together.
 The first is a sum over crossings, and **every crossing joins exactly two components**, so that
 sum groups by unordered pair with no further hypothesis: `mutualEnergy = Σ_{i<j} w_ij`. That looks
 like the second result's `IsPairwise`, and if it were, R2 would be refuted on contact — AME2020
-measures `b₃ = +1.4262225` (`QOU.MassTheory.AmeBindingNotPairwise.ame_b3_eq`), not zero.
+measures `b₃ = +1.4262225` (`computations/ame_binding_not_pairwise_check.py`), not zero.
 
 It is not, and the gap is exactly one hypothesis: whether a pair's weight `w_ij` is the **same** in
 every assembly containing that pair. Call that `PairLocal`. This file proves that the hypothesis is
@@ -191,7 +191,7 @@ theorem b4_eq_zero_of_pairLocal {C : CrossingModel R} (h : C.PairLocal) :
   b4_eq_zero_of_isPairwise (isPairwise_of_pairLocal h)
 
 /-- **The load-bearing direction: a nonzero 3-body cumulant refutes pair-locality.** AME2020
-measures `b₃ = +1.4262225` (`QOU.MassTheory.AmeBindingNotPairwise.ame_b3_eq`), so the crossing
+measures `b₃ = +1.4262225` (`computations/ame_binding_not_pairwise_check.py`), so the crossing
 structure between two components *must* depend on what else is present. This is a constraint on
 the carrier derived from data, not a modelling choice. -/
 theorem not_pairLocal_of_b3_ne_zero {C : CrossingModel R} {i j k : Fin 4}
