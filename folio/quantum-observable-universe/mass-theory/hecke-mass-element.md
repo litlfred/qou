@@ -37,4 +37,4 @@ $$
   \Phi^{\mathrm{trans}}(\beta) := \tau\bigl(L_{\alpha_\varrho} - \hat{\tau}_n(L_{\alpha_\varrho})\bigr),
 $$
 
-where $\hat{\tau}_n$ is the :refterm[descent]{#descent} involution ([:refterm[descent]{#descent} eigenspaces](#prop:descent-eigenspaces)).
+where $\hat{\tau}_n$ is the :refterm[descent projection]{#descent-involution} ([:refterm[descent]{#descent} eigenspaces](#prop:descent-eigenspaces)).

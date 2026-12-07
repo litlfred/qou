@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confinement-operator-selection"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-confinement-lp"
+  ],
   "tags": [
     "linear-programming",
     "optimization",
@@ -25,7 +28,7 @@
     "minimum-action",
     "lp-duality"
   ],
-  "leanRef": "qou:QOU.Interactions.lp_achieves_zero_trace",
+  "leanRef": "qou:QOU.Interactions.confinement_lp_parts",
   "text": "confinement-lp.md",
   "provenance": "authored"
 }

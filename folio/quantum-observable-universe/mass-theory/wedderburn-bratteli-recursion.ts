@@ -11,6 +11,7 @@ export default proposition({
   uses: [
     "prop:explicit-alpha-k-h3",
   ],
+  proofs: ["prf:wedderburn-bratteli-recursion"],
   tags: [
     "wedderburn",
     "bratteli",

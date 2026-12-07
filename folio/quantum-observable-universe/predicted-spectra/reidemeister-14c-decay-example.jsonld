@@ -14,7 +14,7 @@
   "kind": "example",
   "title": "Move accounting for the ${}^{14}\\mathrm{C}$ beta decay",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-reidemeister-action-table"
+    "papers/quantum-observable-universe/blocks/rem-reidemeister-action-table"
   ],
   "text": "reidemeister-14c-decay-example.md",
   "provenance": "authored"

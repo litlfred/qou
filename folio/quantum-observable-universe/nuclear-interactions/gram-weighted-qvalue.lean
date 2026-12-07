@@ -6,7 +6,7 @@
   where w_k^G is the normalised Frobenius norm of the difference
   between parent and k-th daughter typed Garside elements.
 
-  Ref: [leitner2026] §6.3c, Proposition prop:gram-weighted-qvalue
+  Ref: [leitner2026] §6.3c, Remark rem:gram-weighted-qvalue
 -/
 
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -65,7 +65,7 @@ theorem gramWeight_sum_one {n N : ℕ} (hN : 0 < N)
     (deltas : Fin N → (Fin n → ℝ))
     (h_nonzero : ∑ j, frobeniusNorm G (deltas j) ≠ 0) :
     ∑ k, gramWeight G deltas k = 1 := by
-  -- Ref: [leitner2026] Proposition prop:gram-weighted-qvalue
+  -- Ref: [leitner2026] Remark rem:gram-weighted-qvalue
   -- Each weight = norms k / total (else-branch since total ≠ 0);
   -- summing gives (Σ norms) / total = total / total = 1.
   simp only [gramWeight, if_neg h_nonzero]
@@ -78,7 +78,7 @@ theorem gramWeight_nonneg {n N : ℕ}
     (deltas : Fin N → (Fin n → ℝ))
     (k : Fin N) :
     0 ≤ gramWeight G deltas k := by
-  -- Ref: [leitner2026] Proposition prop:gram-weighted-qvalue
+  -- Ref: [leitner2026] Remark rem:gram-weighted-qvalue
   -- frobeniusNorm = √|·| ≥ 0; sum of nonneg ≥ 0; ratio of nonneg ≥ 0.
   simp only [gramWeight]
   split_ifs with h
@@ -98,7 +98,7 @@ theorem gramWeight_uniform_when_equal {n N : ℕ} (hN : 0 < N)
     (deltas : Fin N → (Fin n → ℝ))
     (h_equal : ∀ j k, frobeniusNorm G (deltas j) = frobeniusNorm G (deltas k)) :
     ∀ k, gramWeight G deltas k = 1 / N := by
-  -- Ref: [leitner2026] Proposition prop:gram-weighted-qvalue
+  -- Ref: [leitner2026] Remark rem:gram-weighted-qvalue
   intro k
   simp only [gramWeight]
   -- Every j-th norm equals the k-th norm.

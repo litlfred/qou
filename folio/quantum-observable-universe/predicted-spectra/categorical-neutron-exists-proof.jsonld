@@ -14,7 +14,10 @@
   "kind": "proof",
   "title": "Proof of existence of the categorical neutron",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-neutron-exists"
+    "papers/quantum-observable-universe/blocks/prop-categorical-neutron-exists",
+    "papers/quantum-observable-universe/blocks/def-categorical-neutron",
+    "papers/quantum-observable-universe/blocks/prop-categorical-proton-exists",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
   ],
   "text": "categorical-neutron-exists-proof.md",
   "provenance": "authored"
