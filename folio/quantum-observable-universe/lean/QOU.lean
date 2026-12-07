@@ -299,6 +299,7 @@ import QOU.Transcendental.Bridges.Periods.ComplexLog
 import QOU.Core.TowerProfile
 import QOU.Core.QExpAtlas
 import QOU.Core.QExpEulerStep
+import QOU.Core.AntitoneWeightedTail
 import QOU.Core.CutAtlasCech
 import QOU.Core.LiouvilleStep
 import QOU.Transcendental.Bridges.Liouville.Liouville
@@ -2965,6 +2966,7 @@ import QOU.MassTheory.MTower.ChainChartFactorisation
 import QOU.MassTheory.MTower.FilteredLocality
 import QOU.MassTheory.MTower.CableCut
 import QOU.MassTheory.MTower.LocalityRenewal
+import QOU.MassTheory.MTower.RenewalTail
 import QOU.MassTheory.MTower.TruncationRenewal
 import QOU.MassTheory.MTower.ColourWalkSortedWords
 import QOU.MassTheory.MTower.SlotDividedPower
@@ -3183,6 +3185,10 @@ import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn
 import QOU.Core.BlochDefectJet
 import QOU.Transcendental.Core.HasseControl
 import QOU.Transcendental.Core.EulerTransform
+import QOU.Transcendental.Zeta.SondowIdentity
+import QOU.Transcendental.Zeta.HasseDifferenceNonneg
+import QOU.Transcendental.Zeta.HasseGeometricCut
+import QOU.Transcendental.Zeta.BoxIntegralBound
 import QOU.Transcendental.Zeta.SondowBound
 import QOU.Transcendental.Core.HasseControlTsum
 import QOU.Transcendental.Core.HasseControlSummable
