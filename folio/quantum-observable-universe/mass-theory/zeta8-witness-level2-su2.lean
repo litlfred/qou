@@ -11,11 +11,12 @@ elements:
 
 1. The q-Pochhammer `(ζ; ζ)_7 = 8` evaluates to an integer at a
    primitive 8th root of unity.
-2. The Hecke generator `σ_i` has order 8 in `H_n(q)` at `q = ζ`,
-   matching `M_first_Φ_8 = 7 = ord(σ_i) − 1` observed empirically.
-3. The quantum integer `[4]_q = 0` at `q = ζ` — first vanishing
-   quantum integer; Wenzl projector kernel kicks in at partition
-   first-column length ≥ `k + 2 = 4` for level `k = 2` SU(2).
+2. The Hecke generator `σ_i` has order 8 in `H_n(q)` at `q = ζ`
+   (`hecke_generator_orderOf`): the Hecke relation and `ζ⁴ = −1` give
+   `σ_i⁴ = −1`, and the trivial representation `σ_i ↦ ζ` shows that no
+   smaller power is `1`.
+3. The quantum integer `[4]_q = 0` at `q = ζ` — the first vanishing
+   quantum integer.
 
 These three identities, together with the WZW correspondence
 `q = e^(iπ/(k+2)) ⇒ k = 2`, witness the level-2 SU(2) Verlinde
@@ -123,7 +124,7 @@ theorem qInt_eq_canonical (q : R) (n : ℕ) :
   split_ifs with h
   · rfl
   · simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, zpow_neg,
-      zpow_natCast, inv_pow]
+      zpow_natCast, inv_pow, div_eq_mul_inv]
 
 /-- **Identity (3): `[4]_q = 0` at `q = ζ`** (first vanishing quantum
     integer).
@@ -157,6 +158,64 @@ theorem qInt_four_eq_zero (hζ : IsPrimitiveRoot ζ 8) : qInt ζ 4 = 0 := by
   -- `ζ ≠ ζ⁻¹` so we take the else-branch; numerator `ζ⁴ − ζ⁻⁴ = -1 − (-1) = 0`.
   rw [if_neg hnei, zpow_neg, zpow_natCast, h4]
   norm_num
+
+/-- `ζ⁴ = −1` for a primitive 8th root of unity. -/
+theorem zeta_pow_four (hζ : IsPrimitiveRoot ζ 8) : ζ ^ 4 = -1 := by
+  have h8 : ζ ^ 8 = 1 := hζ.pow_eq_one
+  have hne4 : ζ ^ 4 ≠ 1 := hζ.pow_ne_one_of_pos_of_lt (by norm_num) (by norm_num)
+  have hsq : (ζ ^ 4 - 1) * (ζ ^ 4 + 1) = 0 := by linear_combination h8
+  rcases mul_eq_zero.mp hsq with h | h
+  · exact absurd (by linear_combination h) hne4
+  · linear_combination h
+
+/-- **Item (2), in the algebra.**  Let `σ` be an element of an `R`-algebra `A`
+    satisfying the Hecke relation `σ² = (ζ − ζ⁻¹)σ + 1` at `q = ζ`.  Then
+    `σ⁴ = −1`: with `h = ζ − ζ⁻¹` one has `h² = ζ² − 2 + ζ⁻² = −2` because
+    `ζ⁻² = −ζ²`, so `σ⁴ = (h³ + 2h)σ + (h² + 1) = −1`. -/
+theorem hecke_generator_pow_four {A : Type*} [Ring A] [Algebra R A]
+    (hζ : IsPrimitiveRoot ζ 8) (σ : A)
+    (hσ : σ * σ = algebraMap R A (ζ - ζ⁻¹) * σ + 1) : σ ^ 4 = -1 := by
+  set h : R := ζ - ζ⁻¹ with hh
+  have hζ0 : ζ ≠ 0 := hζ.ne_zero (by norm_num)
+  have h4 := zeta_pow_four hζ
+  have hh2 : h ^ 2 = -2 := by
+    rw [hh]
+    field_simp
+    linear_combination h4
+  have hcomm : σ * algebraMap R A h = algebraMap R A h * σ := (Algebra.commutes h σ).symm
+  have hpow : σ ^ 4 = (σ * σ) * (σ * σ) := by noncomm_ring
+  rw [hpow, hσ]
+  have e : (algebraMap R A h * σ + 1) * (algebraMap R A h * σ + 1)
+      = algebraMap R A (h ^ 3 + 2 * h) * σ + algebraMap R A (h ^ 2 + 1) := by
+    have : (algebraMap R A h * σ + 1) * (algebraMap R A h * σ + 1)
+        = algebraMap R A h * algebraMap R A h * (σ * σ)
+          + algebraMap R A (2 * h) * σ + 1 := by
+      rw [map_mul, map_ofNat]
+      have : algebraMap R A h * σ * (algebraMap R A h * σ)
+          = algebraMap R A h * algebraMap R A h * (σ * σ) := by
+        rw [mul_assoc, ← mul_assoc σ, hcomm]; noncomm_ring
+      rw [add_mul, mul_add, mul_add, this]; noncomm_ring
+    rw [this, hσ, ← map_mul, mul_add, ← mul_assoc, ← map_mul, mul_one]
+    rw [show h ^ 3 + 2 * h = h * h * h + 2 * h by ring, map_add, add_mul,
+      show h ^ 2 + 1 = h * h + 1 by ring, map_add, map_one]
+    abel
+  rw [e, show h ^ 3 + 2 * h = h * (h ^ 2 + 2) by ring, hh2]
+  norm_num
+
+/-- **Item (2): `σ_i` has order 8.**  If moreover `A` has a one-dimensional
+    representation `φ` sending `σ ↦ ζ` (for `H_n(q)`, `n ≥ 2`, the trivial
+    representation), then `σ` has order exactly 8: `σ⁸ = (σ⁴)² = 1`, and
+    `φ(σ^k) = ζ^k ≠ 1` for `1 ≤ k ≤ 7`. -/
+theorem hecke_generator_orderOf {A : Type*} [Ring A] [Algebra R A]
+    (hζ : IsPrimitiveRoot ζ 8) (σ : A)
+    (hσ : σ * σ = algebraMap R A (ζ - ζ⁻¹) * σ + 1)
+    (φ : A →ₐ[R] R) (hφ : φ σ = ζ) : orderOf σ = 8 := by
+  rw [orderOf_eq_iff (by norm_num)]
+  refine ⟨?_, fun m hm hm0 hσm => ?_⟩
+  · rw [show 8 = 4 * 2 from rfl, pow_mul, hecke_generator_pow_four hζ σ hσ]; norm_num
+  · have := congrArg φ hσm
+    rw [map_pow, hφ, map_one] at this
+    exact zeta_pow_ne_one hζ m hm0 hm this
 
 /-- **Wenzl-annihilator target at `q = ζ` (level-2 SU(2) Verlinde truncation)**,
     as a **predicate** on the character value: the Hecke character `χ^λ` at
