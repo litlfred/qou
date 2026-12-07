@@ -56,3 +56,19 @@ criterion) and `100`, so its dependence on the window is visible.
 Scope of a positive no-go: the pinned `q₀`, the current word, convention D, these three atoms.
 It is a finite certified computation, so it is a statement about `q₀`, not about every `q`.
 The `q`-generic algebra it uses (the tail bound) is proved in Lean with no measured value.
+
+## Addendum (frozen 2026-12-07, after test E ran on D, T, ³He and before any ⁴He number)
+
+Test E ran and **falsified the no-go prediction** (separating functions keep `|tower| ≤ 10`;
+results doc to follow). Read off that run, after the fact, one shape pattern is admissible on
+all three atoms at `W = 10`:
+
+- **P (post-hoc).** `k_λ = 2` if `λ₁ − λ₂ ≤ 1` (spin 0 or ½), else `k_λ = 1`.
+
+Because P was read off the admissible set it is a selection, not a prediction, on D, T and ³He.
+The only honest test is out of sample: **⁴He** (`Z = N = 2`, `n = 12`), same object and
+arithmetic, never computed under these rules. Frozen criterion: P passes on ⁴He iff
+`|tower_P(⁴He)| ≤ 10`. Reported beside it: uniform `k = 1` and `k = 2`, and R-λ₂, R-λ₂⁺, R-2j,
+R-dim. **Predicted: P fails** on ⁴He (at `n = 12` the near-balanced shapes `(7,5)`, `(6,6)` are
+the largest blocks, `f^λ = 297, 132`, so a depth-2 cut there is unlikely to stay small). A pass
+would still not make P derived: it would make P a candidate for an owner decision.
