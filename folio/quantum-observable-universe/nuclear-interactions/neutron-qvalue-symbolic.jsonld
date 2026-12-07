@@ -30,7 +30,7 @@
     "prediction",
     "ansatz-dependent"
   ],
-  "leanRef": "qou:QOU.Confinement.neutron_qvalue_symbolic",
+  "leanRef": "qou:QOU.ParticleInteractions.neutron_qvalue_symbolic",
   "text": "neutron-qvalue-symbolic.md",
   "provenance": "authored"
 }

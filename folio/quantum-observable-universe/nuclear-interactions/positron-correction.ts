@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:positron-correction",
+export default remark({
+  label: "rem:positron-correction",
+  renamedFrom: ["prop:positron-correction"],
   title:
     "Parity-dependent Q-value offset",
   tags: [
@@ -11,7 +12,7 @@ export default proposition({
     "action-difference",
     "parity",
   ],
-  lean: { ref: "qou:QOU.Confinement.positron_correction",
+  lean: { ref: "qou:QOU.ParticleInteractions.positron_correction",
     validation: "not_checked",
   },
   uses: ["thm:parity-regime-selection"],

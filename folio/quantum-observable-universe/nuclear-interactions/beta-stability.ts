@@ -7,7 +7,7 @@ export default proposition({
   ],
   label: "prop:beta-stability",
   proofs: ["prf:beta-stability"],
-  title: "Beta-stability line from the Skein binding Lagrangian",
+  title: "Beta-stability line under the Coulomb-plus-asymmetry binding shape",
   tags: [
     "stability",
     "beta-decay",
