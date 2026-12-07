@@ -33,7 +33,7 @@ and PR #12649 proved the cable cut and exact renewal. Do these give N18?
 | statement | Lean | prereg |
 |---|---|---|
 | An invariant cross term that gets below every positive bound at some separation is zero | `additive_of_cluster` | P1 |
-| The same with `\|K_d\| ≤ C ρᵈ`, `0 ≤ ρ < 1` | `additive_of_geometric` | P1 |
+| The same with `\|K_d\| ≤ C ρᵈ`, `ρ < 1` | `additive_of_geometric` | P1 |
 | For a mass with a composition at separation `d` (`⊔` or `#`): invariance plus cluster locality give `M(A ∘ B) = M(A) + M(B)` | `PieceComposition.additive` | P1 |
 | A bounded function, nonzero somewhere on a set closed under products, is not additive there | `not_additive_of_bounded` | P2 |
 | `n ↦ n + [n ≥ 1]` has unit 0 and `n ≤ M(n) ≤ 2n` but is not additive | `growth_not_additive` | P3 |

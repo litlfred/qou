@@ -16,7 +16,7 @@ invariant mass therefore has a cross term `K = M(A ⊔_d B) − M(A) − M(B)` t
 
 1. `additive_of_cluster` (P1): if the cross term is independent of `d` and becomes smaller than every
    positive `ε` for some `d` (cluster locality, at any rate), then it is zero. `additive_of_geometric`: the
-   same with the rate `|K_d| ≤ C ρᵈ`, `0 ≤ ρ < 1`. `PieceComposition.additive`: the statement for a mass on
+   same with the rate `|K_d| ≤ C ρᵈ`, `ρ < 1`. `PieceComposition.additive`: the statement for a mass on
    a type of links with a composition at separation `d`, used for `⊔` and for `#` alike.
 2. `not_additive_of_bounded` (P2, whole-word no-go): a function `G` that is bounded on a set closed under
    products and is nonzero at some point of it is not additive there. The cable cut makes the fidelity
@@ -52,8 +52,8 @@ theorem additive_of_cluster (cross : ℕ → K) (hinv : ∀ d, cross d = cross 0
   intro d
   rw [hinv d, h0]
 
-/-- **P1, geometric rate.** With `|K_d| ≤ C ρᵈ` and `0 ≤ ρ < 1`, an invariant cross term is zero. -/
-theorem additive_of_geometric [Archimedean K] (cross : ℕ → K) (C ρ : K) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
+/-- **P1, geometric rate.** With `|K_d| ≤ C ρᵈ` and `ρ < 1`, an invariant cross term is zero. -/
+theorem additive_of_geometric [Archimedean K] (cross : ℕ → K) (C ρ : K) (hρ1 : ρ < 1)
     (hinv : ∀ d, cross d = cross 0) (hbound : ∀ d, |cross d| ≤ C * ρ ^ d) : ∀ d, cross d = 0 := by
   apply additive_of_cluster cross hinv
   intro ε hε
@@ -104,12 +104,9 @@ end PieceComposition
 
 /-! ## 2. Whole-word no-go: a bounded function of a multiplicative invariant is not additive -/
 
-section NoGo
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K]
-
-/-- Additivity over products gives `G(xⁿ) = n · G(x)`. -/
-theorem pow_of_additive {S : Set K} (G : K → K) (hmul : ∀ x ∈ S, ∀ y ∈ S, x * y ∈ S)
-    (hadd : ∀ x ∈ S, ∀ y ∈ S, G (x * y) = G x + G y) {x : K} (hx : x ∈ S) :
+/-- Additivity over products gives `G(xⁿ) = n · G(x)`, over any commutative ring. -/
+theorem pow_of_additive {R : Type*} [CommRing R] {S : Set R} (G : R → R) (hmul : ∀ x ∈ S, ∀ y ∈ S, x * y ∈ S)
+    (hadd : ∀ x ∈ S, ∀ y ∈ S, G (x * y) = G x + G y) {x : R} (hx : x ∈ S) :
     ∀ n : ℕ, x ^ (n + 1) ∈ S ∧ G (x ^ (n + 1)) = (n + 1 : ℕ) * G x := by
   intro n
   induction n with
@@ -120,6 +117,9 @@ theorem pow_of_additive {S : Set K} (G : K → K) (hmul : ∀ x ∈ S, ∀ y ∈
     rw [pow_succ, hadd _ hS _ hx, hG]
     push_cast
     ring
+
+section NoGo
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K]
 
 /-- **P2.** A function that is bounded on a set closed under products, and nonzero at some point of it, is not
 additive over products there. Read with `G` the vacuum-subtracted slot value and `x` the fidelity: the
