@@ -103,3 +103,11 @@ Test: species tensor computed directly (2^A cells, production blocks), exact ℚ
 A = 7 and 𝔽_p (pin, random q) for A = 7, 8, both variants. Same rank rules as above (an 𝔽_p rank
 is a lower bound; "≤ 4" is claimed only from exact ℚ ranks or, where ℚ does not run, stated as
 an 𝔽_p observation).
+
+## Addendum 3 (after species A = 6, 7; before any A = 8 number)
+
+Species (physical p / n blocks) prefix ranks, 𝔽_p at the pin and a random q, both variants:
+A = 6 [1, 2, 4, 4, 2] (agrees with the TL₃ run contracted to species); A = 7
+[1, 2, 4, **8**, 4, 2], best order 8. **H4s is refuted at A = 7.** The ranks fit
+r_J = 2^{min(J, A − 1 − J)}, i.e. full rank except that nucleon 0 enters as a scalar. Prediction
+for A = 8 from that fit: [1, 2, 4, 8, 8, 4, 2].
