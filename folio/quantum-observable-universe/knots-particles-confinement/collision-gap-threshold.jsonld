@@ -23,7 +23,8 @@
     "tunnelling",
     "detailed-balance"
   ],
-  "leanRef": "qou:ToricConicOpt.CollisionBarrier.allowed_iff_gap_le",
+  "leanRef": "qou:QOU.Confinement.collision_gap_threshold",
   "text": "collision-gap-threshold.md",
+  "leanSource": "collision-gap-threshold.lean",
   "provenance": "authored"
 }

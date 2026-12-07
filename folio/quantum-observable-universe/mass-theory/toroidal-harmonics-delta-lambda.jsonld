@@ -16,7 +16,7 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-toroidal-harmonics-delta-lambda"
   ],
-  "leanRef": "qou:QOU.QBeta.toroidal_ode_to_markov_w",
+  "leanRef": "qou:QOU.MassTheory.Backing.ToroidalHarmonicsDeltaLambda.toroidal_harmonics_delta_lambda",
   "text": "toroidal-harmonics-delta-lambda.md",
   "meta": {
     "is_mathematics": true

@@ -1,78 +1,65 @@
-import QOU.Core.Basic
-import QOU.Core.CategoricalFoundations
-import Mathlib.CategoryTheory.Monoidal.Category
-import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
+import Mathlib.LinearAlgebra.BilinearForm.Properties
+import Mathlib.Algebra.Order.Ring.Defs
 
+namespace QOU.CategoricalSelfDuality
 
-/-!
-# QOU.categorical_self_duality — Critical points are instantons
+variable {R V : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+  [AddCommGroup V] [Module R V]
 
-For a quantum observable universe with volume form, any connection
-that is a critical point of the categorical Yang–Mills functional
+/-- Data for the Bogomolny argument: a symmetric positive-definite pairing `B`
+(the Yang–Mills norm), a Hodge star `⋆` preserving it, and a curvature `F`
+split into self-dual and anti-self-dual parts. -/
+structure Bogomolny (R V : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    [AddCommGroup V] [Module R V] where
+  B : LinearMap.BilinForm R V
+  star : V →ₗ[R] V
+  symm : ∀ x y, B x y = B y x
+  star_isometry : ∀ x y, B (star x) (star y) = B x y
+  nonneg : ∀ x, 0 ≤ B x x
+  definite : ∀ x, B x x = 0 → x = 0
 
-  S[∇] = λ(⋆_q(F_∇) · F_∇)
+namespace Bogomolny
 
-is an instanton (F_∇ ∈ Ω⁺(A)).
+variable (b : Bogomolny R V)
 
-LaTeX label: `prop:categorical-self-duality`
+/-- Yang–Mills action `S = ⟨F, F⟩`. -/
+def action (F : V) : R := b.B F F
+/-- Topological term `∫ F ∧ F = ⟨F, ⋆F⟩`. -/
+def topological (F : V) : R := b.B F (b.star F)
 
-## References
+/-- Self-dual and anti-self-dual parts are orthogonal. -/
+theorem cross_zero (Fp Fm : V) (hp : b.star Fp = Fp) (hm : b.star Fm = -Fm) :
+    b.B Fp Fm = 0 := by
+  have h := b.star_isometry Fp Fm
+  rw [hp, hm, map_neg] at h
+  have h2 : (2 : R) * b.B Fp Fm = 0 := by linear_combination -h
+  rcases mul_eq_zero.mp h2 with h3 | h3
+  · exact absurd h3 two_ne_zero
+  · exact h3
 
-- [donaldson1990] https://doi.org/10.1093/oso/9780198535874.001.0001
-- [leitner2026] §1-quantum-observable-universe/categorical-self-duality
--/
+/-- `S − ∫F∧F = 2⟨F⁻, F⁻⟩`. -/
+theorem action_sub_topological (Fp Fm : V) (hp : b.star Fp = Fp) (hm : b.star Fm = -Fm) :
+    b.action (Fp + Fm) - b.topological (Fp + Fm) = 2 * b.B Fm Fm := by
+  have c := b.cross_zero Fp Fm hp hm
+  have c' : b.B Fm Fp = 0 := by rw [b.symm]; exact c
+  simp only [action, topological, map_add, hp, hm, LinearMap.add_apply, map_neg, c, c']
+  ring
 
-open CategoryTheory MonoidalCategory
+/-- **Categorical self-duality (Bogomolny bound).** The action is bounded below by
+the topological term, with equality iff the curvature is an instanton (`F⁻ = 0`). -/
+theorem categorical_self_duality (Fp Fm : V) (hp : b.star Fp = Fp) (hm : b.star Fm = -Fm) :
+    b.topological (Fp + Fm) ≤ b.action (Fp + Fm) ∧
+      (b.action (Fp + Fm) = b.topological (Fp + Fm) ↔ Fm = 0) := by
+  have h := b.action_sub_topological Fp Fm hp hm
+  refine ⟨by nlinarith [b.nonneg Fm], ⟨fun he => ?_, fun he => ?_⟩⟩
+  · apply b.definite
+    have : (2 : R) * b.B Fm Fm = 0 := by rw [← h, he, sub_self]
+    rcases mul_eq_zero.mp this with h3 | h3
+    · exact absurd h3 two_ne_zero
+    · exact h3
+  · subst he
+    have : b.B 0 0 = 0 := by simp
+    linarith [show (2:R) * b.B 0 0 = 0 by rw [this, mul_zero]]
 
-namespace QOU
-
-universe u v
-
-/-- **Categorical Yang–Mills functional data**.
-
-    The functional S[∇] = λ(⋆_q(F_∇) · F_∇) where:
-    - F_∇ is the curvature of the connection ∇
-    - ⋆_q is the q-deformed Hodge star
-    - λ is the Frobenius form -/
--- Ref: [donaldson1990], [leitner2026] §1
-structure CategoricalYangMills (C : Type u) [Category.{v} C]
-    [MonoidalCategory C] [CategoryTheory.BraidedCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] where
-  /-- The Frobenius–Hopf object A. -/
-  fh : FrobeniusHopfData C
-  /-- The curvature object (2-forms). -/
-  curvatureSpace : C
-  /-- The self-dual 2-forms Ω⁺(A). -/
-  selfDualForms : C
-  /-- The anti-self-dual 2-forms Ω⁻(A). -/
-  antiSelfDualForms : C
-  /-- The curvature F_∇ : 𝟙 → curvatureSpace. -/
-  curvature : (𝟙_ C) ⟶ curvatureSpace
-  /-- The q-Hodge star ⋆_q : Ω² → Ω². -/
-  qHodgeStar : curvatureSpace ⟶ curvatureSpace
-  /-- ⋆_q is an involution: ⋆_q ∘ ⋆_q = id. -/
-  hodge_involution : qHodgeStar ≫ qHodgeStar = 𝟙 curvatureSpace
-  /-- The projection to self-dual part. -/
-  projPlus : curvatureSpace ⟶ selfDualForms
-  /-- The projection to anti-self-dual part. -/
-  projMinus : curvatureSpace ⟶ antiSelfDualForms
-
-/-- **Instanton condition**: F_∇ is self-dual (F⁻ = 0). -/
--- Ref: [donaldson1990], [leitner2026] §1
-structure Instanton (C : Type u) [Category.{v} C]
-    [MonoidalCategory C] [CategoryTheory.BraidedCategory C] [CategoryTheory.Limits.HasZeroMorphisms C]
-    extends CategoricalYangMills C where
-  /-- The anti-self-dual part vanishes: F⁻ = 0.
-      Encoded: the projection to Ω⁻ is zero. -/
-  anti_self_dual_vanishes :
-    curvature ≫ projMinus = 0
-
-/-- **Self-duality theorem**: critical points of S[∇] are instantons. -/
--- Ref: [donaldson1990], [leitner2026] §1
-theorem categorical_self_duality {C : Type u} [Category.{v} C]
-    [MonoidalCategory C] [CategoryTheory.BraidedCategory C] [CategoryTheory.Limits.HasZeroMorphisms C]
-    (ym : CategoricalYangMills C)
-    (h_crit : ym.curvature ≫ ym.projMinus = 0) :
-    ∃ inst : Instanton C, inst.toCategoricalYangMills = ym :=
-  ⟨{ toCategoricalYangMills := ym, anti_self_dual_vanishes := h_crit }, rfl⟩
-
-end QOU
+end Bogomolny
+end QOU.CategoricalSelfDuality

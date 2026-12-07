@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:dt-spectrum-bar-eigenspace",
   lean: {
-    ref: "qou:QOU.QBeta.FiveTwoDTSpectrumSplit.dtPair52_grading",
+    ref: "qou:QOU.MassTheory.Backing.DtSpectrumBarEigenspace.dt_spectrum_bar_eigenspace",
     validation: "validated",
   },
   title:

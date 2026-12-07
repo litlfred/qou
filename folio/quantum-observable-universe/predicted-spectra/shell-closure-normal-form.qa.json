@@ -1174,6 +1174,24 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-16 review: a forward pointer to the optimal-normal-form block removed. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean proves only (i) existence of some IsNormalForm list (via division_terminates_unique on []), and hecke_basis_size is witnessed by the empty set. (ii) holds only as a concrete A=4 palindrome check; (iii) and (iv) are numerical observations (x1.56, 14.8) in a proposition statement, not proved."
+      },
+      {
+        "field_hash": {
+          "md": "e0e9cf328fd3",
+          "ts": "274bfa66b667",
+          "lean": "ce23c9e636b3",
+          "lean_statement": "e9485de27725"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:33.686Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "severity": "major",
+        "evidence": "lean.ref sequential_build_always_normal_form is vacuous: its conclusion does not mention N(p,n) and is witnessed by the empty support; hecke_basis_size is witnessed by the empty set. he4_palindrome and li6_palindrome check the tabulated lists only, not that the build produces them. The real content (remainder of the GS division in H_A(q) is reduced; normal words biject with S_A) needs a division algorithm and the Bokut-Shiao basis for general A in Lean (bean qou-n2un); QOU/GrobnerShirshov/HeckeGSThree.lean covers A = 3 only. Gap, too large for this pass."
       }
     ],
     "proof-statement-integrity": [
@@ -2145,6 +2163,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T08:10:16.204Z",
+  "updated_at": "2026-12-07T18:40:33.686Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

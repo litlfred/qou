@@ -1,3 +1,4 @@
+import QOU.Core.DiracPowerExpansion
 import QOU.Core.Basic
 import QOU.Core.Glossary
 import QOU.Core.CategoricalFoundations
@@ -112,3 +113,40 @@ def qou_canonical_action_unique_up_to_scalar
     ca₂.action.matter  = ca₁.action.matter ≫ s.hom
 
 end QOU
+
+/-! ## The three scalars of the canonical action
+
+Read through the fibre functor, `A` is a finite free `R`-algebra and the
+categorical trace of an endomorphism is its linear trace. `𝒟 = aX + bY` with
+`a = q⁻¹`, `b = ℏ_q`, `X = ∇`, `Y = ι_ξ∇`; the Lagrangian is `𝒟² + P_ψ`
+with `P_ψ(x) = ∫_A(S(ψ)x)·𝒟ψ`, and the action adds `q · tr(R_∫)`. -/
+namespace QOU.CanonicalAction
+
+open QOU.DiracPowerExpansion
+
+variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A] [Module.Free R A] [Module.Finite R A]
+
+/-- The state-coupling endomorphism `P_ψ(x) = ∫_A(s · x) · v`, with `s = S(ψ)` and `v = 𝒟ψ`. -/
+def coupling (f : A →ₗ[R] R) (s v : A) : Module.End R A :=
+  (f ∘ₗ LinearMap.mulLeft R s).smulRight v
+
+/-- The categorical action `𝔖_q = tr(𝒟² + P_ψ) + q · tr(R_∫)`. -/
+noncomputable def action (q a b : R) (X Y Rint : Module.End R A) (f : A →ₗ[R] R) (s v : A) : R :=
+  LinearMap.trace R A (twoTerm a b X Y ^ 2 + coupling f s v) + q * LinearMap.trace R A Rint
+
+/-- **Canonical action.** The action splits into the gravity term
+`q tr(R_∫)`, the traced square of the Dirac operator
+`a² tr(X²) + 2ab tr(XY) + b² tr(Y²)`, and the matter term `∫_A S(ψ)·𝒟ψ`. -/
+theorem qou_canonical_action (q a b : R) (X Y Rint : Module.End R A) (f : A →ₗ[R] R) (s v : A) :
+    action q a b X Y Rint f s v
+      = q * LinearMap.trace R A Rint
+        + (a ^ 2 * LinearMap.trace R A (X ^ 2) + 2 * a * b * LinearMap.trace R A (X * Y)
+            + b ^ 2 * LinearMap.trace R A (Y ^ 2))
+        + f (s * v) := by
+  unfold action coupling
+  rw [map_add, trace_twoTerm_sq (LinearMap.trace R A) (fun x y => LinearMap.trace_mul_comm R x y),
+    trace_rankOne]
+  ring
+
+-- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/qou-canonical-action.ts
+end QOU.CanonicalAction

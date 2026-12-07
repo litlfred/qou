@@ -23,7 +23,7 @@
     "vortex",
     "holonomy"
   ],
-  "leanRef": "qou:QOU.TopologicalMass.TopologicalDecompositionMass",
+  "leanRef": "qou:QOU.TopologicalMass.TopologicalDecompositionMassOf",
   "text": "topological-mass-conjecture.md",
   "leanSource": "topological-mass-conjecture.lean",
   "provenance": "authored"

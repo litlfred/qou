@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Pure-gauge fluctuations of a pairing are zero modes of the contraction action",
   lean: {
-    ref: "qou:QOU.Variational.coevaluation_contractionAction_massless",
+    ref: "qou:QOU.Variational.pairing_gauge_fluctuation_massless",
     validation: "not_checked",
   },
   proofs: ["prf:pairing-gauge-fluctuation-massless"],

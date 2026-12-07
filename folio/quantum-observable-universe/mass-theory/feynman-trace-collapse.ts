@@ -2,7 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   authorNotes: [
-    { kind: "note", date: "2026-12-07", body: "Lean `trace_collapse` carries a lemma docstring and proves only the partition-count bound (at most $n/2 + 1$ partitions), which is the finiteness clause of this definition; its docstring should describe the definition." },
+    { kind: "note", date: "2026-12-07", body: "Lean `trace_collapse` proves the partition-count bound (at most $n/2 + 1$ partitions), the finiteness clause that makes this definition well posed; its docstring describes the definition and says that only this clause is proved there." },
     {
       kind: "note",
       date: "2026-08-08",

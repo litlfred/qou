@@ -10,7 +10,7 @@ export default proposition({
   },
   uses: [
     "prop:q-beta-c-2-eq-neg-one-structural",
-    "prop:q-beta-c-k-recursion-from-habiro-q-difference",
+    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
   ],
   cites: ["jones1987"],
   computation: {

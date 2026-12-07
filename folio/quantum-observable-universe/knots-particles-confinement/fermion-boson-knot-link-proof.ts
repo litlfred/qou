@@ -7,4 +7,5 @@ export default proof({
   ],
   title: "Proof of the knot-link split of the two-strand torus family",
   uses: ["prop:fermion-boson-knot-link"],
+  lean: { ref: "qou:QOU.BraidsAndKnots.FermionBosonKnotLink.t2_knot_iff_odd_link_iff_even" },
 });

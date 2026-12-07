@@ -1690,6 +1690,43 @@
         "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d70422b98474",
+          "ts": "f44c5efaf076",
+          "lean": "0908d5c37c3f",
+          "lean_statement": "364816fab46e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:39:26.489Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "QOU.MassTheory.Backing.TowerGeometricLowerBound.tower_geometric_lower_bound proves wStd k = 0 for k<3, (1/30)(sqrt 2)^k <= wStd k for k>=3 and k!/(81 2^k) <= wStd k^2, with wStd = (sum_lambda (f^lambda)^2 f^{lambda/(2,1)})/k! built from genuine SYT and skew-SYT counts; sorry-free."
+      },
+      {
+        "field_hash": {
+          "md": "d70422b98474",
+          "ts": "f44c5efaf076",
+          "lean": "f19ab7dceb21",
+          "lean_statement": "aaf90de00037"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:10:27.839Z",
+        "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
+        "evidence": "tower_geometric_lower_bound: wStd k = 0 for k < 3; for every real r ≥ 0 with r² ≤ 2 and k ≥ 3, r^k ≤ 30·wStd k (r = √2 gives the block's (1/30)(√2)^k ≤ w_std(k) without forming Real.sqrt); and k!/(81·2^k) ≤ wStd k²."
+      }
     ]
   },
   "source_hashes": {
@@ -1698,6 +1735,6 @@
     "lean": "aedd17bbd1fc",
     "lean_statement": "35a94cdb21b3"
   },
-  "updated_at": "2026-09-02T22:05:38.364Z",
+  "updated_at": "2026-12-07T20:10:27.839Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
