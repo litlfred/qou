@@ -244,3 +244,65 @@ Lean: `QOU/Nuclear/NeutronDoubledPerState.lean` (sorry-free).
 - **Still a modelling step.** Taking the per-state expectation on W ⊗ (V^{⊗3})* rather than on
   W is new to the corpus. The near hit is +0.0056 %, about 50 times the experimental error.
   Classification: **conditional**, on the owner accepting the doubled space.
+
+## Pass 9: three derivation attempts in parallel (A rate, B q⁻², C E0)
+
+The owner chose "try all", so three helpers ran in parallel. Each wrote a preregistration
+before computing. The preregistrations sit beside each probe; they were committed together
+with the results, so their order is as recorded by the helpers.
+
+**Vertex spectrum (shared input).** V = σ₀σ₁⁻¹ = T₀T₁⁻¹ in H₃(q).
+- Characters: 1 (trivial), 1 (sign), −1 − h² (2-dim, det 1).
+- In the 2-dim block, V has eigenvalues e^{±iθ} with 2cos θ = −1 − h², h² = P(P+4).
+- qtr(V) = [2]: its closure is the unknot.
+- qtr(V³) is the Borromean rings: qtr(V³) − [2]³ = −(q−1)⁴(q+1)⁴(q²+1)(q²−q+1)(q²+q+1)/q⁷.
+- The over-rotation satisfies 4sin²(δ/2) = 2 − tr V³ = h⁴[3] = P²(P+4)²[3].
+
+### 9A: does "rate = |amplitude|²" derive the doubled space? No.
+Probe `computations/probes/neutron_rate_9a/`. Lean `NeutronRateDoubled.lean`.
+
+| Conjugate leg Y on W ⊗ (V^{⊗3})* | Residual | Status |
+|---|---|---|
+| (a) Y = 1, the classical permutation return | +0.0056 % | passes, but Y is a choice |
+| (b) Y = V³, the quantum return (Borromean) | −0.138 % | the natural leg; misses |
+| (c) Y = bar(V³) | −0.138 % | same as (b): the closure is amphichiral |
+| (d) the literal quadratic rate \|ε\|² | −79.5 % | fails; the scored cell is linear in ε |
+| (e) W ⊗ W* with Y = 1 | −11.4 % / +9.2 % | fails |
+
+The rate argument motivates doubling the space but does not fix the leg. The hit needs the
+classical return Y = 1.
+
+### 9B: is q⁻² derivable from V's eigenweights? Narrowed, not derived.
+Probe `computations/probes/neutron_qinv2_9b/`. Lean `NeutronQInvTwo.lean`.
+
+- V is conjugate to its bar image and to V⁻¹, so every class function of V is bar-invariant.
+  q⁻² is not bar-invariant, so **no spectral datum of V can give q⁻²**.
+- Two mechanisms give exactly q⁻²: the one-sided vertex q⁻¹J applied at both vertices of the
+  pair, and the X² weight of 𝒟². Both are the same monomial as the framing a, so they are not
+  independent support. Each still needs one handedness bit and the count 2.
+- Decoy family: 675 members × ([2]/2)³. Only q⁻² lands within 0.01 %; the chance estimate is
+  0.016. The family was built after the hit, so this is a guide only.
+
+### 9C: E0 from conservation at the β vertex. No new piece derived.
+Probe `computations/probes/neutron_e0_9c/` (with RESULT.md). Lean `NeutronE0Conservation.lean`.
+
+- **1/(q(q−1)) = q⁻¹ħ/P stays posited.** It has a simple pole at q = 1. Every
+  "3 strands × P/2 × Dirac weight" candidate vanishes there instead, to order 2–4.
+- **Tower factor 1/(1−ħ²) = 1/(q⁻² + 2q⁻¹ħ)**, exactly one over the 𝒟² "down" weights. Finite
+  truncations are exact: (q⁻² + 2q⁻¹ħ)·Σ_{n<N}ħ^{2n} = 1 − ħ^{2N}. This is a renewal reading
+  (the chain stays up with weight ħ²). V itself supplies no decay ratio, so "one V-cycle is one
+  𝒟² step" remains an assumption.
+- The over-rotation δ is the existing word correction (the −0.194 % term), not the scale. δ is
+  not a rational function of q.
+- The m_e unit is unchanged (CAL-1, U-1).
+
+**Note on F_req.** The helpers compute F_req = 0.8249468667, against 0.824946708 quoted in
+pass 1. That is a relative difference of 1.9e-7, from a different input value. No residual
+in this audit changes at the quoted precision.
+
+**Status after pass 9.**
+- Conditional on two bits:
+  - the conjugate leg is the classical return (9A);
+  - the handedness of q⁻² (9B).
+- E0 remains the `DecayEnergyScale` conjecture. Its tower factor now reads exactly as a 𝒟²
+  renewal sum.

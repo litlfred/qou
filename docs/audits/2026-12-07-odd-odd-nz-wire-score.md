@@ -73,3 +73,8 @@ four-point Δ, isobaric curvature), which cancels the A-smooth deficit; on Δ it
 | mean cusp W (AME 1.05) | 2.69 | 0.47 |
 
 V1–V3 held: **F2 passes the difference score.** It is not wired here; that is on the owner card.
+
+## F2 wired (owner card 08:34Z, "Score on differences now")
+`pauli_ladder_conditional.ladder_shift` adds d/2 on odd-odd N = Z rows with A ≥ 4. The Pauli-ladder Conditional row
+moves from 10.85 % to 10.86 % mean abs (the expected cost of a subtractive term on an everywhere-underbound row);
+its four-point and isobaric-cusp misses fall as in addendum 2. `ladder-plus-edge-share.witness.json` regenerated.

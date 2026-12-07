@@ -1013,6 +1013,28 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             + (", ".join(f"`{c['lean_ref'].removeprefix('qou:')}`" for c in _cj) or "—") + " | "
             + (_r.get("conjecture_missing") or "—") + " |"
         )
+    # Mass and binding conditionals (owner, 2026-12-07): every mass and binding row with its status,
+    # the conjectures of 2b and the inventory items it also rests on; then the items themselves.
+    _inv = loaded["computations/scorecard-epistemic-status.witness.json"]["data"].get("mass_binding_inventory", {})
+    _inv_items = _inv.get("items", {})
+    _inv_used: dict[str, list[str]] = {}
+    mb_row_rows: list[str] = []
+    for _rid in _inv.get("rows", []):
+        _r = es_rows[_rid]
+        _cj = _r.get("conjectures", [])
+        _ids = _r.get("rests_on", [])
+        for _i in _ids:
+            _inv_used.setdefault(_i, []).append(_rid)
+        mb_row_rows.append(
+            f"| `{_rid}` | {_r['status']} | "
+            + (", ".join(f"`{c['label']}`" for c in _cj) or "—") + " | "
+            + ("; ".join(f"{_i} {_inv_items[_i]['item'].split(':')[0]}" for _i in _ids) or "—") + " |"
+        )
+    mb_item_rows: list[str] = [
+        f"| {_i} | {_it['item']} | {_it['where']} | {_it['status']} | "
+        + (", ".join(f"`{x}`" for x in _inv_used.get(_i, [])) or "none scored") + " |"
+        for _i, _it in _inv_items.items()
+    ]
     # Row dependency ledger: every row that depends on another or is depended on. The paper copy
     # defines each row's plain name as a glossary term (slug row-<id>) so the dashboard's
     # "depends on rows" cells link to it; ACCURACY.md prints the same table with plain names.
@@ -2696,6 +2718,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "BETA_BAND_ROWS": "\n".join(beta_band_rows),
         "CONDITIONAL_LEDGER_ROWS": "\n".join(cond_ledger_rows),
         "ROW_DEPENDENCY_ROWS": dep_ledger_md,
+        "MASS_BINDING_ROW_ROWS": "\n".join(mb_row_rows),
+        "MASS_BINDING_ITEM_ROWS": "\n".join(mb_item_rows),
+        "MASS_BINDING_SOURCE": _inv.get("source", ""),
         "N_CONDITIONAL": str(sum(1 for r in es_rows.values() if r["status"] == "Conditional")),
         "N_CONDITIONAL_UNSTATED": str(sum(1 for r in es_rows.values()
                                           if r["status"] == "Conditional" and not r.get("conjectures"))),
