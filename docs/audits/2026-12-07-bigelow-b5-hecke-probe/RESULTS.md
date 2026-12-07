@@ -32,10 +32,11 @@ module (3,2) does not kill it. Certificate: the (0,0) entry of ρ_(3,2)(β) − 
 −(q−1)⁵(q+1)(q²+1)²(q²−q+1)(q⁴−q³+q²−q+1)² P₄₀(q) / q²⁴ with P₄₀ of degree 40 (full
 polynomial in `probe.out`); at q = 2 it equals −6670681699985325/16777216 ≠ 0.
 
-**Not preregistered, stated after the fact:** ρ_(3,1,1)(β) = I. This is forced, not
-a coincidence. Over ℚ(q) the hook module (n−2,1,1) is the second exterior power of the
-reduced Burau module (as for S_n, where Λ²(n−1,1) = (n−2,1,1)), so it kills whatever Burau
-kills. Likewise (2,1,1,1) is Λ³ of (4,1). The review that proposed this probe expected
+**Not preregistered, stated after the fact:** ρ_(3,1,1)(β) = I. The expected reason:
+for S_n the hook module (n−2,1,1) is Λ²(n−1,1), and the q-analogue (hook modules of H_n(q)
+as exterior powers of the reduced Burau module) would make every hook module kill whatever
+Burau kills. This reason is not checked here beyond the computation agreeing with it; a
+citation is needed before it is used anywhere. (2,1,1,1) is likewise Λ³ of (4,1). The review that proposed this probe expected
 (3,1,1) to be a place where β might survive; it cannot.
 
 ## Q2
