@@ -12,7 +12,7 @@ $$
 
 *attained at $s = 2K/\kappa$. This holds for every $n \ge 1$, even $n$ included.*
 
-Left and right multiplication commute by associativity, and both have Casimir $C$. Expanding $\sum_a (A_a + B_a)(A_a - B_a)$ leaves $\sum_a A_a^2 - \sum_a B_a^2 = C - C = 0$. Expanding the squares gives $L^2 + M^2 = 2(C + C) = 4C$. These are Pauli's two constraints on the angular momentum $L$ and the Runge–Lenz partner $M$. Here they are identities of the self-square, so no second $\mathrm{SU}(2)$ is assumed.
+**Proof.** Left and right multiplication commute by associativity, and both have Casimir $C$. Expanding $\sum_a (A_a + B_a)(A_a - B_a)$ leaves $\sum_a A_a^2 - \sum_a B_a^2 = C - C = 0$. Expanding the squares gives $L^2 + M^2 = 2(C + C) = 4C$. These are Pauli's two constraints on the angular momentum $L$ and the Runge–Lenz partner $M$. Here they are identities of the self-square, so no second $\mathrm{SU}(2)$ is assumed.
 
 For the minimum, clearing denominators gives
 
@@ -20,7 +20,7 @@ $$
   \frac{K}{s^{2}} - \frac{\kappa}{s} + \frac{\kappa^{2}}{4K} \;=\; \frac{(2K - \kappa s)^{2}}{4K s^{2}} \;\ge\; 0,
 $$
 
-with equality exactly at $s = 2K/\kappa$. With $K = \tau n^2$, where $n^2 = 4C + 1$ is the [full-twist exponent](#prop:rydberg-content-ladder), the minimum is $-\kappa^2/(4\tau n^2)$. This is Pauli's relation $E\,(4C+1) = -\kappa^2/(4\tau)$, and the reciprocal comes out of the two degrees rather than being assumed.
+with equality exactly at $s = 2K/\kappa$. With $K = \tau n^2$, where $n^2 = 4C + 1$ is the [full-twist exponent](#prop:rydberg-content-ladder), the minimum is $-\kappa^2/(4\tau n^2)$. This is Pauli's relation $E\,(4C+1) = -\kappa^2/(4\tau)$, and the reciprocal comes out of the two degrees rather than being assumed. $\square$
 
 **What is still an input.** Two things are not derived from the Hecke algebra here. One is that the level energy is a balance of a degree $-2$ term against a degree $-1$ term. The other is that the degree $-2$ coefficient is $\tau\,(L^2 + M^2 + 1)$. The ladder $1/n^2$ is therefore derived from these two inputs, with no identification between $n$ and the diagram chosen to match it.
 

@@ -6,7 +6,7 @@ export default proof({
   uses: [
     "prop:co-lp-dual-binding",
     "def:co-molecular-braid",
-    "prop:h2-lp-dual-binding",
+    "conj:h2-lp-dual-binding",
     "conj:q-integer-mass-formula",
   ],
   cites: ["bertsimas1997"],

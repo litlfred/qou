@@ -326,6 +326,8 @@ export default chapter({
         "gs-quotient-ideals-i8-i9",
         "gs-quotient-ideals-i8-i9-remark",
         "optimal-normal-form-valley",
+        "optimal-normal-form-valley-proof",
+        "optimal-normal-form-valley-coefficients",
         "shell-closure-normal-form-table5-data",
         "shell-closure-normal-form-interpretation",
         "shell-closure-normal-form-table3-data",

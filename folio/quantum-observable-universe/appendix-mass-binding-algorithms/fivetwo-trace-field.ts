@@ -16,7 +16,7 @@ export default proposition({
     "bar-odd",
     "quadratic-resolvent",
   ],
-  uses: [],
+  uses: ["prop:hyperbolic-knot-shape-fields"],
   authorNotes: [
     {
       kind: "status",
