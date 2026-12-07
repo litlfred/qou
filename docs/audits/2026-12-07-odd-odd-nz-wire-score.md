@@ -53,3 +53,11 @@ caveat. PR 12725 and the corpus grep for this thread missed both. This PR restor
 `strong_contact_budget_mev` (the function production now calls), the per-row caveat in `mass_table_comprehensive.py`,
 and the "strong charge symmetry for Z > N" wording in the scorecard; the Conditional list entry is done by the thread
 "Restore the mirror charge row".
+
+## Why no subtractive term can pass an absolute-error rule on this row (follow-up, 2026-12-07)
+On the F1 table, the Pauli-ladder Conditional row lies **below** AME2020 on all 2540 nuclides with A ≥ 4, and on all
+18 odd-odd N = Z nuclides from ⁶Li to ⁷⁴Rb (by 7 to 70 MeV, against P steps of 0.6 to 7.8 MeV). The production row
+itself underbinds (signed mean −3 % at A 4–8, −7 % at 17–40, −9 % at 41–100). So every term that lowers B, however
+right its shape, raises mean |%| on this row until the strong-volume deficit is closed. The F2 failure measures the
+deficit, not the P-label. A curvature term such as F2 can only be judged now by a finite-difference statistic (the
+four-point Δ, isobaric curvature), which cancels the A-smooth deficit; on Δ it passes (+2.98 → −1.75, AME −1.85).
