@@ -128,3 +128,36 @@ So two γγ steps create the electron and its negative in two different terms, a
 - the γγ step: V = raise − h·lower, and in V² the electron is ±h·e⁻, split between the raise² and derivative terms.
 
 No independent anchor in the corpus separates κ = 1, 3/2 and 2. The neutron gives one constraint, κ ≈ 1.503. A derivation must fix κ from the model, for example one pressure factor [2]/2 per strand released in the de-excitation. It cannot be selected from the data.
+
+## Pass 5: κ from the release of the raised strands
+
+Preregistered in `computations/probes/neutron_kappa_decay/PREREGISTRATION.md` before any
+computation. Probe: `computations/probes/neutron_kappa_decay/probe.py`, result `result.json`.
+Lean: `QOU/Nuclear/NeutronStrandRelease.lean` (sorry-free).
+
+**Rule.** Each strand raised by `V = σ₀σ₁⁻¹` releases one factor `[2]/2 = 1 + P/2` as it
+comes back down. The number of raised strands is read from the braid word: the support of
+the permutation of `V` in `S₃`.
+
+**Results.**
+
+| Check | Outcome |
+|---|---|
+| Strands moved by `V` (3-cycle `s₀s₁`) | 3 (Lean `v_perm_moves_all`); `V³` returns all (`v_perm_cube`) |
+| κ, first order | 3/2 exactly (`release_cube`); exact form `3/2 + 3P/4 + P²/8` |
+| κ needed (comparison only) | 1.50298357 |
+| κ effective at q₀ | 1.50818749 |
+| Residual vs F_req, 3 strands | +0.0056 % (P3, ≤ 0.01 %: passes) |
+| Residual for 1, 2, 4, 6 strands | −1.08 %, −0.54 %, +0.55 %, +1.65 % |
+
+**Status.**
+
+- The count 3 is now a consequence of the braid word, not of the target. Every 3-cycle in
+  `S₃` moves three strands, though, so the count is not a sharp test of `V` in particular.
+- The per-strand factor `[2]/2` remains a postulate. A natural reading is the ratio of the
+  quantum loop value `[2]` to the classical value 2 (the `P = 0` state). This is offered as a
+  reading, not a derivation.
+- The needed κ lies between the first-order value 3/2 and the full cube. The residual,
+  +0.0056 %, is about 50 times the experimental uncertainty of `Q = m_n − m_p − m_e`.
+  So the rule is a near hit, not a match at experimental precision.
+- Classification: **conditional**, on the per-strand release postulate.
