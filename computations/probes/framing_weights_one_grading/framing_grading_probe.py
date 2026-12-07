@@ -5,7 +5,9 @@ from fractions import Fraction
 import sympy as sp, mpmath as mp
 H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate")]
-mp.mp.dps = 30
+sys.path.insert(0, os.path.join(COMP, "..", "tools", "qou-substrate", "python"))
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
 out = {}
 
 # 1. content identity: 2 c(lambda) = n(n-1)/2 + t(m) - n t(1), t(m)=m(m+2)/2, m=n-2k  (two-row shapes)
