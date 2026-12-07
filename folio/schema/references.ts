@@ -3921,6 +3921,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "connes1973-type-iii" },
   { id: "deboer-goeree1990" },
   { id: "deligne2002-categories-tensorielles" },
+  { id: "muger2000-galois" },
+  { id: "dgno2010" },
   { id: "flag2021" },
   { id: "freyd-etal1985" },
   { id: "kaad-senior2011" },

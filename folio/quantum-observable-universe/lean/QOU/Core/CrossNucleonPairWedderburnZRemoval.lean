@@ -762,6 +762,17 @@ theorem crossCluster_skein_isovector_and_zero_coulomb (q μSpec tBor : F) (hq : 
   · linear_combination (μSpec * tBor ^ 2) * hdiff
   · linear_combination (-((zD q + zDBar q) * μSpec * tBor ^ 2)) * hi
 
+/-- **All-`q` Exclusion of Pure Coulomb on `H₇(q)` and `H₈(q)` (`L7e, L7s, L8e, L8s`):**
+In any bar-closed reachable pair-shift span (`σ : F ≃+* F` involutive) whose `Q_B`-centre `α` is
+pinned to `α₆(q)`, no pure Coulomb pair term `c + κ Q_A Q_B` (`α = 0`, `κ ≠ 0`) is reachable. -/
+theorem h7_h8_pinned_alphaSix_not_coulomb [IsDomain F] (Reach : Set (F → F → F)) (σ : F ≃+* F)
+    (hσ : ∀ x, σ (σ x) = x)
+    (hbar : ∀ f ∈ Reach, (fun x y => σ (f (1 - σ x) (1 - σ y))) ∈ Reach) (q : F)
+    (hpin : ∀ c κ α β, κ ≠ 0 → pairTerm c κ α β ∈ Reach → α = alphaSix q)
+    (c κ β : F) (hκ : κ ≠ 0) :
+    pairTerm c κ 0 β ∉ Reach :=
+  not_coulomb_of_pinned_alpha Reach σ hσ hbar (alphaSix q) hpin c κ β hκ
+
 end WeightedTraceExtension
 
 /-! ## Section 3: Coideal / Split-Bundle `F = V₂ ⊕ W₃*` Killing-Norm Hypercharge Slope `1/2` -/

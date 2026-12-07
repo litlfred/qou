@@ -18,16 +18,15 @@ The algebraic part of this module lives in `QOU.Core.CrossNucleonPairWedderburnZ
 namespace, same declaration names), over a commutative ring with `q⁻¹ = Ring.inverse q`: the
 two-row Wedderburn accounting (`zD`, `zDBar`, `twoRowWeightD`, the `H₇`/`H₈` weight and generator
 sums), the weighted-trace extension (`rightTrace_*_norm_*`, `rightTrace2_*`, `leftChainOp_*`), the
-pair parameter `alphaSix` and `alphaSix_add_betaSix`, and the cross-cluster skein identities
+pair parameter `alphaSix`, `alphaSix_add_betaSix` and the pinned-`α₆` Coulomb exclusion
+`h7_h8_pinned_alphaSix_not_coulomb` (over a domain), and the cross-cluster skein identities
 (per-theorem strangler, `skills/local/qou-lean-rules.md` §7e; milestone `qou-tnz0`).
 
 This file keeps:
 
-1. `h7_h8_pinned_alphaSix_not_coulomb`, which applies the field-typed
-   `PairTermSectorSymmetry.not_coulomb_of_pinned_alpha` to the Core `alphaSix`;
-2. §3, the split-bundle hypercharge traces with rational constants over a characteristic-zero field;
-3. §4, the `Z`-channel residuals of the field-typed `CoulombNeedsZRemoval.exch`;
-4. the archimedean Yukawa decoupling bound.
+1. §3, the split-bundle hypercharge traces with rational constants over a characteristic-zero field;
+2. §4, the `Z`-channel residuals of the field-typed `CoulombNeedsZRemoval.exch`;
+3. the archimedean Yukawa decoupling bound.
 
 Archimedean step: T2 sixty_five_div_twenty_four_le_exp_one
 -/
@@ -42,24 +41,6 @@ open QOU.QBeta.WeightedTraceSide (Kw R Rinv rightTrace leftTrace rightTrace_R ri
 open QOU.QBeta.PairTermSectorSymmetry (pairTerm not_coulomb_of_pinned_alpha)
 open QOU.QBeta.CoulombNeedsZRemoval (exch CoulombShape coulombShape_iff_Z_removed)
 open QOU.MassTheory.QuarkChargeReduction (qu qd charges_of_c)
-
-section WeightedTraceExtension
-
-variable {F : Type*} [Field F]
-
-/-- **All-`q` Exclusion of Pure Coulomb on `H₇(q)` and `H₈(q)` (`L7e, L7s, L8e, L8s`):**
-In any bar-closed reachable pair-shift span (`σ : F ≃+* F` involutive) whose `Q_B`-centre `α` is
-pinned to `α₆(q)`, no pure Coulomb pair term `c + κ Q_A Q_B` (`α = 0`, `κ ≠ 0`) is reachable. -/
-theorem h7_h8_pinned_alphaSix_not_coulomb (Reach : Set (F → F → F)) (σ : F ≃+* F)
-    (hσ : ∀ x, σ (σ x) = x)
-    (hbar : ∀ f ∈ Reach, (fun x y => σ (f (1 - σ x) (1 - σ y))) ∈ Reach) (q : F)
-    (hpin : ∀ c κ α β, κ ≠ 0 → pairTerm c κ α β ∈ Reach → α = alphaSix q)
-    (c κ β : F) (hκ : κ ≠ 0) :
-    pairTerm c κ 0 β ∉ Reach :=
-  not_coulomb_of_pinned_alpha Reach σ hσ hbar (alphaSix q) hpin c κ β hκ
-
-
-end WeightedTraceExtension
 
 section SplitBundleHyperchargeSlope
 
