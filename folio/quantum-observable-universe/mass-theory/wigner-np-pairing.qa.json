@@ -1992,6 +1992,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8d7380ae0eb1",
+          "ts": "10a97a7ab7b6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:59:22.000Z",
+        "reviewed_sha": "b007a3d464547b4fda3fdb08a55960bb9a48c1f4",
+        "evidence": "Reclassified to remark (owner card): the asserted m_e x hook-product identification is labelled as an identification with data-only support, not a proved result; the exact part (hook product [3][2]^2, dim_q = q^2 + q^-2, branching to (2,1)) is stated with its reason."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -2629,6 +2646,23 @@
         "severity": "minor",
         "evidence": "\"The scale matches the empirical Wigner value without fitting.\" - a maximum-strength accuracy claim with no number, no tolerance and no witness; the block gives 6.29 MeV but never says what empirical value it is being matched against, and the sibling wigner-coefficient-derivation gives a different Wigner quantity (67.1 MeV vs a fitted 68.9 MeV).",
         "notes": "proposed: name the empirical value and the residual, or scope to \"is of the observed order\"."
+      },
+      {
+        "field_hash": {
+          "md": "8d7380ae0eb1",
+          "ts": "10a97a7ab7b6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:59:22.000Z",
+        "reviewed_sha": "b007a3d464547b4fda3fdb08a55960bb9a48c1f4",
+        "evidence": "Reclassified to a remark; the text now says the identification is not derived and that its only support is the comparison remark; no accuracy claim remains."
       }
     ],
     "trap-nonspeakable": [

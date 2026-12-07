@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Deformed exchange criticality: $g^2\\,(1+[2]_v^2)=1$ characterizes the pn-bond magnitude, with $5+(v-v^{-1})^2 = 1+[2]_v^2$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-wigner-np-pairing"
+    "papers/quantum-observable-universe/blocks/rem-wigner-np-pairing"
   ],
   "cites": [
     "references/jones1987"

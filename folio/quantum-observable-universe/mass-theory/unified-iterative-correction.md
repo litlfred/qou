@@ -29,7 +29,7 @@ $$
 
 with equality in the second step exactly when $d_\lambda = 1$, and then $\dim_q(\lambda) = 1$ gives equality in the first.
 
-The formulation bypasses special-case branching entirely. Each atomic step computes an independent energy increment from the transition trace difference, and the increments telescope, so the per-partition total depends on the running product only through its final trace. The process extracts the binding increment via identical algebraic mechanisms across all values of $A$.
+The formulation has no special cases. Each atomic step computes an energy increment from the transition trace difference, and the increments telescope, so the per-partition total depends on the running product only through its final trace. The same algebraic step is used for every value of $A$.
 
 ## No sign selection on blocks
 

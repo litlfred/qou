@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-sdp-regime-switch",
     "papers/quantum-observable-universe/blocks/prop-q-heat-kernel-peter-weyl",
-    "papers/quantum-observable-universe/blocks/prop-mass-coefficient-shadow-price",
+    "papers/quantum-observable-universe/blocks/conj-mass-coefficient-shadow-price",
     "papers/quantum-observable-universe/blocks/def-q-heat-equation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-sdp-regime-switch",

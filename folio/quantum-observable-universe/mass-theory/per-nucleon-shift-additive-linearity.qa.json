@@ -2057,6 +2057,23 @@
         "severity": "minor",
         "evidence": "Five intensifiers in a four-sentence gloss plus the italic statement: 'strictly obeys', 'injects precisely 12', 'verify perfectly', 'evaluates exactly', 'the exact closed form'. 'Verify perfectly' is also not idiomatic (verify is being used intransitively). The density matters more than usual here because, per the rigor note, the two symbolic checks the block leans on do not in fact pass.",
         "notes": "FIXED INLINE (prose only, two sentences, no math and no numeric change): 'strictly obeys an additive-linearity recurrence' -> 'obeys an additive-linearity recurrence'; 'The linear additive shifts verify perfectly across the full evaluated nucleus table.' -> 'The linear additive shifts hold across the full evaluated nucleus table.' Left untouched: 'precisely 12' and 'exactly to -1/12', which quantify rather than intensify, and 'the exact closed form', which is a real claim to be adjudicated on the mathematics (see the note). Delimiter balance re-checked: 4 display delimiters, even."
+      },
+      {
+        "field_hash": {
+          "md": "c8486295ca54",
+          "ts": "0c0407894204"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:59:22.000Z",
+        "reviewed_sha": "b007a3d464547b4fda3fdb08a55960bb9a48c1f4",
+        "evidence": "Rewritten as a conjecture with an Evidence paragraph; 'strictly obeys', 'injects precisely', 'verify perfectly', 'evaluates exactly' are gone."
       }
     ],
     "trap-nonspeakable": [
