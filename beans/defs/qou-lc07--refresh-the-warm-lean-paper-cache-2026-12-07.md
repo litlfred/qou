@@ -1,0 +1,22 @@
+---
+# qou-lc07
+$schema: bean/1.0.0
+title: 'Refresh the warm Lean paper cache (newest seed is 2026-11-25)'
+status: in-progress
+type: task
+priority: high
+tags:
+    - lean
+    - cache
+created_at: 2026-12-07T21:15:00Z
+updated_at: 2026-12-07T21:15:00Z
+parent: qou-8h7w
+---
+
+**Claimed** by session_01Qmmkt5JSL8XN7vNxhvt1L4 (thread "constructive strata round 2") at 2026-12-07T21:12Z.
+
+The newest qou paper cache is `cat/folio-assistant-sci/lake-cache/qou-v4-24-0-lean-direct-refresh` (2026-11-25, 3,961 lean-direct oleans). Main has moved 12 days since, so heavy modules (e.g. QOU.MassTheory.CyclotomicBoundaryCertified, 24 min alone) are rebuilt by every thread that touches them.
+
+Running: `scripts/lean-direct-cone.sh --all -k -j4` on main 81793729054 (7,078 modules). **ETA: done by about 2026-12-08T02:30Z** (tool estimate 3.5 to 5 h on 4 cores). Then publish the refreshed oleans to the cache branch and record the branch here.
+
+**If this note is not updated by 2026-12-08T04:00Z, treat the claim as failed** and take it over: restore the 11-25 refresh branch, rerun the command above, publish.
