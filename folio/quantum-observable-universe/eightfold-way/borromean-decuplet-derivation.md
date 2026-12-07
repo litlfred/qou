@@ -87,7 +87,7 @@ $w_{(3)} + 2\,w_{(2,1)} + w_{(1^3)} = 1$ ($10.6690 + 2 \times 8.2641 + 1
 **Conditional on $N = 3$.**
 As with all eightfold-way content, this derivation is conditional on
 the rank-three object $W$ being three-dimensional (read as the colour
-triple since the 2026-12-05 owner ruling, so $\mathrm{Sym}^3 W$ counts colour
+triple, so $\mathrm{Sym}^3 W$ counts colour
 monomials; the flavour triple is derived and approximate)
 ([Proposition](#prop:schur-weyl-eightfold)).  Realised on degree-$3$
 homogeneous polynomials, $\dim_K \mathrm{Sym}^3(W_3^*) = \binom{5}{3}

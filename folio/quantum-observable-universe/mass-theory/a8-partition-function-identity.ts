@@ -7,6 +7,7 @@ export default proposition({
   lean: {
     ref: "qou:QOU.BraidKnot.A8Partition.a_8_eq_partition_sum",
   },
+  proofs: ["prf:a8-partition-function-identity"],
   uses: [
     "prop:cyclotomic-strand-doubling",
   ],
