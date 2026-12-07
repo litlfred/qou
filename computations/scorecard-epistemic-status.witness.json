@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T06:59:58.003922+00:00",
-  "commitSha": "f32a14605d9e350f47d0fbb4a424176cc4f5b079",
+  "computedAt": "2026-12-07T07:25:33.255027+00:00",
+  "commitSha": "7e6e52c8564f1f5e8d2243bff95dd66259def51f",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "e9834bbff077",
-  "scriptCommitSha": "9aa24557c7938443a4297b97f0fbbf0ad915ffa2",
+  "scriptHash": "a1fb98bdbd46",
+  "scriptCommitSha": "c38ba4f4e9e3baf480f7dafaaa5d1aec17a730db",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -938,6 +938,29 @@
         ],
         "conjecture_missing": "the reading that every complete FCC octahedron carries a cell weight b rho^4 (Lean class OctahedralCellTerm)"
       },
+      "binding_one_density_octahedral_tf": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/EdgeLinkClosureShare.lean",
+        "basis_excerpt": "class EdgeShareLogAffineInClosure",
+        "gloss": "conditional on EdgeShareLogAffineInClosure (edge share log-affine in the closed-dihedral fraction between z_D and 1/2; no instance), on OctahedralCellTerm and on the one-density row's classes; endpoints from the corpus, the interpolation is not derived",
+        "conjectures": [
+          {
+            "label": "conj:one-nuclear-density",
+            "md": "folio/quantum-observable-universe/observations/one-nuclear-density.md",
+            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
+            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
+          },
+          {
+            "label": "conj:site-packed-charge",
+            "md": "folio/quantum-observable-universe/observations/site-packed-charge.md",
+            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
+            "title": "Nuclear charge sits on packed sites one bond apart"
+          }
+        ],
+        "conjecture_missing": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share, log-affine in the closed-dihedral fraction (Lean class EdgeShareLogAffineInClosure)"
+      },
       "mirror_coulomb_watson_fcc": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -1519,7 +1542,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 44,
+      "Conditional": 45,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []
