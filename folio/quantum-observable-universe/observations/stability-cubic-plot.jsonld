@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-diophantine-valley",
     "papers/quantum-observable-universe/blocks/prop-beta-stability",
-    "papers/quantum-observable-universe/blocks/prop-neutron-prediction-comparison"
+    "papers/quantum-observable-universe/blocks/rem-neutron-prediction-comparison"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-integer-stability",
   "tags": [

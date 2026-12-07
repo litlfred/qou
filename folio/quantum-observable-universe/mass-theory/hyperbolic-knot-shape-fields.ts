@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:hyperbolic-knot-shape-fields",
   title:
-    "Shape fields of hyperbolic knot triangulations, with the gluing equations verified exactly",
+    "Shape fields of hyperbolic knot triangulations, with the edge equations verified exactly",
   computation: {
     engine: "sympy",
     script:

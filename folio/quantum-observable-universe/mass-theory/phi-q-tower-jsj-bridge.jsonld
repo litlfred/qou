@@ -14,12 +14,12 @@
   "kind": "remark",
   "title": "Φ$_q$ tower equals $\\rho_q \\cdot \\sum_S \\mathrm{Vol}(K_S)$ (archimedean bridge)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-phi-q-tower-algebraic-stratification",
+    "papers/quantum-observable-universe/blocks/rem-phi-q-tower-algebraic-stratification",
     "papers/quantum-observable-universe/blocks/conj-kashaev-volume-conjecture",
     "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm",
     "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-phi-q-tower-algebraic-stratification",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-phi-q-tower-algebraic-stratification",
   "cites": [
     "references/kashaev1997",
     "references/murakami-murakami2001",
