@@ -1223,11 +1223,11 @@
           "heading": false
         },
         {
-          "term": "onetoonegeneral",
+          "term": "cocycle tau",
           "heading": false
         },
         {
-          "term": "cocycle tau",
+          "term": "onetoonegeneral",
           "heading": false
         },
         {
@@ -1615,15 +1615,15 @@
           "heading": false
         },
         {
+          "term": "let mathcal",
+          "heading": false
+        },
+        {
           "term": "oneonemildenhanced",
           "heading": false
         },
         {
           "term": "oneonemildsigma",
-          "heading": false
-        },
-        {
-          "term": "let mathcal",
           "heading": false
         },
         {

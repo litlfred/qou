@@ -1809,11 +1809,11 @@
           "heading": false
         },
         {
-          "term": "fhilb text",
+          "term": "serre label",
           "heading": false
         },
         {
-          "term": "serre label",
+          "term": "fhilb text",
           "heading": false
         },
         {
@@ -2185,11 +2185,11 @@
           "heading": false
         },
         {
-          "term": "n-x",
+          "term": "markov move",
           "heading": false
         },
         {
-          "term": "markov move",
+          "term": "n-x",
           "heading": false
         }
       ],
@@ -2229,11 +2229,11 @@
           "heading": false
         },
         {
-          "term": "mathrm fhilb",
+          "term": "mathcal vee",
           "heading": false
         },
         {
-          "term": "mathcal vee",
+          "term": "mathrm fhilb",
           "heading": false
         },
         {
@@ -2720,11 +2720,11 @@
           "heading": false
         },
         {
-          "term": "mathrm fhilb",
+          "term": "mathcal vee",
           "heading": false
         },
         {
-          "term": "mathcal vee",
+          "term": "mathrm fhilb",
           "heading": false
         },
         {

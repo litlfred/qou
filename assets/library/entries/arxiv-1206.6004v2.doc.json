@@ -705,11 +705,11 @@
           "heading": false
         },
         {
-          "term": "hyperbolic polygon",
+          "term": "mathrm frac",
           "heading": false
         },
         {
-          "term": "mathrm frac",
+          "term": "hyperbolic polygon",
           "heading": false
         }
       ],
@@ -892,12 +892,12 @@
           "heading": false
         },
         {
-          "term": "bring curve",
-          "heading": true
-        },
-        {
           "term": "zeta bar",
           "heading": false
+        },
+        {
+          "term": "bring curve",
+          "heading": true
         },
         {
           "term": "mathrm bar",

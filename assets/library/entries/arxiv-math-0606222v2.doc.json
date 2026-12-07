@@ -711,11 +711,11 @@
           "heading": false
         },
         {
-          "term": "hbox det",
+          "term": "mathbb hbox",
           "heading": false
         },
         {
-          "term": "mathbb hbox",
+          "term": "hbox det",
           "heading": false
         },
         {

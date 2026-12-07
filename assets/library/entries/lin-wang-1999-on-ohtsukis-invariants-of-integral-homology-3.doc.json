@@ -303,11 +303,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "fermat function",
+          "term": "fermat little",
           "heading": false
         },
         {
-          "term": "fermat little",
+          "term": "fermat function",
           "heading": false
         },
         {
@@ -982,8 +982,8 @@
       "heading": false
     },
     {
-      "term": "rational homology",
-      "heading": false
+      "term": "oriented homology",
+      "heading": true
     }
   ],
   "pageLabels": [

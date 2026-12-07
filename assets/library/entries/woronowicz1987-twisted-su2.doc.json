@@ -769,16 +769,16 @@
       "heading": false
     },
     {
-      "term": "grade elements",
-      "heading": false
-    },
-    {
       "term": "invariant differential",
       "heading": false
     },
     {
       "term": "order differential",
       "heading": true
+    },
+    {
+      "term": "grade elements",
+      "heading": false
     },
     {
       "term": "differential forms",

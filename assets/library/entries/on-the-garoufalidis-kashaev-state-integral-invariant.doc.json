@@ -1255,11 +1255,11 @@
           "heading": false
         },
         {
-          "term": "pontryagin",
+          "term": "continuous group",
           "heading": false
         },
         {
-          "term": "continuous group",
+          "term": "pontryagin",
           "heading": false
         },
         {
@@ -2168,6 +2168,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "eint",
+          "heading": false
+        },
+        {
           "term": "ordered ideal",
           "heading": false
         },
@@ -2189,10 +2193,6 @@
         },
         {
           "term": "cochains",
-          "heading": false
-        },
-        {
-          "term": "abelian group",
           "heading": false
         }
       ],

@@ -741,12 +741,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "kak",
-          "heading": false
-        },
-        {
           "term": "equation",
           "heading": true
+        },
+        {
+          "term": "kak",
+          "heading": false
         },
         {
           "term": "wkb",
@@ -1207,11 +1207,11 @@
           "heading": false
         },
         {
-          "term": "van der",
+          "term": "stavros garoufalidis",
           "heading": false
         },
         {
-          "term": "stavros garoufalidis",
+          "term": "van der",
           "heading": false
         },
         {

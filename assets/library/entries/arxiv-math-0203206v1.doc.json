@@ -459,11 +459,11 @@
           "heading": false
         },
         {
-          "term": "hat rightarrow",
+          "term": "iota otimes",
           "heading": false
         },
         {
-          "term": "iota otimes",
+          "term": "hat rightarrow",
           "heading": false
         }
       ],
@@ -679,11 +679,11 @@
           "heading": false
         },
         {
-          "term": "hat delta",
+          "term": "omega otimes",
           "heading": false
         },
         {
-          "term": "omega otimes",
+          "term": "hat delta",
           "heading": false
         },
         {
@@ -775,12 +775,12 @@
           "heading": false
         },
         {
-          "term": "gamma hat",
-          "heading": false
-        },
-        {
           "term": "cocommutative",
           "heading": true
+        },
+        {
+          "term": "gamma hat",
+          "heading": false
         },
         {
           "term": "discrete aqg",
@@ -974,11 +974,11 @@
           "heading": false
         },
         {
-          "term": "functional hat",
+          "term": "discrete multiplier",
           "heading": false
         },
         {
-          "term": "discrete multiplier",
+          "term": "functional hat",
           "heading": false
         },
         {

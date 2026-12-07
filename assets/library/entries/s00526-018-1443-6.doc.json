@@ -353,11 +353,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "möbius energy",
+          "term": "orthogonal projection",
           "heading": false
         },
         {
-          "term": "orthogonal projection",
+          "term": "möbius energy",
           "heading": false
         },
         {
@@ -760,27 +760,27 @@
           "heading": false
         },
         {
+          "term": "lösungen elliptischer",
+          "heading": false
+        },
+        {
+          "term": "analytischen charakter",
+          "heading": false
+        },
+        {
+          "term": "den analytischen",
+          "heading": false
+        },
+        {
+          "term": "der lösungen",
+          "heading": false
+        },
+        {
           "term": "des équations",
           "heading": false
         },
         {
           "term": "des solutions",
-          "heading": false
-        },
-        {
-          "term": "knot energies",
-          "heading": false
-        },
-        {
-          "term": "analytique des",
-          "heading": false
-        },
-        {
-          "term": "dérivées partielles",
-          "heading": false
-        },
-        {
-          "term": "birkhäuser advanced",
           "heading": false
         }
       ],

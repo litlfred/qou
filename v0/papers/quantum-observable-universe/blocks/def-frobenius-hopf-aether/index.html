@@ -79,7 +79,7 @@ addEventListener("DOMContentLoaded", () => {
 </li>
 <li>
 <p><strong>Coalgebra structure and antipode:</strong> The morphisms <code class="language-math math-inline">\Delta \colon A \to A \otimes A</code> and <code class="language-math math-inline">\varepsilon \colon A \to \mathbf{1}</code> make <code class="language-math math-inline">A</code> a coassociative counital coalgebra object.</p>
-<p>The antipode <code class="language-math math-inline">S \colon A \to A</code> is an <em>involutive anti-automorphism of the whole structure</em>:</p>
+<p>The antipode <code class="language-math math-inline">S \colon A \to A</code> is an <em>anti-automorphism of the whole structure</em>:</p>
 </li>
 </ol>
 <pre><code class="language-math math-display">\begin{aligned}
@@ -87,9 +87,9 @@ addEventListener("DOMContentLoaded", () => {
   &#x26;\qquad \Delta \circ S &#x26;= (S \otimes S) \circ \beta_{A,A} \circ \Delta, \\
   S \circ \eta &#x26;= \eta,
   &#x26;\qquad \varepsilon \circ S &#x26;= \varepsilon, \\
-  S \circ S &#x26;= \mathrm{id}_A,
-  &#x26;\qquad \lambda \circ S &#x26;= \lambda.
+  \lambda \circ S &#x26;= \lambda.
 \end{aligned}</code></pre>
+<p>The antipode is not required to be an involution. The classical antipode of a group algebra <code class="language-math math-inline">k[G]</code>, <code class="language-math math-inline">g \mapsto g^{-1}</code>, squares to the identity, as does the antipode of every commutative or cocommutative Hopf algebra; the antipodes of the Taft algebra <code class="language-math math-inline">H_4</code> and of <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> at <code class="language-math math-inline">q \neq \pm 1</code> do not.</p>
 <ol start="3">
 <li><strong>Frobenius relation:</strong> The Frobenius form <code class="language-math math-inline">\lambda</code> satisfies <code class="language-math math-inline">\mu \circ \Delta = (\Delta \otimes \mathrm{id}) \circ \alpha \circ (\mathrm{id} \otimes \mu)</code>, where <code class="language-math math-inline">\alpha</code> is the associator in <code class="language-math math-inline">\mathbf{C}</code>.</li>
 <li><strong>Non-degeneracy:</strong> Write <code class="language-math math-inline">\mathrm{ev} = \lambda \circ \mu \colon A \otimes A \to \mathbf{1}</code> for the bilinear pairing <code class="language-math math-inline">\langle a, b \rangle_F = \lambda(\mu(a \otimes b))</code>. There is a morphism <code class="language-math math-inline">\mathrm{coev} \colon \mathbf{1} \to A \otimes A</code> satisfying both <a href="../../../../../en/quantum-observable-universe/#def:snake-identity">snake identities</a>:</li>
@@ -103,7 +103,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><strong>Self-duality:</strong> The pair <code class="language-math math-inline">(\mathrm{ev}, \mathrm{coev})</code> <em>exhibits</em> <code class="language-math math-inline">A</code> as its own dual.</li>
 </ol>
 </div>
-<div class="fa-block fa-block-definition" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/frobenius-hopf-substrate.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/frobenius-hopf-substrate.md</a>.</p>

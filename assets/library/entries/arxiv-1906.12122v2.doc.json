@@ -2913,11 +2913,11 @@
           "heading": false
         },
         {
-          "term": "minimal substitution",
+          "term": "ground state",
           "heading": false
         },
         {
-          "term": "ground state",
+          "term": "minimal substitution",
           "heading": false
         }
       ],
@@ -4744,11 +4744,11 @@
       "heading": false
     },
     {
-      "term": "textcite phillips",
+      "term": "eft expansion",
       "heading": false
     },
     {
-      "term": "eft expansion",
+      "term": "textcite phillips",
       "heading": false
     }
   ],

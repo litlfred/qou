@@ -613,15 +613,15 @@
           "heading": true
         },
         {
+          "term": "sigma setwise",
+          "heading": false
+        },
+        {
           "term": "setminus hat",
           "heading": false
         },
         {
           "term": "foliations hat",
-          "heading": false
-        },
-        {
-          "term": "sigma setwise",
           "heading": false
         }
       ],
@@ -849,11 +849,11 @@
           "heading": false
         },
         {
-          "term": "hat sigma",
+          "term": "circ right",
           "heading": false
         },
         {
-          "term": "circ right",
+          "term": "hat sigma",
           "heading": false
         },
         {

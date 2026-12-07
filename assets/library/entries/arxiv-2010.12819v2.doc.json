@@ -644,7 +644,7 @@
           "heading": false
         },
         {
-          "term": "paris saclay",
+          "term": "virasoro algebra",
           "heading": false
         }
       ],
@@ -991,11 +991,11 @@
           "heading": false
         },
         {
-          "term": "continuum",
+          "term": "momentum",
           "heading": false
         },
         {
-          "term": "momentum",
+          "term": "continuum",
           "heading": false
         }
       ],
@@ -1357,11 +1357,11 @@
           "heading": false
         },
         {
-          "term": "null states",
-          "heading": false
+          "term": "states",
+          "heading": true
         },
         {
-          "term": "degenerate chiral",
+          "term": "null states",
           "heading": false
         }
       ],
@@ -2596,12 +2596,12 @@
           "heading": false
         },
         {
-          "term": "chiral-antichiral",
-          "heading": true
-        },
-        {
           "term": "size eﬀects",
           "heading": false
+        },
+        {
+          "term": "chiral-antichiral",
+          "heading": true
         },
         {
           "term": "ejej",

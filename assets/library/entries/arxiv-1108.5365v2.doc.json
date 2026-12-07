@@ -1319,7 +1319,7 @@
           "heading": true
         },
         {
-          "term": "log hat",
+          "term": "log inv",
           "heading": false
         },
         {
@@ -1503,11 +1503,11 @@
           "heading": false
         },
         {
-          "term": "int hat",
+          "term": "inv circ",
           "heading": false
         },
         {
-          "term": "inv circ",
+          "term": "int hat",
           "heading": false
         },
         {

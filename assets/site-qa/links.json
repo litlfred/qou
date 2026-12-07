@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 80849,
+ "pages": 81130,
  "unresolved": [
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -13,6 +13,10 @@
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../../docs/audits/2026-12-07-neutron-static-reading.md"
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -2260,6 +2264,10 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../../docs/audits/2026-12-07-neutron-static-reading.md"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
   },
   {
@@ -2301,6 +2309,10 @@
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../../docs/audits/2026-12-07-neutron-static-reading.md"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -2349,6 +2361,10 @@
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../../docs/audits/2026-12-07-neutron-static-reading.md"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
@@ -2563,6 +2579,14 @@
    "href": "../../../docs/audits/2026-12-06-neutron-mass-offset-decomposition.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-fcc-discrete-poisson-coulomb/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/FccDiscretePoissonCoulomb.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-fcc-discrete-poisson-coulomb/index.html",
+   "href": "../../../../../en/quantum-observable-universe/watson-fcc-thomson-blob-coulomb.md"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-folded-yukawa-shell-term/index.html",
    "href": "../../../../../en/lean/QOU/Nuclear/FoldedYukawaShellTerm.lean"
   },
@@ -2651,6 +2675,10 @@
    "href": "../../../../../en/quantum-observable-universe/kashaev-volume-conjecture.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-layer-spacing-law/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/LayerSpacingConjectures.lean"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-linear-spectral-measure/index.html",
    "href": "../../../../../en/lean/QOU/Nuclear/ProductionBindingHypotheses.lean"
   },
@@ -2735,6 +2763,22 @@
    "href": "../../../../../en/lean/QOU/Core/OneCellEdgeShareRule.lean"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-one-nuclear-density/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/OneDensityThreeReadings.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-one-nuclear-density/index.html",
+   "href": "../../../../../en/lean/QOU/Transcendental/Nuclear/FccPackingNotElevenSixteenths.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-one-nuclear-density/index.html",
+   "href": "../../../../../en/quantum-observable-universe/site-packed-charge.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/NeutronStaticReading.lean"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation/index.html",
    "href": "../../../../../en/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean"
   },
@@ -2745,6 +2789,10 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation/index.html",
    "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation/index.html",
+   "href": "../../../docs/audits/2026-12-07-neutron-static-reading.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-p-from-braid-mirror/index.html",
@@ -3283,6 +3331,46 @@
    "href": "../../../../../en/quantum-observable-universe/qbeta-per-block-chi-closed-forms.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-quark-top-row-from-weight-symmetry/index.html",
+   "href": "../../../../../en/knots-particles-confinement/down-quark.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-quark-top-row-from-weight-symmetry/index.html",
+   "href": "../../../../../en/knots-particles-confinement/knot-particle-dictionary.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-quark-top-row-from-weight-symmetry/index.html",
+   "href": "../../../../../en/knots-particles-confinement/up-quark.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-quark-top-row-from-weight-symmetry/index.html",
+   "href": "../../../../../en/quantum-observable-universe/quark-word-mass-determinant.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-quark-top-row-from-weight-symmetry/index.html",
+   "href": "../../../../../en/quantum-observable-universe/quark-word-mass-determinant.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-quark-word-mass-determinant/index.html",
+   "href": "../../../../../en/knots-particles-confinement/down-quark.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-quark-word-mass-determinant/index.html",
+   "href": "../../../../../en/knots-particles-confinement/knot-particle-dictionary.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-quark-word-mass-determinant/index.html",
+   "href": "../../../../../en/knots-particles-confinement/up-quark.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-quark-word-mass-determinant/index.html",
+   "href": "../../../../../en/quantum-observable-universe/quark-top-row-from-weight-symmetry.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-quark-word-mass-determinant/index.html",
+   "href": "../../../../../en/quantum-observable-universe/sm-params-theta-qcd.md"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-quaternion-conjugation-orientation/index.html",
    "href": "../../../../../en/appendix-standard-model/complex-volume-sign-placement.md"
   },
@@ -3505,10 +3593,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
    "href": "../../../../../en/quantum-universes/tau-notation.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/prose-sm-open-problems/index.html",
-   "href": "../../../../../en/knots-particles-confinement/lepton-meson-torus-knot-dictionary.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-atom-knot-mass-derivation-proof-sketch/index.html",
@@ -3931,12 +4015,20 @@
    "href": "../../../../../en/mass-endomorphism/binding-qbeta-complex-volume.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/sec-conditional-hypotheses-preamble/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/FoldLevelLadder.lean"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/sec-entropic-gravity-data/index.html",
    "href": "../../../../../en/appendix-surreals/casimir-epsilon-vacuum.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/sec-entropic-gravity-data/index.html",
    "href": "../../../../../en/appendix-surreals/casimir-first-q-correction.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/tbl-knot-particle-dictionary-table4-data/index.html",
+   "href": "../../../../../en/appendix-standard-model/quark-top-row-from-weight-symmetry.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/tbl-notation-register-table3-data/index.html",
@@ -3997,6 +4089,10 @@
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../../docs/audits/2026-12-07-neutron-static-reading.md"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",

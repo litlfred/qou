@@ -355,11 +355,11 @@
           "heading": false
         },
         {
-          "term": "rightarrow aut",
+          "term": "rbrace end",
           "heading": false
         },
         {
-          "term": "rbrace end",
+          "term": "rightarrow aut",
           "heading": false
         }
       ],
@@ -572,12 +572,12 @@
       "heading": true
     },
     {
-      "term": "aut leq",
-      "heading": false
-    },
-    {
       "term": "algebraic varieties",
       "heading": true
+    },
+    {
+      "term": "aut leq",
+      "heading": false
     },
     {
       "term": "algebraic logic",

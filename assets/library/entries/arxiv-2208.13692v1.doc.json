@@ -592,11 +592,11 @@
           "heading": false
         },
         {
-          "term": "bring curve",
+          "term": "osculating plane",
           "heading": false
         },
         {
-          "term": "osculating plane",
+          "term": "bring curve",
           "heading": false
         },
         {
@@ -732,11 +732,11 @@
           "heading": false
         },
         {
-          "term": "bring curve",
+          "term": "operatorname fix",
           "heading": false
         },
         {
-          "term": "operatorname fix",
+          "term": "bring curve",
           "heading": false
         },
         {
@@ -868,11 +868,11 @@
           "heading": false
         },
         {
-          "term": "mathcal arrow",
+          "term": "cong mathcal",
           "heading": false
         },
         {
-          "term": "cong mathcal",
+          "term": "mathcal arrow",
           "heading": false
         },
         {
@@ -1314,15 +1314,15 @@
       "heading": false
     },
     {
-      "term": "klein curve",
-      "heading": false
-    },
-    {
       "term": "modular curve",
       "heading": false
     },
     {
       "term": "mathcal prime",
+      "heading": false
+    },
+    {
+      "term": "klein curve",
       "heading": false
     },
     {

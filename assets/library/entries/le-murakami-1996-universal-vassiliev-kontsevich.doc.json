@@ -434,10 +434,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "für mathematik",
-          "heading": false
-        },
-        {
           "term": "mathematik preprint",
           "heading": false
         },
@@ -446,11 +442,11 @@
           "heading": false
         },
         {
-          "term": "institut für",
+          "term": "max-planck institut",
           "heading": false
         },
         {
-          "term": "max-planck institut",
+          "term": "für mathematik",
           "heading": false
         },
         {
@@ -463,6 +459,10 @@
         },
         {
           "term": "harvard university",
+          "heading": false
+        },
+        {
+          "term": "leningrad math",
           "heading": false
         }
       ],

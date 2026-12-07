@@ -530,11 +530,11 @@
           "heading": false
         },
         {
-          "term": "exists pivotal",
+          "term": "morphism spaces",
           "heading": false
         },
         {
-          "term": "morphism spaces",
+          "term": "exists pivotal",
           "heading": false
         }
       ],
@@ -1129,15 +1129,15 @@
           "heading": false
         },
         {
-          "term": "mathrm ver",
-          "heading": false
-        },
-        {
           "term": "finite type",
           "heading": true
         },
         {
           "term": "overline mathop",
+          "heading": false
+        },
+        {
+          "term": "mathrm ver",
           "heading": false
         }
       ],
@@ -1382,15 +1382,15 @@
       "heading": false
     },
     {
-      "term": "ver bold",
-      "heading": false
-    },
-    {
       "term": "functor bold",
       "heading": false
     },
     {
       "term": "mathcal overline",
+      "heading": false
+    },
+    {
+      "term": "ver bold",
       "heading": false
     },
     {

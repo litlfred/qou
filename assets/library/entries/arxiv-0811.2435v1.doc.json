@@ -2619,12 +2619,12 @@
           "heading": false
         },
         {
-          "term": "ext bullet",
-          "heading": false
-        },
-        {
           "term": "orientation data",
           "heading": true
+        },
+        {
+          "term": "ext bullet",
+          "heading": false
         },
         {
           "term": "let cal",
@@ -2699,11 +2699,11 @@
           "heading": false
         },
         {
-          "term": "hat vee",
+          "term": "cal prime",
           "heading": false
         },
         {
-          "term": "cal prime",
+          "term": "hat vee",
           "heading": false
         },
         {
@@ -2715,11 +2715,11 @@
           "heading": false
         },
         {
-          "term": "hat mapsto",
+          "term": "prime cdot",
           "heading": false
         },
         {
-          "term": "prime cdot",
+          "term": "hat mapsto",
           "heading": false
         },
         {

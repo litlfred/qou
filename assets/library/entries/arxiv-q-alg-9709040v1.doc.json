@@ -1966,12 +1966,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "defg",
-          "heading": false
-        },
-        {
           "term": "deformation",
           "heading": true
+        },
+        {
+          "term": "defg",
+          "heading": false
         },
         {
           "term": "deformation functor",

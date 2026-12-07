@@ -1162,12 +1162,12 @@
       "heading": false
     },
     {
-      "term": "airy ensemble",
-      "heading": true
-    },
-    {
       "term": "bessel functions",
       "heading": false
+    },
+    {
+      "term": "airy ensemble",
+      "heading": true
     },
     {
       "term": "kernel becomes",

@@ -1105,11 +1105,11 @@
           "heading": false
         },
         {
-          "term": "cas des",
+          "term": "cas linéaire",
           "heading": false
         },
         {
-          "term": "cas linéaire",
+          "term": "cas des",
           "heading": false
         },
         {
@@ -1172,15 +1172,15 @@
           "heading": false
         },
         {
-          "term": "des systèmes",
-          "heading": false
-        },
-        {
           "term": "que pour",
           "heading": false
         },
         {
           "term": "libres d'invariants",
+          "heading": false
+        },
+        {
+          "term": "des systèmes",
           "heading": false
         }
       ],
@@ -1272,11 +1272,11 @@
           "heading": false
         },
         {
-          "term": "l'algèbre des",
+          "term": "modèle convolutif",
           "heading": false
         },
         {
-          "term": "modèle convolutif",
+          "term": "pour l'algèbre",
           "heading": false
         }
       ],
@@ -1368,12 +1368,12 @@
           "heading": false
         },
         {
-          "term": "sont des",
+          "term": "les symboles",
           "heading": false
         },
         {
-          "term": "les symboles",
-          "heading": false
+          "term": "pont",
+          "heading": true
         }
       ],
       "extract": "DES OBJETS LOCAUX INTEGRALES FORMEL1ES ET EQUATION DU PONT. 1.5.a. Invariants formels et invariants métaholomorphes, Nous construirons pas à pas, au fur et à mesure de nos besoins, tous les invariants formels discrets des obj_ets locaux ainsi que leurs invariants formels primaires. Les invariants formels secondaires ne nous retiendront guère mais nous indiquerons quand même (au §10.4) comment les construire à partir",
@@ -1523,15 +1523,15 @@
           "heading": false
         },
         {
-          "term": "des opérateurs",
-          "heading": false
-        },
-        {
           "term": "l'intégrale formelle",
           "heading": false
         },
         {
           "term": "intégrale formelle",
+          "heading": false
+        },
+        {
+          "term": "sont tous",
           "heading": false
         }
       ],
@@ -1623,11 +1623,11 @@
           "heading": false
         },
         {
-          "term": "des systèmes",
+          "term": "les polynômes",
           "heading": false
         },
         {
-          "term": "les polynômes",
+          "term": "niveau sont",
           "heading": false
         }
       ],
@@ -1723,7 +1723,7 @@
           "heading": false
         },
         {
-          "term": "système intermédiaire",
+          "term": "l'intégrale formelle",
           "heading": false
         }
       ],
@@ -1755,11 +1755,11 @@
           "heading": false
         },
         {
-          "term": "pour des",
+          "term": "les résultats",
           "heading": false
         },
         {
-          "term": "les résultats",
+          "term": "pour des",
           "heading": false
         },
         {
@@ -1767,11 +1767,11 @@
           "heading": false
         },
         {
-          "term": "tableau des",
+          "term": "qu'un système",
           "heading": false
         },
         {
-          "term": "qu'un système",
+          "term": "soient distincts",
           "heading": false
         }
       ],
@@ -1799,11 +1799,11 @@
           "heading": false
         },
         {
-          "term": "des équations",
+          "term": "les équations",
           "heading": false
         },
         {
-          "term": "les équations",
+          "term": "des équations",
           "heading": false
         },
         {
@@ -1959,11 +1959,11 @@
           "heading": false
         },
         {
-          "term": "des formules",
+          "term": "permutant les",
           "heading": false
         },
         {
-          "term": "permutant les",
+          "term": "des formules",
           "heading": false
         }
       ],
@@ -1999,11 +1999,11 @@
           "heading": false
         },
         {
-          "term": "des systèmes",
+          "term": "pour les",
           "heading": false
         },
         {
-          "term": "pour les",
+          "term": "des systèmes",
           "heading": false
         },
         {
@@ -2102,11 +2102,11 @@
           "heading": false
         },
         {
-          "term": "des équations",
+          "term": "l'intégrale formelle",
           "heading": false
         },
         {
-          "term": "l'intégrale formelle",
+          "term": "des équations",
           "heading": false
         },
         {
@@ -2122,7 +2122,7 @@
           "heading": false
         },
         {
-          "term": "des termes",
+          "term": "les modifications",
           "heading": false
         }
       ],
@@ -2166,11 +2166,11 @@
           "heading": true
         },
         {
-          "term": "des invariants",
+          "term": "l'intégrale formelle",
           "heading": false
         },
         {
-          "term": "l'intégrale formelle",
+          "term": "des invariants",
           "heading": false
         }
       ],
@@ -2218,7 +2218,7 @@
           "heading": false
         },
         {
-          "term": "avec des",
+          "term": "les mêmes",
           "heading": false
         }
       ],
@@ -2390,10 +2390,6 @@
           "heading": false
         },
         {
-          "term": "des équations",
-          "heading": false
-        },
-        {
           "term": "pour les",
           "heading": false
         },
@@ -2402,7 +2398,7 @@
           "heading": false
         },
         {
-          "term": "avec des",
+          "term": "des équations",
           "heading": false
         },
         {
@@ -2411,6 +2407,10 @@
         },
         {
           "term": "tous les",
+          "heading": false
+        },
+        {
+          "term": "avec des",
           "heading": false
         }
       ],
@@ -2458,8 +2458,8 @@
           "heading": false
         },
         {
-          "term": "des",
-          "heading": true
+          "term": "moule zêta",
+          "heading": false
         }
       ],
       "extract": "3.10.a. Equations non linéaires unilatérales du premier ordre. Considérons les équations aux différences holomorphes à l'infini (3.10. l) formellement conjuguées (*) à l'équation élémentaire (3.10. 2) (**) Jl et unilatérales • Notons comme d'habitude le réseau de résurgence, ici formé des (,J de la forme : (3.10.3) Introduisons la série (3.10.4) ainsi que des opérateurs B et de la variable 4. ou ~ P qui agissent",
@@ -2589,15 +2589,15 @@
           "heading": false
         },
         {
-          "term": "des rayons",
-          "heading": false
-        },
-        {
           "term": "d'invariants holomorphes",
           "heading": false
         },
         {
-          "term": "des champs",
+          "term": "des rayons",
+          "heading": false
+        },
+        {
+          "term": "les champs",
           "heading": false
         },
         {
@@ -2609,7 +2609,7 @@
           "heading": false
         },
         {
-          "term": "famille des",
+          "term": "d'invariants métaholomorphes",
           "heading": false
         }
       ],
@@ -2796,15 +2796,15 @@
           "heading": false
         },
         {
+          "term": "qui sont",
+          "heading": false
+        },
+        {
           "term": "lité des",
           "heading": false
         },
         {
           "term": "finie des",
-          "heading": false
-        },
-        {
-          "term": "qui sont",
           "heading": false
         }
       ],
@@ -2848,11 +2848,11 @@
           "heading": false
         },
         {
-          "term": "que des",
+          "term": "d'invariants métaholomorphes",
           "heading": false
         },
         {
-          "term": "d'invariants métaholomorphes",
+          "term": "que des",
           "heading": false
         }
       ],
@@ -2951,11 +2951,11 @@
           "heading": false
         },
         {
-          "term": "des",
+          "term": "cas",
           "heading": true
         },
         {
-          "term": "cas",
+          "term": "des",
           "heading": true
         },
         {
@@ -2991,11 +2991,11 @@
           "heading": false
         },
         {
-          "term": "sont des",
+          "term": "les blocs",
           "heading": false
         },
         {
-          "term": "les blocs",
+          "term": "sont des",
           "heading": false
         },
         {
@@ -3055,11 +3055,11 @@
           "heading": false
         },
         {
-          "term": "forme des",
+          "term": "les blocs",
           "heading": false
         },
         {
-          "term": "les blocs",
+          "term": "forme des",
           "heading": false
         }
       ],
@@ -3091,10 +3091,6 @@
           "heading": false
         },
         {
-          "term": "des formes",
-          "heading": false
-        },
-        {
           "term": "classer les",
           "heading": false
         },
@@ -3103,11 +3099,15 @@
           "heading": false
         },
         {
-          "term": "avec des",
+          "term": "des formes",
           "heading": false
         },
         {
           "term": "entre les",
+          "heading": false
+        },
+        {
+          "term": "avec des",
           "heading": false
         }
       ],
@@ -3195,15 +3195,15 @@
           "heading": false
         },
         {
-          "term": "des directeurs",
-          "heading": false
-        },
-        {
           "term": "les rayons",
           "heading": false
         },
         {
           "term": "résonance maximale",
+          "heading": false
+        },
+        {
+          "term": "des directeurs",
           "heading": false
         }
       ],
@@ -3391,11 +3391,11 @@
           "heading": false
         },
         {
-          "term": "des formules",
+          "term": "les difféos",
           "heading": false
         },
         {
-          "term": "les difféos",
+          "term": "des formules",
           "heading": false
         }
       ],
@@ -3479,15 +3479,15 @@
           "heading": false
         },
         {
-          "term": "des moules",
-          "heading": false
-        },
-        {
           "term": "d'un champ",
           "heading": false
         },
         {
           "term": "pour les",
+          "heading": false
+        },
+        {
+          "term": "des moules",
           "heading": false
         },
         {
@@ -3583,11 +3583,11 @@
           "heading": false
         },
         {
-          "term": "niveau des",
+          "term": "pour les",
           "heading": false
         },
         {
-          "term": "sont des",
+          "term": "niveau des",
           "heading": false
         }
       ],
@@ -3627,11 +3627,11 @@
           "heading": false
         },
         {
-          "term": "des rayons",
+          "term": "rayons triviaux",
           "heading": false
         },
         {
-          "term": "rayons triviaux",
+          "term": "des rayons",
           "heading": false
         },
         {
@@ -3675,11 +3675,11 @@
           "heading": false
         },
         {
-          "term": "que des",
+          "term": "petits diviseurs",
           "heading": false
         },
         {
-          "term": "petits diviseurs",
+          "term": "que des",
           "heading": false
         },
         {
@@ -3746,7 +3746,7 @@
           "heading": false
         },
         {
-          "term": "des petits",
+          "term": "première génération",
           "heading": false
         }
       ],
@@ -3885,11 +3885,11 @@
           "heading": false
         },
         {
-          "term": "des difféos",
+          "term": "les difféos",
           "heading": false
         },
         {
-          "term": "les difféos",
+          "term": "des difféos",
           "heading": false
         },
         {
@@ -4008,11 +4008,11 @@
           "heading": true
         },
         {
-          "term": "des temps",
+          "term": "temps paral",
           "heading": false
         },
         {
-          "term": "temps paral",
+          "term": "des temps",
           "heading": false
         },
         {
@@ -4048,19 +4048,19 @@
           "heading": false
         },
         {
-          "term": "avec des",
-          "heading": false
-        },
-        {
           "term": "formellement conjugué",
           "heading": false
         },
         {
-          "term": "pour des",
+          "term": "avec des",
           "heading": false
         },
         {
           "term": "niveaux atteints",
+          "heading": false
+        },
+        {
+          "term": "pour des",
           "heading": false
         },
         {
@@ -4096,11 +4096,11 @@
           "heading": false
         },
         {
-          "term": "des temps",
+          "term": "temps perturbés",
           "heading": false
         },
         {
-          "term": "temps perturbés",
+          "term": "des temps",
           "heading": false
         },
         {
@@ -4292,11 +4292,11 @@
           "heading": false
         },
         {
-          "term": "fonctions analytiques",
+          "term": "qui sont",
           "heading": false
         },
         {
-          "term": "qui sont",
+          "term": "fonctions analytiques",
           "heading": false
         },
         {
@@ -4411,11 +4411,11 @@
           "heading": false
         },
         {
-          "term": "des difféos",
+          "term": "les formules",
           "heading": false
         },
         {
-          "term": "les formules",
+          "term": "des difféos",
           "heading": false
         }
       ],
@@ -4487,12 +4487,12 @@
           "heading": false
         },
         {
-          "term": "des modules",
-          "heading": true
-        },
-        {
           "term": "dans les",
           "heading": false
+        },
+        {
+          "term": "des modules",
+          "heading": true
         },
         {
           "term": "cas unilatéral",
@@ -4587,19 +4587,19 @@
           "heading": false
         },
         {
-          "term": "classification des",
-          "heading": false
-        },
-        {
           "term": "les systèmes",
           "heading": false
         },
         {
-          "term": "analytique des",
+          "term": "classification des",
           "heading": false
         },
         {
           "term": "difféos locaux",
+          "heading": false
+        },
+        {
+          "term": "analytique des",
           "heading": false
         },
         {
@@ -4823,15 +4823,15 @@
           "heading": false
         },
         {
-          "term": "analytique des",
-          "heading": false
-        },
-        {
           "term": "dans les",
           "heading": false
         },
         {
           "term": "pour les",
+          "heading": false
+        },
+        {
+          "term": "analytique des",
           "heading": false
         },
         {

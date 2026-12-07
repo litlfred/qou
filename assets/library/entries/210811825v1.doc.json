@@ -707,15 +707,15 @@
           "heading": false
         },
         {
-          "term": "satz",
-          "heading": false
-        },
-        {
           "term": "arccosh",
           "heading": false
         },
         {
           "term": "bold",
+          "heading": false
+        },
+        {
+          "term": "tessellation",
           "heading": false
         }
       ],
@@ -799,7 +799,7 @@
           "heading": false
         },
         {
-          "term": "grad",
+          "term": "csc",
           "heading": false
         }
       ],
@@ -1406,11 +1406,11 @@
           "heading": false
         },
         {
-          "term": "felix klein",
+          "term": "shing-tung yau",
           "heading": false
         },
         {
-          "term": "shing-tung yau",
+          "term": "felix klein",
           "heading": false
         },
         {

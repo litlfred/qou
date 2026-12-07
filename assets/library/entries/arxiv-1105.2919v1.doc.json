@@ -2283,11 +2283,11 @@
           "heading": false
         },
         {
-          "term": "time-derivative",
+          "term": "ref fig",
           "heading": false
         },
         {
-          "term": "ref fig",
+          "term": "time-derivative",
           "heading": false
         },
         {
@@ -3340,11 +3340,11 @@
           "heading": false
         },
         {
-          "term": "curve plus",
+          "term": "partial waves",
           "heading": false
         },
         {
-          "term": "partial waves",
+          "term": "curve plus",
           "heading": false
         },
         {
@@ -3487,11 +3487,11 @@
       "heading": false
     },
     {
-      "term": "contact potential",
+      "term": "order n3lo",
       "heading": true
     },
     {
-      "term": "order n3lo",
+      "term": "contact potential",
       "heading": true
     },
     {

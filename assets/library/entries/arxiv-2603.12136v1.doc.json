@@ -613,11 +613,11 @@
           "heading": false
         },
         {
-          "term": "permutation symmetries",
+          "term": "equitable partition",
           "heading": false
         },
         {
-          "term": "equitable partition",
+          "term": "permutation symmetries",
           "heading": false
         }
       ],
@@ -1133,11 +1133,11 @@
           "heading": false
         },
         {
-          "term": "eos start",
+          "term": "thm milp",
           "heading": false
         },
         {
-          "term": "thm milp",
+          "term": "eos start",
           "heading": false
         },
         {
@@ -1403,11 +1403,11 @@
       "heading": false
     },
     {
-      "term": "bmatrix transpose",
+      "term": "thm milp",
       "heading": false
     },
     {
-      "term": "thm milp",
+      "term": "bmatrix transpose",
       "heading": false
     },
     {
@@ -1415,11 +1415,11 @@
       "heading": false
     },
     {
-      "term": "folding row",
+      "term": "ell coloneqq",
       "heading": false
     },
     {
-      "term": "ell coloneqq",
+      "term": "folding row",
       "heading": false
     },
     {

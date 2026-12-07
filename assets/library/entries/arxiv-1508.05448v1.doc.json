@@ -1163,12 +1163,12 @@
           "heading": true
         },
         {
-          "term": "spin glasses",
-          "heading": false
-        },
-        {
           "term": "matrix moments",
           "heading": true
+        },
+        {
+          "term": "spin glasses",
+          "heading": false
         },
         {
           "term": "overlap functions",
@@ -1562,6 +1562,10 @@
           "heading": false
         },
         {
+          "term": "beta frac",
+          "heading": false
+        },
+        {
           "term": "x-k frac",
           "heading": false
         },
@@ -1583,10 +1587,6 @@
         },
         {
           "term": "sum frac",
-          "heading": false
-        },
-        {
-          "term": "rightarrow infty",
           "heading": false
         }
       ],

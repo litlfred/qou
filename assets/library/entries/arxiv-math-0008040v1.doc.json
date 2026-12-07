@@ -157,11 +157,11 @@
           "heading": false
         },
         {
-          "term": "mathbf rightarrow",
+          "term": "expression mathbf",
           "heading": false
         },
         {
-          "term": "expression mathbf",
+          "term": "mathbf rightarrow",
           "heading": false
         },
         {
@@ -309,12 +309,12 @@
           "heading": false
         },
         {
-          "term": "chamber",
-          "heading": false
-        },
-        {
           "term": "canonical basis",
           "heading": true
+        },
+        {
+          "term": "chamber",
+          "heading": false
         },
         {
           "term": "basis elements",
@@ -397,11 +397,11 @@
           "heading": false
         },
         {
-          "term": "right delimiting",
+          "term": "root alpha",
           "heading": false
         },
         {
-          "term": "root alpha",
+          "term": "right delimiting",
           "heading": false
         },
         {

@@ -184,15 +184,15 @@
           "heading": true
         },
         {
-          "term": "ver",
-          "heading": false
-        },
-        {
           "term": "semisimplification functor",
           "heading": false
         },
         {
           "term": "homrep",
+          "heading": false
+        },
+        {
+          "term": "ver",
           "heading": false
         },
         {

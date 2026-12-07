@@ -311,16 +311,16 @@
           "heading": false
         },
         {
-          "term": "grade",
-          "heading": false
-        },
-        {
           "term": "matrix multiplication",
           "heading": false
         },
         {
           "term": "bosonic",
           "heading": true
+        },
+        {
+          "term": "quaternionic",
+          "heading": false
         }
       ],
       "extract": "-- Matrix formulation vs quaternionic one-- If the fermion mass m is generated via Higgs mechanism, ¢=m+rp*J defines the shifted Higgs field rp with vanishing vacuum expectation value. In order to construct the bosonic sector of the lagrangian, we make the following translation: *J Yukawa coupling constant is absorbed into the definition of ¢. Downloaded from https://academic.oup.com/ptp/article/90/1/219/1824731 by",

@@ -160,10 +160,6 @@
           "heading": false
         },
         {
-          "term": "continuous hermite",
-          "heading": false
-        },
-        {
           "term": "frac n-k",
           "heading": false
         },
@@ -172,11 +168,15 @@
           "heading": false
         },
         {
-          "term": "discrete hermite",
+          "term": "continuous hermite",
           "heading": false
         },
         {
           "term": "align end",
+          "heading": false
+        },
+        {
+          "term": "discrete hermite",
           "heading": false
         },
         {
@@ -216,11 +216,11 @@
           "heading": false
         },
         {
-          "term": "recurrence",
+          "term": "moments",
           "heading": false
         },
         {
-          "term": "moments",
+          "term": "recurrence",
           "heading": false
         },
         {

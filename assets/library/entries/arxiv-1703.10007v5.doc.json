@@ -802,7 +802,7 @@
           "heading": false
         },
         {
-          "term": "markov chains",
+          "term": "classical models",
           "heading": false
         }
       ],
@@ -941,11 +941,11 @@
           "heading": false
         },
         {
-          "term": "infection dies",
+          "term": "infection rate",
           "heading": false
         },
         {
-          "term": "infection rate",
+          "term": "infection dies",
           "heading": false
         },
         {
@@ -2681,11 +2681,11 @@
           "heading": false
         },
         {
-          "term": "𝜈𝜆",
+          "term": "invariant law",
           "heading": false
         },
         {
-          "term": "invariant law",
+          "term": "𝜈𝜆",
           "heading": false
         },
         {

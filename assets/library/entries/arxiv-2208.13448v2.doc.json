@@ -377,6 +377,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "difference",
+          "heading": true
+        },
+        {
           "term": "difference galois",
           "heading": false
         },
@@ -402,10 +406,6 @@
         },
         {
           "term": "phi alpha",
-          "heading": false
-        },
-        {
-          "term": "sigmaq big",
           "heading": false
         }
       ],
@@ -669,15 +669,15 @@
           "heading": false
         },
         {
-          "term": "difference galois",
-          "heading": false
-        },
-        {
           "term": "alpha frac",
           "heading": false
         },
         {
           "term": "frac phi",
+          "heading": false
+        },
+        {
+          "term": "difference galois",
           "heading": false
         }
       ],
@@ -1089,11 +1089,11 @@
       "heading": false
     },
     {
-      "term": "widetilde phi",
+      "term": "let phi",
       "heading": false
     },
     {
-      "term": "let phi",
+      "term": "widetilde phi",
       "heading": false
     },
     {

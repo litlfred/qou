@@ -209,11 +209,11 @@
           "heading": false
         },
         {
-          "term": "carleson problem",
+          "term": "hörmander calculus",
           "heading": false
         },
         {
-          "term": "hörmander calculus",
+          "term": "carleson problem",
           "heading": false
         },
         {
@@ -755,8 +755,8 @@
       "heading": false
     },
     {
-      "term": "schrödinger maximal",
-      "heading": true
+      "term": "multiplier operator",
+      "heading": false
     }
   ],
   "pageLabels": [

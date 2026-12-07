@@ -958,10 +958,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "superpolunmial hier",
-          "heading": false
-        },
-        {
           "term": "aligned psi",
           "heading": false
         },
@@ -971,6 +967,10 @@
         },
         {
           "term": "quad varrho",
+          "heading": false
+        },
+        {
+          "term": "superpolunmial hier",
           "heading": false
         },
         {
@@ -1830,7 +1830,7 @@
           "heading": false
         },
         {
-          "term": "c00r",
+          "term": "text open",
           "heading": false
         }
       ],

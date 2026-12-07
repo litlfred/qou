@@ -490,11 +490,11 @@
           "heading": false
         },
         {
-          "term": "mathsf bigr",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "mathsf bigr",
           "heading": false
         },
         {

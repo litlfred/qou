@@ -2211,11 +2211,11 @@
           "heading": false
         },
         {
-          "term": "por",
+          "term": "ideal points",
           "heading": false
         },
         {
-          "term": "ideal points",
+          "term": "por",
           "heading": false
         },
         {
@@ -2343,12 +2343,12 @@
           "heading": false
         },
         {
-          "term": "alexan der",
-          "heading": false
-        },
-        {
           "term": "alexander",
           "heading": true
+        },
+        {
+          "term": "alexan der",
+          "heading": false
         },
         {
           "term": "γ-modules",
@@ -2671,11 +2671,11 @@
           "heading": false
         },
         {
-          "term": "non trivial",
+          "term": "irreducible representation",
           "heading": false
         },
         {
-          "term": "irreducible representation",
+          "term": "non trivial",
           "heading": false
         }
       ],

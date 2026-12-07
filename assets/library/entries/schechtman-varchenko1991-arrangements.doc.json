@@ -535,7 +535,7 @@
           "heading": false
         },
         {
-          "term": "isomorph",
+          "term": "epi",
           "heading": false
         }
       ],
@@ -602,11 +602,11 @@
           "heading": false
         },
         {
-          "term": "rhe",
+          "term": "general position",
           "heading": false
         },
         {
-          "term": "general position",
+          "term": "rhe",
           "heading": false
         },
         {
@@ -1323,15 +1323,15 @@
           "heading": false
         },
         {
-          "term": "fir",
-          "heading": false
-        },
-        {
           "term": "covectors",
           "heading": false
         },
         {
           "term": "fof",
+          "heading": false
+        },
+        {
+          "term": "fir",
           "heading": false
         }
       ],
@@ -2067,10 +2067,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "sind",
-          "heading": false
-        },
-        {
           "term": "lei",
           "heading": false
         },
@@ -2084,6 +2080,10 @@
         },
         {
           "term": "sins",
+          "heading": false
+        },
+        {
+          "term": "sip",
           "heading": false
         }
       ],

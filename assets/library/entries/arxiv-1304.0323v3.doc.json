@@ -1035,6 +1035,10 @@
           "heading": false
         },
         {
+          "term": "mathbb beta",
+          "heading": false
+        },
+        {
           "term": "tens mathbb",
           "heading": false
         },
@@ -1048,10 +1052,6 @@
         },
         {
           "term": "col soplus",
-          "heading": false
-        },
-        {
-          "term": "simeq cor",
           "heading": false
         }
       ],

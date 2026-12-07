@@ -193,11 +193,11 @@
           "heading": false
         },
         {
-          "term": "ohtsuki series",
+          "term": "state sum",
           "heading": false
         },
         {
-          "term": "state sum",
+          "term": "ohtsuki series",
           "heading": false
         },
         {
@@ -513,19 +513,15 @@
       "heading": false
     },
     {
-      "term": "rational coeﬃcients",
-      "heading": false
-    },
-    {
       "term": "some computations",
       "heading": false
     },
     {
-      "term": "surgery around",
+      "term": "rational coeﬃcients",
       "heading": false
     },
     {
-      "term": "rational tangles",
+      "term": "surgery around",
       "heading": false
     },
     {
@@ -534,6 +530,10 @@
     },
     {
       "term": "manifold invariants",
+      "heading": false
+    },
+    {
+      "term": "rational tangles",
       "heading": false
     }
   ],

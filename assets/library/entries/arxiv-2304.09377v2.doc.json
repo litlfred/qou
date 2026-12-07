@@ -1194,7 +1194,7 @@
           "heading": false
         },
         {
-          "term": "den",
+          "term": "factorization",
           "heading": false
         }
       ],
@@ -1413,23 +1413,23 @@
           "heading": false
         },
         {
-          "term": "rational numbers",
-          "heading": false
-        },
-        {
           "term": "cocycles",
           "heading": true
+        },
+        {
+          "term": "rational numbers",
+          "heading": false
         },
         {
           "term": "num",
           "heading": false
         },
         {
-          "term": "den",
+          "term": "quantum dilogarithm",
           "heading": false
         },
         {
-          "term": "quantum dilogarithm",
+          "term": "rational points",
           "heading": false
         }
       ],

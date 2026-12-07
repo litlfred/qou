@@ -893,10 +893,6 @@
           "heading": false
         },
         {
-          "term": "die reihe",
-          "heading": false
-        },
-        {
           "term": "peking university",
           "heading": false
         },
@@ -906,6 +902,10 @@
         },
         {
           "term": "δij",
+          "heading": false
+        },
+        {
+          "term": "stokes matrices",
           "heading": false
         }
       ],
@@ -963,11 +963,11 @@
       "heading": false
     },
     {
-      "term": "equation hat",
+      "term": "diag left",
       "heading": false
     },
     {
-      "term": "diag left",
+      "term": "equation neq",
       "heading": false
     }
   ],

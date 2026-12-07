@@ -268,10 +268,6 @@
           "heading": false
         },
         {
-          "term": "etique des",
-          "heading": false
-        },
-        {
           "term": "est une",
           "heading": false
         },
@@ -281,6 +277,10 @@
         },
         {
           "term": "cas diﬀ",
+          "heading": false
+        },
+        {
+          "term": "hyperg eom",
           "heading": false
         }
       ],
@@ -320,15 +320,15 @@
           "heading": false
         },
         {
-          "term": "des constantes",
-          "heading": false
-        },
-        {
           "term": "q-diﬀ erences",
           "heading": false
         },
         {
-          "term": "des coeﬃcients",
+          "term": "des constantes",
+          "heading": false
+        },
+        {
+          "term": "comme dans",
           "heading": false
         }
       ],
@@ -423,10 +423,6 @@
           "heading": false
         },
         {
-          "term": "etrie des",
-          "heading": false
-        },
-        {
           "term": "eom etrie",
           "heading": false
         },
@@ -440,6 +436,10 @@
         },
         {
           "term": "solution canonique",
+          "heading": false
+        },
+        {
+          "term": "eme",
           "heading": false
         }
       ],
@@ -459,11 +459,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "une des",
+          "term": "repr esentation",
           "heading": false
         },
         {
-          "term": "repr esentation",
+          "term": "une des",
           "heading": false
         },
         {
@@ -483,11 +483,11 @@
           "heading": false
         },
         {
-          "term": "des matrices",
+          "term": "eom etrique",
           "heading": false
         },
         {
-          "term": "eom etrique",
+          "term": "des matrices",
           "heading": false
         }
       ],
@@ -647,11 +647,11 @@
           "heading": false
         },
         {
-          "term": "des constantes",
+          "term": "q-gevrey ordre",
           "heading": false
         },
         {
-          "term": "q-gevrey ordre",
+          "term": "des constantes",
           "heading": false
         },
         {
@@ -755,7 +755,7 @@
           "heading": false
         },
         {
-          "term": "eorie des",
+          "term": "une norme",
           "heading": false
         }
       ],
@@ -833,11 +833,11 @@
       "heading": false
     },
     {
-      "term": "une des",
+      "term": "que les",
       "heading": false
     },
     {
-      "term": "que les",
+      "term": "une des",
       "heading": false
     },
     {

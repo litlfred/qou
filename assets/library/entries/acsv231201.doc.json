@@ -1727,7 +1727,7 @@
           "heading": false
         },
         {
-          "term": "oder paths",
+          "term": "generating func",
           "heading": false
         }
       ],
@@ -1931,11 +1931,11 @@
           "heading": false
         },
         {
-          "term": "rational functions",
+          "term": "nonempty collection",
           "heading": false
         },
         {
-          "term": "nonempty collection",
+          "term": "rational functions",
           "heading": false
         },
         {
@@ -2962,11 +2962,11 @@
           "heading": false
         },
         {
-          "term": "delannoy generating",
+          "term": "critical values",
           "heading": false
         },
         {
-          "term": "critical values",
+          "term": "delannoy generating",
           "heading": false
         }
       ],
@@ -4522,11 +4522,11 @@
           "heading": false
         },
         {
-          "term": "riordan arrays",
+          "term": "probability generating",
           "heading": false
         },
         {
-          "term": "probability generating",
+          "term": "riordan arrays",
           "heading": false
         },
         {
@@ -5054,7 +5054,7 @@
           "heading": false
         },
         {
-          "term": "dxn",
+          "term": "boundary operator",
           "heading": false
         }
       ],
@@ -5913,11 +5913,11 @@
       "heading": false
     },
     {
-      "term": "morse function",
+      "term": "minimal critical",
       "heading": false
     },
     {
-      "term": "minimal critical",
+      "term": "morse function",
       "heading": false
     },
     {

@@ -636,7 +636,7 @@
           "heading": false
         },
         {
-          "term": "cylinder twist",
+          "term": "symmetric pairs",
           "heading": false
         }
       ],
@@ -1143,11 +1143,11 @@
           "heading": false
         },
         {
-          "term": "coideal subalgebra",
+          "term": "right a-module",
           "heading": false
         },
         {
-          "term": "right a-module",
+          "term": "coideal subalgebra",
           "heading": false
         },
         {

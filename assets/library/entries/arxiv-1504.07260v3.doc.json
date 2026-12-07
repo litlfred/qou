@@ -745,11 +745,11 @@
           "heading": true
         },
         {
-          "term": "mathbb hat",
+          "term": "text het",
           "heading": false
         },
         {
-          "term": "text het",
+          "term": "mathbb hat",
           "heading": false
         },
         {
@@ -1161,11 +1161,11 @@
           "heading": false
         },
         {
-          "term": "hat invariant",
+          "term": "iia picture",
           "heading": false
         },
         {
-          "term": "iia picture",
+          "term": "hat invariant",
           "heading": false
         },
         {
@@ -1385,11 +1385,11 @@
           "heading": false
         },
         {
-          "term": "hat mathop",
+          "term": "text chl",
           "heading": false
         },
         {
-          "term": "text chl",
+          "term": "hat mathop",
           "heading": false
         },
         {

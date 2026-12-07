@@ -718,11 +718,11 @@
           "heading": true
         },
         {
-          "term": "braided symmetries",
+          "term": "rigid tensor",
           "heading": false
         },
         {
-          "term": "rigid tensor",
+          "term": "braided symmetries",
           "heading": false
         }
       ],
@@ -1146,11 +1146,11 @@
           "heading": false
         },
         {
-          "term": "contragredient repre",
+          "term": "unitary weak",
           "heading": false
         },
         {
-          "term": "unitary weak",
+          "term": "contragredient repre",
           "heading": false
         },
         {

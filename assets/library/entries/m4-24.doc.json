@@ -1633,11 +1633,11 @@
           "heading": false
         },
         {
-          "term": "milnor",
+          "term": "finite type",
           "heading": false
         },
         {
-          "term": "finite type",
+          "term": "milnor",
           "heading": false
         },
         {
@@ -1939,11 +1939,11 @@
           "heading": false
         },
         {
-          "term": "mir",
+          "term": "seifert matrices",
           "heading": false
         },
         {
-          "term": "seifert matrices",
+          "term": "mir",
           "heading": false
         },
         {
@@ -2296,7 +2296,7 @@
           "heading": false
         },
         {
-          "term": "problem",
+          "term": "calculate",
           "heading": false
         }
       ],
@@ -2972,11 +2972,11 @@
           "heading": false
         },
         {
-          "term": "rational presentations",
+          "term": "kontsevich invariant",
           "heading": false
         },
         {
-          "term": "kontsevich invariant",
+          "term": "rational presentations",
           "heading": false
         },
         {
@@ -2988,7 +2988,7 @@
           "heading": false
         },
         {
-          "term": "kricker",
+          "term": "vector fields",
           "heading": false
         }
       ],
@@ -3951,11 +3951,11 @@
           "heading": false
         },
         {
-          "term": "count",
+          "term": "finite group",
           "heading": false
         },
         {
-          "term": "finite group",
+          "term": "count",
           "heading": false
         },
         {
@@ -5243,7 +5243,7 @@
           "heading": false
         },
         {
-          "term": "baseilhac",
+          "term": "quantum hyperbolic",
           "heading": false
         }
       ],
@@ -5804,11 +5804,11 @@
           "heading": false
         },
         {
-          "term": "problem",
+          "term": "genus",
           "heading": false
         },
         {
-          "term": "genus",
+          "term": "problem",
           "heading": false
         },
         {
@@ -6658,11 +6658,11 @@
           "heading": false
         },
         {
-          "term": "acw",
+          "term": "homology sphere",
           "heading": false
         },
         {
-          "term": "homology sphere",
+          "term": "acw",
           "heading": false
         },
         {
@@ -9011,11 +9011,11 @@
           "heading": false
         },
         {
-          "term": "math",
+          "term": "ramifications",
           "heading": false
         },
         {
-          "term": "ramifications",
+          "term": "math",
           "heading": false
         }
       ],

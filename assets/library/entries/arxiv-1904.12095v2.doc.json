@@ -339,15 +339,15 @@
           "heading": false
         },
         {
+          "term": "loop gamma",
+          "heading": false
+        },
+        {
           "term": "edge-loop gamma",
           "heading": false
         },
         {
           "term": "setminus bigcup",
-          "heading": false
-        },
-        {
-          "term": "cocycle assigns",
           "heading": false
         }
       ],

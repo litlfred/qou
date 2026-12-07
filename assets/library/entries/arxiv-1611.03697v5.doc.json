@@ -1723,10 +1723,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "null",
-          "heading": true
-        },
-        {
           "term": "psi gamma",
           "heading": false
         },
@@ -1737,6 +1733,10 @@
         {
           "term": "gamma colon",
           "heading": false
+        },
+        {
+          "term": "null",
+          "heading": true
         },
         {
           "term": "doubled bps",
@@ -1935,11 +1935,11 @@
           "heading": false
         },
         {
-          "term": "ihr",
+          "term": "active classes",
           "heading": false
         },
         {
-          "term": "active classes",
+          "term": "ihr",
           "heading": false
         },
         {
@@ -1979,10 +1979,6 @@
           "heading": false
         },
         {
-          "term": "ihr",
-          "heading": false
-        },
-        {
           "term": "τ-function",
           "heading": false
         },
@@ -1991,11 +1987,15 @@
           "heading": false
         },
         {
-          "term": "b2g",
+          "term": "ihr",
           "heading": false
         },
         {
           "term": "asymptotic expansion",
+          "heading": false
+        },
+        {
+          "term": "b2g",
           "heading": false
         },
         {

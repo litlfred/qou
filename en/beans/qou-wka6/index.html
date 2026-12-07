@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-wka6",
   "dcterms:title": "DP-7 Chen iterated sums and GRT exponential over R",
   "schema:additionalType": "feature",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T14:24:43Z",
-  "dcterms:modified": "2026-12-01T22:32:55Z",
+  "dcterms:modified": "2026-12-07T04:25:47Z",
   "dcterms:isPartOf": {
     "@id": "../qou-ifwe/",
     "dcterms:identifier": "qou-ifwe",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wka6--dp-7-chen-iterated-sums-and-grt-exponential-over-r.md"
   },
-  "dcterms:description": "LiftingDescent/ChenMultiplicativeIntegralBridge (wordProd x w / |w|!; the word-product part is algebraic), BraidsAndKnots/RationalAssociator/GRTFlow and ExpHalfTrunc (Exp(y) = Σ L_y^k(1)/k!). Noncommutative: needs divided powers in a completed free or shuffle algebra; MathlibExt/MagnusChenAndAssociatorConjugation already has a division-free Magnus. Coordinate with qou-3fdg.\n\n\n- **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-parented from retired milestone `qou-b86f` onto unified milestone **`qou-ifwe`**.\n\n\n- **2026-12-03T13:23Z (session_0151ZZJy1AVkFZ7kVUxgipSw), triage, no code:** the commutative Hurwitz construction (MathlibExt/HurwitzExpLog.lean, qou-w8fg) does not cover this: Chen's wordProd x w/|w|! and Exp(y) = Σ L_y^k(1)/k! are noncommutative. The natural home is the shuffle algebra over R, where a letter's divided powers are a^{[n]} = aⁿ (the word) since a^{⧢n} = n!·aⁿ, and the Chen series is group-like for the deconcatenation coproduct with no 1/n!. Plan: shuffle-algebra divided powers + group-likeness over R, coordinated with qou-3fdg. Research-sized; not started."
+  "dcterms:description": "LiftingDescent/ChenMultiplicativeIntegralBridge (wordProd x w / |w|!; the word-product part is algebraic), BraidsAndKnots/RationalAssociator/GRTFlow and ExpHalfTrunc (Exp(y) = Σ L_y^k(1)/k!). Noncommutative: needs divided powers in a completed free or shuffle algebra; MathlibExt/MagnusChenAndAssociatorConjugation already has a division-free Magnus. Coordinate with qou-3fdg.\n\n\n- **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-parented from retired milestone `qou-b86f` onto unified milestone **`qou-ifwe`**.\n\n\n- **2026-12-03T13:23Z (session_0151ZZJy1AVkFZ7kVUxgipSw), triage, no code:** the commutative Hurwitz construction (MathlibExt/HurwitzExpLog.lean, qou-w8fg) does not cover this: Chen's wordProd x w/|w|! and Exp(y) = Σ L_y^k(1)/k! are noncommutative. The natural home is the shuffle algebra over R, where a letter's divided powers are a^{[n]} = aⁿ (the word) since a^{⧢n} = n!·aⁿ, and the Chen series is group-like for the deconcatenation coproduct with no 1/n!. Plan: shuffle-algebra divided powers + group-likeness over R, coordinated with qou-3fdg. Research-sized; not started.\n\n- **2026-12-07 (session_01Qmmkt7b4Fs8C9ztoj6BeGR):** Chen part done in PR #12754 (issue #12753): ChenDividedPowerSignature.lean, DP group-likeness + concatenation over CommRing via Hurwitz lift C(S w)·γ_|w|. GRT exponential (ExpHalfTrunc/GRTFlow) next.\n\n- **2026-12-07 (session_01Qmmkt7b4Fs8C9ztoj6BeGR), GRT triage:** GRTFlow/ExpHalfTrunc are not a mechanical restatement. The rational associator has genuine denominators (phiPoly (1/24)), the doubling lemma evaluates at x ∈ ℚ and inverts 2^j − 2, and Exp(y) = Σ L_y^k(1)/k! is integral only if L_y has divided powers on the free algebra, which is a research question. The division-free form k!·e_k = L_y^k(1) is already factorial_smul_expTerm. Owner card posted: keep over ℚ, or attempt the integral DP form."
 }
 </script>
 <style>
@@ -1184,14 +1184,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-wka6</span>
     <span class="bb-pill is-type is-feature">feature</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-in-progress">in progress</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>DP-7 Chen iterated sums and GRT exponential over R</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-11-29T14:24:43Z">2026-11-29 14:24 UTC</time></span>
-      <span>Updated <time datetime="2026-12-01T22:32:55Z">2026-12-01 22:32 UTC</time></span>
+      <span>Updated <time datetime="2026-12-07T04:25:47Z">2026-12-07 04:25 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wka6--dp-7-chen-iterated-sums-and-grt-exponential-over-r.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wka6--dp-7-chen-iterated-sums-and-grt-exponential-over-r.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1201,12 +1201,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-wka6</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-ifwe/">Constructive, analytic &amp; divided-power stratification — isolate choice, Zorn, EM &amp; noncomputable/analytic defs and move R/Q statements to CommRing R</a> <a href="../qou-ifwe/"><code>qou-ifwe</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-29T14:24:43Z">2026-11-29 14:24 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-01T22:32:55Z">2026-12-01 22:32 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-07T04:25:47Z">2026-12-07 04:25 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1222,13 +1222,21 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>LiftingDescent/ChenMultiplicativeIntegralBridge (wordProd x w / |w|!; the word-product part is algebraic), BraidsAndKnots/RationalAssociator/GRTFlow and ExpHalfTrunc (Exp(y) = Σ L_y^k(1)/k!). Noncommutative: needs divided powers in a completed free or shuffle algebra; MathlibExt/MagnusChenAndAssociatorConjugation already has a division-free Magnus. Coordinate with <a href="../qou-3fdg/">qou-3fdg</a>.</p>
 <ul>
-<li><strong>2026-12-01 (<code>17:07 EST</code> Owner Milestone Consolidation):</strong> Re-parented from retired milestone <a href="../qou-b86f/"><code>qou-b86f</code></a> onto unified milestone <strong><a href="../qou-ifwe/"><code>qou-ifwe</code></a></strong>.</li>
+<li>
+<p><strong>2026-12-01 (<code>17:07 EST</code> Owner Milestone Consolidation):</strong> Re-parented from retired milestone <a href="../qou-b86f/"><code>qou-b86f</code></a> onto unified milestone <strong><a href="../qou-ifwe/"><code>qou-ifwe</code></a></strong>.</p>
+</li>
+<li>
+<p><strong>2026-12-03T13:23Z (session_0151ZZJy1AVkFZ7kVUxgipSw), triage, no code:</strong> the commutative Hurwitz construction (MathlibExt/HurwitzExpLog.lean, <a href="../qou-w8fg/">qou-w8fg</a>) does not cover this: Chen's wordProd x w/|w|! and Exp(y) = Σ L_y^k(1)/k! are noncommutative. The natural home is the shuffle algebra over R, where a letter's divided powers are a^{[n]} = aⁿ (the word) since a^{⧢n} = n!·aⁿ, and the Chen series is group-like for the deconcatenation coproduct with no 1/n!. Plan: shuffle-algebra divided powers + group-likeness over R, coordinated with <a href="../qou-3fdg/">qou-3fdg</a>. Research-sized; not started.</p>
+</li>
+<li>
+<p><strong>2026-12-07 (session_01Qmmkt7b4Fs8C9ztoj6BeGR):</strong> Chen part done in <a href="https://github.com/litlfred/qou/pull/12754">PR #12754</a> (<a href="https://github.com/litlfred/qou/issues/12753">issue #12753</a>): ChenDividedPowerSignature.lean, DP group-likeness + concatenation over CommRing via Hurwitz lift C(S w)·γ_|w|. GRT exponential (ExpHalfTrunc/GRTFlow) next.</p>
+</li>
+<li>
+<p><strong>2026-12-07 (session_01Qmmkt7b4Fs8C9ztoj6BeGR), GRT triage:</strong> GRTFlow/ExpHalfTrunc are not a mechanical restatement. The rational associator has genuine denominators (phiPoly (1/24)), the doubling lemma evaluates at x ∈ ℚ and inverts 2^j − 2, and Exp(y) = Σ L_y^k(1)/k! is integral only if L_y has divided powers on the free algebra, which is a research question. The division-free form k!·e_k = L_y^k(1) is already factorial_smul_expTerm. Owner card posted: keep over ℚ, or attempt the integral DP form.</p>
+</li>
 </ul>
 
-<div class="bb-logs"><h2 class="fa-workplan-panel-title">Progress &amp; handover log (1)</h2><ul class="bb-log-list"><li class="bb-log-item"><ul>
-<li><strong>2026-12-03T13:23Z (session_0151ZZJy1AVkFZ7kVUxgipSw), triage, no code:</strong> the commutative Hurwitz construction (MathlibExt/HurwitzExpLog.lean, <a href="../qou-w8fg/">qou-w8fg</a>) does not cover this: Chen's wordProd x w/|w|! and Exp(y) = Σ L_y^k(1)/k! are noncommutative. The natural home is the shuffle algebra over R, where a letter's divided powers are a^{[n]} = aⁿ (the word) since a^{⧢n} = n!·aⁿ, and the Chen series is group-like for the deconcatenation coproduct with no 1/n!. Plan: shuffle-algebra divided powers + group-likeness over R, coordinated with <a href="../qou-3fdg/">qou-3fdg</a>. Research-sized; not started.</li>
-</ul>
-</li></ul></div>
+
 </section>
 </div>
 </main>

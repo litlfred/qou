@@ -2756,11 +2756,11 @@
           "heading": false
         },
         {
-          "term": "evaluations",
+          "term": "minimum number",
           "heading": false
         },
         {
-          "term": "minimum number",
+          "term": "evaluations",
           "heading": false
         },
         {
@@ -3016,8 +3016,8 @@
           "heading": false
         },
         {
-          "term": "numerical schemes",
-          "heading": false
+          "term": "numerical",
+          "heading": true
         },
         {
           "term": "transition probabilities",

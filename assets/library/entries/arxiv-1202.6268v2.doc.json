@@ -680,11 +680,11 @@
           "heading": false
         },
         {
-          "term": "gar",
+          "term": "formal power",
           "heading": false
         },
         {
-          "term": "formal power",
+          "term": "gar",
           "heading": false
         }
       ],
@@ -1000,11 +1000,11 @@
           "heading": false
         },
         {
-          "term": "indep",
+          "term": "tau mathcal",
           "heading": false
         },
         {
-          "term": "tau mathcal",
+          "term": "indep",
           "heading": false
         },
         {
@@ -2003,12 +2003,12 @@
           "heading": false
         },
         {
-          "term": "hbar big",
-          "heading": false
-        },
-        {
           "term": "state integral",
           "heading": true
+        },
+        {
+          "term": "hbar big",
+          "heading": false
         },
         {
           "term": "frac hbar",
@@ -2379,11 +2379,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "shape parameters",
+          "term": "character variety",
           "heading": true
         },
         {
-          "term": "character variety",
+          "term": "shape parameters",
           "heading": true
         },
         {

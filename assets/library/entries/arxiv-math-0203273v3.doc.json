@@ -2551,8 +2551,8 @@
           "heading": false
         },
         {
-          "term": "des",
-          "heading": true
+          "term": "une equivalence",
+          "heading": false
         }
       ],
       "extract": "pos´e de caract´eristique nulle), pour un K-groupe afﬁne G et une extension L/K, il y a lieu de distinguer entre les L-groupes afﬁnes pRed(G×K L) et pRed(G)×K L. Par la propri´et´e universelle de pRed, on a toujours un morphisme naturel (19.4) pRed(G ×K L) →pRed(G) ×K L. Nous verrons ci-dessous que ce morphisme n’est pas un isomorphisme en g´en´eral. Par contre : 19.6.1. Th´eor`eme. Si L/K est ﬁnie, (19.4) est un",
@@ -2871,15 +2871,15 @@
           "heading": false
         },
         {
-          "term": "des repr",
-          "heading": false
-        },
-        {
           "term": "repr esentations",
           "heading": false
         },
         {
           "term": "bruno kahn",
+          "heading": false
+        },
+        {
+          "term": "des repr",
           "heading": false
         },
         {

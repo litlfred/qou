@@ -2300,11 +2300,11 @@
           "heading": false
         },
         {
-          "term": "egorie des",
+          "term": "kazhdan-lusztig polynomials",
           "heading": false
         },
         {
-          "term": "kazhdan-lusztig polynomials",
+          "term": "cat egorie",
           "heading": false
         }
       ],
@@ -2369,15 +2369,15 @@
       "heading": false
     },
     {
-      "term": "bimodules mathcal",
-      "heading": false
-    },
-    {
       "term": "group mathrm",
       "heading": false
     },
     {
-      "term": "underbrace srs",
+      "term": "bimodules mathcal",
+      "heading": false
+    },
+    {
+      "term": "graded bimodules",
       "heading": false
     }
   ],

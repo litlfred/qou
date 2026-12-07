@@ -264,8 +264,8 @@
           "heading": false
         },
         {
-          "term": "trans-series",
-          "heading": true
+          "term": "dots vert",
+          "heading": false
         }
       ],
       "extract": "Based on the previous results [@Bajnok2024; @Bajnok20251], concrete examples and many consistency checks we conjecture that the strong coupling expansion (valid for $g>0$) has the trans-series structure $$\\begin{aligned} {\\cal D}(g)=A & e^{4\\pi g\\sum_{i}(x_{i}-y_{i})}g^{\\frac{\\beta^{2}+2\\ell\\beta}{2}}\\times\\\\ & \\quad\\sum_{\\{\\delta_{i}=0,1\\}}e^{-8\\pi g\\sum_{i}\\delta_{i}x_{i}}S^{\\{\\delta_{i}\\}}{\\cal",

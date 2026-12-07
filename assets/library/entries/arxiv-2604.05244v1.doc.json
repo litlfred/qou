@@ -565,11 +565,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dagger beta",
+          "term": "alpha beta",
           "heading": false
         },
         {
-          "term": "alpha beta",
+          "term": "dagger beta",
           "heading": false
         },
         {
@@ -1201,12 +1201,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "crossover",
-          "heading": true
-        },
-        {
           "term": "mathop mathrm",
           "heading": false
+        },
+        {
+          "term": "crossover",
+          "heading": true
         },
         {
           "term": "airy kernel",

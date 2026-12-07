@@ -1478,11 +1478,11 @@
           "heading": false
         },
         {
-          "term": "dualizing complexes",
+          "term": "triangulated functors",
           "heading": false
         },
         {
-          "term": "triangulated functors",
+          "term": "dualizing complexes",
           "heading": false
         },
         {
@@ -1712,7 +1712,7 @@
           "heading": false
         },
         {
-          "term": "derived bifunctors",
+          "term": "triangulated categories",
           "heading": false
         }
       ],
@@ -3241,15 +3241,15 @@
           "heading": false
         },
         {
-          "term": "functor und",
-          "heading": false
-        },
-        {
           "term": "graded functors",
           "heading": false
         },
         {
           "term": "dta",
+          "heading": false
+        },
+        {
+          "term": "functor und",
           "heading": false
         }
       ],
@@ -5636,12 +5636,12 @@
           "heading": false
         },
         {
-          "term": "den bergh",
-          "heading": true
-        },
-        {
           "term": "étale functoriality",
           "heading": false
+        },
+        {
+          "term": "den bergh",
+          "heading": true
         },
         {
           "term": "derived bifunctor",
@@ -6692,11 +6692,11 @@
           "heading": false
         },
         {
-          "term": "quasi-inverse adcm",
+          "term": "isomorphism adcm",
           "heading": false
         },
         {
-          "term": "isomorphism adcm",
+          "term": "quasi-inverse adcm",
           "heading": false
         },
         {
@@ -7088,15 +7088,15 @@
           "heading": false
         },
         {
-          "term": "den bergh",
-          "heading": false
-        },
-        {
           "term": "géometrie algébrique",
           "heading": false
         },
         {
           "term": "derived hochschild",
+          "heading": false
+        },
+        {
+          "term": "london math",
           "heading": false
         }
       ],

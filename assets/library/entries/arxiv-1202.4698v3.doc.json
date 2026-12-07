@@ -499,12 +499,12 @@
           "heading": false
         },
         {
-          "term": "tilde",
-          "heading": false
-        },
-        {
           "term": "representations",
           "heading": true
+        },
+        {
+          "term": "tilde",
+          "heading": false
         },
         {
           "term": "noncompact quantum",
@@ -635,11 +635,11 @@
           "heading": false
         },
         {
-          "term": "int textup",
+          "term": "symbols big",
           "heading": false
         },
         {
-          "term": "symbols big",
+          "term": "int textup",
           "heading": false
         },
         {
@@ -1684,11 +1684,11 @@
           "heading": false
         },
         {
-          "term": "liouville theory",
+          "term": "quantum teichm",
           "heading": false
         },
         {
-          "term": "quantum teichm",
+          "term": "liouville theory",
           "heading": false
         },
         {

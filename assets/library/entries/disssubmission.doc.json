@@ -861,11 +861,15 @@
           "heading": false
         },
         {
-          "term": "mit einer",
+          "term": "studium dieser",
           "heading": false
         },
         {
           "term": "tannakian categories",
+          "heading": false
+        },
+        {
+          "term": "mit einer",
           "heading": false
         },
         {
@@ -874,10 +878,6 @@
         },
         {
           "term": "tannaka groups",
-          "heading": false
-        },
-        {
-          "term": "generic vanishing",
           "heading": false
         }
       ],
@@ -2484,15 +2484,15 @@
           "heading": false
         },
         {
-          "term": "intersection form",
-          "heading": false
-        },
-        {
           "term": "intersection pairing",
           "heading": false
         },
         {
           "term": "symmetric bilinear",
+          "heading": false
+        },
+        {
+          "term": "degy",
           "heading": false
         }
       ],
@@ -2852,12 +2852,12 @@
           "heading": false
         },
         {
-          "term": "brill-noether sheaves",
-          "heading": false
-        },
-        {
           "term": "symmetric product",
           "heading": true
+        },
+        {
+          "term": "brill-noether sheaves",
+          "heading": false
         },
         {
           "term": "let h2c",

@@ -909,11 +909,11 @@
           "heading": false
         },
         {
-          "term": "µ-map",
+          "term": "moduli space",
           "heading": false
         },
         {
-          "term": "moduli space",
+          "term": "µ-map",
           "heading": false
         },
         {
@@ -965,7 +965,7 @@
           "heading": false
         },
         {
-          "term": "closed curve",
+          "term": "relative quadric",
           "heading": false
         }
       ],
@@ -1907,12 +1907,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "pentagram spheres",
-          "heading": false
-        },
-        {
           "term": "exterior algebra",
           "heading": true
+        },
+        {
+          "term": "pentagram spheres",
+          "heading": false
         },
         {
           "term": "floer cohomology",

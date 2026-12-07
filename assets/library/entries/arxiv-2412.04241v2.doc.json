@@ -1870,11 +1870,11 @@
           "heading": false
         },
         {
-          "term": "pir",
+          "term": "jxk",
           "heading": false
         },
         {
-          "term": "jxk",
+          "term": "pir",
           "heading": false
         },
         {
@@ -2038,15 +2038,15 @@
           "heading": false
         },
         {
-          "term": "amnon besser",
-          "heading": false
-        },
-        {
           "term": "theory phys",
           "heading": false
         },
         {
           "term": "compositio math",
+          "heading": false
+        },
+        {
+          "term": "amnon besser",
           "heading": false
         },
         {
@@ -2121,12 +2121,12 @@
       "heading": true
     },
     {
-      "term": "p-completed habiro",
-      "heading": true
-    },
-    {
       "term": "series eqref",
       "heading": false
+    },
+    {
+      "term": "p-completed habiro",
+      "heading": true
     },
     {
       "term": "admissible series",

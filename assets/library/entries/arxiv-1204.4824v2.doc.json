@@ -1330,15 +1330,15 @@
           "heading": false
         },
         {
-          "term": "wall dies",
-          "heading": false
-        },
-        {
           "term": "joint supports",
           "heading": false
         },
         {
           "term": "tilde runs",
+          "heading": false
+        },
+        {
+          "term": "wall dies",
           "heading": false
         },
         {
@@ -1534,7 +1534,7 @@
           "heading": false
         },
         {
-          "term": "across branch",
+          "term": "monodromy invariance",
           "heading": false
         }
       ],
@@ -2613,11 +2613,11 @@
           "heading": false
         },
         {
-          "term": "hat",
+          "term": "extra structure",
           "heading": false
         },
         {
-          "term": "extra structure",
+          "term": "hat",
           "heading": false
         },
         {

@@ -1181,8 +1181,8 @@
           "heading": false
         },
         {
-          "term": "ads",
-          "heading": true
+          "term": "frac alpha",
+          "heading": false
         }
       ],
       "extract": "Recall the $AdS_d$ Schwarzschild geometry $$\\label{AdSsch} ds^2=-f(r)dt^2+\\frac{dr^2}{f(r)}+r^2d\\Omega_{d-2}^2,$$ with $$f(r)=1+\\left(\\frac{r}{R}\\right)^2-\\frac{\\alpha}{r^{d-3}}.$$ A scalar field on this background feels an effective potential. In particular if we look for solutions of the Klein-Gordon equation of the form $$\\phi\\equiv r^{-\\frac{d-2}{2}}e^{-i\\omega t}Y_{\\ell}(\\Omega_{d-2})\\Psi_{\\omega \\ell}(r),$$ it",

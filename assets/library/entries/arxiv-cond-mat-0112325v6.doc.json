@@ -283,6 +283,10 @@
           "heading": false
         },
         {
+          "term": "helical vortex",
+          "heading": false
+        },
+        {
           "term": "abrikosov vortex",
           "heading": false
         },
@@ -296,10 +300,6 @@
         },
         {
           "term": "rho dfrac",
-          "heading": false
-        },
-        {
-          "term": "dfrac dot",
           "heading": false
         }
       ],

@@ -1399,15 +1399,15 @@
           "heading": false
         },
         {
-          "term": "abelian von",
-          "heading": false
-        },
-        {
           "term": "spectral projections",
           "heading": false
         },
         {
           "term": "strong closure",
+          "heading": false
+        },
+        {
+          "term": "abelian von",
           "heading": false
         },
         {
@@ -2155,11 +2155,11 @@
           "heading": true
         },
         {
-          "term": "von neumann",
+          "term": "free ergodic",
           "heading": false
         },
         {
-          "term": "free ergodic",
+          "term": "von neumann",
           "heading": false
         },
         {
@@ -2263,12 +2263,12 @@
           "heading": false
         },
         {
-          "term": "von neumann",
-          "heading": false
-        },
-        {
           "term": "wrinkle",
           "heading": true
+        },
+        {
+          "term": "von neumann",
+          "heading": false
         },
         {
           "term": "ugh",
@@ -2789,11 +2789,11 @@
           "heading": false
         },
         {
-          "term": "von neumann",
+          "term": "eij",
           "heading": false
         },
         {
-          "term": "eij",
+          "term": "von neumann",
           "heading": false
         },
         {
@@ -3842,6 +3842,10 @@
       "heading": false
     },
     {
+      "term": "neumann subalgebra",
+      "heading": false
+    },
+    {
       "term": "dimensional von",
       "heading": true
     },
@@ -3854,7 +3858,7 @@
       "heading": false
     },
     {
-      "term": "neumann subalgebra",
+      "term": "simple exercise",
       "heading": false
     },
     {
@@ -3862,11 +3866,7 @@
       "heading": false
     },
     {
-      "term": "von neu",
-      "heading": false
-    },
-    {
-      "term": "simple exercise",
+      "term": "neumann density",
       "heading": false
     }
   ],

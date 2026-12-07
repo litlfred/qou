@@ -3416,7 +3416,7 @@
           "heading": false
         },
         {
-          "term": "clebsch gordan",
+          "term": "eisenstein classes",
           "heading": false
         }
       ],
@@ -4942,11 +4942,11 @@
           "heading": false
         },
         {
-          "term": "ayd",
+          "term": "q-adic expansion",
           "heading": false
         },
         {
-          "term": "q-adic expansion",
+          "term": "ayd",
           "heading": false
         },
         {
@@ -5554,15 +5554,15 @@
           "heading": false
         },
         {
-          "term": "weil rigide",
-          "heading": false
-        },
-        {
           "term": "une catégorie",
           "heading": false
         },
         {
           "term": "spectre est",
+          "heading": false
+        },
+        {
+          "term": "weil rigide",
           "heading": false
         }
       ],
@@ -5698,11 +5698,11 @@
           "heading": false
         },
         {
-          "term": "weil rigide",
+          "term": "est monoïdal",
           "heading": false
         },
         {
-          "term": "est monoïdal",
+          "term": "weil rigide",
           "heading": false
         },
         {
@@ -6022,11 +6022,11 @@
           "heading": false
         },
         {
-          "term": "tannakienne des",
+          "term": "est une",
           "heading": false
         },
         {
-          "term": "est une",
+          "term": "tannakienne des",
           "heading": false
         },
         {
@@ -6054,10 +6054,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "des périodes",
-          "heading": false
-        },
-        {
           "term": "périodes p-adiques",
           "heading": false
         },
@@ -6066,11 +6062,11 @@
           "heading": false
         },
         {
-          "term": "édité par",
+          "term": "des périodes",
           "heading": false
         },
         {
-          "term": "cohomologie des",
+          "term": "édité par",
           "heading": false
         },
         {
@@ -6078,11 +6074,15 @@
           "heading": false
         },
         {
+          "term": "cohomologie des",
+          "heading": false
+        },
+        {
           "term": "géométrie algébrique",
           "heading": false
         },
         {
-          "term": "des schémas",
+          "term": "gallauer alves",
           "heading": false
         }
       ],
@@ -6422,11 +6422,11 @@
           "heading": false
         },
         {
-          "term": "hoyois",
+          "term": "purity isomorphism",
           "heading": false
         },
         {
-          "term": "purity isomorphism",
+          "term": "hoyois",
           "heading": false
         },
         {
@@ -7892,11 +7892,11 @@
           "heading": false
         },
         {
-          "term": "davenport",
+          "term": "proved nontrivial",
           "heading": false
         },
         {
-          "term": "proved nontrivial",
+          "term": "davenport",
           "heading": false
         },
         {
@@ -8897,11 +8897,11 @@
           "heading": false
         },
         {
-          "term": "weil",
+          "term": "weil-strength",
           "heading": false
         },
         {
-          "term": "weil-strength",
+          "term": "weil",
           "heading": false
         }
       ],
@@ -9212,11 +9212,11 @@
           "heading": false
         },
         {
-          "term": "rational lusztig",
+          "term": "lusztig series",
           "heading": false
         },
         {
-          "term": "lusztig series",
+          "term": "rational lusztig",
           "heading": false
         },
         {
@@ -9823,11 +9823,11 @@
           "heading": false
         },
         {
-          "term": "galois representations",
+          "term": "p-adic mandelbrot",
           "heading": false
         },
         {
-          "term": "p-adic mandelbrot",
+          "term": "galois representations",
           "heading": false
         },
         {
@@ -9917,12 +9917,12 @@
       "heading": false
     },
     {
-      "term": "motivic galois",
-      "heading": true
-    },
-    {
       "term": "dirichlet l-functions",
       "heading": false
+    },
+    {
+      "term": "motivic galois",
+      "heading": true
     },
     {
       "term": "harmonic frobenius",

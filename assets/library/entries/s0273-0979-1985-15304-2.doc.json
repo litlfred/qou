@@ -51,15 +51,15 @@
           "heading": false
         },
         {
-          "term": "von neumann",
-          "heading": false
-        },
-        {
           "term": "alexander polynomial",
           "heading": false
         },
         {
           "term": "trace invariant",
+          "heading": false
+        },
+        {
+          "term": "von neumann",
           "heading": false
         },
         {
@@ -177,11 +177,11 @@
       "heading": true
     },
     {
-      "term": "von neumann",
+      "term": "braid groups",
       "heading": false
     },
     {
-      "term": "braid groups",
+      "term": "von neumann",
       "heading": false
     },
     {

@@ -260,12 +260,12 @@
           "heading": true
         },
         {
-          "term": "principal left-ideal",
-          "heading": false
-        },
-        {
           "term": "colored jones",
           "heading": true
+        },
+        {
+          "term": "principal left-ideal",
+          "heading": false
         },
         {
           "term": "left-ideal domain",

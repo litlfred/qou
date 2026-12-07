@@ -991,11 +991,11 @@
           "heading": false
         },
         {
-          "term": "cofinal",
+          "term": "integer neq",
           "heading": false
         },
         {
-          "term": "integer neq",
+          "term": "cofinal",
           "heading": false
         },
         {
@@ -1287,11 +1287,11 @@
           "heading": false
         },
         {
-          "term": "rational homology",
+          "term": "manifold invariants",
           "heading": false
         },
         {
-          "term": "manifold invariants",
+          "term": "rational homology",
           "heading": false
         },
         {
@@ -1357,8 +1357,8 @@
       "heading": false
     },
     {
-      "term": "rational homology",
-      "heading": true
+      "term": "text lmo",
+      "heading": false
     }
   ],
   "pageLabels": [

@@ -728,11 +728,11 @@
           "heading": false
         },
         {
-          "term": "serie tome",
+          "term": "yue",
           "heading": false
         },
         {
-          "term": "yue",
+          "term": "serie tome",
           "heading": false
         },
         {
@@ -890,11 +890,11 @@
           "heading": false
         },
         {
-          "term": "von neumann",
+          "term": "neumann subalgebras",
           "heading": false
         },
         {
-          "term": "neumann subalgebras",
+          "term": "von neumann",
           "heading": false
         },
         {
@@ -1157,11 +1157,11 @@
           "heading": false
         },
         {
-          "term": "von neumann",
+          "term": "finite index",
           "heading": false
         },
         {
-          "term": "finite index",
+          "term": "von neumann",
           "heading": false
         },
         {
@@ -1409,15 +1409,15 @@
           "heading": false
         },
         {
-          "term": "von neumann",
-          "heading": false
-        },
-        {
           "term": "alg",
           "heading": false
         },
         {
           "term": "scalar multiple",
+          "heading": false
+        },
+        {
+          "term": "von neumann",
           "heading": false
         }
       ],
@@ -1732,11 +1732,11 @@
           "heading": false
         },
         {
-          "term": "serie tome",
+          "term": "neumann algebras",
           "heading": false
         },
         {
-          "term": "neumann algebras",
+          "term": "serie tome",
           "heading": false
         },
         {
@@ -1748,11 +1748,11 @@
           "heading": false
         },
         {
-          "term": "math",
+          "term": "stormer",
           "heading": false
         },
         {
-          "term": "stormer",
+          "term": "math",
           "heading": false
         },
         {
@@ -1778,11 +1778,11 @@
       "heading": false
     },
     {
-      "term": "normale superieure",
+      "term": "l'ecole normale",
       "heading": false
     },
     {
-      "term": "l'ecole normale",
+      "term": "normale superieure",
       "heading": false
     },
     {

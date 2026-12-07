@@ -264,15 +264,15 @@
           "heading": false
         },
         {
+          "term": "be-a",
+          "heading": false
+        },
+        {
           "term": "begin aligned",
           "heading": false
         },
         {
           "term": "end aligned",
-          "heading": false
-        },
-        {
-          "term": "wilf-zeilberger algorithm",
           "heading": false
         }
       ],

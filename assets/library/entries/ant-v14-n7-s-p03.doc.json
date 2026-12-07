@@ -274,15 +274,15 @@
           "heading": false
         },
         {
-          "term": "des dln",
-          "heading": false
-        },
-        {
           "term": "qui est",
           "heading": false
         },
         {
-          "term": "sur rigda",
+          "term": "des dln",
+          "heading": false
+        },
+        {
+          "term": "morphisme anneaux",
           "heading": false
         }
       ],
@@ -398,10 +398,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "des périodes",
-          "heading": false
-        },
-        {
           "term": "périodes p-adiques",
           "heading": false
         },
@@ -410,11 +406,11 @@
           "heading": false
         },
         {
-          "term": "édité par",
+          "term": "des périodes",
           "heading": false
         },
         {
-          "term": "cohomologie des",
+          "term": "édité par",
           "heading": false
         },
         {
@@ -422,11 +418,15 @@
           "heading": false
         },
         {
+          "term": "cohomologie des",
+          "heading": false
+        },
+        {
           "term": "géométrie algébrique",
           "heading": false
         },
         {
-          "term": "des schémas",
+          "term": "gallauer alves",
           "heading": false
         }
       ],

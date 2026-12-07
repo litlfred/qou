@@ -339,11 +339,11 @@
           "heading": false
         },
         {
-          "term": "egorie des",
+          "term": "une ﬁltration",
           "heading": false
         },
         {
-          "term": "une ﬁltration",
+          "term": "egorie des",
           "heading": false
         },
         {
@@ -483,7 +483,7 @@
           "heading": false
         },
         {
-          "term": "groupe des",
+          "term": "alg ebre",
           "heading": false
         },
         {
@@ -491,7 +491,7 @@
           "heading": false
         },
         {
-          "term": "alg ebre",
+          "term": "que les",
           "heading": false
         }
       ],
@@ -600,19 +600,15 @@
       "heading": false
     },
     {
+      "term": "groupe est",
+      "heading": false
+    },
+    {
       "term": "sur les",
       "heading": true
     },
     {
       "term": "par sur",
-      "heading": false
-    },
-    {
-      "term": "groupe est",
-      "heading": false
-    },
-    {
-      "term": "ebre des",
       "heading": false
     },
     {
@@ -625,6 +621,10 @@
     },
     {
       "term": "est motivique",
+      "heading": false
+    },
+    {
+      "term": "ebre des",
       "heading": false
     }
   ],
