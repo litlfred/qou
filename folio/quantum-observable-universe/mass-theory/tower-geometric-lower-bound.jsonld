@@ -13,6 +13,9 @@
   "label": "prop:tower-geometric-lower-bound",
   "kind": "proposition",
   "title": "Brane-tower growth above the containment threshold (GAP-A-3)",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tower-geometric-lower-bound"
+  ],
   "tags": [
     "binding",
     "brane-tower",

@@ -13,6 +13,9 @@
   "label": "prop:three-halves-structural-factor",
   "kind": "proposition",
   "title": "Lepton-tower structural identities: $(3+h^2)/(2+h^2) = [3]_q[2]_q/[4]_q$ and $[6]_q = [2]_q[3]_q(1+h^2)$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-three-halves-structural-factor"
+  ],
   "cites": [
     "references/codata2022"
   ],

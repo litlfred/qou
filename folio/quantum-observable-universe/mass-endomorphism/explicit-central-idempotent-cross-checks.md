@@ -13,17 +13,7 @@ $$
 
 *all hold. In particular each $e_\lambda$ is a central idempotent, and these are the central primitive idempotents of the Wedderburn blocks.*
 
-## Proof
-
-The Wedderburn isomorphism $H_n(q) \cong \prod_\lambda M_{f^\lambda}(K)$ sends each Murphy–Lagrange projector to a diagonal matrix unit $E^\lambda_{TT}$, because $J_k$ acts on the seminormal basis vector $v_S$ by $q^{2 c_S(k)}$ and the content vector determines the tableau. Hence $e_\lambda$ maps to the identity of the $\lambda$-block, which gives cross-checks 1 and 2 and centrality. The bar involution sends $J_k$ to $J_k^{-1}$ and $q$ to $q^{-1}$, so it sends each projector to the Lagrange projector in $J_k^{-1}$ with eigenvalues $q^{-2d}$, which picks out the same tableau (cross-check 3). The sign twist also sends $J_k$ to $J_k^{-1}$, but keeps the eigenvalues $q^{2d}$, so it picks out the tableau with negated contents, the transpose (cross-check 4).
-
-## Status
-
-All four cross-checks are proved on the Iwahori–Hecke algebra $H_n(q)$, for every $n$:
-
-- Cross-checks 1 and 2, and centrality. The Wedderburn isomorphism sends each Lagrange projector to a diagonal matrix unit, and the formula above, written in the multiplicative $J_k$, coincides with that projector.
-- Cross-check 3. Every map with the bar properties fixes every $e_\lambda$. No bar map is constructed; that needs a field automorphism with $q \mapsto q^{-1}$.
-- Cross-check 4. The sign twist is constructed from the universal property and sends $e_\lambda$ to $e_{\lambda'}$.
+## Remarks
 
 **Ground field.** No hypothesis on the characteristic is needed. The Wedderburn isomorphism is built by sending each block's matrix units to Lagrange polynomials in the Jucys–Murphy elements, which needs only that distinct tableaux have distinct content vectors and that $q^{2m} \neq 1$ for $0 < m \le 2n$. In particular the theorem holds over $K = \operatorname{Frac} R[q, q^{-1}]$ for any integral domain $R$, which covers $\mathbb{Q}(q)$ and $\mathbb{F}_p(q)$. Over $R[q, q^{-1}]$ itself $e_\lambda$ is not defined, because the denominators $q^{2m} - 1$ are not units.
 

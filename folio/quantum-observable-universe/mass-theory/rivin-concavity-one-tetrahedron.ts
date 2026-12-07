@@ -16,5 +16,6 @@ export default theorem({
     validation: "leanok",
   },
   uses: ["thm:kummer-bloch-wigner-identity"],
+  proofs: ["prf:rivin-concavity-one-tetrahedron"],
   cites: ["thurston1978", "milnor1982"],
 });

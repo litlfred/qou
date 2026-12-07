@@ -14,7 +14,11 @@
   "kind": "proposition",
   "title": "Existence of a recursive symbolic Markov-trace reducer for $H_n(q)$ with disjoint-product property",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form"
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-trace-recursive-reducer"
   ],
   "cites": [
     "references/jones1987",
