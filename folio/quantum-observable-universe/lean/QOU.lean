@@ -2686,6 +2686,8 @@ import QOU.Nuclear.QBetaSixStrandHaarCatalanSynthesis
 import QOU.Core.GaroufalidisZagierTorsionDenominators
 import QOU.Core.FigureEightBorelDividedPower
 import QOU.Core.FigureEightFormalSaddleSeries
+import QOU.Core.FigureEightFormalSaddleChecks
+import QOU.Core.FigureEightCriticalPoints
 import BraidKnotOctonion.jet_convergence_classical_limit
 import QOU.BraidsAndKnots.FourOneAJSaddleParityAndConvDRung
 import QOU.Transcendental.BraidsAndKnots.ConfinementPhaseStratificationReal
