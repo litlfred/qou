@@ -115,32 +115,22 @@ theorem trAd_add (q : K) (n : ℕ) (χ : ℕ → H →ₗ[K] K) (x x' : H) :
   split_ifs <;> simp [map_add, mul_add]
 
 /-- **Check at `n = 2`.** With the characters of `σ` on the two shapes, `q` on `(2)` (spin 1)
-and `−q⁻¹` on `(1,1)` (spin 0), the split gives the convention-D value
-`([3]_q q − q⁻¹) / [2]_q² = q³ / (q² + 1)`. -/
-theorem trM_sigma_H2 (q : K) (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1))
-    (h1 : IsUnit (q ^ 2 - 1)) :
-    (qIntBalZ q 3 * q + 1 * (-Ring.inverse q)) * Ring.inverse (two q ^ 2) =
-      q ^ 3 * Ring.inverse (q ^ 2 + 1) := by
+and `−q⁻¹` on `(1,1)` (spin 0), the split gives `[2]_q² tr_M(σ) = [3]_q q − q⁻¹`, and this
+equals `[2]_q² · q³/(q² + 1)`, the convention-D value `z_D = q³/(q² + 1)` (stated here
+without division: `(q² + 1)([3]_q q − q⁻¹) = q³ [2]_q²`). -/
+theorem trM_sigma_H2 (q : K) (hq : IsUnit q) (h1 : IsUnit (q ^ 2 - 1)) :
+    (q ^ 2 + 1) * (qIntBalZ q 3 * q + 1 * (-Ring.inverse q)) = q ^ 3 * two q ^ 2 := by
   have h3 := qIntBalZ_succ_eq q hq h1 2
   simp only [Finset.sum_range_succ, Finset.sum_range_zero] at h3
+  have hc : ((2 : ℕ) : ℤ) + 1 = 3 := by norm_num
+  rw [hc] at h3
+  unfold two
   set u := Ring.inverse q with hu
   have e : q * u = 1 := Ring.mul_inverse_cancel q hq
-  have hthree : qIntBalZ q 3 = (1 + q ^ 2 + q ^ 4) * u ^ 2 := by
-    have : ((2 : ℕ) : ℤ) + 1 = 3 := by norm_num
-    rw [this] at h3
-    linear_combination (u ^ 2) * h3 + (qIntBalZ q 3) * (q * u + 1) * e
-  have htwo : two q = (q ^ 2 + 1) * u := by
-    unfold two; linear_combination (-q) * e
-  have hv := Ring.mul_inverse_cancel _ hq21
-  set v := Ring.inverse (q ^ 2 + 1) with hvdef
-  have hinv : Ring.inverse (two q ^ 2) = q ^ 2 * v ^ 2 := by
-    have hunit : IsUnit (two q ^ 2) := by
-      rw [htwo]; exact (hq21.mul hq.ring_inverse).pow 2
-    have hprod : two q ^ 2 * (q ^ 2 * v ^ 2) = 1 := by
-      rw [htwo]; linear_combination (q ^ 2 * u ^ 2 * v ^ 2 * (q ^ 2 + 1) + q ^ 2 * u ^ 2 * v
-        + u * q + 1) * hv + (v ^ 2 * (q ^ 2 + 1) ^ 2 * (q * u + 1)) * e
-    exact (Ring.inverse_eq_of_mul_eq_one_right hunit hprod)
-  rw [hthree, hinv]
-  linear_combination (q ^ 3 * u ^ 2 * v ^ 2 * (q ^ 2 + 1) + q ^ 3 * u ^ 2 * v) * hv
-    + (0 : K) * e
+  set Z := qIntBalZ q 3 with hZ
+  have hthree : Z = (1 + q ^ 2 + q ^ 4) * u ^ 2 := by
+    linear_combination u ^ 2 * h3 - Z * (q * u + 1) * e
+  rw [hthree]
+  linear_combination (q ^ 6 * u + q ^ 5 + 2 * q ^ 4 * u + q ^ 2 * u + u) * e
+
 end QOU.Information.AdjointTraceSpinOne
