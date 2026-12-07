@@ -904,6 +904,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "qou-particles"
+version = "0.1.0"
+dependencies = [
+ "qou-constants",
+]
+
+[[package]]
 name = "qou-scene"
 version = "0.1.0"
 dependencies = [
