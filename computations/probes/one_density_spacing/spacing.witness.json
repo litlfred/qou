@@ -11,8 +11,7 @@
   "mode": "[2*a]",
   "inv_mean_inverse": "2*a",
   "rms": "2*sqrt(3)*a",
-  "median_equation_in_x=r/a": "(-x**2/2 - x + exp(x) - 1)*exp(-x) = 1/2",
-  "median_x_numeric_for_reference": "2.67406031372356"
+  "median_equation_in_x=r/a": "(-x**2/2 - x + exp(x) - 1)*exp(-x) = 1/2"
  },
  "verdict": "reduction"
 }

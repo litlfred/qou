@@ -22,7 +22,7 @@ Exact sympy results (`spacing.witness.json`):
 | T1 `Y_a * Y_a = e^{−r/a}/(8πa³)` | holds |
 | T2 unit mass, `⟨r⟩ = 3a` | holds |
 | T3 Coulomb potential of that density = the site sum's pair potential `(1/r)[1 − e^{−r/a}(1 + r/2a)]` | holds |
-| T4 other functionals of the same density | mode `2a`, `⟨1/r⟩⁻¹ = 2a`, rms `2√3·a`, median `2.674·a` |
+| T4 other functionals of the same density | mode `2a`, `⟨1/r⟩⁻¹ = 2a`, rms `2√3·a`, median the root of `e^{−x}(1 + x + x²/2) = 1/2`, `x = r/a` |
 
 Verdict (fixed in the preregistration): **reduction, scope (a).** The site sum already builds its pair potential
 from the pair-folded density `ρ₂ = Y_a * Y_a`. Its mean radius is exactly `3a`, and with the owner-ruled range
@@ -34,7 +34,8 @@ from the pair-folded density `ρ₂ = Y_a * Y_a`. Its mean radius is exactly `3a
 Lean (sorry-free, axioms `propext`, `Classical.choice`, `Quot.sound`):
 * `QOU/Nuclear/SiteSpacingPairDensityMean.lean`: `SpacingIsPairDensityMean` (Reading, no instance); `two_spacing_eq`:
   `2d = 3λ̄_π` in any commutative ring, given the moment tower `M(n+1) = (n+1)·a·M n` and `M 2` regular.
-* `QOU/Transcendental/Nuclear/PairDensityMomentsReal.lean`: over ℝ, `Mₙ = n!·a^{n+1}`, the tower, `M 2` regular.
+  `tower_of_closed_form`, `moment_two_regular_of_closed_form`: the closed form gives both hypotheses.
+* `QOU/Transcendental/Nuclear/PairDensityMomentsReal.lean`: over ℝ, `Mₙ = n!·a^{n+1}` (its one theorem).
   Archimedean step T3 `Real.integral_rpow_mul_exp_neg_mul_Ioi`.
 
 ## A11: `FermiSpacing`

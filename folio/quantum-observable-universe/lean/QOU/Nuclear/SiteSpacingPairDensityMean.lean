@@ -14,7 +14,8 @@ nearest-neighbour spacing `d` with `2d = 3λ̄_π`, which the corpus states with
 `(1/r)[1 − e^{−r/a}(1 + r/2a)]` is the Coulomb potential of the pair-folded density
 `ρ₂ = Y_a * Y_a = e^{−r/a}/(8πa³)` (probe T1, T3, exact). Its radial moments
 `M n = ∫₀^∞ rⁿ e^{−r/a} dr = n!·a^{n+1}` form a divided-power tower, `M (n+1) = (n+1)·a·M n`
-(proved over `ℝ` in `QOU/Transcendental/Nuclear/PairDensityMomentsReal.lean`).
+(`tower_of_closed_form`; the closed form is proved over `ℝ` in
+`QOU/Transcendental/Nuclear/PairDensityMomentsReal.lean`).
 
 * `SpacingIsPairDensityMean` (class, **no instance**): the Reading that the spacing is the mean
   separation of that one density, `d·M 2 = M 3` (the `4π` and the normalisation cancel).
@@ -25,7 +26,8 @@ nearest-neighbour spacing `d` with `2d = 3λ̄_π`, which the corpus states with
   and the mean-separation Reading.
 
 The mean is a choice among functionals of the same density: its mode and `⟨1/r⟩⁻¹` are `2a = λ̄_π`
-and its r.m.s. is `2√3·a` (probe T4). Only the mean gives `3/2`. No measured number appears.
+its r.m.s. is `2√3·a`, and its median is the root `x` of `e^{−x}(1 + x + x²/2) = 1/2`, `x = r/a`
+(probe T4). Only the mean gives `3/2`. No measured number appears.
 -/
 
 namespace QOU.Nuclear.SiteSpacingPairDensityMean
@@ -40,6 +42,24 @@ theorem moment_three {a : R} {M : ℕ → R} (h : IsExpMomentTower a M) : M 3 = 
   have := h 2
   norm_num at this
   linear_combination this
+
+/-- A closed form `M n = a^{n+1}·n!` is a divided-power tower. -/
+theorem tower_of_closed_form {a : R} {M : ℕ → R}
+    (h : ∀ n : ℕ, M n = a ^ (n + 1) * (n.factorial : R)) :
+    IsExpMomentTower a M := by
+  intro n
+  rw [h, h, Nat.factorial_succ]
+  push_cast
+  ring
+
+/-- Under the closed form, `M 2 = 2·a³` is regular when `a` and `2` are. -/
+theorem moment_two_regular_of_closed_form {a : R} {M : ℕ → R}
+    (h : ∀ n : ℕ, M n = a ^ (n + 1) * (n.factorial : R)) (ha : IsRegular a)
+    (h2 : IsRegular (2 : R)) : IsRegular (M 2) := by
+  rw [h]
+  have : ((Nat.factorial 2 : ℕ) : R) = 2 := by norm_num [Nat.factorial]
+  rw [this]
+  exact (ha.pow _).mul h2
 
 /-- **Reading (no instance).** The nearest-neighbour site spacing is the mean separation of the
 pair-folded charge density whose Coulomb potential the site sum uses: `d·M₂ = M₃`, with

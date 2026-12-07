@@ -37,8 +37,7 @@ rms = sp.sqrt(sp.integrate(p*r**2, (r, 0, sp.oo)))
 x = sp.symbols('x', positive=True)
 cdf = sp.simplify(sp.integrate(p, (r, 0, x*a)))
 out['T4'] = {'mode': str(mode), 'inv_mean_inverse': str(sp.simplify(1/inv)), 'rms': str(sp.simplify(rms)),
-             'median_equation_in_x=r/a': f'{cdf} = 1/2',
-             'median_x_numeric_for_reference': str(sp.nsolve(cdf - sp.Rational(1, 2), x, 2.7))}
+             'median_equation_in_x=r/a': f'{cdf} = 1/2'}
 out['verdict'] = 'reduction' if (out['T1_Yhat_ok'] and out['T1_rho2hat_ok'] and out['T2_ok'] and out['T3_ok']) else 'negative'
 print(json.dumps(out, indent=1, default=str))
 json.dump(out, open('spacing.witness.json', 'w'), indent=1, default=str)
