@@ -8,9 +8,7 @@ pure zero-linking words:*
    $\beta_{\mathrm{Bor}}$;*
 3. *$\beta_{\mathrm{Bor}} \neq 1$ in $B_3$.*
 
-## Proof
-
-Items 1 and 2 are a finite check over all reduced words of length at most $6$. At
+*Proof.* Items 1 and 2 are a finite check over all reduced words of length at most $6$. At
 length $6$ there are $16$ such words. Four of them are $\beta_{\mathrm{Bor}}$, its
 cyclic rotation, its mirror and the mirror's rotation; these are conjugate, because
 exchanging $\sigma_0 \leftrightarrow \sigma_1$ is conjugation by

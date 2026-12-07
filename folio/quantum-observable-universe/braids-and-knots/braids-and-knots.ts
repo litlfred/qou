@@ -137,10 +137,12 @@ export default chapter({
             "closure-unseen-subword",
             "braid-closure-physical-reading",
             "substrate-massive-regime",
+            "substrate-massive-regime-proof",
             "tl-is-the-xxz-chain",
             "exclusion-forces-convention-d",
             "stationary-measure-is-pivotal-trace",
             "chi-sym-alt-closed-form",
+            "chi-sym-alt-closed-form-proof",
           ],
         }),
         section({
@@ -196,6 +198,7 @@ export default chapter({
         // Emits new H2 to def:brings-surface @ archimedean-universe
         // (accepted §5).
         "lagrange-resolvent-transform",
+        "lagrange-resolvent-transform-proof",
         "braid-twist-flip",
         "braid-twist-flip-relations",
         "holonomy-trefoil",
@@ -308,12 +311,14 @@ export default chapter({
         // per-operation tick is the Compton time, not the Planck time.
         "cusp-shape-bar-parity",
         "meridian-holonomy-boost",
+        "meridian-holonomy-boost-proof",
         "meridian-exceptional-divisor-note",
         // Braid-word geodesic on the cusp torus: Im 𝔙₄₁ collapses onto the
         // disc-12 norm form of ℤ[√3] (Pell = the boost hyperbola), so the sign
         // is arithmetic in the winding class, not a function of q₀; the golden
         // order's N(φⁿ)=(−1)ⁿ is the parity mechanism the cusp torus lacks.
         "winding-lattice-norm-form",
+        "winding-lattice-norm-form-proof",
         "winding-parity-sign-transport",
         "meson-em-sinh-closed-form",
         "meson-em-sinh-closed-form-proof",
@@ -323,6 +328,7 @@ export default chapter({
         "meson-qcg-fusion-identity-mass-reading",
         "q-difference-viewpoint-method",
         "alpha-em-habiro-bar-involution",
+        "alpha-em-habiro-bar-involution-proof",
         "figure-eight-reeb-rotation",
         "figure-eight-reeb-rotation-proof",
         "figure-eight-reeb-rotation-reeb-reading",

@@ -10,9 +10,7 @@ $$
 
 *then $w$ is conjugate in $B_3$ to $\beta_{\mathrm{Bor}} = (\sigma_0\sigma_1^{-1})^3$.*
 
-## Proof
-
-At $q = i$ the character of a writhe-$0$ word equals the trace of its image under the
+*Proof.* At $q = i$ the character of a writhe-$0$ word equals the trace of its image under the
 Burau representation $B_3 \to \mathrm{SL}(2,\mathbb{Z})$ at $t = -1$; for
 $\beta_{\mathrm{Bor}}$ that trace is $18$. Every matrix of trace greater than $2$ is
 conjugate to a product of $R = \begin{pmatrix}1&1\\0&1\end{pmatrix}$ and
