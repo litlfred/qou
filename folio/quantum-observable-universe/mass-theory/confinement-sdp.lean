@@ -1,4 +1,5 @@
 import QOU.Core.Basic
+import QOU.Transcendental.CompactQuantumMetrics.SDPStrongDuality
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
@@ -96,5 +97,42 @@ theorem twoByTwoSylvesterSDP_certified :
     linarith
   · simp [twoByTwoSylvesterSDP]; norm_num
   · simp [twoByTwoSylvesterSDP]; norm_num
+
+/-- **The confinement SDP over `ℝ`, with `strong_duality` proved** (not supplied).
+For symmetric `T`, PSD `π_λ` (`λ : Λ`), `n_target > 0` and `N > 0`: `Primal` is the real
+`N × N` matrices, `Feasible Φ` is `Φ ⪰ 0 ∧ ⟨π_λ, Φ⟩ ≥ 0 ∧ tr Φ = n_target`, `primalOpt` is
+`⟨T, Φs⟩` at a primal optimum and `y0Star` an optimal dual `y₀`, both from
+`QOU.Mathlib.SDPStrongDuality.confinement_strong_duality`, which also gives
+`strong_duality`. -/
+-- Ref: [boyd-vandenberghe-2004] §5.2.3, §5.3; [leitner2026] prop:confinement-sdp
+noncomputable def realConfinementSDP {N : ℕ} {Λ : Type} [Fintype Λ]
+    (T : Matrix (Fin N) (Fin N) ℝ) (hT : T.IsHermitian)
+    (π : Λ → Matrix (Fin N) (Fin N) ℝ) (hπ : ∀ l, (π l).PosSemidef)
+    (nT : ℝ) (hn : 0 < nT) (hN : 0 < N) : ConfinementSDPData :=
+  let h := QOU.Mathlib.SDPStrongDuality.confinement_strong_duality T hT π hπ nT hn hN
+  { Primal := Matrix (Fin N) (Fin N) ℝ
+    PosDef := fun Φ => Φ.PosDef
+    Feasible := fun Φ => Φ.PosSemidef ∧
+      (∀ l, 0 ≤ QOU.Mathlib.SDPDuality.traceInner (π l) Φ) ∧ Φ.trace = nT
+    primalOpt := QOU.Mathlib.SDPDuality.traceInner T h.choose
+    nTarget := nT
+    y0Star := h.choose_spec.choose
+    strong_duality := fun _ => h.choose_spec.choose_spec.2.2.2.2.2.2 }
+
+/-- `realConfinementSDP` is Slater-strictly feasible (at `(n_target / N) I`), so
+`confinement_sdp` applies to it with a genuine hypothesis. -/
+theorem realConfinementSDP_slater {N : ℕ} {Λ : Type} [Fintype Λ]
+    (T : Matrix (Fin N) (Fin N) ℝ) (hT : T.IsHermitian)
+    (π : Λ → Matrix (Fin N) (Fin N) ℝ) (hπ : ∀ l, (π l).PosSemidef)
+    (nT : ℝ) (hn : 0 < nT) (hN : 0 < N) :
+    (realConfinementSDP T hT π hπ nT hn hN).slaterStrictFeasible := by
+  have hNpos : (0 : ℝ) < N := Nat.cast_pos.mpr hN
+  have hPD : ((nT / N) • (1 : Matrix (Fin N) (Fin N) ℝ)).PosDef :=
+    Matrix.PosDef.one.smul (div_pos hn hNpos)
+  refine ⟨(nT / N) • (1 : Matrix (Fin N) (Fin N) ℝ), hPD, hPD.posSemidef,
+    fun l => QOU.Mathlib.SDPDuality.traceInner_nonneg_of_posSemidef _ _ (hπ l) hPD.posSemidef,
+    ?_⟩
+  rw [Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin, smul_eq_mul,
+    div_mul_cancel₀ _ hNpos.ne']
 
 end QOU.ParticleInteractions

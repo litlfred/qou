@@ -133,8 +133,8 @@ Per [`qou-merge-workflow`](skills/local/qou-merge-workflow.md) §"Branch + PR wo
 - **Always create a branch + PR at the start of every work tranche.** No commits direct to `main`.
 - **Branch naming**: `claude/<theme>-<utc-ymd>` (e.g. `claude/lean-cache-hybrid-2026-05-24`).
 - **Commit early + commit often**: small structured commits (1 logical unit per commit) so cherry-pick, bisect, and focused review work cleanly.
-- **Default merge method: rebase-merge** (preserves the per-commit structure). The skill docs say "merge-commit" but `qou-merge-workflow` §"Branch + PR workflow" rule 7 overrides that.
-- **Don't squash** unless the branch has noisy `wip` / `oops` commits the owner explicitly asks to collapse.
+- **Merges go through the merge steward**: hand the ready PR's head to the session holding the merge-steward lane; never merge your own PR.
+- **Merge method: rebase-merge; a merge commit when GitHub refuses the rebase** (the branch has `main` merged into it). **Never squash.** See `qou-merge-workflow` §"Branch + PR workflow" rule 8.
 
 ## CI gates
 

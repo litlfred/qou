@@ -61,6 +61,12 @@
   "computations/probes/isospin_bond_classes/isospin_bond_class_probe.py": {
    "fit": "regression diagnostic explicitly not a derivation (docstring: 'Diagnostic only. Nothing is wired and no parameter is chosen'); np.polyfit reports the slope of the isospin term vs (N-Z-1)/A"
   },
+  "computations/probes/shell_sign_test/shell_sign_test_probe.py": {
+   "fit": "regression diagnostic explicitly not a derivation: comparison-side detrend of the binding residual against AME2020 and the diagnostic scale s*; scores frozen shell rules, enters no shell rule and no proof (issue 12947)"
+  },
+  "computations/probes/shell_sign_test/sstar_split_exploratory.py": {
+   "fit": "regression diagnostic explicitly not a derivation: comparison-side detrend of the binding residual against AME2020 and the diagnostic scale s*; scores frozen shell rules, enters no shell rule and no proof (issue 12947)"
+  },
   "computations/probes/shell_coulomb_attribution/frdm_refit_probe.py": {
    "fit": "regression diagnostic explicitly not a derivation (docstring: 'labelled diagnostic ... Nothing is wired'); lstsq refits a smooth baseline to residuals vs AME"
   },

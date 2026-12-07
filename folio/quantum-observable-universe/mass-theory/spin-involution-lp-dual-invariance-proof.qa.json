@@ -1463,7 +1463,7 @@
           "in_degree": 0,
           "cone_size": 4,
           "depth": 3,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1789,6 +1789,23 @@
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "severity": "minor",
         "evidence": "11 stylistic spaced dashes in 644 words (1.71/100w) — restructure into sentences"
+      },
+      {
+        "field_hash": {
+          "md": "c3d8244f53b1",
+          "ts": "24f30f1ee451"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:25:25.000Z",
+        "reviewed_sha": "8a3d9a57be5da9f8731760317ba3fe355b4ab72e",
+        "evidence": "All spaced em-dashes removed (step headers now use parentheses; the strong-duality aside uses a semicolon)."
       }
     ],
     "trap-triples": [
@@ -1927,6 +1944,23 @@
         "reviewed_at": "2026-08-15T10:31:00.320Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no thesis restatement"
+      },
+      {
+        "field_hash": {
+          "md": "c3d8244f53b1",
+          "ts": "24f30f1ee451"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:25:25.000Z",
+        "reviewed_sha": "8a3d9a57be5da9f8731760317ba3fe355b4ab72e",
+        "evidence": "The closed-shell closing restatement is gone; an opening paragraph states the symmetry-plus-duality idea once and the proof ends on the corollary's own argument."
       }
     ],
     "trap-performed-warmth": [
@@ -2033,6 +2067,23 @@
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "severity": "minor",
         "evidence": "3 sentence(s) over 60 words — written for the eye, not the ear; split"
+      },
+      {
+        "field_hash": {
+          "md": "c3d8244f53b1",
+          "ts": "24f30f1ee451"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:25:25.000Z",
+        "reviewed_sha": "8a3d9a57be5da9f8731760317ba3fe355b4ab72e",
+        "evidence": "All 'the canonical formalism' placeholders removed ('The the canonical formalism confirms' gone); capitalised 'NOT established' and bold emphasis replaced by plain wording."
       }
     ],
     "wall-base-ring-minimal": [

@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of the unified iterative correction with measurement",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-unified-iterative-correction"
+    "papers/quantum-observable-universe/blocks/rem-unified-iterative-correction"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-unified-iterative-correction",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-unified-iterative-correction",
   "text": "unified-iterative-correction-comparison.md",
   "provenance": "authored"
 }

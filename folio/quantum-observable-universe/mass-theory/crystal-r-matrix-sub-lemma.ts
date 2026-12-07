@@ -23,6 +23,7 @@ export default proposition({
     // conj:crystal-graph-realization removed (qou-tm3c, 2026-11-21): the pole order is proved from Hoefsmit's diagonal entry; no crystal input is used.
     "prop:alpha-shift-torus-knot",
   ],
+  proofs: ["prf:crystal-r-matrix-sub-lemma"],
   cites: [
     "mathas1999",
     "hoefsmit1974",

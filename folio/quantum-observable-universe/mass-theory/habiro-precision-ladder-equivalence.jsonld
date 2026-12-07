@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-habiro-precision-ladder-equivalence"
+  ],
   "cites": [
     "references/habiro2004",
     "references/jones1987",

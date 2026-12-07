@@ -28,7 +28,7 @@
     "exceptional-divisor",
     "spectral-curve"
   ],
-  "leanRef": "qou:QOU.MassTheory.mi_sw_cartan_reduction",
+  "leanRef": "qou:QOU.ArchimedeanUniverse.mi_sw_cartan_reduction",
   "text": "mi-sw-abelianisation-cartan.md",
   "provenance": "authored"
 }

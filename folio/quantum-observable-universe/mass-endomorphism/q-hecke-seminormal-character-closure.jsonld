@@ -13,6 +13,9 @@
   "label": "prop:q-hecke-seminormal-character-closure",
   "kind": "proposition",
   "title": "Partition-sum form of $\\mathrm{tr}_M$ via Wenzl $y_\\lambda$ and Hoefsmit $\\chi^\\lambda_q$ agrees with the canonical Markov-axiom reducer",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-hecke-seminormal-character-closure"
+  ],
   "cites": [
     "references/wenzl1988",
     "references/hoefsmit1974",

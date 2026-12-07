@@ -58,7 +58,7 @@ variable {K : Type*} [Field K]
 /-- The signed `q²`-integer `[c]_{q²}`: `1 + q² + ⋯ + q^{2(c−1)}` for `c ≥ 0`, and
 `−(q^{−2} + ⋯ + q^{2c})` for `c < 0`. It is the unique Laurent polynomial with
 `(q² − 1)·[c]_{q²} = q^{2c} − 1`, and `[c]_1 = c`. -/
-noncomputable def qInt2 (q : K) (c : ℤ) : K :=
+def qInt2 (q : K) (c : ℤ) : K :=
   if 0 ≤ c then ∑ j ∈ Finset.range c.toNat, q ^ (2 * j)
   else -∑ j ∈ Finset.range (-c).toNat, (q ^ 2)⁻¹ ^ (j + 1)
 
@@ -124,7 +124,7 @@ variable {K : Type*} [Field K] (q : K) {A : Type*} [Ring A] [Algebra K A] {n : �
 `(L_k − 1)/(q² − 1)` (`sq_sub_one_smul_jmAdd`), but the recursion itself has no denominator
 `q² − 1`, so it is defined — and polynomial in the `g_i` with coefficients in `ℤ[q⁻¹]` — at every
 `q ≠ 0`, including `q = 1`, where it is the classical `Y_{k+1} = s_k Y_k s_k + s_k`. -/
-noncomputable def jmAddIn (g : Fin n → A) : ℕ → A
+def jmAddIn (g : Fin n → A) : ℕ → A
   | 0 => 0
   | k + 1 => if h : k < n then g ⟨k, h⟩ * jmAddIn g k * g ⟨k, h⟩ + q⁻¹ • g ⟨k, h⟩
       else jmAddIn g k
@@ -191,12 +191,12 @@ theorem mem_contentRange {n : ℕ} {d : ℤ} : d ∈ contentRange n ↔ -(n : �
   · intro h; exact ⟨(d + n).toNat, by omega, by omega⟩
 
 /-- The `k`-th Lagrange factor `∏_{d ≠ c, |d| ≤ n} (Y_k − [d])/([c] − [d])`. -/
-noncomputable def jmFactorIn (g : Fin n → A) (k : ℕ) (c : ℤ) : A :=
+def jmFactorIn (g : Fin n → A) (k : ℕ) (c : ℤ) : A :=
   (((contentRange n).filter (fun d => d ≠ c)).map
     (fun d => (qInt2 q c - qInt2 q d)⁻¹ • (jmAddIn q g k - algebraMap K A (qInt2 q d)))).prod
 
 /-- The **JM projector** attached to a content vector `c`: `∏_{k ≤ n} jmFactorIn k (c k)`. -/
-noncomputable def jmProjIn (g : Fin n → A) (c : ℕ → ℤ) : A :=
+def jmProjIn (g : Fin n → A) (c : ℕ → ℤ) : A :=
   ((List.range (n + 1)).map (fun k => jmFactorIn q g k (c k))).prod
 
 theorem map_jmProjIn {B : Type*} [Ring B] [Algebra K B] (φ : A →ₐ[K] B) (g : Fin n → A)
@@ -292,7 +292,7 @@ theorem seminormalRep_jmAdd {μ : YoungDiagram} (n : ℕ) (hN : μ.cells.card = 
   · simp [jmDiagVal, Matrix.diagonal_apply_ne _ h, Matrix.one_apply_ne h]
 
 /-- The scalar the projector takes on the seminormal vector `S`. -/
-noncomputable def projVal (n : ℕ) (c e : ℕ → ℤ) : K :=
+def projVal (n : ℕ) (c e : ℕ → ℤ) : K :=
   ((List.range (n + 1)).map (fun k =>
     (((contentRange n).filter (fun d => d ≠ c k)).map
       (fun d => (qInt2 q (c k) - qInt2 q d)⁻¹ * (qInt2 q (e k) - qInt2 q d))).prod)).prod

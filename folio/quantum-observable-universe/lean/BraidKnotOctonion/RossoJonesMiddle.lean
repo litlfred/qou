@@ -43,7 +43,7 @@ def qz (q : R) (x : Fin 2) : R := if x = 0 then q else 1
 def qo (q : R) (x : Fin 2) : R := if x = 1 then q else 1
 
 /-- The `K⁻¹` weight: `q⁻¹` on a zero, `q` on a one. -/
-noncomputable def ki (q : R) (x : Fin 2) : R := if x = 0 then q⁻¹ else q
+def ki (q : R) (x : Fin 2) : R := if x = 0 then q⁻¹ else q
 
 /-- The weight of the split term of `γ`: ones to the right of `j` and zeros to its left. -/
 def cJ {n : ℕ} (q : R) (j : Fin n) (c : Fin n → Fin 2) (i : Fin n) : R :=
@@ -56,7 +56,7 @@ last site), `γ` carries the letter `x` from the last site to the first. A carri
 letter, picking up `q` per zero it passes. A carried `1` either passes every letter (`q` per one
 passed) or is set down at the first zero `c j` it meets and that zero is carried on instead,
 with weight `(q − q⁻¹) · q^{#ones right of j + #zeros left of j}`. -/
-noncomputable def G (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
+def G (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
   Matrix.of fun a b =>
     if b (Fin.last n) = 0 then
       (if a = (Fin.cons 0 (Fin.init b) : Fin (n + 1) → Fin 2) then
@@ -88,7 +88,7 @@ theorem gam_succ (q : R) (n : ℕ) :
   rw [gam, cox, gam, extend_cox q n le_rfl]
 
 /-- The diagonal coefficient of `Ř` on `(y, x)`. -/
-noncomputable def dg (q : R) (y x : Fin 2) : R :=
+def dg (q : R) (y x : Fin 2) : R :=
   if y = x then q else if y < x then q - q⁻¹ else 0
 
 theorem S_last_apply (q : R) {n : ℕ} (v : Fin (n + 2) → Fin 2) (c : Fin n → Fin 2)
@@ -267,20 +267,20 @@ theorem prod_qo_update {n : ℕ} (c : Fin n → Fin 2) (j : Fin n) (hj : c j = 0
 /-! ## The raising operator `E`, the lowering operator `K` and the two rotations -/
 
 /-- The `K⁻¹`-string to the right of site `k`. -/
-noncomputable def phi (q : R) {n : ℕ} (k : Fin (n + 1)) (b : Fin (n + 1) → Fin 2) : R :=
+def phi (q : R) {n : ℕ} (k : Fin (n + 1)) (b : Fin (n + 1) → Fin 2) : R :=
   ∏ l, if k < l then ki q (b l) else 1
 
 /-- **The raising operator** `E = Σ_k e_k ⊗ K⁻¹ ⊗ ⋯ ⊗ K⁻¹` of `U_q(sl₂)` on `V^{⊗(n+1)}`. -/
-noncomputable def Em (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
+def Em (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
   Matrix.of fun a b => ∑ k, if b k = 0 then
     (if a = Function.update b k 1 then phi q k b else 0) else 0
 
 /-- The weight of `K`: `(q − q⁻¹) q⁻¹ q^{#zeros}`. -/
-noncomputable def lam (q : R) {n : ℕ} (c : Fin n → Fin 2) : R :=
+def lam (q : R) {n : ℕ} (c : Fin n → Fin 2) : R :=
   (q - q⁻¹) * q⁻¹ * ∏ i, qz q (c i)
 
 /-- **The lowering operator `K`**: delete a final `1`, insert a `0` in front. -/
-noncomputable def Km (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
+def Km (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
   Matrix.of fun a b => if b (Fin.last n) = 1 then
     (if a = (Fin.cons 0 (Fin.init b) : Fin (n + 1) → Fin 2) then lam q (Fin.init b) else 0)
     else 0
@@ -290,24 +290,24 @@ def rot {n : ℕ} (b : Fin (n + 1) → Fin 2) : Fin (n + 1) → Fin 2 :=
   Fin.cons (b (Fin.last n)) (Fin.init b)
 
 /-- The coefficient of the rotation `ρ`. -/
-noncomputable def cRho (q : R) {n : ℕ} (c : Fin n → Fin 2) (x : Fin 2) : R :=
+def cRho (q : R) {n : ℕ} (c : Fin n → Fin 2) (x : Fin 2) : R :=
   if x = 0 then ∏ i, qz q (c i) else (∏ i, qo q (c i)) * q⁻¹ ^ 2
 
 /-- The coefficient of the rotation `ρ'`. -/
-noncomputable def cRho' (q : R) {n : ℕ} (c : Fin n → Fin 2) (x : Fin 2) : R :=
+def cRho' (q : R) {n : ℕ} (c : Fin n → Fin 2) (x : Fin 2) : R :=
   if x = 0 then (∏ i, qz q (c i)) * q⁻¹ ^ 2 else ∏ i, qo q (c i)
 
 /-- A weighted rotation: `M e_b = f(b) e_{rot b}`. -/
-noncomputable def rotMat {n : ℕ} (f : (Fin (n + 1) → Fin 2) → R) :
+def rotMat {n : ℕ} (f : (Fin (n + 1) → Fin 2) → R) :
     Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
   Matrix.of fun a b => if a = rot b then f b else 0
 
 /-- `ρ`: the weighted rotation with which `γ − ρ = E K`. -/
-noncomputable def rho (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
+def rho (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
   rotMat fun b => cRho q (Fin.init b) (b (Fin.last n))
 
 /-- `ρ'`: the weighted rotation with which `ρ E = E ρ'` and `K E = γ − ρ'`. -/
-noncomputable def rho' (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
+def rho' (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
   rotMat fun b => cRho' q (Fin.init b) (b (Fin.last n))
 
 theorem rot_snoc {n : ℕ} (c : Fin n → Fin 2) (x : Fin 2) :

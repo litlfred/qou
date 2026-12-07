@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:sorting-color-energy",
-  lean: { ref: "qou:BraidKnotOctonion.sorting_color_energy", validation: "not_checked" },
+  lean: { ref: "qou:QOU.BraidKnot.sorting_color_energy_of_heckeRelation", validation: "not_checked" },
   title:
     "Sorting deposits energy $q + q^{-1}$ per crossing in the colour fibre",
   tags: [

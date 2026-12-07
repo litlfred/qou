@@ -163,6 +163,57 @@
         "reviewed_at": "2026-11-21T08:18:22.097Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: the phrase 'is the degree-two baryon weight (degree-2 weight):' reworded to 'has a direct count:'; the factor-2 convention and minimal-h^2 choice cited in the earlier finding are unchanged (proof.md:117-125). No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: proof:65-67 'Chaining within a single crossing algebra is the defining Level-0 transfer-matrix reduction' — products of distinct σ_i are not in R[σ]; proof:117-131 β₂ = −2[3]_q 'factor 2 by the pn crossing-doubling convention', h² 'minimal even power compatible' — chosen weights vs md:65-66 'zero fitted parameters'"
+      },
+      {
+        "field_hash": {
+          "md": "dd9cad4152c2",
+          "ts": "bc581d5d5416"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:13:37.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "evidence": "Re-read in full. The first earlier objection is fixed: Step 2 now says each crossing matrix is T(c_j sigma + d_j) for one abstract crossing sigma (def:transfer-matrix-operator), so the chain is a product in R[sigma] and never needs sigma_i sigma_j in H_n; the identification of Phi_1, Phi_2, Phi_3 with the extremal-block readouts (Steps 1-3) is a complete argument. The remaining gap is in the statement: it asserts the atomic mass equals the constituent sum plus alpha(Phi_1 - 2[3]_q Phi_2 + h_A^2 Phi_3), but the weight factor 2 and the exponent of h_A are choices compatible with constraints, not derived, and alpha rests on conj:binding-scale-catalan. The proof now says so up front. Needs a statement change (theorem -> definition of the mass functional or conjecture) before this can pass."
+      },
+      {
+        "field_hash": {
+          "md": "7ef10a21a3d4",
+          "ts": "bc581d5d5416"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:49:17.000Z",
+        "reviewed_sha": "3c2a9a7ea47f5efa29a2a72fa6c45154fce9f938",
+        "evidence": "Statement now names its inputs (owner card): the mass formula is a definition resting on (W) chosen weights -2[3]_q, h_A^2 and (C) alpha conditional on conj:binding-scale-catalan; the proved content is the extremal-block correspondence. The proof proves exactly that (Step 2: T is the regular representation of R[sigma], so M_i = T(X_i) with eigenvalues the two characters; Step 3: Phi_1 = sum ln|tr_M X_i|, det = sym x alt, ratio = sym/alt) and the opening and closing say the formula is definitional and the scale conditional; no step now claims the mass identity follows."
+      },
+      {
+        "field_hash": {
+          "md": "7ef10a21a3d4",
+          "ts": "85bd5fbc4b23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:28.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. Statement now names its inputs (owner card): the mass formula is a definition resting on (W) chosen weights -2[3]_q, h_A^2 and (C) alpha conditional on conj:binding-scale-catalan; the proved content is the extremal-block correspondence. The proof proves exactly that (Step 2: T is the regular representation of R[sigma], so M_i = T(X_i) with eigenvalues the two characters; Step 3: Phi_1 = sum ln|tr_M X_i|, det = sym x alt, ratio = sym/alt) and the opening and closing say the formula is definitional and the scale conditional; no step now claims the mass identity follows."
       }
     ],
     "da-lean-narrative-divergence": [

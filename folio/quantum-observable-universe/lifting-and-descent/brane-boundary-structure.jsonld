@@ -27,7 +27,7 @@
     "blow-up",
     "chirality"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.brane_boundary_structure",
+  "leanRef": "qou:QOU.Torsion.BraneBoundary.brane_boundary_structure_of_splitting",
   "text": "brane-boundary-structure.md",
   "leanSource": "brane-boundary-structure.lean",
   "provenance": "authored"

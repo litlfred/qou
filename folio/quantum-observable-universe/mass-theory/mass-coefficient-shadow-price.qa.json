@@ -1,7 +1,7 @@
 {
   "$schema": "block-qa/v1",
-  "label": "prop:mass-coefficient-shadow-price",
-  "kind": "proposition",
+  "label": "conj:mass-coefficient-shadow-price",
+  "kind": "conjecture",
   "paths": {
     "ts": "folio/quantum-observable-universe/mass-theory/mass-coefficient-shadow-price.ts",
     "md": "folio/quantum-observable-universe/mass-theory/mass-coefficient-shadow-price.md",

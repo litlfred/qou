@@ -40,7 +40,6 @@ theorem sliceY_eval (p : ℕ → R[X]) (d : ℕ) (x c : R) :
 
 theorem sliceY_coeff (p : ℕ → R[X]) (d : ℕ) (x : R) {j : ℕ} (hj : j ≤ d) :
     (sliceY p d x).coeff j = (p j).eval x := by
-  classical
   simp only [sliceY, Polynomial.finset_sum_coeff, Polynomial.coeff_monomial]
   rw [Finset.sum_ite_eq' (Finset.range (d + 1)) j fun i => (p i).eval x]
   simp [Finset.mem_range, Nat.lt_succ_of_le hj]

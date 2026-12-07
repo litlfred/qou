@@ -2,6 +2,7 @@
 import json, os, mpmath as mp
 HERE = os.path.dirname(os.path.abspath(__file__))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 set_compute_dps(80)
 rows = json.load(open(os.path.join(HERE, "..", "g2_twist_isospin_slope", "per_row.json")))
 M = lambda v: mp.mpf(str(v))
@@ -44,7 +45,7 @@ for rn in ("r0", "r1"):
                                   "best_R2": mp.nstr(srt[0][0], 6), "worst_R2": mp.nstr(srt[-1][0], 6),
                                   "eps_at_best": mp.nstr(srt[0][2], 6)}
         out[f"{rn}/{sn}"] = dict(n=len(S), **res)
-json.dump(out, open(os.path.join(HERE, "score_result.json"), "w"), indent=1)
+_awj(os.path.join(HERE, "score_result.json"), out, indent=1)
 for k, v in out.items():
     print(k, "n", v["n"])
     for kk, vv in v.items():

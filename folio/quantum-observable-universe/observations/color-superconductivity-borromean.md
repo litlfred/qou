@@ -70,10 +70,10 @@ $$
    \approx  2.5  \mathrm{MeV}.
 $$
 
-This estimate falls **below** perturbative QCD predictions of $\Delta_{\mathrm{CFL}} \sim 10\text{--}100$ MeV at high density, by a factor of roughly $4$ to $40$. It is a single-pair estimate; multi-diquark coherence effects would raise it, and whether they close a gap of this size is not established here.
+This estimate falls **below** perturbative QCD predictions of $\Delta_{\mathrm{CFL}} \sim 10\text{--}100$ MeV at high density, by a factor of roughly $4$ to $40$. It is a single-pair estimate; multi-diquark coherence effects would raise it, and whether they close a gap of this size is pending.
 
 **Phase sequence in :refterm[neutron]{#categorical-neutron} stars.**
-The [strangelet crossing energy](#prop:strangelet-crossing-energy) and [energy crossover](#prop:borromean-hopf-energy-crossover) establish a layered structure in neutron stars:
+The [strangelet crossing energy](#prop:strangelet-crossing-energy) and [energy crossover](#rem:borromean-hopf-energy-crossover) establish a layered structure in neutron stars:
 
 | Layer | Density | Topology | Phase |
 |-------|---------|----------|-------|

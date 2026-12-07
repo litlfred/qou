@@ -303,6 +303,12 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                           "conditional on EdgeShareLogAffineInClosure (edge share log-affine in the closed-dihedral "
                                           "fraction between z_D and 1/2; no instance), on OctahedralCellTerm and on the one-density "
                                           "row's classes; endpoints from the corpus, the interpolation is not derived"),
+    # 2026-12-07 owner card ("Do all of these, row first", 15:41:41Z): the TF row minus the derived Pauli
+    # ladder; production unchanged. Issue #12900, PR #12901; audit docs/audits/2026-12-07-strong-light-pauli.md.
+    "binding_one_density_octahedral_tf_ladder": ("Conditional", PAULI_LEAN, "class FermiSpacing",
+                                                 "conditional on FermiSpacing (Pauli-ladder spacing at the FCC core density, "
+                                                 "Yukawa-folded; no instance) and on the TF row's classes; ladder energy proved, "
+                                                 "spacing assumed"),
     "mirror_coulomb_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
                                   "zero-parameter Thomson electrostatic ground-state minimization on Lambda_FCC with Watson Green's function "
                                   "& q_0^{-2} annular blob across A=3..39; conditional on WatsonFccThomsonBlobCoulombClass"),
@@ -329,10 +335,6 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                          "class EMInsertionAddsToQ",
                          "labelled comparison column for m_n: scored Q plus the raw all-pairs charge insertion (derived closed form, "
                          "QOU.Nuclear.EMInsertionNeutronMass); conditional on C1-C3 and EMInsertionAddsToQ; still +14.0 % on Q, never Derived"),
-    "m_n_one_sided_vertex": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
-                             "class OneSidedVertexNormalised",
-                             "labelled comparison column for m_n: scored Q times (1+o)^-2, o = tanh(ln q), one-sided right-handed weight at two weak "
-                             "vertices; conditional on C1-C3 and TwoVertexOneSided; exponent 2 underived, selected after a first null; never Derived"),
     "q_beta_nine_strand": ("Conditional", "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",
                            "C9-Lambda",
                            "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); "
@@ -448,7 +450,6 @@ CONJECTURES: dict[str, list[str]] = {
     "q_beta_free_neutron": ["conj:decay-energy-scale"],
     "m_n": ["conj:decay-energy-scale"],
     "m_n_em_insertion": ["conj:decay-energy-scale", "conj:em-insertion-adds-to-qbeta"],
-    "m_n_one_sided_vertex": ["conj:decay-energy-scale", "conj:one-sided-vertex-normalisation"],
     "delta_m_np": ["conj:decay-energy-scale"],
     # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
     # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
@@ -473,6 +474,7 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_one_density": ["conj:one-nuclear-density", "conj:site-packed-charge"],
     "binding_one_density_octahedral": ["conj:one-nuclear-density", "conj:site-packed-charge"],
     "binding_one_density_octahedral_tf": ["conj:one-nuclear-density", "conj:site-packed-charge"],
+    "binding_one_density_octahedral_tf_ladder": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:pauli-ladder-fermi-spacing"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
@@ -491,6 +493,7 @@ CONJECTURES: dict[str, list[str]] = {
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
 NOT_YET: dict[str, str] = {
     "binding_one_density_octahedral": "the reading that every complete FCC octahedron carries a cell weight b rho^4 (Lean class OctahedralCellTerm)",
+    "binding_one_density_octahedral_tf_ladder": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share (Lean class EdgeShareLogAffineInClosure)",
     "binding_one_density_octahedral_tf": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share, log-affine in the closed-dihedral fraction (Lean class EdgeShareLogAffineInClosure)",
     # owner card 2026-12-04 16:40Z "C1 definition, C2 selection": C1/C2 are now def: blocks; the
     # open step is the reading below, not yet stated as its own conjecture.
@@ -575,7 +578,7 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "`QOU/Nuclear/CoulombCellFibreSteps.lean`, `KashiwaraCrystalAndA3D3RootLattice.lean`, "
            "`FccDiscretePoissonCoulomb.lean`, `NuclearBindingConjectures.lean`",
            "Open; shares A13's site spacing (PR #12799, merged)."),
-    "D1": ("C3 `DecayEnergyScale`: Q_β = |ε|·E₀", "`QOU/Nuclear/DecayConjectures.lean`", "Open."),
+    "D1": ("C3 `NucleonSplitScale` (reading R2, owner 2026-12-07): m_n − m_p = |ε|·Λ, so Q_β = |ε|·Λ − m_e", "`QOU/Nuclear/NucleonSplitScale.lean`", "Open."),
     "D2": ("Neutron offset: [2]/2 per strand, [2]⁶, loop release", "PR #12778 (passes 6–7), pass 8 merged",
            "Open: [2]⁶ is not a normalisation double count; one cause on the doubled space is being tested."),
     "D3": ("One-sided vertex `OneSidedVertexNormalised` / `TwoVertexOneSided`", "`QOU/Nuclear/OneSidedVertexNormalisation.lean`",
@@ -607,7 +610,6 @@ RESTS_ON: dict[str, list[str]] = {
     "delta_m_np": ["D1", "D2", "D5"],
     "q_beta_free_neutron": ["D1", "D2", "D5"],
     "m_n_em_insertion": ["D1", "D4"],
-    "m_n_one_sided_vertex": ["D1", "D3"],
     "kashaev_hbar_readout": ["D8"],
     "deuteron_counit_skein": ["C1"],
     "ruled_trace_2h": ["C2"],
@@ -624,6 +626,7 @@ RESTS_ON: dict[str, list[str]] = {
     "binding_one_density": _PROD + ["A13"],
     "binding_one_density_octahedral": _PROD + ["A13", "A6", "A7"],
     "binding_one_density_octahedral_tf": ["A1", "A2", "A4", "A13", "A6", "A7", "A5"],
+    "binding_one_density_octahedral_tf_ladder": ["A1", "A2", "A4", "A13", "A6", "A7", "A5", "A11"],
     "coulomb_3h_3he_watson_fcc": ["C3"],
     "coulomb_3h_3he_fcc_poisson": ["C3"],
     "mirror_coulomb_cell_q0sq": ["C3"],
