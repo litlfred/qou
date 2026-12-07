@@ -229,6 +229,7 @@ export default chapter({
         "bring-isospectrality-question",
         "bring-harmonic-types",
         "bring-harmonic-types-proof",
+        "bring-symmetry-character-table",
         "hopf-trace-formula",
         "quaternion-conjugation-orientation",
         "bring-cone-2i-action",
