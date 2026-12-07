@@ -303,6 +303,12 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                           "conditional on EdgeShareLogAffineInClosure (edge share log-affine in the closed-dihedral "
                                           "fraction between z_D and 1/2; no instance), on OctahedralCellTerm and on the one-density "
                                           "row's classes; endpoints from the corpus, the interpolation is not derived"),
+    # 2026-12-07 owner card ("Do all of these, row first", 15:41:41Z): the TF row minus the derived Pauli
+    # ladder; production unchanged. Issue #12900, PR #12901; audit docs/audits/2026-12-07-strong-light-pauli.md.
+    "binding_one_density_octahedral_tf_ladder": ("Conditional", PAULI_LEAN, "class FermiSpacing",
+                                                 "conditional on FermiSpacing (Pauli-ladder spacing at the FCC core density, "
+                                                 "Yukawa-folded; no instance) and on the TF row's classes; ladder energy proved, "
+                                                 "spacing assumed"),
     "mirror_coulomb_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
                                   "zero-parameter Thomson electrostatic ground-state minimization on Lambda_FCC with Watson Green's function "
                                   "& q_0^{-2} annular blob across A=3..39; conditional on WatsonFccThomsonBlobCoulombClass"),
@@ -473,6 +479,7 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_one_density": ["conj:one-nuclear-density", "conj:site-packed-charge"],
     "binding_one_density_octahedral": ["conj:one-nuclear-density", "conj:site-packed-charge"],
     "binding_one_density_octahedral_tf": ["conj:one-nuclear-density", "conj:site-packed-charge"],
+    "binding_one_density_octahedral_tf_ladder": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:pauli-ladder-fermi-spacing"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
@@ -491,6 +498,7 @@ CONJECTURES: dict[str, list[str]] = {
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
 NOT_YET: dict[str, str] = {
     "binding_one_density_octahedral": "the reading that every complete FCC octahedron carries a cell weight b rho^4 (Lean class OctahedralCellTerm)",
+    "binding_one_density_octahedral_tf_ladder": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share (Lean class EdgeShareLogAffineInClosure)",
     "binding_one_density_octahedral_tf": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share, log-affine in the closed-dihedral fraction (Lean class EdgeShareLogAffineInClosure)",
     # owner card 2026-12-04 16:40Z "C1 definition, C2 selection": C1/C2 are now def: blocks; the
     # open step is the reading below, not yet stated as its own conjecture.
@@ -624,6 +632,7 @@ RESTS_ON: dict[str, list[str]] = {
     "binding_one_density": _PROD + ["A13"],
     "binding_one_density_octahedral": _PROD + ["A13", "A6", "A7"],
     "binding_one_density_octahedral_tf": ["A1", "A2", "A4", "A13", "A6", "A7", "A5"],
+    "binding_one_density_octahedral_tf_ladder": ["A1", "A2", "A4", "A13", "A6", "A7", "A5", "A11"],
     "coulomb_3h_3he_watson_fcc": ["C3"],
     "coulomb_3h_3he_fcc_poisson": ["C3"],
     "mirror_coulomb_cell_q0sq": ["C3"],
