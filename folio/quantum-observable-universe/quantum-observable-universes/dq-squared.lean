@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Ring.Units
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Ring
@@ -118,5 +119,87 @@ theorem dq_squared_zero_classical (d : ArchimedeanDqSquared R)
 theorem dq_cochain_on_invariant (d : ArchimedeanDqSquared R)
     (h : d.lie_deriv = 0) : d.dqSquared = 0 :=
   dq_squared_zero_reeb_invariant d h
+
+
+/-! ## The operator computation
+
+The scalar model above takes the formula for `d_q²` as its definition. The
+declarations below prove the formula: in any `R`-algebra of operators on forms,
+from `d² = 0`, `Θ ∧ Θ = 0`, `[d, 𝓛_ξ] = 0`, `𝓛_ξ Θ = 0` and Leibniz. -/
+
+
+/-- The operators of the archimedean `d_q` computation, as elements of an
+`R`-algebra `E` (for example `Module.End R Ω•(M)`): `d` the exterior
+derivative, `e = Θ ∧ (−)`, `L = 𝓛_ξ` and `w = dΘ ∧ (−)`. The fields are the
+identities the narrative proof uses: `d² = 0`, `Θ ∧ Θ = 0`, Cartan's
+`[d, 𝓛_ξ] = 0`, `𝓛_ξ Θ = 0`, and the Leibniz rule `d(Θ ∧ α) = dΘ ∧ α − Θ ∧ dα`. -/
+structure ContactOperators (E : Type*) [Ring E] where
+  d : E
+  e : E
+  L : E
+  w : E
+  d_sq : d * d = 0
+  e_sq : e * e = 0
+  d_L : d * L = L * d
+  e_L : e * L = L * e
+  leibniz : d * e + e * d = w
+
+variable {R E : Type*} [CommRing R] [Ring E] [Algebra R E]
+
+/-- The deformed differential `d_q = a d + b Θ ∧ 𝓛_ξ`. -/
+def ContactOperators.dq (c : ContactOperators E) (a b : R) : E :=
+  a • c.d + b • (c.e * c.L)
+
+/-- **`d_q² = a b · dΘ ∧ 𝓛_ξ`** for any scalars `a, b`: the squares of the two
+pieces vanish and the cross terms combine through Leibniz into `dΘ ∧ 𝓛_ξ`. -/
+theorem ContactOperators.dq_sq (c : ContactOperators E) (a b : R) :
+    c.dq a b * c.dq a b = (a * b) • (c.w * c.L) := by
+  have h1 : c.e * c.L * c.d = c.e * c.d * c.L := by rw [mul_assoc, ← c.d_L, ← mul_assoc]
+  have h2 : c.e * c.L * (c.e * c.L) = 0 := by
+    rw [← mul_assoc, mul_assoc c.e, ← c.e_L, ← mul_assoc, c.e_sq, zero_mul, zero_mul]
+  have h3 : c.d * (c.e * c.L) + c.e * c.d * c.L = c.w * c.L := by
+    rw [← mul_assoc, ← add_mul, c.leibniz]
+  simp only [ContactOperators.dq, add_mul, mul_add, smul_mul_smul_comm, c.d_sq, h1, h2,
+    smul_zero, zero_add, add_zero]
+  rw [mul_comm b a, ← smul_add, add_comm, h3]
+
+/-- With `a = q⁻¹`, `b = 1 − q⁻¹` for a unit `q`: the archimedean formula
+`d_q² = q⁻¹(1 − q⁻¹) · dΘ ∧ 𝓛_ξ`. -/
+theorem dq_squared_operator (c : ContactOperators E) (q : Rˣ) :
+    c.dq (↑q⁻¹ : R) (1 - ↑q⁻¹) * c.dq (↑q⁻¹ : R) (1 - ↑q⁻¹)
+      = ((↑q⁻¹ : R) * (1 - ↑q⁻¹)) • (c.w * c.L) :=
+  c.dq_sq _ _
+
+/-- At `q = 1` the coefficient vanishes, so `d_q² = 0`. -/
+theorem dq_squared_operator_classical (c : ContactOperators E) :
+    c.dq ((↑(1 : Rˣ)⁻¹ : R)) (1 - ↑(1 : Rˣ)⁻¹) * c.dq ((↑(1 : Rˣ)⁻¹ : R)) (1 - ↑(1 : Rˣ)⁻¹)
+      = 0 := by
+  rw [dq_squared_operator]; simp
+
+/-- On a Reeb-invariant form (`𝓛_ξ α = 0`), `d_q² α = 0` for every `q`. -/
+theorem dq_squared_operator_reeb_invariant {M : Type*} [AddCommGroup M] [Module E M] [Module R M]
+    [IsScalarTower R E M] (c : ContactOperators E) (q : Rˣ) (α : M) (hα : c.L • α = 0) :
+    (c.dq (↑q⁻¹ : R) (1 - ↑q⁻¹) * c.dq (↑q⁻¹ : R) (1 - ↑q⁻¹)) • α = 0 := by
+  rw [dq_squared_operator, smul_assoc, mul_smul c.w c.L α, hα, smul_zero, smul_zero]
+
+/-- **Converse, under injectivity of `dΘ ∧ (−)` on `𝓛_ξ α`.** Over a domain, with
+`Ω` torsion-free, if `q ≠ 1` and wedging with `dΘ` is injective on `𝓛_ξ α`, then
+`d_q² α = 0` forces `𝓛_ξ α = 0`. The injectivity is the hypothesis the
+statement names: it holds on horizontal forms of degree below `½ rank H` by the
+Lefschetz property of the symplectic form `dΘ` on `H`. -/
+theorem dq_squared_operator_converse [IsDomain R] {M : Type*} [AddCommGroup M] [Module E M] [Module R M]
+    [IsScalarTower R E M] [NoZeroSMulDivisors R M] (c : ContactOperators E) (q : Rˣ)
+    (hq : q ≠ 1) (α : M) (hinj : c.w • (c.L • α) = 0 → c.L • α = 0)
+    (h : (c.dq (↑q⁻¹ : R) (1 - ↑q⁻¹) * c.dq (↑q⁻¹ : R) (1 - ↑q⁻¹)) • α = 0) :
+    c.L • α = 0 := by
+  rw [dq_squared_operator, smul_assoc, mul_smul c.w c.L α] at h
+  apply hinj
+  have hab : ((↑q⁻¹ : R) * (1 - ↑q⁻¹)) ≠ 0 := by
+    refine mul_ne_zero (Units.ne_zero _) ?_
+    intro h0
+    apply hq
+    have : ((q⁻¹ : Rˣ) : R) = 1 := (sub_eq_zero.mp h0).symm
+    exact inv_eq_one.mp (Units.val_eq_one.mp this)
+  exact (smul_eq_zero.mp h).resolve_left hab
 
 end QOU

@@ -351,6 +351,58 @@ theorem kron_groebner_elimination_package {n : ℕ} (c0 ci0 : Fin n → K)
    (buchberger_degree2_series_resistance hc1 hc2).2,
    kennelly_delta_to_star_exact hx hy hz hs⟩
 
+/-! ## §5 The full statement, item by item
+
+`kron_groebner_elimination_package` keeps one clause per item over a field. The theorem below
+states every clause of `prop:kron-groebner-elimination` in the generality the proposition asserts:
+items 1, 3 (cleared forms) and 4 over every commutative ring `R`, items 2 and 3 (divided forms)
+over every field `K` (the section variable). -/
+
+/-- **`prop:kron-groebner-elimination`, all four items.** -/
+theorem kron_groebner_elimination_full (R : Type*) [CommRing R] :
+    -- Item 1: the cleared S-polynomial is in the ideal, has no `φ₀`, and is the cleared Kron form
+    (∀ {n : ℕ} (c0 ci0 : Fin n → R) (c : Fin n → Fin n → R) (i : Fin n),
+        buchbergerKclSpoly c0 ci0 c i ∈ kclIdeal c0 ci0 c ∧
+        (∀ m : CircuitVar n →₀ ℕ, m CircuitVar.phi0 ≠ 0 →
+          coeff m (buchbergerKclSpoly c0 ci0 c i) = 0) ∧
+        buchbergerKclSpoly c0 ci0 c i = clearedKronPoly c0 ci0 c i ∧
+        internalDeg c0 * boundaryDeg ci0 c i - ci0 i * c0 i =
+          ∑ j ∈ univ.erase i, (internalDeg c0 * c i j + ci0 i * c0 j)) ∧
+    -- Item 2: normalising by `d₀` gives the Kron-reduced KCL polynomial
+    (∀ {n : ℕ} (c0 ci0 : Fin n → K) (c : Fin n → Fin n → K), internalDeg c0 ≠ 0 →
+        ∀ i : Fin n,
+        C (internalDeg c0)⁻¹ * buchbergerKclSpoly c0 ci0 c i = normalizedKronPoly c0 ci0 c i) ∧
+    -- Item 3: series and star–triangle laws
+    (∀ c1 c2 phi0 phi1 phi2 J1 J2 : R,
+        c2 * (J1 - c1 * (phi1 - phi0)) + c1 * (J2 - c2 * (phi0 - phi2)) + c1 * (J1 - J2) =
+          (c1 + c2) * J1 - c1 * c2 * (phi1 - phi2)) ∧
+    (∀ c1 c2 : K, c1 ≠ 0 → c2 ≠ 0 →
+        kronConductance ![c1, c2] ![c1, c2] (fun _ _ => 0) 0 1 = c1 * c2 / (c1 + c2) ∧
+          (c1 * c2 / (c1 + c2))⁻¹ = c1⁻¹ + c2⁻¹) ∧
+    (∀ ya yb yc phi0 phia phib phic Ja Jb Jc : R,
+        (yb + yc) * (Ja - ya * (phia - phi0)) - ya * (Jb - yb * (phib - phi0))
+          - ya * (Jc - yc * (phic - phi0)) + ya * (Ja + Jb + Jc) =
+        (ya + yb + yc) * Ja - (ya * yb * (phia - phib) + ya * yc * (phia - phic))) ∧
+    (∀ x y z : K, x ≠ 0 → y ≠ 0 → z ≠ 0 → x * y + y * z + z * x ≠ 0 →
+        kronConductance ![(x * y + y * z + z * x) / y, (x * y + y * z + z * x) / z,
+            (x * y + y * z + z * x) / x]
+          ![(x * y + y * z + z * x) / y, (x * y + y * z + z * x) / z,
+            (x * y + y * z + z * x) / x] (fun _ _ => 0) 0 1 = x) ∧
+    -- Item 4: block elimination is the Dirichlet-to-Neumann Schur complement
+    (∀ {B U : Type} [Fintype B] [DecidableEq B] [Fintype U] [DecidableEq U]
+        (L_BB : Matrix B B R) (L_BU : Matrix B U R) (L_UB : Matrix U B R) (L_UU M : Matrix U U R),
+        M * L_UU = 1 → ∀ (phiB : B → R) (phiU : U → R),
+        L_UU *ᵥ phiU + L_UB *ᵥ phiB = 0 →
+        L_BB *ᵥ phiB + L_BU *ᵥ phiU = (L_BB - L_BU * M * L_UB) *ᵥ phiB) :=
+  ⟨fun c0 ci0 c i => ⟨buchberger_kcl_spoly_mem_ideal c0 ci0 c i,
+      buchberger_kcl_spoly_eliminates_phi0 c0 ci0 c i,
+      buchberger_kcl_spoly_eq_cleared_kron c0 ci0 c i, cleared_kron_degree_identity c0 ci0 c i⟩,
+    fun c0 ci0 c hd0 i => buchberger_kcl_elimination_eq_kron_schur c0 ci0 c hd0 i,
+    ohm_kcl_series_elimination, fun _ _ h1 h2 => buchberger_degree2_series_resistance h1 h2,
+    ohm_kcl_quadratic_elimination, fun _ _ _ hx hy hz hs => kennelly_delta_to_star_exact hx hy hz hs,
+    fun L_BB L_BU L_UB L_UU M hM phiB phiU hInt =>
+      block_kcl_elimination_eq_dirichlet_to_neumann L_BB L_BU L_UB L_UU M hM phiB phiU hInt⟩
+
 end Field
 
 end MathlibExt.Electrical.KronGroebnerElimination

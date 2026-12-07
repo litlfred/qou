@@ -78,6 +78,34 @@ theorem bar_steps (x xi : R) :
   simp only [dPlus, dMinus, dTwo, hStep]
   exact ⟨by ring, by ring, by ring, by ring⟩
 
+/-- **The bare energy ratio, for any unit `q − 1`.** If `x x⁻¹ = 1` and `(x − 1) u = 1`, then
+`Δ₋ u² = x⁻¹ u` (that is `Δ₋/Δ₊² = 1/(q(q − 1))`), and the bar image `x/(x⁻¹ − 1)` of this
+ratio is `−x³` times it: `(−x³ · x⁻¹u)(x⁻¹ − 1) = x`. -/
+theorem energy_ratio_and_bar {x xi u : R} (hx : x * xi = 1) (hu : (x - 1) * u = 1) :
+    dMinus xi * u ^ 2 = xi * u ∧ (-x ^ 3 * (xi * u)) * (xi - 1) = x := by
+  simp only [dMinus, QStep.stepBwd]
+  constructor
+  · linear_combination (xi * u) * hu - u ^ 2 * hx
+  · linear_combination (-u * x * (x * xi - x + 1)) * hx + x * hu
+
+/-- **The ratio is not bar-invariant.** At `q = 2` over `ℚ` the ratio `1/(q(q − 1))` is
+`1/2` while its bar image `q/(q⁻¹ − 1)` is `−4`. -/
+theorem energy_ratio_not_bar_invariant :
+    (2 : ℚ)⁻¹ * (2 - 1)⁻¹ ≠ 2 / ((2 : ℚ)⁻¹ - 1) := by norm_num
+
+/-- **`prop:q-step-identities`, bundled.** For `x x⁻¹ = 1` in a commutative ring: the step
+identities (items 1–3), the bar laws, and, when `x − 1` has inverse `u`, the value of the bare
+energy ratio and its bar image (`−x³` times the ratio). -/
+theorem q_step_identities {x xi : R} (hx : x * xi = 1) :
+    (dPlus x = x * dMinus xi ∧ hStep x xi = dPlus x + dMinus xi ∧
+      dPlus x - dMinus xi = dTwo x xi ∧ dTwo x xi = qTwo x xi - 2 ∧
+      hStep x xi ^ 2 = (qTwo x xi + 2) * dTwo x xi)
+    ∧ (dPlus xi = -dMinus xi ∧ dMinus x = -dPlus x ∧ dTwo xi x = dTwo x xi ∧
+      hStep xi x = -hStep x xi)
+    ∧ ∀ u : R, (x - 1) * u = 1 →
+      dMinus xi * u ^ 2 = xi * u ∧ (-x ^ 3 * (xi * u)) * (xi - 1) = x :=
+  ⟨step_identities hx, bar_steps x xi, fun _ hu => energy_ratio_and_bar hx hu⟩
+
 end Steps
 
 /-! ## Over `QouUniversalInput R` -/

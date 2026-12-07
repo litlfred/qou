@@ -24,7 +24,7 @@
     "uniqueness",
     "mass-identity"
   ],
-  "leanRef": "qou:QOU.MassIdentity.unique",
+  "leanRef": "qou:QOU.MassIdentity.scaling_of_induced_comultiplication",
   "text": "mass-identity-unique.md",
   "leanSource": "mass-identity-unique.lean",
   "provenance": "authored"

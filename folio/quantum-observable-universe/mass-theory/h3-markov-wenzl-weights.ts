@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:h3-markov-wenzl-weights",
   title:
     "Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial): $y_{(3)} = [4]_q/[2]_q^3$, $y_{(2,1)} = 1/[2]_q^2$, $y_{(1^3)} = 0$",
-  lean: { ref: "qou:QOU.BraidsAndKnots.h3_markov_wenzl_weights" },
+  lean: { ref: "qou:QOU.MassTheory.Backing.H3MarkovWenzlWeights.h3_markov_wenzl_weights" },
   uses: [
     "prop:borromean-markov-trace-closed-form",
   ],

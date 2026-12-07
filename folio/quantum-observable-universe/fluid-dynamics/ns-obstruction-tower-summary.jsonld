@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-levi-degeneracy"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-ns-obstruction-tower",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-ns-obstruction-tower",
   "tags": [
     "navier-stokes",
     "obstruction",

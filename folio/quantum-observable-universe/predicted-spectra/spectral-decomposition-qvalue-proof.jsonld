@@ -16,7 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue",
     "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix",
-    "papers/quantum-observable-universe/blocks/prop-rj-canonical-inner-product",
     "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
     "papers/quantum-observable-universe/blocks/rem-y-lambda-sign-pattern",
     "papers/quantum-observable-universe/blocks/prop-cohomological-embedding"

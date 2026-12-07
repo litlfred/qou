@@ -15,7 +15,7 @@
   "title": "Magnitude, transition classes, and what the QOU predicts",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-skein-coulomb-enhancement",
-    "papers/quantum-observable-universe/blocks/prop-hadron-half-life",
+    "papers/quantum-observable-universe/blocks/def-hadron-half-life",
     "papers/quantum-observable-universe/blocks/def-electron-knot"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-skein-coulomb-enhancement",

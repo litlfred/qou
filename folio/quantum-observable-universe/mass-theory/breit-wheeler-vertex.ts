@@ -4,13 +4,24 @@ export default remark({
   label: "rem:breit-wheeler-vertex",
   title: "Breit--Wheeler vertex: photon polarisation states as Hecke generators on the exceptional divisor",
   interprets: "def:exceptional-divisor",
-  uses: ["def:vertex-operator"],
+  uses: ["def:vertex-operator", "def:photon"],
+  cites: ["kazhdan-lusztig1979"],
   tags: [
     "breit-wheeler", "photon", "polarisation",
     "pair-creation", "exceptional-divisor", "reeb-bundle",
     "hecke-generator", "trefoil",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body:
+        "Owner, 2026-12-07: \"Fix all issues and keep trying to close gaps.\" The sentence that the Hecke computation " +
+        "must supply both the electron word and its mirror now cites the proved identity: the mirror-basis coefficient of " +
+        "sigma0^-1 sigma1^-1 sigma0^-1 in gamma(phi)gamma(psi) equals the electron's, phi01 psi0 + phi1 psi01 " +
+        "(Kazhdan-Lusztig unitriangularity; Lean `breitWheelerProduct_mirror_ce` in the sibling of def:breit-wheeler-pair-production). " +
+        "Audit: docs/audits/2026-12-07-breit-wheeler-positron-amplitude.md. The selection-rule caveat below is unchanged.",
+    },
     {
       kind: "caveat",
       date: "2026-11-15",
