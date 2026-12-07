@@ -1,6 +1,6 @@
-import { proposition } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default proposition({
+export default definition({
   authorNotes: [
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
     {
@@ -16,7 +16,8 @@ export default proposition({
         "**What the classification actually is, and why it is not $\\mathbb{Z}$ — bean `qou-oyty` option 3, answered.** `QOU/Mathlib/HeckeExtOne.lean` computes the extensions of one Hecke eigenline by the other as $R/(\\alpha - \\beta)$ over any commutative ring. That computation is correct and is retained. It does **not** restore this block's claim, for two reasons the file now records. (i) *Normalisation.* The value depends on which Hecke relation is meant, because it depends on the difference of the eigenvalues. Under $(T - q)(T + 1) = 0$ (`HeckeAnyonicSubstrate`) the answer is $\\mathbb{Z}[q, q^{-1}]/(q+1) \\cong \\mathbb{Z}$; under $(\\sigma - q)(\\sigma + q^{-1}) = 0$ it is $\\mathbb{Z}[q, q^{-1}]/(q^2+1) \\cong \\mathbb{Z}[i]$. This block is under the second — that is the relation [`rem:hecke-algebra-from-braiding`](#rem:hecke-algebra-from-braiding) uses to define $H_n(R, q)$, and the eigenvalues $q$ and $-q^{-1}$ are how [`rem:phase-transition-interpretation`](#rem:phase-transition-interpretation) names the channels. $\\mathbb{Z}[i]$ is $\\mathbb{Z}^2$ as a group and has no distinguished generator, so the Hopf invariant of $\\pi_3(S^2) = \\mathbb{Z}$ cannot generate it. (ii) *Ring.* Under that normalisation the classification is supported on $q^2 + 1 = 0$, which no real $q$ satisfies; `ExtensionClass.heckeSES_isSplit_of_ordered` proves the sequence splits at **every** nonzero $q$ in an ordered field. So on the archimedean side, where this block lives, there is no substrate value — root of unity or otherwise — at which a non-split extension exists.",
     },
   ],
-  label: "prop:phase-transition-boundary",
+  label: "def:phase-transition-boundary",
+  renamedFrom: ["prop:phase-transition-boundary"],
   title: "Phase transitions as $S^3$ boundary actions",
   tags: [
     "phase-transition",

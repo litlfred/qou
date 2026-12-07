@@ -13,6 +13,9 @@
   "label": "prop:delta-lambda-dt-index-unification",
   "kind": "proposition",
   "title": "$\\Delta_\\lambda = (-1)^{n(\\lambda)}\\dim V_\\lambda$ is a DT/3d-index Euler characteristic with geometric chirality",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-delta-lambda-dt-index-unification"
+  ],
   "tags": [
     "delta-lambda",
     "dt-index",

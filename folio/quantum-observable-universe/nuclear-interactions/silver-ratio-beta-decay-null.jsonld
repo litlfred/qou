@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-per-block-hopf-jones-absorption-pattern"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-silver-ratio-beta-decay-null"
+  ],
   "cites": [
     "references/wenzl1988",
     "references/hoefsmit1974"

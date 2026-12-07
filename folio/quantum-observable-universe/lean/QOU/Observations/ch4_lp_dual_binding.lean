@@ -6,8 +6,8 @@ import Mathlib.Tactic.Ring
 /-!
 # QOU.Molecular.ch4_lp_dual_binding
 
-**Proposition (conditional on [`conj:q-integer-mass-formula`])**
-([`prop:ch4-lp-dual-binding`](../../../quantum-observable-universe/molecular-construction/ch4-lp-dual-binding.md)):
+**Conjecture (conditional on [`conj:q-integer-mass-formula`])**
+([`conj:ch4-lp-dual-binding`](../../../quantum-observable-universe/molecular-construction/ch4-lp-dual-binding.md)):
 *The LP dual of the CH₄ molecular braid in `H₂₆(q)` selects the
 `S₄`-symmetric strand ordering as the ground state.  The four C–H bond
 energies are equal by symmetry, and the total binding energy is exactly

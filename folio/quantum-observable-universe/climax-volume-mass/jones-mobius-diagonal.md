@@ -10,9 +10,13 @@ $$
   \;-\;
   \underbrace{C(\varrho)}_{\text{diagonal contact}} ,
 $$
-*Then the contact coefficient $C(\varrho)$ is the fundamental ($N=2$) Markov trace, whose braid closure is the Jones polynomial ([Jones–Markov trace](#thm:jones-markov-trace))*
+*Assume the contact hypothesis: the contact coefficient $C(\varrho)$ is the fundamental ($N=2$) Markov trace of a braid $\beta_K$ whose closure is the knot $K$ of $\varrho$,*
 $$
-  C(\varrho) \;=\; \mathrm{tr}_M(\rho(\beta_K)) \;=\; J_K(q).
+  C(\varrho) \;=\; \mathrm{tr}_M(\rho(\beta_K)).
+$$
+*Then $C(\varrho)$ is the Jones polynomial of $K$ ([Jones–Markov trace](#thm:jones-markov-trace)),*
+$$
+  C(\varrho) \;=\; J_K(q).
 $$
 *Consequently*
 $$
