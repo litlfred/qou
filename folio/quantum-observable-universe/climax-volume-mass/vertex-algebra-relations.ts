@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "QUO-2 restated (owner card, group B statement fixes): conjugation-invariant elements are central, not scalar. The Lean hypothesis class `HeckeObservability` in `vertex-algebra-relations.lean` still states the old conclusion `f = c · 1`, which is false for n >= 2 (sigma_1 is central in H_2(q)); the formaliser should restate it as centrality, or as scalar action on each Wedderburn block. The inline proof moved to `prf:vertex-algebra-relations`." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): — [`MarkovGramDegenerate.lean`](../lean/QOU/QBeta/MarkovGramDegenerate.lean)" },
     {
       kind: "status",
