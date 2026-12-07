@@ -45,7 +45,7 @@ Now:
   algebra (`finite_cascade_depth_of_cutoff`, sorry-free).
 
 The base class carries only **data + genuine physical inputs** (`1 < q`,
-`Re_q = 2/(q−1)`, `0 < ε`, `0 < C_q`, the opaque mode count); no field
+the flow scale `N_flow ≥ 1` with `Re_q = 2·N_flow`, `0 < ε`, `0 < C_q`, the opaque mode count); no field
 is any of the four conclusions.  The cascade-model class adds the one
 named modeling hypothesis; the file is now sorry-free.
 -/
@@ -60,9 +60,13 @@ class QTurbulenceSpectrumContext where
   /-- The substrate parameter `q : ℝ`. -/
   q : ℝ
   q_gt_one : 1 < q
-  /-- Planck–Reynolds number `Re_q = 2 / (q − 1)`. -/
+  /-- Number of grains the flow spans (the flow scale, a positive count). -/
+  N_flow : ℕ
+  N_flow_pos : 0 < N_flow
+  /-- Planck–Reynolds number at that scale, `Re = 2·N_flow`
+      (`rem:planck-reynolds`: velocity, length and viscosity in one chart). -/
   Re_q : ℝ
-  Re_q_eq : Re_q = 2 / (q - 1)
+  Re_q_eq : Re_q = 2 * (N_flow : ℝ)
   /-- Number of active modes in the cascade (opaque physical datum;
       claim (iii) bounds it). -/
   N_modes : ℕ
@@ -181,7 +185,7 @@ theorem finite_cascade_depth_of_cutoff [cm : QTurbulenceCascadeModel] :
   have hlogq : 0 < Real.log cm.q := Real.log_pos hq
   have hRe : 0 < cm.Re_q := by
     rw [cm.Re_q_eq]
-    exact div_pos two_pos (sub_pos.mpr hq)
+    exact mul_pos two_pos (Nat.cast_pos.mpr cm.N_flow_pos)
   have hlog : Real.log (cm.q ^ cm.N_modes) ≤ Real.log (cm.Re_q ^ ((3 : ℝ) / 4)) :=
     Real.log_le_log (pow_pos hq0 _) cm.cutoff
   rw [Real.log_pow, Real.log_rpow hRe] at hlog
@@ -199,7 +203,8 @@ theorem finite_cascade_depth_unconstrained_false :
     ¬ ∀ ctx : QTurbulenceSpectrumContext,
         (ctx.N_modes : ℝ) ≤ (3 : ℝ) / 4 * Real.log ctx.Re_q / Real.log ctx.q := by
   intro h
-  have := h { q := 2, q_gt_one := by norm_num, Re_q := 2 / (2 - 1), Re_q_eq := rfl,
+  have := h { q := 2, q_gt_one := by norm_num, N_flow := 1, N_flow_pos := by norm_num,
+              Re_q := 2 * ((1 : ℕ) : ℝ), Re_q_eq := rfl,
               N_modes := 1000000, ε := 1, ε_pos := by norm_num,
               C_q := 1, C_q_pos := by norm_num }
   norm_num at this
@@ -238,15 +243,17 @@ theorem q_turbulence_spectrum [cm : QTurbulenceCascadeModel] :
 
 /-- **Concrete multi-mode inhabited witness** for `QTurbulenceCascadeModel`
     (bean `q_turbulence_spectrum` under `qou-uot9`).
-    At `q = 9/8 > 1`, the Planck–Reynolds number is
-    `Re_q = 2 / (9/8 − 1) = 16 = 2⁴`, so the Kolmogorov dissipation scale is
+    At `q = 9/8 > 1` and a flow across `N_flow = 8` grains, the Planck–Reynolds
+    number is `Re_q = 2·8 = 16 = 2⁴`, so the Kolmogorov dissipation scale is
     `Re_q^{3/4} = (2⁴)^{3/4} = 2³ = 8`.  With `N_modes = 3` active modes,
     `q^3 = (9/8)^3 = 729/512 ≤ 8 = Re_q^{3/4}`, discharging `cutoff` with
     strictly positive mode count `N_modes = 3`. -/
 noncomputable def canonicalQTurbulenceCascadeModel : QTurbulenceCascadeModel where
   q := 9 / 8
   q_gt_one := by norm_num
-  Re_q := 2 / (9 / 8 - 1)
+  N_flow := 8
+  N_flow_pos := by norm_num
+  Re_q := 2 * ((8 : ℕ) : ℝ)
   Re_q_eq := rfl
   N_modes := 3
   ε := 1
@@ -254,7 +261,7 @@ noncomputable def canonicalQTurbulenceCascadeModel : QTurbulenceCascadeModel whe
   C_q := 1
   C_q_pos := by norm_num
   cutoff := by
-    have h16 : (2 / (9 / 8 - 1) : ℝ) = (2 : ℝ) ^ (4 : ℝ) := by norm_num
+    have h16 : (2 * ((8 : ℕ) : ℝ) : ℝ) = (2 : ℝ) ^ (4 : ℝ) := by norm_num
     rw [h16, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
     norm_num
 

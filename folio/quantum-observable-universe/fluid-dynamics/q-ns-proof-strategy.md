@@ -13,9 +13,9 @@ At $q = 1$ the damping coefficient vanishes; at $q > 1$ it
 provides a linear restoring term.
 
 **Step 2: Effective cascade cutoff.**
-The [Planck--Reynolds number](#rem:planck-reynolds)
-$\mathrm{Re}_q = 2/(q-1)$ bounds the inertial-range modes via
-$N_{\mathrm{eff}} \leq \lfloor \log_q(\mathrm{Re}_q^{3/4})
+For a flow spanning $N$ grains, the [Planck--Reynolds number](#rem:planck-reynolds)
+$\mathrm{Re}(N) = 2N$ bounds the inertial-range modes via
+$N_{\mathrm{eff}} \leq \lfloor \log_q(\mathrm{Re}(N)^{3/4})
 \rfloor < \infty$.  Modes above $N_{\mathrm{eff}}$ lie in the
 exponential dissipation tail, motivating finite-dimensional Galerkin
 truncations that are globally well-posed by Picard--Lindelöf before

@@ -207,3 +207,19 @@ These are drafts on PR #13091, for the owner's block-by-block review.
 - `fluid-dynamics/root-of-unity-truncation.md` (`[k]_q > Re_q^{1/2}`)
 - `fluid-dynamics/vortex-intensity-modes-table-data.md`, and the two author notes of `rem:planck-reynolds` (four modes at q ≈ 1.110)
 - `notation/notation-collisions.md` (cascade depth)
+
+## 10. The dependants, fixed (owner, 22:09Z: *"Fix them"*; bean `qou-jwjg`)
+
+Each block replaces `Re_q = 2/(q−1)` by `Re(N) = 2N` for a flow that spans `N` grains. The old text and Lean
+are in fsh-guts at 809a877a5e.
+
+| block | change |
+|---|---|
+| `conj:q-turbulence-spectrum` | hypothesis "flow spanning `N` grains"; depth `⌊¾ ln(2N)/ln q⌋`; the `q ≈ 1.110 → 21 modes` and `k_max ≈ 4` sentences are removed |
+| Lean `QTurbulenceSpectrumContext` | new fields `N_flow`, `N_flow_pos`; `Re_q_eq : Re_q = 2·N_flow`. The witness is `q = 9/8`, `N_flow = 8` (Re = 16 as before); `lean-verify` exits 0, sorry-free |
+| `p2-critical-exponent` | `N_eff ≈ ¾ ln(2N)/ε`. The cascade closure still gives `α = 4/3`; the factor `ln(1/ε)^{4/3}` becomes `(ln 2N)^{4/3}` |
+| `q-ns-proof-strategy` | step 2 uses `Re(N)` |
+| `p4-universality-argument` | the mode count depends on `N`, and on `q` only through `log_q` |
+| `root-of-unity-truncation` | the damping threshold is `[k]_q > Re(N)^{1/2}` |
+| `vortex-intensity-modes-table-data`, `notation-collisions` | `Re(N) = 2N` |
+| `rem:planck-reynolds` (`.ts`) | title "at the grain scale". The two author notes (transitional at q ≈ 1.110, four modes) are binned, and the foreshadows of the old turbulence dial are dropped |
