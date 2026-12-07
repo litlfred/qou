@@ -8,7 +8,7 @@ tags:
     - content
     - needs-owner
 created_at: 2026-12-03T13:45:00Z
-updated_at: 2026-12-07T14:20:00Z
+updated_at: 2026-12-07T14:05:00Z
 parent: qou-ufju
 ---
 
@@ -19,3 +19,5 @@ The QA check exists: folio/pipeline/qa-content-audit.ts, class Q1. Run 2026-12-0
 ## 2026-12-07 — UI milestone thread (session_01Qmmkt8jubMAbobwUnGD4eY)
 
 16 Q1 hits on main e38f299. Rename list drafted for the owner: /mnt/project-files/ui-milestone-2026-12-07/content-proposals.md §A; owner card posted in the UI milestone thread. Not applied.
+
+Owner card 2026-12-07 13:39Z: "Apply both as drafted". Applied in qou PR #12874 (commit 49f8848, ready for review): Q1 16 → 0, Q3 14 → 6 (the 6 name the companion paper). Close when #12874 merges.
