@@ -12,7 +12,7 @@
   ],
   "label": "prop:transcription-fibre-rank-two",
   "kind": "proposition",
-  "title": "Classical specialization forces fibre rank two and rational emergent unitarity",
+  "title": "Fibre rank two from polynomial growth or classical specialization, and rational emergent unitarity",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity",

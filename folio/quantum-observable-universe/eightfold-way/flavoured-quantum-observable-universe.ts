@@ -15,13 +15,14 @@ export default definition({
   label: "def:flavoured-quantum-observable-universe",
   title: "Flavoured quantum observable universe",
   defines: ["flavoured-quantum-observable-universe", "colour-fundamental"],
-  uses: ["def:quantum-observable-universe", "prop:schur-weyl-eightfold"],
+  uses: ["def:quantum-observable-universe", "prop:schur-weyl-eightfold", "conj:fibre-polynomial-growth"],
   cites: ["greenberg1964"],
   lean: {
     ref: "qou:QOU.FlavouredQuantumObservableUniverse",
   },
   tags: ["eightfold", "flavour", "axiom-datum", "volume-form"],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Owner card tap 22:10:21Z 2026-12-07, verbatim \"All fixes, rely on the N46 link\" on \"Apply the rank-two fixes now that Lean derives rank two from N46?\". Under the classical count Λ³W ≅ 𝟙 is consistent only with n = 3 and Λ²V ≅ 𝟙 only with dim V = 2; the rank of V is carried by named choice N46 (conj:fibre-polynomial-growth), that of W by the datum N34. Record: docs/audits/2026-12-07-qou-ihvf-rank-two-status.md §4, fix R12." },
     { kind: "note", date: "2026-12-07", body: "Provenance relocated from the block prose by the voice-leak drain (qou-d4kh, 2026-12-07); see docs/coordination/owner-rulings.md for each ruling: Since the 2026-12-05 owner ruling > $W$ is read; (owner ruling 2026-12-05: keep shared, do not split)" },
     {
       kind: "refined-framing",

@@ -13,6 +13,9 @@
   "label": "prose:intro-math-highlights",
   "kind": "prose",
   "title": "Results for mathematicians",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
+  ],
   "text": "intro-math-highlights.md",
   "provenance": "authored"
 }

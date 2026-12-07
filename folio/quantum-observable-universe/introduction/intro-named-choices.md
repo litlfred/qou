@@ -60,7 +60,7 @@ Each named choice below is adopted rather than derived; its full statement is in
 | The Koide quotient $2/3$ ([post-transcription Koide trace](#prop:koide-fibre-generation-weight)) | the generation weight read after transcription (former :refterm[N14]{#named-choice-n14}) |
 | The meson word is the Hopf class $\sigma_0^{\pm 2}$ ([meson](#def:categorical-meson)) | :refterm[N26]{#named-choice-n26} |
 | On three strands with zero pairwise linking, the shortest non-split pure words are the four vertex cubes, the first of which is the Borromean word | :refterm[N26]{#named-choice-n26} |
-| The colour fundamental has rank three, and the generating object is $\mathbf 5 = W \oplus V$ (former N35) | :refterm[N34]{#named-choice-n34}, with rank two derived |
+| The colour fundamental has rank three, and the generating object is $\mathbf 5 = W \oplus V$ (former N35) | :refterm[N34]{#named-choice-n34}, with rank two derived given :refterm[N46]{#named-choice-n46} |
 | The three pairs of colour strands in a colour singlet lie in the $-q^{-1}$ channel (former N36, in part) | :refterm[N34]{#named-choice-n34} |
 | The bonded pair of two nucleons lies in the $-q^{-1}$ channel (former N11) | the cup–cap bond word $e = q - \sigma$ (owner ruling 2026-12-07) |
 | The gravity term is the Palatini four-form (former N27) | :refterm[N28]{#named-choice-n28}, with the [categorical action](#prop:qou-canonical-action) |
@@ -74,5 +74,5 @@ Each named choice below is adopted rather than derived; its full statement is in
 
 - **Fibre functors.** For $q$ not a root of unity, the fibre functors on $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ are classified by non-degenerate bilinear forms \cite{etingof-ostrik2004} \cite{bichon2003}.
 - **Temperley–Lieb.** $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ is the idempotent completion of the Temperley–Lieb category.
-- **Unitary duality.** The unitary fibre functors are those of \cite{bichon-derijdt-vaes2006}, used in [rank two from unitarity](#prop:transcription-fibre-rank-two).
+- **Unitary duality.** The unitary fibre functors are those of \cite{bichon-derijdt-vaes2006}; their bound $n \le \lvert q + q^{-1}\rvert$ depends on the value of $q$ and is not used. Rank two is carried by :refterm[N46]{#named-choice-n46}, and unitarity at rank two is proved without this premise ([rank two](#prop:transcription-fibre-rank-two), item 2).
 - **Exclusion principle.** A matter strand pair lies in the $-q^{-1}$ channel of the crossing, which at $q = 1$ is $f(j,i) = -f(i,j)$, so the two-strand pair content of a generation is $\Lambda^2\mathbf 5$ and not $\mathrm{Sym}^2\mathbf 5$ ([Hecke sign channel](#prop:hecke-sign-channel-is-fermi), [Fermi pair wedge](#prop:fermi-pair-wedge)). This is Pauli's exclusion principle, the spin–statistics connection, here in the form of the statistics of superselection sectors \cite{doplicher-haag-roberts1971}. It is not forced: cancellation of the cubic trace does not exclude $\mathrm{Sym}^2\mathbf 5$ ([Fermi pair wedge](#prop:fermi-pair-wedge), item 4). Former N36.

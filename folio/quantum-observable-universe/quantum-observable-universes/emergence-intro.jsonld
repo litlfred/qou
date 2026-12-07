@@ -12,6 +12,9 @@
   ],
   "label": "sec:emergence-intro",
   "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
+  ],
   "text": "emergence-intro.md",
   "provenance": "authored"
 }

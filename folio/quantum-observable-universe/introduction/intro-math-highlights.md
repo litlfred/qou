@@ -10,7 +10,7 @@ Lean without `sorry`, and links to the statement in the paper.
 | Knots and volume | [All-orders saddle jets over $\mathbb{Q}$ and separation of five knots by their cuts](#thm:all-orders-saddle-and-knot-cut-separation) | new |
 | $q$-series | [Jacobi triple product from finite bilateral Rothe identities](#thm:mtower-jacobi-triple-product-rothe), over any commutative ring | new, easier proof |
 | Networks and Gröbner bases | [Kron reduction as division-free Buchberger elimination](#prop:kron-groebner-elimination), over any commutative ring | new, easier proof |
-| Hecke algebras | [Classical specialisation forces fibre rank two](#prop:transcription-fibre-rank-two), with rational unitarity and no square roots | new |
+| Hecke algebras | [Polynomial growth of the fibre forces rank two](#prop:transcription-fibre-rank-two) (given :refterm[N46]{#named-choice-n46}, with no $q$), with rational unitarity and no square roots | new |
 | Cuts and surreals | [Continued fractions as Stern–Brocot words and located Lawvere cuts](#prop:stern-brocot-lawvere-cuts), with no field of fractions | new |
 | Cuts and surreals | [Staged rational Lawvere cuts](#thm:staged-surreal-lawvere-cuts): what survives when the continuum projection is withheld | new |
 | Collatz | [Evaluation at $q = 1$ projects $\mathcal{C}_q$-orbits to Syracuse trajectories](#prop:q-syracuse-lift), and [bounded-support orbits enter a finite cycle](#prop:laurent-bounded-window) | new |
