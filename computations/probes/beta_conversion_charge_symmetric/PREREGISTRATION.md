@@ -34,3 +34,7 @@ The ladder step and the Coulomb are used exactly as on main. The measured Q_n is
 ## Addendum 1 (written before the run): T = 1 pairing arm
 
 Arm **P5** = P2 + the like-pair bonus of `conj:t1-interface-pairing` exactly as on main: P = −U₁ ln μ₊ (`t1_pair_bonus()`, ≈ 1.2785 MeV) per completed like pair, pair count ⌊N/2⌋ + ⌊Z/2⌋. Its step is P·(pairs(Z+1, N−1) − pairs(Z, N)): +P for an odd-odd parent, −P for an even-even parent, 0 for odd A. **T3:** P5 lowers the overall median |ΔQ|/Q below P2 AND lowers the even-even/odd-odd split of the mean (need − step). Not blind: the parity staggering is known. P is a Reading, not chosen here.
+
+## Addendum 2 (written before the run): ground-state placement arm, like for like
+
+Source: `computations/probes/strong_ground_state_placement/strong-by-placement.json` from PR #12901 (thread "Close the strong binding shortfall"), strong parts per nuclide "A,Z" for three placements on the one-density + octahedra + TF base. There, the S_A average loses about a quarter of absolute binding (25.45 % mean), while the ground-state placement gives 4.48 %. Arms, all from that file so the edge shares match: **G0** p_pref step + ladder, **G1** S_A step + ladder, **G2** ground-state step + ladder, **G3** G2 + T = 1 pair bonus. Ladder, Coulomb, need and Q_n as in arms P0–P5. **T4:** G2 has a lower overall median |ΔQ|/Q than G1. **T5:** G3 has median below 26.5 % (route C's P2). Transitions missing from the file are dropped and counted.
