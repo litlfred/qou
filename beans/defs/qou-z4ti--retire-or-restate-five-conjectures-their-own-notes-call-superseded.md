@@ -1,11 +1,11 @@
 ---
 # qou-z4ti
 title: Retire or restate five conjectures whose own notes call them superseded
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-07T14:20:00Z
-updated_at: 2026-12-07T17:45:00Z
+updated_at: 2026-12-07T18:33:00Z
 parent: b9cj
 ---
 
@@ -21,3 +21,4 @@ Session https://claude.ai/code/session_01Qmmkt5578rmTPRfWrgoQPV.
 
 ## Progress 2026-12-07
 All five owner cards answered. Blocks 1-3 merged in qou #12932 (weak-symmetric-normalization → definition, its historical remark retired per the no-construction-history ruling; mass-volume-factorization retired to fsh-guts; algebraic-geometric-dilog-equivalence keeps clauses 1-2, clause 3 binned). Blocks 4-5 in qou #13009 (six-term → def:six-term-mass-expression; borromean-quark → def:borromean-quark, mass paragraph binned). Done when #13009 merges. Open follow-up: "No diquark is stable" vs conj:color-superconductivity-borromean (audit C).
+Closed 2026-12-07: qou #13009 merged.
