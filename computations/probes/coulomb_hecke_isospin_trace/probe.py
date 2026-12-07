@@ -143,12 +143,22 @@ def checks_exact():
 
 # ---------------------------------------------------------------- q0 numbers
 def to_mp(x):
+    """Midpoint of an arb ball, for reporting only (the ball radius is the proved error)."""
     return mp.mpf(x.mid().str(60, radius=False))
+
+
+def ab(x):
+    """An mpf constant from the producer modules as an arb ball (60 digits)."""
+    return flint.arb(mp.nstr(x, 60))
+
+
+def V_arb(r, a, aq, hc):
+    """The #12608 Yukawa-smeared Coulomb pair potential, in arb ball arithmetic."""
+    return aq * hc / r * (1 - (-r / a).exp() * (1 + r / (2 * a)))
 
 
 def main() -> int:
     flint.ctx.prec = PREC
-    mp.mp.dps = 50
     chk = checks_exact()
     print("exact checks:", chk)
     q0 = P.q_at(dps=P.WORK_DPS)
@@ -159,6 +169,8 @@ def main() -> int:
     aq = 1 / P.ALPHA.solve_form_b_alpha_inv(q0)
     d = mp.mpf(3) / 2 * lam
     a_half = lam / 2
+    hc_a, aq_a, lam_a = ab(hbar_c), ab(aq), ab(lam)
+    d_a, a_a = 3 * lam_a / 2, lam_a / 2
     rows = []
     c1_q0 = c4_q0 = True
     h1 = True
@@ -171,8 +183,8 @@ def main() -> int:
         for i in range(A):
             for j in range(i + 1, A):
                 s = sum((pts[i][k] - pts[j][k]) ** 2 for k in range(3))
-                Vij[i][j] = L.V(d * mp.sqrt(mp.mpf(s) / 2), a_half, aq, hbar_c)
-        S = mp.fsum(Vij[i][j] for i in range(A) for j in range(i + 1, A))
+                Vij[i][j] = V_arb(d_a * (flint.arb(s) / 2).sqrt(), a_a, aq_a, hc_a)
+        S = sum(Vij[i][j] for i in range(A) for j in range(i + 1, A))
         E = {}
         dev = {}
         for zz in (Z, Z + 1):
@@ -182,12 +194,11 @@ def main() -> int:
             res = max(abs(to_mp(x)) for x in (Pk * R[0] - R[0] * Pk).entries())
             c4_q0 &= res < mp.mpf("1e-40")
             wbar = mp.mpf(zz * (zz - 1)) / (A * (A - 1))
-            Wm = [[to_mp(W[i][j]) if i != j else mp.mpf(0) for j in range(A)] for i in range(A)]
-            dev[zz] = max(abs(Wm[i][j] / wbar - 1) for i in range(A) for j in range(A) if i != j) if zz > 1 else mp.mpf(0)
-            E[("H+", zz)] = mp.fsum(Wm[i][j] * Vij[i][j] for i in range(A) for j in range(i + 1, A))
-            E[("U", zz)] = wbar * S
+            dev[zz] = max(abs(to_mp(W[i][j]) / wbar - 1) for i in range(A) for j in range(A) if i != j) if zz > 1 else mp.mpf(0)
+            E[("H+", zz)] = to_mp(sum(W[i][j] * Vij[i][j] for i in range(A) for j in range(i + 1, A)))
+            E[("U", zz)] = to_mp(flint.arb(zz * (zz - 1)) / (A * (A - 1)) * S)
             # H-: proton = |0>; by C3 (exact) this is H+ with the strand order reversed
-            E[("H-", zz)] = mp.fsum(Wm[A - 1 - i][A - 1 - j] * Vij[i][j] for i in range(A) for j in range(i + 1, A))
+            E[("H-", zz)] = to_mp(sum(W[A - 1 - i][A - 1 - j] * Vij[i][j] for i in range(A) for j in range(i + 1, A)))
         h1 &= dev[Z + 1] > mp.mpf("1e-3")
         split = mp.mpf(_ame_binding_mev(Z, A)) - mp.mpf(_ame_binding_mev(Z + 1, A))
         pred = {k: E[(k, Z + 1)] - E[(k, Z)] for k in ("U", "H+", "H-")}

@@ -18,8 +18,9 @@ state, the diagonal of `P_λ`. The Coulomb energy only sees the pair weights
 * `pairEnergy_eq_flat_add_correction`, `correction_shift`: the energy is the flat part plus a
   correction whose weights add up to zero, so a constant potential sees no correction and only the
   spread of the potential across pairs does.
-* `coulombSiteSum_smul`, `flat_energy_factor` (follow-up F2): the pure-Coulomb site sum scales as
-  `1/d`, and the flat energy is `Z(Z−1)·σ(A)` with `σ = S/(A(A−1))`, so all `A`-dependence is in `σ`.
+* `coulombSiteSum_smul`, `flat_energy_factor` (follow-up F2, division-free): the pure-Coulomb site
+  sum scales as the inverse of the spacing, and `A(A−1)` times the flat energy is `Z(Z−1)·S`, so all
+  `A`-dependence is in `S/(A(A−1))`.
 * `mirror_eq_flat_add_correction`: for two states (the two members of a mirror pair) the
   displacement is the flat displacement `2Z·S/(A(A−1))` plus the difference of the two corrections.
 
@@ -120,29 +121,31 @@ theorem mirror_eq_flat_add_correction (w₁ w₀ V : ι → ι → R) (wbar₁ w
 
 /-! ## Where the `A`-dependence sits (follow-up F2) -/
 
-/-- Pure-Coulomb site sum at spacing `d`: `Σ_{i≠j} 1/(d·ρ_ij)` over ordered pairs, with `ρ_ij` the
-distances in units of the spacing. -/
-noncomputable def coulombSiteSum {K : Type*} [Field K] (ρ : ι → ι → K) (d : K) : K :=
-  ∑ p ∈ (univ : Finset ι).offDiag, (d * ρ p.1 p.2)⁻¹
+/-- Pure-Coulomb site sum, ring-first: `k p` is the kernel value `1/(d·ρ_p)` on the ordered pair `p`,
+given only through the relation `(d·ρ_p)·k_p = 1`; no division is used. -/
+def coulombSiteSum (k : ι → ι → R) : R :=
+  ∑ p ∈ (univ : Finset ι).offDiag, k p.1 p.2
 
-/-- **Homogeneity.** The pure-Coulomb site sum scales as `1/d`. -/
-theorem coulombSiteSum_smul {K : Type*} [Field K] (ρ : ι → ι → K) (d : K) :
-    coulombSiteSum ρ d = d⁻¹ * coulombSiteSum ρ 1 := by
+/-- **Homogeneity.** If `k` is the kernel at spacing `d` and `k₁` the kernel at spacing `1`
+(`(d·ρ)·k = 1`, `ρ·k₁ = 1` on every pair) and `d·dinv = 1`, then `S(d) = dinv · S(1)`. -/
+theorem coulombSiteSum_smul (ρ k k₁ : ι → ι → R) (d dinv : R) (hd : d * dinv = 1)
+    (hk : ∀ i j, d * ρ i j * k i j = 1) (hk₁ : ∀ i j, ρ i j * k₁ i j = 1) :
+    coulombSiteSum k = dinv * coulombSiteSum k₁ := by
   unfold coulombSiteSum
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun p _ => ?_
-  rw [one_mul, mul_inv]
+  linear_combination (-k p.1 p.2) * hd + (-(k p.1 p.2 * d * dinv)) * hk₁ p.1 p.2
+    + (dinv * k₁ p.1 p.2) * hk p.1 p.2
 
-/-- **The flat Coulomb energy is `Z(Z−1)·σ(A)`.** With the flat weight fixed by
-`flat_pairWeight_eq` and `A(A−1)` invertible, the energy factors as `Z(Z−1)` times
-`σ = S/(A(A−1))`, a function of the site set alone: all `A`-dependence is in `σ`. -/
-theorem flat_energy_factor {K : Type*} [Field K] (V : ι → ι → K) (Z : ℕ) (wbar : K)
-    (hA : ((Fintype.card ι * (Fintype.card ι - 1) : ℕ) : K) ≠ 0)
-    (hw : wbar * ((Fintype.card ι * (Fintype.card ι - 1) : ℕ) : K) = ((Z * (Z - 1) : ℕ) : K)) :
-    wbar * pairEnergy (fun _ _ => 1) V
-      = ((Z * (Z - 1) : ℕ) : K) *
-        (pairEnergy (fun _ _ => 1) V / ((Fintype.card ι * (Fintype.card ι - 1) : ℕ) : K)) := by
+/-- **The flat Coulomb energy is `Z(Z−1)·σ(A)`, division-free.** If the flat weight satisfies
+`wbar · A(A−1) = Z(Z−1)` (`flat_pairWeight_eq`), then `A(A−1)` times the flat energy is
+`Z(Z−1)·S`: the energy depends on `Z` only through `Z(Z−1)`, and all `A`-dependence is in
+`S/(A(A−1))`, a function of the site set alone. -/
+theorem flat_energy_factor (V : ι → ι → R) (Z : ℕ) (wbar : R)
+    (hw : wbar * ((Fintype.card ι * (Fintype.card ι - 1) : ℕ) : R) = ((Z * (Z - 1) : ℕ) : R)) :
+    ((Fintype.card ι * (Fintype.card ι - 1) : ℕ) : R) * (wbar * pairEnergy (fun _ _ => 1) V)
+      = ((Z * (Z - 1) : ℕ) : R) * pairEnergy (fun _ _ => 1) V := by
   rw [← hw]
-  field_simp
+  ring
 
 end QOU.Nuclear.CoulombHeckePairWeight

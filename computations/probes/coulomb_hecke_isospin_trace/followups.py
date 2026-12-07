@@ -20,10 +20,11 @@ def f1():
     for A, Z in cases:
         _, _, Pk, _ = p.weights(A, Z, p.F_arb(qa))
         B = p.basis(A, Z)
-        diag = [p.to_mp(Pk[i, i]) for i in range(len(B))]
-        tr = mp.fsum(diag)
-        prof = [mp.fsum(diag[c] for c, s in enumerate(B) if (s >> i) & 1) / tr for i in range(A)]
-        ok_sum &= abs(mp.fsum(prof) - Z) < mp.mpf("1e-40")
+        diag = [Pk[i, i] for i in range(len(B))]
+        tr = sum(diag)
+        prof_a = [sum(diag[c] for c, s in enumerate(B) if (s >> i) & 1) / tr for i in range(A)]
+        ok_sum &= bool(abs(sum(prof_a) - Z) < flint.arb("1e-40"))
+        prof = [p.to_mp(x) for x in prof_a]
         flat = mp.mpf(Z) / A
         dev = [x - flat for x in prof]
         tot = mp.fsum(abs(x) for x in dev)
@@ -43,16 +44,16 @@ def f1():
 
 
 def f2():
-    mp.mp.dps = 40
-    rho = mp.sqrt(2)
+    flint.ctx.prec = p.PREC
+    rho = flint.arb(2).sqrt()
     rows, ok_neg = [], True
     for A in (13, 19, 43, 55, 79, 87, 135, 141, 177, 201, 225, 249, 279, 300):
         pts = p.L.fcc_ball(A)
-        S = mp.fsum(1 / mp.sqrt(mp.mpf(sum((pts[i][k] - pts[j][k]) ** 2 for k in range(3))) / 2)
-                    for i in range(A) for j in range(i + 1, A))
-        R = mp.cbrt(3 * A / (4 * mp.pi * rho))
-        Sb = mp.mpf(3) / 5 * A * A / R
-        dev = S / Sb - 1
+        S_a = sum(1 / (flint.arb(sum((pts[i][k] - pts[j][k]) ** 2 for k in range(3))) / 2).sqrt()
+                  for i in range(A) for j in range(i + 1, A))
+        R = (3 * flint.arb(A) / (4 * flint.arb.pi() * rho)).root(3)
+        Sb_a = flint.arb(3) / 5 * A * A / R
+        S, Sb, dev = p.to_mp(S_a), p.to_mp(Sb_a), p.to_mp(S_a / Sb_a - 1)
         ok_neg &= dev < 0
         rows.append({"A": A, "S": S, "S_ball": Sb, "dev": dev, "scaled": abs(dev) * mp.cbrt(A)})
         print(f"A={A:>3} S={mp.nstr(S, 10)} S_ball={mp.nstr(Sb, 10)} dev={mp.nstr(100 * dev, 4)} % "
