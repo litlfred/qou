@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of the Wigner np-pairing term with measurement",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-wigner-np-pairing"
+    "papers/quantum-observable-universe/blocks/rem-wigner-np-pairing"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-wigner-np-pairing",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-wigner-np-pairing",
   "text": "wigner-np-pairing-comparison.md",
   "provenance": "authored"
 }
