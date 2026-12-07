@@ -139,10 +139,12 @@ theorem logSumB_concrete {φ : ℝ} (hsin : 0 < Real.sin φ) (hd : pairDisc φ <
     (one_sub_ne_zero_of_mem_notCut (vSide_Ypair_snd hsne).hc₃)
     (vieta_hv1 hcx hv.1) (vieta_hv2 hcx hv.1 hv.2.1) (vieta_e3 hv.2.1 hv.2.2)
     hxim (arcX_normSq φ) (realRootPath_pos φ) (realRootPath_lt_one φ)
-    (im_div_Ypair_fst_pos hd hxre hxim (arcX_normSq φ))
-    (fun hb => im_div_Ypair_snd_pos hd
-      (Real.cos_neg_of_pi_div_two_lt_of_lt hb (by linarith [Real.pi_pos])) hxre hxim
-      (arcX_normSq φ))
+    (im_div_Ypair_fst_pos (Ypair_conj hd) (arcX_normSq φ)
+      (im_mul_Ypair_snd_neg hxre hxim (arcX_normSq φ)))
+    (fun hb => im_div_Ypair_snd_pos (Ypair_conj hd) (arcX_normSq φ)
+      (im_mul_Ypair_fst_neg
+        (Real.cos_neg_of_pi_div_two_lt_of_lt hb (by linarith [Real.pi_pos])) hxre hxim
+        (arcX_normSq φ)))
     hφ0 hφπ (arcX_arg (by linarith [Real.pi_pos]) (le_of_lt hφπ))
 
 /-! ### 2. The `log(−y)` derivatives, one route each -/
@@ -258,7 +260,8 @@ theorem im_div_Ypair_fst_pos' {φ : ℝ} (h : pairDisc φ < 0) (hlo : 0 ≤ φ)
     subst hφ
     rw [im_arcX_div]
     simpa using im_Ypair_fst_pos h
-  · exact im_div_Ypair_fst_pos h (arcX_re φ) (by rw [arcX_im]; exact hs0) (arcX_normSq φ)
+  · exact im_div_Ypair_fst_pos (Ypair_conj h) (arcX_normSq φ)
+      (im_mul_Ypair_snd_neg (arcX_re φ) (by rw [arcX_im]; exact hs0) (arcX_normSq φ))
 
 /-- **`|argSum| < 2π` at the pair's first branch**, by the three-way dispatch.
 
@@ -270,9 +273,11 @@ theorem abs_argSum_Ypair_fst {φ : ℝ} (h : pairDisc φ < 0) (hlo : 0 ≤ φ)
     (hhi : φ < Real.pi) :
     |argSum (arcX φ) ((Ypair φ).1)| < 2 * Real.pi := by
   have hyim : 0 < ((Ypair φ).1).im := im_Ypair_fst_pos h
-  have hy1 : ((Ypair φ).1).re < 1 := (re_Ypair_lt_one h).1
+  have hy1 : ((Ypair φ).1).re < 1 := (re_Ypair_lt_one
+      (Real.cos_le_one φ) (realRootPath_pos φ) (Ypair_conj h) (Ypair_vieta φ).1).1
   have hdiv : 0 < ((Ypair φ).1 / arcX φ).im := im_div_Ypair_fst_pos' h hlo hhi
-  have hre : ((Ypair φ).1).re = Real.cos φ - realRootPath φ / 2 := (re_Ypair_eq h).1
+  have hre : ((Ypair φ).1).re = Real.cos φ - realRootPath φ / 2 :=
+    (re_Ypair_eq (Ypair_conj h) (Ypair_vieta φ).1).1
   have ht : 0 < realRootPath φ := realRootPath_pos φ
   have hs : 0 ≤ Real.sin φ := Real.sin_nonneg_of_nonneg_of_le_pi hlo hhi.le
   rcases lt_or_ge 0 ((Ypair φ).1).re with hp | hp
@@ -320,7 +325,8 @@ theorem one_sub_ne_zero_Ypair_fst {φ : ℝ} (h : pairDisc φ < 0) (hlo : 0 ≤ 
     (1 : ℂ) - (Ypair φ).1 ≠ 0 ∧ (1 : ℂ) - arcX φ * (Ypair φ).1 ≠ 0
       ∧ (1 : ℂ) - (Ypair φ).1 / arcX φ ≠ 0 := by
   have hy : (1 : ℂ) - (Ypair φ).1 ≠ 0 :=
-    Complex.slitPlane_ne_zero (one_sub_Ypair_mem_slitPlane h).1
+    Complex.slitPlane_ne_zero (one_sub_Ypair_mem_slitPlane
+        (Real.cos_le_one φ) (realRootPath_pos φ) (Ypair_conj h) (Ypair_vieta φ).1).1
   rcases eq_or_lt_of_le (Real.sin_nonneg_of_nonneg_of_le_pi hlo hhi.le) with hs0 | hs0
   · have hφ : φ = 0 := eq_zero_of_sin_eq_zero hlo hhi hs0.symm
     subst hφ
@@ -364,7 +370,8 @@ theorem notCut_Ypair_fst {φ : ℝ} (h : pairDisc φ < 0) (hlo : 0 ≤ φ)
     (hhi : φ < Real.pi) :
     (Ypair φ).1 ∈ notCut ∧ arcX φ * (Ypair φ).1 ∈ notCut
       ∧ (Ypair φ).1 / arcX φ ∈ notCut := by
-  have hy : (Ypair φ).1 ∈ notCut := Or.inr (re_Ypair_lt_one h).1
+  have hy : (Ypair φ).1 ∈ notCut := Or.inr (re_Ypair_lt_one
+      (Real.cos_le_one φ) (realRootPath_pos φ) (Ypair_conj h) (Ypair_vieta φ).1).1
   rcases eq_or_lt_of_le (Real.sin_nonneg_of_nonneg_of_le_pi hlo hhi.le) with hs0 | hs0
   · have hφ : φ = 0 := eq_zero_of_sin_eq_zero hlo hhi hs0.symm
     subst hφ
@@ -404,7 +411,8 @@ theorem dVdy_Ypair_snd_eq_zero {φ : ℝ} (h : pairDisc φ < 0) (hlo : 0 ≤ φ)
   · intro hz
     rw [hz] at hy2
     simp at hy2
-  · exact one_sub_ne_zero_of_mem_notCut (Or.inr (re_Ypair_lt_one h).2)
+  · exact one_sub_ne_zero_of_mem_notCut (Or.inr (re_Ypair_lt_one
+      (Real.cos_le_one φ) (realRootPath_pos φ) (Ypair_conj h) (Ypair_vieta φ).1).2)
   · rw [← Ypair_conj h, one_sub_mul_conj (arcX_normSq φ)]
     exact hconj _ h3
   · rw [← Ypair_conj h, one_sub_div_conj (arcX_normSq φ)]
@@ -807,7 +815,8 @@ theorem notCut_Ypair_snd {φ : ℝ} (h : pairDisc φ < 0) (hlo : 0 ≤ φ)
     (hhi : φ < π) :
     (Ypair φ).2 ∈ notCut ∧ arcX φ * (Ypair φ).2 ∈ notCut
       ∧ (Ypair φ).2 / arcX φ ∈ notCut := by
-  have hy : (Ypair φ).2 ∈ notCut := Or.inr (re_Ypair_lt_one h).2
+  have hy : (Ypair φ).2 ∈ notCut := Or.inr (re_Ypair_lt_one
+      (Real.cos_le_one φ) (realRootPath_pos φ) (Ypair_conj h) (Ypair_vieta φ).1).2
   rcases eq_or_lt_of_le (Real.sin_nonneg_of_nonneg_of_le_pi hlo hhi.le) with hs0 | hs0
   · have hφ : φ = 0 := eq_zero_of_sin_eq_zero hlo hhi hs0.symm
     subst hφ

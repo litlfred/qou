@@ -1,5 +1,10 @@
 -- Quantum Observable Universe — Lean 4 Formalization
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.MassTheory.FiveTwoOffset.Defs
+import QOU.MassTheory.FiveTwoOffset.Bounds
+import QOU.MassTheory.FiveTwoOffset.Perturb
+import QOU.MassTheory.FiveTwoOffset.Signs
+import QOU.MassTheory.LeptonBundleNahmTauSelector
 --
 import QOU.BringsSurface.QGenericBase
 import QOU.BringsSurface.QGenericBaseReal
@@ -131,6 +136,7 @@ import QOU.Core.QuantumDilogTrunc
 import QOU.Core.DilogArgumentMaps
 import QOU.Core.FiveTwoRootVieta
 import QOU.Core.FiveTwoSaddleCubic
+import QOU.Core.ComplexCutDomains
 import QOU.Core.BlochRigidityAlgebra
 import QOU.Core.BindingLawClassInvariants
 import QOU.Core.BindingScaleCandidates
@@ -241,6 +247,7 @@ import QOU.Core.WeightedBorelCoeff
 import QOU.Core.QPochhammerThetaTerm
 import QOU.Core.BalancedThetaRecentring
 import QOU.Core.CrossingDiscriminant
+import QOU.Core.QHankelPochhammer
 import QOU.Core.C1ConnectionAlgebraicIdentities
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.DigitTower
@@ -290,6 +297,7 @@ import QOU.Core.ArgAtlas
 import QOU.Transcendental.Bridges.Periods.ComplexLog
 import QOU.Core.TowerProfile
 import QOU.Core.QExpAtlas
+import QOU.Core.QExpEulerStep
 import QOU.Core.CutAtlasCech
 import QOU.Core.LiouvilleStep
 import QOU.Transcendental.Bridges.Liouville.Liouville
@@ -537,6 +545,7 @@ import QOU.Core.HeckeGoldmanIwahori
 import QOU.Core.IntentHolonomy
 import QOU.Core.SelfDualityDegree
 import QOU.StandardModel.ColourStabilizerAction
+import QOU.StandardModel.FreezeOutMuegerCentre
 import QOU.StandardModel.ColourBridge
 import QOU.StandardModel.Particles.Words
 import QOU.StandardModel.Particles.Composites
@@ -1466,6 +1475,9 @@ import QOU.Nuclear.ChiralityGradedCount
 import QOU.Nuclear.DTChiralityBarInvolutionLink
 import QOU.Nuclear.QuiverMirrorAutomorphismExcluded
 import QOU.Nuclear.FiveTwoSaddleCurve
+import QOU.Nuclear.FiveTwoPairConj
+import QOU.Nuclear.FiveTwoSaddleRoots
+import QOU.Nuclear.FiveTwoVSide
 import QOU.Nuclear.FiveTwoStokesMatrixIdentities
 import QOU.Nuclear.FiveTwoSumRuleIntegrand
 import QOU.Transcendental.Nuclear.FiveTwoSumRuleIntegrandReal
@@ -2419,6 +2431,7 @@ import QOU.StandardModel.OctonionColourTripletSplitting
 import QOU.StandardModel.ColourOnSingleFibreThreeStrands
 import QOU.StandardModel.OctonionColourTripletComplexType
 import QOU.StandardModel.GaugeHeckeCanonicalFaithfulness
+import QOU.StandardModel.GaugeHeckeHookExteriorBurau
 import QOU.Core.FlavouredQuantumObservableUniverse
 import QOU.Core.FlavourCentralPhase
 import QOU.Core.FlavourLabelCarrier
@@ -2427,6 +2440,7 @@ import QOU.Core.HopfTraceFormula
 import QOU.Core.ExteriorQuotientNormalisation
 import QOU.StandardModel.OctonionCubeRootPhase
 import QOU.StandardModel.ColourTripletCommutant
+import QOU.StandardModel.ColourKazhdanWenzlTwist
 import QOU.StandardModel.ElectroweakBringSchwingerBridge
 import QOU.StandardModel.ElectroweakSweedlerScaleAndRGThresholds
 import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
@@ -2474,6 +2488,14 @@ import QOU.StandardModel.HyperchargeSignIsBringOrientation
 import QOU.StandardModel.BraidChiralityBlindToHyperchargeSign
 import QOU.StandardModel.HyperchargeWittClass
 import QOU.StandardModel.HyperchargeZ16Count
+import QOU.StandardModel.AnomalyInvertibleClassLeptonNumber
+import QOU.MassTheory.AnnularLabelStrandCount
+import QOU.QuantumGroup.FormalProjectiveCayleyTower
+import QOU.QuantumGroup.CayleyBranchCuts
+import QOU.QuantumGroup.PodlesStrongGrading
+import QOU.QuantumGroup.GaloisOuterSwap
+import QOU.QuantumGroup.CayleyArgWrap
+import QOU.Transcendental.QuantumGroup.ArgLikeArg
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
 import QOU.StandardModel.CharacterCompletenessTable
 import QOU.StandardModel.Sl5BrokenRoots
@@ -2787,6 +2809,10 @@ import QOU.Transcendental.MassTheory.BranchIntegerPinning
 import QOU.Transcendental.MassTheory.MarginalRatioExtensivity
 import QOU.Transcendental.MassTheory.MassVolDensity
 import QOU.Transcendental.MassTheory.SaddleOffsetZeroCut
+import QOU.Transcendental.MassTheory.FiveTwoOffset.ESum
+import QOU.Transcendental.MassTheory.FiveTwoOffset.Tower
+import QOU.Transcendental.MassTheory.FiveTwoOffset.Zero
+import QOU.Transcendental.MassTheory.LeptonBundleNahmTauSelector
 import QOU.MassTheory.InteractionFactorAlgebraicCore
 import QOU.MassTheory.TorusInflection
 import QOU.Transcendental.MassTheory.TorusInflectionReal
@@ -2936,6 +2962,9 @@ import QOU.MassTheory.MTower.ColourFidelity
 import QOU.MassTheory.MTower.ChainChartRecursion
 import QOU.MassTheory.MTower.ChainChartFactorisation
 import QOU.MassTheory.MTower.FilteredLocality
+import QOU.MassTheory.MTower.CableCut
+import QOU.MassTheory.MTower.LocalityRenewal
+import QOU.MassTheory.MTower.ColourWalkSortedWords
 import QOU.MassTheory.MTower.SlotDividedPower
 import QOU.MassTheory.MTower.ContactSpectralFunctional
 import QOU.MassTheory.MTower.LogDetSubmodular
@@ -3110,6 +3139,7 @@ import QOU.Nuclear.StrandRoutingReductionBound
 import QOU.Nuclear.ReadingThreeTraceFloor
 import QOU.Nuclear.ReadingThreeCapParity
 import QOU.Nuclear.ContactDependentBudgetConjecture
+import QOU.Nuclear.EdgeLinkClosureShare
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.Core.ConcaveHermiteHadamardStagedCut

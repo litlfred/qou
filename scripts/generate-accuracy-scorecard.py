@@ -73,6 +73,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/mirror-nuclei-coulomb-systematics.witness.json", "§2, §3.3a"),
     ("computations/probes/coulomb_cell_radius_routes/coulomb-cell-radius-routes.witness.json", "§3.3a (mirror Coulomb at c = q0^2, conditional)"),
     ("computations/probes/coulomb_lattice_strand_sum/lattice-strand-sum.witness.json", "§3.3a (mirror Coulomb site-pair sum, conditional)"),
+    ("computations/probes/coulomb_site_sum_all_mirror/site-sum-all-mirror.witness.json", "§3.3a (mirror Coulomb site-pair sum, all measured pairs, conditional)"),
     ("computations/beta-decay-from-q.witness.json", "§2, §3.4a, §5.1"),
     ("computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json", "§3.4a (9-strand row beside the T^3 split, conditional)"),
     ("computations/qbeta/qbeta-nine-strand-stinespring-volume.witness.json", "§3.4a (9-strand Weyl-balanced G_q^sinh & 15-strand 3H mirror-doublet rows, conditional)"),
@@ -102,6 +103,8 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/beta_error_floor/beta-error-floor.witness.json", "§1b (error floors and what to expect for beta-decay Q)"),
     ("computations/pauli-ladder-conditional.witness.json", "§2b, §3.2b, §3.4b (Pauli-ladder rows and production-binding Q_beta row, conditional)"),
     ("computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json", "§2, §3.4b (production-binding beta row)"),
+    ("computations/probes/composite_beta_error_split/composite-beta-error-split-B_3d_cas_MeV.witness.json", "§3.4b (SU(4) Casimir column beta row, comparison only)"),
+    ("computations/probes/beta_difference_scaling/beta-difference-slope-cas.witness.json", "§3.4b (SU(4) Casimir column isospin slope, comparison only)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -734,6 +737,17 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ss_med = _median([abs(e) for e in ss_err])
     ss_mean = _mean(ss_err)
     ss_heavy = [e for r, e in zip(ss_rows, ss_err) if int(r["A"]) >= 23]
+    # Owner card 2026-12-07 01:03Z ("Do both: column and trend probes"): the site sum on every measured
+    # T = 1/2 mirror pair (issue #12608, preregistered), Conditional comparison column; production unchanged.
+    _sa = loaded["computations/probes/coulomb_site_sum_all_mirror/site-sum-all-mirror.witness.json"]
+    _sa = _sa.get("data", _sa)
+    sa_rows = _sa["rows"]
+    sa_med = _m(_sa["median_abs_err_A7plus"]["S_half"])
+    sa_med_prod = _m(_sa["median_abs_err_A7plus"]["P"])
+    sa_med_sph = _m(_sa["median_abs_err_A7plus"]["S_half_sphere_density"])
+    sa_rho = _m(_sa["spearman_err_vs_A_A11plus"]["S_half"])
+    sa_19 = [_m(r["err"]["S_half"]) for r in sa_rows if int(r["A"]) >= 19]
+    sa_amax = max(int(r["A"]) for r in sa_rows)
     bd_top = loaded["computations/beta-decay-from-q.witness.json"]
     bd = bd_top.get("data", bd_top)
     ad = loaded["computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json"]["data"]
@@ -754,6 +768,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     wfcc = loaded["computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json"]["data"]
     pl = loaded["computations/pauli-ladder-conditional.witness.json"]["data"]
     cbeta_prod = loaded["computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json"]["data"]
+    cbeta_cas = loaded["computations/probes/composite_beta_error_split/composite-beta-error-split-B_3d_cas_MeV.witness.json"]["data"]
+    slope_cas = loaded["computations/probes/beta_difference_scaling/beta-difference-slope-cas.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -1538,6 +1554,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"${{}}^3\\mathrm{{H}}$ `{_fmt_fixed(ss_by['3H/3He'] * HUNDRED, 1, signed=True)}%` (outlier), ${{}}^{{11}}\\mathrm{{B}}$ `{_fmt_fixed(ss_by['11B/11C'] * HUNDRED, 1, signed=True)}%`, ${{}}^{{39}}\\mathrm{{K}}$ `{_fmt_fixed(ss_by['39K/39Ca'] * HUNDRED, 1, signed=True)}%` on $\\Delta E_C$; preregistered, 3 of 5 predictions held |"
         ),
         (
+            f"| Mirror-nuclei Coulomb, site-pair sum, all measured pairs ($N={len(sa_rows)}$, $A=5\\text{{--}}{sa_amax}$) | "
+            f"`{_fmt_fixed(sa_med * HUNDRED, 2)}%` med abs, $A\\ge 7$ | AME2020 splits | "
+            f"**`{_fmt_fixed(sa_med * HUNDRED, 2)}%` med** (production `{_fmt_fixed(sa_med_prod * HUNDRED, 1)}%`) | `{_fmt_ppq(sa_med)}` | "
+            f"$A\\ge 19$: `{_fmt_fixed(min(sa_19) * HUNDRED, 1, signed=True)}` to `{_fmt_fixed(max(sa_19) * HUNDRED, 1, signed=True)}%` | {_st('mirror_coulomb_site_sum')}: same arm as the row above ($d = \\tfrac32\\bar\\lambda_\\pi$, FCC Wigner–Seitz $r_0 = 0.829\\,\\bar\\lambda_\\pi$, range $\\bar\\lambda_\\pi/2$), every AME2020 $T=\\tfrac12$ pair with both masses measured; at the $\\bar\\lambda_\\pi$ sphere density the same sum gives `{_fmt_fixed(sa_med_sph * HUNDRED, 1)}%`; residual trend $\\rho = {_fmt_fixed(sa_rho, 2, signed=True)}$ (preregistered flatness gate failed); comparison column, production unchanged |"
+        ),
+        (
             f"| Watson–FCC Thomson–blob mirror-nuclei Coulomb ($N={int(wf_mir['n_pairs'])}$, $A=3\\text{{--}}39$) | "
             f"Ratio `{_fmt_fixed(wf_mir_mean_w, 4)}` (`{_fmt_fixed(wf_mir_mean_c, 4)}` cont.) | `1.0000` (AME2020 splits) | "
             f"**`{_fmt_fixed(wf_mir_med_w * HUNDRED, 2)}%` med** (`{_fmt_fixed(wf_mir_mean_err_w * HUNDRED, 2)}%` mean; `{_fmt_fixed(wf_mir_med_c * HUNDRED, 2)}%` cont.) | "
@@ -1927,6 +1949,27 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}%` | "
         f"`{_fmt_ppq(_m(t3d_qb_b['median_abs_rel_err']))}` | "
         f"{_st('tetrahedral_3d_simplicial')}: earlier lattice-Coulomb binding, kept for comparison (not the production binding); 3D Coulomb + Wigner quartet symmetry cuts median error from `{_fmt_fixed(_m(t3d_qbeta['legacy_1d_ruled']['median_abs_rel_err']) * HUNDRED, 1)}%` to `{_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}%`; discrete shell steps remain |"
+    )
+    # SU(4) Casimir column (PR 12527): comparison only, Conditional on a Lean class with no instance.
+    ccs = cbeta_cas["scored"]
+    ccs_n = int(cbeta_cas["n_transitions"])
+    _bands = ("1-19", "20-59", "60-149", "150-399")
+    _ms = ", ".join(f"`{_fmt_fixed(_m(slope_cas[b_]['slope_model']), 1)}`" for b_ in _bands[:-1])
+    _ms += f", `{_fmt_fixed(_m(slope_cas[_bands[-1]]['slope_model']), 1)} MeV`"
+    _as = [_m(slope_cas[b_]["slope_ame"]) for b_ in _bands]
+    beta_band_rows.append(
+        f"| 3D $q$-Tetrahedral, SU(4) Casimir column ($A \\ge 2$, comparison only) | `{ccs_n}` | "
+        f"`{int(ccs['exothermic'])}/{ccs_n}` | `{_fmt_fixed(_m(ccs['mean_abs_rel_err']) * HUNDRED, 1)}%` | "
+        f"`{_fmt_fixed(_m(ccs['median_abs_rel_err']) * HUNDRED, 1)}%` | "
+        f"`{_fmt_ppq(_m(ccs['median_abs_rel_err']))}` | "
+        "**[Conditional](folio/quantum-observable-universe/notation/glossary-estimate-status.md)** on the Lean class "
+        "`QOU.Nuclear.BetaDifferenceIsospinSlope.ContrastReading` "
+        "([`BetaDifferenceIsospinSlope.lean`](folio/quantum-observable-universe/lean/QOU/Nuclear/BetaDifferenceIsospinSlope.lean), no instance), "
+        "never Derived: the `B_3d_cas_MeV` column (lattice Casimir Coulomb). Its better median comes from the constant and Coulomb parts; "
+        f"its binding difference has no isospin slope (model slope {_ms} against AME2020 "
+        f"`{_fmt_fixed(min(_as), 1)}` to `{_fmt_fixed(max(_as), 1)} MeV` by mass band), as `casimir_limit_no_slope` proves for equal two-coupling weights. "
+        "Witness [`composite-beta-error-split-B_3d_cas_MeV.witness.json`](computations/probes/composite_beta_error_split/composite-beta-error-split-B_3d_cas_MeV.witness.json); "
+        "audit `docs/audits/2026-12-06-beta-difference-then-scale.md` |"
     )
 
     # ── Category 5: Alpha-decay Gamow WKB & 1,051 derived Q_alpha ────────────

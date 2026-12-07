@@ -14,7 +14,10 @@
   "kind": "prose",
   "title": "Open problems",
   "cites": [
-    "references/todorov2018"
+    "references/todorov2018",
+    "references/muger2000-galois",
+    "references/dgno2010",
+    "references/deligne2002-categories-tensorielles"
   ],
   "tags": [
     "appendix",

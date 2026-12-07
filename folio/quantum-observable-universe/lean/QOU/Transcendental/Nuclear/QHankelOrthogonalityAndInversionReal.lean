@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.Nuclear.QHankelGreenIdentity
+import QOU.Core.QHankelPochhammer
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Analysis.Normed.Group.InfiniteSum
@@ -207,35 +208,6 @@ theorem summable_pow_natAbs {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
 
 /-! ## §2. Finite `q`-Pochhammer, Analytic `hahnExtonSeries`, & Lattice `jacobi_form` -/
 
-/-- Finite `q`-Pochhammer product `(x; Q)_n = ∏_{u < n} (1 - x Q^u)`. -/
-def qPoch (x Q : ℝ) (n : ℕ) : ℝ :=
-  ∏ u ∈ range n, (1 - x * Q ^ u)
-
-@[simp] theorem qPoch_zero (x Q : ℝ) : qPoch x Q 0 = 1 := by simp [qPoch]
-
-theorem qPoch_succ (x Q : ℝ) (n : ℕ) :
-    qPoch x Q (n + 1) = qPoch x Q n * (1 - x * Q ^ n) := by
-  simp [qPoch, prod_range_succ]
-
-theorem qPoch_self_bounds {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (n : ℕ) :
-    (1 - Q) ^ n ≤ qPoch Q Q n ∧ 0 < qPoch Q Q n ∧ qPoch Q Q n ≤ 1 := by
-  induction n with
-  | zero => simp
-  | succ k ih =>
-      rcases ih with ⟨hle, hpos, hle1⟩
-      rw [qPoch_succ]
-      have hpow_le : Q * Q ^ k ≤ Q := by
-        have hk : Q ^ k ≤ 1 := pow_le_one₀ (le_of_lt hQ0) (le_of_lt hQ1)
-        nlinarith
-      have hpow_nonneg : 0 ≤ Q * Q ^ k := by positivity
-      have hfac_ge : 1 - Q ≤ 1 - Q * Q ^ k := by linarith
-      have hfac_pos : 0 < 1 - Q * Q ^ k := by linarith
-      have hfac_le1 : 1 - Q * Q ^ k ≤ 1 := by linarith
-      refine ⟨?_, mul_pos hpos hfac_pos, ?_⟩
-      · rw [pow_succ]
-        exact mul_le_mul hle hfac_ge (by linarith) (le_of_lt hpos)
-      · nlinarith
-
 /-- Hahn–Exton series coefficients defined by the exact recurrence of `QHankelGreenIdentity`. -/
 noncomputable def hahnExtonCoeff (Q a : ℝ) : ℕ → ℝ
   | 0 => 1
@@ -394,17 +366,6 @@ theorem eulerMajorant_nonneg {Q B : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (hB : 0 ≤
   unfold eulerMajorant
   positivity
 
-private lemma two_dvd_succ_mul (m : ℕ) : 2 ∣ (m + 1) * m := by
-  rw [mul_comm]
-  exact even_iff_two_dvd.mp (Nat.even_mul_succ_self m)
-
-private lemma tri_succ_eq (i : ℕ) : (i + 1) * i / 2 = i * (i - 1) / 2 + i := by
-  rcases i with _ | m
-  · simp
-  · simp only [Nat.add_sub_cancel]
-    rw [show (m + 1 + 1) * (m + 1) = (m + 1) * m + (m + 1) * 2 by ring,
-      Nat.add_mul_div_right _ _ (by positivity : 0 < 2)]
-
 theorem summable_eulerMajorant {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (B : ℝ) (hB : 0 ≤ B) :
     Summable (eulerMajorant Q B) := by
   have h1Q : 0 < 1 - Q := sub_pos.mpr hQ1
@@ -467,7 +428,9 @@ theorem norm_qExpEuler_le_majorant {Q B w : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
     Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (norm_qExpEulerTerm_le hQ0 hQ1 hB hw) hmaj
   exact (norm_tsum_le_tsum_norm hsn).trans (hsn.tsum_le_tsum (norm_qExpEulerTerm_le hQ0 hQ1 hB hw) hmaj)
 
-/-- **Euler's first-order `q`-difference equation `qExpEuler Q w = (1 - w) * qExpEuler Q (Q * w)`.** -/
+/-- **Euler's first-order `q`-difference equation `qExpEuler Q w = (1 - w) * qExpEuler Q (Q * w)`.**
+Its cut form, at rational `0 < Q < 1` with no real number, is
+`QOU.Core.QExpEulerStep.euler_fe_agree` (stage identity `euler_stage_fe`). -/
 theorem qExpEuler_qdiff {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (w : ℝ) :
     qExpEuler Q w = (1 - w) * qExpEuler Q (Q * w) := by
   have hs1 := summable_qExpEulerTerm hQ0 hQ1 w
@@ -512,6 +475,7 @@ theorem qExpEuler_qdiff {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (w : ℝ) :
   rw [qExpEulerTerm_zero] at h0a h0b
   linarith
 
+/-- Cut form at rational `0 < Q < 1`: `QOU.Core.QExpEulerStep.euler_iter_agree`. -/
 theorem qExpEuler_iter {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (w : ℝ) (r : ℕ) :
     qExpEuler Q w = qPoch w Q r * qExpEuler Q (w * Q ^ r) := by
   induction r with
@@ -522,7 +486,8 @@ theorem qExpEuler_iter {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (w : ℝ) (r : ℕ)
       rw [hmul]
       ring
 
-/-- **Zeroes of `qExpEuler` at `w = Q^{-s}` (`s : ℕ`).** -/
+/-- **Zeroes of `qExpEuler` at `w = Q^{-s}` (`s : ℕ`).** Cut form at rational `0 < Q < 1`:
+`QOU.Core.QExpEulerStep.euler_zero_agree`. -/
 theorem qExpEuler_neg_pow_zero {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (s : ℕ) :
     qExpEuler Q (Q ^ (-(s : ℤ))) = 0 := by
   rw [qExpEuler_iter hQ0 hQ1 _ (s + 1)]

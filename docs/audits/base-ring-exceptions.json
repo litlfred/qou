@@ -1137,6 +1137,26 @@
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
   },
+  "QOU/MassTheory/FiveTwoOffset/Bounds.lean": {
+   "field-class": 1,
+   "pr": "#12666 (qou-sdx1)",
+   "reason": "Ordered-field certificate of the 5_2 offset sign (bean qou-sdx1): the summands divide by (q;q)_n^3 and 1-q^s and the ball bounds use 1/10, 729/512 and rational centres, so a restatement over a ring needs those denominators cleared by hand."
+  },
+  "QOU/MassTheory/FiveTwoOffset/Defs.lean": {
+   "field-class": 1,
+   "pr": "#12666 (qou-sdx1)",
+   "reason": "Ordered-field certificate of the 5_2 offset sign (bean qou-sdx1): the summands divide by (q;q)_n^3 and 1-q^s and the ball bounds use 1/10, 729/512 and rational centres, so a restatement over a ring needs those denominators cleared by hand."
+  },
+  "QOU/MassTheory/FiveTwoOffset/Perturb.lean": {
+   "field-class": 1,
+   "pr": "#12666 (qou-sdx1)",
+   "reason": "Ordered-field certificate of the 5_2 offset sign (bean qou-sdx1): the summands divide by (q;q)_n^3 and 1-q^s and the ball bounds use 1/10, 729/512 and rational centres, so a restatement over a ring needs those denominators cleared by hand."
+  },
+  "QOU/MassTheory/FiveTwoOffset/Signs.lean": {
+   "field-class": 1,
+   "pr": "#12666 (qou-sdx1)",
+   "reason": "Ordered-field certificate of the 5_2 offset sign (bean qou-sdx1): the summands divide by (q;q)_n^3 and 1-q^s and the ball bounds use 1/10, 729/512 and rational centres, so a restatement over a ring needs those denominators cleared by hand."
+  },
   "QOU/MassTheory/InvariantsBeyondMassTrace.lean": {
    "field-class": 9,
    "field-tactic": 11,
@@ -1157,6 +1177,11 @@
    "field-class": 1,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (101 errors; first: failed to synthesize HDiv ℕ ℕ F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QOU/MassTheory/LeptonBundleNahmTauSelector.lean": {
+   "field-class": 1,
+   "pr": "qou-sdx4 (R6L complete-structure selector)",
+   "reason": "The one field section states facts about tauA, tauB, tauC, which LeptonBundleNahmTauR6L defines over a field (coefficients 3/2, 3/4, 9/4; that file is itself a field exception). The sign lemmas are already over an ordered commutative ring; restating the shapes needs the R6L datum restated first."
   },
   "QOU/MassTheory/MTower/KenyonChainKron.lean": {
    "field-class": 3,
