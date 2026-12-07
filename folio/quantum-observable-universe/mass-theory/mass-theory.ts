@@ -870,7 +870,9 @@ export default chapter({
             "residue-at-root",
             "residue-at-root-proof",
             "graded-markov-trace-from-gs-filtration-proof",
+            "cyclotomic-principal-part",
             "gb-residue-spectral-sum",
+            "gb-residue-spectral-sum-proof",
           ],
         }),
       ],
@@ -1218,6 +1220,7 @@ export default chapter({
         "sigma-shell-from-beta-chain-derivation",
         "sigma-shell-from-beta-chain-derivation-table-data",
         "knot-operator-transition",
+        "knot-operator-transition-proof",
       ],
     }),
 
