@@ -49,3 +49,22 @@ corpus Lean, not new work.
 ## Failure handling
 A hypothesis that fails to prove is reported as FAIL or OPEN with the obstruction, never
 weakened silently.
+
+## Results (added after the run; the hypotheses above are unchanged)
+
+All checked with lean-direct against the restored cache (Lean v4.24.0), each `#print axioms`
+= [propext, Classical.choice, Quot.sound], no `sorry`.
+
+| H | Verdict | Lean |
+|---|---|---|
+| H1 | PASS | `MathlibExt/AlexandrovConeSheaf.lean`: `toCone_bijective`, `coneEquiv` |
+| H2 | PASS | `MathlibExt/Electrical/RefinementTower.lean`: `Network.kron_energy` (with `energy_equiv`, `hext_liftS_restrict`) |
+| H3 | PASS | `DirichletInverseSystem.energy_mono`, instantiated by `KronTower.Exact.toDirichlet` (`energy_res_le`, `energy_lift`) |
+| H4 | PASS | `MathlibExt/DirichletInverseSystem.lean`: `trace_property` (ring-free, any preorder); `KronTower.Exact.trace_property` |
+| H5 | PASS (corpus, cited) | `QOU/LiftingDescent/OqSU2FRTCoend.lean`: `coendEquiv : Coend (fundData q) ≃ₐ[R] OqSU2 R q`, coproduct derived (`coendEquiv_comul`); bialgebra in `MathlibExt/TannakaCoendOneObject.lean` |
+
+Base ring: the generic limit statement is over a bare preorder; the Kron instantiation lives in
+`RefinementTower.lean`, whose reviewed field-bound exception (#11432) already covers it.
+`strangler-ratchet-diff.py` reports no crossing in the touched files.
+Build note: 35 Mathlib sheaf modules missing from the cache were built lean-direct from the
+pinned source (cone of `Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing`).
