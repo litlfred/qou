@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of the cocycle deviation formula",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-descent-cocycle-deviation"
+    "papers/quantum-observable-universe/blocks/lem-descent-cocycle-deviation",
+    "papers/quantum-observable-universe/blocks/prop-descent-condition"
   ],
   "text": "descent-cocycle-deviation-proof.md",
   "provenance": "authored"
