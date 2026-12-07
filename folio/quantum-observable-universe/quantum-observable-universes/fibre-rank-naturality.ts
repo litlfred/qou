@@ -10,7 +10,7 @@ export default conjecture({
     {
       kind: "status",
       date: "2026-12-07",
-      body: "No longer the carrier of rank two: named choice N46, polynomial growth of the fibre ranks (conj:fibre-polynomial-growth), carries it (owner card 2026-12-07, \"A: Growth (G) named choice, PR\"). This condition stays an equivalent reading at the classical point; it remains Conditional and is not itself adopted.",
+      body: "No longer the carrier of rank two: named choice N47, polynomial growth of the fibre ranks (conj:fibre-polynomial-growth), carries it (owner card 2026-12-07, \"A: Growth (G) named choice, PR\"). This condition stays an equivalent reading at the classical point; it remains Conditional and is not itself adopted.",
     },
     {
       kind: "status",
