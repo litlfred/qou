@@ -1,6 +1,7 @@
 -- Quantum Observable Universe — Lean 4 Formalization
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.MassTheory.BorromeanNormalForm
+import QOU.BraidsAndKnots.BurauB3Faithful
 import QOU.MassTheory.FiveTwoOffset.Defs
 import QOU.MassTheory.FiveTwoOffset.Bounds
 import QOU.MassTheory.FiveTwoOffset.Perturb
