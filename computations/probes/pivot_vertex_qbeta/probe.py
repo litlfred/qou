@@ -27,7 +27,6 @@ for p in ("computations", "computations/qbeta", "computations/substrate", "tools
 
 from mpmath import mp, mpf, log  # noqa: E402
 
-mp.dps = 60
 import qbeta_e0  # noqa: E402
 from derived_masses import q_beta_scored_mev  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
@@ -38,6 +37,11 @@ M_E = mpf("0.51099895069")
 
 
 def main() -> int:
+    with mp.workdps(60):
+        return _main()
+
+
+def _main() -> int:
     q = q_at(50)
     two = q + 1 / q
     c = q ** -2 * (two / 2) ** 3
