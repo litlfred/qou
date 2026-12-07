@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.Constructions
-import QOU.Core.QWalkBesselAlgebra
+import QOU.Transcendental.MassTheory.QWalkBesselAlgebra
 
 /-!
 # The exact q-walk heat kernel and its Doob factorisation

@@ -332,3 +332,79 @@ element outside S₄ does not act on ±L at all: it carries the A₄-line of ind
 sign is carried along with a change of line. For the Dirac thread's question, the parity bit S₅/A₅ acts on ±L
 only through the scalar sgn σ together with a permutation of the five A₄-lines; there is no S₅-equivariant
 identification of a single ±L with the Z/5 classes ±2 (no A₅-equivariant map exists, per their J[3]^{A₅} = 0).
+
+## Addendum 11: Seifert base S²(2,4,5) (negative; worked by hand, one-line exact check)
+
+Prompted by the non-hyperbolic-knots thread (PR 12129): figure-eight surgery +2 is Seifert over S²(2,4,5), the base
+orbifold of Bring/S₅; Borromean (±1,±1,±1) is the Poincaré sphere S³/2I. Tests fixed beforehand:
+P1, the structure carries the generation Z3 if an exceptional fibre has multiplicity divisible by 3; P2, it carries
+F₃-classes like the Prym classes if H₁ has 3-torsion.
+
+Both negative. P1: exceptional fibres are the cone orders 2, 4, 5, none divisible by 3 (consistent with the
+point-stabiliser result of addendum 2); the Z3 of A₄ is an element of the S₅ quotient, not isotropy of the base.
+P2: p-surgery on a knot has H₁ = Z/|p| (standard fact, not re-derived), so figure-eight +2 gives Z/2, and the Poincaré
+sphere has H₁ = 0. The Poincaré sphere's π₁ = 2I does contain Z3, but its base is S²(2,3,5), a different orbifold.
+
+Status: worked by hand; the exact-integer check `computations/probes/su2_bring_generation_label/seifert_245_check.py`
+only re-states the arithmetic on the cone orders and H₁ orders and does not compute the Seifert invariants of
+figure-eight +2. No ruling, no N row changed.
+
+## Addendum 12: library source for the {5,4} map and the S₅ action
+
+Library paper `library/arxiv-2402.08782v1` (Hecke–Farey coordinates for Bring's surface; Thm 1 and §2, §9).
+It proves there is a unique regular map of type {5,4} of genus 4 with automorphism group S₅, and gives the
+epimorphism Γ(2,5,4) → S₅, X ↦ (1 5), Y ↦ (5 4 3 2 1), Z ↦ (2 3 4 5), kernel a surface group of index 120
+(Bring's surface = H/H₄(5); counts 30 vertices, 60 edges, 24 faces, χ = −6). These counts match the map built in
+`pic3_split_test.py` (addendum 5), so the construction there is the same map as the paper's. Note the cone generators
+X (order 2) and Z (order 4) map to odd permutations and Y (order 5) to an even one, consistent with the
+point-stabiliser result (Z5/Z4/Z2 only, no Z3). The paper's explicit 24-vertex Hecke–Farey coordinate table and side
+pairings (its Table 3) were not used here: I checked only the theorem and generators, not that the script's S₅
+action equals the paper's under an explicit isomorphism. That identification is the remaining step.
+
+## Addendum 13: adeles and group schemes
+
+**Corpus check (what exists).** The adelic substrate is an abstract interface only
+(`QOU/BringsSurface/AdelicSubstrate.lean`, `AdelicBaseRing`: a carrier with an archimedean projection and per-prime
+projections; no instance constructed, no Tate trace or Arthur–Selberg trace formula anywhere in `docs/` or the
+Lean tree). The mass tower is the Hecke-algebra Markov trace, not an adelic trace formula, so there is no mass tower
+or trace formula on the full adeles in the corpus. Finite constant group schemes (A4, S3, A5, S5, C6) are in the open
+PR 12169 (functor of points; sheaf property a hypothesis there), not yet on `main`; not used here.
+
+**New positive observation (textbook cyclotomic theory; Lean `CubeRootFrobeniusSwap.lean`, exit 0, no sorry).**
+For x³ = 1, x^p = x^(p mod 3): Frobenius at p ≡ 1 (mod 3) fixes the cube roots of unity, and at p ≡ 2 (mod 3) it
+swaps the two primitive roots (x ↦ x²). The same swap at the real place is complex conjugation. So the Z/2 sign of
+addendum 8 (the choice of primitive root, equivalently the orientation of the Weil pairing) is the character
+χ₃ = (·/3) of Gal(ℚ(ω)/ℚ), seen locally at each prime and at ∞. This does not derive the sign. It relocates it: the
+orientation bit is the nontrivial element of Gal(ℚ(ω)/ℚ), and complex conjugation realises it at the archimedean
+place, which fits the earlier hint that a real structure on the Bring curve would be an independent orientation source.
+Whether the Bring curve's real structure picks +L or −L is not computed.
+
+Status: conditional/observational; no ruling; no N row closed.
+
+**Addendum 13b (group-scheme framing, from PR 12169, now on main).** Constant C₃ and μ₃ are different over ℚ:
+μ₃ is the twist of the constant group scheme by χ₃, split over ℚ(ω). The constant group is
+`PU (Multiplicative (ZMod 3)) S` in `MathlibExt/ConstantGroupScheme.lean`; the χ₃ twist is a Galois cocycle, the
+setting of `MathlibExt/AffineGroupTorsors.lean` (`ptsCocycleTorsor`, sheaf property a hypothesis). Only functors of
+points are built there, not Hopf algebras. The Lean proof of addendum 13 uses neither file; this is framing only.
+
+## Addendum 14: does the real structure of Bring's curve pick +L or −L? (preregistered; negative, by structure)
+
+**Preregistration (written before the Lean):** the real structure `c` is F₃-linear on M = D ⊕ D, so it cannot pick
+the sign of L; it can at most pick the pair ±L (a real versus anti-real line in the multiplicity plane). Falsifier:
+a computation showing `c` sends `L` to `−L` while fixing a nonzero class that is its own negative (impossible by
+linearity), or an equivariant `c` acting non-linearly.
+
+**Setting (assumed, not derived here):** Bring's curve has the ℚ-model Σxᵢ = Σxᵢ² = Σxᵢ³ = 0 in ℙ⁴ with S₅
+permuting coordinates, so complex conjugation `c` commutes with S₅. By Schur on M = D ⊗ F₃², `c` is a matrix `C` on the
+multiplicity plane, `C² = 1`. Since `c` inverts μ₃, the Weil form is reversed, so `det C = −1`.
+
+**Result (Lean `RealStructureCannotPickSignL.lean`, exit 0, no sorry):** over F₃, `C² = 1` and `det C = −1` force
+`trace C = 0`, so `C` is a reflection with eigenvalues ±1: M splits as D₊ ⊕ D₋ (real and anti-real parts). Of the 8
+classes in an A₄-fixed line tensor F₃² (addendum 4), two are real (±L₊), two anti-real (±L₋), and four are swapped in
+pairs by `c`. And any F₃-linear map fixing L fixes −L, so `c` selects at most the pair ±L, never the sign. So the
+real structure gives a canonical *pair* (the real line) but not +L versus −L. The orientation bit stays outside it: it is the
+swap of ω and ω² under `c`, the same Z/2 as addendum 13, now seen as `c` acting on μ₃, not on L.
+
+Status: negative by structure, conditional on the two assumptions above (the ℚ-model with commuting S₅, and
+`c` inverting μ₃). Not computed from the explicit curve; the second bullet that exactly two of eight are real follows
+from the matrix form and not from enumeration. No ruling, no N row closed.

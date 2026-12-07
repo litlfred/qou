@@ -1,0 +1,3 @@
+observed context ratio closed/open = 0.99121116  drop %= 0.8789
+network: open ratio = 1.7934488  triangle ratio = 1.5289659  drop %= 14.75
+I1 held (network fails to reproduce): True

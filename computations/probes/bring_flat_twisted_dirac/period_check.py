@@ -1,134 +1,90 @@
-"""Bring's curve: Riemann matrix tau_B = tau0*M (Braden-Disney-Hogg 2208.13692 Thm 2.12).
-Checks (i) S5 = W(A4) acts on Z^4+tau Z^4 (ii) S5-fixed points of J (iii) theta(L)=0 test
-for the unique invariant even theta characteristic [0,0]. Precision: tau0 refined from j-conditions."""
-import itertools, sys
-import numpy as np
-from mpmath import mp, mpf, mpc, kleinj, findroot, pi, exp
-mp.dps = 30
-M = np.array([[4,1,-1,1],[1,4,1,-1],[-1,1,4,1],[1,-1,1,4]])
-Mp = np.rint(5*np.linalg.inv(M)).astype(int)
-assert (M @ Mp == 5*np.eye(4, dtype=int)).all() and (Mp == Mp.T).all()
-print("M' = 5 M^-1 =\n", Mp, " det", round(np.linalg.det(Mp)))
-# roots of lattice (Z^4, M')
-rng = range(-3, 4)
-roots = [np.array(v) for v in itertools.product(rng, repeat=4) if (np.array(v) @ Mp @ np.array(v)) == 2]
-print("number of norm-2 vectors:", len(roots))
-refl = [np.eye(4, dtype=int) - np.outer(r, r) @ Mp for r in roots]
-for R in refl:
-    assert (R @ M == M @ np.rint(np.linalg.inv(R)).astype(int).T).all()   # R M = M R^{-T}
-# tau0 from j-conditions (text of Thm 2.12 is garbled in extraction; use numeric tau0 and report both j's)
-t0 = mpc(-0.5, 0.186676)
-j = lambda t: 1728*kleinj(t)
-print("j(tau0) =", mp.nstr(j(t0), 10), " j(5 tau0) =", mp.nstr(j(5*t0), 10), "(paper: -29^3*5/2^5 ?, -25/2 ?)")
-
-# refine tau0 = -1/2 + i t:  j(tau0) = -29^3*5/2^5 (real on Re = -1/2); cross-check j(5 tau0) = -25/2
-target = -mpf(29)**3*5/32
-t = findroot(lambda s: (1728*kleinj(mpc(-0.5, s))).real - target, mpf('0.186676'))
-tau0 = mpc(-0.5, t)
-print("tau0 refined:", mp.nstr(tau0, 15), " j(5tau0) =", mp.nstr(j(5*tau0).real, 15), "vs -12.5")
-tau = [[tau0*int(M[i][k]) for k in range(4)] for i in range(4)]
-
-# group G = <reflections> (W(A4) = S5); generate by closure
-def key(R): return tuple(R.flatten())
-G = {key(np.eye(4, dtype=int)): np.eye(4, dtype=int)}
-frontier = [np.eye(4, dtype=int)]
-import os
-SIGN = int(os.environ.get('SIGN','0'))   # 0: W(A4) as is (transposition = reflection); 1: twist by sgn (transposition = -reflection)
-gens = [(-R if SIGN else R) for R in refl]
-while frontier:
-    new = []
-    for g in frontier:
-        for s in gens:
-            h = s @ g
-            if key(h) not in G: G[key(h)] = h; new.append(h)
-    frontier = new
-print("order of reflection group:", len(G))
-assert len(G) == 120
-
-# (a) invariant theta characteristics: action on (eps,delta) is linear (B=C=0): eps -> R eps, delta -> R^-T delta mod 2
-F2 = list(itertools.product([0,1], repeat=4))
-def inv_vecs(act):
-    return [v for v in F2 if all(((act(R) @ np.array(v)) % 2 == np.array(v)).all() for R in G.values())]
-Rinv_T = lambda R: np.rint(np.linalg.inv(R)).astype(int).T
-print("S5-fixed eps in F2^4:", inv_vecs(lambda R: R), "  fixed delta:", inv_vecs(Rinv_T))
-
-# (b) S5-fixed points of J = C^4/(Z^4 + tau Z^4); p = a + tau b ; need (R-1)a in Z^4, (R^-T - 1)b in Z^4
-N = 30
-def fixed(act):
-    out = []
-    for v in itertools.product(range(N), repeat=4):
-        x = np.array(v)   # x/N
-        if all(((act(R) - np.eye(4, dtype=int)) @ x % N == 0).all() for R in gens_all):
-            out.append(tuple(F(int(c), N) for c in v))
-    return out
+"""Bring's curve: S5-fixed points of J and the theta test for the invariant even characteristic [0,0].
+Exact ints / Fractions / mpmath only (replaces the earlier numpy/float64 version; the A5 analysis is in
+a5_kernel_action.py).  Env SIGN=0: group = W(A4) as is; SIGN=1: twisted by sgn (geometric action:
+odd elements swap the two rulings).  Env N (default 7), DPS (default 30)."""
+import itertools, os
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from fractions import Fraction as F
-gens_all = gens
-fa = fixed(lambda R: R); fb = fixed(Rinv_T)
-print("fixed a (mod Z^4):", len(fa), " fixed b:", len(fb))
+from mpmath import mp, mpf, mpc, kleinj, findroot, pi, exp, sqrt, matrix, cos
 
-# (c) Riemann theta
-import numpy as np
-mp.dps = 20
-rngn = range(-7, 8)
-ns = np.array(list(itertools.product(rngn, repeat=4)))
-tauN = np.array([[complex(tau[i][k]) for k in range(4)] for i in range(4)])
-quad = np.einsum('ni,ij,nj->n', ns, tauN, ns)
-def theta(z):
-    return np.sum(np.exp(1j*np.pi*quad + 2j*np.pi*(ns @ z)))
-def theta_at(a, b):
-    z = np.array([float(x) for x in a]) + tauN @ np.array([float(x) for x in b])
-    return theta(z)
-base = abs(theta(np.zeros(4)))
-print("|theta(0)| =", base, "(nonzero => even char [0,0] has no vanishing theta-null, h0=0 at L=O)")
-res = []
+DPS = int(os.environ.get('DPS', '30'))
+NTR = int(os.environ.get('N', '7'))
+set_compute_dps(DPS)  # ---------------------------------------------------------------- 1. lattice, reflections
+M = [[4,1,-1,1],[1,4,1,-1],[-1,1,4,1],[1,-1,1,4]]
+Mp = [[2,-1,1,-1],[-1,2,-1,1],[1,-1,2,-1],[-1,1,-1,2]]
+def mm(A, B): return [[sum(A[i][k]*B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]
+def tr(A): return [list(r) for r in zip(*A)]
+I4 = [[int(i == j) for j in range(4)] for i in range(4)]
+assert mm(M, Mp) == [[5*e for e in r] for r in I4] and Mp == tr(Mp)
+def q(v): return sum(v[i]*Mp[i][j]*v[j] for i in range(4) for j in range(4))
+roots = [v for v in itertools.product(range(-3, 4), repeat=4) if q(v) == 2]
+print("norm-2 vectors:", len(roots))
+def refl(r):
+    Mr = [sum(Mp[i][j]*r[j] for j in range(4)) for i in range(4)]     # M' r
+    return [[I4[i][j] - r[i]*Mr[j] for j in range(4)] for i in range(4)]
+refls = [refl(r) for r in roots]
+for R in refls:
+    assert mm(R, R) == I4 and mm(R, M) == mm(M, tr(R))                  # R^-1 = R, R M = M R^-T
+def key(A): return tuple(map(tuple, A))
+def det4(A):
+    # exact Laplace expansion
+    def det(Mx):
+        n = len(Mx)
+        if n == 1: return Mx[0][0]
+        return sum((-1)**j * Mx[0][j] * det([r[:j]+r[j+1:] for r in Mx[1:]]) for j in range(n))
+    return det(A)
+def closure(gens):
+    G = {key(I4): I4}; fr = [I4]
+    while fr:
+        new = []
+        for g in fr:
+            for s in gens:
+                h = mm(s, g)
+                if key(h) not in G: G[key(h)] = h; new.append(h)
+        fr = new
+    return G
+S5 = closure(refls); assert len(S5) == 120
+A5 = {k: g for k, g in S5.items() if det4(g) == 1}; assert len(A5) == 60
+odd = [g for g in S5.values() if det4(g) == -1]
+print("|S5| =", len(S5), "|A5| =", len(A5), " det = -1 on all", len(odd), "odd elements (they swap the two rulings of the quadric)")
+
+# conjugacy classes of A5 by order / trace on V
+def order(g):
+    k, h = 1, g
+    while key(h) != key(I4): h = mm(h, g); k += 1
+    return k
+cls = {}
+for g in A5.values(): cls.setdefault((order(g), sum(g[i][i] for i in range(4))), []).append(g)
+print("A5 classes (order, trace on V):", {k: len(v) for k, v in sorted(cls.items())})
+
+# ---------------------------------------------------------------- 2. tau0
+t0 = mpc(-0.5, 0)
+target = -mpf(29)**3*5/32
+t = findroot(lambda s: (1728*kleinj(mpc(-mpf(1)/2, s))).real - target, mpf('0.186676'))
+tau0 = mpc(-mpf(1)/2, t)
+print("tau0 =", mp.nstr(tau0, 20), " j(5 tau0) =", mp.nstr((1728*kleinj(5*tau0)).real, 20), "(paper: -25/2)")
+tau = [[tau0*M[i][k] for k in range(4)] for i in range(4)]
+
+
+SIGN = int(os.environ.get('SIGN', '0'))
+gens = [[[(-1 if SIGN else 1)*e for e in r] for r in R] for R in refls]
+GS = closure(gens); assert len(GS) == 120
+Nd = 30
+def fixed(act_list):
+    out = []
+    for v in itertools.product(range(Nd), repeat=4):
+        if all(all(sum((act[i][j] - I4[i][j]) * v[j] for j in range(4)) % Nd == 0 for i in range(4)) for act in act_list):
+            out.append(tuple(F(c, Nd) for c in v))
+    return out
+Gl = list(GS.values())
+fa = fixed(Gl); fb = fixed([tr(g) for g in Gl])
+print("SIGN =", SIGN, " S5-fixed a:", len(fa), " b:", len(fb))
+rng = range(-NTR, NTR + 1)
+ns = list(itertools.product(rng, repeat=4))
+e0 = [exp(1j*pi*sum(n[i]*tau[i][j]*n[j] for i in range(4) for j in range(4))) for n in ns]
+def zvec(a, b):
+    return [mpf(a[i].numerator)/a[i].denominator + sum(tau[i][k]*(mpf(b[k].numerator)/b[k].denominator) for k in range(4)) for i in range(4)]
+def theta(z): return sum(e0[m]*exp(2j*pi*sum(ns[m][i]*z[i] for i in range(4))) for m in range(len(ns)))
 for a in fa:
     for b in fb:
-        res.append(((a, b), abs(theta_at(a, b))))
-res.sort(key=lambda x: x[1])
-for (a, b), v in res[:8]:
-    print("  a=", [str(x) for x in a], "b=", [str(x) for x in b], "|theta| =", f"{v:.3e}")
-print("min |theta| over", len(res), "fixed points:", f"{res[0][1]:.3e}", " zero-test threshold 1e-8")
-
-# (d) multiplicity of vanishing (Riemann singularity theorem: h0(theta (x) L) = mult_L Theta): gradient / Hessian at zeros
-def grad_hess(z):
-    e = np.exp(1j*np.pi*quad + 2j*np.pi*(ns @ z))
-    g = (2j*np.pi) * (ns * e[:, None]).sum(axis=0)
-    H = (2j*np.pi)**2 * np.einsum('n,ni,nj->ij', e, ns, ns)
-    return g, H
-print("\nmultiplicity test at fixed points with |theta| < 1e-8:")
-for (a, b), v in res:
-    if v < 1e-8:
-        z = np.array([float(x) for x in a]) + tauN @ np.array([float(x) for x in b])
-        g, H = grad_hess(z)
-        print(" a=", [str(x) for x in a], "|grad| =", f"{np.linalg.norm(g):.4e}", " (|grad|>>1e-8 => multiplicity 1 => h0 = 1)")
-# invariance sanity: |theta| is constant on S5-orbits of z (spot-check on the non-fixed point 1/5 class and a random z)
-rngz = np.random.default_rng(1); z0 = rngz.normal(size=4)*0.3
-Rs = list(G.values())[:6]
-vals = [abs(theta(R @ z0)) for R in Rs]
-print("theta(R z) vs theta(z) for 6 group elements: not required equal (theta not S5-invariant function); skipped as test")
-
-print("\nHessian / third-order test (leading nonvanishing order = multiplicity = h0):")
-def tensor(z, order):
-    e = np.exp(1j*np.pi*quad + 2j*np.pi*(ns @ z))
-    T = (2j*np.pi)**order * np.einsum('n,' + ','.join(['ni'[0]+'abc'[k] for k in range(order)]).replace('n'+'a','na') , e, *[ns]*order) if False else None
-    return T
-for (a, b), v in res:
-    if v < 1e-8:
-        z = np.array([float(x) for x in a]) + tauN @ np.array([float(x) for x in b])
-        g, H = grad_hess(z)
-        ev = np.linalg.svd(H, compute_uv=False)
-        print(" a=", [str(x) for x in a], "Hessian singular values:", [f"{s:.3e}" for s in ev], " rank(1e-8) =", int((ev > 1e-8).sum()))
-        e = np.exp(1j*np.pi*quad + 2j*np.pi*(ns @ z))
-        T3 = (2j*np.pi)**3 * np.einsum('n,ni,nj,nk->ijk', e, ns, ns, ns)
-        print("   |third derivative tensor| =", f"{np.linalg.norm(T3):.4e}")
-
-# (e) A5 = even subgroup (det +1), same under either sign convention
-if SIGN == 0:
-    ev = [R for R in G.values() if round(np.linalg.det(R)) == 1]
-    print("\n|A5| =", len(ev))
-    gens_all = ev
-    fa5 = fixed(lambda R: R); fb5 = fixed(Rinv_T)
-    print("A5-fixed a:", len(fa5), "fixed b:", len(fb5))
-    for a in fa5:
-        for b in fb5:
-            print("  a=", [str(x) for x in a], "b=", [str(x) for x in b], "|theta| =", f"{abs(theta_at(a, b)):.3e}")
+        print("  a =", [str(x) for x in a], "b =", [str(x) for x in b], "|theta| =", mp.nstr(abs(theta(zvec(a, b))), 6))

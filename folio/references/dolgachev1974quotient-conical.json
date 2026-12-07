@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dolgachev1974quotient-conical",
+  "type": "article-journal",
+  "title": "Quotient-conical singularities on complex surfaces",
+  "author": [
+    {
+      "family": "Dolgachev",
+      "given": "I. V."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1974
+      ]
+    ]
+  },
+  "container-title": "Funct. Anal. Appl. 8, 160-161",
+  "note": "Source of the Dolgachev numbers (orbifold signature of the quotient). Citation details UNVERIFIED. ACCESS: PDF held by owner, light-ingested 2026-12-06 (bib entry only; no PDF in public qou)."
+}

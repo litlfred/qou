@@ -54,10 +54,14 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevRatioExpansion
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
+import QOU.Core.FiveTwoHornAlgebra
+import QOU.Core.FiveTwoHornGeneric
+import QOU.Transcendental.BraidKnotOctonion.KashaevFactorSigns
 
 namespace QOU.Knot.FiveTwoHorn
 
 open Real QOU.Archimedean QOU.Knot.FigureEightVolume
+open _root_.BlochWignerLobachevsky
 
 /-! ## The horn unit and the polar form of `(ζ;ζ)_n` -/
 
@@ -84,41 +88,41 @@ theorem norm_hornUnit (N : ℕ) : ‖hornUnit N‖ = 1 := Complex.norm_exp_ofRea
 theorem zetaN_eq (N : ℕ) : zetaN N = hornUnit N ^ 4 := by
   rw [hornUnit_pow, zetaN]; congr 1; push_cast; ring
 
-theorem one_sub_exp_two_mul_I (φ : ℝ) :
-    1 - Complex.exp (((2 * φ : ℝ) : ℂ) * Complex.I)
+/-- The per-factor identity of `Core/FiveTwoHornGeneric` for `w = e^{iπ/(2N)}` and
+`s j = 2 sin(jπ/N)`: `1 − (w⁴)^j = −i · 2 sin(jπ/N) · w^{2j}`. This is the module's one
+analytic input to the Ohtsuki phase algebra. -/
+theorem hornFactor (N j : ℕ) :
+    1 - (hornUnit N ^ 4) ^ j
+      = -Complex.I * ((2 * Real.sin ((j : ℝ) * π / N) : ℝ) : ℂ) * hornUnit N ^ (2 * j) := by
+  have one_sub_exp_two_mul_I : ∀ φ : ℝ, 1 - Complex.exp (((2 * φ : ℝ) : ℂ) * Complex.I)
       = -Complex.I * ((2 * Real.sin φ : ℝ) : ℂ) * Complex.exp ((φ : ℂ) * Complex.I) := by
-  set E := Complex.exp ((φ : ℂ) * Complex.I) with hE
-  set a := Complex.exp (-(φ : ℂ) * Complex.I) with ha
-  have e1 : Complex.exp (((2 * φ : ℝ) : ℂ) * Complex.I) = E ^ 2 := by
-    rw [hE, ← Complex.exp_nat_mul]; push_cast; ring_nf
-  have e2 : a * E = 1 := by
-    rw [ha, hE, ← Complex.exp_add]; ring_nf; exact Complex.exp_zero
-  have hs : ((2 * Real.sin φ : ℝ) : ℂ) = 2 * ((a - E) * Complex.I / 2) := by
-    push_cast; rw [Complex.sin]
-  rw [e1, hs]
-  linear_combination (-1 : ℂ) * e2 + (a * E - E ^ 2) * Complex.I_sq
+    intro φ
+    set E := Complex.exp ((φ : ℂ) * Complex.I) with hE
+    set a := Complex.exp (-(φ : ℂ) * Complex.I) with ha
+    have e1 : Complex.exp (((2 * φ : ℝ) : ℂ) * Complex.I) = E ^ 2 := by
+      rw [hE, ← Complex.exp_nat_mul]; push_cast; ring_nf
+    have e2 : a * E = 1 := by
+      rw [ha, hE, ← Complex.exp_add]; ring_nf; exact Complex.exp_zero
+    have hs : ((2 * Real.sin φ : ℝ) : ℂ) = 2 * ((a - E) * Complex.I / 2) := by
+      push_cast; rw [Complex.sin]
+    rw [e1, hs]
+    linear_combination (-1 : ℂ) * e2 + (a * E - E ^ 2) * Complex.I_sq
+  have hz : (hornUnit N ^ 4) ^ j
+      = Complex.exp (((2 * ((j : ℝ) * π / N) : ℝ) : ℂ) * Complex.I) := by
+    rw [← pow_mul, hornUnit_pow]; congr 1; push_cast; ring
+  have hw : hornUnit N ^ (2 * j) = Complex.exp ((((j : ℝ) * π / N : ℝ) : ℂ) * Complex.I) := by
+    rw [hornUnit_pow]; congr 1; push_cast; ring
+  rw [hz, hw, one_sub_exp_two_mul_I]
 
 theorem qPochZ_polar (N n : ℕ) : qPochZ N n = hornPhase N n * (sinProd N n : ℂ) := by
-  induction n with
-  | zero => simp [qPochZ, hornPhase, sinProd]
-  | succ n ih =>
-    have hq : qPochZ N (n + 1) = qPochZ N n * (1 - zetaN N ^ (n + 1)) := by
-      unfold qPochZ; rw [Finset.prod_Icc_succ_top (by omega)]
-    have hs : sinProd N (n + 1)
-        = sinProd N n * (2 * Real.sin (((n + 1 : ℕ) : ℝ) * π / N)) := by
-      unfold sinProd; rw [Finset.prod_Icc_succ_top (by omega)]
-    have hz : zetaN N ^ (n + 1)
-        = Complex.exp (((2 * (((n + 1 : ℕ) : ℝ) * π / N) : ℝ) : ℂ) * Complex.I) := by
-      rw [zetaN, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
-    have hw : hornUnit N ^ (2 * (n + 1))
-        = Complex.exp (((((n + 1 : ℕ) : ℝ) * π / N : ℝ) : ℂ) * Complex.I) := by
-      rw [hornUnit_pow]; congr 1; push_cast; ring
-    have hp : hornPhase N (n + 1)
-        = hornPhase N n * (-Complex.I * hornUnit N ^ (2 * (n + 1))) := by
-      unfold hornPhase
-      rw [show (n + 1) * (n + 1 + 1) = n * (n + 1) + 2 * (n + 1) by ring, pow_add, pow_succ]
-      ring
-    rw [hq, ih, hz, one_sub_exp_two_mul_I, hs, hp, hw]; push_cast; ring
+  have h := QOU.Core.FiveTwoHornGeneric.qPochG_polar Complex.I (hornUnit N)
+    (fun j => ((2 * Real.sin ((j : ℝ) * π / N) : ℝ) : ℂ)) (hornFactor N) n
+  have e1 : qPochZ N n = QOU.Core.FiveTwoHornGeneric.qPochG (hornUnit N) n := by
+    unfold qPochZ QOU.Core.FiveTwoHornGeneric.qPochG; rw [zetaN_eq]
+  have e2 : (sinProd N n : ℂ)
+      = QOU.Core.FiveTwoHornGeneric.sp (fun j => ((2 * Real.sin ((j : ℝ) * π / N) : ℝ) : ℂ)) n := by
+    unfold sinProd QOU.Core.FiveTwoHornGeneric.sp; push_cast; rfl
+  rw [e1, e2, h]; rfl
 
 theorem norm_hornPhase (N n : ℕ) : ‖hornPhase N n‖ = 1 := by
   simp [hornPhase, norm_hornUnit]
@@ -161,26 +165,36 @@ theorem ohtsukiTerm_eq {N i j : ℕ} (hi : i < N) (hj : j < N) :
     ohtsukiTerm N i j = ohtsukiPhase N i j * (ohtsukiAmp N i j : ℂ) := by
   have hSi : (sinProd N i : ℂ) ≠ 0 := by exact_mod_cast (sinProd_pos hi).ne'
   have hSj : (sinProd N j : ℂ) ≠ 0 := by exact_mod_cast (sinProd_pos hj).ne'
-  set w := hornUnit N with hwdef
-  have hw : w ≠ 0 := hornUnit_ne_zero N
-  have key : w ^ ohtsukiExponent i j * w ^ (i * (i + 1)) * (w ^ (j * (j + 1))) ^ 2
-      = w ^ 4 * (w ^ 4)⁻¹ ^ (i * j) := by
-    simp only [← zpow_natCast, ← zpow_mul, inv_zpow', ← zpow_add₀ hw]
-    congr 1; unfold ohtsukiExponent; push_cast; ring
-  have hI : Complex.I ^ (i + 2 * j) * ((-Complex.I) ^ i * ((-Complex.I) ^ j) ^ 2) = 1 := by
-    have h1 : -Complex.I * Complex.I = 1 := by rw [neg_mul, Complex.I_mul_I]; ring
-    calc Complex.I ^ (i + 2 * j) * ((-Complex.I) ^ i * ((-Complex.I) ^ j) ^ 2)
-        = (-Complex.I * Complex.I) ^ i * (-Complex.I * Complex.I) ^ (2 * j) := by
-          rw [mul_pow, mul_pow, pow_add]; ring
-      _ = 1 := by rw [h1]; simp
-  unfold ohtsukiTerm ohtsukiPhase ohtsukiAmp
-  rw [qPochZ_polar, qPochZ_polar, zetaN_eq, hornPhase, hornPhase, ← hwdef]
+  have hS : (sinProd N i : ℂ) * (sinProd N j : ℂ) ^ 2 ≠ 0 := mul_ne_zero hSi (pow_ne_zero 2 hSj)
+  have sp_eq : ∀ n, (sinProd N n : ℂ) = QOU.Core.FiveTwoHornGeneric.sp
+      (fun j => ((2 * Real.sin ((j : ℝ) * π / N) : ℝ) : ℂ)) n := fun n => by
+    unfold sinProd QOU.Core.FiveTwoHornGeneric.sp; push_cast; rfl
+  have hq : ∀ n, qPochZ N n = QOU.Core.FiveTwoHornGeneric.qPochG (hornUnit N) n := fun n => by
+    unfold qPochZ QOU.Core.FiveTwoHornGeneric.qPochG; rw [zetaN_eq]
+  let w : ℂˣ := Units.mk0 (hornUnit N) (hornUnit_ne_zero N)
+  have hw : (w : ℂ) = hornUnit N := rfl
+  have h := QOU.Core.FiveTwoHornGeneric.ohtsukiTermG_eq (N : ℂ) Complex.I w
+    (fun j => ((2 * Real.sin ((j : ℝ) * π / N) : ℝ) : ℂ)) Complex.I_mul_I
+    (by rw [hw]; exact hornFactor N) i j
+  have hQ : ∀ {n}, n < N → qPochZ N n ≠ 0 := fun {n} hn h0 => by
+    have := norm_qPochZ hn
+    rw [h0, norm_zero] at this
+    exact (sinProd_pos hn).ne' this.symm
+  have hq2 : qPochZ N i * qPochZ N j ^ 2 ≠ 0 := mul_ne_zero (hQ hi) (pow_ne_zero 2 (hQ hj))
+  rw [← sp_eq, ← sp_eq, hw, ← hq, ← hq] at h
+  have hnum : QOU.Core.FiveTwoHornGeneric.ohtsukiNumG (N : ℂ) w i j
+      = (N : ℂ) ^ 2 * zetaN N * (zetaN N)⁻¹ ^ (i * j) := by
+    unfold QOU.Core.FiveTwoHornGeneric.ohtsukiNumG
+    rw [zetaN_eq, hw, Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val, hw]
+  have hph : QOU.Core.FiveTwoHornGeneric.ohtsukiPhaseG Complex.I w i j = ohtsukiPhase N i j := by
+    unfold QOU.Core.FiveTwoHornGeneric.ohtsukiPhaseG ohtsukiPhase ohtsukiExponent
+      QOU.Core.FiveTwoHornGeneric.ohtsukiExponentG
+    rw [Units.val_zpow_eq_zpow_val, hw]
+  rw [hnum, hph] at h
+  unfold ohtsukiTerm ohtsukiAmp
   push_cast
-  field_simp
-  rw [one_div]
-  linear_combination (-(N : ℂ) ^ 2) * key
-    + (-(N : ℂ) ^ 2 * (w ^ ohtsukiExponent i j * w ^ (i * (i + 1)) * (w ^ (j * (j + 1))) ^ 2)) * hI
-
+  rw [← mul_div_assoc, div_eq_div_iff hq2 hS]
+  linear_combination h
 
 /-- The Ohtsuki sum of the 5₂ knot at `ζ = e^{2πi/N}`. -/
 noncomputable def ohtsukiSum (N : ℕ) : ℂ :=
@@ -214,32 +228,20 @@ theorem sinProd_sq (N n : ℕ) : sinProd N n ^ 2 = kashaevProd N n := by
 falling to `N/6`, rising to `5N/6`, then falling only to `kashaevProd N (N−1) = N²`. -/
 theorem kashaevProd_ge_min {N k : ℕ} (hN : N ≠ 0) (hk : k < N) :
     kashaevProd N (N / 6) ≤ kashaevProd N k := by
-  rcases le_or_gt k (N / 6) with h1 | h1
-  · exact kashaevProd_le_of_falling_small hN h1 (fun j _ hj => by
-      exact_mod_cast (by omega : 6 * j ≤ N))
-  rcases le_or_gt (6 * k) (5 * N) with h2 | h2
-  · exact kashaevProd_le_of_rising hN (le_of_lt h1) (fun j hj1 hj2 =>
-      ⟨by exact_mod_cast (by omega : N ≤ 6 * j), by exact_mod_cast (by omega : 6 * j ≤ 5 * N)⟩)
-  · have hlow : kashaevProd N (N / 6) ≤ 1 := by
-      have := kashaevProd_le_of_falling_small hN (Nat.zero_le (N / 6)) (fun j _ hj => by
-        exact_mod_cast (by omega : 6 * j ≤ N))
-      simpa using this
-    have hfall : kashaevProd N (N - 1) ≤ kashaevProd N k :=
-      kashaevProd_le_of_falling hN (by omega) (by omega) (fun j hj _ => by
-        exact_mod_cast (by omega : 5 * N ≤ 6 * j))
-    rw [kashaevProd_endpoint hN] at hfall
-    have hN1 : (1 : ℝ) ≤ (N : ℝ) ^ 2 := by
-      have : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hN
-      nlinarith
-    linarith
-
-theorem sinProd_ge_min {N k : ℕ} (hN : N ≠ 0) (hk : k < N) :
-    sinProd N (N / 6) ≤ sinProd N k := by
-  have h0 : 0 < sinProd N (N / 6) := sinProd_pos (by omega)
-  have hk0 : 0 < sinProd N k := sinProd_pos hk
-  have hsq := kashaevProd_ge_min hN hk
-  rw [← sinProd_sq, ← sinProd_sq] at hsq
-  nlinarith
+  have hdiv1 := Nat.div_add_mod N 6
+  have hmod1 : N % 6 < 6 := Nat.mod_lt _ (by norm_num)
+  have hend : 1 ≤ kashaevProd N (N - 1) := by
+    rw [kashaevProd_endpoint hN]
+    have : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hN
+    nlinarith
+  -- down–up–down argmin of the Kashaev factors (algebra: `Core/FiveTwoHornAlgebra`)
+  have hn6 : 5 * N / 6 < N := by omega
+  exact QOU.Core.FiveTwoHornAlgebra.levelProd_argmin_le (fun j => (kashaevFactor_signs hN j).1)
+    (kstar := 5 * N / 6)
+    (fun j _ hj => ((kashaevFactor_signs hN j).2 (by omega)).1 (by omega))
+    (fun j hj1 hj2 => ((kashaevFactor_signs hN j).2 (by omega)).2.1 (by omega) (by omega))
+    (fun j hj1 hj2 => ((kashaevFactor_signs hN j).2 (by omega)).2.2 (by omega))
+    hend hn6 hk
 
 /-! ## The unconditional per-level bound -/
 
@@ -247,8 +249,12 @@ theorem norm_ohtsukiTerm_le {N i j : ℕ} (hi : i < N) (hj : j < N) :
     ‖ohtsukiTerm N i j‖ ≤ (N : ℝ) ^ 2 / sinProd N (N / 6) ^ 3 := by
   have hN : N ≠ 0 := by omega
   have hs : 0 < sinProd N (N / 6) := sinProd_pos (by omega)
-  have hsi := sinProd_ge_min hN hi
-  have hsj := sinProd_ge_min hN hj
+  -- `S_k ≥ s_N` from `S_k² = kashaevProd N k ≥ kashaevProd N (N/6) = s_N²` (algebra in Core)
+  have hge : ∀ {k : ℕ}, k < N → sinProd N (N / 6) ≤ sinProd N k := fun {k} hk =>
+    QOU.Core.FiveTwoHornAlgebra.le_of_sq_le hs (sinProd_pos hk) (by
+      rw [sinProd_sq, sinProd_sq]; exact kashaevProd_ge_min hN hk)
+  have hsi := hge hi
+  have hsj := hge hj
   have hamp : 0 < ohtsukiAmp N i j := by
     unfold ohtsukiAmp
     have := sinProd_pos hi
@@ -370,55 +376,28 @@ theorem norm_ohtsukiSum_le_rate {N : ℕ} (hN : 6 ≤ N) :
 
 /-! ## Reflection: `S_i · S_{N−1−i} = N`, so the amplitudes are 4₁ terms read backwards -/
 
-theorem sinProd_endpoint {N : ℕ} (hN : N ≠ 0) : sinProd N (N - 1) = N := by
-  have h := kashaevProd_endpoint hN
-  rw [← sinProd_sq] at h
-  have hpos := sinProd_pos (show N - 1 < N by omega)
-  have hN0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
-  nlinarith [sq_nonneg (sinProd N (N - 1) - N), sq_nonneg (sinProd N (N - 1) + N)]
-
 /-- **Horn reflection.** `S_i · S_{N−1−i} = N` for `i < N`: the factor
 `2 sin((N−j)π/N) = 2 sin(jπ/N)` moves from one product to the other, and the
-endpoint is `∏_{j<N} 2 sin(jπ/N) = N`. -/
+endpoint is `∏_{j<N} 2 sin(jπ/N) = N`. The partial-product law and the endpoint root are
+algebra of an abstract factor sequence (`Core/FiveTwoHornAlgebra`); this is its one
+application to `2 sin(jπ/N)`. -/
 theorem sinProd_reflect {N i : ℕ} (hi : i < N) :
     sinProd N i * sinProd N (N - 1 - i) = N := by
   have hN : N ≠ 0 := by omega
-  induction i with
-  | zero =>
-    have h0 : sinProd N 0 = 1 := by simp [sinProd]
-    simp only [Nat.sub_zero, h0, one_mul, sinProd_endpoint hN]
-  | succ i ih =>
-    have ih := ih (by omega)
-    have h1 : sinProd N (i + 1)
-        = sinProd N i * (2 * Real.sin (((i + 1 : ℕ) : ℝ) * π / N)) := by
-      unfold sinProd; rw [Finset.prod_Icc_succ_top (by omega)]
-    have h2 : sinProd N (N - 1 - i)
-        = sinProd N (N - 1 - (i + 1)) * (2 * Real.sin (((N - 1 - i : ℕ) : ℝ) * π / N)) := by
-      rw [show N - 1 - i = (N - 1 - (i + 1)) + 1 by omega]
-      unfold sinProd; rw [Finset.prod_Icc_succ_top (by omega)]
-    have hsin : Real.sin (((N - 1 - i : ℕ) : ℝ) * π / N)
-        = Real.sin (((i + 1 : ℕ) : ℝ) * π / N) := by
-      have hNR : (N : ℝ) ≠ 0 := by exact_mod_cast hN
-      rw [show ((N - 1 - i : ℕ) : ℝ) * π / N = π - ((i + 1 : ℕ) : ℝ) * π / N by
-        rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; field_simp; push_cast; ring,
-        Real.sin_pi_sub]
-    rw [h2, hsin] at ih
-    rw [h1]; linarith
+  have hend : sinProd N (N - 1) = N := by
+    have h := kashaevProd_endpoint hN
+    rw [← sinProd_sq] at h
+    exact QOU.Core.FiveTwoHornAlgebra.eq_of_sq_eq (sinProd_pos (show N - 1 < N by omega))
+      (Nat.cast_nonneg N) (by rw [h])
+  have hNR : (N : ℝ) ≠ 0 := by exact_mod_cast hN
+  exact QOU.Core.FiveTwoHornAlgebra.prod_reflect (fun j => 2 * Real.sin ((j : ℝ) * π / N)) hN
+    (fun j hj1 hjN => by
+      show 2 * Real.sin (((N - j : ℕ) : ℝ) * π / N) = 2 * Real.sin ((j : ℝ) * π / N)
+      rw [show ((N - j : ℕ) : ℝ) * π / N = π - (j : ℝ) * π / N by
+        rw [Nat.cast_sub hjN.le]; field_simp, Real.sin_pi_sub])
+    hend hi
 
-/-- The Ohtsuki amplitude in reflected form: `N²/(S_i S_j²) = S_{N−1−i} S_{N−1−j}² / N`. -/
-theorem ohtsukiAmp_reflect {N i j : ℕ} (hi : i < N) (hj : j < N) :
-    ohtsukiAmp N i j = sinProd N (N - 1 - i) * sinProd N (N - 1 - j) ^ 2 / N := by
-  have hri := sinProd_reflect hi
-  have hrj := sinProd_reflect hj
-  have hSi := (sinProd_pos hi).ne'
-  have hSj := (sinProd_pos hj).ne'
-  have hN : (N : ℝ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
-  have ei : sinProd N (N - 1 - i) = N / sinProd N i := by
-    rw [eq_div_iff hSi, ← hri]; ring
-  have ej : sinProd N (N - 1 - j) = N / sinProd N j := by
-    rw [eq_div_iff hSj, ← hrj]; ring
-  unfold ohtsukiAmp
-  rw [ei, ej]
-  field_simp
+/-! The reflected amplitude `N²/(S_i S_j²) = S_{N−1−i} S_{N−1−j}² / N` is
+`QOU.Core.FiveTwoHornAlgebra.amp_reflect` applied to `sinProd_reflect`. -/
 
 end QOU.Knot.FiveTwoHorn

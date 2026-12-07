@@ -3,11 +3,18 @@
 
 mpmath only. Data (AME, a_s, 14N) are targets, never corpus inputs. Scope (a), nothing wired.
 """
+from qou_substrate.constants import M_E_MEV_STR  # noqa: E402
+import sys as _sys, pathlib as _pl  # noqa: E402
+_C = _pl.Path(__file__).resolve().parents[2]  # computations/
+for _x in (_C, _C / "substrate"):
+    _sys.path.insert(0, str(_x))
+from codata_constants import AME_B_DEUTERON_MEV_VALIDATION  # noqa: E402
 import json
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
 import mpmath as mp
 
-mp.mp.dps = 60
+set_compute_dps(60)
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parents[1]
 R = json.load(open(COMP / "probes/n14_isospin_gap_size/n14-isospin-gap-size.result.json"))
@@ -16,9 +23,9 @@ q0 = mp.mpf(R["q0"]); h0 = q0 - 1 / q0
 w0 = mp.mpf(R["w0"]); w1 = mp.mpf(R["w1"]); dw = w1 - w0
 E0r = mp.mpf(W["E0_MeV"]["ruled_2026_09_05"]); E00 = mp.mpf(W["E0_MeV"]["order_zero"])
 # comparison data (targets)
-Bd = mp.mpf("2.224566"); gap14 = mp.mpf("2.3127")
+Bd = AME_B_DEUTERON_MEV_VALIDATION; gap14 = mp.mpf("2.3127")
 Bs_set = {"B_s=0": mp.mpf(0), "B_s=-0.074": mp.mpf("-0.074")}
-hbarc = mp.mpf("197.3269804"); mpi = mp.mpf("139.57039"); me = mp.mpf("0.51099895")
+hbarc = mp.mpf("197.3269804"); mpi = mp.mpf("139.57039"); me = mp.mpf(M_E_MEV_STR)
 lam = hbarc / mpi; d = mp.mpf(3) / 2 * lam; a = lam / 2
 
 out = {"label": "calibration-swap, not derivation; scope (a); nothing wired", "fitted": {}}

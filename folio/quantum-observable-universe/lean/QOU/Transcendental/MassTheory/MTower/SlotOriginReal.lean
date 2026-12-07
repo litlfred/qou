@@ -3,13 +3,12 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.Instances.RealVectorSpace
-import QOU.Core.SlotOriginReal
 
 /-!
 # Gap 1: Archimedean `Real.rpow` & `Continuous`/`Real.log` Functional Equation (`ℝ`): the archimedean step
 
-The algebraic part of this module lives in `QOU.Core.SlotOriginReal` (same namespace, same
-declaration names). This file keeps what needs the real place.
+The real-exponent lemma `rpow_inj`-style injectivity formerly in `QOU.Core.SlotOriginReal` was not algebraic (it
+rests on `Real.rpow_le_rpow_left_iff`); it is back here, with the rest of the real-power content.
 
 The real place enters through `log_of_mul_add` (kept with it, because their statements or proofs are analytic or use it: `levels_forced_by_stabilisation`). Every declaration whose statement and proof are algebraic lives in Core.
 
@@ -19,6 +18,9 @@ Archimedean step: T2 log_of_mul_add
 set_option autoImplicit false
 
 namespace QOU.MTower.SlotOrigin
+
+theorem rpow_inj {q x y : ℝ} (hq : 1 < q) (h : q ^ x = q ^ y) : x = y :=
+  le_antisymm ((Real.rpow_le_rpow_left_iff hq).mp h.le) ((Real.rpow_le_rpow_left_iff hq).mp h.ge)
 
 open Real
 

@@ -1,0 +1,6 @@
+label | d/lam | d fm | rho fm^-3 | vs 0.17 (COMPARISON ONLY)
+d = 3/2 (ruled) | 1.5 | 2.12073 | 0.14827 | -12.78%
+d* = 1.4746 (fold, PR 12063) | 1.4746 | 2.08482 | 0.15607 | -8.196%
+window low 1.37 | 1.37 | 1.93693 | 0.19461 | 14.48%
+window high 1.45 | 1.45 | 2.05004 | 0.16415 | -3.444%
+Cook spacing from 0.17: 1.43316 lam_pi

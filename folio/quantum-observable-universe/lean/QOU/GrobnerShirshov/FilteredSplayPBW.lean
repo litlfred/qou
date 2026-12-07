@@ -157,7 +157,7 @@ variable (F : FilteredData G k ord ι)
 
 /-- The same-block rules `a b ↦ μ(a, b)`: the presentation of the coordinate
     algebra `T' = TX / R` of Lemma 1.5. -/
-noncomputable def same : QuadData G k ord where
+def same : QuadData G k ord where
   pairs := {p | F.blk p.1 = F.blk p.2}
   pairs_ne := by
     obtain ⟨a⟩ := F.inhabited
@@ -640,7 +640,7 @@ two order axioms of `FilteredData`/`BlockData`, and `swap_lt` whenever the rank
 increases with the block. -/
 
 /-- The weight-then-deg-lex order. -/
-noncomputable def weightedOrder (wt : G → ℕ) (rank : G → ℕ) (rank_inj : Function.Injective rank) :
+def weightedOrder (wt : G → ℕ) (rank : G → ℕ) (rank_inj : Function.Injective rank) :
     AdmissibleOrder G where
   lt a b := wsum wt a < wsum wt b ∨
     (wsum wt a = wsum wt b ∧ (mkDegLexOrder rank rank_inj).lt a b)

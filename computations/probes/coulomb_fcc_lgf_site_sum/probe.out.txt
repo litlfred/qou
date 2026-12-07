@@ -1,0 +1,19 @@
+Coulomb column: coulomb_energy_mev via mirror_displacement_mev (c=1); belt lattice column coul_beta_MeV not used
+Poisson residuals: {'(0,0,0)': '0.0', '(1,1,0)': '7.03e-14'} | K/(1/r) NN: 1.02086  (2,2,4): 1.00118
+pair       LGF D2   pt D2    LGF D1   LGF D3   d_need LGF/lam  d_need pt/lam
+3H/3He      -9.24%   -11.1%    36.1%    10.5%     1.3614    1.3335
+7Li/7Be      10.0%    8.73%    65.0%    34.0%     1.6504    1.6309
+11B/11C     -1.07%   -1.97%    48.4%    20.4%      1.484    1.4704
+13C/13N      7.59%     6.7%    61.4%    31.0%     1.6139    1.6004
+15N/15O      2.49%     1.7%    53.7%    24.8%     1.5373    1.5254
+23Na/23Mg    3.13%    2.52%    54.7%    25.6%     1.5469    1.5378
+27Al/27Si    1.52%    0.94%    52.3%    23.6%     1.5228    1.5141
+39K/39Ca     2.21%    1.79%    53.3%    24.4%     1.5331    1.5269
+median |err| LGF / pt: 2.805 2.248 % ; d_need spread A>=13 LGF / pt: 5.981 5.703 %
+{
+ "L1_poisson_1e-10": true,
+ "L2_kernel_ratio_NN_in_0.9_1.1_and_far_1.5pct": true,
+ "L3a_heavy_within_10pct": true,
+ "L3b_median_within_2pp_of_pt_arm": true,
+ "L4_d_need_spread_A13_39_lt_6pct": true
+}

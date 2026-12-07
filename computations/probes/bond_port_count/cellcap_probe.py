@@ -1,9 +1,11 @@
+from qou_substrate.witness import _mpf_strict_json_default
 import sys, os, json, inspect, itertools
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMP); sys.path.insert(0, os.path.join(COMP, "substrate"))
 sys.path.insert(0, os.path.join(COMP, "..", "tools", "qou-substrate", "python"))
 import mpmath as mp
-mp.mp.dps = 85
+set_compute_dps(85)
 import tetrahedral_3d_simplicial_binding as TB
 from coulomb_energy import coulomb_energy_mev
 ORIG = TB.precompute_complex_for_a; SRC = inspect.getsource(ORIG)
@@ -34,4 +36,4 @@ def score(PK):
     return res
 combos = [(3, 3, 3), (6, 6, 6), (3, 6, 3)] + [c for c in itertools.product((3, 6), repeat=3) if c not in ((3, 3, 3), (6, 6, 6), (3, 6, 3))]
 for c in combos:
-    r = score({2: c[0], 3: c[1], 4: c[2]}); print(c, json.dumps(r), flush=True)
+    r = score({2: c[0], 3: c[1], 4: c[2]}); print(c, json.dumps(r, default=_mpf_strict_json_default), flush=True)

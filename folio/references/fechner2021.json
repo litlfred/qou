@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fechner2021",
+  "type": "article",
+  "title": "Spectral synthesis via moment functions on hypergroups",
+  "author": [
+    {
+      "family": "Fechner",
+      "given": "Żywilla"
+    },
+    {
+      "family": "Gselmann",
+      "given": "Eszter"
+    },
+    {
+      "family": "Székelyhidi",
+      "given": "László"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "publisher": "arXiv",
+  "number": "2104.14322",
+  "URL": "https://arxiv.org/pdf/2104.14322",
+  "note": "Light-ingest 2026-12-06: arXiv preprint (year from the identifier, journal not verified). Names the Chebyshev hypergroup and gives the recursion x T_n = (T_{n-1}+T_{n+1})/2 from which the linearisation T_m T_n = (T_{m+n}+T_{|m-n|})/2 follows."
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mehen1999",
+  "type": "article-journal",
+  "title": "Wigner symmetry in the limit of large scattering lengths",
+  "author": [
+    {
+      "family": "Mehen",
+      "given": "T."
+    },
+    {
+      "family": "Stewart",
+      "given": "I. W."
+    },
+    {
+      "family": "Wise",
+      "given": "M. B."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/hep-ph/9902370",
+  "note": "arXiv:hep-ph/9902370. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Phys. Rev. Lett. 83, 931 (inferred from DOI)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "DOI": "10.1103/PhysRevLett.83.931"
+}

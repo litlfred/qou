@@ -43,7 +43,7 @@ def cauchy(a, b):
         res.append((lam, lp))
     return res
 
-def shift_to_gl(w, a, b, nsum):  # center by -(ab)/2 *(1/..) charge handled via |lam|
+def shift_to_gl(w, a, b, n_total):  # center by -(ab)/2 *(1/..) charge handled via |lam|
     return w
 
 def main():

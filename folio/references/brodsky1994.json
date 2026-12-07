@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "brodsky1994",
+  "type": "article-journal",
+  "title": "Wavefunction-Independent Relations between the Nucleon Axial-Coupling g_A and the Nucleon Magnetic Moments",
+  "author": [
+    {
+      "family": "Brodsky",
+      "given": "S. J."
+    },
+    {
+      "family": "Schlumpf",
+      "given": "F."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/hep-ph/9402214",
+  "note": "arXiv:hep-ph/9402214. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Phys. Lett. B (inferred from DOI 10.1016/0370-2693)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "DOI": "10.1016/0370-2693(94)90525-8"
+}

@@ -1,0 +1,56 @@
+{
+ "S1": true,
+ "S2_identity": true,
+ "weak_matches_PR12419": true,
+ "M1_fused_differs": true,
+ "M1_w0_cancels": true,
+ "Q1_gibbs": true,
+ "E1_alpha_shift_pct": "-17.9477668573",
+ "null_hit_prob": "0.3675",
+ "hits": {
+  "Q_beta": [
+   [
+    [
+     1,
+     2
+    ],
+    "0.820522331427"
+   ],
+   [
+    [
+     2,
+     1
+    ],
+    "0.829390908488"
+   ]
+  ],
+  "np_unit_2": [
+   [
+    [
+     -2,
+     3
+    ],
+    "1.99550582683"
+   ]
+  ],
+  "np_unit_half": [
+   [
+    [
+     -2,
+     -3
+    ],
+    "0.501126073678"
+   ]
+  ],
+  "spin_orbit_half": [
+   [
+    [
+     -2,
+     -3
+    ],
+    "0.501126073678"
+   ]
+  ],
+  "sqrt5_family": []
+ }
+}

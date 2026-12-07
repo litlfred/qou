@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "czarnecki-marciano-sirlin2004",
+  "type": "article-journal",
+  "title": "Precision measurements and CKM unitarity",
+  "author": [
+    {
+      "literal": "Czarnecki, Marciano, Sirlin"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "volume": "70",
+  "page": "093006",
+  "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. hep-ph/0406324. Title confirmed from a search result; journal fields from memory, unverified."
+}
