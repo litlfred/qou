@@ -575,7 +575,6 @@ export default chapter({
       blocks: [
         "vertex-factorisation-feynman-intro",
         "feynman-trace-collapse",
-        "feynman-trace-collapse-proof",
         "feynman-markov-identification",
         "feynman-markov-identification-proof",
         "feynman-categorical-trace",
@@ -955,6 +954,7 @@ export default chapter({
         "a8-partition-function-identity-proof",
         "zeta8-witness-level2-su2",
         "zeta8-witness-level2-su2-proof",
+        "zeta8-level2-verlinde-reading",
       ],
     }),
 

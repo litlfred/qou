@@ -1155,7 +1155,7 @@
           "in_degree": 0,
           "cone_size": 23,
           "depth": 13,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1701,6 +1701,23 @@
         "severity": "minor",
         "evidence": "Verbless fragment opening the corollary gloss: 'q-deformed Wedderburn weights w_lambda(q), bounded but sum != 1 at q != 1 in general (cf. ...)'. No finite verb; stalls aloud.",
         "notes": "FIXED: 'q-deformed Wedderburn weights $w_\\lambda(q)$, bounded but' -> 'The $q$-deformed Wedderburn weights $w_\\lambda(q)$ are bounded, but'. ALSO FLAGGED (not fixed, unknown original): 'Practical consequence. categorical derivation steps need only enumerate central idempotents' - lowercase sentence-initial 'categorical' is sweep token-substitution over a script/step name."
+      },
+      {
+        "field_hash": {
+          "md": "4500511e8d23",
+          "ts": "bc953435581c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:24:15.000Z",
+        "reviewed_sha": "e7d5737c387ba7558a959bfc67c3e76248471bac",
+        "evidence": "The verbless 'q-deformed Wedderburn weights ...' fragment is gone; every sentence of the current proof has a finite verb and reads aloud."
       }
     ],
     "wall-base-ring-minimal": [
