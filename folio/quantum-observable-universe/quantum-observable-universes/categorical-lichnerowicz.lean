@@ -11,7 +11,9 @@ correction:
 
   Δ_∇^q = 𝔇_∇² + (1/4) Sc_q,
 
-simplifying on the parallel-Reeb Bring background to
+(the former reduction to Δ_∇^q = 𝔇_∇² on the Bring background is withdrawn for the
+hyperbolic metric, owner ruling 2026-12-07, issue #12793; see QOU.Lichnerowicz.DolbeaultDirac)
+formerly read as
 Δ_∇^q = 𝔇_∇².
 
 ## Strategy
