@@ -93,3 +93,19 @@ the scored Q-value is |ε| times the U-1 unit; under N33, ε is a mass differenc
 Which reading of the N33 functional should the scored rows use: R1 (keep `|ε| Λ = Q_β`, so `ε` is
 a mass difference that is not `m_n − m_p`), or R2 (take `ε` as `m_n − m_p`, so `Q_β = |ε| Λ − m_e`
 and E₀ folds into the unit question of gap 2)?
+
+## 8. Owner ruling and what changed (2026-12-07, 17:10Z)
+
+Owner card tap *"R2: it is m_n − m_p"*. Applied on PR #12992:
+
+* `derived_masses.q_beta_scored_mev` returns `|ε|Λ − m_e` (`reading="R2"`, default); R1 kept as the
+  labelled backup `reading="R1"`. `master_atlas_jacobian_80dps._qbeta_base_mev_at` likewise.
+* Regenerated: `master-atlas-80dps.witness.json`, `m-p-substrate-identity-50dps.witness.json`
+  (its `m_n_matches_codata_within_10ppb` assertion already failed on main), the two
+  scorecard-fed probes (`neutron_mass_decomposition`, `neutron_vertex_factor`), `ACCURACY.md`.
+* Scored rows now: `Q_β = 0.437345 MeV` (−44.10 %), `m_n − m_p = 0.948344 MeV` (−26.67 %),
+  `m_n` from `m_p + |ε|Λ`.
+* The labelled one-sided-vertex comparison rows still multiply `Q` by the vertex factor. By §3 a
+  vertex factor belongs on the rate, not on `Q`; retiring those rows is a separate owner decision.
+* Content blocks (`conj:decay-energy-scale`, `def:sector-labelled-mass` prose) still state the R1
+  wording; restating them is a follow-up for the owner's review.

@@ -41,12 +41,13 @@ with `2β ∉ ℤ ∖ {0}` (non-resonance). The eigenvalues and the conjugacy cl
 then the same at every point of the diagonal (`TripleCollisionResidueConstant`), so one point is
 enough.
 
-Everything here is pure algebra over a field; no measured value enters.
+Everything here is pure algebra over a commutative ring (the scalars `c`, `q` are units); no
+measured value enters.
 -/
 
 namespace QOU.MassTheory.BridgeAHeckeFromLocalResidue
 
-variable {K : Type*} [Field K] {A : Type*} [Ring A] [Algebra K A]
+variable {K : Type*} [CommRing K] {A : Type*} [Ring A] [Algebra K A]
 
 local notation "⟪" x "⟫" => algebraMap K A x
 
@@ -83,29 +84,32 @@ theorem conj_quad (u : Aˣ) (τ : A) (c d : K) (h : (τ - ⟪c⟫) * (τ + ⟪d�
     _ = 0 := by rw [Units.inv_mul, mul_one, h, mul_zero, zero_mul]
 
 /-- **Normalising by the scalar character gives the Hecke quadratic.** If `x` has eigenvalues
-`c q` and `−c q⁻¹` in the sense `(x − cq)(x + cq⁻¹) = 0`, with `c ≠ 0` and `q ≠ 0`, then
+`c q` and `−c q⁻¹` in the sense `(x − cq)(x + cq⁻¹) = 0`, with `c` and `q` units, then
 `σ = c⁻¹ x` satisfies `σ² = (q − q⁻¹) σ + 1`, the shape of the field `HeckeMonodromy.quad`. -/
-theorem hecke_quad_of_eigen (x : A) (c q : K) (hc : c ≠ 0) (hq : q ≠ 0)
-    (h : (x - ⟪c * q⟫) * (x + ⟪c * q⁻¹⟫) = 0) :
-    (c⁻¹ • x) * (c⁻¹ • x) = (q - q⁻¹) • (c⁻¹ • x) + 1 := by
-  set σ := c⁻¹ • x with hσ
-  have h1 : x - ⟪c * q⟫ = c • (σ - q • 1) := by
-    rw [smul_sub, smul_smul, smul_smul, mul_inv_cancel₀ hc, one_smul,
-      Algebra.algebraMap_eq_smul_one]
-  have h2 : x + ⟪c * q⁻¹⟫ = c • (σ + q⁻¹ • 1) := by
-    rw [smul_add, smul_smul, smul_smul, mul_inv_cancel₀ hc, one_smul,
-      Algebra.algebraMap_eq_smul_one]
+theorem hecke_quad_of_eigen (x : A) (c q : Kˣ)
+    (h : (x - ⟪(c : K) * q⟫) * (x + ⟪(c : K) * ↑q⁻¹⟫) = 0) :
+    ((↑c⁻¹ : K) • x) * ((↑c⁻¹ : K) • x) = ((q : K) - ↑q⁻¹) • ((↑c⁻¹ : K) • x) + 1 := by
+  set σ := (↑c⁻¹ : K) • x with hσ
+  have hcc : ((c : K) * ↑c⁻¹) = 1 := Units.mul_inv c
+  have hqq : ((↑q⁻¹ : K) * q) = 1 := Units.inv_mul q
+  have h1 : x - ⟪(c : K) * q⟫ = (c : K) • (σ - (q : K) • 1) := by
+    rw [smul_sub, smul_smul, smul_smul, hcc, one_smul, Algebra.algebraMap_eq_smul_one]
+  have h2 : x + ⟪(c : K) * ↑q⁻¹⟫ = (c : K) • (σ + (↑q⁻¹ : K) • 1) := by
+    rw [smul_add, smul_smul, smul_smul, hcc, one_smul, Algebra.algebraMap_eq_smul_one]
   rw [h1, h2, smul_mul_smul_comm] at h
-  have h3 : (σ - q • 1) * (σ + q⁻¹ • 1) = 0 := by
-    have := congrArg (fun y : A => (c * c)⁻¹ • y) h
-    simpa only [smul_smul, inv_mul_cancel₀ (mul_ne_zero hc hc), one_smul, smul_zero] using this
-  have h4 : (σ - q • 1) * (σ + q⁻¹ • 1) = σ * σ + q⁻¹ • σ - q • σ - (1 : A) := by
+  have h3 : (σ - (q : K) • 1) * (σ + (↑q⁻¹ : K) • 1) = 0 := by
+    have := congrArg (fun y : A => ((↑c⁻¹ : K) * ↑c⁻¹) • y) h
+    have hk : ((↑c⁻¹ : K) * ↑c⁻¹) * ((c : K) * c) = 1 := by
+      rw [mul_mul_mul_comm, Units.inv_mul, one_mul]
+    simpa only [smul_smul, hk, one_smul, smul_zero] using this
+  have h4 : (σ - (q : K) • 1) * (σ + (↑q⁻¹ : K) • 1)
+      = σ * σ + (↑q⁻¹ : K) • σ - (q : K) • σ - (1 : A) := by
     simp only [sub_mul, mul_add, mul_smul_comm, smul_mul_assoc, mul_one, one_mul, smul_sub,
-      smul_smul, inv_mul_cancel₀ hq, one_smul]
+      smul_smul, hqq, one_smul]
     abel
   rw [h4] at h3
   rw [sub_smul]
-  have h5 : σ * σ - ((q • σ - q⁻¹ • σ) + 1) = 0 := by
+  have h5 : σ * σ - (((q : K) • σ - (↑q⁻¹ : K) • σ) + 1) = 0 := by
     rw [← h3]
     abel
   exact sub_eq_zero.mp h5
