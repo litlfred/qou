@@ -28,7 +28,7 @@
     "speed-of-light",
     "information-theory"
   ],
-  "leanRef": "qou:QOU.Information.energy",
+  "leanRef": "qou:QOU.Information.mass_energy_equivalence",
   "text": "mass-energy-equivalence.md",
   "leanSource": "mass-energy-equivalence.lean",
   "provenance": "authored"
