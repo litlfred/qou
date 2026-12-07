@@ -4,4 +4,4 @@ $$
   \mathcal{L}[f \ast_q g](s) \;=\; \mathcal{L}[f](s)\,\mathcal{L}[g](s).
 $$
 
-The expected mechanism is the grouplike property $\Delta_q \exp_q(-s\cdot) = \exp_q(-s\cdot) \otimes \exp_q(-s\cdot)$, which in the classical case is $e^{-s(x+y)} = e^{-sx}e^{-sy}$. The identity is open because $\ast_q$ is not yet fixed as that dual product. This is the claim, formerly part of the existence statement, that $\mathcal{L}$ is a monoidal functor $(\mathrm{End}_{\mathbf{C}}(A), \ast_q) \to (\mathrm{End}_{\mathbf{C}}(A), \cdot)$, with its target corrected to $\mathrm{End}(\mathbf{1})$-valued functions of $s$.
+The expected mechanism is the grouplike property $\Delta_q \exp_q(-s\cdot) = \exp_q(-s\cdot) \otimes \exp_q(-s\cdot)$, which in the classical case is $e^{-s(x+y)} = e^{-sx}e^{-sy}$. The identity is open because $\ast_q$ is not yet fixed as that dual product.

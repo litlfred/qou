@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "strohmaier-uski2013",
+  "type": "article-journal",
+  "title": "An Algorithm for the Computation of Eigenvalues, Spectral Zeta Functions and Zeta-Determinants on Hyperbolic Surfaces",
+  "author": [
+    {
+      "family": "Strohmaier",
+      "given": "Alexander"
+    },
+    {
+      "family": "Uski",
+      "given": "Ville"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "317",
+  "issue": "3",
+  "page": "827-869",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00220-012-1557-1",
+  "URL": "https://arxiv.org/abs/1110.2150",
+  "note": "arXiv:1110.2150. Metadata read 2026-12-07 from the arXiv abstract page by web fetch (arxiv.org is refused by this session's egress, so no full text is held; library ingest still open). Added from the outside citation review of docs/coordination/2026-12-07-open-questions-literature-leads.md; authors checked against the source."
+}

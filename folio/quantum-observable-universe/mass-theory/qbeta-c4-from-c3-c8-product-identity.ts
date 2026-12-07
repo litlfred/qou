@@ -24,6 +24,7 @@ export default proposition({
     status: "verified",
   },
   uses: ["prop:qbeta-c8-c10-silver-rationals"],
+  proofs: ["prf:qbeta-c4-from-c3-c8-product-identity"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The Lean proofs use `norm_num` pure rational arithmetic." },
     {
