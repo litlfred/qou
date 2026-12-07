@@ -14,8 +14,8 @@ flavored Borromean rings),
 **neutrons** as $B_3(\mathrm{udd})$,
 **electrons** as the word $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the Hopf link (the simulator still draws the backup reading, the trefoil $3_1$, closure of $\sigma_1^3$ in $B_2$),
 and **neutrinos** as unknots $0_1$ (vacuum drag).
-The :refterm[fermion--boson decomposition]{#fermion-boson-decomposition} classifies all entries via
-[fermions are knots, bosons are links](#prop:fermion-boson-knot-link):
+The :refterm[fermion--boson decomposition]{#fermion-boson-decomposition} conjecturally classifies all entries via
+[fermions are knots, bosons are links](#conj:fermion-boson-weight), a conjecture resting on the [component count](#prop:fermion-boson-knot-link):
 in the $T(2,n)$ family, fermions are single-component odd-$n$ torus knots and bosons are
 even-$n$ 2-component links. That rule does not decide the electron's statistics, which remain open.
 Building-block data including Jones polynomials and hyperbolic
