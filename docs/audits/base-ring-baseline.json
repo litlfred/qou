@@ -1100,24 +1100,12 @@
   "HeckeTemperleyLieb/HeckeH2Wedderburn.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/HeckeH3BlockCharacter.lean": {
-   "field-class": 1,
-   "field-tactic": 4
-  },
-  "HeckeTemperleyLieb/HeckeH3BlockRep.lean": {
-   "field-class": 1,
-   "field-tactic": 5
-  },
   "HeckeTemperleyLieb/HeckeH3GramNondegeneracy.lean": {
    "field-class": 2,
    "field-tactic": 2
   },
   "HeckeTemperleyLieb/HeckeH3Semisimple.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/HeckeH3Wedderburn.lean": {
-   "field-class": 1,
-   "field-tactic": 13
   },
   "HeckeTemperleyLieb/HeckeH4BlockMap211.lean": {
    "field-class": 1
@@ -2045,25 +2033,17 @@
   "QOU/BraidsAndKnots/NonResonantInt.lean": {
    "field-tactic": 1
   },
-  "QOU/BraidsAndKnots/NucleonIdempotentModifiedTrace.lean": {
-   "field-class": 5,
-   "field-tactic": 17
-  },
   "QOU/BraidsAndKnots/NucleonIsospinExclusions.lean": {
    "field-class": 1,
    "field-tactic": 7
   },
   "QOU/BraidsAndKnots/NucleonQEDCovariance.lean": {
    "field-class": 1,
-   "field-tactic": 20
+   "field-tactic": 16
   },
   "QOU/BraidsAndKnots/NucleonWeightSpaceQTrace.lean": {
    "field-class": 1,
    "field-tactic": 8
-  },
-  "QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean": {
-   "field-class": 1,
-   "field-tactic": 29
   },
   "QOU/BraidsAndKnots/PhotonWeightsForcedProton.lean": {
    "field-class": 1,
@@ -2327,7 +2307,7 @@
   },
   "QOU/Confinement/NucleonPhotonColourWeights.lean": {
    "field-class": 2,
-   "field-tactic": 4
+   "field-tactic": 3
   },
   "QOU/Confinement/NucleonStateWeightedSelection.lean": {
    "field-class": 2,
@@ -2342,7 +2322,7 @@
   },
   "QOU/Confinement/PairwiseChargeEnergyBeta.lean": {
    "field-class": 2,
-   "field-tactic": 19
+   "field-tactic": 11
   },
   "QOU/Confinement/PhotonPairNormalForm.lean": {
    "field-class": 1,
@@ -3065,7 +3045,7 @@
   },
   "QOU/MassTheory/H4GPMTModifiedDimensionCumulants.lean": {
    "field-class": 5,
-   "field-tactic": 21
+   "field-tactic": 8
   },
   "QOU/MassTheory/HadronicMass.lean": {
    "field-class": 8,
@@ -3651,8 +3631,8 @@
    "field-tactic": 1
   },
   "QOU/Nuclear/CoshHolonomyAndGPMTBaseBridge.lean": {
-   "field-class": 3,
-   "field-tactic": 9
+   "field-class": 1,
+   "field-tactic": 2
   },
   "QOU/Nuclear/CoulombNeedsZRemoval.lean": {
    "field-class": 1,

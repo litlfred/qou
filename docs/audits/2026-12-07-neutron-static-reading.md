@@ -161,3 +161,216 @@ the permutation of `V` in `S₃`.
   +0.0056 %, is about 50 times the experimental uncertainty of `Q = m_n − m_p − m_e`.
   So the rule is a near hit, not a match at experimental precision.
 - Classification: **conditional**, on the per-strand release postulate.
+
+## Pass 6: [2]/2 per strand as a loop-value ratio
+
+Preregistered in `computations/probes/neutron_loop_release/PREREGISTRATION.md` before any
+computation. Probe: `computations/probes/neutron_loop_release/probe.py`, result `result.json`.
+Lean: `QOU/Nuclear/NeutronLoopRelease.lean` (sorry-free).
+
+**Reading.** V³ returns every strand: perm(V³) = id has 3 cycles, while perm(V) has 1. The
+returned identity closes to three loops. Each loop has quantum dimension [2] = 2 + P and
+classical value 2. The release factor is then qtr(1₃)/tr_cl(1₃) = ([2]/2)³. The excess per
+loop is exactly P/2 (`two_eq_two_add_pressure`). The quantum dimension splits over the
+irreducibles as [2]³ = [4] + 2[2] (`two_cube_eq_irreps`).
+
+**Results.**
+
+| Check | Outcome |
+|---|---|
+| C1: cycles of perm(V³) | 3 (perm(V) alone: 1, which would give κ = 1/2 and −1.08 %) |
+| C2: cell normalisation | The per-state ruling (2026-12-05) already multiplies by [2]³/3. The reading adds a second [2]³, so the corrected cell carries [2]⁶ |
+| C3: decoy family, 55 products of [n]/n (n = 2..6, up to 3 factors) × q⁻² | 1 hit within 0.01 % (([2]/2)³, +0.0056 %); next closest [3]/3 at −0.18 %; chance estimate ≈ 0.03 hits |
+
+**Status.**
+
+- The per-strand factor is no longer a free postulate. It is the quantum-to-classical ratio
+  of the loop value, and its excess is the pressure. The remaining modelling step is L3:
+  that the release multiplies the cell by this ratio.
+- C2 is the open question. The cell would then carry [2]⁶ = (qdim of the 3 strands)², a
+  squared-dimension weight of the kind state sums use. Whether that is a natural weight or a
+  double count of the per-state normalisation must be settled before any content changes.
+- The decoy family was chosen after pass 5 found the hit, so the chance estimate is a guide,
+  not a test.
+- Classification: **conditional**, on L3 and on resolving C2.
+
+## Pass 7: is the [2]⁶ a natural weight or a double count?
+
+Preregistered in `computations/probes/neutron_two_six/PREREGISTRATION.md` before any
+computation. Probe: `computations/probes/neutron_two_six/probe.py`, result `result.json`.
+Lean: `QOU/Nuclear/NeutronReleaseClassical.lean` (sorry-free).
+
+| Test | Outcome |
+|---|---|
+| D1: classical value with the release | 2, the same as the ruled per-state value. The release factor tends to 1 at q = 1 (`corrected_classical_value`) |
+| D2: per-state factor | [2]³/3 = (8/3)·([2]/2)³ (`per_state_split`). The ruled per-state value already holds one ([2]/2)³ |
+| D3: q⁻²·([2]/2)^k against the share × 8/3 cell, k = 0..9 | only k = 6 within 0.01 % (+0.0056 %); k = 5, 7 miss by ∓0.54 % |
+
+**Verdict.**
+
+- **Not a double count of the normalisation.** The release leaves the classical value and the
+  constant 8/3 unchanged. It is a pure q-deformation.
+- **The same ratio appears twice.** Relative to the share with its classical constant, the
+  corrected cell carries ([2]/2)⁶. One ([2]/2)³ comes from the per-state ruling, which
+  divides a quantum trace by the classical dimension 3. The other comes from the strand
+  return. The data fix only the total power 6. They cannot tell whether these are two separate
+  operations or one ([2]/2)⁶ with another origin. That is a modelling choice for the owner.
+- The power scan is the same near hit as pass 5, seen from a different normalisation. It is
+  not new evidence.
+- Classification: **conditional**, on L3 (pass 6) and on the owner's reading of the two
+  ratios.
+
+## Pass 8: one cause for ([2]/2)⁶
+
+Preregistered in `computations/probes/neutron_one_cause/PREREGISTRATION.md` before any
+computation. Probe: `computations/probes/neutron_one_cause/probe.py`, result `result.json`.
+Lean: `QOU/Nuclear/NeutronDoubledPerState.lean` (sorry-free).
+
+| Test | Outcome |
+|---|---|
+| T1: S2, the per-state rule applied once on W ⊗ (V^{⊗3})* | exactly ε_share·[2]⁶/24 (`doubled_eq_share`); residual +0.0056 % |
+| T2: S1, the squared-dimension (Plancherel) weight [4]² + 2[2]² over 24 | not [2]⁶; residual +2.39 %. The data separate S1 from S2 |
+| T3: classical value of S2 | 8/3 at q = 1, so the cell's classical value stays 2 (`doubled_classical`) |
+| T4: corpus | No β or mass trace over a doubled space. The only Hilbert–Schmidt uses (`hecke-branching-trace-decomposition`, `operator-valued-magnitude-budget`) are classical operator norms. S2 is a new step, not a reuse |
+
+**Verdict.**
+
+- **One cause exists.** The ruled per-state rule (quantum trace ÷ classical dimension), applied
+  once on the sector together with the conjugate of the three returned strands, gives the
+  whole ([2]/2)⁶. The two ([2]/2)³ of pass 7 are then one step, not two.
+- The doubled space is the virtual pair of pass 4: three strands raised, three conjugate
+  strands returned. Its size 3 is fixed by the braid word, not by the data.
+- The squared-dimension (Plancherel) reading is ruled out (+2.39 %).
+- **Still a modelling step.** Taking the per-state expectation on W ⊗ (V^{⊗3})* rather than on
+  W is new to the corpus. The near hit is +0.0056 %, about 50 times the experimental error.
+  Classification: **conditional**, on the owner accepting the doubled space.
+
+## Pass 9: three derivation attempts in parallel (A rate, B q⁻², C E0)
+
+The owner chose "try all", so three helpers ran in parallel. Each wrote a preregistration
+before computing. The preregistrations sit beside each probe; they were committed together
+with the results, so their order is as recorded by the helpers.
+
+**Vertex spectrum (shared input).** V = σ₀σ₁⁻¹ = T₀T₁⁻¹ in H₃(q).
+- Characters: 1 (trivial), 1 (sign), −1 − h² (2-dim, det 1).
+- In the 2-dim block, V has eigenvalues e^{±iθ} with 2cos θ = −1 − h², h² = P(P+4).
+- qtr(V) = [2]: its closure is the unknot.
+- qtr(V³) is the Borromean rings: qtr(V³) − [2]³ = −(q−1)⁴(q+1)⁴(q²+1)(q²−q+1)(q²+q+1)/q⁷.
+- The over-rotation satisfies 4sin²(δ/2) = 2 − tr V³ = h⁴[3] = P²(P+4)²[3].
+
+### 9A: does "rate = |amplitude|²" derive the doubled space? No.
+Probe `computations/probes/neutron_rate_9a/`. Lean `NeutronRateDoubled.lean`.
+
+| Conjugate leg Y on W ⊗ (V^{⊗3})* | Residual | Status |
+|---|---|---|
+| (a) Y = 1, the classical permutation return | +0.0056 % | passes, but Y is a choice |
+| (b) Y = V³, the quantum return (Borromean) | −0.138 % | the natural leg; misses |
+| (c) Y = bar(V³) | −0.138 % | same as (b): the closure is amphichiral |
+| (d) the literal quadratic rate \|ε\|² | −79.5 % | fails; the scored cell is linear in ε |
+| (e) W ⊗ W* with Y = 1 | −11.4 % / +9.2 % | fails |
+
+The rate argument motivates doubling the space but does not fix the leg. The hit needs the
+classical return Y = 1.
+
+### 9B: is q⁻² derivable from V's eigenweights? Narrowed, not derived.
+Probe `computations/probes/neutron_qinv2_9b/`. Lean `NeutronQInvTwo.lean`.
+
+- V is conjugate to its bar image and to V⁻¹, so every class function of V is bar-invariant.
+  q⁻² is not bar-invariant, so **no spectral datum of V can give q⁻²**.
+- Two mechanisms give exactly q⁻²: the one-sided vertex q⁻¹J applied at both vertices of the
+  pair, and the X² weight of 𝒟². Both are the same monomial as the framing a, so they are not
+  independent support. Each still needs one handedness bit and the count 2.
+- Decoy family: 675 members × ([2]/2)³. Only q⁻² lands within 0.01 %; the chance estimate is
+  0.016. The family was built after the hit, so this is a guide only.
+
+### 9C: E0 from conservation at the β vertex. No new piece derived.
+Probe `computations/probes/neutron_e0_9c/` (with RESULT.md). Lean `NeutronE0Conservation.lean`.
+
+- **1/(q(q−1)) = q⁻¹ħ/P stays posited.** It has a simple pole at q = 1. Every
+  "3 strands × P/2 × Dirac weight" candidate vanishes there instead, to order 2–4.
+- **Tower factor 1/(1−ħ²) = 1/(q⁻² + 2q⁻¹ħ)**, exactly one over the 𝒟² "down" weights. Finite
+  truncations are exact: (q⁻² + 2q⁻¹ħ)·Σ_{n<N}ħ^{2n} = 1 − ħ^{2N}. This is a renewal reading
+  (the chain stays up with weight ħ²). V itself supplies no decay ratio, so "one V-cycle is one
+  𝒟² step" remains an assumption.
+- The over-rotation δ is the existing word correction (the −0.194 % term), not the scale. δ is
+  not a rational function of q.
+- The m_e unit is unchanged (CAL-1, U-1).
+
+**Note on F_req.** The helpers compute F_req = 0.8249468667, against 0.824946708 quoted in
+pass 1. That is a relative difference of 1.9e-7, from a different input value. No residual
+in this audit changes at the quoted precision.
+
+**Status after pass 9.**
+- Conditional on two bits:
+  - the conjugate leg is the classical return (9A);
+  - the handedness of q⁻² (9B).
+- E0 remains the `DecayEnergyScale` conjecture. Its tower factor now reads exactly as a 𝒟²
+  renewal sum.
+
+## Pass 10: q⁻² as the framing of the emitted antineutrino
+
+Preregistered in `computations/probes/neutron_antineutrino_framing/PREREGISTRATION.md` before
+any computation. Probe `probe.py`, result `result.json`. Lean
+`QOU/Nuclear/NeutronAntineutrinoFraming.lean` (sorry-free).
+
+**Reading.**
+- β⁻ emits the antineutrino K_{0_1}^σ (`def:beta-decay-skein`).
+- ν_L and ν_R^σ differ only by framing (`knot-notation-convention`).
+- The right-handed antineutrino carries one right-handed curl, f = +1. Its convention-D framing
+  factor is a = q⁻² (`def:mass-identity`).
+- β⁺ emits ν_L (f = −1, factor q²). The two factors are bar images and multiply to 1
+  (`mirror_product`, `bar_swaps`). This is the decay-reversal consistency of pass 1.
+
+| Check | Outcome |
+|---|---|
+| C1 mirror consistency | holds exactly |
+| C2 framing f = −3..3, × ([2]/2)³ | only f = +1 within 0.01 % (+0.0056 %); f = 0 is +23 %, f = 2 is −19 % (known from pass 2; completeness only) |
+| C3 other writhe counts in the skein (T_{3,5}: 10, e⁻: 3, residue: 7) | all miss by more than 34 % |
+
+**Status.**
+- The handedness bit is now read from corpus definitions: the β⁻ product is the right-handed
+  antineutrino. It is not chosen by the data, and it agrees with pass 9B's one-sided vertex
+  q⁻¹J and with the owner's 2026-12-05 positive-crossing ruling.
+- **Still assumed:**
+  - A1: |f| = 1. The corpus says framing distinguishes ν from ν^σ but gives no value; 1 is
+    the minimal choice.
+  - A2: the emitted antineutrino's framing factor multiplies the released energy
+    (placement).
+- This does not conflict with pass 3, which ruled out framing placements on the cell's own unit
+  forms. The antineutrino is a separate emitted component.
+- Classification: **conditional** on A1, A2 and the classical conjugate leg (pass 9A).
+- **Superseded in part by pass 11:** the sign argument "right-handed, f = +1" conflicts with the
+  corpus word ν̄ = σ₁⁻¹ and is withdrawn.
+
+## Pass 11: the antineutrino framing from the corpus words
+
+Preregistered in `computations/probes/neutron_framing_size/PREREGISTRATION.md` before any
+computation. Probe `probe.py`, result `result.json`. Lean `NeutronAntineutrinoFraming.lean`
+(`writhe_nubar`), sorry-free.
+
+**Corpus words.**
+- `ChiralFermionBraidWords.lean` gives ν_e = σ₁ and ν̄_e = σ₁⁻¹, both closing to the unknot, with
+  derived writhes +1 and −1. This agrees with the owner's 2026-12-03 ruling (positive crossings
+  are matter).
+- `TwistChargeAnomalyReduction.lean` reads `def:neutrino-knot` as the empty word (w = 0). The two
+  readings conflict; this is a corpus inconsistency for the owner.
+
+| Reading of the β⁻ factor | Factor | Residual |
+|---|---|---|
+| direct, a^{w(ν̄)} | q² | +51.8 % |
+| carried away, a^{−w(ν̄)} | q⁻² | +0.0056 % |
+| empty word, w = 0 | 1 | +23.2 % |
+
+**Status.**
+- **Size derived.** |w(ν̄)| = 1 under the braid-word reading.
+- **Pass 10's sign argument is withdrawn.** The corpus ν̄ has writhe −1. The hit needs the
+  carried-away reading: the vertex keeps the framing the antineutrino takes away. That is a
+  placement choice, replacing pass 10's R2 and A2 with one assumption. The β⁺ factor is then q²,
+  the bar image (H3).
+- **Stronger route from a sibling thread ("Map the open problems").** With K = diag(q, q⁻¹), as
+  convention D forces, the p → n transition operator satisfies K F K⁻¹ = q⁻² F. So the pivotal
+  trace of the transition carries q⁻², with its direction fixed by the owner's 2026-12-05 label
+  ruling and no framing placement needed. The Lean statement is owned by that thread and is cited
+  here when it lands.
+- Classification: **conditional**, on the placement (or on the K–F reading, pending its Lean
+  statement) and on the classical conjugate leg (pass 9A).
