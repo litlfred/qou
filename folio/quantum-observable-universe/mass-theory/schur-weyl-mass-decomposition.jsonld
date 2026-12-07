@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-markov-pair-z2",
     "papers/quantum-observable-universe/blocks/prop-shell-schur-weyl-self-duality"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-schur-weyl-mass-decomposition"
+  ],
   "tags": [
     "schur-weyl",
     "wedderburn",

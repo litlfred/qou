@@ -11,7 +11,7 @@ This scorecard is deterministically generated from the repository's machine-veri
 
 ### Key results
 
-How close each headline prediction is to experiment. *Measurement uncertainty* is the experiment's own relative 1σ; *our relative error* is (predicted − measured)/measured; a prediction is **within** the measurement error when it differs from the measured value by at most 1σ_exp. The three calibration inputs (m_e, m_p/m_e, m_π) are matched by construction and are not listed. Full rows, notes and links are in §3.
+How close each headline prediction is to experiment. *Predicted* is shown as value $\pm\,\sigma_{\mathrm{pred}}$, where $\sigma_{\mathrm{pred}}$ is the uncertainty of the calibration inputs ($m_e$ and $m_p/m_e$, CODATA 2022) carried through the formula; *prediction uncertainty* is $\sigma_{\mathrm{pred}}/\text{predicted}$, its scale in percent. $\sigma_{\mathrm{pred}}$ does **not** include any error of the model itself: no row carries an estimate of that, and "not computed" means the witness does not carry $\sigma_{\mathrm{pred}}$ for the row. *Measurement uncertainty* is the experiment's own relative $1\sigma$, $\sigma_{\mathrm{exp}}/\text{measured}$; *our relative error* is (predicted − measured)/measured; a prediction is **within** the measurement error when it differs from the measured value by at most $1\sigma_{\mathrm{exp}}$. The three calibration inputs ($m_e$, $m_p/m_e$, $m_\pi$) are matched by construction and are not listed. The status word links its definition; the theorems and conjectures each row rests on are linked in its full row in §3.
 
 {{KEY_TABLE}}
 
@@ -19,13 +19,13 @@ How close each headline prediction is to experiment. *Measurement uncertainty* i
 
 **How it is organised.** §1 gives the three calibration inputs and the precision floor. §2 gives one summary line per category, then which rows are Conditional and on what (§2b), which rows are built on other rows (§2c), and every conditional under each mass and binding row (§2d). §3 has one table per category, one row per observable. §4 states the scope; §5 lists the open derivations and how this page is regenerated.
 
-**Columns.** In every table of §2 and §3 a relative error is (predicted − measured)/measured in **percent**, written with a power of ten when it is below 0.1 % (so `-3.65 × 10⁻⁸ %` is −0.365 parts per billion). *Measurement uncertainty* is σ_exp/|measured|, in the same unit. *Pull* is (predicted − measured)/σ_exp, in units of σ_exp, and is shown only where the measurement records a σ_exp. *dex* (α-decay tables only) is log₁₀(predicted/measured). Long remarks sit in numbered notes under each table.
+**Columns.** In every table of §2 and §3 a relative error is (predicted − measured)/measured in **percent**, written with a power of ten when it is below 0.1 % (so `-3.65 × 10⁻⁸ %` is −0.365 parts per billion). *Predicted* carries $\pm\,\sigma_{\mathrm{pred}}$ where the witness records it: the uncertainty of the calibration inputs carried through the formula, not an error of the model. *Prediction uncertainty* is $\sigma_{\mathrm{pred}}/\text{predicted}$ and *measurement uncertainty* is $\sigma_{\mathrm{exp}}/\lvert\text{measured}\rvert$, both in percent. *Pull* is (predicted − measured)$/\sigma_{\mathrm{exp}}$, in units of $\sigma_{\mathrm{exp}}$, and is shown only where the measurement records a $\sigma_{\mathrm{exp}}$. *dex* (α-decay tables only) is log₁₀(predicted/measured). Long remarks sit in numbered notes under each table.
 
 **Status of a row.** Each row says how its value was made; the word links to its definition in the [estimate-status glossary](folio/quantum-observable-universe/notation/glossary-estimate-status.md), and the row links the theorem or conjecture it rests on.
 
 | Status | Meaning |
 |---|---|
-| **Calibration** | A measured input (m_e, m_p/m_e, m_π); compared to itself by construction. |
+| **Calibration** | A measured input ($m_e$, $m_p/m_e$, $m_\pi$); compared to itself by construction. |
 | **Derived** | Computed with no fitted parameter, and every step is proved; the row links the theorem. |
 | **Conditional** | Computed with no fitted parameter, but one step is an unproved conjecture (a Lean class with no instance); the row links the conjecture. A proof makes it Derived, a refutation removes it. |
 | **Selected** | A choice made among options by how well it matches (a fit); not a prediction. |
@@ -35,14 +35,15 @@ How close each headline prediction is to experiment. *Measurement uncertainty* i
 
 | Symbol | Meaning |
 |---|---|
-| $q_0$ | The deformation parameter, solved from the measured m_p/m_e (the proton calibration). |
+| $q_0$ | The deformation parameter, solved from the measured $m_p/m_e$ (the proton calibration). |
 | $\hbar_q$, $h_A$ | $\hbar_q = 1 - q_0^{-1}$ and $h_A = q_0 - q_0^{-1}$. |
 | $[n]_q$ | The q-integer of $n$ at $q = q_0$, in the convention of the paper's notation chapter. |
 | $z$ | The Markov trace weight $q_0^3/(q_0^2 + 1)$. |
-| $\bar\lambda_\pi$ | The reduced Compton wavelength of the charged pion, ħc/m_π. |
+| $\bar\lambda_\pi$ | The reduced Compton wavelength of the charged pion, $\hbar c/m_\pi$. |
 | $A$, $Z$, $N$ | Mass number, proton number, neutron number. |
 | $B$, $Q_\beta$, $Q_\alpha$ | Nuclear binding energy; β-decay and α-decay energy release. |
-| σ_exp | The 1σ uncertainty of the measured value. |
+| $\sigma_{\mathrm{exp}}$ | The $1\sigma$ uncertainty of the measured value. |
+| $\sigma_{\mathrm{pred}}$ | The uncertainty of a prediction from its calibration inputs ($m_e$, $m_p/m_e$, CODATA 2022), carried through the formula by its derivatives. It omits any error of the model itself. |
 | Form B, Form C | The one-loop and two-loop forms of the fine-structure formula (Form B is Form C truncated). |
 | AME2020, CODATA 2022, PDG 2024 | The atomic-mass evaluation, the fundamental-constants table, and the particle-data tables the predictions are compared with. |
 | ppb, ppm, ppQ | Parts per 10⁹, 10⁶, 10¹⁵; used only in §1 and in prose, never in table cells. |
@@ -341,7 +342,7 @@ Ranked by share of the error each gap carries times the number of scored rows it
 | **1** | **Extensive strong deficit** | The strong part carries 97–98 % of the binding error (mean `{{T3D_MEAN_CAS_2542}}%` on the production binding); a single diagnostic factor of about `1.29` on the strong part above $A = 16$ would take the mean to about `3%`, and what is left is volume-shaped | binding, rest masses, $Q_\alpha$, fusion | Derives the bond weight (including the shell weight $q\,\mathcal{M}_1(q^{-1})$, now fixed against ${}^2\mathrm{H}$), the cell terms, and the one-strand-pair-per-bond premise from the $3A$-strand state sum. |
 | **2** | **Asymmetry and pairing** | About half of the symmetry energy is missing and there is no pairing term; these shapes dominate the composite $Q_{\beta^-}$ error (`{{BETA_PROD_MED_PCT}}%` median, about `{{BETA_PROD_SHAPES_PCT}}%` once removed diagnostically) | composite $Q_{\beta^-}$, light binding, drip lines | Derives an isospin (SU(4)-type) and pairing term from the existing like/unlike edge classes; comparison: Wigner 1937, Bohr–Mottelson–Pines 1958. |
 | **3** | **Shell closures and Coulomb shape for $A \ge 5$** | Residual falls by about `0.58 MeV` per unit distance from a magic number; $Q_\alpha$ kinks at $N = 82, 126$ | binding near closures, $Q_\alpha$, $Q_{\beta^-}$ steps | Needs a spin–orbit object in the strand picture, with the magic numbers derived rather than inserted; comparison: Mayer 1949, Haxel–Jensen–Suess 1949. |
-| **4** | **Free-neutron $Q_{\beta^-}$ and $m_n - m_p$** | Conditional $T^3$ split, per-state normalisation $([2]_q^3/3)\,|\operatorname{tr} V^3|$ (owner 2026-12-05), gives `{{QBETA_BASE_MEV}} MeV` vs `0.7823 MeV` (`{{QBETA_BASE_REL_PCT}}%`); the factor `{{QBETA_BASE_GAP}}` still missing splits as `{{QBETA_GAP_CLASSICAL}}` at $q = 1$ (against $2 m_e$, the per-state classical value) and `{{QBETA_GAP_FLOW}}` in the flow from $q = 1$ to $q_0$ ([localization audit](docs/audits/2026-12-05-qbeta-gap-classical-localization.md)) | $Q_{\beta^-}(n)$, $m_n$, $\Delta m_{np}$, $\tau_n$ | Discharges conjectures `C1–C3`, fixes $m_n$ to sub-ppm accuracy, and removes the last `{{BETA_PROD_QN_ONLY_PCT}}%` from composite $Q_{\beta^-}$. |
+| **4** | **Free-neutron $Q_{\beta^-}$ and $m_n - m_p$** | Conditional $T^3$ split, per-state normalisation $([2]_q^3/3)\,\lvert\operatorname{tr} V^3\rvert$ (owner 2026-12-05), gives `{{QBETA_BASE_MEV}} MeV` vs `0.7823 MeV` (`{{QBETA_BASE_REL_PCT}}%`); the factor `{{QBETA_BASE_GAP}}` still missing splits as `{{QBETA_GAP_CLASSICAL}}` at $q = 1$ (against $2 m_e$, the per-state classical value) and `{{QBETA_GAP_FLOW}}` in the flow from $q = 1$ to $q_0$ ([localization audit](docs/audits/2026-12-05-qbeta-gap-classical-localization.md)) | $Q_{\beta^-}(n)$, $m_n$, $\Delta m_{np}$, $\tau_n$ | Discharges conjectures `C1–C3`, fixes $m_n$ to sub-ppm accuracy, and removes the last `{{BETA_PROD_QN_ONLY_PCT}}%` from composite $Q_{\beta^-}$. |
 | **5** | **Weak couplings $g_A$, $\lvert V_{ud}\rvert$ and the electroweak fixed point** | $g_A^{(0)}$ `-1.64%`, $\lvert V_{ud}\rvert$ `+0.55%`; $\mu_p/\mu_n$ shares the same weight and a Lean lemma shows the two rows cannot both close with one weight; Bring–Schwinger fixed point gives $v_{\mathrm{weak}} = {{VEW_PRED_6}}\;\mathrm{GeV}$ (`{{VEW_REL_PPB}} ppb`) | $g_A$, $V_{ud}$, $\mu_p/\mu_n$, $\tau_n$ | First fixes the comparison (bare or physical $g_A$; radiative scheme of $V_{ud}$), then discharges the conditional classes. |
 | **6** | **Muon–proton $q_0$ residual (muon pin on hold)** | $m_\mu$ residual `{{MMU_REL_PPB}} ppb` (`{{MMU_PULL}}`$\sigma_{\mathrm{exp}}$) at the proton $q_0$; structural, not an input-precision effect | $m_\mu$ and every muon-pinned row | Rederives the muon-ratio relation under the current lepton braid words. |
 | **7** | **Deuteron on the ruled trace pipeline** | `-99.7%`; no braid word is right under both readings of the exchange sign | ${}^2\mathrm{H}$, $A \le 4$ chains | Needs a ruling on the reading before any derivation. |

@@ -7,5 +7,6 @@ export default proof({
   uses: [
     "thm:aether-parameter-exists",
     "prop:braiding-eigenvalue-extraction",
+    "def:aether-parameter",
   ],
 });

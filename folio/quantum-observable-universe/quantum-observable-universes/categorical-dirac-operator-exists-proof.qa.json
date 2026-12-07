@@ -1045,6 +1045,21 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes ('we' to impersonal) and label references replaced by descriptive pointers. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean uses `fh.obj ⟶ fh.obj` with a free `reeb`, where the statement has A → Ω¹(A). There is a type error: q⁻¹∇ (A → Ω¹) plus ι_ξ∇ (A → A) is ill-typed, and the proof's \"∇∘ι_ξ composed with ∇\" does not typecheck."
+      },
+      {
+        "field_hash": {
+          "md": "ab0254766c3c",
+          "ts": "715381e147ae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:18:11.000Z",
+        "reviewed_sha": "901652cd0fe2383cf8387134a93cbd99630b2184",
+        "notes": "The typing objection is resolved: the definition now reads nabla through its endomorphism representative, and the proof builds iota_xi nabla as mu o (1 tensor iota_xi) o nabla : A -> A instead of the ill-typed composite, then forms the R-linear combination. The proof states that Lean's CategoricalDirac.exists takes both endomorphisms as free inputs and does not tie reeb to the connection."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1606,6 +1621,21 @@
         "reviewed_at": "2026-11-28T22:22:59.321Z",
         "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
         "notes": "Removed templated strategy preamble; proof states the construction/uniqueness argument directly (qou-9iqh)."
+      },
+      {
+        "field_hash": {
+          "md": "ab0254766c3c",
+          "ts": "715381e147ae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:18:11.000Z",
+        "reviewed_sha": "901652cd0fe2383cf8387134a93cbd99630b2184",
+        "notes": "The 'proof strategy is constructive' narration is gone; the opening sentence states the idea of the argument (a linear combination of two endomorphisms) and the typing point it has to handle."
       }
     ],
     "trap-thesis-restatement": [

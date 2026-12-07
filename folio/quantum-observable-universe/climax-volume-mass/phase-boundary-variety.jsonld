@@ -14,7 +14,11 @@
   "kind": "proposition",
   "title": "Phase-boundary variety $\\mathcal{B}$ is Zariski-closed and measure-zero",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-local-shadow-ordering"
+    "papers/quantum-observable-universe/blocks/def-local-shadow-ordering",
+    "papers/quantum-observable-universe/blocks/prop-shadow-price-continuity"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-phase-boundary-variety"
   ],
   "tags": [
     "phase-boundary",

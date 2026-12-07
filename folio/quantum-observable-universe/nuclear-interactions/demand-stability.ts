@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:demand-stability",
+  proofs: ["prf:demand-stability"],
   lean: { ref: "qou:QOU.Confinement.demand_stability", validation: "not_checked" },
   title: "Demand profile determines nuclear and atomic stability",
   tags: [

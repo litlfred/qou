@@ -12,7 +12,7 @@
   ],
   "label": "tbl:cohomological-embedding-table1-data",
   "kind": "table",
-  "title": "Seifert rank, branched-cover degree, and minimum embedding genus of torus knots",
+  "title": "Seifert genus, branched-cover degree, and minimum embedding genus of torus knots",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cohomological-embedding"
   ],

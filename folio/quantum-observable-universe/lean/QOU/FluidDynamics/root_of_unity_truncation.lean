@@ -23,7 +23,7 @@ namespace QOU.FluidDynamics
 
     The proposition is conditional on the q-NS conjecture cone
     (`conj:q-aubin-lions`, `conj:ns-counterexample`,
-    `conj:critical-exponent`, `prop:blowup-yekutieli`,
+    `conj:critical-exponent`, `def:blowup-yekutieli`,
     `conj:regularity-breakdown`) and on the `q`-Laplacian spectral
     tower truncation (`prop:q-laplacian-spectral-tower`).  Rather than
     concluding the vacuous `True` or routing through a decoy

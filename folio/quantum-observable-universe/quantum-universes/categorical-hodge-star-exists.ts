@@ -9,6 +9,7 @@ export default proposition({
   uses: [
     "def:categorical-hodge-star",
     "def:frobenius-pairing",
+    "def:snake-identity",
   ],
   proofs: ["prf:categorical-hodge-star-exists"],
   tags: ["existence", "hodge-star"],
