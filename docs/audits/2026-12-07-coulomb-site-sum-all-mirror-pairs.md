@@ -53,3 +53,16 @@ Slater local exchange at the same lattice proton density gives a constant ΔE_x 
 Added after the preregistered run as a comparison arm only (no check uses it): the same site sum at the λ̄_π sphere density, i.e. the FCC spacing whose Wigner-Seitz radius is λ̄_π, d = (4π√2/3)^{1/3} λ̄_π = 1.809 λ̄_π. Median |error| over A = 7..75: **15.9 %** (every pair undershoots), against 1.8 % at d = (3/2)λ̄_π. At fixed shape the Coulomb energy scales as 1/d, so the two densities differ by exactly c = 0.829 on the length, the same factor the Pauli ladder sees as c² = 0.687 on a_kin. The mirror data sit at the FCC density; the ladder data (thread "Derive the symmetry energy from G2", PR 12599) sit at λ̄_π. Reconciling them is a derivation question owned by that thread; this audit supplies the Coulomb side.
 
 Owner card 2026-12-07 01:03Z ("Do both: column and trend probes"): ACCURACY.md now has a Conditional comparison row for the 36-pair site sum, on `conj:site-packed-charge` (`SitePackedCharge`, no instance). Production Coulomb is unchanged.
+
+## Lead 2: cluster centring (preregistered addendum 2, negative, and a robustness check)
+
+[`PREREGISTRATION-centring.md`](../../computations/probes/coulomb_site_sum_all_mirror/PREREGISTRATION-centring.md) (committed before code), probe `centring_probe.py`, output `centring.out.txt`, witness `site-sum-centring.witness.json`.
+
+| centre of the A-site cluster | median abs error, A = 7..75 | ρ(error, A), A ≥ 11 |
+|---|---|---|
+| lattice site (main arm) | 1.78 % | +0.57 |
+| octahedral hole | 1.40 % | +0.50 |
+| tetrahedral hole | 1.69 % | +0.55 |
+| mean of the three | 1.60 % | +0.54 |
+
+C1 and C2 hold as predicted. The result does not depend on how the cluster is centred (1.4 to 1.8 % for every choice; no centre is selected), and the trend is not a surface-ordering artefact of one centre. Remaining leads for the trend: the zero-point spread of the site positions (which grows in relative size as the cluster's surface fraction falls, opposite to what is needed, so a weak lead), and a density that relaxes with A (the needed spacing rises from 1.43 to 1.55 λ̄_π), which is the same question as the reconciliation of the FCC and λ̄_π densities owned by the ladder thread.
