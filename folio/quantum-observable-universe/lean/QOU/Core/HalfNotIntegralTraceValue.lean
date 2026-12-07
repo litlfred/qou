@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Algebra.Polynomial.Degree.Definitions
 import Mathlib.Algebra.Polynomial.Degree.Operations
+import Mathlib.Algebra.Polynomial.Monic
 
 /-!
 # QOU.Core.HalfNotIntegralTraceValue — the bulk edge share 1/2 is not an integral trace value
@@ -54,7 +55,7 @@ theorem isUnit_leadingCoeff_mul {s t : ℤ[X]} (hs : IsUnit s.leadingCoeff) (ht 
 
 /-- The denominator of `z_D = q³/(q² + 1)` times any power of `q` is monic. -/
 theorem monic_X_pow_mul_zD_denom (k : ℕ) : ((X : ℤ[X]) ^ k * (X ^ 2 + 1)).Monic :=
-  (monic_X_pow k).mul (by
+  Polynomial.Monic.mul (monic_X_pow k) (by
     have : ((X : ℤ[X]) ^ 2 + 1) = X ^ 2 + C 1 := by simp
     rw [this]; exact monic_X_pow_add_C 1 (by norm_num))
 
