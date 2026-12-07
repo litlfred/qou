@@ -42,6 +42,7 @@ SCALE, so nobody mistakes this for the Q_beta problem: E_0 moves Q_beta by
 are not comparable and fixing E_0 does not address the gap.
 """
 from __future__ import annotations
+from fractions import Fraction
 
 import pathlib
 import sys
@@ -78,9 +79,9 @@ def _inputs(q=None, m_e=None):
     # An mpf argument is taken as-is (no str round-trip at ambient dps);
     # anything else (str / int / legacy float) still goes through str().
     q = mpf(C.Q_50_DIGIT_STR) if q is None else (
-        +q if isinstance(q, mpf) else mpf(str(q)))
+        +q if isinstance(q, mpf) else q if isinstance(q, Fraction) else mpf(str(q)))
     m_e = mpf(C.M_E_MEV_STR) if m_e is None else (
-        +m_e if isinstance(m_e, mpf) else mpf(str(m_e)))
+        +m_e if isinstance(m_e, mpf) else m_e if isinstance(m_e, Fraction) else mpf(str(m_e)))
     return q, m_e
 
 
