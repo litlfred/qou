@@ -14,7 +14,7 @@ export default theorem({
     "tate-motives",
   ],
   lean: {
-    ref: "qou:QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge.grothendieck_period_proton_pin_bridge",
+    ref: "qou:QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge.unconditional_cds1_transcendental_iff",
     validation: "leanok",
   },
   uses: [],
