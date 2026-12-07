@@ -36,7 +36,7 @@
         prop:wedderburn-trace-identity, thm:jones-markov-trace,
         conj:alpha-k-derivation-procedure,
         prop:archimedean-realization-functor,
-        prop:recursive-atom-knot-atlas,
+        def:recursive-atom-knot-atlas,
         prop:gb-spectral-sequence,
         prop:spectral-sequence-collapse,
         prop:spectral-sequence-h3-explicit,

@@ -1029,6 +1029,21 @@
         "severity": "major",
         "evidence": "The statement honestly claims inhabitation by the zero map. The proof argues something else: the shuffle-recursion construction and \"pentagon fixes the normalisation\". The sibling uniqueness block says the pentagon cannot do that.",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "3840cc681dbc",
+          "ts": "2d51f0b9a578"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:17:16.000Z",
+        "reviewed_sha": "8eff04488dbaa3375a74a5b85440893a105d5ef5",
+        "notes": "The proof no longer argues the shuffle-recursion construction or a pentagon normalisation. It proves exactly the statement, inhabitation over a carrier with a zero, by the all-zero record that Lean's QDilogarithm.exists_of_addZeroClass uses, and explains why the zero is needed (the log_q slot) and that the witness is not the intended solution."
       }
     ],
     "da-lean-narrative-divergence": [

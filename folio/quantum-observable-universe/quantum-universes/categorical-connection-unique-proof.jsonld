@@ -14,7 +14,9 @@
   "kind": "proof",
   "title": "Proof of uniqueness of categorical connections up to gauge",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-connection-unique"
+    "papers/quantum-observable-universe/blocks/prop-categorical-connection-unique",
+    "papers/quantum-observable-universe/blocks/def-categorical-connection",
+    "papers/quantum-observable-universe/blocks/prop-categorical-connection-exists"
   ],
   "text": "categorical-connection-unique-proof.md",
   "provenance": "authored"

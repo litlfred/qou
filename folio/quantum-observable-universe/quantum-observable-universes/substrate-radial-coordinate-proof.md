@@ -1,32 +1,9 @@
-**Proof sketch.** The two limits are restated rather than derived: what is missing is a formula for the affine coordinate $Z$ of a state as a function of $q$, for instance through the horizontal and vertical components $\alpha_H$ and $\iota_\xi\alpha$, together with the limits of those components as $q \to \infty$ and $q \to 1$. The rotation law $\mathcal{L}_\xi Z = J\hbar_q Z$ is taken from the $q$-Reeb flow example rather than computed in the chart.
+**Proof.** The proposition has a geometric part, which follows from the definition of the chart, and two conditional parts, which take as hypotheses how the states depend on $q$ and how fast the deformed Reeb flow rotates the chart. The argument derives the geometric part and shows how the two limits follow from it once the first hypothesis is granted; the rotation law is a hypothesis of the statement and is used, not derived.
 
-Within the contact affine chart $U_\xi$
-([contact affine chart](#def:contact-affine-chart)), let $Z$ be the
-affine coordinate of a state.
+**The geometric part.** On the [contact affine chart](#def:contact-affine-chart) $U_\xi$ a state $[\alpha]$ has coordinate $Z = \alpha_H / \iota_\xi\alpha$, the ratio of its horizontal part to its Reeb component. Two facts follow directly from this ratio. First, $Z = 0$ exactly when $\alpha_H = 0$, so the origin of the chart is the purely vertical state, which is a fermion in the sense of the [fermion–boson decomposition](#def:fermion-boson-decomposition). Second, if the Reeb component $\iota_\xi\alpha$ tends to zero while $|\alpha_H|$ stays above some $c > 0$, then $|Z| \geq c / |\iota_\xi\alpha| \to \infty$, so the state leaves $U_\xi$ through the point at infinity of $\mathbb{P}(V)$, where the purely horizontal states, the bosons, lie. The modulus $|Z|$ therefore measures how far a state has moved from the fermionic origin towards the bosonic boundary.
 
-1. **Deep-quantum origin** ($Z \to 0$): as $q \to \infty$ (collapsing
-   :refterm[instanton]{#categorical-instanton}), the state becomes purely vertical
-   ($\alpha_H \to 0$). The affine coordinate vanishes, locating the
-   primordial fermion at the origin of the chart.
+**The two limits.** The first hypothesis attaches the two ends of the chart to the two limits of $q$. As $q \to \infty$ the horizontal part tends to zero while $|\iota_\xi\alpha|$ stays above some $c > 0$, so $|Z| \leq |\alpha_H| / c \to 0$. As $q \to 1$ the Reeb component tends to zero while the horizontal part stays bounded away from zero, so $|Z| \to \infty$ by the second geometric fact. In this sense $q$ is the radial coordinate of the chart. A formula for $\alpha_H$ and $\iota_\xi\alpha$ as functions of $q$, which would turn the hypothesis into a consequence, is not part of the argument.
 
-2. **Classical boundary** ($Z \to \infty$): as $q \to 1$ (classical
-   vacuum), the state becomes purely horizontal
-   ($\iota_\xi\alpha \to 0$, a boson). The affine coordinate
-   diverges, pushing the state to the point at infinity of the
-   $\mathbb{CP}^1$ fibre.
+**The rotation law.** The undeformed Reeb flow acts on the chart by phase rotations of $Z$: the [chart-swap and Reeb circle actions coincide](#prop:reeb-u1-chart-swap), and on $Z$ the undeformed flow is $Z \mapsto e^{-it}Z$. A phase rotation at real rate $\lambda$ has infinitesimal generator $J\lambda$, so the second hypothesis, that the [$q$-deformed Reeb flow](#ex:q-reeb-flow) rotates at rate $\lambda = \hbar_q$, is the identity $\mathcal{L}_\xi Z = J\hbar_q Z$. Since the [quantum Planck constant](#def:quantum-planck-constant) $\hbar_q = 1 - q^{-1}$ tends to $0$ as $q \to 1$, the generator $J\hbar_q$ tends to zero and the rotation stops at the classical end of the chart, which is the end where $Z \to \infty$.
 
-Furthermore, the $q$-deformed Reeb flow
-([the $q$-Reeb flow example](#ex:q-reeb-flow)) rotates the phase of $Z$ at a rate
-proportional to the quantum Planck constant:
-
-$$
-  \mathcal{L}_\xi Z = J\hbar_q Z,
-$$
-
-where $\hbar_q = 1 - q^{-1}$
-([quantum Planck constant](#def:quantum-planck-constant)) and $J$ is
-the complex structure on $H$.
-
-Thus $q$ controls the
-radial position in $\mathbb{P}(V)$, with the bosonic sector at the
-boundary and the fermionic sector at the origin.
+The Lean declaration `aether_radial_coordinate` proves the rotation law by reading it off the field `claim_reeb_rotation` of the context class `SubstrateRadialContext`, which matches its status here as a hypothesis; the geometric part and the two limits are not formalised. $\square$

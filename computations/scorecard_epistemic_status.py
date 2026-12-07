@@ -590,7 +590,7 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
     "D7": ("Proton identity: m_p/m_e = 2(Vol/ħ_q²)F_Bor − 12; the 12 is a fitted integer (ruling 2026-11-18), 12 = 2·F_Bor(1) a reading",
            "`ACCURACY.md` §1; audits `2026-12-06-proton-twelve-*.md`, `2026-12-07-proton-identity-vs-ruled-tower.md`",
            "Conditional, not refuted: it holds at the proton pin by construction (q₀ is solved from it) and misses m_p by "
-           "−244 ppb at the muon pin. It is not derivable from the ruled tower: 83× over the tower bound, and the reversed "
+           "−2.44 × 10⁻⁵ % at the muon pin. It is not derivable from the ruled tower: 83× over the tower bound, and the reversed "
            "orientation f(R̂) also fails (82–98 % short)."),
     "D8": ("`HbarDerivativeCarrier`: the ħ-derivative of the stripped log-mass is Vol/ħ²",
            "`QOU/Transcendental/MassTheory/HbarCarrier/Defs.lean`", "Open."),
