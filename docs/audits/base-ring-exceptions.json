@@ -101,6 +101,11 @@
    "pr": "#11432",
    "reason": "PL geometry over a strictly ordered field: barycentres and convex combinations divide by arbitrary positive weight sums; a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
+  "BraidKnotOctonion/QuantumGLGenericField.lean": {
+   "field-class": 9,
+   "pr": "branch claude/schur-weyl-generic-q-2026-12-07 (owner card 2026-12-07, bean qou-gl34)",
+   "reason": "Hand-reviewed 2026-12-07: the statements are about dimensions of matrix algebras and commutants (finrank, the bicommutant of a semisimple module, an ordered field for the dot-product complement); they need a field. The operators themselves are stated over a commutative ring (gensR, strandBraid) and the proof specialises from Q[T, T^-1]."
+  },
   "BraidKnotOctonion/QuantumSl2CGGeneral.lean": {
    "field-class": 1,
    "field-tactic": 10,
@@ -553,6 +558,11 @@
    "field-class": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (8 errors; first: failed to synthesize Field k). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "MathlibExt/MatrixSpecialization.lean": {
+   "field-class": 5,
+   "pr": "branch claude/schur-weyl-generic-q-2026-12-07 (owner card 2026-12-07, bean qou-gl34)",
+   "reason": "Hand-reviewed 2026-12-07: the base is already a commutative ring R; the two targets are fields because the statements compare linear independence and finrank over the generic and the special fibre."
   },
   "MathlibExt/MultipleZeta.lean": {
    "field-class": 12,
