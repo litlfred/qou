@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "db75d0d105f1",
+          "ts": "473ff57d748e",
+          "lean": "cf437e0052d8",
+          "lean_statement": "398ce14c4480"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:09:13.639Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New Backing theorem bundles, over any CharZero field and q != 0 not a root of unity: pi(sigma_i) = e_i - q^-1; y in ker pi <-> theta y in rad (theta involutive); H/rad ≃ₐ TL_{n+1}(q+q^-1) with sigma_i + rad -> q - e_i; and ker pi not<= rad at n = 2 (newly proved over general K; corpus had only R)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:09:13.639Z"
+}

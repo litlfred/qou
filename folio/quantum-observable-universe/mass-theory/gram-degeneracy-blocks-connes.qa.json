@@ -1622,6 +1622,24 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "91a9836423ca",
+          "ts": "688a052de023",
+          "lean": "f6ff7f55e34b",
+          "lean_statement": "685872b39b57"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:04:05.710Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New Backing theorem: for any seminorm L on a vector space E over R or C and linear functionals phi, psi with L k = 0 and phi k != psi k, every real M is exceeded by some b with L b <= 1. Old ref modelled the algebra as the scalar field itself (L : R -> R) with subadditivity as hypotheses."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2254,5 +2272,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:06:11.012Z"
+  "updated_at": "2026-12-07T19:04:05.710Z"
 }

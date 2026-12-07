@@ -1554,7 +1554,27 @@
         "reviewed_at": "2026-08-24T19:31:17.668Z",
         "reviewed_sha": "5951b6c26fdcf9ae3c4da4cb5904cd0f881e7e30"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a25383d9d6e2",
+          "ts": "2f3c3317aaf6",
+          "lean": "fdde72a7c8ab",
+          "lean_statement": "9e5696541642"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:13:17.284Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New finite_connes_forces_trivial_kernel: for a module A over an ordered field, a seminorm L (subadditive, |t|-homogeneous), linear phi, psi, and M bounding |phi b - psi b| on L b <= 1, every k with L k = 0 has phi k = psi k (both signs). Old ref was one-sided and worked only on A = the scalar field."
+      }
     ]
   },
-  "updated_at": "2026-08-24T19:31:17.668Z"
+  "updated_at": "2026-12-07T19:13:17.284Z"
 }
