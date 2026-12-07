@@ -2929,6 +2929,7 @@ import QOU.BraidsAndKnots.HabiroAdicCutAndHahnTransseriesError
 import QOU.Observations.QCltTouchardRiordanMarkovTower
 import QOU.MassTheory.MTower.ChebyshevStates
 import QOU.MassTheory.MTower.ColourFidelity
+import QOU.MassTheory.MTower.ChainChartRecursion
 import QOU.MassTheory.MTower.SlotDividedPower
 import QOU.MassTheory.MTower.ContactSpectralFunctional
 import QOU.MassTheory.MTower.LogDetSubmodular
