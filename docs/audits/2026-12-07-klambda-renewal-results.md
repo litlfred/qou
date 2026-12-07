@@ -2,7 +2,9 @@
 
 Preregistration: [`2026-12-07-klambda-renewal-prereg.md`](2026-12-07-klambda-renewal-prereg.md)
 (committed before this file). Lean:
-[`QOU/MassTheory/MTower/TruncationRenewal.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/TruncationRenewal.lean),
+[`QOU/MassTheory/MTower/TruncationRenewal.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/TruncationRenewal.lean)
+(algebra over a commutative ring) and its one limit step
+[`QOU/Transcendental/MassTheory/MTower/TruncationRenewal.lean`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MTower/TruncationRenewal.lean),
 checked with `lean` against the restored cache; every theorem depends only on
 `propext`, `Classical.choice`, `Quot.sound`. No measured value, no `q₀`, no `ε` in any proof.
 
@@ -10,11 +12,11 @@ checked with `lean` against the restored cache; every theorem depends only on
 
 | | Statement | Lean | Predicted | Result |
 |---|---|---|---|---|
-| H1 | `Φ^{[≤N+k]}(z) = Φ^{[≤N]}(z) · Φ^{[≤k]}(qiᴺ z)` over any field | `phiTrunc_renewal`, `phiTrunc_succ_left` | holds | **holds** |
-| H2 | where the cuts converge, `Φ(z) = Φ^{[≤N]}(z) · Φ(qiᴺ z)` for every `N` | `phi_renewal` (hypotheses inhabited: `phiTrunc_tendsto_at_zero`) | holds | **holds** |
-| H3 | every finite cut is `Φ(z) / Φ(qiᵏ z)`; it equals `Φ(z)` iff `Φ(qiᵏ z) = 1` | `phiTrunc_eq_div`, `phiTrunc_eq_phi_iff` | renewal gives no finite `k` | **negative, as predicted** |
+| H1 | `poch(z, N+k) = poch(z, N) · poch(qiᴺ z, k)` over any commutative ring, `Φ^{[≤k]} = poch⁻¹` | `poch_renewal`, `poch_succ_left` | holds | **holds** |
+| H2 | any `Ψ` with `Ψ z = (1 − qi z) Ψ(qi z)` has `Ψ z = poch(z, k) · Ψ(qiᵏ z)`; the limit of the cuts satisfies that equation | `qdiff_iterate`; limit step `Transcendental…qdiff_of_tendsto` | holds | **holds** |
+| H3 | when `poch(z, k)` is a unit, the cut equals the infinite value iff `Ψ(qiᵏ z) = 1`; so every finite cut is `Φ(z)/Φ(qiᵏ z)` | `cut_eq_iff` | renewal gives no finite `k` | **negative, as predicted** |
 
-H1 is proved in its multiplicative form. The log form (the cut as `LocalityRenewal.slot` with
+H1 is proved for the Pochhammer denominator `poch = (Φ^{[≤k]})⁻¹`, so no field is needed. The log form (the cut as `LocalityRenewal.slot` with
 `F = −log(1 − ·)`, `qi = q^{−1/2}`, argument `q^{−1/2} z`) is the image of H1 under `log`, which
 needs an analytic branch; it is not formalised here.
 

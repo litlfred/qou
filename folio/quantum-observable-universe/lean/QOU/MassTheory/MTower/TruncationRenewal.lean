@@ -1,107 +1,80 @@
 import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Topology.Algebra.Monoid
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 
 /-!
 # The `k_λ` cut of the brane tower is a renewal depth
 
 Bean `qou-9f4h`; preregistration `docs/audits/2026-12-07-klambda-renewal-prereg.md`.
-Pure algebra over a field, plus uniqueness of limits; no measured value, no `q₀`, no `ε`.
+Pure algebra over a commutative ring; no measured value, no `q₀`, no `ε`, no limit.
 
-The brane-tower factor truncated at depth `k` is
-`Φ^{[≤k]}(z) = ∏_{j=1}^{k} (1 − qi^j z)⁻¹` with `qi = q⁻¹`. The fitted selector `λ ↦ k_λ`
-chooses this `k` per Wedderburn block.
+The brane-tower factor cut at depth `k` is `Φ^{[≤k]}(z) = (poch qi z k)⁻¹`, with
+`poch qi z k = ∏_{j=1}^{k} (1 − qi^j z)` and `qi = q⁻¹`. The fitted selector `λ ↦ k_λ` chooses
+this `k` per Wedderburn block.
 
-* `phiTrunc_renewal` (H1): `Φ^{[≤N+k]}(z) = Φ^{[≤N]}(z) · Φ^{[≤k]}(qiᴺ z)`. The depth beyond `N`
-  is the same factor at the argument rescaled by `q^{−N}`: the multiplicative form of
+* `poch_renewal` (H1): `poch(z, N + k) = poch(z, N) · poch(qiᴺ z, k)`. The depth beyond `N` is
+  the same factor at the argument rescaled by `q^{−N}`: the multiplicative form of
   `LocalityRenewal.slot_renewal`.
-* `phi_renewal` (H2): wherever the truncations converge, the infinite-depth value satisfies
-  `Φ(z) = Φ^{[≤N]}(z) · Φ(qiᴺ z)` for every `N`. It is determined exactly; no selector enters.
-* `phiTrunc_eq_div` (H3): every finite cut is `Φ(z) / Φ(qiᵏ z)`. Choosing `k` is choosing which
-  shifted copy of the infinite value to divide out, so renewal fixes `k = ∞` and supplies no
-  finite `k`.
+* `qdiff_iterate` (H2): any `Ψ` with the `q`-difference equation `Ψ z = (1 − qi z) Ψ(qi z)` of
+  the infinite product satisfies `Ψ z = poch(z, k) · Ψ(qiᵏ z)` for every `k`. So the
+  infinite-depth value is fixed exactly, with no selector. That the infinite product satisfies
+  the equation is the one limit step, in
+  `QOU/Transcendental/MassTheory/MTower/TruncationRenewal.lean`.
+* `cut_eq_iff` (H3): when `poch(z, k)` is a unit, the depth-`k` cut equals the infinite-depth
+  value (`poch(z, k) = Ψ z`) iff `Ψ(qiᵏ z) = 1`. A cut is the infinite value divided by its own
+  shifted copy; renewal supplies no finite `k`.
 -/
 
 set_option autoImplicit false
 
 namespace QOU.MassTheory.MTower.TruncationRenewal
 
-open Finset Filter Topology
+open Finset
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
-/-- The brane-tower factor truncated at depth `k`: `∏_{j=1}^{k} (1 − qi^j z)⁻¹`. -/
-def phiTrunc (qi z : K) (k : ℕ) : K := ∏ j ∈ range k, (1 - qi ^ (j + 1) * z)⁻¹
+/-- The `q`-Pochhammer factor to depth `k`: `∏_{j=1}^{k} (1 − qi^j z)`. Its inverse is the
+brane-tower factor cut at depth `k`. -/
+def poch (qi z : R) (k : ℕ) : R := ∏ j ∈ range k, (1 - qi ^ (j + 1) * z)
 
-@[simp] theorem phiTrunc_zero (qi z : K) : phiTrunc qi z 0 = 1 := by simp [phiTrunc]
+@[simp] theorem poch_zero (qi z : R) : poch qi z 0 = 1 := by simp [poch]
 
-/-- **H1, exact renewal of the truncated factor.** -/
-theorem phiTrunc_renewal (qi z : K) (N k : ℕ) :
-    phiTrunc qi z (N + k) = phiTrunc qi z N * phiTrunc qi (qi ^ N * z) k := by
-  unfold phiTrunc
+/-- **H1, exact renewal of the cut.** -/
+theorem poch_renewal (qi z : R) (N k : ℕ) :
+    poch qi z (N + k) = poch qi z N * poch qi (qi ^ N * z) k := by
+  unfold poch
   rw [prod_range_add]
   congr 1
   refine prod_congr rfl fun j _ => ?_
-  congr 2
   rw [show N + j + 1 = N + (j + 1) by ring, pow_add]
   ring
 
-/-- The one-step case: the `q`-difference equation of the truncated factor. -/
-theorem phiTrunc_succ_left (qi z : K) (k : ℕ) :
-    phiTrunc qi z (k + 1) = (1 - qi * z)⁻¹ * phiTrunc qi (qi * z) k := by
-  rw [add_comm, phiTrunc_renewal]
-  simp [phiTrunc]
+/-- The one-step case. -/
+theorem poch_succ_left (qi z : R) (k : ℕ) :
+    poch qi z (k + 1) = (1 - qi * z) * poch qi (qi * z) k := by
+  rw [add_comm, poch_renewal]
+  simp [poch]
 
-section Limit
+/-- **H2, the infinite-depth value, exactly.** Iterating the `q`-difference equation. -/
+theorem qdiff_iterate (qi : R) (Ψ : R → R) (hΨ : ∀ z, Ψ z = (1 - qi * z) * Ψ (qi * z))
+    (z : R) (k : ℕ) : Ψ z = poch qi z k * Ψ (qi ^ k * z) := by
+  induction k generalizing z with
+  | zero => simp
+  | succ k ih =>
+    have e : qi * (qi ^ k * z) = qi ^ (k + 1) * z := by ring
+    have p1 : poch qi (qi ^ k * z) 1 = 1 - qi * (qi ^ k * z) := by simp [poch]
+    rw [ih z, hΨ (qi ^ k * z), poch_renewal qi z k 1, p1, e]
+    ring
 
-variable [TopologicalSpace K] [ContinuousMul K] [T2Space K]
-
-/-- **H2, the infinite-depth value, exactly.** If the truncations converge at `z` to `Φ z` and
-at `qiᴺ z` to `Φ (qiᴺ z)`, then `Φ z = Φ^{[≤N]}(z) · Φ(qiᴺ z)`. -/
-theorem phi_renewal (qi : K) (Φ : K → K) (z : K) (N : ℕ)
-    (hz : Tendsto (phiTrunc qi z) atTop (𝓝 (Φ z)))
-    (hN : Tendsto (phiTrunc qi (qi ^ N * z)) atTop (𝓝 (Φ (qi ^ N * z)))) :
-    Φ z = phiTrunc qi z N * Φ (qi ^ N * z) := by
-  have h1 : Tendsto (fun k => phiTrunc qi z (N + k)) atTop (𝓝 (Φ z)) :=
-    hz.comp (tendsto_atTop_atTop_of_monotone (fun _ _ h => Nat.add_le_add_left h N)
-      fun b => ⟨b, Nat.le_add_left b N⟩)
-  have h2 : Tendsto (fun k => phiTrunc qi z (N + k)) atTop
-      (𝓝 (phiTrunc qi z N * Φ (qi ^ N * z))) := by
-    simp_rw [phiTrunc_renewal]
-    exact hN.const_mul _
-  exact tendsto_nhds_unique h1 h2
-
-/-- **H3, a finite cut is a quotient of infinite values.** Under the hypotheses of
-`phi_renewal`, and where `Φ(qiᵏ z) ≠ 0`, the depth-`k` cut equals `Φ z / Φ(qiᵏ z)`. -/
-theorem phiTrunc_eq_div (qi : K) (Φ : K → K) (z : K) (k : ℕ)
-    (hz : Tendsto (phiTrunc qi z) atTop (𝓝 (Φ z)))
-    (hk : Tendsto (phiTrunc qi (qi ^ k * z)) atTop (𝓝 (Φ (qi ^ k * z))))
-    (hne : Φ (qi ^ k * z) ≠ 0) :
-    phiTrunc qi z k = Φ z / Φ (qi ^ k * z) := by
-  rw [phi_renewal qi Φ z k hz hk, mul_div_assoc, div_self hne, mul_one]
-
-/-- **H3, negative form.** A finite cut reproduces the infinite-depth value only when the
-infinite value at the shifted argument is `1`; renewal supplies no finite `k` of its own. -/
-theorem phiTrunc_eq_phi_iff (qi : K) (Φ : K → K) (z : K) (k : ℕ)
-    (hz : Tendsto (phiTrunc qi z) atTop (𝓝 (Φ z)))
-    (hk : Tendsto (phiTrunc qi (qi ^ k * z)) atTop (𝓝 (Φ (qi ^ k * z))))
-    (htr : phiTrunc qi z k ≠ 0) :
-    phiTrunc qi z k = Φ z ↔ Φ (qi ^ k * z) = 1 := by
-  rw [phi_renewal qi Φ z k hz hk]
+/-- **H3, a finite cut reproduces the infinite value only at a fixed point.** -/
+theorem cut_eq_iff (qi : R) (Ψ : R → R) (hΨ : ∀ z, Ψ z = (1 - qi * z) * Ψ (qi * z))
+    (z : R) (k : ℕ) (hu : IsUnit (poch qi z k)) :
+    poch qi z k = Ψ z ↔ Ψ (qi ^ k * z) = 1 := by
+  rw [qdiff_iterate qi Ψ hΨ z k]
   constructor
   · intro h
-    exact mul_left_cancel₀ htr ((mul_one _).trans h).symm
+    exact hu.mul_left_cancel ((mul_one _).trans h).symm
   · intro h
     rw [h, mul_one]
-
-omit [ContinuousMul K] [T2Space K] in
-/-- The hypotheses of `phi_renewal` are inhabited: at `z = 0` every cut is `1`. -/
-theorem phiTrunc_tendsto_at_zero (qi : K) : Tendsto (phiTrunc qi 0) atTop (𝓝 1) := by
-  have : phiTrunc qi (0 : K) = fun _ => 1 := funext fun k => by simp [phiTrunc]
-  rw [this]
-  exact tendsto_const_nhds
-
-end Limit
 
 end QOU.MassTheory.MTower.TruncationRenewal
