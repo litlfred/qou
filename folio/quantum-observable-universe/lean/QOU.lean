@@ -2481,6 +2481,7 @@ import QOU.StandardModel.Su3StructureConstants
 import QOU.StandardModel.SpinFlavourAxialCharge
 import QOU.StandardModel.InfinitesimalPureBraid
 import QOU.StandardModel.AnomalyFreeHyperchargeUniqueness
+import QOU.StandardModel.HyperchargeFermatCubic
 import QOU.StandardModel.HopfFramingAndHirzebruchDefect
 import QOU.StandardModel.DrinfeldKohnoAlgebra
 import QOU.StandardModel.OddExteriorAnomalyFreedom
