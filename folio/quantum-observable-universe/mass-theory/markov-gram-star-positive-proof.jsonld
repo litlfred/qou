@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-markov-gram-star-positive",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-gram-star-positive",
+  "kind": "proof",
+  "title": "Proof that the Markov–Gram star form is positive semidefinite",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-gram-star-positive",
+    "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix",
+    "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/rem-markov-z-reconciliation"
+  ],
+  "text": "markov-gram-star-positive-proof.md",
+  "provenance": "authored"
+}
