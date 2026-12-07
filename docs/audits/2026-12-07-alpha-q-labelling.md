@@ -30,3 +30,14 @@ MeV for signed, rough and smooth (medians of |·| except signed).
 ## Lean (lean-direct against the restored Mathlib oleans; no sorry)
 * `alphaStep_isovector`, `alphaStep_add_isovector` ([propext, Quot.sound]): any term in N − Z alone drops out of every α step. So the α error cannot be blamed on the asymmetry or cusp terms; it sits in isoscalar and labelling structure.
 * `cls_ne_of_NN`, `tetrahedron_two_protons`, `face_of_quartet_mixed` ([propext, Classical.choice, Quot.sound]): nearest FCC neighbours lie on different parity sublattices, so under the production two-sublattice labelling every unit tetrahedron is a 2p2n quartet and all its faces are mixed. The production labelling is already a quartet labelling wherever it is complete. Arm A's failure is therefore about where the neutron excess goes, not about quartets.
+
+## Follow-up: the full symmetry orbit (owner card 18:38:28Z)
+**Preregistration:** [`computations/probes/alpha_q_symmetry/PREREGISTRATION.md`](../../computations/probes/alpha_q_symmetry/PREREGISTRATION.md) (before any number) · **Probe:** `computations/probes/alpha_q_symmetry/probe.py`, `result.json`.
+
+Arm S averages the strong part over the 24 tie-break orderings (T_d of the tetrahedral hole acting on the tie-break key) times the 6 sublattice orientations, 144 placements per nuclide. Gates: P reproduces `B_pred_MeV` to 9.8e-7 MeV; B2 reproduces the labelling probe's B2 exactly.
+
+**Result: S equals B2 on every nuclide** (every reported median agrees to all printed digits): α 99.0 %, rough 2.68 MeV, binding mean 5.83 %, β⁻ 126.7 %. Each tie-break ordering gives the image of the production placement under its group element (the shells and the contact counts are invariant), so averaging over the group only permutes the orientations. The tie-break is not a separate choice: the orientation is the only arbitrary choice in the production labelling, and B2 is already the symmetric (T_d-invariant) state.
+
+**Bar: fails** on α (99.0 > 90), rough (2.68 > 2.5) and β⁻ (126.7 > 126.4, by 0.3 points); passes binding. **Predictions P-S1, P-S2, P-S3: all held.**
+
+So the symmetric labelling takes α from 128 % to 99 % at no binding cost. That is the most a choice-free relabelling achieves. The remaining 2.7 MeV of roughness and the 3.4 MeV smooth part are not labelling choices. The smooth part is the isoscalar slope the binding thread owns; with a correct Coulomb it is about 9 MeV per step.
