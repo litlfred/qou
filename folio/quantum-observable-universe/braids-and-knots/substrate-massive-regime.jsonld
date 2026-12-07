@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-two-row-stratum",
     "papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-aether-massive-regime"
+  ],
   "cites": [
     "references/jones1985",
     "references/jimbo1986"
