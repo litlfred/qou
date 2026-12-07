@@ -1,6 +1,6 @@
-*The :refterm[derived atom]{#derived-atom} $\mathcal{A}(Z, N)$ is:*
+*Clauses 1 and 3 define beta-stability and double magicity of a :refterm[derived atom]{#derived-atom} $\mathcal{A}(Z, N)$ through its demand and its Markov trace; clause 2 is the result. The derived atom $\mathcal{A}(Z, N)$ is:*
 
-1. ***Beta-stable** if and only if, for all single nucleon exchanges $\mathfrak{p} \leftrightarrow \mathfrak{n}$ at fixed $A = Z + N$:*
+1. ***Beta-stable**, by definition, when, for all single nucleon exchanges $\mathfrak{p} \leftrightarrow \mathfrak{n}$ at fixed $A = Z + N$:*
 
 $$
   |\mathrm{dem}(\mathcal{A}(Z, N))|
@@ -11,21 +11,13 @@ $$
 *The stable configuration minimizes the demand magnitude at fixed $A$.*
 
 2. ***Shell-closed** if and only if $\mathrm{dem}(\mathcal{A}) = \varnothing$. All NF coefficients are non-negative.*
-3. ***Doubly magic** if both the :refterm[nucleus]{#stable-nucleus} $\mathcal{N}(Z, N)$ and the atom $\mathcal{A}(Z, N)$ have locally minimal Markov trace $\mathrm{tr}_M$ among neighboring $(Z, N)$.*
+3. ***Doubly magic**, by definition, when both the :refterm[nucleus]{#stable-nucleus} $\mathcal{N}(Z, N)$ and the atom $\mathcal{A}(Z, N)$ have locally minimal Markov trace $\mathrm{tr}_M$ among neighboring $(Z, N)$.*
 
 The demand-free ${}^3\mathrm{He}$ and the Markov-trace-minimal ${}^4\mathrm{He}$ represent two distinct stability mechanisms: shell closure (zero demand) and action minimization (lowest trace).
 
 ## Connection to beta decay
 
-The $e^-$ demand channel in the nucleon normal form represents beta decay balance. A nucleon with $c_{e^-} < 0$ is topologically configured to emit an electron. The transition $\mathfrak{n} \to \mathfrak{p} + e^- + \bar\nu$ occurs when:
-
-$$
-  |c_{e^-}(\mathfrak{n})| > |c_{e^-}(\mathfrak{p})|
-  \quad \text{and} \quad
-  \mathrm{net}(\mathfrak{n}) < \mathrm{net}(\mathfrak{p}).
-$$
-
-At $q_0$, both conditions hold. Thus, the free neutron beta-decays.
+The $e^-$ demand channel in a nucleon normal form records the balance of beta decay. When two normal forms are non-negative in every channel except $e^-$, the one with the less negative $e^-$ coefficient has the smaller demand, so clause 1 prefers it. The single-wrap typed-crossing normal forms of the proton, $L_+ - \tfrac{h}{2}\sigma_0$, and of the neutron, $L_+ - h\sigma_0 - \tfrac{h}{2}\sigma_1 + \tfrac{h^2}{2}$, have $e^-$ coefficient $0$. At single wrap this channel is therefore silent, and the decay of the free neutron is read from the net difference $\mathrm{net}(\mathfrak{n}) < \mathrm{net}(\mathfrak{p})$ instead ([symbolic neutron $Q$-value](#prop:neutron-qvalue-symbolic)).
 
 ## Inductive scaling via transfer matrix identities
 

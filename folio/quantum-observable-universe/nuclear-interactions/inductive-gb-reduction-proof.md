@@ -6,7 +6,7 @@ $$
   \mathcal{N}_{\le k+1} = r\bigl(\mathcal{N}_{\le k}\cdot C \cdot \mathfrak{N}_{k+1},\ G\bigr),
 $$
 
-where $\mathfrak{N}_{k+1}$ is the normal form of the new nucleon on its own three strands, and $C$ is the typed crossing on the generator $\sigma_g$ that joins the new strands to the old ones. The argument uses one hypothesis on the scheme, the separation of supports: the generators used by $\mathcal{N}_{\le k}$, the generator $\sigma_g$, and the generators used by $\mathfrak{N}_{k+1}$ form three disjoint sets, and $\sigma_g$ separates the other two.
+where $\mathfrak{N}_{k+1}$ is the normal form of the new nucleon on its own three strands, and $C$ is the typed crossing on the generator $\sigma_g$ that joins the new strands to the old ones. The statement's hypothesis on the scheme is the separation of supports: the generators used by $\mathcal{N}_{\le k}$, the generator $\sigma_g$, and the generators used by $\mathfrak{N}_{k+1}$ form three disjoint sets, and $\sigma_g$ separates the other two.
 
 **The crossing has at most two terms.** With $h_{\mathrm{A}} = q - q^{-1}$, the three typed crossings are $C_{pp} = \sigma_g$, $C_{nn} = \sigma_g^{-1} = \sigma_g - h_{\mathrm{A}}$ and $C_{pn} = \tfrac12(\sigma_g + \sigma_g^{-1}) = \sigma_g - \tfrac12 h_{\mathrm{A}}$, each a combination of $\sigma_g$ and $1$. Their squares stay in the same two-dimensional span, which is the Hecke relation at work: $C_{pp}^2 = h_{\mathrm{A}} C_{pp} + 1$, $C_{nn}^2 = -h_{\mathrm{A}} C_{nn} + 1$, and $C_{pn}^2 = 1 + \tfrac14 h_{\mathrm{A}}^2$, a scalar because the linear terms cancel. So a crossing, or a repeated crossing of the same type, never contributes more than two terms.
 

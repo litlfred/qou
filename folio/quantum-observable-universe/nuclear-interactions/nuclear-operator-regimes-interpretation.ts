@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:nuclear-operator-regimes",
+  interprets: "rem:nuclear-operator-regimes",
   label: "rem:nuclear-operator-regimes-interpretation",
   title: "Physical interpretation of the three nuclear binding regimes",
   tags: [
@@ -12,5 +12,5 @@ export default remark({
     "hopf-link",
     "shell-closure",
   ],
-  uses: ["prop:nuclear-operator-regimes"],
+  uses: ["rem:nuclear-operator-regimes"],
 });

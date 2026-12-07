@@ -37,7 +37,7 @@ $$
 = \begin{pmatrix} 2 & 0 \\ -6 & 2 \end{pmatrix} = 2\begin{pmatrix} 1 & 0 \\ -3 & 1 \end{pmatrix}.
 $$
 
-These are the constant terms of $2S^{+}$ and $2S^{-}$. Over a ring in which $2$ is not a zero divisor, such as $\mathbb{Z}$, they determine $S^{+}(0)$ and $S^{-}(0)$ as stated. $\blacksquare$
+These are the constant terms of $2S^{+}$ and $2S^{-}$, over any commutative ring. When $2$ is not a zero divisor, as over $\mathbb{Z}$, the equation $2X = 2Y$ forces $X = Y$, so they determine $S^{+}(0)$ and $S^{-}(0)$ as stated. $\blacksquare$
 
 **Why the determinants are $1$.** Taking determinants of the factorisation, $\det\bigl(2S^{+}(0)\bigr) = \det\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix} \cdot \bigl(\det W_{-1}(0)\bigr)^{2} \cdot \det J \cdot \det\begin{pmatrix} 0 & -1 \\ 1 & 2 \end{pmatrix} = (-1) \cdot 4 \cdot (-1) \cdot 1 = 4$. A $2 \times 2$ matrix scaled by $2$ has its determinant scaled by $4$, so $\det S^{+}(0) = 1$, and the same count gives $\det S^{-}(0) = 1$. The factor $2$ on the left of the definition exactly compensates $\det W_{-1}(0) = 2$. The same bookkeeping shows why the left factor printed in the source, $\begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix}$, cannot be right: its determinant is $+1$, which would give $\det S^{+}(0) = -1$; with it the first row of the product becomes $(-2, -6)$.
 

@@ -15,9 +15,13 @@
   "title": "LP stability of the atomic braid",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-atomic-braid",
-    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon",
+    "papers/quantum-observable-universe/blocks/prop-markov-stabilisation-needs-a-fresh-generator"
   ],
-  "leanRef": "qou:QOU.Confinement.atomic_lp_stability",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-atomic-lp-stability"
+  ],
+  "leanRef": "qou:QOU.ParticleInteractions.atomic_lp_stability_solvable",
   "text": "atomic-lp-stability.md",
   "provenance": "authored"
 }

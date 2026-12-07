@@ -13,7 +13,7 @@ export default proposition({
     "shell-closure",
     "magic-numbers",
   ],
-  uses: ["def:derived-atom", "def:demand-profile"],
+  uses: ["def:derived-atom", "def:demand-profile", "prop:neutron-qvalue-symbolic"],
   computation: {
     engine: "python+mpmath",
     script: "computations/all_nuclides_sdp_admissibility_mp.py",

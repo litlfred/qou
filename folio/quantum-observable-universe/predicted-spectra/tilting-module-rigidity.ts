@@ -1,7 +1,8 @@
-import { lemma } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default lemma({
-  label: "lem:tilting-module-rigidity",
+export default conjecture({
+  label: "conj:tilting-module-rigidity",
+  renamedFrom: ["lem:tilting-module-rigidity"],
   title: "Tilting module rigidity",
   lean: {
     ref: "qou:QOU.Archimedean.tilting_module_rigidity",
