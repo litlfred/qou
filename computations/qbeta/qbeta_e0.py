@@ -167,6 +167,29 @@ def canonical(q=None, m_e=None):
     return canonical_scaled(m_e, q)
 
 
+def covariant_np_unit_scaled(x, q):
+    """COVARIANT n–p unit, type-preserving: x · [2]² / m_rw · 1/(1 − ħ_q²).
+
+    Owner rulings 2026-12-07: premise H (20:15Z, a mass ratio is a ratio of class masses, degree 0)
+    and "Wire K2, quantum [2]²" (21:02Z). The unit is the electron's rewrite channel
+    m_rw = [2]·q⁻²·(q − q⁻¹) read per state on the Hopf link's minimal representative (braid
+    index 2, quantum state count [2]² = [1] + [3] on the aether fusion graph). Value 2 at q = 1 for
+    the per-state n–p functional; handedness +2. Used ONLY for the n–p cell (Q_β, m_n − m_p, m_n);
+    every other E₀ consumer keeps ``canonical``. Audits ``docs/audits/2026-12-07-np-u1-unit-covariance.md``,
+    ``docs/audits/2026-12-07-np-count-four.md``; Lean ``QOU.Nuclear.NPU1UnitCovariance``.
+    """
+    hbar = 1 - 1 / q
+    two = q + 1 / q
+    m_rw = two * (q - 1 / q) / q ** 2
+    return x * two ** 2 / m_rw / (1 - hbar ** 2)
+
+
+def covariant_np_unit(q=None, m_e=None):
+    """m_e · [2]²/m_rw · tower in MeV (module mpf inputs): the n–p unit (owner 2026-12-07 21:02Z)."""
+    q, m_e = _inputs(q, m_e)
+    return covariant_np_unit_scaled(m_e, q)
+
+
 def tau_electron(q):
     """tau_e = q^3 (q^4+1)/(q^2+1)^2: convention-D trace of the electron word s0 s1 s0.
 
