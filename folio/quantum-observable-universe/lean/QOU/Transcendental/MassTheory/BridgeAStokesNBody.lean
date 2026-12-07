@@ -223,7 +223,7 @@ theorem nbody_monodromy_hecke (hβ : β ≠ 0)
       (qC (β / 2) - (qC (β / 2))⁻¹) • jimboNormalised α β (genMonodromy permRep (U j) j) +
         (1 : ℂ) • (1 : Mat m) := by
   obtain ⟨W, hW⟩ := nbody_monodromy_conj_jimbo hβ hκ U hU
-  have hq := strandBraid_quad (m := m) (qC_ne_zero (β / 2)) j
+  have hq := strandBraid_quad (m := m) (mul_inv_cancel₀ (qC_ne_zero (β / 2))) j
   rw [mul_inv_cancel₀ (qC_ne_zero (β / 2))] at hq
   exact quad_of_conj W _ _ (hW j) hq
 
