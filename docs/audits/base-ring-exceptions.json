@@ -743,6 +743,11 @@
    "pr": "#11513",
    "reason": "the real place: K is the ordered field the q-tower is realised in, and its Cut K / seqCut (QOU.Core.LawvereCut, CutLimit) are defined over an ordered field; the finite places stay over the commutative ring R"
   },
+  "QOU/Core/BinomialProductDiv.lean": {
+   "field-class": 1,
+   "pr": "base-ring regressions batch (2026-12-07)",
+   "reason": "Hand-reviewed 2026-12-07: the lemma is about quotients ∏ (n−j)/(j+1) in a characteristic-zero field (the ℝ form of a QBinomialHornSplit step); its denominator-free content is Mathlib's Nat.descFactorial_eq_factorial_mul_choose, so nothing remains to restate."
+  },
   "QOU/Core/BracketCut.lean": {
    "field-class": 1,
    "pr": "#11510",
@@ -768,6 +773,12 @@
    "field-tactic": 14,
    "pr": "#11549",
    "reason": "Upstream-bound: built on the MathlibExt.Electrical Network / effRes / effCond API (MathlibExt/Electrical/Kirchhoff.lean, KronSchur.lean, Exhaustion.lean, already field-bound exceptions), which divides by arbitrary positive conductances over a strictly ordered field. Counts assume #11536 (two binders already restated)."
+  },
+  "QOU/Core/Fig8Shadow.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "pr": "base-ring regressions batch (2026-12-07)",
+   "reason": "Hand-reviewed 2026-12-07: the statement is field theory (IntermediateField ℚ K, IsAlgebraic over F, adjoin F⟮V⟯), so the field binder is intrinsic; the one field_simp clears q₀⁻¹ inside that field."
   },
   "QOU/Core/FiveTwoFormalGaussian.lean": {
    "field-class": 1,
