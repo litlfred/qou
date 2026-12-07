@@ -1185,6 +1185,7 @@ import QOU.Transcendental.MassTheory.HyperbolicVolumeInversion
 import QOU.Transcendental.MassTheory.HyperbolicQuotient
 import QOU.Transcendental.MassTheory.HyperbolicMobiusAction
 import QOU.Transcendental.MassTheory.HyperbolicManifoldVolume
+import QOU.Transcendental.MassTheory.KnotComplementVolume
 import QOU.MassTheory.HopfLinkComplexVolume
 import QOU.Transcendental.MassTheory.HyperbolicVolumeFubini
 import QOU.Transcendental.MassTheory.IdealTetrahedronRegion
