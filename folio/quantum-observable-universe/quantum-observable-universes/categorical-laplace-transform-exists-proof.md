@@ -1,11 +1,7 @@
-**Proof sketch.** Monoidality, the intertwining of $\ast_q$ with composition, is asserted to follow from the coproduct axiom without the computation. Moreover the construction below produces, for each $s$, an element of $\mathrm{Hom}(\mathbf{1}, A)$, whereas the statement asks for a functor $\mathrm{End}_{\mathbf{C}}(A) \to \mathrm{End}_{\mathbf{C}}(A)$; the passage from one to the other is not given.
+**Proof sketch.** The construction has two parts, and only the first is carried out here. The first is to make sense of the formula $\mathcal{L}[f](s) = \mathrm{tr}_M\bigl(\exp_q(-s\cdot)\cdot f\bigr)$ for each endomorphism $f$ and each $s$. The second is to show that the resulting assignment turns $q$-convolution into the product, which is what makes it a monoidal functor. The second part is not proved, and the sketch says why.
 
-The grouplike $\exp_q(-s\cdot) \in G(\mathcal{H}_q)$ exists by
-[existence of the $q$-exponential](#prop:q-exponential-exists).  The Markov
-trace $\mathrm{tr}_M \colon \mathrm{End}_{\mathbf{C}}(A) \to \mathbf{1}$
-exists by the rigid structure and :refterm[Frobenius pairing]{#frobenius-pairing}.  For each $s$,
-the morphism
-$\mathcal{L}[f](s) = \mathrm{tr}_M(\exp_q(-s\cdot) \cdot f)$ is
-therefore a well-defined element of $\mathrm{Hom}(\mathbf{1}, A)$.
-Functoriality in $f$ and monoidality (intertwining $\ast_q$ with
-$\cdot$) follow from the coproduct axiom on $\exp_q$.
+*The pairing is well-defined.* By [existence of the $q$-exponential](#prop:q-exponential-exists), for each $s$ there is a grouplike element $\exp_q(-s\cdot)$ of $\mathcal{H}_q$, and its action on $A$ gives an endomorphism of $A$. Composing it with $f \in \mathrm{End}_{\mathbf{C}}(A)$ gives another endomorphism of $A$. Because $A$ is rigid, it has a Markov trace $\mathrm{tr}_M \colon \mathrm{End}_{\mathbf{C}}(A) \to \mathrm{End}(\mathbf{1})$, built from the evaluation and coevaluation maps that the [Frobenius pairing](#def:frobenius-pairing) supplies. So for every $s$ the value $\mathcal{L}[f](s)$ is a well-defined scalar in $\mathrm{End}(\mathbf{1})$, and since $\mathrm{tr}_M$ and composition are both linear, $f \mapsto \mathcal{L}[f](s)$ is linear.
+
+*Why this is not yet the statement.* Two things are missing. First, the construction produces, for each $f$, a function of $s$ with values in $\mathrm{End}(\mathbf{1})$; the statement asks for a functor whose target is $\mathrm{End}_{\mathbf{C}}(A)$ again, and no passage from scalar-valued functions of $s$ back to endomorphisms of $A$ is given. Second, monoidality, $\mathcal{L}[f \ast_q g] = \mathcal{L}[f]\cdot\mathcal{L}[g]$, is where the grouplike property of the exponential should enter: in the classical case the Laplace transform of a convolution is the product of the transforms because $e^{-s(x+y)} = e^{-sx}e^{-sy}$, which is the statement that the exponential is grouplike for the additive coproduct. The same mechanism would apply here if $\ast_q$ were defined as the product dual to the coproduct of $\mathcal{H}_q$, but no such definition of $\ast_q$ is fixed, so the computation cannot be carried out.
+
+*Status.* What is proved is that the defining pairing exists and is linear in $f$. The monoidal-functor property is not proved. The Lean witness is the identity map, which satisfies the formal structure only because that structure quantifies over every binary operation in place of $\ast_q$ and so forces the transform to be the identity; it does not formalise the Laplace transform. $\square$
