@@ -72,3 +72,45 @@ Output: `computations/probes/mtower/m2tr_transient_trace_probe.out.txt`.
 
 - lem:descent step 2 (connection restriction) for noncommutative A: untouched.
 - The jet-level integrands α^(n) of def:mass-identity for words other than braid closures.
+
+## Part 2: regularising the knotted sums (owner pick 13:42Z, "Research false-theta sums")
+
+**The Lawrence–Zagier route does not apply as it stands.** Their false-theta values are radial
+limits of one-sided series Σ χ(n) q^(n²) that converge for |q| < 1 [lawrence-zagier-1999]. The
+Deligne square J_N(q) J_N(q⁻¹) is symmetric under q ↔ q⁻¹ and carries both q^(+cN²) and
+q^(−cN²), so the sum has no region of convergence in q at all. There is no radial limit to take.
+
+**Scheme Z (perturbative zeta).** Expand the summand in h = ln q at fixed N. The coefficient of
+h^k is a polynomial c_k(N) (Melvin–Morton–Rozansky expansion; [rozansky1995] for the trivial
+connection; the general statement is not yet ingested, so here it is checked by exact
+interpolation with spare points, N ≤ 16, k ≤ 8). Give Σ_{N≥1} N^j the value ζ(−j). On the unknot
+and the Hopf link, scheme Z gives 0, as scheme S does. (Scheme S and scheme Z differ only by the
+pole terms of single exponentials, which cancel in these symmetric sums.)
+
+**Computed: every knotted closure tested gets the value 0 under scheme Z, at every order.**
+For the trefoil and the figure-eight (and the unknot), each c_k(N) is an even polynomial divisible
+by N², for example trefoil c_2 = −23 N²(N² − 1)/3 and figure-eight c_2 = 25 N²(N² − 1)/3. Since
+ζ(−2m) = 0 for m ≥ 1 (the trivial zeros) and there is no constant term, the Z-value is 0 at every
+order in h. The level-1 cable A ⊗ A (needed for the transient Ω_u ≅ A ⊗ A − A) behaves the same
+way for the trefoil: at h⁰ and h², |J(V_a ⊗ V_b)|² uses only the monomials a^(2i) b^(2j) with
+i, j ≥ 1. Output: `computations/probes/mtower/m2tr_perturbative_zeta_probe.out.txt`.
+
+**Why (argument, not yet formalised).** The unnormalised coloured invariant is odd under the
+Weyl reflection N ↦ −N of the colour, so its Deligne square is even and vanishes at N = 0; the
+trivial zeros of ζ then kill every term. Nothing in this uses the knot, so we expect the same for
+every link and every cable, but that is checked only on the cases above.
+
+**Verdict, part 2.** On the regularised Peter–Weyl algebra the conjecture holds under scheme Z,
+but vacuously: every closure has trace 0 at every level, so the transient parts vanish because
+all the traces vanish, including tr α^(0). Together with part 1 this gives a dichotomy for
+`conj:descended-level-zero`:
+
+- finite jet tower: the conjecture holds iff the tower is stationary (proved);
+- regularised Peter–Weyl tower (scheme S or Z): the conjecture holds, but every trace, and hence
+  every mass read off it, is 0 (computed for unknot, unlink, Hopf, trefoil, figure-eight, and for
+  the trefoil's level-1 cable at low order).
+
+So neither reading gives a nonzero tower for which the conjecture is a real constraint. A useful
+form of the conjecture needs a third kind of jet tower: infinite, but regularised so that the
+base trace is not 0. Choosing one is a new named choice and is left to the owner; nothing is
+adopted here.
