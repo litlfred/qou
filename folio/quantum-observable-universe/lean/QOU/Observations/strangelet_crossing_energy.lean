@@ -1,6 +1,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 import QOU.Core.ArchimedeanEval
+import BraidKnotOctonion.crossing_energy_channels
 
 /-!
 # QOU.Observations.strangelet_crossing_energy
@@ -93,5 +94,43 @@ theorem strangelet_crossing_energy (ctx : StrangeletCrossingEnergyContext)
   rw [hudd, huds]
   have h_inv_pos : 0 < ctx.q_real⁻¹ := inv_pos.mpr hq
   linarith
+
+/-! ## The statement as it now reads, proved from the braid word
+
+`strangelet_crossing_energy` above projects its conclusions out of
+`StrangeletCrossingEnergyConjecture`, and its sub-claim (ii) is the superseded
+`q + q⁻¹` reading. The theorem below proves the current statement directly: the
+crossings are read off the word `(σ₀σ₁⁻¹)³`, and the energy comes from the
+crossing-energy channels (`prop:crossing-energy-decomposition`). -/
+
+/-- The Borromean unit word `(σ₀σ₁⁻¹)³`, as (generator, positive crossing?) letters. -/
+def borromeanUnitWord : List (Fin 2 × Bool) :=
+  [(0, true), (1, false), (0, true), (1, false), (0, true), (1, false)]
+
+/-- Number of positive crossings of a word. -/
+def wordPosCrossings (w : List (Fin 2 × Bool)) : ℕ := (w.filter (fun c => c.2)).length
+
+/-- Number of negative crossings of a word. -/
+def wordNegCrossings (w : List (Fin 2 × Bool)) : ℕ := (w.filter (fun c => !c.2)).length
+
+/-- **`prop:strangelet-crossing-energy`.** The unit word has `n₊ = n₋ = 3`, so
+its writhe `n₊ − n₋` and its Coulomb charge `½(n₊ − n₋)` vanish; its symmetric
+crossing channel is `0`; and `N` units carry crossing energy
+`N (3q − 3q⁻¹) = 3N (q − q⁻¹)`, all of it in the antisymmetric channel. No
+value of `q` is used. -/
+theorem strangelet_crossing_energy_unit (N : ℕ) (q : ℝ) :
+    wordPosCrossings borromeanUnitWord = 3 ∧ wordNegCrossings borromeanUnitWord = 3 ∧
+    ((wordPosCrossings borromeanUnitWord : ℚ) - wordNegCrossings borromeanUnitWord) / 2 = 0 ∧
+    QOU.Braiding.symChannel 3 3 q = 0 ∧
+    QOU.Braiding.crossingEnergy 3 3 q = QOU.Braiding.asymChannel 3 3 q ∧
+    (N : ℝ) * QOU.Braiding.crossingEnergy 3 3 q = 3 * N * (q - q⁻¹) := by
+  have hp : wordPosCrossings borromeanUnitWord = 3 := by decide
+  have hm : wordNegCrossings borromeanUnitWord = 3 := by decide
+  refine ⟨hp, hm, by rw [hp, hm]; norm_num, ?_, ?_, ?_⟩
+  · unfold QOU.Braiding.symChannel; norm_num
+  · unfold QOU.Braiding.crossingEnergy QOU.Braiding.asymChannel
+      QOU.Braiding.antisymmetricWeight
+    push_cast; ring
+  · unfold QOU.Braiding.crossingEnergy; push_cast; ring
 
 end QOU.Observations
