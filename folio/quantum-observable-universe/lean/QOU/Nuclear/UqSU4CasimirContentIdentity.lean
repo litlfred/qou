@@ -14,8 +14,8 @@ import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Data.Int.Cast.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.GroupWithZero.Basic
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.Ring.Basic
 
 namespace QOU.Nuclear
 
@@ -125,20 +125,19 @@ theorem ribbon_diff_eq_fullTwist_diff (N : ℤ) (ribbonExp twistExp : List ℕ �
 
 /-- **Variable identification (explicit hypothesis, not proved).** The quantum-group variable
 `q` of the ribbon formula and the Hecke variable `v` of the full-twist formula are the same
-element.  This is the point the crawler thread flagged as unchecked. -/
-class QuantumHeckeVariableIdentified {R : Type*} [Field R] (q v : R) : Prop where
-  q_ne_zero : q ≠ 0
+element.  This is the point the crawler thread flagged as unchecked.  Both are units of a
+commutative ring, so integer powers need no division. -/
+class QuantumHeckeVariableIdentified {R : Type*} [CommRing R] (q v : Rˣ) : Prop where
   q_eq_v : q = v
 
 /-- **Scalar form.** With the three hypotheses (ribbon formula, full-twist formula, variable
 identification) the ribbon scalar `q^(ribbon exponent)` equals the full-twist scalar
 `v^(2 x(lam))` times `q^(N |lam|)`.  Signs are not part of this statement. -/
-theorem ribbon_scalar_eq_fullTwist_scalar {R : Type*} [Field R] (q v : R) (N : ℤ)
+theorem ribbon_scalar_eq_fullTwist_scalar {R : Type*} [CommRing R] (q v : Rˣ) (N : ℤ)
     (ribbonExp twistExp : List ℕ → ℤ)
     [hr : RibbonExponentFormula N ribbonExp] [ht : HeckeFullTwistFormula twistExp]
     [hv : QuantumHeckeVariableIdentified q v] (lam : List ℕ) :
     q ^ ribbonExp lam = v ^ twistExp lam * q ^ (N * (lam.sum : ℤ)) := by
-  have hq : q ≠ 0 := hv.q_ne_zero
-  rw [ribbon_eq_fullTwist_add_size N ribbonExp twistExp lam, zpow_add₀ hq, ← hv.q_eq_v]
+  rw [ribbon_eq_fullTwist_add_size N ribbonExp twistExp lam, zpow_add, ← hv.q_eq_v]
 
 end QOU.Nuclear
