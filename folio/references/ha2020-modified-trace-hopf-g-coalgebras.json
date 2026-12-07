@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ha2020-modified-trace-hopf-g-coalgebras",
+  "type": "article-journal",
+  "title": "Modified trace from pivotal Hopf G-coalgebras",
+  "author": [
+    {
+      "family": "Ha",
+      "given": "Ngoc Phu"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "container-title": "Journal of Pure and Applied Algebra",
+  "volume": "224",
+  "page": "106225",
+  "DOI": "10.1016/j.jpaa.2019.106225",
+  "note": "ACCESS: HAL open copy hal-03488469. Modified (non-semisimple) trace on pivotal Hopf G-coalgebras. Light ingest 2026-12-06; PDF not placed in library/."
+}

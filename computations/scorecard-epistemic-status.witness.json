@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T12:10:40.552880+00:00",
-  "commitSha": "0d69ba2888ad482c45c9f14fb0eef9578ff4effb",
+  "computedAt": "2026-12-06T17:22:14.371545+00:00",
+  "commitSha": "e256b1a8ae8f213eadabe3bc0cb9ac616b80032f",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "da5e56688c24",
-  "scriptCommitSha": "82e05f97523bb6285491f78bc4e0367d8d53900e",
+  "scriptHash": "4ca6576bbb59",
+  "scriptCommitSha": "e256b1a8ae8f213eadabe3bc0cb9ac616b80032f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,8 +30,7 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -422,6 +421,42 @@
           }
         ],
         "name": "binding with one-cell edge share"
+      },
+      "binding_edge_share_unknown_mechanism": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Core/BulkShareUnknownMechanism.lean",
+        "basis_excerpt": "class BulkShareIsMarkovPowerSqrtTwo",
+        "gloss": "conditional on BulkShareIsMarkovPowerSqrtTwo (bulk share = Markov parameter to the constant power sqrt 2; no instance, NO mechanism); numerically the same row as binding_one_cell_edge_share (zD^sqrt2 = 1/2 to 0.032 %), so the change from it is arithmetic, not evidence; the data fix the bulk exponent only to about 1.44-1.47 (weighted optimum 1.47, sqrt 2 = 1.414 is not the optimum); the constant-sqrt2 rule has no classical limit equal to 1/2 (proved: (1/2)^sqrt2 < 1/2); the q-dependent exponent x(q) = log_zD(1/2) is a definition (proved), not content; selection hazard: about 6 % chance a nice exponent lands this close by luck in the grammar tested; 4He and light nuclei unchanged from the one-cell row",
+        "conjectures": [
+          {
+            "label": "conj:edge-share-unknown-mechanism",
+            "md": "folio/quantum-observable-universe/observations/edge-share-unknown-mechanism.md",
+            "lean_ref": "qou:QOU.Core.BulkShareIsMarkovPowerSqrtTwo",
+            "title": "Bulk edge share as a Markov power (unknown mechanism)"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "binding_one_cell_edge_share",
+            "verified": true,
+            "note": "same one-cell edge share with the bulk 1/2 replaced by the Markov parameter to the power sqrt 2"
+          }
+        ],
+        "name": "binding with unknown-mechanism bulk share"
       },
       "q_beta_pauli_ladder": {
         "status": "Conditional",
@@ -898,6 +933,50 @@
         ],
         "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
         "name": "neutron beta-decay Q-value"
+      },
+      "m_n_em_insertion": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/EMInsertionNeutronMass.lean",
+        "basis_excerpt": "class EMInsertionAddsToQ",
+        "gloss": "labelled comparison column for m_n: scored Q plus the raw all-pairs charge insertion (derived closed form, QOU.Nuclear.EMInsertionNeutronMass); conditional on C1-C3 and EMInsertionAddsToQ; still +14.0 % on Q, never Derived",
+        "conjectures": [
+          {
+            "label": "conj:decay-energy-scale",
+            "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
+            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
+            "title": "C3: the β-decay energy scale"
+          },
+          {
+            "label": "conj:em-insertion-adds-to-qbeta",
+            "md": "folio/quantum-observable-universe/observations/em-insertion-adds-to-qbeta.md",
+            "lean_ref": "qou:QOU.Nuclear.EMInsertionNeutronMass.EMInsertionAddsToQ",
+            "title": "The raw all-pairs charge insertion adds to $Q_\\beta$"
+          }
+        ]
+      },
+      "m_n_one_sided_vertex": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
+        "basis_excerpt": "class OneSidedVertexNormalised",
+        "gloss": "labelled comparison column for m_n: scored Q times (1+o)^-2, o = tanh(ln q), one-sided right-handed weight at two weak vertices; conditional on C1-C3 and TwoVertexOneSided; exponent 2 underived, selected after a first null; never Derived",
+        "conjectures": [
+          {
+            "label": "conj:decay-energy-scale",
+            "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
+            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
+            "title": "C3: the β-decay energy scale"
+          },
+          {
+            "label": "conj:one-sided-vertex-normalisation",
+            "md": "folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md",
+            "lean_ref": "qou:QOU.Nuclear.OneSidedVertexNormalisation.TwoVertexOneSided",
+            "title": "A one-sided right-handed weight replaces the symmetric average at both weak vertices of $Q_\\beta$"
+          }
+        ]
       },
       "q_beta_nine_strand": {
         "status": "Conditional",
@@ -1378,7 +1457,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 38,
+      "Conditional": 41,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []

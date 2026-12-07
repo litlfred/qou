@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:49:29.544339+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-06T14:43:37.412649+00:00",
+  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
   "assertions": [
     {
       "name": "Delta_S_bar_odd_iff_admissible__z_1",
@@ -98,23 +98,23 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0.5",
-      "source": "|mine - witness|/witness = 1.1809e-51 at 60 dps"
+      "source": "|mine - witness|/witness = 2.038e-49 at 60 dps"
     },
     {
       "name": "q_beta_reference_is_truncated_to_eight_figures",
-      "computed": "1",
+      "computed": "0",
       "expected": "1",
-      "passed": true,
+      "passed": false,
       "tolerance": "0.5",
-      "source": "codata_constants.Q_BETA_MEV = 0.7823334099999999999999999999999999999999999999999994098296040398407753 differs from the witness's own reference by 8.8209e-10 — a truncated reference in a corpus that computes at 60 dps. Recorded, not fixed."
+      "source": "codata_constants.Q_BETA_MEV = 0.7823335593100000000000000000000000000000000000000001424688379961470038 differs from the witness's own reference by 1.9173e-7 — a truncated reference in a corpus that computes at 60 dps. Recorded, not fixed."
     }
   ],
-  "allPassed": true,
-  "durationMs": 1896,
+  "allPassed": false,
+  "durationMs": 1209,
   "computation": "qbeta-bar-odd-element-discriminator",
   "scriptFile": "qbeta_bar_odd_element_discriminator_probe.py",
-  "scriptHash": "4120d749074f",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "c47d2cb858b0",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -122,14 +122,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -225,11 +226,11 @@
     },
     "calibration": {
       "delta_L_Q_pred_mine": "0.976161273530272642013692390411",
-      "delta_L_Q_pred_witness": "0.976161273530272642013692390410788241100103675098752245151156",
-      "rel_diff": "1.180913397e-51",
+      "delta_L_Q_pred_witness": "0.976161273530272642013692390410788241100103675098950029739703",
+      "rel_diff": "2.037955775e-49",
       "q_beta_reference_implied_by_witness": "0.78233340930990850000",
-      "q_beta_reference_in_codata_constants": "0.78233341000000000000",
-      "reference_rel_diff": "8.820938633e-10"
+      "q_beta_reference_in_codata_constants": "0.78233355931000000000",
+      "reference_rel_diff": "1.917341903e-7"
     },
     "scope": {
       "tier": "exclusion within the admissible span over Q; scope-(a) outside it",

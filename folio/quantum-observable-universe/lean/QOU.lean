@@ -810,6 +810,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingVolume
 import QOU.Core.TwistFillingNZAlgebra
+import QOU.Core.FillingContraction
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingNZ
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.KashaevFactorSigns
@@ -3165,6 +3166,7 @@ import QOU.Core.QWalkHeatFactor
 import QOU.StandardModel.QWalkNeutrinoStabilisation
 import QOU.Transcendental.MassTheory.HeatKernelQDeformations
 import QOU.Core.QWalkDoobTransform
+import QOU.Core.QWalkKernelFactor
 import QOU.Transcendental.MassTheory.PerLoopPlaneReeb
 import QOU.Core.DiracHorizontalVerticalWeights
 import QOU.MassTheory.PerLoopMeasureBettiRoute

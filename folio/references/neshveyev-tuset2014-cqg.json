@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "neshveyev-tuset2014-cqg",
+  "type": "book",
+  "title": "Compact quantum groups and their representation categories",
+  "author": [
+    {
+      "family": "Neshveyev",
+      "given": "Sergey"
+    },
+    {
+      "family": "Tuset",
+      "given": "Lars"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). Incomplete preliminary version, last updated 2014-01-17, 134 pp (Univ. of Oslo). UNVERIFIED: published edition (recalled Cours Spécialisés 20, Société Mathématique de France, 2014). Compact quantum groups, Haar state, Tannaka-Krein duality for their representation categories."
+}
