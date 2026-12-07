@@ -50,5 +50,5 @@ since $p(5)=7>6$, no bijection between poles and partitions of $n$ exists for $n
 
 The body-order grading of the residue family (that the level-$n$ residue sum is the
 $n$-body contribution, with per-block quantum-dimensional residues) and the pole-order
-growth $X^{(n)}\sim(z-z_k)^{1/2-n}$ are not derived here; they require an explicit
+growth $X^{(n)}\sim(z-z_k)^{1/2-n}$ are pending; they require an explicit
 formula for $\lambda_{\mathrm{SW}}^{(n)}$ on $J^nE$. $\qquad\blacksquare$

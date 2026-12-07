@@ -52,7 +52,7 @@ The parameter $q$ fixes every factor:
 
      The last column is $\partial \ln |\mathcal{W}_2|^2/\partial c_{\mathrm{em}}$ at $c_{\mathrm{em}} = 0$, the change in $\ln \Gamma_\beta$ per unit $c_{\mathrm{em}}$.
 
-   The rate therefore depends on three inputs that are not derived here: the coefficient $c_{\mathrm{em}}$, the charges on the three vertex strands, and the projection that defines $E$ once lepton strands are present. No value of any of them is chosen. This full $10$-crossing coupling replaces the single-crossing approximation $s^2 = (q^{1/2} - q^{-1/2})^2$.
+   The rate therefore depends on three inputs: the coefficient $c_{\mathrm{em}}$, the charges on the three vertex strands, and the projection that defines $E$ once lepton strands are present. No value of any of them is chosen. This full $10$-crossing coupling replaces the single-crossing approximation $s^2 = (q^{1/2} - q^{-1/2})^2$.
 2. **$q$-integer modulation** $[2]_q = q + q^{-1}$. This is the categorical dimension of the $\mathrm{SU}_q(2)$ fundamental representation. It replaces the classical weak-interaction factor of $2$.
 3. **$q$-deformed matrix element** $|\mathcal{M}_q|^2$. This is the Markov trace ratio between parent and daughter Gröbner--Shirshov normal forms ([trace ratio observable](#prop:trace-ratio-observable)):
 

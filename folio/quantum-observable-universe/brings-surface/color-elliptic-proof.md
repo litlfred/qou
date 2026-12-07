@@ -14,4 +14,4 @@ $$
 $$
 carries the 50a1 form to $25\,h_3$, and $5M^{-1}$, which has integer entries, carries $h_3$ to $5$ times the 50a1 form. Since $M\cdot 5M^{-1}=5I$, the map $[p]\mapsto[Mp]$ is an isomorphism of the two plane cubics over any commutative ring in which $5$ is invertible, in particular over $\mathbb{Q}$; hence $j(\mathcal{E}_{\mathrm{col}})=j(\text{50a1})=-25/2$. The flex $[-1:1:0]$ of $h_3$ is sent to the point at infinity $[0:1:0]$. These identities are verified in Lean (`QOU.BringsSurface.ColourCubicIso50a1`).
 
-One claim is not established here: the identification of the monodromy of $\mathcal{E}_z$ around the six singular fibres with the holonomy generators $H_1,H_2$.
+One claim is pending: the identification of the monodromy of $\mathcal{E}_z$ around the six singular fibres with the holonomy generators $H_1,H_2$.
