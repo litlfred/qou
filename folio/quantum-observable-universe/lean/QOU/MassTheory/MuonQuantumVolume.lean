@@ -199,4 +199,33 @@ theorem energyReadout_quadratic (V c₁ c₂ h : ℝ) :
     rw [HasDerivAt.deriv h3]; push_cast; ring
   simp only [energyReadout, hd]; ring
 
+/-! ## Higher energy readouts
+
+`E_n = Π_{k=1}^{n} (1 − ħ∂_ħ/k)`. One step multiplies `ħᵐ` by `1 − m/k`
+(`energyStep_monomial`), so `E_n` multiplies `ħᵐ` by `readoutFactor n m = Π_{k=1}^{n}(1 − m/k)`,
+which is `1` at `m = 0` and `0` for `1 ≤ m ≤ n` (`readoutFactor_zero`,
+`readoutFactor_eq_zero`): `E_n` keeps the constant term and removes orders `1, …, n` exactly. -/
+
+/-- One step `1 − ħ∂_ħ/k` on `ħᵐ` multiplies it by `1 − m/k`. -/
+theorem energyStep_monomial (k : ℝ) (m : ℕ) (h : ℝ) :
+    h ^ m - h * deriv (fun t => t ^ m) h / k = (1 - m / k) * h ^ m := by
+  rw [HasDerivAt.deriv (hasDerivAt_pow m h)]
+  rcases m with _ | m
+  · simp
+  · simp only [Nat.add_sub_cancel]; push_cast; rw [pow_succ h m]; ring
+
+/-- The multiplier of `ħᵐ` under `E_n`. -/
+noncomputable def readoutFactor (n m : ℕ) : ℝ := ∏ k ∈ Finset.Icc 1 n, (1 - (m : ℝ) / k)
+
+/-- `E_n` keeps the constant term. -/
+theorem readoutFactor_zero (n : ℕ) : readoutFactor n 0 = 1 := by
+  simp [readoutFactor]
+
+/-- `E_n` removes `ħᵐ` for `1 ≤ m ≤ n`. -/
+theorem readoutFactor_eq_zero {n m : ℕ} (h1 : 1 ≤ m) (h2 : m ≤ n) : readoutFactor n m = 0 := by
+  unfold readoutFactor
+  apply Finset.prod_eq_zero (i := m) (Finset.mem_Icc.mpr ⟨h1, h2⟩)
+  have : (m : ℝ) ≠ 0 := by exact_mod_cast (by omega : m ≠ 0)
+  rw [div_self this, sub_self]
+
 end QOU.MassTheory.MuonQuantumVolume

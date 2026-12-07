@@ -162,6 +162,31 @@ Dąbrowski–Sitarz Dirac spectrum. D1 held: (Q_D − Vol)/t² = 0.0124097 at q 
 −9.90 % (muon-only) and −1.24 % (two-pin). B2 fails by 10⁵. If a q-Dirac operator sets the chart,
 it is not this balanced one at q^{1/2} paired with Vol/ħ².
 
+### Where the gap comes from, and a higher-readout attempt (owner, 20:58Z)
+
+Owner, verbatim: *"keep pusing. where come from exactly? can we derive?"*
+
+**Exactly where.** With one carrier in both relations the model asserts the volume-free identity
+(m_p + 12·m_e)/m_μ = 2·F_Bor(q) at the common q. At the muon root q_μ = 1.10997859564: data side
+8.938279359, model side 8.938277194, so 2·F_Bor is short by 2.4228 × 10⁻⁷ relative
+(≈ 0.066·h⁸, h = q − q⁻¹). The gap therefore lives in the proton pin's structure (2, q⁻³, the 12,
+or a missing term in F_Bor at order h⁸), or equivalently in a common volume 1.6469 × 10⁻⁶ below
+Vol. F_Bor's trace (4 + h² − 3h⁴ − h⁶)/(h² + 4) is an exact closed form, so the missing piece is
+a new term, not a truncation.
+
+**Higher readouts** (preregistered: `PREREGISTRATION-higher-readouts.md`; output
+`probe-higher-readouts.out.txt`). E_n = Π_{k≤n}(1 − ħ∂_ħ/k) removes orders 1…n exactly (Lean:
+`energyStep_monomial`, `readoutFactor_zero`, `readoutFactor_eq_zero`). At q₀, E_n[Q_J]/Vol − 1 =
++1.4 × 10⁻³, +1.3 × 10⁻⁴, −5.8 × 10⁻⁶, −1.3 × 10⁻⁷, +6.0 × 10⁻⁸, −1.1 × 10⁻⁸ for n = 0…5. No n
+hits either target within 1 % (H2 holds). The closest is n = 3 against the muon-only target
+(39 % off). The E_n converge to Vol like a Richardson extrapolation, so they approach the
+classical value rather than explain the gap. H1 holds for n = 1, 2; for n = 3 the q → 1 limit is
+not yet settled at q = 1.001 (0.00043, 0.00062).
+
+**Derivation status.** No derivation found. Every object tested is either first order in ħ (too
+big, wrong sign) or an extrapolation back to Vol. A derivation needs a new term of relative size
+2.4 × 10⁻⁷ in the volume-free identity, with a structural reason for its order.
+
 ## Evaluator note
 
 A first confirmatory run used `mpmath.nsum`; it returned wrong values for these slowly
