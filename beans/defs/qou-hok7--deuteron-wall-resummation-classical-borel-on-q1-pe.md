@@ -2222,3 +2222,6 @@ Status in-progress → todo. The q0^{n^2} q-Borel–Laplace question is answered
 
 ## 2026-12-07 — re-claimed (owner: "Keep closing gaps")
 Thread "Research q-Borel–Laplace on located cuts". Items: exact-growth divisor q0^{deg Z_n} (hok7) and the Habiro route for G (ix0x). Branch claude/qborel-open-items.
+
+## 2026-12-07 — RESULT: the exact-growth divisor q0^{deg Z_n} has no positive Laplace kernel (PR #12727, issue #12723)
+`t_n = q0^{n² − H_min(n)}` is not a moment sequence of any positive measure: order-3 Hankel determinant −0.0485320 (certified; also negative at k = 4–7, 10). With `b_n = e^{REV_n}/n ≥ 1/n` the positive direction is singular (Pringsheim). Together with #12706, the deuteron-wall series has no positive-kernel q-Borel–Laplace sum at either divisor. Measured: REV_n/n falls 0.7295 → 0.6457 on n = 20..45; REV_n/√n still rises (3.26 → 4.33), so Θ(√n) is not settled by this range. Audit `docs/audits/2026-12-07-qborel-exact-growth-and-involution-series.md`.

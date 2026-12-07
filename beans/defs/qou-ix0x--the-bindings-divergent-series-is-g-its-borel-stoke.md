@@ -561,3 +561,6 @@ Status in-progress → todo. The q0^{n^2} q-Borel–Laplace question is answered
 
 ## 2026-12-07 — re-claimed (owner: "Keep closing gaps")
 Thread "Research q-Borel–Laplace on located cuts". Items: exact-growth divisor q0^{deg Z_n} (hok7) and the Habiro route for G (ix0x). Branch claude/qborel-open-items.
+
+## 2026-12-07 — RESULT: the Habiro route fails at q = −1; the q-Borel–Laplace route works (PR #12727, issue #12723)
+On the q-involution numbers f_m (f_{m+2} = f_{m+1} + [m+1]_q f_m): `f_m(−1) = 2^{⌊m/2⌋}` (proof), so `Σ f_m x^m` does not converge in the Habiro ring for any x ∈ ℤ[q^{±1}] with x(−1) ≠ 0, including ℏ_q and ℏ_q²; f_m mod Φ_N is never zero for N = 3..12, m ≤ 400. `G(X) = Σ f_m X^m` solves `qX²G(qX)/(q−1) = G(X)(1 − X + X²/(q−1)) − 1`; its q-Borel transform (Q = q0^{1/2}, kernel Q^{m(m−1)/2}) is meromorphic with poles on ±RQ^k, R = 0.3230914085…, nonzero residue at R. Theta q-Laplace at X = ℏ_q: 1.12418675–1.12418716 over one period of λ (q-Stokes spread 3.6e-7 relative), each solving G's equation. Not a binding prediction: no 1/n (not q-holonomic) and no energy scale; a q-holonomic period such as f_m/[m]_q is a named choice for the owner. Audit `docs/audits/2026-12-07-qborel-exact-growth-and-involution-series.md`.
