@@ -33,6 +33,9 @@ Objects, all from main and none new:
 5. `quantumPerState_split_zero`: dividing each sector's pivotal trace by its pivotal dimension
    (`w·t / (3w)`) gives the zero split for every pivotal weight `w`.
 
+6. `unitF_eq_repIndep`: the current unit `1/f` is the representative-independent unit `1/(a h)`
+   times `(q² + q⁻²)·q⁻³`. `cellRepIndep_eq`: with `1/(a h)` the cell is `(t/3)·q²`.
+
 ## What is NOT claimed
 
 Which factor fixes the cell. The comparison with measurement is in the audit, not here.
@@ -95,5 +98,32 @@ theorem quantumPerState_split_zero {w s : K} (hw : w ≠ 0) :
   have hw' : w⁻¹ ≠ 0 := inv_ne_zero hw
   field_simp
   ring
+
+/-! ### Part 2: the handedness of the unit
+
+`f = q²(q²−1)/(q⁴+1)` is the electron's rewrite fraction (`E0BraidClassUnit`), and the current
+unit is `1/f`. The representative-independent unit of T11 is `1/(a h)`, `a = q⁻²`, `h = q − q⁻¹`.
+They differ by the electron's class mass `[4]/q³` over `[2]`: a bar-invariant factor `q² + q⁻²`
+(value 2 at `q = 1`) and the handed `q⁻³`, the framing part of the electron's class mass. -/
+
+/-- `1/f = (1/(a h))·(q² + q⁻²)·q⁻³`. -/
+theorem unitF_eq_repIndep {q : K} (hq : q ≠ 0) (h2 : q ^ 2 - 1 ≠ 0) :
+    (q ^ 4 + 1) / (q ^ 2 * (q ^ 2 - 1)) =
+      1 / (q⁻¹ ^ 2 * (q - q⁻¹)) * (q ^ 2 + q⁻¹ ^ 2) * q⁻¹ ^ 3 := by
+  have h3 : q - q⁻¹ ≠ 0 := by
+    intro h; apply h2
+    have : q ^ 2 - 1 = q * (q - q⁻¹) := by field_simp
+    rw [this, h, mul_zero]
+  field_simp
+
+/-- With the representative-independent unit the R2 cell (no tower) is `(t/3)·q²`: handedness
+`+2`, value `1` at `q = 1`. -/
+theorem cellRepIndep_eq {q : K} (hq : q ≠ 0) (h2 : q ^ 2 - 1 ≠ 0) :
+    (q - q⁻¹) * t q / 3 * (1 / (q⁻¹ ^ 2 * (q - q⁻¹))) = t q / 3 * q ^ 2 := by
+  have h3 : q - q⁻¹ ≠ 0 := by
+    intro h; apply h2
+    have : q ^ 2 - 1 = q * (q - q⁻¹) := by field_simp
+    rw [this, h, mul_zero]
+  field_simp
 
 end QOU.Nuclear.NPSplitR2Structure

@@ -58,3 +58,32 @@ CODATA `m_n − m_p = 1.29333205 MeV` is the comparison target only. Scored R2 c
 
 Derive the handedness of the mass unit from the Hecke data, for the nucleon sector mass and the electron in one chart (gap 2, the bridge between the mass identity and the tower).
 Then the cell's first-order coefficient is a theorem, not a choice. Until then, no factor on ε should move.
+
+## Part 2: the handedness of the unit (owner card 18:03Z, *"Draft PR, then derive the unit"*)
+
+Preregistration: `computations/probes/np_splitting_r2_structure/PREREGISTRATION-unit-handedness.md` (commit `95c3538d9`, pushed before the run).
+Probe: `unit_handedness.py`, output `unit_handedness.json`. Lean: `unitF_eq_repIndep`, `cellRepIndep_eq` in the same file (lean-direct exit 0, no sorry).
+
+| unit (× m_e) | cell | handedness `k` | value at q = 1 | q₀, with tower | vs target |
+|---|---|---|---|---|---|
+| U0 `1/(q(q−1))` (E₀ order zero) | `(q+1)t/(3q²)` | none (not homogeneous) | 2 | 0.882086 MeV | −31.8 % |
+| U1 `1/f` (current Λ_f) | `(t/3)(q⁴+1)/q³` | −1 | 2 | 0.948344 MeV | −26.7 % |
+| U2 `1/(a h)` (representative-independent, T11) | `(t/3)q²` | +2 | 1 | 0.634587 MeV | −50.9 % |
+| U3 `1/m_rw` (rewrite channel's class mass) | `t q³/(3(q²+1))` | +2 | 1/2 | 0.315574 MeV | −75.6 % |
+
+All three predictions held: U1 has `k = −1`, U2 and U3 have `k = +2`, U0 has no single `k`; the classical values are 2, 2, 1, 1/2; no unit is within 1 %.
+
+**What it says.** The corpus already has two derived units, and they split the needed properties between them.
+`1/f` has the right classical value (2) and the wrong handedness (−1). `1/(a h)` has the needed handedness (+2, against the needed +1.97) and the wrong classical value (1).
+Exactly (Lean `unitF_eq_repIndep`):
+
+`1/f = 1/(a h) · (q² + q⁻²) · q⁻³`, and `(q² + q⁻²)·q⁻³ = m_e^{class}/[2]`, `m_e^{class} = [4]/q³`.
+
+So the current unit is the representative-independent one multiplied by the electron's class mass. That class mass has a bar-invariant part `[4]/[2] = q² + q⁻²` (the quantum dimension ratio; it supplies the classical 2) and a handed part `q⁻³`, which is the framing factor `q^{−2w}`-type piece of the electron's class mass. **The R2 handedness error is that framing factor.**
+
+**Post-hoc observation (Reading, unscored).** This was seen after the numbers above were known. Keep the quantum-dimension part of the electron's class mass and drop its framing factor, so the unit is `1/(a h) · [4]/[2]`. Then the cell is `(t/3)(q⁴+1)·tower = 1.29691 MeV`, +0.28 % from the target. That is the `q³` diagnostic of part 1, now with a structural name. It is not a fix:
+(i) `def:mass-identity` reads masses with the framing `q^{−n−2w}`, so dropping the framing for the electron only would contradict the mass identity unless the nucleon sector masses drop theirs too (V³ has writhe 0, so they have none to drop);
+(ii) +0.28 % is far outside the precision goal;
+(iii) it was found after the fact.
+
+**Open question for the owner, stated without a recommendation on the reading:** is the mass unit read from the electron's *framed* class mass (`[4]/q³`, the current U-1/T12 reading) or from its framing-independent quantum dimension (`[4]`)? Answering this is a ruling on the unit (gap 2), not on ε. In the framing-independent reading the remaining +0.28 % stays open.
