@@ -264,7 +264,7 @@
 | [def:unstable-atom](#def:unstable-atom) | Unstable atom (failure of normal-form positivity) | Ch 8 | [`QOU.BraidKnot.UnstableAtom`](https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.UnstableAtom/QOU.BraidKnot.UnstableAtom) |
 | [def:up-quark](#def:up-quark) | Up quark | Ch 8 | [`QOU.Archimedean.UpQuark`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.ParticleKnots/QOU.Archimedean.UpQuark) |
 | [def:alpha-particle](#def:alpha-particle) | Alpha particle | Ch 8 | `QOU.StandardModel.Particles.alphaParticle` |
-| [def:antiparticle](#def:antiparticle) | Antiparticle | Ch 8 | `QOU.StandardModel.Particles.antiparticle` |
+| [def:antiparticle](#def:antiparticle) | Antiparticle | Ch 8 | `QOU.StandardModel.Particles.antiparticleCP` |
 | [def:deuteron](#def:deuteron) | Deuteron | Ch 8 | `QOU.StandardModel.Particles.deuteron` |
 | [def:gluon](#def:gluon) | Gluon | Ch 8 | `QOU.StandardModel.Particles.IsGluon` |
 | [def:graviton](#def:graviton) | Graviton (conjectural) | Ch 8 | `QOU.StandardModel.Particles.IsGraviton` |

@@ -169,6 +169,7 @@ import QOU.Core.TwoChannelTotalBindingFloor
 import QOU.Core.TowerHeightAttack
 import QOU.Core.TowerDissipativeReadings
 import QOU.Core.SqueezeModulus
+import QOU.Core.SDPStrongDuality
 import QOU.Core.SpuriousClosureBinding
 import QOU.Core.SingleCrossingAlwaysBinds
 import QOU.Core.RingMassLinkingThreeStrand
@@ -525,6 +526,10 @@ import BraidKnotOctonion.TwistedQuantumDimension
 import BraidKnotOctonion.SphericalCategory
 import MathlibExt.PivotalDuality
 import BraidKnotOctonion.SphericalDualDimension
+import MathlibExt.PivotalTrace
+import MathlibExt.NegligibleMorphisms
+import BraidKnotOctonion.PivotalTraceBridge
+import BraidKnotOctonion.CategoricalSMatrix
 import MathlibExt.GramNondegenerate
 import MathlibExt.GroupAlgebraCenter
 import MathlibExt.RepresentationCharacter
@@ -2235,6 +2240,7 @@ import MathlibExt.ConcentratedColumnCollapse
 import BraidKnotOctonion.StandardYoungCountInstance
 import MathlibExt.LieValuedForms
 import QOU.Transcendental.MathlibExt.ManifoldForms
+import QOU.Transcendental.MathlibExt.ManifoldFormsPullback
 import MathlibExt.ContactForms
 
 -- The p-n interface bar structure, in three files.  `ClosedFormInterfaceFactors`
