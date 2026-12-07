@@ -1069,6 +1069,7 @@ import HeckeTemperleyLieb.QHeatKernelRecursion
 import BraidKnotOctonion.SeminormalContentCasimir
 import BraidKnotOctonion.QSchurMoves
 import BraidKnotOctonion.QSchurUpperBound
+import BraidKnotOctonion.QSchurDividedPower
 import HeckeTemperleyLieb.AxialDistanceBound
 import HeckeTemperleyLieb.MatRepEquiv
 import HeckeTemperleyLieb.SeminormalInequivalence
