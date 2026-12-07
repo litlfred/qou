@@ -21,7 +21,7 @@ set_option autoImplicit false
 Pure-mathematics Lean 4 formalization for Standard Model Package 5 (`qou-tcpx` / `Q-Gap-11`,
 aggregating `tqcp`, `qou-1jqd`, `qou-db6w`), authored with `0 sorry`, standard axioms only,
 zero empirical constants inside `.lean`, and following `AGENTS.md §7c` base-ring generality
-(generic `[CommRing R]`, `[Field K]`, and `[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]`
+(generic `[CommRing R]` and `[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]`
 throughout §§1–3, with paired `_real` specialisation solely where `Real.log` / `Real.exp` cross
 the archimedean wall in §3.3):
 
@@ -1214,6 +1214,146 @@ theorem markovZ3_confinement_bounds {q : K} (hq : 0 < q) (hu : IsUnit q)
   exact lt_of_mul_lt_mul_right this hden_pos.le
 
 end CasimirAndStringTensionOrdered
+
+
+-- ============================================================================
+-- §1c. Signed writhe framing phases and ColorSectorCPEven over a commutative ring
+-- ============================================================================
+
+/-! Signed framing phases $q^m$ ($m \in \mathbb{Z}$) are taken through the ring inverse
+(`ringZpow`), and the substrate action of bar is the division-free `bar q · q = 1`
+(`ThetaQcdFramingCp.IsPurePhase`). Over a field these are the former `zpow` / `bar q = q⁻¹`
+statements. -/
+
+section CPEvenRing
+
+variable {R : Type*} [CommRing R] [BarInvolution R]
+
+omit [BarInvolution R] in
+/-- `ringZpow` at an even exponent is a square. -/
+theorem ringZpow_two_mul (q : R) (m : ℤ) : ringZpow q (2 * m) = ringZpow q m * ringZpow q m := by
+  unfold ringZpow
+  by_cases hm : 0 ≤ m
+  · have h2 : 0 ≤ 2 * m := by omega
+    have ht : (2 * m).toNat = m.toNat + m.toNat := by omega
+    rw [if_pos h2, if_pos hm, ht, pow_add]
+  · have h2 : ¬ 0 ≤ 2 * m := by omega
+    have ht : (-(2 * m)).toNat = (-m).toNat + (-m).toNat := by omega
+    rw [if_neg h2, if_neg hm, ht, pow_add]
+
+/-- With `bar q · q = 1`, bar acts on `q` as the ring inverse and sends `q⁻¹` back to `q`. -/
+theorem bar_eq_inverse_and_bar_inverse {q : R} (hbarq : BarInvolution.bar q * q = 1) :
+    BarInvolution.bar q = Ring.inverse q ∧ BarInvolution.bar (Ring.inverse q) = q := by
+  have hu : IsUnit q := isUnit_of_mul_eq_one q _ (by rw [mul_comm]; exact hbarq)
+  have h1 : BarInvolution.bar q = Ring.inverse q := by
+    calc BarInvolution.bar q = BarInvolution.bar q * (q * Ring.inverse q) := by
+          rw [Ring.mul_inverse_cancel q hu, mul_one]
+      _ = Ring.inverse q := by rw [← mul_assoc, hbarq, one_mul]
+  refine ⟨h1, ?_⟩
+  rw [← h1]
+  exact BarInvolution.bar_involutive q
+
+/-- Integer-exponent framing phase $q^m$ ($m \in \mathbb{Z}$, through the ring inverse) is a pure
+    phase whenever `bar q · q = 1`. -/
+theorem purePhase_zpow {q : R} (hbarq : BarInvolution.bar q * q = 1) (m : ℤ) :
+    IsPurePhase (ringZpow q m) := by
+  have hinv : BarInvolution.bar (Ring.inverse q) * Ring.inverse q = 1 := by
+    rw [(bar_eq_inverse_and_bar_inverse hbarq).2, ← (bar_eq_inverse_and_bar_inverse hbarq).1,
+      mul_comm]
+    exact hbarq
+  unfold ringZpow
+  split_ifs
+  · exact QOU.StandardModel.ThetaQCDFraming.purePhase_qpow hbarq _
+  · exact QOU.StandardModel.ThetaQCDFraming.purePhase_qpow hinv _
+
+/-- CP-evenness criterion for signed writhe framing phases:
+    `IsCPEven (q ^ m) ↔ q ^ (2 * m) = 1`, over any commutative ring with `bar q · q = 1`. -/
+theorem cpEven_zpow_iff {q : R} (hbarq : BarInvolution.bar q * q = 1) (m : ℤ) :
+    IsCPEven (ringZpow q m) ↔ ringZpow q (2 * m) = 1 := by
+  have hpure : BarInvolution.bar (ringZpow q m) * ringZpow q m = 1 := purePhase_zpow hbarq m
+  unfold IsCPEven
+  rw [ringZpow_two_mul]
+  constructor
+  · intro h
+    rw [h] at hpure
+    exact hpure
+  · intro h
+    calc BarInvolution.bar (ringZpow q m)
+        = BarInvolution.bar (ringZpow q m) * (ringZpow q m * ringZpow q m) := by rw [h, mul_one]
+      _ = ringZpow q m := by rw [← mul_assoc, hpure, one_mul]
+
+/-- **Constructive discharge of `ColorSectorCPEven` on mirror-paired vacuum configurations**, over
+    any nontrivial commutative ring: for any braid word `w` (in particular `t29GluonBraidWord`,
+    realising $T(2,9) \oplus \overline{T(2,9)}$) the closed mirror-paired framing phase
+    $q^{w(\beta \oplus \overline{\beta})} = q^0 = 1$ satisfies the axioms of `ColorSectorCPEven`. -/
+noncomputable def colorSectorCPEvenOfMirrorPair (R : Type*) [CommRing R] [Nontrivial R] [BarInvolution R]
+    (q : R) (hbarq : BarInvolution.bar q * q = 1)
+    (w : List BraidCrossing) : ColorSectorCPEven R where
+  framingPhase := ringZpow q (writheWord (w ++ mirrorWord w))
+  framing_nonzero := by
+    rw [(writheWord_mirror_pair_eq_zero w).1, QOU.QInteger.ringZpow_zero]
+    exact one_ne_zero
+  framing_pure := purePhase_zpow hbarq _
+  framing_cp_even := by
+    show BarInvolution.bar _ = _
+    rw [(writheWord_mirror_pair_eq_zero w).1, QOU.QInteger.ringZpow_zero]
+    exact BarInvolution.bar_one
+
+theorem colorSectorCPEvenOfMirrorPair_eq_one (R : Type*) [CommRing R] [Nontrivial R]
+    [BarInvolution R] (q : R) (hbarq : BarInvolution.bar q * q = 1)
+    (w : List BraidCrossing) :
+    (colorSectorCPEvenOfMirrorPair R q hbarq w).framingPhase = 1 := by
+  change ringZpow q (writheWord (w ++ mirrorWord w)) = 1
+  rw [(writheWord_mirror_pair_eq_zero w).1, QOU.QInteger.ringZpow_zero]
+
+end CPEvenRing
+
+/-- **Strict exclusion of $\theta_{\mathrm{top}} = \pi$ at an ordered substrate $q > 0$, $q \ne 1$**,
+    over an ordered commutative ring with `bar q · q = 1`: `IsCPEven (q ^ m)` holds iff $m = 0$,
+    which forces $q^m = +1$ and rules out $q^m = -1$; a single unpaired $T(2,9)$ tube ($m = 9$) is
+    not CP-even. Signed powers through the ring inverse. -/
+theorem cpEven_zpow_iff_zero_and_ne_neg_one
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [BarInvolution K]
+    {q : K} (hq_pos : 0 < q) (hq_ne_one : q ≠ 1) (hbarq : BarInvolution.bar q * q = 1) (m : ℤ) :
+    (IsCPEven (ringZpow q m) ↔ m = 0) ∧
+    (IsCPEven (ringZpow q m) → ringZpow q m = 1 ∧ ringZpow q m ≠ -1) ∧
+    ¬ IsCPEven (ringZpow q (writheWord t29GluonBraidWord)) := by
+  have hu : IsUnit q := isUnit_of_mul_eq_one q _ (by rw [mul_comm]; exact hbarq)
+  have hqi : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hu
+  have hi_pos : 0 < Ring.inverse q := inverse_pos_of_pos hq_pos hu
+  have hi_ne_one : Ring.inverse q ≠ 1 := by
+    intro h; apply hq_ne_one; rw [h, mul_one] at hqi; exact hqi
+  have hpow_ne : ∀ {x : K}, 0 < x → x ≠ 1 → ∀ {n : ℕ}, n ≠ 0 → x ^ n ≠ 1 := by
+    intro x hx0 hx1 n hn h
+    rcases lt_or_gt_of_ne hx1 with hlt | hgt
+    · exact absurd h (ne_of_lt (pow_lt_one₀ hx0.le hlt hn))
+    · exact absurd h (ne_of_gt (one_lt_pow₀ hgt hn))
+  have hzpow_eq_one_iff : ∀ k : ℤ, ringZpow q k = 1 ↔ k = 0 := by
+    intro k
+    constructor
+    · intro hk
+      unfold ringZpow at hk
+      split_ifs at hk with h0
+      · by_contra hne
+        exact hpow_ne hq_pos hq_ne_one (n := k.toNat) (by omega) hk
+      · exact absurd hk (hpow_ne hi_pos hi_ne_one (n := (-k).toNat) (by omega))
+    · rintro rfl
+      exact QOU.QInteger.ringZpow_zero q
+  have hiff : IsCPEven (ringZpow q m) ↔ m = 0 := by
+    rw [cpEven_zpow_iff hbarq m, hzpow_eq_one_iff (2 * m)]
+    omega
+  refine ⟨hiff, ?_, ?_⟩
+  · intro hcp
+    have hm0 : m = 0 := hiff.mp hcp
+    subst hm0
+    rw [QOU.QInteger.ringZpow_zero]
+    refine ⟨rfl, ?_⟩
+    intro h
+    have : (0 : K) < 1 := one_pos
+    linarith
+  · rw [substrate_and_gluon_writhe_identities.2.2.1, cpEven_zpow_iff hbarq 9,
+      hzpow_eq_one_iff (2 * 9)]
+    omega
 
 /-- **The Markov step at $q = 2$, without fractions**: $21\,z_3(2) = 32$ over any commutative ring
     in which $2$ and $21$ are units (the former field statement read $z_3(2) = 32/21$). -/

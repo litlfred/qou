@@ -243,8 +243,12 @@ def _aggregate_via_direct_rust(
     over the supplied partitions."""
     n_strands, word = _word_for_braid_word_3a(Z, N)
     total = mpmath.mpf(0)
-    for shape in shapes:
-        laurent = ph.chi_q_via_gp(list(shape), n_strands, list(word))
+    # One Geck–Pfeiffer reduction for all shapes (bean qou-mtx9); the
+    # Laurents equal the per-shape chi_q_via_gp ones exactly, and the sum
+    # runs in the same order, so `total` is bit-identical.
+    laurents = ph.chi_lambdas_via_gp([list(s) for s in shapes],
+                                     n_strands, list(word)) if shapes else []
+    for laurent in laurents:
         for (d_key, c_str) in laurent:
             total = total + mpmath.mpf(int(c_str)) * (sqrt_q ** int(d_key))
     return total, len(shapes)

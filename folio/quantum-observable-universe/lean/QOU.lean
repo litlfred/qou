@@ -245,6 +245,7 @@ import QOU.Core.BondLengthSumTail
 import QOU.Core.LagrangeSpectralWeight
 import QOU.Core.WeightedBorelCoeff
 import QOU.Core.QPochhammerThetaTerm
+import QOU.Core.QThetaPairing
 import QOU.Core.BalancedThetaRecentring
 import QOU.Core.CrossingDiscriminant
 import QOU.Core.QHankelPochhammer
@@ -2968,6 +2969,7 @@ import QOU.MassTheory.MTower.ChainChartRecursion
 import QOU.MassTheory.MTower.ChainChartFactorisation
 import QOU.MassTheory.MTower.FilteredLocality
 import QOU.MassTheory.MTower.CableCut
+import QOU.MassTheory.MTower.CableSymmetriser
 import QOU.MassTheory.MTower.LocalityRenewal
 import QOU.MassTheory.MTower.RenewalTail
 import QOU.MassTheory.MTower.TruncationRenewal

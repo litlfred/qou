@@ -282,6 +282,14 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                 "class SitePackedCharge",
                                 "conditional on SitePackedCharge (site-packed charge, d = (3/2) lambda_pi, range lambda_pi/2; "
                                 "no instance); pair count Z(Z-1) proved, spacing and placement assumed"),
+    # 2026-12-07 owner card ("Record + one-density column", 02:12Z): Coulomb, shell term and Pauli ladder
+    # all read one density (FCC core folded with the strand-pair Yukawa); comparison column, production
+    # unchanged. Issue #12686; audit docs/audits/2026-12-07-one-density-three-radii.md.
+    "binding_one_density": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/OneDensityThreeReadings.lean",
+                            "class OneDensity",
+                            "conditional on OneDensity (one density per nucleus: FCC core c_fcc folded with the Yukawa range "
+                            "lambda_pi/2, read by Coulomb, shell term and ladder; no instance) and on the production strong part; "
+                            "units scaling proved, density assumed"),
     "mirror_coulomb_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
                                   "zero-parameter Thomson electrostatic ground-state minimization on Lambda_FCC with Watson Green's function "
                                   "& q_0^{-2} annular blob across A=3..39; conditional on WatsonFccThomsonBlobCoulombClass"),
@@ -449,6 +457,7 @@ CONJECTURES: dict[str, list[str]] = {
     "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "coulomb_3h_3he_fcc_poisson": ["conj:fcc-discrete-poisson-coulomb"],
     "mirror_coulomb_site_sum": ["conj:site-packed-charge"],
+    "binding_one_density": ["conj:one-nuclear-density", "conj:site-packed-charge"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
