@@ -11,8 +11,25 @@ export default definition({
     "boundary",
     "q-anomaly",
   ],
-  lean: { ref: "qou:QOU.Information.boundaryPressure",
+  lean: { ref: "qou:QOU.Information.QuantumPressureWellFormed.partitionZ",
     validation: "not_checked",
   },
-  uses: ["def:quantum-temperature"],
+  uses: ["def:quantum-temperature", "thm:jones-markov-trace", "def:categorical-action", "def:quantum-volume"],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-07",
+      body:
+        "Restated to be well formed (owner 2026-12-07, structural-gap thread): the trace is " +
+        "now applied to algebra elements (tr_M of the summed Boltzmann elements), Conf_N(U), " +
+        "the divided-power exponential and the volume derivative are defined. Ring level: " +
+        "`QOU/Information/QuantumPressureWellFormed.lean` (`tracedFugacity_eq_sum`, " +
+        "`partitionSum_traced`, `factorial_mul_partitionZ`, `partitionZ_scaling`), reusing " +
+        "`QOU.Information.IdealGasSiteCounting`. Archimedean: `freeEnergy_eq`, `pV_eq_NT` in " +
+        "`QOU/Transcendental/Information/IdealGasFreeEnergy.lean`. The boundary term of " +
+        "`rem:quantum-pressure-remark` (Lean `QOU.Information.boundaryPressure`) is still a " +
+        "parameterised formula: the pairing integral is not constructed. Previous text kept " +
+        "in git history.",
+    },
+  ],
 });
