@@ -38,7 +38,12 @@ class MetallicCharacterContext where
     IsMetallic a ↔
       (OuterShellIncomplete a ∧ LowOuterCrossingEnergy a ∧ HasOpenSite a)
 
-/-- **Metallic character iff 3 conditions** ([`prop:metallic-character-knot`]). -/
+/-- **Metallic character iff 3 conditions** ([`prop:metallic-character-knot`]).
+
+    Not derived here: this returns the class field
+    `MetallicCharacterContext.claim_metallic_iff` as it is, so the content
+    is carried by that hypothesis. A derivation is pending (§3b
+    placeholder). -/
 -- Ref: [leitner2026] quantum-observable-universe/archimedean-universe/metallic-character-knot.md
 theorem metallic_character_knot
     [ctx : MetallicCharacterContext] (a : ctx.Atom) :

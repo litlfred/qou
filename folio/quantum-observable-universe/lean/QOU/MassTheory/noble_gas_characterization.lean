@@ -55,7 +55,11 @@ class AtomLike where
     coincides exactly with the topological full-of-curls decomposition
     of its electron cloud.  Both directions of the iff are recorded
     as a single statement; concretising either side to explicit
-    Hopf-link enumeration is downstream work. -/
+    Hopf-link enumeration is downstream work.
+
+    Not derived here: this returns the class field
+    `AtomLike.claim_noble_iff_curls` as it is, so the content is carried
+    by that hypothesis. A derivation is pending (§3b placeholder). -/
 -- Ref: [leitner2026] quantum-observable-universe/archimedean-universe/noble-gas-characterization.md
 theorem noble_gas_characterization [a : AtomLike] (h_stable : a.stable) :
     a.IsNobleGas ↔ a.IsFullOfCurls :=

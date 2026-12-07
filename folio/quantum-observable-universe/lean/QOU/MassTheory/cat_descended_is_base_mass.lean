@@ -98,7 +98,11 @@ theorem descended_trace_is_base_trace [ctx : CatDescendedInputs] :
     Same shape as `descended_trace_is_base_trace` above: the class docstrings
     this field "Open input 2", so the accessor is the legitimate idiom and the
     obligation sits with the instantiator. `#print axioms` reports no
-    `sorryAx`. -/
+    `sorryAx`.
+
+    Not derived here: this returns the class field
+    `CatDescendedInputs.base_norm` as it is, so the content is carried by
+    that hypothesis. A derivation is pending (§3b placeholder). -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-endomorphism/topological-mass-cat-descended.md
 theorem base_mass_is_norm_of_base_trace [ctx : CatDescendedInputs] :
     mnorm baseTrace = baseMass :=

@@ -86,7 +86,15 @@ class DiscreteVortexSpectrumContext where
     selection rule `|j − j'| = 1` with energy `ΔE = E_{j'} − E_j`, and
     (4) the classical limit `q → 1`, `[k]_q → k`. All four md bullets are
     bundled here so the `lean.ref` target states the complete proposition,
-    not just the eigenvalue spectrum. -/
+    not just the eigenvalue spectrum.
+
+    Not derived here: this returns the class fields
+    `DiscreteVortexSpectrumContext.spectrum`,
+    `DiscreteVortexSpectrumContext.energy_level`,
+    `DiscreteVortexSpectrumContext.ladder_transition` and
+    `DiscreteVortexSpectrumContext.classical_limit` as they are, so the
+    content is carried by that hypothesis. A derivation is pending (§3b
+    placeholder). -/
 -- Ref: [leitner2026] prop:discrete-vortex-spectrum
 def discrete_vortex_spectrum [ctx : DiscreteVortexSpectrumContext] :
     (∀ k, ctx.lam k = (ctx.qInt k) ^ 2 * ctx.hbar / ctx.Lq ^ 2) ∧
