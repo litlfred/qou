@@ -2475,6 +2475,7 @@ import QOU.StandardModel.BraidChiralityBlindToHyperchargeSign
 import QOU.StandardModel.HyperchargeWittClass
 import QOU.StandardModel.HyperchargeZ16Count
 import QOU.StandardModel.AnomalyInvertibleClassLeptonNumber
+import QOU.MassTheory.AnnularLabelStrandCount
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
 import QOU.StandardModel.CharacterCompletenessTable
 import QOU.StandardModel.Sl5BrokenRoots

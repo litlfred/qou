@@ -31,7 +31,7 @@ of `sm-open-problems` still describes the retired odd-winding route (N39).
 | García-Etxebarria–Montero, JHEP 08 (2019) 003, arXiv:1808.00009 | `Ω₅^{Spin-ℤ/4} = ℤ/16`; `X = 5(B − L) − 4Y` | cited in corpus |
 | J. Wang, arXiv:2006.16996, eqs. (4.31)–(4.36) | `N_gen · (1 − n_νR) + hidden ≡ 0 (mod 16)` | no |
 | Davighi–Gripaios–Lohitsiri, JHEP 07 (2020) 232, arXiv:1910.11277 | Global anomalies of the SM gauge-group variants (ℤ_q quotients) and extensions; anomaly interplay | no |
-| Dobrescu–Poppitz, PRL 87 (2001) 031801, hep-ph/0102010 | In 6D, global `SU(2)` anomaly forces `N_gen ≡ 0 (mod 3)` | no |
+| Dobrescu–Poppitz, PRL 87 (2001) 031801 (journal data unchecked), hep-ph/0102010 | In 6D, global `SU(2)` anomaly forces `N_gen ≡ 0 (mod 3)` | no |
 | J. Wang, arXiv:2312.14928 (preprint) | `c₋ = 8 N_f`; framing anomaly `c₋ ≡ 0 (mod 24)` gives `N_f ∈ 3ℤ`. Author flags internal inconsistencies | no |
 | J. Wang, arXiv:2502.21319; Wan–Wang–Yau, arXiv:2605.26202 (2026) | `ℤ_{2N_f, B+L}` anomaly in `Ω₅^{Spin×ℤ₃} = ℤ/9`; SM index `3 ∈ ℤ/9`; `N_c = N_f = 3` unique minimal under stated assumptions; mod-3 Pontryagin identity | no |
 | Kobayashi–Maskawa, PTP 49 (1973) 652 | `(N − 1)(N − 2)/2` physical phases | no |
@@ -74,3 +74,11 @@ theorem, not a scored test, and is labelled so.
 * Refresh the stale generation row of `sm-open-problems` (still the retired odd-winding route).
 * Which label tells the lepton from the boson in T(2,4)/T(2,6): annular class / strand count (N31),
   colour / strand slot (N30), or restrict the boson triplet's scope.
+
+## 5. Owner answer and edits (2026-12-07)
+
+Owner, verbatim (01:43Z): *"Fix issues and resolving anomalies"*, read as options A and C of the card (`/mnt/project-files/anomaly-forcing-2026-12-07/card.json`). A: the generation row of `sm-open-problems` is rewritten to the even-ladder Conditional plus the mod-16 result. C: remark on the strand-count label. D (colour probe) runs as a backup.
+
+### Replaced generation row, verbatim (kept here: a row is not a file, so it cannot go to fsh-guts on its own)
+
+| Three-generation structure (why three copies of each fermion?) | **open**, with an adjacent proved divisibility lemma. The genus bound $g(T_{2,n}) = (n-1)/2 \leq 4$ admits odd windings $n \in \{3,5,7,9\}$, and the continuant divisibility $b_a \mid b_n \iff a \mid n$ singles out $9 = 3\cdot3$ as the unique harmonic ($b_9 = b_3\,(h^6+6h^4+9h^2+1)$), leaving $\{3,5,7\}$. **This does not derive the number three.** Within $\{3,5,7,9\}$ the divisibility criterion selects exactly the composite, and compositeness carries no generation content — any criterion removing one of four candidates leaves three. The framework's other filter gives a different count: $S_5$-equivariance admits only $\{3,5\}$, since $S_5$ has no element of order $7$ or $9$, and it classes the tau together with the $n = 9$ ghost as symmetry-broken ([symmetry-preserving leptons](#rem:symmetry-preserving-leptons), [$S_5$-equivariant torus knots](#prop:s5-equivariant-torus-knots)). Nothing but harmonicity separates the observed tau from the unobserved ghost. Also open (scope-(a)): the physical bridge "normal-form-independent winding $\Rightarrow$ generation" and the $\mathrm{net}\to$ mass map | [neutrino-sector section](#prose:sm-params-neutrino); [generation exclusion](../knots-particles-confinement/lepton-meson-torus-knot-dictionary.md) |
