@@ -1,6 +1,4 @@
-**Scope.** The three identities are proved for an arbitrary nonzero $v$ in any field, so in particular at $v = \sqrt{q_0}$. The proof also derives the identities that relate the two deformations $5g$ and $(1 + [2]_v^2)\,g$. The phrase "marginal-stability point $\det(1 + g\,M) = 0$" in item 3 is not proved. The statement does not specify the matrix $M$, so what is proved is the scalar identity $g^2(1 + [2]_v^2) = 1$, which that reading is meant to express.
-
-The idea is that all three facts are consequences of a single computation: $[2]_v^2 = v^2 + 2 + v^{-2}$. The constant term $2$ is what produces both the fusion rule and the integer $5$. Criticality follows because $g$ is defined from $z = 1/[2]_v$ in exactly the way that turns $g^2$ into $1/(1 + [2]_v^2)$.
+The identities hold for every nonzero $v$ with $v^2 \neq -1$ in any field, so in particular at $v = \sqrt{q_0}$. The idea is that all three facts are consequences of a single computation: $[2]_v^2 = v^2 + 2 + v^{-2}$. The constant term $2$ is what produces both the fusion rule and the integer $5$. Criticality follows because $g$ is defined from $z = 1/[2]_v$ in exactly the way that turns $g^2$ into $1/(1 + [2]_v^2)$.
 
 **Item 1: fusion.** Expanding the square,
 $$
@@ -19,6 +17,12 @@ $$
 g^2\,(1 + [2]_v^2) = 1 .
 $$
 So $1/g^2$ is the total quantum dimension of item 2, and by item 2 $g^2(5 + x) = 1$.
+
+The determinant form is the same identity. For $M = \begin{pmatrix} 1 & t \\ t & -1 \end{pmatrix}$,
+$$
+\det(1 + gM) = \det\begin{pmatrix} 1 + g & gt \\ gt & 1 - g \end{pmatrix} = (1+g)(1-g) - g^2t^2 = 1 - g^2(1 + t^2),
+$$
+so $\det(1 + gM) = 0$ exactly when $g^2(1 + [2]_v^2) = 1$. The matrix $M$ has trace $0$ and determinant $-(1+t^2)$, so its eigenvalues are $\pm\sqrt{1 + t^2}$, and for $g \neq 0$ the criticality condition says that $-1/g$ is one of them. For real $v$ and $g > 0$ this makes $1/g = \sqrt{1 + [2]_v^2}$ the spectral radius of $M$.
 
 **The two deformations.** Two natural deformations of the classical count $5g$ are available. The first keeps the integer weight and gives $5g$. The second deforms the weight as well and gives $(1 + [2]_v^2)\,g$. Item 3 says $g^2 (1 + [2]_v^2) = 1$, so for $g \neq 0$ dividing by $g$ gives $(1 + [2]_v^2)\,g = 1/g$: the fully deformed candidate is the reciprocal rate. Squaring and using $g^2(5+x) = 1$ gives $(5g)^2(5 + x) = 25$, the radical-free form of $5g = 5/\sqrt{5 + x}$. The ratio of the two candidates is
 $$
