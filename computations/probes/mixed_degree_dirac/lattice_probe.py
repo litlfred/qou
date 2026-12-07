@@ -1,7 +1,9 @@
-"""P3/P4 lattice part of PREREGISTRATION.md. mpmath only (no float64), dps 30. Scope (a). Python: python3 lattice_probe.py
+"""P3/P4 lattice part of PREREGISTRATION.md. mpmath only (no float64), central compute precision. Scope (a). Python: python3 lattice_probe.py
 Band: FCC six pair-directions psi in {phi_i +- phi_j}; eps = sum sin^2 psi + (r sum (1-cos psi))^2 (D^dagger D), r>0; baseline = sum 2(1-cos psi)."""
-import mpmath as mp, json, sys
-mp.mp.dps = 30
+import mpmath as mp, json, sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "tools", "qou-substrate", "python"))
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
 M = int(sys.argv[1]) if len(sys.argv) > 1 else 48
 q0 = mp.mpf("1.1099785827513808")  # proton pin (committed constants value; display of the anchor only)
 h = q0 - 1 / q0
