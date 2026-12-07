@@ -172,7 +172,7 @@ end
 
 /-! ## §3b-cond conditional-class hypothesis
 
-This proposition is conditional on the conjecture [`conj:borromean-quark`]
+This proposition is conditional on the Borromean quark model [`def:borromean-quark`]
 (see `folio/quantum-observable-universe/observations/borromean-quark.lean`
 for the canonical `class BorromeanQuark` declaration).  The class below
 axiomatises **this file's** conjectural input — the SO(3)-irreducible
@@ -200,7 +200,7 @@ namespace QOU.OrbitalSpaceNormalBundle.ConditionalAudit
       over the admitted modes `ℓ = 0, …, n-1` of the SO(3)-irrep dimensions
       `2ℓ+1`.  This is the Borromean-anchor / SO(3) claim, not the
       conclusion `n²` (which is *derived* below). -/
--- Ref: [leitner2026] Ch. 6, §3 — "The critical step", conj:borromean-quark
+-- Ref: [leitner2026] Ch. 6, §3 — "The critical step", def:borromean-quark
 class BorromeanQuark where
   /-- The dimension of the orbital space at shell `n`. -/
   orbitalDim : ℕ → ℕ
@@ -219,7 +219,7 @@ class BorromeanQuark where
     Derived from the class field `so3_decomposition` (the conjectural
     input) and the unconditional arithmetic identity `orbital_space_dim`
     proved above — a genuine equation, not `True`. -/
--- Ref: [leitner2026] Ch. 6, §3, conj:orbital-space-normal-bundle, conj:borromean-quark
+-- Ref: [leitner2026] Ch. 6, §3, conj:orbital-space-normal-bundle, def:borromean-quark
 theorem orbital_space_normal_bundle_conditional [inst : BorromeanQuark]
     (n : ℕ) : inst.orbitalDim n = n ^ 2 := by
   rw [inst.so3_decomposition, QOU.orbital_space_dim]

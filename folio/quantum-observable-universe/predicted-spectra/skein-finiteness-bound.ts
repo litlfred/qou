@@ -16,7 +16,7 @@ export default proposition({
     "drip-line",
     "nuclear-chart",
   ],
-  lean: { ref: "qou:QOU.Archimedean.q_factorial_exceeds_iff",
+  lean: { ref: "qou:QOU.Archimedean.skein_finiteness_bound",
     validation: "not_checked",
   },
   uses: ["prop:shell-closure-normal-form"],

@@ -25,7 +25,7 @@ export default proposition({
     "electron",
     "recurrence",
   ],
-  lean: { ref: "qou:QOU.Archimedean.ShellEigenvaluesRing.shellVolumeD_closed",
+  lean: { ref: "qou:QOU.Archimedean.shell_structure_eigenvalues",
     validation: "not_checked",
   },
   uses: [
@@ -33,6 +33,6 @@ export default proposition({
     // but absent here and unreachable in the uses[] graph at any depth
     // until 2026-08-30 — the dependency was recorded in prose only
     // (bean `qou-s3zd`). Not transitively reachable, so not redundant.
-    "conj:borromean-quark","def:transfer-matrix-operator"
+    "def:borromean-quark","def:transfer-matrix-operator"
   ],
 });

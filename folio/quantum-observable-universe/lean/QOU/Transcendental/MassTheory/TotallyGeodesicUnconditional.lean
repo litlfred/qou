@@ -1,5 +1,4 @@
-import QOU.Transcendental.MassTheory.TotallyGeodesicFaces
-import QOU.Transcendental.MassTheory.HyperbolicGeodesicUniqueness
+import QOU.Transcendental.MassTheory.TotallyGeodesicUnconditional.VerticalPlaneIsTotallyGeodesicUncond
 
 /-!
 # T2 — the totally-geodesic classification, made UNCONDITIONAL (zero citation).
@@ -31,29 +30,14 @@ unconditional theorems shows only `[propext, Classical.choice, Quot.sound]`: no
 
 -- Ref: [leitner2026] beans qou-npxs (wall milestone), qou-0a0z (WALL-2),
 --   qou-xidi (WALL-4), qou-r111 (HypMinimizerUnique closure)
+
+The earlier steps of this file are a chain of modules under `TotallyGeodesicUnconditional/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 hemisphere_isTotallyGeodesic_uncond
 -/
 
 namespace QOU.Archimedean
-
-/-- **The T2 geodesic-uniqueness conjecture, promoted to a global instance.**
-
-`HypMinimizerUnique` is no longer open: `hypMinimizerUnique_derived` is a genuine,
-machine-verified derivation from WALL-2 + WALL-4. Registering it as an `instance`
-makes every `[HypMinimizerUnique]`-conditional theorem in the corpus
-unconditional. It is a `Prop` class (proof-irrelevant), so this introduces no
-diamond. -/
-instance instHypMinimizerUnique : HypMinimizerUnique := hypMinimizerUnique_derived
-
-/-- **The corpus vertical plane is totally geodesic — UNCONDITIONALLY.**
-
-The exact vertical faces the ideal tetrahedron intersects (`verticalPlaneE n d`,
-any unit base normal `n`, any offset `d`) are totally geodesic, with no remaining
-hypothesis: the `[HypMinimizerUnique]` of `verticalPlane_isTotallyGeodesic` is now
-discharged by `instHypMinimizerUnique`. -/
-theorem verticalPlane_isTotallyGeodesic_uncond {n : ℝ × ℝ}
-    (hn : n.1 ^ 2 + n.2 ^ 2 = 1) (d : ℝ) :
-    IsTotallyGeodesic (verticalPlaneE n d) :=
-  verticalPlane_isTotallyGeodesic hn d
 
 /-- **The corpus hemisphere is totally geodesic — UNCONDITIONALLY.**
 

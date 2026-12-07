@@ -138,7 +138,7 @@ end QOU.Archimedean
 /-! ## §3b-cond conditional-class hypothesis
 
 The shell-structure proposition is conditional on
-[`conj:borromean-quark`](../observations/borromean-quark.md): the
+[`def:borromean-quark`](../observations/borromean-quark.md): the
 ground-state energy scale `E₀` is supplied by the electron-proton
 crossing energy at the substrate parameter, which is the Borromean-quark
 mass calibration. We axiomatise that single conjectural input as a
@@ -156,7 +156,7 @@ open QOU.Archimedean
     ground-state energy scale `E₀ q` and the shell-energy law
     `Eₙ(q) = E₀(q) · V̂(n, q)` at every `q`, where `V̂` is the
     Markov-traced shell volume `shellVolume`. -/
--- Ref: [leitner2026] Ch. 6 §3, conj:borromean-quark
+-- Ref: [leitner2026] Ch. 6 §3, def:borromean-quark
 class BorromeanQuark where
   /-- The ground-state energy scale, a function of `q`. -/
   E0 : ℝ → ℝ
@@ -174,7 +174,7 @@ class BorromeanQuark where
 
     Derived from `energy_law` (the class field) and the unconditional
     `chebyshev_recurrence` — a real equation, not `True`. -/
--- Ref: [leitner2026] §6/shell-structure-eigenvalues, conj:borromean-quark
+-- Ref: [leitner2026] §6/shell-structure-eigenvalues, def:borromean-quark
 theorem shell_eigenvalues_conditional [inst : BorromeanQuark]
     (q : ℝ) (n : ℕ) :
     inst.shellEnergy q (n + 2) =
