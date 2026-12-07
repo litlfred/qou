@@ -200,6 +200,23 @@ all-pairs default sets to zero. Reaching the target with a weight κ on the non-
 Q₁₃ would need |1 − κ| = 2.54, which matches no quantum integer at q_μ ([2] = 2.02, [3] = 3.04).
 Computed after seeing the target, so not a test.
 
+### Quantum dimensions for the assembly integers (owner, 22:04Z; preregistered: `PREREGISTRATION-assembly-qdims.md`; output `probe-assembly-qdims.out.txt`)
+
+The assembly m_p = 2·(m_μF_Bor − 6m_e) uses two classical counts, 2 = dim V_{(2,1)} and
+6 = |𝔖₃|. Lifting them to quantum dimensions, with the pin re-solved for q:
+
+| d | e | muon residual |
+|---|---|---|
+| 2 | 6 (production) | +2.112 × 10⁻⁷ |
+| 2 | [3]_q! | +1.139 × 10⁻⁴ (540×) |
+| [2]_q | 6 | −4.717 × 10⁻³ |
+| [2]_q | [3]_q! | −4.602 × 10⁻³ |
+
+A2 holds (no lift passes). A1 fails in part: the e-lift alone moves the residual by 1.1 × 10⁻⁴,
+not more than 10⁻³, because [3]_q! enters only beside the large 2·m_μF_Bor term. Both lifts are
+first order in h², so neither reaches the 10⁻⁷ scale; the integers stay integers here, as the
+audit's rule for ranks would have it.
+
 ## Evaluator note
 
 A first confirmatory run used `mpmath.nsum`; it returned wrong values for these slowly
