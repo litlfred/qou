@@ -24,7 +24,7 @@
     "ilp",
     "phase-boundary"
   ],
-  "leanRef": "qou:BraidKnotOctonion.UnstableAtom.decay_channel",
+  "leanRef": "qou:QOU.BraidKnot.UnstableAtom.decay_channel",
   "text": "unstable-atom-decay-channel.md",
   "leanSource": "unstable-atom-decay-channel.lean",
   "provenance": "authored"

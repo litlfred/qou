@@ -28,7 +28,7 @@
     "jacobi-triple-product",
     "rothe-identity"
   ],
-  "leanRef": "qou:MathlibExt.JacobiTripleProduct.formal_jacobi_triple_product_symmetric",
+  "leanRef": "qou:QOU.MassTheory.Backing.MtowerJacobiTripleProductRothe.mtower_jacobi_triple_product_rothe",
   "text": "mtower-jacobi-triple-product-rothe.md",
   "provenance": "authored"
 }

@@ -322,7 +322,27 @@
         "reviewed_sha": "e6d36f212c78a12543a1351d1db4ce025309166b",
         "evidence": "Final line is a cross-reference closer (\"used in that form in the block that follows\") - false-positive class."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f90f5589bc38",
+          "ts": "fe8804b9fdc3",
+          "lean": "9e9c643a6e67",
+          "lean_statement": "237e73971f9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:17:27.175Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "BlochWigner_lob_ofReal: for every real x, BlochWigner_lob x = Lob(arg x) + Lob(arg 1/(1-x)) + Lob(arg (1-1/x)) = 0, with Lob t = Cl_2(2t)/2 and Cl_2 the Clausen tsum; no hypothesis on x, junk values at 0,1 handled. This is D in the Lobachevsky form the proof uses; its identification with the analytic Bloch-Wigner function is cited."
+      }
     ]
   },
-  "updated_at": "2026-08-22T05:01:00.253Z"
+  "updated_at": "2026-12-07T19:17:27.175Z"
 }
