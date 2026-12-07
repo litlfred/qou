@@ -1109,6 +1109,22 @@
         "reviewed_at": "2026-12-07T14:20:03.000Z",
         "reviewed_sha": "09bc07f45f6f7538dc846f8ad53d0669b14fd9e5",
         "notes": "The Frobenius non-sequitur is gone: the proof argues by Schur from simplicity of Ad(A) as the spin-1 comodule of O_q(SU(2)) (q not a root of unity) and explains with the M_2/trace example why the form cannot do it. The proof says it is conditional on that identification (via the conditional su2-emergence theorem) and that Lean's HasCategoricalIrreducibility mono hypothesis fails in Rep SU(2). Lemma statement 'for any QOU' is broader than what is proved: owner item."
+      },
+      {
+        "field_hash": {
+          "md": "cc995a26adf8",
+          "ts": "e76183d62031",
+          "lean": "ce90bbe5cb12"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:22:56.000Z",
+        "reviewed_sha": "6809966d8146f693f0ffc1e025b7abf39f32cbf9",
+        "notes": "The Frobenius non-sequitur is gone: the proof argues by Schur from simplicity of Ad(A) as the spin-1 comodule of O_q(SU(2)) (q not a root of unity) and explains with the M_2/trace example why the form cannot do it. The proof says it is conditional on that identification (via the conditional su2-emergence theorem) and that Lean's HasCategoricalIrreducibility mono hypothesis fails in Rep SU(2). Lemma statement 'for any QOU' is broader than what is proved: owner item."
       }
     ],
     "da-lean-narrative-divergence": [
