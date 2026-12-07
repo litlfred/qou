@@ -355,6 +355,24 @@ theorem tf_angle_not_rational {t o : ℕ} (hto : t ≠ o) {N : ℕ} (hN : 0 < N)
       ((Continuous.div (by fun_prop) (by fun_prop) (fun t => by positivity)).continuousWithinAt)
     push_cast; omega
 
+/-- **A Markov power with irrational exponent is no trace value**: for irrational `r`,
+`z_D^r` is a rational function of `q^(1/N)` for no `N ≥ 1`. With `r = √2` this applies to the
+alternative bulk share `BulkShareIsMarkovPowerSqrtTwo` (`QOU/Core/BulkShareUnknownMechanism.lean`). -/
+theorem markovPower_not_rational {r : ℝ} (hr : Irrational r) {N : ℕ} (hN : 0 < N) :
+    ¬ ∃ P Q : ℝ[X], Q ≠ 0 ∧ ∀ s : ℝ, 0 < s → zD (s ^ N) ^ r * Q.eval s = P.eval s := by
+  rintro ⟨P, Q, hQ, hPQ⟩
+  have h := no_rational_share (N := N) (α := 0) (β := ((3 * N : ℕ) : ℤ)) (φ := r)
+    (by push_cast; omega) hr (A := fun _ => 1) (gA := fun _ => 1) (B := zD)
+    (gB := fun t => 1 / ((t ^ N) ^ 2 + 1)) (fun _ _ => by simp) (fun s hs => zD_factor N hs)
+    (fun _ _ => one_pos) (fun s _ => by positivity) one_pos (by positivity)
+    continuousWithinAt_const (cont_inv N)
+  exact h ⟨P, Q, hQ, fun s hs => by simpa using hPQ s hs⟩
+
+theorem markovPower_sqrtTwo_not_rational {N : ℕ} (hN : 0 < N) :
+    ¬ ∃ P Q : ℝ[X], Q ≠ 0 ∧ ∀ s : ℝ, 0 < s →
+      zD (s ^ N) ^ Real.sqrt 2 * Q.eval s = P.eval s :=
+  markovPower_not_rational irrational_sqrt_two hN
+
 end NoGo
 
 end QOU.Nuclear.EdgeShareGluing
