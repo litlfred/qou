@@ -312,3 +312,6 @@ Five producers now make one `chi_lambdas_via_gp` call per word (⁴He lossless c
 
 ## 2026-12-07 — follow-up: catalogue atom cells were on the pre-ruling word (issue #12735, PR #12740)
 `derived-chi-catalogue.witness.json` atom cells were on the grouped word; consumer_q0 failed vs Rust on main. PR #12740 re-derives D/T/³He/⁴He (148 cells) on the canonical word and adds a guard. **Open:** ⁵Li (n = 15, 176 cells) still on the old word — one batched GP reduction on the canonical ⁵Li word had not finished after 10 min (4 cores). Needs an engine that returns exact q-Laurents without the GP cliff, or a longer run.
+
+## 2026-12-07 06:25Z — ⁵Li exact recompute in progress
+One batched `chi_lambdas_via_gp` on the canonical ⁵Li word (n = 15, 176 shapes), single core, running since ~04:00Z (>2.5 h, not finished; no progress signal). Output will land at /tmp/li5_laurents.json in the "Batch the chi computations" thread's container; branch `claude/catalogue-li5-1796616835` holds the builder change (skip atoms already canonical). Decision card in the thread offers: keep running here / run on the owner's computer / leave ⁵Li refused.
