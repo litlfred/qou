@@ -14,14 +14,15 @@ statement `QOU.Information.geometry_of_incompleteness` the unprovability is
 taken as a hypothesis, $\neg\,\mathrm{formallyProvable}$; it is not derived from
 the aether there.
 
-*Physical witness.* For the boundary family, extracting the datum requires
-reading the full skein resolution tree, which has $3^{3n}$ leaves. A device of
-bandwidth $B$ reads at most a polynomial number of bits per step by
-[the bandwidth bound](#prop:p-bandwidth-bound), so its step count is at least
-$3^{3n}$ divided by a polynomial, which grows faster than every polynomial. The
-datum is therefore physically inaccessible. This leg is proved in Lean
-(`qou_physical_intractability_unconditional`, using `superPoly_two_pow`). It
-bounds the naive reading of the whole tree, not every possible algorithm.
+*Physical witness.* For the boundary family, the direct way to extract the
+datum reads the full skein resolution tree, which has $3^{3n}$ leaves. A device
+whose [information bandwidth](#def:information-bandwidth) is a fixed $B$ bits
+per step, and which reads every leaf, needs at least $3^{3n}/B$ steps, and this
+grows faster than every polynomial in $n$. The datum is therefore physically
+inaccessible to such a device. Lean proves this leg
+(`qou_physical_intractability_unconditional`, using `superPoly_two_pow`) with
+both conditions on the device as hypotheses, so it bounds the reading of the
+whole tree, not every possible algorithm.
 
 *Conclusion.* Each witness is an inaccessible degree-$0$ datum, so the horizon
 $V(\mathfrak h)$ contains a point and the degree-$0$ sections vanish there,

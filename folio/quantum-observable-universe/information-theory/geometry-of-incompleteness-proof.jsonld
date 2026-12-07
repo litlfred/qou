@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness",
     "papers/quantum-observable-universe/blocks/def-computational-boundary",
-    "papers/quantum-observable-universe/blocks/prop-p-bandwidth-bound"
+    "papers/quantum-observable-universe/blocks/def-information-bandwidth"
   ],
   "text": "geometry-of-incompleteness-proof.md",
   "provenance": "authored"
