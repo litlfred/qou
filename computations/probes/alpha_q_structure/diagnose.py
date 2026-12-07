@@ -2,7 +2,7 @@
 """Where the alpha-decay Q error of the production binding comes from (scope a, diagnostic only).
 
 Nothing is fitted and nothing is wired. AME2020 (library/ame-2020) is the comparison side only.
-mpmath throughout (30 dps); medians are taken on mpf values.
+mpmath throughout (repo compute dps); medians are taken on mpf values.
 
 Frame (exact, atomic masses, B = Z*D_H + N*D_n - D):
     Q_alpha(Z, N) = B(Z-2, N-2) + B(2, 2) - B(Z, N)
@@ -35,7 +35,9 @@ for p in (ROOT / "computations", ROOT / "computations/probes/coulomb_lattice_str
 import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 30
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()
 mpf = mp.mpf
 
 
