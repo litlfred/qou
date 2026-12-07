@@ -46,6 +46,7 @@ export default proposition({
     requires: ["sympy"],
   },
   uses: ["prop:macdonald-hook-telescope"],
+  proofs: ["prf:demazure-fiber-markov-trace"],
   cites: ["kashiwara1991", "lecouvey2007"],
   tags: [
     "demazure",

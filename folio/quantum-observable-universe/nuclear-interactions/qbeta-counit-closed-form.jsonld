@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",
     "papers/quantum-observable-universe/blocks/rem-energy-scale-planck"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-qbeta-counit-closed-form"
+  ],
   "tags": [
     "beta-decay",
     "q-value",

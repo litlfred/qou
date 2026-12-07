@@ -24,7 +24,7 @@ export default proposition({
     "groebner-shirshov",
     "optimization",
   ],
-  lean: { ref: "qou:QOU.Confinement.nucleon_ordering_factorization",
+  lean: { ref: "qou:QOU.Interactions.nucleon_ordering_factorization_of_wedderburn",
     validation: "not_checked",
   },
   uses: [

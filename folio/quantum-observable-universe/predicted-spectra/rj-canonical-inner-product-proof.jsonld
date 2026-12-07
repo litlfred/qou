@@ -15,7 +15,8 @@
   "title": "Proof of Canonical bilinear form on $R(H_r(q))$ via Schur orthogonality",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-rj-canonical-inner-product",
-    "papers/quantum-observable-universe/blocks/rem-markov-z-reconciliation"
+    "papers/quantum-observable-universe/blocks/rem-markov-z-reconciliation",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
   "text": "rj-canonical-inner-product-proof.md",
   "provenance": "authored"

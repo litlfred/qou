@@ -7,7 +7,7 @@ import Mathlib.LinearAlgebra.Trace
 Setting (`def:descent-involution`, `lem:descent`): at each jet level `n` an algebra `E n`
 (`End_C(A_n)`), ascent `L n : E n → E (n+1)`, descent `D n : E (n+1) → E n` with `D ∘ L = id`,
 a trace `tr n` compatible with ascent, and a tower of integrands `α n` that descend:
-`D n (α (n+1)) = α n` (`lem:descent`, step 2, connection restriction). The descent involution
+`D n (α (n+1)) = α n` (`lem:descent`, step 2, connection restriction). The descent projection
 is `τ̂_n = L n ∘ D n`.
 
 * `descended_trace`: the descended component at level `n + 1` is the level-`n` trace,

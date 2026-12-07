@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-action",
     "papers/quantum-observable-universe/blocks/def-mass-identity",
-    "papers/quantum-observable-universe/blocks/rem-frobenius-simplification"
+    "papers/quantum-observable-universe/blocks/rem-frobenius-simplification",
+    "papers/quantum-observable-universe/blocks/lem-mobius-energy-frobenius-kernel"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-mobius-energy"

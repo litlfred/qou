@@ -22,6 +22,6 @@ export default proposition({
   },
   uses: [
     "def:beta-decay-skein",
-    "prop:reidemeister-action-table",
+    "rem:reidemeister-action-table",
   ],
 });
