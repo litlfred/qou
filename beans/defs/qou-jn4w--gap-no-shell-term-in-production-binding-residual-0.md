@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-05T11:44:47Z
+updated_at: 2026-12-07T15:55:00Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -50,3 +50,6 @@ Preregistered (addendum D13, 97e67422b). Width γ 1.0–1.8 ħω: no γ helps th
 D20: halving C kills the N=50/82 S2n gaps (3.02/4.83 → 1.31/2.46 vs AME 4.49/4.47); only N=126 improves (8.49 → 7.31). With 5He favouring C/2, no universal 1/2 (N43). D21: Thomas form (1/r)V' of the corpus well normalised to C in the oscillator limit gives 0.78 C (light 0p) and 1.07–1.17 C (heavy intruders); N=126 worse (9.04). N=126 overshoot remains unexplained; C=0 gives 3.74 there. Audit D20/D21 in docs/audits/2026-12-04-finite-surface-and-coulomb-shape.md. Nothing wired. Also adopted #12423 (framing grading, MirrorOddSpinOrbit restated over CommRing).
 
 - 2026-12-07 (D22, PR 12646): Strutinsky attribution. S_AME(50/82/126) = 2.97/3.58/3.05 MeV; shell term carries 3.79/5.10/4.23 (ratio 1.28/1.43/1.39). S_PROD(126) = 3.97 is a spurious baseline gap. P50–P52 hold; P53 fails at the margin. N43 1/2 recorded as non-universal: issue 12668, PR 12674.
+
+## 2026-12-07 — staffing census (thread "Staff every remaining open gap")
+Owner thread 'Close the pairing, shell and spin-orbit gaps' is resolved; PR #12646 found no universal spin-orbit half (N43 stays a premise class). The shell closures and spin-orbit gap (ACCURACY frontier #3) has no live owner; a dedicated thread is requested.

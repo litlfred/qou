@@ -8,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-10-10T07:01:20Z
-updated_at: 2026-12-07T07:50:00Z
+updated_at: 2026-12-07T15:55:00Z
 parent: qou-10v9
 ---
 
@@ -122,3 +122,6 @@ For each family, `Ψ(λ) − L(H − H_min) − A(k+1/2)` (with `Ψ = Σ_c ε(h)
 ## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
 
 Note: the gate this epic serves (the deuteron-wall q-Borel resummation) is answered in the negative at both divisors (#12706, #12727; see `qou-hok7`). The REV_n asymptotics stay open as combinatorics, but they no longer gate a resummation. Status unchanged.
+
+## 2026-12-07 — staffing census (thread "Staff every remaining open gap")
+Census: the q-Borel gate is answered in the negative, so this is now pure combinatorics with no downstream row. Left unstaffed on purpose (low priority); revisit only if the owner asks.

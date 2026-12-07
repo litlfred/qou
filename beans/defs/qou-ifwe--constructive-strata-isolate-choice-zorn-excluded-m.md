@@ -8,7 +8,7 @@ tags:
     - constructive
     - axioms
 created_at: 2026-11-29T17:05:00Z
-updated_at: 2026-12-02T10:49:17Z
+updated_at: 2026-12-07T15:55:00Z
 ---
 
 Owner request (litlfred, 2026-11-29, dictated, verbatim): "Also, I expected on the beans work plan page to see the milestones for a strangulation of the constructivist side of things as well. In there, I think there should be some epics related to things like sorens, Loma and axiom of choice. We need to do a scan of lean to see what we can isolate." (Read as: Zorn's lemma.)
@@ -54,3 +54,6 @@ Nothing here is a ruling on content. Each child that edits an existing file wait
 - **2026-12-02T06:26Z (`merge-steward`):** Completed (Unified Constructive Strata & Divided-Power Milestone (`DP-1..DP-6`, `ConstructiveStrataClassification`, and `380 -> 0` outside-boundary completion)) and verified `transcendental-boundary-audit.py --check` == `0` (`outside boundary: 0, baseline: 0`) on `origin/main` via **`PR #10840`** (`d6d34a44ca19` -> **`d5a0d80856d8e2d1bd7ece09b821ccbdb3a2c4de`**, `rebase`).
 
 Milestone consolidation (2026-12-02T10:49:17Z): reopened to `in-progress` (open children remain active) and unified with `qou-dk7p` (analytic/transcendental stratification, now a child epic) and `qou-b86f` (scrapped divided-power duplicate milestone, now parented here as a scrapped epic) so all constructive, analytic, and divided-power stratification work sits under one milestone.
+
+## 2026-12-07 — staffing census (thread "Staff every remaining open gap")
+Census: children qou-4ljd (722 local classical), qou-8h7w (1,794 noncomputable defs), qou-wb99 (Zorn), qou-zfhp (9 project axioms) are claimed by sessions from late November with no live thread. Proposed owner: the thread 'Drain the remaining strangler debt' if it takes them; otherwise a dedicated thread.
