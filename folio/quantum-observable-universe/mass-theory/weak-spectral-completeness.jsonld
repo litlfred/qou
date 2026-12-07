@@ -19,6 +19,9 @@
     "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete",
     "papers/quantum-observable-universe/blocks/prop-bar-t-duality-aether"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-weak-spectral-completeness"
+  ],
   "tags": [
     "tier:S",
     "electroweak",

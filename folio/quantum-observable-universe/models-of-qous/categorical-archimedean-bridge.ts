@@ -10,6 +10,7 @@ export default proposition({
   uses: [
     "def:spatial-realization-functor",
     "def:categorical-q-ext-deriv",
+    "def:categorical-reeb",
   ],
   proofs: ["prf:categorical-archimedean-bridge"],
   examples: [
