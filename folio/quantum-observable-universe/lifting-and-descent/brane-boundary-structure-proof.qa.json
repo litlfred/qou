@@ -297,6 +297,21 @@
         "reviewed_at": "2026-12-07T14:25:46.000Z",
         "reviewed_sha": "9e6ad16e75810d7dd5aa399a0dedfbf647744ab7",
         "notes": "Fixed the invalid steps: (1) no longer claims the kernel of r_n is generically zero (it is the whole positive-degree complement) and states the codimension bound as conditional on an archimedean correspondence plus analyticity; (3) now says tau_n is idempotent, not an involution, and derives fixed part = image = descended subalgebra; the physical handedness claim is gone from (4). Warn: (1), (2), (4) and the monodromy identification in (3) remain conditional, as the proof states; Lean assumes all four via a field."
+      },
+      {
+        "field_hash": {
+          "md": "f28bcc5c3b18",
+          "ts": "f54a4ec72c3f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "Statement narrowed to the non-empty kernel (split surjection r_n), the codimension bound under the now-stated analyticity assumption, and idempotence of the descent projection with fixed part = image; each step follows. Exceptional object, monodromy and chirality moved to a conjecture and a remark."
       }
     ],
     "da-lean-narrative-divergence": [

@@ -280,6 +280,21 @@
         "reviewed_at": "2026-12-07T14:23:26.000Z",
         "reviewed_sha": "edfa3c3f9c740d93d971324419d86e01b09bc55e",
         "notes": "Existence now derived: phi_n = eps_n.alpha.eta_n is descent-compatible because l, r preserve unit and counit (Hopf maps for A = O(G)), hence defines a normalised functional on the limit; invariance from naturality. Uniqueness proved only among descent-compatible families given End_C(A_0) = R (Lean schur_at_zero hypothesis). The objection stands for the statement: G_q acts trivially on End_C(A_n), so uniqueness among all invariant functionals fails at n >= 1 (e_n non-scalar); the proof says so. Owner item raised."
+      },
+      {
+        "field_hash": {
+          "md": "9d5901ef162f",
+          "ts": "d79ce4a376c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:26.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "Statement corrected to uniqueness among descent-compatible normalised functionals given End_C(A_0) = R.id; existence (unit/counit family), descent compatibility, uniqueness from level-zero Schur hypothesis and invariance (naturality) each follow; the proof explains why invariance alone cannot give uniqueness."
       }
     ],
     "da-lean-narrative-divergence": [

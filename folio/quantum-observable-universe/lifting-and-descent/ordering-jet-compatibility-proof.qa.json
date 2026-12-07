@@ -189,6 +189,21 @@
         "reviewed_at": "2026-12-07T14:22:31.000Z",
         "reviewed_sha": "edfa3c3f9c740d93d971324419d86e01b09bc55e",
         "notes": "Inferences now valid on words: the extension keeps old letters' order, compatibility is proved for concatenation (Lean ordering_compatible, no longer an axiom), well-foundedness from finite alphabet, termination as accessibility (Lean direct_limit_terminates, no longer the vacuous existential); the 'dim Omega1 = 3' step is replaced by generators dx_i. Warn because the statement's item 2 quantifies over all algebra elements c, d (false for c = 0) and item 4 speaks of leading monomials of endomorphisms; the proof states the monomial reading it proves."
+      },
+      {
+        "field_hash": {
+          "md": "a7412cea5e9e",
+          "ts": "07bf14205cda"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "Items 2 and 4 now stated for monomials and for the union of the tower; compatibility under concatenation, well-foundedness over a finite alphabet, level-independence of leading monomials and termination of reduction follow as proved on words (Lean ordering_compatible, degLex_wellFounded, direct_limit_terminates)."
       }
     ],
     "da-lean-narrative-divergence": [

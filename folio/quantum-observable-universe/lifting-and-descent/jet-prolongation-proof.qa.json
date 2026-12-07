@@ -189,6 +189,21 @@
         "reviewed_at": "2026-12-07T14:16:45.000Z",
         "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
         "notes": "Proof rewritten against the current statement (tangent algebra T(A), not J1 Frobenius-Hopf inheritance): splitting r.l = id from the symmetric-algebra grading (Lean tangentRetract_comp_tangentSection), J1 as degree<=1 truncation via the split square-zero extension, Hopf structure of O(TG) cited (Demazure-Gabriel), no-integral via the additive-group computation (Lean additive_no_integral) plus Sullivan's theorem for TG. The old subobject/invariants step and the circular uniqueness step are gone; Lean JetProlongation is stated to carry Hopf data as fields."
+      },
+      {
+        "field_hash": {
+          "md": "643099779f2c",
+          "ts": "b234e3ac884b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "No-integral clause now carries dim G >= 1, under which Lie(G) is a nonzero connected unipotent normal subgroup of TG, so O(TG) has no nonzero integral in characteristic zero; the proof notes the finite-G case where the clause fails."
       }
     ],
     "da-lean-narrative-divergence": [

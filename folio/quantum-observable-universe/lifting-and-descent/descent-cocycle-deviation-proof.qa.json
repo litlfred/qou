@@ -1027,6 +1027,21 @@
         "reviewed_at": "2026-12-07T14:24:38.000Z",
         "reviewed_sha": "ed6303b712672534f7625d56060763a2039d0a6f",
         "notes": "Objection obsolete: the lemma was restated (2026-11-22) to the recursion as hypothesis; the ill-formed d(g) = a g a^-1 equation and the H^2 class claim are gone. The proof notes the conclusion is the hypothesis and derives the recursion from g^(n+1)_ij = a_ij g_ij with central a, identifying the prefactor as the Cech coboundary of a; Lean projection of a differently shaped field is stated."
+      },
+      {
+        "field_hash": {
+          "md": "5ba7d8c841da",
+          "ts": "497242af406a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "Block is now the remark rem:descent-cocycle-deviation-computation: it shows the recursion holds when the transition functions are multiplied by central 2-morphism data, by regrouping central factors; no tautological proof claim remains."
       }
     ],
     "da-lean-narrative-divergence": [
