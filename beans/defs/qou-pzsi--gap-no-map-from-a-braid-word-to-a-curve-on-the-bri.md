@@ -432,3 +432,9 @@ PR #10886 adds a WITHDRAWN banner to `computations/probes/ohara_link_energy/READ
 - **Route 1 redo on the signed terms:** moved to its own bean, **`qou-60re`**. Its exact topology is done; its energies are unfinished. The WIP is on branch `claude/ohara-route1-signed-terms-wip-2026-12-05`.
 - **Lean `χ_(2,1)(Δ_S) = 0`:** on main via #7893. PR #7603 was closed as superseded.
 - **Open owner questions** (recorded on `qou-60re`): whether "no gluon" covers the γγ letters ("don't think so", tentative), and whether B4 is ever lifted for sums.
+
+
+## 2026-12-07 — the homomorphism route is excluded; the lifting route is identified (https://claude.ai/code/session_01Qmmkt8v14tHunwjYgFuv7Y)
+
+(1) Any homomorphism B3 -> Δ(2,4,5) ⊂ PSL(2,R) has cyclic image. B3 = <x, y | x^2 = y^3>. Torsion in a triangle group is conjugate to powers of the generators (orders 2, 4, 5), so there is no element of order 3; if x^2 = y^3 = 1 then y = 1. Otherwise z = x^2 = y^3 ≠ 1 commutes with x and y, and centralisers in a Fuchsian group are cyclic, so x, y lie in one cyclic group. So a braid word maps to g^{writhe}: the same scope-(b) exclusion as the letter-sum class (σ1σ0 and σ0σ1 have equal writhe). Lean support: `QOU.BringLengthSpectrum.trace_ne_one_mod_two` shows directly that the norm-one group O^1 (the even part of Δ) has no trace ±1, i.e. no element of order 3. Cited for the rest: torsion in triangle groups; cyclic centralisers in Fuchsian groups.
+(2) The live route is lifting: the stabiliser K ⊂ B3 of Bring's monodromy triple under the Hurwitz action has index 720 (qou-dmkk) and lifts (Birman–Hilden for the branched cover Bring -> sphere) to Bring's mapping class group, which moves closed geodesics. Their lengths are now exact (2 arccosh(t/2), t in Z[φ], `computations/probes/bring_length_spectrum/`). A braid in K then acts on the explicit length spectrum. None of e, mu, the tau candidate is in K; their powers e^2, mu^120, tau^10 are. Not built yet.
