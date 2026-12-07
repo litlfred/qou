@@ -106,3 +106,18 @@ exactly at `p ≡ 3 (mod 4)`, first at 3; (ii) the ladder filter gives three on 
 tower at the icosahedral level `q = e^{iπ/5}` saturates at exactly three strands (principal graph
 `A₄`, depth 3), the one saturating three-level filtration found; (iv) none of these puts one
 generation on each level. Reading only; nothing wired.
+
+## 7. A function ring that respects the arctan (Cayley) chart (owner 02:09–02:12Z)
+
+Preregistered (`computations/probes/quantum_cayley_tower/`). Lean
+`QOU/QuantumGroup/FormalProjectiveCayleyTower.lean` (built on the corpus's `OqSU2`): in formal
+projective coordinates the arctan law is polynomial, the projective Cayley map makes it
+multiplicative and turns the q-involution into the swap of homogeneous coordinates. On
+`O_q(SU(2))` the Cayley coordinates are `u = α`, `v = δ`; the law lifts exactly on the diagonal
+torus and fails at stage 2 of the `⟨β, γ⟩`-adic tower by `[2] βγ` (norm) and `h βγ` (commutator).
+`βγ` lies in the Podleś sphere, so the obstruction is a function on `S²_q`. Literature: Podleś,
+Lett. Math. Phys. 14 (1987) 193; Dąbrowski–Sitarz, Banach Center Publ. 61 (2003) 49,
+math-ph/0209048 (Dirac operator on the standard Podleś sphere); Brzeziński–Fairfax, quantum
+teardrops, arXiv:1107.1417 (`U(1)`-quotients with conical points); Shklyarov–Sinel'shchikov–
+Vaksman, quantum disc and Cayley transform, math/9808047. Not done: branch cuts, the Bring-side
+extension, whether any open derivation closes.
