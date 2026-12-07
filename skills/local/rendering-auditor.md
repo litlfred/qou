@@ -45,7 +45,7 @@ $m$ for categorical mass      → should be $\mathfrak{m}$
 $E$ standalone                → forbidden; use $\mathcal{S}_p$, $\mathbf{E}$, or $\mathcal{E}_q$
 $\gamma$ for vortex           → should be $\varrho$
 $\mathcal{C}$ for a category  → should be $\mathbf{C}$
-$\sigma$ in Hecke relation    → should be $T$
+$T$ or $T_i$ for a braid generator → should be $\sigma_i$ (qou-notation §7a)
 $V_K(t)$ for Jones polynomial → should be $J_K(q)$
 
 # Ambiguous physics terms without categorical backing
