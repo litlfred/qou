@@ -29,7 +29,7 @@
     "structural-derivation",
     "q-algebraic"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.explicit_alpha_k_h3",
+  "leanRef": "qou:QOU.MassTheory.Backing.ExplicitAlphaKH3.explicit_alpha_k_h3",
   "text": "explicit-alpha-k-h3.md",
   "leanSource": "explicit-alpha-k-h3.lean",
   "provenance": "authored"

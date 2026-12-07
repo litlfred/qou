@@ -30,7 +30,7 @@
     "torus-knot",
     "mass-ratio"
   ],
-  "leanRef": "qou:QOU.Mass.seifert_ratio_T25_T23",
+  "leanRef": "qou:QOU.MassTheory.Backing.MesonKaonPionHeckeSeifert.meson_kaon_pion_hecke_seifert",
   "text": "meson-kaon-pion-hecke-seifert.md",
   "leanSource": "meson-kaon-pion-hecke-seifert.lean",
   "provenance": "authored"

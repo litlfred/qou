@@ -27,7 +27,7 @@ export default proposition({
         "`rem:hyperbolic-overlap-saturation`, `rem:observability-fluid-context`, " +
         "`rem:q-metric-contact-deformation`, " +
         "`rem:observability-independent-motivation` (+ its table), " +
-        "`prop:ns-obstruction-tower` (proof step (d) withdrawn) and " +
+        "`conj:ns-obstruction-tower` (proof step (d) withdrawn) and " +
         "`rem:ns-obstruction-tower-summary`. In Lean, " +
         "`levi_growth_trichotomy.lean` now carries `GrowthExponent` (no Levi " +
         "reading, no branch fields) and `levi_pair_channel_branch_b.lean` keeps " +
@@ -81,7 +81,7 @@ export default proposition({
         "`rem:hyperbolic-overlap-saturation` (branch (A), \"both eigenvalues stay " +
         "bounded away from zero\"), `rem:observability-fluid-context`, " +
         "`rem:q-metric-contact-deformation`, " +
-        "`rem:observability-independent-motivation`, `prop:ns-obstruction-tower`, " +
+        "`rem:observability-independent-motivation`, `conj:ns-obstruction-tower`, " +
         "`rem:ns-obstruction-tower-summary`, and the trichotomy library files " +
         "`levi_growth_trichotomy.lean` / `levi_pair_channel_branch_b.lean`. " +
         "None is edited here. " +

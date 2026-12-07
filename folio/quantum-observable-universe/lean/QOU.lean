@@ -1,5 +1,6 @@
 -- Quantum Observable Universe — Lean 4 Formalization
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.MassTheory.BorromeanNormalForm
 import QOU.MassTheory.FiveTwoOffset.Defs
 import QOU.MassTheory.FiveTwoOffset.Bounds
 import QOU.MassTheory.FiveTwoOffset.Perturb
@@ -1101,6 +1102,7 @@ import HeckeTemperleyLieb.HeckeWedderburnData3
 import HeckeTemperleyLieb.YoungTableaux
 import QOU.Core.VirtualProjection
 import QOU.Core.QDifferentialGeometry
+import QOU.LiftingDescent.QuantumCharClassCocycle
 import QOU.LiftingDescent.QuantumCharacteristicClassDisplay
 import QOU.Confinement.HadronDisplay
 import QOU.Confinement.AtomKnot
@@ -1427,6 +1429,7 @@ import QOU.FluidDynamics.LambCalculus
 import QOU.Transcendental.FluidDynamics.LambCalculusArchimedean
 import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.FluidDynamics.IntegerSpin
+import QOU.FluidDynamics.AetherNetworkShunt
 -- Anchor-followups cluster (beans qou-o3ta / qou-4g4a): the interface scalar,
 -- the Markov-Gram signature, and the Temperley-Lieb tower. Added to the root
 -- import list 2026-08-09 -- all three were ORPHANS, compiling only when named

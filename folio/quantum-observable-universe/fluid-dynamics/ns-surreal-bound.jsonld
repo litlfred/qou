@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-blowup-yekutieli",
     "papers/quantum-observable-universe/blocks/conj-critical-exponent",
-    "papers/quantum-observable-universe/blocks/prop-ns-obstruction-computation"
+    "papers/quantum-observable-universe/blocks/conj-ns-obstruction-computation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-blowup-yekutieli",
   "cites": [
