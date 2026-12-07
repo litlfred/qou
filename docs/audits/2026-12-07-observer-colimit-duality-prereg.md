@@ -33,3 +33,14 @@ H9 (the Markov trace is a global state). A `MarkovTower` on the TL tower defines
 
 ## Out of scope (conjecture)
 That A here is the corpus Frobenius–Hopf aether; any metric; physical reading of "observer".
+
+## Results (added after the run; hypotheses unchanged)
+All lean-direct (v4.24.0), `#print axioms` = [propext, Classical.choice, Quot.sound], no `sorry`;
+`strangler-ratchet-diff.py`: clean on all 11 ratchets.
+
+| H | Verdict | Lean |
+|---|---|---|
+| H6 | PASS | `MathlibExt/TowerColimitStates.lean`: `AlgebraTowerColimit.stateEquiv` |
+| H7 | PASS | `CompatibleFamily.apply_inclLE` |
+| H8 | PASS | `exists_level_eval`, `stateEquiv_symm_apply_of` |
+| H9 | PASS | `HeckeTemperleyLieb/MarkovColimitState.lean`: `MarkovTower.markovState`, `markovState_comm`, `markovState_one` |
