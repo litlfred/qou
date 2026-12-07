@@ -114,3 +114,40 @@ So neither reading gives a nonzero tower for which the conjecture is a real cons
 form of the conjecture needs a third kind of jet tower: infinite, but regularised so that the
 base trace is not 0. Choosing one is a new named choice and is left to the owner; nothing is
 adopted here.
+
+## Part 3: the higher jet levels, with the conjecture assumed false (owner 13:58Z)
+
+Owner, verbatim: *"Let's work on the higher level terms and assume this conjecture is false. It
+seems like we should always have an more and more terms potentially."*
+
+**Level recursion.** The level-N trace of a closure L is the coloured invariant J_L(A_N, …, A_N),
+with A_{n+1} = A_n ⊕ Ω_n (section 6 of the 2026-12-04 M2 audit). If the calculus has a fixed module
+E of left-invariant one-forms, Ω_n = A_n ⊗ E, so A_N = A_0 ⊗ (1 ⊕ E)^{⊗N}.
+Lean `QOU/MassTheory/MTower/JetLevelTower.lean` (any commutative ring, no order):
+`jetLevel_eq` (A_N = A_0 (1 + e)^N); `transient_sum` (Σ_{n<N} A_n e = A_N − A_0: the transients
+never stop unless e = 0); `shiftInvariant_total_zero` (if e is a unit, the shift-invariant value of
+Σ (1 + e)^n is −e⁻¹ and the infinite tower A_0 + A_0 e Σ (1 + e)^n is 0). So summed to infinity by
+the same rule as the vacuum, the whole tower is the vacuum again. A nonzero mass needs the tower
+read at a finite level, or normalised.
+
+**Candidates for E (literature).** Woronowicz's 3D calculus on SU_q(2) [woronowicz1987-twisted-su2]:
+E = V₂ (adjoint). The 4D bicovariant calculus [woronowicz1989]: E = V₁ ⊗ V₁ = V₀ ⊕ V₂. The
+commutative model O(SU(2)) of lem:descent: E = 3V₀ (trivial). For comparison, one extra strand:
+E = V₁.
+
+**Computed** (`computations/probes/mtower/m2tr_jet_levels_probe.py`, exact rationals at the
+illustrative value q = 2, not q₀; base A₀ = V₁ of dimension 2; levels N ≤ 6):
+
+- dim_q A_N = [2](1 + dim_q E)^N for every E (checked), so the unknot transient grows
+  geometrically with ratio 1 + dim_q E.
+- E = 3V₀: every normalised invariant J_L(A_N)/dim_q(A_N)^c is constant in N. The levels only
+  multiply the trace, so mass ratios between links with the same number of components do not move.
+- E = V₂, V₀ ⊕ V₂ or V₁: A_N spreads over colours up to dimension 2N + 2 (or N + 2), and the
+  normalised invariants do not settle. Trefoil J/dim falls (0.262 → 0.0027 for V₂ at N = 6);
+  figure-eight and Hopf grow without bound (Gaussian growth of J in the colour at real q > 1).
+
+So once the conjecture is dropped, which calculus E is used decides everything above level 0. A
+trivial E gives an overall factor and no new physics. A nontrivial E turns the jet tower into a
+walk over colours, the same object as the colour tower Σ_k w_k, but with weights fixed by E
+instead of by the one-row rule. In that case the raw level sum diverges, so a slot functional (the
+log chart) has to tame it. Choosing E is a named choice, not adopted here.
