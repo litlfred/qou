@@ -49,3 +49,15 @@ So the scaling in `Z` and the flat mirror difference are theorems for every stat
 3. **Not shown.** Heavy nuclei are out of reach of the exact idempotent (dimension `C(A, Z)`); whether the correction stays under 1 % there is open. The A = 9 and A = 11 residuals stay open, as in #12608.
 
 By the preregistered reading rule (H2 failed) no Conditional column is proposed.
+
+## Follow-ups (owner, 18:38Z: "And do the follow-ups")
+
+Preregistered in [`PREREGISTRATION-followups.md`](../../computations/probes/coulomb_hecke_isospin_trace/PREREGISTRATION-followups.md) (commit `314a948ff`, before code). Probe [`followups.py`](../../computations/probes/coulomb_hecke_isospin_trace/followups.py), output `followups.out.txt`, witness `followups.witness.json`.
+
+**F1. The Hecke polarisation is a linear ramp along the strand order, not an end effect.** The one-point profile `p_i/(Z/A) − 1` runs almost linearly from about −8 to −11 % on the first strand to +9 to +10 % on the last, at every A from 5 to 13 (A = 13, Z = 7: −8.6 % … +9.2 %). F1a (`Σ p_i = Z`) holds. F1b holds as written (end share ≥ 50 %, falling from 1.0 to 0.72; middle deviation falls), but the test was badly chosen: a ramp of fixed end amplitude gives exactly that, and the end share keeps falling with A. So the preregistered reading ("a strand-end effect on a bounded number of strands") is **not** supported, and is withdrawn. The polarisation is a bulk gradient.
+
+*Post-hoc, not preregistered:* [`ramp_estimate.py`](../../computations/probes/coulomb_hecke_isospin_trace/ramp_estimate.py) puts that ramp into product-form pair weights, keeping the total fixed (theorem 1). At A = 11 it gives −0.58 % on `E_C` against the exact −0.63 %. With a ±9 % ramp along the `fcc_ball` order it gives −0.99, −1.06, −1.04, −1.07 % at A = 40, 90, 140, 208. The protons lean toward the later (outer) strands, so `E_C` drops by about 1 % and does not grow with A. This is an estimate under a stated approximation, not a result; it does not change the reading above.
+
+**F2. The A-scaling of `S(A)`.** Point-charge site sum against the uniform ball of the same FCC density, `S_ball = (3/5)A²/R_A`: the deviation is −21.4 % at A = 13, −11.0 % at 43, −5.1 % at 135, −3.2 % at 300. F2a holds (always below the ball: no self term). F2b fails: `|dev|·A^{1/3}` falls from 0.50 to 0.21, a factor 2.4 (gate 2), so the deviation shrinks faster than `A^{−1/3}`. The site sum tends to the `A^{5/3}` ball law. Its correction mixes a surface term and the missing self-energy, and it was not separated here.
+
+**Lean (F2).** `coulombSiteSum_smul`: the pure-Coulomb site sum scales as `1/d`. `flat_energy_factor`: the flat energy is `Z(Z−1)·σ(A)`, with `σ = S/(A(A−1))` depending only on the site set. Together with theorems 1 to 4: the `Z`-dependence is exact for every state, and all `A`-dependence is in `σ(A)`. The asymptotic `σ(A) ∝ A^{−1/3}` is numerical (F2), not proved.

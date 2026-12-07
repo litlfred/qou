@@ -18,6 +18,8 @@ state, the diagonal of `P_λ`. The Coulomb energy only sees the pair weights
 * `pairEnergy_eq_flat_add_correction`, `correction_shift`: the energy is the flat part plus a
   correction whose weights add up to zero, so a constant potential sees no correction and only the
   spread of the potential across pairs does.
+* `coulombSiteSum_smul`, `flat_energy_factor` (follow-up F2): the pure-Coulomb site sum scales as
+  `1/d`, and the flat energy is `Z(Z−1)·σ(A)` with `σ = S/(A(A−1))`, so all `A`-dependence is in `σ`.
 * `mirror_eq_flat_add_correction`: for two states (the two members of a mirror pair) the
   displacement is the flat displacement `2Z·S/(A(A−1))` plus the difference of the two corrections.
 
@@ -115,5 +117,32 @@ theorem mirror_eq_flat_add_correction (w₁ w₀ V : ι → ι → R) (wbar₁ w
   rw [pairEnergy_eq_flat_add_correction w₁ V wbar₁, pairEnergy_eq_flat_add_correction w₀ V wbar₀]
   have e : N * wbar₁ - N * wbar₀ = 2 * Z := by rw [h₁, h₀]; push_cast; ring
   linear_combination pairEnergy (fun _ _ => (1 : R)) V * e
+
+/-! ## Where the `A`-dependence sits (follow-up F2) -/
+
+/-- Pure-Coulomb site sum at spacing `d`: `Σ_{i≠j} 1/(d·ρ_ij)` over ordered pairs, with `ρ_ij` the
+distances in units of the spacing. -/
+noncomputable def coulombSiteSum {K : Type*} [Field K] (ρ : ι → ι → K) (d : K) : K :=
+  ∑ p ∈ (univ : Finset ι).offDiag, (d * ρ p.1 p.2)⁻¹
+
+/-- **Homogeneity.** The pure-Coulomb site sum scales as `1/d`. -/
+theorem coulombSiteSum_smul {K : Type*} [Field K] (ρ : ι → ι → K) (d : K) :
+    coulombSiteSum ρ d = d⁻¹ * coulombSiteSum ρ 1 := by
+  unfold coulombSiteSum
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun p _ => ?_
+  rw [one_mul, mul_inv]
+
+/-- **The flat Coulomb energy is `Z(Z−1)·σ(A)`.** With the flat weight fixed by
+`flat_pairWeight_eq` and `A(A−1)` invertible, the energy factors as `Z(Z−1)` times
+`σ = S/(A(A−1))`, a function of the site set alone: all `A`-dependence is in `σ`. -/
+theorem flat_energy_factor {K : Type*} [Field K] (V : ι → ι → K) (Z : ℕ) (wbar : K)
+    (hA : ((Fintype.card ι * (Fintype.card ι - 1) : ℕ) : K) ≠ 0)
+    (hw : wbar * ((Fintype.card ι * (Fintype.card ι - 1) : ℕ) : K) = ((Z * (Z - 1) : ℕ) : K)) :
+    wbar * pairEnergy (fun _ _ => 1) V
+      = ((Z * (Z - 1) : ℕ) : K) *
+        (pairEnergy (fun _ _ => 1) V / ((Fintype.card ι * (Fintype.card ι - 1) : ℕ) : K)) := by
+  rw [← hw]
+  field_simp
 
 end QOU.Nuclear.CoulombHeckePairWeight
