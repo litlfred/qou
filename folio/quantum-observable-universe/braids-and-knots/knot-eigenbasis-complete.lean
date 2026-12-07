@@ -401,4 +401,57 @@ theorem single_summand_detected {q qi : R_q} {n : ℕ}
   obtain ⟨β, hβ⟩ := kec.summands_detected μ hmem
   exact ⟨β, tr_ne_zero_of_single_block kec hμ hβ⟩
 
+/-! ## The two-strand case, computed
+
+The structures above take the decomposition as data. For `n = 2` it is computed
+here. On `V ⊗ V` with basis `e₁₁, e₁₂, e₂₁, e₂₂`, the braiding `Ř` fixes the
+direction of `e₁₁` and `e₂₂` with eigenvalue `q`, and acts on the pair
+`e₁₂, e₂₁` by `e₁₂ ↦ e₂₁`, `e₂₁ ↦ e₁₂ + h e₂₁` with `h = q − q⁻¹`. We prove
+that `Ř` satisfies the Hecke relation, and that every vector splits uniquely as a
+`q`-eigenvector (the spin-1 block `λ = (2)`, three-dimensional) plus a
+`−q⁻¹`-eigenvector (the spin-0 block `λ = (1,1)`, one-dimensional). This is the
+`n = 2` case of the decomposition `V^{⊗2} ≅ V_{(2)} ⊗ S_{(2)} ⊕ V_{(1,1)} ⊗ S_{(1,1)}`
+for every real `q > 0`, including `q = 1`. -/
+
+/-- The braiding `Ř` on coefficient vectors of `V ⊗ V`
+(order `e₁₁, e₁₂, e₂₁, e₂₂`). -/
+noncomputable def rCheck2 (q : ℝ) (v : Fin 4 → ℝ) : Fin 4 → ℝ :=
+  ![q * v 0, v 2, v 1 + (q - q⁻¹) * v 2, q * v 3]
+
+/-- The Hecke relation `Ř² = h Ř + 1`. -/
+theorem rCheck2_hecke {q : ℝ} (hq : q ≠ 0) (v : Fin 4 → ℝ) :
+    rCheck2 q (rCheck2 q v) = fun i => (q - q⁻¹) * rCheck2 q v i + v i := by
+  funext i
+  fin_cases i <;> simp [rCheck2] <;> field_simp <;> ring
+
+/-- **The two-strand decomposition.** For `q > 0`, every vector of `V ⊗ V` is a sum
+of a `q`-eigenvector and a `(−q⁻¹)`-eigenvector of `Ř`, and the two eigenvalues
+are distinct, so the sum is direct. -/
+theorem two_strand_decomposition {q : ℝ} (hq : 0 < q) (v : Fin 4 → ℝ) :
+    ∃ s a : Fin 4 → ℝ, v = s + a ∧
+      rCheck2 q s = q • s ∧ rCheck2 q a = (-q⁻¹) • a ∧ q ≠ -q⁻¹ := by
+  have hq0 : q ≠ 0 := hq.ne'
+  have hd : q + q⁻¹ ≠ 0 := by positivity
+  set x := (q⁻¹ * v 1 + v 2) / (q + q⁻¹)
+  set y := (q * v 1 - v 2) / (q + q⁻¹)
+  refine ⟨![v 0, x, q * x, v 3], ![0, y, -q⁻¹ * y, 0], ?_, ?_, ?_, ?_⟩
+  · funext i
+    fin_cases i <;> simp [x, y] <;> field_simp <;> ring
+  · funext i
+    fin_cases i <;> simp [rCheck2] <;> field_simp <;> ring
+  · funext i
+    fin_cases i <;> simp [rCheck2] <;> field_simp <;> ring
+  · intro h
+    have : 0 < q + q⁻¹ := by positivity
+    linarith [show q + q⁻¹ = 0 by linarith]
+
+/-- The spin-1 block is three-dimensional and the spin-0 block one-dimensional:
+the quantum dimensions `[3] = q² + 1 + q⁻²` and `[1] = 1` that weight them in the
+Markov trace are non-zero for `q > 0`, so the trace detects both blocks. -/
+theorem two_strand_blocks_detected {q : ℝ} (hq : 0 < q) :
+    q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0 ∧ (1 : ℝ) ≠ 0 := by
+  constructor
+  · positivity
+  · norm_num
+
 end QOU.Braiding

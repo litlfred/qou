@@ -25,7 +25,7 @@
     "ascent-embedding",
     "mass"
   ],
-  "leanRef": "qou:QOU.MassTheory.cat_descended_is_base_mass",
+  "leanRef": "qou:QOU.TopologicalMass.CatDescended.cat_descended_trace_eq_of_descent",
   "text": "topological-mass-cat-descended.md",
   "provenance": "authored"
 }

@@ -1,6 +1,7 @@
 /-
-  Self-duality kills the imaginary face — the keystone CS(4_1)=0, formalized
-  over a generic commutative ring with a bar-involution σ (NOT ℂ; §7c).
+  Self-duality kills the bar-odd face — the algebraic half of the keystone
+  CS(4_1)=0, formalized over a generic commutative ring with a bar-involution σ
+  (NOT ℂ; §7c).
 
   Context (vpug / keystone). The QOU complex volume splits a substrate element
   V into a bar-EVEN (cosh / Vol / binding / Re) part and a bar-ODD (sinh /
@@ -8,9 +9,10 @@
   Re/Im under complex conjugation. The figure-eight 4_1 (the Higgs) is
   AMPHICHIRAL (self-dual: 4_1 = mirror 4_1), so its colored Jones is σ-fixed
   (J_N(q)=J_N(q^-1), verified exactly in figure_eight_aj_operator.py). The
-  consequence — Im V(4_1) = CS(4_1) = 0, so the Higgs knot contributes ONLY the
-  real (mass) face m_μ/m_e = Vol(4_1)/ℏ_q² — is here PROVED algebraically over
-  any (R, σ): a σ-fixed element has zero bar-odd part.
+  algebraic step proved here over any (R, σ) is that a σ-fixed element has zero
+  bar-odd part, and (§6) that amphichirality forces CS to be 0 or half its
+  period. Which of the two holds for 4_1 is Neumann's computed value
+  CS(4_1) = 0 (cited [neumann2004], not formalised here).
 
   This is the (R,σ)-generalization the literature's ℂ-results need (owner's
   "not just ℂ"): bar-involution σ replaces complex conjugation; the elementary
@@ -46,7 +48,8 @@ theorem barEven_add_barOdd (V : R) : barEven σ V + barOdd σ V = 2 * V := by
 
 /-- **Self-duality kills the imaginary face.** A σ-fixed (amphichiral /
     self-dual) element — the figure-eight 4_1 / Higgs — has zero bar-ODD part.
-    This is CS(4_1) = 0 = Im V(4_1), proved over any `(R, σ)`. -/
+    This is the algebraic step behind CS(4_1) = 0; the value itself is
+    Neumann's computation (cited, not formalised). -/
 theorem selfDual_barOdd_zero (V : R) (hV : σ V = V) : barOdd σ V = 0 := by
   simp only [barOdd, hV, sub_self]
 
@@ -69,9 +72,10 @@ theorem recurrence_descent {Vp Vk Vm c : R} (hc : σ c = c)
   · simp only [barEven]; rw [hσ, h]; ring
   · simp only [barOdd]; rw [hσ, h]; ring
 
-/-- **Keystone corollary.** For the self-dual Higgs knot, the complex volume is
-    purely real: its bar-odd (CS / Q_β / Im) face is 0 and its bar-even
-    (Vol / mass / Re) face is `2V`. Hence `Q_β` cannot be the figure-eight's own
+/-- **Keystone corollary (algebraic form).** For any σ-fixed element `V`
+    (the self-dual Higgs knot's invariant, once its σ-fixedness is granted),
+    the bar-odd (CS / Q_β / Im) face is 0 and the bar-even (Vol / mass / Re)
+    face is `2V`. The hypothesis `σ V = V` is an input, not derived here. Hence `Q_β` cannot be the figure-eight's own
     imaginary face — it must live in the many-body binding defect (see the
     CAL-123 reanalysis audit). -/
 theorem higgs_complex_volume_real (V : R) (hSelfDual : σ V = V) :
@@ -337,5 +341,48 @@ theorem frobeniusPairing_jonesFigureEight_self
   frobeniusPairing_amphichiral_eq_trace_sq τ laurentBar laurentBar_jonesFigureEight.1
 
 end FrobeniusPairing
+
+/-! ## §6. The Chern–Simons half-period step
+
+Orientation reversal negates the Chern–Simons invariant modulo its period
+(`π²` in the Neumann–Zagier normalisation). An amphichiral knot complement is
+isometric to its own reverse, so `CS ≡ −CS`, i.e. `2·CS` is a multiple of the
+period. This section proves the arithmetic consequence: `CS` is a multiple of
+half the period, so modulo the period it is `0` or `p/2`. Which of the two
+holds for `4₁` is Neumann's computed value `CS(4₁) = 0` (cited, not formalised). -/
+
+/-- If `cs ≡ −cs` modulo `p`, then `cs` is an integer multiple of `p/2`. -/
+theorem cs_half_period_of_amphichiral (cs p : ℝ) (h : ∃ k : ℤ, cs + cs = k * p) :
+    ∃ m : ℤ, cs = m * (p / 2) := by
+  obtain ⟨k, hk⟩ := h
+  exact ⟨k, by linarith⟩
+
+/-- Modulo the period, the two possible values are `0` and `p/2`: an integer multiple
+of `p/2` differs from one of them by an integer multiple of `p`. -/
+theorem cs_mod_period_zero_or_half (cs p : ℝ) (h : ∃ k : ℤ, cs + cs = k * p) :
+    ∃ n : ℤ, cs = n * p ∨ cs = n * p + p / 2 := by
+  obtain ⟨m, hm⟩ := cs_half_period_of_amphichiral cs p h
+  obtain ⟨n, hn | hn⟩ := Int.even_or_odd' m
+  · exact ⟨n, Or.inl (by rw [hm, hn]; push_cast; ring)⟩
+  · exact ⟨n, Or.inr (by rw [hm, hn]; push_cast; ring)⟩
+
+/-- **Figure-eight self-duality, bundled.** The four formal facts behind the
+self-dual Higgs statement: the `4₁` braid word is carried to its mirror by
+rotation and the diagram flip; its Jones polynomial is bar-fixed with zero
+bar-odd part; the trefoil's is not (so bar-fixedness detects chirality); and an
+amphichiral Chern–Simons value is `0` or half the period modulo the period.
+That `CS(4₁)` is the `0` branch is Neumann's cited value. -/
+theorem figure_eight_self_dual_real_volume :
+    ((mirrorBraidWord figureEightBraidWord = [-1, 2, -1, 2] ∧
+      (mirrorBraidWord figureEightBraidWord).rotate 1 =
+        flipThreeStrandWord figureEightBraidWord) ∧
+    (laurentBar jonesFigureEight = jonesFigureEight ∧
+      barOdd laurentBar jonesFigureEight = 0) ∧
+    (laurentBar jonesTrefoil ≠ jonesTrefoil ∧
+      barOdd laurentBar jonesTrefoil ≠ 0)) ∧
+    ∀ cs p : ℝ, (∃ k : ℤ, cs + cs = k * p) →
+      ∃ n : ℤ, cs = n * p ∨ cs = n * p + p / 2 :=
+  ⟨⟨figureEightBraidWord_mirror_rotate_eq_flip, laurentBar_jonesFigureEight,
+    laurentBar_jonesTrefoil_ne⟩, cs_mod_period_zero_or_half⟩
 
 end QOU.Knot.SelfDuality

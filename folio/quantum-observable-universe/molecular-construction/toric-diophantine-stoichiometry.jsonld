@@ -29,7 +29,7 @@
     "groebner-basis",
     "hess-law"
   ],
-  "leanRef": "qou:QOU.Molecular.ToricStoichiometry.ker_cho_iff_zspan",
+  "leanRef": "qou:QOU.Molecular.ToricStoichiometry.toric_diophantine_stoichiometry",
   "text": "toric-diophantine-stoichiometry.md",
   "leanSource": "toric-diophantine-stoichiometry.lean",
   "provenance": "authored"

@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 
 
 /-!
@@ -176,6 +177,31 @@ theorem qGaussian_variance (q t : ℝ) (hq : 1 < q) (ht : 0 < t) (n : ℕ)
     unfold qGaussianVariance
     rw [div_lt_iff₀ (by positivity : (0:ℝ) < q ^ 2)]
     nlinarith
+
+/-- **Unit mass of the `q`-Gaussian.** For `q ≠ 0` and `t > 0`, `∫_{ℝⁿ} G_q(t, x) dx = 1`, and
+`G_q(t, x) > 0`. With the heat equation (`qGaussianSolvesQHeat`) this is the normalisation half of
+`G_q(t, ·) → δ₀`; the concentration half (mass escaping every ball tends to `0` as `t ↓ 0`) is the
+standard approximate-identity property of the Gaussian at variance `2t/q²` and is not formalised. -/
+theorem qGaussian_integral_eq_one (q t : ℝ) (hq : q ≠ 0) (ht : 0 < t) (n : ℕ) :
+    (∫ x : EuclideanSpace ℝ (Fin n), qGaussian q t n x) = 1 ∧
+      ∀ x : EuclideanSpace ℝ (Fin n), 0 < qGaussian q t n x := by
+  have hq2 : (0 : ℝ) < q ^ 2 := by positivity
+  have hbase : 0 < 4 * Real.pi * t / q ^ 2 := by positivity
+  have hb : 0 < q ^ 2 / (4 * t) := by positivity
+  refine ⟨?_, fun x => by unfold qGaussian; positivity⟩
+  have hfun : (fun x : EuclideanSpace ℝ (Fin n) => qGaussian q t n x) =
+      fun x => (4 * Real.pi * t / q ^ 2) ^ (-(n : ℝ) / 2) *
+        Real.exp (-(q ^ 2 / (4 * t)) * ‖x‖ ^ 2) := by
+    funext x
+    unfold qGaussian
+    congr 2
+    field_simp
+  rw [hfun, MeasureTheory.integral_const_mul, GaussianFourier.integral_rexp_neg_mul_sq_norm hb, finrank_euclideanSpace,
+    Fintype.card_fin]
+  have hpi : Real.pi / (q ^ 2 / (4 * t)) = 4 * Real.pi * t / q ^ 2 := by
+    field_simp
+  rw [hpi, neg_div, Real.rpow_neg hbase.le, inv_mul_cancel₀]
+  exact (Real.rpow_pos_of_pos hbase _).ne'
 
 end
 

@@ -25,7 +25,7 @@
     "uniqueness",
     "proton"
   ],
-  "leanRef": "qou:QOU.CategoricalProton.unique_up_to_isotopy",
+  "leanRef": "qou:QOU.CategoricalProton.unique_normal_form",
   "text": "categorical-proton-unique.md",
   "leanSource": "categorical-proton-unique.lean",
   "provenance": "authored"

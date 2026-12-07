@@ -29,7 +29,7 @@
     "explicit-formula",
     "computability"
   ],
-  "leanRef": "qou:QOU.BraidKnot.ExplicitCentralIdempotentGeneral.centralIdem_idem",
+  "leanRef": "qou:QOU.BraidKnot.ExplicitCentralIdempotentCentreBasis.explicit_central_idempotent",
   "text": "explicit-central-idempotent.md",
   "provenance": "authored"
 }

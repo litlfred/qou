@@ -127,4 +127,32 @@ theorem massEnergy_classical_limit :
       _ = ε := Real.sq_sqrt (le_of_lt hε)
   exact one_div_lt_one_div_of_lt h_sq_pos hlt
 
+/-- **Mass–energy equivalence** (`prop:mass-energy`), both parts.
+
+Part 1, unconditional: for `1 < q` and `|v| < c_q`, the worldline Lagrangian has conjugate momentum
+`p = ∂L/∂v`, Legendre energy `E(v) = m_in c_q²/√(1 − v²/c_q²)`, mass shell
+`E² − p² c_q² = (m_in c_q²)²`, and rest energy `E(0) = m_in c_q² = m_in/(q − 1)²`.
+
+Part 2, conditional on the conjecture `conj:braid-boost-inertial-equivalence`, carried as the class
+`BraidBoostInertialEquivalence` (§3b-cond): the rest energy of a braid class is
+`𝔪(β) c_q² = 𝔪(β)/(q − 1)²`. -/
+theorem mass_energy_equivalence (m_in q v : ℝ) (hq : 1 < q) (hv : |v| < lightconeSpeed q) :
+    (HasDerivAt (worldlineLagrangian m_in q) (worldlineMomentum m_in q v) v ∧
+      worldlineEnergy m_in q v =
+        m_in * lightconeSpeed q ^ 2 / Real.sqrt (1 - v ^ 2 / lightconeSpeed q ^ 2) ∧
+      (worldlineEnergy m_in q v) ^ 2 - (worldlineMomentum m_in q v) ^ 2 * lightconeSpeed q ^ 2 =
+        (energy q m_in) ^ 2 ∧
+      worldlineEnergy m_in q 0 = energy q m_in ∧
+      energy q m_in = m_in / (q - 1) ^ 2) ∧
+    (∀ (BraidClass : Type) (inertialMass holonomyMass : BraidClass → ℝ)
+        [BraidBoostInertialEquivalence BraidClass inertialMass holonomyMass] (β : BraidClass),
+      braidRestEnergy inertialMass q β = energy q (holonomyMass β) ∧
+        braidRestEnergy inertialMass q β = holonomyMass β / (q - 1) ^ 2) :=
+  ⟨⟨worldline_momentum_hasDerivAt m_in q v hq hv,
+    worldline_legendre_energy m_in q v hq hv,
+    worldline_mass_shell m_in q v hq hv,
+    (worldline_rest_eq_energy m_in q hq).1,
+    (worldline_rest_eq_energy m_in q hq).2⟩,
+   fun _ _ _ _ β => braidRestEnergy_eq_energy_of_boost_equiv q hq β⟩
+
 end QOU.Information
