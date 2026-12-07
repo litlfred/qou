@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/prop-alpha-basis-knot-delta-q",
     "papers/quantum-observable-universe/blocks/prop-alpha-em-categorical-trace-ratio"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-torus-knot-delta-q-writhe"
+  ],
   "tags": [
     "alpha-basis-knot",
     "q-dimension",
