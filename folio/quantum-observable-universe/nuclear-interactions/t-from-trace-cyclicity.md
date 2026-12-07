@@ -9,7 +9,7 @@ $$
 
 *Under the generator-fixing anti-involution of $H_n(q)$ combined with trace cyclicity $\mathrm{tr}_M(ab) = \mathrm{tr}_M(ba)$, word reversal preserves every trace functional on $H_n(q)$ and in particular the Markov closure trace. Consequently, the Jones polynomial of $K$ and of its reversed-word closure $K^R$ coincide. The operator $R$ is an involution ($R^2 = \mathrm{id}$) preserving $q$, color-sheet flavors, and Hecke generator signs while reversing crossing order.*
 
-For a braid word $\beta$, write $\beta^R$ for the reversed word. Reversal produces the orientation-reversed link closure, which shares the Jones polynomial of the original link \cite{jones1985}. Time reversal $T$ is braid inversion $\beta \mapsto \beta^{-1}$, the strand world-lines run backwards; it is the composite of $R$ with the crossing reversal of [the braid mirror](#conj:p-from-braid-mirror), and the two factors commute. Since $R$ is invisible to every trace, $T$ and crossing reversal take the same trace values (Lean `QOU.BraidsAndKnots.TwoTimeReversals`).
+For a braid word $\beta$, write $\beta^R$ for the reversed word. Reversal produces the orientation-reversed link closure, which shares the Jones polynomial of the original link \cite{jones1985}. Word reversal $R$ is time reversal $T$. Braid inversion $\beta \mapsto \beta^{-1}$, which runs the strand world-lines backwards, is the composite of $R$ with the crossing reversal of [the braid mirror](#conj:p-from-braid-mirror), which is parity $P$; the two factors commute, so braid inversion is $PT$. Since $R$ is invisible to every trace, braid inversion and crossing reversal take the same trace values (Lean `QOU.BraidsAndKnots.TwoTimeReversals`).
 
 ## Proof of word-reversal invariance
 
