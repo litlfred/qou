@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wu1982potts",
+  "type": "article-journal",
+  "title": "The Potts model",
+  "author": [
+    {
+      "family": "Wu",
+      "given": "F. Y."
+    }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "volume": "54(1)",
+  "issued": {
+    "date-parts": [
+      [
+        1982
+      ]
+    ]
+  },
+  "DOI": "10.1103/RevModPhys.54.235",
+  "URL": "https://doi.org/10.1103/RevModPhys.54.235",
+  "note": "Rev. Mod. Phys. 54, 235-268 (1982): first page of the owner-supplied scan shows vol. 54, no. 1, Jan 1982, p. 235. DOI is built from that citation by pattern and not resolved (Crossref blocked here). The scan is image-only (pdftotext returns no text, 34 pages). ACCESS: light ingest, not committed. Tutorial review: Potts model, duality, series expansions, Tutte/Fortuin-Kasteleyn representation, critical properties."
+}
