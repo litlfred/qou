@@ -25,7 +25,7 @@ orders used downstream.
     ([p-n averaging uniqueness](#prop:pn-averaging-uniqueness));
   - pole orders 3 and 4, used by
     $m_K^2/m_\pi^2$
-    ([meson color-tube uniqueness](#prop:meson-color-tube-uniqueness)).
+    ([meson color-tube uniqueness](#rem:meson-color-tube-uniqueness)).
 
 ## Establishing the hypothesis
 
@@ -52,7 +52,7 @@ into a **single shared open hypothesis**:
 | where used | downstream form | pole order $n$ |
 |---|---|---|
 | [p-n averaging uniqueness](#prop:pn-averaging-uniqueness) | $\sigma_{pn}(q)$ Bring color-tube weight $1/(1 - h_q \cdot q^{10})$ | $10$ |
-| [meson color-tube uniqueness](#prop:meson-color-tube-uniqueness) | $m_K^2 / m_\pi^2 = [3]_q \cdot [4]_q$ | $3$ and $4$ (meson pair) |
+| [meson color-tube uniqueness](#rem:meson-color-tube-uniqueness) | $m_K^2 / m_\pi^2 = [3]_q \cdot [4]_q$ | $3$ and $4$ (meson pair) |
 
 Establishing the hypothesis once therefore discharges the residue open
 math in all three cases.

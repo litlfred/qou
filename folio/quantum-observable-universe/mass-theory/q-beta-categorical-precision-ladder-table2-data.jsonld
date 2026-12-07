@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Rung-by-rung $\\mathfrak{Q}_\\beta$ precision ladder residuals against CODATA at the muon pin",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-beta-categorical-precision-ladder"
+    "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder"
   ],
   "tags": [
     "extracted-table"

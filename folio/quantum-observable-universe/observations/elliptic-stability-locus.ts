@@ -21,7 +21,7 @@ export default remark({
   uses: [
     "prop:integer-stability",
     "def:color-tube-fibers",
-    "prop:neutron-prediction-comparison",
+    "rem:neutron-prediction-comparison",
     "prop:beta-stability",
     "prop:color-elliptic",
     "prop:descartes-elliptic-curve",

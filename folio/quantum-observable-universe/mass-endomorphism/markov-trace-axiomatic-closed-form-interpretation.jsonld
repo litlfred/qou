@@ -18,7 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
     "papers/quantum-observable-universe/blocks/def-atomic-mass-gb-nf",
     "papers/quantum-observable-universe/blocks/prop-markov-trace-antipode-polynomial-symmetry",
-    "papers/quantum-observable-universe/blocks/prop-mass-coefficient-shadow-price",
+    "papers/quantum-observable-universe/blocks/conj-mass-coefficient-shadow-price",
     "papers/quantum-observable-universe/blocks/def-markov-axiom-recursive-ascent"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form",
