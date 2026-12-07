@@ -30,6 +30,10 @@ theorem arg_argLike : ArgLike Complex.arg Real.pi where
     intro h0; have := (arg_eq_zero_iff.1 h0.symm).2; linarith
   lt_of_im_ne := fun _ h => arg_lt_pi_iff.2 (Or.inr h)
   eq_P_iff := fun _ => arg_eq_pi_iff
+  abs_lt_half_iff := fun z hz => by
+    rw [abs_arg_lt_pi_div_two_iff]
+    exact ⟨fun h => h.resolve_right hz, Or.inl⟩
+  eq_zero_iff := fun _ => arg_eq_zero_iff
   mul_cases := fun x y hx hy => by
     have h := arg_mul_coe_angle hx hy
     rw [← Real.Angle.coe_add, Real.Angle.angle_eq_iff_two_pi_dvd_sub] at h

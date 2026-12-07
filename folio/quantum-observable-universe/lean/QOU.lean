@@ -2445,6 +2445,7 @@ import QOU.Core.ExteriorQuotientNormalisation
 import QOU.StandardModel.OctonionCubeRootPhase
 import QOU.StandardModel.ColourTripletCommutant
 import QOU.StandardModel.ColourKazhdanWenzlTwist
+import QOU.StandardModel.ColourLeviA2
 import QOU.StandardModel.ElectroweakBringSchwingerBridge
 import QOU.StandardModel.ElectroweakSweedlerScaleAndRGThresholds
 import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
@@ -3156,6 +3157,8 @@ import QOU.Nuclear.ReadingThreeTraceFloor
 import QOU.Nuclear.ReadingThreeCapParity
 import QOU.Nuclear.ContactDependentBudgetConjecture
 import QOU.Nuclear.EdgeLinkClosureShare
+import QOU.Nuclear.ClosedLinkMirrorShare
+import QOU.Nuclear.OctahedralCellTerm
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.Core.ConcaveHermiteHadamardStagedCut

@@ -3,6 +3,7 @@ import QOU.Nuclear.FiveTwoEnvelopeAlgebra
 import QOU.Transcendental.Nuclear.FiveTwoTransport
 import QOU.Transcendental.Nuclear.FiveTwoPairSaddle
 import QOU.Transcendental.QCalculus.ComplexDilogarithmInversion
+import QOU.Transcendental.QuantumGroup.ArgLikeArg
 
 /-!
 # The transport's hypotheses, discharged at the *concrete* labelling — `qou-glbl`
@@ -287,7 +288,7 @@ theorem abs_argSum_Ypair_fst {φ : ℝ} (h : pairDisc φ < 0) (hlo : 0 ≤ φ)
       rw [im_arcX_mul]
       have : 0 ≤ Real.sin φ * ((Ypair φ).1).re := mul_nonneg hs hp.le
       nlinarith
-    exact abs_argSum_lt_of_re_pos hy1 hyim hp hmul hdiv
+    exact QOU.QuantumGroup.CayleyBranchCuts.argSumθ_bound_re_pos QOU.QuantumGroup.CayleyBranchCuts.arg_argLike hy1 hyim hp hmul hdiv
   · rcases le_or_gt (Real.cos φ) 0 with hc | hc
     · -- regime 2: both terms of `Im(x·y)` carry the opposite sign
       have hmul : (arcX φ * (Ypair φ).1).im ≤ 0 := by
@@ -295,7 +296,7 @@ theorem abs_argSum_Ypair_fst {φ : ℝ} (h : pairDisc φ < 0) (hlo : 0 ≤ φ)
         have h1 : Real.cos φ * ((Ypair φ).1).im ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hc hyim.le
         have h2 : Real.sin φ * ((Ypair φ).1).re ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hs hp
         linarith
-      exact abs_argSum_lt_of_im_mul_nonpos hy1 hyim hp hmul hdiv
+      exact QOU.QuantumGroup.CayleyBranchCuts.argSumθ_bound_im_mul_nonpos QOU.QuantumGroup.CayleyBranchCuts.arg_argLike hy1 hyim hp hmul hdiv
     · -- regime 3: no `Im` sign is available; the identity supplies the disjunction
       have hsum : (arcX φ * (Ypair φ).1).re + ((Ypair φ).1 / arcX φ).re ≤ 0 := by
         rw [re_arcX_mul_add_div]
@@ -304,7 +305,7 @@ theorem abs_argSum_Ypair_fst {φ : ℝ} (h : pairDisc φ < 0) (hlo : 0 ≤ φ)
         by_contra hcon
         push_neg at hcon
         linarith [hcon.1, hcon.2]
-      exact abs_argSum_lt_of_re_mul_or_div_nonpos hy1 hyim hp hor hdiv
+      exact QOU.QuantumGroup.CayleyBranchCuts.argSumθ_bound_re_mul_or_div_nonpos QOU.QuantumGroup.CayleyBranchCuts.arg_argLike hy1 hyim hp hor hdiv
 
 /-- `arcX 0 = 1`. Needed because the transport starts at `φ = 0`, where `VSide`
 is unavailable (`vSide_of_root` carries `x.im ≠ 0`) and every `x`-dependent
@@ -504,13 +505,13 @@ theorem he_Ypair_real {φ : ℝ} (h : 0 < pairDisc φ) (hsin : 0 < Real.sin φ)
       (one_sub_ne_zero_of_mem_notCut hv.hc₁) (one_sub_ne_zero_of_mem_notCut hv.hc₂)
       (one_sub_ne_zero_of_mem_notCut hv.hc₃)
       ((curve_Ypair (arcX_normSq φ) (arcX_re φ)).1)
-      (abs_argSum_lt_of_real_neg hi1 hp1 hm1 hd1)
+      (QOU.QuantumGroup.CayleyBranchCuts.argSumθ_bound_real_neg QOU.QuantumGroup.CayleyBranchCuts.arg_argLike hi1 hp1 hm1 hd1)
   have hz2 : dVdy (arcX φ) ((Ypair φ).2) = 0 :=
     dVdy_eq_zero_of_argSum_bound (arcX_ne_zero φ) hw.hy0
       (one_sub_ne_zero_of_mem_notCut hw.hc₁) (one_sub_ne_zero_of_mem_notCut hw.hc₂)
       (one_sub_ne_zero_of_mem_notCut hw.hc₃)
       ((curve_Ypair (arcX_normSq φ) (arcX_re φ)).2)
-      (abs_argSum_lt_of_real_neg hi2 hp2 hm2 hd2)
+      (QOU.QuantumGroup.CayleyBranchCuts.argSumθ_bound_real_neg QOU.QuantumGroup.CayleyBranchCuts.arg_argLike hi2 hp2 hm2 hd2)
   exact ⟨by rw [hz1, zero_mul, Complex.zero_re],
     by rw [hz2, zero_mul, Complex.zero_re]⟩
 
