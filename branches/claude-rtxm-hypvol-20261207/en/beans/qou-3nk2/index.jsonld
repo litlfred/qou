@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3nk2",
+  "dcterms:title": "Probe: exact log D(u) + u D'/D coefficients; coupled Q(sqrt3) P-finite + q-holonomic base 3/1/3/k windows",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T21:22:36Z",
+  "dcterms:modified": "2026-07-14T01:33:16Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-bo99/",
+    "dcterms:identifier": "qou-bo99",
+    "dcterms:title": "Session: log-D q-holonomy test — owner suggestion (log closure class untested by C-negatives)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3nk2--probe-exact-log-du-u-dd-coefficients-coupled-qsqrt.md"
+  },
+  "dcterms:description": ""
+}

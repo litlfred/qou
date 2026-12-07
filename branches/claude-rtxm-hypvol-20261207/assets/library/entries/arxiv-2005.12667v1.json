@@ -1,0 +1,1526 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-2005.12667v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Circuit Quantum Electrodynamics",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-000-circuit-quantum-electrodynamics.md",
+      "narrative": null,
+      "content": "Alexandre Blais∗\nInstitut quantique and D´epartement de Physique,\nUniversit´e de Sherbrooke,\nSherbrooke J1K 2R1 QC,\nCanada\nCanadian Institute for Advanced Research, Toronto, ON,\nCanada\nArne L. Grimsmo\nCentre for Engineered Quantum Systems,\nSchool of Physics,\nThe University of Sydney,\nSydney, NSW 2006,\nAustralia\nS. M. Girvin\nYale Quantum Institute,\nPO Box 208 334, New Haven,\nCT 06520-8263 USA\nAndreas Wallraﬀ\nDepartment of Physics,\nETH Zurich, CH-8093, Zurich,\nSwitzerland.\nQuantum mechanical eﬀects at the macroscopic level were ﬁrst explored in Josephson\njunction-based superconducting circuits i",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Contents",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/sec-001-contents.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "I Introduction",
+      "pageStart": 2,
+      "pageEnd": 4,
+      "target": "../sections/sec-002-i-introduction.md",
+      "narrative": null,
+      "content": "2\nII. Superconducting quantum circuits\n4\nA. The quantum LC resonator\n4\nB. 2D resonators\n5\n1. Quantized modes of the transmission line\nresonator\n7\nC. 3D resonators\n8\nD. The transmon artiﬁcial atom\n9\nE. Flux-tunable transmons\n12\nF. Other superconducting qubits\n12\nIII. Light-matter interaction in circuit QED\n13\nA. Exchange interaction between a transmon and an\noscillator\n13\nB. The Jaynes-Cummings spectrum\n14\nC. Dispersive regime\n15\n1. Schrieﬀer-Wolﬀapproach\n15\n2. Bogoliubov approach\n16\nD. Josephson junctions embedded in multimode\nelectromagnetic environments\n17\nE. Beyond the transmon: multilevel",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "II Superconducting quantum circuits",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/sec-003-ii-superconducting-quantum-circuits.md",
+      "narrative": null,
+      "content": "Circuit components with spatial dimensions that are\nsmall compared to the relevant wavelength can be treated\nas lumped elements (Devoret, 1997), and we start this\nsection with a particularly simple lumped-element cir-\ncuit: the quantum LC oscillator. We subsequently discuss\nthe closely related two- and three-dimensional microwave\nresonators that play a central role in circuit QED experi-\nments and which can be thought of as distributed versions\nof the LC oscillator with a set of harmonic frequencies.\nFinally, we move on to nonlinear quantum circuits with\nJosephson junctions as the source of no",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A The quantum LC resonator",
+      "pageStart": 4,
+      "pageEnd": 5,
+      "target": "../sections/sec-004-a-the-quantum-lc-resonator.md",
+      "narrative": null,
+      "content": "An LC oscillator is characterized by its inductance\nL and capacitance C or, equivalently, by its angular\nfrequency ωr = 1/\n√\nLC and characteristic impedance\nZr =\np\nL/C. The total energy of this oscillator is given\nby the sum of its charging and inductive energy\nHLC = Q2\n2C + Φ2\n2L,\n(1)\nwhere Q is the charge on the capacitor and Φ the ﬂux\nthreading the inductor, see Fig. 1. Charge is related to cur-\nrent, I, from charge conservation by Q(t) =\nR t\nt0 dt′ I(t′),\nand ﬂux to voltage from Faraday’s induction law by\nΦ(t) =\nR t\nt0 dt′ V (t′), where we have assumed that the\nvoltage and current are zero",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "B 2D resonators",
+      "pageStart": 5,
+      "pageEnd": 7,
+      "target": "../sections/sec-005-b-2d-resonators.md",
+      "narrative": null,
+      "content": "Quantum harmonic oscillators come in many shapes and\nsizes, the LC oscillator being just one example. Other\ntypes of harmonic oscillators that feature centrally in\ncircuit QED are microwave resonators where the elec-\ntromagnetic ﬁeld is conﬁned either in a planar, essen-\ntially two-dimensional structure (2D resonators) or in a\nthree-dimensional volume (3D resonators). The boundary\nconditions imposed by the geometry of these diﬀerent\nresonators lead to a discretization of the electromagnetic\nﬁeld into a set of modes with distinct frequencies, where\neach mode can be thought of as an independent",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Quantized modes of the transmission line resonator",
+      "pageStart": 7,
+      "pageEnd": 8,
+      "target": "../sections/sec-006-1-quantized-modes-of-the-transmission-line-reson.md",
+      "narrative": null,
+      "content": "While only a single mode of the transmission line res-\nonator is often considered, there are many circuit QED\nexperiments where the multimode structure of the device\nplays an important role. In this section, we present the\nstandard approach to ﬁnding the normal modes of a dis-\ntributed resonator, ﬁrst using a classical description of\nthe circuit.\nThe electromagnetic properties along the x-direction of\na coplanar waveguide resonator of length d can be modeled\nusing a linear, dispersion-free one-dimensional medium.\nFigure 3 shows the telegrapher model for such a system\nwhere the distributed indu",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "C 3D resonators",
+      "pageStart": 8,
+      "pageEnd": 9,
+      "target": "../sections/sec-007-c-3d-resonators.md",
+      "narrative": null,
+      "content": "Although their physical origin is not yet fully under-\nstood, dielectric losses at interfaces and surfaces are im-\nportant limiting factors to the internal quality factor of\ncoplanar transmission line resonators and lumped element\nLC oscillators, see Oliver and Welander (2013) for a re-\nview. An approach to mitigate the eﬀect of these losses is\nto lower the ratio of the ﬁeld energy stored at interfaces\nand surfaces to the energy stored in vacuum. Indeed, it\nhas been observed that planar resonators with larger fea-\nture sizes (s and w), and hence weaker electric ﬁelds near\nthe interfaces and su",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "D The transmon artificial atom",
+      "pageStart": 9,
+      "pageEnd": 12,
+      "target": "../sections/sec-008-d-the-transmon-artificial-atom.md",
+      "narrative": null,
+      "content": "Although the oscillators discussed in the previous sec-\ntion can be prepared in their quantum mechanical ground\nstate, it is challenging to observe clear quantum behavior\nwith such linear systems. Indeed, harmonic oscillators are\nalways in the correspondence limit and some degree of non-\nlinearity is therefore essential to encode and manipulate\nquantum information in these systems (Leggett, 1984a).\nFortunately, superconductivity allows to introduce non-\nlinearity in quantum electrical circuits while avoiding\nlosses. Indeed, the Josephson junction is a nonlinear cir-\ncuit element that is compat",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "E Flux-tunable transmons",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/sec-009-e-flux-tunable-transmons.md",
+      "narrative": null,
+      "content": "A useful variant of the transmon artiﬁcial atom is the\nﬂux-tunable transmon, where the single Josephson junc-\ntion is replaced with two parallel junctions forming a\nsuperconducting quantum interference device (SQUID),\nsee Fig. 5(c) (Koch et al., 2007). The transmon Hamilto-\nnian then reads\nˆHT = 4ECˆn2 −EJ1 cos ˆϕ1 −EJ2 cos ˆϕ2,\n(26)\nwhere EJi is the Josephson energy of junction i, and\nˆϕi the phase diﬀerence across that junction.\nIn the\npresence of an external ﬂux Φx threading the SQUID\nloop and in the limit of negligible geometric inductance\nof the loop, ﬂux quantization requires that ˆϕ1 −ˆ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "F Other superconducting qubits",
+      "pageStart": 12,
+      "pageEnd": 13,
+      "target": "../sections/sec-010-f-other-superconducting-qubits.md",
+      "narrative": null,
+      "content": "While the transmon is currently the most extensively\nused and studied superconducting qubit, many other types\n2 The absolute value arises because when expanding the Hamilto-\nnian in powers of ˆϕ in Eq. (22), the potential energy term must\nalways be expanded around a minimum. This discussion also\nassumes that the ratio |EJ(Φx)|/EC is in the transmon range for\nall relevant Φx.\nof superconducting artiﬁcial atoms are used in the con-\ntext of circuit QED. In addition to working with diﬀerent\nratios of EJ/EC, these other qubits vary in the number\nof Josephson junctions and the topology of the circui",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "III Light-matter interaction in circuit QED",
+      "pageStart": 13,
+      "pageEnd": 13,
+      "target": "../sections/sec-011-iii-light-matter-interaction-in-circuit-qed.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Exchange interaction between a transmon and an oscillator",
+      "pageStart": 13,
+      "pageEnd": 14,
+      "target": "../sections/sec-012-a-exchange-interaction-between-a-transmon-and-an.md",
+      "narrative": null,
+      "content": "oscillator\nHaving introduced the two main characters of this re-\nview, the quantum harmonic oscillator and the transmon\nartiﬁcial atom, we are now ready to consider their in-\nteraction. Because of their large size coming from the\nrequirement of having a low charging energy (large capaci-\ntance), transmon qubits can very naturally be capacitively\ncoupled to microwave resonators, see Fig. 7 for schematic\nrepresentations. With the resonator taking the place of\nthe classical voltage source Vg, capacitive coupling to a\nresonator can be introduced in the transmon Hamilto-\nnian Eq. (20) with a quanti",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "B The Jaynes-Cummings spectrum",
+      "pageStart": 14,
+      "pageEnd": 15,
+      "target": "../sections/sec-013-b-the-jaynes-cummings-spectrum.md",
+      "narrative": null,
+      "content": "The Jaynes-Cummings Hamiltonian is an exactly solv-\nable model which very accurately describes many situ-\nations in which an atom, artiﬁcial or natural, can be\nconsidered as a two-level system in interaction with a\nsingle mode of the electromagnetic ﬁeld.\nThis model\ncan yield qualitative agreement with experiments in sit-\nuations where only the ﬁrst two levels of the transmon,\n|σ = {g, e}⟩, play an important role. It is often the case,\nhowever, that quantitative agreement between theoreti-\ncal predictions and experiments is obtained only when\naccounting for higher transmon energy levels and th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "C Dispersive regime",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/sec-014-c-dispersive-regime.md",
+      "narrative": null,
+      "content": "On resonance, ∆= 0, the dressed-states Eq. (39) are\nmaximally entangled qubit-resonator states implying that\nthe qubit is, by itself, never in a well-deﬁned state, i.e. the\nreduced state of the qubit found by tracing over the res-\nonator is not pure. For quantum information processing,\nit is therefore more practical to work in the dispersive\nregime where the qubit-resonator detuning is large with\nrespect to the coupling strength, |λ| = |g/∆| ≪1. In this\ncase, the coherent exchange of a quanta between the two\nsystems described by the last term of ˆHJC is not reso-\nnant, and interactions take pl",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Schrieffer-Wolff approach",
+      "pageStart": 15,
+      "pageEnd": 16,
+      "target": "../sections/sec-015-1-schrieffer-wolff-approach.md",
+      "narrative": null,
+      "content": "To ﬁnd an approximation to Eq. (32) valid in the disper-\nsive regime, we perform a Schrieﬀer-Wolﬀtransformation\nto second order (Koch et al., 2007). As shown in Ap-\npendix B, as long as the interaction term in Eq. (32) is\nsuﬃciently small, the resulting eﬀective Hamiltonian is\nwell approximated by\nˆHdisp ≃ℏωrˆa†ˆa + ℏωqˆb†ˆb −EC\n2\nˆb†ˆb†ˆbˆb\n+\n∞\nX\nj=0\nℏ\n\u0000Λj + χjˆa†ˆa\n\u0001\n|j⟩⟨j|,\n(40)\nwhere |j⟩label the eigenstates of the transmon which,\nunder the approximation used to obtain Eq. (25), are just\nthe eigenstates of the number operator ˆb†ˆb. Moreover, we\nhave deﬁned\nΛj = χj−1,j,\nχj = χj−1,j −χj,j+1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Bogoliubov approach",
+      "pageStart": 16,
+      "pageEnd": 17,
+      "target": "../sections/sec-016-2-bogoliubov-approach.md",
+      "narrative": null,
+      "content": "We now present an approach to arrive at Eq. (42)\nthat can be simpler than performing a Schrieﬀer-Wolﬀ\ntransformation and which is often used in the circuit QED\nliterature.\nTo proceed, it is convenient to write Eq. (32) as the\nsum of a linear and a nonlinear part, ˆH = ˆHL + ˆHNL,\nwhere\nˆHL = ℏωrˆa†ˆa + ℏωqˆb†ˆb + ℏg(ˆb†ˆa + ˆbˆa†),\n(45)\nˆHNL = −EC\n2\nˆb†ˆb†ˆbˆb.\n(46)\nThe linear part ˆHL can be diagonalized exactly using the\nBogoliubov transformation\nˆUdisp = exp\nh\nΛ(ˆa†ˆb −ˆaˆb†)\ni\n.\n(47)\nUnder this unitary, the annihilation operators transform\nas ˆU †\ndispˆa ˆUdisp = cos(Λ)ˆa + sin(Λ)ˆb and ˆU",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "D Josephson junctions embedded in multimode electromagnetic environments",
+      "pageStart": 17,
+      "pageEnd": 19,
+      "target": "../sections/sec-017-d-josephson-junctions-embedded-in-multimode-elec.md",
+      "narrative": null,
+      "content": "electromagnetic environments\nSo far, we have focussed on the capacitive coupling\nof a transmon to a single mode of an oscillator.\nFor\nmany situations of experimental relevance it is, however,\nnecessary to consider the transmon, or even multiple\ntransmons, embedded in an electromagnetic environment\nwith a possibly complex geometry, such as a 3D cavity.\nConsider the situation depicted in Fig. 10(a) where\na capacitively shunted Josephson junction is embedded\nin some electromagnetic environment represented by the\nimpedance Z(ω). To keep the discussion simple, we con-\nsider here a single junction b",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "E Beyond the transmon: multilevel artificial atom",
+      "pageStart": 19,
+      "pageEnd": 19,
+      "target": "../sections/sec-018-e-beyond-the-transmon-multilevel-artificial-atom.md",
+      "narrative": null,
+      "content": "In the preceding sections, we have relied on a per-\nturbative expansion of the cosine potential of the trans-\nmon under the assumption EJ/EC ≫1. To go beyond\nthis regime one can instead resort to exact diagonaliza-\ntion of the transmon Hamiltonian. Returning to the full\ntransmon-resonator Hamiltonian Eq. (29), we write (Koch\net al., 2007)\nˆH = 4ECˆn −EJ cos ˆϕ + ℏωrˆa†ˆa + 8ECˆnˆnr\n=\nX\nj\nℏωj|j⟩⟨j| + ℏωrˆa†ˆa + i\nX\nij\nℏgij|i⟩⟨j|(ˆa† −ˆa),\n(59)\nwhere |j⟩are now the eigenstates of the bare transmon\nHamiltonian ˆHT = 4ECˆn −EJ cos ˆϕ obtained from nu-\nmerical diagonalization and we have deﬁned\nℏgi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "F Alternative coupling schemes",
+      "pageStart": 19,
+      "pageEnd": 19,
+      "target": "../sections/sec-019-f-alternative-coupling-schemes.md",
+      "narrative": null,
+      "content": "Coupling the electric dipole moment of a qubit to the\nzero-point electric ﬁeld of an oscillator is the most com-\nmon approach to light-matter coupling in a circuit but\nit is not the only possibility. Another approach is to\ntake advantage of the mutual inductance between a ﬂux\nqubit and the center conductor of a resonator to couple\nthe qubit’s magnetic dipole to the resonator’s magnetic\nﬁeld. Stronger interaction can be obtained by galvanically\nconnecting the ﬂux qubit to the center conductor of a\ntransmission-line resonator (Bourassa et al., 2009). In\nsuch a situation, the coupling can be engi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "IV Coupling to the outside world: The role of the environment",
+      "pageStart": 19,
+      "pageEnd": 20,
+      "target": "../sections/sec-020-iv-coupling-to-the-outside-world-the-role-of-the.md",
+      "narrative": null,
+      "content": "OF THE ENVIRONMENT\nSo far we have dealt with isolated quantum systems. A\ncomplete description of quantum electrical circuits, how-\never, must also take into account a description of how\nthese systems couple to their environment, including any\nmeasurement apparatus and control circuitry. In fact,\nthe environment plays a dual role in quantum technol-\nogy: Not only is a description of quantum systems as\nperfectly isolated unrealistic, as coupling to unwanted\nenvironmental degrees of freedom is unavoidable, but a\nperfectly isolated system would also not be very useful\nsince we would have no means",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Wiring up quantum systems with transmission lines",
+      "pageStart": 20,
+      "pageEnd": 21,
+      "target": "../sections/sec-021-a-wiring-up-quantum-systems-with-transmission-li.md",
+      "narrative": null,
+      "content": "We start the discussion by considering transmission\nlines coupled to individual quantum systems, which are\na model for losses and can be used to apply and receive\nquantum signals for control and measurement. To be\nspeciﬁc, we consider a semi-inﬁnite coplanar waveguide\ntransmission line capacitively coupled at one end to an\noscillator, see Fig. 11. The semi-inﬁnite transmission line\ncan be considered as a limit of the coplanar waveguide\nresonator of ﬁnite length already discussed in Sec. II.B.1\nwhere one of the boundaries is now pushed to inﬁnity,\nd →∞. Increasing the length of the transmission",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "B Input-output theory in electrical networks",
+      "pageStart": 21,
+      "pageEnd": 22,
+      "target": "../sections/sec-022-b-input-output-theory-in-electrical-networks.md",
+      "narrative": null,
+      "content": "While the master equation describes the system’s\ndamped dynamics, it provides no information on the ﬁelds\nradiated by the system. Since radiated signals are what\nare measured experimentally, it is of practical importance\nto include those in our model.\nThis is known as the input-output theory for which two\nstandard approaches exist. The ﬁrst is to work directly\nwith Eq. (67) and consider Heisenberg picture equations\nof motion for the system and ﬁeld annihilation opera-\ntors ˆa and ˆbω. This is the route taken by Gardiner and\nCollett, which is widely used in the quantum optics liter-\nature (Coll",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "C Qubit relaxation and dephasing",
+      "pageStart": 22,
+      "pageEnd": 23,
+      "target": "../sections/sec-023-c-qubit-relaxation-and-dephasing.md",
+      "narrative": null,
+      "content": "The master equation Eq. (68) was derived for an os-\ncillator coupled to a transmission line, but this form of\nthe master equation is quite general. In fact, Eq. (66) is\nitself a very generic system-bath Hamiltonian that can\nbe used to model dissipation due to a variety of diﬀerent\nnoise sources (Caldeira and Leggett, 1981). To model\ndamping of an arbitrary quantum system, for example a\ntransmon qubit or a coupled resonator-transmon system,\nthe operator ˆa in Eq. (66) is simply replaced with the\nrelevant system operator that couples to the transmission\nline (or, more generally, the bath).\nFor t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "D Dissipation in the dispersive regime",
+      "pageStart": 23,
+      "pageEnd": 24,
+      "target": "../sections/sec-024-d-dissipation-in-the-dispersive-regime.md",
+      "narrative": null,
+      "content": "We now turn to a description of dissipation for the\ncoupled transmon-resonator system of Sec. III. Assum-\ning that the transmon and the resonator are coupled to\nindependent baths as illustrated in Fig. 13, the master\nequation for this composite system is (taking ¯nκ,γ →0\nfor simplicity)\n˙ρ = −i[ ˆH, ρ] + κD[ˆa]ρ + γD[ˆb]ρ\n+ 2γϕD[ˆb†ˆb]ρ,\n(81)\nwhere ρ is now a density matrix for the total system, and\nˆH describes the coupled system as in Eq. (32). Impor-\ntantly, the above expression is only valid at small values\nof g/(ωr, ωq). This is because energy decay occurs via\ntransitions between system e",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "E Multi-mode Purcell effect and Purcell filters",
+      "pageStart": 24,
+      "pageEnd": 24,
+      "target": "../sections/sec-025-e-multi-mode-purcell-effect-and-purcell-filters.md",
+      "narrative": null,
+      "content": "Up to now we have considered dissipation for a qubit\ndispersively coupled to a single-mode oscillator. Replacing\nthe latter with a multi-mode resonator leads to dressing\nof the qubit by all of the resonator modes and there-\nfore to a modiﬁcation of the Purcell decay rate.\nFol-\nlowing the above discussion, one may then expect the\ncontributions to add up, leading to the modiﬁed rate\nP∞\nm=0(gm/∆m)2κm, with m the mode index. However,\nwhen accounting for the frequency dependence of κm, gm\nand ∆m, this expression diverges (Houck et al., 2008). It\nis possible to cure this problem using a more reﬁned",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "F Controlling quantum systems with microwave drives",
+      "pageStart": 24,
+      "pageEnd": 25,
+      "target": "../sections/sec-026-f-controlling-quantum-systems-with-microwave-dri.md",
+      "narrative": null,
+      "content": "While connecting a quantum system to external trans-\nmission lines leads to losses, such connections are nev-\nertheless necessary to control and measure the system.\nConsider a continuous microwave tone of frequency ωd\nand phase φd applied to the input port of the resonator.\nA simple approach to model this drive is based on the\ninput-output approach of Sec. IV.B. Indeed, the drive\ncan be taken into account by replacing the input ﬁeld\nˆbin(t) in Eq. (75) with ˆbin(t) →ˆbin(t) + β(t), where\nβ(t) = A(t) exp(−iωdt−iφd) is the coherent classical part\nof the input ﬁeld of amplitude A(t). The resultin",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "V Measurements in circuit QED",
+      "pageStart": 25,
+      "pageEnd": 25,
+      "target": "../sections/sec-027-v-measurements-in-circuit-qed.md",
+      "narrative": null,
+      "content": "Before the development of circuit QED, the quantum\nstate of superconducting qubits was measured by fab-\nricating and operating a measurement device, such as\na single-electron transistor, in close proximity to the\nqubit (Makhlin et al., 2001). A challenge with such an\napproach is that the readout circuitry must be strongly\ncoupled to the qubit during measurement so as to ex-\ntract information on a time scale much smaller than T1,\nwhile being well decoupled from the qubit when the mea-\nsurement is turned oﬀto avoid unwanted back-action.\nEspecially given that measurement necessarily involves\ndiss",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Microwave field detection",
+      "pageStart": 25,
+      "pageEnd": 28,
+      "target": "../sections/sec-028-a-microwave-field-detection.md",
+      "narrative": null,
+      "content": "Figure 14 illustrates a typical measurement chain in\ncircuit QED. The signal of a microwave source is directed\nto the input port of the resonator ﬁrst going through\na series of attenuators thermally anchored at diﬀerent\nstages of the dilution refrigerator. The role of these atten-\nuators is to absorb the room-temperature thermal noise\npropagating towards the sample. The ﬁeld transmitted\nby the resonator is ﬁrst ampliﬁed, then mixed with a ref-\nerence signal, converted from analog to digital, and ﬁnally\nprocessed with an FPGA or recorded. Circulators are\ninserted before the ampliﬁcation stage t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "B Phase-space representations and their relation to field detection",
+      "pageStart": 28,
+      "pageEnd": 29,
+      "target": "../sections/sec-029-b-phase-space-representations-and-their-relation.md",
+      "narrative": null,
+      "content": "detection\nIn the context of ﬁeld detection, it is particularly useful\nto represent the quantum state of the electromagnetic ﬁeld\nusing phase-space representations. There exists several\nsuch representations and here we focus on the Wigner\nfunction and the Husimi-Q distribution (Carmichael, 2002;\nHaroche and Raimond, 2006). This discussion applies\nequality well to the intra-cavity ﬁeld ˆa as to the ﬁltered\noutput ﬁeld ˆaf.\nThe Wigner function is a quasiprobability distribution\ngiven by the Fourier transform\nWρ(x, p) = 1\nπ2\nZZ ∞\n−∞\ndx′dp′Cρ(x′, p′)e2i(px′−xp′)\n(100)\nof the characteristic function",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "C Dispersive qubit readout",
+      "pageStart": 29,
+      "pageEnd": 29,
+      "target": "../sections/sec-030-c-dispersive-qubit-readout.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Steady-state intra-cavity field",
+      "pageStart": 29,
+      "pageEnd": 31,
+      "target": "../sections/sec-031-1-steady-state-intra-cavity-field.md",
+      "narrative": null,
+      "content": "As discussed in Sec. III.C, in the dispersive regime the\ntransmon-resonator Hamiltonian is well approximated by\nˆHdisp ≈ℏ(ωr + χˆσz) ˆa†ˆa + ℏωq\n2 ˆσz.\n(107)\nTo simplify the discussion, here we have truncated the\ntransmon Hamiltonian to its ﬁrst two levels, absorbed\nLamb shifts in the system frequencies, and neglected a\ntransmon-induced nonlinearity of the cavity [Ka appear-\ning in Eq. (50)]. As made clear by the ﬁrst term of the\nabove expression, in the dispersive regime, the resonator\nfrequency becomes qubit-state dependent: If the qubit\nis in |g⟩then ⟨ˆσz⟩= −1 and the resonator frequency is",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Signal-to-noise ratio and measurement fidelity",
+      "pageStart": 31,
+      "pageEnd": 33,
+      "target": "../sections/sec-032-2-signal-to-noise-ratio-and-measurement-fidelity.md",
+      "narrative": null,
+      "content": "Except for the last paragraph, the above discussion\nconcerned the steady-state intra-cavity ﬁeld from which\nwe can infer the steady-state heterodyne signal. It is,\nhowever, also crucial to consider the temporal response\nof the resonator’s output ﬁeld to the measurement drive\nsince, in the context of quantum computing, qubit readout\nshould be as fast as possible. Moreover, the probability\nof assigning the correct outcome to a qubit measurement,\nor more simply put the measurement ﬁdelity, must also\nbe large. As the following discussion hopes to illustrate,\nsimultaneously optimizing these two imp",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-033",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Other approaches",
+      "pageStart": 33,
+      "pageEnd": 33,
+      "target": "../sections/sec-033-3-other-approaches.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-034",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "a Josephson Bifurcation Amplifier",
+      "pageStart": 33,
+      "pageEnd": 33,
+      "target": "../sections/sec-034-a-josephson-bifurcation-amplifier.md",
+      "narrative": null,
+      "content": "While the vast major-\nity of circuit QED experiments rely on the approach\ndescribed above, several other qubit-readout methods\nhave been theoretically explored or experimentally imple-\nmented. One such alternative is known as the Josephson\nBifurcation Ampliﬁer (JBA) and relies on using, for ex-\nample, a transmission-line resonator that is made non-\nlinear by incorporating a Josephson junction in its cen-\nter conductor (Boaknin et al., 2007). This circuit can\nbe seen as a distributed version of the transmon qubit\nand is well described by the Kerr-nonlinear Hamiltonian\nof Eq. (25) (Bourassa et a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-035",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "b High-power readout and qubit 'punch out'",
+      "pageStart": 33,
+      "pageEnd": 34,
+      "target": "../sections/sec-035-b-high-power-readout-and-qubit-punch-out.md",
+      "narrative": null,
+      "content": "Coming back\nto linear resonators, while the non-QNDness at moderate\nmeasurement photon number mentioned above leads to\nsmall measurement ﬁdelity, it was observed by a fearless\ngraduate student that, in the limit of very large measure-\nment power, a fast and high-ﬁdelity single-shot readout\nis recovered (Reed et al., 2010a). An intuitive under-\nstanding of this observation can be obtained from the\nJaynes-Cummings Hamiltonian Eq. (34) (Bishop et al.,\n2010; Boissonneault et al., 2010). Indeed, for n ≫√n, the\nﬁrst term of this Hamiltonian dominates over the qubit-\noscillator interaction ∝g such th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-036",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "d Longitudinal readout",
+      "pageStart": 34,
+      "pageEnd": 34,
+      "target": "../sections/sec-036-d-longitudinal-readout.md",
+      "narrative": null,
+      "content": "An alternative approach to qubit\nreadout is based on the Hamiltonian ˆHz of Eq. (63) with\nits longitudinal qubit-oscillator coupling gz(ˆa† + ˆa)ˆσz. In\ncontrast to the dispersive Hamiltonian which leads to\na rotation in phase space, longitudinal coupling gener-\nates a linear displacement of the resonator ﬁeld that is\nconditional on the qubit state. As a result, while under\nthe dispersive evolution there is little information gain\nabout the qubit state at short times [see the poor pointer\nstate separation at short times in Fig. 18(a)], ˆHz rather\ngenerates the ideal dynamics for a measurement",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-037",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "VI Qubit-resonator coupling regimes",
+      "pageStart": 34,
+      "pageEnd": 35,
+      "target": "../sections/sec-037-vi-qubit-resonator-coupling-regimes.md",
+      "narrative": null,
+      "content": "We now turn to a discussion of the diﬀerent coupling\nregimes that are accessible in circuit QED and how these\nregimes are probed experimentally. We ﬁrst consider the\nresonant regime where the qubit is tuned in resonance\nwith the resonator, before moving on to the dispersive\nregime characterized by large qubit-resonator detuning.\nWhile the situation of most experimental interest is the\nstrong coupling regime where the coupling strength g\noverwhelms the decay rates, we also touch upon the so-\ncalled bad-cavity and bad-qubit limits because of their\nhistorical importance and their current relevanc",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-038",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Resonant regime",
+      "pageStart": 35,
+      "pageEnd": 35,
+      "target": "../sections/sec-038-a-resonant-regime.md",
+      "narrative": null,
+      "content": "The low-energy physics of the Jaynes-Cummings model\nis well described by the ground state |g, 0⟩= |g, 0⟩and\nﬁrst two excited states\n|g, 1⟩= (|g, 1⟩−|e, 0⟩)/\n√\n2,\n|e, 0⟩= (|g, 1⟩+ |e, 0⟩)/\n√\n2,\n(121)\nwhich, as already illustrated in Fig. 8, are split in fre-\nquency by 2g. As discussed in Sec. V.C in the context\nof the dispersive readout, the coupled qubit-resonator\nsystem can be probed by applying a coherent microwave\ntone to the input of the resonator and measuring the\ntransmitted or reﬂected signal.\nTo arrive at an expression for the expected signal in such\nan experiment, we consider the equa",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-039",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Bad-cavity limit",
+      "pageStart": 35,
+      "pageEnd": 35,
+      "target": "../sections/sec-039-1-bad-cavity-limit.md",
+      "narrative": null,
+      "content": "We ﬁrst consider the bad-cavity limit realized when\nthe cavity decay rate overwhelms the coupling g which\nis itself larger than the qubit linewidth: κ > g ≫γ2.\nThis situation corresponds to an overdamped oscillator\nand, at qubit-oscillator resonance, leads to rapid decay\nof the qubit. A simple model for this process is obtained\nusing the truncated Hilbert space discussed above where\nwe now drop the cavity drive for simplicity. Because of\nthe very large decay rate κ, we can asume the oscillator\nto rapidly reach its steady-state ∂t⟨ˆa⟩= 0. Using the\nresulting expression for ⟨ˆa⟩in Eq. (123) imme",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-040",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Bad-qubit limit",
+      "pageStart": 35,
+      "pageEnd": 36,
+      "target": "../sections/sec-040-2-bad-qubit-limit.md",
+      "narrative": null,
+      "content": "The bad qubit limit corresponds to the situation where\na high-Q cavity with large qubit-oscillator coupling is real-\nized, while the qubit dephasing and/or energy relaxation\nrates is large: γ2 > g ≫κ. Although this situation is\nnot typical of circuit QED with transmon qubits, it is\n0\n1000\n2000\n0.0\n0.5\n1.0\nPe\n−20\n0\n20\n2\n4\n0\n1000\n2000\n0.0\n0.5\n1.0\n⟨ˆa†ˆa⟩\n−2\n0\n2\n0\n1\n2\n0\n10\n20\nt (ns)\n0.0\n0.5\n1.0\nPe\n−200\n0\n200\nδr/2π (MHz)\n0.0\n0.5\n1.0\n|0, e⟩\n|1, g⟩\n2g\nγκ\nκγ\nFIG. 20\nNumerical simulations of the qubit-oscillator mas-\nter equation for (a,c,e) the time evolution starting from\nthe bare state |0, e⟩(light",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-041",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Strong coupling regime",
+      "pageStart": 36,
+      "pageEnd": 38,
+      "target": "../sections/sec-041-3-strong-coupling-regime.md",
+      "narrative": null,
+      "content": "We now turn to the case where the coupling strength\noverwhelms the qubit and cavity decay rates, g > κ, γ2.\nIn this regime, light-matter interaction is strong enough\nfor a single quantum to be coherently exchanged between\nthe electromagnetic ﬁeld and the qubit before it is ir-\nreversibly lost to the environment. In other words, at\nresonance ∆= 0 the splitting 2g between the two dressed\neigenstates {|g, 1⟩, |e, 0⟩} of Eq. (121) is larger than their\nlinewidth κ/2 + γ2 and can be resolved spectroscopically.\nWe note that, with the eigenstates being half-photon and\nhalf-qubit8, the above expression",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-042",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "B Dispersive regime",
+      "pageStart": 38,
+      "pageEnd": 38,
+      "target": "../sections/sec-042-b-dispersive-regime.md",
+      "narrative": null,
+      "content": "For most quantum computing experiments, it is com-\nmon to work in the dispersive regime where, as already\ndiscussed in Sec. III.C, the qubit is strongly detuned from\nthe oscillator with |∆| ≫g. There, the dressed eigenstates\nare only weakly entangled qubit-oscillator states. This\nis to be contrasted to the resonant regime where these\neigenstates are highly entangled resulting in the qubit and\nthe oscillator to completely lose their individual character.\nIn the two-level system approximation, the dispersive\nregime is well described by the Hamiltonian ˆHdisp of\nEq. (107). There, we had interpret",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-043",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Qubit Spectroscopy",
+      "pageStart": 38,
+      "pageEnd": 39,
+      "target": "../sections/sec-043-1-qubit-spectroscopy.md",
+      "narrative": null,
+      "content": "To simplify the discussion, we ﬁrst consider spectro-\nscopically probing the qubit assuming that the oscillator\nremains in its vacuum state. This is done by applying a\ncoherent ﬁeld of amplitude αd and frequency ωd to the\nqubit, either via a dedicated voltage gate on the qubit or\nto the input port of the resonator. Ignoring the resonator\n−10\n0\n10\nδq/2π (MHz)\n−40\n−30\n−10\n0\n−20\nphase, φ (deg)\n0.0\n0.5\n1.0\n0.0\n0.2\n0.4\nPe\n1\n0\n0\n2\n(ΩR/2π)2 (MHz2)\n(ΩR/2π)2 (MHz2)\n(b)\n(c)\n(a)\nγq/2π (MHz)\nFIG. 24 Power broadening of the qubit line. (a) Excited qubit\npopulation (left vertical axis) and phase (right vert",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-044",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "AC-Stark shift and measurement-induced broadening",
+      "pageStart": 39,
+      "pageEnd": 41,
+      "target": "../sections/sec-044-2-ac-stark-shift-and-measurement-induced-broaden.md",
+      "narrative": null,
+      "content": "In the above discussion, we have implicitly assumed that\nthe amplitude of the measure tone is such that the intra-\ncavity photon population is vanishingly small, ⟨ˆa†ˆa⟩→\n0. As is made clear by Eq. (126), increase in photon\npopulation leads to a qubit frequency shift by an average\nvalue of 2χ⟨ˆa†ˆa⟩. Figure 25(a) shows this ac-Stark shift\nin the steady-state qubit population as a function of\nspectroscopy frequency for three diﬀerent probe drive\npowers. Taking advantage of the dependence of the qubit\nfrequency on measurement power, prior knowledge of the\nvalue of χ allows one to infer the intra",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-045",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "C Beyond strong coupling: ultrastrong coupling regime",
+      "pageStart": 41,
+      "pageEnd": 42,
+      "target": "../sections/sec-045-c-beyond-strong-coupling-ultrastrong-coupling-re.md",
+      "narrative": null,
+      "content": "We have discussed consequences of the strong coupling,\ng > κ, γ2, and strong dispersive, χ > κ, γ2, regimes which\ncan both easily be realized in circuit QED. Although\nthe eﬀect of light-matter interaction has important conse-\nquences, in both these regimes g is small with respect to\nthe system frequencies, ωr, ωq ≫g, a fact that allowed\nus to safely drop counter-rotating terms from Eq. (30).\nIn the case of a two-level system this allowed us to work\nwith the Jaynes-Cummings Hamiltonian Eq. (34). The\nsituation where these terms can no longer be neglected is\nknown as the ultrastrong coupling regi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-046",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "VII Quantum computing with circuit QED",
+      "pageStart": 42,
+      "pageEnd": 42,
+      "target": "../sections/sec-046-vii-quantum-computing-with-circuit-qed.md",
+      "narrative": null,
+      "content": "One of the reasons for the rapid growth of circuit QED\nas a ﬁeld of research is its prominent role in quantum\ncomputing. The transmon is today the most widely used\nsuperconducting qubit, and the dispersive measurement\ndescribed in Sec. V is the standard approach to qubit\nreadout. Moreover, the capacitive coupling between trans-\nmons that are fabricated in close proximity can be used to\nimplement two-qubit gates. Alternatively, the transmon-\nresonator electric dipole interaction can also be used to\nimplement such gates between qubits that are separated\nby distances as large as a centimeter, the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-047",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Single-qubit control",
+      "pageStart": 42,
+      "pageEnd": 44,
+      "target": "../sections/sec-047-a-single-qubit-control.md",
+      "narrative": null,
+      "content": "Arbitrary single-qubit rotations can be realized in an\nNMR-like fashion with voltage drives at the qubit fre-\nquency (Blais et al., 2007, 2004). One approach is to\ndrive the qubit via one of the resonator ports (Wallraﬀ\net al., 2005). Because of the large qubit-resonator de-\ntuning, a large fraction of the input power is reﬂected\nat the resonator, something that can be compensated by\nincreasing the power emitted by the source. The reader\nwill recognize that this approach is very similar to a qubit\nmeasurement but, because of the very large detuning, with\nδr ≫χ such that αe −αg ∼0 according to",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-048",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "B Two-qubit gates",
+      "pageStart": 44,
+      "pageEnd": 44,
+      "target": "../sections/sec-048-b-two-qubit-gates.md",
+      "narrative": null,
+      "content": "Two-qubit gates are generally more challenging to re-\nalize than single-qubit gates.\nError rates for current\ntwo-qubit gates are typically around one to a few per-\ncent, which is an order of magnitude higher than those\nof single-qubit gates. Recent experiments are, however,\nclosing this gap (Foxen et al., 2020). Improving two-qubit\ngate ﬁdelities at short gate times is a very active area\nof research, and a wide variety of approaches have been\ndeveloped. A key challenge in realizing two-qubit gates is\nthe ability to rapidly turn interactions on and oﬀ. While\nfor single-qubit gates this is done",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-049",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Qubit-qubit exchange interaction",
+      "pageStart": 44,
+      "pageEnd": 44,
+      "target": "../sections/sec-049-1-qubit-qubit-exchange-interaction.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-050",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "a Direct capacitive coupling",
+      "pageStart": 44,
+      "pageEnd": 46,
+      "target": "../sections/sec-050-a-direct-capacitive-coupling.md",
+      "narrative": null,
+      "content": "One of the conceptually sim-\nplest ways to realize two-qubit gates is through direct\ncapacitive coupling between the qubits, see Fig. 29(a). In\nanalogy with Eq. (32), the Hamiltonian describing this\nsituation reads\nˆH = ˆHq1 + ˆHq2 + ℏJ(ˆb†\n1ˆb2 + ˆb1ˆb†\n2),\n(133)\nwhere ˆHqi = ℏωqiˆb†\niˆbi −ECi(ˆb†\ni)2ˆb2\ni /2 is the Hamiltonian\nof the ith transmon and ˆbi the corresponding annihilation\nQubit 1\nQ1\nQubit 2\nCoupler\ng1\ng2 Q2\nC\nQubit 1\nQubit 2\ng1\ng2\nQ1\nQ2\nC\nJ\nTunable\nqubit 1\nTunable\nqubit 2\nQ1\nQ2\nTunable\nqubit 1\nTunable\nqubit 2\nCoupler\ng1\ng2\nQ1\nQ2\nC\n(a)\n(b)\n(c)\n(d)\nFIG. 29\nSchematic illustration o",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-051",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "b Resonator mediated coupling",
+      "pageStart": 46,
+      "pageEnd": 47,
+      "target": "../sections/sec-051-b-resonator-mediated-coupling.md",
+      "narrative": null,
+      "content": "An alternative to the\nabove approach is to use a resonator as a quantum\nbus mediating interactions between two qubits, see\nFig. 29(b) (Blais et al., 2007, 2004; Majer et al., 2007). An\nadvantage compared to direct coupling is that the qubits\ndo not have to be fabricated in close proximity to each\nother. With the qubits coupled to the same resonator,\nand in the absence of any direct coupling between the\nqubits, the Hamiltonian describing this situation is\nˆH = ˆHq1 + ˆHq2 + ℏωrˆa†ˆa +\n2\nX\ni=1\nℏgi(ˆa†ˆbi + ˆaˆb†\ni).\n(136)\nOne way to make use of this pairwise interaction is, as-\nsuming the resona",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-052",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Flux-tuned 11-02 phase gate",
+      "pageStart": 47,
+      "pageEnd": 47,
+      "target": "../sections/sec-052-2-flux-tuned-11-02-phase-gate.md",
+      "narrative": null,
+      "content": "The 11-02 phase gate is a controlled-phase gate that\nis well suited to weakly anharmonic qubits such as trans-\nmons (DiCarlo et al., 2009; Strauch et al., 2003). It is\nobtained from the exchange interaction of Eq. (133) and\ncan thus be realized through direct (static or tunable)\nqubit-qubit coupling or indirect coupling via a resonator\nbus.\nIn contrast to the\n√\niSWAP gate, the 11-02 phase gate\nis not based on tuning the qubit transition frequencies\nbetween the computational states into resonance with\neach other, but rather exploits the third energy level of\nthe transmon. The 11-02 gate relies",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-053",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "All-microwave gates",
+      "pageStart": 47,
+      "pageEnd": 48,
+      "target": "../sections/sec-053-3-all-microwave-gates.md",
+      "narrative": null,
+      "content": "Because the on/oﬀratio of the gates discussed above\nis controlled by the detuning between the qubits, it is\nnecessary to tune the qubit frequencies over relatively\nlarge frequency ranges or, alternatively, to have tunable\ncoupling elements. In both cases, having a handle on\nthe qubit frequency or qubit-qubit coupling opens the\nsystem to additional dephasing. Moreover, changing the\nqubit frequency over large ranges can lead to accidental\nresonance with other qubits or uncontrolled environmental\nmodes, resulting in energy loss. For these reasons, it\ncan be advantageous to control two-qubit gates",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-054",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "a Resonator-induced phase gate",
+      "pageStart": 48,
+      "pageEnd": 48,
+      "target": "../sections/sec-054-a-resonator-induced-phase-gate.md",
+      "narrative": null,
+      "content": "The RIP gate relies on\ntwo strongly detuned qubits that are dispersively coupled\nto a common resonator mode. The starting point is thus\nEq. (137) where we now neglect the J coupling by taking\n|ωq1 −ωq2| ≫J. In the two-level approximation and\naccounting for a drive on the resonator, this situation is\ndescribed by the Hamiltonian\nˆH′/ℏ= ˜ωq1\n2 ˆσz1 + ˜ωq2\n2 ˆσz2 + ˜ωrˆa†ˆa\n+\n2\nX\ni=1\nχiˆa†ˆaˆσzi + ε(t)(ˆa†e−iωdt + ˆaeiωdt),\n(141)\nwhere ε(t) is the time-dependent amplitude of the res-\nonator drive and ωd its frequency. Note that we also\nneglect the resonator self-Kerr nonlinearity.\nThe gate is rea",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-055",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "b Cross-resonance gate",
+      "pageStart": 48,
+      "pageEnd": 49,
+      "target": "../sections/sec-055-b-cross-resonance-gate.md",
+      "narrative": null,
+      "content": "The cross-resonance gate is based\non qubits that are detuned from each other and cou-\npled by an exchange term J of the form of Eq. (133) or\nEq. (137) (Chow et al., 2011; Rigetti and Devoret, 2010).\nWhile the RIP gate relies on oﬀ-resonant driving of a\ncommon oscillator mode, this gate is based on directly\ndriving one of the qubits at the frequency of the other.\nMoreover, since the resonator is not directly used and, in\nfact, ideally remains in its vacuum throughout the gate,\nthe J coupling can be mediated by a resonator or by\ndirect capactitive coupling.\nIn the two-level approximation and in",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-056",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Parametric gates",
+      "pageStart": 49,
+      "pageEnd": 51,
+      "target": "../sections/sec-056-4-parametric-gates.md",
+      "narrative": null,
+      "content": "As we have already discussed, a challenge in realizing\ntwo-qubit gates is activating a coherent interaction be-\ntween two qubits with a large on/oﬀratio. The gates\ndiscussed so far have aimed to achieve this in diﬀerent\nways. The\n√\niSWAP and the 11-02 gates are based on ﬂux-\ntuning qubits into a resonance condition or on a tunable\ncoupling element. The RIP gate is based on activating\nan eﬀective qubit-qubit coupling by driving a resonator\nand the CR gate by driving one of the qubits. Another\napproach is to activate an oﬀ-resonant interaction by\nmodulating a qubit frequency, a resonator frequen",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-057",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "C Encoding a qubit in an oscillator",
+      "pageStart": 51,
+      "pageEnd": 53,
+      "target": "../sections/sec-057-c-encoding-a-qubit-in-an-oscillator.md",
+      "narrative": null,
+      "content": "So far we have discussed encoding of quantum informa-\ntion into the ﬁrst two energy levels of an artiﬁcial atom,\nthe cavity being used for readout and two-qubit gates.\nHowever, cavity modes often have superior coherence\nproperties than superconducting artiﬁcial atoms, some-\nthing that is especially true for the 3D cavities discussed\nin Sec. II.C (Reagor et al., 2016). This suggests that\nencoding quantum information in the oscillator mode can\nbe advantageous. Using oscillator modes to store and\nmanipulate quantum information can also be favorable\nfor quantum error correction which is an essenti",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-058",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "VIII Quantum optics on a chip",
+      "pageStart": 53,
+      "pageEnd": 54,
+      "target": "../sections/sec-058-viii-quantum-optics-on-a-chip.md",
+      "narrative": null,
+      "content": "The strong light-matter interaction realized in circuit\nQED together with the ﬂexibility allowed in designing and\noperating superconducting quantum circuits has opened\nthe possibility to explore the rich physics of quantum\noptics at microwave frequencies in circuits. As discussed\npreviously it has, for example, made possible the clear\nobservation of vacuum Rabi splitting, of photon-number\nsplitting in the strong-dispersive regime, as well as of\nsignatures of ultrastrong light-matter coupling. The new\nparameter regimes that can be achieved in circuit QED\nhave also made it possible to test some",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-059",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Intra-cavity fields",
+      "pageStart": 54,
+      "pageEnd": 54,
+      "target": "../sections/sec-059-a-intra-cavity-fields.md",
+      "narrative": null,
+      "content": "Because superconducting qubits can rapidly be tuned\nover a wide frequency range, it is possible to bring them\nin and out of resonance with a cavity mode on a time\nscale which is fast with respect to 1/g, the inverse of the\nqubit-cavity coupling strength. For all practical purposes,\nthis is equivalent to the thought experiment of moving\nan atom in and out of the cavity in cavity QED. An\nexperiment by Hofheinz et al. (2008) took advantage\nof this possibility to prepare the cavity in Fock states\nup to |n = 6⟩. With the qubit and the cavity in their\nrespective ground states and the two systems lar",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-060",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "B Quantum-limited amplification",
+      "pageStart": 54,
+      "pageEnd": 56,
+      "target": "../sections/sec-060-b-quantum-limited-amplification.md",
+      "narrative": null,
+      "content": "Driven by the need for fast, high-ﬁdelity single-shot\nreadout of superconducting qubits, superconducting low-\nnoise linear microwave ampliﬁers are a subject of intense\nresearch. There are two broad classes of linear ampliﬁers.\nFirst, phase-preserving ampliﬁers that amplify equiva-\nlently both quadratures of the signal. Quantum mechanics\nimposes that these ampliﬁers add a minimum of half a pho-\nton of noise to the input signal (Caves, 1982; Caves et al.,\n2012; Clerk et al., 2010). Second, phase-sensitive ampli-\nﬁers which amplify one quadrature of the signal while\nsqueezing the orthogonal quadr",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-061",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "C Propagating fields and their characterization",
+      "pageStart": 56,
+      "pageEnd": 56,
+      "target": "../sections/sec-061-c-propagating-fields-and-their-characterization.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-062",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Itinerant single and multi-photon states",
+      "pageStart": 56,
+      "pageEnd": 56,
+      "target": "../sections/sec-062-1-itinerant-single-and-multi-photon-states.md",
+      "narrative": null,
+      "content": "In addition to using qubits to prepare and characterize\nquantum states of intra-cavity ﬁelds, it is also possible to\ntake advantage of the strong nonlinearity provided by a\nqubit to prepare states of propagating ﬁelds at the output\nof a cavity. This can be done, for example, in a cavity\nwith relatively large decay rate κ by tuning a qubit into\nand out of resonance with the cavity (Bozyigit et al., 2011)\nor by applying appropriatly chosen drive ﬁelds (Houck\net al., 2007). Alternatively, it is also possible to change\nthe cavity decay rate in time to create single-photon\nstates (Sete et al., 2013",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-063",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Squeezed microwave fields",
+      "pageStart": 56,
+      "pageEnd": 58,
+      "target": "../sections/sec-063-2-squeezed-microwave-fields.md",
+      "narrative": null,
+      "content": "Operated in the phase-sensitive mode, quantum-limited\nampliﬁers are sources of squeezed radiation. Indeed, for\nδ = 0 and ignoring the correction terms, the JPA Hamil-\ntonian of Eq. (159) is the generator of the squeezing\ntransformation\nS(ζ) = e\n1\n2 ζ∗ˆa2−1\n2 ζˆa†2,\n(160)\nwhich takes vacuum to squeezed vacuum, |ζ⟩= S(ζ)|0⟩.\nIn this expression, ζ = reiθ with r the squeezing parame-\nter and θ the squeezing angle. As illustrated in Fig. 33(a),\nthe action of S(ζ) on vacuum is to ‘squeeze’ one quadra-\nture of the ﬁeld at the expense of ‘anti-squeezing’ the\nCirculator\nSqueezed\nvacuum\nTransmon in\n3D c",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-064",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "D Remote Entanglement Generation",
+      "pageStart": 58,
+      "pageEnd": 59,
+      "target": "../sections/sec-064-d-remote-entanglement-generation.md",
+      "narrative": null,
+      "content": "Several approaches to entangle nearby qubits have been\ndiscussed in Sec. VII. In some instances it can, however,\nbe useful to prepare entangled states of qubits separated\nby larger distances.\nTogether with protocols such as\nquantum teleportation, entanglement between distant\nquantum nodes can be the basis of a ‘quantum internet’\n(Kimble, 2008). Because optical photons can travel for rel-\natively long distances in room temperature optical ﬁber\nwhile preserving their quantum coherence, this vision\nappears easier to realize at optical than at microwave fre-\nquencies. Nevertheless, given that supe",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-065",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "E Waveguide QED",
+      "pageStart": 59,
+      "pageEnd": 60,
+      "target": "../sections/sec-065-e-waveguide-qed.md",
+      "narrative": null,
+      "content": "The bulk of this review is concerned with the strong\ncoupling of artiﬁcial atoms to the conﬁned electromagnetic\nﬁeld of a cavity.\nStrong light-matter coupling is also\npossible in free space with an atom or large dipole-moment\nmolecule by tightly conﬁning an optical ﬁeld in the vicinity\nof the atom or molecule (Schuller et al., 2010). A signature\nof strong coupling in this setting is the extinction of the\ntransmitted light by the single atom or molecule acting\nas a scatterer. This extinction results from destructive\ninterference of the light beam with the collinearly emitted\nradiation from the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-066",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "F Single microwave photon detection",
+      "pageStart": 60,
+      "pageEnd": 62,
+      "target": "../sections/sec-066-f-single-microwave-photon-detection.md",
+      "narrative": null,
+      "content": "The development of single-photon detectors at infrared,\noptical and ultraviolet frequencies has been crucial to\nthe ﬁeld of quantum optics and in fundamental tests of\nquantum physics (Eisaman et al., 2011; Hadﬁeld, 2009).\nHigh-eﬃciency photon detectors are, for example, one of\nthe elements that allowed the loophole-free violation of\nBell’s inequality (Giustina et al., 2015; Hensen et al., 2015;\nShalm et al., 2015). Because microwave photons have\norders of magnitude less energy than infrared, optical or\nultraviolet photons, the realization of a photon detector\nat microwave frequencies is more c",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-067",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Acknowledgments",
+      "pageStart": 62,
+      "pageEnd": 62,
+      "target": "../sections/sec-067-acknowledgments.md",
+      "narrative": null,
+      "content": "We thank Alexandre Choquette-Poitevin, Agustin Di\nPaolo, Christopher Eichler, Jens Koch, Dany Lachance-\nQuirion, Yasunobu Nakamura, William Oliver, Alexandru\nPetrescu, Baptiste Royer, Gerd Sch¨on and Irfan Siddiqi\nfor discussions and comments on the manuscript. This\nwork was undertaken thanks to funding from NSERC,\nthe Canada First Research Excellence Fund, the U.S.\nArmy Research Oﬃce Grant No. W911NF-18-1-0411 and\nW911NF-18-1-0212, and the Australian Research Coun-\ncil (ARC) via Discovery Early Career Research Award\n(DECRA) DE190100380.\nL\nC\nCS\nEJ\n(a)\n(b)\nCg\nΦC\nΦA\nΦB\nVg\nAB\nBC\nFIG. 34 (a) Volta",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-068",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Hamiltonian of a voltage biased transmon",
+      "pageStart": 62,
+      "pageEnd": 62,
+      "target": "../sections/sec-068-a-hamiltonian-of-a-voltage-biased-transmon.md",
+      "narrative": null,
+      "content": "An excellent introduction to the quantization of electro-\nmagnetic circuits can be found in Vool and Devoret (2017).\nHere, we only give a brief introduction to this topic by\nmeans of two examples that are used throughout this\nreview: a transmon qubit biased by an external voltage\nsource, and a transmon coupled to an LC oscillator.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-069",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Classical gate voltage",
+      "pageStart": 62,
+      "pageEnd": 63,
+      "target": "../sections/sec-069-1-classical-gate-voltage.md",
+      "narrative": null,
+      "content": "Consider ﬁrst the circuit shown in Fig. 34(a), illustrat-\ning a transmon biased by an external voltage Vg. Follow-\ning Vool and Devoret (2017), we start by associating a\nbranch ﬂux Φi(t) =\nR t\n−∞dt′ Vi(t′) to each branch of the\ncircuit, with Vi the voltage across branch i = A, B, C\nindicated in Fig. 34(a). Because Kirchoﬀ’s laws impose\nconstraints between the branch ﬂuxes, these ﬂuxes are not\nindependent variables and are therefore not independent\ndegrees of freedom of the circuit. Indeed, Kirchoﬀ’s volt-\nage law dictates that VC + VB + VA = Vg + ˙ΦB + ˙ΦA = 0\nwhere we have used the sign conve",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-070",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Coupling to an LC oscillator",
+      "pageStart": 63,
+      "pageEnd": 63,
+      "target": "../sections/sec-070-2-coupling-to-an-lc-oscillator.md",
+      "narrative": null,
+      "content": "As a model for the simplest realization of circuit QED,\nwe now replace the voltage source by an LC oscillator, see\nFig. 34(b). The derivation follows the same steps as before,\nnow with Vg + ˙ΦB −˙ΦA = 0 and IA + IB = 0 because of\nthe diﬀerent choice of orientation for branch A. Moreover,\nat the node labelled BC we have IB = IC. Eliminating\nΦB as before and using the constitutive relations for the\ncapacitance C and inductance L of the LC oscillator\nto express the current through the oscillator branch as\nIC = C ¨ΦC + ΦC/L, we ﬁnd\nC ¨ΦC + ΦC\nL = Cg(¨ΦA −¨ΦC).\n(A6)\nIn contrast to the above example",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-071",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "B Unitary transformations",
+      "pageStart": 63,
+      "pageEnd": 64,
+      "target": "../sections/sec-071-b-unitary-transformations.md",
+      "narrative": null,
+      "content": "We introduce a number of unitary transformations often\nemployed in the ﬁeld of circuit QED. The starting point\nis the usual transformation\nˆHU = ˆU † ˆH ˆU −iℏˆU † ˙ˆU,\n(B1)\nof a Hamiltonian under a time-dependent unitary ˆU with\nthe corresponding transformation for the states |ψU⟩=\nˆU †|ψ⟩. Since the unitary can be written as ˆU = exp(−ˆS)\nwith ˆS an anti-Hermitian operator, a very useful result\nin this context is the Baker-Campbell-Hausdorﬀ(BCH)\nformula, which holds for any two operators ˆS and ˆH\ne\nˆS ˆHe−ˆS = ˆH + [ ˆS, H] + 1\n2![ ˆS, [ ˆS, ˆH]] + . . .\n=\n∞\nX\nn=0\n1\nn!Cn\nˆS[ ˆH],\n(B2)\nwhere",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-072",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Schrieffer-Wolff perturbation theory",
+      "pageStart": 64,
+      "pageEnd": 64,
+      "target": "../sections/sec-072-1-schrieffer-wolff-perturbation-theory.md",
+      "narrative": null,
+      "content": "We often seek unitary transformation that diagonalize\nthe Hamiltonian of an interacting system. Exact diag-\nonalization can, however, be impractical, and we must\nresort to ﬁnding an eﬀective Hamiltonian which describes\nthe physics at low energies using perturbation theory. A\ngeneral approach to perturbation theory which we follow\nhere is known as a SchrieﬀerWolﬀtransformation (Bravyi\net al., 2011; Schrieﬀer and Wolﬀ, 1966). The starting\npoint is a generic Hamiltonian of the form\nˆH = ˆH0 + ˆV ,\n(B3)\nwith typically ˆH0 some free Hamiltonian and ˆV a pertur-\nbation. We divide the total Hilbert s",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-073",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Schrieffer-Wolff for a multilevel system coupled to an oscillator in the dispersive regime",
+      "pageStart": 64,
+      "pageEnd": 65,
+      "target": "../sections/sec-073-2-schrieffer-wolff-for-a-multilevel-system-coupl.md",
+      "narrative": null,
+      "content": "oscillator in the dispersive regime\nAs an application of the general result of Eq. (B7)\nwe consider in this section a situation that is commonly\nencoutered in circuit QED: An arbitrary artiﬁcial atom\ncoupled to a single mode oscillator in the dispersive regime.\nBoth the transmon artiﬁcial atom and the two-level sys-\ntem discussed in Sec. III.C are special cases of this more\ngeneral example. The artiﬁcial atom, here taken to be a\ngeneric multilevel system, is described in its eigenbasis\nwith the Hamiltonian ˆHatom = P\nj ℏωj|j⟩⟨j|. The full\nHamiltonian is therefore given by\nˆH = ℏωrˆa†ˆa +\nX\nj\nℏ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-074",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "a The transmon",
+      "pageStart": 65,
+      "pageEnd": 65,
+      "target": "../sections/sec-074-a-the-transmon.md",
+      "narrative": null,
+      "content": "The transmon capacitively coupled to an oscillator is\none example of the above result.\nFrom Eq. (32), we\nidentify the free Hamiltonian as\nˆH0 = ℏωrˆa†ˆa + ℏωqˆb†ˆb −EC\n2\nˆb†ˆb†ˆbˆb,\n(B14)\nand the perturbation as\nˆV = ℏg(ˆb†ˆa + ˆbˆa†).\n(B15)\nIn this nonlinear oscillator approximation for the trans-\nmon, the transmon eigenstates are number states ˆb†ˆb|j⟩=\nj|j⟩, with j = 0, 1, . . . , ∞. Moreover, the coupling opera-\ntor is ˆB = ℏgˆb, and thus\ngj,j+1 = g⟨j|ˆb|j + 1⟩= g\np\nj + 1 = g∗\nj,j+1,\n(B16)\nwhile all other matrix elements gij are zero. We conse-\nquently ﬁnd\nΛj = χj−1,j =\njg2\nωq −EC/ℏ(j −1)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-075",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "b The Jaynes-Cummings model",
+      "pageStart": 65,
+      "pageEnd": 66,
+      "target": "../sections/sec-075-b-the-jaynes-cummings-model.md",
+      "narrative": null,
+      "content": "It is interesting to contrast the above result in which the\ntransmon is treated as a multilevel system with the result\nobtained if the artiﬁcial atom is truncated to a two-level\nsystem before performing the Schireﬀer-Wolﬀtransfor-\nmation. That is, we start with the Jaynes-Cummings\nHamiltonian\nˆHJC = ℏωrˆa†ˆa + ℏωq\n2 ˆσz + ℏg(ˆa†ˆσ−+ ˆaˆσ+).\n(B20)\nIdentifying the ﬁrst two terms as the unperturbed Hamil-\ntonian ˆH0 and the last term as the interaction ˆV , we\ncan again apply Eq. (B7).\nAlternatively, the result\ncan be found more directly from Eq. (B13) by taking\ng01 = g∗\n01 = g and all other gij",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-076",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Bogoliubov approach to the dispersive regime",
+      "pageStart": 66,
+      "pageEnd": 67,
+      "target": "../sections/sec-076-3-bogoliubov-approach-to-the-dispersive-regime.md",
+      "narrative": null,
+      "content": "We derive the results presented in Sec. III.C.2. Our\nstarting point is thus the transmon-resonator Hamilto-\nnian Eq. (32) and our ﬁnal result the dispersive Hamilto-\nnian of Eq. (50).\nIt is ﬁrst useful to express Eq. (32) as a sum of a linear\nand a nonlinear part, ˆH = ˆHL + ˆHNL where\nˆHL = ℏωrˆa†ˆa + ℏωqˆb†ˆb + ℏg(ˆb†ˆa + ˆbˆa†),\n(B22)\nˆHNL = −EC\n2\nˆb†ˆb†ˆbˆb.\n(B23)\nThe linear Hamiltonian ˆHL can be diagonalized exactly\nwith the Bogoliubov transformation\nˆU = exp\nh\nΛ(ˆa†ˆb −ˆaˆb†)\ni\n.\n(B24)\nUnder this unitary transformation, the annihilation op-\nerators transform as ˆU †ˆa ˆU = cos(Λ)ˆa + si",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-077",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Off-resonantly driven transmon",
+      "pageStart": 67,
+      "pageEnd": 67,
+      "target": "../sections/sec-077-4-off-resonantly-driven-transmon.md",
+      "narrative": null,
+      "content": "We derive Eq. (132) describing the ac-Stark shift re-\nsulting from an oﬀ-resonant drive on a transmon qubit.\nOur starting point is Eq. (129) which takes the form\nˆH(t) = ℏωqˆb†ˆb −EC\n2 (ˆb†)2ˆb2 + ℏϵ(t)ˆb† + ℏϵ∗(t)ˆb, (B33)\nwhere we have deﬁned ϵ(t) = ε(t)e−iωdt−iφd. To account\nfor a possible time-dependence of the drive envelope ε(t)\nit is useful to apply the time-dependent displacement\ntransformation\nˆU(t) = eα∗(t)ˆb−α(t)ˆb†.\n(B34)\nUnder ˆU(t), ˆb transforms to ˆU †ˆb ˆU = ˆb −α(t), while\nˆU † ˙ˆU = ˙α∗(t)ˆb −˙α(t)ˆb†.\n(B35)\nUsing these expressions, the transformed Hamiltonian\nbecomes\nˆH′ =",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-078",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "C Input-output theory",
+      "pageStart": 67,
+      "pageEnd": 69,
+      "target": "../sections/sec-078-c-input-output-theory.md",
+      "narrative": null,
+      "content": "Following closely Yurke (2004) and Yurke and Denker\n(1984), we derive the input-output equations of Sec. IV.B.\nAs illustrated in Fig. 11, we consider an LC oscillator\nlocated at x = 0 and which is capacitively coupled to\na semi-inﬁnite transmission line extending from x = 0\nto ∞. In analogy with Eq. (7), the Hamiltonian for the\ntransmission line is\nˆHtml =\nZ ∞\n−∞\ndx θ(x)\n\u001a ˆQtml(x)2\n2c\n+\nh\n∂x ˆΦtml(x)\ni2\n2l\n\u001b\n, (C1)\nwhere c and l are, respectively, the capacitance and induc-\ntance per unit length, and θ(x) the Heaviside step func-\ntion. The ﬂux and charge operators satisfy the canonical\ncommut",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2005.12667v1/blocks/prose-sec-079",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 69,
+      "pageEnd": 82,
+      "target": "../sections/sec-079-references.md",
+      "narrative": null,
+      "content": "Abdo, B., N. T. Bronn, O. Jinka, S. Olivadese, A. D. C´orcoles,\nV. P. Adiga, M. Brink, R. E. Lake, X. Wu, D. P. Pappas,\nand J. M. Chow, 2019, Nature Communications 10(1), 3154.\nAbdo, B., A. Kamal, and M. Devoret, 2013, Phys. Rev. B\n87(1), 014508.\nAbdumalikov, A. A., O. Astaﬁev, A. M. Zagoskin, Y. A.\nPashkin, Y. Nakamura, and J. S. Tsai, 2010, Phys. Rev.\nLett. 104(19), 193601.\nAbragam, A., 1961, Principles of Nuclear Magnetism (Oxford\nUniversity Press).\nAl-Saidi, W. A., and D. Stroud, 2001, Phys. Rev. B 65(1),\n014512.\nAndersen, C. K., and A. Blais, 2017, New Journal of Physics\n19(2), 023022, IS",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "appendix-standard-model",
+ "hashes": {
+  "ar": "a227dec10cb73745",
+  "es": "27ada4eb5f81e718",
+  "fr": "df084ca9f7f7a0ec",
+  "ru": "1e49d0a544773dd3",
+  "zh": "4d7e732fb52f22ea"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Standard Model Parameter and Categorical Gauge Ledger",
+   "hash": "a787b5a785fab1b8",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وسائط النموذج القياسي والسجل المعياري الفئوي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Registro de parámetros del Modelo Estándar y de gauge categórico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Registre des paramètres du Modèle standard et de la jauge catégorique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Реестр параметров Стандартной модели и категорных калибровочных величин",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "标准模型参数与范畴规范账目",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Scope and categorical gauge symmetry",
+   "hash": "a0e29a01d50f763f",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "النطاق والتناظر المعياري الفئوي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Alcance y simetría de gauge categórica",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Portée et symétrie de jauge catégorique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Рамки и категорная калибровочная симметрия",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "范围与范畴规范对称性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Hecke realization and hypercharge invariant",
+   "hash": "3b65f4fe0ccdc6e0",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تحقيق هيكه ولا متغير الشحنة الفائقة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Realización de Hecke e invariante de hipercarga",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Réalisation de Hecke et invariant d'hypercharge",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Реализация Гекке и инвариант гиперзаряда",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "赫克实现与超荷不变量",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Archimedean truncation and colour--orbital gates",
+   "hash": "303147f6932e901b",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "البتر الأرخميدي وبوابات اللون–المدار",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Truncamiento arquimediano y compuertas color--orbital",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Troncature archimédienne et points de contrôle couleur–orbitale",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Архимедово усечение и цветово--орбитальные шлюзы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "阿基米德截断与色–轨道关卡",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The 26 parameters of the Standard Model",
+   "hash": "6ba9eb9352439c01",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وسائط النموذج القياسي الستة والعشرون",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Los 26 parámetros del Modelo Estándar",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Les 26 paramètres du Modèle standard",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "26 параметров Стандартной модели",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "标准模型的 26 个参数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Results surface, gating objects, and open problems",
+   "hash": "ab7422855b390da3",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "سطح النتائج، وكائنات البوّابات، والمسائل المفتوحة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Superficie de resultados, objetos de control y problemas abiertos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Surface des résultats, objets de contrôle et problèmes ouverts",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Поверхность результатов, шлюзовые объекты и открытые проблемы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "结果面、关卡对象与未决问题",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

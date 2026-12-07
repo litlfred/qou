@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qbc7",
+  "dcterms:title": "Lean-encode the CITED RSZ assertions so a mis-citation is a type error, not prose drift",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T09:35:00Z",
+  "dcterms:modified": "2026-11-23T20:54:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qbc7--lean-encode-the-cited-rsz-assertions-so-a-mis-citati.md"
+  },
+  "dcterms:description": "**Motivation — a real incident, this session.** The chain \"C1 slope 1/2 =>\nRSZ level d=2 => B_{q,2} => F(P1,P2) = C^2 => two Stokes multipliers\" stood in\nthe corpus since 2026-08-01 and drove a staged attack plan. Reading RSZ §3.3\nshowed the pivotal step inverts the meaning of the central parameter: RSZ p.38\ndefines `d := mu_2 - mu_1 in N` (the DIFFERENCE of two consecutive slopes), not\nthe denominator of one slope, and §3.3 is titled \"in the case of INTEGRAL\nSLOPES\". See `qou-qbp5`.\n\n**Prose citations do not typecheck. Typed statements do.** Had the cited\nassertions been Lean declarations with their hypotheses as binders, applying them\nto a single non-integral slope would have failed to elaborate. That is the point\nof this bean: not to re-prove RSZ, but to make the *interfaces* of the results we\ncite explicit enough that misuse is mechanically visible.\n\n## Design (respect the anti-vacuity rules)\n\nTwo tiers, and do NOT blur them:\n\n**Tier A — provable outright, prove it.** Purely combinatorial content of the\ncited statements, no external input needed:\n\n1. `dim F(P1..Pk) = sum_{i<j} r_i r_j (mu_j - mu_i)` (RSZ Thm 3.3.5) as a\n   DEFINITION `rszIsoformalDim`, plus the theorem that it is **0 when k = 1**\n   (empty sum). This is the fact that killed the C1 framing, so it should be a\n   lemma, not a remark.\n2. `rszLevel mu1 mu2 := mu2 - mu1` as a def with the two-slope arity visible in\n   the signature. A single slope simply cannot be supplied to it.\n3. The kernel recurrence + growth -- **ALREADY DONE** (`qou-qbk1`,\n   `QBorelKernelLevel`). Cross-reference rather than redo.\n\n**Tier B — external results, §3b conditional classes.** RSZ's classification\ntheorems are not going to be proved here. Encode each as a `class` whose fields\ncarry its ACTUAL content and, critically, its HYPOTHESES:\n\n- integral-slope hypothesis of §3.3 (`forall i, mu_i in Z`)\n- strict ordering `mu_1 < ... < mu_k`\n- `k >= 2` where the statement needs two slopes\n\nDownstream results cite the class as an `[Instance]` binder (§3b-cond), so any\nconsumer inherits the hypotheses in its type.\n\n**Vacuity discipline (STRICT).** Per §3b-tax the carriers must ASSERT something:\nno empty `class C : Prop`, no field typed `: True`, no docstring promising\nproperties that are not encoded. A class that merely names \"RSZ Thm 3.3.5\"\nwithout carrying the integral-slope and `k >= 2` hypotheses is worse than no\nclass, because it would have passed the very misuse this bean exists to prevent.\n`lean-vacuity-axiom-audit.ts` will flag those; do not fight it.\n\n## Scope\n\nOnly assertions the corpus ACTUALLY cites and depends on. Do not sweep all of\nRSZ. Start with the four above (three Tier A, plus the §3.3 hypothesis class),\nsince those are exactly the ones the C1 chain leaned on.\n\n## Cross-refs\n\n`qou-qbp5` (the objection this came from), `qou-qbk1` (S0, done),\n`qou-qbg2` (S1, interpretation withdrawn), `qou-qbq6` (A1,A2, blocked).\nPlan: `docs/audits/2026-08-08-w2-stokes-qborel-attack-plan.md`.\n\n## Progress Update (2026-11-16 — Round 48, PR #8165)\n\n- Extended `folio/quantum-observable-universe/lean/QOU/MathlibExt/RSZIsoformalInterface.lean` with Tier A positivity lemmas `rszLevel_pos_of_integralSlopeSetting` and `rszIsoformalDim_two_pos` plus the Tier B §3b conditional class `RSZIsoformalClassification` (`extends IntegralSlopeSetting k μ`) and `rszIsoformalDim_pos_of_classification_two` (`0` `sorry`).\n- Opened PR `litlfred/qou#8165` (`cf010d07bb34f2e3118733212559b61ede4b8cc4`) with `ready-to-merge` + `release` labels.\n\n\n## Resolution Verified on origin/main (2026-11-23)\n\nVerified resolved on `origin/main` via commit `9dd5e021cb` (port #8165): Cited RSZ assertions and `RSZIsoformalClassification` encoded with Tier A positivity lemmas (`0 sorry`) in `QOU/MathlibExt/RSZIsoformalInterface.lean`."
+}

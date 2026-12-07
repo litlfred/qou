@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-j5ch",
+  "dcterms:title": "Conjectures: Habiro / jet / GS filtration",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-10-04T15:10:01Z",
+  "dcterms:modified": "2026-11-28T21:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j5ch--conjectures-habiro-jet-gs-filtration.md"
+  },
+  "dcterms:description": "Sub-epic P2.HABIRO of UMBRELLA: open conjectures (formal mathematics only) (work-plan reorganisation 2026-10-04).\n\n## 2026-11-22T21:58:00Z: applicability review — APPLIES\n\nOwner instruction 2026-11-22 (\"reviewed for applicability ... critical analysis\"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Epic. Its residue/tail child (qou-af6z) is fixed in wording only; the identity is open.\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10080 (`6d55969398c913de402e24d87fd1554295c4de14`)."
+}

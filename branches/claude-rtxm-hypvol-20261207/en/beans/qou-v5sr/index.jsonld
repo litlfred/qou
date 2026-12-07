@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-v5sr",
+  "dcterms:title": "GAP: he4_link_volume_braid_closure's baked CLOSURE table is stale for the NUCLEON rows, and its own comment is now false",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-13T16:32:52Z",
+  "dcterms:modified": "2026-11-24T09:20:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v5sr--gap-he4-link-volume-braid-closures-baked-closure-t.md"
+  },
+  "dcterms:description": "Found as a by-product of answering the carrier question for `qou-o6ml`\n(bean `qou-mbbf`, PR #7322), while checking whether the arc's closing\nmeasurement is stale. NOT caused by that branch.\n\n## What is stale\n\n`computations/he4_link_volume_braid_closure.py` carries a baked `CLOSURE` dict\n(lines 62-69) transcribing a live run, plus a comment reading\n\n    Every mode (avg -> +sigma / -sigma / drop) gives the same non-geometric\n    outcome; +sigma tabulated.\n\nMeasured 2026-09-13 with `snappy 3.3.2` / `spherogram 2.4.1` (both `pip install`\ncleanly), calibrated against `Vol(4_1) = 2.0298832128`:\n\n| case | baked | live `borromean`, +sigma / -sigma / drop |\n|---|---|---|\n| proton | `geometric False, vol 0.0` | **True**, 9.966512 / 11.942872 / 10.215606 |\n| neutron | `geometric False, vol 0.0` | **True**, 16.191143 / 8.195703 / 11.942872 |\n| 3H | `False, 0.0` | False, 0.0 (all 3) — **unchanged** |\n| 3He | `False, 0.0` | False, 0.0 (all 3) — **unchanged** |\n| 4He | `False, 0.0` | False, 0.0 (all 3) — **unchanged** |\n\nSo only the two NUCLEON rows moved, and the quoted comment is now **false for\nthem** — it holds under `\"grouped\"`, the word it was measured on, and fails\nunder `\"borromean\"` in all three modes.\n\n## Root cause, established rather than guessed\n\n`atom_canonical_crossings` forwards `intra_order` to\n`mass_at_3A_proper.atom_braid_word_3A`, whose default became `\"borromean\"` in\n`7db032fb48` (2026-09-05) — each nucleon's confinement core became the\nalternating `(s0 s1^-1)^3`. Re-running with `intra_order=\"grouped\"` reproduces\nthe baked table exactly, all five rows, all three modes. That is the\ndiscriminator: the table is not wrong-as-written, it is **stale**, and by the\nsame commit as `qou-sikd`'s 45 %/52 % trace move.\n\n## 🛑 DO NOT read 9.966512 as the proton's volume\n\nIt varies by up to **2x** across the averaging mode (9.966512 / 11.942872 /\n10.215606), and that mode is an unresolved *rendering* convention — how an\n`\"averaged\"` crossing becomes a braid letter — not a categorical input. A\nquantity that moves 2x under a convention nobody has fixed is not derived, and\npicking the mode whose number one prefers is exactly the selection-against-the-\ntarget the anti-fit rule forbids. **What is established is the qualitative flip**\n(non-geometric -> geometric), which IS mode-independent. The magnitude is not.\n\n## NOT FIXED, deliberately\n\nCorrecting the table means either re-running with `--live` and re-committing the\nwitness, or hand-editing the baked dict. Both are changes to a producer's\nrecorded output under AGENTS.md \"ASK THE OWNER BEFORE CHANGING THINGS\"\n(2026-09-07), and neither exemption applies: it does not increase precision, and\nwhich word is canonical for THIS producer's purpose is not settled by any single\ncorpus artifact — the same open question `qou-sikd` raises for the tr_M\nconsumers. Same commit, same decision, and they should be decided together.\n\nNote the baked table is `CLOSURE`, consulted when `--live` is absent, i.e. the\ndefault path. Anyone reading proton/neutron geometricity off this producer\nwithout `--live` gets the pre-2026-09-05 answer with no signal.\n\n## Reproduce\n\n    pip install snappy spherogram\n    PYTHONPATH=computations python3 -u computations/probes/atom_closure_geometry_probe.py\n\n5/5; skips cleanly with a message when SnapPy is absent, since a bare container\nis the default here.\n\nCross-links: `qou-mbbf` (the A+1 component law and the carrier question),\n`qou-sikd` (the same commit, on the trace side), `qou-o6ml` (the arc).\n\n\n## Round 57 Implementation (PR #8350)\n- Implemented on branch `claude/round57-trd0-9nnz-fixes` (commit `35175f892e4827e826a23a3d007073dd800ff733`, https://github.com/litlfred/qou/pull/8350).\n\nClosed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063)."
+}

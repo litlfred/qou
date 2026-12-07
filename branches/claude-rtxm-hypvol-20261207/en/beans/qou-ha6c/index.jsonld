@@ -1,0 +1,41 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ha6c",
+  "dcterms:title": "GAP: m_u, m_d — only m_d − m_u is extractable (δ_QCD = Δ_pn + E_EM); E_EM is gating object 4-B (m_s/m_c, m_b/m_t split out 2026-09-03)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-31T20:15:07Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-37y0/",
+      "dcterms:identifier": "qou-37y0",
+      "dcterms:title": "GAP: m_d - m_u extraction claimed 'no new inputs' — needs the underived EM coupling k, and does not cite the existing substrate split"
+    },
+    {
+      "@id": "../qou-bn8e/",
+      "dcterms:identifier": "qou-bn8e",
+      "dcterms:title": "GAP: intra-nucleon EM self-energy E_EM is not derived — the pion sets the length scale but not the magnitude"
+    },
+    {
+      "@id": "../qou-o6ml/",
+      "dcterms:identifier": "qou-o6ml",
+      "dcterms:title": "EM-linking invariant ATTACK (shared blocker: 3He residual 69% + m_d-m_u extraction): trichotomy of routes — (1) higher-order Milnor/third-order-helicity integrals (pairwise lk=0 in Brunnian B3 kills first-order Gauss), (2) Mobius/knot-energy class (nonzero for unlinked pairs; corpus MobiusEnergy.lean exists), (3) h-graded per-pair Hecke trace channel at H_2A with Hochschild-homology classification of trace functionals (Solleveld 1108.5286, uploaded). GATE: must reproduce kappa(A) profile 3.2->2.1-2.3 from em-linking-invariant-scoping witness; no tuned constant (CAL-4)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ha6c--gap-current-quark-masses-6-extraction-from-composi.md"
+  },
+  "dcterms:description": "## 🔥 Roast (2026-09-03, qou-bsu0) — scope narrowed to m_u, m_d\n\n(i) Needs the intra-nucleon E_EM in δ_QCD = Δ_pn + E_EM (`quark-mass-extraction-stage1.witness.json`): the bond that the derived ratio h/[2]_q = tanh(ln q₀) = 0.10396 multiplies. m_u + m_d is circular (m_π is CAL-3).\n(ii) Excluded: any E_EM odd in μ̄₁₂₃ (scope-b, `MilnorTripleLinkingMagnus.odd_symmetric_functional_vanishes`); pairwise-linking functionals on the Borromean carrier (lk_ij = 0, probe A3); the quadratic-charge ansatz fits the octet rather than constraining it (bijection, det −1/3, `ChargeQuadraticSumRule.lean`); the `H_coth` kernel (O2 zero-mean). Quark charges are asserted, not derived (`qou-a468`).\n(iii) Trap: back-solving the coupling k from Δ_pn (`qou-37y0`), or a normalisation from mirror residuals; a fitted carrier (`qou-5vhf`).\n(iv) Next: derive the self channel A·Σq² (`qou-bn8e` — A1 disposes of it only in binding energy). Gate: 4-B. Conditional-on-one-bond m_d − m_u is plausible in months; unconditional is not.\n(v) Forecast: the first quark number, if any, and conditional.\nTower status [reading: qou-ggdk]: ORDER-ZERO-ONLY — single-crossing pairwise Coulomb ansatz; Δ_pn rides the truncated c_k ladder; the sinh Coulomb channel is *discarded by the canonical projection* (canonical cheat sheet §3.1). Full-tower version — keep the bar-odd sinh channel inside tr_M = Σ_λ y_λ χ_λ — is not formulated anywhere.\n\n## Round 66 Update (PR #8239)\n- Formalized in `WeakIsospinGradingColourFibreRoutesLightQuarkExtractionTauLogConvexityAndPmnsCarrier.lean` and verified via 80-dps `mpmath` witness in PR #8239.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8239, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n\n## 2026-12-05 — n–p sign is one label bit (M6, PR #11677)\nLean `QOU/Nuclear/NPSplittingSignOrientation.lean`, audit `docs/audits/2026-12-05-np-splitting-sign-is-one-label-bit.md`. Convention D cannot fix which flavour sits on the `K = q` line: `K` and `K⁻¹` give the same `z_D` (scope b). In the refined labelled trace and in the pair skein with `μ_a = μ·w_a`, `m_n − m_p` carries the factor `w_d − w_u`. On the γγ base (`1 < q ≤ 23/20`), `m_n > m_p` ⟺ `d`/`e⁻` on `K = q` ⟺ the β⁻ vertex is a positive crossing. The corpus label gives `m_n < m_p` together with a negative-crossing β⁻, and these are one bit, not two. It is a row of the C / isospin-order bit (qou-pm7s), not a new bit. μ_u, μ_d reduce to one scale plus the bit, with ratio q^{∓2} = 1.232 at q₀ (literature ≈ 2.2, comparison only), so the reading is not adopted. Value of the bit: owner's card."
+}

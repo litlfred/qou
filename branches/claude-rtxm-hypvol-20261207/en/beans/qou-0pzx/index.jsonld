@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0pzx",
+  "dcterms:title": "Fixed last stale Mathlib import: BoxContent.lean Init.Data.Int.Basic -> Data.Int.Basic (szkf miss); corpus now 0 stale imports; PR #3785",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T21:09:47Z",
+  "dcterms:modified": "2026-07-14T01:34:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0pzx--fixed-last-stale-mathlib-import-boxcontentlean-ini.md"
+  },
+  "dcterms:description": ""
+}

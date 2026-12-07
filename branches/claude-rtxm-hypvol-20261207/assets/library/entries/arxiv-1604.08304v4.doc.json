@@ -1,0 +1,1167 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-1604.08304v4",
+  "title": "arxiv-1604.08304v4",
+  "variant": "pdf",
+  "pages": 21,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 1,
+      "title": "Quantum R matrix for symmetric tensor representations of Uq(A(1)n)",
+      "number": "2",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-2-quantum-r-matrix-for-symmetric-tensor-represen"
+    },
+    {
+      "level": 2,
+      "title": "Quantum R matrix R(z)",
+      "number": "2.1",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-21-quantum-r-matrix-rz"
+    },
+    {
+      "level": 2,
+      "title": "Stochastic R matrix S(z)",
+      "number": "2.2",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-22-stochastic-r-matrix-sz"
+    },
+    {
+      "level": 2,
+      "title": "Regarding =q-l,=q-m as parameters",
+      "number": "2.3",
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "Specialized S matrix S(,)",
+      "number": "2.4",
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 1,
+      "title": "Stochastic models",
+      "number": "3",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-3-stochastic-models"
+    },
+    {
+      "level": 2,
+      "title": "Commuting transfer matrices",
+      "number": "3.1",
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-31-commuting-transfer-matrices"
+    },
+    {
+      "level": 2,
+      "title": "Discrete time Markov chain with particle number constraint",
+      "number": "3.2",
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-32-discrete-time-markov-chain-with-particle-numb"
+    },
+    {
+      "level": 2,
+      "title": "Discrete time Markov chain without particle number constraint",
+      "number": "3.3",
+      "page": 10,
+      "pageLabel": "10",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-33-discrete-time-markov-chain-without-particle-n"
+    },
+    {
+      "level": 2,
+      "title": "Continuous time Markov chains",
+      "number": "3.4",
+      "page": 11,
+      "pageLabel": "11",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-34-continuous-time-markov-chains"
+    },
+    {
+      "level": 1,
+      "title": "Bethe eigenvalues",
+      "number": "4",
+      "page": 14,
+      "pageLabel": "14",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-4-bethe-eigenvalues"
+    },
+    {
+      "level": 2,
+      "title": "Spectrum of T(l,z|m1,…, mL w1,…, wL)",
+      "number": "4.1",
+      "page": 14,
+      "pageLabel": "14",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-41-spectrum-of-tlzm1-ml-w1-wl"
+    },
+    {
+      "level": 2,
+      "title": "Spectrum of T(l|m1,…, mL)",
+      "number": "4.2",
+      "page": 16,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-42-spectrum-of-tlm1-ml"
+    },
+    {
+      "level": 2,
+      "title": "Spectrum of T(|1,…, L)",
+      "number": "4.3",
+      "page": 16,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "Spectrum of (|), H and",
+      "number": "4.4",
+      "page": 16,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "Steady state eigenvalue",
+      "number": "4.5",
+      "page": 17,
+      "pageLabel": "17",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-45-steady-state-eigenvalue"
+    },
+    {
+      "level": 1,
+      "title": "Summary",
+      "number": "5",
+      "page": 18,
+      "pageLabel": "18",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-5-summary"
+    },
+    {
+      "level": 1,
+      "title": "Appendix A. Example of explicit forms of quantum R matrices",
+      "number": null,
+      "page": 19,
+      "pageLabel": "19",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-appendix-a-example-of-explicit-forms-of-quantum"
+    },
+    {
+      "level": 1,
+      "title": "Acknowledgments",
+      "number": null,
+      "page": 20,
+      "pageLabel": "20",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-acknowledgments"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 20,
+      "pageLabel": "20",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-016-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 128,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "stochastic",
+          "heading": false
+        },
+        {
+          "term": "povolotsky",
+          "heading": false
+        },
+        {
+          "term": "q-hahn",
+          "heading": false
+        },
+        {
+          "term": "orm",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:1604.08304v4 [math.QA] 21 Jun 2016 STOCHASTIC R MA TRIX FOR Uq(A(1) n ) A. KUNIBA, V. V. MANGAZEEV, S. MARUYAMA, AND M. OKADO Abstract We show that the quantum R matrix for symmetric tensor representations of Uq(A(1) n ) satisﬁes the sum rule required for its stochastic interpretation under a suitable gau ge. Its matrix elements at a special point of the spectral parameter are found to factorize into the f orm",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 1300,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "markov matrices",
+          "heading": false
+        },
+        {
+          "term": "transfer matrix",
+          "heading": false
+        },
+        {
+          "term": "bethe ansatz",
+          "heading": false
+        },
+        {
+          "term": "transition rate",
+          "heading": false
+        },
+        {
+          "term": "one-dimensional chain",
+          "heading": false
+        },
+        {
+          "term": "suitable adjustment",
+          "heading": false
+        },
+        {
+          "term": "quantum matrix",
+          "heading": false
+        },
+        {
+          "term": "spin chain",
+          "heading": false
+        }
+      ],
+      "extract": "Quantum groups and theory of quantum integrable systems provid e eﬃcient algebraic and analytic tools to evaluate non-equilibrium characteristics in stochastic proc esses in statistical mechanics. See for example [12, 28, 24, 27, 32, 8, 5, 7, 6] and references therein. Ty pically in such an approach, one sets up a row transfer matrix or its derivative as in usual vertex or spin chain models [1], and seeks the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-2-quantum-r-matrix-for-symmetric-tensor-represen",
+      "number": "2",
+      "title": "Quantum R matrix for symmetric tensor representations of Uq(A(1)n)",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 2,
+      "summary": null,
+      "keywords": [],
+      "extract": "n )",
+      "extractCut": false
+    },
+    {
+      "id": "sec-002-21-quantum-r-matrix-rz",
+      "number": "2.1",
+      "title": "Quantum R matrix R(z)",
+      "level": 2,
+      "pageStart": 2,
+      "pageEnd": 5,
+      "labelStart": "2",
+      "labelEnd": "5",
+      "words": 1452,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "weight conservation",
+          "heading": false
+        },
+        {
+          "term": "weight condition",
+          "heading": false
+        },
+        {
+          "term": "stochastic matrix",
+          "heading": false
+        },
+        {
+          "term": "qβi",
+          "heading": false
+        },
+        {
+          "term": "qαi",
+          "heading": false
+        },
+        {
+          "term": "symmetric tensor",
+          "heading": false
+        },
+        {
+          "term": "forl",
+          "heading": false
+        },
+        {
+          "term": "matrix element",
+          "heading": false
+        }
+      ],
+      "extract": "algebra (without derivation) Uq(A(1) n ) = Uq(ˆsln+1) [9, 14] is generated by ei,fi,k ±1 i (i ∈ Z/(n + 1)Z) 2This is (51) with ǫ = 1. “Nontrivial” means γ1 + · · · + γn ≥ 1. In general the rate is given by −ǫµ− 1 × (43)|α → β . STOCHASTIC R MATRIX 3 satisfying the relations kik−1 i =k−1 i ki = 1, [ki,kj] = 0, kiej =Di,jejki, kifj =D−1 i,jfjki, [ei,fj] = δi,j ki −k−1 i q −q−1 and the Serre relations. Here Di,j =",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-22-stochastic-r-matrix-sz",
+      "number": "2.2",
+      "title": "Stochastic R matrix S(z)",
+      "level": 2,
+      "pageStart": 5,
+      "pageEnd": 8,
+      "labelStart": "5",
+      "labelEnd": "8",
+      "words": 2130,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "n-component arrays",
+          "heading": false
+        },
+        {
+          "term": "specialized matrix",
+          "heading": false
+        },
+        {
+          "term": "µqβ",
+          "heading": false
+        },
+        {
+          "term": "yang-baxter equation",
+          "heading": false
+        },
+        {
+          "term": "sum-to-unity",
+          "heading": false
+        },
+        {
+          "term": "rational functions",
+          "heading": false
+        },
+        {
+          "term": "both sides",
+          "heading": false
+        },
+        {
+          "term": "weight",
+          "heading": false
+        }
+      ],
+      "extract": "End(Vl ⊗Vm) of the R matrix by S(z)(|α⟩ ⊗ |β⟩) = ∑ γ,δ S(z)γ,δ α,β|γ⟩ ⊗ |δ⟩, S (z)γ,δ α,β =qηR(z)γ,δ α,β, (15) η =ηγ,δ α,β = ∑ 1≤i<j≤n+1 (βi −γi)γj − ∑ 1≤i<j≤n+1 αi(βj −γj) = ∑ 1≤i<j≤n+1 (δiγj −αiβj), (16) where the sum ∑ γ,δ is taken over γ ∈Bl,δ ∈Bm as in (6). The last equality in (16) is derived by using αi +βi =γi +δi. We also introduce ˇS(z) = PS (z). The both S(z) and ˇS(z) will be called the stochastic R",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-3-stochastic-models",
+      "number": "3",
+      "title": "Stochastic models",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 9,
+      "labelStart": "8",
+      "labelEnd": "9",
+      "words": 42,
+      "summary": null,
+      "keywords": [],
+      "extract": "In this and the next section, we will be exclusively concerned with sys tems with the periodic boundary condition. 5Note a slight notational change from Section 2.1 where ( n + 1)-component arrays are used as in (2). STOCHASTIC R MATRIX 9",
+      "extractCut": false
+    },
+    {
+      "id": "sec-005-31-commuting-transfer-matrices",
+      "number": "3.1",
+      "title": "Commuting transfer matrices",
+      "level": 2,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": "9",
+      "labelEnd": "9",
+      "words": 442,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "vml",
+          "heading": false
+        },
+        {
+          "term": "transfer",
+          "heading": true
+        },
+        {
+          "term": "transfer matrix",
+          "heading": false
+        },
+        {
+          "term": "weight conservation",
+          "heading": false
+        },
+        {
+          "term": "matrix element",
+          "heading": false
+        },
+        {
+          "term": "markov",
+          "heading": false
+        },
+        {
+          "term": "row",
+          "heading": false
+        }
+      ],
+      "extract": "on the stochastic R matricesS(z) and S(λ,µ ). To extract Markov processes from them one has to ﬁnd an appropriate specialization that fulﬁlls the basic axioms of the Markov matrix. This issue will be argued in Section 3.2, 3.3 and 3.4. First consider the S matrix Sl,m(z) with positive integers l and m. For l,m 1,...,m L ∈ Z≥1 and parameters z,w 1,...,w L, set T (l,z |m1,...,mL w1,...,wL ) = TrVl ( Sl,mL 0,L (z/wL) ·",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-32-discrete-time-markov-chain-with-particle-numb",
+      "number": "3.2",
+      "title": "Discrete time Markov chain with particle number constraint",
+      "level": 2,
+      "pageStart": 9,
+      "pageEnd": 10,
+      "labelStart": "9",
+      "labelEnd": "10",
+      "words": 671,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "bracehtipdownleft bracehtipupright",
+          "heading": false
+        },
+        {
+          "term": "bracehtipupright bracehtipupleft",
+          "heading": false
+        },
+        {
+          "term": "bracehtipupleft bracehtipdownright",
+          "heading": false
+        },
+        {
+          "term": "bracehtipupleft bracehtipdownrightn",
+          "heading": false
+        },
+        {
+          "term": "discrete time",
+          "heading": true
+        },
+        {
+          "term": "bmi",
+          "heading": false
+        },
+        {
+          "term": "markov",
+          "heading": true
+        },
+        {
+          "term": "extra lane",
+          "heading": false
+        }
+      ],
+      "extract": "Markov processes by specializing the transfer matrix (32). First w e consider a system governed by the evolution equation |P (t + 1)⟩ =T (l,z |m1,...,mL w1,...,wL )|P (t)⟩ ∈Vm1 ⊗ · · · ⊗VmL. (38) It admits an interpretation as the master equation of a Markov pro cess with the discrete time variable t if T =T (l,z |m1,...,mL w1,...,wL ) satisﬁes (i) Non-negativity; all the elements (35) belong to R≥0, (ii)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-33-discrete-time-markov-chain-without-particle-n",
+      "number": "3.3",
+      "title": "Discrete time Markov chain without particle number constraint",
+      "level": 2,
+      "pageStart": 10,
+      "pageEnd": 11,
+      "labelStart": "10",
+      "labelEnd": "11",
+      "words": 254,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hopping",
+          "heading": false
+        },
+        {
+          "term": "afte",
+          "heading": false
+        },
+        {
+          "term": "sum-to-unity",
+          "heading": false
+        },
+        {
+          "term": "markov",
+          "heading": true
+        },
+        {
+          "term": "toi",
+          "heading": false
+        }
+      ],
+      "extract": "system associated with the transfer matrix (37) whose evolution is governed by |P (t + 1)⟩ = T(λ|µ1,...,µ L)|P (t)⟩ ∈W ⊗L. (40) Although this is an equation in an inﬁnite-dimensional vector space, it actually splits into ﬁnite-dimensional subspaces speciﬁed by the particle content as T(λ|µ1,...,µ L) preserves the weight. One can satisfy the axioms (i) and (ii) for the discrete time Markov process stated afte r (38).",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-34-continuous-time-markov-chains",
+      "number": "3.4",
+      "title": "Continuous time Markov chains",
+      "level": 2,
+      "pageStart": 11,
+      "pageEnd": 14,
+      "labelStart": "11",
+      "labelEnd": "14",
+      "words": 2269,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "continuous time",
+          "heading": true
+        },
+        {
+          "term": "markov",
+          "heading": true
+        },
+        {
+          "term": "stochastic dynamics",
+          "heading": false
+        },
+        {
+          "term": "time process",
+          "heading": false
+        },
+        {
+          "term": "species",
+          "heading": false
+        },
+        {
+          "term": "signiﬁes",
+          "heading": false
+        },
+        {
+          "term": "ﬁrst term",
+          "heading": false
+        },
+        {
+          "term": "homogeneous choice",
+          "heading": false
+        }
+      ],
+      "extract": "(40) with the homogeneous choice of the parameters µ1 = · · · =µL =µ. We write the relevant Markov transfer matrix (37) as τ (λ|µ) := T(λ|µ,...,µ ), (41) which forms a commuting family [ τ (λ|µ),τ (λ′|µ)] = 0. The matrix elements of (41) are sums of products of Φ q(γ|β;λ,µ ) (26) where the arrays like β,γ are n-component ones. The discrete time Markov process (40) can be converted to a continuous time process by",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-4-bethe-eigenvalues",
+      "number": "4",
+      "title": "Bethe eigenvalues",
+      "level": 1,
+      "pageStart": 14,
+      "pageEnd": 14,
+      "labelStart": "14",
+      "labelEnd": "14",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-010-41-spectrum-of-tlzm1-ml-w1-wl",
+      "number": "4.1",
+      "title": "Spectrum of T(l,z|m1,…, mL w1,…, wL)",
+      "level": 2,
+      "pageStart": 14,
+      "pageEnd": 16,
+      "labelStart": "14",
+      "labelEnd": "16",
+      "words": 881,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "qmi",
+          "heading": false
+        },
+        {
+          "term": "miwi",
+          "heading": false
+        },
+        {
+          "term": "vml speciﬁed",
+          "heading": false
+        },
+        {
+          "term": "bethe equation",
+          "heading": false
+        },
+        {
+          "term": "q2n",
+          "heading": false
+        },
+        {
+          "term": "q2na",
+          "heading": false
+        },
+        {
+          "term": "bmi",
+          "heading": false
+        },
+        {
+          "term": "q2u",
+          "heading": false
+        }
+      ],
+      "extract": "w1,...,wL ). Let Λ(l,z |m1,...,mL w1,...,wL ) denote the eigenvalues of the transfer matrix T (l,z |m1,...,mL w1,...,wL ) (32) where l,mi ∈ Z≥1. It is described by the Bethe ansatz. See for example [19, Chap.7,8] for a review and also [11] for a recent development. We ﬁrst illustrate the Uq(A(1) 1 ) case. Consider the subspace of ⨁ C|α1,...,α L⟩ ∈ Vm1 ⊗ · · · ⊗VmL speciﬁed by the weight condition on the arrays αi =",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-42-spectrum-of-tlm1-ml",
+      "number": "4.2",
+      "title": "Spectrum of T(l|m1,…, mL)",
+      "level": 2,
+      "pageStart": 16,
+      "pageEnd": 17,
+      "labelStart": "16",
+      "labelEnd": "17",
+      "words": 518,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "bethe equation",
+          "heading": false
+        },
+        {
+          "term": "spectrum",
+          "heading": true
+        },
+        {
+          "term": "markov",
+          "heading": false
+        },
+        {
+          "term": "eigenvalues",
+          "heading": false
+        },
+        {
+          "term": "denoted",
+          "heading": false
+        },
+        {
+          "term": "matrix",
+          "heading": false
+        }
+      ],
+      "extract": "Markov matrix T (l|m1,...,m L) in (39). Under the specialization z =ql and wi =qmi, the second term in (69) vanishes, therefore the eigenvalue formula takes the fact orized form Λ(l,ql| m1,...,mL qm1,...,qmL ) = Qn(q2l) Qn(1) = Nn∏ j=1 1 −q2lu(n) j 1 −u(n) j (70) in terms of u(n) j ’s that are determined from the specialized Bethe equation: − L∏ i=1 ( 1 −u(n) j 1 −q2miu(n) j ) δa,n =q2Na+1−2Na Qa−1(q−1/u(a) j",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-45-steady-state-eigenvalue",
+      "number": "4.5",
+      "title": "Steady state eigenvalue",
+      "level": 2,
+      "pageStart": 17,
+      "pageEnd": 18,
+      "labelStart": "17",
+      "labelEnd": "18",
+      "words": 1133,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "q4z q2z",
+          "heading": false
+        },
+        {
+          "term": "q6z q4z",
+          "heading": false
+        },
+        {
+          "term": "steady state",
+          "heading": true
+        },
+        {
+          "term": "bethe equation",
+          "heading": false
+        },
+        {
+          "term": "sst",
+          "heading": false
+        },
+        {
+          "term": "miwi",
+          "heading": false
+        },
+        {
+          "term": "eigenvalue",
+          "heading": true
+        },
+        {
+          "term": "baxter functions",
+          "heading": false
+        }
+      ],
+      "extract": "are characterized as the one-dimensional subspace having eigenv alues 1 and 0 for the relevant Markov matrices, respectively. In our case, they correspond to the solu tion of the Bethe equation such that ∀u(n) j = 0 in (70), (72), (74) and (76). For n = 1, there remains no other Bethe equation to be solved, indicating t hat the steady state is uniform (or possesses a product measure at most) under the per iodic",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-5-summary",
+      "number": "5",
+      "title": "Summary",
+      "level": 1,
+      "pageStart": 18,
+      "pageEnd": 19,
+      "labelStart": "18",
+      "labelEnd": "19",
+      "words": 420,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "bethe ansatz",
+          "heading": false
+        },
+        {
+          "term": "tazrps",
+          "heading": false
+        },
+        {
+          "term": "steady states",
+          "heading": false
+        },
+        {
+          "term": "non-negativity",
+          "heading": false
+        },
+        {
+          "term": "stochastic",
+          "heading": false
+        },
+        {
+          "term": "markov",
+          "heading": false
+        },
+        {
+          "term": "species",
+          "heading": false
+        },
+        {
+          "term": "integrable",
+          "heading": false
+        }
+      ],
+      "extract": "In this paper we have explored new prospects of the Uq(A(1) n ) quantum R matrix for the symmetric tensor representation Vl ⊗Vm which have applications to integrable stochastic models in non-equilibr ium statistical mechanics. The R matrix R(z) has been shown to factorize at z =ql−m forl ≤m from which the non-negativity is manifest in an appropriate range of the remaining parameters (Th eorem 2). We have found a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-appendix-a-example-of-explicit-forms-of-quantum",
+      "number": null,
+      "title": "Appendix A. Example of explicit forms of quantum R matrices",
+      "level": 1,
+      "pageStart": 19,
+      "pageEnd": 20,
+      "labelStart": "19",
+      "labelEnd": "20",
+      "words": 665,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "q2z",
+          "heading": false
+        },
+        {
+          "term": "q6z",
+          "heading": false
+        },
+        {
+          "term": "q4z",
+          "heading": false
+        },
+        {
+          "term": "deﬁnes vertex",
+          "heading": false
+        }
+      ],
+      "extract": "ForUq(A(1) n ), the matrix elements of R(z) on V1 ⊗Vm are as follows: R(z)ek,δ ej,β =    qβk+1 1−q−2δ k +m−1z qm+1−z if j =k −qβj+1+···+βk−1 1−q2β k qm+1−z if j <k, −qm−(βk+···+βj )z(1−q2β k ) qm+1−z if j >k, where ej = (0, · · ·, 0, 1, 0, · · ·, 0) ∈ Zn+1 contains 1 at the j-th position from the left. Similarly the matrix elements of R(z) on Vl ⊗V1 are as follows: R(z)γ,ek α,ej =    qαk+1 1−q−2α k",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-acknowledgments",
+      "number": null,
+      "title": "Acknowledgments",
+      "level": 1,
+      "pageStart": 20,
+      "pageEnd": 20,
+      "labelStart": "20",
+      "labelEnd": "20",
+      "words": 53,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "austr",
+          "heading": false
+        },
+        {
+          "term": "yoshihiro",
+          "heading": false
+        },
+        {
+          "term": "grants-in-aid",
+          "heading": false
+        }
+      ],
+      "extract": "The authors thank Yoshihiro Takeyama for communication on refer ences. A.K. thanks Rodney Baxter, Vladimir Bazhanov and Sergey Sergeev for warm hospitality at Austr alian National University where a part of this work was done. This work is supported by Grants-in-Aid for Scientiﬁc Research No. 15K04892, No. 15K13429 and No. 23340007 from JSPS.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-016-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 20,
+      "pageEnd": 21,
+      "labelStart": "20",
+      "labelEnd": "21",
+      "words": 820,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "yang baxter",
+          "heading": false
+        },
+        {
+          "term": "baxter equation",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "kuniba",
+          "heading": false
+        },
+        {
+          "term": "e-mail address",
+          "heading": false
+        },
+        {
+          "term": "asymmetric simple",
+          "heading": false
+        },
+        {
+          "term": "sergeev",
+          "heading": false
+        },
+        {
+          "term": "tetrahedron equation",
+          "heading": false
+        }
+      ],
+      "extract": "[1] R. J. Baxter, Exactly solved models in statistical mechanics , Dover (2007). [2] V. V. Bazhanov, R. J. Baxter, J. Stat. Phys. 69 (1992) 453- 485, [3] V. V. Bazhanov and S. M. Sergeev, Zamolodchikov’s tetrah edron equation and hidden structure of quantum groups, J. Phys. A: Math. Gen. 39 (2006) 3295–3310. [4] V. V. Bazhanov, V. V. Mangazeev and S. M. Sergeev, Quantum geometry of 3-dimensional lattices, J. Stat.",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "stochastic matrix",
+      "heading": true
+    },
+    {
+      "term": "markov matrix",
+      "heading": false
+    },
+    {
+      "term": "markov transfer",
+      "heading": false
+    },
+    {
+      "term": "bethe equation",
+      "heading": false
+    },
+    {
+      "term": "stochastic models",
+      "heading": true
+    },
+    {
+      "term": "stochastic dynamics",
+      "heading": false
+    },
+    {
+      "term": "bethe ansatz",
+      "heading": false
+    },
+    {
+      "term": "stochastic setting",
+      "heading": false
+    },
+    {
+      "term": "time markov",
+      "heading": true
+    },
+    {
+      "term": "markov process",
+      "heading": false
+    },
+    {
+      "term": "integrable markov",
+      "heading": false
+    },
+    {
+      "term": "markov matrices",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 20,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "21",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 21,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 18,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p20); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 18 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-1604.08304v4"
+  }
+}

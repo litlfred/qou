@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ovnf",
+  "dcterms:title": "Add reference for 1108.4389v1.pdf at conj:stokes-dt-bps-bridge",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:36:28Z",
+  "dcterms:modified": "2026-08-21T17:03:49Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ovnf--add-reference-for-11084389v1pdf-at-conjstokes-dt-b.md"
+  },
+  "dcterms:description": "No ref() entry. Distinct paper from dimofte-gaiotto-gukov2013 (which is the 3d-index sequel).\n\n**From the source**\n- sec. 4.1 (\"Definition\") and sec. 4.6 — A 3d N=2 theory T_M is assigned to an ideally-triangulated 3-manifold, with the figure-eight knot complement worked out explicitly; triangulation-independence corresponds to mirror symmetry of the resulting theories.\n  Use here: Defines T[K], the object conj:stokes-dt-bps-bridge quantifies over; fixes the attribution of 'the 3d-3d dictionary' that the block currently assigns to the 3d-index paper.\n- sec. 6.3 — The S_b^3 partition function of T_M is assembled from tetrahedron factors and computed for the figure-eight knot.\n  Use here: This is the state integral whose resurgent Stokes constants the corpus's bridge conjecture identifies with DT/BPS counts; the corpus currently has no citation for the state integral's construction.\n\nSource: `library/arxiv-1108.4389v1/1108.4389v1.pdf` — no `references.ts` entry yet\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nRESOLVED 2026-08-21 (bean qou-kqbk, PR #5384). This bean's task was to add the reference; it exists.\n\n  library/arxiv-1108.4389v1/  ->  [dimofte-gaiotto2011]\n  Gauge theories labelled by three-manifolds\n\nThe library registration backlog is drained to zero — every library document now has a references.ts entry, and 351 entries name the copy they point at. The 'no `references.ts` entry yet' line in the body above is stale and was true when paper-relevance-triage raised this.\n\nClosing only because adding the reference WAS the whole task. Sibling beans titled 'Cite X at Y' (81), 'Remark interpreting X' (70) and 'Cross-check' (33) carry that same stale line and are NOT closed: the entry existing is necessary for them and not sufficient — the citation site, the remark, or the check is still to be written."
+}

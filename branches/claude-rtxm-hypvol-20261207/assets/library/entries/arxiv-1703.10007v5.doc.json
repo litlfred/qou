@@ -1,0 +1,4781 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-1703.10007v5",
+  "title": "arxiv-1703.10007v5",
+  "variant": "pdf",
+  "pages": 179,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "List of contributors",
+      "number": null,
+      "page": 6,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 1,
+      "title": "Preface",
+      "number": null,
+      "page": 7,
+      "pageLabel": "vii",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-preface"
+    },
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": null,
+      "page": 11,
+      "pageLabel": "1",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-introduction"
+    },
+    {
+      "level": 2,
+      "title": "General set-up",
+      "number": null,
+      "page": 11,
+      "pageLabel": "1",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-general-set-up"
+    },
+    {
+      "level": 2,
+      "title": "The voter model",
+      "number": null,
+      "page": 12,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-the-voter-model"
+    },
+    {
+      "level": 2,
+      "title": "The contact process",
+      "number": null,
+      "page": 14,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-the-contact-process"
+    },
+    {
+      "level": 2,
+      "title": "Ising and Potts models",
+      "number": null,
+      "page": 17,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-ising-and-potts-models"
+    },
+    {
+      "level": 2,
+      "title": "Phase transitions",
+      "number": null,
+      "page": 20,
+      "pageLabel": "10",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-phase-transitions"
+    },
+    {
+      "level": 2,
+      "title": "Variations on the voter model",
+      "number": null,
+      "page": 22,
+      "pageLabel": "12",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-variations-on-the-voter-model"
+    },
+    {
+      "level": 2,
+      "title": "The exclusion process",
+      "number": null,
+      "page": 25,
+      "pageLabel": "15",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-the-exclusion-process"
+    },
+    {
+      "level": 2,
+      "title": "Branching and coalescing particles",
+      "number": null,
+      "page": 26,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-branching-and-coalescing-particles"
+    },
+    {
+      "level": 2,
+      "title": "Periodic behavior",
+      "number": null,
+      "page": 28,
+      "pageLabel": "18",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-periodic-behavior"
+    },
+    {
+      "level": 1,
+      "title": "Continuous-time Markov chains",
+      "number": null,
+      "page": 32,
+      "pageLabel": "22",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-continuous-time-markov-chains"
+    },
+    {
+      "level": 2,
+      "title": "Finite state space",
+      "number": null,
+      "page": 32,
+      "pageLabel": "22",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-finite-state-space"
+    },
+    {
+      "level": 2,
+      "title": "The embedded Markov chain",
+      "number": null,
+      "page": 37,
+      "pageLabel": "27",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-the-embedded-markov-chain"
+    },
+    {
+      "level": 2,
+      "title": "Generator construction",
+      "number": null,
+      "page": 38,
+      "pageLabel": "28",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-generator-construction"
+    },
+    {
+      "level": 2,
+      "title": "Lyapunov functions",
+      "number": null,
+      "page": 41,
+      "pageLabel": "31",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-lyapunov-functions"
+    },
+    {
+      "level": 2,
+      "title": "Poisson point sets",
+      "number": null,
+      "page": 43,
+      "pageLabel": "33",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-016-poisson-point-sets"
+    },
+    {
+      "level": 2,
+      "title": "Poisson construction of Markov processes",
+      "number": null,
+      "page": 46,
+      "pageLabel": "36",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-017-poisson-construction-of-markov-processes"
+    },
+    {
+      "level": 2,
+      "title": "An example: ASEP",
+      "number": null,
+      "page": 51,
+      "pageLabel": "41",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-018-an-example-asep"
+    },
+    {
+      "level": 2,
+      "title": "Local maps",
+      "number": null,
+      "page": 54,
+      "pageLabel": "44",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-019-local-maps"
+    },
+    {
+      "level": 2,
+      "title": "Systems of finitely many particles",
+      "number": null,
+      "page": 58,
+      "pageLabel": "48",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-020-systems-of-finitely-many-particles"
+    },
+    {
+      "level": 1,
+      "title": "The mean-field limit",
+      "number": null,
+      "page": 62,
+      "pageLabel": "52",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-021-the-mean-field-limit"
+    },
+    {
+      "level": 2,
+      "title": "Processes on the complete graph",
+      "number": null,
+      "page": 62,
+      "pageLabel": "52",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-022-processes-on-the-complete-graph"
+    },
+    {
+      "level": 2,
+      "title": "The mean-field limit of the Ising model",
+      "number": null,
+      "page": 62,
+      "pageLabel": "52",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-023-the-mean-field-limit-of-the-ising-model"
+    },
+    {
+      "level": 2,
+      "title": "Analysis of the mean-field model",
+      "number": null,
+      "page": 65,
+      "pageLabel": "55",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-024-analysis-of-the-mean-field-model"
+    },
+    {
+      "level": 2,
+      "title": "Functions of Markov processes",
+      "number": null,
+      "page": 67,
+      "pageLabel": "57",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-025-functions-of-markov-processes"
+    },
+    {
+      "level": 2,
+      "title": "The mean-field contact process",
+      "number": null,
+      "page": 71,
+      "pageLabel": "61",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-026-the-mean-field-contact-process"
+    },
+    {
+      "level": 2,
+      "title": "The mean-field voter model",
+      "number": null,
+      "page": 73,
+      "pageLabel": "63",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-027-the-mean-field-voter-model"
+    },
+    {
+      "level": 2,
+      "title": "Exercises",
+      "number": null,
+      "page": 75,
+      "pageLabel": "65",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-028-exercises"
+    },
+    {
+      "level": 1,
+      "title": "Construction and ergodicity",
+      "number": null,
+      "page": 77,
+      "pageLabel": "67",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-029-construction-and-ergodicity"
+    },
+    {
+      "level": 2,
+      "title": "Introduction",
+      "number": null,
+      "page": 77,
+      "pageLabel": "67",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-030-introduction"
+    },
+    {
+      "level": 2,
+      "title": "Feller processes",
+      "number": null,
+      "page": 78,
+      "pageLabel": "68",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-031-feller-processes"
+    },
+    {
+      "level": 2,
+      "title": "Poisson construction",
+      "number": null,
+      "page": 86,
+      "pageLabel": "76",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-032-poisson-construction"
+    },
+    {
+      "level": 2,
+      "title": "Finite approximation and perturbations",
+      "number": null,
+      "page": 93,
+      "pageLabel": "83",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-033-finite-approximation-and-perturbations"
+    },
+    {
+      "level": 2,
+      "title": "Generator construction",
+      "number": null,
+      "page": 97,
+      "pageLabel": "87",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-034-generator-construction"
+    },
+    {
+      "level": 2,
+      "title": "Ergodicity",
+      "number": null,
+      "page": 104,
+      "pageLabel": "94",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-035-ergodicity"
+    },
+    {
+      "level": 2,
+      "title": "Application to the Ising model",
+      "number": null,
+      "page": 107,
+      "pageLabel": "97",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-036-application-to-the-ising-model"
+    },
+    {
+      "level": 2,
+      "title": "Further results",
+      "number": null,
+      "page": 110,
+      "pageLabel": "100",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-037-further-results"
+    },
+    {
+      "level": 1,
+      "title": "Monotonicity",
+      "number": null,
+      "page": 114,
+      "pageLabel": "104",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-038-monotonicity"
+    },
+    {
+      "level": 2,
+      "title": "The stochastic order",
+      "number": null,
+      "page": 114,
+      "pageLabel": "104",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-039-the-stochastic-order"
+    },
+    {
+      "level": 2,
+      "title": "Monotone interacting particle systems",
+      "number": null,
+      "page": 116,
+      "pageLabel": "106",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-040-monotone-interacting-particle-systems"
+    },
+    {
+      "level": 2,
+      "title": "Positive correlations",
+      "number": null,
+      "page": 119,
+      "pageLabel": "109",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-041-positive-correlations"
+    },
+    {
+      "level": 2,
+      "title": "The upper and lower invariant laws",
+      "number": null,
+      "page": 120,
+      "pageLabel": "110",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-042-the-upper-and-lower-invariant-laws"
+    },
+    {
+      "level": 2,
+      "title": "The contact process",
+      "number": null,
+      "page": 123,
+      "pageLabel": "113",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-043-the-contact-process"
+    },
+    {
+      "level": 2,
+      "title": "Other examples",
+      "number": null,
+      "page": 125,
+      "pageLabel": "115",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-044-other-examples"
+    },
+    {
+      "level": 2,
+      "title": "Exercises",
+      "number": null,
+      "page": 126,
+      "pageLabel": "116",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-045-exercises"
+    },
+    {
+      "level": 1,
+      "title": "Duality",
+      "number": null,
+      "page": 129,
+      "pageLabel": "119",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-046-duality"
+    },
+    {
+      "level": 2,
+      "title": "Basic definitions",
+      "number": null,
+      "page": 129,
+      "pageLabel": "119",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-047-basic-definitions"
+    },
+    {
+      "level": 2,
+      "title": "Additive systems",
+      "number": null,
+      "page": 131,
+      "pageLabel": "121",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-048-additive-systems"
+    },
+    {
+      "level": 2,
+      "title": "Additive duality",
+      "number": null,
+      "page": 134,
+      "pageLabel": "124",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-049-additive-duality"
+    },
+    {
+      "level": 2,
+      "title": "Cancellative systems and their duals",
+      "number": null,
+      "page": 140,
+      "pageLabel": "130",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-050-cancellative-systems-and-their-duals"
+    },
+    {
+      "level": 2,
+      "title": "Lloyd–Sudbury duality",
+      "number": null,
+      "page": 146,
+      "pageLabel": "136",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-051-lloydsudbury-duality"
+    },
+    {
+      "level": 2,
+      "title": "The contact-voter model",
+      "number": null,
+      "page": 151,
+      "pageLabel": "141",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-052-the-contact-voter-model"
+    },
+    {
+      "level": 2,
+      "title": "Invariant laws of the voter model",
+      "number": null,
+      "page": 153,
+      "pageLabel": "143",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-053-invariant-laws-of-the-voter-model"
+    },
+    {
+      "level": 2,
+      "title": "Homogeneous invariant laws",
+      "number": null,
+      "page": 156,
+      "pageLabel": "146",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-054-homogeneous-invariant-laws"
+    },
+    {
+      "level": 2,
+      "title": "Equality of critical points",
+      "number": null,
+      "page": 161,
+      "pageLabel": "151",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-055-equality-of-critical-points"
+    },
+    {
+      "level": 1,
+      "title": "Oriented percolation",
+      "number": null,
+      "page": 163,
+      "pageLabel": "153",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-056-oriented-percolation"
+    },
+    {
+      "level": 2,
+      "title": "Introduction",
+      "number": null,
+      "page": 163,
+      "pageLabel": "153",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-057-introduction"
+    },
+    {
+      "level": 2,
+      "title": "Oriented percolation",
+      "number": null,
+      "page": 164,
+      "pageLabel": "154",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-058-oriented-percolation"
+    },
+    {
+      "level": 2,
+      "title": "Survival",
+      "number": null,
+      "page": 166,
+      "pageLabel": "156",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-059-survival"
+    },
+    {
+      "level": 2,
+      "title": "K-dependence",
+      "number": null,
+      "page": 168,
+      "pageLabel": "158",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-060-k-dependence"
+    },
+    {
+      "level": 1,
+      "title": "Bibliography",
+      "number": null,
+      "page": 173,
+      "pageLabel": "163",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-061-bibliography"
+    },
+    {
+      "level": 1,
+      "title": "Index",
+      "number": null,
+      "page": 177,
+      "pageLabel": "167",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-062-index"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 7,
+      "labelStart": null,
+      "labelEnd": "vii",
+      "words": 510,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "czech republic",
+          "heading": false
+        },
+        {
+          "term": "czech academy",
+          "heading": false
+        },
+        {
+          "term": "voter model",
+          "heading": false
+        },
+        {
+          "term": "mean-field limit",
+          "heading": false
+        },
+        {
+          "term": "markov processes",
+          "heading": false
+        },
+        {
+          "term": "ising model",
+          "heading": false
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
+        },
+        {
+          "term": "automation",
+          "heading": false
+        }
+      ],
+      "extract": "A Course in Interacting Particle Systems Jan M. Swart arXiv:1703.10007v5 [math.PR] 7 Nov 2025 Everyone has the right to life, liberty and the security of person. (Universal Declaration of Human Rights, Article 3.) This material will be published by Cambridge University Press asA Course in Interacting Particle Systemsby Jan M. Swart. This pre-publication version is free to view and download for personal use only. Not",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-preface",
+      "number": null,
+      "title": "Preface",
+      "level": 1,
+      "pageStart": 7,
+      "pageEnd": 11,
+      "labelStart": "vii",
+      "labelEnd": "1",
+      "words": 1501,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "interacting particle",
+          "heading": false
+        },
+        {
+          "term": "flour lecture",
+          "heading": false
+        },
+        {
+          "term": "particle systems",
+          "heading": false
+        },
+        {
+          "term": "continuous-time markov",
+          "heading": false
+        },
+        {
+          "term": "ising model",
+          "heading": false
+        },
+        {
+          "term": "markov processes",
+          "heading": false
+        },
+        {
+          "term": "lecture notes",
+          "heading": false
+        },
+        {
+          "term": "classical models",
+          "heading": false
+        }
+      ],
+      "extract": "Interacting particle systems, in the sense we will be using the word in this book, are countable systems of locally interacting Markov processes. Each interacting particle system is defined on a lattice: a countable set with (usually) some concept of distance defined on it; the canonical choice is the𝑑-dimensional integer latticeZ 𝑑. Situated on each point in this lattice, there is a continuous-time Markov process",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-introduction",
+      "number": null,
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 11,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 1,
+      "summary": null,
+      "keywords": [],
+      "extract": "Introduction",
+      "extractCut": false
+    },
+    {
+      "id": "sec-002-general-set-up",
+      "number": null,
+      "title": "General set-up",
+      "level": 2,
+      "pageStart": 11,
+      "pageEnd": 12,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 580,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "continuous-time markov",
+          "heading": false
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
+        },
+        {
+          "term": "vertex transitive",
+          "heading": false
+        },
+        {
+          "term": "𝑋𝑡",
+          "heading": false
+        },
+        {
+          "term": "particle systems",
+          "heading": false
+        },
+        {
+          "term": "d𝑡",
+          "heading": false
+        },
+        {
+          "term": "thelocal",
+          "heading": false
+        },
+        {
+          "term": "𝑆λ",
+          "heading": false
+        }
+      ],
+      "extract": "Let𝑆be a finite set, called thelocal state space, and letΛbe a countable set, called the lattice. We let𝑆Λ denote the Cartesian product space ofΛcopies of𝑆, that is, elements𝑥of 𝑆Λ are of the form 𝑥= \u0000𝑥(𝑖) \u0001 𝑖∈Λ with𝑥(𝑖)∈𝑆∀𝑖∈Λ. Equivalently,𝑆Λ is nothing else than the set of all functions𝑥:Λ→𝑆. Interacting particle systemsare continuous-time Markov processes𝑋=(𝑋 𝑡)𝑡≥0 with a state space of the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-the-voter-model",
+      "number": null,
+      "title": "The voter model",
+      "level": 2,
+      "pageStart": 12,
+      "pageEnd": 14,
+      "labelStart": "2",
+      "labelEnd": "4",
+      "words": 483,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "voter model",
+          "heading": true
+        },
+        {
+          "term": "neighbor voter",
+          "heading": false
+        },
+        {
+          "term": "three-dimensional voter",
+          "heading": false
+        },
+        {
+          "term": "four snapshots",
+          "heading": false
+        },
+        {
+          "term": "time evolved",
+          "heading": false
+        },
+        {
+          "term": "sites",
+          "heading": false
+        },
+        {
+          "term": "time evolution",
+          "heading": false
+        },
+        {
+          "term": "periodic boundary",
+          "heading": false
+        }
+      ],
+      "extract": "For each𝑖,𝑗∈Λ, thevoter model mapvot 𝑖𝑗 :𝑆 Λ→𝑆 Λ is defined as vot𝑖𝑗(𝑥)(𝑘):= ( 𝑥(𝑖)if𝑘=𝑗, 𝑥(𝑘)otherwise. (1.4) Applyingvot𝑖𝑗 to a configuration𝑥has the effect that local state of the site𝑖is copied onto the site𝑗. Thenearest neighbor voter modelonZ 𝑑 is the interacting particle system with generator 𝐺vot𝑓(𝑥):= 1 |N0| ∑︁ (𝑖,𝑗)∈E 𝑑 \b 𝑓 \u0000vot𝑖𝑗(𝑥)\u0001−𝑓 \u0000𝑥\u0001 (𝑥∈𝑆 Z𝑑 ).(1.5) HereN 0 is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-the-contact-process",
+      "number": null,
+      "title": "The contact process",
+      "level": 2,
+      "pageStart": 14,
+      "pageEnd": 17,
+      "labelStart": "4",
+      "labelEnd": "7",
+      "words": 725,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "contact process",
+          "heading": true
+        },
+        {
+          "term": "infected sites",
+          "heading": false
+        },
+        {
+          "term": "infection rate",
+          "heading": false
+        },
+        {
+          "term": "infection dies",
+          "heading": false
+        },
+        {
+          "term": "single infected",
+          "heading": false
+        },
+        {
+          "term": "sites with𝑋",
+          "heading": false
+        },
+        {
+          "term": "death rate",
+          "heading": false
+        },
+        {
+          "term": "two-dimensional contact",
+          "heading": false
+        }
+      ],
+      "extract": "The contact process is another interacting particle system with a biological interpretation. For this process, we choose the local state space𝑆={0,1}. We interpret a site such that 𝑋𝑡(𝑖)=1 asoccupiedby an organism, and a site such that𝑋 𝑡(𝑖)=0 asempty. Alternatively, the contact process can be seen as a model for the spread of an infection. In this case, sites with𝑋 𝑡(𝑖)=1 are calledinfectedand sites",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-ising-and-potts-models",
+      "number": null,
+      "title": "Ising and Potts models",
+      "level": 2,
+      "pageStart": 17,
+      "pageEnd": 20,
+      "labelStart": "7",
+      "labelEnd": "10",
+      "words": 1325,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "potts models",
+          "heading": true
+        },
+        {
+          "term": "ising",
+          "heading": true
+        },
+        {
+          "term": "voter model",
+          "heading": false
+        },
+        {
+          "term": "young organism",
+          "heading": false
+        },
+        {
+          "term": "value of𝛽",
+          "heading": false
+        },
+        {
+          "term": "glauber dynamics",
+          "heading": false
+        },
+        {
+          "term": "spontaneous magnetization",
+          "heading": false
+        },
+        {
+          "term": "for𝛽",
+          "heading": false
+        }
+      ],
+      "extract": "the point𝜆 c was proved only in 1990 [BG90], seventeen years after the introduction of the model in [CS73, Har74]. The best 4 rigorous upper bound on the constant from (1.10) is 𝜆c(1)≤1.942 which is proved in [Lig95]. Krone [Kro99] introduced atwo-stage contact process. In this model, the local state space is{0,1,2}where 0 represents an empty site, 1 a young organism, and 2 an adult organism. In a branching event,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-phase-transitions",
+      "number": null,
+      "title": "Phase transitions",
+      "level": 2,
+      "pageStart": 20,
+      "pageEnd": 22,
+      "labelStart": "10",
+      "labelEnd": "12",
+      "words": 775,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "phase transitions",
+          "heading": true
+        },
+        {
+          "term": "critical exponents",
+          "heading": false
+        },
+        {
+          "term": "critical point",
+          "heading": false
+        },
+        {
+          "term": "invariant laws",
+          "heading": false
+        },
+        {
+          "term": "order phase",
+          "heading": false
+        },
+        {
+          "term": "potts model",
+          "heading": false
+        },
+        {
+          "term": "ising model",
+          "heading": false
+        },
+        {
+          "term": "invariant law",
+          "heading": false
+        }
+      ],
+      "extract": "Figures 1.4 and 1.6 are examples of a phenomenon that is often observed in interacting particle systems. As a parameter governing the dynamics crosses a particular value, the system goes through an abrupt change in behavior. This is called aphase transitionand the value of the parameter is called thepoint of the phase transitionor, in the mathematical literature,critical point. As we will see in a moment, in the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-variations-on-the-voter-model",
+      "number": null,
+      "title": "Variations on the voter model",
+      "level": 2,
+      "pageStart": 22,
+      "pageEnd": 25,
+      "labelStart": "12",
+      "labelEnd": "15",
+      "words": 612,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "voter model",
+          "heading": true
+        },
+        {
+          "term": "biased voter",
+          "heading": false
+        },
+        {
+          "term": "standard voter",
+          "heading": false
+        },
+        {
+          "term": "individuals",
+          "heading": false
+        },
+        {
+          "term": "phase transition",
+          "heading": false
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
+        },
+        {
+          "term": "pacala",
+          "heading": false
+        },
+        {
+          "term": "neuhauser",
+          "heading": false
+        }
+      ],
+      "extract": "Apart from the models discussed so far, lots of other interacting particle systems have been introduced and studied in the literature to model a plethora of phenomena. Some of these behave very similarly to the models we have already seen (and even appear to have the same critical exponents), while others are completely different. In this and the next sections, we take a brief look at some of these models to get an",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-the-exclusion-process",
+      "number": null,
+      "title": "The exclusion process",
+      "level": 2,
+      "pageStart": 25,
+      "pageEnd": 26,
+      "labelStart": "15",
+      "labelEnd": "16",
+      "words": 531,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exclusion process",
+          "heading": true
+        },
+        {
+          "term": "process with𝑝",
+          "heading": false
+        },
+        {
+          "term": "simple exclusion",
+          "heading": false
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
+        },
+        {
+          "term": "if𝑘",
+          "heading": false
+        },
+        {
+          "term": "particle system",
+          "heading": false
+        },
+        {
+          "term": "asep𝑖",
+          "heading": false
+        },
+        {
+          "term": "site𝑗is",
+          "heading": false
+        }
+      ],
+      "extract": "the model behaves essentially as a voter model, with clusters growing in time, but for small values of𝛼(which represent strong rebellious behavior), the cluster size tends to a finite limit. The latter statement has been rigorously proved, but proving voter-like behavior for𝛼 sufficiently close to one is an open problem. 1.7 The exclusion process The exclusion process is a model for traffic or other forms of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-branching-and-coalescing-particles",
+      "number": null,
+      "title": "Branching and coalescing particles",
+      "level": 2,
+      "pageStart": 26,
+      "pageEnd": 28,
+      "labelStart": "16",
+      "labelEnd": "18",
+      "words": 514,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "coalescing",
+          "heading": true
+        },
+        {
+          "term": "coalescing random",
+          "heading": false
+        },
+        {
+          "term": "annihilating random",
+          "heading": false
+        },
+        {
+          "term": "random walks",
+          "heading": false
+        },
+        {
+          "term": "branching",
+          "heading": true
+        },
+        {
+          "term": "cooperative branching",
+          "heading": false
+        },
+        {
+          "term": "particle at𝑗",
+          "heading": false
+        },
+        {
+          "term": "if𝑘",
+          "heading": false
+        }
+      ],
+      "extract": "For each𝑖,𝑗∈Z 𝑑, we define acoalescing random walk maprw 𝑖𝑗 :{0,1} Z𝑑 →{0,1} Z𝑑 by rw𝑖𝑗(𝑥)(𝑘):=    0 if𝑘=𝑖, 𝑥(𝑖)∨𝑥(𝑗)if𝑘=𝑗, 𝑥(𝑘)otherwise. (1.24) Applyingrw 𝑖𝑗 to a configuration𝑥has the effect that if the site𝑖is occupied by a particle, then this particle jumps to the site𝑗. If there is already a particle at𝑗, then the two particles coalesce. The interacting particle system",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-periodic-behavior",
+      "number": null,
+      "title": "Periodic behavior",
+      "level": 2,
+      "pageStart": 28,
+      "pageEnd": 32,
+      "labelStart": "18",
+      "labelEnd": "22",
+      "words": 956,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "periodic behavior",
+          "heading": true
+        },
+        {
+          "term": "invariant law",
+          "heading": false
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
+        },
+        {
+          "term": "invariant laws",
+          "heading": false
+        },
+        {
+          "term": "distributed according",
+          "heading": false
+        },
+        {
+          "term": "particle systems",
+          "heading": false
+        },
+        {
+          "term": "time zero",
+          "heading": false
+        },
+        {
+          "term": "majority",
+          "heading": false
+        }
+      ],
+      "extract": "The previous sections served to give a short introduction to some of the main lines of research in interacting particle systems and to showcase how much is known. By contrast, the present section is about a subject that is certainly not, at present, a main line of research and mainly serves to demonstrate how much there still is that we know very little about. An invariant law of an interacting particle system is a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-continuous-time-markov-chains",
+      "number": null,
+      "title": "Continuous-time Markov chains",
+      "level": 1,
+      "pageStart": 32,
+      "pageEnd": 32,
+      "labelStart": "22",
+      "labelEnd": "22",
+      "words": 3,
+      "summary": null,
+      "keywords": [],
+      "extract": "Continuous-time Markov chains",
+      "extractCut": false
+    },
+    {
+      "id": "sec-012-finite-state-space",
+      "number": null,
+      "title": "Finite state space",
+      "level": 2,
+      "pageStart": 32,
+      "pageEnd": 37,
+      "labelStart": "22",
+      "labelEnd": "27",
+      "words": 1671,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "markov semigroup",
+          "heading": false
+        },
+        {
+          "term": "continuous-time markov",
+          "heading": false
+        },
+        {
+          "term": "finite state",
+          "heading": true
+        },
+        {
+          "term": "probability kernels",
+          "heading": false
+        },
+        {
+          "term": "matrix semigroup",
+          "heading": false
+        },
+        {
+          "term": "𝑡𝑛",
+          "heading": false
+        },
+        {
+          "term": "markov process",
+          "heading": false
+        },
+        {
+          "term": "deterministic probability",
+          "heading": false
+        }
+      ],
+      "extract": "Let𝑆be any finite set. A (real) matrix indexed by𝑆is a collection of real constants𝐴= (𝐴(𝑥,𝑦)) 𝑥,𝑦∈𝑆 . We calculate with such matrices in the same way as with normal square matrices. Thus, the product𝐴𝐵of two matrices is defined as (𝐴𝐵)(𝑥,𝑧):= ∑︁ 𝑦∈𝑆 𝐴(𝑥,𝑦)𝐵(𝑦,𝑧) (𝑥,𝑧∈𝑆). We let 1 denote the identity matrix which has 1(𝑥,𝑦)=1 if𝑥=𝑦and=0 if𝑥≠𝑦. We will sometimes denote this as",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-the-embedded-markov-chain",
+      "number": null,
+      "title": "The embedded Markov chain",
+      "level": 2,
+      "pageStart": 37,
+      "pageEnd": 38,
+      "labelStart": "27",
+      "labelEnd": "28",
+      "words": 645,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "markov chain",
+          "heading": true
+        },
+        {
+          "term": "continuous-time markov",
+          "heading": false
+        },
+        {
+          "term": "𝑌𝑥",
+          "heading": false
+        },
+        {
+          "term": "embedded",
+          "heading": true
+        },
+        {
+          "term": "lig",
+          "heading": false
+        },
+        {
+          "term": "recurrent",
+          "heading": false
+        },
+        {
+          "term": "infinite",
+          "heading": false
+        },
+        {
+          "term": "complication",
+          "heading": false
+        }
+      ],
+      "extract": "2.2 The embedded Markov chain Continuous-time Markov processes with countable state space (also known as continuous- time Markov chains) can in many ways be treated in the same way as those with a finite state space, but there are some complications. The first complication one has to deal with is that such processes may explode. The second complication is that their long-time behavior is more complicated than in the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-generator-construction",
+      "number": null,
+      "title": "Generator construction",
+      "level": 2,
+      "pageStart": 38,
+      "pageEnd": 41,
+      "labelStart": "28",
+      "labelEnd": "31",
+      "words": 806,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "continuous-time markov",
+          "heading": false
+        },
+        {
+          "term": "generator construction",
+          "heading": true
+        },
+        {
+          "term": "all𝑡 and𝑥",
+          "heading": false
+        },
+        {
+          "term": "markov chain",
+          "heading": false
+        },
+        {
+          "term": "markov semigroup",
+          "heading": false
+        },
+        {
+          "term": "d𝑠e",
+          "heading": false
+        },
+        {
+          "term": "𝑢𝑡",
+          "heading": false
+        },
+        {
+          "term": "𝑡𝑢𝑡",
+          "heading": false
+        }
+      ],
+      "extract": "Let𝐺be the generator of a continuous-time Markov chain with countable state space 𝑆. Generalizing our earlier definition to countable state spaces, we call the collection of subprobability kernels(𝑃 𝑡)𝑡≥0 defined in (2.12) theMarkov semigroupwith generator𝐺. In this section we make a more direct link between(𝑃 𝑡)𝑡≥0 and𝐺. We calculate with infinite matrices as in the finite case. We observe that",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-lyapunov-functions",
+      "number": null,
+      "title": "Lyapunov functions",
+      "level": 2,
+      "pageStart": 41,
+      "pageEnd": 43,
+      "labelStart": "31",
+      "labelEnd": "33",
+      "words": 701,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "that𝐺is nonexplosive",
+          "heading": false
+        },
+        {
+          "term": "lyapunov functions",
+          "heading": true
+        },
+        {
+          "term": "continuous-time markov",
+          "heading": false
+        },
+        {
+          "term": "space𝑆and let𝑐",
+          "heading": false
+        },
+        {
+          "term": "markov chain",
+          "heading": false
+        },
+        {
+          "term": "initial condition𝑢",
+          "heading": false
+        },
+        {
+          "term": "kolmogorov backward",
+          "heading": false
+        },
+        {
+          "term": "event that𝑁",
+          "heading": false
+        }
+      ],
+      "extract": "We claim that𝑢(𝑛) 𝑡 (𝑥)≤𝑢 𝑡(𝑥)(𝑛≥0, 𝑡≥0). The proof is by induction. Clearly𝑢 (0) 𝑡 (𝑥)= 0≤𝑢 𝑡(𝑥)(𝑡≥0). Assuming that the statement holds for𝑛, we have 𝑢𝑡(𝑥)≥𝑢 0(𝑥)e−𝑐(𝑥)𝑡 + ∫ 𝑡 0 d𝑠e−𝑐(𝑥)𝑠 ∑︁ 𝑦:𝑦≠𝑥 𝐺(𝑥,𝑦)𝑢 𝑡−𝑠(𝑦) ≥𝑢 0(𝑥)e−𝑐(𝑥)𝑡 + ∫ 𝑡 0 d𝑠e−𝑐(𝑥)𝑠 ∑︁ 𝑦:𝑦≠𝑥 𝐺(𝑥,𝑦)𝑢 (𝑛) 𝑡−𝑠(𝑦)=𝑢 (𝑛+1) 𝑡 (𝑥). Letting𝑛→∞we obtain𝑢 𝑡(𝑥)≥𝑃 𝑡(𝑥). Proof of Theorem 2.7By",
+      "extractCut": true
+    },
+    {
+      "id": "sec-016-poisson-point-sets",
+      "number": null,
+      "title": "Poisson point sets",
+      "level": 2,
+      "pageStart": 43,
+      "pageEnd": 46,
+      "labelStart": "33",
+      "labelEnd": "36",
+      "words": 1296,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "poisson point",
+          "heading": true
+        },
+        {
+          "term": "measure on𝑆",
+          "heading": false
+        },
+        {
+          "term": "intensity measure",
+          "heading": false
+        },
+        {
+          "term": "if𝜇is atomless",
+          "heading": false
+        },
+        {
+          "term": "counting measure",
+          "heading": false
+        },
+        {
+          "term": "random counting",
+          "heading": false
+        },
+        {
+          "term": "continuous-time markov",
+          "heading": false
+        },
+        {
+          "term": "markov chains",
+          "heading": false
+        }
+      ],
+      "extract": "We let(𝑋 𝑥 𝑡)𝑡≥0 and(𝑋 𝑥,𝐶 𝑡 )𝑡≥0 denote the continuous-time Markov chains with generators𝐺 and𝐺 𝐶 respectively. It follows from the construction of these processes in terms of their embedded Markov chains that we can naturally couple these processes such that 𝑋𝑥 𝑡 =𝑋 𝑥,𝐶 𝑡 ∀𝑡≤𝜏 𝐶 :=inf \b 𝑡≥0 :𝑋 𝑥 𝑡 ∉𝑆 𝐶 . In fact, we then have 𝑋𝑥,𝐶 𝑡 =𝑋 𝑥 𝑡∧𝜏𝐶 (𝑡≥0), that is,(𝑋 𝑥,𝐶 𝑡 )𝑡≥0",
+      "extractCut": true
+    },
+    {
+      "id": "sec-017-poisson-construction-of-markov-processes",
+      "number": null,
+      "title": "Poisson construction of Markov processes",
+      "level": 2,
+      "pageStart": 46,
+      "pageEnd": 51,
+      "labelStart": "36",
+      "labelEnd": "41",
+      "words": 1610,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "continuous-time markov",
+          "heading": false
+        },
+        {
+          "term": "if𝐺is nonexplosive",
+          "heading": false
+        },
+        {
+          "term": "markov chain",
+          "heading": false
+        },
+        {
+          "term": "initial law𝜇",
+          "heading": false
+        },
+        {
+          "term": "stochastic flow",
+          "heading": false
+        },
+        {
+          "term": "embedded markov",
+          "heading": false
+        },
+        {
+          "term": "x𝑠",
+          "heading": false
+        },
+        {
+          "term": "generator𝐺and initial",
+          "heading": false
+        }
+      ],
+      "extract": "In the present section we will show how a continuous-time Markov chain with countable state space𝑆can be constructed by applying certain maps𝑚:𝑆→𝑆at the times of a Poisson point process. We start with the following observation. Lemma 2.21(Random mapping representation)Let𝑆be a countable set, letGbe a countable collection of maps𝑚:𝑆→𝑆, and let(𝑟 𝑚)𝑚∈G be nonnegative real numbers such that 𝑐(𝑥):= ∑︁",
+      "extractCut": true
+    },
+    {
+      "id": "sec-018-an-example-asep",
+      "number": null,
+      "title": "An example: ASEP",
+      "level": 2,
+      "pageStart": 51,
+      "pageEnd": 54,
+      "labelStart": "41",
+      "labelEnd": "44",
+      "words": 1327,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "continuous-time markov",
+          "heading": false
+        },
+        {
+          "term": "markov chain",
+          "heading": false
+        },
+        {
+          "term": "stochastic flows",
+          "heading": false
+        },
+        {
+          "term": "same continuous-time",
+          "heading": false
+        },
+        {
+          "term": "markov processes",
+          "heading": false
+        },
+        {
+          "term": "different stochastic",
+          "heading": false
+        },
+        {
+          "term": "random mapping",
+          "heading": false
+        },
+        {
+          "term": "fin",
+          "heading": false
+        }
+      ],
+      "extract": "difference is that this time, we will apply the maps associated with elements of𝜔in the reverse order. By definition, we say that a random function𝑋:(∞,𝑢] →𝑆 ∞ solves the evolution equation 𝑋𝑡− =𝔪 𝜔 𝑡(𝑋𝑡) (𝑡≤𝑢)(2.27) if (i) lim 𝑟↓𝑡 𝑋𝑟 =𝑋 𝑡(𝑡 <𝑢)and lim 𝑟↑𝑡 𝑋𝑟 =:𝑋 𝑡− exists(𝑡≤𝑢), (ii)𝑋 𝑡− =∞for all𝑡≤𝜏:=sup{𝑡≤𝑢:𝑋 𝑡 =∞}, and (2.27) holds. Note that we allow for the case",
+      "extractCut": true
+    },
+    {
+      "id": "sec-019-local-maps",
+      "number": null,
+      "title": "Local maps",
+      "level": 2,
+      "pageStart": 54,
+      "pageEnd": 58,
+      "labelStart": "44",
+      "labelEnd": "48",
+      "words": 1098,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "local maps",
+          "heading": true
+        },
+        {
+          "term": "𝑖𝑗 defined",
+          "heading": false
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
+        },
+        {
+          "term": "𝑇is continuous",
+          "heading": false
+        },
+        {
+          "term": "since𝑆is finite",
+          "heading": false
+        },
+        {
+          "term": "cooperative branching",
+          "heading": false
+        },
+        {
+          "term": "at𝑖is regardless",
+          "heading": false
+        },
+        {
+          "term": "letλbe countable",
+          "heading": false
+        }
+      ],
+      "extract": "In this section we return to the general set-up of Section 1.1. Thus,𝑆is a finite set, called thelocal state space,Λis a countable set, called thelattice, and𝑆 Λ denotes the Cartesian product ofΛcopies of𝑆, that is, this is the space of all functions𝑥:Λ→𝑆. The interacting particle systems we are interested in are Markov processes with state space𝑆Λ and generator 2.8 Local maps45 𝐺of the form (1.1), that is,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-020-systems-of-finitely-many-particles",
+      "number": null,
+      "title": "Systems of finitely many particles",
+      "level": 2,
+      "pageStart": 58,
+      "pageEnd": 62,
+      "labelStart": "48",
+      "labelEnd": "52",
+      "words": 1092,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "nonexplosive continuous-time",
+          "heading": false
+        },
+        {
+          "term": "sup 𝑟𝑚",
+          "heading": false
+        },
+        {
+          "term": "continuous-time markov",
+          "heading": false
+        },
+        {
+          "term": "that𝐺 cont",
+          "heading": false
+        },
+        {
+          "term": "spaces fin",
+          "heading": false
+        },
+        {
+          "term": "e𝑥 𝑋𝑡",
+          "heading": false
+        },
+        {
+          "term": "local maps𝑚",
+          "heading": false
+        },
+        {
+          "term": "markov chain",
+          "heading": false
+        }
+      ],
+      "extract": "Throughout this section we assume that𝑆is a finite set containing a special element that we denote by 0. For𝑥∈𝑆 Λ we introduce the notation |𝑥|:= {𝑖∈Λ:𝑥(𝑖)≠0} (𝑥∈𝑆 Λ) and we write S(Λ):=𝑆 Λ andS fin(Λ):= \b 𝑥∈S(Λ):|𝑥|<∞ . It is easy to see thatS fin(Λ)is countable. We let 0 ∈S(Λ)denote the configuration that is identically zero, that is, this is the constant function defined as 0(𝑖):=0(𝑖∈Λ). We will be",
+      "extractCut": true
+    },
+    {
+      "id": "sec-021-the-mean-field-limit",
+      "number": null,
+      "title": "The mean-field limit",
+      "level": 1,
+      "pageStart": 62,
+      "pageEnd": 62,
+      "labelStart": "52",
+      "labelEnd": "52",
+      "words": 3,
+      "summary": null,
+      "keywords": [],
+      "extract": "The mean-field limit",
+      "extractCut": false
+    },
+    {
+      "id": "sec-022-processes-on-the-complete-graph",
+      "number": null,
+      "title": "Processes on the complete graph",
+      "level": 2,
+      "pageStart": 62,
+      "pageEnd": 62,
+      "labelStart": "52",
+      "labelEnd": "52",
+      "words": 332,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "complete graph",
+          "heading": true
+        },
+        {
+          "term": "mean-field model",
+          "heading": false
+        },
+        {
+          "term": "mean-field limit",
+          "heading": false
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
+        },
+        {
+          "term": "particle systems",
+          "heading": false
+        },
+        {
+          "term": "graph structure",
+          "heading": false
+        },
+        {
+          "term": "chapter",
+          "heading": false
+        },
+        {
+          "term": "difficult",
+          "heading": false
+        }
+      ],
+      "extract": "In Chapter 1, we have made acquaintances with a number of interacting particle systems. While some properties of these systems turn out easy to prove, other seemingly elementary questions can sometimes be remarkably difficult. A few examples of such hard problems have been mentioned in Chapter 1. In view of this, interacting particle systems are being studied by a range of different methods, from straightforward",
+      "extractCut": true
+    },
+    {
+      "id": "sec-023-the-mean-field-limit-of-the-ising-model",
+      "number": null,
+      "title": "The mean-field limit of the Ising model",
+      "level": 2,
+      "pageStart": 62,
+      "pageEnd": 65,
+      "labelStart": "52",
+      "labelEnd": "55",
+      "words": 678,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "mean-field ising",
+          "heading": true
+        },
+        {
+          "term": "mean-field model",
+          "heading": true
+        },
+        {
+          "term": "mean-field limit",
+          "heading": true
+        },
+        {
+          "term": "𝛽𝑥",
+          "heading": false
+        },
+        {
+          "term": "𝑒𝛽𝑁𝑥",
+          "heading": false
+        },
+        {
+          "term": "spin value𝜎",
+          "heading": false
+        },
+        {
+          "term": "𝑒𝛽",
+          "heading": false
+        },
+        {
+          "term": "n𝑖",
+          "heading": false
+        }
+      ],
+      "extract": "In this section we study the mean-field Ising model, also known as theCurie–Weiss model, with Glauber dynamics. We recall from formulas (1.11) and (1.12) in Chapter 1 that the Ising model is an interacting particle system with local state space𝑆={−1,+1}, where each site𝑖updates its spin value𝑥(𝑖)∈{−1,+1}at rate one. When a spin value is updated, the probability that the new value is+1 respectively−1 is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-024-analysis-of-the-mean-field-model",
+      "number": null,
+      "title": "Analysis of the mean-field model",
+      "level": 2,
+      "pageStart": 65,
+      "pageEnd": 67,
+      "labelStart": "55",
+      "labelEnd": "57",
+      "words": 643,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "mean-field model",
+          "heading": true
+        },
+        {
+          "term": "for𝛽",
+          "heading": false
+        },
+        {
+          "term": "𝑔𝛽",
+          "heading": false
+        },
+        {
+          "term": "ising model",
+          "heading": false
+        },
+        {
+          "term": "𝑋𝑡",
+          "heading": false
+        },
+        {
+          "term": "phase transition",
+          "heading": false
+        },
+        {
+          "term": "function𝑔",
+          "heading": false
+        },
+        {
+          "term": "as𝑁",
+          "heading": false
+        }
+      ],
+      "extract": "we expect( 𝑋𝑡)𝑡≥0 to converge in distribution, as𝑁→∞, to a solution of the differential equation 𝜕 𝜕𝑡𝑋𝑡 =𝑔 𝛽(𝑋𝑡) (𝑡≥0).(3.4) 3.3 Analysis of the mean-field model Assuming the correctness of (3.4) for the moment, we can study the behavior of the mean- field Ising model 𝑋in the limit that we first send𝑁→∞, and then𝑡→∞. A simple analysis of the function𝑔 𝛽 (see Figure 3.2) reveals that the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-025-functions-of-markov-processes",
+      "number": null,
+      "title": "Functions of Markov processes",
+      "level": 2,
+      "pageStart": 67,
+      "pageEnd": 71,
+      "labelStart": "57",
+      "labelEnd": "61",
+      "words": 1441,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "markov processes",
+          "heading": true
+        },
+        {
+          "term": "markov process",
+          "heading": false
+        },
+        {
+          "term": "mean-field ising",
+          "heading": false
+        },
+        {
+          "term": "𝑡𝑛",
+          "heading": false
+        },
+        {
+          "term": "that𝑓",
+          "heading": false
+        },
+        {
+          "term": "𝑃𝑡",
+          "heading": false
+        },
+        {
+          "term": "upp",
+          "heading": false
+        },
+        {
+          "term": "𝑥𝑛",
+          "heading": false
+        }
+      ],
+      "extract": "𝑡 𝑋 𝑡 5000 10,000 15,000 20,000 -1 -0.5 0 0.5 1 Figure 3.4Metastable behavior of a mean-field Ising model with𝑁=50 and 𝛽=3. Note the different time scale compared to Figure 3.1. In Figure 3.4, we have plotted the time evolution of a mean-field Ising model𝑋on a lattice with𝑁=50 sites, for a value of𝛽above the critical point (concretely𝛽=3, which lies above𝛽 c=2). Although the average of 𝑋in the long run is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-026-the-mean-field-contact-process",
+      "number": null,
+      "title": "The mean-field contact process",
+      "level": 2,
+      "pageStart": 71,
+      "pageEnd": 73,
+      "labelStart": "61",
+      "labelEnd": "63",
+      "words": 714,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "contact process",
+          "heading": true
+        },
+        {
+          "term": "infected sites",
+          "heading": false
+        },
+        {
+          "term": "mean-field",
+          "heading": true
+        },
+        {
+          "term": "markov processes𝑋",
+          "heading": false
+        },
+        {
+          "term": "infection rate",
+          "heading": false
+        },
+        {
+          "term": "𝛽𝑥",
+          "heading": false
+        },
+        {
+          "term": "zero as𝑁",
+          "heading": false
+        },
+        {
+          "term": "λ𝑁",
+          "heading": false
+        }
+      ],
+      "extract": "Then [DN08, Thm 4.1] tells us that P \u0002 sup 𝑡∈[0,𝑇] |𝑓(𝑋 𝑡)−𝑦 𝑡|>𝜀 \u0003 ≤4𝐾𝑇𝛿 −2+P \u0000Ωc 0∪Ω c 1∪Ω c 𝐾,2 \u0001.(3.20) Our assumption that𝑓 𝑁(𝑋𝑁 0)→𝑦 0 in probability implies thatP(Ω c 0)→0 as𝑁→∞. Set 𝐴𝑁 :=sup 𝑥∈𝑆𝑁 𝛼𝑁(𝑥)and𝐵 𝑁 :=sup 𝑥∈𝑆𝑁 𝛽𝑁(𝑥)−𝑏 \u0000𝑓𝑁(𝑥)\u0001 Then𝐴 𝑁→0 by (3.18) and𝐵 𝑁→0 by (3.16). Since ∫ 𝑇 0 |𝛽(𝑋 𝑡)−𝑏 \u0000𝑓(𝑋 𝑡)\u0001|d𝑡≤𝐵 𝑁𝑇≤𝛿 for𝑁sufficiently large, we see thatP(Ω",
+      "extractCut": true
+    },
+    {
+      "id": "sec-027-the-mean-field-voter-model",
+      "number": null,
+      "title": "The mean-field voter model",
+      "level": 2,
+      "pageStart": 73,
+      "pageEnd": 75,
+      "labelStart": "63",
+      "labelEnd": "65",
+      "words": 484,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "mean-field voter",
+          "heading": true
+        },
+        {
+          "term": "voter model",
+          "heading": true
+        },
+        {
+          "term": "𝑋𝑡",
+          "heading": false
+        },
+        {
+          "term": "contact process",
+          "heading": false
+        },
+        {
+          "term": "quadratic variation",
+          "heading": false
+        },
+        {
+          "term": "𝛼𝑁",
+          "heading": false
+        },
+        {
+          "term": "𝛽𝑁",
+          "heading": false
+        },
+        {
+          "term": "limit𝑁",
+          "heading": false
+        }
+      ],
+      "extract": "𝜆 𝑥 1 2 3 4 5 0 0.2 0.4 0.6 0.8 1 𝑥upp (𝜆) Figure 3.6Mean-field analysis of the contact process. Letting𝑥upp(𝜆):=0∨(1−𝜆 −1)denote the stable fixed point, we see that the mean-field contact process exhibits a second-order phase transition at the critical point𝜆 c=1. Since 𝑥upp(𝜆)∝(𝜆−𝜆 c)as𝜆↓𝜆 c, the associated critical exponent is𝑐=1, in line with what we know for contact processes in dimensions𝑑≥4",
+      "extractCut": true
+    },
+    {
+      "id": "sec-028-exercises",
+      "number": null,
+      "title": "Exercises",
+      "level": 2,
+      "pageStart": 75,
+      "pageEnd": 77,
+      "labelStart": "65",
+      "labelEnd": "67",
+      "words": 458,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "𝑖𝑖 coop𝑖𝑖",
+          "heading": false
+        },
+        {
+          "term": "mean-field analysis",
+          "heading": false
+        },
+        {
+          "term": "𝐺𝑓",
+          "heading": false
+        },
+        {
+          "term": "𝑖𝑗",
+          "heading": false
+        },
+        {
+          "term": "markov processes",
+          "heading": false
+        },
+        {
+          "term": "sde",
+          "heading": false
+        },
+        {
+          "term": "e𝑥",
+          "heading": false
+        }
+      ],
+      "extract": "calculated. Solutions to this SDE areWright–Fisher diffusions, that is, Markov processes with continuous sample paths and generator 𝐺𝑓( 𝑥)= 𝑥(1− 𝑥) 𝜕2 𝜕𝑥2 𝑓(𝑥).(3.26) These calculations can be made rigorous using methods from the theory of convergence of Markov processes; see, for example, the book [EK86]. See Figure 3.7 for a simulation of the process𝑋when𝑋has the generator in (3.25) and𝑁=100. 3.7",
+      "extractCut": true
+    },
+    {
+      "id": "sec-029-construction-and-ergodicity",
+      "number": null,
+      "title": "Construction and ergodicity",
+      "level": 1,
+      "pageStart": 77,
+      "pageEnd": 77,
+      "labelStart": "67",
+      "labelEnd": "67",
+      "words": 3,
+      "summary": null,
+      "keywords": [],
+      "extract": "Construction and ergodicity",
+      "extractCut": false
+    },
+    {
+      "id": "sec-030-introduction",
+      "number": null,
+      "title": "Introduction",
+      "level": 2,
+      "pageStart": 77,
+      "pageEnd": 78,
+      "labelStart": "67",
+      "labelEnd": "68",
+      "words": 488,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "feller processes",
+          "heading": false
+        },
+        {
+          "term": "continuous-time markov",
+          "heading": false
+        },
+        {
+          "term": "stochastic ising",
+          "heading": false
+        },
+        {
+          "term": "markov chains",
+          "heading": false
+        },
+        {
+          "term": "markov process",
+          "heading": false
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
+        },
+        {
+          "term": "ising model",
+          "heading": false
+        },
+        {
+          "term": "particle systems",
+          "heading": false
+        }
+      ],
+      "extract": "Throughout this chapter,𝑆is a finite set called thelocal state space,Λis a countable set called thelattice,Gis a countable collection of continuous maps𝑚:𝑆 Λ→𝑆 Λ, and(𝑟 𝑚)𝑚∈G are nonnegative rates. Our aim is to construct a Markov process with state space𝑆 Λ and formal generator of the form 𝐺𝑓(𝑥)= ∑︁ 𝑚∈G 𝑟𝑚 \b 𝑓 \u0000𝑚(𝑥) \u0001−𝑓 \u0000𝑥\u0001 (𝑥∈𝑆 Λ).(4.1) We will usually be interested in the case that all𝑚∈Gare",
+      "extractCut": true
+    },
+    {
+      "id": "sec-031-feller-processes",
+      "number": null,
+      "title": "Feller processes",
+      "level": 2,
+      "pageStart": 78,
+      "pageEnd": 86,
+      "labelStart": "68",
+      "labelEnd": "76",
+      "words": 3503,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "feller processes",
+          "heading": true
+        },
+        {
+          "term": "feller semigroup",
+          "heading": false
+        },
+        {
+          "term": "hille yosida",
+          "heading": false
+        },
+        {
+          "term": "feller generator",
+          "heading": false
+        },
+        {
+          "term": "yosida theorem",
+          "heading": false
+        },
+        {
+          "term": "yosida theory",
+          "heading": false
+        },
+        {
+          "term": "dense inc",
+          "heading": false
+        },
+        {
+          "term": "one-point compactification",
+          "heading": false
+        }
+      ],
+      "extract": "In Section 2.1, we showed how the semigroup of a Markov process on a finite state space can be characterized in terms of its generator and in Section 2.3 we generalized this to countable state spaces. In the present section, we will treat a class of Markov processes with compact metrizable state spaces. The basic assumption we will make is that the transition probabilities (𝑃𝑡)𝑡≥0 are continuous, which means that",
+      "extractCut": true
+    },
+    {
+      "id": "sec-032-poisson-construction",
+      "number": null,
+      "title": "Poisson construction",
+      "level": 2,
+      "pageStart": 86,
+      "pageEnd": 93,
+      "labelStart": "76",
+      "labelEnd": "83",
+      "words": 2202,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "poisson construction",
+          "heading": true
+        },
+        {
+          "term": "death bra",
+          "heading": false
+        },
+        {
+          "term": "continuous-time markov",
+          "heading": false
+        },
+        {
+          "term": "markov chain",
+          "heading": false
+        },
+        {
+          "term": "piecewise constant",
+          "heading": false
+        },
+        {
+          "term": "state spacec",
+          "heading": false
+        },
+        {
+          "term": "f𝑢",
+          "heading": false
+        },
+        {
+          "term": "x𝑠",
+          "heading": false
+        }
+      ],
+      "extract": "We briefly recall the set-up introduced in Section 4.1.𝑆is a finite set, called thelocal state space, andΛis a countable set, called thelattice. We equip the product space𝑆 Λ with the product topology, making it into a compact metrizable space. Elements of𝑆 Λ are denoted 𝑥=(𝑥(𝑖)) 𝑖∈Λ . We fix a countable setGwhose elements are continuous maps𝑚:𝑆 Λ→𝑆 Λ as well as nonnegative rates(𝑟 𝑚)𝑚∈G . Our aim is to",
+      "extractCut": true
+    },
+    {
+      "id": "sec-033-finite-approximation-and-perturbations",
+      "number": null,
+      "title": "Finite approximation and perturbations",
+      "level": 2,
+      "pageStart": 93,
+      "pageEnd": 97,
+      "labelStart": "83",
+      "labelEnd": "87",
+      "words": 1378,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "finite perturbations",
+          "heading": true
+        },
+        {
+          "term": "finite approximation",
+          "heading": true
+        },
+        {
+          "term": "𝑟𝑚 sup",
+          "heading": false
+        },
+        {
+          "term": "𝐴such that𝑗",
+          "heading": false
+        },
+        {
+          "term": "an𝑖 𝐴such",
+          "heading": false
+        },
+        {
+          "term": "stochastic flow",
+          "heading": false
+        },
+        {
+          "term": "all𝑛large enough",
+          "heading": false
+        },
+        {
+          "term": "continuous-time markov",
+          "heading": false
+        }
+      ],
+      "extract": "thatX 0,𝑡𝑛(𝑥𝑛)(𝑖)converges toX 0,𝑡(𝑥)(𝑖)for each𝑖∈Λ. Since𝑡is deterministic, by (4.21) there a.s. exists an𝜀>0 such that 𝑖∉D(𝑚) ∀(𝑚,𝑟)∈𝜔with𝑡−𝜀<𝑟 <𝑡+𝜀. It follows thatX 0,𝑡𝑛[𝑖]=X 0,𝑡[𝑖]for all𝑛large enough such that𝑡−𝜀 < 𝑡 𝑛 < 𝑡+𝜀. Since 𝑥𝑛→𝑥, Lemma 4.20 now tells us thatX 0,𝑡(𝑥𝑛)(𝑖)=X 0,𝑡(𝑥)(𝑖)for all𝑛large enough. Proof of Theorem 4.18By Lemma 4.19, almost surely, for",
+      "extractCut": true
+    },
+    {
+      "id": "sec-034-generator-construction",
+      "number": null,
+      "title": "Generator construction",
+      "level": 2,
+      "pageStart": 97,
+      "pageEnd": 104,
+      "labelStart": "87",
+      "labelEnd": "94",
+      "words": 2362,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "feller semigroup",
+          "heading": false
+        },
+        {
+          "term": "generator construction",
+          "heading": true
+        },
+        {
+          "term": "𝑆λ",
+          "heading": false
+        },
+        {
+          "term": "each𝑓 sum",
+          "heading": false
+        },
+        {
+          "term": "𝑃𝑡",
+          "heading": false
+        },
+        {
+          "term": "d𝑡",
+          "heading": false
+        },
+        {
+          "term": "semigroup defined",
+          "heading": false
+        },
+        {
+          "term": "closure of𝐺",
+          "heading": false
+        }
+      ],
+      "extract": "in (4.32) is contained inZ 𝑠,𝑡(𝐴). The basic observation we need is that for each𝑚∈Gand 𝑥,𝑦∈𝑆 Λ such that{𝑖∈Λ:𝑥(𝑖)≠𝑦(𝑖)}is finite \b 𝑖∈Λ:𝑥(𝑖)≠𝑦(𝑖) ⊂𝐴implies \b 𝑖∈Λ:𝑚(𝑥)(𝑖)≠𝑚(𝑦)(𝑖) ⊂𝑚(𝐴). Using this, we see that for each𝑥,𝑦∈𝑆 Λ such that{𝑖∈Λ:𝑥(𝑖)≠𝑦(𝑖)}is finite, for each 𝑠≤𝑢, and for each finite𝜔 𝑛⊂𝜔, \b 𝑖∈Λ:𝑥(𝑖)≠𝑦(𝑖) ⊂𝐴implies \b 𝑖∈Λ:X 𝜔𝑛 𝑠,𝑢(𝑥)(𝑖)≠X 𝜔𝑛",
+      "extractCut": true
+    },
+    {
+      "id": "sec-035-ergodicity",
+      "number": null,
+      "title": "Ergodicity",
+      "level": 2,
+      "pageStart": 104,
+      "pageEnd": 107,
+      "labelStart": "94",
+      "labelEnd": "97",
+      "words": 1228,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ergodicity",
+          "heading": true
+        },
+        {
+          "term": "stationary process",
+          "heading": false
+        },
+        {
+          "term": "invariant law𝜈",
+          "heading": false
+        },
+        {
+          "term": "x𝑡",
+          "heading": false
+        },
+        {
+          "term": "markov process",
+          "heading": false
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
+        },
+        {
+          "term": "𝑋𝑡",
+          "heading": false
+        },
+        {
+          "term": "branching process",
+          "heading": false
+        }
+      ],
+      "extract": "backward in time process is no longer countable if𝑆is not finite and, as explained above Exercise 4.15, solutions to the evolution equation (4.10) may no longer be unique if𝑆is allowed to be a general compact metrizable space. With some extra work, these difficulties can presumably be overcome (for example by requiring that solutions to (4.10) are cadlag with respect to the discrete topology on𝑆) but for",
+      "extractCut": true
+    },
+    {
+      "id": "sec-036-application-to-the-ising-model",
+      "number": null,
+      "title": "Application to the Ising model",
+      "level": 2,
+      "pageStart": 107,
+      "pageEnd": 110,
+      "labelStart": "97",
+      "labelEnd": "100",
+      "words": 1077,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ising model",
+          "heading": true
+        },
+        {
+          "term": "𝑟𝑖",
+          "heading": false
+        },
+        {
+          "term": "𝛽𝑁",
+          "heading": false
+        },
+        {
+          "term": "of𝐺 ising",
+          "heading": false
+        },
+        {
+          "term": "glauber dynamics",
+          "heading": false
+        },
+        {
+          "term": "ising generates",
+          "heading": false
+        },
+        {
+          "term": "𝑀𝑥",
+          "heading": false
+        },
+        {
+          "term": "tanh",
+          "heading": false
+        }
+      ],
+      "extract": "that the constant𝐾 ↓ from (4.16) is negative. For [Lig85, Thm I.4.1], one needs to express the generator in a convenient way in terms of local transition kernels. For certain problems, the latter approach is more natural and [Lig85, Thm I.4.1] yields sharper estimates for the regime where ergodicity holds. 4.7 Application to the Ising model The Ising model with Glauber dynamics has been introduced in Section 1.4.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-037-further-results",
+      "number": null,
+      "title": "Further results",
+      "level": 2,
+      "pageStart": 110,
+      "pageEnd": 114,
+      "labelStart": "100",
+      "labelEnd": "104",
+      "words": 838,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "𝜈𝑓for all𝑓",
+          "heading": false
+        },
+        {
+          "term": "let𝐸be compact",
+          "heading": false
+        },
+        {
+          "term": "feller processes",
+          "heading": false
+        },
+        {
+          "term": "compact metrizable",
+          "heading": false
+        },
+        {
+          "term": "feller process",
+          "heading": false
+        },
+        {
+          "term": "metrizable space",
+          "heading": false
+        },
+        {
+          "term": "𝐾𝑓",
+          "heading": false
+        },
+        {
+          "term": "stone weierstrass",
+          "heading": false
+        }
+      ],
+      "extract": "In the present section we collect a number of technical results of a general nature that will be needed in later chapters. On a first reading, readers are advised to skip the present section and refer back to specific results when the need arises. The only result of the present section that is perhaps of some intrinsic value is Theorem 4.43 which together with Corollary 4.44 below implies that the transition",
+      "extractCut": true
+    },
+    {
+      "id": "sec-038-monotonicity",
+      "number": null,
+      "title": "Monotonicity",
+      "level": 1,
+      "pageStart": 114,
+      "pageEnd": 114,
+      "labelStart": "104",
+      "labelEnd": "104",
+      "words": 1,
+      "summary": null,
+      "keywords": [],
+      "extract": "Monotonicity",
+      "extractCut": false
+    },
+    {
+      "id": "sec-039-the-stochastic-order",
+      "number": null,
+      "title": "The stochastic order",
+      "level": 2,
+      "pageStart": 114,
+      "pageEnd": 116,
+      "labelStart": "104",
+      "labelEnd": "106",
+      "words": 1006,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "stochastic order",
+          "heading": true
+        },
+        {
+          "term": "𝜈be probability",
+          "heading": false
+        },
+        {
+          "term": "d𝑥",
+          "heading": false
+        },
+        {
+          "term": "probability measures𝜇",
+          "heading": false
+        },
+        {
+          "term": "that𝑋",
+          "heading": false
+        },
+        {
+          "term": "probability measures",
+          "heading": false
+        },
+        {
+          "term": "𝜈in pointwise",
+          "heading": false
+        },
+        {
+          "term": "on𝐸",
+          "heading": false
+        }
+      ],
+      "extract": "If the local state space𝑆of an interacting particle system is partially ordered, then we equip the product space𝑆 Λ with theproduct order 𝑥≤𝑦iff𝑥(𝑖)≤𝑦(𝑖)∀𝑖∈Λ. Many well-known interacting particle systems use the local state space𝑆={0,1}, which is of course equipped with a natural order 0≤1. Often, it is often useful to prove comparison results, that say that two interacting particle systems𝑋and𝑌can be",
+      "extractCut": true
+    },
+    {
+      "id": "sec-040-monotone-interacting-particle-systems",
+      "number": null,
+      "title": "Monotone interacting particle systems",
+      "level": 2,
+      "pageStart": 116,
+      "pageEnd": 119,
+      "labelStart": "106",
+      "labelEnd": "109",
+      "words": 899,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "monotone interacting",
+          "heading": true
+        },
+        {
+          "term": "interacting particle",
+          "heading": true
+        },
+        {
+          "term": "particle systems",
+          "heading": true
+        },
+        {
+          "term": "gare monotone",
+          "heading": false
+        },
+        {
+          "term": "random monotone",
+          "heading": false
+        },
+        {
+          "term": "monotone maps",
+          "heading": false
+        },
+        {
+          "term": "representable probability",
+          "heading": false
+        },
+        {
+          "term": "𝑆λ",
+          "heading": false
+        }
+      ],
+      "extract": "In this section we specialize to spaces of the form𝑆Λ where𝑆is a finite partially ordered set andΛis countable. In particular, sinceΛcan be a set with only one element, this includes arbitrary finite partially ordered sets. We equip𝑆 Λ with the product topology and product partial order. We start with a simple observation. Lemma 5.5(Compatibility of the product order)Let𝑆be a finite partially ordered set and",
+      "extractCut": true
+    },
+    {
+      "id": "sec-041-positive-correlations",
+      "number": null,
+      "title": "Positive correlations",
+      "level": 2,
+      "pageStart": 119,
+      "pageEnd": 120,
+      "labelStart": "109",
+      "labelEnd": "110",
+      "words": 624,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "correlations",
+          "heading": true
+        },
+        {
+          "term": "letλbe countable",
+          "heading": false
+        },
+        {
+          "term": "𝑆λ",
+          "heading": false
+        },
+        {
+          "term": "probability measure𝜇on𝑆",
+          "heading": false
+        },
+        {
+          "term": "𝑓𝑔",
+          "heading": false
+        },
+        {
+          "term": "measure on𝑆",
+          "heading": false
+        },
+        {
+          "term": "implies that𝜇",
+          "heading": false
+        },
+        {
+          "term": "let𝑆be finite",
+          "heading": false
+        }
+      ],
+      "extract": "•The antiferromagnetic Ising model with Glauber dynamics. •The Neuhauser–Pacala model from (1.18) for small values of𝛼. •Systems of annihilating random walks. •The biased annihilating branching process of (1.29). 5.3 Positive correlations In this section, we study positive correlations. Positive correlations play an important role in many more involved arguments but unfortunately we will not see an example of this",
+      "extractCut": true
+    },
+    {
+      "id": "sec-042-the-upper-and-lower-invariant-laws",
+      "number": null,
+      "title": "The upper and lower invariant laws",
+      "level": 2,
+      "pageStart": 120,
+      "pageEnd": 123,
+      "labelStart": "110",
+      "labelEnd": "113",
+      "words": 810,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "invariant laws",
+          "heading": true
+        },
+        {
+          "term": "lower invariant",
+          "heading": true
+        },
+        {
+          "term": "monotone interacting",
+          "heading": false
+        },
+        {
+          "term": "probability laws",
+          "heading": false
+        },
+        {
+          "term": "invariant laws𝜈",
+          "heading": false
+        },
+        {
+          "term": "that𝜈",
+          "heading": false
+        },
+        {
+          "term": "𝑃𝑡",
+          "heading": false
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
+        }
+      ],
+      "extract": "In the present section, we assume that the local state space is𝑆={0,1}, which covers all examples of monotone interacting particle systems mentioned in Section 5.2. We will use the phrase “an interacting particle system with state space{0,1} Λ” as a shorthand for any interacting particle that can be constructed from a graphical representation with rates that satisfy (4.11) or possibly the weaker conditions from",
+      "extractCut": true
+    },
+    {
+      "id": "sec-043-the-contact-process",
+      "number": null,
+      "title": "The contact process",
+      "level": 2,
+      "pageStart": 123,
+      "pageEnd": 125,
+      "labelStart": "113",
+      "labelEnd": "115",
+      "words": 748,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "extremal invariant",
+          "heading": false
+        },
+        {
+          "term": "invariant laws",
+          "heading": false
+        },
+        {
+          "term": "infection",
+          "heading": false
+        },
+        {
+          "term": "invariant law",
+          "heading": false
+        },
+        {
+          "term": "𝜈𝜆",
+          "heading": false
+        },
+        {
+          "term": "contact",
+          "heading": true
+        }
+      ],
+      "extract": "where(𝑝(𝜇)) 𝜇∈Ie are nonnegative constants, summing up to one. In view of this, we are naturally interested in finding all extremal invariant laws of a given interacting particle system. Lemma 5.17(The lower and upper invariant law are extremal)Let𝑋be a monotone interacting particle system with state space{0,1} Λ and lower and upper invariant laws𝜈 and𝜈. Then𝜈 and𝜈are extremal invariant laws of𝑋. ProofBy",
+      "extractCut": true
+    },
+    {
+      "id": "sec-044-other-examples",
+      "number": null,
+      "title": "Other examples",
+      "level": 2,
+      "pageStart": 125,
+      "pageEnd": 126,
+      "labelStart": "115",
+      "labelEnd": "116",
+      "words": 636,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "bra 𝑖𝑗",
+          "heading": false
+        },
+        {
+          "term": "intensity measure𝜌",
+          "heading": false
+        },
+        {
+          "term": "voter model",
+          "heading": false
+        },
+        {
+          "term": "ising model",
+          "heading": false
+        },
+        {
+          "term": "death maps",
+          "heading": false
+        },
+        {
+          "term": "glauber dynamics",
+          "heading": false
+        },
+        {
+          "term": "branching maps",
+          "heading": false
+        },
+        {
+          "term": "poisson point",
+          "heading": false
+        }
+      ],
+      "extract": "intensity measure𝜌 𝜆 given by 𝜌𝜆({bra𝑖𝑗}×[𝑠,𝑡]):=𝜆𝑝(𝑖,𝑗)(𝑡−𝑠), 𝜌𝜆({death𝑖}×[𝑠,𝑡]):=(𝑡−𝑠), ) (𝑖,𝑗∈Λ, 𝑠≤𝑡). Likewise,𝑋 ′ can be constructed from a Poisson point set𝜔 ′ with intensity𝜌 𝜆′. We claim that we can couple𝜔and𝜔 ′ in such a way that the latter has more branching maps, and the same death maps as𝜔. This can be done as follows. Let𝜔′′ be a Poisson point set onG×R, independent",
+      "extractCut": true
+    },
+    {
+      "id": "sec-045-exercises",
+      "number": null,
+      "title": "Exercises",
+      "level": 2,
+      "pageStart": 126,
+      "pageEnd": 129,
+      "labelStart": "116",
+      "labelEnd": "119",
+      "words": 431,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cooperative branching",
+          "heading": false
+        },
+        {
+          "term": "random walks",
+          "heading": false
+        },
+        {
+          "term": "coalescing random",
+          "heading": false
+        },
+        {
+          "term": "annihilating random",
+          "heading": false
+        },
+        {
+          "term": "contact process",
+          "heading": false
+        },
+        {
+          "term": "bra𝑖",
+          "heading": false
+        },
+        {
+          "term": "let𝑋be",
+          "heading": false
+        },
+        {
+          "term": "death",
+          "heading": false
+        }
+      ],
+      "extract": "Exercise 5.22Give an example of two probability measures𝜇,𝜈on a set of the form{0,1} Λ that satisfy ∫ 𝜇(d𝑥)𝑥(𝑖)≤ ∫ 𝜈(d𝑥)𝑥(𝑖) (𝑖∈Λ), but that arenotstochastically ordered as𝜇≤𝜈. 5.7 Exercises117 Exercise 5.23Let(𝑋 𝜆 𝑡)𝑡≥0 denote the contact process with infection rate𝜆(and death rate one), started in𝑋 𝜆 0 =1. Apply Corollary 4.44 to prove that for each fixed𝑡≥0, the function 𝜃𝑡(𝜆):=P[X 𝜆",
+      "extractCut": true
+    },
+    {
+      "id": "sec-046-duality",
+      "number": null,
+      "title": "Duality",
+      "level": 1,
+      "pageStart": 129,
+      "pageEnd": 129,
+      "labelStart": "119",
+      "labelEnd": "119",
+      "words": 1,
+      "summary": null,
+      "keywords": [],
+      "extract": "Duality",
+      "extractCut": false
+    },
+    {
+      "id": "sec-047-basic-definitions",
+      "number": null,
+      "title": "Basic definitions",
+      "level": 2,
+      "pageStart": 129,
+      "pageEnd": 131,
+      "labelStart": "119",
+      "labelEnd": "121",
+      "words": 748,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "backward stochastic",
+          "heading": false
+        },
+        {
+          "term": "stochastic flow",
+          "heading": false
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
+        },
+        {
+          "term": "markov process",
+          "heading": false
+        },
+        {
+          "term": "pathwise dual",
+          "heading": false
+        },
+        {
+          "term": "time process",
+          "heading": false
+        },
+        {
+          "term": "x𝑠",
+          "heading": false
+        },
+        {
+          "term": "independent of𝜔",
+          "heading": false
+        }
+      ],
+      "extract": "Let𝑆be a finite set, letΛbe countable, letGbe a collection of local maps𝑚:𝑆 Λ→𝑆 Λ, and let(𝑟 𝑚)𝑚∈G be nonnegative rates satisfying (4.11). Then Theorem 4.14 tells us how the interacting particle system with generator 𝐺𝑓(𝑥):= ∑︁ 𝑚∈G 𝑟𝑚 \b 𝑓 \u0000𝑚(𝑥) \u0001−𝑓 \u0000𝑥\u0001 (𝑥∈𝑆 Λ).(6.1) can be constructed from a graphical representation𝜔, which is a Poisson point set onG×R with intensity as in (4.8). More precisely,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-048-additive-systems",
+      "number": null,
+      "title": "Additive systems",
+      "level": 2,
+      "pageStart": 131,
+      "pageEnd": 134,
+      "labelStart": "121",
+      "labelEnd": "124",
+      "words": 943,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "additive systems",
+          "heading": true
+        },
+        {
+          "term": "mapexcl 𝑖𝑗",
+          "heading": false
+        },
+        {
+          "term": "maprw 𝑖𝑗",
+          "heading": false
+        },
+        {
+          "term": "mapvot 𝑖𝑗",
+          "heading": false
+        },
+        {
+          "term": "𝑥𝑘 lim",
+          "heading": false
+        },
+        {
+          "term": "blocking symbols",
+          "heading": false
+        },
+        {
+          "term": "𝑖𝑗 defined",
+          "heading": false
+        },
+        {
+          "term": "voter mapvot",
+          "heading": false
+        }
+      ],
+      "extract": "mapped into itself under the backward stochastic flow(F𝑡,𝑠)𝑡≥𝑠 , and this then leads to a more useful pathwise duality. 6.2 Additive systems There exists a useful duality theory for additive systems. We first discuss additive systems and then in the next section discuss their duality. In line with notation introduced in Section 2.9, but specialized to𝑆={0,1}, we set S(Λ):={0,1} Λ andS fin(Λ):= \b 𝑥∈S(Λ):|𝑥|<∞",
+      "extractCut": true
+    },
+    {
+      "id": "sec-049-additive-duality",
+      "number": null,
+      "title": "Additive duality",
+      "level": 2,
+      "pageStart": 134,
+      "pageEnd": 140,
+      "labelStart": "124",
+      "labelEnd": "130",
+      "words": 1847,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "additive duality",
+          "heading": true
+        },
+        {
+          "term": "𝜓add x𝑠",
+          "heading": false
+        },
+        {
+          "term": "froms fin",
+          "heading": false
+        },
+        {
+          "term": "add sfin",
+          "heading": false
+        },
+        {
+          "term": "and𝑦 fin",
+          "heading": false
+        },
+        {
+          "term": "backward stochastic",
+          "heading": false
+        },
+        {
+          "term": "function𝜓 add",
+          "heading": false
+        },
+        {
+          "term": "additive maps𝑚",
+          "heading": false
+        }
+      ],
+      "extract": "Recall the definition ofS fin(Λ)from the beginning of the previous section. For countable setsΛ,Δ, we let Cadd \u0000S(Λ),S(Δ) \u0001 andC add \u0000Sfin(Λ),S fin(Δ)\u0001 6.3 Additive duality125 denote the space of continuous additive maps𝑚:S(Λ)→S(Δ)and the space of additive maps𝑚:S fin(Λ)→S fin(Δ), respectively. SinceS fin(Λ)is equipped with the discrete topol- ogy, the latter are automatically continuous. We define a function𝜓",
+      "extractCut": true
+    },
+    {
+      "id": "sec-050-cancellative-systems-and-their-duals",
+      "number": null,
+      "title": "Cancellative systems and their duals",
+      "level": 2,
+      "pageStart": 140,
+      "pageEnd": 146,
+      "labelStart": "130",
+      "labelEnd": "136",
+      "words": 1748,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cancellative systems",
+          "heading": true
+        },
+        {
+          "term": "canc sfin",
+          "heading": false
+        },
+        {
+          "term": "cancellative maps𝑚",
+          "heading": false
+        },
+        {
+          "term": "cancellative map𝑚",
+          "heading": false
+        },
+        {
+          "term": "gare cancellative",
+          "heading": false
+        },
+        {
+          "term": "cancellative duality",
+          "heading": false
+        },
+        {
+          "term": "cancellative particle",
+          "heading": false
+        },
+        {
+          "term": "cancellative maps",
+          "heading": false
+        }
+      ],
+      "extract": "Let⊕denote addition modulo two, that is, 0⊕0 :=0,0⊕1 :=1,1⊕0 :=1,and 1⊕1 :=0. LetΛandΔbe countable sets. For𝑥,𝑦∈S(Λ), we define(𝑥⊕𝑦)(𝑖):=𝑥(𝑖)⊕𝑦(𝑖)(𝑖∈Λ) in a pointwise way. By definition, a map𝑚:S(Λ)→S(Δ)iscancellativeiff (i)𝑚(0)=0 , (ii)𝑚(𝑥⊕𝑦)=𝑚(𝑥)⊕𝑚(𝑦) \u0000𝑥,𝑦∈S(Λ) \u0001. The same definition applies to maps𝑚:S fin(Λ)→S fin(Δ), where in this case (ii) only needs to hold for𝑥,𝑦∈S fin(Λ). An",
+      "extractCut": true
+    },
+    {
+      "id": "sec-051-lloydsudbury-duality",
+      "number": null,
+      "title": "Lloyd–Sudbury duality",
+      "level": 2,
+      "pageStart": 146,
+      "pageEnd": 151,
+      "labelStart": "136",
+      "labelEnd": "141",
+      "words": 1794,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lloyd sudbury",
+          "heading": true
+        },
+        {
+          "term": "sudbury duality",
+          "heading": true
+        },
+        {
+          "term": "cancellative duality",
+          "heading": false
+        },
+        {
+          "term": "cancellative systems",
+          "heading": false
+        },
+        {
+          "term": "duality function𝜓",
+          "heading": false
+        },
+        {
+          "term": "markov semigroups",
+          "heading": false
+        },
+        {
+          "term": "coalescing random",
+          "heading": false
+        },
+        {
+          "term": "annihilating random",
+          "heading": false
+        }
+      ],
+      "extract": "The additive systems duality function (6.13) and cancellative systems duality function (6.25) are not the only choices of𝜓that lead to useful dualities. There are two approaches to finding useful duality functions: the pathwise approach, that aims to find dualities between stochastic flows in the sense of (6.5), and the algebraic approach, that only aims to prove distributional relations of the form (6.7). There",
+      "extractCut": true
+    },
+    {
+      "id": "sec-052-the-contact-voter-model",
+      "number": null,
+      "title": "The contact-voter model",
+      "level": 2,
+      "pageStart": 151,
+      "pageEnd": 153,
+      "labelStart": "141",
+      "labelEnd": "143",
+      "words": 818,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "contact-voter model",
+          "heading": true
+        },
+        {
+          "term": "that𝑥 𝑥and𝑦",
+          "heading": false
+        },
+        {
+          "term": "𝜓𝑟",
+          "heading": false
+        },
+        {
+          "term": "ons fin",
+          "heading": false
+        },
+        {
+          "term": "all𝑛large enough",
+          "heading": false
+        },
+        {
+          "term": "λ𝑛",
+          "heading": false
+        },
+        {
+          "term": "stochastic flow",
+          "heading": false
+        },
+        {
+          "term": "𝑥𝑛",
+          "heading": false
+        }
+      ],
+      "extract": "so we omit them here. They can be found in [Sud00, formula (9)], which is a simplification of [SL95, formula (21)]. We note that a generalization of Theorem 6.22 to directed graphs can be found in [Swa06, Prop. 10]. 6.6 The contact-voter model As we have already seen,𝜓 1 =1−𝜓 add and𝜓 2 =(−1) 𝜓canc correspond to additive and cancellative duality. It seems that for𝑟≠1,2, dualities of the form (6.46) are almost",
+      "extractCut": true
+    },
+    {
+      "id": "sec-053-invariant-laws-of-the-voter-model",
+      "number": null,
+      "title": "Invariant laws of the voter model",
+      "level": 2,
+      "pageStart": 153,
+      "pageEnd": 156,
+      "labelStart": "143",
+      "labelEnd": "146",
+      "words": 1155,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "voter model",
+          "heading": true
+        },
+        {
+          "term": "invariant laws",
+          "heading": true
+        },
+        {
+          "term": "random walks",
+          "heading": false
+        },
+        {
+          "term": "coalescing random",
+          "heading": false
+        },
+        {
+          "term": "invariant law",
+          "heading": false
+        },
+        {
+          "term": "random variables",
+          "heading": false
+        },
+        {
+          "term": "thinning",
+          "heading": false
+        },
+        {
+          "term": "𝑋𝑡",
+          "heading": false
+        }
+      ],
+      "extract": "branching and coalescing random walks with generator as in (6.48), respectively. Let𝐾 𝑟 denote the thinning kernel defined in (6.43) with𝑝:=𝜆/(𝛼+𝜆). Then 𝑃𝑡𝐾𝑝 =𝐾 𝑝𝑄𝑡 (𝑡≥0).(6.52) ProofWe first prove the statement for finite graphs. Additive duality tells us that (i)𝐺covo𝜓1= 𝜓1𝐺† corw, and Proposition 6.23 tells us that (ii)𝐺 covo𝜓𝑝 =𝜓 𝑝𝐺† covo. By Lemma 6.21, this implies (iii)𝐺 covo𝐾𝑝",
+      "extractCut": true
+    },
+    {
+      "id": "sec-054-homogeneous-invariant-laws",
+      "number": null,
+      "title": "Homogeneous invariant laws",
+      "level": 2,
+      "pageStart": 156,
+      "pageEnd": 161,
+      "labelStart": "146",
+      "labelEnd": "151",
+      "words": 1837,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "homogeneous invariant",
+          "heading": true
+        },
+        {
+          "term": "invariant laws",
+          "heading": true
+        },
+        {
+          "term": "𝑋𝑠",
+          "heading": false
+        },
+        {
+          "term": "contact process",
+          "heading": false
+        },
+        {
+          "term": "d𝑥",
+          "heading": false
+        },
+        {
+          "term": "contact processes",
+          "heading": false
+        },
+        {
+          "term": "stochastic flow",
+          "heading": false
+        },
+        {
+          "term": "backward stochastic",
+          "heading": false
+        }
+      ],
+      "extract": "In the present section, we show how the self-duality of the contact process can be used to prove that for contact processes with some sort of translation invariant structure, the upper invariant law is the limit law started from any nontrivial translation invariant initial law, and we will show that this in turn implies that the function𝜃(𝜆)from (5.8) is continuous everywhere, except possibly at the critical",
+      "extractCut": true
+    },
+    {
+      "id": "sec-055-equality-of-critical-points",
+      "number": null,
+      "title": "Equality of critical points",
+      "level": 2,
+      "pageStart": 161,
+      "pageEnd": 163,
+      "labelStart": "151",
+      "labelEnd": "153",
+      "words": 588,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "contact-voter model",
+          "heading": false
+        },
+        {
+          "term": "process survives",
+          "heading": false
+        },
+        {
+          "term": "𝑋𝑦",
+          "heading": false
+        },
+        {
+          "term": "some𝑡",
+          "heading": false
+        },
+        {
+          "term": "contact process",
+          "heading": false
+        },
+        {
+          "term": "d𝑥",
+          "heading": false
+        },
+        {
+          "term": "𝜓𝑟",
+          "heading": false
+        },
+        {
+          "term": "invariant law",
+          "heading": false
+        }
+      ],
+      "extract": "Exercise 6.37Let(𝑋 𝑡)𝑡≥0 be a cancellative interacting particle system and let(𝑌𝑡)𝑡≥0 be it cancellative dual. Let𝜋 1/2 denote product measure with intensity1/2. Show that P𝜋1/2 \u0002 𝑋𝑡∈· \u0003 =⇒ 𝑡→∞ 𝜈1/2, where𝜈 1/2 is an invariant law that is uniquely characterized by the relation ∫ 𝜈1/2(d𝑥)1{|𝑥∧𝑦|is odd} = 1 2P𝑦\u0002 𝑌𝑡 ≠0∀𝑡≥0 \u0003 \u0000𝑦∈S fin(Λ)\u0001. Because of the similarity of this formula to the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-056-oriented-percolation",
+      "number": null,
+      "title": "Oriented percolation",
+      "level": 1,
+      "pageStart": 163,
+      "pageEnd": 163,
+      "labelStart": "153",
+      "labelEnd": "153",
+      "words": 2,
+      "summary": null,
+      "keywords": [],
+      "extract": "Oriented percolation",
+      "extractCut": false
+    },
+    {
+      "id": "sec-057-introduction",
+      "number": null,
+      "title": "Introduction",
+      "level": 2,
+      "pageStart": 163,
+      "pageEnd": 164,
+      "labelStart": "153",
+      "labelEnd": "154",
+      "words": 361,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "nearest-neighbor process",
+          "heading": false
+        },
+        {
+          "term": "process survives",
+          "heading": false
+        },
+        {
+          "term": "contact process",
+          "heading": false
+        },
+        {
+          "term": "phase transitions",
+          "heading": false
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
+        },
+        {
+          "term": "particle systems",
+          "heading": false
+        },
+        {
+          "term": "that𝜆",
+          "heading": false
+        },
+        {
+          "term": "inf",
+          "heading": false
+        }
+      ],
+      "extract": "Although we have seen phase transitions in our simulations of interacting particle systems in Chapter 1, and we have seen how phase transitions are defined and can be calculated in the mean-field limit in Chapter 3, we have not yet proved the existence of a phase transition for any of the spatial models that we have seen so far. In the present chapter, we fill this gap by proving that the contact process onZ 𝑑 with",
+      "extractCut": true
+    },
+    {
+      "id": "sec-058-oriented-percolation",
+      "number": null,
+      "title": "Oriented percolation",
+      "level": 2,
+      "pageStart": 164,
+      "pageEnd": 166,
+      "labelStart": "154",
+      "labelEnd": "156",
+      "words": 923,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "oriented percolation",
+          "heading": true
+        },
+        {
+          "term": "for𝑝",
+          "heading": false
+        },
+        {
+          "term": "open path",
+          "heading": false
+        },
+        {
+          "term": "infinite open",
+          "heading": false
+        },
+        {
+          "term": "thatp",
+          "heading": false
+        },
+        {
+          "term": "order onz",
+          "heading": false
+        },
+        {
+          "term": "parameter𝑝",
+          "heading": false
+        },
+        {
+          "term": "𝑀𝑛",
+          "heading": false
+        }
+      ],
+      "extract": "7.2 Oriented percolation In order to prepare for the proof that the critical infection rate of the contact process is finite, in the present section, we will studyoriented(ordirected)bond percolationonZ 𝑑. For 𝑖,𝑗∈Z 𝑑, we write𝑖≤𝑗if𝑖=(𝑖 1,...,𝑖 𝑑)and𝑗=(𝑗 1,...,𝑗 𝑑)satisfy𝑖 𝑘 ≤𝑗 𝑘 for all 𝑘=1,...,𝑑. Let A:= \b (𝑖,𝑗):𝑖,𝑗∈Z 𝑑, 𝑖≤𝑗,|𝑖−𝑗|=1 .(7.1) We viewZ 𝑑 as an infinite directed graph,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-059-survival",
+      "number": null,
+      "title": "Survival",
+      "level": 2,
+      "pageStart": 166,
+      "pageEnd": 168,
+      "labelStart": "156",
+      "labelEnd": "158",
+      "words": 524,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "process onz𝑑",
+          "heading": false
+        },
+        {
+          "term": "𝜎𝑖",
+          "heading": false
+        },
+        {
+          "term": "bernoulli random",
+          "heading": false
+        },
+        {
+          "term": "contact process",
+          "heading": false
+        },
+        {
+          "term": "random variables",
+          "heading": false
+        },
+        {
+          "term": "infection",
+          "heading": false
+        },
+        {
+          "term": "events",
+          "heading": false
+        }
+      ],
+      "extract": "The main result of the present chapter is the following theorem, which rigorously establishes the existence of a phase transition for the contact process onZ𝑑. Theorem 7.3(Nontrivial critical point)For the nearest-neighbor or range𝑅contact process onZ𝑑(𝑑≥1), the critical infection rate satisfies0<𝜆 c<∞. 7.3 Survival157 Figure 7.4Comparison with oriented percolation. Good events in the graphical representation",
+      "extractCut": true
+    },
+    {
+      "id": "sec-060-k-dependence",
+      "number": null,
+      "title": "K-dependence",
+      "level": 2,
+      "pageStart": 168,
+      "pageEnd": 173,
+      "labelStart": "158",
+      "labelEnd": "163",
+      "words": 1209,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "letλbe countable",
+          "heading": false
+        },
+        {
+          "term": "k-dependence",
+          "heading": true
+        },
+        {
+          "term": "random variables",
+          "heading": false
+        },
+        {
+          "term": "means independence",
+          "heading": false
+        },
+        {
+          "term": "dependence means",
+          "heading": false
+        },
+        {
+          "term": "success",
+          "heading": false
+        },
+        {
+          "term": "process",
+          "heading": false
+        },
+        {
+          "term": "definition",
+          "heading": false
+        }
+      ],
+      "extract": "To finish the proof of Theorem 7.3 we need to provide the proof of Theorem 7.4 below, which states that𝐾-dependent random variables with success probability𝑝can be estimated from below by i.i.d. random variables with a success probability ˜𝑝that tends to one as𝑝→1. Traditionally, for𝑘≥0, one says that a collection(𝑋 𝑖)𝑖∈Z𝑑 of random variables, indexed by the integer square lattice, is𝑘-dependent if for",
+      "extractCut": true
+    },
+    {
+      "id": "sec-061-bibliography",
+      "number": null,
+      "title": "Bibliography",
+      "level": 1,
+      "pageStart": 173,
+      "pageEnd": 177,
+      "labelStart": "163",
+      "labelEnd": "167",
+      "words": 1487,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "stochastic interacting",
+          "heading": false
+        },
+        {
+          "term": "markov processes",
+          "heading": false
+        },
+        {
+          "term": "probab",
+          "heading": false
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
+        },
+        {
+          "term": "interacting systems",
+          "heading": false
+        },
+        {
+          "term": "voter models",
+          "heading": false
+        },
+        {
+          "term": "contact process",
+          "heading": false
+        },
+        {
+          "term": "annihilating branching",
+          "heading": false
+        }
+      ],
+      "extract": "[AB05] D.J. Aldous and A. Bandyopadhyay. A survey of max-type recursive distributional equations. Ann. Appl. Probab.15(2) (2005), 1047–1110. [ADS15] M. Aizenman, H. Duminil-Copin, and V. Sidoravicius. Random currents and continuity of Ising model’s spontaneous magnetization.Commun. Math. Phys.334 (2015), 719–742. [BD01] W.A. Brock and S.N. Durlauf. Discrete choice with social interactions.The Review of Economic",
+      "extractCut": true
+    },
+    {
+      "id": "sec-062-index",
+      "number": null,
+      "title": "Index",
+      "level": 1,
+      "pageStart": 177,
+      "pageEnd": 179,
+      "labelStart": "167",
+      "labelEnd": null,
+      "words": 908,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "feller semigroup",
+          "heading": false
+        },
+        {
+          "term": "infection rate",
+          "heading": false
+        },
+        {
+          "term": "stochastic flow",
+          "heading": false
+        },
+        {
+          "term": "annihilating branching",
+          "heading": false
+        },
+        {
+          "term": "voter model",
+          "heading": false
+        },
+        {
+          "term": "markov process",
+          "heading": false
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
+        },
+        {
+          "term": "death map",
+          "heading": false
+        }
+      ],
+      "extract": "∥·∥ 1, 2 ∥·∥ ∞, 2, 68 |𝐴|, 2 |𝑥|, 48, 121 𝑥∨𝑦, 121 𝑥∧𝑦, 125 𝑥⊕𝑦, 130 {, 124 0,1 , 48, 110 1{...} , 22 1𝐴, 48 𝐵(𝐸), 68 B(𝐸), 68 𝐵+(𝐸), 104 C(𝐸), 68 C+(𝐸), 104 Cadd, 124 Ccanc, 131 Cfin, 88 Csum, 88 Cov𝜇(𝑓,𝑔), 24 D(𝑚), 46 E, 1 E𝑥, 23 F𝑡,𝑠 , 78, 82, 119 I, 112 Ie, 112 𝐾0, 77 𝐾↓, 77 𝐾↑, 77 𝐾𝑓, 69 M1(𝐸), 68 𝑀𝑥,𝑖 , 97 N𝑖, 2 N 2 𝑖 , 20 𝑁𝑥,𝑖 , 7 𝑃𝑡𝑓, 69 P𝑥, 23 R(𝑓), 45 R(𝑚), 48 R↓",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "tocAlignment": {
+      "listed_not_found": {
+        "count": 2,
+        "items": [
+          "List of contributors",
+          "Contents"
+        ]
+      },
+      "found_not_listed": {
+        "count": 3,
+        "items": [
+          "11 In the intermediate regime 9",
+          "1 Show that product measures on",
+          "2 Show that"
+        ]
+      },
+      "page_mismatch": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "figureSequenceGaps": [
+      "figure 1.1",
+      "figure 1.2",
+      "figure 1.3",
+      "figure 1.4",
+      "figure 1.5",
+      "figure 1.6",
+      "figure 1.7",
+      "figure 1.8",
+      "figure 1.9",
+      "figure 3.1",
+      "figure 3.2",
+      "figure 3.3"
+    ],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "markov process",
+      "heading": false
+    },
+    {
+      "term": "interacting particle",
+      "heading": true
+    },
+    {
+      "term": "stochastic interacting",
+      "heading": false
+    },
+    {
+      "term": "contact process",
+      "heading": true
+    },
+    {
+      "term": "continuous-time markov",
+      "heading": true
+    },
+    {
+      "term": "interacting systems",
+      "heading": true
+    },
+    {
+      "term": "time process",
+      "heading": false
+    },
+    {
+      "term": "markov processes",
+      "heading": true
+    },
+    {
+      "term": "voter model",
+      "heading": true
+    },
+    {
+      "term": "branching process",
+      "heading": false
+    },
+    {
+      "term": "feller process",
+      "heading": false
+    },
+    {
+      "term": "monotone interacting",
+      "heading": true
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 4,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 5,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 6,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 7,
+      "label": "vii",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 8,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 9,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 10,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 11,
+      "label": "1",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 12,
+      "label": "2",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 13,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 14,
+      "label": "4",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 15,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 16,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 17,
+      "label": "7",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 18,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 19,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 20,
+      "label": "10",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 21,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 22,
+      "label": "12",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 23,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 24,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 25,
+      "label": "15",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 26,
+      "label": "16",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 27,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 28,
+      "label": "18",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 29,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 30,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 31,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 32,
+      "label": "22",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 33,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 34,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 35,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 36,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 37,
+      "label": "27",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 38,
+      "label": "28",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 39,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 40,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 41,
+      "label": "31",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 42,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 43,
+      "label": "33",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 44,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 45,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 46,
+      "label": "36",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 47,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 48,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 49,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 50,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 51,
+      "label": "41",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 52,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 53,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 54,
+      "label": "44",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 55,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 56,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 57,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 58,
+      "label": "48",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 59,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 60,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 61,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 62,
+      "label": "52",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 63,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 64,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 65,
+      "label": "55",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 66,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 67,
+      "label": "57",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 68,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 69,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 70,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 71,
+      "label": "61",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 72,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 73,
+      "label": "63",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 74,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 75,
+      "label": "65",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 76,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 77,
+      "label": "67",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 78,
+      "label": "68",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 79,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 80,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 81,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 82,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 83,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 84,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 85,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 86,
+      "label": "76",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 87,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 88,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 89,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 90,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 91,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 92,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 93,
+      "label": "83",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 94,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 95,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 96,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 97,
+      "label": "87",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 98,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 99,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 100,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 101,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 102,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 103,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 104,
+      "label": "94",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 105,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 106,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 107,
+      "label": "97",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 108,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 109,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 110,
+      "label": "100",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 111,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 112,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 113,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 114,
+      "label": "104",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 115,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 116,
+      "label": "106",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 117,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 118,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 119,
+      "label": "109",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 120,
+      "label": "110",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 121,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 122,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 123,
+      "label": "113",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 124,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 125,
+      "label": "115",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 126,
+      "label": "116",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 127,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 128,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 129,
+      "label": "119",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 130,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 131,
+      "label": "121",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 132,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 133,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 134,
+      "label": "124",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 135,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 136,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 137,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 138,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 139,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 140,
+      "label": "130",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 141,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 142,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 143,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 144,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 145,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 146,
+      "label": "136",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 147,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 148,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 149,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 150,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 151,
+      "label": "141",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 152,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 153,
+      "label": "143",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 154,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 155,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 156,
+      "label": "146",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 157,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 158,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 159,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 160,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 161,
+      "label": "151",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 162,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 163,
+      "label": "153",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 164,
+      "label": "154",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 165,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 166,
+      "label": "156",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 167,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 168,
+      "label": "158",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 169,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 170,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 171,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 172,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 173,
+      "label": "163",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 174,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 175,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 176,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 177,
+      "label": "167",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 178,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 179,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1.10",
+      "title": "Likewise, replacing the coalescing random walk map by the annihilating random walk map defined as 0 𝑥 𝑥",
+      "page": 26,
+      "pageLabel": "16",
+      "confidence": 0.7,
+      "evidence": [
+        "referenced"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3.4",
+      "title": "In fact, we can determine the time scale at which 𝑋 𝑡 fluctuates quite precisely. Speeding up time by a factor",
+      "page": 74,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "referenced"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 64,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 64,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p173); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 64 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-1703.10007v5"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bhcl",
+  "dcterms:title": "Update .md narratives + verify lean-direct + PR",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-11T22:34:48Z",
+  "dcterms:modified": "2026-07-11T23:03:15Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bhcl--update-md-narratives-verify-lean-direct-pr.md"
+  },
+  "dcterms:description": ""
+}

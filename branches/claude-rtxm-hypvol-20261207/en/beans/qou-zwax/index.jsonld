@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zwax",
+  "dcterms:title": "q-zero-stokes-region-identification.lean: encode 3 :True class fields",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-07-11T18:41:38Z",
+  "dcterms:modified": "2026-11-24T11:20:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zwax--q-zero-stokes-region-identificationlean-encode-3-t.md"
+  },
+  "dcterms:description": "UniversalBase.q_inv_property:57 -> q*q_inv=1 (add [Mul R][One R]); MostowPrasadDistinguished.rigid:88 and QZeroStokesIdentification.identification_witness:127 are genuinely open (Mostow-Prasad/the q0 gap) — encode what is statable, leave open as content-bearing carrier or honest sorry, NOT True.\n\n## Progress Update (2026-11-16 — Round 48, PR #8165)\n\n- Verified the 3 encoded class fields in `folio/quantum-observable-universe/nuclear-interactions/q-zero-stokes-region-identification.lean` (`UniversalBase.q_inv_property : q * q_inv = 1`, `MostowPrasadDistinguished.rigid : ∀ r : Rep, IsDiscreteFaithful r → Conjugate r rho_DF`, `QZeroStokesIdentification.identification_witness : q_0 = traceInvariant MPD.rho_DF`) and added proved consumer theorems `q_isUnit`, `q_inv_isUnit`, `q_0_eq_traceInvariant_of_isDiscreteFaithful`, and `trace_field_degree_ne_zero` (`0` `sorry`).\n- Opened PR `litlfred/qou#8165` (`cf010d07bb34f2e3118733212559b61ede4b8cc4`) with `ready-to-merge` + `release` labels.\n\nVerified on origin/main (8ec51e68547): all 3 ': True' class fields replaced (': True' count = 0, 0 sorry) in nuclear-interactions/q-zero-stokes-region-identification.lean (9dd5e021cb6)."
+}

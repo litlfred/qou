@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:faddeev-phib-uniqueness</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-faddeev-phib-uniqueness",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:faddeev-phib-uniqueness",
+  "kind": "proposition",
+  "title": "Uniqueness of the modular-double $\\Phi_b$: strip growth pins the quantum dilogarithm up to scale",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-faddeev-phib-uniqueness"
+  ],
+  "cites": [
+    "references/faddeev1995",
+    "references/faddeev1994",
+    "references/faddeev-kashaev-volkov2000"
+  ],
+  "tags": [
+    "faddeev",
+    "quantum-dilogarithm",
+    "modular-double",
+    "qbeta",
+    "rigidity",
+    "uniqueness"
+  ],
+  "leanRef": "qou:QOU.Transcendental.Nuclear.PhiBProdUniquenessMeromorphic.phiBProd_uniqueUpToScalar_of_meromorphic",
+  "text": "faddeev-phib-uniqueness.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-faddeev-phib-uniqueness/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:faddeev-phib-uniqueness</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-faddeev-phib-uniqueness</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:faddeev-phib-uniqueness">en/quantum-observable-universe/#prop:faddeev-phib-uniqueness</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Uniqueness of the modular-double <code class="language-math math-inline">\Phi_b</code>: strip growth pins the quantum dilogarithm up to scale.</strong> <strong>Conditional on the Faddeev shift-class and its strip-growth characterization.</strong>
+<em>Fix the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">b = b(t)</code> on the product-supported branch <code class="language-math math-inline">\mathrm{Im} b^2 > 0</code>
+(in particular the physical map <code class="language-math math-inline">b(t) = \sqrt{t/2\pi}\,e^{i\pi/4}</code> with <code class="language-math math-inline">t = \ln q_0 > 0</code>).
+Let <code class="language-math math-inline">\Phi_1</code> be any solution of the two modular-double <code class="language-math math-inline">q</code>-difference equations of the
+non-compact quantum dilogarithm at <code class="language-math math-inline">b</code> that is (i) comparable in modulus to the canonical
+product <code class="language-math math-inline">\Phi_b</code> — some <code class="language-math math-inline">C > 0</code> bounds each of <code class="language-math math-inline">\lVert\Phi_1\rVert,\ \lVert\Phi_b\rVert</code> by <code class="language-math math-inline">C</code>
+times the other — and (ii) meromorphic on <code class="language-math math-inline">\mathbb{C}</code> and continuous wherever <code class="language-math math-inline">\Phi_b \neq 0</code>.
+Then <code class="language-math math-inline">\Phi_1 = c\,\Phi_b</code> for a single constant <code class="language-math math-inline">c</code>, on the nonvanishing locus of <code class="language-math math-inline">\Phi_b</code>.</em></p>
+<p>Here <code class="language-math math-inline">\Phi_b</code> is the modular-double product</p>
+<pre><code class="language-math math-display">\Phi_b(z) \;=\;
+\frac{\prod_{k\ge 0}\bigl(1 + e^{i\pi b^2(2k+1)}\,e^{2\pi b z}\bigr)}
+     {\prod_{k\ge 0}\bigl(1 + e^{-i\pi b^{-2}(2k+1)}\,e^{2\pi z/b}\bigr)},</code></pre>
+<p>which on the branch <code class="language-math math-inline">\mathrm{Im} b^2 > 0</code> converges and equals the Faddeev contour
+integral. It is the canonical solution — it satisfies both hypotheses with <code class="language-math math-inline">c = 1</code>, so the
+admissible class is nonempty and the constant is genuinely pinned.</p>
+<h2>Why the shift equations alone do not suffice</h2>
+<p>The two first-order <code class="language-math math-inline">q</code>-difference equations are invariant under multiplication by any function
+elliptic for the aether lattice <code class="language-math math-inline">\langle ib, i/b\rangle</code>: the shift multipliers cancel in the
+ratio <code class="language-math math-inline">\Phi_1/\Phi_b</code>, which is therefore doubly periodic. A nonconstant elliptic factor — a
+full-lattice Weierstrass <code class="language-math math-inline">\wp</code> — is thus compatible with the difference equations and would give
+a second, non-proportional solution. Rigidity requires two further inputs the shift class does
+not record, and one growth condition:</p>
+<ol>
+<li>The <strong>inversion relation</strong> <code class="language-math math-inline">\Phi_b(x)\Phi_b(-x) = c_0</code> excludes the even part of the elliptic
+freedom algebraically.</li>
+<li><strong><code class="language-math math-inline">\sigma</code>-unitarity</strong> (self-duality, <code class="language-math math-inline">\lvert\Phi_b\rvert = 1</code>) excludes the bar-even
+reciprocal-odd part algebraically.</li>
+<li>The residual non-<code class="language-math math-inline">\sigma</code>-fixed reciprocal-odd freedom is excluded <strong>analytically</strong>: a
+nonconstant elliptic function has poles, so it violates the boundedness the strip-growth
+comparability enforces on the ratio.</li>
+</ol>
+<h2>Standing</h2>
+<p>Every analytic ingredient is established without contour integration. The product <code class="language-math math-inline">\Phi_b</code> is
+meromorphic on the branch (its two infinite products are entire, as locally-uniform limits of
+entire partial products), its zeros are isolated (each factor's zeros form a discrete lattice, and
+the products vanish only where a factor does), and the strip growth follows from elementary
+product-norm bounds. The ratio's global boundedness is derived from comparability by a
+removable-singularity extension, and the two periodicity loci are dense because their complements
+are countable unions of the factor lattices. The remaining hypotheses — that the <em>second</em> solution
+is comparable, meromorphic, and continuous where finite — are the honest content of "the physical
+<code class="language-math math-inline">\Phi_b</code> is a bona-fide meromorphic function", not a mathematical gap.</p>
+<h2>Published form of the product and the growth</h2>
+<p>Faddeev, Kashaev and Volkov write the non-compact quantum dilogarithm, for
+<code class="language-math math-inline">\mathrm{Re}\,b > 0</code>, <code class="language-math math-inline">\mathrm{Im}\,b \ge 0</code>, as a ratio of two <code class="language-math math-inline">q</code>-exponentials,
+<code class="language-math math-inline">e_b(z) = (e^{2\pi(z + c_b)b}; q^2)_\infty \,/\, (e^{2\pi(z - c_b)b^{-1}}; \bar q^2)_\infty</code>
+with <code class="language-math math-inline">q = e^{i\pi b^2}</code> and <code class="language-math math-inline">\bar q = e^{-i\pi b^{-2}}</code>, a meromorphic function on
+<code class="language-math math-inline">\mathbb{C}</code> whose zeros and poles lie on the lattices <code class="language-math math-inline">\mp(c_b + mib + nib^{-1})</code>,
+<code class="language-math math-inline">m, n \ge 0</code> <span class="cite" data-keys="faddeev-kashaev-volkov2000">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/faddeev-kashaev-volkov2000/">Faddeev and Kashaev 2000</a>, §6.2, eq. (21)]</span>. They give its
+behaviour as <code class="language-math math-inline">|z| \to \infty</code> in four sectors fixed by <code class="language-math math-inline">\arg z</code> relative to
+<code class="language-math math-inline">\arg b</code>: constant <code class="language-math math-inline">1</code>, a Gaussian <code class="language-math math-inline">e^{i\pi z^2}</code> times a constant, and two
+regimes given by Jacobi theta functions <span class="cite" data-keys="faddeev-kashaev-volkov2000">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/faddeev-kashaev-volkov2000/">Faddeev and Kashaev 2000</a>, §6.2, eq. (22)]</span>.
+This is the explicit form of the product displayed above and of the sector-wise
+growth that the strip-growth hypothesis (i) compares against; the uniqueness
+argument above is not taken from that paper.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/faddeev-phib-uniqueness.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/faddeev-phib-uniqueness.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:faddeev-phib-uniqueness</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Uniqueness of the modular-double $\Phi_b$: strip growth pins the quantum dilogarithm up to scale</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-faddeev-phib-uniqueness</dd>
+<dt>cites</dt><dd><ul><li>references/faddeev1995</li><li>references/faddeev1994</li><li>references/faddeev-kashaev-volkov2000</li></ul></dd>
+<dt>tags</dt><dd><ul><li>faddeev</li><li>quantum-dilogarithm</li><li>modular-double</li><li>qbeta</li><li>rigidity</li><li>uniqueness</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Transcendental.Nuclear.PhiBProdUniquenessMeromorphic.phiBProd_uniqueUpToScalar_of_meromorphic</dd>
+<dt>text</dt><dd>faddeev-phib-uniqueness.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

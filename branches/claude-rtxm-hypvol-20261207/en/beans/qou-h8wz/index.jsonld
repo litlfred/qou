@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-h8wz",
+  "dcterms:title": "SU_q(2) spin-network electrodynamics from QOU axioms (Kirchhoff current law, 3D q-cross product & Right-Hand Rule, Tellegen gyrator / Faraday-Lenz & Hopf-Ampere law)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-01T21:05:12Z",
+  "dcterms:modified": "2026-12-01T21:58:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ijm3/",
+    "dcterms:identifier": "qou-ijm3",
+    "dcterms:title": "Quantum Electrical Networks, SU_q(2) Electrodynamics, Network Rerouting & Collisions"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h8wz--su-q2-spin-network-electrodynamics-from-qou-axioms.md"
+  },
+  "dcterms:description": "Assigned: **S04** (`ws2-bridge-hecke`)\nParent Epic: `qou-ijm3` (under Milestone `qou-0uga`).\n\n## Scope (`0 sorry`, algebraic `[CommRing K]` / `[Field K]` outside `QOU/Transcendental/`)\n1. **Kirchhoff current law from $U_q(\\mathfrak{sl}_2)$ Cartan weight conservation:** Prove that every $U_q(\\mathfrak{sl}_2)$-equivariant intertwiner at a directed spin-network vertex preserves total $K$-weight ($\\sum_{e \\in \\mathrm{in}(v)} m_e = \\sum_{e \\in \\mathrm{out}(v)} m_e$), giving exact Kirchhoff current conservation from representation-theoretic equivariance.\n2. **3D $q$-cross product & Right-Hand Rule from QOU axioms:** From $\\dim\\tau(V_0)=2$, $\\Lambda^2_q V_0 \\cong \\mathbf{1}$ ($q$-determinant / $q$-epsilon pairing), and the adjoint $3$-dimensional representation $V_1 \\cong \\mathrm{Sym}^2_q V_0$, construct the canonical $U_q(\\mathfrak{sl}_2)$-equivariant bilinear $q$-cross product $V_1 \\otimes V_1 \\to V_1$ and prove that braiding chirality $q \\neq q^{-1}$ ($R_{V_1,V_1} - R_{V_1,V_1}^{-1}$) selects a canonical orientation (Right-Hand Rule) whose reversal sends $q \\mapsto q^{-1}$.\n3. **Tellegen gyrator / Faraday-Lenz sign & emergent $L = \\gamma^2 C$ inductance:** Prove Tellegen orthogonality $\\langle i, v \\rangle = 0$ on cut/cycle subspaces and show that coupling capacitive storage $C$ through skew-symmetric $E_{\\mathrm{std}}$ ($E_{\\mathrm{std}}^T = -E_{\\mathrm{std}}$) induces the Faraday-Lenz minus sign and dual inductive reactance $L = \\gamma^2 C$.\n4. **Hopf-Ampere linking law:** Relate circulation around a closed loop linked with a current-carrying strand to the Hopf link pairing in $H_n(q)$ / $U_q(\\mathfrak{sl}_2)$.\n\n\n- **2026-12-01T21:58Z (`merge-steward`):** Completed and landed on `origin/main` via **`PR #10820`** (`f457877a5f66` -> **`ea03a6597123fb69b3b7466ecfda9f02bcf58390`**)."
+}

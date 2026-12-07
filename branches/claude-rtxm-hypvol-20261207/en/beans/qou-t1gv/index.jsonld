@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t1gv",
+  "dcterms:title": "StandardYoungTableau (BraidKnot seed): Finite instance + hook positivity — CLOSED sorry-free",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-08-02T00:08:16Z",
+  "dcterms:modified": "2026-08-02T00:08:16Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0ap1/",
+    "dcterms:identifier": "qou-0ap1",
+    "dcterms:title": "EPIC: Sₙ rep-theory Lean infra build-out (Specht / SYT / hook-length / seminormal)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t1gv--standardyoungtableau-braidknot-seed-finite-instanc.md"
+  },
+  "dcterms:description": "Closed sorry-free (lean-direct exit 0, v4.24.0): QOU.BraidKnot.StandardYoungTableau.{encode, encode_injective, instFinite}, hookLength_pos, hookProduct_pos in content/quantum-observable-universe/lean/QOU/BraidKnot/StandardYoungTableau.lean. Completes 2 of the 3 flagged brick-1 targets in that seed file (numSYT_bot was already done). Only remaining sorry there is numSYT_mul_hookProduct (FRT hook-length formula, bean qou-fj8u). encode injects StandardYoungTableau μ into {c//c∈μ.cells}→Fin μ.card; core-Mathlib only, §7c-clean (ℕ)."
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:confinement-lp</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-confinement-lp",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:confinement-lp",
+  "kind": "proposition",
+  "title": "Confinement as linear program over the Hecke normal form basis",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-confinement-operator-selection"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-confinement-lp"
+  ],
+  "tags": [
+    "linear-programming",
+    "optimization",
+    "confinement",
+    "frobenius-dual",
+    "gram-matrix",
+    "minimum-action",
+    "lp-duality"
+  ],
+  "leanRef": "qou:QOU.Interactions.confinement_lp_parts",
+  "text": "confinement-lp.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-confinement-lp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:confinement-lp</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-confinement-lp</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:confinement-lp">en/quantum-observable-universe/#prop:confinement-lp</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Confinement as linear program over the Hecke normal form basis.</strong> Recast the confinement operator selection as a linear program over the NF basis of <code class="language-math math-inline">H_3(q)</code>. This connects the categorical minimum-action principle to standard LP duality theory, and it shows what the program alone can and cannot select.</p>
+<h2>Primal program (operator selection)</h2>
+<p><em>Let <code class="language-math math-inline">q > 1</code>, let <code class="language-math math-inline">z > 0</code> be the Markov parameter, and let <code class="language-math math-inline">b_1 = \gamma = 1, b_2 = \sigma_0, b_3 = \sigma_1, b_4 = L_+, b_5 = L_-, b_6 = e^-</code> be the NF basis of <code class="language-math math-inline">H_3(q)</code>. For quark types <code class="language-math math-inline">(f_1, f_2, f_3)</code> the confinement program for <code class="language-math math-inline">\Phi = \sum_{i=1}^{6} x_i b_i</code> is:</em></p>
+<pre><code class="language-math math-display">  \min_x \quad \sum_{i=1}^{6} t_i \cdot x_i
+  \qquad (\text{minimize Markov trace})</code></pre>
+<p><em>subject to:</em></p>
+<pre><code class="language-math math-display">  \sum_{i=1}^{6} x_i = n_{\mathrm{target}}
+  \qquad (\text{net constraint})</code></pre>
+<pre><code class="language-math math-display">  \sum_{j=1}^{6} G_{ij} x_j \geq 0
+  \quad \forall\, i
+  \qquad (\text{Frobenius positivity})</code></pre>
+<pre><code class="language-math math-display">  x_i \geq -M \quad \forall\, i
+  \qquad (\text{boundedness})</code></pre>
+<p><em>where <code class="language-math math-inline">t_i = \mathrm{tr}_M(b_i)</code> are the Markov traces of the basis elements, <code class="language-math math-inline">G_{ij} = \mathrm{tr}_M(b_i b_j)</code> is the Frobenius Gram matrix, <code class="language-math math-inline">n_{\mathrm{target}} \ge 0</code> is the invariant net demand of the state, and <code class="language-math math-inline">M \ge 0</code> is a constant.</em></p>
+<p>The objective <code class="language-math math-inline">\sum t_i x_i = \mathrm{tr}_M(\Phi)</code> is the categorical action. The Frobenius positivity constraint <code class="language-math math-inline">Gx \geq 0</code> ensures that <code class="language-math math-inline">\Phi</code> pairs non-negatively with all basis elements.</p>
+<h2>Dual program (deficit satisfaction)</h2>
+<p>The dual of the primal, with <code class="language-math math-inline">y_0</code> free for the net constraint and <code class="language-math math-inline">y_i \ge 0</code> for the positivity constraints, is:</p>
+<pre><code class="language-math math-display">  \max_y \quad n_{\mathrm{target}} \cdot y_0 \;-\; M \sum_{j=1}^{6} \Bigl(t_j - y_0 - \sum_{i=1}^{6} G_{ij} y_i\Bigr)</code></pre>
+<p><em>subject to:</em></p>
+<pre><code class="language-math math-display">  y_0 + \sum_{i=1}^{6} G_{ij} y_i \leq t_j
+  \quad \forall\, j</code></pre>
+<pre><code class="language-math math-display">  y_i \geq 0 \quad \forall\, i \geq 1</code></pre>
+<p>The dual variable <code class="language-math math-inline">y_0</code> is the shadow price of the net constraint. The dual variables <code class="language-math math-inline">y_i</code> are the shadow prices of the Frobenius positivity constraints, and the slack <code class="language-math math-inline">t_j - y_0 - \sum_i G_{ij} y_i</code> is the shadow price of the bound <code class="language-math math-inline">x_j \ge -M</code>.</p>
+<h2>What the program decides</h2>
+<p><em>With the data above:</em></p>
+<ol>
+<li><em>The program is feasible: <code class="language-math math-inline">x = n_{\mathrm{target}}\,e_1</code>, that is <code class="language-math math-inline">\Phi = n_{\mathrm{target}}\cdot 1</code>, satisfies every constraint.</em></li>
+<li><em>The objective is bounded below by <code class="language-math math-inline">0</code> on the feasible set, since <code class="language-math math-inline">\mathrm{tr}_M(\Phi) = (Gx)_1 \ge 0</code>. Hence the primal has an optimal solution, the dual has one too, and the two optimal values are equal.</em></li>
+<li><em>At <code class="language-math math-inline">z = q^3/(q^2+1)</code> the optimal value is <code class="language-math math-inline">0</code> as soon as <code class="language-math math-inline">M \ge n_{\mathrm{target}}\,q^2/\bigl((q-1)(q^2-q+1)\bigr)</code>. It is attained at the normalised sign element <code class="language-math math-inline">x^* = n_{\mathrm{target}}\,y/(\mathbf{1}^{\mathsf T} y)</code> with <code class="language-math math-inline">y_w = (-q)^{-\ell(w)}</code>, and a feasible point is optimal exactly when its Markov trace is <code class="language-math math-inline">0</code>.</em></li>
+</ol>
+<p>So the program alone does not select the Borromean braid <code class="language-math math-inline">\mathcal{B}_3</code>: its normal form <code class="language-math math-inline">\mathrm{NF}(\mathcal{B}_3)</code> is optimal at <code class="language-math math-inline">z = q^3/(q^2+1)</code> only if <code class="language-math math-inline">\mathrm{tr}_M(\mathcal{B}_3) = 0</code>. The topological constraint on the braid is a separate input. Because the program is linear and its feasible set is convex, every local minimum is a global one, so there is no separate local-minimum regime.</p>
+<h2>Quadratic extension</h2>
+<p>When the interaction involves a bilinear Frobenius pairing <code class="language-math math-inline">\langle \Phi, K \rangle_F = x^T G y</code>, the optimization becomes a quadratic program:</p>
+<pre><code class="language-math math-display">  \min_{x} \quad x^T G y
+  \qquad \text{s.t.} \quad
+  \mathbf{1}^T x = n_1, \quad
+  \mathbf{1}^T y = n_2, \quad
+  Gx \geq 0</code></pre>
+<p>When <code class="language-math math-inline">y</code> is fixed, <code class="language-math math-inline">x^T G y</code> is linear in <code class="language-math math-inline">x</code>, reducing to a standard LP. When both <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code> vary, the objective is bilinear with <strong>degenerate</strong> <code class="language-math math-inline">G</code> — at <code class="language-math math-inline">z = q^3/(q^2+1)</code> the Markov–Gram form has a one-dimensional radical (the <code class="language-math math-inline">(1^3)</code> block), so the quadratic program is posed on the quotient rather than on the full NF span (on the star pairing <code class="language-math math-inline">\mathrm{tr}_M(b_i b_j^*)</code> the form is positive semidefinite with signature <code class="language-math math-inline">(5,0,1)</code>, whereas the bilinear pairing <code class="language-math math-inline">\mathrm{tr}_M(b_i b_j)</code> is indefinite). <strong>Open scope.</strong> Whether the cone constraint <code class="language-math math-inline">G x \geq 0</code> above is imposed on the full six-dimensional NF span or on the radical quotient matches the open boundary of Term 4 of the six-term mass identity. The nuclear assembly step fixes <code class="language-math math-inline">y = \mathrm{NF}(\mathfrak{N}_{k+1})</code> and solves the resulting LP.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/confinement-lp.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/confinement-lp.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:confinement-lp</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Confinement as linear program over the Hecke normal form basis</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-confinement-operator-selection</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-confinement-lp</dd>
+<dt>tags</dt><dd><ul><li>linear-programming</li><li>optimization</li><li>confinement</li><li>frobenius-dual</li><li>gram-matrix</li><li>minimum-action</li><li>lp-duality</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Interactions.confinement_lp_parts</dd>
+<dt>text</dt><dd>confinement-lp.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

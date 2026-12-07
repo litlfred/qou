@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hy2t",
+  "dcterms:title": "PC3: sustained-forcing channel note as surviving classical-blowup candidate (regularity-breakdown authorNote)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T11:54:46Z",
+  "dcterms:modified": "2026-07-25T16:37:09Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nb6l/",
+    "dcterms:identifier": "qou-nb6l",
+    "dcterms:title": "Session: per-channel Levi re-scope + pair-Riccati verification + sustained-forcing candidate"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hy2t--pc3-sustained-forcing-channel-note-as-surviving-cl.md"
+  },
+  "dcterms:description": ""
+}

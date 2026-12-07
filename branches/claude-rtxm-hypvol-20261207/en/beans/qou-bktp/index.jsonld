@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bktp",
+  "dcterms:title": "Sorry: parity_regime_selection",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T01:39:44Z",
+  "dcterms:modified": "2026-10-04T15:24:30Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bktp--sorry-parity-regime-selection.md"
+  },
+  "dcterms:description": "parity_regime_selection.lean: 1 sorry. Needs Even/Odd A case analysis + Frobenius stability index sigma_FP derivation from Markov trace.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-kyik` (work-plan reorganisation 2026-10-04). Evidence: same decl\nContent is untouched; only this work item is closed."
+}

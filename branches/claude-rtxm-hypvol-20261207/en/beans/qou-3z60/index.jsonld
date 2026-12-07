@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3z60",
+  "dcterms:title": "Cite Yekutieli's paper where the (Quantum) Lifting Condition is introduced",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T21:28:09Z",
+  "dcterms:modified": "2026-07-07T22:22:13Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3z60--cite-yekutielis-paper-where-the-quantum-lifting-co.md"
+  },
+  "dcterms:description": ""
+}

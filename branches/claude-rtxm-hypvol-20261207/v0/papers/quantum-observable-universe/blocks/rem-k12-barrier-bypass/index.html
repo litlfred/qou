@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:k12-barrier-bypass</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-k12-barrier-bypass",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:k12-barrier-bypass",
+  "kind": "remark",
+  "title": "Homological framework analytically bypasses the $k \\geq 12$ matrix-evaluation barrier",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-magic-numbers-from-q",
+  "tags": [
+    "magic-numbers",
+    "shell-closure",
+    "hoefsmit",
+    "matrix-evaluation",
+    "computational-bypass",
+    "interpretation"
+  ],
+  "text": "k12-barrier-bypass.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-k12-barrier-bypass/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:k12-barrier-bypass</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-k12-barrier-bypass</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:k12-barrier-bypass">en/quantum-observable-universe/#rem:k12-barrier-bypass</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Homological framework analytically bypasses the <code class="language-math math-inline">k \geq 12</code> matrix-evaluation barrier.</strong> The Hoefsmit matrix-evaluation programme (<a href="../../../../../en/quantum-observable-universe/#conj:magic-numbers-from-q">the Wedderburn-weighted nuclear shell-structure conjecture</a>, <a href="../../../../../en/mass-theory/hoefsmit-seminormal-form.md">Hoefsmit seminormal-form evaluation</a>) verifies the magic-number ladder at small partition sizes <code class="language-math math-inline">k = 3, \dots, 10</code> by direct computation of Wedderburn weights from seminormal-form matrices. At <code class="language-math math-inline">k \geq 12</code> the number of partitions <code class="language-math math-inline">|\{\lambda \vdash k\}|</code> — and hence the dimension of the Hecke algebra block-decomposition — grows combinatorially. This blocks the matrix-evaluation approach from confirming saturation at <code class="language-math math-inline">\{50, 82, 126\}</code>.</p>
+<p>The homological formulation analytically bypasses this barrier. The homological-condensation conjecture (<a href="../../../../../en/mass-endomorphism/homological-shell-condensation.md">Proposition (homological shell condensation): BB-stratified <code class="language-math math-inline">E_\infty^{p,>0}(n) = 0</code> at magic <code class="language-math math-inline">n</code></a>) and the LR-fusion-rigidity conjecture (<a href="../../../../../en/quantum-observable-universe/#conj:diagrammatic-double-magic-lr-fusion">Conjecture (diagrammatic double-magic): LR-fusion rigidity at <code class="language-math math-inline">Z, N \in \mathfrak{M}</code></a>) predict the saturated-shell pattern by structural arguments about the Białynicki-Birula stratification and the LR-content-sum arithmetic on Young's lattice. Both arguments are partition-size agnostic. The proofs carry through verbatim at <code class="language-math math-inline">n = 50, 82, 126</code> once the underlying conjectures hold.</p>
+<h2>Scope of the matrix-evaluation programme's verification</h2>
+<p>The matrix-evaluation programme produces, for each <code class="language-math math-inline">n \leq 10</code> and each <code class="language-math math-inline">\lambda \vdash n</code>:</p>
+<ul>
+<li>The seminormal-form matrices for <code class="language-math math-inline">\sigma_1, \dots, \sigma_{n-1}</code> acting on <code class="language-math math-inline">V_\lambda</code>.</li>
+<li>The full-twist eigenvalue <code class="language-math math-inline">q^{c(\lambda)}</code> via direct multiplication.</li>
+<li>The BB-stratified spectral-sequence entries <code class="language-math math-inline">E_\infty^{p, q}(n)</code> by computing the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a>-graded jet algebra at level <code class="language-math math-inline">n</code> and reading off cohomology.</li>
+</ul>
+<p>At <code class="language-math math-inline">n \in \{2, 8\}</code> (and partial coverage of <code class="language-math math-inline">n = 20</code> via branching-rule extrapolation from <code class="language-math math-inline">n = 10</code>) the matrix-evaluation results agree with the predictions of the homological framework. <code class="language-math math-inline">E_\infty^{p, q}(n) = 0</code> for <code class="language-math math-inline">q > 0</code>. The LR fusion at double-magic <code class="language-math math-inline">(Z = 8, N = 8)</code> collapses to a single <code class="language-math math-inline">\nu</code>, and the full-twist acts as the identity on the saturated <code class="language-math math-inline">\Phi_n</code>. Empirical computational verification holds at the small magic numbers.</p>
+<h2>Limits of the matrix-evaluation programme</h2>
+<p>At <code class="language-math math-inline">n = 12</code>, the partition count exceeds memory budgets for exact-rational seminormal-form computation. At <code class="language-math math-inline">n \geq 50</code>, the combinatorial explosion is unrecoverable on present hardware. Matrix-evaluation confirmation of the higher-magic ladder <code class="language-math math-inline">\{50, 82, 126\}</code> would remain out of reach even with more hardware, because the method itself is mismatched to the target. The seminormal form is a per-partition object. The saturated-shell content is a structural object.</p>
+<h2>Contribution of the homological / LR-fusion framework</h2>
+<p>Both higher-magic conjectures are structural statements about combinatorial objects. Verification at large <code class="language-math math-inline">n</code> is a finite-data check rather than a matrix computation:</p>
+<ol>
+<li><strong>Saturated-shell content sum.</strong> For each <code class="language-math math-inline">n \in \mathfrak{M}</code>, the existence of a self-conjugate partition <code class="language-math math-inline">\lambda \vdash n</code> with <code class="language-math math-inline">c(\lambda) = 0</code> is a finite combinatorial statement verifiable in <code class="language-math math-inline">O(p(n))</code> partition operations.</li>
+<li><strong>LR-rigidity at double-magic.</strong> For each pair <code class="language-math math-inline">(Z, N) \in \mathfrak{M} \times \mathfrak{M}</code>, the existence of a unique self-conjugate <code class="language-math math-inline">\nu_{ZN} \vdash Z + N</code> produced by LR fusion of self-conjugate <code class="language-math math-inline">\lambda_Z, \mu_N</code> is a finite LR-coefficient computation, not a matrix evaluation.</li>
+</ol>
+<p>Both check at <code class="language-math math-inline">n = 50, 82, 126</code> on present hardware in seconds. The numerical prediction exists. What remains conjectural is the structural identification of these combinatorial objects with the categorical mass support.</p>
+<h2>Empirical-verification reframing</h2>
+<p>The historical empirical scorecard (<a href="../../../../../en/quantum-observable-universe/#conj:magic-numbers-from-q">the Wedderburn-weighted nuclear shell-structure conjecture</a>) records agreement deltas <code class="language-math math-inline">+33.2, +20.4, +4.4</code> between framework predictions and CODATA <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> at <code class="language-math math-inline">\{2, 8, 20\}</code>. Under the homological formulation, these deltas serve as empirical computational verifications of the homological prediction at small magic numbers. They confirm that the homological framework reproduces the matrix-evaluation results where both are available, and that the structural part of the conjecture aligns with observation.</p>
+<p>The higher-magic deltas are now predictions of the homological framework alone. Their empirical comparison against CODATA at <code class="language-math math-inline">\{50, 82, 126\}</code> serves as a forward test rather than a back-fit. This remark interprets the conjecture that <a href="../../../../../en/quantum-observable-universe/#conj:magic-numbers-from-q">some functional of the Wedderburn-weighted Hoefsmit character data at <code class="language-math math-inline">q_0</code> carries nuclear shell structure</a> only. It makes no new logical claim; it documents the change of evidential status established by the homological formulation.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/k12-barrier-bypass.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/k12-barrier-bypass.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:k12-barrier-bypass</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Homological framework analytically bypasses the $k \geq 12$ matrix-evaluation barrier</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-magic-numbers-from-q</dd>
+<dt>tags</dt><dd><ul><li>magic-numbers</li><li>shell-closure</li><li>hoefsmit</li><li>matrix-evaluation</li><li>computational-bypass</li><li>interpretation</li></ul></dd>
+<dt>text</dt><dd>k12-barrier-bypass.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

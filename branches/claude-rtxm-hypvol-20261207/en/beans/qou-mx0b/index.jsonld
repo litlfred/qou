@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mx0b",
+  "dcterms:title": "Massive Kenyon chain: find the critical planar graph realising the colour ladder",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-30T23:13:36Z",
+  "dcterms:modified": "2026-12-01T21:05:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mfx2/",
+    "dcterms:identifier": "qou-mfx2",
+    "dcterms:title": "EPIC: def → polylog derivation of the mass tower (links 1–4, sign, conjugation invariance)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mx0b--massive-kenyon-chain-find-the-critical-planar-grap.md"
+  },
+  "dcterms:description": "Owner directive 2026-11-30: 'acknowledge inconsistencies or open questions where appropriate in the text. And make sure they are also work items.' Front F9 open-flags sweep. Block: prop:colour-ladder-massive-kenyon-chain (PR #10536, F3c H3). Open: no critical (isoradial) planar graph is identified for the massive chain. Task: construct it or refute existence.\n\n\n- **2026-12-01 (`merge-steward`):** Cross-linked to new Physics-Milestone (`qou-0uga`) Umbrella Epic **`qou-ijm3`** (*Quantum Electrical Networks, SU_q(2) Electrodynamics, Network Rerouting & Collisions*): Child A `qou-spgf` (`S14`), Child B `qou-aspu` (`S15`), Child C `qou-h8wz` (`S04`), Child D `qou-94jv` (`#10804`), Child E `qou-bb5h` (`#10153`)."
+}

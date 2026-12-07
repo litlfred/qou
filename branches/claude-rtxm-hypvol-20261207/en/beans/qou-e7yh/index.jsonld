@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-e7yh",
+  "dcterms:title": "Downstream wiring: cite whitehead-van-der-veen.witness.json in the b1-hyperbolic-rows-theorem Step-3 VC discharge (replace bare van der Veen citation with the validated in-repo witness). Small, high-value.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T08:47:49Z",
+  "dcterms:modified": "2026-08-02T09:01:47Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e7yh--downstream-wiring-cite-whitehead-van-der-veenwitne.md"
+  },
+  "dcterms:description": ""
+}

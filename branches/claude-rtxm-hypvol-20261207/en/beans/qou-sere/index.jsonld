@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sere",
+  "dcterms:title": "Session: b3ix distinct-route — 4₁ Habiro tail bounds (bar-even + distinct action)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-18T17:24:43Z",
+  "dcterms:modified": "2026-07-18T17:24:43Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sere--session-b3ix-distinct-route-4-habiro-tail-bounds-b.md"
+  },
+  "dcterms:description": ""
+}

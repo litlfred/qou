@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-math-0407113v3",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-math-0407113v3",
+  "contains": [
+    "library/arxiv-math-0407113v3/sections/sec-front-matter",
+    "library/arxiv-math-0407113v3/sections/sec-000",
+    "library/arxiv-math-0407113v3/sections/sec-001",
+    "library/arxiv-math-0407113v3/sections/sec-002",
+    "library/arxiv-math-0407113v3/sections/sec-003",
+    "library/arxiv-math-0407113v3/sections/sec-004",
+    "library/arxiv-math-0407113v3/sections/sec-005",
+    "library/arxiv-math-0407113v3/sections/sec-006"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "arXiv:math/0407113v3 [math.AG] 9 Jan 2013 — This paper is intended to provide a general reference for jet spaces and jet diﬀerentials, valid in maximal generality (at the level of EGA).\n\n**arXiv:math/0407113v3 [math.AG] 9 Jan 2013**\n\n*Paul Vojta*\n\n25 pp, 8 sections.\n\n**Abstract.** This paper is intended to provide a general reference for jet spaces and jet diﬀerentials, valid in maximal generality (at the level of EGA). The approach is rather concrete, using Hasse-Schmidt (divided) higher diﬀerentials. Discussion of projectivized jet spaces (as in Green and Griﬃths [G-G]) is included. This paper contains a few brief notes on how to deﬁne jets using Hasse-Schmidt higher derivations. I wrote them in order to better understand jets, and also to generalize the situation more fully to the situation of arbitrary schemes. This includes allowing singularities, working in arbitrary characteristic (including mixed characteristic), and working in the relative situation of one scheme over another. Throughout this note, all rings (and algebras) are assumed to be commutative.\n\n**Outline.** Front matter; §1. Basic deﬁnitions; §2. Fundamental Exact Sequences; §3. Formally ´Etale Algebras; §4. Jet Schemes; §5. Functorial Properties of HSm; §6. Green-Griﬃths Projective Jet Spaces; §7. Logarithmic jets\n\n**Extracted claims (proposals, not verified).**\n- Theorem 2.1: Let A →B →C be a sequence of\n- Theorem 3.6: Let A →B →C be a sequence of ring homomorphisms, and let\n- Theorem 4.5: Let X →Y and m be as above. Then the scheme\n- Proposition 1.6: Let A →B and A →R be A-algebras, and let m ∈N ∪{∞} .\n- Proposition 4.6: For all m , Jm(X/Y ) is aﬃne, and therefore quasi-compact and sep-\n- Proposition 5.1: Let A be a ring, let B be the polynomial algebra B = A[xi]i∈I , and",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "meta": {
+    "doc_id": "arxiv-math-0407113v3",
+    "source_file": "0407113v3.pdf",
+    "source_sha256": "2562f97dd14671cd55474f6ab8af4581fe9f3568deda1649994bba5c2bfa51f2",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

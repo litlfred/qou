@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o4fs",
+  "dcterms:title": "Continue implementation from current branch state",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-05T13:16:44Z",
+  "dcterms:modified": "2026-10-04T15:18:08Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9d51/",
+    "dcterms:identifier": "qou-9d51",
+    "dcterms:title": "Session: continue timed-out work on copilot/eight-fold"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o4fs--continue-implementation-from-current-branch-state.md"
+  },
+  "dcterms:description": "## Reasons for Scrapping\n\nWork-plan reorganisation 2026-10-04: [B] empty generic bodies (\"Continue implementation\", \"Resume prior edits\"); parent session qou-9d51 is a log; no recoverable scope; old parent qou-9d51 is a session log\nContent is untouched; only this work item is closed."
+}

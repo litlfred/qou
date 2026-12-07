@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-subset-cumulant-recursion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:subset-cumulant-recursion",
+  "kind": "proof",
+  "title": "Proof of the subset-cumulant reconstruction, $c_k$ recursion and split vanishing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-subset-cumulant-recursion"
+  ],
+  "text": "subset-cumulant-recursion-proof.md",
+  "provenance": "authored"
+}

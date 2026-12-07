@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t181",
+  "dcterms:title": "qou-x631 route 0ml9: the RSK bijection it needs is now available in Lean, axiom-clean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-06T12:49:42Z",
+  "dcterms:modified": "2026-09-26T11:03:18Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t181--qou-x631-route-0ml9-the-rsk-bijection-it-needs-is.md"
+  },
+  "dcterms:description": "Two contributions to `qou-x631` — the epic conjecturing\n`cov(k) = Σ_{λ⊢k} (f^λ)³ (Σ_□ c(□)² − C(k,2)) ≤ 0`, the sole open input of the\nΔ_λ super-exponential growth bound. **Neither is a step toward the proof**, and\nthat is stated plainly because the epic has already eliminated five routes and\ndoes not need encouragement mistaken for progress.\n\n## 1. Route `qou-0ml9`'s formalisation dependency has landed\n\nThat route is *\"RSK increasing-subsequence combinatorial interpretation of\nχ^{sh(w)}(3-cyc)\"*, and it needs `sh(w)` — the RSK shape of a permutation — as a\nLean object. When the route was written, the corpus had no usable RSK.\n\nIt does now, and it is unconditional:\n\n    QOU.Mathlib.Schensted.rskEquiv (n) :\n      Equiv.Perm (Fin n) ≃ { X : Σ μ : YoungDiagram, SYT μ × SYT μ // X.1.cells.card = n }\n\n`[propext, Classical.choice, Quot.sound]` — the full bijection `w ↦ (P(w), Q(w))`\nwith common shape, so `sh(w)` is `(rskEquiv n w).1.1`. Measured 2026-09-06 after\nbuilding the ~48-module `QOU/Mathlib/Schensted*` cone (46 ok / 2 up-to-date /\n0 errors).\n\n**This does not advance route 0ml9's mathematics one step.** The combinatorial\nidentity relating `χ^{sh(w)}(3-cyc)` to increasing subsequences is exactly as\nunproved as before. What changed is that the route no longer needs to build RSK\nfirst, which is what it would have discovered on starting.\n\n## 2. Numerical verification extended, 40 → 52\n\n`computations/qbeta/qbeta_covariance_kernel_extend_probe.py`. `cov(k) < 0`\nstrictly for every `3 ≤ k ≤ 52`; `cov(2) = 0`. 43 s.\n\nExact integers throughout — `f^λ` by hook length in Python `int`, `Σc²` and\n`C(k,2)` integral — so the **sign** is exact. Deliberate: at k = 52, `f^λ`\nexceeds 10²⁵ and `(f^λ)³` exceeds 10⁷⁶, where a double would have lost the sign\nof a near-cancelling sum long before the answer. The probe self-checks the hook\nformula against `Σ(f^λ)² = 4!` and `f^{(2,1)} = 2` before trusting it at k = 52.\n\n**Evidence, not support.** A conjecture with five eliminated routes is short of an\nargument, not of confidence. Twelve more values of k change nothing about the\nproof; the only outcome that would have mattered is a counterexample, and there\nis none below 52. The probe's docstring says this so the number is not later\nquoted as if it strengthened the case.\n\n## Not attempted\n\nThe conjecture. Five routes eliminated across phases 0–2 is the work of a serious\neffort, and producing a sixth in one sitting is not something to claim."
+}

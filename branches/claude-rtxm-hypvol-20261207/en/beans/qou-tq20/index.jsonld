@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tq20",
+  "dcterms:title": "B2 vertex-local tau statement: tau(H_2(i)-module) = U-action on tangent line at V — 3b conjecture class carrying the functorial claim (arithmetic already Lean-locked in #3942)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T14:58:01Z",
+  "dcterms:modified": "2026-07-19T03:23:31Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-b5qg/",
+    "dcterms:identifier": "qou-b5qg",
+    "dcterms:title": "tau-correspondence proof: sigma->J functorial => per-loop a0 (Clause A / the 1/pi wall)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tq20--b2-vertex-local-tau-statement-tauh-2i-module-u-act.md"
+  },
+  "dcterms:description": ""
+}

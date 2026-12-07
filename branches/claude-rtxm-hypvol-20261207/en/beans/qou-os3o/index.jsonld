@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-os3o",
+  "dcterms:title": "Three .md at the paper root render nowhere — misplaced as well as unmanifested",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T13:26:02Z",
+  "dcterms:modified": "2026-11-29T10:09:37Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4r9/",
+    "dcterms:identifier": "qou-n4r9",
+    "dcterms:title": "EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-os3o--three-md-at-the-paper-root-render-nowhere-misplace.md"
+  },
+  "dcterms:description": "Found while closing `qou-orpc`, whose four are resolved. That bean claimed the\nclass was **bounded at four** and that \"nothing is hiding here\". Re-measured\n2026-08-24: **3571 .md, 18 with no .ts sibling.**\n\n## The 18, classified\n\n- **13** under `*/audit/` — probe write-ups, a deliberate non-block convention.\n- **1** `lean/AUDIT-REPORT.md` — generated; `qou-orpc` already excluded it.\n- **3** genuinely unmanifested prose, all **new since** that bean:\n\n| file | bytes | opens with |\n|---|---|---|\n| `PieceACornerInduction.md` | 3147 | corner-removal induction for hook lengths |\n| `PieceASpechtCharacter.md` | 2156 | character of the central Jucys–Murphy element |\n| `bring_tetraplectic.md` | 4608 | \"**Scope.** This is a motivating exposition, not a formal result.\" |\n\nNone is referenced by any `.ts` anywhere under `content/`.\n\n## Why this is not just \"write three manifests\"\n\nThey sit at **`folio/quantum-observable-universe/` top level**, not in a\nchapter directory. Blocks live in chapter dirs and are listed by a section\nmanifest, so these are **misplaced as well as unmanifested**. Fixing them means\ndeciding which chapter each belongs to — or that they do not belong in\n`content/` at all.\n\n`bring_tetraplectic.md` says outright it is exposition rather than a result,\nwhich points at `docs/` rather than a `prose()` block. The two `PieceA*`\nfiles look like working notes for a Specht/hook-length argument and may already\nbe superseded by whatever landed in the Lean tree — check before manifesting,\nbecause publishing a stale derivation is worse than leaving it unrendered.\n\n## Options\n\n1. **Manifest into a chapter** — needs an owner call per file on placement.\n2. **Move to `docs/`** — right for `bring_tetraplectic.md` on its own account.\n3. **Delete** — only after checking the `PieceA*` content is superseded; `qou-orpc`\n   is the cautionary case, where deleting would have destroyed a live correction.\n\n## The framing lesson worth keeping\n\n`qou-orpc` presented a point-in-time count as a structural bound. The\ncontent-block class really is small, but it **refills**, and a bean that says\n\"nothing is hiding here\" invites nobody to look again. Whoever closes this one\nshould say when it was measured, not that it is bounded.\n\n\n\n## 2026-11-29 — closed by the Stability drain (obsolete)\nEvidence (checked on main 84c93f9fc): None of the three files exists any more: git ls-files finds no PieceACornerInduction.md, PieceASpechtCharacter.md or bring_tetraplectic.md, and there is no .md at folio/quantum-observable-universe/ top level (only lean/BraidKnotOctonion/PieceA*.lean).\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5ujw",
+  "dcterms:title": "def:mass-identity glyph overload + thm:frobenius-codim-universal framing overstates its own result",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-14T20:49:44Z",
+  "dcterms:modified": "2026-08-14T21:05:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5ujw--defmass-identity-glyph-overload-thmfrobenius-codim.md"
+  },
+  "dcterms:description": ""
+}

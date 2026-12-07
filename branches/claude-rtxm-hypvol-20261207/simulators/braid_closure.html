@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Braid Closure Geometry</title>
+<style>
+:root { --bg:#fafbff; --fg:#1a1a2e; --muted:#667; --panel:#eef1f8; --line:#ccd; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14151c; --fg:#e4e6ef; --muted:#9aa; --panel:#20222c; --line:#3a3d4a; } }
+body { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; margin: 16px; color: var(--fg); background: var(--bg); }
+h2 { font-size: 16px; letter-spacing: 0.06em; margin: 0 0 8px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--panel); padding: 10px; border-radius: 8px; }
+.controls label { display: flex; gap: 6px; align-items: center; }
+input[type=text] { width: min(520px, 90vw); font-family: monospace; padding: 4px; }
+input[type=number] { width: 56px; }
+.row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+canvas { background: var(--panel); border-radius: 8px; max-width: 100%; }
+table { border-collapse: collapse; margin-top: 8px; }
+th, td { border-bottom: 1px solid var(--line); padding: 4px 10px; text-align: left; }
+.note { color: var(--muted); font-size: 12px; max-width: 760px; line-height: 1.45; }
+.err { color: #c33; font-weight: 600; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: middle; }
+</style>
+<link rel="stylesheet" href="../assets/css/navbar.css"><script src="../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../assets/js/navbar.js" defer></script><script src="../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../assets/css/navbar-row.css"><script src="../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../assets/page-layout.css" data-fa-page-layout><script src="../assets/page-layout.js" defer data-fa-page-layout></script><script src="../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../assets/css/docs-ui.css" data-fa-platform-ui><script src="../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content=".."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root=".." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="..">{"data":"rail-2dtsu7qepqi","here":"/simulators/braid_closure.html"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h2>Closed braid in the solid torus: components, period, rotor geometry</h2>
+<div class="controls">
+  <label>strands n <input id="n" type="number" min="2" max="9" value="3"></label>
+  <label>word <input id="w" type="text" value="s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0 s1 s0 s0"></label>
+  <label>preset <select id="preset">
+    <option value="">—</option>
+    <option value="3|s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0 s1 s0 s0">proton lift word (F6b, 11 letters)</option>
+    <option value="3|s0 s1 s0">electron σ₀σ₁σ₀ (Hopf)</option>
+    <option value="3|s0 s1^-1 s0 s1^-1 s0 s1^-1">Borromean (σ₀σ₁⁻¹)³</option>
+    <option value="2|s0 s0 s0">trefoil σ₀³</option>
+    <option value="4|s0 s1 s2">4-cycle σ₀σ₁σ₂</option>
+  </select></label>
+  <label>common time t/T₀ <input id="t" type="range" min="0" max="1000" value="0"></label>
+  <label><input id="play" type="checkbox"> animate</label>
+</div>
+<div id="msg" class="err"></div>
+<div class="row">
+  <canvas id="top" width="520" height="520"></canvas>
+  <div>
+    <canvas id="disk" width="300" height="220"></canvas>
+    <div id="stats"></div>
+  </div>
+</div>
+<p class="note">
+<b>Model.</b> In the disk cross-section, strand position k sits at x = k − (n−1)/2 (unit a₀ = 1). A letter σ<sub>i</sub><sup>±1</sup> turns
+the strands at positions i, i+1 about their midpoint by ±π, with angle θ = π(1 − cos πτ)/2 over the letter's time slot τ ∈ [0, 1] (the
+cosine ramp); all other strands stay put. The pair stays at distance a₀, and spectators stay at least a₀ away from both rotor points
+(Lean <code>rotor_pair_dist</code>, <code>spectator_clear</code>). The word is laid around the core of a solid torus, one slot per letter,
+so one traversal takes time T₀.
+</p>
+<p class="note">
+<b>Exact data.</b> The permutation π<sub>W</sub>, the components (cycles of π<sub>W</sub>), their lengths ℓ<sub>c</sub>, the period
+lcm(ℓ<sub>c</sub>)·T₀, and the counts χ = n − L and g = (L − n − C + 2)/2 of the braid Seifert surface are computed in integers
+(Lean <code>lcm_componentLengths</code>, <code>period_iff</code>, <code>seifert_genus</code>). The drawing uses floating point for display only.
+</p>
+<p class="note">
+<b>What this page does not show.</b> No probability density or orbital, no physical length or time scale (a₀ and T₀ are units, not values),
+no prior over words, and no fitted parameter. The genus is that of Seifert's surface for this braid, an upper bound on the link's
+genus, not an invariant. For any 11-letter word in B₃ it is 4 (Lean <code>odd_word_two_components</code>), whichever word is taken.
+</p>
+<script>
+const COLORS = ['#2563c9','#d0452f','#1f9d63','#b07a00','#8a3fc2','#0f8fa3','#c2367f','#5a6b20','#444'];
+const $ = id => document.getElementById(id);
+
+function parseWord(text, n) {
+  const toks = text.trim().split(/[\s,·*]+/).filter(Boolean);
+  const out = [];
+  for (const tk of toks) {
+    const m = tk.match(/^s(\d+)(\^(-?1))?$/i) || tk.match(/^σ(\d+)(\^(-?1))?$/);
+    if (!m) throw new Error('cannot read letter "' + tk + '" (use s0, s1^-1, …)');
+    const i = parseInt(m[1], 10);
+    if (i < 0 || i > n - 2) throw new Error('generator s' + i + ' needs at least ' + (i + 2) + ' strands');
+    out.push({ i, pos: m[3] !== '-1' });
+  }
+  if (!out.length) throw new Error('empty word');
+  return out;
+}
+
+// pi[k] = position reached after one traversal by the strand starting at position k (exact integers)
+function strandPerm(word, n) {
+  const pi = [];
+  for (let k = 0; k < n; k++) {
+    let p = k;
+    for (const a of word) { if (p === a.i) p = a.i + 1; else if (p === a.i + 1) p = a.i; }
+    pi.push(p);
+  }
+  return pi;
+}
+
+function cycles(pi) {
+  const seen = new Array(pi.length).fill(false), cs = [];
+  for (let k = 0; k < pi.length; k++) {
+    if (seen[k]) continue;
+    const c = []; let p = k;
+    while (!seen[p]) { seen[p] = true; c.push(p); p = pi[p]; }
+    cs.push(c);
+  }
+  return cs;
+}
+
+const gcd = (a, b) => { while (b) { [a, b] = [b, a % b]; } return a; };
+const lcm = (a, b) => (a / gcd(a, b)) * b;
+
+// position (x, y) in the disk of the strand that sits at position p at the start of letter a, at ramp time tau
+function rotor(a, p, tau, n) {
+  const x0 = p - (n - 1) / 2;
+  if (p !== a.i && p !== a.i + 1) return [x0, 0];
+  const mid = a.i + 0.5 - (n - 1) / 2;
+  const th = Math.PI * (1 - Math.cos(Math.PI * tau)) / 2;
+  const eps = a.pos ? 1 : -1;
+  const side = p === a.i ? -1 : 1;
+  return [mid + side * 0.5 * Math.cos(th), side * eps * 0.5 * Math.sin(th)];
+}
+
+let state = null;
+
+function recompute() {
+  $('msg').textContent = '';
+  try {
+    const n = Math.max(2, Math.min(9, parseInt($('n').value, 10) || 3));
+    const word = parseWord($('w').value, n);
+    const pi = strandPerm(word, n);
+    const cs = cycles(pi);
+    const lens = cs.map(c => c.length);
+    const period = lens.reduce(lcm, 1);
+    const L = word.length, C = cs.length;
+    const chi = n - L;
+    const twoG = L - n - C + 2;
+    const used = new Set(word.map(a => a.i));
+    const connected = used.size === n - 1;
+    const writhe = word.reduce((s, a) => s + (a.pos ? 1 : -1), 0);
+    state = { n, word, pi, cs, lens, period, L, C };
+    const comp = new Array(n);
+    cs.forEach((c, ci) => c.forEach(k => { comp[k] = ci; }));
+    state.comp = comp;
+    let h = '<table><tr><th>quantity</th><th>value</th></tr>';
+    h += `<tr><td>π<sub>W</sub> (k ↦ π(k))</td><td>${pi.map((v, k) => k + '↦' + v).join(', ')}</td></tr>`;
+    h += `<tr><td>components C</td><td>${C}</td></tr>`;
+    h += `<tr><td>lengths ℓ<sub>c</sub></td><td>${cs.map((c, ci) => `<span class="sw" style="background:${COLORS[ci % COLORS.length]}"></span> ${c.length} (${c.join('→')})`).join('<br>')}</td></tr>`;
+    h += `<tr><td>period</td><td>lcm = ${period} · T₀</td></tr>`;
+    h += `<tr><td>crossings L, writhe</td><td>${L}, ${writhe >= 0 ? '+' : ''}${writhe}</td></tr>`;
+    h += `<tr><td>χ = n − L</td><td>${chi}</td></tr>`;
+    h += `<tr><td>Seifert genus (L − n − C + 2)/2</td><td>${connected ? (twoG % 2 === 0 ? twoG / 2 : twoG + '/2 (not an integer: check the word)') : 'surface disconnected (a generator is unused)'}</td></tr>`;
+    h += '</table>';
+    $('stats').innerHTML = h;
+    draw();
+  } catch (e) { $('msg').textContent = e.message; state = null; $('stats').innerHTML = ''; draw(); }
+}
+
+// sample one strand's path through `reps` traversals, starting at position k; returns [phi, x, y] points
+function strandPath(k, reps) {
+  const { n, word } = state, L = word.length, S = 12, pts = [];
+  let p = k;
+  for (let r = 0; r < reps; r++) {
+    for (let j = 0; j < L; j++) {
+      const a = word[j];
+      for (let s = 0; s < S; s++) {
+        const tau = s / S;
+        const [x, y] = rotor(a, p, tau, n);
+        pts.push([2 * Math.PI * (j + tau) / L, x, y]);
+      }
+      if (p === a.i) p = a.i + 1; else if (p === a.i + 1) p = a.i;
+    }
+  }
+  const [x, y] = [p - (n - 1) / 2, 0];
+  pts.push([2 * Math.PI * reps, x, y]);
+  return pts;
+}
+
+function draw() {
+  const cv = $('top'), g = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  g.clearRect(0, 0, W, H);
+  if (!state) return;
+  const { n, cs, period } = state;
+  const Rc = n + 1, scale = (Math.min(W, H) / 2 - 16) / (Rc + n / 2 + 0.5);
+  const proj = (phi, x) => [W / 2 + scale * (Rc + x) * Math.cos(phi), H / 2 + scale * (Rc + x) * Math.sin(phi)];
+  // core circle
+  g.strokeStyle = getComputedStyle(document.body).getPropertyValue('--line');
+  g.lineWidth = 1; g.beginPath(); g.arc(W / 2, H / 2, scale * Rc, 0, 2 * Math.PI); g.stroke();
+  // segments, painter's order by height y
+  const segs = [];
+  cs.forEach((c, ci) => {
+    const pts = strandPath(c[0], c.length);
+    for (let q = 0; q + 1 < pts.length; q++) {
+      const [f1, x1, y1] = pts[q], [f2, x2, y2] = pts[q + 1];
+      segs.push({ ci, a: proj(f1, x1), b: proj(f2, x2), z: (y1 + y2) / 2 });
+    }
+  });
+  segs.sort((u, v) => u.z - v.z);
+  for (const s of segs) {
+    g.strokeStyle = COLORS[s.ci % COLORS.length];
+    g.globalAlpha = 0.55 + 0.45 * (s.z + 0.5);
+    g.lineWidth = 2 + 3 * (s.z + 0.5);
+    g.beginPath(); g.moveTo(...s.a); g.lineTo(...s.b); g.stroke();
+  }
+  g.globalAlpha = 1;
+  // points at the common time t (in units of T0, over one full period)
+  const tFrac = parseInt($('t').value, 10) / 1000;
+  const tT0 = tFrac * period;
+  const L = state.word.length;
+  const marks = [];
+  for (let k = 0; k < n; k++) {
+    // strand starting at position k at time 0
+    const r = Math.floor(tT0), rem = tT0 - r;
+    let p = k;
+    for (let rr = 0; rr < r; rr++) p = state.pi[p];
+    const jf = rem * L, j = Math.min(L - 1, Math.floor(jf)), tau = jf - j;
+    for (let jj = 0; jj < j; jj++) { const a = state.word[jj]; if (p === a.i) p = a.i + 1; else if (p === a.i + 1) p = a.i; }
+    const [x, y] = rotor(state.word[j], p, tau, n);
+    marks.push({ k, phi: 2 * Math.PI * rem, x, y });
+  }
+  for (const m of marks) {
+    const [X, Y] = proj(m.phi, m.x);
+    g.fillStyle = COLORS[state.comp[m.k] % COLORS.length];
+    g.beginPath(); g.arc(X, Y, 6, 0, 2 * Math.PI); g.fill();
+    g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke();
+  }
+  drawDisk(marks);
+}
+
+function drawDisk(marks) {
+  const cv = $('disk'), g = cv.getContext('2d'), W = cv.width, H = cv.height, n = state.n;
+  g.clearRect(0, 0, W, H);
+  const sc = (W - 40) / (n + 1);
+  g.strokeStyle = getComputedStyle(document.body).getPropertyValue('--line');
+  g.beginPath(); g.ellipse(W / 2, H / 2, sc * (n + 1) / 2, sc * (n + 1) / 2 * 0.8, 0, 0, 2 * Math.PI); g.stroke();
+  g.fillStyle = getComputedStyle(document.body).getPropertyValue('--muted');
+  g.fillText('cross-section at the marker angle (x across, height up)', 8, 14);
+  for (const m of marks) {
+    g.fillStyle = COLORS[state.comp[m.k] % COLORS.length];
+    g.beginPath(); g.arc(W / 2 + sc * m.x, H / 2 - sc * m.y, 7, 0, 2 * Math.PI); g.fill();
+  }
+}
+
+$('preset').addEventListener('change', e => {
+  if (!e.target.value) return;
+  const [n, w] = e.target.value.split('|');
+  $('n').value = n; $('w').value = w; recompute();
+});
+['n', 'w'].forEach(id => $(id).addEventListener('input', recompute));
+$('t').addEventListener('input', draw);
+let raf = null;
+function tick() {
+  if (!$('play').checked) { raf = null; return; }
+  const t = (parseInt($('t').value, 10) + 2) % 1001;
+  $('t').value = t; draw(); raf = requestAnimationFrame(tick);
+}
+$('play').addEventListener('change', () => { if ($('play').checked && !raf) raf = requestAnimationFrame(tick); });
+recompute();
+</script>
+</body>
+</html>
