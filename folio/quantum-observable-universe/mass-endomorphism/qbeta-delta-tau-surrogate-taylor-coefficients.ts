@@ -4,6 +4,7 @@ export default proposition({
   label: "prop:qbeta-delta-tau-surrogate-taylor-coefficients",
   title:
     "Catalogue: Taylor coefficients of $\\Delta\\mathrm{tr}_M^{\\text{surr}}$ at $q = 1$, orders 0..7",
+  proofs: ["prf:qbeta-delta-tau-surrogate-taylor-coefficients"],
   uses: [
     "prop:qbeta-per-block-chi-closed-forms",
   ],
