@@ -335,10 +335,6 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                          "class EMInsertionAddsToQ",
                          "labelled comparison column for m_n: scored Q plus the raw all-pairs charge insertion (derived closed form, "
                          "QOU.Nuclear.EMInsertionNeutronMass); conditional on C1-C3 and EMInsertionAddsToQ; still +14.0 % on Q, never Derived"),
-    "m_n_one_sided_vertex": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
-                             "class OneSidedVertexNormalised",
-                             "labelled comparison column for m_n: scored Q times (1+o)^-2, o = tanh(ln q), one-sided right-handed weight at two weak "
-                             "vertices; conditional on C1-C3 and TwoVertexOneSided; exponent 2 underived, selected after a first null; never Derived"),
     "q_beta_nine_strand": ("Conditional", "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",
                            "C9-Lambda",
                            "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); "
@@ -454,7 +450,6 @@ CONJECTURES: dict[str, list[str]] = {
     "q_beta_free_neutron": ["conj:decay-energy-scale"],
     "m_n": ["conj:decay-energy-scale"],
     "m_n_em_insertion": ["conj:decay-energy-scale", "conj:em-insertion-adds-to-qbeta"],
-    "m_n_one_sided_vertex": ["conj:decay-energy-scale", "conj:one-sided-vertex-normalisation"],
     "delta_m_np": ["conj:decay-energy-scale"],
     # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
     # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
@@ -583,7 +578,7 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "`QOU/Nuclear/CoulombCellFibreSteps.lean`, `KashiwaraCrystalAndA3D3RootLattice.lean`, "
            "`FccDiscretePoissonCoulomb.lean`, `NuclearBindingConjectures.lean`",
            "Open; shares A13's site spacing (PR #12799, merged)."),
-    "D1": ("C3 `DecayEnergyScale`: Q_β = |ε|·E₀", "`QOU/Nuclear/DecayConjectures.lean`", "Open."),
+    "D1": ("C3 `NucleonSplitScale` (reading R2, owner 2026-12-07): m_n − m_p = |ε|·Λ, so Q_β = |ε|·Λ − m_e", "`QOU/Nuclear/NucleonSplitScale.lean`", "Open."),
     "D2": ("Neutron offset: [2]/2 per strand, [2]⁶, loop release", "PR #12778 (passes 6–7), pass 8 merged",
            "Open: [2]⁶ is not a normalisation double count; one cause on the doubled space is being tested."),
     "D3": ("One-sided vertex `OneSidedVertexNormalised` / `TwoVertexOneSided`", "`QOU/Nuclear/OneSidedVertexNormalisation.lean`",
@@ -615,7 +610,6 @@ RESTS_ON: dict[str, list[str]] = {
     "delta_m_np": ["D1", "D2", "D5"],
     "q_beta_free_neutron": ["D1", "D2", "D5"],
     "m_n_em_insertion": ["D1", "D4"],
-    "m_n_one_sided_vertex": ["D1", "D3"],
     "kashaev_hbar_readout": ["D8"],
     "deuteron_counit_skein": ["C1"],
     "ruled_trace_2h": ["C2"],

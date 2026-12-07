@@ -1,0 +1,130 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-07T15:51:21.034882+00:00",
+  "commitSha": "a844b8821d4da959dac51efaebf8df014d0d2bc5",
+  "assertions": [
+    {
+      "name": "prediction_S1",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    },
+    {
+      "name": "prediction_S2",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    },
+    {
+      "name": "prediction_S3",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    },
+    {
+      "name": "prediction_S4",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    },
+    {
+      "name": "prediction_S5",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 6,
+  "computation": "shell-sign-test",
+  "scriptFile": "shell_sign_test_probe.py",
+  "scriptHash": "9ce677e4c9aa",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_sign_test/shell_sign_test_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_sign_test/shell_sign_test_probe.py"
+  },
+  "description": "Shell sign test: detrended RMS on magic +-2 (M) and off-magic (O) nuclides, A >= 16, for frozen shell rules against dB = 0. AME2020 comparison only; nothing wired.",
+  "data": {
+    "scores": {
+      "ZERO": {
+        "rms_M": "12.9334",
+        "rms_O": "11.8739",
+        "rms_all": "12.2752",
+        "n_M": 916,
+        "n_O": 1568,
+        "s_star_DIAGNOSTIC": "0.0"
+      },
+      "PROD": {
+        "rms_M": "12.1705",
+        "rms_O": "10.8739",
+        "rms_all": "11.3693",
+        "n_M": 916,
+        "n_O": 1568,
+        "s_star_DIAGNOSTIC": "1.37434"
+      },
+      "KR(C)": {
+        "rms_M": "12.1029",
+        "rms_O": "10.8627",
+        "rms_all": "11.3359",
+        "n_M": 916,
+        "n_O": 1568,
+        "s_star_DIAGNOSTIC": "1.40385"
+      },
+      "KR(C/2)": {
+        "rms_M": "13.5645",
+        "rms_O": "12.1759",
+        "rms_all": "12.7057",
+        "n_M": 916,
+        "n_O": 1568,
+        "s_star_DIAGNOSTIC": "0.117315"
+      },
+      "KR(0)": {
+        "rms_M": "15.8275",
+        "rms_O": "13.8391",
+        "rms_all": "14.6039",
+        "n_M": 916,
+        "n_O": 1568,
+        "s_star_DIAGNOSTIC": "-0.402967"
+      }
+    },
+    "beats_zero_on_M": {
+      "PROD": true,
+      "KR(C)": true,
+      "KR(C/2)": false,
+      "KR(0)": false
+    },
+    "predictions": {
+      "S1": false,
+      "S2": true,
+      "S3": true,
+      "S4": false,
+      "S5": false
+    }
+  }
+}
