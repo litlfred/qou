@@ -27,9 +27,11 @@ CALLER=$(pwd)
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 QA_HOME=${QA_HOME:-test/results}
 case "$QA_HOME" in /*) HOME_ABS=$QA_HOME ;; *) HOME_ABS=$CALLER/$QA_HOME ;; esac
-# The platform: qou's own ./folio-assistant when it has one (an agent's
-# checkout), else the index checkout the caller runs in (the workflow).
-if [ -d "$HERE/folio-assistant/cat-harness-tools" ]; then PLAT=$HERE/folio-assistant; else PLAT=$CALLER; fi
+# The platform: qou's root mounts (scripts/lib/platform-root.sh) when this
+# checkout has them, else the index checkout the caller runs in (the workflow).
+# shellcheck source=lib/platform-root.sh
+. "$HERE/scripts/lib/platform-root.sh"
+PLAT=$(qou_platform_root "$HERE") || PLAT=$CALLER
 mkdir -p "$HOME_ABS"
 cd "$HERE"
 
