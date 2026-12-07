@@ -35,6 +35,7 @@ export default chapter({
         "categorical-braiding-intro",
         "braid-action-tensor",
         "braid-action-tensor-proof",
+        "braid-relations-as-structure-laws",
         "why-b3",
         "categorical-boson-fermion",
         "symmetric-quotient-colour",
@@ -133,6 +134,7 @@ export default chapter({
             "substrate-massive-regime",
             "tl-is-the-xxz-chain",
             "exclusion-forces-convention-d",
+            "stationary-measure-is-pivotal-trace",
             "chi-sym-alt-closed-form",
           ],
         }),
@@ -223,6 +225,15 @@ export default chapter({
       ],
     }),
 
+    section({
+      title: "Quantum integers at a root of unity",
+      label: "sec:quantum-integers-root-of-unity",
+      blocks: [
+        "quantum-integer-steinberg-factorisation",
+        "uqsl2-roots-of-unity-sources",
+      ],
+    }),
+
     // Closed braids in the solid torus (front F7, owner paste P14/P15, 2026-11-30).
     section({
       title: "Closed braids in the solid torus",
@@ -260,6 +271,7 @@ export default chapter({
         "braid-stiffness-damping",
         "braid-stiffness-damping-proof",
         "braid-mechanics-reading",
+        "facet-capacitor-reading",
         "pontryagin-dual-coxeter-character",
         "pontryagin-dual-coxeter-character-proof",
       ],

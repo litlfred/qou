@@ -45,6 +45,8 @@
   -- Ref: [milnor1982] https://doi.org/10.1090/S0273-0979-1982-14958-8
   -- Ref: [thurston1978] Ch. 7
   -- Ref: [leitner2026] beans qou-w3eg (H4-5 obtuse, step 1a), qou-idvt
+
+Archimedean step: T1 `analyticOnNhd_neg_log_two_sin` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv

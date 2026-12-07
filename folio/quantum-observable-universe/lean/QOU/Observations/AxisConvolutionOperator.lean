@@ -34,7 +34,7 @@ open QOU.Observations.KnotConvolutionOperator
 variable {F : Type*} [Field F]
 
 /-- Quantum integer in `v` with `q = v²`: `(q^n − q^{−n}) (q − q^{−1})⁻¹`. -/
-noncomputable def qn (v : F) (n : ℤ) : F := (v ^ (2 * n) - v ^ (-(2 * n))) / (v ^ 2 - v ^ (-2 : ℤ))
+def qn (v : F) (n : ℤ) : F := (v ^ (2 * n) - v ^ (-(2 * n))) / (v ^ 2 - v ^ (-2 : ℤ))
 
 /-- Ribbon twist on the module of quantum dimension `d`: `θ_d = v^{d² − 1} = q^{2J(J+1)}`. -/
 def theta (v : F) (d : ℤ) : F := v ^ (d ^ 2 - 1)

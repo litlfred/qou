@@ -111,7 +111,7 @@ theorem twisted_energy_budget_id (X : A →ₗ[K] A)
   simpa using this
 
 /-- The `q`-difference operator `D = (θ − id) / c`. -/
-noncomputable def qDiff (θ : A →ₐ[K] A) (c : K) : A →ₗ[K] A :=
+def qDiff (θ : A →ₐ[K] A) (c : K) : A →ₗ[K] A :=
   c⁻¹ • (θ.toLinearMap - LinearMap.id)
 
 theorem qDiff_apply (θ : A →ₐ[K] A) (c : K) (f : A) :
@@ -175,7 +175,7 @@ theorem qDiff_neg (θ : A →ₐ[K] A) (c : K) (f : A) :
 
 /-- The balanced `q`-difference `(θ − θ⁻¹)/c`, the operator behind balanced
     `q`-integers `[n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`. -/
-noncomputable def qCen (θ : A ≃ₐ[K] A) (c : K) : A →ₗ[K] A :=
+def qCen (θ : A ≃ₐ[K] A) (c : K) : A →ₗ[K] A :=
   c⁻¹ • (θ.toLinearMap - θ.symm.toLinearMap)
 
 theorem qCen_apply (θ : A ≃ₐ[K] A) (c : K) (f : A) :

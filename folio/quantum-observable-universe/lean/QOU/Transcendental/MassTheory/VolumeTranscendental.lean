@@ -56,6 +56,7 @@ Archimedean (ℝ): the volumes are real constants (§7c — genuinely archimedea
 -/
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 
 open Polynomial
 

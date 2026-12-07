@@ -1,0 +1,42 @@
+{
+  "$schema": "folio-tabular-records/v1",
+  "@id": "library/codata-2018/tabular",
+  "format": "fixed-width",
+  "source": {
+    "file": "allascii-codata-2018.txt",
+    "sha256": "cbfbb57fd60b4b9db3065b9bd5fa99d07a67000f8178785bea6e2aeebf618b5c",
+    "bytes": 39294,
+    "edition": "CODATA 2018",
+    "publisher": "NIST",
+    "primaryUrl": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+    "obtainedFrom": "SciPy 1.18.1 (PyPI), scipy/constants/_codata.py, block txt2018: SciPy's verbatim embed of NIST's allascii table; physics.nist.gov itself is blocked by this session's network policy",
+    "mtime": null,
+    "mimetype_sniffed": null,
+    "mimetype_source": "unrecognised"
+  },
+  "sheets": [
+    {
+      "name": "CODATA 2018 recommended values",
+      "headers": [
+        "Quantity",
+        "Value",
+        "Uncertainty",
+        "Unit"
+      ],
+      "rows": 354,
+      "columns": 4,
+      "shape_source": "counted"
+    }
+  ],
+  "n_sheets": 1,
+  "header_vocabulary": [
+    "Quantity",
+    "Value",
+    "Uncertainty",
+    "Unit"
+  ],
+  "narrative": {
+    "text": null,
+    "state": "not-authored"
+  }
+}

@@ -554,7 +554,7 @@ end Kernel
 
 section Blocks
 
-open YoungDiagram QOU.Mathlib SeminormalRep
+open YoungDiagram QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion SeminormalRep
 
 variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] [NeZero d]
 
@@ -631,7 +631,7 @@ end Blocks
 
 section Dimension
 
-open YoungDiagram QOU.Mathlib SeminormalRep
+open YoungDiagram QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion SeminormalRep
 
 variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] [NeZero d]
 

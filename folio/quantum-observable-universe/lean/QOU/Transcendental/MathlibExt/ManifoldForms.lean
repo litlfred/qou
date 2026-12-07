@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+import QOU.Core.AlternationSymmetricVanish
 
 /-!
 # Differential forms on manifolds: pullback, naturality of `d`, chart compatibility
@@ -15,7 +16,9 @@ TODO lists forms on manifolds as "not defined yet". This file builds the first t
 * `pullback φ ω`: pullback of a normed-space form along `φ : E → E'`,
   `(φ^* ω) x = (ω (φ x)).compContinuousLinearMap (fderiv 𝕜 φ x)`.
 * `sum_symm_vanish`: the combinatorial identity that the second-derivative contribution to
-  `d (φ^* ω)` vanishes after alternation when the second derivative is symmetric.
+  `d (φ^* ω)` vanishes after alternation when the second derivative is symmetric. It is the
+  algebraic `QOU.Core.AlternationSymmetricVanish.sum_symm_vanish` applied to the underlying
+  alternating and linear maps.
 * `differentiableAt_of_hasFDerivAt_toContinuousMultilinearMap`: an alternating-map-valued
   function is differentiable once its image in continuous multilinear maps is (closed range).
 * `differentiableAt_pullback`, `fderiv_pullback_apply_apply`: differentiability of `φ^* ω`
@@ -78,25 +81,10 @@ theorem sum_symm_vanish {n : ℕ} (ω₀ : E' [⋀^Fin n]→L[𝕜] F) (L : E �
     ∑ i : Fin (n + 1), (-1 : ℤ) ^ (i : ℕ) •
       ∑ j : Fin n, ω₀ (Function.update (fun k ↦ L (i.removeNth v k)) j
         (B (v i) (i.removeNth v j))) = 0 := by
-  cases n with
-  | zero => simp
-  | succ m =>
-    set f : E →L[𝕜] E →L[𝕜] E [⋀^Fin m]→L[𝕜] F :=
-      ContinuousLinearMap.compL 𝕜 E E' (E [⋀^Fin m]→L[𝕜] F)
-        ((compContinuousLinearMapCLM L) ∘L ω₀.curryLeft) ∘L B with hf
-    have hfs : ∀ a b, f a b = f b a := by intro a b; simp [hf, hB a b]
-    have h0 := alternatizeUncurryFin_alternatizeUncurryFinCLM_comp_of_symmetric hfs
-    have h1 := congrArg (fun g ↦ g v) h0
-    simp only [ContinuousAlternatingMap.coe_zero, Pi.zero_apply] at h1
-    rw [← h1, alternatizeUncurryFin_apply]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    congr 1
-    simp only [ContinuousLinearMap.comp_apply, alternatizeUncurryFinCLM_apply,
-      alternatizeUncurryFin_apply]
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    rw [← Fin.insertNth_removeNth, map_insertNth]
-    simp [hf, Fin.removeNth]
-    rfl
+  -- The identity is algebraic (`QOU.Core.AlternationSymmetricVanish`); it is applied to the
+  -- underlying alternating and linear maps, which have the same evaluations.
+  exact QOU.Core.AlternationSymmetricVanish.sum_symm_vanish ω₀.toAlternatingMap L.toLinearMap
+    (ContinuousLinearMap.coeLM 𝕜 ∘ₗ B.toLinearMap) hB v
 
 private theorem toCML_sub {ι : Type*} [Fintype ι] (f g : E [⋀^ι]→L[𝕜] F) :
     (f - g).toContinuousMultilinearMap = f.toContinuousMultilinearMap - g.toContinuousMultilinearMap :=
@@ -452,11 +440,11 @@ theorem IsSmoothForm.extDeriv {r s m : WithTop ℕ∞} [IsManifold I r M]
 /-! ### Linearity -/
 
 omit [I.Boundaryless] in
-noncomputable instance : AddCommGroup (ManifoldForm I M F k) :=
+instance : AddCommGroup (ManifoldForm I M F k) :=
   inferInstanceAs (AddCommGroup (∀ x : M, TangentSpace I x [⋀^Fin k]→L[𝕜] F))
 
 omit [I.Boundaryless] in
-noncomputable instance : Module 𝕜 (ManifoldForm I M F k) :=
+instance : Module 𝕜 (ManifoldForm I M F k) :=
   inferInstanceAs (Module 𝕜 (∀ x : M, TangentSpace I x [⋀^Fin k]→L[𝕜] F))
 
 omit [I.Boundaryless] in

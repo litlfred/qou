@@ -89,6 +89,9 @@ the canonical LP with no parameter tuning; the negative finding is honest
 exposure.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
@@ -275,7 +278,7 @@ def main() -> int:
     print()
     print("  ──── β-decay Q_β prediction via LP-dual E_0 (cone mode, x ≥ 0) ────")
     delta_net = float(nets["delta_net"])
-    codata = 0.78233341
+    codata = _NI.Q_BETA_MEV_AME
     for name, r in results["cone"].items():
         if not r.get("feasible"):
             continue
@@ -321,7 +324,7 @@ def main() -> int:
             "results_per_target_cone": results["cone"],
             "convention_A_E0_MeV": float(M_E_MEV) / 1.10998 / (1.10998 - 1),
             "convention_A_Q_beta_MeV_single_wrap": 0.7836458,
-            "codata_Q_beta_MeV": 0.78233341,
+            "codata_Q_beta_MeV": _NI.Q_BETA_MEV_AME,
             "negative_finding": (
                 "Signed-cone LP (per prop's x_i ≥ -M): y_0^* = 0, "
                 "primal slides to 0 — LP unbounded below in cost. "

@@ -52,7 +52,7 @@ open Finset
 variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- `ℏ_q = 1 − q⁻¹`. -/
-noncomputable def hbarQ (q : F) : F := QOU.Core.QStep.stepBwd (Ring.inverse q)
+noncomputable def hbarQ (q : F) : F := QStep.stepBwd (Ring.inverse q)
 /-- The q-integer `[k]_u = Σ_{i<k} uⁱ` (same as `LevelWeightOrder.qInt`). -/
 def qIntGeo (u : F) (k : ℕ) : F := ∑ i ∈ range k, u ^ i
 
@@ -171,7 +171,7 @@ theorem hbar_pos {q : F} (hq : 1 < q) (hu : IsUnit q) : 0 < hbarQ q := by
   have hi := inverse_pos (lt_trans one_pos hq) hu
   have e : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hu
   have : Ring.inverse q < 1 := by nlinarith
-  unfold hbarQ QOU.Core.QStep.stepBwd
+  unfold hbarQ QStep.stepBwd
   linarith
 
 /-- **Upper bound.** For `q > 1` and mode `k ≥ 1`: `ℏ_q^(2n) · ρ_{n,k}(q) ≤ 1`

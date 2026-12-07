@@ -1,0 +1,47 @@
+{
+  "$schema": "folio-tabular-records/v1",
+  "@id": "library/pdg-2024/tabular",
+  "format": "sqlite",
+  "source": {
+    "file": "pdg.sqlite (not committed; identified by sha256)",
+    "sha256": "a925777fd0066bce4a90752959c07a87d3834a8d68f39a53ba8cd38d22fd532e",
+    "bytes": 7593984,
+    "edition": "2024",
+    "publisher": "Particle Data Group (PDG)",
+    "primaryUrl": "https://pdg.lbl.gov/2024/api/index.html",
+    "obtainedFrom": "PyPI package pdg==0.1.4 (https://pypi.org/project/pdg/0.1.4/), file pdg/pdg.sqlite, the PDG's own 2024 database release (data_release_timestamp 2025-04-14 13:53:03 PDT). pdg.lbl.gov itself is refused by this session's network policy.",
+    "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)",
+    "dataRelease": "2025-04-14 13:53:03 PDT",
+    "selection": "pdgdata rows with in_summary_table = 1 and data_type in (M, G, T); values read from display_value_text, never from the REAL columns",
+    "mtime": null,
+    "mimetype_sniffed": null,
+    "mimetype_source": "unrecognised"
+  },
+  "sheets": [
+    {
+      "name": "PDG 2024 summary-table masses, widths and lifetimes",
+      "headers": [
+        "Quantity",
+        "PDG id",
+        "Value",
+        "Uncertainty",
+        "Unit"
+      ],
+      "rows": 936,
+      "columns": 5,
+      "shape_source": "counted"
+    }
+  ],
+  "n_sheets": 1,
+  "header_vocabulary": [
+    "Quantity",
+    "PDG id",
+    "Value",
+    "Uncertainty",
+    "Unit"
+  ],
+  "narrative": {
+    "text": null,
+    "state": "not-authored"
+  }
+}

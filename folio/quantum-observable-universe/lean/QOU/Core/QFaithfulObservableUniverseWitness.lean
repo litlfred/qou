@@ -1407,10 +1407,9 @@ abbrev mkBasisObj (u : Rˣ) {ι : Type} [Fintype ι] [DecidableEq ι] (wt : ι �
     have hlin : (∑ g ∈ Finset.univ.image wt,
         fh (X := ff (ι → R)) (Y := ff (ι → R)) (basisProjL wt g)) =
         fh (∑ g ∈ Finset.univ.image wt, basisProjL (R := R) wt g) := by
-      classical
-      induction (Finset.univ.image wt) using Finset.induction_on with
+      induction (Finset.univ.image wt) using Finset.cons_induction with
       | empty => rfl
-      | insert a s ha ih => rw [Finset.sum_insert ha, ih, fh_add, Finset.sum_insert ha]
+      | cons a s ha ih => rw [Finset.sum_cons, ih, fh_add, Finset.sum_cons]
     rw [hlin, FreeFin.id_eq]
     apply fh_inj; apply LinearMap.ext; intro (f : ι → R); ext i
     simp only [LinearMap.sum_apply, basisProjL_apply, Finset.sum_apply, LinearMap.id_apply]

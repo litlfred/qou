@@ -135,6 +135,64 @@ _DPS_DEFAULT = 70
 
 try:
     import mpmath as _mp
+    from flint import ctx as _flint_ctx
+
+    from . import exact as _E
+
+    # ── EXACT CORE (2026-12-04, milestone qou-sdx0, all-compute strangler) ──
+    # Every `*_at` below is either an element of Q(q) evaluated by exact
+    # rational arithmetic (an `mpf` argument is a binary rational, read
+    # without loss) or a closed-form cut: an Arb ball with a PROVED radius
+    # (q₀, the two-term comparison pins, the muon closed form, Vol(4₁)).
+    # No `mp.dps` assignment, no uncertified root finder: the old Newton
+    # solves (`findroot`, and a 14-step finite-difference Newton) are gone.
+    # Only the final rounding to the caller's digits is inexact.  Digits
+    # agree with the previous mpmath solves (tests/test_exact_core.py).
+
+    def _out(dps: int) -> int:
+        """Digits of a returned value: the caller's ambient precision or
+        the requested ``dps``, whichever is larger (the old contract)."""
+        return max(_mp.mp.dps, dps)
+
+    def _rf_tables():
+        q = _E.q_poly()
+        q2 = q * q
+        v3 = -(q2 ** 6) + 3 * q2 ** 5 - 3 * q2 ** 4 + 5 * q2 ** 3 - 3 * q2 ** 2 + 3 * q2 - 1
+        return {
+            # Lean NucleonWeightSpaceTwoTerm.trace_borromeanV3A
+            "tr_v3": v3 / q2 ** 3,
+            # Lean trace_e21p_borromeanV3
+            "tr_e21": -(q2 ** 2 - q2 + 1) * (q2 ** 4 - 2 * q2 ** 3 - 2 * q2 + 1) / q2 ** 3,
+            "tr_conn_p": -2 * (q2 - 1) ** 4 * (q2 ** 2 + q2 + 1) / (27 * q2 ** 3),
+            "tr_conn_n": (q2 - 1) ** 4 * (2 * q2 ** 2 - q2 + 2) / (27 * q2 ** 3),
+            "tr_conn_diff": (q2 - 1) ** 4 * (4 * q2 ** 2 + q2 + 4) / (27 * q2 ** 3),
+            "qtr_v3_diff": -(q2 - 1) * v3 / (q2 ** 2 * (q2 + 1) ** 3),
+            "qtr_conn_p": -2 * (q2 - 1) ** 4 * (q2 ** 2 + q2 + 1) / (9 * q2 * (q2 + 1) ** 3),
+            "qtr_conn_n": (q2 - 1) ** 4 * (2 * q2 ** 2 - q2 + 2) / (9 * q2 ** 2 * (q2 + 1) ** 3),
+            "qtr_conn_diff": (q2 - 1) ** 4 * (q2 + 2) * (2 * q2 ** 2 + 1) / (9 * q2 ** 2 * (q2 + 1) ** 3),
+        }
+
+    _RF = _rf_tables()
+    _RF_QINT_CACHE: dict = {}
+
+    def _RF_QINT(n: int):
+        """[n]_q = (q^n − q^-n)/(q − q^-1) as an element of Q(q) (reduced,
+        so the removable point q = 1 is handled by the caller)."""
+        f = _RF_QINT_CACHE.get(("s", n))
+        if f is None:
+            q = _E.q_poly()
+            f = (q ** n - q ** (-n)) / (q - q ** (-1))
+            _RF_QINT_CACHE[("s", n)] = f
+        return f
+
+    def _RF_QINT_CLASSICAL(n: int):
+        """1 + q + … + q^(n−1) ∈ Z[q]."""
+        f = _RF_QINT_CACHE.get(("c", n))
+        if f is None:
+            q = _E.q_poly()
+            f = sum((q ** i for i in range(n)), _E.RationalFunction(0))
+            _RF_QINT_CACHE[("c", n)] = f
+        return f
 
     def vol_4_1_at(dps: int = _DPS_DEFAULT) -> Mpf:
         """Hyperbolic volume of the figure-eight knot, computed at
@@ -151,30 +209,14 @@ try:
         Mpf
             ``Vol(4_1)`` rounded to the caller's working precision.
         """
-        prev = _mp.mp.dps
-        try:
-            _mp.mp.dps = max(prev, dps + 10)  # +10 guard digits
-            vol = 2 * _mp.clsin(2, _mp.pi / 3)
-            return +vol  # round to current dps
-        finally:
-            _mp.mp.dps = prev
+        return _E.ball_to_mpf(_E._certified(lambda: _E.vol_4_1_ball(_flint_ctx.prec), dps), _out(dps))
 
     def q_muon_at(dps: int = _DPS_DEFAULT) -> Mpf:
         """CROSS-CHECK: q from the muon-anchor closed form
         q = 1/(1 − √(Vol(4_1)/(m_μ/m_e))). This was the pin until
         2026-05-28; now superseded by q_at() (m_p anchor). Differs from
         q_at() by ~11.5 ppb — that gap is the μ-p tension (9.5σ)."""
-        prev = _mp.mp.dps
-        try:
-            _mp.mp.dps = max(prev, dps + 10)
-            vol = vol_4_1_at(dps + 10)
-            r = _mp.mpf(MASS_RATIO_MU_E_STR)
-            hbar = _mp.sqrt(vol / r)
-            q = _mp.mpf(1) / (_mp.mpf(1) - hbar)
-            _mp.mp.dps = max(prev, dps)
-            return +q
-        finally:
-            _mp.mp.dps = prev
+        return _E.ball_to_mpf(_E._certified(lambda: _E.q_muon_ball(_flint_ctx.prec), dps), _out(dps))
 
     def q_at(dps: int = _DPS_DEFAULT) -> Mpf:
         """Return q at requested mpmath precision, pinned from m_p/m_e
@@ -211,29 +253,7 @@ try:
         q_str : the same value as a fixed-width decimal string.
         q_muon_at : the muon-anchored solve.
         """
-        prev = _mp.mp.dps
-        try:
-            _mp.mp.dps = max(prev, dps + 15)
-            vol = vol_4_1_at(dps + 15)
-            mp_me = _mp.mpf(MASS_RATIO_P_E_STR)
-
-            def _resid(q):
-                h = q - 1 / q
-                hbar_sq = (1 - 1 / q) ** 2
-                trM = _mp.fabs((4 + h**2 - 3 * h**4 - h**6) / (h**2 + 4))
-                qf3 = (q**2 + 1 + q**(-2)) * (q + q**(-1))
-                w = 2 * vol / hbar_sq * (trM * qf3 / q**3) - 12  # FITTED INPUT: the offset 12 (owner ruling 2026-12-04, bean qou-694w)
-                if _SHADOW_DERIVED_WE:
-                    w = w / (3 + 4 * q**2 * (q**2 - 1) / ((q**4 + 1) * (q**2 + 1)))
-                return w - mp_me
-
-            # reference-literal-intentional: Newton starting guess for findroot, not a q0 value;
-            # the root is the proton-pinned q0 whatever seed lands in its basin.
-            q = _mp.findroot(_resid, _mp.mpf("1.0633633" if _SHADOW_DERIVED_WE else "1.10997858"))
-            _mp.mp.dps = max(prev, dps)
-            return +q
-        finally:
-            _mp.mp.dps = prev
+        return _E.ball_to_mpf(_E._certified(lambda: _E.q0_ball(_flint_ctx.prec), dps), _out(dps))
 
     # ── TWO-TERM proton pin: a NAMED COMPARISON, never the default ──
     #
@@ -278,21 +298,7 @@ try:
         The owner reverted the default to q_at() on 2026-11-20 (α_em⁻¹ form B
         at 495σ at this pin; PRs #8562/#8565). Use only in labelled
         one-term-vs-two-term comparisons."""
-        prev = _mp.mp.dps
-        try:
-            _mp.mp.dps = max(prev, dps + 15)
-            vol = vol_4_1_at(dps + 15)
-            mp_me = _mp.mpf(MASS_RATIO_P_E_STR)
-            q = _mp.findroot(
-                lambda x: _proton_identity_residual(x, vol, mp_me, True),
-                # reference-literal-intentional: Newton starting guess, not a q0 value;
-                # the root is the proton-pinned q0 whatever seed lands in its basin.
-                _mp.mpf("1.10997859"),
-            )
-            _mp.mp.dps = max(prev, dps)
-            return +q
-        finally:
-            _mp.mp.dps = prev
+        return _E.ball_to_mpf(_E._certified(lambda: _E.q0_two_term_ball(_flint_ctx.prec), dps), _out(dps))
 
     def check_proton_pin_self_consistency(dps: int = _DPS_DEFAULT) -> dict:
         """Self-consistency of both derived proton pins: the one-term identity
@@ -427,14 +433,8 @@ try:
         thing when read back later; use `q_muon_at()` when you want the pin
         implied by today's inputs. Bean qou-5op4.
         """
-        prev = _mp.mp.dps
-        try:
-            _mp.mp.dps = max(prev, dps + 10)
-            q = _mp.mpf(Q_MUON_50_DIGIT_STR)
-            _mp.mp.dps = max(prev, dps)
-            return +q
-        finally:
-            _mp.mp.dps = prev
+        with _mp.workdps(_out(dps)):
+            return _mp.mpf(Q_MUON_50_DIGIT_STR)
 
     HAS_MPMATH = True
 
@@ -489,18 +489,10 @@ try:
         --------
         q_int_classical_at : the unbalanced ``(q^n - 1)/(q - 1)``.
         """
-        prev = _mp.mp.dps
-        try:
-            _mp.mp.dps = max(prev, dps + 10)
-            qq = q_at(dps + 10) if q is None else _mp.mpf(q)
-            if qq == 1:
-                _mp.mp.dps = max(prev, dps)
-                return +_mp.mpf(n)
-            val = (qq ** n - qq ** (-n)) / (qq - 1 / qq)
-            _mp.mp.dps = max(prev, dps)
-            return +val
-        finally:
-            _mp.mp.dps = prev
+        if q is not None and _E.to_fraction(q) == 1:
+            with _mp.workdps(_out(dps)):
+                return _mp.mpf(n)
+        return _E.eval_exact(_RF_QINT(n), q, _out(dps))
 
     def q_int_classical_at(n: int, q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """CLASSICAL (Gaussian) quantum integer, q-parametric.
@@ -511,15 +503,7 @@ try:
         q including q = 1, where it is n. This is NOT the symmetric
         bracket — see the block comment above before choosing.
         """
-        prev = _mp.mp.dps
-        try:
-            _mp.mp.dps = max(prev, dps + 10)
-            qq = q_at(dps + 10) if q is None else _mp.mpf(q)
-            val = _mp.fsum(qq ** i for i in range(n))
-            _mp.mp.dps = max(prev, dps)
-            return +val
-        finally:
-            _mp.mp.dps = prev
+        return _E.eval_exact(_RF_QINT_CLASSICAL(n), q, _out(dps))
 
     # ── Borromean V³ = (σ₁σ₂⁻¹)³ 3-strand weight-space traces & two-term pin ──
     # Backed by sorry-free Lean 4 theorems in
@@ -533,17 +517,7 @@ try:
         (and `trace_borromeanV3B`):
             tr(V³) = (-q¹² + 3q¹⁰ - 3q⁸ + 5q⁶ - 3q⁴ + 3q² - 1) / q⁶.
         """
-        prev = _mp.mp.dps
-        try:
-            _mp.mp.dps = max(prev, dps + 15)
-            qq = q_at(dps + 15) if q is None else _mp.mpf(q)
-            q2 = qq ** 2
-            num = -(q2 ** 6) + 3 * (q2 ** 5) - 3 * (q2 ** 4) + 5 * (q2 ** 3) - 3 * (q2 ** 2) + 3 * q2 - 1
-            val = num / (q2 ** 3)
-            _mp.mp.dps = max(prev, dps)
-            return +val
-        finally:
-            _mp.mp.dps = prev
+        return _E.eval_exact(_RF['tr_v3'], q, _out(dps))
 
     def tr_e21_borromean_v3_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """2D mixed-symmetry (2,1)-projected trace tr(e_{(2,1)} V³) = tr(V³) - 1.
@@ -552,16 +526,7 @@ try:
         (and `trace_e21n_borromeanV3`):
             tr(e_{(2,1)} V³) = -(q⁴ - q² + 1)(q⁸ - 2q⁶ - 2q² + 1) / q⁶.
         """
-        prev = _mp.mp.dps
-        try:
-            _mp.mp.dps = max(prev, dps + 15)
-            qq = q_at(dps + 15) if q is None else _mp.mpf(q)
-            q2 = qq ** 2
-            val = -(q2 ** 2 - q2 + 1) * (q2 ** 4 - 2 * (q2 ** 3) - 2 * q2 + 1) / (q2 ** 3)
-            _mp.mp.dps = max(prev, dps)
-            return +val
-        finally:
-            _mp.mp.dps = prev
+        return _E.eval_exact(_RF['tr_e21'], q, _out(dps))
 
     def tr_conn_borromean_p_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """DEPRECATED unweighted (1/3) connected Borromean charge trace on W_p.
@@ -584,16 +549,7 @@ try:
             DeprecationWarning,
             stacklevel=2,
         )
-        prev = _mp.mp.dps
-        try:
-            _mp.mp.dps = max(prev, dps + 15)
-            qq = q_at(dps + 15) if q is None else _mp.mpf(q)
-            q2 = qq ** 2
-            val = -2 * ((q2 - 1) ** 4) * (q2 ** 2 + q2 + 1) / (27 * (q2 ** 3))
-            _mp.mp.dps = max(prev, dps)
-            return +val
-        finally:
-            _mp.mp.dps = prev
+        return _E.eval_exact(_RF['tr_conn_p'], q, _out(dps))
 
     def tr_conn_borromean_n_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """DEPRECATED unweighted (1/3) connected Borromean charge trace on W_n.
@@ -616,16 +572,7 @@ try:
             DeprecationWarning,
             stacklevel=2,
         )
-        prev = _mp.mp.dps
-        try:
-            _mp.mp.dps = max(prev, dps + 15)
-            qq = q_at(dps + 15) if q is None else _mp.mpf(q)
-            q2 = qq ** 2
-            val = ((q2 - 1) ** 4) * (2 * (q2 ** 2) - q2 + 2) / (27 * (q2 ** 3))
-            _mp.mp.dps = max(prev, dps)
-            return +val
-        finally:
-            _mp.mp.dps = prev
+        return _E.eval_exact(_RF['tr_conn_n'], q, _out(dps))
 
     def tr_conn_borromean_diff_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """DEPRECATED unweighted (1/3) connected Borromean charge trace difference (n − p).
@@ -646,16 +593,7 @@ try:
             DeprecationWarning,
             stacklevel=2,
         )
-        prev = _mp.mp.dps
-        try:
-            _mp.mp.dps = max(prev, dps + 15)
-            qq = q_at(dps + 15) if q is None else _mp.mpf(q)
-            q2 = qq ** 2
-            val = ((q2 - 1) ** 4) * (4 * (q2 ** 2) + q2 + 4) / (27 * (q2 ** 3))
-            _mp.mp.dps = max(prev, dps)
-            return +val
-        finally:
-            _mp.mp.dps = prev
+        return _E.eval_exact(_RF['tr_conn_diff'], q, _out(dps))
 
     def qtrace_borromean_v3_diff_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """Canonical U_q(sl₂) pivotal quantum-trace difference (W_n minus W_p) on pure V³:
@@ -666,20 +604,7 @@ try:
         tr_{W_p}(V³)), the pivotal K^{⊗3}/[2]_q³ weight distinguishes W_n (q⁻¹)
         from W_p (q), giving -0.07698053... at q₀.
         """
-        prev = _mp.mp.dps
-        try:
-            _mp.mp.dps = max(prev, dps + 15)
-            qq = q_at(dps + 15) if q is None else _mp.mpf(q)
-            q2 = qq ** 2
-            num_v3 = (
-                -(q2 ** 6) + 3 * (q2 ** 5) - 3 * (q2 ** 4)
-                + 5 * (q2 ** 3) - 3 * (q2 ** 2) + 3 * q2 - 1
-            )
-            val = -(q2 - 1) * num_v3 / ((q2 ** 2) * ((q2 + 1) ** 3))
-            _mp.mp.dps = max(prev, dps)
-            return +val
-        finally:
-            _mp.mp.dps = prev
+        return _E.eval_exact(_RF['qtr_v3_diff'], q, _out(dps))
 
     def qtrace_conn_borromean_p_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """Canonical Convention-D quantum-trace connected Borromean charge trace on W_p:
@@ -688,16 +613,7 @@ try:
 
         Lean 4: `QOU.BraidsAndKnots.NucleonWeightSpaceQTrace` (`Kp = q`, `[2]_q³ = (q + q⁻¹)³`).
         """
-        prev = _mp.mp.dps
-        try:
-            _mp.mp.dps = max(prev, dps + 15)
-            qq = q_at(dps + 15) if q is None else _mp.mpf(q)
-            q2 = qq ** 2
-            val = -2 * ((q2 - 1) ** 4) * (q2 ** 2 + q2 + 1) / (9 * q2 * ((q2 + 1) ** 3))
-            _mp.mp.dps = max(prev, dps)
-            return +val
-        finally:
-            _mp.mp.dps = prev
+        return _E.eval_exact(_RF['qtr_conn_p'], q, _out(dps))
 
     def qtrace_conn_borromean_n_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """Canonical Convention-D quantum-trace connected Borromean charge trace on W_n:
@@ -706,16 +622,7 @@ try:
 
         Lean 4: `QOU.BraidsAndKnots.NucleonWeightSpaceQTrace` (`Kn = q⁻¹`, `[2]_q³ = (q + q⁻¹)³`).
         """
-        prev = _mp.mp.dps
-        try:
-            _mp.mp.dps = max(prev, dps + 15)
-            qq = q_at(dps + 15) if q is None else _mp.mpf(q)
-            q2 = qq ** 2
-            val = ((q2 - 1) ** 4) * (2 * (q2 ** 2) - q2 + 2) / (9 * (q2 ** 2) * ((q2 + 1) ** 3))
-            _mp.mp.dps = max(prev, dps)
-            return +val
-        finally:
-            _mp.mp.dps = prev
+        return _E.eval_exact(_RF['qtr_conn_n'], q, _out(dps))
 
     def qtrace_conn_borromean_diff_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """Canonical Convention-D quantum-trace connected Borromean difference (W_n minus W_p):
@@ -725,19 +632,7 @@ try:
         Lean 4: `QOU.BraidsAndKnots.NucleonWeightSpaceQTrace.deltaT_adjacent_connected_eq`.
         Evaluates to +2.489702e-4 at q₀ (versus +6.491089e-4 unweighted, a 2.607175x factor).
         """
-        prev = _mp.mp.dps
-        try:
-            _mp.mp.dps = max(prev, dps + 15)
-            qq = q_at(dps + 15) if q is None else _mp.mpf(q)
-            q2 = qq ** 2
-            val = (
-                ((q2 - 1) ** 4) * (q2 + 2) * (2 * (q2 ** 2) + 1)
-                / (9 * (q2 ** 2) * ((q2 + 1) ** 3))
-            )
-            _mp.mp.dps = max(prev, dps)
-            return +val
-        finally:
-            _mp.mp.dps = prev
+        return _E.eval_exact(_RF['qtr_conn_diff'], q, _out(dps))
 
     def q_two_term_borromean_at(dps: int = _DPS_DEFAULT, weighting: str = "derived",
                                 insertion: Optional[str] = None) -> Mpf:
@@ -767,50 +662,28 @@ try:
             raise ValueError("the all-pairs insertion is defined with the derived weighting only")
         if weighting not in ("derived", "plain", "Kp"):
             raise ValueError(f"unknown weighting {weighting!r} (use 'derived', 'plain', 'Kp')")
-        prev = _mp.mp.dps
-        try:
-            work_dps = max(prev, dps + 25)
-            _mp.mp.dps = work_dps
-            vol = vol_4_1_at(work_dps)
-            mp_me = _mp.mpf(MASS_RATIO_P_E_STR)
-
-            def _f(qq):
-                h = qq - 1 / qq
-                hbar_sq = (1 - 1 / qq) ** 2
-                trM = _mp.fabs((4 + h ** 2 - 3 * h ** 4 - h ** 6) / (h ** 2 + 4))
-                qf3 = (qq ** 2 + 1 + qq ** (-2)) * (qq + qq ** (-1))
-                qcd_term = 2 * vol / hbar_sq * (trM * qf3 / (qq ** 3)) - 12  # FITTED INPUT: the offset 12 (owner ruling 2026-12-04, bean qou-694w)
-                q2 = qq ** 2
-                tr_conn_p_abs = 2 * ((q2 - 1) ** 4) * (q2 ** 2 + q2 + 1) / (27 * (q2 ** 3))
-                if insertion == "all_pairs":
-                    w = _mp.mpf(0)
-                elif weighting == "derived":
-                    w = 3 * q2 ** 2 / (q2 + 1) ** 3
-                elif weighting == "Kp":
-                    w = qq
-                else:
-                    w = _mp.mpf(1)
-                tot = qcd_term + w * tr_conn_p_abs
-                if _SHADOW_DERIVED_WE:
-                    tot = tot / (3 + 4 * q2 * (q2 - 1) / ((q2 ** 2 + 1) * (q2 + 1)))
-                return tot - mp_me
-
-            q = q_at(work_dps)
-            eps = _mp.mpf(10) ** (-(work_dps // 2))
-            for _ in range(14):
-                fq = _f(q)
-                dfq = (_f(q + eps) - _f(q - eps)) / (2 * eps)
-                if dfq == 0:
-                    break
-                q = q - fq / dfq
-            _mp.mp.dps = max(prev, dps)
-            return +q
-        finally:
-            _mp.mp.dps = prev
-
+        if insertion == "all_pairs":
+            return q_at(dps)  # w = 0: the identity IS the one-term pin
+        key = {"derived": "adjacent-derived", "Kp": "adjacent-Kp", "plain": "adjacent-plain"}[weighting]
+        return _E.ball_to_mpf(_E._certified(lambda: _E.residual_ball(key, _flint_ctx.prec), dps), _out(dps))
 
 except ImportError:
+    # Reached when mpmath OR python-flint is missing (`from flint import ctx`
+    # above is inside the try; python-flint is a declared dependency, see
+    # pyproject.toml). The names below are re-exported unconditionally by
+    # constants.py, so they must exist here, as None: the guarded consumer
+    # (`if HAS_MPMATH:` in __init__.py) never reads them, and an unguarded
+    # reader gets a visible None rather than an ImportError at import time.
     HAS_MPMATH = False
+    Q_MP = VOL_4_1_MP = Q_INV_MP = HBAR_Q_MP = HBAR_Q_SQ_MP = None
+    HA_MP = E_CROSS_MP = S_SKEIN_MP = TWO_Q_MP = TANH_LN_Q_MP = LN_Q_MP = None
+    Q_PROTON_TWO_TERM_50_DIGIT_STR = None
+
+    def q_muon_at(dps: int = _DPS_DEFAULT) -> Mpf:
+        raise RuntimeError("q_muon_at requires mpmath and python-flint; install them with `pip install mpmath python-flint`")
+
+    def _proton_identity_residual(q, vol, mp_me, two_term: bool):
+        raise RuntimeError("_proton_identity_residual requires mpmath and python-flint")
 
     def vol_4_1_at(dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError("vol_4_1_at requires mpmath; install it with `pip install mpmath`")

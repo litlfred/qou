@@ -30,7 +30,8 @@ import Mathlib.Tactic.LinearCombination
 
 namespace QOU.MassTheory.QBesselHeatTraceSingleMode
 
-open QOU.QBeta
+open _root_.QBesselContiguityRecurrence
+open _root_.QBesselContiguityRecurrence
 
 variable {K : Type*} [CommRing K]
 

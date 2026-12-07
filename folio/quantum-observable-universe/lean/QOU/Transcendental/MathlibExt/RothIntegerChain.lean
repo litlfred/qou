@@ -24,7 +24,7 @@ choose the parameters — selecting `q_1` large, then `q_2, …, q_m` from an in
 approximations is what turns a contradiction into "finitely many solutions", and that is the one
 remaining piece of Roth's theorem that is not bookkeeping.
 -/
-import MathlibExt.RothAuxiliaryInt
+import QOU.Transcendental.MathlibExt.RothAuxiliaryInt
 import QOU.Transcendental.MathlibExt.RothContradiction
 
 /-!

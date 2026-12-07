@@ -49,7 +49,7 @@ At the aether parameter $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps) and C
 
 ## Identity of the residual
 
-The aether $\mathfrak{Q}_\beta$ ansatz predicts $\mathfrak{Q}_\beta(q_0) = 0.78174\ldots\;\mathrm{MeV}$ against the empirical $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta} = 0.78233341\ldots\;\mathrm{MeV}$—a $760$ ppm residual. The $\widetilde{\Delta S}$ relative error of $1\,015$ ppm is the same residual, dominated by:
+The aether $\mathfrak{Q}_\beta$ ansatz predicts $\mathfrak{Q}_\beta(q_0) = 0.78174\ldots\;\mathrm{MeV}$ against the empirical $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta} = 0.78233356\ldots\;\mathrm{MeV}$—a $760$ ppm residual. The $\widetilde{\Delta S}$ relative error of $1\,015$ ppm is the same residual, dominated by:
 
 1. the symmetric $(\mathfrak{Q}_\beta+m_e)/m_e$ numerator;
 2. the common-scale conjecture $\mathfrak{m}_{\mathcal{B}_3}^{(\mathfrak{p})} - \mathfrak{m}_{\mathcal{B}_3}^{(\mathfrak{n})} = 0$.

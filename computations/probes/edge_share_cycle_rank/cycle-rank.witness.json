@@ -1,0 +1,56 @@
+{
+ "P1_b1_lt_nt": {
+  "n": 2540,
+  "holds": 2540
+ },
+ "T|all": {
+  "n": 2542,
+  "mean_abs_pct": "3.917",
+  "weighted_abs_pct": "3.903",
+  "median_signed_pct": "2.766"
+ },
+ "T|light A<=20": {
+  "n": 95,
+  "mean_abs_pct": "14.31",
+  "weighted_abs_pct": "11.14",
+  "median_signed_pct": "3.039"
+ },
+ "T|medium 20<A<60": {
+  "n": 325,
+  "mean_abs_pct": "4.588",
+  "weighted_abs_pct": "4.054",
+  "median_signed_pct": "-1.718"
+ },
+ "T|heavy A>=60": {
+  "n": 2122,
+  "mean_abs_pct": "3.349",
+  "weighted_abs_pct": "3.875",
+  "median_signed_pct": "3.201"
+ },
+ "C|all": {
+  "n": 2542,
+  "mean_abs_pct": "15.35",
+  "weighted_abs_pct": "16.96",
+  "median_signed_pct": "15.35"
+ },
+ "C|light A<=20": {
+  "n": 95,
+  "mean_abs_pct": "18.02",
+  "weighted_abs_pct": "14.84",
+  "median_signed_pct": "9.526"
+ },
+ "C|medium 20<A<60": {
+  "n": 325,
+  "mean_abs_pct": "8.466",
+  "weighted_abs_pct": "7.782",
+  "median_signed_pct": "7.105"
+ },
+ "C|heavy A>=60": {
+  "n": 2122,
+  "mean_abs_pct": "16.28",
+  "weighted_abs_pct": "17.35",
+  "median_signed_pct": "16.24"
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -22,7 +22,7 @@ turns these pointwise relations into relations between constants; going once aro
 -/
 namespace QOU.KZ.KZHexagon
 open Set Filter Topology QOU.KZ.FuchsianFormal QOU.KZ.KZComplex QOU.KZ.KZHalfMonodromy
-  QOU.Mass.KZHolonomy
+  _root_.KZHolonomy
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
 
 /-- `v ↦ (h ↦ h • v)`, as a real-linear map into real-linear maps. -/

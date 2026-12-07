@@ -38,6 +38,7 @@ for _p in (
         sys.path.insert(0, str(_p))
 
 from mpmath import mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
@@ -156,7 +157,7 @@ def _mat_frobenius_sq(m: list[list[mp.mpf]]) -> mp.mpf:
 
 def run_probe() -> dict[str, object]:
     set_compute_dps(WORK_DPS + 10)
-    mp.dps = WORK_DPS + 10
+    set_compute_dps(WORK_DPS + 10)
 
     q0 = q_at(WORK_DPS + 10)
     qinv = mp.mpf(1) / q0
@@ -439,7 +440,7 @@ def run_probe() -> dict[str, object]:
     _dps_keep = mp.dps  # coulomb_energy sets the global precision on import; restore it
     from coulomb_energy import mirror_displacement_mev
     delta_e_coul_production_mev = mp.mpf(str(mirror_displacement_mev(2, 1, 3)))  # cell c = 1 (main)
-    mp.dps = _dps_keep
+    set_compute_dps(_dps_keep)
     # Cell coefficient c = q0^2 (owner tap 2026-12-04 16:06Z, PR #11344, not yet merged):
     # R = c * lambdabar_pi * A^(1/3), so E_C scales as 1/c. Computed here from the c = 1 value until
     # #11344 lands and mirror_displacement_mev takes cell="q0sq".

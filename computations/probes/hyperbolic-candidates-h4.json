@@ -1,0 +1,22 @@
+{
+ "calibration_restriction_error": 8.881784197001252e-16,
+ "h3_cal_pass": [
+  3,
+  6
+ ],
+ "stats": {
+  "A": [
+   6660,
+   180,
+   0
+  ],
+  "B": [
+   466916,
+   466916,
+   0
+  ]
+ },
+ "trivial": 0,
+ "nonhyperbolic_survivors": 0,
+ "knots": []
+}

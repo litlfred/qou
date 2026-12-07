@@ -269,8 +269,10 @@ def bloch_wigner(z: mp.mpc) -> mp.mpf:
 
 def measure_five_knot_staged_cuts(vol_41: mp.mpf) -> dict[str, object]:
     mp.mp.dps = WORK_DPS
-    roots_52 = mp.polyroots([1, -2, 3, -1])
-    z52 = [r for r in roots_52 if mp.im(r) > 0][0]
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    z52 = all_roots_mp([1, -2, 3, -1])[1]  # the root with Im > 0
     vol_52 = 3 * abs(bloch_wigner(z52))
     catalan_g = mp.catalan
     vol_whitehead = 4 * catalan_g

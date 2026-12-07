@@ -1,0 +1,169 @@
+{
+ "schema": "qou-probe-witness",
+ "producer": "coulomb_graph_hartree_probe.py",
+ "issue": 10973,
+ "q0": "1.1099785827513808075916690956107688798744991218736",
+ "dps": 30,
+ "data": {
+  "absolute_rows": [
+   {
+    "pair": "3H/3He",
+    "A": 3,
+    "cmp_MeV": "0.76375488",
+    "R_Q_bond": "0.316227766017",
+    "H1[lambda_bar_pi]_err_pct": "27.4402",
+    "H2[lambda_bar_pi]_err_pct": "-9.24312",
+    "H1[q0^2 lambda_bar_pi]_err_pct": "3.43733",
+    "H2[q0^2 lambda_bar_pi]_err_pct": "-26.3368"
+   },
+   {
+    "pair": "14C/14N(T=1)",
+    "A": 14,
+    "cmp_MeV": "2.938668546",
+    "R_Q_bond": "0.409135099523",
+    "H1[lambda_bar_pi]_err_pct": "50.0216",
+    "H2[lambda_bar_pi]_err_pct": "58.796",
+    "H1[q0^2 lambda_bar_pi]_err_pct": "21.7656",
+    "H2[q0^2 lambda_bar_pi]_err_pct": "28.8874"
+   },
+   {
+    "pair": "7Li/7Be",
+    "A": 7,
+    "cmp_MeV": "1.6442398",
+    "R_Q_bond": "0.3580912355",
+    "H1[lambda_bar_pi]_err_pct": "53.6148",
+    "H2[lambda_bar_pi]_err_pct": "45.6726",
+    "H1[q0^2 lambda_bar_pi]_err_pct": "24.682",
+    "H2[q0^2 lambda_bar_pi]_err_pct": "18.2357"
+   },
+   {
+    "pair": "11B/11C",
+    "A": 11,
+    "cmp_MeV": "2.764036",
+    "R_Q_bond": "0.389635413061",
+    "H1[lambda_bar_pi]_err_pct": "39.6427",
+    "H2[lambda_bar_pi]_err_pct": "42.9284",
+    "H1[q0^2 lambda_bar_pi]_err_pct": "13.3415",
+    "H2[q0^2 lambda_bar_pi]_err_pct": "16.0084"
+   },
+   {
+    "pair": "13C/13N",
+    "A": 13,
+    "cmp_MeV": "3.0028193",
+    "R_Q_bond": "0.404544034844",
+    "H1[lambda_bar_pi]_err_pct": "48.4828",
+    "H2[lambda_bar_pi]_err_pct": "56.0054",
+    "H1[q0^2 lambda_bar_pi]_err_pct": "20.5166",
+    "H2[q0^2 lambda_bar_pi]_err_pct": "26.6223"
+   },
+   {
+    "pair": "15N/15O",
+    "A": 15,
+    "cmp_MeV": "3.536532",
+    "R_Q_bond": "0.415612243894",
+    "H1[lambda_bar_pi]_err_pct": "43.1173",
+    "H2[lambda_bar_pi]_err_pct": "53.1334",
+    "H1[q0^2 lambda_bar_pi]_err_pct": "16.1617",
+    "H2[q0^2 lambda_bar_pi]_err_pct": "24.2913"
+   },
+   {
+    "pair": "23Na/23Mg",
+    "A": 23,
+    "cmp_MeV": "4.8385261",
+    "R_Q_bond": "0.459382874076",
+    "H1[lambda_bar_pi]_err_pct": "36.1382",
+    "H2[lambda_bar_pi]_err_pct": "68.54",
+    "H1[q0^2 lambda_bar_pi]_err_pct": "10.4971",
+    "H2[q0^2 lambda_bar_pi]_err_pct": "36.7961"
+   },
+   {
+    "pair": "27Al/27Si",
+    "A": 27,
+    "cmp_MeV": "5.5947051",
+    "R_Q_bond": "0.475954044558",
+    "H1[lambda_bar_pi]_err_pct": "34.3001",
+    "H2[lambda_bar_pi]_err_pct": "69.1142",
+    "H1[q0^2 lambda_bar_pi]_err_pct": "9.00518",
+    "H2[q0^2 lambda_bar_pi]_err_pct": "37.2622"
+   },
+   {
+    "pair": "39K/39Ca",
+    "A": 39,
+    "cmp_MeV": "7.3068333",
+    "R_Q_bond": "0.519526775017",
+    "H1[lambda_bar_pi]_err_pct": "37.6866",
+    "H2[lambda_bar_pi]_err_pct": "77.337",
+    "H1[q0^2 lambda_bar_pi]_err_pct": "11.7538",
+    "H2[q0^2 lambda_bar_pi]_err_pct": "43.9362"
+   }
+  ],
+  "c_free_rows": [
+   {
+    "pair": "14C/14N(T=1)",
+    "H1_rho_over_cmp": "1.17719",
+    "H2_rho_over_cmp": "1.74969"
+   },
+   {
+    "pair": "7Li/7Be",
+    "H1_rho_over_cmp": "1.20539",
+    "H2_rho_over_cmp": "1.60509"
+   },
+   {
+    "pair": "11B/11C",
+    "H1_rho_over_cmp": "1.09575",
+    "H2_rho_over_cmp": "1.57485"
+   },
+   {
+    "pair": "13C/13N",
+    "H1_rho_over_cmp": "1.16512",
+    "H2_rho_over_cmp": "1.71894"
+   },
+   {
+    "pair": "15N/15O",
+    "H1_rho_over_cmp": "1.12302",
+    "H2_rho_over_cmp": "1.68729"
+   },
+   {
+    "pair": "23Na/23Mg",
+    "H1_rho_over_cmp": "1.06825",
+    "H2_rho_over_cmp": "1.85705"
+   },
+   {
+    "pair": "27Al/27Si",
+    "H1_rho_over_cmp": "1.05383",
+    "H2_rho_over_cmp": "1.86338"
+   },
+   {
+    "pair": "39K/39Ca",
+    "H1_rho_over_cmp": "1.0804",
+    "H2_rho_over_cmp": "1.95398"
+   }
+  ],
+  "median_c_free": {
+   "H1": "0.0957509421762",
+   "H2": "0.718936983079"
+  },
+  "H2a_flat_within_12pct_held": false,
+  "H2b_3H_within_20pct_held": false,
+  "H2c": "d not derived; d = q0^2 lambda_bar_pi is #11007's Conditional row (post hoc per #10932)",
+  "hartree_sum_D3_units": {
+   "3": "0.240618898002",
+   "7": "0.277151941123",
+   "11": "0.274276397737",
+   "13": "0.271027674674",
+   "14": "0.269982258103",
+   "15": "0.268562722093",
+   "23": "0.257347203945",
+   "27": "0.252644638034",
+   "39": "0.23673968193"
+  },
+  "checks": [
+   {
+    "name": "ground mode density sums to 1",
+    "pass": true
+   }
+  ]
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

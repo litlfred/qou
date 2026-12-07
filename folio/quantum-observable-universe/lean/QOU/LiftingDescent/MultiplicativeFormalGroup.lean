@@ -19,7 +19,7 @@ first-order part of that statement to make the energy reading algebraic.
 -- Ref: [leitner2005] Ex. 4.1.9 (the multiplicative formal group G_m)
 -/
 
-namespace QOU.FormalGroups
+namespace FormalGroups
 
 open MvPowerSeries
 
@@ -80,4 +80,4 @@ theorem one_add_mul_one_add (j : Unit) :
 
 end
 
-end QOU.FormalGroups
+end FormalGroups

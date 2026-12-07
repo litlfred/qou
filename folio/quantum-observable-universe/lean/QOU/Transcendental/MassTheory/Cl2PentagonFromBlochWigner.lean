@@ -24,7 +24,7 @@ these give a genuine instance of `SubstantiveFillers.Cl_2_PentagonHolds`
 
 namespace QOU.Archimedean.Cl2PentagonFromBlochWigner
 
-open Complex QOU.MathlibExt QOU.Archimedean QOU.Archimedean.FiveTermProof
+open Complex QOU.MathlibExt QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.Archimedean.FiveTermProof
 
 /-- **`Im Li₂(e^{iθ}) = Cl₂(θ)`** for every real `θ` (series argument). -/
 theorem cLiTwo_exp_im (θ : ℝ) : (cLiTwo (exp (θ * I))).im = Cl_2 θ := by

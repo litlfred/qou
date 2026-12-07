@@ -155,7 +155,7 @@ theorem eval_add_both (hd : 2 ≤ d) (hh : Homog d h) (hp : IsPrimitive h) {a b 
 
 variable (h) in
 /-- The linearised pentagon (5.20) at the `DK4` family of the first four strands. -/
-noncomputable def piExpr (x : Fin 5 → Fin 5 → R) : R :=
+def piExpr (x : Fin 5 → Fin 5 → R) : R :=
   eval (x 1 2) (x 2 3) h + eval (x 0 1 + x 0 2) (x 1 3 + x 2 3) h + eval (x 0 1) (x 1 2) h -
     eval (x 0 1) (x 1 2 + x 1 3) h - eval (x 0 2 + x 1 2) (x 2 3) h
 
@@ -191,7 +191,7 @@ theorem piExpr_eq (hd : 2 ≤ d) (hh : Homog d h) (hp : IsPrimitive h)
 
 variable (h) in
 /-- The hexagon polynomial `R = h(X, Y) + h(Y, −X − Y) + h(−X − Y, X)`. -/
-noncomputable def rPoly : F2 :=
+def rPoly : F2 :=
   h + eval (FreeAlgebra.ι ℚ 1) (-FreeAlgebra.ι ℚ 0 - FreeAlgebra.ι ℚ 1) h +
     eval (-FreeAlgebra.ι ℚ 0 - FreeAlgebra.ι ℚ 1) (FreeAlgebra.ι ℚ 0) h
 

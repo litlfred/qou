@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T10:19:35.758766+00:00",
-  "commitSha": "0e196b9cfd65a55c44c4977edd1f733de907840a",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-06T14:44:00.258256+00:00",
+  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
   "assertions": [
     {
       "name": "eps_expansion_covers_six_orders_by_three_ansaetze",
@@ -14,7 +14,7 @@
     },
     {
       "name": "order6_row_matches_standalone_canonical_run",
-      "computed": "3.11133468843e-12",
+      "computed": "4.30074944735e-12",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-11",
@@ -42,15 +42,15 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0.5",
-      "source": "best ansatz cos at -11314573.0 ppb against the 0.001 ppb RULED-IN gate; production stays Q_N2"
+      "source": "best ansatz cos at -11314762.0 ppb against the 0.001 ppb RULED-IN gate; production stays Q_N2"
     }
   ],
   "allPassed": true,
   "durationMs": 5,
   "computation": "qbeta-multi-block-eigenphase-full-eps-probe",
   "scriptFile": "qbeta_multi_block_eigenphase_full_eps_probe.py",
-  "scriptHash": "5e2b684ec138",
-  "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+  "scriptHash": "6eb342e32dd6",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,14 +58,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -84,44 +85,44 @@
       {
         "order": 1,
         "alpha_eff": "-0.164818478368877121962398066443",
-        "err_cos_ppb": "-11897011.847",
-        "err_exp_ppb": "-150529713.458",
-        "err_lin_ppb": "-163417404.701"
+        "err_cos_ppb": "-11897200.4285",
+        "err_exp_ppb": "-150529875.581",
+        "err_lin_ppb": "-163417564.365"
       },
       {
         "order": 2,
         "alpha_eff": "-0.1557552270377530118681468003",
-        "err_cos_ppb": "-10448082.6915",
-        "err_exp_ppb": "-142795756.295",
-        "err_lin_ppb": "-154338949.151"
+        "err_cos_ppb": "-10448271.5496",
+        "err_exp_ppb": "-142795919.894",
+        "err_lin_ppb": "-154339110.547"
       },
       {
         "order": 3,
         "alpha_eff": "-0.162065653455930734792386747453",
-        "err_cos_ppb": "-11448333.6711",
-        "err_exp_ppb": "-148188048.873",
-        "err_lin_ppb": "-160659961.738"
+        "err_cos_ppb": "-11448522.3382",
+        "err_exp_ppb": "-148188211.443",
+        "err_lin_ppb": "-160660121.928"
       },
       {
         "order": 4,
         "alpha_eff": "-0.161079447145430822033321188514",
-        "err_cos_ppb": "-11289416.0527",
-        "err_exp_ppb": "-147347572.178",
-        "err_lin_ppb": "-159672100.999"
+        "err_cos_ppb": "-11289604.7502",
+        "err_exp_ppb": "-147347734.908",
+        "err_lin_ppb": "-159672261.378"
       },
       {
         "order": 5,
         "alpha_eff": "-0.161268202863775146109421919087",
-        "err_cos_ppb": "-11319757.8057",
-        "err_exp_ppb": "-147508500.011",
-        "err_lin_ppb": "-159861173.368"
+        "err_cos_ppb": "-11319946.4974",
+        "err_exp_ppb": "-147508662.711",
+        "err_lin_ppb": "-159861333.711"
       },
       {
         "order": 6,
         "alpha_eff": "-0.16123596491156575149274343275",
-        "err_cos_ppb": "-11314573.185",
-        "err_exp_ppb": "-147481016.988",
-        "err_lin_ppb": "-159828881.335"
+        "err_cos_ppb": "-11314761.8777",
+        "err_exp_ppb": "-147481179.693",
+        "err_lin_ppb": "-159829041.683"
       }
     ],
     "full_eps_6_canonical": {
@@ -130,29 +131,29 @@
       "Q_bridge_cos_MeV": "0.773481641377511929964769119718",
       "Q_bridge_exp_MeV": "0.666954083069713078114652675194",
       "Q_bridge_lin_MeV": "0.657293936248951875115053156814",
-      "err_cos_ppb": "-11314573.185",
-      "err_exp_ppb": "-147481016.988",
-      "err_lin_ppb": "-159828881.335"
+      "err_cos_ppb": "-11314761.8777",
+      "err_exp_ppb": "-147481179.693",
+      "err_lin_ppb": "-159829041.683"
     },
     "q0_stability": {
       "cos": {
-        "drift_pct": 0.00028854988194848807,
+        "drift_pct": 0.0002885450148244137,
         "stable_under_0.01_pct": true
       },
       "exp": {
-        "drift_pct": 2.822495260308096e-05,
+        "drift_pct": 2.8224916077800984e-05,
         "stable_under_0.01_pct": true
       },
       "1+α": {
-        "drift_pct": 2.7574559735627277e-05,
+        "drift_pct": 2.757452680880446e-05,
         "stable_under_0.01_pct": true
       }
     },
     "verdict": {
       "classification": "OPEN (cos: q₀-stable but residual -1.131e+7 ppb)",
       "best_ansatz": "cos",
-      "best_err_ppb_canonical": "-11314573.185",
-      "best_q0_drift_pct": 0.00028854988194848807,
+      "best_err_ppb_canonical": "-11314761.8777",
+      "best_q0_drift_pct": 0.0002885450148244137,
       "production_action": "Q_β stays at Q_N2 (1279 ppb)"
     }
   },

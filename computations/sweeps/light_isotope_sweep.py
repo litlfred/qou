@@ -5,6 +5,9 @@
 # working from the cluster subdirectory. The bridge module
 # also puts every other cluster subdir on sys.path so cross-
 # cluster bare-name imports resolve. Idempotent.
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -25,7 +28,7 @@ on A = Z+N nucleons:
   3. Weight by w_λ = dim_q(λ)²/[3A]_q!
   4. Sum: tr_M(T_w) = Σ_λ w_λ · χ_λ / dim(λ)
 
-β-decay calibration: E_0 = 0.78233341 MeV / |tr_M(n) - tr_M(p)|.
+β-decay calibration: E_0 = 0.78233356 MeV / |tr_M(n) - tr_M(p)|.
 Binding: B = E_0 · (|tr_M(free)| - |tr_M(atom)|).
 
 Frobenius correction per conj:partition-sum-proton-residual and
@@ -254,7 +257,7 @@ if __name__ == "__main__":
     # ─── Isotope sweep ────────────────────────────────────────
     ISOTOPES = [
         ("D",   1, 1,  float(AME_B_DEUTERON_MEV_VALIDATION)),
-        ("T",   1, 2,  8.48180),
+        ("T",   1, 2,  _NI.AME2020_B_H3_MEV),
         ("3He", 2, 1,  float(AME_B_HE3_MEV_VALIDATION)),
         ("4He", 2, 2, AME_B_HE4_MEV_VALIDATION),
     ]

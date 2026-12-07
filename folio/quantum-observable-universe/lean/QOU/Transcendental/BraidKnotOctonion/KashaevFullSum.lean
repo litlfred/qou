@@ -23,6 +23,8 @@
 
   -- Ref: [leitner2026] QOU/Knot/KashaevSaddleWindow.lean
   -- Ref: [leitner2026] QOU/Knot/KashaevBeyondWindow.lean
+
+Archimedean step: T2 abs_kashaev_sub_model_le (the full Kashaev sum against its Gaussian model).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevBeyondWindow
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowSum

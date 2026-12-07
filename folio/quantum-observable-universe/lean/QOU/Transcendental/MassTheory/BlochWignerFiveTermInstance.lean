@@ -1,3 +1,4 @@
+import QOU.Core.BlochWignerFiveTermInstance
 import QOU.Transcendental.QCalculus.ComplexRogersDilog
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
 import Mathlib.Analysis.NormedSpace.Connected
@@ -44,6 +45,8 @@ The rigidity class `BlochSuslinRigidity` is instantiated for `blochD` in
 
 -- Ref: [zagier1991] Zagier, "Polylogarithms, Dedekind zeta functions and the algebraic K-theory of fields" (1991), §2.
 -- Ref: [suslin1991] Suslin, K_3 of a field, and the Bloch group, Trudy Mat. Inst. Steklova 183 (1991) 217-239.
+
+Archimedean step: T1 `fiveSum_eq_zero` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 open Complex QOU.MathlibExt
@@ -292,17 +295,6 @@ section Args
 variable {x y : ℂ} (hx0 : x ≠ 0) (hx1 : x ≠ 1) (hy0 : y ≠ 0) (hy1 : y ≠ 1) (hxy : x ≠ y)
 include hx0 hx1 hy0 hy1 hxy
 
-set_option linter.unusedSectionVars false in
-theorem f4_eq : (1 - x⁻¹) / (1 - y⁻¹) = (1 - x) * y / ((1 - y) * x) := by
-  have : (1 : ℂ) - y ≠ 0 := sub_ne_zero.2 (Ne.symm hy1)
-  have : y - 1 ≠ 0 := sub_ne_zero.2 hy1
-  field_simp; ring
-
-set_option linter.unusedSectionVars false in
-theorem one_sub_f4 : 1 - (1 - x) * y / ((1 - y) * x) = (x - y) / ((1 - y) * x) := by
-  have : (1 : ℂ) - y ≠ 0 := sub_ne_zero.2 (Ne.symm hy1)
-  field_simp; ring
-
 /-- The `x`-gradient coefficient of the five-term sum vanishes. -/
 theorem gradX_zero :
     cD x * 1 + cD (y / x) * (y * -(x ^ 2)⁻¹)
@@ -365,38 +357,9 @@ end QOU.Archimedean.FiveTermProof
 
 namespace QOU.Archimedean.FiveTermProof
 
-theorem im_comb {a b c e : ℂ} (h : a + b - c + e = 0) (v : ℂ) :
-    (a * v).im - 0 + (b * v).im - (c * v).im + (e * v).im = 0 := by
-  have h2 := congrArg (fun K => (K * v).im) h
-  simp only [add_mul, sub_mul, Complex.add_im, Complex.sub_im, zero_mul, Complex.zero_im] at h2
-  linarith
-
-theorem im_comb2 {a b c e : ℂ} (h : -a + b - c + e = 0) (v : ℂ) :
-    0 - (a * v).im + (b * v).im - (c * v).im + (e * v).im = 0 := by
-  have h2 := congrArg (fun K => (K * v).im) h
-  simp only [add_mul, sub_mul, neg_mul, Complex.add_im, Complex.sub_im, Complex.neg_im, zero_mul,
-    Complex.zero_im] at h2
-  linarith
-
 section Deriv
 variable {x y : ℂ} (hx0 : x ≠ 0) (hx1 : x ≠ 1) (hy0 : y ≠ 0) (hy1 : y ≠ 1) (hxy : x ≠ y)
 include hx0 hx1 hy0 hy1 hxy
-
-theorem args_ok :
-    (y / x ≠ 0 ∧ y / x ≠ 1) ∧
-    ((1 - x⁻¹) / (1 - y⁻¹) ≠ 0 ∧ (1 - x⁻¹) / (1 - y⁻¹) ≠ 1) ∧
-    ((1 - x) / (1 - y) ≠ 0 ∧ (1 - x) / (1 - y) ≠ 1) := by
-  have hA : (1 : ℂ) - x ≠ 0 := sub_ne_zero.2 (Ne.symm hx1)
-  have hB : (1 : ℂ) - y ≠ 0 := sub_ne_zero.2 (Ne.symm hy1)
-  have hZ : x - y ≠ 0 := sub_ne_zero.2 hxy
-  refine ⟨⟨div_ne_zero hy0 hx0, ?_⟩, ⟨?_, ?_⟩, ⟨div_ne_zero hA hB, ?_⟩⟩
-  · intro h; rw [div_eq_one_iff_eq hx0] at h; exact hxy h.symm
-  · rw [f4_eq hx0 hx1 hy0 hy1 hxy]; exact div_ne_zero (mul_ne_zero hA hy0) (mul_ne_zero hB hx0)
-  · intro h
-    have h2 := one_sub_f4 hx0 hx1 hy0 hy1 hxy
-    rw [← f4_eq hx0 hx1 hy0 hy1 hxy, h, sub_self] at h2
-    exact div_ne_zero hZ (mul_ne_zero hB hx0) h2.symm
-  · intro h; rw [div_eq_one_iff_eq hB] at h; exact hxy (by linear_combination -h)
 
 theorem hasFDerivAt_fiveSum_fst : HasFDerivAt (fun w => fiveSum w y) (0 : ℂ →L[ℝ] ℝ) x := by
   obtain ⟨⟨h30, h31⟩, ⟨h40, h41⟩, ⟨h50, h51⟩⟩ := args_ok hx0 hx1 hy0 hy1 hxy
@@ -474,9 +437,6 @@ theorem fiveSum_ofReal (a b : ℝ) : fiveSum (a : ℂ) (b : ℂ) = 0 := by
   simp only [blochD_ofReal]
   ring
 
-theorem one_lt_rank_complex : 1 < Module.rank ℝ ℂ := by
-  rw [Complex.rank_real_complex]; norm_num
-
 /-- Step A: the five-term sum vanishes when the second argument is real. -/
 theorem fiveSum_ofReal_snd {x : ℂ} {b : ℝ} (hx0 : x ≠ 0) (hx1 : x ≠ 1) (hb0 : b ≠ 0)
     (hb1 : b ≠ 1) (hxb : x ≠ (b : ℂ)) : fiveSum x b = 0 := by
@@ -543,7 +503,7 @@ end QOU.Archimedean.FiveTermProof
 namespace QOU.Archimedean.FiveTermProof
 
 /-- On the upper half plane `blochD` is the corpus's `BlochWigner_lob`. -/
-theorem blochD_eq_lob {z : ℂ} (hz : 0 < z.im) : blochD z = BlochWigner_lob z := by
+theorem blochD_eq_lob {z : ℂ} (hz : 0 < z.im) : blochD z = BlochWignerLobachevsky.BlochWigner_lob z := by
   have hnot : ¬ (z.im = 0 ∧ 1 < z.re) := fun h => (ne_of_gt hz) h.1
   rw [QOU.Knot.KummerRadial.kummer hz]
   simp only [blochD, hnot, if_false, DNZ]

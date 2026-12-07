@@ -88,7 +88,7 @@ variable {R : Type*} [Ring R] [Algebra ℚ R]
 
 /-- **Universal property.** A `DK4` family in which every word of length `N` vanishes is the
 image of the generators of `U4 N` under a unique-on-generators algebra map. -/
-noncomputable def lift (N : ℕ) (s : Fin 6 → R)
+def lift (N : ℕ) (s : Fin 6 → R)
     (hdk : DK4 (s 0) (s 1) (s 2) (s 3) (s 4) (s 5))
     (hw : ∀ w : List (Fin 6), w.length = N → (w.map s).prod = 0) : U4 N →ₐ[ℚ] R :=
   RingQuot.liftAlgHom ℚ ⟨FreeAlgebra.lift ℚ s, by

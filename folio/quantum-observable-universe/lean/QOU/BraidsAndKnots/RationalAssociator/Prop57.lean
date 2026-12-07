@@ -165,7 +165,7 @@ noncomputable def homPoly (s : F2) : F2[X] :=
   eval (C (FreeAlgebra.ι ℚ 0) * X) (C (FreeAlgebra.ι ℚ 1) * X) s
 
 /-- The word with letters `w`. -/
-noncomputable def word (w : List (Fin 2)) : F2 := (w.map (FreeAlgebra.ι ℚ)).prod
+def word (w : List (Fin 2)) : F2 := (w.map (FreeAlgebra.ι ℚ)).prod
 
 theorem homPoly_word (w : List (Fin 2)) : homPoly (word w) = C (word w) * X ^ w.length := by
   induction w with
@@ -299,11 +299,11 @@ def LieLike (s : F2) : Prop :=
     eval x y s = α • x + β • y
 
 /-- The generators `Y₁, Y₂, Y₃` of `ℚ⟨Y₁, Y₂, Y₃⟩` (indices `0, 1, 2`). -/
-noncomputable abbrev Y3 (i : Fin 3) : F3 := FreeAlgebra.ι ℚ i
+abbrev Y3 (i : Fin 3) : F3 := FreeAlgebra.ι ℚ i
 
 /-- The left side of Drinfeld's (5.24) for `s`:
 `s(Y₁, Y₂) − s(Y₁, Y₂ + Y₃) + s(Y₁ + Y₂, Y₃) − s(Y₂, Y₃)`. -/
-noncomputable def cocycle (s : F2) : F3 :=
+def cocycle (s : F2) : F3 :=
   eval (Y3 0) (Y3 1) s - eval (Y3 0) (Y3 1 + Y3 2) s + eval (Y3 0 + Y3 1) (Y3 2) s -
     eval (Y3 1) (Y3 2) s
 

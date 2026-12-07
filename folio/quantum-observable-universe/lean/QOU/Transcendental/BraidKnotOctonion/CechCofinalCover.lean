@@ -1,3 +1,4 @@
+import QOU.Core.Cech.CofinalCover
 import QOU.Transcendental.BraidKnotOctonion.CechDominantCover
 import Mathlib.Topology.AlexandrovDiscrete
 
@@ -35,80 +36,7 @@ sphere (McCord) is not attempted. Bean `qou-skn4`.
 
 universe w' w v u
 
-namespace QOU.CentralExtension.CechGerbe
-
-open CategoryTheory Opposite
-
-variable {C : Type u} [Category.{v} C] {X : C} {𝒜 : Cᵒᵖ ⥤ GrpCat.{w}}
-  {Cov : Cover.{w'} X → Prop}
-  (hcomm : ∀ (T : Cᵒᵖ) (x y : 𝒜.obj T), x * y = y * x)
-  (𝒰₀ : Cover.{w'} X) (h₀ : Cov 𝒰₀) (cof : ∀ 𝒱, Cov 𝒱 → Nonempty (𝒰₀.Refines 𝒱))
-
-/-- Pull a cover-cocycle back to the cofinal cover, along a chosen refinement. -/
-noncomputable def toCofinalAux (x : CoverCocycle 𝒜 Cov) : H2 𝒰₀.obj 𝒜 :=
-  let ρ := (cof x.cov x.adm).some
-  (x.c.pull ρ.r ρ.f).class
-
-include hcomm in
-/-- The class pulled back to `𝒰₀` does not depend on the refinement. -/
-theorem pull_class_eq {𝒱 : Cover.{w'} X} (c : TwoCocycle 𝒱.obj 𝒜) (ρ ρ' : 𝒰₀.Refines 𝒱) :
-    (c.pull ρ.r ρ.f).class = (c.pull ρ'.r ρ'.f).class :=
-  (TwoCocycle.class_eq_iff hcomm _ _).2 (pullTwoCocycle_rel_of_two_refinements hcomm c _ _ _ _)
-
-include hcomm in
-theorem toCofinalAux_step {x y : CoverCocycle 𝒜 Cov} (h : CoverCocycle.Step x y) :
-    toCofinalAux 𝒰₀ cof x = toCofinalAux 𝒰₀ cof y := by
-  cases h with
-  | refine x 𝒱 h𝒱 ρ =>
-    unfold toCofinalAux
-    dsimp only
-    set σ := (cof 𝒱 h𝒱).some
-    rw [pull_class_eq hcomm 𝒰₀ x.c (cof x.cov x.adm).some (Cover.Refines.comp σ ρ)]
-    congr 1
-    apply TwoCocycle.ext_cochain
-    ext j k l T a b d
-    exact (TwoCocycle.pull_pull_ev σ ρ x.c j k l a b d).symm
-  | coh 𝒰 h𝒰 c₁ c₂ hr =>
-    unfold toCofinalAux
-    exact (TwoCocycle.class_eq_iff hcomm _ _).2 (hr.pull _ _)
-
-/-- **The map `Ȟ² → H²(𝒰₀)`** to a cofinal admissible cover. -/
-noncomputable def toCofinal : CechH2 𝒜 Cov → H2 𝒰₀.obj 𝒜 :=
-  Quot.lift (toCofinalAux 𝒰₀ cof) (fun _ _ h => toCofinalAux_step hcomm 𝒰₀ cof h)
-
-include hcomm in
-theorem toCofinal_toCech (z : H2 𝒰₀.obj 𝒜) :
-    toCofinal hcomm 𝒰₀ cof (H2.toCech 𝒰₀ h₀ z) = z := by
-  induction z using Quot.ind with
-  | mk c =>
-    show toCofinalAux 𝒰₀ cof ⟨𝒰₀, h₀, c⟩ = c.class
-    unfold toCofinalAux
-    dsimp only
-    rw [pull_class_eq hcomm 𝒰₀ c _ (Cover.Refines.id 𝒰₀)]
-    congr 1
-    apply TwoCocycle.ext_cochain
-    ext j k l T a b d
-    simp [Cover.Refines.id]
-
-include hcomm h₀ in
-theorem toCech_toCofinal (x : CechH2 𝒜 Cov) :
-    H2.toCech 𝒰₀ h₀ (toCofinal hcomm 𝒰₀ cof x) = x := by
-  induction x using Quot.ind with
-  | mk y =>
-    obtain ⟨𝒱, h𝒱, c⟩ := y
-    exact cechClass_pull 𝒱 𝒰₀ h𝒱 h₀ _ c
-
-/-- **`Ȟ²` is `H²` of a cofinal cover.** If an admissible cover `𝒰₀` refines every
-admissible cover, the colimit `Ȟ²` is in bijection with `H²(𝒰₀)`. -/
-noncomputable def cechH2EquivCofinal : CechH2 𝒜 Cov ≃ H2 𝒰₀.obj 𝒜 where
-  toFun := toCofinal hcomm 𝒰₀ cof
-  invFun := H2.toCech 𝒰₀ h₀
-  left_inv := toCech_toCofinal hcomm 𝒰₀ h₀ cof
-  right_inv := toCofinal_toCech hcomm 𝒰₀ h₀ cof
-
-end QOU.CentralExtension.CechGerbe
-
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 
 open CategoryTheory TopologicalSpace CechGerbe
 
@@ -142,4 +70,4 @@ noncomputable def cechH2EquivMinimal {𝒜 : (Opens X)ᵒᵖ ⥤ GrpCat.{w}}
     CechH2 𝒜 (IsOpenCover (X := X)) ≃ H2 (minimalCover X).obj 𝒜 :=
   cechH2EquivCofinal hcomm (minimalCover X) minimalCover_isOpenCover minimalCover_refines
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

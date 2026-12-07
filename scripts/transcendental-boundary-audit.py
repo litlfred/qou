@@ -28,7 +28,11 @@ BASELINE = ROOT / "docs/audits/transcendental-boundary-baseline.json"
 CLASSES = {
     "transcendental-function": r"\bReal\.(exp|log|pi|cos|sin|tan|arctan|arcsin|arccos|cosh|sinh|tanh|Gamma|logb)\b"
         r"|\bComplex\.(exp|log|cos|sin|cpow)\b|\bReal\.rpow\b|\bdilog\b|\bClausen\b|\bLobachevsky\b"
-        r"|\bNormedSpace\.exp\b|\bNormedSpace\.exp_\w+",
+        r"|\bNormedSpace\.exp\b|\bNormedSpace\.exp_\w+"
+        # Real-power lemmas and real-exponent powers (detector widened 2026-12-05, qou-dk7p):
+        # `Real.rpow` alone missed `Real.rpow_natCast`, `Real.rpow_mul`, ... and `x ^ ((1 : ℝ) / 2)`,
+        # which never names a function. Measured: 15 modules sat outside the cut with these.
+        r"|\bReal\.rpow_\w+|\^\s*\(\s*(?:\([^()\n]*\)|[^()\n])*?:\s*ℝ\s*\)|\^\s*\(\s*\([^()\n]*:\s*ℝ\s*\)",
     "real-completion": r"\bReal\.sqrt\b|\bNNReal\.sqrt\b|\bReal\.sSup\b|\bReal\.sInf\b|\bReal\.iSup\b|\bReal\.iInf\b|\bReal\.exists_isLUB\b|√",
     "analysis": r"\bintervalIntegral\b|\bMeasureTheory\b|∫|\bHasDerivAt\b|\bderiv\b|\bFilter\.Tendsto\b|\bTendsto\b"
         r"|\bContinuous\b|\bDifferentiable\b|\bHasSum\b|\btsum\b"

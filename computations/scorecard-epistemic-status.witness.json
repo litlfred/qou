@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T18:55:21.020132+00:00",
-  "commitSha": "0cc40f909a144ae06b1169c9294d927b8bf8384b",
+  "computedAt": "2026-12-06T17:22:14.371545+00:00",
+  "commitSha": "e256b1a8ae8f213eadabe3bc0cb9ac616b80032f",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 105,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "99a2f7a1b534",
-  "scriptCommitSha": "0cc40f909a144ae06b1169c9294d927b8bf8384b",
+  "scriptHash": "4ca6576bbb59",
+  "scriptCommitSha": "e256b1a8ae8f213eadabe3bc0cb9ac616b80032f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,11 +30,8 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "ec613d8db16cfd3d"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -99,7 +96,8 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/calibration",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "CAL-1 anchor",
-        "gloss": "calibration input 1"
+        "gloss": "calibration input 1",
+        "name": "electron mass"
       },
       "m_p": {
         "status": "Calibration",
@@ -107,7 +105,8 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/calibration",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "CAL-2 numerical anchor",
-        "gloss": "q0 pin; not scored"
+        "gloss": "q0 pin; not scored",
+        "name": "proton-to-electron mass ratio"
       },
       "m_pi": {
         "status": "Calibration",
@@ -115,7 +114,8 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/calibration",
         "basis": "skills/local/calibration-and-fitting.md",
         "basis_excerpt": "m_π (PDG)",
-        "gloss": "CAL-3 proxy; calibration input 3"
+        "gloss": "CAL-3 proxy; calibration input 3",
+        "name": "charged-pion mass"
       },
       "m_mu": {
         "status": "Conditional",
@@ -131,7 +131,15 @@
             "lean_ref": "qou:QOU.MassTheory.MuonRelation.MuonLeptonRelation",
             "title": "Lepton relation for the muon mass"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "m_p",
+            "verified": true,
+            "note": "the proton calibration fixes the base point q0"
+          }
+        ],
+        "name": "muon mass"
       },
       "m_tau_over_m_e": {
         "status": "Derived",
@@ -139,7 +147,20 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
         "basis": "folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md",
         "basis_excerpt": "canonical module trace",
-        "gloss": "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)"
+        "gloss": "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)",
+        "depends_on": [
+          {
+            "row": "m_e",
+            "verified": true,
+            "note": "welded to the electron mass"
+          },
+          {
+            "row": "m_mu",
+            "verified": true,
+            "note": "welded to the model muon mass"
+          }
+        ],
+        "name": "tau-to-electron mass ratio"
       },
       "mk_over_mpi": {
         "status": "Selected",
@@ -147,7 +168,8 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/audits/2026-11-20-mk-mpi-derivation-status.md",
         "basis_excerpt": "selected",
-        "gloss": "pair (3,4) and EM addend form are selected; channel premise (V2 x Sym2 W3*) not derived from meson braid words"
+        "gloss": "pair (3,4) and EM addend form are selected; channel premise (V2 x Sym2 W3*) not derived from meson braid words",
+        "name": "kaon-to-pion mass ratio"
       },
       "m_k": {
         "status": "Selected",
@@ -155,7 +177,20 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/audits/2026-11-20-mk-mpi-derivation-status.md",
         "basis_excerpt": "selected",
-        "gloss": "dependent row, not an independent test: m_K = (m_K/m_pi) x m_pi pin, so its error is the m_K/m_pi error; inherits the selection"
+        "gloss": "dependent row, not an independent test: m_K = (m_K/m_pi) x m_pi pin, so its error is the m_K/m_pi error; inherits the selection",
+        "depends_on": [
+          {
+            "row": "mk_over_mpi",
+            "verified": true,
+            "note": "kaon mass is the kaon-to-pion ratio times the pion mass"
+          },
+          {
+            "row": "m_pi",
+            "verified": true,
+            "note": "the pion mass is the multiplier"
+          }
+        ],
+        "name": "charged-kaon mass"
       },
       "m_n": {
         "status": "Conditional",
@@ -163,7 +198,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "INHERITS A CONDITIONAL Q_beta",
-        "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3. The gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it",
+        "gloss": "calibration cross-check (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3, per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05, card 'Per-state, divide by 3')",
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
@@ -172,7 +207,25 @@
             "title": "C3: the β-decay energy scale"
           }
         ],
-        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements"
+        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+        "depends_on": [
+          {
+            "row": "m_p",
+            "verified": true,
+            "note": "proton mass plus electron mass plus the beta-decay Q-value"
+          },
+          {
+            "row": "m_e",
+            "verified": true,
+            "note": "proton mass plus electron mass plus the beta-decay Q-value"
+          },
+          {
+            "row": "q_beta_free_neutron",
+            "verified": true,
+            "note": "inherits the conditional beta-decay Q-value"
+          }
+        ],
+        "name": "neutron mass"
       },
       "delta_m_np": {
         "status": "Conditional",
@@ -180,7 +233,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "INHERITS A CONDITIONAL Q_beta",
-        "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3); the gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it",
+        "gloss": "calibration cross-check (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3), per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05)",
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
@@ -189,7 +242,15 @@
             "title": "C3: the β-decay energy scale"
           }
         ],
-        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements"
+        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+        "depends_on": [
+          {
+            "row": "q_beta_free_neutron",
+            "verified": true,
+            "note": "inherits the conditional beta-decay Q-value"
+          }
+        ],
+        "name": "neutron-proton mass difference"
       },
       "ka_rows": {
         "status": "Selected",
@@ -198,6 +259,22 @@
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "is the cell nearest AME out of a 6",
         "gloss": "the 2H start value is the grid cell nearest AME out of 6 models x 4 charts"
+      },
+      "deuteron_counit_skein": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "docs/audits/2026-12-04-deuteron-h2-conway-skein-jet.md",
+        "basis_excerpt": "skein reading wired by owner",
+        "gloss": "E+ = m_e[3][4]/3 times the trefoil Conway polynomial nabla_3(q - 1/q) = 1 + h^2 (g2 = 1 exactly, no tail; Lean DeuteronConwaySkeinJet). Conditional on carrying the counit skein through the whole channel word sigma^3; owner 2026-12-04 23:50Z 'Lean proven wire up'. Large-colour alternative E+/nabla_3 kept open",
+        "conjectures": [
+          {
+            "label": "conj:deuteron-counit-skein-binding",
+            "md": "folio/quantum-observable-universe/observations/deuteron-counit-skein-binding.md",
+            "lean_ref": "qou:QOU.MassTheory.DeuteronConwaySkeinJet.DeuteronCounitSkeinBinding",
+            "title": "Deuteron binding on the counit skein"
+          }
+        ]
       },
       "ruled_trace_2h": {
         "status": "Conditional",
@@ -210,26 +287,18 @@
           {
             "label": "conj:ruled-trace-deuteron-bond",
             "md": "folio/quantum-observable-universe/observations/ruled-trace-deuteron-bond.md",
-            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.RuledTraceBond",
-            "title": "Ruled trace of the deuteron γγ bond"
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.RuledTraceDeuteronBond",
+            "title": "The ruled-trace deuteron bond"
           }
         ]
       },
       "colour_fidelity_tower": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "status": "Unclassified",
+        "derivation_status": "unclassified",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
         "basis": "docs/audits/2026-11-30-mtower-colour-fidelity-production.md",
         "basis_excerpt": "adopted provisionally",
-        "gloss": "derived colour-fidelity tower, adopted provisionally; conditional on the bond premise P and on the provisional measure and vacuum choices; MeV unit is a measured anchor (Q_beta(n), the CAL-2 modulus; owner B-prime 2026-12-01), so only the chart-free ratios test the tower",
-        "conjectures": [
-          {
-            "label": "conj:colour-fidelity-bond-premise",
-            "md": "folio/quantum-observable-universe/observations/colour-fidelity-bond-premise.md",
-            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.ColourFidelityBondPremise",
-            "title": "Colour-fidelity binding under the bond premise"
-          }
-        ]
+        "gloss": "BACKUP, retired 2026-12-04: the bond premise P forces B3/B2 = 2, B4/B2 = 3 (proved, NuclearBindingConjectures.ColourFidelityBondPremise.ratios); the whole cluster word and every closed web through K4 give B4/B2 4.21-4.30 at K = 6 (AME 12.72); not scored"
       },
       "hecke_1d_chain": {
         "status": "Unclassified",
@@ -265,7 +334,129 @@
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "production binding minus the ladder energy"
+          }
+        ],
+        "name": "binding with Pauli ladder"
+      },
+      "binding_pauli_ladder_edge_share": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EdgeShareIsMarkovPowerOfCellsUncapped.lean",
+        "basis_excerpt": "class EdgeShareIsMarkovPowerOfCellsUncapped",
+        "gloss": "conditional on FermiSpacing and on EdgeShareIsMarkovPowerOfCellsUncapped (bond share the Markov parameter to the power n_t/n_e, no instance); the exponent is a cell count, not derived; REGRESSION: light nuclei A<=20 worsen from 14.3 to 27.3 % mean error and medium nuclei from 4.6 to 5.9 % against the edge share alone, the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its default cell",
+        "conjectures": [
+          {
+            "label": "conj:pauli-ladder-fermi-spacing",
+            "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
+            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
+            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
+          },
+          {
+            "label": "conj:edge-share-markov-power-uncapped",
+            "md": "folio/quantum-observable-universe/observations/edge-share-markov-power-uncapped.md",
+            "lean_ref": "qou:QOU.Nuclear.EdgeShareIsMarkovPowerOfCellsUncapped",
+            "title": "Edge share as an uncapped Markov power of completed cells"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "production binding with bond share Markov parameter to the power n_t/n_e and minus the ladder energy"
+          }
+        ],
+        "name": "binding with Pauli ladder and edge share"
+      },
+      "binding_one_cell_edge_share": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Core/OneCellEdgeShareRule.lean",
+        "basis_excerpt": "class OneCellEdgeShareRule",
+        "gloss": "conditional on OneCellEdgeShareRule (bond share the Markov parameter for an edge in at most one tetrahedron, 1/2 otherwise; no instance) and on the production port cap and spectral measure; READING, not derived: the jump from 1/2 to the Markov parameter at one cell has no trace-rule account (it is a pure q-effect, constant at q=1) and the switch point t_e<=1 was chosen after the lone-edge result; light nuclei A<=20 stay at 13.7 % mean error; 4He remains 23.7 % under-bound; shell term fixed per nucleus from the production witness; corpus Coulomb at its default cell; the Pauli ladder is NOT applied (it worsens this share: 5.84 / 4.07 %)",
+        "conjectures": [
+          {
+            "label": "conj:one-cell-edge-share-rule",
+            "md": "folio/quantum-observable-universe/observations/one-cell-edge-share-rule.md",
+            "lean_ref": "qou:QOU.Core.OneCellEdgeShareRule",
+            "title": "One-cell-edge share rule"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "production binding with bond share the Markov parameter on edges in at most one tetrahedron and 1/2 on the others"
+          }
+        ],
+        "name": "binding with one-cell edge share"
+      },
+      "binding_edge_share_unknown_mechanism": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Core/BulkShareUnknownMechanism.lean",
+        "basis_excerpt": "class BulkShareIsMarkovPowerSqrtTwo",
+        "gloss": "conditional on BulkShareIsMarkovPowerSqrtTwo (bulk share = Markov parameter to the constant power sqrt 2; no instance, NO mechanism); numerically the same row as binding_one_cell_edge_share (zD^sqrt2 = 1/2 to 0.032 %), so the change from it is arithmetic, not evidence; the data fix the bulk exponent only to about 1.44-1.47 (weighted optimum 1.47, sqrt 2 = 1.414 is not the optimum); the constant-sqrt2 rule has no classical limit equal to 1/2 (proved: (1/2)^sqrt2 < 1/2); the q-dependent exponent x(q) = log_zD(1/2) is a definition (proved), not content; selection hazard: about 6 % chance a nice exponent lands this close by luck in the grammar tested; 4He and light nuclei unchanged from the one-cell row",
+        "conjectures": [
+          {
+            "label": "conj:edge-share-unknown-mechanism",
+            "md": "folio/quantum-observable-universe/observations/edge-share-unknown-mechanism.md",
+            "lean_ref": "qou:QOU.Core.BulkShareIsMarkovPowerSqrtTwo",
+            "title": "Bulk edge share as a Markov power (unknown mechanism)"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "binding_one_cell_edge_share",
+            "verified": true,
+            "note": "same one-cell edge share with the bulk 1/2 replaced by the Markov parameter to the power sqrt 2"
+          }
+        ],
+        "name": "binding with unknown-mechanism bulk share"
       },
       "q_beta_pauli_ladder": {
         "status": "Conditional",
@@ -293,21 +484,79 @@
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "binding_pauli_ladder",
+            "verified": true,
+            "note": "composite Q-value computed on the Pauli-ladder binding"
+          }
+        ],
+        "name": "beta-decay Q-values with Pauli ladder"
       },
-      "binding_w6_fundamental_port": {
+      "q_beta_pauli_pairing": {
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
-        "basis_excerpt": "class BondUsesOneFundamentalPort",
-        "gloss": "conditional on BondUsesOneFundamentalPort (one fundamental port per bond, cap min(1, 6/deg); no instance); cells keep the strand-pair cap; light band overbinds (+49%), not derived",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/T1InterfacePairing.lean",
+        "basis_excerpt": "class PairBonus",
+        "gloss": "composite Q_beta- on the Pauli-ladder binding plus one T = 1 pair bonus per completed like pair; shifts +P/-P/0 are proved (qbeta_shift_*); conditional on PairBonus (P = -U1 ln mu_plus is a Reading, preregistered but not blind), FermiSpacing and the production binding",
         "conjectures": [
           {
-            "label": "conj:bond-uses-one-fundamental-port",
-            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
-            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
-            "title": "W6: a nuclear bond uses one fundamental port"
+            "label": "conj:t1-interface-pairing",
+            "md": "folio/quantum-observable-universe/observations/t1-interface-pairing.md",
+            "lean_ref": "qou:QOU.Nuclear.T1InterfacePairing.PairBonus",
+            "title": "Like-pair pairing from the isospin-triplet interface"
+          },
+          {
+            "label": "conj:pauli-ladder-fermi-spacing",
+            "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
+            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
+            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "q_beta_pauli_ladder",
+            "verified": true,
+            "note": "adds one isospin-one pair bonus to the Pauli-ladder composite"
+          }
+        ],
+        "name": "beta-decay Q-values with Pauli ladder and pairing"
+      },
+      "binding_w6_fundamental_port": {
+        "status": "Unclassified",
+        "derivation_status": "unclassified",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
+        "basis_excerpt": "class BondUsesOneFundamentalPort",
+        "gloss": "BACKUP, retired 2026-12-04 (owner card): one fundamental port per bond, cap min(1, 6/deg); contradicts the K4 strand-pair saturation; not scored; valence rule: a two-body bond is at least a conjugate pair and K4 has no single-strand neutral orientation (BondPortNeutrality.lean, PR 11863)"
+      },
+      "binding_min_port_budget": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/NuclearBindingConjectures.lean",
+        "basis_excerpt": "class PerNucleonPortBudget",
+        "gloss": "conditional on PerNucleonPortBudget (min of vertex caps on every simplex; each nucleon keeps its 3 strand-pair ports; no instance); more faithful to the colour-port count than the geometric mean, same error scale (mean ~44% vs 31%); no fitted parameter",
+        "conjectures": [
+          {
+            "label": "conj:per-nucleon-port-budget",
+            "md": "folio/quantum-observable-universe/observations/per-nucleon-port-budget.md",
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.PerNucleonPortBudget",
+            "title": "Per-nucleon port budget of the binding network"
           },
           {
             "label": "conj:linear-spectral-measure",
@@ -316,6 +565,51 @@
             "title": "Linear spectral measure of the production pair weight"
           }
         ]
+      },
+      "binding_contact_budget": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/ContactDependentBudgetConjecture.lean",
+        "basis_excerpt": "class BondShareIsContactCount",
+        "gloss": "conditional on BondShareIsContactCount (bond share s = 1/2 at every contact, no instance); flat -12% underbinding above A = 16 is the open pair-weight scale (linear-spectral-measure); share-3 cap conflicts with the merged 6-port W6 row; production placement may double-count the shell term; not derived",
+        "conjectures": [
+          {
+            "label": "conj:bond-share-is-contact-count",
+            "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
+            "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
+            "title": "A nuclear bond keeps the bulk share at every contact"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          }
+        ]
+      },
+      "kashaev_hbar_readout": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HbarCarrier/Defs.lean",
+        "basis_excerpt": "class HbarDerivativeCarrier",
+        "gloss": "conditional on HbarDerivativeCarrier (the hbar-derivative of the prefactor-stripped log-mass is Vol/hbar^2; no instance for a physical family); the central difference of log<4_1>_N converges to Vol with O(hbar^2) error; assumes the variable is hbar_q = 1 - 1/q, not log q (factor 0.90); no integer N hits m_mu/m_e (-1.4 % at N = 63, +1.8 % at N = 64); not derived, no number scored; def:mass-identity unchanged",
+        "conjectures": [
+          {
+            "label": "conj:hbar-derivative-reading",
+            "md": "folio/quantum-observable-universe/observations/hbar-derivative-reading.md",
+            "lean_ref": "qou:QOU.Transcendental.MassTheory.HbarCarrier.HbarDerivativeCarrier",
+            "title": "The hbar-derivative of the stripped log-mass reads as Vol over hbar squared"
+          }
+        ],
+        "name": "Kashaev hbar-derivative readout of the muon relation"
       },
       "tetrahedral_3d_simplicial": {
         "status": "Conditional",
@@ -323,8 +617,14 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/tetrahedral_3d_simplicial_binding.py",
         "basis_excerpt": "zero fitted parameters",
-        "gloss": "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0)",
+        "gloss": "no fitted parameter, conditional on the contact-dependent bond budget (bond share 1/2 at every contact, class BondShareIsContactCount, no instance; owner tap 2026-12-05), its three-strand cell cap min(1, 3/deg(v)) and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0); radial placement plus the folded-Yukawa shell term for A >= 16 (owner card 2026-12-04, 'Switch, as a Conditional row'; class ShellTerm, resting on the bond-range and radial spin-orbit classes)",
         "conjectures": [
+          {
+            "label": "conj:bond-share-is-contact-count",
+            "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
+            "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
+            "title": "A nuclear bond keeps the bulk share at every contact"
+          },
           {
             "label": "conj:three-strand-port-cap",
             "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
@@ -336,8 +636,15 @@
             "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
+          },
+          {
+            "label": "conj:folded-yukawa-shell-term",
+            "md": "folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md",
+            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
+            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
           }
-        ]
+        ],
+        "name": "3D tetrahedral production binding"
       },
       "nuclear_rest_mass_3d": {
         "status": "Conditional",
@@ -345,8 +652,14 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/mass_table_comprehensive.py",
         "basis_excerpt": "TetrahedralSimplicialEvaluator",
-        "gloss": "composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and linear spectral measure (plus conditional constituent m_n)",
+        "gloss": "composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and linear spectral measure (plus conditional constituent m_n) and, for A >= 16, on the folded-Yukawa shell term (class ShellTerm)",
         "conjectures": [
+          {
+            "label": "conj:bond-share-is-contact-count",
+            "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
+            "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
+            "title": "A nuclear bond keeps the bulk share at every contact"
+          },
           {
             "label": "conj:three-strand-port-cap",
             "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
@@ -358,8 +671,32 @@
             "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
+          },
+          {
+            "label": "conj:folded-yukawa-shell-term",
+            "md": "folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md",
+            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
+            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "m_p",
+            "verified": true,
+            "note": "Z proton masses plus N neutron masses minus the 3D binding"
+          },
+          {
+            "row": "m_n",
+            "verified": true,
+            "note": "Z proton masses plus N neutron masses minus the 3D binding"
+          },
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": false,
+            "note": "the 3D binding is presumed to be this row; the basis does not name it"
+          }
+        ],
+        "name": "nuclear rest masses"
       },
       "charge_Q": {
         "status": "Derived",
@@ -383,7 +720,15 @@
             "lean_ref": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "alpha_form_c",
+            "verified": true,
+            "note": "one-loop truncation of Form C"
+          }
+        ],
+        "name": "fine-structure constant, Form B"
       },
       "alpha_form_c": {
         "status": "Conditional",
@@ -399,7 +744,8 @@
             "lean_ref": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
-        ]
+        ],
+        "name": "fine-structure constant, Form C"
       },
       "alpha_seifert": {
         "status": "Unclassified",
@@ -431,7 +777,15 @@
             "lean_ref": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "alpha_form_b",
+            "verified": true,
+            "note": "uses the Form B alpha"
+          }
+        ],
+        "name": "Rydberg energy, Form B"
       },
       "rydberg_form_c": {
         "status": "Conditional",
@@ -447,7 +801,15 @@
             "lean_ref": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "alpha_form_c",
+            "verified": true,
+            "note": "uses the Form C alpha"
+          }
+        ],
+        "name": "Rydberg energy, Form C"
       },
       "coulomb_3h_3he": {
         "status": "Unclassified",
@@ -471,14 +833,15 @@
             "lean_ref": "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass",
             "title": "Watson–FCC Thomson ground state with the annular blob"
           }
-        ]
+        ],
+        "name": "helium-3 to tritium Coulomb split"
       },
       "mirror_coulomb": {
         "status": "Unclassified",
         "derivation_status": "unclassified",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
         "basis": "computations/mirror-nuclei-coulomb-systematics.witness.json",
-        "basis_excerpt": "coefficient 1 on λ̄_π is a SELECTION",
+        "basis_excerpt": "cell c = q₀²",
         "gloss": "not yet classified"
       },
       "mirror_coulomb_cell_q0sq": {
@@ -494,6 +857,22 @@
             "md": "folio/quantum-observable-universe/observations/coulomb-cell-fibre-steps.md",
             "lean_ref": "qou:QOU.Nuclear.CoulombCellFibreSteps.CellFibreSteps",
             "title": "The Coulomb cell is two meridian steps"
+          }
+        ]
+      },
+      "mirror_coulomb_site_sum": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombSiteSum.lean",
+        "basis_excerpt": "class SitePackedCharge",
+        "gloss": "conditional on SitePackedCharge (site-packed charge, d = (3/2) lambda_pi, range lambda_pi/2; no instance); pair count Z(Z-1) proved, spacing and placement assumed",
+        "conjectures": [
+          {
+            "label": "conj:site-packed-charge",
+            "md": "folio/quantum-observable-universe/observations/site-packed-charge.md",
+            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
+            "title": "Nuclear charge sits on packed sites one bond apart"
           }
         ]
       },
@@ -543,7 +922,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "qbeta_conditional_t3_split",
-        "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); T^3 weight-trace split on V^3; conditional on C1-C3",
+        "gloss": "calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation ([2]^3/3, owner 2026-12-05); conditional on C1-C3",
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
@@ -552,7 +931,52 @@
             "title": "C3: the β-decay energy scale"
           }
         ],
-        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements"
+        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+        "name": "neutron beta-decay Q-value"
+      },
+      "m_n_em_insertion": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/EMInsertionNeutronMass.lean",
+        "basis_excerpt": "class EMInsertionAddsToQ",
+        "gloss": "labelled comparison column for m_n: scored Q plus the raw all-pairs charge insertion (derived closed form, QOU.Nuclear.EMInsertionNeutronMass); conditional on C1-C3 and EMInsertionAddsToQ; still +14.0 % on Q, never Derived",
+        "conjectures": [
+          {
+            "label": "conj:decay-energy-scale",
+            "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
+            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
+            "title": "C3: the β-decay energy scale"
+          },
+          {
+            "label": "conj:em-insertion-adds-to-qbeta",
+            "md": "folio/quantum-observable-universe/observations/em-insertion-adds-to-qbeta.md",
+            "lean_ref": "qou:QOU.Nuclear.EMInsertionNeutronMass.EMInsertionAddsToQ",
+            "title": "The raw all-pairs charge insertion adds to $Q_\\beta$"
+          }
+        ]
+      },
+      "m_n_one_sided_vertex": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
+        "basis_excerpt": "class OneSidedVertexNormalised",
+        "gloss": "labelled comparison column for m_n: scored Q times (1+o)^-2, o = tanh(ln q), one-sided right-handed weight at two weak vertices; conditional on C1-C3 and TwoVertexOneSided; exponent 2 underived, selected after a first null; never Derived",
+        "conjectures": [
+          {
+            "label": "conj:decay-energy-scale",
+            "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
+            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
+            "title": "C3: the β-decay energy scale"
+          },
+          {
+            "label": "conj:one-sided-vertex-normalisation",
+            "md": "folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md",
+            "lean_ref": "qou:QOU.Nuclear.OneSidedVertexNormalisation.TwoVertexOneSided",
+            "title": "A one-sided right-handed weight replaces the symmetric average at both weak vertices of $Q_\\beta$"
+          }
+        ]
       },
       "q_beta_nine_strand": {
         "status": "Conditional",
@@ -610,7 +1034,20 @@
             "lean_ref": "qou:QOU.Nuclear.NineStrandConditionalDischarge.StrongChargeSymmetryK3",
             "title": "Strong charge symmetry $\\chi_{pp} = \\chi_{nn}$ on the three-nucleon triangle"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "q_beta_free_neutron",
+            "verified": true,
+            "note": "tritium Q-value is the neutron Q-value minus a Coulomb term"
+          },
+          {
+            "row": "coulomb_3h_3he_watson_fcc",
+            "verified": false,
+            "note": "the Coulomb term is presumed to be this row; the basis does not name it"
+          }
+        ],
+        "name": "tritium beta-decay Q-value"
       },
       "v_weak": {
         "status": "Conditional",
@@ -626,7 +1063,15 @@
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "m_p",
+            "verified": false,
+            "note": "the paper table gives the scale as a multiple of the proton mass; the row gloss does not name it"
+          }
+        ],
+        "name": "electroweak scale"
       },
       "g_a_zero": {
         "status": "Conditional",
@@ -641,6 +1086,23 @@
             "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
             "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
+          }
+        ],
+        "name": "nucleon axial coupling"
+      },
+      "g_a_shared_g": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonMagneticMoment.lean",
+        "basis_excerpt": "class SharedGWithinLargeNcBand",
+        "gloss": "g_A = G(q_0) d with the magnetic row's G = 3 - 4/[3]_{q_0} and d = [3]/[2]^2; no fitted parameter, conditional on SharedGWithinLargeNcBand (no instance): the two G's agree within the large-N_c relative band 1/N_c^2",
+        "conjectures": [
+          {
+            "label": "conj:shared-g-within-large-nc-band",
+            "md": "folio/quantum-observable-universe/eightfold-way/shared-g-within-large-nc-band.md",
+            "lean_ref": "qou:QOU.StandardModel.NucleonMagneticMoment.SharedGWithinLargeNcBand",
+            "title": "The axial and magnetic spin-isospin elements agree within the large-$N_c$ band"
           }
         ]
       },
@@ -658,7 +1120,15 @@
             "lean_ref": "qou:QOU.StandardModel.NucleonMagneticMoment.SharedSpinIsospinElement",
             "title": "One spin-isospin element for the magnetic and axial channels"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "g_a_zero",
+            "verified": true,
+            "note": "shares the coupling G with the axial coupling"
+          }
+        ],
+        "name": "proton-to-neutron moment ratio"
       },
       "v_ud_cayley": {
         "status": "Conditional",
@@ -674,7 +1144,8 @@
             "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           }
-        ]
+        ],
+        "name": "Cabibbo matrix element"
       },
       "gamma_p_kms": {
         "status": "Conditional",
@@ -718,7 +1189,25 @@
             "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "v_weak",
+            "verified": true,
+            "note": "Fermi constant from the Bring-Schwinger fixed point"
+          },
+          {
+            "row": "g_a_zero",
+            "verified": true,
+            "note": "axial coupling at the base point"
+          },
+          {
+            "row": "v_ud_cayley",
+            "verified": true,
+            "note": "Cabibbo matrix element at the base point"
+          }
+        ],
+        "name": "neutron lifetime, bare phase space"
       },
       "tau_n_coulomb": {
         "status": "Conditional",
@@ -746,7 +1235,25 @@
             "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "v_weak",
+            "verified": true,
+            "note": "Fermi constant from the Bring-Schwinger fixed point"
+          },
+          {
+            "row": "g_a_zero",
+            "verified": true,
+            "note": "axial coupling at the base point"
+          },
+          {
+            "row": "v_ud_cayley",
+            "verified": true,
+            "note": "Cabibbo matrix element at the base point"
+          }
+        ],
+        "name": "neutron lifetime, Coulomb phase space"
       },
       "tau_n_outer": {
         "status": "Conditional",
@@ -780,7 +1287,20 @@
             "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
             "title": "Outer radiative dressing of the neutron-decay electron"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "tau_n_coulomb",
+            "verified": true,
+            "note": "the Coulomb-phase-space lifetime divided by the outer correction"
+          },
+          {
+            "row": "alpha_form_b",
+            "verified": false,
+            "note": "the basis says 'the model alpha' without naming the form"
+          }
+        ],
+        "name": "neutron lifetime with outer correction"
       },
       "bbn_mass5_gap": {
         "status": "Derived",
@@ -825,8 +1345,8 @@
           {
             "label": "conj:uniform-sphere-fcc-charge",
             "md": "folio/quantum-observable-universe/observations/uniform-sphere-fcc-charge.md",
-            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.UniformSphereFccCharge",
-            "title": "Uniform-sphere nuclear charge at the FCC site volume"
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge",
+            "title": "Uniform-sphere charge on the FCC cell volume"
           }
         ]
       },
@@ -889,16 +1409,24 @@
           {
             "label": "conj:uniform-sphere-fcc-charge",
             "md": "folio/quantum-observable-universe/observations/uniform-sphere-fcc-charge.md",
-            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.UniformSphereFccCharge",
-            "title": "Uniform-sphere nuclear charge at the FCC site volume"
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge",
+            "title": "Uniform-sphere charge on the FCC cell volume"
           },
           {
             "label": "conj:alpha-preformation-unity",
             "md": "folio/quantum-observable-universe/observations/alpha-preformation-unity.md",
-            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.AlphaPreformationUnity",
-            "title": "Full α preformation in ⁸Be"
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity",
+            "title": "The α-cluster formation probability is one"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "alpha_form_b",
+            "verified": true,
+            "note": "uses the Form B fine-structure constant"
+          }
+        ],
+        "name": "beryllium-8 width"
       },
       "network_cycle_rank_jump": {
         "status": "Derived",
@@ -929,8 +1457,8 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 31,
-      "Unclassified": 7
+      "Conditional": 41,
+      "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []
   },

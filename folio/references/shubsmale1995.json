@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "shubsmale1995",
+  "type": "article-journal",
+  "title": "On the intractability of Hilbert's Nullstellensatz and an algebraic version of \"NP ≠ P?\"",
+  "author": [
+    {
+      "family": "Shub",
+      "given": "M."
+    },
+    {
+      "family": "Smale",
+      "given": "S."
+    }
+  ],
+  "container-title": "Duke Mathematical Journal",
+  "volume": 81,
+  "issue": 1,
+  "page": "47-54",
+  "DOI": "10.1215/S0012-7094-95-08105-8",
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  }
+}
