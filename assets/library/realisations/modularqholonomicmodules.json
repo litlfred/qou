@@ -154,40 +154,12 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15Monodromy",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal.lean",
-      "line": 56
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15Monodromy",
-     "description": {
-      "layer": "L2",
-      "text": "The `M = (1)` clause of Theorem 1.5, on the locus where the fundamental solutions are"
-     },
-     "usedBy": [
-      {
-       "label": "rem:phi-q-aj-machinery-identification-details",
-       "title": "Quantum A-polynomial saddle regimes and the $\\\\Phi_q$--$\\\\mathrm{Li}_2^q$ correspondence",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:phi-q-aj-machinery-identification-details"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.OmegaSModular",
      "keyword": "def",
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal.lean",
-      "line": 82
+      "line": 33
      },
      "package": "qou",
      "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal",
@@ -215,7 +187,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal.lean",
-      "line": 91
+      "line": 42
      },
      "package": "qou",
      "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal",
@@ -223,6 +195,34 @@
      "description": {
       "layer": "L2",
       "text": "**Theorem 1.5** of Garoufalidis–Wheeler, up to its two named inputs."
+     },
+     "usedBy": [
+      {
+       "label": "rem:phi-q-aj-machinery-identification-details",
+       "title": "Quantum A-polynomial saddle regimes and the $\\\\Phi_q$--$\\\\mathrm{Li}_2^q$ correspondence",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:phi-q-aj-machinery-identification-details"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15Monodromy",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal/MonodromyOfJTP.lean",
+      "line": 19
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyOfJTP",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyOfJTP/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15Monodromy",
+     "description": {
+      "layer": "L2",
+      "text": "The `M = (1)` clause of Theorem 1.5, on the locus where the fundamental solutions are"
      },
      "usedBy": [
       {

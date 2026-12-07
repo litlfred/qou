@@ -26,6 +26,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-explicit-alpha-k-h3"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wedderburn-bratteli-recursion"
+  ],
   "tags": [
     "wedderburn",
     "bratteli",
@@ -95,7 +98,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><em>Derivation.</em> The closed form is the Markov-trace weight, not a postulate: <code class="language-math math-inline">y_{(a,b)}</code> equals the Ocneanu weight <code class="language-math math-inline">w_{(a,b)}(z)</code> at <code class="language-math math-inline">z = q^3/(q^2+1)</code>, the weight of the unique Markov trace on the Hecke tower at that parameter. On two rows the hook-content product telescopes to <code class="language-math math-inline">q^{2b}(1 + q^2 + \cdots + q^{2(a-b)})/(q^2+1)^{a+b}</code>, which is <code class="language-math math-inline">[a-b+1]_q/[2]_q^{a+b}</code>. Every shape with three or more rows has weight <code class="language-math math-inline">0</code> there, so the trace factors through the Temperley–Lieb quotient.</p>
 <p>This recursion confirms that <code class="language-math math-inline">\alpha_k(H_n)</code> at a fixed <code class="language-math math-inline">k</code> involves only finitely many strata. The tower of Jones-Markov weights propagates without requiring expensive <code class="language-math math-inline">p(n) \times p(n)</code> linear-system solves.</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/wedderburn-bratteli-recursion.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/wedderburn-bratteli-recursion.md</a>.</p>
@@ -105,6 +108,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Wedderburn--Bratteli recursion for Jones--Markov weights $y_\lambda$ at $H_n(R, q)$</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-explicit-alpha-k-h3</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-wedderburn-bratteli-recursion</dd>
 <dt>tags</dt><dd><ul><li>wedderburn</li><li>bratteli</li><li>recursion</li><li>jones-markov</li><li>y-lambda</li><li>q-content</li><li>hoefsmit</li><li>structural-derivation</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.wedderburn_bratteli_recursion</dd>
 <dt>text</dt><dd>wedderburn-bratteli-recursion.md</dd>

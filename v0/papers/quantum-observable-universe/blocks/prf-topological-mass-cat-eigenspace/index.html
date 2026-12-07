@@ -61,53 +61,23 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-topological-mass-cat-eigenspace</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:topological-mass-cat-eigenspace">en/quantum-observable-universe/#prf:topological-mass-cat-eigenspace</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the eigenspace decomposition (categorical).</strong> <strong>Proof.</strong> By the (<a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass identity</a>), the mass of <code class="language-math math-inline">\varrho</code> is</p>
-<pre><code class="language-math math-display">  \mathfrak{m}(\varrho)
-  = 
-  \bigl\lVert
-  \mathrm{tr}\bigl(
-    (\int_A \otimes \mathrm{id})
-    \circ \Delta
-    \circ \varrho
-  \bigr)
-  \bigr\rVert.</code></pre>
-<p>The integrand <code class="language-math math-inline">\alpha = (\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho</code> is an element of <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A_{n+1})</code>.
-The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> involution <code class="language-math math-inline">\hat{\tau}_n</code>
-(<a href="../../../../../en/quantum-observable-universe/#def:descent-involution"><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> involution</a>) decomposes this algebra
-into the direct sum
-<code class="language-math math-inline">\mathcal{A}_{n+1}^{\mathrm{desc}} \oplus \mathcal{A}_{n+1}^{\mathrm{trans}}</code>
-(<a href="../../../../../en/quantum-observable-universe/#prop:descent-eigenspaces"><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> eigenspaces</a>):</p>
-<pre><code class="language-math math-display">  \alpha =  \hat{\tau}_n(\alpha) +  (\alpha - \hat{\tau}_n(\alpha)).</code></pre>
-<p>When the <a href="../../../../../en/quantum-observable-universe/#def:frobenius-pairing">Frobenius pairing</a> is compatible with the <code class="language-math math-inline">*</code>-involution
-(<code class="language-math math-inline">\langle \alpha^*, \beta \rangle = \overline{\langle \alpha, \beta \rangle}</code>),
-the idempotent decomposition is orthogonal with respect to the
-Frobenius norm.  Therefore:</p>
-<pre><code class="language-math math-display">  \lVert \alpha \rVert^2
-  = 
-  \lVert \hat{\tau}_n(\alpha) \rVert^2
-  + 
-  \lVert \alpha - \hat{\tau}_n(\alpha) \rVert^2.</code></pre>
-<p>The categorical trace is linear, so
-<code class="language-math math-inline">\mathrm{tr}(\alpha) = \mathrm{tr}(\hat{\tau}_n(\alpha)) +
-\mathrm{tr}(\alpha - \hat{\tau}_n(\alpha))</code> in
-<code class="language-math math-inline">\mathrm{End}(\mathbf{1}) \cong R</code>. The two traces are scalars, and
-for scalars <code class="language-math math-inline">a, b</code> one has <code class="language-math math-inline">\lvert a + b\rvert^2 = \lvert a\rvert^2 +
-\lvert b\rvert^2</code> exactly when <code class="language-math math-inline">\mathrm{Re}(a \bar b) = 0</code>; the
-orthogonality of <code class="language-math math-inline">\hat{\tau}_n(\alpha)</code> and <code class="language-math math-inline">\alpha - \hat{\tau}_n(\alpha)</code>
-in <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A_{n+1})</code> does not imply this condition for
-their traces. Under the additional hypothesis
-<code class="language-math math-inline">\mathrm{Re}\bigl(\mathrm{tr}(\hat{\tau}_n(\alpha))\,
-\overline{\mathrm{tr}(\alpha - \hat{\tau}_n(\alpha))}\bigr) = 0</code> the
-Pythagorean identity gives</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the eigenspace decomposition (categorical).</strong> <strong>Proof.</strong> The idea is that an idempotent splits a space into its image and its kernel, and the splitting is orthogonal exactly when the idempotent is self-adjoint. Hypothesis (S) supplies that, which gives the first identity; the second follows from the first only after passing to traces, where a separate condition on two complex numbers is needed.</p>
+<p>By the <a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass identity</a>, the mass of <code class="language-math math-inline">\varrho</code> is <code class="language-math math-inline">\mathfrak{m}(\varrho) = \lVert \mathrm{tr}(\alpha) \rVert</code>, and <code class="language-math math-inline">\alpha</code> is read as an element of <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A_{n+1})</code> as in the statement. The <a href="../../../../../en/quantum-observable-universe/#def:descent-involution">descent projection</a> <code class="language-math math-inline">\hat{\tau}_n = \ell_n \circ \mathfrak{d}_{n+1}</code> satisfies <code class="language-math math-inline">\hat{\tau}_n^2 = \hat{\tau}_n</code>, because <code class="language-math math-inline">\mathfrak{d}_{n+1} \circ \ell_n = \mathrm{id}</code>. Hence <code class="language-math math-inline">\hat{\tau}_n(\alpha)</code> lies in the image <code class="language-math math-inline">\mathcal{A}_{n+1}^{\mathrm{desc}}</code> and <code class="language-math math-inline">\alpha - \hat{\tau}_n(\alpha)</code> in the kernel <code class="language-math math-inline">\mathcal{A}_{n+1}^{\mathrm{trans}}</code>, since <code class="language-math math-inline">\hat{\tau}_n(\alpha - \hat{\tau}_n(\alpha)) = \hat{\tau}_n(\alpha) - \hat{\tau}_n^2(\alpha) = 0</code>. This is the splitting of the <a href="../../../../../en/quantum-observable-universe/#prop:descent-eigenspaces">descent eigenspaces</a>.</p>
+<p>The two pieces are orthogonal. Using (S) to move <code class="language-math math-inline">\hat{\tau}_n</code> across the inner product,</p>
+<pre><code class="language-math math-display">  \langle \hat{\tau}_n(\alpha),\, \alpha - \hat{\tau}_n(\alpha) \rangle
+  =
+  \langle \alpha,\, \hat{\tau}_n(\alpha) - \hat{\tau}_n^2(\alpha) \rangle
+  =
+  0 .</code></pre>
+<p>Expanding <code class="language-math math-inline">\lVert x + y \rVert^2 = \lVert x \rVert^2 + 2\,\mathrm{Re}\langle x, y \rangle + \lVert y \rVert^2</code> with <code class="language-math math-inline">x = \hat{\tau}_n(\alpha)</code> and <code class="language-math math-inline">y = \alpha - \hat{\tau}_n(\alpha)</code>, the cross term vanishes and the first identity follows. Without (S) the image and kernel of an idempotent can meet at any angle, and the cross term need not vanish.</p>
+<p>For the second identity pass to traces. The trace is linear, so <code class="language-math math-inline">\mathrm{tr}(\alpha) = a + b</code> with <code class="language-math math-inline">a = \mathrm{tr}(\hat{\tau}_n(\alpha))</code> and <code class="language-math math-inline">b = \mathrm{tr}(\alpha - \hat{\tau}_n(\alpha))</code>, two complex numbers. The same expansion in <code class="language-math math-inline">\mathbb{C}</code> gives <code class="language-math math-inline">\lvert a + b \rvert^2 = \lvert a \rvert^2 + 2\,\mathrm{Re}(a \bar b) + \lvert b \rvert^2</code>. Orthogonality of <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code> in <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A_{n+1})</code> says nothing about <code class="language-math math-inline">\mathrm{Re}(a \bar b)</code>, which is why the statement assumes it vanishes; under that assumption</p>
 <pre><code class="language-math math-display">  \mathfrak{m}(\varrho)^2
-  = 
-  \bigl\lVert
-  \mathrm{tr}(\hat{\tau}_n(\alpha))
-  \bigr\rVert^2
-  + 
-  \bigl\lVert
-  \mathrm{tr}(\alpha - \hat{\tau}_n(\alpha))
-  \bigr\rVert^2.</code></pre>
+  =
+  \lvert a + b \rvert^2
+  =
+  \bigl\lVert \mathrm{tr}(\hat{\tau}_n(\alpha)) \bigr\rVert^2
+  +
+  \bigl\lVert \mathrm{tr}(\alpha - \hat{\tau}_n(\alpha)) \bigr\rVert^2 .</code></pre>
 <p><code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-lemma" markdown="1">

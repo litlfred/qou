@@ -63,41 +63,71 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-mobius-energy</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:mobius-energy">en/quantum-observable-universe/#prf:mobius-energy</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Categorical recovery of Möbius energy.</strong> The proof proceeds in three steps.</p>
-<p><em>Step 1: Gauge fixing via the categorical volume constraint.</em>
-The categorical volume constraint fixes the gauge group to
-<code class="language-math math-inline">G = \mathrm{SU}(2)</code>, acting on the <code class="language-math math-inline">\mathbb{CP}^1</code> fibre by
-Möbius transformations. This ensures that <code class="language-math math-inline">E_{\mathrm{cat}}(\gamma)</code>
-is invariant under the full Möbius group
-<code class="language-math math-inline">\mathrm{PSL}(2, \mathbb{C})</code>, matching the conformal invariance
-of the classical functional.</p>
-<p><em>Step 2: Expansion of the Frobenius--Hopf kernel.</em>
-By
-(<a href="../../../../../en/quantum-observable-universe/#lem:mobius-energy-frobenius-kernel">classical limit of the Frobenius--Hopf kernel</a>),
-the integrand collapses to <code class="language-math math-inline">1/\lvert \gamma(s) - \gamma(t) \rvert^2</code>
-at <code class="language-math math-inline">q = 1</code>.</p>
-<p><em>Step 3: Subtraction of the self-energy.</em>
-The diagonal regularization in the categorical integral (exclusion
-of <code class="language-math math-inline">\mathrm{diag} \subset S^1 \times S^1</code>) matches the arc-length
-subtraction <code class="language-math math-inline">1/D(\gamma(s),\gamma(t))^2</code> in the classical Möbius
-energy. In the <code class="language-math math-inline">q</code>-deformed setting, this subtraction arises
-accordingly from the antipode <code class="language-math math-inline">S</code> of the Hopf structure: the
-self-pairing <code class="language-math math-inline">\int_A(\gamma(s)^* \cdot S(\gamma(s)))</code> cancels the
-short-distance divergence at <code class="language-math math-inline">s = t</code>, leaving a finite integral
-that agrees with <code class="language-math math-inline">E(\gamma)/4</code> up to an Euler characteristic
-correction <code class="language-math math-inline">\chi(\Sigma_\gamma) \cdot \mathrm{const}</code>, where
-<code class="language-math math-inline">\Sigma_\gamma</code> is any Seifert surface spanning <code class="language-math math-inline">\gamma</code>.</p>
-<p><em>Scope.</em> The classical identity
-<code class="language-math math-inline">\lim_{q \to 1} E_{\mathrm{cat}}(\varrho) = E(\varrho)/4 +
-\text{const}</code> is stated in the archimedean realisation <code class="language-math math-inline">K =
-\mathbb{R}</code>; the right-hand side <code class="language-math math-inline">E(\varrho)</code> is a Lebesgue
-integral on <code class="language-math math-inline">S^1 \times S^1</code>. Under a surreal lift (see
-<a href="../../../../../en/quantum-observable-universe/#app:surreals">appendix on surreal lift</a>), the left-hand side
-<code class="language-math math-inline">E_{\mathrm{cat}}</code> lifts verbatim (categorical operations only)
-and <code class="language-math math-inline">\lim_{q \to 1}</code> becomes
-<code class="language-math math-inline">\mathrm{st} \circ \text{eval}_{q = 1 + \varepsilon}</code>; the
-right-hand side remains in <code class="language-math math-inline">\mathbb{R}</code> as an external anchor.
-Lebesgue measure is not used inside QOU. <code class="language-math math-inline">\square</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Categorical recovery of Möbius energy.</strong> The idea is to compare the two double integrals integrand by integrand at
+<code class="language-math math-inline">q = 1</code>. Both are integrals over pairs of points <code class="language-math math-inline">(s, t)</code> on the circle; the
+classical one weights a pair by the inverse square of its chord minus the
+inverse square of its arc. So it is enough to see that, in the limit, the
+categorical integrand produces the same inverse-square term, that its
+treatment of the diagonal produces the same subtraction, and that what is
+left over is a fixed multiple and a fixed shift. Each comparison uses
+one hypothesis of the statement: the first rests on the two reductions of
+<a href="../../../../../en/quantum-observable-universe/#lem:mobius-energy-frobenius-kernel">the kernel lemma</a>, the second on the
+regularisation hypothesis (R), and the third on the normalisation hypothesis
+(N). The construction does not yet derive these, so the result is conditional
+on them.</p>
+<p><em>Step 1: the two-point kernel.</em> Away from the diagonal, the categorical
+integrand is the Frobenius–Hopf kernel
+<code class="language-math math-inline">\mathrm{tr}\bigl(\Delta(\varrho(s)) \otimes \Delta(\varrho(t))\bigr)</code> paired,
+through <code class="language-math math-inline">\star_q</code>, with the line-element factor
+<code class="language-math math-inline">\lVert d\varrho/ds \wedge_q d\varrho/dt \rVert</code>. By
+<a href="../../../../../en/quantum-observable-universe/#lem:mobius-energy-frobenius-kernel">the kernel lemma</a>, at each pair with
+<code class="language-math math-inline">\varrho(s) \neq \varrho(t)</code> the kernel tends to
+<code class="language-math math-inline">1/\lvert \varrho(s) - \varrho(t) \rvert^2</code> as <code class="language-math math-inline">q \to 1</code>. This is exactly the
+first term of the classical integrand, and it is the term that makes the
+classical energy singular: as <code class="language-math math-inline">t \to s</code> it grows like
+<code class="language-math math-inline">1/(s - t)^2</code>, which is not integrable on <code class="language-math math-inline">S^1 \times S^1</code>.</p>
+<p><em>Step 2: the diagonal.</em> Removing the diagonal from the domain does not by
+itself cure that singularity, because the divergence comes from pairs that
+are close to the diagonal, not from the diagonal itself. The classical energy
+cures it by subtracting <code class="language-math math-inline">1/D(\varrho(s), \varrho(t))^2</code>: near the diagonal
+chord and arc agree to second order, so the difference of the two inverse
+squares stays bounded and the integral converges. The categorical side must
+therefore supply a matching subtraction. In the Hopf structure the natural
+candidate is the self-pairing through the antipode,
+<code class="language-math math-inline">\int_A\bigl(\varrho(s)^* \cdot S(\varrho(s))\bigr)</code>, which removes the
+contribution of a point paired with itself. Hypothesis (R) of the statement
+says that in the limit this self-pairing contributes exactly
+<code class="language-math math-inline">-1/D(\varrho(s), \varrho(t))^2</code>, up to terms whose integral does not depend
+on <code class="language-math math-inline">\varrho</code>.</p>
+<p><em>Step 3: the normalisation.</em> At <code class="language-math math-inline">q = 1</code> the deformed wedge and the Frobenius
+form become their classical counterparts, and the remaining factors in front
+of the kernel combine into a multiple of the classical line element
+<code class="language-math math-inline">\lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert</code>. The wedge factor
+<code class="language-math math-inline">\lVert d\varrho/ds \wedge d\varrho/dt \rVert</code> by itself is
+<code class="language-math math-inline">\lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert \sin\theta</code>, where
+<code class="language-math math-inline">\theta</code> is the angle between the two tangents, so the multiple is not forced by
+the wedge alone; hypothesis (N) of the statement fixes it to be
+<code class="language-math math-inline">\tfrac14 \lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert</code>.</p>
+<p><em>Conclusion.</em> With Step 1 for the singular term, (R) for the subtraction and
+(N) for the prefactor, the limit of the categorical integrand is
+<code class="language-math math-inline">\tfrac14</code> times the classical integrand plus terms whose integral is
+independent of <code class="language-math math-inline">\varrho</code>. Integrating over <code class="language-math math-inline">S^1 \times S^1</code> gives
+<code class="language-math math-inline">\lim_{q \to 1} E_{\mathrm{cat}}(\varrho) = \tfrac14 E(\varrho) + \text{const}</code>.
+The constant collects the <code class="language-math math-inline">\varrho</code>-independent terms of (R); nothing in the
+argument pins it down, which is why the proposition records only the affine
+shape of the limit and its slope.</p>
+<p><em>Möbius invariance.</em> The classical energy <code class="language-math math-inline">E</code> is invariant under Möbius
+transformations of the ambient space (Freedman–He–Wang). Because the limit
+is an affine function of <code class="language-math math-inline">E</code> with a fixed slope and shift, it inherits that
+invariance: a Möbius image of <code class="language-math math-inline">\varrho</code> has the same classical energy and
+hence the same limiting categorical energy. Invariance of <code class="language-math math-inline">E_{\mathrm{cat}}</code>
+at <code class="language-math math-inline">q \neq 1</code> is a separate statement and is not used.</p>
+<p><em>Scope.</em> The identity is stated in the archimedean realisation
+<code class="language-math math-inline">K = \mathbb{R}</code>, since its right-hand side is a Lebesgue integral on
+<code class="language-math math-inline">S^1 \times S^1</code>. Under a surreal lift (see
+<a href="../../../../../en/quantum-observable-universe/#app:surreals">appendix on surreal lift</a>), the left-hand side lifts verbatim
+and <code class="language-math math-inline">\lim_{q \to 1}</code> becomes <code class="language-math math-inline">\mathrm{st} \circ \text{eval}_{q = 1 + \varepsilon}</code>;
+the right-hand side remains in <code class="language-math math-inline">\mathbb{R}</code> as an external anchor. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-lemma" markdown="1">
 

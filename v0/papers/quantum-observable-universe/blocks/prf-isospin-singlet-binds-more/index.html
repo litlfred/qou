@@ -32,7 +32,7 @@
     "nn-channel",
     "convention-d"
   ],
-  "leanRef": "qou:QOU.Nuclear.InterfaceScalar.singlet_binds_more",
+  "leanRef": "qou:QOU.QBeta.InterfaceScalar.singlet_binds_more",
   "text": "isospin-singlet-binds-more-proof.md",
   "provenance": "authored"
 }
@@ -68,33 +68,17 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-isospin-singlet-binds-more</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:isospin-singlet-binds-more">en/quantum-observable-universe/#prf:isospin-singlet-binds-more</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof: the positive numerator, and the transport to binding energy.</strong></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: the positive numerator, and the transport to binding energy.</strong> The two interface scalars share the denominator <code class="language-math math-inline">q + q^{-1}</code>, and their numerators add up to it: <code class="language-math math-inline">(z + q^{-1}) + (q - z) = q + q^{-1}</code>, so <code class="language-math math-inline">\mu_+ + \mu_- = 1</code>. The triplet and singlet channels therefore split the free trace between them, and the claim <code class="language-math math-inline">\mu_- &#x3C; \mu_+</code> says that the singlet receives the smaller share. Comparing the shares comes down to the sign of one rational function of <code class="language-math math-inline">q</code>, which we compute in closed form. Binding is a decreasing function of the scalar, so the smaller scalar gives the larger binding.</p>
 <h2>The inequality</h2>
-<p>Both scalars carry the same denominator <code class="language-math math-inline">q + q^{-1}</code>, which is positive for <code class="language-math math-inline">q > 0</code>,
-and the ordering therefore reduces to the numerators: <code class="language-math math-inline">\mu_- &#x3C; \mu_+</code> is equivalent
-to <code class="language-math math-inline">q - z &#x3C; z + q^{-1}</code>, that is to <code class="language-math math-inline">h &#x3C; 2z</code> with <code class="language-math math-inline">h = q - q^{-1}</code>.</p>
-<p>Substituting <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> and clearing denominators turns <code class="language-math math-inline">2z - h</code> into a closed form
-rather than an estimate:</p>
+<p>The common denominator <code class="language-math math-inline">q + q^{-1}</code> is positive for <code class="language-math math-inline">q > 0</code>, so <code class="language-math math-inline">\mu_- &#x3C; \mu_+</code> is equivalent to the inequality of numerators <code class="language-math math-inline">q - z &#x3C; z + q^{-1}</code>, that is, to <code class="language-math math-inline">h &#x3C; 2z</code> with <code class="language-math math-inline">h = q - q^{-1}</code>. Substituting the Markov parameter <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> and putting everything over one denominator gives the exact value of the gap:</p>
 <pre><code class="language-math math-display">  2\,\frac{q^{3}}{q^{2}+1} \;-\; \Bigl(q - \frac1q\Bigr)
   \;=\; \frac{2q^{4} - (q^{2}-1)(q^{2}+1)}{q\,(q^{2}+1)}
   \;=\; \frac{q^{4}+1}{q\,(q^{2}+1)} .</code></pre>
-<p>The numerator <code class="language-math math-inline">q^{4}+1</code> and the denominator <code class="language-math math-inline">q(q^{2}+1)</code> are both strictly positive
-for <code class="language-math math-inline">q > 0</code>, so <code class="language-math math-inline">2z - h > 0</code> identically. Dividing by the common positive denominator
-restores the inequality on the scalars.</p>
-<p>Nothing in the computation is specific to the aether parameter, and nothing is
-approximate: the quantity whose sign is at issue has been written as a ratio of
-positives, which is the strongest form the claim admits.</p>
+<p>The middle step uses <code class="language-math math-inline">(q^2-1)(q^2+1) = q^4 - 1</code>, so the numerator is <code class="language-math math-inline">2q^4 - q^4 + 1 = q^4 + 1</code>. Both <code class="language-math math-inline">q^{4}+1</code> and <code class="language-math math-inline">q(q^{2}+1)</code> are strictly positive for <code class="language-math math-inline">q > 0</code>, hence <code class="language-math math-inline">2z - h > 0</code> for every <code class="language-math math-inline">q > 0</code>. Dividing by the positive denominator <code class="language-math math-inline">q + q^{-1}</code> gives <code class="language-math math-inline">\mu_- &#x3C; \mu_+</code>. The argument uses only the field operations and the ordering, so it holds over any ordered field containing <code class="language-math math-inline">q > 0</code>, and no particular value of <code class="language-math math-inline">q</code> enters.</p>
 <h2>Transport to binding energy</h2>
-<p>The scalar <code class="language-math math-inline">\mu_T</code> is an element of <code class="language-math math-inline">\mathbb{Q}(q)</code>; the binding of a channel is its comparison reading <code class="language-math math-inline">B_T = -\alpha \log \mu_T</code>, taken after evaluation at a real <code class="language-math math-inline">q</code> (<a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass identity</a>, comparison paragraph), with <code class="language-math math-inline">\alpha > 0</code> the energy
-scale. Since <code class="language-math math-inline">\log</code> is strictly increasing on the positive reals and <code class="language-math math-inline">\mu_- > 0</code>, the
-inequality <code class="language-math math-inline">\mu_- &#x3C; \mu_+</code> gives <code class="language-math math-inline">\log \mu_- &#x3C; \log \mu_+</code>, and multiplying by
-<code class="language-math math-inline">-\alpha</code> reverses it:</p>
+<p>The binding of a channel is read from its scalar as <code class="language-math math-inline">B_T = -\alpha \log \mu_T</code>, with <code class="language-math math-inline">\alpha > 0</code> the energy scale (<a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass identity</a>, comparison paragraph). Both scalars are positive: <code class="language-math math-inline">\mu_- > 0</code> because <code class="language-math math-inline">q - z = q/(q^2+1) > 0</code>, and <code class="language-math math-inline">\mu_+ > \mu_-</code>. Since <code class="language-math math-inline">\log</code> is strictly increasing on the positive reals, <code class="language-math math-inline">\mu_- &#x3C; \mu_+</code> gives <code class="language-math math-inline">\log \mu_- &#x3C; \log \mu_+</code>, and multiplying by <code class="language-math math-inline">-\alpha &#x3C; 0</code> reverses the inequality:</p>
 <pre><code class="language-math math-display">  B_+ \;=\; -\alpha\log\mu_+ \;&#x3C;\; -\alpha\log\mu_- \;=\; B_- .</code></pre>
-<p>The transport step is where the argument leaves the algebra and enters the
-archimedean sector, since <code class="language-math math-inline">\log</code> is a real-analytic function and the energy scale is
-a physical quantity. The inequality it transports, however, was established over an
-ordered field with no such input, so the two halves of the proof sit on opposite
-sides of the algebraic→archimedean wall and only the second is specialised.</p>
+<p>This step uses only that the logarithm is strictly increasing on positive elements and that <code class="language-math math-inline">\alpha</code> is positive. The real logarithm, taken after evaluating at a real <code class="language-math math-inline">q</code>, is one such comparison. The singlet therefore binds more than the triplet at every <code class="language-math math-inline">q > 0</code>. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -107,7 +91,7 @@ sides of the algebraic→archimedean wall and only the second is specialised.</p
 <dt>title</dt><dd>Proof: the positive numerator, and the transport to binding energy</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-isospin-singlet-binds-more</li><li>papers/quantum-observable-universe/blocks/def-mass-identity</li></ul></dd>
 <dt>tags</dt><dd><ul><li>isospin</li><li>nn-channel</li><li>convention-d</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Nuclear.InterfaceScalar.singlet_binds_more</dd>
+<dt>leanRef</dt><dd>qou:QOU.QBeta.InterfaceScalar.singlet_binds_more</dd>
 <dt>text</dt><dd>isospin-singlet-binds-more-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

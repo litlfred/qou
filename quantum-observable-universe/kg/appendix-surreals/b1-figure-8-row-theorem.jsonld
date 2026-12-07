@@ -12,7 +12,7 @@
   ],
   "label": "prop:b1-figure-8-row-theorem",
   "kind": "proposition",
-  "title": "The depth correspondence is theorem-level at the figure-8 row (Bloch--Suslin + Murakami--Murakami)",
+  "title": "The depth correspondence at the figure-8 row, given the trace evaluation (Bloch--Suslin + Murakami--Murakami)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-b1-soft-sharpness-theorem"
   ],

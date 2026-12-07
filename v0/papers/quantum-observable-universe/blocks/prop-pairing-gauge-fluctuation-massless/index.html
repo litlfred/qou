@@ -27,6 +27,9 @@
     "papers/quantum-observable-universe/blocks/def-frobenius-pairing",
     "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pairing-gauge-fluctuation-massless"
+  ],
   "tags": [
     "pairing",
     "variational",
@@ -89,7 +92,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>The handedness of the Frobenius pairing.</strong> The exact pairing above has evaluation <code class="language-math math-inline">A \otimes A^\vee \to \mathbf{1}</code>, which is not the Frobenius pairing <code class="language-math math-inline">A^\vee \otimes A \to \mathbf{1}</code>. A non-degenerate Frobenius pairing instead makes <code class="language-math math-inline">A \dashv A^\vee</code> exact, with the Frobenius pairing as evaluation and a coevaluation <code class="language-math math-inline">\tilde\eta \colon \mathbf{1} \to A \otimes A^\vee</code>. If <code class="language-math math-inline">\mathbf{C}</code> is a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braided-monoidal-category">braided monoidal category</a>, with braiding <code class="language-math math-inline">\beta</code>, then <code class="language-math math-inline">\beta_{A,A^\vee} \circ \tilde\eta \colon \mathbf{1} \to A^\vee \otimes A</code> is a co-pairing, and the same three conclusions hold for it, with the gauge fluctuation now <code class="language-math math-inline">\lambda \circ ( f \otimes \mathrm{id}_A - \mathrm{id}_{A^\vee} \otimes {}^{\vee}\! f)</code>, where <code class="language-math math-inline">{}^{\vee}\! f \in \mathrm{End}(A)</code> is the left adjoint mate of <code class="language-math math-inline">f</code> for <code class="language-math math-inline">A \dashv A^\vee</code>. The argument is the same, with the mate identity transported through the naturality of <code class="language-math math-inline">\beta</code>.</p>
 <p><em>Scope.</em> The contraction action has rank at most one, so its radical contains far more than the pure-gauge directions; the proposition says that gauge directions are <em>among</em> the zero modes, not that they exhaust them. Without a braiding, a non-degenerate Frobenius pairing supplies no co-pairing <code class="language-math math-inline">\mathbf{1} \to A^\vee \otimes A</code>, and that case is not covered.</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/pairing-gauge-fluctuation-massless.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/pairing-gauge-fluctuation-massless.md</a>.</p>
@@ -99,6 +102,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Pure-gauge fluctuations of a pairing are zero modes of the contraction action</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-frobenius-pairing</li><li>papers/quantum-observable-universe/blocks/def-rigid-monoidal-category</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-pairing-gauge-fluctuation-massless</dd>
 <dt>tags</dt><dd><ul><li>pairing</li><li>variational</li><li>quadratic-action</li><li>gauge-invariance</li><li>zero-mode</li><li>rigid-dual</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Variational.coevaluation_contractionAction_massless</dd>
 <dt>text</dt><dd>pairing-gauge-fluctuation-massless.md</dd>

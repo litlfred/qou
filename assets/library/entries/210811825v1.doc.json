@@ -1226,7 +1226,7 @@
           "heading": false
         },
         {
-          "term": "string fnm",
+          "term": "saving real",
           "heading": false
         }
       ],
@@ -1294,23 +1294,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "border",
-          "heading": false
-        },
-        {
-          "term": "cos",
-          "heading": false
+          "term": "freefem code",
+          "heading": true
         },
         {
           "term": "bring surface",
           "heading": false
         },
         {
-          "term": "code",
-          "heading": true
+          "term": "bolza surface",
+          "heading": false
         },
         {
-          "term": "x-x",
+          "term": "arccosh",
           "heading": false
         },
         {
@@ -1322,11 +1318,15 @@
           "heading": false
         },
         {
-          "term": "theta",
+          "term": "genus",
+          "heading": true
+        },
+        {
+          "term": "gap",
           "heading": false
         }
       ],
-      "extract": "Figure E.1: Fundamental polygon for Bring’s surface The most symmetric surface of genus 4 is Bring’s surface (also referred to as Bring’s curve) [71]. It can be obtained by associating the sides of a hyperbolic icosagon of area 12π, as shown in Figure E.1. Similarly to the Bolza surface and Klein quartic, we conjecture that because it has maximal symmetry among hyperbolic surfaces of genus 4, it also maximizes the",
+      "extract": "> Re-extracted 2026-12-07 from the PDF text layer (pdftotext -layout), replacing an OCR pass that garbled the group presentation and Table E.1. Page snapshots: `../ocr/page-144.png` … `page-150.png`. Structured extract: `../ocr/appendix-e-bring.json`. The FreeFEM code listing keeps pdftotext's letter spacing. Appendix E FreeFEM++ Code for Genus 4 Figure E.1: Fundamental polygon for Bring’s surface The most symmetric",
       "extractCut": true
     },
     {
@@ -1350,6 +1350,14 @@
           "heading": false
         },
         {
+          "term": "lemult",
+          "heading": false
+        },
+        {
+          "term": "multbound",
+          "heading": false
+        },
+        {
           "term": "sart",
           "heading": false
         },
@@ -1364,14 +1372,6 @@
         {
           "term": "code",
           "heading": true
-        },
-        {
-          "term": "sinh",
-          "heading": false
-        },
-        {
-          "term": "rho",
-          "heading": false
         }
       ],
       "extract": "The following block of code helps us to choose the optimal value of L to deﬁne the spectral function h(t) in Section 3.4. We ﬁrst deﬁne “lemult” as the ordered list of lengths of geodesics in the length spectrum, using the formula in Section 3.2, along with their multiplicities. Note that only the multiplicity of the ﬁrst length in the spectrum is precise; all others have been calculated numerically. Also note that",
@@ -1457,19 +1457,19 @@
       "heading": true
     },
     {
-      "term": "cos sin",
-      "heading": false
-    },
-    {
       "term": "arccosh cos",
       "heading": false
     },
     {
-      "term": "csc cos",
+      "term": "hyperbolic surface",
       "heading": false
     },
     {
-      "term": "hyperbolic surface",
+      "term": "arccosh sin",
+      "heading": false
+    },
+    {
+      "term": "arccosh csc",
       "heading": false
     },
     {
@@ -1481,14 +1481,6 @@
       "heading": false
     },
     {
-      "term": "cos border",
-      "heading": false
-    },
-    {
-      "term": "cosh cos",
-      "heading": false
-    },
-    {
       "term": "dirichlet eigenvalue",
       "heading": false
     },
@@ -1497,7 +1489,15 @@
       "heading": false
     },
     {
-      "term": "cos real",
+      "term": "length arccosh",
+      "heading": false
+    },
+    {
+      "term": "cosh cos",
+      "heading": false
+    },
+    {
+      "term": "arccosh cot",
       "heading": false
     }
   ],

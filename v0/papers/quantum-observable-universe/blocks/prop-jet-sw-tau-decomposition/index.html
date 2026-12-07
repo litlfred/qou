@@ -22,7 +22,7 @@
   ],
   "label": "prop:jet-sw-tau-decomposition",
   "kind": "proposition",
-  "title": "The Seiberg–Witten differential is the jet decomposition of the Archimedean realisation",
+  "title": "Jet decomposition of the realised multiplicative integral into Seiberg–Witten periods",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation",
     "papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum"
@@ -67,13 +67,20 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-jet-sw-tau-decomposition</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:jet-sw-tau-decomposition">en/quantum-observable-universe/#prop:jet-sw-tau-decomposition</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>The Seiberg–Witten differential is the jet decomposition of the Archimedean realisation.</strong> Let <code class="language-math math-inline">\tau</code> be the Archimedean realisation functor (step 9 of the canonical chain). Applied to the surface-ordered multiplicative integral of the mass-identity connection--curvature pair over the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exceptional-divisor">exceptional divisor</a> <code class="language-math math-inline">\mathcal{S}_c</code>, it decomposes as the sum over vertical (jet) degrees of the prolonged Seiberg--Witten periods:</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Jet decomposition of the realised multiplicative integral into Seiberg–Witten periods.</strong> Let <code class="language-math math-inline">\tau</code> be the Archimedean realisation functor (step 9 of the canonical chain), a <code class="language-math math-inline">\mathbb{C}</code>-linear map, and consider the surface-ordered multiplicative integral of the mass-identity connection--curvature pair over the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exceptional-divisor">exceptional divisor</a> <code class="language-math math-inline">\mathcal{S}_c</code>, prolonged to a jet tower truncated at a finite order <code class="language-math math-inline">N</code>. Fix a cycle <code class="language-math math-inline">\gamma</code> that avoids the poles of every <code class="language-math math-inline">\lambda_{\mathrm{SW}}^{(n)}</code>, <code class="language-math math-inline">n &#x3C; N</code>, and bounds a region containing a pole set <code class="language-math math-inline">E</code> chosen independently of <code class="language-math math-inline">n</code>. Assume:</p>
+<ol>
+<li><em>(jet splitting)</em> the multiplicative integral is the sum of its <code class="language-math math-inline">n</code>-jet components, <code class="language-math math-inline">n &#x3C; N</code>;</li>
+<li><em>(per-piece identification)</em> for each <code class="language-math math-inline">n &#x3C; N</code>, <code class="language-math math-inline">\tau</code> of the <code class="language-math math-inline">n</code>-jet component equals the prolonged Seiberg--Witten period <code class="language-math math-inline">a_D^{(n)} = \oint_{\gamma}\lambda_{\mathrm{SW}}^{(n)}</code>, with its phase and not only its absolute value.</li>
+</ol>
+<p>Then</p>
 <pre><code class="language-math math-display">\tau\!\left(\mathrm{MI}\!\!\int_{\mathcal{S}_c}\bigl(\nabla_A q,\,L\wedge F^+\bigr)\right)
 \;=\;
-\sum_{n\geq 0} a_D^{(n)}
+\sum_{n&#x3C; N} a_D^{(n)}
 \;=\;
-\sum_{n\geq 0}\oint_{\mathcal{S}_c}\lambda_{\mathrm{SW}}^{(n)}.</code></pre>
-<p>The <code class="language-math math-inline">n=0</code> term is the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> period <code class="language-math math-inline">a_D^{(e)}</code>. Each higher term is the <code class="language-math math-inline">n</code>-th prolonged period of <a href="../../../../../en/quantum-observable-universe/#prop:mi-sw-abelianisation">Abelianisation of the MI integral on exceptional divisors</a>, which <a href="../../../../../en/quantum-observable-universe/#prop:sw-period-residue-sum">The Seiberg–Witten period is an algebraic residue sum</a> identifies as an algebraic residue sum. Consequently, the Seiberg--Witten differential <strong>is the jet-graded decomposition of the Archimedean realisation</strong>. The functor <code class="language-math math-inline">\tau</code> observes the entire prolongation tower simultaneously, and the vertical (jet/body) order <code class="language-math math-inline">n</code> indexes its graded pieces. This provides the structural counterpart, on the realisation side, of the "observe last" principle. The jet tower travels intact through the filtration, and <code class="language-math math-inline">\tau</code> collapses it to the graded sum only at observation.</p>
+\sum_{n&#x3C; N}\oint_{\gamma}\lambda_{\mathrm{SW}}^{(n)}
+\;=\;
+2\pi i\sum_{p\in E}\,\sum_{n&#x3C;N}\mathrm{Res}_p\,\lambda_{\mathrm{SW}}^{(n)}.</code></pre>
+<p>Under its abelianisation hypothesis, <a href="../../../../../en/quantum-observable-universe/#prop:mi-sw-abelianisation">Abelianisation of the MI integral on exceptional divisors</a> gives the Killing-form norm of each <code class="language-math math-inline">n</code>-jet component as <code class="language-math math-inline">\lvert a_D^{(n)}\rvert</code>; hypothesis 2 is the signed strengthening of that identity, and <a href="../../../../../en/quantum-observable-universe/#prop:sw-period-residue-sum">The Seiberg–Witten period is an algebraic residue sum</a> identifies each <code class="language-math math-inline">a_D^{(n)}</code> as an algebraic residue sum. The same identity over the full tower <code class="language-math math-inline">n \geq 0</code> holds if, in addition, the jet series converges in the target of <code class="language-math math-inline">\tau</code> and <code class="language-math math-inline">\tau</code> is continuous for that topology.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -83,7 +90,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:jet-sw-tau-decomposition</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>The Seiberg–Witten differential is the jet decomposition of the Archimedean realisation</dd>
+<dt>title</dt><dd>Jet decomposition of the realised multiplicative integral into Seiberg–Witten periods</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation</li><li>papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-jet-sw-tau-decomposition</dd>
 <dt>leanRef</dt><dd>qou:QOU.Brings.jet_sw_tau_decomposition</dd>

@@ -1709,7 +1709,7 @@
       "pageEnd": 150,
       "target": "../sections/sec-022-freefem-code-for-genus-4.md",
       "narrative": null,
-      "content": "Figure E.1: Fundamental polygon for Bring’s surface\nThe most symmetric surface of genus 4 is Bring’s surface (also referred to as Bring’s\ncurve) [71].\nIt can be obtained by associating the sides of a hyperbolic icosagon of\narea 12π, as shown in Figure E.1. Similarly to the Bolza surface and Klein quartic, we\nconjecture that because it has maximal symmetry among hyperbolic surfaces of genus 4,\nit also maximizes the ﬁrst positive eigenvalue of the Laplace-Beltrami operator among\nsurfaces of this class. In this appendix, we provide a ﬁnite element code for computing the\nﬁrst 100 eigenvalues of Br",
+      "content": "> Re-extracted 2026-12-07 from the PDF text layer (pdftotext -layout), replacing an OCR pass that garbled the group presentation and Table E.1. Page snapshots: `../ocr/page-144.png` … `page-150.png`. Structured extract: `../ocr/appendix-e-bring.json`. The FreeFEM code listing keeps pdftotext's letter spacing.\n\nAppendix E\n\nFreeFEM++ Code for Genus 4\n\n\n\n\n                      Figure E.1: Fundamental polygon for Bring’s surface\n\n\n   The most symmetric surface of genus 4 is Bring’s surface (also referred to as Bring’s\ncurve) [71]. It can be obtained by associating the sides of a hyperbolic icosago",
       "truncated": true,
       "provenance": "ingested",
       "summary": {

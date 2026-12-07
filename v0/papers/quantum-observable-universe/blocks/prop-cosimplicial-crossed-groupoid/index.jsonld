@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Cosimplicial crossed groupoid",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-yekutieli-triple"
+    "papers/quantum-observable-universe/blocks/def-yekutieli-triple",
+    "papers/quantum-observable-universe/blocks/def-ccg-cosimplicial-identities"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-cosimplicial-crossed-groupoid"

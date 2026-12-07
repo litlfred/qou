@@ -27,6 +27,9 @@
     "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
     "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jones-markov-trace"
+  ],
   "cites": [
     "references/jones1987",
     "references/kimlee2018",
@@ -97,7 +100,7 @@ this parameter is forced rather than stipulated: see
 <a href="../../../../../en/quantum-observable-universe/#rem:markov-axioms-primitive">Primitive Markov-trace axioms</a>.</p>
 <p>For each partition <code class="language-math math-inline">\lambda \vdash n</code>, the restriction of <code class="language-math math-inline">\mathrm{tr}_M</code> to the irreducible <code class="language-math math-inline">H_n(\mathbb{C}, q)</code>-module <code class="language-math math-inline">S_\lambda</code> is the scalar multiple <code class="language-math math-inline">y_\lambda \chi_\lambda</code>, with explicit Young-diagram weights given by Vaughan F. R. Jones <span class="cite" data-keys="jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>, Hans Wenzl <span class="cite" data-keys="wenzl1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>, Rosa C. Orellana <span class="cite" data-keys="orellana1998">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/orellana1998/">Orellana 1999</a>]</span>, and Meinolf Geck and Sofia Lambropoulou <span class="cite" data-keys="geck-lambropoulou-2004">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/geck-lambropoulou-2004/">Geck and Lambropoulou 1997</a>]</span>. At <code class="language-math math-inline">z = q^3/(q^2+1)</code> that scalar <strong>vanishes</strong> precisely when <code class="language-math math-inline">\ell(\lambda) \geq 3</code>: the fibre <code class="language-math math-inline">V</code> is the two-dimensional fundamental of <code class="language-math math-inline">\mathrm{SU}_q(2)</code> <span class="cite" data-keys="jimbo1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>, so no partition with three or more rows survives Schur–Weyl, and <code class="language-math math-inline">\mathrm{tr}_M</code> is faithful on the two-row partitions and on nothing else. The vanishing blocks span the radical of the trace form; the quotient is the algebra of Harold Neville Vazeille Temperley and Elliott H. Lieb <span class="cite" data-keys="temperley-lieb1971">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/temperley-lieb1971/">Temperley and Lieb 1971</a>]</span>, <code class="language-math math-inline">H_n(q)/\mathrm{rad} \cong \mathrm{TL}_n(q)</code>, and the surviving <code class="language-math math-inline">\sum \dim^2</code> is the Catalan number <code class="language-math math-inline">C_n</code> — <code class="language-math math-inline">2, 5, 14, 42, 132, 429</code> for <code class="language-math math-inline">n = 2, \ldots, 7</code>. For any braid <code class="language-math math-inline">\beta</code>, <code class="language-math math-inline">\mathrm{tr}_M(\rho_n(\beta))</code> computes the Jones polynomial of the closure <code class="language-math math-inline">\hat{\beta}</code> up to framing.</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.md</a>.</p>
@@ -107,6 +110,7 @@ this parameter is forced rather than stipulated: see
 <dt>kind</dt><dd>theorem</dd>
 <dt>title</dt><dd>Existence and non-degeneracy of the Markov trace (Jones, 1987)</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-braid-action-tensor</li><li>papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-jones-markov-trace</dd>
 <dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/kimlee2018</li><li>references/wenzl1988</li><li>references/orellana1998</li><li>references/geck-lambropoulou-2004</li><li>references/jimbo1986</li><li>references/temperley-lieb1971</li></ul></dd>
 <dt>tags</dt><dd><ul><li>hecke-algebra</li><li>markov-trace</li><li>jones-polynomial</li><li>external-proof</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Braiding.jonesMarkov_H3_conventionD</dd>

@@ -22,9 +22,10 @@
   ],
   "label": "rem:categorical-q-ext-deriv-remark",
   "kind": "remark",
-  "title": "Action of $d_q$ on horizontal and vertical forms",
+  "title": "Horizontal and vertical components of $d_q$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv"
+    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
   "tags": [
@@ -66,7 +67,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-categorical-q-ext-deriv-remark</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:categorical-q-ext-deriv-remark">en/quantum-observable-universe/#rem:categorical-q-ext-deriv-remark</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark I.2.134</span> <strong>Action of <code class="language-math math-inline">d_q</code> on horizontal and vertical forms.</strong> The operator <code class="language-math math-inline">d_q</code> acts as <code class="language-math math-inline">q^{-1}d</code> on horizontal forms and as <code class="language-math math-inline">d</code> on vertical forms. The operators <code class="language-math math-inline">d_q</code> and <code class="language-math math-inline">\delta_q</code> exist and are unique.</p>
+<p><span class="fa-block-kind">Remark I.2.138</span> <strong>Horizontal and vertical components of <code class="language-math math-inline">d_q</code>.</strong> The operator <code class="language-math math-inline">d_q</code> rescales the horizontal component of the output of <code class="language-math math-inline">d</code> by <code class="language-math math-inline">q^{-1}</code> and leaves its vertical component unchanged: with <code class="language-math math-inline">\pi_V = \varTheta_A \wedge \iota_\xi</code> the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-contact-projection">contact projection</a> and <code class="language-math math-inline">\pi_H = \mathrm{id} - \pi_V</code>,</p>
+<pre><code class="language-math math-display">  \pi_H \circ d_q = q^{-1}\, \pi_H \circ d, \qquad \pi_V \circ d_q = \pi_V \circ d .</code></pre>
+<p>These identities constrain the components of <code class="language-math math-inline">d_q\alpha</code>, not the restriction of <code class="language-math math-inline">d_q</code> to horizontal or vertical inputs: on a horizontal form <code class="language-math math-inline">\alpha</code>, <code class="language-math math-inline">d_q\alpha</code> differs from <code class="language-math math-inline">q^{-1}d\alpha</code> by <code class="language-math math-inline">(1 - q^{-1})\,\pi_V d\alpha</code>, which need not vanish. The operator <code class="language-math math-inline">d_q</code> <a href="../../../../../en/quantum-observable-universe/#prop:categorical-q-ext-deriv-exists">exists</a> and is the <a href="../../../../../en/quantum-observable-universe/#prop:categorical-q-ext-deriv-unique">unique</a> morphism with these two components for fixed <code class="language-math math-inline">d</code>, <code class="language-math math-inline">\pi_V</code> and <code class="language-math math-inline">q</code>; the <code class="language-math math-inline">q</code>-adjoint <code class="language-math math-inline">\delta_q</code> is its adjoint with respect to the dagger structure, and so is determined by <code class="language-math math-inline">d_q</code>.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -76,8 +79,8 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>rem:categorical-q-ext-deriv-remark</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>Action of $d_q$ on horizontal and vertical forms</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv</dd>
+<dt>title</dt><dd>Horizontal and vertical components of $d_q$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv</li><li>papers/quantum-observable-universe/blocks/def-categorical-reeb</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv</dd>
 <dt>tags</dt><dd><ul><li>exterior-derivative</li><li>deformation</li></ul></dd>
 <dt>text</dt><dd>categorical-q-ext-deriv-remark.md</dd>

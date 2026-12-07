@@ -25,10 +25,15 @@
   "title": "Inner product on intertwiner spaces",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-basis",
-    "papers/quantum-observable-universe/blocks/rem-adjoint-trace"
+    "papers/quantum-observable-universe/blocks/rem-adjoint-trace",
+    "papers/quantum-observable-universe/blocks/rem-spin-half-representation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pawlowski-leitner-inner-product"
   ],
   "cites": [
-    "references/leitnerpawloski2004"
+    "references/leitnerpawloski2004",
+    "references/okounkov-vershik1996"
   ],
   "tags": [
     "inner-product",
@@ -73,25 +78,29 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-inner-product</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:pawlowski-leitner-inner-product">en/quantum-observable-universe/#prop:pawlowski-leitner-inner-product</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition I.2.36</span> <strong>Inner product on intertwiner spaces.</strong> The adjoint trace induces an inner product on the intertwiner spaces. For <code class="language-math math-inline">\phi, \psi \in \mathrm{Hom}_{\mathrm{SU}(2)}(V_j, V_{1/2}^{\otimes n})</code>, define:</p>
+<p><span class="fa-block-kind">Proposition I.2.36</span> <strong>Inner product on intertwiner spaces.</strong> The adjoint trace induces an inner product on the intertwiner spaces. For <code class="language-math math-inline">\phi, \psi \in \mathrm{Hom}_{\mathrm{SU}(2)}(V_j, V_{1/2}^{\otimes n})</code>, the composite <code class="language-math math-inline">\phi^{\dagger} \circ \psi</code> is an endomorphism of <code class="language-math math-inline">V_j</code>, where <code class="language-math math-inline">\phi^{\dagger}</code> is the adjoint for the <code class="language-math math-inline">\mathrm{SU}(2)</code>-invariant Hermitian product on <code class="language-math math-inline">V_{1/2}^{\otimes n}</code>. Define:</p>
 <pre><code class="language-math math-display">  \langle \phi, \psi \rangle_{\mathrm{PL}}
   = 
-  \mathrm{tr}_{\mathrm{Ad}}\!\bigl(\phi^{\dagger} \circ \psi\bigr)
+  \mathrm{tr}_{V_j}\!\bigl(\phi^{\dagger} \circ \psi\bigr)
   = 
-  \int_A \!\circ \mu \circ (\phi^{\dagger} \circ \psi \otimes \mathrm{id}) \circ \mathrm{coev}_{V_j}.</code></pre>
+  \widetilde{\mathrm{ev}}_{V_j} \circ \bigl((\phi^{\dagger} \circ \psi) \otimes \mathrm{id}_{V_j^{\vee}}\bigr) \circ \mathrm{coev}_{V_j}.</code></pre>
 <div class="fa-tex"><a id="eq:pawlei-inner-product-diagram"></a><div class="tex-ph"><strong>[Diagram: not yet rendered]</strong><details><summary>LaTeX source</summary><pre>\begin{equation}\label{eq:pawlei-inner-product-diagram}
 \begin{tikzcd}[row sep=2.5em, column sep=3em]
   \mathbf{1} \ar[r, &quot;\mathrm{coev}_{V_j}&quot;]
   &amp; V_j \otimes V_j^{\vee}
-    \ar[r, &quot;\phi^{\dagger} \circ \psi \otimes \mathrm{id}&quot;]
-  &amp; A \otimes V_j^{\vee}
-    \ar[r, &quot;\int_A \circ \mu&quot;]
+    \ar[r, &quot;(\phi^{\dagger} \circ \psi) \otimes \mathrm{id}&quot;]
+  &amp; V_j \otimes V_j^{\vee}
+    \ar[r, &quot;\widetilde{\mathrm{ev}}_{V_j}&quot;]
   &amp; \mathbf{1}
 \end{tikzcd}
 \end{equation}</pre></details></div></div>
-<p>The PawLei basis <code class="language-math math-inline">\{T_{\lambda}\}</code> is strictly orthogonal under this pairing: <code class="language-math math-inline">\langle T_{\lambda}, T_{\mu} \rangle_{\mathrm{PL}} = \delta_{\lambda\mu} \|T_{\lambda}\|^2</code>, where the squared norm is a positive rational computable directly from the hook lengths of <code class="language-math math-inline">\lambda</code>.</p>
-<p>This orthogonality guarantees two physical structures. First, any categorical <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hadron">hadron</a> state of valence <code class="language-math math-inline">n</code> admits a unique, orthogonal expansion into partial-wave amplitudes. Second, the inner product coincides with the restriction of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-pairing">Frobenius pairing</a> to <code class="language-math math-inline">\mathrm{End}(V_j) \subset A</code>. This compatibility ensures that integration over the gauge fibre commutes with the decomposition of physical states.</p>
+<p>Then:</p>
+<ol>
+<li><code class="language-math math-inline">\langle \cdot, \cdot \rangle_{\mathrm{PL}}</code> is a positive-definite Hermitian form on <code class="language-math math-inline">\mathrm{Hom}_{\mathrm{SU}(2)}(V_j, V_{1/2}^{\otimes n})</code>.</li>
+<li>The Gelfand--Tsetlin basis <code class="language-math math-inline">\{T_{\lambda}\}</code>, indexed by the same standard Young tableaux as the <a href="../../../../../en/quantum-observable-universe/#prop:pawlowski-leitner-basis">PawLei basis</a>, is orthogonal: <code class="language-math math-inline">\langle T_{\lambda}, T_{\mu} \rangle_{\mathrm{PL}} = \delta_{\lambda\mu}\, (2j+1)</code>. Here <code class="language-math math-inline">T_{\lambda}</code> is the composite of isometric inclusions <code class="language-math math-inline">V_{s_m} \hookrightarrow V_{s_{m-1}} \otimes V_{1/2}</code> along the spin path <code class="language-math math-inline">0 = s_0, s_1, \ldots, s_n = j</code> recorded by <code class="language-math math-inline">\lambda</code>.</li>
+</ol>
 </div>
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/pawlowski-leitner-inner-product.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/pawlowski-leitner-inner-product.md</a>.</p>
@@ -100,8 +109,9 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:pawlowski-leitner-inner-product</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Inner product on intertwiner spaces</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-basis</li><li>papers/quantum-observable-universe/blocks/rem-adjoint-trace</li></ul></dd>
-<dt>cites</dt><dd>references/leitnerpawloski2004</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-basis</li><li>papers/quantum-observable-universe/blocks/rem-adjoint-trace</li><li>papers/quantum-observable-universe/blocks/rem-spin-half-representation</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-pawlowski-leitner-inner-product</dd>
+<dt>cites</dt><dd><ul><li>references/leitnerpawloski2004</li><li>references/okounkov-vershik1996</li></ul></dd>
 <dt>tags</dt><dd><ul><li>inner-product</li><li>intertwiner</li><li>orthogonality</li><li>pawlowski-leitner</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.PawLeiInnerProduct</dd>
 <dt>text</dt><dd>pawlowski-leitner-inner-product.md</dd>

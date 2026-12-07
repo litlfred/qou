@@ -22,7 +22,7 @@
   ],
   "label": "prf:markov-trace-antipode-polynomial-symmetry",
   "kind": "proof",
-  "title": "Proof of Antipode-induced polynomial symmetry $q^{20} p(1/q) = -p(q)$ of the proton Markov trace closed form",
+  "title": "Proof of anti-self-reciprocity $q^{20} p(1/q) = -p(q)$ of the proton closed-form numerator",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-markov-trace-antipode-polynomial-symmetry"
   ],
@@ -61,13 +61,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-markov-trace-antipode-polynomial-symmetry</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:markov-trace-antipode-polynomial-symmetry">en/quantum-observable-universe/#prf:markov-trace-antipode-polynomial-symmetry</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Antipode-induced polynomial symmetry <code class="language-math math-inline">q^{20} p(1/q) = -p(q)</code> of the proton Markov trace closed form.</strong> One proves this by direct expansion. Substituting <code class="language-math math-inline">q \mapsto 1/q</code> in <code class="language-math math-inline">p(q)</code>:</p>
-<pre><code class="language-math math-display">  p(1/q) \;=\; q^{-20} + q^{-18} + 2 q^{-12} - 2 q^{-8} - q^{-2} - 1.</code></pre>
-<p>Multiplying by <code class="language-math math-inline">q^{20}</code>:</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of anti-self-reciprocity <code class="language-math math-inline">q^{20} p(1/q) = -p(q)</code> of the proton closed-form numerator.</strong> <strong>Proof.</strong> Multiplying <code class="language-math math-inline">p(1/q)</code> by <code class="language-math math-inline">q^{20}</code> reverses the coefficient list of a polynomial of degree <code class="language-math math-inline">20</code>: the coefficient of <code class="language-math math-inline">q^k</code> in <code class="language-math math-inline">q^{20} p(1/q)</code> is the coefficient <code class="language-math math-inline">c_{20-k}</code> of <code class="language-math math-inline">q^{20-k}</code> in <code class="language-math math-inline">p(q)</code>. So the identity says that reversing the list negates it, and it is enough to check the six non-zero coefficients in pairs.</p>
+<p>Substituting <code class="language-math math-inline">q \mapsto 1/q</code> and multiplying by <code class="language-math math-inline">q^{20}</code> sends each monomial <code class="language-math math-inline">q^k</code> to <code class="language-math math-inline">q^{20-k}</code>:</p>
 <pre><code class="language-math math-display">  q^{20} \cdot p(1/q) \;=\; 1 + q^{2} + 2 q^{8} - 2 q^{12} - q^{18} - q^{20}.</code></pre>
-<p>One compares this term by term to:</p>
-<pre><code class="language-math math-display">  -p(q) \;=\; -q^{20} - q^{18} - 2 q^{12} + 2 q^{8} + q^{2} + 1.</code></pre>
-<p>The two expressions are equal coefficient-by-coefficient. Each term flips sign under the <code class="language-math math-inline">q^{20}</code>-shift. Each pair of exchanged degrees <code class="language-math math-inline">(0, 20)</code>, <code class="language-math math-inline">(2, 18)</code>, and <code class="language-math math-inline">(8, 12)</code> contributes equal magnitudes with opposite signs. <code class="language-math math-inline">\square</code></p>
+<p>The non-zero coefficients of <code class="language-math math-inline">p</code> sit in the three exchanged pairs of degrees <code class="language-math math-inline">(0, 20)</code>, <code class="language-math math-inline">(2, 18)</code> and <code class="language-math math-inline">(8, 12)</code>, with values <code class="language-math math-inline">(-1, 1)</code>, <code class="language-math math-inline">(-1, 1)</code> and <code class="language-math math-inline">(-2, 2)</code>. In each pair the two coefficients are negatives of each other, so <code class="language-math math-inline">c_k = -c_{20-k}</code> for every <code class="language-math math-inline">k</code> (the remaining coefficients are zero on both sides). Hence the reversed polynomial is</p>
+<pre><code class="language-math math-display">  -p(q) \;=\; -q^{20} - q^{18} - 2 q^{12} + 2 q^{8} + q^{2} + 1 ,</code></pre>
+<p>which agrees term by term with the display above. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -77,7 +76,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prf:markov-trace-antipode-polynomial-symmetry</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>title</dt><dd>Proof of Antipode-induced polynomial symmetry $q^{20} p(1/q) = -p(q)$ of the proton Markov trace closed form</dd>
+<dt>title</dt><dd>Proof of anti-self-reciprocity $q^{20} p(1/q) = -p(q)$ of the proton closed-form numerator</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-markov-trace-antipode-polynomial-symmetry</dd>
 <dt>text</dt><dd>markov-trace-antipode-polynomial-symmetry-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

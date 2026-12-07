@@ -36,7 +36,7 @@
     "nuclear",
     "binding-energy"
   ],
-  "leanRef": "qou:QOU.Archimedean.generator_volume_decomposition",
+  "leanRef": "qou:QOU.Archimedean.generator_volume_decomposition_ordered",
   "text": "generator-volume-decomposition.md",
   "leanSource": "generator-volume-decomposition.lean",
   "provenance": "authored"
@@ -73,7 +73,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:generator-volume-decomposition">en/quantum-observable-universe/#prop:generator-volume-decomposition</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Nuclear energy as a sum of generator volumes via Chebyshev recurrence.</strong> The canonical trace decomposes as a sum of generator volumes. A <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a> product computes each generator's volume. These terms organize as a jet expansion in the nucleon count.</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Nuclear energy as a sum of generator volumes via Chebyshev recurrence.</strong> For a nuclear word in ordered form, with the generators in increasing order and each in one contiguous block <code class="language-math math-inline">a_i\sigma_i + b_i</code>, the canonical trace factorises over the generators, so its logarithm decomposes as a sum of generator volumes. Without the ordering the factorisation fails in general: the word <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> returns to <code class="language-math math-inline">\sigma_0</code> after <code class="language-math math-inline">\sigma_1</code>, and <code class="language-math math-inline">\mathrm{tr}_M(\sigma_0\sigma_1\sigma_0) = hz^2 + z \neq z^3</code>, with <code class="language-math math-inline">h = q - q^{-1}</code>. A <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a> product computes each generator's volume. These terms organize as a jet expansion in the nucleon count.</p>
 <p>At each generator <code class="language-math math-inline">\sigma_i</code>, nucleon <code class="language-math math-inline">i</code> crosses with subsequent nucleons. These crossings act on <code class="language-math math-inline">\sigma_i</code> and reduce via the Hecke relation to a linear combination:</p>
 <pre><code class="language-math math-display">  \prod_{j=i+1}^{A-1} C_{ij}(\sigma_i)
   = 
@@ -89,7 +89,7 @@ addEventListener("DOMContentLoaded", () => {
 <h2>The jet bundle structure</h2>
 <p>The generator volumes form a section of a jet bundle over the nuclear configuration space. The base is the space of nucleon-type assignments.</p>
 <h2>Generator volume profile</h2>
-<p>The Markov-traced volume at generator <code class="language-math math-inline">\sigma_i</code> is <code class="language-math math-inline">\hat{V}_i = z \cdot a_i + b_i</code>. The canonical trace decomposes accordingly.</p>
+<p>The Markov-traced volume at generator <code class="language-math math-inline">\sigma_i</code> is <code class="language-math math-inline">\hat{V}_i = z \cdot a_i + b_i</code>. For a word in ordered form the canonical trace is the product <code class="language-math math-inline">\prod_i \hat{V}_i</code>.</p>
 <h2>The volume of the ideal</h2>
 <p>The Gröbner--Shirshov ideal absorbs the difference between the unreduced weight and the reduced weight. The total ideal volume measures the portion of the naive crossing count absorbed by double-crossing resolutions.</p>
 <h2>Connection to the Reeb decomposition</h2>
@@ -106,7 +106,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Nuclear energy as a sum of generator volumes via Chebyshev recurrence</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-groebner-shirshov-energy</dd>
 <dt>tags</dt><dd><ul><li>generator-volume</li><li>chebyshev</li><li>hecke-algebra</li><li>energy</li><li>factorization</li><li>braid-word</li><li>nuclear</li><li>binding-energy</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Archimedean.generator_volume_decomposition</dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.generator_volume_decomposition_ordered</dd>
 <dt>text</dt><dd>generator-volume-decomposition.md</dd>
 <dt>leanSource</dt><dd>generator-volume-decomposition.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

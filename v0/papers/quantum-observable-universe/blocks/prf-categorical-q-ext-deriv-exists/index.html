@@ -24,7 +24,8 @@
   "kind": "proof",
   "title": "Proof of existence of the categorical $q$-exterior derivative",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-q-ext-deriv-exists"
+    "papers/quantum-observable-universe/blocks/prop-categorical-q-ext-deriv-exists",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
   ],
   "text": "categorical-q-ext-deriv-exists-proof.md",
   "provenance": "authored"
@@ -66,8 +67,10 @@ categorical de Rham differential <code class="language-math math-inline">d</code
 <code class="language-math math-inline">\pi_V \circ d</code>.
 <code class="language-math math-inline">d \colon \Omega^k(A) \to \Omega^{k+1}(A)</code> is the non-commutative de
 Rham differential, part of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-connection">categorical connection</a> data.
-<code class="language-math math-inline">\pi_V</code> is a morphism by the
-<a href="../../../../../en/quantum-observable-universe/#def:weight-decomposition">weight decomposition</a>.  The scalar
+The contact projection <code class="language-math math-inline">\pi_V = \varTheta_A \wedge \iota_\xi</code> is a
+morphism, the composite of contraction with the
+<a href="../../../../../en/quantum-observable-universe/#def:categorical-reeb">categorical Reeb derivation</a> <code class="language-math math-inline">\xi</code> and left
+multiplication by its dual form <code class="language-math math-inline">\varTheta_A</code>.  The scalar
 <code class="language-math math-inline">q^{-1}</code> and <code class="language-math math-inline">(1 - q^{-1})</code> act via the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a>, and
 scalar multiplication and addition of morphisms exist in any
 <code class="language-math math-inline">R</code>-linear category.  The composite <code class="language-math math-inline">d_q</code> is therefore a morphism
@@ -82,7 +85,7 @@ in <code class="language-math math-inline">\mathbf{C}</code>.</p>
 <dt>label</dt><dd>prf:categorical-q-ext-deriv-exists</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of existence of the categorical $q$-exterior derivative</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-categorical-q-ext-deriv-exists</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-q-ext-deriv-exists</li><li>papers/quantum-observable-universe/blocks/def-categorical-reeb</li></ul></dd>
 <dt>text</dt><dd>categorical-q-ext-deriv-exists-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

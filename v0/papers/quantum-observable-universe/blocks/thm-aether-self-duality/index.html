@@ -26,6 +26,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-aether-self-duality"
+  ],
   "cites": [
     "references/yekutieli2015",
     "references/kock2004",
@@ -74,12 +77,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-aether-self-duality</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:aether-self-duality">en/quantum-observable-universe/#thm:aether-self-duality</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Theorem I.2.105</span> <strong>Self-duality of the algebraic layer.</strong> Let the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> algebra <code class="language-math math-inline">A</code> be finite and projective over <code class="language-math math-inline">R</code> and <em>symmetric</em>: its Frobenius form <code class="language-math math-inline">\lambda \colon A \to \mathbf{1}</code> satisfies <code class="language-math math-inline">\lambda(ab) = \lambda(ba)</code>. Then <code class="language-math math-inline">\lambda</code> induces a quasi-isomorphism between <code class="language-math math-inline">A</code> and its <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-rigid-dualizing-complex">rigid dualizing complex</a> <code class="language-math math-inline">\omega_A^\bullet</code>:</p>
+<p><span class="fa-block-kind">Theorem I.2.108</span> <strong>Self-duality of the algebraic layer.</strong> Let <code class="language-math math-inline">k</code> be a field, and let the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> algebra <code class="language-math math-inline">A</code> be finite-dimensional over <code class="language-math math-inline">k</code> and <em>symmetric</em>: its Frobenius form <code class="language-math math-inline">\lambda \colon A \to \mathbf{1}</code> satisfies <code class="language-math math-inline">\lambda(ab) = \lambda(ba)</code>. Then <code class="language-math math-inline">\lambda</code> induces a quasi-isomorphism between <code class="language-math math-inline">A</code> and its <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-rigid-dualizing-complex">rigid dualizing complex</a> <code class="language-math math-inline">\omega_A^\bullet</code>:</p>
 <pre><code class="language-math math-display">A \xrightarrow{ \sim } \omega_A^\bullet \quad\text{in } D(A).</code></pre>
 <p>The non-degenerate <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-pairing">Frobenius pairing</a> <code class="language-math math-inline">\langle a, b \rangle_F = \lambda(\mu(a \otimes b))</code> defines an <code class="language-math math-inline">A</code>-bimodule map <code class="language-math math-inline">\varphi \colon A \to \omega_A^\bullet</code> whose cone is acyclic. Symmetry is what makes <code class="language-math math-inline">\varphi</code> a map of bimodules. For a Frobenius form that is not symmetric, <code class="language-math math-inline">\lambda(ab) = \lambda(b\,\nu(a))</code> for the Nakayama automorphism <code class="language-math math-inline">\nu</code>, and the same construction identifies <code class="language-math math-inline">\omega_A^\bullet</code> with the twisted bimodule <code class="language-math math-inline">{}_1A_\nu</code> instead of <code class="language-math math-inline">A</code> <span class="cite" data-keys="lorenz2011">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lorenz2011/">Lorenz 2011</a>]</span>.</p>
-<p>This quasi-isomorphism implies a Serre-type duality <code class="language-math math-inline">\mathrm{Ext}^i_A(M, A) \cong H^{d-i}(M)^\vee</code> for finitely generated <code class="language-math math-inline">A</code>-modules <code class="language-math math-inline">M</code>. The composition <code class="language-math math-inline">\varepsilon \circ \mu</code> factors through the Frobenius form, providing a categorical trace on <code class="language-math math-inline">\mathrm{End}(A)</code>. Because <code class="language-math math-inline">\omega_A^\bullet</code> is rigid, the quasi-isomorphism is unique.</p>
+<p>This quasi-isomorphism implies a Serre-type duality <code class="language-math math-inline">\mathrm{Ext}^i_A(M, A) \cong H^{d-i}(M)^\vee</code> for finitely generated <code class="language-math math-inline">A</code>-modules <code class="language-math math-inline">M</code>. Because <code class="language-math math-inline">\omega_A^\bullet</code> is rigid, it is unique up to a unique isomorphism compatible with its rigidifying isomorphism; the map <code class="language-math math-inline">\varphi</code> is unique up to multiplication by a central unit of <code class="language-math math-inline">A</code>, the freedom in the choice of <code class="language-math math-inline">\lambda</code>.</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/substrate-self-duality.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/substrate-self-duality.md</a>.</p>
@@ -89,6 +92,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>theorem</dd>
 <dt>title</dt><dd>Self-duality of the algebraic layer</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-aether-self-duality</dd>
 <dt>cites</dt><dd><ul><li>references/yekutieli2015</li><li>references/kock2004</li><li>references/lorenz2011</li><li>references/yekutieli2010</li></ul></dd>
 <dt>tags</dt><dd><ul><li>self-duality</li><li>frobenius</li><li>dualizing-complex</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.AlgebraicSubstrate.SelfDualPairingData</dd>

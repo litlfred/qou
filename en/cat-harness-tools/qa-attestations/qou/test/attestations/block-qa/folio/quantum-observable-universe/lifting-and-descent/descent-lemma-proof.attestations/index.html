@@ -376,6 +376,21 @@
       &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice only. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] S↔L: sibling `descent_surjective` is a `def … : Prop` over a caller-supplied map, never asserted (the file says so honestly); `lean.ref` `QOU.DescentLemma` names a namespace, not a declaration; QOU-preservation and G_q-intertwining unencoded. S↔P: Step 1 defines r_n by ε on the first factor of A⊗Ω¹(A), which lands in Ω¹(A), not A; \&quot;unit section η⊗id : Ω¹(A)↪A⊗Ω¹(A)\&quot; embeds Ω¹, not A; Step 3 \&quot;since we recover A\&quot; identifies A_{n-1} with A, conflating levels; the statement is about End_C(A_n)→End_C(A_{n-1}) but the proof proves a map of section algebras Γ(J¹S_n,…)&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;df6004db76d5&quot;,
+        &quot;ts&quot;: &quot;49c058bff37f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:narrative-proofs-D-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T14:19:04.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ba19ed1f0285cb34efd50d49a262a6409135e16f&quot;,
+      &quot;notes&quot;: &quot;Old objections obsolete: Step 1 now builds l_n, r_n from the tangent algebra at level n (A_{n-1} in place of A) with r_n l_n = id, not from A x Omega1; Step 2 separates A_0 = A from higher levels; lean.ref is now QOU.descentHom_surjective, a proved theorem. Steps 3-4 derive surjectivity, multiplicativity on the commutant of e_n, the M_k -&gt; M_j obstruction and equivariance from r_n l_n = id and the Hopf property, matching the sorry-free Lean; the section-algebra identification is stated as taken from the fibre functor.&quot;
     }
   ],
   &quot;da-lean-narrative-divergence&quot;: [

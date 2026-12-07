@@ -37,7 +37,7 @@
     "groebner-shirshov",
     "optimization"
   ],
-  "leanRef": "qou:QOU.Confinement.nucleon_ordering_factorization",
+  "leanRef": "qou:QOU.Interactions.nucleon_ordering_factorization_of_wedderburn",
   "text": "nucleon-ordering-factorization.md",
   "provenance": "authored"
 }
@@ -79,8 +79,9 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \mathrm{tr}_M(\mathcal{N})
   =
   W_{\mathrm{sym}} \cdot S(\pi)
-  + W_{\mathrm{std}} \cdot (z \cdot a_\pi + b_\pi)
+  + W_{\mathrm{std}} \cdot \mathrm{tr}\bigl(\rho_{\mathrm{std}}(\mathcal{N}(\pi))\bigr)
   + W_{\mathrm{alt}} \cdot A(\pi)</code></pre>
+<p><em>where <code class="language-math math-inline">\rho_{\mathrm{std}}(\mathcal{N}(\pi))</code> is the ordered product of the <code class="language-math math-inline">2 \times 2</code> standard-channel matrices of the nucleon and crossing factors of <code class="language-math math-inline">\mathcal{N}(\pi)</code>.</em></p>
 <p><em>(i) Ordering independence of scalar channels.</em>
 <em>The symmetric product <code class="language-math math-inline">S(\pi)</code> and alternating product <code class="language-math math-inline">A(\pi)</code> remain independent of the ordering <code class="language-math math-inline">\pi</code> for a fixed composition.</em></p>
 <p><em>(ii) Standard-channel factorization.</em>
@@ -109,7 +110,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Nucleon-level ordering factorization via jet-descended confinement</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-confinement-topological</li><li>papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility</li><li>papers/quantum-observable-universe/blocks/def-jet-stratified-reduction</li></ul></dd>
 <dt>tags</dt><dd><ul><li>wedderburn-artin</li><li>transfer-matrix</li><li>ordering</li><li>jet-bundle</li><li>confinement</li><li>groebner-shirshov</li><li>optimization</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Confinement.nucleon_ordering_factorization</dd>
+<dt>leanRef</dt><dd>qou:QOU.Interactions.nucleon_ordering_factorization_of_wedderburn</dd>
 <dt>text</dt><dd>nucleon-ordering-factorization.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

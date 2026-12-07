@@ -113,37 +113,41 @@
 <li><strong>Full-spectrum reporting:</strong> Both sub-part-per-billion successes and large multi-percent structural deficits are reported side by side so that open mathematical derivations remain visible and falsifiable.</li>
 </ul>
 <h3 id="key-results">Key results</h3>
-<p>How close each headline prediction is to experiment. <em>Measurement uncertainty</em> is the experiment&#x27;s own relative 1σ; <em>our relative error</em> is (predicted − measured)/measured; a prediction is <strong>within</strong> the measurement error when it differs from the measured value by at most 1σ_exp. The three calibration inputs (m_e, m_p/m_e, m_π) are matched by construction and are not listed. Full rows, notes and links are in §3.</p>
+<p>How close each headline prediction is to experiment. <em>Predicted</em> is shown as value \(\pm\,\sigma_{\mathrm{pred}}\), where \(\sigma_{\mathrm{pred}}\) is the uncertainty of the calibration inputs (\(m_e\) and \(m_p/m_e\), CODATA 2022) carried through the formula; <em>prediction uncertainty</em> is \(\sigma_{\mathrm{pred}}/\text{predicted}\), its scale in percent. \(\sigma_{\mathrm{pred}}\) does <strong>not</strong> include any error of the model itself: no row carries an estimate of that, and &quot;not computed&quot; means the witness does not carry \(\sigma_{\mathrm{pred}}\) for the row. <em>Measurement uncertainty</em> is the experiment&#x27;s own relative \(1\sigma\), \(\sigma_{\mathrm{exp}}/\text{measured}\); <em>our relative error</em> is (predicted − measured)/measured; a prediction is <strong>within</strong> the measurement error when it differs from the measured value by at most \(1\sigma_{\mathrm{exp}}\). The three calibration inputs (\(m_e\), \(m_p/m_e\), \(m_\pi\)) are matched by construction and are not listed. The status word links its definition; the theorems and conjectures each row rests on are linked in its full row in §3.</p>
 <div class="table-wrap"><table><thead><tr>
 <th style="text-align:left">Observable</th>
-<th style="text-align:right">Predicted</th>
-<th style="text-align:right">Measured</th>
-<th style="text-align:right">Measurement uncertainty σ_exp/measured</th>
+<th style="text-align:right">Predicted \(\pm\,\sigma_{\mathrm{pred}}\)</th>
+<th style="text-align:right">Prediction uncertainty \(\sigma_{\mathrm{pred}}\)/predicted</th>
+<th style="text-align:right">Measured \(\pm\,\sigma_{\mathrm{exp}}\)</th>
+<th style="text-align:right">Measurement uncertainty \(\sigma_{\mathrm{exp}}\)/measured</th>
 <th style="text-align:right">Our relative error</th>
 <th style="text-align:left">Within the measurement error?</th>
 <th style="text-align:left">Status</th>
 </tr></thead><tbody>
 <tr>
 <td style="text-align:left">Muon mass</td>
-<td style="text-align:right"><code>105.65839781 MeV</code></td>
+<td style="text-align:right"><code>105.65839781 ± 3.31e-8 MeV</code></td>
+<td style="text-align:right"><code>3.13 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>105.65837550 ± 2.3e-6 MeV</code></td>
 <td style="text-align:right"><code>2.177 × 10⁻⁶ %</code></td>
 <td style="text-align:right"><code>+2.11206 × 10⁻⁵ %</code></td>
 <td style="text-align:left">no (9.70σ)</td>
-<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/muon-lepton-relation.md"><code>conj:muon-lepton-relation</code></a></td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong></td>
 </tr>
 <tr>
 <td style="text-align:left">Tau-to-electron mass ratio</td>
 <td style="text-align:right"><code>3477.442306</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>3477.23 ± 0.23</code></td>
 <td style="text-align:right"><code>6.61 × 10⁻³ %</code></td>
 <td style="text-align:right"><code>+6.106 × 10⁻³ %</code> (<code>+2.216 × 10⁻³ %</code> PDG-24)</td>
 <td style="text-align:left"><strong>yes</strong>, within 1σ (+0.92σ)</td>
-<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Derived</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md">main theorem or derivation</a></td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Derived</a></strong></td>
 </tr>
 <tr>
 <td style="text-align:left">Kaon-to-pion mass ratio (hadrons)</td>
-<td style="text-align:right"><code>3.537118621</code></td>
+<td style="text-align:right"><code>3.537118621 ± 1.16e-12</code></td>
+<td style="text-align:right"><code>3.28 × 10⁻¹¹ %</code></td>
 <td style="text-align:right"><code>3.537118439 ± 9.3e-5</code></td>
 <td style="text-align:right"><code>2.63 × 10⁻³ %</code></td>
 <td style="text-align:right"><code>+5.1428 × 10⁻⁶ %</code></td>
@@ -152,7 +156,8 @@
 </tr>
 <tr>
 <td style="text-align:left">Charged kaon mass (hadrons)</td>
-<td style="text-align:right"><code>493.67702539 MeV</code></td>
+<td style="text-align:right"><code>493.67702539 ± 6.37e-4 MeV</code></td>
+<td style="text-align:right"><code>1.29 × 10⁻⁴ %</code></td>
 <td style="text-align:right"><code>493.67700000 ± 0.013 MeV</code></td>
 <td style="text-align:right"><code>2.63 × 10⁻³ %</code></td>
 <td style="text-align:right"><code>+5.1428 × 10⁻⁶ %</code></td>
@@ -161,61 +166,68 @@
 </tr>
 <tr>
 <td style="text-align:left">Neutron mass</td>
-<td style="text-align:right"><code>939.73143256 MeV</code></td>
+<td style="text-align:right"><code>939.73143256 ± 2.95e-7 MeV</code></td>
+<td style="text-align:right"><code>3.14 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>939.56542194 ± 4.8e-7 MeV</code></td>
 <td style="text-align:right"><code>5.1 × 10⁻⁸ %</code></td>
-<td style="text-align:right"><code>+1.7669 × 10⁻² %</code> (scored); best: <strong><code>4.47 × 10⁻⁴ %</code></strong> one-sided vertex \((1+o)^{-2}\) (<a href="#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks">others</a>) on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/decay-energy-scale.md"><code>conj:decay-energy-scale</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md"><code>conj:one-sided-vertex-normalisation</code></a></td>
+<td style="text-align:right"><code>+1.7669 × 10⁻² %</code></td>
 <td style="text-align:left">no (345855.45σ)</td>
-<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/decay-energy-scale.md"><code>conj:decay-energy-scale</code></a></td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong></td>
 </tr>
 <tr>
 <td style="text-align:left">Neutron − proton mass difference</td>
-<td style="text-align:right"><code>1.459343130 MeV</code></td>
+<td style="text-align:right"><code>1.459343130 ± 4.57e-10 MeV</code></td>
+<td style="text-align:right"><code>3.13 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>1.293332510 ± 3.8e-7 MeV</code></td>
 <td style="text-align:right"><code>2.9381 × 10⁻⁵ %</code></td>
-<td style="text-align:right"><code>+12.84 %</code> (scored); best: <strong><code>0.32 %</code></strong> one-sided vertex \((1+o)^{-2}\) (<a href="#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks">others</a>) on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/decay-energy-scale.md"><code>conj:decay-energy-scale</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md"><code>conj:one-sided-vertex-normalisation</code></a></td>
+<td style="text-align:right"><code>+12.84 %</code></td>
 <td style="text-align:left">no (436870.05σ)</td>
-<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/decay-energy-scale.md"><code>conj:decay-energy-scale</code></a></td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong></td>
 </tr>
 <tr>
-<td style="text-align:left">Neutron β-decay energy Q_β</td>
-<td style="text-align:right"><code>0.94834 MeV</code></td>
+<td style="text-align:left">Neutron β-decay energy \(Q_\beta\)</td>
+<td style="text-align:right"><code>0.94834 ± 2.97e-10 MeV</code></td>
+<td style="text-align:right"><code>3.13 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>0.78233 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>+21.22 %</code></td>
 <td style="text-align:left">no σ recorded</td>
-<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/decay-energy-scale.md"><code>conj:decay-energy-scale</code></a></td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong></td>
 </tr>
 <tr>
 <td style="text-align:left">Electric charge of p and n</td>
 <td style="text-align:right"><code>+1, 0</code> (\(c = 1/2\))</td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>+1, 0</code> (\(|Q_p + Q_e|/e &lt; 10^{-21}\))</td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>0</code> (exact)</td>
 <td style="text-align:left">exact</td>
-<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Derived</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/computations/u1-hypercharge-assignment.witness.json">main theorem or derivation</a></td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Derived</a></strong></td>
 </tr>
 <tr>
 <td style="text-align:left">Fine-structure constant 1/α (Form C)</td>
-<td style="text-align:right"><code>137.035999174</code></td>
+<td style="text-align:right"><code>137.035999174 ± 7.77e-10</code></td>
+<td style="text-align:right"><code>5.67 × 10⁻¹⁰ %</code></td>
 <td style="text-align:right"><code>137.035999177 ± 2.1e-8</code></td>
 <td style="text-align:right"><code>1.5 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>-2.4 × 10⁻⁹ %</code></td>
 <td style="text-align:left"><strong>yes</strong>, within 1σ (-0.16σ)</td>
-<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md"><code>conj:alpha-em-two-loop-bloch-schwinger</code></a></td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong></td>
 </tr>
 <tr>
 <td style="text-align:left">³He − ³H Coulomb energy</td>
 <td style="text-align:right"><code>0.7578 MeV</code> (<code>0.7736 MeV</code> discrete)</td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>0.7638 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><strong><code>-0.78 %</code></strong> (<code>+1.29 %</code> discrete)</td>
 <td style="text-align:left">no σ recorded</td>
-<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/watson-fcc-thomson-blob-coulomb.md"><code>conj:watson-fcc-thomson-blob-coulomb</code></a></td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong></td>
 </tr>
 <tr>
 <td style="text-align:left">Nuclear rest masses, 2542 nuclei (median)</td>
 <td style="text-align:right">—</td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right">AME2020</td>
 <td style="text-align:right">—</td>
 <td style="text-align:right"><code>5.8 × 10⁻² %</code></td>
@@ -225,6 +237,7 @@
 <tr>
 <td style="text-align:left">Nuclear binding energy, 2542 nuclei (median)</td>
 <td style="text-align:right">—</td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right">AME2020</td>
 <td style="text-align:right">—</td>
 <td style="text-align:right"><code>5.41 %</code></td>
@@ -234,25 +247,27 @@
 <tr>
 <td style="text-align:left">β⁻-decay energy, 1009 nuclei (median)</td>
 <td style="text-align:right">—</td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right">AME2020</td>
 <td style="text-align:right">—</td>
 <td style="text-align:right"><strong><code>129.5 %</code></strong></td>
 <td style="text-align:left">no σ comparison (spread far above AME uncertainty)</td>
-<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/bond-share-is-contact-count.md"><code>conj:bond-share-is-contact-count</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/strong-charge-symmetric.md"><code>conj:strong-charge-symmetric</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/three-strand-port-cap.md"><code>conj:three-strand-port-cap</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/linear-spectral-measure.md"><code>conj:linear-spectral-measure</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md"><code>conj:folded-yukawa-shell-term</code></a>: the binding model the binding rows use (corpus Coulomb); the binding difference carries about 99 % of the squared error and the free-neutron \(Q\) under 1 %; missing asymmetry and pairing shapes dominate</td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong></td>
 </tr>
 <tr>
 <td style="text-align:left">α-decay energy, 1051 nuclei (median)</td>
 <td style="text-align:right">—</td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right">AME2020</td>
 <td style="text-align:right">—</td>
 <td style="text-align:right">Med <code>192.4 %</code> (Mean <code>286.7 %</code>)</td>
 <td style="text-align:left">no σ comparison (spread far above AME uncertainty)</td>
-<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/bond-share-is-contact-count.md"><code>conj:bond-share-is-contact-count</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/strong-charge-symmetric.md"><code>conj:strong-charge-symmetric</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/three-strand-port-cap.md"><code>conj:three-strand-port-cap</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/linear-spectral-measure.md"><code>conj:linear-spectral-measure</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md"><code>conj:folded-yukawa-shell-term</code></a>: \(\delta B_\alpha=-1.23\), med \(\delta\Delta B=+7.97\;\mathrm{MeV}\) (<code>86.8 %</code> \(\ell_1\) slope share)</td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong></td>
 </tr>
 </tbody></table></div>
 <h3 id="how-to-read-this-page">How to read this page</h3>
 <p><strong>How it is organised.</strong> §1 gives the three calibration inputs and the precision floor. §2 gives one summary line per category, then which rows are Conditional and on what (§2b), which rows are built on other rows (§2c), and every conditional under each mass and binding row (§2d). §3 has one table per category, one row per observable. §4 states the scope; §5 lists the open derivations and how this page is regenerated.</p>
-<p><strong>Columns.</strong> In every table of §2 and §3 a relative error is (predicted − measured)/measured in <strong>percent</strong>, written with a power of ten when it is below 0.1 % (so <code>-3.65 × 10⁻⁸ %</code> is −0.365 parts per billion). <em>Measurement uncertainty</em> is σ_exp/|measured|, in the same unit. <em>Pull</em> is (predicted − measured)/σ_exp, in units of σ_exp, and is shown only where the measurement records a σ_exp. <em>dex</em> (α-decay tables only) is log₁₀(predicted/measured). Long remarks sit in numbered notes under each table.</p>
+<p><strong>Columns.</strong> In every table of §2 and §3 a relative error is (predicted − measured)/measured in <strong>percent</strong>, written with a power of ten when it is below 0.1 % (so <code>-3.65 × 10⁻⁸ %</code> is −0.365 parts per billion). <em>Predicted</em> carries \(\pm\,\sigma_{\mathrm{pred}}\) where the witness records it: the uncertainty of the calibration inputs carried through the formula, not an error of the model. <em>Prediction uncertainty</em> is \(\sigma_{\mathrm{pred}}/\text{predicted}\) and <em>measurement uncertainty</em> is \(\sigma_{\mathrm{exp}}/\lvert\text{measured}\rvert\), both in percent. <em>Pull</em> is (predicted − measured)\(/\sigma_{\mathrm{exp}}\), in units of \(\sigma_{\mathrm{exp}}\), and is shown only where the measurement records a \(\sigma_{\mathrm{exp}}\). <em>dex</em> (α-decay tables only) is log₁₀(predicted/measured). Long remarks sit in numbered notes under each table.</p>
 <p><strong>Status of a row.</strong> Each row says how its value was made; the word links to its definition in the <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">estimate-status glossary</a>, and the row links the theorem or conjecture it rests on.</p>
 <div class="table-wrap"><table><thead><tr>
 <th style="text-align:left">Status</th>
@@ -260,7 +275,7 @@
 </tr></thead><tbody>
 <tr>
 <td style="text-align:left"><strong>Calibration</strong></td>
-<td style="text-align:left">A measured input (m_e, m_p/m_e, m_π); compared to itself by construction.</td>
+<td style="text-align:left">A measured input (\(m_e\), \(m_p/m_e\), \(m_\pi\)); compared to itself by construction.</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Derived</strong></td>
@@ -286,7 +301,7 @@
 </tr></thead><tbody>
 <tr>
 <td style="text-align:left">\(q_0\)</td>
-<td style="text-align:left">The deformation parameter, solved from the measured m_p/m_e (the proton calibration).</td>
+<td style="text-align:left">The deformation parameter, solved from the measured \(m_p/m_e\) (the proton calibration).</td>
 </tr>
 <tr>
 <td style="text-align:left">\(\hbar_q\), \(h_A\)</td>
@@ -302,7 +317,7 @@
 </tr>
 <tr>
 <td style="text-align:left">\(\bar\lambda_\pi\)</td>
-<td style="text-align:left">The reduced Compton wavelength of the charged pion, ħc/m_π.</td>
+<td style="text-align:left">The reduced Compton wavelength of the charged pion, \(\hbar c/m_\pi\).</td>
 </tr>
 <tr>
 <td style="text-align:left">\(A\), \(Z\), \(N\)</td>
@@ -313,8 +328,12 @@
 <td style="text-align:left">Nuclear binding energy; β-decay and α-decay energy release.</td>
 </tr>
 <tr>
-<td style="text-align:left">σ_exp</td>
-<td style="text-align:left">The 1σ uncertainty of the measured value.</td>
+<td style="text-align:left">\(\sigma_{\mathrm{exp}}\)</td>
+<td style="text-align:left">The \(1\sigma\) uncertainty of the measured value.</td>
+</tr>
+<tr>
+<td style="text-align:left">\(\sigma_{\mathrm{pred}}\)</td>
+<td style="text-align:left">The uncertainty of a prediction from its calibration inputs (\(m_e\), \(m_p/m_e\), CODATA 2022), carried through the formula by its derivatives. It omits any error of the model itself.</td>
 </tr>
 <tr>
 <td style="text-align:left">Form B, Form C</td>
@@ -886,7 +905,7 @@
 </tbody></table></div>
 <p><em>Dependent rows in the counts.</em> \(R_\infty h c\) (Form B and Form C) is \(\tfrac{1}{2}m_e c^2\alpha^2\), so its error is \(-2\times\) the \(\alpha_{\mathrm{EM}}^{-1}\) error. \(m_K\) is \((m_K/m_\pi)\times m_\pi\), so its error is the \(m_K/m_\pi\) error. The within-\(1\sigma\) and within-\(3\sigma\) counts of Categories 1 and 3 include these as dependent rows, not as independent tests. The \(\mathrm{CH_4}\) and \(\mathrm{CO_2}\) hits in Category 3 are fixed angles with no \(q\) (Table 3.3b).</p>
 <h3 id="2b-conditional-rows-and-the-conjectures-they-rest-on">2b. Conditional rows and the conjectures they rest on</h3>
-<p>A <strong>Conditional</strong> row is computed with no fitted parameter, but its derivation passes through a hypothesis that is not proved. Each such hypothesis is stated as a conjecture in the paper (section <em>Hypotheses behind the conditional predictions</em> of the Observations chapter, and elsewhere where it already existed) and formalised as a Lean class with no instance. A proof of the conjecture would make the row Derived; a refutation would remove it. Rows whose hypothesis is not yet stated as a paper conjecture are listed too, so the gap stays visible: 0 of 45 Conditional rows.</p>
+<p>A <strong>Conditional</strong> row is computed with no fitted parameter, but its derivation passes through a hypothesis that is not proved. Each such hypothesis is stated as a conjecture in the paper (section <em>Hypotheses behind the conditional predictions</em> of the Observations chapter, and elsewhere where it already existed) and formalised as a Lean class with no instance. A proof of the conjecture would make the row Derived; a refutation would remove it. Rows whose hypothesis is not yet stated as a paper conjecture are listed too, so the gap stays visible: 0 of 46 Conditional rows.</p>
 <div class="table-wrap"><table><thead><tr>
 <th style="text-align:left">Row</th>
 <th style="text-align:left">Paper conjecture(s)</th>
@@ -1054,6 +1073,12 @@
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-nuclear-density.md">Coulomb, shell term and Pauli ladder read one nuclear density</a> (<code>conj:one-nuclear-density</code>); <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/site-packed-charge.md">Nuclear charge sits on packed sites one bond apart</a> (<code>conj:site-packed-charge</code>)</td>
 <td style="text-align:left"><code>QOU.Nuclear.OneDensityThreeReadings.OneDensity</code>, <code>QOU.Nuclear.CoulombSiteSum.SitePackedCharge</code></td>
 <td style="text-align:left">the octahedral cell weight (OctahedralCellTerm) and the TF edge share, log-affine in the closed-dihedral fraction (Lean class EdgeShareLogAffineInClosure)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>binding_one_density_octahedral_tf_ladder</code></td>
+<td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-nuclear-density.md">Coulomb, shell term and Pauli ladder read one nuclear density</a> (<code>conj:one-nuclear-density</code>); <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/site-packed-charge.md">Nuclear charge sits on packed sites one bond apart</a> (<code>conj:site-packed-charge</code>); <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md">Pauli-ladder spacing at the radius-law Fermi energy</a> (<code>conj:pauli-ladder-fermi-spacing</code>)</td>
+<td style="text-align:left"><code>QOU.Nuclear.OneDensityThreeReadings.OneDensity</code>, <code>QOU.Nuclear.CoulombSiteSum.SitePackedCharge</code>, <code>QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing</code></td>
+<td style="text-align:left">the octahedral cell weight (OctahedralCellTerm) and the TF edge share (Lean class EdgeShareLogAffineInClosure)</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>mirror_coulomb_watson_fcc</code></td>
@@ -1512,6 +1537,12 @@
 <td style="text-align:left">A1 <code>ThreeStrandPortCap</code>; A2 <code>LinearSpectralMeasure</code>; A4 <code>ShellTerm</code> (with <code>CrossingStrandBondRangeHypothesis</code>, <code>RadialSpinOrbitReductionHypothesis</code>); A13 <code>OneDensity</code>, <code>SitePackedCharge</code>; A6 <code>OctahedralCellTerm</code>; A7 <code>ClosedLinkShareIsFramedAndMirrorInvariant</code>; A5 <code>EdgeShareLogAffineInClosure</code></td>
 </tr>
 <tr>
+<td style="text-align:left"><code>binding_one_density_octahedral_tf_ladder</code></td>
+<td style="text-align:left">Conditional</td>
+<td style="text-align:left"><code>conj:one-nuclear-density</code>, <code>conj:site-packed-charge</code>, <code>conj:pauli-ladder-fermi-spacing</code></td>
+<td style="text-align:left">A1 <code>ThreeStrandPortCap</code>; A2 <code>LinearSpectralMeasure</code>; A4 <code>ShellTerm</code> (with <code>CrossingStrandBondRangeHypothesis</code>, <code>RadialSpinOrbitReductionHypothesis</code>); A13 <code>OneDensity</code>, <code>SitePackedCharge</code>; A6 <code>OctahedralCellTerm</code>; A7 <code>ClosedLinkShareIsFramedAndMirrorInvariant</code>; A5 <code>EdgeShareLogAffineInClosure</code>; A11 <code>FermiSpacing</code></td>
+</tr>
+<tr>
 <td style="text-align:left"><code>coulomb_3h_3he_watson_fcc</code></td>
 <td style="text-align:left">Conditional</td>
 <td style="text-align:left"><code>conj:watson-fcc-thomson-blob-coulomb</code></td>
@@ -1555,14 +1586,14 @@
 <td style="text-align:left"><code>ThreeStrandPortCap</code>: bond share cap3Strand d = min(1, 3/d)</td>
 <td style="text-align:left"><code>QOU/Nuclear/ProductionBindingHypotheses.lean</code></td>
 <td style="text-align:left">PR #12800 (merged): derived from three placement premises, P1 one strand pair per bond, P2 saturation (min(3, d) pairs), P3 permutation invariance (premise class <code>SymmetricSaturatedStrandPlacement</code>, no instance). The production geometric-mean edge rule is not a joint occupancy when the end caps differ (<code>geomean_not_joint</code>).</td>
-<td style="text-align:left"><code>tetrahedral_3d_simplicial</code>, <code>nuclear_rest_mass_3d</code>, <code>binding_contact_budget</code>, <code>binding_one_cell_edge_share</code>, <code>binding_edge_share_unknown_mechanism</code>, <code>binding_pauli_ladder</code>, <code>binding_pauli_ladder_edge_share</code>, <code>q_beta_pauli_ladder</code>, <code>q_beta_pauli_pairing</code>, <code>binding_one_density</code>, <code>binding_one_density_octahedral</code>, <code>binding_one_density_octahedral_tf</code></td>
+<td style="text-align:left"><code>tetrahedral_3d_simplicial</code>, <code>nuclear_rest_mass_3d</code>, <code>binding_contact_budget</code>, <code>binding_one_cell_edge_share</code>, <code>binding_edge_share_unknown_mechanism</code>, <code>binding_pauli_ladder</code>, <code>binding_pauli_ladder_edge_share</code>, <code>q_beta_pauli_ladder</code>, <code>q_beta_pauli_pairing</code>, <code>binding_one_density</code>, <code>binding_one_density_octahedral</code>, <code>binding_one_density_octahedral_tf</code>, <code>binding_one_density_octahedral_tf_ladder</code></td>
 </tr>
 <tr>
 <td style="text-align:left">A2</td>
 <td style="text-align:left"><code>LinearSpectralMeasure</code>: pair weight m_e·q·M₁(q⁻¹)·b₁</td>
 <td style="text-align:left"><code>QOU/Nuclear/ProductionBindingHypotheses.lean</code></td>
 <td style="text-align:left">PR #12800 (merged): holds exactly when the per-strand weight is q⁻¹ (<code>linearSpectralMeasure_rayleigh_iff</code>); one first-order 𝒟 step derives it, one 𝒟² step refutes it. The 1/ħ_q³ pole is proved.</td>
-<td style="text-align:left"><code>tetrahedral_3d_simplicial</code>, <code>nuclear_rest_mass_3d</code>, <code>binding_contact_budget</code>, <code>binding_min_port_budget</code>, <code>binding_one_cell_edge_share</code>, <code>binding_edge_share_unknown_mechanism</code>, <code>binding_pauli_ladder</code>, <code>binding_pauli_ladder_edge_share</code>, <code>q_beta_pauli_ladder</code>, <code>q_beta_pauli_pairing</code>, <code>binding_one_density</code>, <code>binding_one_density_octahedral</code>, <code>binding_one_density_octahedral_tf</code></td>
+<td style="text-align:left"><code>tetrahedral_3d_simplicial</code>, <code>nuclear_rest_mass_3d</code>, <code>binding_contact_budget</code>, <code>binding_min_port_budget</code>, <code>binding_one_cell_edge_share</code>, <code>binding_edge_share_unknown_mechanism</code>, <code>binding_pauli_ladder</code>, <code>binding_pauli_ladder_edge_share</code>, <code>q_beta_pauli_ladder</code>, <code>q_beta_pauli_pairing</code>, <code>binding_one_density</code>, <code>binding_one_density_octahedral</code>, <code>binding_one_density_octahedral_tf</code>, <code>binding_one_density_octahedral_tf_ladder</code></td>
 </tr>
 <tr>
 <td style="text-align:left">A3</td>
@@ -1576,28 +1607,28 @@
 <td style="text-align:left"><code>ShellTerm</code> (with <code>CrossingStrandBondRangeHypothesis</code>, <code>RadialSpinOrbitReductionHypothesis</code>)</td>
 <td style="text-align:left"><code>QOU/Nuclear/FoldedYukawaShellTerm.lean</code>, <code>QOU/MassTheory/FramingSpinOrbitDiracScale.lean</code></td>
 <td style="text-align:left">Open. Wired by owner card 2026-12-04 (&quot;Switch, as a Conditional row&quot;). As stated the class has a trivial instance; PR #12799 (merged) restates it with its data as parameters (owner card 2026-12-07 07:46Z).</td>
-<td style="text-align:left"><code>tetrahedral_3d_simplicial</code>, <code>nuclear_rest_mass_3d</code>, <code>binding_pauli_ladder</code>, <code>binding_pauli_ladder_edge_share</code>, <code>q_beta_pauli_ladder</code>, <code>q_beta_pauli_pairing</code>, <code>binding_one_density</code>, <code>binding_one_density_octahedral</code>, <code>binding_one_density_octahedral_tf</code></td>
+<td style="text-align:left"><code>tetrahedral_3d_simplicial</code>, <code>nuclear_rest_mass_3d</code>, <code>binding_pauli_ladder</code>, <code>binding_pauli_ladder_edge_share</code>, <code>q_beta_pauli_ladder</code>, <code>q_beta_pauli_pairing</code>, <code>binding_one_density</code>, <code>binding_one_density_octahedral</code>, <code>binding_one_density_octahedral_tf</code>, <code>binding_one_density_octahedral_tf_ladder</code></td>
 </tr>
 <tr>
 <td style="text-align:left">A5</td>
 <td style="text-align:left"><code>EdgeShareLogAffineInClosure</code>: TF edge share, log-affine in the closed-dihedral fraction</td>
 <td style="text-align:left"><code>QOU/Nuclear/EdgeLinkClosureShare.lean</code></td>
 <td style="text-align:left">Open. Its Conditional row (one density + octahedra + TF edges, 4.77 % mean) merged in PR #12792.</td>
-<td style="text-align:left"><code>binding_one_density_octahedral_tf</code></td>
+<td style="text-align:left"><code>binding_one_density_octahedral_tf</code>, <code>binding_one_density_octahedral_tf_ladder</code></td>
 </tr>
 <tr>
 <td style="text-align:left">A6</td>
 <td style="text-align:left"><code>OctahedralCellTerm</code>: every complete octahedron carries b·ρ⁴ × its cap</td>
 <td style="text-align:left"><code>QOU/Nuclear/OctahedralCellTerm.lean</code></td>
 <td style="text-align:left">Open. PR #12802 (merged): no-go, the face and tetrahedron pattern does not force b·ρ⁴ (per-vertex rule class <code>PerVertexKenyonFactor</code> gives ρ⁴, per-dimension <code>PerDimensionKenyonFactor</code> gives ρ²; no instances); under <code>ShellingProductWeight</code> (no instance) the octahedron is forced to b·ρ⁴.</td>
-<td style="text-align:left"><code>binding_one_density_octahedral</code>, <code>binding_one_density_octahedral_tf</code></td>
+<td style="text-align:left"><code>binding_one_density_octahedral</code>, <code>binding_one_density_octahedral_tf</code>, <code>binding_one_density_octahedral_tf_ladder</code></td>
 </tr>
 <tr>
 <td style="text-align:left">A7</td>
 <td style="text-align:left"><code>ClosedLinkShareIsFramedAndMirrorInvariant</code>: closed-link share is framed and mirror invariant</td>
 <td style="text-align:left"><code>QOU/Nuclear/ClosedLinkMirrorShare.lean</code> (PR #12776)</td>
 <td style="text-align:left">Open; the balanced case t·u = 1 is proved. An instance from the turnback trace E = q − g is on a branch, resting on the reading that the closed share is tr E (no PR yet).</td>
-<td style="text-align:left"><code>binding_one_density_octahedral</code>, <code>binding_one_density_octahedral_tf</code></td>
+<td style="text-align:left"><code>binding_one_density_octahedral</code>, <code>binding_one_density_octahedral_tf</code>, <code>binding_one_density_octahedral_tf_ladder</code></td>
 </tr>
 <tr>
 <td style="text-align:left">A8</td>
@@ -1625,7 +1656,7 @@
 <td style="text-align:left"><code>FermiSpacing</code>: Pauli-ladder spacing</td>
 <td style="text-align:left"><code>QOU/Nuclear/PauliLadderFermiSpacing.lean</code></td>
 <td style="text-align:left">Open. PR #12799 (merged): 3A·d = 8ε from the 3D Weyl count (<code>FermiSpacingFromWeylCount.lean</code>); class restated with its data as parameters (it had a trivial instance).</td>
-<td style="text-align:left"><code>binding_pauli_ladder</code>, <code>binding_pauli_ladder_edge_share</code>, <code>q_beta_pauli_ladder</code>, <code>q_beta_pauli_pairing</code></td>
+<td style="text-align:left"><code>binding_pauli_ladder</code>, <code>binding_pauli_ladder_edge_share</code>, <code>q_beta_pauli_ladder</code>, <code>q_beta_pauli_pairing</code>, <code>binding_one_density_octahedral_tf_ladder</code></td>
 </tr>
 <tr>
 <td style="text-align:left">A12</td>
@@ -1639,7 +1670,7 @@
 <td style="text-align:left"><code>OneDensity</code>, <code>SitePackedCharge</code>: one density for Coulomb, shell and ladder; site spacing d = (3/2)λ̄_π</td>
 <td style="text-align:left"><code>QOU/Nuclear/OneDensityThreeReadings.lean</code>, <code>QOU/Nuclear/CoulombSiteSum.lean</code></td>
 <td style="text-align:left">Open. PR #12799 (merged): the site sum&#x27;s pair density has mean radius exactly 3a, so 2d = 3λ̄_π under the reading that the spacing is the mean; both classes restated (they had trivial instances).</td>
-<td style="text-align:left"><code>binding_one_density</code>, <code>binding_one_density_octahedral</code>, <code>binding_one_density_octahedral_tf</code>, <code>mirror_coulomb_site_sum</code></td>
+<td style="text-align:left"><code>binding_one_density</code>, <code>binding_one_density_octahedral</code>, <code>binding_one_density_octahedral_tf</code>, <code>binding_one_density_octahedral_tf_ladder</code>, <code>mirror_coulomb_site_sum</code></td>
 </tr>
 <tr>
 <td style="text-align:left">A14</td>
@@ -1783,21 +1814,21 @@
 <h4 id="table-3-1a-elementary-leptons-mesons-and-baryons-proton-anchored-q-0">Table 3.1a: Elementary Leptons, Mesons, and Baryons (Proton-Anchored \(q_0\))</h4>
 <div class="table-wrap"><table><thead><tr>
 <th style="text-align:left">Observable</th>
-<th style="text-align:right">Predicted (<code>80-dps</code> trunc.)</th>
+<th style="text-align:right">Predicted (<code>80-dps</code> trunc.) \(\pm\,\sigma_{\mathrm{pred}}\)</th>
 <th style="text-align:right">Experimental Reference</th>
-<th style="text-align:right">Measurement uncertainty σ_exp/measured</th>
-<th style="text-align:right">\(\sigma_{\mathrm{pred}}\) (from inputs)</th>
+<th style="text-align:right">Measurement uncertainty \(\sigma_{\mathrm{exp}}\)/measured</th>
+<th style="text-align:right">Prediction uncertainty \(\sigma_{\mathrm{pred}}\)/predicted</th>
 <th style="text-align:right">Relative error</th>
-<th style="text-align:right">Pull (σ_exp)</th>
+<th style="text-align:right">Pull (\(\sigma_{\mathrm{exp}}\))</th>
 <th style="text-align:left">Beats \(100\times\,\sigma_{\mathrm{exp}}\)?</th>
 <th style="text-align:left">Status</th>
 </tr></thead><tbody>
 <tr>
 <td style="text-align:left">Electron \(m_e\)</td>
-<td style="text-align:right"><code>0.51099895069 MeV</code></td>
+<td style="text-align:right"><code>0.51099895069 ± 1.60e-10 MeV</code></td>
 <td style="text-align:right"><code>0.51099895069 ± 1.6e-10 MeV</code></td>
 <td style="text-align:right"><code>3.1 × 10⁻⁸ %</code></td>
-<td style="text-align:right"><code>1.60e-10 MeV</code></td>
+<td style="text-align:right"><code>3.13 × 10⁻⁸ %</code></td>
 <td style="text-align:right">input</td>
 <td style="text-align:right"><code>0.00σ</code></td>
 <td style="text-align:left">Anchor (input)</td>
@@ -1805,10 +1836,10 @@
 </tr>
 <tr>
 <td style="text-align:left">Muon \(m_\mu\)</td>
-<td style="text-align:right"><code>105.65839781 MeV</code></td>
+<td style="text-align:right"><code>105.65839781 ± 3.31e-8 MeV</code></td>
 <td style="text-align:right"><code>105.65837550 ± 2.3e-6 MeV</code></td>
 <td style="text-align:right"><code>2.177 × 10⁻⁶ %</code></td>
-<td style="text-align:right"><code>3.31e-8 MeV</code></td>
+<td style="text-align:right"><code>3.13 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>+2.11206 × 10⁻⁵ %</code></td>
 <td style="text-align:right"><code>9.70σ</code></td>
 <td style="text-align:left">No</td>
@@ -1819,7 +1850,7 @@
 <td style="text-align:right"><code>3477.442306</code></td>
 <td style="text-align:right"><code>3477.23 ± 0.23</code></td>
 <td style="text-align:right"><code>6.61 × 10⁻³ %</code></td>
-<td style="text-align:right"><code>—</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>+6.106 × 10⁻³ %</code> (<code>+2.216 × 10⁻³ %</code> PDG-24)</td>
 <td style="text-align:right"><strong><code>+0.92σ</code></strong> (<code>+0.44σ</code> PDG-24)</td>
 <td style="text-align:left">No</td>
@@ -1827,10 +1858,10 @@
 </tr>
 <tr>
 <td style="text-align:left">Charged pion \(m_{\pi^\pm}\)</td>
-<td style="text-align:right"><code>139.57039000 MeV</code></td>
+<td style="text-align:right"><code>139.57039000 ± 1.80e-4 MeV</code></td>
 <td style="text-align:right"><code>139.57039000 ± 1.8e-4 MeV</code></td>
 <td style="text-align:right"><code>1.3 × 10⁻⁴ %</code></td>
-<td style="text-align:right"><code>1.80e-4 MeV</code></td>
+<td style="text-align:right"><code>1.29 × 10⁻⁴ %</code></td>
 <td style="text-align:right">input</td>
 <td style="text-align:right"><code>0.00σ</code></td>
 <td style="text-align:left">Anchor (input)</td>
@@ -1838,10 +1869,10 @@
 </tr>
 <tr>
 <td style="text-align:left">Meson ratio \(m_{K^\pm}/m_{\pi^\pm}\)</td>
-<td style="text-align:right"><code>3.537118621</code></td>
+<td style="text-align:right"><code>3.537118621 ± 1.16e-12</code></td>
 <td style="text-align:right"><code>3.537118439 ± 9.3e-5</code></td>
 <td style="text-align:right"><code>2.63 × 10⁻³ %</code></td>
-<td style="text-align:right"><code>1.16e-12</code></td>
+<td style="text-align:right"><code>3.28 × 10⁻¹¹ %</code></td>
 <td style="text-align:right"><code>+5.1428 × 10⁻⁶ %</code></td>
 <td style="text-align:right"><code>0.00σ</code></td>
 <td style="text-align:left">Not credited (Selected)</td>
@@ -1849,10 +1880,10 @@
 </tr>
 <tr>
 <td style="text-align:left">Charged kaon \(m_{K^\pm}\)</td>
-<td style="text-align:right"><code>493.67702539 MeV</code></td>
+<td style="text-align:right"><code>493.67702539 ± 6.37e-4 MeV</code></td>
 <td style="text-align:right"><code>493.67700000 ± 0.013 MeV</code></td>
 <td style="text-align:right"><code>2.63 × 10⁻³ %</code></td>
-<td style="text-align:right"><code>6.37e-4 MeV</code></td>
+<td style="text-align:right"><code>1.29 × 10⁻⁴ %</code></td>
 <td style="text-align:right"><code>+5.1428 × 10⁻⁶ %</code></td>
 <td style="text-align:right"><code>0.00σ</code></td>
 <td style="text-align:left">Not credited (Selected)</td>
@@ -1860,10 +1891,10 @@
 </tr>
 <tr>
 <td style="text-align:left">Proton \(m_p\)</td>
-<td style="text-align:right"><code>938.27208943 MeV</code></td>
+<td style="text-align:right"><code>938.27208943 ± 2.94e-7 MeV</code></td>
 <td style="text-align:right"><code>938.27208943 ± 2.9e-7 MeV</code></td>
 <td style="text-align:right"><code>3.1 × 10⁻⁸ %</code></td>
-<td style="text-align:right"><code>2.94e-7 MeV</code></td>
+<td style="text-align:right"><code>3.13 × 10⁻⁸ %</code></td>
 <td style="text-align:right">input</td>
 <td style="text-align:right"><code>0.00σ</code></td>
 <td style="text-align:left">Anchor (input)</td>
@@ -1871,10 +1902,10 @@
 </tr>
 <tr>
 <td style="text-align:left">Neutron \(m_n\)</td>
-<td style="text-align:right"><code>939.73143256 MeV</code></td>
+<td style="text-align:right"><code>939.73143256 ± 2.95e-7 MeV</code></td>
 <td style="text-align:right"><code>939.56542194 ± 4.8e-7 MeV</code></td>
 <td style="text-align:right"><code>5.1 × 10⁻⁸ %</code></td>
-<td style="text-align:right"><code>2.95e-7 MeV</code></td>
+<td style="text-align:right"><code>3.14 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>+1.7669 × 10⁻² %</code> (scored); best: <strong><code>4.47 × 10⁻⁴ %</code></strong> one-sided vertex \((1+o)^{-2}\) (<a href="#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks">others</a>) on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/decay-energy-scale.md"><code>conj:decay-energy-scale</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md"><code>conj:one-sided-vertex-normalisation</code></a></td>
 <td style="text-align:right"><code>345855.45σ</code></td>
 <td style="text-align:left">No</td>
@@ -1882,10 +1913,10 @@
 </tr>
 <tr>
 <td style="text-align:left">Nucleon split \(\Delta m_{np}\)</td>
-<td style="text-align:right"><code>1.459343130 MeV</code></td>
+<td style="text-align:right"><code>1.459343130 ± 4.57e-10 MeV</code></td>
 <td style="text-align:right"><code>1.293332510 ± 3.8e-7 MeV</code></td>
 <td style="text-align:right"><code>2.9381 × 10⁻⁵ %</code></td>
-<td style="text-align:right"><code>4.57e-10 MeV</code></td>
+<td style="text-align:right"><code>3.13 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>+12.84 %</code> (scored); best: <strong><code>0.32 %</code></strong> one-sided vertex \((1+o)^{-2}\) (<a href="#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks">others</a>) on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/decay-energy-scale.md"><code>conj:decay-energy-scale</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md"><code>conj:one-sided-vertex-normalisation</code></a></td>
 <td style="text-align:right"><code>436870.05σ</code></td>
 <td style="text-align:left">No</td>
@@ -1960,7 +1991,7 @@
 <th style="text-align:right">\(M_{\mathrm{pred}}\) (MeV)</th>
 <th style="text-align:right">\(M_{\mathrm{exp}}\) (MeV)</th>
 <th style="text-align:right">Mass Error (<code>%</code>)</th>
-<th style="text-align:right">Input Floor \(\sigma_{\mathrm{pred}}\) (<code>%</code>)</th>
+<th style="text-align:right">Prediction uncertainty \(\sigma_{\mathrm{pred}}\)/predicted</th>
 <th style="text-align:right">\(B_{\mathrm{pred}}^{3\mathrm{D}}\) (MeV)</th>
 <th style="text-align:right">\(B_{\mathrm{AME}}\) (MeV)</th>
 <th style="text-align:right">Binding Error (<code>%</code>)</th>
@@ -2531,6 +2562,14 @@
 <td style="text-align:right"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-nuclear-density.md"><code>conj:one-nuclear-density</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/site-packed-charge.md"><code>conj:site-packed-charge</code></a> (no paper conjecture yet for the octahedral cell weight (OctahedralCellTerm) and the TF edge share, log-affine in the closed-dihedral fraction (Lean class EdgeShareLogAffineInClosure))</td>
 </tr>
 <tr>
+<td style="text-align:left">One density plus octahedral cells, TF edges, plus the Pauli ladder: the row above (scored on today&#x27;s mass table, <code>4.68%</code>) minus the derived Pauli-ladder occupation energy at the FCC core density folded with the Yukawa range (no parameter; owner card 2026-12-07 &quot;Do all of these, row first&quot;; removes the light over-binding, and the heavy shortfall it uncovers is the open bulk strong term)</td>
+<td style="text-align:right"><code>2542</code></td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right"><code>7.21 %</code> / <code>7.31 %</code> (<code>7.47 %</code> weighted; signed <code>-7.9 %</code> \(A \le 16\), <code>-8.2 %</code> \(A &gt; 150\))</td>
+<td style="text-align:right"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-nuclear-density.md"><code>conj:one-nuclear-density</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/site-packed-charge.md"><code>conj:site-packed-charge</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md"><code>conj:pauli-ladder-fermi-spacing</code></a> (no paper conjecture yet for the octahedral cell weight (OctahedralCellTerm) and the TF edge share (Lean class EdgeShareLogAffineInClosure))</td>
+</tr>
+<tr>
 <td style="text-align:left">Ladder plus edge share: bond share (Markov parameter to the triangle-per-edge power) and the Pauli-ladder energy (domain \(A \ge 4\): the ladder step is untested at \(A \le 3\), where it gives ²H <code>+23.3</code> MeV; all \(A \ge 2\) gives <code>3.45%</code>; corpus Coulomb at its default cell; production on the same set <code>6.08%</code>, edge share alone <code>3.92%</code>)</td>
 <td style="text-align:right"><code>2540</code></td>
 <td style="text-align:right">—</td>
@@ -2661,16 +2700,18 @@
 <h4 id="table-3-3a-electroweak-electromagnetic-couplings-mirror-nuclei-coulomb-systematics">Table 3.3a: Electroweak / Electromagnetic Couplings &amp; Mirror-Nuclei Coulomb Systematics</h4>
 <div class="table-wrap"><table><thead><tr>
 <th style="text-align:left">Observable / Test</th>
-<th style="text-align:right">Predicted Value</th>
+<th style="text-align:right">Predicted Value \(\pm\,\sigma_{\mathrm{pred}}\)</th>
+<th style="text-align:right">Prediction uncertainty \(\sigma_{\mathrm{pred}}\)/predicted</th>
 <th style="text-align:right">Experimental Reference</th>
-<th style="text-align:right">Measurement uncertainty σ_exp/measured</th>
+<th style="text-align:right">Measurement uncertainty \(\sigma_{\mathrm{exp}}\)/measured</th>
 <th style="text-align:right">Relative error</th>
-<th style="text-align:right">Pull (σ_exp)</th>
+<th style="text-align:right">Pull (\(\sigma_{\mathrm{exp}}\))</th>
 <th style="text-align:left">Status &amp; Scope</th>
 </tr></thead><tbody>
 <tr>
 <td style="text-align:left">Electric charge quantization \(Q(p), Q(n)\)</td>
 <td style="text-align:right"><code>+1, 0</code> (\(c = 1/2\))</td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>+1, 0</code> (\(|Q_p + Q_e|/e &lt; 10^{-21}\))</td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>0</code> (exact)</td>
@@ -2679,7 +2720,8 @@
 </tr>
 <tr>
 <td style="text-align:left">Fine-structure \(\alpha_{\mathrm{EM}}^{-1}\) (Schwinger Form B, 4-topology)</td>
-<td style="text-align:right"><code>137.035999127</code></td>
+<td style="text-align:right"><code>137.035999127 ± 7.77e-10</code></td>
+<td style="text-align:right"><code>5.67 × 10⁻¹⁰ %</code></td>
 <td style="text-align:right"><code>137.035999177 ± 2.1e-8</code></td>
 <td style="text-align:right"><code>1.5 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>-3.65 × 10⁻⁸ %</code></td>
@@ -2688,7 +2730,8 @@
 </tr>
 <tr>
 <td style="text-align:left">Fine-structure \(\alpha_{\mathrm{EM}}^{-1}\) (2-loop Bloch-\(B_3\) Form C)</td>
-<td style="text-align:right"><code>137.035999174</code></td>
+<td style="text-align:right"><code>137.035999174 ± 7.77e-10</code></td>
+<td style="text-align:right"><code>5.67 × 10⁻¹⁰ %</code></td>
 <td style="text-align:right"><code>137.035999177 ± 2.1e-8</code></td>
 <td style="text-align:right"><code>1.5 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>-2.4 × 10⁻⁹ %</code></td>
@@ -2697,7 +2740,8 @@
 </tr>
 <tr>
 <td style="text-align:left">Fine-structure \(\alpha_{\mathrm{EM}}^{-1}\) (\(8\times 8\) Seifert \(\kappa_{\mathrm{Seifert}}\))</td>
-<td style="text-align:right"><code>137.035995815</code></td>
+<td style="text-align:right"><code>137.035995815 ± 7.80e-10</code></td>
+<td style="text-align:right"><code>5.69 × 10⁻¹⁰ %</code></td>
 <td style="text-align:right"><code>137.035999177 ± 2.1e-8</code></td>
 <td style="text-align:right"><code>1.5 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>-2.453 × 10⁻⁶ %</code></td>
@@ -2706,7 +2750,8 @@
 </tr>
 <tr>
 <td style="text-align:left">Fine-structure \(\alpha_{\mathrm{EM}}^{-1}\) (legacy Witten \(2\times 2\) CS)</td>
-<td style="text-align:right"><code>137.035935094</code></td>
+<td style="text-align:right"><code>137.035935094 ± 7.80e-10</code></td>
+<td style="text-align:right"><code>5.69 × 10⁻¹⁰ %</code></td>
 <td style="text-align:right"><code>137.035999177 ± 2.1e-8</code></td>
 <td style="text-align:right"><code>1.5 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>-4.6764 × 10⁻⁵ %</code></td>
@@ -2715,7 +2760,8 @@
 </tr>
 <tr>
 <td style="text-align:left">Rydberg constant \(R_\infty h c\) (Schwinger Form B)</td>
-<td style="text-align:right"><code>13.605693133 eV</code></td>
+<td style="text-align:right"><code>13.605693133 ± 4.26e-9 eV</code></td>
+<td style="text-align:right"><code>3.13 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>13.605693123 ± 1.5e-11 eV</code></td>
 <td style="text-align:right"><code>1.10 × 10⁻¹⁰ %</code></td>
 <td style="text-align:right"><code>+7.25 × 10⁻⁸ %</code></td>
@@ -2724,7 +2770,8 @@
 </tr>
 <tr>
 <td style="text-align:left">Rydberg constant \(R_\infty h c\) (2-loop Bloch-\(B_3\) Form C)</td>
-<td style="text-align:right"><code>13.605693124 eV</code></td>
+<td style="text-align:right"><code>13.605693124 ± 4.26e-9 eV</code></td>
+<td style="text-align:right"><code>3.13 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>13.605693123 ± 1.5e-11 eV</code></td>
 <td style="text-align:right"><code>1.10 × 10⁻¹⁰ %</code></td>
 <td style="text-align:right"><code>+4.3 × 10⁻⁹ %</code></td>
@@ -2734,6 +2781,7 @@
 <tr>
 <td style="text-align:left">Bare topological \({}^3\mathrm{H}\text{--}{}^3\mathrm{He}\) Coulomb</td>
 <td style="text-align:right"><code>0.0452 MeV</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>0.7638 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>-94.09 %</code> (<code>5.9 %</code> covered)</td>
@@ -2743,6 +2791,7 @@
 <tr>
 <td style="text-align:left">Watson–FCC Thomson–blob \({}^3\mathrm{He}\text{--}{}^3\mathrm{H}\) Coulomb</td>
 <td style="text-align:right"><code>0.7578 MeV</code> (<code>0.7736 MeV</code> discrete)</td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>0.7638 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><strong><code>-0.78 %</code></strong> (<code>+1.29 %</code> discrete)</td>
@@ -2752,6 +2801,7 @@
 <tr>
 <td style="text-align:left">FCC discrete-Poisson \({}^3\mathrm{He}\text{--}{}^3\mathrm{H}\) Coulomb (grid step \(\bar\lambda_\pi\))</td>
 <td style="text-align:right"><code>0.7352 MeV</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>0.7638 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>-3.74 %</code></td>
@@ -2761,6 +2811,7 @@
 <tr>
 <td style="text-align:left">Mirror-nuclei Coulomb systematics (\(N=8\), \(A=3\text{--}39\))</td>
 <td style="text-align:right">Ratio <code>1.1503</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>1.0000</code> (AME2020 splits)</td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>+15.03 %</code> mean</td>
@@ -2770,6 +2821,7 @@
 <tr>
 <td style="text-align:left">Mirror-nuclei Coulomb, cell \(c = q_0^2\) (\(N=8\), \(A=3\text{--}39\))</td>
 <td style="text-align:right">Ratio <code>1.1503</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>1.0000</code> (AME2020 splits)</td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>+15.03 %</code> mean</td>
@@ -2779,6 +2831,7 @@
 <tr>
 <td style="text-align:left">Mirror-nuclei Coulomb, site-pair sum (\(N=8\), \(A=3\text{--}39\))</td>
 <td style="text-align:right">Ratio <code>0.9296</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>1.0000</code> (AME2020 splits)</td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><strong><code>4.61 %</code> med</strong> (<code>-7.04 %</code> mean)</td>
@@ -2788,6 +2841,7 @@
 <tr>
 <td style="text-align:left">Mirror-nuclei Coulomb, site-pair sum, all measured pairs (\(N=36\), \(A=5\text{--}75\))</td>
 <td style="text-align:right"><code>1.78 %</code> med abs, \(A\ge 7\)</td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right">AME2020 splits</td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><strong><code>1.78 %</code> med</strong> (production <code>23.2 %</code>)</td>
@@ -2797,6 +2851,7 @@
 <tr>
 <td style="text-align:left">Watson–FCC Thomson–blob mirror-nuclei Coulomb (\(N=8\), \(A=3\text{--}39\))</td>
 <td style="text-align:right">Ratio <code>1.0738</code> (<code>1.0638</code> cont.)</td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>1.0000</code> (AME2020 splits)</td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><strong><code>5.69 %</code> med</strong> (<code>7.38 %</code> mean; <code>5.56 %</code> cont.)</td>
@@ -2810,17 +2865,19 @@
 <div class="table-wrap"><table><thead><tr>
 <th style="text-align:left">Molecule / Observable</th>
 <th style="text-align:left">Symmetry / Weighting</th>
-<th style="text-align:right">Predicted</th>
+<th style="text-align:right">Predicted \(\pm\,\sigma_{\mathrm{pred}}\)</th>
+<th style="text-align:right">Prediction uncertainty \(\sigma_{\mathrm{pred}}\)/predicted</th>
 <th style="text-align:right">Experimental</th>
-<th style="text-align:right">Measurement uncertainty σ_exp/measured</th>
+<th style="text-align:right">Measurement uncertainty \(\sigma_{\mathrm{exp}}\)/measured</th>
 <th style="text-align:right">Residual</th>
 <th style="text-align:right">Relative Error</th>
-<th style="text-align:right">Pull (σ_exp)</th>
+<th style="text-align:right">Pull (\(\sigma_{\mathrm{exp}}\))</th>
 </tr></thead><tbody>
 <tr>
 <td style="text-align:left">\(\theta(\mathrm{CH_4})\) [1]</td>
 <td style="text-align:left">Fixed \(T_d\) angle \(\arccos(-1/3)\), no \(q\)</td>
 <td style="text-align:right"><code>109.4712°</code></td>
+<td style="text-align:right"><code>0 %</code> (no input enters)</td>
 <td style="text-align:right"><code>109.4712°</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>0.0000°</code></td>
@@ -2831,6 +2888,7 @@
 <td style="text-align:left">\(\theta(\mathrm{CO_2})\) [2]</td>
 <td style="text-align:left">Fixed \(D_{\infty h}\) angle \(180°\), no \(q\)</td>
 <td style="text-align:right"><code>180.0000°</code></td>
+<td style="text-align:right"><code>0 %</code> (no input enters)</td>
 <td style="text-align:right"><code>180.0000°</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>0.0000°</code></td>
@@ -2840,7 +2898,8 @@
 <tr>
 <td style="text-align:left">\(\theta(\mathrm{NH_3})\) [3]</td>
 <td style="text-align:left">\(C_{3v}\) \(AX_3E_1\) (\(q\) bond vs \(q^3\) lone pair)</td>
-<td style="text-align:right"><code>106.8802°</code></td>
+<td style="text-align:right"><code>106.8802 ± 2.20e-11°</code></td>
+<td style="text-align:right"><code>2.06 × 10⁻¹¹ %</code></td>
 <td style="text-align:right"><code>106.6700°</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>+0.2102°</code></td>
@@ -2850,7 +2909,8 @@
 <tr>
 <td style="text-align:left">\(\theta(\mathrm{H_2O})\) [4]</td>
 <td style="text-align:left">\(C_{2v}\) \(AX_2E_2\) (\(2\times q\) vs \(2\times q^3\))</td>
-<td style="text-align:right"><code>104.7195°</code></td>
+<td style="text-align:right"><code>104.7195 ± 3.71e-11°</code></td>
+<td style="text-align:right"><code>3.54 × 10⁻¹¹ %</code></td>
 <td style="text-align:right"><code>104.4776°</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>+0.2419°</code></td>
@@ -2860,7 +2920,8 @@
 <tr>
 <td style="text-align:left">\(\theta(\mathrm{C_2H_4})\) [5]</td>
 <td style="text-align:left">\(C_{2v}\) planar \(AX_3\) (\(q^2\) double vs \(q\) single)</td>
-<td style="text-align:right"><code>117.2322°</code></td>
+<td style="text-align:right"><code>117.2322 ± 2.21e-11°</code></td>
+<td style="text-align:right"><code>1.89 × 10⁻¹¹ %</code></td>
 <td style="text-align:right"><code>116.6000°</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>+0.6322°</code></td>
@@ -2870,7 +2931,8 @@
 <tr>
 <td style="text-align:left">\(\theta(\mathrm{H_2S})\) [6]</td>
 <td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Selected</a></strong>: fixed \(90°\), no \(q\): the pure-\(p\) base is chosen per molecule (not the \(AX_2E_2\) model used for \(\mathrm{H_2O}\)), and where the sp\(^3\)/pure-\(p\) switch sits is open</td>
-<td style="text-align:right"><code>90.0000°</code></td>
+<td style="text-align:right"><code>90.0000 °</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>92.1100°</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>-2.1100°</code></td>
@@ -2880,7 +2942,8 @@
 <tr>
 <td style="text-align:left">\(L_{\mathrm{vap}}(\mathrm{H_2O})\) [7]</td>
 <td style="text-align:left">\(2h_A^2 E_{\mathrm{OH}}\) (\(h_A = q - q^{-1}\)) with empirical \(E_{\mathrm{OH}} = 458.9\;\mathrm{kJ/mol}\)</td>
-<td style="text-align:right"><code>40.1136 kJ/mol</code></td>
+<td style="text-align:right"><code>40.1136 ± 6.41e-10 kJ/mol</code></td>
+<td style="text-align:right"><code>1.60 × 10⁻⁹ %</code></td>
 <td style="text-align:right"><code>40.6570 kJ/mol</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>-0.5434 kJ/mol</code></td>
@@ -2898,17 +2961,19 @@
 <div class="table-wrap"><table><thead><tr>
 <th style="text-align:left">Transition / Observable</th>
 <th style="text-align:left">Formulation</th>
-<th style="text-align:right">Predicted</th>
+<th style="text-align:right">Predicted \(\pm\,\sigma_{\mathrm{pred}}\)</th>
+<th style="text-align:right">Prediction uncertainty \(\sigma_{\mathrm{pred}}\)/predicted</th>
 <th style="text-align:right">Experimental</th>
-<th style="text-align:right">Measurement uncertainty σ_exp/measured</th>
+<th style="text-align:right">Measurement uncertainty \(\sigma_{\mathrm{exp}}\)/measured</th>
 <th style="text-align:right">Relative error</th>
-<th style="text-align:right">Pull (σ_exp)</th>
+<th style="text-align:right">Pull (\(\sigma_{\mathrm{exp}}\))</th>
 <th style="text-align:left">Status</th>
 </tr></thead><tbody>
 <tr>
 <td style="text-align:left">Free neutron \(n \to p e^- \bar\nu_e\)</td>
 <td style="text-align:left">Conditional \(T^3\) weight-trace split (<code>V^3</code>)</td>
-<td style="text-align:right"><code>0.94834 MeV</code></td>
+<td style="text-align:right"><code>0.94834 ± 2.97e-10 MeV</code></td>
+<td style="text-align:right"><code>3.13 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>0.78233 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>+21.22 %</code></td>
@@ -2919,6 +2984,7 @@
 <td style="text-align:left">Free neutron, 9-strand amplitude</td>
 <td style="text-align:left">Release \(2\Lambda \ln q_0\) on the connected 9-strand saddle, \(\Lambda = m_e/(-\ln \tau_e)\), the ruled electron unit, \(\tau_e = \mathrm{tr}_D(\sigma_1\sigma_2\sigma_1)\)</td>
 <td style="text-align:right"><code>0.28869 MeV</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>0.78233 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>-63.10 %</code></td>
@@ -2929,6 +2995,7 @@
 <td style="text-align:left">Free neutron, 9-strand Weyl-balanced \(G_q^{\sinh}\)</td>
 <td style="text-align:left">Release \(2(8 G_q^{\sinh} m_e)\ln q_0\) with \(2\sinh(\tau/2)\)-normalized quantum dilogarithm (\(0\) circular \(\mathcal{I}_9\))</td>
 <td style="text-align:right"><code>0.78156 MeV</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>0.78233 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>-9.8865 × 10⁻² %</code></td>
@@ -2938,7 +3005,8 @@
 <tr>
 <td style="text-align:left">\({}^3\mathrm{H} \to {}^3\mathrm{He}\)</td>
 <td style="text-align:left">Bare monotone transfer-matrix skein shift</td>
-<td style="text-align:right"><code>0.03675 MeV</code></td>
+<td style="text-align:right"><code>0.03675 ± 1.15e-11 MeV</code></td>
+<td style="text-align:right"><code>3.13 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>0.01861 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>+97.50 %</code></td>
@@ -2949,6 +3017,7 @@
 <td style="text-align:left">\({}^3\mathrm{H} \to {}^3\mathrm{He}\), 15-strand \(K_3\) mirror doublet</td>
 <td style="text-align:left">\(Q_{\beta^-}(n) - \Delta E_{\mathrm{Coul}}({}^3\mathrm{He} - {}^3\mathrm{H})\) (\(\Delta B_{\mathrm{strong+Tellegen}} \equiv 0\) on \(K_3\))</td>
 <td style="text-align:right"><code>0.01781 MeV</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>0.01859 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>-4.23 %</code></td>
@@ -2958,7 +3027,8 @@
 <tr>
 <td style="text-align:left">\({}^{14}\mathrm{C} \to {}^{14}\mathrm{N}\)</td>
 <td style="text-align:left">Bare monotone transfer-matrix skein shift</td>
-<td style="text-align:right"><code>0.14379 MeV</code></td>
+<td style="text-align:right"><code>0.14379 ± 4.50e-11 MeV</code></td>
+<td style="text-align:right"><code>3.13 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>0.15648 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>-8.11 %</code></td>
@@ -2968,7 +3038,8 @@
 <tr>
 <td style="text-align:left">\({}^{60}\mathrm{Co} \to {}^{60}\mathrm{Ni}\)</td>
 <td style="text-align:left">Bare monotone transfer-matrix skein shift</td>
-<td style="text-align:right"><code>0.08553 MeV</code></td>
+<td style="text-align:right"><code>0.08553 ± 2.68e-11 MeV</code></td>
+<td style="text-align:right"><code>3.13 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>0.31817 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>-73.12 %</code></td>
@@ -2978,7 +3049,8 @@
 <tr>
 <td style="text-align:left">\({}^{90}\mathrm{Sr} \to {}^{90}\mathrm{Y}\)</td>
 <td style="text-align:left">Bare monotone transfer-matrix skein shift</td>
-<td style="text-align:right"><code>0.05482 MeV</code></td>
+<td style="text-align:right"><code>0.05482 ± 1.72e-11 MeV</code></td>
+<td style="text-align:right"><code>3.14 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>0.54590 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>-89.96 %</code></td>
@@ -2988,7 +3060,8 @@
 <tr>
 <td style="text-align:left">\({}^{137}\mathrm{Cs} \to {}^{137}\mathrm{Ba}\)</td>
 <td style="text-align:left">Bare monotone transfer-matrix skein shift</td>
-<td style="text-align:right"><code>0.15314 MeV</code></td>
+<td style="text-align:right"><code>0.15314 ± 4.80e-11 MeV</code></td>
+<td style="text-align:right"><code>3.13 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>0.51400 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>-70.21 %</code></td>
@@ -2998,7 +3071,8 @@
 <tr>
 <td style="text-align:left">\({}^{210}\mathrm{Bi} \to {}^{210}\mathrm{Po}\)</td>
 <td style="text-align:left">Bare monotone transfer-matrix skein shift</td>
-<td style="text-align:right"><code>0.52314 MeV</code></td>
+<td style="text-align:right"><code>0.52314 ± 1.64e-10 MeV</code></td>
+<td style="text-align:right"><code>3.13 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>1.16270 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>-55.01 %</code></td>
@@ -3009,6 +3083,7 @@
 <td style="text-align:left">Neutron \(m_n\), labelled comparison with EM insertion</td>
 <td style="text-align:left">\(m_p + m_e + Q + \Delta_{\mathrm{EM}}\), raw all-pairs charge insertion \(\Delta_{\mathrm{EM}} = -0.0565\;\mathrm{MeV}\) (closed form <code>deltaT_allPairs_raw_eq</code>)</td>
 <td style="text-align:right"><code>939.674927 MeV</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>939.565422 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>+1.1655 × 10⁻² %</code> (scored); best: <strong><code>4.47 × 10⁻⁴ %</code></strong> one-sided vertex \((1+o)^{-2}\) (<a href="#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks">others</a>) on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/decay-energy-scale.md"><code>conj:decay-energy-scale</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md"><code>conj:one-sided-vertex-normalisation</code></a></td>
@@ -3019,6 +3094,7 @@
 <td style="text-align:left">Neutron \(m_n\), labelled comparison with one-sided weak vertex \((1+o)^{-2}\)</td>
 <td style="text-align:left">\(m_p + m_e + Q\cdot(1+o)^{-2}\), \(o = \tanh\ln q = 0.103964\)</td>
 <td style="text-align:right"><code>939.561226 MeV</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>939.565422 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>-4.47 × 10⁻⁴ %</code> (scored); best: <strong><code>4.47 × 10⁻⁴ %</code></strong> one-sided vertex \((1+o)^{-2}\) (<a href="#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks">others</a>) on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/decay-energy-scale.md"><code>conj:decay-energy-scale</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md"><code>conj:one-sided-vertex-normalisation</code></a></td>
@@ -3029,6 +3105,7 @@
 <td style="text-align:left">Neutron \(m_n\), labelled comparison with one-sided weak vertex \((1-o)^{2}\)</td>
 <td style="text-align:left">\(m_p + m_e + Q\cdot(1-o)^{2}\), \(o = \tanh\ln q = 0.103964\)</td>
 <td style="text-align:right"><code>939.544496 MeV</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>939.565422 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>-2.227 × 10⁻³ %</code> (scored); best: <strong><code>4.47 × 10⁻⁴ %</code></strong> one-sided vertex \((1+o)^{-2}\) (<a href="#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks">others</a>) on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/decay-energy-scale.md"><code>conj:decay-energy-scale</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md"><code>conj:one-sided-vertex-normalisation</code></a></td>
@@ -3039,6 +3116,7 @@
 <td style="text-align:left">Neutron \(m_n\), labelled comparison with one-sided weak vertex \(1/(1+2o)\)</td>
 <td style="text-align:left">\(m_p + m_e + Q\cdot1/(1+2o)\), \(o = \tanh\ln q = 0.103964\)</td>
 <td style="text-align:right"><code>939.568189 MeV</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>939.565422 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>+2.94 × 10⁻⁴ %</code> (scored); best: <strong><code>4.47 × 10⁻⁴ %</code></strong> one-sided vertex \((1+o)^{-2}\) (<a href="#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks">others</a>) on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/decay-energy-scale.md"><code>conj:decay-energy-scale</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md"><code>conj:one-sided-vertex-normalisation</code></a></td>
@@ -3049,6 +3127,7 @@
 <td style="text-align:left">Neutron \(m_n\), labelled comparison with one-sided weak vertex \(1/(1+o\oplus o)\)</td>
 <td style="text-align:left">\(m_p + m_e + Q\cdot1/(1+o\oplus o)\), \(o = \tanh\ln q = 0.103964\)</td>
 <td style="text-align:right"><code>939.569636 MeV</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>939.565422 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>+4.49 × 10⁻⁴ %</code> (scored); best: <strong><code>4.47 × 10⁻⁴ %</code></strong> one-sided vertex \((1+o)^{-2}\) (<a href="#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks">others</a>) on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/decay-energy-scale.md"><code>conj:decay-energy-scale</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md"><code>conj:one-sided-vertex-normalisation</code></a></td>
@@ -3059,6 +3138,7 @@
 <td style="text-align:left">Neutron \(m_n\), labelled comparison with one-sided weak vertex \(1/((1+qo)(1+o/q))\)</td>
 <td style="text-align:left">\(m_p + m_e + Q\cdot1/((1+qo)(1+o/q))\), \(o = \tanh\ln q = 0.103964\)</td>
 <td style="text-align:right"><code>939.560503 MeV</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>939.565422 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>-5.24 × 10⁻⁴ %</code> (scored); best: <strong><code>4.47 × 10⁻⁴ %</code></strong> one-sided vertex \((1+o)^{-2}\) (<a href="#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks">others</a>) on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/decay-energy-scale.md"><code>conj:decay-energy-scale</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md"><code>conj:one-sided-vertex-normalisation</code></a></td>
@@ -3069,6 +3149,7 @@
 <td style="text-align:left">Neutron \(\beta\)-decay \(Q\), labelled comparison with one-sided weak vertex \((1+o)^{-2}\)</td>
 <td style="text-align:left">\(Q\cdot(1+o)^{-2}\)</td>
 <td style="text-align:right"><code>0.77814 MeV</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>0.78233 MeV</code></td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><code>-0.54 %</code></td>
@@ -3078,7 +3159,8 @@
 <tr>
 <td style="text-align:left">Electroweak VEV \(v_{\mathrm{weak}}\) (\(N_v = 262.418169\))</td>
 <td style="text-align:left">Bring–Schwinger fixed point \(1/\alpha_v = T_{\mathrm{EW}} - \alpha_v H(1 - \hbar_q^2 \alpha_v)\)</td>
-<td style="text-align:right"><code>246.219644 GeV</code></td>
+<td style="text-align:right"><code>246.219644 ± 7.72e-8 GeV</code></td>
+<td style="text-align:right"><code>3.14 × 10⁻⁸ %</code></td>
 <td style="text-align:right"><code>246.219651 ± 6.3e-5 GeV</code></td>
 <td style="text-align:right"><code>2.5587 × 10⁻⁵ %</code></td>
 <td style="text-align:right"><strong><code>-2.937 × 10⁻⁶ %</code></strong></td>
@@ -3089,6 +3171,7 @@
 <td style="text-align:left">Nucleon axial coupling \(g_A^{(0)}(q_0)\)</td>
 <td style="text-align:left">\(\tfrac{5}{3}([3]_{q_0}/[2]_{q_0}^2)\) (<code>(2,1)</code> reflection-depleted \(\operatorname{Sym}^3\))</td>
 <td style="text-align:right"><code>1.25450</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>1.2630 ± 0.0100</code></td>
 <td style="text-align:right"><code>0.79 %</code></td>
 <td style="text-align:right"><code>-0.67 %</code></td>
@@ -3099,6 +3182,7 @@
 <td style="text-align:left">Nucleon axial coupling \(g_A^{(0)}(q_0)\), shared-\(G\) form</td>
 <td style="text-align:left">\(G(q_0)\,[3]_{q_0}/[2]_{q_0}^2\), \(G = 3 - 4/[3]_{q_0}\) (the magnetic row&#x27;s \(G\) in place of \(5/3\))</td>
 <td style="text-align:right"><code>1.26891</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>1.2630 ± 0.0100</code></td>
 <td style="text-align:right"><code>0.79 %</code></td>
 <td style="text-align:right"><code>+0.47 %</code></td>
@@ -3109,6 +3193,7 @@
 <td style="text-align:left">Nucleon magnetic-moment ratio \(\mu_p/\mu_n\)</td>
 <td style="text-align:left">Constituent moment \(\sum_i e_i\sigma_z^{(i)}\) on the spin-up \(q\)-CG proton: \((1+3G)/(1-3G)\), \(G = 3 - 4/[3]_{q_0}\)</td>
 <td style="text-align:right"><code>-1.49292</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>-1.4598980 ± 3.4e-7</code></td>
 <td style="text-align:right"><code>2.3289 × 10⁻⁵ %</code></td>
 <td style="text-align:right"><code>-2.26 %</code></td>
@@ -3119,6 +3204,7 @@
 <td style="text-align:left">Cabibbo angle: \(|V_{ud}(q_0)|\) (miss carried by \(|V_{us}|\))</td>
 <td style="text-align:left">Unitary Cayley \((1 + 4 P_{q_0}^{\mathrm{coll}})^{-1/2}\) (\(|V_{ud}|^2 + |V_{us}|^2 = 1\))</td>
 <td style="text-align:right"><code>0.97906</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>0.97373 ± 0.00031</code></td>
 <td style="text-align:right"><code>3.184 × 10⁻² %</code></td>
 <td style="text-align:right"><code>+0.55 %</code></td>
@@ -3129,6 +3215,7 @@
 <td style="text-align:left">Proton ground-state decay width \(\Gamma_p\)</td>
 <td style="text-align:left">Pusz–Woronowicz KMS ground-state passivity (\(B = 1\) superselected)</td>
 <td style="text-align:right"><code>0 MeV</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>&lt; 5.8e-59 MeV</code> (\(\tau_p &gt; 3.6\times 10^{29}\;\mathrm{yr}\))</td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right"><strong><code>0</code> (exact)</strong></td>
@@ -3139,6 +3226,7 @@
 <td style="text-align:left">Free-neutron lifetime \(\tau_n^{\mathrm{bare}}\)</td>
 <td style="text-align:left">\(\hbar / \Gamma_n(f_0)\) (Bring–Schwinger \(G_F\), \(g_A^{(0)}\), \(|V_{ud}|\), bare \(f_0\))</td>
 <td style="text-align:right"><code>959.71 s</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>878.4 ± 0.5 s</code></td>
 <td style="text-align:right"><code>5.692 × 10⁻² %</code></td>
 <td style="text-align:right"><code>+9.26 %</code></td>
@@ -3149,6 +3237,7 @@
 <td style="text-align:left">Free-neutron lifetime \(\tau_n^{f_C}\)</td>
 <td style="text-align:left">\(\hbar / \Gamma_n(f_C)\) (Behrens–Bühring Dirac Coulomb \(f_C = 1.6887\))</td>
 <td style="text-align:right"><code>929.82 s</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>878.4 ± 0.5 s</code></td>
 <td style="text-align:right"><code>5.692 × 10⁻² %</code></td>
 <td style="text-align:right"><code>+5.85 %</code></td>
@@ -3159,6 +3248,7 @@
 <td style="text-align:left">Free-neutron lifetime \(\tau_n^{f_C,\mathrm{out}}\)</td>
 <td style="text-align:left">\(\tau_n^{f_C} / (1 + \delta_{\mathrm{out}})\), \(\delta_{\mathrm{out}} = (\alpha/2\pi)\bar g = 0.015035\) (Sirlin outer function, model \(\alpha\))</td>
 <td style="text-align:right"><code>916.04 s</code></td>
+<td style="text-align:right">not computed</td>
 <td style="text-align:right"><code>878.4 ± 0.5 s</code></td>
 <td style="text-align:right"><code>5.692 × 10⁻² %</code></td>
 <td style="text-align:right"><code>+4.29 %</code></td>
@@ -3571,7 +3661,7 @@
 <th style="text-align:left">Observable / Topological Criterion</th>
 <th style="text-align:left">Model Prediction (<code>80-dps</code> trunc.)</th>
 <th style="text-align:left">Experimental Reference (<code>AME2020</code>)</th>
-<th style="text-align:right">Measurement uncertainty σ_exp/measured</th>
+<th style="text-align:right">Measurement uncertainty \(\sigma_{\mathrm{exp}}\)/measured</th>
 <th style="text-align:left">Qualitative / Quantitative Comparison</th>
 <th style="text-align:left">Status &amp; Open Scale Qualification</th>
 </tr></thead><tbody>
@@ -3639,7 +3729,7 @@
 <th style="text-align:left">Observable / Mechanism</th>
 <th style="text-align:left">Model Prediction (<code>80-dps</code> trunc.)</th>
 <th style="text-align:left">Experimental Reference</th>
-<th style="text-align:right">Measurement uncertainty σ_exp/measured</th>
+<th style="text-align:right">Measurement uncertainty \(\sigma_{\mathrm{exp}}\)/measured</th>
 <th style="text-align:left">Qualitative / Quantitative Comparison</th>
 <th style="text-align:left">Status &amp; Open Scale Qualification</th>
 </tr></thead><tbody>
@@ -3691,7 +3781,7 @@
 <th style="text-align:left">Observable / Network Regime</th>
 <th style="text-align:left">Model Prediction (<code>80-dps</code> trunc.)</th>
 <th style="text-align:left">Experimental / Physical Benchmark</th>
-<th style="text-align:right">Measurement uncertainty σ_exp/measured</th>
+<th style="text-align:right">Measurement uncertainty \(\sigma_{\mathrm{exp}}\)/measured</th>
 <th style="text-align:left">Qualitative / Quantitative Comparison</th>
 <th style="text-align:left">Status &amp; Open Scale Qualification</th>
 </tr></thead><tbody>
@@ -3802,9 +3892,7 @@
 <tr>
 <td style="text-align:right"><strong>4</strong></td>
 <td style="text-align:left"><strong>Free-neutron \(Q_{\beta^-}\) and \(m_n - m_p\)</strong></td>
-<td style="text-align:left">Conditional \(T^3\) split, per-state normalisation $([2]_q^3/3)\,</td>
-<td style="text-align:left">\operatorname{tr} V^3</td>
-<td style="text-align:left">\( (owner 2026-12-05), gives  TOK0  vs  TOK1  ( TOK2 ); the factor  TOK3  still missing splits as  TOK4  at \)q = 1\( (against \)2 m_e\(, the per-state classical value) and  TOK5  in the flow from \)q = 1\( to \)q_0$ (<a href="https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-05-qbeta-gap-classical-localization.md">localization audit</a>)</td>
+<td style="text-align:left">Conditional \(T^3\) split, per-state normalisation \(([2]_q^3/3)\,\lvert\operatorname{tr} V^3\rvert\) (owner 2026-12-05), gives <code>0.948344 MeV</code> vs <code>0.7823 MeV</code> (<code>+21.22%</code>); the factor <code>0.825</code> still missing splits as <code>0.7655</code> at \(q = 1\) (against \(2 m_e\), the per-state classical value) and <code>1.0777</code> in the flow from \(q = 1\) to \(q_0\) (<a href="https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-05-qbeta-gap-classical-localization.md">localization audit</a>)</td>
 <td style="text-align:left">\(Q_{\beta^-}(n)\), \(m_n\), \(\Delta m_{np}\), \(\tau_n\)</td>
 <td style="text-align:left">Discharges conjectures <code>C1–C3</code>, fixes \(m_n\) to sub-ppm accuracy, and removes the last <code>10.2%</code> from composite \(Q_{\beta^-}\).</td>
 </tr>
@@ -4003,7 +4091,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/scorecard-epistemic-status.witness.json"><code>computations/scorecard-epistemic-status.witness.json</code></a></td>
-<td style="text-align:right"><code>e3d9c4c6d860</code></td>
+<td style="text-align:right"><code>25cf6358c1e7</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§2, §3.1a, §3.2a, §3.3a, §3.4a, §3.7a–c (row labels)</td>
 </tr>
@@ -4066,6 +4154,12 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 <td style="text-align:right"><code>249c437d0bf8</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.2c (one-density + octahedral row, conditional)</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/probes/strong_light_pauli/strong-light-pauli.witness.json"><code>computations/probes/strong_light_pauli/strong-light-pauli.witness.json</code></a></td>
+<td style="text-align:right"><code>ca5a35fd5e6f</code></td>
+<td style="text-align:left"><code>allPassed: true</code></td>
+<td style="text-align:left">§3.2c (one-density + octahedral + TF + Pauli-ladder row, conditional)</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/probes/ladder_plus_edge_share/ladder-plus-edge-share.witness.json"><code>computations/probes/ladder_plus_edge_share/ladder-plus-edge-share.witness.json</code></a></td>
@@ -4141,7 +4235,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/pauli-ladder-conditional.witness.json"><code>computations/pauli-ladder-conditional.witness.json</code></a></td>
-<td style="text-align:right"><code>cbfecd94ef61</code></td>
+<td style="text-align:right"><code>8cb6805d5255</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§2b, §3.2b, §3.4b (Pauli-ladder rows and production-binding Q_beta row, conditional)</td>
 </tr>

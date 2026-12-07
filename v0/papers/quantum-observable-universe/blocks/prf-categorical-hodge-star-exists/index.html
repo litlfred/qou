@@ -24,7 +24,11 @@
   "kind": "proof",
   "title": "Proof of existence of the categorical Hodge star",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-hodge-star-exists"
+    "papers/quantum-observable-universe/blocks/prop-categorical-hodge-star-exists",
+    "papers/quantum-observable-universe/blocks/def-categorical-hodge-star",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing",
+    "papers/quantum-observable-universe/blocks/def-snake-identity"
   ],
   "text": "categorical-hodge-star-exists-proof.md",
   "provenance": "authored"
@@ -61,15 +65,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-categorical-hodge-star-exists</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:categorical-hodge-star-exists">en/quantum-observable-universe/#prf:categorical-hodge-star-exists</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of existence of the categorical Hodge star.</strong> <strong>Proof sketch.</strong> The argument determines <code class="language-math math-inline">\star\beta</code> through the pairing <code class="language-math math-inline">\Omega^k(A) \otimes \Omega^{n-k}(A) \to \Omega^n(A)</code>, <code class="language-math math-inline">\alpha \otimes \gamma \mapsto \alpha \wedge \gamma</code>; its non-degeneracy, needed for existence and uniqueness of <code class="language-math math-inline">\star\beta</code>, is assumed rather than derived from that of the Frobenius pairing.</p>
-<p>Non-degeneracy of the Frobenius pairing
-(<a href="../../../../../en/quantum-observable-universe/#def:frobenius-pairing">Frobenius pairing</a>) gives a unique morphism
-<code class="language-math math-inline">\star \beta \in \Omega^{n-k}(A)</code> for every <code class="language-math math-inline">\beta \in \Omega^k(A)</code>
-determined by the defining identity
-<code class="language-math math-inline">\alpha \wedge \star \beta = \int_A(\alpha^* \cdot \beta) \mathrm{vol}</code>
-for all <code class="language-math math-inline">\alpha \in \Omega^k(A)</code>.  The assignment <code class="language-math math-inline">\beta \mapsto \star\beta</code>
-is <code class="language-math math-inline">R</code>-linear because the defining identity is linear in <code class="language-math math-inline">\beta</code>, so
-<code class="language-math math-inline">\star</code> is a morphism.  <code class="language-math math-inline">\square</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of existence of the categorical Hodge star.</strong> <strong>Proof.</strong> The Hodge star is obtained by turning a pairing of <code class="language-math math-inline">k</code>-forms with <code class="language-math math-inline">k</code>-forms into a map from <code class="language-math math-inline">k</code>-forms to <code class="language-math math-inline">(n-k)</code>-forms. That conversion is possible exactly when <code class="language-math math-inline">(n-k)</code>-forms are dual to <code class="language-math math-inline">k</code>-forms through the wedge product, which is hypothesis 2, with top forms identified with the unit through <code class="language-math math-inline">\mathrm{vol}</code> by hypothesis 1. Neither hypothesis follows from the axioms of a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> or from the non-degeneracy of the <a href="../../../../../en/quantum-observable-universe/#def:frobenius-pairing">Frobenius pairing</a>, which concerns <code class="language-math math-inline">A</code> rather than <code class="language-math math-inline">\Omega^\bullet(A)</code>; this is why the statement assumes them.</p>
+<p><em>The pairing to be represented.</em> The right-hand side of the <a href="../../../../../en/quantum-observable-universe/#def:categorical-hodge-star">defining identity</a> is the morphism <code class="language-math math-inline">g \colon \Omega^k(A) \otimes \Omega^k(A) \to \mathbf{1}</code>, <code class="language-math math-inline">\alpha \otimes \beta \mapsto \int_A(\alpha^* \cdot \beta)</code>, built from the antipode, the product and the Frobenius form, all of which are morphisms of <code class="language-math math-inline">\mathbf{C}</code>; the identity asks for <code class="language-math math-inline">\star</code> with <code class="language-math math-inline">\varepsilon \circ (\mathrm{id} \otimes \star) = g</code>.</p>
+<p><em>Existence and uniqueness by the snake identities.</em> Write <code class="language-math math-inline">X = \Omega^k(A)</code> and <code class="language-math math-inline">Y = \Omega^{n-k}(A)</code>, and define <code class="language-math math-inline">\star</code> as the mate of <code class="language-math math-inline">g</code>:</p>
+<pre><code class="language-math math-display">  \star \;=\; (\mathrm{id}_Y \otimes g) \circ (\eta \otimes \mathrm{id}_X) \colon X \longrightarrow Y \otimes X \otimes X \longrightarrow Y ,</code></pre>
+<p>so that <code class="language-math math-inline">g</code> pairs the <code class="language-math math-inline">X</code>-factor produced by <code class="language-math math-inline">\eta</code> with the argument. In <code class="language-math math-inline">\varepsilon \circ (\mathrm{id}_X \otimes \star)</code> the maps <code class="language-math math-inline">\varepsilon</code> and <code class="language-math math-inline">g</code> act on disjoint factors, so by the interchange law it equals <code class="language-math math-inline">g \circ \bigl(((\varepsilon \otimes \mathrm{id}_X) \circ (\mathrm{id}_X \otimes \eta)) \otimes \mathrm{id}_X\bigr)</code>, and the snake identity <code class="language-math math-inline">(\varepsilon \otimes \mathrm{id}_X) \circ (\mathrm{id}_X \otimes \eta) = \mathrm{id}_X</code> reduces it to <code class="language-math math-inline">g</code>. This is the defining identity. If <code class="language-math math-inline">\star'</code> also satisfies it, the other snake identity <code class="language-math math-inline">(\mathrm{id}_Y \otimes \varepsilon) \circ (\eta \otimes \mathrm{id}_Y) = \mathrm{id}_Y</code> gives</p>
+<pre><code class="language-math math-display">  \star' = (\mathrm{id}_Y \otimes \varepsilon) \circ (\eta \otimes \mathrm{id}_Y) \circ \star' = \bigl(\mathrm{id}_Y \otimes \varepsilon \circ (\mathrm{id}_X \otimes \star')\bigr) \circ (\eta \otimes \mathrm{id}_X) = (\mathrm{id}_Y \otimes g) \circ (\eta \otimes \mathrm{id}_X) = \star ,</code></pre>
+<p>so the defining identity determines <code class="language-math math-inline">\star</code>. Being a composite of morphisms of <code class="language-math math-inline">\mathbf{C}</code>, <code class="language-math math-inline">\star</code> is a morphism of <code class="language-math math-inline">\mathbf{C}</code>, and in particular <code class="language-math math-inline">R</code>-linear.</p>
+<p>The involutivity drawn in the definition is not part of this statement and is not used. The Lean declaration <code>QOU.CategoricalHodgeStar.exists</code> proves only that every object carries an involution, witnessed by the identity; it does not involve forms, the volume form or the defining identity. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -80,7 +83,7 @@ is <code class="language-math math-inline">R</code>-linear because the defining 
 <dt>label</dt><dd>prf:categorical-hodge-star-exists</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of existence of the categorical Hodge star</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-categorical-hodge-star-exists</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-hodge-star-exists</li><li>papers/quantum-observable-universe/blocks/def-categorical-hodge-star</li><li>papers/quantum-observable-universe/blocks/def-quantum-universe</li><li>papers/quantum-observable-universe/blocks/def-frobenius-pairing</li><li>papers/quantum-observable-universe/blocks/def-snake-identity</li></ul></dd>
 <dt>text</dt><dd>categorical-hodge-star-exists-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

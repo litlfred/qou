@@ -26,6 +26,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-parity-regime-selection"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-frobenius-positivity-filter"
+  ],
   "tags": [
     "frobenius",
     "positivity",
@@ -69,10 +72,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-frobenius-positivity-filter</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:frobenius-positivity-filter">en/quantum-observable-universe/#prop:frobenius-positivity-filter</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Frobenius positivity filter for even-<code class="language-math math-inline">A</code> decays.</strong> <em>For even <code class="language-math math-inline">A</code>: a channel configuration is Frobenius-positive if and only if both parent and daughter yield non-negative Markov traces.</em></p>
-<p><em>A configuration is excluded exactly when its sign-pattern has odd total parity. Of the <code class="language-math math-inline">2^A</code> sign-patterns, exactly half are excluded.</em></p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Frobenius positivity filter for even-<code class="language-math math-inline">A</code> decays.</strong> <em>A channel configuration is Frobenius-positive if and only if both parent and daughter yield non-negative Markov traces. The filter is applied in the even-<code class="language-math math-inline">A</code> regime.</em></p>
+<p><em>Assume the sign mechanism: each of the <code class="language-math math-inline">A</code> factors is nonzero, and a configuration is excluded exactly when its sign-pattern has odd total parity. Then, for every <code class="language-math math-inline">A \geq 1</code>, exactly half of the <code class="language-math math-inline">2^A</code> sign-patterns are excluded.</em></p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/frobenius-positivity-filter.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/frobenius-positivity-filter.md</a>.</p>
@@ -82,6 +85,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Frobenius positivity filter for even-$A$ decays</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-parity-regime-selection</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-frobenius-positivity-filter</dd>
 <dt>tags</dt><dd><ul><li>frobenius</li><li>positivity</li><li>filter</li><li>even-A</li><li>config-exclusion</li></ul></dd>
 <dt>leanRef</dt><dd>qou:TwistedFrobeniusHopf.frobenius_positivity_filter</dd>
 <dt>text</dt><dd>frobenius-positivity-filter.md</dd>

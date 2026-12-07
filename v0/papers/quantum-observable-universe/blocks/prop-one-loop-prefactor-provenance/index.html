@@ -23,6 +23,9 @@
   "label": "prop:one-loop-prefactor-provenance",
   "kind": "proposition",
   "title": "The 1-loop prefactor law splits: the exponent $-1/2$ is normalisation-invariant and measured, and the constant $k = 2^{-1/2}$ is forced by the saddle condition rather than calibrated on $4_1$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-one-loop-prefactor-provenance"
+  ],
   "cites": [
     "references/dimofte-gukov-lenells-zagier-2009",
     "references/gukov-murakami-2008",
@@ -115,7 +118,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>What remains open, stated exactly.</strong> The law itself: what is established is that a derived Jones-side constant and an independently computed <code class="language-math math-inline">1</code>-loop invariant satisfy <code class="language-math math-inline">c_\sigma \propto |\tau|^{-1/2}</code> on six manifolds at one, two, three and four cusps, which is a far stronger test than the corpus previously had and is still not a proof. The analytic input — the Euler–Maclaurin expansion of <code class="language-math math-inline">s_k</code> and Laplace's method — is now established, but not yet <em>connected</em>: the statements above still assume the saddle as hypotheses and prove the algebra downstream, which is where the rigidity lives. Both inputs are proved separately. The first gives the expansion with an explicit remainder, <code class="language-math math-inline">\log g_k = -\tfrac{2N}{\pi}\Lambda(\theta) + \log(2N\sin\theta) + \tfrac{\pi}{6N}\cot\theta + O(1/N^2)</code>, its constant term derived from <code class="language-math math-inline">\Lambda(b) = b - b\log 2b + O(b^3)</code> rather than fitted; the second gives Laplace's method for the sum as an <em>exact</em> Jacobi-theta identity, so sum and integral agree to <code class="language-math math-inline">1 + O(e^{-\pi^2/a})</code>. What is still assumed is the step from those two theorems to the saddle hypotheses on <code class="language-math math-inline">c_\sigma</code> and <code class="language-math math-inline">\tau</code> — extracting the saddle condition, the Stirling factor and the Hessian from the expansion. That is a smaller and much better-defined gap than the two it replaced, and it is the one to state when citing this proposition.</p>
 <p>The distinction the proposition draws also fixes the shape of the residual risk. Any missing cusp-dependent step <code class="language-math math-inline">g</code> in the dictionary between the two normalisations satisfies <code class="language-math math-inline">k_{\mathrm{meas}}(c) = k_{\mathrm{true}}\,g(c)</code>, so agreement of the measured constants at two cusp numbers forces <code class="language-math math-inline">g</code> to agree there — which excludes every candidate with <code class="language-math math-inline">g(1)\neq g(2)</code>, the retracted per-cusp factor <code class="language-math math-inline">2^{(c-1)/2}</code> among them. On the character-variety side, Léo Bénard <span class="cite" data-keys="benard2018">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/benard2018/">Bénard 2018</a>, Ch. 2, §2.3.1, §2.4]</span> realises adjoint Reidemeister torsion as a rational form on the character variety controlled at finite points through the Alexander polynomial with a separate analysis at ideal points, supplying the variety-level normalisation framework in which any general-<code class="language-math math-inline">c</code> cusp factor would have to be checked across arbitrary cusp count <code class="language-math math-inline">c</code> rather than inferred from <code class="language-math math-inline">c \in \{1, 2, 3\}</code>. The tension lives in the exponent bookkeeping, not in the constant, at the cusp numbers tested.</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/one-loop-prefactor-provenance.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/one-loop-prefactor-provenance.md</a>.</p>
@@ -124,6 +127,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:one-loop-prefactor-provenance</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>The 1-loop prefactor law splits: the exponent $-1/2$ is normalisation-invariant and measured, and the constant $k = 2^{-1/2}$ is forced by the saddle condition rather than calibrated on $4_1$</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-one-loop-prefactor-provenance</dd>
 <dt>cites</dt><dd><ul><li>references/dimofte-gukov-lenells-zagier-2009</li><li>references/gukov-murakami-2008</li><li>references/vanderveen2008</li><li>references/dimofte-garoufalidis-2013</li><li>references/garoufalidis-yoon-2024</li><li>references/benard2018</li></ul></dd>
 <dt>tags</dt><dd><ul><li>one-loop</li><li>prefactor</li><li>adjoint-torsion</li><li>volume-conjecture</li><li>whitehead-link</li><li>borromean-rings</li><li>normalisation-convention</li><li>c-sigma</li><li>van-der-veen</li><li>dglz</li><li>kashaev-invariant</li><li>figure-eight</li><li>saddle-point</li></ul></dd>
 <dt>leanRef</dt><dd>qou:OneLoopPrefactorInvariance.k_const_iff_exponent_neg_half</dd>

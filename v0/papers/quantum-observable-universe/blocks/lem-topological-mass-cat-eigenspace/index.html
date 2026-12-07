@@ -73,11 +73,11 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#lem:topological-mass-cat-eigenspace">en/quantum-observable-universe/#lem:topological-mass-cat-eigenspace</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Lemma</span> <strong>Eigenspace decomposition of the categorical mass integrand.</strong> <em>Let <code class="language-math math-inline">\alpha = (\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho</code>
-form the categorical <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-mass-identity">mass integrand</a> of a closed cycle <code class="language-math math-inline">\varrho</code>. When
-the <a href="../../../../../en/quantum-observable-universe/#def:frobenius-pairing">Frobenius pairing</a> is compatible with the
-<code class="language-math math-inline">*</code>-involution, the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> involution <code class="language-math math-inline">\hat{\tau}_n</code> produces an
-orthogonal decomposition <code class="language-math math-inline">\alpha = \hat{\tau}_n(\alpha) + (\alpha - \hat{\tau}_n(\alpha))</code> into descended and transient
-components, and the Frobenius norm satisfies</em></p>
+form the categorical <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-mass-identity">mass integrand</a> of a closed cycle <code class="language-math math-inline">\varrho</code>, read as an element of <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A_{n+1})</code> through left multiplication of <code class="language-math math-inline">A_{n+1}</code> on itself, so that the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a> <code class="language-math math-inline">\hat{\tau}_n</code> acts on it. Equip <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A_{n+1})</code> with the Frobenius inner product <code class="language-math math-inline">\langle x, y \rangle</code> and its norm <code class="language-math math-inline">\lVert x \rVert</code>. Assume:</em></p>
+<ul>
+<li><em>(S) <code class="language-math math-inline">\hat{\tau}_n</code> is self-adjoint for this inner product: <code class="language-math math-inline">\langle \hat{\tau}_n x, y \rangle = \langle x, \hat{\tau}_n y \rangle</code> for all <code class="language-math math-inline">x, y</code> (equivalently, the descent map <code class="language-math math-inline">\mathfrak{d}_{n+1}</code> is the adjoint of the ascent embedding <code class="language-math math-inline">\ell_n</code>).</em></li>
+</ul>
+<p><em>Then <code class="language-math math-inline">\alpha = \hat{\tau}_n(\alpha) + (\alpha - \hat{\tau}_n(\alpha))</code> is an orthogonal decomposition into descended and transient components, and</em></p>
 <pre><code class="language-math math-display">  \lVert \alpha \rVert^2
   =
   \lVert \hat{\tau}_n(\alpha) \rVert^2

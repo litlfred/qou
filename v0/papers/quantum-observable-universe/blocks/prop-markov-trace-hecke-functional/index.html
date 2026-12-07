@@ -26,6 +26,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-trace-hecke-functional"
+  ],
   "cites": [
     "references/jones1987"
   ],
@@ -92,9 +95,6 @@ addEventListener("DOMContentLoaded", () => {
 </li>
 </ol>
 <p><em>Let <code class="language-math math-inline">q, s \in R</code> with <code class="language-math math-inline">s^2 = q</code> and <code class="language-math math-inline">s h = q - 1</code>. Then <code class="language-math math-inline">\sigma_i \mapsto s\,\sigma_i</code> is an algebra map from <code class="language-math math-inline">H_n(q)</code>, presented with <code class="language-math math-inline">\sigma_i^2 = (q-1)\sigma_i + q</code>, into <code class="language-math math-inline">H_\infty</code>. Composing gives a linear trace on <code class="language-math math-inline">H_n(q)</code> with <code class="language-math math-inline">\mathrm{tr}_M(\sigma_i) = s z</code>. When <code class="language-math math-inline">R</code> is a field and <code class="language-math math-inline">q \neq 0</code>, for every splitting of <code class="language-math math-inline">H_n(q)</code> into matrix blocks this trace equals <code class="language-math math-inline">x \mapsto \tau(x\,\kappa)</code> for a central element <code class="language-math math-inline">\kappa</code>, where <code class="language-math math-inline">\tau</code> is the canonical symmetrizing trace.</em></p>
-<h2>Proof</h2>
-<p>The word trace satisfies the Hecke, braid and far-commutation relations inside any two-sided context of words. Extended linearly to the free algebra, it therefore vanishes on the two-sided ideal of the defining relations and descends to <code class="language-math math-inline">H_\infty</code>. Cyclicity passes from words to the algebra by linearity. Every element of <code class="language-math math-inline">H_m</code> is a linear combination of words in <code class="language-math math-inline">\sigma_0, \ldots, \sigma_{m-1}</code>, so the Markov property and the shared-strand product law of the reducer extend linearly to (2) and (3). Shift invariance is (3) with <code class="language-math math-inline">x = 1</code>; the split form is (3) for <code class="language-math math-inline">x \in H_m \subset H_{m+1}</code>. Then (4) is (3) applied to <code class="language-math math-inline">x\,\sigma_m \in H_{m+1}</code>, followed by (2). For (5), expand the interface letter and apply (3) and (4).</p>
-<p>For <code class="language-math math-inline">H_n(q)</code>, <code class="language-math math-inline">(s\sigma)^2 = q(h\sigma + 1) = (q-1)(s\sigma) + q</code>, because <code class="language-math math-inline">q h = s(sh) = s(q-1)</code>. The braid and far-commutation relations are homogeneous, so the rescaling respects them. The knot-factor statement is the general fact that every cyclic trace on <code class="language-math math-inline">H_n(q)</code>, for <code class="language-math math-inline">q \neq 0</code> and a splitting into matrix blocks, equals <code class="language-math math-inline">x \mapsto \tau(x\,\kappa)</code> for a unique central <code class="language-math math-inline">\kappa</code>; it is applied here to the trace just constructed.</p>
 <h2>Remark on scope</h2>
 <p>Rule (5) shows that a bond made of one crossing contributes the same factor <code class="language-math math-inline">a + b z</code> whichever two clusters it joins. On the finite algebras, the inclusion <code class="language-math math-inline">H_m(q) \to H_n(q)</code> (<code class="language-math math-inline">\sigma_i \mapsto \sigma_i</code>) and the shift <code class="language-math math-inline">H_p(q) \to H_n(q)</code> (<code class="language-math math-inline">\sigma_i \mapsto \sigma_{i+k}</code>) commute with the rescaling into the tower. So the trace on <code class="language-math math-inline">H_n(q)</code> restricts to the trace on <code class="language-math math-inline">H_m(q)</code>, and for <code class="language-math math-inline">m + 1 + p \leq n</code>,</p>
 <pre><code class="language-math math-display">  \mathrm{tr}_n\bigl(x\,\sigma_m\,y^{\uparrow (m+1)}\bigr) = s z\,\mathrm{tr}_m(x)\,\mathrm{tr}_p(y), \qquad x \in H_m(q),\ y \in H_p(q).</code></pre>
@@ -125,7 +125,7 @@ addEventListener("DOMContentLoaded", () => {
 <h2>Remark on strand reflection</h2>
 <p>Let <code class="language-math math-inline">w</code> be a positive word in <code class="language-math math-inline">\sigma_0, \ldots, \sigma_{n-1}</code>, and let <code class="language-math math-inline">w^{P}</code> be the word obtained by replacing each <code class="language-math math-inline">\sigma_a</code> with <code class="language-math math-inline">\sigma_{n-1-a}</code>. Then <code class="language-math math-inline">\mathrm{tr}_M(w^{P}) = \mathrm{tr}_M(w)</code>. The half-twist <code class="language-math math-inline">\Delta_n</code> satisfies <code class="language-math math-inline">\Delta_n \sigma_a = \sigma_{n-1-a} \Delta_n</code> for <code class="language-math math-inline">a &#x3C; n</code> by the braid and far-commutation relations, and it is invertible, so <code class="language-math math-inline">w^{P} = \Delta_n w \Delta_n^{-1}</code>, and cyclicity gives the equality. The Markov property is stated only at the top generator, but the trace still does not distinguish the two ends of the strand line.</p>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/markov-trace-hecke-functional.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/markov-trace-hecke-functional.md</a>.</p>
@@ -135,6 +135,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>The Markov trace is a linear functional on $H_n(q)$, and the connected-sum rule</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-markov-trace-hecke-functional</dd>
 <dt>cites</dt><dd>references/jones1987</dd>
 <dt>tags</dt><dd><ul><li>markov-trace</li><li>connected-sum</li><li>linear-functional</li><li>knot-factor</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidKnot.HeckeFunctional.towerTr_connectedSum</dd>

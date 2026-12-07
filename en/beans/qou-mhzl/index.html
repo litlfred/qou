@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-mhzl",
   "dcterms:title": "Choose the Lean successor for prop TLIsXXZChain (substrate-massive-regime)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-22T09:20:30Z",
-  "dcterms:modified": "2026-11-29T10:24:29Z",
+  "dcterms:modified": "2026-12-07T17:22:14Z",
   "dcterms:isPartOf": {
     "@id": "../qou-uwyf/",
     "dcterms:identifier": "qou-uwyf",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mhzl--choose-the-lean-successor-for-prop-tlisxxzchain-su.md"
   },
-  "dcterms:description": "braids-and-knots/substrate-massive-regime.ts refs QOU.OneDim.TLIsXXZChain, a module name. The module declares xxzAnisotropy_eq, tlLoop_add_heckeH, one_lt_anisotropy and others; none is obviously the block's statement. Read the block, pick or write the theorem.\n\nRecord: docs/audits/2026-11-22-lean-audit-snapshot-gaps.md (§3). Epic qou-uwyf.\n\n## 2026-11-22 finding (thread \"Pick Lean refs for TLIsXXZChain and remark\")\n\nThe block states: q ∈ ℝ, q > 0, q ≠ 1 ⇒ Δ(q) = (q + q⁻¹)/2 > 1. `QOU.OneDim.one_lt_anisotropy {q : ℝ} (hpos : 0 < q) (hne : q ≠ 1) : 1 < xxzAnisotropy q` (TLIsXXZChain.lean:126) is that statement with the same hypotheses; `xxzAnisotropy_eq` unfolds the definition. The contrapositive the prose mentions is `eq_one_of_anisotropy_le`, the scalar identities are `twoMul_eq` / `twoInv_eq`. Proposed ref: `qou:QOU.OneDim.one_lt_anisotropy`. No Lean change. Awaiting owner pick.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+  "dcterms:description": "braids-and-knots/substrate-massive-regime.ts refs QOU.OneDim.TLIsXXZChain, a module name. The module declares xxzAnisotropy_eq, tlLoop_add_heckeH, one_lt_anisotropy and others; none is obviously the block's statement. Read the block, pick or write the theorem.\n\nRecord: docs/audits/2026-11-22-lean-audit-snapshot-gaps.md (§3). Epic qou-uwyf.\n\n## 2026-11-22 finding (thread \"Pick Lean refs for TLIsXXZChain and remark\")\n\nThe block states: q ∈ ℝ, q > 0, q ≠ 1 ⇒ Δ(q) = (q + q⁻¹)/2 > 1. `QOU.OneDim.one_lt_anisotropy {q : ℝ} (hpos : 0 < q) (hne : q ≠ 1) : 1 < xxzAnisotropy q` (TLIsXXZChain.lean:126) is that statement with the same hypotheses; `xxzAnisotropy_eq` unfolds the definition. The contrapositive the prose mentions is `eq_one_of_anisotropy_le`, the scalar identities are `twoMul_eq` / `twoInv_eq`. Proposed ref: `qou:QOU.OneDim.one_lt_anisotropy`. No Lean change. Awaiting owner pick.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## 2026-12-07 — triage (thread \"Build the Lean and Mathlib foundations\", milestone qou-rtxm)\nOwner card 'Apply all three' (17:10Z). PR https://github.com/litlfred/qou/pull/13003 (issue #13001). Complete when it merges."
 }
 </script>
 <style>
@@ -1184,14 +1184,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-mhzl</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-in-progress">in progress</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>Choose the Lean successor for prop TLIsXXZChain (substrate-massive-regime)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-11-22T09:20:30Z">2026-11-22 09:20 UTC</time></span>
-      <span>Updated <time datetime="2026-11-29T10:24:29Z">2026-11-29 10:24 UTC</time></span>
+      <span>Updated <time datetime="2026-12-07T17:22:14Z">2026-12-07 17:22 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mhzl--choose-the-lean-successor-for-prop-tlisxxzchain-su.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-mhzl--choose-the-lean-successor-for-prop-tlisxxzchain-su.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1201,12 +1201,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-mhzl</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-uwyf/">Lean audit snapshot gaps (2026-11-21 regeneration)</a> <a href="../qou-uwyf/"><code>qou-uwyf</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-22T09:20:30Z">2026-11-22 09:20 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:29Z">2026-11-29 10:24 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-07T17:22:14Z">2026-12-07 17:22 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1226,6 +1226,8 @@ details.bb-more > .bb-log-list {
 <p>The block states: q ∈ ℝ, q > 0, q ≠ 1 ⇒ Δ(q) = (q + q⁻¹)/2 > 1. <code>QOU.OneDim.one_lt_anisotropy {q : ℝ} (hpos : 0 &#x3C; q) (hne : q ≠ 1) : 1 &#x3C; xxzAnisotropy q</code> (TLIsXXZChain.lean:126) is that statement with the same hypotheses; <code>xxzAnisotropy_eq</code> unfolds the definition. The contrapositive the prose mentions is <code>eq_one_of_anisotropy_le</code>, the scalar identities are <code>twoMul_eq</code> / <code>twoInv_eq</code>. Proposed ref: <code>qou:QOU.OneDim.one_lt_anisotropy</code>. No Lean change. Awaiting owner pick.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+<h2>2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone <a href="../qou-rtxm/">qou-rtxm</a>)</h2>
+<p>Owner card 'Apply all three' (17:10Z). PR <a href="https://github.com/litlfred/qou/pull/13003">https://github.com/litlfred/qou/pull/13003</a> (<a href="https://github.com/litlfred/qou/issues/13001">issue #13001</a>). Complete when it merges.</p>
 
 
 </section>

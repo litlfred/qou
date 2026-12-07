@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Local cohomology at the unit defect $q = 1$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-blowup-yekutieli",
+    "papers/quantum-observable-universe/blocks/def-blowup-yekutieli",
     "papers/quantum-observable-universe/blocks/def-local-cohomology-group"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-blowup-yekutieli",
+  "interprets": "papers/quantum-observable-universe/blocks/def-blowup-yekutieli",
   "tags": [
     "blowup",
     "local-cohomology",

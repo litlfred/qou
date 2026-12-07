@@ -26,6 +26,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-flat-tetrahedron-zero-volume"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gluing-equations-do-not-detect-hyperbolicity"
+  ],
   "cites": [
     "references/thurston1978",
     "references/neumann-zagier1985",
@@ -141,7 +144,7 @@ addEventListener("DOMContentLoaded", () => {
 <h2>Methodological remark</h2>
 <p>A pipeline that solves the gluing equations and reports the resulting volume will return <code class="language-math math-inline">0</code> here rather than failing, and <code class="language-math math-inline">0</code> is a perfectly good number. Any such pipeline therefore needs the positivity check as a separate gate, and needs a non-hyperbolic control to demonstrate that the gate is doing something. Without one, the pipeline cannot distinguish "detected geometry" from "solved a system of equations".</p>
 </div>
-<div class="fa-block fa-block-theorem" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/gluing-equations-do-not-detect-hyperbolicity.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/gluing-equations-do-not-detect-hyperbolicity.md</a>.</p>
@@ -151,6 +154,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>theorem</dd>
 <dt>title</dt><dd>The gluing equations do not detect hyperbolicity: the trefoil's flat shapes satisfy them exactly</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-flat-tetrahedron-zero-volume</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-gluing-equations-do-not-detect-hyperbolicity</dd>
 <dt>cites</dt><dd><ul><li>references/thurston1978</li><li>references/neumann-zagier1985</li><li>references/martelli2016</li></ul></dd>
 <dt>tags</dt><dd><ul><li>hyperbolic-volume</li><li>gluing-equations</li><li>ideal-triangulation</li><li>torus-knot</li><li>degenerate</li><li>negative-control</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Knot.FlatTet.edge_equations_do_not_detect_hyperbolicity</dd>

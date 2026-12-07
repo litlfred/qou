@@ -26,7 +26,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-action",
     "papers/quantum-observable-universe/blocks/def-mass-identity",
-    "papers/quantum-observable-universe/blocks/rem-frobenius-simplification"
+    "papers/quantum-observable-universe/blocks/rem-frobenius-simplification",
+    "papers/quantum-observable-universe/blocks/lem-mobius-energy-frobenius-kernel"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-mobius-energy"
@@ -88,7 +89,12 @@ addEventListener("DOMContentLoaded", () => {
   \Bigr\rVert
   ds dt,</code></pre>
 <p>where <code class="language-math math-inline">\Delta</code> is the Hopf comultiplication, <code class="language-math math-inline">\int_A</code> is the Frobenius form (<a href="../../../../../en/quantum-observable-universe/#rem:frobenius-simplification">Remark</a>), and the integration excludes the diagonal <code class="language-math math-inline">\mathrm{diag} \subset S^1 \times S^1</code>.</p>
-<p>In the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">classical limit</a> <code class="language-math math-inline">q \to 1</code>, the categorical Möbius energy recovers the classical Möbius energy up to a topological normalization:</p>
+<p>Assume the two kernel reductions of <a href="../../../../../en/quantum-observable-universe/#lem:mobius-energy-frobenius-kernel">the Frobenius--Hopf kernel lemma</a> (the Hodge-star reduction and the Killing-form reduction), and the following two hypotheses on the classical limit:</p>
+<ul>
+<li><strong>(R) Regularisation.</strong> As <code class="language-math math-inline">q \to 1</code>, the antipode self-pairing <code class="language-math math-inline">\int_A\bigl(\varrho(s)^* \cdot S(\varrho(s))\bigr)</code> contributes <code class="language-math math-inline">-1/D(\varrho(s), \varrho(t))^2</code> to the two-point integrand, up to terms whose integral over <code class="language-math math-inline">S^1 \times S^1</code> does not depend on <code class="language-math math-inline">\varrho</code>; here <code class="language-math math-inline">D</code> is the arc-length distance defined below.</li>
+<li><strong>(N) Normalisation.</strong> At <code class="language-math math-inline">q = 1</code> the trace normalisation and the line-element factor <code class="language-math math-inline">\lVert d\varrho/ds \wedge_q d\varrho/dt \rVert</code> together contribute <code class="language-math math-inline">\tfrac14 \lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert</code>. The wedge factor alone is not <code class="language-math math-inline">\lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert</code>, so this is a separate hypothesis.</li>
+</ul>
+<p>Under these hypotheses, in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">classical limit</a> <code class="language-math math-inline">q \to 1</code>, the categorical Möbius energy recovers the classical Möbius energy up to a topological normalization:</p>
 <pre><code class="language-math math-display">  \lim_{q \to 1} E_{\mathrm{cat}}(\varrho)
   = 
   \frac{1}{4} E(\varrho)
@@ -126,7 +132,7 @@ the classical Möbius energy with slope <code class="language-math math-inline">
 <dt>label</dt><dd>prop:mobius-energy</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Categorical recovery of Möbius energy</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-action</li><li>papers/quantum-observable-universe/blocks/def-mass-identity</li><li>papers/quantum-observable-universe/blocks/rem-frobenius-simplification</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-action</li><li>papers/quantum-observable-universe/blocks/def-mass-identity</li><li>papers/quantum-observable-universe/blocks/rem-frobenius-simplification</li><li>papers/quantum-observable-universe/blocks/lem-mobius-energy-frobenius-kernel</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-mobius-energy</dd>
 <dt>tags</dt><dd><ul><li>mobius-energy</li><li>categorical-mass</li><li>knot-energy</li><li>q-deformation</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.mobius_energy</dd>

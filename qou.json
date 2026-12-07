@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/7d0594f8c4725ccaf5a134f101275a92eec90f02",
-  "sourceCommitSha": "7d0594f8c4725ccaf5a134f101275a92eec90f02",
-  "sourceTree": "5f20decd94d5a9e191eee2e19a2963da6d2d1c2b",
-  "sourceCommitAt": "2026-12-07T16:17:44+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/9910fc89c0271346ef820697f456b4c7ede058fb",
+  "sourceCommitSha": "9910fc89c0271346ef820697f456b4c7ede058fb",
+  "sourceTree": "23e08e0c72396d4f37ea044de2e0c9a13d0ba707",
+  "sourceCommitAt": "2026-12-07T18:13:21+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 63,
     "TranslationSource": 202,
     "GraphTypology": 21,
-    "QaAttestation": 1085,
+    "QaAttestation": 1084,
     "Subgraph": 24,
     "Asset": 14,
     "Tool": 287
@@ -669,7 +669,7 @@
       "title": "Proof Narrative ↔ Lean Equivalence Audit",
       "description": "For each content block with both a narrative proof (.md) and a Lean sibling (.lean), verify the two prove the same thing. Detect stub-weakening (Lean claims less than the paper), overreach (Lean claims more than the paper), hypothesis mismatches, and notation drift. Produces a structured equivalence report; no edits.",
       "instructionsPath": "skills/local/proof-narrative-lean-equivalence.md",
-      "instructionLines": 334,
+      "instructionLines": 381,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
@@ -1715,7 +1715,7 @@
       "title": "Proof Conciseness",
       "description": "Tighten narrative (human-readable) proofs without changing mathematical content. Targets verbose prose patterns in `.md` proof files — padding phrases, re-explained elementary steps, redundant restatement, long case analyses that collapse into tables. Complements proof-simplifier (Lean tactics) and readability-editing (chapter prose); this skill operates on the proof block's `.md` specifically and preserves every logical step.",
       "instructionsPath": "skills/local/proof-conciseness.md",
-      "instructionLines": 279,
+      "instructionLines": 287,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
@@ -12701,15 +12701,6 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-endomorphism/qbeta-per-block-chi-closed-forms-proof",
-      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-endomorphism/qbeta-per-block-chi-closed-forms-proof",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-endomorphism/qbeta-per-block-chi-closed-forms-proof (folio/quantum-observable-universe/mass-endomorphism/qbeta-per-block-chi-closed-forms-proof), each pinned to the hash it attested.",
-      "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/qbeta-per-block-chi-closed-forms-proof.attestations.json",
-      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-endomorphism/qbeta-per-block-chi-closed-forms",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/mass-endomorphism/qbeta-per-block-chi-closed-forms",
@@ -15773,7 +15764,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 27618,
+      "fileCount": 28588,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -15789,7 +15780,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/library"
       ],
       "description": "L1 source content: one directory per ingested document, and reference DATASETS (e.g. CODATA) whose values are addressable as {{ qou.library.<entry>.<slug> }}.",
-      "fileCount": 102242,
+      "fileCount": 102250,
       "inSubgraph": "https://litlfred.github.io/qou/directory/library"
     },
     {
@@ -15805,7 +15796,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 2019,
+      "fileCount": 2036,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -15839,7 +15830,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 14529,
+      "fileCount": 14619,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -15938,7 +15929,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 1085,
+      "fileCount": 1084,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -16093,7 +16084,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 6486,
+      "fileCount": 6773,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {

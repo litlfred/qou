@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-cohomological-embedding",
     "papers/quantum-observable-universe/blocks/rem-chirality-trefoil"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-color-spacetime-s5-factorization"
+  ],
   "tags": [
     "color",
     "spacetime",

@@ -24,7 +24,11 @@
   "kind": "proposition",
   "title": "Existence of a recursive symbolic Markov-trace reducer for $H_n(q)$ with disjoint-product property",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form"
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-trace-recursive-reducer"
   ],
   "cites": [
     "references/jones1987",
@@ -87,14 +91,10 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \mathrm{tr}_M(\alpha \beta^{\uparrow}) \;=\; \mathrm{tr}_M(\alpha) \cdot \mathrm{tr}_M(\beta).</code></pre>
 <p><em>The two clusters share the strand <code class="language-math math-inline">k+2</code>.</em></p>
 <p><em>The split form also holds: <code class="language-math math-inline">\mathrm{tr}_M(\alpha \otimes \beta) = \mathrm{tr}_M(\alpha) \cdot \mathrm{tr}_M(\beta)</code> for <code class="language-math math-inline">\alpha \in H_k(q)</code> on strands <code class="language-math math-inline">\{1, \ldots, k\}</code> and <code class="language-math math-inline">\beta \in H_{n-k-1}(q)</code> on strands <code class="language-math math-inline">\{k+2, \ldots, n\}</code>, separated by the unused generator <code class="language-math math-inline">\sigma_{k+1}</code>.</em></p>
-<p>Correctness follows from uniqueness on positive words: any two linear functionals satisfying these axioms with the same <code class="language-math math-inline">z</code> and <code class="language-math math-inline">h</code> agree on every positive braid word, and since <code class="language-math math-inline">\sigma_i^{-1} = \sigma_i - h</code>, positive words determine the trace on all of <code class="language-math math-inline">B_n</code>. Conversely, defining the evaluator by structural recursion on positive words yields a terminating procedure that is normalised on the empty word, stable under strand addition, invariant under strand shift <code class="language-math math-inline">\sigma_a \mapsto \sigma_{a+j}</code>, and compatible with the Hecke quadratic relation, far commutation, the braid relation, Markov stabilisation, and—by Ocneanu's induction on the strand index—cyclicity. This establishes existence of the Markov trace for arbitrary <code class="language-math math-inline">z</code> and <code class="language-math math-inline">h</code>, and uniqueness identifies every trace satisfying the axioms with the recursive evaluator. Shift invariance <code class="language-math math-inline">\mathrm{tr}_M(\beta^{\uparrow}) = \mathrm{tr}_M(\beta)</code> is the shared-strand law with <code class="language-math math-inline">\alpha</code> empty, from which the split disjoint-product formula follows.</p>
-<p>The algorithm and its correctness are <strong>parametric in <code class="language-math math-inline">z</code></strong>: no step below
+<p>The algorithm is <strong>parametric in <code class="language-math math-inline">z</code></strong>: no step below
 evaluates the Markov parameter, so the statement holds for whatever value the
-Markov axiom is given. Production evaluates it at <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code>. This is
-worth stating explicitly because the statement previously fixed <code class="language-math math-inline">z</code> to
-<code class="language-math math-inline">1/(q^{1/2}+q^{-1/2})</code> inside a claim that never used it, which made a
-convention choice look like a hypothesis of the theorem.</p>
-<h2>Proof — the algorithm</h2>
+Markov axiom is given. The <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov trace</a> is the case <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code>.</p>
+<h2>The algorithm</h2>
 <p><strong>Input:</strong> braid word <code class="language-math math-inline">\beta = \sigma_{i_1}^{\varepsilon_1} \cdots \sigma_{i_m}^{\varepsilon_m}</code> with <code class="language-math math-inline">\varepsilon_j \in \{\pm 1\}</code> and <code class="language-math math-inline">1 \leq i_j \leq n - 1</code>.</p>
 <p><strong>Step 1 (Hecke expansion).</strong> Expand <code class="language-math math-inline">\beta</code> into the standard Iwahori-Hecke basis <code class="language-math math-inline">T_w</code> for <code class="language-math math-inline">w \in S_n</code>:</p>
 <pre><code class="language-math math-display">  \beta \;=\; \sum_{w \in S_n} c_w(q) T_w.</code></pre>
@@ -116,51 +116,22 @@ convention choice look like a hypothesis of the theorem.</p>
     return z * Σ_{w' ∈ E} c_{w'} · tr_M(T_{w'}, n)
 </code></pre>
 <p><strong>Step 3 (combine).</strong> Output <code class="language-math math-inline">\mathrm{tr}_M(\beta) = \sum_w c_w \cdot \mathrm{tr}_M(T_w)</code>.</p>
-<h2>Correctness</h2>
-<p><strong>Termination.</strong> Each invocation of the recursive <code class="language-math math-inline">\mathrm{tr}_M</code> call either:
-(i) truncates the ambient algebra (<code class="language-math math-inline">n \to \text{max\_gen} + 2</code> where <code class="language-math math-inline">\text{max\_gen} + 2 &#x3C; n</code>), strictly decreasing the integer <code class="language-math math-inline">n</code>; or
-(ii) peels one <code class="language-math math-inline">\sigma_{n-2}</code> from the word and recurses on basis elements <code class="language-math math-inline">w'</code> with <code class="language-math math-inline">\ell(w') \leq \ell(\text{rotated}) = \ell(w) - 1</code>, strictly decreasing the Coxeter length.</p>
-<p>The lex order on <code class="language-math math-inline">(n, \ell(w))</code> has no infinite descending chain, so termination is guaranteed. Each basis expansion involves at most <code class="language-math math-inline">n!</code> basis elements; no bound on the total number of evaluations is proved here. <code class="language-math math-inline">\square</code></p>
-<p><strong>Correctness.</strong> Each step is an exact equality in <code class="language-math math-inline">\mathbb{Q}(q)</code>:</p>
-<ul>
-<li>Step 1 is exact (Hecke-quadratic expansion).</li>
-<li>The truncation case (max_gen &#x3C; n - 2) uses the embedding <code class="language-math math-inline">H_{n-1} \hookrightarrow H_n</code>. This preserves <code class="language-math math-inline">\mathrm{tr}_M</code> (the Markov axiom yields the same value regardless of ambient algebra, by stability of <code class="language-math math-inline">z</code>).</li>
-<li>The peeling case uses cyclicity to put <code class="language-math math-inline">\sigma_{n-2}</code> at the rightmost position. The Markov axiom then contributes a <code class="language-math math-inline">z</code> factor. The remainder <code class="language-math math-inline">\alpha \beta</code> (with <code class="language-math math-inline">\alpha, \beta</code> on either side of the rotated cut) need not lie in <code class="language-math math-inline">H_{n-1}</code> if <code class="language-math math-inline">\alpha</code> contained another <code class="language-math math-inline">\sigma_{n-2}</code>. In that case, the basis-expansion subroutine handles the Hecke-quadratic firings exactly.</li>
-</ul>
-<p>By induction on <code class="language-math math-inline">(n, \ell)</code>, the output equals <code class="language-math math-inline">\mathrm{tr}_M(\beta)</code> in <code class="language-math math-inline">\mathbb{Q}(q)</code>. <code class="language-math math-inline">\square</code></p>
-<h2>Disjoint-product property</h2>
-<p>Write <code class="language-math math-inline">\beta^{\uparrow}</code> for <code class="language-math math-inline">\beta</code> with every generator index raised by <code class="language-math math-inline">k+1</code>, so that <code class="language-math math-inline">\alpha</code> uses <code class="language-math math-inline">\sigma_1, \ldots, \sigma_{k+1}</code> and <code class="language-math math-inline">\beta^{\uparrow}</code> uses <code class="language-math math-inline">\sigma_{k+2}, \ldots</code>. Then</p>
-<pre><code class="language-math math-display">  \mathrm{tr}_M(\alpha \beta^{\uparrow}) \;=\; \mathrm{tr}_M(\alpha) \cdot \mathrm{tr}_M(\beta).</code></pre>
-<p>The proof is by induction on the number <code class="language-math math-inline">m</code> of generators of <code class="language-math math-inline">\beta</code>, with Ocneanu's reduction inside each level. Fix <code class="language-math math-inline">\alpha</code> and let <code class="language-math math-inline">F(\beta)</code> be the difference of the two sides. Both sides satisfy the Hecke quadratic, braid and far-commutation relations in any context, so <code class="language-math math-inline">F</code> does too.</p>
-<ul>
-<li>If <code class="language-math math-inline">\beta</code> avoids its top generator <code class="language-math math-inline">\sigma_{m}</code>, stability lowers <code class="language-math math-inline">m</code> on both sides, and the induction hypothesis gives <code class="language-math math-inline">F(\beta) = 0</code>.</li>
-<li>If <code class="language-math math-inline">\beta = a\,\sigma_{m}\,b</code> uses it once, cyclicity moves <code class="language-math math-inline">b^{\uparrow}</code> to the front, the Markov axiom strips the top letter with a factor <code class="language-math math-inline">z</code>, and cyclicity restores <code class="language-math math-inline">\alpha (ab)^{\uparrow}</code>. The same steps on the right side give <code class="language-math math-inline">z\,\mathrm{tr}_M(ab)</code>, and the induction hypothesis closes the case.</li>
-<li>If <code class="language-math math-inline">\beta</code> uses <code class="language-math math-inline">\sigma_m</code> twice or more, take two consecutive occurrences <code class="language-math math-inline">\sigma_m x \sigma_m</code>. If <code class="language-math math-inline">x</code> avoids <code class="language-math math-inline">\sigma_{m-1}</code>, far commutation brings the two letters together and the quadratic relation shortens the word. If <code class="language-math math-inline">x</code> uses <code class="language-math math-inline">\sigma_{m-1}</code> once, one braid move removes a <code class="language-math math-inline">\sigma_m</code>. Otherwise <code class="language-math math-inline">x</code> is first reduced one level down by the same argument.</li>
-</ul>
-<p>Every function on words that satisfies the three relations and vanishes on words using the top generator at most once therefore vanishes, so <code class="language-math math-inline">F = 0</code>. Both clusters share the strand <code class="language-math math-inline">k+2</code>, so the closures form a connected sum.</p>
-<p>For the split form, let <code class="language-math math-inline">\alpha \in H_k</code> use <code class="language-math math-inline">\sigma_1, \ldots, \sigma_{k-1}</code> and let <code class="language-math math-inline">\beta_0</code> be <code class="language-math math-inline">\beta</code> written on <code class="language-math math-inline">\sigma_1, \ldots, \sigma_{n-k-2}</code>. Apply the shared-strand law with <code class="language-math math-inline">k-1</code> in place of <code class="language-math math-inline">k</code> to <code class="language-math math-inline">\alpha</code> and to <code class="language-math math-inline">\beta'</code>, the word <code class="language-math math-inline">\beta_0</code> with every index raised by <code class="language-math math-inline">1</code>; then <code class="language-math math-inline">\beta'^{\uparrow}</code> is <code class="language-math math-inline">\beta</code> on strands <code class="language-math math-inline">\{k+2, \ldots, n\}</code>, and the law gives <code class="language-math math-inline">\mathrm{tr}_M(\alpha \otimes \beta) = \mathrm{tr}_M(\alpha)\,\mathrm{tr}_M(\beta')</code>. Shift invariance gives <code class="language-math math-inline">\mathrm{tr}_M(\beta') = \mathrm{tr}_M(\beta_0)</code>; it is the shared-strand law applied with <code class="language-math math-inline">\alpha</code> the empty word, since <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>.</p>
-<h2>Which axioms the disjoint product actually needs</h2>
-<p><strong>Scope of the right-induction step.</strong> Right-induction yields <code class="language-math math-inline">z^{\ell(\beta)}</code> directly only when every generator in <code class="language-math math-inline">\beta</code> occurs with multiplicity one; for general words containing repeated generators (such as <code class="language-math math-inline">\sigma_1^2</code>, where <code class="language-math math-inline">\mathrm{tr}_M(\sigma_1^2) = hz + 1 \neq z^2</code>), the disjoint-product reduction alternates right-peeling with the quadratic Hecke relation <code class="language-math math-inline">\sigma_i^2 = h\sigma_i + 1</code>.</p>
-<p>The argument above is stated in terms of the Markov axiom and cyclicity, but it
-uses two further properties silently, and both are named in the correctness
-section: <strong>normalisation</strong> <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>, and <strong>stability under the
-trivial embedding</strong> — <em>"the Markov axiom yields the same value regardless of
-ambient algebra"</em>. Neither follows from stripping and cyclicity.</p>
+<h2>Remark on the axioms</h2>
+<p>Besides stripping and cyclicity, the trace uses two properties that do not follow from them: <strong>normalisation</strong> <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>, and <strong>stability under the trivial embedding</strong> <code class="language-math math-inline">H_n \subset H_{n+1}</code>, so that the value of a word does not depend on the ambient algebra.</p>
 <p>Stripping and cyclicity alone admit a counter-model. Put <code class="language-math math-inline">\mathrm{tr}_M</code> on
 <code class="language-math math-inline">H_n</code> equal to <code class="language-math math-inline">2^n</code> for every word, with <code class="language-math math-inline">z = 2</code>. Stripping holds, since
 <code class="language-math math-inline">2^{n+1} = 2 \cdot 2^n</code>; cyclicity holds because both sides ignore the word.
 The product law fails at <code class="language-math math-inline">k = 0</code>, <code class="language-math math-inline">n = 2</code>, <code class="language-math math-inline">\alpha = \beta = 1</code>, where the left
-side is <code class="language-math math-inline">4</code> and the right is <code class="language-math math-inline">2^0 \cdot 2^1 = 2</code>. So a trace that grows with the
-ambient index alone is not excluded by stripping and rearrangement.</p>
-<p>Normalisation and stability are therefore part of the axiom set, but they are
-not enough either: if stripping, stability and cyclicity are quantified over
-every word, they force <code class="language-math math-inline">\mathrm{tr}_M(\beta) = z^{\ell(\beta)}</code>, which
-contradicts <code class="language-math math-inline">\mathrm{tr}_M(\sigma_1^2) = hz + 1</code>. The axiom set
-therefore restricts stripping, stability and cyclicity to words of <code class="language-math math-inline">H_n</code> and adds
-the Hecke quadratic, braid and far-commutation relations. From these axioms it
-proves <code class="language-math math-inline">\mathrm{tr}_M(\sigma_n^2) = hz + 1</code> and the product law when <code class="language-math math-inline">\beta</code> is
-an ascending run <code class="language-math math-inline">\sigma_{k+1}\cdots\sigma_{k+m}</code>, and the general product law
-by the reduction in the previous section.</p>
+side is <code class="language-math math-inline">4</code> and the right is <code class="language-math math-inline">2^0 \cdot 2^1 = 2</code>.</p>
+<p>Normalisation and stability are not enough either: if stripping, stability and
+cyclicity are quantified over every word, they force
+<code class="language-math math-inline">\mathrm{tr}_M(\beta) = z^{\ell(\beta)}</code>, which contradicts
+<code class="language-math math-inline">\mathrm{tr}_M(\sigma_1^2) = hz + 1</code>. The axiom set therefore restricts
+stripping, stability and cyclicity to words of <code class="language-math math-inline">H_n</code> and adds the Hecke
+quadratic, braid and far-commutation relations. For the same reason, peeling
+the top letter yields <code class="language-math math-inline">z^{\ell(\beta)}</code> only when every generator of <code class="language-math math-inline">\beta</code>
+occurs once; for repeated generators the recursion alternates peeling with the
+quadratic relation <code class="language-math math-inline">\sigma_i^2 = h\sigma_i + 1</code>.</p>
 <h2>Empirical verification</h2>
 <table>
 <thead>
@@ -213,7 +184,7 @@ reference to be checked against.</p>
 <li>[Wenzl 1988] <em>Hecke algebras of type <code class="language-math math-inline">A_n</code> and subfactors</em>, Inventiones Math. <strong>92</strong>, 349-383.</li>
 </ul>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/markov-trace-recursive-reducer.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/markov-trace-recursive-reducer.md</a>.</p>
@@ -222,7 +193,8 @@ reference to be checked against.</p>
 <dt>label</dt><dd>prop:markov-trace-recursive-reducer</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Existence of a recursive symbolic Markov-trace reducer for $H_n(q)$ with disjoint-product property</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-markov-trace-recursive-reducer</dd>
 <dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/kassel1995</li><li>references/wenzl1988</li></ul></dd>
 <dt>tags</dt><dd><ul><li>markov-trace</li><li>axiomatic-reduction</li><li>recursive-algorithm</li><li>disjoint-product</li><li>memoisation</li><li>termination</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidKnot.markovTrace_disjointProduct</dd>

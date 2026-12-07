@@ -156,10 +156,11 @@ remaining seven states fill the edges and the centre, with
 Each decuplet state is a Borromean baryon: three quark-unknots joined
 by the Borromean link <code class="language-math math-inline">\mathcal{B}_3</code>.  The symmetric partition
 <code class="language-math math-inline">\lambda = (3)</code> corresponds to the Hecke symmetrizer
-<code class="language-math math-inline">e_{(3)} = \sum_{\sigma \in S_3} T_\sigma</code>, which --- once normalized ---
+<code class="language-math math-inline">e_{(3)} = \sum_{\sigma \in S_3} q^{\ell(\sigma)} T_\sigma</code> (in the normalisation
+<code class="language-math math-inline">(T_i - q)(T_i + q^{-1}) = 0</code>), which --- once normalized ---
 projects onto the subspace where all three strands are interchangeable.
 The normalization is not bookkeeping: <code class="language-math math-inline">e_{(3)}</code> satisfies
-<code class="language-math math-inline">e_{(3)}^2 = c\, e_{(3)}</code> with <code class="language-math math-inline">c = \sum_{\sigma \in S_3} q^{\ell(\sigma)}</code>,
+<code class="language-math math-inline">e_{(3)}^2 = c\, e_{(3)}</code> with <code class="language-math math-inline">c = \sum_{\sigma \in S_3} q^{2\ell(\sigma)} = (1 + q^2)(1 + q^2 + q^4)</code>,
 equal to <code class="language-math math-inline">|S_3| = 6</code> in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">classical limit</a>, so <code class="language-math math-inline">e_{(3)}</code> is idempotent
 only after division by <code class="language-math math-inline">c</code> and the symmetric channel is identifiable with
 <code class="language-math math-inline">\mathrm{Sym}^3</code> only where <code class="language-math math-inline">c</code> is invertible.  In characteristic <code class="language-math math-inline">2</code> or
@@ -215,7 +216,7 @@ homogeneous polynomials, <code class="language-math math-inline">\dim_K \mathrm{
 <code class="language-math math-inline">N = 2</code> the symmetric partition <code class="language-math math-inline">(3)</code> yields only a <code class="language-math math-inline">4</code>-dimensional
 spin-<code class="language-math math-inline">3/2</code> quadruplet, not a decuplet.</p>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/borromean-decuplet-derivation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/borromean-decuplet-derivation.md</a>.</p>

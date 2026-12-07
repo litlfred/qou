@@ -27,6 +27,9 @@
     "papers/quantum-observable-universe/blocks/prop-jucys-murphy-central-elements-qou",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-explicit-central-idempotent-cross-checks"
+  ],
   "tags": [
     "central-idempotent",
     "murphy-elements",
@@ -81,20 +84,12 @@ addEventListener("DOMContentLoaded", () => {
 <li><em>conjugate pairing — <code class="language-math math-inline">\#(e_\lambda) = e_{\lambda'}</code> for every <code class="language-math math-inline">\lambda</code>, so <code class="language-math math-inline">\#</code> fixes <code class="language-math math-inline">e_\lambda</code> exactly when <code class="language-math math-inline">\lambda = \lambda'</code></em></li>
 </ol>
 <p><em>all hold. In particular each <code class="language-math math-inline">e_\lambda</code> is a central idempotent, and these are the central primitive idempotents of the Wedderburn blocks.</em></p>
-<h2>Proof</h2>
-<p>The Wedderburn isomorphism <code class="language-math math-inline">H_n(q) \cong \prod_\lambda M_{f^\lambda}(K)</code> sends each Murphy–Lagrange projector to a diagonal matrix unit <code class="language-math math-inline">E^\lambda_{TT}</code>, because <code class="language-math math-inline">J_k</code> acts on the seminormal basis vector <code class="language-math math-inline">v_S</code> by <code class="language-math math-inline">q^{2 c_S(k)}</code> and the content vector determines the tableau. Hence <code class="language-math math-inline">e_\lambda</code> maps to the identity of the <code class="language-math math-inline">\lambda</code>-block, which gives cross-checks 1 and 2 and centrality. The bar involution sends <code class="language-math math-inline">J_k</code> to <code class="language-math math-inline">J_k^{-1}</code> and <code class="language-math math-inline">q</code> to <code class="language-math math-inline">q^{-1}</code>, so it sends each projector to the Lagrange projector in <code class="language-math math-inline">J_k^{-1}</code> with eigenvalues <code class="language-math math-inline">q^{-2d}</code>, which picks out the same tableau (cross-check 3). The sign twist also sends <code class="language-math math-inline">J_k</code> to <code class="language-math math-inline">J_k^{-1}</code>, but keeps the eigenvalues <code class="language-math math-inline">q^{2d}</code>, so it picks out the tableau with negated contents, the transpose (cross-check 4).</p>
-<h2>Status</h2>
-<p>All four cross-checks are proved on the Iwahori–Hecke algebra <code class="language-math math-inline">H_n(q)</code>, for every <code class="language-math math-inline">n</code>:</p>
-<ul>
-<li>Cross-checks 1 and 2, and centrality. The Wedderburn isomorphism sends each Lagrange projector to a diagonal matrix unit, and the formula above, written in the multiplicative <code class="language-math math-inline">J_k</code>, coincides with that projector.</li>
-<li>Cross-check 3. Every map with the bar properties fixes every <code class="language-math math-inline">e_\lambda</code>. No bar map is constructed; that needs a field automorphism with <code class="language-math math-inline">q \mapsto q^{-1}</code>.</li>
-<li>Cross-check 4. The sign twist is constructed from the universal property and sends <code class="language-math math-inline">e_\lambda</code> to <code class="language-math math-inline">e_{\lambda'}</code>.</li>
-</ul>
+<h2>Remarks</h2>
 <p><strong>Ground field.</strong> No hypothesis on the characteristic is needed. The Wedderburn isomorphism is built by sending each block's matrix units to Lagrange polynomials in the Jucys–Murphy elements, which needs only that distinct tableaux have distinct content vectors and that <code class="language-math math-inline">q^{2m} \neq 1</code> for <code class="language-math math-inline">0 &#x3C; m \le 2n</code>. In particular the theorem holds over <code class="language-math math-inline">K = \operatorname{Frac} R[q, q^{-1}]</code> for any integral domain <code class="language-math math-inline">R</code>, which covers <code class="language-math math-inline">\mathbb{Q}(q)</code> and <code class="language-math math-inline">\mathbb{F}_p(q)</code>. Over <code class="language-math math-inline">R[q, q^{-1}]</code> itself <code class="language-math math-inline">e_\lambda</code> is not defined, because the denominators <code class="language-math math-inline">q^{2m} - 1</code> are not units.</p>
 <p><strong>Which involution pairs <code class="language-math math-inline">\lambda</code> with <code class="language-math math-inline">\lambda'</code>.</strong> The bar involution fixes every <code class="language-math math-inline">e_\lambda</code>, so <code class="language-math math-inline">\overline{e_\lambda} = e_{\lambda'}</code> fails already at <code class="language-math math-inline">n = 2</code> whenever <code class="language-math math-inline">\lambda \neq \lambda'</code>. The bar involution is the symmetry of non-abelian Stokes path reversal, whereas the sign twist pairs <code class="language-math math-inline">\lambda</code> with <code class="language-math math-inline">\lambda'</code> and relates the Markov trace at <code class="language-math math-inline">q</code> to the trace at <code class="language-math math-inline">-q^{-1}</code>.</p>
 <p><strong>Content range in the inner product.</strong> Taking the inner product over all admissible contents <code class="language-math math-inline">|d| \le n-1</code> rather than over the boxes of <code class="language-math math-inline">\lambda</code> avoids repeated factors when two boxes on the same diagonal share a content (for example <code class="language-math math-inline">\lambda = (2,2)</code>).</p>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/explicit-central-idempotent-cross-checks.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/explicit-central-idempotent-cross-checks.md</a>.</p>
@@ -104,6 +99,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>theorem</dd>
 <dt>title</dt><dd>The Murphy–Lagrange elements $e_\lambda$ are the central primitive idempotents of $H_n(q)$: sum to one, orthogonality, bar-invariance, conjugate pairing</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-jucys-murphy-central-elements-qou</li><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-explicit-central-idempotent-cross-checks</dd>
 <dt>tags</dt><dd><ul><li>central-idempotent</li><li>murphy-elements</li><li>lagrange-interpolation</li><li>hecke-algebra</li><li>bar-involution</li><li>sign-twist</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidKnot.ExplicitCentralIdempotentGeneral.explicit_central_idempotent_cross_checks</dd>
 <dt>text</dt><dd>explicit-central-idempotent-cross-checks.md</dd>

@@ -24,7 +24,10 @@
   "kind": "proof",
   "title": "Proof of uniqueness of the categorical neutron",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-neutron-unique"
+    "papers/quantum-observable-universe/blocks/prop-categorical-neutron-unique",
+    "papers/quantum-observable-universe/blocks/def-categorical-neutron",
+    "papers/quantum-observable-universe/blocks/prop-categorical-proton-unique",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
   ],
   "text": "categorical-neutron-unique-proof.md",
   "provenance": "authored"
@@ -61,7 +64,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-categorical-neutron-unique</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:categorical-neutron-unique">en/quantum-observable-universe/#prf:categorical-neutron-unique</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of uniqueness of the categorical neutron.</strong> The argument is identical to that for the <a href="../../../../../en/quantum-observable-universe/#prop:categorical-proton-unique">uniqueness of the categorical proton</a>, applying the partition <code class="language-math math-inline">(\mathfrak{u}, \mathfrak{d}, \mathfrak{d})</code>. The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hecke-normal-form">Hecke normal form</a> in <code class="language-math math-inline">H_3(q)</code> is unique. The <code class="language-math math-inline">S_3</code>-colour symmetry relates the three position assignments via inner automorphisms. Furthermore, the LP-optimal two-gluon stabiliser uniquely minimizes <code class="language-math math-inline">|\mathrm{tr}_M|</code>.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of uniqueness of the categorical neutron.</strong> The argument is the one given for the <a href="../../../../../en/quantum-observable-universe/#prop:categorical-proton-unique">uniqueness of the categorical proton</a>, applied to the partition <code class="language-math math-inline">(\mathfrak{u}, \mathfrak{d}, \mathfrak{d})</code>, and it gives the same two conclusions: uniqueness of the normal form of a fixed word, and independence of the position assignment up to isotopy of the closure, not up to equality of normal forms.</p>
+<p><strong>Normal form of a fixed word.</strong> For a fixed placement of the up quark, the typed Borromean product is one element of <code class="language-math math-inline">H_3(q)</code>, and the complete Gröbner--Shirshov basis reduces it to a unique <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hecke-normal-form">Hecke normal form</a>.</p>
+<p><strong>Placement of the up quark.</strong> The three placements differ only in which component of the Borromean rings carries <code class="language-math math-inline">\mathfrak{u}</code>. The symmetry group of the Borromean rings permutes the three components arbitrarily, so the three labelled closures are isotopic and every invariant of labelled links agrees on them. Their normal forms in <code class="language-math math-inline">H_3(q)</code> are in general different, since conjugate elements of <code class="language-math math-inline">H_3(q)</code>, such as <code class="language-math math-inline">\sigma_0</code> and <code class="language-math math-inline">\sigma_1</code>, have the same closure but different normal forms.</p>
+<p><strong>Stabiliser.</strong> The claim that the two-gluon stabiliser uniquely minimises <code class="language-math math-inline">|\mathrm{tr}_M|</code> among feasible stabilisers requires solving the selection program for this partition. It is not carried out here. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -72,7 +78,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:categorical-neutron-unique</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of uniqueness of the categorical neutron</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-categorical-neutron-unique</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-neutron-unique</li><li>papers/quantum-observable-universe/blocks/def-categorical-neutron</li><li>papers/quantum-observable-universe/blocks/prop-categorical-proton-unique</li><li>papers/quantum-observable-universe/blocks/def-hecke-normal-form</li></ul></dd>
 <dt>text</dt><dd>categorical-neutron-unique-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

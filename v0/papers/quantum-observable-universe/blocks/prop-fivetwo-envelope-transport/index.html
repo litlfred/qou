@@ -98,17 +98,25 @@ obstruction to the symmetric total.</p>
 that is checked here: a companion result
 exhibits <code class="language-math math-inline">S(\varphi) = \varphi^{2}</code> satisfying both hypotheses, with the
 conclusion reading <code class="language-math math-inline">\pi^{2} = 0 + \pi^{2}</code>.</p>
-<p>That example is deliberately trivial — its purpose is to rule out the vacuous
-reading, not to supply evidence. The check with real content is numerical: on
-the actual arc, <code class="language-math math-inline">S' = 2\varphi</code> holds per root to <code class="language-math math-inline">4.6 \times 10^{-41}</code> and
-summed to <code class="language-math math-inline">9.2 \times 10^{-41}</code>.</p>
+<p>That example is deliberately trivial: its purpose is to rule out the vacuous
+reading, not to supply evidence. The content check is the actual envelope, below.</p>
 <h2>Scope</h2>
-<p>The derivative hypothesis is an input. What is proved here is the passage from
-that hypothesis to the total <code class="language-math math-inline">\pi^{2}</code>, tolerating one exceptional point — the
-integration step, not the identification of the integrand. The numerical
-measurement above is what supports the integrand; the integrand itself is not proved.</p>
+<p>As stated, the proposition is the integration step: it takes the derivative
+and continuity as hypotheses and passes from them to the total <code class="language-math math-inline">\pi^{2}</code>,
+tolerating one exceptional point.</p>
+<p>For the concrete labelling of the three roots along the arc, both hypotheses
+are now proved in Lean
+(<code>FiveTwoEnvelopeInstance.lean</code>). There <code class="language-math math-inline">S' = 2\varphi</code> holds at every
+<code class="language-math math-inline">\varphi \in (0,\pi)</code> where the pair discriminant is nonzero
+(<code>hasDerivAt_envelopeS_concrete_of_ne</code>), and <code class="language-math math-inline">S</code> is continuous on <code class="language-math math-inline">[0,\pi]</code>,
+including the endpoint <code class="language-math math-inline">\varphi = \pi</code> where two dilogarithm arguments lie on
+the cut (<code>continuousOn_envelopeS_concrete</code>). The collision exists by the
+intermediate value theorem and is unique, because the discriminant reduces to a
+quartic with a single minimum in the relevant range. Together these give
+<code class="language-math math-inline">S(\pi) - S(0) = \pi^{2}</code> for the actual envelope with no remaining hypothesis
+(<code>envelopeS_total_concrete_final</code>).</p>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-envelope-transport.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-envelope-transport.md</a>.</p>

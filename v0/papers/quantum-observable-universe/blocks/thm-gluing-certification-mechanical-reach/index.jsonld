@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-gluing-equations-do-not-detect-hyperbolicity"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gluing-certification-mechanical-reach"
+  ],
   "cites": [
     "references/thurston1978",
     "references/neumann-zagier1985"

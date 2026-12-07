@@ -25,7 +25,9 @@
   "title": "Existence of the categorical Fourier transform",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-fourier",
-    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists"
+    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists",
+    "papers/quantum-observable-universe/blocks/prop-categorical-coordinate-ring",
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-categorical-fourier-exists"
@@ -72,7 +74,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-categorical-fourier-exists</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:categorical-fourier-exists">en/quantum-observable-universe/#prop:categorical-fourier-exists</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition I.2.200</span> <strong>Existence of the categorical Fourier transform.</strong> For the ground ring <code class="language-math math-inline">R_q = \mathbb{Z}[q, q^{-1}]</code>, the Peter–Weyl decomposition of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> yields a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-fourier">categorical Fourier transform</a> <code class="language-math math-inline">\mathcal{F}</code>: a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-monoidal-functor">monoidal functor</a> intertwining the <code class="language-math math-inline">q</code>-convolution with the pointwise product on irreducible components,</p>
+<p><span class="fa-block-kind">Proposition I.2.207</span> <strong>Existence of the categorical Fourier transform.</strong> Over the <a href="../../../../../en/quantum-observable-universe/#prop:categorical-coordinate-ring">categorical-coordinate ring</a> <code class="language-math math-inline">R[i, q^{\pm 1}]</code>, the Wick rotation <code class="language-math math-inline">\mathcal{F}[f](\xi) := \mathcal{L}[f](-i\xi)</code> of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-laplace">categorical Laplace transform</a> is well defined and equals the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-fourier">categorical Fourier transform</a> <code class="language-math math-inline">\mathrm{tr}_M\bigl(\exp_q(i\xi\cdot)\cdot f\bigr)</code>. If <code class="language-math math-inline">\mathcal{L}</code> is a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-monoidal-functor">monoidal functor</a>, as <a href="../../../../../en/quantum-observable-universe/#conj:categorical-laplace-monoidal">conjectured</a>, then <code class="language-math math-inline">\mathcal{F}</code> intertwines the <code class="language-math math-inline">q</code>-convolution with the pointwise product,</p>
 <pre><code class="language-math math-display">  \mathcal{F}(f \ast_q g) = \mathcal{F}(f) \cdot \mathcal{F}(g).</code></pre>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
@@ -84,7 +86,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:categorical-fourier-exists</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Existence of the categorical Fourier transform</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-fourier</li><li>papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-fourier</li><li>papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists</li><li>papers/quantum-observable-universe/blocks/prop-categorical-coordinate-ring</li><li>papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-categorical-fourier-exists</dd>
 <dt>tags</dt><dd><ul><li>existence</li><li>fourier</li><li>peter-weyl</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.CategoricalFourier.exists</dd>

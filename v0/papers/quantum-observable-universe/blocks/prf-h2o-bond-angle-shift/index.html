@@ -24,7 +24,9 @@
   "kind": "proof",
   "title": "Proof of Bent angle as a quadratic-well shift",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-h2o-bond-angle-shift"
+    "papers/quantum-observable-universe/blocks/prop-h2o-bond-angle-shift",
+    "papers/quantum-observable-universe/blocks/prop-tetrahedral-hbond-directions",
+    "papers/quantum-observable-universe/blocks/def-h2o-molecular-braid"
   ],
   "text": "h2o-bond-angle-shift-proof.md",
   "provenance": "authored"
@@ -61,7 +63,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-h2o-bond-angle-shift</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:h2o-bond-angle-shift">en/quantum-observable-universe/#prf:h2o-bond-angle-shift</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Bent angle as a quadratic-well shift.</strong> Writing <code class="language-math math-inline">b = 2as</code>, the energy minus its value at <code class="language-math math-inline">\theta_0 - s</code> is the perfect square <code class="language-math math-inline">a\bigl(\theta - (\theta_0 - s)\bigr)^2 \ge 0</code>, so <code class="language-math math-inline">\theta_0 - s = \theta_0 - b/(2a)</code> is the global minimiser. <code class="language-math math-inline">\qquad\blacksquare</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Bent angle as a quadratic-well shift.</strong> A harmonic well has its lowest point at its centre. Adding a linear term tilts the well without changing its curvature, and a tilted parabola is the same parabola slid sideways. Completing the square tells us how far it slides.</p>
+<p><strong>Completing the square.</strong> Let <code class="language-math math-inline">a > 0</code> and write the linear coefficient as <code class="language-math math-inline">b = 2as</code>, that is <code class="language-math math-inline">s = b/(2a)</code>, which is defined because <code class="language-math math-inline">a \neq 0</code>. Expanding</p>
+<pre><code class="language-math math-display">  a\bigl(\theta - (\theta_0 - s)\bigr)^2 \;=\; a(\theta-\theta_0)^2 + 2as(\theta - \theta_0) + as^2</code></pre>
+<p>and using <code class="language-math math-inline">2as = b</code> gives, for every <code class="language-math math-inline">\theta</code>,</p>
+<pre><code class="language-math math-display">  a(\theta-\theta_0)^2 + b\,\theta \;=\; a\bigl(\theta - (\theta_0 - s)\bigr)^2 \;+\; \bigl(b\,\theta_0 - a s^2\bigr).</code></pre>
+<p>The bracket on the right does not depend on <code class="language-math math-inline">\theta</code>. The square is nonnegative and vanishes exactly at <code class="language-math math-inline">\theta = \theta_0 - s</code>, and <code class="language-math math-inline">a > 0</code> keeps its sign. So the energy attains its least value at <code class="language-math math-inline">\theta_{\min} = \theta_0 - b/(2a)</code>, and at no other angle.</p>
+<p><strong>Linear response.</strong> The minimiser moves linearly with the perturbation, with slope <code class="language-math math-inline">-1/(2a)</code>: a stiffer well (larger <code class="language-math math-inline">a</code>) responds less to the same lone-pair term. Because <code class="language-math math-inline">a > 0</code>, the shift <code class="language-math math-inline">\theta_{\min} - \theta_0 = -b/(2a)</code> has the sign opposite to <code class="language-math math-inline">b</code>. Hence <code class="language-math math-inline">b > 0</code> gives <code class="language-math math-inline">\theta_{\min} &#x3C; \theta_0</code>, <code class="language-math math-inline">b &#x3C; 0</code> gives <code class="language-math math-inline">\theta_{\min} > \theta_0</code>, and <code class="language-math math-inline">b = 0</code> leaves the symmetric angle in place.</p>
+<p><strong>Application to water.</strong> The reference angle <code class="language-math math-inline">\theta_0</code> is the tetrahedral angle of <a href="../../../../../en/quantum-observable-universe/#prop:tetrahedral-hbond-directions">the four hydrogen-bond directions</a>, <code class="language-math math-inline">\cos\theta_0 = -\tfrac13</code>. The statement's assumption for <a href="../../../../../en/quantum-observable-universe/#def:h2o-molecular-braid">water</a> is the sign of the lone-pair term: the two lone pairs penalise the wider angle, which is <code class="language-math math-inline">b > 0</code>. Given that sign, the previous paragraph closes the H–O–H angle below <code class="language-math math-inline">\theta_0</code>. This argument fixes the direction of the shift. Its size <code class="language-math math-inline">b/(2a)</code>, and hence the value of the bent angle, depends on the two coefficients <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code>, which the proposition does not compute. <code class="language-math math-inline">\qquad\blacksquare</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -72,7 +81,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:h2o-bond-angle-shift</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of Bent angle as a quadratic-well shift</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-h2o-bond-angle-shift</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-h2o-bond-angle-shift</li><li>papers/quantum-observable-universe/blocks/prop-tetrahedral-hbond-directions</li><li>papers/quantum-observable-universe/blocks/def-h2o-molecular-braid</li></ul></dd>
 <dt>text</dt><dd>h2o-bond-angle-shift-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

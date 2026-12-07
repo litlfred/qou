@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-atomic-braid",
     "papers/quantum-observable-universe/blocks/def-canonical-braid-interface-composition"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-subset-cumulant-recursion"
+  ],
   "tags": [
     "mass-theory",
     "binding",

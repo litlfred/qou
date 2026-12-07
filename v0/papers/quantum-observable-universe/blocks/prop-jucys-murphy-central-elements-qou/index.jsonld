@@ -32,7 +32,7 @@
     "elementary-symmetric-polynomial",
     "derived-coefficient"
   ],
-  "leanRef": "qou:QOU.BraidKnot.jm_esymm_central",
+  "leanRef": "qou:QOU.BraidKnot.jm_esymm_central_hecke",
   "text": "jucys-murphy-central-elements-qou.md",
   "leanSource": "jucys-murphy-central-elements-qou.lean",
   "provenance": "authored"

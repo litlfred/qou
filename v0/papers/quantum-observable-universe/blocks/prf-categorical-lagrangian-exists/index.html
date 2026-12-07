@@ -24,7 +24,9 @@
   "kind": "proof",
   "title": "Proof of existence of the categorical Lagrangian",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-lagrangian-exists"
+    "papers/quantum-observable-universe/blocks/prop-categorical-lagrangian-exists",
+    "papers/quantum-observable-universe/blocks/prop-categorical-dirac-operator-exists",
+    "papers/quantum-observable-universe/blocks/def-categorical-lagrangian"
   ],
   "text": "categorical-lagrangian-exists-proof.md",
   "provenance": "authored"
@@ -61,18 +63,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-categorical-lagrangian-exists</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:categorical-lagrangian-exists">en/quantum-observable-universe/#prf:categorical-lagrangian-exists</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of existence of the categorical Lagrangian.</strong> The operator <code class="language-math math-inline">\mathcal{D}_\nabla</code> exists by
-(<a href="../../../../../en/quantum-observable-universe/#prop:categorical-dirac-operator-exists">existence of Dirac operator</a>),
-and <code class="language-math math-inline">\mathcal{D}_\nabla^2 \in \mathrm{End}_{\mathbf{C}}(A)</code> is
-composition.  The adjoint section
-<code class="language-math math-inline">\psi^* = \int_A \circ\, \mu \circ ((S \circ \psi) \otimes \mathrm{id}_A) \circ \ell_A^{-1} \colon A \to \mathbf{1}</code>
-exists as a composite of the left unitor, the antipode, the multiplication
-and the Frobenius form.  The matter term
-<code class="language-math math-inline">\psi^* \otimes \mathcal{D}_\nabla \psi</code> is the composite
-<code class="language-math math-inline">A \xrightarrow{\psi^*} \mathbf{1} \xrightarrow{\psi} A \xrightarrow{\mathcal{D}_\nabla} A</code>,
-an element of <code class="language-math math-inline">\mathrm{End}(A)</code>.  Addition of
-morphisms exists in any <code class="language-math math-inline">R</code>-linear category; hence the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-lagrangian">categorical Lagrangian</a>
-<code class="language-math math-inline">\mathcal{L}_q \in \mathrm{End}(A)</code>.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of existence of the categorical Lagrangian.</strong> <strong>Proof.</strong> Existence here means that the formula for <code class="language-math math-inline">\mathcal{L}_q</code> is well-typed: each of its two terms is an endomorphism of <code class="language-math math-inline">A</code>, so their sum is one. The point to check is that both terms really start and end at <code class="language-math math-inline">A</code>, which depends on how the Dirac operator and the adjoint section are typed.</p>
+<p><em>The kinetic term.</em> By <a href="../../../../../en/quantum-observable-universe/#prop:categorical-dirac-operator-exists">existence of the Dirac operator</a>, <code class="language-math math-inline">\mathcal{D}_\nabla</code> is a morphism <code class="language-math math-inline">A \to A</code>; its two ingredients <code class="language-math math-inline">\nabla</code> and <code class="language-math math-inline">\iota_\xi\nabla</code> enter through their endomorphism representatives, not as <code class="language-math math-inline">1</code>-form-valued maps. A morphism from <code class="language-math math-inline">A</code> to itself can be composed with itself, so <code class="language-math math-inline">\mathcal{D}_\nabla^2 = \mathcal{D}_\nabla \circ \mathcal{D}_\nabla</code> is an endomorphism of <code class="language-math math-inline">A</code>.</p>
+<p><em>The matter term.</em> The state is a morphism <code class="language-math math-inline">\psi \colon \mathbf{1} \to A</code>, and its adjoint section is not a free choice: it is determined by <code class="language-math math-inline">\psi</code> through the formula
+<code class="language-math math-inline">\psi^* = \int_A \circ\, \mu \circ ((S \circ \psi) \otimes \mathrm{id}_A) \circ \ell_A^{-1}</code>.
+Reading this from right to left, the inverse left unitor turns <code class="language-math math-inline">A</code> into <code class="language-math math-inline">\mathbf{1} \otimes A</code>, the antipode applied to <code class="language-math math-inline">\psi</code> turns the <code class="language-math math-inline">\mathbf{1}</code> factor into <code class="language-math math-inline">A</code>, the multiplication merges the two copies of <code class="language-math math-inline">A</code> into one, and the Frobenius form sends the result to <code class="language-math math-inline">\mathbf{1}</code>. So <code class="language-math math-inline">\psi^*</code> is a morphism <code class="language-math math-inline">A \to \mathbf{1}</code>, built only from structure that every Frobenius–Hopf aether carries. The matter term is the composite
+<code class="language-math math-inline">A \xrightarrow{\psi^*} \mathbf{1} \xrightarrow{\psi} A \xrightarrow{\mathcal{D}_\nabla} A</code>:
+the adjoint section measures its argument against <code class="language-math math-inline">\psi</code>, the result is used as a coefficient of <code class="language-math math-inline">\psi</code>, and the Dirac operator is applied. This too is an endomorphism of <code class="language-math math-inline">A</code>.</p>
+<p><em>The sum.</em> The category is <code class="language-math math-inline">R</code>-linear, so <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A)</code> is an <code class="language-math math-inline">R</code>-module and two endomorphisms of <code class="language-math math-inline">A</code> can be added. Hence <code class="language-math math-inline">\mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^2 + \psi^* \otimes \mathcal{D}_\nabla \psi</code> is a well-defined element of <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A)</code>. The Lean theorem constructs exactly this morphism from a given Dirac operator and state, with the adjoint section fixed by the formula above. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -83,7 +81,7 @@ morphisms exists in any <code class="language-math math-inline">R</code>-linear 
 <dt>label</dt><dd>prf:categorical-lagrangian-exists</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of existence of the categorical Lagrangian</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-categorical-lagrangian-exists</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-lagrangian-exists</li><li>papers/quantum-observable-universe/blocks/prop-categorical-dirac-operator-exists</li><li>papers/quantum-observable-universe/blocks/def-categorical-lagrangian</li></ul></dd>
 <dt>text</dt><dd>categorical-lagrangian-exists-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

@@ -26,6 +26,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-isospin-singlet-binds-more"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-interface-band-between-isospin-weights"
+  ],
   "tags": [
     "isospin",
     "interface",
@@ -81,14 +84,14 @@ inequalities</em></p>
 <h2>Two separations, both conditional and both checked</h2>
 <p>The upper separation says the triplet weight lies above the band's ceiling,
 <code class="language-math math-inline">z &#x3C; \mu_+</code>. Its reduced form <code class="language-math math-inline">z(q+q^{-1}) &#x3C; z+q^{-1}</code> is, after substituting
-<code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code>, equivalent to <code class="language-math math-inline">q^{5} &#x3C; q^{2}+1</code> and therefore holds for
-<code class="language-math math-inline">q &#x3C; 1.193859</code>.</p>
+<code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code>, equivalent to <code class="language-math math-inline">z &#x3C; 1/(q^{2}-q+1)</code>, that is
+<code class="language-math math-inline">q^{5} - q^{4} + q^{3} - q^{2} - 1 &#x3C; 0</code>, and therefore holds for <code class="language-math math-inline">q &#x3C; 1.249852</code>.</p>
 <p>The lower separation says the singlet weight lies below the band's floor,
 <code class="language-math math-inline">\mu_- &#x3C; z-h</code>. Its reduced form is <code class="language-math math-inline">q - z &#x3C; (z-h)(q+q^{-1})</code>, which at <code class="language-math math-inline">z = q^3/(q^2+1)</code>
 holds for <code class="language-math math-inline">q &#x3C; 1.465571</code>.</p>
-<p>The aether parameter clears both, with <code class="language-math math-inline">7.56\,\%</code> of margin on the tighter of the
+<p>The aether parameter clears both, with <code class="language-math math-inline">12.6\,\%</code> of margin on the tighter of the
 two. Neither is a knife-edge, and neither can be repaired by a better choice of <code class="language-math math-inline">q</code>:
-moving <code class="language-math math-inline">q</code> upward past <code class="language-math math-inline">1.193859</code> closes the upper separation only by moving <code class="language-math math-inline">\mu_+</code>
+moving <code class="language-math math-inline">q</code> upward past <code class="language-math math-inline">1.249852</code> closes the upper separation only by moving <code class="language-math math-inline">\mu_+</code>
 into the band, which is not the same as reaching it from inside.</p>
 <p>Both hypotheses are carried explicitly rather than folded into the statement, because
 they depend on the loop parameter <code class="language-math math-inline">z</code>: the band lies strictly between the two isospin
@@ -141,7 +144,7 @@ only their archimedean realisation is specialised here. At
 <p>The two misses are <code class="language-math math-inline">63.22\,\%</code> and <code class="language-math math-inline">22.85\,\%</code> of the quantity each is measured
 against. Neither is a margin a refinement absorbs.</p>
 </div>
-<div class="fa-block fa-block-corollary" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/interface-band-between-isospin-weights.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/interface-band-between-isospin-weights.md</a>.</p>
@@ -151,6 +154,7 @@ against. Neither is a margin a refinement absorbs.</p>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>The admissible interface band $[z-h,\,z]$ lies strictly between $\mu_-$ and $\mu_+$</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-isospin-singlet-binds-more</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-interface-band-between-isospin-weights</dd>
 <dt>tags</dt><dd><ul><li>isospin</li><li>interface</li><li>impossibility</li><li>convention-d</li><li>deuteron</li><li>trace-convention</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.QBeta.GramSignature.band_strictly_between</dd>
 <dt>text</dt><dd>interface-band-between-isospin-weights.md</dd>

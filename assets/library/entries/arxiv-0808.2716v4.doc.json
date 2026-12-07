@@ -1040,12 +1040,12 @@
           "heading": false
         },
         {
-          "term": "cos eta",
-          "heading": false
-        },
-        {
           "term": "horosphere",
           "heading": true
+        },
+        {
+          "term": "cos eta",
+          "heading": false
         },
         {
           "term": "horosize",

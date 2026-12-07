@@ -61,31 +61,29 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-confinement-topological</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:confinement-topological">en/quantum-observable-universe/#prf:confinement-topological</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the standard-representation matrix inequality.</strong> Direct multiplication of the <code class="language-math math-inline">2\times 2</code> generating matrices over <code class="language-math math-inline">\mathbb{Z}[t^{\pm 1}]</code> (with <code class="language-math math-inline">q = t^2</code> and <code class="language-math math-inline">q^{-1} = t^{-2}</code>) gives</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the standard-representation matrix inequality.</strong> The two products <code class="language-math math-inline">L_+ = \rho(\sigma_0\sigma_1)</code> and <code class="language-math math-inline">L_- = \rho(\sigma_1\sigma_0)</code> are the two orders in which the generators of <code class="language-math math-inline">H_3(q)</code> can be composed. The identity <code class="language-math math-inline">L_+^2 + L_-^2 = 2\,L_+ L_-</code> would say that the two orders can be traded for one another inside a quadratic expression, as they could if <code class="language-math math-inline">L_+</code> and <code class="language-math math-inline">L_-</code> commuted and <code class="language-math math-inline">(L_+ - L_-)^2</code> vanished. We show that it fails by computing both sides and comparing a single entry. A structural fact keeps the computation short: each <code class="language-math math-inline">L_\pm</code> satisfies a quadratic equation, so its square is determined by <code class="language-math math-inline">L_\pm</code> itself.</p>
+<p><strong>The two products.</strong> Multiplying the generating matrices over <code class="language-math math-inline">\mathbb{Z}[t^{\pm 1}]</code>, with <code class="language-math math-inline">q = t^2</code> and <code class="language-math math-inline">q^{-1} = t^{-2}</code>,</p>
 <pre><code class="language-math math-display">  L_+
-  = \rho(\sigma_0)\rho(\sigma_1)
   = \begin{pmatrix} q &#x26; 1 \\ 0 &#x26; -q^{-1} \end{pmatrix}
     \begin{pmatrix} -q^{-1} &#x26; 0 \\ 1 &#x26; q \end{pmatrix}
-  = \begin{pmatrix} 0 &#x26; q \\ -q^{-1} &#x26; -1 \end{pmatrix}</code></pre>
-<p>and</p>
-<pre><code class="language-math math-display">  L_-
-  = \rho(\sigma_1)\rho(\sigma_0)
+  = \begin{pmatrix} 0 &#x26; q \\ -q^{-1} &#x26; -1 \end{pmatrix},
+  \qquad
+  L_-
   = \begin{pmatrix} -q^{-1} &#x26; 0 \\ 1 &#x26; q \end{pmatrix}
     \begin{pmatrix} q &#x26; 1 \\ 0 &#x26; -q^{-1} \end{pmatrix}
   = \begin{pmatrix} -1 &#x26; -q^{-1} \\ q &#x26; 0 \end{pmatrix}.</code></pre>
-<p>Squaring <code class="language-math math-inline">L_+</code> and <code class="language-math math-inline">L_-</code> and forming the mixed product <code class="language-math math-inline">L_+ L_-</code> yields</p>
+<p><strong>The squares.</strong> Each generator has determinant <code class="language-math math-inline">-1</code>, so both products have determinant <code class="language-math math-inline">1</code>; both also have trace <code class="language-math math-inline">-1</code>. The Cayley–Hamilton theorem for a <code class="language-math math-inline">2\times 2</code> matrix <code class="language-math math-inline">L</code> reads <code class="language-math math-inline">L^2 - (\mathrm{tr}\,L)\,L + (\det L)\,I = 0</code>, which here becomes <code class="language-math math-inline">L_\pm^2 = -L_\pm - I</code>. (Multiplying by <code class="language-math math-inline">L_\pm</code> once more gives <code class="language-math math-inline">L_\pm^3 = I</code>, so both products have order three.) Hence</p>
 <pre><code class="language-math math-display">  L_+^2 = \begin{pmatrix} -1 &#x26; -q \\ q^{-1} &#x26; 0 \end{pmatrix},
   \qquad
   L_-^2 = \begin{pmatrix} 0 &#x26; q^{-1} \\ -q &#x26; -1 \end{pmatrix},
   \qquad
-  L_+ L_- = \begin{pmatrix} q^2 &#x26; 0 \\ q^{-1} - q &#x26; q^{-2} \end{pmatrix}.</code></pre>
-<p>Adding the squares and scaling the mixed product by <code class="language-math math-inline">2</code>,</p>
-<pre><code class="language-math math-display">  L_+^2 + L_-^2
-  = \begin{pmatrix} -1 &#x26; q^{-1} - q \\ q^{-1} - q &#x26; -1 \end{pmatrix},
+  L_+^2 + L_-^2 = -(L_+ + L_-) - 2I
+  = \begin{pmatrix} -1 &#x26; q^{-1} - q \\ q^{-1} - q &#x26; -1 \end{pmatrix}.</code></pre>
+<p><strong>The mixed product.</strong> No such shortcut applies to <code class="language-math math-inline">L_+ L_-</code>, because <code class="language-math math-inline">L_+</code> and <code class="language-math math-inline">L_-</code> do not commute; direct multiplication gives</p>
+<pre><code class="language-math math-display">  L_+ L_- = \begin{pmatrix} q^2 &#x26; 0 \\ q^{-1} - q &#x26; q^{-2} \end{pmatrix},
   \qquad
-  2\,L_+ L_-
-  = \begin{pmatrix} 2q^2 &#x26; 0 \\ 2(q^{-1} - q) &#x26; 2q^{-2} \end{pmatrix}.</code></pre>
-<p>At entry <code class="language-math math-inline">(0,0)</code>, the left-hand matrix has Laurent polynomial <code class="language-math math-inline">-1 = -t^0 \in \mathbb{Z}[t^{\pm 1}]</code>, whose degree-<code class="language-math math-inline">4</code> coefficient is <code class="language-math math-inline">0</code>, whereas the right-hand matrix has <code class="language-math math-inline">2q^2 = 2t^4 \in \mathbb{Z}[t^{\pm 1}]</code>, whose degree-<code class="language-math math-inline">4</code> coefficient is <code class="language-math math-inline">2 \neq 0</code>. Hence <code class="language-math math-inline">-1 \neq 2q^2</code> in <code class="language-math math-inline">\mathbb{Z}[t^{\pm 1}]</code>, and therefore <code class="language-math math-inline">L_+^2 + L_-^2 \neq 2\,L_+ L_-</code>.</p>
+  2\,L_+ L_- = \begin{pmatrix} 2q^2 &#x26; 0 \\ 2(q^{-1} - q) &#x26; 2q^{-2} \end{pmatrix}.</code></pre>
+<p><strong>Comparing one entry.</strong> At position <code class="language-math math-inline">(0,0)</code> the left side is the constant <code class="language-math math-inline">-1 = -t^0</code> and the right side is <code class="language-math math-inline">2q^2 = 2t^4</code>. Two Laurent polynomials are equal only when all their coefficients agree, and the coefficient of <code class="language-math math-inline">t^4</code> is <code class="language-math math-inline">0</code> on the left and <code class="language-math math-inline">2</code> on the right. The entries differ, so the matrices differ: <code class="language-math math-inline">L_+^2 + L_-^2 \neq 2\,L_+ L_-</code>. The argument holds for the indeterminate <code class="language-math math-inline">t</code>, hence for every specialisation of <code class="language-math math-inline">q</code> at which <code class="language-math math-inline">-1 \neq 2q^2</code>, in particular for every real <code class="language-math math-inline">q</code>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

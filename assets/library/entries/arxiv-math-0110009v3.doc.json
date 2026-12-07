@@ -539,12 +539,12 @@
           "heading": false
         },
         {
-          "term": "upper bounds",
-          "heading": false
-        },
-        {
           "term": "stationary",
           "heading": true
+        },
+        {
+          "term": "upper bounds",
+          "heading": false
         },
         {
           "term": "spherical codes",

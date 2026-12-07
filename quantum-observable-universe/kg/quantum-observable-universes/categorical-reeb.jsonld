@@ -25,7 +25,8 @@
     "derivation"
   ],
   "defines": [
-    "categorical-reeb"
+    "categorical-reeb",
+    "contact-projection"
   ],
   "leanRef": "qou:QOU.CategoricalReeb",
   "text": "categorical-reeb.md",

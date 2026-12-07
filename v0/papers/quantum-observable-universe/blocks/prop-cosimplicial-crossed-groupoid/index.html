@@ -24,7 +24,8 @@
   "kind": "proposition",
   "title": "Cosimplicial crossed groupoid",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-yekutieli-triple"
+    "papers/quantum-observable-universe/blocks/def-yekutieli-triple",
+    "papers/quantum-observable-universe/blocks/def-ccg-cosimplicial-identities"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-cosimplicial-crossed-groupoid"
@@ -72,9 +73,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-cosimplicial-crossed-groupoid</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:cosimplicial-crossed-groupoid">en/quantum-observable-universe/#prop:cosimplicial-crossed-groupoid</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Cosimplicial crossed groupoid.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> with recursive brane tower <code class="language-math math-inline">\{A_n\}_{n \geq 0}</code> (<a href="../../../../../en/quantum-observable-universe/#def:recursive-brane-tower">recursive brane tower</a>) and <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code>. Equipped with the Yekutieli triples <code class="language-math math-inline">(x^{(n)}, g^{(n)}, a^{(n)})</code> (<a href="../../../../../en/quantum-observable-universe/#def:yekutieli-triple">Yekutieli triple</a>), the assignment</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Cosimplicial crossed groupoid.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> with recursive brane tower <code class="language-math math-inline">\{A_n\}_{n \geq 0}</code> (<a href="../../../../../en/quantum-observable-universe/#def:recursive-brane-tower">recursive brane tower</a>) and <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code>. Equip the levels with the Yekutieli triples <code class="language-math math-inline">(x^{(n)}, g^{(n)}, a^{(n)})</code> (<a href="../../../../../en/quantum-observable-universe/#def:yekutieli-triple">Yekutieli triple</a>), and define coface and codegeneracy maps as in items 1 and 2 below. Assume that these maps satisfy the <a href="../../../../../en/quantum-observable-universe/#def:ccg-cosimplicial-identities">cosimplicial identities</a>. Then the assignment</p>
 <pre><code class="language-math math-display">  [n]  \longmapsto  \mathfrak{G}_n</code></pre>
-<p>from the simplex category <code class="language-math math-inline">\Delta</code> to the <code class="language-math math-inline">2</code>-category of gerbes on <code class="language-math math-inline">M</code> extends to a <em>cosimplicial crossed groupoid</em>. In this cosimplicial object:</p>
+<p>from the simplex category <code class="language-math math-inline">\Delta</code> to the <code class="language-math math-inline">2</code>-category of gerbes on <code class="language-math math-inline">M</code> extends to a <em>cosimplicial crossed groupoid</em>, in which:</p>
 <ol>
 <li>The coface maps <code class="language-math math-inline">\delta^i \colon \mathfrak{G}_{n} \to \mathfrak{G}_{n+1}</code> are given by jet prolongation acting on objects (inserting the <code class="language-math math-inline">i</code>-th face in the Čech nerve).</li>
 <li>The codegeneracy maps <code class="language-math math-inline">\sigma^j \colon \mathfrak{G}_{n+1} \to \mathfrak{G}_{n}</code> are given by the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> homomorphism <code class="language-math math-inline">\mathfrak{d}_{n+1}</code> (collapsing the <code class="language-math math-inline">j</code>-th degeneracy).</li>
@@ -90,7 +91,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:cosimplicial-crossed-groupoid</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Cosimplicial crossed groupoid</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-yekutieli-triple</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-yekutieli-triple</li><li>papers/quantum-observable-universe/blocks/def-ccg-cosimplicial-identities</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-cosimplicial-crossed-groupoid</dd>
 <dt>tags</dt><dd><ul><li>cosimplicial</li><li>crossed-groupoid</li><li>gerbe</li><li>yekutieli</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.LiftingDescent.cosimplicial_crossed_groupoid_exists</dd>

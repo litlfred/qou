@@ -769,12 +769,12 @@
           "heading": false
         },
         {
-          "term": "lambda right",
-          "heading": false
-        },
-        {
           "term": "connection matrix",
           "heading": true
+        },
+        {
+          "term": "lambda right",
+          "heading": false
         },
         {
           "term": "neq theta",

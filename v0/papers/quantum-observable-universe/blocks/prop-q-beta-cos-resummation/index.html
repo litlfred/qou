@@ -23,6 +23,9 @@
   "label": "prop:q-beta-cos-resummation",
   "kind": "proposition",
   "title": "$\\mathfrak{Q}_\\beta$ cos-resummation at $z = q^3/(q^2+1)$: $\\mathfrak{Q}_\\beta^{\\cos} = \\mathfrak{Q}_\\beta^{\\mathrm{base}} \\cdot \\cos((z-1)h/2)$ (conditional on the transfer-matrix eigenphase identification)",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-beta-cos-resummation"
+  ],
   "cites": [
     "references/jones1985",
     "references/wenzl1988",
@@ -95,7 +98,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Its numerical evaluation at the proton-anchored <code class="language-math math-inline">q_0</code> and comparison with CODATA <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> are recorded in <a href="../../../../../en/quantum-observable-universe/#rem:q-beta-cos-resummation-comparison">the comparison remark</a>.</p>
 <p><strong>Non-invariance under the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-bar-involution">bar involution</a>.</strong> Deriving an even resummation factor from <code class="language-math math-inline">q \mapsto q^{-1}</code> would require <code class="language-math math-inline">z(q^{-1}) = z(q)</code> so that <code class="language-math math-inline">\alpha \mapsto -\alpha</code>. For <code class="language-math math-inline">z(q) = q^3/(q^2+1)</code>, however, <code class="language-math math-inline">z(q^{-1}) = 1/(q^3+q) \neq z(q)</code> whenever <code class="language-math math-inline">q \neq 1</code> (unlike bar-symmetric expressions such as <code class="language-math math-inline">1/(q^{1/2}+q^{-1/2})</code>). Consequently, the bar involution does not negate <code class="language-math math-inline">\alpha</code> at <code class="language-math math-inline">z = q^3/(q^2+1)</code>, and the cosine factor is stated as a tested definition rather than a consequence of bar symmetry.</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.md</a>.</p>
@@ -104,6 +107,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:q-beta-cos-resummation</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>$\mathfrak{Q}_\beta$ cos-resummation at $z = q^3/(q^2+1)$: $\mathfrak{Q}_\beta^{\cos} = \mathfrak{Q}_\beta^{\mathrm{base}} \cdot \cos((z-1)h/2)$ (conditional on the transfer-matrix eigenphase identification)</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-q-beta-cos-resummation</dd>
 <dt>cites</dt><dd><ul><li>references/jones1985</li><li>references/wenzl1988</li><li>references/codata2022</li></ul></dd>
 <dt>tags</dt><dd><ul><li>q-beta</li><li>cos-resummation</li><li>eigenphase-average</li><li>markov-cyclicity</li><li>classical-decategorification</li><li>1ppb-roadmap</li><li>prediction</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Interactions.q_beta_cos_resummation</dd>

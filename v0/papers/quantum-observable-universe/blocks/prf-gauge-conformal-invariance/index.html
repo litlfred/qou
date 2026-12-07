@@ -24,7 +24,8 @@
   "kind": "proof",
   "title": "Proof of Gauge conformal invariance",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-gauge-conformal-invariance"
+    "papers/quantum-observable-universe/blocks/thm-gauge-conformal-invariance",
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator"
   ],
   "text": "gauge-conformal-invariance-proof.md",
   "provenance": "authored"
@@ -61,11 +62,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-gauge-conformal-invariance</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:gauge-conformal-invariance">en/quantum-observable-universe/#prf:gauge-conformal-invariance</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Gauge conformal invariance.</strong> <em>Proof.</em> The characteristic polynomial of <code class="language-math math-inline">T_{\gamma e}(q)</code> is <code class="language-math math-inline">\lambda^2 - (q - q^{-1})\lambda - 1 = (\lambda - q)(\lambda + q^{-1})</code>, so <code class="language-math math-inline">\lambda_+(q) = q</code> and <code class="language-math math-inline">\lambda_-(q) = -q^{-1}</code>. Hence</p>
-<pre><code class="language-math math-display">\frac{\lambda_+(q)^{n}}{\lambda_+(q)^{m}} = q^{\,n-m},
-\qquad
-\frac{\lambda_-(q)^{n}}{\lambda_-(q)^{m}} = (-1)^{n-m} q^{-(n-m)} .</code></pre>
-<p>Replacing <code class="language-math math-inline">q</code> by <code class="language-math math-inline">q'</code> multiplies the first by <code class="language-math math-inline">(q'/q)^{n-m}</code> and the second by <code class="language-math math-inline">(q'/q)^{-(n-m)}</code>, the sign <code class="language-math math-inline">(-1)^{n-m}</code> being unchanged. <code class="language-math math-inline">\square</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Gauge conformal invariance.</strong> The eigenvalues of the <a href="../../../../../en/quantum-observable-universe/#def:transfer-matrix-operator">transfer matrix</a> are pure powers of <code class="language-math math-inline">q</code>, up to sign. A ratio of powers of a monomial is again a monomial, whose exponent is the difference of the two powers, so changing <code class="language-math math-inline">q</code> can only rescale it by a power of <code class="language-math math-inline">q'/q</code> fixed by that difference.</p>
+<p><strong>The eigenvalues.</strong> The matrix <code class="language-math math-inline">T_{\gamma e}(q)</code> has trace <code class="language-math math-inline">q - q^{-1}</code> and determinant <code class="language-math math-inline">-1</code>, so its characteristic polynomial is <code class="language-math math-inline">\lambda^2 - (q - q^{-1})\lambda - 1 = (\lambda - q)(\lambda + q^{-1})</code>. Hence <code class="language-math math-inline">\lambda_+(q) = q</code> and <code class="language-math math-inline">\lambda_-(q) = -q^{-1}</code>, both nonzero for <code class="language-math math-inline">q \neq 0</code>.</p>
+<p><strong>The pole ratios.</strong> Dividing powers of these eigenvalues gives</p>
+<pre><code class="language-math math-display">  \frac{\lambda_+(q)^{n}}{\lambda_+(q)^{m}} = q^{\,n-m},
+  \qquad
+  \frac{\lambda_-(q)^{n}}{\lambda_-(q)^{m}} = (-1)^{n-m}\, q^{-(n-m)}.</code></pre>
+<p>Each ratio depends on <code class="language-math math-inline">n</code> and <code class="language-math math-inline">m</code> only through the separation <code class="language-math math-inline">n - m</code>.</p>
+<p><strong>The deformation.</strong> Replacing <code class="language-math math-inline">q</code> by <code class="language-math math-inline">q'</code> multiplies the first ratio by <code class="language-math math-inline">(q'/q)^{n-m}</code> and the second by <code class="language-math math-inline">(q'/q)^{-(n-m)}</code>, and leaves the sign <code class="language-math math-inline">(-1)^{n-m}</code> unchanged. This is the stated transformation with <code class="language-math math-inline">\alpha(q, q') = q'/q</code>, which involves only <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q'</code>. Two pairs of poles with the same separation are rescaled by the same factor, so their ratio to each other is unchanged by the deformation. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -76,7 +80,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:gauge-conformal-invariance</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of Gauge conformal invariance</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-gauge-conformal-invariance</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-gauge-conformal-invariance</li><li>papers/quantum-observable-universe/blocks/def-transfer-matrix-operator</li></ul></dd>
 <dt>text</dt><dd>gauge-conformal-invariance-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

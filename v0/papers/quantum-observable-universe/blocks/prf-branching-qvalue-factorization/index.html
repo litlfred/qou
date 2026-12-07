@@ -24,7 +24,8 @@
   "kind": "proof",
   "title": "Proof of Exact factorization of the branching Q-value",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization"
+    "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization",
+    "papers/quantum-observable-universe/blocks/def-per-nucleon-channel-decomposition"
   ],
   "text": "branching-qvalue-factorization-proof.md",
   "provenance": "authored"
@@ -61,16 +62,17 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-branching-qvalue-factorization</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:branching-qvalue-factorization">en/quantum-observable-universe/#prf:branching-qvalue-factorization</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Exact factorization of the branching Q-value.</strong> The full character sum distributes over the product structure of the <a href="../../../../../en/quantum-observable-universe/#def:per-nucleon-channel-decomposition">per-nucleon decomposition</a>:</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Exact factorization of the branching Q-value.</strong> The idea is that a sum over all channel configurations of a product of per-nucleon factors is a product of per-nucleon sums. Each nucleon chooses its channel independently of the others, so the <code class="language-math math-inline">4^A</code>-term sum collapses to <code class="language-math math-inline">A</code> sums of four terms each, and a <code class="language-math math-inline">\beta^-</code> decay changes exactly one of these factors.</p>
+<p>By the <a href="../../../../../en/quantum-observable-universe/#def:per-nucleon-channel-decomposition">per-nucleon decomposition</a>, the weight of a configuration <code class="language-math math-inline">(c_1, \ldots, c_A)</code> is the product <code class="language-math math-inline">\prod_{m=1}^{A} G_{n_m}(c_m)</code>, where <code class="language-math math-inline">n_m \in \{P, N\}</code> is the type of the <code class="language-math math-inline">m</code>-th nucleon and <code class="language-math math-inline">c_m</code> ranges over its four channels. Distributivity gives</p>
+<pre><code class="language-math math-display">  \sum_{c_1, \ldots, c_A} \prod_{m=1}^{A} G_{n_m}(c_m)
+  = \prod_{m=1}^{A} \Bigl(\sum_{c} G_{n_m}(c)\Bigr),</code></pre>
+<p>since expanding the product on the right produces each configuration exactly once. Write <code class="language-math math-inline">a = \sum_c G_P(c)</code> and <code class="language-math math-inline">b = \sum_c G_N(c)</code> for the per-nucleon channel sums. The parent nucleus, with <code class="language-math math-inline">Z</code> protons and <code class="language-math math-inline">N</code> neutrons, then contributes <code class="language-math math-inline">a^Z b^N</code>.</p>
+<p>In <code class="language-math math-inline">\beta^-</code> decay one neutron becomes a proton and every other nucleon is a spectator, keeping its type. The daughter has <code class="language-math math-inline">Z+1</code> protons and <code class="language-math math-inline">N-1</code> neutrons and contributes <code class="language-math math-inline">a^{Z+1} b^{N-1}</code>. The summed difference is</p>
 <pre><code class="language-math math-display">  \sum_{c_1, \ldots, c_A}
-  \Bigl(\prod_{m=1}^{A} G_{n'_m}(c_m)
-        - \prod_{m=1}^{A} G_{n_m}(c_m)\Bigr)</code></pre>
-<p>where <code class="language-math math-inline">n'_m</code> is the daughter nucleon type (the changed nucleon switches <code class="language-math math-inline">N \to P</code>; all others are unchanged). The sum over <code class="language-math math-inline">c_m</code> factors independently for each nucleon:</p>
-<pre><code class="language-math math-display">  = \Bigl(\prod_{\text{spectator } P} a\Bigr)
-    \cdot \Bigl(\prod_{\text{spectator } N} b\Bigr)
-    \cdot (a - b)
-  = a^Z \cdot b^{N-1} \cdot (a - b)</code></pre>
-<p>The factorization is exact. The only inputs are the eight per-nucleon channel values <code class="language-math math-inline">G_P(c)</code> and <code class="language-math math-inline">G_N(c)</code>, which are rational functions of <code class="language-math math-inline">q</code>.</p>
+  \Bigl(\prod_{m=1}^{A} G_{n'_m}(c_m) - \prod_{m=1}^{A} G_{n_m}(c_m)\Bigr)
+  = a^{Z+1} b^{N-1} - a^{Z} b^{N}
+  = a^Z\, b^{N-1}\,(a - b),</code></pre>
+<p>where <code class="language-math math-inline">n'_m</code> is the daughter type. The common factor <code class="language-math math-inline">a^Z b^{N-1}</code> is the contribution of the <code class="language-math math-inline">Z</code> spectator protons and the <code class="language-math math-inline">N-1</code> spectator neutrons, and <code class="language-math math-inline">a - b</code> is the change at the one nucleon that converts. The identity is exact and holds for any values of the eight per-nucleon channel weights <code class="language-math math-inline">G_P(c)</code> and <code class="language-math math-inline">G_N(c)</code>; in the model they are rational functions of <code class="language-math math-inline">q</code>. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-theorem" markdown="1">
 
@@ -81,7 +83,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:branching-qvalue-factorization</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of Exact factorization of the branching Q-value</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization</li><li>papers/quantum-observable-universe/blocks/def-per-nucleon-channel-decomposition</li></ul></dd>
 <dt>text</dt><dd>branching-qvalue-factorization-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

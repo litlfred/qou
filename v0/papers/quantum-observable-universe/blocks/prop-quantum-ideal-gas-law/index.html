@@ -36,7 +36,7 @@
     "noether",
     "hydrogen"
   ],
-  "leanRef": "qou:QOU.Information.IdealKnotGas",
+  "leanRef": "qou:QOU.Information.IdealGasSiteCounting.pV_eq_NT",
   "text": "quantum-ideal-gas-law.md",
   "leanSource": "quantum-ideal-gas-law.lean",
   "provenance": "authored"
@@ -75,9 +75,9 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proposition</span> <strong>Quantum ideal gas law.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> containing <code class="language-math math-inline">N</code> non-interacting particle knots in a region <code class="language-math math-inline">U \subset M</code>, with single-fibre partition function independent of <code class="language-math math-inline">V_q</code>. Then the equation of state is</p>
 <pre><code class="language-math math-display">  P_q \, V_q = N \, T_q .</code></pre>
-<p>The boundary anomaly from <code class="language-math math-inline">d_q^2 \neq 0</code> at <code class="language-math math-inline">\partial U</code> is expected to correct this to</p>
+<p>It is conjectured that the boundary anomaly from <code class="language-math math-inline">d_q^2 \neq 0</code> at <code class="language-math math-inline">\partial U</code> corrects this to</p>
 <pre><code class="language-math math-display">  P_q \, V_q = N \, T_q \left( 1 + \frac{\hbar_q^2}{[2]_q} \,\langle \mathfrak{S}^{\mathrm{ex}}_q \rangle \right),</code></pre>
-<p>where <code class="language-math math-inline">\langle \mathfrak{S}^{\mathrm{ex}}_q \rangle</code> is the thermal expectation of the excess <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-action">categorical action</a> <code class="language-math math-inline">\mathfrak{S}^{\mathrm{ex}}_q(K) = \mathfrak{S}_q(K) - \mathfrak{S}_q(0_1) = \mathrm{tr}_M(\rho(\beta)) - 1</code>, measured from the vacuum (unknot, or unlink) value <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>, so that a gas of unknots carries no correction, and <code class="language-math math-inline">[2]_q = q + q^{-1}</code>; this corrected form requires a <code class="language-math math-inline">V_q</code>-dependent boundary contribution to <code class="language-math math-inline">\ln Z_q</code> and is not proved here.</p>
+<p>where <code class="language-math math-inline">\langle \mathfrak{S}^{\mathrm{ex}}_q \rangle</code> is the thermal expectation of the excess <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-action">categorical action</a> <code class="language-math math-inline">\mathfrak{S}^{\mathrm{ex}}_q(K) = \mathfrak{S}_q(K) - \mathfrak{S}_q(0_1) = \mathrm{tr}_M(\rho(\beta)) - 1</code>, measured from the vacuum (unknot, or unlink) value <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>, so that a gas of unknots carries no correction, and <code class="language-math math-inline">[2]_q = q + q^{-1}</code>; this corrected form requires a <code class="language-math math-inline">V_q</code>-dependent boundary contribution to <code class="language-math math-inline">\ln Z_q</code>. It is not proved, and for the free gas of the hypothesis it holds only with zero correction.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -90,7 +90,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Quantum ideal gas law</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-pressure</li><li>papers/quantum-observable-universe/blocks/def-quantum-volume</li><li>papers/quantum-observable-universe/blocks/rem-noether-theorem-callout</li></ul></dd>
 <dt>tags</dt><dd><ul><li>ideal-gas</li><li>statistical-mechanics</li><li>equation-of-state</li><li>q-anomaly</li><li>noether</li><li>hydrogen</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Information.IdealKnotGas</dd>
+<dt>leanRef</dt><dd>qou:QOU.Information.IdealGasSiteCounting.pV_eq_NT</dd>
 <dt>text</dt><dd>quantum-ideal-gas-law.md</dd>
 <dt>leanSource</dt><dd>quantum-ideal-gas-law.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

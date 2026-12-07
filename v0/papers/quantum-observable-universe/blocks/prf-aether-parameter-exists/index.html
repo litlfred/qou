@@ -25,7 +25,8 @@
   "title": "Proof of existence of the aether parameter",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-aether-parameter-exists",
-    "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction"
+    "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "text": "substrate-parameter-exists-proof.md",
   "provenance": "authored"
@@ -62,42 +63,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-aether-parameter-exists</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:aether-parameter-exists">en/quantum-observable-universe/#prf:aether-parameter-exists</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of existence of the aether parameter.</strong> <strong>Proof sketch.</strong> What is missing, mathematically: that <code class="language-math math-inline">S^2 V</code> is simple, so that <code class="language-math math-inline">c_{V,V}</code> acts on it by a scalar (Step 1); that the positive-definite dagger structure forces <code class="language-math math-inline">q \in \mathbb{R}_{>0}</code> (Step 3); the characterisation of <code class="language-math math-inline">q</code> by faithfulness of <code class="language-math math-inline">H_n(q)</code> on <code class="language-math math-inline">V^{\otimes n}</code> (Step 4); and, for the archimedean clause, that the extracted value satisfies <code class="language-math math-inline">q \geq 1</code> rather than <code class="language-math math-inline">q \leq 1</code>.</p>
-<p>The braiding <code class="language-math math-inline">c_{V,V} \colon V \otimes V \to V \otimes V</code> of the QOU
-provides the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> categorically — no external choice is
-needed.</p>
-<p><strong>Step 1 (spectral decomposition).</strong> The volume constraint
-<code class="language-math math-inline">\epsilon \colon \Lambda^2 V \twoheadrightarrow \mathbf{1}</code> splits
-<code class="language-math math-inline">V \otimes V = S^2 V \oplus \Lambda^2 V</code> into eigenspaces of
-<code class="language-math math-inline">c_{V,V}</code>.  Since <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code> is simple and
-<code class="language-math math-inline">\dim S^2 V = 3</code>, the braiding acts by scalars
-<code class="language-math math-inline">\lambda_+ \in \mathrm{End}(\mathbf{1})</code> on <code class="language-math math-inline">S^2 V</code> and
-<code class="language-math math-inline">\lambda_- \in \mathrm{End}(\mathbf{1})</code> on <code class="language-math math-inline">\Lambda^2 V</code>.</p>
-<p><strong>Step 2 (define <code class="language-math math-inline">q</code>).</strong> Set <code class="language-math math-inline">q := \lambda_+</code>.  The determinant
-constraint <code class="language-math math-inline">\lambda_+ \cdot \lambda_- = -1</code> (from
-<code class="language-math math-inline">\det(c_{V,V}) = -1</code> on a rank-<code class="language-math math-inline">2</code> object with trivial determinant)
-forces <code class="language-math math-inline">\lambda_- = -q^{-1}</code>.  Therefore <code class="language-math math-inline">c_{V,V}</code> satisfies the
-Hecke relation
-<code class="language-math math-inline">(T - q)(T + q^{-1}) = 0</code>
-(<a href="../../../../../en/quantum-observable-universe/#prop:braiding-eigenvalue-extraction">braiding eigenvalue extraction</a>).</p>
-<p><strong>Step 3 (non-degeneracy).</strong> The QOU assumption
-<code class="language-math math-inline">c_{V,V}^2 \neq \mathrm{id}</code> ensures <code class="language-math math-inline">q \neq \pm 1</code>.  The
-positive-definite dagger structure forces <code class="language-math math-inline">q \in \mathbb{R}_{>0}</code>,
-and a positive real <code class="language-math math-inline">q \neq 1</code> is not a root of unity, since
-<code class="language-math math-inline">q^m = 1</code> with <code class="language-math math-inline">q > 0</code> forces <code class="language-math math-inline">q = 1</code>; hence <code class="language-math math-inline">q \notin \mu_\infty(k)</code>.</p>
-<p><strong>Step 4 (agreement with <code class="language-math math-inline">d_q</code>).</strong> The categorical <code class="language-math math-inline">q</code> extracted from
-the braiding coincides with the interpolation parameter in
-<code class="language-math math-inline">d_q = q^{-1}d + (1 - q^{-1})\pi_V \circ d</code>: both are
-characterised as the unique <code class="language-math math-inline">q \in \mathrm{End}(\mathbf{1})</code> for
-which the Iwahori--Hecke algebra <code class="language-math math-inline">H_n(q)</code> acts faithfully on
-<code class="language-math math-inline">V^{\otimes n}</code>.</p>
-<p>In the archimedean realisation, the constant <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> field
-<code class="language-math math-inline">q(p) = q_0 > 1</code> for all <code class="language-math math-inline">p</code> satisfies the classicality bound
-<code class="language-math math-inline">q \ge 1</code> and positivity. Non-constant aether fields arise from
-the Reeb flow parameterisation of the categorical
-<code class="language-math math-inline">\mathrm{End}(\mathbf{1})</code>-valued coordinate.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of existence of the aether parameter.</strong> <strong>Proof.</strong> The parameter <code class="language-math math-inline">q</code> is read off from the braiding <code class="language-math math-inline">c_{V,V}</code> of the fundamental object: it is one of the two eigenvalues by which the braiding acts on the tensor square. The two hypotheses of the theorem are exactly what is needed to make that reading well defined, and the rest follows from the axioms.</p>
+<p><em>Step 1: two eigenvalues.</em> The volume constraint splits <code class="language-math math-inline">V \otimes V = S^2 V \oplus \Lambda^2 V</code>, with <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code>, and the braiding preserves this splitting because it is natural. On the simple summand <code class="language-math math-inline">\Lambda^2 V</code> every endomorphism is a scalar, so <code class="language-math math-inline">c_{V,V}</code> acts there by some <code class="language-math math-inline">\lambda_- \in \mathrm{End}(\mathbf{1})</code>. By hypothesis <code class="language-math math-inline">S^2 V</code> is simple as well, so <code class="language-math math-inline">c_{V,V}</code> acts on it by a scalar <code class="language-math math-inline">\lambda_+</code>, and <code class="language-math math-inline">c_{V,V}</code> satisfies the quadratic relation <code class="language-math math-inline">(T - \lambda_+)(T - \lambda_-) = 0</code>.</p>
+<p><em>Step 2: normalisation and the definition of <code class="language-math math-inline">q</code>.</em> Multiplying <code class="language-math math-inline">c_{V,V}</code> by an invertible scalar preserves the braid relation, which is homogeneous in <code class="language-math math-inline">c_{V,V}</code>, and rescales <code class="language-math math-inline">\lambda_+</code> and <code class="language-math math-inline">\lambda_-</code> together. The hypothesis <code class="language-math math-inline">\lambda_+\lambda_- = -1</code> fixes that scale; it is the standard Hecke normalisation <span class="cite" data-keys="kassel1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>, a convention rather than the value of a determinant. With it, <code class="language-math math-inline">q := \lambda_+</code> forces <code class="language-math math-inline">\lambda_- = -q^{-1}</code>, and the quadratic relation becomes the Hecke relation <code class="language-math math-inline">(T - q)(T + q^{-1}) = 0</code> of <a href="../../../../../en/quantum-observable-universe/#prop:braiding-eigenvalue-extraction">braiding eigenvalue extraction</a>. So <code class="language-math math-inline">q \in \mathrm{End}(\mathbf{1})</code> is determined by <code class="language-math math-inline">c_{V,V}</code>, with no choice beyond the normalisation.</p>
+<p><em>Step 3: not a root of unity.</em> The axiom <code class="language-math math-inline">c_{V,V}^2 \neq \mathrm{id}</code> excludes <code class="language-math math-inline">q = \pm 1</code>, since at <code class="language-math math-inline">q = \pm 1</code> both eigenvalues square to <code class="language-math math-inline">1</code>. That alone does not exclude other roots of unity, which is why the theorem adds positivity for this clause. If <code class="language-math math-inline">q</code> is a positive real number, then <code class="language-math math-inline">q^m = 1</code> for some <code class="language-math math-inline">m \geq 1</code> forces <code class="language-math math-inline">q = 1</code>, which is already excluded, so <code class="language-math math-inline">q</code> is not a root of unity.</p>
+<p><em>Step 4: the archimedean clause.</em> Replacing the braiding <code class="language-math math-inline">c</code> by its inverse <code class="language-math math-inline">c^{-1}</code>, which is also a braiding, inverts both eigenvalues; after Hecke normalisation of <code class="language-math math-inline">c^{-1}</code> the new parameter is <code class="language-math math-inline">q^{-1}</code>. A positive real number <code class="language-math math-inline">q \neq 1</code> satisfies exactly one of <code class="language-math math-inline">q > 1</code> and <code class="language-math math-inline">q^{-1} > 1</code>, so one of the two braidings gives <code class="language-math math-inline">q \geq 1</code>. The inequality is therefore a choice of braiding and not a consequence of the braided structure. The further identification of this <code class="language-math math-inline">q</code> with the interpolation parameter of <code class="language-math math-inline">d_q</code> is discussed in <a href="../../../../../en/quantum-observable-universe/#rem:aether-parameter-interpolation">a remark</a> and is not part of the theorem.</p>
+<p>The Lean declaration constructs the archimedean field from a supplied <code class="language-math math-inline">q_0 \geq 1</code> that is not a root of unity; it does not extract <code class="language-math math-inline">q</code> from a braiding. <code class="language-math math-inline">\square</code></p>
 </div>
-<div class="fa-block fa-block-theorem" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-exists-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-exists-proof.md</a>.</p>
@@ -106,7 +79,7 @@ the Reeb flow parameterisation of the categorical
 <dt>label</dt><dd>prf:aether-parameter-exists</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of existence of the aether parameter</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-aether-parameter-exists</li><li>papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-aether-parameter-exists</li><li>papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li></ul></dd>
 <dt>text</dt><dd>substrate-parameter-exists-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

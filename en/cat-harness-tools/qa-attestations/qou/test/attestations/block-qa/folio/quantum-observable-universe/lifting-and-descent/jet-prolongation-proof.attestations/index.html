@@ -269,6 +269,21 @@
       &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;[sidecar review 2026-11-15, issue #8030] `lean.ref` `QOU.JetProlongation` is a `structure`, not a theorem: the inherited (Δ&#39;, ε&#39;, S&#39;), the Frobenius relation `jet_frobenius` and the embedding are all fields; nothing asserts that J¹(A) carries them. The only theorem, `jet_prolongation_preserves_observability`, transfers `Subsingleton` along a caller-supplied injective map (`h_inj` is the whole content). The QOU claim and τ&#39; = τ∘(−⊗Ω¹) are unencoded. S↔P: the vanishing step is a non-sequitur: from Ad(A) ↪ Ad(J¹(A)) (a subobject) it concludes that invariants of the larger object project injectively to the smaller one, which a subobject inclusion does not give; \&quot;uniqueness of A&#39; follows from irreducibility of A&#39;\&quot; is circular in A&#39;; the Frobenius–Hopf inheritance is delegated to lem:jet-prolongation-categorical-jet, which fails above&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;108be4784848&quot;,
+        &quot;ts&quot;: &quot;b234e3ac884b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:narrative-proofs-D-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T14:16:45.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;bfcf998ce4300033e02e6426ae684969bcf0d2f3&quot;,
+      &quot;notes&quot;: &quot;Proof rewritten against the current statement (tangent algebra T(A), not J1 Frobenius-Hopf inheritance): splitting r.l = id from the symmetric-algebra grading (Lean tangentRetract_comp_tangentSection), J1 as degree&lt;=1 truncation via the split square-zero extension, Hopf structure of O(TG) cited (Demazure-Gabriel), no-integral via the additive-group computation (Lean additive_no_integral) plus Sullivan&#39;s theorem for TG. The old subobject/invariants step and the circular uniqueness step are gone; Lean JetProlongation is stated to carry Hopf data as fields.&quot;
     }
   ],
   &quot;da-lean-narrative-divergence&quot;: [

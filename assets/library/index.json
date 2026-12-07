@@ -2072,7 +2072,7 @@
       "blocks": 103,
       "images": 5,
       "figures": 5,
-      "ocrPages": 165,
+      "ocrPages": 173,
       "hasOcr": true,
       "hasManifest": true,
       "hasStructure": true,
@@ -2081,7 +2081,7 @@
       "pageEnd": 163,
       "words": 48805,
       "chars": 264177,
-      "bytes": 2434100,
+      "bytes": 3379649,
       "upload": "absent",
       "uploadInstance": "",
       "avatar": {

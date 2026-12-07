@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 81148,
+ "pages": 81378,
  "unresolved": [
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -2403,14 +2403,6 @@
    "href": "../photon-double-slit/"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-algebraic-geometric-dilog-equivalence/index.html",
-   "href": "../../../../../en/quantum-observable-universe/mass-endomorphism-tower.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-algebraic-geometric-dilog-equivalence/index.html",
-   "href": "../../../../../en/quantum-observable-universe/rho-k-graded-expansion.md"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-alpha-em-two-loop-bloch-schwinger/index.html",
    "href": "../../../../../en/lean/QOU/Transcendental/MassTheory/AlphaEmFormCConditionalContent.lean"
   },
@@ -2713,10 +2705,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-magic-numbers-from-q/index.html",
    "href": "../../../../../en/mass-endomorphism/homological-shell-condensation.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-mass-volume-factorization/index.html",
-   "href": "../../../../../en/quantum-observable-universe/mass-endomorphism-tower.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-muon-lepton-relation/index.html",
@@ -3027,6 +3015,10 @@
    "href": "../../../../../en/lean/QOU/Nuclear/DecayConjectures.lean"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/def-q-beta-bar-even-kernel-typeclass/index.html",
+   "href": "../../../../../en/mass-theory/q-beta-radius-of-convergence-gate.md"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/def-skein-binding-lagrangian/index.html",
    "href": "../../../../../en/mass-theory/q-clt-jsj-mass-scaling.md"
   },
@@ -3293,10 +3285,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-plancherel-term-7-formulation/index.html",
    "href": "../../../../../en/observations/q-plancherel-asymptotic-skeleton.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-q-beta-bar-even-kernel-typeclass/index.html",
-   "href": "../../../../../en/mass-theory/q-beta-radius-of-convergence-gate.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-q-beta-c-k-recursion-from-habiro-q-difference/index.html",
@@ -4141,6 +4129,6 @@
  ],
  "selfAddress": [],
  "content": [],
- "diagrams": 35,
+ "diagrams": 33,
  "inDiagrams": []
 }

@@ -24,7 +24,9 @@
   "kind": "proof",
   "title": "Proof of existence of the categorical Laplace transform",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists"
+    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists",
+    "papers/quantum-observable-universe/blocks/prop-q-exponential-exists",
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
   ],
   "text": "categorical-laplace-transform-exists-proof.md",
   "provenance": "authored"
@@ -61,18 +63,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-categorical-laplace-exists</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:categorical-laplace-exists">en/quantum-observable-universe/#prf:categorical-laplace-exists</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of existence of the categorical Laplace transform.</strong> <strong>Proof sketch.</strong> Monoidality, the intertwining of <code class="language-math math-inline">\ast_q</code> with composition, is asserted to follow from the coproduct axiom without the computation. Moreover the construction below produces, for each <code class="language-math math-inline">s</code>, an element of <code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, A)</code>, whereas the statement asks for a functor <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A) \to \mathrm{End}_{\mathbf{C}}(A)</code>; the passage from one to the other is not given.</p>
-<p>The grouplike <code class="language-math math-inline">\exp_q(-s\cdot) \in G(\mathcal{H}_q)</code> exists by
-<a href="../../../../../en/quantum-observable-universe/#prop:q-exponential-exists">existence of the <code class="language-math math-inline">q</code>-exponential</a>.  The Markov
-trace <code class="language-math math-inline">\mathrm{tr}_M \colon \mathrm{End}_{\mathbf{C}}(A) \to \mathbf{1}</code>
-exists by the rigid structure and <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-pairing">Frobenius pairing</a>.  For each <code class="language-math math-inline">s</code>,
-the morphism
-<code class="language-math math-inline">\mathcal{L}[f](s) = \mathrm{tr}_M(\exp_q(-s\cdot) \cdot f)</code> is
-therefore a well-defined element of <code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, A)</code>.
-Functoriality in <code class="language-math math-inline">f</code> and monoidality (intertwining <code class="language-math math-inline">\ast_q</code> with
-<code class="language-math math-inline">\cdot</code>) follow from the coproduct axiom on <code class="language-math math-inline">\exp_q</code>.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of existence of the categorical Laplace transform.</strong> <strong>Proof.</strong> The claim is that the defining formula <code class="language-math math-inline">\mathcal{L}[f](s) = \mathrm{tr}_M\bigl(\exp_q(-s\cdot)\cdot f\bigr)</code> makes sense for each endomorphism <code class="language-math math-inline">f</code> and each <code class="language-math math-inline">s</code>, and that it is linear in <code class="language-math math-inline">f</code>. Each ingredient of the formula has to be shown to exist and to have the right source and target.</p>
+<p><em>The exponential gives an endomorphism.</em> By <a href="../../../../../en/quantum-observable-universe/#prop:q-exponential-exists">existence of the <code class="language-math math-inline">q</code>-exponential</a>, for each <code class="language-math math-inline">s</code> there is a grouplike element <code class="language-math math-inline">\exp_q(-s\cdot)</code> of <code class="language-math math-inline">\mathcal{H}_q</code>, and its action on <code class="language-math math-inline">A</code> gives an endomorphism of <code class="language-math math-inline">A</code>. Composing it with <code class="language-math math-inline">f \in \mathrm{End}_{\mathbf{C}}(A)</code> gives another endomorphism of <code class="language-math math-inline">A</code>.</p>
+<p><em>The trace lands in the scalars.</em> Because <code class="language-math math-inline">A</code> is rigid, it has a Markov trace <code class="language-math math-inline">\mathrm{tr}_M \colon \mathrm{End}_{\mathbf{C}}(A) \to \mathrm{End}(\mathbf{1})</code>, built from the evaluation and coevaluation maps that the <a href="../../../../../en/quantum-observable-universe/#def:frobenius-pairing">Frobenius pairing</a> supplies. Applied to the composite of the previous step, it gives an element <code class="language-math math-inline">\mathcal{L}[f](s)</code> of <code class="language-math math-inline">\mathrm{End}(\mathbf{1})</code>.</p>
+<p><em>Linearity.</em> Composition with the fixed endomorphism <code class="language-math math-inline">\exp_q(-s\cdot)</code> is linear in <code class="language-math math-inline">f</code>, and <code class="language-math math-inline">\mathrm{tr}_M</code> is linear, so <code class="language-math math-inline">f \mapsto \mathcal{L}[f](s)</code> is linear for each <code class="language-math math-inline">s</code>.</p>
+<p><em>What is not claimed.</em> Monoidality, <code class="language-math math-inline">\mathcal{L}[f \ast_q g] = \mathcal{L}[f]\cdot\mathcal{L}[g]</code>, is where the grouplike property of the exponential should enter, as <code class="language-math math-inline">e^{-s(x+y)} = e^{-sx}e^{-sy}</code> does classically. It needs <code class="language-math math-inline">\ast_q</code> to be fixed as the product dual to the coproduct of <code class="language-math math-inline">\mathcal{H}_q</code>, and it is stated separately as <a href="../../../../../en/quantum-observable-universe/#conj:categorical-laplace-monoidal">a conjecture</a>. The Lean witness is the identity map, which satisfies the formal structure only because that structure quantifies over every binary operation in place of <code class="language-math math-inline">\ast_q</code> and so forces the transform to be the identity; it does not formalise the Laplace transform. <code class="language-math math-inline">\square</code></p>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
+<div class="fa-block fa-block-conjecture" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/categorical-laplace-transform-exists-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/categorical-laplace-transform-exists-proof.md</a>.</p>
@@ -81,7 +78,7 @@ Functoriality in <code class="language-math math-inline">f</code> and monoidalit
 <dt>label</dt><dd>prf:categorical-laplace-exists</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of existence of the categorical Laplace transform</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists</li><li>papers/quantum-observable-universe/blocks/prop-q-exponential-exists</li><li>papers/quantum-observable-universe/blocks/def-frobenius-pairing</li></ul></dd>
 <dt>text</dt><dd>categorical-laplace-transform-exists-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

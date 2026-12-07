@@ -22,7 +22,7 @@
   ],
   "label": "def:descent-involution",
   "kind": "definition",
-  "title": "Descent involution",
+  "title": "Descent projection",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-descent"
   ],
@@ -74,7 +74,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-descent-involution</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:descent-involution">en/quantum-observable-universe/#def:descent-involution</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition I.4.17</span> <strong>Descent involution.</strong> Let <code class="language-math math-inline">\ell_n \colon A_n \hookrightarrow A_{n+1}</code> be the ascent embedding (<a href="../../../../../en/quantum-observable-universe/#prop:jet-prolongation">jet prolongation</a>). Let <code class="language-math math-inline">\mathfrak{d}_{n+1} \colon \mathrm{End}_{\mathbf{C}}(A_{n+1}) \to \mathrm{End}_{\mathbf{C}}(A_n)</code> be the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> homomorphism (<a href="../../../../../en/quantum-observable-universe/#lem:descent">descent</a>). The <em><dfn class="defterm" id="term-descent-involution">descent involution</dfn></em> at level <code class="language-math math-inline">n</code> is the endomorphism:</p>
+<p><span class="fa-block-kind">Definition I.4.17</span> <strong>Descent projection.</strong> Let <code class="language-math math-inline">\ell_n \colon A_n \hookrightarrow A_{n+1}</code> be the ascent embedding (<a href="../../../../../en/quantum-observable-universe/#prop:jet-prolongation">jet prolongation</a>). Let <code class="language-math math-inline">\mathfrak{d}_{n+1} \colon \mathrm{End}_{\mathbf{C}}(A_{n+1}) \to \mathrm{End}_{\mathbf{C}}(A_n)</code> be the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> homomorphism (<a href="../../../../../en/quantum-observable-universe/#lem:descent">descent</a>). The <em><dfn class="defterm" id="term-descent-involution">descent projection</dfn></em> at level <code class="language-math math-inline">n</code>, also called the descent involution, is the endomorphism:</p>
 <pre><code class="language-math math-display">  \hat{\tau}_n = \ell_n \circ \mathfrak{d}_{n+1} \colon \mathrm{End}_{\mathbf{C}}(A_{n+1}) \longrightarrow \mathrm{End}_{\mathbf{C}}(A_{n+1}).</code></pre>
 <p>The map <code class="language-math math-inline">\ell_n</code> embeds <code class="language-math math-inline">A_n</code> as a direct summand retracted by <code class="language-math math-inline">\mathfrak{d}_{n+1}</code>. One has <code class="language-math math-inline">\mathfrak{d}_{n+1} \circ \ell_n = \mathrm{id}</code> on <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A_n)</code>. Therefore:</p>
 <pre><code class="language-math math-display">  \hat{\tau}_n^2 = \ell_n \circ \mathfrak{d}_{n+1} \circ \ell_n \circ \mathfrak{d}_{n+1} = \ell_n \circ (\mathfrak{d}_{n+1} \circ \ell_n) \circ \mathfrak{d}_{n+1} = \ell_n \circ \mathrm{id} \circ \mathfrak{d}_{n+1} = \hat{\tau}_n.</code></pre>
@@ -88,7 +88,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>def:descent-involution</dd>
 <dt>kind</dt><dd>definition</dd>
-<dt>title</dt><dd>Descent involution</dd>
+<dt>title</dt><dd>Descent projection</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/lem-descent</dd>
 <dt>examples</dt><dd>papers/quantum-observable-universe/blocks/ex-descent-involution-su2</dd>
 <dt>tags</dt><dd><ul><li>descent</li><li>involution</li><li>idempotent</li></ul></dd>

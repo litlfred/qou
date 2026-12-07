@@ -64,23 +64,51 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-non-self-intersection</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:non-self-intersection">en/quantum-observable-universe/#prf:non-self-intersection</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Obstruction to self-intersection.</strong> The mechanism is as follows.  The universal <code class="language-math math-inline">R</code>-matrix
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Obstruction to self-intersection.</strong> The obstruction comes from the pole of the deformed kernel. At <code class="language-math math-inline">q \neq 1</code> the
+pairwise kernel of the categorical mass has a pole at separation <code class="language-math math-inline">\hbar_q</code>
+rather than at <code class="language-math math-inline">0</code>, so the divergence that forbids a crossing sets in when two
+non-adjacent strands come down to the distance <code class="language-math math-inline">\hbar_q</code> from each other. The
+proof shows that this approach makes the two-point integral diverge
+logarithmically. It is conditional on the two hypotheses of the statement: the kernel
+identification (K) of <a href="../../../../../en/quantum-observable-universe/#lem:nsi-q-deformed-kernel">the <code class="language-math math-inline">q</code>-deformed kernel lemma</a>,
+and (B), that the rest of the two-point integral stays bounded below while the
+approach takes place.</p>
+<p><em>Where the non-cocommutativity enters.</em> The universal <code class="language-math math-inline">R</code>-matrix
 <code class="language-math math-inline">\mathcal{R} \in \mathcal{U}_q(\mathfrak{su}(2)) \hat{\otimes} \mathcal{U}_q(\mathfrak{su}(2))</code>
-(<a href="../../../../../en/quantum-observable-universe/#rem:r-matrix-braiding">Remark</a>) controls the failure of the
-cocommutativity square</p>
-<pre><code class="language-math math-display">  \sigma \circ \Delta  \neq  \Delta,</code></pre>
-<p>where <code class="language-math math-inline">\sigma</code> is the tensor swap.  At <code class="language-math math-inline">q = 1</code> one has
-<code class="language-math math-inline">\mathcal{R} = 1 \otimes 1</code> and the comultiplication is
-cocommutative, so strands may pass through each other freely (the
-"classical" regime where self-intersection is not penalised by the
-energy functional).</p>
-<p>For <code class="language-math math-inline">q \neq 1</code>, by
-(<a href="../../../../../en/quantum-observable-universe/#lem:nsi-q-deformed-kernel"><code class="language-math math-inline">q</code>-deformed kernel with hard singularity</a>),
-the classical <code class="language-math math-inline">1/r^2</code> repulsion kernel is replaced by
-<code class="language-math math-inline">[2]_q / (\lvert \varrho(s) - \varrho(t) \rvert^2 - \hbar_q^2)</code>,
-which has a hard singularity at <code class="language-math math-inline">\lvert \varrho(s) - \varrho(t) \rvert
-= \hbar_q</code>, creating an energy barrier of infinite height at the
-quantum scale.  <code class="language-math math-inline">\square</code></p>
+(<a href="../../../../../en/quantum-observable-universe/#rem:r-matrix-braiding">Remark</a>) measures the failure of
+<code class="language-math math-inline">\sigma \circ \Delta = \Delta</code>. At <code class="language-math math-inline">q = 1</code> it is <code class="language-math math-inline">1 \otimes 1</code>, the
+comultiplication is cocommutative, <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code> vanishes, and the
+kernel reduces to a multiple of the classical <code class="language-math math-inline">1/r^2</code>, whose singularity sits
+at <code class="language-math math-inline">r = 0</code>. For <code class="language-math math-inline">q \neq 1</code>, <code class="language-math math-inline">\hbar_q \neq 0</code>, and by the lemma the kernel
+becomes <code class="language-math math-inline">[2]_q/(r^2 - \hbar_q^2)</code> with a simple pole at <code class="language-math math-inline">r = \hbar_q</code> (at
+<code class="language-math math-inline">r = \lvert \hbar_q \rvert</code> when <code class="language-math math-inline">q &#x3C; 1</code>). The nonzero length <code class="language-math math-inline">\hbar_q</code> is the
+trace of non-cocommutativity in the kernel: it is the scale at which strands
+start to repel without bound.</p>
+<p><em>The divergence.</em> Write <code class="language-math math-inline">h = \lvert \hbar_q \rvert > 0</code>, so that by (K) the
+kernel is <code class="language-math math-inline">[2]_q/(r^2 - h^2)</code>. Let two non-adjacent arcs of <code class="language-math math-inline">\varrho</code>, near
+parameters <code class="language-math math-inline">s_0</code> and <code class="language-math math-inline">t_0</code>, have closest separation <code class="language-math math-inline">d > h</code>, and write
+<code class="language-math math-inline">d = h + \eta</code> with <code class="language-math math-inline">\eta > 0</code>. In local coordinates <code class="language-math math-inline">(\sigma, \tau)</code>
+around <code class="language-math math-inline">(s_0, t_0)</code> the squared separation is
+<code class="language-math math-inline">r^2 = d^2 + Q(\sigma, \tau) + \dots</code>, where <code class="language-math math-inline">Q</code> is a positive semidefinite
+quadratic form (positive definite when the arcs cross transversally). Then</p>
+<pre><code class="language-math math-display">  r^2 - h^2 = 2h\eta + \eta^2 + Q(\sigma, \tau) + \dots,</code></pre>
+<p>which is positive; since <code class="language-math math-inline">q[2]_q = q^2 + 1 > 0</code>, the numerator <code class="language-math math-inline">[2]_q</code> has the
+sign of <code class="language-math math-inline">q</code>, so for <code class="language-math math-inline">q > 0</code>, as in the statement, the kernel is positive on this neighbourhood and no
+cancellation of sign occurs there. Its integral over a small disc is
+comparable to</p>
+<pre><code class="language-math math-display">  \iint \frac{d\sigma\, d\tau}{2h\eta + Q(\sigma, \tau)}
+  \;\sim\; \frac{\pi}{\sqrt{\det Q}}\,\log\frac{1}{\eta}
+  \qquad (\eta \to 0)</code></pre>
+<p>in the transversal case, and grows faster when the arcs approach in parallel,
+since <code class="language-math math-inline">Q</code> then degenerates. Either way the contribution of the approaching
+pair tends to <code class="language-math math-inline">+\infty</code> as <code class="language-math math-inline">d \downarrow h</code>. By (B) the remainder of the
+two-point integral is bounded below, so <code class="language-math math-inline">\mathfrak{m}(\varrho) \to \infty</code>.</p>
+<p><em>Reading.</em> A filament that starts with all non-adjacent strands farther apart
+than <code class="language-math math-inline">\hbar_q</code> cannot be deformed, at finite categorical mass, into one where
+two of them meet: they would first have to pass through separation <code class="language-math math-inline">\hbar_q</code>.
+The same mechanism is classical at <code class="language-math math-inline">q = 1</code>, where the Möbius energy itself
+diverges at a double point; the deformation moves the barrier from <code class="language-math math-inline">r = 0</code> out
+to the finite radius <code class="language-math math-inline">\hbar_q</code>. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

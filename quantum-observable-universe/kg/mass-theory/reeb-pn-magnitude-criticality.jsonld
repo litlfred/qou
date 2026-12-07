@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wigner-np-pairing"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-reeb-pn-magnitude-criticality"
+  ],
   "cites": [
     "references/jones1987"
   ],

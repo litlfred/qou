@@ -24,7 +24,11 @@
   "kind": "proof",
   "title": "Proof of existence of the categorical Fourier transform",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-fourier-exists"
+    "papers/quantum-observable-universe/blocks/prop-categorical-fourier-exists",
+    "papers/quantum-observable-universe/blocks/def-categorical-fourier",
+    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists",
+    "papers/quantum-observable-universe/blocks/prop-categorical-coordinate-ring",
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal"
   ],
   "text": "categorical-fourier-transform-exists-proof.md",
   "provenance": "authored"
@@ -61,16 +65,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-categorical-fourier-exists</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:categorical-fourier-exists">en/quantum-observable-universe/#prf:categorical-fourier-exists</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of existence of the categorical Fourier transform.</strong> <strong>Proof sketch.</strong> The argument produces <code class="language-math math-inline">\mathcal{F}</code> as a Wick rotation of the categorical Laplace transform, which is a different construction from the Peter--Weyl one in the statement, and it does not verify the defining property <code class="language-math math-inline">\mathcal{F}(f \ast_q g) = \mathcal{F}(f)\cdot\mathcal{F}(g)</code>; what is missing is a proof that the transform diagonalises the <code class="language-math math-inline">q</code>-convolution on each irreducible component, together with an identification of the Laplace-based <code class="language-math math-inline">\mathcal{F}</code> with the Peter--Weyl one.</p>
-<p>By <a href="../../../../../en/quantum-observable-universe/#prop:categorical-laplace-exists">existence of the categorical Laplace transform</a>
-under the substitution <code class="language-math math-inline">s \mapsto -i\xi</code>, the grouplike
-<code class="language-math math-inline">\exp_q(i\xi\cdot)</code> exists for every categorical spectrum value
-<code class="language-math math-inline">\xi \in \mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, A^\vee)</code>, and pairing
-against the Markov trace yields a well-defined <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-monoidal-functor">monoidal functor</a> defining the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-fourier">categorical Fourier transform</a>.
-Equivalently, <code class="language-math math-inline">\mathcal{F}[f](\xi) = \mathcal{L}[f](-i\xi)</code> (Wick
-rotation) inherits existence directly from <code class="language-math math-inline">\mathcal{L}</code>.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of existence of the categorical Fourier transform.</strong> <strong>Proof.</strong> The <a href="../../../../../en/quantum-observable-universe/#def:categorical-fourier">categorical Fourier transform</a> is the Laplace transform evaluated along the imaginary axis: pairing against <code class="language-math math-inline">\exp_q(i\xi\cdot)</code> in place of <code class="language-math math-inline">\exp_q(-s\cdot)</code> is the substitution <code class="language-math math-inline">s = -i\xi</code>. The proof makes that substitution legitimate and then transports the convolution property across it.</p>
+<p><em>Construction by Wick rotation.</em> For a spectral value <code class="language-math math-inline">\xi</code>, set <code class="language-math math-inline">\mathcal{F}[f](\xi) := \mathcal{L}[f](-i\xi)</code>, where <code class="language-math math-inline">\mathcal{L}</code> is the <a href="../../../../../en/quantum-observable-universe/#prop:categorical-laplace-exists">categorical Laplace transform</a>, whose value at each point is a well-defined element of <code class="language-math math-inline">\mathrm{End}(\mathbf{1})</code>. This agrees with the defining formula <code class="language-math math-inline">\mathrm{tr}_M\bigl(\exp_q(i\xi\cdot)\cdot f\bigr)</code> because the two pair <code class="language-math math-inline">f</code> against the same grouplike element. The substitution needs a square root of <code class="language-math math-inline">-1</code> in the coefficients, which is why the statement places it over the <a href="../../../../../en/quantum-observable-universe/#prop:categorical-coordinate-ring">categorical-coordinate ring</a> <code class="language-math math-inline">R[i, q^{\pm 1}]</code>: the ring <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code> has no element whose square is <code class="language-math math-inline">-1</code>, so <code class="language-math math-inline">\exp_q(i\xi\cdot)</code> is not defined over it.</p>
+<p><em>Monoidality is inherited.</em> Each value <code class="language-math math-inline">\mathcal{F}[\,\cdot\,](\xi)</code> is a value of <code class="language-math math-inline">\mathcal{L}</code> at one point. So if <code class="language-math math-inline">\mathcal{L}</code> sends <code class="language-math math-inline">q</code>-convolution to the product at every point, as the <a href="../../../../../en/quantum-observable-universe/#conj:categorical-laplace-monoidal">monoidality conjecture</a> asserts, then so does <code class="language-math math-inline">\mathcal{F}</code>, and <code class="language-math math-inline">\mathcal{F}(f \ast_q g) = \mathcal{F}(f) \cdot \mathcal{F}(g)</code> follows with no further work. This is how the Lean formalisation obtains the convolution property: it takes a Laplace transform with the multiplicative property as input and reads <code class="language-math math-inline">\mathcal{F}</code> off it. The clause is therefore exactly as conditional as the statement says.</p>
+<p><em>What is not claimed.</em> The description of <code class="language-math math-inline">\mathcal{F}</code> through a Peter–Weyl decomposition, as a transform acting by a product on each irreducible component, is not part of this statement; it is the <a href="../../../../../en/quantum-observable-universe/#conj:categorical-fourier-peter-weyl">Peter–Weyl conjecture</a>. <code class="language-math math-inline">\square</code></p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-conjecture" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/categorical-fourier-transform-exists-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/categorical-fourier-transform-exists-proof.md</a>.</p>
@@ -79,7 +79,7 @@ rotation) inherits existence directly from <code class="language-math math-inlin
 <dt>label</dt><dd>prf:categorical-fourier-exists</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of existence of the categorical Fourier transform</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-categorical-fourier-exists</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-fourier-exists</li><li>papers/quantum-observable-universe/blocks/def-categorical-fourier</li><li>papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists</li><li>papers/quantum-observable-universe/blocks/prop-categorical-coordinate-ring</li><li>papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal</li></ul></dd>
 <dt>text</dt><dd>categorical-fourier-transform-exists-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

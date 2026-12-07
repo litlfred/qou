@@ -25,7 +25,8 @@
   "title": "Obstruction to self-intersection",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mobius-energy",
-    "papers/quantum-observable-universe/blocks/rem-r-matrix-braiding"
+    "papers/quantum-observable-universe/blocks/rem-r-matrix-braiding",
+    "papers/quantum-observable-universe/blocks/lem-nsi-q-deformed-kernel"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-non-self-intersection"
@@ -72,10 +73,15 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/cor-non-self-intersection</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#cor:non-self-intersection">en/quantum-observable-universe/#cor:non-self-intersection</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Corollary II.7.4</span> <strong>Obstruction to self-intersection.</strong> Let <code class="language-math math-inline">\varrho</code> be a knot embedding with categorical Möbius energy <code class="language-math math-inline">E_{\mathrm{cat}}(\varrho)</code> as in <a href="../../../../../en/quantum-observable-universe/#prop:mobius-energy">Proposition</a>, and let <code class="language-math math-inline">q \neq 1</code> be the aether parameter (<a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">Definition</a>).</p>
-<p>The non-cocommutativity of the Hopf structure at <code class="language-math math-inline">q \neq 1</code> provides a categorical obstruction to self-intersection:</p>
+<p><span class="fa-block-kind">Corollary II.7.4</span> <strong>Obstruction to self-intersection.</strong> Let <code class="language-math math-inline">\varrho</code> be a knot embedding with categorical Möbius energy <code class="language-math math-inline">E_{\mathrm{cat}}(\varrho)</code> as in <a href="../../../../../en/quantum-observable-universe/#prop:mobius-energy">Proposition</a>, and let the aether parameter <code class="language-math math-inline">q</code> (<a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">Definition</a>) be real with <code class="language-math math-inline">q > 0</code>, <code class="language-math math-inline">q \neq 1</code>.</p>
+<p>Assume:</p>
+<ul>
+<li><strong>(K)</strong> the kernel hypothesis of <a href="../../../../../en/quantum-observable-universe/#lem:nsi-q-deformed-kernel">the <code class="language-math math-inline">q</code>-deformed kernel lemma</a>, so that the two-point kernel of <code class="language-math math-inline">\mathfrak{m}(\varrho)</code> for non-adjacent strands is <code class="language-math math-inline">[2]_q/(r^2 - \hbar_q^2)</code>, with <code class="language-math math-inline">r</code> the separation of the two points and <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code>;</li>
+<li><strong>(B)</strong> as two non-adjacent arcs of <code class="language-math math-inline">\varrho</code> approach each other, the remainder of the two-point integral, outside a neighbourhood of the closest pair, stays bounded below.</li>
+</ul>
+<p>Then the non-cocommutativity of the Hopf structure at <code class="language-math math-inline">q \neq 1</code> provides a categorical obstruction to self-intersection: if the closest separation <code class="language-math math-inline">d</code> of two non-adjacent arcs decreases to the exclusion radius <code class="language-math math-inline">\lvert \hbar_q \rvert</code> from above,</p>
 <pre><code class="language-math math-display">  \mathfrak{m}(\varrho) \longrightarrow \infty
-  \quad\text{as two non-adjacent strands of } \varrho \text{ approach within the fibre } \tau(A).</code></pre>
+  \quad\text{as } d \downarrow \lvert \hbar_q \rvert.</code></pre>
 <p><strong>Archimedean specialisation.</strong> What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs—real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter <code class="language-math math-inline">q_0</code>. Any generic categorical/<code class="language-math math-inline">q</code>-deformation identities it relies upon remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.</p>
 </div>
 <div class="fa-block fa-block-lemma" markdown="1">
@@ -87,7 +93,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>cor:non-self-intersection</dd>
 <dt>kind</dt><dd>corollary</dd>
 <dt>title</dt><dd>Obstruction to self-intersection</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-mobius-energy</li><li>papers/quantum-observable-universe/blocks/rem-r-matrix-braiding</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-mobius-energy</li><li>papers/quantum-observable-universe/blocks/rem-r-matrix-braiding</li><li>papers/quantum-observable-universe/blocks/lem-nsi-q-deformed-kernel</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-non-self-intersection</dd>
 <dt>tags</dt><dd><ul><li>self-avoidance</li><li>r-matrix</li><li>non-cocommutativity</li><li>knot-energy</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.non_self_intersection</dd>

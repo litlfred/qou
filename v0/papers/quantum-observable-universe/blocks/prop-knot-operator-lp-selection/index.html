@@ -32,6 +32,9 @@
     "papers/quantum-observable-universe/blocks/def-crossing-energy",
     "papers/quantum-observable-universe/blocks/prop-operator-selection-lp"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-knot-operator-lp-selection"
+  ],
   "tags": [
     "lp-dual",
     "sdp",
@@ -100,6 +103,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \mathcal{O} = \{T_{1,0},\, T_{2,3},\, T_{2,5},\, T_{2,7},\, T_{2,9},\, T_{3,4},\, T_{3,5}\},</code></pre>
 <p>the unknot together with the <a href="../../../../../en/quantum-observable-universe/#prop:torus-embeddable-complete">torus knots embeddable in the genus-<code class="language-math math-inline">4</code> fibre</a>. Each torus knot <code class="language-math math-inline">T_{m,m'}</code> carries its standard torus braid <code class="language-math math-inline">(\sigma_0 \cdots \sigma_{m-2})^{m'} \in B_m</code>, and <code class="language-math math-inline">B_2 \subset B_3</code> through <code class="language-math math-inline">\sigma_0 \mapsto \sigma_0</code>, so that <code class="language-math math-inline">\beta(T_{1,0}) = 1</code>, <code class="language-math math-inline">\beta(T_{2,m'}) = \sigma_0^{m'}</code> and <code class="language-math math-inline">\beta(T_{3,m'}) = (\sigma_0\sigma_1)^{m'}</code> in <code class="language-math math-inline">H_3(q)</code>. The cost of an operator is the <a href="../../../../../en/quantum-observable-universe/#def:crossing-energy">crossing energy</a> of its braid word, <code class="language-math math-inline">t_o = \mathfrak{E}_{\mathrm{cross}}(\beta(o))</code>: each positive crossing contributes <code class="language-math math-inline">q</code> and each negative crossing <code class="language-math math-inline">-q^{-1}</code>. Every word above is a positive braid with <code class="language-math math-inline">(m-1)m'</code> crossings, so <code class="language-math math-inline">t_{T_{m,m'}} = (m-1)\,m'\,q</code> and <code class="language-math math-inline">t_{T_{1,0}} = 0</code>.</p>
 </div>
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/knot-operator-lp-selection.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/knot-operator-lp-selection.md</a>.</p>
@@ -109,6 +113,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Knot operators are selected per confinement by the LP/SDP dual basis of the Frobenius Gram pseudo-inverse</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-weak-spectral-completeness</li><li>papers/quantum-observable-universe/blocks/def-hecke-normal-form</li><li>papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix</li><li>papers/quantum-observable-universe/blocks/def-demand-profile</li><li>papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete</li><li>papers/quantum-observable-universe/blocks/def-crossing-energy</li><li>papers/quantum-observable-universe/blocks/prop-operator-selection-lp</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-knot-operator-lp-selection</dd>
 <dt>tags</dt><dd><ul><li>lp-dual</li><li>sdp</li><li>gram-inverse</li><li>knot-operator</li><li>operator-selection</li><li>active-set</li><li>confinement</li><li>shadow-price</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.knot_operator_lp_selection</dd>
 <dt>text</dt><dd>knot-operator-lp-selection.md</dd>
