@@ -28,7 +28,7 @@
     "minimum-action",
     "lp-duality"
   ],
-  "leanRef": "qou:QOU.Interactions.lp_achieves_zero_trace",
+  "leanRef": "qou:QOU.Interactions.confinement_lp_parts",
   "text": "confinement-lp.md",
   "provenance": "authored"
 }

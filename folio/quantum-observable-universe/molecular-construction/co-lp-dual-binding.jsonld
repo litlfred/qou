@@ -24,7 +24,7 @@
     "triple-bond",
     "optimal"
   ],
-  "leanRef": "qou:QOU.Observations.co_lp_dual_binding",
+  "leanRef": "qou:QOU.Molecular.co_lp_dual_binding",
   "text": "co-lp-dual-binding.md",
   "provenance": "authored"
 }
