@@ -381,7 +381,6 @@ theorem Φ_ofW (w : Monomial H) : Φ (k := k) e (ofW w) = ofW (w.map e) := by
 
 theorem toMA_mapElem (hb : ∀ w, back (w.map e) = w) (f : AlgElement H k) :
     toMA (mapElem e back f) = Φ e (toMA f) := by
-  classical
   rw [toMA_eq_sum f, map_sum]
   simp_rw [map_smul]
   rw [Finset.sum_congr rfl (fun x _ => by rw [Φ_ofW])]
@@ -1142,10 +1141,11 @@ divide by `q − q⁻¹`; the tensor theorem itself needs only unit leading coef
     `[Field k]`) elaborate without an instance diamond. -/
 noncomputable abbrev fieldOfIsField (k : Type*) [CommRing k] (hk : IsField k) : Field k where
   __ := ‹CommRing k›
-  inv a := haveI := Classical.dec (a = 0); if ha : a = 0 then 0 else
-    Classical.choose (hk.mul_inv_cancel ha)
-  inv_zero := by classical exact dif_pos rfl
-  mul_inv_cancel a ha := by convert Classical.choose_spec (hk.mul_inv_cancel ha); exact dif_neg ha
+  inv := Ring.inverse
+  inv_zero := Ring.inverse_zero k
+  mul_inv_cancel a ha := by
+    obtain ⟨b, hb⟩ := hk.mul_inv_cancel ha
+    exact Ring.mul_inverse_cancel a (isUnit_of_mul_eq_one a b hb)
   exists_pair_ne := hk.exists_pair_ne
   nnqsmul := _
   nnqsmul_def _ _ := rfl
