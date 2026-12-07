@@ -71,7 +71,7 @@ with S = (P/q⁶)(q²+q⁻²)/3 bar-invariant (`polyP_palindromic`, `cell_eq_inv
 
 ## E₀ links, pass 2: handedness of every corpus unit form (preregistered)
 
-Preregistration `computations/probes/neutron_unit_handedness/PREREGISTRATION.md`, pushed before the probe (branch `claude/neutron-unit-handedness-pass2-1796606…`, commit e4e3bbdc2e2, carried here as 160fecdccca). Probe and result: `computations/probes/neutron_unit_handedness/{probe.py,result.json}`. The decomposition audit's numeric grids (P2 step choices, P4 including 1/q²) are dead routes and were not re-scored.
+Preregistration `computations/probes/neutron_unit_handedness/PREREGISTRATION.md`, pushed before the probe (branch `claude/neutron-unit-handedness-pass2-1796606274`, commit e4e3bbdc2e2, carried here as 160fecdccca). Probe and result: `computations/probes/neutron_unit_handedness/{probe.py,result.json}`. The decomposition audit's numeric grids (P2 step choices, P4 including 1/q²) are dead routes and were not re-scored.
 
 Bar ratio ρ_U = U(q)/U(1/q), up to sign. The canonical unit has ρ = q(q−2)/(2q−1). The wired column needs ρ·q⁻⁴.
 
