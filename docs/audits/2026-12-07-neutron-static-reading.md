@@ -85,3 +85,23 @@ Bar ratio ρ_U = U(q)/U(1/q), up to sign. The canonical unit has ρ = q(q−2)/(
 1. Of every corpus unit form and step choice, only a framing shift of writhe +1 can carry the handed part of the wired column. No corpus object states a writhe difference of 1 for the β channel. The one stated, T₃,₅ against e⁻, is 7.
 2. The near-exact value q⁻²·([2]/2)³ (F = [2]³/(8q²), +0.0056 % from F_req, about 56 ppm) is a **hit in a dense family at the decoy rate**. It is not selected. The chance of landing that close is about 2 % per family, and many families have been scanned on this lead, so the look-elsewhere effect is large. It also sits far below the resolution set by the ruled E₀ links (1 % to 7.5 %, section B). It is recorded so that a future derivation of a writhe-1 framing can be tested against it. It is not wired, and it is not a candidate row.
 3. The E₀ question is now reduced to one corpus-level statement: **is there a reason the β-decay unit is read with one more unit of framing than the electron class?** Without one, the handed part of the wired column has no static home in the corpus.
+
+## E₀ links, pass 3: framing placements (preregistered) and the owner's Dirac and pressure seeds
+
+Preregistration `computations/probes/neutron_unit_framing/PREREGISTRATION.md` (commit e5b202e9882, pushed before the probe). Result `computations/probes/neutron_unit_framing/result.json`.
+
+| placement of the framing a = q⁻² in the electron split | class-invariant (2-braid = 3-braid) | unit multiplier | bar ratio |
+|---|---|---|---|
+| P0 global a^w(β) (corpus) | yes | 1 | 1 |
+| P1 term-by-term a^w(term) (framed skein) | yes | 2q⁴/(q⁴+1) = 1.2057 | q⁴ |
+| P2 rewrite term unframed | **no** | (excluded) | |
+| P3 free term unframed | **no** | (excluded) | |
+| P4 no framing | yes (equals P0, because a global factor cancels in the share) | 1 | 1 |
+
+Predictions: P0 and P1 are class-invariant (held). P2 and P3 are not (held). P4 is not (**failed**: a uniform framing cancels in the share f, so P4 = P0). No admissible placement gives the needed q⁻² shift (held). **P1 shifts the unit by exactly one unit of writhe, but with the wrong sign** (bar ratio q⁴, multiplier +20.6 %). Its inverse (q⁴+1)/(2q⁴) is exactly the composed-rapidity reading (+0.54 % from F_req). So the framed-skein placement is the composed column run backwards. This is recorded as an observation, not a derivation.
+
+**Owner seeds (2026-12-07 01:25 to 01:28Z, verbatim):** *"The ride one should come from the Dirac operator"*, *"It's what's gone up the tower that wants to come back down"*, *"the rate at which it comes down should be related to the quantum pressure … I just think it is a result of the pressure not being zero"*, *"That way we can divide by the pressure and then we've got a way to get the rate of decay"*. Exact facts that bear on them (sympy; corpus Lean cited):
+- `def:categorical-dirac-operator`: 𝒟 = q⁻¹∇ + ℏ_q ι_ξ∇. Its square has weights q⁻² (X², horizontal), 2q⁻¹ℏ_q (mixed) and ℏ_q² (Y², Reeb), and they sum to 1 (`prop:dirac-power-expansion`). **The X² weight q⁻² equals the convention-D framing variable a**, which is the handed shift the wired column needs. **The Y² weight ℏ_q² is the ratio of the E₀ tower** (Σ ℏ_q^{2n}). So "up the tower" is the Y² weight, and "back down" through X² carries q⁻².
+- `prop:tower-quantum-pressure`: the bulk pressure of the sl₂ fusion graph is P = [2] − 2 = (q−1)²/q = ℏ_q²·q (Lean `qp_fusion`). **P = 0 exactly when q = 1**, so a nonzero pressure gives q ≠ 1 as a result. Habbestad–Neshveyev Lemma 1.4 (PR #12600): a uniform weight on C² forces [2] = 2, i.e. P = 0. So **the uniform vertex state is the zero-pressure state**.
+- **Dividing by the pressure:** E₀ = m_e/(q(q−1)) = m_e·(q⁻¹ℏ_q)/P exactly. The order-zero unit is the D² mixed weight (per term) divided by the pressure.
+- In terms of P, the near hits are q⁻²·(1 + κP + O(P²)): the product reading has κ = 1, the composed reading κ = 2, and q⁻²([2]/2)³ has κ = 3/2. The target gives κ = (F_req q² − 1)/P = 1.503. Selection flag: this was read off after the T2 scan of pass 2.
