@@ -109,7 +109,11 @@ instance skeinMultisetInvariant_refl (config : NuclearConfig)
     SkeinMultisetInvariant config config h_same h_perm :=
   ⟨rfl⟩
 
-/-- Per-instance form: the deprecated free-function alias. -/
+/-- Per-instance form: the deprecated free-function alias.
+
+    Not derived here: this returns the class field
+    `SkeinMultisetInvariant.invariance` as it is, so the content is
+    carried by that hypothesis. A derivation is pending (§3b placeholder). -/
 theorem skein_multiset_invariance_axiom
     (config₁ config₂ : NuclearConfig)
     (h_same : config₁.length = config₂.length)

@@ -78,7 +78,7 @@ export const meqouVolumes: MeqouVolume[] = [
   {
     number: "II",
     title: "Braids, Hecke Algebras and the Mass Endomorphism",
-    chapters: ["braids-and-knots", "mass-endomorphism", "climax-volume-mass"],
+    chapters: ["braids-and-knots", "quantum-networks-and-entanglement", "mass-endomorphism", "climax-volume-mass"],
   },
   {
     number: "III",

@@ -107,6 +107,11 @@ Concrete locations:
 - `docs/audits/2026-??-??-*-spike-*.md` (audit docs)
 
 **Discipline.** Exploratory probes:
+0. **MUST be preregistered** before they first run (owner rulings
+   2026-12-07, e.g. "each preregistered"): commit a `PREREGISTRATION.md`
+   with the expected outcome, what would refute it, the fixed inputs and a
+   literature section, in its own commit
+   ([`swarm-sibling-launch`](swarm-sibling-launch.md)).
 1. **MAY contain empirical fits** as shape-hints
    (e.g. "the residual ≈ 0.86·h^4 — what's α structurally?")
 2. **MUST clearly label themselves as exploratory** in the
