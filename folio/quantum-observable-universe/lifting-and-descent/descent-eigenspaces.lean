@@ -64,6 +64,16 @@ theorem idempotent_direct_sum_disjoint
   rwa [show τ.toFun (τ.toFun y) = τ.toFun y from
     congr_fun (congr_arg DFunLike.coe τ.idem) y] at hx_trans
 
+/-- **Descent eigenspaces** ([`prop:descent-eigenspaces`]): the descended and
+    transient parts of an idempotent endomorphism are complementary,
+    `End(A_{n+1}) = 𝒜^desc ⊕ 𝒜^trans`. -/
+-- Ref: [leitner2026] lifting-and-descent/descent-eigenspaces.md
+theorem descent_eigenspaces_isCompl
+    (τ : IdempotentEndomorphism (R := R) M) :
+    IsCompl τ.descended τ.transient :=
+  ⟨idempotent_direct_sum_disjoint τ,
+    codisjoint_iff.2 (idempotent_direct_sum_decomposition τ)⟩
+
 /-- An element in the image of the ascent ℓₙ is fixed by τₙ (descended). -/
 -- Ref: [leitner2026] §3, Proposition: Eigenspaces of the descent projection
 theorem ascent_image_is_descended
