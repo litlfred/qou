@@ -625,6 +625,9 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.QuasiBialgebra
 import QOU.BraidsAndKnots.HAdicDrinfeld.SecondHexagon
 import QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA
 import QOU.BraidsAndKnots.HAdicDrinfeld.ExpTrunc
+import QOU.BraidsAndKnots.HAdicDrinfeld.ExpLogTrunc
+import QOU.BraidsAndKnots.HAdicDrinfeld.ModuleTwist
+import QOU.BraidsAndKnots.HAdicDrinfeld.TowerBase
 import QOU.BraidsAndKnots.HAdicDrinfeld.HeckeRigidity
 import QOU.BraidsAndKnots.HAdicDrinfeld.DrinfeldKohnoThree
 import QOU.BraidsAndKnots.HeckeAlgebra
@@ -2984,6 +2987,7 @@ import QOU.MassTheory.MTower.CableCut
 import QOU.MassTheory.MTower.CableSymmetriser
 import QOU.MassTheory.MTower.CableSymmetriserTrace
 import QOU.MassTheory.MTower.CableSymmetriserEq
+import QOU.MassTheory.MTower.CableSymmetriserWeight
 import QOU.MassTheory.MTower.ColourAntisymmetriser
 import QOU.MassTheory.MTower.LocalityRenewal
 import QOU.MassTheory.MTower.PressureDepth
@@ -2993,6 +2997,8 @@ import QOU.MassTheory.MTower.TruncationRenewal
 import QOU.MassTheory.MTower.ColourWalkSortedWords
 import QOU.MassTheory.MTower.ColourWeightFromTrace
 import QOU.MassTheory.MTower.CentreChartVsTrace
+import QOU.MassTheory.MTower.ColourWeightWenzl
+import QOU.MassTheory.MTower.CableTransferCut
 import QOU.MassTheory.MTower.SlotDividedPower
 import QOU.MassTheory.MTower.ContactSpectralFunctional
 import QOU.MassTheory.MTower.LogDetSubmodular
@@ -3173,6 +3179,8 @@ import QOU.Nuclear.ContactDependentBudgetConjecture
 import QOU.Nuclear.EdgeLinkClosureShare
 import QOU.Nuclear.ClosedLinkMirrorShare
 import QOU.Nuclear.OctahedralCellTerm
+import QOU.Nuclear.OctahedralWeightRules
+import QOU.Nuclear.OctahedralShelling
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.Core.ConcaveHermiteHadamardStagedCut
