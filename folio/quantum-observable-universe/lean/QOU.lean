@@ -160,6 +160,8 @@ import QOU.Core.BraidImageEigenphaseAlgebraic
 import QOU.Core.HorizontalTranslationGroup
 import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Core.UnitSphereInversion
+import QOU.Core.MobiusDivisionRing
+import QOU.Core.RileyParabolicRepresentation
 import QOU.Core.StrongCPWritheCancellationAndStringTension
 import QOU.Core.collatz_three_forms
 import QOU.Core.collatz_contact_boundary
