@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.LogNorm
 
 /-!
-# `FiveTwoComplexPentagon`, step 39 of 45: `log_a`
+# `FiveTwoComplexPentagon`, step 37 of 43: `log_a`
 
 Split from `QOU.Transcendental.QCalculus.FiveTwoComplexPentagon` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `FiveTwoComplexPentagon.lean`.

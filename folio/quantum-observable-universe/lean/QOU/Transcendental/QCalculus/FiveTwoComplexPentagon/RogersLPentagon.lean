@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.CRogersLOfReal
 
 /-!
-# `FiveTwoComplexPentagon`, step 22 of 45: `rogersL_pentagon`
+# `FiveTwoComplexPentagon`, step 22 of 43: `rogersL_pentagon`
 
 Split from `QOU.Transcendental.QCalculus.FiveTwoComplexPentagon` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `FiveTwoComplexPentagon.lean`.

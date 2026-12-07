@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.LogA
 
 /-!
-# `FiveTwoComplexPentagon`, step 40 of 45: `log_t`
+# `FiveTwoComplexPentagon`, step 38 of 43: `log_t`
 
 Split from `QOU.Transcendental.QCalculus.FiveTwoComplexPentagon` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `FiveTwoComplexPentagon.lean`.

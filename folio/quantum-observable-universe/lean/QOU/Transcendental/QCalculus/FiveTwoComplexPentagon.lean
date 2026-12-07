@@ -128,11 +128,64 @@ theorem pentagonSum_eq_pi_sq_div_two {a : ℝ} (h0 : 0 < a) (h1 : a < 1)
 end Unconditional
 end QOU.QBeta.FiveTwoComplexPentagon
 
+/-! ### What the theorem says at the 5₂ pair it reaches
+
+At `(y₃, y₁)` — the saddle cubic's real root against a complex one, the one pair
+`pentagonSum_eq_pi_sq_div_two` covers — the five arguments are not generic. Every
+statement below is an **exact** algebraic identity, verified symbolically before
+being written down and recorded numerically to 60 dps in
+`computations/probes/qbeta_5two_route55_saddle_is_plastic_probe.py`.
+
+The first is the one that matters, and it is not about the pentagon at all:
+
+    ((y−1)/y)³ − (y−1)/y + 1 = (y³ − 2y² + 3y − 1) / y³
+
+an identity of *rational functions*, no reduction modulo anything. So the
+anharmonic map `y ↦ 1 − 1/y` carries the 5₂ saddle cubic **onto** `X³ − X + 1`,
+whose roots are the negatives of the plastic numbers. The saddle orbit and the
+plastic orbit are one orbit of the anharmonic group `⟨z ↦ 1−z, z ↦ 1/z⟩`.
+
+⚠ **That is a negative for the rank programme**, and it should be read as one.
+Routes 41, 47 and 48 closed their alphabets under exactly `1−z` and `1/z`, so
+every relation the pentagon produces at `(y₃, y₁)` was already inside those
+alphabets — and their rank gap was exactly 1 every time. The new theorem does not
+add rank. What it does is *explain* why the plastic tower kept surfacing in
+Routes 40–48: it was never a coincidence, it is the same orbit.
+
+**The 5₂ sum rule is PROVED**: `FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
+and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms. -/
+
 namespace QOU.QBeta.FiveTwoComplexPentagon
 open QOU.MathlibExt _root_.FiveTwo
 section SaddleStructure
 namespace SaddleRoots
 variable (S : SaddleRoots)
+
+/-- **The branch integer at the upper root is `+1`** — the value the corpus
+records as `ε₁`, now proved rather than measured. -/
+theorem branch_upper :
+    2 * Complex.log S.a - 3 * Complex.log (1 - S.a) = 2 * (Real.pi : ℂ) * Complex.I :=
+  saddle_branch_eq_upper S.ne_zero S.one_sub_ne_zero S.cubic_a S.him S.re_le_one
+
+/-- **The branch integer at the lower root is `−1`.** With `branch_upper` and
+`branch_real` this is the full branch datum `ε = (+1, −1, 0)` the corpus records
+for the 5₂ saddle — **proved**, where it had been measured. -/
+theorem branch_lower :
+    2 * Complex.log ((starRingEnd ℂ) S.a) - 3 * Complex.log (1 - (starRingEnd ℂ) S.a)
+      = -(2 * (Real.pi : ℂ) * Complex.I) := by
+  have hcube : ((starRingEnd ℂ) S.a) ^ 3 - 2 * ((starRingEnd ℂ) S.a) ^ 2
+      + 3 * ((starRingEnd ℂ) S.a) - 1 = 0 := by
+    have h := congrArg (starRingEnd ℂ) S.cubic_a
+    simpa [map_ofNat] using h
+  have hne : ((starRingEnd ℂ) S.a) ≠ 0 := by
+    simpa using S.ne_zero
+  have h1ne : (1 : ℂ) - (starRingEnd ℂ) S.a ≠ 0 := by
+    intro hc
+    apply S.one_sub_ne_zero
+    have := congrArg (starRingEnd ℂ) hc
+    simpa using this
+  refine saddle_branch_eq_lower hne h1ne hcube (by simpa using S.him) ?_
+  simpa using S.re_le_one
 
 /-! ##### From the root data to the two pentagon instances -/
 

@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.SaddleBranchEqLower
 
 /-!
-# `FiveTwoComplexPentagon`, step 35 of 45: `branch_real`
+# `FiveTwoComplexPentagon`, step 35 of 43: `branch_real`
 
 Split from `QOU.Transcendental.QCalculus.FiveTwoComplexPentagon` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `FiveTwoComplexPentagon.lean`.

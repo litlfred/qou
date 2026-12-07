@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.SaddleClogCube
 
 /-!
-# `FiveTwoComplexPentagon`, step 29 of 45: `saddle_arg_bounds`
+# `FiveTwoComplexPentagon`, step 29 of 43: `saddle_arg_bounds`
 
 Split from `QOU.Transcendental.QCalculus.FiveTwoComplexPentagon` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `FiveTwoComplexPentagon.lean`.

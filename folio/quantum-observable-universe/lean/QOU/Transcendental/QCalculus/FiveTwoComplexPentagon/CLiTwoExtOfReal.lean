@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.CLiTwoOfReal
 
 /-!
-# `FiveTwoComplexPentagon`, step 20 of 45: `cLiTwoExt_ofReal`
+# `FiveTwoComplexPentagon`, step 20 of 43: `cLiTwoExt_ofReal`
 
 Split from `QOU.Transcendental.QCalculus.FiveTwoComplexPentagon` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `FiveTwoComplexPentagon.lean`.

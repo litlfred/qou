@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.HasDerivAtClogOneSubMul
 
 /-!
-# `FiveTwoComplexPentagon`, step 10 of 45: `hasDerivAt_defectThree`
+# `FiveTwoComplexPentagon`, step 10 of 43: `hasDerivAt_defectThree`
 
 Split from `QOU.Transcendental.QCalculus.FiveTwoComplexPentagon` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `FiveTwoComplexPentagon.lean`.

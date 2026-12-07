@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.PentagonSumEqPiSqDivTwoOfRegion
 
 /-!
-# `FiveTwoComplexPentagon`, step 25 of 45: `pentagonSum_symm`
+# `FiveTwoComplexPentagon`, step 25 of 43: `pentagonSum_symm`
 
 Split from `QOU.Transcendental.QCalculus.FiveTwoComplexPentagon` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `FiveTwoComplexPentagon.lean`.

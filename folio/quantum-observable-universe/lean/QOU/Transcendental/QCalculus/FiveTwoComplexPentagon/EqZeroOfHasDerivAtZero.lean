@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.HasDerivAtPentagonSumOfReal
 
 /-!
-# `FiveTwoComplexPentagon`, step 7 of 45: `eq_zero_of_hasDerivAt_zero`
+# `FiveTwoComplexPentagon`, step 7 of 43: `eq_zero_of_hasDerivAt_zero`
 
 Split from `QOU.Transcendental.QCalculus.FiveTwoComplexPentagon` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `FiveTwoComplexPentagon.lean`.

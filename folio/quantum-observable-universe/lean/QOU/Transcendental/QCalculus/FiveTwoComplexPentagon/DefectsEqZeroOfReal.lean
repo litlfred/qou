@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.PentagonSumEqOfRegion
 
 /-!
-# `FiveTwoComplexPentagon`, step 17 of 45: `defects_eq_zero_of_real`
+# `FiveTwoComplexPentagon`, step 17 of 43: `defects_eq_zero_of_real`
 
 Split from `QOU.Transcendental.QCalculus.FiveTwoComplexPentagon` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `FiveTwoComplexPentagon.lean`.

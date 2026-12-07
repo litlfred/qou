@@ -1,7 +1,7 @@
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.HasDerivAtArgThree
 
 /-!
-# `FiveTwoComplexPentagon`, step 3 of 45: `hasDerivAt_argFive`
+# `FiveTwoComplexPentagon`, step 3 of 43: `hasDerivAt_argFive`
 
 Split from `QOU.Transcendental.QCalculus.FiveTwoComplexPentagon` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `FiveTwoComplexPentagon.lean`.
