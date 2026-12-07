@@ -1,4 +1,5 @@
 import QOU.Transcendental.Zeta.HasseConvergence
+import QOU.Transcendental.Zeta.HasseRate
 import QOU.Core.CutLimit
 
 /-!
@@ -224,7 +225,8 @@ theorem continuation_of_mathlib {s : ℂ} (hs : s ≠ 1) :
 
 `hasse s` is defined as an infinite sum. It is not a new transcendental quantity: its real and
 imaginary parts are the located cuts (`QOU.Core.CutLimit.ConvergesTo`) of the explicit
-rational-coefficient partial sums, by the convergence proved above. -/
+rational-coefficient partial sums, with the explicit modulus `N ↦ C/(N+1)` of
+`HasseRate.norm_tsum_sub_partial_le` (no ε–N limit is taken). -/
 
 open QOU.Core.CutLimit in
 /-- The real part of the Hasse value is the located limit of the real parts of its partial
@@ -232,12 +234,10 @@ sums. -/
 theorem hasse_re_convergesTo (s : ℂ) :
     ConvergesTo (fun N : ℕ => (∑ n ∈ Finset.range N, (1 / 2 : ℂ) ^ (n + 1) * delta n s).re)
       (hasse s).re := by
-  have hs : HasSum (fun n : ℕ => (1 / 2 : ℂ) ^ (n + 1) * delta n s) (hasse s) :=
-    (standardInputs.summable s).of_norm.hasSum
-  have ht := (Complex.continuous_re.tendsto _).comp hs.tendsto_sum_nat
-  refine convergesTo_of_tendstoEps fun ε hε => ?_
-  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 ht ε hε
-  exact ⟨N, fun n hn => by rw [← Real.dist_eq]; exact hN n hn⟩
+  obtain ⟨C, hC⟩ := QOU.Transcendental.Zeta.HasseRate.norm_tsum_sub_partial_le s
+  refine convergesTo_of_rate (C := C) fun N => ?_
+  rw [abs_sub_comm, ← Complex.sub_re]
+  exact (Complex.abs_re_le_norm _).trans (hC N)
 
 open QOU.Core.CutLimit in
 /-- The imaginary part of the Hasse value is the located limit of the imaginary parts of its
@@ -245,11 +245,9 @@ partial sums. -/
 theorem hasse_im_convergesTo (s : ℂ) :
     ConvergesTo (fun N : ℕ => (∑ n ∈ Finset.range N, (1 / 2 : ℂ) ^ (n + 1) * delta n s).im)
       (hasse s).im := by
-  have hs : HasSum (fun n : ℕ => (1 / 2 : ℂ) ^ (n + 1) * delta n s) (hasse s) :=
-    (standardInputs.summable s).of_norm.hasSum
-  have ht := (Complex.continuous_im.tendsto _).comp hs.tendsto_sum_nat
-  refine convergesTo_of_tendstoEps fun ε hε => ?_
-  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 ht ε hε
-  exact ⟨N, fun n hn => by rw [← Real.dist_eq]; exact hN n hn⟩
+  obtain ⟨C, hC⟩ := QOU.Transcendental.Zeta.HasseRate.norm_tsum_sub_partial_le s
+  refine convergesTo_of_rate (C := C) fun N => ?_
+  rw [abs_sub_comm, ← Complex.sub_im]
+  exact (Complex.abs_im_le_norm _).trans (hC N)
 
 end QOU.Transcendental.Zeta.ContinuationBoundary

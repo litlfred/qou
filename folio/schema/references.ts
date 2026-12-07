@@ -3908,6 +3908,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "morrison2009-g2-surjects" },
   { id: "edie-michell-morrison2017" },
   { id: "morrison2007-thesis" },
+  // Collins-Duncan: Hopf-Frobenius two-coproduct split (cited by the aether antipode remark, PR 11696).
+  { id: "collins-duncan2019-hopf-frobenius" },
   { id: "barry-rodejohann2011" },
   { id: "barry-rodejohann-zhang2011" },
   { id: "rodejohann2011review" },

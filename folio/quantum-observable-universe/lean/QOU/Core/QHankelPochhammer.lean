@@ -17,7 +17,9 @@ namespace kept.
   `qPoch_succ`;
 * `qPoch_self_bounds`: over an ordered commutative ring, `0 < Q < 1` gives
   `(1 - Q)^n ≤ (Q; Q)_n`, `0 < (Q; Q)_n ≤ 1`;
-* `two_dvd_succ_mul`, `tri_succ_eq`: the triangular-number step `(i+1)i/2 = i(i-1)/2 + i` in `ℕ`.
+* `two_dvd_succ_mul`, `tri_succ_eq`: the triangular-number step `(i+1)i/2 = i(i-1)/2 + i` in `ℕ`;
+* `hahnExtonCoeff` with its recursion and the closed form `hahnExtonCoeff_closed`, unconditional
+  over a commutative ring.
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -67,5 +69,42 @@ theorem tri_succ_eq (i : ℕ) : (i + 1) * i / 2 = i * (i - 1) / 2 + i := by
   · simp only [Nat.add_sub_cancel]
     rw [show (m + 1 + 1) * (m + 1) = (m + 1) * m + (m + 1) * 2 by ring,
       Nat.add_mul_div_right _ _ (by positivity : 0 < 2)]
+
+/-! ## Hahn–Exton coefficients -/
+
+/-- Hahn–Exton `q`-Bessel coefficients: `c₀ = 1`,
+`c_{j+1} = −Q^{j+1} c_j / ((1 − Q^{j+1})(1 − a Qʲ))`, with `Ring.inverse` for the division. -/
+noncomputable def hahnExtonCoeff {R : Type*} [CommRing R] (Q a : R) : ℕ → R
+  | 0 => 1
+  | j + 1 => -(Q ^ (j + 1) * hahnExtonCoeff Q a j) *
+      Ring.inverse ((1 - Q ^ (j + 1)) * (1 - a * Q ^ j))
+
+@[simp] theorem hahnExtonCoeff_zero {R : Type*} [CommRing R] (Q a : R) :
+    hahnExtonCoeff Q a 0 = 1 := rfl
+
+theorem hahnExtonCoeff_succ {R : Type*} [CommRing R] (Q a : R) (j : ℕ) :
+    hahnExtonCoeff Q a (j + 1) =
+      -(Q ^ (j + 1) * hahnExtonCoeff Q a j) *
+        Ring.inverse ((1 - Q ^ (j + 1)) * (1 - a * Q ^ j)) := rfl
+
+/-- The recursion with its denominator cleared, when the denominator is a unit. -/
+theorem hahnExtonCoeff_rec {R : Type*} [CommRing R] (Q a : R) (j : ℕ)
+    (hden : IsUnit ((1 - Q ^ (j + 1)) * (1 - a * Q ^ j))) :
+    hahnExtonCoeff Q a (j + 1) * ((1 - Q ^ (j + 1)) * (1 - a * Q ^ j)) =
+      -(Q ^ (j + 1) * hahnExtonCoeff Q a j) := by
+  rw [hahnExtonCoeff_succ, mul_assoc, Ring.inverse_mul_cancel _ hden, mul_one]
+
+/-- **Closed form** `c_j = (−1)ʲ Q^{j(j−1)/2} Qʲ / ((Q; Q)_j (a; Q)_j)`, over any commutative ring
+(`Ring.inverse` of a product is the product of the inverses). -/
+theorem hahnExtonCoeff_closed {R : Type*} [CommRing R] (Q a : R) (j : ℕ) :
+    hahnExtonCoeff Q a j =
+      (-1 : R) ^ j * Q ^ (j * (j - 1) / 2) * Q ^ j * Ring.inverse (qPoch Q Q j * qPoch a Q j) := by
+  induction j with
+  | zero => simp
+  | succ k ih =>
+      rw [hahnExtonCoeff_succ, ih, qPoch_succ, qPoch_succ]
+      simp only [Nat.add_sub_cancel, tri_succ_eq, Ring.mul_inverse_rev]
+      rw [show Q * Q ^ k = Q ^ (k + 1) by ring]
+      ring
 
 end QOU.Transcendental.Nuclear.QHankelReal

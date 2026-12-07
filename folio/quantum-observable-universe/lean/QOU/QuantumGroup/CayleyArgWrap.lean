@@ -155,4 +155,73 @@ theorem argSum_eq_wraps (hθ : ArgLike θ P) {x y : ℂ} (hx : x ≠ 0) (hy : y 
         - wrap θ P (-y) (-y)) :=
   four_term_wrap hθ h1 h2 h3 (neg_ne_zero.2 hy) (fiveTwo_product hx hc)
 
+/-! ### Each wrap is a sign decision (round 2, preregistration P5) -/
+
+theorem wrap_eq_zero_iff (hθ : ArgLike θ P) {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
+    wrap θ P x y = 0 ↔ θ (x * y) = θ x + θ y := by
+  rw [mul_eq_sub_wrap hθ hx hy]
+  have pp := hθ.pos
+  constructor
+  · intro h; rw [h]; simp
+  · intro h
+    have : 2 * P * (wrap θ P x y : ℝ) = 0 := by linarith
+    have hw : (wrap θ P x y : ℝ) = 0 := by
+      rcases mul_eq_zero.1 this with h0 | h0
+      · linarith
+      · exact h0
+    exact_mod_cast hw
+
+/-- Upper half plane: the wrap is `0` if `Im (x y) ≥ 0` and `1` otherwise. -/
+theorem wrap_upper (hθ : ArgLike θ P) {x y : ℂ} (hx : 0 < x.im) (hy : 0 < y.im) :
+    wrap θ P x y = if 0 ≤ (x * y).im then 0 else 1 := by
+  have hx1 := hθ.pos_of_im_pos x hx; have hy1 := hθ.pos_of_im_pos y hy
+  have hx0 := ne_zero_of_im_ne hx.ne'; have hy0 := ne_zero_of_im_ne hy.ne'
+  split_ifs with h
+  · exact (wrap_eq_zero_iff hθ hx0 hy0).2 ((noWrap_iff_upper hθ hx hy).2 h)
+  · have hne : wrap θ P x y ≠ 0 := fun h0 =>
+      h ((noWrap_iff_upper hθ hx hy).1 ((wrap_eq_zero_iff hθ hx0 hy0).1 h0))
+    unfold wrap at hne ⊢
+    split_ifs at hne ⊢ with h1 h2
+    · rfl
+    · exfalso; linarith [hθ.pos]
+    · exact absurd rfl hne
+
+/-- Lower half plane: the wrap is `0` if `Im (x y) < 0` and `−1` otherwise. -/
+theorem wrap_lower (hθ : ArgLike θ P) {x y : ℂ} (hx : x.im < 0) (hy : y.im < 0) :
+    wrap θ P x y = if (x * y).im < 0 then 0 else -1 := by
+  have hx1 := (hθ.neg_iff x).2 hx; have hy1 := (hθ.neg_iff y).2 hy
+  have hx0 := ne_zero_of_im_ne hx.ne; have hy0 := ne_zero_of_im_ne hy.ne
+  split_ifs with h
+  · exact (wrap_eq_zero_iff hθ hx0 hy0).2 ((noWrap_iff_lower hθ hx hy).2 h)
+  · have hne : wrap θ P x y ≠ 0 := fun h0 =>
+      h ((noWrap_iff_lower hθ hx hy).1 ((wrap_eq_zero_iff hθ hx0 hy0).1 h0))
+    unfold wrap at hne ⊢
+    split_ifs at hne ⊢ with h1 h2
+    · exfalso; linarith [hθ.pos]
+    · rfl
+    · exact absurd rfl hne
+
+/-- Opposite strict half planes: the wrap is `0`. -/
+theorem wrap_mixed (hθ : ArgLike θ P) {x y : ℂ} (hx : 0 < x.im) (hy : y.im < 0) :
+    wrap θ P x y = 0 :=
+  (wrap_eq_zero_iff hθ (ne_zero_of_im_ne hx.ne') (ne_zero_of_im_ne hy.ne)).2
+    (noWrap_mixed hθ hx hy)
+
+/-- An integer multiple of `2P` is smaller than `2P` in absolute value iff the integer is `0`.
+With `argSum_eq_wraps`, the bound `|argSum| < 2π` that `FiveTwoPairSaddle` proves regime by
+regime is exactly the cancellation of the three wraps. -/
+theorem abs_lt_iff_eq_zero (hθ : ArgLike θ P) (k : ℤ) :
+    |2 * P * (k : ℝ)| < 2 * P ↔ k = 0 := by
+  have pp := hθ.pos
+  constructor
+  · intro h
+    by_contra hk
+    have h1 : (1 : ℝ) ≤ |(k : ℝ)| := by
+      have : (1 : ℤ) ≤ |k| := Int.one_le_abs hk
+      calc (1 : ℝ) ≤ ((|k| : ℤ) : ℝ) := by exact_mod_cast this
+        _ = |(k : ℝ)| := by push_cast; rfl
+    rw [abs_mul, abs_of_pos (by linarith : (0 : ℝ) < 2 * P)] at h
+    nlinarith
+  · rintro rfl; simp; linarith
+
 end QOU.QuantumGroup.CayleyBranchCuts

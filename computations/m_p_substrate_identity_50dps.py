@@ -120,7 +120,7 @@ from derived_masses import q_beta_kashiwara_n2_mev, q_beta_scored_mev  # noqa: E
 
 def q_int(q, n):
     """Balanced q-integer [n]_q = (q^n - q^-n)/(q - q^-1)."""
-    return (q ** n - q ** (-n)) / (q - mpf(1) / q)
+    return (q ** n - q ** (-n)) / (q - 1 / q)  # type-preserving: mpf, Fraction (qou-sdx10)
 
 
 def qfact_three(q):

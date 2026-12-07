@@ -74,3 +74,18 @@ Preregistration `computations/probes/edge_link_closure/PREREGISTRATION-mirror.md
 | TB-M | 4.01 | 3.52 | +32.4 | 22.06 | 5.17 | 2.97 | −23.67 |
 
 **Verdict.** TF-G and TF-M both pass the bar; the step forms fail (as TB did). So in the TF form the closed endpoint can be taken from the open one by mirror symmetry, with no loss on the table: both endpoints then come from z_D alone. The table does not choose between G, M and 1/2 (2.18, 2.11, 2.12 % weighted); it weakly prefers M. Two predictions failed: both passed (I predicted at most one), and M scored better than G (I predicted G closer). This is a **Reading**: the step "a closed link forces a bar-invariant share" is a symmetry argument, not proved, and the choice of mean (G or M) is open. If the step were proved for G, the edge rule would be s_e = q^(2(1−φ_e))/[2]_q, with the framing living only on the open part of the link; the Lean class `EdgeShareLogAffineInClosure` already covers it with a = log z_D, b = −log [2]_q.
+
+## Follow-up 4: edge rules on the one-density Coulomb base (diagnostic)
+
+Lead from the three-radii thread (PR 12687): with Coulomb read from the one nuclear density (site sum, E_C(²⁰⁸Pb) 556 → 781 MeV), production binding goes 6.1 → 16.2 % and the change is all Coulomb. Preregistration `PREREGISTRATION-one-density.md` (committed before the run). Coulomb replaced by `coulomb_site_sum`, production shell kept.
+
+| rule | mean % | weighted % | mean signed MeV | A ≥ 60 | residual vol / surf / Coulomb coeff. MeV |
+|---|---:|---:|---:|---:|---|
+| S0 | 16.52 | 16.66 | −177.1 | 16.40 | +1.80 / −1.69 / +0.03 |
+| L1 | 11.58 | 11.66 | −123.4 | 11.39 | +1.53 / −2.64 / +0.03 |
+| TB | 9.69 | 9.63 | −101.7 | 9.27 | +1.22 / −2.36 / +0.05 |
+| TF | 13.01 | 13.13 | −139.3 | 12.82 | +1.59 / −2.36 / +0.04 |
+| TF-M | 12.37 | 12.42 | −131.7 | 12.12 | +1.50 / −2.19 / +0.03 |
+| TB-M | 9.32 | 9.19 | −96.9 | 8.84 | +1.16 / −2.19 / +0.05 |
+
+All three predictions held: S0 reproduces the audit's V5 Coulomb-only number; the ranking reverses (the step rules that over-bind on the production base are best here); no rule gets below 9 % weighted. Two things this adds: (1) on the one-density base the Coulomb coefficient of the residual is about zero for every rule, so that Coulomb has the right shape and the whole shortfall is strong; (2) the strong shortfall is then 97 to 177 MeV mean, with a positive volume coefficient (+1.2 to +1.8 MeV per nucleon) and a negative surface one under every edge rule. If the one-density Coulomb is adopted, the strong-volume gap is about three times larger than on the production base, and it is extensive; no edge-class rule closes it.

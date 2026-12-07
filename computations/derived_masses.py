@@ -136,6 +136,7 @@ _deprecated/ and is recorded in docs/audits/2026-10-11-retired-label-records.md 
 with the statement it carried and the command to recover its content.
 """
 from __future__ import annotations
+from fractions import Fraction  # noqa: E402 (exact-rational pass-through, qou-sdx10)
 
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590) order-zero E_0 routed + labelled, owner ruling 2026-11-20
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
@@ -459,8 +460,8 @@ def _resolve_q(q=None, anchor: str = "proton") -> mp.mpf:
         if anchor != "proton":
             raise ValueError(f"unknown anchor {anchor!r} (use 'proton' or 'muon')")
         return _q_0()
-    if isinstance(q, mp.mpf):
-        return q
+    if isinstance(q, (mp.mpf, Fraction)):
+        return q  # an exact rational passes through (certified cuts, bean qou-sdx10)
     with mp.workdps(max(50, mp.mp.dps)):
         return mp.mpf(str(q))
 
