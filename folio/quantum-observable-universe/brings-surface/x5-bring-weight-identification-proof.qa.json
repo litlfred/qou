@@ -280,6 +280,21 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] Lean `bring_weight_match` proves only ζ₅⁴ = ζ₅⁻¹; no coordinate ring, no isotypic component, no map. (Ref namespace `QOU.HyperellipticQuintic`, file namespace `QOU.X5BringWeight`.) S↔P: the step \"x and w₁ span their weight-(−1) eigenspaces (one-dimensional in each coordinate ring)\" is **false**: y is φ₅-invariant, so x·y, x·y², x⁶, … are all weight-(−1); the isotypic component is infinite-dimensional and x ↦ w₁ alone does not define an isomorphism of it. The eigenvalue computation itself (ζ₅⁻¹ under σ·f = f∘σ⁻¹) is right. \"Regular functions\" needs an affine model (the projective curve has only constants)"
+      },
+      {
+        "field_hash": {
+          "md": "5adc0d2abfba",
+          "ts": "df2735bb0d24"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:20:57.000Z",
+        "reviewed_sha": "0a0500895f2724fbca4560568abe52cc6c56e48b",
+        "notes": "The one-dimensional-eigenspace error was already removed; the proof now restricts to spans of powers, says why (xy, x^6 share the weight), and justifies independence on both sides (x non-constant on the affine curve; w1 not vanishing on the nondegenerate canonical curve, domain, distinct degrees). The affine coordinate ring is named, and the proof states that Lean proves only the weight identities, not the span isomorphism."
       }
     ],
     "da-lean-narrative-divergence": [

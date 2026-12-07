@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-sw-period-residue-sum-body-order",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sw-period-residue-sum-body-order",
+  "kind": "remark",
+  "title": "Body-order reading of the residue sum",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum",
+    "papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum",
+  "text": "sw-period-residue-sum-body-order-remark.md",
+  "provenance": "authored"
+}

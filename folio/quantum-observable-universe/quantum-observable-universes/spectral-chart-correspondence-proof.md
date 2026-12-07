@@ -1,0 +1,11 @@
+The link between the braiding and the projective line runs through the quantum plane. The coordinate ring of the plane is the tensor algebra of $V$ modulo its antisymmetric part, so the one relation of the plane is read off from the eigenvector of $c_{V,V}$ on $\Lambda^2 V$, and the chart transition of $\mathbb{P}(V)$ inherits its constant from that relation.
+
+*The relation of the quantum plane.* By the [braiding eigenvalue extraction](#prop:braiding-eigenvalue-extraction), $c_{V,V}$ acts on $\Lambda^2 V$ by $\lambda_- = -q^{-1}$ and on $S^2 V$ by $\lambda_+ = q$. In a weight basis $x, y$ of $V$, the antisymmetric line is spanned by $x \otimes y - q\,y \otimes x$, the same vector as the cup of the fundamental duality, whose matrix is the $q$-antisymmetric form $\bigl(\begin{smallmatrix} 0 & 1 \\ -q & 0 \end{smallmatrix}\bigr)$. Dividing the tensor algebra by this line gives the quantum plane, with the single relation $xy = q\,yx$. Inverting both sides, $y^{-1}x^{-1} = q^{-1}x^{-1}y^{-1}$.
+
+*The transition constant.* On the chart where $y$ is inverted take the coordinate $z = x\,y^{-1}$, and on the chart where $x$ is inverted take $w = x^{-1}y$. On the overlap,
+$$
+  z\,w = x\,(y^{-1}x^{-1})\,y = q^{-1}\,x\,x^{-1}\,y^{-1}\,y = q^{-1} .
+$$
+So $\kappa = q^{-1}$. By the Hecke constraint $\lambda_+\lambda_- = -1$, this is also $\lambda_+^{-1}$ and $-\lambda_-$: the same scalar identity that fixes the antisymmetric eigenvalue fixes the gluing. When the braiding is symmetric, $q = 1$, the relation becomes $xy = yx$ and the transition is the classical inversion $zw = 1$.
+
+The value of $\kappa$ depends on two conventions that the statement leaves implicit: the order of the weight basis, which decides whether the relation reads $xy = q\,yx$ or $xy = q^{-1}yx$, and the side on which each chart inverts its coordinate. With the opposite choices one obtains $zw = q$; the argument above fixes the conventions of the fundamental duality used in the corpus. The Lean declaration `QOU.spectral_chart_correspondence` and its companions prove only the scalar identities $\lambda_+^{-1} = -\lambda_-$ and the classical limit; the quantum projective line and its charts are not formalised, as the Lean file records. $\square$

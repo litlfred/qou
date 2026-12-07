@@ -1,4 +1,4 @@
-The QOU framework predicts that classical Navier--Stokes admits finite-time blow-up ([blowup as lifting obstruction](#prop:blowup-yekutieli)). The mathematical infinity is treated not as a breakdown, but as the moment where the classical approximation $q = 1$ reverts to the underlying quantum :refterm[aether]{#aether} $q > 1$.
+The QOU framework predicts that classical Navier--Stokes admits finite-time blow-up ([blowup as lifting obstruction](#def:blowup-yekutieli)). The mathematical infinity is treated not as a breakdown, but as the moment where the classical approximation $q = 1$ reverts to the underlying quantum :refterm[aether]{#aether} $q > 1$.
 
 ## Physical meaning of a blow-up
 

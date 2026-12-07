@@ -12,7 +12,7 @@
   ],
   "label": "prop:categorical-lichnerowicz",
   "kind": "proposition",
-  "title": "Categorical Lichnerowicz: $\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 + \\tfrac{1}{4}\\,\\mathrm{Sc}_q$",
+  "title": "Categorical Lichnerowicz identity from a $q$-Weitzenböck identity",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
     "papers/quantum-observable-universe/blocks/rem-hodge-laplacian-relation",
@@ -25,7 +25,8 @@
   ],
   "cites": [
     "references/lichnerowicz1963",
-    "references/woronowicz1989"
+    "references/woronowicz1989",
+    "references/huybrechts2005-complex-geometry"
   ],
   "tags": [
     "lichnerowicz",

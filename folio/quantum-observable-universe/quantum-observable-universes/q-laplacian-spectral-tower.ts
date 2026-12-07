@@ -15,6 +15,7 @@ export default proposition({
       "computations/q-spectral-truncation-tower.witness.json",
     status: "verified",
   },
+  proofs: ["prf:q-laplacian-spectral-tower"],
   lean: {
     ref:
       "qou:QOU.QuantumObservableUniverses.qIntegerNumerator_vanishes_at_truncRoot",

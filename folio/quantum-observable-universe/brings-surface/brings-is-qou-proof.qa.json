@@ -1051,6 +1051,36 @@
         "reviewed_sha": "845e2f8200142fec69a10571d6695218dce8525e",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: 'we use' became passive voice. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] LIB!=SIB: `.ts` ref is `QOU/Brings/brings_is_qou.lean`; the sibling `brings-is-qou.lean` is a structure of hand-set fields (`genus_eq := rfl`, `branch_points_eq := rfl`, …). The library theorem's conclusion is `(2:ℕ)=2 ∧ (0:ℕ)=0 ∧ … ∧ ((6:ℕ)=6 ∧ (14:ℕ)=14)`: four of five conjuncts are tautologies standing in for \"quantum universe\", \"observability\" and \"Riemann–Hurwitz\". Only (iii) has content, and it is derived from the class field `kummer` (an honest open hypothesis, re-scoped in PR #7747). \"Determines a QOU over R with 30∈R×\" is never stated; 30∈R× is used nowhere. prf: item (1) uses faithfulness of the Haar state \"for compact quantum groups\", which is a C*-algebra fact at real q, not a fact over a general ring R; item (2) asserts Ad ≅ V₁⊕V₂⊕… with no argument; item (3) says the obstruction class \"exists … verifying the lifting condition\", but a class existing does not make it …"
+      },
+      {
+        "field_hash": {
+          "md": "350a6fa61180",
+          "ts": "53f8fab01e74"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:18:36.000Z",
+        "reviewed_sha": "a54a073a209ff88154b95c4e5a72c03045043ff4",
+        "notes": "Rewritten to run through thm:qu-to-qou (quantum universe + observability + lifting condition gives a QOU) and matched to the substantive sibling Lean (units from 30, Woronowicz rank 3, Casimir intertwiner vanishing at q=1, adjunction genus, Riemann-Hurwitz). The lifting condition now comes from prop:yekutieli-lifting rather than from existence of a class; the Kummer reading of kappa_n and the Haar non-degeneracy over a general R are stated as inputs not derived, so warn. The .ts lean.ref names BraidKnotOctonion.brings_is_qou (the older conjunction-of-tautologies library theorem) rather than the substantive sibling."
+      },
+      {
+        "field_hash": {
+          "md": "bb77b3f822c2",
+          "ts": "53f8fab01e74"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:54:30.000Z",
+        "reviewed_sha": "0721922645420654ac2aaa4df21af3a5acccd205",
+        "notes": "The statement now names the hypotheses the proof uses (30 a unit, q + q^-1 a unit, non-degenerate Haar form, gerbe property of the lifts, Kummer reading of the band) and states the Euler characteristic, ramification and obstructed levels it proves; the argument via thm:qu-to-qou matches it."
       }
     ],
     "da-lean-narrative-divergence": [
