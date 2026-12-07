@@ -1,31 +1,9 @@
-**Proof.**
+**Proof.** The proposition makes three claims of different kinds: a self-duality of $A$ that comes from the Frobenius form, a description of $\mathbb{P}(V)$ inside $\mathrm{Ad}(A)$ that comes from linear algebra on $V$, and a vanishing statement that comes from representation theory. They are proved in that order.
 
-*(1) Self-duality.*
-The Frobenius isomorphism $A \cong A^{\vee}$ sends
-$a \mapsto \int_A \circ \mu(a \otimes -)$, which is non-degenerate by
-the Frobenius--Hopf axiom.
+*(1) Self-duality.* The Frobenius form pairs $A$ with itself by $(a, b) \mapsto \int_A \mu(a \otimes b)$. Fixing the first argument gives the map $A \to A^{\vee}$, $a \mapsto \int_A \circ \mu(a \otimes -)$. Non-degeneracy of $\int_A$ in the [Frobenius pairing](#def:frobenius-pairing) is precisely the statement that this map is an isomorphism. This is the only step that uses non-degeneracy.
 
-*(2) The orbit embedding.*
-By
-([rank-1 projectors as a coadjoint orbit](#lem:fai-projector-coadjoint-orbit)),
-the traceless components of rank-$1$ projectors give an involution
-$2\sigma(\rho)$ in $\mathrm{End}(V)$ and identify
-$\mathbb{P}(V) \cong G/T$ with a closed coadjoint orbit in
-$\mathrm{Ad}(A)$; $\sigma$ is a bijection onto this orbit, so $\sigma$ and its inverse on the orbit determine each other.
+*(2) The orbit and the involution.* A point of $\mathbb{P}(V)$ is a line in $V$, which is the same as a rank-one projector $\rho$ onto it. With $\dim V = 2$, its traceless part is $\sigma(\rho) = \rho - \tfrac12 \mathrm{id}_V$, an element of the adjoint object. Because $\rho^2 = \rho$, the operator $2\sigma(\rho) = 2\rho - \mathrm{id}_V$ squares to $4\rho - 4\rho + \mathrm{id}_V = \mathrm{id}_V$, so it is an involution of $V$: it fixes the line and reverses its complement. The map $\rho \mapsto \sigma(\rho)$ is injective, since $\rho = \sigma(\rho) + \tfrac12\mathrm{id}_V$ is recovered by adding back the trace. Its image is a single orbit of the conjugation action, because $\mathrm{SU}(2)$ acts transitively on lines; by [rank-1 projectors as a coadjoint orbit](#lem:fai-projector-coadjoint-orbit) this orbit is closed and identifies $\mathbb{P}(V)$ with $G/T$. So $\sigma$ is a bijection from $\mathbb{P}(V)$ onto the orbit, and $\mathbb{P}(V)$ and the orbit determine each other. Transporting along the isomorphism of step (1) places the orbit in $A^{\vee}$ as well, which is the coadjoint picture.
 
-*(3) Observability.*
-Suppose there exists a non-zero morphism
-$f \colon \mathbf{1} \to \mathrm{Ad}(A)$.  Such a morphism would
-represent a $G$-invariant element in the adjoint representation.
-By the $\mathrm{SU}(2)$ emergence theorem
-([$\mathrm{SU}(2)$ emergence](#thm:su2-emergence)), the reconstructed
-gauge group is $G \cong \mathrm{SU}(2)$, and $\mathrm{Ad}(A)$ carries
-the irreducible adjoint representation $\mathfrak{su}(2)$
-(dimension $3$).  By Schur's lemma, the only intertwining morphism
-from the trivial representation $\mathbf{1}$ to an irreducible
-non-trivial representation is the zero morphism.  Therefore
-$f = 0$, contradicting the assumption.
+*(3) Observability.* A morphism $\mathbf{1} \to \mathrm{Ad}(A)$ is the same as a $G$-invariant vector in the adjoint representation. If $G$ acts irreducibly on $\mathrm{Ad}(A)$, as $\mathrm{SU}(2)$ does on its three-dimensional Lie algebra $\mathfrak{su}(2)$, then Schur's lemma says the only intertwiner from the trivial representation into a non-trivial irreducible one is zero, so $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$.
 
-Hence $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$: there is no
-non-trivial invariant section of the adjoint bundle.
-$\square$
+*What the argument assumes.* Step (3) needs the adjoint action to be irreducible, which holds when $G$ is all of $\mathrm{SU}(2)$. The [$\mathrm{SU}(2)$ emergence theorem](#thm:su2-emergence) gives only the containment $G \subseteq \mathrm{SU}(2)$, under its own hypotheses and conditional on rank-naturality, and a proper subgroup need not act irreducibly: the maximal torus fixes its own generator in $\mathfrak{su}(2)$. So the vanishing is proved under the additional hypothesis that $G$ equals $\mathrm{SU}(2)$, or more generally acts irreducibly on $\mathrm{Ad}(A)$. In Lean the embedding and the involution are fields of a structure, so the formalisation assumes rather than derives them. $\square$
