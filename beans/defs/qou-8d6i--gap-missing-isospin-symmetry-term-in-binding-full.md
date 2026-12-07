@@ -8,7 +8,7 @@ tags:
     - binding
     - symmetry-energy
 created_at: 2026-12-06T19:24:56Z
-updated_at: 2026-12-06T19:26:21Z
+updated_at: 2026-12-07T00:45:00Z
 parent: qou-2tzh
 ---
 
@@ -160,3 +160,7 @@ a_kin 8.0224 (sphere r0 = lambda_pi) vs 11.6732 (FCC r0 = 0.829 lambda_pi), exac
 
 ### 3k (2026-12-06 late): merge blockers for PR 12567
 Lean files restated division-free (strangler clean, no rebaseline); probes fixed for nonexact-compute and mpf json. Remaining precision-gate reds belong to other threads' probes. U(1) thread told no binding row carries a one-sided (1+o)^-2.
+
+### 3l (2026-12-07): G2 status correction and the sector-share test (owner card "A: test sector-share term")
+G2 is NOT open as stated in §2 item 3 and §8 lead 1: it was executed 2026-11-27/12-05 (IsospinCasimirTwist.lean, coefficient 2; IsospinTwistWrithe.lean, coefficient = writhe/N(N-1), zero on gamma-gamma words, chain ~1000x short; block multiplicity -2T^2/N; chirality follow-up §2, no slope left after the Pauli ladder). What stays open is G5 (nucleus word contains the twist?) and the trace-to-energy scale.
+Sector-share test (preregistered 989329518; docs/audits/2026-12-07-sector-share-symmetry-term.md; probe computations/probes/sector_share_symmetry/): Markov-share normalisation of the K-weighted sector trace keeps ln C(n,k), which is exactly the classical (N-Z)^2/A step with a_eff = alpha/2 = 1.872 MeV (nucleon labels) or alpha/6 (quark strands). Per-state normalisation (ruling 2026-12-05) removes it. At fixed alpha it removes 32 % of r0 SSE and beats all within-A shuffles, but is 0.954-correlated with the Pauli ladder (which alone removes 64 %) and worsens r1: same counting, double count. No change to the per-state ruling proposed. Open quantity remains one scale: ladder spacing / density (8.02 sphere vs 11.67 FCC, §3j). Branch claude/sector-share-symmetry-2026-12-07 (no PR yet; owner asked first).
