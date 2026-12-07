@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   authorNotes: [
-    { kind: "note", date: "2026-12-07", body: "Reclassified from proposition to a conditional remark (owner-approved): the claim that the Frobenius norm evaluates in $\\mathbb{Z}[q^{\\pm 1/2}]$ was false ($\\mathrm{Li}_2^q$ has coefficients $1/(m[m]_q)$ and the norm needs a square root), and the identity rests on pentagon ascension, which is not proved. Label prefix changed prop: to rem: because the remark builder enforces it; the former proof block is retired to fsh-guts and its conditional argument is condensed into the remark. The Lean declaration phi_q_tower_algebraic_stratification_of_regrouping is unchanged and does not carry the ground-ring sentence." },
+    { kind: "note", body: "The Frobenius norm does not evaluate in $\\mathbb{Z}[q^{\\pm 1/2}]$: $\\mathrm{Li}_2^q$ has coefficients $1/(m[m]_q)$ and the norm needs a square root. The identity is conditional on pentagon ascension, which is not proved. The Lean declaration phi_q_tower_algebraic_stratification_of_regrouping does not carry the ground-ring sentence." },
   ],
   label: "rem:phi-q-tower-algebraic-stratification",
   interprets: "conj:mass-endomorphism-tower",

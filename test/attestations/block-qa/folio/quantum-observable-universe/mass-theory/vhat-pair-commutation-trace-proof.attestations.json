@@ -187,6 +187,23 @@
         "reviewed_at": "2026-12-07T14:21:08.000Z",
         "reviewed_sha": "4e5cb19ce75d727e5a0fd468626f2f76fd5317b8",
         "evidence": "The 'tr_M(V̂_iV̂_j) = z²' step is gone; the proof now derives tr_M(V̂_iV̂_j) = V̂_iV̂_j from linearity and tr_M(1) = 1 and explains why it is not z². The unproved pentagon-ascension and operator-lift sections (beyond the lemma) moved to the .ts authorNotes; the proof keeps only the justified remark that for commuting u, v the pentagon reduces to Φ_q(uv) = 1. Matches Lean VhatPairCommutationTrace (mul_comm in a commutative ring)."
+      },
+      {
+        "field_hash": {
+          "md": "a53bca1d1053",
+          "ts": "fec0a12a4f37"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:47:31.000Z",
+        "reviewed_sha": "550d0e07796e6fab127bb5e06ebb48b61b075104",
+        "evidence": "Re-stamped after removing construction-history notes from the block's authorNotes; the mathematics and prose are unchanged, so the verdict stands. The pentagon-validity and operator-lift text is in neither the proof nor its notes (kept in the fsh-guts bin)."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -456,6 +473,23 @@
         "reviewed_at": "2026-12-07T14:21:08.000Z",
         "reviewed_sha": "4e5cb19ce75d727e5a0fd468626f2f76fd5317b8",
         "evidence": "The closing maxim and the operator-lift section it summarised are no longer in the proof; the proof ends on the concrete consequence for where the pentagon can apply."
+      },
+      {
+        "field_hash": {
+          "md": "a53bca1d1053",
+          "ts": "fec0a12a4f37"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:47:31.000Z",
+        "reviewed_sha": "550d0e07796e6fab127bb5e06ebb48b61b075104",
+        "evidence": "Re-stamped after removing construction-history notes from the block's authorNotes; the mathematics and prose are unchanged, so the verdict stands. The pentagon-validity and operator-lift text is in neither the proof nor its notes (kept in the fsh-guts bin)."
       }
     ],
     "trap-meta-commentary": [

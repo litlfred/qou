@@ -2,7 +2,6 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "note", date: "2026-12-07", body: "Statement trimmed (owner-approved): the independence and dimension-count paragraph moved to rem:cyclotomic-orbit-sum-all-depths-dimension. The Lean orbit_sum_all_depths still has a sorry." },
     {
       kind: "caveat",
       date: "2026-11-29",
@@ -10,7 +9,7 @@ export default proposition({
         "The Lean declaration `orbit_sum_all_depths` states the orbit-sum identity for the Glaisher–Clausen series " +
         "$\\mathrm{Cl}_n(\\theta) = \\sum_{m \\ge 1} \\cos(m\\theta)/m^n$ (odd $n$) or $\\sum_{m \\ge 1} \\sin(m\\theta)/m^n$ (even $n$) " +
         "with $\\zeta(n) = \\sum_{m \\ge 1} m^{-n}$, over $\\mathbb{R}$; its proof is deferred (`sorry`, cited to Lewin), " +
-        "so the identity is stated in Lean but not proved there. It replaces a reflexivity `def` that asserted nothing.",
+        "so the identity is stated in Lean but not proved there.",
     },
   ],
   label: "prop:cyclotomic-orbit-sum-all-depths",
