@@ -71,6 +71,8 @@ details { margin-top: 12px; }
         <option value="slit">Double slit</option>
         <option value="k4">Tetrahedron (complete graph on 4 sites)</option>
         <option value="bring">Bring map graph (30 sites, 4 neighbours each)</option>
+        <option value="aether">Aether: fusion graph of V₁ (forced shunt)</option>
+        <option value="aether2">Aether: fusion graph of V₂ (forced shunt)</option>
       </select></label>
     <label>Model
       <select id="model">
@@ -83,11 +85,21 @@ details { margin-top: 12px; }
       <select id="rule">
         <option value="pressure">Pressure step (reading)</option>
         <option value="reemission">Neighbour re-emission (reading)</option>
+        <option value="fieldsum">Relax to the field-sum pressure, ν_q = ℏ_q/2 (reading)</option>
       </select></label>
     <button id="stepBtn">Step</button>
     <button id="runBtn" class="primary">Run</button>
     <button id="resetBtn">Reset</button>
     <button id="kronBtn" title="Eliminate the last site by the star-mesh rule">Kron step</button>
+  </div>
+  <div class="controls" id="aetherControls" data-qou-chrome style="display:none">
+    <label title="Replace the levels past the cut by their Kron reduction, one shunt ħ_q on the last level (V₁ only)"><span>Tail past the cut</span>
+      <select id="tail"><option value="1">Kron-reduced (shunt ħ_q)</option><option value="0">Hard wall</option></select></label>
+    <button id="emptyBtn" title="Amplitude := quantum dimensions [n+1]">Empty aether</button>
+    <button id="solveBtn" title="Amplitude := the field-sum pressure P = (L + m²)⁻¹ J of the particles">Solve pressure from the particles</button>
+    <button id="clearBtn">Remove particles</button>
+    <label>Observer keeps <input id="keep" type="number" min="1" value="6" style="width:64px"></label>
+    <span class="note" style="margin:0">Click a level to add a particle (charge +1); shift-click for −1.</span>
   </div>
 
   <div class="layout">
@@ -112,6 +124,14 @@ details { margin-top: 12px; }
         <dt>Energy check</dt><dd id="energy"></dd>
         <dt>Sites</dt><dd id="sites"></dd>
       </dl>
+      <dl id="aeth" style="display:none">
+        <dt>Shunt m²</dt><dd id="aM2"></dd>
+        <dt>ℏ_q, ν_q</dt><dd id="aNu"></dd>
+        <dt>Particles</dt><dd id="aJ"></dd>
+        <dt>Pressure from the particles</dt><dd id="aP"></dd>
+        <dt>Sources the amplitude needs</dt><dd id="aImp"></dd>
+        <dt>Observer</dt><dd id="aObs"></dd>
+      </dl>
       <dl id="elec" style="display:none">
         <dt>Current</dt><dd id="pair"></dd>
         <dt>Resistance</dt><dd id="res"></dd>
@@ -125,6 +145,13 @@ details { margin-top: 12px; }
         <p><b>Electrical model</b> (defined in the paper, over any commutative ring): each edge weight is a conductance. A unit current enters at one site and leaves at another; the potential is the grounded Green function, the current on an edge is conductance times potential drop, and the effective resistance is G(x,x) + G(y,y) − 2G(x,y). Foster's theorem: the conductance-weighted sum of edge resistances is 2(sites − 1). On Bring's graph every edge has resistance 29/60. Click a site to move the exit; shift-click to move the entry.</p>
         <p><b>Kron step</b> (defined): eliminate the last site and join its neighbours by the star-mesh rule. The paper proves effective resistances between the remaining sites do not change.</p>
         <p>The energy check compares the Dirichlet energy with twice the pressure-weighted sum; the paper proves they are equal.</p>
+      </div>
+      <div class="note" id="aetherNote" style="display:none">
+        <p><b>Aether network</b> (proved, <code>prop:aether-shunt-forced</code>): the sites are the simple objects V₀, V₁, V₂, … and a site joins the objects in its fusion with the generator X. The shunt that makes empty aether (the quantum dimensions [n+1]) source-free in the bulk is forced: m² = dim_q X − dim X. For X = V₁ that is [2] − 2 = (q − 1)²/q, and then V₀ is the only source. For X = V₂ it is [3] − 3, and the walls n &lt; 2 carry sources (open PR #13152). At q = 1 the shunt is 0.</p>
+        <p><b>Pressure from the configuration</b> (open PR #12980): the particles are signed sources J. The pressure field is the solution P of (L + m²) P = J, so it is computed from where the particles are, not set by a coefficient. Its Madelung pressure is J/P − m²: off the particles it is −m². “Solve” sets the amplitude to P. On V₁ with the tail and one particle on V₀ the exact answer is P_n = q⁻ⁿ/(q − 1) at every cut.</p>
+        <p><b>Kron limit and observers</b> (proved, PR #13145 and #12980 (e)): an observer who keeps only the first levels Kron-reduces the rest, with effective charges. They see exactly the same pressure on what they keep. On V₁ the whole tail past the cut Kron-reduces to one shunt ħ_q = 1 − 1/q on the last level; with it every cut gives the same vacuum value 1/(q − 1). With a hard wall it does not. The tail is fitted to the decaying root q⁻ⁿ, so empty aether, which grows like qⁿ, shows a source at the cut.</p>
+        <p><span class="tag">reading</span> The relaxation step a → a + ν_q (J − (L + m²) a) is not in the paper. Its fixed point is P, and at each site it moves the amplitude by its pressure in excess of the configuration's own. ν_q = ħ_q/2 is the chart with c_q = 1 (owner's choice on PR #13091). Over Z/N nothing converges; the orbit is periodic and P is a fixed point.</p>
+        <p><b>Not captured here</b> (commutativity audit, 2026-12-07): every conductance is a commuting scalar, so this is the abelian shadow of the Kron limit. The braiding Ř is not used, as in the coend in Lean. One tower index orders the levels, which puts events that may be spacelike in a sequence. Particles enter linearly, through their charges.</p>
       </div>
       <details><summary>Table view</summary><div id="table"></div></details>
     </div>
@@ -175,7 +202,11 @@ const SCENES = {
   slit: { kind: "slit", params: { cols: 31, rows: 21, wall_row: 6, openings: [[11, 13], [18, 20]] } },
   k4: { kind: "complete", params: { n: 4 }, pair: [0, 1] },
   bring: { kind: "bring", params: {}, pair: [0, 6] },
+  aether: { kind: "aether", params: { k: 1, levels: 24, tail: true }, pair: [0, 1] },
+  aether2: { kind: "aether", params: { k: 2, levels: 24, tail: false }, pair: [0, 1] },
 };
+const isAether = () => SCENES[$("scene").value].kind === "aether";
+let J = [];
 let src = 0, snk = 1, elecCache = null;
 let mod, eng, running = false, hits = null, layout = null, nbrs = [];
 
@@ -201,6 +232,10 @@ function positions(scene, n) {
       const k = Math.floor(i / 6), j = i % 6, R = 40 + k * 50, t = 2 * Math.PI * j / 6 + k * 0.35;
       pts.push([cx + R * Math.cos(t), cy + R * Math.sin(t)]);
     }
+  } else if (SCENES[scene].kind === "aether") {
+    // levels left to right, zigzag so that skip-two edges show: a drawing choice
+    const dx = (W - 80) / Math.max(1, n - 1);
+    for (let i = 0; i < n; i++) pts.push([40 + i * dx, H / 2 + (i % 2 ? 60 : -60)]);
   } else if (scene === "ribbon") {
     const dx = (W - 80) / (n - 1);
     for (let i = 0; i < n; i++) pts.push([40 + i * dx, H / 2 + (i % 2 ? 70 : -70)]);
@@ -215,6 +250,7 @@ function positions(scene, n) {
 function build() {
   const scene = $("scene").value, N = +$("mod").value;
   const s = SCENES[scene];
+  if (s.kind === "aether" && s.params.k === 1) s.params.tail = $("tail").value === "1";
   eng = new mod.MeshEngine(N, s.kind, JSON.stringify(s.params));
   const n = eng.len();
   layout = positions(scene, n);
@@ -226,6 +262,10 @@ function build() {
   eng.set_amplitude(a.map(BigInt));
   eng.set_rule($("rule").value);
   applyQ();
+  J = new Array(n).fill(0);
+  if (s.kind === "aether") { J[0] = 1; J[8] = -1; eng.set_sources(BigInt64Array.from(J, BigInt)); eng.set_empty_aether(); }
+  $("aetherControls").style.display = s.kind === "aether" ? "" : "none";
+  $("tail").disabled = !(s.kind === "aether" && s.params.k === 1);
   [src, snk] = s.pair || [0, Math.min(n - 1, Math.floor(n / 2))];
   if (scene === "grid") { src = 0; snk = s.params.cols - 1; }
   elecCache = null;
@@ -269,6 +309,11 @@ function draw() {
     g.fillStyle = d === 0 ? cssVar("--surface-0") : seqColor(half ? d / half : 1);
     g.fill();
     if (!kirch && Number(pr[i]) < 0 && nbrs[i].length) { g.lineWidth = 2; g.strokeStyle = cssVar("--ring"); g.stroke(); }
+    if (isAether() && J[i]) {
+      g.fillStyle = cssVar("--ink"); g.font = "600 13px system-ui";
+      g.fillText(J[i] > 0 ? `+${J[i]}` : `${J[i]}`, x - 8, y + (i % 2 ? r + 15 : -r - 6));
+    }
+    if (isAether() && !kirch) { g.fillStyle = cssVar("--ink-2"); g.font = "11px system-ui"; g.fillText(`V${i}`, x - 7, y + (i % 2 ? -r - 5 : r + 13)); }
     if (kirch && (i === src || i === snk)) {
       g.lineWidth = 3; g.strokeStyle = cssVar("--accent"); g.stroke();
       g.fillStyle = cssVar("--ink"); g.font = "600 13px system-ui";
@@ -288,6 +333,7 @@ function draw() {
     $("foster").textContent = E.foster.length ? (E.foster[0] === E.foster[1] ? `equal (${E.foster[0]} mod ${N})` : `differ: ${E.foster[0]} vs ${E.foster[1]}`) : "not computed (no unit pivot)";
   }
   if (hits) drawScreen(a);
+  drawAether(N);
   $("steps").textContent = eng.steps();
   const e = eng.energy_check();
   $("energy").textContent = e[0] === e[1] ? `equal (${e[0]} mod ${N})` : `differ: ${e[0]} vs ${e[1]}`;
@@ -295,6 +341,35 @@ function draw() {
   const o = eng.q_order();
   $("qorder").textContent = o ? `${o} (cycle of z → qz)` : "q not a unit";
   fillTable(a, pr);
+}
+function drawAether(N) {
+  const on = isAether();
+  $("aeth").style.display = on ? "" : "none";
+  $("aetherNote").style.display = on ? "" : "none";
+  if (!on) return;
+  const info = JSON.parse(eng.aether_info_json());
+  const r = (v) => (v == null ? "undefined here" : `${v} mod ${N}`);
+  $("aM2").textContent = info.m2 == null ? "q is not a unit" : `[${info.k + 1}] − ${info.k + 1} = ${info.m2} mod ${N}`;
+  $("aNu").textContent = `${r(info.hbar)}; ν_q = ħ_q/2 = ${r(info.nu)}`;
+  const parts = J.map((c, i) => (c ? `${c > 0 ? "+" : ""}${c} at V${i}` : "")).filter(Boolean);
+  $("aJ").textContent = parts.length ? parts.join(", ") : "none";
+  const ex = JSON.parse(eng.field_sum_exact_json());
+  const P = Array.from(eng.field_sum());
+  if (ex.error) $("aP").textContent = ex.error;
+  else {
+    const off = J.findIndex((c, i) => !c && i < J.length - 1 && i > 0);
+    $("aP").textContent = `over the rationals at q = ${$("q").value}: P(V0) = ${ex.P[0]}, Q(V0) = ${ex.Q[0] ?? "undefined"}`
+      + (off > 0 ? `; off the particles Q = ${ex.Q[off] ?? "undefined"} (= −m²)` : "")
+      + (P.length ? `; mod ${N}: P(V0) = ${P[0]}` : `; mod ${N}: no unit-pivot inverse`);
+  }
+  const half = Math.floor(N / 2), sgn = (v) => (v > half ? v - N : v);
+  const imp = Array.from(eng.implied_sources());
+  const nz = imp.map((v, i) => (v ? `V${i}: ${sgn(v)}` : "")).filter(Boolean);
+  $("aImp").textContent = nz.length ? (nz.length > 6 ? `${nz.slice(0, 6).join(", ")}, … (${nz.length} sites)` : nz.join(", ")) : "none: the amplitude is source-free";
+  const keep = Math.max(1, Math.min(eng.len(), +$("keep").value || 1));
+  const o = JSON.parse(eng.observer_json(keep));
+  $("aObs").textContent = o.error ? o.error
+    : `keeps V0…V${keep - 1}; Kron-reduced pressure ${o.agree ? "equals" : "differs from"} the full one there (shunt on its last level ${o.shunt[o.shunt.length - 1]} mod ${N})`;
 }
 function drawScreen(a) {
   const p = SCENES.slit.params, row = (p.rows - 1) * p.cols;
@@ -353,6 +428,8 @@ async function init() {
   if (qs.get("q")) $("q").value = qs.get("q");
   if (qs.get("model")) $("model").value = qs.get("model");
   if (qs.get("rule")) $("rule").value = qs.get("rule");
+  if (qs.get("tail")) $("tail").value = qs.get("tail") === "false" || qs.get("tail") === "0" ? "0" : "1";
+  if (qs.get("keep")) $("keep").value = qs.get("keep");
   if (qs.get("theme")) document.documentElement.dataset.theme = qs.get("theme");
   paintRamp();
   for (const id of ["scene", "mod"]) $(id).onchange = build;
@@ -367,9 +444,21 @@ async function init() {
     if (eng.len() - 1 === src || eng.len() - 1 === snk) { $("qwarn").textContent = "The last site carries the current; move the entry or exit first."; return; }
     if (!eng.kron_step()) { $("qwarn").textContent = "The last site's degree is not a unit in this ring, so it cannot be eliminated."; return; }
     $("qwarn").textContent = "";
-    nbrs = JSON.parse(eng.neighbours_json()); elecCache = null; hits = null; $("screenWrap").style.display = "none"; draw();
+    nbrs = JSON.parse(eng.neighbours_json()); elecCache = null; hits = null; $("screenWrap").style.display = "none";
+    if (isAether()) { const h = Math.floor(eng.modulus() / 2); J = Array.from(eng.sources(), (v) => (v > h ? v - eng.modulus() : v)); }
+    draw();
   };
   $("cv").addEventListener("click", (ev) => {
+    if (isAether() && $("model").value !== "kirchhoff") {
+      const cv = $("cv"), b = cv.getBoundingClientRect();
+      const x = (ev.clientX - b.left) * cv.width / b.width, y = (ev.clientY - b.top) * cv.height / b.height;
+      let best = -1, bd = 600;
+      layout.slice(0, eng.len()).forEach(([px, py], i) => { const d = (px - x) ** 2 + (py - y) ** 2; if (d < bd) { bd = d; best = i; } });
+      if (best < 0) return;
+      J[best] += ev.shiftKey ? -1 : 1;
+      eng.set_sources(BigInt64Array.from(J, BigInt)); draw();
+      return;
+    }
     if ($("model").value !== "kirchhoff") return;
     const cv = $("cv"), b = cv.getBoundingClientRect();
     const x = (ev.clientX - b.left) * cv.width / b.width, y = (ev.clientY - b.top) * cv.height / b.height;
@@ -380,6 +469,11 @@ async function init() {
     elecCache = null; draw();
   });
   $("cv").addEventListener("pointerleave", () => ($("tip").style.display = "none"));
+  $("tail").onchange = build;
+  $("emptyBtn").onclick = () => { if (!eng.set_empty_aether()) $("qwarn").textContent = "q is not a unit in this ring."; draw(); };
+  $("solveBtn").onclick = () => { if (!eng.set_field_sum()) $("qwarn").textContent = "L + m² has no unit-pivot inverse in this ring; try another N or q."; draw(); };
+  $("clearBtn").onclick = () => { J = J.map(() => 0); eng.set_sources(BigInt64Array.from(J, BigInt)); draw(); };
+  $("keep").onchange = draw;
   $("cycle").onclick = () => {
     const c = eng.cycle(20000);
     $("cycle").textContent = c.length ? `repeats: after ${c[0]} steps, period ${c[1]}` : "no repeat within 20000 steps";
@@ -392,6 +486,14 @@ async function init() {
     if (qs.get("src") && Number.isInteger(sv) && sv >= 0 && sv < n) src = sv;
     if (qs.get("snk") && Number.isInteger(kv) && kv >= 0 && kv < n && kv !== src) snk = kv;
     elecCache = null; draw();
+  }
+  if (isAether() && qs.get("particles")) {
+    // "0:1,8:-1" places charge +1 at V0 and -1 at V8
+    J = J.map(() => 0);
+    for (const t of qs.get("particles").split(",")) { const [i, c] = t.split(":").map(Number); if (Number.isInteger(i) && i >= 0 && i < J.length) J[i] = c || 0; }
+    eng.set_sources(BigInt64Array.from(J, BigInt));
+    if (qs.get("solve") === "true" || qs.get("solve") === "1") eng.set_field_sum();
+    draw();
   }
   if (qs.get("steps")) { eng.step(+qs.get("steps")); draw(); }
   bInit();
@@ -409,9 +511,14 @@ async function init() {
       getData: () => ({ engine: mod.qou_mesh_version(), modulus: eng.modulus(), size: eng.len(),
         qOrder: eng.q_order(), steps: Number(eng.steps()), edges: JSON.parse(eng.edges_json()),
         amplitude: Array.from(eng.amplitude(), Number), pressure: Array.from(eng.pressure(), (v) => (v < 0n ? null : Number(v))),
+        ...(isAether() ? { aether: JSON.parse(eng.aether_info_json()), sources: J.slice(), shunt: Array.from(eng.shunt(), Number),
+          fieldSum: Array.from(eng.field_sum(), Number), fieldSumExact: JSON.parse(eng.field_sum_exact_json()),
+          observer: JSON.parse(eng.observer_json(Math.max(1, Math.min(eng.len(), +$("keep").value || 1)))) } : {}),
         ...($("model").value === "kirchhoff" ? { src, snk, resistance: JSON.parse(eng.resistance_json(src, snk)) } : {}) }),
       getParams: () => ({ scene: $("scene").value, model: $("model").value, mod: +$("mod").value,
         q: +$("q").value, rule: $("rule").value, steps: Number(eng.steps()), kron: kronDone,
+        ...(isAether() ? { tail: $("tail").value === "1", keep: +$("keep").value,
+          particles: J.map((c, i) => (c ? `${i}:${c}` : "")).filter(Boolean).join(",") } : {}),
         ...($("model").value === "kirchhoff" ? { src, snk } : {}) }),
     });
     QouSim.ready();

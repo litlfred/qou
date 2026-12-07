@@ -6,7 +6,8 @@ export type MeshKind =
   | { kind: "ribbon"; tetrahedra: number }
   | { kind: "complete"; n: number }
   | { kind: "bring" }
-  | { kind: "slit"; cols: number; rows: number; wall_row: number; openings: number[] };
+  | { kind: "slit"; cols: number; rows: number; wall_row: number; openings: number[] }
+  | { kind: "aether"; k?: number; levels?: number; tail?: boolean };
 
 export type MeshSpec = MeshKind & { modulus: number; weight?: number };
 
@@ -39,7 +40,7 @@ export class Mesh {
   edges(): [number, number, number][];
   setQ(q: number | bigint): boolean;
   qOrder(): number;
-  setRule(rule: "pressure" | "reemission"): this;
+  setRule(rule: "pressure" | "reemission" | "fieldsum"): this;
   setAmplitude(a: (number | bigint)[]): this;
   amplitude(): number[];
   pressure(): (number | null)[];
@@ -51,6 +52,18 @@ export class Mesh {
   resistance(x: number, y: number): Resistance;
   foster(): { sum: number; expected: number } | null;
   kronStep(): boolean;
+  shunt(): number[];
+  setSources(j: (number | bigint)[]): this;
+  sources(): number[];
+  impliedSources(): number[];
+  setEmptyAether(): boolean;
+  fieldSum(): number[] | null;
+  setFieldSum(): boolean;
+  fieldSumExact(): { P: string[]; Q: (string | null)[] } | { error: string };
+  observer(keep: number):
+    | { reduced: number[]; full: number[]; agree: boolean; shunt: number[]; charges: number[] }
+    | { error: string };
+  aetherInfo(): { m2?: number | null; hbar?: number | null; nu?: number | null; k?: number; levels?: number; tail?: boolean };
   free(): void;
 }
 
