@@ -452,6 +452,23 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "e4b70b757d29",
+          "ts": "664920961b5f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:28:14.000Z",
+        "reviewed_sha": "9874c83c19ba49a0f7e8913cff02e2455fdd6acd",
+        "evidence": "Re-read; the gap stands and needs new mathematics or a statement change. The proof's own sketch paragraph says it identifies u*_lambda = C_lambda S_lambda rather than the stated weight w_lambda/d_lambda - 1/[k]_q!, never accounts for the resolvent factor rho_lambda(s_*), and leaves the (2,1) volume/surface/Coulomb decomposition open (the proof shows trace-factoring functionals cannot supply it). It also rests on prop:mass-coefficient-shadow-price, which itself fails (factorisation asserted). Only the minimality of the subtrahend is proved. The statement quotes an AME2020 binding value; a result supported by comparison with data is not proved. Recommend demoting to a conjecture (owner card)."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1659,7 +1676,7 @@
           "in_degree": 0,
           "cone_size": 62,
           "depth": 20,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 2,
           "edge_span_mean": 2,
           "worst_target": ""
@@ -2188,6 +2205,23 @@
         "reviewed_at": "2026-08-15T10:31:00.713Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "superlative density acceptable (0)"
+      },
+      {
+        "field_hash": {
+          "md": "e4b70b757d29",
+          "ts": "664920961b5f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:28:14.000Z",
+        "reviewed_sha": "9874c83c19ba49a0f7e8913cff02e2455fdd6acd",
+        "evidence": "The flagged items are gone from the proof: no witness filename, no 'zero fitted parameters' closing claim, no 'every isotope' claim. Remaining evaluative phrasing ('the more useful half', 'The objection holds as a theorem', 'The boundary is real', bold 'four') replaced by neutral statements."
       }
     ],
     "trap-nonspeakable": [

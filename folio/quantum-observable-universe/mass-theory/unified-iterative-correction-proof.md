@@ -25,7 +25,7 @@ three coefficients.  The landing in $M_{n!}$ is additionally conditional on
 the RSK identity $\sum_\lambda (f^\lambda)^2 = n!$, carried as a named
 hypothesis and discharged by nothing here.
 
-The objection holds as a **theorem**.  The naive form — "three
+The obstruction can be made precise.  The naive form — "three
 independent coefficients cannot come from one scalar" — is false, since
 one real encodes three set-theoretically.  Under **linearity**, which
 holds for the Markov trace, it is true: that trace
@@ -36,9 +36,8 @@ any three such are linearly dependent, with an explicit witness.
 
 This does not make the clause false; it rules out the route the clause
 names, whenever that route is linear, factors through the Markov trace,
-and is localised at $(2,1)$.  It also says where the room is, which is
-the more useful half: $f^{(2,1)} = 2$, so the block is $M_2(\mathbb{R})$
-— **four** real dimensions, of which the trace reads one.  The
+and is localised at $(2,1)$.  It also says where the room is: $f^{(2,1)} = 2$, so the block is $M_2(\mathbb{R})$
+— four real dimensions, of which the trace reads one.  The
 information wanted is present in the block and destroyed by tracing it,
 and this is also a theorem: whenever a block
 has dimension at least $2$ there are **distinct** decompositions on
@@ -47,8 +46,7 @@ the Markov trace included, takes the same value on both.  Instantiating
 that at $(2,1)$ needs $f^{(2,1)} = 2$; that value is established
 (via the Frame–Robinson–Thrall hook-length formula), so the instance at
 $(2,1)$ holds unconditionally.  The general theorems keep the bound as a hypothesis
-because they are about any block of dimension $\geq 2$.  The boundary
-is real: $f^{(1,1)} = 1$, so at the charge shape the block *is* its
+because they are about any block of dimension $\geq 2$.  The bound on the block dimension is needed: $f^{(1,1)} = 1$, so at the charge shape the block *is* its
 trace and none of this applies.  A derivation reading the block rather than its
 trace is not blocked by any of this, and such a derivation is
 available: there exist three linearly independent block-reading functionals at
