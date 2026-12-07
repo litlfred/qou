@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof of tau M asymptotic rep theory",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-tau-M-asymptotic-rep-theory"
+    "papers/quantum-observable-universe/blocks/conj-tau-M-asymptotic-rep-theory"
   ],
   "text": "tau-M-asymptotic-rep-theory-proof.md",
   "provenance": "authored"

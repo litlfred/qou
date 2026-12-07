@@ -59,7 +59,6 @@ export default chapter({
             "descent-physical-two",
             "descent-physical-three",
             "mass-identity-C",
-            "mass-identity-C-proof",
           ],
         }),
         section({
@@ -68,7 +67,6 @@ export default chapter({
           blocks: [
             "topological-mass-upper-bound",
             "quantum-dilogarithm",
-            "quantum-dilogarithm-proof",
             "topological-mass",
             "topological-mass-conjecture",
             "topological-mass-conjecture-proof",
@@ -225,7 +223,6 @@ export default chapter({
         "categorical-chain-convergence-mechanisms",
         "categorical-chain-convergence-mechanisms-neutron-truncation",
         "categorical-chain-convergence-mechanisms-table-data",
-        "tau-M-asymptotic-rep-theory-proof",
         "tau-M-asymptotic-rep-theory-scope",
         "tau-M-asymptotic-rep-theory-interpretation",
       ],
@@ -237,7 +234,6 @@ export default chapter({
       blocks: [
         "qbeta-per-block-delta-tau-intro",
         "qbeta-per-block-chi-closed-forms",
-        "qbeta-per-block-chi-closed-forms-proof",
         "qbeta-per-block-chi-closed-forms-extensions",
         "qbeta-delta-tau-canonical-conditional-q2-minus-1-factor",
         "qbeta-delta-tau-canonical-conditional-q2-minus-1-factor-proof",

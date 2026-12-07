@@ -5,7 +5,7 @@ export default remark({
   title:
     "Primitive Markov-trace axioms (M1–M4 from Jones 1985 and Wenzl 1988)",
   interprets: "prop:markov-trace-frobenius-selection",
-  uses: ["prop:categorical-chain-convergence-mechanisms"],
+  uses: ["rem:categorical-chain-convergence-mechanisms"],
   cites: ["jones1985", "wenzl1988"],
   tags: [
     "lean-infrastructure",

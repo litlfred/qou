@@ -1,7 +1,7 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:tau-M-asymptotic-rep-theory",
+export default conjecture({
+  label: "conj:tau-M-asymptotic-rep-theory",
   lean: {
     ref: "qou:QOU.BraidKnot.tau_M_asymptotic_rep_theory",
     validation: "not_checked",
@@ -41,6 +41,7 @@ export default proposition({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Reclassified from proposition to conjecture (owner approved, group B pass 2): the N=1 envelope and the N=2 factor are asserted, not computed. The former proof block prf:tau-M-asymptotic-rep-theory is retired to fsh-guts; the parts it did prove (baseline at q = 1, one-dimensional triviality, evenness in hbar_q of the factorised form, the reading c_2 = -1) are kept as the Evidence paragraph." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration tau_M_asymptotic_rep_theory proves $c_0 = 0$, $c_1 = b_\\lambda$ and the vanishing of the first Jucys–Murphy power sum, each from fields of the hypothesis classes; the factorisation of $\\mathrm{tr}_M^{V_\\lambda}(\\beta)$ into the trace, the cosine factor and the ladder product is not formalised." },
     {
       kind: "note",

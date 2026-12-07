@@ -1,19 +1,20 @@
-import { corollary } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default corollary({
-  label: "cor:mass-identity-C",
+export default definition({
+  label: "def:mass-identity-C",
   lean: { ref: "qou:QOU.Torsion.MassIdentityC", validation: "not_checked" },
   title: "Archimedean realisation: nonabelian multiplicative integration",
-  proofs: ["prf:mass-identity-C"],
   tags: ["archimedean", "mass", "multiplicative-integral", "yekutieli"],
   uses: [
     "ex:c-quantum-observable-universe",
     "def:mass-identity",
+    "def:quantum-flatness",
   ],
   cites: [
     "yekutieli2015",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Reclassified from corollary to definition (owner approved, group B pass 2): the realisation of the categorical mass as a multiplicative integral is posited, not derived from def:mass-identity. The formula moved here from the former proof block prf:mass-identity-C (retired to fsh-guts); the Stokes reduction is stated conditionally on the Kapranov-Yekutieli hypotheses." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration MassIdentityC is a structure recording archimedean mass data, a CR-compatible cycle and a non-negative integrand as fields; the identification of the categorical mass with Yekutieli's nonabelian multiplicative integral is not formalised." },
     {
       kind: "status",

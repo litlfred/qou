@@ -10,7 +10,7 @@ export default proposition({
     ref: "qou:QOU.MassEndomorphism.PhiQConvergence.quantumDilog_multipliable",
     validation: "not_checked",
   },
-  uses: ["cor:quantum-dilogarithm"],
+  uses: ["conj:quantum-dilogarithm"],
   cites: ["habiro2004cyclotomic"],
   tags: [
     "brane-tower",

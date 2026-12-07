@@ -14,7 +14,7 @@ export default conjecture({
     "rem:photon-channel-wedderburn-chain",
     "def:quantum-bloch-group",
     "rem:mass-endomorphism-jet-tower",
-    "cor:quantum-dilogarithm",
+    "conj:quantum-dilogarithm",
   ],
   computation: {
     engine: "mpmath",

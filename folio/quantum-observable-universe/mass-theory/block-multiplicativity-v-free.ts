@@ -10,7 +10,7 @@ export default proposition({
   },
   uses: [
     // broken-ref removed (Phase 7): def:ew-interface-knot
-    "prop:atomic-mass-gb-nf",
+    "def:atomic-mass-gb-nf",
     "thm:jones-markov-trace",
   ],
   computation: {

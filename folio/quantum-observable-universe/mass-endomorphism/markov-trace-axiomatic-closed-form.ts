@@ -40,7 +40,7 @@ import { proposition } from "../../schema/builders";
  * 2026-08-23 were convention-C values under a convention-D declaration.
  *
  * This proposition supplies the categorical-mass anchor for
- * `prop:atomic-mass-gb-nf` independent of any seminormal/Hoefsmit
+ * `def:atomic-mass-gb-nf` independent of any seminormal/Hoefsmit
  * representation construction, so it cannot fail on σ_2 IndexError-
  * type representation-coding bugs.
  */

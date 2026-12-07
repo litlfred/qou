@@ -31,7 +31,7 @@ The only consistent reconciliation requires global topological
 neutrality at saturation: at $n \in \mathfrak{M}$, the ribbon
 action on $\Phi_n$ evaluates globally to zero (in the centre-of-the-braid-group sense), not locally trivialised by some spectator structure.
 This forms precisely the
-[categorical neutrality of saturated shells](#prop:categorical-neutrality-saturated-shells)
+[categorical neutrality of saturated shells](#conj:categorical-neutrality-saturated-shells)
 statement. It provides the structural reason a non-trivial action
 cannot coexist with finite mass at saturated $n$.
 

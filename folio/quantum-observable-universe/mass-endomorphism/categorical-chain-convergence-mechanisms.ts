@@ -1,15 +1,18 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:categorical-chain-convergence-mechanisms",
+export default remark({
+  label: "rem:categorical-chain-convergence-mechanisms",
+  interprets: "prop:q-beta-categorical-precision-ladder",
   lean: {
     ref: "qou:QOU.BraidKnot.categorical_chain_convergence_mechanisms",
     validation: "not_checked",
   },
   title:
-    "Convergence of $\\mathfrak{Q}_\\beta^{\\text{cat}}$'s infinite product: per-knot c(K) brane-tower bound + inter-knot linking-number locality (Habiro-ring interpretation)",
+    "Convergence of $\\mathfrak{Q}_\\beta^{\\text{cat}}$'s infinite product: per-knot c(K) brane-tower bound + inter-knot locality for split pairs (Habiro-ring interpretation)",
   uses: [
     "prop:q-beta-categorical-precision-ladder",
+    "conj:archimedean-remainder-exponential-decay",
+    "prop:markov-trace-recursive-reducer",
   ],
   cites: [
     "habiro2002",
@@ -26,6 +29,7 @@ export default proposition({
     "1ppb-roadmap",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Reclassified from proposition to remark (owner approved, group B pass 2): Mechanism 1 rests on conj:archimedean-remainder-exponential-decay (now in uses[]), and Mechanism 2 claimed that linking number zero makes the trace factorise, which is false (Whitehead link). Mechanism 2 now states factorisation for split pairs, which follows from the split form of the recursive reducer, and the cross-coupling product runs over non-split pairs. The status note below that calls the mechanisms verified predates this." },
     {
       kind: "note",
       date: "2026-11-21",

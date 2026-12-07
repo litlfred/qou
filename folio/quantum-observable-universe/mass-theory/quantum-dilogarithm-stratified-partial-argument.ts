@@ -21,7 +21,7 @@ export default remark({
   ],
   uses: [
     "conj:quantum-dilogarithm-stratified",
-    "cor:quantum-dilogarithm",
+    "conj:quantum-dilogarithm",
     "prop:categorical-mass-markov",
   ],
   tags: [

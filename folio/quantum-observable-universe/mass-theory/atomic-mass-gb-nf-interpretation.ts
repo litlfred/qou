@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:atomic-mass-gb-nf",
+  interprets: "def:atomic-mass-gb-nf",
   label: "rem:atomic-mass-gb-nf-interpretation",
   title: "Three equivalent forms, the density factor $\\rho_K$, and Class-A discipline status",
   tags: [
@@ -12,7 +12,7 @@ export default remark({
     "three-calibration-discipline",
   ],
   uses: [
-    "prop:atomic-mass-gb-nf",
+    "def:atomic-mass-gb-nf",
     "prop:categorical-mass-markov",
     "prop:rho-k-graded-expansion",
     "prop:alpha-shift-torus-knot",

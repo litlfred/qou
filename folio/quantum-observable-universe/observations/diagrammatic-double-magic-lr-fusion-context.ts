@@ -5,7 +5,7 @@ export default remark({
   label: "rem:diagrammatic-double-magic-lr-fusion-context",
   title: "LR-fusion rigidity: setup, mechanism, examples, and predictions",
   uses: [
-    "prop:categorical-neutrality-saturated-shells",
+    "conj:categorical-neutrality-saturated-shells",
   ],
   tags: ["double-magic", "LR-fusion", "rigidity", "binding-energy"],
   authorNotes: [

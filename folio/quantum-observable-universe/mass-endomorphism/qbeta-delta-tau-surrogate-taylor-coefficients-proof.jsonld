@@ -15,7 +15,7 @@
   "title": "Proof of the Taylor coefficients of the surrogate $\\Delta\\mathrm{tr}_M$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-qbeta-delta-tau-surrogate-taylor-coefficients",
-    "papers/quantum-observable-universe/blocks/prop-qbeta-per-block-chi-closed-forms"
+    "papers/quantum-observable-universe/blocks/conj-qbeta-per-block-chi-closed-forms"
   ],
   "text": "qbeta-delta-tau-surrogate-taylor-coefficients-proof.md",
   "provenance": "authored"

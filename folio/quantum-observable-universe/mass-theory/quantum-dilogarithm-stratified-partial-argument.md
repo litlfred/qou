@@ -46,7 +46,7 @@ non-degenerate on each stratum separately — each stratum is **self**-dual,
 and there is no Poincaré-type pairing across distinct strata.
 
 *Step 2 (existence of $\phi_q^{(k)}(z_i)$).* By
-[cor: quantum dilogarithm](#cor:quantum-dilogarithm), the level-$i$
+[cor: quantum dilogarithm](#conj:quantum-dilogarithm), the level-$i$
 torsion-volume contribution to the mass is
 $\mathrm{tr}_{\mathrm{trans}}(\varrho, p_i) = \Phi_q(z_i)$. Since the
 mass functional is centre-valued by

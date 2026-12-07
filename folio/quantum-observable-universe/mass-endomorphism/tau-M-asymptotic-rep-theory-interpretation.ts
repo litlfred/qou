@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:tau-M-asymptotic-rep-theory",
+  interprets: "conj:tau-M-asymptotic-rep-theory",
   label: "rem:tau-M-asymptotic-rep-theory-interpretation",
   title:
     "Four complementary rep-theory anchors for the rung coefficients and their synthesis",
@@ -14,7 +14,7 @@ export default remark({
     "rep-theory-prediction",
   ],
   uses: [
-    "prop:tau-M-asymptotic-rep-theory",
+    "conj:tau-M-asymptotic-rep-theory",
     "prop:habiro-residue-sum-equivalence",
     "prop:q-beta-c-k-recursion-from-habiro-q-difference",
   ],

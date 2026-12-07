@@ -534,7 +534,7 @@
         "rem:bring-residue-resolvent-context"
       ]
     },
-    "prop:categorical-chain-convergence-mechanisms": {
+    "rem:categorical-chain-convergence-mechanisms": {
       "derived": [
         "conj:archimedean-remainder-exponential-decay",
         "rem:categorical-chain-convergence-mechanisms-neutron-truncation",
@@ -1549,10 +1549,10 @@
     "rem:homological-shell-condensation-interpretation": {
       "derived": [],
       "declared": [
-        "prop:categorical-neutrality-saturated-shells"
+        "conj:categorical-neutrality-saturated-shells"
       ],
       "effective": [
-        "prop:categorical-neutrality-saturated-shells"
+        "conj:categorical-neutrality-saturated-shells"
       ]
     },
     "rem:information-theoretic-time-properties": {

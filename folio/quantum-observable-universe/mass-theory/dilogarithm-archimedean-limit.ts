@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "def:q-pochhammer-partial-product",
-    "cor:quantum-dilogarithm",
+    "conj:quantum-dilogarithm",
     "def:archimedean-realization-functor",
     "rem:kashaev-as-archimedean-realization",
   ],

@@ -9,7 +9,7 @@ export default remark({
   label: "rem:rho-k-graded-expansion-accuracy",
   title: "Accuracy of the truncated graded $\\rho_K$ expansion against measured masses",
   interprets: "prop:rho-k-graded-expansion",
-  uses: ["prop:rho-k-graded-expansion", "thm:wedderburn-mass-formula", "prop:atomic-mass-gb-nf"],
+  uses: ["prop:rho-k-graded-expansion", "thm:wedderburn-mass-formula", "def:atomic-mass-gb-nf"],
   computation: {
     engine: "mpmath",
     script: "computations/rho_k_graded_atomic_mass.py",

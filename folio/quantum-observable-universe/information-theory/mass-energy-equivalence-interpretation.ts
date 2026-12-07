@@ -7,7 +7,7 @@ export default remark({
     "Legendre origin, boost-inertia hypothesis, and regime behaviour",
   uses: [
     "prop:mass-energy",
-    "cor:mass-identity-C",
+    "def:mass-identity-C",
     "rem:mass-energy-electron-check",
     "rem:mass-energy-pair-creation",
   ],

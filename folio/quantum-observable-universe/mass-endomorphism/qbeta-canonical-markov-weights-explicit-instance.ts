@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Explicit $\\sqrt q$-bearing instance of $\\mathbf{CanonicalMarkovWeightsH3}$ (class is inhabitable)",
   uses: [
-    "prop:qbeta-per-block-chi-closed-forms",
+    "conj:qbeta-per-block-chi-closed-forms",
     "prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor",
   ],
   cites: ["wenzl1988", "hoefsmit1974"],

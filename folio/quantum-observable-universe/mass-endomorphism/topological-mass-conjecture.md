@@ -9,7 +9,7 @@ $$
   \bigl\lVert\Phi_q(z_i)\bigr\rVert,
 $$
 
-where $\Phi_q(z_i)$ gives the quantum dilogarithm ([quantum dilogarithm](#cor:quantum-dilogarithm)) evaluated at the $i$-th blow-up centre $z_i$, and $\varrho_0$ forms the unknot core of $\varrho$.
+where $\Phi_q(z_i)$ gives the quantum dilogarithm ([quantum dilogarithm](#conj:quantum-dilogarithm)) evaluated at the $i$-th blow-up centre $z_i$, and $\varrho_0$ forms the unknot core of $\varrho$.
 
 ## Relationship to the proved theorem
 

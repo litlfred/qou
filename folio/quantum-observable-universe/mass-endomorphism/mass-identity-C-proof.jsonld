@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof of archimedean mass identity",
   "uses": [
-    "papers/quantum-observable-universe/blocks/cor-mass-identity-C"
+    "papers/quantum-observable-universe/blocks/def-mass-identity-C"
   ],
   "cites": [
     "references/yekutieli2015"

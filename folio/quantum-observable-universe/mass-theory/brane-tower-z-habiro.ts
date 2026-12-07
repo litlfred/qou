@@ -7,7 +7,7 @@ export default conjecture({
   uses: [
     "def:z-habiro-ring",
     "def:habiro-ring",
-    "cor:quantum-dilogarithm",
+    "conj:quantum-dilogarithm",
   ],
   tags: [
     "tier:S",

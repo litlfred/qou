@@ -238,7 +238,7 @@ export default chapter({
     // Detangler P4 split (2026-05-23): 25-block sec:archimedean-lifting
     // split 3-way into foundations + topological-mass-formula +
     // topological-mass-variants.
-    // Reading-order drain L4 (2026-11-21): cor:quantum-dilogarithm and its
+    // Reading-order drain L4 (2026-11-21): conj:quantum-dilogarithm and its
     // proof moved to mass-endomorphism after prop:topological-mass-upper-bound;
     // the two topological-mass sections, left holding only their (stale)
     // intros, were removed and the outro now closes the foundations section.
