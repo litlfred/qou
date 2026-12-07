@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "pyhecke-tests",
+  "node": "Task_LpDual",
+  "title": "Unit tests \u2014 provenance, the rescue, and every backend site",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "strict",
+  "exit_codes": [
+    0
+  ],
+  "seconds": 66.7,
+  "output_sha256": "d5e3a30ed275e9fad2aa043a4435a31b35650794fc091393b393d3b83cfcda06",
+  "output_head": "........sssss..................................................sssssssss [ 26%]\n...................ssss..sss..........................ssssssssssssssssss [ 52%]\nssssssssssssss...sssss..ss.............................................. [ 79%]\n........................................................                 [100%]\n=============================== warnings summary ===============================\ntests/test_trace_formal.py: 180 warnings\n  /usr/local/lib/python3.13/site-packages/mpmath/libmp/libintmath.py:75: DeprecationWarning: bitcount function is deprecated\n    warnings.warn(\"bitcount function is deprecated\",\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n212 passed, 60 skipped, 180 warnings in 65.94s (0:01:05)",
+  "counts": {
+    "pass": 1
+  }
+}

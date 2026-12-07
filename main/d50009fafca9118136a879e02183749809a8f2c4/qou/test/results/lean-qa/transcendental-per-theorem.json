@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "transcendental-per-theorem",
+  "title": "Per-theorem transcendental strangler (each Transcendental module reduces to one archimedean statement)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: strangle each transcendental proof individually; tiny-Transcendental layout card; merge-time warning like every strangler",
+  "command": "python3 scripts/transcendental-per-theorem-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 87.8,
+  "output_sha256": "426e285be498ee5a8220764e70539e5ea4844f688e25352d0b7d3615da13e2de",
+  "output_head": "DRAINED QOU/Transcendental/QCalculus/FaddeevRigidityReduction.lean  1 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal.lean  7 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/HadamardApplicability.lean  4 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/LiTwoNegOne.lean  2 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/LocalUniformLimitEntire.lean  2 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/PhiBProdHrRatio.lean  2 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/PhiBProdLociDensity.lean  8 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/PhiBProdProductConvergence.lean  6 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/PhiBProdZeroIsolation.lean  5 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/RogersDilogInflection.lean  2 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/StandardModel/ElectroweakBringSchwingerBridgeReal.lean  3 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/StandardModel/ElectroweakVevGapsReal.lean  2 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/StandardModel/KoideQVersionReal.lean  1 -> 0  (lower the baseline)\nper-theorem debt: 7053 (baseline 6905), grew 77, drained 90, bridge leaks 0",
+  "counts": {
+    "fail": 1
+  }
+}

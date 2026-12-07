@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "milnor-amalgamated-flow",
+ "family": "exposition",
+ "commit": "d50009fafca9118136a879e02183749809a8f2c4",
+ "counts": {
+  "pass": 862,
+  "unknown": 164
+ },
+ "stale": 164,
+ "by_reviewer": {
+  "agent:pass": 862,
+  "agent:unknown": 41,
+  "unknown:unknown": 123
+ }
+}

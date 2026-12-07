@@ -1,0 +1,13 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-dependent-conjecture-not-conditional",
+ "family": "proof-integrity",
+ "commit": "d50009fafca9118136a879e02183749809a8f2c4",
+ "counts": {
+  "pass": 1
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 1
+ }
+}

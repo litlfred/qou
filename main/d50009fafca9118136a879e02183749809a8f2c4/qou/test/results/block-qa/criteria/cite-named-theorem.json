@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "cite-named-theorem",
+ "family": "other",
+ "commit": "d50009fafca9118136a879e02183749809a8f2c4",
+ "counts": {
+  "pass": 3418,
+  "fail": 48
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3418,
+  "script:fail": 48
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "q-usage-narrative-chapter-mismatch",
+ "family": "q-usage",
+ "commit": "d50009fafca9118136a879e02183749809a8f2c4",
+ "counts": {
+  "pass": 3105,
+  "warn": 57
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3105,
+  "script:n/a": 235,
+  "script:warn": 57
+ }
+}

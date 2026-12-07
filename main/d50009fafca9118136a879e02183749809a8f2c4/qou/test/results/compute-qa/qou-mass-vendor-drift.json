@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "qou-mass-vendor-drift",
+  "node": "Task_Staleness",
+  "title": "qou-mass vendored _internal/ vs computations/ (warn)",
+  "verdict": "warn",
+  "reason": "gate exited 1 (warn: reported, not failed)",
+  "mode": "warn",
+  "exit_codes": [
+    1
+  ],
+  "seconds": 0.8,
+  "output_sha256": "75bea3a4ce77a4ef06321c2d36d499b7e87fd1585f62feb741b23e47a8dd0c11",
+  "output_head": "MISSING from qou-mass/src/qou_mass/_internal (2):\n  hecke_exact\n  named_inputs\nDRIFTED from source (129):\n  binding-canonical.witness.json\n  canonical-with-proper-tower.witness.json\n  data/isotopes/canonical-isotope-witness-Z00.witness.json\n  data/isotopes/canonical-isotope-witness-Z01.witness.json\n  data/isotopes/canonical-isotope-witness-Z02.witness.json\n  data/isotopes/canonical-isotope-witness-Z03.witness.json\n  data/isotopes/canonical-isotope-witness-Z04.witness.json\n  data/isotopes/canonical-isotope-witness-Z05.witness.json\n  data/isotopes/canonical-isotope-witness-Z06.witness.json\n  data/isotopes/canonical-isotope-witness-Z07.witness.json\n  data/isotopes/canonical-isotope-witness-Z08.witness.json\n  data/isotopes/canonical-isotope-witness-Z09.witness.json\n  data/isotopes/canonical-isotope-witness-Z10.witness.json\n  data/isotopes/canonical-isotope-witness-Z100.witness.json\n  data/isotopes/canonical-isotope-witness-Z101.witness.json\n  data/isotopes/canonical-isotope-witness-Z102.witness.json",
+  "counts": {
+    "warn": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "root-coverage",
+  "title": "Library modules the QOU root does not import",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-root-coverage-audit.py",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 0.3,
+  "output_sha256": "cc9f4d537eef55a9da83e9b76c40a31c66b910c9908d973553367ad26536253b",
+  "output_head": "    MassTheory                     424 missing of 779\n    Nuclear                        258 missing of 500\n    BraidsAndKnots                 178 missing of 462\n    Core                           133 missing of 578\n    BringsSurface                   91 missing of 164\n    StandardModel                   79 missing of 203\n    FluidDynamics                   66 missing of 88\n    Confinement                     65 missing of 156\n    Observations                    53 missing of 152\n    LiftingDescent                  41 missing of 77\n    GrobnerShirshov                 24 missing of 25\n    InformationTheory               21 missing of 63\n    EightfoldWay                     5 missing of 83\n    QuantumObservableUniverses       4 missing of 4",
+  "counts": {
+    "warn": 1
+  }
+}
