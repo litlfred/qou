@@ -28,7 +28,7 @@
     "positive-definite",
     "frobenius"
   ],
-  "leanRef": "qou:TwistedFrobeniusHopf.frobenius_dagger_positive_definite",
+  "leanRef": "qou:QOU.frobenius_dagger_positive_definite",
   "text": "positive-definite-dagger.md",
   "provenance": "authored"
 }
