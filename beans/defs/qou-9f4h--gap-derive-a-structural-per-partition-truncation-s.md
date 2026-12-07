@@ -504,3 +504,15 @@ PRs #12705 (renewal proofs), #12721 (pressure depth) and #12726 (row-count depth
 merged on owner taps. All preregistered q-only and shape-only depths fail; renewal fixes k = ∞
 and supplies no finite k. Status back to todo (rule 13a: open conjecture). Remaining untested
 direction: a per-block depth that distinguishes the two-row blocks among themselves.
+
+## 2026-12-07 — two-row-separating depths (branch claude/klambda-two-row-depth)
+
+Thread "Prove the k_λ per-block depth no-go". Preregistered (`1cfec9f83`, ⁴He addendum
+`796e313fc`); results in `docs/audits/2026-12-07-klambda-two-row-results.md`.
+- R-λ₂, R-λ₂⁺, R-2j (λ₁−λ₂), R-dim (λ₁−λ₂+1): all fail on D, T, ³He and ⁴He (|tower| 190 to 5e5).
+- Exhaustive test over every depth function (k ≤ 300 exact, k ≥ 300 by the Lean tail bound
+  `TwoRowDepth.norm_prod_inv_sub_one_le`): the preregistered no-go is FALSE. Separating functions
+  keep |tower| ≤ 10, by deeper cuts on light blocks or by coincidental cancellation.
+- Pattern read off the run, P: k = 2 iff λ₁ − λ₂ ≤ 1: passes ⁴He out of sample, but uniform k = 2
+  passes ⁴He too, so the test had no power. Not a derivation.
+Neither a no-go nor a derivation; the O(1) window cannot separate depths. Stays todo (13a).
