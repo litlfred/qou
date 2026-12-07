@@ -58,26 +58,19 @@ theorem sq_of_fcc_cube_and_eleven_sixteenths {D : Type*} [CommRing D] [IsDomain 
 /-- **Conjecture (no instance).** One density per nucleus: a uniform core of radius `core A`, folded
 with the unit Yukawa kernel of range `a`, `2a = λ̄_π`. The Coulomb self-energy, the shell well and
 the ladder's local Fermi energy are all functionals of this one density, so each reads the same
-core radius. -/
-class OneDensity (K : Type*) [CommRing K] where
-  /-- the pion length `λ̄_π` (CAL-3) -/
-  lamPi : K
-  /-- Yukawa folding range of the surface -/
-  a : K
-  /-- core radius of the `A`-nucleon nucleus -/
-  core : ℕ → K
-  /-- the radius each term reads -/
-  coulombRadius : ℕ → K
-  shellRadius : ℕ → K
-  ladderRadius : ℕ → K
+core radius. The lengths and the three radii are parameters, so an instance is a claim about the
+radii the three terms use, not a choice of them (2026-12-07, issue #12798). -/
+class OneDensity (K : Type*) [CommRing K] (lamPi a : K) (core coulombRadius shellRadius
+    ladderRadius : ℕ → K) : Prop where
   range : 2 * a = lamPi
   coulomb_reads : ∀ A, coulombRadius A = core A
   shell_reads : ∀ A, shellRadius A = core A
   ladder_reads : ∀ A, ladderRadius A = core A
 
 /-- Under the conjecture the three terms read one radius. -/
-theorem OneDensity.shared_core [h : OneDensity K] (A : ℕ) :
-    h.coulombRadius A = h.shellRadius A ∧ h.shellRadius A = h.ladderRadius A := by
+theorem OneDensity.shared_core {lamPi a : K} {core coulombRadius shellRadius ladderRadius : ℕ → K}
+    [h : OneDensity K lamPi a core coulombRadius shellRadius ladderRadius] (A : ℕ) :
+    coulombRadius A = shellRadius A ∧ shellRadius A = ladderRadius A := by
   refine ⟨?_, ?_⟩
   · rw [h.coulomb_reads, h.shell_reads]
   · rw [h.shell_reads, h.ladder_reads]
