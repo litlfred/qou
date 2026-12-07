@@ -2,8 +2,8 @@
   "engine": "python",
   "computation": "beta-log-coordinates",
   "scriptFile": "beta_log_coordinates_probe.py",
-  "scriptHash": "4156842bf17c",
-  "computedAt": "2026-12-06T18:47:24.421684+00:00",
+  "scriptHash": "73c6d3183f6e",
+  "computedAt": "2026-12-07T01:09:29.890863+00:00",
   "q0Anchor": "proton",
   "description": "Beta-minus Q as binding-ratio quotient in log coordinates: coordinate invariance, common-mode vs differential model error, calibration floor. Measured values are scoring inputs only.",
   "assertions": [
@@ -27,8 +27,8 @@
   "allPassed": false,
   "data": {
     "n": 1009,
-    "T1_max_rel_diff_cond_rho_vs_ln": "7.0948e-37",
-    "T1_max_rel_diff_cond_rho_vs_o": "6.3168e-37",
+    "T1_max_rel_diff_cond_rho_vs_ln": "0",
+    "T1_max_rel_diff_cond_rho_vs_o": "0",
     "T2": {
       "med_abs_ep": "0.0539868",
       "med_abs_ed": "0.0599338",
