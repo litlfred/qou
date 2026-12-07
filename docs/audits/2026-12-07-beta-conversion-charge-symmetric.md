@@ -64,3 +64,18 @@ The ³H 15-strand row is Q(³H) = Q_n − ΔE_C(³He − ³H), with the strong c
 So route B, done structurally, is: (a) prove in Lean, over a commutative ring, that the strong part of the spectator ⊗ vertex word is invariant under the analog step given a charge-symmetry class (the K₃ argument for general A); (b) express the isospin step as a function of (A, T) alone, and check whether the S_A average is its isospin projection. The overlap with "Derive the mirror Coulomb shape factors" is piece 1's ΔE_C, which that thread owns; this thread uses its result.
 
 Literature to read first: Wigner 1937 (SU(4) supermultiplets); Bohr–Mottelson vol. 1 §1-3 (isobaric analog states, Coulomb displacement energies); Nolen–Schiffer 1969 (the Coulomb anomaly of mirror nuclei); Janecke 1965 (isospin dependence of the symmetry energy).
+
+## Addendum 2: ground-state placement (PR #12901), like for like (preregistered)
+
+Strong parts per nuclide from PR #12901 (one-density + octahedra + TF base), three placements, same ladder, Coulomb and need. 1,009 transitions, none dropped.
+
+| Arm | step mean (need 13.79) | rms(need − step) | median \|ΔQ\|/Q |
+|---|---:|---:|---:|
+| G0 p_pref + ladder | 17.13 | 4.72 | 72.2 % |
+| **G1 S_A average + ladder** | **13.11** | **1.77** | **24.5 %** |
+| G2 ground state + ladder | 16.18 | 3.28 | 63.3 % |
+| G3 G2 + T = 1 pairing | 16.35 | 3.28 | 66.5 % |
+
+T4 and T5 fail. The ground state is better only in A 17–56 (16.5 %).
+
+**The tension.** On absolute binding (PR #12901) the ground state gives 4.48 % mean and the S_A average 25.45 % (it loses about a quarter of the binding). On the per-conversion step it is the other way round: S_A 24.5 %, ground state 63.3 %. No single classical placement gets both the size of the strong part and its isospin slope. This is what an isospin-invariant operator would give: the size from its ground state, the slope from how that ground state moves with T. The Heisenberg lift (PR #12898) is that operator for the edge term. The next test is its face/tetra/hinge lift on the same base, scored on both absolute binding and the step.
