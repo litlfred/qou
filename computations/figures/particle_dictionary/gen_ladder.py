@@ -52,6 +52,6 @@ fig.text(.01, .012, 'Topology computed from each word and checked against the st
          fontsize=FS - .5, color=S.CONTEXT)
 os.makedirs(OUT, exist_ok=True)
 for ext in ('svg', 'pdf'):
-    plt.savefig(os.path.join(OUT, f'ladder.{ext}'))
+    plt.savefig(os.path.join(OUT, f'ladder.{ext}'), metadata={'Date': None} if ext == 'svg' else {'CreationDate': None, 'ModDate': None})
 if os.environ.get('PREVIEW'): plt.savefig(os.path.join(OUT, 'ladder.png'), dpi=300)
 print('ok', ks)

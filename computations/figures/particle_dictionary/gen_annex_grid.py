@@ -80,6 +80,6 @@ fig.text(.01, 1 - .12 / H, 'Annex draft: the particle dictionary, generated from
 fig.text(.01, 1 - .42 / H, 'Under each closure: its topology, computed from the word (braidlib; SnapPy for 4₁ and the Borromean\nrings) and checked against every stored claim; then the identification, why the word is that particle:\nRuled (owner ruling), Defined (a definition block); Conditional and Open in grey italic.', fontsize=FS, va='top')
 os.makedirs(OUT, exist_ok=True)
 for ext in ('svg', 'pdf'):
-    plt.savefig(os.path.join(OUT, f'annex-grid.{ext}'))
+    plt.savefig(os.path.join(OUT, f'annex-grid.{ext}'), metadata={'Date': None} if ext == 'svg' else {'CreationDate': None, 'ModDate': None})
 if os.environ.get('PREVIEW'): plt.savefig(os.path.join(OUT, 'annex-grid.png'), dpi=300)
 print('ok')
