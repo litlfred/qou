@@ -1,5 +1,7 @@
 import Mathlib.RingTheory.RootsOfUnity.Basic
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+import Mathlib.Combinatorics.Enumerative.Partition
+import Mathlib.Data.Multiset.Sort
 import HeckeTemperleyLieb.QIntegerCanonical
 
 /-!
@@ -21,7 +23,8 @@ elements:
 These three identities, together with the WZW correspondence
 `q = e^(iπ/(k+2)) ⇒ k = 2`, witness the level-2 SU(2) Verlinde
 truncation that produces the universal `Φ_8²` factor via
-Wenzl-annihilator-forced Δa_m interference.
+Wenzl-annihilator-forced Δa_m interference. The truncation keeps Wenzl's
+`(2, ℓ)`-diagrams with `ℓ = 4` (`IsTwoEllRows`, `wenzlAnnihilatorHolds`).
 
 **Base ring (§7c).** None of the three facts is analytic: each is a
 purely algebraic property of a *primitive 8th root of unity*. The
@@ -33,8 +36,8 @@ the witness is consumed) instantiates it.
 
 ## References
 
--- Ref: [wenzl1987] Hans Wenzl, "On the structure of Brauer's centralizer
---      algebras", Annals of Math. 128 (1988), 173-193.
+-- Ref: [wenzl1988] Hans Wenzl, "Hecke algebras of type A_n and subfactors",
+--      Invent. Math. 92 (1988), 349-383. Def. 2.4 ((k, ℓ)-diagrams).
 -- Ref: [washington1997] Lawrence Washington, "Introduction to
 --      Cyclotomic Fields", Springer GTM 83, 1997. Chapter 2.
 -- Ref: [jones1987] Vaughan Jones, "Hecke algebra representations of
@@ -134,7 +137,7 @@ theorem qInt_eq_canonical (q : R) (n : ℕ) :
     nonzero. The vanishing `[4]_q = 0` is the Wenzl projector boundary
     for the level-`k = 2` SU(2) Verlinde truncation. -/
 theorem qInt_four_eq_zero (hζ : IsPrimitiveRoot ζ 8) : qInt ζ 4 = 0 := by
-  -- Ref: [wenzl1987] §3 (Wenzl projectors and quantum dimensions).
+  -- Ref: [wenzl1988] §2 (quantum dimensions at roots of unity).
   -- Ref: [witten1989] §4 (level-k SU(2) Verlinde truncation).
   -- Key algebraic step: ζ^4 = -1 (primitive 2nd root), numerator vanishes.
   have h8 : ζ ^ 8 = 1 := hζ.pow_eq_one
@@ -217,24 +220,52 @@ theorem hecke_generator_orderOf {A : Type*} [Ring A] [Algebra R A]
     rw [map_pow, hφ, map_one] at this
     exact zeta_pow_ne_one hζ m hm0 hm this
 
-/-- **Wenzl-annihilator target at `q = ζ` (level-2 SU(2) Verlinde truncation)**,
-    as a **predicate** on the character value: the Hecke character `χ^λ` at
-    `q = ζ` (given as a function of the first-column length) vanishes for every
-    partition `λ` with first-column length `≥ 4` — the categorical content of the
-    universal `Φ_8` cancellation at `M = 7`.
+/-- **Wenzl `(2, ℓ)`-diagram condition on a row list.** A partition, written
+    as its weakly decreasing list of row lengths `[λ₁, λ₂, …]`, is a
+    `(2, ℓ)`-diagram when it has at most two rows and `λ₁ − λ₂ ≤ ℓ − 2`
+    (a missing row counts as `0`). At `Q = q² = i`, a primitive `ℓ`-th root of
+    unity with `ℓ = 4`, these are the shapes that survive the level-2 SU(2)
+    truncation: `λ₁ − λ₂ ∈ {0, 1, 2}`, spins `j = (λ₁ − λ₂)/2 ∈ {0, ½, 1}`. -/
+-- Ref: [wenzl1988] Def. 2.4 ((k, ℓ)-diagrams, here k = 2).
+def IsTwoEllRows (ℓ : ℕ) (rows : List ℕ) : Prop :=
+  rows.length ≤ 2 ∧ rows.getD 0 0 - rows.getD 1 0 ≤ ℓ - 2
 
-    Named (§3b), not asserted: the previous
-    `wenzl_annihilator (_n) (firstCol) (_h : 4 ≤ firstCol) :
-    ∃ chi, chi = 0 := ⟨0, rfl⟩` was trivially true in every ring and used none of
-    its hypotheses. A full proof needs the Wenzl projector machinery not yet in
-    Mathlib. -/
--- Ref: [wenzl1987] §3 Theorem 3.1; [jones1987] §5; [witten1989] §4.
-def wenzlAnnihilatorHolds (chi_lambda_at_zeta : ℕ → R) : Prop :=
-  ∀ firstCol : ℕ, 4 ≤ firstCol → chi_lambda_at_zeta firstCol = 0
+instance (ℓ : ℕ) : DecidablePred (IsTwoEllRows ℓ) :=
+  fun r => by unfold IsTwoEllRows; infer_instance
+
+/-- The rows of a partition of `n`, longest first. -/
+def rowsDesc {n : ℕ} (p : Nat.Partition n) : List ℕ := p.parts.sort (· ≥ ·)
+
+/-- `p` is a Wenzl `(2, ℓ)`-diagram. -/
+def IsTwoEllDiagram (ℓ : ℕ) {n : ℕ} (p : Nat.Partition n) : Prop :=
+  IsTwoEllRows ℓ (rowsDesc p)
+
+/-- **Three strands at `ℓ = 4`:** `(2,1)` survives; `(3)` (spin `3/2`, quantum
+    dimension `[4]_q`) and `(1,1,1)` (three rows) are negligible. -/
+theorem twoFour_rows_three :
+    IsTwoEllRows 4 [2, 1] ∧ ¬ IsTwoEllRows 4 [3] ∧ ¬ IsTwoEllRows 4 [1, 1, 1] := by
+  decide
+
+/-- **Four strands at `ℓ = 4`:** `(2,2)` and `(3,1)` survive; `(4)`, `(2,1,1)`
+    and `(1,1,1,1)` are negligible. -/
+theorem twoFour_rows_four :
+    IsTwoEllRows 4 [2, 2] ∧ IsTwoEllRows 4 [3, 1] ∧ ¬ IsTwoEllRows 4 [4] ∧
+      ¬ IsTwoEllRows 4 [2, 1, 1] ∧ ¬ IsTwoEllRows 4 [1, 1, 1, 1] := by
+  decide
+
+/-- **Wenzl-annihilator target at `q = ζ` (level-2 SU(2) Verlinde truncation)**,
+    as a **predicate** on a family of values indexed by the partitions of `n`
+    (the Hecke characters `χ^λ` at `q = ζ`, or the weighted terms
+    `y_λ(ζ) χ^λ(β; ζ)` of a Markov-trace decomposition): every value at a
+    partition that is not a `(2, 4)`-diagram vanishes. Named (§3b), not
+    asserted; a proof needs the Wenzl projector machinery not yet in Mathlib. -/
+-- Ref: [wenzl1988] Def. 2.4; [jones1987] §5; [witten1989] §4.
+def wenzlAnnihilatorHolds {n : ℕ} (chi_lambda_at_zeta : Nat.Partition n → R) : Prop :=
+  ∀ p : Nat.Partition n, ¬ IsTwoEllDiagram 4 p → chi_lambda_at_zeta p = 0
 
 /-- **The three level-2 witness identities together** (`prop:zeta8-witness-level2-su2`):
     `(ζ; ζ)_7 = 8`, `ζ^k ≠ 1` for `1 ≤ k ≤ 7`, and `[4]_ζ = 0`. -/
--- Ref: [wenzl1987] §3; [washington1997] Ch. 2
+-- Ref: [wenzl1988] §2; [washington1997] Ch. 2
 theorem zeta8_witness (hζ : IsPrimitiveRoot ζ 8) :
     qPoch ζ 7 = (8 : R) ∧ (∀ k : ℕ, 1 ≤ k → k ≤ 7 → ζ ^ k ≠ 1) ∧ qInt ζ 4 = 0 :=
   ⟨qPoch_seven_eq_eight hζ, fun k h1 h7 => zeta_pow_ne_one hζ k h1 (by omega),
