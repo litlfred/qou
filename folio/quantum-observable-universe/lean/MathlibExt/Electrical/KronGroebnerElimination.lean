@@ -351,17 +351,15 @@ theorem kron_groebner_elimination_package {n : ℕ} (c0 ci0 : Fin n → K)
    (buchberger_degree2_series_resistance hc1 hc2).2,
    kennelly_delta_to_star_exact hx hy hz hs⟩
 
-end Field
-
 /-! ## §5 The full statement, item by item
 
 `kron_groebner_elimination_package` keeps one clause per item over a field. The theorem below
 states every clause of `prop:kron-groebner-elimination` in the generality the proposition asserts:
 items 1, 3 (cleared forms) and 4 over every commutative ring `R`, items 2 and 3 (divided forms)
-over every field `K`. -/
+over every field `K` (the section variable). -/
 
 /-- **`prop:kron-groebner-elimination`, all four items.** -/
-theorem kron_groebner_elimination_full (R : Type*) [CommRing R] (K : Type*) [Field K] :
+theorem kron_groebner_elimination_full (R : Type*) [CommRing R] :
     -- Item 1: the cleared S-polynomial is in the ideal, has no `φ₀`, and is the cleared Kron form
     (∀ {n : ℕ} (c0 ci0 : Fin n → R) (c : Fin n → Fin n → R) (i : Fin n),
         buchbergerKclSpoly c0 ci0 c i ∈ kclIdeal c0 ci0 c ∧
@@ -404,5 +402,7 @@ theorem kron_groebner_elimination_full (R : Type*) [CommRing R] (K : Type*) [Fie
     ohm_kcl_quadratic_elimination, fun _ _ _ hx hy hz hs => kennelly_delta_to_star_exact hx hy hz hs,
     fun L_BB L_BU L_UB L_UU M hM phiB phiU hInt =>
       block_kcl_elimination_eq_dirichlet_to_neumann L_BB L_BU L_UB L_UU M hM phiB phiU hInt⟩
+
+end Field
 
 end MathlibExt.Electrical.KronGroebnerElimination

@@ -364,7 +364,7 @@ end ConventionDWellDefinedness
 section Capstone
 
 /-- **The `q`-Game of Life: reversibility and well-definedness** (`prop:q-game-of-life`, item 4 and
-the well-definedness condition). Over an ordered field `R` and any `R`-algebra `A`, with `q > 0`:
+the well-definedness condition). Over an ordered commutative ring `R` and any `R`-algebra `A`, with `q > 0`:
 
 * every finite schedule of Hecke crossings (`σ² = (q − q⁻¹)σ + 1`) is a unit of `A`, with inverse the
   reversed schedule of `σ − (q − q⁻¹)` — reversibility from the quadratic relation alone;
@@ -377,7 +377,7 @@ the well-definedness condition). Over an ordered field `R` and any `R`-algebra `
 Items 2 (universality at `q = 1`, cited), 3 (the rule circuit, a construction) and 5 (the bandwidth
 budget) are not part of this statement. -/
 theorem qGameOfLife_reversible_and_well_defined
-    {R A : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [Ring A] [Algebra R A]
+    {R A : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [Ring A] [Algebra R A]
     (q : Rˣ) (hq : 0 < (q : R)) (gates : List A)
     (hquad : ∀ g ∈ gates, g ^ 2 = ((q : R) - ((q⁻¹ : Rˣ) : R)) • g + 1)
     (hinj : Function.Injective (algebraMap R A)) :

@@ -403,20 +403,13 @@ theorem kenPt_orthocentre (a b c : K × K) (hA : area2 a b c ≠ 0) :
   field_simp
   simp only [area2]; ring
 
-end Field
-
-
-
-
-
-
 /-! ## The full statement, item by item
 
 `prop:facet-stellar-area-split` in the generality it asserts: items 1–3 over every commutative
-ring `R`, items 4–6 over every field `K` (item 5 with `2 ≠ 0`). -/
+ring `R`, items 4–6 over every field `K` (the section variable) (item 5 with `2 ≠ 0`). -/
 
 /-- **`prop:facet-stellar-area-split`, all six items.** -/
-theorem facet_stellar_area_split_full (R : Type*) [CommRing R] (K : Type*) [Field K] :
+theorem facet_stellar_area_split_full (R : Type*) [CommRing R] :
     -- Item 1: area additivity
     (∀ p a b c : R × R, area2 a b c = area2 p a b + area2 p b c + area2 p c a) ∧
     -- Item 2: energy is area² times |grad|², and each child's share
@@ -459,5 +452,7 @@ theorem facet_stellar_area_split_full (R : Type*) [CommRing R] (K : Type*) [Fiel
     linear_precision, split_sum, Tri.leafEnergies_sum,
     fun x y z h2 hx hy hz hs => doubledKennelly_reversed_kronExact x y z h2 hx hy hz hs,
     kenSigma_eq, fun a b c hA ha hb hc => qBarycentre_refinement_doubledKennelly a b c hA ha hb hc⟩
+
+end Field
 
 end MathlibExt.Electrical.FacetStellarCotan

@@ -666,59 +666,18 @@ theorem skein_cycle_weight_super_additive {q : K} (hq0 : 0 < q) (hq1 : q ≠ 1) 
   · simpa [cycleRank_K4] using hsup
   · simpa [cycleRank_K4] using h8
 
-end OrderedLoop
-
-/-! ## §5 Master Package Theorem for `prop:suq2-kirchhoff-gyrator-right-hand-rule` -/
-
-/-- **Master `SU_q(2)` network electrodynamics theorem (`suq2_network_electrodynamics_package`):**
-Combines:
-1. Internal & boundary Kirchhoff Current Law from `U_q(sl₂)` Cartan weight conservation plus
-   Clebsch–Gordan spin-triangle selection;
-2. Spin-1 spatial rank `3`, `cross3` orthogonality & Lagrange identity, and canonical right-handed
-   clasp positivity `0 < q - q⁻¹` for `q > 1`;
-3. `E_std` decomposition into Planck-step exchange + lossless Tellegen gyrator (`iᵀ G_γ i = 0`)
-   with positive emergent inductance `L_eff = γ(q)² C > 0` and `LC` resonance `ω₀² > 0`;
-4. Tetrahedral cycle-rank jump `0, 1, 3` and strict `[2]_q³ > 8` loop amplification. -/
-theorem suq2_network_electrodynamics_package
-    {V E K : Type*} [Fintype V] [DecidableEq V] [Fintype E]
-    [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {G : DirectedOpenGraph V E} {J : E → K} (hJ : CartanWeightConserving G J)
-    {q C C1 C2 : K} (hq1 : 1 < q) (hC : 0 < C) (hC1 : 0 < C1) (hC2 : 0 < C2)
-    (u v : Fin 3 → K) (i : Fin 2 → K) :
-    (∑ w ∈ univ.filter (fun w => G.isInternal w = false), nodalNetCurrent G J w) = 0 ∧
-      Fintype.card (Fin 2 × Fin 2) - Fintype.card (Fin 1) = 3 ∧
-      dot3 (cross3 u v) (cross3 u v) + (dot3 u v) ^ 2 = dot3 u u * dot3 v v ∧
-      0 < q - q⁻¹ ∧
-      capMat q⁻¹ = ((1 - q⁻¹) / 2) • symExchMat + gyratorMat (gyratorModulus q) ∧
-      i 0 * (gyratorMat (gyratorModulus q) *ᵥ i) 0 +
-        i 1 * (gyratorMat (gyratorModulus q) *ᵥ i) 1 = 0 ∧
-      0 < emergentInductance q C ∧
-      0 < (gyratorModulus q ^ 2 * C1 * C2)⁻¹ ∧
-      8 < (q + q⁻¹) ^ completeGraphCycleRank 4 := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hqne : q ≠ 1 := ne_of_gt hq1
-  exact ⟨boundary_kcl_of_intertwiner hJ,
-    spin_half_tensor_triplet_rank,
-    cross3_lagrange_identity u v,
-    right_hand_clasp_pos hq1,
-    capMat_sym_gyrator_decomp two_ne_zero q,
-    gyrator_power_zero (gyratorModulus q) i,
-    emergent_inductance_pos hq0 hC,
-    lc_gyrator_eigenfreq_pos hq0 hC1 hC2,
-    (skein_cycle_weight_super_additive hq0 hqne).2.2.2.2.2⟩
-
-/-! ## §6 The full statement, item by item
+/-! ## The full statement, item by item
 
 `suq2_network_electrodynamics_package` above is a summary: it fixes `q > 1` and keeps one clause
 per item. The theorem below states every clause of
 `prop:suq2-kirchhoff-gyrator-right-hand-rule` in the generality the proposition asserts: the
-algebraic clauses over every commutative ring `R`, the sign clauses over every ordered field `K`
+algebraic clauses over every commutative ring `R`, the sign clauses over every ordered field `K` (the section variable)
 with `q > 0` (and `q > 1` only for the right-hand rule). Each conjunct is one of the theorems of
 §§1–4. -/
 
 /-- **`prop:suq2-kirchhoff-gyrator-right-hand-rule`, all four items.** -/
 theorem suq2_network_electrodynamics_full
-    (R : Type*) [CommRing R] (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
+    (R : Type*) [CommRing R] :
     -- Item 1: Tellegen, orthogonality, boundary KCL, Clebsch–Gordan selection
     (∀ {V E : Type*} [Fintype V] [DecidableEq V] [Fintype E]
         (G : DirectedOpenGraph V E) (φ : V → R) (J : E → R),
@@ -790,5 +749,46 @@ theorem suq2_network_electrodynamics_full
     cycleRank_complete, tlSignedLoopWeight_succ, fun q hq0 hq1 => ?_⟩
   obtain ⟨-, -, -, h2, h3, h8⟩ := skein_cycle_weight_super_additive hq0 hq1
   exact ⟨h2, tlLoopWeight_bernoulli_lower (le_of_lt (lt_trans one_lt_two h2)), h3, h8⟩
+
+end OrderedLoop
+
+/-! ## §5 Master Package Theorem for `prop:suq2-kirchhoff-gyrator-right-hand-rule` -/
+
+/-- **Master `SU_q(2)` network electrodynamics theorem (`suq2_network_electrodynamics_package`):**
+Combines:
+1. Internal & boundary Kirchhoff Current Law from `U_q(sl₂)` Cartan weight conservation plus
+   Clebsch–Gordan spin-triangle selection;
+2. Spin-1 spatial rank `3`, `cross3` orthogonality & Lagrange identity, and canonical right-handed
+   clasp positivity `0 < q - q⁻¹` for `q > 1`;
+3. `E_std` decomposition into Planck-step exchange + lossless Tellegen gyrator (`iᵀ G_γ i = 0`)
+   with positive emergent inductance `L_eff = γ(q)² C > 0` and `LC` resonance `ω₀² > 0`;
+4. Tetrahedral cycle-rank jump `0, 1, 3` and strict `[2]_q³ > 8` loop amplification. -/
+theorem suq2_network_electrodynamics_package
+    {V E K : Type*} [Fintype V] [DecidableEq V] [Fintype E]
+    [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {G : DirectedOpenGraph V E} {J : E → K} (hJ : CartanWeightConserving G J)
+    {q C C1 C2 : K} (hq1 : 1 < q) (hC : 0 < C) (hC1 : 0 < C1) (hC2 : 0 < C2)
+    (u v : Fin 3 → K) (i : Fin 2 → K) :
+    (∑ w ∈ univ.filter (fun w => G.isInternal w = false), nodalNetCurrent G J w) = 0 ∧
+      Fintype.card (Fin 2 × Fin 2) - Fintype.card (Fin 1) = 3 ∧
+      dot3 (cross3 u v) (cross3 u v) + (dot3 u v) ^ 2 = dot3 u u * dot3 v v ∧
+      0 < q - q⁻¹ ∧
+      capMat q⁻¹ = ((1 - q⁻¹) / 2) • symExchMat + gyratorMat (gyratorModulus q) ∧
+      i 0 * (gyratorMat (gyratorModulus q) *ᵥ i) 0 +
+        i 1 * (gyratorMat (gyratorModulus q) *ᵥ i) 1 = 0 ∧
+      0 < emergentInductance q C ∧
+      0 < (gyratorModulus q ^ 2 * C1 * C2)⁻¹ ∧
+      8 < (q + q⁻¹) ^ completeGraphCycleRank 4 := by
+  have hq0 : 0 < q := lt_trans zero_lt_one hq1
+  have hqne : q ≠ 1 := ne_of_gt hq1
+  exact ⟨boundary_kcl_of_intertwiner hJ,
+    spin_half_tensor_triplet_rank,
+    cross3_lagrange_identity u v,
+    right_hand_clasp_pos hq1,
+    capMat_sym_gyrator_decomp two_ne_zero q,
+    gyrator_power_zero (gyratorModulus q) i,
+    emergent_inductance_pos hq0 hC,
+    lc_gyrator_eigenfreq_pos hq0 hC1 hC2,
+    (skein_cycle_weight_super_additive hq0 hqne).2.2.2.2.2⟩
 
 end QOU.Core.Suq2NetworkElectrodynamics

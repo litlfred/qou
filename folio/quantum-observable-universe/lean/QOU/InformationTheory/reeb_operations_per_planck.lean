@@ -115,22 +115,30 @@ theorem reeb_operations_per_planck [ctx : ReebOperationsPerPlanckContext] :
     rw [ctx.hbar_q_eq, div_lt_one hq0]
     linarith
 
-/-- **Discrete iterations per Reeb circuit, over any field** ([`prop:reeb-operations-per-planck`]).
+/-- **Discrete iterations per Reeb circuit, over any commutative ring** ([`prop:reeb-operations-per-planck`]).
 
-    This is the statement as the narrative proof argues it, with no context class: in a field `k`
-    with `q ≠ 0` and `q ≠ 1`, put `ℏ_q = (q − 1)/q`. One `f_q`-iteration advances the Reeb phase by
-    `ℏ_q` of a circuit, so the iteration count `n` of one circuit is the solution of `n · ℏ_q = 1`.
-    Then `ℏ_q` is a unit, `n = q/(q − 1) = 1/ℏ_q`, and `n` is the Planck time `t_P(q) = q/(q − 1)`.
-    Only `q ≠ 0, 1` is used. The equation `n · ℏ_q = 1` is the definition of the count (one
-    iteration per step `ℏ_q`); nothing else is assumed. -/
-theorem reeb_operations_per_planck_count {k : Type*} [Field k] (q : k) (hq0 : q ≠ 0)
-    (hq1 : q ≠ 1) (n : k) (hn : n * ((q - 1) / q) = 1) :
-    (q - 1) / q ≠ 0 ∧ n = q / (q - 1) ∧ n = 1 / ((q - 1) / q) := by
-  have hsub : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
-  have hh : (q - 1) / q ≠ 0 := div_ne_zero hsub hq0
-  have hn' : n = 1 / ((q - 1) / q) := eq_one_div_of_mul_eq_one_left hn
-  refine ⟨hh, ?_, hn'⟩
-  rw [hn', one_div_div]
+    This is the statement as the narrative proof argues it, with no context class: in a commutative
+    ring `R` with `q` a unit (inverse `qinv`) and `q − 1` a unit, put `ℏ_q = (q − 1)·q⁻¹`. One
+    `f_q`-iteration advances the Reeb phase by `ℏ_q` of a circuit, so the iteration count `n` of one
+    circuit is the solution of `n · ℏ_q = 1`. Then `ℏ_q` is a unit, `n · (q − 1) = q`, and
+    `n = q · (q − 1)⁻¹ = ℏ_q⁻¹`, the Planck time `t_P(q) = q/(q − 1)`. Only the units `q` and `q − 1`
+    are used (over a field: `q ≠ 0, 1`). The equation `n · ℏ_q = 1` is the definition of the count
+    (one iteration per step `ℏ_q`); nothing else is assumed. -/
+theorem reeb_operations_per_planck_count {R : Type*} [CommRing R] (q qinv : R)
+    (hqinv : q * qinv = 1) (hq1 : IsUnit (q - 1)) (n : R) (hn : n * ((q - 1) * qinv) = 1) :
+    IsUnit ((q - 1) * qinv) ∧ n * (q - 1) = q ∧ n = q * Ring.inverse (q - 1) ∧
+      n = Ring.inverse ((q - 1) * qinv) := by
+  have hh : IsUnit ((q - 1) * qinv) := isUnit_of_mul_eq_one_right _ _ hn
+  have h1 : n * (q - 1) = q := by
+    calc n * (q - 1) = n * ((q - 1) * qinv) * q := by
+          rw [mul_assoc n, mul_assoc, mul_comm qinv q, hqinv, mul_one]
+      _ = q := by rw [hn, one_mul]
+  refine ⟨hh, h1, ?_, ?_⟩
+  · calc n = n * ((q - 1) * Ring.inverse (q - 1)) := by rw [Ring.mul_inverse_cancel _ hq1, mul_one]
+      _ = q * Ring.inverse (q - 1) := by rw [← mul_assoc, h1]
+  · calc n = n * (((q - 1) * qinv) * Ring.inverse ((q - 1) * qinv)) := by
+          rw [Ring.mul_inverse_cancel _ hh, mul_one]
+      _ = Ring.inverse ((q - 1) * qinv) := by rw [← mul_assoc, hn, one_mul]
 
 /-- **Real regime `q > 1`** of [`prop:reeb-operations-per-planck`]: the phase step
     `ℏ_q = (q − 1)/q` lies strictly between `0` and `1`, so the iteration count `n = 1/ℏ_q` of a
