@@ -951,6 +951,36 @@
         "severity": "major",
         "evidence": "Lean: on any object X, `star := 𝟙 X` (X→X, not Ω^k→Ω^{n−k}); no vol, no defining identity, no dimension n. Narrative: existence by representability again needs wedge non-degeneracy (cites the Frobenius pairing on A instead); \"⋆² = id follows from S² = id\" is a non-sequitur (S is the antipode on A; classically ⋆² = (−1)^{k(n−k)} in Riemannian signature, so the statement's ⋆² = id is itself suspect without a sign convention); \"dimension n\" and vol are not defined for a QU",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "eb517d1f52ae",
+          "ts": "739597eaf356"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:22:37.000Z",
+        "reviewed_sha": "df25c9ae1587e54e427ef76b452de27efcecd6d0",
+        "notes": "Rewritten: existence and uniqueness of the star now follow by the mate construction and the two snake identities, from two hypotheses stated plainly (vol gives 1 ≅ Ω^n; the wedge pairing is a duality evaluation). Those hypotheses, and the meaning of dimension n and vol, are not supplied by the QU axioms or by the Frobenius pairing, so the result is conditional; Lean only proves an identity involution exists. Owner item for statement hypotheses."
+      },
+      {
+        "field_hash": {
+          "md": "fe727aaf3ca2",
+          "ts": "739597eaf356"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:00.000Z",
+        "reviewed_sha": "379e995b928f56002f98c1d6d627d99f7d698693",
+        "notes": "Statement now assumes the two hypotheses the proof uses (vol: 1 to Omega^n iso; the wedge pairing is the evaluation of a duality with a coevaluation); existence and uniqueness follow by the mate construction and the snake identities, so the proof proves exactly the statement."
       }
     ],
     "da-lean-narrative-divergence": [

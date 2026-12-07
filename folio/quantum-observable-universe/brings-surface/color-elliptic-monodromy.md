@@ -1,0 +1,1 @@
+For $z$ off the six zeros of the sextic $D$, let $\mathcal{E}_z\colon y^2=F(X,z)$ be the fibrewise elliptic curves of [the colour cubic](#prop:color-elliptic). The monodromy of the family $\mathcal{E}_z$ around its six singular fibres recovers the holonomy generators $H_1,H_2$ of [holonomy of trefoil](#rem:holonomy-trefoil).

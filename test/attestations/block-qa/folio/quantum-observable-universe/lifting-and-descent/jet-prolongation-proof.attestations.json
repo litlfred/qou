@@ -150,6 +150,21 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] `lean.ref` `QOU.JetProlongation` is a `structure`, not a theorem: the inherited (Δ', ε', S'), the Frobenius relation `jet_frobenius` and the embedding are all fields; nothing asserts that J¹(A) carries them. The only theorem, `jet_prolongation_preserves_observability`, transfers `Subsingleton` along a caller-supplied injective map (`h_inj` is the whole content). The QOU claim and τ' = τ∘(−⊗Ω¹) are unencoded. S↔P: the vanishing step is a non-sequitur: from Ad(A) ↪ Ad(J¹(A)) (a subobject) it concludes that invariants of the larger object project injectively to the smaller one, which a subobject inclusion does not give; \"uniqueness of A' follows from irreducibility of A'\" is circular in A'; the Frobenius–Hopf inheritance is delegated to lem:jet-prolongation-categorical-jet, which fails above"
+      },
+      {
+        "field_hash": {
+          "md": "108be4784848",
+          "ts": "b234e3ac884b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:16:45.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "Proof rewritten against the current statement (tangent algebra T(A), not J1 Frobenius-Hopf inheritance): splitting r.l = id from the symmetric-algebra grading (Lean tangentRetract_comp_tangentSection), J1 as degree<=1 truncation via the split square-zero extension, Hopf structure of O(TG) cited (Demazure-Gabriel), no-integral via the additive-group computation (Lean additive_no_integral) plus Sullivan's theorem for TG. The old subobject/invariants step and the circular uniqueness step are gone; Lean JetProlongation is stated to carry Hopf data as fields."
       }
     ],
     "da-lean-narrative-divergence": [
