@@ -27,6 +27,7 @@ export default chapter({
         "discrete-quantum-pressure",
         "discrete-quantum-pressure-madelung-factor",
         "tower-quantum-pressure",
+        "field-sum-quantum-pressure",
         "madelung-acoustic-metric",
         "madelung-divisor-topology",
         "geodesic-vortices",
