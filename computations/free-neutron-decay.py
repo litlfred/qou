@@ -488,7 +488,7 @@ print()
 
 # Observed
 print(f"  Observed free neutron decay:")
-print(f"    Q = m_n − m_p − m_e ≈ 939.56542 − 938.27209 − 0.51100 = 0.78233341 MeV")  # noqa: P31 — narrative print of CODATA cross-check; live values from experimental_constants
+print(f"    Q = m_n − m_p − m_e ≈ 939.56542 − 938.27209 − 0.51100 = 0.78233356 MeV")  # noqa: P31 — narrative print of CODATA cross-check; live values from experimental_constants
 print(f"    τ = 878.4 ± 0.5 s")
 
 # ── Witness JSON ──────────────────────────────────────────────

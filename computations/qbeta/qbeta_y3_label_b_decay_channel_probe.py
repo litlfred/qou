@@ -62,7 +62,7 @@ check("label B weak = 4(q^4+1)/D^2", sp.simplify(wB - 4*(q**4+1)/D**2) == 0)
 # Comparison block (reading only)
 mp.mp.dps = 40
 qq = mp.mpf(str(q_at()))
-me = mp.mpf("0.51099895069"); Qc = mp.mpf("0.78233341")
+me = mp.mpf("0.51099895069"); Qc = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
 hh = qq - 1/qq; pref = hh*(qq + 1/qq)/2
 E00 = me/(qq*(qq - 1)); E0t = E00/(1 - (1 - 1/qq)**2)
 rows = [("y_D (ruled, Markov z_D)", (qq**4+1)/(qq**2+1)**2),

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kaad-senior2011",
+  "type": "article",
+  "title": "A twisted spectral triple for quantum SU(2)",
+  "author": [
+    {
+      "family": "Kaad",
+      "given": "Jens"
+    },
+    {
+      "family": "Senior",
+      "given": "Roger"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "number": "arXiv:1109.2326v1",
+  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). arXiv:1109.2326v1 [math.QA], 11 Sep 2011, 14 pp. UNVERIFIED: journal venue. q-deformed geometry of SU_q(2) where only twisted commutators with the Dirac operator are bounded."
+}
