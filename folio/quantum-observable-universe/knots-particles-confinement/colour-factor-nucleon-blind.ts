@@ -13,11 +13,12 @@ export default proposition({
     "weight-space",
     "negative-result",
   ],
-  lean: { ref: "qou:QOU.Nuclear.ColourTensorNucleonBlind.tauNc_eq",
+  lean: { ref: "qou:QOU.Confinement.colour_factor_nucleon_blind",
     validation: "not_checked",
   },
   uses: ["def:nucleon-hecke-element", "def:up-quark", "def:down-quark"],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Lean ref repointed from tauNc_eq (item 3 only) to QOU.Confinement.colour_factor_nucleon_blind (colour-factor-nucleon-blind.lean), which states items 1 to 3. Matches the statement. Sorry-free; axioms propext, Classical.choice, Quot.sound." },
     {
       kind: "status",
       date: "2026-11-28",

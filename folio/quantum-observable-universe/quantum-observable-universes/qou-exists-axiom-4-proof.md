@@ -13,4 +13,12 @@ $$
   \quad \text{for all } g \in \mathrm{Aut}^{\otimes}(\tau),
 $$
 
-which is axiom~(4).  $\square$
+which is axiom~(4).
+
+The Lean theorem `exists_axiom_4_volume` proves the classical case over any
+commutative ring: on $V = R^2$ the volume form
+$\epsilon(v, w) = v_0 w_1 - v_1 w_0$ is alternating, takes the value $1$ on
+the standard basis, and satisfies
+$\epsilon(gv, gw) = \det(g)\,\epsilon(v, w)$, so every $g \in \mathrm{SL}_2(R)$
+preserves it. The $q$-deformed determinant and its invariance under the
+coaction of $\mathcal{O}_q(\mathrm{SL}(2))$ are cited from \cite{kassel1995}. $\square$

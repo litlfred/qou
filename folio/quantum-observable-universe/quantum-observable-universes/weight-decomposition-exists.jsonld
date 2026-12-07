@@ -27,7 +27,7 @@
     "weight",
     "decomposition"
   ],
-  "leanRef": "qou:QOU.WeightDecomposition.ofMaximalTorus",
+  "leanRef": "qou:QOU.WeightDecompositionExists.weight_decomposition_exists",
   "text": "weight-decomposition-exists.md",
   "leanSource": "weight-decomposition-exists.lean",
   "provenance": "authored"

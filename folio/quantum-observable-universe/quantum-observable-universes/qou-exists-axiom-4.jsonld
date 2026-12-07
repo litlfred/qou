@@ -25,7 +25,7 @@
     "exterior-power",
     "ribbon"
   ],
-  "leanRef": "qou:QOU.Core.exists_axiom_4_volume",
+  "leanRef": "qou:QOU.QuantumObservableUniverse.exists_axiom_4_volume",
   "text": "qou-exists-axiom-4.md",
   "leanSource": "qou-exists-axiom-4.lean",
   "provenance": "authored"

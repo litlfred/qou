@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-q-beta-c-k-recursion-from-habiro-q-difference",
+  "@id": "papers/quantum-observable-universe/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:q-beta-c-k-recursion-from-habiro-q-difference",
-  "kind": "proposition",
+  "label": "conj:q-beta-c-k-recursion-from-habiro-q-difference",
+  "kind": "conjecture",
   "title": "$c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation — depth-$d$ linear recursion on $c_k$ from the $q$-shift kernel $R(q,\\xi)$ acting on $F(\\xi)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-hahn-exton-second-order-qdifference",
@@ -22,7 +22,7 @@
     "papers/quantum-observable-universe/blocks/prop-coloured-jones-q-holonomic"
   ],
   "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-q-bessel-c-k-recurrence-cfinite"
+    "papers/quantum-observable-universe/blocks/rem-q-bessel-c-k-recurrence-cfinite"
   ],
   "cites": [
     "references/jones1987",

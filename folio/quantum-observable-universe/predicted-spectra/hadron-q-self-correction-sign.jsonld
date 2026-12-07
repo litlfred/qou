@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hadron-q-self-correction-sign",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hadron-q-self-correction-sign",
+  "kind": "proposition",
+  "title": "Sign of the hadron self-deformation of $q$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hadron-q-self-correction",
+    "papers/quantum-observable-universe/blocks/def-quantum-planck-constant"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hadron-q-self-correction"
+  ],
+  "tags": [
+    "effective-q",
+    "hadron",
+    "linking-number",
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.Archimedean.qEff_sign",
+  "text": "hadron-q-self-correction-sign.md",
+  "provenance": "authored"
+}

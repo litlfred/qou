@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Half-life regimes and the $q$-landscape",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-hadron-half-life"
+    "papers/quantum-observable-universe/blocks/def-hadron-half-life"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-hadron-half-life",
+  "interprets": "papers/quantum-observable-universe/blocks/def-hadron-half-life",
   "tags": [
     "half-life",
     "beta-decay",

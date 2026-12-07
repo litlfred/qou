@@ -2,12 +2,12 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
+    { kind: "note", body: "(Resolved 2026-12-07: QOU.SpectralChartCorrespondence.spectral_chart_correspondence now proves the chart transition zw = q⁻¹ in the quantum plane xy = q·yx, with the classical case zw = 1.) Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
     {
       kind: "status",
       date: "2026-09-06",
       body:
-        "**The categorical half was an axiom that asserted nothing, and is " +
+        "(Resolved 2026-12-07: QOU.SpectralChartCorrespondence.spectral_chart_correspondence now proves the chart transition zw = q⁻¹ in the quantum plane xy = q·yx, with the classical case zw = 1.) **The categorical half was an axiom that asserted nothing, and is " +
         "now a one-line theorem.** `chart_glue_from_spectrum` stood as an " +
         "`axiom` for `∃ κ : R, κ = ↑bed.lam_sym⁻¹` -- an existential whose " +
         "witness is named in its own body, so `⟨_, rfl⟩` closes it for any " +
@@ -36,7 +36,7 @@ export default proposition({
     "categorical",
   ],
   proofs: ["prf:spectral-chart-correspondence"],
-  lean: { ref: "qou:QOU.spectral_chart_correspondence",
+  lean: { ref: "qou:QOU.SpectralChartCorrespondence.spectral_chart_correspondence",
     validation: "not_checked",
   },
   uses: [],

@@ -27,7 +27,7 @@ export default conjecture({
   ],
   foreshadows: ["conj:dilogarithm-archimedean-limit"],
   uses: [
-    "prop:quantum-dilogarithm-volume",
+    "def:quantum-dilogarithm-volume",
     "conj:dilogarithm-archimedean-limit",
     "conj:mass-endomorphism",
     "prop:cosimplicial-crossed-groupoid",
