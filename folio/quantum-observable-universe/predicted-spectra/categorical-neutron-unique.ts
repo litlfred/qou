@@ -14,7 +14,6 @@ export default proposition({
   proofs: ["prf:categorical-neutron-unique"],
   tags: ["uniqueness", "neutron"],
   authorNotes: [
-    { kind: "status", date: "2026-12-07", body: "Statement wording (owner card 2026-12-07, 'Draft all fixes as PRs'): 'S_3 symmetry ensures independence from position' holds for closures up to isotopy, not for normal forms; reworded accordingly." },
     {
       kind: "caveat",
       date: "2026-11-29",

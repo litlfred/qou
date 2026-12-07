@@ -3,7 +3,6 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:trace-ratio-observable",
   authorNotes: [
-    { kind: "status", date: "2026-12-07", body: "Statement wording (owner card 2026-12-07, 'Draft all fixes as PRs'): the modelling postulate the proof rests on is now stated in the statement, and 'emerges'/'predicts'/'governs' wording that presented it as derived is dropped." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration trace_ratio_observable proves that the product of squared ratios over $i \\le A$ reduces to the product over $i \\le p$ when the factors agree for $i > p$; the proportionality to $|\\mathcal{M}_q|^2$ is not formalised." },
   ],
   title:

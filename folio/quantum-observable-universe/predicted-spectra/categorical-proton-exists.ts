@@ -2,7 +2,6 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "status", date: "2026-12-07", body: "Statement wording (owner card 2026-12-07, 'Draft all fixes as PRs'): LP/Frobenius stability was asserted without a Gram computation; it is now stated as expected but not established." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration CategoricalProton.exists proves only that the structure CategoricalProton is inhabited, by the zero witness; existence of $\\mathcal{B}_3(\\mathfrak{u},\\mathfrak{u},\\mathfrak{d})$ in $H_3(q)$ and its Frobenius stability are not formalised." },
     {
       kind: "caveat",

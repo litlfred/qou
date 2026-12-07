@@ -22,7 +22,6 @@ export default proposition({
     "convention-c",
   ],
   authorNotes: [
-    { kind: "status", date: "2026-12-07", body: "Wording fixed (owner card 2026-12-07, 'Draft all fixes as PRs'): the collapse onto a lower-dimensional face of the spectrahedron needs G to be positive semidefinite at the zero; only the rank drop (det G = 0) is established, so the face claim is now conditional on that. lean.ref corrected from QOU.MassTheory to QOU.Archimedean, the namespace the declaration is in." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): — convention D is a root of the determinant as a polynomial in $z$, which is `QOU.Interactions.GramMatrixH3Symbolic.gramMatrixD_det_eq_zero` (with" },
     {
       kind: "caveat",

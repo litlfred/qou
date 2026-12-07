@@ -10,7 +10,4 @@ export default conjecture({
     "def:transfer-matrix-operator",
   ],
   tags: ["groebner-basis", "normal-form", "valley-of-stability", "markov-trace", "nuclear-structure"],
-  authorNotes: [
-    { kind: "status", date: "2026-12-07", body: "Split off thm:optimal-normal-form-valley (owner card 2026-12-07, 'Draft all fixes as PRs'): these were the unproved parts of the old theorem statement." },
-  ],
 });
