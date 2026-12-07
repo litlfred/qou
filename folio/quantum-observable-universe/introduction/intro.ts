@@ -9,7 +9,9 @@ export default introduction({
   label: "prose:intro-philosophical-ramblings",
   renamedFrom: ["sec:introduction-overview", "sec:introduction-philosophical-ramblings"],
   meta: { position: "opening" },
+  // Epigraph (Born) at the head of the block (owner, 2026-12-07). It enters no proof.
   cites: [
+    "born1978",
     "wigner1960",
     "heisenberg1958",
     "leibniz-clarke1717",

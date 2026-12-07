@@ -13,6 +13,7 @@
   "label": "prose:intro-philosophical-ramblings",
   "kind": "prose",
   "cites": [
+    "references/born1978",
     "references/wigner1960",
     "references/heisenberg1958",
     "references/leibniz-clarke1717",
