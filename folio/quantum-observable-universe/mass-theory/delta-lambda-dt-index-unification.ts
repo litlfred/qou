@@ -26,6 +26,7 @@ export default proposition({
   },
   uses: [
   ],
+  proofs: ["prf:delta-lambda-dt-index-unification"],
   tags: [
     "delta-lambda",
     "dt-index",
