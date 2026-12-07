@@ -1,0 +1,7 @@
+# Retired to the Recycle Bin: retired-lean/base-ring-regressions-2026-12-07
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-07 | `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HalfTwistTwoDimBlock.lean` | 33c3399b43 | Field statement restated over CommRing R with unit hypotheses (Ring.inverse), base-ring drain qou-w4la, milestone qou-ifwe | No fractions.  Lots doing divided powers.   Follow corpus | kept |
