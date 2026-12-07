@@ -49,7 +49,7 @@ clause (1) fixes the geometric *object* the roots label without fixing the
 *count*, and no clause here should be read as asserting that the Hecke depth
 equals the tetrahedron count — that identification is asserted in
 [thurston-relaxation](#sec:thurston-relaxation) as the "GB-PL bijection" and
-is not established here.
+is pending.
 
 ## Relation to the structural form of Kashaev
 
