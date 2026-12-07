@@ -73,6 +73,15 @@ Written out order by order as q → 1:
 
 `ħ²I → 12 Vol` while the tower itself → 0 in both orientations (between q = 1.05 and 1.02, `M_S` falls about 70-fold for a 2.4-fold drop in ħ, roughly `ħ^4.8`). So the two sides differ already at the leading order, by about seven powers of ħ: the identity is a classical-limit pole, the tower is a quantum correction that vanishes classically. No choice of unit, vacuum form or orientation changes an order in ħ. For the tower to produce `Vol/ħ²` its fugacities would have to grow like `exp(c/ħ)` (then `f(x) ≈ (ln x)²/2` gives an `ħ⁻²` term), the growth of a Kashaev-type invariant, which the colour-fidelity ratios on `β_Bor` do not have.
 
+**Proved (owner, 2026-12-07: "can you try and prove?").** [`QOU/Transcendental/MassTheory/MTower/ProtonTowerPoleOrder.lean`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MTower/ProtonTowerPoleOrder.lean), sorry-free, axioms `propext, Classical.choice, Quot.sound` only, `Vol(4₁)` a free parameter `v > 0`:
+
+- `fBor_one`: `F_Bor(1) = 6`, so `ħ_q² I(q) → 12 v`, a double pole;
+- `no_double_pole`: the tower bound `m q²(q² − 1) ≤ m_e B` and `m ħ_q² ≥ c m_e` (`c > 0`) force `c q⁴(q + 1) ≤ B(q − 1)`: the tower allows at most a simple pole;
+- `identity_exceeds_tower_bound`: for every `v > 0`, on a right neighbourhood of `q = 1`, `([2]² − 1)(q⁴ + 1) < I(q) q²(q² − 1)`;
+- `identity_ne_tower_mass`: on that neighbourhood, `m_e I(q)` is not `U·|M|` for any word, truncation and colour data of the ruled tower.
+
+This covers every word in the ruled orientation (item 10). The reversed orientation is only measured (T2, T3), not proved.
+
 ## 4. What would have to be true
 
 For the identity to come from the tower, the tower must read the trace in the direction that grows (orientation `R̂_k`, not `1/R̂_k`), or carry an unbounded leading term that is not a slot value, and its constant `−12` must then be the tower's vacuum or framing term. Neither is in the ruled tower, and reversing item 10 alone (T2) falls short by 82 to 98 %. Changing the unit by the missing factor would be a fit.
