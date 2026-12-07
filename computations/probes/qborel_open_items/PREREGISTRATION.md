@@ -1,6 +1,6 @@
 # Preregistration: the exact-growth divisor for the deuteron-wall series, and the Habiro and q-Borel–Laplace routes for the involution series G
 
-Issue (this PR). Beans `qou-hok7`, `qou-ix0x`. Follows PR #12706. Written 2026-12-07 before any
+Issue #12723. Beans `qou-hok7`, `qou-ix0x`. Follows PR #12706. Written 2026-12-07 before any
 number below was computed. Exact only: integers, Fraction, `fmpz_poly`, Arb balls with proved
 radii (q₀ from `qou_substrate.exact.q0_ball`). No float64, no Padé, no fit, nothing wired.
 
