@@ -161,3 +161,35 @@ the permutation of `V` in `S₃`.
   +0.0056 %, is about 50 times the experimental uncertainty of `Q = m_n − m_p − m_e`.
   So the rule is a near hit, not a match at experimental precision.
 - Classification: **conditional**, on the per-strand release postulate.
+
+## Pass 6: [2]/2 per strand as a loop-value ratio
+
+Preregistered in `computations/probes/neutron_loop_release/PREREGISTRATION.md` before any
+computation. Probe: `computations/probes/neutron_loop_release/probe.py`, result `result.json`.
+Lean: `QOU/Nuclear/NeutronLoopRelease.lean` (sorry-free).
+
+**Reading.** V³ returns every strand: perm(V³) = id has 3 cycles, while perm(V) has 1. The
+returned identity closes to three loops. Each loop has quantum dimension [2] = 2 + P and
+classical value 2. The release factor is then qtr(1₃)/tr_cl(1₃) = ([2]/2)³. The excess per
+loop is exactly P/2 (`two_eq_two_add_pressure`). The quantum dimension splits over the
+irreducibles as [2]³ = [4] + 2[2] (`two_cube_eq_irreps`).
+
+**Results.**
+
+| Check | Outcome |
+|---|---|
+| C1: cycles of perm(V³) | 3 (perm(V) alone: 1, which would give κ = 1/2 and −1.08 %) |
+| C2: cell normalisation | The per-state ruling (2026-12-05) already multiplies by [2]³/3. The reading adds a second [2]³, so the corrected cell carries [2]⁶ |
+| C3: decoy family, 55 products of [n]/n (n = 2..6, up to 3 factors) × q⁻² | 1 hit within 0.01 % (([2]/2)³, +0.0056 %); next closest [3]/3 at −0.18 %; chance estimate ≈ 0.03 hits |
+
+**Status.**
+
+- The per-strand factor is no longer a free postulate. It is the quantum-to-classical ratio
+  of the loop value, and its excess is the pressure. The remaining modelling step is L3:
+  that the release multiplies the cell by this ratio.
+- C2 is the open question. The cell would then carry [2]⁶ = (qdim of the 3 strands)², a
+  squared-dimension weight of the kind state sums use. Whether that is a natural weight or a
+  double count of the per-state normalisation must be settled before any content changes.
+- The decoy family was chosen after pass 5 found the hit, so the chance estimate is a guide,
+  not a test.
+- Classification: **conditional**, on L3 and on resolving C2.
