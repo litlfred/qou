@@ -28,7 +28,7 @@
  "T7": true,
  "T7_two_q0": "2.01089686670712",
  "allPreregisteredExactPassed": true,
- "scriptCommitSha": "54b0d1554bd753d93bf5b9423207c138a2ea7ac9",
+ "scriptCommitSha": "d9808c31443111c001d3b7417776a6ced0b9f243",
  "q0Anchor": "independent",
  "q0AnchorReason": "q0 used only for numerical illustration; every tested identity is exact in q"
 }
