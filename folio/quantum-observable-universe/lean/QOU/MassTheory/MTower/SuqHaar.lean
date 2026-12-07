@@ -335,6 +335,35 @@ theorem stabilisation_forces_framing {E : G → M} (hE : Function.Injective E) {
   have ha : a = -1 := eq_neg_one_of_two_mul (by linear_combination h1 + h2)
   exact ⟨ha, by linear_combination h1 - ha⟩
 
+/-- **The bar prefactor selects `a = −1`.** Let `E` be an injective exponential into a domain
+`R` (`E 0 = 1`, `E (x + y) = E x * E y`) with `E 2 = q²` for a unit `q`, and `1 + q² ≠ 0`. Then
+`(1 + q⁻²)·E(−a) = (1 + q²)·E(a)` iff `a = −1`. With `E x = q ^ x`, `q > 1`, this is the
+real-power form. -/
+theorem bar_prefactor_iff {R : Type*} [CommRing R] [IsDomain R] {E : G → R}
+    (hE : Function.Injective E) (h0 : E 0 = 1) (hadd : ∀ x y, E (x + y) = E x * E y)
+    (q : Rˣ) (h2 : E 2 = (q : R) ^ 2) (hq : (1 : R) + (q : R) ^ 2 ≠ 0) {a : G} :
+    (1 + ((q⁻¹ : Rˣ) : R) ^ 2) * E (-a) = (1 + (q : R) ^ 2) * E a ↔ a = -1 := by
+  have huv : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  constructor
+  · intro h
+    have h' : (1 + (q : R) ^ 2) * (E (-a) - E (2 + a)) = 0 := by
+      rw [hadd, h2]
+      linear_combination (q : R) ^ 2 * h
+        + (-(E (-a)) * ((q : R) * ((q⁻¹ : Rˣ) : R) + 1)) * huv
+    rcases mul_eq_zero.mp h' with h1 | h1
+    · exact absurd h1 hq
+    · have := hE (sub_eq_zero.mp h1)
+      exact eq_neg_one_of_two_mul (by linear_combination -this)
+  · rintro rfl
+    have hu : E 1 * E (-1) = 1 := by rw [← hadd, add_neg_cancel, h0]
+    have h11 : E 1 * E 1 = (q : R) ^ 2 := by rw [← hadd, ← h2]; norm_num
+    have key : E 1 * ((1 + ((q⁻¹ : Rˣ) : R) ^ 2) * E (- -1)) = E 1 * ((1 + (q : R) ^ 2) * E (-1)) := by
+      rw [neg_neg]
+      linear_combination (1 + ((q⁻¹ : Rˣ) : R) ^ 2) * h11 - (1 + (q : R) ^ 2) * hu
+        + ((q : R) * ((q⁻¹ : Rˣ) : R) + 1) * huv
+    have hE1 : E 1 ≠ 0 := fun h => by simp [h] at hu
+    exact mul_left_cancel₀ hE1 key
+
 end InjectiveExponential
 
 end QOU.MTowerF10
