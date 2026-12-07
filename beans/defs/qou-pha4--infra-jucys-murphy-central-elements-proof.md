@@ -1,13 +1,13 @@
 ---
 # qou-pha4
 title: 'Infra: Jucys-Murphy central elements proof'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-04T01:39:43Z
-updated_at: 2026-12-07T13:35:51Z
+updated_at: 2026-12-07T16:24:13Z
 parent: qou-1oif
 ---
 
@@ -27,3 +27,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
 Claimed. Measured on main e38f29984: JM commutation and e_d centrality are already proved in HeckeTemperleyLieb/GeneralNJucysMurphyAndBernsteinCenter.lean (`heckeJM_comm`, `heckeJM_elemSymm_central`, any CommRing, q·qi = 1). What was open: the content block prop:jucys-murphy-central-elements-qou still pointed its lean.ref at the self-assuming `jm_esymm_central` (centrality as a structure field). Rewiring it to derived theorems `jm_elements_commute_hecke` / `jm_esymm_central_hecke` on branch claude/project-thread-n7g1c5. The Murphy spectrum field stays.
 - PR https://github.com/litlfred/qou/pull/12879 (issue #12878), head 429a98f379d4. Merge needs the owner. Status stays in-progress until it lands.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Done: PR #12879 merged 2026-12-07.
