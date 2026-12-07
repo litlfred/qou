@@ -27,7 +27,7 @@
     "ref": "sim:ring-mesh-stepper",
     "title": "Ring Mesh Stepper",
     "path": "simulators/qou_ring_mesh.html",
-    "commit": "7ffaf433ef2a07057b382aff7b8df415ec09a14c",
+    "commit": "8e777ce0a98a9b8eeb301383e8387e50f23c8e7b",
     "uncommittedChanges": [],
     "files": {
       "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
@@ -59,7 +59,7 @@
     "sha256": "f61e2805e489ba635f7bb585ae7de11d9a863f7de19a953e4498426f52c7b3c6"
   },
   "sceneUrl": "simulators/qou_ring_mesh.html?mod=101&model=step&q=3&rule=pressure&scene=slit&steps=60",
-  "generatedAt": "2026-12-07T19:01:46Z",
+  "generatedAt": "2026-12-07T19:02:42Z",
   "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 158.0.8127.88)",
-  "generatedWith": "Generated with: Ring Mesh Stepper (sim:ring-mesh-stepper), view slit-60-steps, mod = 101, model = step, q = 3, rule = pressure, scene = slit, steps = 60; simulators/qou_ring_mesh.html at 7ffaf43 (qou-mesh 0.1.0); no random seed; output sha256 f61e2805e489; 2026-12-07."
+  "generatedWith": "Generated with: Ring Mesh Stepper (sim:ring-mesh-stepper), view slit-60-steps, mod = 101, model = step, q = 3, rule = pressure, scene = slit, steps = 60; simulators/qou_ring_mesh.html at 8e777ce (qou-mesh 0.1.0); no random seed; output sha256 f61e2805e489; 2026-12-07."
 }
