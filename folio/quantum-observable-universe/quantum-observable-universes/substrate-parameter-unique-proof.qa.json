@@ -1029,6 +1029,36 @@
         "severity": "critical",
         "evidence": "The Lean is tautological (the TS comment admits it). The proof logic holds given positivity, but positivity cites positive-definite-dagger, which the stochastic-mechanics review found false. The statement also carries empirical claims (\"q varies with energy scale\"; \"q₀ is empirical\").",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "5264bd95332f",
+          "ts": "c7a65bf99f2a"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:23:18.000Z",
+        "reviewed_sha": "f1bbaff3542ace0af5f46b0a1f3020a9e79252db",
+        "notes": "Rewritten: the candidate set is now correctly {lambda_+, lambda_-} (the old set {lambda_+, -lambda_-^-1} collapsed to one element), and uniqueness follows because lambda_+ lambda_- = -1 makes exactly one real eigenvalue positive. Warn: positivity is a requirement the proof cannot derive from prop:positive-definite-dagger (positivity there is a hypothesis on the Frobenius form); the statement also carries empirical sentences (q varies with energy, q_0 empirical); owner item."
+      },
+      {
+        "field_hash": {
+          "md": "e7b60c422cf2",
+          "ts": "c7a65bf99f2a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:26.000Z",
+        "reviewed_sha": "e3a0fa1fdb9ca9f4b31525328dbd0d8f483e9c66",
+        "notes": "Statement now assumes the hypotheses of the existence theorem, real eigenvalues and q > 0; the proof's selection of the unique positive eigenvalue from lambda_+ lambda_- = -1 proves exactly that. Empirical sentences moved to rem:aether-parameter-field."
       }
     ],
     "da-lean-narrative-divergence": [

@@ -242,6 +242,36 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes ('we' to impersonal) and label references replaced by descriptive pointers. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean builds F from a given Laplace L. The proof uses i ∈ ℤ[q,q⁻¹], but that ring has no square root of −1, so exp_q(iξ·) is not defined over the stated ground ring."
+      },
+      {
+        "field_hash": {
+          "md": "c3a4c2884e12",
+          "ts": "62f5e034d164"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:19:02.000Z",
+        "reviewed_sha": "1dedb5ce616518ca38c918c0bb40458c6cc3dd4c",
+        "notes": "Rewritten: the Wick rotation is placed over R[i,q^{+-1}] (prop:categorical-coordinate-ring), and the proof says Z[q,q^-1] has no square root of -1; monoidality is stated as inherited from L's, which is not established; the Peter-Weyl identification is stated as not given. Warn: statement's ground ring and Peter-Weyl claim are not supported; owner item."
+      },
+      {
+        "field_hash": {
+          "md": "cb5795ff2d5d",
+          "ts": "d9ebe639316d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:25.000Z",
+        "reviewed_sha": "e3a0fa1fdb9ca9f4b31525328dbd0d8f483e9c66",
+        "notes": "Statement now places F over R[i,q^{+-1}] and makes the convolution identity conditional on conj:categorical-laplace-monoidal, exactly as the proof (and the Lean, which takes a multiplicative Laplace transform as input) derives it; the Peter-Weyl reading is conj:categorical-fourier-peter-weyl."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1597,6 +1627,36 @@
         "reviewed_at": "2026-11-28T22:22:59.457Z",
         "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
         "notes": "Removed templated strategy preamble; proof states the construction/uniqueness argument directly (qou-9iqh)."
+      },
+      {
+        "field_hash": {
+          "md": "c3a4c2884e12",
+          "ts": "62f5e034d164"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:19:02.000Z",
+        "reviewed_sha": "1dedb5ce616518ca38c918c0bb40458c6cc3dd4c",
+        "notes": "Strategy preamble removed; the proof opens with the mathematical idea (F is L along the imaginary axis)."
+      },
+      {
+        "field_hash": {
+          "md": "cb5795ff2d5d",
+          "ts": "d9ebe639316d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:25.000Z",
+        "reviewed_sha": "e3a0fa1fdb9ca9f4b31525328dbd0d8f483e9c66",
+        "notes": "Proof opens with the mathematical idea (F is L along the imaginary axis); no strategy preamble or commentary."
       }
     ],
     "trap-thesis-restatement": [

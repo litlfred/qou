@@ -58,7 +58,7 @@ export default proposition({
         "quantum-pressure bound $\\mathrm{cond} \\le 1 + C_0\\hbar_q^2$ for " +
         "$q > 1$, and (e) a $q = 1$ degeneration clause. It carried a " +
         "conditional banner on `conj:q-aubin-lions`, `conj:ns-counterexample`, " +
-        "`conj:critical-exponent`, `prop:blowup-yekutieli` and " +
+        "`conj:critical-exponent`, `def:blowup-yekutieli` and " +
         "`conj:regularity-breakdown`, and `uses` " +
         "`conj:vorticity-lower-bound`, `rem:c-aether-via-levi`. **All of " +
         "(a)–(e) are removed.** In dimension $3$ a plane field has complex rank " +

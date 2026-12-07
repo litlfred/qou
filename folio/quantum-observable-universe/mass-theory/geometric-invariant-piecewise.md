@@ -69,7 +69,7 @@ $$
   = 1.
 $$
 
-For torus knots (which are self-dual under the :refterm[descent involution]{#descent-involution}),
+For torus knots (which are self-dual under the :refterm[descent projection]{#descent-involution}),
 the pairing goes through the CS functional, and $\hbar_q^2$ appears
 multiplicatively because the torus knot's phase *is* the pairing.
 

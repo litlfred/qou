@@ -652,8 +652,8 @@ Measured at `q₀` under convention D:
 
 **The admissible interface band lies strictly between the two isospin weights.**
 No admissible `d` reaches either one, and the misses are not marginal — 63 % and
-23 %, with the two reductions below holding for all `q < 1.4656` and `q < 1.1939`
-respectively, so `q₀ = 1.10998` clears both with room (7.56 % on the tighter).
+23 %, with the two reductions below holding for all `q < 1.4656` and `q < 1.2499`
+respectively, so `q₀ = 1.10998` clears both with room (12.6 % on the tighter).
 This is not a knife-edge and it will not be fixed by a better `q`.
 
 So the two mechanisms compute on **disjoint sets**. Using the T = 0 projector
@@ -672,8 +672,8 @@ Bean `qou-o3ta`.
 /-- **The T = 1 weight is above the interface ceiling.**
 
 `μ₊ > z`. The hypothesis is the reduced inequality `z(q + q⁻¹) < z + q⁻¹`, which
-for `z = q³/(q²+1)` is equivalent to `q⁵ < q² + 1` and so holds for
-`q < 1.193859…`. At `q₀` the two sides are `1.68490` and `2.23205`. -/
+for `z = q³/(q²+1)` is equivalent to `q⁵ − q⁴ + q³ − q² − 1 < 0` and so holds for
+`q < 1.249852…`. At `q₀` the two sides are `1.23205` and `1.51361`. -/
 theorem mu_triplet_above_ceiling (q z : R) (hs : 0 < q + q⁻¹)
     (hred : z * (q + q⁻¹) < z + q⁻¹) : z < (z + q⁻¹) / (q + q⁻¹) :=
   (lt_div_iff₀ hs).mpr hred

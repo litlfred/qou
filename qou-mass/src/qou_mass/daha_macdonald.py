@@ -6,6 +6,11 @@ import os
 from pathlib import Path
 
 import mpmath as mp
+import sympy as sp
+
+# Exact layer (bean qou-sdx6, milestone qou-sdx0): the principal evaluation is a
+# rational function in Q(q, t), built exactly; the pinned q0 enters only at the end.
+Q_SYM, T_SYM = sp.symbols("q t")
 
 
 def _canonical_q0() -> mp.mpf:
@@ -35,45 +40,67 @@ def leg_length(partition, i, j):
     return count
 
 
+def macdonald_principal_eval_exact(partition) -> sp.Expr:
+    """P_lambda(1, t, t^2, ...; q, t) by the hook-length product, exactly in Q(q, t)."""
+    n_lambda = sum(i * partition[i] for i in range(len(partition)))
+    res = T_SYM ** n_lambda
+    for i, row in enumerate(partition):
+        for j in range(row):
+            a = arm_length(partition, i, j)
+            l = leg_length(partition, i, j)
+            res *= (1 - Q_SYM ** a * T_SYM ** (l + 1)) / (1 - Q_SYM ** (a + 1) * T_SYM ** l)
+    return sp.factor(sp.cancel(res))
+
+
+def equals_minus_one_roots(expr_q: sp.Expr) -> list:
+    """Exact real roots q > 0, q != 1 of expr_q(q) = -1: algebraic numbers (CRootOf of an
+    explicit Z-polynomial), never iterates."""
+    num, _den = sp.fraction(sp.cancel(sp.together(expr_q + 1)))
+    poly = sp.Poly(num, Q_SYM)
+    return [r for r in sp.real_roots(poly) if r > 0 and r != 1]
+
+
 def macdonald_principal_eval(partition, q, t) -> mp.mpf:
-    """Evaluates P_lambda(1, t, t^2, ...) using the hook-length product at >= 80 dps."""
+    """Evaluates P_lambda(1, t, t^2, ...) at (q, t): the exact form, cut at the end."""
     with mp.workdps(max(80, mp.mp.dps)):
         q_mp = q if isinstance(q, mp.mpf) else mp.mpf(str(q))
         t_mp = t if isinstance(t, mp.mpf) else mp.mpf(str(t))
-        one = mp.mpf(1)
-        n_lambda = sum(i * partition[i] for i in range(len(partition)))
-        res = t_mp ** n_lambda
-        for i, row in enumerate(partition):
-            for j in range(row):
-                a = arm_length(partition, i, j)
-                l = leg_length(partition, i, j)
-                num = one - (q_mp ** a) * (t_mp ** (l + 1))
-                den = one - (q_mp ** (a + 1)) * (t_mp ** l)
-                res *= (num / den)
-        return res
+        f = sp.lambdify((Q_SYM, T_SYM), macdonald_principal_eval_exact(partition), modules="mpmath")
+        return mp.mpf(f(q_mp, t_mp))
 
 
 if __name__ == "__main__":
-    mp.mp.dps = 80
     q0 = _canonical_q0()
-    one = mp.mpf(1)
 
+    # t as an exact monomial in q: each specialisation is a rational function of q alone.
     t_choices = {
-        "t = q": q0,
-        "t = q^2": q0 ** 2,
-        "t = 1/q": one / q0,
-        "t = -q": -q0,
-        "t = -1/q": -one / q0,
+        "t = q": Q_SYM,
+        "t = q^2": Q_SYM ** 2,
+        "t = 1/q": 1 / Q_SYM,
+        "t = -q": -Q_SYM,
+        "t = -1/q": -1 / Q_SYM,
     }
 
     results = {}
     print("Testing DAHA/Macdonald principal evaluations for c_2 (partition [2])")
 
     partition = [2]
-    for label, t_val in t_choices.items():
-        y_2 = macdonald_principal_eval(partition, q0, t_val)
-        print(f"{label}: P_[2](t^rho; q, t) = {mp.nstr(y_2, 12)}")
-        results[label] = mp.nstr(y_2, 50)
+    P_exact = macdonald_principal_eval_exact(partition)
+    print(f"P_[2](t^rho; q, t) = {P_exact}")
+    for label, t_expr in t_choices.items():
+        y_exact = sp.factor(sp.cancel(P_exact.subs(T_SYM, t_expr)))
+        roots = equals_minus_one_roots(y_exact)
+        with mp.workdps(80):  # the one cut at the pinned q0
+            y_2 = mp.mpf(sp.lambdify(Q_SYM, y_exact, modules="mpmath")(q0))
+            hits_q0 = [str(r) for r in roots if abs(mp.mpf(sp.N(r, 80)) - q0) < mp.mpf("1e-40")]
+        print(f"{label}: P_[2] = {y_exact} = {mp.nstr(y_2, 12)} at q0; "
+              f"roots q > 0 of P = -1: {[str(r) for r in roots]}; at q0: {hits_q0 or 'none'}")
+        results[label] = {
+            "exact": str(y_exact),
+            "minus_one_roots_q_pos": [str(r) for r in roots],
+            "q0_is_root": bool(hits_q0),
+            "value_at_q0": mp.nstr(y_2, 50),
+        }
 
     witness_path = os.path.join(os.path.dirname(__file__), "..", "..", "..", "computations", "qbeta", "qbeta-daha-macdonald.witness.json")
     with open(__file__, "rb") as f:
@@ -83,7 +110,7 @@ if __name__ == "__main__":
         "script_hash": script_hash,
         "q0": mp.nstr(q0, 50),
         "results": results,
-        "conclusion": "Checking if any natural t gives -1",
+        "conclusion": "Exact: for each t = ±q^{±1}, q^2, the real roots q > 0 of P_[2] = -1 are listed as algebraic numbers; q0 is compared to them only at the end",
     }
 
     with open(witness_path, "w") as f:

@@ -9,6 +9,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:chirality-writhe-ribbon-derivation"],
+  proofs: ["prf:chirality-dual-space-derivation"],
   tags: [
     "chirality",
     "dual-space",

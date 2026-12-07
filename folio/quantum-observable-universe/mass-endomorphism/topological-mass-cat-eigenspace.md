@@ -1,7 +1,7 @@
 *Let $\alpha = (\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho$
 form the categorical :refterm[mass integrand]{#mass-identity} of a closed cycle $\varrho$. When
 the [Frobenius pairing](#def:frobenius-pairing) is compatible with the
-$*$-involution, the :refterm[descent]{#descent} involution $\hat{\tau}_n$ produces an
+$*$-involution, the :refterm[descent projection]{#descent-involution} $\hat{\tau}_n$ produces an
 orthogonal decomposition $\alpha = \hat{\tau}_n(\alpha) + (\alpha - \hat{\tau}_n(\alpha))$ into descended and transient
 components, and the Frobenius norm satisfies*
 

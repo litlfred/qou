@@ -16,5 +16,6 @@ export default theorem({
     validation: "leanok",
   },
   uses: ["thm:flat-tetrahedron-zero-volume"],
+  proofs: ["prf:kummer-bloch-wigner-identity"],
   cites: ["milnor1982", "zagier1986"],
 });
