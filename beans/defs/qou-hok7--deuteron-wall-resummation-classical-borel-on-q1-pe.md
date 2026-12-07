@@ -1,7 +1,7 @@
 ---
 # qou-hok7
 title: 'Deuteron-wall resummation: classical Borel on q=1 period is the WRONG transform (substrate object is q-Gevrey) -> reopen; needs q-Borel of Z_n(q0)'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -2225,3 +2225,6 @@ Thread "Research q-Borel–Laplace on located cuts". Items: exact-growth divisor
 
 ## 2026-12-07 — RESULT: the exact-growth divisor q0^{deg Z_n} has no positive Laplace kernel (PR #12727, issue #12723)
 `t_n = q0^{n² − H_min(n)}` is not a moment sequence of any positive measure: order-3 Hankel determinant −0.0485320 (certified; also negative at k = 4–7, 10). With `b_n = e^{REV_n}/n ≥ 1/n` the positive direction is singular (Pringsheim). Together with #12706, the deuteron-wall series has no positive-kernel q-Borel–Laplace sum at either divisor. Measured: REV_n/n falls 0.7295 → 0.6457 on n = 20..45; REV_n/√n still rises (3.26 → 4.33), so Θ(√n) is not settled by this range. Audit `docs/audits/2026-12-07-qborel-exact-growth-and-involution-series.md`.
+
+## 2026-12-07 — no derived q-holonomic binding period (PR #12768; owner card "Look for a derived period")
+The derived period `a_D^{(n)} = S^bal(n;q)/n` is not q-holonomic: its level-1 q-Borel transform is entire of infinite q-order, so it solves no linear q-difference equation (Ramis 1992 Thm 4.8) and its theta q-Laplace sum is +∞. S^bal is not the q-holonomic carrier f_n (S^bal/f_n is never a monomial for 3 ≤ n ≤ 14), and it satisfies no recurrence of degree ≤ 2 in q^n. Every q-holonomic period (f_n/[n]_q, f_n/n) rests on a chosen q-lift, so nothing was summed; a sum now needs the owner's named choice. Audit `docs/audits/2026-12-07-qborel-derived-period.md`.

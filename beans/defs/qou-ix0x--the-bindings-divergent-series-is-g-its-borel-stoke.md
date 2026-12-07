@@ -1,7 +1,7 @@
 ---
 # qou-ix0x
 title: The binding's divergent series is G, its Borel-Stokes plane is EMPTY, and the untried summation is the Habiro/cyclotomic one
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -564,3 +564,6 @@ Thread "Research q-Borel–Laplace on located cuts". Items: exact-growth divisor
 
 ## 2026-12-07 — RESULT: the Habiro route fails at q = −1; the q-Borel–Laplace route works (PR #12727, issue #12723)
 On the q-involution numbers f_m (f_{m+2} = f_{m+1} + [m+1]_q f_m): `f_m(−1) = 2^{⌊m/2⌋}` (proof), so `Σ f_m x^m` does not converge in the Habiro ring for any x ∈ ℤ[q^{±1}] with x(−1) ≠ 0, including ℏ_q and ℏ_q²; f_m mod Φ_N is never zero for N = 3..12, m ≤ 400. `G(X) = Σ f_m X^m` solves `qX²G(qX)/(q−1) = G(X)(1 − X + X²/(q−1)) − 1`; its q-Borel transform (Q = q0^{1/2}, kernel Q^{m(m−1)/2}) is meromorphic with poles on ±RQ^k, R = 0.3230914085…, nonzero residue at R. Theta q-Laplace at X = ℏ_q: 1.12418675–1.12418716 over one period of λ (q-Stokes spread 3.6e-7 relative), each solving G's equation. Not a binding prediction: no 1/n (not q-holonomic) and no energy scale; a q-holonomic period such as f_m/[m]_q is a named choice for the owner. Audit `docs/audits/2026-12-07-qborel-exact-growth-and-involution-series.md`.
+
+## 2026-12-07 — no derived q-holonomic binding period (PR #12768; owner card "Look for a derived period")
+The derived period `a_D^{(n)} = S^bal(n;q)/n` is not q-holonomic: its level-1 q-Borel transform is entire of infinite q-order, so it solves no linear q-difference equation (Ramis 1992 Thm 4.8) and its theta q-Laplace sum is +∞. S^bal is not the q-holonomic carrier f_n (S^bal/f_n is never a monomial for 3 ≤ n ≤ 14), and it satisfies no recurrence of degree ≤ 2 in q^n. Every q-holonomic period (f_n/[n]_q, f_n/n) rests on a chosen q-lift, so nothing was summed; a sum now needs the owner's named choice. Audit `docs/audits/2026-12-07-qborel-derived-period.md`.
