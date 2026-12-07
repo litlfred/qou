@@ -53,8 +53,25 @@
         "reviewed_at": "2026-12-07T22:01:57.798Z",
         "reviewed_sha": "6612eb3267dee03c4117f14981dace995929e49f",
         "evidence": "Re-reviewed after the Jones paragraph became a statement. The branching sentence (link-state cell modules W_j, restriction filtration with quotients W_{j-1}, W_{j+1}, chi_{M+1,j} = chi_{M,j-1} + chi_{M,j+1}) = AetherTLCellTower.cellChar_incl (via inclShape, rep_incl_diag); the compatibility/uniqueness sentence = AetherJonesTrace.compatible_iff and AetherTLCellTower.tl_trace_incl. Parts (a)-(f) unchanged and matched as in the previous entry. No claim beyond the Lean; the Jones-Wenzl indicator is not claimed in prose."
+      },
+      {
+        "field_hash": {
+          "md": "6eb249b8e6ad",
+          "ts": "3c5927e5ae5c",
+          "lean": "954bf61a58dc",
+          "lean_statement": "b5cca90c6b86"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:32:14.592Z",
+        "reviewed_sha": "e4298d4899ef08f7d866268afed2aa53e7e71225",
+        "evidence": "Re-reviewed after the Markov/uniqueness sentence was added. Markov property (value on x e_M equals value on x, delta = [2]) = AetherTLCellMarkov.tl_markov (unnormalised form; hypotheses qt = 1, delta = q + t). Uniqueness up to c_0 given [1]..[j] units, via Jones-Wenzl characters = AetherTLCellMarkovJW.tlTower_indicator and tl_weights_unique' (hypothesis: all qd units, stated as 'when [1]..[j] are units'). Branching sentence = cellChar_incl; parts (a)-(f) unchanged as in the previous entries. No claim beyond the Lean."
       }
     ]
   },
-  "updated_at": "2026-12-07T22:01:57.798Z"
+  "updated_at": "2026-12-07T23:32:14.592Z"
 }

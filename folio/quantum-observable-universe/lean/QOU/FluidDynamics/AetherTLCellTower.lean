@@ -29,12 +29,12 @@ and the capping of two through strands scoring `0`. Here:
 Everything is over an arbitrary commutative ring `K` with the loop value `δ` a parameter. No
 division, no inverse, no choice.
 
-## What is not proved here
+## Proved in the follow-up files
 
-* That the indicator vector at level `j` is the character of an element of `TLFin` (the
-  Jones–Wenzl projector). This needs `[2], …, [j]` invertible and is false over a general ring;
-  `tl_weights_unique` takes it as a hypothesis.
-* The Markov property `tr(x e_last) = δ⁻¹ tr(x)` of `Tr_M = Σ_j [j+1] χ_{M, j}`.
+* The indicator at level `j` is the character of the Jones–Wenzl projector, given `[1], …, [j]`
+  units: `AetherTLCellMarkovJW.tlTower_indicator`, hence `tl_weights_unique'` without `hind`.
+* The Markov property of `Tr = Σ_j [j+1] χ_j` with `δ = [2]`:
+  `AetherTLCellMarkov.tl_markov`, `tl_markov_normalised`.
 
 -- Ref: [jones1983]; [goodman-delaharpe-jones1989]; [graham-lehrer1996]
 -/

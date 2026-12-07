@@ -74,13 +74,10 @@ branching rule, is a field of the structure `CellBranchingTower`.
   `tlTower` is `TLFin` as a `CellBranchingTower`, and `tl_trace_incl` is the inclusion form of
   Jones's formula for the real tower. The basis there is link states graded by defects;
   `tlTower_chi_one` shows each cell has rank `paths M j`.
-* That the Markov property `tr(x e_M) = δ⁻¹ tr(x)` of a trace on `TLFin` forces a weight vector
-  of the form `λ^{-M} c_j`, independent of `M` up to the scalar. The uniqueness proved here
-  holds within that ansatz. It does not connect to `MarkovTower` in
-  `TemperleyLiebMarkovNondegenerate.lean`.
-* That the indicator vector at level `j` is the character of the Jones–Wenzl projector `p_j`.
-  This is cited in the docstring of `CellBranchingTower.weights_unique`. The theorem assumes
-  only that some element has that character.
+* (Now proved.) The Markov property of `Σ_j [j+1] χ_j` on `TLFin` with `δ = [2]` is
+  `AetherTLCellMarkov.tl_markov`. The Jones–Wenzl indicator hypothesis is discharged, given
+  `[i]` units, by `AetherTLCellMarkovJW.tlTower_indicator`, giving `tl_weights_unique'`.
+  Not built: a `MarkovTower` instance (`TemperleyLiebMarkovNondegenerate.lean`) from it.
 
 -- Ref: [jones1983]; [wenzl1988]; [goodman-delaharpe-jones1989]
 -/
