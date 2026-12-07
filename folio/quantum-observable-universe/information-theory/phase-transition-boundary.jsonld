@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-quantum-ideal-gas-law",
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
-    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
+    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding",
+    "papers/quantum-observable-universe/blocks/rem-quantum-pressure-remark"
   ],
   "tags": [
     "phase-transition",
