@@ -306,3 +306,36 @@ in this audit changes at the quoted precision.
   - the handedness of q⁻² (9B).
 - E0 remains the `DecayEnergyScale` conjecture. Its tower factor now reads exactly as a 𝒟²
   renewal sum.
+
+## Pass 10: q⁻² as the framing of the emitted antineutrino
+
+Preregistered in `computations/probes/neutron_antineutrino_framing/PREREGISTRATION.md` before
+any computation. Probe `probe.py`, result `result.json`. Lean
+`QOU/Nuclear/NeutronAntineutrinoFraming.lean` (sorry-free).
+
+**Reading.**
+- β⁻ emits the antineutrino K_{0_1}^σ (`def:beta-decay-skein`).
+- ν_L and ν_R^σ differ only by framing (`knot-notation-convention`).
+- The right-handed antineutrino carries one right-handed curl, f = +1. Its convention-D framing
+  factor is a = q⁻² (`def:mass-identity`).
+- β⁺ emits ν_L (f = −1, factor q²). The two factors are bar images and multiply to 1
+  (`mirror_product`, `bar_swaps`). This is the decay-reversal consistency of pass 1.
+
+| Check | Outcome |
+|---|---|
+| C1 mirror consistency | holds exactly |
+| C2 framing f = −3..3, × ([2]/2)³ | only f = +1 within 0.01 % (+0.0056 %); f = 0 is +23 %, f = 2 is −19 % (known from pass 2; completeness only) |
+| C3 other writhe counts in the skein (T_{3,5}: 10, e⁻: 3, residue: 7) | all miss by more than 34 % |
+
+**Status.**
+- The handedness bit is now read from corpus definitions: the β⁻ product is the right-handed
+  antineutrino. It is not chosen by the data, and it agrees with pass 9B's one-sided vertex
+  q⁻¹J and with the owner's 2026-12-05 positive-crossing ruling.
+- **Still assumed:**
+  - A1: |f| = 1. The corpus says framing distinguishes ν from ν^σ but gives no value; 1 is
+    the minimal choice.
+  - A2: the emitted antineutrino's framing factor multiplies the released energy
+    (placement).
+- This does not conflict with pass 3, which ruled out framing placements on the cell's own unit
+  forms. The antineutrino is a separate emitted component.
+- Classification: **conditional** on A1, A2 and the classical conjugate leg (pass 9A).
