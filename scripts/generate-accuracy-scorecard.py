@@ -103,6 +103,8 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/beta_error_floor/beta-error-floor.witness.json", "§1b (error floors and what to expect for beta-decay Q)"),
     ("computations/pauli-ladder-conditional.witness.json", "§2b, §3.2b, §3.4b (Pauli-ladder rows and production-binding Q_beta row, conditional)"),
     ("computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json", "§2, §3.4b (production-binding beta row)"),
+    ("computations/probes/composite_beta_error_split/composite-beta-error-split-B_3d_cas_MeV.witness.json", "§3.4b (SU(4) Casimir column beta row, comparison only)"),
+    ("computations/probes/beta_difference_scaling/beta-difference-slope-cas.witness.json", "§3.4b (SU(4) Casimir column isospin slope, comparison only)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -766,6 +768,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     wfcc = loaded["computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json"]["data"]
     pl = loaded["computations/pauli-ladder-conditional.witness.json"]["data"]
     cbeta_prod = loaded["computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json"]["data"]
+    cbeta_cas = loaded["computations/probes/composite_beta_error_split/composite-beta-error-split-B_3d_cas_MeV.witness.json"]["data"]
+    slope_cas = loaded["computations/probes/beta_difference_scaling/beta-difference-slope-cas.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -1945,6 +1949,27 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}%` | "
         f"`{_fmt_ppq(_m(t3d_qb_b['median_abs_rel_err']))}` | "
         f"{_st('tetrahedral_3d_simplicial')}: earlier lattice-Coulomb binding, kept for comparison (not the production binding); 3D Coulomb + Wigner quartet symmetry cuts median error from `{_fmt_fixed(_m(t3d_qbeta['legacy_1d_ruled']['median_abs_rel_err']) * HUNDRED, 1)}%` to `{_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}%`; discrete shell steps remain |"
+    )
+    # SU(4) Casimir column (PR 12527): comparison only, Conditional on a Lean class with no instance.
+    ccs = cbeta_cas["scored"]
+    ccs_n = int(cbeta_cas["n_transitions"])
+    _bands = ("1-19", "20-59", "60-149", "150-399")
+    _ms = ", ".join(f"`{_fmt_fixed(_m(slope_cas[b_]['slope_model']), 1)}`" for b_ in _bands[:-1])
+    _ms += f", `{_fmt_fixed(_m(slope_cas[_bands[-1]]['slope_model']), 1)} MeV`"
+    _as = [_m(slope_cas[b_]["slope_ame"]) for b_ in _bands]
+    beta_band_rows.append(
+        f"| 3D $q$-Tetrahedral, SU(4) Casimir column ($A \\ge 2$, comparison only) | `{ccs_n}` | "
+        f"`{int(ccs['exothermic'])}/{ccs_n}` | `{_fmt_fixed(_m(ccs['mean_abs_rel_err']) * HUNDRED, 1)}%` | "
+        f"`{_fmt_fixed(_m(ccs['median_abs_rel_err']) * HUNDRED, 1)}%` | "
+        f"`{_fmt_ppq(_m(ccs['median_abs_rel_err']))}` | "
+        "**[Conditional](folio/quantum-observable-universe/notation/glossary-estimate-status.md)** on the Lean class "
+        "`QOU.Nuclear.BetaDifferenceIsospinSlope.ContrastReading` "
+        "([`BetaDifferenceIsospinSlope.lean`](folio/quantum-observable-universe/lean/QOU/Nuclear/BetaDifferenceIsospinSlope.lean), no instance), "
+        "never Derived: the `B_3d_cas_MeV` column (lattice Casimir Coulomb). Its better median comes from the constant and Coulomb parts; "
+        f"its binding difference has no isospin slope (model slope {_ms} against AME2020 "
+        f"`{_fmt_fixed(min(_as), 1)}` to `{_fmt_fixed(max(_as), 1)} MeV` by mass band), as `casimir_limit_no_slope` proves for equal two-coupling weights. "
+        "Witness [`composite-beta-error-split-B_3d_cas_MeV.witness.json`](computations/probes/composite_beta_error_split/composite-beta-error-split-B_3d_cas_MeV.witness.json); "
+        "audit `docs/audits/2026-12-06-beta-difference-then-scale.md` |"
     )
 
     # ── Category 5: Alpha-decay Gamow WKB & 1,051 derived Q_alpha ────────────
