@@ -45,7 +45,7 @@ export default conjecture({
     "cor:commutative-chirality-vanishes",
     "conj:bohr-radius-categorical",
     "prop:force-carrier-bring-uniqueness",
-    "prop:phi-q-tower-algebraic-stratification",
+    "rem:phi-q-tower-algebraic-stratification",
   ],
   computation: {
     engine: "sympy",

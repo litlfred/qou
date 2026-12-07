@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-phi-q-tower-algebraic-stratification",
+  "@id": "papers/quantum-observable-universe/blocks/rem-phi-q-tower-algebraic-stratification",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prop:phi-q-tower-algebraic-stratification",
-  "kind": "proposition",
+  "label": "rem:phi-q-tower-algebraic-stratification",
+  "kind": "remark",
   "title": "Algebraic stratification of the Φ$_q$ tower in $H_n(R, q)$ (no 3-manifold language)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-phi-q-piece",

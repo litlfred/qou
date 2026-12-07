@@ -750,7 +750,6 @@ export default chapter({
         "pieri-photon-shift-interpretation",
         "degree-one-braid-trivial-volume-proof",
         "phi-q-tower-jsj-bridge",
-        "phi-q-tower-algebraic-stratification-proof",
         "dilogarithm-archimedean-limit",
         "archimedean-functor-uniqueness-proof",
         "algebraic-geometric-dilog-equivalence",
