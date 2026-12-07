@@ -394,6 +394,11 @@ def refresh_atom_cells(cat: DerivedChiCatalogue, put) -> int:
         stale = sum(1 for c in cat.cells
                     if c.atom == label and c.braid_word != pretty)
         n_stale += stale
+        if stale == 0:
+            # Every stored cell for this atom is already on the canonical
+            # word: nothing to re-derive (keeps reruns cheap once ⁵Li is in).
+            print(f"  atom {label}: all cells on the canonical word, kept", flush=True)
+            continue
         if n > REFRESH_MAX_N:
             # ⁵Li (n = 15): one batched GP reduction on the canonical word had
             # not finished after 10 min on a 4-core box (the GP cliff,
