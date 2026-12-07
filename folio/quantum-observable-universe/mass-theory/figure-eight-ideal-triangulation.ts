@@ -19,5 +19,13 @@ export default proposition({
     "thm:kummer-bloch-wigner-identity",
     "prop:figure-eight-kashaev-habiro-reading",
   ],
-  cites: ["thurston1978", "milnor1982"],
+  cites: ["thurston1978", "milnor1982", "riley1972", "ratcliffe"],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-07",
+      body:
+        "Narrative updated on the owner's card choice 'Both remarks (recommended)' (2026-12-07T17:57:49Z, milestone qou-rtxm, PR #13013). Lean: `QOU.Archimedean.KnotComplementVolume.quotientVolume_figureEight` (lean/QOU/Transcendental/MassTheory/KnotComplementVolume.lean) proves `quotientVolume rileyGroup₄₁ = ofReal VOL_4_1`, where `quotientVolume` is the covolume of Riley's holonomy group for the hyperbolic measure, conditional on the named class `FigureEightFundamentalDomain` (T₁ ∪ T₂ is a fundamental domain; Poincaré's polyhedron theorem, not formalised; no instance). Face pairings and edge cycles: `QOU.Core.RileyParabolicRepresentation`. Cited, not formalised: Riley's faithfulness theorem, Thurston's hyperbolisation, Mostow rigidity.",
+    },
+  ],
 });

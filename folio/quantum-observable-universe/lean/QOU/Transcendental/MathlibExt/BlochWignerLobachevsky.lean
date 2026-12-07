@@ -614,9 +614,19 @@ two fields are already theorems there, and the third *defines* `vol`. So the
 absence of an instance is not unsatisfiability — it is a refusal to launder the
 name `vol`. Adding that instance would make a downstream conclusion read
 `… → nhds (3·D(y₊))`, which is true content, but it would no longer say **"the
-hyperbolic volume of the `5₂` complement"**, because Lean has no definition of
-hyperbolic volume to tie the name to. That is the whole gap, and it is a
-definitional one, not an arithmetic one.
+hyperbolic volume of the `5₂` complement"**, unless `vol` is tied to a defined
+volume.
+
+That definitional gap is now closed conditionally, in
+`QOU.Archimedean.KnotComplementVolume` (downstream of this file):
+`quotientVolume_fiveTwo` proves that the volume of `H³/Γ` (`quotientVolume`, the
+covolume of Riley's holonomy group `rileyGroup₅₂ hu`) equals `VOL_5_2 = 3·D(y₁)`,
+and `fiveTwoTriangulation_quotientVolume` proves this class at `vol` that
+covolume. Both are conditional on the named hypothesis `FiveTwoFundamentalDomain hu`
+(three placed ideal tetrahedra of shape `y₁` form a fundamental domain for the
+group), which mentions no volume and has no instance. That `H³/Γ` is the `5₂`
+complement (Riley's faithfulness theorem, Thurston's hyperbolisation, Mostow
+rigidity) is cited, not formalised.
 
 `OhtsukiAsymptotic` in `FiveTwoOhtsukiBridge` is a different animal: it carries
 genuine unproved analysis (steepest descent on the Kashaev invariant), and no
