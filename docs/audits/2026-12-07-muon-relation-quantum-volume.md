@@ -127,6 +127,41 @@ All predictions hold; B2 fails. E is the closest quantum volume tested (Q_J 881�
 E 81× in the two-pin reading). A quick look at E(q₀) was run before the preregistration and
 is disclosed there.
 
+### The proton offset 12 (preregistered: `PREREGISTRATION-offset12.md`; output `probe-offset12.out.txt`)
+
+Idea: `energyReadout_quadratic` shows that an energy readout turns a second-order coefficient
+into a constant offset (E[Q]/ħ² = V/ħ² − c₂), so the pin's −12 might be such an offset. Test:
+replace the pin by m_p/m_e = E[G]/ħ_q², G = 2·V·F_Bor, with no fitted constant, and read off
+what it puts where production has 12.
+
+| G | effective offset at q₀ | own q₀ shift | muon residual there |
+|---|---|---|---|
+| 2·Vol·F_Bor | −543.77 | +1.5 × 10⁷ ppb | −22.6 % |
+| 2·Q_J·F_Bor | −544.80 | (not needed; offset already fails) | — |
+
+Prediction O1 held (dominated by the first-order term of F_Bor, hundreds, not 12). Scope (a): an
+energy readout of the whole pin object does not produce the 12. The structural point stands:
+an offset of this kind comes from a second-order coefficient, so a derivation of 12 would need
+an object whose first-order term vanishes and whose second-order term is 6·(something equal to 2).
+
+### Quantum torsion (owner question, 19:23Z)
+
+Owner, verbatim: *"Are we warping the volume through the quantum torsion?"* Partly. With
+p = e^{−ε}, −log(x; p)_∞ = Li₂(x)/ε − ½log(1 − x) + O(ε), and ε = ħ_q + ħ_q²/2 + …, so
+Q_J/ħ_q = Vol/ħ_q + (π/3 − Cl₂(π/3)) + O(ħ_q). The π/3 is the one-loop factor (1 − z)^{−1/2} of
+the two tetrahedra at z = ζ₆; since |1 − ζ₆| = 1 it is a pure phase. The −Cl₂(π/3) = −Vol/2 is the
+chart shift from ħ_q to ε. The full 4₁ torsion (√−3, behind the 3^{−1/4} of the Kashaev
+asymptotic) needs the gluing (Neumann–Zagier) determinant, which Q_J leaves out. The energy
+readout removes the whole first-order term.
+
+### Dirac chart (preregistered: `PREREGISTRATION-dirac.md`; output `probe-dirac.out.txt`)
+
+Q_D = 2Σ sin(nπ/3)/(n·[n]_{q^{1/2}}) with ħ_D = q^{1/2} − q^{−1/2}, balanced like the
+Dąbrowski–Sitarz Dirac spectrum. D1 held: (Q_D − Vol)/t² = 0.0124097 at q = 1.001 against
+0.0124097 predicted. D2 held: the chart dominates, (ħ_q/ħ_D)² = 0.9009 at q₀, so m_μ moves by
+−9.90 % (muon-only) and −1.24 % (two-pin). B2 fails by 10⁵. If a q-Dirac operator sets the chart,
+it is not this balanced one at q^{1/2} paired with Vol/ħ².
+
 ## Evaluator note
 
 A first confirmatory run used `mpmath.nsum`; it returned wrong values for these slowly
