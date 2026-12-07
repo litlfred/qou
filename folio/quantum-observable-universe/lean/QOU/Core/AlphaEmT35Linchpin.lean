@@ -324,8 +324,8 @@ end RossoJonesAndSelectivity
 The `[10]_q` / Alexander / Burau / Rosso–Jones identities, stated over a commutative ring. The
 inverse `q⁻¹` is `Ring.inverse q` (the inverse `qIntBal` already uses), a quotient `a / b` is
 `a * Ring.inverse b`, and every nonvanishing hypothesis `x ≠ 0` of the field statements is
-`IsUnit x` (equivalent over a field). The field statements are corollaries in
-`QOU.Transcendental.StandardModel.AlphaEmT35Linchpin` (`…_field`). -/
+`IsUnit x` (equivalent over a field). Each field statement follows by `isUnit_iff_ne_zero` and
+`Ring.inverse_eq_inv'`. -/
 
 section RingLevelLinchpin
 
@@ -458,8 +458,8 @@ theorem tree_complexity_at_one :
 
 /-- General 3-irrep weighted trace on `T(3, 5) = (σ₀ σ₁)⁵ ∈ H₃(q)`, over a commutative ring:
 `w₃ χ_{(3)} + w₂₁ χ_{(2,1)} + w₁₁₁ χ_{(1,1,1)}`, with the `(2,1)` block `heckeM21 q` of `σ₀σ₁`.
-Over a field and `q ≠ 0` it is the trace on `stdGen0 q * stdGen1 q`
-(`t35WeightedTrace_eq_stdGen` in the transcendental module). -/
+Over a field and `q ≠ 0`, `heckeM21 q` is `stdGen0 q * stdGen1 q` of
+`QOU.Braiding.WeakVertexT35` (`stdGen_M` and `Ring.inverse_eq_inv'`). -/
 noncomputable def t35WeightedTrace (q w3 w21 w111 : R) : R :=
   w3 * q ^ 10 + w21 * (heckeM21 q ^ 5).trace + w111 * Ring.inverse q ^ 10
 

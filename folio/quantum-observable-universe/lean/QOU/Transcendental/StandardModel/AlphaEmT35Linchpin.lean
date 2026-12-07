@@ -22,12 +22,8 @@ declaration names). This file keeps what needs the real place.
 
 The ring-level `[10]_q` / Alexander / Burau / Rosso–Jones identities live in Core over a commutative
 ring (`q⁻¹` as `Ring.inverse q`, quotients as `* Ring.inverse`, nonvanishing as `IsUnit`; the
-`(2,1)` block of `σ₀σ₁` as `heckeM21`). This file keeps their field forms as corollaries
-(`deltaT35_at_q_sq_field`, `deltaT35_at_q_fourth_field`, `burau_det_T35_from_hecke_field`,
-`mul_qIntBal_eq_sub_field`, `qIntBal_9_10_laurent_and_cyclotomic_field`,
-`t35WeightedTrace_eq_stdGen`, `t35WeightedTrace_eq_field`,
-`t35_weighted_trace_eq_binomial_iff_field`, `t35_rowCap_excludes_binomial_field`,
-`homflySl3_T35_exact_field`), the statements about the field objects of
+`(2,1)` block of `σ₀σ₁` as `heckeM21`). Over a field each specialises by `isUnit_iff_ne_zero`
+and `Ring.inverse_eq_inv'`. This file keeps the statements about the field objects of
 `QOU.QBeta.WeakVertexTwoTerm` (`nrm`, `P3`, `Econn`, `kappa`, `twoTerm`, defined over a
 characteristic-zero field), and the real place: `weakVertex_shift_invariance` and the hadron-line
 bridge `t = exp(-α/2)`.
@@ -53,118 +49,7 @@ variable {R : Type*} [CommRing R]
 
 end CommRingDivisionFree
 
-section FieldIdentities
-
-/-! The field forms of the ring-level identities of `QOU.Core.AlphaEmT35Linchpin`
-(`q⁻¹` for `Ring.inverse q`, `a / b` for `a * Ring.inverse b`, `x ≠ 0` for `IsUnit x`). -/
-
-variable {K : Type*} [Field K]
-
-/-- Over a `Field`, `Δ_{T(3,5)}(q²)` equals the rational torus-knot Alexander quotient
-`(q - q⁻¹)(q¹⁵ - q⁻¹⁵) / ((q³ - q⁻³)(q⁵ - q⁻⁵))` (field form of `deltaT35_at_q_sq`). -/
-theorem deltaT35_at_q_sq_field (q : K) (hq : q ≠ 0)
-    (hq3 : q ^ 3 - (q⁻¹) ^ 3 ≠ 0) (hq5 : q ^ 5 - (q⁻¹) ^ 5 ≠ 0) :
-    ((q - q⁻¹) * (q ^ 15 - (q⁻¹) ^ 15)) / ((q ^ 3 - (q⁻¹) ^ 3) * (q ^ 5 - (q⁻¹) ^ 5)) =
-      deltaT35Laurent q q⁻¹ := by
-  have h := deltaT35_at_q_sq q hq.isUnit (by rw [Ring.inverse_eq_inv']; exact hq3.isUnit)
-    (by rw [Ring.inverse_eq_inv']; exact hq5.isUnit)
-  rw [Ring.inverse_eq_inv'] at h
-  rwa [div_eq_mul_inv]
-
-/-- Over a `Field`, `Δ_{T(3,5)}(q⁴)` equals the rational skein Alexander quotient
-`(q² - q⁻²)(q³⁰ - q⁻³⁰) / ((q⁶ - q⁻⁶)(q¹⁰ - q⁻¹⁰))` (field form of `deltaT35_at_q_fourth`). -/
-theorem deltaT35_at_q_fourth_field (q : K) (hq : q ≠ 0)
-    (hq6 : q ^ 6 - (q⁻¹) ^ 6 ≠ 0) (hq10 : q ^ 10 - (q⁻¹) ^ 10 ≠ 0) :
-    ((q ^ 2 - (q⁻¹) ^ 2) * (q ^ 30 - (q⁻¹) ^ 30)) /
-        ((q ^ 6 - (q⁻¹) ^ 6) * (q ^ 10 - (q⁻¹) ^ 10)) =
-      deltaT35SkeinLaurent q q⁻¹ := by
-  have h := deltaT35_at_q_fourth q hq.isUnit (by rw [Ring.inverse_eq_inv']; exact hq6.isUnit)
-    (by rw [Ring.inverse_eq_inv']; exact hq10.isUnit)
-  rw [Ring.inverse_eq_inv'] at h
-  rwa [div_eq_mul_inv]
-
-/-- Over a field, the ring-level `(2,1)` block `heckeM21 q` is `stdGen0 q * stdGen1 q`. -/
-theorem stdGen_mul_eq_heckeM21 (q : K) (hq : q ≠ 0) :
-    stdGen0 q * stdGen1 q = heckeM21 q := by
-  rw [stdGen_M q hq, heckeM21, Ring.inverse_eq_inv']
-
-/-- **3-Strand Reduced Burau Determinant of `T(3,5)` from `H₃(q)`** on the seminormal generators
-`stdGen0 q * stdGen1 q` (field form of `burau_det_T35_from_hecke`). -/
-theorem burau_det_T35_from_hecke_field (q : K) (hq : q ≠ 0) :
-    det (1 - (q ^ 10) • (stdGen0 q * stdGen1 q)) = 1 + q ^ 10 + q ^ 20 ∧
-    (1 - q ^ 10) * det (1 - (q ^ 10) • (stdGen0 q * stdGen1 q)) = 1 - q ^ 30 := by
-  rw [stdGen_mul_eq_heckeM21 q hq]
-  exact burau_det_T35_from_hecke q hq.isUnit
-
-/-- Field form of `mul_qIntBal_eq_sub`: `(q - q⁻¹) * qIntBal q n = q ^ n - (q⁻¹) ^ n`. -/
-theorem mul_qIntBal_eq_sub_field (q : K) (hsub : q - q⁻¹ ≠ 0) (n : ℕ) :
-    (q - q⁻¹) * qIntBal q n = q ^ n - (q⁻¹) ^ n := by
-  have h := mul_qIntBal_eq_sub q (by rw [Ring.inverse_eq_inv']; exact hsub.isUnit) n
-  rwa [Ring.inverse_eq_inv'] at h
-
-/-- Field form of `qIntBal_9_10_laurent_and_cyclotomic`. -/
-theorem qIntBal_9_10_laurent_and_cyclotomic_field (q : K) (hsub : q - q⁻¹ ≠ 0) :
-    qIntBal q 9 = qInt9Laurent q q⁻¹ ∧
-    qIntBal q 10 = qInt10Laurent q q⁻¹ ∧
-    (q ^ 10 - (q⁻¹) ^ 10) / (q - q⁻¹) = qIntBal q 10 ∧
-    ((q ^ 10 - (q⁻¹) ^ 10) * (q + q⁻¹)) / (q - q⁻¹) = qIntBal q 10 * qIntBal q 2 := by
-  have h := qIntBal_9_10_laurent_and_cyclotomic q
-    (by rw [Ring.inverse_eq_inv']; exact hsub.isUnit)
-  rw [Ring.inverse_eq_inv'] at h
-  simpa only [div_eq_mul_inv] using h
-
-end FieldIdentities
-
 end AlexanderAndTreeLaurent
-
-section RossoJonesAndSelectivity
-
-/-- Over a field and `q ≠ 0`, the ring-level `t35WeightedTrace` is the weighted trace on the
-seminormal generators `stdGen0 q * stdGen1 q` of `QOU.Braiding.WeakVertexT35`. -/
-theorem t35WeightedTrace_eq_stdGen {K : Type*} [Field K] (q w3 w21 w111 : K) (hq : q ≠ 0) :
-    t35WeightedTrace q w3 w21 w111 =
-      w3 * q ^ 10 + w21 * ((stdGen0 q * stdGen1 q) ^ 5).trace + w111 * (q⁻¹) ^ 10 := by
-  rw [t35WeightedTrace, stdGen_mul_eq_heckeM21 q hq, Ring.inverse_eq_inv']
-
-/-- Field form of `t35WeightedTrace_eq`:
-`t35WeightedTrace q w3 w21 w111 = w3 * q¹⁰ - w21 + w111 * q⁻¹⁰`. -/
-theorem t35WeightedTrace_eq_field {K : Type*} [Field K] (q w3 w21 w111 : K) (hq : q ≠ 0) :
-    t35WeightedTrace q w3 w21 w111 = w3 * q ^ 10 - w21 + w111 * (q⁻¹) ^ 10 := by
-  rw [t35WeightedTrace_eq q w3 w21 w111 hq.isUnit, Ring.inverse_eq_inv']
-
-/-- **Exact Characterization of the `[10]_q` Collapse in `H₃(q)` (`qou-15sj`)**, over a
-characteristic-zero field (field form of `t35_weighted_trace_eq_binomial_iff`): the weights
-satisfy `t35WeightedTrace q w3 w21 w111 = q¹⁰ - q⁻¹⁰` for all `q ≠ 0` **iff**
-`(w3, w21, w111) = (1, 0, -1)`. -/
-theorem t35_weighted_trace_eq_binomial_iff_field {K : Type*} [Field K] [CharZero K]
-    (w3 w21 w111 : K) :
-    (∀ q : K, q ≠ 0 → t35WeightedTrace q w3 w21 w111 = q ^ 10 - (q⁻¹) ^ 10) ↔
-      (w3 = 1 ∧ w21 = 0 ∧ w111 = -1) := by
-  rw [← t35_weighted_trace_eq_binomial_iff w3 w21 w111 (two_ne_zero (α := K)).isUnit
-    (by norm_num : (1048575 : K) ≠ 0).isUnit]
-  simp only [isUnit_iff_ne_zero, Ring.inverse_eq_inv']
-
-/-- Field form of `t35_rowCap_excludes_binomial`. -/
-theorem t35_rowCap_excludes_binomial_field {K : Type*} [Field K] [CharZero K] (w3 w21 : K) :
-    ¬ (∀ q : K, q ≠ 0 → t35WeightedTrace q w3 w21 0 = q ^ 10 - (q⁻¹) ^ 10) := by
-  intro hall
-  refine t35_rowCap_excludes_binomial w3 w21 (two_ne_zero (α := K)).isUnit
-    (by norm_num : (1048575 : K) ≠ 0).isUnit fun q hq => ?_
-  rw [Ring.inverse_eq_inv']
-  exact hall q hq.ne_zero
-
-/-- Field form of `homflySl3_T35_exact`. -/
-theorem homflySl3_T35_exact_field {K : Type*} [Field K] (q : K)
-    (hsub : q - q⁻¹ ≠ 0) (hq2 : qIntBal q 2 ≠ 0) (hq3 : qIntBal q 3 ≠ 0) :
-    (((qIntBal q 4 * qIntBal q 5 / qIntBal q 2) * q ^ 10 -
-        (qIntBal q 2 * qIntBal q 4) + (q⁻¹) ^ 10) / qIntBal q 3) =
-      homflySl3T35Unframed q q⁻¹ := by
-  have h := homflySl3_T35_exact q (by rw [Ring.inverse_eq_inv']; exact hsub.isUnit)
-    hq2.isUnit hq3.isUnit
-  rw [Ring.inverse_eq_inv'] at h
-  simpa only [div_eq_mul_inv] using h
-
-end RossoJonesAndSelectivity
 
 section CartanInnerDerivationAndTwoTerm
 
