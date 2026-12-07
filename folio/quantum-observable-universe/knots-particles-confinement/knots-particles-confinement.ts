@@ -119,6 +119,8 @@ export default chapter({
         "skein-particle-generation-intro",
         "atomic-braid",
         "atomic-braid-table1-data",
+        "pn-crossing-trace-average",
+        "pn-crossing-trace-average-proof",
         "knot-particle-generation",
         "linking-operations",
         "knot-particle-generation-table-data",

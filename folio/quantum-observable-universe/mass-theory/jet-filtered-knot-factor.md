@@ -10,8 +10,9 @@ The conjecture identifies $a(Z,N)$ with the Jones polynomial of the nuclear
 quotient braid, and specifies that braid by its content — "the $A(A-1)/2$
 inter-nucleon crossings". That is a **multiset**; a link needs a **word**, and
 the non-adjacent pairs require bands that do not commute with the crossings they
-span. Enumerating every ordering of the pairs, and both resolutions of the
-averaged $pn$ letter (which is not a braid generator and must be resolved):
+span. Enumerating every ordering of the pairs, and both resolutions
+$\sigma^{\pm 1}$ of each $pn$ crossing (the averaged $pn$ weight is the mean
+over the two):
 
 | nucleus | $A$ | orderings | distinct $J_{\bar\beta}$ |
 |---|---:|---:|---:|
