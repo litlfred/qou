@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-21T02:50:45.565522+00:00",
-  "commitSha": "28488bb4f7c533dea5ff310ea41d0cc4c50c6bd8",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-06T04:45:53.081432+00:00",
+  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
   "assertions": [
     {
       "name": "qbeta_c3_v9_style_at_least_one_passes_10_ppm",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 36,
   "computation": "qbeta-c3-v9-style-probe",
   "scriptFile": "qbeta_c3_v9_style_probe.py",
-  "scriptHash": "27c0f58ec7dc",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "3b97e30306b0",
+  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,15 +25,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -42,7 +39,7 @@
     "reproduce": "python3 -u computations/qbeta_c3_v9_style_probe.py"
   },
   "data": {
-    "target_c_3": "-2.06934257711516783787971951725",
+    "target_c_3": "-1.76045485833244113729941248538",
     "q_substrate": "1.10997858275138080759166909561",
     "candidates_tested": [
       "Q1.  -2 × (1 + ℏ_q × q / 5)",
@@ -61,67 +58,67 @@
     "per_candidate_results": {
       "Q1.  -2 × (1 + ℏ_q × q / 5)": {
         "computed": "-2.04399143310055232303666763824",
-        "err_ppm": 12250.820282235276,
+        "err_ppm": 161058.70220193322,
         "passed": false
       },
       "Q2.  -2 × (1 + ℏ_q × q / 6)": {
         "computed": "-2.0366595275837936025305563652",
-        "err_ppm": 15793.928899359462,
+        "err_ppm": 156893.92314948782,
         "passed": false
       },
       "Q3.  -2 × (1 + ℏ_q × [3]_q / 25)": {
         "computed": "-2.02412605074207728124865396612",
-        "err_ppm": 21850.672224666676,
+        "err_ppm": 149774.4694569413,
         "passed": false
       },
       "Q4.  -2 × (1 + ℏ_q² × q / 5)": {
         "computed": "-2.00435874668284891990099679124",
-        "err_ppm": 31403.128293485206,
+        "err_ppm": 138545.94862002955,
         "passed": false
       },
       "Q5.  -2 × (1 + ℏ_q² × [4]_q)": {
         "computed": "-2.08069103699736624750308895613",
-        "err_ppm": 5484.089491851604,
+        "err_ppm": 181905.36221318564,
         "passed": false
       },
       "Q6.  -2 × (1 + h × q / 6)": {
         "computed": "-2.07735081805558797708993483785",
-        "err_ppm": 3869.9445074890787,
+        "err_ppm": 180008.00090001783,
         "passed": false
       },
       "Q7.  -2 × (1 + h × [3]_q / 25)": {
         "computed": "-2.05090545035215612111402969991",
-        "err_ppm": 8909.654190131521,
+        "err_ppm": 164986.10608785448,
         "passed": false
       },
       "Q8.  -(q² + q⁻²) × (1 + ℏ_q² × q / 5)": {
         "computed": "-2.04816020736110142599332535923",
-        "err_ppm": 10236.279864108514,
+        "err_ppm": 163426.71194715207,
         "passed": false
       },
       "Q9.  -(q² + q⁻²) × (1 + ℏ_q × [3]_q / 25)": {
         "computed": "-2.06835948837699898892262991613",
-        "err_ppm": 475.0729768192151,
+        "err_ppm": 174900.61082066878,
         "passed": false
       },
       "Q10. -2 × (1 + ℏ_q × b × q / 5)": {
         "computed": "-2.03816626644100695290495652641",
-        "err_ppm": 15065.804482515023,
+        "err_ppm": 157749.8035772544,
         "passed": false
       },
       "Q11. -2 × (1 + ℏ_q² × J_Hopf'(q))": {
         "computed": "-1.98142910334345727366060949119",
-        "err_ppm": 42483.76984262756,
+        "err_ppm": 125521.10834601574,
         "passed": false
       },
       "Q12. -2 + ℏ_q² × b × q²  (additive)": {
         "computed": "-1.98950632026976617141542369485",
-        "err_ppm": 38580.49301662749,
+        "err_ppm": 130109.25037537735,
         "passed": false
       }
     },
-    "best_candidate_name": "Q9.  -(q² + q⁻²) × (1 + ℏ_q × [3]_q / 25)",
-    "best_candidate_err_ppm": 475.0729768192151,
+    "best_candidate_name": "Q11. -2 × (1 + ℏ_q² × J_Hopf'(q))",
+    "best_candidate_err_ppm": 125521.10834601574,
     "any_candidate_passes_10_ppm": false
   },
   "q0Anchor": "proton",

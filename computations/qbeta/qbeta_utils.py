@@ -486,10 +486,11 @@ def c3_proton_extracted(dps: int | None = None) -> mpf:
     Same definition as the canonical producer, input for input: convention C
     (the excised frame the ladder was extracted in; under D there is no
     derived ladder, bean `qou-cds1`), `q = q_at(dps)` (proton, CODATA-2022
-    m_p/m_e), `Q_codata = mpf(str(Q_BETA_MEV))`, `m_e = mpf(M_E_MEV)`
-    (CODATA 2022). At 70 dps it reproduces the committed
-    `qbeta-ck-cache.witness.json` value -2.06934257711516783787971951725 in
-    all 30 recorded digits.
+    m_p/m_e), `Q_codata = mpf(str(Q_BETA_MEV))` (CODATA-2022 derived), `m_e =
+    mpf(M_E_MEV)` (CODATA 2022). At 70 dps it reproduces the committed
+    `qbeta-ck-cache.witness.json` value (regenerated 2026-12-06: -1.7604548583...;
+    it read -2.0693425771... while that witness was computed against the AME-2020
+    direct Q 0.78233356). sigma(c_3) from sigma(Q) alone is `c3_sigma_at_q`.
 
     WHY THIS EXISTS (2026-10-13, owner-authorised trace). Seven probes typed
     `c_3 = -2.0693425728`, which is 4.3e-9 (2.1e-9 relative) from every
@@ -524,36 +525,79 @@ def c3_proton_extracted(dps: int | None = None) -> mpf:
         return +c3
 
 
-def c3_extracted_at_q(q_anchor: mpf | str, dps: int | None = None) -> mpf:
-    """Recompute the historical convention-C `c_3` target at a given `q_anchor`
-    against the `Q_codata` recorded in `qbeta-ck-cache.witness.json`, with 15
-    guard digits (avoids typed 15-digit literals that trip `witness_value_copy_audit`).
+def c3_proton_str(digits: int = 50) -> str:
+    """`c3_proton_extracted()` as a decimal string of `digits` significant digits.
+
+    For the probes that carried a typed `C3_TARGET = "-2.0693..."` string: it now
+    comes from the live CODATA-2022 extraction instead of a pasted literal.
     """
-    import json
+    from mpmath import mp
+    return mp.nstr(c3_proton_extracted(digits + 10), digits)
+
+
+def c3_extracted_at_q(q_anchor: mpf | str, dps: int | None = None) -> mpf:
+    """Recompute the convention-C `c_3` target at a given `q_anchor` against the live
+    `codata_constants.Q_BETA_MEV` (CODATA-2022 derived, owner ruling 2026-11-20),
+    with 15 guard digits (avoids typed 15-digit literals that trip
+    `witness_value_copy_audit`).
+
+    Until 2026-12-06 this read `Q_codata` out of `qbeta-ck-cache.witness.json`,
+    which had been computed against the AME-2020 direct Q (0.78233341). The live
+    registry is the single source now; the cache witness is regenerated from it.
+    """
     import sys
     from pathlib import Path
     from mpmath import mp
 
-    _here = Path(__file__).resolve().parent
-    _comp = str(_here.parent)
+    _comp = str(Path(__file__).resolve().parents[1])
     if _comp not in sys.path:
         sys.path.insert(0, _comp)
     import _path_bridge  # noqa: F401
-    from codata_constants import M_E_MEV
+    from codata_constants import M_E_MEV, Q_BETA_MEV
 
-    ck_wit = json.loads((_here / "qbeta-ck-cache.witness.json").read_text())
     d = mp.dps if dps is None else dps
     with mp.workdps(d + 15):
-        q_val = mpf(str(q_anchor))
-        q_cod = mpf(ck_wit["data"]["Q_codata"])
-        c3 = c3_target_at(q_val, q_cod, mpf(str(M_E_MEV)), convention="C")
+        c3 = c3_target_at(mpf(str(q_anchor)), mpf(str(Q_BETA_MEV)),
+                          mpf(str(M_E_MEV)), convention="C")
     with mp.workdps(d):
         return +c3
 
 
+def c3_sigma_at_q(q_anchor: mpf | str, dps: int | None = None) -> mpf:
+    """1-sigma uncertainty of the extracted `c_3` propagated from sigma(Q_beta(n)).
+
+    `c_3 = (Q/Q_N2 - 1)/u^3`, so `sigma(c_3) = sigma(Q)/(Q_N2 * u^3)`. This is the
+    Q-only part (CODATA-2022: about 0.79 at both pins); the m_e and q_0 inputs add
+    far less. The extraction is therefore known to about +-0.8, not to the 30
+    digits the cache witness records. 2026-12-06 trace: PR 12428.
+    """
+    import sys
+    from pathlib import Path
+    from mpmath import mp
+
+    _comp = str(Path(__file__).resolve().parents[1])
+    if _comp not in sys.path:
+        sys.path.insert(0, _comp)
+    import _path_bridge  # noqa: F401
+    from codata_constants import M_E_MEV, Q_BETA_MEV, Q_BETA_MEV_ERR
+
+    d = mp.dps if dps is None else dps
+    with mp.workdps(d + 15):
+        q = mpf(str(q_anchor))
+        Q = mpf(str(Q_BETA_MEV))
+        # dc3/dQ is exactly 1/(Q_N2 u^3): read it off the extraction itself.
+        h = mpf(10) ** -20
+        m_e = mpf(str(M_E_MEV))
+        slope = (c3_target_at(q, Q + h, m_e, convention="C")
+                 - c3_target_at(q, Q, m_e, convention="C")) / h
+        sig = abs(slope) * mpf(str(Q_BETA_MEV_ERR))
+    with mp.workdps(d):
+        return +sig
+
+
 def c3_muon_extracted(dps: int | None = None) -> mpf:
-    """Recompute the historical convention-C `c_3` target at the live CODATA-2022
-    muon pin `q_muon_at(d + 15)` against `qbeta-ck-cache.witness.json`'s `Q_codata`.
+    """Recompute the convention-C `c_3` target at the live CODATA-2022 muon pin
+    `q_muon_at(d + 15)` against the live CODATA-2022 `Q_BETA_MEV`.
     """
     from mpmath import mp
     from qou_substrate.constants import q_muon_at

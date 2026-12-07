@@ -51,4 +51,5 @@ out["C2_unweighted_mean_over_ls_plus_minus_gap"] = str(sp.simplify(((ls_p+ls_m)/
 # C3: cross term linear in b -> mean over b -> +-b is 0
 out["C3_average_over_signs_of_cross_term"] = str(sp.simplify((sp.Symbol('t')*b + sp.Symbol('t')*(-b))/2))
 print(json.dumps(out, indent=1))
-open("factor-half-candidates.witness.json","w").write(json.dumps(out, indent=1))
+from qou_substrate.witness import q0_stamped
+open("factor-half-candidates.witness.json","w").write(json.dumps(q0_stamped(out, "independent", "pure sympy symbolic algebra; never reads q0"), indent=1))

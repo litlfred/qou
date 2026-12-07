@@ -1,8 +1,9 @@
+from qou_substrate.constants import M_P_MEV_STR, Q_MP  # noqa: E402
 from mpmath import mp, mpf, cbrt
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 set_compute_dps(40)
-HC = mpf('197.3269804'); MPI = mpf('139.57039'); MP = mpf('938.272')
-q = mpf('1.1099785827513808'); zD = q**3/(q**2+1)
+HC = mpf('197.3269804'); MPI = mpf('139.57039'); MP = mpf(M_P_MEV_STR)
+q = Q_MP; zD = q**3/(q**2+1)
 lam = HC/MPI; hb2m = HC**2/MP
 hw5 = mpf(5)/4*cbrt(mpf(3)/2)*hb2m/lam**2/cbrt(5)
 cands = {"W1=1/2": mpf(1)/2, "W2=tau(P+)": (zD+1/q)/(q+1/q), "W3=1/(q+1)": 1/(q+1), "W4=Dirac omega-equal (2/(q-1) ref)": mpf(2)/(q-1)/2}

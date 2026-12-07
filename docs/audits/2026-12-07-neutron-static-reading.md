@@ -1,0 +1,130 @@
+# Neutron offset: is there a static reading of the one-sided vertex factor? (2026-12-07)
+
+Issue #12595 (follows #12418). Scope (a), Conditional, nothing wired, nothing Derived, no scored row moves.
+Preregistration (committed and pushed before the probe existed): `computations/probes/neutron_static_reading/PREREGISTRATION.md` (commit efe6b8937).
+Probe and output: `computations/probes/neutron_static_reading/{probe.py,result.json}` (sympy exact; mpmath at `set_compute_dps()`, proton pin q0 = 1.10997858275138).
+Lean: `QOU/Nuclear/NeutronStaticReading.lean` (lean-direct exit 0, sorry-free, no class, no measured value).
+The CODATA difference `Q_target = m_n − m_p − m_e` is the comparison target only; `F_req = Q_target/Q_scored = 0.824946708`.
+
+## Literature first
+- Corpus: `2026-12-06-neutron-mass-offset-decomposition.md` (the whole +176.7 ppm is the Q_β excess), `2026-12-06-weak-vertex-factor-on-neutron-q.md` (the factor (1+o)⁻² and its backups), `2026-12-06-gibbs-state-two-leg-gap-survey.md` (vector 1: reversing the decay changes a handed factor by q⁴; vector 3 and the τ_n test), PRs 12585 and 12587 (open; full impact and forward versus average step), Lean `FlavourWeightSplit.fV3_bar_odd`.
+- External (literature thread for option C, note `/mnt/project-files/neutron-kms-uniform-2026-12-07/findings.md`): Woronowicz 1987 (1.22) and Bichon–De Rijdt–Vaes math/0502018 (1.1): the Haar state is unique and gives each irreducible block the weight `Tr(Q·)/dim_q`. That weight is uniform only in the Kac case (q = ±1). Hadfield–Krähmer math/0405249: the Haar state is a twisted trace, KMS at β = 1, and the uniform state is β = 0. Habbestad–Neshveyev 2111.10911, Lemma 1.4: a uniform weight on C² forces [2] = 2. So "uniform instead of Gibbs" stays a named premise. No source proves it.
+- Companion probe, PR #12600 (`computations/probes/kms_uniform_literature/`, preregistered): `[n] − n` is a sum of squares, so `([n]/n)^k ≥ 1` for k ≥ 1. A wider cross-block family `([n]/n)^k` with n ≤ 10 and k = −1…−4 gives 1 hit (n = 6, k = −3, +0.44 %) against a decoy mean of 1.08, which is null. This also covers the rank-5 case named in the disclosure below: the wider family shows no excess over chance.
+
+## Premise
+R. Reversing the decay (β⁻ ↔ β⁺) acts on the dimensionless Q functional as bar, q ↦ 1/q. Support: `ε_flavour(V³)` is exactly bar-odd (Lean `fV3_bar_odd`), and the per-state factor `[2]³/3` is bar-invariant, so the functional changes sign under bar, which is `m_n − m_p ↦ m_p − m_n`. This is a reading, recorded as a premise.
+
+## Results
+| test | prediction | result |
+|---|---|---|
+| T1: a static factor on a bar-odd functional must be bar-invariant | holds | **holds** (Lean `static_factor_bar_invariant`) |
+| T1: `(1+o)⁻² = q⁻²·[2]²/4` | holds | **holds** (sympy; Lean `factor_split`) |
+| T1: under bar, `(1+o)⁻² ↦ (1−o)⁻²`, ratio q⁴ | holds | **holds** (Lean `factor_bar`) |
+| T1: the invariant piece `[2]²/4 ≥ 1` | holds | **holds**: `[2]²/4 − 1 = (q²−1)²/(4q²)` (Lean `inv_part_ge_one`) |
+| T2: family `([2]/2)^a([3]/3)^b` with a, b ∈ {−3..3}, plus `ρ^k` with ρ = 4[3]/(3[2]²) and k = ±1, ±2 (N = 53) | 0 hits within 1 % | **0 hits** (null expectation 0.46). The smallest member is 0.942, which is 14.2 % above F_req |
+| T2: first-order reach | ≤ 1.375 x | ln([n]/n) = (n²−1)x/24 + O(x²), with x = (q−q⁻¹)² = 0.043706. The needed value is ln F_req / x = **−4.403**. The family reaches 1.375 |
+| T3: split of the wired column | q⁻² −1.6 %, [2]²/4 +1.09 % | **as predicted**: q⁻² −1.611 %, [2]²/4 +1.093 %, product −0.536 % |
+| B: the muon pin in place of the proton pin | < 1e−6 relative | **+5.6e−9** |
+| B: tower `1/(1−ħ²)` → 1 | ≥ 1 % | **+0.991 %** (just under the preregistered 1 %, so that prediction fails narrowly) |
+| B: tower mode 2, `1/(1−ħ²[2]²)` | ≥ 1 % | **−3.02 %** |
+| B: tower bar-pairing `q/(q²−q+1)` | ≥ 1 % | **+2.09 %** |
+| B: class unit u removed | ≥ 1 % | **+7.51 %** |
+
+## What this says
+1. **On the functional, the wired column is not reversal-consistent.** Under premise R, any static factor on the Q functional must be bar-invariant. `(1+o)⁻²` is not: it is the handed `q⁻²` times the invariant `[2]²/4`. This puts vector 1 of the gap survey in exact form, and it no longer needs a β⁺ row.
+2. **The invariant piece pushes the wrong way.** `[2]²/4 ≥ 1`, so it raises Q, and the literature thread finds the same for every single-block Haar-versus-uniform comparison. Within the corpus blocks (the doublet, the colour triplet, at most cubic as in V³), no bar-invariant factor gets below 0.942. To first order the family reaches 1.375x, and 4.40x is needed. A static, reversal-consistent factor from these blocks is excluded at the size required (scope a).
+3. **The only static home for the handed piece is the energy unit.** E₀ (with the tower and the class unit) is the one factor of the cell that is not bar-covariant. The static rewrite of the wired column is "E₀ carries q⁻², and the functional carries [2]²/4". Neither piece has a derivation. q⁻² alone is −1.6 %, as already recorded in the decomposition audit (P4). This is a reading, not a selection.
+4. **The near hits cannot yet be told apart.** The four near hits spread from −0.54 % to +0.54 %. The pin moves F_req by 6e−9. But each ruled link whose derivation is open (the tower mode k = 1 and jet coordinate, bean qou-y3bm; the class unit U-1) moves it by 1 % to 7.5 %, which is larger than that spread. Until those links are derived, the data cannot choose between (1+o)⁻² (−0.54 %), H_q (−0.17 %), 1/(1+2o) (+0.35 %) and the composed form (+0.54 %). This is a statement about resolution, not about which form is right.
+
+## Disclosure (selection hygiene)
+Before writing the preregistration, a hand estimate noted that `([5]/5)⁻⁴ ≈ 1 − 4x` would land near F_req, since its first-order coefficient (n²−1)/24 is exactly 1 at n = 5. The family was fixed to the corpus blocks (n ≤ 3, exponents ≤ 3) **before** any run, and n = 5 was left out on purpose: no rank-5 block occurs in the cell. Any rank-5 or higher-power reading would be post hoc and is not reported as a candidate.
+
+## Status of the neutron lead (option D, recorded)
+- The +0.166 MeV (+176.7 ppm) m_n offset is the scored Q_β excess (PR 12419, merged).
+- Wired as a Conditional comparison column: the one-sided factor (1+o)⁻², which gives m_n −4.5 ppm. The owner premise of 2026-12-06 keeps it the default unless it fails in compute or Lean.
+- Against it, all scope (a): the β⁺/β⁻ reversal (gap survey vector 1; exact here, T1); τ_n when the factor is stacked on the rate (+21.9 %); counting both vertices (vector 3); and no static, bar-invariant replacement from the corpus blocks (T2).
+- For it: the leg-count reading (End V = V ⊗ V*, exponent 2) under premises P1 to P3, and the factor's size.
+- Still open: why the uniform (β = 0) state replaces the Gibbs (β = 1) state (no source supplies it); which vertex carries the factor; and the ruled E₀ links, which set the resolution (B).
+
+## Options for the owner (default: nothing changes)
+1. Keep the column and add a label: "handed; not reversal-consistent as a factor on Q; static reading only through q⁻² in E₀". This is documentation only (recommended, judgement).
+2. Move the handed piece into the E₀ unit as a labelled comparison reading (E₀·q⁻² with [2]²/4 on the functional). This gives the same numbers and an honest location, but it needs a derivation of q⁻² in the unit.
+3. Spend the next effort on the ruled E₀ links (the tower mode k = 1 and the class unit), because they limit the resolution more than any vertex choice does.
+4. Retire the column to fsh-guts. Not recommended: it is still the best-scoring reading, and no result excludes it as an amplitude statement.
+
+## E₀ links, first pass: all handedness of the cell sits in the unit (issue #12625)
+
+Owner card 2026-12-07 00:58Z: "Label it + attack E0 links". This pass is exact algebra only, so no preregistration was needed: nothing is scored and nothing is selected. Lean `QOU/Nuclear/NeutronCellHandedness.lean` (generic commutative ring, lean-direct exit 0, sorry-free). Check `computations/probes/neutron_cell_handedness/{check.py,check_out.json}`.
+
+Literature and corpus first: `2026-12-04-e0-tower-sum-filament-length.md` §4b. There the tower is the Frobenius self-pairing of the generator's jet expansion in `Δ₋ = ℏ_q`, the coordinate where every jet level is populated. Also `E0BraidClassUnit` (T12: U-1 = m_e/f, f the rewrite share) and beans qou-y3bm and qou-mc6a. PR 12585 (forward versus average step) works on the same step question from the p/n side.
+
+**Result.** The scored per-state cell in electron units has the closed form
+
+  Q/m_e = ([2]³/3)·ε_flavour(V³)·T/f = P(q)(q⁴+1) / (3q⁷(2q−1)) = S(q) / (1+ℏ_q),
+
+with S = (P/q⁶)(q²+q⁻²)/3 bar-invariant (`polyP_palindromic`, `cell_eq_invariant_div`). It agrees with `derived_masses.q_beta_scored_mev` at the proton pin to working precision (|ε| is used there, since P < 0 on (1, 23/20]).
+- The flavour split and the per-state factor carry **no** handedness: ε_flavour is exactly bar-odd, [2]³/3 is bar-invariant, and the (q − q⁻¹) of ε cancels against the one in f.
+- The **only** handed factor is 1/(1+ℏ_q) = q/(2q−1) = 0.909850 at q₀. It is the product of the q⁻¹ in 1/f (since 1/f = q⁻¹·(q²+q⁻²)/(q − q⁻¹)) and the tower 1/(1 − ℏ_q²) in the backward step. Its bar image is 1/(2 − q), which is the same tower in the forward step Δ₊.
+- So the two "E₀ links" (the class unit and the tower coordinate) are one handed choice: the unit is read in the backward step Δ₋. The wired column multiplies this by a further q⁻²·[2]²/4 (T3 above), so the cell's handed content would become q⁻²/(1+ℏ_q).
+
+**What this narrows.** The open E₀ question is now a single statement: why the unit of the β-decay channel is read in the backward step Δ₋ (the full-tower coordinate), with handed content exactly 1/(1+ℏ_q). The static reading of the wired column needs that handed content to be q⁻²/(1+ℏ_q), and no corpus step gives an extra q⁻². Not tested, and left for a preregistered next pass: whether any corpus object gives the unit a handed content other than 1/(1+ℏ_q).
+
+## E₀ links, pass 2: handedness of every corpus unit form (preregistered)
+
+Preregistration `computations/probes/neutron_unit_handedness/PREREGISTRATION.md`, pushed before the probe (branch `claude/neutron-unit-handedness-pass2-1796606274`, commit e4e3bbdc2e2, carried here as 160fecdccca). Probe and result: `computations/probes/neutron_unit_handedness/{probe.py,result.json}`. The decomposition audit's numeric grids (P2 step choices, P4 including 1/q²) are dead routes and were not re-scored.
+
+Bar ratio ρ_U = U(q)/U(1/q), up to sign. The canonical unit has ρ = q(q−2)/(2q−1). The wired column needs ρ·q⁻⁴.
+
+| test | prediction | result |
+|---|---|---|
+| T1: ρ of order-zero, tower-summed, class unit, canonical; the tower in Δ₋, Δ₊ and h; τ_e; framing q^(−2w), w = −2..2 | no unit form or step gives the needed ratio; only writhe w = +1 gives q⁻⁴ | **holds.** Ratios: order-zero −q⁻³, class unit −q⁻², tower in h 1 (bar-invariant), τ_e q⁶. **Only the framing shift w = +1 supplies q⁻⁴.** No unit form or step choice does. |
+| T2: given w = +1, the invariant remainder R = F_req·q₀² = 1.016378 against ([2]/2)^a([3]/3)^b, a, b ∈ {0..3} | dense family, hits at about the decoy rate | **5 hits within 1 %; decoy rate 3.25 per target.** Null, as predicted. The nearest is ([2]/2)³ at +0.0056 %. Then [3]/3 at −0.18 %, ([2]/2)([3]/3) at +0.37 %, and ([2]/2)² (= the wired column) at −0.54 %. |
+| T3: corpus writhe difference between the β channel and the electron class | report | `def:beta-decay-skein`: β⁻ inserts T₃,₅ = (σ₀σ₁)⁵ (10 positive crossings) = e⁻ (3) plus a positive residue of 7. β⁺ is the mirror with q ↔ q⁻¹, which **supports premise R** (reversal = bar). The stated writhe difference is 7 (or 10), **not 1**, so no corpus object gives the β unit exactly one extra unit of framing. |
+
+**What this says.**
+1. Of every corpus unit form and step choice, only a framing shift of writhe +1 can carry the handed part of the wired column. No corpus object states a writhe difference of 1 for the β channel. The one stated, T₃,₅ against e⁻, is 7.
+2. The near-exact value q⁻²·([2]/2)³ (F = [2]³/(8q²), +0.0056 % from F_req, about 56 ppm) is a **hit in a dense family at the decoy rate**. It is not selected. The chance of landing that close is about 2 % per family, and many families have been scanned on this lead, so the look-elsewhere effect is large. It also sits far below the resolution set by the ruled E₀ links (1 % to 7.5 %, section B). It is recorded so that a future derivation of a writhe-1 framing can be tested against it. It is not wired, and it is not a candidate row.
+3. The E₀ question is now reduced to one corpus-level statement: **is there a reason the β-decay unit is read with one more unit of framing than the electron class?** Without one, the handed part of the wired column has no static home in the corpus.
+
+## E₀ links, pass 3: framing placements (preregistered) and the owner's Dirac and pressure seeds
+
+Preregistration `computations/probes/neutron_unit_framing/PREREGISTRATION.md` (commit e5b202e9882, pushed before the probe). Result `computations/probes/neutron_unit_framing/result.json`.
+
+| placement of the framing a = q⁻² in the electron split | class-invariant (2-braid = 3-braid) | unit multiplier | bar ratio |
+|---|---|---|---|
+| P0 global a^w(β) (corpus) | yes | 1 | 1 |
+| P1 term-by-term a^w(term) (framed skein) | yes | 2q⁴/(q⁴+1) = 1.2057 | q⁴ |
+| P2 rewrite term unframed | **no** | (excluded) | |
+| P3 free term unframed | **no** | (excluded) | |
+| P4 no framing | yes (equals P0, because a global factor cancels in the share) | 1 | 1 |
+
+Predictions: P0 and P1 are class-invariant (held). P2 and P3 are not (held). P4 is not (**failed**: a uniform framing cancels in the share f, so P4 = P0). No admissible placement gives the needed q⁻² shift (held). **P1 shifts the unit by exactly one unit of writhe, but with the wrong sign** (bar ratio q⁴, multiplier +20.6 %). Its inverse (q⁴+1)/(2q⁴) is exactly the composed-rapidity reading (+0.54 % from F_req). So the framed-skein placement is the composed column run backwards. This is recorded as an observation, not a derivation.
+
+**Owner seeds (2026-12-07 01:25 to 01:28Z, verbatim):** *"The ride one should come from the Dirac operator"*, *"It's what's gone up the tower that wants to come back down"*, *"the rate at which it comes down should be related to the quantum pressure … I just think it is a result of the pressure not being zero"*, *"That way we can divide by the pressure and then we've got a way to get the rate of decay"*. Exact facts that bear on them (sympy; corpus Lean cited):
+- `def:categorical-dirac-operator`: 𝒟 = q⁻¹∇ + ℏ_q ι_ξ∇. Its square has weights q⁻² (X², horizontal), 2q⁻¹ℏ_q (mixed) and ℏ_q² (Y², Reeb), and they sum to 1 (`prop:dirac-power-expansion`). **The X² weight q⁻² equals the convention-D framing variable a**, which is the handed shift the wired column needs. **The Y² weight ℏ_q² is the ratio of the E₀ tower** (Σ ℏ_q^{2n}). So "up the tower" is the Y² weight, and "back down" through X² carries q⁻².
+- `prop:tower-quantum-pressure`: the bulk pressure of the sl₂ fusion graph is P = [2] − 2 = (q−1)²/q = ℏ_q²·q (Lean `qp_fusion`). **P = 0 exactly when q = 1**, so a nonzero pressure gives q ≠ 1 as a result. Habbestad–Neshveyev Lemma 1.4 (PR #12600): a uniform weight on C² forces [2] = 2, i.e. P = 0. So **the uniform vertex state is the zero-pressure state**.
+- **Dividing by the pressure:** E₀ = m_e/(q(q−1)) = m_e·(q⁻¹ℏ_q)/P exactly. The order-zero unit is the D² mixed weight (per term) divided by the pressure.
+- In terms of P, the near hits are q⁻²·(1 + κP + O(P²)): the product reading has κ = 1, the composed reading κ = 2, and q⁻²([2]/2)³ has κ = 3/2. The target gives κ = (F_req q² − 1)/P = 1.503. Selection flag: this was read off after the T2 scan of pass 2.
+
+## Pass 4: the excited electron and the pressure (preregistered)
+
+Preregistration `computations/probes/neutron_excited_electron/PREREGISTRATION.md` (commit e8d4f5ca33e, pushed before the probe). Probe and result: `computations/probes/neutron_excited_electron/{probe.py,result.json}`. Lean `QOU/Nuclear/NeutronPressureUnit.lean` (sorry-free, generic ring): `pressure_mul` (qP = (q−1)²), `pressure_eq_zero_iff` (P = 0 ⟺ q = 1 for q > 0), `dirac_weights_sum`, `e0_eq_mixed_over_pressure` (E₀/m_e = q⁻¹ℏ_q/P).
+
+**Step 0 (operation that raised the electron).** V = σ₀σ₁⁻¹ = T₀₁ − hT₀ exactly: a degree-raising part plus −h times a degree-lowering ("derivative") part. The prediction that **the electron word T₀₁₀ appears in V² with coefficient −h failed as stated**. Its net coefficient is **0** in V, V² and V³. Term by term in V² (step 0b, added after the run and reported as found):
+- raise² (T₀₁T₀₁) contributes **+h·e⁻**, so the electron is made by what goes up;
+- the mixed or derivative term −h(T₀₁T₀ + T₀T₀₁) contributes **−h·e⁻**;
+- lower² contributes none.
+
+So two γγ steps create the electron and its negative in two different terms, and they cancel. This is the "adding zero in a clever way" of the owner ruling of 2026-11-29 (virtual subwords, PR #10328), now exact for the electron in V². Its amplitude h = q − q⁻¹ satisfies h² = P(P + 4), so **the virtual electron pair is nonzero exactly when the pressure is**. A reading (not derived) in the owner's terms: β⁻ is the step in which the raised +h·e⁻ is released and the −h·e⁻ stays absorbed in the derivative term.
+
+**Step 3 (second anchor).** Both predictions held.
+- Bound β⁻ table (1009 transitions, ruled masses): the medians are 84.48 % to 84.81 % across the variants. The spread is **0.33 points**, against 82 % from the scored cell, so this table is binding-dominated and cannot separate κ.
+- τ_n reads Δ = m_n − m_p, with d ln f/d ln Δ = 6.54. It ranks the variants exactly as m_n does: q⁻²([2]/2)³ gives τ_n −0.02 %, the product +2.15 %, the composed −2.10 %, and q⁻² alone +6.6 %. It is the **same datum**, not an independent anchor.
+- κ needed = 1.50298. q⁻²([2]/2)³ (κ = 3/2) is +0.0056 % from F_req. This is still the post-hoc hit of pass 2, with a selection flag, and it is not wired.
+
+**Conclusion of pass 4.** The owner's picture now has exact anchors in the corpus:
+- the 𝒟² weights: up ℏ² (the tower) and down q⁻² (the framing a);
+- the pressure: P ≠ 0 ⟺ q ≠ 1, the uniform state is the P = 0 state, and E₀ = m_e·q⁻¹ℏ/P;
+- the γγ step: V = raise − h·lower, and in V² the electron is ±h·e⁻, split between the raise² and derivative terms.
+
+No independent anchor in the corpus separates κ = 1, 3/2 and 2. The neutron gives one constraint, κ ≈ 1.503. A derivation must fix κ from the model, for example one pressure factor [2]/2 per strand released in the de-excitation. It cannot be selected from the data.

@@ -1,8 +1,9 @@
+from qou_substrate.constants import Q_MP  # noqa: E402
 from mpmath import mp, mpf
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 set_compute_dps(60)
 M = dict(N=mpf('938.919'), L=mpf('1115.683'), S=mpf('1193.15'), X=mpf('1318.07'))
-q0 = mpf('1.1099785827513808')
+q0 = Q_MP
 def qn(n, q):
     return n if q == 1 else (q**n - q**-n)/(q - 1/q)
 def res(q):

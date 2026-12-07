@@ -1,0 +1,20 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "polya1920-ganze-ganzwertige-funktionen",
+  "type": "article-journal",
+  "title": "Ueber ganze ganzwertige Funktionen",
+  "author": [
+    {
+      "family": "Polya",
+      "given": "Georg"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1920
+      ]
+    ]
+  },
+  "note": "ACCESS: Nachr. Ges. Wiss. Goettingen, Math.-phys. Klasse 1920, Heft 1, pp. 1-10 (Vorgelegt 28 Nov 1919 von E. Landau); the owner-supplied PDF is the whole 1920 volume (302 pp, scan with no text layer), digitised by SUB Goettingen under non-commercial terms. Pages 1-10 read as images. NOT placed in library/. Proves: an entire transcendental function integer-valued at all integers has limsup M(r) 2^(-r) >= 1 (Polya's 2^z theorem; Hardy's refinement cited); footnote 3 cites Carlson, These Upsal 1914 and Arkiv Mat. Astr. Fys. 11 (1916) n. 21, and Wigert. Wanted item 2 (Carlson-Polya line). Polya d. 1985: not public domain."
+}

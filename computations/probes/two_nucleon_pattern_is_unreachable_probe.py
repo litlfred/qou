@@ -244,7 +244,10 @@ def main() -> int:
 
     # ── A2. it is structural, not parametric ───────────────────────────
     print("\n  2. no parameter choice can unbind a single crossing")
-    qs = float(mp.findroot(lambda q: q ** 3 - q ** 2 - 1, mp.mpf("1.5")))
+    # supergolden ratio, the real root of q^3 = q^2 + 1, by Cardano (was mp.findroot;
+    # bean qou-sdx5): q* = (1 + cbrt((29 + 3 sqrt93)/2) + cbrt((29 - 3 sqrt93)/2)) / 3
+    r93 = 3 * mp.sqrt(93)
+    qs = float((1 + mp.cbrt((29 + r93) / 2) + mp.cbrt((29 - r93) / 2)) / 3)
     print(f"     d = -beta h with beta in [0,1] => d in [{-HF:.6f}, 0], d <= 0")
     print(f"     so mu = z + d <= z = {ZF:.9f} < 1, so L > 0 ALWAYS")
     print(f"     unbinding needs z > 1, i.e. q^3 > q^2 + 1")

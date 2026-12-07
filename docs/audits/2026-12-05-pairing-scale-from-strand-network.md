@@ -77,3 +77,106 @@ wrong slope (−0.02) and the diagonal-only choice is not motivated beyond being
   Nothing wired; wiring needs a Lean class carrying the 27-channel closure hypothesis and an owner call.
 * **Leads from the owner's hints, not scored:** the FCC site cluster contains 8 tetrahedra and 32 triangles (counted); averaging pair weight over
   possible output braidings could supply the A-shape. Neither is tested here.
+
+## Addendum 3: the A-shape (preregistration 5, 2 trials) and the asymmetry overlap
+`shape_probe.py`, `shape.witness.json`. Bulk value dim_q(27) = 29.43 times the placed-network fraction (production radial placement),
+against measured c (odd N): 18.4 / 23.1 / 28.2 / 34.4 / 31.8 / 22.4 at band-median A = 24 / 44 / 81 / 127 / 182 / 234.
+* F1 tetrahedra/(2A): 0.35 → 0.63, model 10.4 … 18.6; RMS relative deviation **0.437**. F2 edges/(6A): 0.55 → 0.78, model 16.2 … 23.1; RMS **0.244**.
+  Constant 29.43 baseline: **0.305**. F2 improves the baseline by 20.0 %, exactly at the preregistered threshold, so not counted as a gain
+  (RMS 24 % remains). P1 held (both fractions rise monotonically with A: no fall); P2 held at the threshold.
+* The rise from A≈24 to ≈127 is in the sign of the surface deficit but the model is too small and too weak a rise; the fall for A > 150 is
+  not produced by any surface fraction. **The A-shape is not explained**; tetrahedron fractions of the placement stay below 0.65, which also
+  means the bulk 29.43 is never reached by the model with that factor. Averaging over the 8⊗8 output braidings and shell-closure modulation are not tested.
+* **Asymmetry overlap (PR 12127 reports −26.6 all-A, −31.4 at A ≥ 91, in units of b_pair = 2.278 MeV).** This audit's 29.7 is in units of
+  ε = b_pair·w_like/4 = 0.449 MeV. In b_pair units the pairing need is G·A = 29.7ε = 5.85 b_pair (13.3 MeV), so the two numbers differ by
+  4/w_like = 5.08: **the near-coincidence of "about 30" is a unit coincidence, not a shared scale.** dim_q(27) = 29.43 sits within 10 % of the
+  asymmetry thread's 26.6–31.4 in raw number, which is not evidence: their window is wide and their quantity is a different object (isobar curvature c₂·A).
+  No shared structure is claimed. A scoring would need their preregistered window and a stated reason the same representation enters both.
+* **Lean class for the 27-channel closure:** written afterwards, see Addendum 4.
+
+## Addendum 4: Lean class and output-braiding averages (preregistration 6, 3 trials)
+* **Lean.** `QOU/Nuclear/PairClosure27.lean` (generic commutative ring with `q : Rˣ`, no empirical input; restated off `[Field R]` on 2026-12-07 for the
+  base-ring ratchet): `qInt_mul_sub` (`[n](q − q⁻¹) = qⁿ − q⁻ⁿ`), `dimq27_eq` (`[2]·dim_q(27) = [3]²[6]`, the Weyl form with the division cleared),
+  `dimq27_one` (classical limit 27), `class PairClosure27 (q ε G A) : Prop` carrying only the hypothesis `G·A = dim_q(27)·ε` (no instance), and
+  `pair_gap_of_closure` (odd-even gap with denominators cleared, `A·(GΩ) = dim_q(27) ε Ω`, i.e. `GΩ/2 = dim_q(27) ε Ω/(2A)` where `2A` is invertible).
+  lean-direct exit 0, sorry-free. This is a hypothesis class only: it does not establish the closure, and no Conditional row is wired (needs an owner call).
+* **Averages (`avg_probe.py`, `avg.witness.json`, window [28.5, 31.0]).** A1 sym outputs {1,8,27} dimension-weighted 24.17; A2 all outputs of 8⊗8 18.03;
+  A3 classically weighted 23.94. None lands in the window, as preregistered. So the level 29.4 rests on selecting the 27 channel, not on averaging over outputs.
+* **Filling.** Racah seniority gives the odd-even difference GΩ/2 independent of filling n (exact, sympy), so partial filling cannot supply the A-shape.
+* **Still open:** the A-shape (needs an A-dependent weighting the corpus has not defined), why the 27 channel is selected, convention dependence of dim_q. Scope (a).
+
+## Addendum 5: is the A-shape the shell-capacity step? (preregistration 5 bis, `PREREGISTRATION_SHELLSMOOTH.md`, 3 trials)
+`PREREGISTRATION_SHELLSMOOTH.md` committed first; probe `shellsmooth_probe.py`, witness `shellsmooth.witness.json`. Literature as in the
+2026-12-04 ladder audit (Racah seniority: gap GΩ/2 with Ω the valence-shell pair capacity; Bohr–Mottelson–Pines). Hypothesis: the pair
+closure mixes the shells around the Fermi level, so the capacity entering the gap is a smooth interpolant of the corpus shell capacities
+(C(k) = (k+1)(k+2)(k+3)/3 per species), not the step Ω_F. No new constant.
+
+| trial | capacity | spread of 12 bin medians | mean level c | slope of ln c vs ln A |
+|---|---|---|---|---|
+| V0 | step Ω_F (baseline, reproduces 61 %) | 61.3 % | 26.1 | +0.138 |
+| V1 | real k solving C(k) = A/2 | **35.4 %** | 33.1 | +0.053 |
+| V2 | piecewise-linear between shell midpoints | 38.5 % | 27.5 | +0.109 |
+
+V1 bin medians (N / Z): 29.6/37.5, 29.6/31.5, 34.2/34.9, 39.0/36.0, 36.9/32.9, 27.3/27.6 for A = 17–30 … 221–400.
+Predictions: P1 (spread < 40 %) held for V1 and V2; P2 (spread stays above 15 %) held; P3 (level within 15 % of 29.7) held (+11 %, −7 %).
+Reading: about half of the shell-shaped modulation is the step in Ω_F, not pairing physics; a residual rise to A ≈ 100–150 (+25 %) and drop
+beyond 220 remain unexplained (deformation or the A^{−1/3} radius law are untested candidates).
+**Consequence for the scale.** The level is not independent of the shape model: the "factor ≈ 30" is 26–33 depending on how Ω is smoothed
+(±12 %), so the dim_q(27) = 29.43 match (Addendum 2) is within that convention spread and cannot discriminate. The structure that fixes the size is
+therefore still open; what this adds is that any candidate must reproduce level and shape together, and the step in Ω_F is not it.
+Scope (a): V1 vs V2 chosen after seeing both (both reported); nothing wired; no Lean class.
+
+## Addendum 6: is the remaining A-shape the isospin dependence of the gap? (preregistration 7, 3 trials) — negative
+`PREREGISTRATION_ISOSPIN.md` committed and pushed first (021e2d975); probe `isospin_probe.py`, witness `isospin.witness.json`. Exact
+arithmetic (Fractions; the V1 capacity in Cardano closed form, evaluated at the end).
+
+**Literature.** Hove, Jensen and Riisager 2014 (arXiv 1408.6166): A^{1/3}Δ = a·((N−Z)/A)² + b, a ≈ −43 MeV, b ≈ 6.9 MeV for even-even
+A > 50, slope small or zero for Z < 50; a linear |N−Z|/A form fits about as well. Bertsch, Bertulani, Nazarewicz, Schunck and Stoitsov 2009
+(arXiv 0812.0747): Δ̃ = c/A^{0.31}; the gap follows the single-particle level density at the Fermi surface, is quenched at N = 15, 29, 51,
+83, 125 and lowered by deformation. The literature coefficients were used as a comparison factor only, not fitted, not proposed for wiring.
+
+| trial | factor dividing c_i | spread of 12 bin medians | mean c | fall 101–150 → 221–400 | rise 17–30 → 101–150 |
+|---|---|---|---|---|---|
+| I0 | none (reproduces V1) | 35.4 % | 33.1 | −26.8 % | +13.8 % |
+| I1 | 1 − (43/6.9)x², x = (N−Z)/A | 33.0 % | 40.5 | −16.3 % | +4.8 % |
+| I2 | 1 − (12/7.5)\|x\| | 35.3 % | 44.2 | −18.4 % | +8.8 % |
+
+P1 (I1 spread < 25 %) failed, P2 (I1 heavy fall within 10 %) failed, P3 (rise stays > 15 %) failed, P4 (I2 gives the same verdict) held.
+**Verdict: the isospin factor, applied to every nucleus as preregistered, is not the remaining half of the A-shape.** It removes about 40 %
+of the heavy fall, but it also lifts the light bins (light AME nuclei with odd N or Z reach x ≈ 0.3), so the spread barely moves.
+
+**Post hoc, not preregistered (`isospin_posthoc_z50_probe.py`, `isospin-posthoc-z50.witness.json`).** Applying the factor only for Z > 50,
+where the literature reports a nonzero slope: the heavy fall becomes −9.9 % (I1) and −8.9 % (I2), but the spread grows to 39 % and 51 %
+because the peak at A ≈ 101–150 is then +28.5 % and +37.7 % above the light bin. This look was chosen after seeing the result and is not
+evidence. What it suggests, for a future preregistration: the shape that remains is a *peak* at A ≈ 100–150, which is where high-j
+intruder orbits (g9/2, h11/2) put a large level degeneracy at the Fermi surface; the literature attributes the gap to that level density
+(Bertsch et al. 2009). The oscillator-shell capacity Ω_V1 has no j-resolution, so a j-resolved capacity at the Fermi level (with the
+spin-orbit class of qou-jn4w) is the next candidate; it ties the pairing shape to the shell term.
+
+Scope (a). Nothing wired, no Lean class, no measured value in any proof. Bean qou-r6r0 stays open.
+
+## Addendum 7: a j-resolved pair capacity at the Fermi level (preregistration 8, 3 trials) — negative
+`PREREGISTRATION_JSHELL.md` committed and pushed first (b73c5d072); probe `jshell_probe.py`, witness `jshell.witness.json`. Conditional on
+`RadialSpinOrbitReductionHypothesis` (C = −(q−1), D = −(q−1)/4, no instance) for the level order of the corpus Nilsson centroid
+`nilssonCentroidLevel`; Fermi orbit = the orbit holding the odd nucleon of its own species. Literature: Racah/Talmi single-j seniority
+(gap GΩ_j/2, Ω_j = (2j+1)/2); Bertsch et al. 2009 (gap follows the 2j+1 degeneracy at the Fermi surface).
+
+| trial | capacity Ω | spread | mean c | fall 101–150 → 221–400 | rise 17–30 → 101–150 |
+|---|---|---|---|---|---|
+| J0 | whole oscillator shell of the species' own Fermi shell (step) | 54.7 % | 26.5 | −18.4 % | +44.1 % |
+| J1 | (2j+1)/2 of the Fermi orbit, class (C, D) | 83.7 % | 98.9 | −10.2 % | +118.7 % |
+| J2 | (2j+1)/2 of the Fermi orbit, C only | 133.2 % | 115.3 | +52.6 % | +132.7 % |
+
+P1 (J1 spread < 25 %) failed, P2 (J1 better than J0) failed, P3 (J1 heavy fall within 15 %) held. **Verdict: a single-j capacity makes the
+shape much worse** (c then rises roughly like A^{1/3}, because Ω_j grows more slowly than the shell). With Addendum 5 this brackets the
+capacity question: the pair closure sees a smoothly mixed shell (V1, 35 %), not the step shell (61 % at A/2, 55 % per species) and not the
+Fermi j-orbit (84 %). Counting the species' own Fermi shell instead of A/2 is also worse (J0 55 % against the A/2 step's 61 % and V1's 35 %).
+
+**Where the pairing A-shape stands after Addenda 3–7.** Ruled out as the remaining shape, each preregistered: surface fractions of the
+placed network (Addendum 3), output-braiding averages (4), the isospin factor applied to all nuclei (6), j-resolved capacity (7). About
+half the original modulation is the shell-capacity step (5). What remains is a peak of c near A ≈ 101–150 (+14 % over the light bin, up to
++28 % once the heavy fall is read as isospin, post hoc) and a heavy fall of −27 %. No corpus object tested so far carries either; the bean
+stays open. The one structural lead left from the literature is the level density at the Fermi surface *of a mixed shell* (BCS rather than
+seniority), which needs a corpus pairing interaction G that the corpus does not define (scope-(a) negative of 2026-12-04 stands).
+
+Scope (a). Nothing wired, no Lean class, no measured value in any proof.

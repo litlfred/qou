@@ -3,9 +3,10 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.Ring.Defs
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 
 /-!
 # Number density of one nucleon per FCC site
@@ -60,5 +61,56 @@ theorem site_density_eq [IsDomain R] (h4 : (4 : R) ≠ 0) (a r ρ : R) (hr : r *
   mul_left_cancel₀ h4 (site_density_cleared a r ρ hr h)
 
 end Generic
+
+section Ordered
+variable {K : Type*} [Semifield K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- Site density of the FCC lattice with nearest-neighbour spacing `a`, given `r` standing for `√2`:
+four sites per cube of side `a r`. -/
+def siteDensityWith (r a : K) : K := 4 / (a * r) ^ 3
+
+theorem siteDensityWith_eq {r a : K} (hr : r * r = 2) (hr0 : 0 < r) (ha : 0 < a) :
+    siteDensityWith r a = r / a ^ 3 := by
+  unfold siteDensityWith
+  have : (a * r) ^ 3 = a ^ 3 * (2 * r) := by
+    calc (a * r) ^ 3 = a ^ 3 * (r * r) * r := by ring
+      _ = a ^ 3 * (2 * r) := by rw [hr]; ring
+  rw [this]
+  have h3 : a ^ 3 ≠ 0 := by positivity
+  have h2 : a ^ 3 * (2 * r) ≠ 0 := by positivity
+  rw [div_eq_div_iff h2 h3]
+  calc 4 * a ^ 3 = 2 * a ^ 3 * 2 := by ring
+    _ = 2 * a ^ 3 * (r * r) := by rw [hr]
+    _ = r * (a ^ 3 * (2 * r)) := by ring
+
+theorem siteDensityWith_mul_cube {r a : K} (hr : r * r = 2) (hr0 : 0 < r) (ha : 0 < a) :
+    siteDensityWith r a * a ^ 3 = r := by
+  rw [siteDensityWith_eq hr hr0 ha]
+  have : a ^ 3 ≠ 0 := by positivity
+  exact div_mul_cancel₀ r this
+
+theorem siteDensityWith_pos {r a : K} (hr : r * r = 2) (hr0 : 0 < r) (ha : 0 < a) :
+    0 < siteDensityWith r a := by
+  rw [siteDensityWith_eq hr hr0 ha]; positivity
+
+theorem siteDensityWith_strictAnti {r a b : K} (hr : r * r = 2) (hr0 : 0 < r) (ha : 0 < a)
+    (hab : a < b) : siteDensityWith r b < siteDensityWith r a := by
+  have hb : 0 < b := ha.trans hab
+  rw [siteDensityWith_eq hr hr0 ha, siteDensityWith_eq hr hr0 hb]
+  have : a ^ 3 < b ^ 3 := pow_lt_pow_left₀ hab ha.le (by norm_num)
+  exact div_lt_div_of_pos_left hr0 (by positivity) this
+
+/-- Inverse: the spacing giving density `ρ` satisfies `a³ = r / ρ`. -/
+theorem cube_spacing_eq_of {r a ρ : K} (hr : r * r = 2) (hr0 : 0 < r) (ha : 0 < a)
+    (hρ : siteDensityWith r a = ρ) : a ^ 3 = r / ρ := by
+  have hp := siteDensityWith_pos hr hr0 ha
+  rw [hρ] at hp
+  have := siteDensityWith_mul_cube hr hr0 ha
+  rw [hρ] at this
+  have hρ0 : ρ ≠ 0 := hp.ne'
+  rw [eq_div_iff hρ0, mul_comm]
+  exact this
+
+end Ordered
 
 end QOU.Nuclear.FccSiteDensity

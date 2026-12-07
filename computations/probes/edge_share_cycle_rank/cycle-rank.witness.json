@@ -50,5 +50,7 @@
   "mean_abs_pct": "16.28",
   "weighted_abs_pct": "17.35",
   "median_signed_pct": "16.24"
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

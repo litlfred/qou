@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # polynomial_q_not_applicable: exact Fraction arithmetic at the proton-pin q0 decimal string.
 """Shape census and colour-singlet weight of the Markov pairing (see PREREGISTRATION.md). Exact, no float."""
+from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
 from fractions import Fraction
 from math import factorial
 
-Q = Fraction("1.1099785827513808")   # proton pin (decimal string taken as exact rational)
+Q = Fraction(Q_50_DIGIT_STR)   # proton pin (decimal string taken as exact rational)
 q = Q
 ZS = {"z_D": q**3 / (q**2 + 1), "z=q": q, "z=1": Fraction(1)}
 

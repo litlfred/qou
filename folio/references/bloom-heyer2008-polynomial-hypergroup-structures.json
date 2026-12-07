@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bloom-heyer2008-polynomial-hypergroup-structures",
+  "type": "article-journal",
+  "title": "Polynomial hypergroup structures and applications to probability theory",
+  "author": [
+    {
+      "family": "Bloom",
+      "given": "Walter R."
+    },
+    {
+      "family": "Heyer",
+      "given": "Herbert"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "container-title": "Publicationes Mathematicae Debrecen",
+  "volume": "72",
+  "issue": "1-2",
+  "page": "199-225",
+  "DOI": "10.5486/PMD.2008.3925",
+  "note": "ACCESS: Publisher: Debrecen (open journal). Polynomial hypergroup structures on higher-dimensional Euclidean spaces. This is the 2008 survey; the 1995 monograph Bloom-Heyer, Harmonic analysis of probability measures on hypergroups (De Gruyter) is NOT held and remains requested. Light ingest 2026-12-06 (owner rule 2026-12-04): owner-supplied PDF read for identification, not placed in library/ or redistributed."
+}

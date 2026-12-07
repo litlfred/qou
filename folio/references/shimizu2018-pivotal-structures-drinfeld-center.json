@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "shimizu2018-pivotal-structures-drinfeld-center",
+  "type": "article",
+  "title": "Pivotal structures of the Drinfeld center of a finite tensor category",
+  "author": [
+    {
+      "family": "Shimizu",
+      "given": "Kenichi"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "number": "arXiv:1608.05905",
+  "note": "ACCESS: arXiv open page; v3 1 Sep 2018, math.CT, 29 pp. Classifies pivotal structures of Z(C) by pairs (beta, j). UNVERIFIED: journal venue. Light ingest 2026-12-06 (owner rule 2026-12-04): owner-supplied PDF read for identification, not placed in library/ or redistributed."
+}

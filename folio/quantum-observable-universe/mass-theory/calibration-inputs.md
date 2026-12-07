@@ -10,7 +10,7 @@ The QOU framework requires exactly three calibration inputs from experiment: the
 
 > **CAL-2 cross-check (not a separate input).** The free-neutron
 > $\beta$-decay Q-value $\mathfrak{Q}_\beta(n) = \hbar/P_{\mathrm{skew}}^{\beta}
-> = 0.78233341 \pm 0.00000061$ MeV is the **proxy for CAL-2**. The
+> = 0.78233355931 \pm 0.00000038$ MeV is the **proxy for CAL-2**. The
 > hadronic energy scale $\mathfrak{E}_0$ is framework-derived from
 > $(m_e, q_0)$; $\mathfrak{Q}_\beta$ computed from $q_0$ is scored at
 > $0.3254$ MeV ($-58.40\%$), the $T^3$ weight split of the Markov trace at

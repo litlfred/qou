@@ -6,7 +6,7 @@
     "counts": {
       "advisory-cast": 20,
       "marked-cast": 1,
-      "benign": 19
+      "benign": 18
     },
     "defects": [],
     "rows": [
@@ -115,14 +115,6 @@
         "fix": "mpf(\"100000.0\")"
       },
       {
-        "file": "computations/habiro/habiro_h9_spectral_decomposition.py",
-        "line": 303,
-        "class": "benign",
-        "arg": "10000000000.0",
-        "source": "best_miss = mp.mpf(1e10)",
-        "fix": "mpf(\"10000000000.0\")"
-      },
-      {
         "file": "computations/hoefsmit_numpy.py",
         "line": 193,
         "class": "advisory-cast",
@@ -188,7 +180,7 @@
       },
       {
         "file": "computations/probes/five_two_kappa/numhp.py",
-        "line": 23,
+        "line": 26,
         "class": "benign",
         "arg": "1.5",
         "source": "r=kashaev(N)/(mp.exp(N*zeta)*N**mp.mpf(1.5)*om)",
@@ -334,10 +326,10 @@
   },
   "scriptFile": "mpf_float_source_audit.py",
   "scriptHash": "b2ced3d887e7",
-  "scriptCommitSha": "3139d64f9bf84796deccb90175041213e140f2e4",
-  "commitSha": "15cf4837f45953604368ef5e6fd9d2e4fd3da793",
+  "scriptCommitSha": "45526a636d6f6b5fdc3bddbad49ab3ced5b1e6b7",
+  "commitSha": "e0b6e10900975f82f71ab6ecf47026563448bca1",
   "engine": "python",
-  "computedAt": "2026-12-05T14:21:08.457596+00:00",
+  "computedAt": "2026-12-06T20:06:05.091162+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

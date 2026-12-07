@@ -1,4 +1,5 @@
 """Facet-as-capacitor probe (issue 12162). Preregistration committed first. mpmath only, no float64 arithmetic."""
+from qou_substrate.constants import Q_MP  # noqa: E402
 from mpmath import mp, mpf, sqrt
 mp.dps = 50
 a = mpf(1)
@@ -26,13 +27,15 @@ for t in range(1, 8):
 # S2 triangle network: closing facet vs two-facet series path
 Cd = mpf(1); Cp = Cd/2
 share_net = Cd/(Cd+Cp)
-q0 = mpf('1.1099785827513808'); h = q0 - 1/q0
+q0 = Q_MP; h = q0 - 1/q0
 zD = q0**3/(q0**2+1)
 obs_sig, obs_sinv = mpf('0.993219230211'), mpf('0.976283303885')
 print("S2 network closing share %s ; observed closing/z: sigma %s sigma^-1 %s" % (mp.nstr(share_net,6), obs_sig, obs_sinv))
 print("   S2 (network fails) held:", abs(share_net-obs_sig) > mpf('0.3') and abs(share_net-obs_sinv) > mpf('0.3'))
 # S3
-sh_s, sh_i = mpf('0.612688037146'), mpf('0.403627738351')
+import json as _json, pathlib as _pl
+_z = _json.loads((_pl.Path(__file__).resolve().parent.parent / 'b4-connected-bar-parity.witness.json').read_text())['result']['z']
+sh_s, sh_i = mpf(_z['q']), mpf(_z['qinv'])
 print("S3 zD=%s h=%s share(s)-share(s^-1)=%s diff-h=%s" % (mp.nstr(zD,12), mp.nstr(h,12), mp.nstr(sh_s-sh_i,12), mp.nstr(sh_s-sh_i-h,3)))
 print("   S3 held (|diff-h|<1e-9):", abs(sh_s-sh_i-h) < mpf('1e-9'))
 # S4 post hoc

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kanungo-schettler2024-guillera-sondow-products",
+  "type": "article-journal",
+  "title": "On product formulas of Guillera and Sondow",
+  "author": [
+    {
+      "family": "Kanungo",
+      "given": "Shihan"
+    },
+    {
+      "family": "Schettler",
+      "given": "Jordan"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "number": "arXiv:2410.07534",
+  "note": "ACCESS: arXiv open page (v1, 10 Oct 2024); read first page and Carlson/Hasse keyword pass only, from owner-supplied copy 2026-12-06; not placed in library/. UNVERIFIED: journal venue. Infinite products generalising Guillera's product for e and Ser/Sondow's for exp(gamma) via Hurwitz zeta values and derivative. Relevance: Hasse-Sondow context for the zeta/gamma threads; no Carlson statement in it."
+}

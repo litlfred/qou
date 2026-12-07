@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "maes-vandaele1998",
+  "type": "article",
+  "title": "Notes on compact quantum groups",
+  "author": [
+    {
+      "family": "Maes",
+      "given": "Ann"
+    },
+    {
+      "family": "Van Daele",
+      "given": "Alfons"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "number": "arXiv:math/9803122",
+  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). arXiv:math/9803122 (math.FA), 25 Mar 1998, 43 pp; authors, title and arXiv number from the PDF itself. UNVERIFIED: journal venue (recalled Nieuw Archief voor Wiskunde 16 (1998)). Haar state, modular properties and the antipode for compact quantum groups."
+}

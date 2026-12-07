@@ -1,0 +1,310 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-06T02:11:05.253950+00:00",
+  "commitSha": "649bc2152f86ccecac66ee79f9b168bb9873b410",
+  "assertions": [
+    {
+      "name": "b_pair",
+      "computed": "2.278",
+      "expected": "2.278",
+      "passed": true,
+      "source": "b_pair at proton pin"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 4,
+  "computation": "he4-round2",
+  "scriptFile": "he4_round2_probe.py",
+  "scriptHash": "c91659fc7dea",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/he4_deficit/he4_round2_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/he4_deficit/he4_round2_probe.py"
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluator proton pin",
+  "weight_family": "markov_y_lambda_convention_D",
+  "description": "PROBE scope (a): 4He singlet residual and joint alpha-multiple score; nothing wired.",
+  "results": {
+    "residual": {
+      "J0_production": {
+        "B": "20.167308",
+        "err_MeV": "-8.12835",
+        "err_pct": "-28.727"
+      },
+      "J1_share1": {
+        "B": "26.519375",
+        "err_MeV": "-1.77629",
+        "err_pct": "-6.2776"
+      },
+      "U_a_singlet_bpair": {
+        "B": "27.484922",
+        "err_MeV": "-0.810741",
+        "err_pct": "-2.8652"
+      },
+      "U_b_null_mean": {
+        "B": "20.167308",
+        "err_MeV": "-8.12835",
+        "err_pct": "-28.727"
+      },
+      "U_b_null_equals_production_total": "0.0",
+      "residual_after_U_a_MeV": "0.8107406",
+      "units": {
+        "b_pair": "0.355856",
+        "b_pair_rho": "0.291597",
+        "b_pair_rho2": "0.238941",
+        "b_pair_(1-w_like)": "1.67934"
+      },
+      "w_like_ratio": "0.78809744",
+      "b_pair_MeV": "2.2782802",
+      "predicted_U_a_gain_MeV": "0.965547",
+      "U_a_gain_MeV": "0.965547",
+      "bar_within_1MeV": true,
+      "bar_within_0p3MeV": false
+    },
+    "joint": {
+      "8": {
+        "n": 2,
+        "max_disjoint_tets": 1,
+        "n_maximal_sets": 2,
+        "AME_B": "56.49948",
+        "AME_D": "-0.09184",
+        "rules": {
+          "J0": {
+            "B_range": [
+              "44.72118",
+              "44.72118"
+            ],
+            "D_range": [
+              "4.38656",
+              "4.38656"
+            ],
+            "err_pct_range": [
+              "-20.847",
+              "-20.847"
+            ]
+          },
+          "J1": {
+            "B_range": [
+              "51.07325",
+              "51.07325"
+            ],
+            "D_range": [
+              "-1.9655",
+              "-1.9655"
+            ],
+            "err_pct_range": [
+              "-9.6041",
+              "-9.6041"
+            ]
+          },
+          "J2": {
+            "B_range": [
+              "52.03879",
+              "52.03879"
+            ],
+            "D_range": [
+              "-2.93105",
+              "-2.93105"
+            ],
+            "err_pct_range": [
+              "-7.8951",
+              "-7.8951"
+            ]
+          }
+        }
+      },
+      "12": {
+        "n": 3,
+        "max_disjoint_tets": 1,
+        "n_maximal_sets": 4,
+        "AME_B": "92.16174",
+        "AME_D": "7.2747",
+        "rules": {
+          "J0": {
+            "B_range": [
+              "73.38415",
+              "73.38415"
+            ],
+            "D_range": [
+              "12.8822",
+              "12.8822"
+            ],
+            "err_pct_range": [
+              "-20.375",
+              "-20.375"
+            ]
+          },
+          "J1": {
+            "B_range": [
+              "79.73622",
+              "79.73622"
+            ],
+            "D_range": [
+              "0.178094",
+              "0.178094"
+            ],
+            "err_pct_range": [
+              "-13.482",
+              "-13.482"
+            ]
+          },
+          "J2": {
+            "B_range": [
+              "80.70177",
+              "80.70177"
+            ],
+            "D_range": [
+              "-1.753",
+              "-1.753"
+            ],
+            "err_pct_range": [
+              "-12.435",
+              "-12.435"
+            ]
+          }
+        }
+      },
+      "16": {
+        "n": 4,
+        "max_disjoint_tets": 2,
+        "n_maximal_sets": 3,
+        "AME_B": "127.6193",
+        "AME_D": "14.437",
+        "rules": {
+          "J0": {
+            "B_range": [
+              "117.6993",
+              "117.6993"
+            ],
+            "D_range": [
+              "37.0301",
+              "37.0301"
+            ],
+            "err_pct_range": [
+              "-7.7731",
+              "-7.7731"
+            ]
+          },
+          "J1": {
+            "B_range": [
+              "131.5974",
+              "131.5974"
+            ],
+            "D_range": [
+              "25.5199",
+              "25.5199"
+            ],
+            "err_pct_range": [
+              "3.1172",
+              "3.1172"
+            ]
+          },
+          "J2": {
+            "B_range": [
+              "133.7009",
+              "133.7009"
+            ],
+            "D_range": [
+              "23.7613",
+              "23.7613"
+            ],
+            "err_pct_range": [
+              "4.7654",
+              "4.7654"
+            ]
+          }
+        }
+      },
+      "20": {
+        "n": 5,
+        "max_disjoint_tets": 3,
+        "n_maximal_sets": 3,
+        "AME_B": "160.6448",
+        "AME_D": "19.167",
+        "rules": {
+          "J0": {
+            "B_range": [
+              "141.5567",
+              "141.5567"
+            ],
+            "D_range": [
+              "40.7201",
+              "40.7201"
+            ],
+            "err_pct_range": [
+              "-11.882",
+              "-11.882"
+            ]
+          },
+          "J1": {
+            "B_range": [
+              "161.2347",
+              "161.2347"
+            ],
+            "D_range": [
+              "28.6378",
+              "28.6378"
+            ],
+            "err_pct_range": [
+              "0.3672",
+              "0.3672"
+            ]
+          },
+          "J2": {
+            "B_range": [
+              "164.218",
+              "164.218"
+            ],
+            "D_range": [
+              "26.7934",
+              "26.7934"
+            ],
+            "err_pct_range": [
+              "2.2243",
+              "2.2243"
+            ]
+          }
+        }
+      }
+    },
+    "joint_bar": {
+      "J0": {
+        "8": false,
+        "12": false,
+        "16": false,
+        "20": false
+      },
+      "J1": {
+        "8": true,
+        "12": false,
+        "16": false,
+        "20": false
+      },
+      "J2": {
+        "8": true,
+        "12": false,
+        "16": false,
+        "20": false
+      }
+    }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
