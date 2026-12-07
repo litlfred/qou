@@ -28,7 +28,7 @@
     "refinement",
     "cotangent-weights"
   ],
-  "leanRef": "qou:MathlibExt.Electrical.FacetStellarCotan.cotEnergy2_eq",
+  "leanRef": "qou:MathlibExt.Electrical.FacetStellarCotan.facet_stellar_area_split_full",
   "text": "facet-stellar-area-split.md",
   "provenance": "authored"
 }

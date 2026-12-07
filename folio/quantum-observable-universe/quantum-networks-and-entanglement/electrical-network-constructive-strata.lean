@@ -88,8 +88,34 @@ theorem electrical_network_constructive_strata.{u} :
           kirchhoffTreePoly (ringNetOfNetwork N) r ≠ 0 ∧
           effResComp (ringNetOfNetwork N) r a b = N.effRes a b) ∧
       (∀ m : ElectricalModule,
-        m ≠ .realLimits ↔ (electricalModuleStratum m).1 ≠ .realArchimedeanBridge)) := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, discrete_electrical_needs_zero_real_completion⟩⟩
+        m ≠ .realLimits ↔ (electricalModuleStratum m).1 ≠ .realArchimedeanBridge)) ∧
+    -- Supplementary clauses of items 1 and 2: Laplacian sum, tree polynomial on `K₂` and `K₃`,
+    -- energy positivity, and harmonic constancy on connected networks.
+    ((∀ {V R : Type u} [Fintype V] [DecidableEq V] [CommRing R] (N : RingNet V R) (φ : V → R),
+        ∑ x, N.lap φ x = 0) ∧
+      (∀ {R : Type u} [CommRing R] (c : R),
+        let N : RingNet Bool R :=
+          { c := fun x y => if x = y then 0 else c
+            symm := fun x y => by cases x <;> cases y <;> rfl }
+        kirchhoffTreePoly N false = c) ∧
+      (∀ {R : Type u} [CommRing R] (x y z : R),
+        let c3 : Fin 3 → Fin 3 → R
+          | 0, 1 => x | 1, 0 => x
+          | 1, 2 => y | 2, 1 => y
+          | 0, 2 => z | 2, 0 => z
+          | _, _ => 0
+        let N : RingNet (Fin 3) R :=
+          { c := c3
+            symm := fun i j => by fin_cases i <;> fin_cases j <;> rfl }
+        kirchhoffTreePoly N 2 = x * y + y * z + z * x) ∧
+      (∀ {V R : Type u} [Fintype V] [DecidableEq V]
+         [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+         (N : OrdRingNetwork V R) (φ : V → R),
+        0 ≤ ∑ x, φ x * N.toRingNet.lap φ x ∧
+        (N.Connected → N.toRingNet.lap φ = 0 → ∀ x y : V, φ x = φ y))) := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, discrete_electrical_needs_zero_real_completion⟩,
+    ⟨fun N φ => N.sum_lap φ, fun c => kirchhoffTreePoly_K2 c,
+      fun x y z => kirchhoffTreePoly_K3_eq_kennelly_sum x y z, ?_⟩⟩
   · intro V G _ φ p n hp
     exact kvl_closed_walk_ring φ p n hp
   · intro V R _ _ _ c v ψ hψ x
@@ -109,5 +135,8 @@ theorem electrical_network_constructive_strata.{u} :
     exact ⟨h.1.2, h.2.1, h.2.2⟩
   · intro V K _ _ _ _ _ N hL r a b
     exact ⟨kirchhoffTreePoly_ne_zero_of_liouville N hL r, effResComp_eq_effRes N hL r a b⟩
+  · intro V R _ _ _ _ _ N φ
+    exact ⟨N.energy_nonneg_ordRing φ, fun hN hφ x y => N.liouville_of_connected_ordRing hN φ hφ x y⟩
 
 end QOU.QuantumNetworks
+

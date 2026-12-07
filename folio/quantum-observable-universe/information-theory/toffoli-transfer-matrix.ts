@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:toffoli-transfer-matrix",
-  lean: { ref: "qou:QOU.InformationTheory.toffoli_transfer_matrix", validation: "not_checked" },
+  lean: { ref: "qou:QOU.InformationTheory.toffoli_transfer_amplitudes_signs", validation: "not_checked" },
   title:
     "The massive Toffoli transfer matrix $M(q)$ and the q-AND polynomial $P_{7,6}(q)$",
   tags: [
@@ -19,6 +19,11 @@ export default proposition({
     "rem:discrete-planck-step",
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-07",
+      body: "Lean backing moved from the context-class definition QOU.Information.toffoli_transfer_matrix (whose old ref QOU.InformationTheory.toffoli_transfer_matrix had drifted) to `lean/QOU/InformationTheory/ToffoliTransferAmplitudes.lean`, which derives the amplitudes from the crossing-coefficient chain of ToffoliAllOrderingsConeAndRadical with no assumed amplitude. Item 1: tracedVol1_2_control_types gives $\\hat V_1 = z + d$ with $d \\in \\{0, -h/2, -h\\}$, and tracedVol1_2_control_types_distinct shows the three differ when $h \\neq 0$. Items 3, 4, 6: offDiag_76_closed_form, offDiag_67_closed_form, diag_77_closed_form, diag_66_closed_form give the four closed forms at $z = q^3/(q^2+1)$, $h = q - q^{-1}$. Item 5: offDiagTransfer8_h_zero, every target-flip entry vanishes at $h = 0$. toffoli_transfer_amplitudes_signs collects the signs: both diagonals positive for $q > 0$, each off-diagonal zero exactly at $q = 1$, $P_{7,6} < 0 < P_{6,7}$ for $q > 1$, and $P_{6,7} + P_{7,6} > 0$ for $q \\neq 1$. Not backed: item 2. Its three decimals are not reproduced by this chain: at $q = 111/100$ the chain's target flips from a neutron to a proton target on the control pairs $\\mathfrak{p}\\mathfrak{p}$, mixed, $\\mathfrak{n}\\mathfrak{n}$ give $-0.14380$, $-0.12714$, $-0.11276$, against the stated $-0.13061590$, $-0.11767065$, $-0.10701099$ (the $\\mathfrak{p}\\mathfrak{p}$ value is $P_{7,6}(111/100)$ of item 3). The two producers differ and need reconciling before item 2 can be backed.",
+    },
     {
       kind: "caveat",
       date: "2026-11-29",

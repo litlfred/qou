@@ -97,6 +97,29 @@ theorem freeGas_anomaly_iff (T c : ℝ) (N : ℕ) (z : ℝ) (hz : 0 < z)
   · rintro rfl
     exact ⟨fun U U' hU hU' => by rw [freeEnergy_scaling hI T N U U' z hU hU' hz]; ring⟩
 
+/-- **The quantum ideal gas law** (`prop:quantum-ideal-gas-law`), collected. For `N` non-interacting
+knots on `U` sites with single-site weight `z > 0` (the divided-power partition function
+`γ_N(U z) = U^N γ_N(z)`, the `1/N!` of indistinguishability built in):
+
+* the free energy `F = −T log Z` is `−T (N log U + log γ_N(z))`, so it depends on the site count only
+  through `N log U`;
+* hence `F(U') − F(U) = −N T (log U' − log U)`, and for the real extension `P V := −x F'(x) = N T`;
+* the anomaly-corrected law `P V = N T (1 + c)` holds for this free gas exactly when `c = 0` (when
+  `N T ≠ 0`): a `V`-independent shift of `log z` produces no correction. -/
+theorem quantum_ideal_gas_law (T : ℝ) (N : ℕ) (z : ℝ) (hz : 0 < z) :
+    (∀ U : ℕ, 0 < U →
+      freeEnergy hI T N U z = -T * ((N : ℝ) * Real.log U + Real.log (hI.dpow N z))) ∧
+    (∀ U U' : ℕ, 0 < U → 0 < U' →
+      freeEnergy hI T N U' z - freeEnergy hI T N U z = -((N : ℝ) * T) * (Real.log U' - Real.log U)) ∧
+    (∀ x : ℝ, 0 < x →
+      -x * deriv (freeEnergyExt T N (Real.log (hI.dpow N z))) x = (N : ℝ) * T) ∧
+    (∀ c : ℝ, (N : ℝ) * T ≠ 0 →
+      (AnomalyCorrectedScaling (fun U => freeEnergy hI T N U z) N T c ↔ c = 0)) :=
+  ⟨fun U hU => freeEnergy_eq hI T N U z hU hz,
+   fun U U' hU hU' => freeEnergy_scaling hI T N U U' z hU hU' hz,
+   fun x hx => pV_eq_NT T N _ x hx,
+   fun c hNT => freeGas_anomaly_iff hI T c N z hz hNT⟩
+
 end Archimedean
 
 end QOU.Information.IdealGasSiteCounting

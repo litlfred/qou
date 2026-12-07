@@ -115,4 +115,32 @@ theorem reeb_operations_per_planck [ctx : ReebOperationsPerPlanckContext] :
     rw [ctx.hbar_q_eq, div_lt_one hq0]
     linarith
 
+/-- **Discrete iterations per Reeb circuit, over any field** ([`prop:reeb-operations-per-planck`]).
+
+    This is the statement as the narrative proof argues it, with no context class: in a field `k`
+    with `q ≠ 0` and `q ≠ 1`, put `ℏ_q = (q − 1)/q`. One `f_q`-iteration advances the Reeb phase by
+    `ℏ_q` of a circuit, so the iteration count `n` of one circuit is the solution of `n · ℏ_q = 1`.
+    Then `ℏ_q` is a unit, `n = q/(q − 1) = 1/ℏ_q`, and `n` is the Planck time `t_P(q) = q/(q − 1)`.
+    Only `q ≠ 0, 1` is used. The equation `n · ℏ_q = 1` is the definition of the count (one
+    iteration per step `ℏ_q`); nothing else is assumed. -/
+theorem reeb_operations_per_planck_count {k : Type*} [Field k] (q : k) (hq0 : q ≠ 0)
+    (hq1 : q ≠ 1) (n : k) (hn : n * ((q - 1) / q) = 1) :
+    (q - 1) / q ≠ 0 ∧ n = q / (q - 1) ∧ n = 1 / ((q - 1) / q) := by
+  have hsub : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
+  have hh : (q - 1) / q ≠ 0 := div_ne_zero hsub hq0
+  have hn' : n = 1 / ((q - 1) / q) := eq_one_div_of_mul_eq_one_left hn
+  refine ⟨hh, ?_, hn'⟩
+  rw [hn', one_div_div]
+
+/-- **Real regime `q > 1`** of [`prop:reeb-operations-per-planck`]: the phase step
+    `ℏ_q = (q − 1)/q` lies strictly between `0` and `1`, so the iteration count `n = 1/ℏ_q` of a
+    circuit is a real number strictly greater than `1`. -/
+theorem reeb_operations_per_planck_real (q : ℝ) (hq : 1 < q) :
+    0 < (q - 1) / q ∧ (q - 1) / q < 1 ∧ 1 < q / (q - 1) := by
+  have hq0 : (0 : ℝ) < q := lt_trans one_pos hq
+  have hq1 : (0 : ℝ) < q - 1 := by linarith
+  refine ⟨div_pos hq1 hq0, (div_lt_one hq0).mpr (by linarith), ?_⟩
+  rw [one_lt_div hq1]
+  linarith
+
 end QOU.Information
