@@ -459,3 +459,20 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8345, closed o
 Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
 
 Two exact routes now exist that were not here when the 571 h estimate was made: the exact Hecke engines `computations/probes/light_nuclei_a2_a3/hecke_flint.py` and `hecke_tl.py` (2026-11-27), and certified Arb balls with no global precision (`computations/certified_cut.py`, PR #12661). Either replaces dense mpmath; the second keeps the 15-digit conditioning question answerable with a proved radius.
+
+## 2026-12-07 — claimed (thread "Compute chi exactly at A equals 4")
+
+Claimed by the session https://claude.ai/code/session_01Qmmkt7hjrWhFkUHxpaUBwt, branch `claude/chi-a4-certified-arb`.
+
+Measured on arrival, before any new code: the sparse Arb engine already on main
+(`chi_lambda_of_word_sparse_exact`, 2026-12-02) computes all ten A = 4 irreps of
+e_4[h_3], including (5,3,3,1) at dim 4158, in **75 s in total** (33 s for dim 4158)
+at 85 dps. The 571 h figure is retired by that measurement.
+
+What it does NOT give is a proved radius for χ_λ(q₀): its Arb balls start from
+mpf-rounded seminormal entries and mpf-rounded word letters with radius zero, so
+the reported radius covers the product only, not the rounding of its inputs.
+Plan: rebuild the computation with q as an Arb ball, every Hoefsmit entry and every
+word letter evaluated in Arb from q (all are rational in q), and the non-symmetric
+seminormal form b_ij = 1, b_ji = a a' + 1 (same trace, no square root). The
+preregistration is `computations/probes/chi_a4_certified/PREREGISTRATION.md`.
