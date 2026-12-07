@@ -49,3 +49,23 @@ F3: pending. Precise statement, registered before any F3 Lean:
   two ways of reversing them give the same isomorphism (Yang–Baxter, whiskered). The swap can be
   taken over (β_{A,B}) or under (β_{B,A}⁻¹); these agree when C is symmetric. No claim is made
   that the identification is canonical in the braided case: it is fixed only up to the braid.
+
+### F3 results (appended after the run)
+
+F3: PASS for F3a, F3b and F3c as registered. `MathlibExt/BraidedEventJoin.lean`
+(`MathlibExt.BraidedEventJoin`):
+- F3a: `reflTransGen_swap_of_perm`, `linExt_connected` (any two linear extensions of a finite
+  poset are joined by swaps of incomparable neighbours); `Swap.respects`.
+- F3b: `swapIso`, `linExt_tensor_iso : Nonempty (T A L ≅ T A L')` in any braided monoidal category.
+- F3c: `localSwap_yang_baxter` (whiskered Yang–Baxter), `localSwap_eq_localSwapUnder` (over and
+  under swaps agree in a symmetric category).
+- Axioms standard; strangler clean. Not proved, and not claimed: that the composite isomorphism is
+  independent of the chain of swaps (in the braided case it depends on the braid).
+
+### Karoubi milestones (not preregistered: proofs of a known theorem, no hypothesis tested)
+
+Plan: `docs/audits/2026-12-07-karoubi-tl-plan.md` (M1 to M10). Proved in
+`HeckeTemperleyLieb/KaroubiTLJW.lean`, over a commutative ring with the quantum integers units:
+M1 `jwObj` (Jones–Wenzl object of the Karoubi envelope), M2 `jw_mul_mul_jw`, `endJWEquiv :
+End p_n ≃+* K`, M3 `fusionIso : ι(p_n) ≅ p_{n+1} ⊞ s_n` inside TL_{n+2}. Not yet: s_n ≅ p_{n−1}
+across strand counts (needs the rectangular TL category, M4), and M4 to M10.
