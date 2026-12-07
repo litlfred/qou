@@ -56,6 +56,9 @@ def main():
         print("f(1) at q0", mp.nstr(f_one(q0), 20), " [2]^2-1", mp.nstr(qi(q0, 2)**2 - 1, 20))
         print("R(q0) vs f(1)([2]^2-1):", mp.nstr(ratio(q0, vol), 12))
         print("R(q0) vs [2]^2-1 (C<=1):", mp.nstr(ratio(q0, vol, False), 12))
+        mu = vol / (1 - 1/q0)**2
+        print("T1c muon: Vol/hbar^2 =", mp.nstr(mu, 15), " in U:", mp.nstr(mu * f_unit(q0), 12),
+              " R_mu =", mp.nstr(mu * f_unit(q0) / (f_one(q0) * (qi(q0, 2)**2 - 1)), 12))
         best = None
         for i in range(1, 601):
             q = 1 + mp.mpf(i) / 200            # q in (1, 4]

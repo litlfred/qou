@@ -29,6 +29,8 @@ On a grid `q ∈ (1, 4]` the ratio exceeds 1 everywhere except two windows, `q �
 
 **Verdict.** The identity is not the tower's rest mass of one word. To make it one, a ruled principle has to change: the unit (item 6) by a factor ≥ 68 (that is a fit), or the orientation (item 10, `f(R̂_k)` is unbounded) or the vacuum form (item 9), under which the bound does not hold. Piece-locality would need ≥ 69 pieces of maximal mass.
 
+**Muon (T1c, preregistered).** The bound holds for every word, so it also tests `conj:muon-lepton-relation`: `Vol(4₁)/ħ_q²` is 23.48 U at q₀, `R_μ = 9.37`. The muon relation is not a tower rest mass either.
+
 ## 3. The tower as the −12 correction (T1b, refuted)
 
 The bound leaves room for the tower as the **correction**: `M_S ≤ 0` has the sign of `−12 m_e`, and `12 m_e = 6.132 MeV` is inside 11.27 MeV. Preregistered pass: `|U·M_S(β_Bor) + 12 m_e| ≤ 10⁻⁶·12 m_e`. Run `t1b_beta_bor_tower.py` (`t1b.out.txt`), K = 20; the script first reproduces the production piece `p` (`M_20 = −1.51254041766951920`, as in the witness):
