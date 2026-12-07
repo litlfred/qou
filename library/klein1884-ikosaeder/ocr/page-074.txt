@@ -1,0 +1,52 @@
+in functionentheoretischem Sinne behandelt. 65
+
+(10) x MM,
+F,
+Haben wir dann vermöge (2) den Quotienten a —= 2 bestimmt, so
+
+a
+
+ergiebt der Vergleich mit (10):
+
+Xa,2)
+da) ui E. 2 220g,
+wo X(&, 2,) die vorgegebene Grösse (10), X(z, 1) eine bestimmte
+rationale Function von 2:
+
+EAU AO)
+F&D
+bedeutet.
+
+Hiermit haben wir nun zugleich das Mittel, um die bisherige
+Formulirung unserer Formenprobleme zu vereinfachen, um dieselbe zu
+redueiren, wie wir sagen wollen*). Vermöge (9) und (11) hängen 2,, %
+nur von X und Z ab, die ihrerseits rationale Functionen der Formen
+(4)— (8) sind. Wir tragen jetzt diese Werthe von 2,, 2, in die Formen
+(4)—(8) ein. So werden diese Formen, weil sie alle geraden Grad
+haben, rational in X. Zugleich werden sie aber auch rational in Z. Denn
+sie stellen jetzt derartige rationale Functionen von z vor, die sich
+bei den N zugehörigen nicht homogenen Substitutionen nicht ändern.
+Wir werden also in der Folge, so oft von den Formenproblemen
+die Rede ist, uns nicht etwa die Formen (4)—(8) gegeben denken
+[wobei wir immer die zwischen ihnen bestehenden Identitäten be-
+rücksichtigen müssten], sondern lieber gleich von vornherein die Aus-
+drücke Z und X, und nun z,, z, als Functionen dieser beiden Grössen
+betrachten.
+
+Ich theile hier noch die rationalen Functionen von Z und X
+explicite mit, denen die Formen (4)—(8) gleich werden. Man verificirt
+dieselben leicht, indem man einerseits darauf zurückgeht, wie sich
+Z und X aus den Formen (4)—(8) zusammensetzen, andererseits den
+zwischen diesen Formen bestehenden Identitäten Rechnung trägt.
+Ich finde: '
+
+I. bei den cyclischen Gruppen:
+
+x"
+(12) ak, 2=2N, N;
+
+*) Dass eine solche Reduction möglich sei, bemerkte mir gelegentlich Hr. Nöther,
+welcher dieselbe in ganz anderer Weise aus seinen allgemeinen Untersuchungen
+über Flächenabbildung ableitete.
+
+Klein, Gleichungen 5. Grades. 6

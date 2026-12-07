@@ -14,7 +14,7 @@ export default remark({
   lean: {
     ref: "qou:QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10",
   },
-  cites: ["jimbo1986", "bichon2003", "baez2002", "kleinkreisler1996"],
+  cites: ["jimbo1986", "bichon2003", "baez2002", "kleinkreisler1996", "muger2000-galois"],
   computation: {
     engine: "mpmath",
     script:

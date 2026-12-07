@@ -219,3 +219,192 @@ Source-verified (Orlik–Wagreich 1971 Thm 2.5.1, §3.4, Thm 3.6.1; Milnor 1975;
 - Strange duality (Ueda, Ebeling Table 1): W12 has Dolgachev (2,5,5) and Gabrielov (2,5,5) and is self-dual. E13 has Dolgachev (2,4,5), Gabrielov (2,3,8), and its dual is Z11. Saito's table gives W12 255/255 and Z11 238/245.
 
 Scope: these are classification facts about singularities. Nothing here supplies a U(1), identifies colour tubes with arms, or explains the 12. Bibliographic entries for the 11 uploaded works were added as light ingest (several journal details marked UNVERIFIED); no PDFs enter public qou.
+
+## 16. Projective tanh / arctan chart (owner direction 2026-12-06 21:46Z)
+
+Literature/corpus first: the corpus already records the hyperbolic law `(o+o')/(1+oo')` and `(1+o)/(1-o) = q²` ([`2026-12-06-quantum-hyperbolic-functions-and-formal-group-laws.md`](2026-12-06-quantum-hyperbolic-functions-and-formal-group-laws.md) P1, P2). The circular law `(t+t')/(1-tt')` is the arctan analogue by tan(iu) = i tanh u; I did not look for a source for a "quantum arctan".
+
+Result (Lean, core-only, `QOU/BringsSurface/TanhChartGroupLaw.lean`, standard axioms): on the projective chart (a,b) the two laws are one formula `(ab'+a'b, bb'+ε·aa')`, i.e. multiplication in Z[x]/(x²−ε).
+- Commutative, associative, identity o = 0, norm b²−εa² multiplicative, for ε = ±1.
+- Hyperbolic (tanh, ε = +1): the boundary points o = ±1 have norm 0. The law is absorbing there, (1,1)·(a,b) = (a+b)(1,1), and (o=+1)·(o=−1) = 0/0. So at "infinity" (q → 0 or ∞) the group law degenerates.
+- Circular (arctan, ε = −1): the norm vanishes only at (0,0). The point at infinity (1,0), θ = π/2, is an invertible group element. No degeneration.
+
+Reading (not proved): the passage SU(2) → Bring by e^{iθ} → real hyperbolic chart is the change Z[x]/(x²+1) → Z[x]/(x²−1). The first is a division-type algebra on the real chart, the second has zero divisors at the boundary. That matches the owner's "group law vanishes at the infinities" as an algebra change, not a lost law. Whether the Bring surface sits at the boundary is NOT shown; no Conditional class stated, because any such class would restate the reading. Nothing wired.
+
+## 17. Spectral neutrality in the tanh/arctan chart; literature on split-complex and q-tangent
+
+Literature (search only, pages NOT read): split-complex (hyperbolic) numbers and rapidity addition, standard references (Wikipedia "Split-complex number", "Rapidity"; Oregon State GELG notes); q-tangent: Gessel-type continued fraction for a q-tangent (arXiv math/0008180, 0805.1549), q-trigonometric functions (arXiv 1006.5652). None checked for a q-deformed addition law with a group structure; the q-tangent papers concern continued fractions/generating functions. So "quantum arctan with a group law" is unsourced here.
+
+Result (Lean, core-only, `SpectralNeutralityTanhChart.lean`): three spectral coordinates with additive sum zero (RGB neutrality) are, in the chart, the single cubic `E = a1b2b3 + a2b1b3 + a3b1b2 + ε a1a2a3 = 0`; in o-terms (tanh) `o_R+o_G+o_B+o_Ro_Go_B = 0`. E is the first component of the iterated chart product, and is S3-symmetric under permuting colours.
+- Hyperbolic chart: if one colour is at the boundary o = +1 then (1+o_G)(1+o_B) = 0, so another is at o = −1, and then the third is free: the neutral surface contains lines (1,−1,t). The group law degenerating at infinity is exactly the neutral surface acquiring boundary lines.
+- Circular chart: with one colour at infinity (θ = π/2) neutrality is t_q t_r = 1, a real relation between the other two; no forced boundary.
+
+Not shown: that the colour tubes or the Bring surface carry these spectral coordinates; the cubic surface is not identified with the corpus colour cubic. No derivation gap is closed; no number moves.
+
+## 18. Corpus colour cubic against the RGB-neutral cubic; sources actually read
+
+Sources read this time (fetched text; the Wikipedia fetch had its formulas stripped, so only prose is relied on): split-complex numbers (Wikipedia): j² = +1, norm x² − y² multiplicative, invertible iff norm ≠ 0, null elements x ± jx are zero divisors, exp(jθ) boosts add rapidities, and multiplication by a versor preserves the null cone. The tanh velocity-addition formula is NOT stated in the fetched text. q-tangent (arXiv math/0008180, Prodinger conjecture): tan_q = sin_q/cos_q with q-factorial series; no addition formula or group law is stated. So a q-deformed tanh with a group law remains unsourced.
+
+Test (probe `computations/probes/colour_cubic_neutrality_probe.py`, exact sympy): the corpus colour cubic X³ + (z+1)X² + (z²+z+1)X + (z³+z²+z+1) (its roots as three colour coordinates).
+- It is irreducible over Q[z,X]; its discriminant −16z⁶−24z⁵−35z⁴−50z³−35z²−24z−16 is not a square, so the z-monodromy of the three roots contains transpositions, consistent with S3 on three colours (a Galois-group claim only partly checked here: I did not compute the full group).
+- Prediction stated before running: neutrality holds only at isolated z. Result: tanh-chart neutrality `sum + product = −(z+1)(z²+2)`, zero only at z = −1, ±i√2. Product of roots = −1 only at z = 0, ω, ω² (ω a primitive cube root of unity); sign convention matters (product +1 is a different, uglier cubic in z).
+- So the colour cubic's roots are NOT RGB-neutral spectral coordinates generically. The coincidence at z ∈ {0, ω, ω²} is isolated and unexplained.
+
+Conclusion (scope (a)): no match between the corpus colour cubic and the neutral cubic; the colour tubes/Bring surface carrying these coordinates stays an untested reading and is stated as no Conditional class.
+
+## 19. Other representations and channels (`ChartNeutralityOtherReps.lean`, core-only)
+
+Proved for both charts (ε = ±1): the SU(2) doublet pair (weights ±u) and the adjoint triplet {+u, 0, −u} are neutral; the SU(4) fundamental (n = 4) has first component E4 = e1+e3 (odd elementary part, cleared) and the neutrality is S4-symmetric (adjacent transpositions); in the hyperbolic chart a boundary pair (o = +1, o = −1) sends any further product to (0,0), so for every n ≥ 2 the neutral locus contains the boundary strata, while the circular pair has norm b²+a² and never collapses.
+
+Reading, with its honest limits:
+- The corpus mixed pair channels, eigenvalues −t/s and −s/t, have product 1, so they form a neutral doublet pair. This is expected for any 2-dim block of determinant 1 and carries no information about the S3 or 6/9 multiplicity finding of section 14.
+- For a self-conjugate set of weights (SU(2) adjoint, V ⊕ V* of the SU(5) candidate) neutrality of the total is automatic because the set is closed under negation. It then selects nothing; only a chosen subset (a triple, or SU(n) fundamental with det = 1) gives a non-trivial cubic/quartic constraint.
+- Flavour/isospin and "characters" are not tested: no corpus map from flavour labels to spectral coordinates was found, so any such test would be a definition I make, not a corpus match.
+No Conditional class stated; nothing wired.
+
+## 20. One-sided ideals, Cartan subalgebras of M_2 and the shadow on the chart (`ChartCartanOneSidedIdeals.lean`)
+
+Sources read: Wikipedia "Ideal (ring theory)" (left/right/two-sided ideals; matrix rings over a skew field are simple; the example that matrices with a zero column form a left ideal that is not a right ideal) and "Artin–Wedderburn theorem" (semisimple ring = product of matrix rings over division rings, factors unique). The fetched pages did not state the minimal-left-ideal classification of M_n(D) or any Spec of a non-commutative ring, so those are used below only as standard linear algebra, not as quoted results.
+
+Proved in Lean (core-only, standard axioms): (i) the split chart algebra Z[x]/(x²−1) embeds multiplicatively as the diagonal matrices diag(b+a, b−a) in M_2, its two characters b+a and b−a are multiplicative, and the circular chart algebra embeds as the rotation matrices; (ii) the second-column-zero matrices form a left ideal of M_2 that is not a right ideal, inside a ring (M_2) with no nontrivial two-sided ideals.
+
+Reading (not proved here): a left ideal {A : Av = 0} is determined by the line spanned by v, so one-sided ideals of M_2 are indexed by points of P¹ (left) and the dual P¹ (right); a Cartan subalgebra is an unordered pair of points. Split chart = a real pair of points (the boundary o = ±1), circular chart = a conjugate pair. In the 2-dim block of H_3(q) ≅ C ⊕ C ⊕ M_2(C) the same picture applies. This matches the owner's earlier "projective / dual space" remark and the six antipodal axes of the icosahedron (six Cartan subalgebras) but I did not test the A5 side.
+
+The commutative chart algebra has left = right ideals; the asymmetry lives only in the M_2 that contains it. No Conditional class stated; nothing wired.
+
+## 21. The 2-dimensional block of H_3(q) and the six icosahedral axes (scope (a), exact)
+
+Probe: `computations/probes/hecke2_a5_cartan_axes_probe.py` (exact sympy, run this session, all lines printed True or exact values).
+
+**Literature first.** The 2-dim block of H_3(q) is the partition (2,1) representation; its two Hecke generators have rank-1 sigma-plus projectors, and the braid relation fixes the angle between them (Hoefsmit/Wenzl form; the corpus already uses cos^2 = 1/[2]^2, cf. section 8 of this audit and the Jones-Wenzl material). I did not find a source relating the eigenlines of this block to the icosahedral axes, so the comparison below is new bookkeeping, not a citation.
+
+**Result 1 (exact).** In the 2-dim block, sigma_i = q P_i^+ - q^-1 P_i^-, with P_1^+ = diag(1,0) and P_2^+ the projector on (c,s), c = 1/[2]_q. The Hecke relation holds identically, and the braid relation checks exactly. The four eigenlines (two per generator) are four points of P^1, and their cross-ratio is -tan^2(phi) = -([2]_q^2 - 1) = -[3]_q. So the only invariant of the picture is [3]_q.
+
+**Result 2 (exact).** The 12 icosahedron vertices give 6 antipodal axes. Every pair of axes has cos(theta) = +-1/sqrt5. An antipodal pair of points of the sphere is the Cartan subalgebra of SU(2) about that axis; the cross-ratio of two such pairs is -tan^2(theta/2), which takes exactly two values: -phi^-2 = -(3-sqrt5)/2 and -phi^2 = -(3+sqrt5)/2.
+
+**Result 3 (matching condition, exact).** The two pictures agree iff [3]_q = phi^2 or phi^-2, i.e. [2]_q^2 = (5+-sqrt5)/2, i.e. q^2 is a primitive 10th root of unity (q = e^{i pi/10} gives [3] = phi^2, q = e^{3 i pi/10} gives [3] = phi^-2).
+
+**Negatives and scope.**
+- At the real physical q0 about 1.11 the block has [3] about 3.04, which equals neither value. The match holds only at a root of unity, so it does not connect the real-q Hecke block to A5 at the pin.
+- The matching is a coincidence-of-invariant statement. I chose q to make the cross-ratios agree; that is selection, not derivation, and it is not evidence for anything. No class is stated and nothing is wired.
+- Both pictures are the same kind of object (a pair of points of P^1 per Cartan), but they sit on different real forms: for real q the sigma eigenvalues q, -q^-1 are real (boost, split chart); the SU(2) axis Cartan is a rotation (circular chart). Same axis, different real form is the tanh versus arctan statement of section 16, restated here; it is not a new theorem.
+
+**Where the one-sided binding and weak-vertex factors sit (exact identities, all checked).** With o = tanh(ln q):
+- (1+o)/(1-o) = q^2, and the two characters of the chart element (o,1) are 1+o and 1-o (section 20).
+- (1+o)^-2 = (1-o^2)^-1 q^-2 and (1-o)^-2 = (1-o^2)^-1 q^2. So the one-sided weak-vertex factor (1+o)^-2 is the symmetric norm factor (1-o^2)^-1 times q^-2, and the other one-sided choice is the same with q^+2.
+- The bar involution q -> 1/q sends o -> -o and swaps the two characters.
+
+Reading (not proved): a one-sided factor is a power of one character, that is a projection onto one of the two points (one one-sided ideal), whereas the norm is the two-sided object. This restates, in chart language, that the one-sided factor is bar-odd times a bar-even norm; it does not explain why the exponent is 2, and it selects neither choice. The exponent and the side remain the open items of the weak-vertex thread.
+
+**Not tested.** The A5 element action on the six Cartans (A5 permutes the 6 axes as PSL2(F5) acts on P^1(F5)); the 3-dim and 4-dim blocks; whether any natural map sends the six axes to the six one-sided ideals of H_3(q). No source found for such a map.
+
+## 22. Trying to prove the section 20 reading (core-only Lean, Int, sorry-free)
+
+File: `folio/quantum-observable-universe/lean/QOU/BringsSurface/IdealsPointsCartan.lean` (lean-direct exit 0; `#print axioms` shows only propext, Classical.choice, Quot.sound). Matrices and vectors are over Int, because core Lean has no field; that is a real limit, stated below.
+
+**Proved.**
+1. For every v, L_v = {A : A v = 0} is a left ideal (`Lv_left_ideal`), and for v nonzero it is not a right ideal (`Lv_not_right_ideal`, witness depends on v).
+2. L_v and L_w contain each other iff cross(v,w) = 0 (`Lv_eq_of_cross`, `cross_of_Lv_imp`). So these ideals are indexed by points of the projective line, not by vectors.
+3. Duality: transposition swaps column annihilators (left ideals) and row annihilators (right ideals) (`tr_swaps`, `tr_mm`).
+4. Two matrices sharing the same two independent eigenvectors commute (`commute_of_common_eigs`). So the set of matrices with eigenlines v, w is a commutative algebra fixed by the pair {v,w}.
+5. Spectral shadow of a one-sided ideal: if A v = l v then A is in L_v iff the eigenvalue l (the character at v) is zero (`Lv_iff_char_zero`). On the Cartan of the pair {v,w}, L_v cuts out exactly the kernel of the character at v. In the split chart of section 16 that kernel is the line (a,-a) of boundary zero divisors, which absorbs the product with anything (section 16, `boundary_absorbs`).
+6. Real pair (1,0),(0,1) forces the diagonal algebra (`real_pair_diagonal`, split chart, eps = +1). A conjugate eigenvector (1,i) with eigenvalue lr + i li forces A = [[lr, li],[-li, lr]] (`conj_pair_rotation`; honest note: this is the componentwise unpacking of the eigen equation, short but it is the whole content; eps = -1, circular chart).
+
+**Stays a reading, and what blocks it.**
+- "Every left ideal of M_2 is some L_v": needs a field and the structure of left ideals as subspaces of the column space. Not available in core over Int; with Mathlib it is the standard statement, but I did not run it here. Also fails over Int itself (ideals of M_2(Z) are more varied).
+- "Every Cartan subalgebra is a pair of points": same blocker, plus the diagonalisability hypothesis; over a non-closed field a Cartan can be a field extension (the circular case), which is exactly the conjugate pair that has no eigenvectors over the base field. Item 6 treats this only by working with the eigenvector over the extension explicitly.
+- "Real versus conjugate pair is the tanh versus arctan chart" as a theorem about a Galois action on the pair: not proved. Only the two model cases in item 6 are.
+- Nothing here says the Bring surface, colour tubes or the weak vertex sit in this algebra. That is the next test.
+
+**Where left and right differ, bigger algebras (the owner's "look in the bigger matrix algebra").**
+- M_2: a point of P^1 gives a left ideal L_v; a point of the dual P^1 gives a right ideal. They are different objects exchanged by transpose (item 3). A Cartan D_{v,w} meets L_v in the kernel of one character, so the shadow of a one-sided ideal on the spectral side is one boundary point, not the symmetric norm.
+- H_3(q) block: the algebra is M_2 over Q(q), generated by sigma_1 (eigenpoints v1,w1) and sigma_2 (v2,w2). Four points, cross-ratio -[3]_q (section 21). Each sigma_i lies in its Cartan, so left ideals L_{v1}, L_{w1}, L_{v2}, L_{w2} are four one-sided shadows, and the algebra generated by the two Cartans is the whole of M_2 (irreducible block), so no two-sided ideal survives. The asymmetry lives in which of the four points a vertex projects onto.
+- A5 side: the six axes are six Cartans of the compact form; each axis is an antipodal pair, so a conjugate pair (circular) and the real-pair version needs the analytic continuation of section 16. The full algebra on the A5 side is the group algebra of the binary icosahedral group acting on C^2; I did not decompose it here, so I make no statement about its one-sided ideals beyond the 2-dim block.
+- Bring-side algebra: not tested. I have no algebra on the Bring side to put in the ring, only the curve and its 12 branch points, so there is nothing to compute left versus right in. This is a stated gap, not a negative.
+
+## 23. Generic commutative ring R (the owner's request: missing infrastructure, divided powers, generic R)
+
+I read "Odd missing infrastructure to mathlib" as "add missing infrastructure to mathlib" (a speech-to-text slip). If that is wrong, the Lean below is still what I did.
+
+File: `folio/quantum-observable-universe/lean/QOU/BringsSurface/IdealsPointsCommRing.lean`. lean-direct exit 0, axioms propext/Classical.choice/Quot.sound only. It uses core's `Lean.Grind.CommRing`, because Mathlib is not available in this container; it is therefore a statement over a generic commutative ring, not yet a Mathlib `CommRing` file.
+
+**Generalized and proved over any commutative ring R (no field, no domain, no division):**
+- Left ideal L_v = {A : A v = 0}.
+- Not a right ideal, for v unimodular (a v1 + b v2 = 1) and R nontrivial (1 ≠ 0). The nontriviality hypothesis is needed: in the zero ring every statement is vacuous. The witness uses the unimodularity data a, b.
+- Unimodular v, w with cross(v,w) = 0 give L_v ⊆ L_w, via w = λ v with λ = a w1 + b w2. No cancellation is needed, which is why this survives over rings with zero divisors. The converse (L_v ⊆ L_w implies cross = 0) holds over any R.
+- One-sided shadow: for unimodular v with A v = l v, A is in L_v iff l = 0. No domain needed.
+- Matrices sharing eigenvectors v, w commute when cross(v,w) is a unit (needs a unit, not just nonzero).
+
+**What changes versus the integer file.** Over Z I used "nonzero" for v and "cross ≠ 0" for independence; over a general R the right notions are unimodular and cross a unit. Those are stronger hypotheses, and with them the statements are cleaner, not weaker. What is lost: with cross a non-unit zero divisor, the commutation claim is not proved and I did not look for a counterexample.
+
+**Divided powers: where they would enter, and the honest negative.** None of the statements above has a factorial or a division, so divided powers are not needed for them. They would enter for the one-parameter groups exp(t x) with x² = ε in the chart algebra (cosh, sinh or cos, sin), whose coefficients t^n/n! are not defined over Z or in positive characteristic. A divided-power form would use γ_n(t) in a divided-power ideal. I did not write that, and I did not check that Mathlib's divided-power files cover it.
+
+**Literature.** Projective line over a commutative ring as unimodular vectors up to units: standard (Lam, Serre's problem; Knus), cited from memory, not re-read. Divided powers: Roby, Berthelot-Ogus; I believe Mathlib has `DividedPowers` and `DividedPowerAlgebra`, but I did not open the current Mathlib source, so treat that as unverified.
+
+**Mathlib fork or corpus.** Keep it in the corpus for now. The file cannot be compiled against Mathlib here, so a fork PR would be unchecked. Porting it takes two steps: swap `Lean.Grind.CommRing` for Mathlib `CommRing` and replace the tuple matrices by `Matrix (Fin 2) (Fin 2) R`; I did not try it. A fork PR is an owner call.
+
+**Still not proved:** every left ideal of M_2(R) is some L_v (false over general R); every Cartan is a pair of points; the real versus conjugate dichotomy as a Galois statement.
+
+## 24. Bar-swap table for the handed vertices (probe `vertex_bar_swap_table_probe.py`, exact, scope (a))
+
+Literature first: the corpus already holds the weak-vertex and vertex-average work (`2026-11-15-one-sided-weak-vertex.md`, `2026-11-15-weak-vertex-left-projector.md`, `2026-12-06-vertex-average-strong-em-and-consumers.md`, Lean `OneHandedVertexRate`, `OneSidedVertexNormalisation`). I add only the bar-swap bookkeeping; I did not re-derive any vertex.
+
+Exact identities (all True in the probe), with o = tanh ln q, W = (1+o)^-1 per doublet line:
+- bar(1+o) = 1-o; W · bar(W) = (1-o^2)^-1; W / bar(W) = q^-2.
+- Gibbs weights p+ = q/[2] = (1+o)/2 and p- = q^-1/[2] are swapped by bar, p+ + p- = 1, p+/p- = q^2.
+
+| vertex (corpus source) | one-sided factor? | bar partner | symmetry can fix | cannot fix |
+|---|---|---|---|---|
+| weak charged current (PR 12419, factor (1+o)^-k, k = 2 as doublet-line count) | yes | (1-o)^-k, ratio q^-2k | the product W·bar(W) = norm^-k and the ratio q^-2k | which side, and k |
+| EM tree prefactor q (Form B/C; audit E2, B2) | yes, already carries p+ once | q^-1 (weight p-) | the pair {p+, p-} | why the tree takes p+; the audit already flags that the weak cell must add the factor where the EM tree already has it |
+| strong vertex V = σ0σ1⁻¹, Borromean V^3 | no, writhe 0, factor exactly 1 (corpus S1) | itself | — | — (this is the pure bar-fixed vertex in the corpus) |
+| electron word (writhe 3), Hopf (writhe 2) | yes, factor 1/(1+tanh(w ln q)) (corpus S2) | the mirror word | the pair only | side |
+| Coulomb edge, mixed pair channels (N30), n-p strong unit | not tested | — | — | I did not read their definitions; term-origin thread has not replied with the table row |
+
+Direction test (exact, symbolic): the norm 1-o^2 = 4q²/(q²+1)² is below 1 for every q ≠ 1, since 1 - norm = o². So the bar-even content of a handed factor, norm^-k, is above 1 and cannot lower a quantity. The weak cell needs a factor below 1 (corpus: (1+o)^-2 about 0.8205 at the proton pin). At q0 the even candidates are 1.0109 (norm^-1) and 1.0054 (norm^-1/2), wrong direction. So the needed correction lives in the bar-odd part q^-2k, which no symmetry fixes: a symmetry that swaps the two sides can only constrain the sum of the two sides. This is a scope-(a) negative for the idea that the swap symmetry itself supplies the factor.
+
+## 25. Chiral operators: projectors, one-sided ideals, and the two involutions (Lean, generic commutative ring)
+
+File `ChiralProjectorsMirror.lean` (core Lean, `Lean.Grind.CommRing`, lean-direct exit 0, standard axioms only). Corpus read first: `weak-vertex-left-projector.md` (the weak insertion W - σ equals -(q - q⁻¹)·P_L exactly; left line = eigenline with |eigenvalue| > 1, owner ruling 2026-11-15), the chirality-markers findings (mirror = antiparticle) and the chiral-holonomy findings (handed holonomy odd under σ ↦ σ⁻¹, block scalars q ↦ q⁻¹).
+
+Proved, with e = diag(1,0), f = 1 - e, σ(q,qi) = q e - qi f, q·qi = 1:
+1. e, f are orthogonal idempotents with e + f = 1. Every A splits as A e + A f (columns) and e A + f A (rows).
+2. M e (second column zero) is a left ideal; e M (second row zero) is a right ideal; they are different sets. So the left and right chiral ideals of the two projectors are the one-sided ideals of section 22 with v = a basis line.
+3. Hecke relation σ² = (q - qi)σ + 1.
+4. σ(q,qi)·σ(qi,q) = 1: the bar involution q ↔ 1/q is the mirror σ ↦ σ⁻¹. It leaves e and f fixed; it does not exchange the projectors.
+5. The involution q ↦ -qi (with qi ↦ -q) is what exchanges the roles of e and f: σ(-qi,-q) = q f - qi e.
+
+**Answers to the owner's questions.**
+- Are the one-sided ideals the chiral projectors? The ideals M e and e M are generated by the projectors, yes (items 1, 2). Which projector is physically left needs the order rule |eigenvalue| > 1 from the corpus ruling; I did not prove that, since core Lean has no ordered field here.
+- Does the weak vertex act through a chiral operator? The corpus Lean already shows W - σ = -(q - q⁻¹)P_L at one crossing; I did not redo it. The same file reports an exact negative at the knot level (T(3,5) has a nonzero right-line part, -9.33 % at q0), so "weak vertex is the left projector" holds for one crossing, not for the weak knot.
+- Does q → 1/q swap chirality? Not the projectors (item 4). It is the mirror, which moves the left line from e to f only through the modulus rule (|q| > 1 versus < 1). The pure projector swap is q → -1/q (item 5). This is a sharper statement than "bar swaps chirality", and the two should not be conflated.
+
+Conditional, nothing wired. Not tested: higher blocks, the 3-dim and 4-dim irreps, chirality-odd versus even vertex operators beyond the single crossing.
+
+## 26. Corpus check on "1 ≠ 0" and the missing infrastructure (owner prompt 22:19Z)
+
+The corpus already has `folio/quantum-observable-universe/lean/MathlibExt/MatrixSemisimple.lean` (Mathlib-based, bean `qou-5mrn`): over a division ring K, `exists_smul_eq` (any nonzero vector reaches any vector under the matrix action), `instIsSimpleModule_vec` (the column module n → K is a simple Matrix n n K-module), `columnsEquiv` (the regular module is the sum of its columns) and `IsSemisimpleRing (Matrix n n K)`. The simplicity proof's `exists_pair_ne` step is exactly `one_ne_zero`, which holds because a division ring is nontrivial. So the `1 ≠ 0` hypothesis in my `IdealsPointsCommRing.lean` (`Lv_not_right_ideal`) is discharged for any field or division ring by the existing corpus; it remains a real hypothesis only for general commutative R.
+
+What this does and does not close of the section 22 list: it supplies the Mathlib-level simplicity and semisimplicity of M_n(K), which is the infrastructure I said was missing for "M_2 is simple" and for decomposing by columns (the chiral e, f split of section 25 is the n = 2 case). It does not state that every left ideal of M_n(K) is a column-annihilator L_v indexed by a point of P^{n-1}; that classification is not in that file. I read the file's header and the proof of `exists_pair_ne`; I did not compile it here (no Mathlib in this container). If the owner meant a different "one not equal to zero" (for example a different lemma in the chart, such as the norm or 1 + o not vanishing), please say which.
+
+## 27. Chart algebra over a generic ring; the other vertices (Coulomb cell, one-cell edge share, n-p unit)
+
+**Chart algebra, generic commutative ring** (`ChartAlgebraCommRing.lean`, core Lean, lean-direct exit 0, standard axioms): R[x]/(x² − ε) with ε any element of R. Proved: commutative, associative, unit, distributive; the norm b² − εa² is multiplicative; conjugation is an automorphism with x·x̄ = N; the unit group contains every element with unit norm; the companion embedding (a,b) ↦ [[b, εa],[a, b]] is a ring homomorphism with determinant N; and when ε = s², the characters b ± sa are ring homomorphisms whose product is N, each kernel is an ideal, and ker(b+sa)·ker(b−sa) = 0 (absorbing boundary). So the section 16 and 20 facts hold over any commutative ring, with no division and no order. Not done: exp(t·x) (needs divided powers of t); the converse "unit implies unit norm" (needs more than the generic-ring hypotheses I used).
+
+**Other vertices, exact bar-swap (probe `vertex_bar_swap_table_probe.py`, scope (a)).**
+- **Coulomb cell (V = σᵢσᵢ₊₁⁻¹):** the Gram trace s² + s⁻² = q⁴ + q⁻⁴ − h² is bar-even, so the composite norm ‖V‖ is mirror-invariant: no handed factor. The path length q² is not bar-even as a formula; the corpus rule per letter (‖σ‖ = ‖σ⁻¹‖ = q) uses the modulus, i.e. it picks the larger side, the same side choice as the left-line ruling. So the Coulomb cell is a bar-even quantity expressed through a one-sided choice, and the extra choice flagged in that audit (path length versus norm of the composite) is exactly the choice between a bar-even-by-modulus object and a bar-even-by-Gram object. No symmetry decides it.
+- **One-cell edge share:** z_D = q·p+ exactly, bar(z_D) = q⁻¹ p−, ratio q⁴, and z_D(q = 1) = 1/2. The rule "z_D at one cell, 1/2 at two or more cells" is therefore a handed value at the lone edge and the bar-fixed (uniform) value in the bulk. A symmetry can say which is which; it cannot say where the switch sits (the audit already shows it is not derivable).
+- **n-p strong unit (flavour C1 reading, `2026-12-04-flavour-c1-labelled-trace.md`):** the proton sector carries pivot weight q⁺¹ and the neutron q⁻¹; the Weyl reflection u ↔ d sends weight m to −m, which on the Cartan acts as q ↔ 1/q. If the two sector traces were equal, ε_n − ε_p = −(q − q⁻¹)·t exactly, bar-odd and proportional to h. Conditional: the equality of the two sector traces is not proved here (the corpus keeps tr_{W_p} and tr_{W_n} separate). It is the only place where a symmetry gives a definite form (odd, ∝ h) rather than just a pair; it fixes the shape, not the coefficient t.
+- **N30 mixed pair channels:** I found only the flavour-blindness note (same word V³ for p and n; N30 as written cannot see weight vectors). I did not find the pair-channel definitions the owner's memory refers to, so not tested.
+
+Verdict for the owner's question "does the symmetry constrain the asymmetric terms": **open, with one lead**. The p ↔ n asymmetry is the bar-odd sector difference, which forces the form −h·t if the sector traces agree. Everything else (weak side and exponent, share switch point, Coulomb path-length choice) is not fixed by the swap. Nothing is wired; all Conditional.
+
+## 28. "Try": the n-p unit lead, checked against the corpus (it is already there)
+
+Literature first, and it changed the answer: the corpus already holds the lead I called Conditional in section 27. `FlavourWeightSplitPivotalSkewHowe.lean` proves the pivotal weights (q on the three uud states, q⁻¹ on the three udd states), `pivotal_proton_minus_neutron_eq_neg_epsFlavourV3`, and the bar-oddness `fV3_bar_odd`; `2026-12-04-flavour-c1-labelled-trace.md` states `tr_{W_p}(V³) = tr_{W_n}(V³) = −P(q)/q⁶` and `ε_n − ε_p = fV3`.
+
+1. **Sector traces agree: yes, already proved in the corpus.** Reason (Schur-Weyl, my reading of why): V^⊗3 = V_{3/2}⊗(3) ⊕ V_{1/2}⊗(2,1), so the weight +1/2 and −1/2 spaces are both (3) ⊕ (2,1) as H_3-modules, hence every word in H_3 has the same trace on both. I did not re-prove this in Lean; the corpus lemma is the proof of record.
+2. **Coefficient: fixed, no free parameter.** Independent exact check (sympy): with V = σ0σ1⁻¹ having trivial character (1) and the (2,1) block having det 1 and trace T = −(1+h²), tr_W(V³) = 1 + T³ − 3T = −(q¹² − 3q¹⁰ + 3q⁸ − 5q⁶ + 3q⁴ − 3q² + 1)/q⁶, which is exactly −polyP/q⁶ of the corpus. So ε_n − ε_p = −h · tr_W(V³)/[2]³ = fV3 with no further coefficient.
+3. **Data.** At the proton pin |fV3| = 0.0769805346. The needed |ε| (corpus, 0.78233343/4.54503176) is 0.1721293648. Ratio 2.23601155, which is the already-flagged multiplier M = 2.2360116 of `2026-12-05-qbeta-needed-multiplier-sqrt5-flag.md` (5.6e-5 below √5, flagged there as no hit). So nothing new: the same flag, now seen to be the ratio of the needed value to the symmetric-trace value fV3. I did not run a decoy null on it; I did not find the decoy-null definition. Scope (a), nothing wired.
+
+Negative: the symmetry does not produce the factor 2.236; it only forces the form (bar-odd, proportional to h). The sign convention (u carries q) is the corpus's section 5 sign bit.

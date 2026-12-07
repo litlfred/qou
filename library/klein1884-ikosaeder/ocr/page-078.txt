@@ -1,0 +1,53 @@
+in funetionentheoretischem Sinne behandelt. 69
+
+Functionszweige bi Z=0 und Z= alle im Cyelus zusammen-
+hängen, während in den übrigen Fällen von den N vorhandenen Zweigen
+bei Z=1 je v,, bi Z=(0 je v,, bi Z= oo je v,. eyelisch ver-
+bunden sind. Nun sage ich, dass die Function 2(Z) auch keine anderen
+Verzweigungen darbietet, als die hiermit angegebenen. Allgemein nämlich,
+
+. . 2 . .
+wenn Z als rationale Funetion von z= 7, in der Form gegeben ist:
+2
+
+— 9 (&ı %)
+IE
+
+[wo 9, % ganze homogene Funetionen der beigesetzten Argumente
+vom Grade N sein sollen], so findet man diejenigen Werthe von z
+und also von Z, für welche Verzweigungen statt haben, indem man
+die Functionaldeterminante (2 N — 2)! Grades:
+
+09 ‚du _ 09,09
+
+02, 02, 02 02%,
+gleich Null setzt; verschwindet dieselbe w-mal an einer Stelle z— 2, 80
+hängen dementsprechend (g + 1) Zweige der Function z bei Z=Z,
+im Cyelus zusammen *).
+
+Berechnen wir nun in einem beliebigen unserer Fälle (1), (2) diese
+Funetionaldeterminante, so kommen wir immer auf die Verzweigungs-
+punkte zurück, die wir schon kennen. Denn im Falle der binomischen
+Gleichungen erhalten wir einfach:
+
+En Or A 1
+und bei den übrigen Gleichungen, mit Rücksicht darauf, dass v, alle-
+mal=2 und F, die Functionaldeterminante von Z, und F, ist:
+Fa PET Pt,
+wo die verschiedenen Wurzeln von F,=0 alle Z=1, diejenigen von
+FR,=0 Z=0,.endlich die von ,=0 Z= ergeben**).
+
+*) Die hiermit formulirte Regel weicht von der in den Lehrbüchern angege-
+benen durch den Gebrauch der homogenen Variabeln 2, , z, ab. Derselbe ist des-
+halb vortheilhaft, weil er endliche und unendliche Werthe von z, wie dies die
+geometrische Interpretation von z auf der Kugel und überhaupt die moderne Auf-
+fassung des Unendlichen verlangt, in eine Form der Aussage zusammenzufassen
+gestattet.
+
+**) Zur Begründung unseres Schlusses hätten wir dieser expliciten Berechnung
+der Functionaldeterminante eigentlich gar nicht bedurft, sondern es hätte genügt, zu
+bemerken, dass die Gesammtzahl der mit der richtigen Multiplieität gezählten Ver-
+zweigungspunkte bei Z = 0, 00, bez. bei Z=1, 0, 00 mit dem Grad (2? N — 2)
+der Functionaldeterminante übereinstimmt. [Wir müssen dabei jedesmal auf »
+im Cyclus zusammenhängende Zweige (v — 1) Wurzeln der Functionaldeterminante
+rechnen.]

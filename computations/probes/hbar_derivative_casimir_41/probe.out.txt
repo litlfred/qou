@@ -1,0 +1,17 @@
+k=1 q=1.05  J_k=   2.05980772897  <C>=    6.61051333  rho(log q)= -0.1809420575  rho(hbar_q)= -0.1899891604  min channel weight=-1.964
+k=1 q=1.11  J_k=   2.27850948316  <C>=   6.161068042  rho(log q)= -0.3888028162  rho(hbar_q)=  -0.431571126  min channel weight=-1.8312
+k=1 q=1.3  J_k=   3.98225907434  <C>=   4.306823012  rho(log q)=  -1.003913478  rho(hbar_q)=  -1.305087521  min channel weight=-0.73914
+k=2 q=1.05  J_k=   3.25172115057  <C>=   17.59849546  rho(log q)= -0.1902864528  rho(hbar_q)= -0.1998007754  min channel weight=-4.6546
+k=2 q=1.11  J_k=   4.39455277367  <C>=   15.97421181  rho(log q)= -0.4710407956  rho(hbar_q)= -0.5228552831  min channel weight=-3.2113
+k=2 q=1.3  J_k=   28.8224901209  <C>=    8.51000227  rho(log q)=  -1.695782399  rho(hbar_q)=  -2.204517119  min channel weight=-2.3032
+k=3 q=1.05  J_k=    4.6785754094  <C>=   32.90811214  rho(log q)=  -0.204835382  rho(hbar_q)= -0.2150771511  min channel weight=-6.7246
+k=3 q=1.11  J_k=   9.10325177963  <C>=   28.31900035  rho(log q)= -0.6254677337  rho(hbar_q)= -0.6942691844  min channel weight=-5.4153
+k=3 q=1.3  J_k=   643.116026162  <C>=   11.49374041  rho(log q)=  -2.593174919  rho(hbar_q)=  -3.371127395  min channel weight=5.9334
+k=4 q=1.05  J_k=   6.50722846839  <C>=   52.43120653  rho(log q)= -0.2264951145  rho(hbar_q)= -0.2378198702  min channel weight=-7.6982
+k=4 q=1.11  J_k=   24.2450325792  <C>=   40.79179421  rho(log q)= -0.8996785077  rho(hbar_q)= -0.9986431436  min channel weight=-8.7148
+k=4 q=1.3  J_k=   47326.7776779  <C>=   14.58863296  rho(log q)=  -3.323592332  rho(hbar_q)=  -4.320670031  min channel weight=1.0
+k=5 q=1.05  J_k=   9.04129521334  <C>=   75.95603605  rho(log q)= -0.2585237324  rho(hbar_q)=  -0.271449919  min channel weight=-8.4965
+k=5 q=1.11  J_k=   101.096545697  <C>=   50.44658243  rho(log q)=  -1.319896097  rho(hbar_q)=  -1.465084667  min channel weight=-14.608
+k=5 q=1.3  J_k=   10738312.3746  <C>=   18.26132642  rho(log q)=  -3.859956059  rho(hbar_q)=  -5.017942877  min channel weight=29.534
+relative spread of rho (log q): 3.20055
+relative spread of rho (hbar_q): 3.37684

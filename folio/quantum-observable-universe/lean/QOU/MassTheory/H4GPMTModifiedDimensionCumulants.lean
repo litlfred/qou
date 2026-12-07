@@ -75,148 +75,136 @@ open QOU.MassTheory.GPMTThreeRowCumulantBridge
 
 section H4WedderburnWeights
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Ocneanu/Wedderburn weight `w_{(4)}(q, z)` of the 1D totally symmetric `(4)` sector of `H_4(q)`. -/
-def w4 (q z : K) : K :=
-  (q * z + 1) * (q ^ 3 * z + q * z + 1) * (q ^ 5 * z + q ^ 3 * z + q * z + 1) /
-    ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1))
+noncomputable def w4 (q z : K) : K :=
+  (q * z + 1) * (q ^ 3 * z + q * z + 1) * (q ^ 5 * z + q ^ 3 * z + q * z + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1))
 
 /-- Ocneanu/Wedderburn weight `w_{(3,1)}(q, z)` of the 3D standard `(3,1)` sector of `H_4(q)`. -/
-def w31 (q z : K) : K :=
-  q * (q - z) * (q * z + 1) * (q ^ 3 * z + q * z + 1) /
-    ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1))
+noncomputable def w31 (q z : K) : K :=
+  q * (q - z) * (q * z + 1) * (q ^ 3 * z + q * z + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1))
 
 /-- Ocneanu/Wedderburn weight `w_{(2,2)}(q, z)` of the 2D two-row `(2,2)` sector of `H_4(q)`. -/
-def w22 (q z : K) : K :=
-  q ^ 3 * (q - z) * (q * z + 1) /
-    ((q ^ 2 + 1) ^ 2 * (q ^ 4 + q ^ 2 + 1))
+noncomputable def w22 (q z : K) : K :=
+  q ^ 3 * (q - z) * (q * z + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2 * (q ^ 4 + q ^ 2 + 1))
 
 /-- Ocneanu/Wedderburn weight `w_{(2,1,1)}(q, z)` of the 3D three-row `(2,1,1)` sector of `H_4(q)`. -/
-def w211 (q z : K) : K :=
-  q ^ 2 * (z - q) * (q * z + 1) * ((q ^ 2 + 1) * z - q ^ 3) /
-    ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1))
+noncomputable def w211 (q z : K) : K :=
+  q ^ 2 * (z - q) * (q * z + 1) * ((q ^ 2 + 1) * z - q ^ 3) * Ring.inverse ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1))
 
 /-- Ocneanu/Wedderburn weight `w_{(1^4)}(q, z)` of the 1D totally antisymmetric `(1^4)` sector of `H_4(q)`. -/
-def w1111 (q z : K) : K :=
-  -q ^ 3 * (z - q) * ((q ^ 2 + 1) * z - q ^ 3) * ((q ^ 4 + q ^ 2 + 1) * z - q ^ 5) /
-    ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1))
+noncomputable def w1111 (q z : K) : K :=
+  -q ^ 3 * (z - q) * ((q ^ 2 + 1) * z - q ^ 3) * ((q ^ 4 + q ^ 2 + 1) * z - q ^ 5) * Ring.inverse ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1))
 
 /-- Common denominator `D_4(q) = (q^2 + 1)^2 (q^4 + 1) (q^4 + q^2 + 1)` of the `H_4(q)` Wedderburn weights. -/
-def h4Denom (q : K) : K :=
+noncomputable def h4Denom (q : K) : K :=
   (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)
 
-theorem h4Denom_ne_zero (q : K) (hq2 : q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0)
-    (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    h4Denom q ≠ 0 :=
-  mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hq2) hq41) hq421
+theorem isUnit_h4Denom (q : K) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    IsUnit (h4Denom q) :=
+  ((hq2.pow 2).mul hq41).mul hq421
 
 theorem w4_over_h4Denom (q z : K) :
     w4 q z =
-      (q * z + 1) * (q ^ 3 * z + q * z + 1) * (q ^ 5 * z + q ^ 3 * z + q * z + 1) / h4Denom q :=
+      (q * z + 1) * (q ^ 3 * z + q * z + 1) * (q ^ 5 * z + q ^ 3 * z + q * z + 1) * Ring.inverse (h4Denom q) :=
   rfl
 
-theorem w31_over_h4Denom (q z : K) (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
+theorem w31_over_h4Denom (q z : K) (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     w31 q z =
-      q * (q - z) * (q * z + 1) * (q ^ 3 * z + q * z + 1) * (q ^ 4 + q ^ 2 + 1) / h4Denom q := by
-  unfold w31 h4Denom
-  exact (mul_div_mul_right _ _ hq421).symm
-
-theorem w22_over_h4Denom (q z : K) (hq41 : q ^ 4 + 1 ≠ 0) :
+      q * (q - z) * (q * z + 1) * (q ^ 3 * z + q * z + 1) * (q ^ 4 + q ^ 2 + 1) * Ring.inverse (h4Denom q) := by
+  have hw := Ring.mul_inverse_cancel _ hq421
+  simp only [w31, h4Denom, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
+theorem w22_over_h4Denom (q z : K) (hq41 : IsUnit (q ^ 4 + 1)) :
     w22 q z =
-      q ^ 3 * (q - z) * (q * z + 1) * (q ^ 4 + 1) / h4Denom q := by
-  unfold w22 h4Denom
-  have hcomm :
-      (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1) =
-        (q ^ 2 + 1) ^ 2 * (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + 1) := by ring
-  rw [hcomm]
-  exact (mul_div_mul_right _ _ hq41).symm
-
-theorem w211_over_h4Denom (q z : K) (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
+      q ^ 3 * (q - z) * (q * z + 1) * (q ^ 4 + 1) * Ring.inverse (h4Denom q) := by
+  have hx := Ring.mul_inverse_cancel _ hq41
+  simp only [w22, h4Denom, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
+theorem w211_over_h4Denom (q z : K) (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     w211 q z =
-      q ^ 2 * (z - q) * (q * z + 1) * ((q ^ 2 + 1) * z - q ^ 3) * (q ^ 4 + q ^ 2 + 1) /
-        h4Denom q := by
-  unfold w211 h4Denom
-  exact (mul_div_mul_right _ _ hq421).symm
-
+      q ^ 2 * (z - q) * (q * z + 1) * ((q ^ 2 + 1) * z - q ^ 3) * (q ^ 4 + q ^ 2 + 1) * Ring.inverse (h4Denom q) := by
+  have hw := Ring.mul_inverse_cancel _ hq421
+  simp only [w211, h4Denom, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 theorem w1111_over_h4Denom (q z : K) :
     w1111 q z =
-      -q ^ 3 * (z - q) * ((q ^ 2 + 1) * z - q ^ 3) * ((q ^ 4 + q ^ 2 + 1) * z - q ^ 5) /
-        h4Denom q :=
+      -q ^ 3 * (z - q) * ((q ^ 2 + 1) * z - q ^ 3) * ((q ^ 4 + q ^ 2 + 1) * z - q ^ 5) * Ring.inverse (h4Denom q) :=
   rfl
 
 /-- **First `H_4(q)` Markov Character Equation (Identity Class `1`, Cycle Type `(1^4)`)**:
 The Specht-dimension-weighted sum of the 5 Wedderburn weights on `H_4(q)` equals `tr_M(1) = 1`:
 `1 · w_{(4)} + 3 · w_{(3,1)} + 2 · w_{(2,2)} + 3 · w_{(2,1,1)} + 1 · w_{(1^4)} = 1`. -/
 theorem w4_add_three_w31_add_two_w22_add_three_w211_add_w1111
-    (q z : K) (hq2 : q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0) (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
+    (q z : K) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1)) (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     w4 q z + 3 * w31 q z + 2 * w22 q z + 3 * w211 q z + w1111 q z = 1 := by
-  have hden : h4Denom q ≠ 0 := h4Denom_ne_zero q hq2 hq41 hq421
-  rw [w4_over_h4Denom, w31_over_h4Denom q z hq421, w22_over_h4Denom q z hq41,
-    w211_over_h4Denom q z hq421, w1111_over_h4Denom]
-  field_simp [hden]
-  unfold h4Denom
-  ring
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have hx := Ring.mul_inverse_cancel _ hq41
+  have hw := Ring.mul_inverse_cancel _ hq421
+  simp only [w4, w31, w22, w211, w1111, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 
 /-- **Second `H_4(q)` Markov Character Equation (Single Generator `T_1`, Cycle Type `(2,1,1)`)**:
 Weighted by the irreducible characters `χ_λ(T_1)`
 (`q`, `2q - q⁻¹`, `q - q⁻¹`, `q - 2q⁻¹`, `-q⁻¹`), the 5 Wedderburn weights sum to `tr_M(T_1) = z`. -/
 theorem h4_markov_char_T1
-    (q z : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0)
-    (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    q * w4 q z + (2 * q - q⁻¹) * w31 q z + (q - q⁻¹) * w22 q z +
-      (q - 2 * q⁻¹) * w211 q z + (-q⁻¹) * w1111 q z = z := by
-  have hden : h4Denom q ≠ 0 := h4Denom_ne_zero q hq2 hq41 hq421
-  rw [w4_over_h4Denom, w31_over_h4Denom q z hq421, w22_over_h4Denom q z hq41,
-    w211_over_h4Denom q z hq421, w1111_over_h4Denom]
-  field_simp [hden, hq]
-  unfold h4Denom
-  ring
+    (q z : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    q * w4 q z + (2 * q - Ring.inverse q) * w31 q z + (q - Ring.inverse q) * w22 q z +
+      (q - 2 * Ring.inverse q) * w211 q z + (-Ring.inverse q) * w1111 q z = z := by
+  have hu := Ring.mul_inverse_cancel _ hq
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have hx := Ring.mul_inverse_cancel _ hq41
+  have hw := Ring.mul_inverse_cancel _ hq421
+  simp only [w4, w31, w22, w211, w1111, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  linear_combination (-Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 10*z ^ 3 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 9*z ^ 2 - 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 8*z ^ 3 - 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 7*z ^ 2 - 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6*z ^ 3 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6*z - 4*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5*z ^ 2 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 4*z ^ 3 - 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 4*z - 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 3*z ^ 2 - 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 2*z - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 8*z - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 7 + Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6*z ^ 3 + Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 4*z ^ 3 - 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 4*z + 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 3*z ^ 2 - 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 3 + 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 2*z - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6*z + Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5*z ^ 2 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5 + Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 4*z + z) * hu + (Ring.inverse (q)*Ring.inverse (q ^ 2 + 1)*q ^ 3*z + Ring.inverse (q)*Ring.inverse (q ^ 2 + 1)*q*z + Ring.inverse (q)*q*z) * hv + (-Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 7*z + Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6*z ^ 2 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6 + 2*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5*z - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 4*z ^ 2 + Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 4 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 3*z + Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*q ^ 5*z + 2*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*q ^ 3*z + Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*q*z) * hx + (-Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 8 + Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 7*z ^ 3 + 4*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 7*z - 3*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6*z ^ 2 + 2*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6 + 2*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 5*z ^ 3 - 4*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 5*z + 3*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 4*z ^ 2 - 2*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 4 + Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 3*z ^ 3 + 4*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 3*z + Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 2) * hw
 
 /-- **Third `H_4(q)` Markov Character Equation (Adjacent Product `T_1 T_2`, Cycle Type `(3,1)`)**:
 Weighted by the irreducible characters `χ_λ(T_1 T_2)`
 (`q^2`, `q^2 - 1`, `-1`, `-1 + q⁻²`, `q⁻²`), the 5 Wedderburn weights sum to `tr_M(T_1 T_2) = z^2`. -/
 theorem h4_markov_char_T1T2
-    (q z : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0)
-    (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
+    (q z : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     q ^ 2 * w4 q z + (q ^ 2 - 1) * w31 q z + (-1) * w22 q z +
-      (-1 + (q ^ 2)⁻¹) * w211 q z + (q ^ 2)⁻¹ * w1111 q z = z ^ 2 := by
-  have hden : h4Denom q ≠ 0 := h4Denom_ne_zero q hq2 hq41 hq421
-  rw [w4_over_h4Denom, w31_over_h4Denom q z hq421, w22_over_h4Denom q z hq41,
-    w211_over_h4Denom q z hq421, w1111_over_h4Denom]
-  field_simp [hden, hq]
-  unfold h4Denom
-  ring
+      (-1 + Ring.inverse (q ^ 2)) * w211 q z + Ring.inverse (q ^ 2) * w1111 q z = z ^ 2 := by
+  have hu := Ring.mul_inverse_cancel _ hq
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have hx := Ring.mul_inverse_cancel _ hq41
+  have hw := Ring.mul_inverse_cancel _ hq421
+  simp only [w4, w31, w22, w211, w1111, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  linear_combination (-Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 12*z ^ 3 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 11*z ^ 2 - 2*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 10*z ^ 3 - 3*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 9*z ^ 2 - 2*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 8*z ^ 3 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 8*z - 4*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 7*z ^ 2 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6*z ^ 3 - 2*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6*z - 3*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5*z ^ 2 - 3*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 4*z - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 3 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 9*z ^ 2 + Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 8*z ^ 3 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 7*z ^ 2 + Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 7 + Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6*z ^ 3 - 3*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6*z + 2*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 5*z ^ 2 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 5 + 2*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 4*z - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 3*z ^ 2 + Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 3 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 2*z + Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6*z - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5*z ^ 2 + Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 4*z + Ring.inverse (q)*q*z ^ 2 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 11*z ^ 3 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 10*z ^ 2 - 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 9*z ^ 3 - 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 8*z ^ 2 - 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 7*z ^ 3 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 7*z - 4*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6*z ^ 2 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5*z ^ 3 - 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5*z - 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 4*z ^ 2 - 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 3*z - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 2 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 8*z ^ 2 + Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 7*z ^ 3 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6*z ^ 2 + Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6 + Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 5*z ^ 3 - 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 5*z + 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 4*z ^ 2 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 4 + 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 3*z - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 2*z ^ 2 + Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 2 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q*z + Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5*z - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 4*z ^ 2 + Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 4 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 3*z + z ^ 2) * hu + (Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1)*q ^ 4*z ^ 2 + Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1)*q ^ 2*z ^ 2 + Ring.inverse (q) ^ 2*q ^ 2*z ^ 2) * hv + (Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 7*z - Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6*z ^ 2 + Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6 - Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5*z + Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*q ^ 6*z ^ 2 + 2*Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*q ^ 4*z ^ 2 + Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*q ^ 2*z ^ 2) * hx + (Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 9*z ^ 3 + Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 8*z ^ 2 + Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 8 + Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 7*z ^ 3 - 4*Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 7*z + 6*Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6*z ^ 2 - 2*Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6 - Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 5*z ^ 3 + 4*Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 5*z + Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 4*z ^ 2 + Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 4 - Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 3*z ^ 3) * hw
 
 /-- **Fourth `H_4(q)` Markov Character Equation (Commuting Pair `T_1 T_3`, Cycle Type `(2,2)`)**:
 Weighted by the irreducible characters `χ_λ(T_1 T_3)`
 (`q^2`, `q^2 - 2`, `q^2 + q⁻²`, `-2 + q⁻²`, `q⁻²`), the 5 Wedderburn weights sum to `tr_M(T_1 T_3) = z^2`. -/
 theorem h4_markov_char_T1T3
-    (q z : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0)
-    (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    q ^ 2 * w4 q z + (q ^ 2 - 2) * w31 q z + (q ^ 2 + (q ^ 2)⁻¹) * w22 q z +
-      (-2 + (q ^ 2)⁻¹) * w211 q z + (q ^ 2)⁻¹ * w1111 q z = z ^ 2 := by
-  have hden : h4Denom q ≠ 0 := h4Denom_ne_zero q hq2 hq41 hq421
-  rw [w4_over_h4Denom, w31_over_h4Denom q z hq421, w22_over_h4Denom q z hq41,
-    w211_over_h4Denom q z hq421, w1111_over_h4Denom]
-  field_simp [hden, hq]
-  unfold h4Denom
-  ring
+    (q z : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    q ^ 2 * w4 q z + (q ^ 2 - 2) * w31 q z + (q ^ 2 + Ring.inverse (q ^ 2)) * w22 q z +
+      (-2 + Ring.inverse (q ^ 2)) * w211 q z + Ring.inverse (q ^ 2) * w1111 q z = z ^ 2 := by
+  have hu := Ring.mul_inverse_cancel _ hq
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have hx := Ring.mul_inverse_cancel _ hq41
+  have hw := Ring.mul_inverse_cancel _ hq421
+  simp only [w4, w31, w22, w211, w1111, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 
 /-- **Fifth `H_4(q)` Markov Character Equation (Coxeter Element `T_1 T_2 T_3`, Cycle Type `(4)`)**:
 Weighted by the irreducible characters `χ_λ(T_1 T_2 T_3)`
 (`q^3`, `-q`, `0`, `q⁻¹`, `-q⁻³`), the 5 Wedderburn weights sum to `tr_M(T_1 T_2 T_3) = z^3`. -/
 theorem h4_markov_char_T1T2T3
-    (q z : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0)
-    (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
+    (q z : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     q ^ 3 * w4 q z + (-q) * w31 q z + 0 * w22 q z +
-      q⁻¹ * w211 q z + (-(q ^ 3)⁻¹) * w1111 q z = z ^ 3 := by
-  have hden : h4Denom q ≠ 0 := h4Denom_ne_zero q hq2 hq41 hq421
-  rw [w4_over_h4Denom, w31_over_h4Denom q z hq421, w22_over_h4Denom q z hq41,
-    w211_over_h4Denom q z hq421, w1111_over_h4Denom]
-  field_simp [hden, hq]
-  unfold h4Denom
-  ring
+      Ring.inverse q * w211 q z + (-Ring.inverse (q ^ 3)) * w1111 q z = z ^ 3 := by
+  have hu := Ring.mul_inverse_cancel _ hq
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have hx := Ring.mul_inverse_cancel _ hq41
+  have hw := Ring.mul_inverse_cancel _ hq421
+  simp only [w4, w31, w22, w211, w1111, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  linear_combination (-Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 14*z ^ 3 - Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 13*z ^ 2 - 2*Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 12*z ^ 3 - 3*Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 11*z ^ 2 - 2*Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 10*z ^ 3 - Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 10*z - 4*Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 9*z ^ 2 - Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 8*z ^ 3 - 2*Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 8*z - 3*Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 7*z ^ 2 - 3*Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6*z - Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5 + Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 9*z ^ 2 - Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 8*z ^ 3 + 2*Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 7*z ^ 2 - Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 7 - 2*Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6*z ^ 3 + 4*Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6*z - 2*Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 5*z ^ 2 + Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 5 - Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 4*z ^ 3 - Ring.inverse (q) ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 3*z ^ 2 + Ring.inverse (q) ^ 2*q ^ 2*z ^ 3 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 13*z ^ 3 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 12*z ^ 2 - 2*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 11*z ^ 3 - 3*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 10*z ^ 2 - 2*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 9*z ^ 3 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 9*z - 4*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 8*z ^ 2 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 7*z ^ 3 - 2*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 7*z - 3*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6*z ^ 2 - 3*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5*z - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 4 + Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 8*z ^ 2 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 7*z ^ 3 + 2*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6*z ^ 2 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6 - 2*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 5*z ^ 3 + 4*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 5*z - 2*Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 4*z ^ 2 + Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 4 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 3*z ^ 3 - Ring.inverse (q)*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 2*z ^ 2 + Ring.inverse (q)*q*z ^ 3 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 12*z ^ 3 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 11*z ^ 2 - 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 10*z ^ 3 - 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 9*z ^ 2 - 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 8*z ^ 3 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 8*z - 4*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 7*z ^ 2 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6*z ^ 3 - 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6*z - 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5*z ^ 2 - 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 4*z - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 3 + Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 7*z ^ 2 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6*z ^ 3 + Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6*z - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 4*z ^ 3 + 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 4*z - 2*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 3*z ^ 2 + Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 3 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 2*z + z ^ 3) * hu + (Ring.inverse (q) ^ 3*Ring.inverse (q ^ 2 + 1)*q ^ 5*z ^ 3 + Ring.inverse (q) ^ 3*Ring.inverse (q ^ 2 + 1)*q ^ 3*z ^ 3 + Ring.inverse (q) ^ 3*q ^ 3*z ^ 3) * hv + (Ring.inverse (q) ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2*q ^ 7*z ^ 3 + 2*Ring.inverse (q) ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2*q ^ 5*z ^ 3 + Ring.inverse (q) ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2*q ^ 3*z ^ 3) * hx + (Ring.inverse (q) ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 11*z ^ 3 + Ring.inverse (q) ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 10*z ^ 2 + Ring.inverse (q) ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 9*z ^ 3 + 2*Ring.inverse (q) ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 8*z ^ 2 - Ring.inverse (q) ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 8 + 4*Ring.inverse (q) ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 7*z - 2*Ring.inverse (q) ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6*z ^ 2 + Ring.inverse (q) ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 6 + Ring.inverse (q) ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 5*z ^ 3 - Ring.inverse (q) ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 4*z ^ 2 + Ring.inverse (q) ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 3*z ^ 3) * hw
 
 end H4WedderburnWeights
 
@@ -224,94 +212,71 @@ end H4WedderburnWeights
 
 section H4ConventionDSpecialization
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Helper factor `q21 q = q^2 + 1` so `field_simp` treats `q^2 + 1` as an atomic nonzero denominator. -/
-def q21 (q : K) : K := q ^ 2 + 1
+noncomputable def q21 (q : K) : K := q ^ 2 + 1
 
 /-- At Convention D (`z_D = q^3 / (q^2 + 1)`), the 3-row `(2,1,1)` Wedderburn weight vanishes
 identically: `w_{(2,1,1)}(q, z_D) = 0`. -/
-theorem w211_conventionD (q : K) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem w211_conventionD (q : K) (hq2 : IsUnit (q ^ 2 + 1)) :
     w211 q (zD q) = 0 := by
-  unfold w211 zD
-  have hnum : (q ^ 2 + 1) * (q ^ 3 / (q ^ 2 + 1)) - q ^ 3 = 0 := by
-    rw [mul_div_cancel₀ _ hq2, sub_self]
-  rw [hnum, mul_zero, zero_div]
+  have hv := Ring.mul_inverse_cancel _ hq2
+  simp only [w211, zD, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 
 /-- At Convention D (`z_D = q^3 / (q^2 + 1)`), the 4-row `(1^4)` Wedderburn weight vanishes
 identically: `w_{(1^4)}(q, z_D) = 0`. -/
-theorem w1111_conventionD (q : K) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem w1111_conventionD (q : K) (hq2 : IsUnit (q ^ 2 + 1)) :
     w1111 q (zD q) = 0 := by
-  unfold w1111 zD
-  have hnum : (q ^ 2 + 1) * (q ^ 3 / (q ^ 2 + 1)) - q ^ 3 = 0 := by
-    rw [mul_div_cancel₀ _ hq2, sub_self]
-  rw [hnum, mul_zero, zero_mul, zero_div]
+  have hv := Ring.mul_inverse_cancel _ hq2
+  simp only [w1111, zD, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 
 /-- At Convention D, the symmetric `(4)` weight evaluates to
 `(q^8 + q^6 + q^4 + q^2 + 1) / (q^2 + 1)^4 = [5]_q / [2]_q^4`. -/
-theorem w4_conventionD (q : K) (hq2 : q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0)
-    (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    w4 q (zD q) = (q ^ 8 + q ^ 6 + q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 4 := by
-  have hden : h4Denom q ≠ 0 := h4Denom_ne_zero q hq2 hq41 hq421
-  have hq21 : q21 q ≠ 0 := hq2
-  rw [w4_over_h4Denom]
-  change
-    (q * (q ^ 3 / q21 q) + 1) * (q ^ 3 * (q ^ 3 / q21 q) + q * (q ^ 3 / q21 q) + 1) *
-        (q ^ 5 * (q ^ 3 / q21 q) + q ^ 3 * (q ^ 3 / q21 q) + q * (q ^ 3 / q21 q) + 1) /
-        h4Denom q =
-      (q ^ 8 + q ^ 6 + q ^ 4 + q ^ 2 + 1) / q21 q ^ 4
-  field_simp [hden, hq21]
-  unfold h4Denom q21
-  ring
+theorem w4_conventionD (q : K) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    w4 q (zD q) = (q ^ 8 + q ^ 6 + q ^ 4 + q ^ 2 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 4) := by
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have hx := Ring.mul_inverse_cancel _ hq41
+  have hw := Ring.mul_inverse_cancel _ hq421
+  simp only [w4, zD, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  linear_combination (-Ring.inverse (q ^ 2 + 1) ^ 4*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 14 - 3*Ring.inverse (q ^ 2 + 1) ^ 4*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 12 - 5*Ring.inverse (q ^ 2 + 1) ^ 4*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 10 - 6*Ring.inverse (q ^ 2 + 1) ^ 4*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 8 - 5*Ring.inverse (q ^ 2 + 1) ^ 4*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6 - 4*Ring.inverse (q ^ 2 + 1) ^ 4*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 4 - 2*Ring.inverse (q ^ 2 + 1) ^ 4*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 2 - Ring.inverse (q ^ 2 + 1) ^ 4*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1) + Ring.inverse (q ^ 2 + 1) ^ 4*q ^ 8 + Ring.inverse (q ^ 2 + 1) ^ 4*q ^ 6 + Ring.inverse (q ^ 2 + 1) ^ 4*q ^ 4 + Ring.inverse (q ^ 2 + 1) ^ 4*q ^ 2 + Ring.inverse (q ^ 2 + 1) ^ 4 - Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 8 - 2*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 6 - 3*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 4 - Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 2 - Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1) - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)) * hv + (Ring.inverse (q ^ 2 + 1) ^ 5*q ^ 10 + 2*Ring.inverse (q ^ 2 + 1) ^ 5*q ^ 8 + 2*Ring.inverse (q ^ 2 + 1) ^ 5*q ^ 6 + 2*Ring.inverse (q ^ 2 + 1) ^ 5*q ^ 4 + 2*Ring.inverse (q ^ 2 + 1) ^ 5*q ^ 2 + Ring.inverse (q ^ 2 + 1) ^ 5) * hx + (Ring.inverse (q ^ 2 + 1) ^ 5*Ring.inverse (q ^ 4 + 1)*q ^ 14 + 2*Ring.inverse (q ^ 2 + 1) ^ 5*Ring.inverse (q ^ 4 + 1)*q ^ 12 + 3*Ring.inverse (q ^ 2 + 1) ^ 5*Ring.inverse (q ^ 4 + 1)*q ^ 10 + 4*Ring.inverse (q ^ 2 + 1) ^ 5*Ring.inverse (q ^ 4 + 1)*q ^ 8 + 4*Ring.inverse (q ^ 2 + 1) ^ 5*Ring.inverse (q ^ 4 + 1)*q ^ 6 + 3*Ring.inverse (q ^ 2 + 1) ^ 5*Ring.inverse (q ^ 4 + 1)*q ^ 4 + 2*Ring.inverse (q ^ 2 + 1) ^ 5*Ring.inverse (q ^ 4 + 1)*q ^ 2 + Ring.inverse (q ^ 2 + 1) ^ 5*Ring.inverse (q ^ 4 + 1)) * hw
 
 /-- At Convention D, the 2-row `(3,1)` weight evaluates to
 `q^2 (q^4 + q^2 + 1) / (q^2 + 1)^4 = [3]_q / [2]_q^4`. -/
-theorem w31_conventionD (q : K) (hq2 : q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0)
-    (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    w31 q (zD q) = q ^ 2 * (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 4 := by
-  have hden : h4Denom q ≠ 0 := h4Denom_ne_zero q hq2 hq41 hq421
-  have hq21 : q21 q ≠ 0 := hq2
-  rw [w31_over_h4Denom q (zD q) hq421]
-  change
-    q * (q - q ^ 3 / q21 q) * (q * (q ^ 3 / q21 q) + 1) *
-        (q ^ 3 * (q ^ 3 / q21 q) + q * (q ^ 3 / q21 q) + 1) * (q ^ 4 + q ^ 2 + 1) /
-        h4Denom q =
-      q ^ 2 * (q ^ 4 + q ^ 2 + 1) / q21 q ^ 4
-  field_simp [hden, hq21]
-  unfold h4Denom q21
-  ring
+theorem w31_conventionD (q : K) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    w31 q (zD q) = q ^ 2 * (q ^ 4 + q ^ 2 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 4) := by
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have hx := Ring.mul_inverse_cancel _ hq41
+  have hw := Ring.mul_inverse_cancel _ hq421
+  simp only [w31, zD, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  linear_combination (-Ring.inverse (q ^ 2 + 1) ^ 4*Ring.inverse (q ^ 4 + 1)*q ^ 12 - Ring.inverse (q ^ 2 + 1) ^ 4*Ring.inverse (q ^ 4 + 1)*q ^ 10 - Ring.inverse (q ^ 2 + 1) ^ 4*Ring.inverse (q ^ 4 + 1)*q ^ 8 - 2*Ring.inverse (q ^ 2 + 1) ^ 4*Ring.inverse (q ^ 4 + 1)*q ^ 6 - Ring.inverse (q ^ 2 + 1) ^ 4*Ring.inverse (q ^ 4 + 1)*q ^ 4 - Ring.inverse (q ^ 2 + 1) ^ 4*Ring.inverse (q ^ 4 + 1)*q ^ 2 + Ring.inverse (q ^ 2 + 1) ^ 4*q ^ 6 + Ring.inverse (q ^ 2 + 1) ^ 4*q ^ 4 + Ring.inverse (q ^ 2 + 1) ^ 4*q ^ 2 - Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*q ^ 8 - 2*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*q ^ 6 - Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*q ^ 2 - Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + 1)*q ^ 2) * hv + (Ring.inverse (q ^ 2 + 1) ^ 5*q ^ 8 + 2*Ring.inverse (q ^ 2 + 1) ^ 5*q ^ 6 + 2*Ring.inverse (q ^ 2 + 1) ^ 5*q ^ 4 + Ring.inverse (q ^ 2 + 1) ^ 5*q ^ 2) * hx
 
 /-- At Convention D, the 2-row `(2,2)` weight evaluates to
 `q^4 / (q^2 + 1)^4 = 1 / [2]_q^4`. -/
-theorem w22_conventionD (q : K) (hq2 : q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0)
-    (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    w22 q (zD q) = q ^ 4 / (q ^ 2 + 1) ^ 4 := by
-  have hden : h4Denom q ≠ 0 := h4Denom_ne_zero q hq2 hq41 hq421
-  have hq21 : q21 q ≠ 0 := hq2
-  rw [w22_over_h4Denom q (zD q) hq41]
-  change
-    q ^ 3 * (q - q ^ 3 / q21 q) * (q * (q ^ 3 / q21 q) + 1) * (q ^ 4 + 1) / h4Denom q =
-      q ^ 4 / q21 q ^ 4
-  field_simp [hden, hq21]
-  unfold h4Denom q21
-  ring
+theorem w22_conventionD (q : K) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    w22 q (zD q) = q ^ 4 * Ring.inverse ((q ^ 2 + 1) ^ 4) := by
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have hx := Ring.mul_inverse_cancel _ hq41
+  have hw := Ring.mul_inverse_cancel _ hq421
+  simp only [w22, zD, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 
 /-- **Two-Row Normalization at Convention D on `H_4(q)`**:
 Because both `≥ 3`-row sectors `(2,1,1)` and `(1^4)` vanish at `z = z_D`, the surviving
 two-row Wedderburn weights satisfy `w_{(4)}(z_D) + 3 w_{(3,1)}(z_D) + 2 w_{(2,2)}(z_D) = 1`. -/
 theorem weights_h4_conventionD_twoRow_sum_eq_one
-    (q : K) (hq2 : q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0) (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
+    (q : K) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1)) (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     w4 q (zD q) + 3 * w31 q (zD q) + 2 * w22 q (zD q) = 1 := by
-  have hq21 : q21 q ≠ 0 := hq2
-  rw [w4_conventionD q hq2 hq41 hq421, w31_conventionD q hq2 hq41 hq421,
-    w22_conventionD q hq2 hq41 hq421]
-  change
-    (q ^ 8 + q ^ 6 + q ^ 4 + q ^ 2 + 1) / q21 q ^ 4 +
-      3 * (q ^ 2 * (q ^ 4 + q ^ 2 + 1) / q21 q ^ 4) +
-      2 * (q ^ 4 / q21 q ^ 4) = 1
-  field_simp [hq21]
-  unfold q21
-  ring
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have hx := Ring.mul_inverse_cancel _ hq41
+  have hw := Ring.mul_inverse_cancel _ hq421
+  simp only [w4, w31, w22, zD, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 
 end H4ConventionDSpecialization
 
@@ -319,78 +284,81 @@ end H4ConventionDSpecialization
 
 section H4GPMTModifiedDimensions
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **GPMT First-Order Factorization of `w_{(2,1,1)}(q, z)`**:
 `w_{(2,1,1)}(q, z)` factors as `(z - z_D)` times the regular factor
 `q^2 (z - q) (q z + 1) / ((q^2 + 1)(q^4 + 1))`. -/
-theorem w211_factor_zD (q z : K) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem w211_factor_zD (q z : K) (hq2 : IsUnit (q ^ 2 + 1)) :
     w211 q z =
-      (z - zD q) * (q ^ 2 * (z - q) * (q * z + 1) / ((q ^ 2 + 1) * (q ^ 4 + 1))) := by
-  unfold w211 zD
-  have hsub : z - q ^ 3 / (q ^ 2 + 1) = ((q ^ 2 + 1) * z - q ^ 3) / (q ^ 2 + 1) := by
-    rw [sub_div' hq2]; ring
-  rw [hsub, div_mul_div_comm]
-  ring
+      (z - zD q) * (q ^ 2 * (z - q) * (q * z + 1) * Ring.inverse ((q ^ 2 + 1) * (q ^ 4 + 1))) := by
+  have hv := Ring.mul_inverse_cancel _ hq2
+  simp only [w211, zD, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 
 /-- **GPMT First-Order Factorization of `w_{(1^4)}(q, z)`**:
 `w_{(1^4)}(q, z)` factors as `(z - z_D)` times the regular factor
 `-q^3 (z - q) ((q^4 + q^2 + 1) z - q^5) / ((q^2 + 1)(q^4 + 1)(q^4 + q^2 + 1))`. -/
-theorem w1111_factor_zD (q z : K) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem w1111_factor_zD (q z : K) (hq2 : IsUnit (q ^ 2 + 1)) :
     w1111 q z =
       (z - zD q) *
-        (-q ^ 3 * (z - q) * ((q ^ 4 + q ^ 2 + 1) * z - q ^ 5) /
-          ((q ^ 2 + 1) * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1))) := by
-  unfold w1111 zD
-  have hsub : z - q ^ 3 / (q ^ 2 + 1) = ((q ^ 2 + 1) * z - q ^ 3) / (q ^ 2 + 1) := by
-    rw [sub_div' hq2]; ring
-  rw [hsub, div_mul_div_comm]
-  ring
+        (-q ^ 3 * (z - q) * ((q ^ 4 + q ^ 2 + 1) * z - q ^ 5) * Ring.inverse ((q ^ 2 + 1) * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1))) := by
+  have hv := Ring.mul_inverse_cancel _ hq2
+  simp only [w1111, zD, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 
 /-- The first-order Geer–Patureau-Mirand–Turaev modified quantum dimension
 `d_D(S^{(2,1,1)}) = ∂w_{(2,1,1)}(q, z)/∂z |_{z = z_D}` of the killed 3-row `(2,1,1)`
 sector of `H_4(q)` at Convention D. -/
-def dMod211 (q : K) : K :=
-  -q ^ 3 * (q ^ 4 + q ^ 2 + 1) / ((q ^ 2 + 1) ^ 3 * (q ^ 4 + 1))
+noncomputable def dMod211 (q : K) : K :=
+  -q ^ 3 * (q ^ 4 + q ^ 2 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 3 * (q ^ 4 + 1))
 
 /-- The first-order Geer–Patureau-Mirand–Turaev modified quantum dimension
 `d_D(S^{(1^4)}) = ∂w_{(1^4)}(q, z)/∂z |_{z = z_D}` of the killed 4-row `(1^4)`
 sector of `H_4(q)` at Convention D. -/
-def dMod1111 (q : K) : K :=
-  q ^ 7 / ((q ^ 2 + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1))
+noncomputable def dMod1111 (q : K) : K :=
+  q ^ 7 * Ring.inverse ((q ^ 2 + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1))
 
 /-- The regular factor of `w_{(2,1,1)}(q, z) / (z - z_D)` evaluated at `z = z_D` equals `dMod211 q`. -/
-theorem w211_slope_at_zD (q : K) (hq2 : q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0) :
-    q ^ 2 * (zD q - q) * (q * zD q + 1) / ((q ^ 2 + 1) * (q ^ 4 + 1)) = dMod211 q := by
-  have hq21 : q21 q ≠ 0 := hq2
-  have hden : q21 q * (q ^ 4 + 1) ≠ 0 := mul_ne_zero hq21 hq41
-  have hden3 : q21 q ^ 3 * (q ^ 4 + 1) ≠ 0 := mul_ne_zero (pow_ne_zero 3 hq21) hq41
-  change
-    q ^ 2 * (q ^ 3 / q21 q - q) * (q * (q ^ 3 / q21 q) + 1) / (q21 q * (q ^ 4 + 1)) =
-      -q ^ 3 * (q ^ 4 + q ^ 2 + 1) / (q21 q ^ 3 * (q ^ 4 + 1))
-  rw [div_eq_div_iff hden hden3]
-  field_simp [hq21]
-  unfold q21
-  ring
+theorem w211_slope_at_zD (q : K) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1)) :
+    q ^ 2 * (zD q - q) * (q * zD q + 1) * Ring.inverse ((q ^ 2 + 1) * (q ^ 4 + 1)) = dMod211 q := by
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have hx := Ring.mul_inverse_cancel _ hq41
+  simp only [zD, dMod211, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 
 /-- The regular factor of `w_{(1^4)}(q, z) / (z - z_D)` evaluated at `z = z_D` equals `dMod1111 q`. -/
-theorem w1111_slope_at_zD (q : K) (hq2 : q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0)
-    (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    -q ^ 3 * (zD q - q) * ((q ^ 4 + q ^ 2 + 1) * zD q - q ^ 5) /
-        ((q ^ 2 + 1) * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) = dMod1111 q := by
-  have hq21 : q21 q ≠ 0 := hq2
-  have hden1 : q21 q * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1) ≠ 0 :=
-    mul_ne_zero (mul_ne_zero hq21 hq41) hq421
-  have hden3 : q21 q ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1) ≠ 0 :=
-    mul_ne_zero (mul_ne_zero (pow_ne_zero 3 hq21) hq41) hq421
-  change
-    -q ^ 3 * (q ^ 3 / q21 q - q) * ((q ^ 4 + q ^ 2 + 1) * (q ^ 3 / q21 q) - q ^ 5) /
-        (q21 q * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) =
-      q ^ 7 / (q21 q ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1))
-  rw [div_eq_div_iff hden1 hden3]
-  field_simp [hq21]
-  unfold q21
-  ring
+theorem w1111_slope_at_zD (q : K) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    -q ^ 3 * (zD q - q) * ((q ^ 4 + q ^ 2 + 1) * zD q - q ^ 5) * Ring.inverse ((q ^ 2 + 1) * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) = dMod1111 q := by
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have hx := Ring.mul_inverse_cancel _ hq41
+  have hw := Ring.mul_inverse_cancel _ hq421
+  simp only [zD, dMod1111, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
+
+end H4GPMTModifiedDimensions
+
+/-! ## Section 3a: Quantum-integer forms of `dMod211`, `dMod1111` over a field -/
+
+section H4GPMTQuantumIntegerForms
+
+variable {K : Type*} [Field K]
+
+/-- Over a field, `dMod111` in division form. -/
+theorem dMod111_eq_div (q : K) :
+    dMod111 q = -q ^ 3 / ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
+  simp only [dMod111, Ring.inverse_eq_inv', div_eq_mul_inv, mul_inv]
+
+/-- Over a field, `dMod211` in division form. -/
+theorem dMod211_eq_div (q : K) :
+    dMod211 q = -q ^ 3 * (q ^ 4 + q ^ 2 + 1) / ((q ^ 2 + 1) ^ 3 * (q ^ 4 + 1)) := by
+  simp only [dMod211, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- Over a field, `dMod1111` in division form. -/
+theorem dMod1111_eq_div (q : K) :
+    dMod1111 q = q ^ 7 / ((q ^ 2 + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
+  simp only [dMod1111, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- Symmetric quantum integer `[4]_q = q^3 + q + q⁻¹ + q⁻³`. -/
 def qInt4 (q : K) : K := q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3
@@ -402,6 +370,7 @@ theorem dMod211_eq_neg_qInt3_div (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     (hq41 : q ^ 4 + 1 ≠ 0) :
     dMod211 q = -qInt3 q / (qInt2 q ^ 2 * qInt4 q) := by
   unfold dMod211 qInt2 qInt3 qInt4
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   have hfac2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
   have hfac3 : q ^ 2 + 1 + q⁻¹ ^ 2 = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by field_simp
   have hfac4 : q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 = (q ^ 2 + 1) * (q ^ 4 + 1) / q ^ 3 := by
@@ -416,6 +385,7 @@ theorem dMod1111_eq_inv_qInts (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     (hq41 : q ^ 4 + 1 ≠ 0) :
     dMod1111 q = 1 / (qInt2 q ^ 2 * qInt3 q * qInt4 q) := by
   unfold dMod1111 qInt2 qInt3 qInt4
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   have hfac2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
   have hfac3 : q ^ 2 + 1 + q⁻¹ ^ 2 = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by field_simp
   have hfac4 : q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 = (q ^ 2 + 1) * (q ^ 4 + 1) / q ^ 3 := by
@@ -423,7 +393,7 @@ theorem dMod1111_eq_inv_qInts (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
   rw [hfac2, hfac3, hfac4]
   field_simp
 
-end H4GPMTModifiedDimensions
+end H4GPMTQuantumIntegerForms
 
 /-! ## Section 3b: Strict Sign Theorems for `dMod211` and `dMod1111` over Ordered Fields -/
 
@@ -450,6 +420,7 @@ theorem zD_sub_z3_eq (q : R) :
   have hq2 : q ^ 2 + 1 ≠ 0 := ne_of_gt (sq_add_one_pos q)
   have hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0 := ne_of_gt (pow_four_add_sq_add_one_pos q)
   unfold zD z3
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   rw [div_sub_div _ _ hq2 hq421]
   ring
 
@@ -464,6 +435,7 @@ For every `q > 0`, `dMod211 q < 0`. -/
 theorem dMod211_neg_of_pos (q : R) (hq : 0 < q) :
     dMod211 q < 0 := by
   unfold dMod211
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   rw [neg_mul, neg_div]
   apply neg_neg_of_pos
   apply div_pos
@@ -475,6 +447,7 @@ For every `q > 0`, `0 < dMod1111 q`. -/
 theorem dMod1111_pos_of_pos (q : R) (hq : 0 < q) :
     0 < dMod1111 q := by
   unfold dMod1111
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply div_pos
   · exact pow_pos hq 7
   · exact mul_pos
@@ -487,57 +460,55 @@ end H4GPMTModifiedDimensionSigns
 
 section PerPartitionGPMTCumulants
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- Common denominator `D_{\mathrm{mod}}(q) = (q^2 + 1)^3 (q^4 + 1) (q^4 + q^2 + 1)`
 of the `H_4(q)` GPMT modified quantum dimensions `dMod211` and `dMod1111`. -/
-def h4ModDenom (q : R) : R :=
+noncomputable def h4ModDenom (q : R) : R :=
   (q ^ 2 + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)
 
-theorem h4ModDenom_ne_zero (q : R) (hq2 : q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0)
-    (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    h4ModDenom q ≠ 0 :=
-  mul_ne_zero (mul_ne_zero (pow_ne_zero 3 hq2) hq41) hq421
+theorem isUnit_h4ModDenom (q : R) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    IsUnit (h4ModDenom q) :=
+  ((hq2.pow 3).mul hq41).mul hq421
 
-theorem dMod211_over_h4ModDenom (q : R) (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    dMod211 q = -q ^ 3 * (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) / h4ModDenom q := by
-  unfold dMod211 h4ModDenom
-  exact (mul_div_mul_right _ _ hq421).symm
-
+theorem dMod211_over_h4ModDenom (q : R) (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    dMod211 q = -q ^ 3 * (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) * Ring.inverse (h4ModDenom q) := by
+  have hw := Ring.mul_inverse_cancel _ hq421
+  simp only [dMod211, h4ModDenom, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 theorem dMod1111_over_h4ModDenom (q : R) :
-    dMod1111 q = q ^ 7 / h4ModDenom q :=
+    dMod1111 q = q ^ 7 * Ring.inverse (h4ModDenom q) :=
   rfl
 
-theorem dMod111_over_h4ModDenom (q : R) (hq2 : q ^ 2 + 1 ≠ 0) (hq41 : q ^ 4 + 1 ≠ 0) :
-    dMod111 q = -q ^ 3 * ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1)) / h4ModDenom q := by
-  unfold dMod111 h4ModDenom
-  have hcomm :
-      (q ^ 2 + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1) =
-        (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) * ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1)) := by ring
-  rw [hcomm]
-  exact (mul_div_mul_right _ _ (mul_ne_zero (pow_ne_zero 2 hq2) hq41)).symm
+theorem dMod111_over_h4ModDenom (q : R) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1)) :
+    dMod111 q = -q ^ 3 * ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1)) * Ring.inverse (h4ModDenom q) := by
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have hx := Ring.mul_inverse_cancel _ hq41
+  simp only [dMod111, h4ModDenom, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 
 /-- The per-partition GPMT-weighted `≥ 3`-row single-algebra trace stratum at cluster size `A`:
 * For `A ≤ 2`: `0` (no partition has `≥ 3` rows),
 * For `A = 3`: `Δ_{(1^3)} · d_D(S^{(1^3)}) = (-1) · dMod111 q = -dMod111 q`,
 * For `A = 4`: `Δ_{(2,1,1)} · d_D(S^{(2,1,1)}) + Δ_{(1^4)} · d_D(S^{(1^4)}) = -3 · dMod211 q + dMod1111 q`. -/
-def sRow3GPMT_H4 (q : R) : ℕ → R
+noncomputable def sRow3GPMT_H4 (q : R) : ℕ → R
   | 3 => -dMod111 q
   | 4 => -3 * dMod211 q + dMod1111 q
   | _ => 0
 
 /-- Per-partition GPMT-weighted 2-body (edge) Mayer cumulant `μ₂^{\mathrm{GPMT}, H_4}(q)`. -/
-def mu2GPMT_H4 (q : R) : R :=
+noncomputable def mu2GPMT_H4 (q : R) : R :=
   sRow3GPMT_H4 q 2
 
 /-- Per-partition GPMT-weighted 3-body (triangle) Mayer cumulant
 `μ₃^{\mathrm{GPMT}, H_4}(q) = S(3) - 3 · μ₂(q)`. -/
-def mu3GPMT_H4 (q : R) : R :=
+noncomputable def mu3GPMT_H4 (q : R) : R :=
   sRow3GPMT_H4 q 3 - 3 * mu2GPMT_H4 q
 
 /-- Per-partition GPMT-weighted 4-body (tetrahedron) Mayer cumulant
 `μ₄^{\mathrm{GPMT}, H_4}(q) = S(4) - 6 · μ₂(q) - 4 · μ₃(q)`. -/
-def mu4GPMT_H4 (q : R) : R :=
+noncomputable def mu4GPMT_H4 (q : R) : R :=
   sRow3GPMT_H4 q 4 - 6 * mu2GPMT_H4 q - 4 * mu3GPMT_H4 q
 
 /-- At `A = 2` and `A = 3`, `mu2GPMT_H4` and `mu3GPMT_H4` agree identically with `mu2GPMT`
@@ -561,7 +532,7 @@ For all `q > 0`, because `dMod211 q < 0` matches the negative Springer sign `Δ_
 while `dMod1111 q > 0` matches the positive Springer sign `Δ_{(1^4)} = +1 > 0`, **both**
 per-partition contributions `-3 * dMod211 q` and `dMod1111 q` in `sRow3GPMT_H4 q 4` are
 strictly positive (`0 < -3 * dMod211 q`, `0 < dMod1111 q`, `0 < sRow3GPMT_H4 q 4`). -/
-theorem sRow3GPMT_H4_four_both_terms_pos [LinearOrder R] [IsStrictOrderedRing R]
+theorem sRow3GPMT_H4_four_both_terms_pos {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
     (q : R) (hq : 0 < q) :
     0 < -3 * dMod211 q ∧
     0 < dMod1111 q ∧
@@ -573,38 +544,27 @@ theorem sRow3GPMT_H4_four_both_terms_pos [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- Exact rational closed form of the per-partition GPMT-weighted `A = 4` stratum:
 `sRow3GPMT_H4 q 4 = q^3 (3 q^8 + 6 q^6 + 10 q^4 + 6 q^2 + 3) / ((q^2 + 1)^3 (q^4 + 1) (q^4 + q^2 + 1))`. -/
-theorem sRow3GPMT_H4_four_closed_form (q : R) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hq41 : q ^ 4 + 1 ≠ 0) (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
+theorem sRow3GPMT_H4_four_closed_form (q : R) (hq2 : IsUnit (q ^ 2 + 1))
+    (hq41 : IsUnit (q ^ 4 + 1)) (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     sRow3GPMT_H4 q 4 =
-      q ^ 3 * (3 * q ^ 8 + 6 * q ^ 6 + 10 * q ^ 4 + 6 * q ^ 2 + 3) /
-        ((q ^ 2 + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
-  have hden : h4ModDenom q ≠ 0 := h4ModDenom_ne_zero q hq2 hq41 hq421
-  unfold sRow3GPMT_H4
-  rw [dMod211_over_h4ModDenom q hq421, dMod1111_over_h4ModDenom q]
-  change
-    -3 * (-q ^ 3 * (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) / h4ModDenom q) +
-      q ^ 7 / h4ModDenom q =
-    q ^ 3 * (3 * q ^ 8 + 6 * q ^ 6 + 10 * q ^ 4 + 6 * q ^ 2 + 3) / h4ModDenom q
-  field_simp [hden]
-  ring
+      q ^ 3 * (3 * q ^ 8 + 6 * q ^ 6 + 10 * q ^ 4 + 6 * q ^ 2 + 3) * Ring.inverse ((q ^ 2 + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have hx := Ring.mul_inverse_cancel _ hq41
+  have hw := Ring.mul_inverse_cancel _ hq421
+  simp only [sRow3GPMT_H4, mu4GPMT_H4, mu3GPMT_H4, mu2GPMT_H4, dMod211, dMod1111, dMod111, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  linear_combination (0) * hv + (0) * hx + (-3*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*q ^ 7 - 3*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*q ^ 5 - 3*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*q ^ 3) * hw
 
 /-- Exact rational closed form of the per-partition GPMT-weighted 4-body Mayer cumulant:
 `mu4GPMT_H4 q = -q^3 (q^8 + 2 q^6 - 2 q^4 + 2 q^2 + 1) / ((q^2 + 1)^3 (q^4 + 1) (q^4 + q^2 + 1))`. -/
-theorem mu4GPMT_H4_closed_form (q : R) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hq41 : q ^ 4 + 1 ≠ 0) (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
+theorem mu4GPMT_H4_closed_form (q : R) (hq2 : IsUnit (q ^ 2 + 1))
+    (hq41 : IsUnit (q ^ 4 + 1)) (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     mu4GPMT_H4 q =
-      -q ^ 3 * (q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1) /
-        ((q ^ 2 + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
-  have hden : h4ModDenom q ≠ 0 := h4ModDenom_ne_zero q hq2 hq41 hq421
-  rcases mu2_mu3_H4_eq_bridge q with ⟨h2, h3, _⟩
-  unfold mu4GPMT_H4
-  rw [sRow3GPMT_H4_four_closed_form q hq2 hq41 hq421, h2, h3, dMod111_over_h4ModDenom q hq2 hq41]
-  change
-    q ^ 3 * (3 * q ^ 8 + 6 * q ^ 6 + 10 * q ^ 4 + 6 * q ^ 2 + 3) / h4ModDenom q -
-      6 * 0 - 4 * (-(-q ^ 3 * ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1)) / h4ModDenom q)) =
-    -q ^ 3 * (q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1) / h4ModDenom q
-  field_simp [hden]
-  ring
+      -q ^ 3 * (q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have hx := Ring.mul_inverse_cancel _ hq41
+  have hw := Ring.mul_inverse_cancel _ hq421
+  simp only [sRow3GPMT_H4, mu4GPMT_H4, mu3GPMT_H4, mu2GPMT_H4, dMod211, dMod1111, dMod111, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  linear_combination (4*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5 + 4*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 3 + 4*Ring.inverse (q ^ 2 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 3) * hv + (4*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 7 + 8*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5 + 4*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 3) * hx + (-3*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*q ^ 7 - 3*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*q ^ 5 - 3*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*q ^ 3) * hw
 
 /-- Sum-of-squares decomposition of the octic numerator polynomial
 `q^8 + 2 q^6 - 2 q^4 + 2 q^2 + 1 = (q^4 - 1)^2 + 2 q^6 + 2 q^2`. -/
@@ -626,13 +586,14 @@ theorem octic_numerator_pos_of_pos [LinearOrder R] [IsStrictOrderedRing R]
 /-- **Strict Negativity of the Per-Partition GPMT 4-Body Mayer Cumulant `mu4GPMT_H4`**:
 For every `q > 0`, `mu4GPMT_H4 q < 0`, so the per-partition `H_4(q)` GPMT modified-dimension
 weighting preserves the physical `(μ₂ = 0, μ₃ > 0, μ₄ < 0)` nuclear binding sign window. -/
-theorem mu4GPMT_H4_neg_of_pos [LinearOrder R] [IsStrictOrderedRing R]
+theorem mu4GPMT_H4_neg_of_pos {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
     (q : R) (hq : 0 < q) :
     mu4GPMT_H4 q < 0 := by
   have hq2 : q ^ 2 + 1 ≠ 0 := ne_of_gt (sq_add_one_pos q)
   have hq41 : q ^ 4 + 1 ≠ 0 := ne_of_gt (pow_four_add_one_pos q)
   have hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0 := ne_of_gt (pow_four_add_sq_add_one_pos q)
-  rw [mu4GPMT_H4_closed_form q hq2 hq41 hq421, neg_mul, neg_div]
+  rw [mu4GPMT_H4_closed_form q (isUnit_iff_ne_zero.mpr hq2) (isUnit_iff_ne_zero.mpr hq41)
+    (isUnit_iff_ne_zero.mpr hq421), Ring.inverse_eq_inv', ← div_eq_mul_inv, neg_mul, neg_div]
   apply neg_neg_of_pos
   apply div_pos
   · exact mul_pos (pow_pos hq 3) (octic_numerator_pos_of_pos q hq)
@@ -642,7 +603,7 @@ theorem mu4GPMT_H4_neg_of_pos [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **Combined Sign-Window Theorem for the Per-Partition `H_3(q)` / `H_4(q)` GPMT Cumulants**:
 For all `q > 0`, `mu2GPMT_H4 q = 0`, `0 < mu3GPMT_H4 q`, and `mu4GPMT_H4 q < 0`. -/
-theorem h4_gpmt_cumulant_sign_window [LinearOrder R] [IsStrictOrderedRing R]
+theorem h4_gpmt_cumulant_sign_window {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
     (q : R) (hq : 0 < q) :
     mu2GPMT_H4 q = 0 ∧
     0 < mu3GPMT_H4 q ∧

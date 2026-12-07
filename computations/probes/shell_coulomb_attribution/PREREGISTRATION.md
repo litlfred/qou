@@ -497,3 +497,70 @@ Predictions (before any run):
 - P23: mean |B_pred − B_AME|/B_AME over the measured set is no worse than production's.
 - P24: the magic-distance dip of radial + shell is smaller in size than production's
   (Z: +3.9 MeV overbound; N: 2.0 MeV underbound).
+
+## Addendum 2026-12-07 01:30Z: D20, do the S2n shell gaps select the spin-orbit strength C or C/2? (written before `half_c_gap_probe.py` exists)
+
+Leads: N43 (spin-orbit factor 1/2, a convention with no derivation; the 5He comparison of 2026-12-05 favours C = −(q₀−1)/2) and the
+D19 overshoot at N = 126 (8.49 MeV against AME 3.63). Bean qou-jn4w. Literature: Mayer 1949, Haxel–Jensen–Suess 1949 (l·s fitted);
+Nilsson V = −κħω(2l·s + μ(l² − ⟨l²⟩)), so C = −2κ (corpus definition, `nilssonCentroidLevel`); Bertsch et al. 2009 and the standard
+shell-model reading that the N = 50, 82, 126 gaps are opened by the spin-orbit intruders g9/2, h11/2, i13/2, so the gap size moves with C.
+
+Setup: exactly D19 (`surface_gap_probe.py`): S2n drop G(N) averaged over even-Z nuclides with A ≥ 40 at N = 20, 28, 50, 82, 126, F1
+production baseline plus the D12a shell energy at range λ̄_π/2 (k = 2), width γ = 1.2, with one change: the l·s coefficient.
+Arms: **H1** C = −(q₀−1) (reproduces D19 k = 2: 3.02, 4.83, 8.49 at N = 50, 82, 126), **H2** C = −(q₀−1)/2, **H0** C = 0 (control).
+Level positions are float64 as in D11–D19 (diagnostic, existing machinery); statistics mpmath. AME2020 is the comparison boundary only.
+Nothing is fitted or wired.
+
+Predictions (before any run):
+- P37: |G_H2(126) − AME(126)| < |G_H1(126) − AME(126)|.
+- P38: H2 keeps the gaps: G_H2(50) ≥ 2.5 and G_H2(82) ≥ 2.5 MeV.
+- P39: summed over N = 50, 82, 126, Σ|G − AME| is smaller for H2 than for H1.
+- P40 (control): H0 has G(50) < 1.5 and G(82) < 1.5 MeV (the gaps need the spin-orbit term at all).
+My expectation: P40 holds, P37 holds, P38 fails at N = 50 (the g9/2 gap is the most C-sensitive). If P37–P39 hold, the shell gaps give a
+second, independent comparison favouring the half (with 5He); that is still not a derivation of the 1/2, and nothing would be wired.
+
+## Addendum 2026-12-07 01:55Z: D21, the spin-orbit as the surface derivative of the corpus well (written before `thomas_profile_probe.py` exists)
+
+D20 showed that no constant C fits N = 50, 82 (full C) and N = 126 (less), and 5He favoured C/2. Literature: the spin-orbit potential of a
+central mean field has the Thomas form V_so(r) ∝ (1/r) dV/dr · l·s (Bohr–Mottelson vol. 1, ch. 2; the relativistic mean field gives the
+same radial form, Sulaksono et al. nucl-th/0502014). For the harmonic oscillator (1/r) dV/dr = mω² is constant, so the Thomas form
+reduces exactly to a constant l·s coefficient. That fixes the normalisation with no new number:
+
+  V_so(r) = C · ħω(A) · (l·s) · (1/r) V'(r) / (m ω(A)²),  C = −(q₀−1) (corpus), m ω² = (ħω)² / (ħ²/m),
+
+with V the D12a folded-Yukawa well at range λ̄_π/2 (the D19 k = 2 arm) and ħω(A) the corpus oscillator frequency. In the oscillator
+limit it equals the D19 arm exactly. Each level is shifted by first-order perturbation, ⟨u_nl| V_so |u_nl⟩, using the radial
+eigenvector of the same finite-difference Hamiltonian; V' by central differences. Level machinery float64 as in D11–D20 (diagnostic);
+statistics mpmath. AME2020 comparison only. Nothing fitted or wired.
+
+Observables: G(N) at N = 20, 28, 50, 82, 126 as D19/D20, and the profile ratio ρ_nl(A) = ⟨u|(1/r)V'|u⟩/(mω²) for the 0p orbit at A = 16,
+0g at A = 90, 0h at A = 132, 0i at A = 208.
+
+Predictions (before any run):
+- P41: G(50) ≥ 2.5 and G(82) ≥ 2.5 MeV (the gaps stay).
+- P42: |G(126) − AME(126)| < 4.86 MeV (D19/H1's deviation).
+- P43: Σ|G − AME| over N = 50, 82, 126 is below 6.68 MeV (H1).
+- P44: ρ(0p, A = 16) lies in [0.35, 0.65], i.e. the light-nucleus effective strength comes out near half of C from the well shape alone.
+- P45: ρ(0i, A = 208) < ρ(0g, A = 90) (the i13/2 intruder sees a weaker effective coupling than g9/2).
+My expectation: P41 uncertain (the folded well is flat inside, so ρ < 1 for every orbit), P44 uncertain. If P41–P44 hold, the N43
+half would be an output of the Thomas form on the corpus well (Conditional on the well and on C), not a convention; that would be put to
+the owner before anything is written as Conditional.
+
+## Addendum 2026-12-07 02:10Z: D22, is the N = 126 overshoot in the baseline or in the shell term? (written before `gap_attribution_probe.py` exists)
+
+Owner card 2026-12-07 01:22Z ("Do all of these", item: chase the N = 126 overshoot). D19–D21: G(126) = 8.49 MeV against AME 3.63, but the
+F1 production baseline without any shell term already gives 4.26 there, while it gives −0.76 and −0.28 at N = 50 and 82. D13 and D15
+found that the layered F1 placement double counts shell structure. Literature: Strutinsky 1967 and Brack et al. 1972 (shell correction =
+total minus a smooth part; the smooth part must itself be shell-free); Myers–Swiatecki liquid drop for the smooth reference.
+
+Smooth reference (comparison side, diagnostic, as D15): the four-term smooth basis A, A^{2/3}, (N−Z)²/A, Z(Z−1)/A^{1/3}
+(`shell_coulomb_attribution_probe.smooth_basis`) projected out of a set of B values by least squares over all F1 rows; G_smooth(X) is
+G(N) of that projection. Shell part of an arm X: S_X(N) = G_X(N) − G_smooth(X)(N). Same nuclide chains as D19.
+
+Predictions (before any run):
+- P50: the baseline carries a spurious 126 gap: S_PROD(126) ≥ 2 MeV.
+- P51: the shell term's own contribution at 126, G_{PROD+dB}(126) − G_PROD(126), is within 50 % of S_AME(126).
+- P52: the same holds at N = 50 and N = 82.
+- P53 (control): |S_PROD(50)| and |S_PROD(82)| are each below 1.5 MeV (the baseline has no gap there).
+Reading: P50 and P51 hold → the 126 overshoot is the baseline's double count, not the shell term, and the fix belongs to the
+macroscopic part (bean qou-brng / the contact budget), not to C. P51 fails → the shell term itself overshoots at 126.

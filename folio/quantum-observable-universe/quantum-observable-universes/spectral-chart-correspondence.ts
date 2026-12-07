@@ -35,6 +35,7 @@ export default proposition({
     "substrate-parameter",
     "categorical",
   ],
+  proofs: ["prf:spectral-chart-correspondence"],
   lean: { ref: "qou:QOU.spectral_chart_correspondence",
     validation: "not_checked",
   },

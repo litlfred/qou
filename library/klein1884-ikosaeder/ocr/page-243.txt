@@ -1,0 +1,47 @@
+234 . II, 4. Das Problem der A.
+
+n“°® Grades mit unbeschränkten Üoeffieienten repräsentirt werden. Be-
+nutzen wir bei ihnen die Invariante 2x? genau so, wie wir soeben
+(in $ 9) den Kegelschnitt B,?-+ B,B, verwandten, so gelangen wir
+
+dazu, den &,, &,, +" 2» —ı die Differentialquotienten 2 - .. ie
+covariant zu setzen, unter p irgend eine bei den Vertauschungen der
+Gruppe invariante Form verstanden. Offenbar kommen wir durch
+Verfolg dieses Ansatzes, sobald wir als Functionen @ insbesondere
+Potenzsummen der & in Betracht ziehen, genau zur Tschirnhaustrans-
+formation zurück. Das alte Verfahren von Tsehirnhaus subsumirt sich
+also, zusammen mit den Formeln (38), unter eine allgemeine, auf
+Formenprobleme einer bestimmten Classe bezügliche Methode. — Man
+vergleiche hierzu, was in II, 2, $ 7 über die Zuordnung von Punkten
+und Ebenen gesagt wurde*).
+
+$ 11. Ansatz zur Auflösung unseres Problems.
+
+Wir wollen die Analogie mit der Tschirnhaustransformation einen
+Augenblick festhalten und die Coefficienten R,, R,, R, in (39) dem-
+entsprechend als unbestimmte Grössen betrachten. Berechnen wir
+dann für die zugehörigen B,, B,, B, den Ausdruck Bj? -+ B,B,, so
+erhalten wir eine quadratische Form dieser Grössen, welche wir durch
+mannigfache Annahme der R,, R,, R, zu Null machen können. Dann
+aber können wir, wie wir wissen, die B,, B,, B, unmittelbar durch
+eine Ikosaedergleichung bestimmen. Ist dies geschehen, so bringen
+wir jetzt noch einmal die Formel (39), bez. (38) in Anwendung, doch
+so, dass wir die Buchstaben A, B vertauschen und also A,, A,, A,
+durch B,, B,, B, ausdrücken. Die Coefficienten R,, R,, R, werden
+dann nothwendig rationale Functionen der ursprünglichen A, B, C, D
+und derjenigen Irrationalitäten, die wir eingeführt haben mögen, indem
+wir BR’ + B,B, = 0 setzten: das ursprüngliche Problem der A ist also
+durch Vermittelung dieser Irrationalitäten und der für die B maassgeben-
+den Ikosaedergleichung gelöst**).
+
+Ich erwähnte dies allgemeine Verfahren nur, um die Anwend-
+
+*) Man kann die Bemerkung des Textes noch ein wenig verallgemeinern.
+Es ist nicht nöthig, damit die Polarenbildung zum Ziele helfe, dass eine in den
+x quadratische, invariante Form existire, sondern es genügt das Vorhandensein
+einer invarianten, in den x, x’ bilinearen Form. - In diesem Sinne gehören die
+Formeln (35) ebenfalls hierher, denn in ihrem Falle liegt eine solche bilineare
+Invariante in der Determinante (A,u, — A,u,) vor.
+
+**, Wir berührten denselben Gedanken bereits (indem wir von den Jacobi-
+schen Gleichungen sechsten Grades sprachen) in II, 1, 8 6.

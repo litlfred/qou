@@ -1,0 +1,51 @@
+194 II, 3. Theorie der Hauptgleichungen.
+
+früher angegebenen Differenzenproducte der Hauptresolvente. Es ge-
+nügt dabei, einen speciellen Fall zu betrachten. Wir nehmen etwa in
+der allgemeinen Hauptresolvente m = 1, n = 0, haben also, den For-
+meln (31) zufolge:
+
+8 12 144
+ey Bang Img
+
+Zugleich erhalten wir nach I, 4, $ 14:
+II -)-=--»v"7T%?,
+5 vv
+somit nach Formel (30):
+12:1 — 2)
+—gn
+Nun wird nach Formel (35) das m in diesem Falle:
+—11.2° - 3.129. Z 44-109 .(Z—N),
+27 7.09. Z u
+soll also m, wie wir annahmen, gleich 1 sein, so haben wir in (35)
+das untere Vorzeichen in Anwendung zu bringen.
+Somit haben wir allgemein:
+_ (Atedß + 2py — ay?) — aV
+88) Mt >
+und hieraus nach (36), (37) das Z, und n,. Die entsprechenden Werthe
+von Mg, Zy, N, gehen hervor, indem wir durchweg das Vorzeichen
+von V umkehren.
+
+V-—
+
+8 6. Der Gordan’sche Ansatz.
+
+Die gerade entwickelte Methode der Berechung von m,, n,, Zı
+hat den Vorzug, unter Benutzung der früher abgeleiteten Resultate
+auf durchweg elementarem Wege zu operiren. Inzwischen lässt sich
+nicht läugnen, dass es dabei gewisser, ob auch sehr einfacher Kunst-
+griffe bedarf, um die richtigen Combinationen der Gleichungen (31)
+einzuführen, und dass also diese Methode nur wenig in die sonst von
+uns festgehaltene Darstellungsweise hineinpasst, bei welcher wir bestrebt
+sind, die Resultate der Rechnung der Art nach allemal von vorneherein ein-
+zusehen. Ich werde also noch kurz auf diejenige Art der Berechnung
+eingehen, welche Hr. Gordan ursprünglich gegeben hat, und dies um
+so mehr, als sich daran gewisse weitere Gesichtspunkte knüpfen, die für
+unsere Gesammtauffassung des Lösungsproblems von Nutzen sind*).
+
+*) Vergl. ausser der bereits soeben genannten Note eine Mittheilung von
+Gordan an die Naturforscherversammlung zu München (Sept. 1877), sowie die
+grössere Abhandlung : Ueber die Auflösung der Gleichungen vom fünften Grade im
+13. Bande der Mathem. Annalen (Jan. 1878).
+
+.

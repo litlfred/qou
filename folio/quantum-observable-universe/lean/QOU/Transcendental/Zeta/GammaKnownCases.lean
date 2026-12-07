@@ -1,13 +1,14 @@
 import QOU.Transcendental.Zeta.GammaRohrlichLang
 import QOU.Core.GammaMonomialAlgebra
 import QOU.Core.GammaMonomialReduction
+import QOU.Core.GammaLikeEvaluation
 import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 import Mathlib.FieldTheory.Minpoly.Field
 
 /-!
 # Rohrlich–Lang: the cases the literature proves
 
-Archimedean step: T1 rohrlichLangDenominator_of_reduction
+Archimedean step: T1 gammaLike
 
 The values `Γ(a)` enter through `gammaMonomialValue` (`GammaStandardRelations`, T1). Everything
 below is algebra on the exponent lattice plus Mathlib's reflection and duplication formulas; the
@@ -62,66 +63,7 @@ open scoped Real
 noncomputable section
 
 
-theorem gammaMonomialValue_zero : gammaMonomialValue 0 = 1 := by
-  simp [gammaMonomialValue]
-
-theorem gammaMonomialValue_neg (v : GammaMonomial) :
-    gammaMonomialValue (-v) = (gammaMonomialValue v)⁻¹ := by
-  simp only [gammaMonomialValue, Prod.fst_neg, Prod.snd_neg]
-  rw [Finsupp.prod_neg_index (by simp)]
-  have hpow : (π : ℂ) ^ (((-v.2 : ℤ) : ℂ) / 2) = ((π : ℂ) ^ ((v.2 : ℂ) / 2))⁻¹ := by
-    rw [← cpow_neg]; push_cast; ring_nf
-  rw [hpow, mul_inv]
-  congr 1
-  simp only [Finsupp.prod, zpow_neg, Finset.prod_inv_distrib]
-
-theorem gammaMonomialValue_add {v w : GammaMonomial} (hv : IsAdmissible v)
-    (hw : IsAdmissible w) :
-    gammaMonomialValue (v + w) = gammaMonomialValue v * gammaMonomialValue w := by
-  have hpi : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-  simp only [gammaMonomialValue, Prod.fst_add, Prod.snd_add]
-  rw [Finsupp.prod_add_index]
-  · push_cast
-    rw [add_div, cpow_add _ _ hpi]; ring
-  · intro a _; simp
-  · intro a ha b₁ b₂
-    have hG : Gamma (a : ℂ) ≠ 0 := by
-      rcases Finset.mem_union.mp ha with h | h
-      · exact gamma_ne_zero_of_admissible (hv a h)
-      · exact gamma_ne_zero_of_admissible (hw a h)
-    exact zpow_add₀ hG _ _
-
-theorem gammaMonomialValue_gammaBasis (c : ℚ) : gammaMonomialValue (gammaBasis c) = Gamma c := by
-  simp [gammaMonomialValue, gammaBasis]
-
-theorem gammaMonomialValue_sqrtPiBasis :
-    gammaMonomialValue sqrtPiBasis = (π : ℂ) ^ ((1 : ℂ) / 2) := by
-  simp [gammaMonomialValue, sqrtPiBasis]
-
-/-- The standard relations that are admissible and evaluate to a nonzero algebraic number. -/
-def goodRelations : AddSubgroup GammaMonomial where
-  carrier := {r | r ∈ standardRelations ∧ IsAdmissible r ∧ IsAlgebraic ℚ (gammaMonomialValue r) ∧
-    gammaMonomialValue r ≠ 0}
-  zero_mem' := ⟨standardRelations.zero_mem, isAdmissible_zero, by
-    rw [gammaMonomialValue_zero]; exact isAlgebraic_one, by rw [gammaMonomialValue_zero]; simp⟩
-  add_mem' := by
-    rintro r s ⟨hr, hra, hral, hr0⟩ ⟨hs, hsa, hsal, hs0⟩
-    refine ⟨standardRelations.add_mem hr hs, IsAdmissible.add hra hsa, ?_, ?_⟩
-    · rw [gammaMonomialValue_add hra hsa]; exact hral.mul hsal
-    · rw [gammaMonomialValue_add hra hsa]; exact mul_ne_zero hr0 hs0
-  neg_mem' := by
-    rintro r ⟨hr, hra, hral, hr0⟩
-    refine ⟨standardRelations.neg_mem hr, IsAdmissible.neg hra, ?_, ?_⟩
-    · rw [gammaMonomialValue_neg]; exact hral.inv
-    · rw [gammaMonomialValue_neg]; exact inv_ne_zero hr0
-
-
-
-
-
-
-/-! ### Admissible monomials and the good relations -/
-
+/-! ### The archimedean step: `(Γ, π^{1/2})` is a Γ-like pair -/
 
 theorem sqrtPi_eq : (π : ℂ) ^ ((1 : ℂ) / 2) = ((√π : ℝ) : ℂ) := by
   rw [Real.sqrt_eq_rpow, Complex.ofReal_cpow (le_of_lt Real.pi_pos)]; push_cast; ring_nf
@@ -129,59 +71,23 @@ theorem sqrtPi_eq : (π : ℂ) ^ ((1 : ℂ) / 2) = ((√π : ℝ) : ℂ) := by
 theorem sqrtPi_ne_zero : ((√π : ℝ) : ℂ) ≠ 0 := by
   exact_mod_cast (Real.sqrt_pos.mpr Real.pi_pos).ne'
 
-theorem translationRel_mem_goodRelations {a : ℚ} (ha : Admissible a) :
-    translationRel a ∈ goodRelations := by
-  have ha1 : Admissible (a + 1) := fun n h => ha (n + 1) (by push_cast; linarith)
-  refine ⟨AddSubgroup.subset_closure (StandardGen.translation a ha), ?_, ?_, ?_⟩
-  · rw [translationRel_eq]
-    exact admissibleMonomials.sub_mem (isAdmissible_gammaBasis ha1) (isAdmissible_gammaBasis ha)
-  · rw [gammaMonomialValue_translationRel ha]
-    have : ((a : ℂ)) = algebraMap ℚ ℂ a := by simp
-    rw [this]; exact isAlgebraic_algebraMap _
-  · rw [gammaMonomialValue_translationRel ha]
-    intro h; exact ha 0 (by simpa using h)
-
-theorem reflectionRel_mem_goodRelations {a : ℚ} (ha : ∀ z : ℤ, a ≠ z) :
-    reflectionRel a ∈ goodRelations := by
-  have h0 := admissible_of_not_int a ha
-  have h1 := admissible_of_not_int (1 - a) (fun z hz => ha (1 - z) (by push_cast; linarith))
-  refine ⟨AddSubgroup.subset_closure (StandardGen.reflection a h0 h1), ?_, ?_, ?_⟩
-  · rw [reflectionRel_eq]
-    exact admissibleMonomials.sub_mem
-      (admissibleMonomials.add_mem (isAdmissible_gammaBasis h0) (isAdmissible_gammaBasis h1))
-      (admissibleMonomials.zsmul_mem isAdmissible_sqrtPiBasis 2)
-  · rw [gammaMonomialValue_reflectionRel h0 h1]; exact (isAlgebraic_sin_pi_rat a).inv
-  · rw [gammaMonomialValue_reflectionRel h0 h1]
-    apply inv_ne_zero
-    intro hs
-    obtain ⟨k, hk⟩ := Complex.sin_eq_zero_iff.mp hs
-    have hpi : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-    have : (a : ℂ) = k := by
-      apply mul_left_cancel₀ hpi; rw [hk]; ring
-    exact ha k (by exact_mod_cast this)
-
-theorem integerRel_mem_goodRelations (n : ℕ) : integerRel n ∈ goodRelations := by
-  refine ⟨AddSubgroup.subset_closure (StandardGen.integer n), ?_, ?_, ?_⟩
-  · exact isAdmissible_gammaBasis (admissible_natCast_add_one n)
-  · rw [gammaMonomialValue_integerRel]
-    have : ((n.factorial : ℂ)) = algebraMap ℚ ℂ n.factorial := by simp
-    rw [this]; exact isAlgebraic_algebraMap _
-  · rw [gammaMonomialValue_integerRel]; exact_mod_cast n.factorial_ne_zero
-
 /-- Legendre duplication at `1/6`: `π^{−1/2} Γ(1/6) Γ(2/3) Γ(1/3)^{−1} = 2^{2/3}`. -/
-theorem gammaMonomialValue_multiplicationRel_two_one_sixth :
-    gammaMonomialValue (multiplicationRel 2 (1 / 6)) = (2 : ℂ) ^ ((2 : ℂ) / 3) := by
+theorem monoEval_multiplicationRel_two_one_sixth :
+    monoEval (fun a : ℚ => Gamma (a : ℂ)) ((π : ℂ) ^ ((1 : ℂ) / 2))
+      (multiplicationRel 2 (1 / 6)) = (2 : ℂ) ^ ((2 : ℂ) / 3) := by
+  have hs : ((π : ℂ) ^ ((1 : ℂ) / 2)) ≠ 0 := by rw [sqrtPi_eq]; exact sqrtPi_ne_zero
+  have hγ : ∀ a : ℚ, Admissible a → Gamma (a : ℂ) ≠ 0 := fun a ha =>
+    gamma_ne_zero_of_admissible ha
   have A1 := isAdmissible_gammaBasis (admissible_of_pos (show (0 : ℚ) < 1 / 6 by norm_num))
   have A2 := isAdmissible_gammaBasis (admissible_of_pos (show (0 : ℚ) < 2 / 3 by norm_num))
   have A3 := isAdmissible_gammaBasis (admissible_of_pos (show (0 : ℚ) < 1 / 3 by norm_num))
   have A12 := IsAdmissible.add A1 A2
   have A123 := IsAdmissible.add A12 (IsAdmissible.neg A3)
   rw [multiplicationRel_two_one_sixth, sub_eq_add_neg, sub_eq_add_neg,
-    gammaMonomialValue_add A123 (IsAdmissible.neg isAdmissible_sqrtPiBasis),
-    gammaMonomialValue_add A12 (IsAdmissible.neg A3), gammaMonomialValue_add A1 A2,
-    gammaMonomialValue_neg, gammaMonomialValue_neg, gammaMonomialValue_gammaBasis,
-    gammaMonomialValue_gammaBasis, gammaMonomialValue_gammaBasis,
-    gammaMonomialValue_sqrtPiBasis, sqrtPi_eq]
+    monoEval_add hs hγ A123 (IsAdmissible.neg isAdmissible_sqrtPiBasis),
+    monoEval_add hs hγ A12 (IsAdmissible.neg A3), monoEval_add hs hγ A1 A2,
+    monoEval_neg, monoEval_neg, monoEval_gammaBasis, monoEval_gammaBasis,
+    monoEval_gammaBasis, monoEval_sqrtPiBasis, sqrtPi_eq]
   have hdup := Complex.Gamma_mul_Gamma_add_half (1 / 6 : ℂ)
   have e1 : (1 / 6 : ℂ) + 1 / 2 = 2 / 3 := by norm_num
   have e2 : (2 : ℂ) * (1 / 6) = 1 / 3 := by norm_num
@@ -202,113 +108,67 @@ theorem isAlgebraic_two_cpow_two_thirds : IsAlgebraic ℚ ((2 : ℂ) ^ ((2 : ℂ
   have : ((2 : ℂ) ^ 2) = algebraMap ℚ ℂ 4 := by norm_num
   rw [this]; exact isAlgebraic_algebraMap _
 
-theorem multiplicationRel_two_one_sixth_mem_goodRelations :
-    multiplicationRel 2 (1 / 6) ∈ goodRelations := by
-  refine ⟨AddSubgroup.subset_closure (StandardGen.multiplication 2 (by norm_num) (1 / 6)
-    (admissible_of_pos (by norm_num)) (fun k _ => admissible_of_pos (by positivity))), ?_, ?_, ?_⟩
-  · rw [multiplicationRel_two_one_sixth]
-    exact admissibleMonomials.sub_mem (admissibleMonomials.sub_mem
-      (admissibleMonomials.add_mem
-        (isAdmissible_gammaBasis (admissible_of_pos (by norm_num)))
-        (isAdmissible_gammaBasis (admissible_of_pos (by norm_num))))
-      (isAdmissible_gammaBasis (admissible_of_pos (by norm_num)))) isAdmissible_sqrtPiBasis
-  · rw [gammaMonomialValue_multiplicationRel_two_one_sixth]; exact isAlgebraic_two_cpow_two_thirds
-  · rw [gammaMonomialValue_multiplicationRel_two_one_sixth]
-    exact (cpow_ne_zero_iff_of_exponent_ne_zero (by norm_num)).mpr two_ne_zero
+/-- **The archimedean step.** `(a ↦ Γ(a), π^{1/2})` is a Γ-like pair: translation, reflection,
+integer values and Legendre duplication at `1/6` give nonzero algebraic numbers. -/
+def gammaLike : GammaLike where
+  γ := fun a : ℚ => Gamma (a : ℂ)
+  s := (π : ℂ) ^ ((1 : ℂ) / 2)
+  s_ne := by rw [sqrtPi_eq]; exact sqrtPi_ne_zero
+  γ_ne := fun a ha => gamma_ne_zero_of_admissible ha
+  translation a ha := by
+    rw [← gammaMonomialValue_eq_monoEval, gammaMonomialValue_translationRel ha]
+    refine ⟨?_, fun h => ha 0 (by simpa using h)⟩
+    have : ((a : ℂ)) = algebraMap ℚ ℂ a := by simp
+    rw [this]; exact isAlgebraic_algebraMap _
+  reflection a ha := by
+    have h0 := admissible_of_not_int a ha
+    have h1 := admissible_of_not_int (1 - a) (fun z hz => ha (1 - z) (by push_cast; linarith))
+    rw [← gammaMonomialValue_eq_monoEval, gammaMonomialValue_reflectionRel h0 h1]
+    refine ⟨(isAlgebraic_sin_pi_rat a).inv, ?_⟩
+    apply inv_ne_zero
+    intro hs
+    obtain ⟨k, hk⟩ := Complex.sin_eq_zero_iff.mp hs
+    have hpi : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+    have : (a : ℂ) = k := by
+      apply mul_left_cancel₀ hpi; rw [hk]; ring
+    exact ha k (by exact_mod_cast this)
+  integer n := by
+    rw [← gammaMonomialValue_eq_monoEval, gammaMonomialValue_integerRel]
+    refine ⟨?_, by exact_mod_cast n.factorial_ne_zero⟩
+    have : ((n.factorial : ℂ)) = algebraMap ℚ ℂ n.factorial := by simp
+    rw [this]; exact isAlgebraic_algebraMap _
+  multiplication_sixth := by
+    show IsAlgebraic ℚ (monoEval (fun a : ℚ => Gamma (a : ℂ)) ((π : ℂ) ^ ((1 : ℂ) / 2))
+        (multiplicationRel 2 (1 / 6))) ∧ _ ≠ 0
+    rw [monoEval_multiplicationRel_two_one_sixth]
+    exact ⟨isAlgebraic_two_cpow_two_thirds,
+      (cpow_ne_zero_iff_of_exponent_ne_zero (by norm_num)).mpr two_ne_zero⟩
 
-/-- The good relations contain the four generators; the reduction itself is algebra in
-`QOU.Core.GammaMonomialReduction`. -/
-theorem goodRelations_standardMem : StandardMem goodRelations :=
-  ⟨fun _ ha => translationRel_mem_goodRelations ha,
-   fun _ ha => reflectionRel_mem_goodRelations ha,
-   integerRel_mem_goodRelations, multiplicationRel_two_one_sixth_mem_goodRelations⟩
-
-/-- **Reduction theorem.** If every `Γ(a)` in the support reduces to `Γ(g)` and `π`, and the only
-algebraic monomial `Γ(g)^X π^{Y/2}` is trivial, then an algebraic admissible monomial lies in the
-saturation of the standard relations (with multiplier `2`). -/
-theorem mem_saturation_of_reducibleTo {g : ℚ} (hg : Admissible g)
-    (hind : ∀ X Y : ℤ, IsAlgebraic ℚ (Gamma (g : ℂ) ^ X * (π : ℂ) ^ ((Y : ℂ) / 2)) →
-      X = 0 ∧ Y = 0)
-    {v : GammaMonomial} (hv : IsAdmissible v) (hred : v ∈ reducibleTo goodRelations g)
-    (halg : IsAlgebraic ℚ (gammaMonomialValue v)) : v ∈ saturation := by
-  obtain ⟨x, y, hD⟩ := hred
-  obtain ⟨hDstd, hDadm, hDalg, hD0⟩ := hD
-  set T : GammaMonomial := x • gammaBasis g + y • sqrtPiBasis with hTdef
-  have hT : T = (Finsupp.single g x, y) := by
-    ext a <;> simp [hTdef, gammaBasis, sqrtPiBasis]
-  have hTadm : IsAdmissible T := by
-    rw [hT]; intro a ha
-    have : a = g := by simpa using Finsupp.support_single_subset ha
-    exact this ▸ hg
-  have hTval : gammaMonomialValue T = Gamma (g : ℂ) ^ x * (π : ℂ) ^ ((y : ℂ) / 2) := by
-    rw [hT]; simp [gammaMonomialValue, Finsupp.prod_single_index, mul_comm]
-  have hsplit : (2 : ℤ) • v = ((2 : ℤ) • v - T) + T := by abel
-  have hval : gammaMonomialValue v * gammaMonomialValue v =
-      gammaMonomialValue ((2 : ℤ) • v - T) * gammaMonomialValue T := by
-    rw [← gammaMonomialValue_add hDadm hTadm, ← hsplit, two_zsmul, gammaMonomialValue_add hv hv]
-  have hTalg : IsAlgebraic ℚ (gammaMonomialValue T) := by
-    have : gammaMonomialValue T =
-        gammaMonomialValue v * gammaMonomialValue v * (gammaMonomialValue ((2 : ℤ) • v - T))⁻¹ := by
-      rw [hval]; field_simp
-    rw [this]; exact (halg.mul halg).mul hDalg.inv
-  rw [hTval] at hTalg
-  obtain ⟨rfl, rfl⟩ := hind x y hTalg
-  refine ⟨2, by norm_num, ?_⟩
-  have : T = 0 := by rw [hTdef]; simp
-  rw [this, sub_zero, two_zsmul] at hDstd
-  rwa [two_nsmul]
-
-/-- Squaring: `Γ(g)^X π^{Y/2}` algebraic forces `X = Y = 0` once `π, Γ(g)` are algebraically
-independent. -/
-theorem eq_zero_of_isAlgebraic_gamma_pi {c : ℂ}
-    (h : AlgebraicIndependent ℚ ![(π : ℂ), c]) (X Y : ℤ)
-    (halg : IsAlgebraic ℚ (c ^ X * (π : ℂ) ^ ((Y : ℂ) / 2))) : X = 0 ∧ Y = 0 := by
-  have h2 : IsAlgebraic ℚ ((π : ℂ) ^ Y * c ^ (2 * X)) := by
-    have hsq := halg.mul halg
-    convert hsq using 1
-    have hp : ((π : ℂ) ^ ((Y : ℂ) / 2)) * ((π : ℂ) ^ ((Y : ℂ) / 2)) = (π : ℂ) ^ Y := by
-      rw [← sq, ← cpow_nat_mul]
-      have : ((2 : ℕ) : ℂ) * ((Y : ℂ) / 2) = (Y : ℂ) := by push_cast; ring
-      rw [this, cpow_intCast]
-    rw [two_mul, zpow_add₀ (by
-      intro hc; apply h.transcendental 1; simp [hc]; exact isAlgebraic_zero), ← hp]
-    ring
-  obtain ⟨hY, hX⟩ := eq_zero_of_isAlgebraic_zpow_mul_zpow h h2
-  exact ⟨by omega, hY⟩
+theorem gammaLike_s_sq : gammaLike.s ^ 2 = (π : ℂ) := by
+  show ((π : ℂ) ^ ((1 : ℂ) / 2)) ^ 2 = π
+  rw [sqrtPi_eq, ← Complex.ofReal_pow, Real.sq_sqrt Real.pi_pos.le]
 
 /-! ### Rohrlich–Lang with bounded denominators -/
 
 /-- **Rohrlich–Lang for denominator `N`**: an admissible monomial in `π` and the `Γ(a)` with
 `a ∈ (1/N)ℤ` whose value is algebraic lies in the saturation of the standard relations. -/
-def RohrlichLangDenominator (N : ℕ) : Prop :=
-  ∀ v : GammaMonomial, IsAdmissible v → (∀ a ∈ v.1.support, ∃ z : ℤ, a * N = z) →
-    IsAlgebraic ℚ (gammaMonomialValue v) → v ∈ saturation
+def RohrlichLangDenominator (N : ℕ) : Prop := RLDenominator gammaLike N
 
 /-- The full conjecture implies every denominator instance. -/
 theorem rohrlichLangDenominator_of_conjecture (h : RohrlichLangConjecture) (N : ℕ) :
     RohrlichLangDenominator N :=
-  fun v hv _ halg => h v hv halg
-
-/-- Denominator `N` follows from any multiple `M` of `N`. -/
-theorem RohrlichLangDenominator.of_dvd {N M : ℕ} (hNM : N ∣ M) (h : RohrlichLangDenominator M) :
-    RohrlichLangDenominator N := by
-  obtain ⟨c, rfl⟩ := hNM
-  intro v hv hS halg
-  refine h v hv (fun a ha => ?_) halg
-  obtain ⟨z, hz⟩ := hS a ha
-  exact ⟨z * c, by push_cast; rw [← hz]; ring⟩
+  fun v hv _ halg => h v hv (by rw [gammaMonomialValue_eq_monoEval]; exact halg)
 
 /-- The reduction step: `RohrlichLangDenominator N` from a single `Γ(g)` independent of `π` to
 which all `Γ(k/N)`, `1 ≤ k ≤ N`, reduce. -/
 theorem rohrlichLangDenominator_of_reduction {g : ℚ} (hg : 0 < g) {N : ℕ} (hN : 0 < N)
     (hind : AlgebraicIndependent ℚ ![(π : ℂ), Gamma (g : ℂ)])
-    (hunit : ∀ k : ℤ, 0 < k → k ≤ N → gammaBasis (k / N) ∈ reducibleTo goodRelations g) :
+    (hunit : ∀ k : ℤ, 0 < k → k ≤ N → gammaBasis (k / N) ∈ reducibleTo (goodRel gammaLike) g) :
     RohrlichLangDenominator N := by
-  intro v hv hS halg
-  refine mem_saturation_of_reducibleTo (admissible_of_pos hg)
-    (fun X Y hXY => eq_zero_of_isAlgebraic_gamma_pi hind X Y hXY) hv ?_ halg
-  exact mem_reducibleTo_of_support fun a ha =>
-    gammaBasis_mem_reducibleTo_of_unit goodRelations_standardMem hN (hv a ha) (hS a ha) hunit
+  refine rlDenominator_of_reduction hg hN ?_ hunit
+  have : (![gammaLike.s ^ 2, gammaLike.γ g] : Fin 2 → ℂ) = ![(π : ℂ), Gamma (g : ℂ)] := by
+    rw [gammaLike_s_sq]; rfl
+  rw [this]; exact hind
 
 /-! ### Cited theorems (named, not assumed) -/
 
@@ -376,12 +236,12 @@ and are not stated here. -/
 /-- **Rohrlich–Lang for denominators dividing 6**, from Chudnovsky's `π, Γ(1/3)`. -/
 theorem rohrlichLangDenominator_six [h : ChudnovskyOneThird] : RohrlichLangDenominator 6 :=
   rohrlichLangDenominator_of_reduction (g := 1 / 3) (by norm_num) (by norm_num)
-    h.algebraicIndependent (gammaBasis_sixths_mem goodRelations_standardMem)
+    h.algebraicIndependent (gammaBasis_sixths_mem (standardMem_goodRel gammaLike))
 
 /-- **Rohrlich–Lang for denominators dividing 4**, from Chudnovsky's `π, Γ(1/4)`. -/
 theorem rohrlichLangDenominator_four [h : ChudnovskyOneFourth] : RohrlichLangDenominator 4 :=
   rohrlichLangDenominator_of_reduction (g := 1 / 4) (by norm_num) (by norm_num)
-    h.algebraicIndependent (gammaBasis_quarters_mem goodRelations_standardMem)
+    h.algebraicIndependent (gammaBasis_quarters_mem (standardMem_goodRel gammaLike))
 
 /-- **Rohrlich–Lang for each denominator `N ∈ {1, 2, 3, 4, 6}`**, from the two Chudnovsky
 theorems. (A monomial mixing `Γ(1/3)` and `Γ(1/4)` has denominator 12 and is not covered.) -/
@@ -389,9 +249,9 @@ theorem rohrlichLangDenominator_of_mem [ChudnovskyOneThird] [ChudnovskyOneFourth
     (hN : N ∈ ({1, 2, 3, 4, 6} : Finset ℕ)) : RohrlichLangDenominator N := by
   simp only [Finset.mem_insert, Finset.mem_singleton] at hN
   rcases hN with rfl | rfl | rfl | rfl | rfl
-  · exact rohrlichLangDenominator_six.of_dvd (by norm_num)
-  · exact rohrlichLangDenominator_six.of_dvd (by norm_num)
-  · exact rohrlichLangDenominator_six.of_dvd (by norm_num)
+  · exact RLDenominator.of_dvd (L := gammaLike) (by norm_num) rohrlichLangDenominator_six
+  · exact RLDenominator.of_dvd (L := gammaLike) (by norm_num) rohrlichLangDenominator_six
+  · exact RLDenominator.of_dvd (L := gammaLike) (by norm_num) rohrlichLangDenominator_six
   · exact rohrlichLangDenominator_four
   · exact rohrlichLangDenominator_six
 
@@ -426,10 +286,12 @@ theorem rohrlichLang_betaMonomial [h : WolfartWustholzBeta] {a b : ℚ} (ha : �
   have Aa := isAdmissible_gammaBasis (admissible_of_not_int a ha)
   have Ab := isAdmissible_gammaBasis (admissible_of_not_int b hb)
   have Aab := isAdmissible_gammaBasis (admissible_of_not_int (a + b) hab)
-  rw [betaMonomial, sub_eq_add_neg, gammaMonomialValue_add (IsAdmissible.add Aa Ab)
-    (IsAdmissible.neg Aab), gammaMonomialValue_add Aa Ab, gammaMonomialValue_neg,
-    gammaMonomialValue_gammaBasis, gammaMonomialValue_gammaBasis,
-    gammaMonomialValue_gammaBasis, ← div_eq_mul_inv] at halg
+  rw [gammaMonomialValue_eq_monoEval] at halg
+  change IsAlgebraic ℚ (monoEval gammaLike.γ gammaLike.s _) at halg
+  rw [betaMonomial, sub_eq_add_neg, gammaLike.eval_add (IsAdmissible.add Aa Ab)
+    (IsAdmissible.neg Aab), gammaLike.eval_add Aa Ab, monoEval_neg,
+    gammaLike.eval_gammaBasis, gammaLike.eval_gammaBasis,
+    gammaLike.eval_gammaBasis, ← div_eq_mul_inv] at halg
   exact h.transcendental a b ha hb hab halg
 
 end

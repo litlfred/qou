@@ -9,7 +9,11 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 The real-exponent lemma `rpow_inj`-style injectivity formerly in `QOU.Core.SuqHaarReal` was not algebraic (it
 rests on `Real.rpow_le_rpow_left_iff`); it is back here, with the rest of the real-power content.
 
-The real place enters through `jackson_moment_hasSum` (kept with it, because their statements or proofs are analytic or use it: `IsWoronowiczHaarSpectral`, `haar_moment`, `towerSum`, `summable_log_geom`, `towerSum_symm_qdiff`, `verma_qdim_hasSum`, `haar_vs_dilation_summand`, `bar_prefactor_iff`, `colour_weight_hasSum`). Every declaration whose statement and proof are algebraic lives in Core.
+The real place enters through `jackson_moment_hasSum` (kept with it, because their statements or proofs are analytic or use it: `IsWoronowiczHaarSpectral`, `haar_moment`, `towerSum`, `summable_log_geom`, `towerSum_symm_qdiff`, `verma_qdim_hasSum`, `haar_vs_dilation_summand`, `colour_weight_hasSum`). Every declaration whose statement and proof are algebraic lives in Core.
+
+`bar_selects_rho`, `stabilisation_forces_framing` and `bar_prefactor_iff` are in `QOU.MassTheory.MTower.SuqHaar`, stated
+for any injective exponential; the real case is `bar_selects_rho (E := fun x : ℝ => q ^ x)
+(fun _ _ h => rpow_inj_of_one_lt hq h)`.
 
 Archimedean step: T2 jackson_moment_hasSum
 -/
@@ -18,24 +22,10 @@ set_option autoImplicit false
 
 namespace QOU.MTowerF10
 
+/-- The real power `x ↦ q ^ x` is injective for `q > 1`: the instance that the F10c selections in
+`QOU.MassTheory.MTower.SuqHaar` take as their injective exponential. -/
 theorem rpow_inj_of_one_lt {q x y : ℝ} (hq : 1 < q) (h : q ^ x = q ^ y) : x = y :=
   le_antisymm ((Real.rpow_le_rpow_left_iff hq).mp h.le) ((Real.rpow_le_rpow_left_iff hq).mp h.ge)
-
-theorem bar_selects_rho {q l : ℝ} (hq : 1 < q) :
-    q ^ (-(l + 1)) = q ^ (l + 1) ↔ l = -1 := by
-  constructor
-  · intro h
-    have := rpow_inj_of_one_lt hq h
-    linarith
-  · rintro rfl
-    norm_num
-
-theorem stabilisation_forces_framing {q a b : ℝ} (hq : 1 < q)
-    (hpos : q ^ (a + b) = q ^ (-3 : ℝ)) (hneg : q ^ (a - b) = q ^ (1 : ℝ)) :
-    a = -1 ∧ b = -2 := by
-  have h1 := rpow_inj_of_one_lt hq hpos
-  have h2 := rpow_inj_of_one_lt hq hneg
-  constructor <;> linarith
 
 theorem jackson_moment_hasSum {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (n : ℕ) :
     HasSum (fun k : ℕ => (1 - p) * p ^ k * (p ^ k) ^ n) ((1 - p) / (1 - p ^ (n + 1))) := by
@@ -131,30 +121,6 @@ theorem haar_vs_dilation_summand {p x : ℝ} (k : ℕ) (hx : x ≠ 0) (hp : p �
   have : x * p ^ k ≠ 0 := mul_ne_zero hx (pow_ne_zero _ hp)
   field_simp
 
-theorem bar_prefactor_iff {q a : ℝ} (hq : 1 < q) :
-    (1 + q⁻¹ ^ 2) * q ^ (-a) = (1 + q ^ 2) * q ^ a ↔ a = -1 := by
-  have hq0 : 0 < q := by linarith
-  have hk : 1 + q⁻¹ ^ 2 = q ^ (-2 : ℝ) * (1 + q ^ 2) := by
-    rw [Real.rpow_neg hq0.le, show ((2 : ℝ)) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
-    field_simp
-    ring
-  have hpos : 0 < 1 + q ^ 2 := by positivity
-  rw [hk]
-  constructor
-  · intro h
-    have h' : q ^ (-2 - a) = q ^ a := by
-      rw [show (-2 - a) = (-2 : ℝ) + -a by ring, Real.rpow_add hq0]
-      have := h
-      field_simp at this ⊢
-      nlinarith [this]
-    have := rpow_inj_of_one_lt hq h'
-    linarith
-  · rintro rfl
-    have h2 : q ^ (-2 : ℝ) = (q ^ 2)⁻¹ := by
-      rw [Real.rpow_neg hq0.le, show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
-    rw [neg_neg, Real.rpow_one, Real.rpow_neg_one, h2]
-    field_simp
-
 theorem colour_weight_hasSum {q : ℝ} (hq : 1 < q) :
     HasSum (fun k : ℕ => (q ^ (k + 1) - q⁻¹ ^ (k + 1)) / (q - q⁻¹) / (q + q⁻¹) ^ k)
       ((q + q⁻¹) ^ 2) := by
@@ -193,5 +159,25 @@ theorem colour_weight_hasSum {q : ℝ} (hq : 1 < q) :
     ring_nf
     field_simp
     ring
+
+
+/-- The real-power instance of `bar_selects_rho`. -/
+example {q l : ℝ} (hq : 1 < q) : q ^ (-(l + 1)) = q ^ (l + 1) ↔ l = -1 :=
+  bar_selects_rho (E := fun x : ℝ => q ^ x) (fun _ _ h => rpow_inj_of_one_lt hq h)
+
+/-- The real-power instance of `stabilisation_forces_framing`. -/
+example {q a b : ℝ} (hq : 1 < q) (hpos : q ^ (a + b) = q ^ (-3 : ℝ))
+    (hneg : q ^ (a - b) = q ^ (1 : ℝ)) : a = -1 ∧ b = -2 :=
+  stabilisation_forces_framing (E := fun x : ℝ => q ^ x) (fun _ _ h => rpow_inj_of_one_lt hq h)
+    hpos hneg
+
+/-- The real-power instance of `bar_prefactor_iff`. -/
+example {q a : ℝ} (hq : 1 < q) :
+    (1 + q⁻¹ ^ 2) * q ^ (-a) = (1 + q ^ 2) * q ^ a ↔ a = -1 := by
+  have hq0 : 0 < q := by linarith
+  have h := bar_prefactor_iff (E := fun x : ℝ => q ^ x) (fun _ _ h => rpow_inj_of_one_lt hq h)
+    (Real.rpow_zero q) (fun x y => Real.rpow_add hq0 x y) (Units.mk0 q hq0.ne')
+    (by simp [Real.rpow_two]) (by positivity) (a := a)
+  simpa using h
 
 end QOU.MTowerF10

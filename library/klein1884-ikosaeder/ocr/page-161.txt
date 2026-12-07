@@ -1,0 +1,49 @@
+152 II, 1. Historische Einleitung.
+
+diese Beziehungen nur erst beiläufig, um später ausführlich darauf
+zurückzukommen.
+
+Es erübrigt, was Jacobi’sche Gleichungen sechsten (oder auch be-
+liebigen) Grades angeht, noch einer letzten Untersuchungsrichtung zu
+gedenken, welche Hr. Kronecker in seinen „algebraischen Mittheilungen“
+vom Jahre 1861 zuerst in Angriff genommen hat*), und die dann von
+Hrn. Brioschi insbesondere im ersten Bande der zweiten Serie der
+Annali di Matematica (1867)**) des Weiteren verfolgt worden ist. Es
+handelt sich darum, aus einer Jacobi’schen Gleichung durch Tschirn-
+haustransformation neue zu bilden. Herr Kronecker bemerkt, dass
+dies in doppelter Weise möglich ist, indem die Wurzeln Z., Z, der
+transformirten Gleichung (welche den 2%, 2, der ursprünglichen Gleichung
+entsprechen) entweder genau den Formeln (13), (14) genügen (wobei
+man & beliebig durch &* ersetzen kann, unter R einen quadratischen
+Rest von n verstanden; es bedeutet das nur eine Umordnung der
+Wurzeln) oder aber den anderen, die aus (13), (14) hervorgehen, indem
+man & durch &Y ersetzt, wo N einen beliebigen Nichtrest modulo n be-
+zeichnen soll. Sei n, wie wir jetzt annehmen wollen, gleich 5; dann
+
+kann man im ersten Falle YZ beispielsweise gleich ar oder gleich
+V setzen; der allgemeinste hier in Betracht kommende Ausdruck
+von YZ entsteht, indem wir Yz und die genannten beiden Grössen
+mit beliebigen constanten Factoren multiplieirt zusammenfügen:
+
+em) Ze
+
+Den zweiten Fall erledigen wir, indem wir uns zunächst für denselben
+ein specielles Beispiel bilden, welches etwa durch:
+
+1 c
+(28) 2= at se ao
+
+geliefert wird: hernach behandeln wir die diesem Beispiele entspre-
+chende Jacobi’sche Gleichung genau nach Formel (27). Wir werden
+später ausführlicher auf das Prineip dieser Umformungen zurück-
+kommen. Einstweilen finde nur noch folgende Bemerkung ihre Stelle.
+
+Wenn wir für das YZ der Formel (27) den Ausdruck A berechnen,
+so wird derselbe eine ganze homogene Function zweiten Grades der
+4, u, v. Wir können dieselbe zu Null machen, indem wir .B.v—=0
+
+*) Monatsberichte der Berliner Akademie.
+
+**) La soluzione piü generale delle equazioni del 5. grado. — Man sehe auch:
+Sopra alcune nuove relazioni modulari in den Atti della R. Accademia di Napoli
+von 1866.

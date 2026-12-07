@@ -4,10 +4,49 @@ Every object in *The Mechanics and Elements of Quantum Observable Universes* (QO
 
 This scorecard is deterministically generated from the repository's machine-verified computation witnesses by [`scripts/generate-accuracy-scorecard.py`](scripts/generate-accuracy-scorecard.py) and gated in continuous quality assurance (`compute-qa`, site rendering, and post-merge publishing).
 
-- **Anti-fit discipline:** Only **three physical calibration inputs** enter the model — the electron mass $m_e$ (fixing the overall MeV energy unit), the proton-to-electron mass ratio $m_p / m_e$ (fixing the deformation parameter $q_0 > 1$), and the charged-pion mass $m_{\pi^\pm}$ (fixing the meson-sector scale). Nuclear, electroweak, Coulomb, and molecular expressions use no continuous fitted parameter and the canonical Markov trace parameter $z = q^3/(q^2+1)$, with these qualifications. The proton identity $m_p/m_e = 2(\operatorname{Vol}(4_1)/\hbar_q^2)F_{\mathrm{Bor}} - 12$ that fixes $q_0$ carries the integer $12$ and the factor $2$ as structural readings, not derivations (issues #8967, #8809). The water latent heat $L_{\mathrm{vap}}$ uses the empirical literal $E_{\mathrm{OH}} = 458.9\;\mathrm{kJ/mol}$. The Gamow WKB rows of Table 3.5a take the measured $Q_\alpha^{\mathrm{AME}}$ as input.
-- **Active $q_0$ pin (proton-pinned; muon pin on hold):** Every active observable in this scorecard is evaluated at the proton-pinned deformation parameter $q_0$ solved from $m_p / m_e$. The historical muon-ratio $q_0$ pin ($m_\mu / m_e = \operatorname{Vol}(4_1)/\hbar_q^2$) is on hold until that relation is rederived under the current lepton braid words, so $m_\mu$ is scored here at proton $q_0$. Its formula is that muon-ratio relation, which the owner ruled a calibration (#9952), so the row is **Conditional**, not Derived: its `{{MMU_REL_PPB}} ppb` is the residual of the proton identity (the $12$ would need to be $11.99955$), not an independent test.
+- **Anti-fit discipline:** Only **three physical calibration inputs** enter the model — the electron mass $m_e$ (fixing the overall MeV energy unit), the proton-to-electron mass ratio $m_p / m_e$ (fixing the deformation parameter $q_0 > 1$), and the charged-pion mass $m_{\pi^\pm}$ (fixing the meson-sector scale). Nuclear, electroweak, Coulomb, and molecular expressions use no continuous fitted parameter and the canonical Markov trace parameter $z = q^3/(q^2+1)$, with these qualifications. The proton identity $m_p/m_e = 2(\operatorname{Vol}(4_1)/\hbar_q^2)F_{\mathrm{Bor}} - 12$ that fixes $q_0$ carries the integer $12$ as a **fit** (owner ruling 2026-11-18) and the factor $2$ as a structural reading, neither derived (issues #8967, #8809; two-pin accounting under Table 3.6a). The water latent heat $L_{\mathrm{vap}}$ uses the empirical literal $E_{\mathrm{OH}} = 458.9\;\mathrm{kJ/mol}$. The Gamow WKB rows of Table 3.5a take the measured $Q_\alpha^{\mathrm{AME}}$ as input.
+- **Active $q_0$ pin (proton-pinned; muon pin on hold):** Every active observable in this scorecard is evaluated at the proton-pinned deformation parameter $q_0$ solved from $m_p / m_e$. The historical muon-ratio $q_0$ pin ($m_\mu / m_e = \operatorname{Vol}(4_1)/\hbar_q^2$) is on hold until that relation is rederived under the current lepton braid words, so $m_\mu$ is scored here at proton $q_0$. Its formula is that muon-ratio relation, which the owner ruled a calibration (#9952), so the row is **Conditional**, not Derived: its `{{MMU_REL_PPB}} ppb` is the residual of the proton identity (the $12$ would need to be $11.99955$), not an independent test. The $12$ is a **fitted integer** (owner ruling 2026-11-18), not derived; see "Two-pin accounting of the proton $12$" under Table 3.6a.
 - **Two statuses per row:** every compared row carries how its value was made (Calibration, Derived, Conditional, Selected, which is a fit, or Unclassified) and how well it agrees (by construction, within 1σ, within 3σ, discrepant, or not compared). The two are independent: a close agreement does not make a value derived. Each status word links to its definition in the [estimate-status glossary block](folio/quantum-observable-universe/notation/glossary-estimate-status.md); the terms are the concepts of the `estimate-status` SKOS scheme in [`folio-assistant-sci`](https://github.com/litlfred/folio-assistant-sci/blob/main/glossary/estimate-status.glossary.json), the labels come from [`computations/scorecard_epistemic_status.py`](computations/scorecard_epistemic_status.py), and agreement is read off the pull by that witness's rule. "Open" means agreement is discrepant.
 - **Full-spectrum reporting:** Both sub-part-per-billion successes and large multi-percent structural deficits are reported side by side so that open mathematical derivations remain visible and falsifiable.
+
+### Key results
+
+How close each headline prediction is to experiment. *Predicted* is shown as value $\pm\,\sigma_{\mathrm{pred}}$, where $\sigma_{\mathrm{pred}}$ is the uncertainty of the calibration inputs ($m_e$ and $m_p/m_e$, CODATA 2022) carried through the formula; *prediction uncertainty* is $\sigma_{\mathrm{pred}}/\text{predicted}$, its scale in percent. $\sigma_{\mathrm{pred}}$ does **not** include any error of the model itself: no row carries an estimate of that, and "not computed" means the witness does not carry $\sigma_{\mathrm{pred}}$ for the row. *Measurement uncertainty* is the experiment's own relative $1\sigma$, $\sigma_{\mathrm{exp}}/\text{measured}$; *our relative error* is (predicted − measured)/measured; a prediction is **within** the measurement error when it differs from the measured value by at most $1\sigma_{\mathrm{exp}}$. The three calibration inputs ($m_e$, $m_p/m_e$, $m_\pi$) are matched by construction and are not listed. The status word links its definition; the theorems and conjectures each row rests on are linked in its full row in §3.
+
+{{KEY_TABLE}}
+
+### How to read this page
+
+**How it is organised.** §1 gives the three calibration inputs and the precision floor. §2 gives one summary line per category, then which rows are Conditional and on what (§2b), which rows are built on other rows (§2c), and every conditional under each mass and binding row (§2d). §3 has one table per category, one row per observable. §4 states the scope; §5 lists the open derivations and how this page is regenerated.
+
+**Columns.** In every table of §2 and §3 a relative error is (predicted − measured)/measured in **percent**, written with a power of ten when it is below 0.1 % (so `-3.65 × 10⁻⁸ %` is −0.365 parts per billion). *Predicted* carries $\pm\,\sigma_{\mathrm{pred}}$ where the witness records it: the uncertainty of the calibration inputs carried through the formula, not an error of the model. *Prediction uncertainty* is $\sigma_{\mathrm{pred}}/\text{predicted}$ and *measurement uncertainty* is $\sigma_{\mathrm{exp}}/\lvert\text{measured}\rvert$, both in percent. *Pull* is (predicted − measured)$/\sigma_{\mathrm{exp}}$, in units of $\sigma_{\mathrm{exp}}$, and is shown only where the measurement records a $\sigma_{\mathrm{exp}}$. *dex* (α-decay tables only) is log₁₀(predicted/measured). Long remarks sit in numbered notes under each table.
+
+**Status of a row.** Each row says how its value was made; the word links to its definition in the [estimate-status glossary](folio/quantum-observable-universe/notation/glossary-estimate-status.md), and the row links the theorem or conjecture it rests on.
+
+| Status | Meaning |
+|---|---|
+| **Calibration** | A measured input ($m_e$, $m_p/m_e$, $m_\pi$); compared to itself by construction. |
+| **Derived** | Computed with no fitted parameter, and every step is proved; the row links the theorem. |
+| **Conditional** | Computed with no fitted parameter, but one step is an unproved conjecture (a Lean class with no instance); the row links the conjecture. A proof makes it Derived, a refutation removes it. |
+| **Selected** | A choice made among options by how well it matches (a fit); not a prediction. |
+| **Unclassified** | Not yet given a status. |
+
+**Notation.**
+
+| Symbol | Meaning |
+|---|---|
+| $q_0$ | The deformation parameter, solved from the measured $m_p/m_e$ (the proton calibration). |
+| $\hbar_q$, $h_A$ | $\hbar_q = 1 - q_0^{-1}$ and $h_A = q_0 - q_0^{-1}$. |
+| $[n]_q$ | The q-integer of $n$ at $q = q_0$, in the convention of the paper's notation chapter. |
+| $z$ | The Markov trace weight $q_0^3/(q_0^2 + 1)$. |
+| $\bar\lambda_\pi$ | The reduced Compton wavelength of the charged pion, $\hbar c/m_\pi$. |
+| $A$, $Z$, $N$ | Mass number, proton number, neutron number. |
+| $B$, $Q_\beta$, $Q_\alpha$ | Nuclear binding energy; β-decay and α-decay energy release. |
+| $\sigma_{\mathrm{exp}}$ | The $1\sigma$ uncertainty of the measured value. |
+| $\sigma_{\mathrm{pred}}$ | The uncertainty of a prediction from its calibration inputs ($m_e$, $m_p/m_e$, CODATA 2022), carried through the formula by its derivatives. It omits any error of the model itself. |
+| Form B, Form C | The one-loop and two-loop forms of the fine-structure formula (Form B is Form C truncated). |
+| AME2020, CODATA 2022, PDG 2024 | The atomic-mass evaluation, the fundamental-constants table, and the particle-data tables the predictions are compared with. |
+| ppb, ppm, ppQ | Parts per 10⁹, 10⁶, 10¹⁵; used only in §1 and in prose, never in table cells. |
 
 ---
 
@@ -28,6 +67,12 @@ Because every dimensional mass prediction $O(m_e, q_0, m_{\pi^\pm})$ scales line
 2. **Empirical comparison floor (`830 ppQ` to `1.29e9 ppQ`):** The tightest dimensionless anchor in the framework is $q_0$ itself, whose propagated CODATA uncertainty is `{{Q0_FLOOR_PPQ}} ppQ` (`{{Q0_FLOOR_PPB}} ppb`). Every dimensional mass expressed in MeV inherits at minimum the CODATA electron-mass uncertainty floor of `{{ME_FLOOR_PPQ}} ppQ` (`{{ME_FLOOR_PPB}} ppb`), confirmed across $A = 1\text{--}238$ (`{{NUCLIDE_SIGMA_MIN_PPB}}–{{NUCLIDE_SIGMA_MAX_PPB}} ppb`). Even the most precisely measured non-anchor quantity in physics used here — the fine-structure constant $\alpha_{\mathrm{EM}}^{-1}$ — has a CODATA $1\sigma$ uncertainty of `{{ALPHA_EXP_PPQ}} ppQ` (`{{ALPHA_EXP_PPB}} ppb`).
 3. **Bottom-line `1 ppQ` verdict:** **Zero non-anchor observables are empirically testable at or close to `1 ppQ` today.** Current experimental metrology sits $10^5\text{--}10^9\times$ above `1 ppQ` on dimensional observables; in the additive Schwinger Form B arm (conditional on the additive form itself; with $h_A = q - q^{-1}$, the 4-topology vertex-pair scalar $-h_A^2$ is proved over $\mathbb{Q}(q)$ by the `EmFermionLoop` skein sum and `barOdd_eq`, and its use as the `(1 - h_A^2 α)` loop factor is the 2026-11-28 bar-odd ruling), $\alpha_{\mathrm{EM}}^{-1}$ stands at `{{ALPHA_FORMB_ABS_PPQ}} ppQ` (`{{ALPHA_FORMB_REL_PPB}} ppb`, `{{ALPHA_FORMB_PULL}}`$\sigma_{\mathrm{exp}}$), while the conditional two-loop Bloch-$B_3(\mathbb{C})$ Form C evaluation stands at `{{ALPHA_FORMC_ABS_PPQ}} ppQ` (`{{ALPHA_FORMC_REL_PPB}} ppb`, `{{ALPHA_FORMC_PULL}}`$\sigma_{\mathrm{exp}}$).
 
+---
+
+{{ERROR_FLOOR_SECTION}}
+---
+
+{{OBSERVATIONAL_TARGET_SECTION}}
 ---
 
 ## 2. Executive Scorecard Across All Six Categories
@@ -54,6 +99,20 @@ A row can be built on another row of the scorecard: an inherited value, a pin, o
 |---|---|---|---|
 {{ROW_DEPENDENCY_ROWS}}
 
+### 2d. Mass and binding rows: every conditional under them
+
+Each mass and binding row with its status, the paper conjectures of §2b, and every further Lean class or reading its value passes through. Production strong binding (A1–A4) sits under every scored binding and rest-mass row; the mirror placement A10 is ruled to join it but is not wired on main. A **Calibration** row is listed when a conditional identity fixes it. Source: {{MASS_BINDING_SOURCE}}. No number in this scorecard depends on this table; it labels, it does not compute.
+
+| Row | Status | Paper conjecture(s) | Further classes and readings |
+|---|---|---|---|
+{{MASS_BINDING_ROW_ROWS}}
+
+Every item, where it lives and where it stands. "Open PR" results are not on main yet; the row keeps its main-branch status until they merge.
+
+| Item | Class or reading | Where | Status, 2026-12-07 | Rows |
+|---|---|---|---|---|
+{{MASS_BINDING_ITEM_ROWS}}
+
 ---
 
 ## 3. Category-by-Category Detailed Tables (Low-$A$ vs High-$A$)
@@ -66,7 +125,7 @@ A row can be built on another row of the scorecard: an inherited value, a pin, o
 |---|---:|---:|---:|---:|---:|---:|---|---|
 {{ELEMENTARY_MASS_ROWS}}
 
-*Assessment (Elementary & Hadron Sector):* Holding $q_0$ fixed at the proton-to-electron anchor reproduces the charged-kaon to charged-pion ratio $m_{K^\pm}/m_{\pi^\pm}$ to `{{MK_MPI_REL_PPB}} ppb` (`{{MK_MPI_PULL}}`$\sigma_{\mathrm{exp}}$; no precision credit is taken, owner 2026-12-01) (a **Selected** row: the $(3,4)$ fusion pair and the EM factor were chosen from a scan against this target, `docs/audits/2026-11-20-mk-mpi-derivation-status.md`, so the agreement is not evidence of derivation) and the muon mass $m_\mu$ to `{{MMU_REL_PPB}} ppb` (`{{MMU_PULL}}`$\sigma_{\mathrm{exp}}$; a **Conditional** row on the muon-ratio relation and the proton identity, whose residual this is; equivalent to an `{{DQ_MU_P_PPB}} ppb` shift relative to the on-hold muon-ratio $q_0$ pin). On the three-generation lepton sector, the canonical post-$\tau$ module trace $\operatorname{tr}_R$ on $\operatorname{End}_R(\tau(V)^{\otimes 3})$ ([Koide fibre generation weight](folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md), `QOU.StandardModel.OpenStrandTraceUniqueness.tracial_eq_smul_trace`) together with proved $\dim\tau(V) = 2$ and rational emergent unitarity forces block equipartition $Q = 2/3$ identically at every $q$: welded to $(m_e, m_\mu^{\mathrm{QOU}} = m_e \mathrm{Vol}(4_1)/\hbar_{q_0}^2)$, the monic quadratic resolvent gives the **Derived** ratio $m_\tau / m_e = {{MTAU_ME_PRED}}$ (`{{MTAU_CODATA_PPM}} ppm`, `{{MTAU_CODATA_PULL}}`$\sigma_{\mathrm{exp}}$ vs CODATA 2022 `3477.23 ± 0.23`; `{{MTAU_PDG24_PPM}} ppm`, `{{MTAU_PDG24_PULL}}`$\sigma_{\mathrm{exp}}$ vs PDG 2024 $1776.93 \pm 0.09\;\mathrm{MeV}$ — within $1\sigma_{\mathrm{exp}}$ across both benchmarks and saturating the $\sim 3.9$-digit experimental uncertainty ceiling), whereas the pre-$\tau$ closed-braid KMS curve $Q_{\mathrm{piv}}(q_0) = 1/(3\,\operatorname{Tr}(\rho_K^2))$ sits `1.07%` below $2/3$. The free neutron mass $m_n$ (`{{MN_REL_PPM}} ppm`) inherits the `-0.4569 MeV` shortfall of the conditional $Q_{\beta^-}$ weight-trace split.
+*Assessment (Elementary & Hadron Sector):* Holding $q_0$ fixed at the proton-to-electron anchor reproduces the charged-kaon to charged-pion ratio $m_{K^\pm}/m_{\pi^\pm}$ to `{{MK_MPI_REL_PPB}} ppb` (`{{MK_MPI_PULL}}`$\sigma_{\mathrm{exp}}$; no precision credit is taken, owner 2026-12-01) (a **Selected** row: the $(3,4)$ fusion pair and the EM factor were chosen from a scan against this target, `docs/audits/2026-11-20-mk-mpi-derivation-status.md`, so the agreement is not evidence of derivation) and the muon mass $m_\mu$ to `{{MMU_REL_PPB}} ppb` (`{{MMU_PULL}}`$\sigma_{\mathrm{exp}}$; a **Conditional** row on the muon-ratio relation and the proton identity, whose residual this is; equivalent to an `{{DQ_MU_P_PPB}} ppb` shift relative to the on-hold muon-ratio $q_0$ pin). On the three-generation lepton sector, the canonical post-$\tau$ module trace $\operatorname{tr}_R$ on $\operatorname{End}_R(\tau(V)^{\otimes 3})$ ([Koide fibre generation weight](folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md), `QOU.StandardModel.OpenStrandTraceUniqueness.tracial_eq_smul_trace`) together with proved $\dim\tau(V) = 2$ and rational emergent unitarity forces block equipartition $Q = 2/3$ identically at every $q$: welded to $(m_e, m_\mu^{\mathrm{QOU}} = m_e \mathrm{Vol}(4_1)/\hbar_{q_0}^2)$, the monic quadratic resolvent gives the **Derived** ratio $m_\tau / m_e = {{MTAU_ME_PRED}}$ (`{{MTAU_CODATA_PPM}} ppm`, `{{MTAU_CODATA_PULL}}`$\sigma_{\mathrm{exp}}$ vs CODATA 2022 `3477.23 ± 0.23`; `{{MTAU_PDG24_PPM}} ppm`, `{{MTAU_PDG24_PULL}}`$\sigma_{\mathrm{exp}}$ vs PDG 2024 $1776.93 \pm 0.09\;\mathrm{MeV}$ — within $1\sigma_{\mathrm{exp}}$ across both benchmarks and saturating the $\sim 3.9$-digit experimental uncertainty ceiling), whereas the pre-$\tau$ closed-braid KMS curve $Q_{\mathrm{piv}}(q_0) = 1/(3\,\operatorname{Tr}(\rho_K^2))$ sits `1.07%` below $2/3$. The free neutron mass $m_n$ (`{{MN_REL_PPM}} ppm`) inherits the `{{MN_OFFSET_MEV}} MeV` offset of the conditional $Q_{\beta^-}$ weight-trace split (scored $D_1 = A$ value; the earlier `-0.4569 MeV` shortfall predates the 2026-12-05 per-state normalisation).
 
 #### Table 3.1b: Nuclear Rest Masses $M_{\mathrm{nuc}}(Z, N)$ Across Mass-Number Bands ($A \ge 2$, Conditional)
 
@@ -75,6 +134,8 @@ Comparison joins `computations/mass-table-comprehensive.witness.json` (`m_symbol
 | Mass-Number Band | Nuclides $N$ | Mean $\|\Delta M\|/M_{\mathrm{exp}}$ | Median $\|\Delta M\|/M_{\mathrm{exp}}$ | Median Error (`ppQ`) | Min / Max $\|\Delta M\|/M_{\mathrm{exp}}$ | Within $\le 1\sigma_{\mathrm{exp}}$ / $\le 3\sigma_{\mathrm{exp}}$ | Regime Behaviour |
 |---|---:|---:|---:|---:|---:|---:|---|
 {{NUCLEAR_MASS_BAND_ROWS}}
+
+**How a binding error reaches the rest mass.** The scored table obeys $M_{\mathrm{nuc}}^{\mathrm{pred}} = Z m_p^{\mathrm{pred}} + N m_n^{\mathrm{pred}} - B^{\mathrm{pred}}$, so $M^{\mathrm{pred}} - M^{\mathrm{exp}} = N\,\delta_n + Z\,\delta_p - (B^{\mathrm{pred}} - B_{\mathrm{AME}})$ with the constituent neutron offset $\delta_n = {{MN_OFFSET_MEV}}\;\mathrm{MeV}$. Binding is on average `{{MASS_PROP_B_OVER_M_PCT}}%` of the mass, so the mean binding error of `{{MASS_PROP_BINDING_PCT}}%` contributes `{{MASS_PROP_BINDING_ONLY_PCT}}%` to the mass error, and a `1%` change in $B$ moves $M$ by about `{{MASS_PROP_B_OVER_M_PCT}}%` of itself. The neutron offset alone leaves a floor of `{{MASS_PROP_NEUTRON_FLOOR_PCT}}%` that no binding change reaches; the two terms add in `{{MASS_PROP_SAME_SIGN}}` of `{{N_MEAS_NUCLIDES}}` nuclides. The $\sigma$-pull columns are set by keV-level $B_{\mathrm{AME}}$ and nucleon-mass uncertainties, so they move only when binding is accurate to about a keV. Diagnostic: [`docs/audits/2026-12-06-binding-to-mass-propagation.md`](docs/audits/2026-12-06-binding-to-mass-propagation.md).
 
 #### Table 3.1c: Representative Nuclide Mass & Binding Benchmarks ($A = 2 \to 238$)
 
@@ -171,6 +232,9 @@ Evaluating the 3D $\Lambda_{\mathrm{FCC}}$ simplicial complex (`prop:tetrahedral
 |---|---|---:|---:|---:|---:|---:|---|
 {{BETA_BENCHMARK_ROWS}}
 
+
+*Where the neutron-mass offset comes from.* The whole $+0.166\;\mathrm{MeV}$ ($+177$ ppm) offset of the scored $m_n$ is the $Q_\beta$ excess ($0.948344$ against $0.782333\;\mathrm{MeV}$): $m_p$ is a calibration round trip and $m_e$ is the input. Scope (a) tests, none of which closes it: the step choice ($D^+$, $D^-$, geometric mean; $0/20$ cells within $1\%$), a gyrator or RLC network reading ($0/20$), the derived raw EM insertion ($-0.0565\;\mathrm{MeV}$, closes $34\%$, the comparison row above), literature EM terms (overshoot $2$–$4\times$), and a re-pin of $q_0$ (would need $q^*=1.371$, outside the proton pin). Decomposition of $Q/m_e$: flavour split $0.07698$, per-state factor $2.7105$, order-zero $E_0$ factor $8.1918$, tower $1.0099$, class unit $1.0751$; the factor still needed is $0.824947$. Probe, preregistration and full table: [audit](docs/audits/2026-12-06-neutron-mass-offset-decomposition.md).
+
 *Note on Table 3.4a.* The transfer-matrix rows use form (a), $Q = |\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})|\,\hbar_q\,m_e/3$ (`computations/spectral_decomposition_qvalue_d.py`). Form (b), $|\ln(P_{\mathrm{dau}}/P_{\mathrm{par}})|\,m_e/3$, is the deprecated normalisation; it differs from (a) only by the constant $\hbar_q/\ln q$. Form (c), the $q$-weighted channel model of `appendix-mass-binding-algorithms/qvalue-derivation-chain.md`, is a separate model and is not adopted. The scale constant $c$ in $Q = c\,|\ln(P_{\mathrm{dau}}/P_{\mathrm{par}})|$ is chosen, not derived: `QOU.Nuclear.LogFormUniqueness.eq_mul_log_of_mul_add` forces the $c\log$ form and leaves $c$ free.
 
 #### Table 3.4b: Isobaric Mass-Difference $Q_{\beta^-} = M(Z, N) - M(Z+1, N-1) - m_e$ Across Measured $\beta^-$ Emitters
@@ -215,6 +279,14 @@ Both columns are computed by the generator from `pred` and `pred_at_muon_pin` in
 |---|---:|---:|---:|---|
 {{PIN_SENSITIVITY_ROWS}}
 
+**Two-pin accounting of the proton $12$ (fit label; no row is Derived).** The proton identity $m_p = 2(m_\mu F_{\mathrm{Bor}} - 6\,m_e)$ carries an integer $12 = 2\cdot 6$ that is a **fit** (owner ruling 2026-11-18), selected so that the identity reproduces the measured $m_p$; it is not derived, and no row below is promoted on its account.
+
+- **At the proton pin the identity is exact by construction.** $q_0$ is solved from $m_p/m_e$ through the identity, so the proton row is a round trip, not a test (`+0 ppb`, not scored).
+- **At the muon pin the identity falls short by `-243.9 ppb`** ($4.4776\times 10^{-4}\,m_e = 0.2288\;\mathrm{keV}$). The constant that would make $m_p$ exact there is $11.99955223542$ (rounded $11.99955224$), i.e. $12 - 4.4776\times 10^{-4}$. (Correction: `docs/audits/2026-12-06-proton-muon-neutron-error-decomposition.md` prints $11.99955216$; recomputed at 50 dps from CODATA 2022 $m_\mu/m_e = 206.7682827$ and $m_p/m_e = 1836.152673426$ the value is $11.99955223542$, so that figure is a transcription slip of about $8\times 10^{-8}$. The dated audit is left as written.)
+- **One residual, seen from two sides.** The two pins differ by $\Delta q_0/q_0 = 11.614$ ppb. The muon is `+211.2 ppb` at the proton pin ($9.49\sigma$ on the ratio $m_\mu/m_e$; $9.70\sigma$ on the mass, a different $\sigma$) and the proton is `-243.9 ppb` at the muon pin. The amplification is $d\ln m_\mu/d\ln q = -18.185$. These are the muon-proton tension viewed from each side, not two independent errors.
+- **No derivation of the $12$ or of its shortfall exists on record.** Every route tried is a scope-(a) negative: the search for a derived $6\,m_e$ or $4.5\times 10^{-4}\,m_e$ term ([#12451](https://github.com/litlfred/qou/pull/12451), `docs/audits/2026-12-06-proton-twelve-term-derivation-search.md`); a correction to the muon identity ([#12453](https://github.com/litlfred/qou/pull/12453), `docs/audits/2026-12-06-muon-identity-correction-scope-a-negative.md`); the reading $12 = 3\ \text{tetrahedra}\times 4$ ([#12455](https://github.com/litlfred/qou/pull/12455), `docs/audits/2026-12-06-tetrahedron-twelve-reading.md`); an electron-scale additive term and backups ([#12470](https://github.com/litlfred/qou/pull/12470), `docs/audits/2026-12-06-electron-scale-term-and-backups.md`); the RGB colour-sector reading ([#12472](https://github.com/litlfred/qou/pull/12472), `docs/audits/2026-12-06-rgb-colour-sector-twelve.md`); and the decay-tetrahedron fold ([#12481](https://github.com/litlfred/qou/pull/12481), open; it carries `docs/coordination/strand-count-determination.md`). Choosing a constant so that $12 \to 11.99955224$ would be selection against the target and is excluded.
+- **Neutron.** $m_n$ is `+176.7 ppm`, all of it the scored $Q_\beta$ excess (`Q_pred - Q_CODATA = +0.166 MeV`), unrelated to the $12$. Decomposition: `docs/audits/2026-12-06-proton-muon-neutron-error-decomposition.md`.
+
 ---
 
 ### 3.7 Category 6 — Collision Landscapes, Light-Ion Fusion & Quantum-Network Predictions
@@ -245,7 +317,7 @@ Collision barriers, light-ion fusion reaction signs, sub-saddle elastic rebound,
 
 ## 4. 3D Simplicial Saturation & Formal Scope Boundary
 
-Why does the production 3D $\Lambda_{\mathrm{FCC}}$ $q$-tetrahedral simplicial table (`mass-table-comprehensive.witness.json`, **Conditional**: no fitted parameter, conditional on its three-strand port cap and linear spectral measure) achieve `{{T3D_MED_CAS_2542}}%` median / `{{T3D_MEAN_CAS_2542}}%` mean binding accuracy and `~0.049%` mean (`0.047%` median) rest-mass accuracy across `{{N_MEAS_NUCLIDES}}` measured nuclides, whereas any 1D sorted chain (`B_sym_1d_MeV`) misses `~68.6%` of total nuclear binding energy? Both the inductive Hecke trace foundation and the 1D-vs-3D saturation dichotomy are **machine-checked theorems in Lean 4**:
+Why does the production 3D $\Lambda_{\mathrm{FCC}}$ $q$-tetrahedral simplicial table (`mass-table-comprehensive.witness.json`, **Conditional**: no fitted parameter, conditional on its three-strand port cap and linear spectral measure) achieve `{{T3D_MED_CAS_2542}}%` median / `{{T3D_MEAN_CAS_2542}}%` mean binding accuracy and `{{MASS_MEAN_PCT_ROW}}%` mean (`{{MASS_MEDIAN_PCT_ROW}}%` median) rest-mass accuracy across `{{N_MEAS_NUCLIDES}}` measured nuclides, whereas any 1D sorted chain (`B_sym_1d_MeV`) misses `~68.6%` of total nuclear binding energy? Both the inductive Hecke trace foundation and the 1D-vs-3D saturation dichotomy are **machine-checked theorems in Lean 4**:
 
 | Lean 4 Module | Key Machine-Checked Declarations | Mathematical Statement & Physical Consequence |
 |---|---|---|
@@ -270,7 +342,7 @@ Ranked by share of the error each gap carries times the number of scored rows it
 | **1** | **Extensive strong deficit** | The strong part carries 97–98 % of the binding error (mean `{{T3D_MEAN_CAS_2542}}%` on the production binding); a single diagnostic factor of about `1.29` on the strong part above $A = 16$ would take the mean to about `3%`, and what is left is volume-shaped | binding, rest masses, $Q_\alpha$, fusion | Derives the bond weight (including the shell weight $q\,\mathcal{M}_1(q^{-1})$, now fixed against ${}^2\mathrm{H}$), the cell terms, and the one-strand-pair-per-bond premise from the $3A$-strand state sum. |
 | **2** | **Asymmetry and pairing** | About half of the symmetry energy is missing and there is no pairing term; these shapes dominate the composite $Q_{\beta^-}$ error (`{{BETA_PROD_MED_PCT}}%` median, about `{{BETA_PROD_SHAPES_PCT}}%` once removed diagnostically) | composite $Q_{\beta^-}$, light binding, drip lines | Derives an isospin (SU(4)-type) and pairing term from the existing like/unlike edge classes; comparison: Wigner 1937, Bohr–Mottelson–Pines 1958. |
 | **3** | **Shell closures and Coulomb shape for $A \ge 5$** | Residual falls by about `0.58 MeV` per unit distance from a magic number; $Q_\alpha$ kinks at $N = 82, 126$ | binding near closures, $Q_\alpha$, $Q_{\beta^-}$ steps | Needs a spin–orbit object in the strand picture, with the magic numbers derived rather than inserted; comparison: Mayer 1949, Haxel–Jensen–Suess 1949. |
-| **4** | **Free-neutron $Q_{\beta^-}$ and $m_n - m_p$** | Conditional $T^3$ split, per-state normalisation $([2]_q^3/3)\,|\operatorname{tr} V^3|$ (owner 2026-12-05), gives `{{QBETA_BASE_MEV}} MeV` vs `0.7823 MeV` (`{{QBETA_BASE_REL_PCT}}%`); the factor `{{QBETA_BASE_GAP}}` still missing splits as `{{QBETA_GAP_CLASSICAL}}` at $q = 1$ (against $2 m_e$, the per-state classical value) and `{{QBETA_GAP_FLOW}}` in the flow from $q = 1$ to $q_0$ ([localization audit](docs/audits/2026-12-05-qbeta-gap-classical-localization.md)) | $Q_{\beta^-}(n)$, $m_n$, $\Delta m_{np}$, $\tau_n$ | Discharges conjectures `C1–C3`, fixes $m_n$ to sub-ppm accuracy, and removes the last `{{BETA_PROD_QN_ONLY_PCT}}%` from composite $Q_{\beta^-}$. |
+| **4** | **Free-neutron $Q_{\beta^-}$ and $m_n - m_p$** | Conditional $T^3$ split, per-state normalisation $([2]_q^3/3)\,\lvert\operatorname{tr} V^3\rvert$ (owner 2026-12-05), gives `{{QBETA_BASE_MEV}} MeV` vs `0.7823 MeV` (`{{QBETA_BASE_REL_PCT}}%`); the factor `{{QBETA_BASE_GAP}}` still missing splits as `{{QBETA_GAP_CLASSICAL}}` at $q = 1$ (against $2 m_e$, the per-state classical value) and `{{QBETA_GAP_FLOW}}` in the flow from $q = 1$ to $q_0$ ([localization audit](docs/audits/2026-12-05-qbeta-gap-classical-localization.md)) | $Q_{\beta^-}(n)$, $m_n$, $\Delta m_{np}$, $\tau_n$ | Discharges conjectures `C1–C3`, fixes $m_n$ to sub-ppm accuracy, and removes the last `{{BETA_PROD_QN_ONLY_PCT}}%` from composite $Q_{\beta^-}$. |
 | **5** | **Weak couplings $g_A$, $\lvert V_{ud}\rvert$ and the electroweak fixed point** | $g_A^{(0)}$ `-1.64%`, $\lvert V_{ud}\rvert$ `+0.55%`; $\mu_p/\mu_n$ shares the same weight and a Lean lemma shows the two rows cannot both close with one weight; Bring–Schwinger fixed point gives $v_{\mathrm{weak}} = {{VEW_PRED_6}}\;\mathrm{GeV}$ (`{{VEW_REL_PPB}} ppb`) | $g_A$, $V_{ud}$, $\mu_p/\mu_n$, $\tau_n$ | First fixes the comparison (bare or physical $g_A$; radiative scheme of $V_{ud}$), then discharges the conditional classes. |
 | **6** | **Muon–proton $q_0$ residual (muon pin on hold)** | $m_\mu$ residual `{{MMU_REL_PPB}} ppb` (`{{MMU_PULL}}`$\sigma_{\mathrm{exp}}$) at the proton $q_0$; structural, not an input-precision effect | $m_\mu$ and every muon-pinned row | Rederives the muon-ratio relation under the current lepton braid words. |
 | **7** | **Deuteron on the ruled trace pipeline** | `-99.7%`; no braid word is right under both readings of the exchange sign | ${}^2\mathrm{H}$, $A \le 4$ chains | Needs a ruling on the reading before any derivation. |

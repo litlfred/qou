@@ -26,7 +26,11 @@ LaTeX label: `conj:magic-numbers-bring`
 ## References
 
 - [leitner2026] §"Magic numbers from Bring's surface"
-- [klein1888] Klein, classification of S₅-stable sub-lattices on Bring's curve
+- [klein1884ikosaeder] Klein, *Ikosaeder* II.3 §10 (pp. 210–212): Bring's curve on the
+  principal surface, irreducible of genus 4, carried into itself by the 60 even
+  collineations (A₅); as a symmetric-function curve it is invariant under all of S₅. Klein does not classify S₅-stable period sub-lattices.
+- [riera-rodriguez-1992] the S₅ action on H₁(Bring, ℤ) is twice a 6-dimensional
+  irreducible (`QOU.BringsSurface.RieraRodriguez`).
 -/
 
 namespace QOU.Conjectures

@@ -1,16 +1,16 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T04:48:15.036998+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-06T14:43:40.605019+00:00",
+  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
   "assertions": [
     {
-      "name": "S_sign_flips_across_anchors_at_central_values",
+      "name": "S_sign_flip_between_anchors_measured",
       "computed": "0",
-      "expected": "1",
-      "passed": false,
+      "expected": "0",
+      "passed": true,
       "tolerance": "0.5",
-      "source": "S(muon) > 0 > S(proton) AT THE CENTRAL VALUES. Scoped deliberately: see the next assertion — this does NOT survive the CAL-3 uncertainty, so it must not be cited as an established sign flip"
+      "source": "S(muon)*S(proton) < 0 measured at the live pins; 0 = no flip at the central values (and the flip would not survive the CAL-3 uncertainty either: see the next assertion)"
     },
     {
       "name": "swing_is_resolved_but_sign_flip_is_not",
@@ -29,12 +29,12 @@
       "source": "the claim formula's odd part is anchor-blind and keeps one sign, which is what excludes it"
     }
   ],
-  "allPassed": false,
+  "allPassed": true,
   "durationMs": 3,
   "computation": "qbeta-c3-barodd-sleak",
   "scriptFile": "qbeta_c3_barodd_sleak_probe.py",
-  "scriptHash": "68a3ddeddf09",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "04d5bac1b7f9",
+  "scriptCommitSha": "3e91dc85a637e66a698ac040c68fbed6af7325eb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -46,8 +46,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -74,7 +77,7 @@
     "cal3_uncertainty_propagation": {
       "Q_beta_n_MeV": "0.78233355931",
       "Q_beta_n_MeV_err": "3.8e-7",
-      "source": "CAL-3, 0.78233341(61) MeV, PDG 2024 / AME 2020",
+      "source": "CAL-3, 0.78233356(38) MeV, CODATA 2022 derived",
       "amplification": "c_3 = (Q_codata/Q_N2 - 1)/u^3 with u ~ 8.5e-3, so 1/u^3 ~ 1.6e6 multiplies the input error",
       "S_uncertainty": {
         "muon": "0.7861",

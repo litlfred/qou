@@ -1,0 +1,53 @@
+98 I, 4. Ueber den algebraischen Charakter
+
+8 8. Die Resolventen fünften Grades der Ikosaedergleichung.
+
+Indem wir uns jetzt zur Ikosaedergleichung wenden, untersuchen
+wir zunächst und ausführlich die Resolventen fünften Grades. Wir
+benutzen dabei vorab dieselben Grundsätze, die im vorigen Paragraphen
+zur Anwendung gelangten. Bei der einzelnen in der Ikosaedergruppe
+enthaltenen Tetraedergruppe bleiben, wie wir früher entwickelten,
+dreifach unendlich viele rationale Funetionen zwölften Grades von z
+ungeändert, die sich durch eine beliebige derselben, welche wir r
+nennen, aber erst später völlig definiren wollen, linear ausdrücken.
+Indem wir dieses r als Unbekannte einführen, erhält die gesuchte
+Resolvente fünften Grades die Gestalt:
+
+(15) FrN)=Z,
+wo F eine rationale Function fünften Grades mit numerischen Coef-
+
+fieienten und Z die rechte Seite der Ikosaedergleichung ist. Es wird
+
+sich darum handeln, F' zu bestimmen. Dies gelingt natürlich sofort,
+
+. “: . 2; eur .
+wenn wir r explieite als Function von —- aufstellen und übrigens die
+
+2
+linke Seite der Ikosaedergleichung heranziehen. Immerhin ist die
+
+Sache etwas complicirter, als bei den Hülfsgleichungen des vorigen
+Paragraphen, und ich ziehe es daher vor, im folgenden Paragraphen
+eine Methode zu entwickeln, vermöge deren wir den Werth von F(r)
+bestimmen können, ohne überhaupt auf Formeln in 2 zu recurriren*).
+
+Neben diese erste Methode, die man die functionentheoretische nennen
+könnte, stellt sich eine zweite, invariantentheoretische. Dieselbe knüpft
+an die homogenen Substitutionen von 2,, z, und die zugehörigen, un-
+verändert bleibenden Formen an; sie bezieht sich also zuvörderst auf
+das Ikosaederproblem, und wir werden erst nachträglich die aus ihr
+erhaltenen Resultate in Resolventen der Ikosaedergleichung umsetzen.
+
+Wir haben in $ 1 des vorigen Kapitels für jede der dort be-
+sprochenen homogenen Substitutionsgruppen das volle System der zu-
+gehörigen, durchaus unveränderlichen Formen zusammengestellt. Bei
+den 120 Substitutionen der homogenen Ikosaedergruppe sind dies die
+Formen f, H, T selbst. Dagegen sind es bei den 24 Substitutionen
+der homogenen Tetraedergruppe die zugehörige Oktaederform t, der
+entsprechende Würfel W, und eine Form zwölften Grades, x, für
+welche wir aber jetzt f setzen können, welches eine lineare Com-
+bination von ?? und x ist. Die allgemeinste durchaus ungeändert
+
+*) Ich habe diese Methode in Bd. XII der Annalen, pag. 175, und in Bd. XIV
+daselbst pag. 141, 416 ff. (1877—78) wiederholt benutzt, um analog definirte
+Gleichungen aufzustellen. . ö

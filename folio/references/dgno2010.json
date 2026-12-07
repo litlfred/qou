@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dgno2010",
+  "type": "article-journal",
+  "title": "On braided fusion categories I",
+  "author": [
+    {
+      "family": "Drinfeld",
+      "given": "Vladimir"
+    },
+    {
+      "family": "Gelaki",
+      "given": "Shlomo"
+    },
+    {
+      "family": "Nikshych",
+      "given": "Dmitri"
+    },
+    {
+      "family": "Ostrik",
+      "given": "Victor"
+    }
+  ],
+  "container-title": "Selecta Mathematica (New Series)",
+  "volume": "16",
+  "issue": "1",
+  "page": "1-119",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00029-010-0017-z",
+  "URL": "https://doi.org/10.1007/s00029-010-0017-z",
+  "note": "arXiv:0906.0620. Müger centraliser, de-equivariantisation by a Tannakian subcategory. Bibliographic data verified 2026-12-07 on link.springer.com (issue #12647)."
+}

@@ -380,12 +380,13 @@ of `phiSq = Φ†Φ`. -/
 def higgsPotential {R : Type*} [CommRing R] (muSq lam phiSq : R) : R :=
   -muSq * phiSq + lam * phiSq ^ 2
 
-/-- **Completing the square on the Higgs potential (`μ² = λ_H v²`):**
-`V(Φ†Φ) = λ_H (Φ†Φ - v² / 2)² - λ_H v⁴ / 4`. -/
-theorem higgsPotential_complete_square {K : Type*} [Field K] [CharZero K]
-    (lam vSq phiSq : K) :
-    higgsPotential (lam * vSq) lam phiSq =
-      lam * (phiSq - vSq / 2) ^ 2 - lam * vSq ^ 2 / 4 := by
+/-- **Completing the square on the Higgs potential (`μ² = λ_H v²`), integer units:**
+`4 · V(Φ†Φ) = λ_H (2 Φ†Φ - v²)² - λ_H v⁴`, that is `V = λ_H (Φ†Φ - v²/2)² - λ_H v⁴/4`, over any
+commutative ring (no fractions, owner ruling 2026-12-07). -/
+theorem higgsPotential_complete_square {R : Type*} [CommRing R]
+    (lam vSq phiSq : R) :
+    4 * higgsPotential (lam * vSq) lam phiSq =
+      lam * (2 * phiSq - vSq) ^ 2 - lam * vSq ^ 2 := by
   unfold higgsPotential
   ring
 
@@ -410,32 +411,36 @@ theorem higgsPotential_unique_global_min_of_pos_quartic
     have hv2 : 0 < vSq ^ 2 := sq_pos_of_pos hv
     nlinarith
   · intro phiSq
-    rw [hv_min, higgsPotential_complete_square]
-    have hsq : 0 ≤ (phiSq - vSq / 2) ^ 2 := sq_nonneg _
-    nlinarith
+    rw [hv_min]
+    have h4 := higgsPotential_complete_square lam vSq phiSq
+    have hsq : 0 ≤ lam * (2 * phiSq - vSq) ^ 2 := mul_nonneg hlam.le (sq_nonneg _)
+    linarith
   · intro phiSq
-    rw [hv_min, higgsPotential_complete_square]
+    rw [hv_min]
+    have h4 := higgsPotential_complete_square lam vSq phiSq
     constructor
     · intro h
-      have hsq0 : lam * (phiSq - vSq / 2) ^ 2 = 0 := by linarith
+      have hsq0 : lam * (2 * phiSq - vSq) ^ 2 = 0 := by linarith
       rcases mul_eq_zero.mp hsq0 with h0 | h0
       · exact absurd h0 hlam.ne'
-      · have hd : phiSq - vSq / 2 = 0 := sq_eq_zero_iff.mp h0
+      · have hd : 2 * phiSq - vSq = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h0
         linarith
     · intro h
-      rw [h]; ring
+      rw [h]; unfold higgsPotential; ring
 
-/-- **Physical radial Higgs mass identity (`m_H² = 2 λ_H v²`):**
-Expanding `Φ†Φ = (v + H)² / 2` around the VEV `v` yields
-`V((v + H)² / 2) - V(v² / 2) = (1 / 2) (2 λ_H v²) H² + λ_H v H³ + (λ_H / 4) H⁴`,
-identifying the physical scalar mass-squared `m_H² = 2 λ_H v²` and proving `λ_H = m_H² / (2 v²)`. -/
-theorem higgs_radial_expansion_mass_sq {K : Type*} [Field K] [CharZero K]
-    (lam v H : K) :
-    higgsPotential (lam * v ^ 2) lam ((v + H) ^ 2 / 2) -
-        higgsPotential (lam * v ^ 2) lam (v ^ 2 / 2) =
-      (1 / 2 : K) * (2 * lam * v ^ 2) * H ^ 2 + lam * v * H ^ 3 + (lam / 4) * H ^ 4 := by
+/-- **Physical radial Higgs mass identity (`m_H² = 2 λ_H v²`), integer units:**
+Expanding `Φ†Φ = (v + H)² / 2` around the VEV `v`: whenever `2 φ₁ = (v + H)²` and `2 φ₀ = v²`,
+`4 · (V(φ₁) - V(φ₀)) = 2 (2 λ_H v²) H² + 4 λ_H v H³ + λ_H H⁴`, that is
+`V(φ₁) - V(φ₀) = (1/2)(2 λ_H v²) H² + λ_H v H³ + (λ_H/4) H⁴`, identifying the physical scalar
+mass-squared `m_H² = 2 λ_H v²`. Over any commutative ring (no fractions, owner ruling
+2026-12-07). -/
+theorem higgs_radial_expansion_mass_sq {R : Type*} [CommRing R]
+    (lam v H φ₁ φ₀ : R) (h₁ : 2 * φ₁ = (v + H) ^ 2) (h₀ : 2 * φ₀ = v ^ 2) :
+    4 * (higgsPotential (lam * v ^ 2) lam φ₁ - higgsPotential (lam * v ^ 2) lam φ₀) =
+      2 * (2 * lam * v ^ 2) * H ^ 2 + 4 * (lam * v * H ^ 3) + lam * H ^ 4 := by
   unfold higgsPotential
-  ring
+  linear_combination (-2 * lam * v ^ 2 + lam * (2 * φ₁ + (v + H) ^ 2)) * h₁
+    - (-2 * lam * v ^ 2 + lam * (2 * φ₀ + v ^ 2)) * h₀
 
 /-- **Converse vacuum instability (`λ_H < 0`):** If `λ_H < 0`, the potential is unbounded below on
 `Φ†Φ ≥ 0`. -/

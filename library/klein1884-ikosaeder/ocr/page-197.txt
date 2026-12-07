@@ -1,0 +1,51 @@
+188 II, 3. Theorie der Hauptgleichungen.
+
+Vertauschung 7 nach Formel (8) unterwerfen, und tragen dasselbe
+dann in die entsprechende Formel (7) ein. Die so entstehende Glei-
+chung kann keine Identität sein, weil die Erzeugende zweiter Art,
+die wir bei Aufstellung des A benutzten, bei 7’ nicht festbleibt. Sie
+muss aber eine richtige Gleichung werden, wenn wir den Relationen
+Zy=0, Zy?—=0 Rechnung tragen. Wir erhalten, indem wir ge-
+eignete Terme beiderseits vergleichen, für c, den Werth — 1. Daher
+ist unser normales A definitiv:
+
+Pı Ps
+a Im
+ganz in Uebereinstimmung mit dem Werthe, den wir für den Para-
+meter A im Schlussparagraphen des vorigen Kapitels (Formel (34)
+daselbst) angenommen hatten *).
+
+$ 3. Bestimmung des Parameters u.
+
+Der normale Parameter u, den wir für die Erzeugenden zweiter
+Art ins Auge fassten, sollte sich aus dem Parameter 4 durch eine
+ungerade Permutation der y ergeben. Wir genügen dieser Forderung,
+wenn wir, wiederum in Uebereinstimmung mit dem Schlussparagraphen
+des vorigen Kapitels (Formel (35) daselbst):
+
+Pa Pı
+(15) un Ön
+nehmen. In der That resultirt dieser Werth aus (14), wenn wir
+Yo, Yır Ya» Ys, Yu bez. durch %,, Y3, Yı, Yu, Y, ersetzen, also (Yı, Y3, Yı, 42)
+eyclisch vertauschen.
+
+Nun kann man aber, wie ersichtlich, die Formeln (15) aus (14)
+auch noch in anderer Weise ableiten, nämlich so, dass man in (14)
+das & überall durch &? ersetzt. Diese Umwandlung überträgt sich
+dann natürlich auf die Substitutionen 8, 7’ (7) und die aus ihnen ent-
+stehenden Ikosaedersubstitutionen. Die Substitutionen, welche u und A
+bei den geraden Vertauschungen der y erfahren, sind hiernach allerdings in
+ihrer Gesammtheit, aber keineswegs im Einzelnen identisch, vielmehr erhält
+man die einen aus den anderen, indem man & durchweg in &? verwandelt,
+— ein Satz, der in der Folge fundamental ist. Hiermit übereinstimmend
+
+*) Wollen wir in ähnlicher Weise für die Gleichungen dritten und vierten
+Grades, die wir soeben besprochen, die Wurzeln der Diedergleichung, resp.
+Oktaedergleichung aufstellen, so bekommen wir entsprechend:
+
+1 x, tax, -+e’z, resp.i— V2(@+ix, +2, +1°2,) _Btta tina)
+
+m tes, taz, Fa Ha HF) Veoh ten)”
+wo a? —=i* = 1, so dass also auch hier die Quotienten der Ausdrücke von Lagrange
+sich einstellen.
+

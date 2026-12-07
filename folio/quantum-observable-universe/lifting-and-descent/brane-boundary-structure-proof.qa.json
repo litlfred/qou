@@ -282,6 +282,36 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: the phrase 'realizing Descartes chirality' was removed; the physical left/right-handed claim inside the proof remains. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] library ref: `impl_brane_boundary_structure` and `boundary_active` are class fields, the four properties are opaque `Prop`s (self-assuming). Sibling (hashed, different file): the four properties are structure fields; no theorem asserts them. S↔P: (1) \"the kernel is zero generically\" for a *surjective* map between algebras of different size is false, and \"standard vector-bundle degeneracy bounds give real codimension ≥ 2\" is not an argument (a real degeneracy condition can have codimension 1); (3) τ̂_n = ℓ_n∘𝔡_{n+1} with r∘ℓ = id is an **idempotent**, not an involution (an idempotent involution is the identity); the sibling Lean itself has `tau_idem : τ∘τ = τ`, contradicting the md's \"involution\"; (4) left/right-handed fermions is a physical claim inside the proof"
+      },
+      {
+        "field_hash": {
+          "md": "93b55a51e91a",
+          "ts": "441258adbba1"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:25:46.000Z",
+        "reviewed_sha": "9e6ad16e75810d7dd5aa399a0dedfbf647744ab7",
+        "notes": "Fixed the invalid steps: (1) no longer claims the kernel of r_n is generically zero (it is the whole positive-degree complement) and states the codimension bound as conditional on an archimedean correspondence plus analyticity; (3) now says tau_n is idempotent, not an involution, and derives fixed part = image = descended subalgebra; the physical handedness claim is gone from (4). Warn: (1), (2), (4) and the monodromy identification in (3) remain conditional, as the proof states; Lean assumes all four via a field."
+      },
+      {
+        "field_hash": {
+          "md": "f28bcc5c3b18",
+          "ts": "f54a4ec72c3f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "Statement narrowed to the non-empty kernel (split surjection r_n), the codimension bound under the now-stated analyticity assumption, and idempotence of the descent projection with fixed part = image; each step follows. Exceptional object, monodromy and chirality moved to a conjecture and a remark."
       }
     ],
     "da-lean-narrative-divergence": [

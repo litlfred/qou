@@ -1,0 +1,46 @@
+236 II, 4. Das Problem der A.
+
+„bekannten“ Grössen des Formenproblems, sind solche Combinationen
+der hiermit genannten Formen, welche in den A, 4 symmetrisch sind.
+Wir betrachten jetzt überhaupt die Vertauschung der A, A’, d. h.
+die Ersetzung von A,, A, durch A,, A, und umgekehrt. Bleibt eine
+invariante Form bei Vertauschung von A, A’ ungeändert, so ist sie
+eine ganze Function von A, B, C, D; ändert sie dagegen bei Ver-
+tauschung ihr Vorzeichen, so ist sie das Produet einer solchen ganzen
+Function in YA (50). Hat eine invariante Form nur gleichen Grad
+in den A, A’, so kann sie immer in folgende Gestalt gesetzt: werden:
+51) FA As A,A)=G(A,B,0,D)+YA:H(A,B,C,D),
+wo die ganzen Functionen @, H durch folgende Gleichungen definirt sind:
+(52) | 2G= Fa, Rz, A) FA, Ar; A, Ay),
+2yA-H= FÜ, Ay hy, Ay) — Fk, Ay; Ay, Ay). —
+
+Der allgemeine Gang unserer Auflösungsmethode. wird nunmehr
+folgender sein. Wir haben zunächst die Ikosaedergleichung zu bilden:
+’ H® (A, 1,
+
+663) mern 2
+
+von, welcher A,:A, abhängt, dann aber die Invariante P (50) durch
+A, vn YA und die bekannten Grössen auszudrücken. Beides gelingt,
+wenn wir Formel (51), (52) in geschickter Weise verwenden. Wir
+betrachten sodann die Formeln (50) als lineare Gleichungen zur Be-
+stimmung von A,, Ay: die gesuchten Schlussformeln für die Ay, A,, A,
+ergeben sich, indem wir die gefundenen Werthe in (49) eintragen. Dabei
+erscheinen die A,, A,, A,, wie es sein muss, als geeignete lineare Com-
+binationen der linearen Invarianten YA und P.
+
+& 12. Zugehörige Formeln.
+
+Die Formeln, welche vermöge des allgemeinen soeben gegebenen
+Ansatzes benöthigt werden, sollen jetzt noch soweit- entwickelt werden,
+als zur Präcisirung des Gedankenganges wünschenswerth erscheint.
+Ich will dabei wieder (wie im vorigen Kapitel) die uns ursprünglich
+gegebenen Formen mit dem Index 1, die anderen, die aus ihnen durch
+Vertauschung der Variabelen A, A’ entstehen, mit dem Index 2
+bezeichnen. Höhere Indices mögen den Grad ganzer Functionen
+der jeweils beigesetzten Argumente unter der Voraussetzung an-
+geben, dass man diese Argumente als Functionen der A,, A,, A,
+betrachtet.
+
+Wir beginnen mit der Berechnung von Z (53), oder, wie wir
+jetzt sagen, von Z,. Offenbar haben wir der Reihe nach:

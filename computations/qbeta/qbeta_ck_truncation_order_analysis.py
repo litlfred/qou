@@ -236,7 +236,7 @@ def main() -> int:
     # c_3 empirical at two q₀ anchors (values from the deep-audit record)
     from qbeta.qbeta_utils import c3_muon_extracted
     c3_muon_pin = c3_muon_extracted()   # muon-anchored q₀
-    c3_mp_pin   = mpf("-2.0693")   # m_p-anchored q₀ (current canonical)
+    c3_mp_pin   = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(60)   # m_p-anchored q₀ (current canonical)
     c3_nominal  = mpf("-2")        # J_Hopf(q=1)
     swing_muon = float(abs((c3_muon_pin - c3_nominal) / c3_nominal) * 100)
     swing_mp   = float(abs((c3_mp_pin - c3_nominal) / c3_nominal) * 100)
