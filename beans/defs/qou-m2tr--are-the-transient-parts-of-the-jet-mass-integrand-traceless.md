@@ -12,3 +12,7 @@ After qou-3d49 (PR #11621, Carl's card 2026-12-04 23:31Z "Telescoping + named co
 
 ## 2026-12-07 — in review: draft PR #12881 (issue #12880), branch claude/project-thread-8p0ex6 (https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV)
 See docs/audits/2026-12-07-mtower-m2tr-transient-traces.md. Finite type proved (Lean DescendedLevelZeroFiniteType: conj ⇔ stationary tower). Regularised Peter–Weyl: unknot, unlink, Hopf pass under scheme S; knotted components (trefoil, figure-eight, nucleons) have Gaussian summands, so scheme S gives no value. Open: a false-theta regularisation (owner's call); lem:descent step 2 for noncommutative A.
+
+## 2026-12-07 part 2 (owner pick "Research false-theta sums"), commit f050bdab9 on #12881
+
+Lawrence–Zagier radial limit does not apply (symmetric two-sided sum). Perturbative zeta scheme Z gives 0 for trefoil and figure-eight at every order up to h^8 (even polynomials in N divisible by N², trivial zeros) and for the trefoil level-1 cable at h^0, h^2. Dichotomy: finite tower ⇒ conj iff stationary; regularised Peter–Weyl ⇒ conj holds vacuously (all traces 0). Open: a third kind of tower (infinite, base trace ≠ 0); the MMR expansion still needs ingesting.
