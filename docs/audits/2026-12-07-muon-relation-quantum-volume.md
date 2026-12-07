@@ -96,10 +96,13 @@ q − q⁻¹ rather than ħ_q = 1 − q⁻¹. Not tested; it would need its own 
 
 Owner, verbatim: *"how can we use to close gaps?"*
 
-1. **The 211 ppb muon gap is not a volume gap.** By `two_pin_elimination_div`, with one carrier
-   in both relations m_μ/m_e = (m_p/m_e + 12)/(2·F_Bor(q₀)), whatever the carrier is. So no
-   choice of volume, classical or quantum, can close the gap; only the 12 (or F_Bor) can. The
-   needed value is 11.99955, the target of the 2026-11-29 route 3.
+1. **The volume reaches the 211 ppb muon gap only through q₀.** By `two_pin_elimination_div`,
+   with one carrier in both relations m_μ/m_e = (m_p/m_e + 12)/(2·F_Bor(q₀)): the carrier leaves
+   the formula but still fixes q₀, so a relative change δ in the volume moves m_μ by 0.128·δ.
+   Closing the gap needs V(q₀) = Vol(4₁)·(1 − 1.6469 × 10⁻⁶) in both pins (≈ Vol·(1 − 1.74·ħ_q⁶)),
+   or the offset 11.99955224 in place of 12 (the target of the 2026-11-29 route 3). Every
+   quantum volume tested here is above Vol and about 100× too large, so none closes it.
+   (Corrected the same day: an earlier draft said the volume could not reach the gap at all.)
 2. **The Kashaev root-of-unity gap (K3/K4).** K3 says only the ħ-derivative of the log carries
    Vol/ħ²; K4a says the Kashaev family has no point at real q₀. The Jackson derivative and the
    energy readout below give that derivative reading at real q, in the ħ_q chart.
