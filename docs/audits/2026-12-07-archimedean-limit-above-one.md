@@ -44,3 +44,12 @@ The proof never evaluates Lean's `log 0` or `0⁻¹`: it uses only points with `
 4. Summing, `−(1 − q) log|D_n| → π²/3 − log²x/2 − Li₂(1/x)`.
 
 The input still missing in Lean is the offset form of `archimedeanLimit_shifted_one`: `(1 − q)·Σ_j −log(1 − q^(j+θ)) → π²/6`, uniformly for `θ ∈ [η, 1]`, together with its truncated version.
+
+## Proof progress (2026-12-07)
+
+| brick | statement | status |
+|---|---|---|
+| B1 | `archimedeanLimit_band`: `(1 − q) log Φ_n(x; q) → π²/6` uniformly for `q² ≤ x ≤ q` (the offset products `∏(1 − q^(k+1+θ))`, `θ ∈ [0, 1]`) | **proved**, sorry-free, `ArchimedeanLimitBand.lean` |
+| B2 | first factor: `(1 − q)·|log(1 − q^θ)| → 0` for `θ` bounded away from `0` (this is where `η` enters) | open |
+| B3 | truncated half: `(1 − q)·Σ_{j<J} −log(1 − q^(j+θ)) → π²/6 − Li₂(1/x)` when `q^J ≈ 1/x` | open |
+| B4 | assembly: split at the resonance index, add the linear terms (`→ log²x/2`), and combine B1–B3 into an instance of `OffResonanceArchimedeanLimit x η` | open |
