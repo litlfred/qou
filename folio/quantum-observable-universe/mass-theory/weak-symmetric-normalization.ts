@@ -32,6 +32,11 @@ export default conjecture({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-12-07",
+      body: "**Superseded (bean `qou-z4ti`).** By this block's own 2026-11-21 status note, the bar-self-dual cell trace $\\mathrm{tr}_{\\rm pure}$ supersedes this conjecture. The statement is kept as written, pending a restatement decision by the owner.",
+    },
     { kind: "status", date: "2026-11-21", body: "Demoted from `conj:weak-symmetric-normalization` (owner, #8526, 2026-11-21; bean qou-tm3c). The identity $(q^4+q^6+q^8)/3 = q^4(1+q^2+q^4)/3$ is unconditional algebra. Its reading as the electroweak symmetric-channel weight is not derived (the block says so), and an earlier note already called the block demoted and open." },
     {
       kind: "deprecated",

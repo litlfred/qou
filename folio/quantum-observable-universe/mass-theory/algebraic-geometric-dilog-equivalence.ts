@@ -31,6 +31,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-12-07",
+      body: "**Superseded in part (bean `qou-z4ti`).** The equivalence is stated through the scalar density $\\rho_q = 1/\\hbar_q^2$, which the operator-valued mass endomorphism tower supersedes (see the banner in the prose). The statement is kept as written, pending a restatement decision by the owner.",
+    },
+    {
       kind: "note",
       date: "2026-11-21",
       body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner: fix issues): Three in-body citations of the later conjecture were replaced by a reference to the new opening conditional banner (the block already states it \"is stated conditionally on its open inputs\", one of which this conjecture supplies). Verbatim: note on n, \"the carrier of the bijection\\n([shared-denominator cusp holonomy](#conj:shared-denominator-cusp-holonomy),\\ntable row 4)\"; dictionary, \"The bijection between the rows is the content of\\n([shared-denominator cusp holonomy](#conj:shared-denominator-cusp-holonomy)).\"; conjectural standing, \"the matched-cusp volume identification supplied by\\n([shared-denominator cusp holonomy](#conj:shared-denominator-cusp-holonomy)).\". The banner title previously read \"**Conjecture (Algebraic-geometric dilogarithm equivalence).**\".",

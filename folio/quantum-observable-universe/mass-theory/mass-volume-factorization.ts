@@ -34,6 +34,11 @@ export default conjecture({
   },
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-12-07",
+      body: "**Superseded (bean `qou-z4ti`).** This block is built on the scalar density $\\rho_q = 1/\\hbar_q^2$, which the mass endomorphism tower supersedes (see the banner and the 2026-11-28 deprecated note). The statement is kept as written, pending a restatement decision by the owner.",
+    },
+    {
       kind: "deprecated",
       date: "2026-11-28",
       body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict FALSE. For the electron Vol(Hopf) = 0 would give m_e = 0, but def:mass-identity gives m_e = [4]/q^3 != 0; per-isotope fit with two Lean axioms and a trivial instance using CODATA m_e; md already says superseded. Kept for the record; not to be reworked on its old basis.",
