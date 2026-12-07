@@ -12,6 +12,10 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
 # QOU.MassTheory.MuonQuantumVolume — what a quantum volume can change in the muon row
@@ -162,5 +166,37 @@ theorem qPochhammer_succ {K : Type*} [CommRing K] (x p : K) (N : ℕ) :
   congr 1
   refine prod_congr rfl fun k _ => ?_
   ring
+
+/-! ## The energy readout
+
+`E(ħ) = −ħ²·∂_ħ(Q(ħ)/ħ) = Q(ħ) − ħ·Q'(ħ)` (`energyReadout_eq`). It removes the linear term of
+`Q` exactly (`energyReadout_quadratic`): for `Q = V + c₁ħ + c₂ħ²` it is `V − c₂ħ²`. So a
+first-order quantum correction to the volume never reaches the energy reading. -/
+
+/-- The energy readout `Q(ħ) − ħ·Q'(ħ)`. -/
+noncomputable def energyReadout (Q : ℝ → ℝ) (h : ℝ) : ℝ := Q h - h * deriv Q h
+
+/-- `Q − ħ·Q' = −ħ²·(Q/ħ)'` at `ħ ≠ 0`, for `Q` differentiable at `ħ`. -/
+theorem energyReadout_eq {Q : ℝ → ℝ} {h : ℝ} (hQ : DifferentiableAt ℝ Q h) (hh : h ≠ 0) :
+    energyReadout Q h = -h ^ 2 * deriv (fun t => Q t / t) h := by
+  have hd : HasDerivAt (fun t => Q t / t) ((deriv Q h * h - Q h * 1) / h ^ 2) h :=
+    HasDerivAt.div hQ.hasDerivAt (hasDerivAt_id' h) hh
+  rw [HasDerivAt.deriv hd, energyReadout]
+  field_simp
+  ring
+
+/-- On a quadratic `Q = V + c₁ħ + c₂ħ²`, the energy readout is `V − c₂ħ²`: the linear term
+cancels exactly. -/
+theorem energyReadout_quadratic (V c₁ c₂ h : ℝ) :
+    energyReadout (fun t => V + c₁ * t + c₂ * t ^ 2) h = V - c₂ * h ^ 2 := by
+  have hd : deriv (fun t => V + c₁ * t + c₂ * t ^ 2) h = c₁ + c₂ * (2 * h) := by
+    have h1 : HasDerivAt (fun t => V + c₁ * t) (c₁ * 1) h :=
+      HasDerivAt.const_add V (HasDerivAt.const_mul c₁ (hasDerivAt_id' h))
+    have h2 : HasDerivAt (fun t => c₂ * t ^ 2) (c₂ * ((2 : ℕ) * h ^ (2 - 1))) h :=
+      HasDerivAt.const_mul c₂ (hasDerivAt_pow 2 h)
+    have h3 : HasDerivAt (fun t => V + c₁ * t + c₂ * t ^ 2) (c₁ * 1 + c₂ * ((2 : ℕ) * h ^ (2 - 1))) h :=
+      HasDerivAt.add h1 h2
+    rw [HasDerivAt.deriv h3]; push_cast; ring
+  simp only [energyReadout, hd]; ring
 
 end QOU.MassTheory.MuonQuantumVolume

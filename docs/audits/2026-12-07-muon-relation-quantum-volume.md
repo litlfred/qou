@@ -92,6 +92,38 @@ Balanced q-numbers are the Q_S chart, not the Jackson Q_J chart, so if the Dirac
 the source, it points to Q_S (the closer variant, +0.0034 % two-pin) and to the chart
 q − q⁻¹ rather than ħ_q = 1 − q⁻¹. Not tested; it would need its own preregistration.
 
+## Using the result on the open gaps (owner question, 19:08Z)
+
+Owner, verbatim: *"how can we use to close gaps?"*
+
+1. **The 211 ppb muon gap is not a volume gap.** By `two_pin_elimination_div`, with one carrier
+   in both relations m_μ/m_e = (m_p/m_e + 12)/(2·F_Bor(q₀)), whatever the carrier is. So no
+   choice of volume, classical or quantum, can close the gap; only the 12 (or F_Bor) can. The
+   needed value is 11.99955, the target of the 2026-11-29 route 3.
+2. **The Kashaev root-of-unity gap (K3/K4).** K3 says only the ħ-derivative of the log carries
+   Vol/ħ²; K4a says the Kashaev family has no point at real q₀. The Jackson derivative and the
+   energy readout below give that derivative reading at real q, in the ħ_q chart.
+3. **The mixed-chart objection.** The energy readout is a q-consistent object closer to
+   Vol(4₁) than Q_J.
+
+### Energy readout (preregistered: `PREREGISTRATION-energy.md`; output `probe-energy.out.txt`)
+
+E(q) = −ħ_q²·∂_{ħ_q}(Q_J/ħ_q) = Q_J − ħ_q·∂_{ħ_q}Q_J. Lean: `energyReadout_eq` (the two forms
+agree) and `energyReadout_quadratic` (on V + c₁ħ + c₂ħ² it gives V − c₂ħ², so the linear term
+cancels exactly). From 1/[n]_p = (1/n)(1 + (n − 1)ħ/2 + (n² − 1)ħ²/12 + …),
+c₂ = (√3/2 − Cl₂(π/3))/6, so E = Vol + 0.024819·ħ_q² + O(ħ³).
+
+| | predicted | result |
+|---|---|---|
+| (E − Vol)/ħ_q² at q = 1.01, 1.001 | → 0.024819 | 0.025065, 0.024844 |
+| E(q₀)/Vol − 1 | ≈ +1.2 × 10⁻⁴ | +1.319 × 10⁻⁴ |
+| m_μ, muon-only | ≈ +0.012 % | +0.0132 % (626× today) |
+| m_μ, two-pin | ≈ +0.0016 % | +0.0017 % (81× today) |
+
+All predictions hold; B2 fails. E is the closest quantum volume tested (Q_J 881×, Q_S 159×,
+E 81× in the two-pin reading). A quick look at E(q₀) was run before the preregistration and
+is disclosed there.
+
 ## Evaluator note
 
 A first confirmatory run used `mpmath.nsum`; it returned wrong values for these slowly
