@@ -9,7 +9,7 @@ tags:
     - 8f-gen
     - 8f-open
 created_at: 2026-08-01T22:05:54Z
-updated_at: 2026-12-07T13:34:32Z
+updated_at: 2026-12-07T13:37:15Z
 parent: qou-8lxd
 ---
 
@@ -231,3 +231,6 @@ Lepton words are now e = Hopf = T(2,2), mu = T(2,4), tau = T(2,6) class (Carl ta
 
 ## 2026-12-07 — claimed (thread "Derive the Standard Model scope", qou-0uga sibling)
 Target: the one remaining premise of G4 (gap map 2026-12-04): the embedding keeps each link component null-homologous on Σ₄. Prove, refute, or reduce further. Literature first.
+
+## 2026-12-07 — checked: the linking number does not justify the null-homology premise
+Draft PR #12872, docs/audits/2026-12-07-generations-null-homology-premise.md. Linking numbers in Σ×I exist without null-homology (Boden–Chrisman–Karimi arXiv:2107.00426) and are symmetric in configuration (A) since [c₂] = −[c₁]. Premise ⇔ each component bounds its own Seifert surface in Σ₄×I (Boden–Karimi arXiv:2111.07409): restatement, not derivation. Bridge stays open.
