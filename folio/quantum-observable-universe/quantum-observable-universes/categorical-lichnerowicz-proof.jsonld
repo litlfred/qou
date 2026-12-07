@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-lichnerowicz"
   ],
+  "cites": [
+    "references/lichnerowicz1963"
+  ],
   "text": "categorical-lichnerowicz-proof.md",
   "provenance": "authored"
 }
