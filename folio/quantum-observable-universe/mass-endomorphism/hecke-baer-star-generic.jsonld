@@ -13,6 +13,9 @@
   "label": "prop:hecke-baer-star-generic",
   "kind": "proposition",
   "title": "Iwahori--Hecke algebra $H_n(q)$ is a Baer-*-ring at generic $q$",
+  "cites": [
+    "references/dipper-james1987"
+  ],
   "tags": [
     "baer-star",
     "hecke-algebra",

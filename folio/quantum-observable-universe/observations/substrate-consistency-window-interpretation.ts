@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:aether-consistency-window",
+  interprets: "rem:aether-consistency-window",
   label: "rem:aether-consistency-window-interpretation",
   renamedFrom: ["rem:substrate-consistency-window-interpretation"],
   title: "Falsifiability of the aether consistency window",
@@ -11,5 +11,5 @@ export default remark({
     "consistency",
     "interpretation",
   ],
-  uses: ["prop:aether-consistency-window"],
+  uses: ["rem:aether-consistency-window"],
 });

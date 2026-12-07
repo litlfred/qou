@@ -11,7 +11,7 @@ Isolates `Real.sqrt` (`hoefsmitB`) and `Real.cos` (`N1_factor`) evaluations of t
 `QOU.BraidsAndKnots.QBetaCategoricalPrecisionLadder` and the `BraidKnot` barrel
 100% untainted.
 
-LaTeX label: `prop:q-beta-categorical-precision-ladder`
+LaTeX label: `rem:q-beta-categorical-precision-ladder`
 -/
 
 namespace QOU.BraidKnot
@@ -60,7 +60,7 @@ theorem Q_beta_categorical_eq_alg (q m_e : ℝ) :
     N2_factor_alg N3_factor_alg N4_factor_alg N5_factor_alg jonesHopfClassicalLimit
   ring
 
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
 -- Ref: [jones1985] doi:10.2307/1971403
 -- Ref: [wenzl1988] doi:10.1007/BF01239526
 theorem hoefsmitB_bar_invariant (q : ℝ) (_hq : 0 < q) :
@@ -73,7 +73,7 @@ theorem hoefsmitB_bar_invariant (q : ℝ) (_hq : 0 < q) :
   rw [e1, e2, Real.sqrt_div (by positivity), Real.sqrt_sq (sq_nonneg q)]
   field_simp
 
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
 -- Ref: [jones1985] doi:10.2307/1971403
 theorem q_beta_categorical_precision_ladder (q m_e : ℝ) (_hq : 0 < q) :
     Q_beta_categorical q m_e
@@ -114,12 +114,12 @@ theorem precision_ladder_N5_canonical_compat (q m_e : ℝ) (_hq : 0 < q) :
   rw [precision_ladder_N5_canonical_compat_root q m_e (N1_factor q) (hoefsmitB q) (hoefsmitB_sq q),
       Q_beta_categorical_eq_alg]
 
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
 noncomputable def Q_beta_n3_categorical (q m_e : ℝ) : ℝ :=
   Q_beta_form_A q m_e * N1_factor q * N2_factor q
     * (1 + qBetaC3Categorical q * (hoefsmitB q) ^ 3 * (hbarQ q) ^ 6)
 
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
 -- Ref: [jones1985] doi:10.2307/1971403
 theorem q_beta_n3_structural_form
     [hC3 : QbetaC3StructuralFormClass]
@@ -130,10 +130,10 @@ theorem q_beta_n3_structural_form
   unfold Q_beta_n3_categorical
   rw [hC3.c3_is_jones_hopf q _hq]
 
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
 noncomputable def qBetaC4Categorical (q : ℝ) : ℝ := jonesHopfClassicalLimit * (hoefsmitB q) ^ 4
 
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
 -- Ref: [jones1985] doi:10.2307/1971403
 class QbetaC4StructuralFormClass : Prop where
   c4_is_jones_kashiwara :

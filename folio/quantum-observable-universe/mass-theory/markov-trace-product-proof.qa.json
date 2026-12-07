@@ -1155,7 +1155,7 @@
           "in_degree": 0,
           "cone_size": 38,
           "depth": 16,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1560,6 +1560,23 @@
         "severity": "major",
         "evidence": "'(Earlier versions had these two values swapped; fixed.)' narrates the document's own revision history inside scholarly prose rather than stating mathematics — a status leak of the same family as one-voice Category H.",
         "notes": "Proposed (structural, touches the .ts): migrate to authorNotes: [{kind: 'note', body: 'Earlier versions had the vertex-product and corrected-Markov values swapped; corrected.'}] and delete the parenthetical from the .md. Not applied here because it moves content between siblings."
+      },
+      {
+        "field_hash": {
+          "md": "10d1aff0a1b4",
+          "ts": "560024c92bfa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:24:50.000Z",
+        "reviewed_sha": "6b1c26e311dfaed964d5cbb95b3db1ccf4dfaa9b",
+        "evidence": "The revision-history parenthetical ('Earlier versions had these two values swapped; fixed.') is gone; the proof states the induction and the scope with worked examples only."
       }
     ],
     "trap-thesis-restatement": [

@@ -14,8 +14,11 @@
   "kind": "proposition",
   "title": "Block-multiplicativity of per-generator $\\hat{V}$ on the disjoint Hecke product",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-atomic-mass-gb-nf",
+    "papers/quantum-observable-universe/blocks/def-atomic-mass-gb-nf",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-block-multiplicativity-v-free"
   ],
   "tags": [
     "wedderburn",

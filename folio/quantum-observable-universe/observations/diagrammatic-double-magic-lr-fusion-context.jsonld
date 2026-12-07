@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "LR-fusion rigidity: setup, mechanism, examples, and predictions",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-neutrality-saturated-shells"
+    "papers/quantum-observable-universe/blocks/conj-categorical-neutrality-saturated-shells"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion",
   "tags": [

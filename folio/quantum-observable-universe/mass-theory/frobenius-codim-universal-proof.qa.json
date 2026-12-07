@@ -1462,7 +1462,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 111,
           "edge_span_mean": 111,
           "worst_target": ""
@@ -1719,6 +1719,40 @@
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "severity": "major",
         "evidence": "3 negation-contrast construction(s): \", not ad-hoc.\"; \", not a choice.\" — state the positive claim directly"
+      },
+      {
+        "field_hash": {
+          "md": "2533d9aecebd",
+          "ts": "0bb92978fae0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:24:37.000Z",
+        "reviewed_sha": "e7d5737c387ba7558a959bfc67c3e76248471bac",
+        "evidence": "The assert-by-denial cluster ('forced by the structure, not ad-hoc', 'not a choice', 'no arbitrary choices') is gone; the one remaining 'not' sentence states a mathematical fact (the coefficients are not determined by the trace) and is justified."
+      },
+      {
+        "field_hash": {
+          "md": "2533d9aecebd",
+          "ts": "1f83ebbf1e3d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:46:51.000Z",
+        "reviewed_sha": "2f4b88be8b2ac6cd3535ca191d5c6353c142746d",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "trap-rhetorical-pivot": [
@@ -1790,6 +1824,40 @@
         "reviewed_at": "2026-08-15T10:31:00.663Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "dash density acceptable (11 in 977 words)"
+      },
+      {
+        "field_hash": {
+          "md": "2533d9aecebd",
+          "ts": "0bb92978fae0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:24:37.000Z",
+        "reviewed_sha": "e7d5737c387ba7558a959bfc67c3e76248471bac",
+        "evidence": "All spaced em-dashes removed (11 -> 0), replaced by commas, colons or full stops."
+      },
+      {
+        "field_hash": {
+          "md": "2533d9aecebd",
+          "ts": "1f83ebbf1e3d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:46:51.000Z",
+        "reviewed_sha": "2f4b88be8b2ac6cd3535ca191d5c6353c142746d",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "trap-triples": [
@@ -1896,6 +1964,40 @@
         "reviewed_at": "2026-08-15T10:31:00.663Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no meta-commentary on the block's own rhetoric"
+      },
+      {
+        "field_hash": {
+          "md": "2533d9aecebd",
+          "ts": "0bb92978fae0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:24:37.000Z",
+        "reviewed_sha": "e7d5737c387ba7558a959bfc67c3e76248471bac",
+        "evidence": "'Critically' gone; bolded 'independent of the specific vortex' and 'feature/limitation' framing replaced by a plain statement and 'two consequences'."
+      },
+      {
+        "field_hash": {
+          "md": "2533d9aecebd",
+          "ts": "1f83ebbf1e3d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:46:51.000Z",
+        "reviewed_sha": "2f4b88be8b2ac6cd3535ca191d5c6353c142746d",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "trap-thesis-restatement": [
@@ -1932,6 +2034,40 @@
         "reviewed_at": "2026-08-15T10:31:00.663Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no thesis restatement"
+      },
+      {
+        "field_hash": {
+          "md": "2533d9aecebd",
+          "ts": "0bb92978fae0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:24:37.000Z",
+        "reviewed_sha": "e7d5737c387ba7558a959bfc67c3e76248471bac",
+        "evidence": "The subsection-final restatement ('purely categorical, no arbitrary choices') is gone; an opening sentence now states the idea once."
+      },
+      {
+        "field_hash": {
+          "md": "2533d9aecebd",
+          "ts": "1f83ebbf1e3d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:46:51.000Z",
+        "reviewed_sha": "2f4b88be8b2ac6cd3535ca191d5c6353c142746d",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "trap-performed-warmth": [
@@ -2002,6 +2138,40 @@
         "reviewed_at": "2026-08-15T10:31:00.663Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "superlative density acceptable (0)"
+      },
+      {
+        "field_hash": {
+          "md": "2533d9aecebd",
+          "ts": "0bb92978fae0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:24:38.000Z",
+        "reviewed_sha": "e7d5737c387ba7558a959bfc67c3e76248471bac",
+        "evidence": "'the source of all q-deformation structure in the paper' and 'categorical shadow' removed; the sentence now ends on the two Hecke eigenvalues."
+      },
+      {
+        "field_hash": {
+          "md": "2533d9aecebd",
+          "ts": "1f83ebbf1e3d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:46:51.000Z",
+        "reviewed_sha": "2f4b88be8b2ac6cd3535ca191d5c6353c142746d",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "trap-nonspeakable": [

@@ -1,4 +1,4 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
 /**
  * ⁴He compositional channel active set via operator-selection LP.
@@ -67,8 +67,8 @@ import { proposition } from "../../schema/builders";
  * Audit:
  *   docs/audits/2026-05-15-three-pr-integration.md §F1 ⁴He
  */
-export default proposition({
-  label: "prop:he4-channel-active-set",
+export default remark({
+  label: "rem:he4-channel-active-set",
   title:
     "$^4\\mathrm{He}$ operator-selection LP: primal $\\mathrm{T} \\oplus p$, active set $\\{\\mathrm{D} \\oplus \\mathrm{D},\\,{}^3\\mathrm{He} \\oplus n\\}$",
   uses: [
@@ -94,6 +94,7 @@ export default proposition({
     "verified-empirically",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Reclassified from a proposition to a remark: its only support is a fit or a comparison with measured data, so it is not proved (owner card 2026-12-07, thread \"Write mass-theory narrative proofs\")." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): We load the empirical anchors from [`magic-shell-empirical-instantiation.witness.json`](computations/magic-shell-empirical-instantiation.witness.json).\n\n**(Conditional on [`he4-sdp-compositional-canonical evaluation.witness.json`](computations/he4-sdp-compositional-canonical evaluation.witness.json).)**\n\n We make this connection explicit in `rem:he4-magic-shell-fingerprint`." },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
     {

@@ -9,7 +9,7 @@ export default conjecture({
   title:
     "Conjectural canonical form of the pair-gen piece $\\rho_K^{\\text{pair-gen}}$ in the graded $\\rho_K$ expansion: there exists a closed-form Wedderburn-coupled functional form $f_2(q, \\hat V_i, \\hat V_j)$ such that $\\rho_K^{\\text{pair-gen}} = \\sum_{i<j} f_2(q, \\hat V_i^{\\text{full}}, \\hat V_j^{\\text{full}})$ recovering the six-term theorem's Kashaev limit at sub-percent accuracy.",
   uses: [
-    "prop:rho-k-graded-expansion",
+    "rem:rho-k-graded-expansion",
   ],
   authorNotes: [
     {
@@ -37,7 +37,7 @@ export default conjecture({
       date: "2026-05-25",
       body:
         "**Open conjecture (PR #1127).** Promotes the 'pair-gen piece (open)' " +
-        "section of [`prop:rho-k-graded-expansion`](rho-k-graded-expansion.md) " +
+        "section of [`rem:rho-k-graded-expansion`](rho-k-graded-expansion.md) " +
         "to an explicit conjecture block per AGENTS.md §3b conjectural-propagation " +
         "discipline. Per the existing audit: " +
         "(a) the naive log-additive form $\\alpha z^2 \\sum \\ln|\\hat V_i \\hat V_j|$ " +
@@ -52,7 +52,7 @@ export default conjecture({
       kind: "refined-framing",
       date: "2026-05-25",
       body:
-        "**Wedderburn-coupling structure** (per `prop:rho-k-graded-expansion` §pair-gen): " +
+        "**Wedderburn-coupling structure** (per `rem:rho-k-graded-expansion` §pair-gen): " +
         "the pair-gen factor `|V_i V_j|_Wedderburn` decomposes as " +
         "`w_sym λ_i^sym λ_j^sym + w_std [z(M_iM_j)_{12} + (M_iM_j)_{22}] + w_alt λ_i^alt λ_j^alt`, " +
         "with $M_i$ the per-generator 2×2 standard-rep transfer matrix. " +

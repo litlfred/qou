@@ -1,3 +1,5 @@
+import QOU.Transcendental.MassTheory.BalancedKernelConfluence.BalancedKernelTendstoSchwinger
+
 /-
 # Balanced q-Borel kernel confluence — the conditional weak-convergence
 # theorem (the named analytic gap of the merged conjecture campaign)
@@ -74,67 +76,17 @@ legs: Fréchet–Shohat (Trans. AMS 33, 1931), Simon (Adv. Math. 137,
 --      docs/audits/2026-07-25-qborel-confluence-pos-attack.md §4;
 --      docs/audits/2026-07-25-kernel-convergence-mathlib-gap.md;
 --      [divizio-zhang2009] q-summation and confluence.
--/
 
-import QOU.Transcendental.FrechetShohat
-import QOU.Transcendental.MassTheory.BorelProperTimeMomentAnalytic
+The earlier steps of this file are a chain of modules under `BalancedKernelConfluence/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 bindingKernel_measure_eq_schwinger
+-/
 
 namespace QOU.Archimedean.BalancedKernelConfluence
 
 open MeasureTheory Filter Topology
 open QOU.MathlibExt.FrechetShohat
-
-/-- **Carleman's condition holds for `{k!}`** — the general predicate of
-the moment-problem infrastructure, discharged by the merged Attack-A
-divergence proof (`BorelProperTimeMoment.carleman_divergence`). Nothing
-is re-derived: the instantiation is definitional. -/
-theorem carlemanCondition_factorial :
-    CarlemanCondition fun k => (k.factorial : ℝ) :=
-  QOU.Archimedean.BorelProperTimeMoment.carleman_divergence
-
-/-- **Factorial-moment determinacy, conditional on classical Carleman.**
-The Stieltjes moment problem for `{k!}` is determinate. The ONLY
-unformalized input is the classical Carleman–Stieltjes theorem (the
-`[CarlemanDeterminacyStieltjes]` hypothesis class, a Mathlib gap); its
-divergence hypothesis is Lean-proved. -/
-theorem stieltjesDeterminate_factorial [CarlemanDeterminacyStieltjes] :
-    StieltjesDeterminate fun k => (k.factorial : ℝ) :=
-  CarlemanDeterminacyStieltjes.determinate _
-    (fun k => by exact_mod_cast k.factorial_pos)
-    carlemanCondition_factorial
-
-/-- **The determinacy pin (Attack A forcing, type-carried).** Any
-probability measure on `ℝ` supported on `[0,∞)` whose moments are the
-keystone-forced factorials IS the unit Schwinger measure — conditional
-only on the classical Carleman theorem. -/
-theorem eq_schwingerMeasure_of_factorial_moments [CarlemanDeterminacyStieltjes]
-    (μ : Measure ℝ) (hprob : IsProbabilityMeasure μ)
-    (hm : HasStieltjesMoments μ fun k => (k.factorial : ℝ)) :
-    μ = schwingerMeasure :=
-  stieltjesDeterminate_factorial μ schwingerMeasure hprob inferInstance hm
-    hasStieltjesMoments_schwinger
-
-/-- **The balanced-kernel weak-convergence theorem (MAIN, conditional).**
-Let `K n` be the balanced q-Borel kernels along any sequence
-`q_n → 1⁺` — probability measures on `[0,∞)` with all moments finite —
-and suppose the `k`-th moments converge to `k!` (the audit-§2 balanced
-moment confluence, exact at every order in the merged probe, here an
-explicit hypothesis pending its own Lean tranche). Then, conditional on
-the two classical Mathlib-gap theorems (Fréchet–Shohat + Carleman
-determinacy), the kernels converge WEAKLY to the unit Schwinger measure
-`e^{−s}·ds`. Positivity of the limit — the archimedean (POS) — is free:
-the limit object is a `ProbabilityMeasure`. -/
-theorem balanced_kernel_tendsto_schwinger
-    [FrechetShohatStieltjes] [CarlemanDeterminacyStieltjes]
-    (K : ℕ → ProbabilityMeasure ℝ)
-    (hsupp : ∀ n, (K n : Measure ℝ) (Set.Iio 0) = 0)
-    (hint : ∀ n k, Integrable (fun s : ℝ => s ^ k) (K n : Measure ℝ))
-    (hmom : ∀ k : ℕ, Tendsto (fun n => ∫ s, s ^ k ∂(K n : Measure ℝ))
-      atTop (𝓝 (k.factorial : ℝ))) :
-    Tendsto K atTop (𝓝 schwingerProbabilityMeasure) :=
-  FrechetShohatStieltjes.tendsto_of_moments K schwingerProbabilityMeasure
-    (fun k => (k.factorial : ℝ)) hmom hsupp hint
-    hasStieltjesMoments_schwinger stieltjesDeterminate_factorial
 
 /-- **Bridge to the merged reduction class.** A binding kernel `Kb`
 satisfying the (open) hypotheses of
