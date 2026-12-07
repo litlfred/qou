@@ -45,6 +45,14 @@ The rule applies at all three stages:
 | Review | PR review of a changed block | [`content-block-review`](content-block-review.md), [`proof-narrative-lean-equivalence`](proof-narrative-lean-equivalence.md) |
 | Post-publication QA | the QA run on `main` after merge | [`proof-integration-watcher`](proof-integration-watcher.md), [`qou-qa-gates`](qou-qa-gates.md) |
 
+Illustrations are one more content type in the same authoring, review and
+adjudication cycle (owner, 2026-12-07): requirements first (`need`,
+`spec.mustShow`, `spec.claims`), a blind critical review by a reviewer panel and a
+cold reader, feedback rounds, and the author's choice among mock-ups on a card.
+The process is core `visual-development` (`visual-development.bpmn`); a figure's
+caption claims obey the trichotomy above (`proved`, `cited` or `conditional`). No
+parallel qou process.
+
 The checker is `scripts/result-completeness-ratchet.py`, with its skill
 `result-completeness`, in PR #13040 (a strict row of `scripts/lean-qa.py`; a
 conjecture names its beans in a `tracking: [...]` field or in its notes). It runs
