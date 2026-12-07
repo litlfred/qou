@@ -87,6 +87,7 @@ theorem tauP_eq_trace_proj (q : R) (M : Matrix (Fin 3) (Fin 3) R) (i : Fin 3) :
 theorem tauN_eq_trace_proj (q : R) (M : Matrix (Fin 3) (Fin 3) R) (i : Fin 3) :
     tauN q M i = trace (Kn q * (diagonal (Pi.single i 1) * M)) / qd2 q ^ 3 := by
   unfold tauN Kn
+  simp only [Ring.inverse_eq_inv']
   rw [Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, smul_eq_mul]
   congr 2
   fin_cases i <;> simp [Matrix.trace, Matrix.diagonal_mul, Pi.single_apply]
@@ -181,7 +182,7 @@ theorem conj_s2sq_V3B_diag_one (q : R) (hq : q ≠ 0) :
 
 /-- `A₁Inv` is a two-sided inverse of `A₁`. -/
 theorem A₁Inv_mul_A₁ (q : R) (hq : q ≠ 0) : A₁Inv q * A₁ q = 1 :=
-  Matrix.mul_eq_one_comm.mp (A₁_mul_A₁Inv q hq)
+  Matrix.mul_eq_one_comm.mp (A₁_mul_A₁Inv q hq.isUnit)
 
 /-- The class sum (the trace) IS invariant under the same conjugation. -/
 theorem trace_conj_s1sq_V3A (q : R) (hq : q ≠ 0) :
@@ -319,7 +320,7 @@ theorem sum_tauN_eq_epsN (q : R) (M : Matrix (Fin 3) (Fin 3) R) :
 theorem epsP_V3_eq_qsq_mul_epsN_V3 (q : R) (hq : q ≠ 0) :
     epsP q (borromeanV3A q) = q ^ 2 * epsN q (borromeanV3B q) := by
   simp only [epsP_eq, epsN_eq]
-  rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq]
+  rw [trace_borromeanV3A q hq.isUnit, trace_borromeanV3B q hq.isUnit]
   field_simp
 
 /-! ## 7. Flip `u ↔ d` = mirror + bar -/

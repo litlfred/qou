@@ -1,0 +1,48 @@
+66 I, 3. Die Fundamentalaufgaben,
+
+II. beim Dieder:
+für gerades n:
+n+2
+vn v 2
+(13a) F2— _—Z_S Y\ mo UN,
+zZ?
+n+2
+xrtl,z—_ nn:
+RRmn—- FZ—E=9 ,
+zZ?
+und für ungerades n:
+n+3
+xX.(Z— 1 xtilzon ?
+a EN, ne”,
+Z 2
+n+1
+xt.
+FR=— er 2) 3
+Z 2
+III. beim Tetraeder:
+_ _ ZZ n __ X: Zn
+1) Meg BR
+s_ __ X mi,
+Ri s1say—3.2°
+IV. beim Oktaeder:
+1) nu EN, mei. EN,
+DR. (Z- 1%
+Fr — 108. UN,
+V. beim Ikosaeder :
+0 X’ (zZ — 1% x (Z — 1%
+(16) Fi — 12%. "2 7 2» , F — — 1%. a 1) ,
+ZW u
+B=-— m. ZEN. v
+w
+
+$ 3. Plan der folgenden Untersuchungen.
+
+Es gilt jetzt, die nunmehr gewonnenen Fundamentalaufgaben in
+doppelter Hinsicht zu diseutiren, nämlich in functionentheoretischem
+und algebraischem Sinne. Indem wir die Untersuchungen letzterer Art
+bis zum folgenden Kapitel verschieben, wenden wir uns sofort den
+functionentheoretischen Betrachtungen zu.
+
+Es ist 2, die Unbekannte der einzelnen Gleichung, Funetion von Z
+allein, während die z,, 2, des entsprechenden Formenproblems ausser-
+dem von X abhängen. Nun ist aber die Art dieser Abhängigkeit nach

@@ -1,0 +1,53 @@
+I, 2. Einführung von x + iy. 37
+
+Was die allgemeinen Regeln angeht, deren wir uns bei Aufstellung
+der Substitutionsgruppen bedienen werden, so werden wir natürlich
+jeweils dem Coordinatensysteme eine möglichst einfache Lage ertheilen
+und übrigens auf die Sätze recurriren, die wir in $ 12 und 13 des
+vorigen Kapitels betreffs der Erzeugung der einzelnen Rotationsgruppen
+aufgestellt haben.
+
+Bei den cyclischen Gruppen und den Diedergruppen ist die Sache
+noch so einfach, dass wir die Formeln ohne Weiteres hinschreiben
+können. Es scheint am bequemsten, die beiden bei diesen Gruppen in
+Betracht kommenden Pole mit den Punkten z=0 und = oo zu-
+sammenfallen zu lassen. Dann hat man für die Drehungen der cyclischen
+Gruppe:
+
+a=b=0, c=-sint, dent, a—
+’ 2 ’ 2 ’ N ’
+und also für die 2n homogenen Substitutionen der eyclischen Gruppe:
+ikre —ikn
+Ad) 2 =er 2, N =er 2. (k=0 1,:..-(@n N).
+
+Sollen wir jetzt zur Diedergruppe übergehen, so werden wir eine
+der Nebenaxen etwa so wählen, dass sie mit der &-Axe unseres
+räumlichen Coordinatensystems coincidirt (also die Kugelpunkte
+
+2=+1 und z=— 1 verbindet), Wir finden für die zugehörige
+Umklappung:
+(19) 4=tie, 3 =Tia,
+
+und also durch Verbindung mit (18) für die 4n homogenen Substitu-
+tionen der Diedergruppe:
+
+ihn ir
+
+‚ — ‚ n .
+Ze U "23
+
+” | ik FR (k 1,1. (no N).
+mir, mir m.
+
+zz .
+Dem doppelten Vorzeichen von (19) ist in diesen Formeln bereits
+Rechnung getragen, indem wir k nicht bloss von O bis (n — 1), son-
+dern von O bis (2% — 1) laufen lassen.
+
+Insbesondere haben wir, wie wir ausdrücklich angeben wollen, für
+
+die Vierergruppe die folgenden 8’ homogenen Substitutionen:
+(21) | N -— # "2 £ =(- 7 "25
+. a1=—(l, 3% “2.
+
+"(km 0,1, 2, 3).

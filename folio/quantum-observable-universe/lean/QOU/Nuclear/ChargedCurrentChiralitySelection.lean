@@ -325,7 +325,7 @@ private theorem trace_leftCartanP_V3_nf (q d₀ d₁ : F) (hq : q ≠ 0) :
       nfBorCs0 q * (q * d₀ + (q - q⁻¹) * d₁) +
       nfBorCs1 q * ((q - q⁻¹) * d₀ + q * d₁) +
       (nfBorCLplus q + nfBorCLminus q) * (q * (q - q⁻¹) * d₁) := by
-  rw [borromeanV3A_nf_expansion q hq]
+  rw [borromeanV3A_nf_expansion q hq.isUnit]
   simp [leftCartanP, A₁, A₂, mul_add, Matrix.trace_fin_three]
   ring
 
@@ -335,7 +335,7 @@ private theorem trace_leftCartanN_V3_nf (q d₀ d₁ : F) (hq : q ≠ 0) :
       nfBorCs0 q * ((q - q⁻¹) * d₁ + q * d₁) +
       nfBorCs1 q * (q * d₀ + (q - q⁻¹) * d₁) +
       (nfBorCLplus q + nfBorCLminus q) * (q * (q - q⁻¹) * d₁) := by
-  rw [borromeanV3B_nf_expansion q hq]
+  rw [borromeanV3B_nf_expansion q hq.isUnit]
   simp [leftCartanN, B₁, B₂, mul_add, Matrix.trace_fin_three]
   ring
 
@@ -351,6 +351,7 @@ theorem f2SignedBareNeg_eq (q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0)
     trace_leftCartanP_V3_nf q (bareNegD0 q) (bareNegD1 q) hq]
   unfold e0FullOverMe f2SignedBareNeg bareNegD0 bareNegD1
     nfBorC1 nfBorCs0 nfBorCs1 nfBorCLplus nfBorCLminus
+  simp only [Ring.inverse_eq_inv']
   simp only [qd2_eq]
   have hd : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
   have ht : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by field_simp; ring
@@ -382,6 +383,7 @@ theorem f2SignedPairStdNeg_eq (q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0)
     trace_leftCartanP_V3_nf q (pairStdNegD0 q) (pairStdNegD1 q) hq]
   unfold e0FullOverMe f2SignedPairStdNeg pairStdNegD0 pairStdNegD1
     nfBorC1 nfBorCs0 nfBorCs1 nfBorCLplus nfBorCLminus
+  simp only [Ring.inverse_eq_inv']
   simp only [qd2_eq]
   have hd : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
   have ht : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by field_simp; ring

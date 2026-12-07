@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wustholz1983",
+  "type": "article-journal",
+  "title": "Uber das Abelsche Analogon des Lindemannschen Satzes I",
+  "author": [
+    {
+      "family": "Wustholz",
+      "given": "G."
+    }
+  ],
+  "container-title": "Inventiones Mathematicae",
+  "volume": "72",
+  "issued": {
+    "date-parts": [
+      [
+        1983
+      ]
+    ]
+  },
+  "note": "ACCESS: light ingest; located in the owner-supplied Gottingen (SUB, PPN356556735_0072) scan of Inventiones Mathematicae vol. 72 (1983), 514 pages, image-only with no text layer. The library's terms bar redistribution, so the scan is NOT committed. Start page 363 from the volume index. Abelian analogue of the Lindemann-Weierstrass theorem. Volume number 72 and the 1983 year are from my reading of the volume; the scan's own index shows start pages only, so the end page is not recorded and the entry is UNVERIFIED against the publisher."
+}

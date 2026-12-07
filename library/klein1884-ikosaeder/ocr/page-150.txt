@@ -1,0 +1,51 @@
+II, 1. Historische Einleitung. 141
+
+bekannte Grösse betrachten] nur eine Wurzel x gemein, und dieses
+x kann also nach bekannten Methoden rational berechnet werden.
+
+Auch die Methode der Resolventenbildung ist schon vor langer
+Zeit zur Auflösung der Gleichungen fünften Grades in Anspruch ge-
+nommen worden. Bezeichnend in dieser Hinsicht ist das Jahr 1771,
+in welchem unabhängig von einander Zagrange, Malfatti und Vander-
+monde ihre nahe verwandten Untersuchungen veröffentlichten*). In-
+zwischen dienten die Resultate, welche dieselben erreichten, mehr
+dazu, die bestehenden Schwierigkeiten zu bezeichnen, als sie zu besei-
+tigen. Erst Herrn Kronecker ist es 1858 gelungen, eine Resolvente
+sechsten Grades der Gleichungen fünften Grades aufzustellen, mit der
+eine wirkliche Vereinfachung gegeben war**). Wir werden uns in
+unserem weiteren Berichte, was Resolventenbildung angeht, auf die
+Darlegung der Kronecker’schen Methode und der an sie anschliessen-
+den weiteren Untersuchungen zu beschränken haben.
+
+Die zweierlei Arbeitsrichtungen, welche wir solchergestalt ein-
+ander gegenüberstellten, betreffen für sich genommen rein algebraische
+Probleme. Indessen hat es die Entwickelung der Analysis so mit
+sich gebracht, dass beide auf das Innigste mit der weitergehenden
+Aufgabe: die Lösung der Gleichungen mit Hülfe geeigneter transcen-
+denter Functionen zu bewerkstelligen, verbunden erscheinen. Wir
+haben im letzten Kapitel des vorigen Abschnitts gezeigt***), dass
+eine solche Benutzung transcendenter Funetionen zuvörderst nur
+praktischen Werth besitzt und mit den theoretischen Untersuchungen
+der Gleiehungstheorie nicht untermischt werden soll. Trotzdem wer-
+den wir in unserem folgenden Berichte nicht unterlassen dürfen, der
+verschiedenen Methoden zu gedenken, vermöge deren man die Auf-
+lösung der Gleichungen fünften Grades speciell mit der Theorie der
+elliptischen Functionen in Verbindung gesetzt hat. Denn es sind, wie
+schon angedeutet, gerade diese Methoden gewesen, vermöge deren man zur
+schärferen Erfassung auch der rein algebraischen Probleme gekommen ist.
+
+*) Lagrange: Reflexions sur la resolution algebrique des equations, Me&moires
+de l’Acadsmie de Berlin für 1770—71, oder Oeuvres, t. III;
+
+Malfatti: De aeguationibus quadrato-cubieis disquisitio amalytica, Atti dell’
+Accademia dei Fisiocritiei di Siena, 1771 (sowie auch: Tentativo per la riso-
+luzione delle equazioni di quinto grado, ebenda, 1772);
+
+Vandermonde: Memoire sur la resolution des equations, M&moires de l’Aca-
+demie de Paris, 1771.
+
+**) Vergl. die späteren Citate. .
+
+»*#) Citate auf den vorigen Abschnitt werde ich im Folgenden so bezeichnen,
+dass ich der römischen Zahl I die Nummer des Kapitels als arabische Zahl folgen
+lasse; man vergleiche also im vorliegenden Falle 1, 5, $ 7, 9.

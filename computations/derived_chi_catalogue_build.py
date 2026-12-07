@@ -365,6 +365,56 @@ def derive_h3_knot(
 # ── Main ───────────────────────────────────────────────────────────
 
 
+
+REFRESH_MAX_N = 12
+
+
+def refresh_atom_cells(cat: DerivedChiCatalogue, put) -> int:
+    """Re-derive the Phase 3 atom cells present in `cat` on the canonical
+    production word; returns how many stored cells were NOT on it."""
+    import pyhecke_native as ph
+    from derived_chi_catalogue_sweep import (
+        PRODUCTION_ISOTOPES,
+        derive_cell,
+        production_braid_word_to_rust,
+    )
+
+    derivation_ref = (
+        "pyhecke_native.chi_lambdas_via_gp (Geck-Pfeiffer + Hecke characters, "
+        "one batched reduction) on atom_braid_word_3A from "
+        "computations/mass_at_3A_proper.py"
+    )
+    present = {c.atom for c in cat.cells}
+    n_stale = 0
+    for (label, Z, N, has_braid) in PRODUCTION_ISOTOPES:
+        if label not in present or not has_braid or Z + N < 2:
+            continue
+        n = 3 * (Z + N)
+        word, pretty = production_braid_word_to_rust(Z, N)
+        stale = sum(1 for c in cat.cells
+                    if c.atom == label and c.braid_word != pretty)
+        n_stale += stale
+        if n > REFRESH_MAX_N:
+            # ⁵Li (n = 15): one batched GP reduction on the canonical word had
+            # not finished after 10 min on a 4-core box (the GP cliff,
+            # qou-mtx9), against 6.9 s for ⁴He. Its cells stay as they are, on
+            # the old word, and the consumer's guard refuses them (#12735).
+            print(f"  atom {label}: n = {n} > {REFRESH_MAX_N}, NOT re-derived; "
+                  f"{stale} cell(s) off the canonical word stay refused", flush=True)
+            continue
+        parts = [tuple(p) for p in ph.partitions_of(n)]
+        t1 = time.monotonic()
+        laurents = ph.chi_lambdas_via_gp([list(p) for p in parts], n, word)
+        print(f"  atom {label}: {len(parts)} cells re-derived on the canonical "
+              f"word in {time.monotonic() - t1:.1f} s", flush=True)
+        for lam, lau in zip(parts, laurents):
+            pairs = sorted((int(d), str(c)) for (d, c) in lau)
+            put(derive_cell(label, f"atom-braid-{label}", lam, n, word, pretty,
+                            derivation_ref=derivation_ref,
+                            chi_pairs_precomputed=pairs))
+    return n_stale
+
+
 def main() -> int:
     t0 = time.monotonic()
     wb = WitnessBuilder(
@@ -462,6 +512,17 @@ def main() -> int:
         print(f"  {knot_name} (B_2, σ_1^{crossings}) → {atom}")
         print(f"    χ⁽²⁾  = {chi_2}    χ⁽¹,¹⁾ = {chi_11}")
 
+    # ── Phase 3 atom cells: re-derive on the CANONICAL word (issue #12735) ──
+    # The atom cells (D … 5Li) were merged in by an earlier sweep on the old
+    # grouped intra-nucleon word (σ₁⁷σ₂…), before the 2026-09-05 ordering
+    # ruling. The sweep now writes its own witness and `--merge-existing`
+    # skips keys already present, so nothing ever refreshed them, and the
+    # consumer's catalogue path disagreed with direct Rust on every
+    # non-trivial shape. Re-derive every atom already in the catalogue on
+    # `atom_braid_word_3A` (borromean) — exact integer Laurents, one batched
+    # Geck–Pfeiffer reduction per atom, all partitions (no bar shortcut).
+    stale_atom_cells = refresh_atom_cells(cat, put)
+
     print()
     print(f"  Catalogue: {cat.tier_counts()}  ({len(cat.cells)} cells)")
     print(f"  This run: {upsert_tally['added']} added, "
@@ -537,6 +598,7 @@ def main() -> int:
         computed=str(int(idempotent)),
         expected="1",
     )
+    wb.add_data("atom_cells_found_off_canonical_word", stale_atom_cells)
     wb.add_data(
         "schema_note",
         "chi_lambda_q_laurent stores χ^λ(β_K) as a list of (q_degree, "

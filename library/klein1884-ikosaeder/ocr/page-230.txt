@@ -1,0 +1,56 @@
+II, 4. Das Problem der A. 221
+
+2
+
+von ihnen rational abhingen: Genau dasselbe erreichen wir bei dem
+Probleme der A, wenn wir die Quotienten X, Y, Z in Betracht ziehen,
+die wir gerade in (17), (18) einführten. Diese X, Y, Z sind an sich
+als rationale Functionen der A, B, C, D definirt, aber wir können
+umgekehrt auch A, B, C, D durch die X, Y, Z rational ausdrücken.
+In der That, dividiren wir in (16) beide Glieder durch A, so kommt
+nach leichter Umsetzung vermöge (17), (18):
+
+x?
+2) A gomarrmrZz-nrzHraBrZae
+
+während
+(21) B=Y-4, 0(=Z-4%, D=X-4
+ist, was die gewünschten Formeln sind.
+
+Es ist lehrreich, hier auch noch das Problem der y,, welches wir
+im vorigen Kapitel als Hauptgleichung fünften Grades studirten, zum
+Vergleiche heranzuziehen. Wir dachten uns damals neben den Gleichungs-
+coefficienten «, ß, y auch noch die Quadratwurzel V aus der Diserimi-
+nante gegeben, deren Quadrat eine ganze Function der «, ß, y ist. Wir
+erhielten dann 60 Lösungssysteme %, Yı, Ya, Ys, Ya, welche wieder
+durch die entsprechenden Verhältnisswerthe y,:y,:%Y9:93:%, voll-
+kommen (rational) bestimmt sind. Dies beruht darauf, dass wir, wie
+eben, aus den gegebenen Grössen Quotienten bilden können (z. B.
+
+ß
+
+Fra oder 7): die in den y von der ersten Dimension sind. Auch
+
+können wir das Formenproblem der y reduciren, nur gelingt dies
+nicht so einfach, wie in den anderen Füllen. Die Reduction wird that-
+sächlich durch die m, n, Z der Hauptresolvente des Tkosaeders geleistet.
+Wir haben nämlich in I, 4, $ 12, $ 14 die «, ß, y, V rational durch
+m, n, Z dargestellt, während wir umgekehrt soeben, in II, 3, ausführ-
+liche Methoden gegeben haben, vermöge deren m, n, Z als rationale
+Functionen der «, ß, y, V erscheinen. —
+
+Ist für das Formenproblem der A A= 0, so können wir dasselbe
+
+3 a
+ohne Weiteres durch die Ikosaedergleichung ln u Br
+erledigen. Haben wir nämlich aus ihr A, : A, bestimmt, so finden wir
+nach Formel (7):
+A:A:Aa= — Adgiig: — A,”
+
+und hieraus, wie wir oben sahen [Formel (19)], die Werthe von
+Ay, A,, A, selbst.
+
+8 5. Ueber die einfachsten Resolventen des Problems der A.
+
+Wir wollen jetzt die einfachsten Resolventen des Problems der Ain
+Betracht ziehen. Nach dem, was wir über die Gruppe des Problems

@@ -1,0 +1,52 @@
+216 U, 4. Das Problem der A.
+
+$ 3. Geometrische Interpretation, Normirung der invarianten
+Ausdrücke.
+
+Zur Erleichterung der Ausdrucksweise wie der funetionentheore-
+tischen Begriffsbildung führen wir jetzt geometrische Interpretation
+ein. Indem wir die Analogie mit den Entwickelungen des vorigen
+Kapitels durchweg festhalten, deuten wir A): A, : A, als die projeetiven
+Coordinaten eines Punktes der Ebene, die Substitutionen der A als
+genau so viele ebene Collineationen*). Die einzelne invariante Form der
+A stellt dann, gleich Null gesetzt, eine ebene Curve vor, welche bei
+den genannten Collineationen in sich übergeführt wird. In dieser Hin-
+sicht haben wir zunächst den Kegelschnitt A = 0, den wir den Fun-
+damentalkegelschnitt nennen wollen. Schreiben wir den Formeln (7)
+entsprechend (indem wir wieder M= 1 nehmen):
+
+A, =—-Ah, A\= AP, A=— A,
+so haben wir den variabelen Punkt dieses Kegelschnitts durch einen
+
+Parameter Fr ausgedrückt. Hiernach werden wir die beiden Para-
+meter A, = ‚ welche in Formel (1) vorkommen, durch zwei Punkte
+2 2
+
+des Fundamentalkegelschnitts deuten können. Es sind dies diejenigen
+beiden Pumkte, in denen die zwei vom Punkte A an den Fundamental-
+kegelschnitt laufenden Tangenten den letzteren berühren. In der That, die
+Polare des Punktes A in Bezug auf A= 0 hat die Gleichung:
+
+2A HAAN HAN, 0,
+
+*) In entsprechender Weise können wir natürlich jedes Formenproblem
+deuten. Wenn wir im vorigen Abschnitte anders verfuhren und die binären
+Formenprobleme durch Punkte der (« + iy)-Kugel interpretirten, so geschah dies,
+weil wir damals nicht nur die reellen, sondern auch die complexen Werthe der
+Variabelen in elementarem Sinne anschaulich von uns haben wollten. —
+
+Ich knüpfe hieran noch eine etwas andere Interpretation des Problems der
+A. Man setze ya =2, A, =x2 +iy, a=2— iy und deute x, y, z als recht-
+winkelige Punkteoordinaten im Raume. Beachtet man, dass die 60 Substitutionen
+der A die Determinante Eins besitzen und A jetzt = x? + y? + 2? ist, so erkennt
+man, dass den erwähnten Substitutionen nunmehr Drehungen um den Coordinaten-
+anfangspunkt entsprechen. Es sind dies solche Drehungen, bei denen ein be-
+stimmtes Ikosaeder mit sich zur Deckung kommt. Die 6 sogleich im Texte ein-
+zuführenden Fundamentalpunkte liefern bei dieser Deutung diejenigen 6 Durchmesser,
+welche zwei gegenüberstehende Ecken des Ikosaeders verbinden. Andererseits
+gibt die Gleichung D = 0, von der wir sofort zeigen werden, dass sie in 15
+lineare Factoren zerfällt, die 15 Symmetrieebenen der Configuration.
+
+Man kann diese neue Interpretation mit derjenigen der A, A’ auf einer
+Kugelfläche verbinden, doch gehe ich hierauf nicht ein, weil uns dies zu weit ab-
+führen würde.

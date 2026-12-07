@@ -1,23 +1,23 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:22:02.210478+00:00",
-  "commitSha": "f603607f097ad30e397038d5345d39e2fe740ba0",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-07T03:52:20.512542+00:00",
+  "commitSha": "ff94afa3721669f6a4699e8b7772f488e32aad0a",
   "assertions": [
     {
       "name": "consumer_q0_wire_in_agrees_with_rust",
-      "computed": false,
+      "computed": true,
       "expected": true,
-      "passed": false,
+      "passed": true,
       "source": "Whether the catalogue path and mpfr-force path each agree with direct-rust (chi_q_via_gp + Laurent sum at q_0) on the Σ_λ χ^λ(T_β)(q_0) aggregate over all partitions of n = 3A for D/T/³He/⁴He, to absolute tolerance 1e-(dps-5). Validates the consumer-side wire-in."
     }
   ],
-  "allPassed": false,
-  "durationMs": 33002,
+  "allPassed": true,
+  "durationMs": 5767,
   "computation": "derived-chi-catalogue-consumer-q0",
   "scriptFile": "derived_chi_catalogue_consumer_q0.py",
-  "scriptHash": "a1ad4c20d68b",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "fc464582f428",
+  "scriptCommitSha": "ccf7e2fb526b249945e1f9e5ebf786bb593c3d55",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,14 +25,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -54,11 +55,11 @@
         "n_cells_catalogue": 10,
         "n_partitions_rust": 10,
         "n_partitions_mpfr": 10,
-        "catalogue_secs": 0.001393473999996786,
-        "rust_secs": 0.10746566900002108,
-        "mpfr_secs": 0.029810150999992402,
-        "speedup_mpfr_vs_rust": 3.605002504014437,
-        "agree_catalogue_vs_rust": false,
+        "catalogue_secs": 0.08002451899938023,
+        "rust_secs": 0.0037454089997481788,
+        "mpfr_secs": 0.019093165999947814,
+        "speedup_mpfr_vs_rust": 0.19616490003587753,
+        "agree_catalogue_vs_rust": true,
         "agree_mpfr_vs_rust": true
       },
       {
@@ -70,11 +71,11 @@
         "n_cells_catalogue": 4,
         "n_partitions_rust": 4,
         "n_partitions_mpfr": 4,
-        "catalogue_secs": 0.00028566800006046833,
-        "rust_secs": 0.13542068399988239,
-        "mpfr_secs": 0.01521359699995628,
-        "speedup_mpfr_vs_rust": 8.901292968406587,
-        "agree_catalogue_vs_rust": false,
+        "catalogue_secs": 0.0002342770003451733,
+        "rust_secs": 0.03150232200005121,
+        "mpfr_secs": 0.008647139000458992,
+        "speedup_mpfr_vs_rust": 3.6430918941373625,
+        "agree_catalogue_vs_rust": true,
         "agree_mpfr_vs_rust": true
       },
       {
@@ -86,11 +87,11 @@
         "n_cells_catalogue": 4,
         "n_partitions_rust": 4,
         "n_partitions_mpfr": 4,
-        "catalogue_secs": 0.00031271700004253944,
-        "rust_secs": 0.12990584799990756,
-        "mpfr_secs": 0.015683959999932995,
-        "speedup_mpfr_vs_rust": 8.282719925354474,
-        "agree_catalogue_vs_rust": false,
+        "catalogue_secs": 0.0002449160001560813,
+        "rust_secs": 0.024802330000056827,
+        "mpfr_secs": 0.00883795200024906,
+        "speedup_mpfr_vs_rust": 2.8063435962718373,
+        "agree_catalogue_vs_rust": true,
         "agree_mpfr_vs_rust": true
       },
       {
@@ -102,11 +103,11 @@
         "n_cells_catalogue": 4,
         "n_partitions_rust": 4,
         "n_partitions_mpfr": 4,
-        "catalogue_secs": 0.0003910179998456442,
-        "rust_secs": 32.49561549600003,
-        "mpfr_secs": 0.036448802999984764,
-        "speedup_mpfr_vs_rust": 891.5413627167293,
-        "agree_catalogue_vs_rust": false,
+        "catalogue_secs": 0.0002773300002445467,
+        "rust_secs": 5.536395067999365,
+        "mpfr_secs": 0.025442967000344652,
+        "speedup_mpfr_vs_rust": 217.60021415444075,
+        "agree_catalogue_vs_rust": true,
         "agree_mpfr_vs_rust": true
       }
     ]

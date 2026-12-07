@@ -362,7 +362,7 @@ theorem covariant_trace_diff_word (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
   rw [M_eq_N_sub]
   simp only [Matrix.add_mul, Matrix.sub_mul, Matrix.smul_mul, Matrix.one_mul,
     Matrix.trace_add, Matrix.trace_sub, Matrix.trace_smul, smul_eq_mul, smul_sub]
-  rw [trace_N_word q hq w, trace_N_wordB q hq w, ← trace_word_eq q hq hq2 w]
+  rw [trace_N_word q hq w, trace_N_wordB q hq w, ← trace_word_eq q hq.isUnit hq2.isUnit w]
   ring
 
 /-! ## T5. Isotypic idempotents and the trace-preserving expectation onto the commutant -/

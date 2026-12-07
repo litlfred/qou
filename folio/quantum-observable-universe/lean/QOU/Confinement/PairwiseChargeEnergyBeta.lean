@@ -265,7 +265,8 @@ theorem covariant_raw_split (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h3 :
         (3 * q ^ 2 * (q ^ 2 + 1) ^ 4) := by
   rw [allPairs4_nNu h3, allPairs4_pE h3]
   simp only [Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, smul_eq_mul]
-  rw [trace_borromeanV3B q hq, trace_borromeanV3A q hq, qdim4 q hq]
+  rw [trace_borromeanV3B q hq.isUnit, trace_borromeanV3A q hq.isUnit, qdim4 q hq]
+  simp only [Ring.inverse_eq_inv']
   field_simp; ring
 
 /-- Connected trace: the scalar part `tr X / 3` of the insertion removed. -/

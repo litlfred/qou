@@ -1,0 +1,48 @@
+254 II, 5. Die allgemeinen Gleichungen fünften Grades.
+
+Auflösung der Gleichungen fünften Grades gefunden ist. Die Verschie-
+denheit der beiden Methoden, die wir in Vorschlag brachten, liegt
+allein in der Anordnung der einzelnen Schritte. Bei der ersten Methode
+stellen wir die accessorische Quadratwurzel voran, bei der zweiten
+führen wir sie erst nach Trennung der beiden Erzeugendensysteme
+ein. Dafür hat die erstere Methode, wie wir schon sagten, den Vor-
+zug, zunächst mit ganz elementaren Mitteln zu operiren.
+
+Wie dem auch sei: als gemeinsames Fundament der beiden Me-
+thoden erscheint bei unserer Darstellung einmal die Theorie des Iko-
+saeders, dann weiter die Betrachtung der geradlinigen Erzeugenden
+der Hauptfläche. Dass erstere die wirklichen Normalgleichungen ab-
+gibt, auf welche man ein für allemal die Auflösung der Gleichungen
+fünften Grades zurückführen muss, ist mir unzweifelhaft. Dagegen
+beurtheile ich unsere geometrischen Ueberlegungen und Constructionen,
+so förderlich. uns dieselben gewesen sind, anders: ich glaube, dass es
+gelingen wird, die allgemeine Theorie der Formenprobleme in der Art
+algebraisch zu entwickeln, dass unsere Zurückführung der Gleichungen
+fünften Grades auf das Ikosaeder als blosses Corollar erscheint und
+nicht in besonderer Weise begründet zu werden braucht. Ich habe
+selbst hierzu im 15. Bande der Mathematischen Annalen einen--Ansatz
+gemacht, indem ich den Zusammenhang zwischen dem Probleme der
+A und der Gleichung fünften Grades — und zwar ebensowohl die
+hierher gehörigen Formeln von Brioschi als unsere Formeln mit den
+@;, — aus dem einzigen Umstande herleitete, dass die Substitutionen
+der A den geraden Permutationen der x isomorph und dabei eindeutig
+zugeordnet werden können*). Wenn ich hierauf in den vorstehenden
+Erläuterungen nicht eingegangen bin, so geschah es, weil ich diese
+weitergehenden Speculationen, auf die ich schon in I, 5 ($ 4, 5, 9)
+hinwies, noch nicht für abgeschlossen halte. Ich habe mich vorab
+um so lieber auf geometrische Constructionen von individuellem Cha-
+rakter beschränkt, als ich meine, dass man gerade durch sie zu den
+riehtigen Gesichtspunkten auch für die allgemeine Theorie wird hin-
+geführt werden können. .
+
+$ 9. Ueber die Nothwendigkeit der accessorischen Quadratwurzel.
+
+Wir sind am Ende unserer Darlegungen; was wir noch hinzu-
+zufügen haben, betrifft die Nothwendigkeit jener accessorischen Quadrat-
+
+*) Ueber die Auflösung gewisser Gleichungen vom siebenten und achten
+Grade (1879); siehe insbesondere $ 1—5 daselbst. — Die Ausdrucksweise des
+Textes meint, dass jeder Vertauschung der & nur eine Substitution der A ent-
+spricht; Eindeutigkeit im umgekehrten Sinne findet auch statt, aber wäre für
+den Erfolg des algebraischen Processes nicht nothwendig.
+

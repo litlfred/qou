@@ -1,0 +1,47 @@
+I, 2. Einführung von & + iy. 47
+
+ist holoedrischer Isomorphismus zwischen der Rotationsgruppe und der Gruppe
+der homogenen Substitutionen unmöglich. Sie enthalten nämlich alle
+als Untergruppe mindestens eine Diedergruppe von. geradem » (nämlich
+eine Vierergruppe), und schon bei dieser liegt, wie wir eben gesehen
+haben, besagte Unmöglichkeit vor.
+
+8 9. Invariante Formen, zu einer Gruppe gehörig. Der Formen-
+kreis der cyclischen und der Pieder-Gruppen.
+
+Getreu dem allgemeinen Gedankengange, den wir in $ 1 dieses
+Kapitels skizzirt haben, fragen wir jetzt, nachdem wir die homogenen
+Substitutionsgruppen kennen, die den einzelnen Rotationsgruppen ent-
+sprechen, nach allen solchen Formen F(2,, 2), die bei diesen Sub-
+stitutionen bis auf einen Factor ungeändert bleiben. Offenbar. stellt
+eine derartige invariante Form (ein Ausdruck, den wir fernerhin fest-
+halten wollen), gleich Null gesetzt, ein Punktsystem unserer Kugel
+dar, welches bei allen Rotationen der in Betracht kommenden Gruppe
+ungeändert erhalten bleibt, ein Satz, den man umkehren kann. Nun
+muss ein solches Punktsystem nothwendig in lauter Punktgruppen jener
+Art zerfallen, wie wir sie in $ 10 des vorigen Kapitels als zur Gruppe
+gehörig ‚bezeichnet haben. Die gesuchten invarianten Formen entstehen
+also dadurch, dass wir von den Formen, die den genannten Punkt-
+gruppen correspondiren, beliebig viele mit einander multiplieiren.
+
+Ueber die Art der hiernach vorhandenen Grundformen können
+wir von vorneherein noch gewisse, nähere Angaben machen. Ist N
+die Anzahl der Drehungen einer Gruppe, so bestehen die zugehörigen
+Punktgruppen im Allgemeinen aus N getrennten Punkten. Die all-
+gemeine Grundform wird hiernach eine Form vom N*® Grade sein
+und übrigens — der einfach unendlichen Anzahl der erwähnten Punkt-
+gruppen entsprechend — einen wesentlichen (nicht bloss multiplicativen)
+Parameter enthalten. Aber es gibt unter den allgemeinen Punktgruppen
+
+insbesondere derartige, die nur eine geringere Zahl, sagen wir z,
+getrennte Punkte umfassen. Dementsprechend wird es specielle Grund-
+formen, vom Grade Z, geben, die nur insofern als besonderer Fall
+
+der allgemeinen Grundform betrachtet werden dürfen, als man sie in
+die v Potenz erhebt.
+
+Wollen wir mit diesen allgemeinen Schlüssen noch weiter gehen,
+so müssen wir den Fall der cyelischen Gruppen nunmehr von den
+übrigen Fällen abtrennen.
+
+Bei den cyelischen Gruppen gibt es unter den allgemeinen Punkt-

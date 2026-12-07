@@ -33,31 +33,25 @@ open QOU.Nuclear.CKMWebPortCapAndModeSum QOU.MassTheory.MTower.SpectralLoopCurre
 /-- **Conjecture (no instance): the three-strand port cap.** `share d` is the share of a degree-`d`
 nucleon's binding budget given to each of its bonds; the conjecture is that it is the cap of
 three quark-strand ports, `min(1, 3/d)`. -/
-class ThreeStrandPortCap (K : Type*) [Field K] [LinearOrder K] (share : K → K) : Prop where
+class ThreeStrandPortCap (K : Type*) [CommRing K] [LinearOrder K] (share : K → K) : Prop where
   share_eq : ∀ d : K, share d = cap3Strand d
 
 /-- Under the port cap, a nucleon with at most three bonds gives each bond its full weight. -/
-theorem share_eq_one_of_le_three {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {share : K → K} [h : ThreeStrandPortCap K share] {d : K} (hd : d ≤ 3) : share d = 1 := by
+theorem share_eq_one_of_le_three {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {share : K → K} [h : ThreeStrandPortCap K share] {d : K}
+    (hu : IsUnit d) (hd : d ≤ 3) : share d = 1 := by
   rw [h.share_eq d]
   unfold cap3Strand
   split_ifs with h0
   · rfl
   · have hd0 : 0 < d := lt_of_not_ge h0
-    have : 1 ≤ 3 / d := by rw [le_div_iff₀ hd0]; linarith
-    exact min_eq_left this
+    exact min_eq_left (one_le_mul_inverse hu hd0 hd)
 
 /-- Under the port cap, the total share a nucleon of degree `d ≥ 0` hands out is at most `3`. -/
-theorem total_share_le_three {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem total_share_le_three {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {share : K → K} [h : ThreeStrandPortCap K share] {d : K} (hd : 0 ≤ d) : d * share d ≤ 3 := by
   rw [h.share_eq d]
-  unfold cap3Strand
-  split_ifs with h0
-  · have : d = 0 := le_antisymm h0 hd
-    subst this; norm_num
-  · have hd0 : 0 < d := lt_of_not_ge h0
-    calc d * min 1 (3 / d) ≤ d * (3 / d) := mul_le_mul_of_nonneg_left (min_le_right _ _) hd
-      _ = 3 := by field_simp
+  exact mul_cap3Strand_le_three hd
 
 /-- **Conjecture (no instance): the linear spectral measure.** The pair weight `pairWeight` of the
 production binding is `m_e · q·ℳ₁(q⁻¹) · b₁`: the cubic spectral pole at the linear argument
