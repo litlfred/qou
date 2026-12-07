@@ -21,8 +21,9 @@ The uniform `k = 2` column reproduces the bean's relayed current-word values (18
 
 ## What this adds
 
-The one-row block `(n)` carries almost none of the tower; the two-row blocks carry it. So a
-per-block rule keeps the tower O(1) only if it gives `k = 1` on the two-row blocks, and then it
-is uniform `k = 1`. No rule that separates blocks by row count can do better than uniform `k`.
+Moving the one-row block `(n)` from `k = 2` to `k = 1` changes the tower by under 1 %; the
+two-row blocks carry it. Every two-row block has `ℓ(λ) = 2`, so any rule that depends on `ℓ(λ)`
+alone gives them one common `k`, and on this spectrum only `k = 1` there keeps the tower O(1):
+such a rule is then uniform `k = 1` in effect.
 
 Bean `qou-9f4h` stays open.
