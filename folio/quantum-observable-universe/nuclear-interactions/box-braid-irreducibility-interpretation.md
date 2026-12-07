@@ -1,3 +1,12 @@
+**Reading the knot as the box of $\gamma\gamma \to \nu\nu^{\sigma}$.**
+Suppose the process $\gamma\gamma \to \nu\nu^{\sigma}$ requires the $T_{3,5}$ torus knot topology. Since the crossing number $c(T_{3,5}) = 10$ is a topological invariant ([box-braid minimality](#prop:box-braid-irreducibility)), the reading would give:
+
+1. The process cannot occur before Planck step $10$.
+2. No simpler mediator exists.
+3. The box is the minimum-crossing topology for any $\gamma$–$\nu$ interaction.
+
+These three statements are not derived. Each rests on a modelling identification: claim 1 on the realisation of the process by a diagram of $T_{3,5}$ with one crossing per Planck step, claim 2 on a classification of the admissible mediators, and claim 3 on every $\gamma$–$\nu$ interaction passing through charged intermediaries. The weak-mediator reading of $T_{3,5}$ also differs from the [unmapped torus knots](#rem:unmapped-torus-knots) remark, which reads $T_{3,5}$ as the $gg \to c\bar{c}$ vertex.
+
 **The box braid: crossing-by-crossing.**
 
 The process $\gamma\gamma \to \nu\nu^{\sigma}$ has no single-vertex realisation. The minimal topology is a box braid with four vertices at :refterm[brane]{#brane} tower level $A_1$.
