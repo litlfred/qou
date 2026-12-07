@@ -3138,6 +3138,8 @@ import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn
 import QOU.Core.BlochDefectJet
 import QOU.Transcendental.Core.HasseControl
+import QOU.Transcendental.Core.EulerTransform
+import QOU.Transcendental.Zeta.SondowBound
 import QOU.Transcendental.Core.HasseControlTsum
 import QOU.Transcendental.Core.HasseControlSummable
 import QOU.Transcendental.Core.HasseControlMajorant
