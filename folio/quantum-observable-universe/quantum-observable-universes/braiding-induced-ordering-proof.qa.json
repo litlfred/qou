@@ -1494,6 +1494,21 @@
         "severity": "minor",
         "evidence": "Four dash constructions in one proof block: 'such words - a finite set'; 'bounded degree - the Hecke relation is quadratic'; 'with time reversed - precisely the opposite braiding'; and the unspaced pair in the closing sentence 'its physical interpretation-formally linking ... arrow of time-is a novel conceptual contribution'. Density is the tell here, and three of the four append an afterthought where a full stop or colon is what is meant.",
         "notes": "Proposed: 'such words, a finite set.'; 'bounded degree; the Hecke relation is quadratic.'; 'with time reversed: the opposite braiding.'; the fourth disappears with the closing-sentence fix below. Not applied because the closer is being flagged structurally and the four should move together."
+      },
+      {
+        "field_hash": {
+          "md": "0eeee1cc46ac",
+          "ts": "53e4f385c930"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:15:58.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "No em-dash or spaced dash construction remains in the rewritten proof."
       }
     ],
     "trap-triples": [
@@ -1564,6 +1579,21 @@
         "severity": "major",
         "evidence": "The block ends on a placed evaluative closer: 'Although the underlying mathematical machinery is a standard degree-lexicographic well-foundedness construction, its physical interpretation ... is a novel conceptual contribution introduced by the Quantum Observable Universe.' A proof block ends with the proof (the QED box is four paragraphs earlier); this is a self-assessment of significance, not mathematics.",
         "notes": "Proposed (structural, .ts edit needed, not applied): delete the sentence from the .md and migrate it to authorNotes per AGENTS.md 4d, e.g. { kind: 'note', body: 'The degree-lex well-foundedness construction is standard; what is new here is the identification of the braid over/under structure with the thermodynamic arrow of time.' } Keeps the author's claim, removes it from the scholarly voice."
+      },
+      {
+        "field_hash": {
+          "md": "0eeee1cc46ac",
+          "ts": "53e4f385c930"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:15:58.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "The evaluative closer about a novel contribution is gone; the proof ends with how the Lean theorem encodes words, then the QED box."
       }
     ],
     "trap-meta-commentary": [
@@ -1600,6 +1630,21 @@
         "severity": "major",
         "evidence": "Same closing sentence narrates the significance of the author's own result ('is a novel conceptual contribution introduced by the Quantum Observable Universe'), naming the framework in the third person as the contributor. Category 6: place the contribution, do not announce it.",
         "notes": "Same proposed fix as the closing-aphorism entry: migrate to authorNotes."
+      },
+      {
+        "field_hash": {
+          "md": "0eeee1cc46ac",
+          "ts": "53e4f385c930"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:15:58.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "No sentence assesses the significance of the result; the prose states the argument and the Lean route only."
       }
     ],
     "trap-thesis-restatement": [
@@ -1740,6 +1785,21 @@
         "severity": "minor",
         "evidence": "The closing sentence is a 45-word single clause with an embedded unspaced-dash appositive ('its physical interpretation-formally linking the categorical braid-over-under structure to the macroscopic thermodynamic arrow of time-is a novel conceptual contribution'); it parses on the page and stalls aloud.",
         "notes": "Resolved by the same structural fix (migrate to authorNotes). If kept in prose: 'The machinery is a standard degree-lexicographic well-foundedness argument. The interpretation is new: it links the braid over/under structure to the thermodynamic arrow of time.'"
+      },
+      {
+        "field_hash": {
+          "md": "0eeee1cc46ac",
+          "ts": "53e4f385c930"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:15:58.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "The 45-word closing clause is removed; sentences are short and read aloud cleanly."
       }
     ],
     "wall-base-ring-minimal": [
