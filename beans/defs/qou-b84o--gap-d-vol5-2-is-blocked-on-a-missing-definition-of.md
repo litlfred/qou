@@ -113,3 +113,5 @@ Branch `claude/rtxm-hypvol-20261207`, draft PR https://github.com/litlfred/qou/p
 * `QOU/Transcendental/MassTheory/KnotComplementVolume.lean`: Riley holonomies `rileyHolonomy₄₁`, `rileyHolonomy₅₂` from the presented knot groups; `quotientVolume_figureEight : quotientVolume rileyGroup₄₁ = ofReal VOL_4_1` under class `FigureEightFundamentalDomain`; `quotientVolume_fiveTwo` and `fiveTwoTriangulation_quotientVolume` (FiveTwoTriangulation y₁ vol with vol := the volume of H³/rileyGroup₅₂) under class `FiveTwoFundamentalDomain`. Both classes are Prop-valued, carry no volume, have NO instance.
 
 Still named (not proved): Poincaré polyhedron theorem for the 4₁ domain (and AE-disjointness of T₁,T₂, elementary), the 5₂ fundamental domain, Riley faithfulness, Mostow rigidity.
+
+* Update 18:40Z: T₁, T₂ disjointness is now PROVED (`figureEightT₁_disjoint_T₂`); the 4₁ named hypothesis `FigureEightFundamentalDomain` carries only `isFundamentalDomain`. Head a1c4e90b76d3f76c67c91c377b871c18e6d14978.
