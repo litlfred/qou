@@ -20,5 +20,5 @@ export default proposition({
   lean: { ref: "qou:QOU.Archimedean.quantum_dilogarithm_volume",
     validation: "not_checked",
   },
-  uses: ["thm:markov-trace-factorization", "cor:quantum-dilogarithm", "conj:topological-mass-formula"],
+  uses: ["thm:markov-trace-factorization", "conj:quantum-dilogarithm", "conj:topological-mass-formula"],
 });

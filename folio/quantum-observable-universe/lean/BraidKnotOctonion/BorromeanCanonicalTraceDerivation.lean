@@ -240,36 +240,36 @@ declaration to the doc-comment opener directly above it cannot see either. Recor
 detector-blindness taxonomy; fixed at the source, here, rather than by teaching
 the scanner to trust module headers, which would silently absolve every C
 definition in any file whose header mentions C. -/
-noncomputable def zMarkov (t : ℚ) : ℚ := t / (t^2 + 1)
+def zMarkov (t : ℚ) : ℚ := t / (t^2 + 1)
 
 /-- Common denominator of the Markov-forced weights:
 `D(t) = (t²+1)²(t⁴+1)(t²−t+1)(t²+t+1)(t⁴−t²+1)`. -/
-noncomputable def wden (t : ℚ) : ℚ :=
+def wden (t : ℚ) : ℚ :=
   (t^2 + 1)^2 * (t^4 + 1) * (t^2 - t + 1) * (t^2 + t + 1) * (t^4 - t^2 + 1)
 
 /-- Numerator of the trivial-block weight `w₃`. -/
-noncomputable def wnum3 (t : ℚ) : ℚ :=
+def wnum3 (t : ℚ) : ℚ :=
   (t + 1) * (t^3 + t^2 + 1) * (t^6 - t^5 + t^4 - t^3 + 2*t^2 - t + 1)
 
 /-- Numerator of the 2-dim-block weight `w₂₁` (over the COMMON
 denominator `wden`, hence the extra `(t⁴+1)` factor relative to the
 fully-reduced form). -/
-noncomputable def wnum21 (t : ℚ) : ℚ :=
+def wnum21 (t : ℚ) : ℚ :=
   t^3 * (t^3 + t - 1) * (t^3 + t^2 + 1) * (t^4 + 1)
 
 /-- Numerator of the sign-block weight `w₁₁₁`. -/
-noncomputable def wnum111 (t : ℚ) : ℚ :=
+def wnum111 (t : ℚ) : ℚ :=
   t^6 * (t - 1) * (t^3 + t - 1) * (t^6 + t^5 + 2*t^4 + t^3 + t^2 + t + 1)
 
 /-- Weight of the trivial block `(3)` — unique solution of the
 Markov-forced linear system (see `weight_system_det_ne_zero`). -/
-noncomputable def wq3 (t : ℚ) : ℚ := wnum3 t / wden t
+def wq3 (t : ℚ) : ℚ := wnum3 t / wden t
 
 /-- Weight of the 2-dim block `(2,1)`. -/
-noncomputable def wq21 (t : ℚ) : ℚ := wnum21 t / wden t
+def wq21 (t : ℚ) : ℚ := wnum21 t / wden t
 
 /-- Weight of the sign block `(1³)`. -/
-noncomputable def wq111 (t : ℚ) : ℚ := wnum111 t / wden t
+def wq111 (t : ℚ) : ℚ := wnum111 t / wden t
 
 /-- All cyclotomic-type factors in the weight denominators are strictly
 positive over `ℚ`. -/

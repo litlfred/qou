@@ -5,7 +5,7 @@ description: >-
   ratchet baseline, when merging a qou PR, when a lean-qa ratchet goes red on
   main, or when starting or closing a strangler migration (transcendental
   boundary, per-theorem transcendental, generic base ring, MathlibExt namespace,
-  divided powers, Coev routing). Runs every strict lean-qa ratchet diff-scoped, so only crossings the
+  divided powers, Coev routing, local classical use). Runs every strict lean-qa ratchet diff-scoped, so only crossings the
   change itself adds are reported, and refuses baseline growth.
 ---
 
@@ -76,6 +76,15 @@ compares against an origin/main that is ahead of HEAD.
   digits, or `f64`/`Float` is a hit. Empirical inputs go in a labelled input table.
   A probe that only checks an already-proved exact value may be listed with that
   reason in `scripts/nonexact-compute-exclusions.json`.
+- **local-classical** (epic qou-4ljd, owner card 2026-12-05 "Add Decidable
+  hypotheses"): do not add the `classical` tactic, `open Classical` or a
+  `Classical.*` / `Exists.choose` constant. If the proof decides an equality or
+  membership, take `[DecidableEq α]` / `[DecidablePred p]` as a hypothesis; if a
+  definition picks a witness, give it explicitly or search a finite set; use
+  `Finset.cons_induction` instead of `classical` + `Finset.induction_on`; and
+  write `exact absurd h (by omega)` rather than letting `omega` close a goal that
+  is not arithmetic (that reaches `Classical.choice`). After a drop, lower the
+  baseline with `scripts/local-classical-ratchet.py --shrink`.
 - **baseline grew:** never absorb growth. The only legitimate growth is a
   designed admit (`base-ring-audit.py --shrink` admitting a module that left the
   transcendental baseline, `coev-routing-audit.py --admit-moved` on a git
