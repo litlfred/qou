@@ -50,3 +50,23 @@ A statement that a cell weight multiplies by `ρ` for each vertex added, in the 
 `PerVertexKenyonFactor`. Candidates named, not done: a vertex-by-vertex (shelling) Schur complement of the Kenyon
 Laplacian whose conductance ratio stays `cot α₂ / cot α₁` at every step; or a cable statement whose successive ratios
 are constant (A4 excludes the colour-k symmetriser trace).
+
+## Round 2: the shelling route (owner card 07:49Z "PR, then try shelling route")
+Preregistration `PREREGISTRATION-shelling.md` (pushed 76d7d2102 before the proof; one combinatorial enumeration was
+run first and is disclosed there). Lean `QOU/Nuclear/OctahedralShelling.lean` (lean-direct exit 0, sorry-free; axioms
+propext / Classical.choice / Quot.sound, `decide` lemmas propext only). Exact check `shelling_check.py`: 7/7 PASS.
+
+**Hypothesis** `ShellingProductWeight` (no instance): a cell weight is `C · Π_i f(d_i)` over a vertex order, `d_i` the
+number of earlier neighbours of vertex `i`, and the result does not depend on the order.
+
+- Simplices give back-degrees `0, 1, …, n−1` for every order, so edge, face and tetrahedron impose no consistency.
+- The octahedron has five back-degree multisets over its 720 orders (`octBackDeg_1…5`, by `decide`). Order
+  independence forces `f` geometric on 0…4 (`oct_forces_geometric`), so the weight is `C·f₀^V·r^E`.
+- With edge `b`, face `b·ρ`, tetrahedron `b·ρ²`: `r = 1`, `f ≡ ρ`, and the octahedron is **b·ρ⁴**
+  (`shelling_oct_weight`); the per-dimension `b·ρ²` is excluded (`shelling_excludes_perDimension`).
+
+**Verdict: conditional derivation.** Under the shelling hypothesis the octahedral weight `b·ρ⁴` is forced, and it is
+the only rule of the earlier table that survives; no new number, the Conditional row stays at 7.90 %. Still open,
+so still no instance of `OctahedralCellTerm`: (i) the shelling hypothesis itself (a vertex-local Schur pivot; Kirchhoff
+elimination pivots are not vertex-local in general), (ii) the tetrahedron's `ρ²`, which the shelling rule takes as input.
+Caveat: the production hinge term `b·ρ²·η_TV` is a gluing correction, not a cell weight, and is not tested here.
