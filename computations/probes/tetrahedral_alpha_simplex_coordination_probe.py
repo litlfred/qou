@@ -43,6 +43,7 @@ for _p in (
         sys.path.insert(0, _p)
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import mpmath as mp  # noqa: E402
 import qou_substrate.precision as _qsp  # noqa: E402
 from borromean_binding_recompute import borromean_binding  # noqa: E402
@@ -72,18 +73,7 @@ set_compute_dps(WORK_DPS)
 mp.mp.dps = WORK_DPS
 
 # Full 10-nuclide benchmark table from `qou-n0so` (`2H..238U` including `8Be` and `24Mg`).
-BENCHMARK_10_NUCLIDES: list[tuple[str, int, int]] = [
-    ("2H", 1, 1),
-    ("4He", 2, 2),
-    ("8Be", 4, 4),
-    ("12C", 6, 6),
-    ("16O", 8, 8),
-    ("24Mg", 12, 12),
-    ("40Ca", 20, 20),
-    ("56Fe", 26, 30),
-    ("208Pb", 82, 126),
-    ("238U", 92, 146),
-]
+BENCHMARK_10_NUCLIDES: list[tuple[str, int, int]] = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "4He", "8Be", "12C", "16O", "24Mg", "40Ca", "56Fe", "208Pb", "238U")]
 
 
 def verify_lean_combinatorial_and_young_identities() -> dict[str, Any]:
@@ -115,17 +105,7 @@ def verify_lean_combinatorial_and_young_identities() -> dict[str, Any]:
     # §2: Exact Young-diagram content-sum isospin quadratic identities across spin-paired nuclei.
     young_rows: list[dict[str, Any]] = []
     young_identities_ok = True
-    test_pairs = [
-        ("4He", 2, 2),
-        ("12C", 6, 6),
-        ("16O", 8, 8),
-        ("24Mg", 12, 12),
-        ("40Ca", 20, 20),
-        ("56Fe", 26, 30),
-        ("208Pb", 82, 126),
-        ("12Be", 4, 8),
-        ("24O", 8, 16),
-    ]
+    test_pairs = [(_lab, *_nuclide(_lab).zn) for _lab in ("4He", "12C", "16O", "24Mg", "40Ca", "56Fe", "208Pb", "12Be", "24O")]
     for sym, z_val, n_val in test_pairs:
         a_val = z_val + n_val
         k_half = a_val // 2

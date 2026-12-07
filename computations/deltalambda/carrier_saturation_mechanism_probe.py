@@ -83,6 +83,7 @@ for _d in (_COMP, _COMP / "substrate", _COMP / "hecke", _COMP / "habiro"):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import _path_bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import mpmath as mp  # noqa: E402
 
@@ -130,7 +131,7 @@ LARGE_A_ATOM_WITNESS = {
     "5Li": "chi-lithium-5-h15-at-q0-50dps-matrix-m.witness.json",
     "6Li": "chi-lithium-6-h18-at-q0-50dps-matrix-m.witness.json",
 }
-LARGE_A_ZN = {"5Li": (3, 2), "6Li": (3, 3)}
+LARGE_A_ZN = {_lab: _nuclide(_lab).zn for _lab in ("5Li", "6Li")}
 HE4_FREE_WITNESS = "chi-helium-4-free-h12-at-q0-50dps.witness.json"
 A_OF = {"D": 2, "T": 3, "3He": 3, "4He": 4, "5Li": 5, "6Li": 6}
 ATOMS = ["D", "T", "3He", "4He", "5Li", "6Li"]

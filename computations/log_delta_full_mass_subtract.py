@@ -45,6 +45,7 @@ Ref: docs/audits/2026-05-19-deprecated-but-valid-scripts-catalog.md
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import fmt, set_compute_dps  # noqa: E402 — dps must rise before module constants
 import ast
 import json
@@ -91,8 +92,7 @@ B_AME = {  # binding energies (MeV); 0 for free nucleons
 }
 
 # (Z, N) for each species
-ZN = {"p": (1, 0), "n": (0, 1), "D": (1, 1), "T": (1, 2),
-      "3He": (2, 1), "4He": (2, 2)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("p", "n", "D", "T", "3He", "4He")}
 
 
 def depth(lam):

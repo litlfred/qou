@@ -78,6 +78,7 @@ Ref: _precision.py (COMPUTE_DPS / OUTPUT_DPS / PRECISION_GUARD)
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
 import json
 import sys
@@ -133,13 +134,7 @@ B_AME = {
     "56Fe": mp.mpf("492.254"),
 }
 
-ZN = {
-    "D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2),
-    "6Li": (3, 3), "7Li": (3, 4), "9Be": (4, 5), "10B": (5, 5),
-    "12C": (6, 6), "14N": (7, 7), "16O": (8, 8),
-    "20Ne": (10, 10), "24Mg": (12, 12), "28Si": (14, 14),
-    "40Ca": (20, 20), "56Fe": (26, 30),
-}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He", "6Li", "7Li", "9Be", "10B", "12C", "14N", "16O", "20Ne", "24Mg", "28Si", "40Ca", "56Fe")}
 
 
 def _letter_kind(c, d, h) -> str:

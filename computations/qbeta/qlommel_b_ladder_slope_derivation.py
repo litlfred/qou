@@ -50,6 +50,7 @@ import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import json  # noqa: E402
 import time  # noqa: E402
@@ -102,8 +103,7 @@ def main() -> int:
     b = r + 1 / r                      # DERIVED coefficient = 2cosh(10 eta)
 
     # (1) SLOPE σ+σ⁻¹ = 10A−2, EXTENDED to the untested tower (A up to 12).
-    tower = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2),
-             "6Li": (3, 3), "7Li": (3, 4), "8Be": (4, 4), "12C": (6, 6)}
+    tower = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He", "6Li", "7Li", "8Be", "12C")}
     slope_rows, slope_ok = [], True
     print(f"q0={mp.nstr(q0,8)}  slope→ r=q0^10={mp.nstr(r,8)}  b=2cosh(10η)={mp.nstr(b,8)}")
     print("(1) slope σ+σ⁻¹ = 10A−2  (extended derive-or-refute):")

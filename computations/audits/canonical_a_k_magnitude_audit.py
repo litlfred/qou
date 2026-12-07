@@ -56,6 +56,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 del _sys, _Path, _bridge
 
 import json
@@ -233,7 +234,7 @@ def main() -> int:
     print()
     print(f"  {'atom':<6} {'Z':>2} {'N':>2} {'disjoint':<14} {'·a_k':<14} {'expected':<14}")
 
-    atom_zn = {"3H": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+    atom_zn = {_lab: _nuclide(_lab).zn for _lab in ("3H", "3He", "4He")}
     for atom_label, (Z, N) in atom_zn.items():
         canonical_key = atom_label.replace("3", "³").replace("4", "⁴")
         a_k = CANONICAL_A_K.get(canonical_key)

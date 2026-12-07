@@ -39,6 +39,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from witness_base import WitnessBuilder  # noqa: E402
 
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
@@ -56,7 +57,7 @@ from _precision import set_compute_dps  # noqa: E402
 # never computing at 15, not about whether this particular file got lucky.
 set_compute_dps()
 
-ISOTOPES = [("2H", 1, 1), ("3He", 2, 1), ("4He", 2, 2)]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3He", "4He")]
 
 
 def _is_averaged_family(ctype: str) -> bool:

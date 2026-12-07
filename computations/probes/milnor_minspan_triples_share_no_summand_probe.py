@@ -73,13 +73,13 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from witness_base import WitnessBuilder  # noqa: E402
 from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
 
 # A >= 4 is where Delta = 0 triples first exist (mu >= 5). Below that the min-span
 # family is empty, so the isotopes are chosen to exercise the non-trivial range.
-ISOTOPES = [(2, 2, "4He"), (3, 3, "6Li"), (4, 4, "8Be"), (5, 5, "10B"),
-            (6, 6, "12C"), (8, 8, "16O"), (5, 6, "11B"), (6, 5, "11C")]
+ISOTOPES = [(*_nuclide(_lab).zn, _lab) for _lab in ("4He", "6Li", "8Be", "10B", "12C", "16O", "11B", "11C")]
 
 
 def closure_structure(Z: int, N: int) -> tuple[int, dict[int, set[int]]]:

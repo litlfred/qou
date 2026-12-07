@@ -95,6 +95,7 @@ for _p in (str(_COMP), str(_COMP / "substrate")):
         sys.path.insert(0, _p)
 
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import mpmath as mp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
@@ -102,7 +103,7 @@ import hecke_core_legacy as H  # noqa: E402
 
 set_compute_dps(50)
 
-NUCLEI = [("he4", 2, 2), ("li6", 3, 3)]
+NUCLEI = [(_lab, *_nuclide(_lab).zn) for _lab in ("he4", "li6")]
 
 
 def _ordering(Z, N):

@@ -72,6 +72,7 @@ for _p in (str(_COMP), str(_COMP / "substrate")):
         sys.path.insert(0, _p)
 
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from mpmath import fabs, log, mp, mpf  # noqa: E402
 
 from _li_2_q_util import flavor_split_leading  # noqa: E402
@@ -95,7 +96,7 @@ AME = {
     "3He": AME_B_HE3_MEV_VALIDATION,
     "4He": AME_B_HE4_MEV_VALIDATION,
 }
-ATOMS = {"D": (1, 1), "3H": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+ATOMS = {_lab: _nuclide(_lab).zn for _lab in ("D", "3H", "3He", "4He")}
 
 
 def z_of(q, convention):

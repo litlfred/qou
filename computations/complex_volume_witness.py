@@ -30,6 +30,7 @@ Run:  python3 -u computations/complex_volume_witness.py 2>&1 | tee /tmp/cv.log
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — substrate/ subdir bridge
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps, fmt  # noqa: E402 — raise dps before any mpmath value
 import sys
 
@@ -58,7 +59,7 @@ from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDA
 _E0 = mp.mpf(str(_ME)) / (mp.mpf(Q0) * (mp.mpf(Q0) - 1))
 
 # bound states to package (Re channel needs the bound-knot trace → A small)
-ISOTOPES = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He")]
 
 # AME binding ground truth (MeV) for the Re cross-check
 B_AME = {"2H": mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION)), "3H": mp.mpf(str(AME_B_TRITIUM_MEV_VALIDATION)), "3He": mp.mpf(str(AME_B_HE3_MEV_VALIDATION)), "4He": mp.mpf(str(AME_B_HE4_MEV_VALIDATION))}

@@ -69,6 +69,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import mpmath as mp  # noqa: E402
 
@@ -103,7 +104,7 @@ set_compute_dps()
 AME = {"D": AME_B_DEUTERON_MEV_VALIDATION,
        "3H": AME_B_TRITIUM_MEV_VALIDATION,
        "3He": AME_B_HE3_MEV_VALIDATION}
-ZN = {"D": (1, 1), "3H": (1, 2), "3He": (2, 1)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "3H", "3He")}
 
 # Recorded ratios from the run this probe documents; re-derived below and
 # required to reproduce, so a future word change makes this probe fail rather

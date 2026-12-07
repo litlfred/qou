@@ -58,6 +58,7 @@ for _p in (str(COMPUTATIONS_ROOT), str(HERE)):
         sys.path.insert(0, _p)
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 import qou_substrate.precision as _qsp  # noqa: E402
@@ -90,29 +91,9 @@ M_P_EXP_VALIDATION = mp.mpf(_MP_REC.value_str)
 M_N_EXP_VALIDATION = mp.mpf(_MN_REC.value_str)
 QBETA_N_CODATA_VALIDATION = M_N_EXP_VALIDATION - M_P_EXP_VALIDATION - M_E_MEV
 
-REPRESENTATIVE_NUCLIDES: list[tuple[str, int, int]] = [
-    ("2H", 1, 1),
-    ("3H", 1, 2),
-    ("3He", 2, 1),
-    ("4He", 2, 2),
-    ("12C", 6, 6),
-    ("16O", 8, 8),
-    ("40Ca", 20, 20),
-    ("56Fe", 26, 30),
-    ("62Ni", 28, 34),
-    ("120Sn", 50, 70),
-    ("208Pb", 82, 126),
-    ("238U", 92, 146),
-]
+REPRESENTATIVE_NUCLIDES: list[tuple[str, int, int]] = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "12C", "16O", "40Ca", "56Fe", "62Ni", "120Sn", "208Pb", "238U")]
 
-HEAVY_ALPHA_BENCHMARKS: list[tuple[str, int, int]] = [
-    ("8Be", 4, 4),
-    ("210Po", 84, 126),
-    ("212Po", 84, 128),
-    ("222Rn", 86, 136),
-    ("226Ra", 88, 138),
-    ("238U", 92, 146),
-]
+HEAVY_ALPHA_BENCHMARKS: list[tuple[str, int, int]] = [(_lab, *_nuclide(_lab).zn) for _lab in ("8Be", "210Po", "212Po", "222Rn", "226Ra", "238U")]
 
 
 # =============================================================================

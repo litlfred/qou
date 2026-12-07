@@ -42,6 +42,7 @@ Usage:
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import argparse  # noqa: E402
 import sys  # noqa: E402
 import time  # noqa: E402
@@ -62,7 +63,7 @@ from _precision import set_compute_dps  # noqa: E402
 HERE = Path(__file__).resolve().parent
 
 # 3A-strand isotopes; A = Z+N, n = 3A.
-ISOTOPES = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He")]
 ISO_5HE = ("5He", 2, 3)   # n = 15, beyond the dense wall (transfer only)
 
 

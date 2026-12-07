@@ -37,6 +37,7 @@ Usage:
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import sys  # noqa: E402
 import time  # noqa: E402
 from pathlib import Path  # noqa: E402
@@ -72,8 +73,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 from host_info import host_info  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
-ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2),
-      "6Li": (3, 3), "7Li": (3, 4), "9Be": (4, 5), "10B": (5, 5)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He", "6Li", "7Li", "9Be", "10B")}
 
 # atoms whose full per-λ χ we serialise (the NEW large-A data, no prior
 # oracle existed — D..⁴He are already covered by cached witnesses).

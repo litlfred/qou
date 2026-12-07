@@ -41,6 +41,7 @@ is reduction-tree dedup, not a trace multiplier; multiplying the trace by
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import sys
 from pathlib import Path
 
@@ -77,7 +78,7 @@ def interface_multiset(Z: int, N: int):
 
 
 def main() -> int:
-    atoms = [(2, 2, "4He"), (3, 2, "5Li"), (3, 3, "6Li")]
+    atoms = [(*_nuclide(_lab).zn, _lab) for _lab in ("4He", "5Li", "6Li")]
 
     w = WitnessBuilder("orbit-trace-identity", engine="python+mpmath")
     w.set_description(

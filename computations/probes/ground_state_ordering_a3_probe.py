@@ -49,6 +49,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import mpmath as mp  # noqa: E402
 
@@ -752,7 +753,7 @@ def part5_missing_rows(results: dict, assertions: dict) -> None:
     src = src_path.read_text()
 
     # Reproduce the generator exactly as written.
-    explicit = [("p", 1, 0), ("n", 0, 1), ("D", 1, 1), ("T", 1, 2)]
+    explicit = [(_lab, *_nuclide(_lab).zn) for _lab in ("p", "n", "D", "T")]
     grid, kept, dropped = [], [], []
     for z in range(2, 119):
         n_min = max(0, int(0.5 * z) - 2)
@@ -824,7 +825,7 @@ def part5_missing_rows(results: dict, assertions: dict) -> None:
 
     # The witness's sole assertion is evaluated over the FILTERED row set.
     has_assertion = "all_A_leq_4_masses_computed" in src
-    a_le_4_rows = [("p", 1, 0), ("n", 0, 1), ("D", 1, 1), ("T", 1, 2)]
+    a_le_4_rows = [(_lab, *_nuclide(_lab).zn) for _lab in ("p", "n", "D", "T")]
     print(f"\n  mass-table-comprehensive.witness.json carries exactly one assertion,")
     print(f"  `all_A_leq_4_masses_computed` ('All A <= 4 isotopes have absolute mass")
     print(f"  predictions'), present in source: {has_assertion}. It ranges over")
