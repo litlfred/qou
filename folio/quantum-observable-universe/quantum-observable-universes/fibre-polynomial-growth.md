@@ -3,7 +3,7 @@ $$
   d_0 = 1, \qquad d_1 = n, \qquad d_{k+2} = n\, d_{k+1} - d_k .
 $$
 
-**Named choice N47 (polynomial growth).** The fibre ranks of the simple objects grow at most polynomially: there are $C$ and $m$ with $d_k \le C (k+1)^m$ for every $k$. By the Peter–Weyl decomposition of the coend, $\tau(A) \cong \bigoplus_k \tau(V_k)^{\vee} \otimes \tau(V_k)$ as a filtered module, so this says the truncations $A_{\le J}$ have polynomially growing rank, that is, $\tau(A)$ has finite Gelfand–Kirillov dimension. The condition mentions neither $q$ nor a classical limit.
+**Named choice N46 (polynomial growth).** The fibre ranks of the simple objects grow at most polynomially: there are $C$ and $m$ with $d_k \le C (k+1)^m$ for every $k$. By the Peter–Weyl decomposition of the coend, $\tau(A) \cong \bigoplus_k \tau(V_k)^{\vee} \otimes \tau(V_k)$ as a filtered module, so this says the truncations $A_{\le J}$ have polynomially growing rank, that is, $\tau(A)$ has finite Gelfand–Kirillov dimension. The condition mentions neither $q$ nor a classical limit.
 
 The following are proved and do not depend on the choice.
 
@@ -12,4 +12,4 @@ The following are proved and do not depend on the choice.
 3. If $n \ge 3$, then $d_k \ge 2^k$ for every $k$.
 4. For non-negative ranks, polynomial growth holds if and only if $n = 2$. Every $n \ge 2$ meets the recurrence and non-negativity, so the categorical data alone do not select the rank; this matches the fibre functors of every rank $n \ge 2$ of \cite{bichon2003}.
 
-Given N47 the fibre has rank two ([rank two](#prop:transcription-fibre-rank-two)). [Fibre-rank naturality](#conj:fibre-rank-naturality) is an equivalent reading of the same fact at the classical point; N47 replaces it as the stated hypothesis.
+Given N46 the fibre has rank two ([rank two](#prop:transcription-fibre-rank-two)). [Fibre-rank naturality](#conj:fibre-rank-naturality) is an equivalent reading of the same fact at the classical point; N46 replaces it as the stated hypothesis.

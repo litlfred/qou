@@ -12,7 +12,7 @@
   ],
   "label": "conj:fibre-polynomial-growth",
   "kind": "conjecture",
-  "title": "Polynomial growth of the fibre (named choice N47)",
+  "title": "Polynomial growth of the fibre (named choice N46)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality"
