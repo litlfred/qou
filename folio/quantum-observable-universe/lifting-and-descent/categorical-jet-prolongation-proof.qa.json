@@ -921,6 +921,21 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] sibling theorem is the vacuous existential discharged by `jet := fh` with identity maps (the `.ts` authorNote says so); library same-name declaration returns the `commutes` field. S↔P: \"τ' = τ∘π\" composes a functor with a morphism (not defined); the Hopf structure \"naturally extends via the Leibniz rule\" with no computation; j¹ goes A↪J¹(A) in the md diagram but J¹(A)→A in the proof diagram. The md statement block also carries its own \"Proof (sketch)\""
+      },
+      {
+        "field_hash": {
+          "md": "1a60c77a491b",
+          "ts": "38be5338e08b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:26:27.000Z",
+        "reviewed_sha": "226a4e0b403b80fcabc501fce922b949e5f6a0d9",
+        "notes": "Objection obsolete: the statement now gives the splitting and the no-bialgebra result for k[X]; lean.ref is the proved jet_polynomial_no_bialgebra. The proof derives the primitive square-zero element dX from the two compatible sections, shows 2 y(x)y = 0 forces y = 0 in characteristic zero, and shows dX not in I^2 via the derivation functional a(x)b -> a D(b), matching the three Lean lemmas."
       }
     ],
     "da-lean-narrative-divergence": [

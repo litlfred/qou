@@ -12,6 +12,7 @@ export default proposition({
     "prop:markov-pair-z2",
     "prop:shell-schur-weyl-self-duality",
   ],
+  proofs: ["prf:schur-weyl-mass-decomposition"],
   tags: [
     "schur-weyl",
     "wedderburn",

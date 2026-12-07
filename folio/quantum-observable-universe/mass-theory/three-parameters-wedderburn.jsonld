@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-calibration-inputs"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-three-parameters-wedderburn"
+  ],
   "tags": [
     "wedderburn",
     "calibration",

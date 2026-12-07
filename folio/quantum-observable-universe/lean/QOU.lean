@@ -1069,6 +1069,9 @@ import HeckeTemperleyLieb.QHeatKernelRecursion
 import BraidKnotOctonion.SeminormalContentCasimir
 import BraidKnotOctonion.QSchurMoves
 import BraidKnotOctonion.QSchurUpperBound
+import BraidKnotOctonion.QSchurDividedPower
+import BraidKnotOctonion.QSchurWeightIdempotent
+import BraidKnotOctonion.QSchurFreeBasis
 import HeckeTemperleyLieb.AxialDistanceBound
 import HeckeTemperleyLieb.MatRepEquiv
 import HeckeTemperleyLieb.SeminormalInequivalence
@@ -2489,6 +2492,11 @@ import QOU.StandardModel.Su3StructureConstants
 import QOU.StandardModel.SpinFlavourAxialCharge
 import QOU.StandardModel.InfinitesimalPureBraid
 import QOU.StandardModel.AnomalyFreeHyperchargeUniqueness
+import QOU.StandardModel.HyperchargeFermatCubic
+import QOU.Lichnerowicz.DolbeaultDiracSquare
+import QOU.BringsSurface.BringSymmetryCharacterTable
+import QOU.BringsSurface.BringDualLaplacianSpectrum
+import QOU.BringsSurface.BringFirstEigenvalueCuts
 import QOU.StandardModel.HopfFramingAndHirzebruchDefect
 import QOU.StandardModel.DrinfeldKohnoAlgebra
 import QOU.StandardModel.OddExteriorAnomalyFreedom
@@ -2505,6 +2513,8 @@ import QOU.MassTheory.AnnularLabelStrandCount
 import QOU.QuantumGroup.FormalProjectiveCayleyTower
 import QOU.QuantumGroup.CayleyBranchCuts
 import QOU.QuantumGroup.PodlesStrongGrading
+import QOU.QuantumGroup.PodlesSpinorModule
+import QOU.QuantumGroup.PodlesSpinorDirac
 import QOU.QuantumGroup.GaloisOuterSwap
 import QOU.QuantumGroup.CayleyArgWrap
 import QOU.Transcendental.QuantumGroup.ArgLikeArg
@@ -3291,3 +3301,4 @@ import QOU.Transcendental.Zeta.KowalskiWeylAnglesOfWeyl
 import QOU.Transcendental.Zeta.KowalskiFamilyLimit
 import QOU.Transcendental.Zeta.KowalskiFamilyLimitHigherGenus
 import QOU.MassTheory.MayerPenroseFourSite
+import QOU.Nuclear.BetaAnalogIsospinSplit

@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gram-matrix-h3-symbolic"
+  ],
   "cites": [
     "references/halverson_ram_1998"
   ],

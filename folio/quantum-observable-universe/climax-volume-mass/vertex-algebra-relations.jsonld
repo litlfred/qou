@@ -20,6 +20,9 @@
     "papers/quantum-observable-universe/blocks/prop-cohomological-embedding",
     "papers/quantum-observable-universe/blocks/rem-instanton-on-shell"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-vertex-algebra-relations"
+  ],
   "cites": [
     "references/kassel1995",
     "references/jones1987",

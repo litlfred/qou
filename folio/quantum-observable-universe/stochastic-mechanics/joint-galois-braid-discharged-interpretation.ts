@@ -12,7 +12,7 @@ export default remark({
     "conj:gb-depth-period-correspondence",
     "prop:hecke-baer-star-generic",
     "prop:explicit-central-idempotent",
-    "prop:two-filtration-bridge-small-cases",
+    "rem:two-filtration-bridge-small-cases",
     "def:hq-bi-filtration",
   ],
 });

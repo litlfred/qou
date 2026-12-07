@@ -4,6 +4,7 @@ export default proof({
   label: "prf:categorical-irreducible",
   title: "Proof of Irreducibility from observability",
   uses: ["lem:categorical-irreducible"],
+  cites: ["kassel1995"],
   lean: { ref: "qou:QOU.categorical_irreducible",
     validation: "leanok",
   },
