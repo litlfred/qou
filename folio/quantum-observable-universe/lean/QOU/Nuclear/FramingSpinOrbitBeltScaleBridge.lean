@@ -251,7 +251,7 @@ theorem protonPin_spinOrbit_couplings_placement
   have h4u : IsUnit (qFour q) :=
     isUnit_iff_ne_zero.mpr (by unfold qFour; rw [Ring.inverse_eq_inv']; positivity)
   have ⟨hsimp_rho, _, _, htv_gt', htv_lt'⟩ :=
-    shermanMorrisonSpectralCushion_and_qtet_enclosures.2.2 (by linarith only [hq_lo])
+    kenyonRho_turaevViro_q0_window_evaluation (by linarith only [hq_lo])
       (by linarith only [hq_hi])
       (isUnit_iff_ne_zero.mpr hqpos.ne') h3u h4u hρ0 hρsq
   have htv_gt : (1 / 10 : K) < turaevViroHinge q := by linarith only [htv_gt']
@@ -359,8 +359,10 @@ Bundles (i) parameter-free strand-twist cancellation in the Jones–Wenzl `2ℓ 
 (ii) exact equivalence between intruder occupancy `subshellDegeneracy ⟨N, ℓ, true⟩` and `#10835`'s
 equatorial belt perimeter `equatorialBeltLen ℓ = 2(ℓ + 1)` across `[2, 8, 20, 28, 50, 82, 126]`,
 (iii) positive-scale invariance (`S_leak` radial energy-unit indeterminacy) and exact hexagonal
-projection bounds `41 / 676 < C / ω < 4 / 53`, and (iv) exact proton-`q₀` placement of the bare
-Dirac, Turaev–Viro hinge, and Kenyon-weighted couplings. -/
+projection bounds `41 / 676 < C / ω < 4 / 53`. The placement of the bare Dirac, Turaev–Viro
+hinge and Kenyon-weighted couplings at the input `q₀` is an evaluation, not part of the package
+(owner card 2026-12-07: theorems stay symbolic in `q`; see
+`protonPin_spinOrbit_couplings_placement`, kept only as that evaluation). -/
 theorem framing_spinOrbit_belt_scale_package.{u} :
     (∀ {R : Type u} [CommRing R] (u_strand A : Rˣ) {ℓ : ℕ},
       1 ≤ ℓ →
@@ -375,15 +377,8 @@ theorem framing_spinOrbit_belt_scale_package.{u} :
     (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {ω C D : K},
       InZeroFPSevenMagicGapChamber ω C D →
       (41 / 676 : K) < C / ω ∧ C / ω < (4 / 53 : K) ∧
-      (1 / 53 : K) < D / ω ∧ D / ω < (11 / 430 : K)) ∧
-    (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q ρ : K},
-      (110997 / 100000 : K) ≤ q → q ≤ (110998 / 100000 : K) →
-      0 ≤ ρ → ρ ^ 2 = kenyonRhoSq q →
-      InMayerJensenIntruderCone (1 : K) ((q - 1) / 2) ((q - 1) / 4) ∧
-      InMayerJensenIntruderCone (1 : K) (turaevViroHinge q / 2) (turaevViroHinge q / 4) ∧
-      (∀ D : K, ¬ InZeroFPSevenMagicGapChamber (1 : K) ((q - 1) / 2) D) ∧
-      InZeroFPSevenMagicGapChamber (1 : K) (ρ * ((q - 1) / 2)) (11 / 500)) := by
-  refine ⟨?_, ⟨?_, mayerJensen_and_equatorialBelt_closures_agree.2.2.1⟩, ?_, ?_⟩
+      (1 / 53 : K) < D / ω ∧ D / ω < (11 / 430 : K)) := by
+  refine ⟨?_, ⟨?_, mayerJensen_and_equatorialBelt_closures_agree.2.2.1⟩, ?_⟩
   · intro R _ u_strand A ℓ hℓ
     exact dressedRibbonTwist_spinOrbit_ratio_eq u_strand A hℓ
   · intro N ℓ hℓ
@@ -391,10 +386,6 @@ theorem framing_spinOrbit_belt_scale_package.{u} :
     exact ⟨h1, h4⟩
   · intro K _ _ _ ω C D hc
     exact inZeroFPSevenMagicGapChamber_projection_bounds hc
-  · intro K _ _ _ q ρ hlo hhi hρ0 hρsq
-    obtain ⟨_, _, hmj_d, hmj_tv, _, _, hno_d, _, _, _, _, hch_K⟩ :=
-      protonPin_spinOrbit_couplings_placement hlo hhi hρ0 hρsq
-    exact ⟨hmj_d, hmj_tv, hno_d, hch_K⟩
 
 end ScaleWindowAndPlacement
 
