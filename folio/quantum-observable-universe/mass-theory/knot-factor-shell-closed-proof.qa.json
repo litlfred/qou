@@ -58,6 +58,23 @@
         "reviewed_at": "2026-12-07T14:15:47.000Z",
         "reviewed_sha": "b7fded9060d3f8694236b900b244d9d0a4a39e53",
         "evidence": "The false Application paragraph (claiming 56Fe and 208Pb are Z = N) has been removed from the proof; no nuclear identifications remain. The separate mathematical gap is recorded under da-non-sequitur (fail)."
+      },
+      {
+        "field_hash": {
+          "md": "a4e55833f7e0",
+          "ts": "f11d499e91ae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:46:53.000Z",
+        "reviewed_sha": "d5303b8eb58ed83875fddeda3b360309fb6c9e63",
+        "evidence": "The application list of nuclei (two of which were not Z = N) is gone; the proof makes no claim about specific nuclei. The sign-block remark (product 1 for every braid, so (E) needs w_(1^n) = 0) is a direct scalar computation."
       }
     ],
     "bib-cite-resolves": [
@@ -292,6 +309,23 @@
         "reviewed_at": "2026-12-07T14:15:47.000Z",
         "reviewed_sha": "b7fded9060d3f8694236b900b244d9d0a4a39e53",
         "evidence": "Gap stands and is in the statement: chi_lambda(beta beta*) = delta_{lambda,(n)} chi_(n)(1)^2 is false for lambda = (1^n), since the sign character sends every braid generator to a nonzero scalar, so chi_(1^n)(beta beta*) != 0; and beta beta* is invertible, so it cannot project onto e_(n) for n >= 2. The proof's 'Wigner pairing annihilates non-trivial blocks' is asserted without computation. Needs a statement change (owner card). The nuclei Application list was removed from the proof."
+      },
+      {
+        "field_hash": {
+          "md": "a4e55833f7e0",
+          "ts": "f11d499e91ae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:46:53.000Z",
+        "reviewed_sha": "d5303b8eb58ed83875fddeda3b360309fb6c9e63",
+        "evidence": "Owner-approved restatement applied: the corollary now assumes hypothesis (E) (vanishing character products on weighted non-trivial blocks) and concludes a = w_(n). The proof splits the spectral sum into zero-weight blocks, weighted blocks killed by (E), and the trivial block, whose product chi(beta)chi(beta*) = q^e q^-e = 1 = d^2 follows from the 1-dimensional trivial representation. Each step is justified; the Wigner-pairing appeal is gone."
       }
     ],
     "da-lean-narrative-divergence": [

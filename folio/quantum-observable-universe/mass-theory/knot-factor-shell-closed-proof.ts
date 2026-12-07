@@ -2,9 +2,9 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:knot-factor-shell-closed",
-  title: "Proof of Shell-closed $Z = N$ even-even nuclei give $a = 1$ exactly",
-  uses: ["cor:knot-factor-shell-closed"],
+  title: "Proof that the knot factor is the trivial-block weight under the shell-closure equilibrium hypothesis",
+  uses: ["cor:knot-factor-shell-closed", "prop:knot-factor-spectral-form"],
   authorNotes: [
-    { kind: "caveat", date: "2026-12-07", body: "Open gap: the statement's projection claim chi_lambda(beta beta*) = delta_{lambda,(n)} chi_(n)(1)^2 fails for the sign character, which is a product of nonzero scalars (-q^{-1} or its inverse) on any braid word, and beta beta* is invertible so it cannot project onto the non-invertible idempotent e_(n) for n >= 2. The proof's appeal to the Wigner pairing does not compute any block. A statement change is needed. The former Application paragraph (a list of nuclei, two of which are not Z = N) was removed from the proof." },
+    { kind: "note", date: "2026-12-07", body: "Rewritten against the restated corollary (owner-approved statement fix). The former open gap (the projection claim failed on the sign block) is closed by the restatement: the statement now assumes hypothesis (E) on the weighted non-trivial blocks, and the trivial block's contribution is computed from the one-dimensional trivial representation. The closing paragraph records why (E) needs w_(1^n) = 0. The appeal to the Wigner pairing is gone; it computed no block." },
   ],
 });
