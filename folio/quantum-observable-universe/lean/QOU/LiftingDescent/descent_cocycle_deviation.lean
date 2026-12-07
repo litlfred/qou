@@ -52,7 +52,12 @@ class DescentCocycleContext where
 /-- **Cocycle deviation under central extension**
     ([`rem:descent-cocycle-deviation`]).
 
-    `g_{ijk}^{(n+1)} = a_{ij} · a_{jk} · a_{ik}⁻¹ · g_{ijk}^{(n)}`. -/
+    `g_{ijk}^{(n+1)} = a_{ij} · a_{jk} · a_{ik}⁻¹ · g_{ijk}^{(n)}`.
+
+    Not derived here: this returns the class field
+    `DescentCocycleContext.claim_cocycle_deviation` as it is, so the
+    content is carried by that hypothesis. A derivation is pending (§3b
+    placeholder). -/
 -- Ref: [leitner2026] quantum-observable-universe/lifting-and-descent/descent-cocycle-deviation.md
 theorem descent_cocycle_deviation
     [ctx : DescentCocycleContext] (n i j k : ℕ) :
@@ -63,7 +68,11 @@ theorem descent_cocycle_deviation
   ctx.claim_cocycle_deviation n i j k
 
 /-- **Twisted Čech 2-cocycle equation** (corollary of the deviation
-    formula). -/
+    formula).
+
+    Not derived here: this returns the class field
+    `DescentCocycleContext.claim_cech_cocycle` as it is, so the content is
+    carried by that hypothesis. A derivation is pending (§3b placeholder). -/
 -- Ref: [leitner2026] quantum-observable-universe/lifting-and-descent/descent-cocycle-deviation.md
 theorem twisted_cech_cocycle_equation
     [ctx : DescentCocycleContext] (n i j k : ℕ) :
