@@ -1938,15 +1938,19 @@ noncomputable def frobHopfM2 (u : Rˣ) : QOU.FrobeniusHopfData (CartanCat R u) w
     apply CartanCat.Hom.ext
     simp only [CartanCat.comp_hom, counitAC, antipodeAC, mkHomBasisTo, fh_comp]
     exact fh_inj anti_counit_M2
-  antipode_involutive := by
-    apply CartanCat.Hom.ext
-    simp only [CartanCat.comp_hom, CartanCat.id_hom, antipodeAC, mkHomBasisTo, FreeFin.id_eq,
-      fh_comp]
-    exact fh_inj anti_involutive_M2
   antipode_frobeniusForm := by
     apply CartanCat.Hom.ext
     simp only [CartanCat.comp_hom, counitAC, antipodeAC, mkHomBasisTo, fh_comp]
     exact fh_inj anti_counit_M2
+
+/-- `S ∘ S = 𝟙` holds on this model: a theorem about it, no longer an aether axiom
+    (axiom 5 of `def:frobenius-hopf-aether` dropped, owner 2026-12-05). -/
+theorem frobHopfM2_antipode_involutive (u : Rˣ) :
+    (frobHopfM2 (R := R) u).antipode ≫ (frobHopfM2 (R := R) u).antipode = 𝟙 (frobHopfM2 (R := R) u).obj := by
+  apply CartanCat.Hom.ext
+  simp only [CartanCat.comp_hom, CartanCat.id_hom, antipodeAC, mkHomBasisTo, FreeFin.id_eq,
+    fh_comp]
+  exact fh_inj anti_involutive_M2
 
 lemma frobenius_symmetric_M2 (u : Rˣ) (f : objA (R := R) u ⟶ objA u) :
     (frobHopfM2 u).leftTrace f = (frobHopfM2 u).rightTrace f := by

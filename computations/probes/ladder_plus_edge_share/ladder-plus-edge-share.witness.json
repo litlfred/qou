@@ -169,5 +169,7 @@
   "weighted_abs_pct": "4.77",
   "median_signed_pct": "4.294",
   "rms_MeV": "73.35"
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

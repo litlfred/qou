@@ -1,4 +1,6 @@
 """Pairing scale trials, fixed in PREREGISTRATION.md. Diagnostic; AME2020 only as comparison. mpmath."""
+from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.witness import q0_stamped
 import sys, os, json
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD)
@@ -46,10 +48,10 @@ for name, f in T.items():
     ratios = {}; vals = []
     for b in bands:
         A = int(Am[b]); v = f(A); vals.append((A, v)); ratios[str(b)] = mp.nstr(v/tgt[b], 4)
-    slope = (math.log(float(vals[2][1])/float(vals[0][1])))/math.log(vals[2][0]/vals[0][0])
-    ok = all(0.5 <= float(r) <= 2 for r in ratios.values()) and -0.40 <= slope <= -0.15
-    res["trials"][name] = {"ratio_to_AME_Delta3": ratios, "slope": round(slope, 3), "passes": ok}
+    slope = mp.log(vals[2][1]/vals[0][1])/mp.log(mp.mpf(vals[2][0])/vals[0][0])
+    ok = all(mp.mpf("0.5") <= mp.mpf(r) <= 2 for r in ratios.values()) and mp.mpf("-0.40") <= slope <= mp.mpf("-0.15")
+    res["trials"][name] = {"ratio_to_AME_Delta3": ratios, "slope": mp.nstr(slope, 6), "passes": ok}
 # needed G (diagnostic): G_needed = 2*Delta/Omega vs eps/A
 res["G_needed_over_eps_per_A"] = {str(b): mp.nstr(2*tgt[b]/omega(int(Am[b]))/(eps/int(Am[b])), 4) for b in bands}
-res["Atarget_slope"] = round(math.log(float(tgt[bands[2]])/float(tgt[bands[0]]))/math.log(Am[bands[2]]/Am[bands[0]]), 3)
-print(json.dumps(res, indent=1)); json.dump(res, open(os.path.join(HERE, "pairing-scale.witness.json"), "w"), indent=1)
+res["Atarget_slope"] = mp.nstr(mp.log(tgt[bands[2]]/tgt[bands[0]])/mp.log(mp.mpf(Am[bands[2]])/Am[bands[0]]), 6)
+print(json.dumps(res, indent=1, default=_mpf_strict_json_default)); json.dump(q0_stamped(res, "proton"), open(os.path.join(HERE, "pairing-scale.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

@@ -38,11 +38,12 @@
 
 import QOU.Transcendental.BraidKnotOctonion.KashaevLogAsymptotic
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
+import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 import Mathlib.Analysis.Real.Pi.Bounds
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 /-- **Two regular ideal tetrahedra.**  `Vol(4₁) = 2 · (3Λ(π/3))`. -/
 theorem vol41_eq_two_regular_tetrahedra : VOL_4_1 = 2 * (3 * Lob (π / 3)) := by

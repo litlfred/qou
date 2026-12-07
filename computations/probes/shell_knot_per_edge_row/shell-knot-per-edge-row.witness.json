@@ -196,5 +196,7 @@
   49,
   54,
   55
- ]
+ ],
+ "q0Anchor": "independent",
+ "q0AnchorReason": "snappy hyperbolic volumes and FCC shell geometry; never reads q0"
 }

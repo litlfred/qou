@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Preregistered test (PREREGISTRATION.md): do two-nucleon Tait networks W(k0,k1;m) give c=3?"""
 from __future__ import annotations
+from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.witness import q0_stamped
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 import json, sys
 from pathlib import Path
@@ -12,6 +14,7 @@ from qou_substrate.constants import q_at
 from high_energy_folding_rebound_probe import build_h6_tait_edges, eff_res_mp
 
 WORK_DPS = 80
+set_compute_dps(WORK_DPS)
 TARGETS = {"c_d32": mp.mpf("2.987793"), "c_dstar": mp.mpf("2.912916")}
 WIN = mp.mpf("0.03")
 
@@ -54,6 +57,6 @@ def main():
                                         mp.nstr(max(r["ceff"] for r in rows if "ceff" in r), 5)],
                                "tot": [mp.nstr(min(r["tot"] for r in rows if "tot" in r), 5),
                                        mp.nstr(max(r["tot"] for r in rows if "tot" in r), 5)]}}
-    Path(__file__).with_name("k6-network.witness.json").write_text(json.dumps(out, indent=1))
-    print(json.dumps(out, indent=1))
+    Path(__file__).with_name("k6-network.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default))
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 main()

@@ -235,8 +235,10 @@ def main():
                                  model_frac_zero_gap=mp.mpf(zero) / len(model),
                                  frac_beta_star_at_grid_edge=mp.mpf(edge) / nb)
         print(lo, hi, P._fmt(M1[f"A{lo}-{hi}"]), flush=True)
-    d17 = {"A17-56": mp.mpf("1.23672737472"), "A57-150": mp.mpf("0.541925397817"),
-           "A151-300": mp.mpf("0.343193129329")}
+    import json as _json
+    _oes = _json.loads((Path(__file__).resolve().parent / "light_band_oes"
+                        / "light-band-oes-smooth-curvature.witness.json").read_text())["data"]
+    d17 = {k: mp.mpf(_oes[k]["ame_mean"]) for k in ("A17-56", "A57-150", "A151-300")}
 
     # M2: beta* for doubly magic nuclei and the rare-earth band
     M2 = {}

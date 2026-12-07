@@ -1246,17 +1246,21 @@ def matFrobHopf (d : ℕ) : QOU.FrobeniusHopfData (FinMatObj R) where
   antipode_counit := by
     refine hom_eq_of_act_stdVec fun ⟨i, j⟩ => ?_
     by_cases hij : i = j <;> simp [hij, eq_comm]
-  antipode_involutive := by
-    show matAntipode d ≫ matAntipode d = 𝟙 (matObj R d)
-    unfold matAntipode
-    rw [permHom_comp]
-    have htr : (Equiv.prodComm (Fin d) (Fin d)).trans (Equiv.prodComm (Fin d) (Fin d)) =
-        Equiv.refl ((matObj R d).carrier) := by ext ⟨i, j⟩ <;> rfl
-    rw [htr]
-    exact permHom_refl (matObj R d)
   antipode_frobeniusForm := by
     refine hom_eq_of_act_stdVec fun ⟨i, j⟩ => ?_
     by_cases hij : i = j <;> simp [hij, eq_comm]
+
+/-- `S ∘ S = 𝟙` holds on this model: a theorem about it, no longer an aether axiom
+    (axiom 5 of `def:frobenius-hopf-aether` dropped, owner 2026-12-05). -/
+theorem matFrobHopf_antipode_involutive (d : ℕ) :
+    (matFrobHopf (R := R) d).antipode ≫ (matFrobHopf (R := R) d).antipode = 𝟙 (matFrobHopf (R := R) d).obj := by
+  show matAntipode d ≫ matAntipode d = 𝟙 (matObj R d)
+  unfold matAntipode
+  rw [permHom_comp]
+  have htr : (Equiv.prodComm (Fin d) (Fin d)).trans (Equiv.prodComm (Fin d) (Fin d)) =
+      Equiv.refl ((matObj R d).carrier) := by ext ⟨i, j⟩ <;> rfl
+  rw [htr]
+  exact permHom_refl (matObj R d)
 
 /-- `frobeniusForm = counit` holds definitionally on `matFrobHopf d`. -/
 @[simp] theorem matFrobHopf_frobeniusForm_eq_counit (d : ℕ) :

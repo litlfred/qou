@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Input-alignment averaging probe. Preregistration: PREREGISTRATION.md (committed first, incl. Addendum A).
 Exact in Q(q) with sympy; numerals mpmath at proton pin q0 = 1.1099785827513808. No fitted parameter."""
+from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.witness import q0_stamped
 import itertools, json, math
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from fractions import Fraction
@@ -9,8 +12,8 @@ import sympy as sp
 import mpmath as mm
 set_compute_dps(40)
 q = sp.symbols("q", positive=True)
-Q0 = mm.mpf("1.1099785827513808")
-ev = lambda e: mm.mpf(str(sp.N(sp.sympify(e).subs(q, sp.Float("1.1099785827513808", 50)), 40)))  # noqa: E731
+Q0 = Q_MP
+ev = lambda e: mm.mpf(str(sp.N(sp.sympify(e).subs(q, sp.Float(Q_50_DIGIT_STR, 50)), 40)))  # noqa: E731
 
 S3 = list(itertools.permutations(range(3)))
 def length(p): return sum(1 for i in range(3) for j in range(i + 1, 3) if p[i] > p[j])
@@ -97,11 +100,11 @@ for tn, tv in targets.items():
     tv = mm.mpf(tv)
     h = [k for k, v in pool.items() if v > 0 and abs(v - tv) / tv < mm.mpf("0.05")]
     hits[tn] = h
-    nulls[tn] = float(len(vals) * mm.log(mm.mpf("1.05") / mm.mpf("0.95")) / mm.log(hi / lo))
+    nulls[tn] = mm.nstr(len(vals) * mm.log(mm.mpf("1.05") / mm.mpf("0.95")) / mm.log(hi / lo), 30)
 out = {"q0": "1.1099785827513808", "n_pool": len(pool), "rows": rows, "addendum_A": tab,
        "hits": hits, "null_expected_hits": nulls, "pool": {k: str(mm.nstr(v, 12)) for k, v in pool.items()}}
-Path(__file__).with_name("input-alignment.witness.json").write_text(json.dumps(out, indent=1))
+Path(__file__).with_name("input-alignment.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default))
 print("pool", len(pool))
 for r in rows: print(r["set"], r["rule"], r["class"], r["exact"], r["value"][:10])
-print(json.dumps(tab, indent=1))
-for t in targets: print(t, "hits:", len(hits[t]), "null %.2f" % nulls[t], hits[t][:6])
+print(json.dumps(tab, indent=1, default=_mpf_strict_json_default))
+for t in targets: print(t, "hits:", len(hits[t]), "null %.2f" % float(nulls[t]), hits[t][:6])

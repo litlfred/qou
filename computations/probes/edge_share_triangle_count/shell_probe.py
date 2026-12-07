@@ -2,6 +2,7 @@
 """Shell-included share test (PREREGISTRATION_SHELL.md). Needs PR 12115 evaluator in /tmp/ev."""
 import statistics, json
 from common import *
+from qou_substrate.precision import fmt
 RULES=("R0","R1","N1","N5","N6")
 rows={}
 for (Z,N),B in sorted(ame.items(),key=lambda kv:(sum(kv[0]),kv[0][0])):
@@ -25,8 +26,8 @@ big={k:v for k,v in rows.items() if sum(k)>=5}; hold={k:v for k,v in big.items()
 light={n:{r:mp.nstr(rows[zn][r],4) for r in RULES} for n,zn in (("2H",(1,1)),("3H",(1,2)),("3He",(2,1)),("4He",(2,2)))}
 byA={}
 for (Z,N),v in hold.items(): byA.setdefault(Z+N,[]).append(v)
-perA={A:{r:float(statistics.median([x[r] for x in vs])) for r in RULES} for A,vs in sorted(byA.items()) if A>=7}
-band={r:max(abs(v[r]) for v in perA.values()) for r in RULES}
+perA={A:{r:statistics.median([x[r] for x in vs]) for r in RULES} for A,vs in sorted(byA.items()) if A>=7}
+band={r:fmt(max(abs(v[r]) for v in perA.values())) for r in RULES}
 out={"light":light,"all":st(big),"holdout":st(hold),"max_perA_band":band}
 print(json.dumps(out,indent=1))
 (HERE/"shell-share.witness.json").write_text(json.dumps({"schema":"witness/v1","producer":"computations/probes/edge_share_triangle_count/shell_probe.py","audit_only":True,"free_parameters":0,"q0Anchor":"proton","result":out},indent=1,default=str)+"\n")

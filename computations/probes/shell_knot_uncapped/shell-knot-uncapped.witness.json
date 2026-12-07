@@ -1,7 +1,7 @@
 {
  "R1": {
   "closure_hits": 1,
-  "control_hits": 4,
+  "control_hits": 2,
   "passes": false,
   "exps_at_closures": {
    "4": [
@@ -76,8 +76,8 @@
    "20": "30.0171452397",
    "25": "0.0",
    "35": "30.0171452397",
-   "41": "34.5847302227",
-   "63": "0.0"
+   "41": "0.0",
+   "63": "33.6797836508"
   },
   "hyperbolic_at_closures": {
    "4": true,
@@ -86,16 +86,16 @@
    "20": true,
    "25": false,
    "35": true,
-   "41": true,
-   "63": false
+   "41": false,
+   "63": true
   },
   "reference_matches": {},
-  "distinct_volumes": 18,
-  "n_hyperbolic": 42
+  "distinct_volumes": 16,
+  "n_hyperbolic": 29
  },
  "R2": {
-  "closure_hits": 1,
-  "control_hits": 4,
+  "closure_hits": 2,
+  "control_hits": 5,
   "passes": false,
   "exps_at_closures": {
    "4": [
@@ -164,28 +164,28 @@
    ]
   },
   "volumes_at_closures": {
-   "4": "0.0",
-   "10": "0.0",
+   "4": "33.6797836508",
+   "10": "33.6797836508",
    "14": "35.5269123438",
-   "20": "0.0",
-   "25": "0.0",
-   "35": "0.0",
+   "20": "33.6797836508",
+   "25": "33.6797836508",
+   "35": "33.6797836508",
    "41": "35.5269123438",
-   "63": "0.0"
+   "63": "33.6797836508"
   },
   "hyperbolic_at_closures": {
-   "4": false,
-   "10": false,
+   "4": true,
+   "10": true,
    "14": true,
-   "20": false,
-   "25": false,
-   "35": false,
+   "20": true,
+   "25": true,
+   "35": true,
    "41": true,
-   "63": false
+   "63": true
   },
   "reference_matches": {},
   "distinct_volumes": 13,
-  "n_hyperbolic": 40
+  "n_hyperbolic": 59
  },
  "control_n": [
   7,
@@ -196,5 +196,7 @@
   49,
   54,
   55
- ]
+ ],
+ "q0Anchor": "independent",
+ "q0AnchorReason": "snappy hyperbolic volumes and FCC shell geometry; never reads q0"
 }

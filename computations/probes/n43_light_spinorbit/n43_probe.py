@@ -1,8 +1,9 @@
+from qou_substrate.constants import M_P_MEV_STR, Q_MP  # noqa: E402
 from mpmath import mp, mpf, cbrt
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 set_compute_dps(40)
-HC = mpf('197.3269804'); MPI = mpf('139.57039'); MP = mpf('938.272')
-q0 = mpf('1.1099785827513808')
+HC = mpf('197.3269804'); MPI = mpf('139.57039'); MP = mpf(M_P_MEV_STR)
+q0 = Q_MP
 lam = HC / MPI
 hb2m = HC**2 / MP
 for A in (5, 6, 7):

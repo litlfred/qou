@@ -1,3 +1,4 @@
+from qou_substrate.constants import Q_MP  # noqa: E402
 import mpmath as mp, sys
 sys.path.insert(0, '../electron_thermal_hn')
 src = open('../electron_thermal_hn/hn_probe.py').read().split('def run')[0]
@@ -10,7 +11,7 @@ def gs(n, q):
         if best is None or w[0] < best[0]: best = (w[0], sh, cs, H, V[:, 0])
     return best
 for n in (3, 4):
-    for q in (mp.mpf('1.1099785827513808'), mp.mpf(2), mp.mpf(3)):
+    for q in (Q_MP, mp.mpf(2), mp.mpf(3)):
         E0, sh, cs, H, psi = gs(n, q)
         L = {}
         for k in range(2, n+1):

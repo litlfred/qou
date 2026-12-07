@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "polya-szego1925-aufgaben-lehrsaetze-band2",
+  "type": "book",
+  "title": "Aufgaben und Lehrsaetze aus der Analysis, Zweiter Band: Funktionentheorie, Nullstellen, Polynome, Determinanten, Zahlentheorie",
+  "author": [
+    {
+      "family": "Polya",
+      "given": "Georg"
+    },
+    {
+      "family": "Szego",
+      "given": "Gabor"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1925
+      ]
+    ]
+  },
+  "note": "ACCESS: Springer 1925; the owner-supplied PDF (440 pp, OCR text layer) is the 1945 Dover reprint published under the US Alien Property Custodian licence A-692; copyright status of the underlying work not established (both authors d. 1985): NOT placed in library/. Contains the integer-valued-function section (Palermo 1915 cited at problem 88) and one Carlson 1921 citation (problem 168, integer power series). Keyword search of the OCR found no statement of Carlson's interpolation theorem (OCR is noisy, so this is not a proof of absence); the wanted-list cites Part III of the English edition, which this German Band II does not match. Wanted item 2, partial."
+}

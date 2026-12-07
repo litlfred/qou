@@ -4,6 +4,7 @@ export default example({
   label: "ex:torus-ns-regular",
   title: "The torus quantum universe: $\\chi(A) = 0$ and NS regularity",
   uses: [
+    "conj:fibre-rank-naturality",
     "def:ns-obstruction",
     "thm:ns-singularity-descartes",
   ],
@@ -15,6 +16,7 @@ export default example({
     "contrast",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-06", body: "**Conditional on `conj:fibre-rank-naturality`.** The dimension `dim su(2) = 3` used here is `n^2 - 1` at `n = 2`, which is conditional on rank-naturality. Nothing here is Derived; no instance of the rank-naturality class is asserted for the framework. See litlfred/qou#12554." },
     {
       kind: "refined-framing",
       date: "2026-11-15",

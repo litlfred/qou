@@ -3,6 +3,7 @@
 computations/probes/magnetic_moment_definition/rank_projected_moment_probe.py (50 dps).
 q0 is the recorded proton pin literal (the q_parameter import is broken in this container,
 E_CROSS_MP missing), passed to the old probe through a stub module."""
+from qou_substrate.constants import Q_MP  # noqa: E402
 import io, sys, types, runpy, contextlib
 from pathlib import Path
 from mpmath import mp, mpf
@@ -10,7 +11,7 @@ import sympy as sp
 
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 set_compute_dps(50)
-Q0 = mpf("1.1099785827513808")  # recorded proton pin (same literal the rank probe uses for sv)
+Q0 = Q_MP  # recorded proton pin (same literal the rank probe uses for sv)
 stub = types.ModuleType("q_parameter"); stub.Q_MP = Q0
 sys.modules["q_parameter"] = stub
 HERE = Path(__file__).resolve().parent

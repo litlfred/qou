@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-24T13:26:21.248666+00:00",
-  "commitSha": "095fe21a9554d7dcc0235070203b9450ce983da0",
+  "computedAt": "2026-12-06T04:46:10.158398+00:00",
+  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
   "assertions": [
     {
       "name": "at_least_one_sinh_candidate_matches_c3_sign",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 6,
   "computation": "qbeta-reeb-sinh-parity-probe",
   "scriptFile": "qbeta_reeb_sinh_parity_probe.py",
   "scriptHash": "dd283003f0dd",
-  "scriptCommitSha": "c4ab12b6302fa62343f303820d6efb8e2667719d",
+  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -32,14 +32,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -52,9 +50,9 @@
   "data": {
     "eta_proton": "0.104340720319519512315906279973072397053744280828984303250862",
     "eta_muon": "0.104340731933579787492493769163872830029930916836723181184440",
-    "c3_target_proton": "-2.06934257711516783787971951724962858902203099810343886691284",
-    "c3_target_muon": "-2.01986031187400546349321995587646029747377592135260349078716",
-    "c3_slope_dc3_deta": "4260548.34130004675323017958533857779391303495304401742636304",
+    "c3_target_proton": "-1.76045485833244113729941248537926622785094931846760078724592",
+    "c3_target_muon": "-1.71097277973195176697774085810501554513190946153355049220390",
+    "c3_slope_dc3_deta": "4260532.27106547056604696302649081380908686088056232351894431",
     "ladder_inv_u3": "1618468.22929443317814446757022999386841248777383784810120158",
     "candidates": [
       {
@@ -64,7 +62,7 @@
         "sign_matches_c3": true,
         "dS_deta": "-1.00544843396057090031954418578487931159064947010075527663169",
         "swing_direction_matches": false,
-        "slope_ratio_c3_over_S": -4237460.815884195,
+        "slope_ratio_c3_over_S": -4237444.832732764,
         "observable_match": false
       },
       {
@@ -74,7 +72,7 @@
         "sign_matches_c3": true,
         "dS_deta": "-2.01089686792114180063908837156975862318129894020151055326337",
         "swing_direction_matches": false,
-        "slope_ratio_c3_over_S": -2118730.4079420976,
+        "slope_ratio_c3_over_S": -2118722.416366382,
         "observable_match": false
       },
       {
@@ -84,7 +82,7 @@
         "sign_matches_c3": true,
         "dS_deta": "-1.54911044051618395092378786881952992778492602825755177264096",
         "swing_direction_matches": false,
-        "slope_ratio_c3_over_S": -2750319.299300814,
+        "slope_ratio_c3_over_S": -2750308.9254538915,
         "observable_match": false
       },
       {
@@ -94,7 +92,7 @@
         "sign_matches_c3": true,
         "dS_deta": "-3.14817833337926242537098883662892393175342004228196393093234",
         "swing_direction_matches": false,
-        "slope_ratio_c3_over_S": -1353337.673449637,
+        "slope_ratio_c3_over_S": -1353332.5688358336,
         "observable_match": false
       },
       {
@@ -104,7 +102,7 @@
         "sign_matches_c3": true,
         "dS_deta": "-1.49982476597663673488883912569019400996291413902405847285592",
         "swing_direction_matches": false,
-        "slope_ratio_c3_over_S": -2840697.418758596,
+        "slope_ratio_c3_over_S": -2840686.7040171535,
         "observable_match": false
       },
       {
@@ -114,7 +112,7 @@
         "sign_matches_c3": true,
         "dS_deta": "-2.80435973298644535708538686370056730818273259602452848674935",
         "swing_direction_matches": false,
-        "slope_ratio_c3_over_S": -1519258.84942117,
+        "slope_ratio_c3_over_S": -1519253.1189742566,
         "observable_match": false
       },
       {
@@ -124,7 +122,7 @@
         "sign_matches_c3": true,
         "dS_deta": "-3.09822088103236790184757573763905985556985205651510354528192",
         "swing_direction_matches": false,
-        "slope_ratio_c3_over_S": -1375159.649650407,
+        "slope_ratio_c3_over_S": -1375154.4627269458,
         "observable_match": false
       }
     ],

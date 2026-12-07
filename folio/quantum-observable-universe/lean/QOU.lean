@@ -186,6 +186,11 @@ import QOU.Core.GammaGammaIsospinChannel
 import QOU.Core.GammaGammaVertexEigenvalues
 import QOU.Core.CoordinationSurfaceDeficit
 import QOU.Core.CoordinationBulkCriterion
+import QOU.Core.SurfaceExponentChainAlgebra
+import QOU.Core.PeriodPhaseAlgebra
+import QOU.Core.BlochDefectCalculusAlgebra
+import QOU.Core.FiveTwoHornAlgebra
+import QOU.Core.FiveTwoHornGeneric
 import QOU.Core.IntegerComplementIm
 import QOU.Core.BringCycleCount
 import QOU.Core.Fig8Li2Zeta6Motivic
@@ -254,6 +259,11 @@ import QOU.Transcendental.Bridges.Liouville.CuspExcursion
 import QOU.Core.ConjectureCutForms
 import QOU.Transcendental.Realisation.ConjectureCutRealisation
 import QOU.Core.AlternatingSeriesStep
+import QOU.Core.KashaevSaddleFloor
+import QOU.Core.KashaevWindow
+import QOU.Core.LogSinCut
+import QOU.Core.SinPiCut
+import QOU.Core.CutLeOrder
 import QOU.Core.PeriodConjectureCuts
 import QOU.Transcendental.Bridges.Periods.Catalan
 import QOU.Transcendental.Bridges.Periods.ClausenPiThird
@@ -307,7 +317,8 @@ import QOU.Core.GammaMonomialCuts
 import QOU.Core.GammaMonomialAlgebra
 import QOU.Core.BraidSpectralConjectures
 import QOU.Core.PolylogTermAlgebra
-import QOU.Core.PolylogBernoulliCoeff
+import QOU.Core.PolylogCoefficientIdentities
+import QOU.Transcendental.Core.PolylogBernoulliCoeff
 import QOU.Transcendental.Bridges.Gamma.GammaMonomial
 import QOU.Core.CutArithmeticSigned
 import QOU.Transcendental.Realisation.CutArithmeticSignedRealisation
@@ -388,7 +399,11 @@ import QOU.Transcendental.MassTheory.Cl2PentagonFromBlochWigner
 import QOU.Transcendental.MassTheory.BlochGroupComplex
 import QOU.Transcendental.MassTheory.QWalkHeatKernel
 import QOU.Transcendental.MassTheory.MuonCarrierHeckeObstruction
+import QOU.Core.NonnegSumProd
 import QOU.Transcendental.MassTheory.KashaevValueCarrier
+import QOU.Transcendental.MassTheory.KashaevCarrierFacts
+import QOU.Transcendental.MassTheory.KashaevCarrierBridge
+import QOU.Transcendental.MassTheory.HbarDerivativeCarrier
 import QOU.Transcendental.MassTheory.LevelWeightSign
 import QOU.MassTheory.LevelWeightEnergy
 import QOU.MassTheory.MuonLevelRatio
@@ -794,6 +809,8 @@ import QOU.Transcendental.BraidKnotOctonion.LobNearZero
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingVolume
+import QOU.Core.TwistFillingNZAlgebra
+import QOU.Core.FillingContraction
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingNZ
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.KashaevFactorSigns
@@ -823,6 +840,7 @@ import QOU.MassTheory.LinkingWeightWedderburn
 -- imported it, so it was invisible to blueprint/doc-gen import walks.
 import QOU.MassTheory.BondFactorClassicalFloor
 import QOU.MassTheory.TwoRowTwoColumnCollision
+import QOU.MassTheory.TwoTermTowerCounts
 import QOU.MassTheory.TraceConventionGate
 import QOU.MassTheory.NeutronProtonEMSign
 import QOU.MassTheory.PhotonClaspChargeForm
@@ -1963,6 +1981,7 @@ import QOU.Observations.GenuineDyadicBirthday
 import QOU.Observations.DyadicBirthdayHyperreal
 import QOU.Observations.DiophantineBirthday
 import QOU.Observations.DiophantineBirthdayScope
+import QOU.Observations.DiophantineBirthdayTrajectory
 import QOU.Transcendental.Observations.DiophantineBirthdayTrajectory
 import QOU.Observations.GonshorConvergence
 import QOU.Transcendental.BirthdayAxiomAudit
@@ -2159,6 +2178,7 @@ import MathlibExt.RothSelection
 -- Both constants are inert in r, so log b is LINEAR in sum r_h -- which is what lets
 -- the log N on the two sides of b^{mq} <= H_0^{r_0 p} cancel.  The coordinate-vs-house
 -- comparison is Mathlib's basis_repr_norm_le_const_mul_house, so the arc assumes nothing.
+import QOU.Core.RothArithmetic
 import QOU.Transcendental.MathlibExt.RothSiegelBound
 -- The exchange between the two currencies the chain is stated in.  The selection produces
 -- heights and a threshold N; roth_contradiction_of_normalisation consumes real constants
@@ -2461,6 +2481,8 @@ import QOU.StandardModel.BringConjugationOnGm
 import QOU.StandardModel.ColourStrandCount
 import QOU.StandardModel.OrderTwentyFourSubgroupsArePointStabilisers
 import QOU.StandardModel.ComplexVolumeSignPlacement
+import QOU.StandardModel.QuarkWordMassDeterminant
+import QOU.StandardModel.QuarkTopRowFromWeightSymmetry
 import QOU.Confinement.HopfElectronTwoTermMass
 import QOU.Nuclear.LeptonTwoTermStokesCovariance
 import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
@@ -2569,6 +2591,12 @@ import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
 import QOU.Transcendental.StandardModel.AlphaEmBlochSuslinRealBridge
 import QOU.Transcendental.StandardModel.AlphaEmDysonChain
 import QOU.Transcendental.StandardModel.AlphaEmFormBFormCExclusive
+import QOU.Transcendental.StandardModel.AlphaEmFormCDefectPositivity
+import QOU.Transcendental.StandardModel.AlphaEmFormBIsZeroDefectFormC
+import QOU.Transcendental.StandardModel.AlphaEmFormBQedTwoLoopComparison
+import QOU.Core.AlphaEmFormBFormCAlgebra
+import QOU.Core.InnerRadiativeBoxAlgebra
+import QOU.Core.TwoStageFunctionalAdd
 import QOU.Transcendental.MassTheory.DeltaB3DilogIntegral
 import QOU.MassTheory.PhysicsProofGapsClosure
 import QOU.Observations.NVTowerDepthNinetyBridge
@@ -2901,6 +2929,7 @@ import QOU.BraidsAndKnots.HabiroAdicCutAndHahnTransseriesError
 import QOU.Observations.QCltTouchardRiordanMarkovTower
 import QOU.MassTheory.MTower.ChebyshevStates
 import QOU.MassTheory.MTower.ColourFidelity
+import QOU.MassTheory.MTower.ChainChartRecursion
 import QOU.MassTheory.MTower.SlotDividedPower
 import QOU.MassTheory.MTower.ContactSpectralFunctional
 import QOU.MassTheory.MTower.LogDetSubmodular
@@ -3085,6 +3114,7 @@ import QOU.Core.FourOneShapeDilogJet
 import QOU.Core.OctahedralShapeDilogJet
 import QOU.Core.FiveTwoShapeDilogJet
 import QOU.Core.WeightTwoMotivicLayer
+import QOU.Core.WeightTwoPeriodEval
 import QOU.Transcendental.BraidKnotOctonion.SchwarzChristoffelVolumeSqueeze
 import QOU.Nuclear.NineStrandConditionalDischarge
 import QOU.MassTheory.TriangulationBlochClass
@@ -3112,7 +3142,16 @@ import QOU.Transcendental.MathlibExt.Polylog.Clausen
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn
 import QOU.Core.BlochDefectJet
-import QOU.Core.BlochDefectJetTaylor
+import QOU.Transcendental.Core.HasseControl
+import QOU.Transcendental.Core.HasseControlTsum
+import QOU.Transcendental.Core.HasseControlSummable
+import QOU.Transcendental.Core.HasseControlMajorant
+import QOU.Transcendental.Core.HasseControlShift
+import QOU.Transcendental.Core.HasseControlDef
+import QOU.Core.NewtonDifference
+import QOU.Core.PadicNatDensity
+import QOU.Transcendental.Core.GammaLocatedCut
+import QOU.Transcendental.Core.BlochDefectJetTaylor
 import QOU.Transcendental.Core.BlochDefectJet
 import QOU.Transcendental.MassTheory.BlochDefectExactJet
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
@@ -3129,6 +3168,7 @@ import QOU.Core.QWalkHeatFactor
 import QOU.StandardModel.QWalkNeutrinoStabilisation
 import QOU.Transcendental.MassTheory.HeatKernelQDeformations
 import QOU.Core.QWalkDoobTransform
+import QOU.Core.QWalkKernelFactor
 import QOU.Transcendental.MassTheory.PerLoopPlaneReeb
 import QOU.Core.DiracHorizontalVerticalWeights
 import QOU.MassTheory.PerLoopMeasureBettiRoute

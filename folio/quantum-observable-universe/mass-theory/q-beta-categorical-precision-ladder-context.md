@@ -67,8 +67,8 @@ $q_0$-independent by definition. It is not **proved**: the $N{=}2$ factor is re-
 rather than derived. And it is Taylor-exact *for that series* — the
 normalised series (cosine factor inside) has $\tilde c_2 = c_2 - 1/8 = -9/8$; $c_k$ for $k \geq 3$ are at present **structural
 near-matches** — their empirical value swings with the $q_0$ anchor
-(e.g. $c_3$: $-2.0202$ at the on-hold muon-ratio $q_0$, $-2.0693$ at the proton-pinned
-$q_0$), so they are not yet Taylor-exact derivations. A near-match that
+(e.g. $c_3$, a unit-free coefficient in units of $u^3\approx6.2\times10^{-7}$ relative to the base $Q_\beta$: $-1.7110$ at the on-hold muon-ratio $q_0$, $-1.7605$ at the proton-pinned
+$q_0$, CODATA-2022 $Q_\beta$, $\sigma(c_3)\approx 0.79$), so they are not yet Taylor-exact derivations. A near-match that
 beats the experimental target is a genuine result *and* not a
 derivation. The permanent
 upgrade is to identify the $\mathfrak{Q}_\beta$ **Habiro element** whose Taylor

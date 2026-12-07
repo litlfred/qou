@@ -37,6 +37,7 @@
 -/
 import QOU.Transcendental.MassTheory.FiveTwoHornSplit
 import QOU.Transcendental.MathlibExt.RootsOfUnityProduct
+import QOU.Core.GeometricPochhammerSucc
 
 namespace QOU.Knot.FiveTwoHorn
 open Real QOU.Archimedean QOU.Knot.FigureEightVolume
@@ -48,9 +49,6 @@ theorem qPochZ_endpoint {N : ℕ} (hN : N ≠ 0) : qPochZ N (N - 1) = N := by
   unfold qPochZ
   rw [show Finset.Icc 1 (N - 1) = Finset.Ico 1 N by ext j; simp; omega]
   exact MathlibExt.prod_one_sub_zeta_pow hN (Complex.isPrimitiveRoot_exp N hN)
-
-theorem qPochZ_succ (N j : ℕ) : qPochZ N (j + 1) = qPochZ N j * (1 - zetaN N ^ (j + 1)) := by
-  unfold qPochZ; rw [Finset.prod_Icc_succ_top (by omega)]
 
 theorem qPochZ_ne_zero {N j : ℕ} (hj : j < N) : qPochZ N j ≠ 0 := by
   intro h
@@ -76,10 +74,10 @@ theorem innerF_rec {N : ℕ} (hN : N ≠ 0) {y : ℂ} (hy : y ^ N = 1) :
     have h1 := qPochZ_ne_zero (N := M + 1) (j := j) (by omega)
     have h2 := qPochZ_ne_zero (N := M + 1) (j := j + 1) (by omega)
     have h3 : (1 - z ^ (j + 1)) ≠ 0 := by
-      intro h0; apply h2; rw [qPochZ_succ, h0, mul_zero]
+      intro h0; apply h2; rw [show qPochZ (M + 1) (j + 1) = qPochZ (M + 1) j * (1 - z ^ (j + 1)) from QOU.Core.geomPoch_sub_succ z j, h0, mul_zero]
     simp only [hc]
-    rw [qPochZ_succ]; field_simp
-    exact div_self (pow_ne_zero 2 h3)
+    rw [show qPochZ (M + 1) (j + 1) = qPochZ (M + 1) j * (1 - z ^ (j + 1)) from QOU.Core.geomPoch_sub_succ z j]; field_simp
+    all_goals exact div_self (pow_ne_zero 2 h3)
   have hF : ∀ w : ℂ, innerF (M + 1) w = ∑ j ∈ Finset.range (M + 1), c j * w ^ j := by
     intro w; unfold innerF; refine Finset.sum_congr rfl (fun j _ => ?_); simp only [hc]; ring
   have hend : c M = 1 / ((M + 1 : ℕ) : ℂ) ^ 2 := by

@@ -211,7 +211,7 @@ def main() -> int:
     print(f"   z* (exact N=2 match, a 1-parameter FIT) = {mp.nstr(z_star, 20)}")
     print(f"   z_C − z* = {mp.nstr(zc - z_star, 8)}    z_D − z* = {mp.nstr(zd - z_star, 8)}")
     # Width of the z-window consistent with the experimental uncertainty on
-    # Q_β. CODATA-2022 neutron Q-value ~0.78233341(±~5e-7) MeV → ~6e-7 rel.
+    # Q_β. CODATA-2022 neutron Q-value ~0.78233356(±~5e-7) MeV → ~6e-7 rel.
     sigma_rel = mp.mpf("6e-7")
     g = lambda zz: Q_N2(q, mp.mpf(zz), me) - Q_exp * (1 + sigma_rel)
     z_hi = mp.findroot(g, z_star)

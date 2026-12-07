@@ -1,0 +1,371 @@
+{
+ "Neumann ball, A=40, C=0": {
+  "hits": 0,
+  "closures": [
+   6,
+   16,
+   32,
+   56,
+   78,
+   116,
+   166
+  ],
+  "filled_states": 798
+ },
+ "finite well, A=40, C=0": {
+  "hits": 2,
+  "closures": [
+   2,
+   6,
+   8,
+   14,
+   18
+  ],
+  "bound_states": 20,
+  "U": "5.2094"
+ },
+ "Neumann ball, A=40, C=-(q-1)": {
+  "hits": 0,
+  "closures": [
+   16,
+   32,
+   56,
+   68,
+   116,
+   146,
+   166
+  ],
+  "filled_states": 798
+ },
+ "finite well, A=40, C=-(q-1)": {
+  "hits": 2,
+  "closures": [
+   2,
+   6,
+   8,
+   14,
+   18
+  ],
+  "bound_states": 20,
+  "U": "5.2094"
+ },
+ "Neumann ball, A=40, C=-(q-1)/2": {
+  "hits": 0,
+  "closures": [
+   6,
+   16,
+   32,
+   56,
+   88,
+   116,
+   166
+  ],
+  "filled_states": 798
+ },
+ "finite well, A=40, C=-(q-1)/2": {
+  "hits": 2,
+  "closures": [
+   2,
+   6,
+   8,
+   14,
+   18
+  ],
+  "bound_states": 20,
+  "U": "5.2094"
+ },
+ "Neumann ball, A=100, C=0": {
+  "hits": 0,
+  "closures": [
+   6,
+   16,
+   32,
+   56,
+   78,
+   116,
+   166
+  ],
+  "filled_states": 798
+ },
+ "finite well, A=100, C=0": {
+  "hits": 3,
+  "closures": [
+   2,
+   6,
+   8,
+   18,
+   20,
+   34,
+   40
+  ],
+  "bound_states": 58,
+  "U": "7.07024"
+ },
+ "Neumann ball, A=100, C=-(q-1)": {
+  "hits": 0,
+  "closures": [
+   32,
+   42,
+   56,
+   68,
+   104,
+   146,
+   166
+  ],
+  "filled_states": 798
+ },
+ "finite well, A=100, C=-(q-1)": {
+  "hits": 5,
+  "closures": [
+   2,
+   8,
+   14,
+   20,
+   28,
+   34,
+   50
+  ],
+  "bound_states": 58,
+  "U": "7.07024"
+ },
+ "Neumann ball, A=100, C=-(q-1)/2": {
+  "hits": 0,
+  "closures": [
+   6,
+   16,
+   32,
+   56,
+   116,
+   146,
+   166
+  ],
+  "filled_states": 798
+ },
+ "finite well, A=100, C=-(q-1)/2": {
+  "hits": 4,
+  "closures": [
+   2,
+   8,
+   18,
+   20,
+   34,
+   40,
+   50
+  ],
+  "bound_states": 58,
+  "U": "7.07024"
+ },
+ "Neumann ball, A=208, C=0": {
+  "hits": 0,
+  "closures": [
+   6,
+   16,
+   32,
+   56,
+   78,
+   116,
+   166
+  ],
+  "filled_states": 798
+ },
+ "finite well, A=208, C=0": {
+  "hits": 3,
+  "closures": [
+   2,
+   8,
+   18,
+   20,
+   34,
+   40,
+   58
+  ],
+  "bound_states": 92,
+  "U": "9.02517"
+ },
+ "Neumann ball, A=208, C=-(q-1)": {
+  "hits": 0,
+  "closures": [
+   12,
+   42,
+   68,
+   84,
+   104,
+   146,
+   166
+  ],
+  "filled_states": 798
+ },
+ "finite well, A=208, C=-(q-1)": {
+  "hits": 6,
+  "closures": [
+   2,
+   8,
+   20,
+   28,
+   50,
+   58,
+   82
+  ],
+  "bound_states": 92,
+  "U": "9.02517"
+ },
+ "Neumann ball, A=208, C=-(q-1)/2": {
+  "hits": 0,
+  "closures": [
+   16,
+   32,
+   56,
+   104,
+   116,
+   146,
+   166
+  ],
+  "filled_states": 798
+ },
+ "finite well, A=208, C=-(q-1)/2": {
+  "hits": 5,
+  "closures": [
+   2,
+   8,
+   20,
+   34,
+   50,
+   58,
+   82
+  ],
+  "bound_states": 92,
+  "U": "9.02517"
+ },
+ "EXPLORATORY depth sensitivity, A=208": {
+  "depth x0.8, C=-(q-1)": {
+   "hits": 5,
+   "closures": [
+    2,
+    8,
+    14,
+    20,
+    28,
+    50,
+    64
+   ],
+   "bound_states": 70
+  },
+  "depth x0.8, C=-(q-1)/2": {
+   "hits": 5,
+   "closures": [
+    2,
+    8,
+    20,
+    28,
+    34,
+    50,
+    58
+   ],
+   "bound_states": 70
+  },
+  "depth x0.9, C=-(q-1)": {
+   "hits": 6,
+   "closures": [
+    2,
+    8,
+    14,
+    20,
+    28,
+    50,
+    82
+   ],
+   "bound_states": 92
+  },
+  "depth x0.9, C=-(q-1)/2": {
+   "hits": 5,
+   "closures": [
+    2,
+    8,
+    20,
+    34,
+    50,
+    58,
+    82
+   ],
+   "bound_states": 92
+  },
+  "depth x1.0, C=-(q-1)": {
+   "hits": 6,
+   "closures": [
+    2,
+    8,
+    20,
+    28,
+    50,
+    58,
+    82
+   ],
+   "bound_states": 92
+  },
+  "depth x1.0, C=-(q-1)/2": {
+   "hits": 5,
+   "closures": [
+    2,
+    8,
+    20,
+    34,
+    50,
+    58,
+    82
+   ],
+   "bound_states": 92
+  },
+  "depth x1.1, C=-(q-1)": {
+   "hits": 5,
+   "closures": [
+    2,
+    8,
+    28,
+    50,
+    82,
+    92,
+    114
+   ],
+   "bound_states": 138
+  },
+  "depth x1.1, C=-(q-1)/2": {
+   "hits": 4,
+   "closures": [
+    2,
+    8,
+    20,
+    34,
+    50,
+    58,
+    92
+   ],
+   "bound_states": 138
+  },
+  "depth x1.2, C=-(q-1)": {
+   "hits": 5,
+   "closures": [
+    2,
+    8,
+    28,
+    50,
+    82,
+    92,
+    114
+   ],
+   "bound_states": 138
+  },
+  "depth x1.2, C=-(q-1)/2": {
+   "hits": 4,
+   "closures": [
+    2,
+    8,
+    20,
+    34,
+    50,
+    58,
+    92
+   ],
+   "bound_states": 138
+  }
+ }
+}

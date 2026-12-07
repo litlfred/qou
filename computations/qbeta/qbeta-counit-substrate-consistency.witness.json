@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-12T20:39:01.700024+00:00",
-  "commitSha": "3d227b00d959478ae3bbf3a7a4a38ad13c4718c1",
+  "computedAt": "2026-12-06T14:43:43.301497+00:00",
+  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
   "assertions": [
     {
       "name": "counit_eps_E0_eq_closed_form",
@@ -15,7 +15,7 @@
     },
     {
       "name": "counit_residual_pct",
-      "computed": "0.16775678474746631042380656367428952391748692290848",
+      "computed": "0.16773766752107668509518886912555479822478395763119",
       "expected": "0.17",
       "passed": true,
       "tolerance": "0.02",
@@ -24,7 +24,7 @@
     },
     {
       "name": "trace_substrate_residual_pct",
-      "computed": "-43.157175337586514539758411567142098785618426117777",
+      "computed": "-43.157186186158775495139610001074289844156733166377",
       "expected": "-43.157175",
       "passed": true,
       "tolerance": "0.001",
@@ -40,11 +40,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 2,
   "computation": "qbeta-counit-substrate-consistency",
   "scriptFile": "qbeta_counit_substrate_consistency.py",
-  "scriptHash": "1485f64f13a1",
-  "scriptCommitSha": "9d06eaf98016f8adb65fbbd59c66658135beeefb",
+  "scriptHash": "a46343c2fa10",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -52,14 +52,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -74,7 +75,7 @@
     "anchor": "proton (m_p/m_e identity, re-pin 2026-05-28)",
     "q0": "1.1099785827513808075916690956107688798744991218736",
     "m_e_MeV": "0.51099895069",
-    "codata_qbeta_MeV": "0.78233341"
+    "codata_qbeta_MeV": "0.78233355931"
   },
   "data": {
     "h": "0.20906029879563931543084621312967494385975749526302",
@@ -86,10 +87,10 @@
     "gap_eps_minus_trM": "-0.080971554681285529837694558130428894576274676507816",
     "counit_qbeta_MeV": "0.78364582737462121307493975134139689052573644103029",
     "trace_qbeta_MeV": "0.44470040852178040910096221302494277902490277736446",
-    "counit_residual_pct": "0.16775678474746631042380656367428952391748692290848",
-    "trace_residual_pct": "-43.157175337586514539758411567142098785618426117777",
+    "counit_residual_pct": "0.16773766752107668509518886912555479822478395763119",
+    "trace_residual_pct": "-43.157186186158775495139610001074289844156733166377",
     "N0_truncation_bound_pct": "0.99145191372499348624723462307320448301746221717361",
-    "E0_derived_vs_cal_gap_pct": "0.16775678474746631042380656367428952391748692290848"
+    "E0_derived_vs_cal_gap_pct": "0.16773766752107668509518886912555479822478395763119"
   },
   "caveats": [
     "N=0 only. The counit value ε(Δ)·𝔈₀ is built from the N=0 neutron−proton normal-form difference; its +0.17 % deviation from CODATA is the N=0 truncation remainder, NOT a fit. The open convergence leg (prove the full per-braid mass-tower difference m(n)−m(p)−m_e → ε(Δ)·𝔈₀, remainder ≤ O(ℏ_q²/(1−ℏ_q²))) is unproved here and is the named structural target — this witness only pins its invariant.",

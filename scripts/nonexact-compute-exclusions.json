@@ -155,6 +155,9 @@
    "quadrature": "checks the closed-form oscillator normalisation (integral of R^2 r^2 = 1), an identity, at 50 dps; no result depends on it",
    "grid": "rendering-only 1D mpmath tables and pixel grid for a figure; no number is a result",
    "precision": "rendering-only float64 interpolation of the mpmath tables; stated in the figure caption"
+  },
+  "computations/probes/bring_su2_hopf_u1_probe.py": {
+   "rootfind": "scope-(a) check only: polyroots numerically locates branch points / a cubic's roots to compare with closed-form icosahedron data (exact version in bring_rgb_twelve_probe.py and the Lean counts); no root value feeds a result"
   }
  },
  "rust": {
