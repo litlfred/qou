@@ -257,6 +257,21 @@
         "reviewed_at": "2026-12-07T14:19:02.000Z",
         "reviewed_sha": "1dedb5ce616518ca38c918c0bb40458c6cc3dd4c",
         "notes": "Rewritten: the Wick rotation is placed over R[i,q^{+-1}] (prop:categorical-coordinate-ring), and the proof says Z[q,q^-1] has no square root of -1; monoidality is stated as inherited from L's, which is not established; the Peter-Weyl identification is stated as not given. Warn: statement's ground ring and Peter-Weyl claim are not supported; owner item."
+      },
+      {
+        "field_hash": {
+          "md": "cb5795ff2d5d",
+          "ts": "d9ebe639316d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:25.000Z",
+        "reviewed_sha": "e3a0fa1fdb9ca9f4b31525328dbd0d8f483e9c66",
+        "notes": "Statement now places F over R[i,q^{+-1}] and makes the convolution identity conditional on conj:categorical-laplace-monoidal, exactly as the proof (and the Lean, which takes a multiplicative Laplace transform as input) derives it; the Peter-Weyl reading is conj:categorical-fourier-peter-weyl."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1627,6 +1642,21 @@
         "reviewed_at": "2026-12-07T14:19:02.000Z",
         "reviewed_sha": "1dedb5ce616518ca38c918c0bb40458c6cc3dd4c",
         "notes": "Strategy preamble removed; the proof opens with the mathematical idea (F is L along the imaginary axis)."
+      },
+      {
+        "field_hash": {
+          "md": "cb5795ff2d5d",
+          "ts": "d9ebe639316d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:25.000Z",
+        "reviewed_sha": "e3a0fa1fdb9ca9f4b31525328dbd0d8f483e9c66",
+        "notes": "Proof opens with the mathematical idea (F is L along the imaginary axis); no strategy preamble or commentary."
       }
     ],
     "trap-thesis-restatement": [

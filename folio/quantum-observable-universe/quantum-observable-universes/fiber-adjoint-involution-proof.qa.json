@@ -1052,6 +1052,21 @@
         "reviewed_at": "2026-12-07T14:16:35.000Z",
         "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
         "notes": "Rewritten: involution is now 2 sigma(rho) in End V with the one-line check (2 rho - 1)^2 = 1; observability is credited to Schur's lemma, not to non-degeneracy. Warn: Schur needs G to act irreducibly on Ad(A), while thm:su2-emergence gives only containment G in SU(2); the proof now says the vanishing holds under that extra hypothesis. Statement's diagram (int_A : Ad(A) iso A-dual) is an owner item."
+      },
+      {
+        "field_hash": {
+          "md": "c4a6d1ae26f0",
+          "ts": "c56ec9fc6777"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:25.000Z",
+        "reviewed_sha": "e3a0fa1fdb9ca9f4b31525328dbd0d8f483e9c66",
+        "notes": "Statement now assumes G acts irreducibly on Ad(A); step (3) is Schur's lemma under that hypothesis. The diagram's right arrow is relabelled as the injective restriction a -> int_A mu(a x -) of the step-(1) isomorphism to Ad(A), which the proof explains."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1668,6 +1683,21 @@
         "reviewed_at": "2026-12-07T14:16:35.000Z",
         "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
         "notes": "Closing interpretive sentence and the mis-attribution to non-degeneracy are gone; the proof ends with what is assumed."
+      },
+      {
+        "field_hash": {
+          "md": "c4a6d1ae26f0",
+          "ts": "c56ec9fc6777"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:25.000Z",
+        "reviewed_sha": "e3a0fa1fdb9ca9f4b31525328dbd0d8f483e9c66",
+        "notes": "Closing paragraph explains why the irreducibility hypothesis is needed and what Lean assumes; no restatement of the result."
       }
     ],
     "trap-performed-warmth": [
