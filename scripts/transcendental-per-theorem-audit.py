@@ -81,7 +81,9 @@ DEBT = {
         r"|\bComplex\.arg\b|(?<=[\w)])\.arg\b|\barg_\w+|\bComplex\.abs\b"
         r"|\bLobachevsky\b|\bNormedSpace\.exp\b|\briemannZeta\b|\bpolylog\b|\bcLiTwo\b|\bGamma\b"
         r"|\bReal\.(exp|log|sin|cos|sinh|cosh|tan|pi)_\w+|\bexp_\w+|\blog_\w+|\bsin_\w+|\bcos_\w+"
-        r"|\bpi_(pos|ne_zero|nonneg|gt_\w+|lt_\w+|div_\w+|le_\w+)\b",
+        r"|\bpi_(pos|ne_zero|nonneg|gt_\w+|lt_\w+|div_\w+|le_\w+)\b"
+        r"|\b(?:Real\.|Complex\.|NNReal\.)?(?:rpow|cpow)_\w+"
+        r"|\^\s*\(\(?[^()\n]*:\s*[ℝℂ]\)",
     "limit": r"\bTendsto\b|\bnhds\b|\batTop\b|\blimUnder\b|\bCauchySeq\b|\bHasSum\b|\btsum\b|∑'|∏'"
         r"|\bSummable\b|\bMultipliable\b|\bHasProd\b|\bsummable_\w+|\btendsto_\w+|\bhasSum_\w+|\bFilter\.\w+",
     "calculus": r"\bderiv\b|\bHasDerivAt\b|\bHasDerivWithinAt\b|\bDifferentiable\w*|\bintervalIntegral\b|∫"
@@ -94,8 +96,11 @@ DEBT = {
         r"|‖[^‖\n]{1,40}‖\s*<\s*1\b",
 }
 RX = {k: re.compile(v) for k, v in DEBT.items()}
-OPEN_REAL = re.compile(r"^\s*open\b[^\n]*\bReal\b", re.M)
+OPEN_REAL = re.compile(r"^\s*open\b[^\n]*\b(?:Real|Complex)\b", re.M)
 BARE_PI = re.compile(r"(?<![\w.])π(?![\w])")
+# Under `open Real` / `open Complex` the functions are written bare: `sin θ`, `cos (π / m)`,
+# `exp x`. Counted only in a module that opens the namespace.
+BARE_TRIG = re.compile(r"(?<![\w.'])(?:sin|cos|tan|exp|log|arctan|arcsin|arccos|sinh|cosh|tanh|sqrt)(?![\w'₀-₉])")
 CARRIER = re.compile(r"ℝ|ℂ|\bReal\b|\bComplex\b")
 DECL = re.compile(
     r"^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|partial|unsafe)\s+)*"
@@ -133,7 +138,7 @@ def strip_comments(src: str) -> str:
 
 def debts(text: str, open_real: bool) -> list[str]:
     cls = {k for k, rx in RX.items() if rx.search(text)}
-    if open_real and BARE_PI.search(text):
+    if open_real and (BARE_PI.search(text) or BARE_TRIG.search(text)):
         cls.add("transcendental")
     return sorted(cls)
 

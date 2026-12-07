@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.CoordinationBulkCriterion
+import QOU.Core.SurfaceLawTower
 import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
@@ -163,36 +164,10 @@ theorem subAffine_hasBulk (c' θ : ℝ) (hc : 0 < c') (hθ0 : 0 < θ) (hθ1 : θ
     HasBulk (fun A => c' * A ^ θ) :=
   powerSurface_hasBulk c' θ hc hθ0 hθ1
 
-/-! ## The exponent is the inverse dimension -/
+/-! ## The exponent is the inverse dimension
 
-/-- **`p = 1/d`, derived rather than assumed.** A compact `d`-dimensional packing has boundary of
-dimension `d − 1`, so its contact count's sublinear exponent is `θ = (d−1)/d`; substituting into
-`subAffine_perNucleon` gives per-nucleon exponent `1 − θ = 1/d`. `SurfaceExponentIsDimension`
-*hypothesised* this reading. It is NOT thereby derived: `CoordinationSurfaceDeficit` already had
-`p = 1/3` from `A_surf = c·A^(2/3)`, which is the same geometric import written the other way
-round. What changes is which of the two is the primitive. -/
-theorem maxContact_exponent_eq_inv_dim (d : ℝ) (hd : d ≠ 0) :
-    1 - (d - 1) / d = 1 / d := by
-  field_simp
-  ring
-
-/-- **At `d = 3` the exponent is `1/3` — the SEMF surface exponent.** The packing literature gives
-`θ = 2/3` for congruent spheres in 3-space (elementary boundary scaling `A_surf ∼ A^((d−1)/d)` gives `θ = 2/3` for a compact
-three-dimensional cluster; this is that value instantiated, so the one geometric input is visible
-in the statement rather than buried. No constant from the packing literature is used — none is
-held in `library/` or registered in `references.ts`. -/
-theorem maxContact_d3_eq_semf (ε κ c A : ℝ) (hA : 0 < A) :
-    ε * subAffineBondCount κ c ((2 : ℝ) / 3) A / A
-      = perNucleonExp (ε * κ) (ε * c) (1 / 3) A := by
-  rw [subAffine_perNucleon ε κ c ((2 : ℝ) / 3) A hA]
-  norm_num
-
-/-- The `d = 2` case, `θ = 1/2`, giving per-nucleon exponent `1/2`. Recorded as a cross-check that
-the mechanism is dimensional bookkeeping and not a coincidence at 3. -/
-theorem maxContact_d2_exponent (ε κ c A : ℝ) (hA : 0 < A) :
-    ε * subAffineBondCount κ c ((1 : ℝ) / 2) A / A
-      = perNucleonExp (ε * κ) (ε * c) (1 / 2) A := by
-  rw [subAffine_perNucleon ε κ c ((1 : ℝ) / 2) A hA]
-  norm_num
+`maxContact_exponent_eq_inv_dim`, `maxContact_d3_eq_semf` and `maxContact_d2_exponent` are in
+`QOU.Core.SurfaceLawTower`, with `A = t^d` (integer powers of `t` over a commutative ring; owner
+card 2026-12-07, *"Substitute A = t^d"*). This module keeps the statements over every real `θ`. -/
 
 end QOU.Mass.MaxContactHasBulk

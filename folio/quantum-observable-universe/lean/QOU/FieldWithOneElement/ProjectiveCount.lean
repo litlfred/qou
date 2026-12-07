@@ -1,6 +1,6 @@
 import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Group
 
 /-!
 # Points of projective space are q-integers (the F₁ count)
@@ -35,9 +35,10 @@ namespace QOU.FieldWithOneElement
 def projCount {R : Type*} [CommSemiring R] (n : ℕ) (q : R) : R :=
   ∑ i ∈ range n, q ^ i
 
-/-- The balanced q-integer `[n]_v = ∑_{k<n} v^k v^{−(n−1−k)}`. -/
-def qIntBal {K : Type*} [Field K] (n : ℕ) (v : K) : K :=
-  ∑ k ∈ range n, v ^ k * v⁻¹ ^ (n - 1 - k)
+/-- The balanced q-integer `[n]_v = ∑_{k<n} v^k v^{−(n−1−k)}`, for a unit `v` of a commutative
+ring (the inverse is the unit's own, no division). -/
+def qIntBal {K : Type*} [CommRing K] (n : ℕ) (v : Kˣ) : K :=
+  ∑ k ∈ range n, ((v ^ k * v⁻¹ ^ (n - 1 - k) : Kˣ) : K)
 
 /-- **Point count.** A projective space of dimension `n − 1` over a finite
 field with `q` elements has `1 + q + ⋯ + q^{n−1}` points. -/
@@ -56,26 +57,26 @@ theorem projCount_one (n : ℕ) : projCount n (1 : ℕ) = n := by
   simp [projCount]
 
 /-- **The balanced form.** With `q = v²`, `1 + q + ⋯ + q^{n−1} = v^{n−1} [n]_v`. -/
-theorem projCount_sq_eq {K : Type*} [Field K] {v : K} (hv : v ≠ 0) (n : ℕ) :
-    projCount n (v ^ 2) = v ^ (n - 1) * qIntBal n v := by
+theorem projCount_sq_eq {K : Type*} [CommRing K] (v : Kˣ) (n : ℕ) :
+    projCount n ((v : K) ^ 2) = (v : K) ^ (n - 1) * qIntBal n v := by
   unfold projCount qIntBal
   rw [mul_sum]
   refine sum_congr rfl fun k hk => ?_
   have hk' : k ≤ n - 1 := by
     have := mem_range.mp hk; omega
-  have e : v ^ (n - 1) = v ^ (n - 1 - k) * v ^ k := by
-    rw [← pow_add, Nat.sub_add_cancel hk']
-  rw [e, inv_pow]
-  have h1 : v ^ (n - 1 - k) ≠ 0 := pow_ne_zero _ hv
-  field_simp
-  ring
+  have e : v ^ (n - 1) * (v ^ k * v⁻¹ ^ (n - 1 - k)) = (v ^ 2) ^ k := by
+    obtain ⟨m, hm⟩ : ∃ m, n - 1 = m + k := ⟨n - 1 - k, by omega⟩
+    rw [hm, show m + k - k = m by omega, pow_add, inv_pow, ← pow_mul]
+    group
+  rw [← Units.val_pow_eq_pow_val, ← Units.val_pow_eq_pow_val, ← Units.val_pow_eq_pow_val,
+    ← Units.val_mul, e]
 
 /-- **The q-integer counts points.** Over a finite field with `q = v²`
 elements, `#ℙ^{n−1} = v^{n−1} [n]_v`. -/
 theorem card_projectiveSpace_qIntBal (k : Type*) [Field k] [Finite k] (n : ℕ)
-    {K : Type*} [Field K] {v : K} (hv : v ≠ 0) (hq : (Nat.card k : K) = v ^ 2) :
-    (Nat.card (ℙ k (Fin n → k)) : K) = v ^ (n - 1) * qIntBal n v := by
-  rw [card_projectiveSpace, ← projCount_sq_eq hv, ← hq]
+    {K : Type*} [CommRing K] (v : Kˣ) (hq : (Nat.card k : K) = (v : K) ^ 2) :
+    (Nat.card (ℙ k (Fin n → k)) : K) = (v : K) ^ (n - 1) * qIntBal n v := by
+  rw [card_projectiveSpace, ← projCount_sq_eq v, ← hq]
   simp [projCount]
 
 end QOU.FieldWithOneElement

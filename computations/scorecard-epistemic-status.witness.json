@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T08:58:12.377716+00:00",
-  "commitSha": "bbbc05b22f96f70c3d47da4e21e2f3343790f706",
+  "computedAt": "2026-12-07T13:22:02.232621+00:00",
+  "commitSha": "69f31ae259fb7dbddf6b147714cbb17b34653b1e",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "ca3fa46afc9e",
-  "scriptCommitSha": "30b1fbb12f282c4510be983703574ed8f6c83a72",
+  "scriptHash": "bd8871f51b9f",
+  "scriptCommitSha": "d26002907b3e7374e80b876a2cfc726e03125138",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -1869,7 +1869,7 @@
         "D7": {
           "item": "Proton identity: m_p/m_e = 2(Vol/ħ_q²)F_Bor − 12; the 12 is a fitted integer (ruling 2026-11-18), 12 = 2·F_Bor(1) a reading",
           "where": "`ACCURACY.md` §1; audits `2026-12-06-proton-twelve-*.md`, `2026-12-07-proton-identity-vs-ruled-tower.md`",
-          "status": "Conditional, not refuted: it holds at the proton pin by construction (q₀ is solved from it) and misses m_p by −244 ppb at the muon pin. It is not derivable from the ruled tower: 83× over the tower bound, and the reversed orientation f(R̂) also fails (82–98 % short)."
+          "status": "Conditional, not refuted: it holds at the proton pin by construction (q₀ is solved from it) and misses m_p by −2.44 × 10⁻⁵ % at the muon pin. It is not derivable from the ruled tower: 83× over the tower bound, and the reversed orientation f(R̂) also fails (82–98 % short)."
         },
         "D8": {
           "item": "`HbarDerivativeCarrier`: the ħ-derivative of the stripped log-mass is Vol/ħ²",

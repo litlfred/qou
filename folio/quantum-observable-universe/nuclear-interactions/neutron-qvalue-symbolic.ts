@@ -10,6 +10,12 @@ export default proposition({
     "rem:energy-scale-planck",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body:
+        "Owner, 2026-12-07: \"check didnt miss a non-comm factor somewhere\" then \"lean prove, update siblings, paper and comptute\". Added the comparison section on the pivot past the weak vertex: $K F K^{-1} = q^{-2} F$ and the three-strand pivotal trace $[2]_q^3$ (Lean `QOU.Nuclear.PivotVertex`, CommRing, sorry-free). Probe `computations/probes/pivot_vertex_qbeta/probe.py`. Comparison only; the scored cell is unchanged.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): (Lean `commutant_trace_eq` in `QOU/BraidsAndKnots/NucleonIsospinExclusions.lean`)." },
     {
       kind: "caveat",
