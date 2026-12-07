@@ -5,5 +5,6 @@ export default proof({
   of: "prop:tl-bratteli-walk",
   title: "Proof of the Bratteli walk proposition",
   uses: ["prop:tl-bratteli-walk"],
-  lean: { ref: "qou:QOU.Core.QStepIdentities.p_down_rate" },
+  cites: ["mathlib2020"],
+  lean: { ref: "qou:QOU.Core.QStepIdentities.tl_bratteli_walk" },
 });

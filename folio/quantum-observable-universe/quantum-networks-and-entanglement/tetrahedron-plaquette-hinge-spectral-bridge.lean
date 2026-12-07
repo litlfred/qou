@@ -21,7 +21,9 @@ open QOU.Nuclear.TetrahedronPlaquetteAndSpectralBinding
 open QOU.MassTheory.MTower.SpectralLoopCurrent
 
 /-- **Simplicial facet–cycle dichotomy, non-abelian Stokes hinge folding, and spectral
-loop-current scaling (`thm:tetrahedron-plaquette-hinge-spectral-bridge`).** -/
+loop-current scaling (`thm:tetrahedron-plaquette-hinge-spectral-bridge`).** Symbolic in `q`:
+the numerical values of `M₁` at the input `q₀` are an evaluation, recorded in the block's remark,
+not part of this theorem (owner card 2026-12-07). -/
 theorem tetrahedron_plaquette_hinge_spectral_bridge.{u} :
     ((simplexVertices 2 = 2 ∧ simplexEdges 2 = 1 ∧ simplexTriangles 2 = 0 ∧ cycleRank1 2 = 0) ∧
      (simplexVertices 3 = 3 ∧ simplexEdges 3 = 3 ∧ simplexTriangles 3 = 1 ∧ cycleRank1 3 = 1) ∧
@@ -84,17 +86,9 @@ theorem tetrahedron_plaquette_hinge_spectral_bridge.{u} :
       I0 ≠ 0 → M_spec ≠ 0 → R_sep2 - R_join2 ≠ 0 →
       spectralScaledBinding I0 M_spec R_sepA R_joinA /
           spectralScaledBinding I0 M_spec R_sep2 R_join2 =
-        (R_sepA - R_joinA) / (R_sep2 - R_join2)) ∧
-    (∀ {F : Type u} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {q : F},
-      (110997 / 100000 : F) ≤ q → q ≤ (110998 / 100000 : F) →
-      (1954 : F) < spectralMultiplierM1 q⁻¹ ∧
-      spectralMultiplierM1 q⁻¹ < (1955 : F) ∧
-      (2169 : F) < q * spectralMultiplierM1 q⁻¹ ∧
-      q * spectralMultiplierM1 q⁻¹ < (2170 : F) ∧
-      (271 : F) < spectralMultiplierM1 ((q ^ 2)⁻¹) ∧
-      spectralMultiplierM1 ((q ^ 2)⁻¹) < (272 : F)) := by
+        (R_sepA - R_joinA) / (R_sep2 - R_join2)) := by
   refine ⟨simplex_counts_A2_A3_A4, ?_, ?_, ?_, ?_, cubic_casimir_generating_series, ?_,
-    fun I I0 M R_s R_j hI => spectral_current_rerouting_binding.1 I I0 M R_s R_j hI, ?_, ?_⟩
+    fun I I0 M R_s R_j hI => spectral_current_rerouting_binding.1 I I0 M R_s R_j hI, ?_⟩
   · intro K _ _ c hc
     exact ⟨k3_vs_k4_facet_cycle_dichotomy, kron_and_hinge_fold_identities hc⟩
   · intro R _ n U10 U01 U20 U02 U30 U03 U21 U12 U31 U13 U32 U23
@@ -119,15 +113,6 @@ theorem tetrahedron_plaquette_hinge_spectral_bridge.{u} :
     have h := spectral_current_rerouting_binding.2.1 (R_sepA := R_sA) (R_joinA := R_jA)
       hI.isUnit hM.isUnit hR.isUnit
     simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
-  · intro F _ _ _ q hlo hhi
-    have hlo' : (110997 : F) ≤ 100000 * q := by linarith
-    have hhi' : 100000 * q ≤ (110998 : F) := by linarith
-    have hq1 : (1 : F) < q := by linarith
-    have hb := spectral_pole_enhances_k1_by_inv_hbar_cubed.2.2 hlo' hhi'
-      (ne_of_gt (by linarith : (0 : F) < q)).isUnit
-      (ne_of_gt (by linarith : (0 : F) < q - 1)).isUnit
-      (ne_of_gt (by linarith : (0 : F) < q + 1)).isUnit
-    simpa only [Ring.inverse_eq_inv'] using hb
 
 end QOU.QuantumNetworks
 
