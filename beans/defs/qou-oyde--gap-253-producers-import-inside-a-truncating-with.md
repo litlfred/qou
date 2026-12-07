@@ -1,13 +1,14 @@
 ---
 # qou-oyde
+$schema: bean/1.0.0
 title: 'GAP: 253 producers import inside a truncating with-open(w); one has already destroyed its witness on main'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-08T04:25:11Z
-updated_at: 2026-11-29T10:24:10Z
+updated_at: 2026-12-07T15:55:00Z
 parent: qou-5vkl
 ---
 
@@ -66,3 +67,10 @@ The truncating commit belongs to qou-4383 (in-progress, idle >24 h at the time o
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — claimed (thread "Make witness writes atomic", stability milestone qou-5vkl)
+Re-measured on main 9c4af644b with an AST scan (Import/ImportFrom inside a with-block whose context is a truncating open(..., 'w')): **257 files** in computations/ (the class grew from 252). Plan: (1) a draining ratchet gate in scripts/precision-gates.sh that blocks NEW cases; (2) migrate the mechanical template (stamp + json.dump inside the with) to qou_substrate.witness.atomic_write_json, skipping files touched by open PR #12897; residual stays in the baseline.
+
+
+## 2026-12-07 — PR #12964 (draft)
+256 of 257 migrated to atomic_write_json; blocking ratchet `computations/audits/truncating_open_import_audit.py` in scripts/precision-gates.sh, baseline 1 (probes/qbeta_exponentiated_per_block_probe.py, held for open PR #12478). Forced-import-failure test: old code 4528 -> 0 bytes, new code leaves 4528. Old-vs-new re-runs: 0 non-provenance leaves differ.
