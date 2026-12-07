@@ -6,6 +6,6 @@ export default proof({
   uses: [
     "prop:qbeta-c8-c10-silver-rationals",
     "prop:hoefsmit-binding-amplitude",
-    "prop:q-beta-c3-hopf-three-fold-markov",
+    "rem:q-beta-c3-hopf-three-fold-markov",
   ],
 });

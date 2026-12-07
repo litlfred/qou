@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-qbeta-c8-c10-silver-rationals",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-binding-amplitude",
-    "papers/quantum-observable-universe/blocks/prop-q-beta-c3-hopf-three-fold-markov"
+    "papers/quantum-observable-universe/blocks/rem-q-beta-c3-hopf-three-fold-markov"
   ],
   "text": "qbeta-c8-c10-silver-rationals-proof.md",
   "provenance": "authored"
