@@ -81,7 +81,7 @@ With `ℓᵢ = λᵢ − i` (rows from 0) and `[c]_q` the symmetric q-integer,
 
 `(q − 1)(q − q⁻¹) · Σ_b [c(b)]_q = Σᵢ (q^{ℓᵢ} + q^{1−ℓᵢ}) − Σᵢ (q^{−i} + q^{1+i})`  (`jmContent_powerSum`).
 
-It is the q-analogue of `UqSU4CasimirContentIdentity` and holds over any field with `q ≠ 0` (P5 checks it on all 53
+It is the q-analogue of `UqSU4CasimirContentIdentity` and holds over any commutative ring with `q·qi = 1`, written with no negative powers (`q^{ℓᵢ} = qˡ qiⁱ`) (P5 checks it on all 53
 shapes with at most 4 rows and 8 boxes). A zero row adds nothing (`rowPow_zero`), so the sum can run over any
 `N ≥ λ.length` rows. The right side is a symmetric function of the shifted rows, which is the form a central
 character of `U_q(gl_N)` takes under the quantum Harish-Chandra isomorphism (cited, not proved here).
@@ -92,7 +92,7 @@ Two facts about the class `UqSU4CasimirOfYoungShape`:
   `q` (`uqSU4_instance_twice_jm`). The class therefore says nothing about `U_q(su₄)`. Anything that "rests on the
   class" (for instance the comparison column of `2026-12-05-uq-casimir-comparison-column.md`) rests on the choice of
   `casimir`, not on a hypothesis.
-- **The power-sum Casimir satisfies it** (`uqSU4_instance_powerSum`), for `q ≠ 0, ±1`. What stays cited is that a
+- **The power-sum Casimir satisfies it up to the factor `(q − 1)(q − qi)`** (`jmContent_diff_powerSum`, division-free). What stays cited is that a
   central element of `U_q(gl₄)` has the eigenvalue `Σᵢ (q^{ℓᵢ} + q^{1−ℓᵢ})` on `V(λ)` (Harish-Chandra, with the
   half-integer conventions of the source).
 
