@@ -2964,6 +2964,7 @@ import QOU.MassTheory.MTower.ChainChartFactorisation
 import QOU.MassTheory.MTower.FilteredLocality
 import QOU.MassTheory.MTower.CableCut
 import QOU.MassTheory.MTower.LocalityRenewal
+import QOU.MassTheory.MTower.TruncationRenewal
 import QOU.MassTheory.MTower.ColourWalkSortedWords
 import QOU.MassTheory.MTower.SlotDividedPower
 import QOU.MassTheory.MTower.ContactSpectralFunctional
@@ -2987,6 +2988,7 @@ import QOU.Transcendental.QCalculus.QDilogCoeffHasSumReal
 import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal
 import QOU.Transcendental.MassTheory.MTower.ColourTailBoundReal
 import QOU.Transcendental.MassTheory.MTower.ContactSpectralFunctionalReal
+import QOU.Transcendental.MassTheory.MTower.TruncationRenewal
 import QOU.Transcendental.MassTheory.MTower.LogDetSubmodularReal
 import QOU.Transcendental.MassTheory.MTower.FaceTermsReal
 import QOU.Transcendental.MassTheory.MTower.FramingLevelsReal
