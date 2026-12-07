@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "dead-lean-pointer",
+  "title": "Content-block .lean pointing at a missing library file",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/dead-lean-pointer-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 40.6,
+  "output_sha256": "ff2dc18c287185b5109c814671932dc43cd1d4129237eaf87bf3f92a8e922c15",
+  "output_head": "ROT        folio/quantum-observable-universe/appendix-surreals/b1-hyperbolic-rows-theorem.lean:7\n           -> lean/QOU/AppendixSurreals/B1HyperbolicRowsTheorem.lean\nROT        folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-complete-proof.lean:9\n           -> folio/quantum-observable-universe/lean/QOU/PathIntegrals.lean\nMISREF     folio/quantum-observable-universe/climax-volume-mass/non-self-intersection-proof.lean:15\n           -> folio/quantum-observable-universe/lean/QOU/MobiusEnergy.lean\n              declared at: folio/quantum-observable-universe/lean/QOU/MassTheory/MobiusEnergy.lean\nMISREF     folio/quantum-observable-universe/information-theory/aeon.lean:24\n           -> folio/quantum-observable-universe/lean/QOU/JetHorizon.lean\n              declared at: folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean\nMISREF     folio/quantum-observable-universe/information-theory/big-bang-state.lean:22\n           -> folio/quantum-observable-universe/lean/QOU/JetHorizon.lean\n              declared at: folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean\nMISREF     folio/quantum-observable-universe/information-theory/horizon-functor.lean:20",
+  "counts": {
+    "warn": 1
+  }
+}

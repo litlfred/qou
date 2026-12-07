@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "word-provenance-survey",
+  "node": "Task_Words",
+  "title": "word-provenance survey (informational)",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "advisory",
+  "exit_codes": [
+    0
+  ],
+  "seconds": 21.7,
+  "output_sha256": "11d45bebe987f965e6ce3ada2fe1d8329ec059cc0a72d4ff8390fe270f8e9b18",
+  "output_head": "  computations/probes/gamma_gamma_isospin_composition_rule_probe.py:68  [word-literal]  V1 = V1 = [(2, \"sigma\"), (3, \"sigma_inv\")]        # canonical gamma-gamma vertex\n  computations/probes/gamma_gamma_isospin_composition_rule_probe.py:69  [word-literal]  V1_INV = V1_INV = [(3, \"sigma\"), (2, \"sigma_inv\")]    # group inverse = V2 of the previous probe\n\nword-provenance-gate: 2 hardcoded word literal(s) (6604 file(s) under computations/).\nA literal claiming to be some producer's word must be OBTAINED from that producer.\nIf the literal is built from first principles (e.g. `(sigma_0 sigma_1^-1)^3` to compare against), annotate it:\n    # word-literal-ok: <why this literal is trustworthy>\nNever annotate with \"transcribed from <producer>\" \u2014 that IS the defect (bean qou-hu1f, three instances).\n<unknown>:4: SyntaxWarning: invalid escape sequence '\\s'\n<unknown>:56: SyntaxWarning: invalid escape sequence '\\c'\n<unknown>:6: SyntaxWarning: invalid escape sequence '\\*'\n<unknown>:35: SyntaxWarning: invalid escape sequence '\\;'\n<unknown>:49: SyntaxWarning: invalid escape sequence '\\s'\n<unknown>:25: SyntaxWarning: invalid escape sequence '\\m'",
+  "counts": {
+    "pass": 1
+  }
+}

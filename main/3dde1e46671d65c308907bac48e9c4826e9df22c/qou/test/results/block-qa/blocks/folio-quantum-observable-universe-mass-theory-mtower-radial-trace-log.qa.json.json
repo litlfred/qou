@@ -1,0 +1,1 @@
+{"$schema":"qou-block-qa/v1","label":"folio/quantum-observable-universe/mass-theory/mtower-radial-trace-log.qa.json","kind":null,"paths":{},"status":"fail","verdicts":{"fail":1},"criteria":{"proof-narrative-lean-equiv":{"family":"proof-lean","result":"fail","fresh":true,"reviewer":"agent","reviewed_at":"2026-12-07","reviewer_id":"agent:lean-backing-mass-theory","notes":""}}}

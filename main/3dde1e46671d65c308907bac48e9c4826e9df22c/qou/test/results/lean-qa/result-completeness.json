@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "result-completeness",
+  "title": "Every result is proved here (statement + narrative proof + resolving Lean, agreeing per its QA report), a tracked conjecture, or provedIn an external paper",
+  "mode": "strict",
+  "because": "owner 2026-12-07: \"commit check that a results schema has all of the narrative statement, the narrative proof and a lean proof and that they are consistent\"; issue #13032",
+  "command": "python3 scripts/result-completeness-ratchet.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 3.8,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_head": "",
+  "counts": {
+    "pass": 1
+  }
+}

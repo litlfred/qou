@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "local-classical",
+  "title": "Local classical use only shrinks (classical tactic, open Classical, Classical.* constants)",
+  "mode": "strict",
+  "because": "owner 2026-11-29 constructive strangler (milestone qou-ifwe, epic qou-4ljd); card 2026-12-05 \"Add Decidable hypotheses\"",
+  "command": "python3 scripts/local-classical-ratchet.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 12.4,
+  "output_sha256": "c94da62cf18c33475bdd1c7d0d10c6b30501db553f2f7ac848dcf113b16be939",
+  "output_head": "SHRANK lean/QOU/MassTheory/confinement_categorical.lean  constant: 2 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Transcendental/MassTheory/KohnoWeighted.lean  tactic: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK mass-theory/mass-volume-factorization.lean  constant: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK quantum-observable-universes/q-exponential-exists.lean  constant: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK quantum-observable-universes/q-resolvent-exists.lean  constant: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK quantum-observable-universes/u1-equivariant-reduction.lean  open: 1 -> 0  (run --shrink to lower the baseline)\nlocal classical uses: 1416 in 555 files (baseline 1423 in 560); new/grew 0, shrank 6",
+  "counts": {
+    "pass": 1
+  }
+}

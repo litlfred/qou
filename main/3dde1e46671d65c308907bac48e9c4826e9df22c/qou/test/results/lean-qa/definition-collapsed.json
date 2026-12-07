@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "definition-collapsed",
+  "title": "Theorems made true by a local definition",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-definition-collapsed-audit.py --strict",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 11.9,
+  "output_sha256": "9716328fd8480e920aaa7220b609592a7b646abd10de9f2a703fe576f27d5dfa",
+  "output_head": "  folio/quantum-observable-universe/lean/QOU/BringsSurface/TorusTwistsAndBringRulings.lean:609  u_ortho  (proof is `simp`/`unfold` over local def(s): u1, u2, u3, u4)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/TorusTwistsAndBringRulings.lean:821  zC_eq  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/KirillovOstrikADE.lean:138  trivialTwist_top_iff  (proof is `simp`/`unfold` over local def(s): TrivialTwist)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/KirillovOstrikADE.lean:200  coxeter_cyclotomic_E6  (proof is `simp`/`unfold` over local def(s): PE6)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/KirillovOstrikADE.lean:265  E8_adj_annihilated  (proof is `simp`/`unfold` over local def(s): PE8)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/KirillovOstrikADE.lean:269  E7_adj_annihilated  (proof is `simp`/`unfold` over local def(s): PE7)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/KirillovOstrikADE.lean:273  E6_adj_annihilated  (proof is `simp`/`unfold` over local def(s): PE6)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean:98  symplectic_j_transpose  (proof is `simp`/`unfold` over local def(s): symplecticJ)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean:103  symplectic_j_sq  (proof is `simp`/`unfold` over local def(s): symplecticJ)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean:113  is_symplectic_one  (proof is `simp`/`unfold` over local def(s): IsSymplectic)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean:240  is_symplectic_siegel_upper  (proof is `simp`/`unfold` over local def(s): IsSymplectic, siegelUpper, symplecticJ)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean:247  is_symplectic_siegel_lower  (proof is `simp`/`unfold` over local def(s): IsSymplectic, siegelLower, symplecticJ)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean:301  rho_mat_f2_one  (proof is `simp`/`unfold` over local def(s): rhoMatF2)\n  ... and 5900 more",
+  "counts": {
+    "warn": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "self-assuming",
+  "title": "Self-assuming projections (`theorem f (h : P) : P := h`)",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-self-assuming-audit.py",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 23.6,
+  "output_sha256": "397e61140f3e26e9f918e0bc1d48fb3e8493502d9be3d2a6365ea83d1f4f7870",
+  "output_head": "scanned 8229 .lean files — 61 self-assuming candidate(s)\n     0  hypothesis-is-conclusion\n    28  class-field-is-conclusion\n     5  conjunction-is-conclusion\n     0  hypotheses-conjunction-is-conclusion\n     0  instance-is-conclusion\n    28  rewrite-by-own-hypotheses\nnote: carriers are resolved WITHIN the declaring file only — a `class`/`structure`\n      imported from another module, or inherited via `extends`, is not resolved,\n      so these counts are a LOWER BOUND, not a clean bill.\n── class-field-is-conclusion (28) ────────────────────\n  theorem sw_period_eq_residue_sum\n    folio/quantum-observable-universe/brings-surface/sw-period-residue-sum.lean:87\n    class field S.period_eq : S.period = S.twoPiI * ∑ p, S.residues p  ⊢  S.period = S.twoPiI * ∑ p, S.residues p",
+  "counts": {
+    "pass": 1
+  }
+}
