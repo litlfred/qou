@@ -8,6 +8,7 @@ import Mathlib.GroupTheory.SpecificGroups.Quaternion
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import QOU.BraidsAndKnots.BurauB3Faithful
 
 /-!
 # QOU.Archimedean.descartes_braid_structure
@@ -383,5 +384,46 @@ theorem thirty_factorization : (30 : ℕ) = 2 * 3 * 5 := by norm_num
 theorem dic3_divides_s5 :
     Fintype.card Dic3 ∣ Fintype.card (Equiv.Perm (Fin 5)) :=
   colour_sectors_in_s5.2.2.1
+
+/-! ## 5. Item 1: faithfulness of `ρ₃` -/
+
+/-- The braiding `QOU.BurauB3.rck` used for `ρ₃` is this file's `rCheckOp`. -/
+theorem rCheckOp_eq_rck {R : Type*} [CommRing R] (q qinv : R) (v : Fin 2 × Fin 2 → R)
+    (i j : Fin 2) :
+    rCheckOp q qinv v (i, j) = QOU.BurauB3.rck q qinv (fun x y => v (x, y)) i j := by
+  fin_cases i <;> fin_cases j <;> simp [rCheckOp, QOU.BurauB3.rck]
+
+/-- **Corollary with item 1** ([`cor:descartes-braid-structure`]): everything in
+`descartes_braid_structure`, together with item 1. The representation
+`ρ₃ : B₃ → GL(V^{⊗3})`, `σ₁ ↦ Ř ⊗ 1`, `σ₂ ↦ 1 ⊗ Ř`, built from the same `Ř`
+(`rCheckOp_eq_rck`), is faithful for generic `q` (`R = ℤ[q, q⁻¹]`), and for any `q`
+for which `q⁻²` generates a Laurent polynomial ring, in particular transcendental `q`.
+The proof finds the Burau representation at `t = q⁻²`, twisted by `q^{writhe}`, inside
+`V^{⊗3}`; the Burau representation of `B₃` is faithful because its `t = -1`
+specialisation `B₃ → SL(2, ℤ)` has kernel `⟨Δ⁴⟩` and `Δ⁴ ↦ t⁶`. -/
+-- Ref: [kassel-turaev2008] Kassel–Turaev, *Braid Groups*, Ch. 3
+theorem descartes_braid_structure_faithful {R : Type*} [CommRing R] {q qinv : R}
+    (hq : q * qinv = 1) :
+    ((braidGen1 q qinv).comp ((braidGen2 q qinv).comp (braidGen1 q qinv)) =
+      (braidGen2 q qinv).comp ((braidGen1 q qinv).comp (braidGen2 q qinv)) ∧
+    Fintype.card Dic3 = 12 ∧
+    dic3Sigma1 * dic3Sigma2 * dic3Sigma1 = dic3Sigma2 * dic3Sigma1 * dic3Sigma2 ∧
+    Subgroup.closure ({dic3Sigma1, dic3Sigma2} : Set Dic3) = ⊤ ∧
+    Function.Surjective dic3ToS3 ∧
+    Fintype.card (Equiv.Perm (Fin 3)) = 6 ∧
+    Fintype.card (Equiv.Perm (Fin 5)) = 120 ∧
+    (∀ c : Fin 3, Function.Injective (colourSectorHom c)) ∧
+    (∀ c₁ c₂ : Fin 3, c₁ ≠ c₂ →
+      ∃ σ : Equiv.Perm (Fin 3),
+        colourSectorHom c₁ σ ∉ (colourSectorHom c₂).range)) ∧
+    (∀ (v : Fin 2 × Fin 2 → R) (i j : Fin 2),
+      rCheckOp q qinv v (i, j) = QOU.BurauB3.rck q qinv (fun x y => v (x, y)) i j) ∧
+    Function.Injective (QOU.BurauB3.rho3 QOU.BurauB3.tL) ∧
+    (∀ (S : Type) [CommRing S] (qU : Sˣ) (φ : LaurentPolynomial ℤ →+* S),
+      Function.Injective φ → φ (LaurentPolynomial.T 1) = ((qU⁻¹ : Sˣ) : S) ^ 2 →
+      Function.Injective (QOU.BurauB3.rho3 qU)) :=
+  ⟨descartes_braid_structure hq, rCheckOp_eq_rck q qinv,
+    QOU.BurauB3.rho3_generic_injective,
+    fun _ _ qU φ hφ hT => QOU.BurauB3.rho3_injective qU φ hφ hT⟩
 
 end QOU.Archimedean
