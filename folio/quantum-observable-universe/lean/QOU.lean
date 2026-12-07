@@ -169,6 +169,7 @@ import QOU.Core.TwoChannelTotalBindingFloor
 import QOU.Core.TowerHeightAttack
 import QOU.Core.TowerDissipativeReadings
 import QOU.Core.SqueezeModulus
+import QOU.Core.SDPStrongDuality
 import QOU.Core.SpuriousClosureBinding
 import QOU.Core.SingleCrossingAlwaysBinds
 import QOU.Core.RingMassLinkingThreeStrand
