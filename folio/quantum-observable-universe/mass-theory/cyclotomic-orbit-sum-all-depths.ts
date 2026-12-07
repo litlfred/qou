@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Statement trimmed (owner-approved): the independence and dimension-count paragraph moved to rem:cyclotomic-orbit-sum-all-depths-dimension. The Lean orbit_sum_all_depths still has a sorry." },
     {
       kind: "caveat",
       date: "2026-11-29",

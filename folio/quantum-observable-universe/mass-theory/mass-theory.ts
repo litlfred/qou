@@ -892,6 +892,7 @@ export default chapter({
         "cyclotomic-orbit-sum-all-depths-table2-data",
         "cyclotomic-dimension-synthesis-all-depths",
         "cyclotomic-dimension-synthesis-all-depths-proof",
+        "cyclotomic-orbit-sum-all-depths-dimension-remark",
         "cyclotomic-strand-doubling",
         "cyclotomic-strand-doubling-habiro-observation",
         "cyclotomic-strand-doubling-proof",
