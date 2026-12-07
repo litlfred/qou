@@ -1,0 +1,1 @@
+*The bare hydrogen atom $[e, \mathfrak{p}] = \sigma_0^{-1}$ in $H_2(q)$ is **LP-unstable**: there exists a Markov-normalised operator $X^* = \alpha \cdot \mathbf{1} + \beta \cdot \sigma_0$ that annihilates the traced volume ($V = 0$).*
