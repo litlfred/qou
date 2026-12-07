@@ -876,14 +876,17 @@ factors are positive on x ≤ 1). Outside: the Euler/Rothe q-exponentials (exclu
 boson e_q(x) has poles at x = q^{2m+1}); real zeros of Jones-type polynomials (left trefoil). No
 source states totality as a selection rule for a mass formula.
 
-**Result** (`QOU/Transcendental/MassTheory/MTower/SlotTotality.lean`, sorry-free; axioms propext,
-Classical.choice, Quot.sound). One class `MassTotality s o`: the mass formula is defined at every
-admissible parameter value, in two directions: (i) no slot factor vanishes on fugacities x ≥ 0
-for any q > 1; (ii) the chart argument of the production Borromean core exists at every q > 1.
-`totality_iff`: MassTotality s o ↔ s = exclusion ∧ o = fidelity. Boson fails (i) at x = q, m = 0;
-the inverse orientation fails (ii) at the zero of ω̂ in (1, 2). Each direction is needed
-(`directions_independent`). The sign bit (N24 × orientation sign, the stretch ruling) is not part
-of it.
+**Result** (`QOU/MassTheory/MTower/SlotTotality.lean`, ordered commutative ring, division-free,
+sorry-free; axioms propext, Classical.choice, Quot.sound). One class `MassTotality ω e s o`: the mass
+formula is defined at every admissible parameter value, in two directions: (i) no slot factor
+1 ± x·p vanishes on fugacities x ≥ 0 for any level weight 0 < p ≤ 1; (ii) on a reference word the
+denominator of the chart argument (e for the fidelity ω²/e, ω² for R̂) is nonzero at every q > 1.
+`totality_iff`: if e > 0 on q > 1 and ω has a zero at some q > 1, then MassTotality s o ↔
+s = exclusion ∧ o = fidelity. Boson fails (i) at x = 1/p; the inverse orientation fails (ii) at the
+zero of ω. Each direction is needed (`directions_independent`). For the production Borromean core the
+two hypotheses are `energyNum_pos` and `exists_omegaNum_zero` (the one archimedean input, IVT on the
+palindromic sextic, in `NamedChoiceAttackN18N25Real.lean`). The sign bit (N24 × orientation sign, the
+stretch ruling) is not part of it.
 
 **What changes.** N20 and N25 become one named choice, the totality principle, with the production
 cell derived from it. Proposal: count −1 (retire N25 into N20 reworded as "totality"). Owner's tap;
