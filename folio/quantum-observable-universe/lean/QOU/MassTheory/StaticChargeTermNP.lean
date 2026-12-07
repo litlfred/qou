@@ -25,8 +25,8 @@ theorem delta_static (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h3' : (3 : 
     trace (QPairN * Vn q ^ 3) - trace (QPairP * Vp q ^ 3) =
       -1 + (q ^ 2 - 1) ^ 4 * (q ^ 4 + q ^ 2 + 1) / (3 * q ^ 6) := by
   have hdet : IsUnit (P q).det := by
-    rw [det_P q hq]
-    exact isUnit_iff_ne_zero.mpr (div_ne_zero (neg_ne_zero.mpr hq2) (pow_ne_zero 4 hq))
+    rw [det_P q hq.isUnit]
+    exact (neg_ne_zero.mpr hq2).isUnit.mul (hq.isUnit.ringInverse.pow 4)
   have htr : trace (Vn q ^ 3) = trace (Vp q ^ 3) := by
     rw [Vn3_conj q hq hq2, trace_conj _ _ hdet]
   have h3 := trace_Vp3_sub_three q hq
@@ -49,8 +49,8 @@ theorem delta_charge_quadratic (q a b : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0
     trace ((a • QSelfN + b • QPairN) * Vn q ^ 3) - trace ((a • QSelfP + b • QPairP) * Vp q ^ 3) =
       -((a + b) / 3) * trace (Vp q ^ 3) := by
   have hdet : IsUnit (P q).det := by
-    rw [det_P q hq]
-    exact isUnit_iff_ne_zero.mpr (div_ne_zero (neg_ne_zero.mpr hq2) (pow_ne_zero 4 hq))
+    rw [det_P q hq.isUnit]
+    exact (neg_ne_zero.mpr hq2).isUnit.mul (hq.isUnit.ringInverse.pow 4)
   have htr : trace (Vn q ^ 3) = trace (Vp q ^ 3) := by
     rw [Vn3_conj q hq hq2, trace_conj _ _ hdet]
   simp only [QSelfN, QSelfP, QPairN, QPairP, smul_zero, add_zero, smul_smul, ← add_smul,
