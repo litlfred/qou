@@ -6,4 +6,4 @@ $$
   \mathrm{tr}(\beta\, \sigma_k\, \beta') + \mathrm{tr}(\beta\, \sigma_k^{-1}\, \beta').
 $$
 
-*So a $\mathfrak{p}\mathfrak{n}$ pair of the [atomic braid](#def:atomic-braid) is one crossing $\sigma_k^{\pm 1}$, the [atom](#def:atom-knot) is a closed braid, and the Table 1 entry $\tfrac{1}{2}(\sigma + \sigma^{-1})$ is the weight of that crossing in any trace-derived quantity: its value is the mean of the values on the two closed braids with $\sigma_k$ and with $\sigma_k^{-1}$ at that crossing.*
+In the [atomic braid](#def:atomic-braid) a $\mathfrak{p}\mathfrak{n}$ pair is one crossing $\sigma_k^{\pm 1}$, so the [atom](#def:atom-knot) is a closed braid. The lemma says that the Table 1 entry $\tfrac{1}{2}(\sigma + \sigma^{-1})$ is the weight of that crossing in any trace-derived quantity: the value computed with it is the mean of the values on the two closed braids with $\sigma_k$ and with $\sigma_k^{-1}$ at that crossing.
