@@ -34,3 +34,11 @@ and without an intercept c = 16 is the best softening at A ≤ 40). After the la
 this counting, and the preregistered success criterion fails. Kostant does not supply the energy scale; every route with the right
 T²/A shape is still stopped by the same underived scale. This agrees with the sibling sector-share test (same day), whose 1/n
 terms are also absorbed by the ladder.
+
+## Lead followed: is the required ε a new scale? (no)
+The Pauli ladder's cost is d(N−Z)²/8 with d = 8ε_F/(3A), i.e. (4/3)ε_F·T²/A; the Killing term's T² part is 2ε·T²/(A+16).
+To leading order in 1/A they are the same counting with ε = (2/3)ε_F = 23.35 MeV (ε_F = 35.02 MeV,
+`pauli-ladder-conditional.witness.json`). The r0 fits ask for 0.69–1.17 × the ladder (ladder-column scale without/with
+intercept), i.e. ε ≈ 16–27 MeV, and the free K16 fits give 15.5–36.7 MeV: the same range. So the Killing reading supplies no
+scale of its own; the scale it needs is the ladder's ε_F again, and the two differ only by the A → A+16 softening and the 4T
+Wigner linear term, which the beta rows do not resolve after the ladder.

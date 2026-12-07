@@ -1,7 +1,8 @@
 """Scores the preregistered shapes (PREREGISTRATION.md) on the 1009 beta- rows. mpmath 80 dps. Diagnostic, nothing wired."""
 import json, os, mpmath as mp
-mp.mp.dps = 80
 HERE = os.path.dirname(os.path.abspath(__file__))
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(80)
 rows = json.load(open(os.path.join(HERE, "..", "g2_twist_isospin_slope", "per_row.json")))
 M = lambda v: mp.mpf(str(v))
 def Wc(c):  return lambda T, A: T*(T+4)/(A+c)
