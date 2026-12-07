@@ -1,4 +1,6 @@
-**Proof.** Write $q = e^{h}$ with $h$ real, so $q - 1 = h + O(h^2)$ and it suffices to prove the error is $O(h^2)$. Let $\varphi(t) = t/\sinh t$, an even smooth function on $\mathbb{R}$ with $\varphi(0) = 1$ and bounded derivatives. Then
+**Proof.** The identity holds exactly at $q = 1$, where it is the classical Rogers–Abel five-term relation, so it suffices to show that each $q$-deformed term moves away from its classical value only at second order. The reason is a symmetry: $1/[n]_q$ is an even function of $\log q$, so its first-order variation vanishes, and the only work is to bound the second-order term uniformly in $n$.
+
+Write $q = e^{h}$ with $h$ real, so $q - 1 = h + O(h^2)$ and it suffices to prove the error is $O(h^2)$. Let $\varphi(t) = t/\sinh t$, an even smooth function on $\mathbb{R}$ with $\varphi(0) = 1$ and bounded derivatives. Then
 
 $$
   \frac{1}{[n]_q} = \frac{\sinh h}{\sinh nh} = \frac{\varphi(nh)}{n\,\varphi(h)} =: c_n(h),

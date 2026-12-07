@@ -1,10 +1,11 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
 /**
  * LP dual binding for CO₂: linear geometry emerges from optimization.
  */
-export default proposition({
-  label: "prop:co2-lp-dual-binding",
+export default conjecture({
+  label: "conj:co2-lp-dual-binding",
+  renamedFrom: ["prop:co2-lp-dual-binding"],
   lean: { ref: "qou:QOU.Observations.co2_lp_dual_binding", validation: "not_checked" },
   title: "LP dual selects linear $O{=}C{=}O$ geometry",
   uses: [

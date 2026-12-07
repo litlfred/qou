@@ -122,7 +122,7 @@ theorem trM_eq_tensor_add_weighted_deviation (atom : A) (a : A₁) (b : A₂) :
   ring
 
 /-- The weighted deviation vanishes when no block separates `atom` from the free product. -/
-theorem weighted_deviation_eq_zero_of_entangledSupp_empty (atom : A) (a : A₁) (b : A₂)
+theorem weighted_deviation_eq_zero_of_entangledSupp_empty [DecidableEq R] (atom : A) (a : A₁) (b : A₂)
     (h : B.D.entangledSupp atom (B.tensor a b) = ∅) :
     ∑ l, B.D.y l * B.deviation atom a b l = 0 := by
   have := B.trM_eq_tensor_add_weighted_deviation atom a b

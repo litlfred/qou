@@ -13,7 +13,7 @@
   "label": "rem:strangelet-double-beta-minimal-path",
   "kind": "remark",
   "title": "Minimal Skein-descent path from the cinquefoil to the trefoil",
-  "interprets": "papers/quantum-observable-universe/blocks/prop-strangelet-double-beta",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-strangelet-double-beta",
   "tags": [
     "strangelet",
     "double-beta",

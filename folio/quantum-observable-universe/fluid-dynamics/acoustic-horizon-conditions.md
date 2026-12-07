@@ -12,7 +12,7 @@ $$
   \end{pmatrix},
 $$
 
-where $c_s^2 = \partial p / \partial\rho\big|_{Q_q}$ sets the local sound speed, natively tracking the :refterm[quantum pressure]{#quantum-pressure}.
+where $c_s^2 = \partial p / \partial\rho\big|_{Q_q}$ sets the local sound speed, which depends on the [Madelung quantum potential](#rem:madelung-fluid) $Q_q$.
 
 *Sound speed in the brane fluid.* Extracting the equation of state $p = p(\rho, q)$ from the [q-deformed Schrödinger equation](#rem:schrodinger-jet-coaction) dictates the sound speed:
 

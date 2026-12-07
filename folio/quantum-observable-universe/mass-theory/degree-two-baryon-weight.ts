@@ -1,6 +1,6 @@
-import { proposition } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default proposition({
+export default definition({
   authorNotes: [
     {
       kind: "caveat",
@@ -9,7 +9,7 @@ export default proposition({
     },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
-  label: "prop:degree-two-baryon-weight",
+  label: "def:degree-two-baryon-weight",
   title: "Degree-2 weight $\\beta_2 = -2[3]_q$ from baryon quantum number",
   lean: { ref: "qou:QOU.BaryonWeight.beta2_approx",
     validation: "not_checked",

@@ -14,7 +14,9 @@
   "kind": "proof",
   "title": "Proof of Level sufficiency: Markov trace computable in the coarsest confinement algebra",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-level-sufficiency"
+    "papers/quantum-observable-universe/blocks/prop-level-sufficiency",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/def-confinement-category"
   ],
   "text": "level-sufficiency-proof.md",
   "provenance": "authored"

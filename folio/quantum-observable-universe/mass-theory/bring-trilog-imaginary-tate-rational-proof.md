@@ -1,3 +1,5 @@
+The imaginary part is computed from the inversion (Kummer reflection) formula for $\mathrm{Li}_3$. At a point on the unit circle, $1/z = \bar z$, so the left side of the formula is $2i$ times the imaginary part, while the right side is an explicit polynomial in $\log(-z)$, which at a root of unity is $i\pi$ times a rational number. The result is therefore a rational multiple of $\pi^3$.
+
 **Via Kummer reflection formula.**
 
 **Kummer reflection (Lewin 1991, Eq. 6.10):** for $z \notin (0, 1)$:

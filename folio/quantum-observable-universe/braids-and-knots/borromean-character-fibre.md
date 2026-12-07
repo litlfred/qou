@@ -10,7 +10,7 @@ $$
 
 *then $w$ is conjugate in $B_3$ to $\beta_{\mathrm{Bor}} = (\sigma_0\sigma_1^{-1})^3$.*
 
-## Proof
+*Proof.* Conjugacy in $B_3$ is hard to test directly, so the proof moves the question to $\mathrm{SL}(2,\mathbb{Z})$. There a matrix of trace greater than $2$ is conjugate to a cyclic word in two letters $R$ and $L$, and the trace bounds how long that word can be. The first character, at $q = i$, is exactly this trace, so it pins the image to a short list. The writhe-$0$ condition controls the one thing lost in passing to $\mathrm{SL}(2,\mathbb{Z})$, the kernel. The second character, at $q = 2$, then separates the one impostor left on the list.
 
 At $q = i$ the character of a writhe-$0$ word equals the trace of its image under the
 Burau representation $B_3 \to \mathrm{SL}(2,\mathbb{Z})$ at $t = -1$; for
@@ -25,4 +25,4 @@ writhe $12$. Lifting the conjugacy back to $B_3$ therefore costs a power of $\De
 and writhe $0$ forces $r \equiv l \pmod{12}$. With $rl \le 16$ this leaves
 $r = l \le 4$. A check over the $340$ words with $r = l \le 4$ leaves
 $(RL)^3$, the image of $\beta_{\mathrm{Bor}}$, and $R^4L^4$. The character is a class
-function on $B_3$, and $R^4L^4$ has a different value at $q = 2$.
+function on $B_3$, and $R^4L^4$ has a different value at $q = 2$. So the two character values leave only the image of $\beta_{\mathrm{Bor}}$, and lifting back, with the writhe fixed, $w$ is conjugate to $\beta_{\mathrm{Bor}}$ in $B_3$. $\square$

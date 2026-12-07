@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..", 
 sys.path[:0] = [os.path.join(R, "tools", "qou-substrate", "python")]
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 set_compute_dps()
 ame = json.load(open(os.path.join(HERE, "..", "..", "data", "ame2020.json")), parse_float=str)["entries"]
 B = {(int(e["Z"]), int(e["N"])): Q(str(e["binding_energy_total_keV"])) / 1000 for e in ame
@@ -59,4 +60,4 @@ out["predictions"] = {
     "P3_I1_rise_gt_15": bool(f(t1["rise_101_vs_17_pct"]) > 15),
     "P4_I2_same_verdict_P1_P2": bool((f(t2["spread_pct"]) < 25) == (f(t1["spread_pct"]) < 25)
                                      and (abs(f(t2["fall_221_vs_101_pct"])) < 10) == (abs(f(t1["fall_221_vs_101_pct"])) < 10))}
-print(json.dumps(out, indent=1)); json.dump(out, open(os.path.join(HERE, "isospin.witness.json"), "w"), indent=1)
+print(json.dumps(out, indent=1, default=_mpfj)); _awj(os.path.join(HERE, "isospin.witness.json"), q0_stamped(out, "independent", 'exact rational arithmetic on AME2020 binding energies; no q pin is read'), indent=1)

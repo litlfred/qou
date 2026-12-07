@@ -352,6 +352,23 @@
         "reviewed_at": "2026-11-21T08:17:03.187Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: Lean declaration names, axiom footprint and witness filename replaced by prose ('established', 'computation record'); the cited findings (AME2020 figure in the statement, unproved hypothesis at proof.md:26) are unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: unified-iterative-correction.md:36 'At A = 2 the AME2020 binding is +2.2246 MeV'; proof.md:4-5 'C_λ = m_e · H_q(λ)'; proof.md:27 'discharged by nothing here'"
+      },
+      {
+        "field_hash": {
+          "md": "e4b70b757d29",
+          "ts": "664920961b5f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:28:14.000Z",
+        "reviewed_sha": "9874c83c19ba49a0f7e8913cff02e2455fdd6acd",
+        "evidence": "Re-read; the gap stands and needs new mathematics or a statement change. The proof's own sketch paragraph says it identifies u*_lambda = C_lambda S_lambda rather than the stated weight w_lambda/d_lambda - 1/[k]_q!, never accounts for the resolvent factor rho_lambda(s_*), and leaves the (2,1) volume/surface/Coulomb decomposition open (the proof shows trace-factoring functionals cannot supply it). It also rests on prop:mass-coefficient-shadow-price, which itself fails (factorisation asserted). Only the minimality of the subtrahend is proved. The statement quotes an AME2020 binding value; a result supported by comparison with data is not proved. Recommend demoting to a conjecture (owner card)."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -886,6 +903,23 @@
         "severity": "major",
         "evidence": "Three findings. (1) THE WITNESS IS NOT IN THIS CHECKOUT. The block states 'Witness: `mass-qvalue-by-level.witness.json` - every isotope (H-1 to Pb-208), per-step rows'. I searched the whole tree with find: no file of that name exists anywhere, and this line is its only mention in .md, .ts or .py. The .ts carries no computation or witness field either, so nothing backs the per-isotope claim. (I can say what is here now; this clone is shallow and I make no claim about what was here before.) (2) THE CLOSING CLAIM IS UNDERCUT BY THE BLOCK'S OWN TABLE. \"The unified path uses one symbolic algorithm with zero fitted parameters and no special-case branches\" is immediately followed by \"The discrepancy between the two paths quantifies the residual that the LP-dual accumulator does not absorb\" - the discrepancy being a deuteron at -16.45 MeV against an experimental +2.224 and Pb-208 at +58%. Zero fitted parameters is a real and creditable property; describing an unbound deuteron as a quantified residual is not. (3) SYMBOL MISMATCH: the proposition weights by the shadow price u_lambda, the proof's prose by u_lambda^*, and the pseudocode by y_lambda = w_lambda/d_lambda - 1/[k]_q!, which the AGENTS notation register treats as a distinct weight family from both.",
         "notes": "Reported, not edited. Route: supply the witness (or name the one that exists); state the residual as a magnitude per nucleus rather than as a general \"discrepancy\"; unify u_lambda / y_lambda across statement, prose and pseudocode. NOTE: the \\ordw macro used in the closing surreal paragraph IS defined in main.tex line 837, so that inline math renders."
+      },
+      {
+        "field_hash": {
+          "md": "e4b70b757d29",
+          "ts": "664920961b5f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:28:14.000Z",
+        "reviewed_sha": "9874c83c19ba49a0f7e8913cff02e2455fdd6acd",
+        "evidence": "The flagged items are gone from the proof: no witness filename, no 'zero fitted parameters' closing claim, no 'every isotope' claim. Remaining evaluative phrasing ('the more useful half', 'The objection holds as a theorem', 'The boundary is real', bold 'four') replaced by neutral statements."
       }
     ],
     "trap-nonspeakable": [

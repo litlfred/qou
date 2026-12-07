@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 
 Let `α = (∫_A ⊗ id) ∘ Δ ∘ ρ` be the categorical mass integrand of a
 closed cycle `ρ`. When the Frobenius pairing is compatible with the
-`*`-involution, the descent involution `τ̂_n` gives an orthogonal
+`*`-involution, the descent projection `τ̂_n` gives an orthogonal
 decomposition of `α` into descended and transient components:
 
 `m(ρ) = ‖tr(τ̂_n(α))‖ + ‖tr(α − τ̂_n(α))‖`.
@@ -69,7 +69,7 @@ additivity holds iff the two trace values lie on a common ray
 (`QOU.Torsion.mass_decomposition_eq_iff`), i.e. share a sign or phase, and
 that is open (beans `qou-27ys`, `qou-tmeq`). It also cannot be stated honestly
 while `nrm` is an arbitrary `ℝ → ℝ`. Nothing in this file builds `α` from
-`(∫_A ⊗ id) ∘ Δ ∘ ρ`, the descent involution `τ̂_n`, the Frobenius trace, or the
+`(∫_A ⊗ id) ∘ Δ ∘ ρ`, the descent projection `τ̂_n`, the Frobenius trace, or the
 `*`-involution.
 
 **Base ring (§7c).** `ℝ`: the mass norm is an archimedean (real) norm.

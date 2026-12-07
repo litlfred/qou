@@ -3,7 +3,7 @@ import { corollary } from "../../schema/builders";
 export default corollary({
   label: "cor:knot-factor-shell-closed",
   title:
-    "Shell-closed $Z = N$ even-even nuclei give $a = 1$ exactly",
+    "Under the shell-closure equilibrium hypothesis the knot factor is the trivial-block weight",
   lean: {
     ref: "qou:QOU.BraidKnot.knot_factor_shell_closed",
     validation: "not_checked",
@@ -20,6 +20,6 @@ export default corollary({
     "lead-208",
   ],
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration knot_factor_shell_closed proves that the knot factor equals the trivial-partition weight under the hypothesis MarkovEquilibrium, which encodes the projection onto the trivial idempotent; the cancellation of the pp and nn character shifts for $Z = N$ even-even nuclei, which yields that hypothesis and $a_\\mathcal{K} = 1$, is not formalised." },
+    { kind: "note", date: "2026-12-07", body: "Lean differs from the statement: `knot_factor_shell_closed` assumes `MarkovEquilibrium`, which asks for vanishing of $c_\\mu c^*_\\mu$ on every non-trivial partition in the expansion (not only weighted ones), takes the trivial-block product as a hypothesis (here it follows from the one-dimensional trivial representation), and adds `weight_normalised` ($w_{(n)} = 1$), so the Lean conclusion reads $a = 1$. The formaliser should drop `weight_normalised`, derive `trivial_block`, and restrict `vanish_offblock` to weighted blocks. The sign block $(1^n)$ has $\\chi(\\beta)\\chi(\\beta^*) = 1$ for every braid, so (E) needs $w_{(1^n)} = 0$, which holds for $n \\geq 3$ at $z = q^3/(q^2+1)$." },
   ],
 });
