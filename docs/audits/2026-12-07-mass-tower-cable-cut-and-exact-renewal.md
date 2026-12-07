@@ -30,6 +30,8 @@ No measured value enters any statement below.
 | `reduce_to_cable` | Each `b` in the window `n … L+j` has a stand-in `b'` on the cable window `n … L` with `tr(c b) = tr(c b')` for all `c` in `0 … L`, and `tr b = tr b'`. |
 | `absorbs_of_gens` | If `P g_m = c_m P` and `P g_m⁻¹ = d_m P` on the cable generators, then `P y ∈ K·P` on the whole cable algebra. |
 | `cable_cut` | If `P` is in the cable algebra and absorbs it: `tr(a P b)·tr(P) = tr(a P)·tr(P b)`. |
+| `cable_chain` | For a chain `Y = a₀P₀a₁P₁⋯` glued along cables: `tr(Y_m P_m)·Π_{i<m} tr(P_i) = tr(a₀P₀)·Π_{i<m} tr(P_i a_{i+1} P_{i+1})`. |
+| `two_symmetriser_absorbs` | Colour 2: with `g² = (q − q⁻¹)g + 1`, the unnormalised symmetriser `Q = g + q⁻¹` absorbs `g` as `q` and `g⁻¹` as `q⁻¹`, so it absorbs the 2-strand cable algebra. No division by `[2]`. |
 
 No idempotence and no division are used. This is the colour-`k` analogue of the one-strand cut
 `chain_tr`: pieces glued along a `k`-strand cable carrying `P_k` factorise, with one factor `tr(P)`
@@ -48,8 +50,9 @@ consequence.
 
 ## Named gaps
 
-1. Instantiate `cable_cut` with `P = P_k` on the Hecke tower: show the `q`-symmetriser lies in
-   the cable window and satisfies the generator absorption of `absorbs_of_gens`. That is the
-   standard Jones–Wenzl relation, but it is not instantiated here.
-2. Carry `cable_cut` through a chain of more than two pieces (the colour-`k` `chart_chain`).
-   It should be the same induction as `AtomWordCutTrace.chain_tr`, but that is not done here.
+1. Colour `k ≥ 3`: construct the unnormalised `q`-symmetriser `Σ_w q^{ℓ(w)} T_w` in the cable
+   window of a general braided tower and prove `P g_m = q P` for each cable generator. Colour 2
+   is done (`two_symmetriser_absorbs`); for `k ≥ 3` it needs the coset decomposition of the cable
+   algebra, which the generic `MarkovTrace` interface does not carry. The Hecke model does
+   (`OcneanuExpectationHecke.cosetBasis`).
+2. The chain (`cable_chain`) is done for any number of pieces.

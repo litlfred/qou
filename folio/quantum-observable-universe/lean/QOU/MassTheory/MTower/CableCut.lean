@@ -125,3 +125,77 @@ theorem cable_cut [BraidedTower T] (OE : OcneanuExpectation T) (n L j : ℕ) (hn
   ring
 
 end QOU.MassTheory.MTower.CableCut
+
+namespace QOU.MassTheory.MTower.CableCut
+
+open QOU.MathlibExt.OcneanuTrace QOU.MathlibExt.DisjointBlockTrace
+  QOU.MathlibExt.HeckeSandwichReduces QOU.MathlibExt.OcneanuExpectationLadder Finset
+
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+variable {T : MarkovTrace R A}
+
+/-- The chain glued along cables: `Y 0 = a 0`, `Y (m+1) = Y m · P m · a (m+1)`. -/
+def cableChain (a P : ℕ → A) : ℕ → A
+  | 0 => a 0
+  | m + 1 => cableChain a P m * P m * a (m + 1)
+
+/-- **The chain cut through cables.** Interface `i` carries `P i` on the cable window
+`n i … L i`; piece `0` lives in `0 … L 0` and piece `i + 1` in `n i … L (i + 1)`. Then
+`tr(Y_m P_m) · Π_{i<m} tr(P_i) = tr(a₀ P₀) · Π_{i<m} tr(P_i a_{i+1} P_{i+1})`. -/
+theorem cable_chain [BraidedTower T] (OE : OcneanuExpectation T) (a P : ℕ → A) (n L : ℕ → ℕ)
+    (hnL : ∀ i, n i ≤ L i + 1) (hn : Monotone n) (hL : Monotone L)
+    (hP : ∀ i, P i ∈ shiftedUpTo T (n i) (L i))
+    (habs : ∀ i, ∀ y ∈ shiftedUpTo T (n i) (L i), ∃ μ : R, P i * y = μ • P i)
+    (ha0 : a 0 ∈ shiftedUpTo T 0 (L 0))
+    (ha : ∀ i, a (i + 1) ∈ shiftedUpTo T (n i) (L (i + 1))) :
+    ∀ m, cableChain a P m ∈ shiftedUpTo T 0 (L m) ∧
+      T.tr (cableChain a P m * P m) * ∏ i ∈ range m, T.tr (P i)
+        = T.tr (a 0 * P 0) * ∏ i ∈ range m, T.tr (P i * a (i + 1) * P (i + 1))
+  | 0 => ⟨ha0, by simp [cableChain]⟩
+  | m + 1 => by
+    obtain ⟨hY, ih⟩ := cable_chain OE a P n L hnL hn hL hP habs ha0 ha m
+    have hLm : L m ≤ L (m + 1) := hL (Nat.le_succ m)
+    have hnm : n m ≤ n (m + 1) := hn (Nat.le_succ m)
+    have hb : a (m + 1) * P (m + 1) ∈ shiftedUpTo T (n m) (L m + (L (m + 1) - L m)) := by
+      rw [Nat.add_sub_cancel' hLm]
+      exact (shiftedUpTo T _ _).mul_mem (ha m) (window_mono hnm le_rfl (hP (m + 1)))
+    have hcut := cable_cut OE (n m) (L m) (L (m + 1) - L m) (hnL m) (P m) (hP m) (habs m)
+      (cableChain a P m) hY (a (m + 1) * P (m + 1)) hb
+    refine ⟨?_, ?_⟩
+    · show cableChain a P m * P m * a (m + 1) ∈ _
+      refine (shiftedUpTo T 0 _).mul_mem ((shiftedUpTo T 0 _).mul_mem
+        (window_mono le_rfl hLm hY) (window_mono (Nat.zero_le _) hLm (hP m))) ?_
+      exact window_mono (Nat.zero_le _) le_rfl (ha m)
+    · show T.tr (cableChain a P m * P m * a (m + 1) * P (m + 1)) * _ = _
+      rw [prod_range_succ, prod_range_succ, mul_assoc (cableChain a P m * P m)]
+      calc T.tr (cableChain a P m * P m * (a (m + 1) * P (m + 1))) *
+            ((∏ x ∈ range m, T.tr (P x)) * T.tr (P m))
+          = (T.tr (cableChain a P m * P m * (a (m + 1) * P (m + 1))) * T.tr (P m)) *
+              ∏ x ∈ range m, T.tr (P x) := by ring
+        _ = (T.tr (cableChain a P m * P m) * T.tr (P m * (a (m + 1) * P (m + 1)))) *
+              ∏ x ∈ range m, T.tr (P x) := by rw [hcut]
+        _ = (T.tr (cableChain a P m * P m) * ∏ x ∈ range m, T.tr (P x)) *
+              T.tr (P m * (a (m + 1) * P (m + 1))) := by ring
+        _ = _ := by rw [ih, ← mul_assoc (P m)]; ring
+
+/-- **Colour 2.** With the Hecke relation `g² = h g + 1`, `h = q − q⁻¹`, the unnormalised
+`q`-symmetriser `Q = g n + q⁻¹` of the two-strand cable absorbs `g n` as `q` and `g n⁻¹` as
+`q⁻¹`, hence (by `absorbs_of_gens`) the whole cable algebra. No division by `[2]`. -/
+theorem two_symmetriser_absorbs (m : ℕ) (q qi : R) (hq : q * qi = 1)
+    (hquad : T.g m * T.g m = (q - qi) • T.g m + 1) :
+    ∀ y ∈ shiftedUpTo T m m, ∃ μ : R, (T.g m + qi • 1) * y = μ • (T.g m + qi • 1) := by
+  have hginv : T.ginv m = T.g m - (q - qi) • 1 := by
+    have e : T.ginv m * (T.g m * T.g m) = T.ginv m * ((q - qi) • T.g m + 1) := by rw [hquad]
+    rw [← mul_assoc, T.ginv_mul, one_mul, mul_add, mul_one, mul_smul_comm, T.ginv_mul] at e
+    rw [e]; abel
+  have hqq : qi * q = 1 := by rw [mul_comm]; exact hq
+  refine absorbs_of_gens _ m m (fun k h1 h2 => ⟨q, ?_⟩) (fun k h1 h2 => ⟨qi, ?_⟩)
+  · obtain rfl : k = m := le_antisymm h2 h1
+    rw [add_mul, hquad, smul_mul_assoc, one_mul, smul_add, smul_smul, hq, one_smul]
+    module
+  · obtain rfl : k = m := le_antisymm h2 h1
+    rw [hginv, mul_sub, add_mul, hquad, smul_mul_assoc, one_mul, mul_smul_comm, mul_one,
+      smul_add, smul_smul, sub_mul, hq]
+    module
+
+end QOU.MassTheory.MTower.CableCut
