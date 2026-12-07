@@ -64,7 +64,7 @@ is not additive on two pieces (C1, 15/15, exact).
   `slot_renewal` is an exact `q`-shift of a sum that is additive by its definition; it does not derive the
   additivity. The former N17 part stays a choice, as predicted (P4).
 
-## 5. Register options (for the owner's card)
+## 5. Register options (owner card 2026-12-07: option 1 chosen)
 
 1. Keep N18 as it is and add one line: "equivalent, given invariance, to cluster locality on link pieces
    (`ClusterLocality.PieceComposition.additive`); not given by bond-count extensivity
