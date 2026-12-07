@@ -76,3 +76,23 @@ all-pairs control has `A·α = A`, which grows, as the no-go says.
 - **Open: which functional.** `bond_average` is the per-state average over the multiplet, which is the canonical
   trace onto the centre. `IsospinTwistWrithe` uses the block log-determinant. Both give the same `|E|/binom(A,2)`
   count. Neither is shown to be the functional of the binding pipeline.
+
+## 5. Surface bond deficit on the production FCC placement
+
+Preregistration: `computations/probes/bond_count_extensivity/PREREGISTRATION-surface.md` (committed first, 72e8f8f5a).
+Probe: `surface_bonds.py`; output in `surface_bonds.out`. This is pure counting of nearest-neighbour bonds among the
+first `A` sites of `build_fcc_shell_ordering`, with `g_bond(A) = 2|E(A)|/(12A) = 1 − s(A)/(6A)`.
+
+| A | 4 | 16 | 28 | 44 | 68 | 80 | 100 | 140 | 200 | 300 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| \|E(A)\| | 6 | 48 | 96 | 162 | 282 | 330 | 426 | 624 | 921 | 1446 |
+| g_bond | 0.250 | 0.500 | 0.571 | 0.614 | 0.691 | 0.688 | 0.710 | 0.743 | 0.768 | 0.803 |
+
+- **S1, partly failed.** `0 < g_bond < 1` everywhere, but `g_bond` is not monotone on closures: 68 → 80 goes
+  0.6912 → 0.6875.
+- **S2, passed.** The slope of `ln(1 − g_bond)` against `ln A` over `20 ≤ A ≤ 300` is −0.318, close to −1/3. So
+  the bond deficit is a surface term, `s(A) ∝ A^(2/3)`.
+- **S3, passed.** `g_bond` lies below the continuum Law H factor of the sector-share thread at both quoted points:
+  0.571 against 0.70 at A = 28, and 0.768 against 0.84 at A = 200. A lost surface bond removes the whole pair, while
+  the density factor only thins it, so the bond count gives the stronger reduction. Neither factor is compared with
+  data here.
