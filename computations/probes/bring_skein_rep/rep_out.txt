@@ -2,7 +2,13 @@ N=3 P1 relations UV=qVU, VW=qWV, WU=qUW: [True, True, True]
 N=3 P2 Chebyshev T_N(rho(T)) = classical(N-th powers) * I: {'ab': True, 'bc': True, 'ca': True}
 N=3 Casimir scalar = (h^2+h^-2) - (M + 1/M), M = [2,2,2] = gamma**2*(z - 1) : True
 N=3 P3 central values: {(3, 0, 0): alpha**3, (0, 3, 0): beta**3, (0, 0, 3): gamma**3/(alpha**3*beta**3), (6, 6, 6): gamma**6}
+N=3 P3 T_N(rho(T_ab)) = -(x_e x_f + 1/(x_e x_f) + x_f/x_e) * I: True
+N=3 P3 T_N(rho(T_bc)) = -(x_e x_f + 1/(x_e x_f) + x_f/x_e) * I: True
+N=3 P3 T_N(rho(T_ca)) = -(x_e x_f + 1/(x_e x_f) + x_f/x_e) * I: True
 N=5 P1 relations UV=qVU, VW=qWV, WU=qUW: [True, True, True]
 N=5 P2 Chebyshev T_N(rho(T)) = classical(N-th powers) * I: {'ab': True, 'bc': True, 'ca': True}
 N=5 Casimir scalar = (h^2+h^-2) - (M + 1/M), M = [2,2,2] = gamma**2*z**2 : True
 N=5 P3 central values: {(5, 0, 0): alpha**5, (0, 5, 0): beta**5, (0, 0, 5): gamma**5/(alpha**5*beta**5), (10, 10, 10): gamma**10}
+N=5 P3 T_N(rho(T_ab)) = -(x_e x_f + 1/(x_e x_f) + x_f/x_e) * I: True
+N=5 P3 T_N(rho(T_bc)) = -(x_e x_f + 1/(x_e x_f) + x_f/x_e) * I: True
+N=5 P3 T_N(rho(T_ca)) = -(x_e x_f + 1/(x_e x_f) + x_f/x_e) * I: True

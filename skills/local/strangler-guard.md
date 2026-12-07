@@ -51,6 +51,13 @@ compares against an origin/main that is ahead of HEAD.
   2026-11-27). Repoint content-block siblings' imports.
 - **base-ring:** restate over a generic `CommRing R` (units where you divided);
   if the file is typed over ℝ/ℂ in substance, it belongs behind the boundary.
+  Ring first: a field-only step becomes a named hypothesis discharged in a
+  separate instantiation lemma (`qou-lean-rules` §7c).
+- **divided-power** (owner 2026-12-07, *"No fractions. Lots doing divided
+  powers. Follow corpus"*): no rational constant enters a ring statement as
+  `⅟n`, `Invertible n` or `Ring.inverse n`; clear the denominator or state it
+  with divided powers, following the corpus's divided-power files
+  (`qou-lean-rules` §7c).
 - **mathlibext-namespace:** use the namespace Mathlib would use, or move the
   file out of `MathlibExt/` if it is QOU-specific.
 - **transcendental-per-theorem** (owner 2026-12-04): move algebraic lemmas of the

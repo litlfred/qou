@@ -28,6 +28,7 @@ When a user request arrives, route to the right skill(s):
 
 | User request pattern | Primary skill(s) | Min role |
 |---------------------|------------------|----------|
+| "figure / illustration / visualizer / simulator snapshot / mock-up" | core `visual-development` (`Process_VisualDevelopment`: need and `spec` with `mustShow` accepted first, two or more candidates, blind reviewer panel with a cold reader, findings routed back, two review rounds by default, then the owner chooses among the mock-ups on a decision card; a third round with a standing finding stalls to the owner); figure beans cite it + sci `mathematical-illustration`. No qou-local figure process (owner, 2026-12-07) | collaborator |
 | "retire / deprecate / delete / remove / clean up / excise / get rid of content" | `local/fsh-guts-recycle-bin` (move to the Recycle Bin; never delete without the owner's consent) | collaborator |
 | "fill in / prove / remove sorry" | `local/formalizer` + `local/category-theory` | collaborator |
 | "define / formalize / add structure" | `local/formalizer` + `local/lean-generation` | collaborator |
