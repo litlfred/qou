@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-crossing-energy"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-brunnian-binding-channel"
+  ],
   "cites": [
     "references/kassel1995"
   ],
