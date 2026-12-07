@@ -25,9 +25,12 @@ big={k:v for k,v in rows.items() if sum(k)>=5}
 for col in "PUK":
     e=[v[col] for v in big.values()]
     out[col]={"med_abs":mp.nstr(statistics.median([abs(x) for x in e]),4),"med_signed":mp.nstr(statistics.median(e),4),"mean_abs":mp.nstr(sum(abs(x) for x in e)/len(e),4)}
+def _median(xs):  # mpf-preserving median (statistics.median is typed -> float)
+    s = sorted(xs); n = len(s)
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
 byA={}
 for (Z,N),v in big.items():
     if Z!=N: byA.setdefault(Z+N,[]).append(v)
-out["band"]={c:fmt(max(abs(statistics.median([x[c] for x in vs])) for A,vs in byA.items() if A>=7)) for c in "PUK"}
+out["band"]={c:fmt(max(abs(_median([x[c] for x in vs])) for A,vs in byA.items() if A>=7)) for c in "PUK"}
 print(json.dumps(out,indent=1,default=str))
 (HERE/"capped-share.witness.json").write_text(json.dumps(q0_stamped({"schema":"witness/v1","producer":"computations/probes/edge_share_triangle_count/capped_probe.py","audit_only":True,"free_parameters":0,"result":out},"proton"),indent=1,default=str)+"\n")

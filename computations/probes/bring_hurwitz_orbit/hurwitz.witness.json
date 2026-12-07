@@ -39,5 +39,7 @@
    },
    "fixed": 720
   }
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "finite permutation-group computation on Bring's dessin (S5 monodromy); no q is involved"
 }

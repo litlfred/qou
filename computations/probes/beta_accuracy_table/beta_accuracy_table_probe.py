@@ -18,8 +18,8 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 from _exact_display import show
 
-mpf = lambda x: Fraction(str(x))          # exact: a recorded decimal string as a rational
-QN_EXP = mpf("0.78233")
+rat = lambda x: Fraction(str(x))          # exact (not mpmath): a recorded decimal string as a rational
+QN_EXP = rat("0.78233")
 
 
 def nstr(x, sig):
@@ -75,18 +75,18 @@ def measured():
     for e in ame["entries"]:
         Z, A = int(e["Z"]), int(e["A"])
         if e.get("binding_energy_total_keV") is not None:
-            bame[(A, Z)] = mpf(str(e["binding_energy_total_keV"])) / 1000
+            bame[(A, Z)] = rat(str(e["binding_energy_total_keV"])) / 1000
         if A < 2 or e.get("beta_decay_energy_estimated") or e.get("beta_decay_energy_keV") is None:
             continue
-        q = mpf(str(e["beta_decay_energy_keV"])) / 1000
-        if q > mpf("0.01"):
+        q = rat(str(e["beta_decay_energy_keV"])) / 1000
+        if q > rat("0.01"):
             keep[(A, Z)] = q
     return keep, bame
 
 
 def shapes(A, Z):
     N = A - Z
-    pair = mpf(1) if (Z % 2 == 0 and N % 2 == 0) else (mpf(-1) if (Z % 2 and N % 2) else mpf(0))
+    pair = rat(1) if (Z % 2 == 0 and N % 2 == 0) else (rat(-1) if (Z % 2 and N % 2) else rat(0))
     return [_arb(Fraction((N - Z) ** 2, A)), _arb(pair) / sqrt(A), arb(Z * (Z - 1)) / cbrt(A), arb(1)]
 
 
@@ -111,13 +111,13 @@ def analyse(name, rows, col, qn, meas, bame, keyset):
     T = []
     for (A, Z) in keyset:
         r, s = rows[(A, Z)], rows[(A, Z + 1)]
-        g = lambda x, k: mpf(x[k]) if x.get(k) is not None else Fraction(0)
-        dz = mpf(r[col]) - bame[(A, Z)]
-        dz1 = mpf(s[col]) - bame[(A, Z + 1)]
+        g = lambda x, k: rat(x[k]) if x.get(k) is not None else Fraction(0)
+        dz = rat(r[col]) - bame[(A, Z)]
+        dz1 = rat(s[col]) - bame[(A, Z + 1)]
         # model pieces: B_pred = strong - E_C + shell (NEW/CAP); piece differences between Z+1 and Z
         dEC = -(g(s, "E_C_corpus_MeV") - g(r, "E_C_corpus_MeV"))
         dSh = g(s, "B_shell_MeV") - g(r, "B_shell_MeV")
-        dB_model = mpf(s[col]) - mpf(r[col])
+        dB_model = rat(s[col]) - rat(r[col])
         dStrong = dB_model - dEC - dSh
         T.append(dict(A=A, Z=Z, N=A - Z, q=meas[(A, Z)], ddb=dz1 - dz, dEC=dEC, dSh=dSh, dS=dStrong,
                       dBame=bame[(A, Z + 1)] - bame[(A, Z)]))
@@ -135,7 +135,7 @@ def analyse(name, rows, col, qn, meas, bame, keyset):
                n_exothermic=sum(1 for t in T if t["q"] + dqn + t["ddb"] > 0))
     # amplification: a binding error of a few percent against a Q that is ~1e-3 of the binding
     bpar = [bame[(t["A"], t["Z"])] for t in T]
-    berr = [abs(mpf(rows[(t["A"], t["Z"])][col]) - bame[(t["A"], t["Z"])]) / bame[(t["A"], t["Z"])] for t in T]
+    berr = [abs(rat(rows[(t["A"], t["Z"])][col]) - bame[(t["A"], t["Z"])]) / bame[(t["A"], t["Z"])] for t in T]
     out["amplification"] = dict(median_Q_exp_MeV=nstr(median([t["q"] for t in T]), 5),
                                 median_B_parent_MeV=nstr(median(bpar), 6),
                                 median_B_over_Q=nstr(median(bpar) / median([t["q"] for t in T]), 5),
@@ -182,8 +182,8 @@ def analyse(name, rows, col, qn, meas, bame, keyset):
     out["shape_regression_diagnostic"] = dict(rms_before=nstr(base, 6), each_alone=alone, cumulative=cum)
     # sensitivity of the headline to the free-neutron Q used (the same dDB, only dQn changes)
     sens = {}
-    for lab, qv in [("Qn=0.349879 (tetrahedral witness, used above)", qn), ("Qn=0.325434 (ruled cell)", mpf("0.3254339")),
-                    ("Qn=0.948344 (T^3 weight-trace split, scored)", mpf("0.948344")), ("Qn=0.78233 (exact)", QN_EXP)]:
+    for lab, qv in [("Qn=0.349879 (tetrahedral witness, used above)", qn), ("Qn=0.325434 (ruled cell)", rat("0.3254339")),
+                    ("Qn=0.948344 (T^3 weight-trace split, scored)", rat("0.948344")), ("Qn=0.78233 (exact)", QN_EXP)]:
         r2 = [abs(qv - QN_EXP + t["ddb"]) / t["q"] for t in T]
         sens[lab] = dict(mean=nstr(sum(r2) / n, 6), median=nstr(median(r2), 6))
     out["Qn_sensitivity"] = sens
@@ -195,7 +195,7 @@ def main():
     new = rows_of(os.path.join(ROOT, "computations/mass-table-comprehensive.witness.json"))
     old = rows_of(old_path)
     t = json.load(open(os.path.join(ROOT, "computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json")))
-    qn = mpf(t["data"]["downstream_composite_qbeta_1009"]["qbeta_free_neutron_qou_MeV"])
+    qn = rat(t["data"]["downstream_composite_qbeta_1009"]["qbeta_free_neutron_qou_MeV"])
     meas, bame = measured()
     keyset = sorted(k for k in new if (k[0], k[1] + 1) in new and k in meas and k in bame and (k[0], k[1] + 1) in bame
                     and k in old and (k[0], k[1] + 1) in old and new[k].get("B_pred_cap_rule_MeV") is not None
