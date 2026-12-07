@@ -270,6 +270,23 @@
         "reviewed_at": "2026-12-07T14:21:51.000Z",
         "reviewed_sha": "bb341f51f38c5d05eb45fd12be0aa7bee1ac41b7",
         "evidence": "Re-read; the 2026-11-21 objection stands and needs a statement change. The proof correctly shows that the cleared integer polynomial p(u) = u^e D(u) tr_M(T_w) has a unique finite expansion in (u;u)_m (true of every polynomial in Z[u], by successive division by 1 - u^{m+1}). It does not relate this to Vol_alg(H), dividing by D(u) can leave a non-terminating series, and 'N correlates with the number of valence nucleons' is not addressed beyond three examples. A Proof sketch paragraph now states exactly what is proved and the two missing steps. Statement should be restated as the polynomial expansion of the cleared trace, or demoted to a conjecture for Vol_alg."
+      },
+      {
+        "field_hash": {
+          "md": "4d3221e722d6",
+          "ts": "933ffc068892"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:48:10.000Z",
+        "reviewed_sha": "d0318490805659477826a01c602c29dd40009c41",
+        "evidence": "Statement restated as the cleared polynomial p(u) = u^e D(u) tr_M(beta) in Z[u] (owner card), with depth bound M(M+1)/2 <= deg p; the Vol_alg and valence-nucleon claims are gone. The proof now proves exactly that: Step 1 clears denominators, Step 2 sequential division by 1 - u^{m+1}, Step 3 degree drop by m+1 per step gives deg p_M = d - binom(M+1,2) >= 0, Step 4 reconstruction by back-substitution and uniqueness by cancelling (u;u)_m and comparing degrees."
       }
     ],
     "da-lean-narrative-divergence": [
