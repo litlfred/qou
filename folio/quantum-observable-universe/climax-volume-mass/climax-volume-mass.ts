@@ -75,6 +75,7 @@ export default chapter({
         "q-momentum-remark",
         "q-momentum-building-block-values",
         "q-momentum-properties",
+        "q-momentum-properties-proof",
         "q-angular-momentum",
         "q-angular-momentum-interpretation",
         "q-energy",
@@ -98,7 +99,9 @@ export default chapter({
         "shadow-price-continuity",
         "shadow-price-continuity-proof",
         "phase-boundary-variety",
+        "phase-boundary-variety-proof",
         "confinement-local-constancy",
+        "confinement-local-constancy-proof",
         "shadow-ordering-compute-shortcut",
         // Re-homed orphans: the per-component selection rule lw(c) — its
         // c=1 (muon/knot) and c=3 (proton/Borromean 3-link) exact anchors,

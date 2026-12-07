@@ -42,4 +42,5 @@ export default proposition({
     "rem:instanton-on-shell",
   ],
   cites: ["kassel1995", "jones1987", "yekutieli2010"],
+  proofs: ["prf:vertex-algebra-relations"],
 });
