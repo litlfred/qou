@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "m9j4",
+  "dcterms:title": "B3 u-side transfer: scope how fibre parity (KC15/KC16) descends through ladder eval u=b·ℏ_q²",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T11:19:50Z",
+  "dcterms:modified": "2026-07-07T11:23:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../22ie/",
+    "dcterms:identifier": "22ie",
+    "dcterms:title": "Session: z→c_k f-map follow-up — odd-part sign-off + B3 u-side scope"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/m9j4--b3-u-side-transfer-scope-how-fibre-parity-kc15kc16.md"
+  },
+  "dcterms:description": ""
+}

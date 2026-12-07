@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-homogeneous-lawvere-eudoxus-surreal-cuts",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:homogeneous-lawvere-eudoxus-surreal-cuts",
+  "kind": "proof",
+  "title": "Proof of the homogeneous Lawvere, Eudoxus, and surreal cut theorem",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-homogeneous-lawvere-eudoxus-surreal-cuts"
+  ],
+  "cites": [
+    "references/lawvere1973",
+    "references/conway1976"
+  ],
+  "text": "homogeneous-lawvere-eudoxus-surreal-cuts-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,2037 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: multiplicativity of the twisted quantum dimension, dim(X tensor Y) = dim X * dim Y (qou-l64i)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-l64i",
+  "dcterms:title": "GAP: multiplicativity of the twisted quantum dimension, dim(X tensor Y) = dim X * dim Y",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T22:59:50Z",
+  "dcterms:modified": "2026-08-30T06:35:59Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l64i--gap-multiplicativity-of-the-twisted-quantum-dimens.md"
+  },
+  "dcterms:description": "Parent: qou-djk4 (PR #5866, QOU/MathlibExt/TwistedQuantumDimension.lean).\n\nTARGET, stated and TYPE-CHECKED (the instances resolve; only the proof is missing):\n\n    theorem qDimTwistedWith_tensor [BalancedCategory C] (X X' Y Y' : C)\n        [ExactPairing X X'] [ExactPairing Y Y'] :\n        @qDimTwistedWith C _ _ _ _ (X ⊗ Y) (Y' ⊗ X') (tensorExactPairing X X' Y Y')\n          = qDimTwistedWith X X' ≫ qDimTwistedWith Y Y'\n\nI expect `[BalancedCategory C]` to SUFFICE — no ribbon axiom. `twist_dual` is about duals, the\nbalancing axiom is about tensor, and this is a tensor statement. Do not assume ribbon is needed\nwithout trying balanced first.\n\nWHY IT SHOULD BE TRUE, and the consistency check I ran before spending anything on it: at θ = 𝟙\nthe balancing axiom reads 𝟙 = β_{X,Y} ≫ β_{Y,X}, i.e. the MONODROMY IS TRIVIAL, i.e. the category\nis symmetric — and in a symmetric category the twistless dimension IS multiplicative. So the\nθ = 𝟙 specialisation is consistent rather than contradictory, and the balancing axiom is doing\nexactly the geometric work of undoing the crossing that the NESTED tensor closure introduces\nbetween the X and Y strands. That nesting is visible in `tensorExactPairing`: its coevaluation\nnests η_Y inside η_X, and its evaluation contracts ε_X first and ε_Y second.\n\nWHAT IS ALREADY RULED OUT (measured, each a full compile at maxHeartbeats 1600000; all four FAIL\nFAST rather than exhausting heartbeats, so these are genuine failures and not budget artifacts):\n\n    monoidal      fails\n    aesop_cat     fails\n    coherence     fails\n    simp [qDimTwistedWith, tensorExactPairing, ExactPairing.coevaluation,\n          ExactPairing.evaluation, BalancedCategory.twist_tensor,\n          braiding_tensor_left_hom, braiding_tensor_right_hom, whisker_exchange]   fails\n\nThis is the SAME profile as `tensorExactPairing`'s own two snake fields, whose docstring records\nthat ~35 automated placements were tried and none closed either. Expect a hand-built string-diagram\ncalc, not a tactic.\n\nTHE IDIOM THAT WORKS HERE (from `RigidTensorDual.tensorExactPairing`, learned the hard way — read\nthat proof before starting): pad every calc term with `𝟙 _ ⊗≫ … ⊗≫ 𝟙 _`, parenthesise the\ninteresting part as a single `⊗≫` group, and regroup until a BARE `W ◁ g ≫ f ▷ Z` appears with no\ncompound whiskering around it. That bare shape is what `whisker_exchange` matches; compound forms\nhide it. `monoidal` can never reach it on its own, because the move required is the INTERCHANGE\nLAW, not coherence.\n\nTOOLS ALREADY IN THE TREE, built for exactly this kind of step:\n- `QOU.MathlibExt.BraidedSlide` (PR #5848) — `braiding_slide_cap_right` and its inverse form slide\n  a braiding past a cap. This is the tool for pushing the closure's braiding through the nested\n  ε's.\n- `QOU.MathlibExt.RigidTensorDual` — `tensorExactPairing`, `tensorDoubleDualIso`.\n- `braiding_tensor_left_hom` / `braiding_tensor_right_hom` expand β_{X⊗Y, Z} into elementary\n  braidings.\n\nSUGGESTED DECOMPOSITION, in the order I would try it:\n1. A PARTIAL-TRACE lemma: closing only the Y strand of an endo of X ⊗ Y yields an endo of X.\n   Then multiplicativity is `tr = tr_X ∘ tr_Y` plus the θ bookkeeping. This is the standard\n   literature route and is the one I would back, but it is real infrastructure Mathlib lacks.\n2. Direct: expand β_{X⊗Y, Y'⊗X'} into its four elementary braidings, then use the double braiding\n   from `twist_tensor` to cancel two of them against the nesting, leaving two independent closures.\n3. Warm-up worth doing first if 1 and 2 both stall: prove the SYMMETRIC, TWISTLESS case\n   (`qDimWith_tensor` under `[SymmetricCategory C]`). Strictly easier, no θ bookkeeping, and it\n   tells you whether the diagram manipulation is tractable at all before committing to the general\n   case.\n\nCORPUS STATUS — DO NOT PRESENT THIS AS A NEW RESULT. The mathematical claim is ALREADY HELD by the\ncorpus, by citation: `computations/_deprecated/rho_k_markov_multiplicativity_probe.py` and its\nwitness conclude \"Markov multiplicativity for disjoint p+n is a categorical consequence of\nWenzl 1988 Theorem 5, verified numerically. ρ_K^LO is therefore CATEGORICALLY DERIVED, not an\nempirical ansatz.\" What a Lean proof adds is (a) a SECOND, INDEPENDENT route — ribbon-categorical\nrather than Hecke-branching-specific — and (b) machine-checked exactness in place of \"verified\nnumerically to machine precision\", which per the AGENTS.md no-float64 directive is not an answer to\nan EXACTNESS question at all. Both are worth having; neither is a discovery.\n\nCorpus-grep run before opening this: paths 1 (audits), 2 (content), 3 (lean), 4 (computations) and\n6 (beans) are clear of any categorical `dim(X⊗Y)` statement. Path 5 (library/) was NOT run — do it\nbefore writing \"open\" in any durable artifact, since Turaev 1994 certainly contains this and may be\ningested.\n\n\nMEASURED FOLLOW-UP, same session — MY OWN ROUTE-3 ADVICE ABOVE IS PARTLY WRONG, corrected here.\n\nI recommended the SYMMETRIC TWISTLESS case as an easier warm-up (\"strictly easier, no θ\nbookkeeping\"). I then ran it. It is NOT easier in the way I predicted:\n\n    theorem qDimWith_tensor [SymmetricCategory C] (X X' Y Y' : C)\n        [ExactPairing X X'] [ExactPairing Y Y'] :\n        @qDimWith C _ _ _ (X ⊗ Y) (Y' ⊗ X') (tensorExactPairing X X' Y Y')\n          = qDimWith X X' ≫ qDimWith Y Y'\n\n    monoidal      fails\n    aesop_cat     fails\n    simp [qDimWith, tensorExactPairing, ExactPairing.coevaluation, ExactPairing.evaluation,\n          SymmetricCategory.symmetry, braiding_tensor_left_hom, braiding_tensor_right_hom,\n          whisker_exchange]                                                            fails\n\nAll fail fast, same profile as the twisted goal — and note this version has `SymmetricCategory`\navailable, so `β_{X,Y} ≫ β_{Y,X} = 𝟙` is in scope and simp still cannot get there.\n\nWHAT THAT ACTUALLY TELLS US, and it is the useful part: THE DIFFICULTY IS THE NESTING, NOT THE\nTWIST. Removing θ entirely and handing simp the symmetry axiom changes nothing. So the obstruction\nis `tensorExactPairing`'s nested η/ε structure — the same interchange-law obstruction its own two\nsnake fields hit — and any effort spent on θ bookkeeping is spent on the wrong half of the problem.\n\nCONSEQUENCE FOR THE ROUTE RANKING: route 3 is demoted. It is still worth doing as a SMALLER\nTARGET (fewer moving parts once you are hand-building the calc), but not as a FEASIBILITY PROBE —\nit has already been probed and it fails identically. Route 1 (partial trace) is now clearly the one\nto back, because a partial-trace lemma attacks the nesting directly, which is where the difficulty\nhas now been measured to live.\n\nFEEDBACK MECHANISM, since there is no working LSP in this container: `trace_state` inside a tactic\nblock prints the goal to the compiler output. That is the substitute for interactive goal\ninspection — the goals are large but it is real feedback, and hand-building a diagram calc blind\nwithout it is not realistic.\n\nBUILD NOTE: `lean`-direct cannot `import QOU.MathlibExt.TwistedQuantumDimension` because that\nmodule has no committed olean. To experiment against it, append the scratch to the module file\nitself and restore afterwards; do NOT `lake build`, which evicts the restored olean cache\n(bean qou-r13s).\n\n\n2026-08-27 — ROUTE 1 STEP 1 IS DONE AND LANDED; the crux is now ISOLATED to one lemma.\n\nLanded on PR #5866 (QOU/MathlibExt/TwistedQuantumDimension.lean, sorry-free, lean-direct exit 0):\n\n    qTrWith (A B : C) [ExactPairing A B] (f : A ⟶ A) : (𝟙_ C ⟶ 𝟙_ C)\n      := η_ A B ≫ (f ▷ B) ≫ (β_ A B).hom ≫ ε_ A B\n    qTrWith_id     : qTrWith A B (𝟙 A) = qDimWith A B\n    qTrWith_twist  : qTrWith A B (twist A) = qDimTwistedWith A B     (by rfl)\n\n    ptrWith (X Y Y' : C) [ExactPairing Y Y'] (f : X ⊗ Y ⟶ X ⊗ Y) : X ⟶ X\n      := 𝟙 X ⊗≫ X ◁ η_ Y Y' ⊗≫ f ▷ Y' ⊗≫ X ◁ ((β_ Y Y').hom ≫ ε_ Y Y') ⊗≫ 𝟙 X\n    ptrWith_id     : ptrWith X Y Y' (𝟙 (X ⊗ Y))\n                       = (ρ_ X).inv ≫ (X ◁ qDimWith Y Y') ≫ (ρ_ X).hom\n\n`ptrWith_id` closed with `simp [ptrWith, qDimWith, monoidalComp]` FIRST TRY. `qTrWith` matters more\nthan it looks: without a MORPHISM-level trace there is nothing for a partial trace to be composed\nINTO, so the whole route is unstatable. That is why this step came first.\n\nTHE CRUX, now a single named lemma — state it exactly like this, it elaborates cleanly:\n\n    theorem qTrWith_tensor_eq_ptr (X X' Y Y' : C)\n        [ExactPairing X X'] [ExactPairing Y Y'] (f : X ⊗ Y ⟶ X ⊗ Y) :\n        @qTrWith C _ _ _ (X ⊗ Y) (Y' ⊗ X') (tensorExactPairing X X' Y Y') f\n          = qTrWith X X' (ptrWith X Y Y' f) := by\n      sorry\n\nMEASURED ON IT: `simp [qTrWith, ptrWith, tensorExactPairing, ExactPairing.coevaluation,\nExactPairing.evaluation, monoidalComp]` dies on MAXIMUM RECURSION DEPTH (not a heartbeat timeout —\na different failure from the earlier probes, and raising maxRecDepth is unlikely to help since the\nterm is genuinely large). `monoidal` fails. NOT COMMITTED, because committing it means committing a\n`sorry` and this repo does not take them.\n\nONCE THE CRUX LANDS, multiplicativity is short and needs no new ideas:\n\n    qDimWith (X⊗Y) (Y'⊗X')\n      = qTrWith (X⊗Y) (Y'⊗X') (𝟙)              -- qTrWith_id\n      = qTrWith X X' (ptrWith X Y Y' 𝟙)         -- THE CRUX\n      = qTrWith X X' ((ρ_ X).inv ≫ (X ◁ qDimWith Y Y') ≫ (ρ_ X).hom)   -- ptrWith_id\n      = qDimWith X X' ≫ qDimWith Y Y'           -- scalar pull-out, End(𝟙) acting by whiskering\n\nThe last step needs a small \"scalars pull out of the trace\" lemma\n(`qTrWith A B ((ρ).inv ≫ (A ◁ s) ≫ (ρ).hom) = qDimWith A B ≫ s` for `s : 𝟙 ⟶ 𝟙`), which should be\neasy and is NOT the obstruction. The TWISTED version is the same chain with `qTrWith_twist` in\nplace of `qTrWith_id`, plus `twist_tensor` — so proving the crux buys BOTH.\n\nHONEST SCOPE: this is progress on the framework, NOT on the nesting. The obstruction measured\nearlier (interchange, not coherence) is untouched and now sits entirely inside\n`qTrWith_tensor_eq_ptr`. Do not read step 1 landing as the route being half done — it is the easy\nhalf, and the docstring in the file says so.\n\n\n🛑 SAME-SESSION CORRECTION — P2's TRUTH IS NOT ESTABLISHED, AND THERE IS A SPECIFIC REASON TO\nDOUBT IT AS STATED. Read this before attempting it.\n\nI recorded `qTrWith_tensor_eq_ptr` above as \"the crux\", i.e. as a true lemma awaiting a proof. That\nwas an overstatement: I DEFINED `ptrWith` and then ASSERTED that the nested closure factors through\nit, without checking the factorisation holds. That is the \"defined residual ≠ derived\ndecomposition\" trap in AGENTS.md, applied to a decomposition of a trace rather than of a number.\nThe landed lemmas are unaffected — `ptrWith_id` is proved and true, and `qTrWith` is a definition —\nbut the TARGET may be false.\n\nTHE COUNT THAT RAISES THE DOUBT. `β_{X⊗Y, Y'⊗X'}` is ONE braiding on the left-hand side, but it\ndecomposes: `braiding_tensor_left_hom` splits `β_{X⊗Y, Z}` into two elementary braidings, and each\nof those with `Z = Y' ⊗ X'` splits into two more by `braiding_tensor_right_hom`. So the LHS carries\nFOUR elementary braidings:\n\n    β_{X,Y'}   β_{X,X'}   β_{Y,Y'}   β_{Y,X'}\n\nThe right-hand side carries exactly TWO: `β_{Y,Y'}` inside `ptrWith` and `β_{X,X'}` inside the\nouter `qTrWith`. So the identity as stated REQUIRES the cross terms `β_{X,Y'}` and `β_{Y,X'}` — the\ncrossings between the X-loop and the Y-loop — to cancel each other.\n\nWHY THAT IS SUSPICIOUS, and it is the same argument that motivated this whole bean: if those two\ncancelled unconditionally, the identity would hold with NO twist anywhere, i.e. the TWISTLESS\nbraided dimension would be multiplicative in ANY braided category. But the reason the twisted\ndimension is the right object at all is that the balancing axiom is what undoes the crossing the\nnested closure introduces between the X and Y strands (recorded above). Both cannot be true. Either\nthe cross terms do not cancel on their own — so P2 as stated is FALSE — or they do, and my\nmotivating story for why the twist is needed is wrong. I have not determined which, and I am not\ngoing to assert either.\n\nTWO REPAIRS TO TRY, in preference order:\n\n1. **A BRAIDED partial trace.** `ptrWith` may simply be the wrong partial trace for a braided\n   category: the X strand has to be threaded past the Y-closure, so the correct definition probably\n   carries the cross braidings itself. If so P2 becomes true by construction of the right object,\n   and `ptrWith_id` will need re-checking against the new definition (it may still hold, since at\n   `f = 𝟙` there is nothing to thread).\n2. **State P2 for the TWISTED trace directly**, with `twist_tensor` available, so the double\n   braiding from `θ_{X⊗Y}` is present to cancel the cross terms. This matches the motivating story\n   and is the version actually needed for multiplicativity anyway.\n\nCHEAPEST WAY TO DECIDE WHICH: specialise to a SYMMETRIC category, where `β_{X,Y'}` and `β_{Y,X'}`\ncompose to the identity if they are an R2 pair. If P2 holds symmetrically but not braided, repair 2\nis right. If it fails even symmetrically, `ptrWith` is the wrong object and repair 1 is right.\nThat is one compile, and it should be the next thing anyone does on this bean.\n\nDO NOT treat the statement recorded above as a theorem to be proved until one of these settles it.\n\n\nRESOLVED (geometrically, not in Lean) — P2 AS STATED IS FALSE; REPAIR 2 IS THE RIGHT ONE.\n\nFirst, a correction to the paragraph immediately above: I wrote that specialising to a symmetric\ncategory \"is one compile, and it should be the next thing anyone does\". THAT IS WRONG and I should\nnot have written it. A tactic FAILING proves nothing — every tactic already fails on every version\nof this goal. Only a proof settles true, and only a counterexample settles false. The prescription\nwas worthless as stated; ignore it.\n\nWorked out from the diagram instead, which does settle it:\n\nThe braided trace `η ≫ β ≫ ε` of `𝟙_A` is the closure of the A-strand THROUGH ONE CROSSING — not\nthe plain Markov closure. For a single object that is an unknot with framing ±1, which is exactly\nwhy a framing correction (the twist) belongs in the trace at all.\n\nNow take `A = X ⊗ Y`, a 2-CABLE. The block braiding `β_{X⊗Y, Y'⊗X'}` crosses the whole cable past\nthe whole dual cable, so on closure it contributes the two cross terms counted above,\n`β_{X,Y'}` and `β_{Y,X'}`. Those are crossings BETWEEN THE TWO COMPONENTS: after closing, the X\ncircle and the Y circle have LINKING NUMBER ±1. But `dim(X) · dim(Y)` is two UNLINKED circles. The\ntwo sides therefore differ by a Hopf link's worth of linking, and no amount of rearranging inside a\nbraided category removes it — there is no R2 pair to cancel, the crossings have the same sign.\n\nWHICH IS EXACTLY WHAT `twist_tensor` SUPPLIES. The balancing axiom\n\n    θ_{X⊗Y} = β_{X,Y} ≫ β_{Y,X} ≫ (θ_X ⊗ θ_Y)\n\ncarries a DOUBLE BRAIDING — the monodromy, linking number ∓1 — whose whole job here is to unlink\nthe two components, leaving the per-object twists `θ_X ⊗ θ_Y` to supply the two framings. So the\ntwist is not bookkeeping around the identity; it IS the identity's content, and the twistless\nversion is false for a reason that can be named rather than merely suspected.\n\nCONSEQUENCES:\n1. Do NOT attempt `qTrWith_tensor_eq_ptr` as stated (twistless, general `f`). It is false.\n2. Repair 1 (a \"braided partial trace\" carrying the cross braidings) is a WORSE idea than it looked:\n   it would be defining the answer into the object — the same defined-residual trap that produced\n   this correction in the first place. Only take it if the resulting object matches an independent\n   definition in the literature.\n3. GO STRAIGHT TO REPAIR 2: state the factorisation for the TWISTED trace, where `twist_tensor` is\n   available to cancel the cross terms. That is the version multiplicativity needs anyway.\n\nEPISTEMIC STATUS: this is a string-diagram argument, NOT a Lean proof and NOT a counterexample. It\nis strong enough to redirect effort and to stop anyone proving a false lemma; it is not strong\nenough to write \"refuted\" in a durable artifact per the (a)/(b) rule. Scope (a): this construction,\nas stated, does not factor — the ingredient is not excluded, and indeed repair 2 uses it.\n\nSTILL TRUE AND LANDED, unaffected by any of this: `qTrWith`, `qTrWith_id`, `qTrWith_twist`,\n`ptrWith`, `ptrWith_id`. `ptrWith_id` is about `f = 𝟙` on a SINGLE closure and never meets the\ncross terms.\n\n\nREPAIR 2, IN A BETTER FORM THAN \"state it for the twisted trace\". VERIFIED TO ELABORATE.\n\nRather than restate the factorisation with `θ` baked in, put the UNLINKING DOUBLE BRAIDING\nEXPLICITLY ON THE INPUT. This isolates the geometric content — \"a monodromy on the input unlinks\nthe cable closure\" — and makes multiplicativity a corollary rather than a restatement:\n\n    set_option maxHeartbeats 1600000 in\n    theorem qTrWith_tensor_monodromy (X X' Y Y' : C)\n        [ExactPairing X X'] [ExactPairing Y Y'] (g : X ⟶ X) (h : Y ⟶ Y) :\n        @qTrWith C _ _ _ (X ⊗ Y) (Y' ⊗ X') (tensorExactPairing X X' Y Y')\n            ((β_ X Y).hom ≫ (β_ Y X).hom ≫ (g ⊗ₘ h))\n          = qTrWith X X' g ≫ qTrWith Y Y' h\n\nMEASURED: the statement ELABORATES (checked with `sorry`; instances resolve, no metavariable or\nuniverse trouble). `monoidal` fails on it, re-run on a clean file — see the harness note below.\nNot committed: a `sorry` would be.\n\nWHY THIS SHAPE IS THE RIGHT ONE:\n- It says exactly what the diagram argument above establishes, and nothing more. The two cross\n  terms `β_{X,Y'}` and `β_{Y,X'}` are a linking number; `β_{X,Y} ≫ β_{Y,X}` is the monodromy that\n  cancels it. Everything else on both sides is per-object.\n- It is `g`/`h`-general, so it is one lemma rather than one per application.\n- MULTIPLICATIVITY IS THEN A COROLLARY, not a re-proof: take `g = θ_X`, `h = θ_Y`, and\n  `BalancedCategory.twist_tensor` rewrites `θ_{X⊗Y}` into exactly the LHS's input. With\n  `qTrWith_twist` (already landed, by `rfl`) both sides become the twisted dimensions and the\n  original target falls out.\n- It needs only `[BraidedCategory C]` — no balanced structure — so the balancing axiom is used\n  ONLY in the corollary, which is where it belongs. That is the same \"the axiom enters at exactly\n  one step\" separation as the sphericality proof in this file.\n\nHARNESS NOTE, recorded because it cost a wrong measurement here. I probed tactics by regex-swapping\nthe proof line, and the pattern `simp \\[qTrWith.*` also matched `simp [qTrWith, qDimWith]` inside\n`qTrWith_id` — so two of the three verdicts were measured against a CORRUPTED file and were\nworthless. The `monoidal` verdict above is the re-run on a restored tree. When swapping tactics by\nregex in this module, anchor on a unique placeholder token, never on a tactic name that occurs in\nanother proof.\n\n\nMONODROMY DIRECTION — a doubt I could not resolve by hand, recorded so nobody \"fixes\" the statement.\n\nSetting up the proof I counted crossings, and the count does not obviously come out. Recording it\nbecause the natural response — flip the monodromy to its inverse — would be WRONG, and the reason\nis worth stating.\n\nThe count. `β_{X⊗Y, Y'⊗X'}` is four elementary crossings: (X,Y'), (X,X'), (Y,Y'), (Y,X'). Sorting\nthem by component — X-circle is the X and X' strands, Y-circle the Y and Y' strands:\n\n    within X-circle:  (X,X')            -> the framing ±1, corrected by θ_X\n    within Y-circle:  (Y,Y')            -> the framing ±1, corrected by θ_Y\n    BETWEEN circles:  (X,Y') and (Y,X') -> two crossings, hence a linking number\n\nThat is even, as it must be, and it is the linking that makes the twistless version false. So far so\ngood. But `β_{X,Y} ≫ β_{Y,X}` is the FULL TWIST σ², i.e. two crossings of the SAME handedness,\nadding linking ±1 rather than cancelling it — which by that reading makes the total WORSE, not zero,\nand would mean the correcting factor is the INVERSE monodromy.\n\nWHY I AM NOT ACTING ON THAT, and why the recorded statement stands:\n\n1. **The direction is FORCED, not chosen.** `BalancedCategory.twist_tensor` gives\n   `θ_{X⊗Y} = β_{X,Y} ≫ β_{Y,X} ≫ (θ_X ⊗ θ_Y)` — the FORWARD monodromy. The landed conditional\n   `qDimTwistedWith_tensor_of_monodromy` consumes exactly that, so if the lemma is true at all it is\n   true in the direction the statement already has. Flipping it would break the corollary and prove\n   nothing about the twisted dimension.\n2. **Multiplicativity in a ribbon category is classical.** If the forward monodromy really made the\n   linking worse, the classical theorem would be false. Between \"the textbook theorem is wrong\" and\n   \"my crossing count has a sign error\", the second is overwhelmingly more likely.\n3. **I have already made exactly this error once this session.** In the step-4 work I read two\n   leftover crossings as a cancelling R2 pair, and counting again WITH THE ORIENTATION REVERSAL AT\n   EACH CAP showed they were same-sign (Hopf-linked). The dual strands run backwards through the\n   caps, so naive handedness bookkeeping across a cap is exactly where I get it wrong.\n\nSO: treat the recorded `qTrWith_tensor_monodromy` as correct-as-stated, and treat this paragraph as\na warning that the crossing arithmetic is subtle at the caps rather than as evidence against it. If\na serious proof attempt hits a genuine sign obstruction, resolve it by working the orientations\ncarefully — do NOT flip the statement to the inverse monodromy on the strength of a naive count,\nmine included.\n\nALSO MEASURED THIS ROUND, both useful:\n- `trace_state` prints this goal COMPACTLY (about ten lines, fully readable) once\n  `simp only [qTrWith, tensorExactPairing, ExactPairing.coevaluation, ExactPairing.evaluation]` has\n  run. Blind hand-building is NOT necessary here; get the goal first.\n- Mathlib has NO compact-closed structure and NO categorical trace anywhere under\n  `CategoryTheory/Monoidal/` — checked directly. So there is no shortcut to borrow, and this is\n  genuinely new infrastructure rather than a re-derivation.\n- `braiding_tensor_left_hom` and `braiding_tensor_right_hom` are both `@[simp]`, so the big `simp`\n  that failed ALREADY had the four-way expansion available. That localises the difficulty further:\n  it is not the expansion, it is the interchange regrouping afterwards.\n\n\nDIRECTION DOUBT RESOLVED — AFFIRMATIVELY. The forward monodromy is right, my count was wrong, and\nthe proof mechanism is now identified.\n\nPrinted the goal with the block braiding expanded (`simp only [qTrWith, tensorExactPairing,\nExactPairing.coevaluation, ExactPairing.evaluation, braiding_tensor_left_hom,\nbraiding_tensor_right_hom, Category.assoc]` then `trace_state`). The six braidings are explicit:\n\n    (β_ X Y).hom ≫ (β_ Y X).hom     -- the input monodromy\n    X ◁ (β_ Y Y').hom               -- Y-closure, survives to the RHS\n    (β_ X Y').hom ▷ Y               -- CROSS TERM\n    X ◁ (β_ Y X').hom               -- CROSS TERM\n    (β_ X X').hom ▷ Y               -- X-closure, survives to the RHS\n\nWHERE MY EARLIER COUNT WENT WRONG. I assumed the monodromy crossings had to cancel the cross terms\nDIRECTLY, and since both pairs are same-handed that looked impossible. They are not the same\nobjects, so they cannot cancel directly at all — `β_{X,Y}` is X-past-Y, the cross term is\nX-past-Y'. The cancellation goes THROUGH A CAP: `β_{X,Y'}` and `β_{X,Y}` are X passing the two legs\n`Y'` and `Y` of the Y-cap `ε_ Y Y' : Y' ⊗ Y ⟶ 𝟙`, and a strand passing both legs of a cap is the\nR2-through-a-cap move. Symmetrically `β_{Y,X'}` pairs with `β_{Y,X}` across the X-cap. So it is two\nabsorptions, not two cancellations, and the parity objection evaporates.\n\nTHE MECHANISM IS A LEMMA WE ALREADY HAVE. `QOU.MathlibExt.braiding_slide_cap_right` (PR #5848) is\nexactly this move:\n\n    braiding_slide_cap_right (c : A ⊗ B ⟶ 𝟙_ C) :\n      𝟙 _ ⊗≫ (β_ W A).hom ▷ B ⊗≫ A ◁ (β_ W B).hom ⊗≫ c ▷ W ⊗≫ 𝟙 W\n        = 𝟙 _ ⊗≫ W ◁ c ⊗≫ 𝟙 W\n\nInstantiate `W := X`, `A := Y'`, `B := Y`, `c := ε_ Y Y'` for the first absorption, and\n`W := Y`, `A := X'`, `B := X`, `c := ε_ X X'` for the second. It was proved for precisely this kind\nof step and has been sitting unused since #5848.\n\nCONFIDENCE, stated honestly: the OBJECT-MATCHING is verified — the lemma's shape and the goal's\nbraidings line up on `W, A, B, c` as above. What is NOT yet verified is the ORDERING: the goal\npresents the monodromy BEFORE the cross terms (`β_{X,Y}` … then `β_{X,Y'}`), whereas the lemma wants\nW-past-A before W-past-B, i.e. `β_{X,Y'}` first. Those two act on disjoint strands so interchange\nshould reorder them, but I have not executed that. So: the mechanism is IDENTIFIED, the proof is not\nDONE, and the remaining work is the regrouping — which is the same interchange obstruction measured\nall along, now with a named target to regroup TOWARD instead of an open search.\n\nNEXT CONCRETE STEP for whoever picks this up: regroup the goal (pad with `𝟙 _ ⊗≫ … ⊗≫ 𝟙 _`, per the\n`tensorExactPairing` idiom) until the bare `(β_ W A).hom ▷ B ≫ A ◁ (β_ W B).hom ≫ c ▷ W` pattern is\nvisible, then `rw [braiding_slide_cap_right]` twice. Use `trace_state` between steps — the goal\nprints compactly.\n\n\nTACTIC LEDGER — SEVEN approaches now ruled out on `qTrWith_tensor_monodromy`. Do not re-run these.\n\nEarlier rounds:  monoidal;  aesop_cat;  coherence;  a loaded `simp` with the braiding_tensor\nexpansions, tensorHom_def and whisker_exchange.\n\nThis round (each a full compile at maxHeartbeats 1600000, all FAIL FAST — none is a budget artifact):\n\n    simp [qTrWith, tensorExactPairing, ExactPairing.coevaluation, ExactPairing.evaluation,\n          braiding_naturality_right, braiding_naturality_left, whisker_exchange, monoidalComp]\n    simp only [qTrWith, tensorExactPairing, …] ; rw [braiding_slide_cap_right]\n    simp [qTrWith, tensorExactPairing, …, monoidalComp] ; coherence\n\nThe second is the informative one. `braiding_slide_cap_right` IS the right mechanism (established\nlast round) but it does NOT fire as a rewrite, and the reason is structural rather than incidental:\nits statement is phrased with `⊗≫`, so its LHS carries baked-in coherence isomorphisms that no\nun-regrouped goal will match syntactically. It has to be reached by CONSTRUCTING the matching term\nin a `calc`, exactly as `tensorExactPairing`'s own snake fields do — not by `rw` or `simp`.\n\nCONCLUSION, and this closes out what can be learned without doing the proof: this is a hand-built\nstring-diagram `calc` of the `tensorExactPairing` kind, and nothing shorter will reach it. Everything\nneeded is now recorded — the true statement, the verified direction, the mechanism, the\ninstantiations of `W/A/B/c`, the goal-printing recipe, and seven dead ends. The next agent should\nbudget a real session for the calc rather than another round of tactic probing.\n\nSTOPPING HERE deliberately. Further hourly check-in windows on this bean would produce more negative\ntactic results, which is thin value against a target that is now fully characterised.\n\n\n2026-08-27 — A SECOND, SYNTACTICALLY CHECKABLE REASON THE ptrWith FACTORISATION WAS FALSE.\n\nWorth recording because it is cheaper to check than the linking argument and it rules out the wrong\nshape by READING A DEFINITION rather than by reasoning about diagrams.\n\n`tensorExactPairing` nests the two pairs in OPPOSITE orders at the two ends:\n\n    coevaluation' := η_ X X' ⊗≫ X ◁ η_ Y Y' ▷ X'      -- η_X OUTER, η_Y INNER\n    evaluation'   := Y' ◁ ε_ X X' ▷ Y ⊗≫ ε_ Y Y'      -- ε_X INNER, ε_Y OUTER\n\nSo X is the OUTER cup but the INNER cap, and Y is the INNER cup but the OUTER cap. A factorisation\n`qTrWith (X⊗Y) … f = qTrWith X X' (ptr_Y f)` needs X to be outer at BOTH ends — it is not. Nor is\nthe opposite order available, because Y is likewise mismatched. So NEITHER nesting order can support\na clean trace-of-partial-trace, and this is visible directly in the definition without any crossing\ncount.\n\nThis is INDEPENDENT of, and complementary to, the linking argument recorded earlier: linking says\nthe twistless version is false, and this says the ptrWith SHAPE is wrong regardless of twisting. Both\npoint at the same conclusion; this one is checkable in ten seconds.\n\nALSO MEASURED THIS ROUND:\n- `braiding_slide_cap_right` is NOT IMPORTED by TwistedQuantumDimension.lean. Whoever takes this up\n  must add `import QOU.MathlibExt.BraidedSlide` first — I did not add it, since an unused import is\n  churn, but the missing import will otherwise read as \"unknown identifier\" and look like the lemma\n  does not exist.\n- With the import in place, `simp` including `braiding_slide_cap_right` (and its `_inv` companion)\n  STILL fails, confirming the earlier structural finding from the other direction: a `⊗≫`-phrased\n  lemma cannot fire as a rewrite at all, so no amount of adding it to a simp set will help. It has to\n  be reached by CONSTRUCTING its LHS in a calc.\n- Neither `rw [braiding_naturality_right]` nor its reverse fires on the normalised goal — the\n  associators sit between, so the bare pattern is absent. That is the interchange obstruction again,\n  now confirmed at the level of a single rewrite.\n\nTACTIC LEDGER NOW AT NINE ruled-out approaches. The search is closed; the remaining work is the\nhand-constructed calc, and everything needed to start it is recorded above.\n\n\n2026-08-27 — SUBSTANTIAL PROGRESS. A WORKING REWRITE PREFIX, AND BOTH SLIDES IDENTIFIED WITH\nMATCHING ORDER. This supersedes \"nothing fires\" — two rewrites DO fire, and the goal is now fully\nexposed.\n\nTHE PREFIX THAT WORKS (verified, reaches a readable goal):\n\n    simp only [qTrWith, tensorExactPairing, ExactPairing.coevaluation, ExactPairing.evaluation,\n      monoidalComp, Category.assoc, Category.id_comp, Category.comp_id]\n    rw [braiding_naturality_left_assoc, braiding_tensor_left_hom]\n    simp only [braiding_tensor_right_hom, Category.assoc]\n\n`braiding_naturality_left_assoc` is the one I had missed: `m ▷ (Y'⊗X') ≫ β_{X⊗Y,Y'⊗X'}` matches it\nexactly, and it moves the MONODROMY across the block braiding to sit just before the caps. That is\nwhat makes everything else line up.\n\nAFTER THE PREFIX, all six braidings are explicit and IN THIS ORDER:\n\n    β_{Y,Y'}   -- keeper: the Y-loop framing, appears on the RHS\n    β_{Y,X'}   -- CROSS\n    β_{X,Y'}   -- CROSS\n    β_{X,X'}   -- keeper: the X-loop framing, appears on the RHS\n    β_{X,Y} ≫ β_{Y,X}   -- the monodromy, now adjacent to the caps\n    then  Y' ◁ ε_X ▷ Y  then  ε_Y\n\nBOTH SLIDES ARE INSTANTIATED, AND THE ORDER IS ALREADY RIGHT — this is the key finding:\n\n  slide 1:  W = Y, A = X', B = X, c = ε_X\n            needs  Y-past-X'  then  Y-past-X  then  ε_X\n            has    β_{Y,X'}   then  β_{Y,X} (2nd monodromy factor)  then  ε_X     ✓ ORDER MATCHES\n\n  slide 2:  W = X, A = Y', B = Y, c = ε_Y\n            needs  X-past-Y'  then  X-past-Y  then  ε_Y\n            has    β_{X,Y'}   then  β_{X,Y} (1st monodromy factor)  then  ε_Y     ✓ ORDER MATCHES\n\nSo the monodromy's TWO factors serve the TWO slides, one each — `β_{Y,X}` feeds the X-cap slide and\n`β_{X,Y}` feeds the Y-cap slide. That is why the forward monodromy is the right one and why there\nare exactly two of them: one per cap. The earlier \"linking number\" story was the right intuition;\nthis is the mechanism at the level of the actual term.\n\nWHAT REMAINS is purely the INTERCHANGE REGROUPING: the terms of each slide are separated by\nmorphisms acting on disjoint strands (`β_{X,Y'}`, `β_{X,X'}` sit between `β_{Y,X'}` and the\nmonodromy), so `whisker_exchange` must commute them into adjacency before either slide can fire.\nThat is the same obstruction measured all along, but it is now a FINITE, NAMED list of commutations\ntoward a KNOWN target rather than an open search.\n\nMECHANISM NOTE for the implementer: `braiding_slide_cap_right` cannot be `rw`-applied (⊗≫ form, per\nthe earlier finding). Its CONTENT is `braiding_naturality_right W c` at the cap, plus\n`← braiding_tensor_right_hom` to recombine `β_{W,A}` and `β_{W,B}` into `β_{W,A⊗B}`. Recombining is\nthe step to aim the regrouping at.\n\nSTILL NOT PROVED. Tactic finishers from the exposed state (`monoidal`, two loaded `simp`s) all still\nfail — twelve approaches ruled out now. But the remaining work is construction, not search.\n\n\nCORRECTION TO THE PLAN ABOVE — THE TWO SLIDES INTERLEAVE, so \"both orders already match\" is true but\nNOT sufficient. Traced the object positions by hand; recording before the plan misleads someone.\n\nPosition trace, starting from `(X ⊗ Y) ⊗ (Y' ⊗ X')` i.e. order  X, Y, Y', X':\n\n    β_{Y,Y'}   ->  X, Y', Y, X'     (Y-loop framing, keeper)\n    β_{Y,X'}   ->  X, Y', X', Y     (cross, slide 1)\n    β_{X,Y'}   ->  Y', X, X', Y     (cross, slide 2)\n    β_{X,X'}   ->  Y', X', X, Y     (X-loop framing, keeper)\n    β_{X,Y}    ->  Y', X', Y, X     (monodromy 1st, slide 2)\n    β_{Y,X}    ->  Y', X', X, Y     (monodromy 2nd, slide 1)\n    ε_X contracts X'(2) with X(3);  ε_Y contracts Y'(1) with Y(4)\n\nSo the assignment is confirmed — slide 1 consumes {β_{Y,X'}, β_{Y,X}}, slide 2 consumes\n{β_{X,Y'}, β_{X,Y}}, one monodromy factor each. THE PROBLEM IS WHAT SITS BETWEEN:\n\n  * between slide 1's two factors sit β_{X,Y'}, β_{X,X'} AND β_{X,Y} — and β_{X,Y} TOUCHES Y,\n    so it cannot be commuted away by `whisker_exchange` (which needs disjoint strands).\n  * between slide 2's two factors sit β_{X,X'} — which TOUCHES X, likewise not disjoint from\n    slide 2's W = X.\n\nSo NEITHER slide can be brought to adjacency by interchange alone while the other is still in place.\nThey are mutually blocking, and the resolution has to be either (i) an order of application where\nfiring one first clears the other's obstruction — note firing slide 2 removes β_{X,Y}, which is\nexactly slide 1's blocker, so SLIDE 2 FIRST is the candidate — or (ii) a braid relation\n(hexagon/Yang-Baxter) to reorder crossings that share a strand, which interchange cannot do.\n\nRECOMMENDED NEXT STEP, concretely: try SLIDE 2 FIRST (W = X, A = Y', B = Y, c = ε_Y). Its only\nin-between term is β_{X,X'}. That is still not disjoint from X, so it likely needs Yang-Baxter\nrather than whisker_exchange — check whether Mathlib's `hexagon_forward` / `hexagon_reverse` (or\n`braiding_naturality` on the braiding itself) reorders β_{X,X'} past β_{X,Y}. If it does, slide 2\nfires, β_{X,Y} disappears, and slide 1's path is then clear of Y-touching obstructions.\n\nTHIS IS THE FIRST TIME THE OBSTRUCTION HAS A NAME BEYOND \"interchange\": it is that two of the six\ncrossings share a strand with the terms that must move past them, so `whisker_exchange` is\nprovably insufficient and a BRAID RELATION is required. Every earlier round, mine included,\nassumed interchange would be enough. It is not.\n\nTactic ledger now FIFTEEN ruled out (added: simp[whisker_exchange], aesop_cat, simp[←whisker_exchange]\n+ monoidal, all from the exposed state).\n\n\nYANG-BAXTER IS AVAILABLE AND STILL DOES NOT CLOSE IT — measured, so the next attempt does not need\nto go looking for the tool.\n\n`CategoryTheory.yang_baxter` exists in this Mathlib (Braided/Basic.lean:155), along with\n`yang_baxter'`, `yang_baxter_iso`, and the `hexagon_forward/reverse` family with their `_iso` and\n`_inv` variants. So the braid relation the previous entry says is REQUIRED is present.\n\n    simp [hexagon_forward, hexagon_reverse, whisker_exchange, monoidalComp]   fails\n    simp [yang_baxter, whisker_exchange, monoidalComp]                       fails\n\nBoth from the exposed state. These are genuine proof failures, not unknown-identifier errors — I\nchecked. Seventeen approaches ruled out in total.\n\nWHAT THIS MEANS FOR THE NEXT ATTEMPT: every ingredient is now present and named — the working\nprefix, the two slide instantiations with their assignment, the mutual-blocking diagnosis, and the\nbraid relation that the diagnosis says is needed. What is missing is the HAND APPLICATION: aiming\n`yang_baxter` at the specific crossing pair that blocks slide 2 (β_{X,X'} against β_{X,Y}), which a\nsimp set will not do because it has no reason to prefer that direction. This is a targeted `rw` at a\nlocated subterm, i.e. `slice_lhs`/`conv` work, not a tactic search.\n\nSESSION SUMMARY (2026-08-27, dedicated session at the author's request): moved this bean from \"no\ntactic fires, mechanism unknown\" to \"prefix verified, mechanism identified, obstruction named and\ndiagnosed, required tool confirmed present\". Still NOT PROVED, and no `sorry` committed.\n\n\n🛑 CORRECTION — MY SLIDE-2 INSTANTIATION WAS WRONG. It is a CUP slide, not a cap slide.\n\nI published \"slide 2: W = X, A = Y', B = Y, c = ε_Y\" in this bean and in PR #5879. It is wrong, and\nthe reason is simple enough that it should have been caught before publishing: **X does not survive\nto ε_Y.** Read the position trace above — `Y' ◁ ε_X ▷ Y` contracts X'(2) with X(3), so the X strand\nis CONSUMED BY ε_X. `braiding_slide_cap_right` requires W to survive past the cap (its conclusion is\n`W ◁ c`), so X cannot slide across ε_Y. There is no such move.\n\nWHAT ACTUALLY HANDLES β_{X,Y'} AND β_{X,Y}: the Y-**CUP**, not the Y-cap. Y and Y' are the two legs\nof `η_Y : 𝟙 ⟶ Y ⊗ Y'`, and X crosses both, so this is a strand sliding across a CUP — the mirror\nmove. `QOU.MathlibExt.braiding_slide_cup_right` already exists in BraidedSlide.lean (I wrote it in\n#5848 and had forgotten it; the file has FOUR slide lemmas — cap right/left, cup right/left — plus\nthe cap inverse form):\n\n    braiding_slide_cup_right (u : 𝟙_ C ⟶ A ⊗ B) :\n      u ▷ W = W ◁ u ≫ (β_ W A).hom ▷ B ≫ A ◁ (β_ W B).hom          (⊗≫-padded)\n\nCORRECTED PLAN:\n\n    slide 1  CAP  — W = Y, A = X', B = X, c = ε_X   consumes β_{Y,X'}, β_{Y,X}\n                    order in the goal MATCHES the lemma                              ✓\n    slide 2  CUP  — W = X, A = Y,  B = Y', u = η_Y  consumes β_{X,Y},  β_{X,Y'}\n                    order in the goal is REVERSED: the goal has β_{X,Y'} (from the\n                    block braiding) BEFORE β_{X,Y} (monodromy), the lemma wants\n                    X-past-A=Y first                                                 ✗\n\nAND THAT REVERSAL INDEPENDENTLY CONFIRMS THE BRAID-RELATION FINDING. β_{X,Y'} and β_{X,Y} both\ninvolve X, so they are NOT disjoint and `whisker_exchange` cannot swap them — only Yang-Baxter can.\nSo the previous entry's conclusion (\"a braid relation is required, interchange is provably\ninsufficient\") stands, and now it is pinned to a specific swap: reorder β_{X,Y'} past β_{X,Y} so the\ncup slide can fire.\n\nHandedness note, checked: our braidings are `β_{X,·}` (X on the left), which matches the `_right`\nfamily; `braiding_slide_cup_left` is the wrong handedness here.\n\nLESSON, recorded because it is the second time this session: I asserted a slide instantiation from\nthe SHAPE of the crossings without checking WHICH CAP CONSUMES THE STRAND. Both times the fix came\nfrom tracing object positions through the composite. Trace positions first; the crossing pattern\nalone does not determine which absorption applies.\n\n\nSYMMETRIC TWISTLESS CASE ALSO FAILS BY TACTIC — the smaller target is not a shortcut either.\n\nTried `qDimWith_tensor_symm` — the `[SymmetricCategory C]` twistless case, where the monodromy is\nthe identity and the two cross terms β_{Y,X'}, β_{X,Y'} should form an R2 pair that\n`SymmetricCategory.symmetry` kills. With the working prefix in front:\n\n    simp [SymmetricCategory.symmetry, whisker_exchange, monoidalComp]                    fails\n    simp [SymmetricCategory.symmetry, braiding_slide_cup_right, braiding_slide_cap_right,\n          monoidalComp]                                                                  fails\n\nNINETEEN approaches ruled out. The symmetric case is genuinely smaller and genuinely true, and it\nstill needs the same hand construction — so it remains worth doing FIRST as a warm-up (fewer moving\nparts once someone is hand-building), but it is NOT a feasibility shortcut and should not be\nattempted as one. That is the second time this bean has recorded \"the smaller case is not easier\";\nthe first was the earlier symmetric probe, before the prefix existed.\n\nFINAL STATE OF THIS TRANCHE (two dedicated sessions). Everything below is verified:\n\n  KNOWN     the statement, and that it type-checks\n  KNOWN     the direction (forward monodromy), forced by twist_tensor and no longer doubted\n  KNOWN     the working rewrite prefix (three lines, reaches a compact readable goal)\n  KNOWN     the mechanism: ONE CAP SLIDE + ONE CUP SLIDE, not two cap slides\n              slide 1  CAP  W=Y, A=X', B=X, c=ε_X   order MATCHES\n              slide 2  CUP  W=X, A=Y,  B=Y', u=η_Y  order REVERSED, needs Yang-Baxter\n  KNOWN     both slide lemmas already exist (BraidedSlide.lean, four of them)\n  KNOWN     yang_baxter exists in this Mathlib and is the required tool\n  KNOWN     19 tactic approaches that do not work, including on the symmetric sub-case\n  OPEN      the construction itself: a conv/slice_lhs surgery to reorder β_{X,Y'} past β_{X,Y}\n            so the cup slide fires, then the cap slide\n\nWHAT I WOULD TELL THE NEXT AGENT: stop probing tactics — that is exhausted. Open the goal with the\nprefix, print it with `trace_state`, and do `conv`-level surgery aimed at the two named slides. The\nsingle decisive question is whether `yang_baxter` can be aimed at the β_{X,Y'}/β_{X,Y} pair in\ncontext; if it can, both slides fire and the rest is coherence.\n\n\n2026-08-30 — `comp_whiskerRight` CHANGES THE STATE MATERIALLY, and my \"order is reversed\" finding\nwas an ARTIFACT of not distributing it.\n\nAdding `MonoidalCategory.comp_whiskerRight` to the prefix's simp set distributes\n`(β_{X,Y} ≫ β_{Y,X} ≫ (g ⊗ₘ h)) ▷ (Y'⊗X')` into three separate whiskerings. The monodromy then\nsits at the FRONT, adjacent to the cups, and only `(g ⊗ₘ h)` gets carried across by\n`braiding_naturality_left_assoc`. Revised prefix:\n\n    simp only [qTrWith, tensorExactPairing, ExactPairing.coevaluation, ExactPairing.evaluation,\n      monoidalComp, Category.assoc, Category.id_comp, Category.comp_id,\n      MonoidalCategory.comp_whiskerRight]\n    rw [braiding_naturality_left_assoc, braiding_tensor_left_hom]\n    simp only [Category.assoc, MonoidalCategory.comp_whiskerRight]\n\nResulting order:  β_{X,Y} ▷(Y'⊗X') ; β_{Y,X} ▷(Y'⊗X') ; X ◁ β_{Y,Y'⊗X'} ; β_{X,Y'⊗X'} ▷ Y ;\n(Y'⊗X') ◁ (g⊗ₘh) ; caps.\n\nSO THE EARLIER \"cup slide order is REVERSED\" ENTRY IS WITHDRAWN. It was measured on a goal where\nthe monodromy had not been distributed. With distribution, β_{X,Y} comes BEFORE β_{X,Y'}, which is\nthe order `braiding_slide_cup_right` wants.\n\nTHE MECHANISM, now coherent — the cup slide DETACHES the Y-loop:\n\n    braiding_slide_cup_right (W = X, A = Y, B = Y', u = η_Y) read right-to-left:\n        X ◁ η_Y ≫ β_{X,Y} ▷ Y' ≫ Y ◁ β_{X,Y'}  =  η_Y ▷ X\n\nThe goal opens with `X ◁ η_Y ▷ X'` and has `β_{X,Y}` immediately after. If `β_{X,Y'}` can be\nbrought up to follow it, the three collapse to `η_Y ▷ X` — the Y-cup moves to the LEFT of X, i.e.\nthe Y-loop DETACHES from the X strand. That detachment is what the whole theorem is about, and it\nis now a single named move rather than a vague \"absorb the cross terms\".\n\nWHAT BLOCKS IT, per-crossing (this is the finite list the earlier entry promised):\n`β_{X,Y'}` must move up past three crossings —\n\n    past β_{Y,X'}   objects {Y,X'} vs {X,Y'}   DISJOINT      -> whisker_exchange      ✓\n    past β_{Y,Y'}   share Y'                   NOT disjoint  -> Yang-Baxter           ✗\n    past β_{Y,X}    share X                    NOT disjoint  -> Yang-Baxter           ✗\n\nSo TWO Yang-Baxter applications, both named, plus one interchange. The cap slide (Y across ε_X) then\nhandles what remains.\n\nSTILL NOT PROVED. Finishers retried from the improved state — `monoidal`, `simp` with both slide\nlemmas, `simp` with `braiding_tensor_right_hom`+`whisker_exchange` — all fail. TWENTY-TWO approaches\nruled out.\n\nBOOKKEEPING WARNING FOR THE NEXT AGENT, and for me: this is the THIRD time in this bean that a\ncrossing-pairing claim of mine turned out to be wrong (first the linking-number direction, then the\ncap-vs-cup mix-up, now the order-reversal artifact). Each time the error came from reasoning about\nthe diagram instead of reading the printed goal. PRINT THE GOAL AFTER EVERY SIMP-SET CHANGE — the\nsimp set materially changes which crossings are adjacent, and conclusions drawn under one set do not\nsurvive to another.\n\n\n2026-08-30 — MAJOR REDUCTION: SIX BRAIDINGS TO TWO. Verified, reproducible, and it makes the earlier\n\"two Yang-Baxter applications needed\" plan obsolete — NO Yang-Baxter was used.\n\nThe whole reduction is `braiding_naturality` plus one recombination helper. The key was stating the\nhelper in REASSOC form: after `Category.assoc` the goal is right-nested, so a plain `rw` pattern ends\nmid-chain and never matches. Every earlier failure of this kind was that, not a mathematical\nobstruction.\n\nTHE HELPER (proves by `rw [braiding_tensor_right_hom]; simp`):\n\n    have hrec : ∀ (W A B Z : C) (k : A ⊗ (B ⊗ W) ⟶ Z),\n        (α_ W A B).hom ≫ (β_ W (A ⊗ B)).hom ≫ (α_ A B W).hom ≫ k\n          = (β_ W A).hom ▷ B ≫ (α_ A W B).hom ≫ A ◁ (β_ W B).hom ≫ k := by\n      intro W A B Z k; rw [braiding_tensor_right_hom]; simp\n\nTHE FULL VERIFIED PREFIX (each step confirmed to fire, goal printed after each):\n\n    simp only [qTrWith, tensorExactPairing, ExactPairing.coevaluation, ExactPairing.evaluation,\n      monoidalComp, Category.assoc, Category.id_comp, Category.comp_id,\n      MonoidalCategory.comp_whiskerRight]\n    rw [braiding_naturality_left_assoc, braiding_tensor_left_hom]\n    simp only [Category.assoc, MonoidalCategory.comp_whiskerRight]\n    rw [← hrec Y X (Y' ⊗ X')]                                  -- recombines Y's whole journey\n    simp only [Iso.hom_inv_id_assoc, Category.assoc]            -- kills an α.hom ≫ α.inv pair\n    rw [← braiding_naturality_right_assoc, ← hrec X Y (Y' ⊗ X')] -- recombines X's whole journey\n\nRESULTING GOAL — two braidings, down from six:\n\n    η_X ≫ coh ≫ X ◁ η_Y ▷ X' ≫ coh\n      ≫ (α_ X Y (Y'⊗X')).hom ≫ β_{X, Y⊗Y'⊗X'}\n      ≫ (α_ Y (Y'⊗X') X).hom ≫ β_{Y, (Y'⊗X')⊗X}\n      ≫ (α_ (Y'⊗X') X Y).hom ≫ (Y'⊗X') ◁ (g ⊗ₘ h)\n      ≫ coh ≫ Y' ◁ ε_X ▷ Y ≫ coh ≫ ε_Y\n\nEach strand's ENTIRE journey is now ONE braiding: X past (Y,Y',X'), then Y past (Y',X',X).\n\nWHAT THIS SUPERSEDES. The \"two Yang-Baxter applications\" plan is withdrawn — not wrong exactly, but\nunnecessary: recombining each strand's journey into a single braiding avoids the crossing-reordering\nproblem entirely rather than solving it. That is the fourth time in this bean a crossing-level plan\nof mine was superseded by simply reading the printed goal after a rewrite. The standing warning\nstands and is now well-earned.\n\nWHAT REMAINS — the detachment. `X ◁ η_Y ▷ X'` followed by `β_{X, Y⊗Y'⊗X'}` should collapse by\n`braiding_naturality_right X (η_Y ▷ X')`, moving the Y-cup to the LEFT of X and leaving `β_{X,X'}` —\nwhich is exactly the X-loop framing crossing the RHS wants. Blocker is a GROUPING mismatch, not a\nmathematical one: the goal has `β_{X, Y⊗(Y'⊗X')}` while the naturality needs `β_{X, (Y⊗Y')⊗X'}`.\n`rw [braiding_naturality_right_assoc]` and `rw [← hrec X (Y⊗Y') X']` both fail to match for that\nreason alone. Next step is a calc step (or a grouping-aware helper) bridging the two associativities,\nwhich `monoidal` should discharge.\n\nFinishers retried on the two-braiding goal — `monoidal`, two loaded `simp`s — still fail. TWENTY-FIVE\napproaches ruled out, but the shape of the remaining work has changed completely: it is now ONE\ngrouping bridge plus the detachment, not a braid-relation search.\n\n\nGROUPING BRIDGE ALSO FIRES — verified. Braidings are natural in the ASSOCIATOR itself, which is what\nconverts between the two groupings:\n\n    have hgrp : ∀ (Z : C) (k : (Y ⊗ Y' ⊗ X') ⊗ X ⟶ Z),\n        (β_ X (Y ⊗ Y' ⊗ X')).hom ≫ k\n          = X ◁ (α_ Y Y' X').inv ≫ (β_ X ((Y ⊗ Y') ⊗ X')).hom ≫ (α_ Y Y' X').hom ▷ X ≫ k := by\n      intro Z k\n      rw [← braiding_naturality_right_assoc]\n      simp\n\n    rw [hgrp]\n\nAfter it the braiding is `β_{X, (Y⊗Y')⊗X'}` — the grouping `braiding_naturality_right X (η_Y ▷ X')`\nneeds for the cup detachment. So the blocker named in the previous entry is CLEARED.\n\nWHAT STILL BLOCKS THE DETACHMENT, and it is now the last thing: the cup `X ◁ η_Y ▷ X'` and the\nbraiding are separated by coherence — `⊗𝟙.hom ≫ (α_ X Y (Y'⊗X')).hom ≫ X ◁ (α_ Y Y' X').inv`.\n`braiding_naturality_right` wants `X ◁ f ≫ β_{X,·}` ADJACENT. Tried and failed:\n`simp only [← MonoidalCategory.whiskerLeft_comp, Category.assoc]` then\n`rw [braiding_naturality_right_assoc]`; and `monoidal` on the whole thing. TWENTY-SEVEN ruled out.\n\nThe remaining task is therefore narrow and purely coherence: merge the two `X ◁ (…)` factors and\nabsorb the `⊗𝟙.hom` between them so the naturality pattern is adjacent, then one\n`braiding_naturality_right` detaches the Y-cup and leaves `β_{X,X'}` — the X-loop framing crossing\nthe RHS wants. After that only the Y side remains, by the same method.\n\nSTATE OF THE PROOF: six braidings reduced to two, groupings reconciled, one coherence merge away from\nthe detachment. No Yang-Baxter, no slide lemma, no `sorry`. Every step above is verified to fire and\nthe goal was printed after each.\n\n\nEND OF 2026-08-30 SESSION — where the coherence merge stands.\n\nAfter `hgrp` the braiding is `β_{X, (Y⊗Y')⊗X'}`, flanked by `X ◁ (α_ Y Y' X').inv` before and\n`(α_ Y Y' X').hom ▷ X` after. Attempts to go further, all failing:\n\n    rw [hrec X (Y ⊗ Y') X']                     -- forward split; hrec's LHS needs ITS OWN\n                                                   associators around the braiding, and the ones\n                                                   hgrp leaves are different ones\n    aesop_cat\n    simp [braiding_tensor_right_hom_assoc, braiding_naturality_right_assoc, monoidalComp,\n          Category.assoc]\n    simp [monoidalComp, braiding_naturality_right, braiding_naturality_left, Category.assoc]\n    rw [braiding_naturality_right_assoc X ((λ_ X').inv ≫ η_ Y Y' ▷ X')]\n    simp only [← MonoidalCategory.whiskerLeft_comp, Category.assoc]\n      then rw [braiding_naturality_right_assoc]\n\nTHIRTY approaches ruled out.\n\nA TENSION WORTH RECORDING, because it may be the real reason this last step resists. Recombining\neach strand's journey into ONE braiding is what produced the 6→2 reduction — but\n`braiding_slide_cup_right`, the lemma that performs the detachment, is stated with the braidings\nSPLIT (`(β_ W A).hom ▷ B ⊗≫ A ◁ (β_ W B).hom`). So the reduction and the detachment want opposite\nnormal forms. Either the detachment must be restated for a recombined `β_{W, A⊗B}` — which is just\n`braiding_naturality_right W u` at the cup, no slide lemma needed — or the recombination has to be\nundone locally at the cup. The first is much the better bet and is what the failed attempts above\nwere reaching for; what defeats them is only that the cup and the braiding are not ADJACENT.\n\nCONCRETE NEXT STEP: build a `calc` step whose right-hand side states the prefix as\n`η_X ≫ X ◁ ((λ_ X').inv ≫ η_ Y Y' ▷ X') ≫ β_{X, (Y⊗Y')⊗X'} ≫ …` and discharge that step with\n`monoidal`. `monoidal` handles composites containing arbitrary morphisms via `⊗≫`, so it should\nabsorb the `⊗𝟙.hom` and the two associators around `η_Y`. Every `rw`-based route tried so far fails\nfor the same syntactic-adjacency reason, so stop trying `rw` and write the term.\n\n\nALL THREE LEMMAS THE PROOF NEEDS ARE NOW VERIFIED. Only adjacency remains.\n\n    hrec  (recombination, REASSOC form)  — proves by `rw [braiding_tensor_right_hom]; simp`\n    hgrp  (grouping bridge)              — proves by `rw [← braiding_naturality_right_assoc]; simp`\n    hdet  (the detachment)               — proves by `braiding_naturality_right X _`  ← VERIFIED\n\n`hdet` in full, confirmed to typecheck and prove:\n\n    have hdet : X ◁ ((λ_ X').inv ≫ η_ Y Y' ▷ X') ≫ (β_ X ((Y ⊗ Y') ⊗ X')).hom\n        = (β_ X X').hom ≫ ((λ_ X').inv ≫ η_ Y Y' ▷ X') ▷ X :=\n      braiding_naturality_right X _\n\nIt moves the Y-cup to the LEFT of X and leaves `β_{X,X'}` — precisely the X-loop framing crossing\nthe right-hand side wants. This is the detachment, and it is a one-liner.\n\nSO THE MATHEMATICAL CONTENT IS COMPLETE. What is left is purely making `hdet` APPLICABLE: the goal\nholds `X ◁ η_Y ▷ X'` and `β_{X, (Y⊗Y')⊗X'}` separated by `⊗𝟙.hom` and two associators, and both\n`rw` and `simp` need them syntactically adjacent.\n\nTHE FIX TO TRY NEXT, and why the current route fights it: the prefix does\n`simp only [..., monoidalComp, ...]`, which UNFOLDS `⊗≫` into raw coherence isos — and raw\ncoherence isos are exactly what cannot be absorbed. The `tensorExactPairing` idiom does the\nopposite: it KEEPS `⊗≫` and pads every calc term with `𝟙 _ ⊗≫ … ⊗≫ 𝟙 _`, because `monoidal`\nabsorbs `⊗≫` but not unfolded coherence. So drop `monoidalComp` from the prefix's simp set and\nstate the intermediate in `⊗≫` form; `monoidal` should then bridge the cup to the braiding and\n`hdet` fires.\n\nHARNESS TRAP, cost one wasted run: `/tmp/tqd.base` had been rebuilt from the WORKING TREE while a\nscratch copy of the theorem was still in it, so the next run failed with\n\"`qTrWith_tensor_monodromy` has already been declared\" — which reads like a Lean problem and is not.\nRebuild the scratch base from `git show HEAD:<path>`, never from the working tree, and assert the\ntheorem name is absent.\n\n\n🛑 MY OWN HARNESS HYPOTHESIS IS FALSIFIED. Recorded because I stated it as the likely fix.\n\nI predicted that unfolding `monoidalComp` in the prefix was what prevented the slide lemmas and\n`monoidal` from bridging the cup to the braiding — reasoning that `⊗≫` is absorbable and raw\ncoherence isos are not, so KEEPING `⊗≫` should let them fire. Tested directly.\n\nPrefix without `monoidalComp` (the `⊗≫` survives, and the goal IS much cleaner):\n\n    simp only [qTrWith, tensorExactPairing, ExactPairing.coevaluation, ExactPairing.evaluation,\n      Category.assoc, Category.id_comp, Category.comp_id, MonoidalCategory.comp_whiskerRight]\n\n    ⊢ (η_X ⊗≫ X ◁ η_Y ▷ X' ⊗≫ 𝟙) ≫ β_{X,Y} ▷ (Y'⊗X') ≫ β_{Y,X} ▷ (Y'⊗X')\n        ≫ (g⊗ₘh) ▷ (Y'⊗X') ≫ β_{X⊗Y, Y'⊗X'} ≫ 𝟙 ⊗≫ Y' ◁ ε_X ▷ Y ⊗≫ ε_Y\n\nFrom that state, ALL of these still fail:\n\n    simp [braiding_slide_cup_right, braiding_slide_cap_right, braiding_slide_cap_right_inv,\n          monoidalComp]\n    rw [braiding_slide_cup_right]\n    monoidal\n\nSo the `⊗≫`-vs-unfolded distinction is NOT the blocker. THIRTY-THREE approaches ruled out. The\nslide lemmas do not match this goal even in their own native notation, which means the earlier\ninference \"a ⊗≫-phrased lemma cannot fire as a rewrite\" was RIGHT about the mechanism but the\nproposed remedy (keep ⊗≫) does not follow from it — matching needs the surrounding term to be\nliterally the lemma's LHS, and padding alone does not produce that.\n\nWHAT THIS LEAVES. The three lemmas (hrec, hgrp, hdet) are all verified and the mathematics is\ncomplete; what is unsolved is purely getting Lean to see the pattern. Every remedy tried has been a\nvariation on \"make the rewrite fire\". The remaining honest option is the one never actually\nattempted: write the full `calc` with each intermediate term SPELLED OUT, discharging each step with\n`monoidal`, rather than trying to steer the goal into a lemma's shape. That is what\n`tensorExactPairing`'s own snake proofs do, and it is laborious precisely because the terms must be\nwritten by hand.\n\nSIXTH superseded plan of mine on this bean. The pattern is now unmistakable and worth stating\nplainly for whoever picks this up: my predictions about WHICH REWRITE WILL FIRE have been wrong\nessentially every time, while my measurements of what DID fire have all held. Trust the printed goal;\ndo not trust a plan — including this entry's.\n\n\n## CLOSED 2026-08-30 — `qTrWith_tensor_monodromy` proved, sorry-free\n\nCommit `85f590a1a8` on `claude/qtr-tensor-monodromy-2026-08-27`. The lemma is\nproved unconditionally (braided + two exact pairings; no rigidity, no balancing),\nand `qDimTwistedWith_tensor_of_monodromy` is now discharged into the\nunconditional `qDimTwistedWith_tensor` — multiplicativity of the twisted quantum\ndimension over `tensorExactPairing`.\n\n**The blocker was a prime, not the mathematics.** `η_` / `ε_` notation\nelaborates to `ExactPairing.coevaluation` / `.evaluation`; the goal, after\n`simp only [ExactPairing.coevaluation, ExactPairing.evaluation]`, is in the\n**primed** `coevaluation'` form. Every hand-written `have` in this bean's history\nused the notation and therefore never matched — `rw` said \"did not find an\noccurrence\" and `simp only` said \"no progress\" against goal terms that **print\nidentically**. That is why 33 tactic approaches all failed and why the mechanism\nstayed unknown: the failures were not about coherence, `monoidalComp`, or the\nhexagons at all.\n\nFix, one line: `simp only [ExactPairing.coevaluation, ExactPairing.evaluation] at <have>`.\nFound by extracting the hypothesis and the goal under `set_option pp.explicit true`\nand diffing them character by character. **That diff is the diagnostic to reach\nfor whenever a rewrite fails against a goal it visibly matches** — the pretty\nprinter showed `ExactPairing.coevaluation'` on both sides.\n\n### Proof shape (all steps machine-checked)\n\n1. `hpre` — normalise the `⊗≫`-padded cup to `η_X ≫ X ◁ u ≫ (α).inv`, by `monoidal`.\n2. `braiding_naturality_left` + `braiding_tensor_left_hom` — move `(g ⊗ h)` past\n   the block braiding and hexagon-split `β_{X⊗Y, Y'⊗X'}`.\n3. `hrec` (from `braiding_tensor_right_hom`) — recombine the X-half.\n4. `braiding_naturality_right` — detach the X-strand onto the cup; both sides now\n   open `η_X ≫ β_{X,X'}`, peeled with `congrArg`.\n5. `braiding_naturality` + `tensorHom_def'` + `whisker_exchange` — carry `g` to\n   the front and `h` back into the Y-cup; peel `g` with `congrArg`.\n6. `hsl` — `braiding_slide_cap_right` (QOU.MathlibExt.BraidedSlide) whiskered by\n   `Y'`, bridged in and out by `monoidal`. This is the only genuinely\n   knot-theoretic step: one strand crossing a cap.\n7. `hfin` — assemble, `whisker_exchange` + `unitors_inv_equal` to finish.\n\n### Why the monodromy is load-bearing (unchanged, now machine-checked)\n\n`tensorExactPairing` nests the pairs in **opposite orders at its two ends** — cup\n`X, Y, Y', X'`, cap `Y', X', X, Y`. The nested closure therefore links the\nX-loop with the Y-loop, and `β_{X,Y} ≫ β_{Y,X}` is exactly the crossing that\nunlinks them. The statement is false without it. This is the same asymmetry that\nmade the earlier `ptrWith` factorisation false, and that retraction stands.\n\n### Verification (CI is `workflow_dispatch`-only; agent verification is the gate)\n\n- `lean`-direct on `QOU/MathlibExt/TwistedQuantumDimension.lean`: **exit 0**, no warnings.\n- `#print axioms` on both new declarations: `[propext, Classical.choice, Quot.sound]` — **no `sorryAx`**.\n- `scripts/check-sidecars.sh`: clean; no §7c flags (file stays generic over `C`, no `ℝ`).\n- Only consumer is the `QOU.lean` aggregator; nothing downstream to re-verify.\n\n### Standing caveat, re-confirmed\n\nAcross this bean my predictions about **which rewrite would fire** were wrong\nessentially every time; my **measurements of what did fire** all held. The final\nunlock came from a measurement (`pp.explicit` diff), not a plan. Print the goal\nafter every simp-set change."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-l64i/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-l64i</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>GAP: multiplicativity of the twisted quantum dimension, dim(X tensor Y) = dim X * dim Y</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-26T22:59:50Z">2026-08-26 22:59 UTC</time></span>
+      <span>Updated <time datetime="2026-08-30T06:35:59Z">2026-08-30 06:35 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l64i--gap-multiplicativity-of-the-twisted-quantum-dimens.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-l64i--gap-multiplicativity-of-the-twisted-quantum-dimens.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-l64i</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-26T22:59:50Z">2026-08-26 22:59 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-30T06:35:59Z">2026-08-30 06:35 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Parent: <a href="../qou-djk4/">qou-djk4</a> (<a href="https://github.com/litlfred/qou/pull/5866">PR #5866</a>, QOU/MathlibExt/TwistedQuantumDimension.lean).</p>
+<p>TARGET, stated and TYPE-CHECKED (the instances resolve; only the proof is missing):</p>
+<pre><code>theorem qDimTwistedWith_tensor [BalancedCategory C] (X X' Y Y' : C)
+    [ExactPairing X X'] [ExactPairing Y Y'] :
+    @qDimTwistedWith C _ _ _ _ (X ⊗ Y) (Y' ⊗ X') (tensorExactPairing X X' Y Y')
+      = qDimTwistedWith X X' ≫ qDimTwistedWith Y Y'
+</code></pre>
+<p>I expect <code>[BalancedCategory C]</code> to SUFFICE — no ribbon axiom. <code>twist_dual</code> is about duals, the
+balancing axiom is about tensor, and this is a tensor statement. Do not assume ribbon is needed
+without trying balanced first.</p>
+<p>WHY IT SHOULD BE TRUE, and the consistency check I ran before spending anything on it: at θ = 𝟙
+the balancing axiom reads 𝟙 = β_{X,Y} ≫ β_{Y,X}, i.e. the MONODROMY IS TRIVIAL, i.e. the category
+is symmetric — and in a symmetric category the twistless dimension IS multiplicative. So the
+θ = 𝟙 specialisation is consistent rather than contradictory, and the balancing axiom is doing
+exactly the geometric work of undoing the crossing that the NESTED tensor closure introduces
+between the X and Y strands. That nesting is visible in <code>tensorExactPairing</code>: its coevaluation
+nests η_Y inside η_X, and its evaluation contracts ε_X first and ε_Y second.</p>
+<p>WHAT IS ALREADY RULED OUT (measured, each a full compile at maxHeartbeats 1600000; all four FAIL
+FAST rather than exhausting heartbeats, so these are genuine failures and not budget artifacts):</p>
+<pre><code>monoidal      fails
+aesop_cat     fails
+coherence     fails
+simp [qDimTwistedWith, tensorExactPairing, ExactPairing.coevaluation,
+      ExactPairing.evaluation, BalancedCategory.twist_tensor,
+      braiding_tensor_left_hom, braiding_tensor_right_hom, whisker_exchange]   fails
+</code></pre>
+<p>This is the SAME profile as <code>tensorExactPairing</code>'s own two snake fields, whose docstring records
+that ~35 automated placements were tried and none closed either. Expect a hand-built string-diagram
+calc, not a tactic.</p>
+<p>THE IDIOM THAT WORKS HERE (from <code>RigidTensorDual.tensorExactPairing</code>, learned the hard way — read
+that proof before starting): pad every calc term with <code>𝟙 _ ⊗≫ … ⊗≫ 𝟙 _</code>, parenthesise the
+interesting part as a single <code>⊗≫</code> group, and regroup until a BARE <code>W ◁ g ≫ f ▷ Z</code> appears with no
+compound whiskering around it. That bare shape is what <code>whisker_exchange</code> matches; compound forms
+hide it. <code>monoidal</code> can never reach it on its own, because the move required is the INTERCHANGE
+LAW, not coherence.</p>
+<p>TOOLS ALREADY IN THE TREE, built for exactly this kind of step:</p>
+<ul>
+<li><code>QOU.MathlibExt.BraidedSlide</code> (<a href="https://github.com/litlfred/qou/pull/5848">PR #5848</a>) — <code>braiding_slide_cap_right</code> and its inverse form slide
+a braiding past a cap. This is the tool for pushing the closure's braiding through the nested
+ε's.</li>
+<li><code>QOU.MathlibExt.RigidTensorDual</code> — <code>tensorExactPairing</code>, <code>tensorDoubleDualIso</code>.</li>
+<li><code>braiding_tensor_left_hom</code> / <code>braiding_tensor_right_hom</code> expand β_{X⊗Y, Z} into elementary
+braidings.</li>
+</ul>
+<p>SUGGESTED DECOMPOSITION, in the order I would try it:</p>
+<ol>
+<li>A PARTIAL-TRACE lemma: closing only the Y strand of an endo of X ⊗ Y yields an endo of X.
+Then multiplicativity is <code>tr = tr_X ∘ tr_Y</code> plus the θ bookkeeping. This is the standard
+literature route and is the one I would back, but it is real infrastructure Mathlib lacks.</li>
+<li>Direct: expand β_{X⊗Y, Y'⊗X'} into its four elementary braidings, then use the double braiding
+from <code>twist_tensor</code> to cancel two of them against the nesting, leaving two independent closures.</li>
+<li>Warm-up worth doing first if 1 and 2 both stall: prove the SYMMETRIC, TWISTLESS case
+(<code>qDimWith_tensor</code> under <code>[SymmetricCategory C]</code>). Strictly easier, no θ bookkeeping, and it
+tells you whether the diagram manipulation is tractable at all before committing to the general
+case.</li>
+</ol>
+<p>CORPUS STATUS — DO NOT PRESENT THIS AS A NEW RESULT. The mathematical claim is ALREADY HELD by the
+corpus, by citation: <code>computations/_deprecated/rho_k_markov_multiplicativity_probe.py</code> and its
+witness conclude "Markov multiplicativity for disjoint p+n is a categorical consequence of
+Wenzl 1988 Theorem 5, verified numerically. ρ_K^LO is therefore CATEGORICALLY DERIVED, not an
+empirical ansatz." What a Lean proof adds is (a) a SECOND, INDEPENDENT route — ribbon-categorical
+rather than Hecke-branching-specific — and (b) machine-checked exactness in place of "verified
+numerically to machine precision", which per the AGENTS.md no-float64 directive is not an answer to
+an EXACTNESS question at all. Both are worth having; neither is a discovery.</p>
+<p>Corpus-grep run before opening this: paths 1 (audits), 2 (content), 3 (lean), 4 (computations) and
+6 (beans) are clear of any categorical <code>dim(X⊗Y)</code> statement. Path 5 (library/) was NOT run — do it
+before writing "open" in any durable artifact, since Turaev 1994 certainly contains this and may be
+ingested.</p>
+<p>MEASURED FOLLOW-UP, same session — MY OWN ROUTE-3 ADVICE ABOVE IS PARTLY WRONG, corrected here.</p>
+<p>I recommended the SYMMETRIC TWISTLESS case as an easier warm-up ("strictly easier, no θ
+bookkeeping"). I then ran it. It is NOT easier in the way I predicted:</p>
+<pre><code>theorem qDimWith_tensor [SymmetricCategory C] (X X' Y Y' : C)
+    [ExactPairing X X'] [ExactPairing Y Y'] :
+    @qDimWith C _ _ _ (X ⊗ Y) (Y' ⊗ X') (tensorExactPairing X X' Y Y')
+      = qDimWith X X' ≫ qDimWith Y Y'
+
+monoidal      fails
+aesop_cat     fails
+simp [qDimWith, tensorExactPairing, ExactPairing.coevaluation, ExactPairing.evaluation,
+      SymmetricCategory.symmetry, braiding_tensor_left_hom, braiding_tensor_right_hom,
+      whisker_exchange]                                                            fails
+</code></pre>
+<p>All fail fast, same profile as the twisted goal — and note this version has <code>SymmetricCategory</code>
+available, so <code>β_{X,Y} ≫ β_{Y,X} = 𝟙</code> is in scope and simp still cannot get there.</p>
+<p>WHAT THAT ACTUALLY TELLS US, and it is the useful part: THE DIFFICULTY IS THE NESTING, NOT THE
+TWIST. Removing θ entirely and handing simp the symmetry axiom changes nothing. So the obstruction
+is <code>tensorExactPairing</code>'s nested η/ε structure — the same interchange-law obstruction its own two
+snake fields hit — and any effort spent on θ bookkeeping is spent on the wrong half of the problem.</p>
+<p>CONSEQUENCE FOR THE ROUTE RANKING: route 3 is demoted. It is still worth doing as a SMALLER
+TARGET (fewer moving parts once you are hand-building the calc), but not as a FEASIBILITY PROBE —
+it has already been probed and it fails identically. Route 1 (partial trace) is now clearly the one
+to back, because a partial-trace lemma attacks the nesting directly, which is where the difficulty
+has now been measured to live.</p>
+<p>FEEDBACK MECHANISM, since there is no working LSP in this container: <code>trace_state</code> inside a tactic
+block prints the goal to the compiler output. That is the substitute for interactive goal
+inspection — the goals are large but it is real feedback, and hand-building a diagram calc blind
+without it is not realistic.</p>
+<p>BUILD NOTE: <code>lean</code>-direct cannot <code>import QOU.MathlibExt.TwistedQuantumDimension</code> because that
+module has no committed olean. To experiment against it, append the scratch to the module file
+itself and restore afterwards; do NOT <code>lake build</code>, which evicts the restored olean cache
+(bean <a href="../qou-r13s/">qou-r13s</a>).</p>
+<p>2026-08-27 — ROUTE 1 STEP 1 IS DONE AND LANDED; the crux is now ISOLATED to one lemma.</p>
+<p>Landed on <a href="https://github.com/litlfred/qou/pull/5866">PR #5866</a> (QOU/MathlibExt/TwistedQuantumDimension.lean, sorry-free, lean-direct exit 0):</p>
+<pre><code>qTrWith (A B : C) [ExactPairing A B] (f : A ⟶ A) : (𝟙_ C ⟶ 𝟙_ C)
+  := η_ A B ≫ (f ▷ B) ≫ (β_ A B).hom ≫ ε_ A B
+qTrWith_id     : qTrWith A B (𝟙 A) = qDimWith A B
+qTrWith_twist  : qTrWith A B (twist A) = qDimTwistedWith A B     (by rfl)
+
+ptrWith (X Y Y' : C) [ExactPairing Y Y'] (f : X ⊗ Y ⟶ X ⊗ Y) : X ⟶ X
+  := 𝟙 X ⊗≫ X ◁ η_ Y Y' ⊗≫ f ▷ Y' ⊗≫ X ◁ ((β_ Y Y').hom ≫ ε_ Y Y') ⊗≫ 𝟙 X
+ptrWith_id     : ptrWith X Y Y' (𝟙 (X ⊗ Y))
+                   = (ρ_ X).inv ≫ (X ◁ qDimWith Y Y') ≫ (ρ_ X).hom
+</code></pre>
+<p><code>ptrWith_id</code> closed with <code>simp [ptrWith, qDimWith, monoidalComp]</code> FIRST TRY. <code>qTrWith</code> matters more
+than it looks: without a MORPHISM-level trace there is nothing for a partial trace to be composed
+INTO, so the whole route is unstatable. That is why this step came first.</p>
+<p>THE CRUX, now a single named lemma — state it exactly like this, it elaborates cleanly:</p>
+<pre><code>theorem qTrWith_tensor_eq_ptr (X X' Y Y' : C)
+    [ExactPairing X X'] [ExactPairing Y Y'] (f : X ⊗ Y ⟶ X ⊗ Y) :
+    @qTrWith C _ _ _ (X ⊗ Y) (Y' ⊗ X') (tensorExactPairing X X' Y Y') f
+      = qTrWith X X' (ptrWith X Y Y' f) := by
+  sorry
+</code></pre>
+<p>MEASURED ON IT: <code>simp [qTrWith, ptrWith, tensorExactPairing, ExactPairing.coevaluation, ExactPairing.evaluation, monoidalComp]</code> dies on MAXIMUM RECURSION DEPTH (not a heartbeat timeout —
+a different failure from the earlier probes, and raising maxRecDepth is unlikely to help since the
+term is genuinely large). <code>monoidal</code> fails. NOT COMMITTED, because committing it means committing a
+<code>sorry</code> and this repo does not take them.</p>
+<p>ONCE THE CRUX LANDS, multiplicativity is short and needs no new ideas:</p>
+<pre><code>qDimWith (X⊗Y) (Y'⊗X')
+  = qTrWith (X⊗Y) (Y'⊗X') (𝟙)              -- qTrWith_id
+  = qTrWith X X' (ptrWith X Y Y' 𝟙)         -- THE CRUX
+  = qTrWith X X' ((ρ_ X).inv ≫ (X ◁ qDimWith Y Y') ≫ (ρ_ X).hom)   -- ptrWith_id
+  = qDimWith X X' ≫ qDimWith Y Y'           -- scalar pull-out, End(𝟙) acting by whiskering
+</code></pre>
+<p>The last step needs a small "scalars pull out of the trace" lemma
+(<code>qTrWith A B ((ρ).inv ≫ (A ◁ s) ≫ (ρ).hom) = qDimWith A B ≫ s</code> for <code>s : 𝟙 ⟶ 𝟙</code>), which should be
+easy and is NOT the obstruction. The TWISTED version is the same chain with <code>qTrWith_twist</code> in
+place of <code>qTrWith_id</code>, plus <code>twist_tensor</code> — so proving the crux buys BOTH.</p>
+<p>HONEST SCOPE: this is progress on the framework, NOT on the nesting. The obstruction measured
+earlier (interchange, not coherence) is untouched and now sits entirely inside
+<code>qTrWith_tensor_eq_ptr</code>. Do not read step 1 landing as the route being half done — it is the easy
+half, and the docstring in the file says so.</p>
+<p>🛑 SAME-SESSION CORRECTION — P2's TRUTH IS NOT ESTABLISHED, AND THERE IS A SPECIFIC REASON TO
+DOUBT IT AS STATED. Read this before attempting it.</p>
+<p>I recorded <code>qTrWith_tensor_eq_ptr</code> above as "the crux", i.e. as a true lemma awaiting a proof. That
+was an overstatement: I DEFINED <code>ptrWith</code> and then ASSERTED that the nested closure factors through
+it, without checking the factorisation holds. That is the "defined residual ≠ derived
+decomposition" trap in AGENTS.md, applied to a decomposition of a trace rather than of a number.
+The landed lemmas are unaffected — <code>ptrWith_id</code> is proved and true, and <code>qTrWith</code> is a definition —
+but the TARGET may be false.</p>
+<p>THE COUNT THAT RAISES THE DOUBT. <code>β_{X⊗Y, Y'⊗X'}</code> is ONE braiding on the left-hand side, but it
+decomposes: <code>braiding_tensor_left_hom</code> splits <code>β_{X⊗Y, Z}</code> into two elementary braidings, and each
+of those with <code>Z = Y' ⊗ X'</code> splits into two more by <code>braiding_tensor_right_hom</code>. So the LHS carries
+FOUR elementary braidings:</p>
+<pre><code>β_{X,Y'}   β_{X,X'}   β_{Y,Y'}   β_{Y,X'}
+</code></pre>
+<p>The right-hand side carries exactly TWO: <code>β_{Y,Y'}</code> inside <code>ptrWith</code> and <code>β_{X,X'}</code> inside the
+outer <code>qTrWith</code>. So the identity as stated REQUIRES the cross terms <code>β_{X,Y'}</code> and <code>β_{Y,X'}</code> — the
+crossings between the X-loop and the Y-loop — to cancel each other.</p>
+<p>WHY THAT IS SUSPICIOUS, and it is the same argument that motivated this whole bean: if those two
+cancelled unconditionally, the identity would hold with NO twist anywhere, i.e. the TWISTLESS
+braided dimension would be multiplicative in ANY braided category. But the reason the twisted
+dimension is the right object at all is that the balancing axiom is what undoes the crossing the
+nested closure introduces between the X and Y strands (recorded above). Both cannot be true. Either
+the cross terms do not cancel on their own — so P2 as stated is FALSE — or they do, and my
+motivating story for why the twist is needed is wrong. I have not determined which, and I am not
+going to assert either.</p>
+<p>TWO REPAIRS TO TRY, in preference order:</p>
+<ol>
+<li><strong>A BRAIDED partial trace.</strong> <code>ptrWith</code> may simply be the wrong partial trace for a braided
+category: the X strand has to be threaded past the Y-closure, so the correct definition probably
+carries the cross braidings itself. If so P2 becomes true by construction of the right object,
+and <code>ptrWith_id</code> will need re-checking against the new definition (it may still hold, since at
+<code>f = 𝟙</code> there is nothing to thread).</li>
+<li><strong>State P2 for the TWISTED trace directly</strong>, with <code>twist_tensor</code> available, so the double
+braiding from <code>θ_{X⊗Y}</code> is present to cancel the cross terms. This matches the motivating story
+and is the version actually needed for multiplicativity anyway.</li>
+</ol>
+<p>CHEAPEST WAY TO DECIDE WHICH: specialise to a SYMMETRIC category, where <code>β_{X,Y'}</code> and <code>β_{Y,X'}</code>
+compose to the identity if they are an R2 pair. If P2 holds symmetrically but not braided, repair 2
+is right. If it fails even symmetrically, <code>ptrWith</code> is the wrong object and repair 1 is right.
+That is one compile, and it should be the next thing anyone does on this bean.</p>
+<p>DO NOT treat the statement recorded above as a theorem to be proved until one of these settles it.</p>
+<p>RESOLVED (geometrically, not in Lean) — P2 AS STATED IS FALSE; REPAIR 2 IS THE RIGHT ONE.</p>
+<p>First, a correction to the paragraph immediately above: I wrote that specialising to a symmetric
+category "is one compile, and it should be the next thing anyone does". THAT IS WRONG and I should
+not have written it. A tactic FAILING proves nothing — every tactic already fails on every version
+of this goal. Only a proof settles true, and only a counterexample settles false. The prescription
+was worthless as stated; ignore it.</p>
+<p>Worked out from the diagram instead, which does settle it:</p>
+<p>The braided trace <code>η ≫ β ≫ ε</code> of <code>𝟙_A</code> is the closure of the A-strand THROUGH ONE CROSSING — not
+the plain Markov closure. For a single object that is an unknot with framing ±1, which is exactly
+why a framing correction (the twist) belongs in the trace at all.</p>
+<p>Now take <code>A = X ⊗ Y</code>, a 2-CABLE. The block braiding <code>β_{X⊗Y, Y'⊗X'}</code> crosses the whole cable past
+the whole dual cable, so on closure it contributes the two cross terms counted above,
+<code>β_{X,Y'}</code> and <code>β_{Y,X'}</code>. Those are crossings BETWEEN THE TWO COMPONENTS: after closing, the X
+circle and the Y circle have LINKING NUMBER ±1. But <code>dim(X) · dim(Y)</code> is two UNLINKED circles. The
+two sides therefore differ by a Hopf link's worth of linking, and no amount of rearranging inside a
+braided category removes it — there is no R2 pair to cancel, the crossings have the same sign.</p>
+<p>WHICH IS EXACTLY WHAT <code>twist_tensor</code> SUPPLIES. The balancing axiom</p>
+<pre><code>θ_{X⊗Y} = β_{X,Y} ≫ β_{Y,X} ≫ (θ_X ⊗ θ_Y)
+</code></pre>
+<p>carries a DOUBLE BRAIDING — the monodromy, linking number ∓1 — whose whole job here is to unlink
+the two components, leaving the per-object twists <code>θ_X ⊗ θ_Y</code> to supply the two framings. So the
+twist is not bookkeeping around the identity; it IS the identity's content, and the twistless
+version is false for a reason that can be named rather than merely suspected.</p>
+<p>CONSEQUENCES:</p>
+<ol>
+<li>Do NOT attempt <code>qTrWith_tensor_eq_ptr</code> as stated (twistless, general <code>f</code>). It is false.</li>
+<li>Repair 1 (a "braided partial trace" carrying the cross braidings) is a WORSE idea than it looked:
+it would be defining the answer into the object — the same defined-residual trap that produced
+this correction in the first place. Only take it if the resulting object matches an independent
+definition in the literature.</li>
+<li>GO STRAIGHT TO REPAIR 2: state the factorisation for the TWISTED trace, where <code>twist_tensor</code> is
+available to cancel the cross terms. That is the version multiplicativity needs anyway.</li>
+</ol>
+<p>EPISTEMIC STATUS: this is a string-diagram argument, NOT a Lean proof and NOT a counterexample. It
+is strong enough to redirect effort and to stop anyone proving a false lemma; it is not strong
+enough to write "refuted" in a durable artifact per the (a)/(b) rule. Scope (a): this construction,
+as stated, does not factor — the ingredient is not excluded, and indeed repair 2 uses it.</p>
+<p>STILL TRUE AND LANDED, unaffected by any of this: <code>qTrWith</code>, <code>qTrWith_id</code>, <code>qTrWith_twist</code>,
+<code>ptrWith</code>, <code>ptrWith_id</code>. <code>ptrWith_id</code> is about <code>f = 𝟙</code> on a SINGLE closure and never meets the
+cross terms.</p>
+<p>REPAIR 2, IN A BETTER FORM THAN "state it for the twisted trace". VERIFIED TO ELABORATE.</p>
+<p>Rather than restate the factorisation with <code>θ</code> baked in, put the UNLINKING DOUBLE BRAIDING
+EXPLICITLY ON THE INPUT. This isolates the geometric content — "a monodromy on the input unlinks
+the cable closure" — and makes multiplicativity a corollary rather than a restatement:</p>
+<pre><code>set_option maxHeartbeats 1600000 in
+theorem qTrWith_tensor_monodromy (X X' Y Y' : C)
+    [ExactPairing X X'] [ExactPairing Y Y'] (g : X ⟶ X) (h : Y ⟶ Y) :
+    @qTrWith C _ _ _ (X ⊗ Y) (Y' ⊗ X') (tensorExactPairing X X' Y Y')
+        ((β_ X Y).hom ≫ (β_ Y X).hom ≫ (g ⊗ₘ h))
+      = qTrWith X X' g ≫ qTrWith Y Y' h
+</code></pre>
+<p>MEASURED: the statement ELABORATES (checked with <code>sorry</code>; instances resolve, no metavariable or
+universe trouble). <code>monoidal</code> fails on it, re-run on a clean file — see the harness note below.
+Not committed: a <code>sorry</code> would be.</p>
+<p>WHY THIS SHAPE IS THE RIGHT ONE:</p>
+<ul>
+<li>It says exactly what the diagram argument above establishes, and nothing more. The two cross
+terms <code>β_{X,Y'}</code> and <code>β_{Y,X'}</code> are a linking number; <code>β_{X,Y} ≫ β_{Y,X}</code> is the monodromy that
+cancels it. Everything else on both sides is per-object.</li>
+<li>It is <code>g</code>/<code>h</code>-general, so it is one lemma rather than one per application.</li>
+<li>MULTIPLICATIVITY IS THEN A COROLLARY, not a re-proof: take <code>g = θ_X</code>, <code>h = θ_Y</code>, and
+<code>BalancedCategory.twist_tensor</code> rewrites <code>θ_{X⊗Y}</code> into exactly the LHS's input. With
+<code>qTrWith_twist</code> (already landed, by <code>rfl</code>) both sides become the twisted dimensions and the
+original target falls out.</li>
+<li>It needs only <code>[BraidedCategory C]</code> — no balanced structure — so the balancing axiom is used
+ONLY in the corollary, which is where it belongs. That is the same "the axiom enters at exactly
+one step" separation as the sphericality proof in this file.</li>
+</ul>
+<p>HARNESS NOTE, recorded because it cost a wrong measurement here. I probed tactics by regex-swapping
+the proof line, and the pattern <code>simp \[qTrWith.*</code> also matched <code>simp [qTrWith, qDimWith]</code> inside
+<code>qTrWith_id</code> — so two of the three verdicts were measured against a CORRUPTED file and were
+worthless. The <code>monoidal</code> verdict above is the re-run on a restored tree. When swapping tactics by
+regex in this module, anchor on a unique placeholder token, never on a tactic name that occurs in
+another proof.</p>
+<p>MONODROMY DIRECTION — a doubt I could not resolve by hand, recorded so nobody "fixes" the statement.</p>
+<p>Setting up the proof I counted crossings, and the count does not obviously come out. Recording it
+because the natural response — flip the monodromy to its inverse — would be WRONG, and the reason
+is worth stating.</p>
+<p>The count. <code>β_{X⊗Y, Y'⊗X'}</code> is four elementary crossings: (X,Y'), (X,X'), (Y,Y'), (Y,X'). Sorting
+them by component — X-circle is the X and X' strands, Y-circle the Y and Y' strands:</p>
+<pre><code>within X-circle:  (X,X')            -> the framing ±1, corrected by θ_X
+within Y-circle:  (Y,Y')            -> the framing ±1, corrected by θ_Y
+BETWEEN circles:  (X,Y') and (Y,X') -> two crossings, hence a linking number
+</code></pre>
+<p>That is even, as it must be, and it is the linking that makes the twistless version false. So far so
+good. But <code>β_{X,Y} ≫ β_{Y,X}</code> is the FULL TWIST σ², i.e. two crossings of the SAME handedness,
+adding linking ±1 rather than cancelling it — which by that reading makes the total WORSE, not zero,
+and would mean the correcting factor is the INVERSE monodromy.</p>
+<p>WHY I AM NOT ACTING ON THAT, and why the recorded statement stands:</p>
+<ol>
+<li><strong>The direction is FORCED, not chosen.</strong> <code>BalancedCategory.twist_tensor</code> gives
+<code>θ_{X⊗Y} = β_{X,Y} ≫ β_{Y,X} ≫ (θ_X ⊗ θ_Y)</code> — the FORWARD monodromy. The landed conditional
+<code>qDimTwistedWith_tensor_of_monodromy</code> consumes exactly that, so if the lemma is true at all it is
+true in the direction the statement already has. Flipping it would break the corollary and prove
+nothing about the twisted dimension.</li>
+<li><strong>Multiplicativity in a ribbon category is classical.</strong> If the forward monodromy really made the
+linking worse, the classical theorem would be false. Between "the textbook theorem is wrong" and
+"my crossing count has a sign error", the second is overwhelmingly more likely.</li>
+<li><strong>I have already made exactly this error once this session.</strong> In the step-4 work I read two
+leftover crossings as a cancelling R2 pair, and counting again WITH THE ORIENTATION REVERSAL AT
+EACH CAP showed they were same-sign (Hopf-linked). The dual strands run backwards through the
+caps, so naive handedness bookkeeping across a cap is exactly where I get it wrong.</li>
+</ol>
+<p>SO: treat the recorded <code>qTrWith_tensor_monodromy</code> as correct-as-stated, and treat this paragraph as
+a warning that the crossing arithmetic is subtle at the caps rather than as evidence against it. If
+a serious proof attempt hits a genuine sign obstruction, resolve it by working the orientations
+carefully — do NOT flip the statement to the inverse monodromy on the strength of a naive count,
+mine included.</p>
+<p>ALSO MEASURED THIS ROUND, both useful:</p>
+<ul>
+<li><code>trace_state</code> prints this goal COMPACTLY (about ten lines, fully readable) once
+<code>simp only [qTrWith, tensorExactPairing, ExactPairing.coevaluation, ExactPairing.evaluation]</code> has
+run. Blind hand-building is NOT necessary here; get the goal first.</li>
+<li>Mathlib has NO compact-closed structure and NO categorical trace anywhere under
+<code>CategoryTheory/Monoidal/</code> — checked directly. So there is no shortcut to borrow, and this is
+genuinely new infrastructure rather than a re-derivation.</li>
+<li><code>braiding_tensor_left_hom</code> and <code>braiding_tensor_right_hom</code> are both <code>@[simp]</code>, so the big <code>simp</code>
+that failed ALREADY had the four-way expansion available. That localises the difficulty further:
+it is not the expansion, it is the interchange regrouping afterwards.</li>
+</ul>
+<p>DIRECTION DOUBT RESOLVED — AFFIRMATIVELY. The forward monodromy is right, my count was wrong, and
+the proof mechanism is now identified.</p>
+<p>Printed the goal with the block braiding expanded (<code>simp only [qTrWith, tensorExactPairing, ExactPairing.coevaluation, ExactPairing.evaluation, braiding_tensor_left_hom, braiding_tensor_right_hom, Category.assoc]</code> then <code>trace_state</code>). The six braidings are explicit:</p>
+<pre><code>(β_ X Y).hom ≫ (β_ Y X).hom     -- the input monodromy
+X ◁ (β_ Y Y').hom               -- Y-closure, survives to the RHS
+(β_ X Y').hom ▷ Y               -- CROSS TERM
+X ◁ (β_ Y X').hom               -- CROSS TERM
+(β_ X X').hom ▷ Y               -- X-closure, survives to the RHS
+</code></pre>
+<p>WHERE MY EARLIER COUNT WENT WRONG. I assumed the monodromy crossings had to cancel the cross terms
+DIRECTLY, and since both pairs are same-handed that looked impossible. They are not the same
+objects, so they cannot cancel directly at all — <code>β_{X,Y}</code> is X-past-Y, the cross term is
+X-past-Y'. The cancellation goes THROUGH A CAP: <code>β_{X,Y'}</code> and <code>β_{X,Y}</code> are X passing the two legs
+<code>Y'</code> and <code>Y</code> of the Y-cap <code>ε_ Y Y' : Y' ⊗ Y ⟶ 𝟙</code>, and a strand passing both legs of a cap is the
+R2-through-a-cap move. Symmetrically <code>β_{Y,X'}</code> pairs with <code>β_{Y,X}</code> across the X-cap. So it is two
+absorptions, not two cancellations, and the parity objection evaporates.</p>
+<p>THE MECHANISM IS A LEMMA WE ALREADY HAVE. <code>QOU.MathlibExt.braiding_slide_cap_right</code> (<a href="https://github.com/litlfred/qou/pull/5848">PR #5848</a>) is
+exactly this move:</p>
+<pre><code>braiding_slide_cap_right (c : A ⊗ B ⟶ 𝟙_ C) :
+  𝟙 _ ⊗≫ (β_ W A).hom ▷ B ⊗≫ A ◁ (β_ W B).hom ⊗≫ c ▷ W ⊗≫ 𝟙 W
+    = 𝟙 _ ⊗≫ W ◁ c ⊗≫ 𝟙 W
+</code></pre>
+<p>Instantiate <code>W := X</code>, <code>A := Y'</code>, <code>B := Y</code>, <code>c := ε_ Y Y'</code> for the first absorption, and
+<code>W := Y</code>, <code>A := X'</code>, <code>B := X</code>, <code>c := ε_ X X'</code> for the second. It was proved for precisely this kind
+of step and has been sitting unused since <a href="https://github.com/litlfred/qou/issues/5848">#5848</a>.</p>
+<p>CONFIDENCE, stated honestly: the OBJECT-MATCHING is verified — the lemma's shape and the goal's
+braidings line up on <code>W, A, B, c</code> as above. What is NOT yet verified is the ORDERING: the goal
+presents the monodromy BEFORE the cross terms (<code>β_{X,Y}</code> … then <code>β_{X,Y'}</code>), whereas the lemma wants
+W-past-A before W-past-B, i.e. <code>β_{X,Y'}</code> first. Those two act on disjoint strands so interchange
+should reorder them, but I have not executed that. So: the mechanism is IDENTIFIED, the proof is not
+DONE, and the remaining work is the regrouping — which is the same interchange obstruction measured
+all along, now with a named target to regroup TOWARD instead of an open search.</p>
+<p>NEXT CONCRETE STEP for whoever picks this up: regroup the goal (pad with <code>𝟙 _ ⊗≫ … ⊗≫ 𝟙 _</code>, per the
+<code>tensorExactPairing</code> idiom) until the bare <code>(β_ W A).hom ▷ B ≫ A ◁ (β_ W B).hom ≫ c ▷ W</code> pattern is
+visible, then <code>rw [braiding_slide_cap_right]</code> twice. Use <code>trace_state</code> between steps — the goal
+prints compactly.</p>
+<p>TACTIC LEDGER — SEVEN approaches now ruled out on <code>qTrWith_tensor_monodromy</code>. Do not re-run these.</p>
+<p>Earlier rounds:  monoidal;  aesop_cat;  coherence;  a loaded <code>simp</code> with the braiding_tensor
+expansions, tensorHom_def and whisker_exchange.</p>
+<p>This round (each a full compile at maxHeartbeats 1600000, all FAIL FAST — none is a budget artifact):</p>
+<pre><code>simp [qTrWith, tensorExactPairing, ExactPairing.coevaluation, ExactPairing.evaluation,
+      braiding_naturality_right, braiding_naturality_left, whisker_exchange, monoidalComp]
+simp only [qTrWith, tensorExactPairing, …] ; rw [braiding_slide_cap_right]
+simp [qTrWith, tensorExactPairing, …, monoidalComp] ; coherence
+</code></pre>
+<p>The second is the informative one. <code>braiding_slide_cap_right</code> IS the right mechanism (established
+last round) but it does NOT fire as a rewrite, and the reason is structural rather than incidental:
+its statement is phrased with <code>⊗≫</code>, so its LHS carries baked-in coherence isomorphisms that no
+un-regrouped goal will match syntactically. It has to be reached by CONSTRUCTING the matching term
+in a <code>calc</code>, exactly as <code>tensorExactPairing</code>'s own snake fields do — not by <code>rw</code> or <code>simp</code>.</p>
+<p>CONCLUSION, and this closes out what can be learned without doing the proof: this is a hand-built
+string-diagram <code>calc</code> of the <code>tensorExactPairing</code> kind, and nothing shorter will reach it. Everything
+needed is now recorded — the true statement, the verified direction, the mechanism, the
+instantiations of <code>W/A/B/c</code>, the goal-printing recipe, and seven dead ends. The next agent should
+budget a real session for the calc rather than another round of tactic probing.</p>
+<p>STOPPING HERE deliberately. Further hourly check-in windows on this bean would produce more negative
+tactic results, which is thin value against a target that is now fully characterised.</p>
+<p>2026-08-27 — A SECOND, SYNTACTICALLY CHECKABLE REASON THE ptrWith FACTORISATION WAS FALSE.</p>
+<p>Worth recording because it is cheaper to check than the linking argument and it rules out the wrong
+shape by READING A DEFINITION rather than by reasoning about diagrams.</p>
+<p><code>tensorExactPairing</code> nests the two pairs in OPPOSITE orders at the two ends:</p>
+<pre><code>coevaluation' := η_ X X' ⊗≫ X ◁ η_ Y Y' ▷ X'      -- η_X OUTER, η_Y INNER
+evaluation'   := Y' ◁ ε_ X X' ▷ Y ⊗≫ ε_ Y Y'      -- ε_X INNER, ε_Y OUTER
+</code></pre>
+<p>So X is the OUTER cup but the INNER cap, and Y is the INNER cup but the OUTER cap. A factorisation
+<code>qTrWith (X⊗Y) … f = qTrWith X X' (ptr_Y f)</code> needs X to be outer at BOTH ends — it is not. Nor is
+the opposite order available, because Y is likewise mismatched. So NEITHER nesting order can support
+a clean trace-of-partial-trace, and this is visible directly in the definition without any crossing
+count.</p>
+<p>This is INDEPENDENT of, and complementary to, the linking argument recorded earlier: linking says
+the twistless version is false, and this says the ptrWith SHAPE is wrong regardless of twisting. Both
+point at the same conclusion; this one is checkable in ten seconds.</p>
+<p>ALSO MEASURED THIS ROUND:</p>
+<ul>
+<li><code>braiding_slide_cap_right</code> is NOT IMPORTED by TwistedQuantumDimension.lean. Whoever takes this up
+must add <code>import QOU.MathlibExt.BraidedSlide</code> first — I did not add it, since an unused import is
+churn, but the missing import will otherwise read as "unknown identifier" and look like the lemma
+does not exist.</li>
+<li>With the import in place, <code>simp</code> including <code>braiding_slide_cap_right</code> (and its <code>_inv</code> companion)
+STILL fails, confirming the earlier structural finding from the other direction: a <code>⊗≫</code>-phrased
+lemma cannot fire as a rewrite at all, so no amount of adding it to a simp set will help. It has to
+be reached by CONSTRUCTING its LHS in a calc.</li>
+<li>Neither <code>rw [braiding_naturality_right]</code> nor its reverse fires on the normalised goal — the
+associators sit between, so the bare pattern is absent. That is the interchange obstruction again,
+now confirmed at the level of a single rewrite.</li>
+</ul>
+<p>TACTIC LEDGER NOW AT NINE ruled-out approaches. The search is closed; the remaining work is the
+hand-constructed calc, and everything needed to start it is recorded above.</p>
+<p>2026-08-27 — SUBSTANTIAL PROGRESS. A WORKING REWRITE PREFIX, AND BOTH SLIDES IDENTIFIED WITH
+MATCHING ORDER. This supersedes "nothing fires" — two rewrites DO fire, and the goal is now fully
+exposed.</p>
+<p>THE PREFIX THAT WORKS (verified, reaches a readable goal):</p>
+<pre><code>simp only [qTrWith, tensorExactPairing, ExactPairing.coevaluation, ExactPairing.evaluation,
+  monoidalComp, Category.assoc, Category.id_comp, Category.comp_id]
+rw [braiding_naturality_left_assoc, braiding_tensor_left_hom]
+simp only [braiding_tensor_right_hom, Category.assoc]
+</code></pre>
+<p><code>braiding_naturality_left_assoc</code> is the one I had missed: <code>m ▷ (Y'⊗X') ≫ β_{X⊗Y,Y'⊗X'}</code> matches it
+exactly, and it moves the MONODROMY across the block braiding to sit just before the caps. That is
+what makes everything else line up.</p>
+<p>AFTER THE PREFIX, all six braidings are explicit and IN THIS ORDER:</p>
+<pre><code>β_{Y,Y'}   -- keeper: the Y-loop framing, appears on the RHS
+β_{Y,X'}   -- CROSS
+β_{X,Y'}   -- CROSS
+β_{X,X'}   -- keeper: the X-loop framing, appears on the RHS
+β_{X,Y} ≫ β_{Y,X}   -- the monodromy, now adjacent to the caps
+then  Y' ◁ ε_X ▷ Y  then  ε_Y
+</code></pre>
+<p>BOTH SLIDES ARE INSTANTIATED, AND THE ORDER IS ALREADY RIGHT — this is the key finding:</p>
+<p>slide 1:  W = Y, A = X', B = X, c = ε_X
+needs  Y-past-X'  then  Y-past-X  then  ε_X
+has    β_{Y,X'}   then  β_{Y,X} (2nd monodromy factor)  then  ε_X     ✓ ORDER MATCHES</p>
+<p>slide 2:  W = X, A = Y', B = Y, c = ε_Y
+needs  X-past-Y'  then  X-past-Y  then  ε_Y
+has    β_{X,Y'}   then  β_{X,Y} (1st monodromy factor)  then  ε_Y     ✓ ORDER MATCHES</p>
+<p>So the monodromy's TWO factors serve the TWO slides, one each — <code>β_{Y,X}</code> feeds the X-cap slide and
+<code>β_{X,Y}</code> feeds the Y-cap slide. That is why the forward monodromy is the right one and why there
+are exactly two of them: one per cap. The earlier "linking number" story was the right intuition;
+this is the mechanism at the level of the actual term.</p>
+<p>WHAT REMAINS is purely the INTERCHANGE REGROUPING: the terms of each slide are separated by
+morphisms acting on disjoint strands (<code>β_{X,Y'}</code>, <code>β_{X,X'}</code> sit between <code>β_{Y,X'}</code> and the
+monodromy), so <code>whisker_exchange</code> must commute them into adjacency before either slide can fire.
+That is the same obstruction measured all along, but it is now a FINITE, NAMED list of commutations
+toward a KNOWN target rather than an open search.</p>
+<p>MECHANISM NOTE for the implementer: <code>braiding_slide_cap_right</code> cannot be <code>rw</code>-applied (⊗≫ form, per
+the earlier finding). Its CONTENT is <code>braiding_naturality_right W c</code> at the cap, plus
+<code>← braiding_tensor_right_hom</code> to recombine <code>β_{W,A}</code> and <code>β_{W,B}</code> into <code>β_{W,A⊗B}</code>. Recombining is
+the step to aim the regrouping at.</p>
+<p>STILL NOT PROVED. Tactic finishers from the exposed state (<code>monoidal</code>, two loaded <code>simp</code>s) all still
+fail — twelve approaches ruled out now. But the remaining work is construction, not search.</p>
+<p>CORRECTION TO THE PLAN ABOVE — THE TWO SLIDES INTERLEAVE, so "both orders already match" is true but
+NOT sufficient. Traced the object positions by hand; recording before the plan misleads someone.</p>
+<p>Position trace, starting from <code>(X ⊗ Y) ⊗ (Y' ⊗ X')</code> i.e. order  X, Y, Y', X':</p>
+<pre><code>β_{Y,Y'}   ->  X, Y', Y, X'     (Y-loop framing, keeper)
+β_{Y,X'}   ->  X, Y', X', Y     (cross, slide 1)
+β_{X,Y'}   ->  Y', X, X', Y     (cross, slide 2)
+β_{X,X'}   ->  Y', X', X, Y     (X-loop framing, keeper)
+β_{X,Y}    ->  Y', X', Y, X     (monodromy 1st, slide 2)
+β_{Y,X}    ->  Y', X', X, Y     (monodromy 2nd, slide 1)
+ε_X contracts X'(2) with X(3);  ε_Y contracts Y'(1) with Y(4)
+</code></pre>
+<p>So the assignment is confirmed — slide 1 consumes {β_{Y,X'}, β_{Y,X}}, slide 2 consumes
+{β_{X,Y'}, β_{X,Y}}, one monodromy factor each. THE PROBLEM IS WHAT SITS BETWEEN:</p>
+<ul>
+<li>between slide 1's two factors sit β_{X,Y'}, β_{X,X'} AND β_{X,Y} — and β_{X,Y} TOUCHES Y,
+so it cannot be commuted away by <code>whisker_exchange</code> (which needs disjoint strands).</li>
+<li>between slide 2's two factors sit β_{X,X'} — which TOUCHES X, likewise not disjoint from
+slide 2's W = X.</li>
+</ul>
+<p>So NEITHER slide can be brought to adjacency by interchange alone while the other is still in place.
+They are mutually blocking, and the resolution has to be either (i) an order of application where
+firing one first clears the other's obstruction — note firing slide 2 removes β_{X,Y}, which is
+exactly slide 1's blocker, so SLIDE 2 FIRST is the candidate — or (ii) a braid relation
+(hexagon/Yang-Baxter) to reorder crossings that share a strand, which interchange cannot do.</p>
+<p>RECOMMENDED NEXT STEP, concretely: try SLIDE 2 FIRST (W = X, A = Y', B = Y, c = ε_Y). Its only
+in-between term is β_{X,X'}. That is still not disjoint from X, so it likely needs Yang-Baxter
+rather than whisker_exchange — check whether Mathlib's <code>hexagon_forward</code> / <code>hexagon_reverse</code> (or
+<code>braiding_naturality</code> on the braiding itself) reorders β_{X,X'} past β_{X,Y}. If it does, slide 2
+fires, β_{X,Y} disappears, and slide 1's path is then clear of Y-touching obstructions.</p>
+<p>THIS IS THE FIRST TIME THE OBSTRUCTION HAS A NAME BEYOND "interchange": it is that two of the six
+crossings share a strand with the terms that must move past them, so <code>whisker_exchange</code> is
+provably insufficient and a BRAID RELATION is required. Every earlier round, mine included,
+assumed interchange would be enough. It is not.</p>
+<p>Tactic ledger now FIFTEEN ruled out (added: simp[whisker_exchange], aesop_cat, simp[←whisker_exchange]</p>
+<ul>
+<li>monoidal, all from the exposed state).</li>
+</ul>
+<p>YANG-BAXTER IS AVAILABLE AND STILL DOES NOT CLOSE IT — measured, so the next attempt does not need
+to go looking for the tool.</p>
+<p><code>CategoryTheory.yang_baxter</code> exists in this Mathlib (Braided/Basic.lean:155), along with
+<code>yang_baxter'</code>, <code>yang_baxter_iso</code>, and the <code>hexagon_forward/reverse</code> family with their <code>_iso</code> and
+<code>_inv</code> variants. So the braid relation the previous entry says is REQUIRED is present.</p>
+<pre><code>simp [hexagon_forward, hexagon_reverse, whisker_exchange, monoidalComp]   fails
+simp [yang_baxter, whisker_exchange, monoidalComp]                       fails
+</code></pre>
+<p>Both from the exposed state. These are genuine proof failures, not unknown-identifier errors — I
+checked. Seventeen approaches ruled out in total.</p>
+<p>WHAT THIS MEANS FOR THE NEXT ATTEMPT: every ingredient is now present and named — the working
+prefix, the two slide instantiations with their assignment, the mutual-blocking diagnosis, and the
+braid relation that the diagnosis says is needed. What is missing is the HAND APPLICATION: aiming
+<code>yang_baxter</code> at the specific crossing pair that blocks slide 2 (β_{X,X'} against β_{X,Y}), which a
+simp set will not do because it has no reason to prefer that direction. This is a targeted <code>rw</code> at a
+located subterm, i.e. <code>slice_lhs</code>/<code>conv</code> work, not a tactic search.</p>
+<p>SESSION SUMMARY (2026-08-27, dedicated session at the author's request): moved this bean from "no
+tactic fires, mechanism unknown" to "prefix verified, mechanism identified, obstruction named and
+diagnosed, required tool confirmed present". Still NOT PROVED, and no <code>sorry</code> committed.</p>
+<p>🛑 CORRECTION — MY SLIDE-2 INSTANTIATION WAS WRONG. It is a CUP slide, not a cap slide.</p>
+<p>I published "slide 2: W = X, A = Y', B = Y, c = ε_Y" in this bean and in <a href="https://github.com/litlfred/qou/pull/5879">PR #5879</a>. It is wrong, and
+the reason is simple enough that it should have been caught before publishing: <strong>X does not survive
+to ε_Y.</strong> Read the position trace above — <code>Y' ◁ ε_X ▷ Y</code> contracts X'(2) with X(3), so the X strand
+is CONSUMED BY ε_X. <code>braiding_slide_cap_right</code> requires W to survive past the cap (its conclusion is
+<code>W ◁ c</code>), so X cannot slide across ε_Y. There is no such move.</p>
+<p>WHAT ACTUALLY HANDLES β_{X,Y'} AND β_{X,Y}: the Y-<strong>CUP</strong>, not the Y-cap. Y and Y' are the two legs
+of <code>η_Y : 𝟙 ⟶ Y ⊗ Y'</code>, and X crosses both, so this is a strand sliding across a CUP — the mirror
+move. <code>QOU.MathlibExt.braiding_slide_cup_right</code> already exists in BraidedSlide.lean (I wrote it in
+<a href="https://github.com/litlfred/qou/issues/5848">#5848</a> and had forgotten it; the file has FOUR slide lemmas — cap right/left, cup right/left — plus
+the cap inverse form):</p>
+<pre><code>braiding_slide_cup_right (u : 𝟙_ C ⟶ A ⊗ B) :
+  u ▷ W = W ◁ u ≫ (β_ W A).hom ▷ B ≫ A ◁ (β_ W B).hom          (⊗≫-padded)
+</code></pre>
+<p>CORRECTED PLAN:</p>
+<pre><code>slide 1  CAP  — W = Y, A = X', B = X, c = ε_X   consumes β_{Y,X'}, β_{Y,X}
+                order in the goal MATCHES the lemma                              ✓
+slide 2  CUP  — W = X, A = Y,  B = Y', u = η_Y  consumes β_{X,Y},  β_{X,Y'}
+                order in the goal is REVERSED: the goal has β_{X,Y'} (from the
+                block braiding) BEFORE β_{X,Y} (monodromy), the lemma wants
+                X-past-A=Y first                                                 ✗
+</code></pre>
+<p>AND THAT REVERSAL INDEPENDENTLY CONFIRMS THE BRAID-RELATION FINDING. β_{X,Y'} and β_{X,Y} both
+involve X, so they are NOT disjoint and <code>whisker_exchange</code> cannot swap them — only Yang-Baxter can.
+So the previous entry's conclusion ("a braid relation is required, interchange is provably
+insufficient") stands, and now it is pinned to a specific swap: reorder β_{X,Y'} past β_{X,Y} so the
+cup slide can fire.</p>
+<p>Handedness note, checked: our braidings are <code>β_{X,·}</code> (X on the left), which matches the <code>_right</code>
+family; <code>braiding_slide_cup_left</code> is the wrong handedness here.</p>
+<p>LESSON, recorded because it is the second time this session: I asserted a slide instantiation from
+the SHAPE of the crossings without checking WHICH CAP CONSUMES THE STRAND. Both times the fix came
+from tracing object positions through the composite. Trace positions first; the crossing pattern
+alone does not determine which absorption applies.</p>
+<p>SYMMETRIC TWISTLESS CASE ALSO FAILS BY TACTIC — the smaller target is not a shortcut either.</p>
+<p>Tried <code>qDimWith_tensor_symm</code> — the <code>[SymmetricCategory C]</code> twistless case, where the monodromy is
+the identity and the two cross terms β_{Y,X'}, β_{X,Y'} should form an R2 pair that
+<code>SymmetricCategory.symmetry</code> kills. With the working prefix in front:</p>
+<pre><code>simp [SymmetricCategory.symmetry, whisker_exchange, monoidalComp]                    fails
+simp [SymmetricCategory.symmetry, braiding_slide_cup_right, braiding_slide_cap_right,
+      monoidalComp]                                                                  fails
+</code></pre>
+<p>NINETEEN approaches ruled out. The symmetric case is genuinely smaller and genuinely true, and it
+still needs the same hand construction — so it remains worth doing FIRST as a warm-up (fewer moving
+parts once someone is hand-building), but it is NOT a feasibility shortcut and should not be
+attempted as one. That is the second time this bean has recorded "the smaller case is not easier";
+the first was the earlier symmetric probe, before the prefix existed.</p>
+<p>FINAL STATE OF THIS TRANCHE (two dedicated sessions). Everything below is verified:</p>
+<p>KNOWN     the statement, and that it type-checks
+KNOWN     the direction (forward monodromy), forced by twist_tensor and no longer doubted
+KNOWN     the working rewrite prefix (three lines, reaches a compact readable goal)
+KNOWN     the mechanism: ONE CAP SLIDE + ONE CUP SLIDE, not two cap slides
+slide 1  CAP  W=Y, A=X', B=X, c=ε_X   order MATCHES
+slide 2  CUP  W=X, A=Y,  B=Y', u=η_Y  order REVERSED, needs Yang-Baxter
+KNOWN     both slide lemmas already exist (BraidedSlide.lean, four of them)
+KNOWN     yang_baxter exists in this Mathlib and is the required tool
+KNOWN     19 tactic approaches that do not work, including on the symmetric sub-case
+OPEN      the construction itself: a conv/slice_lhs surgery to reorder β_{X,Y'} past β_{X,Y}
+so the cup slide fires, then the cap slide</p>
+<p>WHAT I WOULD TELL THE NEXT AGENT: stop probing tactics — that is exhausted. Open the goal with the
+prefix, print it with <code>trace_state</code>, and do <code>conv</code>-level surgery aimed at the two named slides. The
+single decisive question is whether <code>yang_baxter</code> can be aimed at the β_{X,Y'}/β_{X,Y} pair in
+context; if it can, both slides fire and the rest is coherence.</p>
+<p>2026-08-30 — <code>comp_whiskerRight</code> CHANGES THE STATE MATERIALLY, and my "order is reversed" finding
+was an ARTIFACT of not distributing it.</p>
+<p>Adding <code>MonoidalCategory.comp_whiskerRight</code> to the prefix's simp set distributes
+<code>(β_{X,Y} ≫ β_{Y,X} ≫ (g ⊗ₘ h)) ▷ (Y'⊗X')</code> into three separate whiskerings. The monodromy then
+sits at the FRONT, adjacent to the cups, and only <code>(g ⊗ₘ h)</code> gets carried across by
+<code>braiding_naturality_left_assoc</code>. Revised prefix:</p>
+<pre><code>simp only [qTrWith, tensorExactPairing, ExactPairing.coevaluation, ExactPairing.evaluation,
+  monoidalComp, Category.assoc, Category.id_comp, Category.comp_id,
+  MonoidalCategory.comp_whiskerRight]
+rw [braiding_naturality_left_assoc, braiding_tensor_left_hom]
+simp only [Category.assoc, MonoidalCategory.comp_whiskerRight]
+</code></pre>
+<p>Resulting order:  β_{X,Y} ▷(Y'⊗X') ; β_{Y,X} ▷(Y'⊗X') ; X ◁ β_{Y,Y'⊗X'} ; β_{X,Y'⊗X'} ▷ Y ;
+(Y'⊗X') ◁ (g⊗ₘh) ; caps.</p>
+<p>SO THE EARLIER "cup slide order is REVERSED" ENTRY IS WITHDRAWN. It was measured on a goal where
+the monodromy had not been distributed. With distribution, β_{X,Y} comes BEFORE β_{X,Y'}, which is
+the order <code>braiding_slide_cup_right</code> wants.</p>
+<p>THE MECHANISM, now coherent — the cup slide DETACHES the Y-loop:</p>
+<pre><code>braiding_slide_cup_right (W = X, A = Y, B = Y', u = η_Y) read right-to-left:
+    X ◁ η_Y ≫ β_{X,Y} ▷ Y' ≫ Y ◁ β_{X,Y'}  =  η_Y ▷ X
+</code></pre>
+<p>The goal opens with <code>X ◁ η_Y ▷ X'</code> and has <code>β_{X,Y}</code> immediately after. If <code>β_{X,Y'}</code> can be
+brought up to follow it, the three collapse to <code>η_Y ▷ X</code> — the Y-cup moves to the LEFT of X, i.e.
+the Y-loop DETACHES from the X strand. That detachment is what the whole theorem is about, and it
+is now a single named move rather than a vague "absorb the cross terms".</p>
+<p>WHAT BLOCKS IT, per-crossing (this is the finite list the earlier entry promised):
+<code>β_{X,Y'}</code> must move up past three crossings —</p>
+<pre><code>past β_{Y,X'}   objects {Y,X'} vs {X,Y'}   DISJOINT      -> whisker_exchange      ✓
+past β_{Y,Y'}   share Y'                   NOT disjoint  -> Yang-Baxter           ✗
+past β_{Y,X}    share X                    NOT disjoint  -> Yang-Baxter           ✗
+</code></pre>
+<p>So TWO Yang-Baxter applications, both named, plus one interchange. The cap slide (Y across ε_X) then
+handles what remains.</p>
+<p>STILL NOT PROVED. Finishers retried from the improved state — <code>monoidal</code>, <code>simp</code> with both slide
+lemmas, <code>simp</code> with <code>braiding_tensor_right_hom</code>+<code>whisker_exchange</code> — all fail. TWENTY-TWO approaches
+ruled out.</p>
+<p>BOOKKEEPING WARNING FOR THE NEXT AGENT, and for me: this is the THIRD time in this bean that a
+crossing-pairing claim of mine turned out to be wrong (first the linking-number direction, then the
+cap-vs-cup mix-up, now the order-reversal artifact). Each time the error came from reasoning about
+the diagram instead of reading the printed goal. PRINT THE GOAL AFTER EVERY SIMP-SET CHANGE — the
+simp set materially changes which crossings are adjacent, and conclusions drawn under one set do not
+survive to another.</p>
+<p>2026-08-30 — MAJOR REDUCTION: SIX BRAIDINGS TO TWO. Verified, reproducible, and it makes the earlier
+"two Yang-Baxter applications needed" plan obsolete — NO Yang-Baxter was used.</p>
+<p>The whole reduction is <code>braiding_naturality</code> plus one recombination helper. The key was stating the
+helper in REASSOC form: after <code>Category.assoc</code> the goal is right-nested, so a plain <code>rw</code> pattern ends
+mid-chain and never matches. Every earlier failure of this kind was that, not a mathematical
+obstruction.</p>
+<p>THE HELPER (proves by <code>rw [braiding_tensor_right_hom]; simp</code>):</p>
+<pre><code>have hrec : ∀ (W A B Z : C) (k : A ⊗ (B ⊗ W) ⟶ Z),
+    (α_ W A B).hom ≫ (β_ W (A ⊗ B)).hom ≫ (α_ A B W).hom ≫ k
+      = (β_ W A).hom ▷ B ≫ (α_ A W B).hom ≫ A ◁ (β_ W B).hom ≫ k := by
+  intro W A B Z k; rw [braiding_tensor_right_hom]; simp
+</code></pre>
+<p>THE FULL VERIFIED PREFIX (each step confirmed to fire, goal printed after each):</p>
+<pre><code>simp only [qTrWith, tensorExactPairing, ExactPairing.coevaluation, ExactPairing.evaluation,
+  monoidalComp, Category.assoc, Category.id_comp, Category.comp_id,
+  MonoidalCategory.comp_whiskerRight]
+rw [braiding_naturality_left_assoc, braiding_tensor_left_hom]
+simp only [Category.assoc, MonoidalCategory.comp_whiskerRight]
+rw [← hrec Y X (Y' ⊗ X')]                                  -- recombines Y's whole journey
+simp only [Iso.hom_inv_id_assoc, Category.assoc]            -- kills an α.hom ≫ α.inv pair
+rw [← braiding_naturality_right_assoc, ← hrec X Y (Y' ⊗ X')] -- recombines X's whole journey
+</code></pre>
+<p>RESULTING GOAL — two braidings, down from six:</p>
+<pre><code>η_X ≫ coh ≫ X ◁ η_Y ▷ X' ≫ coh
+  ≫ (α_ X Y (Y'⊗X')).hom ≫ β_{X, Y⊗Y'⊗X'}
+  ≫ (α_ Y (Y'⊗X') X).hom ≫ β_{Y, (Y'⊗X')⊗X}
+  ≫ (α_ (Y'⊗X') X Y).hom ≫ (Y'⊗X') ◁ (g ⊗ₘ h)
+  ≫ coh ≫ Y' ◁ ε_X ▷ Y ≫ coh ≫ ε_Y
+</code></pre>
+<p>Each strand's ENTIRE journey is now ONE braiding: X past (Y,Y',X'), then Y past (Y',X',X).</p>
+<p>WHAT THIS SUPERSEDES. The "two Yang-Baxter applications" plan is withdrawn — not wrong exactly, but
+unnecessary: recombining each strand's journey into a single braiding avoids the crossing-reordering
+problem entirely rather than solving it. That is the fourth time in this bean a crossing-level plan
+of mine was superseded by simply reading the printed goal after a rewrite. The standing warning
+stands and is now well-earned.</p>
+<p>WHAT REMAINS — the detachment. <code>X ◁ η_Y ▷ X'</code> followed by <code>β_{X, Y⊗Y'⊗X'}</code> should collapse by
+<code>braiding_naturality_right X (η_Y ▷ X')</code>, moving the Y-cup to the LEFT of X and leaving <code>β_{X,X'}</code> —
+which is exactly the X-loop framing crossing the RHS wants. Blocker is a GROUPING mismatch, not a
+mathematical one: the goal has <code>β_{X, Y⊗(Y'⊗X')}</code> while the naturality needs <code>β_{X, (Y⊗Y')⊗X'}</code>.
+<code>rw [braiding_naturality_right_assoc]</code> and <code>rw [← hrec X (Y⊗Y') X']</code> both fail to match for that
+reason alone. Next step is a calc step (or a grouping-aware helper) bridging the two associativities,
+which <code>monoidal</code> should discharge.</p>
+<p>Finishers retried on the two-braiding goal — <code>monoidal</code>, two loaded <code>simp</code>s — still fail. TWENTY-FIVE
+approaches ruled out, but the shape of the remaining work has changed completely: it is now ONE
+grouping bridge plus the detachment, not a braid-relation search.</p>
+<p>GROUPING BRIDGE ALSO FIRES — verified. Braidings are natural in the ASSOCIATOR itself, which is what
+converts between the two groupings:</p>
+<pre><code>have hgrp : ∀ (Z : C) (k : (Y ⊗ Y' ⊗ X') ⊗ X ⟶ Z),
+    (β_ X (Y ⊗ Y' ⊗ X')).hom ≫ k
+      = X ◁ (α_ Y Y' X').inv ≫ (β_ X ((Y ⊗ Y') ⊗ X')).hom ≫ (α_ Y Y' X').hom ▷ X ≫ k := by
+  intro Z k
+  rw [← braiding_naturality_right_assoc]
+  simp
+
+rw [hgrp]
+</code></pre>
+<p>After it the braiding is <code>β_{X, (Y⊗Y')⊗X'}</code> — the grouping <code>braiding_naturality_right X (η_Y ▷ X')</code>
+needs for the cup detachment. So the blocker named in the previous entry is CLEARED.</p>
+<p>WHAT STILL BLOCKS THE DETACHMENT, and it is now the last thing: the cup <code>X ◁ η_Y ▷ X'</code> and the
+braiding are separated by coherence — <code>⊗𝟙.hom ≫ (α_ X Y (Y'⊗X')).hom ≫ X ◁ (α_ Y Y' X').inv</code>.
+<code>braiding_naturality_right</code> wants <code>X ◁ f ≫ β_{X,·}</code> ADJACENT. Tried and failed:
+<code>simp only [← MonoidalCategory.whiskerLeft_comp, Category.assoc]</code> then
+<code>rw [braiding_naturality_right_assoc]</code>; and <code>monoidal</code> on the whole thing. TWENTY-SEVEN ruled out.</p>
+<p>The remaining task is therefore narrow and purely coherence: merge the two <code>X ◁ (…)</code> factors and
+absorb the <code>⊗𝟙.hom</code> between them so the naturality pattern is adjacent, then one
+<code>braiding_naturality_right</code> detaches the Y-cup and leaves <code>β_{X,X'}</code> — the X-loop framing crossing
+the RHS wants. After that only the Y side remains, by the same method.</p>
+<p>STATE OF THE PROOF: six braidings reduced to two, groupings reconciled, one coherence merge away from
+the detachment. No Yang-Baxter, no slide lemma, no <code>sorry</code>. Every step above is verified to fire and
+the goal was printed after each.</p>
+<p>END OF 2026-08-30 SESSION — where the coherence merge stands.</p>
+<p>After <code>hgrp</code> the braiding is <code>β_{X, (Y⊗Y')⊗X'}</code>, flanked by <code>X ◁ (α_ Y Y' X').inv</code> before and
+<code>(α_ Y Y' X').hom ▷ X</code> after. Attempts to go further, all failing:</p>
+<pre><code>rw [hrec X (Y ⊗ Y') X']                     -- forward split; hrec's LHS needs ITS OWN
+                                               associators around the braiding, and the ones
+                                               hgrp leaves are different ones
+aesop_cat
+simp [braiding_tensor_right_hom_assoc, braiding_naturality_right_assoc, monoidalComp,
+      Category.assoc]
+simp [monoidalComp, braiding_naturality_right, braiding_naturality_left, Category.assoc]
+rw [braiding_naturality_right_assoc X ((λ_ X').inv ≫ η_ Y Y' ▷ X')]
+simp only [← MonoidalCategory.whiskerLeft_comp, Category.assoc]
+  then rw [braiding_naturality_right_assoc]
+</code></pre>
+<p>THIRTY approaches ruled out.</p>
+<p>A TENSION WORTH RECORDING, because it may be the real reason this last step resists. Recombining
+each strand's journey into ONE braiding is what produced the 6→2 reduction — but
+<code>braiding_slide_cup_right</code>, the lemma that performs the detachment, is stated with the braidings
+SPLIT (<code>(β_ W A).hom ▷ B ⊗≫ A ◁ (β_ W B).hom</code>). So the reduction and the detachment want opposite
+normal forms. Either the detachment must be restated for a recombined <code>β_{W, A⊗B}</code> — which is just
+<code>braiding_naturality_right W u</code> at the cup, no slide lemma needed — or the recombination has to be
+undone locally at the cup. The first is much the better bet and is what the failed attempts above
+were reaching for; what defeats them is only that the cup and the braiding are not ADJACENT.</p>
+<p>CONCRETE NEXT STEP: build a <code>calc</code> step whose right-hand side states the prefix as
+<code>η_X ≫ X ◁ ((λ_ X').inv ≫ η_ Y Y' ▷ X') ≫ β_{X, (Y⊗Y')⊗X'} ≫ …</code> and discharge that step with
+<code>monoidal</code>. <code>monoidal</code> handles composites containing arbitrary morphisms via <code>⊗≫</code>, so it should
+absorb the <code>⊗𝟙.hom</code> and the two associators around <code>η_Y</code>. Every <code>rw</code>-based route tried so far fails
+for the same syntactic-adjacency reason, so stop trying <code>rw</code> and write the term.</p>
+<p>ALL THREE LEMMAS THE PROOF NEEDS ARE NOW VERIFIED. Only adjacency remains.</p>
+<pre><code>hrec  (recombination, REASSOC form)  — proves by `rw [braiding_tensor_right_hom]; simp`
+hgrp  (grouping bridge)              — proves by `rw [← braiding_naturality_right_assoc]; simp`
+hdet  (the detachment)               — proves by `braiding_naturality_right X _`  ← VERIFIED
+</code></pre>
+<p><code>hdet</code> in full, confirmed to typecheck and prove:</p>
+<pre><code>have hdet : X ◁ ((λ_ X').inv ≫ η_ Y Y' ▷ X') ≫ (β_ X ((Y ⊗ Y') ⊗ X')).hom
+    = (β_ X X').hom ≫ ((λ_ X').inv ≫ η_ Y Y' ▷ X') ▷ X :=
+  braiding_naturality_right X _
+</code></pre>
+<p>It moves the Y-cup to the LEFT of X and leaves <code>β_{X,X'}</code> — precisely the X-loop framing crossing
+the right-hand side wants. This is the detachment, and it is a one-liner.</p>
+<p>SO THE MATHEMATICAL CONTENT IS COMPLETE. What is left is purely making <code>hdet</code> APPLICABLE: the goal
+holds <code>X ◁ η_Y ▷ X'</code> and <code>β_{X, (Y⊗Y')⊗X'}</code> separated by <code>⊗𝟙.hom</code> and two associators, and both
+<code>rw</code> and <code>simp</code> need them syntactically adjacent.</p>
+<p>THE FIX TO TRY NEXT, and why the current route fights it: the prefix does
+<code>simp only [..., monoidalComp, ...]</code>, which UNFOLDS <code>⊗≫</code> into raw coherence isos — and raw
+coherence isos are exactly what cannot be absorbed. The <code>tensorExactPairing</code> idiom does the
+opposite: it KEEPS <code>⊗≫</code> and pads every calc term with <code>𝟙 _ ⊗≫ … ⊗≫ 𝟙 _</code>, because <code>monoidal</code>
+absorbs <code>⊗≫</code> but not unfolded coherence. So drop <code>monoidalComp</code> from the prefix's simp set and
+state the intermediate in <code>⊗≫</code> form; <code>monoidal</code> should then bridge the cup to the braiding and
+<code>hdet</code> fires.</p>
+<p>HARNESS TRAP, cost one wasted run: <code>/tmp/tqd.base</code> had been rebuilt from the WORKING TREE while a
+scratch copy of the theorem was still in it, so the next run failed with
+"<code>qTrWith_tensor_monodromy</code> has already been declared" — which reads like a Lean problem and is not.
+Rebuild the scratch base from <code>git show HEAD:&#x3C;path></code>, never from the working tree, and assert the
+theorem name is absent.</p>
+<p>🛑 MY OWN HARNESS HYPOTHESIS IS FALSIFIED. Recorded because I stated it as the likely fix.</p>
+<p>I predicted that unfolding <code>monoidalComp</code> in the prefix was what prevented the slide lemmas and
+<code>monoidal</code> from bridging the cup to the braiding — reasoning that <code>⊗≫</code> is absorbable and raw
+coherence isos are not, so KEEPING <code>⊗≫</code> should let them fire. Tested directly.</p>
+<p>Prefix without <code>monoidalComp</code> (the <code>⊗≫</code> survives, and the goal IS much cleaner):</p>
+<pre><code>simp only [qTrWith, tensorExactPairing, ExactPairing.coevaluation, ExactPairing.evaluation,
+  Category.assoc, Category.id_comp, Category.comp_id, MonoidalCategory.comp_whiskerRight]
+
+⊢ (η_X ⊗≫ X ◁ η_Y ▷ X' ⊗≫ 𝟙) ≫ β_{X,Y} ▷ (Y'⊗X') ≫ β_{Y,X} ▷ (Y'⊗X')
+    ≫ (g⊗ₘh) ▷ (Y'⊗X') ≫ β_{X⊗Y, Y'⊗X'} ≫ 𝟙 ⊗≫ Y' ◁ ε_X ▷ Y ⊗≫ ε_Y
+</code></pre>
+<p>From that state, ALL of these still fail:</p>
+<pre><code>simp [braiding_slide_cup_right, braiding_slide_cap_right, braiding_slide_cap_right_inv,
+      monoidalComp]
+rw [braiding_slide_cup_right]
+monoidal
+</code></pre>
+<p>So the <code>⊗≫</code>-vs-unfolded distinction is NOT the blocker. THIRTY-THREE approaches ruled out. The
+slide lemmas do not match this goal even in their own native notation, which means the earlier
+inference "a ⊗≫-phrased lemma cannot fire as a rewrite" was RIGHT about the mechanism but the
+proposed remedy (keep ⊗≫) does not follow from it — matching needs the surrounding term to be
+literally the lemma's LHS, and padding alone does not produce that.</p>
+<p>WHAT THIS LEAVES. The three lemmas (hrec, hgrp, hdet) are all verified and the mathematics is
+complete; what is unsolved is purely getting Lean to see the pattern. Every remedy tried has been a
+variation on "make the rewrite fire". The remaining honest option is the one never actually
+attempted: write the full <code>calc</code> with each intermediate term SPELLED OUT, discharging each step with
+<code>monoidal</code>, rather than trying to steer the goal into a lemma's shape. That is what
+<code>tensorExactPairing</code>'s own snake proofs do, and it is laborious precisely because the terms must be
+written by hand.</p>
+<p>SIXTH superseded plan of mine on this bean. The pattern is now unmistakable and worth stating
+plainly for whoever picks this up: my predictions about WHICH REWRITE WILL FIRE have been wrong
+essentially every time, while my measurements of what DID fire have all held. Trust the printed goal;
+do not trust a plan — including this entry's.</p>
+<h2>CLOSED 2026-08-30 — <code>qTrWith_tensor_monodromy</code> proved, sorry-free</h2>
+<p>Commit <a href="https://github.com/litlfred/qou/commit/85f590a1a8"><code>85f590a1a8</code></a> on <code>claude/qtr-tensor-monodromy-2026-08-27</code>. The lemma is
+proved unconditionally (braided + two exact pairings; no rigidity, no balancing),
+and <code>qDimTwistedWith_tensor_of_monodromy</code> is now discharged into the
+unconditional <code>qDimTwistedWith_tensor</code> — multiplicativity of the twisted quantum
+dimension over <code>tensorExactPairing</code>.</p>
+<p><strong>The blocker was a prime, not the mathematics.</strong> <code>η_</code> / <code>ε_</code> notation
+elaborates to <code>ExactPairing.coevaluation</code> / <code>.evaluation</code>; the goal, after
+<code>simp only [ExactPairing.coevaluation, ExactPairing.evaluation]</code>, is in the
+<strong>primed</strong> <code>coevaluation'</code> form. Every hand-written <code>have</code> in this bean's history
+used the notation and therefore never matched — <code>rw</code> said "did not find an
+occurrence" and <code>simp only</code> said "no progress" against goal terms that <strong>print
+identically</strong>. That is why 33 tactic approaches all failed and why the mechanism
+stayed unknown: the failures were not about coherence, <code>monoidalComp</code>, or the
+hexagons at all.</p>
+<p>Fix, one line: <code>simp only [ExactPairing.coevaluation, ExactPairing.evaluation] at &#x3C;have></code>.
+Found by extracting the hypothesis and the goal under <code>set_option pp.explicit true</code>
+and diffing them character by character. <strong>That diff is the diagnostic to reach
+for whenever a rewrite fails against a goal it visibly matches</strong> — the pretty
+printer showed <code>ExactPairing.coevaluation'</code> on both sides.</p>
+<h3>Proof shape (all steps machine-checked)</h3>
+<ol>
+<li><code>hpre</code> — normalise the <code>⊗≫</code>-padded cup to <code>η_X ≫ X ◁ u ≫ (α).inv</code>, by <code>monoidal</code>.</li>
+<li><code>braiding_naturality_left</code> + <code>braiding_tensor_left_hom</code> — move <code>(g ⊗ h)</code> past
+the block braiding and hexagon-split <code>β_{X⊗Y, Y'⊗X'}</code>.</li>
+<li><code>hrec</code> (from <code>braiding_tensor_right_hom</code>) — recombine the X-half.</li>
+<li><code>braiding_naturality_right</code> — detach the X-strand onto the cup; both sides now
+open <code>η_X ≫ β_{X,X'}</code>, peeled with <code>congrArg</code>.</li>
+<li><code>braiding_naturality</code> + <code>tensorHom_def'</code> + <code>whisker_exchange</code> — carry <code>g</code> to
+the front and <code>h</code> back into the Y-cup; peel <code>g</code> with <code>congrArg</code>.</li>
+<li><code>hsl</code> — <code>braiding_slide_cap_right</code> (QOU.MathlibExt.BraidedSlide) whiskered by
+<code>Y'</code>, bridged in and out by <code>monoidal</code>. This is the only genuinely
+knot-theoretic step: one strand crossing a cap.</li>
+<li><code>hfin</code> — assemble, <code>whisker_exchange</code> + <code>unitors_inv_equal</code> to finish.</li>
+</ol>
+<h3>Why the monodromy is load-bearing (unchanged, now machine-checked)</h3>
+<p><code>tensorExactPairing</code> nests the pairs in <strong>opposite orders at its two ends</strong> — cup
+<code>X, Y, Y', X'</code>, cap <code>Y', X', X, Y</code>. The nested closure therefore links the
+X-loop with the Y-loop, and <code>β_{X,Y} ≫ β_{Y,X}</code> is exactly the crossing that
+unlinks them. The statement is false without it. This is the same asymmetry that
+made the earlier <code>ptrWith</code> factorisation false, and that retraction stands.</p>
+<h3>Verification (CI is <code>workflow_dispatch</code>-only; agent verification is the gate)</h3>
+<ul>
+<li><code>lean</code>-direct on <code>QOU/MathlibExt/TwistedQuantumDimension.lean</code>: <strong>exit 0</strong>, no warnings.</li>
+<li><code>#print axioms</code> on both new declarations: <code>[propext, Classical.choice, Quot.sound]</code> — <strong>no <code>sorryAx</code></strong>.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a>: clean; no §7c flags (file stays generic over <code>C</code>, no <code>ℝ</code>).</li>
+<li>Only consumer is the <code>QOU.lean</code> aggregator; nothing downstream to re-verify.</li>
+</ul>
+<h3>Standing caveat, re-confirmed</h3>
+<p>Across this bean my predictions about <strong>which rewrite would fire</strong> were wrong
+essentially every time; my <strong>measurements of what did fire</strong> all held. The final
+unlock came from a measurement (<code>pp.explicit</code> diff), not a plan. Print the goal
+after every simp-set change.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

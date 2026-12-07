@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-universes/tannaka-dual.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/odd-odd-nz-wire-2026-12-07",
+    "sha": "c3786651105498f0d6eb65a8f6212c6973e19aff",
+    "pr": "claude/odd-odd-nz-wire-2026-12-07",
+    "run": "47779120106"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-universes/tannaka-dual",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-universes/tannaka-dual",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-universes/tannaka-dual (folio/quantum-observable-universe/quantum-universes/tannaka-dual), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/tannaka-dual.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

@@ -1,0 +1,1616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic-number derivation: measured attack surface, and the two walls (qou-mgq3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mgq3",
+  "dcterms:title": "Magic-number derivation: measured attack surface, and the two walls",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-30T00:00:00Z",
+  "dcterms:modified": "2026-12-01T14:59:37Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mgq3--magic-number-derivation-attack-surface-measured.md"
+  },
+  "dcterms:description": "Follows `qou-pz4m` (delta2-Phi is a parity test). That bean closed a route;\nthis one maps what is left, measured rather than surveyed.\n\n## The problem decomposes, and the split is the whole game\n\nStandard Mayer-Jensen filling, recomputed here:\n\n| magic | closed by | 2j+1 |\n|---|---|---|\n| 2, 8, 20 | 1s1/2, 1p1/2, 1d3/2 | 2, 2, 4 |\n| 28, 50, 82 | 1f7/2, 1g9/2, 1h11/2 | 8, 10, **12** |\n| 126 | 3p1/2 | 2 |\n\n**{2, 8, 20} are pure 3D-harmonic-oscillator closures** — cumulative\n(N+1)(N+2) gives 2, 8, 20 and then 40, 70, 112. Many level schemes produce\nthem; they are cheap and NOT discriminating.\n\n**{28, 50, 82, 126} require spin-orbit inversion.** This is already a proved\nscope-(b) exclusion in the corpus and must not be re-attacked:\n`docs/audits/2026-07-06-q-deformed-ho-spin-orbit-magic-numbers-assessment.md`\n§2 — a *scalar* (q-)oscillator has state space L^2(R^3) with no C^2 factor, so\nno operator `s` exists in its algebra and an l.s term is identically absent\nfrom its spectrum. The q-deformation buys the orbit-orbit (l^2) term and the\n*cluster* ladder 2, 8, 20, 40, 58, 92; it cannot buy the nuclear one.\n\n**So the single question worth asking is: where do spin-1/2 and l.s come from\nin the braid substrate?** Everything else is either already available or\nalready excluded.\n\n## Wall 1 — the LP dual does not discriminate ANY nucleus at H_3\n\nMeasured on `computations/all-nuclides-sdp-admissibility.witness.json`\n(3558 nuclides, canonical t=TR_M, G=gram_matrix(), no fit):\n\n- `lp_active_count` takes **exactly one distinct value, 1**, over all 2221\n  nuclides with a solvable dual.\n- the active channel set is **the same singleton for every one of them**:\n  `{gamma}`.\n\nSo the H_3 operator selection is flat, not merely magic-blind: there is no\nshadow-price structure to change at a magic number, because there is no\nper-nucleus structure at all. The witness's own finding says it — *\"the\nH_3-local operator selection just scales with A ... per-nucleus binding\nrichness must live in the tower / Delta_lambda\"*. Any \"does the dual change at\nmagic Z\" probe run at H_3 will return a flat line and answer nothing.\n\n## Wall 2 — the two highest magic numbers are not reachable\n\nSame witness. f64 `build_atom_nf` overflows for **1337/3558 (37.6 %)**, and the\ncut is at **A >= 163**:\n\n    Z=  2   8/  8 isotopes have an LP dual\n    Z=  8  18/ 18\n    Z= 20  29/ 29\n    Z= 28  35/ 35\n    Z= 50  42/ 42\n    Z= 82   0/ 43     <-- none\n    Z=126   0/  0\n\n**Z = 50 is the last testable magic number on this path.** Z = 82 is entirely\nunreachable and Z = 126 has no rows at all. Reaching them needs the mpfr native\npath, which the witness flags as the required infra.\n\nThe LR route hits its own wall earlier — `active-set-lr-scaling-profile.witness.json`\ngives active tuples 35, 406, 3997, 32070, 229497 for A = 2..6, i.e. ~x7 per\nnucleon. A = 8 is ~1e7 and A = 40 (Ca-40) is not in the same universe. The\nmulti-LR enumeration caps around A = 6-8.\n\n## What the convolution is\n\n`prop:categorical-fourier-transform-exists`: F intertwines the **q-convolution**\nwith the pointwise product on irreducibles (Peter-Weyl over\nR_q = Z[q,q^-1]). `categorical-laplace-transform.md` pins it further — the\nconvolution is the **mate of the comultiplication Delta_q on H_q**, and that\nuniquely characterises L. `q-resolvent.md` works in \"the convolution algebra\nH_q\".\n\nSo the convolution is Delta_q-mate on the shuffle algebra, and on characters it\nis the tensor product, i.e. **LR fusion**. That is exactly the operation\n`conj:diagrammatic-double-magic-lr-fusion` conjectures is *rigid* (multiplicity\none, single self-conjugate nu) at doubly-magic (Z,N). **The convolution and the\nmagic-number conjecture are the same object**, which is the connection worth\nexploiting. Its knot-operator realisation (connected sum? satellite? cabling?)\nis NOT established in the corpus — I did not find a block identifying it, and\nthat is an open item rather than a measured absence.\n\n## Attack options, ranked\n\n1. **Spin-orbit from framing (best).** The ingredients exist and are\n   unconnected: `def:q-angular-momentum` = [j]_q[j+1]_q (the SU_q(2) Casimir,\n   `climax-volume-mass/q-angular-momentum.lean`), `def:strand-twist-datum` (the\n   per-strand integer ribbon twist T(t), `appendix-standard-model`), and the\n   writhe-derived isospin. A q-deformed l.s = (twist) . (q-angular-momentum)\n   coupling is the missing Mayer-Jensen ingredient. Formalize-first: state the\n   coupling, check it reproduces the 1f7/2 inversion at 28 BEFORE any sweep.\n   Caution: `strand-twist-datum.md` is explicit that T(t) is a **free label**,\n   not read off the ribbon structure, and does not yet descend under\n   stabilisation - so a coupling built on it inherits the label's freedom.\n   That is the thing to fix first, not to paper over.\n2. **Move the LP off H_3.** Wall 1 says the dual is flat at H_3. Re-pose the\n   operator selection at the level where the shell lives and re-ask whether the\n   active set opens up at magic Z. This is the direct form of \"does the shadow\n   price structure change\" and it has never been run anywhere but H_3.\n3. **A_5 branching.** `a5-so3-branching.witness.json` +\n   `a5-orbital-degeneracy-fracture` give SO(3) restricted to the icosahedral\n   A_5: dims 1,3,3',4,5, max 5. With spin doubling the largest irreducible\n   multiplet is 10, so **the 1h11/2 level (12) that closes 82 cannot be an\n   A_5 irreducible**. Not fatal (accidental multiplet coincidence is allowed)\n   but it is a sharp, cheap, checkable constraint that nobody has stated.\n4. **Deprecated-producer archaeology (cheap).** `shell_closure_compute.py` is\n   in `_deprecated/` yet is the only thing that reproduces the published table.\n   Either restore it with a witness or retire its numbers.\n\n## Explicitly NOT to re-attack\n\n- l.s from a scalar q-oscillator. Proved scope-(b), see above.\n- delta2-Phi at any q in (1, phi). 49-point sweep, `qou-pz4m`: Z=20 and Z=2 are\n  local maxima at no sampled q.\n\n## Full no-float64 sweep: the flat dual is real (2026-08-30)\n\n`all_nuclides_sdp_admissibility_mp.py 92 160` -> witness. **4932 rows, 0\noverflow, 0 build failures.** Z=82 is 161/161 and N=126 is 93/93, where the f64\nproducer had 0/43 and no rows at all.\n\nWall 1 SURVIVES the fix and is now measured corpus-wide rather than inferred\nfrom 62 % of the chart:\n\n    distinct lp_active_count      [1]\n    distinct active channel sets  [{gamma}]\n    double-magic nuclides         all 42, still 1\n    dual_discriminates_magic      false\n\nSo the flatness is a property of **H_3**, not of the chart's light end. There\nis one channel available, so there is nothing for magic structure to modulate.\nWall 2 is GONE — reachability is no longer the blocker; the algebra is.\n\nThis makes the \"more intertwining, like T_{3,5}\" route (option 2) the only\nsurviving LP-side attack, and it is now unblocked: every magic Z and N is\ncomputable, so an LP posed above H_3 can be tested against the whole ladder\nrather than against {2,8,20,28,50}.\n\n## Parity is the pairing term — sibling convergence (qou-edt7 / PR #6197)\n\nMy `qou-pz4m` note speculated that the period-2 structure in Phi \"may be the\npairing term, which IS nuclear physics — just not magic numbers.\" A sibling has\nnow derived that from the other side, and I verified it rather than taking the\ncomment at face value (AGENTS.md: a sibling's claim is not a primary source).\n\n`folio/quantum-observable-universe/lean/QOU/Mass/PairingParityForcesPositiveB3.lean`\non the PR #6197 head — 108 lines, **0 sorry, 0 axiom**, checked by fetching\nrefs/pull/6197/head, not from the comment. `b3Contrib f2 f3 := f3 - 3*f2` with\n`pairing_b3_eq : b3Contrib (-delta) 0 = 3*delta`, so pairing (f2 = -delta,\nf3 = 0) forces the connected three-body cumulant `b3 > 0`, sign derived with no\nfitted input.\n\n**Why this matters HERE, beyond the coincidence.** It converts my scope-(a)\nnegative into a positive identification. If parity is the pairing term, then\ndelta^2-Phi's even-Z positivity is plausibly *measuring the pairing term* —\nwhich is real nuclear physics and is why the signal looked meaningful — rather\nthan measuring shell closure. That explains the finding instead of merely\nrecording it, and it predicts the signal should track `delta` (the SEMF pairing\nscale), not the magic ladder. Testable: correlate `delta^2 Phi(Z)` against the\nSEMF pairing term across the chart.\n\nTheir stated caveat, carried honestly: the pairing scale is over-determined,\n`b3` magnitude vs the SEMF fit disagreeing by 25-40x. So the SIGN transfers and\nthe SCALE does not — which is the same shape as every other result on this arc.\n\n## 🛑 RETRACTION — the pairing identification above is REFUTED, and it was mine\n\nThe section immediately above claims delta^2-Phi's even-Z positivity is\n\"plausibly *measuring* the pairing term\". **That is wrong.** I published it in a\nPR comment before testing it. Tested now:\n[`delta2phi_semf_pairing_probe.py`](../computations/probes/delta2phi_semf_pairing_probe.py)\n-> `delta2phi-semf-pairing.witness.json`, 3/3.\n\n**1. The sign agreement is structurally FORCED, so it is not evidence.** The\nproducer evaluates the **N = Z line**, so `A = 2Z` and the pairing class is\nfixed by Z parity alone: Z even -> N even -> even-even -> SEMF `+delta`; Z odd\n-> odd-odd -> `-delta`. **Any** quantity that alternates with Z parity\nreproduces the SEMF pairing sign here. delta^2-Phi alternates (0 exceptions,\nZ = 3..31), so of course it matches — that is a restatement of \"delta^2-Phi\nalternates\", which `qou-pz4m` already established. It carries no new content,\nand I presented it as if it did.\n\n**2. The magnitude is refuted by SHAPE, not merely scale.** Decomposing\n`Phi(Z) = s(Z) + (-1)^Z e(Z)` and separating by averaging / half-differencing\nadjacent Z (the smooth part is only **3.4 %** of the alternating one, so e(Z)\nextracts cleanly):\n\n| quantity | SEMF requires | measured |\n|---|---|---|\n| `e(Z)·sqrt(Z)` | constant | **11.04x spread** (3.38 -> 37.34) |\n| `e(Z)` | monotone decreasing in A | **non-monotone**, peaks at **Z = 12** |\n\n`e(Z)` rises 8.67 -> 9.65 through Z = 12-15 and only then falls to 0.617 by\nZ = 30. SEMF pairing `delta = a_P/A^(1/2)` decreases monotonically throughout.\nWrong shape, so no choice of `a_P` rescues it.\n\n**What this does NOT touch.** PR #6197's `PairingParityForcesPositiveB3.lean`\nis unaffected — verified sorry-free, and it is about the connected three-body\ncumulant `b_3`, a different object. The parity finding in `qou-pz4m` is\nunaffected. Only my inference *between* them is retracted.\n\n**Contamination.** The claim reached three places, all now corrected: this bean,\nthe reply on PR #6201 (correction comment posted), and the PR body's beans\nsection. Scope **(a)**: a negative about the SEMF-pairing identification of this\nstatistic, not a claim that no pairing mechanism exists anywhere in the tower.\n\n**The lesson, since it is the second time on this arc.** \"Sign matches\" was\nworth nothing here because the sign was *determined by the sampling line*, not\nby the physics. Before treating a sign agreement as evidence, check whether the\nsampling forces it. `qou-o16k` is the same shape one block over: the kappa fit\nlived entirely where two conventions coincide, so it could not distinguish them.\n\n## The one SDP above H_3 already exists — and it cannot see magic numbers\n\nChasing option 2 (\"re-pose the LP above H_3\") turned up that it partly exists,\nand that it fails for a reason worth recording.\n\n**`gram.py` is hardwired to H_3.** `gram_matrix()`, `gram_matrix_mp()`,\n`gram_matrix_mp_strings()` take **no `n` parameter**; the LP channel space is\nthe 6-element NF basis `['γ','σ₀','σ₁','L₊','L₋','e⁻']` = dim H_3(q) = 3!. So a\ngeneral-n Gram does not exist and is not a matter of passing `n=4`.\n\n**But `pyhecke.sdp.solve_shell_magic_sdp` DOES pose an SDP above H_3** — at\n`H_{3·A_magic}`, i.e. H_24 for the 8-shell. It forms `[[1,y],[y,1]]` with\n`y = shell_shadow_price(a_magic)[\"shadow_price_abs\"]` and declares feasibility\niff `|y| ≤ 1`, its docstring saying magic numbers satisfy it \"by construction\".\n\n**Measured, it cannot discriminate — two defects**\n([`shell_shadow_price_magic_contrast_probe.py`](../computations/probes/shell_shadow_price_magic_contrast_probe.py), 3/3):\n\n1. **The wrapper refuses non-magic input** (`a_magic in MAGIC_NUMBERS` or\n   infeasible), so no contrast can be produced through it. The underlying\n   `sigma_shell_characterization.shell_shadow_price` has **no such guard**, so\n   the contrast was always computable and had simply never been run.\n2. **The quantity has no feature at magic A.** Over A = 2..30 at the default\n   partition `(3A−1, 1)`, `shadow_price_abs` is **smooth and monotone\n   decreasing**, ~6 orders per unit A, from `5.3e-3` at A=2 to `2.6e-237` at\n   A=30. **Zero local extrema anywhere.** Magic and non-magic interleave on one\n   curve.\n\n   And the feasibility test is vacuous: `|y| ≤ 1` holds for **29/29** — 4/4\n   magic and 25/25 non-magic — by up to **237 orders** of margin. The\n   docstring's \"by construction\" is literally true, which is exactly why\n   passing it carries no shell-closure content. It cannot fail for any A.\n\nScope **(a)**: the default standard-rep partition only. Other partitions of 3A\nare untested and are the live remainder of option 2.\n\n**Third instance of one pattern today, and that is the transferable finding.**\nThe corpus keeps producing magic-number \"signals\" whose apparatus is\nconstitutionally unable to see a non-magic counterexample:\n\n| # | site | mechanism |\n|---|---|---|\n| 1 | `conj:magic-numbers-from-q` table | tabulates only magic Z |\n| 2 | `magic_vs_nonmagic_report.json` `magic_ladder_member` | hardcoded copy of `MAGIC_LADDER` |\n| 3 | `solve_shell_magic_sdp` | rejects non-magic `a_magic` at the door |\n\nIn all three the magic set is an **input** presented as an output. Any future\nmagic-number claim should be required to state, up front, what its\nnon-magic control is and what result would have falsified it.\n\n### Exhaustive partition sweep closes the remaining caveat\n\nThe scope-(a) caveat above (\"other partitions of 3A are untested\") is now\ntested. All **11,660** partitions of 3A for A = 2..10:\n\n| A | k=3A | partitions | max\\|y\\| | n with \\|y\\|>1 |\n|---|---|---|---|---|\n| 2 | 6 | 11 | 0.0212226 | **0** |\n| 4 | 12 | 77 | 2.46806e-5 | **0** |\n| 8 | 24 | 1575 | 3.29685e-11 | **0** |\n| 10 | 30 | 5604 | 2.28167e-13 | **0** |\n\n`max|y|` over the entire partition space is monotone decreasing in A, ranking\nexactly `[2,3,4,5,6,7,8,9,10]` — pure A order, no magic feature. And **not one\npartition of the 11,660 violates `|y| ≤ 1`**.\n\nSo the vacuity is a property of **the criterion**, not of the partition choice:\nthe level-4 PSD condition cannot fail anywhere in the partition space. Option 2\n(\"re-pose the LP above H_3\") is closed in the form the corpus already\nimplements it.\n\n**Honest limit.** Exhaustive only to A = 10 — `p(60) = 966,467` and `p(84)` is\n~1e9 — so the exhaustive claim covers magic **{2, 8}**. Magic 20 and 28 are\ncovered by the default-partition sweep to A = 30; 50, 82, 126 by neither.\n`min|y|` is exactly 0.0 at some partitions for A = 3,4,5,10, so its cross-A\nranking is degenerate and carries no signal either way — do not read it as one.\n\n\n---\n\n## Round 48 Execution Update (2026-11-16, PR #8181)\n\n- **PR:** https://github.com/litlfred/qou/pull/8181 (`e3a0c2e1773d8a4bc1635ead95154cb8d9babb4d`)\n- **Lean 4 Formalisation (`0` `sorry`, `0` `axiom`, wired into `QOU.lean`):**\n  - `folio/quantum-observable-universe/lean/QOU/MassTheory/FramingSpinOrbitMagicLadder.lean`\n    - Formalises both magic-number walls:\n      1. The oscillator-vs-intruder bifurcation (`hoCumulative_first_seven` `[2, 8, 20, 40, 70, 112, 168]` vs `soIntruderCumulative_magic_upper` `[28, 50, 82, 126]` and `mayer_jensen_intruder_splits`).\n      2. The `A₅` icosahedral branching obstruction (`a5IrrepDims_burnside`, `a5_spin_doubled_max_lt_h11_half`, `a5_l5_branching_dimension_split`): every spin-doubled `A₅ × SU(2)` irreducible multiplet has dimension `2d ≤ 10 < 12` (`1h_{11/2}` closing `82`) and `< 14` (`1i_{13/2}` closing `126`), and under `SO(3) ↓ A₅` the `ℓ = 5` (`dim 11`) orbital representation splits into `3 + 3 + 5 = 11`.\n- **Probe & 50-dps Witness:**\n  - `computations/probes/spin_orbit_magic_rstar_mirror_probe.py`\n  - `computations/probes/spin-orbit-magic-rstar-mirror-probe.witness.json`\n- **Status:** Kept at `in-progress` pending owner review and PR merge.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8181, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)\n- **Holder:** ws7-braid-readout (`e98f8bcc`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout`\n- **Branch:** `claude/drain-frso-mgq3-ribbon-spin-orbit-window-20261128`\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\nClosed post-merge: landed on origin/main in PR #10251 (6b8f974b362)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-mgq3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-mgq3</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>Magic-number derivation: measured attack surface, and the two walls</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-30T00:00:00Z">2026-08-30 00:00 UTC</time></span>
+      <span>Updated <time datetime="2026-12-01T14:59:37Z">2026-12-01 14:59 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mgq3--magic-number-derivation-attack-surface-measured.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-mgq3--magic-number-derivation-attack-surface-measured.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-mgq3</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-30T00:00:00Z">2026-08-30 00:00 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-01T14:59:37Z">2026-12-01 14:59 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Follows <a href="../qou-pz4m/"><code>qou-pz4m</code></a> (delta2-Phi is a parity test). That bean closed a route;
+this one maps what is left, measured rather than surveyed.</p>
+<h2>The problem decomposes, and the split is the whole game</h2>
+<p>Standard Mayer-Jensen filling, recomputed here:</p>
+<table>
+<thead>
+<tr>
+<th>magic</th>
+<th>closed by</th>
+<th>2j+1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2, 8, 20</td>
+<td>1s1/2, 1p1/2, 1d3/2</td>
+<td>2, 2, 4</td>
+</tr>
+<tr>
+<td>28, 50, 82</td>
+<td>1f7/2, 1g9/2, 1h11/2</td>
+<td>8, 10, <strong>12</strong></td>
+</tr>
+<tr>
+<td>126</td>
+<td>3p1/2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>{2, 8, 20} are pure 3D-harmonic-oscillator closures</strong> — cumulative
+(N+1)(N+2) gives 2, 8, 20 and then 40, 70, 112. Many level schemes produce
+them; they are cheap and NOT discriminating.</p>
+<p><strong>{28, 50, 82, 126} require spin-orbit inversion.</strong> This is already a proved
+scope-(b) exclusion in the corpus and must not be re-attacked:
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-06-q-deformed-ho-spin-orbit-magic-numbers-assessment.md"><code>docs/audits/2026-07-06-q-deformed-ho-spin-orbit-magic-numbers-assessment.md</code></a>
+§2 — a <em>scalar</em> (q-)oscillator has state space L^2(R^3) with no C^2 factor, so
+no operator <code>s</code> exists in its algebra and an l.s term is identically absent
+from its spectrum. The q-deformation buys the orbit-orbit (l^2) term and the
+<em>cluster</em> ladder 2, 8, 20, 40, 58, 92; it cannot buy the nuclear one.</p>
+<p><strong>So the single question worth asking is: where do spin-1/2 and l.s come from
+in the braid substrate?</strong> Everything else is either already available or
+already excluded.</p>
+<h2>Wall 1 — the LP dual does not discriminate ANY nucleus at H_3</h2>
+<p>Measured on <a href="https://github.com/litlfred/qou/blob/HEAD/computations/all-nuclides-sdp-admissibility.witness.json"><code>computations/all-nuclides-sdp-admissibility.witness.json</code></a>
+(3558 nuclides, canonical t=TR_M, G=gram_matrix(), no fit):</p>
+<ul>
+<li><code>lp_active_count</code> takes <strong>exactly one distinct value, 1</strong>, over all 2221
+nuclides with a solvable dual.</li>
+<li>the active channel set is <strong>the same singleton for every one of them</strong>:
+<code>{gamma}</code>.</li>
+</ul>
+<p>So the H_3 operator selection is flat, not merely magic-blind: there is no
+shadow-price structure to change at a magic number, because there is no
+per-nucleus structure at all. The witness's own finding says it — <em>"the
+H_3-local operator selection just scales with A ... per-nucleus binding
+richness must live in the tower / Delta_lambda"</em>. Any "does the dual change at
+magic Z" probe run at H_3 will return a flat line and answer nothing.</p>
+<h2>Wall 2 — the two highest magic numbers are not reachable</h2>
+<p>Same witness. f64 <code>build_atom_nf</code> overflows for <strong>1337/3558 (37.6 %)</strong>, and the
+cut is at <strong>A >= 163</strong>:</p>
+<pre><code>Z=  2   8/  8 isotopes have an LP dual
+Z=  8  18/ 18
+Z= 20  29/ 29
+Z= 28  35/ 35
+Z= 50  42/ 42
+Z= 82   0/ 43     &#x3C;-- none
+Z=126   0/  0
+</code></pre>
+<p><strong>Z = 50 is the last testable magic number on this path.</strong> Z = 82 is entirely
+unreachable and Z = 126 has no rows at all. Reaching them needs the mpfr native
+path, which the witness flags as the required infra.</p>
+<p>The LR route hits its own wall earlier — <code>active-set-lr-scaling-profile.witness.json</code>
+gives active tuples 35, 406, 3997, 32070, 229497 for A = 2..6, i.e. ~x7 per
+nucleon. A = 8 is ~1e7 and A = 40 (Ca-40) is not in the same universe. The
+multi-LR enumeration caps around A = 6-8.</p>
+<h2>What the convolution is</h2>
+<p><code>prop:categorical-fourier-transform-exists</code>: F intertwines the <strong>q-convolution</strong>
+with the pointwise product on irreducibles (Peter-Weyl over
+R_q = Z[q,q^-1]). <code>categorical-laplace-transform.md</code> pins it further — the
+convolution is the <strong>mate of the comultiplication Delta_q on H_q</strong>, and that
+uniquely characterises L. <code>q-resolvent.md</code> works in "the convolution algebra
+H_q".</p>
+<p>So the convolution is Delta_q-mate on the shuffle algebra, and on characters it
+is the tensor product, i.e. <strong>LR fusion</strong>. That is exactly the operation
+<code>conj:diagrammatic-double-magic-lr-fusion</code> conjectures is <em>rigid</em> (multiplicity
+one, single self-conjugate nu) at doubly-magic (Z,N). <strong>The convolution and the
+magic-number conjecture are the same object</strong>, which is the connection worth
+exploiting. Its knot-operator realisation (connected sum? satellite? cabling?)
+is NOT established in the corpus — I did not find a block identifying it, and
+that is an open item rather than a measured absence.</p>
+<h2>Attack options, ranked</h2>
+<ol>
+<li><strong>Spin-orbit from framing (best).</strong> The ingredients exist and are
+unconnected: <code>def:q-angular-momentum</code> = [j]_q[j+1]_q (the SU_q(2) Casimir,
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/climax-volume-mass/q-angular-momentum.lean"><code>climax-volume-mass/q-angular-momentum.lean</code></a>), <code>def:strand-twist-datum</code> (the
+per-strand integer ribbon twist T(t), <code>appendix-standard-model</code>), and the
+writhe-derived isospin. A q-deformed l.s = (twist) . (q-angular-momentum)
+coupling is the missing Mayer-Jensen ingredient. Formalize-first: state the
+coupling, check it reproduces the 1f7/2 inversion at 28 BEFORE any sweep.
+Caution: <code>strand-twist-datum.md</code> is explicit that T(t) is a <strong>free label</strong>,
+not read off the ribbon structure, and does not yet descend under
+stabilisation - so a coupling built on it inherits the label's freedom.
+That is the thing to fix first, not to paper over.</li>
+<li><strong>Move the LP off H_3.</strong> Wall 1 says the dual is flat at H_3. Re-pose the
+operator selection at the level where the shell lives and re-ask whether the
+active set opens up at magic Z. This is the direct form of "does the shadow
+price structure change" and it has never been run anywhere but H_3.</li>
+<li><strong>A_5 branching.</strong> <code>a5-so3-branching.witness.json</code> +
+<code>a5-orbital-degeneracy-fracture</code> give SO(3) restricted to the icosahedral
+A_5: dims 1,3,3',4,5, max 5. With spin doubling the largest irreducible
+multiplet is 10, so <strong>the 1h11/2 level (12) that <a href="https://github.com/litlfred/qou/issues/82">closes 82</a> cannot be an
+A_5 irreducible</strong>. Not fatal (accidental multiplet coincidence is allowed)
+but it is a sharp, cheap, checkable constraint that nobody has stated.</li>
+<li><strong>Deprecated-producer archaeology (cheap).</strong> <code>shell_closure_compute.py</code> is
+in <code>_deprecated/</code> yet is the only thing that reproduces the published table.
+Either restore it with a witness or retire its numbers.</li>
+</ol>
+<h2>Explicitly NOT to re-attack</h2>
+<ul>
+<li>l.s from a scalar q-oscillator. Proved scope-(b), see above.</li>
+<li>delta2-Phi at any q in (1, phi). 49-point sweep, <a href="../qou-pz4m/"><code>qou-pz4m</code></a>: Z=20 and Z=2 are
+local maxima at no sampled q.</li>
+</ul>
+<h2>Full no-float64 sweep: the flat dual is real (2026-08-30)</h2>
+<p><code>all_nuclides_sdp_admissibility_mp.py 92 160</code> -> witness. <strong>4932 rows, 0
+overflow, 0 build failures.</strong> Z=82 is 161/161 and N=126 is 93/93, where the f64
+producer had 0/43 and no rows at all.</p>
+<p>Wall 1 SURVIVES the fix and is now measured corpus-wide rather than inferred
+from 62 % of the chart:</p>
+<pre><code>distinct lp_active_count      [1]
+distinct active channel sets  [{gamma}]
+double-magic nuclides         all 42, still 1
+dual_discriminates_magic      false
+</code></pre>
+<p>So the flatness is a property of <strong>H_3</strong>, not of the chart's light end. There
+is one channel available, so there is nothing for magic structure to modulate.
+Wall 2 is GONE — reachability is no longer the blocker; the algebra is.</p>
+<p>This makes the "more intertwining, like T_{3,5}" route (option 2) the only
+surviving LP-side attack, and it is now unblocked: every magic Z and N is
+computable, so an LP posed above H_3 can be tested against the whole ladder
+rather than against {2,8,20,28,50}.</p>
+<h2>Parity is the pairing term — sibling convergence (<a href="../qou-edt7/">qou-edt7</a> / <a href="https://github.com/litlfred/qou/pull/6197">PR #6197</a>)</h2>
+<p>My <a href="../qou-pz4m/"><code>qou-pz4m</code></a> note speculated that the period-2 structure in Phi "may be the
+pairing term, which IS nuclear physics — just not magic numbers." A sibling has
+now derived that from the other side, and I verified it rather than taking the
+comment at face value (AGENTS.md: a sibling's claim is not a primary source).</p>
+<p><code>folio/quantum-observable-universe/lean/QOU/Mass/PairingParityForcesPositiveB3.lean</code>
+on the <a href="https://github.com/litlfred/qou/pull/6197">PR #6197</a> head — 108 lines, <strong>0 sorry, 0 axiom</strong>, checked by fetching
+refs/pull/6197/head, not from the comment. <code>b3Contrib f2 f3 := f3 - 3*f2</code> with
+<code>pairing_b3_eq : b3Contrib (-delta) 0 = 3*delta</code>, so pairing (f2 = -delta,
+f3 = 0) forces the connected three-body cumulant <code>b3 > 0</code>, sign derived with no
+fitted input.</p>
+<p><strong>Why this matters HERE, beyond the coincidence.</strong> It converts my scope-(a)
+negative into a positive identification. If parity is the pairing term, then
+delta^2-Phi's even-Z positivity is plausibly <em>measuring the pairing term</em> —
+which is real nuclear physics and is why the signal looked meaningful — rather
+than measuring shell closure. That explains the finding instead of merely
+recording it, and it predicts the signal should track <code>delta</code> (the SEMF pairing
+scale), not the magic ladder. Testable: correlate <code>delta^2 Phi(Z)</code> against the
+SEMF pairing term across the chart.</p>
+<p>Their stated caveat, carried honestly: the pairing scale is over-determined,
+<code>b3</code> magnitude vs the SEMF fit disagreeing by 25-40x. So the SIGN transfers and
+the SCALE does not — which is the same shape as every other result on this arc.</p>
+<h2>🛑 RETRACTION — the pairing identification above is REFUTED, and it was mine</h2>
+<p>The section immediately above claims delta^2-Phi's even-Z positivity is
+"plausibly <em>measuring</em> the pairing term". <strong>That is wrong.</strong> I published it in a
+PR comment before testing it. Tested now:
+<a href="../computations/probes/delta2phi_semf_pairing_probe.py"><code>delta2phi_semf_pairing_probe.py</code></a>
+-> <code>delta2phi-semf-pairing.witness.json</code>, 3/3.</p>
+<p><strong>1. The sign agreement is structurally FORCED, so it is not evidence.</strong> The
+producer evaluates the <strong>N = Z line</strong>, so <code>A = 2Z</code> and the pairing class is
+fixed by Z parity alone: Z even -> N even -> even-even -> SEMF <code>+delta</code>; Z odd
+-> odd-odd -> <code>-delta</code>. <strong>Any</strong> quantity that alternates with Z parity
+reproduces the SEMF pairing sign here. delta^2-Phi alternates (0 exceptions,
+Z = 3..31), so of course it matches — that is a restatement of "delta^2-Phi
+alternates", which <a href="../qou-pz4m/"><code>qou-pz4m</code></a> already established. It carries no new content,
+and I presented it as if it did.</p>
+<p><strong>2. The magnitude is refuted by SHAPE, not merely scale.</strong> Decomposing
+<code>Phi(Z) = s(Z) + (-1)^Z e(Z)</code> and separating by averaging / half-differencing
+adjacent Z (the smooth part is only <strong>3.4 %</strong> of the alternating one, so e(Z)
+extracts cleanly):</p>
+<table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>SEMF requires</th>
+<th>measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>e(Z)·sqrt(Z)</code></td>
+<td>constant</td>
+<td><strong>11.04x spread</strong> (3.38 -> 37.34)</td>
+</tr>
+<tr>
+<td><code>e(Z)</code></td>
+<td>monotone decreasing in A</td>
+<td><strong>non-monotone</strong>, peaks at <strong>Z = 12</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>e(Z)</code> rises 8.67 -> 9.65 through Z = 12-15 and only then falls to 0.617 by
+Z = 30. SEMF pairing <code>delta = a_P/A^(1/2)</code> decreases monotonically throughout.
+Wrong shape, so no choice of <code>a_P</code> rescues it.</p>
+<p><strong>What this does NOT touch.</strong> <a href="https://github.com/litlfred/qou/pull/6197">PR #6197</a>'s <code>PairingParityForcesPositiveB3.lean</code>
+is unaffected — verified sorry-free, and it is about the connected three-body
+cumulant <code>b_3</code>, a different object. The parity finding in <a href="../qou-pz4m/"><code>qou-pz4m</code></a> is
+unaffected. Only my inference <em>between</em> them is retracted.</p>
+<p><strong>Contamination.</strong> The claim reached three places, all now corrected: this bean,
+the reply on <a href="https://github.com/litlfred/qou/pull/6201">PR #6201</a> (correction comment posted), and the PR body's beans
+section. Scope <strong>(a)</strong>: a negative about the SEMF-pairing identification of this
+statistic, not a claim that no pairing mechanism exists anywhere in the tower.</p>
+<p><strong>The lesson, since it is the second time on this arc.</strong> "Sign matches" was
+worth nothing here because the sign was <em>determined by the sampling line</em>, not
+by the physics. Before treating a sign agreement as evidence, check whether the
+sampling forces it. <a href="../qou-o16k/"><code>qou-o16k</code></a> is the same shape one block over: the kappa fit
+lived entirely where two conventions coincide, so it could not distinguish them.</p>
+<h2>The one SDP above H_3 already exists — and it cannot see magic numbers</h2>
+<p>Chasing option 2 ("re-pose the LP above H_3") turned up that it partly exists,
+and that it fails for a reason worth recording.</p>
+<p><strong><code>gram.py</code> is hardwired to H_3.</strong> <code>gram_matrix()</code>, <code>gram_matrix_mp()</code>,
+<code>gram_matrix_mp_strings()</code> take <strong>no <code>n</code> parameter</strong>; the LP channel space is
+the 6-element NF basis <code>['γ','σ₀','σ₁','L₊','L₋','e⁻']</code> = dim H_3(q) = 3!. So a
+general-n Gram does not exist and is not a matter of passing <code>n=4</code>.</p>
+<p><strong>But <code>pyhecke.sdp.solve_shell_magic_sdp</code> DOES pose an SDP above H_3</strong> — at
+<code>H_{3·A_magic}</code>, i.e. H_24 for the 8-shell. It forms <code>[[1,y],[y,1]]</code> with
+<code>y = shell_shadow_price(a_magic)["shadow_price_abs"]</code> and declares feasibility
+iff <code>|y| ≤ 1</code>, its docstring saying magic numbers satisfy it "by construction".</p>
+<p><strong>Measured, it cannot discriminate — two defects</strong>
+(<a href="../computations/probes/shell_shadow_price_magic_contrast_probe.py"><code>shell_shadow_price_magic_contrast_probe.py</code></a>, 3/3):</p>
+<ol>
+<li>
+<p><strong>The wrapper refuses non-magic input</strong> (<code>a_magic in MAGIC_NUMBERS</code> or
+infeasible), so no contrast can be produced through it. The underlying
+<code>sigma_shell_characterization.shell_shadow_price</code> has <strong>no such guard</strong>, so
+the contrast was always computable and had simply never been run.</p>
+</li>
+<li>
+<p><strong>The quantity has no feature at magic A.</strong> Over A = 2..30 at the default
+partition <code>(3A−1, 1)</code>, <code>shadow_price_abs</code> is <strong>smooth and monotone
+decreasing</strong>, ~6 orders per unit A, from <code>5.3e-3</code> at A=2 to <code>2.6e-237</code> at
+A=30. <strong>Zero local extrema anywhere.</strong> Magic and non-magic interleave on one
+curve.</p>
+<p>And the feasibility test is vacuous: <code>|y| ≤ 1</code> holds for <strong>29/29</strong> — 4/4
+magic and 25/25 non-magic — by up to <strong>237 orders</strong> of margin. The
+docstring's "by construction" is literally true, which is exactly why
+passing it carries no shell-closure content. It cannot fail for any A.</p>
+</li>
+</ol>
+<p>Scope <strong>(a)</strong>: the default standard-rep partition only. Other partitions of 3A
+are untested and are the live remainder of option 2.</p>
+<p><strong>Third instance of one pattern today, and that is the transferable finding.</strong>
+The corpus keeps producing magic-number "signals" whose apparatus is
+constitutionally unable to see a non-magic counterexample:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>site</th>
+<th>mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>conj:magic-numbers-from-q</code> table</td>
+<td>tabulates only magic Z</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>magic_vs_nonmagic_report.json</code> <code>magic_ladder_member</code></td>
+<td>hardcoded copy of <code>MAGIC_LADDER</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>solve_shell_magic_sdp</code></td>
+<td>rejects non-magic <code>a_magic</code> at the door</td>
+</tr>
+</tbody>
+</table>
+<p>In all three the magic set is an <strong>input</strong> presented as an output. Any future
+magic-number claim should be required to state, up front, what its
+non-magic control is and what result would have falsified it.</p>
+<h3>Exhaustive partition sweep closes the remaining caveat</h3>
+<p>The scope-(a) caveat above ("other partitions of 3A are untested") is now
+tested. All <strong>11,660</strong> partitions of 3A for A = 2..10:</p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>k=3A</th>
+<th>partitions</th>
+<th>max|y|</th>
+<th>n with |y|>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>6</td>
+<td>11</td>
+<td>0.0212226</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>12</td>
+<td>77</td>
+<td>2.46806e-5</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td>24</td>
+<td>1575</td>
+<td>3.29685e-11</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td>30</td>
+<td>5604</td>
+<td>2.28167e-13</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>max|y|</code> over the entire partition space is monotone decreasing in A, ranking
+exactly <code>[2,3,4,5,6,7,8,9,10]</code> — pure A order, no magic feature. And <strong>not one
+partition of the 11,660 violates <code>|y| ≤ 1</code></strong>.</p>
+<p>So the vacuity is a property of <strong>the criterion</strong>, not of the partition choice:
+the level-4 PSD condition cannot fail anywhere in the partition space. Option 2
+("re-pose the LP above H_3") is closed in the form the corpus already
+implements it.</p>
+<p><strong>Honest limit.</strong> Exhaustive only to A = 10 — <code>p(60) = 966,467</code> and <code>p(84)</code> is
+~1e9 — so the exhaustive claim covers magic <strong>{2, 8}</strong>. Magic 20 and 28 are
+covered by the default-partition sweep to A = 30; 50, 82, 126 by neither.
+<code>min|y|</code> is exactly 0.0 at some partitions for A = 3,4,5,10, so its cross-A
+ranking is degenerate and carries no signal either way — do not read it as one.</p>
+<hr>
+<h2>Round 48 Execution Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8181">PR #8181</a>)</h2>
+<ul>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8181">https://github.com/litlfred/qou/pull/8181</a> (<a href="https://github.com/litlfred/qou/commit/e3a0c2e1773d8a4bc1635ead95154cb8d9babb4d"><code>e3a0c2e1773d8a4bc1635ead95154cb8d9babb4d</code></a>)</li>
+<li><strong>Lean 4 Formalisation (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, wired into <code>QOU.lean</code>):</strong>
+<ul>
+<li><code>folio/quantum-observable-universe/lean/QOU/MassTheory/FramingSpinOrbitMagicLadder.lean</code>
+<ul>
+<li>Formalises both magic-number walls:
+<ol>
+<li>The oscillator-vs-intruder bifurcation (<code>hoCumulative_first_seven</code> <code>[2, 8, 20, 40, 70, 112, 168]</code> vs <code>soIntruderCumulative_magic_upper</code> <code>[28, 50, 82, 126]</code> and <code>mayer_jensen_intruder_splits</code>).</li>
+<li>The <code>A₅</code> icosahedral branching obstruction (<code>a5IrrepDims_burnside</code>, <code>a5_spin_doubled_max_lt_h11_half</code>, <code>a5_l5_branching_dimension_split</code>): every spin-doubled <code>A₅ × SU(2)</code> irreducible multiplet has dimension <code>2d ≤ 10 &#x3C; 12</code> (<code>1h_{11/2}</code> closing <code>82</code>) and <code>&#x3C; 14</code> (<code>1i_{13/2}</code> closing <code>126</code>), and under <code>SO(3) ↓ A₅</code> the <code>ℓ = 5</code> (<code>dim 11</code>) orbital representation splits into <code>3 + 3 + 5 = 11</code>.</li>
+</ol>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Probe &#x26; 50-dps Witness:</strong>
+<ul>
+<li><code>computations/probes/spin_orbit_magic_rstar_mirror_probe.py</code></li>
+<li><code>computations/probes/spin-orbit-magic-rstar-mirror-probe.witness.json</code></li>
+</ul>
+</li>
+<li><strong>Status:</strong> Kept at <code>in-progress</code> pending owner review and PR merge.</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8181">#8181</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>Active Lease (<a href="../qou-s028/"><code>qou-s028</code></a> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
+<ul>
+<li><strong>Holder:</strong> ws7-braid-readout (<a href="https://github.com/litlfred/qou/commit/e98f8bcc"><code>e98f8bcc</code></a>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws7-braid-readout</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-frso-mgq3-ribbon-spin-orbit-window-20261128</code></li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/10251">PR #10251</a> (6b8f974b362).</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1dub",
+  "dcterms:title": "Brick 3 B3.2-B3.5: h(u)=−log(1−xu)/u monotone on [0,1] (positive-coeff power series / convex-slope) → left-Riemann error ≤ (1−q)(−log(1−x)−x) + tail qⁿ/(1−x) → ArchimedeanLimit x instance. Multi-session convergence proof; B3.1 (target integral) landed on PR #4106.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-19T17:29:38Z",
+  "dcterms:modified": "2026-07-19T17:29:38Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1dub--brick-3-b32-b35-hulog1xuu-monotone-on-01-positive.md"
+  },
+  "dcterms:description": ""
+}

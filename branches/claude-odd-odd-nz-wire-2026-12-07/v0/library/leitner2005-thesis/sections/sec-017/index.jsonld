@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/leitner2005-thesis/sections/sec-017",
+  "@type": [
+    "doco:Section"
+  ],
+  "title": "Morphisms",
+  "pageStart": 62,
+  "pageEnd": 67,
+  "contains": [
+    "library/leitner2005-thesis/blocks/prose-sec-017"
+  ],
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/leitner2005-thesis",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/leitner2005-thesis",
+  "provenance": "ingested"
+}

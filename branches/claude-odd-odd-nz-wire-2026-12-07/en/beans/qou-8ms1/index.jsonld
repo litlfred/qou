@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8ms1",
+  "dcterms:title": "LEAD: m_e*Vol(6_2) gives 2H binding to 1.09% vs production B_sym's 27.34% - knot-ID route, gated on open conj:canonical-knot-id-sdp",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T19:18:14Z",
+  "dcterms:modified": "2026-11-29T10:24:11Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8ms1--lead-m-evol6-2-gives-2h-binding-to-109-vs-producti.md"
+  },
+  "dcterms:description": "## REFUTED AS A LEAD 2026-08-25 — it is an admitted fit. Do not quote +1.09%.\n\nProduction source says it outright (mass_table_ppb.py L11-22, verified by reading):\n'The atom->knot assignments for D, T, 3He were obtained by census search in\njsj_verification.py -- that IS a form of AME-driven fitting (we picked the knot whose\nvolume is closest to B_AME/rho).' The selection criterion IS proximity to the\nexperimental binding energy. The corpus was honest throughout; I did not read far\nenough before calling it a lead.\n\nAlso: the SDP is a FEASIBILITY check on a presupposed element, not a selection - so\nuniqueness cannot be a property of it. The closure-identifies-as-6_2 check is CIRCULAR\n(the registry words ARE snappy's stored braid words for those knots, verified). Census\ndegeneracy: 796 manifolds closer than 6_2 for 2H, 1101 for 3H, 26671 for 3He. Two of\nthree assignments FAIL their own criterion (10_9 beats 8_11; 8^2_4 beats L6a4).\n\nScope-(b): 6_2 CANNOT be the closure of the canonical deuteron word. Component count =\ncycle count of the permutation, and sigma/sigma^-1 project to the same transposition, so\nevery branch has 3 components (verified 32/32). 6_2 is a knot.\n\nThe one thing worth doing: derive a braid-index/crossing-number bound for K(2H) from the\nsubstrate with NO reference to B_AME, then ask if the match is unique in that class.\n0 better matches inside the tabulated census, 796 without it - all the discriminating\npower is in the restriction, and nothing derives it. Registry asserts n_braid: 3, n_0: 6;\nCHECK whether that is derived or handed over. See docs/audits/2026-08-25-knot-id-is-an-admitted-fit.md\n\n## ANSWERED 2026-08-31 — the derived restriction exists, and the class is empty (bean `t7qv`, Gap #2)\n\nThis bean's \"one thing worth doing\" was: *derive a braid-index/crossing-number\nbound for `K(²H)` from the substrate with NO reference to `B_AME`, then ask if\nthe match is unique in that class.*\n\nDone, with a different invariant than either suggested — the closure's\n**component count**, which the substrate fixes outright. `σ_g` and `σ_g⁻¹` are\nthe same transposition, so the permutation, and hence the cycle count, is\nbranch- and convention-independent. Measured exact:\n\n    c_free = 2A                                  23/23\n    c_atom = 2A − #(odd-multiplicity bonds)     414/414   ⇒ A+1 at unit mult.\n\nCorroborates `QOU.MassTheory.ClassicalTraceFloor` (`qou-zrx2`) by an independent\nroute. **Answer to the question posed: the match is not unique in that class —\nthe class is EMPTY.** 0 of 799 census manifolds at ²H and 0 of 1,102 at ³H have\nboth the derived arity and a volume matching as well as the named knot; 29 of\n26,843 at ³He. The named knot is not in its own class either.\n\nExtends this bean's scope-(b) result from `A = 2` to `A = 3`: `8_11` is a knot\nwhere 4 components are required, `L6a4` has 3 where 4 are required. So `n_braid:\n3, n_0: 6` in the registry is **handed over, not derived** — the substrate says\nthe ²H closure is a 3-component link on 6 strands, which `6_2` (a knot) is not.\n\nProbe `computations/probes/link_assignment_census_selectivity_probe.py`;\nthe census-degeneracy half of it is this bean's prior work, re-measured as a\nguard (A5) and cited, not claimed.\n\n\n## Round 53 Formalization Update (2026-11-17)\n- Formalized in `QOU.MassTheory` (`ConventionDErrorShiftAndBrunnianShortfall.lean`, `IntensiveVsExtensiveBindingAndClosureArity.lean`, `CrossingEnergyQuadraticAndBoxDiscrepancy.lean`) with 50-dps probe `computations/probes/convention_d_brunnian_intensive_arity_silver_probe.py` and witness on PR #8251.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

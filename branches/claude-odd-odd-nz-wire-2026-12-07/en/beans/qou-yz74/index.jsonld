@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yz74",
+  "dcterms:title": "PROVE(lean): SpechtClassification.lean — 2 cited sorries [cited james1984representation,sagan2001]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:03Z",
+  "dcterms:modified": "2026-10-04T15:22:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k1mq/",
+    "dcterms:identifier": "qou-k1mq",
+    "dcterms:title": "MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yz74--provelean-spechtclassificationlean-2-cited-sorries.md"
+  },
+  "dcterms:description": "**File:** `QOU/BraidKnot/SpechtClassification.lean` (QOU)  ·  2 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/content/quantum-observable-universe/lean/QOU/BraidKnot/SpechtClassification.lean\n\n### `spechtIso_imp_dom_both`  —  line 454  ·  tier **P** (repo-infra-dependent)\n- **Proposition:** `theorem spechtIso_imp_dom_both {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nOf ν) (_hiso : IsRepIso (k := k) (spechtRep (k := k) μ) (spechtRepOn (k := k) h)) : partitionDom μ ν ∧ partitionDom ν μ `\n- **Cited:** `[james1984representation]`, `[james1984representation]`\n  - [james1984representation] James, Kerber (1984), *The Representation Theory of the Symmetric Group* — (no DOI/URL)\n- **Tractability:** Specht iso ⇒ mutual dominance of the two diagrams; repo Specht classification.\n- **Next step:** Blocked on in-repo scaffolding (not Mathlib). Complete/route the named repo infra, then discharge; do NOT weaken the statement.\n\n### `specht_exhausts_irreducibles`  —  line 494  ·  tier **P** (repo-infra-dependent)\n- **Proposition:** `theorem specht_exhausts_irreducibles {n : ℕ} {W : Type} [AddCommGroup W] [Module k W] (ρ : Representation k (Perm (Fin n)) W) (_hsimple : IsSimpleModule (MonoidAlgebra k (Perm (Fin n))) ρ.asModule) : ∃ (μ : YoungDiagram) (h : Specht.nOf μ = n), IsRepIso (k := k) ρ ((spechtRep (k := k) μ).comp (trans`\n- **Cited:** `[sagan2001]`\n  - [sagan2001] Sagan (2001), *The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions* — (no DOI/URL)\n- **Tractability:** Every simple k[S_n]-module is a Specht module (exhaustion); repo Specht classification + Wedderburn count.\n- **Next step:** Blocked on in-repo scaffolding (not Mathlib). Complete/route the named repo infra, then discharge; do NOT weaken the statement.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] SpechtClassification.lean: target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpechtSplit, whic"
+}

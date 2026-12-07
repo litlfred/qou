@@ -1,0 +1,575 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-0912.3701v1",
+  "title": "arxiv-0912.3701v1",
+  "variant": "pdf",
+  "pages": 11,
+  "tocSource": "inferred",
+  "tocMethod": "font",
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": 0.85,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 1,
+      "title": "A-Type Hecke algebras and Jucys - Murphy elements",
+      "number": "2",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-001-2-a-type-hecke-algebras-and-jucys---murphy-eleme"
+    },
+    {
+      "level": 1,
+      "title": "Generalization of the approach of [1] to the Hecke algebra case",
+      "number": "3",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-002-3-generalization-of-the-approach-of-1-to-the-hec"
+    },
+    {
+      "level": 1,
+      "title": "Coloured Young graph and explicit construction of idempotents eα",
+      "number": "4",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-003-4-coloured-young-graph-and-explicit-construction"
+    },
+    {
+      "level": 1,
+      "title": "Appendix",
+      "number": "6",
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": 0.85,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-004-6-appendix"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 10,
+      "pageLabel": "10",
+      "confidence": 0.65,
+      "evidence": [
+        "style",
+        "numbered-style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-005-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 130,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hecke algebra",
+          "heading": false
+        },
+        {
+          "term": "theoretical physics",
+          "heading": false
+        },
+        {
+          "term": "russia",
+          "heading": false
+        },
+        {
+          "term": "isaeva",
+          "heading": false
+        },
+        {
+          "term": "isaevap",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:0912.3701v1 [math.QA] 18 Dec 2009 Representations of A-type Hecke algebras1 A.P. Isaeva and O. Ogievetskyb a Bogoliubov Laboratory of Theoretical Physics, Joint Institute for Nuclear Research, Dubna, Moscow region 141980, Russia E-mail: isaevap@theor.jinr.ru b Center of Theoretical Physics2, Luminy, 13288 Marseille, France and P. N. Lebedev Physical Institute, Theoretical Department, Leninsky pr. 53, 117924",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 230,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "a-type hecke",
+          "heading": false
+        },
+        {
+          "term": "aix marseille",
+          "heading": false
+        },
+        {
+          "term": "hecke algebras",
+          "heading": false
+        },
+        {
+          "term": "representation theory",
+          "heading": false
+        },
+        {
+          "term": "symmetric groups",
+          "heading": false
+        },
+        {
+          "term": "importance",
+          "heading": false
+        }
+      ],
+      "extract": "Introduction Main statements of the representation theory of Hecke algebras are known mostly due to the works by V.Jones, I.V.Cherednik, G.Murphy, R.Dipper and G.James, H.Wenzl, a.o. (see, e.g., [2] – [5]). In this report the approach of [1], developed for the representation theory of symmetric groups, is generalized to the case of the A-type Hecke algebras. Certain propositions below are given without proofs due to",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-2-a-type-hecke-algebras-and-jucys---murphy-eleme",
+      "number": "2",
+      "title": "A-Type Hecke algebras and Jucys - Murphy elements",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 4,
+      "labelStart": "2",
+      "labelEnd": "4",
+      "words": 919,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "a-type hecke",
+          "heading": true
+        },
+        {
+          "term": "jucys murphy",
+          "heading": true
+        },
+        {
+          "term": "murphy elements",
+          "heading": true
+        },
+        {
+          "term": "orthogonal idempotents",
+          "heading": false
+        },
+        {
+          "term": "central idempotents",
+          "heading": false
+        },
+        {
+          "term": "primitive central",
+          "heading": false
+        },
+        {
+          "term": "hecke algebra",
+          "heading": false
+        },
+        {
+          "term": "spec",
+          "heading": false
+        }
+      ],
+      "extract": "A-Type Hecke algebras and Jucys - Murphy ele- ments A braid group BM+1 is generated by Artin elements σi (i = 1, . . . M) subject to relations: σi σi+1 σi = σi+1 σi σi+1 , σi σj = σj σi for |i −j| > 1 . (2.1) An A-Type Hecke algebra HM+1(q) (see e.g. [2] and Refs. therein) is a quotient of the group algebra of the braid group BM+1 by an additional relation σ2 i −1 = (q −q−1) σi , (i = 1, . . . , M) . (2.2) Here q",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-3-generalization-of-the-approach-of-1-to-the-hec",
+      "number": "3",
+      "title": "Generalization of the approach of [1] to the Hecke algebra case",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 5,
+      "labelStart": "4",
+      "labelEnd": "5",
+      "words": 789,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "young tableau",
+          "heading": false
+        },
+        {
+          "term": "standard young",
+          "heading": false
+        },
+        {
+          "term": "q2mi",
+          "heading": false
+        },
+        {
+          "term": "spec",
+          "heading": false
+        },
+        {
+          "term": "q2z",
+          "heading": false
+        },
+        {
+          "term": "node",
+          "heading": false
+        },
+        {
+          "term": "σiσi",
+          "heading": false
+        },
+        {
+          "term": "diagonalizable",
+          "heading": false
+        }
+      ],
+      "extract": "Generalization of the approach of [1] to the Hecke algebra case Consider a subalgebra ˆH(i) 2 in HM+1 with generators yi, yi+1 and σi (for ﬁxed i ≤M). We investigate representations of ˆH(i) 2 with diagonalizable yi and yi+1. Let e be a common eigenidempotent of yi, yi+1: yie = aie, yi+1e = ai+1e. Then the left action of ˆH(i) 2 closes on elements v1 = e and v2 = σie and is given by matrices: σi = 0 1 1 q −q−1 ! ,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-4-coloured-young-graph-and-explicit-construction",
+      "number": "4",
+      "title": "Coloured Young graph and explicit construction of idempotents eα",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 9,
+      "labelStart": "5",
+      "labelEnd": "9",
+      "words": 1622,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "coloured young",
+          "heading": true
+        },
+        {
+          "term": "young graph",
+          "heading": true
+        },
+        {
+          "term": "young tableau",
+          "heading": false
+        },
+        {
+          "term": "trd",
+          "heading": false
+        },
+        {
+          "term": "standard glq",
+          "heading": false
+        },
+        {
+          "term": "young diagram",
+          "heading": false
+        },
+        {
+          "term": "primitive idempotent",
+          "heading": false
+        },
+        {
+          "term": "qdim",
+          "heading": false
+        }
+      ],
+      "extract": "Coloured Young graph and explicit construction of idempotents eα The above results can be visualized in a diﬀerent form, in terms of a Young graph. By deﬁnition, a Young graph is a graph whose vertices are Young diagrams and edges indicate inclusions of diagrams. We put the eigenvalues ai (colours) of the Jucys-Murphy elements yi on the edges in such a way that the string (a1, a2, . . . , an) along the path from the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-6-appendix",
+      "number": "6",
+      "title": "Appendix",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 10,
+      "labelStart": "9",
+      "labelEnd": "10",
+      "words": 182,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "q2ym",
+          "heading": false
+        },
+        {
+          "term": "q2yk",
+          "heading": false
+        },
+        {
+          "term": "trd",
+          "heading": false
+        }
+      ],
+      "extract": "Appendix Taking into account the deﬁnition of the generators ym we have equations 1 (t −ym+1)σ−1 m = σ−1 m 1 (t −ym) + (q −q−1)ym (t −ym+1) 1 (t −ym) (6.1) 1 (t −ym+1)σm = σ−1 m 1 (t −ym) + (q −q−1)t (t −ym) 1 (t −ym+1) . (6.2) Eqs. (6.1), (6.2) and the deﬁnition of the map (5.1) give a recurrent relation (t −q2ym)(t −q−2ym) (t −ym)2 Zm+1 = Zm + (q −q−1)ym (t −ym)2 h 1 −(q −q−1)zd i , (6.3) 9 where the parameter zd",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 10,
+      "pageEnd": 11,
+      "labelStart": "10",
+      "labelEnd": "11",
+      "words": 292,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "preprint mpim",
+          "heading": false
+        },
+        {
+          "term": "hecke algebras",
+          "heading": false
+        },
+        {
+          "term": "ogievetsky",
+          "heading": false
+        },
+        {
+          "term": "isaev",
+          "heading": false
+        },
+        {
+          "term": "quantum groups",
+          "heading": false
+        },
+        {
+          "term": "symmetric groups",
+          "heading": false
+        },
+        {
+          "term": "mpi",
+          "heading": false
+        },
+        {
+          "term": "nucl",
+          "heading": false
+        }
+      ],
+      "extract": "[1] A.Okounkov and A.Vershik, A new approach to representation theory of symmetric groups, Selecta Math., New Ser. Vol. 2, No. 4 (1996) 581. [2] V.F.R. Jones, Hecke algebra representations of braid groups and link polynomials, Annals of Mathematics 126 (1987) 335. [3] I.V. Cherednik, A new interpretation of Gelfand - Tzetlin bases, Duke Math. Journal, Vol. 54, No. 2 (1987) 563. [4] G.E. Murphy, On the representation",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "a-type hecke",
+      "heading": true
+    },
+    {
+      "term": "hecke algebra",
+      "heading": true
+    },
+    {
+      "term": "young tableau",
+      "heading": false
+    },
+    {
+      "term": "primitive idempotent",
+      "heading": false
+    },
+    {
+      "term": "orthogonal idempotents",
+      "heading": false
+    },
+    {
+      "term": "young tableaux",
+      "heading": false
+    },
+    {
+      "term": "central idempotents",
+      "heading": false
+    },
+    {
+      "term": "young diagram",
+      "heading": false
+    },
+    {
+      "term": "trd",
+      "heading": false
+    },
+    {
+      "term": "coloured young",
+      "heading": true
+    },
+    {
+      "term": "standard young",
+      "heading": false
+    },
+    {
+      "term": "spec",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 6,
+      "note": "inferred"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 7,
+      "note": "one level"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p10); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 7 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-0912.3701v1"
+  }
+}

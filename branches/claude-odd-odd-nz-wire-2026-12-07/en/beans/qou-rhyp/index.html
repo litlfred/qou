@@ -1,0 +1,1635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discharge the nine Rogers-L hypotheses in FiveTwoLevelSevenLadder (reflection / inversion / Landen / five-term) (qou-rhyp)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rhyp",
+  "dcterms:title": "Discharge the nine Rogers-L hypotheses in FiveTwoLevelSevenLadder (reflection / inversion / Landen / five-term)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-07T22:05:00Z",
+  "dcterms:modified": "2026-09-26T11:07:05Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0yqu/",
+    "dcterms:identifier": "qou-0yqu",
+    "dcterms:title": "GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rhyp--discharge-the-nine-rogers-L-hypotheses-in-the-lean-ladder.md"
+  },
+  "dcterms:description": "## Why this bean exists\n\n`QOU/QBeta/FiveTwoLevelSevenLadder.lean` proves the three level-7 numerators\n**from nine hypotheses**, with `L` abstract. Those hypotheses were, until now,\nonly prose inside `qou-fivt` — not a tracked gap. They are the concrete remaining\nLean work, so they get their own bean.\n\n**All nine are verified true** against the real Rogers `L` at the actual `wₖ`\n(residuals `≤ 3.4e-41`), so none is vacuous. What is missing is *proof*.\n\n## The nine, grouped by difficulty\n\n### 1. Reflection ×4 — **should be nearly free, do this first**\n\n`hrw`, `hrq`, `hrr`, `hrs`: `L(1−x) = L1 − L x`.\n\nThe corpus already has, **sorry-free**, in `QOU/Archimedean/DilogReflection.lean`:\n\n```lean\ntheorem LiTwo_reflection' (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) :\n    LiTwo x + LiTwo (1 - x) = Real.pi ^ 2 / 6 - Real.log x * Real.log (1 - x)\n```\n\nWith Rogers `L(x) := LiTwo x + log x · log(1−x)/2` the two `½ log log` terms add to\na full `log x · log(1−x)`, which **exactly cancels** the correction term:\n\n    L(x) + L(1−x) = LiTwo x + LiTwo(1−x) + log x·log(1−x) = π²/6\n\nSo Rogers reflection follows from `LiTwo_reflection'` by `linear_combination`,\nafter rewriting `1 − (1 − x) = x`. All four points lie in `(0,1)`\n(`w₂, q, r, s` and their reflections), so the side conditions hold.\n**Note `LiTwo` lives in namespace `QOU.QPochhammer`,** not `QOU.Archimedean`.\n\n### 2. Inversion ×1 and Landen ×3 — real analysis, not yet in the corpus\n\n`hinv1`: `L x + L(1/x) = 2·L1` for `x > 1`.\n`hlan1/2/3`: `L x + L(x/(x−1)) = 0` for `x < 0`.\n\nVerified on **generic** points (`qou-fivt`, gate G1), not just our `wₖ` — so they\nare the standard extensions, not coincidences. Neither is in Mathlib (see\n`qou-mlbg`: Mathlib has no `Li₂` at all). Each is a one-variable identity\nprovable the same way `LiTwo_reflection'` is — constancy of a derivative — so the\ncorpus's existing proof is the template.\n\n### 3. The five-term relation ×3 — the real work\n\n`hA`, `hB`, `hC` are instances of\n\n    L(x) + L(y) − L(xy) − L(x(1−y)/(1−xy)) − L(y(1−x)/(1−xy)) = 0\n\nwith all arguments in `(0,1)`. This is the one genuinely substantial item. It is\nclassical (Abel), and it is the single input the whole Route-11 derivation rests\non.\n\n## ⚠ Queued for roasting\n\n* **The four reflection instances** claim their arguments lie in `(0,1)`. That is\n  true for `w₂, q, r, s` numerically — but the Lean statement does **not** carry\n  the side conditions, because `L` is abstract. When `L` is instantiated with the\n  concrete Rogers `L`, those `0 < x < 1` obligations appear and must be\n  discharged. **Do not assume they come for free.**\n* `hinv1` bundles inversion *with* the algebraic accident `1/w₁ = 1 − w₂`. If\n  someone instantiates it carelessly they will prove inversion at the wrong\n  point. Keep the two facts separate when discharging.\n\n## Refs\n\n* `QOU/QBeta/FiveTwoLevelSevenLadder.lean` — the four theorems taking these hypotheses\n* `QOU/Archimedean/DilogReflection.lean` — `LiTwo_reflection'`, the template and the input\n* `qou-fivt` (Routes 10–11), `qou-mlbg` (Mathlib has no `Li₂`)\n\n---\n\n## ⚠ CORRECTION 2026-08-07 — item 2 was wrong, and two of the hypotheses are FALSE\n\n**`QOU/QBeta/FiveTwoRogersExtend.lean`** (sorry-free, axioms\n`[propext, Classical.choice, Quot.sound]`) + probe\n`qbeta_5two_route13_rogers_extension_probe.py` (8 gates, 60 dps, all pass).\n\n### What section 2 above said, and why it is wrong\n\n> \"Inversion ×1 and Landen ×3 — real analysis, not yet in the corpus. […] Each is\n> a one-variable identity provable the same way `LiTwo_reflection'` is — so the\n> corpus's existing proof is the template.\"\n\n**Wrong in both directions.** Two of the four are not hard; they are **false**.\nThe other two are not analysis; they are free.\n\nThe corpus's dilogarithm is a bare power series\n(`DilogarithmArchimedeanLimit.lean:63`), summable exactly on `[−1,1]`. Off that\ninterval Lean's `tsum` returns its **junk value `0`**\n(`tsum_eq_zero_of_not_summable`), and `Real.log` is **even**\n(`Real.log_neg_eq_log`). So a Rogers `L` built on `LiTwo` equals\n`log|x|·log|1−x|/2` for `|x| > 1` — not the dilogarithm.\n\nThe ladder's `w₁` is the root `2.2469796…` of `w³−2w²−w+1`. So `hinv1` is\nevaluated at `w₁ > 1` and `hlan1` at `−w₁ < −1` — **both in the junk region**:\n\n| hypothesis | argument | residual |\n|---|---|---|\n| `hinv1` | `w₁ = +2.24698` | **−2.4543** |\n| `hlan1` | `−w₁ = −2.24698` | **+1.5692** |\n| `hlan2`, `hlan3`, 4× reflection | all in `[−1,1]` | `< 1e-40` ✓ |\n\nThe failure is exactly localised to the two arguments that leave the disc.\n\n### The repair is definitional, not analytic\n\nThe extended real Rogers dilogarithm (Zagier, *The dilogarithm function*, §I.3)\nis **defined** off `[0,1]` by `L x := 2·L1 − L(1/x)` for `x > 1` and\n`L x := −L(x/(x−1))` for `x < 0`. `FiveTwoRogersExtend.extend` does exactly\nthat, generic in `f` and `c`, so inversion and Landen hold **by construction**:\n\n* `extend_inversion` / `extend_inv_eq` — `hinv1`\n* `extend_landen` / `extend_landen_eq` — `hlan1`, `hlan2`, `hlan3`\n* `extend_reflection` / `extend_reflection_eq` — transports reflection across\n* `inv_mem_unit`, `landen_mem_unit` — why the branches close up: `1/x` and\n  `x/(x−1)` land in `[0,1]` for **every** `x > 1` resp. `x < 0`\n\nNo dilogarithm appears, so the file builds off basic Mathlib order/field lemmas\nand does **not** wait on the `DilogReflection` cone.\n\n### What the repair costs — say it plainly\n\nThe Lean object is now a **piecewise function**, *not* proved equal to the\nanalytic continuation of `Li₂`. Gate G7 checks the two agree at all six points in\nplay (`±w₁, ±w₂, ±w₃`, residuals `< 1e-40`), and G8 checks the numerators\n`(17,5,−1)/7·L1` and the sum `3L1 = π²/2` come out of the extension alone. That\nis **evidence, not identification**. Anyone wanting the analytic identification\nmust prove it separately — and that is a new gap, recorded here rather than\nquietly assumed away.\n\n### Why no earlier probe caught it\n\n`qbeta_5two_route11_fiveterm_certificate_probe.py` evaluated the same targets\nwith mpmath's `polylog` — the genuine analytic continuation with principal\nbranches — and got the right answer. **It was testing the mathematics; the Lean\nfile encodes the semantics. Both were right on their own terms; the gap was\nbetween them.** Route 11's probe even flagged the extension formulas as\n\"verified on generic points here, not derived\" — the flag was right, the reason\nwas not the one given.\n\n### Also: the count in this bean's title is wrong\n\n`numerators_original_form` takes **twelve** hypotheses, not nine: 4 reflection\n(`hrw hrq hrr hrs`), 4 reduction (`hinv1 hlan1 hlan2 hlan3`), 1 renaming\n(`hsw3`), 3 five-term (`hA hB hC`). The title's \"nine\" predates the file.\n\n### Where this leaves the bean\n\n| group | count | status |\n|---|---|---|\n| reduction — inversion + Landen | 4 | **DONE**, by construction |\n| renaming `hsw3` | 1 | trivial (`s := −w₃`) |\n| reflection | 4 | proof written (`FiveTwoRogersReflection.lean`); **build not yet finished** |\n| five-term `hA`, `hB`, `hC` | 3 | **OPEN — the only real remaining input** |\n\n**Standing status unchanged: the 5₂ sum rule is verified to 80 dps, unproved.**\n\n### 🔥 Queued for roasting\n\n* **The extension is a *choice*.** It is the standard one, but the ladder's\n  conclusion is only about the sum rule if the extension is the function the\n  sum rule is about. G7 is six data points, not a theorem. Attack this first.\n* **`extend` is generic in `f`** — which means `extend_inversion` says nothing\n  about dilogarithms and cannot be misread as saying so. Check that no\n  downstream file quietly upgrades it.\n* **The same junk-value question applies to every other corpus use of `LiTwo`\n  off `[−1,1]`.** This lane found it; nobody has swept the rest.\n\n---\n\n## 2026-08-07 (later) — the five-term instances are PROVED genuine, and the gap Route 13 created is closed on paper\n\n### Roast item 1 (`qou-rstq`) — discharged\n\n`hA`, `hB`, `hC` **are** genuine five-term instances. Checked twice, independently:\n\n* **exact arithmetic** in `ℚ(w)` — `qbeta_5two_route14_fiveterm_arguments_exact_probe.py`,\n  `fractions.Fraction` in the power basis, no floating point in the matching;\n* **Lean** — `QOU/QBeta/FiveTwoFiveTermArguments.lean`, over any `Field`,\n  sorry-free, ten theorems.\n\n| | instance | last three arguments |\n|---|---|---|\n| `hA` | **diagonal**, `x = y = w₂` | `{1−q, r, r}` |\n| `hB` | `x = 1−w₂`, `y = q` | `{1−q, 1−s, w₂}` |\n| `hC` | `x = w₂`, `y = s` | `{1−w₂, 1−s, 1−r}` |\n\n`hA` being *diagonal* is what explains its coefficients `(2,−1,−2)` instead of\nthe five-term's `(1,1,−1,−1,−1)` — two of the five arguments coincide. Its\nidentification `w₂² = 1−q` **is `bloch_key`**, and `bloch_key` shows up a second\ntime fixing `hC`'s last argument. Three of the six identities need nothing at all.\n\nAlso: `arg_B2`/`arg_C2` were first stated with `x ≠ 1`; they do not need it,\nbecause `s·x = 1−x` already forces `x ≠ 0` (at `x = 0` it reads `0 = 1`).\n\n### Roast item 4 — the gap Route 13 created — closed on paper\n\nRoute 13 repaired `hinv1`/`hlan1` by *defining* the extension, and flagged the\ncost: the Lean object is piecewise, not proved equal to the analytic\ncontinuation, with agreement checked at only six points.\n\n`qbeta_5two_route15_extension_is_continuation_probe.py` shows the agreement is\n**identical, not coincidental** — confirmed at generic arguments from `1.000001`\nto `1e6` and `−1e-6` to `−1e6` — and gives a two-line derivation per branch:\n\n* `x > 1`: Euler inversion + principal `log(−x) = log x + iπ`, on real parts.\n* `x < 0`: Landen, using `1 − x/(x−1) = 1/(1−x)`.\n\nBoth collapse exactly. **`extend` IS `Re` of the principal-branch analytic\nRogers `L`.**\n\n### Where the work actually went — it did not vanish\n\n**It moved down one level.** This bean originally owed \"inversion ×1 and Landen\n×3\" for Rogers `L`. Those are now free by construction. But identifying `extend`\nwith the analytic continuation owes **`Li₂` inversion and `Li₂` Landen** — the\nsame two classical facts, one level down, and Mathlib has no `Li₂` at all\n(`qou-mlbg`).\n\nThat is a smaller and far better-defined debt than four unproved hypotheses. It\nis still a debt. **Nothing downstream should read `extend` as \"the dilogarithm\".**\n\n### A gate that caught its own author\n\n`qbeta_5two_route15`'s first G5 tested `|ext(1+1e-10) − L1| < 1e-9` and **failed\nat 1.25e-9**. The mathematics was fine — near `x = 1` the residual is\n`O(ε log ε)`, so at `ε = 1e-10` it is `~1e-9` *by construction*. A seam is a\nlimit statement and has to be gated as one; G5 now tests monotone decrease. Worth\nrecording next to the branch-trap note: **a failing gate is not evidence of a\nfailing theorem until you have checked the gate.**\n\n### Current state of the twelve hypotheses\n\n| group | count | status |\n|---|---|---|\n| inversion + Landen | 4 | ✅ by construction (`FiveTwoRogersExtend`) |\n| renaming `hsw3` | 1 | trivial |\n| reflection | 4 | proof written; build still unfinished |\n| five-term `hA`,`hB`,`hC` | 3 | ✅ **proved to be genuine instances**; the relation itself ❌ |\n\n**The one open analytic input to the numerators is Abel's five-term relation.**\n**Standing status unchanged: the 5₂ sum rule is verified to 80 dps, unproved.**\n\n---\n\n## 2026-08-07 (end of session) — reflection BUILT; only Abel's relation is left\n\n`FiveTwoRogersReflection.lean` has compiled. The `⚠ NOT YET BUILT` header it\ncarried is gone, and its theorems are audited:\n\n```\nrogersL_reflection    [propext, Classical.choice, Quot.sound]\nrogersL_one_sub       [propext, Classical.choice, Quot.sound]\nhasDerivAt_rogersL    [propext, Classical.choice, Quot.sound]\nrogersL_deriv_symm    [propext, Classical.choice, Quot.sound]\n```\n\nNo `sorryAx` anywhere in the chain, which also certifies `LiTwo_reflection'`\nbeneath it.\n\n**What killed the first two build attempts was not the mathematics.** The file\nfailed at job 3177/3177 with `Unknown identifier 'LiTwo_reflection''` — a\n**namespace error**. `LiTwo` is declared in `QOU.QPochhammer`, but\n`LiTwo_reflection'` and the `hasDerivAt_*` lemmas are in `QOU.Archimedean`\n(`DilogReflection.lean` itself does `open QOU.QPochhammer`). The file's own\ncomment said \"note `LiTwo` lives in `QOU.QPochhammer`, not `QOU.Archimedean`\" —\ncorrect about `LiTwo`, and exactly the wrong lesson to draw about the theorem.\nBoth `open`s are needed; that is now in the file.\n\nCost: two ~45-minute builds of a 3177-job Mathlib cone to surface a one-line\nfix. **When a file's only novel content is a `linear_combination` off an existing\nlemma, check the identifier resolves before starting the cone.**\n\n### New: `hasDerivAt_rogersL`\n\n    L'(x) = -(log(1-x)/x + log x/(1-x))/2   on (0,1)\n\nA product rule off `hasDerivAt_LiTwo` and `hasDerivAt_log_mul_log_one_sub`, both\nalready sorry-free. This is the analytic ingredient any proof of the five-term\nrelation starts from, so it is the first real step toward the one remaining gap.\n`rogersL_deriv_symm` records that the derivative is symmetric under `x ↦ 1 - x`\n— which is *why* reflection holds. It needs no hypotheses at all; the first draft\ncarried `0 < x < 1` by reflex and the linter caught them unused. **Second time\nthis session a side condition was added by reflex and turned out unnecessary**\n(the first was `x ≠ 1` in `FiveTwoFiveTermArguments`).\n\n### The twelve hypotheses, final state\n\n| group | count | status |\n|---|---|---|\n| inversion + Landen | 4 | ✅ by construction (`FiveTwoRogersExtend`) |\n| renaming `hsw3` | 1 | ✅ trivial |\n| reflection | 4 | ✅ **proved and built** (`FiveTwoRogersReflection`) |\n| five-term `hA`,`hB`,`hC` | 3 | ✅ **proved to follow from Abel** (`FiveTwoFiveTermArguments`) |\n\n**Eleven of twelve are discharged. The level-7 numerators now rest on exactly one\nunproved input: Abel's five-term relation on `(0,1)`.**\n\nThat is the whole remaining gap on this branch of the chain. It does not close\nthe sum rule — `qou-trns`'s transport is still unformalized, and `extend` is\nstill not identified with the analytic continuation in Lean (`qou-rstq` item 4,\nclosed on paper by Route 15 but not in Lean).\n\n**Standing status, unchanged all session: the 5₂ sum rule is verified to 80 dps,\nunproved.**\n\n---\n\n## 2026-08-08 — CLOSED: all twelve discharged\n\n| group | count | where |\n|---|---|---|\n| inversion + Landen | 4 | `FiveTwoRogersExtend` — by construction |\n| renaming `hsw3` | 1 | trivial |\n| reflection | 4 | `FiveTwoRogersReflection.rogersL_reflection` |\n| five-term `hA`,`hB`,`hC` | 3 | `FiveTwoFiveTermArguments` + `FiveTwoAbelFiveTerm` |\n\n`numerators_of_abel` is unconditional as `numerators_of_root`. The bean's\noriginal framing — \"nine hypotheses, reflection nearly free, inversion/Landen\nstandard analysis, five-term the real work\" — was wrong in two places, both\nrecorded above: there are **twelve**, and two of the inversion/Landen four were\n**false**, not hard.\n\n**The 5₂ sum rule remains verified to 80 dps, unproved.** This bean was never\nthe sum rule; it was the ladder's hypotheses, and those are done."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-rhyp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0yqu/">GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2</a> <a href="../qou-0yqu/"><code>qou-0yqu</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-rhyp</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>Discharge the nine Rogers-L hypotheses in FiveTwoLevelSevenLadder (reflection / inversion / Landen / five-term)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-07T22:05:00Z">2026-08-07 22:05 UTC</time></span>
+      <span>Updated <time datetime="2026-09-26T11:07:05Z">2026-09-26 11:07 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rhyp--discharge-the-nine-rogers-L-hypotheses-in-the-lean-ladder.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-rhyp--discharge-the-nine-rogers-L-hypotheses-in-the-lean-ladder.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-rhyp</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-0yqu/">GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2</a> <a href="../qou-0yqu/"><code>qou-0yqu</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-07T22:05:00Z">2026-08-07 22:05 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-09-26T11:07:05Z">2026-09-26 11:07 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>Why this bean exists</h2>
+<p><code>QOU/QBeta/FiveTwoLevelSevenLadder.lean</code> proves the three level-7 numerators
+<strong>from nine hypotheses</strong>, with <code>L</code> abstract. Those hypotheses were, until now,
+only prose inside <a href="../qou-fivt/"><code>qou-fivt</code></a> — not a tracked gap. They are the concrete remaining
+Lean work, so they get their own bean.</p>
+<p><strong>All nine are verified true</strong> against the real Rogers <code>L</code> at the actual <code>wₖ</code>
+(residuals <code>≤ 3.4e-41</code>), so none is vacuous. What is missing is <em>proof</em>.</p>
+<h2>The nine, grouped by difficulty</h2>
+<h3>1. Reflection ×4 — <strong>should be nearly free, do this first</strong></h3>
+<p><code>hrw</code>, <code>hrq</code>, <code>hrr</code>, <code>hrs</code>: <code>L(1−x) = L1 − L x</code>.</p>
+<p>The corpus already has, <strong>sorry-free</strong>, in <code>QOU/Archimedean/DilogReflection.lean</code>:</p>
+<pre><code class="language-lean">theorem LiTwo_reflection' (x : ℝ) (hx0 : 0 &#x3C; x) (hx1 : x &#x3C; 1) :
+    LiTwo x + LiTwo (1 - x) = Real.pi ^ 2 / 6 - Real.log x * Real.log (1 - x)
+</code></pre>
+<p>With Rogers <code>L(x) := LiTwo x + log x · log(1−x)/2</code> the two <code>½ log log</code> terms add to
+a full <code>log x · log(1−x)</code>, which <strong>exactly cancels</strong> the correction term:</p>
+<pre><code>L(x) + L(1−x) = LiTwo x + LiTwo(1−x) + log x·log(1−x) = π²/6
+</code></pre>
+<p>So Rogers reflection follows from <code>LiTwo_reflection'</code> by <code>linear_combination</code>,
+after rewriting <code>1 − (1 − x) = x</code>. All four points lie in <code>(0,1)</code>
+(<code>w₂, q, r, s</code> and their reflections), so the side conditions hold.
+<strong>Note <code>LiTwo</code> lives in namespace <code>QOU.QPochhammer</code>,</strong> not <code>QOU.Archimedean</code>.</p>
+<h3>2. Inversion ×1 and Landen ×3 — real analysis, not yet in the corpus</h3>
+<p><code>hinv1</code>: <code>L x + L(1/x) = 2·L1</code> for <code>x > 1</code>.
+<code>hlan1/2/3</code>: <code>L x + L(x/(x−1)) = 0</code> for <code>x &#x3C; 0</code>.</p>
+<p>Verified on <strong>generic</strong> points (<a href="../qou-fivt/"><code>qou-fivt</code></a>, gate G1), not just our <code>wₖ</code> — so they
+are the standard extensions, not coincidences. Neither is in Mathlib (see
+<a href="../qou-mlbg/"><code>qou-mlbg</code></a>: Mathlib has no <code>Li₂</code> at all). Each is a one-variable identity
+provable the same way <code>LiTwo_reflection'</code> is — constancy of a derivative — so the
+corpus's existing proof is the template.</p>
+<h3>3. The five-term relation ×3 — the real work</h3>
+<p><code>hA</code>, <code>hB</code>, <code>hC</code> are instances of</p>
+<pre><code>L(x) + L(y) − L(xy) − L(x(1−y)/(1−xy)) − L(y(1−x)/(1−xy)) = 0
+</code></pre>
+<p>with all arguments in <code>(0,1)</code>. This is the one genuinely substantial item. It is
+classical (Abel), and it is the single input the whole Route-11 derivation rests
+on.</p>
+<h2>⚠ Queued for roasting</h2>
+<ul>
+<li><strong>The four reflection instances</strong> claim their arguments lie in <code>(0,1)</code>. That is
+true for <code>w₂, q, r, s</code> numerically — but the Lean statement does <strong>not</strong> carry
+the side conditions, because <code>L</code> is abstract. When <code>L</code> is instantiated with the
+concrete Rogers <code>L</code>, those <code>0 &#x3C; x &#x3C; 1</code> obligations appear and must be
+discharged. <strong>Do not assume they come for free.</strong></li>
+<li><code>hinv1</code> bundles inversion <em>with</em> the algebraic accident <code>1/w₁ = 1 − w₂</code>. If
+someone instantiates it carelessly they will prove inversion at the wrong
+point. Keep the two facts separate when discharging.</li>
+</ul>
+<h2>Refs</h2>
+<ul>
+<li><code>QOU/QBeta/FiveTwoLevelSevenLadder.lean</code> — the four theorems taking these hypotheses</li>
+<li><code>QOU/Archimedean/DilogReflection.lean</code> — <code>LiTwo_reflection'</code>, the template and the input</li>
+<li><a href="../qou-fivt/"><code>qou-fivt</code></a> (Routes 10–11), <a href="../qou-mlbg/"><code>qou-mlbg</code></a> (Mathlib has no <code>Li₂</code>)</li>
+</ul>
+<hr>
+<h2>⚠ CORRECTION 2026-08-07 — item 2 was wrong, and two of the hypotheses are FALSE</h2>
+<p><strong><code>QOU/QBeta/FiveTwoRogersExtend.lean</code></strong> (sorry-free, axioms
+<code>[propext, Classical.choice, Quot.sound]</code>) + probe
+<code>qbeta_5two_route13_rogers_extension_probe.py</code> (8 gates, 60 dps, all pass).</p>
+<h3>What section 2 above said, and why it is wrong</h3>
+<blockquote>
+<p>"Inversion ×1 and Landen ×3 — real analysis, not yet in the corpus. […] Each is
+a one-variable identity provable the same way <code>LiTwo_reflection'</code> is — so the
+corpus's existing proof is the template."</p>
+</blockquote>
+<p><strong>Wrong in both directions.</strong> Two of the four are not hard; they are <strong>false</strong>.
+The other two are not analysis; they are free.</p>
+<p>The corpus's dilogarithm is a bare power series
+(<code>DilogarithmArchimedeanLimit.lean:63</code>), summable exactly on <code>[−1,1]</code>. Off that
+interval Lean's <code>tsum</code> returns its <strong>junk value <code>0</code></strong>
+(<code>tsum_eq_zero_of_not_summable</code>), and <code>Real.log</code> is <strong>even</strong>
+(<code>Real.log_neg_eq_log</code>). So a Rogers <code>L</code> built on <code>LiTwo</code> equals
+<code>log|x|·log|1−x|/2</code> for <code>|x| > 1</code> — not the dilogarithm.</p>
+<p>The ladder's <code>w₁</code> is the root <code>2.2469796…</code> of <code>w³−2w²−w+1</code>. So <code>hinv1</code> is
+evaluated at <code>w₁ > 1</code> and <code>hlan1</code> at <code>−w₁ &#x3C; −1</code> — <strong>both in the junk region</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>hypothesis</th>
+<th>argument</th>
+<th>residual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hinv1</code></td>
+<td><code>w₁ = +2.24698</code></td>
+<td><strong>−2.4543</strong></td>
+</tr>
+<tr>
+<td><code>hlan1</code></td>
+<td><code>−w₁ = −2.24698</code></td>
+<td><strong>+1.5692</strong></td>
+</tr>
+<tr>
+<td><code>hlan2</code>, <code>hlan3</code>, 4× reflection</td>
+<td>all in <code>[−1,1]</code></td>
+<td><code>&#x3C; 1e-40</code> ✓</td>
+</tr>
+</tbody>
+</table>
+<p>The failure is exactly localised to the two arguments that leave the disc.</p>
+<h3>The repair is definitional, not analytic</h3>
+<p>The extended real Rogers dilogarithm (Zagier, <em>The dilogarithm function</em>, §I.3)
+is <strong>defined</strong> off <code>[0,1]</code> by <code>L x := 2·L1 − L(1/x)</code> for <code>x > 1</code> and
+<code>L x := −L(x/(x−1))</code> for <code>x &#x3C; 0</code>. <code>FiveTwoRogersExtend.extend</code> does exactly
+that, generic in <code>f</code> and <code>c</code>, so inversion and Landen hold <strong>by construction</strong>:</p>
+<ul>
+<li><code>extend_inversion</code> / <code>extend_inv_eq</code> — <code>hinv1</code></li>
+<li><code>extend_landen</code> / <code>extend_landen_eq</code> — <code>hlan1</code>, <code>hlan2</code>, <code>hlan3</code></li>
+<li><code>extend_reflection</code> / <code>extend_reflection_eq</code> — transports reflection across</li>
+<li><code>inv_mem_unit</code>, <code>landen_mem_unit</code> — why the branches close up: <code>1/x</code> and
+<code>x/(x−1)</code> land in <code>[0,1]</code> for <strong>every</strong> <code>x > 1</code> resp. <code>x &#x3C; 0</code></li>
+</ul>
+<p>No dilogarithm appears, so the file builds off basic Mathlib order/field lemmas
+and does <strong>not</strong> wait on the <code>DilogReflection</code> cone.</p>
+<h3>What the repair costs — say it plainly</h3>
+<p>The Lean object is now a <strong>piecewise function</strong>, <em>not</em> proved equal to the
+analytic continuation of <code>Li₂</code>. Gate G7 checks the two agree at all six points in
+play (<code>±w₁, ±w₂, ±w₃</code>, residuals <code>&#x3C; 1e-40</code>), and G8 checks the numerators
+<code>(17,5,−1)/7·L1</code> and the sum <code>3L1 = π²/2</code> come out of the extension alone. That
+is <strong>evidence, not identification</strong>. Anyone wanting the analytic identification
+must prove it separately — and that is a new gap, recorded here rather than
+quietly assumed away.</p>
+<h3>Why no earlier probe caught it</h3>
+<p><code>qbeta_5two_route11_fiveterm_certificate_probe.py</code> evaluated the same targets
+with mpmath's <code>polylog</code> — the genuine analytic continuation with principal
+branches — and got the right answer. <strong>It was testing the mathematics; the Lean
+file encodes the semantics. Both were right on their own terms; the gap was
+between them.</strong> Route 11's probe even flagged the extension formulas as
+"verified on generic points here, not derived" — the flag was right, the reason
+was not the one given.</p>
+<h3>Also: the count in this bean's title is wrong</h3>
+<p><code>numerators_original_form</code> takes <strong>twelve</strong> hypotheses, not nine: 4 reflection
+(<code>hrw hrq hrr hrs</code>), 4 reduction (<code>hinv1 hlan1 hlan2 hlan3</code>), 1 renaming
+(<code>hsw3</code>), 3 five-term (<code>hA hB hC</code>). The title's "nine" predates the file.</p>
+<h3>Where this leaves the bean</h3>
+<table>
+<thead>
+<tr>
+<th>group</th>
+<th>count</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reduction — inversion + Landen</td>
+<td>4</td>
+<td><strong>DONE</strong>, by construction</td>
+</tr>
+<tr>
+<td>renaming <code>hsw3</code></td>
+<td>1</td>
+<td>trivial (<code>s := −w₃</code>)</td>
+</tr>
+<tr>
+<td>reflection</td>
+<td>4</td>
+<td>proof written (<code>FiveTwoRogersReflection.lean</code>); <strong>build not yet finished</strong></td>
+</tr>
+<tr>
+<td>five-term <code>hA</code>, <code>hB</code>, <code>hC</code></td>
+<td>3</td>
+<td><strong>OPEN — the only real remaining input</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Standing status unchanged: the 5₂ sum rule is verified to 80 dps, unproved.</strong></p>
+<h3>🔥 Queued for roasting</h3>
+<ul>
+<li><strong>The extension is a <em>choice</em>.</strong> It is the standard one, but the ladder's
+conclusion is only about the sum rule if the extension is the function the
+sum rule is about. G7 is six data points, not a theorem. Attack this first.</li>
+<li><strong><code>extend</code> is generic in <code>f</code></strong> — which means <code>extend_inversion</code> says nothing
+about dilogarithms and cannot be misread as saying so. Check that no
+downstream file quietly upgrades it.</li>
+<li><strong>The same junk-value question applies to every other corpus use of <code>LiTwo</code>
+off <code>[−1,1]</code>.</strong> This lane found it; nobody has swept the rest.</li>
+</ul>
+<hr>
+<h2>2026-08-07 (later) — the five-term instances are PROVED genuine, and the gap Route 13 created is closed on paper</h2>
+<h3>Roast item 1 (<a href="../qou-rstq/"><code>qou-rstq</code></a>) — discharged</h3>
+<p><code>hA</code>, <code>hB</code>, <code>hC</code> <strong>are</strong> genuine five-term instances. Checked twice, independently:</p>
+<ul>
+<li><strong>exact arithmetic</strong> in <code>ℚ(w)</code> — <code>qbeta_5two_route14_fiveterm_arguments_exact_probe.py</code>,
+<code>fractions.Fraction</code> in the power basis, no floating point in the matching;</li>
+<li><strong>Lean</strong> — <code>QOU/QBeta/FiveTwoFiveTermArguments.lean</code>, over any <code>Field</code>,
+sorry-free, ten theorems.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>instance</th>
+<th>last three arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hA</code></td>
+<td><strong>diagonal</strong>, <code>x = y = w₂</code></td>
+<td><code>{1−q, r, r}</code></td>
+</tr>
+<tr>
+<td><code>hB</code></td>
+<td><code>x = 1−w₂</code>, <code>y = q</code></td>
+<td><code>{1−q, 1−s, w₂}</code></td>
+</tr>
+<tr>
+<td><code>hC</code></td>
+<td><code>x = w₂</code>, <code>y = s</code></td>
+<td><code>{1−w₂, 1−s, 1−r}</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>hA</code> being <em>diagonal</em> is what explains its coefficients <code>(2,−1,−2)</code> instead of
+the five-term's <code>(1,1,−1,−1,−1)</code> — two of the five arguments coincide. Its
+identification <code>w₂² = 1−q</code> <strong>is <code>bloch_key</code></strong>, and <code>bloch_key</code> shows up a second
+time fixing <code>hC</code>'s last argument. Three of the six identities need nothing at all.</p>
+<p>Also: <code>arg_B2</code>/<code>arg_C2</code> were first stated with <code>x ≠ 1</code>; they do not need it,
+because <code>s·x = 1−x</code> already forces <code>x ≠ 0</code> (at <code>x = 0</code> it reads <code>0 = 1</code>).</p>
+<h3>Roast item 4 — the gap Route 13 created — closed on paper</h3>
+<p>Route 13 repaired <code>hinv1</code>/<code>hlan1</code> by <em>defining</em> the extension, and flagged the
+cost: the Lean object is piecewise, not proved equal to the analytic
+continuation, with agreement checked at only six points.</p>
+<p><code>qbeta_5two_route15_extension_is_continuation_probe.py</code> shows the agreement is
+<strong>identical, not coincidental</strong> — confirmed at generic arguments from <code>1.000001</code>
+to <code>1e6</code> and <code>−1e-6</code> to <code>−1e6</code> — and gives a two-line derivation per branch:</p>
+<ul>
+<li><code>x > 1</code>: Euler inversion + principal <code>log(−x) = log x + iπ</code>, on real parts.</li>
+<li><code>x &#x3C; 0</code>: Landen, using <code>1 − x/(x−1) = 1/(1−x)</code>.</li>
+</ul>
+<p>Both collapse exactly. <strong><code>extend</code> IS <code>Re</code> of the principal-branch analytic
+Rogers <code>L</code>.</strong></p>
+<h3>Where the work actually went — it did not vanish</h3>
+<p><strong>It moved down one level.</strong> This bean originally owed "inversion ×1 and Landen
+×3" for Rogers <code>L</code>. Those are now free by construction. But identifying <code>extend</code>
+with the analytic continuation owes <strong><code>Li₂</code> inversion and <code>Li₂</code> Landen</strong> — the
+same two classical facts, one level down, and Mathlib has no <code>Li₂</code> at all
+(<a href="../qou-mlbg/"><code>qou-mlbg</code></a>).</p>
+<p>That is a smaller and far better-defined debt than four unproved hypotheses. It
+is still a debt. <strong>Nothing downstream should read <code>extend</code> as "the dilogarithm".</strong></p>
+<h3>A gate that caught its own author</h3>
+<p><code>qbeta_5two_route15</code>'s first G5 tested <code>|ext(1+1e-10) − L1| &#x3C; 1e-9</code> and <strong>failed
+at 1.25e-9</strong>. The mathematics was fine — near <code>x = 1</code> the residual is
+<code>O(ε log ε)</code>, so at <code>ε = 1e-10</code> it is <code>~1e-9</code> <em>by construction</em>. A seam is a
+limit statement and has to be gated as one; G5 now tests monotone decrease. Worth
+recording next to the branch-trap note: <strong>a failing gate is not evidence of a
+failing theorem until you have checked the gate.</strong></p>
+<h3>Current state of the twelve hypotheses</h3>
+<table>
+<thead>
+<tr>
+<th>group</th>
+<th>count</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inversion + Landen</td>
+<td>4</td>
+<td>✅ by construction (<code>FiveTwoRogersExtend</code>)</td>
+</tr>
+<tr>
+<td>renaming <code>hsw3</code></td>
+<td>1</td>
+<td>trivial</td>
+</tr>
+<tr>
+<td>reflection</td>
+<td>4</td>
+<td>proof written; build still unfinished</td>
+</tr>
+<tr>
+<td>five-term <code>hA</code>,<code>hB</code>,<code>hC</code></td>
+<td>3</td>
+<td>✅ <strong>proved to be genuine instances</strong>; the relation itself ❌</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The one open analytic input to the numerators is Abel's five-term relation.</strong>
+<strong>Standing status unchanged: the 5₂ sum rule is verified to 80 dps, unproved.</strong></p>
+<hr>
+<h2>2026-08-07 (end of session) — reflection BUILT; only Abel's relation is left</h2>
+<p><code>FiveTwoRogersReflection.lean</code> has compiled. The <code>⚠ NOT YET BUILT</code> header it
+carried is gone, and its theorems are audited:</p>
+<pre><code>rogersL_reflection    [propext, Classical.choice, Quot.sound]
+rogersL_one_sub       [propext, Classical.choice, Quot.sound]
+hasDerivAt_rogersL    [propext, Classical.choice, Quot.sound]
+rogersL_deriv_symm    [propext, Classical.choice, Quot.sound]
+</code></pre>
+<p>No <code>sorryAx</code> anywhere in the chain, which also certifies <code>LiTwo_reflection'</code>
+beneath it.</p>
+<p><strong>What killed the first two build attempts was not the mathematics.</strong> The file
+failed at job 3177/3177 with <code>Unknown identifier 'LiTwo_reflection''</code> — a
+<strong>namespace error</strong>. <code>LiTwo</code> is declared in <code>QOU.QPochhammer</code>, but
+<code>LiTwo_reflection'</code> and the <code>hasDerivAt_*</code> lemmas are in <code>QOU.Archimedean</code>
+(<code>DilogReflection.lean</code> itself does <code>open QOU.QPochhammer</code>). The file's own
+comment said "note <code>LiTwo</code> lives in <code>QOU.QPochhammer</code>, not <code>QOU.Archimedean</code>" —
+correct about <code>LiTwo</code>, and exactly the wrong lesson to draw about the theorem.
+Both <code>open</code>s are needed; that is now in the file.</p>
+<p>Cost: two ~45-minute builds of a 3177-job Mathlib cone to surface a one-line
+fix. <strong>When a file's only novel content is a <code>linear_combination</code> off an existing
+lemma, check the identifier resolves before starting the cone.</strong></p>
+<h3>New: <code>hasDerivAt_rogersL</code></h3>
+<pre><code>L'(x) = -(log(1-x)/x + log x/(1-x))/2   on (0,1)
+</code></pre>
+<p>A product rule off <code>hasDerivAt_LiTwo</code> and <code>hasDerivAt_log_mul_log_one_sub</code>, both
+already sorry-free. This is the analytic ingredient any proof of the five-term
+relation starts from, so it is the first real step toward the one remaining gap.
+<code>rogersL_deriv_symm</code> records that the derivative is symmetric under <code>x ↦ 1 - x</code>
+— which is <em>why</em> reflection holds. It needs no hypotheses at all; the first draft
+carried <code>0 &#x3C; x &#x3C; 1</code> by reflex and the linter caught them unused. <strong>Second time
+this session a side condition was added by reflex and turned out unnecessary</strong>
+(the first was <code>x ≠ 1</code> in <code>FiveTwoFiveTermArguments</code>).</p>
+<h3>The twelve hypotheses, final state</h3>
+<table>
+<thead>
+<tr>
+<th>group</th>
+<th>count</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inversion + Landen</td>
+<td>4</td>
+<td>✅ by construction (<code>FiveTwoRogersExtend</code>)</td>
+</tr>
+<tr>
+<td>renaming <code>hsw3</code></td>
+<td>1</td>
+<td>✅ trivial</td>
+</tr>
+<tr>
+<td>reflection</td>
+<td>4</td>
+<td>✅ <strong>proved and built</strong> (<code>FiveTwoRogersReflection</code>)</td>
+</tr>
+<tr>
+<td>five-term <code>hA</code>,<code>hB</code>,<code>hC</code></td>
+<td>3</td>
+<td>✅ <strong>proved to follow from Abel</strong> (<code>FiveTwoFiveTermArguments</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Eleven of twelve are discharged. The level-7 numerators now rest on exactly one
+unproved input: Abel's five-term relation on <code>(0,1)</code>.</strong></p>
+<p>That is the whole remaining gap on this branch of the chain. It does not close
+the sum rule — <a href="../qou-trns/"><code>qou-trns</code></a>'s transport is still unformalized, and <code>extend</code> is
+still not identified with the analytic continuation in Lean (<a href="../qou-rstq/"><code>qou-rstq</code></a> item 4,
+closed on paper by Route 15 but not in Lean).</p>
+<p><strong>Standing status, unchanged all session: the 5₂ sum rule is verified to 80 dps,
+unproved.</strong></p>
+<hr>
+<h2>2026-08-08 — CLOSED: all twelve discharged</h2>
+<table>
+<thead>
+<tr>
+<th>group</th>
+<th>count</th>
+<th>where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inversion + Landen</td>
+<td>4</td>
+<td><code>FiveTwoRogersExtend</code> — by construction</td>
+</tr>
+<tr>
+<td>renaming <code>hsw3</code></td>
+<td>1</td>
+<td>trivial</td>
+</tr>
+<tr>
+<td>reflection</td>
+<td>4</td>
+<td><code>FiveTwoRogersReflection.rogersL_reflection</code></td>
+</tr>
+<tr>
+<td>five-term <code>hA</code>,<code>hB</code>,<code>hC</code></td>
+<td>3</td>
+<td><code>FiveTwoFiveTermArguments</code> + <code>FiveTwoAbelFiveTerm</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>numerators_of_abel</code> is unconditional as <code>numerators_of_root</code>. The bean's
+original framing — "nine hypotheses, reflection nearly free, inversion/Landen
+standard analysis, five-term the real work" — was wrong in two places, both
+recorded above: there are <strong>twelve</strong>, and two of the inversion/Landen four were
+<strong>false</strong>, not hard.</p>
+<p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong> This bean was never
+the sum rule; it was the ladder's hypotheses, and those are done.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

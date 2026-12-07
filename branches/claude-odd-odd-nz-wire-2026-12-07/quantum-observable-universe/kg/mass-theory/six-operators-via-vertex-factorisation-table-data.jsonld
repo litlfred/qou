@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/tbl-six-operators-via-vertex-factorisation-table-data",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "label": "tbl:six-operators-via-vertex-factorisation-table-data",
+  "kind": "table",
+  "title": "Realisation of $H_3(q)$ vertex-factorisation slots by the six canonical Reeb-flow operators",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-six-operators-via-vertex-factorisation"
+  ],
+  "tags": [
+    "extracted-table"
+  ],
+  "text": "six-operators-via-vertex-factorisation-table-data.md",
+  "provenance": "authored"
+}

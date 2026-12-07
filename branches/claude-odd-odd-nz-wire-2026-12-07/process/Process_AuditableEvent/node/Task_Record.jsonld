@@ -1,0 +1,32 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_AuditableEvent/node/Task_Record.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/odd-odd-nz-wire-2026-12-07",
+    "sha": "c3786651105498f0d6eb65a8f6212c6973e19aff",
+    "pr": "claude/odd-odd-nz-wire-2026-12-07",
+    "run": "47779120106"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_AuditableEvent/node/Task_Record",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Record the request",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:ServiceTask",
+      "partOf": "https://litlfred.github.io/qou/process/Process_AuditableEvent",
+      "inLane": "https://litlfred.github.io/qou/process/Process_AuditableEvent/lane/Lane_Agent",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/qou/process/Process_AuditableEvent#flow/Flow_1"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/qou/process/Process_AuditableEvent#flow/Flow_2"
+      ],
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "branch": "claude/odd-odd-nz-wire-2026-12-07",
+  "sha": "c378665",
+  "built": "2026-12-07T09:09:49Z (built locally by an agent)",
+  "pr": "12824",
+  "prUrl": "https://github.com/litlfred/qou/pull/12824",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/odd-odd-nz-wire-2026-12-07",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/c3786651105498f0d6eb65a8f6212c6973e19aff",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "v0/papers/quantum-observable-universe/blocks/conj-strong-charge-symmetric/index.html"
+  ]
+}

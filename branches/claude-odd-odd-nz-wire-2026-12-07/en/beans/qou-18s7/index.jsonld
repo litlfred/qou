@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-18s7",
+  "dcterms:title": "Run the six S-polynomial computations against the concrete q-Serre rules: discharge or refute qSerre_is_gs_basis",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T11:58:04Z",
+  "dcterms:modified": "2026-08-10T12:09:11Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-18s7--run-the-six-s-polynomial-computations-against-the.md"
+  },
+  "dcterms:description": "---\n\n## 2026-08-10 — done: the five-rule system is NOT a GS basis\n\n`qSerre_is_gs_basis` was false of the five explicit rules. Producer:\n[`computations/qserre_gs_basis_check.py`](../computations/qserre_gs_basis_check.py)\n→ `qserre-gs-basis-check.witness.json`. Exact arithmetic over `ℚ(q)`.\n\n### The docstring's overlap list was wrong\n\nIt named six \"S-polynomial computations\". Three of them — `(1,3)`, `(1,4)`,\n`(3,4)` — are **not ambiguities at all**: those pairs share a *first* letter,\nand an overlap needs a proper **suffix** of one leading word to equal a proper\n**prefix** of the other. It also recorded `(2,3)` as \"no overlap\", and `(2,3)`\nis one of the two that **fail**.\n\n### What the check actually finds\n\n**Five-rule system: 5 ambiguities, 2 unresolved** — both decisive, each pair of\nreducts genuinely irreducible (so this is non-confluence, not a strategy\nartifact):\n\n| ambiguity | word | one way | the other |\n|---|---|---|---|\n| R2/R3 | `K⁻¹ K E_+` | `E_+` | `q²·K⁻¹ E_+ K` |\n| R2/R4 | `K⁻¹ K E_-` | `E_-` | `q⁻²·K⁻¹ E_- K` |\n\nSame gap twice: nothing rewrites `K⁻¹` past `E_±`, so `K⁻¹ E_± K` is stuck.\nBoth are true identities in `U_q(sl₂)` (`E_+ = q²K⁻¹E_+K` follows from\n`KE_+ = q²E_+K`), so the algebra is fine — the *presentation* was incomplete.\n\n**Seven-rule system** (adding `K⁻¹E_+ → q⁻²E_+K⁻¹`, `K⁻¹E_- → q²E_-K⁻¹`):\n**8 ambiguities, all resolve.**\n\n### Landed\n\n* the two missing rules, with `qSerre_lm_6/7` and monicity proved;\n* `SU2Gen.rank` corrected **again** — the new rules impose\n  `rank K_inv > rank E_+` and `rank K_inv > rank E_-`, which the qou-ix9e\n  ranking violated. Now `E_- < E_+ < K_inv < K`, satisfying all five\n  orientation constraints, each checked by a `qSerre_lm_*` theorem;\n* the axiom's overlap analysis replaced with the computed one, and the axiom\n  restated of the seven-rule system.\n\n### Status of `qSerre_is_gs_basis` now\n\nStill an axiom, but its content changed: it is now a claim about the\n**completed** system, and the critical-pair check **passes**. That is\nverified-but-not-formalised — better than the unverified state qou-ix9e left it\nin, worse than a theorem. Formalising the eight resolutions removes it.\n\n### Tally\n\nFour claims in this file examined by making them checkable; **three were false**\n(`normal_form_exists`, `pbw_monomials_are_normal_forms`, `qSerre_is_gs_basis`),\nplus two ranking errors. The pattern is consistent: every one of them was\nprotected by opacity, and failed as soon as something could check it."
+}

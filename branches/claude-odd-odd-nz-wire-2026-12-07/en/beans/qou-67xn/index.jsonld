@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-67xn",
+  "dcterms:title": "markov identification missing hypotheses",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-11T00:00:00Z",
+  "dcterms:modified": "2026-11-29T10:25:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-jc9f/",
+    "dcterms:identifier": "qou-jc9f",
+    "dcterms:title": "Missing-hypotheses queue (P3)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-67xn--markov-identification-missing-hypotheses.md"
+  },
+  "dcterms:description": "File: `folio/quantum-observable-universe/lean/QOU/FeynmanPathIntegrals/markov_identification.lean`\nThe `markovTrace_branching` theorem is unprovable. It posits an equality between opaque constants `markovTrace` and `sum (markovWeight * spechtPartialTrace)` without any axiomatic branching / Wenzl-bridge decomposition rules that would make it derivable.\n\n\n\nAlso known as `mrid` (its former front-matter header id; the beans CLI uses the filename id `markov_identification`). Recorded 2026-10-04.\n\n## Round 91 Lean 4 + 80-dps Witness Formalization (PR #8487)\n- Module: `QOU.Foundations.SeminormalInversionDescentBranchingBridgeHypothesisLinkStabilisationConjugationFourComponentOperFiltrationJointPeriodBraidSplit`\n- Commit 1 (code + probe): `ac300d2c8e5f49854ec28ab33d09e033225201c1`\n- Commit 2 (`.witness.json`): `e92637de21c829df89a2f80bfc1da64dc805a438`\n- PR: https://github.com/litlfred/qou/pull/8487\n\n## 2026-11-22 — id renamed `markov_identification` → `qou-67xn` (bean-hygiene, owner-approved)\n\nSession https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. The old id contained underscores, which the tracker's id pattern `[A-Za-z0-9-]+` rejects, so `scripts/check-beans.sh` reported this file as having no id and every `beans` query missed it. Renamed on the owner's approval of qou-w3yy (project-chat card, 2026-11-22 21:53Z). Content unchanged; the old id stays greppable here.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

@@ -1,0 +1,1945 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The carrier table straddles TWO disagreeing chi sources — A&lt;=4 reads a rust chain whose witness records 8ms for a 15-minute computation (qou-k54t)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k54t",
+  "dcterms:title": "The carrier table straddles TWO disagreeing chi sources — A<=4 reads a rust chain whose witness records 8ms for a 15-minute computation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T11:14:56Z",
+  "dcterms:modified": "2026-11-29T10:23:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k54t--the-carrier-table-straddles-two-disagreeing-chi-so.md"
+  },
+  "dcterms:description": "## The question this answers\n\nLast turn's loose thread: in `carrier_table_convention_d_rederivation.py`,\n`𝒜 = B_AME/(m_e·S)` moved ~30 % for ⁵Li and ⁶Li under the intra-ordering\nregeneration but was **unchanged** for ²H, ³H, ³He and ⁴He, though every atom's\ncaches were regenerated. I recorded it as unexplained. It is not a structural\ninvariance.\n\n## The light atoms are bit-identical, not merely within tolerance\n\nComparing the witness at `c3b11a07f5` (2026-08-26) against today's re-run:\n\n| atom | `m_e·S` before | after | ratio |\n|---|---|---|---|\n| ²H | 0.346713766129367267 | 0.346713766129367267 | **1.0** |\n| ³H | 0.47196856312508015 | 0.47196856312508015 | **1.0** |\n| ³He | 0.314121863371399832 | 0.314121863371399832 | **1.0** |\n| ⁴He | 0.384481710104210974 | 0.384481710104210974 | **1.0** |\n| ⁵Li | 0.256849955461560025 | 0.410756668087517243 | 0.6253092778 |\n| ⁶Li | 0.296554673175081457 | 0.386145182858856575 | 0.7679874988 |\n\nIdentical to 18 digits. So for A ≤ 4 the quantity does not depend on the\nregenerated data **at all**.\n\n## Because the two halves of the table read DIFFERENT χ SOURCES\n\n`rederive()` takes both characters from a cache:\n\n```python\nrows = reeb[\"data\"][\"per_atom\"][atom][\"by_partition\"]\nr_free = mp.mpf(str(r[\"chi_free\"])) / d\nr_atom = mp.mpf(str(r[\"chi_atom\"])) / d\n```\n\nOnly `y_λ` is recomputed. So the chain is\n\n    A ≤ 4:  atom-chi-rust-{d,t,3he,4he}  ->  binding-reeb-phase-decomposition\n            (2026-07-06)                 ->  carrier table\n    A ≥ 5:  the regenerated nucleon caches -> chi_free_via_frobenius (live)\n                                          -> carrier table\n\nTwo different producers, and **they disagree**. Comparing\n`atom-chi-rust-4he.data.atom` against `chi-helium-4-h12-at-q0-50dps`, both\nclaiming `χ^λ(β_⁴He)` at q₀, over the same 77 partitions:\n\n- **exact agreements: 2 / 77**\n- max relative difference **827.91**\n- the ratio rust/canonical ranges **−826.91 … +815.44**\n\n**The only two that agree are `(12)` and `(1¹²)`** — the two one-dimensional\nrepresentations. That is the diagnostic signature. A normalisation or a\nconvention scale would move every block by *one* ratio, including those two.\nA 1-dimensional character is a product of per-letter scalars, so it is fixed by\nthe letter **multiset** and blind to the **order** — and I verified earlier that\nthe grouped and borromean words are exactly the same multiset reordered\n(lengths 23/35/35/47, `Counter` equality). So the two witnesses hold the same\nletters in a different order: **one is grouped, one is borromean.**\n\n## 🛑 And the timestamp says the opposite — do not read `computedAt` here\n\n`atom-chi-rust-*` are stamped **2026-09-05T08:59–09:25**, *after* the ruling\ncommit `7db032fb48` (07:53:55), and `compute_atom_chi_rust.py` calls\n`atom_braid_word_3A(Z, N, include_inter=...)` with no `intra_order`, i.e. the\nborromean default. By provenance they look current.\n\nThey are not. **Their recorded `durationMs` is 8–11.** Eight milliseconds is\nnot 77 characters at 50 dps — and the commit they carry, `369a9d828a`\n(09:03:09), is *\"witness(qou-t0wm): refresh scriptHash on D/T/3He — the\ndocstring warning left them self-stale\"*, a **metadata refresh**. The payload\nwas never recomputed; only its stamps were.\n\nMeasured directly: a genuine `compute_atom_chi_rust.py 4He` has been running\n**over 15 minutes** against that recorded 8 ms. Whatever produced the committed\nfile, it was not this producer computing anything.\n\nThis is the same error class this corpus has recorded twice before — reading a\n`computedAt` as the date a value changed — arriving through a third route:\n**a metadata-refresh commit that moves the stamp and not the number.**\n\n## What this means for work already landed\n\nThe three anchors re-pinned earlier today (`qou-8jfh`) were ⁵Li/⁶Li, on the\n**live** side, and two independent routes agreed on the new values — that stands.\nBut the table as a whole is now **internally inconsistent**: A ≥ 5 on the\nborromean word, A ≤ 4 on the grouped one. `anchor_kappaD_reproduced`\n(6.4161462) and `anchor_kappa4He_reproduced` (73.5943) are **passing against\nstale data on both sides of the comparison** — a false green, not a check.\n\n## What is NOT established\n\n- Which of the two χ witnesses is right. Both are post-ruling by stamp; only one\n  can be borromean, and the multiset argument says they differ in order, not\n  which order is correct.\n- Whether `compute_atom_chi_rust.py` re-run to completion reproduces the\n  canonical caches. That run is **still in flight** and is the direct test.\n- Whether other consumers of `atom-chi-rust-*` are affected. `git grep` finds it\n  in at least five further producers (`binding_depth_stratified_rust.py`,\n  `binding_depth_stratified_knot_weighted.py`,\n  `binding_depth_stratified_selfconj.py`, `binding_heat_kernel_weight_probe.py`,\n  `audits/q0_witness_read_dataflow_audit.py`). Untriaged.\n\n## Note on the middle link\n\nRe-running `binding_reeb_phase_decomposition.py` moved all 148 values, but only\nby **7.99e-7 … 3.21e-6** — consistent with its inputs being stale rather than\nrefreshed. That run was **reverted, not committed**: the container records\nnumpy 2.5.0 → 2.4.6, python 3.13.12 → 3.11.15 and scipy 1.18.0 → 1.17.1\nagainst the witness on disk, and committing it would weaken the provenance\nrecord for a 1e-6 move.\n\n\n## 🛑 RETRACTION — the `durationMs` argument above is WRONG\n\nI wrote: *\"Their recorded `durationMs` is 8–11. Eight milliseconds is not 77\ncharacters at 50 dps … The payload was never recomputed; only its stamps\nwere.\"* **That reasoning is invalid — I read the wrong field.**\n\n`durationMs` is not the computation time. The committed ⁴He witness records, in\nits own data block:\n\n    atom.compute_time_sec  977.7418208122253   (16.3 min)\n    free.compute_time_sec  454.92478799819946   (7.6 min)\n\na genuine **~24-minute** computation, alongside `durationMs: 8`. And a\ndeuteron run I performed today records `durationMs: 9` while being a real,\ncomplete run. So `durationMs` measures something else (witness assembly), and\nit **cannot discriminate a computed witness from a refreshed one** in either\ndirection.\n\nThe claim that the ⁴He payload \"was never recomputed\" is withdrawn. It was\nrecomputed, for 24 minutes.\n\n**Contaminated:** this bean's body above, and commit `6e9557d5ce`, both pushed.\nNothing else quotes it.\n\n## The CONCLUSION survives — established by the direct test instead\n\nThe cheap case settles it. `compute_atom_chi_rust.py D` (n=6, 11 partitions)\nrun today, three-way against the canonical borromean cache:\n\n| comparison | exact | max \\|rel\\| |\n|---|---|---|\n| rust **OLD** (committed) vs canonical | **2 / 11** | 21.335035 |\n| rust **NEW** (run today) vs canonical | **11 / 11** | **1.0924651e-49** |\n| rust OLD vs rust NEW | 2 / 11 | 21.335035 |\n\nSo the producer, run today, reproduces the canonical caches **exactly**, and\nthe committed values are the grouped word. The straddle is real; only my\nargument for it was wrong. The 2-of-11 that agreed in the OLD comparison are\nagain the two one-dimensional reps, so the multiset/order signature holds.\n\n## 🛑 And the MECHANISM is unexplained — my second theory is also wrong\n\nI supposed the runs might have fallen between the two ruling commits. They did\nnot. **`7db032fb48` (07:53:55) is the commit that introduced\n`intra_order: str = \"borromean\"` as the default**, and every rust run is\nstamped 08:59–09:25, *after* it. `deb9ff5728` (09:06:48) only touches\ndocstrings.\n\nSo a producer defaulting to borromean, run an hour after that default landed,\nwrote grouped values. **I do not know why**, and I am not guessing a third\ntime. One untested candidate worth recording, because the same commit\nintroduces it: `_NUCLEON_WORDS_Q0` is a **module-level cache**, documented as\n*\"built on first use\"*. A long-lived process that populated it before the\nchange would keep returning grouped words for its whole lifetime regardless of\nthe source on disk. That is a hypothesis, not a finding — testing it means\nreproducing the process lifetime, which I have not done.\n\n## Repaired so far\n\n`atom-chi-rust-{d,t,3he}` regenerated today and now match the canonical\ncaches. `atom-chi-rust-4he` is in flight (~24 min by its own recorded\n`compute_time_sec`).\n\nUntil it lands the rust family is itself split — D/T/³He borromean, ⁴He\ngrouped — which is a *worse* straddle than before, so this must not be left\nhalf-done.\n\n\n## 🛑 CORRECTION — \"five other consumers\" was a truncated grep, not a count\n\nI reported the blast radius as *\"at least five further producers\"* and listed\nfive. That list was the output of a `head -5`; I reported the truncation as the\ncount. Measured properly (`git grep -ln atom-chi-rust -- '*.py'`, excluding\n`_deprecated`):\n\n| | count |\n|---|---|\n| files referencing `atom-chi-rust` | **67** |\n| of those, actually pulling χ values (`chi_lambda` / `by_partition`) | **63** |\n| mention-only | 4 — `q0_witness_read_dataflow_audit`, `binding_log_scale_investigation`, `binding_reeb_ratio_rho_free`, `threerow_chi_sparse` |\n| readers that emit a committed witness of their own | **35** |\n| of those 35, dated **pre-ruling** | **34** |\n| dated on/after 2026-09-06 | **1** |\n\nSo the surface is **63 producers**, not five — an order of magnitude out, and\nin the direction that matters.\n\n## What that does and does not license\n\nIt does **not** license calling 34 witnesses stale-and-wrong. A pre-ruling date\nis expected wherever nobody re-ran a producer, and whether each output *moves*\nis unmeasured.\n\nWhat is different here from an ordinary staleness date: these 63 read a source\nthat is **now measured to have moved**, and moved by a lot — the committed rust\ncaches disagreed with canonical on 9 of 11 deuteron blocks (max 21.3) and 75 of\n77 ⁴He blocks (max 827.9). That is stronger evidence than a timestamp, because\nthe input change is demonstrated rather than inferred. It still is not a\nper-producer measurement.\n\nThe right next step is the dating pass already committed as\n`computations/audits/date_failing_witnesses_against_pre_regeneration.py`,\npointed at this population rather than at the failing set — it distinguishes\n\"would move\" from \"already recorded as moved\" without re-running 63 producers.\n\n\n## Does this reach the paper? Yes — and the repair moved it TOWARD the paper\n\nI first checked whether any content block cites the four chain witnesses\ndirectly: **zero**. That was the wrong question — content cites *downstream*\nwitnesses. Of the **35** downstream witnesses, **3 are cited from `content/`**:\n\n| witness | cited by | date | state |\n|---|---|---|---|\n| `binding-depth-stratified-knot-weighted` | `mass-theory/depth-stratified-frobenius-reciprocity.ts` (`computation.witness`) | 2026-08-29 | `allPassed=false` already |\n| `binding-rotation-phase-lead` | `mass-theory/binding-alpha-shift-extension-context.md` — **quoted in prose** | 2026-09-04 | `allPassed=true` |\n| `delta-lambda-l1-ceiling-sign-prune` | `lean/QOU/BraidsAndKnots/DeltaLambdaL1Ceiling.lean` (docstring provenance) | 2026-09-05 | `allPassed=true` |\n\nOnly the second is a **number a reader sees**. The block states:\n\n> *\"Per `binding-rotation-phase-lead.witness.json`, the deuteron's full\n> Markov-weighted q-Reeb phase aggregation gives ρ_full(D) = **14.6673**\n> MeV/rad.\"*\n\n## The three-way comparison, and it is not what I expected\n\nRe-running `binding_rotation_phase_lead.py` with `atom-chi-rust-{d,t,3he}`\nrepaired moved **30 of 36** data fields. For the field the paper quotes,\n`aggregations.S3_markov.rho_needed.D`:\n\n| | value | vs the paper's figure |\n|---|---|---|\n| paper prose | 14.6673 | — |\n| witness **as committed** | **177.422** | **12.0964×** |\n| witness **re-run today** | **14.9402** | **1.861 %** |\n\n**The committed witness already disagreed with the paper by a factor of 12\nbefore I touched anything.** The repair did not break the paper number — it\nbrought the witness from 12× away to within 1.9 % of it.\n\nThat is an independent consistency check on the repair that I did not\nconstruct: the paper's own recorded figure, written when the chain was\npresumably coherent, is reproduced to ~2 % by the fixed inputs and not at all\nby the stale ones. It is corroboration, not proof — 1.9 % is not agreement,\nand I have not established when or why the committed witness diverged.\n\nAlso notable: `S3_markov.rho_needed.3He` was **`null`** in the committed\nwitness and is **56.6306** now — the ³He leg could not be computed from the\nstale caches at all.\n\n## Severity, bounded\n\nThe chain feeds 63 producers, but only **one** reader-facing number, and that\nnumber is currently *better* served by the repair than by the committed state.\nThe `.lean` citation is a docstring provenance line, not a proof dependency.\nThe `.ts` citation points at a witness already failing.\n\n\n## The 1.9 % residual — my hypothesis was wrong, and the real timeline is better\n\nI closed the last note guessing the 1.9 % gap between the paper's 14.6673 and\nthe re-run's 14.9402 \"may be the ⁴He leg, which is still stale\". **It cannot\nbe.** `binding_rotation_phase_lead.py` computes `aggs[\"S3_markov\"][name]` per\natom, from that atom's own `chi_free`/`chi_atom` only, and then\n`rho[iso] = AME[iso] / vals[iso]`. The deuteron figure depends on\n`atom-chi-rust-d` alone — already repaired and verified exact against\ncanonical. ⁴He does not enter it.\n\n### What the history actually says\n\n`rho_needed.D` across every commit that touched the witness:\n\n| commit | date | value |\n|---|---|---|\n| `52c68267f2` | witness `computedAt` **2026-06-22** | **14.669** |\n| `831980f1ce` | 2026-09-04 — *\"q0(a): the nine y_lambda consumers re-run\"* | **177.422** |\n| `3b0c808122` | 2026-09-07 (this session) | **14.9402** |\n\n`52c68267f2` is **the same commit that wrote 14.6673 into the paper**\n(found with `git log -S \"14.6673\"`). So the prose and its witness agreed to\n0.012 % when the figure was written. The number was correct as published.\n\nIt broke on **2026-09-04**, at a commit whose own message says it re-ran a set\nof consumers — and it broke to **12.0964×**. Today's re-run, with the χ inputs\nrepaired, restores it to **1.861 %** of the published value.\n\n### So the 1.9 % is the expected part and the 12× was the defect\n\nA ~2 % move is what an intra-nucleon reordering *should* do to a phase\naggregation. A 12× move is not. The published figure was right, the committed\nwitness was wrong for three days, and the repair recovers the published value\nto within the size of the ruling's own effect.\n\n### Mechanism NOT asserted\n\nThe breaking commit re-ran consumers with refreshed `y_λ`. Whether the 12×\ncame from a `y_λ`-against-stale-χ straddle, or from something else in that\npass, is **not measured** — and note the timing does not obviously fit a\nword-order cause: 2026-09-04 is the day *before* the intra-ordering ruling, so\nthe χ that run read were grouped and correct at the time. I have guessed at\ntwo mechanisms this session and been wrong twice; this one stays open.\n\nWhat is measured is the shape: **published value, three-day 12× excursion,\nrecovery to 1.9 %** — and that the recovery required repairing the χ source,\nnot touching the paper.\n\n## The triage rule DECIDES the 34, and the answer is the inconvenient one (2026-09-07)\n\n`computations/probes/one_dim_reps_are_blind_to_intra_order_probe.py` (6/6)\nestablishes that the intra-ordering ruling leaves exactly the two 1-dimensional\nreps invariant — the trivial `(n)` and the sign `(1^n)` — and moves every\nhigher-dimensional block. That is a theorem, not a heuristic: a 1-dim\ncharacter is a product of per-letter scalars, and a product is commutative, so\nit is fixed by the letter multiset and blind to the order.\n\nSo a producer reading only `(n)` or `(1^n)` is unaffected; anything else is\nstale. That was meant to shrink the re-run population. **It does not shrink it\n— it decides it, and the decision is \"essentially all of them.\"**\n\nMeasured over the 68 `atom-chi-rust-*` readers:\n\n| class | count |\n|---|---|\n| consumes higher-dimensional blocks — **STALE** | **64** |\n| 1-dim selectors only — safe | **0** |\n| reads the file but not the chi | 4 |\n\nThe four exempt are `q0_witness_read_dataflow_audit.py`,\n`binding_log_scale_investigation.py`, `binding_reeb_ratio_rho_free.py`,\n`threerow_chi_sparse.py`.\n\n**The 64 is an UPPER BOUND on staleness, not a measurement of it.** The\nclassifier is a regex over source and takes \"consumes all blocks\" as the\nconservative default — anything not provably 1-dim-only is called stale. A\nproducer that iterates every block can still have the higher ones cancel in its\noutput. So the honest reading is: *64 cannot be shown safe by inspection*, and\neach still needs either a re-run or an argument.\n\nWhat the rule is worth is that it closes the hope of an exempt subset. Nobody\nshould now spend a pass looking for one — there is none above the ULP.\n\n**A second use, unmeasured.** The invariance is also a CHECK on any future\nregeneration: if a regeneration moves a 1-dim block by more than the `qou-07ts`\nULP (~2e-50), it changed the letters and not merely their order, which is a\ndifferent and larger claim than the ruling makes. The probe asserts this in\nboth directions already.\n\n## The false green breaks — and one of my own three re-pins was on stale data (2026-09-07)\n\nWith the rust family uniform and the chain re-run\n(`binding_reeb_phase_decomposition` → `carrier_table_convention_d_rederivation`),\n`carrier_saturation_mechanism_probe` goes **10 assertions, 3 FAILURES**:\n\n| assertion | computed | expected | verdict |\n|---|---|---|---|\n| `anchor_kappaD_reproduced` | 29.0753769712 | 6.4161462 | **FAIL** — the false green |\n| `anchor_kappa4He_reproduced` | 702.409002162 | 73.5943 | **FAIL** — the false green |\n| `carrier_band_ratio_pinned` | 10.1965869286 | 1.50250 | **FAIL** — *my re-pin, on stale data* |\n| `anchor_kappa5Li_reproduced` | 64.1028242404 | 64.10282 | PASS |\n| `li6_amplification_reproduced` | 82.8548137339 | 82.85481 | PASS |\n\n**Two of my three re-pins from the previous session were right and one was\nnot.** ⁵Li (64.10282) and ⁶Li (82.85481) reproduce exactly, because those two\natoms are not among the four whose caches changed. The third, `1.8375 →\n1.50250`, was derived from the light atoms while their caches were still on the\ngrouped word — the same error class this whole arc is about, committed by me\nwhile fixing it.\n\n### But the replacement is NOT 10.1966, because that number straddles two words\n\n`carrier_band_ratio_pinned` is `max/min` of `m_e·S` over A=2…6. ⁵Li and ⁶Li take\ntheir **atom** χ from `chi-lithium-{5,6}-h{15,18}-at-q0-50dps-matrix-m.witness.json`,\nand both were last touched **2026-08-15** — twenty-one days before the ruling\n(`7db032fb48`, 2026-09-05 07:53:55). Neither carries a `computedAt` or a\n`scriptHash` at all, so the witness cannot date itself; git had to.\n\nSplit by word, the ratio is not 10.2 under *either*:\n\n| population | max/min |\n|---|---|\n| all six — **what is pinned** | **10.196587** |\n| repaired four (borromean) | 1.899285 |\n| stale two (grouped) | 1.063736 |\n\nSo the factor of ten is **the gap between the two groups**, not a property of\neither: the four light atoms sit at `m_e·S ≈ 0.040–0.077` while the two Li sit\nat `0.386–0.411`. Pinning 10.1966 would launder a mixed-word ratio into a\nregression anchor, which is worse than leaving the assertion red.\n\n### The producer-side fix exists and the producer already warned about it\n\n`chi_via_rust_lossless.py` regenerates both (`--fresh 5Li 6Li`), and its own\nsource carries the warning this arc keeps re-deriving:\n\n> `--fresh` EXISTS BECAUSE THE REUSE BRANCH CANNOT SEE A CONVENTION CHANGE. It\n> gates on completeness … so a cache computed under a SUPERSEDED CONVENTION is\n> \"complete\" and is served forever. Worse, the hit still calls `_stamp_anchor`,\n> which rewrites the file — so a routine re-run leaves it looking freshly\n> regenerated while every number in it is stale.\n\nThat last clause explains the missing `computedAt`: a re-run *touches* these\nfiles without recomputing them, so their git date is evidence about stamping,\nnot about the numbers.\n\n## `computedAt` after a ruling does NOT mean computed on post-ruling data (2026-09-07)\n\nBlast radius of the stale ⁵Li/⁶Li caches, measured. A grep for `matrix-m`\nreturns **24** files, but that matches the whole matrix-M producer family. Only\n**4** name the Li caches specifically:\n\n- `deltalambda/carrier_table_convention_d_rederivation.py`  ← the chain\n- `deltalambda/carrier_saturation_mechanism_probe.py`       ← the chain\n- `deltalambda/li6_h18_amplification_discriminator_probe.py` ← the chain\n- **`delta_lambda_empirical_tabulation.py`** ← not previously in scope\n\nSo the radius is contained, which is the good news. The fourth one carries the\nfinding.\n\n`delta-lambda-empirical-tabulation.witness.json` has\n`computedAt: 2026-09-06T06:47:25Z` — **after** the intra-ordering ruling\n(`7db032fb48`, 2026-09-05 07:53:55). By the ordinary staleness test it is fresh.\nIt is not: it reads\n`chi-lithium-{5,6}-h{15,18}-at-q0-50dps-matrix-m.witness.json`, which were last\ntouched **2026-08-15** and are still on the grouped word.\n\n**So the producer ran after the ruling and consumed pre-ruling data, and\n`computedAt` cannot tell those apart.** It records when the *producer* ran, not\nwhen its *inputs* were computed. This is the `scriptCommitSha` confusion one\nlevel out: a timestamp on the wrong object.\n\nThe general form, worth carrying: **a witness is only as fresh as the oldest\ncache in its read cone**, and no field in the witness schema records that. The\nexisting import-cone audit\n(`witness_import_cone_staleness_audit.py`) keys on *module* drift, not on\n*witness-input* drift, so it does not cover this either.\n\n**Second, smaller observation on the same file:** it reports\n`allPassed: True` with `assertions: 0`. A witness asserting nothing is vacuously\ngreen. That may be deliberate for a tabulation rather than a test, but it means\nits green says nothing about the staleness above, and a sweep counting green\nwitnesses counts it.\n\nIt needs re-running once the Li caches land; it is not in the chain I have been\nre-running, and nothing would have flagged it.\n\n## CORRECTION: all three of my re-pins were on bad data, not one (2026-09-07)\n\nAbove I wrote *\"Two of my three re-pins from the previous session were right and\none was not.\"* **That is wrong, and the two I called right are the worse case.**\n\n`rederive_large_a` builds ⁵Li/⁶Li from two halves with different provenance:\n\n| half | source | computed | word |\n|---|---|---|---|\n| atom χ | `chi-lithium-{5,6}-h{15,18}-…-matrix-m.witness.json` | 2026-08-15 | **grouped** |\n| free χ | `chi_free_frobenius` → `chi-{proton,neutron}-h3-at-q0-50dps` | **2026-09-06 03:15** | **borromean** |\n\nThe ruling landed 2026-09-05 07:53:55, so the free half is post-ruling and the\natom half is three weeks pre-ruling. **⁵Li's and ⁶Li's `m_e·S` therefore straddle\ntwo braid words inside a single atom's value** — not across atoms, which is what\nI described earlier, but within one.\n\nSo `anchor_kappa5Li_reproduced` (64.10282) and `li6_amplification_reproduced`\n(82.85481) are pinned to **straddled** quantities. They pass today only because\nthe straddle is itself unchanged.\n\n**Falsifiable prediction, recorded before the answer arrives:** when the Li atom\ncaches finish regenerating to the borromean word, both will move and both\nassertions will FAIL. If they do not move, my account of the mechanism is wrong\nand this whole section needs redoing.\n\n## And the A≤4 / A≥5 asymmetry I left \"unmeasured\" is a two-layer cache\n\n`b47a1b949d`'s own message ended *\"Why the quantity is stable for A ≤ 4 and not\nA ≥ 5 is unmeasured.\"* Measured now, and it is not about the physics at all:\n\n    binding-reeb-phase-decomposition.witness.json  computedAt\n      on origin/main                               2026-07-06T15:51:08Z\n      at b47a1b949d (last session)                 2026-07-06T15:51:08Z\n      after this session's re-run                  2026-09-07T13:11:27Z\n\nTwo months frozen, through last session's commit. The light atoms (A ≤ 4) read\ntheir per-partition data **from that witness**, so re-running the carrier table\nalone could not move them — their input was itself a stale cache. The Li legs\n(A ≥ 5) go through `rederive_large_a`, which recomputes from source **every run**\nwith no intermediate witness, so they picked up drift immediately.\n\n**The general form:** a consumer that reads a witness is insulated from upstream\nchange; one that recomputes is not. From outside they are indistinguishable —\nsame script, same invocation, same output shape — and the insulated one is the\ndangerous one, because its stability reads as *agreement* rather than as *not\nhaving looked*.\n\n`origin/main`'s carrier witness is itself dated 2026-08-26 with the producers\nunchanged since, so main's committed numbers were eleven days stale against\ntheir own inputs before any of this started.\n\n\n---\n\n## Downstream consequence, from `qou-n5kp` (PR #7161) — a consumer of your 4He regeneration was never re-run\n\nNot a criticism of the regeneration, which is right. Recording where it\nlanded, because the number a reader sees changed and this bean owns the\ninput.\n\n`atom-chi-rust-4he.witness.json` was regenerated at `8e52020e64`\n(2026-09-07 13:11, this bean). `computations/binding-rotation-phase-lead.witness.json`\nwas last written at `500e283706` (2026-09-07 11:51, also this bean) — 80\nminutes earlier — and reads that chi cache. It was not re-run, so it went\nstale the moment the 4He leg moved.\n\nMeasured by running the **unmodified** producer from `main` (so this is the\ndrift alone, not the float64 fix that PR #7161 also lands):\n\n| field | committed at `500e283706` | live inputs |\n|---|---:|---:|\n| `S1_unweighted.spread_pct` | 528.44 | 1283.29 |\n| `S2_dim.spread_pct` | 17254.06 | 402.26 |\n| `S3_markov.spread_pct` | 417.02 | 2303.18 |\n| **`tightest.aggregation`** | **S3_markov (417 %)** | **S2_dim (402 %)** |\n\nThat last row is the probe's own headline — which aggregation gives the\ntightest constant binding scale ρ. It names a different aggregation now.\n\n**It is your 4He leg specifically, and the evidence is what did NOT move.**\nAll four `A3_pair_spread_pct` (T,³He only) and both `DTHe3_spread_*`\n(D/T/³He only) reproduce **byte-identically**. Only the *full* spreads — the\nones that include ⁴He — moved. Nothing else in the input cone is implicated.\n\nPR #7161 carries the refreshed witness (it had to re-run the producer to fix\na float64 defect, and the re-run picks the drift up whether or not one wants\nit). **No action needed on this bean from my side**; flagging it because the\nconclusion moved under a bean that is still `todo`, and whoever finishes the\ncarrier-table work should know the rotation-phase lead now points at S2_dim.\n\nTwo sibling consumers of this producer exist and were NOT re-run or checked\nhere: `charge_slambda_reeb_phase_crack.py` cites the d0 block's ρ values in\ncomments, and `he3_tritium_cosh_asymmetry_diagnosis.py` cites\n`strong_channel_rho`. Both cite D/T/³He quantities, which are byte-stable,\nso they are probably unaffected — but that is an inference from the\nbyte-identity above, not a measurement of those two files.\n\n## 2026-11-21 (PR #8697)\n\nbinding-a3plus-full-theta-assembly and binding-a3plus-joint-ji-combiner re-run on the 2026-09-13 Reeb witness (y_λ unchanged, every Δθ moved). ³He volume-scaled μ₀ |rel_err| 4.9 % → 78.5 %; D 264 % → 19.6 %. Combiner read-check now reads the assembly witness live (was literal 0.7587) and passes.\n\n## 2026-11-21 owner card + #8722\n\n#8697 merged with a scope note: the A≥3 numbers are on atom_braid_word_3A (Borromean intra order, 2026-09-05) whose bond letters the 2026-11-15 γγ ruling supersedes; the old ³He 4.9 % was the grouped word. Comparison arm on the #7741 candidate (nucleon V³, bond V³, two site arms) in #8722: μ₀ |rel_err| 90.8/95.5/95.7/97.0 % (D/T/³He/⁴He) vs production 19.6/82.1/78.5/93.3 %; arms agree to 1e-4; adopts nothing. Real redo waits on #7876.\n\n## 2026-11-21 γγ closure volumes (PR #8749)\n\nPre-registered SnapPy + Regina run on 20 γγ closures (nucleon V³/V⁶, free and bonded, arms L/R, A ≤ 4). N3 = L6a4 (7.32772475…, = 8G to 5e-51); N6 = L12a1882 (21.6315987). No atom closure is hyperbolic for A ≥ 2: free = split, bonded = composite (V³: Borromean # P₄ per bond, P₄ = Borromean with one component doubled, JSJ L6a4 + pants×S¹). v₃‖M‖ = A·Vol(B) for V³ (bond adds 0) vs production VOL_K (1, 8₁₁, 1, 2)·Vol(B). Arms identical. Which invariant replaces Vol(K_bind) is an open owner decision; adopts nothing.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-k54t/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-k54t</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>The carrier table straddles TWO disagreeing chi sources — A&lt;=4 reads a rust chain whose witness records 8ms for a 15-minute computation</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-07T11:14:56Z">2026-09-07 11:14 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:23:28Z">2026-11-29 10:23 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k54t--the-carrier-table-straddles-two-disagreeing-chi-so.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-k54t--the-carrier-table-straddles-two-disagreeing-chi-so.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-k54t</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-07T11:14:56Z">2026-09-07 11:14 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:28Z">2026-11-29 10:23 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>The question this answers</h2>
+<p>Last turn's loose thread: in <code>carrier_table_convention_d_rederivation.py</code>,
+<code>𝒜 = B_AME/(m_e·S)</code> moved ~30 % for ⁵Li and ⁶Li under the intra-ordering
+regeneration but was <strong>unchanged</strong> for ²H, ³H, ³He and ⁴He, though every atom's
+caches were regenerated. I recorded it as unexplained. It is not a structural
+invariance.</p>
+<h2>The light atoms are bit-identical, not merely within tolerance</h2>
+<p>Comparing the witness at <a href="https://github.com/litlfred/qou/commit/c3b11a07f5"><code>c3b11a07f5</code></a> (2026-08-26) against today's re-run:</p>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th><code>m_e·S</code> before</th>
+<th>after</th>
+<th>ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>²H</td>
+<td>0.346713766129367267</td>
+<td>0.346713766129367267</td>
+<td><strong>1.0</strong></td>
+</tr>
+<tr>
+<td>³H</td>
+<td>0.47196856312508015</td>
+<td>0.47196856312508015</td>
+<td><strong>1.0</strong></td>
+</tr>
+<tr>
+<td>³He</td>
+<td>0.314121863371399832</td>
+<td>0.314121863371399832</td>
+<td><strong>1.0</strong></td>
+</tr>
+<tr>
+<td>⁴He</td>
+<td>0.384481710104210974</td>
+<td>0.384481710104210974</td>
+<td><strong>1.0</strong></td>
+</tr>
+<tr>
+<td>⁵Li</td>
+<td>0.256849955461560025</td>
+<td>0.410756668087517243</td>
+<td>0.6253092778</td>
+</tr>
+<tr>
+<td>⁶Li</td>
+<td>0.296554673175081457</td>
+<td>0.386145182858856575</td>
+<td>0.7679874988</td>
+</tr>
+</tbody>
+</table>
+<p>Identical to 18 digits. So for A ≤ 4 the quantity does not depend on the
+regenerated data <strong>at all</strong>.</p>
+<h2>Because the two halves of the table read DIFFERENT χ SOURCES</h2>
+<p><code>rederive()</code> takes both characters from a cache:</p>
+<pre><code class="language-python">rows = reeb["data"]["per_atom"][atom]["by_partition"]
+r_free = mp.mpf(str(r["chi_free"])) / d
+r_atom = mp.mpf(str(r["chi_atom"])) / d
+</code></pre>
+<p>Only <code>y_λ</code> is recomputed. So the chain is</p>
+<pre><code>A ≤ 4:  atom-chi-rust-{d,t,3he,4he}  ->  binding-reeb-phase-decomposition
+        (2026-07-06)                 ->  carrier table
+A ≥ 5:  the regenerated nucleon caches -> chi_free_via_frobenius (live)
+                                      -> carrier table
+</code></pre>
+<p>Two different producers, and <strong>they disagree</strong>. Comparing
+<code>atom-chi-rust-4he.data.atom</code> against <code>chi-helium-4-h12-at-q0-50dps</code>, both
+claiming <code>χ^λ(β_⁴He)</code> at q₀, over the same 77 partitions:</p>
+<ul>
+<li><strong>exact agreements: 2 / 77</strong></li>
+<li>max relative difference <strong>827.91</strong></li>
+<li>the ratio rust/canonical ranges <strong>−826.91 … +815.44</strong></li>
+</ul>
+<p><strong>The only two that agree are <code>(12)</code> and <code>(1¹²)</code></strong> — the two one-dimensional
+representations. That is the diagnostic signature. A normalisation or a
+convention scale would move every block by <em>one</em> ratio, including those two.
+A 1-dimensional character is a product of per-letter scalars, so it is fixed by
+the letter <strong>multiset</strong> and blind to the <strong>order</strong> — and I verified earlier that
+the grouped and borromean words are exactly the same multiset reordered
+(lengths 23/35/35/47, <code>Counter</code> equality). So the two witnesses hold the same
+letters in a different order: <strong>one is grouped, one is borromean.</strong></p>
+<h2>🛑 And the timestamp says the opposite — do not read <code>computedAt</code> here</h2>
+<p><code>atom-chi-rust-*</code> are stamped <strong>2026-09-05T08:59–09:25</strong>, <em>after</em> the ruling
+commit <a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a> (07:53:55), and <code>compute_atom_chi_rust.py</code> calls
+<code>atom_braid_word_3A(Z, N, include_inter=...)</code> with no <code>intra_order</code>, i.e. the
+borromean default. By provenance they look current.</p>
+<p>They are not. <strong>Their recorded <code>durationMs</code> is 8–11.</strong> Eight milliseconds is
+not 77 characters at 50 dps — and the commit they carry, <a href="https://github.com/litlfred/qou/commit/369a9d828a"><code>369a9d828a</code></a>
+(09:03:09), is <em>"witness(<a href="../qou-t0wm/">qou-t0wm</a>): refresh scriptHash on D/T/3He — the
+docstring warning left them self-stale"</em>, a <strong>metadata refresh</strong>. The payload
+was never recomputed; only its stamps were.</p>
+<p>Measured directly: a genuine <code>compute_atom_chi_rust.py 4He</code> has been running
+<strong>over 15 minutes</strong> against that recorded 8 ms. Whatever produced the committed
+file, it was not this producer computing anything.</p>
+<p>This is the same error class this corpus has recorded twice before — reading a
+<code>computedAt</code> as the date a value changed — arriving through a third route:
+<strong>a metadata-refresh commit that moves the stamp and not the number.</strong></p>
+<h2>What this means for work already landed</h2>
+<p>The three anchors re-pinned earlier today (<a href="../qou-8jfh/"><code>qou-8jfh</code></a>) were ⁵Li/⁶Li, on the
+<strong>live</strong> side, and two independent routes agreed on the new values — that stands.
+But the table as a whole is now <strong>internally inconsistent</strong>: A ≥ 5 on the
+borromean word, A ≤ 4 on the grouped one. <code>anchor_kappaD_reproduced</code>
+(6.4161462) and <code>anchor_kappa4He_reproduced</code> (73.5943) are <strong>passing against
+stale data on both sides of the comparison</strong> — a false green, not a check.</p>
+<h2>What is NOT established</h2>
+<ul>
+<li>Which of the two χ witnesses is right. Both are post-ruling by stamp; only one
+can be borromean, and the multiset argument says they differ in order, not
+which order is correct.</li>
+<li>Whether <code>compute_atom_chi_rust.py</code> re-run to completion reproduces the
+canonical caches. That run is <strong>still in flight</strong> and is the direct test.</li>
+<li>Whether other consumers of <code>atom-chi-rust-*</code> are affected. <code>git grep</code> finds it
+in at least five further producers (<code>binding_depth_stratified_rust.py</code>,
+<code>binding_depth_stratified_knot_weighted.py</code>,
+<code>binding_depth_stratified_selfconj.py</code>, <code>binding_heat_kernel_weight_probe.py</code>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_witness_read_dataflow_audit.py"><code>audits/q0_witness_read_dataflow_audit.py</code></a>). Untriaged.</li>
+</ul>
+<h2>Note on the middle link</h2>
+<p>Re-running <code>binding_reeb_phase_decomposition.py</code> moved all 148 values, but only
+by <strong>7.99e-7 … 3.21e-6</strong> — consistent with its inputs being stale rather than
+refreshed. That run was <strong>reverted, not committed</strong>: the container records
+numpy 2.5.0 → 2.4.6, python 3.13.12 → 3.11.15 and scipy 1.18.0 → 1.17.1
+against the witness on disk, and committing it would weaken the provenance
+record for a 1e-6 move.</p>
+<h2>🛑 RETRACTION — the <code>durationMs</code> argument above is WRONG</h2>
+<p>I wrote: <em>"Their recorded <code>durationMs</code> is 8–11. Eight milliseconds is not 77
+characters at 50 dps … The payload was never recomputed; only its stamps
+were."</em> <strong>That reasoning is invalid — I read the wrong field.</strong></p>
+<p><code>durationMs</code> is not the computation time. The committed ⁴He witness records, in
+its own data block:</p>
+<pre><code>atom.compute_time_sec  977.7418208122253   (16.3 min)
+free.compute_time_sec  454.92478799819946   (7.6 min)
+</code></pre>
+<p>a genuine <strong>~24-minute</strong> computation, alongside <code>durationMs: 8</code>. And a
+deuteron run I performed today records <code>durationMs: 9</code> while being a real,
+complete run. So <code>durationMs</code> measures something else (witness assembly), and
+it <strong>cannot discriminate a computed witness from a refreshed one</strong> in either
+direction.</p>
+<p>The claim that the ⁴He payload "was never recomputed" is withdrawn. It was
+recomputed, for 24 minutes.</p>
+<p><strong>Contaminated:</strong> this bean's body above, and commit <a href="https://github.com/litlfred/qou/commit/6e9557d5ce"><code>6e9557d5ce</code></a>, both pushed.
+Nothing else quotes it.</p>
+<h2>The CONCLUSION survives — established by the direct test instead</h2>
+<p>The cheap case settles it. <code>compute_atom_chi_rust.py D</code> (n=6, 11 partitions)
+run today, three-way against the canonical borromean cache:</p>
+<table>
+<thead>
+<tr>
+<th>comparison</th>
+<th>exact</th>
+<th>max |rel|</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rust <strong>OLD</strong> (committed) vs canonical</td>
+<td><strong>2 / 11</strong></td>
+<td>21.335035</td>
+</tr>
+<tr>
+<td>rust <strong>NEW</strong> (run today) vs canonical</td>
+<td><strong>11 / 11</strong></td>
+<td><strong>1.0924651e-49</strong></td>
+</tr>
+<tr>
+<td>rust OLD vs rust NEW</td>
+<td>2 / 11</td>
+<td>21.335035</td>
+</tr>
+</tbody>
+</table>
+<p>So the producer, run today, reproduces the canonical caches <strong>exactly</strong>, and
+the committed values are the grouped word. The straddle is real; only my
+argument for it was wrong. The 2-of-11 that agreed in the OLD comparison are
+again the two one-dimensional reps, so the multiset/order signature holds.</p>
+<h2>🛑 And the MECHANISM is unexplained — my second theory is also wrong</h2>
+<p>I supposed the runs might have fallen between the two ruling commits. They did
+not. <strong><a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a> (07:53:55) is the commit that introduced
+<code>intra_order: str = "borromean"</code> as the default</strong>, and every rust run is
+stamped 08:59–09:25, <em>after</em> it. <a href="https://github.com/litlfred/qou/commit/deb9ff5728"><code>deb9ff5728</code></a> (09:06:48) only touches
+docstrings.</p>
+<p>So a producer defaulting to borromean, run an hour after that default landed,
+wrote grouped values. <strong>I do not know why</strong>, and I am not guessing a third
+time. One untested candidate worth recording, because the same commit
+introduces it: <code>_NUCLEON_WORDS_Q0</code> is a <strong>module-level cache</strong>, documented as
+<em>"built on first use"</em>. A long-lived process that populated it before the
+change would keep returning grouped words for its whole lifetime regardless of
+the source on disk. That is a hypothesis, not a finding — testing it means
+reproducing the process lifetime, which I have not done.</p>
+<h2>Repaired so far</h2>
+<p><code>atom-chi-rust-{d,t,3he}</code> regenerated today and now match the canonical
+caches. <code>atom-chi-rust-4he</code> is in flight (~24 min by its own recorded
+<code>compute_time_sec</code>).</p>
+<p>Until it lands the rust family is itself split — D/T/³He borromean, ⁴He
+grouped — which is a <em>worse</em> straddle than before, so this must not be left
+half-done.</p>
+<h2>🛑 CORRECTION — "five other consumers" was a truncated grep, not a count</h2>
+<p>I reported the blast radius as <em>"at least five further producers"</em> and listed
+five. That list was the output of a <code>head -5</code>; I reported the truncation as the
+count. Measured properly (<code>git grep -ln atom-chi-rust -- '*.py'</code>, excluding
+<code>_deprecated</code>):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>files referencing <code>atom-chi-rust</code></td>
+<td><strong>67</strong></td>
+</tr>
+<tr>
+<td>of those, actually pulling χ values (<code>chi_lambda</code> / <code>by_partition</code>)</td>
+<td><strong>63</strong></td>
+</tr>
+<tr>
+<td>mention-only</td>
+<td>4 — <code>q0_witness_read_dataflow_audit</code>, <code>binding_log_scale_investigation</code>, <code>binding_reeb_ratio_rho_free</code>, <code>threerow_chi_sparse</code></td>
+</tr>
+<tr>
+<td>readers that emit a committed witness of their own</td>
+<td><strong>35</strong></td>
+</tr>
+<tr>
+<td>of those 35, dated <strong>pre-ruling</strong></td>
+<td><strong>34</strong></td>
+</tr>
+<tr>
+<td>dated on/after 2026-09-06</td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So the surface is <strong>63 producers</strong>, not five — an order of magnitude out, and
+in the direction that matters.</p>
+<h2>What that does and does not license</h2>
+<p>It does <strong>not</strong> license calling 34 witnesses stale-and-wrong. A pre-ruling date
+is expected wherever nobody re-ran a producer, and whether each output <em>moves</em>
+is unmeasured.</p>
+<p>What is different here from an ordinary staleness date: these 63 read a source
+that is <strong>now measured to have moved</strong>, and moved by a lot — the committed rust
+caches disagreed with canonical on 9 of 11 deuteron blocks (max 21.3) and 75 of
+77 ⁴He blocks (max 827.9). That is stronger evidence than a timestamp, because
+the input change is demonstrated rather than inferred. It still is not a
+per-producer measurement.</p>
+<p>The right next step is the dating pass already committed as
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/date_failing_witnesses_against_pre_regeneration.py"><code>computations/audits/date_failing_witnesses_against_pre_regeneration.py</code></a>,
+pointed at this population rather than at the failing set — it distinguishes
+"would move" from "already recorded as moved" without re-running 63 producers.</p>
+<h2>Does this reach the paper? Yes — and the repair moved it TOWARD the paper</h2>
+<p>I first checked whether any content block cites the four chain witnesses
+directly: <strong>zero</strong>. That was the wrong question — content cites <em>downstream</em>
+witnesses. Of the <strong>35</strong> downstream witnesses, <strong>3 are cited from <code>content/</code></strong>:</p>
+<table>
+<thead>
+<tr>
+<th>witness</th>
+<th>cited by</th>
+<th>date</th>
+<th>state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>binding-depth-stratified-knot-weighted</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/depth-stratified-frobenius-reciprocity.ts"><code>mass-theory/depth-stratified-frobenius-reciprocity.ts</code></a> (<code>computation.witness</code>)</td>
+<td>2026-08-29</td>
+<td><code>allPassed=false</code> already</td>
+</tr>
+<tr>
+<td><code>binding-rotation-phase-lead</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/binding-alpha-shift-extension-context.md"><code>mass-theory/binding-alpha-shift-extension-context.md</code></a> — <strong>quoted in prose</strong></td>
+<td>2026-09-04</td>
+<td><code>allPassed=true</code></td>
+</tr>
+<tr>
+<td><code>delta-lambda-l1-ceiling-sign-prune</code></td>
+<td><code>lean/QOU/BraidsAndKnots/DeltaLambdaL1Ceiling.lean</code> (docstring provenance)</td>
+<td>2026-09-05</td>
+<td><code>allPassed=true</code></td>
+</tr>
+</tbody>
+</table>
+<p>Only the second is a <strong>number a reader sees</strong>. The block states:</p>
+<blockquote>
+<p><em>"Per <code>binding-rotation-phase-lead.witness.json</code>, the deuteron's full
+Markov-weighted q-Reeb phase aggregation gives ρ_full(D) = <strong>14.6673</strong>
+MeV/rad."</em></p>
+</blockquote>
+<h2>The three-way comparison, and it is not what I expected</h2>
+<p>Re-running <code>binding_rotation_phase_lead.py</code> with <code>atom-chi-rust-{d,t,3he}</code>
+repaired moved <strong>30 of 36</strong> data fields. For the field the paper quotes,
+<code>aggregations.S3_markov.rho_needed.D</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>value</th>
+<th>vs the paper's figure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>paper prose</td>
+<td>14.6673</td>
+<td>—</td>
+</tr>
+<tr>
+<td>witness <strong>as committed</strong></td>
+<td><strong>177.422</strong></td>
+<td><strong>12.0964×</strong></td>
+</tr>
+<tr>
+<td>witness <strong>re-run today</strong></td>
+<td><strong>14.9402</strong></td>
+<td><strong>1.861 %</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The committed witness already disagreed with the paper by a factor of 12
+before I touched anything.</strong> The repair did not break the paper number — it
+brought the witness from 12× away to within 1.9 % of it.</p>
+<p>That is an independent consistency check on the repair that I did not
+construct: the paper's own recorded figure, written when the chain was
+presumably coherent, is reproduced to ~2 % by the fixed inputs and not at all
+by the stale ones. It is corroboration, not proof — 1.9 % is not agreement,
+and I have not established when or why the committed witness diverged.</p>
+<p>Also notable: <code>S3_markov.rho_needed.3He</code> was <strong><code>null</code></strong> in the committed
+witness and is <strong>56.6306</strong> now — the ³He leg could not be computed from the
+stale caches at all.</p>
+<h2>Severity, bounded</h2>
+<p>The chain feeds 63 producers, but only <strong>one</strong> reader-facing number, and that
+number is currently <em>better</em> served by the repair than by the committed state.
+The <code>.lean</code> citation is a docstring provenance line, not a proof dependency.
+The <code>.ts</code> citation points at a witness already failing.</p>
+<h2>The 1.9 % residual — my hypothesis was wrong, and the real timeline is better</h2>
+<p>I closed the last note guessing the 1.9 % gap between the paper's 14.6673 and
+the re-run's 14.9402 "may be the ⁴He leg, which is still stale". <strong>It cannot
+be.</strong> <code>binding_rotation_phase_lead.py</code> computes <code>aggs["S3_markov"][name]</code> per
+atom, from that atom's own <code>chi_free</code>/<code>chi_atom</code> only, and then
+<code>rho[iso] = AME[iso] / vals[iso]</code>. The deuteron figure depends on
+<code>atom-chi-rust-d</code> alone — already repaired and verified exact against
+canonical. ⁴He does not enter it.</p>
+<h3>What the history actually says</h3>
+<p><code>rho_needed.D</code> across every commit that touched the witness:</p>
+<table>
+<thead>
+<tr>
+<th>commit</th>
+<th>date</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/litlfred/qou/commit/52c68267f2"><code>52c68267f2</code></a></td>
+<td>witness <code>computedAt</code> <strong>2026-06-22</strong></td>
+<td><strong>14.669</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/commit/831980f1ce"><code>831980f1ce</code></a></td>
+<td>2026-09-04 — <em>"q0(a): the nine y_lambda consumers re-run"</em></td>
+<td><strong>177.422</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/commit/3b0c808122"><code>3b0c808122</code></a></td>
+<td>2026-09-07 (this session)</td>
+<td><strong>14.9402</strong></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/litlfred/qou/commit/52c68267f2"><code>52c68267f2</code></a> is <strong>the same commit that wrote 14.6673 into the paper</strong>
+(found with <code>git log -S "14.6673"</code>). So the prose and its witness agreed to
+0.012 % when the figure was written. The number was correct as published.</p>
+<p>It broke on <strong>2026-09-04</strong>, at a commit whose own message says it re-ran a set
+of consumers — and it broke to <strong>12.0964×</strong>. Today's re-run, with the χ inputs
+repaired, restores it to <strong>1.861 %</strong> of the published value.</p>
+<h3>So the 1.9 % is the expected part and the 12× was the defect</h3>
+<p>A ~2 % move is what an intra-nucleon reordering <em>should</em> do to a phase
+aggregation. A 12× move is not. The published figure was right, the committed
+witness was wrong for three days, and the repair recovers the published value
+to within the size of the ruling's own effect.</p>
+<h3>Mechanism NOT asserted</h3>
+<p>The breaking commit re-ran consumers with refreshed <code>y_λ</code>. Whether the 12×
+came from a <code>y_λ</code>-against-stale-χ straddle, or from something else in that
+pass, is <strong>not measured</strong> — and note the timing does not obviously fit a
+word-order cause: 2026-09-04 is the day <em>before</em> the intra-ordering ruling, so
+the χ that run read were grouped and correct at the time. I have guessed at
+two mechanisms this session and been wrong twice; this one stays open.</p>
+<p>What is measured is the shape: <strong>published value, three-day 12× excursion,
+recovery to 1.9 %</strong> — and that the recovery required repairing the χ source,
+not touching the paper.</p>
+<h2>The triage rule DECIDES the 34, and the answer is the inconvenient one (2026-09-07)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/one_dim_reps_are_blind_to_intra_order_probe.py"><code>computations/probes/one_dim_reps_are_blind_to_intra_order_probe.py</code></a> (6/6)
+establishes that the intra-ordering ruling leaves exactly the two 1-dimensional
+reps invariant — the trivial <code>(n)</code> and the sign <code>(1^n)</code> — and moves every
+higher-dimensional block. That is a theorem, not a heuristic: a 1-dim
+character is a product of per-letter scalars, and a product is commutative, so
+it is fixed by the letter multiset and blind to the order.</p>
+<p>So a producer reading only <code>(n)</code> or <code>(1^n)</code> is unaffected; anything else is
+stale. That was meant to shrink the re-run population. <strong>It does not shrink it
+— it decides it, and the decision is "essentially all of them."</strong></p>
+<p>Measured over the 68 <code>atom-chi-rust-*</code> readers:</p>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>consumes higher-dimensional blocks — <strong>STALE</strong></td>
+<td><strong>64</strong></td>
+</tr>
+<tr>
+<td>1-dim selectors only — safe</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>reads the file but not the chi</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>The four exempt are <code>q0_witness_read_dataflow_audit.py</code>,
+<code>binding_log_scale_investigation.py</code>, <code>binding_reeb_ratio_rho_free.py</code>,
+<code>threerow_chi_sparse.py</code>.</p>
+<p><strong>The 64 is an UPPER BOUND on staleness, not a measurement of it.</strong> The
+classifier is a regex over source and takes "consumes all blocks" as the
+conservative default — anything not provably 1-dim-only is called stale. A
+producer that iterates every block can still have the higher ones cancel in its
+output. So the honest reading is: <em>64 cannot be shown safe by inspection</em>, and
+each still needs either a re-run or an argument.</p>
+<p>What the rule is worth is that it closes the hope of an exempt subset. Nobody
+should now spend a pass looking for one — there is none above the ULP.</p>
+<p><strong>A second use, unmeasured.</strong> The invariance is also a CHECK on any future
+regeneration: if a regeneration moves a 1-dim block by more than the <a href="../qou-07ts/"><code>qou-07ts</code></a>
+ULP (~2e-50), it changed the letters and not merely their order, which is a
+different and larger claim than the ruling makes. The probe asserts this in
+both directions already.</p>
+<h2>The false green breaks — and one of my own three re-pins was on stale data (2026-09-07)</h2>
+<p>With the rust family uniform and the chain re-run
+(<code>binding_reeb_phase_decomposition</code> → <code>carrier_table_convention_d_rederivation</code>),
+<code>carrier_saturation_mechanism_probe</code> goes <strong>10 assertions, 3 FAILURES</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>assertion</th>
+<th>computed</th>
+<th>expected</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>anchor_kappaD_reproduced</code></td>
+<td>29.0753769712</td>
+<td>6.4161462</td>
+<td><strong>FAIL</strong> — the false green</td>
+</tr>
+<tr>
+<td><code>anchor_kappa4He_reproduced</code></td>
+<td>702.409002162</td>
+<td>73.5943</td>
+<td><strong>FAIL</strong> — the false green</td>
+</tr>
+<tr>
+<td><code>carrier_band_ratio_pinned</code></td>
+<td>10.1965869286</td>
+<td>1.50250</td>
+<td><strong>FAIL</strong> — <em>my re-pin, on stale data</em></td>
+</tr>
+<tr>
+<td><code>anchor_kappa5Li_reproduced</code></td>
+<td>64.1028242404</td>
+<td>64.10282</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>li6_amplification_reproduced</code></td>
+<td>82.8548137339</td>
+<td>82.85481</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Two of my three re-pins from the previous session were right and one was
+not.</strong> ⁵Li (64.10282) and ⁶Li (82.85481) reproduce exactly, because those two
+atoms are not among the four whose caches changed. The third, <code>1.8375 → 1.50250</code>, was derived from the light atoms while their caches were still on the
+grouped word — the same error class this whole arc is about, committed by me
+while fixing it.</p>
+<h3>But the replacement is NOT 10.1966, because that number straddles two words</h3>
+<p><code>carrier_band_ratio_pinned</code> is <code>max/min</code> of <code>m_e·S</code> over A=2…6. ⁵Li and ⁶Li take
+their <strong>atom</strong> χ from <code>chi-lithium-{5,6}-h{15,18}-at-q0-50dps-matrix-m.witness.json</code>,
+and both were last touched <strong>2026-08-15</strong> — twenty-one days before the ruling
+(<a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a>, 2026-09-05 07:53:55). Neither carries a <code>computedAt</code> or a
+<code>scriptHash</code> at all, so the witness cannot date itself; git had to.</p>
+<p>Split by word, the ratio is not 10.2 under <em>either</em>:</p>
+<table>
+<thead>
+<tr>
+<th>population</th>
+<th>max/min</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>all six — <strong>what is pinned</strong></td>
+<td><strong>10.196587</strong></td>
+</tr>
+<tr>
+<td>repaired four (borromean)</td>
+<td>1.899285</td>
+</tr>
+<tr>
+<td>stale two (grouped)</td>
+<td>1.063736</td>
+</tr>
+</tbody>
+</table>
+<p>So the factor of ten is <strong>the gap between the two groups</strong>, not a property of
+either: the four light atoms sit at <code>m_e·S ≈ 0.040–0.077</code> while the two Li sit
+at <code>0.386–0.411</code>. Pinning 10.1966 would launder a mixed-word ratio into a
+regression anchor, which is worse than leaving the assertion red.</p>
+<h3>The producer-side fix exists and the producer already warned about it</h3>
+<p><code>chi_via_rust_lossless.py</code> regenerates both (<code>--fresh 5Li 6Li</code>), and its own
+source carries the warning this arc keeps re-deriving:</p>
+<blockquote>
+<p><code>--fresh</code> EXISTS BECAUSE THE REUSE BRANCH CANNOT SEE A CONVENTION CHANGE. It
+gates on completeness … so a cache computed under a SUPERSEDED CONVENTION is
+"complete" and is served forever. Worse, the hit still calls <code>_stamp_anchor</code>,
+which rewrites the file — so a routine re-run leaves it looking freshly
+regenerated while every number in it is stale.</p>
+</blockquote>
+<p>That last clause explains the missing <code>computedAt</code>: a re-run <em>touches</em> these
+files without recomputing them, so their git date is evidence about stamping,
+not about the numbers.</p>
+<h2><code>computedAt</code> after a ruling does NOT mean computed on post-ruling data (2026-09-07)</h2>
+<p>Blast radius of the stale ⁵Li/⁶Li caches, measured. A grep for <code>matrix-m</code>
+returns <strong>24</strong> files, but that matches the whole matrix-M producer family. Only
+<strong>4</strong> name the Li caches specifically:</p>
+<ul>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/carrier_table_convention_d_rederivation.py"><code>deltalambda/carrier_table_convention_d_rederivation.py</code></a>  ← the chain</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/carrier_saturation_mechanism_probe.py"><code>deltalambda/carrier_saturation_mechanism_probe.py</code></a>       ← the chain</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/li6_h18_amplification_discriminator_probe.py"><code>deltalambda/li6_h18_amplification_discriminator_probe.py</code></a> ← the chain</li>
+<li><strong><code>delta_lambda_empirical_tabulation.py</code></strong> ← not previously in scope</li>
+</ul>
+<p>So the radius is contained, which is the good news. The fourth one carries the
+finding.</p>
+<p><code>delta-lambda-empirical-tabulation.witness.json</code> has
+<code>computedAt: 2026-09-06T06:47:25Z</code> — <strong>after</strong> the intra-ordering ruling
+(<a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a>, 2026-09-05 07:53:55). By the ordinary staleness test it is fresh.
+It is not: it reads
+<code>chi-lithium-{5,6}-h{15,18}-at-q0-50dps-matrix-m.witness.json</code>, which were last
+touched <strong>2026-08-15</strong> and are still on the grouped word.</p>
+<p><strong>So the producer ran after the ruling and consumed pre-ruling data, and
+<code>computedAt</code> cannot tell those apart.</strong> It records when the <em>producer</em> ran, not
+when its <em>inputs</em> were computed. This is the <code>scriptCommitSha</code> confusion one
+level out: a timestamp on the wrong object.</p>
+<p>The general form, worth carrying: <strong>a witness is only as fresh as the oldest
+cache in its read cone</strong>, and no field in the witness schema records that. The
+existing import-cone audit
+(<code>witness_import_cone_staleness_audit.py</code>) keys on <em>module</em> drift, not on
+<em>witness-input</em> drift, so it does not cover this either.</p>
+<p><strong>Second, smaller observation on the same file:</strong> it reports
+<code>allPassed: True</code> with <code>assertions: 0</code>. A witness asserting nothing is vacuously
+green. That may be deliberate for a tabulation rather than a test, but it means
+its green says nothing about the staleness above, and a sweep counting green
+witnesses counts it.</p>
+<p>It needs re-running once the Li caches land; it is not in the chain I have been
+re-running, and nothing would have flagged it.</p>
+<h2>CORRECTION: all three of my re-pins were on bad data, not one (2026-09-07)</h2>
+<p>Above I wrote <em>"Two of my three re-pins from the previous session were right and
+one was not."</em> <strong>That is wrong, and the two I called right are the worse case.</strong></p>
+<p><code>rederive_large_a</code> builds ⁵Li/⁶Li from two halves with different provenance:</p>
+<table>
+<thead>
+<tr>
+<th>half</th>
+<th>source</th>
+<th>computed</th>
+<th>word</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>atom χ</td>
+<td><code>chi-lithium-{5,6}-h{15,18}-…-matrix-m.witness.json</code></td>
+<td>2026-08-15</td>
+<td><strong>grouped</strong></td>
+</tr>
+<tr>
+<td>free χ</td>
+<td><code>chi_free_frobenius</code> → <code>chi-{proton,neutron}-h3-at-q0-50dps</code></td>
+<td><strong>2026-09-06 03:15</strong></td>
+<td><strong>borromean</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The ruling landed 2026-09-05 07:53:55, so the free half is post-ruling and the
+atom half is three weeks pre-ruling. <strong>⁵Li's and ⁶Li's <code>m_e·S</code> therefore straddle
+two braid words inside a single atom's value</strong> — not across atoms, which is what
+I described earlier, but within one.</p>
+<p>So <code>anchor_kappa5Li_reproduced</code> (64.10282) and <code>li6_amplification_reproduced</code>
+(82.85481) are pinned to <strong>straddled</strong> quantities. They pass today only because
+the straddle is itself unchanged.</p>
+<p><strong>Falsifiable prediction, recorded before the answer arrives:</strong> when the Li atom
+caches finish regenerating to the borromean word, both will move and both
+assertions will FAIL. If they do not move, my account of the mechanism is wrong
+and this whole section needs redoing.</p>
+<h2>And the A≤4 / A≥5 asymmetry I left "unmeasured" is a two-layer cache</h2>
+<p><a href="https://github.com/litlfred/qou/commit/b47a1b949d"><code>b47a1b949d</code></a>'s own message ended <em>"Why the quantity is stable for A ≤ 4 and not
+A ≥ 5 is unmeasured."</em> Measured now, and it is not about the physics at all:</p>
+<pre><code>binding-reeb-phase-decomposition.witness.json  computedAt
+  on origin/main                               2026-07-06T15:51:08Z
+  at b47a1b949d (last session)                 2026-07-06T15:51:08Z
+  after this session's re-run                  2026-09-07T13:11:27Z
+</code></pre>
+<p>Two months frozen, through last session's commit. The light atoms (A ≤ 4) read
+their per-partition data <strong>from that witness</strong>, so re-running the carrier table
+alone could not move them — their input was itself a stale cache. The Li legs
+(A ≥ 5) go through <code>rederive_large_a</code>, which recomputes from source <strong>every run</strong>
+with no intermediate witness, so they picked up drift immediately.</p>
+<p><strong>The general form:</strong> a consumer that reads a witness is insulated from upstream
+change; one that recomputes is not. From outside they are indistinguishable —
+same script, same invocation, same output shape — and the insulated one is the
+dangerous one, because its stability reads as <em>agreement</em> rather than as <em>not
+having looked</em>.</p>
+<p><code>origin/main</code>'s carrier witness is itself dated 2026-08-26 with the producers
+unchanged since, so main's committed numbers were eleven days stale against
+their own inputs before any of this started.</p>
+<hr>
+<h2>Downstream consequence, from <a href="../qou-n5kp/"><code>qou-n5kp</code></a> (<a href="https://github.com/litlfred/qou/pull/7161">PR #7161</a>) — a consumer of your 4He regeneration was never re-run</h2>
+<p>Not a criticism of the regeneration, which is right. Recording where it
+landed, because the number a reader sees changed and this bean owns the
+input.</p>
+<p><code>atom-chi-rust-4he.witness.json</code> was regenerated at <a href="https://github.com/litlfred/qou/commit/8e52020e64"><code>8e52020e64</code></a>
+(2026-09-07 13:11, this bean). <a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding-rotation-phase-lead.witness.json"><code>computations/binding-rotation-phase-lead.witness.json</code></a>
+was last written at <a href="https://github.com/litlfred/qou/commit/500e283706"><code>500e283706</code></a> (2026-09-07 11:51, also this bean) — 80
+minutes earlier — and reads that chi cache. It was not re-run, so it went
+stale the moment the 4He leg moved.</p>
+<p>Measured by running the <strong>unmodified</strong> producer from <code>main</code> (so this is the
+drift alone, not the float64 fix that <a href="https://github.com/litlfred/qou/pull/7161">PR #7161</a> also lands):</p>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th align="right">committed at <a href="https://github.com/litlfred/qou/commit/500e283706"><code>500e283706</code></a></th>
+<th align="right">live inputs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>S1_unweighted.spread_pct</code></td>
+<td align="right">528.44</td>
+<td align="right">1283.29</td>
+</tr>
+<tr>
+<td><code>S2_dim.spread_pct</code></td>
+<td align="right">17254.06</td>
+<td align="right">402.26</td>
+</tr>
+<tr>
+<td><code>S3_markov.spread_pct</code></td>
+<td align="right">417.02</td>
+<td align="right">2303.18</td>
+</tr>
+<tr>
+<td><strong><code>tightest.aggregation</code></strong></td>
+<td align="right"><strong>S3_markov (417 %)</strong></td>
+<td align="right"><strong>S2_dim (402 %)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>That last row is the probe's own headline — which aggregation gives the
+tightest constant binding scale ρ. It names a different aggregation now.</p>
+<p><strong>It is your 4He leg specifically, and the evidence is what did NOT move.</strong>
+All four <code>A3_pair_spread_pct</code> (T,³He only) and both <code>DTHe3_spread_*</code>
+(D/T/³He only) reproduce <strong>byte-identically</strong>. Only the <em>full</em> spreads — the
+ones that include ⁴He — moved. Nothing else in the input cone is implicated.</p>
+<p><a href="https://github.com/litlfred/qou/pull/7161">PR #7161</a> carries the refreshed witness (it had to re-run the producer to fix
+a float64 defect, and the re-run picks the drift up whether or not one wants
+it). <strong>No action needed on this bean from my side</strong>; flagging it because the
+conclusion moved under a bean that is still <code>todo</code>, and whoever finishes the
+carrier-table work should know the rotation-phase lead now points at S2_dim.</p>
+<p>Two sibling consumers of this producer exist and were NOT re-run or checked
+here: <code>charge_slambda_reeb_phase_crack.py</code> cites the d0 block's ρ values in
+comments, and <code>he3_tritium_cosh_asymmetry_diagnosis.py</code> cites
+<code>strong_channel_rho</code>. Both cite D/T/³He quantities, which are byte-stable,
+so they are probably unaffected — but that is an inference from the
+byte-identity above, not a measurement of those two files.</p>
+<h2>2026-11-21 (<a href="https://github.com/litlfred/qou/pull/8697">PR #8697</a>)</h2>
+<p>binding-a3plus-full-theta-assembly and binding-a3plus-joint-ji-combiner re-run on the 2026-09-13 Reeb witness (y_λ unchanged, every Δθ moved). ³He volume-scaled μ₀ |rel_err| 4.9 % → 78.5 %; D 264 % → 19.6 %. Combiner read-check now reads the assembly witness live (was literal 0.7587) and passes.</p>
+<h2>2026-11-21 owner card + <a href="https://github.com/litlfred/qou/issues/8722">#8722</a></h2>
+<p><a href="https://github.com/litlfred/qou/issues/8697">#8697</a> merged with a scope note: the A≥3 numbers are on atom_braid_word_3A (Borromean intra order, 2026-09-05) whose bond letters the 2026-11-15 γγ ruling supersedes; the old ³He 4.9 % was the grouped word. Comparison arm on the <a href="https://github.com/litlfred/qou/issues/7741">#7741</a> candidate (nucleon V³, bond V³, two site arms) in <a href="https://github.com/litlfred/qou/issues/8722">#8722</a>: μ₀ |rel_err| 90.8/95.5/95.7/97.0 % (D/T/³He/⁴He) vs production 19.6/82.1/78.5/93.3 %; arms agree to 1e-4; adopts nothing. Real redo waits on <a href="https://github.com/litlfred/qou/issues/7876">#7876</a>.</p>
+<h2>2026-11-21 γγ closure volumes (<a href="https://github.com/litlfred/qou/pull/8749">PR #8749</a>)</h2>
+<p>Pre-registered SnapPy + Regina run on 20 γγ closures (nucleon V³/V⁶, free and bonded, arms L/R, A ≤ 4). N3 = L6a4 (7.32772475…, = 8G to 5e-51); N6 = L12a1882 (21.6315987). No atom closure is hyperbolic for A ≥ 2: free = split, bonded = composite (V³: Borromean # P₄ per bond, P₄ = Borromean with one component doubled, JSJ L6a4 + pants×S¹). v₃‖M‖ = A·Vol(B) for V³ (bond adds 0) vs production VOL_K (1, 8₁₁, 1, 2)·Vol(B). Arms identical. Which invariant replaces Vol(K_bind) is an open owner decision; adopts nothing.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

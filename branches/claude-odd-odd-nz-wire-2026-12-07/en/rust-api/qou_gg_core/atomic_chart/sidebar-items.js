@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["CANONICAL_MASS_NUMBERS","ELEMENT_SYMBOLS","MADELUNG_SHELL_CAPACITIES"],"enum":["ColourChannel"],"fn":["build_atomic_datum","canonical_atomic_chart_0_to_118","construct_t3_bond_graph","element_symbol","max_t3_bonds","verify_t3_bond_graph"],"struct":["AtomicDatum","ElectronShellPlacement","NucleonBondEdge","NucleonPlacement","T3BondGraph"]};

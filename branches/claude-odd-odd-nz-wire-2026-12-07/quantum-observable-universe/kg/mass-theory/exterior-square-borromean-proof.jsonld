@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-exterior-square-borromean",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:exterior-square-borromean",
+  "kind": "proof",
+  "title": "Proof of $45 = \\dim_q \\Lambda^2(V_{\\mathrm{nat}}^{10})$ — Borromean strand-pair representation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-exterior-square-borromean"
+  ],
+  "text": "exterior-square-borromean-proof.md",
+  "provenance": "authored"
+}
