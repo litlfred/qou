@@ -44,13 +44,15 @@ evaluated by `decide` in the kernel (no `native_decide`):
   `max(λ₁, μ₁)`); `colSum_eq_transpose_rowSum` — for self-conjugate `λ`, `μ`
   the second is `(λ + μ)'`.
 
-## Not proved here
+## Symmetries (proved elsewhere)
 
-The symmetries `c^ν_{λμ} = c^ν_{μλ}` and `c^{ν'}_{λ'μ'} = c^ν_{λμ}` are
-standard theorems of LR theory (Fulton, *Young Tableaux*, §5.1–5.3, via jeu de
-taquin / the Schützenberger involution; Macdonald I.5 and I.9) and are **not**
-formalised in this file. The column-sum tableau above is the special case the
-double-magic refutation needed in place of the conjugation symmetry.
+The symmetries `c^ν_{λμ} = c^ν_{μλ}` (`lrCoeff_comm`,
+`MathlibExt/LRSymmetry/Comm.lean`) and `c^{ν'}_{λ'μ'} = c^ν_{λμ}`
+(`lrCoeff_transpose`, `MathlibExt/LRSymmetry/Conj.lean`) are proved for this
+`lrCoeff` by Stembridge's sign-reversing involution, Bender–Knuth involutions and
+super tableaux (Stembridge, EJC 9 (2002) N5; Macdonald I.5 Ex. 23, I.9), without
+jeu de taquin. The column-sum tableau above is the special case the double-magic
+refutation used before those were available.
 
 -- Ref: [fulton1997] Fulton, Young Tableaux, LMS Student Texts 35, CUP 1997, §5.2
 

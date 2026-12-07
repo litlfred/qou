@@ -12,7 +12,7 @@ export default proposition({
     "def:aether-parameter",
     "def:Q-value-transition",
     "def:beta-decay-skein",
-    "prop:hadron-half-life",
+    "def:hadron-half-life",
   ],
   cites: [
     "pusz-woronowicz1978",

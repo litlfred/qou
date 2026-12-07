@@ -27,6 +27,7 @@ export default proposition({
     "stability-gap",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Lean statement QOU.Confinement.collision_fusion_bond_gaps strengthened: it now also states the general open-chain balance $Q = |\\mathrm{reac}| - |\\mathrm{prod}|$ (chainQ_eq), the binomial form of $n_{\\mathrm{Tait}}$ and the table for $A = 1, \\dots, 12$. Sorry-free; axioms propext, Classical.choice, Quot.sound." },
     {
       kind: "status",
       date: "2026-12-01",

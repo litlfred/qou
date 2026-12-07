@@ -1,9 +1,9 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Positivity
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic
+import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 
 /-!
@@ -124,126 +124,39 @@ end QOU.Archimedean
 
 end
 
-/-! ## The derived content of `prop:eos-borromean-cfl`
+/-!
+## Ring-first core of the equation of state
 
-Everything below holds for arbitrary real constants. It is stated in the
-Fermi wavenumber `k = n^{1/3}`, so the equations of state are polynomials and
-no fractional power appears; since `dn/dk = 3k² ≠ 0` for `k ≠ 0`, the ratio
-`(dP/dk)/(dε/dk)` is the speed of sound `(dP/dn)/(dε/dn)`. No value of `q`,
-of the volume, or of any measured quantity is used.
+Write `t = n^{1/3}` for the fermion number density of a phase and
+`a = ℏ_q² (3π²)^{2/3} / (10 M)`. Then the Fermi-gas pressure is
+`P = 2 a t⁵`, the energy density is `ε = M t³ + 3 a t⁵`, and the Fermi
+energy is `E_F = 5 a t²`. Both are polynomials in `t` over any commutative
+ring, so the derivatives below are formal and no real power is needed.
 -/
 
 namespace QOU.Observations.EosBorromeanCfl
 
-open Filter Topology
+open Polynomial
 
+/-- Speed of sound of a non-relativistic Fermi gas, ring-first:
+`3 · P'(t) · (M + E_F) = 2 · E_F · ε'(t)`, i.e. `c_s² = dP/dε =
+(2/3) E_F / (M + E_F)` wherever `dε/dt` and `M + E_F` are invertible
+(the chain rule in `t` cancels from the ratio). -/
+theorem fermi_gas_sound_speed {R : Type*} [CommRing R] (M a t : R) :
+    3 * (derivative (C (2 * a) * X ^ 5)).eval t * (M + 5 * a * t ^ 2)
+      = 2 * (5 * a * t ^ 2) * (derivative (C M * X ^ 3 + C (3 * a) * X ^ 5)).eval t := by
+  simp only [derivative_add, derivative_C_mul_X_pow, eval_add, eval_mul, eval_pow, eval_X, eval_C]
+  push_cast
+  ring
 
-/-- Energy density of a degenerate Fermi gas with rest mass `M`, kinetic
-constant `K` and gap coefficient `G`, written in the Fermi wavenumber
-`k = n^{1/3}`: `ε = M k³ + (3/5) K k⁵ − G k²`. -/
-noncomputable def energy (M K G k : ℝ) : ℝ := M * k ^ 3 + 3 / 5 * K * k ^ 5 - G * k ^ 2
-
-/-- Pressure `P = (2/5) K k⁵ + G k²` (`k = n^{1/3}`). -/
-noncomputable def pressure (K G k : ℝ) : ℝ := 2 / 5 * K * k ^ 5 + G * k ^ 2
-
-/-- `dε/dk`. -/
-noncomputable def dEnergy (M K G k : ℝ) : ℝ := 3 * M * k ^ 2 + 3 * K * k ^ 4 - 2 * G * k
-
-/-- `dP/dk`. -/
-noncomputable def dPressure (K G k : ℝ) : ℝ := 2 * K * k ^ 4 + 2 * G * k
-
-theorem hasDerivAt_energy (M K G k : ℝ) :
-    HasDerivAt (fun x => energy M K G x) (dEnergy M K G k) k := by
-  have h := (((hasDerivAt_pow 3 k).const_mul M).add
-    ((hasDerivAt_pow 5 k).const_mul (3 / 5 * K))).sub ((hasDerivAt_pow 2 k).const_mul G)
-  convert h using 1
-  simp only [dEnergy]; push_cast; ring
-
-theorem hasDerivAt_pressure (K G k : ℝ) :
-    HasDerivAt (fun x => pressure K G x) (dPressure K G k) k := by
-  have h := ((hasDerivAt_pow 5 k).const_mul (2 / 5 * K)).add ((hasDerivAt_pow 2 k).const_mul G)
-  convert h using 1
-  simp only [dPressure]; push_cast; ring
-
-/-- Without the gap term the kinetic part of the energy is `(3/2) P`. -/
-theorem energy_sub_rest (M K k : ℝ) :
-    energy M K 0 k - M * k ^ 3 = 3 / 2 * pressure K 0 k := by
-  simp [energy, pressure]; ring
-
-/-- **Speed of sound without the gap term.** With `E_F = K k²`,
-`c_s² = (dP/dk)/(dε/dk) = (2/3) E_F / (M + E_F)` wherever `k ≠ 0` and
-`M + E_F ≠ 0`. -/
-theorem sound_speed_sq (M K k : ℝ) (hk : k ≠ 0) (hME : M + K * k ^ 2 ≠ 0) :
-    dPressure K 0 k / dEnergy M K 0 k = 2 / 3 * (K * k ^ 2) / (M + K * k ^ 2) := by
-  have hd : dEnergy M K 0 k = 3 * k ^ 2 * (M + K * k ^ 2) := by simp [dEnergy]; ring
-  rw [hd, div_eq_div_iff (mul_ne_zero (mul_ne_zero three_ne_zero (pow_ne_zero 2 hk)) hME) hME]
-  simp [dPressure]; ring
-
-/-- **The high-density limit, gap term included.** For `K ≠ 0`,
-`(dP/dk)/(dε/dk) → 2/3` as `k → ∞`, whatever `M` and `G` are. -/
-theorem sound_speed_sq_tendsto (M K G : ℝ) (hK : K ≠ 0) :
-    Tendsto (fun k => dPressure K G k / dEnergy M K G k) atTop (𝓝 (2 / 3)) := by
-  have h2 : Tendsto (fun k : ℝ => (k ^ 2)⁻¹) atTop (𝓝 0) :=
-    tendsto_inv_atTop_zero.comp (tendsto_pow_atTop (by norm_num))
-  have h3 : Tendsto (fun k : ℝ => (k ^ 3)⁻¹) atTop (𝓝 0) :=
-    tendsto_inv_atTop_zero.comp (tendsto_pow_atTop (by norm_num))
-  have hnum : Tendsto (fun k : ℝ => 2 * K + 2 * G * (k ^ 3)⁻¹) atTop (𝓝 (2 * K + 2 * G * 0)) :=
-    tendsto_const_nhds.add (h3.const_mul _)
-  have hden : Tendsto (fun k : ℝ => 3 * M * (k ^ 2)⁻¹ + 3 * K - 2 * G * (k ^ 3)⁻¹) atTop
-      (𝓝 (3 * M * 0 + 3 * K - 2 * G * 0)) :=
-    ((h2.const_mul _).add tendsto_const_nhds).sub (h3.const_mul _)
-  have hlim := hnum.div hden (by simpa using hK)
-  have hval : (2 * K + 2 * G * 0) / (3 * M * 0 + 3 * K - 2 * G * 0) = 2 / 3 := by
-    field_simp; ring
-  rw [hval] at hlim
-  refine hlim.congr' ?_
-  filter_upwards [eventually_gt_atTop 0] with k hk
-  have hk0 : k ≠ 0 := hk.ne'
-  simp only [Pi.div_apply, dPressure, dEnergy]
-  have e1 : 2 * K * k ^ 4 + 2 * G * k = k ^ 4 * (2 * K + 2 * G * (k ^ 3)⁻¹) := by
-    field_simp
-  have e2 : 3 * M * k ^ 2 + 3 * K * k ^ 4 - 2 * G * k
-      = k ^ 4 * (3 * M * (k ^ 2)⁻¹ + 3 * K - 2 * G * (k ^ 3)⁻¹) := by
-    field_simp
-  rw [e1, e2, mul_div_mul_left _ _ (pow_ne_zero 4 hk0)]
-
-
-/-- With kinetic constant `K = C/(2M)` the pressure is `C/(5M) · k⁵`, the
-form in which the statement writes `P_B` and the kinetic part of `P_D`. -/
-theorem pressure_kinetic (C M k : ℝ) (hM : M ≠ 0) :
-    pressure (C / (2 * M)) 0 k = C / (5 * M) * k ^ 5 := by
-  simp only [pressure]; field_simp; ring
-
-/-- **Stiffness ratio.** At equal baryon density (`k = n_B^{1/3}`), with the
-CFL quark gas at `n_q = 3 n_B`, i.e. at wavenumber `λ k` where `λ = 3^{1/3}`,
-`(P_D,kin + g)/P_B = (M_B/M_D) · λ⁵ + g/P_B`. -/
-theorem stiffness_ratio (C M_B M_D lam k g : ℝ) (hC : C ≠ 0) (hB : M_B ≠ 0) (hD : M_D ≠ 0)
-    (hk : k ≠ 0) :
-    (pressure (C / (2 * M_D)) 0 (lam * k) + g) / pressure (C / (2 * M_B)) 0 k
-      = M_B / M_D * lam ^ 5 + g / pressure (C / (2 * M_B)) 0 k := by
-  rw [add_div, pressure_kinetic C M_D _ hD, pressure_kinetic C M_B _ hB]
-  congr 1
-  field_simp
-
-/-- **`prop:eos-borromean-cfl`, the derived content.** For a degenerate Fermi
-gas `ε = M k³ + (3/5) K k⁵ − G k²`, `P = (2/5) K k⁵ + G k²` in the Fermi
-wavenumber `k = n^{1/3}` (`G = 0`: Borromean phase; `G ≠ 0`: the CFL gap
-term), with `K ≠ 0`:
-1. `dε/dk` and `dP/dk` are `dEnergy`, `dPressure`;
-2. without the gap, `c_s² = (dP/dk)/(dε/dk) = (2/3) E_F/(M + E_F)`, `E_F = K k²`;
-3. with or without the gap, `c_s² → 2/3` as `k → ∞`;
-4. the stiffness ratio is `(M_B/M_D) λ⁵ + g/P_B`. -/
-theorem eos_borromean_cfl (M K G : ℝ) (hK : K ≠ 0) :
-    (∀ k, HasDerivAt (fun x => energy M K G x) (dEnergy M K G k) k) ∧
-    (∀ k, HasDerivAt (fun x => pressure K G x) (dPressure K G k) k) ∧
-    (∀ k, k ≠ 0 → M + K * k ^ 2 ≠ 0 →
-      dPressure K 0 k / dEnergy M K 0 k = 2 / 3 * (K * k ^ 2) / (M + K * k ^ 2)) ∧
-    Tendsto (fun k => dPressure K G k / dEnergy M K G k) atTop (𝓝 (2 / 3)) ∧
-    (∀ C M_B M_D lam k g : ℝ, C ≠ 0 → M_B ≠ 0 → M_D ≠ 0 → k ≠ 0 →
-      (pressure (C / (2 * M_D)) 0 (lam * k) + g) / pressure (C / (2 * M_B)) 0 k
-        = M_B / M_D * lam ^ 5 + g / pressure (C / (2 * M_B)) 0 k) :=
-  ⟨hasDerivAt_energy M K G, hasDerivAt_pressure K G, fun k hk hME => sound_speed_sq M K k hk hME,
-    sound_speed_sq_tendsto M K G hK, fun C M_B M_D lam k g hC hB hD hk =>
-      stiffness_ratio C M_B M_D lam k g hC hB hD hk⟩
+/-- Stiffness ratio of the kinetic pressures at equal baryon density.
+With `a_D M_D = a_B M_B` (both coefficients are `ℏ_q²(3π²)^{2/3}/10`
+divided by the phase mass) and `s³ = 3` relating the quark density
+`n_q = 3 n_B` to the baryon density, `P_D · M_D = s⁵ · P_B · M_B`,
+i.e. `P_D / P_B = (M_B / M_D) · 3^{5/3}` for the kinetic parts. -/
+theorem stiffness_ratio_kinetic {R : Type*} [CommRing R] (M_B M_D a_B a_D s t : R)
+    (h : a_D * M_D = a_B * M_B) :
+    (2 * a_D * (s * t) ^ 5) * M_D = s ^ 5 * (2 * a_B * t ^ 5) * M_B := by
+  linear_combination (2 * s ^ 5 * t ^ 5) * h
 
 end QOU.Observations.EosBorromeanCfl

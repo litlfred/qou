@@ -1,6 +1,9 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
 import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 
 /-!
 # Atomic mass as Markov trace of the Gröbner–Shirshov normal form
@@ -120,6 +123,24 @@ theorem atomicMassGBNF_descends
   have h_nf : NF_GS (β_K + δ) = NF_GS β_K := by
     rw [map_add, hδ, add_zero]
   rw [h_nf]
+
+/-- **The categorical density is well defined.**  If `m_e > 0`, the mass
+    `m > 0` and `tr_M (NF_GS β_K) ≠ 0`, there is exactly one `ρ > 0` with
+    `M_GS(K; ρ) = m`, namely `ρ_K = m / (m_e · |tr_M (NF_GS β_K)|)`.  This is
+    the uniqueness clause of `def:atomic-mass-gb-nf`; it fixes `ρ_K` from `m`
+    and so carries no prediction by itself. -/
+theorem categoricalDensity_existsUnique (m_e m : ℝ) (β_K : A)
+    (hme : 0 < m_e) (hm : 0 < m) (htr : tr_M (NF_GS β_K) ≠ 0) :
+    ∃! ρ : ℝ, 0 < ρ ∧ atomicMassGBNF m_e ρ β_K = m := by
+  have hd : 0 < atomic_mass_dimensionless β_K := abs_pos.mpr htr
+  have hk : 0 < m_e * atomic_mass_dimensionless β_K := mul_pos hme hd
+  refine ⟨m / (m_e * atomic_mass_dimensionless β_K), ⟨div_pos hm hk, ?_⟩, ?_⟩
+  · unfold atomicMassGBNF
+    field_simp
+  · rintro ρ ⟨_, hρ⟩
+    unfold atomicMassGBNF at hρ
+    rw [eq_div_iff hk.ne', ← hρ]
+    ring
 
 end GBNFAlgebra
 
