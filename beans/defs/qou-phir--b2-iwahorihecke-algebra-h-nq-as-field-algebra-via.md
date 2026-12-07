@@ -1297,3 +1297,5 @@ Steps 1 and 2 of spanning are done (`basisTwOfField`;
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+- 2026-12-07: Corollary 3.8 proved on PR #13015 (bean qou-4lft thread). Remaining 3.14 input: Lemma 3.12 algebra half.
