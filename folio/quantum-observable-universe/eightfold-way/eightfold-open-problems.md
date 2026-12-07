@@ -407,5 +407,15 @@ Gell-Mann--Nishijima relation.
    $z_2(q) - z_3(q) = q^3 / ((q^2+1)(q^4+q^2+1)) \neq 0$ ($0.1634$ at
    $q_0$) and induce non-proportional Ocneanu weight vectors on $H_3(q)$
    ($w_{(1^3)}(q, z_2) = 0$ whereas $w_{(1^3)}(q, z_3) = [3]_q^{-3} \neq
-   0$).  *Open:* constructing the categorical rank-$3$ object $W_3$ that
-   instantiates the $r = 3$ level (T3f).
+   0$).  These are the Markov ratios of one braiding on two modules, so they do
+   not conflict.  On $V^{\otimes n}$ the ratio is $z_2$, also when $V^{\otimes n}$
+   is read inside $W^{\otimes n}$ for the Levi object $W = V \oplus \det^{-1}$
+   (the $z_3$ pivotal restricts to convention D there).  On $W^{\otimes n}$, with
+   the $\mathfrak{gl}_3$ braiding datum `LeviColourGl3Braiding`, the ratio is $z_3$.
+   The weight $w_{(1^3)}$ is the column cap at $z_2$ (`tr_alt_rowCap`, $N = 2$)
+   and the colour singlet at $z_3$ (`tr_singlet`); the difference
+   $z_2 - z_3$ is `z2_sub_z3`.  An exact check at $q = 3/2$ confirms all three for
+   $n \le 4$ ([audit](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-07-colour-antisymmetriser-n30-factor.md)).
+   *Open:* an instance of `LeviColourGl3Braiding` inside the aether, which is
+   what constructing the rank-$3$ object $W_3$ at the $r = 3$ level (T3f) now
+   means.
