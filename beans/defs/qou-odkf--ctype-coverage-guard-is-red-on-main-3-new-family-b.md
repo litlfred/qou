@@ -1,7 +1,7 @@
 ---
 # qou-odkf
 title: 'ctype coverage guard is RED on main: 3 new family-blind sites, 3 stale baselines, and InterfaceKind cannot express the weighted family at all'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
@@ -332,3 +332,5 @@ Part B 18, Part C 7, Part E 1 (gg_bond_c2 word_mat), Part F 3.
 19 repaired in code with outputs checked identical; 10 baselined with reasons
 written in the guard. Guard PASS, KG check PASS, strangler ratchet clean.
 PR #12955 head 1aac5b54bc9a46e3a02f869f6be9cbd4c9663fe0. Complete on merge.
+
+2026-12-07: PR #12955 merged. Completed.
