@@ -862,3 +862,31 @@ difference is the clause "one function of the joint factor", which N18 does not 
 the mass is not a function of the multiplicative chart (`no_additive_slot_law`, 2026-12-05 attack
 doc). So N17 and N18 are one principle on two decompositions only if that clause is stated with it.
 Count unchanged; a merge of N17 into N18 needs the owner's tap.
+
+## N20 and N25 as one totality principle (2026-12-07)
+
+Thread "Strangle the mass-tower named choices N16 to N25" (epic qou-nt06). Carries out the
+recommendation of `2026-12-05-mass-tower-choices-n18-n20-n25-attack.md` (merge N25 with the N20
+totality statement).
+
+**Literature first.** The corpus sources are the 2026-12-05 attack doc (totality in q for N25, the
+real zero of the Borromean Markov numerator, `exists_omegaNum_zero`), the M5 count above (3
+admissible cells of 4 after finiteness), and `CentreAveragingRing.boson_slot_factor_pos` (boson
+factors are positive on x ≤ 1). Outside: the Euler/Rothe q-exponentials (exclusion E(x) is entire,
+boson e_q(x) has poles at x = q^{2m+1}); real zeros of Jones-type polynomials (left trefoil). No
+source states totality as a selection rule for a mass formula.
+
+**Result** (`QOU/Transcendental/MassTheory/MTower/SlotTotality.lean`, sorry-free; axioms propext,
+Classical.choice, Quot.sound). One class `MassTotality s o`: the mass formula is defined at every
+admissible parameter value, in two directions: (i) no slot factor vanishes on fugacities x ≥ 0
+for any q > 1; (ii) the chart argument of the production Borromean core exists at every q > 1.
+`totality_iff`: MassTotality s o ↔ s = exclusion ∧ o = fidelity. Boson fails (i) at x = q, m = 0;
+the inverse orientation fails (ii) at the zero of ω̂ in (1, 2). Each direction is needed
+(`directions_independent`). The sign bit (N24 × orientation sign, the stretch ruling) is not part
+of it.
+
+**What changes.** N20 and N25 become one named choice, the totality principle, with the production
+cell derived from it. Proposal: count −1 (retire N25 into N20 reworded as "totality"). Owner's tap;
+until then the register is unchanged. Caveat: direction (i) asks for the whole half-line x ≥ 0,
+while the chart only realises x ∈ (0, 1]; that is the content of the principle, not a derivation
+(M5 flag above stands: positivity on the realised range alone does not select exclusion).
