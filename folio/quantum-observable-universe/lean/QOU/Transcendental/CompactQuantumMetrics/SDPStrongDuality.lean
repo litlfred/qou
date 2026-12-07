@@ -77,9 +77,30 @@ Real SDPs in standard form, with the trace pairing `⟨X, Y⟩ = tr(XY)`
 
 * **Dual attainment under dual Slater alone** and **primal attainment under primal Slater
   alone** are not claimed (both can fail).
-* The symmetry hypotheses `(Aᵢ).IsHermitian`, `C.IsHermitian` are genuinely used (PSD
-  self-duality only sees the symmetric part); the non-symmetric case is not treated.
-* Nothing here discharges `QOU.Interactions.ConfinementSDP`'s `strong_duality` field.
+* `QOU.Interactions.HasConfinementSDPStrongDuality` (over `R_q`, with `primalOpt`,
+  `nTarget`, `y0Star` free fields unrelated to the cost and feasible set) is not discharged:
+  no theorem can, since `slaterStrict` does not imply it
+  (`QOU.Interactions.not_forall_hasConfinementSDPStrongDuality`). The real program it
+  describes is `confinement_strong_duality` below.
+
+### Non-symmetric data
+
+* `trace_transpose_mul_of_isSymm`, `trace_add_transpose_mul` — **ring-first** (any
+  `CommRing`): for symmetric `X`, `tr(Mᵀ X) = tr(M X)` and `tr((M + Mᵀ) X) = 2 tr(M X)`.
+* `symPart M = ½ (M + Mᵀ)` (over `ℝ`), `traceInner_symPart` — the primal sees only the
+  symmetric part of the data; `posSemidef_symPart_slack` — the naive dual
+  (`C - Σ yᵢ Aᵢ ⪰ 0`) lies inside the symmetrised dual.
+* `strong_duality_of_dual_slater_gen`, `strong_duality_of_primal_slater_gen`,
+  `exists_optimal_pair_gen` — the three main theorems for **arbitrary** `C`, `Aᵢ`, with the
+  dual (and dual Slater) stated on the symmetric parts.
+
+### The confinement SDP
+
+* `confinement_strong_duality` — `prop:confinement-sdp` over `ℝ`: for symmetric `T`, PSD
+  `π_λ`, `n_target > 0`, `N > 0`, a primal optimum `Φs` and an optimal dual `y₀` (with
+  `y_λ = 0`) exist and `⟨T, Φs⟩ = n_target · y₀`.  The `⟨π_λ, Φ⟩ ≥ 0` constraints are
+  implied by `Φ ⪰ 0`, so this is `exists_optimal_pair'` with the single constraint
+  `tr Φ = n_target` (two-sided Slater holds automatically).
 -/
 -- Ref: [leitner2026] Boyd–Vandenberghe, Convex Optimization, §5.9; Ben-Tal–Nemirovski, Lectures on Modern Convex Optimization, Thm 1.4.2
 
@@ -1027,5 +1048,211 @@ theorem not_forall_hasStrongDuality :
   fun H => not_hasStrongDuality_unboundedSDP (H _ _)
 
 end MathlibExtBridge
+
+/-! ## Non-symmetric data: reduction to the symmetric part
+
+The PSD cone sees only the symmetric part of the data.  The algebraic step is ring-first:
+over any commutative ring, `tr(Mᵀ X) = tr(M X)` for symmetric `X`, so
+`tr((M + Mᵀ) X) = 2 tr(M X)` (`trace_transpose_mul_of_isSymm`, `trace_add_transpose_mul`).
+Halving (`symPart M = ½ (M + Mᵀ)`) and the PSD order are the archimedean step and stay
+over `ℝ`. -/
+
+section RingFirst
+variable {R : Type*} [CommRing R]
+
+/-- Ring-first: for symmetric `X`, `tr(Mᵀ X) = tr(M X)`. -/
+theorem trace_transpose_mul_of_isSymm (M X : Matrix (Fin n) (Fin n) R) (hX : X.IsSymm) :
+    (Mᵀ * X).trace = (M * X).trace := by
+  rw [← trace_transpose, transpose_mul, transpose_transpose, hX.eq, trace_mul_comm]
+
+/-- Ring-first: for symmetric `X`, `tr((M + Mᵀ) X) = 2 tr(M X)`. -/
+theorem trace_add_transpose_mul (M X : Matrix (Fin n) (Fin n) R) (hX : X.IsSymm) :
+    ((M + Mᵀ) * X).trace = 2 * (M * X).trace := by
+  rw [add_mul, trace_add, trace_transpose_mul_of_isSymm M X hX, two_mul]
+
+end RingFirst
+
+/-- The symmetric part `½ (M + Mᵀ)` of a real matrix. -/
+noncomputable def symPart (M : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ :=
+  (1 / 2 : ℝ) • (M + Mᵀ)
+
+lemma isSymm_of_isHermitian {X : Matrix (Fin n) (Fin n) ℝ} (hX : X.IsHermitian) : X.IsSymm := by
+  unfold Matrix.IsSymm; rw [← conjTranspose_eq_transpose_of_trivial]; exact hX.eq
+
+lemma isHermitian_symPart (M : Matrix (Fin n) (Fin n) ℝ) : (symPart M).IsHermitian := by
+  unfold IsHermitian symPart
+  rw [conjTranspose_eq_transpose_of_trivial, transpose_smul, transpose_add, transpose_transpose,
+    add_comm]
+
+lemma symPart_of_isHermitian {M : Matrix (Fin n) (Fin n) ℝ} (hM : M.IsHermitian) :
+    symPart M = M := by
+  have h : Mᵀ = M := (isSymm_of_isHermitian hM).eq
+  unfold symPart; rw [h, ← two_smul ℝ M, smul_smul]; norm_num
+
+/-- For Hermitian (symmetric) `X`, `⟨symPart M, X⟩ = ⟨M, X⟩`. -/
+theorem traceInner_symPart (M : Matrix (Fin n) (Fin n) ℝ) {X : Matrix (Fin n) (Fin n) ℝ}
+    (hX : X.IsHermitian) : traceInner (symPart M) X = traceInner M X := by
+  unfold symPart
+  rw [traceInner_smul_left]
+  unfold traceInner
+  rw [trace_add_transpose_mul M X (isSymm_of_isHermitian hX)]
+  ring
+
+/-- `symPart` is linear: the symmetrised slack is the slack of the symmetrised data. -/
+lemma symPart_slack (A : Fin m → Matrix (Fin n) (Fin n) ℝ) (C : Matrix (Fin n) (Fin n) ℝ)
+    (y : Fin m → ℝ) :
+    symPart C - ∑ i, y i • symPart (A i) = symPart (C - ∑ i, y i • A i) := by
+  ext a b
+  simp only [symPart, Matrix.sub_apply, Matrix.smul_apply, Matrix.add_apply,
+    Matrix.transpose_apply, Matrix.sum_apply, smul_eq_mul]
+  have h : ∀ i, y i * (1 / 2 * (A i a b + A i b a)) =
+      1 / 2 * (y i * A i a b) + 1 / 2 * (y i * A i b a) := fun i => by ring
+  simp only [h, Finset.sum_add_distrib, ← Finset.mul_sum]
+  ring
+
+/-- The naive dual (`C - Σ yᵢ Aᵢ ⪰ 0`, which forces that slack to be symmetric) sits inside the
+symmetrised dual (`symPart C - Σ yᵢ symPart Aᵢ ⪰ 0`). -/
+lemma posSemidef_symPart_slack {A : Fin m → Matrix (Fin n) (Fin n) ℝ}
+    {C : Matrix (Fin n) (Fin n) ℝ} {y : Fin m → ℝ} (h : (C - ∑ i, y i • A i).PosSemidef) :
+    (symPart C - ∑ i, y i • symPart (A i)).PosSemidef := by
+  rw [symPart_slack, symPart_of_isHermitian h.1]; exact h
+
+/-- Primal feasibility is unchanged by symmetrising the constraints. -/
+lemma feasible_symPart_iff (A : Fin m → Matrix (Fin n) (Fin n) ℝ) (b : Fin m → ℝ)
+    {X : Matrix (Fin n) (Fin n) ℝ} (hX : X.IsHermitian) :
+    (∀ i, traceInner (symPart (A i)) X = b i) ↔ ∀ i, traceInner (A i) X = b i := by
+  simp only [traceInner_symPart _ hX]
+
+/-- **SDP strong duality under dual Slater, arbitrary (non-symmetric) data.** The primal
+`min ⟨C, X⟩, ⟨Aᵢ, X⟩ = bᵢ, X ⪰ 0` is unchanged when `C`, `Aᵢ` are replaced by their symmetric
+parts; the dual is stated on the symmetric parts (it contains the naive dual,
+`posSemidef_symPart_slack`). -/
+theorem strong_duality_of_dual_slater_gen (A : Fin m → Matrix (Fin n) (Fin n) ℝ)
+    (b : Fin m → ℝ) (C : Matrix (Fin n) (Fin n) ℝ)
+    (hprimal : ∃ X₀ : Matrix (Fin n) (Fin n) ℝ, X₀.PosSemidef ∧ ∀ i, traceInner (A i) X₀ = b i)
+    (hslater : ∃ ybar : Fin m → ℝ, (symPart C - ∑ i, ybar i • symPart (A i)).PosDef) :
+    ∃ Xs : Matrix (Fin n) (Fin n) ℝ, Xs.PosSemidef ∧ (∀ i, traceInner (A i) Xs = b i) ∧
+      (∀ X : Matrix (Fin n) (Fin n) ℝ, X.PosSemidef → (∀ i, traceInner (A i) X = b i) →
+        traceInner C Xs ≤ traceInner C X) ∧
+      ∀ ε : ℝ, 0 < ε → ∃ y : Fin m → ℝ, (symPart C - ∑ i, y i • symPart (A i)).PosSemidef ∧
+        traceInner C Xs - ε < ∑ i, b i * y i := by
+  obtain ⟨X₀, hX₀, hX₀f⟩ := hprimal
+  obtain ⟨Xs, hXs, hXsf, hopt, hgap⟩ := strong_duality_of_dual_slater (fun i => symPart (A i)) b
+    (symPart C) (fun i => isHermitian_symPart _) (isHermitian_symPart _)
+    ⟨X₀, hX₀, (feasible_symPart_iff A b hX₀.1).2 hX₀f⟩ hslater
+  refine ⟨Xs, hXs, (feasible_symPart_iff A b hXs.1).1 hXsf, fun X hX hXf => ?_, fun ε hε => ?_⟩
+  · have := hopt X hX ((feasible_symPart_iff A b hX.1).2 hXf)
+    rwa [traceInner_symPart _ hXs.1, traceInner_symPart _ hX.1] at this
+  · obtain ⟨y, hy, hyv⟩ := hgap ε hε
+    exact ⟨y, hy, by rwa [traceInner_symPart _ hXs.1] at hyv⟩
+
+/-- **SDP strong duality under primal Slater, arbitrary (non-symmetric) data**: dual
+attainment (on the symmetric parts) and no gap. -/
+theorem strong_duality_of_primal_slater_gen (A : Fin m → Matrix (Fin n) (Fin n) ℝ)
+    (b : Fin m → ℝ) (C : Matrix (Fin n) (Fin n) ℝ)
+    (hslater : ∃ Xbar : Matrix (Fin n) (Fin n) ℝ, Xbar.PosDef ∧ ∀ i, traceInner (A i) Xbar = b i)
+    (hdual : ∃ y₀ : Fin m → ℝ, (symPart C - ∑ i, y₀ i • symPart (A i)).PosSemidef) :
+    ∃ ys : Fin m → ℝ, (symPart C - ∑ i, ys i • symPart (A i)).PosSemidef ∧
+      (∀ y : Fin m → ℝ, (symPart C - ∑ i, y i • symPart (A i)).PosSemidef →
+        ∑ i, b i * y i ≤ ∑ i, b i * ys i) ∧
+      ∀ ε : ℝ, 0 < ε → ∃ X : Matrix (Fin n) (Fin n) ℝ, X.PosSemidef ∧
+        (∀ i, traceInner (A i) X = b i) ∧ traceInner C X < ∑ i, b i * ys i + ε := by
+  obtain ⟨Xbar, hXbar, hXbarf⟩ := hslater
+  obtain ⟨ys, hys, hysopt, hgap⟩ := strong_duality_of_primal_slater' (fun i => symPart (A i)) b
+    (symPart C) (fun i => isHermitian_symPart _) (isHermitian_symPart _)
+    ⟨Xbar, hXbar, (feasible_symPart_iff A b hXbar.isHermitian).2 hXbarf⟩ hdual
+  refine ⟨ys, hys, hysopt, fun ε hε => ?_⟩
+  obtain ⟨X, hX, hXf, hXv⟩ := hgap ε hε
+  exact ⟨X, hX, (feasible_symPart_iff A b hX.1).1 hXf, by rwa [traceInner_symPart _ hX.1] at hXv⟩
+
+/-- **Primal-dual optimal pair under two-sided Slater, arbitrary (non-symmetric) data.** -/
+theorem exists_optimal_pair_gen (A : Fin m → Matrix (Fin n) (Fin n) ℝ) (b : Fin m → ℝ)
+    (C : Matrix (Fin n) (Fin n) ℝ)
+    (hpslater : ∃ Xbar : Matrix (Fin n) (Fin n) ℝ, Xbar.PosDef ∧ ∀ i, traceInner (A i) Xbar = b i)
+    (hdslater : ∃ ybar : Fin m → ℝ, (symPart C - ∑ i, ybar i • symPart (A i)).PosDef) :
+    ∃ (Xs : Matrix (Fin n) (Fin n) ℝ) (ys : Fin m → ℝ),
+      Xs.PosSemidef ∧ (∀ i, traceInner (A i) Xs = b i) ∧
+      (symPart C - ∑ i, ys i • symPart (A i)).PosSemidef ∧
+      traceInner C Xs = ∑ i, b i * ys i ∧
+      (∀ X : Matrix (Fin n) (Fin n) ℝ, X.PosSemidef → (∀ i, traceInner (A i) X = b i) →
+        traceInner C Xs ≤ traceInner C X) ∧
+      (∀ y : Fin m → ℝ, (symPart C - ∑ i, y i • symPart (A i)).PosSemidef →
+        ∑ i, b i * y i ≤ ∑ i, b i * ys i) := by
+  obtain ⟨Xbar, hXbar, hXbarf⟩ := hpslater
+  obtain ⟨Xs, ys, hXs, hXsf, hys, heq, -, hopt, hysopt⟩ := exists_optimal_pair'
+    (fun i => symPart (A i)) b (symPart C) (fun i => isHermitian_symPart _)
+    (isHermitian_symPart _)
+    ⟨Xbar, hXbar, (feasible_symPart_iff A b hXbar.isHermitian).2 hXbarf⟩ hdslater
+  refine ⟨Xs, ys, hXs, (feasible_symPart_iff A b hXs.1).1 hXsf, hys,
+    by rwa [traceInner_symPart _ hXs.1] at heq, fun X hX hXf => ?_, hysopt⟩
+  have := hopt X hX ((feasible_symPart_iff A b hX.1).2 hXf)
+  rwa [traceInner_symPart _ hXs.1, traceInner_symPart _ hX.1] at this
+
+/-! ## The confinement SDP (`prop:confinement-sdp`) over `ℝ`
+
+Primal: `min ⟨T, Φ⟩` over `Φ ⪰ 0` with `⟨π_λ, Φ⟩ ≥ 0` and `tr Φ = n_target`; dual:
+`max n_target · y₀` over `y₀`, `y_λ ≥ 0` with `T - y₀ I - Σ y_λ π_λ ⪰ 0`.  With the `π_λ`
+PSD (central idempotents are orthogonal projections), the constraints `⟨π_λ, Φ⟩ ≥ 0` are
+implied by `Φ ⪰ 0` (as are the adjacent-pair `2 × 2` PSD conditions, principal
+submatrices of `Φ`), so the program is the standard-form SDP with the single constraint
+`⟨I, Φ⟩ = n_target`, which is two-sided Slater: `Φ̄ = (n_target / N) I ≻ 0`, and
+`T + (L + 1) I ≻ 0` for `L` bounding the spectrum of `T`. -/
+
+/-- **Confinement-SDP strong duality over `ℝ`.** For symmetric `T`, PSD `π_λ`,
+`n_target > 0` and `N > 0`: a primal optimum `Φs` and a dual `y₀` (with `y_λ = 0`) exist,
+`y₀` is optimal among all dual-feasible `(y₀, y_λ ≥ 0)`, and `⟨T, Φs⟩ = n_target · y₀`. -/
+-- Ref: [boyd-vandenberghe-2004] §5.2.3, §5.3; [leitner2026] prop:confinement-sdp
+theorem confinement_strong_duality {N : ℕ} {Λ : Type*} [Fintype Λ]
+    (T : Matrix (Fin N) (Fin N) ℝ) (hT : T.IsHermitian)
+    (π : Λ → Matrix (Fin N) (Fin N) ℝ) (hπ : ∀ l, (π l).PosSemidef)
+    (nT : ℝ) (hn : 0 < nT) (hN : 0 < N) :
+    ∃ (Φs : Matrix (Fin N) (Fin N) ℝ) (y₀ : ℝ),
+      Φs.PosSemidef ∧ (∀ l, 0 ≤ traceInner (π l) Φs) ∧ Φs.trace = nT ∧
+      (∀ Φ : Matrix (Fin N) (Fin N) ℝ, Φ.PosSemidef → (∀ l, 0 ≤ traceInner (π l) Φ) →
+        Φ.trace = nT → traceInner T Φs ≤ traceInner T Φ) ∧
+      (T - y₀ • (1 : Matrix (Fin N) (Fin N) ℝ)).PosSemidef ∧
+      (∀ (y : ℝ) (yl : Λ → ℝ), (∀ l, 0 ≤ yl l) →
+        (T - y • (1 : Matrix (Fin N) (Fin N) ℝ) - ∑ l, yl l • π l).PosSemidef →
+        nT * y ≤ nT * y₀) ∧
+      traceInner T Φs = nT * y₀ := by
+  have htr : ∀ X : Matrix (Fin N) (Fin N) ℝ, traceInner 1 X = X.trace := fun X => by
+    simp [traceInner]
+  have hsum : ∀ y : Fin 1 → ℝ,
+      ∑ i, y i • (1 : Matrix (Fin N) (Fin N) ℝ) = y 0 • 1 := fun y => Fin.sum_univ_one _
+  -- primal Slater point `(nT / N) I`
+  have hNpos : (0 : ℝ) < N := Nat.cast_pos.mpr hN
+  have hps : ∃ Xbar : Matrix (Fin N) (Fin N) ℝ, Xbar.PosDef ∧
+      ∀ i : Fin 1, traceInner ((fun _ => 1) i) Xbar = (fun _ => nT) i := by
+    refine ⟨(nT / N) • 1, PosDef.one.smul (div_pos hn hNpos), fun _ => ?_⟩
+    rw [htr, trace_smul, trace_one, Fintype.card_fin, smul_eq_mul, div_mul_cancel₀ _ hNpos.ne']
+  -- dual Slater point `-(L + 1)`
+  obtain ⟨L, hL0, hL⟩ := exists_smul_one_add_smul_posSemidef hT
+  have hds : ∃ ybar : Fin 1 → ℝ,
+      (T - ∑ i, ybar i • (fun _ => (1 : Matrix (Fin N) (Fin N) ℝ)) i).PosDef := by
+    refine ⟨fun _ => -(L + 1), ?_⟩
+    rw [hsum]
+    have h1 := hL 1 (by simp)
+    have : T - (-(L + 1)) • (1 : Matrix (Fin N) (Fin N) ℝ) = (L • 1 + (1 : ℝ) • T) + 1 := by
+      rw [one_smul, neg_smul, sub_neg_eq_add, add_smul, one_smul]; abel
+    rw [this]
+    exact Matrix.PosDef.posSemidef_add h1 PosDef.one
+  obtain ⟨Xs, ys, hXs, hXsf, hys, heq, -, hopt, -⟩ :=
+    exists_optimal_pair' (fun _ => (1 : Matrix (Fin N) (Fin N) ℝ)) (fun _ => nT) T
+      (fun _ => isHermitian_one) hT hps hds
+  have hXtr : Xs.trace = nT := by rw [← htr]; exact hXsf 0
+  refine ⟨Xs, ys 0, hXs, fun l => traceInner_nonneg_of_posSemidef _ _ (hπ l) hXs, hXtr,
+    fun Φ hΦ _ hΦtr => hopt Φ hΦ (fun _ => by rw [htr]; exact hΦtr), ?_, ?_, ?_⟩
+  · rw [← hsum]; exact hys
+  · intro y yl hyl hS
+    have h0 := traceInner_nonneg_of_posSemidef _ _ hS hXs
+    have hsplit : traceInner (∑ l, yl l • π l) Xs = ∑ l, yl l * traceInner (π l) Xs := by
+      simp only [traceInner, Finset.sum_mul, trace_sum, smul_mul, trace_smul, smul_eq_mul]
+    rw [traceInner_sub_left, traceInner_sub_left, traceInner_smul_left, htr, hXtr,
+      hsplit] at h0
+    have hpos : 0 ≤ ∑ l, yl l * traceInner (π l) Xs := Finset.sum_nonneg fun l _ =>
+      mul_nonneg (hyl l) (traceInner_nonneg_of_posSemidef _ _ (hπ l) hXs)
+    have : traceInner T Xs = nT * ys 0 := by rw [heq, Fin.sum_univ_one]
+    nlinarith
+  · rw [heq, Fin.sum_univ_one]
 
 end QOU.Mathlib.SDPStrongDuality
