@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
 /-!
@@ -30,17 +31,17 @@ namespace QOU.Nuclear.ProjectorBridge
 
 section Algebra
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- `τ(P₊)` for `P₊ = (q + q⁻¹)⁻¹ (σ + q⁻¹)`. -/
-theorem tau_Pplus (τ : A →ₗ[K] K) (σ : A) (q z : K) (h1 : τ 1 = 1) (hs : τ σ = z) :
-    τ ((q + q⁻¹)⁻¹ • (σ + q⁻¹ • (1 : A))) = (z + q⁻¹) / (q + q⁻¹) := by
-  rw [map_smul, map_add, map_smul, hs, h1, smul_eq_mul, smul_eq_mul, mul_one, div_eq_inv_mul]
+/-- `τ(P₊)` for `P₊ = k (σ + q⁻¹)`, `k = (q + q⁻¹)⁻¹` passed as a ring element. -/
+theorem tau_Pplus (τ : A →ₗ[R] R) (σ : A) (k qi z : R) (h1 : τ 1 = 1) (hs : τ σ = z) :
+    τ (k • (σ + qi • (1 : A))) = k * (z + qi) := by
+  rw [map_smul, map_add, map_smul, hs, h1, smul_eq_mul, smul_eq_mul, mul_one]
 
-/-- `τ(P₋)` for `P₋ = (q + q⁻¹)⁻¹ (q − σ)`. -/
-theorem tau_Pminus (τ : A →ₗ[K] K) (σ : A) (q z : K) (h1 : τ 1 = 1) (hs : τ σ = z) :
-    τ ((q + q⁻¹)⁻¹ • (q • (1 : A) - σ)) = (q - z) / (q + q⁻¹) := by
-  rw [map_smul, map_sub, map_smul, hs, h1, smul_eq_mul, smul_eq_mul, mul_one, div_eq_inv_mul]
+/-- `τ(P₋)` for `P₋ = k (q − σ)`. -/
+theorem tau_Pminus (τ : A →ₗ[R] R) (σ : A) (k q z : R) (h1 : τ 1 = 1) (hs : τ σ = z) :
+    τ (k • (q • (1 : A) - σ)) = k * (q - z) := by
+  rw [map_smul, map_sub, map_smul, hs, h1, smul_eq_mul, smul_eq_mul, mul_one]
 
 end Algebra
 
