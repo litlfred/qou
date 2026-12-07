@@ -180,3 +180,60 @@ stays open. The one structural lead left from the literature is the level densit
 seniority), which needs a corpus pairing interaction G that the corpus does not define (scope-(a) negative of 2026-12-04 stands).
 
 Scope (a). Nothing wired, no Lean class, no measured value in any proof.
+
+## Addendum 8: corpus BCS on the Nilsson levels with G from PairClosure27 (preregistration 9) — level right, shape not
+`PREREGISTRATION_BCS.md` committed and pushed first (50f436cfb); probe `bcs_probe.py`, witness `bcs.witness.json`. Owner card
+2026-12-07 01:22Z ("Do all of these"). Conditional on `PairClosure27` (G = dim_q(27)·ε/A = 13.2/A MeV) and
+`RadialSpinOrbitReductionHypothesis` (level order), both without instances. Literature: Bohr–Mottelson–Pines 1958, Belyaev 1959,
+Nilsson–Prior 1961 (G ≈ 17/A to 23/A MeV with a one-shell window), Ring–Schuck ch. 6, Bertsch et al. 2009 (Δ3 at odd N ≈ BCS gap
+of the even neighbours). r = Δ3(AME) / Δ_BCS, Δ_BCS the mean gap of the two even neighbours at the same A.
+
+| window | spread of 12 bin medians of r | median r | collapse | N rows, A = 17–30 … 221–400 | Z rows |
+|---|---|---|---|---|---|
+| T1 (shells N_F − 1 … N_F + 1) | 98.7 % | **1.24** | **0 %** | 0.58, 0.77, 1.12, 1.15, 1.06, 0.65 | 0.99, 1.14, 1.49, 1.68, 1.62, 1.18 |
+| T2 (Fermi shell only) | 115 % | 2.67 | 31 % | 1.21 … 2.97 … 2.16 | 1.74 … 4.02 … 2.62 |
+
+P46 (T1 spread < 25 %) failed; P47 (median r in [0.67, 1.5]) held; P48 (collapse < 20 %) held; P49 (T2 worse than T1) held.
+
+- **The level comes out right with nothing fitted.** BCS over the corpus Nilsson levels with the 27-channel strength G = dim_q(27)·ε/A
+  gives gaps within 24 % of the measured odd-even differences in the median and never collapses in the three-shell window, although
+  G is below the literature range. This is a second, independent support for the *level* of the PairClosure27 reading (the first was the
+  seniority match 29.4 against 26–33). It is not a derivation: both classes stay without instances.
+- **The shape is not explained.** The N rows keep the same peak at A ≈ 57–220 and fall at both ends (0.58 → 1.15 → 0.65); the Z rows
+  sit about 1.4 times above the N rows in every bin (the corpus spectrum is the same for both species; the proton-neutron difference is
+  not in the model), which drives the 99 % spread. The one-shell window is worse, as expected.
+- Root find: the two BCS equations have no closed form and are solved with `mp.findroot` at the central precision. This crosses the
+  nonexact-compute ratchet and needs an owner decision (card in the thread).
+Scope (a). Nothing wired, no measured value in any proof.
+
+## Addendum 9: exact pairing on the orbit tower (preregistration 10) — exact, but the shape is still not explained
+`PREREGISTRATION_TOWER.md` committed and pushed first (08420b350); probe `tower_probe.py`, witness `tower.witness.json` (stride 1,
+2193 points). Owner card 2026-12-07 01:30Z ("No, find an exact route first") and owner text 01:30:57Z ("Write it on the
+tower/filtration to keep it solvable"). Same Hamiltonian and the same classes as Addendum 8 (`PairClosure27`, G = dim_q(27)·ε/A;
+`RadialSpinOrbitReductionHypothesis` for the level order), both without instances. Literature: Richardson 1963 and Dukelsky–Pittel–Sierra,
+RMP 76 (2004) 643 (the pairing Hamiltonian is exactly solvable; seniority-zero diagonalisation is the finite form used here); Talmi
+(single-j seniority, the t = 0 closed form); Bertsch et al. 2009 (Δ3 at odd n). Every number is an Arb ball at 240 bits; the lowest
+eigenvalue is a certified enclosure (`acb_mat.eig`). No root finder, fit or float. `bcs_probe.py` is retired to fsh-guts
+(`retired-probes/pairing_strand_scale/`); its witness and Addendum 8 stay as the record.
+
+| level t (orbits in window) | points | spread of 12 bin medians of r | median r |
+|---|---|---|---|
+| 0 (1) | 2193 | 83.7 % | 3.80 |
+| 1 (3) | 2193 | 76.9 % | 2.24 |
+| 2 (5) | 1245 (dimension ≤ 120) | 134.5 % | 1.84 |
+
+Bin medians at t = 1, N rows A = 17–30 … 221–400: 1.11, 1.41, 1.99, 2.43, 2.43, 1.36; Z rows: 1.48, 1.68, 2.35, 2.54, 2.60, 1.94.
+P54 (t = 1 spread < 25 %) failed; P55 (t = 1 median r in [0.67, 1.5]) failed; P56 (filtration settles, median |Δ3(2) − Δ3(1)|/Δ3(2)
+< 20 %) held at 16.8 % over 1245 points; P57 (t = 1 spread below V1's 35.4 %) failed.
+
+- **The exact route exists and runs.** The tower turns the pairing problem into finite certified eigenvalue problems, one per level,
+  with no solver; this is the exact replacement the owner asked for and it passes the nonexact-compute ratchet.
+- **The level falls toward the BCS value as the window grows** (3.80 → 2.24 → 1.84 against BCS 1.24 over three shells). Each step
+  changes Δ3 by about 17 % in the median, so the tower settles slowly and t = 2 is not yet the full-space answer; the BCS level of
+  Addendum 8 is consistent with the limit, not confirmed by it.
+- **The shape is not explained at any level.** The mid-A peak and the Z-above-N offset of Addendum 8 persist (t = 1: peak 2.4–2.6 at
+  A = 101–220, ends 1.1–1.5). The heaviest bins drop out at t = 2 (dimension cap), which inflates its spread. So the exact
+  Hamiltonian with a constant G·A does not carry the A-shape; the open half of qou-r6r0 stays open.
+- Next on this route, if wanted: t = 3 and more through the Richardson–Gaudin equations, which are algebraic, so a certified polynomial root isolation would replace the dimension cap without a numeric solver.
+
+Scope (a). Nothing wired, no Lean class, no measured value in any proof.

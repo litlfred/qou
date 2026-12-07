@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring
+import QOU.Nuclear.FiveTwoPairConj
 
 /-!
 # `∂V/∂y = 0` at the pair — pinning `k = 0` by an argument bound
@@ -192,12 +193,6 @@ into `∂V/∂y = 0`. All four are stated for a root with `Im y > 0`; the conjug
 branch follows by conjugation (Route 38 G14) rather than by mirroring the
 individual inequalities, which does **not** work — see the module docstring. -/
 
-private theorem one_sub_im (z : ℂ) : ((1 : ℂ) - z).im = -z.im := by
-  simp [Complex.sub_im]
-
-private theorem one_sub_re (z : ℂ) : ((1 : ℂ) - z).re = 1 - z.re := by
-  simp [Complex.sub_re]
-
 /-- **Regime 1 — `Re y > 0`.** On the arc this forces `cos φ > 0`, and then every
 term of `Im(x·y) = cos φ·Im y + sin φ·Re y` carries the sign of `Im y`, so
 `arg(1−x·y) < 0`. That is exactly where `im_mul_Ypair_fst_neg` fails (Route 38
@@ -324,40 +319,6 @@ error that matters here. Each is discharged from `notCut` at the call site:
 private theorem conj_ne_pi_aux {z : ℂ} (h : z.arg ≠ Real.pi) :
     ((starRingEnd ℂ) z).arg = -z.arg := by
   rw [Complex.arg_conj, if_neg h]
-
-theorem conj_eq_inv_of_unit {x : ℂ} (hx : x.re ^ 2 + x.im ^ 2 = 1) :
-    (starRingEnd ℂ) x = x⁻¹ := by
-  have hx0 : x ≠ 0 := by
-    intro hz
-    rw [hz] at hx
-    simp at hx
-  have hns : Complex.normSq x = 1 := by
-    simp only [Complex.normSq_apply]
-    nlinarith [hx]
-  field_simp
-  rw [mul_comm, Complex.mul_conj]
-  exact_mod_cast hns
-
-/-- On `|x| = 1`, conjugation **swaps** the two mixed arguments. This is the one
-fact the second branch rests on, and it is why mirroring the inequalities
-branch-by-branch fails. -/
-theorem one_sub_mul_conj {x y : ℂ} (hx : x.re ^ 2 + x.im ^ 2 = 1) :
-    (1 : ℂ) - x * (starRingEnd ℂ) y = (starRingEnd ℂ) ((1 : ℂ) - y / x) := by
-  have hx0 : x ≠ 0 := by
-    intro hz
-    rw [hz] at hx
-    simp at hx
-  rw [map_sub, map_one, map_div₀, conj_eq_inv_of_unit hx]
-  field_simp
-
-theorem one_sub_div_conj {x y : ℂ} (hx : x.re ^ 2 + x.im ^ 2 = 1) :
-    (1 : ℂ) - (starRingEnd ℂ) y / x = (starRingEnd ℂ) ((1 : ℂ) - x * y) := by
-  have hx0 : x ≠ 0 := by
-    intro hz
-    rw [hz] at hx
-    simp at hx
-  rw [map_sub, map_one, map_mul, conj_eq_inv_of_unit hx]
-  field_simp
 
 theorem argSum_conj {x y : ℂ} (hx : x.re ^ 2 + x.im ^ 2 = 1)
     (h1 : ((1 : ℂ) - y).arg ≠ Real.pi) (h2 : ((1 : ℂ) - x * y).arg ≠ Real.pi)
