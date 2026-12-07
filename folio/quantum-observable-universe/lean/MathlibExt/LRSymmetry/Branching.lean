@@ -23,9 +23,23 @@ open Finset
 
 variable {n : ℕ}
 
-private def IsLowerFinset (s : Finset (ℕ × ℕ)) : Prop := IsLowerSet (s : Set (ℕ × ℕ))
+/-- A finite set of cells closed under going up and left (checked on the finite box
+    below each cell, so that it is decidable). -/
+private def IsLowerFinset (s : Finset (ℕ × ℕ)) : Prop :=
+  ∀ a ∈ s, ∀ b ∈ range (a.1 + 1) ×ˢ range (a.2 + 1), b ∈ s
 
-private noncomputable instance : DecidablePred IsLowerFinset := Classical.decPred _
+private instance : DecidablePred IsLowerFinset := fun s => by
+  unfold IsLowerFinset; infer_instance
+
+private theorem isLowerFinset_iff (s : Finset (ℕ × ℕ)) :
+    IsLowerFinset s ↔ IsLowerSet (s : Set (ℕ × ℕ)) := by
+  constructor
+  · intro h a b hba ha
+    exact h a ha b (mem_product.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le hba.1),
+      mem_range.mpr (Nat.lt_succ_of_le hba.2)⟩)
+  · intro h a ha b hb
+    obtain ⟨h1, h2⟩ := mem_product.mp hb
+    exact h ⟨Nat.le_of_lt_succ (mem_range.mp h1), Nat.le_of_lt_succ (mem_range.mp h2)⟩ ha
 
 /-- The Young diagrams contained in `ν`. -/
 noncomputable def subdiagrams (nu : YoungDiagram) : Finset YoungDiagram :=
@@ -33,7 +47,7 @@ noncomputable def subdiagrams (nu : YoungDiagram) : Finset YoungDiagram :=
     nu.cells.powerset.filter IsLowerFinset
   S.attach.image fun s : {s // s ∈ S} =>
     have h : IsLowerFinset s.1 := (mem_filter.mp s.2).2
-    ⟨s.1, h⟩
+    ⟨s.1, (isLowerFinset_iff _).mp h⟩
 
 theorem mem_subdiagrams {nu kappa : YoungDiagram} : kappa ∈ subdiagrams nu ↔ kappa ≤ nu := by
   rw [← YoungDiagram.cells_subset_iff]
@@ -43,7 +57,7 @@ theorem mem_subdiagrams {nu kappa : YoungDiagram} : kappa ∈ subdiagrams nu ↔
   · rintro ⟨s, _, rfl⟩
     exact mem_powerset.mp (mem_filter.mp s.2).1
   · intro hk
-    exact ⟨⟨kappa.cells, mem_filter.mpr ⟨mem_powerset.mpr hk, kappa.isLowerSet⟩⟩,
+    exact ⟨⟨kappa.cells, mem_filter.mpr ⟨mem_powerset.mpr hk, (isLowerFinset_iff _).mpr kappa.isLowerSet⟩⟩,
       mem_attach _ _, rfl⟩
 
 /-! ## Branching -/

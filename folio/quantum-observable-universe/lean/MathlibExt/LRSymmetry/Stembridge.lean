@@ -214,6 +214,9 @@ theorem cntLT_succ_le (T : Filling n nu la) (y : ℕ × ℕ)
 def IsFirstFail (T : Filling n nu la) (x : SkewCell nu la) : Prop :=
   Fails T x.1 ∧ ∀ c : SkewCell nu la, Fails T c.1 → readLE x.1 c.1
 
+instance (T : Filling n nu la) (x : SkewCell nu la) : Decidable (IsFirstFail T x) := by
+  unfold IsFirstFail; infer_instance
+
 theorem IsFirstFail.prefix {T : Filling n nu la} {x : SkewCell nu la} (hx : IsFirstFail T x)
     {y : ℕ × ℕ} (hyx : readLE y x.1) :
     ∀ c : SkewCell nu la, ¬ readLE y c.1 → ¬ Fails T c.1 := by
@@ -437,7 +440,6 @@ section involution
 
 variable {nu la : YoungDiagram}
 
-open Classical in
 /-- Stembridge's involution: `bk k (some x)` at the first lattice failure `x`, where
     `T x = k + 1`; the identity on lattice fillings. -/
 noncomputable def stemInv (T : Filling n nu la) : Filling n nu la :=

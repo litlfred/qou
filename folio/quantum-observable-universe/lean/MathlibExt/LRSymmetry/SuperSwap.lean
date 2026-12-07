@@ -67,6 +67,8 @@ theorem super_mono {ε : Fin N → Bool} {T : Filling N nu la} (hT : IsSuper ε 
 /-- The letter `x` is `k` or `k + 1`. -/
 def inAB (k : ℕ) (x : Fin N) : Prop := (x : ℕ) = k ∨ (x : ℕ) = k + 1
 
+instance (k : ℕ) (x : Fin N) : Decidable (inAB k x) := by unfold inAB; infer_instance
+
 theorem super_between {ε : Fin N → Bool} {T : Filling N nu la} (hT : IsSuper ε T) {k : ℕ}
     {c d : SkewCell nu la} (hc : inAB k (T c)) (hd : inAB k (T d)) (q : ℕ × ℕ)
     (h1 : c.1.1 ≤ q.1) (h2 : c.1.2 ≤ q.2) (h3 : q.1 ≤ d.1.1) (h4 : q.2 ≤ d.1.2) :
@@ -82,6 +84,9 @@ theorem super_between {ε : Fin N → Bool} {T : Filling N nu la} (hT : IsSuper 
 def Hor (c d : SkewCell nu la) : Prop := d.1 = (c.1.1, c.1.2 + 1)
 /-- `d` is the cell directly below `c`. -/
 def Ver (c d : SkewCell nu la) : Prop := d.1 = (c.1.1 + 1, c.1.2)
+
+instance : DecidableRel (Hor (nu := nu) (la := la)) := fun c d => by unfold Hor; infer_instance
+instance : DecidableRel (Ver (nu := nu) (la := la)) := fun c d => by unfold Ver; infer_instance
 
 /-- `k` even, `k + 1` odd. -/
 def WorldE (k : ℕ) (ε : Fin N → Bool) : Prop :=
@@ -144,7 +149,6 @@ theorem forcedO {k : ℕ} {ε : Fin N → Bool} (hW : WorldO k ε) {T : Filling 
 
 /-! ### Regions, neighbours and the cyclic relabelling `sig` -/
 
-open Classical in
 /-- The cells holding `k` or `k + 1`. -/
 noncomputable def reg (k : ℕ) (T : Filling N nu la) : Finset (SkewCell nu la) :=
   univ.filter fun c => inAB k (T c)
@@ -158,17 +162,24 @@ def hasL (R : Finset (SkewCell nu la)) (c : SkewCell nu la) : Prop := ∃ d ∈ 
 def hasD (R : Finset (SkewCell nu la)) (c : SkewCell nu la) : Prop := ∃ d ∈ R, Ver c d
 def hasU (R : Finset (SkewCell nu la)) (c : SkewCell nu la) : Prop := ∃ d ∈ R, Ver d c
 
+instance (R : Finset (SkewCell nu la)) : DecidablePred (hasR R) := fun c => by
+  unfold hasR; infer_instance
+instance (R : Finset (SkewCell nu la)) : DecidablePred (hasL R) := fun c => by
+  unfold hasL; infer_instance
+instance (R : Finset (SkewCell nu la)) : DecidablePred (hasD R) := fun c => by
+  unfold hasD; infer_instance
+instance (R : Finset (SkewCell nu la)) : DecidablePred (hasU R) := fun c => by
+  unfold hasU; infer_instance
+
 /-- No cell has both its right and upper neighbours in `R`, nor both its left and
     lower neighbours. -/
 def NoCorner (R : Finset (SkewCell nu la)) : Prop :=
   (∀ c ∈ R, ¬ (hasR R c ∧ hasU R c)) ∧ (∀ c ∈ R, ¬ (hasL R c ∧ hasD R c))
 
-open Classical in
 /-- North-east ends. -/
 noncomputable def NE (R : Finset (SkewCell nu la)) : Finset (SkewCell nu la) :=
   R.filter fun c => ¬ hasR R c ∧ ¬ hasU R c
 
-open Classical in
 /-- South-west ends. -/
 noncomputable def SW (R : Finset (SkewCell nu la)) : Finset (SkewCell nu la) :=
   R.filter fun c => ¬ hasL R c ∧ ¬ hasD R c
@@ -187,8 +198,7 @@ theorem Ver.inj_left {c c' d : SkewCell nu la} (h : Ver c d) (h' : Ver c' d) : c
   have h1 := h.row; have h2 := h.col; have h3 := h'.row; have h4 := h'.col
   exact Subtype.ext (Prod.ext (by omega) (by omega))
 
-open Classical in
-theorem card_adj {α : Type*} (R : Finset α) (P : α → α → Prop)
+theorem card_adj {α : Type*} (R : Finset α) (P : α → α → Prop) [DecidableRel P]
     (h1 : ∀ c d d', P c d → P c d' → d = d') (h2 : ∀ c c' d, P c d → P c' d → c = c') :
     (R.filter fun c => ∃ d ∈ R, P c d).card = (R.filter fun d => ∃ c ∈ R, P c d).card := by
   apply Finset.card_bij (fun c hc => (Finset.mem_filter.mp hc).2.choose)
@@ -205,8 +215,8 @@ theorem card_adj {α : Type*} (R : Finset α) (P : α → α → Prop)
     have hc : c ∈ R.filter fun c => ∃ d ∈ R, P c d := mem_filter.mpr ⟨hcR, d, hdR, hP⟩
     exact ⟨c, hc, h1 _ _ _ (mem_filter.mp hc).2.choose_spec.2 hP⟩
 
-open Classical in
-theorem card_split {α : Type*} (R : Finset α) (p q : α → Prop)
+theorem card_split {α : Type*} [DecidableEq α] (R : Finset α) (p q : α → Prop) [DecidablePred p]
+    [DecidablePred q]
     (hpq : ∀ c ∈ R, ¬ (p c ∧ q c)) :
     (R.filter fun c => ¬ p c ∧ ¬ q c).card + (R.filter p).card + (R.filter q).card
       = R.card := by
@@ -223,7 +233,6 @@ theorem card_split {α : Type*} (R : Finset α) (p q : α → Prop)
 
 theorem card_SW_NE {R : Finset (SkewCell nu la)} (h : NoCorner R) :
     (SW R).card = (NE R).card := by
-  classical
   have e1 := card_split R (hasR R) (hasU R) h.1
   have e2 := card_split R (hasL R) (hasD R) h.2
   have e3 : (R.filter (hasR R)).card = (R.filter (hasL R)).card :=
@@ -239,7 +248,6 @@ theorem card_SW_NE {R : Finset (SkewCell nu la)} (h : NoCorner R) :
   rw [hNE, hSW]
   omega
 
-open Classical in
 /-- A bijection from the south-west ends to the north-east ends (identity elsewhere). -/
 noncomputable def eSW (R : Finset (SkewCell nu la)) (c : SkewCell nu la) : SkewCell nu la :=
   if h : (SW R).card = (NE R).card then
@@ -259,7 +267,6 @@ theorem eSW_inj {R : Finset (SkewCell nu la)} (h : NoCorner R) {c c' : SkewCell 
   have := (Finset.equivOfCardEq (card_SW_NE h)).injective (Subtype.ext he)
   exact congrArg Subtype.val this
 
-open Classical in
 /-- The cyclic relabelling along each ribbon of `R`: a cell goes to its left
     neighbour in `R`, else to its lower neighbour in `R`, else (a south-west end)
     to a north-east end. The identity off `R`. -/
@@ -295,7 +302,6 @@ theorem sig_cases {R : Finset (SkewCell nu la)} (hR : NoCorner R) {c : SkewCell 
     · obtain ⟨d, hd, h⟩ := hD
       exact Or.inr (Or.inl ⟨d, hd, h, sig_down hc hL hd h⟩)
     · have hsw : c ∈ SW R := by
-        classical
         unfold SW; rw [mem_filter]; exact ⟨hc, hL, hD⟩
       refine Or.inr (Or.inr ⟨hsw, ?_⟩)
       have : sig R c = eSW R c := by
@@ -304,12 +310,10 @@ theorem sig_cases {R : Finset (SkewCell nu la)} (hR : NoCorner R) {c : SkewCell 
 
 theorem mem_NE {R : Finset (SkewCell nu la)} {c : SkewCell nu la} (h : c ∈ NE R) :
     c ∈ R ∧ ¬ hasR R c ∧ ¬ hasU R c := by
-  classical
   unfold NE at h; rw [mem_filter] at h; exact h
 
 theorem mem_SW {R : Finset (SkewCell nu la)} {c : SkewCell nu la} (h : c ∈ SW R) :
     c ∈ R ∧ ¬ hasL R c ∧ ¬ hasD R c := by
-  classical
   unfold SW at h; rw [mem_filter] at h; exact h
 
 theorem sig_mem {R : Finset (SkewCell nu la)} (hR : NoCorner R) {c : SkewCell nu la}
@@ -361,7 +365,6 @@ theorem sig_bij {R : Finset (SkewCell nu la)} (hR : NoCorner R) : Function.Bijec
   · rw [sig_out hx] at he; exact absurd (he.symm ▸ sig_mem hR hy) hx
   · rwa [sig_out hx, sig_out hy] at he
 
-open Classical in
 /-- The inverse of `sig R`. -/
 noncomputable def sigInv (R : Finset (SkewCell nu la)) (c : SkewCell nu la) : SkewCell nu la :=
   if h : ∃ d, sig R d = c then h.choose else c
