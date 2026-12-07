@@ -169,6 +169,7 @@ import QOU.Core.TwoChannelTotalBindingFloor
 import QOU.Core.TowerHeightAttack
 import QOU.Core.TowerDissipativeReadings
 import QOU.Core.SqueezeModulus
+import QOU.Core.SDPStrongDuality
 import QOU.Core.SpuriousClosureBinding
 import QOU.Core.SingleCrossingAlwaysBinds
 import QOU.Core.RingMassLinkingThreeStrand
@@ -525,6 +526,10 @@ import BraidKnotOctonion.TwistedQuantumDimension
 import BraidKnotOctonion.SphericalCategory
 import MathlibExt.PivotalDuality
 import BraidKnotOctonion.SphericalDualDimension
+import MathlibExt.PivotalTrace
+import MathlibExt.NegligibleMorphisms
+import BraidKnotOctonion.PivotalTraceBridge
+import BraidKnotOctonion.CategoricalSMatrix
 import MathlibExt.GramNondegenerate
 import MathlibExt.GroupAlgebraCenter
 import MathlibExt.RepresentationCharacter
@@ -1326,6 +1331,7 @@ import QOU.Transcendental.Nuclear.DeltaCouplingSubstrateForm
 -- (`quantum-observable-universes/categorical-dq-squared-proof.lean`).
 -- See `AUDIT-REPORT.md §P3` for the open non-vanishing direction.
 import QOU.Core.CategoricalDqSquared
+import QOU.Core.QExtDerivUniversal
 import TwistedFrobeniusHopf.frobenius_relation
 import QOU.Core.dq_squared
 import QOU.Core.emergence_to_quantum_flat
@@ -2234,6 +2240,7 @@ import MathlibExt.ConcentratedColumnCollapse
 import BraidKnotOctonion.StandardYoungCountInstance
 import MathlibExt.LieValuedForms
 import QOU.Transcendental.MathlibExt.ManifoldForms
+import QOU.Transcendental.MathlibExt.ManifoldFormsPullback
 import MathlibExt.ContactForms
 
 -- The p-n interface bar structure, in three files.  `ClosedFormInterfaceFactors`
@@ -3024,6 +3031,8 @@ import QOU.MassTheory.MTower.TruncationRenewal
 import QOU.MassTheory.MTower.ColourWalkSortedWords
 import QOU.MassTheory.MTower.ColourWeightFromTrace
 import QOU.MassTheory.MTower.CentreChartVsTrace
+import QOU.MassTheory.MTower.CentreTraceChart
+import QOU.MassTheory.MTower.ClassCutChart
 import QOU.MassTheory.MTower.ColourWeightWenzl
 import QOU.MassTheory.MTower.CableTransferCut
 import QOU.MassTheory.MTower.SlotDividedPower
@@ -3315,3 +3324,4 @@ import QOU.Transcendental.Zeta.KowalskiFamilyLimit
 import QOU.Transcendental.Zeta.KowalskiFamilyLimitHigherGenus
 import QOU.MassTheory.MayerPenroseFourSite
 import QOU.Nuclear.BetaAnalogIsospinSplit
+import QOU.Nuclear.BetaAverageVsArranged

@@ -78,16 +78,11 @@ BOND = NBW.borromean_core("gen_name", gens=(2, 3))   # V1^3, the canonical right
 
 def nucleon(kind: str, g0: int) -> list[tuple[int, str]]:
     """The canonical 11-letter nucleon element on generators (g0, g0+1)."""
-    g1 = g0 + 1
-    w: list[tuple[int, str]] = []
-    for _ in range(3):
-        w += [(g0, "sigma"), (g1, "sigma_inv")]
-    if kind == "p":
-        w += [(g0, "sigma"), (g0, "averaged"), (g1, "averaged")]
-    else:
-        w += [(g0, "averaged"), (g0, "averaged"), (g1, "sigma_inv")]
-    w += [(g0, "sigma"), (g0, "sigma")]
-    return w
+    # Derived from the canonical word, not re-listed (bean qou-odkf): a hand-
+    # copied ctype list cannot follow the canonical builder if it changes.
+    from canonical_braid_crossings import atom_canonical_crossings  # noqa: PLC0415
+    Z, N = (1, 0) if kind == "p" else (0, 1)
+    return [(g + g0, c) for g, c in atom_canonical_crossings(Z, N, include_inter=False)]
 
 
 # Left words on <s0, s1>, deliberately unlike a nucleon.
