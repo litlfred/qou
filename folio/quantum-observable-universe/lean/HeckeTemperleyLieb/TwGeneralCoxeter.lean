@@ -28,16 +28,14 @@ the basis.
   hence a basis indexed by `W`, **provided** the right-multiplication operators `Rs i` on the
   free module `W →₀ R` (`QOU.Hecke.TwBasis.Rs`) satisfy the braid relations (`RsBraid cs q`).
 
-## What stays open, stated exactly
+## Where the hypothesis is discharged
 
-`RsBraid cs q` — the braid relations of the operators of the regular representation — is the
-one input not proved for a general Coxeter system. It is proved in type `A`
-(`QOU.Hecke.TwBasis.Rs_braid`, `Rs_comm`), and the quadratic relation is proved for every system
-(`QOU.Hecke.TwBasis.Rs_sq`). The standard proof (Humphreys §7.3, Bourbaki Ch. IV §2 Ex. 23)
-introduces the commuting left operators and needs the lemma *"`ℓ(s w) > ℓ(w)`,
-`ℓ(w t) > ℓ(w)` and `ℓ(s w t) = ℓ(w)` imply `s w = w t`"*, which is not in the corpus.
-It is a named hypothesis here (a `Prop`, never an axiom), and nothing is claimed without it
-except spanning.
+`RsBraid cs q` — the braid relations of the operators of the regular representation — is proved
+for every Coxeter system in `QOU.IwahoriHecke.TwRegular.rsBraid`
+(`HeckeTemperleyLieb/TwRegularRepGeneral.lean`), which also states the unconditional basis
+`QOU.IwahoriHecke.TwRegular.basisTw`. It is kept as a hypothesis in this file so that the
+spanning half and the reduction stay readable on their own, and because the type-`A` route
+(`QOU.Hecke.TwBasis.Rs_braid`, `Rs_comm`) discharges it independently.
 
 -- Ref: [humphreys1990] https://doi.org/10.1017/CBO9780511623646 (§7.1–7.3: the multiplication
 --   rule, spanning, and the regular representation)

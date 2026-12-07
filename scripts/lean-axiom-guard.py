@@ -882,6 +882,9 @@ HeckeTemperleyLieb.TrivialCentralIdempotent | QOU.BraidKnot.TrivialCentralIdempo
 HeckeTemperleyLieb.TrivialCentralIdempotent | QOU.BraidKnot.TrivialCentralIdempotent.H4_e_mul_e | clean
 HeckeTemperleyLieb.TwGeneralCoxeter | QOU.IwahoriHecke.TwGeneral.span_Tw_eq_top | clean
 HeckeTemperleyLieb.TwGeneralCoxeter | QOU.IwahoriHecke.TwGeneral.basisTw_of_braid | clean
+HeckeTemperleyLieb.TwRegularRepGeneral | QOU.IwahoriHecke.TwRegular.rsBraid | clean
+HeckeTemperleyLieb.TwRegularRepGeneral | QOU.IwahoriHecke.TwRegular.basisTw | clean
+QOU.Core.HeckeGoldmanIwahoriEquiv | QOU.GoldmanIwahori.goldmanIwahoriEquiv | clean
 
 """
 
