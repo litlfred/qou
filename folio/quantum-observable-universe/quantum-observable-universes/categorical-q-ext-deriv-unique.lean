@@ -1,5 +1,6 @@
 import QOU.Core.Basic
 import QOU.Core.Instanton
+import QOU.Core.QExtDerivUniversal
 
 
 /-!
@@ -9,6 +10,13 @@ Any morphism satisfying the three characterising properties agrees
 with d_q = q⁻¹ d + (1 - q⁻¹) π_V ∘ d.
 
 LaTeX: `\label{prop:categorical-q-ext-deriv-unique}`
+
+**Block reference (2026-12-07).** The block cites
+`QOU.CategoricalQExtDeriv.unique_universal` (in `QOU.Core.QExtDerivUniversal`,
+imported above): `d_q` is the unique `D` with `π_H ∘ D = q⁻¹ π_H ∘ d` and
+`π_V ∘ D = π_V ∘ d` (iff form: `QOU.CategoricalQExtDeriv.universal_iff`). The
+structure-extensionality theorems below are kept, but they are not the block's
+content.
 
 ## Honest statement (2026-06-09 axiom audit)
 

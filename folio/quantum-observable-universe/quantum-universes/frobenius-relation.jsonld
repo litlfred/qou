@@ -27,7 +27,7 @@
     "category-theory",
     "frobenius"
   ],
-  "leanRef": "qou:TwistedFrobeniusHopf.frobenius_relation",
+  "leanRef": "qou:QOU.frobenius_relation",
   "text": "frobenius-relation.md",
   "provenance": "authored"
 }
