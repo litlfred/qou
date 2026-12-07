@@ -669,6 +669,7 @@ import QOU.Core.Glossary
 import QOU.Transcendental.BraidsAndKnots.QSubstrateSqrt
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ
 import QOU.Transcendental.BraidsAndKnots.BlockResidues
+import QOU.Transcendental.BraidsAndKnots.NonSelfIntersection
 import QOU.Transcendental.BraidsAndKnots.HiggsCategoricalMassFormulaReal
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Assoc
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Braiding

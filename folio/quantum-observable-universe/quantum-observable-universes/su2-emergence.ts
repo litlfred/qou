@@ -23,6 +23,7 @@ export default theorem({
   lean: { ref: "qou:QOU.su2_emergence_rank_forced", validation: "not_checked" },
   title: "Emergence of the gauge group",
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "**Derived given named choice N46** (`conj:fibre-polynomial-growth`, owner card 2026-12-07). Polynomial growth of the fibre ranks gives `n = 2`; at `n = 2`, with the rank-one antisymmetric channel of the volume axiom, the rank-naturality condition holds (Lean `QOU.BraidsAndKnots.FibreRankGrowth.rankNaturality_of_polyBounded`), so the argument here, stated under rank-naturality, applies. Supersedes the 2026-12-06 Conditional note." },
     { kind: "status", date: "2026-12-06", body: "**Conditional on `conj:fibre-rank-naturality`.** The rank conjunct `N = 2` uses the classical count of the antisymmetric channel. The Lean theorem `su2_emergence_of_rankNaturality` (Core/SU2EmergenceRankForced.lean) carries it as the class hypothesis `RankNaturality N s 1`; the subgroup conjunct is unchanged. Nothing here is Derived; no instance of the rank-naturality class is asserted for the framework. See litlfred/qou#12554." },
     {
       kind: "note",
@@ -101,7 +102,7 @@ export default theorem({
       see: "docs/audits/2026-09-06-q-analysis-uniqueness-axioms-are-false.md",
     },
   ],
-  uses: ["conj:fibre-rank-naturality", "def:quantum-observable-universe"],
+  uses: ["conj:fibre-rank-naturality", "conj:fibre-polynomial-growth", "def:quantum-observable-universe"],
   proofs: ["prf:su2-emergence"],
   examples: ["ex:su2-emergence"],
   tags: ["emergence", "gauge-group", "su2"],
