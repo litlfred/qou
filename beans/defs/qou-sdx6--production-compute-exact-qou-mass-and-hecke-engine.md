@@ -17,3 +17,7 @@ Production code first. Baseline (scripts/nonexact-compute-audit.py): qou-mass/sr
 ## 2026-12-07 — claimed
 
 Claimed by thread "Make all compute exact", branch `claude/exact-compute-sdx6-2026-12-07`. First slice: the typed AME binding literals in qou-mass (`mass_at_3A_proper.py`, `canonical_tower.py` CLI tables) read from `ame_binding_mev`, the CODATA ratio literals in `mass_endomorphism.py` computed from the CODATA validation module, then the `mp.dps` sites in qou-mass that evaluate an algebraic quantity.
+
+## 2026-12-07 — two slices on PR #12883 (draft)
+
+Head `ab3d97c2c71c`. (1) Typed AME/CODATA comparison literals in `mass_at_3A_proper`, `canonical_tower`, `mass_endomorphism` read from `ame_binding_mev` / `qou_substrate.codata` (several were stale: ⁹Be, ⁷Li, ⁶Li). (2) `wenzl_qpoch`, `daha_macdonald`, `demazure` exact over Z[q^±1] / Q(q,t), cut at q0 last; their "never −1" conclusions proved for all real q > 0. Remaining here: the `mp.dps` sites in `y_lambda_su_n`, `y_lambda_wenzl_bridge`, `q_parameter`, `canonical_trm_reference`, the chi transfer modules, and all of `crates/hecke-engine` (f64).
