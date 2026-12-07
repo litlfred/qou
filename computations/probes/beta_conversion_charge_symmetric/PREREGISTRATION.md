@@ -30,3 +30,7 @@ For each arm: predicted Q = Q_n(measured) + step − ΔE_C(corpus), against AME 
 - A pass is a lead for a derivation, not a result: the S_A average is a modelling choice (Reading) until derived.
 
 The ladder step and the Coulomb are used exactly as on main. The measured Q_n is used to isolate the binding part, as in ACCURACY §1b.
+
+## Addendum 1 (written before the run): T = 1 pairing arm
+
+Arm **P5** = P2 + the like-pair bonus of `conj:t1-interface-pairing` exactly as on main: P = −U₁ ln μ₊ (`t1_pair_bonus()`, ≈ 1.2785 MeV) per completed like pair, pair count ⌊N/2⌋ + ⌊Z/2⌋. Its step is P·(pairs(Z+1, N−1) − pairs(Z, N)): +P for an odd-odd parent, −P for an even-even parent, 0 for odd A. **T3:** P5 lowers the overall median |ΔQ|/Q below P2 AND lowers the even-even/odd-odd split of the mean (need − step). Not blind: the parity staggering is known. P is a Reading, not chosen here.
