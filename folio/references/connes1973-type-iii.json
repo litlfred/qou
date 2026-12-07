@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "connes1973-type-iii",
+  "type": "article-journal",
+  "title": "Une classification des facteurs de type III",
+  "author": [
+    {
+      "family": "Connes",
+      "given": "Alain"
+    }
+  ],
+  "container-title": "Annales scientifiques de l'École Normale Supérieure",
+  "volume": "6",
+  "issue": "2",
+  "page": "133-252",
+  "issued": {
+    "date-parts": [
+      [
+        1973
+      ]
+    ]
+  },
+  "DOI": "10.24033/asens.1247",
+  "URL": "https://www.numdam.org/item/ASENS_1973_4_6_2_133_0/",
+  "note": "ACCESS: NUMDAM page (open-access digitisation, terms at numdam.org/conditions); PDF (121 pp) read for this ingest 2026-12-06 from an owner-supplied copy, not placed in library/ (light ingest, owner 2026-12-04). UNVERIFIED: DOI (recalled). Classification of type III factors by the S and T invariants and the lambda-subclasses; origin of the Connes spectrum used for modular/KMS statements."
+}

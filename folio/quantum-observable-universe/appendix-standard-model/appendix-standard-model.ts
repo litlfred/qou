@@ -58,6 +58,8 @@ export default chapter({
         "colour-strand-count",
         "index-five-subgroups-are-point-stabilisers",
         "complex-volume-sign-placement",
+        "quark-word-mass-determinant",
+        "quark-top-row-from-weight-symmetry",
         "chirality-sign-is-hypercharge-sign",
         "linking-does-not-fix-charge",
         "lepton-word-gauge-ledger",
