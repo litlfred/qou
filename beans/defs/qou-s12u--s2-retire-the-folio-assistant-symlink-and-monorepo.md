@@ -6,7 +6,7 @@ type: feature
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:15Z
-updated_at: 2026-12-07T19:00:00Z
+updated_at: 2026-12-07T20:45:00Z
 parent: qou-n4r9
 ---
 
@@ -31,3 +31,5 @@ qou#13039 repoints the 34 imports (19 .ts files) and qou.config.json adapterModu
 - Part 1 merged: #13039 (34 imports `../folio-assistant/<layer>/` → `../<layer>/`).
 - Part 2 open, ready for review: #13090 (runtime paths, configs, workflows, Dockerfile through the root mounts).
 - Remaining after #13090: retire the `folio-assistant/` compatibility shim (platform-root.sh, setup-folio-assistant.sh, mount-*.sh, qa-writer.sh).
+- Part 2 merged (#13090) and part 3 merged (#13131: scripts and slash commands resolve the platform through the root mounts).
+- Remaining: stop creating the `folio-assistant/` shim (platform-root.sh `qou_platform_shim`, setup-folio-assistant.sh, mount-platform-lite.sh link). The light platform still installs behind that link, so it must first install to a root-mount layout.
