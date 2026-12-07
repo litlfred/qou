@@ -151,8 +151,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "binding_pauli_ladder_edge_share": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EdgeShareIsMarkovPowerOfCellsUncapped.lean",
                                         "class EdgeShareIsMarkovPowerOfCellsUncapped",
                                         "conditional on FermiSpacing and on EdgeShareIsMarkovPowerOfCellsUncapped (bond share the Markov parameter to the power n_t/n_e, no instance); "
-                                        "the exponent is a cell count, not derived; REGRESSION: light nuclei A<=20 worsen from 14.3 to 27.3 % mean error and "
-                                        "medium nuclei from 4.6 to 5.9 % against the edge share alone, the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); "
+                                        "the exponent is a cell count, not derived; DOMAIN A>=4 (owner card 2026-12-07): the ladder's 1/A odd-odd step is untested at A<=3 and gives 2H +23.3 MeV "
+                                        "(PRs 12659, 12670); on 4<=A<=20 light nuclei go from 14.55 to 15.13 % mean error and medium nuclei from 4.6 to 5.9 % against the edge share alone, "
+                                        "the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); "
                                         "ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its default cell"),
     # 2026-12-06 (owner card "Share alone, no ladder"): one-cell edge share, PR 12425, issue 12424.
     "binding_one_cell_edge_share": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Core/OneCellEdgeShareRule.lean",

@@ -249,6 +249,7 @@ import QOU.Core.BalancedThetaRecentring
 import QOU.Core.CrossingDiscriminant
 import QOU.Core.QHankelPochhammer
 import QOU.Core.C1ConnectionAlgebraicIdentities
+import QOU.Core.C1SeriesCoeffs
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.DigitTower
 import QOU.Core.OpenProblemChecks
@@ -2491,6 +2492,11 @@ import QOU.StandardModel.HyperchargeZ16Count
 import QOU.StandardModel.AnomalyInvertibleClassLeptonNumber
 import QOU.MassTheory.AnnularLabelStrandCount
 import QOU.QuantumGroup.FormalProjectiveCayleyTower
+import QOU.QuantumGroup.CayleyBranchCuts
+import QOU.QuantumGroup.PodlesStrongGrading
+import QOU.QuantumGroup.GaloisOuterSwap
+import QOU.QuantumGroup.CayleyArgWrap
+import QOU.Transcendental.QuantumGroup.ArgLikeArg
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
 import QOU.StandardModel.CharacterCompletenessTable
 import QOU.StandardModel.Sl5BrokenRoots
@@ -2959,6 +2965,7 @@ import QOU.MassTheory.MTower.ChainChartFactorisation
 import QOU.MassTheory.MTower.FilteredLocality
 import QOU.MassTheory.MTower.CableCut
 import QOU.MassTheory.MTower.LocalityRenewal
+import QOU.MassTheory.MTower.TruncationRenewal
 import QOU.MassTheory.MTower.ColourWalkSortedWords
 import QOU.MassTheory.MTower.SlotDividedPower
 import QOU.MassTheory.MTower.ContactSpectralFunctional
@@ -2982,6 +2989,7 @@ import QOU.Transcendental.QCalculus.QDilogCoeffHasSumReal
 import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal
 import QOU.Transcendental.MassTheory.MTower.ColourTailBoundReal
 import QOU.Transcendental.MassTheory.MTower.ContactSpectralFunctionalReal
+import QOU.Transcendental.MassTheory.MTower.TruncationRenewal
 import QOU.Transcendental.MassTheory.MTower.LogDetSubmodularReal
 import QOU.Transcendental.MassTheory.MTower.FaceTermsReal
 import QOU.Transcendental.MassTheory.MTower.FramingLevelsReal

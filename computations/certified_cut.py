@@ -61,6 +61,8 @@ def to_mpf(x, dps: int = 50) -> mp.mpf:
 def nstr(x, n: int, dps: int = 50) -> str:
     """`mp.nstr` at n digits, emitted only when it is certified: the midpoint, read at `dps`
     digits as the fixed-precision code held it, and both ends of the ball give one string."""
+    if isinstance(x, (int, Fraction)):
+        return mp.nstr(to_mpf(Fraction(x), dps), n)  # exact rational: one rounding, no ball
     b = ball(x)
     mid = mp.nstr(_end_mpf(b, dps), n)
     if b.rad() != 0:
