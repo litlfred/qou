@@ -125,3 +125,58 @@ beyond 220 remain unexplained (deformation or the A^{−1/3} radius law are unte
 (±12 %), so the dim_q(27) = 29.43 match (Addendum 2) is within that convention spread and cannot discriminate. The structure that fixes the size is
 therefore still open; what this adds is that any candidate must reproduce level and shape together, and the step in Ω_F is not it.
 Scope (a): V1 vs V2 chosen after seeing both (both reported); nothing wired; no Lean class.
+
+## Addendum 6: is the remaining A-shape the isospin dependence of the gap? (preregistration 7, 3 trials) — negative
+`PREREGISTRATION_ISOSPIN.md` committed and pushed first (021e2d975); probe `isospin_probe.py`, witness `isospin.witness.json`. Exact
+arithmetic (Fractions; the V1 capacity in Cardano closed form, evaluated at the end).
+
+**Literature.** Hove, Jensen and Riisager 2014 (arXiv 1408.6166): A^{1/3}Δ = a·((N−Z)/A)² + b, a ≈ −43 MeV, b ≈ 6.9 MeV for even-even
+A > 50, slope small or zero for Z < 50; a linear |N−Z|/A form fits about as well. Bertsch, Bertulani, Nazarewicz, Schunck and Stoitsov 2009
+(arXiv 0812.0747): Δ̃ = c/A^{0.31}; the gap follows the single-particle level density at the Fermi surface, is quenched at N = 15, 29, 51,
+83, 125 and lowered by deformation. The literature coefficients were used as a comparison factor only, not fitted, not proposed for wiring.
+
+| trial | factor dividing c_i | spread of 12 bin medians | mean c | fall 101–150 → 221–400 | rise 17–30 → 101–150 |
+|---|---|---|---|---|---|
+| I0 | none (reproduces V1) | 35.4 % | 33.1 | −26.8 % | +13.8 % |
+| I1 | 1 − (43/6.9)x², x = (N−Z)/A | 33.0 % | 40.5 | −16.3 % | +4.8 % |
+| I2 | 1 − (12/7.5)\|x\| | 35.3 % | 44.2 | −18.4 % | +8.8 % |
+
+P1 (I1 spread < 25 %) failed, P2 (I1 heavy fall within 10 %) failed, P3 (rise stays > 15 %) failed, P4 (I2 gives the same verdict) held.
+**Verdict: the isospin factor, applied to every nucleus as preregistered, is not the remaining half of the A-shape.** It removes about 40 %
+of the heavy fall, but it also lifts the light bins (light AME nuclei with odd N or Z reach x ≈ 0.3), so the spread barely moves.
+
+**Post hoc, not preregistered (`isospin_posthoc_z50_probe.py`, `isospin-posthoc-z50.witness.json`).** Applying the factor only for Z > 50,
+where the literature reports a nonzero slope: the heavy fall becomes −9.9 % (I1) and −8.9 % (I2), but the spread grows to 39 % and 51 %
+because the peak at A ≈ 101–150 is then +28.5 % and +37.7 % above the light bin. This look was chosen after seeing the result and is not
+evidence. What it suggests, for a future preregistration: the shape that remains is a *peak* at A ≈ 100–150, which is where high-j
+intruder orbits (g9/2, h11/2) put a large level degeneracy at the Fermi surface; the literature attributes the gap to that level density
+(Bertsch et al. 2009). The oscillator-shell capacity Ω_V1 has no j-resolution, so a j-resolved capacity at the Fermi level (with the
+spin-orbit class of qou-jn4w) is the next candidate; it ties the pairing shape to the shell term.
+
+Scope (a). Nothing wired, no Lean class, no measured value in any proof. Bean qou-r6r0 stays open.
+
+## Addendum 7: a j-resolved pair capacity at the Fermi level (preregistration 8, 3 trials) — negative
+`PREREGISTRATION_JSHELL.md` committed and pushed first (b73c5d072); probe `jshell_probe.py`, witness `jshell.witness.json`. Conditional on
+`RadialSpinOrbitReductionHypothesis` (C = −(q−1), D = −(q−1)/4, no instance) for the level order of the corpus Nilsson centroid
+`nilssonCentroidLevel`; Fermi orbit = the orbit holding the odd nucleon of its own species. Literature: Racah/Talmi single-j seniority
+(gap GΩ_j/2, Ω_j = (2j+1)/2); Bertsch et al. 2009 (gap follows the 2j+1 degeneracy at the Fermi surface).
+
+| trial | capacity Ω | spread | mean c | fall 101–150 → 221–400 | rise 17–30 → 101–150 |
+|---|---|---|---|---|---|
+| J0 | whole oscillator shell of the species' own Fermi shell (step) | 54.7 % | 26.5 | −18.4 % | +44.1 % |
+| J1 | (2j+1)/2 of the Fermi orbit, class (C, D) | 83.7 % | 98.9 | −10.2 % | +118.7 % |
+| J2 | (2j+1)/2 of the Fermi orbit, C only | 133.2 % | 115.3 | +52.6 % | +132.7 % |
+
+P1 (J1 spread < 25 %) failed, P2 (J1 better than J0) failed, P3 (J1 heavy fall within 15 %) held. **Verdict: a single-j capacity makes the
+shape much worse** (c then rises roughly like A^{1/3}, because Ω_j grows more slowly than the shell). With Addendum 5 this brackets the
+capacity question: the pair closure sees a smoothly mixed shell (V1, 35 %), not the step shell (61 % at A/2, 55 % per species) and not the
+Fermi j-orbit (84 %). Counting the species' own Fermi shell instead of A/2 is also worse (J0 55 % against the A/2 step's 61 % and V1's 35 %).
+
+**Where the pairing A-shape stands after Addenda 3–7.** Ruled out as the remaining shape, each preregistered: surface fractions of the
+placed network (Addendum 3), output-braiding averages (4), the isospin factor applied to all nuclei (6), j-resolved capacity (7). About
+half the original modulation is the shell-capacity step (5). What remains is a peak of c near A ≈ 101–150 (+14 % over the light bin, up to
++28 % once the heavy fall is read as isospin, post hoc) and a heavy fall of −27 %. No corpus object tested so far carries either; the bean
+stays open. The one structural lead left from the literature is the level density at the Fermi surface *of a mixed shell* (BCS rather than
+seniority), which needs a corpus pairing interaction G that the corpus does not define (scope-(a) negative of 2026-12-04 stands).
+
+Scope (a). Nothing wired, no Lean class, no measured value in any proof.
