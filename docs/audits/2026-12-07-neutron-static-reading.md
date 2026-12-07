@@ -374,3 +374,53 @@ computation. Probe `probe.py`, result `result.json`. Lean `NeutronAntineutrinoFr
   here when it lands.
 - Classification: **conditional**, on the placement (or on the K–F reading, pending its Lean
   statement) and on the classical conjugate leg (pass 9A).
+
+## Pass 12: the K F K⁻¹ route on the doubled space
+
+Preregistered in `computations/probes/neutron_kfk/PREREGISTRATION.md` before any computation.
+Probe `probe.py`, result `result.json`. The identity K F K⁻¹ = q⁻² F is owned by the
+"Map the open problems" thread; it is cited here, not restated in Lean.
+
+| Transition placement on W ⊗ W* | Ad(K) weight | Residual (with ([2]/2)³) |
+|---|---|---|
+| F ⊗ 1 (one leg) | q⁻² | +0.0056 % |
+| F ⊗ F* (dual transpose on both legs) | q⁻⁴ | −18.8 % |
+| F ⊗ F† = F ⊗ E (Hermitian, the literal \|amplitude\|²) | 1 | +23.2 % |
+| E ⊗ 1 (β⁺) | q², the bar image of β⁻ | — |
+
+**Prediction check.** K1 predicted that 1 ⊗ F* would weigh q². It weighs q⁻²: adjoint weights
+survive the dual transpose. So that prediction failed. The cancellation predicted for "both legs"
+holds only for the Hermitian conjugate F† = E.
+
+**Status.**
+- With the 2026-12-05 label ruling, β⁻ is F, so q⁻² is the adjoint weight of the transition.
+  No framing placement is needed, and pass 11's "carried-away" choice is retired in favour of
+  this reading.
+- **The two open bits merge into one condition: the transition acts on one leg of the doubled
+  space.** The other leg is the classical return (pass 9A, Y = 1). Both-leg placements miss by
+  about 19–23 %.
+- Classification: **conditional**, on that one-leg condition, plus the per-state rule and E0.
+
+### Pass 12 addendum: the sibling's K–F file, and three risks
+
+The identity is now in Lean in PR #12833, `QOU/Nuclear/PivotVertexCommutation.lean`:
+`QOU.Nuclear.PivotVertex.pivot_conj_lower` (K F K⁻¹ = q⁻² F), `pivot_conj_raise` (K E K⁻¹ = q² E),
+`bar_lower_eq_raise_coeff` (β⁺ is the bar image of β⁻), `pivot_trace_three` (tr K^{⊗3} = [2]³) and
+`identity_trace_three` (= 2³). Our doubled-space weights are in `NeutronTransitionLegs.lean`
+(`one_leg`, `dual_both_legs`, `hermitian_both_legs`, `ad_kron`), sorry-free.
+
+That thread's audit (`docs/audits/2026-12-07-weak-vertex-pivot-audit.md`) flags three risks:
+
+1. **Side.** Placing β⁻ as E instead of F changes the factor by q⁴. The owner's 2026-12-05
+   label ruling fixes β⁻ = F, so this is settled by an existing ruling, not by the data.
+2. **`NeutronStaticReading.static_factor_bar_invariant`.** That theorem assumes the SAME factor
+   G multiplies both β⁻ and β⁺ (a static factor), and concludes that G is bar-invariant. The K–F
+   weight is directional: β⁻ carries q⁻² and β⁺ carries its bar image q² (`bar_lower_eq_raise_coeff`).
+   So the theorem's hypothesis does not apply, and decay reversal holds as bar covariance. This
+   is consistent with pass 1, which found that the reversal-consistent handedness sits in
+   direction-dependent pieces.
+3. **Double count with E0.** The canonical E0 = m_e(q⁴+1)/(q²(q²−1))/(1−ħ²) has a 1/q² in its
+   written form. Whether that is "the same" q⁻² depends on how the unit is factorised:
+   (q⁴+1)/(q²(q²−1)) = (q²+q⁻²)/(q²−1) carries no separate q⁻². **This stays open.** A test
+   would need a reading of the class unit that separates a transition weight from a bar-even
+   core. None is attempted here.
