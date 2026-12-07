@@ -107,7 +107,7 @@ contribution. $\square$
 
 **Proof gap closure (partial).**
 The structural bridge for Step 4 — identifying the level-$k$ factor of
-$\Phi_q$ with the depth-$k$ centre stratum — is now provided by
+$\Phi_q$ with the depth-$k$ centre stratum — is provided by
 [partition-depth stratification of $\Phi_q$](#conj:quantum-dilogarithm-stratified).
 That proposition gives the depth-$k$ Frobenius-dual coefficients
 $\phi_q^{(k)}(z_i) \in Z^{(k)}(A)$ such that the partial product

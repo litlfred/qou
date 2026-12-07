@@ -172,7 +172,7 @@ answer, one needs the projections $\mathrm{proj}_{Z^{(k)}}(\Phi_q(z_i))$
 to be uniformly bounded as $|z_i| \to q$ — equivalently, no spurious
 analytic mass leaks into $Z^{(k)}(A)$ from the divergent infinite
 product. Establishing this uniform bound is the conjectural target of
-[$z$-Habiro completion](#conj:brane-tower-z-habiro). It is no longer
+[$z$-Habiro completion](#conj:brane-tower-z-habiro). It is not
 needed for [$\Phi_q$ categorical truncation](#conj:phi-q-categorical-truncation):
 the level-wise $\Phi_q$ identity that the bound was meant to regularise is
 false algebraically, and the centre-projection truncation is proved without

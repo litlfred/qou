@@ -12,4 +12,4 @@ $$
 
 *Equivalently, the coefficients satisfy $c_k = -c_{20-k}$ for $0 \leq k \leq 20$.*
 
-The polynomial $p$ was proposed as the numerator of a closed form $p(q)/(12 q^{10})$ for the Markov trace of the :refterm[proton]{#categorical-proton} braid. The statement concerns the polynomial only; it does not assert that identification.
+The polynomial $p$ is the candidate numerator of a closed form $p(q)/(12 q^{10})$ for the Markov trace of the :refterm[proton]{#categorical-proton} braid. The statement concerns the polynomial only; it does not assert that identification.

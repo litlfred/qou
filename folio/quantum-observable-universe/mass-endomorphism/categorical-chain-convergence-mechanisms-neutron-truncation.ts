@@ -9,12 +9,6 @@ export default remark({
   title: "Truncation depth needed for free-neutron $\\beta$-decay at 1 ppb",
   interprets: "rem:categorical-chain-convergence-mechanisms",
   uses: ["rem:categorical-chain-convergence-mechanisms"],
-  authorNotes: [
-    {
-      kind: "note",
-      date: "2026-11-15",
-      body: "Moved verbatim from `rem:categorical-chain-convergence-mechanisms` (owner ruling 2026-11-15: data, fits and comparisons with measurement go in remarks, not statements).",
-    },
-  ],
+  authorNotes: [],
   tags: ["q-beta", "truncation", "comparison-with-measurement"],
 });

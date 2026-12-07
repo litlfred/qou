@@ -9,13 +9,7 @@ export default proof({
     {
       kind: "note",
       date: "2026-12-07",
-      body:
-        "Lean (sibling `markov-trace-recursive-reducer.lean`, sorry-free): `markovTrace_unique` (uniqueness on " +
-        "positive words), `markovTrace_disjointProduct` (shared-strand law via `HeckeRel.reduce`). Not in Lean: " +
-        "existence of a trace for generic z (Ocneanu; cited from Jones 1987), that the computable `trWord` " +
-        "satisfies the strip/cyclic/Hecke/braid/far-commutation axioms, and the shift invariance used for the " +
-        "split form. The statement block also carries an inline algorithm, correctness sketch and a numerical " +
-        "table; this block is the narrative proof.",
+      body: "Lean (sibling `markov-trace-recursive-reducer.lean`, sorry-free): `markovTrace_unique` (uniqueness on positive words), `markovTrace_disjointProduct` (shared-strand law via `HeckeRel.reduce`), `trWord_isMarkovTrace`, `exists_isMarkovTrace` and `isMarkovTrace_eq_trWord` (Ocneanu existence; every Markov trace equals the computable `trWord`), `markovTrace_shift` and `markovTrace_disjointProduct_split` (the split form). Not in Lean: the complexity bound.",
     },
   ],
 });

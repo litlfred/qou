@@ -17,7 +17,11 @@ export default conjecture({
     { mime: "image/svg+xml", url: "rendered/quantum-dilogarithm-0.svg", blockIndex: 0, hash: "9dfe6018a432" },
   ],
   authorNotes: [
-    { kind: "status", date: "2026-12-07", body: "Reclassified from corollary to conjecture (owner approved, group B pass 2): nothing in the corpus links the transient trace tr_trans(rho, p_i) to the integral of ln_q(1+t)/t. The former proof block prf:quantum-dilogarithm is retired to fsh-guts; its termwise evaluation of the integral is kept as the Evidence paragraph." },
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Nothing in the corpus links the transient trace tr_trans(ρ, p_i) to the integral of ln_q(1+t)/t; the Evidence paragraph evaluates the integral termwise.",
+    },
     {
       kind: "caveat",
       date: "2026-11-29",

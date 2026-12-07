@@ -17,12 +17,6 @@ export default remark({
     status: "verified",
     requires: ["numpy", "sympy", "mpmath"],
   },
-  authorNotes: [
-    {
-      kind: "note",
-      date: "2026-11-15",
-      body: "Moved verbatim from the Statement, Significance and Production wiring sections of `prop:rho-k-graded-expansion` (owner ruling 2026-11-15: data and fits go in remarks, not statements).",
-    },
-  ],
+  authorNotes: [],
   tags: ["rho-k", "accuracy", "codata-comparison", "production-wiring"],
 });
