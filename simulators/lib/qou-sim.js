@@ -12,6 +12,8 @@
  *     getParams: () => ({...}),            // the current parameters
  *     getData: () => ({...}),              // optional: the computed values drawn
  *     mirrors: ["crates/qou-mesh"],        // optional: Rust/Python computing the same
+ *     capture: "screenshot",               // optional: the figure is HTML, not svg/canvas;
+ *                                          // only the headless driver can take it (PNG)
  *   });
  *   QouSim.ready();
  *
@@ -104,6 +106,9 @@
   /** Export one element: {mime, encoding: "utf8"|"base64", data}. */
   function exportElement(select) {
     const sel = select || (meta && meta.figure);
+    if (meta && meta.capture === "screenshot" && sel === meta.figure) {
+      throw new Error(`QouSim: ${sel} is an HTML figure; take it as a screenshot (simulators/lib/headless.mjs)`);
+    }
     let el = sel ? document.querySelector(sel) : null;
     if (el && el.tagName !== "svg" && el.tagName !== "CANVAS") el = el.querySelector("svg, canvas");
     if (!el) throw new Error(`QouSim: no svg or canvas matches ${sel}`);
@@ -271,8 +276,9 @@
     ready() {
       isReady = true;
       document.documentElement.dataset.qouSimReady = "1";
-      if (!embed) (document.body ? addButton() : addEventListener("DOMContentLoaded", addButton));
-      if (window.parent !== window) window.parent.postMessage({ type: "qou-sim-ready", meta: meta && { ref: meta.ref, title: meta.title, figure: meta.figure } }, "*");
+      const canExport = !(meta && meta.capture === "screenshot");
+      if (!embed && canExport) (document.body ? addButton() : addEventListener("DOMContentLoaded", addButton));
+      if (window.parent !== window) window.parent.postMessage({ type: "qou-sim-ready", meta: meta && { ref: meta.ref, title: meta.title, figure: meta.figure, capture: meta.capture || null } }, "*");
     },
     isReady: () => isReady,
     meta: () => meta,

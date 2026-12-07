@@ -24,8 +24,10 @@
         }
       ],
       "url": "simulators/beta_decay_braid.html?nucleus=neutron&mode=braid",
-      "contract": false,
-      "figure": null,
+      "contract": true,
+      "figure": "#braid-svg",
+      "capture": null,
+      "empiricalInputs": false,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
@@ -72,8 +74,10 @@
         }
       ],
       "url": "simulators/beta_decay_halflife.html?q=1.11&nucleus=3H&mode=from-q&showShellCorrection=false",
-      "contract": false,
-      "figure": null,
+      "contract": true,
+      "figure": "#cv",
+      "capture": null,
+      "empiricalInputs": true,
       "engine": "JavaScript in the page",
       "fetches": [
         "computations/codata-masses.witness.json"
@@ -100,6 +104,8 @@
       "url": "simulators/braid_closure.html?word=s0+s1%5E-1+s0+s1%5E-1+s0+s1%5E-1+s0+s0+s1+s0+s0",
       "contract": false,
       "figure": null,
+      "capture": null,
+      "empiricalInputs": null,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
@@ -162,6 +168,8 @@
       "url": "simulators/brings_surface.html?rMin=0.12&rMax=2.5&deltaR=0.14&deltaZeta=0.09&N=18&projection=omega&showSurface=true&showGrid=true&autoRotate=true",
       "contract": false,
       "figure": null,
+      "capture": null,
+      "empiricalInputs": null,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
@@ -256,8 +264,10 @@
         }
       ],
       "url": "simulators/double_slit_simulator.html?q=1&a=50&d=280&lambda=50&reebRatio=0&showStandard=true&showEnvelope=false&showBachData=true",
-      "contract": false,
-      "figure": null,
+      "contract": true,
+      "figure": "#plot",
+      "capture": null,
+      "empiricalInputs": true,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
@@ -295,6 +305,8 @@
       "url": "simulators/facet_split_net.html?view=all&depth=1&centre=qbary&q=1.1",
       "contract": true,
       "figure": null,
+      "capture": null,
+      "empiricalInputs": false,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": [
@@ -321,6 +333,8 @@
       "url": "simulators/knot_atom_diagrams.html?display=all",
       "contract": false,
       "figure": null,
+      "capture": null,
+      "empiricalInputs": null,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
@@ -399,8 +413,10 @@
         }
       ],
       "url": "simulators/knot_periodic_table.html?layout=knot-centric&color=block&columns=nuclear&filter=all&q=1.11",
-      "contract": false,
-      "figure": null,
+      "contract": true,
+      "figure": "#periodic-panel",
+      "capture": "screenshot",
+      "empiricalInputs": true,
       "engine": "JavaScript in the page",
       "fetches": [
         "computations/ame-2020-binding-energies.witness.json"
@@ -489,8 +505,10 @@
         }
       ],
       "url": "simulators/q_double_slit.html?q=1.1099785827513808&D=0.5&d=100&w=50&lambda=500&w0=1&volK=7.327724&torsion=1&rate=10&speed=4",
-      "contract": false,
-      "figure": null,
+      "contract": true,
+      "figure": "#cv",
+      "capture": null,
+      "empiricalInputs": true,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
@@ -560,6 +578,8 @@
       "url": "simulators/quantum_brings_surface.html?rMin=0.12&rMax=2.5&deltaR=0.14&deltaZeta=0.09&N=18&projection=omega&showSurface=true&showGrid=true&showChiral=true&autoRotate=true",
       "contract": false,
       "figure": null,
+      "capture": null,
+      "empiricalInputs": null,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
@@ -609,6 +629,8 @@
       "url": "simulators/qou_ring_mesh.html?scene=grid&model=step&mod=101&q=3",
       "contract": true,
       "figure": "#cv",
+      "capture": null,
+      "empiricalInputs": false,
       "engine": "qou-mesh (wasm, crates/qou-mesh)",
       "fetches": [],
       "mirrors": [
@@ -635,8 +657,10 @@
         }
       ],
       "url": "simulators/valley_stability.html?q=1.1099785827513808&Z_max=118",
-      "contract": false,
-      "figure": null,
+      "contract": true,
+      "figure": "#cv",
+      "capture": null,
+      "empiricalInputs": true,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
@@ -681,6 +705,8 @@
       "url": "simulators/qou_ring_mesh.html?scene=slit&mod=101&q=3",
       "contract": true,
       "figure": "#cv",
+      "capture": null,
+      "empiricalInputs": false,
       "engine": "qou-mesh (wasm, crates/qou-mesh)",
       "fetches": [],
       "mirrors": [
@@ -731,6 +757,8 @@
       "url": "simulators/qou_ring_mesh.html?scene=bring&model=kirchhoff&word=1+-2+1+-2+1+-2&strands=3&flip=2",
       "contract": true,
       "figure": "#cv",
+      "capture": null,
+      "empiricalInputs": false,
       "engine": "qou-mesh (wasm, crates/qou-mesh)",
       "fetches": [],
       "mirrors": [
@@ -745,6 +773,8 @@
       "contract": false,
       "registers": null,
       "figure": null,
+      "capture": null,
+      "empiricalInputs": null,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
@@ -754,24 +784,20 @@
       "contract": false,
       "registers": null,
       "figure": null,
+      "capture": null,
+      "empiricalInputs": null,
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
     }
   ],
   "findings": [
-    "sim:beta-decay-braid: simulators/beta_decay_braid.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
-    "sim:beta-decay-halflife: simulators/beta_decay_halflife.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:braid-closure: simulators/braid_closure.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:brings-surface: simulators/brings_surface.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:descent-rate-probe: page simulators/descent_rate_probe.html does not exist (folio/quantum-observable-universe/mass-theory/descent-rate-probe-sim.ts)",
-    "sim:double-slit-analytical: simulators/double_slit_simulator.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:knot-atom-diagrams: simulators/knot_atom_diagrams.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
-    "sim:knot-periodic-table: simulators/knot_periodic_table.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:multi-level-jet-sum: page simulators/multi_level_jet_sum.html does not exist (folio/quantum-observable-universe/mass-theory/multi-level-jet-sum-sim.ts)",
-    "sim:q-double-slit: simulators/q_double_slit.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:quantum-brings-surface: simulators/quantum_brings_surface.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
-    "sim:valley-stability: simulators/valley_stability.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "simulators/hadron_fold_stepper.html: no sim: block names this page",
     "simulators/q_tetrahedra.html: no sim: block names this page"
   ]

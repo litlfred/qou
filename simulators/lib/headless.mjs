@@ -86,11 +86,16 @@ export async function openSimulators({ root = ROOT, browser } = {}) {
     const rec = asRecord(req);
     loaded.clear();
     const page = await open(rec);
-    const out = await page.evaluate((sel) => {
-      const f = window.QouSim.exportElement(sel);
-      const m = window.QouSim.meta() || {};
-      return { fig: f, engine: m.engine || null };
-    }, rec.select || null);
+    const m = await page.evaluate(() => { const x = window.QouSim.meta() || {}; return { figure: x.figure || null, capture: x.capture || null, engine: x.engine || null }; });
+    const sel = rec.select || m.figure;
+    let out;
+    if (m.capture === "screenshot" && sel === m.figure) {
+      // An HTML figure (a table of tiles, say): the element's pixels, as PNG.
+      const png = await page.locator(sel).first().screenshot({ animations: "disabled" });
+      out = { fig: { mime: "image/png", encoding: "base64", data: png.toString("base64") }, engine: m.engine };
+    } else {
+      out = await page.evaluate((s) => ({ fig: window.QouSim.exportElement(s), engine: (window.QouSim.meta() || {}).engine || null }), rec.select || null);
+    }
     await page.close();
     let pdf = null;
     if (rec.pdf && out.fig.mime === "image/svg+xml") {

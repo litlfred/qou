@@ -14,7 +14,8 @@
  *     QouSim contract (simulators/lib/qou-sim.js), the ref and figure it
  *     registers, the engine it loads (the qou-mesh wasm, or JavaScript in the
  *     page), the repository files it fetches, and the `mirrors` it declares
- *     (the Rust or Python code that computes the same values).
+ *     (the Rust or Python code that computes the same values), and whether
+ *     it declares measured inputs (empiricalInputs).
  *
  * Findings (a page with no sim: block, a sim: block whose page is missing, a
  * page that does not register, a registered ref that is not its block's label,
@@ -70,10 +71,13 @@ function scanPage(path: string) {
   const wasm = /pkg-mesh\/qou_mesh_wasm\.js|lib\/qou-mesh\.mjs/.test(html);
   const fetches = [...new Set([...html.matchAll(/["'`](?:\.\.\/)*((?:computations|library|figures|data)\/[\w./-]+\.json)["'`]/g)].map((m) => m[1]))].sort();
   const mirrors = (registerField(reg, "mirrors") as string[] | null) || [];
+  const emp = reg.match(/\bempiricalInputs\s*:\s*(true|false)/);
   return {
     contract: loadsContract && at >= 0,
     registers: at >= 0 ? (registerField(reg, "ref") as string | null) : null,
     figure: at >= 0 ? (registerField(reg, "figure") as string | null) : null,
+    capture: at >= 0 ? (registerField(reg, "capture") as string | null) : null,
+    empiricalInputs: emp ? emp[1] === "true" : null,
     engine: wasm ? "qou-mesh (wasm, crates/qou-mesh)" : "JavaScript in the page",
     fetches,
     mirrors,
@@ -107,7 +111,7 @@ for (const b of [...blocks].sort((x, y) => x.label.localeCompare(y.label))) {
     uses: b.uses || [],
     views,
     url: exists ? `${html}?${new URLSearchParams(Object.entries(views[0]?.params || {}).map(([k, v]) => [k, String(v)]))}` : null,
-    ...(page ? { contract: page.contract, figure: page.figure, engine: page.engine, fetches: page.fetches, mirrors: page.mirrors } : { contract: false }),
+    ...(page ? { contract: page.contract, figure: page.figure, capture: page.capture, empiricalInputs: page.empiricalInputs, engine: page.engine, fetches: page.fetches, mirrors: page.mirrors } : { contract: false }),
   });
 }
 const orphans = pages.filter((p) => !byHtml.has(p)).map((p) => ({ page: p, ...scanPage(p) }));

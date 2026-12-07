@@ -93,7 +93,8 @@ await sims.close();
 ```
 
 Requests to any other host are blocked, so the output does not depend on a
-CDN. `fig.files` lists every repository file the page loaded; a paper figure
+CDN. A page whose figure is HTML rather than svg or canvas registers
+`capture: "screenshot"`, and `render` takes the element's pixels as PNG. `fig.files` lists every repository file the page loaded; a paper figure
 records their hashes (section 6).
 
 From a shell or another language:
@@ -165,8 +166,13 @@ supports a proof, are in the [`simulator`](../skills/local/simulator.md) skill.
    <script src="lib/qou-sim.js"></script>
    <link rel="stylesheet" href="lib/qou-figure.css">
    ```
-2. Read parameters from `QouSim.params`; mark controls and prose
-   `data-qou-chrome`; take randomness only from `QouSim.rng()`.
+2. Read parameters with `QouSim.bind({q: "#sl-q", view: "input[name=view]"})`
+   (it writes the URL's values into the controls and returns a typed
+   `getParams`), or from `QouSim.params` directly. Hide controls and prose
+   under `?embed=1` with `QouSim.chrome("#ctrl", ...)` or the attribute
+   `data-qou-chrome`. Take randomness only from `QouSim.rng()`; an animated
+   page should accept `?frames=N` (advance N frames, then hold) so a snapshot
+   is reproducible.
 3. After the first drawing:
    ```js
    QouSim.register({
@@ -176,6 +182,7 @@ supports a proof, are in the [`simulator`](../skills/local/simulator.md) skill.
      getData: () => ({ edges, weights }),      // the values drawn, as JSON
      mirrors: ["crates/qou-mesh"],             // Rust/Python computing the same
      lean: ["qou:Some.Decl"], uses: ["prop:..."], empiricalInputs: false,
+     // capture: "screenshot",                // if the figure is HTML (a table of tiles)
    });
    QouSim.ready();
    ```

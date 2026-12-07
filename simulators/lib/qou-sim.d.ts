@@ -32,6 +32,8 @@ export interface QouSimMeta {
   uses?: string[];
   /** True if any measured value entered the drawing. */
   empiricalInputs?: boolean;
+  /** "screenshot": the figure is HTML, not svg/canvas; only the headless driver can take it (PNG). */
+  capture?: "screenshot";
 }
 
 export interface ExportedFigure {
@@ -64,6 +66,13 @@ export interface QouSimApi {
   exportElement(select?: string): ExportedFigure;
   record(fig: ExportedFigure, id?: string, select?: string): Promise<ProvenanceRecord>;
   data(): SimData;
+  /**
+   * Write URL parameters into controls ({q: "#sl-q", view: "input[name=view]"}) and
+   * return a getParams that reads them back, typed.
+   */
+  bind(spec: Record<string, string>): () => Params;
+  /** Mark elements as chrome: hidden under ?embed=1. */
+  chrome(...selectors: string[]): void;
 }
 
 /** postMessage protocol between a host page and a simulator iframe. */
@@ -71,7 +80,7 @@ export type HostToSim =
   | { type: "qou-sim-export"; id?: string; select?: string }
   | { type: "qou-sim-data"; id?: string };
 export type SimToHost =
-  | { type: "qou-sim-ready"; meta: Pick<QouSimMeta, "ref" | "title" | "figure"> | null }
+  | { type: "qou-sim-ready"; meta: (Pick<QouSimMeta, "ref" | "title" | "figure"> & { capture: "screenshot" | null }) | null }
   | { type: "qou-sim-figure"; id?: string; figure: ExportedFigure; record: ProvenanceRecord }
   | { type: "qou-sim-figure"; id?: string; error: string }
   | ({ type: "qou-sim-data"; id?: string } & SimData)
