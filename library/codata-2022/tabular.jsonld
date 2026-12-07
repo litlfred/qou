@@ -141,17 +141,19 @@
     "Uncertainty",
     "Unit"
   ],
-  "narrative": {
-    "text": "CODATA 2022 recommended values of the fundamental physical constants, one row per quantity of NIST's allascii table. Fields: `quantity`, `value` (decimal text as printed; '...' removed and `truncated: true` set), `uncertainty` (standard uncertainty; absent for exact constants, which carry `exact: true`), `unit` (null when dimensionless). `exact` and `truncated` are independent flags (a defined constant printed cut off with '...' is both; a value without '...' has no `truncated` field). Values are decimal strings and never floats. This is the edition the muon anchor of the framework uses.",
-    "lang": "en",
-    "state": "draft",
-    "drafted_by": {
-      "kind": "agent",
-      "id": "claude-code",
-      "model": "claude-sonnet-5-5",
-      "date": "2026-12-06",
-      "skill": "remote-data-access"
-    },
-    "drafted_at": "2026-12-06"
-  }
+  "narrative": [
+    {
+      "text": "CODATA 2022 recommended values of the fundamental physical constants, one row per quantity of NIST's allascii table. Fields: `quantity`, `value` (decimal text as printed; '...' removed and `truncated: true` set), `uncertainty` (standard uncertainty; absent for exact constants, which carry `exact: true`), `unit` (null when dimensionless). `exact` and `truncated` are independent flags (a defined constant printed cut off with '...' is both; a value without '...' has no `truncated` field). Values are decimal strings and never floats. This is the edition the muon anchor of the framework uses.",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "agent",
+        "id": "claude-code",
+        "model": "claude-sonnet-5-5",
+        "date": "2026-12-06",
+        "skill": "remote-data-access"
+      },
+      "drafted_at": "2026-12-06"
+    }
+  ]
 }

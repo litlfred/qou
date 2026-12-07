@@ -141,17 +141,19 @@
     "Uncertainty",
     "Unit"
   ],
-  "narrative": {
-    "text": "CODATA 2018 recommended values of the fundamental physical constants, one row per quantity of NIST's allascii table. Fields: `quantity` (NIST's words), `value` (decimal text as printed, with the '...' that NIST prints on truncated values removed and `truncated: true` set), `uncertainty` (standard uncertainty in the unit of the value, absent for exact constants, which carry `exact: true`), `unit` (null for dimensionless quantities). `exact` and `truncated` are independent flags: a defined constant whose decimal expansion NIST prints cut off with '...' (e.g. atomic unit of action) is both; a value with no '...' in the source has no `truncated` field. Units are NIST's text. Values are decimal strings and are never converted to floating point. The NIST address serves only the latest edition, so this edition was read from a versioned copy (see the access record).",
-    "lang": "en",
-    "state": "draft",
-    "drafted_by": {
-      "kind": "agent",
-      "id": "claude-code",
-      "model": "claude-sonnet-5-5",
-      "date": "2026-12-06",
-      "skill": "remote-data-access"
-    },
-    "drafted_at": "2026-12-06"
-  }
+  "narrative": [
+    {
+      "text": "CODATA 2018 recommended values of the fundamental physical constants, one row per quantity of NIST's allascii table. Fields: `quantity` (NIST's words), `value` (decimal text as printed, with the '...' that NIST prints on truncated values removed and `truncated: true` set), `uncertainty` (standard uncertainty in the unit of the value, absent for exact constants, which carry `exact: true`), `unit` (null for dimensionless quantities). `exact` and `truncated` are independent flags: a defined constant whose decimal expansion NIST prints cut off with '...' (e.g. atomic unit of action) is both; a value with no '...' in the source has no `truncated` field. Units are NIST's text. Values are decimal strings and are never converted to floating point. The NIST address serves only the latest edition, so this edition was read from a versioned copy (see the access record).",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "agent",
+        "id": "claude-code",
+        "model": "claude-sonnet-5-5",
+        "date": "2026-12-06",
+        "skill": "remote-data-access"
+      },
+      "drafted_at": "2026-12-06"
+    }
+  ]
 }
