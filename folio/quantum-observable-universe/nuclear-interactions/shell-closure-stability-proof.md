@@ -1,4 +1,4 @@
-The idea is that dressing a particle with one more electron only enlarges the [confinement semidefinite program](#prop:confinement-sdp): one more strand is cabled in, so the Hecke algebra grows from $H_{A+Z-1}(q)$ to $H_{A+Z}(q)$, and the old problem sits inside the new one. A maximisation over a larger feasible set cannot have a smaller optimum, and this is the source of the monotonicity in claim 1. The one place where the enlargement is not automatic is the dual side, where the newly opened Wedderburn blocks add constraints; that is why claim 1 carries the block-domination hypothesis. Claims 2 and 3 then describe what happens at a closure index, where several blocks are tight at once. Throughout, $q > 1$ is real and generic, and no physical scale enters.
+The idea is that dressing a particle with one more electron only enlarges the [confinement semidefinite program](#prop:confinement-sdp): one more strand is cabled in, so the Hecke algebra grows from $H_{A+Z-1}(q)$ to $H_{A+Z}(q)$, and the old problem sits inside the new one. If the old optimal dual point extends to a feasible point of the new dual problem with the same objective, the new maximum cannot be smaller, and this is the source of the monotonicity in claim 1. The extension is not automatic, because the newly opened Wedderburn blocks add dual constraints; that is why claim 1 carries the block-domination hypothesis. Claims 2 and 3 then describe what happens at a closure index, where several blocks are tight at once. Throughout, $q > 1$ is real and generic, and no physical scale enters.
 
 **1. Monotone non-decrease (under block domination).** The Frobenius stability index is the optimal value of the dual problem
 
@@ -17,7 +17,7 @@ $$
   u_0^{*(Z-1)} I \preceq T_{\mathrm{new}}
 $$
 
-on every new block. This is the block-domination hypothesis of claim 1. Under it the extended point is feasible at step $Z$ with the same objective $n_{\mathrm{target}}\, u_0^{*(Z-1)}$, and maximising over the larger feasible set gives
+on every new block. This is the block-domination hypothesis of claim 1. Under it the extended point is feasible at step $Z$ with the same objective $n_{\mathrm{target}}\, u_0^{*(Z-1)}$, and the optimum at step $Z$ is at least the objective at any feasible point, so
 
 $$
   \sigma_F(P^{(Z-1)}, q) = n_{\mathrm{target}}\, u_0^{*(Z-1)}

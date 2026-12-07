@@ -10,6 +10,6 @@ $$
 
 The middle step is the factorisation $p^2 - n^2 - (p - n) = (p - n)(p + n - 1)$.
 
-**The sign of the shift.** For $A \geq 2$ the factor $A - 1$ is positive, so $\ell_{\mathrm{net}}$ has the sign of $p - n$. The prefactor $\hbar_q^2/A^2$ is positive, so $\delta q$ has the same sign. Hence $q_{\mathrm{eff}} < q_0$ for neutron-rich nuclei and $q_{\mathrm{eff}} > q_0$ for proton-rich ones, which is the last sentence of the proposition.
+**The sign of the shift.** For $A \geq 2$ the factor $A - 1$ is positive, so $\ell_{\mathrm{net}}$ has the sign of $p - n$. The prefactor $\hbar_q^2/A^2$ is positive, because $\hbar_q = 1 - q_0^{-1}$ vanishes only at the classical value $q_0 = 1$, so $\delta q$ has the same sign as $p - n$. For $A = 1$ both binomials vanish and there is no shift. Hence $q_{\mathrm{eff}} < q_0$ for neutron-rich nuclei and $q_{\mathrm{eff}} > q_0$ for proton-rich ones, which is the last sentence of the proposition.
 
 **Change under beta decay.** Converting one neutron to a proton at fixed $A$ changes the net count by $\ell_{\mathrm{net}}(p+1, n-1) - \ell_{\mathrm{net}}(p, n) = \bigl((p - n + 2) - (p - n)\bigr)(A-1)/2 = A - 1$, so each $\beta^-$ step raises $q_{\mathrm{eff}}$ by $(A-1)\,\hbar_q^2/A^2$. $\square$

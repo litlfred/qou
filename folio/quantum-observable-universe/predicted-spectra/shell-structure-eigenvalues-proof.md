@@ -34,4 +34,4 @@ $$
   = E_0\bigl[(h - 1)\,\hat{V}(n) + \hat{V}(n-1)\bigr].
 $$
 
-By the closed form, consecutive transition energies have ratio tending to $\lambda_+ = q$. The ladder is therefore geometric. It is not the Rydberg ladder $1/n^2$: a geometric sequence $r^{n-1}$ equals $1/n^2$ for all $n \geq 1$ only if it does so at $n = 2$ and $n = 3$, which forces $r = 1/4$ and $r^2 = 1/9$ together, a contradiction. A derivation of the $1/n^2$ ladder from the aether is open. $\square$
+By the closed form, $\Delta E_{n \to n+1} = E_0\bigl[\alpha(q-1)\,q^n + \beta(1+q^{-1})(-q^{-1})^n\bigr]/(q+q^{-1})$, and since $\alpha = zq + 1 > 0$, the ratio of consecutive transition energies tends to $\lambda_+ = q > 1$. The ladder is therefore asymptotically geometric. It is not the Rydberg ladder: the levels $1/n^2$ and their differences have consecutive ratios tending to $1$, while here the ratio tends to $q$. A derivation of the $1/n^2$ ladder from the aether is open. $\square$

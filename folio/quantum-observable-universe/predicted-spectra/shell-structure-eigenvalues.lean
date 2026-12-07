@@ -1,5 +1,8 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Tactic
 
 
 /-!
@@ -181,3 +184,90 @@ theorem shell_eigenvalues_conditional [inst : BorromeanQuark]
   ring
 
 end QOU.Archimedean.ShellEigenvalues.ConditionalAudit
+
+/-! ## The statement's transfer matrix over a commutative ring
+
+`prop:shell-structure-eigenvalues` with the statement's own data: `T` the
+transfer matrix, `V̂(n) = z·(Tⁿ)₁₁ + (Tⁿ)₂₁` for the Markov parameter `z`
+(`z = q³/(q²+1)` in the canonical convention; nothing below uses its value),
+`V̂(0) = z`, `V̂(1) = z(q − q⁻¹) + 1`. Stated over any commutative ring with
+`q` a unit (§7c). The older `shellVolume` above uses another initial value
+and is not the statement's `V̂`. -/
+
+namespace QOU.Archimedean.ShellEigenvaluesRing
+
+variable {R : Type*} [CommRing R]
+
+/-- The photon–electron transfer matrix `T = [[q − q⁻¹, 1], [1, 0]]` for a unit `q`. -/
+def transfer (q : Rˣ) : Matrix (Fin 2) (Fin 2) R :=
+  !![(q : R) - ((q⁻¹ : Rˣ) : R), 1; 1, 0]
+
+/-- The Markov-traced shell volume `V̂(n) = z·(Tⁿ)₁₁ + (Tⁿ)₂₁`, for any Markov
+    parameter `z`. -/
+def shellVolumeD (z : R) (q : Rˣ) (n : ℕ) : R :=
+  z * (transfer q ^ n) 0 0 + (transfer q ^ n) 1 0
+
+lemma q_mul_qinv (q : Rˣ) : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := by simp
+
+/-- **Hecke relation (Cayley–Hamilton).** `T² = (q − q⁻¹)·T + 1`. -/
+theorem transfer_sq (q : Rˣ) :
+    transfer q ^ 2 = ((q : R) - ((q⁻¹ : Rˣ) : R)) • transfer q + 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [transfer, sq, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+
+/-- **Eigenvectors.** `(q, 1)` has eigenvalue `q` and `(−q⁻¹, 1)` has eigenvalue
+    `−q⁻¹`: the two roots of `λ² − (q − q⁻¹)λ − 1 = (λ − q)(λ + q⁻¹)`. -/
+theorem transfer_eigen (q : Rˣ) :
+    (transfer q).mulVec ![(q : R), 1] = (q : R) • ![(q : R), 1] ∧
+    (transfer q).mulVec ![-((q⁻¹ : Rˣ) : R), 1]
+      = (-((q⁻¹ : Rˣ) : R)) • ![-((q⁻¹ : Rˣ) : R), 1] := by
+  have h := q_mul_qinv q
+  constructor <;> ext i <;> fin_cases i <;>
+    simp [transfer, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;>
+    first | linear_combination h | linear_combination (-2) * h | linear_combination (-1) * h
+
+theorem shellVolumeD_zero (z : R) (q : Rˣ) : shellVolumeD z q 0 = z := by
+  simp [shellVolumeD]
+
+theorem shellVolumeD_one (z : R) (q : Rˣ) :
+    shellVolumeD z q 1 = z * ((q : R) - ((q⁻¹ : Rˣ) : R)) + 1 := by
+  simp [shellVolumeD, transfer]
+
+/-- **Three-term recurrence.** `V̂(n+2) = (q − q⁻¹)·V̂(n+1) + V̂(n)`. -/
+theorem shellVolumeD_rec (z : R) (q : Rˣ) (n : ℕ) :
+    shellVolumeD z q (n + 2)
+      = ((q : R) - ((q⁻¹ : Rˣ) : R)) * shellVolumeD z q (n + 1) + shellVolumeD z q n := by
+  have hT : transfer q ^ (n + 2)
+      = ((q : R) - ((q⁻¹ : Rˣ) : R)) • transfer q ^ (n + 1) + transfer q ^ n := by
+    rw [pow_add, transfer_sq, Matrix.mul_add, Matrix.mul_smul, Matrix.mul_one, ← pow_succ]
+  unfold shellVolumeD
+  rw [hT]
+  simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+  ring
+
+/-- **Closed form.** `(q + q⁻¹)·V̂(n) = (zq + 1)·qⁿ − (z(−q⁻¹) + 1)·(−q⁻¹)ⁿ`;
+    note `q + q⁻¹ = λ₊ − λ₋`. -/
+theorem shellVolumeD_closed (z : R) (q : Rˣ) (n : ℕ) :
+    ((q : R) + ((q⁻¹ : Rˣ) : R)) * shellVolumeD z q n
+      = (z * q + 1) * (q : R) ^ n
+        - (z * (-((q⁻¹ : Rˣ) : R)) + 1) * (-((q⁻¹ : Rˣ) : R)) ^ n := by
+  have h := q_mul_qinv q
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n, ih with
+    | 0, _ => rw [shellVolumeD_zero]; simp; ring
+    | 1, _ => rw [shellVolumeD_one]; simp; ring
+    | n + 2, ih =>
+      rw [shellVolumeD_rec, mul_add, mul_left_comm, ih (n + 1) (by omega), ih n (by omega)]
+      set a := (q : R); set b := ((q⁻¹ : Rˣ) : R)
+      have ha : a ^ 2 = (a - b) * a + 1 := by linear_combination h
+      have hb : (-b) ^ 2 = (a - b) * (-b) + 1 := by linear_combination h
+      calc (a - b) * ((z * a + 1) * a ^ (n + 1) - (z * -b + 1) * (-b) ^ (n + 1))
+            + ((z * a + 1) * a ^ n - (z * -b + 1) * (-b) ^ n)
+          = (z * a + 1) * a ^ n * ((a - b) * a + 1)
+            - (z * -b + 1) * (-b) ^ n * ((a - b) * (-b) + 1) := by ring
+        _ = (z * a + 1) * a ^ (n + 2) - (z * -b + 1) * (-b) ^ (n + 2) := by
+            rw [← ha, ← hb]; ring
+
+end QOU.Archimedean.ShellEigenvaluesRing

@@ -19,7 +19,7 @@ export default proposition({
     "CFL",
     "fermi-gas",
   ],
-  lean: { ref: "qou:QOU.Transcendental.MassTheory.eos_borromean_cfl",
+  lean: { ref: "qou:QOU.Observations.EosBorromeanCfl.fermi_gas_sound_speed",
     validation: "not_checked",
   },
   uses: ["rem:borromean-hopf-energy-crossover"],

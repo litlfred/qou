@@ -1,8 +1,9 @@
-**Proof.** Sorting deposits energy because a disordered pair sits in the
-antisymmetric eigenspace at eigenvalue $-q^{-1}$, and sorting lifts
-it to the symmetric eigenspace at eigenvalue $q$; the exchange must
-therefore pay the gap between the two.  This is made precise by
-computing the projections onto each eigenspace.
+**Proof.** The energy of one sort is defined in item 3 as the gap
+between the eigenvalue $q$ of the symmetric (ordered) channel and the
+eigenvalue $-q^{-1}$ of the antisymmetric (disordered) channel.  The
+proof therefore has two parts: compute the two eigenspaces and their
+eigenvalues from the Hecke relation, and count how many adjacent swaps
+a sort needs.
 
 (1) The Hecke relation $\sigma_i^2 - (q - q^{-1})\sigma_i - 1 = 0$
 has roots $q$ and $-q^{-1}$ by the quadratic formula.  The

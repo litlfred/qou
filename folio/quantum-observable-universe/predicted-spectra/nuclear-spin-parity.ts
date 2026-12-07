@@ -18,7 +18,7 @@ export default proposition({
     "nitrogen-14",
     "statistics",
   ],
-  lean: { ref: "qou:QOU.MassTheory.nuclear_spin_parity",
+  lean: { ref: "qou:QOU.Archimedean.nuclear_spin_parity_weights",
     validation: "not_checked",
   },
 });
