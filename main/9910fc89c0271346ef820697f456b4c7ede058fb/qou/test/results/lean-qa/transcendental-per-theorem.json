@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "transcendental-per-theorem",
+  "title": "Per-theorem transcendental strangler (each Transcendental module reduces to one archimedean statement)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: strangle each transcendental proof individually; tiny-Transcendental layout card; merge-time warning like every strangler",
+  "command": "python3 scripts/transcendental-per-theorem-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 66.7,
+  "output_sha256": "6e9b82230b71be86b634946af37cc8829dcc06b5a3e679e66adc038125265615",
+  "output_head": "DRAINED QOU/Transcendental/MathlibExt/CechChernClassH2.lean  15 -> 13  (lower the baseline)\nDRAINED QOU/Transcendental/MathlibExt/CechPrincipalCircleClassification.lean  29 -> 11  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/FiveTwoEnvelopeInstance.lean  71 -> 61  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/FiveTwoPairSaddle.lean  23 -> 12  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/FiveTwoRootLabelling.lean  56 -> 37  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/FiveTwoTransport.lean  23 -> 10  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/QTetFccDeficitClosedForm.lean  5 -> 4  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/SingleCrossingAlwaysBinds.lean  6 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/ComplexDilogarithmOnCut.lean  25 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal.lean  7 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/PhiBProdLociDensity.lean  8 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/PhiBProdProductConvergence.lean  6 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/PhiBProdZeroIsolation.lean  5 -> 0  (lower the baseline)\nper-theorem debt: 7221 (baseline 6905), grew 90, drained 37, bridge leaks 0",
+  "counts": {
+    "fail": 1
+  }
+}

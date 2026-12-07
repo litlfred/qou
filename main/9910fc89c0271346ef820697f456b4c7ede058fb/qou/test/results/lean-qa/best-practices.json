@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "best-practices",
+  "title": "Mathlib / Reservoir hygiene lint (critical findings)",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-best-practices-lint.py --package folio/quantum-observable-universe/lean --fail-on critical --max-print 20",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 17.0,
+  "output_sha256": "48c8e17b697308d5a8d754298222347e7720f3874531f1d9a0553bd061b55993",
+  "output_head": "  [CRITICAL] BP006a folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraidWordBasisGram.lean:85 (0.36460604) — Decimal literal `0.36460604` forbidden in pure/pre-wall Lean; use exact rationals or generic parameters.\n  [CRITICAL] BP006a folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraidWordBasisGram.lean:107 (1.0) — Decimal literal `1.0` forbidden in pure/pre-wall Lean; use exact rationals or generic parameters.\n  [CRITICAL] BP006a folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraneTowerNStar.lean:171 (0.78233341) — Decimal literal `0.78233341` forbidden in pure/pre-wall Lean; use exact rationals or generic parameters.\n  [CRITICAL] BP006a folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraneTowerNStar.lean:171 (0.000000001) — Decimal literal `0.000000001` forbidden in pure/pre-wall Lean; use exact rationals or generic parameters.\n  [CRITICAL] BP006a folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraneTowerNStar.lean:182 (0.7836) — Decimal literal `0.7836` forbidden in pure/pre-wall Lean; use exact rationals or generic parameters.\n  [CRITICAL] BP006a folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraneTowerNStar.lean:182 (0.78233341) — Decimal literal `0.78233341` forbidden in pure/pre-wall Lean; use exact rationals or generic parameters.\n  [CRITICAL] BP006a folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraneTowerNStar.lean:182 (0.002) — Decimal literal `0.002` forbidden in pure/pre-wall Lean; use exact rationals or generic parameters.\n  [CRITICAL] BP006a folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraneTowerNStar.lean:190 (0.7836) — Decimal literal `0.7836` forbidden in pure/pre-wall Lean; use exact rationals or generic parameters.\n  [CRITICAL] BP006a folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraneTowerNStar.lean:190 (0.78233341) — Decimal literal `0.78233341` forbidden in pure/pre-wall Lean; use exact rationals or generic parameters.\n  [CRITICAL] BP006a folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BraneTowerNStar.lean:191 (0.78233341) — Decimal literal `0.78233341` forbidden in pure/pre-wall Lean; use exact rationals or generic parameters.\n  [CRITICAL] BP006a folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DepthStratifiedFrobeniusReciprocityVariance.lean:49 (1.82) — Decimal literal `1.82` forbidden in pure/pre-wall Lean; use exact rationals or generic parameters.\n  [CRITICAL] BP006a folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DepthStratifiedFrobeniusReciprocityVariance.lean:49 (2.30) — Decimal literal `2.30` forbidden in pure/pre-wall Lean; use exact rationals or generic parameters.\n  [CRITICAL] BP006a folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DepthStratifiedFrobeniusReciprocityVariance.lean:49 (1.82) — Decimal literal `1.82` forbidden in pure/pre-wall Lean; use exact rationals or generic parameters.\n  ... (46660 additional findings omitted; use --json-out for full list)",
+  "counts": {
+    "warn": 1
+  }
+}

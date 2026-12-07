@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "saddle-exactness-prose",
+  "title": "Saddle locations in exact form: paper prose and compute (census ratchet)",
+  "mode": "warn",
+  "because": "milestone qou-sdx0",
+  "command": "python3 scripts/saddle-exactness-audit.py --check --scope paper,compute",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 1.2,
+  "output_sha256": "457fd1a1897e6e424ebeed22339bb32ac3ec7d6a48f65a9596e115e70f6f2457",
+  "output_head": "[compute] drained: computations/probes/qbeta_5two_gswz_saddle_arithmeticity_probe.py  (1 -> 0); --rebaseline to lock in\n[compute] drained: computations/probes/qbeta_5two_route54_complex_pentagon_probe.py  (2 -> 0); --rebaseline to lock in\n[compute] drained: computations/probes/qbeta_5two_route55_saddle_is_plastic_probe.py  (3 -> 0); --rebaseline to lock in\n[compute] drained: computations/probes/qbeta_5two_route57_on_the_cut_probe.py  (3 -> 0); --rebaseline to lock in\n[compute] drained: computations/probes/qbeta_5two_route71_ohtsuki_critical_point_probe.py  (3 -> 0); --rebaseline to lock in\n[compute] drained: computations/probes/qbeta_5two_saddle_sum_rule_and_provenance_probe.py  (2 -> 1); --rebaseline to lock in\n[compute] drained: computations/qbeta/five_two_disc_neg23_cyclotomic_asymmetry_probe.py  (1 -> 0); --rebaseline to lock in\n[compute] drained: computations/qbeta/qbeta_c3_muon_anchor_codata_edition_attribution_probe.py  (1 -> 0); --rebaseline to lock in\n[compute] saddle-exactness gate RED: a saddle location in a non-exact form.\n  Give the closed form (or the Z-polynomial and a root selector) and prove the\n  critical equation there, or exclude the marker WITH a reason in\n  scripts/saddle-exactness-exclusions.json. Milestone qou-sdx0.\n  NEW   computations/exact_algebraic.py  | 6 compute:rootfinder: (``mp.findroot``, ``mp.polyroots``, ``np.roots``, ``sp.nsolve``) wherever the\n  NEW   computations/qbeta/qbeta_c3_swing_selfdual_pole_vs_ladder_probe.py  | 109 compute:rootfinder: qstar = mp.findroot(S, (qp + qm) / 2)",
+  "counts": {
+    "warn": 1
+  }
+}

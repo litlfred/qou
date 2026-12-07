@@ -1,0 +1,21 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-no-trivial-true",
+ "family": "proof-integrity",
+ "commit": "9910fc89c0271346ef820697f456b4c7ede058fb",
+ "counts": {
+  "pass": 26,
+  "warn": 1,
+  "fail": 4,
+  "unknown": 1029
+ },
+ "stale": 1029,
+ "by_reviewer": {
+  "agent:unknown": 1029,
+  "script:n/a": 20,
+  "agent:pass": 22,
+  "script:pass": 4,
+  "script:fail": 4,
+  "agent:warn": 1
+ }
+}

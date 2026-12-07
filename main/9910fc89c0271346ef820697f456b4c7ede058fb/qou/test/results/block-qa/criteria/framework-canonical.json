@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "framework-canonical",
+ "family": "other",
+ "commit": "9910fc89c0271346ef820697f456b4c7ede058fb",
+ "counts": {
+  "pass": 3494,
+  "fail": 2
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3494,
+  "script:fail": 2
+ }
+}

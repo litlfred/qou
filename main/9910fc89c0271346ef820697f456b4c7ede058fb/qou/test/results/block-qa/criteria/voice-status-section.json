@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "voice-status-section",
+ "family": "one-voice",
+ "commit": "9910fc89c0271346ef820697f456b4c7ede058fb",
+ "counts": {
+  "pass": 3487,
+  "fail": 9
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3486,
+  "script:fail": 9,
+  "agent:pass": 1
+ }
+}
