@@ -46,8 +46,14 @@ C = 40 000, 120 000 and 500 000.
 | 8 + 15φ | (31 + 15√5)/2 | 6.94638431969 | 60 |
 | 12 + 20φ | 22 + 10√5 | 7.58368986992 | 60 |
 | 17 + 25φ | (59 + 25√5)/2 | 8.10125336355 | 60 |
+| 18 + 30φ | 33 + 15√5 | 8.39518533491 | 60 |
+| 22 + 35φ | (79 + 35√5)/2 | 8.72921331691 | 120 |
+| 23 + 35φ | (81 + 35√5)/2 | 8.75449621464 | 120 |
+| 27 + 45φ | (99 + 45√5)/2 | 9.20636661902 | 120 primitive + the 20 squares of the systoles |
 
-(Rows past t = 60 are added when `classes_t100.out` finishes; see below.)
+Rows from t = 66 on are from the C = 500 000 run (`classes_t100.txt`). At t = 27 + 45φ = (2 + 5φ)² − 2
+the squares of the 20 systoles appear: their axis lifts contribute ℓ₀/ℓ = 1/2 each to the
+"if primitive" sum, which reads 130 = 120 + 20/2.
 
 The systole count 20 agrees with the literature (Wikipedia "Bring's curve", citing Weber 2005:
 multiplicity 20, a loop of twelve altitudes of the (2,4,5) triangles). The value

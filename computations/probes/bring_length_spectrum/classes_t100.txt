@@ -1,0 +1,11 @@
+O1 elements for the Dirichlet domain: 810, half-planes 809
+t =       (2+5φ)  ℓ =  4.60318330951   geodesics (if primitive) = 20.0
+t =       (3+5φ)  ℓ =  4.79565503062   geodesics (if primitive) = 30.0
+t =      (8+10φ)  ℓ =  6.36765037143   geodesics (if primitive) = 10.0
+t =      (8+15φ)  ℓ =  6.94638431969   geodesics (if primitive) = 60.0
+t =     (12+20φ)  ℓ =  7.58368986992   geodesics (if primitive) = 60.0
+t =     (17+25φ)  ℓ =  8.10125336355   geodesics (if primitive) = 60.0
+t =     (18+30φ)  ℓ =  8.39518533491   geodesics (if primitive) = 60.0
+t =     (22+35φ)  ℓ =  8.72921331691   geodesics (if primitive) = 120.0
+t =     (23+35φ)  ℓ =  8.75449621464   geodesics (if primitive) = 120.0
+t =     (27+45φ)  ℓ =  9.20636661902   geodesics (if primitive) = 130.0
