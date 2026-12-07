@@ -1,6 +1,8 @@
-**Proof sketch.** The identity is linearity of the trace once the transient part has been split into pieces sitting at the individual blow-up centres. That splitting is the whole content, and it is not proved here: it needs an explicit description of $\ker\hat{\tau}_n$ in terms of the centres $p_1, \ldots, p_N$. The [brane boundary](#def:brane-boundary) describes where the restriction $r_n$ has a kernel, but not how that kernel is distributed over the centres.
+**Proof.** The identity is linearity of the trace once the transient part has been split into pieces sitting at the individual blow-up centres, and hypothesis (K) is exactly that splitting. The only point to check is that the pieces, and so the local contributions, are well defined.
 
-Granting the splitting, the argument is short. The transient component $\alpha - \hat{\tau}_n(\alpha)$ lies in $\mathcal{A}_{n+1}^{\mathrm{trans}} = \ker\hat{\tau}_n$ by the [eigenspace decomposition](#lem:topological-mass-cat-eigenspace). Suppose $\ker\hat{\tau}_n = \bigoplus_{i=1}^{N} K_i$ with $K_i$ the part localised at $p_i$, the kernel of $\mathfrak{d}_{n+1}$ restricted to $p_i$. Then $\alpha - \hat{\tau}_n(\alpha) = \sum_i x_i$ with unique $x_i \in K_i$, and $\mathrm{tr}_{\mathrm{trans}}(\varrho, p_i)$ is by definition the trace of $x_i$. Since the trace is linear,
+The transient component $\alpha - \hat{\tau}_n(\alpha)$ lies in $\ker\hat{\tau}_n = \mathcal{A}_{n+1}^{\mathrm{trans}}$, because $\hat{\tau}_n$ is idempotent ([eigenspace decomposition](#lem:topological-mass-cat-eigenspace)). By (K) this kernel is the internal direct sum of the $K_i$, so $\alpha - \hat{\tau}_n(\alpha)$ can be written as $\sum_i x_i$ with $x_i \in K_i$, and the $x_i$ are unique: two such expressions differ by a sum $\sum_i y_i = 0$ with $y_i \in K_i$, and directness forces every $y_i = 0$. Hence each $\mathrm{tr}_{\mathrm{trans}}(\varrho, p_i) = \mathrm{tr}(x_i)$ depends only on $\varrho$ and $p_i$.
+
+The trace is linear, so applying it to $\alpha - \hat{\tau}_n(\alpha) = \sum_i x_i$ gives
 
 $$
   \mathrm{tr}(\alpha - \hat{\tau}_n(\alpha))
@@ -10,4 +12,4 @@ $$
   \sum_{i=1}^{N} \mathrm{tr}_{\mathrm{trans}}(\varrho, p_i).
 $$
 
-The sum must be direct for the $x_i$, and hence the local terms, to be well defined; it is the trace values that add, not their norms, so no bound on $\lVert \mathrm{tr}(\alpha - \hat{\tau}_n(\alpha)) \rVert$ beyond the triangle inequality follows. $\square$
+It is the trace values that add, not their norms: the triangle inequality is the only bound on $\lVert \mathrm{tr}(\alpha - \hat{\tau}_n(\alpha)) \rVert$ that follows. The [brane boundary](#def:brane-boundary) locates where the restriction has a kernel, but does not by itself give (K), which is why it is assumed. $\square$

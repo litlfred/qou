@@ -282,6 +282,23 @@
         "reviewed_at": "2026-12-07T14:20:36.000Z",
         "reviewed_sha": "0fcce86eb4d04df025e01c1fefc7ab8eda332804",
         "evidence": "The trace-level part is now fixed (statement and proof add Re(tr τ̂α · conj tr(α−τ̂α)) = 0, and the proof uses it correctly). Remaining gap: τ̂_n = ℓ_n∘𝔡_{n+1} is an idempotent (def:descent-involution), so α = τ̂α + (α−τ̂α) is the image/kernel splitting, which is orthogonal for the Frobenius inner product exactly when τ̂_n is self-adjoint (equivalently 𝔡_{n+1} is the adjoint of ℓ_n). The stated hypothesis ⟨α*,β⟩ = conj⟨α,β⟩ does not give this, so the first Pythagorean identity does not follow. Also α is a morphism 1 → A, and the proof places it in End_C(A_{n+1}) without saying how. Statement change needed (owner card): replace the *-compatibility hypothesis by self-adjointness of τ̂_n, and say how α is read in End_C(A_{n+1})."
+      },
+      {
+        "field_hash": {
+          "md": "8c010c8d6c0d",
+          "ts": "db13a97d0f17"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:46:26.000Z",
+        "reviewed_sha": "dbb32b5ee86105680bddc16344700146a56f1233",
+        "evidence": "Statement now assumes (S) self-adjointness of the descent idempotent for the Frobenius inner product and reads alpha in End_C(A_{n+1}) by left multiplication. Proof derives <tau a, a - tau a> = <a, tau a - tau^2 a> = 0 from (S) and idempotence, then Pythagoras; the trace identity uses the stated Re(a conj b) = 0 condition. Every step justified."
       }
     ],
     "da-lean-narrative-divergence": [

@@ -1037,6 +1037,23 @@
         "reviewed_at": "2026-12-07T14:21:38.000Z",
         "reviewed_sha": "9899cb0834c78e9c78630b47e461a3ed71dc450d",
         "evidence": "Rewritten so every step that is used is justified: given a direct-sum splitting ker τ̂_n = ⊕ K_i over the blow-up centres, linearity of the trace gives the identity. The unargued 'kernels are disjoint because each arises from a distinct extension step' is removed and the splitting is named as the missing input: def:brane-boundary does not describe how ker τ̂_n distributes over the p_i. Not fixable without that new mathematics; statement should name the splitting as a hypothesis (owner card)."
+      },
+      {
+        "field_hash": {
+          "md": "2ae8d7112c48",
+          "ts": "d7d0a667bf90"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:46:26.000Z",
+        "reviewed_sha": "dbb32b5ee86105680bddc16344700146a56f1233",
+        "evidence": "Statement now assumes (K) ker tau_n = direct sum of the local kernels K_i and defines tr_trans as the trace of the K_i component. Proof shows uniqueness of components from directness, then linearity of the trace; no norm additivity claimed."
       }
     ],
     "da-lean-narrative-divergence": [

@@ -1,8 +1,18 @@
-**Proof sketch.** The idea is that the descended part only sees level $n$, where the blow-ups have not yet happened, so it should only see the unknot core. Turning this into an equality of multiplicative integrals needs two inputs that are not proved here: (a) the multiplicative integral over $\Sigma$ factors over the pieces of $\Sigma = \Sigma_0 \cup \bigcup_i D_i$, and (b) the descended integrand $\hat{\tau}_n(\alpha)$ contributes trivially on each exceptional disc $D_i$. The argument below shows how the identity follows from them.
+**Proof.** The idea is that the descended part only sees level $n$, where the blow-ups have not yet happened, so it only sees the unknot core. Hypotheses (a) and (b) strip the exceptional discs out of the integral; what remains is an integral over the disc $\Sigma_0$, which Stokes' theorem turns into a holonomy around its boundary.
 
-The projection $\hat{\tau}_n(\alpha)$ lies in $\mathcal{A}_{n+1}^{\mathrm{desc}} = \mathrm{im}\,\hat{\tau}_n$, which the ascent embedding $\ell_n$ identifies with the level-$n$ algebra ([descent involution](#def:descent-involution)). The exceptional discs $D_i$ are created by the blow-ups at level $n+1$, so a section pulled back from level $n$ has no component along them; this is the content of (b), and it is where an explicit description of $\ell_n$ near each $D_i$ is needed. With (a), the integral over $\Sigma$ is the ordered product of the integrals over $\Sigma_0$ and the $D_i$, and by (b) every factor from a $D_i$ is the identity, leaving $\mathrm{MI}\!\int_{\Sigma_0} \hat{\tau}_n(\alpha)$.
+First reduce from $\Sigma$ to $\Sigma_0$. By (a) the integral over $\Sigma$ is the ordered product of the integral over $\Sigma_0$ and the integrals over the $D_i$. By (b) each factor from a $D_i$ is the identity of the structure group, and the identity can be removed from an ordered product without regard to where it sits, so
 
-On $\Sigma_0$ the two integrands agree. The core $\varrho_0$ is an unknot, so the disc $\Sigma_0$ meets no blow-up centre, every section over it factors through level $n$, and $\hat{\tau}_n$ fixes it; hence $\hat{\tau}_n(\alpha) = \alpha$ on $\Sigma_0$. The nonabelian Stokes theorem \cite{yekutieli2015} applied to the disc $\Sigma_0$ with boundary $\varrho_0$ then gives
+$$
+  \mathrm{MI}\!\!\int_\Sigma \hat{\tau}_n(\alpha)
+  \;=\;
+  \mathrm{MI}\!\!\int_{\Sigma_0} \hat{\tau}_n(\alpha).
+$$
+
+Hypothesis (b) is what the heuristic "a section pulled back from level $n$ has no component along a disc created at level $n+1$" asserts; the ascent embedding $\ell_n$ of the [descent involution](#def:descent-involution) identifies the descended part with level $n$, but a proof of (b) would need an explicit description of $\ell_n$ near each $D_i$.
+
+Next, on $\Sigma_0$ the descended and full integrands agree. The [eigenspace decomposition](#lem:topological-mass-eigenspace-decomp) writes $\alpha$ as its descended part plus a transient part, and by (c) the transient part is carried by the kernels of the descent map at the blow-up centres. Every blow-up centre lies in its exceptional disc $D_i$, so none lies in $\Sigma_0$, and over $\Sigma_0$ the transient part is zero; that is, $\hat{\tau}_n(\alpha) = \alpha$ there.
+
+Finally, $\Sigma_0$ is a disc with boundary $\varrho_0$, and by (d) the nonabelian Stokes theorem \cite{yekutieli2015} equates the multiplicative integral of the curvature over the disc with the holonomy of $\nabla_A$ around its boundary. Combining the three steps,
 
 $$
   \mathrm{MI}\!\!\int_\Sigma \hat{\tau}_n(\alpha)
@@ -12,4 +22,4 @@ $$
   \mathrm{Hol}_{\nabla_A}\!\bigl(\varrho_0; \mathfrak{G}\bigr).
 $$
 
-The result is therefore conditional on (a) and (b). $\square$
+$\square$

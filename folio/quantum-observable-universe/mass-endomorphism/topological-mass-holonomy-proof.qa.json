@@ -282,6 +282,40 @@
         "reviewed_at": "2026-12-07T14:21:54.000Z",
         "reviewed_sha": "dfefa1f059fbedd218b1f50f37b47f2885daedf0",
         "evidence": "Rewritten so the inference chain is explicit: the passage from Σ to Σ_0 now rests on two named premises, (a) factorisation of the multiplicative integral over Σ = Σ_0 ∪ ⋃D_i and (b) triviality of the descended integrand on each D_i, and the proof says it is conditional on them. Neither is proved in the corpus (the old text reduced Σ to Σ_0 using only vanishing on Σ_0). Also the Stokes step needs the Kapranov–Yekutieli hypotheses as in cor:mass-identity-C. Not fixable without new mathematics; statement should carry (a), (b) as hypotheses (owner card)."
+      },
+      {
+        "field_hash": {
+          "md": "084a7b2095f4",
+          "ts": "310c4a6ac144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:46:26.000Z",
+        "reviewed_sha": "dbb32b5ee86105680bddc16344700146a56f1233",
+        "evidence": "Statement now carries (a) factorisation over Sigma_0 and the D_i, (b) trivial descended contribution on each D_i, (c) nonabelian Stokes hypotheses on Sigma_0. Proof: (a)+(b) reduce Sigma to Sigma_0; transient part is supported at blow-up centres, which lie in the D_i, so tau alpha = alpha on Sigma_0; (c) gives the holonomy."
+      },
+      {
+        "field_hash": {
+          "md": "4ea23966579e",
+          "ts": "310c4a6ac144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:46:39.000Z",
+        "reviewed_sha": "dbb32b5ee86105680bddc16344700146a56f1233",
+        "evidence": "Statement now carries (a) factorisation over Sigma_0 and the D_i, (b) trivial descended contribution on each D_i, (c) localisation of the transient part at the blow-up centres, (d) nonabelian Stokes hypotheses on Sigma_0. Proof: (a)+(b) reduce Sigma to Sigma_0; by (c) tau alpha = alpha on Sigma_0 since no centre lies in Sigma_0; (d) gives the holonomy. Every step cites its hypothesis."
       }
     ],
     "da-lean-narrative-divergence": [

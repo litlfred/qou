@@ -7,10 +7,11 @@ export default lemma({
   },
   title: "Descended term is the unknot-core holonomy",
   tags: ["holonomy", "ascent-embedding", "blow-up", "nonabelian-stokes"],
-  uses: ["lem:topological-mass-eigenspace-decomp"],
+  uses: ["lem:topological-mass-eigenspace-decomp", "lem:topological-mass-cat-transient"],
   proofs: ["prf:topological-mass-holonomy"],
   cites: ["yekutieli2015"],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Statement restated (owner approved): premises (a) factorisation of the multiplicative integral over the blow-up decomposition and (b) trivial contribution of the descended integrand on each exceptional disc are now hypotheses, with (c) localisation of the transient part at the blow-up centres and (d) the nonabelian Stokes hypotheses on Sigma_0 named as well. The Lean theorem tm_descended_is_holonomy assumes (a) and Stokes (hfact, hstokes) and derives (b) from naturality under blow-down, collapse of the discs and triviality at a point, so it is finer than the prose on (b); the step 'descended integrand equals alpha on Sigma_0' is not formalised." },
     {
       kind: "note",
       date: "2026-10-10",
