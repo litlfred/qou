@@ -338,4 +338,28 @@ theorem frobeniusPairing_jonesFigureEight_self
 
 end FrobeniusPairing
 
+/-! ## §6. The Chern–Simons half-period step
+
+Orientation reversal negates the Chern–Simons invariant modulo its period
+(`π²` in the Neumann–Zagier normalisation). An amphichiral knot complement is
+isometric to its own reverse, so `CS ≡ −CS`, i.e. `2·CS` is a multiple of the
+period. This section proves the arithmetic consequence: `CS` is a multiple of
+half the period, so modulo the period it is `0` or `p/2`. Which of the two
+holds for `4₁` is Neumann's computed value `CS(4₁) = 0` (cited, not formalised). -/
+
+/-- If `cs ≡ −cs` modulo `p`, then `cs` is an integer multiple of `p/2`. -/
+theorem cs_half_period_of_amphichiral (cs p : ℝ) (h : ∃ k : ℤ, cs + cs = k * p) :
+    ∃ m : ℤ, cs = m * (p / 2) := by
+  obtain ⟨k, hk⟩ := h
+  exact ⟨k, by linarith⟩
+
+/-- Modulo the period, the two possible values are `0` and `p/2`: an integer multiple
+of `p/2` differs from one of them by an integer multiple of `p`. -/
+theorem cs_mod_period_zero_or_half (cs p : ℝ) (h : ∃ k : ℤ, cs + cs = k * p) :
+    ∃ n : ℤ, cs = n * p ∨ cs = n * p + p / 2 := by
+  obtain ⟨m, hm⟩ := cs_half_period_of_amphichiral cs p h
+  obtain ⟨n, hn | hn⟩ := Int.even_or_odd' m
+  · exact ⟨n, Or.inl (by rw [hm, hn]; push_cast; ring)⟩
+  · exact ⟨n, Or.inr (by rw [hm, hn]; push_cast; ring)⟩
+
 end QOU.Knot.SelfDuality

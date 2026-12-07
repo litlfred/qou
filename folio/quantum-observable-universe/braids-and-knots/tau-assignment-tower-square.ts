@@ -17,4 +17,5 @@ export default proposition({
   ],
   uses: ["thm:jones-markov-trace", "prop:coxeter-parabolic-transversal"],
   cites: ["jones1987", "kassel1995"],
+  proofs: ["prf:tau-assignment-tower-square"],
 });
