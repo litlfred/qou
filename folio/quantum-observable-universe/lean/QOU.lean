@@ -2688,6 +2688,7 @@ import QOU.Core.FigureEightBorelDividedPower
 import QOU.Core.FigureEightFormalSaddleSeries
 import QOU.Core.FigureEightFormalSaddleChecks
 import QOU.Core.FigureEightCriticalPoints
+import QOU.Core.FigureEightGevreyMajorants
 import BraidKnotOctonion.jet_convergence_classical_limit
 import QOU.BraidsAndKnots.FourOneAJSaddleParityAndConvDRung
 import QOU.Transcendental.BraidsAndKnots.ConfinementPhaseStratificationReal
