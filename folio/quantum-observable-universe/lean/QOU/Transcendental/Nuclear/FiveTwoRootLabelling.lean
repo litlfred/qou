@@ -2,6 +2,7 @@ import QOU.Transcendental.Nuclear.FiveTwoRootStructure
 import QOU.Transcendental.MathlibExt.ImplicitScalar
 import QOU.Nuclear.FiveTwoRealRoot
 import QOU.Core.FiveTwoRootVieta
+import QOU.Nuclear.FiveTwoPairConj
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -503,30 +504,10 @@ Two *groupings* are tight instead, each measured under `π/2`, and their bounds
 sum to `2.8152 < 2π`. This section proves the first, which is the elementary one:
 `|arg(1−y)| < π/2` iff `Re(1−y) > 0` iff `Re y < 1`, and at the pair
 `Re y = cos φ − t/2` with `cos φ ≤ 1` and `t > 0`. The second grouping remains
-open. -/
-
-/-- At the pair, `Re y = cos φ − t/2` — both members share it, being conjugates. -/
-theorem re_Ypair_eq {φ : ℝ} (h : pairDisc φ < 0) :
-    ((Ypair φ).1).re = Real.cos φ - realRootPath φ / 2 ∧
-    ((Ypair φ).2).re = Real.cos φ - realRootPath φ / 2 := by
-  rw [Ypair_of_disc_neg h]
-  unfold pairBeta
-  constructor <;> · simp [Complex.cos_ofReal_re]; ring
-
-/-- **`Re y < 1` at the pair.** `cos φ ≤ 1` and `t > 0`; nothing else is needed. -/
-theorem re_Ypair_lt_one {φ : ℝ} (h : pairDisc φ < 0) :
-    ((Ypair φ).1).re < 1 ∧ ((Ypair φ).2).re < 1 := by
-  obtain ⟨h1, h2⟩ := re_Ypair_eq h
-  have hc : Real.cos φ ≤ 1 := Real.cos_le_one φ
-  have ht : 0 < realRootPath φ := realRootPath_pos φ
-  exact ⟨by rw [h1]; linarith, by rw [h2]; linarith⟩
-
-/-- **`1 − y` is off `log`'s cut at the pair**, which is `|arg(1−y)| < π/2` — the
-first of G13's two tight groupings, and the one that is elementary. -/
-theorem one_sub_Ypair_mem_slitPlane {φ : ℝ} (h : pairDisc φ < 0) :
-    (1 - (Ypair φ).1) ∈ Complex.slitPlane ∧ (1 - (Ypair φ).2) ∈ Complex.slitPlane := by
-  obtain ⟨h1, h2⟩ := re_Ypair_lt_one h
-  refine ⟨Or.inl ?_, Or.inl ?_⟩ <;> simp <;> linarith
+open. The statements (`re_Ypair_eq`, `re_Ypair_lt_one`, `one_sub_Ypair_mem_slitPlane`)
+hold for any conjugate pair with trace `−(t − 2c)`, and are stated that way in
+`QOU.Nuclear.FiveTwoPairConj`; so are `im_div_Ypair_fst_pos` / `im_div_Ypair_snd_pos` of
+§5b''. -/
 
 /-! ### 5b''. The four sign facts `hA`/`hB` need
 
@@ -561,22 +542,6 @@ theorem im_mul_Ypair_fst_neg {φ : ℝ} (hcneg : Real.cos φ < 0) {x : ℂ}
     (hxnorm : x.re ^ 2 + x.im ^ 2 = 1) : (x * (Ypair φ).1).im < 0 :=
   im_mul_otherRoots_fst_neg (Real.cos_le_one φ) hcneg (realRootPath_pos φ)
     (realRootPath_lt_one φ) (unitCubic_realRootPath φ) hre hxim hxnorm
-
-/-- **`logSumB`'s first sign fact**, from `logSumA`'s second via conjugation. -/
-theorem im_div_Ypair_fst_pos {φ : ℝ} (hd : pairDisc φ < 0) {x : ℂ}
-    (hre : x.re = Real.cos φ) (hxim : 0 < x.im)
-    (hxnorm : x.re ^ 2 + x.im ^ 2 = 1) : 0 < ((Ypair φ).1 / x).im := by
-  rw [im_div_eq_neg_im_mul_conj hxnorm, Ypair_conj hd]
-  exact neg_pos.mpr (im_mul_Ypair_snd_neg hre hxim hxnorm)
-
-/-- **`logSumB`'s second sign fact**, likewise. -/
-theorem im_div_Ypair_snd_pos {φ : ℝ} (hd : pairDisc φ < 0) (hcneg : Real.cos φ < 0)
-    {x : ℂ} (hre : x.re = Real.cos φ) (hxim : 0 < x.im)
-    (hxnorm : x.re ^ 2 + x.im ^ 2 = 1) : 0 < ((Ypair φ).2 / x).im := by
-  have hconj : (starRingEnd ℂ) (Ypair φ).2 = (Ypair φ).1 := by
-    rw [← Ypair_conj hd]; simp
-  rw [im_div_eq_neg_im_mul_conj hxnorm, hconj]
-  exact neg_pos.mpr (im_mul_Ypair_fst_neg hcneg hre hxim hxnorm)
 
 /-! ### 5c. The branches solve the CURVE, not merely `unitCubic`
 
