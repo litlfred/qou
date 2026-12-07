@@ -8,7 +8,7 @@ tags:
     - content
     - needs-owner
 created_at: 2026-12-03T13:45:00Z
-updated_at: 2026-12-07T14:30:00Z
+updated_at: 2026-12-07T19:30:00Z
 parent: qou-ufju
 ---
 
@@ -21,3 +21,5 @@ QA class Q2 in folio/pipeline/qa-content-audit.ts: 42 hits (run 2026-12-03). Eac
 44 Q2 hits on main e38f299, read line by line and split: (a) 5 cited results → Lean-pending link; (b) 7 inputs (CAL-1, measured, Sargent, AME) → labelled as inputs, no Lean; (c) 32 open hypotheses → "pending" + remark link + Lean sorry. Rules in /mnt/project-files/ui-milestone-2026-12-07/content-proposals.md §D; owner card posted. Not applied.
 
 Owner card 2026-12-07 13:39Z: "Use all three rules" (ruling row in docs/coordination/owner-rulings.md). Wording applied in qou PR #12874 commit d9f6ecf: Q2 44 → 0. One (b) line was reclassified to (c): skein-binding-lagrangian's AME comparison now reads "not compared". Still open here: for each (c) line, a link to the remark that explains it, and a Lean `sorry` carrier (with `-- Ref:`) where the pending statement has none; for (a), Lean carriers for Worpitzky/hook-content (schur-weyl-eightfold), the Kashiwara correction (tau-M-asymptotic-rep-theory-proof) and closure(V²) = 4₁ (rem-vol41-from-connector).
+
+Wording for the original 44 merged with qou PR #12874 (2026-12-07 19:25Z). main's narrative-proof merges added 43 new Q2 hits; those, the remark links and the Lean sorry carriers remain.
