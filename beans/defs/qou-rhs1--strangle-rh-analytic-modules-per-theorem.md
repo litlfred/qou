@@ -11,7 +11,7 @@ tags:
     - rh
     - paper-qou
 created_at: 2026-12-04T22:35:00Z
-updated_at: 2026-12-05T00:40:00Z
+updated_at: 2026-12-07T01:05:00Z
 parent: qou-tnz0
 ---
 
@@ -41,3 +41,12 @@ Targets are all still on open PRs (none of #11465/#11498/#11505/#11515/#11566 me
 - PadicZetaKummer 9 → 6 (PR 12459, `Core/PadicNatDensity`). `Core/GammaLocatedCut` (log Γ(y+m) cut, rate 1/(n+1)) merged.
 - **Derivation to do (owner-assigned): the Hasse bound, no archimedean Γ/Mellin step.** Goal: replace mellin_kernel / norm_Gamma_mul_delta_le / norm_delta_le (HasseConvergence, 23 debt) by one located-cut statement giving polynomial-in-n growth of Δ_n(s) for Re s > 0. Warning recorded: Hermite–Genocchi with a sup bound gives only |(s)_n| (factorial) and is NOT sufficient; the decay of (x+1)^(-s-n) along the simplex, or Sondow's base-n differences, must be used. Literature first: Sondow 1994 (bib sondow1994-zeta-euler-transformation) is not ingested; Hasse 1930 missing. Plan: derive the bound for real s>0 first as a Core located cut (Δ_n(s) = ∫ kernel is positive-term, so a Beta-function identity may give it in closed form), then extend to complex s by the shift recurrence already in Core.
 - Remaining after that: HasseFractionalDividedPower 14, ZetaGrowth 7, PadicZetaKummer 6.
+
+## Update 2026-12-07 (thread "Prove the Hasse bound", project QOU; wave 2b)
+
+- **Sondow's bound proved** (`QOU/Transcendental/Zeta/SondowBound.lean`, T3, one statement): ‖Δ_k (x+l)^(−s)‖ ≤ ∏_{l<k}‖s+l‖ · x^(−(Re s+k)) for x>0, Re s+k ≥ 0. FTC once per difference; no Γ, no Mellin.
+- **Euler transform** (`QOU/Transcendental/Core/EulerTransform.lean`, T2, one statement) and Core `fwdDiff_succ`, `fwdDiff_add`, `fwdDiff_mul_left`.
+- HasseConvergence: convergence everywhere, the Re s>1 identity and entireness rebuilt on them. Debt 23 → 15. The Mellin uniform bound stays only as ContinuationBoundary (H1) and the HasseFractionalDividedPower Mellin step. Old file in fsh-guts `retired-lean/hasse-mellin-route-2026-12-07`.
+- Fixed a main break from #12507 in HasseFractionalDividedPower (beta_reduce).
+- Branch `claude/project-thread-8ugy22`, pushed; ratchet-diff clean 9/9; KG PASS. PR waits on the owner's go-ahead (issue #12458 comment).
+- Next: ContinuationBoundary H1 could take Sondow's bound instead of the Γ strip bound (then mellin_kernel/norm_delta_le/gammaRatio/continuousOn_gammaRatio leave the convergence family); move delta_succ_sub_one/delta_zero/delta_neg_nat to Core.
