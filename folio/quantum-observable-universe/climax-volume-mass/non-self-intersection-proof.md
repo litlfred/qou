@@ -48,6 +48,8 @@ since $Q$ then degenerates. Either way the contribution of the approaching
 pair tends to $+\infty$ as $d \downarrow h$. By (B) the remainder of the
 two-point integral is bounded below, so $\mathfrak{m}(\varrho) \to \infty$.
 
+The Lean declaration `QOU.Transcendental.BraidsAndKnots.NonSelfIntersection.non_self_intersection_of_log_bound` checks the last step: if the mass is at least $c \log(1/(d - h)) + B_0$ with $c > 0$ for every $d > h$, which is the disc estimate together with (B), then $\mathfrak{m}(\varrho) \to \infty$ as $d \downarrow h$. The disc estimate itself, the comparison of the kernel integral with $\log(1/\eta)$, is not formalised.
+
 *Reading.* A filament that starts with all non-adjacent strands farther apart
 than $\hbar_q$ cannot be deformed, at finite categorical mass, into one where
 two of them meet: they would first have to pass through separation $\hbar_q$.
