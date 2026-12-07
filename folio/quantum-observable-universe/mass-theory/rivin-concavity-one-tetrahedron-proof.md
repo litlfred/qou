@@ -1,10 +1,6 @@
-**Scope.** The Lobachevsky function is $\pi$-periodic and not constant, so no sum of its values is concave on all of $\mathbb{R}$. The concavity claim is therefore read on the set of $t$ where the three angles stay positive,
-$$
-  D = \{\, t \in \mathbb{R} : \alpha + tu > 0,\ \beta + tv > 0,\ \gamma + tw > 0 \,\},
-$$
-that is, on the part of the line that lies in the open angle simplex. This is what is proved, and it is the reading that Rivin's maximisation uses.
-
 The idea is that $\Lambda$ on its own is not concave: $\Lambda'' = -\cot$ is positive on $(\pi/2, \pi)$. What makes the sum concave is the constraint. Along a direction with $u + v + w = 0$, the second derivative is minus a quadratic form in the cotangents of the angles. After clearing one positive factor, that form is a sum of two squares. The obtuse angle, if there is one, is absorbed by the identity and needs no separate case.
+
+Throughout, $D = \{\, t \in \mathbb{R} : \alpha + tu > 0,\ \beta + tv > 0,\ \gamma + tw > 0 \,\}$ is the interval of the statement, the part of the line in the open angle simplex.
 
 **Step 1: the line stays in the simplex.** For every $t$, $(\alpha + tu) + (\beta + tv) + (\gamma + tw) = \pi + t(u + v + w) = \pi$. So on $D$ the three angles are positive and sum to $\pi$, and in particular each is less than $\pi$. The set $D$ is an intersection of three open half-lines, hence an open interval, and so convex.
 

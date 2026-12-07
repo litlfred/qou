@@ -84,7 +84,7 @@ variable {μ : YoungDiagram} {N : ℕ}
 
 open Classical in
 /-- The entry of `T` at `(r, col)`, read as a natural number, and `0` off the diagram. -/
-noncomputable def tv (T : Cell μ → Fin (N + 1)) (r col : ℕ) : ℕ :=
+def tv (T : Cell μ → Fin (N + 1)) (r col : ℕ) : ℕ :=
   if h : (r, col) ∈ μ.cells then T ⟨(r, col), h⟩ else 0
 
 theorem tv_of_mem (T : Cell μ → Fin (N + 1)) {r col : ℕ} (h : (r, col) ∈ μ.cells) :
@@ -104,7 +104,7 @@ theorem tv_pos_left (T : Cell μ → Fin (N + 1)) (hT : IsBT T) (r col : ℕ)
   · simp [tv, hm] at h
 
 /-- The number of nonzero entries in row `r`. -/
-noncomputable def cnt (T : Cell μ → Fin (N + 1)) (r : ℕ) : ℕ := by
+def cnt (T : Cell μ → Fin (N + 1)) (r : ℕ) : ℕ := by
   classical
   exact ((range (μ.rowLen r)).filter (fun col => 1 ≤ tv T r col)).card
 
@@ -257,7 +257,7 @@ def P (k : KIdx μ N) (T : Cell μ → Fin (N + 1)) : Prop :=
   ∀ c : Cell μ, (1 ≤ (T c : ℕ) ↔ c.1.2 < Lk k c.1.1)
 
 /-- The strip index of a tableau: row `N − 1 − j` keeps `cnt` nonzero entries. -/
-noncomputable def kOf (T : Cell μ → Fin (N + 1)) (hT : IsBT T) : KIdx μ N := fun j =>
+def kOf (T : Cell μ → Fin (N + 1)) (hT : IsBT T) : KIdx μ N := fun j =>
   ⟨cnt T (N - 1 - j) - μ.rowLen (N - j), by
     have e1 := seq_succ_succ μ j
     have e2 := seq_succ_castSucc μ j
@@ -327,7 +327,7 @@ def res (k : KIdx μ N) (T : Cell μ → Fin (N + 1)) : Cell (dk k) → Fin N :=
 
 open Classical in
 /-- Raise every entry by one and fill the strip with zeros. -/
-noncomputable def ext (k : KIdx μ N) (T : Cell (dk k) → Fin N) : Cell μ → Fin (N + 1) := fun c =>
+def ext (k : KIdx μ N) (T : Cell (dk k) → Fin N) : Cell μ → Fin (N + 1) := fun c =>
   if h : c.1 ∈ (dk k).cells then (T ⟨c.1, h⟩).succ else 0
 
 theorem ext_val (k : KIdx μ N) (T : Cell (dk k) → Fin N) (c : Cell μ) :
@@ -399,7 +399,7 @@ theorem ext_isBT (k : KIdx μ N) (hμ : μ.colLen 0 ≤ N + 1) {T : Cell (dk k) 
 
 open Classical in
 /-- The number of zeros a tableau in the fibre of `k` carries. -/
-noncomputable def Zc (k : KIdx μ N) : ℕ :=
+def Zc (k : KIdx μ N) : ℕ :=
   (univ.filter fun c : Cell μ => c.1 ∉ (dk k).cells).card
 
 open Classical in

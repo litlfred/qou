@@ -20,7 +20,7 @@ factor that uses an odd power of `b` stay in
 `QOU.BraidsAndKnots.QBetaCategoricalPrecisionLadder`. The convention-C framing
 of the ladder recorded there applies here unchanged.
 
-LaTeX label: `prop:q-beta-categorical-precision-ladder`
+LaTeX label: `rem:q-beta-categorical-precision-ladder`
 -/
 
 namespace QOU.BraidKnot

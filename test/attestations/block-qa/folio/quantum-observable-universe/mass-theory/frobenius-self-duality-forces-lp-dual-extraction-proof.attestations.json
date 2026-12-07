@@ -839,6 +839,23 @@
         "severity": "major",
         "evidence": "Two emphasis-staging constructions announcing the force of a claim rather than placing it: 'Obs_tau(a) = tau(a . -) is **literally** Phi_tau' and 'an observable produced by tau-extraction is — *by definition* — a dual-space element'.",
         "notes": "FIXED: 'is **literally** $\\Phi_\\tau$.' -> 'is $\\Phi_\\tau$.'; 'is — *by definition* — a dual-space element.' -> 'is, by definition, a dual-space element.' (the qualifier is genuine, only the dash-and-italic staging removed)."
+      },
+      {
+        "field_hash": {
+          "md": "77057ede253f",
+          "ts": "1a9969a61aba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:29:37.000Z",
+        "reviewed_sha": "4e5dad4f1882ed37273cf9dbca9335ce4e58d635",
+        "evidence": "'literally' and the staged 'by definition' are gone; 'This is not a derivation; it is the structure of ...' replaced by the actual reason (Step 5). Opening paragraph states the idea once."
       }
     ],
     "trap-thesis-restatement": [
@@ -892,6 +909,23 @@
         "severity": "minor",
         "evidence": "'**literally**' as a bolded intensifier on an identity that is either true or false, and 'this is the *only* form a tau-extracted observable can take'.",
         "notes": "FIXED: 'literally' removed. NOT changed: 'the *only* form' is discharged by Step 5 and is a legitimate uniqueness claim."
+      },
+      {
+        "field_hash": {
+          "md": "77057ede253f",
+          "ts": "1a9969a61aba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:29:37.000Z",
+        "reviewed_sha": "4e5dad4f1882ed37273cf9dbca9335ce4e58d635",
+        "evidence": "Bold intensifiers removed (Frobenius algebra, strong-duality sentence, shadow price) and 'the *only* form a tau-extracted observable can take' replaced by the precise statement from Step 5."
       }
     ],
     "trap-nonspeakable": [

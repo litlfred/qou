@@ -533,6 +533,23 @@
         "reviewed_sha": "bbca04886ba3a1f9650a6b50ef7bd8e19b067e78",
         "severity": "major",
         "evidence": "folio/quantum-observable-universe/mass-theory/skein-generation-proof.ts:0: forward ref: uses lem:skein-mass-from-linking (manifest pos 74) which appears after this block (pos 73) in the chapter"
+      },
+      {
+        "field_hash": {
+          "md": "a871142a0bfd",
+          "ts": "2006e258516e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:18:40.000Z",
+        "reviewed_sha": "9936598efecdb9002663fd4f9800ca18bd5fa8b8",
+        "evidence": "Forward reference removed: the proof .ts uses[] no longer lists lem:skein-mass-from-linking (manifest position after this block), which the current proof never invokes; uses[] is now only prop:skein-generation."
       }
     ],
     "detangler-section-band": [
@@ -614,7 +631,7 @@
           "in_degree": 0,
           "cone_size": 12,
           "depth": 7,
-          "pagerank": 0.000078,
+          "pagerank": 7.8e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -971,6 +988,23 @@
         "reviewed_at": "2026-11-16T07:35:08.226Z",
         "reviewed_sha": "417ce2d4a8ef9a52d17ab6c3bc8da22feaefdf71",
         "evidence": "Re-review after #8117. Spanning by crossing changes to a descending diagram, then the kink relation reduces unlinks to [U] with factor (a-a^{-1})/(q-q^{-1}); freeness from existence of HOMFLYPT (Lickorish 1997). Each step follows."
+      },
+      {
+        "field_hash": {
+          "md": "a871142a0bfd",
+          "ts": "2006e258516e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:18:39.000Z",
+        "reviewed_sha": "9936598efecdb9002663fd4f9800ca18bd5fa8b8",
+        "evidence": "Both earlier findings concern a retired version (volume-zero = torus knots; collapse of the q L+ - q^{-1} L- relation). The statement is now the classical theorem Sk(S^3) = R[U] over R = Q(a,q) with the HOMFLYPT relation, and the proof is the standard argument: crossing changes reduce to a descending diagram (an unlink) at the cost of terms with fewer crossings, the kink relation reduces unlinks to [U], and the HOMFLYPT functional (lickorish1997) with P_U = 1 shows [U] is not torsion. A key-idea opening was added. Each step follows."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1540,6 +1574,23 @@
         "severity": "minor",
         "evidence": "'By the geometrization of knot complements, these are PRECISELY the torus knots (and the unknot).' The exactness claim is false.",
         "notes": "Thurston's trichotomy is torus / SATELLITE / hyperbolic, and the vanishing-simplicial-volume class is the graph-manifold class: torus knots, the unknot, AND their connected sums and iterated cables. The granny knot 3_1 # 3_1 has zero volume and is not a torus knot (torus knots are prime); nor are cables of torus knots. PROPOSED: 'these are the knots whose complements are graph manifolds — the torus knots, the unknot, and their connected sums and iterated cables'. SECOND ITEM: the fermion dictionary 'the unknot (neutrino), trefoil 3_1 (electron), cinquefoil 5_1 (tau), and the torus(p,2) family' SKIPS THE MUON, the framework's own CAL-2 proxy. That may be deliberate, since the muon is tied to the hyperbolic figure-eight 4_1 (Vol = 2.0299, not zero) and so is not a zero-volume fundamental — but then the list should say so rather than leave a gap between the electron and the tau. THIRD ITEM: the closing paragraph duplicates verbatim the corollary already given in skein-mass-from-linking-proof.md."
+      },
+      {
+        "field_hash": {
+          "md": "a871142a0bfd",
+          "ts": "2006e258516e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:18:40.000Z",
+        "reviewed_sha": "9936598efecdb9002663fd4f9800ca18bd5fa8b8",
+        "evidence": "The flagged sentence ('these are PRECISELY the torus knots') belongs to a retired version and no longer appears; the current proof makes no exactness or superlative claim beyond the theorem's 'free of rank one', which it proves."
       }
     ],
     "trap-nonspeakable": [
