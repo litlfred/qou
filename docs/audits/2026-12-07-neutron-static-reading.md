@@ -1,0 +1,52 @@
+# Neutron offset: is there a static reading of the one-sided vertex factor? (2026-12-07)
+
+Issue #12595 (follows #12418). Scope (a), Conditional, nothing wired, nothing Derived, no scored row moves.
+Preregistration (committed and pushed before the probe existed): `computations/probes/neutron_static_reading/PREREGISTRATION.md` (commit efe6b8937).
+Probe and output: `computations/probes/neutron_static_reading/{probe.py,result.json}` (sympy exact; mpmath at `set_compute_dps()`, proton pin q0 = 1.10997858275138).
+Lean: `QOU/Nuclear/NeutronStaticReading.lean` (lean-direct exit 0, sorry-free, no class, no measured value).
+The CODATA difference `Q_target = m_n − m_p − m_e` is the comparison target only; `F_req = Q_target/Q_scored = 0.824946708`.
+
+## Literature first
+- Corpus: `2026-12-06-neutron-mass-offset-decomposition.md` (the whole +176.7 ppm is the Q_β excess), `2026-12-06-weak-vertex-factor-on-neutron-q.md` (the factor (1+o)⁻² and its backups), `2026-12-06-gibbs-state-two-leg-gap-survey.md` (vector 1: reversing the decay changes a handed factor by q⁴; vector 3 and the τ_n test), PRs 12585 and 12587 (open; full impact and forward versus average step), Lean `FlavourWeightSplit.fV3_bar_odd`.
+- External (literature thread for option C, note `/mnt/project-files/neutron-kms-uniform-2026-12-07/findings.md`): Woronowicz 1987 (1.22) and Bichon–De Rijdt–Vaes math/0502018 (1.1): the Haar state is unique and gives each irreducible block the weight `Tr(Q·)/dim_q`. That weight is uniform only in the Kac case (q = ±1). Hadfield–Krähmer math/0405249: the Haar state is a twisted trace, KMS at β = 1, and the uniform state is β = 0. Habbestad–Neshveyev 2111.10911, Lemma 1.4: a uniform weight on C² forces [2] = 2. So "uniform instead of Gibbs" stays a named premise. No source proves it.
+
+## Premise
+R. Reversing the decay (β⁻ ↔ β⁺) acts on the dimensionless Q functional as bar, q ↦ 1/q. Support: `ε_flavour(V³)` is exactly bar-odd (Lean `fV3_bar_odd`), and the per-state factor `[2]³/3` is bar-invariant, so the functional changes sign under bar, which is `m_n − m_p ↦ m_p − m_n`. This is a reading, recorded as a premise.
+
+## Results
+| test | prediction | result |
+|---|---|---|
+| T1: a static factor on a bar-odd functional must be bar-invariant | holds | **holds** (Lean `static_factor_bar_invariant`) |
+| T1: `(1+o)⁻² = q⁻²·[2]²/4` | holds | **holds** (sympy; Lean `factor_split`) |
+| T1: under bar, `(1+o)⁻² ↦ (1−o)⁻²`, ratio q⁴ | holds | **holds** (Lean `factor_bar`) |
+| T1: the invariant piece `[2]²/4 ≥ 1` | holds | **holds**: `[2]²/4 − 1 = (q²−1)²/(4q²)` (Lean `inv_part_ge_one`) |
+| T2: family `([2]/2)^a([3]/3)^b` with a, b ∈ {−3..3}, plus `ρ^k` with ρ = 4[3]/(3[2]²) and k = ±1, ±2 (N = 53) | 0 hits within 1 % | **0 hits** (null expectation 0.46). The smallest member is 0.942, which is 14.2 % above F_req |
+| T2: first-order reach | ≤ 1.375 x | ln([n]/n) = (n²−1)x/24 + O(x²), with x = (q−q⁻¹)² = 0.043706. The needed value is ln F_req / x = **−4.403**. The family reaches 1.375 |
+| T3: split of the wired column | q⁻² −1.6 %, [2]²/4 +1.09 % | **as predicted**: q⁻² −1.611 %, [2]²/4 +1.093 %, product −0.536 % |
+| B: the muon pin in place of the proton pin | < 1e−6 relative | **+5.6e−9** |
+| B: tower `1/(1−ħ²)` → 1 | ≥ 1 % | **+0.991 %** (just under the preregistered 1 %, so that prediction fails narrowly) |
+| B: tower mode 2, `1/(1−ħ²[2]²)` | ≥ 1 % | **−3.02 %** |
+| B: tower bar-pairing `q/(q²−q+1)` | ≥ 1 % | **+2.09 %** |
+| B: class unit u removed | ≥ 1 % | **+7.51 %** |
+
+## What this says
+1. **On the functional, the wired column is not reversal-consistent.** Under premise R, any static factor on the Q functional must be bar-invariant. `(1+o)⁻²` is not: it is the handed `q⁻²` times the invariant `[2]²/4`. This puts vector 1 of the gap survey in exact form, and it no longer needs a β⁺ row.
+2. **The invariant piece pushes the wrong way.** `[2]²/4 ≥ 1`, so it raises Q, and the literature thread finds the same for every single-block Haar-versus-uniform comparison. Within the corpus blocks (the doublet, the colour triplet, at most cubic as in V³), no bar-invariant factor gets below 0.942. To first order the family reaches 1.375x, and 4.40x is needed. A static, reversal-consistent factor from these blocks is excluded at the size required (scope a).
+3. **The only static home for the handed piece is the energy unit.** E₀ (with the tower and the class unit) is the one factor of the cell that is not bar-covariant. The static rewrite of the wired column is "E₀ carries q⁻², and the functional carries [2]²/4". Neither piece has a derivation. q⁻² alone is −1.6 %, as already recorded in the decomposition audit (P4). This is a reading, not a selection.
+4. **The near hits cannot yet be told apart.** The four near hits spread from −0.54 % to +0.54 %. The pin moves F_req by 6e−9. But each ruled link whose derivation is open (the tower mode k = 1 and jet coordinate, bean qou-y3bm; the class unit U-1) moves it by 1 % to 7.5 %, which is larger than that spread. Until those links are derived, the data cannot choose between (1+o)⁻² (−0.54 %), H_q (−0.17 %), 1/(1+2o) (+0.35 %) and the composed form (+0.54 %). This is a statement about resolution, not about which form is right.
+
+## Disclosure (selection hygiene)
+Before writing the preregistration, a hand estimate noted that `([5]/5)⁻⁴ ≈ 1 − 4x` would land near F_req, since its first-order coefficient (n²−1)/24 is exactly 1 at n = 5. The family was fixed to the corpus blocks (n ≤ 3, exponents ≤ 3) **before** any run, and n = 5 was left out on purpose: no rank-5 block occurs in the cell. Any rank-5 or higher-power reading would be post hoc and is not reported as a candidate.
+
+## Status of the neutron lead (option D, recorded)
+- The +0.166 MeV (+176.7 ppm) m_n offset is the scored Q_β excess (PR 12419, merged).
+- Wired as a Conditional comparison column: the one-sided factor (1+o)⁻², which gives m_n −4.5 ppm. The owner premise of 2026-12-06 keeps it the default unless it fails in compute or Lean.
+- Against it, all scope (a): the β⁺/β⁻ reversal (gap survey vector 1; exact here, T1); τ_n when the factor is stacked on the rate (+21.9 %); counting both vertices (vector 3); and no static, bar-invariant replacement from the corpus blocks (T2).
+- For it: the leg-count reading (End V = V ⊗ V*, exponent 2) under premises P1 to P3, and the factor's size.
+- Still open: why the uniform (β = 0) state replaces the Gibbs (β = 1) state (no source supplies it); which vertex carries the factor; and the ruled E₀ links, which set the resolution (B).
+
+## Options for the owner (default: nothing changes)
+1. Keep the column and add a label: "handed; not reversal-consistent as a factor on Q; static reading only through q⁻² in E₀". This is documentation only (recommended, judgement).
+2. Move the handed piece into the E₀ unit as a labelled comparison reading (E₀·q⁻² with [2]²/4 on the functional). This gives the same numbers and an honest location, but it needs a derivation of q⁻² in the unit.
+3. Spend the next effort on the ruled E₀ links (the tower mode k = 1 and the class unit), because they limit the resolution more than any vertex choice does.
+4. Retire the column to fsh-guts. Not recommended: it is still the best-scoring reading, and no result excludes it as an amplitude statement.
