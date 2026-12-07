@@ -209,7 +209,7 @@ theorem siteIncidentSum_eq_two_mul_unorderedBondSum
 /-- Vertex port-sharing factor `cap3Strand(d) := min(1, 3 · d⁻¹)` (`1` when `d ≤ 0`) from the `3`
 conjugate `(ket, bra)` strand-pair ports of a CKM `(3, 3)` baryon density operator. The inverse is
 `Ring.inverse`, so the definition lives over an ordered commutative ring; over a field it is
-`min(1, 3/d)` (`cap3Strand_eq_div`). -/
+`min(1, 3/d)`. -/
 noncomputable def cap3Strand {K : Type*} [CommRing K] [LinearOrder K] (deg : K) : K :=
   if deg ≤ 0 then 1 else min 1 (3 * Ring.inverse deg)
 
@@ -241,11 +241,6 @@ theorem mul_inverse_lt_one {c d : K} (hu : IsUnit d) (hd : 0 < d) (hcd : c < d) 
   nlinarith
 
 end CapInverse
-
-/-- Over a field, `cap3Strand d = min(1, 3/d)` for `d > 0`. -/
-theorem cap3Strand_eq_div {K : Type*} [Field K] [LinearOrder K] {deg : K} (hd : ¬ deg ≤ 0) :
-    cap3Strand deg = min 1 (3 / deg) := by
-  rw [cap3Strand, if_neg hd, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- For every nonnegative degree `deg ≥ 0`, `deg * cap3Strand(deg) ≤ 3`. -/
 theorem mul_cap3Strand_le_three
