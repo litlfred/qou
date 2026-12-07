@@ -3,11 +3,14 @@
 Run 2026-12-07 after `PREREG.md` (same directory). Scripts: `q5.py` (exact ℚ(√5) and
 quaternion arithmetic), `order.py` (maximal order), `enum_gamma.py` (elements of
 Γ = O¹(√5) by displacement, exact), `tset.py` (the predicted trace set).
-The closed-geodesic counts below came from a floating-point script (`classes.py`, 40-digit
-mpmath geometry), kept outside the repository at
-`/mnt/project-files/bring-length-spectrum-2026-12-07/` because it is not exact compute
-(strangler gate `nonexact-compute`). The counts are therefore **uncertified**; an exact count
-(Eichler optimal embeddings, or the A₅ quotient) is follow-up work. Lean: `QOU.BringsSurface.BringLengthSpectrum`.
+`classes_exact.py` counts closed geodesics exactly: Γ-conjugacy classes decided by exact
+equality g x g⁻¹ = y in the order (no floating point; the displacement box only selects
+candidates). Output: `classes_exact_15000.txt`, `classes_exact_40000.txt`. The counts are the
+components of the conjugation graph on a finite window; for the first five traces they are the same at C = 15 000 and 40 000
+(t = 17 + 25φ reads 56 at 15 000 and 60 at 40 000, so the small window misses classes), and at
+40 000 all six agree with an earlier floating-point area count (kept outside the repository at
+`/mnt/project-files/bring-length-spectrum-2026-12-07/`). Completeness of the window is not
+proved, so a count is exact arithmetic but not a theorem. Lean: `QOU.BringsSurface.BringLengthSpectrum`.
 
 ## The order
 
@@ -26,7 +29,7 @@ not in O¹; it is represented by an element of O of reduced norm a non-square un
 |---|---|---|
 | P1 | Takeuchi's λ = (√5 − 1)/8 > 0, conjugate < 0 | Proved in Lean over any field (`takeuchi_lambda_eq`, `takeuchi_signs`); the cosine identification is the bridge `QOU.Transcendental.BringsSurface.BringTakeuchiCos` |
 | P2(a–c) | every trace t of Γ: t ∈ ℤ[φ], \|t′\| < 2, t ≡ ±2 mod 5 | Holds for every element found (C ≤ 500 000); the mod-5 part proved in Lean for all of Γ (`trace_congr_five`) |
-| P3 | systole trace 2 + 5φ, length 2 arccosh((9 + 5√5)/4) = 4.6031833…, 20 geodesics | **Confirmed**: trace realised (explicit element, Lean `systole_witness_*`), minimal among admissible traces (Lean `systole_trace_min`, over an ordered field), count 20 (uncertified) |
+| P3 | systole trace 2 + 5φ, length 2 arccosh((9 + 5√5)/4) = 4.6031833…, 20 geodesics | **Confirmed**: trace realised (explicit element, Lean `systole_witness_*`), minimal among admissible traces (Lean `systole_trace_min`, over an ordered field), count 20 (exact conjugacy count) |
 | P4 | which admissible traces occur | Not predicted. Found: the traces 7 + 10φ, 13 + 20φ, 17 + 30φ, 23 + 40φ never occur. All four are ≡ 1 mod 2. |
 
 P4 explained after the run (so it is a post-hoc finding, not a confirmed prediction): A
@@ -38,9 +41,8 @@ condition added, the predicted set matches the observed trace set exactly for ev
 ## Length spectrum (exact traces, counted geodesics)
 
 Unoriented closed geodesics on Bring's surface; t = m + nφ, ℓ = 2 arccosh(t/2). Traces are
-exact. Counts (uncertified, see above) come from Σ len(axis ∩ D) over the elements of Γ, D a
-Dirichlet domain of O¹/{±1} (index 60); they are floating-point sums that land on integers,
-stable between C = 40 000, 120 000 and 500 000.
+exact. Counts for t ≤ 57.5 are exact conjugacy counts (above); the rows from t = 66 on are
+from the floating-point area count only.
 
 | t | t (as a + b√5) | ℓ | geodesics |
 |---|---|---|---|

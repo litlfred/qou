@@ -331,6 +331,7 @@ export default chapter({
         "fivefold-sheets-golden-ratio",
         "fivefold-affine-charts-generations",
         "klein-bring-icosahedral-bridge",
+        "bring-kepler-small-stellated",
         "kirillov-ostrik-ade-bring",
         "poincare-sphere-ohtsuki-slope-prior-art",
         "trivial-knot-photon-interpretation-table5-data",
