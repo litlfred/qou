@@ -793,6 +793,55 @@ QOU.Transcendental.MassTheory.KnotComplementVolume.FiveTwoShapeAcute | QOU.Archi
 QOU.Transcendental.MassTheory.KnotComplementVolume.QuotientVolumeFiveTwo | QOU.Archimedean.KnotComplementVolume.quotientVolume_fiveTwo | clean
 QOU.Transcendental.MassTheory.KnotComplementVolume | QOU.Archimedean.KnotComplementVolume.fiveTwoTriangulation_quotientVolume | clean
 #
+# Ideal triangulations of 4_1 and 5_2 in Riley's coordinates and the shared named
+# polyhedron theorem (stacked on #13013; beans qou-b84o / qou-8mtd). The ring-first
+# combinatorics and face/cusp identities are proved; the only named hypothesis is the
+# Prop class IdealPoincarePolyhedron (no instance), from which the round-1 classes
+# FigureEightFundamentalDomain / FiveTwoFundamentalDomain are derived.
+QOU.Core.IdealGluingCombinatorics | QOU.Core.IdealGluingCombinatorics.Gluing.next_injective | clean
+QOU.Core.RileyIdealTriangulations | QOU.Core.RileyIdealTriangulations.figGluing_wellFormed | clean
+QOU.Core.RileyIdealTriangulations | QOU.Core.RileyIdealTriangulations.figGluing_period | clean
+QOU.Core.RileyIdealTriangulations | QOU.Core.RileyIdealTriangulations.figGluing_minimal | clean
+QOU.Core.RileyIdealTriangulations | QOU.Core.RileyIdealTriangulations.figFace | clean
+QOU.Core.RileyIdealTriangulations | QOU.Core.RileyIdealTriangulations.figCusp | clean
+QOU.Core.RileyIdealTriangulations | QOU.Core.RileyIdealTriangulations.ftGluing_wellFormed | clean
+QOU.Core.RileyIdealTriangulations | QOU.Core.RileyIdealTriangulations.ftGluing_period | clean
+QOU.Core.RileyIdealTriangulations | QOU.Core.RileyIdealTriangulations.ftGluing_minimal | clean
+QOU.Core.RileyIdealTriangulations | QOU.Core.RileyIdealTriangulations.ftFace | clean
+QOU.Core.RileyIdealTriangulations | QOU.Core.RileyIdealTriangulations.ftCusp | clean
+QOU.Core.RileyIdealTriangulations | QOU.Core.RileyIdealTriangulations.ftShape_0 | clean
+QOU.Core.RileyIdealTriangulations | QOU.Core.RileyIdealTriangulations.ftShape_1 | clean
+QOU.Core.RileyIdealTriangulations | QOU.Core.RileyIdealTriangulations.ftShape_2 | clean
+QOU.Core.RileyIdealTriangulations | QOU.Core.RileyIdealTriangulations.ftCert_u | clean
+QOU.Core.RileyIdealTriangulations | QOU.Core.RileyIdealTriangulations.ftCert_u2 | clean
+QOU.Core.IdealGluingCycles | QOU.Core.IdealGluingCycles.cycleCond_iterate | clean
+QOU.Core.IdealGluingCycles | QOU.Core.IdealGluingCycles.cycleCond_of_reps | clean
+QOU.Core.IdealGluingCycles | QOU.Core.IdealGluingCycles.reach_mem_closure | clean
+QOU.Core.IdealGluingCycles | QOU.Core.IdealGluingCycles.closure_reach_le | clean
+QOU.Core.RileyPoincareWords | QOU.Core.RileyPoincareWords.pairW41_partner | clean
+QOU.Core.RileyPoincareWords | QOU.Core.RileyPoincareWords.figHol | clean
+QOU.Core.RileyPoincareWords | QOU.Core.RileyPoincareWords.figGens_mem | clean
+QOU.Core.RileyPoincareWords | QOU.Core.RileyPoincareWords.pairGroup₄₁ | clean
+QOU.Core.RileyPoincareWords | QOU.Core.RileyPoincareWords.pairW52_partner | clean
+QOU.Core.RileyPoincareWords | QOU.Core.RileyPoincareWords.ftHol | clean
+QOU.Core.RileyPoincareWords | QOU.Core.RileyPoincareWords.ftGens_mem | clean
+QOU.Core.RileyPoincareWords | QOU.Core.RileyPoincareWords.pairGroup₅₂ | clean
+QOU.Core.RileyPoincareWords | QOU.Core.RileyPoincareWords.ftV_eq | clean
+QOU.Transcendental.MassTheory.IdealPoincarePolyhedron.ExpShapeIdentity | QOU.Archimedean.IdealPoincare.exp_shape_identity | clean
+QOU.Transcendental.MassTheory.IdealPoincarePolyhedron | QOU.Archimedean.IdealPoincare.exists_affine_placement | clean
+QOU.Transcendental.MassTheory.IdealPoincarePolyhedron | QOU.Archimedean.IdealPoincare.affinePlacement | clean
+QOU.Transcendental.MassTheory.KnotComplementPoincare.FigureEightVertices | QOU.Archimedean.KnotComplementPoincare.D41_vertex_spec | clean
+QOU.Transcendental.MassTheory.KnotComplementPoincare.FigureEightConditions | QOU.Archimedean.KnotComplementPoincare.D41_conditions | clean
+QOU.Transcendental.MassTheory.KnotComplementPoincare.FigureEightVolume | QOU.Archimedean.KnotComplementPoincare.figureEightFundamentalDomain_of_poincare | clean
+QOU.Transcendental.MassTheory.KnotComplementPoincare.FigureEightVolume | QOU.Archimedean.KnotComplementPoincare.quotientVolume_figureEight_of_poincare | clean
+QOU.Transcendental.MassTheory.KnotComplementPoincare.FiveTwoRileyRoot | QOU.Archimedean.KnotComplementPoincare.hu₀ | clean
+QOU.Transcendental.MassTheory.KnotComplementPoincare.FiveTwoAngleRelation | QOU.Archimedean.KnotComplementPoincare.fiveTwo_two_alpha_three_beta | clean
+QOU.Transcendental.MassTheory.KnotComplementPoincare.FiveTwoVertices | QOU.Archimedean.KnotComplementPoincare.D52_vertex_spec | clean
+QOU.Transcendental.MassTheory.KnotComplementPoincare.FiveTwoConditions | QOU.Archimedean.KnotComplementPoincare.D52_conditions | clean
+QOU.Transcendental.MassTheory.KnotComplementPoincare.FiveTwoVolume | QOU.Archimedean.KnotComplementPoincare.fiveTwoFundamentalDomain_of_poincare | clean
+QOU.Transcendental.MassTheory.KnotComplementPoincare.FiveTwoVolume | QOU.Archimedean.KnotComplementPoincare.quotientVolume_fiveTwo_of_poincare | clean
+QOU.Transcendental.MassTheory.KnotComplementPoincare | QOU.Archimedean.KnotComplementPoincare.fiveTwoTriangulation_of_poincare | clean
+#
 # FigureEightVolumeBridge keys the 4_1 statement on the EXACT VOL_4_1 = 2*Cl_2(pi/3),
 # not on MostowRigidity.figureEight's 15-digit truncated literal -- the sibling
 # MostowTriangulationBridge theorem keyed on that literal is sound but has jointly
