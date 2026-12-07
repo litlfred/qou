@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T17:49:01.476175+00:00",
-  "commitSha": "ba01ba5da9033ceb0cd45e22c878d6b01b46acaf",
+  "computedAt": "2026-12-07T21:40:45.241668+00:00",
+  "commitSha": "a49c8e823936e8abda62fe5d2e56d8b4f032357a",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "10cf8924f37c",
-  "scriptCommitSha": "cc4a3050b9ec22ff9118b16a9b8f5d4d7d0e49aa",
+  "scriptHash": "b78b7f6f0f4d",
+  "scriptCommitSha": "d02b06bf16a75e692497014186e391c47ab7c9bd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,10 +31,7 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -374,6 +371,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A11"
         ],
         "name": "binding with Pauli ladder"
@@ -548,6 +546,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A11"
         ],
         "name": "beta-decay Q-values with Pauli ladder"
@@ -597,6 +596,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A11",
           "A12"
         ],
@@ -739,6 +739,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A8",
           "A9",
           "A15"
@@ -806,6 +807,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A8",
           "A9",
           "A15",
@@ -1048,6 +1050,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A13"
         ]
       },
@@ -1078,6 +1081,7 @@
           "A2",
           "A3",
           "A4",
+          "A10",
           "A13",
           "A6",
           "A7"
@@ -1780,7 +1784,7 @@
         "A10": {
           "item": "`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
           "where": "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-          "status": "Ruled a Conditional row 2026-12-05 (PR #11776). Dropped from production by commit 284522f70e; restoration with the paper conjecture `conj:strong-charge-symmetric` is in flight. Not wired on main, so no row rests on it yet."
+          "status": "Conditional (ruled 2026-12-05, PR #11776; paper conjecture `conj:strong-charge-symmetric`). Wired in production: `strong_contact_budget_mev` places min(Z, N) protons (PR #12717), so every row on the production strong part rests on it."
         },
         "A11": {
           "item": "`FermiSpacing`: Pauli-ladder spacing",
