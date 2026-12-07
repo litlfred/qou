@@ -24,7 +24,7 @@
     "shell-closed",
     "no-ad-hoc-fits"
   ],
-  "leanRef": "qou:QOU.BraidKnot.knot_factor_spectral_form",
+  "leanRef": "qou:QOU.MassTheory.Backing.KnotFactorSpectralDerivation.knot_factor_spectral_derivation",
   "text": "knot-factor-spectral-derivation.md",
   "provenance": "authored"
 }
