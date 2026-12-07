@@ -123,3 +123,25 @@ So three Lean targets carried measured values, not six. None is left in a Lean t
 
 - `def:nuclide` (Lean `Nucleus`): isotope, isobar and isotone as decidable relations; any two force equality (`Nucleus.eq_of_isotope_of_isotone`, `eq_of_isotope_of_isobar`, `eq_of_isobar_of_isotone`); `triton_helion_isobar`, `deuteron_triton_isotope`. Deuteron, triton, helion and alpha now use it.
 - Open: the antineutrino word σ₁⁻¹ (N8) has no Lean declaration.
+
+## Measured binding energies through the API (owner card "Yes, where digits match")
+
+- `computations/substrate/codata_constants.py`: `ame_binding_mev`, the seven `AME_B_*_MEV_VALIDATION` constants and the atomic masses now read the exact AME2020 digit strings through `qou_substrate.particles.Nuclide.ame2020`. All 3558 rows equal the vendored table digit for digit (`binding_energy_per_A_keV`, `mass_excess_keV`, `atomic_mass_micro_u`); every value is unchanged at 60 digits.
+- `computations/named_inputs.py`: 101 of the 114 `AME2020_B*_MEV` inputs are served from the API (equal digit strings; float and mpf values unchanged).
+- Not matching (typed with a float64 tail; they keep their own value until the owner rules):
+
+| Named input | Here | API (per-A × A) |
+|---|---|---|
+| `AME2020_B_B11_MEV` | `76.20505529999999` | `76.2050553` |
+| `AME2020_B_B9_MEV` | `56.31364169999999` | `56.3136417` |
+| `AME2020_B_Be10_MEV` | `64.976306000000004` | `64.976306` |
+| `AME2020_B_C9_MEV` | `39.036809700000005` | `39.0368097` |
+| `AME2020_B_F19_MEV` | `147.80136479999998` | `147.8013648` |
+| `AME2020_B_Fe56_MEV` | `492.25995279999997` | `492.2599528` |
+| `AME2020_B_He6_MEV` | `29.271119400000003` | `29.2711194` |
+| `AME2020_B_Li6_MEV` | `31.993987199999996` | `31.9939872` |
+| `AME2020_B_Mg24_MEV` | `198.25704720000003` | `198.2570472` |
+| `AME2020_B_N12_MEV` | `74.04131999999999` | `74.04132` |
+| `AME2020_B_N15_MEV` | `115.49190449999999` | `115.4919045` |
+| `AME2020_B_Ne20_MEV` | `160.64482400000002` | `160.644824` |
+| `AME2020_B_Si28_MEV` | `236.53684600000002` | `236.536846` |
