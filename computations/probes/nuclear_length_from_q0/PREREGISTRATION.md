@@ -1,6 +1,6 @@
 # Preregistration: test of the Planck-step reading of the nuclear length (2026-12-07)
 
-Owner card tap 2026-12-07 17:10:51Z ("Do all of these"). Written and committed **before** the test code below runs.
+Owner card tap 2026-12-07 17:10:51Z ("Do all of these"). Written and committed **before** the test code below runs. (The scripts were later moved from mpmath to exact rationals for the strangler gate; the outputs did not change.)
 Not blind: the reading `d·m_p·ħ_q = ħc` (equivalently `2m_π = 3ħ_q m_p`) was found after looking at m_N/m_π,
 and the first grid (480 readings, `probe.py`) was also seen. Measured values are comparison only; no proof uses them.
 

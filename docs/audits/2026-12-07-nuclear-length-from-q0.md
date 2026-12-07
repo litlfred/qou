@@ -3,7 +3,7 @@
 **Gap:** structural gap 3 of the 2026-12-07 structural-gap audit ("the nuclear model has no length of its own; m_π is a third scale nothing ties to q₀"), with gap 6 (one binding row reads three densities).
 **Scope:** (b) for the Lean statements, (a) for the comparison. Nothing is wired, no number in the paper moves, no Conditional row is added, no N-table row changes.
 **Lean:** [`QOU/Nuclear/NuclearLengthReduction.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/NuclearLengthReduction.lean), ring-first, no measured value.
-**Probe:** `computations/probes/nuclear_length_from_q0/probe.py` (mpmath 30 dps). **Not blind:** the Planck-step reading in §4 was found after looking at the measured masses.
+**Probe:** `computations/probes/nuclear_length_from_q0/probe.py` (exact rational arithmetic). **Not blind:** the Planck-step reading in §4 was found after looking at the measured masses.
 
 ## Literature and corpus first
 
