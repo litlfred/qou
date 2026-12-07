@@ -122,9 +122,9 @@ exact: residues mod `2³¹ − 1` at `q = 11`, cross-checked over `Q` at `q = 11
 
 | A | n | letters | Hecke terms | k_par |
 |---|---|---|---|---|
-| 1 | 3 | 18 | 5 | 3 |
-| 2 | 6 | 54 | 85 | 6 |
-| 3 | 9 | 90 | 1445 | 9 |
+| 1 | 3 | 6 | 5 | 3 |
+| 2 | 6 | 18 | 85 | 6 |
+| 3 | 9 | 30 | 1445 | 9 |
 
 - **K1, passed:** a single nucleon needs blocks of size 3.
 - **K2, passed for A ≤ 3:** `k_par = 3A`, so `k_max` grows with `A`. For this word, the confinement truncation
