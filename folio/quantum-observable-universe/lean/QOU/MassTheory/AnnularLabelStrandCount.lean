@@ -5,6 +5,7 @@ Released under CC BY 4.0 as described in the repository LICENSE.
 import Mathlib.Tactic
 import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 import QOU.MassTheory.InvariantsBeyondMassTrace
+import QOU.MassTheory.LabelledMassTrace
 
 /-!
 # The annular label separates the three-strand leptons from the two-strand bosons
@@ -34,6 +35,10 @@ modules of the solid torus*, 1988; Aiston–Morton, J. Knot Theory Ramif. 7 (199
   different labels.
 * `muon_label_ne_W`, `tau_label_ne_Z` — hence the muon is told from the `W`, and the tau from the
   `Z`, by the label. Conditional on N31 and the cited grading. No number moves.
+* `colour_factor_one_lepton_boson` — **Negative for the colour reading** (backup D, preregistered
+  in `computations/probes/lepton_boson_colour_label/`): under N30 the colour factor is `1` on the
+  muon, tau, `W` and `Z` words alike, so colour does not separate them. Under N30 only the weak
+  label (the boson strand read as its 2-cable) does, which again reads the strand count.
 -/
 
 namespace QOU.MassTheory.AnnularLabelStrandCount
@@ -86,5 +91,24 @@ theorem muon_label_ne_W (label : ℕ → Word → MvPolynomial AnnVar ℤ) [Annu
 theorem tau_label_ne_Z (label : ℕ → Word → MvPolynomial AnnVar ℤ) [AnnularLabelGraded label] :
     label 3 tau ≠ label 2 zBoson :=
   label_ne_of_strands_ne label (by decide) _ _
+
+section ColourBackup
+
+open QOU.MassTheory.LabelledMassTrace
+
+/-- Letters in the `LabelledMassTrace` encoding. -/
+def muonL : List Letter := List.replicate 4 (0, 1) ++ [(1, -1)]
+def tauL : List Letter := List.replicate 6 (0, 1) ++ [(1, -1)]
+def wL : List Letter := List.replicate 4 (0, 1)
+def zL : List Letter := List.replicate 6 (0, 1)
+
+theorem colour_factor_one_lepton_boson {K : Type*} [CommRing K] (t : K)
+    (F : List StrandLabel → List Letter → K) [ColourSingletChannelRule t F] :
+    F [lepton, lepton, lepton] muonL = 1 ∧ F [boson, boson] wL = 1 ∧
+      F [lepton, lepton, lepton] tauL = 1 ∧ F [boson, boson] zL = 1 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    exact ColourSingletChannelRule.colourless_one (t := t) _ _ (by decide)
+
+end ColourBackup
 
 end QOU.MassTheory.AnnularLabelStrandCount

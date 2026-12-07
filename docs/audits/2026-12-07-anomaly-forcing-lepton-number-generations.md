@@ -82,3 +82,10 @@ Owner, verbatim (01:43Z): *"Fix issues and resolving anomalies"*, read as option
 ### Replaced generation row, verbatim (kept here: a row is not a file, so it cannot go to fsh-guts on its own)
 
 | Three-generation structure (why three copies of each fermion?) | **open**, with an adjacent proved divisibility lemma. The genus bound $g(T_{2,n}) = (n-1)/2 \leq 4$ admits odd windings $n \in \{3,5,7,9\}$, and the continuant divisibility $b_a \mid b_n \iff a \mid n$ singles out $9 = 3\cdot3$ as the unique harmonic ($b_9 = b_3\,(h^6+6h^4+9h^2+1)$), leaving $\{3,5,7\}$. **This does not derive the number three.** Within $\{3,5,7,9\}$ the divisibility criterion selects exactly the composite, and compositeness carries no generation content — any criterion removing one of four candidates leaves three. The framework's other filter gives a different count: $S_5$-equivariance admits only $\{3,5\}$, since $S_5$ has no element of order $7$ or $9$, and it classes the tau together with the $n = 9$ ghost as symmetry-broken ([symmetry-preserving leptons](#rem:symmetry-preserving-leptons), [$S_5$-equivariant torus knots](#prop:s5-equivariant-torus-knots)). Nothing but harmonicity separates the observed tau from the unobserved ghost. Also open (scope-(a)): the physical bridge "normal-form-independent winding $\Rightarrow$ generation" and the $\mathrm{net}\to$ mass map | [neutrino-sector section](#prose:sm-params-neutrino); [generation exclusion](../knots-particles-confinement/lepton-meson-torus-knot-dictionary.md) |
+
+### Backup D (colour-labelled mass), preregistered then run
+
+Negative for colour, as predicted: under N30 the colour factor is 1 on all four words
+(`colour_factor_one_lepton_boson`). The lepton/boson separation in `def:labelled-mass-trace`
+rests on the weak 2-cable label, so both N30 and N31 separate them through strand count.
+`computations/probes/lepton_boson_colour_label/`.
