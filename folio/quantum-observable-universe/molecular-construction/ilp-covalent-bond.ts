@@ -1,4 +1,4 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
 /**
  * The H2 covalent bond word under the one gamma-gamma rule.
@@ -7,8 +7,9 @@ import { proposition } from "../../schema/builders";
  * reading 3): the bond letter is V^3 when the constituents pass
  * reading 3 alone; the inverse trefoil is not a gamma-gamma word.
  */
-export default proposition({
-  label: "prop:ilp-covalent-bond",
+export default remark({
+  label: "rem:ilp-covalent-bond",
+  renamedFrom: ["prop:ilp-covalent-bond"],
   uses: ["def:molecular-braid", "def:atomic-braid"],
   lean: { ref: "qou:QOU.Molecular.inverse_trefoil_not_gammaGamma" },
   title: "The $H_2$ bond word among the powers of $V_s$ is $V_s^3$",
@@ -30,6 +31,15 @@ export default proposition({
     status: "experimental",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body:
+        "**Reclassified from prop: to rem: (owner card 2026-12-07, \"Draft all fixes as PRs\").** " +
+        "The result is a finite computation at the single calibrated point q = q0, which no proof may use as input. " +
+        "A proposition would need the statement for symbolic q on an interval, with a sign certificate for the reading-3 characters. " +
+        "The Lean ref is kept; it encodes only the odd-length side remark.",
+    },
     {
       kind: "status",
       date: "2026-11-15",

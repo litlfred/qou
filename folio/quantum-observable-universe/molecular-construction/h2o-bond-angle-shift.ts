@@ -11,6 +11,12 @@ export default proposition({
   tags: ["water", "H2O", "bond-angle", "quadratic", "harmonic", "lone-pair"],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-07",
+      body:
+        "Statement narrowed (owner card 2026-12-07, \"Draft all fixes as PRs\"): the measured angles $109.5^\\circ \\to 104.5^\\circ$ are dropped from the statement and $b > 0$ is stated as an assumption. The observed angle stays in `rem:h2o-bent-geometry`. The §7c note below describes the old statement.",
+    },
+    {
       kind: "note",
       date: "2026-08-08",
       body:
