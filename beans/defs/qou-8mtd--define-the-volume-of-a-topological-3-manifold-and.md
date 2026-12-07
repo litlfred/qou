@@ -229,3 +229,13 @@ Branch `claude/rtxm-hypvol-20261207`, draft PR https://github.com/litlfred/qou/p
 Still named (not proved): Poincaré polyhedron theorem for the 4₁ domain (and AE-disjointness of T₁,T₂, elementary), the 5₂ fundamental domain, Riley faithfulness, Mostow rigidity.
 
 * Update 18:40Z: T₁, T₂ disjointness is now PROVED (`figureEightT₁_disjoint_T₂`); the 4₁ named hypothesis `FigureEightFundamentalDomain` carries only `isFundamentalDomain`. Head a1c4e90b76d3f76c67c91c377b871c18e6d14978.
+
+## 2026-12-07 — hypvol2 lane (milestone qou-rtxm): explicit 4₁ / 5₂ triangulations; one shared named Poincaré theorem (draft PR #13126, issue #13125, stacked on #13013)
+
+Branch `claude/rtxm-hypvol2-20261207`, head e527b53f21b1c1b555d53b4612da5796c1508061. All 268 new theorems/instances `#print axioms` ⊆ `[propext, Classical.choice, Quot.sound]`; no `sorry`, no new axiom; 39 pins in `scripts/lean-axiom-guard.py`. KG check PASS.
+
+* `QOU/Core/IdealGluingCombinatorics.lean`, `QOU/Core/RileyIdealTriangulations.lean` (ring-first): 4₁ over ℤ[ω] (2 tets), 5₂ over ℤ[u], u³−u²+2u−1=0 (3 tets of shape 1−u, vertices in ℤ[u]); pairings as words in X^{±1}, Y^{±1}; face-to-face (`figFace`, `ftFace`), cusp potential (`figCusp`, `ftCusp`), edge periods 7,6,7,6,5,5 (5₂) / 6,6,6,6 (4₁) all decided.
+* `QOU/Transcendental/MassTheory/IdealPoincarePolyhedron.lean`: the ONE named class `IdealPoincarePolyhedron` (Poincaré, ideal tetrahedral form; Maskit 1971, Epstein–Petronio 1994, Ratcliffe §11.2), hypotheses `PlacedIdealGluing.Conditions`.
+* `QOU/Transcendental/MassTheory/KnotComplementPoincare.lean`: `D41_conditions`, `D52_conditions` fully proved (angle sums 2π incl. `fiveTwo_two_alpha_three_beta`, holonomy 1 in SL(2,ℂ), cusp, connectivity, consistency); `D41_pairGroup`, `D52_pairGroup` (pairings generate Riley's image); instances `figureEightFundamentalDomain_of_poincare`, `fiveTwoFundamentalDomain_of_poincare` (root u₀ = 1 − y₁). Round-1 classes kept.
+
+Still named: only `IdealPoincarePolyhedron` (needs the developing map / completeness → covering for H³; not in Mathlib or the corpus). Goal 3 (a special case proved) not reached. Narrative change proposed in the PR body only.
