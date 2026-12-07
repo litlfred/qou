@@ -8,7 +8,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "prop:degree-two-baryon-weight",
+    "def:degree-two-baryon-weight",
     "conj:shell-transition-knot",
   ],
   authorNotes: [

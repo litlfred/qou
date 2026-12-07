@@ -756,7 +756,6 @@ export default chapter({
         "phi-q-wkb-greens-function",
         "shared-denominator-cusp-holonomy",
         "degree-two-baryon-weight",
-        "degree-two-baryon-weight-proof",
         "degree-two-baryon-weight-comparison",
         "borromean-bloch-group-element",
         "poincare-lefschetz-borromean",
