@@ -68,3 +68,20 @@ with S = (P/q⁶)(q²+q⁻²)/3 bar-invariant (`polyP_palindromic`, `cell_eq_inv
 - So the two "E₀ links" (the class unit and the tower coordinate) are one handed choice: the unit is read in the backward step Δ₋. The wired column multiplies this by a further q⁻²·[2]²/4 (T3 above), so the cell's handed content would become q⁻²/(1+ℏ_q).
 
 **What this narrows.** The open E₀ question is now a single statement: why the unit of the β-decay channel is read in the backward step Δ₋ (the full-tower coordinate), with handed content exactly 1/(1+ℏ_q). The static reading of the wired column needs that handed content to be q⁻²/(1+ℏ_q), and no corpus step gives an extra q⁻². Not tested, and left for a preregistered next pass: whether any corpus object gives the unit a handed content other than 1/(1+ℏ_q).
+
+## E₀ links, pass 2: handedness of every corpus unit form (preregistered)
+
+Preregistration `computations/probes/neutron_unit_handedness/PREREGISTRATION.md`, pushed before the probe (branch `claude/neutron-unit-handedness-pass2-1796606…`, commit e4e3bbdc2e2, carried here as 160fecdccca). Probe and result: `computations/probes/neutron_unit_handedness/{probe.py,result.json}`. The decomposition audit's numeric grids (P2 step choices, P4 including 1/q²) are dead routes and were not re-scored.
+
+Bar ratio ρ_U = U(q)/U(1/q), up to sign. The canonical unit has ρ = q(q−2)/(2q−1). The wired column needs ρ·q⁻⁴.
+
+| test | prediction | result |
+|---|---|---|
+| T1: ρ of order-zero, tower-summed, class unit, canonical; the tower in Δ₋, Δ₊ and h; τ_e; framing q^(−2w), w = −2..2 | no unit form or step gives the needed ratio; only writhe w = +1 gives q⁻⁴ | **holds.** Ratios: order-zero −q⁻³, class unit −q⁻², tower in h 1 (bar-invariant), τ_e q⁶. **Only the framing shift w = +1 supplies q⁻⁴.** No unit form or step choice does. |
+| T2: given w = +1, the invariant remainder R = F_req·q₀² = 1.016378 against ([2]/2)^a([3]/3)^b, a, b ∈ {0..3} | dense family, hits at about the decoy rate | **5 hits within 1 %; decoy rate 3.25 per target.** Null, as predicted. The nearest is ([2]/2)³ at +0.0056 %. Then [3]/3 at −0.18 %, ([2]/2)([3]/3) at +0.37 %, and ([2]/2)² (= the wired column) at −0.54 %. |
+| T3: corpus writhe difference between the β channel and the electron class | report | `def:beta-decay-skein`: β⁻ inserts T₃,₅ = (σ₀σ₁)⁵ (10 positive crossings) = e⁻ (3) plus a positive residue of 7. β⁺ is the mirror with q ↔ q⁻¹, which **supports premise R** (reversal = bar). The stated writhe difference is 7 (or 10), **not 1**, so no corpus object gives the β unit exactly one extra unit of framing. |
+
+**What this says.**
+1. Of every corpus unit form and step choice, only a framing shift of writhe +1 can carry the handed part of the wired column. No corpus object states a writhe difference of 1 for the β channel. The one stated, T₃,₅ against e⁻, is 7.
+2. The near-exact value q⁻²·([2]/2)³ (F = [2]³/(8q²), +0.0056 % from F_req, about 56 ppm) is a **hit in a dense family at the decoy rate**. It is not selected. The chance of landing that close is about 2 % per family, and many families have been scanned on this lead, so the look-elsewhere effect is large. It also sits far below the resolution set by the ruled E₀ links (1 % to 7.5 %, section B). It is recorded so that a future derivation of a writhe-1 framing can be tested against it. It is not wired, and it is not a candidate row.
+3. The E₀ question is now reduced to one corpus-level statement: **is there a reason the β-decay unit is read with one more unit of framing than the electron class?** Without one, the handed part of the wired column has no static home in the corpus.
