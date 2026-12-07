@@ -2534,6 +2534,24 @@
         "reviewed_at": "2026-08-15T10:31:00.532Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "superlative density acceptable (0)"
+      },
+      {
+        "field_hash": {
+          "md": "ca6c3c9f611f",
+          "ts": "e74638408ad4",
+          "lean": "ea4f0f48f77f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:46:55.000Z",
+        "reviewed_sha": "e27d47ff97c59a371910ba6b42778a2d5fddce56",
+        "evidence": "Live statement no longer contains 'the last open number'; the theta paragraph says theta is not an open number."
       }
     ],
     "trap-nonspeakable": [
