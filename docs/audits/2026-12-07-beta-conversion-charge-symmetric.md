@@ -79,3 +79,7 @@ Strong parts per nuclide from PR #12901 (one-density + octahedra + TF base), thr
 T4 and T5 fail. The ground state is better only in A 17–56 (16.5 %).
 
 **The tension.** On absolute binding (PR #12901) the ground state gives 4.48 % mean and the S_A average 25.45 % (it loses about a quarter of the binding). On the per-conversion step it is the other way round: S_A 24.5 %, ground state 63.3 %. No single classical placement gets both the size of the strong part and its isospin slope. This is what an isospin-invariant operator would give: the size from its ground state, the slope from how that ground state moves with T. The Heisenberg lift (PR #12898) is that operator for the edge term. The next test is its face/tetra/hinge lift on the same base, scored on both absolute binding and the step.
+
+## Addendum 3: Coulomb-aware placement (PR #12901, commit 10a696b06)
+
+G4 (Coulomb-aware placement + ladder): median 63.4 %, mean step 16.22 MeV, against G2 63.3 % and 16.18 MeV. T6 fails. The local swap search barely moves the protons (²⁰⁸Pb E_C 821.96 vs 825.30 MeV), so the step does not move toward the S_A value (13.11 MeV). A global, proton-outward placement was not tried (PR #12901's domain).
