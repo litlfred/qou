@@ -839,6 +839,7 @@ import QOU.MassTheory.LinkingWeightWedderburn
 -- imported it, so it was invisible to blueprint/doc-gen import walks.
 import QOU.MassTheory.BondFactorClassicalFloor
 import QOU.MassTheory.TwoRowTwoColumnCollision
+import QOU.MassTheory.TwoTermTowerCounts
 import QOU.MassTheory.TraceConventionGate
 import QOU.MassTheory.NeutronProtonEMSign
 import QOU.MassTheory.PhotonClaspChargeForm
