@@ -1,9 +1,7 @@
-**Proof sketch.** The argument produces $\mathcal{F}$ as a Wick rotation of the categorical Laplace transform, which is a different construction from the Peter--Weyl one in the statement, and it does not verify the defining property $\mathcal{F}(f \ast_q g) = \mathcal{F}(f)\cdot\mathcal{F}(g)$; what is missing is a proof that the transform diagonalises the $q$-convolution on each irreducible component, together with an identification of the Laplace-based $\mathcal{F}$ with the Peter--Weyl one.
+**Proof.** The [categorical Fourier transform](#def:categorical-fourier) is the Laplace transform evaluated along the imaginary axis: pairing against $\exp_q(i\xi\cdot)$ in place of $\exp_q(-s\cdot)$ is the substitution $s = -i\xi$. The proof makes that substitution legitimate and then transports the convolution property across it.
 
-By [existence of the categorical Laplace transform](#prop:categorical-laplace-exists)
-under the substitution $s \mapsto -i\xi$, the grouplike
-$\exp_q(i\xi\cdot)$ exists for every categorical spectrum value
-$\xi \in \mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, A^\vee)$, and pairing
-against the Markov trace yields a well-defined :refterm[monoidal functor]{#monoidal-functor} defining the :refterm[categorical Fourier transform]{#categorical-fourier}.
-Equivalently, $\mathcal{F}[f](\xi) = \mathcal{L}[f](-i\xi)$ (Wick
-rotation) inherits existence directly from $\mathcal{L}$.
+*Construction by Wick rotation.* For a spectral value $\xi$, set $\mathcal{F}[f](\xi) := \mathcal{L}[f](-i\xi)$, where $\mathcal{L}$ is the [categorical Laplace transform](#prop:categorical-laplace-exists), whose value at each point is a well-defined element of $\mathrm{End}(\mathbf{1})$. This agrees with the defining formula $\mathrm{tr}_M\bigl(\exp_q(i\xi\cdot)\cdot f\bigr)$ because the two pair $f$ against the same grouplike element. The substitution needs a square root of $-1$ in the coefficients, which is why the statement places it over the [categorical-coordinate ring](#prop:categorical-coordinate-ring) $R[i, q^{\pm 1}]$: the ring $\mathbb{Z}[q, q^{-1}]$ has no element whose square is $-1$, so $\exp_q(i\xi\cdot)$ is not defined over it.
+
+*Monoidality is inherited.* Each value $\mathcal{F}[\,\cdot\,](\xi)$ is a value of $\mathcal{L}$ at one point. So if $\mathcal{L}$ sends $q$-convolution to the product at every point, as the [monoidality conjecture](#conj:categorical-laplace-monoidal) asserts, then so does $\mathcal{F}$, and $\mathcal{F}(f \ast_q g) = \mathcal{F}(f) \cdot \mathcal{F}(g)$ follows with no further work. This is how the Lean formalisation obtains the convolution property: it takes a Laplace transform with the multiplicative property as input and reads $\mathcal{F}$ off it. The clause is therefore exactly as conditional as the statement says.
+
+*What is not claimed.* The description of $\mathcal{F}$ through a Peter–Weyl decomposition, as a transform acting by a product on each irreducible component, is not part of this statement; it is the [Peter–Weyl conjecture](#conj:categorical-fourier-peter-weyl). $\square$

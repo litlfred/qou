@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "conj:alpha-k-derivation-procedure",
-    "prop:recursive-atom-knot-atlas",
+    "def:recursive-atom-knot-atlas",
   ],
   tags: [
     "mass-derivation",

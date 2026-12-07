@@ -1846,6 +1846,21 @@
         "severity": "major",
         "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists-proof.md (24 lines, kind=proof, title=\"Proof of existence of the Frobenius pairing\"). L20 opened 'So the correct reading is: the pairing is non-degenerate **because the Frobenius-Hopf data says so** ...' - narrating how the reader should interpret the preceding paragraph instead of stating the conclusion.",
         "notes": "FIX APPLIED: 'So the correct reading is: the pairing is non-degenerate **because the Frobenius-Hopf data says so**' -> 'The pairing is therefore non-degenerate **because the Frobenius-Hopf data says so**'"
+      },
+      {
+        "field_hash": {
+          "md": "46897225e649",
+          "ts": "1027bb71e4d4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:28:27.000Z",
+        "reviewed_sha": "fa3866476572e6ed743b8db2fde9259603e8097f",
+        "notes": "Reader-direction phrasing ('the correct reading', 'where the provenance matters', 'The pairing in question') removed and the em-dash replaced; the proof states existence by composition and non-degeneracy from the snake identities of axiom 2, with the induced map A -> A^vee shown invertible."
       }
     ],
     "trap-thesis-restatement": [
