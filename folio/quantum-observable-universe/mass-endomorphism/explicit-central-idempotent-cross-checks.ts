@@ -4,6 +4,7 @@ export default theorem({
   label: "thm:explicit-central-idempotent-cross-checks",
   title:
     "The Murphy–Lagrange elements $e_\\lambda$ are the central primitive idempotents of $H_n(q)$: sum to one, orthogonality, bar-invariance, conjugate pairing",
+  proofs: ["prf:explicit-central-idempotent-cross-checks"],
   lean: {
     ref: "qou:QOU.BraidKnot.ExplicitCentralIdempotentGeneral.explicit_central_idempotent_cross_checks",
     validation: "not_checked",

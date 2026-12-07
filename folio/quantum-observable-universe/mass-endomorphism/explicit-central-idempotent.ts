@@ -4,6 +4,7 @@ export default proposition({
   label: "prop:explicit-central-idempotent",
   title:
     "Explicit central primitive idempotents $e_\\lambda$ via Jucys–Murphy elements",
+  proofs: ["prf:explicit-central-idempotent"],
   lean: {
     ref: "qou:QOU.BraidKnot.ExplicitCentralIdempotentGeneral.centralIdem_idem",
     validation: "not_checked",
