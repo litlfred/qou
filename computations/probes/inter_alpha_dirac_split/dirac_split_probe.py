@@ -1,6 +1,7 @@
 """Handedness-split Dirac operator in the 2D (2,1) block of H_3(q). Preregistered candidates R1..R5. mpmath, proton q0."""
 import mpmath as mp
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
 q = mp.mpf("1.1099785827513808")  # proton pin prefix; full string lives in constants; used only as a scale here
 h = q - 1/q; n2 = q + 1/q
 s0 = mp.matrix([[q, 0], [0, -1/q]])
@@ -10,7 +11,8 @@ def braid_err(c2):
     v = mp.matrix([[c], [s]])
     s1 = -1/q * mp.eye(2) + n2 * (v * v.T)
     return s0*s1*s0 - s1*s0*s1, s1
-c2 = mp.findroot(lambda x: braid_err(x)[0][0, 1] if abs(braid_err(x)[0][0, 1]) > 0 else 0, mp.mpf("0.25"))
+# The braid relation fixes c^2 in closed form (sympy): c^2 = q^2/(q^2+1)^2 = 1/[2]_q^2.
+c2 = 1 / n2**2
 E, s1 = braid_err(c2)
 assert mp.norm(E) < mp.mpf(10)**-50, mp.norm(E)
 I = mp.eye(2)
