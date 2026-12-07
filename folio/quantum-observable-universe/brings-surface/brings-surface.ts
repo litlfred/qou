@@ -337,6 +337,7 @@ export default chapter({
         "klein-bring-icosahedral-bridge",
         "bring-kepler-small-stellated",
         "kirillov-ostrik-ade-bring",
+        "kirillov-ostrik-ade-bring-proof",
         "poincare-sphere-ohtsuki-slope-prior-art",
         "trivial-knot-photon-interpretation-table5-data",
         "knot-basis-color-content",
