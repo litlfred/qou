@@ -3,7 +3,6 @@ import QOU.BraidsAndKnots.RationalAssociator.TransportedDK4
 import QOU.BraidsAndKnots.RationalAssociator.BaseChangeAction
 import QOU.BraidsAndKnots.RationalAssociator.ExpHalfTrunc
 import MathlibExt.Ribbon
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
 /-!
@@ -84,17 +83,15 @@ theorem sum_range_mul_sum_range_of_vanish' {M : ℕ} (u v : ℕ → R)
 
 theorem ehc_mul_choose {n i : ℕ} (hi : i ≤ n) :
     ehc n * (n.choose i : ℚ) = ehc i * ehc (n - i) := by
-  have hf := Nat.choose_mul_factorial_mul_factorial hi
-  have h2 : (2 : ℚ) ^ n = 2 ^ i * 2 ^ (n - i) := by rw [← pow_add, Nat.add_sub_cancel' hi]
-  have hfq : (n.choose i : ℚ) * i.factorial * (n - i).factorial = n.factorial := by
-    exact_mod_cast hf
+  have hN : 2 ^ n * n.factorial =
+      (2 ^ i * i.factorial) * (2 ^ (n - i) * (n - i).factorial) * n.choose i := by
+    rw [← Nat.choose_mul_factorial_mul_factorial hi]
+    conv_lhs => rw [← Nat.add_sub_cancel' hi, pow_add, Nat.add_sub_cancel' hi]
+    ring
+  have hc : ((n.choose i : ℕ) : ℚ) ≠ 0 := by exact_mod_cast (Nat.choose_pos hi).ne'
   simp only [ehc]
-  push_cast
-  rw [h2, ← hfq]
-  have : (i.factorial : ℚ) ≠ 0 := by positivity
-  have : ((n - i).factorial : ℚ) ≠ 0 := by positivity
-  have : (n.choose i : ℚ) ≠ 0 := by exact_mod_cast (Nat.choose_pos hi).ne'
-  field_simp
+  rw [hN, Nat.cast_mul, Nat.cast_mul (2 ^ i * i.factorial), mul_inv, mul_assoc, inv_mul_cancel₀ hc,
+    mul_one, mul_inv]
 
 /-- **The exponential law** `E(x + y) = E(x) E(y)` for commuting `x, y` whose mixed products
 of total degree `≥ M` vanish. -/

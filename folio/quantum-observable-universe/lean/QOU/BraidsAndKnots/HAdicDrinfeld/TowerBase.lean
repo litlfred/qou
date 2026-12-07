@@ -74,10 +74,9 @@ theorem expHalf_two_mul {K : Type*} [CommRing K] [Algebra ℚ K] (N : ℕ) (y : 
   rw [Ring.inverse_eq_inv', mul_pow, show (2 : K) ^ i = algebraMap ℚ K (2 ^ i) by rw [map_pow, map_ofNat],
     ← Algebra.smul_def, smul_smul, ehc]
   congr 1
+  have h2 : (2 : ℚ) ^ i ≠ 0 := by positivity
   push_cast
-  have : (2 : ℚ) ^ i ≠ 0 := by positivity
-  have : (i.factorial : ℚ) ≠ 0 := by positivity
-  field_simp
+  rw [mul_inv, mul_comm ((2 : ℚ) ^ i)⁻¹, mul_assoc, inv_mul_cancel₀ h2, mul_one]
 
 /-- **`E_M(c) = 1 + t`, exactly**, for `M ≥ n + 1`. -/
 theorem expHalf_scale {M : ℕ} (hM : n + 1 ≤ M) : expHalf M (scale B n) = 1 + tL B n := by
