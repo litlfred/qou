@@ -35,7 +35,7 @@ the list cannot silently break the pointers.
 | Gell-Mann–Okubo has no discriminating power | **proved**: $4m_K^2 - 3m_\eta^2 - m_\pi^2 = 0$ identically for *any* first-order octet breaking | [meson mass splitting](#rem:meson-mass-splitting) |
 | :refterm[Meson]{#categorical-meson} mass splitting; the GMO **deviation** | **partially resolved** (sign), **open** (magnitude): rational quantum Casimir gives $(4M_K - 3M_\eta - M_\pi)/(M_\pi - M_\eta) = -((q-1)/(q+1))^2$ (**proved**, matching both meson $+$ and baryon $-$ signs at $q_0$), but accounts for only $1.21\%$ of the $6.43\%$ meson deviation; $\eta$--$\eta'$ mixing remains open | [meson mass splitting](#rem:meson-mass-splitting), item *The Gell-Mann--Okubo deviation* |
 | Spin–flavour–colour selection of the Young symmetriser | **reduced to two labelled inputs**: given Fermi statistics and a colour singlet, the spin $\otimes$ flavour factor is forced symmetric, and at $N_c = 3$ the colour singlet is unique up to scale (**proved**). **Open**: deriving either input from the braid structure; the Cauchy pairing of spin $3/2$ with the decuplet stays cited | item *Spin--flavour--colour selection rule* |
-| Truncation ("freeze-out") mechanism | **open**: heuristic, no derivation | item *Truncation mechanism* |
+| Truncation ("freeze-out") mechanism | **open**: heuristic, no derivation; the Müger-centre reading is excluded at generic $q$ and gives only $\mathrm{SU}(2)$ at $q \to 1$ | item *Truncation mechanism* |
 | Three generations | **superseded as the generation assignment** (owner ruling 2026-12-05, [named choice](#sec:introduction-named-choices) N5): the charged leptons are the even ladder $T(2,2g)$, $g = 1,2,3$, and the count of three is [proved on that ladder](#prop:three-generations-even-ladder) (*Conditional* on null-homologous components). The odd-winding filter $n \in \{3,5,7\}$ from an essential Seifert boundary (former N39, retired) is kept below as a record of the earlier route; it feeds nothing current | item *Three generations* |
 
 The chapter cannot do without **$N = 3$**: the meson octet, the baryon
@@ -300,6 +300,14 @@ Gell-Mann--Nishijima relation.
    Lie group rather than the full groupoid symmetry?  Root-of-unity
    truncation is a candidate (T4), but no derivation of the specific
    root of unity from QOU axioms exists.
+   The Müger-centre reading has been tested on the subcategory generated
+   by $V$ \cite{muger2000-galois}: the transparent objects are only the
+   unit at generic $q$ and at every root of unity up to level $24$ (where
+   the largest symmetric piece is $\langle V_0, V_k\rangle$, giving at most
+   $\mathbb{Z}/2$), and they are everything only at $q \to 1$, where the
+   reconstructed group is $\mathrm{SU}(2)$. So neither root-of-unity
+   truncation nor de-equivariantisation by the Müger centre produces a
+   larger Lie group from $V$ alone.
 
 6. **Three generations.**
    *Superseded as the generation assignment by the even lepton ladder

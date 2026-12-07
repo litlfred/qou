@@ -62,8 +62,14 @@ now has a bean under qou-sdx0.
    2026-11-29 ruling μ = σ₀⁴σ₁⁻¹ ↦ R⁴L, τ = σ₀⁶σ₁⁻¹ ↦ R⁶L). The missing R⁶L datum is in
    `LeptonBundleNahmTauR6L.lean`: symmetric integral 7×7 N, shapes in ℚ(s) with
    3s⁴ − 13s³ + 25s² − 22s + 8 = 0 (disc 2²·2917), all seven Nahm equations exact with
-   sign +1, class in B(F). Open: the root selector (Im > 0) is still the probe's numerical
-   identification.
+   sign +1, class in B(F). **Root selector now proved** (`LeptonBundleNahmTauSelector`, the
+   algebra over an ordered field, and its `Transcendental/` twin, one IVT step): the quartic
+   (Galois group S₄) splits over the sextic field of a = s + s̄,
+   27a⁶ − 351a⁵ + 1971a⁴ − 6097a³ + 10895a² − 10595a + 4346 = 0, a in the cut
+   [16245948/10⁷, 16245949/10⁷]; the complete structure is s = a/2 + i·√(b(a) − a²/4), and it
+   is the only root with Im s, Im t_A, Im t_B, Im t_C > 0 (`tau_complete_structure_unique`).
+   The μ/τ labels in `LeptonBundleNahm` already follow the ruling (owner's card, 2026-12-04),
+   and `BlochWignerPositive` covers the μ root (Im s > 0 gives Im of every shape > 0).
 5. **Exposition and compute** (qou-sdx5). 42 Lean files carry saddle docstrings that say
    "numerically", "≈", "measured" or "truncated" (88 lines), 8 paper files state a saddle
    with a decimal, and 82 compute scripts find saddles with a root finder (214 calls).

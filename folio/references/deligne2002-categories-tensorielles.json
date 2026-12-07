@@ -19,5 +19,8 @@
       ]
     ]
   },
-  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). Two copies read: the French original (Tensorielles.pdf, 26 pp) and an English translation (21 pp, with errata; the translation's header says the French original is on Deligne's IAS page). UNVERIFIED: page range, DOI. Super-analogue of the theorem that schemes are characterised by vanishing of large exterior powers; criterion for a tensor category to be Rep of a supergroup."
+  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). Two copies read: the French original (Tensorielles.pdf, 26 pp) and an English translation (21 pp, with errata; the translation's header says the French original is on Deligne's IAS page). Page range 227-248 and DOI verified 2026-12-07 against mathnet.ru mmj54 (issue #12647). Super-analogue of the theorem that schemes are characterised by vanishing of large exterior powers; criterion for a tensor category to be Rep of a supergroup.",
+  "page": "227-248",
+  "DOI": "10.17323/1609-4514-2002-2-2-227-248",
+  "URL": "https://www.mathnet.ru/eng/mmj54"
 }
