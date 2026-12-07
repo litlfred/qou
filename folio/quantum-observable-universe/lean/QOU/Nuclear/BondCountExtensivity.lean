@@ -28,6 +28,8 @@ generator `T_1`.
 5. `boundedCoordination_of_range`: bonds of range at most `N` (for example the precision radius `N_ε` of
    filtered locality, `QOU/MassTheory/MTower/FilteredLocality.lean`) number at most `N · A`, so bounded
    coordination holds with `z = 2N`.
+   `blocks_bond_count`: blocks of at most `k` strands, all-pairs inside each block, give `2|E| ≤ (k-1)A`
+   (deuteron pairs `z = 1`; α tetrahedra, the complete graph `K₄`, `z = 3`).
 6. `tree_weight`: for exactly `A - 1` bonds (any tree), `A · α(A) = 2` for every `A ≥ 2`. That is the
    `c/A` law of `ExtensivePairWeight` with `c = 2`. A general bond graph gives `z/(A-1)` up to
    surface terms, not exactly `c/A`. `BoundedPairWeight` is the statement that bonds satisfy.
@@ -166,6 +168,22 @@ radius `N_ε` of filtered locality), then `2|E(A)| ≤ 2N · A`. -/
 instance boundedCoordination_of_range (N : ℕ) :
     BoundedCoordination (fun A => (rangePairs N A).card) where
   bound := ⟨2 * N, fun A => by have := card_rangePairs_le N A; nlinarith⟩
+
+/-- **Blocks of bounded size.** If the strands are split into blocks of at most `k` strands and every pair
+inside a block is bonded (the full twist of each block), the bond count obeys `2|E| ≤ (k - 1) A`. So each
+nucleon has at most `k - 1` partners: a deuteron pair (`k = 2`) gives `z = 1`, and an α tetrahedron
+(`k = 4`, the complete graph `K₄`) gives `z = 3`. -/
+theorem blocks_bond_count {ι : Type*} (s : Finset ι) (b : ι → ℕ) (k : ℕ) (hk : ∀ i ∈ s, b i ≤ k) :
+    2 * ∑ i ∈ s, (b i).choose 2 ≤ (k - 1) * ∑ i ∈ s, b i := by
+  rw [Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_le_sum fun i hi => ?_
+  rw [mul_comm 2, Nat.choose_two_right, Nat.div_mul_cancel (Nat.even_mul_pred_self (b i)).two_dvd]
+  have := hk i hi
+  rw [mul_comm (k - 1)]
+  exact Nat.mul_le_mul_left _ (by omega)
+
+/-- The α tetrahedron is the complete graph on 4 strands: 6 bonds. A deuteron pair has 1. -/
+theorem tetrahedron_bonds : (4 : ℕ).choose 2 = 6 ∧ (2 : ℕ).choose 2 = 1 := by decide
 
 /-- A tree (exactly `A - 1` bonds) gives `A · α(A) = 2` for every `A ≥ 2`: the exact `c/A` law with
 `c = 2`. `ExtensivePairWeight` also asks for `A = 1`, where a lone nucleon has no bond, so it holds

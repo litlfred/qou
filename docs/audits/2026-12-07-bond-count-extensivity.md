@@ -41,6 +41,7 @@ locality supply it?
 | Under the cited Frobenius ratio, the bond sum averages on `S^λ` to `\|E\|[(q−q⁻¹)/2 + (q+q⁻¹)/2 · C(λ)/binom(A,2)]` | `bond_average`, class `FrobeniusTwoRowRatio` (cited) |
 | Bounded coordination `2\|E\| ≤ zA` gives `0 ≤ A·α(A) ≤ 2z` for the pair weight `α = 2\|E\|/(A(A−1))` | `bounded_of_coordination`, class `IsBondPairWeight` |
 | Bonds of range at most `N` number at most `N·A`, so `z = 2N` | `card_rangePairs_le`, `boundedCoordination_of_range` |
+| Blocks of at most `k` strands with all pairs inside each block give `2\|E\| ≤ (k−1)A`: deuteron pairs `z = 1`, α tetrahedra (`K₄`) `z = 3` | `blocks_bond_count`, `tetrahedron_bonds` |
 | A tree (`A − 1` bonds) gives `A·α(A) = 2` exactly, for every `A ≥ 2` | `tree_weight` |
 | `ExtensivePairWeight` implies the weaker `BoundedPairWeight` | `bounded_of_extensive` |
 | **No-go:** the all-pairs weight `α ≡ 1` (the full twist) is not `BoundedPairWeight` | `allPairs_not_bounded` |
@@ -96,3 +97,17 @@ first `A` sites of `build_fcc_shell_ordering`, with `g_bond(A) = 2|E(A)|/(12A) =
   0.571 against 0.70 at A = 28, and 0.768 against 0.84 at A = 200. A lost surface bond removes the whole pair, while
   the density factor only thins it, so the bond count gives the stronger reduction. Neither factor is compared with
   data here.
+
+## 6. Building blocks and confinement levels (owner questions, 2026-12-07 01:36Z and 01:38Z)
+
+- **Blocks.** All-pairs inside blocks of bounded size is extensive (`blocks_bond_count`). The confinement
+  filtration uses only Hecke blocks `λ ⊢ k` with `k ≤ k_max(K, q)` (`def:confinement-level`). If `k_max` stays bounded
+  as `A` grows, it supplies bounded coordination. That is not proved; it is gap G5.
+- **Gröbner–Shirshov.** The normal form is non-local, but the Markov trace is local
+  (`trace-locality-gs-non-locality`). `bond_average` uses only the trace. The confinement level is read off the
+  normal form, so the level itself is not local.
+- **Energy by level.** By definition, a lower level means a lower energy. With `E(λ, q) = |d_q(λ) − 1|/[k]_q!` (q-hook
+  dimension, symmetric q-integers, q = 11/10, exact fractions), the cheapest non-trivial block of `H_k` has energy
+  0.165 at k = 3, 0.042 at k = 4, 0.0051 at k = 6 and 1.4·10⁻⁶ at k = 10. It falls with `k`, so this energy does not
+  suppress large blocks, and the `A² → A` fall-off is the bond count, not an energy drop. This reading of `d_q`
+  may differ from the corpus convention.
