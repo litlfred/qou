@@ -1,72 +1,54 @@
-Throughout, $\mathrm{Li}_2^q(x) = \sum_{m \geq 1} x^m/(m\,[m]_q)$ is the
-symmetric $q$-dilogarithm of the
-[mass endomorphism tower](#conj:mass-endomorphism-tower), read as a
-formal power series in $x$.
+This proof is conditional on pentagon ascension, the hypothesis of the
+proposition, and it takes the mass formula of the
+[mass endomorphism tower](#conj:mass-endomorphism-tower) as the object
+being stratified. Its point is that every ingredient of that formula can
+be indexed by a set $S$ of crossings and built inside $H_n(R, q)$, so the
+grading by $|S|$ needs no 3-manifold. Throughout,
+$\mathrm{Li}_2^q(x) = \sum_{m \geq 1} x^m/(m\,[m]_q)$ is read as a formal
+power series in $x$.
 
-1. **Algebraic stratification exists.** Fix a braid word for $\beta$
-   and, for a set $S$ of its letters, let $\beta_S$ be the word obtained
-   by the oriented skein smoothing $L_\pm \mapsto L_0$ at the crossings
-   in $S$. In a braid diagram both strands at a crossing
-   $\sigma_i^{\pm 1}$ run downward, so the oriented smoothing replaces
-   the letter by two vertical strands, that is, deletes it. Hence
-   $\beta_S$ is again a word in the generators of the
-   :refterm[braid group]{#braid-group} $B_n$, and its image
-   $\rho(\beta_S)$ in $H_n(R, q)$ is the corresponding product of
-   Hecke generators and their inverses, an explicit element of
+1. **The strata are braid words.** Fix a braid word for $\beta$ and, for a
+   set $S$ of its letters, let $\beta_S$ be the result of the oriented
+   skein smoothing $L_\pm \mapsto L_0$ at the crossings in $S$. In a braid
+   diagram both strands at a crossing $\sigma_i^{\pm 1}$ run downward, so
+   the oriented smoothing replaces the letter by two vertical strands,
+   which deletes it. Hence $\beta_S$ is again a word in the generators of
+   the :refterm[braid group]{#braid-group} $B_n$, and $\rho(\beta_S)$ is an
+   explicit product of Hecke generators and their inverses in
    $H_n(R, q)$.
 
-2. **The mass formula sums over levels.** Per the
-   [mass endomorphism tower](#conj:mass-endomorphism-tower)
-   formula, the categorical mass equals
+2. **The mass formula is graded by $|S|$.** The formula of the mass
+   endomorphism tower is
    $\bigl\lvert\prod_i \hat V_i\bigr\rvert - \sum_i \mathrm{Li}_2^q(-|\hat V_i|) - z^2 \sum_{(i,j)} \mathrm{Li}_2^q(-|\hat V_i \hat V_j|)$.
-   The first term corresponds to $\beta_\emptyset$ (level 0); the
-   singleton sum to $\beta_{\{i\}}$ (level 1); the pair sum to
-   $\beta_{\{i,j\}}$ (level 2). Identification term-by-term. *Direct.*
+   Its terms are indexed by how many crossings they single out: the
+   leading term by none, the first sum by one crossing $i$, the second by
+   a pair $\{i, j\}$. By Step 1 each index set $S$ names a word
+   $\beta_S$, so the three groups of terms are the strata
+   $|S| = 0, 1, 2$ of the displayed sum.
 
-3. **No level $\geq 3$ contribution at fixed jet level $n$.** Per
-   pentagon ascension
-   ([jet-tower remark](#rem:mass-endomorphism-jet-tower) §"Pentagon
-   ascension"), any would-be order-3 contribution
-   $\mathrm{Li}_2^q(-|\hat V_i \hat V_j \hat V_k|)$ rewrites via a pentagon
-   identity as a product of order-$\leq 2$ factors at level $n$
-   plus a residual that ascends to level $(n+1)$ as a new singleton
-   or pair. Iteration covers all higher orders.
-   *This step is an argument, not a proof: it is the hypothesis of the
-   proposition, expressed algebraically as a regrouping in which the level-$\geq 3$ sum, minus
-   the lower-stratum corrections, lies in the next-jet-level submodule $J$. The power series
-   $\mathrm{Li}_2^q(-x)$ is non-zero for $x \neq 0$ small, so ascension cannot mean that the
-   level-$\geq 3$ summands are identically zero.*
+3. **Higher strata are absorbed.** The formula as written stops at
+   $|S| = 2$, while a full expansion over all $S$ would also produce
+   strata with $|S| \ge 3$. Pentagon ascension, the hypothesis, says
+   exactly that their sum equals a correction $\delta_S$ on the strata
+   with $|S| \le 2$ plus a residual in $J_{n+1}$. Reading each
+   low-order summand as corrected by $\delta_S$ and working modulo
+   $J_{n+1}$ therefore removes every term with $|S| \ge 3$, which gives
+   the displayed identity. Without the hypothesis this step fails: the
+   series $\mathrm{Li}_2^q(-x)$ is non-zero for small $x \neq 0$, so the
+   higher strata do not vanish on their own.
 
-4. **Each summand is in $\mathbb{Z}[q^{\pm 1/2}]$.** $\hat V_S$ is a
-   Laurent polynomial in $q^{1/2}$ with integer coefficients
-   ([algebraic quantum volume](#def:algebraic-quantum-volume)); each factor
-   $(1 - q^{-k}x)^{-1} = \sum_{j \geq 0} q^{-kj} x^j$ has coefficients in
-   $\mathbb{Z}[q^{-1}]$, so truncating the product at $k \leq K$ and the
-   $x$-expansion at degree $\leq D$, at the GB-filtration level
-   appropriate for the partition data, gives a polynomial in $x$ with
-   coefficients in $\mathbb{Z}[q^{-1}]$, whose value at an element of
-   $\mathbb{Z}[q^{\pm 1/2}]$ lies in $\mathbb{Z}[q^{\pm 1/2}]$. The
-   untruncated series does not: its coefficient of $x$ is
-   $\sum_{k \geq 1} q^{-k}$. **No convergence
-   condition on $|q|$ is required for the algebraic-side statement.**
+4. **What lies in the ground ring.** Each $\hat V_S$ is a Laurent
+   polynomial in $q^{1/2}$ with integer coefficients
+   ([algebraic quantum volume](#def:algebraic-quantum-volume)), so the
+   inputs of every stratum are ring elements. The argument above does not
+   show that the summands themselves are: the coefficients
+   $1/(m\,[m]_q)$ of $\mathrm{Li}_2^q$ are not in $\mathbb{Z}[q^{\pm 1/2}]$,
+   the series is infinite, and a Frobenius norm involves a square root.
+   The last sentence of the statement is therefore not established here.
+   No convergence condition on $|q|$ is used in Steps 1 to 3.
 
-## Relation to the JSJ archimedean bridge
-
-The conjecture
-[Φ$_q$-tower JSJ archimedean bridge](#rem:phi-q-tower-jsj-bridge)
-states that under $\tau_{\mathrm{arch}}$ each algebraic stratum $S$
-maps to a JSJ piece of $\widehat\beta$, with the algebraic value
-$\mathrm{Li}_2^q(-|\hat V_S|)$ τ-realising to $\rho_q \cdot \mathrm{Vol}_{\mathrm{hyp}}(S^3 \setminus K_S)$.
-That conjecture **interprets** the algebraic stratification on the
-3-manifold side. The algebraic stratification does not depend on it; it is
-conditional only on pentagon ascension (Step 3), which is not proved.
-
-In terms of the strict Archimedean wall:
-
-* The **statement** of the mass formula uses the algebraic
-  stratification (this proposition); 3-manifold language does not
-  appear.
-* The **interpretation** as a JSJ-piecewise sum is a τ-image
-  conjecture, on the right side of τ.
-* No **proof** anywhere in the algebraic engine invokes JSJ /
-  hyperbolic-volume / Mostow / Thurston as a derivation input. $\square$
+The [Φ$_q$-tower JSJ archimedean bridge](#rem:phi-q-tower-jsj-bridge)
+interprets each stratum $S$, under $\tau_{\mathrm{arch}}$, as a JSJ piece
+of $\widehat\beta$. Steps 1 to 3 do not use that interpretation, nor any
+hyperbolic volume or geometrisation input; they are conditional only on
+pentagon ascension. $\square$

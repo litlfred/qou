@@ -283,6 +283,23 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "Full review 2026-11-21. The proof does not establish its statement. (1) Step 3 (no level >= 3 term) rests on 'pentagon ascension' cited from rem:mass-endomorphism-jet-tower, a remark, not a proved block; no rewriting of Phi_q(|V_i V_j V_k|) into order <= 2 factors is exhibited, and 'iteration covers all higher orders' is asserted, not shown. (2) Step 2 says the three summands are identified with beta_empty, beta_{i}, beta_{i,j} 'term-by-term. Direct.' with no argument, and imports the formula from prop:mass-endomorphism-tower, which the statement's own banner says supersedes this scalar form (the block is marked Superseded). (3) Step 4 claims each summand lies in Z[q^{+-1/2}], but the statement uses the Frobenius norm, which involves a square root of a sum of squares and is not in that Laurent ring in general; and Phi_q is an infinite product that 'reduces to a polynomial when truncated at the GB-filtration level appropriate for the partition data', a truncation chosen, not derived, so the summand is not a well-defined ring element. (4) The statement's final claim, that the stratification identifies exactly with the J^{|S|}/J^{|S|+1} grading of the GS confinement filtration, is not addressed by any step. Step 1 is fine but trivial. No empirical data used and no ruling conflicts. Recommend demoting to remark or conjecture, consistent with its Superseded banner."
+      },
+      {
+        "field_hash": {
+          "md": "e0b6c085f522",
+          "ts": "81cfb102eff0"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:19:37.000Z",
+        "reviewed_sha": "53ea0db8a666b331350f5ceb18e0d60e32c5525b",
+        "evidence": "Rewritten: states up front it is conditional on pentagon ascension (now the statement's hypothesis) and takes the conjectured mass-endomorphism-tower formula as the object; Step 2 explains the |S| indexing via Step 1's smoothed words; Step 3 uses the hypothesis explicitly. Remaining gaps, not fixable in the proof: (a) the statement's last sentence (Frobenius norm evaluates in Z[q^{±1/2}]) is false as stated: Li_2^q has coefficients 1/(m[m]_q) not in the ring, the series is infinite and ‖·‖_F needs a square root; Step 4 now says so. (b) The identification of the |S|-grading with the GS J^{|S|}/J^{|S|+1} grading is listed as unproved in the statement. Needs a statement change (drop or weaken the ground-ring sentence; demote to conditional remark)."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1158,7 +1175,7 @@
           "in_degree": 0,
           "cone_size": 5,
           "depth": 5,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1665,6 +1682,23 @@
         "severity": "minor",
         "evidence": "'No proof ANYWHERE in the algebraic engine invokes JSJ / hyperbolic-volume / Mostow / Thurston as a derivation input.' — a universal claim over the entire engine, asserted in a proof block with nothing cited. It is the kind of claim a sweep can check; as written the reader has to take it.",
         "notes": "Proposed: cite the audit or checker that establishes it, or narrow to 'No proof in this chapter's algebraic engine ...'. Not applied inline: narrowing the scope changes the claim."
+      },
+      {
+        "field_hash": {
+          "md": "e0b6c085f522",
+          "ts": "81cfb102eff0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:19:37.000Z",
+        "reviewed_sha": "53ea0db8a666b331350f5ceb18e0d60e32c5525b",
+        "evidence": "The unsupported universal 'No proof anywhere in the algebraic engine invokes JSJ...' is replaced by a claim about this proof's own steps only."
       }
     ],
     "trap-nonspeakable": [
