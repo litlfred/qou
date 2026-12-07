@@ -1013,6 +1013,28 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             + (", ".join(f"`{c['lean_ref'].removeprefix('qou:')}`" for c in _cj) or "—") + " | "
             + (_r.get("conjecture_missing") or "—") + " |"
         )
+    # Mass and binding conditionals (owner, 2026-12-07): every mass and binding row with its status,
+    # the conjectures of 2b and the inventory items it also rests on; then the items themselves.
+    _inv = loaded["computations/scorecard-epistemic-status.witness.json"]["data"].get("mass_binding_inventory", {})
+    _inv_items = _inv.get("items", {})
+    _inv_used: dict[str, list[str]] = {}
+    mb_row_rows: list[str] = []
+    for _rid in _inv.get("rows", []):
+        _r = es_rows[_rid]
+        _cj = _r.get("conjectures", [])
+        _ids = _r.get("rests_on", [])
+        for _i in _ids:
+            _inv_used.setdefault(_i, []).append(_rid)
+        mb_row_rows.append(
+            f"| `{_rid}` | {_r['status']} | "
+            + (", ".join(f"`{c['label']}`" for c in _cj) or "—") + " | "
+            + ("; ".join(f"{_i} {_inv_items[_i]['item'].split(':')[0]}" for _i in _ids) or "—") + " |"
+        )
+    mb_item_rows: list[str] = [
+        f"| {_i} | {_it['item']} | {_it['where']} | {_it['status']} | "
+        + (", ".join(f"`{x}`" for x in _inv_used.get(_i, [])) or "none scored") + " |"
+        for _i, _it in _inv_items.items()
+    ]
     # Row dependency ledger: every row that depends on another or is depended on. The paper copy
     # defines each row's plain name as a glossary term (slug row-<id>) so the dashboard's
     # "depends on rows" cells link to it; ACCURACY.md prints the same table with plain names.
@@ -2508,7 +2530,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(_mean(all_m_rels) * HUNDRED, 3)}%` | `{_fmt_fixed(_median(all_m_rels) * HUNDRED, 3)}%` | "
             f"`{_fmt_ppq(_median(all_m_rels))}` | `{nuc_m_1s} / {len(nuclide_records)}` | `{nuc_m_3s} / {len(nuclide_records)}` | "
             f"**`~{_fmt_fixed((1 - _mean(all_m_rels)) * HUNDRED, 2)}%` rest-mass accuracy** (binding error dominates since the corpus-Coulomb switch, 2026-12-04; `{_fmt_fixed(_mn_sc_rel * 1000000, 0, signed=True)} ppm` scored constituent $m_n$) | "
-            f"**Not at `1 ppQ`** (`~{_fmt_ppq(_median(all_m_rels))} ppQ`) | {_status('nuclear_rest_mass_3d')} (no fitted parameter, conditional on 3-strand port cap & linear spectral measure) |"
+            f"**Not at `1 ppQ`** (`~{_fmt_ppq(_median(all_m_rels))} ppQ`) | {_status('nuclear_rest_mass_3d')} (no fitted parameter, conditional on 3-strand port cap, linear spectral measure & strong charge symmetry for Z > N) |"
         ),
         (
             f"| **2. Binding Energy** ($A \\ge 2$, 3D $q$-Tetrahedral) | Production 3D FCC $q$-tetrahedral + TV hinge simplicial network (Table 3.2b–c) | "
@@ -2517,7 +2539,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**`{_fmt_fixed(_median(all_b_rels) * HUNDRED, 2)}%`** (mass table `B_pred_MeV`; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['median_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` 3D $\\beta$-gap, Table 3.2c) | `{_fmt_ppq(_median(all_b_rels))}` | "
             f"`{nuc_b_1s} / {len(nuclide_records)}` | `{nuc_b_3s} / {len(nuclide_records)}` | "
             f"**`{nuc_b_w10}/{len(nuclide_records)}` (`{_fmt_fixed(mpf(nuc_b_w10) / len(nuclide_records) * HUNDRED, 1)}%`) $\\le 10\\%$** ({_bsigned_examples}); $A \\le 4$ variants in Table 3.2a | "
-            f"**Not at `1 ppQ`** | {_status('tetrahedral_3d_simplicial')} (no fitted parameter, conditional on 3-strand port cap & linear spectral measure); shell closures open |"
+            f"**Not at `1 ppQ`** | {_status('tetrahedral_3d_simplicial')} (no fitted parameter, conditional on 3-strand port cap, linear spectral measure & strong charge symmetry for Z > N); shell closures open |"
         ),
         (
             f"| **3. Charge, $\\alpha_{{\\mathrm{{EM}}}}$, $R_\\infty$ & Geometry** | $Q$, $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Form B/C & Seifert), $R_\\infty h c$, Coulomb (`8`), VSEPR (`7`) | `22` | "
@@ -2696,6 +2718,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "BETA_BAND_ROWS": "\n".join(beta_band_rows),
         "CONDITIONAL_LEDGER_ROWS": "\n".join(cond_ledger_rows),
         "ROW_DEPENDENCY_ROWS": dep_ledger_md,
+        "MASS_BINDING_ROW_ROWS": "\n".join(mb_row_rows),
+        "MASS_BINDING_ITEM_ROWS": "\n".join(mb_item_rows),
+        "MASS_BINDING_SOURCE": _inv.get("source", ""),
         "N_CONDITIONAL": str(sum(1 for r in es_rows.values() if r["status"] == "Conditional")),
         "N_CONDITIONAL_UNSTATED": str(sum(1 for r in es_rows.values()
                                           if r["status"] == "Conditional" and not r.get("conjectures"))),

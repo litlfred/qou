@@ -857,8 +857,15 @@ class TetrahedralSimplicialEvaluator:
         s = mp.mpf(1) / 2 if bond_share is None else mp.mpf(bond_share)
         comp = self.complex_for_a(a_val)
         pp, npf = comp["p_pref"], comp["n_pref"]
+        # Mirror rule (owner rulings 2026-12-05 and 2026-12-07; Conditional on StrongChargeSymmetric,
+        # QOU/Nuclear/MirrorPlacementSymmetry.lean): the strong part is evaluated with min(Z, N)
+        # protons on the p_pref sites. Every strong count below depends only on like/unlike
+        # structure, so a nuclide and its mirror get the same strong part. First wired in PR 11776
+        # (5739ae4766), lost in 284522f70e; restored here, full-table score in
+        # computations/probes/odd_odd_nz_wire.
+        z_lab = min(z_val, n_val)
         is_p = [False] * a_val
-        for idx in (pp[:z_val] if z_val <= len(pp) else pp + npf[: z_val - len(pp)]):
+        for idx in (pp[:z_lab] if z_lab <= len(pp) else pp + npf[: z_lab - len(pp)]):
             is_p[idx] = True
         b_like = self.b_pair_mev * self.w_like_ratio
         w_face = self.b_pair_mev * self.rho_q1
