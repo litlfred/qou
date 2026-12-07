@@ -2,7 +2,7 @@ import { corollary } from "../../schema/builders";
 
 export default corollary({
   label: "cor:non-self-intersection",
-  lean: { ref: "qou:QOU.BraidsAndKnots.non_self_intersection",
+  lean: { ref: "qou:QOU.Transcendental.BraidsAndKnots.NonSelfIntersection.non_self_intersection_of_kernel",
     validation: "not_checked",
   },
   title: "Obstruction to self-intersection",
