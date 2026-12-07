@@ -7,16 +7,19 @@ import Mathlib.Data.Nat.Basic
 /-!
 # QOU.MassTheory.genus_filtration_ideal
 
-Genus-filtration ideal: the genus g = 4 is DERIVED from Hecke
-completeness (not assumed), and the Chebyshev degree of the
+Genus-filtration ideal: at g = 4 the embeddable torus knots first
+number at least the 5 Hecke irreps (a count, not a spanning
+statement: the evaluation matrix has rank at most 4, see
+`rem:torus-evaluation-block-rank`), so g = 4 is taken as given; the Chebyshev degree of the
 Hecke coefficient a_p equals the Seifert genus (p-1)/2.  For
 p ≥ 11 the leading term generates the obstruction ideal I_4 = (u^5).
 
 ## The derivation chain (non-circular):
 1. SU_q(2) braiding → H_2(q) ⊕ H_3(q) (5 irreps)
-2. Completeness: evaluation matrix must have rank 5
-3. Genus scan: g = 3 gives ≤ 4 knots (insufficient), g = 4 gives 6 (sufficient)
-4. Therefore g = 4 is the minimal complete genus
+2. Count: the knots must number at least 5 (the evaluation matrix
+   itself has rank at most 4 at every genus, so it never spans)
+3. Genus scan: g = 3 gives 4 knots (fewer than 5), g = 4 gives 6
+4. Therefore g = 4 is the least genus passing the count
 5. Chebyshev: deg_u a_p = (p-1)/2 = Seifert genus
 6. At g = 4: a_9 saturates (deg 4), a_11 overflows (deg 5)
 7. Ideal I_4 = (u^5) kills T_{2,p} for all p ≥ 11
@@ -74,8 +77,9 @@ theorem genus3_insufficient :
     ¬ torusEmbeddable 3 5 3 := by
   unfold torusEmbeddable; omega
 
-/-- At genus 4, we have 6 embeddable torus knots —
-    sufficient to span 5 irreps (rank 5 verified numerically). -/
+/-- At genus 4, we have 6 embeddable torus knots, at least the
+    5 irreps in number; their evaluation matrix has rank at most 4,
+    so they do not span (`rem:torus-evaluation-block-rank`). -/
 -- Ref: [leitner2026] §6/genus-filtration-ideal
 theorem genus4_complete :
     torusEmbeddable 2 3 4 ∧

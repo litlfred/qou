@@ -14,8 +14,7 @@
   "kind": "lemma",
   "title": "Inner-product-preserving $2 \\times 2$ matrices lie in $\\mathrm{U}(2)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution",
-    "papers/quantum-observable-universe/blocks/prop-positive-definite-dagger"
+    "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-su2-emergence-dagger-unitarity"

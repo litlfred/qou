@@ -1,6 +1,7 @@
-The Haar state $h = \int_{A}$ is faithful: for any non-zero $a \in A$
-there exists $b \in A$ with $h(ab) \neq 0$.  This is the content of
-Woronowicz's reconstruction theorem \cite{woronowicz1987}.
-Faithfulness is equivalent to non-degeneracy of
-$(a, b) \mapsto h(ab)$, which yields the isomorphism $A \xrightarrow{\sim}
-A^{\vee}$ required by axiom~(1).  $\square$
+**Proof.** Axiom (2) of a [quantum observable universe](#def:quantum-observable-universe) asks for two things: the pairing $(a, b) \mapsto h(ab)$ on $A = \mathcal{O}_q(\mathrm{SU}(2))$ has trivial left radical, and it restricts to a perfect pairing on each finite-rank truncation. The first comes from faithfulness of the Haar state, the second from the way the Haar state treats the Peter–Weyl blocks.
+
+*Trivial left radical.* Woronowicz's theorem \cite{woronowicz1987} gives a Haar state $h = \int_A$ on $\mathcal{O}_q(\mathrm{SU}(2))$ that is faithful: $h(x^* x) > 0$ for every non-zero $x$. If $a \neq 0$, take $b = a^*$; then $h(ab) = h(a a^*) = h\bigl((a^*)^* a^*\bigr) > 0$. So no non-zero $a$ pairs to zero with everything, which is the statement that the left radical is trivial.
+
+*Finite truncations.* Faithfulness alone does not give $A \cong A^{\vee}$: $A$ has infinite rank, and the map $A \to A^{\vee}$ it defines is injective but not onto. This is why the axiom is stated on truncations. By the Peter–Weyl decomposition \cite{woronowicz1988}, $A$ is the direct sum of blocks spanned by the matrix coefficients of the irreducible representations $V_j$, and the truncation $A_{\leq J}$ is the sum of the blocks with $j \leq J$. Invariance of the Haar state makes $h(ab)$ vanish when $a$ and $b$ lie in blocks whose representations are not dual to each other, and every $V_j$ of $\mathrm{SU}(2)$ is self-dual. So the pairing does not mix $A_{\leq J}$ with the blocks above $J$, and the trivial left radical on $A$ gives a trivial left radical on $A_{\leq J}$. A pairing with trivial left radical on a finite-dimensional space is perfect, so $A_{\leq J} \to A_{\leq J}^{\vee}$ is an isomorphism for every $J$.
+
+The Lean declaration cited for this lemma extracts the Frobenius–Hopf data from a given quantum observable universe; it does not formalise the Haar state of $\mathcal{O}_q(\mathrm{SU}(2))$. $\square$
