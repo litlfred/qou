@@ -10,9 +10,6 @@ export default remark({
     "prop:phase-boundary-variety",
     "prop:confinement-local-constancy",
   ],
-  authorNotes: [
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): in the tower formula [mass-endomorphism-tower](#conj:mass-endomorphism-tower)" },
-  ],
   tags: [
     "computational-shortcut",
     "local-constancy",

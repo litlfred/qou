@@ -152,7 +152,11 @@ The following theorems are PROVED from the class instance above
 LP solution encoded in the class implies the structural claims of
 `rem:he4-channel-active-set`. -/
 
-/-- Strong duality at the witnessed values: primal_obj = dual_obj. -/
+/-- Strong duality at the witnessed values: primal_obj = dual_obj.
+
+    Not derived here: this returns the class field
+    `HasHe4ChannelActiveSet.strong_duality` as it is, so the content is
+    carried by that hypothesis. A derivation is pending (§3b placeholder). -/
 theorem he4_strong_duality_value
     [h : HasHe4ChannelActiveSet] :
     h.tDD * h.xDD + h.tTp * h.xTp + h.tHe3n * h.xHe3n =

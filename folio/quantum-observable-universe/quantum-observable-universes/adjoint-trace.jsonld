@@ -14,7 +14,10 @@
   "kind": "remark",
   "title": "Adjoint trace and the categorical inner product",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution"
+    "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution",
+    "papers/quantum-observable-universe/blocks/prop-spin-labels",
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-bratteli-recursion"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
   "tags": [
@@ -23,6 +26,7 @@
     "inner-product",
     "frobenius"
   ],
+  "leanRef": "qou:QOU.Information.AdjointTraceSpinOne.trM_split",
   "text": "adjoint-trace.md",
   "provenance": "authored"
 }

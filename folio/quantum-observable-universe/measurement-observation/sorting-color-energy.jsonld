@@ -26,7 +26,7 @@
     "antisymmetric",
     "observation"
   ],
-  "leanRef": "qou:BraidKnotOctonion.sorting_color_energy",
+  "leanRef": "qou:QOU.BraidKnot.sorting_color_energy_of_heckeRelation",
   "text": "sorting-color-energy.md",
   "provenance": "authored"
 }

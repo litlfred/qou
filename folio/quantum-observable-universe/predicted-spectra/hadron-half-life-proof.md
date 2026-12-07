@@ -51,8 +51,9 @@ We take the factors of the rate one at a time.
      | $(\mathrm{L}, \mathrm{Q}, \mathrm{L})$ | the negative of $(\mathrm{Q}, \mathrm{L}, \mathrm{Q})$ |
 
      Each entry has the factor $q^2 - 1$, so the correction vanishes in the classical limit. The relative sensitivity of the rate to $c_{\mathrm{em}}$ at $c_{\mathrm{em}} = 0$ is $2t_2/t_1$.
+     Their numerical values are compared in the [half-life comparison](#rem:hadron-half-life-comparison).
 
-   The rate therefore depends on three inputs that are not derived here: the coefficient $c_{\mathrm{em}}$, the charges on the three vertex strands, and the projection that defines $E$ once lepton strands are present. No value of any of them is chosen. When the three strands carry one charge type, $\mathcal{W}_2 = t_1$ is a rational function of $q$ alone.
+   The rate therefore depends on three inputs: the coefficient $c_{\mathrm{em}}$, the charges on the three vertex strands, and the projection that defines $E$ once lepton strands are present. No value of any of them is chosen. When the three strands carry one charge type, $\mathcal{W}_2 = t_1$ is a rational function of $q$ alone.
 2. **$q$-integer modulation** $[2]_q = q + q^{-1}$. This is the categorical dimension of the $\mathrm{SU}_q(2)$ fundamental representation, a function of $q$ alone. At $q = 1$ it is the classical factor $2$.
 3. **$q$-deformed matrix element** $|\mathcal{M}_q|^2$. This is the Markov trace ratio between parent and daughter Gröbner--Shirshov normal forms ([trace ratio observable](#prop:trace-ratio-observable)):
 
