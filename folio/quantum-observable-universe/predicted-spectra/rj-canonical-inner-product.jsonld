@@ -28,7 +28,7 @@
     "markov-trace",
     "uniqueness"
   ],
-  "leanRef": "qou:QOU.MassTheory.rj_canonical_inner_product",
+  "leanRef": "qou:QOU.Archimedean.rj_canonical_inner_product",
   "text": "rj-canonical-inner-product.md",
   "provenance": "authored"
 }

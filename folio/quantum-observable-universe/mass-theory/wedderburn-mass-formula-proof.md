@@ -135,7 +135,7 @@ vanishing of the chirality contribution in the commutative limit
 $h_{\mathrm{A}} \to 0$ as $q \to 1$, so $h_{\mathrm{A}}^2 \Phi_3 \to 0$ and the classical
 mass formula retains no chirality term. All three weights are
 functions of $q$ alone and the scale is fixed by $m_e$, so no
-parameter is fitted. the factor $2$ and the exponent of
+parameter is fitted. The factor $2$ and the exponent of
 $h_{\mathrm{A}}$ are the choices (W), consistent with these constraints
 but not consequences of them.
 
