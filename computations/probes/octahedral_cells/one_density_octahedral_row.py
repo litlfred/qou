@@ -30,19 +30,20 @@ def main():
         if a >= 2 and not e.get("binding_energy_per_A_estimated") and e.get("binding_energy_per_A_keV") is not None and (a, z) in rows:
             b_ame[(a, z)] = mp.mpf(str(e["binding_energy_total_keV"])) / 1000
     keys = sorted(b_ame)
-    B5, B5o = {}, {}
+    B5, B5o, B5t = {}, {}, {}
     for i, (A, Z) in enumerate(sorted(keys, key=lambda k: -k[0])):
         bp, ec, bs = rows[(A, Z)]
         b_strong = bp - bs + ec
         ecv = OD.coulomb_site_sum(Z, A); set_compute_dps(OD.WORK_DPS)
         oct_ = O.oct_term(Z, A - Z, "OV-any"); set_compute_dps(OD.WORK_DPS)
-        for tab, extra in ((B5, mp.mpf(0)), (B5o, oct_)):
+        tf_shift = P.strong(Z, A - Z, "TF") - P.strong(Z, A - Z, "S0"); set_compute_dps(OD.WORK_DPS)  # PREREGISTRATION-row-tf.md
+        for tab, extra in ((B5, mp.mpf(0)), (B5o, oct_), (B5t, oct_ + tf_shift)):
             pre = b_strong + extra - ecv
             tab[(A, Z)] = pre + shell.delta_b(Z, A - Z, pre)
         if i % 400 == 0: print("progress", i, len(keys), flush=True)
-    out = {"id": "one-density-octahedral-row", "prereg": "PREREGISTRATION-row.md", "sets": {"binding": len(keys)},
+    out = {"id": "one-density-octahedral-row", "prereg": ["PREREGISTRATION-row.md", "PREREGISTRATION-row-tf.md"], "sets": {"binding": len(keys)},
            "w_oct_MeV": mp.nstr(O.W_OCT["OV-any"], 12), "variants": {}}
-    for name, tab in (("V5_one_density", B5), ("V5_plus_octahedra", B5o)):
+    for name, tab in (("V5_one_density", B5), ("V5_plus_octahedra", B5o), ("V5_TF_edges_plus_octahedra", B5t)):
         errs = [abs(tab[k] - b_ame[k]) / b_ame[k] for k in keys]
         out["variants"][name] = {
             "mean_abs_pct": mp.nstr(mean(errs) * 100, 6), "median_abs_pct": mp.nstr(median(errs) * 100, 6),
@@ -54,8 +55,10 @@ def main():
     wb.add_assertion("v5_reproduced", computed=mp.nstr(mp.mpf(out["variants"]["V5_one_density"]["mean_abs_pct"]), 4), expected="16.16",
                      source="one-density-three-radii.witness.json V5 production-row mean (16.16 %)")
     print(wb.save({"q0Anchor": "proton", "q0AnchorReason": "evaluator proton pin", "weight_family": "markov_y_lambda_convention_D",
-                   "description": "CONDITIONAL ROW: one-density (V5) binding + octahedral cell term b rho^4 on every complete octahedron; "
-                                  "conditional on OctahedralCellTerm (no instance) and OneDensity; production unchanged.",
+                   "description": "CONDITIONAL ROWS: one-density (V5) binding + octahedral cell term b rho^4 on every complete octahedron, "
+                                  "with production edges (V5_plus_octahedra) and with TF edges (V5_TF_edges_plus_octahedra, "
+                                  "PREREGISTRATION-row-tf.md); conditional on OctahedralCellTerm, EdgeShareLogAffineInClosure (TF row) "
+                                  "and OneDensity, no instance; production unchanged.",
                    **out}))
 if __name__ == "__main__":
     main()
