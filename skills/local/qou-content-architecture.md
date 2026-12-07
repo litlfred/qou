@@ -10,6 +10,43 @@ output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.sc
 
 > Moved verbatim from qou `AGENTS.md` (issue #10342, 2026-11-29). Relative links are rebased to this file location.
 
+### 3. Every result block is exactly one of three things (owner, 2026-12-07) — STRICT
+
+A result block (`thm:`, `prop:`, `lem:`, `cor:`, and any block that asserts a
+result) is exactly one of:
+
+1. **Proved:** a narrative statement, a narrative proof, and a Lean proof that
+   is consistent with both and not vacuous (no `sorry`, no self-assumption, no
+   `True`, no hypothesis that restates the claim). The narrative proof explains
+   (`req-narrative-proof-exposition`; skill
+   [`proof-narrative-lean-equivalence`](proof-narrative-lean-equivalence.md)).
+2. **Conjecture:** stated as a `conj:` block, with tracking beans (the owner's
+   "stories") for the work that would prove or refute it.
+3. **Cited:** a citation to an external paper that proves it (a `sorry` in its
+   Lean sibling carries that citation, `qou-lean-rules` §1).
+
+A block that claims a result and is none of the three is a defect. It is not a
+hard pre-merge gate, because some results are not proved yet; the fix is to
+prove it, restate it as a conjecture with beans, or cite the external proof.
+Owner, verbatim (18:08–18:09Z): *"we need to start putting in a commit check
+that a results schema has all of the narrative statement, the narrative proof
+and a lean proof and that they are consistent"*; *"It can't be an explicit gate
+because we might not have approved, but in that case, there should be proper
+stories and it should be stated as a conjecture or there should be a citation to
+an external paper"*; *"This is for offering, review/post publication QA"*.
+
+The rule applies at all three stages:
+
+| Stage | Where | Skill |
+|---|---|---|
+| Authoring | writing or changing a block and its Lean | [`md-authoring`](md-authoring.md), [`formalizer`](formalizer.md) |
+| Review | PR review of a changed block | [`content-block-review`](content-block-review.md), [`proof-narrative-lean-equivalence`](proof-narrative-lean-equivalence.md) |
+| Post-publication QA | the QA run on `main` after merge | [`proof-integration-watcher`](proof-integration-watcher.md), [`qou-qa-gates`](qou-qa-gates.md) |
+
+The commit-time check for this rule is being built in the thread "Add a commit
+check for complete results"; until it lands, apply the rule by hand at each
+stage.
+
 ### 4. Formalization status is derived, not stored
 
 Formalization status (`not_started`, `stated`, `has_sorry`, `proved`,
@@ -53,6 +90,19 @@ closing is always a human action.
 
 ### 4d. Author notes vs. scholarly prose — `authorNotes` field (STRICT)
 
+> **The paper keeps no history of its own construction (owner, 2026-12-07).**
+> Verbatim (15:40:42Z): *"We don't need things in the paper that were historical
+> only relative to the construction of the paper itself. Those are more like
+> audit logs. It's only historical if it's referencing external as prior art or
+> something like that"*. A superseded reading, an "old wording" or
+> "earlier drafts said" note, or a `refined-framing` note that records how a
+> statement changed is **not** kept in the block or its `authorNotes`: retire the
+> old text to fsh-guts ([`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md)) and
+> let the git history and the audit doc carry it. A historical remark stays only
+> when it cites external prior art. `authorNotes` remain for the block's
+> current status and caveats. Older rulings that say "old wording kept in an
+> author note" now mean "old wording retired to fsh-guts".
+
 > **Implementation tracking note.** The `authorNotes` schema field,
 > the `WITH_AUTHOR_NOTES=1` render flag, and the `one-voice-audit`
 > Category H "Banner-in-prose" rule described below are introduced
@@ -63,8 +113,8 @@ closing is always a human action.
 > before authoring against this convention. Once both PRs are on
 > main, this note can be removed in a follow-up.
 
-Author-tracking notes (status, caveats, refined-framing comments,
-deprecation pointers) belong in the **`authorNotes`** metadata field
+Author-tracking notes (status, caveats,
+deprecation pointers; not construction history, see the box above) belong in the **`authorNotes`** metadata field
 on the block's `.ts` manifest — NOT in the scholarly prose of the
 `.md`. Per AGENTS.md "User accessibility" + `local/one-voice-audit`
 Category H ("Banner-in-prose"): status leaks in prose are a one-voice
@@ -271,7 +321,7 @@ appendix at the end of each block. Useful for working drafts.
 |---------------------|--------|
 | `> **Status: theorem (sorry-free)...**` | **Migrate** to `authorNotes: [{ kind: "status", body }]` |
 | `> **Caveat (over-permissive pentagon)...**` | **Migrate** to `authorNotes: [{ kind: "caveat", body }]` |
-| `> **Refined-framing note (added when promoting...)**` | **Migrate** to `authorNotes: [{ kind: "refined-framing", body }]` |
+| `> **Refined-framing note (added when promoting...)**` | **Retire** to fsh-guts (construction history, owner 2026-12-07); not to `authorNotes` |
 | `> **Status (May 2026):** ...` (dated) | **Migrate** with ISO date e.g. `date: "2026-05-24"` (full YYYY-MM-DD preferred per `AuthorNote.date` schema doc) |
 | `> **Status: DEPRECATED — superseded by ...**` | **Migrate** to `authorNotes: [{ kind: "deprecated", body, see: "..." }]` |
 | `> **Theorem (conditional on [conj:X]).**` | **KEEP IN PROSE** — §3b-cond structural banner, part of the theorem statement, not an author note. |
