@@ -20,7 +20,7 @@
     "papers/quantum-observable-universe/blocks/conj-gb-depth-period-correspondence",
     "papers/quantum-observable-universe/blocks/prop-hecke-baer-star-generic",
     "papers/quantum-observable-universe/blocks/prop-explicit-central-idempotent",
-    "papers/quantum-observable-universe/blocks/prop-two-filtration-bridge-small-cases",
+    "papers/quantum-observable-universe/blocks/rem-two-filtration-bridge-small-cases",
     "papers/quantum-observable-universe/blocks/def-hq-bi-filtration"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-joint-galois-braid-discharged",

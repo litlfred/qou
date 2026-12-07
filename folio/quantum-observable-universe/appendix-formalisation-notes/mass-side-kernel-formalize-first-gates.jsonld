@@ -5,17 +5,17 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-mass-side-kernel-formalize-first-gates",
+  "@id": "papers/quantum-observable-universe/blocks/def-mass-side-kernel-formalize-first-gates",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "prop:mass-side-kernel-formalize-first-gates",
-  "kind": "proposition",
+  "label": "def:mass-side-kernel-formalize-first-gates",
+  "kind": "definition",
   "title": "Mass-side $\\S 4$ formalize-first gates as parametric Lean classes — anchor-stability, $q=1$ shadow, and direction sanity for linking-weight candidates $w(q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-beta-bar-even-kernel-invariant",
-    "papers/quantum-observable-universe/blocks/prop-q-beta-bar-even-kernel-typeclass",
+    "papers/quantum-observable-universe/blocks/def-q-beta-bar-even-kernel-typeclass",
     "papers/quantum-observable-universe/blocks/prop-q-beta-q-eq-one-shadow-gate",
     "papers/quantum-observable-universe/blocks/rem-q-beta-direction-sanity-gate"
   ],
@@ -32,6 +32,9 @@
     "parametric-typeclass",
     "kernel-invariant",
     "no-fit"
+  ],
+  "defines": [
+    "mass-side-kernel-formalize-first-gates"
   ],
   "leanRef": "qou:QOU.Mass.MassSideKernelFormalize.MassSideKernel",
   "text": "mass-side-kernel-formalize-first-gates.md",

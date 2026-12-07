@@ -985,6 +985,36 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-16 review: voice, and one parenthetical removed; commutativity is still asserted rather than shown. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Commutativity is asserted, not shown. The right vertical map sends L_Theta to a set of psi, and 'non-degeneracy guarantees the solution sets agree' does not follow."
+      },
+      {
+        "field_hash": {
+          "md": "95a1d8b6f28e",
+          "ts": "0af17d3e6147"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:18:54.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "Proof rewritten: it now says the right column outputs a value of q (selecting a solution space), not a state, so strict commutativity of maps into states is not shown; it proves the weaker reading (same q on both paths, left-bottom lands in the selected solution space) and names the two hypotheses (coupling holds on field-equation solutions; transport property from rem:schrodinger-jet-coaction). Lean takes commutativity as a structure field. Statement needs owner wording."
+      },
+      {
+        "field_hash": {
+          "md": "195800d47abe",
+          "ts": "0af17d3e6147"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:48:18.000Z",
+        "reviewed_sha": "a422e548f403b080a8b6084def8fd86802917609",
+        "notes": "Statement now carries the two hypotheses (the aether datum satisfies the coupling on the Levi-form solution; transport along A satisfies the q-Schrodinger equation) and states commutativity as selection of the same q and solution space; the proof derives exactly that, naming where each hypothesis enters."
       }
     ],
     "da-lean-narrative-divergence": [

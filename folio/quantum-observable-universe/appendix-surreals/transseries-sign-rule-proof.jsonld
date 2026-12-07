@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-transseries-sign-rule",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:transseries-sign-rule",
+  "kind": "proof",
+  "title": "Proof of the transseries sign rule",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-transseries-sign-rule",
+    "papers/quantum-observable-universe/blocks/def-depth-one-transseries",
+    "papers/quantum-observable-universe/blocks/prop-transseries-instanton-beyond-all-orders"
+  ],
+  "text": "transseries-sign-rule-proof.md",
+  "provenance": "authored"
+}

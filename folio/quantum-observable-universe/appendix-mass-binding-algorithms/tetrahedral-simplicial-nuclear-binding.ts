@@ -8,7 +8,7 @@ export default algorithm({
     "def:three-calibration-discipline",
     "prop:tetrahedral-simplicial-network-saturation",
     "prop:spectral-loop-current-scale-bridge",
-    "prop:recursive-atom-knot-atlas",
+    "def:recursive-atom-knot-atlas",
     "alg:confinement-tower-chamber-gs",
     "alg:aether-period-mass-resolvent",
   ],

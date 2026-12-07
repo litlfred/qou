@@ -9,6 +9,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [],
+  proofs: ["prf:spectral-sequence-h3-explicit"],
   tags: [
     "spectral-sequence",
     "explicit-differentials",

@@ -14,7 +14,11 @@
   "kind": "proof",
   "title": "Proof of Aether-level bar T-duality: $\\mathcal{E}_q \\leftrightarrow \\mathcal{E}_{1/q}$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-bar-t-duality-aether"
+    "papers/quantum-observable-universe/blocks/prop-bar-t-duality-aether",
+    "papers/quantum-observable-universe/blocks/prop-descartes-elliptic-curve",
+    "papers/quantum-observable-universe/blocks/prop-golden-skew-dual-node",
+    "papers/quantum-observable-universe/blocks/prop-bar-self-dual-confinement-band",
+    "papers/quantum-observable-universe/blocks/rem-t-duality-elliptic"
   ],
   "text": "bar-t-duality-substrate-proof.md",
   "provenance": "authored"
