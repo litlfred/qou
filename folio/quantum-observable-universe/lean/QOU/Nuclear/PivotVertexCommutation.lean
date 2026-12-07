@@ -10,7 +10,7 @@ Accuracy-gap map, problem 3 (owner, 2026-12-07: "check didnt miss a non-comm fac
 Pure algebra over a commutative ring; no physical reading.
 
 On the fundamental of `U_q(sl₂)` in Convention D, `K = diag(q, q⁻¹)` and the lowering vertex
-`F = E₂₁` (the `p → n` direction) satisfy `K F K⁻¹ = q⁻² F` (`pivot_conj_lower`). So a
+`F = E₂₁` (the β⁻ vertex under the 2026-12-05 label ruling) satisfy `K F K⁻¹ = q⁻² F` (`pivot_conj_lower`). So a
 transition through the vertex, read in the pivotal trace, carries `q⁻²` relative to the static
 splitting of the two weights. The pivot on three strands, `K ⊗ K ⊗ K`, has trace `(q + q⁻¹)³ = [2]³`
 (`pivot_trace_three`), where the classical trace of the identity is `2³`.
