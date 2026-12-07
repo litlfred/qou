@@ -172,7 +172,6 @@ lemma abs_entry_le_trace {X : Matrix (Fin n) (Fin n) ℝ} (hX : X.PosSemidef) (i
 (take `ε = 1 / (1 + Σ 1/λᵢ)` over the eigenvalues `λᵢ > 0`). -/
 lemma exists_sub_smul_one_posSemidef {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.PosDef) :
     ∃ ε : ℝ, 0 < ε ∧ (S - ε • (1 : Matrix (Fin n) (Fin n) ℝ)).PosSemidef := by
-  classical
   set ev := hS.1.eigenvalues with hev
   have hpos : ∀ i, 0 < ev i := hS.eigenvalues_pos
   set T : ℝ := ∑ i, 1 / ev i with hT
@@ -386,7 +385,6 @@ theorem no_duality_gap [SlaterSeparation] (A : Fin m → Matrix (Fin n) (Fin n) 
 lemma exists_smul_one_add_smul_posSemidef {E : Matrix (Fin n) (Fin n) ℝ} (hE : E.IsHermitian) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ c : ℝ, |c| ≤ 1 →
       (L • (1 : Matrix (Fin n) (Fin n) ℝ) + c • E).PosSemidef := by
-  classical
   set ev := hE.eigenvalues with hev
   set L : ℝ := ∑ i, |ev i| with hL
   have hL0 : 0 ≤ L := Finset.sum_nonneg fun i _ => abs_nonneg _
@@ -474,7 +472,6 @@ lemma exists_psd_preimage_near_of_linearMap (A : Fin m → Matrix (Fin n) (Fin n
     ∃ r : ℝ, 0 < r ∧ ∃ M : ℝ, ∀ u : Fin m → ℝ, ‖u‖ < r →
       ∃ X : Matrix (Fin n) (Fin n) ℝ, X.PosSemidef ∧
         (∀ i, traceInner (A i) X = traceInner (A i) Xbar + Q u i) ∧ traceInner C X ≤ M := by
-  classical
   choose E hEh hEA using fun k : Fin m =>
     exists_symm_preimage A hA (Q fun j => if k = j then 1 else 0) (hQ _)
   choose L hL0 hLpsd using fun k => exists_smul_one_add_smul_posSemidef (hEh k)
