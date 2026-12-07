@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-07T06:59:27.391493+00:00",
-  "commitSha": "f32a14605d9e350f47d0fbb4a424176cc4f5b079",
+  "computedAt": "2026-12-07T07:21:06.479263+00:00",
+  "commitSha": "7e6e52c8564f1f5e8d2243bff95dd66259def51f",
   "assertions": [
     {
       "name": "v5_reproduced",
@@ -16,8 +16,8 @@
   "durationMs": 5,
   "computation": "one-density-octahedral-row",
   "scriptFile": "one_density_octahedral_row.py",
-  "scriptHash": "267735245170",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "a5576e023635",
+  "scriptCommitSha": "c38ba4f4e9e3baf480f7dafaaa5d1aec17a730db",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,6 +27,7 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -40,9 +41,12 @@
   "q0Anchor": "proton",
   "q0AnchorReason": "evaluator proton pin",
   "weight_family": "markov_y_lambda_convention_D",
-  "description": "CONDITIONAL ROW: one-density (V5) binding + octahedral cell term b rho^4 on every complete octahedron; conditional on OctahedralCellTerm (no instance) and OneDensity; production unchanged.",
+  "description": "CONDITIONAL ROWS: one-density (V5) binding + octahedral cell term b rho^4 on every complete octahedron, with production edges (V5_plus_octahedra) and with TF edges (V5_TF_edges_plus_octahedra, PREREGISTRATION-row-tf.md); conditional on OctahedralCellTerm, EdgeShareLogAffineInClosure (TF row) and OneDensity, no instance; production unchanged.",
   "id": "one-density-octahedral-row",
-  "prereg": "PREREGISTRATION-row.md",
+  "prereg": [
+    "PREREGISTRATION-row.md",
+    "PREREGISTRATION-row-tf.md"
+  ],
   "sets": {
     "binding": 2542
   },
@@ -68,6 +72,17 @@
         "A_17_to_56": "-4.8283",
         "A_57_to_150": "-7.3078",
         "A_151_plus": "-7.572"
+      }
+    },
+    "V5_TF_edges_plus_octahedra": {
+      "mean_abs_pct": "4.76834",
+      "median_abs_pct": "4.1946",
+      "weighted_abs_pct": "4.07574",
+      "signed_mean_pct_by_band": {
+        "A_2_to_16": "10.277",
+        "A_17_to_56": "0.0052514",
+        "A_57_to_150": "-3.543",
+        "A_151_plus": "-4.1545"
       }
     }
   },
