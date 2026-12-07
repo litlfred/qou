@@ -2694,6 +2694,7 @@ import QOU.BraidsAndKnots.HabiroJetGsFiltrationBridge
 import QOU.Core.HyperbolicVolumeAndPeriodConjectureBridge
 import QOU.BringsSurface.BringTetraplecticMotivicBridge
 import MathlibExt.DividedPowerHurwitzRing
+import MathlibExt.HurwitzBessel
 import QOU.Core.DenominatorFreeCommRingFormulations
 import QOU.InformationTheory.QGameOfLife
 import HeckeTemperleyLieb.BeasleyWittenHeckeModularCorroboration
