@@ -62,6 +62,7 @@ table is at the bottom.)
 | Branch, PR, merge | [`qou-merge-workflow`](skills/local/qou-merge-workflow.md), [`prepare-merge`](skills/local/prepare-merge.md) | cat-harness `continual-progress`, `coordinate` |
 | QA before commit | [`qou-qa-gates`](skills/local/qou-qa-gates.md) | `req:agent-workflow#qa-agent-owned`; sci `exact-arithmetic`, `lp-sdp-duals` |
 | Declare something open / refuted / derived | [`corpus-grep-checklist`](skills/local/corpus-grep-checklist.md) | sci [`claim-status-discipline`](https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/claim-status-discipline.md), `formalize-first`, `critical-distance` |
+| Write or change a result (theorem, proposition, lemma, corollary, conjecture) | [`result-completeness`](skills/local/result-completeness.md) | `req-result-completeness`; sci `claim-status-discipline` |
 | Write Lean | [`qou-lean-rules`](skills/local/qou-lean-rules.md), [`formalizer`](skills/local/formalizer.md) | sci [`lean-discipline`](https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/lean-discipline.md), `conjecture-propagation` |
 | Notation, naming, glossary | [`qou-notation`](skills/local/qou-notation.md) | — |
 | Content blocks, pipeline, bibliography | [`qou-content-architecture`](skills/local/qou-content-architecture.md) | core `content-block-conventions` |
