@@ -43,6 +43,18 @@ The bound leaves room for the tower as the **correction**: `M_S ≤ 0` has the s
 
 T1b fails in both charts. The 12 is not the tower's value on the Borromean word. Side observation: the production pieces give `M(n) − M(p) = −0.0896 U`, so a tower correction would make the neutron lighter than the proton (the direction the open-problems thread reports for the trace).
 
+## 3b. Reversed orientation f(R̂) (T2, owner card 2026-12-07, refuted)
+
+Preregistered as T2. Same engine, weights, vacuum form S and K = 20, with `x_k = R̂_k` instead of `1/R̂_k` (`t2_orientation_tower.py`, `t2.out.txt`). The sums converge in K (the weights `τ_k` decay geometrically and `f(R̂_k)` grows only polynomially in k), so lifting the bound does not make the tower unbounded on these words:
+
+| word, chart | M_R (units of U) | in m_e | miss vs identity 1836.15 |
+|---|---|---|---|
+| β_Bor, centre (production chart) | 9.0169 | 79.41 | −95.7 % |
+| β_Bor, herm (backup) | 37.498 | 330.24 | −82.0 % |
+| production proton piece `p`, centre | 3.3038 | 29.10 | −98.4 % |
+
+Partial sums at K = 15 and 20 differ by under 0.4 %, so truncation does not explain the miss. Without the −12 the misses are the same to three digits. T2 fails: the reversed orientation does not give the identity, nor the identity without its constant.
+
 ## 4. What would have to be true
 
-For the identity to come from the tower, the tower must read the trace in the direction that grows (orientation `R̂_k`, not `1/R̂_k`), or carry an unbounded leading term that is not a slot value, and its constant `−12` must then be the tower's vacuum or framing term. Neither is in the ruled tower. This is a question about items 9 and 10 for the owner, not a computation.
+For the identity to come from the tower, the tower must read the trace in the direction that grows (orientation `R̂_k`, not `1/R̂_k`), or carry an unbounded leading term that is not a slot value, and its constant `−12` must then be the tower's vacuum or framing term. Neither is in the ruled tower, and reversing item 10 alone (T2) falls short by 82 to 98 %. Changing the unit by the missing factor would be a fit.
