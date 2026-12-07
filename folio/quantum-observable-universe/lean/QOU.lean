@@ -129,6 +129,7 @@ import QOU.Core.PolylogArgumentAlgebra
 import QOU.Core.BlochWignerArgumentAlgebra
 import QOU.Core.QuantumDilogTrunc
 import QOU.Core.DilogArgumentMaps
+import QOU.Core.FiveTwoRootVieta
 import QOU.Core.FiveTwoSaddleCubic
 import QOU.Core.BlochRigidityAlgebra
 import QOU.Core.BindingLawClassInvariants
@@ -1442,6 +1443,7 @@ import QOU.Transcendental.Nuclear.FiveTwoEnvelopeAssembly
 import QOU.Transcendental.Nuclear.FiveTwoBranchByArgument
 import QOU.Transcendental.Nuclear.FiveTwoArgSector
 import QOU.Nuclear.FiveTwoUnitCubic
+import QOU.Nuclear.FiveTwoRealRoot
 import QOU.Transcendental.Nuclear.FiveTwoRootStructure
 import QOU.Transcendental.Nuclear.FiveTwoRootLabelling
 import QOU.Transcendental.Nuclear.FiveTwoBranchPinned

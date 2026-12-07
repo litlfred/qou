@@ -86,9 +86,9 @@ theorem vSide_Ypair_snd {φ : ℝ} (h : Real.sin φ ≠ 0) : VSide (arcX φ) (Yp
 /-! ### 1b. `hA` and `hB` at the concrete labelling
 
 `logSumA_eq_log` / `logSumB_eq_neg_log` take eleven hypotheses each. Every one is
-now available: Vieta from `vieta_hv1/hv2/e3`, the four signs from
-`im_mul_Ypair_*` / `im_div_Ypair_*`, the `≠ 0`s from `VSide` (below), and the arc
-facts from `arcX_*`. This is the assembly. -/
+now available: Vieta from `vieta_hv1/hv2/e3` (commutative-ring statements, applied at
+`Ypair_vieta`), the four signs from `im_mul_Ypair_*` / `im_div_Ypair_*`, the `≠ 0`s
+from `VSide` (below), and the arc facts from `arcX_*`. This is the assembly. -/
 
 /-- `w ∈ notCut → 1 − w ≠ 0`. `notCut` excludes `w = 1` — that point has `Im = 0`
 and `Re = 1`, failing both disjuncts — so the nonvanishing `logSumA`/`logSumB`
@@ -115,11 +115,14 @@ theorem logSumA_concrete {φ : ℝ} (hsin : 0 < Real.sin φ)
   have hxim : 0 < (arcX φ).im := by rw [arcX_im]; exact hsin
   have hxre : (arcX φ).re = Real.cos φ := arcX_re φ
   have hsne : Real.sin φ ≠ 0 := ne_of_gt hsin
+  have hcx : 2 * ((Real.cos φ : ℝ) : ℂ) * arcX φ = arcX φ ^ 2 + 1 := by
+    rw [← hxre]; exact unitCircle_quadratic (arcX_normSq φ)
+  have hv := Ypair_vieta φ
   exact logSumA_eq_log (arcX_ne_zero φ)
     (one_sub_ne_zero_of_mem_notCut (vSide_Yreal hsne).hc₂)
     (one_sub_ne_zero_of_mem_notCut (vSide_Ypair_fst hsne).hc₂)
     (one_sub_ne_zero_of_mem_notCut (vSide_Ypair_snd hsne).hc₂)
-    (vieta_hv1 (arcX_normSq φ) hxre) (vieta_hv2 (arcX_normSq φ) hxre) (vieta_e3 φ)
+    (vieta_hv1 hcx hv.1) (vieta_hv2 hcx hv.1 hv.2.1) (vieta_e3 hv.2.1 hv.2.2)
     hxim (arcX_normSq φ) (realRootPath_pos φ) (realRootPath_lt_one φ)
     (im_mul_Ypair_snd_neg hxre hxim (arcX_normSq φ)).le
     (fun hb => (im_mul_Ypair_fst_neg
@@ -135,11 +138,14 @@ theorem logSumB_concrete {φ : ℝ} (hsin : 0 < Real.sin φ) (hd : pairDisc φ <
   have hxim : 0 < (arcX φ).im := by rw [arcX_im]; exact hsin
   have hxre : (arcX φ).re = Real.cos φ := arcX_re φ
   have hsne : Real.sin φ ≠ 0 := ne_of_gt hsin
+  have hcx : 2 * ((Real.cos φ : ℝ) : ℂ) * arcX φ = arcX φ ^ 2 + 1 := by
+    rw [← hxre]; exact unitCircle_quadratic (arcX_normSq φ)
+  have hv := Ypair_vieta φ
   exact logSumB_eq_neg_log (arcX_ne_zero φ)
     (one_sub_ne_zero_of_mem_notCut (vSide_Yreal hsne).hc₃)
     (one_sub_ne_zero_of_mem_notCut (vSide_Ypair_fst hsne).hc₃)
     (one_sub_ne_zero_of_mem_notCut (vSide_Ypair_snd hsne).hc₃)
-    (vieta_hv1 (arcX_normSq φ) hxre) (vieta_hv2 (arcX_normSq φ) hxre) (vieta_e3 φ)
+    (vieta_hv1 hcx hv.1) (vieta_hv2 hcx hv.1 hv.2.1) (vieta_e3 hv.2.1 hv.2.2)
     hxim (arcX_normSq φ) (realRootPath_pos φ) (realRootPath_lt_one φ)
     (im_div_Ypair_fst_pos hd hxre hxim (arcX_normSq φ))
     (fun hb => im_div_Ypair_snd_pos hd
@@ -546,11 +552,14 @@ theorem logSumB_concrete_real {φ : ℝ} (hsin : 0 < Real.sin φ) (hd : 0 < pair
   have hxre : (arcX φ).re = Real.cos φ := arcX_re φ
   have hsne : Real.sin φ ≠ 0 := ne_of_gt hsin
   obtain ⟨hp1, hp2⟩ := im_div_Ypair_pos_of_disc_pos hd hsin
+  have hcx : 2 * ((Real.cos φ : ℝ) : ℂ) * arcX φ = arcX φ ^ 2 + 1 := by
+    rw [← hxre]; exact unitCircle_quadratic (arcX_normSq φ)
+  have hv := Ypair_vieta φ
   exact logSumB_eq_neg_log (arcX_ne_zero φ)
     (one_sub_ne_zero_of_mem_notCut (vSide_Yreal hsne).hc₃)
     (one_sub_ne_zero_of_mem_notCut (vSide_Ypair_fst hsne).hc₃)
     (one_sub_ne_zero_of_mem_notCut (vSide_Ypair_snd hsne).hc₃)
-    (vieta_hv1 (arcX_normSq φ) hxre) (vieta_hv2 (arcX_normSq φ) hxre) (vieta_e3 φ)
+    (vieta_hv1 hcx hv.1) (vieta_hv2 hcx hv.1 hv.2.1) (vieta_e3 hv.2.1 hv.2.2)
     hxim (arcX_normSq φ) (realRootPath_pos φ) (realRootPath_lt_one φ)
     hp1 (fun _ => hp2)
     hφ0 hφπ (arcX_arg (by linarith [Real.pi_pos]) (le_of_lt hφπ))
