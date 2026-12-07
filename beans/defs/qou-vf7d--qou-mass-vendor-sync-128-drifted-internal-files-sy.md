@@ -4,7 +4,7 @@ title: 'qou-mass vendor sync: 128 drifted _internal files (sync-qou-mass-vendor.
 status: in-progress
 type: task
 created_at: 2026-11-30T18:23:22Z
-updated_at: 2026-12-07T13:45:00Z
+updated_at: 2026-12-07T14:20:00Z
 parent: qou-mfx2
 ---
 
@@ -13,3 +13,5 @@ Found by F9 on 2026-11-30. python3 scripts/sync-qou-mass-vendor.py --check repor
 ## 2026-12-07 — claimed (thread "Fix the mass formula", milestone sibling qou-mfx1)
 
 Claimed by https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV. Branch claude/project-thread-8p0ex6.
+
+## 2026-12-07 — in review: draft PR #12881 (issue #12880), branch claude/project-thread-8p0ex6 (https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV)

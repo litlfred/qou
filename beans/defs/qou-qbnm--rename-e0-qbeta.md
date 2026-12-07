@@ -4,7 +4,7 @@ title: Rename the misnamed E0 = 0.78233 MeV constant to Q_beta(n) in producers a
 status: in-progress
 type: task
 created_at: 2026-11-30T22:22:00Z
-updated_at: 2026-12-07T13:45:00Z
+updated_at: 2026-12-07T14:20:00Z
 parent: qou-mfx2
 ---
 
@@ -13,3 +13,5 @@ The MeV multiplier 0.78233340931 used by the M_tower probes is Q_beta(n), the CA
 ## 2026-12-07 — claimed (thread "Fix the mass formula", milestone sibling qou-mfx1)
 
 Claimed by https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV. Branch claude/project-thread-8p0ex6.
+
+## 2026-12-07 — in review: draft PR #12881 (issue #12880), branch claude/project-thread-8p0ex6 (https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV)

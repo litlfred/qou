@@ -1,10 +1,10 @@
 ---
 # qou-nsme
 title: 'pentagon_uv_commutation.lean: unknown PentagonInterLevelDescent.tau_hat'
-status: in-progress
+status: completed
 type: bug
 created_at: 2026-11-30T18:23:22Z
-updated_at: 2026-12-07T13:45:00Z
+updated_at: 2026-12-07T14:20:00Z
 parent: qou-mfx2
 ---
 
@@ -13,3 +13,7 @@ Pre-existing build break, found by F9 on 2026-11-30 (not caused by #10489; the f
 ## 2026-12-07 — claimed (thread "Fix the mass formula", milestone sibling qou-mfx1)
 
 Claimed by https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV. Branch claude/project-thread-8p0ex6.
+
+## 2026-12-07 — completed, no change needed (https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV)
+
+On main e38f29984 the file compiles: scripts/lean-direct-cone.sh QOU.StandardModel.pentagon_uv_commutation built the 41-module cone with 0 errors (Lean v4.24.0). PentagonInterLevelDescent.tau_hat is defined in QOU/StandardModel/PentagonUvCommutation.lean (namespace QOU.QuantumBloch). The break was fixed by an earlier change; nothing to do.
