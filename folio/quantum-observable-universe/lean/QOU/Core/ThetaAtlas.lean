@@ -1,4 +1,6 @@
 import QOU.Core.ArchimedeanStep
+import QOU.Core.CutAtlas
+import QOU.Core.OddPowerStep
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Data.Nat.Choose.Central
 import Mathlib.Data.Nat.Choose.Bounds
@@ -21,8 +23,8 @@ the adelic form of `QOU.Core.ArchimedeanStep`:
   Picard–Fuchs operator `X(1−16X)∂² + (1−32X)∂ − 4` maps stage `n + 1` into `(Xⁿ)`. The
   equation that encodes `τ ↦ −1/τ` (`QOU.Core.LegendreThetaFormal`) holds level by level,
   modulo the level's ideal, with no analysis.
-* **The real place** (`thetaStep`): at rational `μ` with `|μ| ≤ 1/32` the realised stages have
-  the explicit tail rate `2 · 2⁻ⁿ` (from `C(2k,k) ≤ 4ᵏ`). This is the one archimedean input.
+* **The real place** (`thetaStep`): at rational `μ` with `|μ| ≤ 3/64` the realised stages have
+  the explicit tail rate `4 · (3/4)ⁿ` (from `C(2k,k) ≤ 4ᵏ`). This is the one archimedean input.
 
 The patch at the other cusp `λ = 1` and the logarithmic jump between the two patches (the
 monodromy of the Legendre equation, i.e. the factor `√(−iτ)`) are the next step.
@@ -96,7 +98,7 @@ theorem picardFuchs_stage_mem (n : ℕ) : pfOp (thetaPoly (n + 1)) ∈ xIdeal n 
   rw [coeff_pfOp, coeff_thetaPoly, coeff_thetaPoly, if_pos (by omega), if_pos (by omega),
     c_rec, sub_self]
 
-/-! ## The real place at `|μ| ≤ 1/32` -/
+/-! ## The real place at `|μ| ≤ 3/64` -/
 
 theorem c_le (k : ℕ) : (c k : ℚ) ≤ 16 ^ k := by
   have h : k.centralBinom ≤ 4 ^ k := by
@@ -110,42 +112,43 @@ theorem c_le (k : ℕ) : (c k : ℚ) ≤ 16 ^ k := by
         pow_le_pow_left₀ (Nat.cast_nonneg _) h' 2
     _ = 16 ^ k := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
 
-/-- The term bound `|c_k μᵏ| ≤ 2⁻ᵏ` at `|μ| ≤ 1/32`. -/
-theorem abs_term_le {μ : ℚ} (hμ : |μ| ≤ 1 / 32) (k : ℕ) :
-    |(c k : ℚ) * μ ^ k| ≤ (1 / 2) ^ k := by
+/-- The term bound `|c_k μᵏ| ≤ 2⁻ᵏ` at `|μ| ≤ 3/64`. -/
+theorem abs_term_le {μ : ℚ} (hμ : |μ| ≤ 3 / 64) (k : ℕ) :
+    |(c k : ℚ) * μ ^ k| ≤ (3 / 4) ^ k := by
   rw [abs_mul, abs_pow]
   have hc0 : (0 : ℚ) ≤ c k := by unfold c; positivity
   rw [abs_of_nonneg hc0]
-  calc (c k : ℚ) * |μ| ^ k ≤ 16 ^ k * (1 / 32) ^ k :=
+  calc (c k : ℚ) * |μ| ^ k ≤ 16 ^ k * (3 / 64) ^ k :=
         mul_le_mul (c_le k) (pow_le_pow_left₀ (abs_nonneg _) hμ k) (by positivity)
           (by positivity)
-    _ = (1 / 2) ^ k := by rw [← mul_pow]; norm_num
+    _ = (3 / 4) ^ k := by rw [← mul_pow]; norm_num
 
 /-- Realised stage `n` at `μ`. -/
 theorem eval_thetaPoly (μ : ℚ) (n : ℕ) :
     ((thetaPoly n).map (Int.castRingHom ℚ)).eval μ = ∑ k ∈ range n, (c k : ℚ) * μ ^ k := by
   simp [thetaPoly, Polynomial.map_sum, eval_finset_sum]
 
-/-- **`θ₃²` on a located cut at rational `μ`, `|μ| ≤ 1/32`.** -/
-noncomputable def thetaStep (μ : ℚ) (hμ : |μ| ≤ 1 / 32) : AdelicStep ℤ[X] ℚ where
+/-- **`θ₃²` on a located cut at rational `μ`, `|μ| ≤ 3/64`.** -/
+noncomputable def thetaStep (μ : ℚ) (hμ : |μ| ≤ 3 / 64) : AdelicStep ℤ[X] ℚ where
   tower := thetaTower
   real := (evalRingHom μ).comp (mapRingHom (Int.castRingHom ℚ))
-  rate n := 2 * (1 / 2) ^ n
+  rate n := 4 * (3 / 4) ^ n
   tail n m hnm := by
-    show |((thetaPoly m).map _).eval μ - ((thetaPoly n).map _).eval μ| ≤ 2 * (1 / 2) ^ n
+    show |((thetaPoly m).map _).eval μ - ((thetaPoly n).map _).eval μ| ≤ 4 * (3 / 4) ^ n
     rw [eval_thetaPoly, eval_thetaPoly, ← Finset.sum_range_add_sum_Ico _ hnm,
       add_sub_cancel_left]
-    calc |∑ k ∈ Ico n m, (c k : ℚ) * μ ^ k| ≤ ∑ k ∈ Ico n m, (1 / 2 : ℚ) ^ k :=
+    calc |∑ k ∈ Ico n m, (c k : ℚ) * μ ^ k| ≤ ∑ k ∈ Ico n m, (3 / 4 : ℚ) ^ k :=
           (abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun k _ => abs_term_le hμ k)
-      _ ≤ 2 * (1 / 2) ^ n := by
+      _ ≤ 4 * (3 / 4) ^ n := by
           rw [geom_sum_Ico (by norm_num) hnm]
-          have h0 : (0 : ℚ) ≤ (1 / 2) ^ m := by positivity
-          have e : ((1 / 2 : ℚ) ^ m - (1 / 2) ^ n) / (1 / 2 - 1) = 2 * ((1 / 2) ^ n - (1 / 2) ^ m) := by
+          have h0 : (0 : ℚ) ≤ (3 / 4) ^ m := by positivity
+          have e : ((3 / 4 : ℚ) ^ m - (3 / 4) ^ n) / (3 / 4 - 1) = 4 * ((3 / 4) ^ n - (3 / 4) ^ m) := by
             ring
           rw [e]
           linarith
   rate_small ε hε := by
-    obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (half_pos hε) (by norm_num : (1 / 2 : ℚ) < 1)
+    obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (by positivity : 0 < ε / 4)
+      (by norm_num : (3 / 4 : ℚ) < 1)
     exact ⟨n, by linarith⟩
 
 /-! ## The logarithmic solution at `λ = 0` (Frobenius), algebraic part
@@ -190,5 +193,126 @@ theorem frobenius_rec (n : ℕ) :
   linear_combination (4 * (D + a + b - e)) * hc + 16 * (2 * (n : ℚ) + 1) * (c n : ℚ) * ha
     + 16 * (2 * (n : ℚ) + 1) ^ 2 * (c n : ℚ) * hbe + 4 * b * hc
     - 2 * ((n : ℚ) + 1) * (c (n + 1) : ℚ) * hb
+
+/-! ## `G` on located cuts at `|μ| ≤ 3/64`
+
+The algebraic part `G` of the logarithmic solution is itself a located cut near `λ = 0`:
+`0 ≤ g_n ≤ 4 c_n` (since `H_(2n) − H_n` is a sum of `n` terms, each at most `1/(n+1)`), so at
+`|μ| ≤ 3/64` the tail from `n` is at most `16 · (3/4)ⁿ`. -/
+
+theorem harmonic_diff_le (n : ℕ) : harmonic (2 * n) - harmonic n ≤ 1 := by
+  have hs : harmonic (2 * n) - harmonic n = ∑ k ∈ Ico n (2 * n), ((k + 1 : ℕ) : ℚ)⁻¹ := by
+    unfold harmonic
+    rw [← Finset.sum_range_add_sum_Ico _ (by omega : n ≤ 2 * n)]
+    ring
+  rw [hs]
+  calc ∑ k ∈ Ico n (2 * n), ((k + 1 : ℕ) : ℚ)⁻¹
+      ≤ ∑ _k ∈ Ico n (2 * n), ((n + 1 : ℕ) : ℚ)⁻¹ := by
+        refine Finset.sum_le_sum fun k hk => ?_
+        rw [Finset.mem_Ico] at hk
+        apply inv_anti₀ (by positivity)
+        exact_mod_cast (by omega : n + 1 ≤ k + 1)
+    _ = (n : ℚ) * ((n + 1 : ℕ) : ℚ)⁻¹ := by
+        rw [Finset.sum_const, Nat.card_Ico, nsmul_eq_mul, show 2 * n - n = n by omega]
+    _ ≤ 1 := by
+        rw [← div_eq_mul_inv, div_le_one (by positivity)]
+        push_cast
+        linarith
+
+theorem g_nonneg (n : ℕ) : 0 ≤ g n := by
+  unfold g
+  have : harmonic n ≤ harmonic (2 * n) := by
+    unfold harmonic
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega : n ≤ 2 * n))
+      (fun _ _ _ => by positivity)
+  have hc : (0 : ℚ) ≤ c n := by unfold c; positivity
+  have := sub_nonneg.2 this
+  positivity
+
+theorem g_le (n : ℕ) : g n ≤ 4 * 16 ^ n := by
+  unfold g
+  have hc : (0 : ℚ) ≤ c n := by unfold c; positivity
+  calc 4 * (c n : ℚ) * (harmonic (2 * n) - harmonic n) ≤ 4 * (c n : ℚ) * 1 :=
+        mul_le_mul_of_nonneg_left (harmonic_diff_le n) (by positivity)
+    _ ≤ 4 * 16 ^ n := by have := c_le n; linarith
+
+/-- Stage `n` of `G`: `Σ_{k<n} g_k Xᵏ ∈ ℚ[X]`. -/
+noncomputable def gPoly (n : ℕ) : ℚ[X] := ∑ k ∈ range n, C (g k) * X ^ k
+
+/-- The `X`-adic ideals of `ℚ[X]`. -/
+noncomputable def xIdealQ (n : ℕ) : Ideal ℚ[X] := Ideal.span {X ^ n}
+
+/-- **Finite places for `G`.** -/
+noncomputable def gTower : AdicCut ℚ[X] where
+  ideal := xIdealQ
+  ideal_anti := fun _ _ hnm => Ideal.span_singleton_le_span_singleton.mpr (pow_dvd_pow X hnm)
+  stage := gPoly
+  compat n := by
+    rw [gPoly, gPoly, Finset.sum_range_succ, add_sub_cancel_left]
+    exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
+
+/-- **`G` on a located cut at rational `μ`, `|μ| ≤ 3/64`**, rate `16 · (3/4)ⁿ`. -/
+noncomputable def gStep (μ : ℚ) (hμ : |μ| ≤ 3 / 64) : AdelicStep ℚ[X] ℚ where
+  tower := gTower
+  real := evalRingHom μ
+  rate n := 16 * (3 / 4) ^ n
+  tail n m hnm := by
+    show |(gPoly m).eval μ - (gPoly n).eval μ| ≤ 16 * (3 / 4) ^ n
+    simp only [gPoly, eval_finset_sum, eval_mul, eval_C, eval_pow, eval_X]
+    rw [← Finset.sum_range_add_sum_Ico _ hnm, add_sub_cancel_left]
+    have hterm : ∀ k, |g k * μ ^ k| ≤ 4 * (3 / 4) ^ k := fun k => by
+      rw [abs_mul, abs_of_nonneg (g_nonneg k), abs_pow]
+      calc g k * |μ| ^ k ≤ 4 * 16 ^ k * (3 / 64) ^ k :=
+            mul_le_mul (g_le k) (pow_le_pow_left₀ (abs_nonneg _) hμ k) (by positivity)
+              (by positivity)
+        _ = 4 * (3 / 4) ^ k := by rw [mul_assoc, ← mul_pow]; norm_num
+    calc |∑ k ∈ Ico n m, g k * μ ^ k| ≤ ∑ k ∈ Ico n m, 4 * (3 / 4 : ℚ) ^ k :=
+          (abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun k _ => hterm k)
+      _ = 4 * ∑ k ∈ Ico n m, (3 / 4 : ℚ) ^ k := by rw [Finset.mul_sum]
+      _ ≤ 16 * (3 / 4) ^ n := by
+          rw [geom_sum_Ico (by norm_num) hnm]
+          have h0 : (0 : ℚ) ≤ (3 / 4) ^ m := by positivity
+          have e : ((3 / 4 : ℚ) ^ m - (3 / 4) ^ n) / (3 / 4 - 1) = 4 * ((3 / 4) ^ n - (3 / 4) ^ m) := by
+            ring
+          rw [e]
+          linarith
+  rate_small ε hε := by
+    obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (by positivity : 0 < ε / 16)
+      (by norm_num : (3 / 4 : ℚ) < 1)
+    exact ⟨n, by linarith⟩
+
+/-! ## The two cusps and the connection: the one archimedean statement of `θ`
+
+Patch `0` covers `λ ∈ [0, 3/4]` with `F(λ/16)`; patch `1` covers `λ ∈ [1/4, 1)` with
+`(F(μ′) log(16/(1−λ)) − G(μ′))/π`, `μ′ = (1−λ)/16`, the logarithmic solution at the other
+cusp. Both are located cuts (`thetaStep`, `gStep`, `OddPowerStep.logStep`,
+`OddPowerStep.piStep`). On the overlap `λ ∈ [1/4, 3/4]` they agree: that is the **connection
+formula** `π F(λ) = F(1−λ) log(16/(1−λ)) − G(1−λ)`, the cut form of `θ(−1/τ) = √(−iτ) θ(τ)`.
+
+`ThetaConnection` names it. Everything around it is proved algebraically in this file and in
+`QOU.Core.LegendreThetaFormal` (both sides solve the same Legendre equation, which is
+symmetric under `λ ↦ 1 − λ`). What fixes the constant `π` is Legendre's period relation
+`EK′ + E′K − KK′ = π/2`: the Wronskian of the two solutions is `c/(λ(1−λ))` algebraically,
+and only the value of `c` is transcendental. That value is the one archimedean step of `θ`. -/
+
+/-- The stages of `π·F(λ/16)`. -/
+noncomputable def leftStages (lam : ℚ) (h : |lam / 16| ≤ 3 / 64) (n : ℕ) : ℚ :=
+  QOU.Core.OddPowerStep.piStep.realStage n * (thetaStep (lam / 16) h).realStage n
+
+/-- The stages of `F(μ′) log(16/(1−λ)) − G(μ′)`, `μ′ = (1−λ)/16`. -/
+noncomputable def rightStages (lam : ℚ) (h : |(1 - lam) / 16| ≤ 3 / 64) (hl : lam < 1)
+    (n : ℕ) : ℚ :=
+  (thetaStep ((1 - lam) / 16) h).realStage n
+      * (QOU.Core.OddPowerStep.logStep (16 / (1 - lam)) (by
+          have : 0 < 1 - lam := by linarith
+          positivity)).realStage n
+    - (gStep ((1 - lam) / 16) h).realStage n
+
+/-- **The connection formula of `θ` on cuts** (named; the one archimedean statement). On the
+overlap `1/4 ≤ λ ≤ 3/4`, `π F(λ) = F(1−λ) log(16/(1−λ)) − G(1−λ)` as located cuts. -/
+def ThetaConnection : Prop :=
+  ∀ (lam : ℚ) (h0 : |lam / 16| ≤ 3 / 64) (h1 : |(1 - lam) / 16| ≤ 3 / 64) (hl : lam < 1),
+    1 / 4 ≤ lam → lam ≤ 3 / 4 →
+      QOU.Core.Atlas.Agree (leftStages lam h0) (rightStages lam h1 hl)
 
 end QOU.Core.ThetaAtlas
