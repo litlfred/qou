@@ -2949,6 +2949,7 @@ import QOU.MassTheory.MTower.ChainChartFactorisation
 import QOU.MassTheory.MTower.FilteredLocality
 import QOU.MassTheory.MTower.CableCut
 import QOU.MassTheory.MTower.LocalityRenewal
+import QOU.MassTheory.MTower.RenewalTail
 import QOU.MassTheory.MTower.ColourWalkSortedWords
 import QOU.MassTheory.MTower.SlotDividedPower
 import QOU.MassTheory.MTower.ContactSpectralFunctional
@@ -3166,6 +3167,7 @@ import QOU.Core.BlochDefectJet
 import QOU.Transcendental.Core.HasseControl
 import QOU.Transcendental.Core.EulerTransform
 import QOU.Transcendental.Zeta.SondowIdentity
+import QOU.Transcendental.Zeta.HasseGeometricCut
 import QOU.Transcendental.Zeta.BoxIntegralBound
 import QOU.Transcendental.Zeta.SondowBound
 import QOU.Transcendental.Core.HasseControlTsum
