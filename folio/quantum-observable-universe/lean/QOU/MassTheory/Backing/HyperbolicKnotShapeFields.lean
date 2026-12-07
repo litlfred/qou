@@ -25,21 +25,19 @@ theorem fig8_cusp {t : ℂ} (ht : GeneratedGluing.K41.minpoly t = 0) :
   intro T
   have h0 : t ≠ 0 := by
     have := GeneratedGluing.K41.z0_ne_zero ht; simpa [GeneratedGluing.K41.z0] using this
-  have h1 : 1 - t ≠ 0 := by
-    have := GeneratedGluing.K41.one_sub_z0_ne_zero ht; simpa [GeneratedGluing.K41.z0] using this
-  have h1' : t - 1 ≠ 0 := fun h => h1 (by linear_combination -h)
   have hp : t ^ 2 - t + 1 = 0 := by
     simp only [GeneratedGluing.K41.minpoly] at ht; linear_combination ht
   simp only [T, GeneratedCertified.Cert41.triangulation, Shape.param_zero, Shape.param_one,
     Shape.param_two, Matrix.cons_val_zero, Matrix.cons_val_one,
     GeneratedGluing.K41.z0, GeneratedGluing.K41.z1, one_mul]
-  constructor
-  · rw [show (1 : ℂ) - 1 / t = (t - 1) / t by field_simp]
-    field_simp
-    linear_combination hp
-  · rw [show (1 : ℂ) - 1 / t = (t - 1) / t by field_simp]
-    field_simp
-    linear_combination (t ^ 2 + t - 1) * hp
+  have i1 : 1 / t = 1 - t := by
+    rw [one_div]; exact inv_eq_of_mul_eq_one_right (by linear_combination -hp)
+  have i2 : 1 / (1 - t) = t := by
+    rw [one_div]; exact inv_eq_of_mul_eq_one_right (by linear_combination -hp)
+  have i3 : (1 : ℂ) - (1 - t) = t := by ring
+  have e : t * t⁻¹ = 1 := mul_inv_cancel₀ h0
+  rw [i1, i2, i3, ← inv_pow]
+  exact ⟨e, by linear_combination (t ^ 3 * t⁻¹ ^ 3 + t ^ 2 * t⁻¹ ^ 2 + t * t⁻¹ + 1) * e⟩
 
 /-- Edge equations for the four tabulated knots, at every root, plus the `4_1` cusp. -/
 theorem hyperbolic_knot_shape_fields_edges :

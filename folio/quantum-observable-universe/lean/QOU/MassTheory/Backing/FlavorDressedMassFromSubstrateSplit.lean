@@ -35,10 +35,10 @@ theorem flavor_dressed_mass_from_substrate_split
   refine ⟨h1, ?_, h2⟩
   rw [h1]
   unfold aether_split_factor
-  have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
-  have hq4 : q ^ 4 + 1 ≠ 0 := by positivity
-  rw [zpow_neg, zpow_ofNat]
-  field_simp
-  ring
+  have hu : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+  rw [zpow_neg, zpow_ofNat, inv_div, ← inv_pow]
+  -- `(q - 1)²(1 - q⁻⁴) - (1 - q⁻¹)²(q² - q⁻²)` is a multiple of `q q⁻¹ - 1`
+  linear_combination (m_p + m_n) / 2 / 3 * (q * (q ^ 2 + 1) / (q ^ 4 + 1)) *
+    (-q * q⁻¹ ^ 3 - q * q⁻¹ + 2 * q + 2 * q⁻¹ ^ 3 - q⁻¹ ^ 2 - 1) * hu
 
 end QOU.MassTheory.Backing.FlavorDressedMassFromSubstrateSplit

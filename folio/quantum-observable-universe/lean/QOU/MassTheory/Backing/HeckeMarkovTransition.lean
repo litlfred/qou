@@ -1,6 +1,6 @@
 import HeckeTemperleyLieb.OcneanuTrace
 import Mathlib.Data.Matrix.Basic
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
@@ -17,7 +17,8 @@ import Mathlib.Tactic.NoncommRing
   `e₊ + e₋ = 1` and `σ = q e₊ - qi e₋`.
 * **(ii)** `transition_probabilities`, `transition_rowStochastic`,
   `transition_braid_defect`: `p₊ = q²/(q²+1)`, `p₋ = 1/(q²+1)` sum to `1` and
-  are non-negative over an ordered field; `K = p₊ · 1 + p₋ · P_s` is
+  are non-negative over an ordered commutative ring (`p₊ = q² c₂`, `p₋ = c₂`
+  with `c₂ (q² + 1) = 1`); `K = p₊ · 1 + p₋ · P_s` is
   row-stochastic for every permutation matrix `P_s`; and for any `s₁, s₂` with
   `s₁² = s₂² = 1` and `s₁s₂s₁ = s₂s₁s₂`,
   `K₁K₂K₁ - K₂K₁K₂ = p₊² p₋ (s₁ - s₂)`. For `s₁ ≠ s₂` and `p₊² p₋ ≠ 0` this
@@ -113,15 +114,16 @@ end Idempotents
 
 section Transition
 
-/-- **(ii) Transition probabilities**: `p₊ + p₋ = 1`, both non-negative. -/
+/-- **(ii) Transition probabilities**: with `c₂ (q² + 1) = 1` (so `c₂ = 1/(q²+1)`),
+`p₊ = q² c₂` and `p₋ = c₂` sum to `1` and are non-negative, over any ordered
+commutative ring (ring first, §7c: the division is the unit hypothesis on `q² + 1`). -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/hecke-markov-transition.md
-theorem transition_probabilities {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (q : F) :
-    q ^ 2 / (q ^ 2 + 1) + 1 / (q ^ 2 + 1) = 1 ∧
-      0 ≤ q ^ 2 / (q ^ 2 + 1) ∧ 0 ≤ 1 / (q ^ 2 + 1) := by
+theorem transition_probabilities {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (q c₂ : R) (hc₂ : c₂ * (q ^ 2 + 1) = 1) :
+    q ^ 2 * c₂ + c₂ = 1 ∧ 0 ≤ q ^ 2 * c₂ ∧ 0 ≤ c₂ := by
   have hpos : 0 < q ^ 2 + 1 := by positivity
-  refine ⟨?_, by positivity, by positivity⟩
-  rw [← add_div, div_self hpos.ne']
+  have hc : 0 < c₂ := pos_of_mul_pos_left (by rw [hc₂]; exact one_pos) hpos.le
+  exact ⟨by linear_combination hc₂, mul_nonneg (sq_nonneg q) hc.le, hc.le⟩
 
 /-- **(ii) Row-stochasticity**: `K = p₊ · 1 + p₋ · P_s` has row sums `p₊ + p₋`
 for every permutation matrix `P_s` (`P_s k l = 1` iff `s k = l`), hence `1`. -/
@@ -150,7 +152,7 @@ theorem transition_braid_defect {R : Type*} [CommRing R] {A : Type*} [Ring A] [A
   module
 
 /-- The defect is non-zero when `s₁ ≠ s₂` and `a² b` is a non-zero-divisor on
-`s₁ - s₂` (e.g. `a, b > 0` over an ordered field acting on permutation
+`s₁ - s₂` (e.g. `a, b > 0` over an ordered ring acting on permutation
 matrices). -/
 theorem transition_not_braid {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
     (a b : R) (x y : A) (hx : x * x = 1) (hy : y * y = 1) (hxy : x * y * x = y * x * y)
@@ -239,7 +241,7 @@ theorem trace_s0s1s0 (T : MarkovTrace R A) (h : R)
 parts (i)–(iv) over a commutative ring: spectral idempotents; `p₊ + p₋ = 1`
 (with `c₂ = 1/(q²+1)`) and the braid defect of `Kᵢ = p₊ + p₋ sᵢ`; Markov
 memorylessness; `tr = z^ℓ` on words with distinct generators and
-`tr(σ₀σ₁σ₀) = h z² + z`. Non-negativity of `p₊, p₋` over an ordered field is
+`tr(σ₀σ₁σ₀) = h z² + z`. Non-negativity of `p₊, p₋` over an ordered ring is
 `transition_probabilities`, row-stochasticity `transition_rowStochastic`. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/hecke-markov-transition.md
 theorem hecke_markov_transition (T : MarkovTrace R A) (σ : A) (q qi c c₂ : R)

@@ -14,7 +14,7 @@ export default proposition({
   label: "prop:level-selection-not-linear",
   title: "Linear level-selection is excluded (exponential beats linear)",
   lean: {
-    ref: "qou:QOU.MassTheory.Backing.LevelSelectionNotLinear.level_selection_not_linear_sqrt2",
+    ref: "qou:QOU.Transcendental.MassTheory.Backing.LevelSelectionNotLinear.level_selection_not_linear_sqrt2",
     validation: "not_checked",
   },
   uses: ["prop:tower-geometric-lower-bound"],

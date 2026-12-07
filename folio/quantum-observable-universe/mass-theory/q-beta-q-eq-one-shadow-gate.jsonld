@@ -32,7 +32,7 @@
     "kernel-invariant",
     "no-fit"
   ],
-  "leanRef": "qou:QOU.MassTheory.Backing.QBetaQEqOneShadowGate.shadow_gate",
+  "leanRef": "qou:QOU.Transcendental.MassTheory.Backing.QBetaQEqOneShadowGate.shadow_gate",
   "text": "q-beta-q-eq-one-shadow-gate.md",
   "leanSource": "q-beta-q-eq-one-shadow-gate.lean",
   "provenance": "authored"

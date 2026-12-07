@@ -1,6 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
@@ -14,18 +14,20 @@ import Mathlib.Tactic.LinearCombination
   Both matrices satisfy the quadratic relation and the braid relation, and
   `tr ρ(σ₁⁵) = q⁵ − qi⁵`.
 * The Seifert side: `V_S(T(2,n)) = c · (1 − 1/2 − 1/n)` for any normalisation
-  `c ≠ 0` (the statement's `c = 2π`), so `V_S(T(2,5))/V_S(T(2,3)) = 9/5` when
-  `2, 3, 5` are invertible.
-* Hence the model ratio is `(81/25)(q⁵ − q⁻⁵)`.
+  `c` (the statement's `c = 2π`, carried as an opaque unit, so no transcendental enters),
+  stated with the denominator `2n` cleared; then `V_S(T(2,5))/V_S(T(2,3)) = 9/5` in the
+  cleared form `5 r = 9` when `2` and `3` are units.
+* Hence the model ratio is `(81/25)(q⁵ − q⁻⁵)`, in the cleared form
+  `25 · tr ρ(σ₁⁵) · r² = 81 (q⁵ − qi⁵)`.
 -/
 
 namespace QOU.MassTheory.Backing.MesonKaonPionHeckeSeifert
 
 open Matrix
 
-section Character
-
 variable {R : Type*} [CommRing R]
+
+section Character
 
 /-- `ρ(σ₁)` on the `(2,1)` representation. -/
 def s1 (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![q, qi; 0, -qi]
@@ -52,45 +54,49 @@ end Character
 
 section Seifert
 
-variable {K : Type*} [Field K]
+/-- `v` is the Seifert volume `V_S(T(2,n)) = c · (1 − 1/2 − 1/n)` of the torus knot `T(2,n)`
+for the normalisation `c`, with the denominator `2n` cleared: `2n · v = c · (n − 2)`. -/
+def IsSeifertVol (c : R) (n : ℕ) (v : R) : Prop := 2 * (n : R) * v = c * ((n : R) - 2)
 
-/-- `V_S(T(2,n)) = c · (1 − 1/2 − 1/n)`. -/
-def seifertVol (c : K) (n : ℕ) : K := c * (1 - 1 / 2 - 1 / (n : K))
-
-theorem seifert_ratio (c : K) (hc : c ≠ 0) (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
-    (h5 : (5 : K) ≠ 0) : seifertVol c 5 / seifertVol c 3 = 9 / 5 := by
-  unfold seifertVol
-  push_cast
-  have h6 : (6 : K) ≠ 0 := by
-    have : (6 : K) = 2 * 3 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h3
-  have h10 : (10 : K) ≠ 0 := by
-    have : (10 : K) = 2 * 5 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h5
-  have e3 : (1 - 1 / 2 - 1 / 3 : K) = 1 / 6 := by field_simp; ring
-  have e5 : (1 - 1 / 2 - 1 / 5 : K) = 3 / 10 := by field_simp; ring
-  rw [e3, e5]
-  field_simp
-  ring
+/-- `V_S(T(2,5))/V_S(T(2,3)) = 9/5`: with `r = V₅ · V₃⁻¹`, `5 r = 9` (for `c`, `2`, `3`
+units; `V₃` is then a unit). -/
+theorem seifert_ratio (c V3 V5 : R) (hc : IsUnit c) (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R))
+    (hV3 : IsSeifertVol c 3 V3) (hV5 : IsSeifertVol c 5 V5) :
+    IsUnit V3 ∧ 5 * V5 = 9 * V3 ∧ 5 * (V5 * Ring.inverse V3) = 9 := by
+  unfold IsSeifertVol at hV3 hV5
+  push_cast at hV3 hV5
+  have e3 : 6 * V3 = c := by linear_combination hV3
+  have e5 : 10 * V5 = 3 * c := by linear_combination hV5
+  have h6 : IsUnit (6 : R) := by
+    have := h2.mul h3; norm_num at this; exact this
+  have hu3 : IsUnit V3 := by
+    rw [← e3] at hc; exact isUnit_of_mul_isUnit_right hc
+  have key : 6 * (5 * V5 - 9 * V3) = 0 := by linear_combination 3 * e5 - 9 * e3
+  have h59 : 5 * V5 = 9 * V3 := sub_eq_zero.mp (h6.mul_right_eq_zero.mp key)
+  refine ⟨hu3, h59, ?_⟩
+  rw [← mul_assoc, h59, mul_assoc, Ring.mul_inverse_cancel _ hu3, mul_one]
 
 /-- **`prop:meson-kaon-pion-hecke-seifert`.** With `ρ` the `(2,1)` representation
-and `V_S` normalised by any `c ≠ 0`, the model ratio
-`tr ρ(σ₁⁵) · (V_S(T(2,5))/V_S(T(2,3)))²` equals `(81/25)(q⁵ − q⁻⁵)`. -/
+(`q * qi = 1`) and `V_S` normalised by any unit `c`, the volume ratio
+`r = V_S(T(2,5))/V_S(T(2,3))` satisfies `5 r = 9`, and the model ratio
+`tr ρ(σ₁⁵) · r²` satisfies `25 · tr ρ(σ₁⁵) · r² = 81 (q⁵ − qi⁵)`, i.e. it equals
+`(81/25)(q⁵ − q⁻⁵)` wherever `5` is invertible. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/meson-kaon-pion-hecke-seifert.md
-theorem meson_kaon_pion_hecke_seifert (q c : K) (hq : q ≠ 0) (hc : c ≠ 0)
-    (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K) ≠ 0) :
-    (s1 q q⁻¹ * s1 q q⁻¹ = (q - q⁻¹) • s1 q q⁻¹ + 1 ∧
-      s2 q q⁻¹ * s2 q q⁻¹ = (q - q⁻¹) • s2 q q⁻¹ + 1 ∧
-      s1 q q⁻¹ * s2 q q⁻¹ * s1 q q⁻¹ = s2 q q⁻¹ * s1 q q⁻¹ * s2 q q⁻¹) ∧
-    trace (s1 q q⁻¹ ^ 5) = q ^ 5 - q⁻¹ ^ 5 ∧
-    seifertVol c 5 / seifertVol c 3 = 9 / 5 ∧
-    trace (s1 q q⁻¹ ^ 5) * (seifertVol c 5 / seifertVol c 3) ^ 2
-      = 81 / 25 * (q ^ 5 - q⁻¹ ^ 5) := by
-  have hr := rep21_relations q q⁻¹ (mul_inv_cancel₀ hq)
-  have ht := chi21_sigma1_pow5 q q⁻¹
-  have hs := seifert_ratio c hc h2 h3 h5
+theorem meson_kaon_pion_hecke_seifert (q qi c V3 V5 : R) (hq : q * qi = 1) (hc : IsUnit c)
+    (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R))
+    (hV3 : IsSeifertVol c 3 V3) (hV5 : IsSeifertVol c 5 V5) :
+    (s1 q qi * s1 q qi = (q - qi) • s1 q qi + 1 ∧
+      s2 q qi * s2 q qi = (q - qi) • s2 q qi + 1 ∧
+      s1 q qi * s2 q qi * s1 q qi = s2 q qi * s1 q qi * s2 q qi) ∧
+    trace (s1 q qi ^ 5) = q ^ 5 - qi ^ 5 ∧
+    5 * (V5 * Ring.inverse V3) = 9 ∧
+    25 * (trace (s1 q qi ^ 5) * (V5 * Ring.inverse V3) ^ 2) = 81 * (q ^ 5 - qi ^ 5) := by
+  have hr := rep21_relations q qi hq
+  have ht := chi21_sigma1_pow5 q qi
+  obtain ⟨-, -, hs⟩ := seifert_ratio c V3 V5 hc h2 h3 hV3 hV5
   refine ⟨hr, ht, hs, ?_⟩
-  rw [ht, hs, div_pow]; norm_num; ring
+  rw [ht]
+  linear_combination (q ^ 5 - qi ^ 5) * (5 * (V5 * Ring.inverse V3) + 9) * hs
 
 end Seifert
 

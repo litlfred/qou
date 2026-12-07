@@ -11,12 +11,15 @@ The three numbered items, for real `q > 1`, `h = q − q⁻¹`, `[n]_q = (qⁿ �
 These are genuinely archimedean (`HasSum` over `ℝ`); the cleared ring identities behind them
 are `QCalculus.BraidKnot.QDilogCoeffHasSum` and `QCalculus.BraidKnot.MTowerPrefactor`.
 
+Archimedean step: T2 mtower_q_base (the geometric towers `Σ_m q^{-(2m+1)n}` summed at a real
+`q > 1`; item (3) is the cleared ring identity read over `ℝ`).
+
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/mtower-q-base.md
 -/
 
 set_option autoImplicit false
 
-namespace QOU.MassTheory.Backing.MtowerQBase
+namespace QOU.Transcendental.MassTheory.Backing.MtowerQBase
 
 open QOU.BraidKnot
 
@@ -31,4 +34,4 @@ theorem mtower_q_base (q : ℝ) (hq : 1 < q) :
     MTowerPrefactor.radial_weights_hasSum q hq,
     MTowerPrefactor.markov_param_convD q (by linarith)⟩
 
-end QOU.MassTheory.Backing.MtowerQBase
+end QOU.Transcendental.MassTheory.Backing.MtowerQBase

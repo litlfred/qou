@@ -76,10 +76,12 @@ noncomputable def ocneanuFactor (q : ℝ) (c : ℤ) : ℝ :=
 /-- The factor vanishes at content `-2`. -/
 theorem ocneanuFactor_neg_two {q : ℝ} (hq : q ≠ 0) : ocneanuFactor q (-2) = 0 := by
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have hu : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ h1
+  have hi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
   simp only [ocneanuFactor, zM, neg_neg]
   rw [zpow_neg]; simp only [zpow_ofNat]
-  field_simp
-  ring
+  rw [div_eq_mul_inv, ← inv_pow]
+  linear_combination ((q ^ 2 + 1)⁻¹ * q * (q * q⁻¹ + 1) - q) * hi - q * (q ^ 2 - 1) * hu
 
 /-- **Proposition (`prop:wedderburn-weight-canonical`).**  For real `q > 0` and every
 Young diagram `μ`:

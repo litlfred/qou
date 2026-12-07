@@ -1,11 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.Ring.Parity
 import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
-# Backing for `prop:eigenvalue-product-expansion`
+# Backing for `prop:eigenvalue-product-expansion` (ring part)
 
 The symmetric-channel eigenvalue product of a crossing word, built **crossing by
 crossing**: in the Hoefsmit basis a crossing `c·T₁ + d·I` has symmetric eigenvalue
@@ -14,24 +14,20 @@ crossing**: in the Hoefsmit basis a crossing `c·T₁ + d·I` has symmetric eige
 `C(Z,2)` pp, `C(N,2)` nn and `Z·N` pn crossings, and
 
   `Λ_sym = (q)^{C(Z,2)} · (q − h)^{C(N,2)} · (q − h/2)^{ZN}
-         = q^{(Z−N)(A−1)/2} · ([2]_q/2)^{ZN}`  (`= lambdaSym q Z N`),
+         = q^{(Z−N)(A−1)/2} · ([2]_q/2)^{ZN}`.
 
-and for real `q > 0`, with `ℓ = ln q`, `ℓ₂ = ln([2]_q/2)`, `T = (Z − N)/2`:
-
-  `ln|Λ_sym| = ℓ₂·A²/4 + ℓ·T·A − ℓ·T − ℓ₂·T²`.
-
-The closed form is not assumed: the left side is the crossing product.
+Ring first (§7c): over any commutative ring with `q` a unit, and with no `2` inverted
+(divided-power rule): each pn crossing is recorded doubled, `2·(1, −h/2) = (2, −h)`, with
+eigenvalue `2q − h = [2]_q`, so the ring statement is the identity for `2^{ZN} Λ_sym`
+(`crossingProductTwo_eq`). The four-term logarithmic expansion is stated in the
+logarithmic ring symbols `ℓ = ln q`, `ℓ₂ = ln([2]_q/2)` with its denominator `4` cleared
+(`log_lambdaSym_expansion_alg`). The real specialisation `q > 0` with `Real.log` is
+`QOU.Transcendental.MassTheory.Backing.EigenvalueProductExpansion`.
 -/
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/eigenvalue-product-expansion.md
 
 namespace QOU.MassTheory.Backing.EigenvalueProductExpansion
-
-/-! Definitions reproduced from `QOU.BraidsAndKnots.eigenvalue_product_expansion`
-(its olean in this cache is stale), so this file is self-contained. -/
-
-/-- The `q`-integer `[2]_q = q + q⁻¹` over any field `K`. -/
-def qInt2 {K : Type*} [Field K] (q : K) : K := q + q⁻¹
 
 /-- Exact integer exponent `((Z − N)(Z + N − 1)) / 2 : ℤ`. -/
 def halfCrossingExp (Z N : ℕ) : ℤ :=
@@ -53,46 +49,6 @@ theorem two_mul_halfCrossingExp (Z N : ℕ) :
   rw [show m + m = 2 * m by ring] at hm
   rw [hm, Int.mul_ediv_cancel_left _ (by decide)]
 
-/-- The symmetric-channel eigenvalue product over any field `K`:
-`Λ_sym(q; Z, N) = q^{halfCrossingExp Z N} · ([2]_q / 2)^{Z · N}`. -/
-def lambdaSym {K : Type*} [Field K] (q : K) (Z N : ℕ) : K :=
-  q ^ (halfCrossingExp Z N) * (qInt2 q / 2) ^ (Z * N)
-
-/-- **Algebraic four-term logarithmic expansion** over any characteristic-zero field `K`
-in the logarithmic ring symbols `ℓ` (`ln q`) and `ℓ₂` (`ln([2]_q/2)`). -/
--- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/eigenvalue-product-expansion.md
-theorem log_lambdaSym_expansion_alg {K : Type*} [Field K] [CharZero K]
-    (ell ell2 : K) (Z N : ℕ) :
-    let A : K := (Z : K) + N
-    let T : K := ((Z : K) - N) / 2
-    ell * (halfCrossingExp Z N : K) + ell2 * ((Z * N : ℕ) : K)
-      = ell2 * A ^ 2 / 4 + ell * T * A - ell * T - ell2 * T ^ 2 := by
-  intro A T
-  have h2 : (2 : K) ≠ 0 := by norm_num
-  have h4 : (4 : K) ≠ 0 := by norm_num
-  have hexp : (halfCrossingExp Z N : K) = T * (A - 1) := by
-    have hZ := congrArg (Int.cast : ℤ → K) (two_mul_halfCrossingExp Z N)
-    push_cast at hZ
-    simp only [A, T]
-    field_simp
-    linear_combination hZ
-  have hZN : ((Z * N : ℕ) : K) = A ^ 2 / 4 - T ^ 2 := by
-    simp only [A, T]
-    push_cast
-    field_simp
-    ring
-  rw [hexp, hZN]
-  ring
-
-/-- Symmetric eigenvalue `c·q + d` of a crossing `c·T₁ + d·I` (`T₁ = diag(q, −q⁻¹)`). -/
-def symEig {K : Type*} [Field K] (q c d : K) : K := c * q + d
-
-/-- Product of one symmetric eigenvalue per crossing: `C(Z,2)` pp crossings `(1, 0)`,
-`C(N,2)` nn crossings `(1, −h)`, `Z·N` pn crossings `(1, −h/2)`. -/
-def crossingProduct {K : Type*} [Field K] (q : K) (Z N : ℕ) : K :=
-  let h := q - q⁻¹
-  symEig q 1 0 ^ Z.choose 2 * symEig q 1 (-h) ^ N.choose 2 * symEig q 1 (-(h / 2)) ^ (Z * N)
-
 theorem two_mul_choose_two (n : ℕ) : 2 * (n.choose 2 : ℤ) = (n : ℤ) * ((n : ℤ) - 1) := by
   induction n with
   | zero => simp
@@ -109,40 +65,53 @@ theorem halfCrossingExp_eq (Z N : ℕ) :
     rw [h]; linear_combination -hz + hn
   omega
 
-/-- **Crossing product = closed form**, over any field with `q ≠ 0`, `2 ≠ 0`. -/
-theorem crossingProduct_eq_lambdaSym {K : Type*} [Field K] (q : K) (hq : q ≠ 0)
-    (h2 : (2 : K) ≠ 0) (Z N : ℕ) :
-    crossingProduct q Z N = lambdaSym q Z N := by
-  unfold crossingProduct lambdaSym symEig qInt2
-  have e1 : (1 : K) * q + 0 = q := by ring
-  have e2 : (1 : K) * q + -(q - q⁻¹) = q⁻¹ := by ring
-  have e3 : (1 : K) * q + -((q - q⁻¹) / 2) = (q + q⁻¹) / 2 := by field_simp; ring
-  dsimp only
-  rw [e1, e2, e3, halfCrossingExp_eq, zpow_sub₀ hq, zpow_natCast, zpow_natCast, inv_pow,
-    div_eq_mul_inv, div_eq_mul_inv]
+section Ring
 
-/-- **`prop:eigenvalue-product-expansion`.** For real `q > 0` the crossing product
-equals `q^{T(A−1)}·([2]_q/2)^{ZN}` and its log has the four-term expansion. -/
-theorem eigenvalue_product_expansion (q : ℝ) (hq : 0 < q) (Z N : ℕ) :
-    crossingProduct q Z N = q ^ halfCrossingExp Z N * (qInt2 q / 2) ^ (Z * N) ∧
-    (2 * (halfCrossingExp Z N : ℝ) = ((Z : ℝ) - N) * (((Z : ℝ) + N) - 1)) ∧
-    Real.log |crossingProduct q Z N|
-      = Real.log (qInt2 q / 2) * ((Z : ℝ) + N) ^ 2 / 4
-        + Real.log q * (((Z : ℝ) - N) / 2) * ((Z : ℝ) + N)
-        - Real.log q * (((Z : ℝ) - N) / 2)
-        - Real.log (qInt2 q / 2) * (((Z : ℝ) - N) / 2) ^ 2 := by
-  have hc := crossingProduct_eq_lambdaSym q hq.ne' two_ne_zero Z N
-  have h2 : 0 < qInt2 q / 2 := by unfold qInt2; positivity
-  refine ⟨hc, ?_, ?_⟩
-  · have := congrArg (Int.cast : ℤ → ℝ) (two_mul_halfCrossingExp Z N)
-    push_cast at this; linarith
-  rw [hc]
-  unfold lambdaSym
-  rw [abs_of_pos (mul_pos (zpow_pos hq _) (pow_pos h2 _)),
-    Real.log_mul (zpow_pos hq _).ne' (pow_pos h2 _).ne', Real.log_zpow, Real.log_pow]
-  have h := log_lambdaSym_expansion_alg (Real.log q) (Real.log (qInt2 q / 2)) Z N
-  dsimp only at h
-  rw [mul_comm _ (Real.log q), mul_comm _ (Real.log (qInt2 q / 2))]
-  exact h
+variable {R : Type*} [CommRing R]
+
+/-- The `q`-integer `[2]_q = q + q⁻¹` of a unit `q`. -/
+def qInt2 (q : Rˣ) : R := q + ↑q⁻¹
+
+/-- Symmetric eigenvalue `c·q + d` of a crossing `c·T₁ + d·I` (`T₁ = diag(q, −q⁻¹)`). -/
+def symEig (q c d : R) : R := c * q + d
+
+/-- Product of one symmetric eigenvalue per crossing, the pn crossings doubled:
+`C(Z,2)` pp crossings `(1, 0)`, `C(N,2)` nn crossings `(1, −h)`, `Z·N` pn crossings
+`2·(1, −h/2) = (2, −h)`. This is `2^{ZN} · Λ_sym`, with no `2` inverted. -/
+def crossingProductTwo (q : Rˣ) (Z N : ℕ) : R :=
+  let h : R := q - ↑q⁻¹
+  symEig (q : R) 1 0 ^ Z.choose 2 * symEig (q : R) 1 (-h) ^ N.choose 2 *
+    symEig (q : R) 2 (-h) ^ (Z * N)
+
+/-- The closed form `2^{ZN} Λ_sym = q^{halfCrossingExp Z N} · [2]_q^{Z·N}`. -/
+def lambdaSymTwo (q : Rˣ) (Z N : ℕ) : R :=
+  ((q ^ halfCrossingExp Z N : Rˣ) : R) * qInt2 q ^ (Z * N)
+
+/-- **Crossing product = closed form**, over any commutative ring with `q` a unit. -/
+theorem crossingProductTwo_eq (q : Rˣ) (Z N : ℕ) :
+    crossingProductTwo q Z N = lambdaSymTwo q Z N := by
+  unfold crossingProductTwo lambdaSymTwo symEig qInt2
+  have e1 : (1 : R) * q + 0 = q := by ring
+  have e2 : (1 : R) * q + -((q : R) - ↑q⁻¹) = ↑q⁻¹ := by ring
+  have e3 : (2 : R) * q + -((q : R) - ↑q⁻¹) = q + ↑q⁻¹ := by ring
+  dsimp only
+  rw [e1, e2, e3, halfCrossingExp_eq, zpow_sub, zpow_natCast, zpow_natCast, ← inv_pow,
+    Units.val_mul, Units.val_pow_eq_pow_val, Units.val_pow_eq_pow_val]
+
+/-- **Algebraic four-term logarithmic expansion** over any commutative ring, in the
+logarithmic ring symbols `ℓ` (`ln q`) and `ℓ₂` (`ln([2]_q/2)`), with `A = Z + N`,
+`2T = Z − N` and the denominator `4` cleared:
+`4 (ℓ·e + ℓ₂·ZN) = ℓ₂ A² + 2ℓ (2T) A − 2ℓ (2T) − ℓ₂ (2T)²`, i.e.
+`ℓ·e + ℓ₂·ZN = ℓ₂A²/4 + ℓTA − ℓT − ℓ₂T²`. -/
+-- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/eigenvalue-product-expansion.md
+theorem log_lambdaSym_expansion_alg (ell ell2 : R) (Z N : ℕ) :
+    4 * (ell * (halfCrossingExp Z N : R) + ell2 * ((Z * N : ℕ) : R))
+      = ell2 * ((Z : R) + N) ^ 2 + 2 * ell * ((Z : R) - N) * ((Z : R) + N)
+        - 2 * ell * ((Z : R) - N) - ell2 * ((Z : R) - N) ^ 2 := by
+  have hZ := congrArg (Int.cast : ℤ → R) (two_mul_halfCrossingExp Z N)
+  push_cast at hZ ⊢
+  linear_combination (2 * ell) * hZ
+
+end Ring
 
 end QOU.MassTheory.Backing.EigenvalueProductExpansion

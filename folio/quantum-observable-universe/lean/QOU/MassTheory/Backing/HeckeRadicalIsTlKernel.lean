@@ -26,6 +26,12 @@ open QOU.QBeta.TemperleyLiebTower QOU.QBeta.MarkovTraceQuotient
 
 variable {K : Type*} [Field K] [CharZero K]
 
+omit [CharZero K] in
+/-- `q · (q + q⁻¹) = q² + 1`: the loop value `δ = q + q⁻¹` in the cleared form the skein
+quotient takes. -/
+theorem q_mul_delta {q : K} (hq0 : q ≠ 0) : q * (q + q⁻¹) = q ^ 2 + 1 := by
+  rw [mul_add, mul_inv_cancel₀ hq0, sq]
+
 /-- **Part 3 over any `CharZero` field**: the skein relator `U₁U₂U₁ - q²U₁` lies in `ker π`
 but not in the trace radical. -/
 theorem ker_not_le_rad_two {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
@@ -52,16 +58,16 @@ an algebra isomorphism `H_n(q)/rad ≃ₐ TL_{n+1}(δ)` sends `σ_i + rad ↦ q 
 quotient map kills exactly `rad`; and at `n = 2` some element of `ker π` is not in `rad`. -/
 theorem hecke_radical_is_tl_kernel {q : K} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
-    (∀ i : Fin n, skeinToTL hq0 n (δ := q + q⁻¹) (by field_simp) (Hecke.σ K q q⁻¹ n i)
+    (∀ i : Fin n, skeinToTL hq0 n (δ := q + q⁻¹) (q_mul_delta hq0) (Hecke.σ K q q⁻¹ n i)
         = e K (q + q⁻¹) adjFin i - algebraMap K _ q⁻¹)
-    ∧ (∀ y : Hecke K q q⁻¹ n, y ∈ tlKernelPulled hq0 n (δ := q + q⁻¹) (by field_simp)
+    ∧ (∀ y : Hecke K q q⁻¹ n, y ∈ tlKernelPulled hq0 n (δ := q + q⁻¹) (q_mul_delta hq0)
         ↔ theta q hq0 n y ∈ traceRadical (⇑(SeminormalRep.wtrace q hq0 hq2 n)))
     ∧ (∀ x : Hecke K q q⁻¹ n, theta q hq0 n (theta q hq0 n x) = x)
     ∧ (∀ x : Hecke K q q⁻¹ n,
         proj q hq0 hq2 n x = 0 ↔ x ∈ traceRadical (⇑(SeminormalRep.wtrace q hq0 hq2 n)))
     ∧ (∃ Φ : Quot q hq0 hq2 n ≃ₐ[K] TLFin K (q + q⁻¹) n, ∀ i : Fin n,
         Φ (proj q hq0 hq2 n (Hecke.σ K q q⁻¹ n i)) = algebraMap K _ q - e K (q + q⁻¹) adjFin i)
-    ∧ (∃ x ∈ tlKernelPulled hq0 2 (δ := q + q⁻¹) (by field_simp),
+    ∧ (∃ x ∈ tlKernelPulled hq0 2 (δ := q + q⁻¹) (q_mul_delta hq0),
         x ∉ traceRadical (⇑(SeminormalRep.wtrace q hq0 hq2 2))) :=
   ⟨skeinToTL_σ hq0 n, mem_tlKernelPulled_iff hq0 hq2 _ n, theta_theta q hq0 n,
     proj_eq_zero_iff hq0 hq2 n, ⟨traceQuotTLEquiv hq0 hq2 n, traceQuotTLEquiv_σ hq0 hq2 n⟩,

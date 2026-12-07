@@ -6,11 +6,12 @@ import HeckeTemperleyLieb.OcneanuWeight
 
 Backs `prop:knot-factor-spectral-form`.
 
-* **Spectral identity** (any field `K`, any `K`-algebra `A`): let `e_λ` be elements with
-  `Σ e_λ = 1` and `χ_λ` linear functionals with `χ_μ(e_λ x) = δ_{μλ} χ_λ(x)` (the defining
+* **Spectral identity** (any commutative ring `R`, any `R`-algebra `A`): let `e_λ` be
+  elements with `Σ e_λ = 1` and `χ_λ` linear functionals with `χ_μ(e_λ x) = δ_{μλ} χ_λ(x)` (the defining
   property of the central idempotents and irreducible characters of a split semisimple
-  algebra), `d_λ = χ_λ(1) ≠ 0`, `τ = Σ y_λ χ_λ` with `τ(1) = 1`, and
-  `π(x) = Σ (χ_λ(x)/d_λ) e_λ`.  Then `τ(π β · β*) = τ(π β · π β*) = Σ w_λ χ_λ(β)χ_λ(β*)/d_λ²`
+  algebra), `d_λ = χ_λ(1)` a unit, `τ = Σ y_λ χ_λ` with `τ(1) = 1`, and
+  `π(x) = Σ (χ_λ(x)/d_λ) e_λ` (`1/d_λ` written `Ring.inverse d_λ`).  Then
+  `τ(π β · β*) = τ(π β · π β*) = Σ w_λ χ_λ(β)χ_λ(β*)/d_λ²`
   with `w_λ = τ(e_λ) = y_λ d_λ`, `Σ w_λ = 1`, and the value at `β = β* = 1` is `1`.
 * **Two-row survival** (Hecke algebra `H_n(q)`, `q ≠ 0` not a root of unity): EVERY Markov
   trace at `z = q³/(q²+1)` is `Σ_ν y_ν tr ρ_ν` with Ocneanu weights `y_ν`
@@ -26,19 +27,20 @@ open scoped BigOperators
 
 section Spectral
 
-variable {K A ι : Type*} [Field K] [Ring A] [Algebra K A] [Fintype ι] [DecidableEq ι]
-  (e : ι → A) (χ : ι → A →ₗ[K] K) (y : ι → K)
+variable {R A ι : Type*} [CommRing R] [Ring A] [Algebra R A] [Fintype ι] [DecidableEq ι]
+  (e : ι → A) (χ : ι → A →ₗ[R] R) (y : ι → R)
 
 /-- The Markov-type trace `τ = Σ_λ y_λ χ_λ`. -/
-def tau (x : A) : K := ∑ l, y l * χ l x
+def tau (x : A) : R := ∑ l, y l * χ l x
 
-/-- The projection onto the centre, `π(x) = Σ_λ (χ_λ(x)/d_λ) e_λ`. -/
-def proj (x : A) : A := ∑ l, (χ l x / χ l 1) • e l
+/-- The projection onto the centre, `π(x) = Σ_λ (χ_λ(x)/d_λ) e_λ`, with `d_λ⁻¹` written
+`Ring.inverse d_λ`. -/
+noncomputable def proj (x : A) : A := ∑ l, (χ l x * Ring.inverse (χ l 1)) • e l
 
 variable {e χ y}
 
 theorem tau_smul_e_mul (hχe : ∀ m l x, χ m (e l * x) = if m = l then χ l x else 0)
-    (c : ι → K) (x : A) :
+    (c : ι → R) (x : A) :
     tau χ y ((∑ l, c l • e l) * x) = ∑ l, y l * c l * χ l x := by
   unfold tau
   simp only [Finset.sum_mul, smul_mul_assoc, map_sum, map_smul, hχe, smul_eq_mul, mul_ite,
@@ -47,44 +49,48 @@ theorem tau_smul_e_mul (hχe : ∀ m l x, χ m (e l * x) = if m = l then χ l x 
   ring
 
 theorem chi_proj (hχe : ∀ m l x, χ m (e l * x) = if m = l then χ l x else 0)
-    (hd : ∀ l, χ l 1 ≠ 0) (m : ι) (x : A) : χ m (proj e χ x) = χ m x := by
+    (hd : ∀ l, IsUnit (χ l 1)) (m : ι) (x : A) : χ m (proj e χ x) = χ m x := by
   unfold proj
   have : ∀ l, χ m (e l) = if m = l then χ l 1 else 0 := fun l => by
     simpa using hχe m l 1
   simp only [map_sum, map_smul, this, smul_eq_mul, mul_ite, mul_zero, Finset.sum_ite_eq,
     Finset.mem_univ, if_true]
-  exact div_mul_cancel₀ _ (hd m)
+  linear_combination (χ m x) * Ring.inverse_mul_cancel _ (hd m)
 
-/-- **The spectral form of the knot factor.** -/
+/-- **The spectral form of the knot factor**, over any commutative ring `R` with every
+`d_λ = χ_λ(1)` a unit; quotients are written with `Ring.inverse`. -/
 theorem knot_factor_spectral_form
     (hχe : ∀ m l x, χ m (e l * x) = if m = l then χ l x else 0)
-    (hsum : ∑ l, e l = 1) (hd : ∀ l, χ l 1 ≠ 0) (hτ : tau χ y 1 = 1) (b b' : A) :
-    tau χ y (proj e χ b * b') / tau χ y 1 = tau χ y (proj e χ b * proj e χ b')
+    (hsum : ∑ l, e l = 1) (hd : ∀ l, IsUnit (χ l 1)) (hτ : tau χ y 1 = 1) (b b' : A) :
+    tau χ y (proj e χ b * b') * Ring.inverse (tau χ y 1) = tau χ y (proj e χ b * proj e χ b')
     ∧ tau χ y (proj e χ b * proj e χ b')
-        = ∑ l, tau χ y (e l) * (χ l b * χ l b') / (χ l 1) ^ 2
+        = ∑ l, tau χ y (e l) * (χ l b * χ l b') * Ring.inverse (χ l 1) ^ 2
     ∧ (∀ l, tau χ y (e l) = y l * χ l 1)
     ∧ ∑ l, tau χ y (e l) = 1
-    ∧ tau χ y (proj e χ 1 * 1) / tau χ y 1 = 1 := by
+    ∧ tau χ y (proj e χ 1 * 1) * Ring.inverse (tau χ y 1) = 1 := by
   have he : ∀ l, tau χ y (e l) = y l * χ l 1 := fun l => by
     unfold tau
     simp only [show ∀ m, χ m (e l) = χ m (e l * 1) from fun m => by rw [mul_one], hχe,
       mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-  have key : ∀ x, tau χ y (proj e χ b * x) = ∑ l, y l * (χ l b / χ l 1) * χ l x :=
+  have key : ∀ x, tau χ y (proj e χ b * x)
+      = ∑ l, y l * (χ l b * Ring.inverse (χ l 1)) * χ l x :=
     fun x => tau_smul_e_mul hχe _ x
   have hsumw : ∑ l, tau χ y (e l) = 1 := by
     rw [← hτ, ← hsum]; unfold tau; rw [Finset.sum_comm]; simp [map_sum, Finset.mul_sum]
   refine ⟨?_, ?_, he, hsumw, ?_⟩
-  · rw [hτ, div_one, key, key]
+  · rw [hτ, Ring.inverse_one, mul_one, key, key]
     simp only [chi_proj hχe hd]
   · rw [key]
     refine Finset.sum_congr rfl fun l _ => ?_
     rw [chi_proj hχe hd, he]
-    field_simp [hd l]
-  · rw [hτ, div_one, ← hsumw]
-    have := tau_smul_e_mul (y := y) hχe (fun l => χ l 1 / χ l 1) (1 : A)
+    linear_combination (-(y l * χ l b * χ l b' * Ring.inverse (χ l 1)))
+      * Ring.mul_inverse_cancel _ (hd l)
+  · rw [hτ, Ring.inverse_one, mul_one, ← hsumw]
+    have := tau_smul_e_mul (y := y) hχe (fun l => χ l 1 * Ring.inverse (χ l 1)) (1 : A)
     rw [proj, this]
     refine Finset.sum_congr rfl fun l _ => ?_
-    rw [he]; field_simp [hd l]
+    rw [he]
+    linear_combination (y l * χ l 1) * Ring.mul_inverse_cancel _ (hd l)
 
 end Spectral
 
@@ -92,6 +98,10 @@ section TwoRow
 
 open QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
 
+/- The one field binder of this file. Two-row survival goes through the split semisimple
+decomposition `eq_wtrace_of_markov` of a Markov trace into seminormal block traces; the
+seminormal matrices have entries `1/[c]_q` (content differences), which are not defined over
+`ℤ[q, q⁻¹]`, and over that ring the Hecke algebra is not split semisimple. -/
 variable {K : Type*} [Field K]
 
 /-- **Two-row survival.**  Every Markov trace on the Hecke tower at `z = q³/(q²+1)` is a
@@ -111,24 +121,22 @@ theorem markov_trace_two_row (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.Not
   · rw [ocneanuWeight_conventionD_eq_zero_of_three_rows q hq21 ν.1 (Nat.pos_of_ne_zero h),
       zero_mul]
 
-end TwoRow
-
-open QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep in
 /-- **Proposition (`prop:knot-factor-spectral-form`), bundled**: the spectral identity in
-every algebra with the central-idempotent/character structure, and the two-row survival of the
-Markov trace at `z = q³/(q²+1)` on the Hecke tower. -/
+every algebra over a commutative ring with the central-idempotent/character structure (unit
+dimensions), and, for every field `K`, the two-row survival of the Markov trace at
+`z = q³/(q²+1)` on the Hecke tower over `K`. -/
 theorem knot_factor_spectral_derivation :
-    (∀ {K A ι : Type} [Field K] [Ring A] [Algebra K A] [Fintype ι] [DecidableEq ι]
-      (e : ι → A) (χ : ι → A →ₗ[K] K) (y : ι → K),
+    (∀ {R A ι : Type} [CommRing R] [Ring A] [Algebra R A] [Fintype ι] [DecidableEq ι]
+      (e : ι → A) (χ : ι → A →ₗ[R] R) (y : ι → R),
       (∀ m l x, χ m (e l * x) = if m = l then χ l x else 0) → ∑ l, e l = 1 →
-      (∀ l, χ l 1 ≠ 0) → tau χ y 1 = 1 → ∀ b b' : A,
-      tau χ y (proj e χ b * b') / tau χ y 1 = tau χ y (proj e χ b * proj e χ b')
+      (∀ l, IsUnit (χ l 1)) → tau χ y 1 = 1 → ∀ b b' : A,
+      tau χ y (proj e χ b * b') * Ring.inverse (tau χ y 1) = tau χ y (proj e χ b * proj e χ b')
       ∧ tau χ y (proj e χ b * proj e χ b')
-          = ∑ l, tau χ y (e l) * (χ l b * χ l b') / (χ l 1) ^ 2
+          = ∑ l, tau χ y (e l) * (χ l b * χ l b') * Ring.inverse (χ l 1) ^ 2
       ∧ (∀ l, tau χ y (e l) = y l * χ l 1)
       ∧ ∑ l, tau χ y (e l) = 1
-      ∧ tau χ y (proj e χ 1 * 1) / tau χ y 1 = 1)
-    ∧ (∀ {K : Type} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q),
+      ∧ tau χ y (proj e χ 1 * 1) * Ring.inverse (tau χ y 1) = 1)
+    ∧ (∀ (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q),
       q ^ 2 + 1 ≠ 0 → (∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1) →
       ∀ (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ (q ^ 3 / (q ^ 2 + 1))) (n : ℕ)
         (x : QOU.SchurWeyl.Hecke K q q⁻¹ n),
@@ -139,5 +147,7 @@ theorem knot_factor_spectral_derivation :
         else 0) :=
   ⟨fun _ _ _ hχe hsum hd hτ b b' => knot_factor_spectral_form hχe hsum hd hτ b b',
     fun q hq0 hq2 hq21 hgen T n x => markov_trace_two_row q hq0 hq2 hq21 hgen T n x⟩
+
+end TwoRow
 
 end QOU.MassTheory.Backing.KnotFactorSpectralDerivation

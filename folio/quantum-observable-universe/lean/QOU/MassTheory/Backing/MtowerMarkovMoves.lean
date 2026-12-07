@@ -64,7 +64,7 @@ theorem move (htower : ∀ k ≤ n, ∀ y, T.E k (T.E n y) = T.E k y)
     exact mul_div_mul_left _ _ (pow_ne_zero 2 hw)
   · unfold MarkovTower.ratio
     rw [T.E_top, hEk n le_rfl, T.N_smul, T.E_fix n x hx, hN]
-    field_simp
+    exact mul_div_mul_right _ _ hNx
 
 /-- **The inverse move `x ↦ x (s − h)`.** The letter `s − h` is self-adjoint, satisfies
 `(s − h)² = 1 − h (s − h)` and the Markov rule with constant `w − h`. -/
@@ -100,7 +100,8 @@ theorem convD_appended (q : ℝ) (hq : 0 < q) :
   have hq0 : q ≠ 0 := hq.ne'
   have h2 : q ^ 2 + 1 ≠ 0 := by positivity
   have hzb : q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹) = 1 / (q * (q ^ 2 + 1)) := by
-    field_simp; ring
+    rw [eq_div_iff (mul_ne_zero hq0 h2)]
+    linear_combination q ^ 4 * mul_inv_cancel₀ h2 + (q ^ 2 + 1) * mul_inv_cancel₀ hq0
   refine ⟨hzb, ?_, ?_⟩
   · unfold ratioPos; simp only [Ring.inverse_eq_inv', div_eq_mul_inv]
   · rw [hzb]; unfold ratioNeg; simp only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul]

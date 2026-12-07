@@ -32,6 +32,21 @@ theorem remainder_transfer {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrd
   have h3 : S * |Lapprox| ≤ S * eps := mul_le_mul_of_nonneg_left herr hS.le
   linarith
 
+/-- The `ε¹` mode of the `q`-Bessel jet with its factorial denominators cleared
+(divided-power form, no factorial inverted): `4 · k! (ν+k)! · [X^k] 𝒥_ν^{(1)} =
+-(-1)^k (k(k-1) + (ν+k)(ν+k-1))`. -/
+theorem coeffEps_one_qBesselPerturbJet_cleared (ν k : ℕ) :
+    4 * (((k.factorial : ℚ) * ((ν + k).factorial : ℚ)) *
+        PowerSeries.coeff k (coeffEps 1 (qBesselPerturbJet ν))) =
+      -((-1 : ℚ) ^ k *
+        ((k : ℚ) * ((k : ℚ) - 1) + ((ν + k : ℕ) : ℚ) * (((ν + k : ℕ) : ℚ) - 1))) := by
+  rw [coeffEps_one_qBesselPerturbJet]
+  generalize hF : ((k.factorial : ℚ) * ((ν + k).factorial : ℚ)) = F
+  have hF0 : F ≠ 0 := by rw [← hF]; positivity
+  generalize ((k : ℚ) * ((k : ℚ) - 1) + ((ν + k : ℕ) : ℚ) * (((ν + k : ℕ) : ℚ) - 1)) = B
+  calc 4 * (F * (-((-1 : ℚ) ^ k / F) * B / 4)) = -((-1 : ℚ) ^ k * B) * (F * F⁻¹) := by ring
+    _ = -((-1 : ℚ) ^ k * B) := by rw [mul_inv_cancel₀ hF0, mul_one]
+
 /-- **`thm:categorical-polyjets-and-q-perturbations`**, all three parts.
 
 Part 1: decimation/Euler intertwining `Δ_N (P(ϑ) f) = P(Nϑ) (Δ_N f)` over any `CommRing R`
@@ -46,7 +61,8 @@ non-Eisenstein; `-ln(1-X)` and `exp` are transcendental; and the remainder trans
 Part 3: transcendence lifts through `ε = 0`; the `q`-Pochhammer factorisation at
 `q = 1 + ε`; `[k]!_{1+ε}` has constant term `k!` and `ε`-coefficient `k!·k(k-1)/4`;
 `𝒥_ν(0, X) = J_ν^S`; its `ε¹` mode; and the little `q`-Jacobi coefficients
-`n(n+1)`, `n(n+1)`, `n(n+1)(2n²+2n-1)/6`. -/
+`n(n+1)`, `n(n+1)`, `n(n+1)(2n²+2n-1)/6`. Factorial denominators are stated cleared
+(divided-power form). -/
 theorem categorical_polyjets_and_q_perturbations :
     -- Part 1
     (∀ {R : Type*} [CommRing R] (N : ℕ) (P : Polynomial R) (f : PowerSeries R),
@@ -81,9 +97,10 @@ theorem categorical_polyjets_and_q_perturbations :
     (∀ ν : ℕ, evalEpsZero (qBesselPerturbJet ν) = classicalBesselSiegelJet ν) ∧
     (∀ ν : ℕ, IsTranscendentalFormalJet (classicalBesselSiegelJet ν) →
       ¬ IsPerturbativelyAlgebraicJet (qBesselPerturbJet ν)) ∧
-    (∀ ν k : ℕ, PowerSeries.coeff k (coeffEps 1 (qBesselPerturbJet ν)) =
-      -((-1 : ℚ) ^ k / ((k.factorial : ℚ) * ((ν + k).factorial : ℚ))) *
-        ((k : ℚ) * ((k : ℚ) - 1) + ((ν + k : ℕ) : ℚ) * (((ν + k : ℕ) : ℚ) - 1)) / 4) ∧
+    (∀ ν k : ℕ, 4 * (((k.factorial : ℚ) * ((ν + k).factorial : ℚ)) *
+        PowerSeries.coeff k (coeffEps 1 (qBesselPerturbJet ν))) =
+      -((-1 : ℚ) ^ k *
+        ((k : ℚ) * ((k : ℚ) - 1) + ((ν + k : ℕ) : ℚ) * (((ν + k : ℕ) : ℚ) - 1)))) ∧
     (∀ n : ℕ,
       PowerSeries.coeff 0 (littleQJacobiLambdaJet n) = (n : ℚ) * ((n : ℚ) + 1) ∧
       PowerSeries.coeff 1 (littleQJacobiLambdaJet n) = (n : ℚ) * ((n : ℚ) + 1) ∧
@@ -101,7 +118,7 @@ theorem categorical_polyjets_and_q_perturbations :
     fun k => ⟨qFact_eps_zero_eq_factorial k, qFact_eps_one_coeff k⟩,
     evalEpsZero_qBesselPerturbJet,
     fun ν hν => qBesselPerturbJet_not_algebraic_of_classical_transcendental hν,
-    coeffEps_one_qBesselPerturbJet,
+    coeffEps_one_qBesselPerturbJet_cleared,
     fun n => ⟨littleQJacobiLambda_eps_zero n, littleQJacobiLambda_eps_one n,
       littleQJacobiLambda_eps_two n⟩⟩
 

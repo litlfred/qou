@@ -43,8 +43,8 @@ theorem y_lambda_closed_form_wenzl_bridge (q : K) (hq0 : q ≠ 0)
   have hL : levelBracket r (q ^ 2) ≠ 0 := levelBracket_ne_zero_of_gen hgen hr
   have hQ1 : (1 : K) - q ^ 2 ≠ 0 := sub_ne_zero.2 (Ne.symm (ne_one_of_gen hgen))
   refine ⟨?_, ?_, ?_⟩
-  · rw [wenzlMarkovParam_eq r (q ^ 2) hL hQ1, wenzlZ]
-    field_simp
+  · rw [wenzlMarkovParam_eq r (q ^ 2) hL hQ1, wenzlZ, ← mul_div_assoc,
+      mul_div_mul_left _ _ hq0]
   · intro s hs h
     exact level_unique_of_wenzlMarkovParam_eq hq0 hgen hs hr h
   · intro T n x
@@ -77,8 +77,8 @@ theorem y_lambda_closed_form_wenzl_bridge (q : K) (hq0 : q ≠ 0)
                 wenzlWeight r (q ^ 2) ν.1 * (Fintype.card (StandardYoungTableau ν.1) : K) := by
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl fun μ _ => ?_
-        rw [wenzlWeight, μ.2]
-        field_simp
+        rw [wenzlWeight, μ.2, div_mul_eq_mul_div, ← mul_div_assoc, mul_div_cancel_left₀ _ hLn,
+          mul_comm]
       rw [this, hnorm, mul_one]
     rw [hT x, hZ]
     refine Finset.sum_congr rfl fun ν _ => ?_

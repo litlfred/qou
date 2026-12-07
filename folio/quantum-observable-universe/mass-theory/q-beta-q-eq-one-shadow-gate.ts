@@ -5,7 +5,7 @@ export default proposition({
   title:
     "$\\mathfrak{Q}_\\beta$ precision-ladder $\\S 4(c)$ formalize-first gate — any candidate Habiro element $F(q)$ must reproduce the canonical integer shadows at $q = 1$: $c_2 \\to -1$ (the structural N=2 anchor) and $c_3 \\to J_{\\text{Hopf}}(1) = -2$ (registry anchor); a candidate failing either is structurally REFUTED",
   lean: {
-    ref: "qou:QOU.MassTheory.Backing.QBetaQEqOneShadowGate.shadow_gate",
+    ref: "qou:QOU.Transcendental.MassTheory.Backing.QBetaQEqOneShadowGate.shadow_gate",
     validation: "not_checked",
   },
   uses: [
