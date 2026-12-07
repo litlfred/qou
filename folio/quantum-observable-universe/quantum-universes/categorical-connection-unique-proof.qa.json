@@ -1164,6 +1164,21 @@
         "reviewed_at": "2026-12-07T14:21:38.000Z",
         "reviewed_sha": "df25c9ae1587e54e427ef76b452de27efcecd6d0",
         "notes": "Objection still applies to the statement: Der(A, A⊗Ω¹) ≅ Ω¹(A)⊗Ad(A) is not derivable from the given definitions. Proof rewritten to prove what holds (difference is a derivation; connections form an affine space over Der(A, A⊗Ω¹)), to say plainly that the Ω¹⊗Ad identification is not proved and what it would need, and to describe the narrower Lean result (determination under Epi μ). Owner item for statement wording."
+      },
+      {
+        "field_hash": {
+          "md": "61c6c0e79ab4",
+          "ts": "0d8e78c6528c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:48:42.000Z",
+        "reviewed_sha": "379e995b928f56002f98c1d6d627d99f7d698693",
+        "notes": "Statement now places the difference of two connections in Der(A, A tensor Omega^1(A)) and the affine structure over that module, which the proof derives from additivity of the Leibniz rule; the Omega^1 tensor Ad(A) reading is stated only under the identification, as the proof explains."
       }
     ],
     "da-lean-narrative-divergence": [
