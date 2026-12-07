@@ -1709,6 +1709,8 @@ import QOU.Transcendental.MassTheory.BringZeroModeClausenWitness
 import QOU.Transcendental.MassTheory.ArchimedeanLimitDomain
 import QOU.Transcendental.MassTheory.ArchimedeanLimitNegative
 import QOU.Transcendental.MassTheory.ArchimedeanLimitEndpoints
+import QOU.Transcendental.MassTheory.ArchimedeanLimitAboveOne
+import QOU.Transcendental.MassTheory.ArchimedeanLimitBand
 import QOU.Transcendental.MassTheory.BlochSuslinComplex
 import QOU.Transcendental.MassTheory.BlochWignerFiveTermInstance
 import QOU.MassTheory.BlochRigidity.Algebra
