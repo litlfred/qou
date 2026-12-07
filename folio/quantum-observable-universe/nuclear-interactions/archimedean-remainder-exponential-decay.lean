@@ -17,7 +17,7 @@ constants `C, c > 0`, depending only on the sector data, with
 
 This is the **open conjectural input** delegated by
 `rem:categorical-chain-convergence-mechanisms` (Mechanism 1) and used
-as the precision-ceiling by `prop:q-beta-categorical-precision-ladder`.
+as the precision-ceiling by `rem:q-beta-categorical-precision-ladder`.
 The geometric phrasing `|R N| ≤ ℏ_q^(2(N+1))/(1 − ℏ_q²)` is the same
 bound with `c = −2 ln ℏ_q`, `C = ℏ_q²/(1 − ℏ_q²)`.
 
