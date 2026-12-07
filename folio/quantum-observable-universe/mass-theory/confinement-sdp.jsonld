@@ -27,7 +27,7 @@
     "sdp-duality",
     "spectral-gap"
   ],
-  "leanRef": "qou:QOU.ParticleInteractions.confinement_sdp",
+  "leanRef": "qou:QOU.Mathlib.SDPStrongDuality.confinement_strong_duality",
   "text": "confinement-sdp.md",
   "leanSource": "confinement-sdp.lean",
   "provenance": "authored"

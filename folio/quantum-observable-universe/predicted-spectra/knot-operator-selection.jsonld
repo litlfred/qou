@@ -29,5 +29,6 @@
   ],
   "leanRef": "qou:QOU.MassTheory.knot_operator_selection",
   "text": "knot-operator-selection.md",
+  "leanSource": "knot-operator-selection.lean",
   "provenance": "authored"
 }
