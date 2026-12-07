@@ -34,3 +34,15 @@ Committed before `probe.py` exists. Exact arithmetic only (sympy over ℤ, ℚ);
 
 A miss on any of Q1–Q5, Q7 is reported as a Negative of the stated identity; Q6 is a finite count,
 reported as found. Nothing here is a derivation of three; the probe reports what each stage shows.
+
+## Addendum (02:04Z, before the probe runs): three-level filtrations that saturate
+
+Owner, verbatim: *"Is there 3 level group.filtration of symmetry groups operating here that would
+give the three levels/saturated"*. Added predictions:
+
+| # | Filtration | Prediction |
+|---|---|---|
+| Q8 | Temperley–Lieb / Hecke tower at `q = e^{iπ/ℓ}`: the largest spin of the semisimple quotient of `TL_n` grows with `n` until `n = ℓ − 2`, then stops (principal graph `A_{ℓ−1}`, depth `ℓ − 2`). At the icosahedral level `ℓ = 5` (golden index `4cos²(π/5)`) it saturates at `n = 3` strands | yes |
+| Q9 | Chief series lengths: `A₅`: 1; `S₅`: 2; `2I`: 2; the double cover `2·S₅` (Bring's `S₅` lifted to `Spin`): 3, i.e. `1 ◁ ℤ/2 ◁ 2I ◁ 2·S₅` | yes |
+| Q10 | Whether the three levels of Q8 or Q9 each carry exactly one generation of the ladder (one new `g` per level) | no: the ladder filter of Q6 does not align one-to-one with either filtration |
+| Q11 | Formal-group filtrations `F(p^k ℤ_p)` and the height stratification | do not saturate at a finite level (infinite / heights 1, 2, …) |
