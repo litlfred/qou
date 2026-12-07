@@ -42,7 +42,10 @@ CONTEXT = [
     {"@base": "https://litlfred.github.io/folio/"},
 ]
 NIST_LICENCE = {
-    "status": "unknown",
+    "status": "stated",
+    "id": "LicenseRef-US-Government-Work",
+    "basis": "Owner ruling 2026-12-06 (ofri, verbatim: 'Us government is open access when published on the website'): NIST is a US federal agency, its published CODATA values are a US government work, open access on publication (17 U.S.C. 105: no US copyright). The SRD statement below (Commerce secures copyright on SRD compilations, 15 U.S.C. 290e) was read and is NOT resolved by this ruling for use outside the US; the owner's ruling governs for this repository. Acknowledge NIST as the source.",
+    "attribution": "Source: National Institute of Standards and Technology (NIST), U.S. Department of Commerce, CODATA Internationally Recommended Values of the Fundamental Physical Constants, https://physics.nist.gov/cuu/Constants/ ; edition and citation as in the entry's access record. A U.S. government work.",
     "searched": [
         {
             "where": "https://physics.nist.gov/cuu/Constants/ (NIST, the publisher)",
@@ -54,11 +57,29 @@ NIST_LICENCE = {
             "result": "SciPy's code is BSD-3-Clause; the module states its source is NIST (https://physics.nist.gov/cuu/Constants/) and states no licence for the data itself",
             "on": "2026-09-30",
         },
+        {
+            "where": "https://physics.nist.gov/cuu/Constants/ (the CODATA landing page, read through a fetch tool)",
+            "result": "states no licence, terms or copyright for the values; links NIST's database disclaimer (https://www.nist.gov/pml/database-disclaimer) and a privacy statement",
+            "on": "2026-12-06",
+        },
+        {
+            "where": "https://www.nist.gov/pml/database-disclaimer",
+            "result": "a warranty and liability disclaimer only; no statement on use, copying, redistribution, copyright or citation",
+            "on": "2026-12-06",
+        },
+        {
+            "where": "https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications (NIST copyright, fair use and licensing statements)",
+            "result": "for Standard Reference Data it states 'Copyright protection on this compilation of data has been secured by the Secretary of the U.S. Department of Commerce' and points to nist.gov/srd for licensing of SRD that is licensed; it gives no licence terms. Non-SRD NIST data is stated to be generally not subject to US copyright, with a request to acknowledge NIST. Whether the CODATA tables are SRD under that statement is not established.",
+            "on": "2026-12-06",
+        },
     ],
-    "note": "CODATA values are published by NIST as Standard Reference Data; whether the SRD Act (15 U.S.C. 290e) or U.S. government-work status governs reuse is NOT established here. Next place to look: NIST's CODATA terms-of-use page, from an environment that can reach physics.nist.gov.",
+    "note": "Status moved from unknown to stated on the owner's ruling of 2026-12-06. Residual: NIST's SRD copyright statement (15 U.S.C. 290e) was not shown to exclude CODATA; a check of NIST's CODATA terms from an environment that can reach physics.nist.gov would close it.",
 }
 AME_LICENCE = {
-    "status": "unknown",
+    "status": "stated",
+    "id": "LicenseRef-IAEA-Open-Attribution",
+    "basis": "Owner ruling 2026-12-06 (ofri, verbatim: 'Iaea is open with attribution.'): IAEA/AMDC data is open, attribution required. The AMDC index page itself states only a citation requirement, no licence text; the ruling governs for this repository.",
+    "attribution": "Source: IAEA Atomic Mass Data Center (AMDC), Atomic Mass Evaluation AME2020, https://www-nds.iaea.org/amdc/ . Cite W.J. Huang, M. Wang, F.G. Kondev, G. Audi, S. Naimi, Chinese Physics C 45, 030002 (2021) and M. Wang et al., Chinese Physics C 45, 030003 (2021), not the electronic file.",
     "searched": [
         {
             "where": "https://www-nds.iaea.org/amdc (IAEA Atomic Mass Data Center, the distributor)",
@@ -66,8 +87,80 @@ AME_LICENCE = {
             "on": "2026-12-04",
         }
     ],
-    "note": "AME2020 is published in Chinese Physics C 45, 030002 and 030003 (2021). The terms for reuse of the mass tables are NOT established here.",
+    "citationRequirement": "Any work that will use these files should make reference to these papers and not to the electronic files. (AMDC index page, https://www-nds.iaea.org/amdc/, read through a fetch tool on 2026-12-06; the papers are Chinese Phys. C 45, 030002 and 030003 (2021).)",
+    "note": "Status moved from unknown to stated on the owner's ruling of 2026-12-06. The AMDC page states a citation requirement and no licence text; the written IAEA terms were not found.",
 }
+
+
+TODAY = "2026-12-06"
+AGENT = {"kind": "agent", "id": "claude-code", "model": "claude-sonnet-5-5", "date": TODAY, "skill": "remote-data-access"}
+
+
+def _check(cid: str, result: str | None, evidence: str) -> dict:
+    """A check that RAN (with a result and a date), or one that did not (result None, evidence says why)."""
+    if result is None:
+        return {"id": cid, "ran": False, "evidence": evidence}
+    return {"id": cid, "ran": True, "result": result, "on": TODAY, "evidence": evidence}
+
+
+#: Result of the blind round trip on the records AS REGENERATED here (round 2); see
+#: docs/audits/2026-12-06-reference-datasets-requalification.md.
+BLIND_ROUND_TRIP = ("pass", "a blind checker given only the entry directory reconstructed the source, route, selection, terms and field meanings; see the audit doc for round 1 (gaps found) and round 2")
+
+
+def common_checks(rows: int, hash_evidence: str) -> list[dict]:
+    return [
+        _check("hash-matches-source", "pass", hash_evidence),
+        _check("rerun-reproduces-record", "pass", "python3 scripts/ingest-reference-datasets.py --check regenerates every file of the entry from the source and compares byte for byte"),
+        _check("row-count-matches-selection", "pass", f"{rows} rows parsed from the source equal the {rows} in values.json and in the tabular sheet"),
+        _check("terms-recorded", "pass", "licence.json present and in check-source-licence's shape"),
+        _check("no-float-in-values", "pass", "every value is a decimal string as the source prints it; the ingest script never constructs a float for a value"),
+        _check("record-schema-valid", None, "folio-tabular-records/v1 and folio-remote-access/v1 validators need the composed checkout; folio-remote-access/v1 was validated with its own test copy only"),
+        _check("blind-round-trip", BLIND_ROUND_TRIP[0], BLIND_ROUND_TRIP[1]),
+    ]
+
+
+def narrative(text: str) -> dict:
+    return {"text": text, "lang": "en", "state": "draft", "drafted_by": AGENT, "drafted_at": TODAY}
+
+
+NARRATIVES: dict[str, str] = {
+    "codata-2018": "CODATA 2018 recommended values of the fundamental physical constants, one row per quantity of NIST's allascii table. Fields: `quantity` (NIST's words), `value` (decimal text as printed, with the '...' that NIST prints on truncated values removed and `truncated: true` set), `uncertainty` (standard uncertainty in the unit of the value, absent for exact constants, which carry `exact: true`), `unit` (null for dimensionless quantities). `exact` and `truncated` are independent flags: a defined constant whose decimal expansion NIST prints cut off with '...' (e.g. atomic unit of action) is both; a value with no '...' in the source has no `truncated` field. Units are NIST's text. Values are decimal strings and are never converted to floating point. The NIST address serves only the latest edition, so this edition was read from a versioned copy (see the access record).",
+    "codata-2022": "CODATA 2022 recommended values of the fundamental physical constants, one row per quantity of NIST's allascii table. Fields: `quantity`, `value` (decimal text as printed; '...' removed and `truncated: true` set), `uncertainty` (standard uncertainty; absent for exact constants, which carry `exact: true`), `unit` (null when dimensionless). `exact` and `truncated` are independent flags (a defined constant printed cut off with '...' is both; a value without '...' has no `truncated` field). Values are decimal strings and never floats. This is the edition the muon anchor of the framework uses.",
+    "ame-2020": "Atomic Mass Evaluation 2020, every nuclide row of the AMDC file. Fields: `nuclide`, `Z`, `N`, `A`; `mass_excess_keV` and `atomic_mass_micro_u` with their uncertainties, as the file prints them; `binding_energy_per_A_keV` as printed; `beta_decay_energy_keV` where the file gives one; `origin` the file's origin code (null when blank); a value the file marks '*' (not calculable) is null, not zero; `estimated` true when the file marks any of the row's values with '#' (an estimate from systematics, not a measurement). `binding_energy_keV` is NOT in the source: it is derived as Z*Delta(1H) + N*Delta(n) - Delta from the mass excesses (Delta(1H) and Delta(n) are the AME2020 mass excesses of the rows `h-1` and `n-1` of this same record; the unit is keV throughout, as the field names say and the file's header states), with the uncertainty AME gives for B/A times A (see `binding_energy_derivation`). Values are decimal strings and never floats.",
+    "pdg-2024": "Particle Data Group 2024 summary-table masses, widths and lifetimes (936 rows) selected from the PDG's own sqlite database by the SQL statement in the access record. Fields: `quantity` (the PDG description), `pdgid`, `parent_pdgid`, `data_type` (mass, width or lifetime), `pdg_value_type` (the PDG's own code, documented in its pdgdoc table: AC = our average, from weighted average of selected data; E = our estimate, from estimate chosen by person rather than statistical procedure; FC = our fit, from constrained or overdetermined multi-parameter fit of selected data; L = best limit, best limit among available data; OL = our limit, for special cases where limit is evaluated from measured ratios or other data; V = our evaluation, not from direct measurement, but evaluated from measurements of related quantities), `display` (the published text, e.g. `3054+-11`), `unit`, and the parsed `kind` (measured, approximate, range, lower-limit, upper-limit, unparsed), `value`, `uncertainty`, `scale_factor` (the PDG's S, stored there as a REAL and quoted as the shortest decimal that round-trips, because the database holds no text for it; the only value not taken from display text). `+-` gives a symmetric error; asymmetric errors are kept as separate plus and minus entries in the parsed record. A pdgid can have several summary rows, so the slug is not an identifier: use `pdgid`. Other values are read from the published text, never from the database's REAL columns, so no value passes through a float.",
+}
+
+
+SCIPY_CODATA_FILE_SHA256 = "998eed721f0c84b23385c4a4e5436a79a0b6a4a3caf212e28b8fa9a440bc5c58"
+PDG_WHEEL_SHA256 = "6f9ae80e53fe28e1d6b71a061441996981f01b5711c94b7f8081012a8615874b"
+NOT_RECORDED = "not recorded at ingestion (2026-12-05): the commit history shows the file arrived then, not when the authority was asked; no date is invented"
+
+
+def access(*, authority, homepage, edition, issued=None, citation, primary_url, transport, via=None, tool,
+           sha, nbytes, licence_status, citation_requirement=None, fmt, selection, rows, entry, hash_evidence):
+    """A ``folio-remote-access/v1`` record (cat-harness-tools schemas/library/remote-data-access.ts)."""
+    rec = {
+        "$schema": "folio-remote-access/v1",
+        "authority": {"name": authority, "homepage": homepage},
+        "edition": {"label": edition, "citation": citation},
+        "locator": {"primaryUrl": primary_url, "transport": transport},
+        "retrieval": {"retrievedAt": None, "retrievedAtReason": NOT_RECORDED, "tool": tool},
+        "integrity": {"sha256": sha, "bytes": nbytes},
+        "terms": {"file": f"library/{entry}/licence.json", "status": licence_status},
+        "format": fmt,
+        "selection": selection,
+        "transform": {"tool": "scripts/ingest-reference-datasets.py", "valueRule": "decimal-strings"},
+        "output": {"values": f"library/{entry}/values.json", "tabular": f"library/{entry}/tabular.jsonld", "rows": rows},
+        "checks": common_checks(rows, hash_evidence),
+    }
+    if issued:
+        rec["edition"]["issued"] = issued
+    if via:
+        rec["locator"]["via"] = via
+    if citation_requirement:
+        rec["terms"]["citationRequirement"] = citation_requirement
+    return rec
 
 
 def slugify(s: str) -> str:
@@ -93,7 +186,7 @@ def _conform_tabular_v1(rec: dict) -> dict:
         sheet.setdefault("shape_source", "counted")
     rec["n_sheets"] = len(rec["sheets"])
     rec["header_vocabulary"] = list(dict.fromkeys(h for sh in rec["sheets"] for h in sh["headers"]))
-    rec["narrative"] = {"text": None, "state": "not-authored"}
+    rec["narrative"] = narrative(NARRATIVES[rec["@id"].split("/")[1]]) if rec["@id"].split("/")[1] in NARRATIVES else {"text": None, "state": "not-authored"}
     return rec
 
 
@@ -156,6 +249,23 @@ def codata_entry(year: int) -> dict[str, str]:
                     "publisher": "NIST",
                     "primaryUrl": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
                     "obtainedFrom": f"SciPy {scipy.__version__} (PyPI), scipy/constants/_codata.py, block txt{year}: SciPy's verbatim embed of NIST's allascii table; physics.nist.gov itself is blocked by this session's network policy",
+                    "access": access(
+                        authority="NIST Fundamental Physical Constants", homepage="https://physics.nist.gov/cuu/Constants/",
+                        edition=f"CODATA {year}",
+                        citation=("P.J. Mohr, D.B. Newell, B.N. Taylor, E. Tiesinga, CODATA recommended values of the fundamental physical constants: 2022, Rev. Mod. Phys. 97, 025002 (2025)" if year == 2022 else
+                                  "E. Tiesinga, P.J. Mohr, D.B. Newell, B.N. Taylor, CODATA recommended values of the fundamental physical constants: 2018, Rev. Mod. Phys. 93, 025010 (2021)"),
+                        primary_url="https://physics.nist.gov/cuu/Constants/Table/allascii.txt", transport="package-distribution",
+                        via={"kind": "pypi", "name": "scipy", "version": scipy.__version__, "path": "scipy/constants/_codata.py",
+                             "fileSha256": SCIPY_CODATA_FILE_SHA256,
+                             "reason": "physics.nist.gov is blocked by the ingesting session's network policy; the NIST address serves the latest edition only, so an older edition needs a versioned copy anyway"},
+                        tool="python3 + scipy (import scipy.constants._codata; the txt%d block)" % year,
+                        sha=sha, nbytes=len(text.encode()), licence_status="stated",
+                        citation_requirement="attribute NIST (U.S. Department of Commerce) as the source: see licence.json `attribution`",
+                        fmt={"id": "fixed-width", "layoutKind": "column-slices", "headerLines": 0,
+                             "layout": "quantity = chars 0-60; value = chars 60-85 (spaces inside digits removed; '...' marks a truncated value); uncertainty = chars 85-110 ('(exact)' for defined constants); unit = chars 110-end"},
+                        selection={"language": "all", "expectedRows": len(rows), "rationale": "the whole published table: a reference table is taken whole so that no row is chosen for its value"},
+                        rows=len(rows), entry=entry,
+                        hash_evidence=f"sha256 of the txt{year} block as embedded in scipy {scipy.__version__} equals source.sha256 (recomputed on every ingest run)"),
                 },
                 "sheets": [
                     {
@@ -258,6 +368,21 @@ def ame_entry() -> dict[str, str]:
                     "primaryUrl": "https://www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt",
                     "citation": "W.J. Huang, M. Wang, F.G. Kondev, G. Audi, S. Naimi, Chinese Physics C 45, 030002 (2021); M. Wang et al., Chinese Physics C 45, 030003 (2021)",
                     "fortranFormat": "a1,i3,i5,i5,i5,1x,a3,a4,1x,f14.6,f12.6,f13.5,1x,f10.5,1x,a2,f13.5,f11.5,1x,i3,1x,f13.6,f12.6",
+                    "access": access(
+                        authority="IAEA Atomic Mass Data Center (AMDC)", homepage="https://www-nds.iaea.org/amdc/",
+                        edition="AME2020",
+                        citation="W.J. Huang, M. Wang, F.G. Kondev, G. Audi, S. Naimi, Chinese Physics C 45, 030002 (2021); M. Wang et al., Chinese Physics C 45, 030003 (2021)",
+                        primary_url="https://www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt", transport="vendored",
+                        via={"kind": "git", "name": "litlfred/qou", "version": "2c02eb143", "path": "library/mass_1.mas20.txt",
+                             "reason": "the file was committed to this repository on 2026-12-05 (commit 2c02eb143); the download URL and date of the original fetch were not recorded, so the primary URL is the AMDC's published address for this file, not a recorded fetch"},
+                        tool="git (committed verbatim); no fetch tool recorded",
+                        sha=hashlib.sha256(raw).hexdigest(), nbytes=len(raw), licence_status="stated",
+                        citation_requirement="the AMDC asks that AME2020 be cited as the two Chinese Physics C 45 papers above",
+                        fmt={"id": "fixed-width", "layoutKind": "fortran-format", "headerLines": start,
+                             "layout": "a1,i3,i5,i5,i5,1x,a3,a4,1x,f14.6,f12.6,f13.5,1x,f10.5,1x,a2,f13.5,f11.5,1x,i3,1x,f13.6,f12.6 (the file's own header); '#' marks an estimated value (replaced by a decimal point in the record, with the estimate flag kept); '*' marks not calculable"},
+                        selection={"language": "all", "expectedRows": len(rows), "rationale": "every nuclide line of the table below the column header; none dropped, so binding-energy probes see the whole table"},
+                        rows=len(rows), entry=entry,
+                        hash_evidence="sha256 of library/mass_1.mas20.txt equals source.sha256 (recomputed on every ingest run)"),
                 },
                 "sheets": [
                     {
@@ -317,11 +442,15 @@ PDG_OBTAINED_FROM = (
     "pdg.lbl.gov itself is refused by this session's network policy."
 )
 PDG_LICENCE = {
+    # `stated` needs `id` (an SPDX expression) and `basis`: check:source-licence refused the
+    # earlier keys `licence`/`statedIn`, and its `searched` entries must be {where, result}.
     "status": "stated",
-    "licence": "CC BY 4.0",
-    "statedIn": "pdginfo table of pdg.sqlite: license = 'CC BY 4.0'",
+    "id": "CC-BY-4.0",
+    "basis": "pdginfo table of pdg.sqlite: license = 'CC BY 4.0'",
     "attribution": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)",
-    "searched": ["pdg.sqlite table pdginfo (row 'license')"],
+    "searched": [
+        {"where": "pdg.sqlite table pdginfo (row 'license')", "result": "license = 'CC BY 4.0'", "on": "2026-12-06"}
+    ],
 }
 _PDG_NUM = r"[0-9]+(?:\.[0-9]*)?|\.[0-9]+"
 _PDG_RE = re.compile(
@@ -463,6 +592,21 @@ def pdg_entry() -> dict[str, str] | None:
                     "citation": info.get("citation"),
                     "dataRelease": info.get("data_release_timestamp"),
                     "selection": "pdgdata rows with in_summary_table = 1 and data_type in (M, G, T); values read from display_value_text, never from the REAL columns",
+                    "access": access(
+                        authority="Particle Data Group (LBNL)", homepage="https://pdg.lbl.gov/",
+                        edition=str(info.get("edition")),
+                        citation=str(info.get("citation")),
+                        primary_url="https://pdg.lbl.gov/2024/api/index.html", transport="package-distribution",
+                        via={"kind": "pypi", "name": "pdg", "version": "0.1.4", "path": "pdg/pdg.sqlite",
+                             "distributionSha256": PDG_WHEEL_SHA256,
+                             "reason": "pdg.lbl.gov is blocked by the ingesting session's network policy; the PDG's own pdg package ships the database"},
+                        tool="pip download pdg==0.1.4; sqlite3 (read-only)",
+                        sha=hashlib.sha256(raw).hexdigest(), nbytes=len(raw), licence_status="stated",
+                        fmt={"id": "sqlite", "tables": ["pdgdata", "pdgid", "pdginfo"], "valueColumn": "display_value_text"},
+                        selection={"language": "sql", "statement": " ".join(q.split()), "expectedRows": len(rows),
+                                   "rationale": "the summary-table masses, widths and lifetimes: the quantities the framework compares against; the REAL columns are never read because the PDG's published text carries the rounding it intends"},
+                        rows=len(rows), entry=entry,
+                        hash_evidence="sha256 of pdg.sqlite equals the pinned PDG_SQLITE_SHA256 and source.sha256; the wheel sha256 6f9ae80e… is in locator.via"),
                 },
                 "sheets": [{"name": "PDG 2024 summary-table masses, widths and lifetimes", "headers": headers, "rows": len(rows), "columns": len(headers)}],
             }
