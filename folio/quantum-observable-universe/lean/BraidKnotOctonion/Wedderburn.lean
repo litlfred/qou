@@ -52,14 +52,6 @@ structure Partition (n : ℕ) where
   positive : ∀ p ∈ parts, 0 < p
   decreasing : parts.Sorted (· ≥ ·)
 
-/-- The hook-length formula: f^λ = n! / Π hook(c). The hook lengths
-themselves are computed in `Mathlib.Combinatorics.YoungTableau` (or
-re-derived locally); this is the abstract dimension predicate. -/
-class SpechtDimension {n : ℕ} (lam : Partition n) where
-  /-- Specht module dimension f^λ. -/
-  dim : ℕ
-  positive : 0 < dim
-
 /-- **The block dimension `f^λ`, computed from the partition.**
 
 `dimHLF` is the Frame–Robinson–Thrall hook-length dimension `n! / ∏_c h_c`
@@ -98,6 +90,41 @@ weakly decreasing (`lam.decreasing`) and its entries are positive
 theorem blockDim_eq_numSYT {n : ℕ} (lam : Partition n) :
     blockDim lam = QOU.Mathlib.SYTEnum.numSYTenum lam.parts :=
   (QOU.Mathlib.SYTEnum.numSYTenum_eq_dimHLF lam.parts lam.decreasing lam.positive).symm
+
+/-- **The block dimension is positive.** The hook-length formula
+`#SYT(λ) · ∏_c h_c = n!` (`QOU.Mathlib.SYTEnum.numSYTenum_mul_prodHooks`) has a
+nonzero right-hand side, so `#SYT(λ) ≠ 0`. -/
+theorem blockDim_pos {n : ℕ} (lam : Partition n) : 0 < blockDim lam := by
+  rw [blockDim_eq_numSYT]
+  have hmul := QOU.Mathlib.SYTEnum.numSYTenum_mul_prodHooks lam.parts lam.decreasing
+    lam.positive
+  rcases Nat.eq_zero_or_pos (QOU.Mathlib.SYTEnum.numSYTenum lam.parts) with h0 | h
+  · rw [h0, zero_mul] at hmul
+    exact absurd hmul.symm (Nat.factorial_pos _).ne'
+  · exact h
+
+/-- The Specht module dimension `f^λ` of a partition. The field `dim_eq` ties
+`dim` to the computed hook-length dimension `blockDim λ` (equal to the number of
+standard Young tableaux of shape `λ`, `blockDim_eq_numSYT`), so the class no
+longer assumes a dimension: it has exactly one inhabitant up to the proof field,
+the instance below. Bean `qou-0pe3`. -/
+class SpechtDimension {n : ℕ} (lam : Partition n) where
+  /-- Specht module dimension f^λ. -/
+  dim : ℕ
+  /-- `dim` is the hook-length dimension, the number of standard Young tableaux. -/
+  dim_eq : dim = blockDim lam
+
+/-- Positivity of `f^λ`, now a theorem: it was a field of the class. -/
+theorem SpechtDimension.positive {n : ℕ} (lam : Partition n) [S : SpechtDimension lam] :
+    0 < S.dim := S.dim_eq ▸ blockDim_pos lam
+
+/-- Every partition has its Specht dimension, `f^λ = blockDim λ`. -/
+instance instSpechtDimension {n : ℕ} (lam : Partition n) : SpechtDimension lam :=
+  ⟨blockDim lam, rfl⟩
+
+/-- Any two `SpechtDimension` structures on `λ` agree. -/
+instance {n : ℕ} (lam : Partition n) : Subsingleton (SpechtDimension lam) :=
+  ⟨fun ⟨d, hd⟩ ⟨d', hd'⟩ => by subst hd; subst hd'; rfl⟩
 
 /--
 Wedderburn–Artin decomposition of `H_n(q)`. An instance asserts:

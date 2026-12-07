@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-symbolic-character-table"
+  ],
   "tags": [
     "character",
     "seminormal",

@@ -18,8 +18,9 @@ import Mathlib.Tactic
 The substrate parameter is the fibre coordinate q ∈ k× on the
 one-parameter family of interpolations between the full differential d
 and the vertical projection π_V ∘ d.  Categorically, it is the unique
-scalar such that d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d acts as q⁻¹ d on
-horizontal forms and as d on vertical forms.
+scalar such that d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d, with π_V = θ_A ∧ ι_ξ
+the contact projection, has output components π_H ∘ d_q = q⁻¹ π_H ∘ d
+and π_V ∘ d_q = π_V ∘ d.
 
 **Ground ring**: `R_q = ℤ[q, q⁻¹]` (Laurent polynomials over ℤ).
 Part of the formal proof chain. The parameter `q` is the canonical

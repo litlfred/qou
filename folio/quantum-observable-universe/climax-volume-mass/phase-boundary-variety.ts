@@ -6,7 +6,11 @@ export default proposition({
   lean: { ref: "qou:QOU.BraidKnot.PhaseBoundaryVariety",
     validation: "not_checked",
   },
-  uses: ["def:local-shadow-ordering"],
+  uses: ["def:local-shadow-ordering", "prop:shadow-price-continuity"],
+  proofs: ["prf:phase-boundary-variety"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Identically tied pairs and identically zero shadow prices (e.g. (k), (1^k), where u = 0 for every q) are left out of the union, since with them B would be all of Q. Over Q_p the absolute-value condition is not a polynomial equation, so the statement is set in the real realisation. Lean `PhaseBoundaryVariety` covers only one pairwise locus over a commutative ring, as the zero set of y1^2 - y2^2." },
+  ],
   tags: [
     "phase-boundary",
     "zariski-closed",

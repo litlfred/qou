@@ -15,10 +15,15 @@
   "title": "Inner product on intertwiner spaces",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-basis",
-    "papers/quantum-observable-universe/blocks/rem-adjoint-trace"
+    "papers/quantum-observable-universe/blocks/rem-adjoint-trace",
+    "papers/quantum-observable-universe/blocks/rem-spin-half-representation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pawlowski-leitner-inner-product"
   ],
   "cites": [
-    "references/leitnerpawloski2004"
+    "references/leitnerpawloski2004",
+    "references/okounkov-vershik1996"
   ],
   "tags": [
     "inner-product",

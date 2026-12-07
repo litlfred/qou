@@ -116,6 +116,14 @@ If it's proof-local, declare it in one line.
 
 ## What NOT to cut
 
+**The idea paragraph and the connecting sentences** (owner, 2026-12-07,
+`req-narrative-proof-exposition`; see `proof-narrative-lean-equivalence`
+§"The narrative proof is the human version of the Lean"). A proof's opening
+explanation of why the result holds, and the sentence that ties each step to
+the next, are reasoning, not padding. Never cut a proof down to a list of
+facts.
+
+
 - **Any logical step.** If removing a sentence changes the
   argument's dependency chain, keep it. The test: could a careful
   reader reconstruct the proof from the remainder? If no, keep it.

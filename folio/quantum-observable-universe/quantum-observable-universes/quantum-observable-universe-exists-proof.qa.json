@@ -282,6 +282,36 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes ('we' to impersonal) and label references replaced by descriptive pointers. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: The conclusion is the class field `exists_instance`, so it is self-assuming. The witness O_q(SU(2)) breaks the axioms in four ways: (1) it is infinite-dimensional, so it has no coevaluation; (2) it has infinitely many blocks, against axiom 4; (3) its Haar state is KMS, not tracial; (4) it is not symmetric Frobenius. The axiom lemmas below confirm the gaps."
+      },
+      {
+        "field_hash": {
+          "md": "a83e1dbeb2ec",
+          "ts": "5e1c704be32c"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:22:11.000Z",
+        "reviewed_sha": "7c039ef27015b7b292693f25f773516b3fd6667b",
+        "notes": "Rewritten: existence now rests on the finite weight-graded witness (A = M_2(R), doublet V, adjoint in weights +-(2,2)) that the sorry-free Lean exists_instance builds, with each axiom checked in prose. The Rep(U_q)/O_q(SU(2)) triple is compared axiom by axiom and the proof states it fails rigidity (O_q is infinite rank) and works only per truncation. Warn: the statement's second sentence claims that triple realises the axioms; owner item."
+      },
+      {
+        "field_hash": {
+          "md": "f1becabdf823",
+          "ts": "04640287eda5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:25.000Z",
+        "reviewed_sha": "e3a0fa1fdb9ca9f4b31525328dbd0d8f483e9c66",
+        "notes": "Statement now asserts existence via the finite weight-graded witness the proof checks (and the sorry-free Lean builds), gives measurability under the bundle hypothesis of axiom 3, and says the O_q(SU(2)) triple satisfies the axioms only per truncation, as the proof shows."
       }
     ],
     "da-lean-narrative-divergence": [

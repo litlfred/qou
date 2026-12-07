@@ -14,7 +14,9 @@
   "kind": "proof",
   "title": "Proof of existence of the categorical Lagrangian",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-lagrangian-exists"
+    "papers/quantum-observable-universe/blocks/prop-categorical-lagrangian-exists",
+    "papers/quantum-observable-universe/blocks/prop-categorical-dirac-operator-exists",
+    "papers/quantum-observable-universe/blocks/def-categorical-lagrangian"
   ],
   "text": "categorical-lagrangian-exists-proof.md",
   "provenance": "authored"

@@ -28,6 +28,8 @@ export default chapter({
         "gauge-hecke-realization",
         "sm-gauge-truncation",
         "sm-hypercharge-invariant",
+        "hypercharge-fermat-cubic",
+        "hypercharge-fermat-cubic-proof",
       ],
     }),
     section({

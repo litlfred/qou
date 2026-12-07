@@ -4,9 +4,9 @@ export default remark({
   label: "rem:recursive-atom-knot-atlas-registry",
   title:
     "Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference",
-  interprets: "prop:recursive-atom-knot-atlas",
+  interprets: "def:recursive-atom-knot-atlas",
   uses: [
-    "prop:recursive-atom-knot-atlas",
+    "def:recursive-atom-knot-atlas",
     "def:confined-particle",
     "prop:confinement-sdp",
     "prop:fermion-boson-knot-link",

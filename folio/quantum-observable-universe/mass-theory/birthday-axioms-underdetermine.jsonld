@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-ideal-tetrahedron-relabelling-invariance"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-birthday-axioms-underdetermine"
+  ],
   "cites": [
     "references/conway1976",
     "references/robinson1966"
