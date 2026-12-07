@@ -3220,6 +3220,7 @@ import QOU.Nuclear.BondLetterPositiveBasisNoGo
 import QOU.Nuclear.StrandRoutingReductionBound
 import QOU.Nuclear.ReadingThreeTraceFloor
 import QOU.Nuclear.ReadingThreeCapParity
+import QOU.Nuclear.BulkEdgeShare
 import QOU.Nuclear.ContactDependentBudgetConjecture
 import QOU.Nuclear.EdgeLinkClosureShare
 import QOU.Nuclear.EdgeLinkArcFactor
