@@ -50,6 +50,7 @@ export default proposition({
   ],
   title:
     "Existence of a recursive symbolic Markov-trace reducer for $H_n(q)$ with disjoint-product property",
+  proofs: ["prf:markov-trace-recursive-reducer"],
   uses: [
     "prop:markov-trace-axiomatic-closed-form",
   ],

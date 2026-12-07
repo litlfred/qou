@@ -145,6 +145,7 @@ export default chapter({
         "markov-trace-axiomatic-closed-form-proof",
         "markov-trace-axiomatic-closed-form-interpretation",
         "markov-trace-recursive-reducer",
+        "markov-trace-recursive-reducer-proof",
         "markov-trace-recursive-reducer-interpretation",
         "markov-trace-hecke-functional",
         "light-nuclei-a2-bond-tail",
