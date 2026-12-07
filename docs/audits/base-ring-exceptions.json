@@ -966,6 +966,11 @@
    "pr": "#11896 (base-ring sweep batch 4)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (73 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "QOU/FieldWithOneElement/ProjectiveCount.lean": {
+   "field-class": 3,
+   "pr": "base-ring drain (issue #12853)",
+   "reason": "Hand-reviewed 2026-12-07: the three remaining binders are the finite field k of the projective space P(k^n) whose points are counted (Mathlib's Projectivization needs a division ring). The q-integer side is restated over a commutative ring with v a unit."
+  },
   "QOU/FluidDynamics/CrowInstabilityDispersion.lean": {
    "field-class": 2,
    "field-tactic": 2,
@@ -1209,6 +1214,11 @@
    "field-class": 1,
    "pr": "qou-sdx4 (R6L complete-structure selector)",
    "reason": "The one field section states facts about tauA, tauB, tauC, which LeptonBundleNahmTauR6L defines over a field (coefficients 3/2, 3/4, 9/4; that file is itself a field exception). The sign lemmas are already over an ordered commutative ring; restating the shapes needs the R6L datum restated first."
+  },
+  "QOU/MassTheory/MTower/CableSymmetriserWeight.lean": {
+   "field-class": 1,
+   "pr": "base-ring drain (issue #12853)",
+   "reason": "Hand-reviewed 2026-12-07: the statement is about SeminormalRep.ocneanuMarkovTraceColimit, the seminormal representation of the Hecke colimit at generic q, which is built over a field (semisimplicity at generic q). Its field_simp was replaced by unit algebra."
   },
   "QOU/MassTheory/MTower/KenyonChainKron.lean": {
    "field-class": 3,
