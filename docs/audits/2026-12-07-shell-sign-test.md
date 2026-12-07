@@ -41,6 +41,17 @@ Detrended RMS of B_model − B_AME, MeV (smooth basis A, A^(2/3), (N−Z)²/A, Z
    shell term. It does not derive C = −(q₀ − 1): that value stays a premise (qou-frso).
 3. The open item for the shell term is now its **scale** (s* ≈ 1.4), not its shape, plus the N = 126 overshoot (D22).
 
+## Addendum R (preregistered): the 1.4 is not a detrend artefact
+Extended comparison-side basis (D1 + A^(1/3) + |N − Z|/A + pairing sign/√A), witness `shell-sign-test-extended.witness.json`.
+RMS on M: zero 12.61, production 11.99, KR(C) 11.91, KR(C/2) 13.27, KR(0) 15.59; s*(KR(C)) = 1.41. R1, R2, R3 all held.
+
+## Exploratory, not preregistered: the scale is not one number
+`sstar_split_exploratory.py`, KR(C), extended basis refit on each subset: s* = 1.41 on all rows, **0.17 on M** (magic ±2),
+**2.03 on O** (off-magic), 1.52 at A > 40, 0.21 at A ≤ 40. The joint 1.4 is an average of very different subsets, mostly
+driven by mid-shell nuclei, where the spherical term misses deformation (D18). So a single derived scale factor would not
+fix the term, and chasing one is not recommended; the next lever is the shape away from closures (the deformed well of D18,
+which needs a derived stiffness). Exploratory, so it decides nothing by itself.
+
 ## Caveats
 - Baseline is the 2026-12-05 table (`binding_error_budget/rows_cache.json`, corpus Coulomb). PR #12890 (site-sum Coulomb)
   changes the Coulomb column; the detrend absorbs a smooth change, but an orbit-filling Coulomb shape near Z magic is not
