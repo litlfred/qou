@@ -11,6 +11,7 @@ export default simulator({
     "prop:shell-structure-eigenvalues",
     "prop:knot-particle-correspondence",
     "prop:fermion-boson-knot-link",
+    "conj:fermion-boson-weight",
   ],
   tags: [
     "periodic-table",
@@ -25,12 +26,12 @@ export default simulator({
   ],
   defaultView: {
     name: "default",
-    title: "Knot-centric layout with nuclear sub-shell filling",
+    title: "Sub-shell layout, coloured by electron block",
     params: {
-      layout: "knot-centric",
+      layout: "standard",
       color: "block",
-      columns: "nuclear",
-      filter: "all",
+      columns: 18,
+      filter: "none",
       q: 1.11,
     },
   },
@@ -50,8 +51,8 @@ export default simulator({
       title: "Binding energy gradient",
       params: {
         layout: "standard",
-        color: "ba",
-        filter: "all",
+        color: "binding",
+        filter: "none",
         q: 1.11,
       },
     },
@@ -60,8 +61,8 @@ export default simulator({
       title: "Alpha sub-link count",
       params: {
         layout: "standard",
-        color: "kalpha",
-        filter: "all",
+        color: "alpha",
+        filter: "none",
         q: 1.11,
       },
     },

@@ -1,9 +1,12 @@
 import { proposition } from "../../schema/builders";
 
 export default proposition({
+  authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Lean now backs the statement in the module model: `QOU.FrobeniusPairing.pairing_bijective` proves that, for an $R$-algebra with Frobenius form and copairing satisfying both snake identities, the adjoint $A \\to A^\\vee$ of $\\langle a, b \\rangle = \\int_A(ab)$ is bijective. The previous ref named the definition `frobeniusForm_exists`." },
+  ],
   label: "prop:frobenius-pairing-exists",
   title: "Existence of the Frobenius pairing",
-  lean: { ref: "qou:QOU.FrobeniusHopfData.frobeniusForm_exists",
+  lean: { ref: "qou:QOU.FrobeniusPairing.pairing_bijective",
     validation: "not_checked",
   },
   uses: ["def:frobenius-pairing"],
