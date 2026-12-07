@@ -128,3 +128,94 @@ So two γγ steps create the electron and its negative in two different terms, a
 - the γγ step: V = raise − h·lower, and in V² the electron is ±h·e⁻, split between the raise² and derivative terms.
 
 No independent anchor in the corpus separates κ = 1, 3/2 and 2. The neutron gives one constraint, κ ≈ 1.503. A derivation must fix κ from the model, for example one pressure factor [2]/2 per strand released in the de-excitation. It cannot be selected from the data.
+
+## Pass 5: κ from the release of the raised strands
+
+Preregistered in `computations/probes/neutron_kappa_decay/PREREGISTRATION.md` before any
+computation. Probe: `computations/probes/neutron_kappa_decay/probe.py`, result `result.json`.
+Lean: `QOU/Nuclear/NeutronStrandRelease.lean` (sorry-free).
+
+**Rule.** Each strand raised by `V = σ₀σ₁⁻¹` releases one factor `[2]/2 = 1 + P/2` as it
+comes back down. The number of raised strands is read from the braid word: the support of
+the permutation of `V` in `S₃`.
+
+**Results.**
+
+| Check | Outcome |
+|---|---|
+| Strands moved by `V` (3-cycle `s₀s₁`) | 3 (Lean `v_perm_moves_all`); `V³` returns all (`v_perm_cube`) |
+| κ, first order | 3/2 exactly (`release_cube`); exact form `3/2 + 3P/4 + P²/8` |
+| κ needed (comparison only) | 1.50298357 |
+| κ effective at q₀ | 1.50818749 |
+| Residual vs F_req, 3 strands | +0.0056 % (P3, ≤ 0.01 %: passes) |
+| Residual for 1, 2, 4, 6 strands | −1.08 %, −0.54 %, +0.55 %, +1.65 % |
+
+**Status.**
+
+- The count 3 is now a consequence of the braid word, not of the target. Every 3-cycle in
+  `S₃` moves three strands, though, so the count is not a sharp test of `V` in particular.
+- The per-strand factor `[2]/2` remains a postulate. A natural reading is the ratio of the
+  quantum loop value `[2]` to the classical value 2 (the `P = 0` state). This is offered as a
+  reading, not a derivation.
+- The needed κ lies between the first-order value 3/2 and the full cube. The residual,
+  +0.0056 %, is about 50 times the experimental uncertainty of `Q = m_n − m_p − m_e`.
+  So the rule is a near hit, not a match at experimental precision.
+- Classification: **conditional**, on the per-strand release postulate.
+
+## Pass 6: [2]/2 per strand as a loop-value ratio
+
+Preregistered in `computations/probes/neutron_loop_release/PREREGISTRATION.md` before any
+computation. Probe: `computations/probes/neutron_loop_release/probe.py`, result `result.json`.
+Lean: `QOU/Nuclear/NeutronLoopRelease.lean` (sorry-free).
+
+**Reading.** V³ returns every strand: perm(V³) = id has 3 cycles, while perm(V) has 1. The
+returned identity closes to three loops. Each loop has quantum dimension [2] = 2 + P and
+classical value 2. The release factor is then qtr(1₃)/tr_cl(1₃) = ([2]/2)³. The excess per
+loop is exactly P/2 (`two_eq_two_add_pressure`). The quantum dimension splits over the
+irreducibles as [2]³ = [4] + 2[2] (`two_cube_eq_irreps`).
+
+**Results.**
+
+| Check | Outcome |
+|---|---|
+| C1: cycles of perm(V³) | 3 (perm(V) alone: 1, which would give κ = 1/2 and −1.08 %) |
+| C2: cell normalisation | The per-state ruling (2026-12-05) already multiplies by [2]³/3. The reading adds a second [2]³, so the corrected cell carries [2]⁶ |
+| C3: decoy family, 55 products of [n]/n (n = 2..6, up to 3 factors) × q⁻² | 1 hit within 0.01 % (([2]/2)³, +0.0056 %); next closest [3]/3 at −0.18 %; chance estimate ≈ 0.03 hits |
+
+**Status.**
+
+- The per-strand factor is no longer a free postulate. It is the quantum-to-classical ratio
+  of the loop value, and its excess is the pressure. The remaining modelling step is L3:
+  that the release multiplies the cell by this ratio.
+- C2 is the open question. The cell would then carry [2]⁶ = (qdim of the 3 strands)², a
+  squared-dimension weight of the kind state sums use. Whether that is a natural weight or a
+  double count of the per-state normalisation must be settled before any content changes.
+- The decoy family was chosen after pass 5 found the hit, so the chance estimate is a guide,
+  not a test.
+- Classification: **conditional**, on L3 and on resolving C2.
+
+## Pass 7: is the [2]⁶ a natural weight or a double count?
+
+Preregistered in `computations/probes/neutron_two_six/PREREGISTRATION.md` before any
+computation. Probe: `computations/probes/neutron_two_six/probe.py`, result `result.json`.
+Lean: `QOU/Nuclear/NeutronReleaseClassical.lean` (sorry-free).
+
+| Test | Outcome |
+|---|---|
+| D1: classical value with the release | 2, the same as the ruled per-state value. The release factor tends to 1 at q = 1 (`corrected_classical_value`) |
+| D2: per-state factor | [2]³/3 = (8/3)·([2]/2)³ (`per_state_split`). The ruled per-state value already holds one ([2]/2)³ |
+| D3: q⁻²·([2]/2)^k against the share × 8/3 cell, k = 0..9 | only k = 6 within 0.01 % (+0.0056 %); k = 5, 7 miss by ∓0.54 % |
+
+**Verdict.**
+
+- **Not a double count of the normalisation.** The release leaves the classical value and the
+  constant 8/3 unchanged. It is a pure q-deformation.
+- **The same ratio appears twice.** Relative to the share with its classical constant, the
+  corrected cell carries ([2]/2)⁶. One ([2]/2)³ comes from the per-state ruling, which
+  divides a quantum trace by the classical dimension 3. The other comes from the strand
+  return. The data fix only the total power 6. They cannot tell whether these are two separate
+  operations or one ([2]/2)⁶ with another origin. That is a modelling choice for the owner.
+- The power scan is the same near hit as pass 5, seen from a different normalisation. It is
+  not new evidence.
+- Classification: **conditional**, on L3 (pass 6) and on the owner's reading of the two
+  ratios.

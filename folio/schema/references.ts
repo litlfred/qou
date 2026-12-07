@@ -3959,6 +3959,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "inoue1974" },
   { id: "mano1974" },
   { id: "joyce1998" },
+  // ── A2 planar algebras, colour W spider test (issue #12650, 2026-12-07) ──
+  { id: "evans-pugh2010a2planar" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
