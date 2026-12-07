@@ -1,0 +1,24 @@
+{
+  "C1": {
+    "product_is_1": true,
+    "bar_swaps": true
+  },
+  "C2_residual_pct_by_framing": {
+    "-3": "130.431",
+    "-2": "87.0302",
+    "-1": "51.8038",
+    "0": "23.2121",
+    "1": "0.00557927",
+    "2": "-18.8301",
+    "3": "-34.1181"
+  },
+  "C2_hits": [
+    "1"
+  ],
+  "C3_alternative_counts_residual_pct": {
+    "T35_writhe_10": "-84.7116",
+    "electron_writhe_3": "-34.1181",
+    "residue_writhe_7": "-71.4077"
+  },
+  "C3_all_miss_gt_1pct": true
+}
