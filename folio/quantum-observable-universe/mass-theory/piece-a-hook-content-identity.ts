@@ -28,6 +28,7 @@ export default lemma({
     validation: "not_checked",
   },
   uses: [],
+  proofs: ["prf:piece-a-hook-content-identity"],
   cites: ["macdonald1995", "stanley1999"],
   tags: [
     "piece-a",

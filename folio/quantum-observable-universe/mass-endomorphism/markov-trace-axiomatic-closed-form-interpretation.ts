@@ -14,7 +14,7 @@ export default remark({
   uses: [
     "prop:markov-trace-axiomatic-closed-form",
     "prop:categorical-mass-markov",
-    "prop:atomic-mass-gb-nf",
+    "def:atomic-mass-gb-nf",
     "prop:markov-trace-antipode-polynomial-symmetry",
     "conj:mass-coefficient-shadow-price",
     "def:markov-axiom-recursive-ascent",

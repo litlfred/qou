@@ -4,7 +4,7 @@ export default theorem({
   label: "thm:wedderburn-mass-formula",
   uses: [
     "prop:three-parameters-wedderburn",
-    "prop:atomic-mass-gb-nf",
+    "def:atomic-mass-gb-nf",
     "def:atomic-braid",
     "conj:binding-scale-catalan",
   ],

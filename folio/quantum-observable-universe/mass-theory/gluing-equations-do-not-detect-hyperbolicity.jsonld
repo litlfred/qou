@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-flat-tetrahedron-zero-volume"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gluing-equations-do-not-detect-hyperbolicity"
+  ],
   "cites": [
     "references/thurston1978",
     "references/neumann-zagier1985",

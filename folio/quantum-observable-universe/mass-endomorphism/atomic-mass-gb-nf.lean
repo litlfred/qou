@@ -38,7 +38,7 @@ between `ρ_K^CODATA` and the six-term-derived `ρ_K^6-term` —
 
 Ref: [kassel1995] Quantum Groups Ch. III; [jones1987] Hecke
 algebras and Markov traces.
-LaTeX label: `prop:atomic-mass-gb-nf`.
+LaTeX label: `def:atomic-mass-gb-nf`.
 -/
 
 namespace QOU.BraidKnot

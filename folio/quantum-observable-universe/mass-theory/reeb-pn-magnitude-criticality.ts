@@ -10,6 +10,7 @@ export default proposition({
   uses: [
     "rem:wigner-np-pairing",
   ],
+  proofs: ["prf:reeb-pn-magnitude-criticality"],
   cites: [
     "jones1987",
   ],

@@ -12,12 +12,6 @@
 
 *Let $q, s \in R$ with $s^2 = q$ and $s h = q - 1$. Then $\sigma_i \mapsto s\,\sigma_i$ is an algebra map from $H_n(q)$, presented with $\sigma_i^2 = (q-1)\sigma_i + q$, into $H_\infty$. Composing gives a linear trace on $H_n(q)$ with $\mathrm{tr}_M(\sigma_i) = s z$. When $R$ is a field and $q \neq 0$, for every splitting of $H_n(q)$ into matrix blocks this trace equals $x \mapsto \tau(x\,\kappa)$ for a central element $\kappa$, where $\tau$ is the canonical symmetrizing trace.*
 
-## Proof
-
-The word trace satisfies the Hecke, braid and far-commutation relations inside any two-sided context of words. Extended linearly to the free algebra, it therefore vanishes on the two-sided ideal of the defining relations and descends to $H_\infty$. Cyclicity passes from words to the algebra by linearity. Every element of $H_m$ is a linear combination of words in $\sigma_0, \ldots, \sigma_{m-1}$, so the Markov property and the shared-strand product law of the reducer extend linearly to (2) and (3). Shift invariance is (3) with $x = 1$; the split form is (3) for $x \in H_m \subset H_{m+1}$. Then (4) is (3) applied to $x\,\sigma_m \in H_{m+1}$, followed by (2). For (5), expand the interface letter and apply (3) and (4).
-
-For $H_n(q)$, $(s\sigma)^2 = q(h\sigma + 1) = (q-1)(s\sigma) + q$, because $q h = s(sh) = s(q-1)$. The braid and far-commutation relations are homogeneous, so the rescaling respects them. The knot-factor statement is the general fact that every cyclic trace on $H_n(q)$, for $q \neq 0$ and a splitting into matrix blocks, equals $x \mapsto \tau(x\,\kappa)$ for a unique central $\kappa$; it is applied here to the trace just constructed.
-
 ## Remark on scope
 
 Rule (5) shows that a bond made of one crossing contributes the same factor $a + b z$ whichever two clusters it joins. On the finite algebras, the inclusion $H_m(q) \to H_n(q)$ ($\sigma_i \mapsto \sigma_i$) and the shift $H_p(q) \to H_n(q)$ ($\sigma_i \mapsto \sigma_{i+k}$) commute with the rescaling into the tower. So the trace on $H_n(q)$ restricts to the trace on $H_m(q)$, and for $m + 1 + p \leq n$,
