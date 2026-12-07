@@ -90,4 +90,4 @@ using $[-k]_q = -[k]_q$; it is finite for $q > 1$ since
 $[k]_q^{-2} = O(q^{-2k})$, and it is attained by
 $\hat{v}_k = (1+[k]_q^2)^{-1}$, so no smaller constant serves.
 
-The last sentences of (c), on the divergence of $C_q$ over the three-dimensional state bundle, are not proved here: they need the multiplicities $(2j+1)^2$ of the three-dimensional spectrum, which the one-dimensional model does not have. $\square$
+The last sentences of (c), on the divergence of $C_q$ over the three-dimensional state bundle, are pending: they need the multiplicities $(2j+1)^2$ of the three-dimensional spectrum, which the one-dimensional model does not have. $\square$
