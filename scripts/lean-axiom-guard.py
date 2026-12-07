@@ -885,6 +885,7 @@ HeckeTemperleyLieb.TwGeneralCoxeter | QOU.IwahoriHecke.TwGeneral.basisTw_of_brai
 HeckeTemperleyLieb.TwRegularRepGeneral | QOU.IwahoriHecke.TwRegular.rsBraid | clean
 HeckeTemperleyLieb.TwRegularRepGeneral | QOU.IwahoriHecke.TwRegular.basisTw | clean
 QOU.Core.HeckeGoldmanIwahoriEquiv | QOU.GoldmanIwahori.goldmanIwahoriEquiv | clean
+HeckeTemperleyLieb.HeckeNormalisationExtBridge | QOU.Mathlib.HeckeExtOne.splits_A_sq_iff_splits_B | clean
 
 """
 
