@@ -1469,6 +1469,7 @@ import QOU.Nuclear.ChiralityGradedCount
 import QOU.Nuclear.DTChiralityBarInvolutionLink
 import QOU.Nuclear.QuiverMirrorAutomorphismExcluded
 import QOU.Nuclear.FiveTwoSaddleCurve
+import QOU.Nuclear.FiveTwoPairConj
 import QOU.Nuclear.FiveTwoSaddleRoots
 import QOU.Nuclear.FiveTwoStokesMatrixIdentities
 import QOU.Nuclear.FiveTwoSumRuleIntegrand
