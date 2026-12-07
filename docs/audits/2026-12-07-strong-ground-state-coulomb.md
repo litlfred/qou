@@ -16,7 +16,7 @@ PR 12901 chose the placement that maximises the strong count while Coulomb was t
 | prediction | outcome |
 |---|---|
 | P1 U within 0.3 points of the committed G arm | held: 4.468 vs 4.477 % (site-set E_C difference median 0.10 %) |
-| P2 S binds less than U for heavy nuclei | held: all 2122... all A ≥ 151 nuclides |
+| P2 S binds less than U for heavy nuclei | held: every A ≥ 151 nuclide |
 | P3 C above U for A ≥ 100, heavy +0.2 to +2 points | **failed**: C ≥ U for 2.4 % of A ≥ 100; heavy −2.0 points |
 | P4 E_C(208Pb) of C 1–6 % below U | **failed**: 5.4 % above |
 | Bar: C + ladder heavy ≥ 1 point above U + ladder | **failed**: −2.0 points |
