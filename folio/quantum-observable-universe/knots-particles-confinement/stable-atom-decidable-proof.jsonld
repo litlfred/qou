@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-stable-atom-decidable"
   ],
+  "leanRef": "qou:QOU.BraidKnot.StableAtomDecidable.StabilityDatum.decideStable_iff",
   "text": "stable-atom-decidable-proof.md",
   "provenance": "authored"
 }
