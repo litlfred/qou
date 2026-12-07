@@ -206,6 +206,7 @@ section({
         "quantum-temperature-interpretation",
         "quantum-pressure",
         "quantum-pressure-remark",
+        "quantum-pressure-boundary-pairing",
         "quantum-pressure-interpretation",
         "quantum-volume",
         "quantum-volume-remark",

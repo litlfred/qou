@@ -37,6 +37,7 @@ import Mathlib.Data.Matrix.Mul
 import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
+import Mathlib.Algebra.Algebra.Bilinear
 
 namespace QOU.Information.BoundaryPairing
 
@@ -320,6 +321,61 @@ theorem screened_terminal_response (p : V → Prop) [DecidablePred p]
   simp only [Pi.add_apply] at h
   rw [← h, ← act_lapMat κ m2 K s, act_split p L K s]
   simp only [act, Matrix.submatrix_apply, Function.comp_apply]
+
+/-! ### Bridge to the Madelung (Bohm) pressure -/
+
+/-- **Bohm bridge.** Take scalar charges, `β = LinearMap.mul`, no shunt, and
+    let `Q` be the Madelung pressure at the terminals, `K s * Q s = (−Δ K) s`
+    (which is `Q_s = (−ΔK)_s / K_s` when `K s` is a unit). If `K` is harmonic
+    off the terminals, the doubled Dirichlet energy of `K` is twice the
+    `K²`-weighted Madelung pressure at the terminals: with `K = √ρ`, this is
+    the discrete `∫ ρ Q = ∫ |∇√ρ|²`, with no factor `1/2` formed. -/
+theorem energy_eq_madelung (κ : V → V → R) (hκ : ∀ x y, κ x y = κ y x)
+    (S : Finset V) (K Q : V → R)
+    (hharm : ∀ x ∉ S, screenedOp κ 0 K x = 0)
+    (hQ : ∀ s ∈ S, K s * Q s = screenedOp κ 0 K s) :
+    interiorEnergy κ (LinearMap.mul R R) univ K = 2 * ∑ s ∈ S, K s ^ 2 * Q s := by
+  have h := energy_eq_terminal_flux κ hκ (LinearMap.mul R R) 0 S K hharm
+  rw [mul_zero, zero_mul, zero_add] at h
+  rw [h]
+  congr 1
+  refine sum_congr rfl fun s hs => ?_
+  rw [LinearMap.mul_apply', ← hQ s hs]
+  ring
+
+/-! ### Non-abelian boundary term and its trace -/
+
+section NonAbelian
+
+variable {A : Type*} [Ring A]
+
+/-- The covariant coboundary of an `A`-valued `0`-cochain along edge
+    transports `T x y ∈ A`: `(d_T K)(x, y) = T x y * K y − K x`. -/
+def covCobound (T : V → V → A) (K : V → A) (x y : V) : A := T x y * K y - K x
+
+omit [Fintype V] [DecidableEq V] in
+/-- With trivial transports the covariant coboundary is the coboundary. -/
+theorem covCobound_one (K : V → A) (x y : V) :
+    covCobound (fun _ _ => (1 : A)) K x y = cobound K x y := by
+  simp [covCobound, cobound]
+
+/-- **Wilson identity.** For a unit `h` with inverse `h'` in any ring,
+    `2 − h − h⁻¹ = (h − 1)(h⁻¹ − 1)`: the Wilson-loop form of the boundary
+    holonomy is exactly a product of two curvatures `F = h − 1`. -/
+theorem wilson_eq_curvature_product (h h' : A) (hh' : h * h' = 1) :
+    (2 : A) - h - h' = (h - 1) * (h' - 1) := by
+  rw [sub_mul, mul_sub, mul_sub, hh', mul_one, one_mul, one_mul, ← one_add_one_eq_two]
+  abel
+
+/-- **Traced Wilson identity.** For any additive map `τ : A → R` (a trace,
+    or the Frobenius form), the class-function boundary term
+    `τ(2 − h − h⁻¹)` is the pairing `τ((h − 1)(h⁻¹ − 1))` of the curvature
+    with the curvature of the reversed loop. -/
+theorem trace_wilson (τ : A →+ R) (h h' : A) (hh' : h * h' = 1) :
+    τ (2 - h - h') = τ ((h - 1) * (h' - 1)) := by
+  rw [wilson_eq_curvature_product h h' hh']
+
+end NonAbelian
 
 end Response
 
