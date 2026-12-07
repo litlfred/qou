@@ -1012,6 +1012,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07T23:33:29.067070+00:00"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2ee929bd5fef",
+          "ts": "2f94716b8383"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T15:45:16.000Z",
+        "reviewed_sha": "9c4af644b5e92d602daee39c1876d677dd467173",
+        "notes": "Only the projection in the vertical-generator constraint renamed to wt_{!=0} (owner ruling 2026-12-07). The block remains a proof sketch: the constraint and uniqueness are not verified, as its first paragraph says."
       }
     ],
     "da-lean-narrative-divergence": [
