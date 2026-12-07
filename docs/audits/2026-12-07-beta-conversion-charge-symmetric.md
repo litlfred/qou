@@ -53,3 +53,14 @@ The even-even vs odd-odd split of the mean residual falls from 2.77 to 0.21 MeV.
 1. Score absolute binding with the S_A-averaged strong part (all 2,542 nuclei), preregistered.
 3. Look for a derivation: the averaged placement as the isospin-projected (T, T_z) state of the cluster.
 4. Route B: the 15-strand decay word inside a nucleus.
+
+## Route B plan: the decay word inside a nucleus (no number yet)
+
+The ³H 15-strand row is Q(³H) = Q_n − ΔE_C(³He − ³H), with the strong change ≡ 0 on K₃ by `StrongChargeSymmetryK3` (mirror doublet, same isospin T). Generalised to any nucleus, one n → p conversion with a spectator cluster splits into two pieces:
+
+1. **Analog step (same T):** Q_n − ΔE_C. The strong part does not change, by charge symmetry. This piece is direct, with no binding difference. For mirror transitions it is the whole Q.
+2. **Isospin step T → T − 1 (non-mirror β⁻):** the energy of lowering the cluster's isospin by one at fixed A. Route C's S_A-averaged step plus the ladder is a model of exactly this piece; its scoring is above.
+
+So route B, done structurally, is: (a) prove in Lean, over a commutative ring, that the strong part of the spectator ⊗ vertex word is invariant under the analog step given a charge-symmetry class (the K₃ argument for general A); (b) express the isospin step as a function of (A, T) alone, and check whether the S_A average is its isospin projection. The overlap with "Derive the mirror Coulomb shape factors" is piece 1's ΔE_C, which that thread owns; this thread uses its result.
+
+Literature to read first: Wigner 1937 (SU(4) supermultiplets); Bohr–Mottelson vol. 1 §1-3 (isobaric analog states, Coulomb displacement energies); Nolen–Schiffer 1969 (the Coulomb anomaly of mirror nuclei); Janecke 1965 (isospin dependence of the symmetry energy).
