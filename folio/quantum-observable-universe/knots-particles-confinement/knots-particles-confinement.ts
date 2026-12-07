@@ -102,7 +102,6 @@ export default chapter({
         "hadron-unique",
         "hadron-unique-proof",
         "hadron-interpretation",
-        "hadron-operations-closure",
         "hadron-operations",
         "knot-factorization",
         "localized-hadron",
