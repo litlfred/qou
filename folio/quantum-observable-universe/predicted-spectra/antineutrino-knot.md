@@ -6,7 +6,7 @@ $$
 
 Because the unknot is amphichiral, the antineutrino shares identical knot invariants with the neutrino: Seifert genus $0$, crossing number $0$, zero hyperbolic volume, and trivial Jones and Alexander polynomials.
 
-Framing—not knot type—distinguishes the neutrino and antineutrino. In the :refterm[braid group]{#braid-group}, the neutrino is the closure of $\sigma_1 \in B_2$ and the antineutrino the closure of its mirror $\sigma_1^{-1}$. Both close to the unknot. Their writhes are $\mathrm{Wr} = +1$ and $-1$ and their twists are $\mathrm{Tw} = 0$, so their framings $\mathrm{Lk} = \mathrm{Tw} + \mathrm{Wr}$ (Călugăreanu–White–Fuller, as in [helicity conservation](#prop:helicity-conservation)) are $+1$ and $-1$. The charge-carrying strand twist is $\mathrm{Tw} = 0$ for both. The antineutrino is drawn as a dashed circle (⊙).
+Framing—not knot type—distinguishes the neutrino and antineutrino. In the :refterm[braid group]{#braid-group}, the neutrino is the closure of $\sigma_1 \in B_2$ and the antineutrino the closure of its mirror $\sigma_1^{-1}$. Both close to the unknot. Their writhes are $\mathrm{Wr} = +1$ and $-1$ and their twists are $\mathrm{Tw} = 0$, so their framings $\mathrm{Lk} = \mathrm{Tw} + \mathrm{Wr}$ (Călugăreanu–White–Fuller, as in [helicity conservation](#conj:helicity-conservation)) are $+1$ and $-1$. The charge-carrying strand twist is $\mathrm{Tw} = 0$ for both. The antineutrino is drawn as a dashed circle (⊙).
 
 In $\beta^-$ decay, the $L_0^{-}$ smoothing of the $\mathfrak{d} \to \mathfrak{u}$ crossing change yields the decay products:
 

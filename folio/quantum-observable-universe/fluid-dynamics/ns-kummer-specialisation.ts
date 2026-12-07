@@ -10,7 +10,7 @@ export default proposition({
     "lem:bring-cone-reeb-quaternionic-twist",
     "def:reeb-bundle",
     "rem:aether-gm-torsion",
-    "prop:ns-obstruction-computation",
+    "conj:ns-obstruction-computation",
     "thm:ns-singularity-descartes",
   ],
   tags: [

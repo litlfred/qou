@@ -18,18 +18,18 @@ Then:
 $$
   \int_A (D^j_{mn})^\dagger \cdot D^{j'}_{m'n'}
   = 
-  \frac{\delta_{jj'}\delta_{mm'}\delta_{nn'}}{[2j+1]_q},
+  \frac{q^{2m}\,\delta_{jj'}\delta_{mm'}\delta_{nn'}}{[2j+1]_q},
 $$
 
-where $[2j+1]_q$ is the quantum dimension.
+where $[2j+1]_q$ is the quantum dimension and the weights are labelled so that, for $j = \tfrac12$, the coefficient $a = D^{1/2}_{1/2,1/2}$ has $\int_A a^\dagger a = q^2/(1+q^2)$. The factor $q^{2m}$ is Woronowicz's twist: for $q \neq 1$ the Haar functional is not tracial, and the untwisted relation, with no $q^{2m}$, holds only at $q = 1$.
 
-*(b) Completeness.* The set $\{[2j+1]_q^{1/2}D^j_{mn}\}$ constitutes a complete orthonormal system over the Hilbert completion $L^2(A) = \overline{A}^{\int_A}$:
+*(b) Completeness.* The set $\{q^{-m}[2j+1]_q^{1/2}D^j_{mn}\}$ constitutes a complete orthonormal system of the Hilbert completion $L^2(A) = \overline{A}^{\int_A}$, which is the Hilbert-space direct sum of the finite-dimensional spin-$j$ coefficient spaces:
 
 $$
-  \sum_{j \geq 0} [2j+1]_q
-  \sum_{m,n=-j}^{j} D^j_{mn} \otimes (D^j_{mn})^\dagger
-  =  \mathrm{id}_A.
+  L^2(A) \;=\; \widehat{\bigoplus_{j \in \frac12\mathbb{Z}_{\geq 0}}}\; \mathrm{span}\{D^j_{mn} : -j \leq m, n \leq j\}.
 $$
+
+The sum is infinite only after completion; each spin $j$ contributes one finite-dimensional block.
 
 *(c) $\Delta_q$-eigendecomposition.* Each coefficient $D^j_{mn}$ is an eigenfunction of $\Delta_q$ with eigenvalue $[j]_q[j+1]_q$ (the $q$-Casimir):
 
