@@ -1101,6 +1101,7 @@ import HeckeTemperleyLieb.HeckeWedderburnData3
 import HeckeTemperleyLieb.YoungTableaux
 import QOU.Core.VirtualProjection
 import QOU.Core.QDifferentialGeometry
+import QOU.LiftingDescent.QuantumCharClassCocycle
 import QOU.LiftingDescent.QuantumCharacteristicClassDisplay
 import QOU.Confinement.HadronDisplay
 import QOU.Confinement.AtomKnot
