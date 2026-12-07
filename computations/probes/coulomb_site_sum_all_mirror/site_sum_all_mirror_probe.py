@@ -58,6 +58,10 @@ def main() -> int:
     d = mp.mpf(3) / 2 * lam
     a_half = lam / 2
     c_fcc = mp.cbrt(mp.mpf(3) / (4 * mp.pi * mp.sqrt(2))) * mp.mpf(3) / 2
+    # Owner 2026-12-07 01:04Z ("With both. Reconciliation"): added AFTER the preregistered run as a
+    # comparison arm only (not in any check): the same site sum at the lambda_pi sphere density, i.e. the
+    # FCC spacing whose Wigner-Seitz radius is lambda_pi: d_sph = (4 pi sqrt2 / 3)^(1/3) lambda_pi = d / c_fcc.
+    d_sph = mp.cbrt(4 * mp.pi * mp.sqrt(2) / 3) * lam
     rows = []
     for zl in range(2, 60):
         A = 2 * zl + 1
@@ -70,17 +74,21 @@ def main() -> int:
         s_half = pref * L.S_sum(cnt, d, a_half, aq, hbar_c)
         s_zero = pref * L.S_sum(cnt, d, 0, aq, hbar_c)
         b_fcc = prod * q0 ** 2 / c_fcc
+        s_sph = pref * L.S_sum(cnt, d_sph, a_half, aq, hbar_c)
         f = lambda x: pref * L.S_sum(cnt, x, a_half, aq, hbar_c) - split  # noqa: E731
         d_need = L.solve_decreasing(f, lam / 20, 20 * lam) / lam  # measured inverse, comparison only
         rows.append({"A": A, "Z": zl, "split": split,
                      "err": {"P": prod / split - 1, "S_half": s_half / split - 1,
-                             "S0": s_zero / split - 1, "B_fcc": b_fcc / split - 1},
-                     "pred": {"P": prod, "S_half": s_half, "S0": s_zero, "B_fcc": b_fcc},
+                             "S0": s_zero / split - 1, "B_fcc": b_fcc / split - 1,
+                             "S_half_sphere_density": s_sph / split - 1},
+                     "pred": {"P": prod, "S_half": s_half, "S0": s_zero, "B_fcc": b_fcc,
+                              "S_half_sphere_density": s_sph},
                      "d_need_a_half": d_need})
     main_rows = [r for r in rows if r["A"] >= 7]
     a11 = [r for r in rows if r["A"] >= 11]
-    med = {k: median([abs(r["err"][k]) for r in main_rows]) for k in ("P", "S_half", "S0", "B_fcc")}
-    rho = {k: spearman([r["A"] for r in a11], [r["err"][k] for r in a11]) for k in ("P", "S_half", "S0", "B_fcc")}
+    arms = ("P", "S_half", "S0", "B_fcc", "S_half_sphere_density")
+    med = {k: median([abs(r["err"][k]) for r in main_rows]) for k in arms}
+    rho = {k: spearman([r["A"] for r in a11], [r["err"][k] for r in a11]) for k in arms}
     heavy = [r for r in rows if r["A"] >= 23]
     bfcc_med_signed = median([r["err"]["B_fcc"] for r in a11])
     checks = {
@@ -105,6 +113,7 @@ def main() -> int:
     print(json.dumps({k: bool(v) for k, v in checks.items()}, indent=1))
     out = {"id": "coulomb-site-sum-all-mirror", "issue": 12608, "prereg": "PREREGISTRATION.md",
            "q0_anchor": "proton", "lambda_pi_fm": n(lam, 30), "d_fm": n(d, 30), "c_fcc": n(c_fcc, 30),
+           "d_sphere_density_fm": n(d_sph, 30),
            "n_pairs": len(rows),
            "rows": [{"A": r["A"], "Z_light": r["Z"], "ame_split_mev": n(r["split"], 15),
                      "pred_mev": {k: n(v, 15) for k, v in r["pred"].items()},
