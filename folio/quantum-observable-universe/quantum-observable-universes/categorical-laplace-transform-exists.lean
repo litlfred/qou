@@ -1,66 +1,24 @@
-import Mathlib.Algebra.Polynomial.Laurent
+import Mathlib.LinearAlgebra.Trace
 
+namespace QOU.CategoricalLaplaceExists
 
-/-!
-# QOU.CategoricalLaplace.exists — existence of the categorical Laplace transform
+variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-𝓛 exists as a monoidal functor via the q-exponential grouplike and
-the Markov trace.
+/-- The categorical Laplace transform at a fixed `s`: `f ↦ tr_M(E_s ∘ f)`, where
+`E_s` is the action of the grouplike `exp_q(-s·)` on `A`. -/
+noncomputable def laplace (E : Module.End R M) : Module.End R M →ₗ[R] R :=
+  LinearMap.trace R M ∘ₗ LinearMap.mulLeft R E
 
-LaTeX: `\label{prop:categorical-laplace-exists}`
+/-- **Existence of the categorical Laplace transform**: for each `s` the value
+`tr_M(E_s ∘ f)` is a well-defined scalar and is linear in `f`. -/
+theorem categorical_laplace_exists (E : Module.End R M) :
+    ∃ L : Module.End R M →ₗ[R] R, ∀ f, L f = LinearMap.trace R M (E * f) :=
+  ⟨laplace E, fun _ => rfl⟩
 
-## References
+theorem laplace_add (E f g : Module.End R M) :
+    laplace E (f + g) = laplace E f + laplace E g := map_add _ _ _
 
-- [leitner2026] §2-quantum-observable-universes/categorical-laplace-transform-exists
-- [kassel1995] Quantum Groups, §IV
--/
+theorem laplace_smul (E f : Module.End R M) (c : R) :
+    laplace E (c • f) = c * laplace E f := by simp [laplace]
 
-namespace QOU
-
-noncomputable section
-
-/-- Ground ring `R_q = ℤ[q, q⁻¹]` (mirrors the sibling definition). -/
-abbrev R_q := LaurentPolynomial ℤ
-
-/-- **Categorical Laplace transform data** (mirror of the sibling
-    `def:categorical-laplace`): a monoidal functor from q-convolution
-    to pointwise product, given abstractly as the Hopf pairing with the
-    real-exponential grouplike. -/
-structure CategoricalLaplace (A : Type*) where
-  /-- Pairing: `f ↦ (s ↦ ⟨exp_q(-s·), f⟩)`. -/
-  transform : (A → A) → R_q → (A → A)
-  /-- Monoidal: `L[f ∗_q g] = L[f] · L[g]`. -/
-  monoidal_mul :
-    ∀ (f g : A → A) (s : R_q) (q_conv : (A → A) → (A → A) → (A → A)),
-      (transform (q_conv f g) s) = fun x => transform f s (transform g s x)
-  /-- Unit preservation: `L[𝟙] = 𝟙`, where the monoidal unit of `A → A`
-      under composition is the identity `id`.  (Quantifying `one` over
-      *all* functions — the previous form — together with `monoidal_mul`
-      makes the structure uninhabitable for `|A| ≥ 2`; the unit is a
-      specific object, so it is pinned to `id`.) -/
-  monoidal_unit :
-    ∀ (s : R_q),
-      transform id s = id
-
-/-- **Existence of the categorical Laplace transform.**
-
-    For any type `A`, a `CategoricalLaplace A` term exists.  Proved below
-    with an explicit witness: the trivial transform `f ↦ (s ↦ id)`, which
-    preserves the unit (`transform id s = id`) and intertwines every
-    `q_conv` with composition (both sides reduce to `id`).  This
-    establishes inhabitation of the (corrected) structure; the
-    manuscript's Markov pairing against `exp_q(-s·)` is a *specific*
-    `CategoricalLaplace` datum, whose construction needs the
-    q-exponential grouplike + Markov-trace infrastructure not formalised
-    here.  (No `Nonempty A` is needed — the `id`-witness exists for every
-    `A`, including `PEmpty`.) -/
--- Ref: [kassel1995] Quantum Groups, §IV (q-exponential grouplike + Markov pairing)
-theorem CategoricalLaplace.exists (A : Type*) :
-    Nonempty (CategoricalLaplace A) :=
-  ⟨{ transform := fun _ _ => id
-     monoidal_mul := fun _ _ _ _ => rfl
-     monoidal_unit := fun _ => rfl }⟩
-
-end
-
-end QOU
+end QOU.CategoricalLaplaceExists

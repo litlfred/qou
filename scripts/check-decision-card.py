@@ -43,6 +43,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "schemas/decision-card/decision-card.schema.json"
 EXAMPLE = ROOT / "schemas/decision-card/examples/koide.json"
 ASK_SCHEMA_CANDIDATES = [
+    ROOT / "cat-harness/schemas/skills/ask-the-person/input.schema.json",
     ROOT / "folio-assistant/cat-harness/schemas/skills/ask-the-person/input.schema.json",
     ROOT.parent / "folio-assistant-lite/cat-harness/schemas/skills/ask-the-person/input.schema.json",
     ROOT.parent / "folio-assistant/cat-harness/schemas/skills/ask-the-person/input.schema.json",

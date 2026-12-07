@@ -25,7 +25,7 @@
     "lie-algebra",
     "sl2"
   ],
-  "leanRef": "qou:QOU.Core.exists_axiom_2_observability",
+  "leanRef": "qou:QOU.QuantumObservableUniverse.exists_axiom_2_observability",
   "text": "qou-exists-axiom-2.md",
   "provenance": "authored"
 }

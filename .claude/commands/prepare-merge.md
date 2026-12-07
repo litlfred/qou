@@ -162,7 +162,7 @@ inventory entries.
   # this gate unpassable: no qou branch could ever reach Step 2.
   python3 -c "
   import re, glob
-  pkgs = re.findall(r'name:\s*\"(\w+)\"', open('folio-assistant/schemas/lean-packages.ts').read())
+  pkgs = re.findall(r'name:\s*\"(\w+)\"', open('schemas/lean-packages.ts').read())
   bad = []
   for f in glob.glob('content/*/*/*.ts'):
       txt = open(f).read()
@@ -176,7 +176,7 @@ inventory entries.
 
 - If any check is non-zero, **do not proceed to Step 2**. Either run
   the migration with `--write`, register the missing package in
-  `folio-assistant/schemas/lean-packages.ts` + root `lakefile.toml`, or
+  `schemas/lean-packages.ts` + root `lakefile.toml`, or
   fix the offending block before continuing.
 
 ## 2. Integrate new content from upstream

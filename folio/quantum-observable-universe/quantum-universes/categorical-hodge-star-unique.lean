@@ -1,5 +1,8 @@
 import QOU.Core.Basic
 import QOU.Core.Structures
+import Mathlib.RingTheory.Kaehler.Basic
+import Mathlib.RingTheory.Derivation.Basic
+import Mathlib.LinearAlgebra.Dual.Defs
 
 
 /-!
@@ -53,5 +56,21 @@ theorem CategoricalHodgeStar.unique
   cases h₂
   subst hstar
   rfl
+
+/-- **Uniqueness of the Hodge star** ([`prop:categorical-hodge-star-unique`]):
+    if the wedge pairing is non-degenerate, two morphisms satisfying the
+    defining identity coincide. -/
+-- Ref: [leitner2026] quantum-universes/categorical-hodge-star-unique-proof.md
+theorem CategoricalHodgeStar.unique_of_nondegenerate {R X Y : Type*} [CommRing R]
+    [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y]
+    (ε : X →ₗ[R] Y →ₗ[R] R) (hε : ∀ y : Y, (∀ α : X, ε α y = 0) → y = 0)
+    (g : X →ₗ[R] X →ₗ[R] R) (star₁ star₂ : X →ₗ[R] Y)
+    (h₁ : ∀ α β, ε α (star₁ β) = g α β) (h₂ : ∀ α β, ε α (star₂ β) = g α β) :
+    star₁ = star₂ := by
+  ext β
+  rw [← sub_eq_zero]
+  apply hε
+  intro α
+  rw [map_sub, h₁, h₂, sub_self]
 
 end QOU

@@ -45,6 +45,7 @@ export default chapter({
         "observation-intention-intro",
         "observation-intent-energy",
         "observation-braid-not-predetermined",
+        "sorting-color-energy-gap",
         "sorting-color-energy",
         "sorting-color-energy-table-data",
         "sorting-color-energy-proof",

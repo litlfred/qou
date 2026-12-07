@@ -11,7 +11,7 @@
         "name": "folio-assistant-sci",
         "git": "https://github.com/litlfred/folio-assistant",
         "ref": "3c4d9a7ccd3c1c2cc86076ba063d4e360c100978",
-        "path": "folio-assistant/folio-assistant-sci"
+        "path": "folio-assistant-sci"
       }
     ]
   },
@@ -23,7 +23,7 @@
   "feedbackDir": ".folio-feedback",
   "viewer": {
     "_comment": "`port` is read (src/index.ts -> FolioServer.viewerPort). `dir` currently is not read by anything — kept because it is the documented shape in harness.config.example.json and it does resolve.",
-    "dir": "folio-assistant/cat-harness-tools/viewer",
+    "dir": "cat-harness-tools/viewer",
     "port": 8080
   },
   "simulators": {
