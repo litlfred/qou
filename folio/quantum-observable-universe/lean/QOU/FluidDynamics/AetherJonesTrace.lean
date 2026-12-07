@@ -69,11 +69,11 @@ branching rule, is a field of the structure `CellBranchingTower`.
 
 ## What is NOT proved here
 
-* That the cell modules of the actual algebra `TLFin K δ M` exist, have the path bases and
-  satisfy the branching rule `Res^{M+1}_M W_j = W_{j−1} ⊕ W_{j+1}`. That is, `TLFin` with its
-  cell characters is not built as a `CellBranchingTower`. This is the representation-theory
-  input (Goodman–de la Harpe–Jones 1989, §2.8; Graham–Lehrer 1996), and here it is a
-  hypothesis.
+* (Now proved elsewhere.) The cell modules of `TLFin K δ M` and their branching rule are built in
+  `AetherTLCellModule.lean` / `AetherTLCellTower.lean`: `cellChar_incl` is the branching rule,
+  `tlTower` is `TLFin` as a `CellBranchingTower`, and `tl_trace_incl` is the inclusion form of
+  Jones's formula for the real tower. The basis there is link states graded by defects;
+  `tlTower_chi_one` shows each cell has rank `paths M j`.
 * That the Markov property `tr(x e_M) = δ⁻¹ tr(x)` of a trace on `TLFin` forces a weight vector
   of the form `λ^{-M} c_j`, independent of `M` up to the scalar. The uniqueness proved here
   holds within that ansatz. It does not connect to `MarkovTower` in
