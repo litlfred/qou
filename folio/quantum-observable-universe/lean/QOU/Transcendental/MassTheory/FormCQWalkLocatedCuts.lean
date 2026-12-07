@@ -1,9 +1,5 @@
-import QOU.Transcendental.MassTheory.FormCMellinOrder
-import QOU.Transcendental.MassTheory.FormCThermalCharge
-import QOU.Transcendental.MassTheory.QWalkHeatKernel
-import QOU.Transcendental.Core.GeometricSeriesLocatedCut
-import QOU.Transcendental.Core.InvSquareRateLocatedCut
-import QOU.Core.NatMulPowBound
+import QOU.Transcendental.MassTheory.FormCQWalkLocatedCuts.AbsBesselTermLe
+import QOU.Transcendental.MassTheory.QWalkHeatKernel.HasSumExpMulExp
 
 /-!
 # Form C and q-walk series as located cuts, with explicit rates
@@ -23,94 +19,19 @@ route (a), without editing their defining modules:
   located cut for every `t`, by the geometric rate `1/2` from `x^k/k! ≤ eˣ` at `x = 2t²`.
 
 No `[Coev E]`, no `axiom`, no empirical value.
+
+The earlier steps of this file are a chain of modules under `FormCQWalkLocatedCuts/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 besselI_convergesTo
 -/
 
 set_option autoImplicit false
-
 namespace QOU.Transcendental.FormCQWalkLocatedCuts
-
 open QOU.Core.CutLimit
 open QOU.Transcendental.GeometricSeriesLocatedCut (convergesTo_tsum_of_abs_le_geometric)
 open QOU.Transcendental.InvSquareRateLocatedCut (convergesTo_tsum_of_abs_le_inv_sq)
 open scoped Nat
-
-/-! ### `Δ_{B₂}` -/
-
-/-- **`Δ_{B₂}(q)` is a located cut for `q² ≥ 1`, by the rate `2/(n+1)`.** -/
-theorem deltaB2_convergesTo {q : ℝ} (hq : 1 ≤ q ^ 2) :
-    ConvergesTo (fun N => ∑ n ∈ Finset.range N, (1 - (q ^ 2)⁻¹ ^ (n + 1)) / ((n + 1 : ℕ) : ℝ) ^ 2)
-      (QOU.Archimedean.FormCMellinOrder.deltaB2 q) := by
-  refine convergesTo_tsum_of_abs_le_inv_sq fun n => ?_
-  have hu0 : 0 ≤ (q ^ 2)⁻¹ := by positivity
-  have hu1 : (q ^ 2)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hq
-  have hp0 : 0 ≤ (q ^ 2)⁻¹ ^ (n + 1) := pow_nonneg hu0 _
-  have hp1 : (q ^ 2)⁻¹ ^ (n + 1) ≤ 1 := pow_le_one₀ hu0 hu1
-  have hn : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) ^ 2 := by positivity
-  rw [abs_div, abs_of_pos hn, abs_of_nonneg (by linarith)]
-  push_cast
-  gcongr
-  linarith
-
-/-! ### The KMS mean charge -/
-
-/-- **The KMS mean charge is a quotient of located cuts** for `q > 1`: numerator and
-denominator converge by explicit geometric rates, and the quotient is `1/(q² − 1)`. -/
-theorem kmsMeanCharge_located {q : ℝ} (hq : 1 < q) :
-    ConvergesTo
-        (fun N => ∑ n ∈ Finset.range N, (n : ℝ) * QOU.Archimedean.FormCThermalCharge.thermalEigen q n)
-        (∑' n : ℕ, (n : ℝ) * QOU.Archimedean.FormCThermalCharge.thermalEigen q n) ∧
-      ConvergesTo
-        (fun N => ∑ n ∈ Finset.range N, QOU.Archimedean.FormCThermalCharge.thermalEigen q n)
-        (∑' n : ℕ, QOU.Archimedean.FormCThermalCharge.thermalEigen q n) ∧
-      QOU.Archimedean.FormCThermalCharge.kmsMeanCharge q =
-        (∑' n : ℕ, (n : ℝ) * QOU.Archimedean.FormCThermalCharge.thermalEigen q n) /
-          (∑' n : ℕ, QOU.Archimedean.FormCThermalCharge.thermalEigen q n) ∧
-      QOU.Archimedean.FormCThermalCharge.kmsMeanCharge q = 1 / (q ^ 2 - 1) := by
-  have hq2 : 1 < q ^ 2 := by nlinarith
-  have hu0 : 0 ≤ (q ^ 2)⁻¹ := by positivity
-  have hu1 : (q ^ 2)⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq2
-  have he : ∀ n : ℕ, QOU.Archimedean.FormCThermalCharge.thermalEigen q n = (q ^ 2)⁻¹ ^ n :=
-    fun _ => rfl
-  set u : ℝ := (q ^ 2)⁻¹ with hu
-  have h1u : (0 : ℝ) < 1 + u := by linarith
-  set r : ℝ := (1 + u) / 2 with hr
-  set ρ : ℝ := 2 * u / (1 + u) with hρ
-  have hr0 : 0 ≤ r := by positivity
-  have hr1 : r < 1 := by rw [hr]; linarith
-  have hρ0 : 0 ≤ ρ := by positivity
-  have hρ1 : ρ < 1 := by rw [hρ, div_lt_one h1u]; linarith
-  have hρr : ρ * r = u := by
-    rw [hρ, hr]; field_simp
-  refine ⟨?_, ?_, rfl, QOU.Archimedean.FormCThermalCharge.kmsMeanCharge_eq hq⟩
-  · refine convergesTo_tsum_of_abs_le_geometric (C := ρ / (1 - ρ) ^ 2) hr0 hr1 fun n => ?_
-    rw [he, abs_of_nonneg (by positivity), ← hρr, mul_pow, ← mul_assoc]
-    exact mul_le_mul_of_nonneg_right (nat_mul_pow_le hρ0 hρ1 n) (pow_nonneg hr0 n)
-  · refine convergesTo_tsum_of_abs_le_geometric (C := 1) hu0 hu1 fun n => ?_
-    rw [he, abs_of_nonneg (by positivity), one_mul]
-
-/-! ### The Bessel series -/
-
-/-- `|t^{2k+n}/(k!(k+n)!)| ≤ |t|ⁿ e^{2t²} (1/2)^k`. -/
-theorem abs_besselTerm_le (n : ℕ) (t : ℝ) (k : ℕ) :
-    |QOU.Transcendental.MassTheory.QWalkHeatKernel.besselTerm n t k| ≤
-      |t| ^ n * Real.exp (2 * t ^ 2) * (1 / 2) ^ k := by
-  have hkf : (0 : ℝ) < (k ! : ℝ) := by positivity
-  have hk1 : (1 : ℝ) ≤ ((k + n) ! : ℝ) := by
-    exact_mod_cast Nat.one_le_iff_ne_zero.mpr (Nat.factorial_ne_zero _)
-  have he := Real.pow_div_factorial_le_exp (x := 2 * t ^ 2) (by positivity) k
-  calc |QOU.Transcendental.MassTheory.QWalkHeatKernel.besselTerm n t k|
-      = |t| ^ (2 * k + n) / ((k ! : ℝ) * ((k + n) ! : ℝ)) := by
-        rw [QOU.Transcendental.MassTheory.QWalkHeatKernel.besselTerm, abs_div, abs_pow,
-          abs_of_pos (by positivity : (0 : ℝ) < (k ! : ℝ) * ((k + n) ! : ℝ))]
-    _ ≤ |t| ^ (2 * k + n) / (k ! : ℝ) := by
-        apply div_le_div_of_nonneg_left (by positivity) hkf
-        nlinarith
-    _ = |t| ^ n * ((2 * t ^ 2) ^ k / (k ! : ℝ)) * (1 / 2) ^ k := by
-        have h2 : (2 : ℝ) ^ k * (1 / 2) ^ k = 1 := by rw [← mul_pow]; norm_num
-        rw [pow_add, pow_mul, sq_abs, mul_pow,
-          show |t| ^ n * ((2 : ℝ) ^ k * (t ^ 2) ^ k / (k ! : ℝ)) * (1 / 2) ^ k =
-            (t ^ 2) ^ k * |t| ^ n / (k ! : ℝ) * ((2 : ℝ) ^ k * (1 / 2) ^ k) by ring, h2, mul_one]
-    _ ≤ |t| ^ n * Real.exp (2 * t ^ 2) * (1 / 2) ^ k := by gcongr
 
 /-- **`I_n(2t)` is a located cut for every `t`, by the geometric rate `1/2`.** -/
 theorem besselI_convergesTo (n : ℕ) (t : ℝ) :
