@@ -374,3 +374,29 @@ computation. Probe `probe.py`, result `result.json`. Lean `NeutronAntineutrinoFr
   here when it lands.
 - Classification: **conditional**, on the placement (or on the K–F reading, pending its Lean
   statement) and on the classical conjugate leg (pass 9A).
+
+## Pass 12: the K F K⁻¹ route on the doubled space
+
+Preregistered in `computations/probes/neutron_kfk/PREREGISTRATION.md` before any computation.
+Probe `probe.py`, result `result.json`. The identity K F K⁻¹ = q⁻² F is owned by the
+"Map the open problems" thread; it is cited here, not restated in Lean.
+
+| Transition placement on W ⊗ W* | Ad(K) weight | Residual (with ([2]/2)³) |
+|---|---|---|
+| F ⊗ 1 (one leg) | q⁻² | +0.0056 % |
+| F ⊗ F* (dual transpose on both legs) | q⁻⁴ | −18.8 % |
+| F ⊗ F† = F ⊗ E (Hermitian, the literal \|amplitude\|²) | 1 | +23.2 % |
+| E ⊗ 1 (β⁺) | q², the bar image of β⁻ | — |
+
+**Prediction check.** K1 predicted that 1 ⊗ F* would weigh q². It weighs q⁻²: adjoint weights
+survive the dual transpose. So that prediction failed. The cancellation predicted for "both legs"
+holds only for the Hermitian conjugate F† = E.
+
+**Status.**
+- With the 2026-12-05 label ruling, β⁻ is F, so q⁻² is the adjoint weight of the transition.
+  No framing placement is needed, and pass 11's "carried-away" choice is retired in favour of
+  this reading.
+- **The two open bits merge into one condition: the transition acts on one leg of the doubled
+  space.** The other leg is the classical return (pass 9A, Y = 1). Both-leg placements miss by
+  about 19–23 %.
+- Classification: **conditional**, on that one-leg condition, plus the per-state rule and E0.
