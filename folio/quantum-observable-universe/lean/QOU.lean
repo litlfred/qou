@@ -2234,6 +2234,7 @@ import MathlibExt.ConcentratedColumnCollapse
 import BraidKnotOctonion.StandardYoungCountInstance
 import MathlibExt.LieValuedForms
 import QOU.Transcendental.MathlibExt.ManifoldForms
+import QOU.Transcendental.MathlibExt.ManifoldFormsPullback
 import MathlibExt.ContactForms
 
 -- The p-n interface bar structure, in three files.  `ClosedFormInterfaceFactors`
