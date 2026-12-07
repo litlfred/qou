@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/rem-markov-axioms-primitive",
     "papers/quantum-observable-universe/blocks/rem-typed-b3-sub-braid-extraction"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-categorical-chain-convergence-mechanisms",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-categorical-chain-convergence-mechanisms",
   "cites": [
     "references/jones1985",
     "references/kassel1995",

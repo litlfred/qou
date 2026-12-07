@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-explicit-central-idempotent-cross-checks",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:explicit-central-idempotent-cross-checks",
+  "kind": "proof",
+  "title": "Proof of The Murphy–Lagrange elements $e_\\lambda$ are the central primitive idempotents of $H_n(q)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-explicit-central-idempotent-cross-checks",
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-central-elements-qou",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "text": "explicit-central-idempotent-cross-checks-proof.md",
+  "provenance": "authored"
+}

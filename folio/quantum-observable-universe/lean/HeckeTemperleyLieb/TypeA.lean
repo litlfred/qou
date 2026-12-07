@@ -79,7 +79,7 @@ def strandMatrix : Fin (n - 1) → Fin (n - 1) → ℕ :=
 **Rebuilt 2026-08-30.**  This read
 
 ```
-noncomputable def IwahoriHeckeOfSn : Type max 0 v :=
+def IwahoriHeckeOfSn : Type max 0 v :=
   Quotient.IwahoriHeckeQuot R q (adjacentTranspositionIndex n)
 ```
 
@@ -91,7 +91,7 @@ which no braid relation held.
 
 Now built on `QOU.MathlibExt.IwahoriHecke.HeckeAlgebra` at the type-A Coxeter matrix, so
 both families hold. -/
-noncomputable def IwahoriHeckeOfSn : Type max 0 v :=
+def IwahoriHeckeOfSn : Type max 0 v :=
   QOU.MathlibExt.IwahoriHecke.HeckeAlgebra R q (strandMatrix n)
 
 noncomputable instance : Ring (IwahoriHeckeOfSn R q n) :=

@@ -83,24 +83,24 @@ variable {R : Type*} [Field R]
     Stated over a generic field per the base-ring convention (§7c); no
     archimedean structure is required — `q` is a formal parameter with
     the seminormal denominators kept nonzero by hypothesis. -/
-noncomputable def a1 (q : R) : R := (q - q⁻¹) / (1 - q⁻¹ ^ 2)   -- ρ = 1
-noncomputable def aNeg1 (q : R) : R := (q - q⁻¹) / (1 - q ^ 2)  -- ρ = −1
-noncomputable def a2 (q : R) : R := (q - q⁻¹) / (1 - q⁻¹ ^ 4)   -- ρ = 2
-noncomputable def aNeg2 (q : R) : R := (q - q⁻¹) / (1 - q ^ 4)  -- ρ = −2
+def a1 (q : R) : R := (q - q⁻¹) / (1 - q⁻¹ ^ 2)   -- ρ = 1
+def aNeg1 (q : R) : R := (q - q⁻¹) / (1 - q ^ 2)  -- ρ = −1
+def a2 (q : R) : R := (q - q⁻¹) / (1 - q⁻¹ ^ 4)   -- ρ = 2
+def aNeg2 (q : R) : R := (q - q⁻¹) / (1 - q ^ 4)  -- ρ = −2
 
 /-- `ρ_{(2,1)}(σ₁)` — diagonal on the standard-tableau basis `{t₁,t₂}`. -/
-noncomputable def rhoSigma1 (q : R) : Matrix (Fin 2) (Fin 2) R :=
+def rhoSigma1 (q : R) : Matrix (Fin 2) (Fin 2) R :=
   !![a1 q, 0; 0, aNeg1 q]
 
 /-- `ρ_{(2,1)}(σ₂)` — the `t₁ ↔ t₂` mixing block; `b` is the
     (undetermined) seminormal off-diagonal entry. -/
-noncomputable def rhoSigma2 (q b : R) : Matrix (Fin 2) (Fin 2) R :=
+def rhoSigma2 (q b : R) : Matrix (Fin 2) (Fin 2) R :=
   !![aNeg2 q, b; b, a2 q]
 
 /-- `ρ_{(2,1)}(σ₁σ₂σ₁)`, the seminormal representation of the Garside
     (half-twist) element `Δ = σ₁σ₂σ₁ ∈ B₃`, evaluated in the `(2,1)`
     block. -/
-noncomputable def rhoGarside (q b : R) : Matrix (Fin 2) (Fin 2) R :=
+def rhoGarside (q b : R) : Matrix (Fin 2) (Fin 2) R :=
   rhoSigma1 q * rhoSigma2 q b * rhoSigma1 q
 
 /-- **α₃-break structural prune.**  The `(2,1)` Hecke character of the
