@@ -1,13 +1,14 @@
 ---
 # qou-b84o
 title: 'GAP (D): Vol(5_2) is blocked on a missing DEFINITION of hyperbolic volume'
-status: todo
+status: draft
 type: task
 priority: normal
 tags:
+    - parked
     - reorg-2026-10-04
 created_at: 2026-08-31T04:01:44Z
-updated_at: 2026-11-29T10:25:27Z
+updated_at: 2026-12-07T16:34:06Z
 parent: qou-rtxm
 ---
 
@@ -96,3 +97,6 @@ Lean cannot state.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Applied the recorded recommendation (coordinator relay, 2026-12-07 16:33Z; reversible bookkeeping, no content change). Parked: Lean has no definition of hyperbolic volume (see above). The honest statement stays conditional on Ohtsuki Thm 1.1, with 3·D(y₊) = Vol(5₂) a labelled numerical identification. Status draft + tag parked; qou-5gai tracks the volume infra.
