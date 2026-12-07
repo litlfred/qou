@@ -14,6 +14,17 @@ $$
   27 = 10 \cdot 1 + 8 \cdot 2 + 1 \cdot 1 .
 $$
 
+> **Scope.** The decomposition is quantum Schur--Weyl duality at $N = 3$
+> ([Proposition](#prop:schur-weyl-eightfold)), cited \cite{jimbo1986}, and the
+> weight table below follows from it by the subtraction count in the proof.
+> What is machine-checked about the weights starts from that table: the eight
+> octet weights have exactly one collision, at the origin, while the ten
+> decuplet weights are distinct; any function of the weight therefore takes
+> equal values on $\Lambda$ and $\Sigma^0$; and isospin is not a function of
+> the weight. The diquark-projector identities of the last section are
+> machine-checked separately, on an explicit two-dimensional model of
+> $S^{(2,1)}$.
+
 The two octets are one flavour irrep counted with the multiplicity
 $\dim S^{(2,1)} = 2$ of its Hecke partner, not two different multiplets.  The
 decuplet is treated in [the preceding

@@ -11,6 +11,18 @@ throughout this chapter.*
 > Schur--Weyl partner acting on the fibre $V$ and requires $\dim V = 3$. Items 1--3 below are the standard
 > braid/Coxeter dictionary, recorded for reference; item 4 and the
 > weight-lattice paragraph are what the chapter actually uses.
+>
+> **What is machine-checked.** A $6 \times 6$ matrix model in which both
+> relations of item 1 hold (a representation of the relations, not a
+> presentation of $H_3(q)$), with both generators involutions when
+> $q = q^{-1}$; the entries of the Cartan matrix of item 2; the six roots
+> of item 3, as exactly the integer vectors of Cartan norm $2$; and the
+> quantum Killing entries $[2]_q$, $[-1]_q$ of item 4, which return $2$
+> and $-1$ at $q = 1$. The reading $a_{ij} = -2\cos(\pi/m_{ij})$, the root
+> angles, and the weight-lattice paragraph below (the $(I_3, Y)$
+> coordinates and the weight diagrams of $\mathbf{3}$ and $\mathbf{8}$)
+> are standard Lie theory \cite{humphreys1990}, stated here as inputs and
+> not formalised.
 
 *Concretely:*
 

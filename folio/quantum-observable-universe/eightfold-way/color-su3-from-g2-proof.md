@@ -74,5 +74,12 @@ orthogonal and $\mathrm{Sym}^2$ would contain a singlet. The Lean statement
 `QOU.Eightfold.Sym2GateFSTrichotomy.gate_forces_complex_of_dim_three` checks
 exactly this implication: at dimension three, passing the gate forces complex
 type. That the Günaydin--Gürsey triple \cite{gunaydin-gursey1973} is of complex
-type is the cited input, and the step from octonionic $G_2$ to the colour
-group is not formalised. $\square$
+type is also proved: realise it as $\mathbb{Q}^6$ with the complex structure
+of left multiplication by one imaginary unit, so that a complex-bilinear form
+on $\mathbf{3}$ is a rational bilinear form compatible with that structure;
+two explicit elements of the $\mathfrak{su}(3)$ stabiliser already force any
+invariant such form to vanish
+(`QOU.StandardModel.ColourTripletComplexType.colourTriple_not_selfConjugate`,
+`colourTriple_sym2_singlet_eq_zero`). So the triple passes the gate. The step
+from octonionic $G_2$ to the colour group $\mathrm{PSL}(2,7)$ is not
+formalised. $\square$
