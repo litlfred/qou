@@ -321,4 +321,170 @@ theorem poincareExt_mul {g h : Matrix (Fin 2) (Fin 2) ℂ} (hg : g.det = 1) (hh 
   rw [poincareExt, poincareExt, poincareExt, Matrix.map_mul, mob_mul _ _ (isUnit_den hh hw) hu,
     emb_coords (preservesSlice hh _ hw).1]
 
+
+/-! ## §5 — `hypVolume` is invariant under the action -/
+
+/-- **A height-scaling linear map preserves `hypVolume`.** If `L` is injective,
+`(L x)₂ = s x₂` with `s > 0`, and `|det L| = s³`, then `hypVolume (L '' A) = hypVolume A`.
+Lebesgue measure scales by `s³` and the density `1/z³` by `s⁻³`. -/
+theorem hypVolume_linear_image_scale {L : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ)} {s : ℝ} (hs : 0 < s)
+    (hdet : |L.det| = s ^ 3) (hL2 : ∀ x, L x 2 = s * x 2) (hinj : Function.Injective L)
+    {A : Set (Fin 3 → ℝ)} (hA : MeasurableSet A) : hypVolume (L '' A) = hypVolume A := by
+  rw [hypVolume, withDensity_apply' _ _, withDensity_apply' _ _,
+    lintegral_image_eq_lintegral_abs_det_fderiv_mul volume hA
+      (fun x _ => L.hasFDerivAt.hasFDerivWithinAt) hinj.injOn]
+  refine setLIntegral_congr_fun hA fun x _ => ?_
+  rw [hdet, hypDensity, hypDensity, hL2, ← ENNReal.ofReal_mul (by positivity)]
+  congr 1
+  have hs3 : s ^ 3 ≠ 0 := pow_ne_zero 3 hs.ne'
+  rw [mul_pow, one_div, one_div, mul_inv, ← mul_assoc, mul_inv_cancel₀ hs3, one_mul]
+
+/-- A map of `H³` that is a bijection onto its image, continuous, and preserves
+`hypVolume` on measurable subsets. -/
+structure IsVolumeIsometry (f : (Fin 3 → ℝ) → (Fin 3 → ℝ)) : Prop where
+  mapsTo : MapsTo f upperHalfSpace upperHalfSpace
+  continuousOn : ContinuousOn f upperHalfSpace
+  injOn : InjOn f upperHalfSpace
+  hypVolume_image : ∀ A, MeasurableSet A → A ⊆ upperHalfSpace → hypVolume (f '' A) = hypVolume A
+
+namespace IsVolumeIsometry
+
+variable {f g : (Fin 3 → ℝ) → (Fin 3 → ℝ)}
+
+/-- Images of measurable subsets of `H³` are measurable (Lusin–Souslin). -/
+theorem measurableSet_image (hf : IsVolumeIsometry f) {A : Set (Fin 3 → ℝ)}
+    (hA : MeasurableSet A) (hAH : A ⊆ upperHalfSpace) : MeasurableSet (f '' A) :=
+  hA.image_of_continuousOn_injOn (hf.continuousOn.mono hAH) (hf.injOn.mono hAH)
+
+theorem comp (hf : IsVolumeIsometry f) (hg : IsVolumeIsometry g) : IsVolumeIsometry (f ∘ g) where
+  mapsTo := hf.mapsTo.comp hg.mapsTo
+  continuousOn := hf.continuousOn.comp hg.continuousOn hg.mapsTo
+  injOn := hf.injOn.comp hg.injOn hg.mapsTo
+  hypVolume_image A hA hAH := by
+    rw [image_comp, hf.hypVolume_image _ (hg.measurableSet_image hA hAH)
+      ((image_subset_iff.mpr (hg.mapsTo.mono_left hAH))), hg.hypVolume_image A hA hAH]
+
+theorem congr (hf : IsVolumeIsometry f) (h : EqOn f g upperHalfSpace) : IsVolumeIsometry g where
+  mapsTo := fun _ hp => h hp ▸ hf.mapsTo hp
+  continuousOn := hf.continuousOn.congr h.symm
+  injOn := hf.injOn.congr h
+  hypVolume_image A hA hAH := by
+    rw [← (h.mono hAH).image_eq]; exact hf.hypVolume_image A hA hAH
+
+end IsVolumeIsometry
+
+theorem isVolumeIsometry_translation (s : ℂ) :
+    IsVolumeIsometry (fun p => horiz s + p) where
+  mapsTo := fun p hp => by
+    show 0 < (horiz s + p) 2
+    simpa [horiz_two] using hp
+  continuousOn := (continuous_const.add continuous_id).continuousOn
+  injOn := fun _ _ _ _ h => add_left_cancel h
+  hypVolume_image A hA _ := by
+    rw [Set.image_add_left]
+    exact hypVolume_add_left (by simp [horiz_two]) hA
+
+/-- `reflX` as a continuous linear map. -/
+def reflXL : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ) :=
+  LinearMap.toContinuousLinearMap (Matrix.toLin' !![-1, 0, 0; 0, 1, 0; 0, 0, 1])
+
+theorem reflXL_apply (p : Fin 3 → ℝ) : reflXL p = reflX p := by
+  ext i; fin_cases i <;> simp [reflXL, reflX, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+
+theorem reflX_reflX (p : Fin 3 → ℝ) : reflX (reflX p) = p := by
+  ext i; fin_cases i <;> simp [reflX]
+
+theorem isVolumeIsometry_matS :
+    IsVolumeIsometry (fun p => reflX (QOU.Core.UnitSphereInversion.inversion p)) := by
+  have hinvEq : (QOU.Core.UnitSphereInversion.inversion : (Fin 3 → ℝ) → Fin 3 → ℝ) =
+      fun x => (QOU.Core.UnitSphereInversion.nsq x)⁻¹ • x := by
+    funext x; simp only [QOU.Core.UnitSphereInversion.inversion, Ring.inverse_eq_inv']
+  have hnsq : Continuous (QOU.Core.UnitSphereInversion.nsq : (Fin 3 → ℝ) → ℝ) := by
+    unfold QOU.Core.UnitSphereInversion.nsq; fun_prop
+  have hcont : ContinuousOn (QOU.Core.UnitSphereInversion.inversion : (Fin 3 → ℝ) → Fin 3 → ℝ)
+      upperHalfSpace := by
+    rw [hinvEq]
+    exact (hnsq.continuousOn.inv₀ fun x hx =>
+      (QOU.Core.UnitSphereInversion.nsq_pos_of_mem (x := x) hx).ne').smul continuousOn_id
+  have hrefl : Continuous reflX := by
+    have : (reflX : (Fin 3 → ℝ) → Fin 3 → ℝ) = reflXL := funext fun p => (reflXL_apply p).symm
+    rw [this]; exact reflXL.continuous
+  have hinvol : ∀ x ∈ upperHalfSpace, QOU.Core.UnitSphereInversion.inversion
+      (QOU.Core.UnitSphereInversion.inversion x) = x := fun x hx =>
+    QOU.Core.UnitSphereInversion.inversion_inversion
+      (QOU.Core.UnitSphereInversion.nsq_pos_of_mem (x := x) hx).ne'.isUnit
+  refine ⟨fun p hp => inversion_mem_upperHalfSpace hp, hrefl.comp_continuousOn hcont, ?_, ?_⟩
+  · intro x hx y hy hxy
+    have h := congrArg reflX hxy
+    simp only [reflX_reflX] at h
+    rw [← hinvol x hx, ← hinvol y hy, h]
+  · intro A hA hAH
+    have hmeas : MeasurableSet (QOU.Core.UnitSphereInversion.inversion '' A) :=
+      hA.image_of_continuousOn_injOn (hcont.mono hAH) (fun x hx y hy hxy => by
+        rw [← hinvol x (hAH hx), ← hinvol y (hAH hy), hxy])
+    rw [show (fun p => reflX (QOU.Core.UnitSphereInversion.inversion p)) '' A =
+        reflX '' (QOU.Core.UnitSphereInversion.inversion '' A) from image_image _ _ _ |>.symm]
+    have hL : reflX '' (QOU.Core.UnitSphereInversion.inversion '' A) =
+        reflXL '' (QOU.Core.UnitSphereInversion.inversion '' A) :=
+      image_congr fun p _ => (reflXL_apply p).symm
+    rw [hL, hypVolume_linear_image (L := reflXL) ?_ ?_ ?_ hmeas,
+      hypVolume_inversion_image hA hAH]
+    · rw [ContinuousLinearMap.det, reflXL, LinearMap.coe_toContinuousLinearMap,
+        LinearMap.det_toLin', Matrix.det_fin_three]
+      simp
+    · intro x; rw [reflXL_apply]; rfl
+    · intro x y hxy
+      rw [reflXL_apply, reflXL_apply] at hxy
+      rw [← reflX_reflX x, hxy, reflX_reflX]
+
+theorem det_diagLin (c : ℂ) : (diagLin c).det = (c.re ^ 2 + c.im ^ 2) ^ 3 := by
+  rw [ContinuousLinearMap.det, diagLin, LinearMap.coe_toContinuousLinearMap,
+    LinearMap.det_toLin', Matrix.det_fin_three]
+  simp
+  ring
+
+theorem isVolumeIsometry_diagonal {c : ℂ} (hc : c ≠ 0) : IsVolumeIsometry (diagLin c) := by
+  have hn := normSq_pos' hc
+  have hdet : (diagLin c).det ≠ 0 := by rw [det_diagLin]; positivity
+  have hinj : Function.Injective (diagLin c) := by
+    have hu : IsUnit (LinearMap.det (diagLin c : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ))) :=
+      (show LinearMap.det (diagLin c : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ)) ≠ 0 from hdet).isUnit
+    exact ((Module.End.isUnit_iff _).mp (LinearMap.isUnit_iff_isUnit_det _ |>.mpr hu)).1
+  refine ⟨fun p hp => diagLin_mem hc hp, (diagLin c).continuous.continuousOn, hinj.injOn, ?_⟩
+  intro A hA _
+  exact hypVolume_linear_image_scale hn (by rw [det_diagLin, abs_of_pos (by positivity)])
+    (diagLin_two c) hinj hA
+
+theorem poincareExt_translation (s : ℂ) :
+    poincareExt (translation s) = fun p => horiz s + p := by
+  funext p; rw [poincareExt, mob_translation_emb, coords_emb]
+
+theorem poincareExt_matS :
+    poincareExt matS = fun p => reflX (QOU.Core.UnitSphereInversion.inversion p) := by
+  funext p; rw [poincareExt, mob_inversion_emb, coords_emb]
+
+theorem poincareExt_diagonal {c : ℂ} (hc : c ≠ 0) :
+    poincareExt (diagonal c c⁻¹) = diagLin c := by
+  funext p; rw [poincareExt, mob_diagonal_emb (mul_inv_cancel₀ hc), coords_emb]
+
+/-- **Every element of `SL(2, ℂ)` acts on `H³` by a volume-preserving homeomorphism onto
+its image** (continuous, injective, `hypVolume`-preserving on measurable sets). -/
+theorem isVolumeIsometry_poincareExt {g : Matrix (Fin 2) (Fin 2) ℂ} (hg : g.det = 1) :
+    IsVolumeIsometry (poincareExt g) := by
+  refine det_one_induction (fun g => IsVolumeIsometry (poincareExt g)) ?_ ?_ ?_ ?_ hg
+  · intro g h hg hh hG hH
+    exact (hG.comp hH).congr fun p hp => (poincareExt_mul hg hh hp).symm
+  · intro s; show IsVolumeIsometry _; rw [poincareExt_translation]; exact isVolumeIsometry_translation s
+  · show IsVolumeIsometry _; rw [poincareExt_matS]; exact isVolumeIsometry_matS
+  · intro c hc; show IsVolumeIsometry _; rw [poincareExt_diagonal hc]; exact isVolumeIsometry_diagonal hc
+
+/-- **`hypVolume` is `SL(2, ℂ)`-invariant.** For `g` of determinant one and a measurable
+`A ⊆ H³`, the Poincaré extension of `g` carries `A` to a set of the same hyperbolic
+volume. This is what makes `dx dy dz / z³` the hyperbolic volume rather than one density
+among many. -/
+theorem hypVolume_poincareExt_image {g : Matrix (Fin 2) (Fin 2) ℂ} (hg : g.det = 1)
+    {A : Set (Fin 3 → ℝ)} (hA : MeasurableSet A) (hAH : A ⊆ upperHalfSpace) :
+    hypVolume (poincareExt g '' A) = hypVolume A :=
+  (isVolumeIsometry_poincareExt hg).hypVolume_image A hA hAH
+
 end QOU.Archimedean.HyperbolicMobius
