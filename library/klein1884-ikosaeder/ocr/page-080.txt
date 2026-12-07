@@ -1,0 +1,50 @@
+in functionentheoretischem Sinne behandelt. 71
+
+der Ort, um dieselben noch eingehender zu diseutiren*). Die Ab-
+bildung, welche den binomischen Gleichungen entpricht, ist natürlich
+mannigfach sonst untersucht worden, nur dass man durchweg die
+2-Kugel durch eine Ebene ersetzt hat, auf welche wir unsere Kugel
+vermittelst stereographischer Projection’ bezogen denken müssen **),
+
+Uebrigens will ich in den Entwickelungen der folgenden Para-
+graphen die binomischen Gleichungen und überhaupt die eyclischen
+Gruppen, bei der Sonderstellung, welche sie den anderen Fällen gegen-
+über einnehmen, bei Seite lassen und nur jedesmal unter dem Texte
+die auf sie bezüglichen einfachen Resultate angeben.
+
+$5. Verlauf der Function 2,, 2, im Allgemeinen; Reihenentwiekelungen.
+
+Bei der geometrischen Deutung der Funetionen z(Z), wie wir sie
+im vorigen Paragraphen gegeben haben, rulit das Charakteristische
+darin, dass wir nicht etwa über der Z-Ebene eine vielblättrige Fläche,
+sondern auf der z-Kugel eine Gebietseintheilung construirt haben ***),
+Handelt es sich jetzt darum, den Verlauf der Functionen 2, (Z), 2, (Z) zu
+überblicken, so verlegen wir dementsprechend die Betrachtung abermals
+auf die z-Kugel. Indem wir die eyclischen Gruppen nach Verabredung
+bei Seite lassen, haben wir auf die Formeln (11) zu recurriren, die
+wir folgendermassen schreiben wollen:
+
+F&D <p:
+(19) a VX namen Amen
+Es erscheinen hier z,, 2, als eindeutige Functionen des Ortes auf einer
+die z-Kugel überdeckenden zweiblättrigen Fläche, welche in allen
+Punkten F,=0, oder F,= 0, oder auch /,—=0 (den Punkt z2= ©
+nicht ausgeschlossen) Verzweigungspunkte besitzt, also dem Geschlechte:
+
+u Penttrlatnte)
+
+angehört. Wir bestimmen für die einzelne Function sofort die Null- und
+Unendlichkeitspunkte, die natürlich in resp. gleicher Zahl vorhanden sein
+
+*) Was insbesondere die Ikosaedergleichung angeht, so gibt ein Blick auf die
+Figur den hübschen Satz: dass diese Gleichung für reelles Z allemal 4 und nur 4
+reelle Wurzeln besitzt.
+
+**) In seinen „Vorlesungen über mathematische Physik“ (Leipzig, 1876) be-
+zeichnet Hr. Kirchhoff diejenigen ebenen Figuren, welche unseren Zweiecken ent-
+sprechen, als Sicheln. .
+
+***) In ähnlicher Weise kann man den Verlauf jeder eindeutigen Function
+Z=F(<) zur Anschauung bringen. Man vgl. z.B. 0. Herrmann: Geometrische
+Untersuchungen über den Verlauf der elliptischen Transcendenten im complexen
+Gebiete, Schlömilch’s Zeitschrift Bd. 28 (1883).

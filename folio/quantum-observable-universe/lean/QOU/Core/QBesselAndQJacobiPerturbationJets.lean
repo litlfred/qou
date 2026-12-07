@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import MathlibExt.CategoricalPolyJets
 import Mathlib.RingTheory.PowerSeries.Inverse
+import MathlibExt.HurwitzBessel
 
 /-!
 # Bi-Graded Surreal Perturbation Jets `R[[ε]][[X]]` at `q = 1 + ε`, Rescaled Jackson `q`-Bessel, and Little `q`-Jacobi Eigenvalue Perturbations
@@ -656,6 +657,50 @@ theorem coeffEps_one_qBesselPerturbJet (ν k : ℕ) :
   simp only [qBesselPerturbJet, PowerSeries.coeff_mk, hinv_mul, map_smul, smul_eq_mul,
     ps_coeff_one_mul, coeff_zero_inv_qFactJetUnit, coeff_one_inv_qFactJetUnit]
   ring
+
+
+/-! ### The Bessel jet in divided powers (DP-8, bean `qou-5h99`)
+
+`classicalBesselSiegelJet ν = Σ (-1)^k X^k/(k!(ν+k)!)` divides by two factorials. After `X ↦ y²`
+and multiplication by `y^ν`, the factorial ring map `toHurwitz` (`f_n ↦ n!·f_n`) sends it onto the
+integral series `besselH ℚ ν = Σ (-1)^k C(ν+2k, k) y^[ν+2k]`, which is defined, and satisfies the
+Bessel equation (`MathlibExt.DividedPowerHurwitzRing.HurwitzSeries.besselH_ode`), over every
+commutative ring. -/
+
+/-- `y^ν · J(y²)` for the Bessel Siegel jet `J = classicalBesselSiegelJet ν`. -/
+def besselSiegelEven (ν : ℕ) : PowerSeries ℚ :=
+  PowerSeries.mk fun n =>
+    if ν ≤ n ∧ (n - ν) % 2 = 0 then
+      PowerSeries.coeff ((n - ν) / 2) (classicalBesselSiegelJet ν) else 0
+
+/-- **Divided-power form of the Bessel jet**: `toHurwitz ℚ (y^ν J(y²)) = besselH ℚ ν`, that is
+    `y^{ν+2k}/(k!(ν+k)!) = C(ν+2k, k)·y^[ν+2k]`. The ℚ-series on the left is the image of the
+    integral series on the right under `y^[n] ↦ yⁿ/n!`. -/
+theorem toHurwitz_besselSiegelEven (ν : ℕ) :
+    MathlibExt.DividedPowerHurwitzRing.HurwitzSeries.toHurwitz ℚ (besselSiegelEven ν) =
+      MathlibExt.DividedPowerHurwitzRing.HurwitzSeries.besselH ℚ ν := by
+  open MathlibExt.DividedPowerHurwitzRing.HurwitzSeries in
+  ext n
+  rw [coeff_toHurwitz]
+  by_cases hform : ∃ k, n = ν + 2 * k
+  · obtain ⟨k, rfl⟩ := hform
+    rw [coeff_besselH_add_two_mul]
+    have h1 : ν + 2 * k - ν = 2 * k := by omega
+    have h2 : 2 * k / 2 = k := by omega
+    have hcond : ν ≤ ν + 2 * k ∧ 2 * k % 2 = 0 := ⟨by omega, by omega⟩
+    simp only [besselSiegelEven, PowerSeries.coeff_mk, h1, h2, if_pos hcond]
+    have hle : k ≤ ν + 2 * k := by omega
+    have hfact := congrArg (Nat.cast (R := ℚ)) (Nat.choose_mul_factorial_mul_factorial hle)
+    have hsub : ν + 2 * k - k = ν + k := by omega
+    rw [hsub] at hfact
+    push_cast at hfact
+    have hJ := coeff_classicalBesselSiegelJet_mul_factorial ν k
+    rw [← hfact]
+    linear_combination ((Nat.choose (ν + 2 * k) k : ℚ)) * hJ
+  · rw [coeff_besselH_of_not hform]
+    have hcond : ¬ (ν ≤ n ∧ (n - ν) % 2 = 0) := by
+      rintro ⟨hle, hmod⟩; exact hform ⟨(n - ν) / 2, by omega⟩
+    simp only [besselSiegelEven, PowerSeries.coeff_mk, if_neg hcond, mul_zero]
 
 end QBesselPerturbation
 

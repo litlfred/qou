@@ -1,0 +1,56 @@
+134 I, 5. Allgemeine Theoreme und Gesichtspunkte.
+
+vente sechsten Grades, welche die Ikosaedergleichung besitzt, durch
+Hrn. Kronecker in directe Beziehung zur Modulargleichung sechster
+Ordnung für Transformation fünfter Ordnung der elliptischen Func-
+tionen gesetzt worden ist (siehe $ 15 des vorigen Kapitels). Die be-
+treffende Formel ist später von Hrn. Kiepert und mir durch Einfüh-
+rung der rationalen Invarianten wesentlich vereinfacht worden*). Da
+bei den Untersuchungen über Gleichungen fünften Grades gerade auf
+diese Formel vielfach Bezug genommen wird, so mag sie hier unter
+Beiseitelassung des Beweises und mit Anpassung an die übrigens ge-
+brauchten Bezeichnungen ebenfalls mitgetheilt werden.
+
+Wir haben in $ 15 des vorigen Kapitels (Formel (46) daselbst)
+der erwähnten Resolvente die folgende Form ertheilt:
+
+€ -102.84122.452=0.
+Es seien nun g,, 4 die vorhin von so bezeichneten Invarianten eines
+elliptischen Integrals und Z="- genommen. Es sei ferner 4° der-
+jenige Werth, der aus 4 Auch irgend eine Transformation fünfter
+
+Ordnung hervorgeht. Dann ist die Wurzel unserer Resolvente einfach:
+
+ee) em all.
+
+Wollen wir hier Alles durch K, iK’, bez. durch q ausdrücken und
+hierdurch zugleich die sechs verschiedenen Wurzeln (22) auseinander-
+
+halten, so haben wir zunächst für g, und Ya die Werthe einzu-
+tragen:
+
+nr),
+
+1-g‘
+
+Va en (z) a h2 -Ile - re,
+
+»=1
+
+(23)
+
+und dann für 77 resp. folgende sechs Werthe zu setzen:
+
+"Vz, En () . qt ö Ife _ gr),
+v—1
+
+Ya (2). gr] er-0),
+
+»=1
+
+(24)
+
+*) Vergl. Bd. XIV der Mathem. Annalen $. 147, sowie Bd. XV $. 86 (1878),
+des Ferneren Kiepert: Auflösung der Gleichungen 5. Grades und: Zur Transfor-
+mationstheorie der elliptischen Functionen (Borchardt’s Journal Bd. 87, 1878—79),
+endlich die soeben genannte Abhandlung von Hurwitz.

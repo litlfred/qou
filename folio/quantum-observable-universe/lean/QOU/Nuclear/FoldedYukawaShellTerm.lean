@@ -80,9 +80,9 @@ variable {lam q : F} [CrossingStrandBondRangeHypothesis F lam]
 /-- A two-strand bond at the shell range has the amplitude a one-strand bond has at `lam`. -/
 theorem range_pair [h : ShellTerm F lam q] :
     bondAmp (lam := lam) 2 h.range =
-      (CrossingStrandBondRangeHypothesis.amp (F := F) (lam := lam)) lam := by
-  rw [h.range_eq]
-  exact pair_range
+      CrossingStrandBondRangeHypothesis.amp (F := F) (lam := lam) lam := by
+  rw [h.range_eq, div_eq_mul_inv, ← Ring.inverse_eq_inv]
+  exact pair_range (two_ne_zero : (2 : F) ≠ 0).isUnit
 
 /-- The shell term's spin–orbit coupling is the corpus `C = −(q − 1)`. -/
 theorem spinOrbit_eq [h : ShellTerm F lam q] : h.spinOrbit = -(q - 1) := by

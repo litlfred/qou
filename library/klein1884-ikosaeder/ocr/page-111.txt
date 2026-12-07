@@ -1,0 +1,50 @@
+102 I, 4. Ueber den algebraischen Charakter
+
+(weil es nur für » = 00 verschwinden soll) gleich C, und also c= ec’
+zu setzen ist, während Ö verschwindet. Des Weiteren ergibt sich, dass
+
+= — 1728c zu nehmen ist. Denn für sehr grosse Werthe von u
+2
+
+redueirt sich + unserer Verabredung zufolge in erster auf
+
+a, während Z (wegen der Ikosaedergleichung) durch
+r
+
+Au
+Im 2 zu er-
+setzen ist. — Endlich aber folgt, dass alle Coefficienten in (18) reell
+sein werden. Wir haben also Formel (18) jetzt so vereinfacht, dass wir
+
+schreiben können:
+
+(19) 2Z:Z—-1:1=(r — a) (r? — Br -+pY)
+ir? — er +8
+:— 1728,
+
+unter a, ßB, y, &, & reelle Constanten verstanden.
+
+Nun müssen «, ß, y, &, & in Uebereinstimmung mit dieser
+Formel jedenfalls so bestimmt werden, dass identisch folgende Rela-
+tion statt hat:
+
+(20) Fr Br ty) +18 =r (rt? — er + 9%.
+Indem wir diese Identität in zweckmässiger Weise behandeln, erkennen
+wir, dass mit ihrer Hülfe «, ß, y, &, & vollkommen bestimmt sind. Zu-
+nächst nämlich haben wir, indem wir in (20) r=0 setzen:
+ey= + 1728.
+Indem wir sodann (20) nach r differentiiren, finden wir weiter:
+(r? — a)? (Br? — 2a +4B)r + (aß + 39)
+= ("er +9ör— der +),
+oder, da (r? — er + &) und (r — a)? nothwendig theilerfremd sind:
+Be=2« +48, 100 = Be,
+BE= uß+3y, Bi— &,
+also (durch Elimination von &, 8): "
+1le=3ß, 640? = 9y
+und durch Zusammenstellung mit der erstgefundenen Relation:
+= 3°,
+Nun soll aber « reell sein. Somit kommt: « — 3 und hieraus = 11,
+y=64, 2=10, $=45. Die Resolvente des r lautet also einfach:
+(21) Z:Z—-1:1=(r — 3) (r? — 11r + 64)
+2 r (r? — 10r + 45)?
+2: — 1728,

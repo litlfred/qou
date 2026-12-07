@@ -1,0 +1,51 @@
+198 1I, 3. Theorie der Hauptgleichungen.
+
+tutionen bei (40) in Anwendung, so folgt in der That, wie es
+sein muss:
+
+S:y=Yy+
+
+T: 9% = Ww U = u = u = u = 9
+Dabei sind die Vertauschungen der %, die durch Verbindung von $
+und 7’ entstehen, den entsprechenden Substitutionen der A, u natürlich
+nur hemiedrisch isomorph: es sind 120 Substitutionen der A, w und
+
+nur 60 Vertauschungen der y. Dieser Umstand erklärt sich dadurch,
+dass unter den Substitutionen der A, u sich folgende befindet:
+
+sh, hy ie
+bei welcher die %,, als bilineare Functionen der A, u, sümmtlich unge-
+ändert bleiben. .
+Wir führen ferner die nachstehende Substitution ein, die wir kurz-
+weg als Vertauschung von A und u bezeichnen:
+
+(51) Mh, ty A, =, y = — Me.
+Aus den Formeln (40) ergibt sich dann:
+
+Y— Ya,
+also in der That die schon früher benutzte ungerade Permutation der
+
+Y,. In Uebereinstimmung ebenfalls mit dem Früheren kommt bei Wie-
+derholung von (51):
+
+al, —h Ya =—h,
+
+d. h. die sonst mit U bezeichnete homogene Ikosaedersubstitution.
+
+Statt der zweiwerthigen oder symmetrischen, homogenen Functionen
+der %, werden wir nun überhaupt solche rationale und insbesondere
+ganze homogene Functionen (Formen) der A,, A, ins Auge fassen,
+welche bei den Substitutionen (49), (50) bez. (51) ungeändert bleiben.
+Ist dies nur bei (49), (50) der Fall, so sollen sie Invarianten schlecht-
+hin genannt sein, während wir, wenn Unveränderlichkeit auch bei (51)
+hinzutritt, von vollkommenen Invarianten sprechen wollen. Es kann
+sein, dass eine Invariante bei (51) einfach ihr Zeichen umkehrt; wir
+nennen sie dann alternirend. Ist eine Invariante weder vollkommen
+noch alternirend, so wird sie vermöge (51) mit einer zweiten zu-
+sammengeordnet. Das Verhältniss der beiden Invarianten ist dann
+ein gegenseitiges, denn die Wiederholung von (51) ist eine Ikosaeder-
+substitution und führt also zur ursprünglichen Invariante zurück.
+
+Offenbar ist «, ß und y eine vollkommene, V eine alternirende
+Invariante Die sonst noch von uns benutzten Formen f(A,, A,),
+H(A,, Ag), T(A,, Ay), M,, N, repräsentiren den allgemeineren Typus.

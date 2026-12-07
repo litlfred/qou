@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lattimer-prakash2000",
+  "type": "article",
+  "title": "Neutron star structure and the equation of state",
+  "author": [
+    {
+      "family": "Lattimer",
+      "given": "J. M."
+    },
+    {
+      "family": "Prakash",
+      "given": "M."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/astro-ph/0002232",
+  "note": "ACCESS: light ingest, PDF owner-supplied 2026-12-06, not committed. arXiv:astro-ph/0002232v1 (10 Feb 2000), 51 pages. UNVERIFIED: journal ref (believed Astrophys. J. 550 (2001) 426) from memory. Review linking the nuclear equation of state and symmetry energy to neutron-star structure."
+}

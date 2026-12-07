@@ -1,0 +1,91 @@
+vi Inbalts-Verzeichniss.
+
+nam nm un ıun
+
+VDE un mwm
+
+Kapitel III.
+Formulirung und functionentheoretische Discussion
+- der Fundamentalaufgaben.
+Definition der Fundamentalaufgaben . . .. . 2.2 2 2 2200.
+Reduction der Formenprobleme . . ... 2.2 2 nme
+Plan der folgenden Untersuchungen... . 2.2 2222.
+Ueber die conforme Abbildung durch die Function BZ)... 5...
+Verlauf der Functionen 2,,2, im Allgemeinen; Reihenentwickelungen .
+Uebergang zu den Differentialgleichungen 3. Ordnung... .....
+Zusammenhang mit den linearen Differentialgleichungen 2. Ordnung .
+Wirkliche Aufstellung der Differentialgleichung 3. Ordnung für 2(Z).
+Lineare Differentialgleichungen 2. Ordnung für z, und, ......
+Beziehungen zu Riemann’s P-Function. . . 2 222222.
+
+»oanesgroBbm
+
+_
+=
+
+Kapitel IV.
+
+71
+73
+75
+77
+78
+
+Ueber den algebraischen Charakter unserer Fundamentalaufgaben.
+
+1. Aufgabe des gegenwärtigen Kapitels... 2... 2222.
+2. Ueber die Gruppe einer algebraischen Gleichung . . . .......-
+3. Allgemeines über Resolventen. . 2... Con nun nn
+4. Die Galois’sche Resolvente insbesondere . . . 2.2. 222220.
+5. Einordnung unserer Fundamentalgleichungen. . .. . 2.2.2.2...
+6. Betrachtung der Formenprobleme . ... 2... 222.20...
+
+7. Die Auflösung der Gleichungen des Dieders, Tetraeders und Oktaeders
+8. Die Resolventen fünften Grades der Ikosaedergleichung . . . . . . .
+9. Die Resolvente dr vr... 2.22 00er
+10. Berechnung der Formen-t und W. .... Km more
+11. Die Resolvente dru . 2... 22 Coon
+12. Die Hauptresolvente der Y. 22 2 2 Con ennnn
+13. Zusammenhang der neuen Resolventen mit der Resolvente der vr... .
+14. Ueber die Differenzenproduete der vund der Y.... 22.2.2 ..
+15. Die einfachste Resolvente vom sechsten Grade... . . . . BE:
+16. Schlussbemerkung . ... 2.2 222er nennen
+
+Kapitel V.
+Allgemeine Theoreme und Gesichtspunkte.
+
+$ 1. Würdigung des bisherigen Gedankengangs. Verallgemeinerungen
+$ 2. Bestimmung aller endlichen Gruppen linearer Substitutionen einer Ver-
+änderlichen ... 2... 22 onen
+
+$ 3. Algebraisch integrirbare lineare, homogene Differentialgleichungen
+zweiter Ordnung . . 22222200. bococmoccso
+
+$ 4. Endliche Gruppen linearer Substitutionen bei grösserer Variabelenzahl
+$ 5. Vorausblick auf die Theorie der Gleichungen fünften Grades und For-
+mulirung eines allgemeinen algebraischen Problems ...... .
+
+6. Unendliche Gruppen linearer Substitutionen einer Veränderlichen. . .
+7. Auflösung der Tetraeder-, Oktaeder - und Ikosaeder-Gleichung durch
+elliptische Modulfunctionen . . 2... 2 2 2 onen
+
+8 8. Formel zur directen Lösung der einfachsten Resolvente sechsten Gra-
+des der Ikosaedergleichung. . . ... 2.2... Doonoco
+
+8 9. Bedeutung der transcendenten Lösungen... . . . Doooocns
+
+83
+
+96
+
+. 113
+
+115
+
+120
+123
+
+125
+126
+
+131

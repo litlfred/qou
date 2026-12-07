@@ -490,13 +490,13 @@ theorem eSigma0_mul_eLambda (q : K) (hq : q ≠ 0) (hq2 : qInt2 q ≠ 0) :
 theorem e21p_mul_self (q : K) (hq : q ≠ 0) (hq3 : qInt3 q ≠ 0) :
     e21p q * e21p q = e21p q := by
   have hFE : FEp q * FEp q = qInt3 q • FEp q := by
-    have hsec := FEp_sector q hq
+    have hsec := FEp_sector q hq.isUnit
     rw [mul_sub, Matrix.mul_smul, mul_one, sub_eq_zero] at hsec
     simpa [qInt3] using hsec
   have he3 : e3p q * e3p q = e3p q := by
     unfold e3p
     rw [Matrix.smul_mul, Matrix.mul_smul, hFE, smul_smul, smul_smul,
-        mul_assoc, inv_mul_cancel₀ hq3, mul_one]
+        mul_assoc, Ring.inverse_mul_cancel _ hq3.isUnit, mul_one]
   unfold e21p
   rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub,
       Matrix.one_mul, Matrix.one_mul, Matrix.mul_one, he3]
@@ -517,7 +517,7 @@ theorem trace_eSigma0 (q : K) (hq2 : qInt2 q ≠ 0) (hq3 : qInt3 q ≠ 0) :
     simp [FEp, qInt3, Matrix.trace_fin_three]; ring
   have he3 : trace (e3p q) = 1 := by
     unfold e3p
-    rw [Matrix.trace_smul, hFE, smul_eq_mul, inv_mul_cancel₀ hq3]
+    rw [Matrix.trace_smul, hFE, smul_eq_mul, Ring.inverse_mul_cancel _ hq3.isUnit]
   have h1 : trace (1 : Matrix (Fin 3) (Fin 3) K) = 3 := by
     rw [Matrix.trace_one, Fintype.card_fin]; norm_num
   unfold eSigma0 e21p
@@ -619,7 +619,7 @@ theorem trace_eSigma0_A2 (q : K) (hq : q ≠ 0) (hq2 : qInt2 q ≠ 0) (hq3 : qIn
   have he3 : trace (e3p q * A₂ q) = q := by
     unfold e3p
     rw [Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul, hFE,
-        ← mul_assoc, mul_comm (qInt3 q)⁻¹ q, mul_assoc, inv_mul_cancel₀ hq3, mul_one]
+        ← mul_assoc, mul_comm (Ring.inverse (qInt3 q)) q, mul_assoc, Ring.inverse_mul_cancel _ hq3.isUnit, mul_one]
   have hA2 : trace (A₂ q) = 2 * q - q⁻¹ := by
     simp [A₂, Matrix.trace_fin_three]; ring
   unfold eSigma0 e21p

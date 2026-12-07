@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T00:28:02.119321+00:00",
-  "commitSha": "518adf468059ef5e48af7200031313426bf24235",
+  "computedAt": "2026-12-07T00:50:03.807459+00:00",
+  "commitSha": "c13d2b8a580aa4e92b33fa7594e2a4589c7e468b",
   "assertions": [
     {
       "name": "qhankel_norm_at_q0",
@@ -41,8 +41,8 @@
   "durationMs": 3,
   "computation": "coulomb-shape-factor-qbessel-probe",
   "scriptFile": "coulomb_shape_factor_qbessel_probe.py",
-  "scriptHash": "8ffa91f5e09f",
-  "scriptCommitSha": "518adf468059ef5e48af7200031313426bf24235",
+  "scriptHash": "bbd5346e5687",
+  "scriptCommitSha": "c13d2b8a580aa4e92b33fa7594e2a4589c7e468b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -107,7 +107,7 @@
       "uniform_ball": "0.464758001544890026221511847973887953299950604634990899190509",
       "gaussian": "0.488602511902919921586384622838347004575885608194227702138243",
       "exponential": "0.54126587736527415422732698172058511466962664181574394626744",
-      "box_s_wave_sin2": "0.474800552889098289996937040221493311633139801346194453339093"
+      "box_s_wave_sin2": "0.474800552889098289996937040221432906938431222839334111601118"
     },
     "required_f_3He_comparison_only": "0.5214134",
     "qhankel_orthogonality_at_q0": {

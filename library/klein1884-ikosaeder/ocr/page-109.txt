@@ -1,0 +1,47 @@
+100 I, 4. Ueber den algebraischen Charakter
+
+haben; — die andere wird in unserer Theorie der Hauptgleichungen
+fünften Grades, die wir in Kapitel II des folgenden Abschnittes ent-
+wickeln werden, eine wichtige Rolle spielen und mag daher gleich
+hier als Hauptresolvente bezeichnet sein*). In $ 13 erläutere ich dann
+noch, wie diese neuen Resolventen fünften Grades mit der Resolvente
+der r (die von der functionentheoretischen Methode geliefert wurde)
+zusammenhängen, und bestimme endlich in $ 14 für sie den Werth
+des jedesmaligen Differenzenproducts, der, wie wir wissen, in Z
+rational sein muss.
+
+8 9. Die Resolvente der r.
+
+Um die Resolvente der r (15) zu berechnen, spalten wir zuvörderst
+Fr) in Zähler und Nenner, ziehen auch den besonderen Werth Z=1
+in Betracht und schreiben also statt (15):
+
+am Er: =Z:Z— 1:1,
+
+wo 9, %, x ganze Functionen vom fünften Grade sein werden. Indem
+wir hiermit die ursprüngliche Ikosaedergleichung zusammenstellen:
+H°(e):— 7? (): 17238 Pe)=Z:Z—1:l,
+
+bemerken wir, dass = (0, 9 —=0, y=0 beziehungsweise diejenigen
+Werthe von r ergeben, welche sich für die 20, 30 und 12 Punkte
+vn H=0, T=0,f=0 einstellen. Die Betrachtung der Figur
+ergibt uns dementsprechend gewisse Sätze betreffs der Linearfactoren
+von 9, %, %- a
+
+Zuvörderst ist klar, dass die sämmtlichen Punkte von f=0 bei
+den 12 Drehungen, die r ungeändert lassen (d.h. bei den 12 Drehungen
+der zugehörigen Tetraedergruppe) unter einander permutirt werden.
+Es wird also r für alle Punkte von f= 0 denselben Werth annehmen.
+Daher ist y(r) nothwendig die fünfte Potenz eines linearen Ausdrucks.
+Wir betrachten ferner die 30 Punkte 7=0. Unter ihnen finden sich
+vor allem die 6 Eckpunkte des zur Tetraedergruppe gehörigen Okta-
+eders (welches wir soeben durch # bezeichneten). Die übrigen 24 Punkte
+spalten sich (wie am Modelle ersichtlich) den Tetraederdrehungen
+gegenüber in zweimal 12, zusammengehörige. Wir schliessen daraus,
+dass ı) (r) einen linearen Factor einfach, zwei andere doppeltzählend enthält.
+
+*) Ich habe die Hauptresolvente zuerst, in allerdings etwas weniger einfacher
+Form, in Bd. XII der Annalen, pag. 525, mitgetheilt. Implicite liegt dieselbe
+auch den parallellaufenden Untersuchungen Gordan’s zu Grunde, die wir erst
+im folgenden Abschnitte ausführlich besprechen werden (siehe insbesondere Bd. XII
+der Annalen: Ueber die Auflösung der Gleichungen 5. Grades, 1878).

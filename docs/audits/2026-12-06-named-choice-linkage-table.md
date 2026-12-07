@@ -73,3 +73,18 @@ Not done: no Lean written, no row text changed, L9 and L3 await sources.
 | L15 | N33, N34 | no link | pivotal structure does not flip with braid sign; rank stays an axiom | pending 12546 |
 
 None applied to the register; add after 12546 merges and the claims are re-read.
+
+## L5 test result (2026-12-07): the lepton slot restart does not follow from N18 and N24
+
+Thread "Strangle the mass-tower named choices N16 to N25". **Negative (scope b): proved.**
+`LeptonSlotRestart Traced` is a hypothesis on which fold chains are traced; N18 and N24 are
+hypotheses on the mass functional and do not mention `Traced`, so they cannot imply it.
+`QOU/BraidsAndKnots/LeptonSlotRestartIndependence.lean` (axioms: `propext` only) shows the class
+has content of its own: the predicate "alternating and at most four folds" traces the strip and obeys
+the orientation law (`stripOnly_strip`, `stripOnly_faithful`) but fails the restart
+(`not_leptonSlotRestart_stripOnly`). What N18 does give at word level is the fold-product split
+(`foldProduct_betaFinalFold_split`, any commutative ring), which is unchanged.
+
+So the restart stays a hypothesis. It is already implied by the open conjecture C-FW1
+(`FoldSlotShift`, `leptonSlotRestart_of_foldSlotShift`), so it need not be a new named choice:
+it can be recorded as part of C-FW1. **Ruled (owner card 2026-12-07 ~02:04Z, "Apply both")**: filed under C-FW1; no new named choice.

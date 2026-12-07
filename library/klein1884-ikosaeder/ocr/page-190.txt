@@ -1,0 +1,52 @@
+II, 2. Geometrische Interpretation. 181
+
+Wir bestimmen endlich, unter Beibehaltung des in (33) zu Grunde
+gelegten Tetraeders, die Liniencoordinaten Pix der Krzeugenden A, u.
+Setzen wir in (39) einmal u, — 0, das andere Mal % = 0, so erhalten
+wir für zwei auf der Erzeugenden A gelegene Punkte:
+
+XK:%:X%,:N—=0: 0:4:4,
+resp. Y:%:9:Y, =4:—4,:0 :0.
+Daher berechnen wir nach (19) für die zugehörigen p;; die folgenden
+Verhältnisswerthe:
+
+4) =, mA, Pia hıdy, Da — 0, Pas = A}, Paz = — Aydy.
+Analog kommt für die Erzeugende u:
+(42) 9 = — wi 29 = 0, Pa Mi Bo Pa = MW’, Po — 0, P — ul.
+
+Wir nehmen jetzt an, dass die Gleichung eines linearen Complexes
+hinzutritt, die folgendermassen lautet:
+
+Dan: 22 =0.
+(Pin
+Indem wir in dieselbe die Ausdrücke (41), (42) eintragen, erhalten
+wir die folgenden beiden quadratischen Gleichungen:
+
+(43) Aypkı? + (Ag — Ay) Adg + Ad? = 0,
+(44) — Ay? + (Ass + Ay) Wis + Arzt? = 0.
+Daher:
+
+Im Allgemeinen gehören einem linearen Complexe zwei und nur zwei
+Erzeugende jedes Systems an.
+
+Es kann aber auch sein, dass die eine oder andere dieser Glei-
+chungen identisch verschwindet. Dies gibt bez. drei lineare Bedingungen
+für die A;;, so dass noch drei derselben willkürlich bleiben. Hieraus:
+
+Die Erzeugenden erster und zweiter Art unserer Fläche gehören je
+einer dreigliedrigen linearen Schaar linearer Complexe an”).
+
+Ich unterlasse es, die Gleichungen dieser Schaaren noch besonders
+herzusetzen.
+
+lungen des ersten Abschnitts zurückgreift, so ist es diese, dass die Riemann’sche
+Deutung von © + iy auf der Kugel als specieller Fall der im Texte besprochenen
+" Coordinatenbestimmung A, w aufgefasst werden kann. Weil nämlich sämmtliche
+geradlinige Erzeugende der Kugel imaginär sind, schneiden sich in jedem reellen
+Punkte derselben zwei conjugirt imaginäre Erzeugende. Führen wir jetzt die A, p
+in geeigneter Weise ein’und nennen das A, welches zu einem reellen Kugelpunkte
+gehört, x + iy, so wird das entsprechende u gleich z — iy sein. Zur Fixirung
+des reellen Pumktes genügt es also, nur den einen Werth x + iy anzugeben, und
+eben dieses ist, wie ich hier nicht weiter ausführen kann, die Riemann’sche Me-
+thode. Vergl. Math. Annalen Bd. IX, pag. 189 (1875).
+*) Vergl. durchweg: Plücker's neue Geometrie des Raumes etc.

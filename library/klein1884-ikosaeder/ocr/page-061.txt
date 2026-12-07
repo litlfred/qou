@@ -1,0 +1,50 @@
+52 » I, 2. Einführung von x + iy.
+
+variantentheorie binärer Formen beziehen sollen, und von denen die eine
+die Bedeutung darlegen mag, welche die genannte Theorie für uns in
+der Folge wiederholt gewinnen wird, die andere aber bestimmt ist, die
+von uns beim Tetraeder erhaltenen Resultate in sonst bekannte Er-
+gebnisse der Invariantentheorie einzuordnen.
+
+Gesetzt, wir haben von den Formen (45) nur erst die eine, ®,
+berechnet, so giebt uns die Invariantentheorie das Mittel, um aus ihr
+durch blosse Differentiationsprocesse andere Tetraederformen abzuleiten.
+Wir haben nur irgendwelche Covarianten von ® aufzustellen. In der
+That, geht ® durch irgendwelche homogene lineare Substitution bis auf
+einen Factor in sich über, so gewiss auch jede Covariante; es ist dies ein
+unmittelbarer Ausfluss aus der Definition der covarianten Formen. Jetzt
+ist ® eine binäre. Form vierter Ordnung, und die Invariantentheorie
+zeigt*), dass eine solche Form nur zwei unabhängige Covarianten be-
+sitzt: die Hesse’sche Form von ®, und die Functionaldeterminante der-
+selben mit ®. Erstere ist vom vierten, letztere vom sechsten Grade;
+ausserdem überzeugen wir uns, dass erstere nicht etwa mit ® über-
+einstimmt. Hiernach schliessen wir sofort, dass die Hesse’sche Form
+von ®, gleich Null gesetzt, das Gegentetraeder darstellt, und ebenso, dass
+die Functionaldeterminante, gleich Null gesetzt, das zugehörige Oktaeder
+repräsentirt. Denn beide Formen müssen, gleich Null gesetzt, solche
+Punktgruppen repräsentiren, welche bei den Tetraederdrehungen un-
+geändert bleiben, und andere Gruppen von nur 4 oder nur 6 zusammen-
+geordneten Punkten, als die gerade genannten, existiren nicht oder
+kommen wenigstens nicht in Betracht (indem die 4 Ecken des ur-
+sprünglichen Tetraeders, welche ebenfalls eine solche Gruppe bilden,
+bereits durch ® = 0 gegeben sind). Wir hätten also von den Formen
+(45) die beiden Y und t auch berechnen können, indem wir von ® die
+Hesse’sehe Form und dann von dieser und ® die Functionaldeterminante
+bildeten. In der That konımt durch directe Ausrechnung:
+
+0% 0?»
+
+02,° 220%, | + —_
+
+eo eo =48y—3-V,
+
+9205 0m:
+und:-
+
+06 - 06
+FI RZ
+DT
+02, 02,
+
+*) Man vergl. z. B. Olebsch, Theorie der binären algebraischen Formen (Leipzig
+1872), p. 134 f., oder auch die anderen Lehrbücher der Invariantentheorie, z. B.

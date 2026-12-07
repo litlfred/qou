@@ -367,7 +367,8 @@ theorem trace_lagrangian_diff_concrete_borromean_weight_space
         (2 * q ^ 12 - 7 * q ^ 10 + 10 * q ^ 8 - 12 * q ^ 6 + 10 * q ^ 4 - 7 * q ^ 2 + 2) /
           (3 * q ^ 6) :=
     trace_QAdj_diff_borromeanV3 q hq h3
-  rw [trace_borromeanV3B q hq, trace_borromeanV3A q hq]
+  rw [trace_borromeanV3B q hq.isUnit, trace_borromeanV3A q hq.isUnit]
+  simp only [Ring.inverse_eq_inv']
   linear_combination (1 - q⁻¹) * hMatDiff
 
 /-- **Gap 2 (Connected Fourth-Order `(q - 1)⁴` Decomposition of the Concrete Traced Lagrangian Difference):**
@@ -408,7 +409,7 @@ theorem trace_lagrangian_diff_concrete_borromean_connected
     trace_matter_two_term_expansion τ L_n, trace_matter_two_term_expansion τ L_p,
     hQn, hQp, hHoriz, hReebN, hReebP, hMatReebN, hMatReebP]
   have hV3eq : trace (borromeanV3B q) = trace (borromeanV3A q) := by
-    rw [trace_borromeanV3B q hq, trace_borromeanV3A q hq]
+    rw [trace_borromeanV3B q hq.isUnit, trace_borromeanV3A q hq.isUnit]
   have hConn :
       (trace ((Q12n + Q23n) * borromeanV3B q) + (2 / 9 : F) * trace (borromeanV3B q)) -
         trace ((Q12p + Q23p) * borromeanV3A q) =

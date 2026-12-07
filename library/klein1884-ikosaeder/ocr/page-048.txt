@@ -1,0 +1,52 @@
+I, 2. Einführung von & + iy. 39
+
+Wir gehen zur Oktaedergruppe über, wenn wir noch eine Drehung 7
+durch z um eine der 3 Üoordinatenaxen, etwa um die &-Axe, hin-
+zunehmen. Für eine der beiden entsprechenden homogenen Substitu-
+
+tionen haben wir augenscheinlich:
+
+(23) 4 = — "a = 27
+
+Dementsprechend erhalten wir die rechten Seiten der 24 in der Tabelle
+(22) noch fehlenden homogenen Oktaedersubstitutionen, indem wir von den 24
+in diese Tabelle aufgenommenen linearen Ausdrücken den links stehenden
+
+"Rg°
+
+jedesmal mit En den rechts stehenden mit 72 multiplieiren.
+
+Es wird unnöthig sein, die neu entstehenden Ausdrücke hier
+noch besonders hinzuschreiben. .
+
+Was jetzt die zweite Lage des Coordinatensystems gegen unsere
+Configurationen betrifft, so genügt es, um die auf sie bezüglichen Sub-
+stitutionsformeln zu haben, in den gerade gewonnenen Formeln (22),
+(23) ete. der Coordinatentransformation Rechnung zu tragen, welche
+von der ersten Lage zur zweiten hinüberführt. Bei einer solchen
+
+Coordinatentransformation wird das ursprüngliche &_ durch +4.
+, 2%, ve 2,
+
+und natürlich gleichzeitig das ursprüngliche “- durch Y n. A er-
+2 25
+
+setzt*). Man beachte noch, dass - - = = 1 ist. Wir erhalten
+so nach kurzer Ueberlegung die Regel:
+Wollen wir die Substitutionsformeln haben, welche der neuen Lage
+
+des Coordinatensystems entsprechen, so müssen wir, bei den in er links
+stehenden Ausdrücken das 2, ungeändert lassen und das 2, durch —— 7 "25
+ersetzen, dagegen in den ebenda rechts stehenden Ausdrücken das z, durch
+2 Ba ersetzen und das 2, ungeändert lassen.
+
+Bei dem ganz elementaren Charakter dieser Operation unterlasse
+ich es wieder, die entstehenden Ausdrücke explicite anzugeben.
+
+& 6. Die Ikosaedergruppe.
+
+Es handelt sich jetzt um die homogenen Substitutionen des Iko-
+saeders. Wir wollen zu dem Zwecke dem Ikosaeder eine solche Lage
+
+*) Indem wir nämlich ‘die Drehung durch 90° um die O$-Axe in positivem
+Sinne vor sich gehend denken.

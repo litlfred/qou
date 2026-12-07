@@ -4,8 +4,11 @@ pyhecke_native.chi_q_via_gp for the catalogue sweep.
 
 ## Backends
 
-Two backends are available; `parallel_chi_q_via_gp_batch` auto-detects
-which to use at first call (and caches the choice):
+Default (2026-12-07, bean qou-mtx9): **one batched
+`chi_lambdas_via_gp` call**, a single Geck–Pfeiffer reduction for all
+partitions; same output, 17× faster than 4 threads at ⁴He. The two
+per-shape backends below stay available via `force_backend`; when one of
+them is asked for without naming which, `detect_backend` picks:
 
   - **ThreadPoolExecutor** (preferred when available)
     Requires pyhecke_native >= 0.9.0 with the `py.allow_threads` GIL
@@ -152,7 +155,7 @@ def parallel_chi_q_via_gp_batch(
     Args:
       workers: thread / process pool size. Defaults to `os.cpu_count()`.
       chunksize: ProcessPool chunksize (ignored for ThreadPool).
-      force_backend: 'threads' / 'processes' to skip auto-detection.
+      force_backend: 'batched' (default) / 'threads' / 'processes'.
 
     Returns dict keyed by partition tuple.
 
@@ -172,14 +175,15 @@ def parallel_chi_q_via_gp_batch(
     `detect_backend()`, which empirically times threaded vs sequential
     on a small probe and caches the choice for the process lifetime.
 
-    **The Rust batched `chi_lambdas_via_gp` (Patch 2)** is exposed by
-    pyhecke_native but **NOT** routed by this function. Measured
-    perf on PR #1952: threads + Tier 3 bar-symmetry outperform
-    batched-Rayon at medium `n` (5Li 11.1s threaded vs 49.7s batched),
-    so the threaded path stays primary. The batched API remains
-    available for callers in non-threaded environments (single-core,
-    or a future GIL-blocked pyhecke version) and for pure-Rust
-    consumers that want a single Rust call.
+    **Default since 2026-12-07: the Rust batched `chi_lambdas_via_gp`**
+    (bean qou-mtx9), one Geck–Pfeiffer reduction for all partitions.
+    PR #1952 measured it slower than threads (5Li 11.1 s vs 49.7 s);
+    that predates the cyclic-shift completion (qou-b2ie), which made
+    the per-shape reduction the dominant cost. Re-measured on a 4-core
+    box, same output dict exactly: triton (n = 9, 30 λ) 0.24 s threaded
+    vs 0.06 s batched; ⁴He (n = 12, 77 λ) 115.9 s threaded vs 6.6 s
+    batched (`probes/chi_batched_gp/`). `force_backend="threads"` or
+    `"processes"` keeps the per-shape paths for comparison.
     """
     if workers is None:
         workers = os.cpu_count() or 1
@@ -187,13 +191,13 @@ def parallel_chi_q_via_gp_batch(
     if not part_list:
         return {}
     args_list = [(p, n_strands, word) for p in part_list]
-    # Note: pyhecke_native.chi_lambdas_via_gp (Patch 2) is available but
-    # empirically slower than threaded chi_q_via_gp for medium-n atoms
-    # — Rayon overhead + per-(λ,μ) character evaluation dominate the
-    # shared-GP saving. We keep the threaded path as the primary
-    # backend. The batched API is exposed for non-threaded environments
-    # (single-core, GIL-blocked older pyhecke_native) and for any future
-    # consumer that wants a pure-Rust batch call.
+    if force_backend in (None, "batched"):
+        laurents = ph.chi_lambdas_via_gp(
+            [list(p) for p in part_list], n_strands, list(word))
+        return {
+            tuple(p): sorted((int(d), str(c)) for (d, c) in lau)
+            for p, lau in zip(part_list, laurents)
+        }
     if workers == 1 or len(args_list) <= 1:
         return dict(_chi_q_via_gp_thread(a) for a in args_list)
 
