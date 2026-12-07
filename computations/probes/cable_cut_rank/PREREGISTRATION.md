@@ -85,3 +85,21 @@ H2 is therefore refuted at A = 5. The ranks fit r_J = min(Catalan(J + 1), Catala
 Prediction for A = 6 from that fit, recorded now: [1, 2, 5, 5, 2]. A miss is reported as such.
 K2 deviation: tolerance 1e-38 instead of 1e-40, because the witness prints 40 significant
 digits (its own rounding reaches 5e-40).
+
+## Addendum 2 (after the first A = 6 sequential row; before any A ≥ 7 number)
+
+First A = 6 row (sequential capture, over, 𝔽_p at the pin): TL₃ prefix ranks [1, 2, 5, **10**, 2],
+best nucleon order 10. **The fit of addendum 1 missed** at J = 3 (10, predicted 5); it is
+withdrawn. With the blocks restricted to the physical proton / neutron span, the prefix ranks are
+[1, 2, 4, 4, 2], best order 4, and at J = 2 that is below the trivial bound 8.
+
+New hypothesis, **H4s** (stated now, tested next): on the physical blocks, the sequential-capture
+prefix cut rank stays ≤ 4 for every A. If it holds, a transfer evaluator of bond dimension 4 over
+the species exists along the production order (cost linear in A once the transfer maps are
+known); if some prefix rank exceeds 4 at A = 7 or 8, H4s is refuted and no fixed-width species
+transfer exists along that order either.
+
+Test: species tensor computed directly (2^A cells, production blocks), exact ℚ at q = 3/2 for
+A = 7 and 𝔽_p (pin, random q) for A = 7, 8, both variants. Same rank rules as above (an 𝔽_p rank
+is a lower bound; "≤ 4" is claimed only from exact ℚ ranks or, where ℚ does not run, stated as
+an 𝔽_p observation).
