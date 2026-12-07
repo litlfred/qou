@@ -27,7 +27,7 @@
     "optimization",
     "gram-matrix"
   ],
-  "leanRef": "qou:QOU.BraidsKnots.markov_trace_ratio_exact",
+  "leanRef": "qou:QOU.MassTheory.Backing.MarkovTraceRatioExact.markov_trace_ratio_exact",
   "text": "markov-trace-ratio-exact.md",
   "leanSource": "markov-trace-ratio-exact.lean",
   "provenance": "authored"

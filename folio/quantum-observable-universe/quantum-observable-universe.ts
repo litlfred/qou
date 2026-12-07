@@ -54,7 +54,7 @@ export default paper({
     "period evaluations at the substrate parameter $q_0$, and finally to " +
     "dimensionless mass ratios, binding energies, and couplings.  " +
     "Part~I establishes the categorical axioms, the five-step framing arc across " +
-    "Archimedean and non-Archimedean models, and the Yekutieli lifting and descent " +
+    "Archimedean and non-Archimedean models, and the quantum lifting and descent " +
     "tower.  Part~II develops the structural mechanics: braid and Hecke " +
     "representations, the geometry of Bring's surface, the knot--particle and " +
     "confinement hierarchy, the Eightfold Way flavour and octonionic colour " +

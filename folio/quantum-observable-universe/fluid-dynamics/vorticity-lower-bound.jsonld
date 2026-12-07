@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Vorticity lower bound for anti-parallel filament collision as $q \\to 1$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-q-bkm",
+    "papers/quantum-observable-universe/blocks/conj-q-bkm",
     "papers/quantum-observable-universe/blocks/conj-q-aubin-lions"
   ],
   "tags": [

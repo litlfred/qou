@@ -17,7 +17,7 @@ See [Table 3](#tbl:knot-particle-dictionary-table3-data).
 
 **Table 4: Quark sector** (on the exceptional divisor).
 
-Each quark is an **unknot** ($0_1$) within the Borromean braid $\mathcal{B}_3$. Up vs down flavour is the weight of the strand ($T_3 = \pm\tfrac12$), not knot type and not crossing orientation. Quark and antiquark differ by the dual weight ([antiparticle](#def:antiparticle)); reversing crossings is time reversal. The table below shows which lepton's torus link each quark descends from on the exceptional divisor; the generation of a quark is the linking number of that link. This is a descent relationship, not the quark's own knot type:
+Each quark is an **unknot** ($0_1$) within the Borromean braid $\mathcal{B}_3$. Up vs down flavour is the weight of the strand ($T_3 = \pm\tfrac12$), not knot type and not crossing orientation. Quark and antiquark differ by the dual weight ([antiparticle](#def:antiparticle)); reversing crossings is the parity part of the antiparticle map, and a quark strand has no self-crossing, so the dual weight is the whole difference. The table below shows which lepton's torus link each quark descends from on the exceptional divisor; the generation of a quark is the linking number of that link. This is a descent relationship, not the quark's own knot type:
 
 See [Table 4](#tbl:knot-particle-dictionary-table4-data).
 

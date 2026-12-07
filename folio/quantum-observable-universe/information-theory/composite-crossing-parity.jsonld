@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Sublimation from shell-filling representation theory",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-borromean-quark",
+    "papers/quantum-observable-universe/blocks/def-borromean-quark",
     "papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues",
     "papers/quantum-observable-universe/blocks/rem-noble-gas-characterization"
   ],

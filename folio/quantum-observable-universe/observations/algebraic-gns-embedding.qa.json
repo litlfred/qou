@@ -1270,6 +1270,24 @@
         "reviewed_at": "2026-11-24T09:18:02.135Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "ee12fb0f5a88",
+          "ts": "0a9c7d3676f8",
+          "lean": "4fc058d9b2ca",
+          "lean_statement": "99a8d4677de8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:28.929Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "severity": "major",
+        "evidence": "Partial. lean.ref QOU.Observations.AlgebraicGnsEmbedding.markov_gns_null_ideal proves, for any positive tracial real functional on a star-algebra, that the null set is closed under addition and under left and right multiplication: the 'N is an ideal' step of the GNS paragraph. Not formalised: the Ocneanu/Jones-Markov trace on the Hecke tower, its positivity at z = q^3/(q^2+1) (TL factorisation, delta = [2]_q >= 2), the Hilbert completion, boundedness of left multiplication and faithfulness on the quotient. A full formalisation is large; left as a gap."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2907,6 +2925,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:18:02.135Z",
+  "updated_at": "2026-12-07T18:40:28.929Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

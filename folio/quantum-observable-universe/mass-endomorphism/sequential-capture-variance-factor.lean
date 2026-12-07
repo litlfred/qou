@@ -1099,3 +1099,28 @@ theorem towerTr_underBond_block (a j k : ℕ) (V : HeckeTower R h) {M : HeckeTow
 end GapMap
 
 end QOU.SequentialCapture
+
+/-! ### The statement of `prop:sequential-capture-variance-factor`, in one declaration -/
+
+namespace QOU.SequentialCapture
+
+open QOU.BraidKnot QOU.BraidKnot.HeckeFunctional QOU.MathlibExt.HeckeTowerWitness
+
+/-- **`prop:sequential-capture-variance-factor`, items 1–3.**  Over any commutative
+ring, for the Markov trace `towerTr z h` on the Hecke tower:
+(1) `tr(σᵢσᵢ) − tr(σᵢ)² = 1 + h z − z²` for every generator;
+(2) if `z² = h z + 1`, the trace is multiplicative;
+(3) if `z² = h z + 1`, then `tr(Y g₁⋯gₖ) · tr(Y)^(k−1) = ∏ᵢ tr(Y gᵢ)` for every `Y`
+and every nonempty list of insertions `g₁, …, gₖ`. -/
+theorem sequential_capture_variance_factor {R : Type*} [CommRing R] (z h : R) :
+    (∀ i : ℕ, towerTr z h (twGen h i * twGen h i) - towerTr z h (twGen h i) ^ 2
+        = 1 + h * z - z ^ 2) ∧
+    (z ^ 2 = h * z + 1 → ∀ X Y : HeckeTower R h,
+        towerTr z h (X * Y) = towerTr z h X * towerTr z h Y) ∧
+    (z ^ 2 = h * z + 1 → ∀ (Y g : HeckeTower R h) (gs : List (HeckeTower R h)),
+        capture z h Y (g :: gs) * towerTr z h Y ^ gs.length
+          = ((g :: gs).map (fun x => towerTr z h (Y * x))).prod) :=
+  ⟨towerTr_sq_sub_sq z h, fun hz => towerTr_mul_of_variance_zero z h hz,
+    fun hz => productDefect_eq_zero_of_variance_zero z h hz⟩
+
+end QOU.SequentialCapture
