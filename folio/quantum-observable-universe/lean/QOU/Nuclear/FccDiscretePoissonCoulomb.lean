@@ -53,7 +53,7 @@ theorem e3he_eq_scale_mul_origin_sub_one {R : Type*} [CommRing R]
   have hwc := watson_cserti_harmonic_nn_identity G_comb I_fcc
     H.fcc_oh_nn_symm H.fcc_origin_poisson H.watson_comb_four_norm
   rw [H.poisson_3he_nn_pair]
-  linear_combination scale * hwc.1
+  linear_combination (-scale) * hwc.1
 
 /-- **The Watson-blob and the discrete-Poisson readings share the lattice fact.** On one Green
 function, `3 · scale · e_W = scale_W · q⁻² · e_P`: the readings differ only in their scale. -/
