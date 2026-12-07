@@ -11,8 +11,8 @@ coefficients `c` (Coulomb `q₀²`, shell term `1`, ladder `c_fcc`). A length en
 the power `−1` and the two kinetic terms (shell depth, ladder spacing) to the power `−2`, so a change of
 `c` is a change of the effective pion mass in that term. One nucleus has one volume.
 
-* `coulomb_scale`, `kinetic_scale` (proved, any field): rescaling the shared length by `t` divides
-  a `1/R` term by `t` and a `1/R²` term by `t²`. This is the units statement behind the comparison:
+* `coulomb_scale`, `kinetic_scale` (proved, any commutative ring, division-free): rescaling the
+  shared length by `t` divides a `1/R` term by `t` and a `1/R²` term by `t²`. This is the units statement behind the comparison:
   the three-coefficient row is not one density read three ways.
 * `OneDensity` (class, **no instance**): the conjecture that every radius-reading term reads one density
   per nucleus, a uniform core of radius `core A` folded with the unit Yukawa kernel of the two-strand
@@ -26,23 +26,25 @@ No measured number appears. The core coefficient (the FCC packing `c_fcc`) is th
 
 namespace QOU.Nuclear.OneDensityThreeReadings
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- A Coulomb-type term `κ/R`: rescaling the length by `t` divides it by `t`. -/
-theorem coulomb_scale (κ R t : K) :
-    κ / (t * R) = (κ / R) / t := by
-  rw [div_div, mul_comm R t]
+/-- A Coulomb-type term has `E·R = κ`. Read at the rescaled length `t·R`, the new value `E'` obeys
+`(E'·t)·R = E·R`: the term is divided by `t` (division-free form). -/
+theorem coulomb_scale (κ R t E E' : K) (h : E * R = κ) (h' : E' * (t * R) = κ) :
+    (E' * t) * R = E * R := by
+  rw [h, ← h']; ring
 
-/-- A kinetic-type term `κ/R²`: rescaling the length by `t` divides it by `t²`. -/
-theorem kinetic_scale (κ R t : K) :
-    κ / (t * R) ^ 2 = (κ / R ^ 2) / t ^ 2 := by
-  rw [mul_pow, div_div, mul_comm (R ^ 2) (t ^ 2)]
+/-- A kinetic-type term has `E·R² = κ`. Read at `t·R`, the new value obeys `(E'·t²)·R² = E·R²`:
+the term is divided by `t²` (division-free form). -/
+theorem kinetic_scale (κ R t E E' : K) (h : E * R ^ 2 = κ) (h' : E' * (t * R) ^ 2 = κ) :
+    (E' * t ^ 2) * R ^ 2 = E * R ^ 2 := by
+  rw [h, ← h']; ring
 
 /-- **Conjecture (no instance).** One density per nucleus: a uniform core of radius `core A`, folded
 with the unit Yukawa kernel of range `a`, `2a = λ̄_π`. The Coulomb self-energy, the shell well and
 the ladder's local Fermi energy are all functionals of this one density, so each reads the same
 core radius. -/
-class OneDensity (K : Type*) [Field K] where
+class OneDensity (K : Type*) [CommRing K] where
   /-- the pion length `λ̄_π` (CAL-3) -/
   lamPi : K
   /-- Yukawa folding range of the surface -/
