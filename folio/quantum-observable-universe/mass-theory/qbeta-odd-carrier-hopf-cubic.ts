@@ -1,11 +1,11 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:q-beta-c-k-recursion-from-habiro-q-difference",
+  interprets: "conj:q-beta-c-k-recursion-from-habiro-q-difference",
   label: "rem:qbeta-odd-carrier-hopf-cubic",
   title:
     "The $\\mathfrak{Q}_\\beta$ odd-channel obstruction is an irreducible cubic in the trace variable, sourced by the Hopf (double-crossing) sector",
-  uses: ["prop:q-beta-c-k-recursion-from-habiro-q-difference"],
+  uses: ["conj:q-beta-c-k-recursion-from-habiro-q-difference"],
   computation: {
     engine: "python",
     script:
