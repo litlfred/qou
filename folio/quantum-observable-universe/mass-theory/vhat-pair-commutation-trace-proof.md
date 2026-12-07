@@ -67,8 +67,8 @@ admits a non-commutative quantization in which the level-shift
 operator $\hat\tau_n$ supplies the canonical pair $u, v$
 satisfying $uv = q\,vu$. Specifically, if $\widehat U_i$ and
 $\widehat V_j$ denote level-shift conjugates of $\hat V_i$ and
-$\hat V_j$ at adjacent jet levels $n$ and $n+1$, the :refterm[descent]{#descent}
-involution induces
+$\hat V_j$ at adjacent jet levels $n$ and $n+1$, the :refterm[descent projection]{#descent-involution}
+induces
 
 $$
   \widehat U_i \widehat V_j

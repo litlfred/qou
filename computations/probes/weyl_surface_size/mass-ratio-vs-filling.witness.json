@@ -18,5 +18,7 @@
  "1/2": {
   "m*_DOS/m": "4.19277",
   "a_band/a_cont": "0.238506"
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "tight-binding band tables against the continuum Fermi gas at equal density; no q pin is read"
 }

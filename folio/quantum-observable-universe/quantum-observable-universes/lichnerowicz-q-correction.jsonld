@@ -12,9 +12,10 @@
   ],
   "label": "rem:lichnerowicz-q-correction",
   "kind": "remark",
-  "title": "The $\\tfrac14\\mathrm{Sc}_q$ correction term and its vanishing on the Bring background",
+  "title": "The $\\tfrac14\\mathrm{Sc}_q$ correction term and its conjectured vanishing on the Bring background",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-lichnerowicz",
+    "papers/quantum-observable-universe/blocks/conj-categorical-lichnerowicz",
     "papers/quantum-observable-universe/blocks/rem-q-laplacian-expansion",
     "papers/quantum-observable-universe/blocks/ex-categorical-reeb-brings"
   ],
