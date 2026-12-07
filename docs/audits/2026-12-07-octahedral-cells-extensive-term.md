@@ -32,3 +32,11 @@ Blind weight from the corpus cell pattern (one factor ρ_q1 per extra vertex: fa
 
 ## Next
 On the one-density base, OV-any needs (i) an isospin-blind reason for counting every octahedron (tetrahedra are counted only when balanced), (ii) a Lean class (octahedral cell term, no instance) before any Conditional row, and (iii) the Coulomb base decision.
+
+## Round 3 (owner cards 2026-12-07 06:44Z "Do all three" and 06:46:55Z "Both, as Conditional rows")
+
+**Coulomb base.** Owner ruling: production stays on the q₀² Coulomb; the one-density Coulomb and the octahedral term are Conditional rows beside it.
+
+**Lean.** `QOU/Nuclear/OctahedralCellTerm.lean`: class `OctahedralCellTerm` (strong = base + w·Σ caps over complete octahedra), **no instance**; proved under it: `base_le` (octahedra only add binding for w, caps ≥ 0), `le_base_add_card` (at most w per octahedron, so at most extensive), `eq_base_of_empty`. `QOU/Nuclear/ClosedLinkMirrorShare.lean`: a framed share t^k/[2]_t is mirror-invariant iff k = 0 (`framed_share_bar_invariant_iff`, t > 0, t ≠ 1), so under the class `ClosedLinkShareIsFramedAndMirrorInvariant` (no instance) the closed-link share is exactly 1/[2]_t (`closed_share_eq_inv_qdim`), the geometric mean of z_D and its mirror (`open_mul_mirror`); the arithmetic bar average is mirror-invariant but ≠ 1/[2]_t for t ≠ 1 (`arith_mean_ne_inv_qdim`), so the framed-share class singles out TF-G. Both files lean-direct exit 0, axioms propext / Classical.choice / Quot.sound, no `sorryAx`.
+
+**Conditional row** `binding_one_density_octahedral` (ACCURACY §3.2c), preregistered in `PREREGISTRATION-row.md`: the existing one-density row (production strong part, site-sum Coulomb, shell at c_fcc) plus OV-any, which is isospin-blind and so free of the PR 12725 proton-labelling artefact. Producer `computations/probes/octahedral_cells/one_density_octahedral_row.py` reproduces the one-density row (16.16 % mean) and gives **7.90 % mean / 7.72 % median / 7.46 % weighted**; signed by band +3.4 % (A ≤ 16), −4.8 % (17–56), −7.3 % (57–150), −7.6 % (A > 150). Prediction (4 to 8 %) held. With production edges the row is weaker than the TF-edge diagnostic above (4.0 % weighted), because the production share binds less in heavy nuclei; TF on that row needs its own owner go.
