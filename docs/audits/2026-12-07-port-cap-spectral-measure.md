@@ -90,6 +90,21 @@ settled; the factor `q²/ħ_q` between production and the Dirac law (12.43 at q�
 come from the unit `I₀²`, which no corpus result fixes. Reading the production pair weight under the Dirac law
 with `I₀² = m_e` would lower every binding by that factor; not wired, not chosen.
 
+## Corpus units (owner card 2026-12-07 08:00Z: record the no-go, keep the row)
+
+`linearSpectralMeasure_dirac_unit_iff`: under the Dirac law with unit `I₀² = m_e·c` the class holds iff
+`c(q − 1) = q³`. `dirac_law_fails_for_corpus_units`: it fails for each corpus unit, for every `q > 1`.
+Production over the Dirac-law pair weight, at q₀ = 1.10998 (comparison only):
+
+| unit `I₀²` | ratio, closed form | at q₀ |
+|---|---|---|
+| `m_e` | `q²/ħ_q` | 12.43 |
+| backup `E₀ = m_e/(q(q−1))` | `q⁴` | 1.518 |
+| ruled `U-1 = m_e/f` | `q⁵(q+1)/(q⁴+1)` | 1.412 |
+
+What survives regardless: every ratio between nuclei, `B(A)/B(2)`, is independent of `I₀²` and of the
+spectral factor (`spectral_current_rerouting_binding`, item 2). Only the overall scale is unsupported.
+
 ## Coordination
 
 The mass-tower thread owns R̂_k / E_Z vs a trace; P3 (a trace on bond labels is permutation invariant) is the

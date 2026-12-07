@@ -233,6 +233,62 @@ theorem not_linearSpectralMeasure_of_dirac_law {q me b1 : K} (hq : 1 < q) (hme :
   have : (1 - q⁻¹) * q⁻¹ < 1 := by nlinarith
   linarith
 
+/-- **Which unit would save the prefactor.** With the Dirac law and unit `I₀² = m_e·c`, the class
+holds exactly when `c·(q − 1) = q³`, i.e. `c = q³/(q − 1) = q²/ħ_q`. -/
+theorem linearSpectralMeasure_dirac_unit_iff {q me b1 c : K} (hq : 1 < q) (hme : me ≠ 0)
+    (hb1 : b1 ≠ 0) :
+    LinearSpectralMeasure K q me b1 (me * c * diracSpectralMeasure q⁻¹ * b1) ↔
+      c * (q - 1) = q ^ 3 := by
+  have hq0 : 0 < q := lt_trans zero_lt_one hq
+  have hqn : q ≠ 0 := hq0.ne'
+  have hi0 : 0 < q⁻¹ := inv_pos.mpr hq0
+  have hi1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have hM : 0 < spectralMultiplierM1 q⁻¹ :=
+    spectralMultiplierM1_pos hi0.le hi1
+      (isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr (ne_of_gt hi1)))
+  have key : me * c * diracSpectralMeasure q⁻¹ * b1 =
+      me * (q * spectralMultiplierM1 q⁻¹) * b1 ↔ c * (q - 1) = q ^ 3 := by
+    unfold diracSpectralMeasure
+    constructor
+    · intro h
+      have h1 := mul_right_cancel₀ hb1 h
+      have h2 : me * (c * (1 - q⁻¹) * q⁻¹ * spectralMultiplierM1 q⁻¹) =
+          me * (q * spectralMultiplierM1 q⁻¹) := by rw [← h1]; ring
+      have h3 : (c * (1 - q⁻¹) * q⁻¹) * spectralMultiplierM1 q⁻¹ =
+          q * spectralMultiplierM1 q⁻¹ := mul_left_cancel₀ hme h2
+      have hc' := mul_right_cancel₀ hM.ne' h3
+      have e : c * (q - 1) = (c * (1 - q⁻¹) * q⁻¹) * q ^ 2 := by field_simp
+      rw [e, hc']; ring
+    · intro h
+      have hc : c * (1 - q⁻¹) * q⁻¹ = q := by
+        field_simp
+        linear_combination h
+      calc me * c * ((1 - q⁻¹) * q⁻¹ * spectralMultiplierM1 q⁻¹) * b1
+          = me * ((c * (1 - q⁻¹) * q⁻¹) * spectralMultiplierM1 q⁻¹) * b1 := by ring
+        _ = me * (q * spectralMultiplierM1 q⁻¹) * b1 := by rw [hc]
+  exact ⟨fun h => key.mp h.pair_eq, fun h => ⟨key.mpr h⟩⟩
+
+/-- **No corpus unit saves it.** For `q > 1`, the class fails under the Dirac law with each of
+the corpus energy units: `m_e` (`c = 1`), the backup `E₀ = m_e/(q(q − 1))` (`c·q(q − 1) = 1`),
+and the ruled class unit `U-1 = m_e/f`, `f = q²(q² − 1)/(q⁴ + 1)` (`c·q²(q² − 1) = q⁴ + 1`). -/
+theorem dirac_law_fails_for_corpus_units {q me b1 : K} (hq : 1 < q) (hme : me ≠ 0)
+    (hb1 : b1 ≠ 0) (c : K)
+    (hc : c = 1 ∨ c * (q * (q - 1)) = 1 ∨ c * (q ^ 2 * (q ^ 2 - 1)) = q ^ 4 + 1) :
+    ¬ LinearSpectralMeasure K q me b1 (me * c * diracSpectralMeasure q⁻¹ * b1) := by
+  rw [linearSpectralMeasure_dirac_unit_iff hq hme hb1]
+  intro h
+  have hq0 : 0 < q := lt_trans zero_lt_one hq
+  have hq1 : 0 < q - 1 := by linarith
+  rcases hc with rfl | hc | hc
+  · nlinarith [mul_pos hq0 hq1, mul_pos (mul_pos hq0 hq0) hq1]
+  · -- c·q(q−1) = 1 and c(q−1) = q³ give q⁴ = 1
+    have : q ^ 4 = 1 := by linear_combination hc - q * h
+    nlinarith [pow_lt_pow_left₀ hq zero_le_one (by norm_num : (4 : ℕ) ≠ 0)]
+  · -- c q²(q²−1) = q⁴+1 and c(q−1) = q³ give q⁵(q+1) = q⁴+1
+    have : q ^ 5 * (q + 1) = q ^ 4 + 1 := by linear_combination hc - q ^ 2 * (q + 1) * h
+    have h4 : 1 < q ^ 4 := one_lt_pow₀ hq (by norm_num)
+    nlinarith [mul_pos (pow_pos hq0 5) hq0]
+
 end DiracObservationLaw
 
 end QOU.Nuclear.LinearSpectralMeasureReduction
