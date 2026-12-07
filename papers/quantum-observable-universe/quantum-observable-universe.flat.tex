@@ -330,7 +330,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-07 (commit \href{https://github.com/litlfred/qou/commit/ae11d419412a623369d97ec2f4c402240226bd54}{\texttt{ae11d419412}})}
+\date{2026-12-07 (commit \href{https://github.com/litlfred/qou/commit/58714e503a067c28d91751218f102a45ebf83dbe}{\texttt{58714e503}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -349,7 +349,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-07 (commit \href{https://github.com/litlfred/qou/commit/ae11d419412a623369d97ec2f4c402240226bd54}{\texttt{ae11d419412}})}
+{\large 2026-12-07 (commit \href{https://github.com/litlfred/qou/commit/58714e503a067c28d91751218f102a45ebf83dbe}{\texttt{58714e503}})}
 \end{center}
 
 \vspace{0.8em}
@@ -845,7 +845,7 @@ fixes $q_0 \approx 1.10997858$ as the root of
 where $\mathrm{Vol}(4_1)$ is the hyperbolic volume of the
 figure-eight knot complement, $F_{\mathrm{Bor}}$ is the Borromean
 observable of the proton's braid word
-(\hyperref[def:f-bor-borromean-observable]{Borromean observable}), the factor $2$ enters as a structural reading rather than a proved derivation, and the integer $12$ is a \textbf{fitted input}, labelled as such until it is derived. The figure-eight
+(\hyperref[def:f-bor-borromean-observable]{Borromean observable}), the factor $2$ enters as a structural reading rather than a proved derivation, and the integer $12$ is a \textbf{fitted input}, labelled as such until it is derived. The pin is a calibration, not a value of the \hyperref[rem:mtower-assumed-principles]{mass tower}: for $1.1 \le q \le 1.5$ every rest mass the ruled tower gives is below $40\,m_e$, so no identity on a hadron or lepton mass can fix $q_0$ through it (\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}MTower.\allowbreak{}Proton\allowbreak{}Tower\allowbreak{}Pin\allowbreak{}Window}). Of the tower's own rows only the deuteron binding reaches its measured value, and it does so at two values of $q$, $1.096$ and $1.206$, where the proton identity misses by $+34\,\%$ and $-73\,\%$ (\href{https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-07-q0-tower-pin.md}{q₀ tower-pin audit}). The figure-eight
 calibration relation $m_\mu/m_e =\allowbreak{} \mathrm{Vol}(4_1)/\hbar_q^{2}$ is recorded as a
 labelled alternative calibration, not a derivation
 (\hyperref[rem:calibration-inputs]{calibration inputs}). The volume comes from the connector
@@ -1374,23 +1374,22 @@ Both cases were already known; the proof given here keeps the algebra over the
 Habiro ring and confines the analysis to one limit.
 
 \phantomsection\label{sec:introduction-named-choices}
-Each named choice below is adopted rather than derived; its full statement is in the linked block, and every block that uses it links back here. There are \textbf{20} active choices, numbered N1 to N44, counting N1 and N2, N12 and N15, and N35 and N36 each as one row, and not counting the convention N37 (N3, N4, N6, N7, N10, N11, N14, N16, N17, N19, N21, N22, N23, N25, N27, N32, N38, N39, N40 and N41 are retired: merged into another row, derived, or relabelled a fit). The three calibrations, which fix the scale and $q_0$ from measurement, are a separate class and are not counted. The rows are grouped by what they fix, in an order where each choice rests only on its own group or an earlier one; the last column names the choices it is stated in terms of.
+Each named choice below is adopted rather than derived; its full statement is in the linked block, and every block that uses it links back here. There are \textbf{19} active choices, numbered N1 to N44, counting N1 and N2, N12 and N15, and N35 and N36 each as one row, and not counting the convention N37 (N3, N4, N6, N7, N10, N11, N14, N16, N17, N19, N21, N22, N23, N25, N27, N29, N31, N38, N39, N40 and N41 are retired: merged into another row, derived, or relabelled a fit). The three calibrations, which fix the scale and $q_0$ from measurement, are a separate class and are not counted. The rows are grouped by what they fix, in an order where each choice rests only on its own group or an earlier one; the last column names the choices it is stated in terms of.
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}}
 \toprule
 Group & ID & Choice & Rests on \\
 \midrule
-Orientation & \defterm{named-choice-n29}{N29} & The root $\zeta$, $\zeta^{\Omega} = 1$, of the Reeb step $\varphi = \zeta^{n}$ on weight $n$ (\hyperref[def:categorical-reeb-derivation]{Reeb derivation}). The grading, the derivation and the sign of the weights are not choices: the positive crossing is the forward direction of time (\hyperref[rem:i-as-braiding-orientation]{braiding orientation}). & — \\
 Neutral words & \defterm{named-choice-n1}{N1}, \defterm{named-choice-n2}{N2} & The four-term \hyperref[def:photon]{photon}. Term-by-term neutrality; the photon weights $\pm q^{\pm 1}h$ follow. & — \\
 Lepton words & \defterm{named-choice-n5}{N5} & The lepton ladder: the charged lepton of generation $g$ is the positive $T(2,2g)$ class, so its linking number is $g$. \hyperref[def:electron-knot]{Electron} $g=1$, the Hopf link, word $\sigma_0\sigma_1\sigma_0$ (trefoil $\sigma_0^3$ a fallback); muon $g=2$, $T(2,4)$; tau $g=3$, $T(2,6)$ (\hyperref[rem:lepton-word-gauge-ledger]{lepton word ledger}). Absorbs former N6, N7. & \refterm{named-choice-n29}{N29} \\
  & \defterm{named-choice-n8}{N8} & \hyperref[def:neutrino-knot]{Neutrino} = unknot with framing $+1$, the closure of $\sigma_1 \in B_2$; the \hyperref[def:antineutrino-knot]{antineutrino} is $\sigma_1^{-1}$, framing $-1$ (owner ruling 2026-12-07). The framing, not the knot type, tells them apart. & — \\
-Quark and hadron words & \defterm{named-choice-n9}{N9} & A quark is an unknot strand carrying a weight of the rank-two fibre $V$, Rank two is derived (\hyperref[prop:transcription-fibre-rank-two]{rank two from unitarity}), so $V$ has exactly the two weights $T_3 = \pm\tfrac12$: these are the \hyperref[def:up-quark]{up} and \hyperref[def:down-quark]{down} quarks. The antiparticle carries the dual weight (\hyperref[def:antiparticle]{antiparticle}); crossing reversal is time reversal. Absorbs former N10. & \refterm{named-choice-n1}{N1}, \refterm{named-choice-n2}{N2}, \refterm{named-choice-n8}{N8}, \refterm{named-choice-n29}{N29} \\
+Quark and hadron words & \defterm{named-choice-n9}{N9} & A quark is an unknot strand carrying a weight of the rank-two fibre $V$, Rank two is derived (\hyperref[prop:transcription-fibre-rank-two]{rank two from unitarity}), so $V$ has exactly the two weights $T_3 = \pm\tfrac12$: these are the \hyperref[def:up-quark]{up} and \hyperref[def:down-quark]{down} quarks. The antiparticle is the CP image (\hyperref[def:antiparticle]{antiparticle}): the mirror word, which is parity, with the dual weight. Absorbs former N10. & \refterm{named-choice-n1}{N1}, \refterm{named-choice-n2}{N2}, \refterm{named-choice-n8}{N8}, \refterm{named-choice-n29}{N29} \\
  & \defterm{named-choice-n26}{N26} & Closure components = constituents, fewest crossings; gives the \hyperref[def:categorical-meson]{meson} $\sigma_0^{\pm 2}$. & \refterm{named-choice-n9}{N9} \\
 States and electroweak & \defterm{named-choice-n13}{N13} & The centre state of the mass channel is Markov: its weights on the channel blocks are compatible with the inclusion of each strand count in the next. That the mass is a trace is not a choice: the observable is read through the conjugation average $E_Z$, and every functional invariant under it is a trace up to one weight per block (\hyperref[def:mass-tower-colour-fidelity]{colour–fidelity chart}). With \hyperref[prop:transcription-fibre-rank-two]{rank two} derived, $z = q^3/(q^2+1)$ is forced (\hyperref[prop:markov-trace-frobenius-selection]{Markov trace selection}). & — \\
  & \defterm{named-choice-n12}{N12}, \defterm{named-choice-n15}{N15} & Both are inputs of one conjecture, the \hyperref[conj:electroweak-higgs-torus-link-triplet]{electroweak triplet}, and rows that use them are Conditional on it. N12: torus links of $W$, $Z$, Higgs. N15: the scale $1/\dim V_1$ of the electroweak trace (\hyperref[conj:electroweak-higgs-torus-link-triplet]{electroweak triplet}). & — \\
  & \defterm{named-choice-n30}{N30} & The colour factor of a hadron in the \hyperref[def:labelled-mass-trace]{labelled mass} is read on its colour-singlet channel: a baryon word acts on $\Lambda^3 W \cong \mathbf 1$ by $(-q^{-1})^{n_+}(-q)^{n_-}$, the Hopf meson by $q^{-16/3}$. Rows that use the labelled mass are Conditional on it; $q_0$ is unchanged. Given \refterm{named-choice-n34}{N34}, the singlet channel is a cut through a colour cable: the antisymmetriser on three strands is the cable symmetriser at $-q^{-1}$, it absorbs every cable generator, so the Markov trace factorises through it, and at the $\mathfrak{sl}_3$ parameter its normalised trace is $1/[3]^3$ (\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}MTower.\allowbreak{}Colour\allowbreak{}Weight\allowbreak{}From\allowbreak{}Trace.\allowbreak{}tr\_\allowbreak{}singlet}; owner ruling 2026-12-07: N30 depends on N34). & \refterm{named-choice-n13}{N13}, \refterm{named-choice-n34}{N34} \\
- & \defterm{named-choice-n31}{N31} & A particle's label beside its mass is the \hyperref[def:annular-particle-label]{annular particle label}: the class of its closure in the solid torus around the braid axis, in the HOMFLY skein of the annulus. The meson $\sigma_1^2$ has label $A_1^2 + hA_2$ and the electron $A_1A_2 + hA_3$; the mass is the planar shadow of the label and is unchanged. Rows that separate states by the label are Conditional on it; $q_0$ is unchanged. & \refterm{named-choice-n5}{N5}, \refterm{named-choice-n26}{N26} \\
+ & \defterm{named-choice-n32}{N32} & Antiparticles are read at $q^{-1}$: the \hyperref[def:antiparticle]{antiparticle} is the CP image of its particle (dual weights and the mirror word, owner ruling 2026-12-07), and its mass is read with $q \mapsto q^{-1}$ (owner rulings 2026-12-04 and 2026-12-07; \texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Invariants\allowbreak{}Beyond\allowbreak{}Mass\allowbreak{}Trace.\allowbreak{}Antiparticle\allowbreak{}Readout}, \texttt{antiparticle\_\allowbreak{}mass\_\allowbreak{}eq}). It is not derived: the CP image's mass at $q$ is the particle's mass at $q^{-1}$, and the dual weights do not compensate the mirror (\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Antiparticle\allowbreak{}CPImage\allowbreak{}Mass.\allowbreak{}mass\allowbreak{}CP\_\allowbreak{}eq\_\allowbreak{}bar}); for the electron the ratio is $q^{6}$ (\texttt{electron\_\allowbreak{}cp\_\allowbreak{}ratio}), so at $q$ itself the masses differ at every real $q_0 \neq \pm 1$. & \refterm{named-choice-n8}{N8} \\
  & \defterm{named-choice-n33}{N33} & The β-decay functional is the per-state \hyperref[def:sector-labelled-mass]{sector mass} of the neutron sector $udd$ minus that of the proton sector $uud$, each normalised by its own number of states (owner ruling 2026-12-05). It is $[2]_q^3/3$ times the C1 weight-trace difference, and it is the production flavour cell; the mass and $q_0$ are unchanged. Its per-state cell ($+177$ ppm on $m_n$) and the Markov-normalisation cell of \refterm{named-choice-n13}{N13} ($-486$ ppm) are the two neutron cells, each about $350$ and $950$ times the experimental floor of the $Q$ value (\href{https://github.com/litlfred/qou/blob/main/ACCURACY.md}{error floors}), so they are model differences, not calibration. The sign is fixed by the 2026-12-05 label ruling ($d$ on $K = q$). Conditional comparison, not a choice: if a one-sided right-handed weight replaces the symmetric average at each of two weak vertices, the scored $Q$ is multiplied by $(1+o)^{-2}$, $o = \tanh\ln q$ (\hyperref[conj:one-sided-vertex-normalisation]{A one-sided right-handed weight replaces the symmetric average at both weak vertices of $Q_\beta$}, class \texttt{Two\allowbreak{}Vertex\allowbreak{}One\allowbreak{}Sided}); the exponent 2 is underived, and the scored row is unchanged. & \refterm{named-choice-n9}{N9}, \refterm{named-choice-n30}{N30} \\
 Mass tower (\hyperref[rem:mtower-assumed-principles]{assumed principles}; each relaxable) & \defterm{named-choice-n18}{N18}, \defterm{named-choice-n20}{N20} & N18 extensivity: the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\#$ and $\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (this case is the former N17). On link pieces, given invariance, N18 is equivalent to cluster locality: the extra cost of two pieces tends to $0$ as they are pulled apart (\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}MTower.\allowbreak{}Cluster\allowbreak{}Locality.\allowbreak{}Piece\allowbreak{}Composition.\allowbreak{}additive}); growth bounds in the number of pieces, such as bond-count extensivity, do not give it (\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}MTower.\allowbreak{}Cluster\allowbreak{}Locality.\allowbreak{}growth\_\allowbreak{}not\_\allowbreak{}additive}). Narrowed (owner ruling 2026-12-07): on pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises over the pieces, \texttt{tr(Y P) Π tr(P\_\allowbreak{}i) = tr(a\_\allowbreak{}0 P\_\allowbreak{}0) Π tr(P\_\allowbreak{}i a\_\allowbreak{}\{i+1\} P\_\allowbreak{}\{i+1\})}, on the constructed convention-D Hecke tower with no hypothesis (\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}MTower.\allowbreak{}Cable\allowbreak{}Symmetriser.\allowbreak{}colour\_\allowbreak{}cable\_\allowbreak{}chain}, \texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}MTower.\allowbreak{}Colour\allowbreak{}Weight\allowbreak{}From\allowbreak{}Trace.\allowbreak{}laurent\_\allowbreak{}colour\_\allowbreak{}cable\_\allowbreak{}cut}); there additivity of the logarithm of the normalised trace is a theorem. What N18 still chooses is that the cost is extensive on the other parts: pieces glued through a mixed-shape cable, where the scalar cut fails (\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}MTower.\allowbreak{}Centre\allowbreak{}Chart\allowbreak{}Vs\allowbreak{}Trace.\allowbreak{}scalar\_\allowbreak{}cut\_\allowbreak{}fails\_\allowbreak{}mixed}), and the levels of a slot · N20 totality: the mass formula is defined at every fugacity $x \ge 0$ and every $q > 1$ (its base-ring form is $t$-adic convergence of the slot series at every fugacity in $\mathbb Z[q, q^{-1}]$). & — \\
  & \defterm{named-choice-n24}{N24} & N24 vacuum form (rests on N18). & \refterm{named-choice-n18}{N18} \\
@@ -1407,7 +1406,8 @@ Retired & \defterm{named-choice-n6}{N6}, \defterm{named-choice-n7}{N7} & Merged 
  & \defterm{named-choice-n3}{N3} & Derived from N1 and N2 (owner choice 2026-12-07): with the photon $V$ neutral term by term, $V^k$ is a product of two neutral photons for no $k \le 2$, and for $k = 3$ exactly when the two photon weights $x, y$ satisfy $x + y = t$, $xy = -t$, so the Borromean word $V^3$ is the least two-photon bound state (\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Two\allowbreak{}Photon\allowbreak{}Exponent}: \texttt{not\_\allowbreak{}k1}, \texttt{not\_\allowbreak{}k2}, \texttt{k3\_\allowbreak{}iff}; the independence of $1, V, V^2$ for $q^4 + q^2 + 1 \ne 0$ is \texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Two\allowbreak{}Photon\allowbreak{}Independence.\allowbreak{}vmodel\_\allowbreak{}li}). The zero-linking form of \hyperref[thm:borromean-word-minimal]{minimality} is the same word read on the braid group. & \refterm{named-choice-n1}{N1}, \refterm{named-choice-n2}{N2} \\
  & \defterm{named-choice-n40}{N40} & Relabelled a fit (owner choice 2026-12-07): the kaon-to-pion ratio read on the $(3,4)$ pair, $\sqrt{[3]_q[4]_q}$, was selected against the measured value, so it is not a choice but a \textbf{Selected} row, beside the proton identity's constant 12 (\href{https://github.com/litlfred/qou/blob/main/ACCURACY.md}{accuracy scorecard}); its agreement is not evidence of derivation. & \refterm{named-choice-n34}{N34} \\
  & \defterm{named-choice-n11}{N11} & Merged into N35 and N36 (owner choice 2026-12-07): the two-nucleon bond word is the cup–cap $e = q - \sigma$ (owner ruling 2026-12-07), and $e/[2]_q$ is the projector onto the $-q^{-1}$ channel that N36 gives every matter pair (\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Bond\allowbreak{}Word\allowbreak{}Fermi\allowbreak{}Channel}: \texttt{sigma\_\allowbreak{}mul\_\allowbreak{}e}, \texttt{e\_\allowbreak{}mul\_\allowbreak{}of\_\allowbreak{}fermi}, \texttt{fermi\_\allowbreak{}idempotent}). & \refterm{named-choice-n35}{N35}, \refterm{named-choice-n36}{N36} \\
- & \defterm{named-choice-n32}{N32} & Derived (owner choice 2026-12-07): the \hyperref[def:antiparticle]{antiparticle} is the same word with the dual weights, so its mass is its particle's, and dual weights leave every weighted and sector trace unchanged: $\mathrm{tr}(K^{-1\otimes 3}\rho(\beta)) =\allowbreak{} \mathrm{tr}(K^{\otimes 3}\rho(\beta))$ for every three-strand word, and the dual sector has the particle sector's trace (\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Antiparticle\allowbreak{}Dual\allowbreak{}Weight\allowbreak{}Trace}: \texttt{trace\_\allowbreak{}dual\_\allowbreak{}weight}, \texttt{trace\_\allowbreak{}dual\_\allowbreak{}sector}). The readout at $q^{-1}$ is needed only for the mirror (time reversal), where \texttt{mass3\_\allowbreak{}mirror} proves it. & — \\
+ & \defterm{named-choice-n29}{N29} & Retired as a gauge (owner choice 2026-12-07): for every primitive $\Omega$-th root $\zeta$ the charge-neutral elements of the Reeb step $\varphi = \zeta^{n}$ are exactly those of weight divisible by $\Omega$, so nothing depends on which root is taken (\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Reeb\allowbreak{}Root\allowbreak{}Neutral\allowbreak{}Sector\allowbreak{}Gauge.\allowbreak{}charge\allowbreak{}Step\_\allowbreak{}fixed\_\allowbreak{}iff}, \texttt{charge\allowbreak{}Step\_\allowbreak{}fixed\_\allowbreak{}gauge}; \texttt{Charge\allowbreak{}Step\allowbreak{}Root\allowbreak{}Gauge}). That the positive crossing is the forward direction of time is a convention (\hyperref[rem:i-as-braiding-orientation]{braiding orientation}). & — \\
+ & \defterm{named-choice-n31}{N31} & Retired as a definition (owner choice 2026-12-07): the \hyperref[def:annular-particle-label]{annular particle label} of a word is its universal trace, so every trace, the mass included, factors through it uniquely (\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Annular\allowbreak{}Label\allowbreak{}Universal\allowbreak{}Trace.\allowbreak{}trace\_\allowbreak{}factors}); that the annular HOMFLY skein in degree $n$ is the cocentre of the Hecke algebra is cited (Turaev; Hoste–Kidwell; Morton). Which words are labelled is N5 and N26. & \refterm{named-choice-n5}{N5}, \refterm{named-choice-n26}{N26} \\
  & \defterm{named-choice-n16}{N16} & Derived: the colour-$k$ slot is computed on the $k$-cable through $P_k$, so its weight is the N13 trace of $P_k$ at level $k$, $\tau(P_k) = [k+1]_q/[2]_q^{\,k}$; in rank two that level is the one-row channel, and summing the levels is the additivity of a state on $K_0$ (\hyperref[def:mass-tower-su-q2-valued]{$K_0$-valued mass}). & \refterm{named-choice-n13}{N13} \\
  & \defterm{named-choice-n19}{N19} & Derived: cluster decomposition is N18 on the split part of the canonical decomposition. & \refterm{named-choice-n18}{N18} \\
  & \defterm{named-choice-n17}{N17} & Merged into N18 (owner choice 2026-12-07): slot-level additivity is extensivity on the levels of a slot. Additivity over two levels at one fugacity forces the logarithm, $f = h\sum_m \ln(1 + x\,q^{-(2m+1)})$ (\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Slot\allowbreak{}Log\allowbreak{}Tied\allowbreak{}Fugacity.\allowbreak{}tied\_\allowbreak{}eq\_\allowbreak{}smul\_\allowbreak{}log}). & \refterm{named-choice-n18}{N18} \\
@@ -1447,7 +1447,6 @@ Up and down quarks are the two weights $T_3 = \pm\tfrac12$ (former N10) & \refte
 Muon $T(2,4)$ and tau $T(2,6)$ (former N6, N7) & \refterm{named-choice-n5}{N5} \\
 The proton's colour factor is $1$ and the meson's is not, in the \hyperref[def:labelled-mass-trace]{labelled mass} & \refterm{named-choice-n30}{N30} \\
 The meson and the electron carry different labels although their masses agree (\hyperref[def:annular-particle-label]{annular particle label}) & \refterm{named-choice-n31}{N31} \\
-Every antiparticle has its particle's mass (\hyperref[def:antiparticle]{antiparticle}; former N32) & dual weights (\texttt{trace\_\allowbreak{}dual\_\allowbreak{}weight}), no choice \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -3328,21 +3327,32 @@ Having established the \refterm{weight-decomposition}{weight decomposition} of f
 
 \begin{remark}[{Adjoint trace and the categorical inner product}]
   \label{rem:adjoint-trace}
-  \blockannot[drafted]{rem:adjoint-trace}{}{quantum-observable-universe/quantum-observable-universes/adjoint-trace.md}
-  \uses{prop:fiber-adjoint-involution}
-The \refterm{frobenius-pairing}{Frobenius pairing} and the fibre-adjoint involution together equip every hom-space $\mathrm{Hom}_{\mathbf{C}}(X, Y)$ with a canonical sesquilinear form. The adjoint trace on endomorphisms of $V$ is defined by
+  \blockannot[compiled]{rem:adjoint-trace}{QOU.Information.AdjointTraceSpinOne.trM_split}{quantum-observable-universe/quantum-observable-universes/adjoint-trace.md}
+  \uses{prop:fiber-adjoint-involution, prop:spin-labels, prop:quantum-schur-weyl-duality, prop:wedderburn-bratteli-recursion}
+For an object $X$ of $\mathbf{C}$, the quantum trace of an endomorphism $f \colon X \to X$ is
 
 \[
-  \mathrm{tr}_{\mathrm{Ad}}(f)
-  = 
-  \int_A \!\circ \mu \circ (f \otimes \mathrm{id}_{V^{\vee}})
-    \circ \mathrm{coev}_V
-   \in 
-  \mathrm{Hom}(\mathbf{1}, \mathbf{1}) \cong R,
+  \mathrm{tr}_{X}(f)
+  =
+  \widetilde{\mathrm{ev}}_{X} \circ (f \otimes \mathrm{id}_{X^{\vee}}) \circ \mathrm{coev}_{X}
+  \in
+  \mathrm{End}(\mathbf{1}) \cong R,
 \]
-where $\mathrm{coev}_V \colon \mathbf{1} \to\allowbreak{} V \otimes V^{\vee}$ is the coevaluation map and $\mu$ is the Frobenius multiplication.
+where $\mathrm{coev}_X \colon \mathbf{1} \to\allowbreak{} X \otimes X^{\vee}$ is the coevaluation and $\widetilde{\mathrm{ev}}_X \colon X \otimes X^{\vee} \to\allowbreak{} \mathbf{1}$ is the pivotal evaluation. It is cyclic, $\mathrm{tr}_X(f \circ g) =\allowbreak{} \mathrm{tr}_X(g \circ f)$, and $\mathrm{tr}_X(\mathrm{id}_X)$ is the quantum dimension of $X$; on the spin-$j$ simple object of the \hyperref[prop:spin-labels]{spin labels} it is $\mathrm{tr}_{V_j}(\mathrm{id}) =\allowbreak{} [2j+\allowbreak{}1]_q$. The \textbf{adjoint trace} is the quantum trace on the adjoint object, the spin-$1$ simple object $V_1$:
 
-This trace is cyclic, $\mathrm{tr}_{\mathrm{Ad}}(f \circ g) =\allowbreak{} \mathrm{tr}_{\mathrm{Ad}}(g \circ f)$, inherited directly from the Frobenius relation. It is also non-degenerate, as the induced pairing $\langle f, g \rangle_{\mathrm{Ad}} =\allowbreak{} \mathrm{tr}_{\mathrm{Ad}}(f^{\dagger} \circ g)$ inherits non-degeneracy from the Frobenius integral and positivity from the dagger structure. In the archimedean limit $G = \mathrm{SU}(2)$, the adjoint trace recovers the Killing form on $\mathfrak{su}(2)$: $\mathrm{tr}_{\mathrm{Ad}}(f) =\allowbreak{} \mathrm{tr}(\mathrm{ad}(f)) =\allowbreak{} -2\mathrm{tr}_{\mathbb{C}^2}(f)$.
+\[
+  \mathrm{tr}_{\mathrm{Ad}} = \mathrm{tr}_{V_1}, \qquad \mathrm{tr}_{\mathrm{Ad}}(\mathrm{id}_{V_1}) = [3]_q.
+\]
+
+\textbf{On the Hecke algebra.} By \hyperref[prop:quantum-schur-weyl-duality]{quantum Schur–Weyl duality} \cite{jimbo1986}, $V^{\otimes n} \cong\allowbreak{} \bigoplus_j V_j \otimes W_j$, and $b \in H_n(q)$ acts on the multiplicity spaces $W_j$; write $\chi_j(b)$ for its character on $W_j$. The quantum trace of $b$ on the $V_j$-isotypic part is $[2j+1]_q\,\chi_j(b)$. The convention-D Markov weight of the two-row shape $(a, b)$ is $[a-b+1]_q / [2]_q^{a+b}$ (\hyperref[prop:wedderburn-bratteli-recursion]{the two-row weights}), and the shape $(a, b)$ is spin $j = (a-b)/2$, so the Jones–Markov trace is the normalised sum of these channel traces:
+
+\[
+  [2]_q^{\,n}\,\mathrm{tr}_M(b) = \sum_j [2j+1]_q\,\chi_j(b) = \mathrm{tr}_{\mathrm{Ad}}(b) + \sum_{j \neq 1} [2j+1]_q\,\chi_j(b),
+  \qquad
+  \mathrm{tr}_{\mathrm{Ad}}(b) = [3]_q\,\chi_1(b).
+\]
+
+So $\mathrm{tr}_{\mathrm{Ad}}$ is the spin-$1$ channel of $\mathrm{tr}_M$. It is linear on $H_n(q)$, and it is zero when $n$ is odd, because $V^{\otimes n}$ then has no spin-$1$ summand. In particular it vanishes on every three-strand element. At $n = 2$ the generator $\sigma$ acts by $q$ on the spin-$1$ channel and by $-q^{-1}$ on the spin-$0$ channel, and $([3]_q\,q -\allowbreak{} q^{-1})/[2]_q^2 =\allowbreak{} q^3/(q^2+\allowbreak{}1)$ is the convention-D value of $\mathrm{tr}_M(\sigma)$.
 \end{remark}
 
 \begin{proposition}[{Pawlowski--Leitner basis for $\mathrm{Hom}(V_j, V_{1/2}^{\otimes n})$}]
@@ -5563,9 +5573,9 @@ Then on that saddle
 \]
 and on any background where in addition $\mathrm{Sc}_q = 0$, the identity simplifies to $\Delta_\nabla^q =\allowbreak{} \mathfrak{D}_\nabla^2$.
 
-That the two assumptions hold for every categorical connection, with $\mathrm{Sc}_q$ defined independently of them, and that $\mathrm{Sc}_q = 0$ on the Bring background, is the \hyperref[conj:categorical-lichnerowicz]{categorical Lichnerowicz conjecture}.
+That the two assumptions hold for every categorical connection, with $\mathrm{Sc}_q$ defined independently of them, is the \hyperref[conj:categorical-lichnerowicz]{categorical Lichnerowicz conjecture}.
 
-The clause $\mathrm{Sc}_q = 0$ does not hold near $q = 1$ on the hyperbolic metric of \refterm{brings-surface}{Bring's surface}: there the Gaussian curvature is $-1$, so $R = -2$, and $\mathrm{Sc}_q = R + O(\hbar_q)$. On that metric the scalar Laplacian is recovered through the Dolbeault reading of $\mathfrak{D}_\nabla$ instead. At $q \to 1$, with the canonical spin\allowbreak{}$^c$ Clifford action $c(v) =\allowbreak{} \sqrt{2}\,(v^{0,1}\wedge{} -\allowbreak{} \iota_{v^{1,0}})$ on $\Lambda^{0,0} \oplus \Lambda^{0,1}$, which the metric and the complex structure determine, $c \circ \nabla$ is $\sqrt{2}\,(\bar\partial +\allowbreak{} \bar\partial^*)$. Its square is block-diagonal, and its degree-$0$ block is $2\,\bar\partial^*\bar\partial =\allowbreak{} \Delta_d$, the Laplace–Beltrami operator, by the Kähler identity in complex dimension one \cite{huybrechts2005-complex-geometry}. Two inputs are hypotheses here: that $\nabla$ at $q \to 1$ is the Chern connection of the hyperbolic metric, and that $\bar\partial^*$ is the adjoint for integration over the surface. Integration is a trace on the algebra of functions; whether a QOU trace extends it at $q \to 1$, and is killed by the coordinate derivations, is not established, so the adjoint is taken from classical integration by parts.
+The identity does not reduce to $\Delta_\nabla^q =\allowbreak{} \mathfrak{D}_\nabla^2$ on the hyperbolic metric of \refterm{brings-surface}{Bring's surface}: there the Gaussian curvature is $-1$, so $R = -2$, and $\mathrm{Sc}_q =\allowbreak{} R +\allowbreak{} O(\hbar_q) \neq\allowbreak{} 0$ near $q = 1$. On that metric the scalar Laplacian is recovered through the Dolbeault reading of $\mathfrak{D}_\nabla$ instead. At $q \to 1$, with the canonical spin\allowbreak{}$^c$ Clifford action $c(v) =\allowbreak{} \sqrt{2}\,(v^{0,1}\wedge{} -\allowbreak{} \iota_{v^{1,0}})$ on $\Lambda^{0,0} \oplus \Lambda^{0,1}$, which the metric and the complex structure determine, $c \circ \nabla$ is $\sqrt{2}\,(\bar\partial +\allowbreak{} \bar\partial^*)$. Its square is block-diagonal, and its degree-$0$ block is $2\,\bar\partial^*\bar\partial =\allowbreak{} \Delta_d$, the Laplace–Beltrami operator, by the Kähler identity in complex dimension one \cite{huybrechts2005-complex-geometry}. Two inputs are hypotheses here: that $\nabla$ at $q \to 1$ is the Chern connection of the hyperbolic metric, and that $\bar\partial^*$ is the adjoint for integration over the surface. Integration is a trace on the algebra of functions; whether a QOU trace extends it at $q \to 1$, and is killed by the coordinate derivations, is not established, so the adjoint is taken from classical integration by parts.
 \end{proposition}
 
 \begin{proof}[{Proof of Categorical Lichnerowicz identity from a $q$-Weitzenböck identity}]
@@ -5600,7 +5610,7 @@ In the setting of the \hyperref[prop:categorical-lichnerowicz]{conditional categ
 \[
   \Delta_\nabla^q  =  \mathfrak{D}_\nabla^2  +  \tfrac{1}{4}\,\mathrm{Sc}_q,
 \]
-where $\mathrm{Sc}_q$ is the $q$-scalar curvature, defined independently of this identity (for instance as a trace of $F_\nabla$ through the $q$-Hodge star). On the Bring background, the Reeb generator $\xi = e_3$ is parallel, forcing $\mathrm{Sc}_q = 0$ and simplifying the identity to $\Delta_\nabla^q =\allowbreak{} \mathfrak{D}_\nabla^2$. The $q$-scalar curvature $\mathrm{Sc}_q = R + O(\hbar_q)$ encodes both the classical scalar curvature and the $q$-anomaly contribution from $d_q^2 \neq 0$.
+where $\mathrm{Sc}_q$ is the $q$-scalar curvature, defined independently of this identity (for instance as a trace of $F_\nabla$ through the $q$-Hodge star). On any background where $\mathrm{Sc}_q = 0$, the identity simplifies to $\Delta_\nabla^q =\allowbreak{} \mathfrak{D}_\nabla^2$. The hyperbolic metric of Bring's surface is not such a background: there $R = -2$, and the identity is read through the Dolbeault–Dirac operator instead (see the \hyperref[prop:categorical-lichnerowicz]{conditional identity}). The $q$-scalar curvature $\mathrm{Sc}_q = R + O(\hbar_q)$ encodes both the classical scalar curvature and the $q$-anomaly contribution from $d_q^2 \neq 0$.
 
 The classical model is the Lichnerowicz formula $D^2 = \nabla^*\nabla + \tfrac14 R$ on a spin manifold \cite{lichnerowicz1963}. In the categorical setting the Reeb contraction $\iota_\xi$ squares to zero rather than to $-1$, so the Clifford step of the classical proof is not available, and neither the $q$-Weitzenböck identity nor an independent definition of $\mathrm{Sc}_q$ is derived.
 \end{conjecture}
@@ -10581,7 +10591,7 @@ takes on a matrix algebra: the coevaluation prepares $\Omega$, the evaluation pr
 
 \phantomsection\label{rem:braid-closure-physical-reading}\begin{proposition}[{The Temperley--Lieb anisotropy $\Delta = \tfrac{1}{2}(q + q^{-1})$ exceeds unity for every real $q \neq 1$}]
   \label{prop:aether-massive-regime}
-  \blockannot[compiled]{prop:aether-massive-regime}{QOU.Confinement.TLIsXXZChain}{quantum-observable-universe/braids-and-knots/substrate-massive-regime.md}
+  \blockannot[compiled]{prop:aether-massive-regime}{QOU.OneDim.one_lt_anisotropy}{quantum-observable-universe/braids-and-knots/substrate-massive-regime.md}
   \uses{def:two-row-stratum, prop:convention-d-kills-antisymmetriser}
 \emph{Let $q \in \mathbb{R}$ with $q > 0$ and $q \neq 1$, and set}
 
@@ -10805,11 +10815,11 @@ The braid group $B_3$ acts on $V^{\otimes 3}$ by letting $\sigma_i$ braid the $i
 \end{example}
 
 \phantomsection\label{sec:knot-notation-convention}
-Particles in this framework are identified with braid closures. Write $\mathfrak{K}_x^{\pm}$, where $x$ designates the particle and $\pm$ designates chirality under \textbf{mirror reflection} (braid inversion / crossing reversal, $T_{m,n}^{\sigma} = T_{m,-n}$). What that mirror means physically depends on the sector. In the charged-lepton sector, the primary working ladder consists of the least-crossing non-split prime two-component closures of odd three-braids in $B_3$: $\mathfrak{K}_e^- = 2^2_1 = T(2,2)$ ($\sigma_0\sigma_1\sigma_0$), $\mathfrak{K}_\mu^- = 4^2_1 = T(2,4)$ ($\sigma_0^4\sigma_1^{-1}$), and $\mathfrak{K}_\tau^- = 5^2_1$ (the Whitehead link $L5a1$, closure of $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}$), while the single-component two-strand torus knots $T_{2,3}, T_{2,5}, T_{2,7}$ ($\sigma_0^{2m+1} \in B_2$) are retained as a two-strand comparison model; in both ladders, mirror reflection sends a lepton to its time reversal, while the antiparticle keeps the closure and dualises the strand weights (\hyperref[def:antiparticle]{antiparticle}). Quarks are not torus knots: each quark is an unknot strand of $\mathcal{B}_3$ carrying one crossing letter, and $T_{2,n}$ names its two-strand \textbf{generation-partner winding label}. In the quark sector the mirror exchanges a quark with its \textbf{weak-isospin partner}, not with its antiquark: $\mathfrak{u} \leftarrow T_{2,3}$ and $\mathfrak{d} \leftarrow T_{2,3}^{\sigma}$ are the up and down quarks of one doublet, and likewise $(\mathfrak{c}, \mathfrak{s})$ at $n = 5$, where the arrow reads "has winding partner". Concretely the mirror flips the quark strand's crossing orientation, and the weak isospin is that sign: $T_3 =\allowbreak{} \tfrac{1}{2}\mathrm{sgn}\,\kappa$ with $\kappa(\mathfrak{u},\mathfrak{c},\mathfrak{t}) =\allowbreak{} +(3,5,7)$ and $\kappa(\mathfrak{d},\mathfrak{s},\mathfrak{b}) =\allowbreak{} -(3,5,7)$. The magnitude $\vert \kappa\vert $ is the two-strand generation winding count; the sign is the quark's own crossing orientation. Reading the quark rows as charge conjugation instead would assert $\mathfrak{d} = \bar{\mathfrak{u}}$, identifying charge $-1/3$ with charge $-2/3$.
+Particles in this framework are identified with braid closures. Write $\mathfrak{K}_x^{\pm}$, where $x$ designates the particle and $\pm$ designates chirality under \textbf{mirror reflection} (braid inversion / crossing reversal, $T_{m,n}^{\sigma} = T_{m,-n}$). What that mirror means physically depends on the sector. In the charged-lepton sector, the primary working ladder consists of the least-crossing non-split prime two-component closures of odd three-braids in $B_3$: $\mathfrak{K}_e^- = 2^2_1 = T(2,2)$ ($\sigma_0\sigma_1\sigma_0$), $\mathfrak{K}_\mu^- = 4^2_1 = T(2,4)$ ($\sigma_0^4\sigma_1^{-1}$), and $\mathfrak{K}_\tau^- = 5^2_1$ (the Whitehead link $L5a1$, closure of $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}$), while the single-component two-strand torus knots $T_{2,3}, T_{2,5}, T_{2,7}$ ($\sigma_0^{2m+1} \in B_2$) are retained as a two-strand comparison model; in both ladders, mirror reflection sends a lepton to the word of its antilepton: the mirror is the parity part of the \hyperref[def:antiparticle]{antiparticle}, which also dualises the strand weights. Quarks are not torus knots: each quark is an unknot strand of $\mathcal{B}_3$ carrying one crossing letter, and $T_{2,n}$ names its two-strand \textbf{generation-partner winding label}. In the quark sector the mirror exchanges a quark with its \textbf{weak-isospin partner}, not with its antiquark: $\mathfrak{u} \leftarrow T_{2,3}$ and $\mathfrak{d} \leftarrow T_{2,3}^{\sigma}$ are the up and down quarks of one doublet, and likewise $(\mathfrak{c}, \mathfrak{s})$ at $n = 5$, where the arrow reads "has winding partner". Concretely the mirror flips the quark strand's crossing orientation, and the weak isospin is that sign: $T_3 =\allowbreak{} \tfrac{1}{2}\mathrm{sgn}\,\kappa$ with $\kappa(\mathfrak{u},\mathfrak{c},\mathfrak{t}) =\allowbreak{} +(3,5,7)$ and $\kappa(\mathfrak{d},\mathfrak{s},\mathfrak{b}) =\allowbreak{} -(3,5,7)$. The magnitude $\vert \kappa\vert $ is the two-strand generation winding count; the sign is the quark's own crossing orientation. Reading the quark rows as charge conjugation instead would assert $\mathfrak{d} = \bar{\mathfrak{u}}$, identifying charge $-1/3$ with charge $-2/3$.
 
 See \hyperref[tbl:knot-notation-convention-table1-data]{Table 1}.
 
-For amphichiral knots like $\mathfrak{K}_H = 4_1$, the sign is trivial since $K \cong K^{\sigma}$; these are the entries whose mirror column reads \emph{(self)}. The muon carrier $\mathfrak{K}_\mu = T(2,4)$ (and its two-strand backup $T_{2,5}$) is \textbf{not} among them: oriented positive and negative torus links/knots are chiral mirrors ($T(2,4) \neq T(2,-4)$ and $T_{2,5} \neq T_{2,-5}$), so $\mu^-$ and its time reversal carry mirror-distinct closures just as $e^-$ and its time reversal do, and likewise for $\tau^-$ under oriented three-strand mirror inversion of $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}$. The antileptons $\mu^+$, $\tau^+$, $e^+$ share their lepton's closure and differ by dual weights.
+For amphichiral knots like $\mathfrak{K}_H = 4_1$, the sign is trivial since $K \cong K^{\sigma}$; these are the entries whose mirror column reads \emph{(self)}. The muon carrier $\mathfrak{K}_\mu = T(2,4)$ (and its two-strand backup $T_{2,5}$) is \textbf{not} among them: oriented positive and negative torus links/knots are chiral mirrors ($T(2,4) \neq T(2,-4)$ and $T_{2,5} \neq T_{2,-5}$), so $\mu^-$ and $\mu^+$ carry mirror-distinct closures just as $e^-$ and $e^+$ do, and likewise for $\tau^-$ under oriented three-strand mirror inversion of $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}$. The antileptons $\mu^+$, $\tau^+$, $e^+$ carry the mirror closures of their leptons, with dual weights.
 
 While the unknot $\mathfrak{K}_\nu$ is amphichiral unoriented, the left-handed \refterm{neutrino-knot}{neutrino} $\nu_L$ and right-handed antineutrino $\nu_R^{\sigma}$ are distinguished by framing rather than knot type.
 
@@ -10853,9 +10863,9 @@ $\mathfrak{K}$ & Knot & Alexander–Briggs & Particle ($+$) & Mirror ($-$) \\
 \midrule
 $\mathfrak{K}_\nu$ & unknot $0_1$ & $0_1$ & \refterm{neutrino-knot}{neutrino} $\nu$ & $\nu^{\sigma}$ \\
 $\mathfrak{K}_g$ & Hopf link & $L2a1$ & gluon & (self) \\
-$\mathfrak{K}_e$ & positive Hopf link ($\sigma_0\sigma_1\sigma_0 \in B_3$; alt. trefoil $T_{2,3}$) & $T(2,2)$ (alt. $3_1$) & $e^-$ & $e^-_T$ \\
-$\mathfrak{K}_\mu$ & Solomon torus link ($\sigma_0^4\sigma_1^{-1} \in B_3$; alt. cinquefoil $T_{2,5}$) & $T(2,4) = 4^2_1$ (alt. $5_1$) & $\mu^-$ & $\mu^-_T$ \\
-$\mathfrak{K}_\tau$ & Whitehead link ($\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$; alt. septafoil $T_{2,7}$) & $5^2_1 = L5a1$ (alt. $7_1$) & $\tau^-$ & $\tau^-_T$ \\
+$\mathfrak{K}_e$ & positive Hopf link ($\sigma_0\sigma_1\sigma_0 \in B_3$; alt. trefoil $T_{2,3}$) & $T(2,2)$ (alt. $3_1$) & $e^-$ & $e^+$ \\
+$\mathfrak{K}_\mu$ & Solomon torus link ($\sigma_0^4\sigma_1^{-1} \in B_3$; alt. cinquefoil $T_{2,5}$) & $T(2,4) = 4^2_1$ (alt. $5_1$) & $\mu^-$ & $\mu^+$ \\
+$\mathfrak{K}_\tau$ & Whitehead link ($\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$; alt. septafoil $T_{2,7}$) & $5^2_1 = L5a1$ (alt. $7_1$) & $\tau^-$ & $\tau^+$ \\
 $\mathfrak{K}_c$ & unknot strand; two-strand winding partner $T_{2,5}$ & $0_1$ (partner $5_1$) & charm $c$ & $c^{\sigma}$ \\
 $\mathfrak{K}_H$ & figure-eight & $4_1$ & Higgs $H$ & (self) \\
 \bottomrule
@@ -11068,7 +11078,7 @@ The trefoil knot $3_1 = T(2,3)$, obtained as the closure of $\sigma_1^3 \in B_2$
 \sectionannot{sec:knot-fundamental-groups}
 The Wirtinger presentation of the knot-complement fundamental group $\pi_1(S^3 \setminus K)$ translates braid conjugacy relations into geometric representation varieties $\mathrm{Hom}(\pi_1(S^3 \setminus K), \mathrm{SU}(2))$. By the theorem of Kronheimer and Mrowka \cite{kronheimer2004}, every nontrivial knot admits an irreducible $\mathrm{SU}(2)$ representation, while the reducible locus factors through the abelianization $H_1(S^3 \setminus K) \cong\allowbreak{} \mathbb{Z}$ and isolates the Alexander polynomial at the boundary between abelian and non-abelian Hecke channels.
 
-\phantomsection\label{rem:knot-complement-group}\phantomsection\label{rem:kronheimer-mrowka}\phantomsection\label{rem:reducible-reps}\section{Quantum integers at a root of unity}
+\phantomsection\label{rem:knot-complement-group}\phantomsection\label{rem:kronheimer-mrowka}\phantomsection\label{rem:reducible-reps}\phantomsection\label{rem:kirby-moves-chain-surgery}\section{Quantum integers at a root of unity}
 \label{sec:quantum-integers-root-of-unity}
 \sectionannot{sec:quantum-integers-root-of-unity}
 \begin{proposition}[{Steinberg factorisation of quantum integers}]
@@ -15832,7 +15842,7 @@ Klein's icosahedral generators on $\mathbb{P}(V)$ incorporate the $\zeta_5$ pent
 The $\zeta_5$ pentad and the colour trefoil are both parity-even, generating $A_5$. The EM involution $z\mapsto 1/z$ is parity-odd, falling in the coset $S_5\setminus A_5$. This establishes that the weak/colour sector corresponds to the even $A_5$ group, while EM relates to the odd coset. The single remaining component is the spectral identification associating the $\zeta_5$ pentad coordinate ratio $w$ to the spectral ratio $\eta$.
 \end{conjecture}
 
-\phantomsection\label{rem:bring-kepler-small-stellated}\begin{proposition}[{Kirillov–Ostrik algebras at the icosahedral level: $E_8$ at $k = 28$ carries the Fibonacci twist}]
+\phantomsection\label{rem:bring-kepler-small-stellated}\phantomsection\label{rem:bring-systole-torus-skein}\begin{proposition}[{Kirillov–Ostrik algebras at the icosahedral level: $E_8$ at $k = 28$ carries the Fibonacci twist}]
   \label{prop:kirillov-ostrik-ade-bring}
   \blockannot[compiled]{prop:kirillov-ostrik-ade-bring}{QOU.BringsSurface.KirillovOstrikADE.kirillovOstrik_icosahedral_level}{quantum-observable-universe/brings-surface/kirillov-ostrik-ade-bring.md}
   \uses{conj:klein-bring-icosahedral-bridge}
@@ -16446,7 +16456,7 @@ with $e^2 = g^2g'^2/(g^2+g'^2)$, $s^2 = g'^2/(g^2+g'^2)$ and $g_Z^2 = g^2 + g'^2
 \begin{definition}[{Up quark}]
   \label{def:up-quark}
   \blockannot[compiled]{def:up-quark}{QOU.Archimedean.UpQuark}{quantum-observable-universe/knots-particles-confinement/up-quark.md}
-  \uses{conj:borromean-quark, def:antiparticle}
+  \uses{def:borromean-quark, def:antiparticle}
 \emph{The \textbf{\defterm{up-quark}{up quark}} is an unknot localized in a \refterm{color-tube-fibers}{color tube} of the \refterm{brings-surface}{Bring's surface} within the Borromean link $\mathcal{B}_3$, whose strand carries the \textbf{up weight} $T_3 = +\tfrac12$ of the fibre $V$. The antiquark carries the dual weight (\hyperref[def:antiparticle]{antiparticle}); the crossing signs are fixed by the word, not by the flavour.}
 
 \emph{Pivotal line (owner ruling 2026-12-05).} In the convention-D quantum trace the up strand sits on the $K = q^{-1}$ line ($K = q^{-2T_3}$); the \hyperref[def:down-quark]{down quark} and the electron sit on $K = q$.
@@ -16685,7 +16695,7 @@ The subscript $p$ specifies the localization point. The operator $\oplus$ denote
 \emph{where:}
 
 \begin{itemize}
-  \item \emph{$\mathcal{B}_3 =\allowbreak{} (\sigma_0\sigma_1^{-1})^3$ is the Borromean braid of three unknots threaded through color tubes $(r,g,b)$. The word has three positive and three negative crossings, and no positive word closes to the Borromean rings. Two strands carry weight $T_3 = +\tfrac12$ ($\mathfrak{u}$) and one carries $T_3 = -\tfrac12$ ($\mathfrak{d}$); the antiproton is the same word with dual weights (\hyperref[def:antiparticle]{antiparticle}).}
+  \item \emph{$\mathcal{B}_3 =\allowbreak{} (\sigma_0\sigma_1^{-1})^3$ is the Borromean braid of three unknots threaded through color tubes $(r,g,b)$. The word has three positive and three negative crossings, and no positive word closes to the Borromean rings. Two strands carry weight $T_3 = +\tfrac12$ ($\mathfrak{u}$) and one carries $T_3 = -\tfrac12$ ($\mathfrak{d}$); the antiproton is the mirror word with dual weights (\hyperref[def:antiparticle]{antiparticle}), and the Borromean word is conjugate to its mirror (\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Photon\allowbreak{}Vertex\allowbreak{}Conjugacy\allowbreak{}Gauge.\allowbreak{}borromean\_\allowbreak{}is\allowbreak{}Conj\_\allowbreak{}mirror}), so its class is the proton's.}
 \end{itemize}
 \end{definition}
 
@@ -16981,7 +16991,7 @@ See \hyperref[tbl:knot-particle-dictionary-table3-data]{Table 3}.
 
 \textbf{Table 4: Quark sector} (on the exceptional divisor).
 
-Each quark is an \textbf{unknot} ($0_1$) within the Borromean braid $\mathcal{B}_3$. Up vs down flavour is the weight of the strand ($T_3 = \pm\tfrac12$), not knot type and not crossing orientation. Quark and antiquark differ by the dual weight (\hyperref[def:antiparticle]{antiparticle}); reversing crossings is time reversal. The table below shows which lepton's torus link each quark descends from on the exceptional divisor; the generation of a quark is the linking number of that link. This is a descent relationship, not the quark's own knot type:
+Each quark is an \textbf{unknot} ($0_1$) within the Borromean braid $\mathcal{B}_3$. Up vs down flavour is the weight of the strand ($T_3 = \pm\tfrac12$), not knot type and not crossing orientation. Quark and antiquark differ by the dual weight (\hyperref[def:antiparticle]{antiparticle}); reversing crossings is the parity part of the antiparticle map, and a quark strand has no self-crossing, so the dual weight is the whole difference. The table below shows which lepton's torus link each quark descends from on the exceptional divisor; the generation of a quark is the linking number of that link. This is a descent relationship, not the quark's own knot type:
 
 See \hyperref[tbl:knot-particle-dictionary-table4-data]{Table 4}.
 
@@ -17073,19 +17083,17 @@ The generation-3 strand of weight $T_3 = +\tfrac12$, the top quark, is forced by
 
 \begin{definition}[{Antiparticle}]
   \label{def:antiparticle}
-  \blockannot[compiled]{def:antiparticle}{QOU.StandardModel.Particles.antiparticle}{quantum-observable-universe/knots-particles-confinement/antiparticle.md}
+  \blockannot[compiled]{def:antiparticle}{QOU.StandardModel.Particles.antiparticleCP}{quantum-observable-universe/knots-particles-confinement/antiparticle.md}
   \uses{def:positron-knot, def:categorical-proton, sec:introduction-named-choices}
-The \textbf{\defterm{antiparticle}} of a particle word $w \in B_n$ whose strands carry weights $\lambda_1, \dots, \lambda_n$ of the fibre $V$ is the same word with every strand weight replaced by its dual, $\lambda_i \mapsto -\lambda_i$, where $\lambda_i$ is the whole weight of the strand, so $T_3$, the baryon number $B$ and the hypercharge $Y$ all change sign:
-The \textbf{\defterm{antiparticle}} of a particle word $w \in B_n$ whose strands carry weights $\lambda_1, \dots, \lambda_n$ of the fibre $V$ is the same word with every strand weight replaced by its dual, $\lambda_i \mapsto -\lambda_i$ (so $T_3 \mapsto -T_3$):
+The \textbf{\defterm{antiparticle}} of a particle word $w \in B_n$ whose strands carry weights $\lambda_1, \dots, \lambda_n$ of the fibre $V$ is its CP image: the mirror word $w^{\sigma}$, obtained by reversing every crossing, $\sigma_i^{\varepsilon} \mapsto\allowbreak{} \sigma_i^{-\varepsilon}$ with the letters kept in order, with every strand weight replaced by its dual, $\lambda_i \mapsto -\lambda_i$. Here $\lambda_i$ is the whole weight of the strand, so $T_3$, the baryon number $B$ and the hypercharge $Y$ all change sign:
 
 \[
-  \overline{(w;\, \lambda_1, \dots, \lambda_n)} = (w;\, -\lambda_1, \dots, -\lambda_n).
+  \overline{(w;\, \lambda_1, \dots, \lambda_n)} = (w^{\sigma};\, -\lambda_1, \dots, -\lambda_n).
 \]
 
-The map is an involution, it fixes the word, and so it fixes the closure and every Markov trace of the word. Charge, which is read from the strand weights, changes sign. Dualising $T_3$ alone would not do: it would give the anti-up the down quark's charge $-\tfrac13$ and the positron charge $0$. The \hyperref[def:positron-knot]{positron} is the antiparticle of the electron.
-The map is an involution, it fixes the word, and so it fixes the closure and every Markov trace of the word. Charge, which is read from the strand weights, changes sign. The \hyperref[def:positron-knot]{positron} is the antiparticle of the electron.
+The map is an involution. The dual weights are charge conjugation: charge, which is read from the strand weights, changes sign. Dualising $T_3$ alone would not do: it would give the anti-up the down quark's charge $-\tfrac13$ and the positron charge $0$. The mirror is parity. It negates the writhe and the framing of every closure component, so the antineutrino is $\sigma_1^{-1}$ with framing $-1$ (\hyperref[sec:introduction-named-choices]{named choices}, N8), and the sign of the framing is the helicity. Time reversal is the reversal of the word, which leaves every Markov trace unchanged. A word whose closure is chiral has an antiparticle with the mirror closure: the \hyperref[def:positron-knot]{positron} is $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ with the dual weights, and it closes to the negative Hopf link. A word conjugate to its mirror keeps its class. The \hyperref[def:categorical-proton]{Borromean word} $(\sigma_0\sigma_1^{-1})^3$ and the photon vertex $\sigma_0\sigma_1^{-1}$ are such words, so the antiproton differs from the proton only by its weights.
 
-Reversing every crossing, $\sigma_{i}^{\varepsilon} \mapsto\allowbreak{} \sigma_{i}^{-\varepsilon}$ with the letters kept in order, is a different involution: time reversal. The positive crossing is the forward direction of time (\hyperref[sec:introduction-named-choices]{named choices}, N29), so crossing reversal sends a word to its time-reversed mirror. The two involutions are independent. They must be, because the \hyperref[def:categorical-proton]{Borromean word} $(\sigma_0\sigma_1^{-1})^3$ is conjugate to its crossing reversal: if crossing reversal were the antiparticle map, the proton and the antiproton would have the same word and the same trace.
+On the mass the antiparticle acts as $q \mapsto q^{-1}$: $\mathfrak{m}(\bar\beta)(q) =\allowbreak{} \mathfrak{m}(\beta)(q^{-1})$ for every three-strand word, and the dual weights leave the mass unchanged. That an antiparticle has its particle's mass is therefore the \hyperref[def:antiparticle-mass-readout]{antiparticle mass readout}, the named choice \refterm{named-choice-n32}{N32}, not a consequence of this definition.
 \end{definition}
 
 \begin{definition}[{Lepton}]
@@ -17163,7 +17171,7 @@ Since $\rho(L_k)$ is diagonal with entry $q^{2c_T(k+1)}$, where $c_T(k+1)$ is th
   \label{def:pion}
   \blockannot[compiled]{def:pion}{QOU.StandardModel.Particles.pionPlus}{quantum-observable-universe/knots-particles-confinement/pion.md}
   \uses{def:categorical-meson, def:quark}
-The \textbf{\defterm{pion}} $\pi^+$ is the \hyperref[def:categorical-meson]{meson} word $\sigma_0^2 \in B_2$ with an up quark on one strand and an anti-down quark on the other. $\pi^-$ is its \hyperref[def:antiparticle]{antiparticle}: the same word $\sigma_0^2$ with the dual weights, a down quark and an anti-up quark. The closure is the Hopf link, with linking number $+1$; the mirror word $\sigma_0^{-2}$, linking number $-1$, is the time-reversed pion (\hyperref[def:categorical-meson]{meson}).
+The \textbf{\defterm{pion}} $\pi^+$ is the \hyperref[def:categorical-meson]{meson} word $\sigma_0^2 \in B_2$ with an up quark on one strand and an anti-down quark on the other. $\pi^-$ is its \hyperref[def:antiparticle]{antiparticle}: the mirror word $\sigma_0^{-2}$ with the dual weights, a down quark and an anti-up quark. The closure of $\pi^+$ is the positive Hopf link, with linking number $+1$, and that of $\pi^-$ is the negative Hopf link, with linking number $-1$ (\hyperref[def:categorical-meson]{meson}).
 \end{definition}
 
 \begin{definition}[{Kaon}]
@@ -17182,7 +17190,7 @@ The \textbf{\defterm{w-boson}{W boson}} $W^+$ is the braid word
 \[
   W^+ = \sigma_0^4 \in B_2 ,
 \]
-whose closure is the two-component torus link $T(2,4)$ with linking number $2$. $W^-$ is its \hyperref[def:antiparticle]{antiparticle}: the same word $\sigma_0^4$ with dual strand weights. The mirror word $\sigma_0^{-4}$ is the time-reversed $W^+$.
+whose closure is the two-component torus link $T(2,4)$ with linking number $2$. $W^-$ is its \hyperref[def:antiparticle]{antiparticle}: the mirror word $\sigma_0^{-4}$ with dual strand weights, whose closure is the mirror of $T(2,4)$.
 \end{definition}
 
 \begin{definition}[{Z boson}]
@@ -19523,7 +19531,7 @@ A \textbf{\defterm{categorical-meson}{meson}} is a valence-2 \hyperref[def:hadro
 \[
   \mathfrak{M}_\pm = \sigma_0^{\pm 2} \in B_2 ,
 \]
-equivalently $\sigma_0^{\pm 2}\sigma_1 \in B_3$ by one Markov stabilisation. The closure is the Hopf link $\mathcal{L}_H$ (\hyperref[sec:knot-notation-convention]{knot notation}). The charged pions share the word $\sigma_0^{2}$: $\pi^+$ carries the weights $(u, \bar d)$ and $\pi^- = \overline{\pi^+}$ the dual weights $(d, \bar u)$ (\hyperref[def:antiparticle]{antiparticle}). The mirror word $\sigma_0^{-2}$ is the time reversal of $\sigma_0^{2}$, not the other charge.
+equivalently $\sigma_0^{\pm 2}\sigma_1 \in B_3$ by one Markov stabilisation. The closure is the Hopf link $\mathcal{L}_H$ (\hyperref[sec:knot-notation-convention]{knot notation}). The charged pions are $\pi^+ = \sigma_0^{2}$ with the weights $(u, \bar d)$ and $\pi^-\allowbreak{} = \overline{\pi^+} =\allowbreak{} \sigma_0^{-2}$, the mirror word with the dual weights $(d, \bar u)$ (\hyperref[def:antiparticle]{antiparticle}).
 
 \textbf{Why this word.} A quark and an antiquark are two constituents, so the closure has two components, and they are linked, so the components do not split. Among such closures the Hopf link has the fewest crossings, namely two. Read with that principle (\hyperref[sec:introduction-named-choices]{named choices}, N26), the meson word is unique up to chirality. The word does not carry colour: every braid word is invertible in the Hecke algebra, $\sigma(\sigma - h) = 1$, so it has a nonzero image in every Wedderburn block. Whether the pair is a colour singlet is therefore a property of the module, not of the word.
 
@@ -21535,14 +21543,14 @@ This definition stands beside the \hyperref[def:mass-identity]{mass}, which is u
   \label{def:antiparticle-mass-readout}
   \blockannot[compiled]{def:antiparticle-mass-readout}{QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout}{quantum-observable-universe/mass-endomorphism/antiparticle-mass-readout.md}
   \uses{def:mass-identity, def:antiparticle, def:positron-knot, rem:time-reversal-energy-barrier, sec:introduction-named-choices}
-The \textbf{\defterm{antiparticle-mass-readout}{antiparticle mass readout}} reads a particle word $\beta$ at $q$ and its \hyperref[def:antiparticle]{antiparticle} $\bar\beta$, every crossing reversed, at $q^{-1}$:
+The \textbf{\defterm{antiparticle-mass-readout}{antiparticle mass readout}} reads a particle word $\beta$ at $q$ and its \hyperref[def:antiparticle]{antiparticle} $\bar\beta$, the CP image, at $q^{-1}$:
 
 \[
   \mathfrak m_{\mathrm{obs}}(\beta) = \mathfrak m(\beta)(q),
   \qquad
   \mathfrak m_{\mathrm{obs}}(\bar\beta) = \mathfrak m(\bar\beta)(q^{-1}),
 \]
-where $\mathfrak m$ is the \hyperref[def:mass-identity]{mass}, which is unchanged. It was named choice N32; under Route A it is derived (\hyperref[sec:introduction-named-choices]{named choices}, owner choice 2026-12-07): the \hyperref[def:antiparticle]{antiparticle} is the same word with the dual weights, and dual weights leave every weighted and sector trace unchanged (\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Antiparticle\allowbreak{}Dual\allowbreak{}Weight\allowbreak{}Trace.\allowbreak{}trace\_\allowbreak{}dual\_\allowbreak{}weight}, \texttt{trace\_\allowbreak{}dual\_\allowbreak{}sector}). The readout at $q^{-1}$ below is then a statement about the mirror word, that is, about time reversal. The corpus reads crossing reversal as time reversal (\hyperref[def:positron-knot]{positron}). The rule reads time reversal on the value as $q \mapsto q^{-1}$.
+where $\mathfrak m$ is the \hyperref[def:mass-identity]{mass}, which is unchanged. It is the named choice \refterm{named-choice-n32}{N32} (\hyperref[sec:introduction-named-choices]{named choices}), and it is not derived. The \hyperref[def:antiparticle]{antiparticle} is the CP image of its particle, the mirror word with the dual weights. The dual weights leave every weighted trace unchanged (\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Antiparticle\allowbreak{}Dual\allowbreak{}Weight\allowbreak{}Trace.\allowbreak{}trace\_\allowbreak{}dual\_\allowbreak{}weight}), so they cannot compensate the mirror, and the mirror acts on the mass as $q \mapsto q^{-1}$: $\mathfrak{m}(\bar\beta)(q) =\allowbreak{} \mathfrak{m}(\beta)(q^{-1})$ (\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Antiparticle\allowbreak{}CPImage\allowbreak{}Mass.\allowbreak{}mass\allowbreak{}CP\_\allowbreak{}eq\_\allowbreak{}bar}). The rule is the premise that the value of the antiparticle is read at $q^{-1}$.
 
 \textbf{Why.} For every three-strand word, $\mathfrak{m}(\bar\beta)(q) =\allowbreak{} \mathfrak{m}(\beta)(q^{-1})$ (\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Invariants\allowbreak{}Beyond\allowbreak{}Mass\allowbreak{}Trace.\allowbreak{}mass3\_\allowbreak{}mirror}), and on two strands for every power $\sigma_1^{w}$ (\texttt{mass2\_\allowbreak{}mirror}). On the $(2,1)$ block, $\rho(\sigma)^{-1}$ at $q$ is $\rho(\sigma)$ at $q^{-1}$. The convention-D weights are invariant under $q \mapsto q^{-1}$, and reversal negates the writhe. Without the rule, the positron would weigh $q^6\,\mathfrak m(e^-)$, and the antimuon and the antitau would differ from the muon and the tau by factors that are not powers of $q$. That contradicts pair creation at $2m_e$ (\hyperref[rem:time-reversal-energy-barrier]{time-reversal barrier}). With the rule, every antiparticle has its particle's mass exactly (\texttt{antiparticle\_\allowbreak{}mass\_\allowbreak{}eq}). No particle value moves and $q_0$ is unchanged. The proton and $4_1$ words are their own mirrors up to conjugation, so the rule does not change them.
 \end{definition}
@@ -28454,8 +28462,8 @@ where $k$ is an algebraically closed field containing the fraction field of $R$.
 \phantomsection\label{rem:three-parameters-wedderburn-context}\phantomsection\label{rem:three-calibration-inputs-sketch}\phantomsection\label{rem:three-calibration-inputs-context}\begin{conjecture}[{Reidemeister invariance of mass and binding energy}]
   \label{conj:reidemeister-mass-invariance}
   \blockannot[spec]{conj:reidemeister-mass-invariance}{identity_preserved_by_shell_transition}{quantum-observable-universe/mass-theory/reidemeister-mass-invariance.md}
-  \uses{conj:borromean-quark}
-\textbf{Conditional on \hyperref[conj:borromean-quark]{Quarks as Borromean-linked unknots in the exceptional divisor}.}
+  \uses{def:borromean-quark}
+\textbf{Conditional on \hyperref[def:borromean-quark]{Quarks as Borromean-linked unknots in the exceptional divisor}.}
 The topological mass formula is a knot invariant (R-I, R-II,
 R-III).  The binding energy of linked particles is an
 embedding invariant (R-II, R-III but not R-I).  Shell
@@ -37709,7 +37717,7 @@ Here the parity is taken with respect to the bar-involution $\sigma$, $q \mapsto
 \begin{proposition}[{The deuteron binding dressing $(1-\tfrac{h}{2})$ is the proton NF net coefficient}]
   \label{prop:deuteron-binding-dressing-proton-net}
   \blockannot[compiled]{prop:deuteron-binding-dressing-proton-net}{QOU.Mass.binding_dressing_eq_qbeta_over_h}{quantum-observable-universe/mass-theory/deuteron-binding-dressing-proton-net.md}
-  \uses{conj:borromean-quark, prop:neutron-qvalue-symbolic}
+  \uses{def:borromean-quark, prop:neutron-qvalue-symbolic}
 \textbf{Conditional on \href{../predicted-spectra/borromean-quark.md}{Quarks as Borromean-linked unknots in the exceptional divisor}.}
 \emph{Let $h = q - q^{-1}$ and $\mathfrak{E}_0 = m_e/(q(q-1))$. Let $\mathrm{net}(p) = 1 - \tfrac{h}{2}$ and $\mathrm{net}(n) =\allowbreak{} 1 -\allowbreak{} \tfrac{3h}{2} +\allowbreak{} \tfrac{h^2}{2}$ be the single-wrap normal-form net coefficients of the \refterm{categorical-proton}{proton} $[u,u,d]$ and \refterm{categorical-neutron}{neutron} $[u,d,d]$ in $H_3(q)$ (from \href{../predicted-spectra/borromean-quark.md}{Quarks as Borromean-linked unknots in the exceptional divisor}). For any trace difference $\Delta\mathrm{tr}$,}
 
@@ -37741,8 +37749,8 @@ Scope. The identities are exact and do not depend on any numerical match. The ma
 \begin{proof}[{Proof that the deuteron binding dressing is the proton net coefficient}]
   \label{prf:deuteron-binding-dressing-proton-net}
   \blockannot[drafted]{prf:deuteron-binding-dressing-proton-net}{}{quantum-observable-universe/mass-theory/deuteron-binding-dressing-proton-net-proof.md}
-  \uses{prop:deuteron-binding-dressing-proton-net, conj:borromean-quark, prop:neutron-qvalue-symbolic, def:bar-involution}
-\textbf{Scope.} This proof assumes \hyperref[conj:borromean-quark]{the Borromean quark conjecture}, which supplies the two single-wrap net coefficients $\mathrm{net}(p) = 1 - \tfrac h2$ and $\mathrm{net}(n) =\allowbreak{} 1 -\allowbreak{} \tfrac{3h}{2} +\allowbreak{} \tfrac{h^2}{2}$, and it takes the $Q$-value in the form $\mathfrak{Q}_\beta =\allowbreak{} \vert \mathrm{net}(n) -\allowbreak{} \mathrm{net}(p)\vert \,\mathfrak{E}_0$ with $\mathfrak{E}_0 = m_e/(q(q-1))$, as in the statement. Both are inputs, not results proved here. Granted them, the identity is exact; it holds for every value of $\Delta\mathrm{tr}$ and says nothing about whether the dressed functional matches the deuteron's binding energy.
+  \uses{prop:deuteron-binding-dressing-proton-net, def:borromean-quark, prop:neutron-qvalue-symbolic, def:bar-involution}
+\textbf{Scope.} This proof assumes \hyperref[def:borromean-quark]{the Borromean quark model}, which supplies the two single-wrap net coefficients $\mathrm{net}(p) = 1 - \tfrac h2$ and $\mathrm{net}(n) =\allowbreak{} 1 -\allowbreak{} \tfrac{3h}{2} +\allowbreak{} \tfrac{h^2}{2}$, and it takes the $Q$-value in the form $\mathfrak{Q}_\beta =\allowbreak{} \vert \mathrm{net}(n) -\allowbreak{} \mathrm{net}(p)\vert \,\mathfrak{E}_0$ with $\mathfrak{E}_0 = m_e/(q(q-1))$, as in the statement. Both are inputs, not results proved here. Granted them, the identity is exact; it holds for every value of $\Delta\mathrm{tr}$ and says nothing about whether the dressed functional matches the deuteron's binding energy.
 
 The idea is that the neutron and proton net coefficients differ by a multiple of the proton coefficient itself: $\mathrm{net}(n) -\allowbreak{} \mathrm{net}(p) =\allowbreak{} -h\,\mathrm{net}(p)$. The $Q$-value is built from that difference, so it is $h$ times the proton coefficient times the energy scale. The binding dressing is the proton coefficient times the same energy scale. The two therefore differ by exactly one factor of $h$, and dividing by $h$ turns one into the other.
 
@@ -37845,8 +37853,8 @@ Every character value here is a Laurent polynomial in $q$, for instance by Ram's
 \phantomsection\label{rem:wenzl-A-operator-remark}\begin{proposition}[{Universal closed form for 1-d Hecke irrep characters: $\chi^{(n)}_q(\beta) = q^w \cdot ([2]_q/2)^m$ and $\chi^{(1^n)}_q(\beta) = (-q^{-1})^w \cdot (-[2]_q/2)^m$ for typed braids of any $n$}]
   \label{prop:hecke-1d-irrep-closed-form-character}
   \blockannot[compiled]{prop:hecke-1d-irrep-closed-form-character}{QOU.BraidKnot.Hecke1dIrrep.hecke_1d_irrep_closed_form_character}{quantum-observable-universe/mass-theory/hecke-1d-irrep-closed-form-character.md}
-  \uses{conj:borromean-quark, prop:q-beta-cos-resummation}
-\textbf{Conditional on \hyperref[conj:borromean-quark]{Quarks as Borromean-linked unknots in the exceptional divisor}.}
+  \uses{def:borromean-quark, prop:q-beta-cos-resummation}
+\textbf{Conditional on \hyperref[def:borromean-quark]{Quarks as Borromean-linked unknots in the exceptional divisor}.}
 
 \emph{Let $n \geq 2$. Let $\beta \in B_n$ be a typed braid encoded as a sequence of crossings in $\{\sigma_i,\, \sigma_i^{-1},\, \sigma_i -\allowbreak{} h/2\cdot\mathbf{1}\}$, with $h = q - q^{-1}$. The $q$-character on each 1-dimensional irreducible representation of $H_n(q)$ obeys the universal closed form:}
 
@@ -37963,7 +37971,7 @@ blocks of dimension at least $2$. $\blacksquare$
   \label{prop:hoefsmit-V21-cos-symmetrization}
   \blockannot[compiled]{prop:hoefsmit-V21-cos-symmetrization}{QOU.BraidKnot.hoefsmit_V21_cos_symmetrization}{quantum-observable-universe/mass-theory/hoefsmit-V21-cos-symmetrization.md}
   \uses{prop:hecke-1d-irrep-closed-form-character}
-\textbf{Proposition (conditional on \hyperref[conj:borromean-quark]{Quarks as Borromean-linked unknots in the exceptional divisor}).}
+\textbf{Proposition (conditional on \hyperref[def:borromean-quark]{Quarks as Borromean-linked unknots in the exceptional divisor}).}
 
 The 1-d Hecke irreps use the universal closed form in \hyperref[prop:hecke-1d-irrep-closed-form-character]{Universal closed form for 1-d Hecke irrep characters}. The 2-d irrep $V_{(2,1)}$ of $H_3(q)$ requires the \textbf{Hoefsmit seminormal action}:
 
@@ -54540,15 +54548,15 @@ conjecture and is recorded separately in
 $\square$
 \end{proof}
 
-\begin{conjecture}[{Six-term mass formula: derivation + computation index}]
-  \label{conj:six-term-mass-formula-complete}
-  \blockannot[spec]{conj:six-term-mass-formula-complete}{BraidKnotOctonion.six_term_mass_formula_complete}{quantum-observable-universe/mass-theory/six-term-mass-formula-complete.md}
+\begin{definition}[{Six-term mass expression}]
+  \label{def:six-term-mass-expression}
+  \blockannot[compiled]{def:six-term-mass-expression}{BraidKnotOctonion.six_term_mass_formula_complete}{quantum-observable-universe/mass-theory/six-term-mass-formula-complete.md}
   \uses{conj:terms-2-6-higher-operations, prop:chirality-writhe-ribbon-derivation}
-\emph{The categorical mass of the particle $\varrho$ decomposes into six derived terms:}
+For a particle $\varrho$ with canonical braid word $T_w$ at \refterm{aether-parameter}{aether parameter} $q_0$, the \textbf{six-term mass expression} $\mathfrak{m}_6(\varrho)$ is the sum of six terms:
 
 \[
 \begin{aligned}
-  \mathfrak{m}(\varrho)
+  \mathfrak{m}_6(\varrho)
   \;=\;&
   \underbrace{|\mathrm{tr}_M(T_w)|}_{\text{Term 1}}
   \;+\;
@@ -54565,10 +54573,8 @@ $\square$
 \end{aligned}
 \]
 
-Every term evaluates uniquely from the canonical braid word and \refterm{aether-parameter}{aether parameter}. The formulation strictly enforces the Markov trace invariance across all observables. The breakdown identifies exactly the origin of isospin and parity violations.
-
 Term 1 carries the core topological invariant. Terms 2 and 3 evaluate the specific knot's processing cost on the \refterm{aether}. Term 4 captures the universal vacuum representation overhead. Term 5 measures the chirality of the knot, separating particles from antiparticles. Term 6 adds the higher-stratum cyclotomic poles.
-\end{conjecture}
+\end{definition}
 
 \begin{table}[htbp]
   \centering
@@ -54727,7 +54733,7 @@ by itself distinguish $\varrho_{\mathfrak{p}}$ from
 $\varrho_{\mathfrak{n}}$ or any other trefoil-like vortex.
 Vortex-dependent corrections, such as the chirality factors
 $\{1+h, 1-h^2, (1-h^2)^2\}$ per
-(\hyperref[conj:six-term-mass-formula-complete]{figure-eight BW coefficients})
+(\hyperref[def:six-term-mass-expression]{figure-eight BW coefficients})
 or knot-factor Frobenius pairings per
 (\hyperref[conj:knot-factor-frobenius-pairing]{knot-factor Frobenius pairing})
 are separate structural terms beyond $\tau(C_{\dim_q})$.}
@@ -54744,7 +54750,7 @@ tower $\sum \Phi_q$.}
 co-Casimir $\tau(C_{\dim_q}^{(A)})$.}
   \item \emph{Isotope-specific (vortex-dependent but structural):
 chirality / knot-factor coefficients from
-the \hyperref[conj:six-term-mass-formula-complete]{six-term mass formula}.}
+the \hyperref[def:six-term-mass-expression]{six-term mass expression}.}
 \end{enumerate}
 
 \textbf{Consistency.}
@@ -55208,7 +55214,7 @@ This section states the complete six-term mass formula, derives its per-term Wed
 \begin{conjecture}[{Per-derivation weights for the six-term mass formula}]
   \label{conj:six-term-per-derivation-weights}
   \blockannot[spec]{conj:six-term-per-derivation-weights}{BraidKnotOctonion.SixTermPerDerivationWeights.binding_assembly}{quantum-observable-universe/mass-theory/six-term-per-derivation-weights.md}
-  \uses{conj:six-term-mass-formula-complete, prop:chirality-dual-space-derivation, prop:full-pole-structure-mass-trace}
+  \uses{def:six-term-mass-expression, prop:chirality-dual-space-derivation, prop:full-pole-structure-mass-trace}
 \emph{The atomic binding energy is assembled from the six terms, with energy scales $E_{0,\beta}$ (the β-decay scale), $\alpha = m_e \cdot 8G$ (\hyperref[conj:binding-scale-catalan]{Catalan binding-scale conjecture $\alpha = 8 G m_e$}) and $m_e$:}
 
 \[
@@ -55548,7 +55554,7 @@ $\bowtie_K$ (\texttt{d = -\allowbreak{}h/\allowbreak{}2}, the $\delta = 0$ conve
 \begin{conjecture}[{Frobenius antipode $S\colon \sigma \leftrightarrow \sigma^{-1}$ unifies chirality (Term 5) and neutron-tower closure}]
   \label{conj:frobenius-antipode-unifies-chirality-and-tower}
   \blockannot[spec]{conj:frobenius-antipode-unifies-chirality-and-tower}{TwistedFrobeniusHopf.frobenius_antipode_unifies}{quantum-observable-universe/mass-theory/frobenius-antipode-unifies-chirality-and-tower.md}
-  \uses{prop:chirality-dual-space-derivation, conj:six-term-mass-formula-complete}
+  \uses{prop:chirality-dual-space-derivation, def:six-term-mass-expression}
 \emph{Over $\mathbb{Z}[q, q^{-1}]$, the Iwahori--Hecke algebra $H_n(\mathbb{Z}[q, q^{-1}], q)$ carries the Kazhdan--Lusztig bar-semilinear anti-involution $S(\sigma_i) = \sigma_i^{-1}$, $S(q) = q^{-1}$ (no $\mathbb{Z}[q, q^{-1}]$-linear anti-endomorphism sends $\sigma_i \mapsto \sigma_i^{-1}$ away from $q = \pm 1$, since $(\sigma_i^{-1})^2 -\allowbreak{} h\sigma_i^{-1} -\allowbreak{} 1 =\allowbreak{} -2h\sigma_i^{-1}$ for $h = q - q^{-1}$, whereas bar-semilinearity sends $h \mapsto -h$ and intertwines $\mathrm{tr}_{M,q}(\sigma_i^{-1}) =\allowbreak{} z(q^{-1}) =\allowbreak{} q^{-4} z(q)$ for $z(q) = q^3/(q^2+1)$). This bar anti-involution unifies two derivations:}
 
 \begin{enumerate}
@@ -58545,8 +58551,8 @@ This relates the two forms to each other. It does not make either one the canoni
 \begin{proof}[{Proof of the symbolic Q-value of free neutron decay}]
   \label{prf:neutron-qvalue-symbolic}
   \blockannot[drafted]{prf:neutron-qvalue-symbolic}{}{quantum-observable-universe/nuclear-interactions/neutron-qvalue-symbolic-proof.md}
-  \uses{prop:neutron-qvalue-symbolic, def:typed-crossing-operator, conj:borromean-quark, thm:jones-markov-trace, rem:energy-scale-planck}
-The derivation is conditional on two inputs, and we name them before using them. The first is the single-wrap picture of the nucleons as products of \hyperref[def:typed-crossing-operator]{typed crossing operators} in $H_3(q)$, which is part of the \hyperref[conj:borromean-quark]{Borromean quark conjecture}. The second is the decay functional: the $Q$-value is taken to be $\vert \mathrm{tr}_M(\Delta)\vert $ times the energy scale $E_0$ of the \hyperref[rem:energy-scale-planck]{energy-scale remark}, where $\Delta$ is the neutron element minus the proton element. Everything between these two inputs is algebra in $H_3(q)$ and holds for every $q > 1$.
+  \uses{prop:neutron-qvalue-symbolic, def:typed-crossing-operator, def:borromean-quark, thm:jones-markov-trace, rem:energy-scale-planck}
+The derivation is conditional on two inputs, and we name them before using them. The first is the single-wrap picture of the nucleons as products of \hyperref[def:typed-crossing-operator]{typed crossing operators} in $H_3(q)$, which is part of the \hyperref[def:borromean-quark]{Borromean quark model}. The second is the decay functional: the $Q$-value is taken to be $\vert \mathrm{tr}_M(\Delta)\vert $ times the energy scale $E_0$ of the \hyperref[rem:energy-scale-planck]{energy-scale remark}, where $\Delta$ is the neutron element minus the proton element. Everything between these two inputs is algebra in $H_3(q)$ and holds for every $q > 1$.
 
 \textbf{The idea.} A proton and a neutron differ in one quark, $uud$ against $udd$. In the typed-crossing model the flavour of a quark is felt only through the crossings it takes part in, so the two nucleon elements differ only in the correction terms that the $d$ quarks attach to their crossings. Subtracting the two elements cancels the shared part and leaves a short element $\Delta$ built from $\mathbf{1}$, $\sigma_0$ and $\sigma_1$. A trace turns $\Delta$ into a number, and $E_0$ turns that number into an energy. Since $E_0$ is built from $m_e$ and $q$, and the trace values are rational in $q$, the result uses no input beyond $m_e$ and $q$.
 
@@ -59283,11 +59289,11 @@ Applying the anti-homomorphism identity $\iota(ba\,\sigma_{k-1}) =\allowbreak{} 
 \end{itemize}
 \end{proposition}
 
-\begin{conjecture}[{The braid-diagram mirror (writhe sign flip) is time reversal, not parity}]
+\begin{conjecture}[{The braid-diagram mirror (writhe sign flip) is parity}]
   \label{conj:p-from-braid-mirror}
   \blockannot[spec]{conj:p-from-braid-mirror}{QOU.BraidsAndKnots.PFromBraidMirror}{quantum-observable-universe/nuclear-interactions/p-from-braid-mirror.md}
   \uses{conj:cpt-d6-d7-d8-closure, def:bar-involution, conj:cpt-orbit-closure-density, prop:chirality-writhe-ribbon-derivation, rem:breit-wheeler-vertex}
-\emph{Within the QOU framework the \textbf{mirror reflection of the braid diagram} — each crossing $\sigma_i \mapsto \sigma_i^{-1}$ and vice versa, with the q-parameter held fixed ($q \mapsto q$, not $q \mapsto q^{-1}$) — is crossing reversal. It agrees with \textbf{time reversal} $T$ (braid inversion $\beta \mapsto \beta^{-1}$) on every Markov trace and on palindromic words such as the electron, and it is not parity (\hyperref[def:antiparticle]{antiparticle}: the antiparticle keeps the word and dualises the strand weights). The mirror negates the signed writhe $w(K) \mapsto -w(K)$ of every braid word, is an involution, and is \textbf{distinct from}:}
+\emph{Within the QOU framework the \textbf{mirror reflection of the braid diagram} — each crossing $\sigma_i \mapsto \sigma_i^{-1}$ and vice versa, with the q-parameter held fixed ($q \mapsto q$, not $q \mapsto q^{-1}$) — is crossing reversal, and it is \textbf{parity} $P$: the \hyperref[def:antiparticle]{antiparticle} is the CP image, the mirror word with the dual strand weights. Time reversal $T$ is the reversal of the word, which leaves every Markov trace unchanged. The mirror negates the signed writhe $w(K) \mapsto -w(K)$ of every braid word, is an involution, and is \textbf{distinct from}:}
 
 \begin{itemize}
   \item \emph{the bar-involution \hyperref[def:bar-involution]{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections},
@@ -59300,7 +59306,7 @@ generator action;}
 which reverses the order of the letters of a braid word.}
 \end{itemize}
 
-This block formerly read the mirror as parity $P$. Under the 2026-12-05 rulings, that reading is withdrawn; parity is not the mirror. Two maps on braid words were each called time reversal, the mirror here and the word reversal (now orientation reversal) of \hyperref[prop:t-from-trace-cyclicity]{Orientation reversal as Markov-trace word reversal (trace cyclicity dual)}. They are different maps. They commute, each is an involution, and their composite is braid inversion $\beta \mapsto \beta^{-1}$, the path in configuration space run backwards; the three form a Klein four-group with the identity. On every Markov trace word reversal is invisible, so there crossing reversal and inversion agree; on a palindromic word such as the electron $\sigma_0\sigma_1\sigma_0$ they agree as words (Lean \texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Two\allowbreak{}Time\allowbreak{}Reversals}: \texttt{four\_\allowbreak{}distinct}, \texttt{to\allowbreak{}Free\_\allowbreak{}cpt}, \texttt{markov\_\allowbreak{}cpt\_\allowbreak{}eq\_\allowbreak{}mirror}, \texttt{electron\_\allowbreak{}cpt}). Owner card 2026-12-05 (option A): time reversal $T$ is braid inversion; the mirror keeps its name, and word reversal is orientation reversal.
+The mirror here and the word reversal of \hyperref[prop:t-from-trace-cyclicity]{Orientation reversal as Markov-trace word reversal (trace cyclicity dual)} are different maps. They commute, each is an involution, and their composite is braid inversion $\beta \mapsto \beta^{-1}$, the path in configuration space run backwards; the three form a Klein four-group with the identity. On every Markov trace word reversal is invisible, so there crossing reversal and inversion agree; on a palindromic word such as the electron $\sigma_0\sigma_1\sigma_0$ they agree as words (Lean \texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Two\allowbreak{}Time\allowbreak{}Reversals}: \texttt{four\_\allowbreak{}distinct}, \texttt{to\allowbreak{}Free\_\allowbreak{}cpt}, \texttt{markov\_\allowbreak{}cpt\_\allowbreak{}eq\_\allowbreak{}mirror}, \texttt{electron\_\allowbreak{}cpt}). With the mirror read as parity $P$, word reversal is time reversal $T$, and braid inversion is their composite $PT$.
 
 \paragraph{The action}
 
@@ -59332,16 +59338,16 @@ The former reading split bar into three factors:
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.25\linewidth}ll>{\raggedright\arraybackslash}p{0.25\linewidth}}
 \toprule
-Acts on & Symbol map & Former reading & Reading under the 2026-12-05 ruling \\
+Acts on & Symbol map & Former reading & Reading under the 2026-12-07 rulings \\
 \midrule
-Hecke generator chirality only & $\sigma_i \mapsto \sigma_i^{-1}$, $q$ fixed & $P$ & crossing reversal; equals $T$ on traces \\
-Color sheets only & flavor $u \leftrightarrow \bar u$ & $C$ & $C$ (unchanged) \\
+Hecke generator chirality only & $\sigma_i \mapsto \sigma_i^{-1}$, $q$ fixed & $P$ & $P$, the word part of the antiparticle \\
+Color sheets only & flavor $u \leftrightarrow \bar u$ & $C$ & $C$, the dual weights \\
 Markov trace cyclicity only & braid word reversal & $T$ & orientation reversal; composed with crossing reversal it gives $T$ = braid inversion \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 
-The mirror (this conjecture) is the first row. It fixes $q$, fixes color-sheet flavors, and fixes trace cyclicity; it only mirrors the diagram. At the letter level the bar-involution has the profile of time reversal (see the next section), so the factorisation bar $= P \cdot C \cdot T$ is not supported.
+The mirror (this conjecture) is the first row. It fixes $q$, fixes color-sheet flavors, and fixes trace cyclicity; it only mirrors the diagram. It does not preserve the Markov trace at fixed $q$: it carries the trace at $q$ to the trace at $q^{-1}$ (see the last section), which is why the mass of an antiparticle is read at $q^{-1}$ (\hyperref[def:antiparticle-mass-readout]{antiparticle mass readout}). At the letter level the bar-involution keeps both eigenlines (see the next section), so the factorisation bar $= P \cdot C \cdot T$ is not supported.
 
 \paragraph{Structural invariants}
 
@@ -59363,10 +59369,10 @@ as bar-anti-symmetric, consistent: the bar-involution and the mirror both revers
 
 \textbf{The mirror is a map on braid words, not on $H_n(q)$.} The conjecture defines the mirror by $\sigma_i \mapsto \sigma_i^{-1}$ with $q$ held fixed. On the braid group $B_n$ this is an involution. It does not descend to the Hecke algebra: an algebra map of $H_n(q)$ that is linear over the scalars and sends a generator to its inverse forces $2(q - q^{-1}) = 0$, so it exists only when $q^2 = 1$ in characteristic other than $2$. The reason is that $\sigma_i^{-1}$ satisfies the Hecke relation at the parameter $q^{-1}$, not at $q$.
 
-\textbf{What does descend.} Let $P_+$ and $P_-$ be the idempotents of $\sigma_i$ for its eigenvalues $q$ and $-q^{-1}$, and let $e^- = \sigma_0\sigma_1\sigma_0$ with mirror $e^-\allowbreak{}_T =\allowbreak{} \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, the time-reversed electron (the \hyperref[def:positron-knot]{positron} keeps the word $e^-$ and dualises the weights). Three involutions send a letter to a letter, and they form a Klein four-group.
+\textbf{What does descend.} Let $P_+$ and $P_-$ be the idempotents of $\sigma_i$ for its eigenvalues $q$ and $-q^{-1}$, and let $e^- = \sigma_0\sigma_1\sigma_0$ with mirror $e^-\allowbreak{}_T =\allowbreak{} \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, the word of the \hyperref[def:positron-knot]{positron}, which also carries the dual weights. Three involutions send a letter to a letter, and they form a Klein four-group.
 
 \begin{itemize}
-  \item \textbf{The mirror $\sigma_i \mapsto \sigma_i^{-1}$ together with $q \mapsto q^{-1}$} is the bar involution on a letter. It keeps $P_+$ and $P_-$ and sends $e^-$ to $e^-_T$. Crossing reversal agrees with time reversal on traces (\hyperref[def:antiparticle]{antiparticle}), so its profile is that of $T$; it does not act on strand weights, so it is not $C$.
+  \item \textbf{The mirror $\sigma_i \mapsto \sigma_i^{-1}$ together with $q \mapsto q^{-1}$} is the bar involution on a letter. It keeps $P_+$ and $P_-$ and sends $e^-$ to $e^-_T$. It does not act on strand weights, so it is not $C$.
   \item \textbf{The map $\sigma_i \mapsto -\sigma_i^{-1}$} keeps $q$, exchanges $P_+$ and $P_-$, and sends $e^-$ to $-e^-_T$. Its profile is that of $PT$.
   \item \textbf{The map $\sigma_i \mapsto -\sigma_i$ together with $q \mapsto q^{-1}$} exchanges $P_+$ and $P_-$ and sends $e^-$ to $-e^-$. It is the only one of the three with the profile of $P$. It is not linear over the scalars unless $q^2 = 1$, and $q \mapsto q^{-1}$ has no counterpart at the real aether value $q_0$.
 \end{itemize}
@@ -59377,7 +59383,7 @@ as bar-anti-symmetric, consistent: the bar-involution and the mirror both revers
 
 \paragraph{The hypothesis in summary}
 
-The conjecture asserts an involution on braid-group elements, $\beta \mapsto \beta^*$ with $(\beta^*)^* = \beta$, sending each generator $\sigma_i$ to $\sigma_i^{-1}$, fixing $q$, and negating the writhe; it agrees with time reversal (braid inversion) on every trace and is not parity.
+The conjecture asserts an involution on braid-group elements, $\beta \mapsto \beta^*$ with $(\beta^*)^* = \beta$, sending each generator $\sigma_i$ to $\sigma_i^{-1}$, fixing $q$, and negating the writhe; it is parity, the word part of the \hyperref[def:antiparticle]{antiparticle}.
 
 \paragraph{Consumers / downstream}
 
@@ -59395,8 +59401,9 @@ part of a knot, separately from C and from word reversal.
 that the quadratic $(\sigma_i -\allowbreak{} q)(\sigma_i +\allowbreak{} q^{-1}) =\allowbreak{} 0$ is invariant under the
 mirror because $\sigma_i^{-1}$ satisfies it too. The section above shows that
 $\sigma_i^{-1}$ satisfies the quadratic at $q^{-1}$, not at $q$.
-  \item Which map plays the role of parity. How the maps relate, and which carries the name time
-reversal (braid inversion), is settled above.
+  \item Which map plays the role of parity is settled: the mirror, as the word part of the
+\hyperref[def:antiparticle]{antiparticle}. At the letter level the
+eigenline profiles above do not yet match that reading.
 \end{enumerate}
 
 \paragraph{Cross-references}
@@ -59884,7 +59891,7 @@ Substituting $v \mapsto \Omega + 1 - v$ permutes the two factors $v$ and $\Omega
 \label{sec:pair-production-anyon}
 \sectionannot{sec:pair-production-anyon}
 \phantomsection\label{prose:intro-pair-production-anyon}
-In the Kashiwara crystal limit, pair creation $\gamma\gamma \to e^+e^-$ is a categorical anyon-collapse transition. Two photons $\gamma(\varphi), \gamma(\psi) \in H_3(R, q)$, each of the form $1 +\allowbreak{} \varphi_0\sigma_0 +\allowbreak{} \varphi_1\sigma_1 +\allowbreak{} \varphi_{01}\,\sigma_0\sigma_1^{-1}$, meet at a Type-B folded crystal fixed point. Its involutive symmetry projects onto the \refterm{electron-knot}{electron} word $\sigma_0\sigma_1\sigma_0 \in B_3$ (closure: the Hopf link) and its bar conjugate $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$. The bar conjugate reverses every crossing, which is time reversal; the \refterm{positron-knot}{positron} is the electron word $\sigma_0\sigma_1\sigma_0$ with dual strand weights (\hyperref[def:antiparticle]{antiparticle}). Whether the folded fixed point also produces the dual weights is open.
+In the Kashiwara crystal limit, pair creation $\gamma\gamma \to e^+e^-$ is a categorical anyon-collapse transition. Two photons $\gamma(\varphi), \gamma(\psi) \in H_3(R, q)$, each of the form $1 +\allowbreak{} \varphi_0\sigma_0 +\allowbreak{} \varphi_1\sigma_1 +\allowbreak{} \varphi_{01}\,\sigma_0\sigma_1^{-1}$, meet at a Type-B folded crystal fixed point. Its involutive symmetry projects onto the \refterm{electron-knot}{electron} word $\sigma_0\sigma_1\sigma_0 \in B_3$ (closure: the Hopf link) and its bar conjugate $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$. The bar conjugate reverses every crossing, and it is the word of the \refterm{positron-knot}{positron}, which carries the dual strand weights (\hyperref[def:antiparticle]{antiparticle}). Whether the folded fixed point also produces the dual weights is open.
 
 This section formulates the symmetric-crystal pair-production mechanism and the two-photon Breit–Wheeler vertex, defines the anyonic Hecke \refterm{aether}, proves modular tensor category (MTC) truncation at roots of unity and the Kazhdan–Lusztig \refterm{classical-limit-functor}{classical limit} $q \to 1$, and establishes the observation-induced collapse of anyonic braid superpositions onto definite charge eigenstates.
 
@@ -60683,16 +60690,16 @@ Only the braid word is fixed here. The numerical value of $m_e$ is CAL-1, the le
 \begin{definition}[{Positron}]
   \label{def:positron-knot}
   \blockannot[compiled]{def:positron-knot}{QOU.Archimedean.Positron}{quantum-observable-universe/predicted-spectra/positron-knot.md}
-  \uses{rem:chirality-trefoil-electron-positron, def:antiparticle, def:up-quark}
-The \textbf{\defterm{positron-knot}{positron}} is the \hyperref[def:antiparticle]{antiparticle} of the \refterm{electron-knot}{electron}: the same word $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the positive Hopf link, with every strand weight replaced by its dual.
+  \uses{rem:chirality-trefoil-electron-positron, def:antiparticle, def:up-quark, def:antiparticle-mass-readout}
+The \textbf{\defterm{positron-knot}{positron}} is the \hyperref[def:antiparticle]{antiparticle} of the \refterm{electron-knot}{electron}: the mirror word $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} \in B_3$, whose closure is the negative Hopf link, with every strand weight replaced by its dual.
 
 \[
-  e^+ = \overline{e^-} = (\sigma_0\sigma_1\sigma_0;\ \text{dual weights}).
+  e^+ = \overline{e^-} = (\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1};\ \text{dual weights}).
 \]
 
-The word, the closure and every Markov trace are those of the electron; the charge, read from the weights, is $+1$. Dualising the weights does not exchange quark flavours within a particle: flavour is the strand weight itself (\hyperref[def:up-quark]{up quark}).
+The closure is the mirror of the electron's, with writhe $-3$ and linking number $-1$; the charge, read from the weights, is $+1$. Dualising the weights does not exchange quark flavours within a particle: flavour is the strand weight itself (\hyperref[def:up-quark]{up quark}).
 
-The crossing-reversed word $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, whose closure is the negative Hopf link, is the time reversal of the electron, not the positron. In the Reeb flow crossing reversal reverses time; the Feynman–Stueckelberg reading, a positron as an electron travelling backward in time, is the statement that the two involutions together (charge conjugation by the weights and time reversal by the crossings) send the electron to a time-reversed positron.
+At fixed $q$ the mass of the positron is the electron's mass at $q^{-1}$ (\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Antiparticle\allowbreak{}CPImage\allowbreak{}Mass.\allowbreak{}mass\allowbreak{}CP\_\allowbreak{}eq\_\allowbreak{}bar}), which is $q^{6}$ times the electron's (\texttt{electron\_\allowbreak{}cp\_\allowbreak{}ratio}). It equals the electron's mass only through the \hyperref[def:antiparticle-mass-readout]{antiparticle mass readout}, \refterm{named-choice-n32}{N32}. Time reversal is the reversal of the word, and the electron word is a palindrome, so time reversal fixes it and the positron's word alike.
 \end{definition}
 
 \begin{definition}[{Neutrino}]
@@ -60724,7 +60731,7 @@ The unknot dictates the neutrino's physical properties:
   \label{def:antineutrino-knot}
   \blockannot[compiled]{def:antineutrino-knot}{QOU.Archimedean.Antineutrino}{quantum-observable-universe/predicted-spectra/antineutrino-knot.md}
   \uses{prop:helicity-conservation}
-The \textbf{antineutrino} corresponds to the \textbf{\defterm{antineutrino-knot}{mirror unknot}} $T_{1,0}^{\sigma}$. It serves as the antiparticle of the \refterm{neutrino-knot}{neutrino}: the \hyperref[def:antiparticle]{antiparticle} keeps the word and dualises the strand weight, and since the unknot is its own mirror, the mirror changes nothing here but the orientation.
+The \textbf{antineutrino} corresponds to the \textbf{\defterm{antineutrino-knot}{mirror unknot}} $T_{1,0}^{\sigma}$. It serves as the antiparticle of the \refterm{neutrino-knot}{neutrino}: the \hyperref[def:antiparticle]{antiparticle} is the mirror word $\sigma_1^{-1}$, with framing $-1$, and the dual strand weight. Its mass equals the neutrino's because the unknot is amphichiral.
 
 \[
   \nu^{\sigma} =  T_{1,0}^{\sigma} \qquad \text{(mirror unknot, dashed circle ⊙)}
@@ -60848,13 +60855,13 @@ $\mathfrak{s} \to \mathfrak{u}$ in $\Lambda$ & $L_0^{-}$ & $e^- \sqcup T_{1,0}^{
 \end{adjustbox}
 \end{table}
 
-\begin{conjecture}[{Quarks as Borromean-linked unknots in the exceptional divisor}]
-  \label{conj:borromean-quark}
-  \blockannot[spec]{conj:borromean-quark}{QOU.ParticleInteractions.BorromeanQuark}{quantum-observable-universe/predicted-spectra/borromean-quark.md}
+\begin{definition}[{Quarks as Borromean-linked unknots in the exceptional divisor}]
+  \label{def:borromean-quark}
+  \blockannot[compiled]{def:borromean-quark}{QOU.ParticleInteractions.BorromeanQuark}{quantum-observable-universe/predicted-spectra/borromean-quark.md}
   \uses{prop:skein-generation, rem:skein-generation-hadron-reading, def:neutrino-knot, prop:bn-mtc-action, def:borromean-baryon}
 Quarks are not fundamental knots. A quark is a neutrino (an unknot) trapped in a \refterm{color-tube-fibers}{color tube} of \refterm{brings-surface}{Bring's surface}. It links Borromean-style with two other unknots in the \refterm{exceptional-divisor}{exceptional divisor}.
 
-\emph{The baryon is the Borromean link $\mathcal{B}_3$ of three unknots threaded through the color tubes $(r, g, b)$ of the Bring's surface (\hyperref[def:color-tube-coordinates]{color tube coordinates}), bound by the Hopf link $\mathcal{L}_H$:}
+The \textbf{colour-tube realisation} of a \hyperref[def:borromean-baryon]{Borromean baryon} threads its three unknots through the color tubes $(r, g, b)$ of the Bring's surface (\hyperref[def:color-tube-coordinates]{color tube coordinates}), bound by the Hopf link $\mathcal{L}_H$:
 
 \[
   \mathfrak{p}
@@ -60862,24 +60869,13 @@ Quarks are not fundamental knots. A quark is a neutrino (an unknot) trapped in a
   \mathcal{B}_3(\nu_r, \nu_g, \nu_b)
    \oplus  \mathcal{L}_H,
 \]
-
-\emph{where the unknots $\nu_r$, $\nu_g$, $\nu_b$ (\hyperref[def:neutrino-knot]{neutrino}) localize in the red, green, and blue color tubes, respectively. The "up" and "down" quark flavours are the strand weights $T_3 = \pm\tfrac12$ of the unknots within the Borromean structure.}
+where the unknots $\nu_r$, $\nu_g$, $\nu_b$ (\hyperref[def:neutrino-knot]{neutrino}) lie in the red, green, and blue color tubes, respectively. A \textbf{Borromean quark} is one of these three unknots, and its flavour, up or down, is its strand weight $T_3 = \pm\tfrac12$ within the Borromean structure.
 
 \textbf{Borromean rather than Hopf.}
 
 The Borromean link $\mathcal{B}_3$ requires that no two components link, yet all three together remain inseparable. Removing any one component frees the other two. This enforces color confinement. No isolated quark (a single unknot removed from $\mathcal{B}_3$) can exist. No two-quark bound state (a diquark) is stable. Only the three-quark composite remains confined.
 
 The Hopf link $\mathcal{L}_H$, by contrast, links any two components pairwise. A Hopf chain of three unknots permits diquark states (remove one, and the other two remain linked), contradicting confinement. The two cases are told apart by link-homotopy invariants: three-component links in $S^3$ are classified up to link homotopy by their pairwise linking numbers and Milnor's triple linking number, and the Borromean rings have all pairwise numbers zero and triple number $\pm 1$ \cite{dgkmsv2013}.
-
-\textbf{Mass from linking, not from constituents.}
-
-The three individual unknots possess zero hyperbolic volume: $\mathrm{Vol}(K_{0_1}) = 0$. The neutrino mass is near zero. However, the Borromean link possesses a nonzero hyperbolic volume:
-
-\[
-  \mathrm{Vol}(S^3 \setminus \mathcal{B}_3) =  7.32772\ldots
-\]
-
-By the topological mass formula $\mathfrak{m} =\allowbreak{} \mathrm{Vol}(K) / \hbar_q^2$, the baryon mass derives entirely from the Borromean linking, not from the constituent unknots. This matches the standard QCD result: roughly $99\%$ of the \refterm{categorical-proton}{proton}'s $938$ MeV derives from gluon binding energy, while quark Higgs masses contribute only roughly $10$ MeV.
 
 \textbf{Up and down from the strand weight.}
 
@@ -60924,7 +60920,7 @@ Under the mass reading of \hyperref[rem:skein-generation-hadron-reading]{hadron 
 \]
 
 In the Borromean picture, $\mathfrak{m}(\nu) \approx 0$ since unknot mass is vacuum drag only. Thus, the $Q_k(q)\mathfrak{m}(\mathcal{L}_H)$ terms dominate the hadronic mass. These represent the Hopf link mass contributions from the Borromean structure. This is consistent with the Borromean volume entering the hadronic mass through the Skein resolution.
-\end{conjecture}
+\end{definition}
 
 \begin{table}[htbp]
   \centering
@@ -61027,18 +61023,17 @@ The \defterm{breit-wheeler-pair-production}{Breit--Wheeler process} models categ
   \gamma(\varphi) = \mathbf{1} + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1}.
 \]
 
-The \refterm{electron-knot}{electron} and \refterm{positron-knot}{positron} share one braid word and differ by their strand weights (\hyperref[def:antiparticle]{antiparticle}):
+The \refterm{positron-knot}{positron} is the mirror word of the \refterm{electron-knot}{electron} with the dual strand weights (\hyperref[def:antiparticle]{antiparticle}):
 
 \[
   e^- = (\sigma_0\sigma_1\sigma_0;\ \lambda), \qquad
-  e^+ = (\sigma_0\sigma_1\sigma_0;\ -\lambda) \qquad \text{(closure: positive Hopf link)}.
+  e^+ = (\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1};\ -\lambda),
 \]
-
-The mirror word $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ is the time-reversed electron, not the positron.
+with closures the positive and the negative Hopf link.
 
 The lepton channel of the product is its coefficient on $\sigma_0\sigma_1\sigma_0$, which is $\varphi_{01}\psi_0 +\allowbreak{} \varphi_1\psi_{01}$: it needs the vertex term $\sigma_0\sigma_1^{-1}$ of one photon and a single-crossing term of the other. A single crossing $\sigma_i$ is a term of a photon, not a photon, and two bare photons fuse to $\gamma(0)\gamma(0) = \mathbf{1}$.
 
-The product lives in $H_3(q)$, which carries no strand weights. The coefficient $\varphi_{01}\psi_0 +\allowbreak{} \varphi_1\psi_{01}$ is therefore the amplitude of the common word of $e^-$ and $e^+$; it does not separate them. Which strand carries $\lambda$ and which $-\lambda$ is weight data outside the Hecke product, and charge conservation in $\gamma\gamma \to e^-e^+$ is the weight statement $\lambda + (-\lambda) = 0$.
+The product lives in $H_3(q)$, which carries no strand weights. The coefficient $\varphi_{01}\psi_0 +\allowbreak{} \varphi_1\psi_{01}$ is the amplitude of the electron's word. The positron's word $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ is not a normal-form basis element of $H_3(q)$, and its amplitude in the product is open. Which strand carries $\lambda$ and which $-\lambda$ is weight data outside the Hecke product, and charge conservation in $\gamma\gamma \to e^-e^+$ is the weight statement $\lambda + (-\lambda) = 0$.
 
 \textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. The underlying categorical identities hold over an abstract coefficient ring. Only their archimedean realisation is specialised.
 \end{definition}
@@ -61426,47 +61421,47 @@ The argument is the one given for the \hyperref[prop:categorical-proton-unique]{
 \textbf{Stabiliser.} The claim that the two-gluon stabiliser uniquely minimises $\vert \mathrm{tr}_M\vert $ among feasible stabilisers requires solving the selection program for this partition. It is not carried out here. $\square$
 \end{proof}
 
-\begin{proposition}[{Crossing reversal agrees with time reversal on traces}]
+\begin{proposition}[{Crossing reversal is the word part of the antiparticle}]
   \label{prop:antiparticle-crossing-reversal}
   \blockannot[compiled]{prop:antiparticle-crossing-reversal}{QOU.LiftingDescent.antiparticle_crossing_reversal}{quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.md}
   \uses{def:knot-particle-generation, def:coulomb-charge, def:antiparticle, def:crossing-energy, def:electron-knot, def:positron-knot, rem:lepton-word-gauge-ledger}
-The electron is the word $e^- = \sigma_0\sigma_1\sigma_0$ (\hyperref[def:electron-knot]{electron}). Its mirror image $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ has all crossings reversed. Crossing reversal is the mirror; time reversal $T$ is braid inversion, and the two take the same value on every Markov trace and agree as words on palindromes such as the electron (\hyperref[conj:p-from-braid-mirror]{crossing reversal and orientation reversal}). The \hyperref[def:antiparticle]{antiparticle} is the dual-weight map, so the \hyperref[def:positron-knot]{positron} is the electron word with dual weights, and the mirror word is the time-reversed electron.
+The electron is the word $e^- = \sigma_0\sigma_1\sigma_0$ (\hyperref[def:electron-knot]{electron}). Its mirror image $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ has all crossings reversed. Crossing reversal is the mirror, which is parity; time reversal $T$ is word reversal, and braid inversion $\beta \mapsto \beta^{-1}$ is their composite. The mirror and braid inversion take the same value on every Markov trace and agree as words on palindromes such as the electron (\hyperref[conj:p-from-braid-mirror]{crossing reversal and orientation reversal}). The \hyperref[def:antiparticle]{antiparticle} is the mirror word with the dual weights, so the mirror word is the word of the \hyperref[def:positron-knot]{positron}.
 
 \textbf{Statement.}
 
 \begin{enumerate}
-  \item \textbf{Crossing reversal agrees with time reversal on traces.} Replacing every constituent $K_i$ with its mirror $K_i^{\sigma}$ yields the mirror hadron $\mathfrak{H}^{\sigma}$, which has the same trace values as the time-reversed hadron of a composite \refterm{hadron} $\mathfrak{H} =\allowbreak{} [K_1, \ldots, K_n]_p \oplus\allowbreak{} \mathcal{L}$. The braid word $\beta$ representing the linking has all crossing signs reversed.
+  \item \textbf{Crossing reversal agrees with braid inversion on traces.} Replacing every constituent $K_i$ with its mirror $K_i^{\sigma}$ yields the mirror hadron $\mathfrak{H}^{\sigma}$, which has the same trace values as the braid-inverted hadron of a composite \refterm{hadron} $\mathfrak{H} =\allowbreak{} [K_1, \ldots, K_n]_p \oplus\allowbreak{} \mathcal{L}$. The braid word $\beta$ representing the linking has all crossing signs reversed.
   \item \textbf{Crossing energy sign reversal.} The \hyperref[def:crossing-energy]{crossing energy} of $\mathfrak{H}$ is
 \[
   \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}) = \sum_{\text{crossings}} \epsilon_i,
   \qquad \epsilon_i \in \{q, -q^{-1}\}.
 \]
-The crossing energy of the time-reversed hadron satisfies
+The crossing energy of the mirror hadron satisfies
 \[
   \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}^{\sigma}) = -\mathfrak{E}_{\mathrm{cross}}(\mathfrak{H})
   \bigg|_{q \leftrightarrow q^{-1}}.
 \]
 Positive crossings ($+q$) become negative ($-q^{-1}$) and vice versa.
-  \item \textbf{\refterm{coulomb-charge}{Coulomb charge} reversal.} The Coulomb charge $Q = \tfrac{1}{2}(n_+ - n_-)$ is the coefficient of the symmetric weight $q + q^{-1}$ in the crossing energy. Reversing every crossing swaps $n_+$ and $n_-$, so it reverses sign: $Q(\mathfrak{H}^{\sigma}) =\allowbreak{} -Q(\mathfrak{H})$. For the proton the Borromean word is conjugate to its mirror, so $\mathfrak{p}^{\sigma}$ has the same word and the same trace as $\mathfrak{p}$; the antiproton is distinguished by its dual weights, not by $\sigma$.
-  \item \textbf{Topological mass invariance.} The mirror operation need not preserve the knot type (the trefoil is chiral), but the complement of the mirror is homeomorphic to the original complement by an orientation-reversing map, so the hyperbolic volume is preserved. The topological mass of a particle equals that of its time reversal (and, the word being unchanged, of its antiparticle): $m_{\mathrm{topological}}(\mathfrak{H}^{\sigma}) =\allowbreak{} m_{\mathrm{topological}}(\mathfrak{H})$.
+  \item \textbf{\refterm{coulomb-charge}{Coulomb charge} reversal.} The Coulomb charge $Q = \tfrac{1}{2}(n_+ - n_-)$ is the coefficient of the symmetric weight $q + q^{-1}$ in the crossing energy. Reversing every crossing swaps $n_+$ and $n_-$, so it reverses sign: $Q(\mathfrak{H}^{\sigma}) =\allowbreak{} -Q(\mathfrak{H})$. For the proton the Borromean word is conjugate to its mirror, so $\mathfrak{p}^{\sigma}$ has the class and the trace of $\mathfrak{p}$, and the antiproton is distinguished by its dual weights.
+  \item \textbf{Topological mass invariance.} The mirror operation need not preserve the knot type (the trefoil is chiral), but the complement of the mirror is homeomorphic to the original complement by an orientation-reversing map, so the hyperbolic volume is preserved. The topological mass of a particle equals that of its mirror, and so that of its antiparticle, whose closure is the mirror closure: $m_{\mathrm{topological}}(\mathfrak{H}^{\sigma}) =\allowbreak{} m_{\mathrm{topological}}(\mathfrak{H})$.
 \end{enumerate}
 
-\textbf{Scope of item 3.} The quantity $Q$ in item 3 is the Coulomb channel of \hyperref[def:coulomb-charge]{the Coulomb charge}, which is not the electric charge. For a charged lepton the mirror word is the inverse word up to cyclic rotation (for the electron, $(\sigma_0\sigma_1\sigma_0)^{-1} =\allowbreak{} \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$), so the mirror closes to the same link with its orientation reversed; this is the time-reversed lepton, not the antilepton. The antilepton keeps the lepton's word, and the sign of its electric charge comes from the \hyperref[def:antiparticle]{antiparticle} map, which dualises the whole strand weight (weak isospin, baryon number and hypercharge together). Dualising weak isospin alone would give the positron charge $0$. The electric charge itself lives on the module (\hyperref[rem:lepton-word-gauge-ledger]{what a lepton word carries}).
+\textbf{Scope of item 3.} The quantity $Q$ in item 3 is the Coulomb channel of \hyperref[def:coulomb-charge]{the Coulomb charge}, which is not the electric charge. For a charged lepton the mirror word is the inverse word up to cyclic rotation (for the electron, $(\sigma_0\sigma_1\sigma_0)^{-1} =\allowbreak{} \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$), so the mirror closes to the same link with its orientation reversed; this is the word of the antilepton. The sign of the antilepton's electric charge comes from the dual weights of the \hyperref[def:antiparticle]{antiparticle} map, which dualise the whole strand weight (weak isospin, baryon number and hypercharge together). Dualising weak isospin alone would give the positron charge $0$. The electric charge itself lives on the module (\hyperref[rem:lepton-word-gauge-ledger]{what a lepton word carries}).
 \end{proposition}
 
-\begin{proof}[{Proof of crossing reversal, time reversal and the antiparticle}]
+\begin{proof}[{Proof of crossing reversal, braid inversion and the antiparticle}]
   \label{prf:antiparticle-crossing-reversal}
   \blockannot[drafted]{prf:antiparticle-crossing-reversal}{}{quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal-proof.md}
   \uses{prop:antiparticle-crossing-reversal, def:crossing-energy, def:coulomb-charge, def:antiparticle, def:categorical-proton, prop:t-from-trace-cyclicity, conj:topological-mass-formula}
-Every quantity in the statement is read from the crossings of a braid word, and the mirror acts on crossings in a simple way: it keeps each letter in place and flips its sign. So the proof is a matter of tracking, quantity by quantity, how a sign flip on every letter moves it. Traces need one extra ingredient, the invariance of the Markov trace under word reversal, because time reversal also reverses the order of the letters. Volume needs a different one, a reflection of the ambient sphere.
+Every quantity in the statement is read from the crossings of a braid word, and the mirror acts on crossings in a simple way: it keeps each letter in place and flips its sign. So the proof is a matter of tracking, quantity by quantity, how a sign flip on every letter moves it. Traces need one extra ingredient, the invariance of the Markov trace under word reversal, because braid inversion also reverses the order of the letters. Volume needs a different one, a reflection of the ambient sphere.
 
-\emph{Item 1: the mirror and time reversal agree on traces.} Write $\beta^{\sigma}$ for the mirror word, $\sigma_i^{\varepsilon} \mapsto\allowbreak{} \sigma_i^{-\varepsilon}$ with the letters kept in order, and $\beta^{R}$ for the reversed word. Inverting a product reverses its order and inverts each factor, so $\beta^{-1} = (\beta^{\sigma})^{R}$: time reversal is the mirror followed by word reversal. By \hyperref[prop:t-from-trace-cyclicity]{word-reversal invariance}, word reversal preserves every Markov trace, hence $\mathrm{tr}_M(\beta^{-1}) =\allowbreak{} \mathrm{tr}_M(\beta^{\sigma})$. Applied to the linking word of $\mathfrak{H} =\allowbreak{} [K_1, \ldots, K_n]_p \oplus\allowbreak{} \mathcal{L}$, with each constituent replaced by its mirror, this is the assertion that $\mathfrak{H}^{\sigma}$ has the trace values of the time-reversed hadron. For the electron $\sigma_0\sigma_1\sigma_0$ the word is a palindrome, so $\beta^{R} = \beta$ and the two maps agree as words as well as on traces.
+\emph{Item 1: the mirror and braid inversion agree on traces.} Write $\beta^{\sigma}$ for the mirror word, $\sigma_i^{\varepsilon} \mapsto\allowbreak{} \sigma_i^{-\varepsilon}$ with the letters kept in order, and $\beta^{R}$ for the reversed word. Inverting a product reverses its order and inverts each factor, so $\beta^{-1} = (\beta^{\sigma})^{R}$: braid inversion is the mirror followed by word reversal, which is time reversal. By \hyperref[prop:t-from-trace-cyclicity]{word-reversal invariance}, word reversal preserves every Markov trace, hence $\mathrm{tr}_M(\beta^{-1}) =\allowbreak{} \mathrm{tr}_M(\beta^{\sigma})$. Applied to the linking word of $\mathfrak{H} =\allowbreak{} [K_1, \ldots, K_n]_p \oplus\allowbreak{} \mathcal{L}$, with each constituent replaced by its mirror, this is the assertion that $\mathfrak{H}^{\sigma}$ has the trace values of the braid-inverted hadron. For the electron $\sigma_0\sigma_1\sigma_0$ the word is a palindrome, so $\beta^{R} = \beta$ and the two maps agree as words as well as on traces.
 
 \emph{Item 2: the crossing energy.} By \hyperref[def:crossing-energy]{the crossing-energy definition}, $\mathfrak{E}_{\mathrm{cross}} =\allowbreak{} n_+\allowbreak{} q -\allowbreak{} n_-\allowbreak{} q^{-1}$, where $n_\pm$ count the positive and negative crossings. The mirror exchanges the two counts, so $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}^{\sigma}) =\allowbreak{} n_-\allowbreak{} q -\allowbreak{} n_+\allowbreak{} q^{-1}$. On the other side, substituting $q \leftrightarrow q^{-1}$ in $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{H})$ gives $n_+ q^{-1} - n_- q$, whose negative is $n_- q - n_+ q^{-1}$. The two agree. Crossing by crossing, a positive crossing's $q$ becomes the $-q^{-1}$ of a negative crossing, and conversely.
 
-\emph{Item 3: the Coulomb charge.} By \hyperref[def:coulomb-charge]{the Coulomb-charge definition}, $Q = \tfrac12(n_+ - n_-)$, half the writhe. Exchanging $n_+$ and $n_-$ negates it, so $Q(\mathfrak{H}^{\sigma}) =\allowbreak{} -Q(\mathfrak{H})$. In the splitting of the crossing energy into channels, $Q$ is the coefficient of the symmetric weight $q + q^{-1}$, which carries the crossing sign; the antisymmetric weight $q - q^{-1}$ is multiplied by the crossing count $n_+ + n_-$, which the mirror leaves unchanged. For the proton, the \hyperref[def:categorical-proton]{Borromean word} $(\sigma_0\sigma_1^{-1})^3$ has mirror $(\sigma_0^{-1}\sigma_1)^3$. Conjugating by the half twist $\Delta$ of three strands, which satisfies $\Delta\sigma_0\Delta^{-1} =\allowbreak{} \sigma_1$ and $\Delta\sigma_1\Delta^{-1} =\allowbreak{} \sigma_0$, sends the mirror to $(\sigma_1^{-1}\sigma_0)^3$, a cyclic rotation of the original word. The mirror proton is therefore conjugate to the proton, with the same closure and the same trace, and its writhe $0$ gives $Q = 0$ on both sides. The \hyperref[def:antiparticle]{antiparticle} map fixes the word and dualises the strand weights, so it is a separate operation from the mirror.
+\emph{Item 3: the Coulomb charge.} By \hyperref[def:coulomb-charge]{the Coulomb-charge definition}, $Q = \tfrac12(n_+ - n_-)$, half the writhe. Exchanging $n_+$ and $n_-$ negates it, so $Q(\mathfrak{H}^{\sigma}) =\allowbreak{} -Q(\mathfrak{H})$. In the splitting of the crossing energy into channels, $Q$ is the coefficient of the symmetric weight $q + q^{-1}$, which carries the crossing sign; the antisymmetric weight $q - q^{-1}$ is multiplied by the crossing count $n_+ + n_-$, which the mirror leaves unchanged. For the proton, the \hyperref[def:categorical-proton]{Borromean word} $(\sigma_0\sigma_1^{-1})^3$ has mirror $(\sigma_0^{-1}\sigma_1)^3$. Conjugating by the half twist $\Delta$ of three strands, which satisfies $\Delta\sigma_0\Delta^{-1} =\allowbreak{} \sigma_1$ and $\Delta\sigma_1\Delta^{-1} =\allowbreak{} \sigma_0$, sends the mirror to $(\sigma_1^{-1}\sigma_0)^3$, a cyclic rotation of the original word. The mirror proton is therefore conjugate to the proton, with the same closure and the same trace, and its writhe $0$ gives $Q = 0$ on both sides. The \hyperref[def:antiparticle]{antiparticle} map is the mirror together with the dual strand weights, not a separate operation from the mirror.
 
-\emph{Item 4: the volume.} A reflection of $S^3$ in a plane is an orientation-reversing homeomorphism carrying the closure of $\beta$ onto the closure of $\beta^{\sigma}$, so the two link complements are homeomorphic. By Mostow–Prasad rigidity a complete hyperbolic structure on a finite-volume complement is unique, hence the two hyperbolic volumes are equal; when neither complement is hyperbolic both volumes are $0$. The mirror link need not be isotopic to the original as an oriented link, since the trefoil is chiral, so what the mirror preserves is the complement up to homeomorphism and with it the volume. The topological mass is computed from the volume alone, as $\mathrm{Vol}/\hbar_q^2$ in \hyperref[conj:topological-mass-formula]{the topological mass formula}, so it takes the same value on $\mathfrak{H}$ and $\mathfrak{H}^{\sigma}$. The antiparticle keeps the word, hence the closure and the volume, so its topological mass agrees as well. $\square$
+\emph{Item 4: the volume.} A reflection of $S^3$ in a plane is an orientation-reversing homeomorphism carrying the closure of $\beta$ onto the closure of $\beta^{\sigma}$, so the two link complements are homeomorphic. By Mostow–Prasad rigidity a complete hyperbolic structure on a finite-volume complement is unique, hence the two hyperbolic volumes are equal; when neither complement is hyperbolic both volumes are $0$. The mirror link need not be isotopic to the original as an oriented link, since the trefoil is chiral, so what the mirror preserves is the complement up to homeomorphism and with it the volume. The topological mass is computed from the volume alone, as $\mathrm{Vol}/\hbar_q^2$ in \hyperref[conj:topological-mass-formula]{the topological mass formula}, so it takes the same value on $\mathfrak{H}$ and $\mathfrak{H}^{\sigma}$. The closure of the antiparticle is the mirror closure, so its topological mass agrees as well. $\square$
 \end{proof}
 
 \phantomsection\label{rem:chirality-trefoil-electron-positron}\section{Stable nucleus and torus knots}
@@ -64050,8 +64045,8 @@ This section establishes the shell-structure eigenvalue theorem, derives the qua
 \begin{proposition}[{Orbital shells from eigenvalues of the photon-electron transfer matrix}]
   \label{prop:shell-structure-eigenvalues}
   \blockannot[compiled]{prop:shell-structure-eigenvalues}{QOU.MassTheory.shell_structure_eigenvalues}{quantum-observable-universe/predicted-spectra/shell-structure-eigenvalues.md}
-  \uses{conj:borromean-quark, def:transfer-matrix-operator}
-\textbf{Conditional on \hyperref[conj:borromean-quark]{Quarks as Borromean-linked unknots in the exceptional divisor}.}
+  \uses{def:borromean-quark, def:transfer-matrix-operator}
+\textbf{Conditional on \hyperref[def:borromean-quark]{Quarks as Borromean-linked unknots in the exceptional divisor}.}
 The \textbf{eigenvalues} of the photon-electron transfer matrix $T_{\gamma e}(q)$ determine the orbital shell structure of an atom. Shell $n$ corresponds to the $n$-th power $T_{\gamma e}^n$. The shell energies satisfy a \textbf{Chebyshev recurrence} in $q$.
 
 \paragraph{The characteristic polynomial}
@@ -64212,8 +64207,8 @@ The initial conditions are $\hat{V}(0, q) = z$ (no crossings, $T^0 = \mathbb{I}$
 \begin{proof}[{Proof of Orbital shells from eigenvalues of the photon-electron transfer matrix}]
   \label{prf:shell-structure-eigenvalues}
   \blockannot[drafted]{prf:shell-structure-eigenvalues}{}{quantum-observable-universe/predicted-spectra/shell-structure-eigenvalues-proof.md}
-  \uses{prop:shell-structure-eigenvalues, def:transfer-matrix-operator, conj:borromean-quark, prop:parity-violation-skein}
-The whole shell structure comes from one $2 \times 2$ matrix. Its powers describe successive shells, and the powers of a $2 \times 2$ matrix are controlled by its characteristic polynomial. Here that polynomial is the Hecke relation itself, so its roots are the Hecke eigenvalues $q$ and $-q^{-1}$, and the three-term recurrence is the Hecke relation applied to $T^n$. Throughout we take $q > 1$, which is what separates the two eigenvalues in size. The physical reading of $\hat{V}(n,q)$ as a shell energy is conditional on the \hyperref[conj:borromean-quark]{Borromean quark conjecture}; the algebra below is not.
+  \uses{prop:shell-structure-eigenvalues, def:transfer-matrix-operator, def:borromean-quark, prop:parity-violation-skein}
+The whole shell structure comes from one $2 \times 2$ matrix. Its powers describe successive shells, and the powers of a $2 \times 2$ matrix are controlled by its characteristic polynomial. Here that polynomial is the Hecke relation itself, so its roots are the Hecke eigenvalues $q$ and $-q^{-1}$, and the three-term recurrence is the Hecke relation applied to $T^n$. Throughout we take $q > 1$, which is what separates the two eigenvalues in size. The physical reading of $\hat{V}(n,q)$ as a shell energy is conditional on the \hyperref[def:borromean-quark]{Borromean quark model}; the algebra below is not.
 
 \textbf{Eigenvalues.} The \hyperref[def:transfer-matrix-operator]{transfer matrix} $T = T_{\gamma e}$ has trace $h = q - q^{-1}$ and determinant $-1$, so its characteristic polynomial is $\lambda^2 - h\lambda - 1$. The discriminant is $h^2 + 4 = (q + q^{-1})^2$, a perfect square, which is why the roots are exact: $\lambda_+ = q$ and $\lambda_- = -q^{-1}$. For $q > 1$ these satisfy $\vert \lambda_+\allowbreak{}\vert >\allowbreak{} 1 >\allowbreak{} \vert \lambda_-\allowbreak{}\vert$, and they are distinct, so $T$ is diagonalisable.
 
@@ -65154,7 +65149,7 @@ Fr & 87 & 7 & 4.07 & 1 \\
   \label{conj:hydrogen-shell-writhe}
   \blockannot[spec]{conj:hydrogen-shell-writhe}{QOU.BringsSurface.hydrogen_shell_writhe_ruled}{quantum-observable-universe/predicted-spectra/hydrogen-shell-writhe.md}
   \uses{def:electron-knot, conj:orbital-space-normal-bundle}
-\textbf{Proposition (conditional on \hyperref[conj:borromean-quark]{Quarks as Borromean-linked unknots in the exceptional divisor}).}
+\textbf{Proposition (conditional on \hyperref[def:borromean-quark]{Quarks as Borromean-linked unknots in the exceptional divisor}).}
 Let $e^-\allowbreak{} = \sigma_0\sigma_1\sigma_0 \in B_3$ be the electron word (\hyperref[def:electron-knot]{electron knot}), whose closure is the Hopf link, Hopf-linked to a \refterm{categorical-proton}{proton} anchor. For $n \geq 1$ let the level-$n$ word be
 
 \[
@@ -66191,12 +66186,12 @@ Within the \refterm{aether} consistency window around $q_0 \approx 1.1100$, the 
 \begin{conjecture}[{The Higgs boson as $T(2,8)$: the link spanning three exceptional divisors}]
   \label{conj:higgs-t28}
   \blockannot[spec]{conj:higgs-t28}{QOU.HiggsT28.HiggsAsT28}{quantum-observable-universe/observations/higgs-t28.md}
-  \uses{def:confined-particle, prop:fermion-boson-knot-link, conj:borromean-quark}
+  \uses{def:confined-particle, prop:fermion-boson-knot-link, def:borromean-quark}
 \emph{The Higgs boson is the torus link $T(2,8)$ — the unique genus-$3$ link on the \refterm{brings-surface}{Bring's surface} whose Seifert surface spans all three exceptional divisors simultaneously.}
 
 \textbf{The three exceptional divisors.}
 
-The Bring's surface ($\chi = -6$, genus $4$) has three color tubes $(r, g, b)$ (\hyperref[def:color-tube-coordinates]{color tube coordinates}). The \refterm{brane} tower blow-up produces three exceptional divisors $D_r, D_g, D_b$, one for each color fiber. The Borromean link $\mathcal{B}_3$ (\hyperref[conj:borromean-quark]{Borromean quark}) lies at the intersection of these three divisors.
+The Bring's surface ($\chi = -6$, genus $4$) has three color tubes $(r, g, b)$ (\hyperref[def:color-tube-coordinates]{color tube coordinates}). The \refterm{brane} tower blow-up produces three exceptional divisors $D_r, D_g, D_b$, one for each color fiber. The Borromean link $\mathcal{B}_3$ (\hyperref[def:borromean-quark]{Borromean quark}) lies at the intersection of these three divisors.
 
 The torus links $T(2, 2k)$ on the Bring's surface have genus $k - 1$ and interact with the exceptional divisors by genus:
 
@@ -66573,14 +66568,14 @@ Whitehead link & $L5a1$ & $2$ & ●● & Primary $\tau^-$ ($\sigma_0^2\sigma_1^{
   \caption{Particle–antiparticle mirror pairs and chirality classification of fundamental knots and links}
   \label{tbl:building-block-knots-table4-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.183\linewidth}l>{\raggedright\arraybackslash}p{0.183\linewidth}}
+\begin{tabular}{llll>{\raggedright\arraybackslash}p{0.296\linewidth}}
 \toprule
-Particle & Knot & Time reversal (mirror) & Knot & Same type? \\
+Particle & Knot & Mirror & Knot & Same type? \\
 \midrule
 $\nu$ & $T_{1,0}$ & $\nu^{\sigma}$ & $T_{1,0}^{\sigma}$ & Yes (amphichiral) \\
-$e^-$ & $T(2,2)$ (alt. $T_{2,3}$) & $e^-_T$ & $T(2,-2)$ (alt. $T_{2,3}^{\sigma}$) & No (oriented mirror) \\
-$\mu^-$ & $T(2,4)$ (alt. $T_{2,5}$) & $\mu^-_T$ & $T(2,-4)$ (alt. $T_{2,5}^{\sigma}$) & No (oriented mirror) \\
-$\tau^-$ & $5^2_1$ (alt. $T_{2,7}$) & $\tau^-_T$ & $(5^2_1)^{\sigma}$ (alt. $T_{2,7}^{\sigma}$) & No (oriented braid mirror) \\
+$e^-$ & $T(2,2)$ (alt. $T_{2,3}$) & $e^+$ & $T(2,-2)$ (alt. $T_{2,3}^{\sigma}$) & No (oriented mirror) \\
+$\mu^-$ & $T(2,4)$ (alt. $T_{2,5}$) & $\mu^+$ & $T(2,-4)$ (alt. $T_{2,5}^{\sigma}$) & No (oriented mirror) \\
+$\tau^-$ & $5^2_1$ (alt. $T_{2,7}$) & $\tau^+$ & $(5^2_1)^{\sigma}$ (alt. $T_{2,7}^{\sigma}$) & No (oriented braid mirror) \\
 $H$ & $4_1$ & $H^{\sigma}$ & $4_1^{\sigma}$ & Yes (amphichiral) \\
 $u$ & $T_{2,3}$ & $u^{\sigma}$ & $T_{2,3}^{\sigma}$ & No (chiral) \\
 $d$ & $T_{2,3}^{\sigma}$ & $d^{\sigma}$ & $T_{2,3}$ & No (chiral) \\
@@ -68299,7 +68294,7 @@ ${}^{210}\mathrm{Bi}$ & $\sigma_0$--$\sigma_{83}$ & $271{,}454$ & $6.2 \times 10
 
 \emph{for a uniquely determined self-conjugate $\nu_{ZN} \vdash A$ with $\nu_{ZN} = \nu_{ZN}'$ and $c(\nu_{ZN}) = 0$. The LR multiplicity is one ($c^{\nu_{ZN}}_{\lambda_Z, \mu_N} = 1$), and all other LR coefficients vanish. Equivalently, $\sum_{x \in \nu_{ZN}} c(x) = 0$: the categorical mass at the double-magic level $A$ is supported strictly on the single self-conjugate Specht module $V_{\nu_{ZN}}$, with no off-diagonal Wedderburn capacity to absorb \refterm{crossing-energy}{crossing energy} beyond the Coulomb, Casimir, and pairing terms already present at $\lambda_Z$ and $\mu_N$.}
 
-\textbf{Remark (the rigidity fails for genuine LR coefficients).} With $c^{\nu}_{\lambda\mu}$ the Littlewood–Richardson coefficient, counted as LR tableaux of shape $\nu/\lambda$ and content $\mu$, the statement above cannot hold for any $Z, N \in \mathfrak{M}$. For nonempty $\lambda, \mu$ the row sum $\lambda + \mu$ (row lengths added) always occurs, $c^{\lambda+\mu}_{\lambda\mu} \geq 1$: fill row $i$ of $(\lambda+\mu)/\lambda$ with the value $i$. Rigidity therefore forces $\nu_{ZN} = \lambda_Z + \mu_N$. The first row of $\lambda + \mu$ has $\lambda_1 + \mu_1$ cells, while its first column has $\max(\lambda_1, \mu_1)$ cells when $\lambda = \lambda'$ and $\mu = \mu'$, so $\lambda + \mu$ is not self-conjugate. Self-conjugacy of $\nu_{ZN}$ follows from rigidity and the conjugation symmetry $c^{\nu'}_{\lambda'\mu'} =\allowbreak{} c^{\nu}_{\lambda\mu}$, so the two requirements are incompatible.
+\textbf{Remark (the rigidity fails for genuine LR coefficients).} With $c^{\nu}_{\lambda\mu}$ the Littlewood–Richardson coefficient, counted as LR tableaux of shape $\nu/\lambda$ and content $\mu$, the statement above cannot hold for any $Z, N \in \mathfrak{M}$. For nonempty $\lambda, \mu$ two distinct shapes always occur. The row sum $\lambda + \mu$ (row lengths added) has $c^{\lambda+\mu}_{\lambda\mu} \geq 1$: fill row $i$ of $(\lambda+\mu)/\lambda$ with the value $i$. The column sum $\lambda \cup \mu =\allowbreak{} (\lambda' +\allowbreak{} \mu')'$ (column lengths added) has $c^{\lambda\cup\mu}_{\lambda\mu} \geq\allowbreak{} 1$: fill the $k$-th cell from the top of each column of $(\lambda\cup\mu)/\lambda$ with the value $k$. The first row of $\lambda + \mu$ has $\lambda_1 + \mu_1$ cells and that of $\lambda \cup \mu$ has $\max(\lambda_1, \mu_1)$, so the two shapes differ, and no single $\nu_{ZN}$ carries the whole product. The argument uses neither self-conjugacy nor the conjugation symmetry $c^{\nu'}_{\lambda'\mu'} =\allowbreak{} c^{\nu}_{\lambda\mu}$; when $\lambda = \lambda'$ and $\mu = \mu'$ the second shape is $(\lambda + \mu)'$ \cite{fulton1997} §5.2, \cite{macdonald1995} §I.9.
 \end{conjecture}
 
 \phantomsection\label{rem:diagrammatic-double-magic-lr-fusion-context}\phantomsection\label{ex:double-magic-Ca40-diagram}\begin{table}[htbp]
@@ -68934,7 +68929,7 @@ where $i, j \in \{\mathfrak{u}, \mathfrak{d}, \mathfrak{s}\}$ denote flavor indi
 \phantomsection\label{rem:hopf-diquark-remark}\phantomsection\label{rem:hopf-diquark-physical}\phantomsection\label{ex:hopf-diquark-crossing-energy}\phantomsection\label{rem:borromean-hopf-energy-crossover}\phantomsection\label{rem:borromean-hopf-energy-crossover-factor-250}\begin{conjecture}[{Color superconductivity as Borromean-to-Hopf topological reconfiguration}]
   \label{conj:color-superconductivity-borromean}
   \blockannot[spec]{conj:color-superconductivity-borromean}{QOU.Archimedean.first_order_transition}{quantum-observable-universe/observations/color-superconductivity-borromean.md}
-  \uses{rem:borromean-hopf-energy-crossover, rem:deconfinement-golden-threshold, conj:borromean-quark}
+  \uses{rem:borromean-hopf-energy-crossover, rem:deconfinement-golden-threshold, def:borromean-quark}
 \emph{Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be the Descartes universe at \refterm{aether-parameter}{aether parameter} $q = q_0$. At baryon densities $\rho > \rho_c$, the ground state of strange quark matter undergoes a topological phase transition:}
 
 \emph{1. The Borromean linking $\mathcal{B}_3$ of each baryon is disrupted.}
@@ -69883,12 +69878,12 @@ formalised in \texttt{QOU.\allowbreak{}Observations.\allowbreak{}Crystal\allowbr
 \label{sec:breit-wheeler-pair-creation}
 \sectionannot{sec:breit-wheeler-pair-creation}
 \phantomsection\label{sec:breit-wheeler-pair-creation-intro}
-At high \refterm{photon} energies, the Breit–Wheeler process $\gamma\gamma \to e^+e^-$ tests the elementary Hecke vertex where two unknotted photonic flux modes fuse into an \refterm{electron-knot}{electron}–\refterm{positron-knot}{positron} pair: one braid word, whose closure is the Hopf link, carried twice with dual strand weights (\hyperref[def:antiparticle]{antiparticle}). This section computes the topological crossing-energy threshold of electron–positron conversion and compares the categorical cross-section prediction against direct relativistic heavy-ion and laser-collider Breit–Wheeler observations.
+At high \refterm{photon} energies, the Breit–Wheeler process $\gamma\gamma \to e^+e^-$ tests the elementary Hecke vertex where two unknotted photonic flux modes fuse into an \refterm{electron-knot}{electron}–\refterm{positron-knot}{positron} pair: a braid word and its mirror, whose closures are the positive and the negative Hopf link, with dual strand weights (\hyperref[def:antiparticle]{antiparticle}). This section computes the topological crossing-energy threshold of electron–positron conversion and compares the categorical cross-section prediction against direct relativistic heavy-ion and laser-collider Breit–Wheeler observations.
 
 \begin{remark}[{Energy cost of electron--positron conversion}]
   \label{rem:pair-creation-energy}
   \blockannot[drafted]{rem:pair-creation-energy}{}{quantum-observable-universe/observations/pair-creation-energy.md}
-  \uses{rem:trefoil-vortex-chirality-flip, rem:mass-comparison-table}
+  \uses{rem:trefoil-vortex-chirality-flip, rem:mass-comparison-table, def:antiparticle-mass-readout}
 The energy cost of converting an \refterm{electron-knot}{electron} into a \refterm{positron-knot}{positron} depends on
 what "convert" means. The QOU framework distinguishes three energy
 scales.
@@ -69916,21 +69911,21 @@ In the primary model the electron is the three-strand braid $\sigma_0\sigma_1\si
   \quad (\text{in Skein units}).
 \]
 
-The \refterm{positron-knot}{positron} is the electron word $\sigma_0\sigma_1\sigma_0$ with dual strand weights (\hyperref[def:antiparticle]{antiparticle}). Its word is the electron's, so its crossing energy is the electron's, $\mathfrak{E}_{\mathrm{cross}}(e^+\allowbreak{}) =\allowbreak{} 3q$. The mirror braid $(\sigma_0\sigma_1\sigma_0)^{-1} \in B_3$ (or $T_{2,3}^{\sigma}$ in the alternative model) is the time-reversed electron $e^-_T$, with $3$ negative crossings:
+The \refterm{positron-knot}{positron} is the mirror braid $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} \in B_3$ (or $T_{2,3}^{\sigma}$ in the alternative model) with dual strand weights (\hyperref[def:antiparticle]{antiparticle}). It has $3$ negative crossings, so at fixed $q$ its crossing energy is
 
 \[
-  \mathfrak{E}_{\mathrm{cross}}(e^-_T)
+  \mathfrak{E}_{\mathrm{cross}}(e^+)
   =  -3q^{-1}
    \approx  -3 \times 0.9009
   =  -2.703
   \quad (\text{in Skein units}).
 \]
 
-The \textbf{crossing energy gap} between the electron and its time reversal is
+The \textbf{crossing energy gap} between the electron and the positron at fixed $q$ is
 
 \[
   \Delta \mathfrak{E}_{\mathrm{cross}}
-  =  \mathfrak{E}_{\mathrm{cross}}(e^-) - \mathfrak{E}_{\mathrm{cross}}(e^-_T)
+  =  \mathfrak{E}_{\mathrm{cross}}(e^-) - \mathfrak{E}_{\mathrm{cross}}(e^+)
   =  3(q + q^{-1})
    \approx  6.033
   \quad (\text{in Skein units}).
@@ -69954,8 +69949,8 @@ This decomposes into symmetric and antisymmetric parts:
 \toprule
 Process & Energy & QOU description \\
 \midrule
-Pair production ($\gamma \to e^- e^+$) & $2m_e c^2 \approx 1.022$ MeV & New pair from photons; the electron word twice, with dual weights, created at \refterm{exceptional-divisor}{exceptional divisor} \\
-Crossing energy gap (electron to time-reversed electron) & $3(q + q^{-1}) \approx 6.03$ Skein units & Full reversal of all 3 crossings; maps to $\Delta E = 6\cosh(\ln q)$ \\
+Pair production ($\gamma \to e^- e^+$) & $2m_e c^2 \approx 1.022$ MeV & New pair from photons; the electron word and its mirror, with dual weights, created at \refterm{exceptional-divisor}{exceptional divisor} \\
+Crossing energy gap (electron to positron at fixed $q$) & $3(q + q^{-1}) \approx 6.03$ Skein units & Full reversal of all 3 crossings; maps to $\Delta E = 6\cosh(\ln q)$ \\
 Complex-$q$ barrier ($\theta = 0 \to \pi$) & Topological, not energetic & Continuous rotation in pre-observable sector; no energy cost in observable sector \\
 \bottomrule
 \end{tabular}
@@ -69966,14 +69961,13 @@ Complex-$q$ barrier ($\theta = 0 \to \pi$) & Topological, not energetic & Contin
 \begin{enumerate}
   \item \textbf{Pair production at the exceptional divisor.}  When photons
 with total energy $E \geq 2m_e$ interact at the blow-up locus, they can resolve
-into an electron--positron pair: one word, two dual weight labels.  The energy $2m_e$ is \emph{not} the
+into an electron--positron pair: a word and its mirror, with dual weight labels.  The energy $2m_e$ is \emph{not} the
 crossing energy gap — it is the mass-energy of the two particles
-created.  The two members share a word, so their crossing energies
-are equal, $\mathfrak{E}_{\mathrm{cross}}(e^-\allowbreak{}) +\allowbreak{} \mathfrak{E}_{\mathrm{cross}}(e^+\allowbreak{}) =\allowbreak{} 6q$,
-and their masses agree because every Markov trace of the word agrees.
-An electron paired with its time reversal would instead carry
+created, and that the positron's mass equals the electron's is the
+\hyperref[def:antiparticle-mass-readout]{antiparticle mass readout}, \refterm{named-choice-n32}{N32}.
+At fixed $q$ the pair carries
 \[
-  \mathfrak{E}_{\mathrm{cross}}(e^-) + \mathfrak{E}_{\mathrm{cross}}(e^-_T)
+  \mathfrak{E}_{\mathrm{cross}}(e^-) + \mathfrak{E}_{\mathrm{cross}}(e^+)
   =  3q - 3q^{-1}
   =  3(q - q^{-1})
    \approx  0.630
@@ -69990,7 +69984,7 @@ consistent with $\alpha_{\mathrm{EM}} \sim 1/137$ at low energies
 (the Skein ratio is at the constituent scale, not the running
 coupling scale).
   \item \textbf{Direct chirality reversal (forbidden in observable sector).}
-This route is time reversal, not conversion to a positron; converting $e^-$ to $e^+$ dualises the weights and is forbidden by charge and lepton-number conservation.
+Reversing the crossings alone reaches the positron's word, not the positron, which also carries the dual weights; converting $e^-$ to $e^+$ is forbidden by charge and lepton-number conservation.
 Flipping all $3$ positive crossings of the electron braid $\sigma_0\sigma_1\sigma_0 \in B_3$ (closing to the positive Hopf link $T(2,2)$ with linking number $+1$, or $T_{2,3}$ in the single-component alternative) into its negative-crossing mirror $(\sigma_0\sigma_1\sigma_0)^{-1}$ (closing to the negative Hopf link, or $T_{2,3}^{\sigma}$) would require passing through a singular unlinking transition. In the observable sector ($q$ real, $\theta = 0$), no smooth ambient isotopy accomplishes this: the positive and negative closures lie in distinct oriented isotopy classes.
   \item \textbf{Complex-$q$ rotation (pre-observable).}  In the
 \hyperref[rem:complex-aether-interpretation]{complex aether}
@@ -70010,7 +70004,7 @@ The energy to "convert" an electron to a positron is either:
 \begin{itemize}
   \item \textbf{$\infty$} (impossible within the observable sector — forbidden by
 charge and lepton number, which the weights carry; reversing the crossings
-instead reaches the time-reversed electron, which is topologically
+reaches only the positron's word, which is topologically
 separated),
   \item \textbf{$2m_e \approx 1.022$ MeV} (create a new pair at the exceptional divisor),
 or
@@ -70019,7 +70013,7 @@ rotation is free but inaccessible to measurement).
 \end{itemize}
 
 The crossing energy gap $3(q + q^{-1})$ in Skein units sets the
-\emph{algebraic} distance between the electron and its time reversal; the electron and the positron, which share a word, are at distance zero in it. Its physical
+\emph{algebraic} distance between the electron and the positron at fixed $q$. Its physical
 manifestation is not a single energy threshold but the decomposition
 into symmetric binding ($\cosh$) and antisymmetric Coulomb ($\sinh$)
 channels.
@@ -70043,7 +70037,7 @@ The topological identification of elementary particles with braided colour tubes
   \uses{rem:complex-aether-interpretation, rem:chirality-trefoil-electron-positron}
 Let $q = \vert q\vert e^{i\theta}$ be a complex \refterm{aether-parameter}{aether parameter} with $\vert q\vert  > 1$ and $\theta \in (-\pi, \pi]$ (\hyperref[rem:complex-aether-interpretation]{complex aether interpretation}).
 
-In the pre-observable sector (before the dagger positive-definiteness axiom), the phase $\theta$ controls the distinction between a word and its mirror, which is its time reversal (the \hyperref[def:antiparticle]{antiparticle} keeps the word, so $\theta$ does not separate a particle from its antiparticle):
+In the pre-observable sector (before the dagger positive-definiteness axiom), the phase $\theta$ controls the distinction between a word and its mirror, which is the word of its \hyperref[def:antiparticle]{antiparticle}, so $\theta$ separates a particle from its antiparticle up to the strand weights:
 
 \begin{enumerate}
   \item \textbf{Crossing energy phase.} For a torus knot $T_{p,k}$ with \hyperref[def:crossing-energy]{crossing energy} $\mathcal{S}_c(T_{p,k}; q)$, the complex extension is:
@@ -70059,8 +70053,8 @@ where $n_c$ is the crossing number. The mirror $T_{p,k}^{\sigma}$ carries crossi
   \item $\varphi = \pi / n_c$: The crossing energies of a word and its mirror equalize in magnitude and oppose in phase.
   \item $\varphi = \pi$: Full chirality reversal ($q \mapsto\allowbreak{} \vert q\vert e^{i(\theta + \pi)}$).
 \end{itemize}
-The discrete flip of the \refterm{electron-knot}{electron} word to its mirror, the time-reversed electron (\hyperref[rem:chirality-trefoil-electron-positron]{chirality remark}), is the endpoint $\varphi = \pi$ of this rotation.
-  \item \textbf{CPT as $\mathbb{Z}_2$ quotient.} The observable sector ($\theta = 0$) detects only the $\mathbb{Z}_2$ quotient of this $\mathrm{U}(1)$ action. The residue of continuous chirality rotation is the mirror, which is time reversal; charge conjugation C acts on strand weights and is not reached by the rotation. Parity P and time reversal T descend from pre-observable continuous operations. The CPT theorem means the total rotation $\mathcal{X}_\pi \circ P \circ T$ is a symmetry of the categorical action (\hyperref[def:categorical-action]{categorical action}).
+The discrete flip of the \refterm{electron-knot}{electron} word to its mirror, the word of the positron (\hyperref[rem:chirality-trefoil-electron-positron]{chirality remark}), is the endpoint $\varphi = \pi$ of this rotation.
+  \item \textbf{CPT as $\mathbb{Z}_2$ quotient.} The observable sector ($\theta = 0$) detects only the $\mathbb{Z}_2$ quotient of this $\mathrm{U}(1)$ action. The residue of continuous chirality rotation is the mirror, which is parity; charge conjugation C acts on strand weights and is not reached by the rotation. Parity P and time reversal T descend from pre-observable continuous operations. The CPT theorem means the total rotation $\mathcal{X}_\pi \circ P \circ T$ is a symmetry of the categorical action (\hyperref[def:categorical-action]{categorical action}).
 \end{enumerate}
 
 \textbf{Experimental discriminant.} Any pre-observable phase $\theta$ surviving in the observable sector appears as a CP-violating phase in crossing-energy ratios. For the electron and its mirror:
@@ -70073,7 +70067,7 @@ The discrete flip of the \refterm{electron-knot}{electron} word to its mirror, t
   \mathcal{O}(\theta^2).
 \]
 
-This vanishes to first order. The electron and the \refterm{positron-knot}{positron} share a word, so their crossing energies agree for every $\theta$ and their mass equality is exact; the ratio above compares the electron with its time reversal. It contributes at second order to hadronic CP violation, where multiple crossing numbers interact.
+This vanishes to first order. The word of the \refterm{positron-knot}{positron} is the mirror of the electron's, so the ratio above compares the electron with the positron; their equal masses are the \hyperref[def:antiparticle-mass-readout]{antiparticle mass readout}, \refterm{named-choice-n32}{N32}. It contributes at second order to hadronic CP violation, where multiple crossing numbers interact.
 \end{conjecture}
 
 \phantomsection\label{rem:trefoil-vortex-chirality-flip}\begin{proposition}[{Mirror pairing cancels the symmetric channel}]
@@ -70285,7 +70279,7 @@ Against the observed baryon-to-photon ratio $\eta \approx 6.1\times10^{-10}$ the
 \emph{to leading order. The difference $n_{(1^n)} - n_{(n)}$ scales with total crossing number, recovering $\delta_{\mathrm{CP}} \sim\allowbreak{} n_c \theta_{\mathrm{res}}$.}
 
 \textbf{Sketch.}
-Spectral completeness over $R_\mathbb{C}$ decomposes $F_{\mathrm{Pauli}}$. The alternating block $V_{(1^n)}$ provides phase asymmetry, carrying $(-q)^{-w}$ on a writhe-$w$ crossing (\hyperref[prop:antiparticle-crossing-reversal]{crossing reversal}, which is time reversal; the \hyperref[def:antiparticle]{antiparticle} keeps the word). The symmetric block carries $q^w$. Their ratio's imaginary part isolates the CP-violating amplitude.
+Spectral completeness over $R_\mathbb{C}$ decomposes $F_{\mathrm{Pauli}}$. The alternating block $V_{(1^n)}$ provides phase asymmetry, carrying $(-q)^{-w}$ on a writhe-$w$ crossing (\hyperref[prop:antiparticle-crossing-reversal]{crossing reversal}, the word part of the \hyperref[def:antiparticle]{antiparticle}). The symmetric block carries $q^w$. Their ratio's imaginary part isolates the CP-violating amplitude.
 
 \textbf{Falsifiability.}
 Amphicheiral knots must yield exactly $\delta_{\mathrm{CP}} = 0$. Any amphicheiral \refterm{hadron} exhibiting CP violation falsifies this characterization.
@@ -73402,7 +73396,7 @@ The preceding section defined the global surface Euler class $\mathrm{NS}(A) =\a
 
 The discussion proceeds in two tracks. The first blocks state the conditional collision-locus criterion over $\Sigma \subset \mathcal{S}$ together with its cohomological scope ($H^2(\Sigma, \cdot) = 0$ on a one-dimensional curve), evaluate the global Kummer classes $\kappa_0 \bmod n \in H^2(\mathcal{S}, \mu_n)$, contrast the Descartes surface ($\chi(\Sigma_4) = -6$) with the two-torus ($\chi(\Sigma_1) = 0$), and exhibit an explicit globally smooth Reeb Beltrami Navier--Stokes flow on $\mathrm{UT}(\Sigma_4)$. The second track defines the \refterm{observable-mtc}{observable modular tensor category} at roots of unity and proves that its braid-group representation does not factor through $S_n$.
 
-The two-vortex amalgamation (\hyperref[sec:approach-to-exceptional-divisor]{approach to exceptional divisor}) extends to three. During a triple-vortex collision, the merged fundamental group $\pi_1(U \setminus K_3)$ hosts a three-strand braid representative. The categorical instanton operates on $\mathbf{V}^{\otimes 3}$ via the $B_3$-representation $\rho_3$ of \hyperref[prop:bn-mtc-action]{prop}. SDP/LP minimisation identifies the Brunnian (pairwise-unlinked, triple-linked) Borromean braid $\mathcal{B}_3 =\allowbreak{} (\sigma_0\sigma_1^{-1})^3$ of \hyperref[conj:borromean-quark]{the Borromean quark conjecture} as the dominant physical representative. Confinement directly matches the non-vanishing triple Milnor invariant $\bar{\mu}_{123}$.
+The two-vortex amalgamation (\hyperref[sec:approach-to-exceptional-divisor]{approach to exceptional divisor}) extends to three. During a triple-vortex collision, the merged fundamental group $\pi_1(U \setminus K_3)$ hosts a three-strand braid representative. The categorical instanton operates on $\mathbf{V}^{\otimes 3}$ via the $B_3$-representation $\rho_3$ of \hyperref[prop:bn-mtc-action]{prop}. SDP/LP minimisation identifies the Brunnian (pairwise-unlinked, triple-linked) Borromean braid $\mathcal{B}_3 =\allowbreak{} (\sigma_0\sigma_1^{-1})^3$ of \hyperref[def:borromean-quark]{the Borromean quark model} as the dominant physical representative. Confinement directly matches the non-vanishing triple Milnor invariant $\bar{\mu}_{123}$.
 
 \begin{proposition}[{Conditional collision-locus criterion for the NS obstruction tower}]
   \label{prop:ns-obstruction-tower}
@@ -77119,8 +77113,8 @@ Over the Laurent ring $\mathbb{Z}[q, q^{-1}]$, where $[2]_q$ is not invertible, 
 \begin{conjecture}[{Sublimation from shell-filling representation theory}]
   \label{conj:composite-crossing-parity}
   \blockannot[spec]{conj:composite-crossing-parity}{QOU.Information.crossing_parity_eq_Z}{quantum-observable-universe/information-theory/composite-crossing-parity.md}
-  \uses{conj:borromean-quark, prop:shell-structure-eigenvalues, rem:noble-gas-characterization}
-\textbf{Conditional on \hyperref[conj:borromean-quark]{the Borromean-quark conjecture}.} Let $\mathcal{A}(Z, N)$ be a \refterm{stable-atom}{stable atom} with \refterm{electron-knot}{electron} configuration occupying shells $S_1, \ldots, S_k$. The complete decomposition
+  \uses{def:borromean-quark, prop:shell-structure-eigenvalues, rem:noble-gas-characterization}
+\textbf{Conditional on \hyperref[def:borromean-quark]{the Borromean quark model}.} Let $\mathcal{A}(Z, N)$ be a \refterm{stable-atom}{stable atom} with \refterm{electron-knot}{electron} configuration occupying shells $S_1, \ldots, S_k$. The complete decomposition
 
 \[
   V^{\otimes n} \cong \bigoplus_{\lambda \vdash n,\, \ell(\lambda) \leq 2} V_\lambda \otimes S_\lambda
@@ -78052,7 +78046,7 @@ $\sigma_0^{-1}$ & $-h_{\mathrm{A}}\cdot\mathbf{1} +\allowbreak{} \sigma_0$ & $+0
 $\sigma_1^{-1}$ & $-h_{\mathrm{A}}\cdot\mathbf{1} +\allowbreak{} \sigma_1$ & $+0.791$ & Negative crossing \\
 $\sigma_0^{-1}\sigma_1^{-1}$ & $+0.044\,\mathbf{1} -\allowbreak{} 0.209\sigma_0 -\allowbreak{} 0.209\sigma_1 +\allowbreak{} L_+\allowbreak{}$ & $+0.626$ & $L_-^{-1}$ (closure: unknot) \\
 $\sigma_1^{-1}\sigma_0^{-1}$ & $+0.044\,\mathbf{1} -\allowbreak{} 0.209\sigma_0 -\allowbreak{} 0.209\sigma_1 +\allowbreak{} L_-\allowbreak{}$ & $+0.626$ & $L_+^{-1}$ (closure: unknot) \\
-$\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ & (see $e^-_T$ in Table K.1) & $+0.451$ & Time-reversed electron (closure: mirror Hopf link); the \refterm{positron-knot}{positron} is the electron word with dual weights \\
+$\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ & (see $e^+$ in Table K.1) & $+0.451$ & The \refterm{positron-knot}{positron} word, with dual weights (closure: negative Hopf link) \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -78398,8 +78392,7 @@ $\sigma_1$ & virtual & $\sigma_1$ & — & — & $+1$ & — & — & — & $+1.000
 $L_+$ (\refterm{coxeter-step}{Coxeter step}) & unknot (closure in $B_3$) & $\sigma_0\sigma_1$ & — & — & — & $+1$ & — & — & $+1.000$ \\
 $L_-$ (\refterm{coxeter-step}{Coxeter step}) & unknot (closure in $B_3$) & $\sigma_1\sigma_0$ & — & — & — & — & $+1$ & — & $+1.000$ \\
 $e^-$ & Hopf link (closure in $B_3$) & $\sigma_0\sigma_1\sigma_0$ & — & — & — & — & — & $+1$ & $+1.000$ \\
-$e^+$ & Hopf link (closure in $B_3$) & $\sigma_0\sigma_1\sigma_0$ (dual weights) & — & — & — & — & — & $+1$ & $+1.000$ \\
-$e^-_T$ (time-reversed $e^-$) & mirror Hopf link & $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ & $-0.218$ & $+0.044$ & $+0.044$ & $-0.209$ & $-0.209$ & $+1$ & $+0.451$ \\
+$e^+$ & negative Hopf link (closure in $B_3$) & $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ (dual weights) & $-0.218$ & $+0.044$ & $+0.044$ & $-0.209$ & $-0.209$ & $+1$ & $+0.451$ \\
 $\mathfrak{u}$ & unknot $(+)$ & $\sigma_0$ & — & $+1$ & — & — & — & — & $+1.000$ \\
 $\mathfrak{d}$ & unknot $(-)$ & $\sigma_0^{-1}$ & $-0.209$ & $+1$ & — & — & — & — & $+0.791$ \\
 \bottomrule
@@ -79096,9 +79089,9 @@ $T_{3,5}$ knot & $T_{3,5}$ & $10_{124}$ & $10$ & (10-term polynomial; see body t
   \label{tbl:tm-notation-table3-data}
 This table assigns each lepton its primary knot or link closure (with the
 single-component trefoil alternative noted for $e^{\mp}$) and lists the
-mirror closure, which is its time reversal. The antiparticle keeps the
-closure and dualises the strand weights (\hyperref[def:antiparticle]{antiparticle}), so
-it is not a separate column. A quark is an unknot strand
+mirror closure, which is the closure of its antiparticle: the
+antiparticle is the mirror word with the dual strand weights
+(\hyperref[def:antiparticle]{antiparticle}), and the weights do not change the closure. A quark is an unknot strand
 of the Borromean braid $\mathcal{B}_3$
 (\hyperref[def:up-quark]{up quark}); its rows record the $(2,n)$ torus-knot
 generation label of its lepton partner
@@ -79108,10 +79101,10 @@ the quark's own knot type.
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.225\linewidth}>{\raggedright\arraybackslash}p{0.225\linewidth}>{\raggedright\arraybackslash}p{0.225\linewidth}l}
 \toprule
-Particle & Knot / link & Time reversal (mirror) & Knot / link \\
+Particle & Knot / link & Antiparticle (mirror) & Knot / link \\
 \midrule
 \refterm{neutrino-knot}{Neutrino} $\nu$ & $T_{1,0}$ & $\nu^{\sigma}$ & $T_{1,0}^{\sigma} = T_{1,0}$ \\
-\refterm{electron-knot}{Electron} $e^-$ & $T(2,2)$ ($\sigma_0\sigma_1\sigma_0 \in B_3$; alt. $T_{2,3}$) & $e^-_T$ & $T(2,2)^{\sigma}$ (alt. $T_{2,3}^{\sigma}$) \\
+\refterm{electron-knot}{Electron} $e^-$ & $T(2,2)$ ($\sigma_0\sigma_1\sigma_0 \in B_3$; alt. $T_{2,3}$) & $e^+$ & $T(2,2)^{\sigma}$ (alt. $T_{2,3}^{\sigma}$) \\
 Up quark $\mathfrak{u}$ (partner) & $T_{2,3}$ & $\mathfrak{u}^{\sigma}$ & $T_{2,3}^{\sigma}$ \\
 \refterm{down-quark}{Down quark} $\mathfrak{d}$ (partner) & $T_{2,3}^{\sigma}$ & $\mathfrak{d}^{\sigma}$ & $T_{2,3}$ \\
 Charm quark $\mathfrak{c}$ (partner) & $T_{2,5}$ & $\mathfrak{c}^{\sigma}$ & $T_{2,5}^{\sigma}$ \\
@@ -79124,7 +79117,7 @@ $T_{3,4}$ (Hopf\allowbreak{}${}^2$ binding) & $T_{3,4}$ & (self-conjugate in $H^
 
 Here the parameters $(p,q)$ are the standard torus-link indices, and the
 superscript $\sigma$ denotes the mirror, crossing reversal, which is
-time reversal: the time-reversed particle carries the knot $T_{p,q}^{\sigma}$,
+parity: the antiparticle carries the knot $T_{p,q}^{\sigma}$,
 and a knot satisfying $T_{p,q}^{\sigma} = T_{p,q}$ (such as the
 neutrino's $T_{1,0}$) is self-conjugate. The grading $H^{0,1}$ is
 where this self-conjugacy is registered.
@@ -88758,6 +88751,8 @@ Label & Title & Chapter & Lean \\
 \hyperref[def:q-resolvent]{def} & $q$-Resolvent (categorical) & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QAnalysis/QOU.QResolvent}{\texttt{QOU.\allowbreak{}QResolvent}} \\
 \hyperref[def:q-yang-mills-levi]{def} & $q$-Weighted curvature--Levi functional & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.VolumeForm/QOU.QYangMillsLevi}{\texttt{QOU.\allowbreak{}QYang\allowbreak{}Mills\allowbreak{}Levi}} \\
 \hyperref[def:weak-symmetric-normalization]{def} & Symmetric-channel polynomial $\mathcal{N}_{\rm sym}(q)$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.WeakSymmetricNormalization/QOU.BraidsAndKnots.weak_symmetric_normalization}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}weak\_\allowbreak{}symmetric\_\allowbreak{}normalization}} \\
+\hyperref[def:six-term-mass-expression]{def} & Six-term mass expression $\mathfrak{m}_6(\varrho)$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.six_term_mass_formula_complete}{\texttt{Braid\allowbreak{}Knot\allowbreak{}Octonion.\allowbreak{}six\_\allowbreak{}term\_\allowbreak{}mass\_\allowbreak{}formula\_\allowbreak{}complete}} \\
+\hyperref[def:borromean-quark]{def} & Quarks as Borromean-linked unknots in the exceptional divisor & Ch 15 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.neutron_qvalue_symbolic/QOU.ParticleInteractions.BorromeanQuark}{\texttt{QOU.\allowbreak{}Particle\allowbreak{}Interactions.\allowbreak{}Borromean\allowbreak{}Quark}} \\
 \hyperref[def:z-habiro-ring]{def} & $z$-Habiro ring $\widehat{\mathbb{Z}[q^{\pm 1}][z]}_z$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.ZHabiroRing/QOU.HabiroRing.ZHabiroElement}{\texttt{QOU.\allowbreak{}Habiro\allowbreak{}Ring.\allowbreak{}ZHabiro\allowbreak{}Element}} \\
 \hyperref[def:adelic-base-ring]{def} & Adelic base ring $\mathbb{A}$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.AdelicSubstrate/QOU.AlgebraicSubstrate.AdelicBaseRing}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Adelic\allowbreak{}Base\allowbreak{}Ring}} \\
 \hyperref[def:aeon]{def} & Aeon & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.JetHorizon/QOU.Aeon}{\texttt{QOU.\allowbreak{}Aeon}} \\
@@ -88996,7 +88991,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[def:unstable-atom]{def} & Unstable atom (failure of normal-form positivity) & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.UnstableAtom/QOU.BraidKnot.UnstableAtom}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Unstable\allowbreak{}Atom}} \\
 \hyperref[def:up-quark]{def} & Up quark & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.ParticleKnots/QOU.Archimedean.UpQuark}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Up\allowbreak{}Quark}} \\
 \hyperref[def:alpha-particle]{def} & Alpha particle & Ch 8 & \texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}alpha\allowbreak{}Particle} \\
-\hyperref[def:antiparticle]{def} & Antiparticle & Ch 8 & \texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}antiparticle} \\
+\hyperref[def:antiparticle]{def} & Antiparticle & Ch 8 & \texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}antiparticle\allowbreak{}CP} \\
 \hyperref[def:deuteron]{def} & Deuteron & Ch 8 & \texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}deuteron} \\
 \hyperref[def:gluon]{def} & Gluon & Ch 8 & \texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}Is\allowbreak{}Gluon} \\
 \hyperref[def:graviton]{def} & Graviton (conjectural) & Ch 8 & \texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}Is\allowbreak{}Graviton} \\
@@ -89988,7 +89983,6 @@ Label & Title & Chapter & Lean \\
 \hyperref[conj:quantum-computational-universality]{conj} & Quantum computational universality via descent to roots of unity & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.QuantumComputationalUniversality}{\texttt{QOU.\allowbreak{}Information\allowbreak{}Theory.\allowbreak{}Quantum\allowbreak{}Computational\allowbreak{}Universality}} \\
 \hyperref[conj:quantum-dilogarithm-stratified]{conj} & Quantum dilogarithm stratifies by partition GB-depth & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.QuantumDilogarithmStratified/QOU.WedderburnMass.phi_q_frobenius_truncation}{\texttt{QOU.\allowbreak{}Wedderburn\allowbreak{}Mass.\allowbreak{}phi\_\allowbreak{}q\_\allowbreak{}frobenius\_\allowbreak{}truncation}} \\
 \hyperref[conj:orbital-fourier-decomposition]{conj} & Quantum numbers from Fourier decomposition of normal-bundle sections & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.orbital_fourier_decomposition}{\texttt{QOU.\allowbreak{}Core.\allowbreak{}orbital\_\allowbreak{}fourier\_\allowbreak{}decomposition}} \\
-\hyperref[conj:borromean-quark]{conj} & Quarks as Borromean-linked unknots in the exceptional divisor & Ch 15 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.neutron_qvalue_symbolic/QOU.ParticleInteractions.BorromeanQuark}{\texttt{QOU.\allowbreak{}Particle\allowbreak{}Interactions.\allowbreak{}Borromean\allowbreak{}Quark}} \\
 \hyperref[conj:borel-zagier-qou-volumes]{conj} & Rational linear independence of QOU hyperbolic volumes (Borel--Zagier) & Ch 15 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.BorelZagierQouVolumes}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Borel\allowbreak{}Zagier\allowbreak{}Qou\allowbreak{}Volumes}} \\
 \hyperref[conj:regularity-breakdown]{conj} & Regularity breakdown at $q = 1$ and a discretely self-similar blow-up scenario & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/FluidDynamics.RegularityBreakdown/QOU.FluidDynamics.RegularityBreakdown}{\texttt{QOU.\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}Regularity\allowbreak{}Breakdown}} \\
 \hyperref[conj:reidemeister-mass-invariance]{conj} & Reidemeister invariance of mass and binding energy & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.ReidemeisterMassInvariance/identity_preserved_by_shell_transition}{\texttt{identity\_\allowbreak{}preserved\_\allowbreak{}by\_\allowbreak{}shell\_\allowbreak{}transition}} \\
@@ -89999,7 +89993,6 @@ Label & Title & Chapter & Lean \\
 \hyperref[conj:q-integer-mass-formula]{conj} & Seven-term atomic mass formula with $q$-integer coefficients & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.QIntegerMassFormula}{\texttt{QOU.\allowbreak{}Confinement.\allowbreak{}QInteger\allowbreak{}Mass\allowbreak{}Formula}} \\
 \hyperref[conj:shared-denominator-cusp-holonomy]{conj} & Shared-denominator cusp holonomy: roots of $(x; q)_n$ enforce Thurston completeness & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.SharedDenominatorCuspHolonomy/QPochhammer.shared_denominator_cusp_holonomy}{\texttt{QPochhammer.\allowbreak{}shared\_\allowbreak{}denominator\_\allowbreak{}cusp\_\allowbreak{}holonomy}} \\
 \hyperref[conj:shell-closure-nf-term-count]{conj} & Shell closure from NF term count & Ch 17 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.ShellClosureNfTermCount/QOU.Molecular.ShellClosureNFTermCount}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}Shell\allowbreak{}Closure\allowbreak{}NFTerm\allowbreak{}Count}} \\
-\hyperref[conj:six-term-mass-formula-complete]{conj} & Six-term mass formula: derivation + computation index & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.six_term_mass_formula_complete}{\texttt{Braid\allowbreak{}Knot\allowbreak{}Octonion.\allowbreak{}six\_\allowbreak{}term\_\allowbreak{}mass\_\allowbreak{}formula\_\allowbreak{}complete}} \\
 \hyperref[conj:magic-numbers-from-q]{conj} & Some functional of the Wedderburn-weighted Hoefsmit character data at $q_0$ carries nuclear shell structure & Ch 16 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.MagicNumbersFromQ/QOU.AtomicMass.magic_numbers_from_q}{\texttt{QOU.\allowbreak{}Atomic\allowbreak{}Mass.\allowbreak{}magic\_\allowbreak{}numbers\_\allowbreak{}from\_\allowbreak{}q}} \\
 \hyperref[conj:gs-spectral-decomposition-existence]{conj} & Spectral decomposition of the mass into descended trace and residue sum & Ch 12 & \texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}GBResidue\allowbreak{}Spectral\allowbreak{}Sum.\allowbreak{}spectral\_\allowbreak{}decomposition} \\
 \hyperref[conj:spectral-normal-form]{conj} & Spectral gap closure and singularity formation as $q \to 1$ read from normal-form exponents & Surreal and Non-Archimedean Aether Lift and Continuum Boundary & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.SpectralNormalForm}{\texttt{QOU.\allowbreak{}Observations.\allowbreak{}Spectral\allowbreak{}Normal\allowbreak{}Form}} \\
@@ -91698,6 +91691,12 @@ J{\"u}rg Fr{\"o}hlich and Fabrizio Gabbiani.
 Jason Fulman.
 \newblock {Stein's method and Plancherel measure of the symmetric group}.
 \newblock 2003.
+
+\bibitem{fulton1997}
+William Fulton.
+\newblock {\em {Young Tableaux: With Applications to Representation Theory and
+  Geometry}}.
+\newblock Cambridge University Press, 1997.
 
 \bibitem{fulton-harris1991}
 William Fulton and Joe Harris.
@@ -93624,7 +93623,7 @@ Andreas Čap and A.~Rod Gover.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (318 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (320 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:adelic-base-ring]{Adelic base ring $\mathbb{A}$}\dotfill\ref{def:adelic-base-ring}, p.\,\pageref{def:adelic-base-ring}\,\folioleanhref{QOU.AlgebraicSubstrate.AdelicBaseRing}{$\forall$}\par
@@ -93637,7 +93636,7 @@ Every definition in the text, alphabetically (318 entries). Each term links to i
 \hangindent=1em\hyperref[def:alpha-particle]{Alpha particle}\dotfill\ref{def:alpha-particle}, p.\,\pageref{def:alpha-particle}\,\folioleanhref{QOU.StandardModel.Particles.alphaParticle}{$\forall$}\par
 \hangindent=1em\hyperref[def:annular-particle-label]{Annular particle label (closure in the solid torus)}\dotfill\ref{def:annular-particle-label}, p.\,\pageref{def:annular-particle-label}\,\folioleanhref{QOU.MassTheory.InvariantsBeyondMassTrace.AnnularParticleLabel}{$\forall$}\par
 \hangindent=1em\hyperref[def:antineutrino-knot]{Antineutrino as mirror unknot $T_{1,0}^{\sigma}$}\dotfill\ref{def:antineutrino-knot}, p.\,\pageref{def:antineutrino-knot}\,\folioleanhref{QOU.Archimedean.Antineutrino}{$\forall$}\par
-\hangindent=1em\hyperref[def:antiparticle]{Antiparticle}\dotfill\ref{def:antiparticle}, p.\,\pageref{def:antiparticle}\,\folioleanhref{QOU.StandardModel.Particles.antiparticle}{$\forall$}\par
+\hangindent=1em\hyperref[def:antiparticle]{Antiparticle}\dotfill\ref{def:antiparticle}, p.\,\pageref{def:antiparticle}\,\folioleanhref{QOU.StandardModel.Particles.antiparticleCP}{$\forall$}\par
 \hangindent=1em\hyperref[def:antiparticle-mass-readout]{Antiparticle mass readout (read at $q^{-1}$)}\dotfill\ref{def:antiparticle-mass-readout}, p.\,\pageref{def:antiparticle-mass-readout}\,\folioleanhref{QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout}{$\forall$}\par
 \hangindent=1em\hyperref[def:arc-space]{Arc space $\mathcal{L}(X)$ of the brane tower}\dotfill\ref{def:arc-space}, p.\,\pageref{def:arc-space}\,\folioleanhref{QOU.LiftingDescent.ArcSpace}{$\forall$}\par
 \hangindent=1em\hyperref[def:mass-identity-C]{Archimedean realisation: nonabelian multiplicative integration}\dotfill\ref{def:mass-identity-C}, p.\,\pageref{def:mass-identity-C}\,\folioleanhref{QOU.Torsion.MassIdentityC}{$\forall$}\par
@@ -93876,6 +93875,7 @@ Every definition in the text, alphabetically (318 entries). Each term links to i
 \hangindent=1em\hyperref[def:quantum-volume]{Quantum volume}\dotfill\ref{def:quantum-volume}, p.\,\pageref{def:quantum-volume}\,\folioleanhref{QOU.Information.quantumVolume}{$\forall$}\par
 \hangindent=1em\hyperref[def:quark]{Quark}\dotfill\ref{def:quark}, p.\,\pageref{def:quark}\,\folioleanhref{QOU.StandardModel.Particles.Quark}{$\forall$}\par
 \hangindent=1em\hyperref[def:quark-antiquark-production]{Quark--antiquark production from pair creation}\dotfill\ref{def:quark-antiquark-production}, p.\,\pageref{def:quark-antiquark-production}\,\folioleanhref{QOU.MassTheory.QuarkAntiquarkProduction}{$\forall$}\par
+\hangindent=1em\hyperref[def:borromean-quark]{Quarks as Borromean-linked unknots in the exceptional divisor}\dotfill\ref{def:borromean-quark}, p.\,\pageref{def:borromean-quark}\,\folioleanhref{QOU.ParticleInteractions.BorromeanQuark}{$\forall$}\par
 \hangindent=1em\hyperref[def:quaternionic-spectral-resolvents]{Quaternionic spectral resolvents}\dotfill\ref{def:quaternionic-spectral-resolvents}, p.\,\pageref{def:quaternionic-spectral-resolvents}\,\folioleanhref{QOU.StandardModel.QuaternionicSpectralResolvents}{$\forall$}\par
 \hangindent=1em\hyperref[def:gs-quotient-ideals-I8-I9]{Quotient ideals $I_8$ (adjacency correlation) and $I_9$ (closed-shell chain collapse)}\dotfill\ref{def:gs-quotient-ideals-I8-I9}, p.\,\pageref{def:gs-quotient-ideals-I8-I9}\,\folioleanhref{QOU.OptimalNF.GSQuotientIdealsI8I9}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-yang-mills-levi]{$q$-Weighted curvature--Levi functional}\dotfill\ref{def:q-yang-mills-levi}, p.\,\pageref{def:q-yang-mills-levi}\,\folioleanhref{QOU.QYangMillsLevi}{$\forall$}\par
@@ -93890,6 +93890,7 @@ Every definition in the text, alphabetically (318 entries). Each term links to i
 \hangindent=1em\hyperref[def:sector-labelled-mass]{Sector mass (u/d-refined labelled trace)}\dotfill\ref{def:sector-labelled-mass}, p.\,\pageref{def:sector-labelled-mass}\,\folioleanhref{QOU.QBeta.FlavourC1LabelledTrace.refinedLabelledMass}{$\forall$}\par
 \hangindent=1em\hyperref[def:nucleon-elements-gamma-gamma-base]{Selection: the nucleon elements of the β-decay functional are the two-photon base $V^3$}\dotfill\ref{def:nucleon-elements-gamma-gamma-base}, p.\,\pageref{def:nucleon-elements-gamma-gamma-base}\,\folioleanhref{QOU.Nuclear.BetaDecayConjectureAudit.nucleonElementsAreGammaGammaBase_of_def}{$\forall$}\par
 \hangindent=1em\hyperref[def:sign-sequence-of-braid]{Sign-sequence functor $B_n \to \mathbf{No}$ via Hecke eigenspaces}\dotfill\ref{def:sign-sequence-of-braid}, p.\,\pageref{def:sign-sequence-of-braid}\,\folioleanhref{QOU.AppendixSurreals.signSequenceOfBraid}{$\forall$}\par
+\hangindent=1em\hyperref[def:six-term-mass-expression]{Six-term mass expression}\dotfill\ref{def:six-term-mass-expression}, p.\,\pageref{def:six-term-mass-expression}\,\folioleanhref{BraidKnotOctonion.six_term_mass_formula_complete}{$\forall$}\par
 \hangindent=1em\hyperref[def:skein-binding-lagrangian]{Skein binding Lagrangian for multi-nucleon links}\dotfill\ref{def:skein-binding-lagrangian}, p.\,\pageref{def:skein-binding-lagrangian}\,\folioleanhref{QOU.Braiding.SkeinBindingLagrangian}{$\forall$}\par
 \hangindent=1em\hyperref[def:skein-resolution-obstruction]{Skein resolution obstruction $\kappa_c^{\mathrm{comp}}(L, q)$}\dotfill\ref{def:skein-resolution-obstruction}, p.\,\pageref{def:skein-resolution-obstruction}\,\folioleanhref{QOU.BraidsAndKnots.SkeinResolutionObstruction}{$\forall$}\par
 \hangindent=1em\hyperref[def:blowup-yekutieli]{Smoothness through the brane tower and obstruction level}\dotfill\ref{def:blowup-yekutieli}, p.\,\pageref{def:blowup-yekutieli}\,\folioleanhref{QOU.FluidDynamics.BlowupYekutieli}{$\forall$}\par
