@@ -22,13 +22,12 @@ pair parameter `alphaSix`, `alphaSix_add_betaSix` and the pinned-`α₆` Coulomb
 `h7_h8_pinned_alphaSix_not_coulomb` (over a domain), the cross-cluster skein identities, and
 §3, the split-bundle hypercharge traces, the `3/8` mixing ratio, the GMN slope and the anomaly
 cancellation, written without fractions in integer units (`2T₃`, `3Y`, `6Q`; owner ruling
-2026-12-07) (per-theorem strangler, `skills/local/qou-lean-rules.md` §7e; milestone `qou-tnz0`).
-The earlier field form of §3 is in the Recycle Bin (`fsh-guts/retired-lean/nuclear/`).
+2026-12-07), and §4, the `Z`-channel residuals on the cleared exchange
+`exchC = 4(g² + g'²)·exch` (per-theorem strangler, `skills/local/qou-lean-rules.md` §7e;
+milestone `qou-tnz0`). The earlier field forms of §3 and §4 are in the Recycle Bin
+(`fsh-guts/retired-lean/nuclear/`).
 
-This file keeps:
-
-1. §4, the `Z`-channel residuals of the field-typed `CoulombNeedsZRemoval.exch`;
-2. the archimedean Yukawa decoupling bound.
+This file keeps the archimedean Yukawa decoupling bound and the `ℝ` residuals it uses.
 
 Archimedean step: T2 sixty_five_div_twenty_four_le_exp_one
 -/
@@ -44,62 +43,19 @@ open QOU.QBeta.PairTermSectorSymmetry (pairTerm not_coulomb_of_pinned_alpha)
 open QOU.QBeta.CoulombNeedsZRemoval (exch CoulombShape coulombShape_iff_Z_removed)
 open QOU.MassTheory.QuarkChargeReduction (qu qd charges_of_c)
 
-section ZChannelRemovalAlgebraic
+section YukawaZDecouplingArchimedean
 
-variable {K : Type*} [Field K]
-
-/-- In the unbroken `λ = 1` limit (`r → 0`), `CoulombNeedsZRemoval.exch` reduces to the Weyl-even
-exchange `g² T T' + g'² / 4` and equates `pp = nn` (`(g² + g'²)/4`), exhibiting zero Coulomb
-asymmetry between proton pairs and neutron pairs. -/
-theorem exch_at_one_pp_eq_nn (g2 gp2 T T' : K) (hs : g2 + gp2 ≠ 0) (h2 : (2 : K) ≠ 0) :
-    exch g2 gp2 1 T T' = g2 * T * T' + gp2 * (1 / 2) * (1 / 2) ∧
-    exch g2 gp2 1 (1 / 2) (1 / 2) = exch g2 gp2 1 (-1 / 2) (-1 / 2) := by
-  unfold exch QOU.QBeta.CoulombNeedsZRemoval.q
-  constructor <;> (field_simp; ring)
-
-/-- **Exact Closed-Form `Z`-Contamination Residuals on `(pp, pn, np, nn)`:**
-For any surviving `Z`-fraction `lam`, the deviations of `exch g2 gp2 lam` from pure `e² Q Q'`
-Coulomb (`(e², 0, 0, 0)`) are exact linear multiples of `lam`. -/
-theorem exch_residuals_exact (g2 gp2 lam : K) (hs : g2 + gp2 ≠ 0) (h2 : (2 : K) ≠ 0) :
+/-- The `ℝ` residuals of `CoulombNeedsZRemoval.exch` (the cleared form over a commutative ring
+is `QOU.Core`'s `exch_residuals_exact`, on `exchC = 4(g² + g'²)·exch`). -/
+theorem exch_residuals_exact_real (g2 gp2 lam : ℝ) (hs : g2 + gp2 ≠ 0) :
     let e2 := g2 * gp2 / (g2 + gp2)
     exch g2 gp2 lam (-1 / 2) (-1 / 2) = lam * (g2 + gp2) / 4 ∧
     exch g2 gp2 lam (1 / 2) (-1 / 2) = -lam * (g2 - gp2) / 4 ∧
     exch g2 gp2 lam (-1 / 2) (1 / 2) = -lam * (g2 - gp2) / 4 ∧
     exch g2 gp2 lam (1 / 2) (1 / 2) - e2 = lam * (g2 - gp2) ^ 2 / (4 * (g2 + gp2)) := by
   dsimp only
-  have h4 : (4 : K) ≠ 0 := by rw [show (4 : K) = 2 * 2 by norm_num]; exact mul_ne_zero h2 h2
   unfold exch QOU.QBeta.CoulombNeedsZRemoval.q
   refine ⟨?_, ?_, ?_, ?_⟩ <;> (field_simp; ring)
-
-/-- **Neutral Exchange at Unrenormalized `SU(5)` Mixing `g'² = (3/5) g²` (`sin²θ_W⁰ = 3/8`):**
-At `g'² = (3/5) g²`, `(pp, pn, np, nn) = ((3/8) g² + (1/40) λ g², -(1/10) λ g², -(1/10) λ g², (2/5) λ g²)`,
-collapsing at `λ = 0` to pure `e² = (3/8) g²` Coulomb (`1 : 0 : 0`). -/
-theorem exch_at_weinberg_three_eighths [CharZero K] (g2 lam : K) (hg : g2 ≠ 0) :
-    let gp2 := (3 / 5 : K) * g2
-    exch g2 gp2 lam (1 / 2) (1 / 2) = (3 / 8) * g2 + (1 / 40) * lam * g2 ∧
-    exch g2 gp2 lam (1 / 2) (-1 / 2) = -(1 / 10) * lam * g2 ∧
-    exch g2 gp2 lam (-1 / 2) (-1 / 2) = (2 / 5) * lam * g2 ∧
-    CoulombShape (exch g2 gp2 0) 0 ((3 / 8) * g2) := by
-  dsimp only
-  have hs : g2 + (3 / 5 : K) * g2 ≠ 0 := by
-    have : g2 + (3 / 5 : K) * g2 = (8 / 5 : K) * g2 := by ring
-    rw [this]
-    exact mul_ne_zero (by norm_num) hg
-  unfold CoulombShape exch QOU.QBeta.CoulombNeedsZRemoval.q
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> (field_simp; ring)
-
-end ZChannelRemovalAlgebraic
-
-section YukawaZDecouplingArchimedean
-
-/-- Archimedean `ℝ` specialisation of `exch_residuals_exact` (prescribed `§7c` `_real` bridge). -/
-theorem exch_residuals_exact_real (g2 gp2 lam : ℝ) (hs : g2 + gp2 ≠ 0) :
-    let e2 := g2 * gp2 / (g2 + gp2)
-    exch g2 gp2 lam (-1 / 2) (-1 / 2) = lam * (g2 + gp2) / 4 ∧
-    exch g2 gp2 lam (1 / 2) (-1 / 2) = -lam * (g2 - gp2) / 4 ∧
-    exch g2 gp2 lam (-1 / 2) (1 / 2) = -lam * (g2 - gp2) / 4 ∧
-    exch g2 gp2 lam (1 / 2) (1 / 2) - e2 = lam * (g2 - gp2) ^ 2 / (4 * (g2 + gp2)) :=
-  exch_residuals_exact (K := ℝ) g2 gp2 lam hs (by norm_num)
 
 /-- Massive-`Z` Yukawa suppression factor `λ(x) = exp(-x)` at dimensionless Compton separation
 `x = M_Z r / (ℏ c)`. -/
@@ -183,7 +139,7 @@ theorem nuclear_z_channel_coulomb_isolation_280_digits {g2 gp2 x : ℝ}
   set e2 : ℝ := g2 * gp2 / (g2 + gp2)
   have he2 : 0 < e2 := div_pos (mul_pos hg hgp) hs_pos
   obtain ⟨hlam_pos, hlam_lt, -⟩ := yukawaZ_lt_ten_neg_282 hx
-  obtain ⟨hnn, hpn, -, hpp⟩ := exch_residuals_exact g2 gp2 (yukawaZ x) hs h2
+  obtain ⟨hnn, hpn, -, hpp⟩ := exch_residuals_exact_real g2 gp2 (yukawaZ x) hs
   have hpnsub := QOU.QBeta.CoulombNeedsZRemoval.pn_sub_nn g2 gp2 (yukawaZ x) hs h2
   have he2_ge : g2 / 8 ≤ e2 := by
     unfold e2

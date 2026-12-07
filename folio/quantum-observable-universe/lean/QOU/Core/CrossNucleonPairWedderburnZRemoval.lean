@@ -934,6 +934,54 @@ end SplitBundleHyperchargeSlope
 
 section ZChannelRemovalAlgebraic
 
+/-! ### `Z`-channel residuals without fractions
+
+Owner ruling 2026-12-07: no fractions. With `S = g² + g'²`, weak isospin in half-units
+`t = 2T = ±1` and charge `2q = t + 1`, the cleared exchange is `exchC = 4S·exch`
+(`CoulombNeedsZRemoval.exch`, `e² = g²g'²/S`, `s² = g'²/S`):
+`exchC g² g'² λ t t' = g²g'²(t + 1)(t' + 1) + λ(g²t − g'²)(g²t' − g'²)`,
+since `2S(T − s²q) = St − g'²(t + 1) = g²t − g'²`. No division is left. -/
+
+variable {K : Type*} [CommRing K]
+
+/-- The neutral exchange cleared of denominators: `4(g² + g'²)` times
+`CoulombNeedsZRemoval.exch`, in half-unit isospin `t = 2T`. -/
+def exchC (g2 gp2 lam t t' : K) : K :=
+  g2 * gp2 * (t + 1) * (t' + 1) + lam * (g2 * t - gp2) * (g2 * t' - gp2)
+
+/-- In the unbroken `λ = 1` limit, `exchC = S·(g² t t' + g'²)` (that is,
+`exch = g² T T' + g'²/4`), and `pp = nn = S²`: no Coulomb asymmetry between proton pairs and
+neutron pairs. -/
+theorem exch_at_one_pp_eq_nn (g2 gp2 t t' : K) :
+    exchC g2 gp2 1 t t' = (g2 + gp2) * (g2 * t * t' + gp2) ∧
+    exchC g2 gp2 1 1 1 = exchC g2 gp2 1 (-1) (-1) := by
+  unfold exchC
+  constructor <;> ring
+
+/-- **Exact `Z`-contamination residuals on `(pp, pn, np, nn)`, cleared:** for any surviving
+`Z`-fraction `λ`, the deviations of `exchC` from pure Coulomb `(4g²g'², 0, 0, 0)` are
+`λ(g² − g'²)²`, `−λS(g² − g'²)` twice, and `λS²` (that is, `exch` deviates by
+`λ(g² − g'²)²/(4S)`, `−λ(g² − g'²)/4` and `λS/4`). -/
+theorem exch_residuals_exact (g2 gp2 lam : K) :
+    exchC g2 gp2 lam (-1) (-1) = lam * (g2 + gp2) ^ 2 ∧
+    exchC g2 gp2 lam 1 (-1) = -(lam * (g2 + gp2) * (g2 - gp2)) ∧
+    exchC g2 gp2 lam (-1) 1 = -(lam * (g2 + gp2) * (g2 - gp2)) ∧
+    exchC g2 gp2 lam 1 1 - 4 * (g2 * gp2) = lam * (g2 - gp2) ^ 2 := by
+  unfold exchC
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
+
+/-- **Neutral exchange at unrenormalized `SU(5)` mixing (`sin²θ_W⁰ = 3/8`), cleared:**
+`5g'² = 3g²` is `g² = 5g`, `g'² = 3g` (`S = 8g`). Then `exchC(pp) = 4g²(15 + λ)`,
+`exchC(pn) = −16λg²`, `exchC(nn) = 64λg²`, and at `λ = 0` the exchange is pure Coulomb
+`15g²(t + 1)(t' + 1)` (that is, `e² = (3/8)g²` on the proton pair). -/
+theorem exch_at_weinberg_three_eighths (g lam t t' : K) :
+    exchC (5 * g) (3 * g) lam 1 1 = 4 * g ^ 2 * (15 + lam) ∧
+    exchC (5 * g) (3 * g) lam 1 (-1) = -(16 * lam * g ^ 2) ∧
+    exchC (5 * g) (3 * g) lam (-1) (-1) = 64 * lam * g ^ 2 ∧
+    exchC (5 * g) (3 * g) 0 t t' = 15 * g ^ 2 * (t + 1) * (t' + 1) := by
+  unfold exchC
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
+
 end ZChannelRemovalAlgebraic
 
 section YukawaZDecouplingArchimedean
