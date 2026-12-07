@@ -253,6 +253,23 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "Full review 2026-11-21. The proof does not establish that each mass-formula coefficient is a shadow price. (1) It starts from prop:operator-selection-lp as stated (NF-basis-indexed), which the statement's own scope note says is NOT the program meant, and whose net-constraint dual is identically 0; the switch to a partition-indexed program is never carried out. (2) The Gram block form G_lambda = (w_lambda/d_lambda) I with w_lambda = dim_q(lambda)^2/[k]_q! uses the quantum Plancherel weight, not the Markov-trace weights y_lambda of G_ij = tr_M(b_i b_j); under convention D the ell >= 3 Markov weights vanish while these do not (the y_lambda vs Plancherel conflation flagged in AGENTS.md notation rules). (3) The dual program is written down, not derived from the primal; strong duality is invoked on 'non-empty and bounded' without showing boundedness. (4) The factorisation u*_lambda = C_lambda S_lambda(Z,N,A), with S_lambda volume-, isospin- (T(T+1)/A^p, p unspecified) or charge-type by the sign of the content sum, is asserted with no argument; 'unique because blocks are orthogonal' does not imply any such factorisation. This reproduces semi-empirical mass-formula term shapes by assertion, which is an imported empirical structure, not a derivation (anti-fit rule). (5) B(Z,N) = sum C_lambda S_lambda m_e and 'each term of the six-term formula is one shadow price' are asserted. (6) The first corollary moves from sum d_lambda y_lambda = 1 to a budget [k]_q! without argument; the branching corollary is stated without proof. Nothing is fitted numerically and no CODATA/AME number is used as a step, but the structural claim is unsupported. Recommend demoting the statement to conjecture."
+      },
+      {
+        "field_hash": {
+          "md": "36bcf6808787",
+          "ts": "df5d70f708d1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:18:21.000Z",
+        "reviewed_sha": "ff691be2b9bb7cc0e0f46fccbe1e722b4e46bdb1",
+        "evidence": "Re-read; the 2026-11-21 objection still applies in full and cannot be repaired in the proof. The block's opening paragraph already says the factorisation u*_lambda = C_lambda S_lambda(Z,N,A), the content-sign classification of S_lambda, the independence of the scaling functions and the coefficient = shadow-price identification are asserted, not derived. In addition the Gram block weight w_lambda/d_lambda is the quantum Plancherel weight rather than the Markov weight y_lambda (which vanishes for ell(lambda) >= 3 at z = q^3/(q^2+1)), the dual is written rather than derived, and the two corollaries are unproved. Closing these needs new mathematics; the statement should be demoted to a conjecture (owner card)."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1156,7 +1173,7 @@
           "in_degree": 0,
           "cone_size": 17,
           "depth": 10,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
