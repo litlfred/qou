@@ -51,6 +51,13 @@ theorem two_pin_elimination_div {K : Type*} [Field K] {a F X c rp rmu : K}
     (hp : rp = a * X * F - c) (hmu : rmu = X) (h : a * F ≠ 0) : rmu = (rp + c) / (a * F) := by
   rw [eq_div_iff h, mul_comm]; exact two_pin_elimination hp hmu
 
+/-- **The additive target.** If the proton pin carries an extra term `w`,
+`rp = a·X·F − c + w`, and the muon relation is `rmu = X`, then `w = rp + c − a·F·rmu`: the term
+needed to make both relations hold is fixed by the two ratios and `F`, with no volume. -/
+theorem two_pin_offset_target {R : Type*} [CommRing R] {a F X c w rp rmu : R}
+    (hp : rp = a * X * F - c + w) (hmu : rmu = X) : w = rp + c - a * F * rmu := by
+  subst hmu; rw [hp]; ring
+
 /-- The Jackson integer `[n]_p = 1 + p + ⋯ + p^{n−1}`. -/
 def jacksonInt {K : Type*} [Semiring K] (p : K) (n : ℕ) : K := ∑ k ∈ range n, p ^ k
 

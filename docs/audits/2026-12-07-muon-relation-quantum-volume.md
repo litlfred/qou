@@ -187,6 +187,19 @@ not yet settled at q = 1.001 (0.00043, 0.00062).
 big, wrong sign) or an extrapolation back to Vol. A derivation needs a new term of relative size
 2.4 × 10⁻⁷ in the volume-free identity, with a structural reason for its order.
 
+### A missing braid term (owner card 21:10Z; preregistered: `PREREGISTRATION-braid-term.md`; output `probe-braid-term.out.txt`)
+
+In additive form the pin needs an extra +4.4776 × 10⁻⁴ m_e on the model side
+(`two_pin_offset_target`: w = m_p/m_e + 12 − 2·F_Bor·m_μ/m_e at the common q, no volume). That
+is the order of the connected Borromean charge traces (q² − 1)⁴ already in the corpus
+(`NucleonWeightSpaceQTrace.lean`). Results at q_μ: |t_p| = 1.764 × 10⁻⁴ (0.39 of the target),
+t_n = 7.26 × 10⁻⁵ (0.16), Δt = |t_p| + t_n = 2.490 × 10⁻⁴ (0.56). No hit; both predictions
+(W1 no hit, W2 right sign) hold. These terms are the first candidates with the right sign and
+order, but none has the right size, and all use the adjacent insertion, which the code's
+all-pairs default sets to zero. Reaching the target with a weight κ on the non-adjacent pair
+Q₁₃ would need |1 − κ| = 2.54, which matches no quantum integer at q_μ ([2] = 2.02, [3] = 3.04).
+Computed after seeing the target, so not a test.
+
 ## Evaluator note
 
 A first confirmatory run used `mpmath.nsum`; it returned wrong values for these slowly
