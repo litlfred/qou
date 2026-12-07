@@ -180,3 +180,28 @@ stays open. The one structural lead left from the literature is the level densit
 seniority), which needs a corpus pairing interaction G that the corpus does not define (scope-(a) negative of 2026-12-04 stands).
 
 Scope (a). Nothing wired, no Lean class, no measured value in any proof.
+
+## Addendum 8: corpus BCS on the Nilsson levels with G from PairClosure27 (preregistration 9) — level right, shape not
+`PREREGISTRATION_BCS.md` committed and pushed first (50f436cfb); probe `bcs_probe.py`, witness `bcs.witness.json`. Owner card
+2026-12-07 01:22Z ("Do all of these"). Conditional on `PairClosure27` (G = dim_q(27)·ε/A = 13.2/A MeV) and
+`RadialSpinOrbitReductionHypothesis` (level order), both without instances. Literature: Bohr–Mottelson–Pines 1958, Belyaev 1959,
+Nilsson–Prior 1961 (G ≈ 17/A to 23/A MeV with a one-shell window), Ring–Schuck ch. 6, Bertsch et al. 2009 (Δ3 at odd N ≈ BCS gap
+of the even neighbours). r = Δ3(AME) / Δ_BCS, Δ_BCS the mean gap of the two even neighbours at the same A.
+
+| window | spread of 12 bin medians of r | median r | collapse | N rows, A = 17–30 … 221–400 | Z rows |
+|---|---|---|---|---|---|
+| T1 (shells N_F − 1 … N_F + 1) | 98.7 % | **1.24** | **0 %** | 0.58, 0.77, 1.12, 1.15, 1.06, 0.65 | 0.99, 1.14, 1.49, 1.68, 1.62, 1.18 |
+| T2 (Fermi shell only) | 115 % | 2.67 | 31 % | 1.21 … 2.97 … 2.16 | 1.74 … 4.02 … 2.62 |
+
+P46 (T1 spread < 25 %) failed; P47 (median r in [0.67, 1.5]) held; P48 (collapse < 20 %) held; P49 (T2 worse than T1) held.
+
+- **The level comes out right with nothing fitted.** BCS over the corpus Nilsson levels with the 27-channel strength G = dim_q(27)·ε/A
+  gives gaps within 24 % of the measured odd-even differences in the median and never collapses in the three-shell window, although
+  G is below the literature range. This is a second, independent support for the *level* of the PairClosure27 reading (the first was the
+  seniority match 29.4 against 26–33). It is not a derivation: both classes stay without instances.
+- **The shape is not explained.** The N rows keep the same peak at A ≈ 57–220 and fall at both ends (0.58 → 1.15 → 0.65); the Z rows
+  sit about 1.4 times above the N rows in every bin (the corpus spectrum is the same for both species; the proton-neutron difference is
+  not in the model), which drives the 99 % spread. The one-shell window is worse, as expected.
+- Root find: the two BCS equations have no closed form and are solved with `mp.findroot` at the central precision. This crosses the
+  nonexact-compute ratchet and needs an owner decision (card in the thread).
+Scope (a). Nothing wired, no measured value in any proof.
