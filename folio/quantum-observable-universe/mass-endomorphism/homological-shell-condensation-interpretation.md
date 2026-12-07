@@ -20,8 +20,8 @@ Conditional on
 the full-twist $\Delta_n^2$ acts as the identity on $\Phi_n$ at
 $n \in \mathfrak{M}$. The categorical neutrality forces the
 Wedderburn support of $\Phi_n$ onto self-conjugate partitions. Pairing
-this with Yekutieli rigidity \cite{yekutieli2010}, the :refterm[descent]{#descent}
-involution $\hat\tau$ inherits the corresponding self-conjugacy on
+this with Yekutieli rigidity \cite{yekutieli2010}, the :refterm[descent projection]{#descent-involution}
+$\hat\tau$ inherits the corresponding self-conjugacy on
 $A_n$, and the BB stratification becomes self-dual: the strata above
 the $E_2$ collapse line cancel pairwise. The conjectured
 $E_\infty^{p, >0}(n) = 0$ forms the algebraic-geometry crystallisation

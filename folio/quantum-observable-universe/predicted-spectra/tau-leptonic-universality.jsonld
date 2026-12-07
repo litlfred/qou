@@ -27,7 +27,7 @@
     "T35",
     "factorized-model"
   ],
-  "leanRef": "qou:QOU.MassTheory.tau_leptonic_universality",
+  "leanRef": "qou:QOU.Archimedean.tau_leptonic_universality",
   "text": "tau-leptonic-universality.md",
   "provenance": "authored"
 }

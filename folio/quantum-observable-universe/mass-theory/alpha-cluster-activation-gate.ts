@@ -30,6 +30,7 @@ export default proposition({
   },
   cites: ["milnor1954", "ame2020"],
   uses: [],
+  proofs: ["prf:alpha-cluster-activation-gate"],
   tags: [
     "binding",
     "alpha-cluster",

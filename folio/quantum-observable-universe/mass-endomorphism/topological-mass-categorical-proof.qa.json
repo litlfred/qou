@@ -365,6 +365,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4e7e990f278d",
+          "ts": "2cc48f7087c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T16:11:04.000Z",
+        "reviewed_sha": "c0fe20c5774bbae3c7a18feec1a1be8eccea7e8f",
+        "notes": "Terminology only: tau_n = l_n o d_{n+1} is called the descent projection, matching def:descent-involution (idempotent); the argument is unchanged."
       }
     ],
     "da-empirical-fragility": [
@@ -1189,7 +1204,7 @@
           "in_degree": 0,
           "cone_size": 43,
           "depth": 20,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 39,
           "edge_span_mean": 15,
           "worst_target": ""
@@ -1695,6 +1710,23 @@
         "severity": "major",
         "evidence": "'the descent involution gives an **orthogonal Frobenius-norm split** m(rho) = ||tr(tau_n(alpha))|| + ||tr(alpha - tau_n(alpha))||' -- asserted as following from the eigenspace lemma.",
         "notes": "REPORT ONLY, not fixed (math). THE CITED LEMMA SAYS THE OPPOSITE. lem:topological-mass-cat-eigenspace states m(rho)^2 = ||tr(tau_n(alpha))||^2 + ||tr(alpha - tau_n(alpha))||^2 and appends an explicit italic warning against exactly this reading: '(Orthogonal components add **in quadrature**, not linearly. The descended and transient traces are orthogonal, so the masses combine by the Pythagorean law, not additively.)' Its proof block repeats the point: 'Orthogonal vectors add in **quadrature**, not linearly (additivity would require alignment, not orthogonality)'. So this assembly proof derives a LINEAR sum from a lemma whose whole point is that the sum is quadratic, and the conclusion it hands on -- m(rho) = m(rho_0) + sum_i tr_trans(rho, p_i) -- inherits the error. Proposed: restate as m(rho)^2 = m(rho_0)^2 + ||sum_i tr_trans(rho,p_i)||^2, and propagate to prop:topological-decomposition-mass, which carries the same linear form. This looks like a corrected lemma whose three consumers were never updated: the same defect is in topological-mass-conjecture.md and in the last line of topological-mass-cat-transient-proof.md."
+      },
+      {
+        "field_hash": {
+          "md": "9705fd2bd7a8",
+          "ts": "2cc48f7087c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:25:01.000Z",
+        "reviewed_sha": "45ea8638f8476d01fb1352b9408b9d8017cea323",
+        "evidence": "The 'orthogonal Frobenius-norm split' equality is gone; the proof now derives only the triangle-inequality bound and states why orthogonality would not upgrade it to the equality of conj:topological-mass."
       }
     ],
     "trap-nonspeakable": [

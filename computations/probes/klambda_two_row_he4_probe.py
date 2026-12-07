@@ -10,6 +10,7 @@ Run:  QOU_H3A_MPF=1 python3 computations/probes/klambda_two_row_he4_probe.py
 from __future__ import annotations
 
 import json
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import os
 import sys
 from pathlib import Path
@@ -68,7 +69,7 @@ def main() -> int:
     for r, v in res.items():
         print(f"  {r:>11}: {v}")
     print("P passes:", passP)
-    (HERE / "klambda-two-row-he4.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    _awj(HERE / "klambda-two-row-he4.witness.json", q0_stamped(out, "proton"), indent=1)
     return 0
 
 

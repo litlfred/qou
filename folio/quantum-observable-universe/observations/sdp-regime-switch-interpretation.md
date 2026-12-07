@@ -15,5 +15,5 @@ See [Table](#tbl:sdp-regime-switch-table-data).
 - As $q$ is held fixed at $q_0$ (the :refterm[aether parameter]{#aether-parameter} from SnapPy $\mathrm{Vol}(4_1)$ and CODATA \cite{codata2022} $m_\mu/m_e$), the $(Z, N)$ scan functions as a categorical probe of the Standard Model's discrete nuclear-structure hierarchy.
 
 **Related**:
-- Complementary to the LP-dual shadow prices ([Frobenius shadow-price mass coefficients](#prop:mass-coefficient-shadow-price)), which give only scalar per-partition variables.
+- Complementary to the LP-dual shadow prices ([Frobenius shadow-price mass coefficients](#conj:mass-coefficient-shadow-price)), which give only scalar per-partition variables.
 - The $q$-dependence of the couplings $c_{\lambda\lambda'}(q)$ (varying $q$ at fixed $Z, N$) detects :refterm[Aether]{#aether} regime switches — cosmological transitions, Big-Bang to heat-death across the $q$-time coordinate ([$q$-heat equation](#def:q-heat-equation)).

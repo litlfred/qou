@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-macdonald-hook-telescope"
+  ],
   "cites": [
     "references/macdonald1995",
     "references/stanley1999",

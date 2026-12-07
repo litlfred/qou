@@ -1,7 +1,7 @@
 {
   "$schema": "block-qa/v1",
-  "label": "prop:vertex-is-exceptional-divisor",
-  "kind": "proposition",
+  "label": "conj:vertex-is-exceptional-divisor",
+  "kind": "conjecture",
   "paths": {
     "ts": "folio/quantum-observable-universe/mass-theory/vertex-is-exceptional-divisor.ts",
     "md": "folio/quantum-observable-universe/mass-theory/vertex-is-exceptional-divisor.md",
@@ -1838,6 +1838,42 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "33b2947c9c66",
+          "ts": "acad90e8667d",
+          "lean": "3eba86869809"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:59:22.000Z",
+        "reviewed_sha": "b007a3d464547b4fda3fdb08a55960bb9a48c1f4",
+        "evidence": "Reclassified to conjecture (owner card): the undefined notions (support on S_p, quantum-number-changing interaction) and the assumed identification of O(G_q) with the structure sheaf of S_p are named in the Evidence paragraph; no proof is claimed."
+      },
+      {
+        "field_hash": {
+          "md": "33b2947c9c66",
+          "ts": "5777ef5acf39",
+          "lean": "3eba86869809"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:28.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. Reclassified to conjecture (owner card): the undefined notions (support on S_p, quantum-number-changing interaction) and the assumed identification of O(G_q) with the structure sheaf of S_p are named in the Evidence paragraph; no proof is claimed."
       }
     ],
     "bib-cite-resolves": [

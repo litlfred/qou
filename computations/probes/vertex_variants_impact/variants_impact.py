@@ -7,6 +7,7 @@ Variants: factor f multiplies the scored free-neutron Q; dm = Q (f-1); m_p fixed
 Usage: variants_impact.py   (cwd repo root, PYTHONPATH=tools/qou-substrate/python:computations). Exact mpmath."""
 import json, statistics as st, mpmath as mp
 from qou_substrate.constants import q_at
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 from qou_substrate.precision import set_compute_dps
 import sys; sys.path.insert(0,"computations/substrate")
 from codata_constants import M_P_MEV_VALIDATION as MP, M_N_MEV_VALIDATION as MN
@@ -61,5 +62,5 @@ def main():
               f"{c['m_symbolic_MeV'][0]:.5f}/{c['m_symbolic_MeV'][1]:.5f} | {c['m_ruled_MeV'][0]:.5f}/{c['m_ruled_MeV'][1]:.5f} | "
               f"{c['beta_m_symbolic_MeV'][0]:.2f}/{c['beta_m_symbolic_MeV'][1]:.2f} | {c['beta_m_ruled_MeV'][0]:.2f}/{c['beta_m_ruled_MeV'][1]:.2f}")
     print("binding B_pred: byte-identical in every variant (B does not read m_n).")
-    json.dump(out, open("computations/probes/vertex_variants_impact/variants_impact.json", "w"), indent=1)
+    _awj("computations/probes/vertex_variants_impact/variants_impact.json", out, indent=1)
 main()

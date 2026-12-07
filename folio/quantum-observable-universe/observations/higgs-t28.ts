@@ -12,7 +12,7 @@ export default conjecture({
     "def:confined-particle",
     "prop:fermion-boson-knot-link",
     "rem:fermion-boson-knot-link-reading",
-    "conj:borromean-quark",
+    "def:borromean-quark",
   ],
   tags: [
     "tier:E",

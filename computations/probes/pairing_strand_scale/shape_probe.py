@@ -4,6 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.pa
 sys.path[:0] = [COMPD, os.path.join(COMPD, "substrate")]
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 set_compute_dps(30)
 import tetrahedral_3d_simplicial_binding as TB
 from q_parameter import q_at
@@ -21,15 +22,20 @@ for (Z, N), b in Bm.items():
         if cond:
             for bb in bins:
                 if bb[0] <= Z+N <= bb[1]: pa[bb].append(Z+N)
-res = {"rows": []}
-cN = [float(S1[f"{lo}-{hi}"]["N"][0]) for lo, hi in bins]
-qb = q_at(85); bulk = float((qb**2 + 1 + qb**-2) ** 2 * (qb**4 + 1 + qb**-4))  # dim_q(27) = [3]^2[6]/[2] closed form (PairClosure27.dimq27_eq) at the pinned q
+res = {"rows": []}; raw = []
+def _dec(x, k):  # exact k-decimal string for the witness (replaces float round; raw-float64 ratchet)
+    x = mp.mpf(x.numerator) / x.denominator if hasattr(x, "denominator") else mp.mpf(x)
+    n = int(mp.nint(x * 10**k)); s = "-" if n < 0 else ""; n = abs(n)
+    return f"{s}{n // 10**k}.{n % 10**k:0{k}d}" if k else f"{s}{n}"
+cN = [mp.mpf(str(S1[f"{lo}-{hi}"]["N"][0])) for lo, hi in bins]
+qb = q_at(85); bulk = (qb**2 + 1 + qb**-2) ** 2 * (qb**4 + 1 + qb**-4)  # dim_q(27) = [3]^2[6]/[2] closed form (PairClosure27.dimq27_eq) at the pinned q
 for (lo, hi), c in zip(bins, cN):
     v = sorted(pa[(lo, hi)]); A = v[len(v)//2]
     cx = ev.complex_for_a(A)
-    ft = len(cx["tet_caps"])/(2*A); fe = len(cx["edge_caps"])/(6*A)
-    res["rows"].append({"bin": f"{lo}-{hi}", "A": A, "c_measured_N": c, "f_tet": round(ft, 4), "f_edge": round(fe, 4),
-                        "F1": round(bulk*ft, 2), "F2": round(bulk*fe, 2)})
-def rms(key): return round(math.sqrt(sum(((r[key]-r["c_measured_N"])/r["c_measured_N"])**2 for r in res["rows"])/6), 3)
-res["rms_rel"] = {"constant_29.43": round(math.sqrt(sum(((bulk-r["c_measured_N"])/r["c_measured_N"])**2 for r in res["rows"])/6), 3), "F1": rms("F1"), "F2": rms("F2")}
-print(json.dumps(res, indent=1)); json.dump(res, open(os.path.join(HERE, "shape.witness.json"), "w"), indent=1)
+    ft = mp.mpf(len(cx["tet_caps"]))/(2*A); fe = mp.mpf(len(cx["edge_caps"]))/(6*A)
+    raw.append({"c": c, "F1": bulk*ft, "F2": bulk*fe})
+    res["rows"].append({"bin": f"{lo}-{hi}", "A": A, "c_measured_N": _dec(c, 2), "f_tet": _dec(ft, 4), "f_edge": _dec(fe, 4),
+                        "F1": _dec(bulk*ft, 2), "F2": _dec(bulk*fe, 2)})
+def rms(key): return _dec(mp.sqrt(mp.fsum(((r[key]-r["c"])/r["c"])**2 for r in raw)/6), 3)
+res["rms_rel"] = {"constant_29.43": _dec(mp.sqrt(mp.fsum(((bulk-r["c"])/r["c"])**2 for r in raw)/6), 3), "F1": rms("F1"), "F2": rms("F2")}
+print(json.dumps(res, indent=1, default=_mpfj)); _awj(os.path.join(HERE, "shape.witness.json"), q0_stamped(res, "proton"), indent=1)

@@ -1,24 +1,33 @@
-**Proof.**
+**Proof.** The question is whether $\mathrm{tr}_M|_{J^\ell}$ factors
+through the quotient map $\pi : J^\ell \twoheadrightarrow J^\ell/J^{\ell+1}$.
+That is a statement about the kernel $J^{\ell+1}$ of $\pi$, and the second
+half of the proposition turns it into a statement about $J^{\ell+1}$ itself,
+using that it is an ideal.
 
-A linear functional on $J^\ell / J^{\ell+1}$ whose composite with the
-projection is $\mathrm{tr}_M|_{J^\ell}$ exists if and only if
-$\mathrm{tr}_M$ vanishes on $J^{\ell+1}$; it then factors uniquely
-through $J^\ell / J^{\ell+1}$ by the universal property of the
-quotient, and it is a trace because $\mathrm{tr}_M$ is
-([Existence and non-degeneracy of the Markov trace (Jones, 1987)](#thm:jones-markov-trace))
-and the GS filtration $J^\bullet$ is by two-sided ideals
-\cite{geckpfeiffer2000, mathas1999}.
+*Existence and uniqueness.* If some linear $f$ on $J^\ell/J^{\ell+1}$
+satisfies $f \circ \pi = \mathrm{tr}_M|_{J^\ell}$, then $\mathrm{tr}_M$ is
+$f(0) = 0$ on $\ker \pi = J^{\ell+1}$. Conversely, if $\mathrm{tr}_M$
+vanishes on $J^{\ell+1}$, the universal property of the quotient gives a
+unique linear $f$ with $f \circ \pi = \mathrm{tr}_M|_{J^\ell}$; uniqueness
+holds because $\pi$ is surjective. This $f$ is a trace: for
+$x \in J^\ell$ and $y \in H_n(q)$, both $xy$ and $yx$ lie in $J^\ell$
+because the filtration is by two-sided ideals
+\cite{geckpfeiffer2000, mathas1999}, and
+$f(\pi(xy)) - f(\pi(yx)) = \mathrm{tr}_M(xy) - \mathrm{tr}_M(yx) = 0$
+since $\mathrm{tr}_M$ is a trace
+([Jones–Markov trace](#thm:jones-markov-trace)).
 
-Suppose the trace form is non-degenerate and $\mathrm{tr}_M(J^{\ell+1}) = 0$.
-For $x \in J^{\ell+1}$ and any $y \in H_n(q)$ one has $xy \in J^{\ell+1}$,
-since $J^{\ell+1}$ is a two-sided ideal, so $\mathrm{tr}_M(xy) = 0$ for all
-$y$, and non-degeneracy gives $x = 0$. Hence $J^{\ell+1} = 0$; the converse
-is immediate. $\square$
+*The non-degenerate case.* If $J^{\ell+1} = 0$ the condition holds
+trivially. Suppose instead the trace form is non-degenerate and
+$\mathrm{tr}_M(J^{\ell+1}) = 0$. Take $x \in J^{\ell+1}$. For every
+$y \in H_n(q)$ the product $xy$ is again in the two-sided ideal
+$J^{\ell+1}$, so $\mathrm{tr}_M(xy) = 0$. Thus $x$ pairs to zero with the
+whole algebra, and non-degeneracy forces $x = 0$. Hence $J^{\ell+1} = 0$.
+$\square$
 
-The construction is purely algebraic — it makes no reference to
-analytic continuation, complex evaluation, or roots of unity. The
-companion block
-[Cyclotomic residues of $\Phi_q \cdot \mathrm{tr}_{M, \ell}$ — algebraic definition](#prop:residue-at-root) supplies the
-algebraic definition of the residues required to assemble the
-GB-residue spectral sum
-([Length-filtration spectral sequence of the Hochschild complex of $H_n(R, q)$](#prop:gb-spectral-sequence)).
+The argument uses only linear algebra and the ideal property, with no
+analytic continuation or evaluation at a root of unity. The companion
+block
+[Cyclotomic residues of $\Phi_q \cdot \mathrm{tr}_{M, \ell}$](#prop:residue-at-root)
+uses it to define the residues entering the
+[length-filtration spectral sequence](#prop:gb-spectral-sequence).

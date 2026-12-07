@@ -21,7 +21,7 @@ exactly the observed `{2, 8, 20, 28, 50, 82, 126}`) is carried by the
 content-bearing class with **no instance**.
 
 This is a **dependent** conjecture: it is conditional on
-`conj:borromean-quark` (the Borromean-baryon model that supplies the
+`def:borromean-quark` (the Borromean-baryon model that supplies the
 crossing count `3`).  The dependency is threaded through the type by the
 `[BorromeanQuark]` instance binder (AGENTS.md §3b-cond / §3b-tax).
 
@@ -63,7 +63,7 @@ theorem hoClosure_uncorrected_mismatch :
 /-- The seven observed nuclear stability pairs (magic numbers). -/
 def stabilityPairs : List ℕ := [2, 8, 20, 28, 50, 82, 126]
 
-/-- **Borromean-baryon model** (`conj:borromean-quark`), the upstream
+/-- **Borromean-baryon model** (`def:borromean-quark`), the upstream
     conjecture this block is conditional on.  Its field records the
     crossing count of the Borromean link `B₃` that sets the spin–orbit
     threshold — genuine content, not a bare `True`. -/
@@ -93,7 +93,7 @@ class ShellTransitionKnot [BorromeanQuark] where
   closures_match :
     (List.range 7).map correctedClosure = stabilityPairs
 
--- No instance: both `conj:borromean-quark` (upstream) and
+-- No instance: both `def:borromean-quark` (upstream) and
 -- `conj:shell-transition-knot` are OPEN (AGENTS.md §3b-tax).  A
 -- `mockCorrectedClosure` that hardcodes `{2,8,20,28,50,82,126}` and
 -- discharges `closures_match` by `decide` is FITTING the answer into a

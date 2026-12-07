@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:gluing-certification-mechanical-reach",
-  title: "Proof that exact gluing certificates hold at every root and need no degree or tetrahedron bound",
+  title: "Proof that the edge equations of the listed triangulations hold at every root of the shape-field polynomial",
   uses: [
     "thm:gluing-certification-mechanical-reach",
     "thm:gluing-equations-do-not-detect-hyperbolicity",

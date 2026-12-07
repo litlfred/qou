@@ -1,4 +1,4 @@
-*Each coefficient of the QOU mass formula
+*Conjecture. Each coefficient of the QOU mass formula
 is the shadow price (LP dual variable) of the corresponding
 partition's Frobenius positivity constraint in a
 partition-indexed operator-selection program.*
@@ -33,3 +33,5 @@ program**. Its $1/[k]_q!$ term is $\min_\lambda (w_\lambda/d_\lambda)$, so it
 subtracts a constant that zeroes exactly the two one-dimensional blocks
 $(k)$ and $(1^k)$ at every level; it is not the dual variable of any
 normalisation constraint, and it is not $y_0^\ast$, which is $0$.
+
+**Evidence.** In the Wedderburn basis the Frobenius Gram matrix is block diagonal, $G = \bigoplus_\lambda (w_\lambda/d_\lambda)\, I_{d_\lambda^2}$ with $w_\lambda = \dim_q(\lambda)^2/[k]_q!$, so a Frobenius positivity constraint posed per block reads $\langle \Phi, \pi_\lambda\rangle_F = (w_\lambda/d_\lambda)\,\mathrm{tr}(\Phi_\lambda) \geq 0$, one constraint per partition. Its dual is $\max\, n_{\mathrm{target}}\, u_0$ subject to $u_0 + (w_\lambda/d_\lambda)\,u_\lambda \leq w_\lambda/d_\lambda$ and $u_\lambda \geq 0$, and at $H_3$ the solve gives the duals $(1, 1, 0)$ quoted above. What is not derived is the factorisation $u^\ast_\lambda = C_\lambda\, S_\lambda(Z, N, A)$ into a $q$-integer constant and a scaling function classified by the sign of the content sum, the linear independence of the scaling functions (orthogonality of the blocks does not give it), and the identification of each mass-formula coefficient with one $u^\ast_\lambda$.

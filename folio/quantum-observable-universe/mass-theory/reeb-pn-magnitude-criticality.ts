@@ -8,8 +8,9 @@ export default proposition({
     ref: "qou:QOU.MassTheory.ReebPnMagnitude.ss_det_zero_at_criticality",
   },
   uses: [
-    "prop:wigner-np-pairing",
+    "rem:wigner-np-pairing",
   ],
+  proofs: ["prf:reeb-pn-magnitude-criticality"],
   cites: [
     "jones1987",
   ],

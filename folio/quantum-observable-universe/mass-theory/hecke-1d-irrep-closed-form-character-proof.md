@@ -1,3 +1,5 @@
+On a one-dimensional representation every generator acts by the same scalar, and the quadratic relation leaves only two possible scalars. A braid word then acts by the product of the scalars of its letters, so the character depends only on how many letters of each crossing type occur, counted with sign.
+
 A 1-dimensional irrep $V_\lambda$ of $H_n(q)$ is determined by the
 generator-image scalar $\rho_\lambda(\sigma_i) = \lambda_\sigma$,
 which by the Iwahori-Hecke relation
@@ -48,10 +50,8 @@ $$
   \chi^{(1^n)}_q(\beta) \;=\; (-q^{-1})^{w(\beta)} \cdot \bigl(-\tfrac{[2]_q}{2}\bigr)^{m(\beta)}.
 $$
 
-The formulas hold for every $n$ because the 1-d Hecke irreps' generator
-eigenvalues $\pm q^{\pm 1}$ are *aether-derived* — they come from the
-Hecke quadratic relation, not from any $n$-specific representation
-combinatorics.
+The formulas hold for every $n$ because the generator scalars $q$ and $-q^{-1}$
+come from the quadratic relation alone, which is the same at every $n$.
 
 ## Role in the τ_M decomposition
 
@@ -68,9 +68,8 @@ $$
    y_{(1^n)} \cdot \chi^{(1^n)}_q(\beta),
 $$
 
-where the **1-d backbone**
-($y_{(n)} \chi^{(n)} + y_{(1^n)} \chi^{(1^n)}$) is fully closed-form
-aether-derivable for any $n$ via the formulas above, and the
+where the one-dimensional part
+$y_{(n)} \chi^{(n)} + y_{(1^n)} \chi^{(1^n)}$ is given in closed form for any $n$ by the formulas above, and the
 $\dim \geq 2$ middle terms require the Hoefsmit seminormal matrix
 characters (per the [Hecke branching trace decomposition](#prop:hecke-branching-trace-decomposition)).
 
@@ -79,13 +78,7 @@ characters (per the [Hecke branching trace decomposition](#prop:hecke-branching-
 For $n \geq 4$ the trivial and sign irreps remain 1-dimensional with the
 same generator eigenvalues, so this closed form extends without
 modification to ${}^{4}$He ($H_{12}$), ${}^{6}$Li ($H_{18}$), and all heavier
-isotopes.  Higher-dimensional irreps grow combinatorially (per
-Robinson-Schensted), but their contribution to the 1-d backbone of
-$\mathrm{tr}_M$ is captured by exactly the same closed forms — only the
-$y_\lambda$ weights and the Hoefsmit matrices of the $\dim \geq 2$
-blocks change with $n$.
-
-The entire
-1-d slice of the Wedderburn decomposition of $\mathrm{tr}_M$ is therefore a finite
-closed-form expression in $(q, w, m)$, with **no $n$-dependence in
-the formula** beyond the choice of trivial-vs-sign irrep. $\blacksquare$
+isotopes. The higher-dimensional irreducibles grow in number and size with $n$,
+but they do not enter the one-dimensional part of $\mathrm{tr}_M$; what changes
+with $n$ is only the weights $y_\lambda$ and the seminormal matrices of the
+blocks of dimension at least $2$. $\blacksquare$

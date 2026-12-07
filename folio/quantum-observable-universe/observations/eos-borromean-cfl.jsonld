@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Equation of state: Borromean hadronic matter vs CFL quark matter",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-borromean-hopf-energy-crossover"
+    "papers/quantum-observable-universe/blocks/rem-borromean-hopf-energy-crossover"
   ],
   "tags": [
     "equation-of-state",

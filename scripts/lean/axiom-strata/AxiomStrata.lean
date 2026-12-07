@@ -6,7 +6,10 @@ open Lean
 `lean --run AxiomStrata.lean <modules.txt> <out.csv> <prefix>...`
 
 For every declaration of a module under one of the prefixes, one CSV row:
-`module,name,kind,bits,noncomputable`. The bits are TRANSITIVE except bit 128:
+`module,name,kind,bits,noncomputable,restbits,ncinherited,typenc,databits,bycontra`.
+`bycontra` is 1 when the declaration itself names `Classical.byContradiction`.
+`databits` is the same transitive walk restricted to data positions (theorem
+constants skipped; see `dataChildren`), for bean qou-b18u. The bits are TRANSITIVE except bit 128:
 
     1 propext   2 Classical.choice   4 Quot.sound   8 sorryAx   16 another axiom
     32 reaches a declaration of `Mathlib.Order.Zorn`
@@ -59,6 +62,52 @@ def ownBits (env : Environment) (zornIdx : Option ModuleIdx) (n : Name) (ci : Co
   let r : UInt32 := if n == `Real || n == `Complex then bitReal else 0
   ax ||| z ||| r
 
+/-- Constants a declaration uses where they can carry DATA (bean qou-b18u).
+A theorem's proof is never data, so only its statement is walked; for a
+definition both its type and its value are walked. A theorem constant reached
+anywhere is a proof (its type is a `Prop`), so `walkData` never descends into
+one. Lean abstracts the nested proofs of a definition into auxiliary
+theorems (`foo.proof_1`), so skipping theorem constants skips almost all proof
+subterms. What it does not skip (a proof written inline, or a `def` whose type
+is a `Prop`) is walked as if it were data, so the walk can only over-report
+choice in data: a declaration it calls choice-free in data is choice-free. -/
+def dataChildren (ci : ConstantInfo) : Array Name :=
+  match ci with
+  | .thmInfo _ => ci.type.getUsedConstants
+  | _ => children ci
+
+/-- Transitive bits over `dataChildren`, skipping theorem constants. Same bit
+layout as the full walk (bits 1-64); memoised in `dm`. -/
+def walkData (env : Environment) (zornIdx : Option ModuleIdx)
+    (dm : Std.HashMap Name UInt32) (n : Name) (ci : ConstantInfo) :
+    Std.HashMap Name UInt32 × UInt32 := Id.run do
+  let mut dm := dm
+  if let some b := dm.get? n then return (dm, b)
+  dm := dm.insert n 0
+  let mut stack : Array (Name × Array Name × Nat × UInt32) :=
+    #[(n, dataChildren ci, 0, ownBits env zornIdx n ci)]
+  while stack.size > 0 do
+    let (cn, ch, i, acc) := stack.back!
+    if i < ch.size then
+      let c := ch[i]!
+      stack := stack.set! (stack.size - 1) (cn, ch, i + 1, acc)
+      match env.find? c with
+      | some (.thmInfo _) => pure ()  -- a proof: never data, never memoised as a child
+      | some cci =>
+        match dm.get? c with
+        | some b => stack := stack.set! (stack.size - 1) (cn, ch, i + 1, acc ||| b)
+        | none =>
+          dm := dm.insert c 0
+          stack := stack.push (c, dataChildren cci, 0, ownBits env zornIdx c cci)
+      | none => pure ()
+    else
+      dm := dm.insert cn acc
+      stack := stack.pop
+      if stack.size > 0 then
+        let (pn, pch, pi, pacc) := stack.back!
+        stack := stack.set! (stack.size - 1) (pn, pch, pi, pacc ||| acc)
+  return (dm, dm.getD n 0)
+
 def main (args : List String) : IO Unit := do
   let modsFile := args[0]!
   let outFile := args[1]!
@@ -70,10 +119,11 @@ def main (args : List String) : IO Unit := do
   let zornIdx := env.getModuleIdx? `Mathlib.Order.Zorn
   IO.eprintln s!"loaded; zorn found {zornIdx.isSome}"
   let mut memo : Std.HashMap Name UInt32 := {}
+  let mut dmemo : Std.HashMap Name UInt32 := {}
   let mut otherAx : Std.HashMap Name (Array Name) := {}
   let mut zf : Std.HashMap Name Nat := {}
   let mut cf : Std.HashMap Name Nat := {}
-  let mut out : Array String := #["module,name,kind,bits,noncomputable,restbits,ncinherited,typenc"]
+  let mut out : Array String := #["module,name,kind,bits,noncomputable,restbits,ncinherited,typenc,databits,bycontra"]
   let modNames := env.header.moduleNames
   -- iterative post-order DFS
   for (n, ci) in env.constants.map₁.toList do
@@ -133,7 +183,12 @@ def main (args : List String) : IO Unit := do
       | .defnInfo v => v.value.getUsedConstants | .opaqueInfo v => v.value.getUsedConstants | _ => #[]
     let inh := if valc.any (fun c => c != n && isNoncomputable env c) then "1" else "0"
     let tnc := if ci.type.getUsedConstants.any (fun c => isNoncomputable env c || classicalLocal c) then "1" else "0"
-    out := out.push s!"{modName},{n},{kind},{b},{nc},{rest},{inh},{tnc}"
+    -- `omega` closing a goal it cannot decide emits `Classical.byContradiction`
+    -- (measured 2026-12-05; bean qou-4ljd asked for this flag).
+    let byc := if ch0.contains `Classical.byContradiction then "1" else "0"
+    let (dm', db) := walkData env zornIdx dmemo n ci
+    dmemo := dm'
+    out := out.push s!"{modName},{n},{kind},{b},{nc},{rest},{inh},{tnc},{db},{byc}"
     if kind == "axiom" then otherAx := otherAx.insert n #[]
   IO.FS.writeFile outFile (String.intercalate "\n" out.toList ++ "\n")
   let zl := zf.toList.map fun (k, v) => s!"Z,{k},{v}"

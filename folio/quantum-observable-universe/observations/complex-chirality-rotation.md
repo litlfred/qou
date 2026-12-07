@@ -1,6 +1,6 @@
 Let $q = |q|e^{i\theta}$ be a complex :refterm[aether parameter]{#aether-parameter} with $|q| > 1$ and $\theta \in (-\pi, \pi]$ ([complex aether interpretation](#rem:complex-aether-interpretation)).
 
-In the pre-observable sector (before the dagger positive-definiteness axiom), the phase $\theta$ controls the distinction between a word and its mirror, which is its time reversal (the [antiparticle](#def:antiparticle) keeps the word, so $\theta$ does not separate a particle from its antiparticle):
+In the pre-observable sector (before the dagger positive-definiteness axiom), the phase $\theta$ controls the distinction between a word and its mirror, which is the word of its [antiparticle](#def:antiparticle), so $\theta$ separates a particle from its antiparticle up to the strand weights:
 
 1. **Crossing energy phase.** For a torus knot $T_{p,k}$ with [crossing energy](#def:crossing-energy) $\mathcal{S}_c(T_{p,k}; q)$, the complex extension is:
 
@@ -17,9 +17,9 @@ In the pre-observable sector (before the dagger positive-definiteness axiom), th
    - $\varphi = \pi / n_c$: The crossing energies of a word and its mirror equalize in magnitude and oppose in phase.
    - $\varphi = \pi$: Full chirality reversal ($q \mapsto |q|e^{i(\theta + \pi)}$).
    
-   The discrete flip of the :refterm[electron]{#electron-knot} word to its mirror, the time-reversed electron ([chirality remark](#rem:chirality-trefoil-electron-positron)), is the endpoint $\varphi = \pi$ of this rotation.
+   The discrete flip of the :refterm[electron]{#electron-knot} word to its mirror, the word of the positron ([chirality remark](#rem:chirality-trefoil-electron-positron)), is the endpoint $\varphi = \pi$ of this rotation.
 
-3. **CPT as $\mathbb{Z}_2$ quotient.** The observable sector ($\theta = 0$) detects only the $\mathbb{Z}_2$ quotient of this $\mathrm{U}(1)$ action. The residue of continuous chirality rotation is the mirror, which is time reversal; charge conjugation C acts on strand weights and is not reached by the rotation. Parity P and time reversal T descend from pre-observable continuous operations. The CPT theorem means the total rotation $\mathcal{X}_\pi \circ P \circ T$ is a symmetry of the categorical action ([categorical action](#def:categorical-action)).
+3. **CPT as $\mathbb{Z}_2$ quotient.** The observable sector ($\theta = 0$) detects only the $\mathbb{Z}_2$ quotient of this $\mathrm{U}(1)$ action. The residue of continuous chirality rotation is the mirror, which is parity; charge conjugation C acts on strand weights and is not reached by the rotation. Parity P and time reversal T descend from pre-observable continuous operations. The CPT theorem means the total rotation $\mathcal{X}_\pi \circ P \circ T$ is a symmetry of the categorical action ([categorical action](#def:categorical-action)).
 
 **Experimental discriminant.** Any pre-observable phase $\theta$ surviving in the observable sector appears as a CP-violating phase in crossing-energy ratios. For the electron and its mirror:
 
@@ -31,4 +31,4 @@ $$
   \mathcal{O}(\theta^2).
 $$
 
-This vanishes to first order. The electron and the :refterm[positron]{#positron-knot} share a word, so their crossing energies agree for every $\theta$ and their mass equality is exact; the ratio above compares the electron with its time reversal. It contributes at second order to hadronic CP violation, where multiple crossing numbers interact.
+This vanishes to first order. The word of the :refterm[positron]{#positron-knot} is the mirror of the electron's, so the ratio above compares the electron with the positron; their equal masses are the [antiparticle mass readout](#def:antiparticle-mass-readout), :refterm[N32]{#named-choice-n32}. It contributes at second order to hadronic CP violation, where multiple crossing numbers interact.
