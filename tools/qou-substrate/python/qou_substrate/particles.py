@@ -23,6 +23,12 @@ Example
 Fraction(-1, 1)
 >>> particles.Nuclide(2, 2).a
 4
+>>> particles.nuclide("he-4") == particles.nuclide("4He") == particles.nuclide("alpha")
+True
+>>> particles.nuclide("12C").name, particles.nuclide("12C").slug
+('12C', 'c-12')
+>>> [x.name for x in particles.LIGHT_NUCLEI]
+['2H', '3H', '3He', '4He']
 """
 
 from __future__ import annotations
@@ -31,7 +37,11 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from typing import Optional
 
+import re
+
+from ._particles_generated import ELEMENT_SYMBOLS as ELEMENT_SYMBOLS
 from ._particles_generated import FAMILIES as _FAMILIES
+from ._particles_generated import LIGHT_NUCLEI as _LIGHT_NUCLEI_NAMES
 from ._particles_generated import PARTICLES as _PARTICLES
 
 __all__ = [
@@ -40,6 +50,11 @@ __all__ = [
     "Particle",
     "Family",
     "BORROMEAN",
+    "ELEMENT_SYMBOLS",
+    "LIGHT_NUCLEI",
+    "nuclide",
+    "nuclides",
+    "element_z",
     "PARTICLES",
     "FAMILIES",
     "get",
@@ -147,6 +162,39 @@ class Nuclide:
     def is_isotone_of(self, other: "Nuclide") -> bool:
         return self.n == other.n
 
+    @property
+    def symbol(self) -> str:
+        """Element symbol of ``Z`` (``"n"`` for ``Z = 0``)."""
+        return ELEMENT_SYMBOLS[self.z]
+
+    @property
+    def name(self) -> str:
+        """``"<A><symbol>"``, e.g. ``"4He"``; the bare neutron is ``"1n"``."""
+        return f"{self.a}{self.symbol}"
+
+    @property
+    def slug(self) -> str:
+        """The AME / library slug, e.g. ``"he-4"``, ``"n-1"``."""
+        return f"{self.symbol.lower()}-{self.a}"
+
+    @property
+    def latex(self) -> str:
+        """``"${}^{4}\\mathrm{He}$"``."""
+        return "${}^{%d}\\mathrm{%s}$" % (self.a, self.symbol)
+
+    @property
+    def zn(self) -> tuple[int, int]:
+        return (self.z, self.n)
+
+    def ame2020(self, quantity: str = "binding_energy_keV") -> Optional[str]:
+        """The AME2020 value of ``quantity`` as an exact string. Comparison data only."""
+        from . import library
+
+        row = library.dataset("ame-2020").get(self.slug)
+        if row is None or row.get(quantity) is None:
+            return None
+        return str(row[quantity])
+
     def free_word(self) -> BraidWord:
         """One Borromean block per nucleon on strands ``3k..3k+2``, no bond letters."""
         letters = tuple(
@@ -160,10 +208,9 @@ class Nuclide:
         """Data-ref of this nuclide's AME2020 row (comparison only), if it has one."""
         from . import library
 
-        for slug, row in library.dataset("ame-2020").items():
-            if row.get("Z") == self.z and row.get("N") == self.n:
-                return f"qou.library.ame-2020.{slug}.{quantity}"
-        return None
+        if self.slug not in library.dataset("ame-2020"):
+            return None
+        return f"qou.library.ame-2020.{self.slug}.{quantity}"
 
 
 @dataclass(frozen=True)
@@ -227,3 +274,59 @@ def by_label(label: str) -> list[Particle]:
 def by_kind(kind: str) -> list[Particle]:
     """The particles of one kind (``"lepton"``, ``"nucleus"``, …)."""
     return [p for p in PARTICLES if p.kind == kind]
+
+
+_Z_OF = {sym: z for z, sym in enumerate(ELEMENT_SYMBOLS) if z > 0}
+_Z_OF_LOWER = {sym.lower(): z for sym, z in _Z_OF.items()}
+_ALIASES = {
+    "p": (1, 0), "proton": (1, 0), "n": (0, 1), "neutron": (0, 1), "1n": (0, 1), "n-1": (0, 1),
+    "d": (1, 1), "D": (1, 1), "deuteron": (1, 1), "t": (1, 2), "T": (1, 2), "triton": (1, 2),
+    "h": (2, 1), "helion": (2, 1), "alpha": (2, 2), "α": (2, 2), "alpha-particle": (2, 2),
+}
+
+
+def element_z(symbol: str) -> int:
+    """``Z`` of an element symbol (``"He"`` -> 2); case-insensitive."""
+    try:
+        return _Z_OF[symbol]
+    except KeyError:
+        return _Z_OF_LOWER[symbol.lower()]
+
+
+def nuclide(text) -> Nuclide:
+    """Read a nuclide from a name: ``"4He"``, ``"He4"``, ``"he-4"``, ``"He-4"``,
+    ``"^4He"``, ``"p"``, ``"n"``, ``"D"``, ``"T"``, ``"deuteron"``, ``"alpha"``,
+    a ``(Z, N)`` pair, or a :class:`Nuclide`. Raises ``ValueError``."""
+    if isinstance(text, Nuclide):
+        return text
+    if isinstance(text, tuple) and len(text) == 2:
+        return Nuclide(int(text[0]), int(text[1]))
+    t = str(text).strip().lstrip("^")
+    if t in _ALIASES:
+        return Nuclide(*_ALIASES[t])
+    if len(t) > 1 and t.lower() in _ALIASES:
+        return Nuclide(*_ALIASES[t.lower()])
+    m = (re.fullmatch(r"(\d+)([A-Za-z]{1,2})", t)
+         or re.fullmatch(r"([A-Za-z]{1,2})-?(\d+)", t))
+    if not m:
+        raise ValueError(f"not a nuclide name: {text!r}")
+    a_s, sym = (m.group(1), m.group(2)) if m.group(1).isdigit() else (m.group(2), m.group(1))
+    try:
+        z = element_z(sym)
+    except KeyError:
+        raise ValueError(f"unknown element symbol in {text!r}") from None
+    a = int(a_s)
+    if a < z:
+        raise ValueError(f"A = {a} < Z = {z} in {text!r}")
+    return Nuclide(z, a - z)
+
+
+def nuclides(*names) -> list[Nuclide]:
+    """:func:`nuclide` of each name; one string is split on spaces and commas."""
+    if len(names) == 1 and isinstance(names[0], str):
+        names = tuple(x for x in re.split(r"[\s,]+", names[0]) if x)
+    return [nuclide(x) for x in names]
+
+
+LIGHT_NUCLEI: tuple[Nuclide, ...] = tuple(nuclide(x) for x in _LIGHT_NUCLEI_NAMES)
+"""``2H, 3H, 3He, 4He``: the light set most probes iterate over."""

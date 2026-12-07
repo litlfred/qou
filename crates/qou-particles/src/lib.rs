@@ -194,10 +194,70 @@ impl Nuclide {
             })
             .collect()
     }
+    /// The element symbol of `Z` (`"n"` for `Z = 0`).
+    pub fn symbol(&self) -> &'static str {
+        ELEMENT_SYMBOLS.get(self.z as usize).copied().unwrap_or("?")
+    }
+    /// `"<A><symbol>"`, e.g. `"4He"`; the bare neutron is `"1n"`.
+    pub fn name(&self) -> String {
+        format!("{}{}", self.a(), self.symbol())
+    }
+    /// The AME / library slug, e.g. `"he-4"`.
+    pub fn slug(&self) -> String {
+        format!("{}-{}", self.symbol().to_lowercase(), self.a())
+    }
+    /// `"${}^{4}\mathrm{He}$"`.
+    pub fn latex(&self) -> String {
+        format!("${{}}^{{{}}}\\mathrm{{{}}}$", self.a(), self.symbol())
+    }
+    /// Read a nuclide name: `"4He"`, `"He4"`, `"he-4"`, `"^4He"`, `"p"`, `"n"`, `"D"`, `"T"`,
+    /// `"deuteron"`, `"triton"`, `"helion"`, `"alpha"`.
+    pub fn parse(text: &str) -> Option<Nuclide> {
+        let t = text.trim().trim_start_matches('^');
+        let alias = match t {
+            "p" | "proton" => Some((1, 0)),
+            "n" | "neutron" | "1n" | "n-1" => Some((0, 1)),
+            "d" | "D" | "deuteron" => Some((1, 1)),
+            "t" | "T" | "triton" => Some((1, 2)),
+            "h" | "helion" => Some((2, 1)),
+            "alpha" | "α" | "alpha-particle" => Some((2, 2)),
+            _ => None,
+        };
+        if let Some((z, n)) = alias {
+            return Some(Nuclide { z, n });
+        }
+        let digits_first = t.chars().next()?.is_ascii_digit();
+        let (a_s, sym): (String, String) = if digits_first {
+            let a: String = t.chars().take_while(|c| c.is_ascii_digit()).collect();
+            (a.clone(), t[a.len()..].to_string())
+        } else {
+            let sym: String = t.chars().take_while(|c| c.is_ascii_alphabetic()).collect();
+            (t[sym.len()..].trim_start_matches('-').to_string(), sym)
+        };
+        if sym.is_empty() || sym.len() > 2 || a_s.is_empty() || !a_s.chars().all(|c| c.is_ascii_digit()) {
+            return None;
+        }
+        let z = element_z(&sym)?;
+        let a: u32 = a_s.parse().ok()?;
+        (a >= z).then(|| Nuclide { z, n: a - z })
+    }
     /// The AME2020 row for this nuclide: comparison data only.
     pub fn ame2020(&self) -> Option<&'static qou_constants::Nuclide> {
         ame2020_by_zn(u16::try_from(self.z).ok()?, u16::try_from(self.n).ok()?)
     }
+}
+
+/// `Z` of an element symbol (`"He"` -> 2), exact case first, then case-insensitive.
+pub fn element_z(symbol: &str) -> Option<u32> {
+    let pos = ELEMENT_SYMBOLS.iter().skip(1).position(|s| *s == symbol).or_else(|| {
+        ELEMENT_SYMBOLS.iter().skip(1).position(|s| s.eq_ignore_ascii_case(symbol))
+    })?;
+    Some(pos as u32 + 1)
+}
+
+/// The light nuclei `2H, 3H, 3He, 4He`.
+pub fn light_nuclei() -> Vec<Nuclide> {
+    LIGHT_NUCLEI.iter().map(|s| Nuclide::parse(s).expect("catalogue name")).collect()
 }
 
 /// One particle of the paper.
@@ -343,6 +403,24 @@ mod tests {
         assert_eq!(v.len(), 1);
         assert_eq!(v[0].role, qou_constants::Role::ComparisonOnly);
         assert!(Nuclide { z: 2, n: 2 }.ame2020().is_some());
+    }
+
+    #[test]
+    fn nuclide_names() {
+        let he4 = Nuclide { z: 2, n: 2 };
+        for t in ["4He", "He4", "he-4", "He-4", "^4He", "alpha"] {
+            assert_eq!(Nuclide::parse(t), Some(he4), "{t}");
+        }
+        assert_eq!(he4.name(), "4He");
+        assert_eq!(he4.slug(), "he-4");
+        assert_eq!(he4.latex(), "${}^{4}\\mathrm{He}$");
+        assert_eq!(Nuclide::parse("U238"), Some(Nuclide { z: 92, n: 146 }));
+        assert_eq!(Nuclide::parse("n"), Some(Nuclide { z: 0, n: 1 }));
+        assert_eq!(Nuclide::parse("N"), None);
+        assert_eq!(light_nuclei().iter().map(|x| x.name()).collect::<Vec<_>>(), ["2H", "3H", "3He", "4He"]);
+        for z in 1..ELEMENT_SYMBOLS.len() as u32 {
+            assert_eq!(element_z(ELEMENT_SYMBOLS[z as usize]), Some(z));
+        }
     }
 
     #[test]

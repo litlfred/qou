@@ -53,3 +53,23 @@ def test_comparison_values_are_strings_from_the_library():
 def test_every_label_has_a_lean_ref():
     for x in (*P.PARTICLES, *P.FAMILIES):
         assert x.label.startswith("def:") and x.lean_ref.startswith("qou:")
+
+
+def test_nuclide_names_and_slugs():
+    he4 = P.Nuclide(2, 2)
+    for t in ("4He", "He4", "he-4", "He-4", "^4He", "alpha", (2, 2)):
+        assert P.nuclide(t) == he4
+    assert (he4.name, he4.slug, he4.symbol) == ("4He", "he-4", "He")
+    assert P.nuclide("p") == P.Nuclide(1, 0) and P.nuclide("n") == P.Nuclide(0, 1)
+    assert P.nuclide("D") == P.get("deuteron").nuclide
+    assert [x.name for x in P.LIGHT_NUCLEI] == ["2H", "3H", "3He", "4He"]
+    assert P.nuclides("2H, 3He 12C") == [P.Nuclide(1, 1), P.Nuclide(2, 1), P.Nuclide(6, 6)]
+    import pytest
+    for bad in ("N", "Xx4", "4", "2He1"):
+        with pytest.raises(ValueError):
+            P.nuclide(bad)
+
+
+def test_element_symbols_round_trip():
+    for z in range(1, len(P.ELEMENT_SYMBOLS)):
+        assert P.element_z(P.ELEMENT_SYMBOLS[z]) == z
