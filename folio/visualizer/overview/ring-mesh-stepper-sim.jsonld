@@ -13,7 +13,7 @@
   "kind": "simulator",
   "title": "Ring Mesh Stepper",
   "uses": [
-    "papers/visualizer/blocks/prop-kron-reduction"
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction"
   ],
   "tags": [
     "visualizer",
