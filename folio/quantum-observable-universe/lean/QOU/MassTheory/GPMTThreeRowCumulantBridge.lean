@@ -110,6 +110,7 @@ theorem zD_sub_self_eq (q : R) :
     zD q - q = -q / (q ^ 2 + 1) := by
   have hq2 : q ^ 2 + 1 ≠ 0 := ne_of_gt (sq_add_one_pos q)
   unfold zD
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   rw [div_sub' hq2]
   ring
 
@@ -125,11 +126,9 @@ For every `q > 0` in a linear ordered field `R`,
 theorem dMod111_neg_of_pos (q : R) (hq : 0 < q) :
     dMod111 q < 0 := by
   unfold dMod111
-  rw [neg_div]
-  apply neg_neg_of_pos
-  apply div_pos
-  · exact pow_pos hq 3
-  · exact mul_pos (sq_add_one_pos q) (pow_four_add_sq_add_one_pos q)
+  simp only [Ring.inverse_eq_inv']
+  exact mul_neg_of_neg_of_pos (neg_neg_of_pos (pow_pos hq 3))
+    (mul_pos (inv_pos.2 (sq_add_one_pos q)) (inv_pos.2 (pow_four_add_sq_add_one_pos q)))
 
 /-- Symmetric quantum integer `[2]_q = q + q⁻¹`. -/
 def qInt2 (q : R) : R := q + q⁻¹
@@ -157,6 +156,7 @@ theorem dMod111_eq_neg_inv_qInt2_mul_qInt3 (q : R) (hq : q ≠ 0) :
   have hq2 : q ^ 2 + 1 ≠ 0 := ne_of_gt (sq_add_one_pos q)
   have hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0 := ne_of_gt (pow_four_add_sq_add_one_pos q)
   unfold dMod111 qInt2 qInt3
+  simp only [Ring.inverse_eq_inv']
   have hfac2 : q + q⁻¹ = (q ^ 2 + 1) / q := by
     field_simp
   have hfac3 : q ^ 2 + 1 + q⁻¹ ^ 2 = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by
@@ -170,26 +170,26 @@ end GPMTModifiedDimensionSign
 
 section GPMTWeightedThreeRowCumulants
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The GPMT-renormalized `≥ 3`-row single-algebra trace stratum at cluster size `A`:
 weights the combinatorial signed-Springer-dimension sum `sRow3 A` by the GPMT
 modified quantum dimension `dMod111 q` of the killed 3-row ideal. -/
-def sRow3GPMT (q : R) (A : ℕ) : R :=
+noncomputable def sRow3GPMT (q : R) (A : ℕ) : R :=
   dMod111 q * (sRow3 A : R)
 
 /-- GPMT-weighted 2-body (edge) Mayer cumulant `μ₂^{\mathrm{GPMT}}(q) = S_{\mathrm{GPMT}}(2)`. -/
-def mu2GPMT (q : R) : R :=
+noncomputable def mu2GPMT (q : R) : R :=
   sRow3GPMT q 2
 
 /-- GPMT-weighted 3-body (triangle) Mayer cumulant
 `μ₃^{\mathrm{GPMT}}(q) = S_{\mathrm{GPMT}}(3) - 3 · μ₂^{\mathrm{GPMT}}(q)`. -/
-def mu3GPMT (q : R) : R :=
+noncomputable def mu3GPMT (q : R) : R :=
   sRow3GPMT q 3 - 3 * mu2GPMT q
 
 /-- GPMT-weighted 4-body (tetrahedron) Mayer cumulant
 `μ₄^{\mathrm{GPMT}}(q) = S_{\mathrm{GPMT}}(4) - 6 · μ₂^{\mathrm{GPMT}}(q) - 4 · μ₃^{\mathrm{GPMT}}(q)`. -/
-def mu4GPMT (q : R) : R :=
+noncomputable def mu4GPMT (q : R) : R :=
   sRow3GPMT q 4 - 6 * mu2GPMT q - 4 * mu3GPMT q
 
 /-- Exact linearity of the Mayer cumulant inversion under GPMT renormalization:
@@ -220,28 +220,9 @@ theorem muGPMT_closed_forms (q : R) :
   push_cast
   refine ⟨by ring, by ring, by ring⟩
 
-/-- **GPMT 3-Row Cumulant Sign-Window Inversion Theorem**:
-For all `q > 0`, weighting the killed `≥ 3`-row stratum by its canonical GPMT modified
-quantum dimension `dMod111 q` preserves the exact 2-body deuteron zero (`mu2GPMT q = 0`)
-and **inverts** the unweighted `(-, +)` sign pattern (`forward_sign_window_opposite`)
-into the physical `(+, -)` nuclear binding sign window:
-`0 < mu3GPMT q` (3-body attraction) and `mu4GPMT q < 0` (4-body saturation), with
-`mu4GPMT q = -2 * mu3GPMT q`. -/
-theorem gpmt_threeRow_cumulant_signs [LinearOrder R] [IsStrictOrderedRing R]
-    (q : R) (hq : 0 < q) :
-    mu2GPMT q = 0 ∧
-    (0 < mu3GPMT q ∧ mu4GPMT q < 0) ∧
-    mu4GPMT q = -2 * mu3GPMT q := by
-  rcases muGPMT_closed_forms q with ⟨h2, h3, h4⟩
-  have hd : dMod111 q < 0 := dMod111_neg_of_pos q hq
-  refine ⟨h2, ⟨?_, ?_⟩, ?_⟩
-  · linarith
-  · linarith
-  · linarith
-
 /-- The GPMT-weighted extensive cluster functional `BextGPMT q A = dMod111 q * Bext A`
 (Reading Y of `ThreeRowExtensiveCumulant` renormalized by `dMod111 q`). -/
-def BextGPMT (q : R) (A : ℕ) : R :=
+noncomputable def BextGPMT (q : R) (A : ℕ) : R :=
   ∑ k ∈ Finset.range (A + 1), (A.choose k : R) * sRow3GPMT q k
 
 /-- Factorization `BextGPMT q A = dMod111 q * (Bext A : R)`. -/
@@ -254,12 +235,53 @@ theorem BextGPMT_eq_dMod111_mul_Bext (q : R) (A : ℕ) :
   intro k _
   ring
 
+/-- Over `ℝ`, the GPMT-weighted cumulants `(mu2GPMT q, mu3GPMT q, mu4GPMT q)` satisfy the
+exact coordination-simplex equations `simplexA2`, `simplexA3`, `simplexA4` of
+`QOU.MassTheory.AdditiveResidualSimplex` for the single-algebra GPMT stratum
+`m₂ = 0`, `m₃ = -dMod111 q`, `m₄ = 2 * dMod111 q`, and discharge the deuteron
+hypothesis `simplexA2 = 0`. -/
+theorem simplex_gpmt_cumulants_real (q : ℝ) :
+    simplexA2 (mu2GPMT q) (mu3GPMT q) (mu4GPMT q) = 0 ∧
+    simplexA3 (mu2GPMT q) (mu3GPMT q) (mu4GPMT q) = -dMod111 q ∧
+    simplexA4 (mu2GPMT q) (mu3GPMT q) (mu4GPMT q) = -2 * dMod111 q := by
+  rcases muGPMT_closed_forms q with ⟨h2, h3, h4⟩
+  unfold simplexA2 simplexA3 simplexA4
+  rw [h2, h3, h4]
+  refine ⟨by ring, by ring, by ring⟩
+
+end GPMTWeightedThreeRowCumulants
+
+/-! ## Section 2b: Signs of the GPMT-weighted cumulants over ordered fields -/
+
+section GPMTWeightedThreeRowCumulantSigns
+
+variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- **GPMT 3-Row Cumulant Sign-Window Inversion Theorem**:
+For all `q > 0`, weighting the killed `≥ 3`-row stratum by its canonical GPMT modified
+quantum dimension `dMod111 q` preserves the exact 2-body deuteron zero (`mu2GPMT q = 0`)
+and **inverts** the unweighted `(-, +)` sign pattern (`forward_sign_window_opposite`)
+into the physical `(+, -)` nuclear binding sign window:
+`0 < mu3GPMT q` (3-body attraction) and `mu4GPMT q < 0` (4-body saturation), with
+`mu4GPMT q = -2 * mu3GPMT q`. -/
+theorem gpmt_threeRow_cumulant_signs
+    (q : R) (hq : 0 < q) :
+    mu2GPMT q = 0 ∧
+    (0 < mu3GPMT q ∧ mu4GPMT q < 0) ∧
+    mu4GPMT q = -2 * mu3GPMT q := by
+  rcases muGPMT_closed_forms q with ⟨h2, h3, h4⟩
+  have hd : dMod111 q < 0 := dMod111_neg_of_pos q hq
+  refine ⟨h2, ⟨?_, ?_⟩, ?_⟩
+  · linarith
+  · linarith
+  · linarith
+
 /-- Concrete values and strict positivity of the GPMT-renormalized extensive cluster
 binding at `A = 2, 3, 4` for all `q > 0`:
 * `BextGPMT q 2 = 0` (deuteron carries zero `≥ 3`-row cluster content),
 * `BextGPMT q 3 = -dMod111 q > 0` (`A = 3` triton/helium-3 core is strictly attractive),
 * `BextGPMT q 4 = -6 * dMod111 q = 6 * BextGPMT q 3 > 0` (`A = 4` alpha-particle core). -/
-theorem BextGPMT_values_and_pos [LinearOrder R] [IsStrictOrderedRing R]
+theorem BextGPMT_values_and_pos
     (q : R) (hq : 0 < q) :
     BextGPMT q 2 = 0 ∧
     BextGPMT q 3 = -dMod111 q ∧
@@ -281,21 +303,7 @@ theorem BextGPMT_values_and_pos [LinearOrder R] [IsStrictOrderedRing R]
     ring
   refine ⟨h2, h3, h4, by linarith, by linarith, by linarith⟩
 
-/-- Over `ℝ`, the GPMT-weighted cumulants `(mu2GPMT q, mu3GPMT q, mu4GPMT q)` satisfy the
-exact coordination-simplex equations `simplexA2`, `simplexA3`, `simplexA4` of
-`QOU.MassTheory.AdditiveResidualSimplex` for the single-algebra GPMT stratum
-`m₂ = 0`, `m₃ = -dMod111 q`, `m₄ = 2 * dMod111 q`, and discharge the deuteron
-hypothesis `simplexA2 = 0`. -/
-theorem simplex_gpmt_cumulants_real (q : ℝ) :
-    simplexA2 (mu2GPMT q) (mu3GPMT q) (mu4GPMT q) = 0 ∧
-    simplexA3 (mu2GPMT q) (mu3GPMT q) (mu4GPMT q) = -dMod111 q ∧
-    simplexA4 (mu2GPMT q) (mu3GPMT q) (mu4GPMT q) = -2 * dMod111 q := by
-  rcases muGPMT_closed_forms q with ⟨h2, h3, h4⟩
-  unfold simplexA2 simplexA3 simplexA4
-  rw [h2, h3, h4]
-  refine ⟨by ring, by ring, by ring⟩
-
-end GPMTWeightedThreeRowCumulants
+end GPMTWeightedThreeRowCumulantSigns
 
 /-! ## Section 3: Two-Term `A = 3` Mirror Binding Theorem (`³H` vs `³He`) -/
 

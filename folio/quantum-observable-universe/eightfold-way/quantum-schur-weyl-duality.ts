@@ -6,6 +6,6 @@ export default proposition({
   cites: ["jimbo1986"],
   tags: ["schur-weyl", "jimbo", "hecke-algebra", "quantum-group", "classical"],
   authorNotes: [
-    { kind: "caveat", date: "2026-12-01", body: "Lean pending: needs the R-TL front (F20): the $N$-dimensional Jimbo action of $H_n(q)$ and the $\\mathcal{U}_q(\\mathfrak{gl}_N)$ commutant. Tracked in bean 6x1q." },
+    { kind: "caveat", date: "2026-12-07", body: "Lean, both commutant statements, for $q$ transcendental over $\\mathbb{Q}$ in any field of characteristic $0$ (so $\\mathbb{C}$ with $q$ transcendental, and $\\mathbb{Q}(q)$): the Jimbo image of $H_n(q)$ is the commutant of the $\\mathcal{U}_q(\\mathfrak{gl}_N)$ operators (`QOU.SchurWeyl.QuantumGL.range_jimbo_eq_commutant_generic`), and the commutant of the Hecke action is the algebra those operators generate (`commutant_strandBraid_eq_adjoin_gens_generic`), in `BraidKnotOctonion/QuantumGLGenericField.lean`. Over an ordered field (so real $q$) both hold for every $q$ not a root of unity. Still pending: algebraic $q$ off the real line that is not a root of unity, and the isotypic decomposition as stated. Bean qou-gl34." },
   ],
 });
