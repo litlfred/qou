@@ -3,7 +3,7 @@ import Mathlib.Data.Nat.Notation
 /-!
 # QOU.Archimedean.noble_gas_characterization — noble gas iff full-of-curls
 
-**Proposition** ([`prop:noble-gas-characterization`](../../../quantum-observable-universe/archimedean-universe/noble-gas-characterization.md)).
+**Remark** ([`rem:noble-gas-characterization`](../../../quantum-observable-universe/archimedean-universe/noble-gas-characterization.md)).
 
 *An atom `𝓐(p, n)` is a **noble gas** if and only if its electron
 cloud `p · T_{2,3}` decomposes as a disjoint union of closed sub-Hopf
@@ -49,7 +49,7 @@ class AtomLike where
       coincides with the full-of-curls topological decomposition. -/
   claim_noble_iff_curls : stable → (IsNobleGas ↔ IsFullOfCurls)
 
-/-- **Noble gas ⟺ full-of-curls** ([`prop:noble-gas-characterization`]).
+/-- **Noble gas ⟺ full-of-curls** ([`rem:noble-gas-characterization`]).
 
     For a stable atom `𝓐(Z, N)`, chemical inertness (noble-gas status)
     coincides exactly with the topological full-of-curls decomposition

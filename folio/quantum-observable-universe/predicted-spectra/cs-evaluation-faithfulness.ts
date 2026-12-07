@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
+export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Demoted from prop: to conj: (owner card 2026-12-07, 'Draft all fixes as PRs'). The Lean ref `QOU.Archimedean.CSEvaluationFaithful` is a structure whose field `faithful` is the claim itself, and no instance is available; `TowerHeightAttack.perpetual_excludes_baseline` shows the baseline volume-tower decompositions cannot instantiate it over a perpetual tower. The Lean ref is kept as the statement of the conjecture." },
     {
       kind: "note",
       date: "2026-08-09",
@@ -34,7 +35,8 @@ export default proposition({
       see: "folio/quantum-observable-universe/lean/QOU/Archimedean/HyperbolicVolumeTranscendence.lean",
     },
   ],
-  label: "prop:cs-evaluation-faithfulness",
+  label: "conj:cs-evaluation-faithfulness",
+  renamedFrom: ["prop:cs-evaluation-faithfulness"],
   title:
     "Faithfulness of the Chern--Simons evaluation on the brane tower",
   tags: [

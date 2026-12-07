@@ -3,7 +3,7 @@ import Mathlib.Tactic
 /-!
 # QOU.Archimedean.metallic_character_knot — metallic atom iff 3 incompleteness conditions
 
-**Proposition** ([`prop:metallic-character-knot`](../../../quantum-observable-universe/archimedean-universe/metallic-character-knot.md)).
+**Remark** ([`rem:metallic-character-knot`](../../../quantum-observable-universe/archimedean-universe/metallic-character-knot.md)).
 
 *An atom `𝓐(p, n)` with electron cloud `𝓔 = p · T_{2,3}` partitioned
 as `S₁ ⊔ … ⊔ S_k ⊔ R` (with `R` the residual sub-link) exhibits
@@ -38,7 +38,7 @@ class MetallicCharacterContext where
     IsMetallic a ↔
       (OuterShellIncomplete a ∧ LowOuterCrossingEnergy a ∧ HasOpenSite a)
 
-/-- **Metallic character iff 3 conditions** ([`prop:metallic-character-knot`]). -/
+/-- **Metallic character iff 3 conditions** ([`rem:metallic-character-knot`]). -/
 -- Ref: [leitner2026] quantum-observable-universe/archimedean-universe/metallic-character-knot.md
 theorem metallic_character_knot
     [ctx : MetallicCharacterContext] (a : ctx.Atom) :

@@ -13,7 +13,7 @@ nucleus) rather than the nucleus alone. Each electron-proton crossing
 carries Skein weight q, and the coherent product of Z such crossings
 gives the Sommerfeld factor.
 
-LaTeX label: `prop:skein-coulomb-enhancement`
+LaTeX label: `rem:skein-coulomb-enhancement`
 
 ## References
 - [leitner2026] §6/skein-coulomb-enhancement
