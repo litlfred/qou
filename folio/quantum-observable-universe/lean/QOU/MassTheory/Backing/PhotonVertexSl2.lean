@@ -1,4 +1,4 @@
-import QOU.StandardModel.TransferMatrixLie
+import QOU.Nuclear.PhotonVertexEigenphase
 import QOU.MassTheory.Backing.PauliFactorWedderburn
 
 /-!
@@ -17,10 +17,11 @@ import QOU.MassTheory.Backing.PauliFactorWedderburn
 * **The one-dimensional blocks.** Both one-dimensional characters of `H₃(K, q)`
   (trivial `σᵢ ↦ q`, sign `σᵢ ↦ −q⁻¹`, as algebra maps) send `σ₀σ₁⁻¹` to `1`.
 * **Ordered fields.** `−2 < tr V ↔ h² < 1`, `tr V = −2 ↔ h² = 1`, `tr V < −2 ↔ h² > 1`
-  (`QOU.TransferMatrixLie.vertex_trace_classification`); and for `q > 0`,
+  (`vertex_trace_trichotomy`); and for `q > 0`,
   `h < 1 ↔ q² < q + 1`.
 
-No division: `q⁻¹` enters only as `q'` with `q * q' = 1`.
+Base ring: generic `[CommRing K]` (ordered for the trichotomy). No division: `q⁻¹`
+enters only as `q'` with `q * q' = 1`.
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/photon-vertex-sl2.md
 -/
@@ -32,9 +33,9 @@ namespace QOU.MassTheory.Backing.PhotonVertexSl2
 open QOU.QBeta.PhotonVertexEigenphase QOU.GoldmanIwahori
 open QOU.MassTheory.Backing.PauliFactorWedderburn
 
-section Field
+section Ring
 
-variable {K : Type*} [Field K] {q q' : K}
+variable {K : Type*} [CommRing K] {q q' : K}
 
 /-- `S₀` on the integral Specht basis of `V_{(2,1)}`. -/
 def S0 (q q' : K) : Matrix (Fin 2) (Fin 2) K := !![q, 1; 0, -q']
@@ -97,17 +98,28 @@ theorem one_dim_chars_vertex (hq : q * q' = 1) :
   · rw [map_mul, trivialChar_gen, trivialChar_genInv hq]; exact hq
   · rw [map_mul, signChar_gen hq, signChar_genInv hq]; linear_combination hq
 
-end Field
+end Ring
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q q' : K}
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {q q' : K}
 
 /-- For `q > 0`, `h = q − q⁻¹ < 1` exactly when `q² < q + 1`. -/
 theorem h_lt_one_iff' (hq : q * q' = 1) (hq0 : 0 < q) : q - q' < 1 ↔ q ^ 2 < q + 1 := by
   constructor
   · intro h; nlinarith
   · intro h; nlinarith
+
+/-- Over an ordered ring, `tr V = −(1 + h²)` lies above, at or below `−2` exactly when
+`h²` lies below, at or above `1`. -/
+theorem vertex_trace_trichotomy {h : K} (B : HeckeBlock h) :
+    (-2 < (vertex B).trace ↔ h ^ 2 < 1) ∧
+     ((vertex B).trace = -2 ↔ h ^ 2 = 1) ∧
+     ((vertex B).trace < -2 ↔ 1 < h ^ 2) := by
+  refine ⟨?_, ?_, ?_⟩ <;> rw [trace_vertex B]
+  · constructor <;> intro hh <;> linarith
+  · constructor <;> intro hh <;> linarith
+  · constructor <;> intro hh <;> linarith
 
 /-- **`prop:photon-vertex-sl2`.** On every two-dimensional Hecke block `B` with
 `h = q − q⁻¹` (and such a block exists: `spechtBlock`, a representation of `H₃`):
@@ -126,8 +138,7 @@ theorem photon_vertex_sl2 (hq : q * q' = 1) (B : HeckeBlock (q - q')) :
      ((vertex B).trace < -2 ↔ 1 < (q - q') ^ 2)) ∧
     (0 < q → (q - q' < 1 ↔ q ^ 2 < q + 1)) :=
   ⟨⟨spechtBlock hq⟩, det_vertex B, trace_vertex B, trace_vertex_eq_two_sub_qint hq B,
-    one_dim_chars_vertex hq, (QOU.TransferMatrixLie.vertex_trace_classification B).2,
-    h_lt_one_iff' hq⟩
+    one_dim_chars_vertex hq, vertex_trace_trichotomy B, h_lt_one_iff' hq⟩
 
 end Ordered
 
