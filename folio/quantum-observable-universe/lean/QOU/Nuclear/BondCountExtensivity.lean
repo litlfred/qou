@@ -1,7 +1,6 @@
 import QOU.Nuclear.SymmetryContentIdentities
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -17,12 +16,12 @@ generator `T_1`.
 1. `sum_conj_trace`: any trace that is invariant under conjugation sends a sum of `|E|` conjugates of
    `x` to `|E| · τ(x)`. Characters are class functions, so only the bond count survives.
 2. `twoEigen_trace`: if `T_1` acts with eigenvalue `q` with multiplicity `m₊` and `-q⁻¹` with
-   multiplicity `m₋`, then `q m₊ - q⁻¹ m₋ = f((q - q⁻¹)/2 + (q + q⁻¹)/2 · r)`, where `f = m₊ + m₋`
-   and `r = (m₊ - m₋)/f`.
+   multiplicity `m₋`, then `2(q m₊ - q⁻¹ m₋) = (q - q⁻¹) f + (q + q⁻¹)(m₊ - m₋)`, with `f = m₊ + m₋`.
+   Everything is stated over a commutative ring, division-free.
 3. `FrobeniusTwoRowRatio` (cited, not proved here) gives `r = C(λ)/binom(A,2)` on the two-row Specht
    module (Frobenius 1900, Ingram 1950). The multiplicities do not depend on `q` (Tits deformation,
    Geck–Pfeiffer 2000 §8.1). `bond_average` then gives
-   `A(A-1) · τ(Σ_E X_e) = f · |E| · (A(A-1)(q - q⁻¹)/2 + (q + q⁻¹) C(λ))`.
+   `τ(Σ_E X_e) = f · |E| · ((q - q⁻¹)/2 + (q + q⁻¹) C(λ)/(A(A-1)))`, proved multiplied out by `4A(A-1)`.
    This is linear in `C(λ)` at every `q`: no `[2T+1]_q` and no `sinh` growth.
 4. `bounded_of_coordination`: if every nucleon has at most `z` bonds (`2|E(A)| ≤ zA`), the pair weight
    `2|E|/(A(A-1))` satisfies `0 ≤ A·α(A) ≤ 2z`. That gives `O(A)` bulk plus `O(T²/A)` isospin.
@@ -55,51 +54,59 @@ theorem sum_conj_trace {M F : Type*} [Monoid M] [AddCommMonoid F] {ι : Type*} (
     ∑ e ∈ E, τ (g e * x * ↑(g e)⁻¹) = E.card • τ x := by
   rw [Finset.sum_congr rfl (fun e _ => hconj (g e) x), Finset.sum_const]
 
-/-! ## 2. Two-eigenvalue trace -/
+/-! ## 2. Two-eigenvalue trace
 
-section Field
-variable {F : Type*} [Field F] [CharZero F]
+Everything is division-free over a commutative ring: `qi` stands for `q⁻¹` (no relation is needed), and
+the content enters doubled twice, `4 C(λ) = A² - 4A + 4T(T+1)`, as in `weighted_twoRow_content`. -/
 
-/-- Trace of an element with eigenvalues `q` (multiplicity `mp`) and `-q⁻¹` (multiplicity `mm`). -/
-theorem twoEigen_trace (q f r mp mm : F) (hsum : mp + mm = f) (hdiff : mp - mm = f * r) :
-    q * mp - q⁻¹ * mm = f * ((q - q⁻¹) / 2 + (q + q⁻¹) / 2 * r) := by
-  linear_combination ((q - q⁻¹) / 2) * hsum + ((q + q⁻¹) / 2) * hdiff
+section Ring
+variable {R : Type*} [CommRing R]
 
-/-- Two-row content `C(A/2+T, A/2-T) = A²/4 - A + T(T+1)`, over a field. -/
-def twoRowC (A T : F) : F := A ^ 2 / 4 - A + T * (T + 1)
+/-- Trace of an element with eigenvalues `q` (multiplicity `mp`) and `-qi` (multiplicity `mm`), doubled:
+`2(q mp - qi mm) = (q - qi) f + (q + qi)(mp - mm)`, with `f = mp + mm`. -/
+theorem twoEigen_trace (q qi f mp mm : R) (hsum : mp + mm = f) :
+    2 * (q * mp - qi * mm) = (q - qi) * f + (q + qi) * (mp - mm) := by
+  linear_combination (q - qi) * hsum
 
-/-- `twoRowC` agrees with the proved doubled two-row content of `SymmetryContentIdentities`. -/
-theorem twoRowC_eq (a T : F) :
-    2 * twoRowC (2 * a) T = rowContent2 1 (a + T) + rowContent2 2 (a - T) := by
-  rw [twoRow_content]; unfold twoRowC; ring
+/-- Four times the two-row content: `4 C(A/2+T, A/2-T) = A² - 4A + 4T(T+1)`. -/
+def twoRowC4 (A T : R) : R := A ^ 2 - 4 * A + 4 * (T * (T + 1))
+
+/-- `twoRowC4` is twice the proved doubled two-row content of `SymmetryContentIdentities`. -/
+theorem twoRowC4_eq (a T : R) :
+    twoRowC4 (2 * a) T = 2 * (rowContent2 1 (a + T) + rowContent2 2 (a - T)) := by
+  rw [twoRow_content]; unfold twoRowC4; ring
 
 /-- CITED (Frobenius 1900; Ingram 1950; for the Hecke algebra the multiplicities are those at `q = 1`
 by Tits deformation, Geck–Pfeiffer 2000 §8.1). On the two-row Specht module `S^(A/2+T, A/2-T)` of
 dimension `f`, the generator `T_1` has eigenvalue `q` with multiplicity `mp` and `-q⁻¹` with
 multiplicity `mm`. Their difference is the transposition character, `χ(τ)/f = C(λ)/binom(A,2)`,
-written without division. Stated as a hypothesis class, not proved here. -/
-class FrobeniusTwoRowRatio (A T f mp mm : F) : Prop where
+written without division as `2A(A-1)(mp - mm) = f · 4C(λ)`. Stated as a hypothesis class, not proved
+here. -/
+class FrobeniusTwoRowRatio (A T f mp mm : R) : Prop where
   dim : mp + mm = f
-  ratio : A * (A - 1) * (mp - mm) = f * (2 * twoRowC A T)
+  ratio : 2 * A * (A - 1) * (mp - mm) = f * twoRowC4 A T
 
 /-- **Bond average.** Under the cited Frobenius ratio, `|E|` bond terms (each a conjugate of `T_1`) have
-trace `f |E| ((q - q⁻¹)/2 + (q + q⁻¹) C(λ)/(A(A-1)))` on the isospin-`T` Specht module, written
-without division. -/
-theorem bond_average (A T f mp mm q : F) (E : ℕ) [h : FrobeniusTwoRowRatio A T f mp mm] :
-    A * (A - 1) * ((E : F) * (q * mp - q⁻¹ * mm)) =
-      f * (E : F) * (A * (A - 1) * ((q - q⁻¹) / 2) + (q + q⁻¹) * twoRowC A T) := by
-  linear_combination (E : F) * A * (A - 1) * ((q - q⁻¹) / 2) * h.dim
-    + (E : F) * ((q + q⁻¹) / 2) * h.ratio
+trace `f |E| ((q - q⁻¹)/2 + (q + q⁻¹) C(λ)/(A(A-1)))` on the isospin-`T` Specht module. Written
+without division (multiplied by `4A(A-1)`):
+`4A(A-1) |E| (q mp - qi mm) = f |E| (2A(A-1)(q - qi) + (q + qi) · 4C(λ))`. -/
+theorem bond_average (A T f mp mm q qi : R) (E : ℕ) [h : FrobeniusTwoRowRatio A T f mp mm] :
+    4 * A * (A - 1) * ((E : R) * (q * mp - qi * mm)) =
+      f * (E : R) * (2 * A * (A - 1) * (q - qi) + (q + qi) * twoRowC4 A T) := by
+  linear_combination (E : R) * 2 * A * (A - 1) * (q - qi) * h.dim
+    + (E : R) * (q + qi) * h.ratio
 
-end Field
+end Ring
 
 /-! ## 3. Bounded coordination gives extensivity -/
 
 section Ordered
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
-/-- Pair weight of a bond count `E(A)`: the factor `2|E|/(A(A-1))` multiplying `C(λ)` in `bond_average`. -/
-def bondPairWeight (E : ℕ → ℕ) (A : ℕ) : F := 2 * (E A : F) / ((A : F) * ((A : F) - 1))
+/-- `α` is the pair weight of the bond count `E(A)`: `A(A-1) α(A) = 2|E(A)|`, i.e. `α = 2|E|/(A(A-1))`,
+the factor multiplying `C(λ)` in `bond_average`. -/
+class IsBondPairWeight (E : ℕ → ℕ) (α : ℕ → F) : Prop where
+  weight : ∀ A : ℕ, 2 ≤ A → (A : F) * ((A : F) - 1) * α A = 2 * (E A : F)
 
 /-- Bounded coordination: every nucleon has at most `z` bonds, so `2|E(A)| ≤ zA`. -/
 class BoundedCoordination (E : ℕ → ℕ) : Prop where
@@ -110,28 +117,27 @@ This is what any bounded bond graph satisfies (`bounded_of_coordination`). -/
 class BoundedPairWeight (α : ℕ → F) : Prop where
   bounded : ∃ c : F, ∀ A : ℕ, 2 ≤ A → 0 ≤ (A : F) * α A ∧ (A : F) * α A ≤ c
 
-theorem mul_bondPairWeight (E : ℕ → ℕ) (A : ℕ) (hA : 2 ≤ A) :
-    (A : F) * bondPairWeight E A = 2 * (E A : F) / ((A : F) - 1) := by
-  have h1 : (1 : F) < A := by exact_mod_cast hA
-  have hA0 : (A : F) ≠ 0 := by positivity
-  have hA1 : (A : F) - 1 ≠ 0 := sub_ne_zero.mpr (ne_of_gt h1)
-  unfold bondPairWeight
-  field_simp
-
 /-- Bounded coordination makes the bond pair weight `O(1/A)`, with `A·α(A) ≤ 2z`. -/
-instance bounded_of_coordination (E : ℕ → ℕ) [h : BoundedCoordination E] :
-    BoundedPairWeight (bondPairWeight (F := F) E) where
-  bounded := by
-    obtain ⟨z, hz⟩ := h.bound
-    refine ⟨2 * z, fun A hA => ?_⟩
-    have h1 : (1 : F) < A := by exact_mod_cast hA
-    have hpos : (0 : F) < (A : F) - 1 := sub_pos.mpr h1
-    rw [mul_bondPairWeight E A hA]
-    refine ⟨by positivity, ?_⟩
-    rw [div_le_iff₀ hpos]
-    have hzA : (2 * E A : F) ≤ z * A := by exact_mod_cast hz A
-    have hA2 : (2 : F) ≤ A := by exact_mod_cast hA
-    have hz0 : (0 : F) ≤ z := by positivity
+theorem bounded_of_coordination (E : ℕ → ℕ) (α : ℕ → F) [hw : IsBondPairWeight E α]
+    [h : BoundedCoordination E] : BoundedPairWeight α := by
+  obtain ⟨z, hz⟩ := h.bound
+  refine ⟨⟨2 * z, fun A hA => ?_⟩⟩
+  have hA2 : (2 : F) ≤ A := by exact_mod_cast hA
+  have hpos : (0 : F) < (A : F) - 1 := by linarith
+  have hw' : ((A : F) * α A) * ((A : F) - 1) = 2 * (E A : F) := by
+    rw [← hw.weight A hA]; ring
+  have hzA : (2 * E A : F) ≤ z * A := by exact_mod_cast hz A
+  have hz0 : (0 : F) ≤ z := by positivity
+  have hE0 : (0 : F) ≤ E A := by positivity
+  constructor
+  · by_contra hneg
+    push_neg at hneg
+    have : ((A : F) * α A) * ((A : F) - 1) < 0 := mul_neg_of_neg_of_pos hneg hpos
+    linarith
+  · by_contra hgt
+    push_neg at hgt
+    have h1 : (2 * (z : F)) * ((A : F) - 1) < ((A : F) * α A) * ((A : F) - 1) :=
+      mul_lt_mul_of_pos_right hgt hpos
     nlinarith
 
 /-- Bonds of range at most `N` among `A` strands: pairs `i < j < A` with `j ≤ i + N`. -/
@@ -164,15 +170,19 @@ instance boundedCoordination_of_range (N : ℕ) :
 /-- A tree (exactly `A - 1` bonds) gives `A · α(A) = 2` for every `A ≥ 2`: the exact `c/A` law with
 `c = 2`. `ExtensivePairWeight` also asks for `A = 1`, where a lone nucleon has no bond, so it holds
 only from `A = 2` on. -/
-theorem tree_weight (A : ℕ) (hA : 2 ≤ A) :
-    (A : F) * bondPairWeight (fun B => B - 1) A = 2 := by
-  have h1 : (1 : F) < A := by exact_mod_cast hA
-  have hA1 : (A : F) - 1 ≠ 0 := sub_ne_zero.mpr (ne_of_gt h1)
-  rw [mul_bondPairWeight _ A hA]
+theorem tree_weight (α : ℕ → F) [hw : IsBondPairWeight (fun B => B - 1) α] (A : ℕ) (hA : 2 ≤ A) :
+    (A : F) * α A = 2 := by
+  have hA2 : (2 : F) ≤ A := by exact_mod_cast hA
+  have hpos : (0 : F) < (A : F) - 1 := by linarith
   have hc : ((A - 1 : ℕ) : F) = (A : F) - 1 := by
     rw [Nat.cast_sub (by omega)]; simp
-  simp only [hc]
-  field_simp
+  have h := hw.weight A hA
+  simp only [hc] at h
+  have h' : ((A : F) - 1) * ((A : F) * α A) = ((A : F) - 1) * 2 := by linear_combination h
+  rcases lt_trichotomy ((A : F) * α A) 2 with hlt | heq | hgt
+  · have := mul_lt_mul_of_pos_left hlt hpos; linarith
+  · exact heq
+  · have := mul_lt_mul_of_pos_left hgt hpos; linarith
 
 omit [IsStrictOrderedRing F] in
 /-- An exactly extensive weight in the sense of `ExtensivePairWeight` is `BoundedPairWeight` when its

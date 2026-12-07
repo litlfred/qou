@@ -1,7 +1,7 @@
 # Extensivity of the isospin term from bond locality (2026-12-07)
 
 Issue #12639, bean `qou-8d6i` (strategy Critique 1, lead L1). Scope (a): diagnostic, nothing is wired, and no
-measured value enters any statement. Lean: `QOU/Nuclear/BondCountExtensivity.lean`, sorry-free, with axioms
+measured value enters any statement. Lean: `QOU/Nuclear/BondCountExtensivity.lean`, sorry-free, division-free over a commutative (ordered) ring, with axioms
 propext, Classical.choice and Quot.sound only. Exact check: `computations/probes/bond_count_extensivity/`, whose
 preregistration was committed before the run (56d193d7e).
 
@@ -39,7 +39,7 @@ locality supply it?
 |---|---|
 | A trace invariant under conjugation sends `Σ_{e∈E} g_e x g_e⁻¹` to `\|E\| τ(x)` | `sum_conj_trace` |
 | Under the cited Frobenius ratio, the bond sum averages on `S^λ` to `\|E\|[(q−q⁻¹)/2 + (q+q⁻¹)/2 · C(λ)/binom(A,2)]` | `bond_average`, class `FrobeniusTwoRowRatio` (cited) |
-| Bounded coordination `2\|E\| ≤ zA` gives `0 ≤ A·α(A) ≤ 2z` for the pair weight `α = 2\|E\|/(A(A−1))` | `bounded_of_coordination` |
+| Bounded coordination `2\|E\| ≤ zA` gives `0 ≤ A·α(A) ≤ 2z` for the pair weight `α = 2\|E\|/(A(A−1))` | `bounded_of_coordination`, class `IsBondPairWeight` |
 | Bonds of range at most `N` number at most `N·A`, so `z = 2N` | `card_rangePairs_le`, `boundedCoordination_of_range` |
 | A tree (`A − 1` bonds) gives `A·α(A) = 2` exactly, for every `A ≥ 2` | `tree_weight` |
 | `ExtensivePairWeight` implies the weaker `BoundedPairWeight` | `bounded_of_extensive` |
