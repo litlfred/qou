@@ -147,3 +147,35 @@ Galois, sitting over the second. Bring "sits in between" only in that sense: `B 
 
 None blocking. A content-block change (a remark recording §4's table in the Bring chapter) would
 need the owner's go; not made.
+
+## 7. Round 2 preregistration (owner 03:04Z: *"Keep trying to derive it"*)
+
+Written before any proof of this round. Exact algebra and Lean only; no numerical probe.
+
+Targets and what would count:
+
+* **P1, linear symmetries of the quantum plane.** Claim to test: if `uv = q vu` and `u², uv, v²`
+  are linearly independent, a linear substitution `(u, v) ↦ (au + bv, cu + dv)` preserves the
+  relation only if `(1 − q) ac = (1 − q) bd = (q⁻¹ − q) bc = 0`; so for `q² ≠ 1` only the diagonal
+  torus acts, and the antidiagonal half-turn sends `O_q` to `O_{q⁻¹}`. Success: Lean proof. This
+  would explain from the quantum plane alone why the icosahedral group returns only at `q = ±1`.
+* **P2, quantum Frobenius at `q = e^{iπ/5}`.** Claim: `uⁿ vᵐ = q^{nm} vᵐ uⁿ`, so at `q¹⁰ = 1` the
+  elements `u¹⁰, v¹⁰` are central, and a commutative algebra over `R[s, t]` (Bring's coordinate
+  ring over the degree-3 projection) base-changes along `s ↦ u¹⁰, t ↦ v¹⁰` to a noncommutative
+  algebra. Success: Lean definition with its algebra structure, plus the centrality lemma. Failure
+  mode to report: no `A₅` action on the result beyond the central part.
+* **P3, Hopf–Galois for the non-Galois degree-3 map.** Literature: Greither–Pareigis, J. Algebra
+  106 (1987) 239: Hopf–Galois structures on a separable `L/K` with Galois closure group `G` and
+  point stabiliser `G'` correspond to regular subgroups of `Perm(G/G')` normalised by `G`. Claim
+  to test: for `G = S₃` on 3 points the only regular subgroup is `A₃`, and it is normal. Success:
+  Lean (`decide`). Consequence (cited theorem): Bring's degree-3 function-field extension has
+  exactly one Hopf–Galois structure, non-classical.
+* **P4, the `√5` swap in the Podleś framework.** Claim: `R ⊕ R√5` is strongly `ℤ/2`-graded when
+  `5` is a unit, so by Ulbrich it is `R[ℤ/2]`-Hopf–Galois: the Galois swap and the Podleś `U(1)`
+  are instances of one theorem (`strongly_graded_of_one_le`). Success: Lean.
+* **P5, FiveTwo rewire.** Claim: `dVdy = 0` follows from cancellation of the three wraps, with no
+  analytic bound. Success: Lean theorem whose only archimedean input is `arg_argLike`, and the
+  strangler ratchet stays clean.
+
+Would refute the owner's "should be equivalent" at generic `q`: P1 holding (no linear `A₅` on the
+quantum plane for `q² ≠ 1`).
