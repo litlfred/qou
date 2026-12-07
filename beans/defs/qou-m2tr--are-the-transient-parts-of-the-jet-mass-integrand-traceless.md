@@ -16,3 +16,7 @@ See docs/audits/2026-12-07-mtower-m2tr-transient-traces.md. Finite type proved (
 ## 2026-12-07 part 2 (owner pick "Research false-theta sums"), commit f050bdab9 on #12881
 
 Lawrence–Zagier radial limit does not apply (symmetric two-sided sum). Perturbative zeta scheme Z gives 0 for trefoil and figure-eight at every order up to h^8 (even polynomials in N divisible by N², trivial zeros) and for the trefoil level-1 cable at h^0, h^2. Dichotomy: finite tower ⇒ conj iff stationary; regularised Peter–Weyl ⇒ conj holds vacuously (all traces 0). Open: a third kind of tower (infinite, base trace ≠ 0); the MMR expansion still needs ingesting.
+
+## 2026-12-07 part 3 (owner 13:58Z: assume the conjecture false; work the higher levels), commit 5b16a6311 on #12881
+
+Lean JetLevelTower: A_N = A_0(1+e)^N; transients telescope; shift-invariant infinite tower = 0. Candidate calculi E (3V0, V2, V0+V2, V1) computed: trivial E only rescales; nontrivial E is a colour walk whose normalised invariants do not settle. Open: owner's choice of E and of the readout (finite level vs normalised vs slot functional).
