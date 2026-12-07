@@ -16,6 +16,7 @@ export default remark({
     "def:coulomb-charge",
     "def:mass-identity",
     "def:electron-knot",
+    "def:antiparticle-mass-readout",
   ],
   tags: ["appendix", "standard-model", "lepton", "generation", "linking-number"],
   authorNotes: [

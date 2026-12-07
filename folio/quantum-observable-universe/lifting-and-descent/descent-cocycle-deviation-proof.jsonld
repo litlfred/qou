@@ -5,16 +5,17 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-descent-cocycle-deviation",
+  "@id": "papers/quantum-observable-universe/blocks/rem-descent-cocycle-deviation-computation",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:descent-cocycle-deviation",
-  "kind": "proof",
-  "title": "Proof of the cocycle deviation formula",
+  "label": "rem:descent-cocycle-deviation-computation",
+  "kind": "remark",
+  "title": "When the cocycle deviation recursion holds",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-descent-cocycle-deviation"
+    "papers/quantum-observable-universe/blocks/rem-descent-cocycle-deviation",
+    "papers/quantum-observable-universe/blocks/prop-descent-condition"
   ],
   "text": "descent-cocycle-deviation-proof.md",
   "provenance": "authored"

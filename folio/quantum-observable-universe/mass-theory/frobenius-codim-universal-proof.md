@@ -1,3 +1,5 @@
+The computation is one line once $C_{\dim_q}$ is written in the basis of central primitive idempotents: each coefficient was chosen to cancel the block's own trace, so each block contributes $1/\dim_q(\lambda)$. The rest of the block records what this does and does not determine, and evaluates the sum in examples.
+
 *Since $p_\lambda$ is central and primitive in $Z(A)$, and each
 $p_\lambda$ is $\tau$-dual to itself up to the scalar
 $\tau(p_\lambda)$, linearity of $\tau$ gives*
@@ -22,7 +24,7 @@ $$
    (central idempotents + duality).*
 2. *The $q$-dimension $\dim_q(\lambda)$ is the categorical
    **quantum trace** of the identity on the simple module
-   $V_\lambda$ — intrinsic to a ribbon-category / rigid-monoidal
+   $V_\lambda$, defined by the ribbon (rigid-monoidal)
    structure.*
 3. *In the equivalence between Frobenius algebras and 2D TQFTs
    (Atiyah–Segal / Abrams 1996 / Kock 2004 §2), every element of
@@ -65,7 +67,7 @@ self-duality.*
 3. *$A = $ group algebra $\mathbb{C}[G]$ with $\tau = $ uniform
    (Haar) trace.  $\dim_q = \dim$ (classical). Then
    $\tau(C_{\dim_q}) = \sum_\lambda 1/\dim(\lambda)$, the
-   **reciprocal-dimension character sum** — a known group-theoretic
+   reciprocal-dimension character sum, a known group-theoretic
    invariant related to the number of conjugacy classes via the
    first-orthogonality identity.*
 
@@ -110,14 +112,13 @@ and must be dropped, so the bound $\geq 2$ does not hold there; at $n = 3$
 the sum over $\widehat{A}^{\circ} = \{(3), (2,1)\}$ is $1 + 1/[2]_q$.*
 
 **Independence of the vortex $\varrho$.**
-*$\tau(C_{\dim_q}^{(A)})$ is **independent of the
-specific vortex $\varrho$** — it depends only on the algebra
+*$\tau(C_{\dim_q}^{(A)})$ does not depend on the
+vortex $\varrho$: it depends only on the algebra
 $A$ (equivalently on $n$ and $q$), not on the braid word
-$\sigma_w$ representing $\varrho$.  This is both a **feature** and a
-**limitation**:*
+$\sigma_w$ representing $\varrho$.  This has two consequences:*
 
-* *Feature (universality):* *Every vortex on $H_3(R, q)$ —
-  :refterm[proton]{#categorical-proton} $(uud)$, :refterm[neutron]{#categorical-neutron} $(udd)$, any nucleon-like trefoil —
+* *Feature (universality):* *Every vortex on $H_3(R, q)$, whether
+  :refterm[proton]{#categorical-proton} $(uud)$, :refterm[neutron]{#categorical-neutron} $(udd)$ or any other nucleon-like trefoil,
   inherits the same additive offset, $(2 + 1/[2]_q) \cdot m_e$ with
   every block included (not available at $z = q^3/(q^2+1)$, see above).  Mass differences between nucleons come entirely
   from the descended $|\mathrm{tr}_M|$ and brane-tower pieces,
@@ -125,12 +126,12 @@ $\sigma_w$ representing $\varrho$.  This is both a **feature** and a
 * *Limitation (vortex-blind):* *The Frobenius correction cannot
   by itself distinguish $\varrho_{\mathfrak{p}}$ from
   $\varrho_{\mathfrak{n}}$ or any other trefoil-like vortex.
-  Vortex-dependent corrections — e.g. chirality factors
+  Vortex-dependent corrections, such as the chirality factors
   $\{1+h, 1-h^2, (1-h^2)^2\}$ per
-  ([figure-eight BW coefficients](#conj:six-term-mass-formula-complete))
+  ([figure-eight BW coefficients](#def:six-term-mass-expression))
   or knot-factor Frobenius pairings per
   ([knot-factor Frobenius pairing](#conj:knot-factor-frobenius-pairing))
-  — are separate structural terms beyond $\tau(C_{\dim_q})$.*
+  are separate structural terms beyond $\tau(C_{\dim_q})$.*
 
 *The unified mass formula
 ([unified knot mass](#conj:knot-mass-formula-unified)) therefore has
@@ -142,14 +143,14 @@ three tiers:*
    co-Casimir $\tau(C_{\dim_q}^{(A)})$.*
 3. *Isotope-specific (vortex-dependent but structural):
    chirality / knot-factor coefficients from
-   the [six-term mass formula](#conj:six-term-mass-formula-complete).*
+   the [six-term mass expression](#def:six-term-mass-expression).*
 
 **Consistency.**
 
 1. *At $q = 1$ (:refterm[classical limit]{#classical-limit-functor}): $\dim_q \to d_\lambda$ and
    $\tau(p_\lambda) \to d_\lambda^2/|G|$ (normalised group-algebra trace), so
    $C_{\dim_q}$ reduces to $\sum_\lambda |G|/d_\lambda^3 \cdot p_\lambda$
-   and its trace is $\sum_\lambda 1/d_\lambda$ — the classical
+   and its trace is $\sum_\lambda 1/d_\lambda$, the classical
    reciprocal-dimension sum.*
 2. *In the "single-vortex" case $A = H_3(R, q)$, three blocks
    $\{(3), (2,1), (1,1,1)\}$ with $q$-dims $\{1, [2]_q, 1\}$
@@ -157,12 +158,10 @@ three tiers:*
    included. At $z = q^3/(q^2+1)$, $\tau(p_{(1,1,1)}) = 0$, so the
    $(1,1,1)$ term is undefined and the sum over the surviving blocks
    is $1 + 1/[2]_q$.*
-3. *The self-duality $\lambda \leftrightarrow \lambda'$ is the
-   **categorical shadow** of the Young-diagram transpose
+3. *The self-duality $\lambda \leftrightarrow \lambda'$ comes from the Young-diagram transpose
    symmetry of the Hecke algebra, which in turn descends from
    the Hecke relation $\sigma_i^2 = (q - q^{-1}) \sigma_i + 1$ admitting
-   two eigenvalues $(q, -q^{-1})$ — the source of all
-   $q$-deformation structure in the paper.*
+   two eigenvalues $(q, -q^{-1})$.*
 
 ## Explicit closures by partition count $n$
 
@@ -178,7 +177,7 @@ The partition counts:
 | $n$ | $p(n)$ | conj. pairs | self-conj. | nucleus covered |
 |----:|-------:|------------:|-----------:|-------------------|
 | $3$ | $3$ | $1$ | $1$ ((2,1)) | $\mathfrak{p}, \mathfrak{n}$ (single-vortex) |
-| $6$ | $11$ | $5$ | $1$ ((3,2,1)) | ${}^{4}$He (H_{12} block; ) |
+| $6$ | $11$ | $5$ | $1$ ((3,2,1)) | ${}^{4}$He ($H_{12}$ block) |
 | $7$ | $15$ | $7$ | $1$ ((4,1,1,1)) | A $\ge$ 5 nuclei |
 | $8$ | $22$ | $10$ | $2$ ((4,2,1,1), (3,3,2)) | ${}^4$He / ${}^{16}$O / ${}^{20}$Ne |
 

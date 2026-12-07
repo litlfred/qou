@@ -22,6 +22,7 @@ export default definition({
   },
   tags: ["eightfold", "flavour", "axiom-datum", "volume-form"],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Provenance relocated from the block prose by the voice-leak drain (qou-d4kh, 2026-12-07); see docs/coordination/owner-rulings.md for each ruling: Since the 2026-12-05 owner ruling > $W$ is read; (owner ruling 2026-12-05: keep shared, do not split)" },
     {
       kind: "refined-framing",
       date: "2026-12-05",

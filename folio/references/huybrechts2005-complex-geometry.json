@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "huybrechts2005-complex-geometry",
+  "type": "book",
+  "title": "Complex Geometry: An Introduction",
+  "author": [
+    {
+      "family": "Huybrechts",
+      "given": "Daniel"
+    }
+  ],
+  "collection-title": "Universitext",
+  "publisher": "Springer",
+  "publisher-place": "Berlin, Heidelberg",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "ISBN": "978-3-540-21290-4",
+  "DOI": "10.1007/b137952",
+  "note": "Metadata read 2026-12-07 from the publisher page https://link.springer.com/book/10.1007/b137952. Cited for the Kähler identities (§3.1). Not held."
+}

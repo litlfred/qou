@@ -1,9 +1,3 @@
-> **Superseded.** The scalar :refterm[aether]{#aether} density $\rho_q = 1/\hbar_q^2$ used
-> below is the structurally-wrong leading-order ansatz; the operator-valued
-> form supersedes it ([`mass-endomorphism-tower`](mass-endomorphism-tower.md));
-> the canonical replacement is the operator-valued $A^\lambda_{\mu, \nu}(I)$
-> graded expansion [graded expansion of $\rho_K$](rho-k-graded-expansion.md).
-
 **Conjecture (Algebraic-geometric dilogarithm equivalence) (conditional on [shared-denominator cusp holonomy](#conj:shared-denominator-cusp-holonomy)).**
 *The categorical Markov trace of the nonabelian multiplicative integral
 over a lifted transient crossing
@@ -39,24 +33,6 @@ $$
 
    *where $z(x)$ is the shape parameter of the ideal tetrahedron
    $\Delta_{z(x)}$ that triangulates $K_S$.*
-
-3. *(**Mass formula.**) The $\tau_{\mathrm{arch}}$-image of the
-   transient mass element is*
-
-$$
-  \tau_{\mathrm{arch}}\!\bigl(\mathfrak{m}^{\mathrm{trans}}(\varrho)\bigr)
-  \;=\;
-  \rho_q \cdot
-  \!\!\sum_{S \subseteq \{0,\dots,n-2\}}\!\!
-  D\bigl(z(\lvert V_S\rvert)\bigr)
-  \;=\;
-  \rho_q \cdot
-  \mathrm{Vol}_{\mathrm{hyp}}(S^3 \setminus K),
-$$
-
-   *recovering the JSJ piecewise sum used in the canonical binding-
-   energy pipeline (cf.
-   [Φ$_q$-tower JSJ bridge](#rem:phi-q-tower-jsj-bridge)).*
 
 **Note — what $n$ is, and it is not pinned.** Clause (1) counts $n$ ideal
 tetrahedra because that is what the carrier of the bijection

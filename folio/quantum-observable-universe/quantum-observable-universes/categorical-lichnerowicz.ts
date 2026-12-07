@@ -3,10 +3,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   authorNotes: [
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration qDirac rewrites with the Weitzenböck and Cartan--Clifford identities, which are fields of its input structure; the identity $\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 + \\tfrac14\\mathrm{Sc}_q$ and the vanishing of $\\mathrm{Sc}_q$ on the Bring background are not derived." },
+    { kind: "caveat", date: "2026-12-07", body: "Owner ruling 2026-12-07 (issue #12793, Dolbeault--Dirac reading): the earlier claim that $\\mathrm{Sc}_q = 0$ on the Bring background is withdrawn for the hyperbolic metric ($R = -2$). The algebraic steps of the Dolbeault reading (block-diagonal square, Clifford relation, the Kähler identity in complex dimension one, integration by parts from a closed trace) are proved in Lean in QOU.Lichnerowicz.DolbeaultDirac; the Chern-connection and closed-trace inputs are hypotheses." },
   ],
   label: "prop:categorical-lichnerowicz",
   title:
-    "Categorical Lichnerowicz: $\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 + \\tfrac{1}{4}\\,\\mathrm{Sc}_q$",
+    "Categorical Lichnerowicz identity from a $q$-Weitzenböck identity",
   tags: [
     "lichnerowicz",
     "weitzenbock",
@@ -29,6 +30,7 @@ export default proposition({
   cites: [
     "lichnerowicz1963",
     "woronowicz1989",
+    "huybrechts2005-complex-geometry",
   ],
   lean: {
     ref: "qou:QOU.Lichnerowicz.qDirac",

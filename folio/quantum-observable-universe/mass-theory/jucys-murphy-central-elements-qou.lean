@@ -1,5 +1,6 @@
 import QOU.Core.Basic
 import HeckeTemperleyLieb.YoungDiagramCells
+import HeckeTemperleyLieb.GeneralNJucysMurphyAndBernsteinCenter
 
 /-!
 # Jucys–Murphy central elements at the QOU substrate
@@ -41,7 +42,7 @@ namespace QOU.BraidKnot
     its definition here other than that it exists. -/
 structure HeckeJMSpectrum (R : Type*) [CommRing R] (q : R) (n : ℕ) where
   /-- The algebra (placeholder; full Hecke algebra is on
-      qou:QOU.BraidKnot.HeckeAlgebra). -/
+      qou:QOU.SchurWeyl.Hecke, the canonical σ-form). -/
   algebra : Type*
   /-- The algebra carries a ring structure (the Iwahori–Hecke algebra
       `H_n(q)`); needed for the multiplicative statements below. -/
@@ -165,5 +166,38 @@ theorem jm_pair_symm_commute {A : Type*} [Ring A] (σ Jk Jk1 hA : A)
   · rw [mul_add, h1, h2, mul_sub, hcen Jk1, add_mul]; abel
   · have h3 : (σ - hA) * Jk1 = Jk * σ := by rw [sub_mul, h2]; abel
     rw [← mul_assoc, h1, mul_assoc, h3, ← mul_assoc, ← hcomm]
+
+/-! ## Commutation and centrality, derived from the Hecke relations
+
+The two structural fields `jm_commutes` and `esymmJM_central` of `HeckeJMSpectrum`
+are not needed as assumptions: both are theorems about the Iwahori–Hecke algebra
+`H_{n+1}(q) = QOU.SchurWeyl.Hecke R q qi n` itself, over every commutative ring `R`.
+The Jucys–Murphy elements are the multiplicative ones, `J_0 = 1`,
+`J_{k+1} = σ_k J_k σ_k`
+(`HeckeTemperleyLieb.GeneralNJucysMurphyAndBernsteinCenter.heckeJMFin`), and
+`e_d(J_0, …, J_n)` is the degree-`d` elementary symmetric polynomial
+(`heckeJMElemSymm`, the Pascal recursion `e_d(x_0..x_m) = e_d(x_0..x_{m-1}) + e_{d-1}(x_0..x_{m-1}) x_m`).
+Commutation needs only the braid relations; centrality uses the quadratic relation
+through `q * qi = 1`. The Murphy spectrum equation (`spectrum_theorem`) is still a field. -/
+
+open HeckeTemperleyLieb.GeneralNJucysMurphyAndBernsteinCenter in
+/-- **The Jucys–Murphy elements of `H_{n+1}(q)` pairwise commute**, over any commutative
+ring `R`, from the braid relations alone (no quadratic relation, no `q * qi = 1`). -/
+theorem jm_elements_commute_hecke (R : Type*) [CommRing R] (q qi : R) (n : ℕ)
+    (j k : Fin (n + 1)) :
+    heckeJMFin R q qi n j * heckeJMFin R q qi n k =
+      heckeJMFin R q qi n k * heckeJMFin R q qi n j :=
+  heckeJM_comm R q qi n j k
+
+open HeckeTemperleyLieb.GeneralNJucysMurphyAndBernsteinCenter in
+/-- **Elementary symmetric polynomials in the Jucys–Murphy elements are central in
+`H_{n+1}(q)`**, over any commutative ring `R` with `q * qi = 1`: for every degree `d`
+and every `x`, `e_d(J_0, …, J_n) · x = x · e_d(J_0, …, J_n)`. Derived from the Hecke
+relations (Bernstein cross relations `T_k J_{k+1} − J_k T_k = (q − qi) J_{k+1}`),
+not assumed. -/
+theorem jm_esymm_central_hecke (R : Type*) [CommRing R] {q qi : R} (hqi : q * qi = 1)
+    (n d : ℕ) (x : QOU.SchurWeyl.Hecke R q qi n) :
+    heckeJMElemSymm R q qi n d * x = x * heckeJMElemSymm R q qi n d :=
+  heckeJM_elemSymm_central R hqi n d x
 
 end QOU.BraidKnot

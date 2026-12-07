@@ -938,6 +938,51 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "critical",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice only; the counterexample (standard contact R^3, alpha = x Theta) still applies. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean: `bridge : τ.map (π_V ≫ d) = contactOp` is a structure field and the theorem returns it (self-assuming); `contactOp` is an arbitrary morphism, not Θ∧ℒ_ξ. Narrative: Cartan gives π_V(dα) = Θ∧ι_ξdα = Θ∧(ℒ_ξα − dι_ξα); the step \"because ℒ_ξΘ = 0 the identity π_V(dα) = Θ∧ℒ_ξα holds in all cases\" is false. Counterexample: standard contact ℝ³, Θ = dz − y dx, ξ = ∂_z, α = xΘ. Then ℒ_ξα = 0, so Θ∧ℒ_ξα = 0, but ι_ξdα = −dx and Θ∧ι_ξdα = −dz∧dx ≠ 0. The bridge holds only for horizontal α (ι_ξα = 0)"
+      },
+      {
+        "field_hash": {
+          "md": "a8916a57d6be",
+          "ts": "d66adfa96623"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:27:08.000Z",
+        "reviewed_sha": "fa3866476572e6ed743b8db2fde9259603e8097f",
+        "notes": "The R^3 counterexample targeted the old 'all cases' claim, now gone: the statement's bottom arrow is Theta wedge iota_xi d, proved for every alpha from the splitting, and Theta wedge L_xi only on horizontal forms (counterexample kept as the reason). Remaining gap made explicit: tau(pi_V) = projection onto Theta wedge Omega_H is a realisation hypothesis (weight is not the same as lying along Theta), as in the Lean field 'bridge'."
+      },
+      {
+        "field_hash": {
+          "md": "8a68f84019ba",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:47.000Z",
+        "reviewed_sha": "333fc06eb793175bd02979708272ae5104a8ea9c",
+        "notes": "Statement now assumes the realisation hypothesis tau o pi_V = (Theta wedge iota_xi) o tau; the proof derives the square from it via the splitting of forms and Cartan's formula, and the horizontal restriction for d_q, so nothing beyond the statement's hypothesis is assumed."
+      },
+      {
+        "field_hash": {
+          "md": "6d3d0d2cc14e",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T15:45:16.000Z",
+        "reviewed_sha": "9c4af644b5e92d602daee39c1876d677dd467173",
+        "notes": "With pi_V the contact projection Theta_A wedge iota_xi, tau o pi_V = (Theta wedge iota_xi) o tau is derived from the stated hypothesis that tau carries the Reeb data to the Reeb data compatibly with wedge, contraction and d; the square and the horizontal d_q then follow from the splitting and Cartan's formula. Lean assumes the square itself, as the proof says."
       }
     ],
     "da-lean-narrative-divergence": [

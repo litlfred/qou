@@ -922,6 +922,36 @@
         "severity": "major",
         "evidence": "The ħ identity checks out exactly. But \"quantum energy\" is never defined, the Taylor step assumes differentiability of 𝔖_q, and item (3) is a physical reading the proof does not touch.",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "bc3c5aef931d",
+          "ts": "14df3fc97607"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:20:42.000Z",
+        "reviewed_sha": "0a8fa13c5ed3a95fda2c86f965283b7a181d3076",
+        "notes": "Rewritten: (1) is derived exactly; (2) now states the regularity it needs (differentiable with Lipschitz chord slope, Lean field chordSlope_lipschitz) and says the part is conditional on it; (3) drops the physical reading (variational equations, Frobenius continuity) and proves only that the quantum data leave the classical sign free. Remaining issues are in the statement: 'quantum energy' is not defined there (the proof reads it as hbar_q) and the Taylor regularity is not a stated hypothesis. Owner item."
+      },
+      {
+        "field_hash": {
+          "md": "c954692c08e3",
+          "ts": "14df3fc97607"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:48:54.000Z",
+        "reviewed_sha": "1878495ae1a70464ca6dd47cc0e290f515da64ea",
+        "notes": "The statement now names hbar_q as the measure of quantum energy, takes q > 0, and assumes the action is C^{1,1} near q; the proof derives (1) exactly, gets the O(delta q^2) remainder from the Lipschitz derivative via the chord-slope bound (Lean field chordSlope_lipschitz), and shows (3) by two classical energies with opposite signs."
       }
     ],
     "da-lean-narrative-divergence": [

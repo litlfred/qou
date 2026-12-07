@@ -1,11 +1,12 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
 /**
  * Neutron-proton mass splitting from quark crossing change.
  */
-export default proposition({
-  label: "prop:neutron-proton-splitting",
+export default remark({
+  label: "rem:neutron-proton-splitting",
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Reclassified from a proposition to a remark: its only support is a fit or a comparison with measured data, so it is not proved (owner card 2026-12-07, thread \"Write mass-theory narrative proofs\")." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): the Lean formalization states only the model value." },
     {
       kind: "status",

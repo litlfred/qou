@@ -36,12 +36,19 @@ open QOU.Mathlib QOU.BraidKnot.TableauContent
 
 variable {μ : YoungDiagram}
 
-open Classical in
+/-- The `Nat.pair` codes of the cells of `μ` carrying entry `k`. -/
+def cellCodes (T : StandardYoungTableau μ) (k : ℕ) : Finset ℕ :=
+  (μ.cells.filter (fun x => T.entry x.1 x.2 = k)).image (fun c => Nat.pair c.1 c.2)
+
 /-- **The cell holding entry `k`** — the inverse of the bijective filling. For `k`
     in the value range `{1,…,|μ|}` the filling's surjectivity gives a (unique) cell;
-    off-range it defaults to `(0,0)`. Noncomputable (choice on surjectivity). -/
-noncomputable def cellOf (T : StandardYoungTableau μ) (k : ℕ) : ℕ × ℕ :=
-  if h : ∃ c ∈ μ.cells, T.entry c.1 c.2 = k then h.choose else (0, 0)
+    off-range it defaults to `(0,0)`. Constructive (owner card 2026-12-05, epic
+    qou-4ljd): the cells carrying `k` form a finite set, and the cell is read off the
+    least `Nat.pair` code among them found by `Nat.find` (none gives `(0,0)`). -/
+def cellOf (T : StandardYoungTableau μ) (k : ℕ) : ℕ × ℕ :=
+  if h : (cellCodes T k).Nonempty then
+    Nat.unpair (Nat.find (p := (· ∈ cellCodes T k)) h)
+  else (0, 0)
 
 /-- **Generator axial distance** `ρ = c(cell of i+1) − c(cell of i)`: the axial
     distance of the generator pair `(i, i+1)` in `T`, the `ρ` of the seminormal
@@ -54,9 +61,14 @@ noncomputable def generatorRho (T : StandardYoungTableau μ) (i : ℕ) : ℤ :=
 theorem cellOf_spec (T : StandardYoungTableau μ) {k : ℕ}
     (hk : ∃ c ∈ μ.cells, T.entry c.1 c.2 = k) :
     cellOf T k ∈ μ.cells ∧ T.entry (cellOf T k).1 (cellOf T k).2 = k := by
-  classical
-  rw [cellOf, dif_pos hk]
-  exact ⟨hk.choose_spec.1, hk.choose_spec.2⟩
+  obtain ⟨c, hc, hck⟩ := hk
+  have hne : (cellCodes T k).Nonempty :=
+    ⟨Nat.pair c.1 c.2, Finset.mem_image.2 ⟨c, Finset.mem_filter.2 ⟨hc, hck⟩, rfl⟩⟩
+  obtain ⟨d, hd, hde⟩ := Finset.mem_image.1 (Nat.find_spec hne)
+  have hcell : cellOf T k = d := by
+    rw [cellOf, dif_pos hne, ← hde, Nat.unpair_pair]
+  rw [hcell]
+  exact Finset.mem_filter.1 hd
 
 /-- The generator axial distance is antisymmetric in the two entries:
     `ρ(i, i+1) = −ρ(i+1, i)` (via `TableauContent.axialDistance_antisymm`) — the

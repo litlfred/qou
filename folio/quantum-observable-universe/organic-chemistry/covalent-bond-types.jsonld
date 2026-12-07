@@ -14,7 +14,7 @@
   "kind": "definition",
   "title": "Covalent bond (shared Hopf links)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-metallic-character-knot"
+    "papers/quantum-observable-universe/blocks/rem-metallic-character-knot"
   ],
   "tags": [
     "covalent-bond",

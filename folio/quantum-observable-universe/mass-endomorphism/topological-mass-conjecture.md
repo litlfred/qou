@@ -9,11 +9,11 @@ $$
   \bigl\lVert\Phi_q(z_i)\bigr\rVert,
 $$
 
-where $\Phi_q(z_i)$ gives the quantum dilogarithm ([quantum dilogarithm](#cor:quantum-dilogarithm)) evaluated at the $i$-th blow-up centre $z_i$, and $\varrho_0$ forms the unknot core of $\varrho$.
+where $\Phi_q(z_i)$ gives the quantum dilogarithm ([quantum dilogarithm](#conj:quantum-dilogarithm)) evaluated at the $i$-th blow-up centre $z_i$, and $\varrho_0$ forms the unknot core of $\varrho$.
 
 ## Relationship to the proved theorem
 
-The analogous decomposition for morphisms supported along the recursive brane tower ([recursive brane tower](#def:recursive-brane-tower)) is itself conjectural ([Topological Decomposition of Mass](#conj:topological-mass)); only its upper bound is proved ([upper bound](#prop:topological-mass-upper-bound)). That conjecture uses the :refterm[descent]{#descent} involution $\hat\tau_n$ and Frobenius categorical traces to split $\mathfrak{m}(\varrho)$ into descended and transient parts.
+The analogous decomposition for morphisms supported along the recursive brane tower ([recursive brane tower](#def:recursive-brane-tower)) is itself conjectural ([Topological Decomposition of Mass](#conj:topological-mass)); only its upper bound is proved ([upper bound](#prop:topological-mass-upper-bound)). That conjecture uses the :refterm[descent projection]{#descent-involution} $\hat\tau_n$ and Frobenius categorical traces to split $\mathfrak{m}(\varrho)$ into descended and transient parts.
 
 The present conjecture concerns the vortex case: $\varrho$ forms a closed cycle whose support does not necessarily factor through a finite brane-tower extension. The holonomy $\mathrm{Hol}_{\nabla_A}$ along $\varrho_0$ (the flat gauge-field holonomy of the base-level connection) replaces the :refterm[descent]{#descent}-trace part. The quantum-dilogarithm sum captures the transient blow-up contributions at the exceptional divisors of the brane boundary $\partial A$.
 

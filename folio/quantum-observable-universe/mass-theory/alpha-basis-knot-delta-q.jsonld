@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-torus-knot-top-channel-decoration",
     "papers/quantum-observable-universe/blocks/prop-alpha-em-categorical-trace-ratio"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-alpha-basis-knot-delta-q"
+  ],
   "tags": [
     "alpha-basis-knot",
     "q-dimension",

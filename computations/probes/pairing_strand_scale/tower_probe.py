@@ -13,6 +13,7 @@ from flint import arb, arb_mat, acb_mat, fmpq, ctx
 PREC = 240
 ctx.prec = PREC
 from qou_substrate.exact import q0_ball
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 from qou_substrate.constants import M_P_MEV_STR
 STRIDE = int(sys.argv[1]) if len(sys.argv) > 1 else 1
 ex = lambda s: arb(fmpq(Q(str(s)).numerator, Q(str(s)).denominator))
@@ -115,7 +116,14 @@ bins = [(17, 30), (31, 56), (57, 100), (101, 150), (151, 220), (221, 400)]
 def median(v):
     v = sorted(v, key=lambda x: float(x.mid())); n = len(v)
     return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
-fl = lambda x: float(x.mid())
+import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()  # before fl() lifts arb midpoints to mpf
+fl = lambda x: mp.mpf(x.mid().str(60, radius=False))  # exact midpoint as mpf (was float64)
+def _dec(x, k):  # exact k-decimal string for the witness (replaces float round; raw-float64 ratchet)
+    x = mp.mpf(x.numerator) / x.denominator if hasattr(x, "denominator") else mp.mpf(x)
+    n = int(mp.nint(x * 10**k)); s = "-" if n < 0 else ""; n = abs(n)
+    return f"{s}{n // 10**k}.{n % 10**k:0{k}d}" if k else f"{s}{n}"
 res = {0: {}, 1: {}, 2: {}}; skipped2 = 0
 for i, (s, Z, N, n, d) in enumerate(pts):
     A = Z + N; dm = ex(Q(d))
@@ -135,19 +143,20 @@ for t in (0, 1, 2):
         for sp in "NZ":
             v = [r for (s, Z, N), r in rs.items() if s == sp and lo <= Z + N <= hi]
             med[f"{lo}-{hi}{sp}"] = median(v) if v else None
-    vals = [fl(v) for v in med.values() if v is not None]; mean = sum(vals) / len(vals)
-    out["trials"][f"t{t}"] = {"bins": {k: (round(fl(v), 4) if v is not None else None) for k, v in med.items()},
-                              "spread_pct": round(100 * (max(vals) - min(vals)) / mean, 2), "median_r": round(fl(median(list(rs.values()))), 4),
+    vals = [fl(v) for v in med.values() if v is not None]; mean = mp.fsum(vals) / len(vals)
+    out["trials"][f"t{t}"] = {"bins": {k: (_dec(fl(v), 4) if v is not None else None) for k, v in med.items()},
+                              "spread_pct": _dec(100 * (max(vals) - min(vals)) / mean, 2), "median_r": _dec(fl(median(list(rs.values()))), 4),
                               "n_used": len(rs), "n_model_nonpositive": nonpos}
     print(t, out["trials"][f"t{t}"], flush=True)
 common = [k for k in res[2] if k in res[1] and fl(res[2][k][1]) != 0]
 rel = [abs(res[2][k][1] - res[1][k][1]) / abs(res[2][k][1]) for k in common]
-out["filtration_median_rel_change_t1_to_t2"] = round(fl(median(rel)), 4) if rel else None
+out["filtration_median_rel_change_t1_to_t2"] = _dec(fl(median(rel)), 4) if rel else None
 out["filtration_n"] = len(common)
 T = out["trials"]
-out["predictions"] = {"P54_t1_spread_lt_25": T["t1"]["spread_pct"] < 25,
-                      "P55_t1_median_r_in_0p67_1p5": 0.67 <= T["t1"]["median_r"] <= 1.5,
-                      "P56_filtration_settles_lt_20pct": out["filtration_median_rel_change_t1_to_t2"] is not None and out["filtration_median_rel_change_t1_to_t2"] < 0.2,
-                      "P57_t1_spread_lt_V1_35p4": T["t1"]["spread_pct"] < 35.4}
-print(json.dumps(out["predictions"]))
-json.dump(out, open(os.path.join(HERE, "tower.witness.json" if STRIDE == 1 else f"tower-stride{STRIDE}.smoke.json"), "w"), indent=1)
+m = mp.mpf  # predictions read the recorded (rounded) strings, as they read the rounded floats before
+out["predictions"] = {"P54_t1_spread_lt_25": m(T["t1"]["spread_pct"]) < 25,
+                      "P55_t1_median_r_in_0p67_1p5": m("0.67") <= m(T["t1"]["median_r"]) <= m("1.5"),
+                      "P56_filtration_settles_lt_20pct": out["filtration_median_rel_change_t1_to_t2"] is not None and m(out["filtration_median_rel_change_t1_to_t2"]) < m("0.2"),
+                      "P57_t1_spread_lt_V1_35p4": m(T["t1"]["spread_pct"]) < m("35.4")}
+print(json.dumps(out["predictions"], default=_mpfj))
+_awj(os.path.join(HERE, "tower.witness.json" if STRIDE == 1 else f"tower-stride{STRIDE}.smoke.json"), q0_stamped(out, "proton"), indent=1)

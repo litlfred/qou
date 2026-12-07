@@ -14,7 +14,8 @@
   "kind": "lemma",
   "title": "Irreducibility from observability",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-instanton"
+    "papers/quantum-observable-universe/blocks/def-categorical-instanton",
+    "papers/quantum-observable-universe/blocks/thm-su2-emergence"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-categorical-irreducible"

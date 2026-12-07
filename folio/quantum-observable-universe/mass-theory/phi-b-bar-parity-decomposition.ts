@@ -8,5 +8,6 @@ export default proposition({
   // the declared escape hatch and keeps the declaration.
   meta: { is_mathematics: true },
   lean: { ref: "qou:QOU.QBeta.bar_parity_decomposition" },
-  uses: []
+  uses: [],
+  proofs: ["prf:phi-b-bar-parity-decomposition"],
 });

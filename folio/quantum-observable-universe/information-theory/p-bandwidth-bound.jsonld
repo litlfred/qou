@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-p-bandwidth-bound",
+  "@id": "papers/quantum-observable-universe/blocks/conj-p-bandwidth-bound",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:p-bandwidth-bound",
-  "kind": "proposition",
+  "label": "conj:p-bandwidth-bound",
+  "kind": "conjecture",
   "title": "Sub-horizon bandwidth characterization of polynomial skein extraction",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-computational-horizon"

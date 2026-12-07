@@ -1,6 +1,6 @@
 Quarks are not fundamental knots. A quark is a neutrino (an unknot) trapped in a :refterm[color tube]{#color-tube-fibers} of :refterm[Bring's surface]{#brings-surface}. It links Borromean-style with two other unknots in the :refterm[exceptional divisor]{#exceptional-divisor}.
 
-*The baryon is the Borromean link $\mathcal{B}_3$ of three unknots threaded through the color tubes $(r, g, b)$ of the Bring's surface ([color tube coordinates](#def:color-tube-coordinates)), bound by the Hopf link $\mathcal{L}_H$:*
+The **colour-tube realisation** of a [Borromean baryon](#def:borromean-baryon) threads its three unknots through the color tubes $(r, g, b)$ of the Bring's surface ([color tube coordinates](#def:color-tube-coordinates)), bound by the Hopf link $\mathcal{L}_H$:
 
 $$
   \mathfrak{p}
@@ -9,23 +9,13 @@ $$
    \oplus  \mathcal{L}_H,
 $$
 
-*where the unknots $\nu_r$, $\nu_g$, $\nu_b$ ([neutrino](#def:neutrino-knot)) localize in the red, green, and blue color tubes, respectively. The "up" and "down" quark flavours are the strand weights $T_3 = \pm\tfrac12$ of the unknots within the Borromean structure.*
+where the unknots $\nu_r$, $\nu_g$, $\nu_b$ ([neutrino](#def:neutrino-knot)) lie in the red, green, and blue color tubes, respectively. A **Borromean quark** is one of these three unknots, and its flavour, up or down, is its strand weight $T_3 = \pm\tfrac12$ within the Borromean structure.
 
 **Borromean rather than Hopf.**
 
 The Borromean link $\mathcal{B}_3$ requires that no two components link, yet all three together remain inseparable. Removing any one component frees the other two. This enforces color confinement. No isolated quark (a single unknot removed from $\mathcal{B}_3$) can exist. No two-quark bound state (a diquark) is stable. Only the three-quark composite remains confined. 
 
 The Hopf link $\mathcal{L}_H$, by contrast, links any two components pairwise. A Hopf chain of three unknots permits diquark states (remove one, and the other two remain linked), contradicting confinement. The two cases are told apart by link-homotopy invariants: three-component links in $S^3$ are classified up to link homotopy by their pairwise linking numbers and Milnor's triple linking number, and the Borromean rings have all pairwise numbers zero and triple number $\pm 1$ \cite{dgkmsv2013}.
-
-**Mass from linking, not from constituents.**
-
-The three individual unknots possess zero hyperbolic volume: $\mathrm{Vol}(K_{0_1}) = 0$. The neutrino mass is near zero. However, the Borromean link possesses a nonzero hyperbolic volume:
-
-$$
-  \mathrm{Vol}(S^3 \setminus \mathcal{B}_3) =  7.32772\ldots
-$$
-
-By the topological mass formula $\mathfrak{m} = \mathrm{Vol}(K) / \hbar_q^2$, the baryon mass derives entirely from the Borromean linking, not from the constituent unknots. This matches the standard QCD result: roughly $99\%$ of the :refterm[proton]{#categorical-proton}'s $938$ MeV derives from gluon binding energy, while quark Higgs masses contribute only roughly $10$ MeV.
 
 **Up and down from the strand weight.**
 

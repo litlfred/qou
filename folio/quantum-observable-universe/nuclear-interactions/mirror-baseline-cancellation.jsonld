@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-delta-lambda-dt-index-unification"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-mirror-baseline-cancellation"
+  ],
   "tags": [
     "delta-lambda",
     "mirror-pair",

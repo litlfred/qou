@@ -2,7 +2,8 @@
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
 set_compute_dps()
-q = mp.mpf("1.1099785827513808")  # proton pin prefix; full string lives in constants; used only as a scale here
+from qou_substrate.constants import Q_MP  # noqa: E402  (proton pin, full precision)
+q = Q_MP  # proton pin; used only as a scale here
 h = q - 1/q; n2 = q + 1/q
 s0 = mp.matrix([[q, 0], [0, -1/q]])
 # sigma1 = -1/q + n2 * v v^T, v=(c,s), c^2+s^2=1; braid relation fixes c^2
