@@ -64,6 +64,37 @@ namespace QOU.QBeta.FiveTwoComplexPentagon
 open QOU.MathlibExt _root_.FiveTwo
 section Unconditional
 
+/-! ### The region exists — an unconditional complex five-term identity
+
+The region the previous section asks for is not exotic. It is `rogersDomain`
+itself, and the reason is a two-line computation: for a **real** `a ∈ (0,1)` in
+the other slot, every one of the four `w`-dependent arguments has non-zero
+imaginary part as soon as `w` does. Writing `w = u + iv`,
+
+    Im(1 − wa) = −av,        Im[(1−w)·conj(1−wa)] = v(a−1),
+    Im[(1−a)·conj(1−wa)] = (1−a)av
+
+and a point with non-zero imaginary part is off **both** cuts automatically. Where
+`v = 0` the point is real in `(0,1)` and `PentagonRegular.of_real` applies. So the
+whole of `rogersDomain` is regular, it is open, and it is connected (upper
+half-plane and lower half-plane, joined through the strip `0 < re < 1`).
+
+Hence `pentagonSum_eq_pi_sq_div_two`: **unconditional**, no region hypothesis.
+
+⚠ This is the *one-variable* statement, and that is exactly its limit. Move the
+**second** variable off the reals as well and it fails — checked numerically at
+`(2+0.5i, 1.5−0.9i)`, where the pentagon misses `π²/2` by `(−0.0780 + 0.2303i)π²`.
+That failure is the flattening, and it is why the 5₂ sum rule does not follow:
+`Vol(5₂)` needs the pair `(y₁, ȳ₁)`, both non-real.
+
+What it *does* reach is the pair `(y₃, y₁)` — the 5₂ cubic's real root
+`y₃ = 0.4301597…` against a complex one — since `y₃ ∈ (0,1)` and
+`Im y₁ ≠ 0`. Verified to 40 dps in
+`computations/probes/qbeta_5two_route54_complex_pentagon_probe.py`.
+
+**The 5₂ sum rule is PROVED**: `FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
+and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms. -/
+
 theorem isPreconnected_rogersDomain : IsPreconnected rogersDomain := by
   have hstrip : Convex ℝ {w : ℂ | 0 < w.re ∧ w.re < 1} := by
     have := (convex_halfSpace_re_gt (0 : ℝ)).inter (convex_halfSpace_re_lt (1 : ℝ))
@@ -495,6 +526,17 @@ theorem fiveTwo_saddle_sum_rule :
     rw [hst] at h
     push_cast at h ⊢
     linear_combination h / 2
+/-- **The corpus's own conjecture, proved.**
+
+`FiveTwo.FiveTwoSaddleSumRule` is stated there as a class with no
+instance — "numerically verified, not proved". With `Vⱼ = 3·Li₂(yⱼ) +
+(log yⱼ + bⱼπi)²` and `b = (−1, +1, +1)` on `(y₁, y₂, y₃)`,
+
+    Σⱼ Vⱼ = −3π²/2 + 2π·log(y₃)·i
+
+so `Σⱼ Re Vⱼ = −3π²/2`, which is the class's field. Both halves are elementary,
+as the lane's probes measured — the real part is the conjecture, the imaginary
+part `2π·log y₃`. -/
 theorem fiveTwo_sum_V :
     ∃ (t : ℝ) (a : ℂ), 0 < t ∧ t < 1 ∧ 0 < a.im
       ∧ (t : ℂ) ^ 3 - 2 * (t : ℂ) ^ 2 + 3 * (t : ℂ) - 1 = 0
@@ -549,107 +591,3 @@ theorem fiveTwoSaddleSumRule_holds :
 
 end Reflection
 end QOU.QBeta.FiveTwoComplexPentagon
-
-/-! ### Continuing the branch conditions
-
-The branch conditions are the delicate input, and the reason is that they are
-**not** identities — `log a₃ = log(1−x) − log(1−xy)` compares two sheets and
-Route 45 measured the pentagon drifting when they disagree. But the *defect*
-
-    d₃(w) = log a₃(w) − log(1−w) + log(1−wy)
-
-is holomorphic wherever all three logarithms are, and its derivative vanishes
-identically: `a₃′/a₃ + 1/(1−w) − y/(1−wy) = 0` as a rational function. So `d₃` is
-locally constant, hence constant on any open connected region, hence `0`
-throughout a region containing one point where it vanishes.
-
-All five defects behave the same way, so the whole branch bookkeeping reduces to
-**one** geometric question: is there an open connected set of `x` on which the
-pentagon's arguments stay off both cuts and which reaches a base point? That is
-the honest residue of Routes 45–46 — not bookkeeping any more, but a statement
-about a region, and for the 5₂ saddle it is exactly where flattening can fail.
-
-⚠ No such region is exhibited here for the 5₂ saddle values. What is proved is
-the propagation principle and the base point. -/
-
-/-- **The propagation principle.** A defect that is holomorphic with vanishing
-derivative on an open connected set and vanishes somewhere on it vanishes
-everywhere on it. This is what turns a branch condition checked at one point into
-one that holds on a whole region. -/
-
-/-! ### The region exists — an unconditional complex five-term identity
-
-The region the previous section asks for is not exotic. It is `rogersDomain`
-itself, and the reason is a two-line computation: for a **real** `a ∈ (0,1)` in
-the other slot, every one of the four `w`-dependent arguments has non-zero
-imaginary part as soon as `w` does. Writing `w = u + iv`,
-
-    Im(1 − wa) = −av,        Im[(1−w)·conj(1−wa)] = v(a−1),
-    Im[(1−a)·conj(1−wa)] = (1−a)av
-
-and a point with non-zero imaginary part is off **both** cuts automatically. Where
-`v = 0` the point is real in `(0,1)` and `PentagonRegular.of_real` applies. So the
-whole of `rogersDomain` is regular, it is open, and it is connected (upper
-half-plane and lower half-plane, joined through the strip `0 < re < 1`).
-
-Hence `pentagonSum_eq_pi_sq_div_two`: **unconditional**, no region hypothesis.
-
-⚠ This is the *one-variable* statement, and that is exactly its limit. Move the
-**second** variable off the reals as well and it fails — checked numerically at
-`(2+0.5i, 1.5−0.9i)`, where the pentagon misses `π²/2` by `(−0.0780 + 0.2303i)π²`.
-That failure is the flattening, and it is why the 5₂ sum rule does not follow:
-`Vol(5₂)` needs the pair `(y₁, ȳ₁)`, both non-real.
-
-What it *does* reach is the pair `(y₃, y₁)` — the 5₂ cubic's real root
-`y₃ = 0.4301597…` against a complex one — since `y₃ ∈ (0,1)` and
-`Im y₁ ≠ 0`. Verified to 40 dps in
-`computations/probes/qbeta_5two_route54_complex_pentagon_probe.py`.
-
-**The 5₂ sum rule is PROVED**: `FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
-and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms. -/
-
-/-! ### What the theorem says at the 5₂ pair it reaches
-
-At `(y₃, y₁)` — the saddle cubic's real root against a complex one, the one pair
-`pentagonSum_eq_pi_sq_div_two` covers — the five arguments are not generic. Every
-statement below is an **exact** algebraic identity, verified symbolically before
-being written down and recorded numerically to 60 dps in
-`computations/probes/qbeta_5two_route55_saddle_is_plastic_probe.py`.
-
-The first is the one that matters, and it is not about the pentagon at all:
-
-    ((y−1)/y)³ − (y−1)/y + 1 = (y³ − 2y² + 3y − 1) / y³
-
-an identity of *rational functions*, no reduction modulo anything. So the
-anharmonic map `y ↦ 1 − 1/y` carries the 5₂ saddle cubic **onto** `X³ − X + 1`,
-whose roots are the negatives of the plastic numbers. The saddle orbit and the
-plastic orbit are one orbit of the anharmonic group `⟨z ↦ 1−z, z ↦ 1/z⟩`.
-
-⚠ **That is a negative for the rank programme**, and it should be read as one.
-Routes 41, 47 and 48 closed their alphabets under exactly `1−z` and `1/z`, so
-every relation the pentagon produces at `(y₃, y₁)` was already inside those
-alphabets — and their rank gap was exactly 1 every time. The new theorem does not
-add rank. What it does is *explain* why the plastic tower kept surfacing in
-Routes 40–48: it was never a coincidence, it is the same orbit.
-
-**The 5₂ sum rule is PROVED**: `FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
-and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms. -/
-
-/-- **The branch integer at the upper root is `+1`** — the value the corpus
-records as `ε₁`, now proved rather than measured. -/
-
-/-- **The branch integer at the lower root is `−1`.** With `branch_upper` and
-`branch_real` this is the full branch datum `ε = (+1, −1, 0)` the corpus records
-for the 5₂ saddle — **proved**, where it had been measured. -/
-
-/-- **The corpus's own conjecture, proved.**
-
-`FiveTwo.FiveTwoSaddleSumRule` is stated there as a class with no
-instance — "numerically verified, not proved". With `Vⱼ = 3·Li₂(yⱼ) +
-(log yⱼ + bⱼπi)²` and `b = (−1, +1, +1)` on `(y₁, y₂, y₃)`,
-
-    Σⱼ Vⱼ = −3π²/2 + 2π·log(y₃)·i
-
-so `Σⱼ Re Vⱼ = −3π²/2`, which is the class's field. Both halves are elementary,
-as the lane's probes measured — the real part is the conjecture, the imaginary
-part `2π·log y₃`. -/

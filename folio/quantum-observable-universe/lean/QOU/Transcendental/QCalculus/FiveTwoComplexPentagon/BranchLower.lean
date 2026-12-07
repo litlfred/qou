@@ -14,6 +14,9 @@ open QOU.MathlibExt _root_.FiveTwo
 section SaddleStructure
 namespace SaddleRoots
 variable (S : SaddleRoots)
+/-- **The branch integer at the lower root is `−1`.** With `branch_upper` and
+`branch_real` this is the full branch datum `ε = (+1, −1, 0)` the corpus records
+for the 5₂ saddle — **proved**, where it had been measured. -/
 theorem branch_lower :
     2 * Complex.log ((starRingEnd ℂ) S.a) - 3 * Complex.log (1 - (starRingEnd ℂ) S.a)
       = -(2 * (Real.pi : ℂ) * Complex.I) := by

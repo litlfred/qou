@@ -14,6 +14,8 @@ open QOU.MathlibExt _root_.FiveTwo
 section SaddleStructure
 namespace SaddleRoots
 variable (S : SaddleRoots)
+/-- **The branch integer at the upper root is `+1`** — the value the corpus
+records as `ε₁`, now proved rather than measured. -/
 theorem branch_upper :
     2 * Complex.log S.a - 3 * Complex.log (1 - S.a) = 2 * (Real.pi : ℂ) * Complex.I :=
   saddle_branch_eq_upper S.ne_zero S.one_sub_ne_zero S.cubic_a S.him S.re_le_one
