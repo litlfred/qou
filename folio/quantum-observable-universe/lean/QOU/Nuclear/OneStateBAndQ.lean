@@ -7,7 +7,6 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
-import Mathlib.Algebra.Order.Field.Basic
 
 /-!
 # One state for binding and for the decay steps
@@ -15,7 +14,7 @@ import Mathlib.Algebra.Order.Field.Basic
 Bean qou-s1gi (gap 5); preregistration
 `computations/probes/one_state_b_and_q/PREREGISTRATION.md`. Elementary statements that fix
 what "one nucleus read in one state" means for the β⁻ and α Q values. No measured value and no
-real number enters: the statements are over an additive group or a linearly ordered field.
+real number enters: the statements are over an additive group or an ordered commutative ring.
 
 A binding table is `B : ℤ → ℤ → M` indexed by `(Z, N)`. With constants `c` (the free-neutron
 β⁻ value) and `h` (the ⁴He binding),
@@ -37,7 +36,8 @@ A binding table is `B : ℤ → ℤ → M` indexed by `(Z, N)`. With constants `
 * `expectation_le_max`, `not_expectation_of_gt_max` (S5): an expectation in any state (a
   probability vector on placements) lies at or below the best placement, so a number above the
   maximum of the count is the expectation in no state; `two_point_mixture` (S6): every number
-  between two placement values is the expectation in a two-point state.
+  between two placement values is a nonnegative two-point average of them (ring-first, no
+  division; normalising by `b − a` gives the two-point state).
 -/
 
 namespace QOU.Nuclear.OneStateBAndQ
@@ -116,7 +116,7 @@ theorem hybrid_unique (G V f : ℤ → M) (z0 : ℤ) (hc : f z0 = G z0)
 
 /-- **S5a.** An expectation in a state (nonnegative weights summing to one) is at most any bound
 on the count. -/
-theorem expectation_le_max {ι K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem expectation_le_max {ι K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (s : Finset ι) (w x : ι → K) (Mx : K)
     (hw : ∀ i ∈ s, 0 ≤ w i) (hsum : ∑ i ∈ s, w i = 1) (hx : ∀ i ∈ s, x i ≤ Mx) :
     ∑ i ∈ s, w i * x i ≤ Mx := by
@@ -125,27 +125,20 @@ theorem expectation_le_max {ι K : Type*} [Field K] [LinearOrder K] [IsStrictOrd
     _ = Mx := by rw [← Finset.sum_mul, hsum, one_mul]
 
 /-- **S5b.** A number above the maximum of the count is the expectation in no state. -/
-theorem not_expectation_of_gt_max {ι K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem not_expectation_of_gt_max {ι K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (s : Finset ι) (x : ι → K) (Mx v : K) (hx : ∀ i ∈ s, x i ≤ Mx) (hv : Mx < v) :
     ¬ ∃ w : ι → K, (∀ i ∈ s, 0 ≤ w i) ∧ ∑ i ∈ s, w i = 1 ∧ ∑ i ∈ s, w i * x i = v := by
   rintro ⟨w, hw, hsum, hval⟩
   have := expectation_le_max s w x Mx hw hsum hx
   linarith
 
-/-- **S6.** Every number between two placement values `a ≤ v ≤ b` is a two-point mixture. -/
-theorem two_point_mixture {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+/-- **S6.** Ring-first two-point mixture: for `a ≤ v ≤ b` the nonnegative weights `b − v` (on
+`a`) and `v − a` (on `b`) sum to `b − a` and average `a, b` to `v`, with no division:
+`(b − v) a + (v − a) b = (b − a) v`. When `a < b`, dividing by `b − a` gives a two-point state with
+expectation `v`. -/
+theorem two_point_mixture {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (a b v : K) (ha : a ≤ v) (hb : v ≤ b) :
-    ∃ t : K, 0 ≤ t ∧ t ≤ 1 ∧ t * b + (1 - t) * a = v := by
-  rcases eq_or_lt_of_le (ha.trans hb) with hab | hab
-  · refine ⟨0, le_refl _, zero_le_one, ?_⟩
-    have : v = a := le_antisymm (hab ▸ hb) ha
-    rw [this]; ring
-  · refine ⟨(v - a) / (b - a), div_nonneg (by linarith) (by linarith), ?_, ?_⟩
-    · rw [div_le_one (by linarith)]; linarith
-    · have hd : b - a ≠ 0 := by linarith
-      calc (v - a) / (b - a) * b + (1 - (v - a) / (b - a)) * a
-          = a + (v - a) / (b - a) * (b - a) := by ring
-        _ = a + (v - a) := by rw [div_mul_cancel₀ _ hd]
-        _ = v := by ring
+    0 ≤ b - v ∧ 0 ≤ v - a ∧ (b - v) + (v - a) = b - a ∧ (b - v) * a + (v - a) * b = (b - a) * v :=
+  ⟨sub_nonneg.mpr hb, sub_nonneg.mpr ha, by ring, by ring⟩
 
 end QOU.Nuclear.OneStateBAndQ
