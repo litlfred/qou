@@ -117,3 +117,5 @@ The 2026-08-19 measurement above is STALE. On origin/main f9b4305a8 the q-deform
 - `BraidKnotOctonion/CompositionDoubleCoset`, `CompositionIdeal`: Mathas Lemma 3.9 (span form).
 - `HeckeMurphyYoung.basisOfSpanning`: Murphy basis (Thm 3.20) given spanning; `RowStandardTableau.lean`: the row-standard index type.
 Open, in order: (1) Mathas Lemma 3.14 straightening, which discharges spanning (bean qou-phir); (2) the cellular datum (C1)-(C3) and cell modules S^lambda with the bilinear form; (3) the root-of-unity statements: radical quotient D^lambda, D^lambda != 0 iff lambda is e-restricted / e-regular (Mathas Thm 3.43, Dipper-James). Coordination: thread "Unify the Hecke presentations in Lean" owns presentation unification and asks that Quotient.lean, Tw.lean, HeckeInf, HeckeTower and HeckeSectorRep.Hecke be left alone; new work goes in new HeckeCellular* modules.
+
+- 2026-12-07: step 1 (Hecke half of Cor 3.8) pushed as draft PR #13015, issue #13014. Next: tableau/composition Young subgroup bridge on the same branch.
