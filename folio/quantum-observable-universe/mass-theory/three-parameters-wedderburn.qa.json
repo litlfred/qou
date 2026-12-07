@@ -1156,6 +1156,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8ae2aef964fc",
+          "ts": "99c8be9f6f48",
+          "lean": "0a78dc63f05c",
+          "lean_statement": "6d5b1c794d5a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:18.669Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Ref HeckeTemperleyLieb.three_parameters_wedderburn is vacuous (partitionCountOfThree = 3 := rfl). The claim (H_3 tensor k is iso to M1+M2+M1 at generic q) needs H_3 as a 6-dim presented algebra plus density/dimension count; not formalised in this pass. The 2-dim block's Hecke/braid relations are verified in Backing/Gen3MesonPhiHeckeSeifert (sigma1, sigma2)."
       }
     ],
     "proof-statement-integrity": [
@@ -2496,6 +2514,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-22T02:31:40.985Z",
+  "updated_at": "2026-12-07T18:40:18.669Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

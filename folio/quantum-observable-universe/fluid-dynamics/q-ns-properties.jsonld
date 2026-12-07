@@ -15,7 +15,7 @@
   "title": "Properties of the $q$-Navier--Stokes system",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-navier-stokes",
-    "papers/quantum-observable-universe/blocks/thm-q-ns-wellposedness"
+    "papers/quantum-observable-universe/blocks/conj-q-ns-wellposedness"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-q-navier-stokes",
   "text": "q-ns-properties.md",

@@ -7,7 +7,7 @@ export default proposition({
   label: "prop:pawlowski-leitner-basis",
   title: "Pawlowski--Leitner basis for $\\mathrm{Hom}(V_j, V_{1/2}^{\\otimes n})$",
   proofs: ["prf:pawlowski-leitner-basis"],
-  lean: { ref: "qou:QOU.PawLeiBasis",
+  lean: { ref: "qou:QOU.PawLeiBasis.pawLei_dim",
     validation: "not_checked",
   },
   uses: [

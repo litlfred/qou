@@ -8,6 +8,7 @@ export default theorem({
   lean: { ref: "qou:QOU.FluidDynamics.quantum_peter_weyl", validation: "not_checked" },
   title:
     "Quantum Peter--Weyl theorem: completeness of the $\\mathrm{SU}_q(2)$ eigenbasis",
+  cites: ["woronowicz1987", "klimyk-schmudgen1997"],
   uses: [
     "prop:pawlowski-leitner-inner-product",
     "prop:q-spectral-sobolev",

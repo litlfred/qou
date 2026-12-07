@@ -1,7 +1,8 @@
-import { theorem } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default theorem({
-  label: "thm:q-ns-wellposedness",
+export default conjecture({
+  label: "conj:q-ns-wellposedness",
+  renamedFrom: ["thm:q-ns-wellposedness"],
   lean: { ref: "qou:QOU.FluidDynamics.q_ns_wellposedness", validation: "not_checked" },
   title: "Global regularity of the $q$-deformed Navier--Stokes equation",
   uses: [

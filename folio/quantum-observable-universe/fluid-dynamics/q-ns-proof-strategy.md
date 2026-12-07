@@ -1,4 +1,4 @@
-The proposed strategy for [global regularity](#thm:q-ns-wellposedness) rests on
+The proposed strategy for [global regularity](#conj:q-ns-wellposedness) rests on
 three mechanisms available in the $q$-deformed model when $q > 1$.
 
 **Step 1: Exponential UV damping.**

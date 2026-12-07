@@ -20,7 +20,7 @@
     "mass-tower",
     "markov-trace"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.MTowerF6.ratio_pos",
+  "leanRef": "qou:QOU.MassTheory.Backing.MtowerMarkovMoves.mtower_markov_moves",
   "text": "mtower-markov-moves.md",
   "provenance": "authored"
 }

@@ -15,6 +15,7 @@
   "title": "The derivation chain from $H_n(q)$ to Bring's surface, and where it breaks",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth",
     "papers/quantum-observable-universe/blocks/prop-genus-filtration-ideal",
     "papers/quantum-observable-universe/blocks/rem-torus-evaluation-block-rank"
   ],

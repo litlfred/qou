@@ -1215,7 +1215,27 @@
         "reviewed_sha": "fbc2be0054ae0bbc25ef80999af93c64a9dfb13f",
         "notes": "criterion applies to dak; block kind \"lemma\" is paper"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8bbf1508aa47",
+          "ts": "df9be7210b55",
+          "lean": "287c84ee60f5",
+          "lean_statement": "799a0824dbc0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:39:09.201Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "QOU.BraidKnot.PieceACornerRemoval.corner_removal proves 1 + sum_{j<s}(2h(r,j)-1) + sum_{i<r}(2h(i,s)-1) = (s-r)^2 + 2|mu| - 1 over Z for every removable corner (s+1 = rowLen r, rowLen(r+1) <= s), with hook = arm+leg+1; sorry-free, standard axioms only."
+      }
     ]
   },
-  "updated_at": "2026-08-29T19:40:09.687Z"
+  "updated_at": "2026-12-07T19:39:09.201Z"
 }

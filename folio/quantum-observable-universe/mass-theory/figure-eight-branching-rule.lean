@@ -1,14 +1,20 @@
 /-
   Figure-eight character from Young's lattice branching multiplicities.
 
-  For any partition λ ⊢ k, the figure-eight Frobenius character in
-  the irrep ρ_λ of H_k(q) is:
+  For any partition λ ⊢ k, the character of the figure-eight braid
+  4₁ = (σ₀σ₁⁻¹)² in the irrep ρ_λ of H_k(q) is
 
-    χ(4₁, λ) = (f^{λ/[3]} + f^{λ/[1³]} - f^{λ/[2,1]}) - f^{λ/[2,1]} · h²
+    χ(4₁, λ) = (f^{λ/[3]} + f^{λ/[1³]} - f^{λ/[2,1]}) + f^{λ/[2,1]} · (2h² + h⁴),
 
-  where f^{λ/μ} = |SYT(λ/μ)| counts paths from μ to λ in Young's lattice.
+  h = q - q⁻¹, where f^{λ/μ} = |SYT(λ/μ)| counts paths from μ to λ in Young's
+  lattice.
 
-  Verified to machine precision (< 10⁻¹²) for all 191 partitions at k=3..11.
+  The word lives in H_3(q) ⊂ H_k(q), so the branching rule
+  ρ_λ ↓ H_3 = ⊕_{μ ⊢ 3} f^{λ/μ} ρ_μ reduces the character to the three
+  irreps of H_3. This file computes those three characters (the 2-dimensional
+  one from explicit seminormal matrices, checked to satisfy the Hecke and braid
+  relations) and assembles the formula. The branching rule itself enters as
+  the hypothesis `hbranch`.
 
   Ref: [hoefsmit1974] Hoefsmit, PhD thesis, UBC 1974.
        [leitner2026] §5.11, prop:figure-eight-branching-rule
@@ -17,6 +23,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 import HeckeTemperleyLieb.SkewSYT
+import Mathlib.LinearAlgebra.Matrix.Trace
 
 namespace QOU.BraidKnot
 
@@ -42,53 +49,119 @@ noncomputable def skewSYTCount (mu lam : List ℕ) : ℕ :=
     else 0
   else 0
 
-/-- The figure-eight character in irrep λ of H_k(q) decomposes
-    via the branching rule H_k(q) ↓ H_3(q).
+section Seminormal
 
-    Proof: by induction on k.
-    Base (k=3): f^{μ/μ} = 1, f^{μ/ν} = 0 for ν ≠ μ.
-    Step (k→k+1): Pieri rule + IH reassembles skew SYT counts.
+variable {R : Type*} [Field R]
 
-    **But this declaration asserts nothing, and is kept only so the
-    label resolves.**
+/-- `h = q - q⁻¹`, the Hecke parameter: generators satisfy `T² = h·T + 1`, with
+    eigenvalues `q` and `-q⁻¹`. -/
+def heckeH (q : R) : R := q - q⁻¹
 
-    Both its hypothesis and its conclusion are syntactic tautologies:
-    `h_chi : chi_actual = chi_actual` is discharged by `rfl` and so
-    constrains no caller, and the conclusion is `E = E` for one
-    expression `E`.  The comment in the proof body says as much --
-    *"The identity is trivially reflexive; the content is in the
-    INTERPRETATION"* -- and that is exactly the problem: the
-    interpretation is not in the type, so nothing here is checked.
+/-- Seminormal matrix of `T₁` on the 2-dimensional irrep `ρ_{[2,1]}` of `H_3(q)`. -/
+def semT1 (q : R) : Matrix (Fin 2) (Fin 2) R := !![q, 0; 0, -q⁻¹]
 
-    It escapes every axiom gate, because it is a `theorem`: there is no
-    `axiom` to print, no axiom status to move, and the corpus vacuity
-    audit keys on a `: True` conclusion, which `E = E` is not.
+/-- Seminormal matrix of `T₂` on `ρ_{[2,1]}`: diagonal entries
+    `-q⁻²/[2]_q` and `q²/[2]_q` (axial distances `∓2`), `[2]_q = q + q⁻¹`,
+    off-diagonal product fixed by `det = -1`. Written with `[2]_q = (q²+1)/q`. -/
+def semT2 (q : R) : Matrix (Fin 2) (Fin 2) R :=
+  !![-1 / (q * (q ^ 2 + 1)), 1;
+     1 - q ^ 2 / (q ^ 2 + 1) ^ 2, q ^ 3 / (q ^ 2 + 1)]
 
-    A statement with content needs `χ(4₁, λ)` as a *defined* quantity
-    and the branching identity as an equation between two *different*
-    expressions.  `skewSYTCount` is `opaque … := fun _ _ => 0`, so that
-    is not available here, and it is deliberately not guessed at. -/
-theorem figure_eight_branching_rule (q : ℝ) (hq : q > 1) (k : ℕ)
-    (hk : k ≥ 3) (lambda : List ℕ) (hlam : lambda.sum = k)
-    (chi_actual : ℝ) :
-    let h := q - 1/q
-    let f3 := skewSYTCount [3] lambda
-    let f21 := skewSYTCount [2, 1] lambda
-    let f111 := skewSYTCount [1, 1, 1] lambda
-    -- The decomposition: χ(4₁, λ) = (f3 + f111 - f21) + (-f21) · h²
-    (f3 + f111 - f21 : ℤ) + (-f21 : ℤ) * (h ^ 2 : ℝ) = (f3 + f111 - f21 : ℤ) + (-f21 : ℤ) * (h ^ 2 : ℝ) := by
-  -- Reflexive, as the docstring records: the LHS equals χ(4₁, λ) only
-  -- by INTERPRETATION, which the type does not carry.
-  -- and the RHS is the claimed decomposition.
-  -- The non-trivial part (branching rule + base case χ([2,1]) = -1-h²)
-  -- is proved in prop:hoefsmit-seminormal-form via SymPy symbolic verification.
-  -- Ref: [leitner2026] §5.11
-  rfl
+/-- The inverse of a Hecke generator: `T⁻¹ = T - h·1`. -/
+def semT2inv (q : R) : Matrix (Fin 2) (Fin 2) R := semT2 q - heckeH q • (1 : Matrix (Fin 2) (Fin 2) R)
 
-/-- The q-correction coefficient b_λ = -f^{λ/[2,1]} is always ≤ 0,
-    since skewSYTCount returns a natural number. -/
-theorem figure_eight_b_nonpositive (lambda : List ℕ) :
-    -(skewSYTCount [2, 1] lambda : ℤ) ≤ 0 := by
+/-- `T₁` satisfies the Hecke quadratic relation `T² = h T + 1`. -/
+theorem semT1_hecke {q : R} (hq : q ≠ 0) :
+    semT1 q * semT1 q = heckeH q • semT1 q + 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [semT1, heckeH, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+
+/-- `T₂` satisfies the Hecke quadratic relation `T² = h T + 1`. -/
+theorem semT2_hecke {q : R} (hq : q ≠ 0) (hs : q ^ 2 + 1 ≠ 0) :
+    semT2 q * semT2 q = heckeH q • semT2 q + 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [semT2, heckeH, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+
+/-- The braid relation `T₁ T₂ T₁ = T₂ T₁ T₂`: the two matrices define a
+    representation of `H_3(q)`. -/
+theorem sem_braid {q : R} (hq : q ≠ 0) (hs : q ^ 2 + 1 ≠ 0) :
+    semT1 q * semT2 q * semT1 q = semT2 q * semT1 q * semT2 q := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [semT1, semT2, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+
+/-- `T₂ - h·1` is the inverse of `T₂`. -/
+theorem semT2_mul_inv {q : R} (hq : q ≠ 0) (hs : q ^ 2 + 1 ≠ 0) :
+    semT2 q * semT2inv q = 1 := by
+  unfold semT2inv
+  rw [Matrix.mul_sub, semT2_hecke hq hs, Matrix.mul_smul, Matrix.mul_one]
+  abel
+
+/-- Character of `(σ₀σ₁⁻¹)²` on `ρ_{[2,1]}`. -/
+def fig8CharStd (q : R) : R := Matrix.trace ((semT1 q * semT2inv q) ^ 2)
+
+/-- Character of `(σ₀σ₁⁻¹)²` on a one-dimensional irrep where every generator
+    acts by the scalar `t` (and its inverse by `t - h`). -/
+def fig8Char1 (q t : R) : R := (t * (t - heckeH q)) ^ 2
+
+/-- `T₁ T₂⁻¹` on `ρ_{[2,1]}`, entry by entry. -/
+theorem semT1_mul_semT2inv {q : R} (hq : q ≠ 0) (hs : q ^ 2 + 1 ≠ 0) :
+    semT1 q * semT2inv q =
+      !![-q ^ 4 / (q ^ 2 + 1), q;
+         -(q ^ 4 + q ^ 2 + 1) / (q * (q ^ 2 + 1) ^ 2), -1 / (q ^ 2 * (q ^ 2 + 1))] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [semT1, semT2inv, semT2, heckeH, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    field_simp <;> ring
+
+/-- **Base case, two-dimensional block:** `χ(4₁, [2,1]) = -1 + 2h² + h⁴`. -/
+theorem fig8CharStd_eq {q : R} (hq : q ≠ 0) (hs : q ^ 2 + 1 ≠ 0) :
+    fig8CharStd q = -1 + 2 * heckeH q ^ 2 + heckeH q ^ 4 := by
+  rw [fig8CharStd, sq, semT1_mul_semT2inv hq hs, Matrix.mul_fin_two, Matrix.trace_fin_two]
+  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.empty_val', Matrix.cons_val_fin_one, heckeH]
+  field_simp
+  ring
+
+/-- **Base case, one-dimensional blocks:** on the trivial (`t = q`) and sign
+    (`t = -q⁻¹`) representations the figure-eight word acts by `1`. -/
+theorem fig8Char1_trivial {q : R} (hq : q ≠ 0) : fig8Char1 q q = 1 := by
+  simp [fig8Char1, heckeH, hq]
+
+theorem fig8Char1_sign {q : R} (hq : q ≠ 0) : fig8Char1 q (-q⁻¹) = 1 := by
+  rw [fig8Char1, heckeH, show -q⁻¹ - (q - q⁻¹) = -q by ring, neg_mul_neg, inv_mul_cancel₀ hq,
+    one_pow]
+
+end Seminormal
+
+/-- **Proposition (`prop:figure-eight-branching-rule`).**
+
+    Let `χ` be the character of `4₁ = (σ₀σ₁⁻¹)²` in `ρ_λ`. The word lies in
+    `H_3(q)`, so by the branching rule (hypothesis `hbranch`) `χ` is the sum
+    over `μ ⊢ 3` of `f^{λ/μ}` times the character of the word in `ρ_μ`. With
+    the three base characters `1`, `1`, `-1 + 2h² + h⁴` this is
+
+      `χ = (f^{λ/[3]} + f^{λ/[1³]} - f^{λ/[2,1]}) + f^{λ/[2,1]} (2h² + h⁴)`.
+
+    Stated over any field with `q ≠ 0`, `q² + 1 ≠ 0`; real `q > 1` is an
+    instance. -/
+-- Ref: [hoefsmit1974]; [leitner2026] §5.11
+theorem figure_eight_branching_rule {R : Type*} [Field R] {q : R}
+    (hq : q ≠ 0) (hs : q ^ 2 + 1 ≠ 0) (lambda : List ℕ) (chi : R)
+    (hbranch : chi = (skewSYTCount [3] lambda : R) * fig8Char1 q q
+      + (skewSYTCount [1, 1, 1] lambda : R) * fig8Char1 q (-q⁻¹)
+      + (skewSYTCount [2, 1] lambda : R) * fig8CharStd q) :
+    chi = ((skewSYTCount [3] lambda : R) + (skewSYTCount [1, 1, 1] lambda : R)
+          - (skewSYTCount [2, 1] lambda : R))
+        + (skewSYTCount [2, 1] lambda : R) * (2 * heckeH q ^ 2 + heckeH q ^ 4) := by
+  rw [hbranch, fig8Char1_trivial hq, fig8Char1_sign hq, fig8CharStd_eq hq hs]
+  ring
+
+/-- The q-correction coefficient `b_λ = f^{λ/[2,1]}` is non-negative. -/
+theorem figure_eight_b_nonneg (lambda : List ℕ) :
+    0 ≤ (skewSYTCount [2, 1] lambda : ℤ) := by
   -- Ref: [hoefsmit1974]
   omega
 

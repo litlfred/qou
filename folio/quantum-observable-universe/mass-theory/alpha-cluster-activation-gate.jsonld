@@ -28,7 +28,7 @@
     "activation-gate",
     "sign-rep-obstruction"
   ],
-  "leanRef": "qou:QOU.Mass.MilnorIndeterminacyGate.gate_open_iff_brunnian",
+  "leanRef": "qou:QOU.MassTheory.Backing.AlphaClusterActivationGate.alpha_cluster_activation_gate",
   "text": "alpha-cluster-activation-gate.md",
   "provenance": "authored"
 }
