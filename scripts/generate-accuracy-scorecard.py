@@ -1655,14 +1655,23 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     qbeta_base = _m(obs["q_beta_base_MeV"]["pred"])
     nv_crossing = _m(bd["G_F_decomposition"]["N_v_crossing_count"])
 
+    # The six bare transfer-matrix rows are a superseded zero-fit baseline (owner, 2026-12-07): the formula
+    # |log_q(P_dau/P_par)| hbar_q m_e / 3 carries no binding, Coulomb or m_n - m_p term and drops the sign.
+    # The production Q_beta^- for every measured emitter is Table 3.4b. References: AME2020 Q-values.
+    _TM_TOY_NOTE = (
+        "Zero-fit TM proxy; **superseded baseline**, not the production model: no binding, Coulomb or "
+        "$m_n - m_p$ term, sign dropped ($|\\log_q|$); production $Q_{\\beta^-}$ is "
+        "Table 3.4b; "
+        "reference is the AME2020 $Q$-value"
+    )
     beta_bench_specs = [
         ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`); unit $E_0$ in convention U-1, a Reading ([energy scale](folio/quantum-observable-universe/nuclear-interactions/energy-scale-planck.md)); **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$, per-state normalisation $([2]_q^3/3)$ (owner 2026-12-05) ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md))"),
-        ("${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$", "Bare monotone transfer-matrix skein shift", "qbeta_3H_MeV", "Zero-fit TM proxy"),
-        ("${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$", "Bare monotone transfer-matrix skein shift", "qbeta_14C_MeV", "Zero-fit TM proxy (`-8.11%`)"),
-        ("${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$", "Bare monotone transfer-matrix skein shift", "qbeta_60Co_MeV", "Zero-fit TM proxy"),
-        ("${}^{90}\\mathrm{Sr} \\to {}^{90}\\mathrm{Y}$", "Bare monotone transfer-matrix skein shift", "qbeta_90Sr_MeV", "Zero-fit TM proxy"),
-        ("${}^{137}\\mathrm{Cs} \\to {}^{137}\\mathrm{Ba}$", "Bare monotone transfer-matrix skein shift", "qbeta_137Cs_MeV", "Zero-fit TM proxy"),
-        ("${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$", "Bare monotone transfer-matrix skein shift", "qbeta_210Bi_MeV", "Zero-fit TM proxy"),
+        ("${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$", "Bare monotone transfer-matrix skein shift", "qbeta_3H_MeV", _TM_TOY_NOTE),
+        ("${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$", "Bare monotone transfer-matrix skein shift", "qbeta_14C_MeV", _TM_TOY_NOTE),
+        ("${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$", "Bare monotone transfer-matrix skein shift", "qbeta_60Co_MeV", _TM_TOY_NOTE),
+        ("${}^{90}\\mathrm{Sr} \\to {}^{90}\\mathrm{Y}$", "Bare monotone transfer-matrix skein shift", "qbeta_90Sr_MeV", _TM_TOY_NOTE),
+        ("${}^{137}\\mathrm{Cs} \\to {}^{137}\\mathrm{Ba}$", "Bare monotone transfer-matrix skein shift", "qbeta_137Cs_MeV", _TM_TOY_NOTE),
+        ("${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$", "Bare monotone transfer-matrix skein shift", "qbeta_210Bi_MeV", _TM_TOY_NOTE),
     ]
     beta_bench_rows: list[str] = []
     for b_lbl, b_form, b_key, b_stat in beta_bench_specs:
