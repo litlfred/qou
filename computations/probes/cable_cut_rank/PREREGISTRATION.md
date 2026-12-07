@@ -76,3 +76,12 @@ min(J+1, A−J−1).
 Cuts that pass through a nucleon block (the blocks are kept whole). Other bond routes (the
 witness's two routes only). Convention-A (generic z) traces. No content block is changed; any
 content change goes to the owner first.
+
+## Addendum (written after A = 3..5, before any A = 6 rank was printed)
+
+Measured at A = 3..5 (exact ℚ at q = 3/2, and 𝔽_p at the pin and a random q, all agreeing):
+sequential-capture prefix cut ranks A = 4: [1, 2, 2]; A = 5: [1, 2, **5**, 2], both variants.
+H2 is therefore refuted at A = 5. The ranks fit r_J = min(Catalan(J + 1), Catalan(A − J)).
+Prediction for A = 6 from that fit, recorded now: [1, 2, 5, 5, 2]. A miss is reported as such.
+K2 deviation: tolerance 1e-38 instead of 1e-40, because the witness prints 40 significant
+digits (its own rounding reaches 5e-40).
