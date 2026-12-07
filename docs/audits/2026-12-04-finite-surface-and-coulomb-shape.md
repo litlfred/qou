@@ -397,6 +397,34 @@ independently selects, k = 2, from the charge surface).
   the deformed-well result (D18) does not touch it, since ²⁰⁸Pb is spherical. Status: Conditional on
   `CrossingStrandBondRangeHypothesis` and the C premise of `RadialSpinOrbitReductionHypothesis`.
   Nothing is wired.
+## D20 (2026-12-07): the S2n gaps want the full spin-orbit C, not C/2 (P37, P40 hold; P38, P39 fail)
+
+Leads: N43 (the spin-orbit factor 1/2, a convention with no derivation; 5He favoured C = −(q₀−1)/2) and the D19 overshoot at N = 126.
+Preregistered as addendum D20 (commit e8ffc8433, pushed before the run); probe `half_c_gap_probe.py`, witness
+`shell-coulomb-attribution-half-c-gap.witness.json`. Exactly the D19 k = 2 arm with the l·s coefficient as the only change.
+Literature: Mayer 1949, Haxel–Jensen–Suess 1949, Nilsson (C = −2κ in the corpus `nilssonCentroidLevel` convention); the N = 50, 82, 126
+gaps are opened by the intruders g9/2, h11/2, i13/2, so their size follows C.
+
+| arm (MeV) | N = 20 | 28 | **50** | **82** | **126** | Σ\|G − AME\| over 50, 82, 126 |
+|---|---|---|---|---|---|---|
+| AME2020 | 6.38 | 5.11 | 4.49 | 4.47 | 3.63 | 0 |
+| H1 C = −(q₀−1) (= D19 k = 2) | 22.11 | 12.22 | 3.02 | 4.83 | 8.49 | 6.68 |
+| H2 C = −(q₀−1)/2 | 22.85 | 10.85 | 1.31 | 2.46 | 7.31 | 8.89 |
+| H0 C = 0 (control) | 23.77 | 7.90 | −1.89 | −1.01 | 3.74 | 10.53 |
+
+- **The N = 50 and 82 gaps need the full corpus C.** Halving it shrinks them to 1.31 and 2.46 MeV (P38 fails), and the summed deviation
+  grows from 6.68 to 8.89 (P39 fails). With no spin-orbit term the gaps are gone (P40 holds), so these two gaps measure C.
+- **N = 126 is the exception.** Halving C moves it toward AME (8.49 → 7.31, P37 holds) but nowhere near 3.63; with C = 0 it is 3.74.
+  So the 126 overshoot is a spin-orbit effect specific to the i13/2 intruder in this well, and no single C fits 50, 82 and 126 together.
+- **Consequence for N43.** The two comparisons point opposite ways: 5He favours C/2 (2026-12-05), the heavy shell gaps favour C. Together
+  with Pieper–Wiringa (the two-body force carries 0.50, 0.38, 0.34, 1.06 of light-nucleus splittings), this says the "1/2" is not a
+  universal factor on C. It is a scope-(a) negative for a universal 1/2: the factor cannot be a constant multiplying C everywhere, so a
+  derivation of N43 as a convention-free constant is not what the comparisons ask for. What they ask for is an A- or l-dependence of
+  the effective spin-orbit strength (light: about half; N = 50, 82: full; N = 126: less than full), which in the literature comes from the
+  surface derivative of the mean field (Bohr–Mottelson vol. 1, ch. 2; relativistic mean field, Sulaksono et al. nucl-th/0502014).
+- Scope (a). Comparison only, nothing fitted, nothing wired, no measured value in any proof. Conditional on
+  `CrossingStrandBondRangeHypothesis` and the premises of `RadialSpinOrbitReductionHypothesis`, as D19.
+
 ## Note 2026-12-05: γγ production forces the two-strand bond
 
 D12 takes `p = 2` from production's port-cap rule. `QOU/Nuclear/BondStrandDecay.lean` (sorry-free;
