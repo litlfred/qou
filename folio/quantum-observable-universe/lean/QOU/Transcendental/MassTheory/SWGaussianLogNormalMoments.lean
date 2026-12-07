@@ -1,5 +1,4 @@
-import Mathlib.Probability.Distributions.Gaussian.Real
-import QOU.MassTheory.SWJacksonMomentFactorization
+import QOU.Transcendental.MassTheory.SWGaussianLogNormalMoments.IntegralPowSwLogNormal
 
 /-!
 # The SW-Gaussian factor `G_k = v^{C(k,2)}` as the moments of a log-normal measure
@@ -29,44 +28,18 @@ the convolution reading (bean `qou-x1rm` and the KSel-2-ID audit).
 
 -- Ref: [christiansen2003sw] SW moment problem; [berg1995] indeterminate moment problems;
 --      [leitner2026] docs/audits/2026-08-01-ksel2id-friedrichs-sw-identification.md §1.
--/
 
+The earlier steps of this file are a chain of modules under `SWGaussianLogNormalMoments/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 balancedNormalizer_eq_logNormal_moment_mul_jackson
+-/
 open MeasureTheory ProbabilityTheory Real
 
 namespace QOU.Archimedean.SWGaussianLogNormalMoments
 
 open QOU.Archimedean.SWJacksonMomentFactorization (pPoch balancedNormalizer_eq_gauss_mul_jackson)
 open QOU.Archimedean.BalancedMomentConfluence (balancedNormalizer)
-
-/-- The normal law `N(−L/2, L)` with `L = log v`, for `1 ≤ v`. -/
-noncomputable def swGaussian (v : ℝ) (hv : 1 ≤ v) : Measure ℝ :=
-  gaussianReal (-(log v) / 2) ⟨log v, log_nonneg hv⟩
-
-/-- The log-normal law `LN(−L/2, L)`, `L = log v`: the push-forward of `swGaussian` by `exp`. -/
-noncomputable def swLogNormal (v : ℝ) (hv : 1 ≤ v) : Measure ℝ :=
-  (swGaussian v hv).map exp
-
-/-- `E[e^{kX}] = v^{C(k,2)}` for `X ~ N(−L/2, L)`, `L = log v`. -/
-theorem integral_exp_nat_mul_swGaussian (v : ℝ) (hv : 1 ≤ v) (k : ℕ) :
-    ∫ x, exp (k * x) ∂(swGaussian v hv) = v ^ (k.choose 2) := by
-  have h := congrFun (mgf_id_gaussianReal (μ := -(log v) / 2) (v := ⟨log v, log_nonneg hv⟩))
-    (k : ℝ)
-  simp only [mgf, id] at h
-  rw [swGaussian, h]
-  have hv0 : 0 < v := lt_of_lt_of_le one_pos hv
-  rw [← exp_log (pow_pos hv0 (k.choose 2)), log_pow, Nat.cast_choose_two]
-  congr 1
-  simp only [NNReal.coe_mk]
-  ring
-
-/-- **`G_k` is a moment sequence.** The `k`-th moment of the log-normal `LN(−L/2, L)`,
-`L = log v`, is `v^{C(k,2)} = v^{k(k−1)/2}`. -/
-theorem integral_pow_swLogNormal (v : ℝ) (hv : 1 ≤ v) (k : ℕ) :
-    ∫ y, y ^ k ∂(swLogNormal v hv) = v ^ (k.choose 2) := by
-  rw [swLogNormal, integral_map measurable_exp.aemeasurable
-    (continuous_pow k).aestronglyMeasurable]
-  simp_rw [← exp_nat_mul]
-  exact integral_exp_nat_mul_swGaussian v hv k
 
 /-- The SW ⊛ Jackson factorization with the Gaussian factor realized as a measure moment:
 for `1 < v`, `N^bal(k+1) = (∫ y^k d LN(−L/2, L)) · (p;p)_k / (1 − p)^k`, `p = v⁻²`. -/

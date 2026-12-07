@@ -167,6 +167,23 @@
         "reviewed_at": "2026-11-21T08:17:57.267Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: witness filename replaced by a description; the proof still proves only e-minus times e-plus = identity, so the earlier failure applies. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: The prf (prf:1-12) proves only σ₀σ₁σ₀·σ₀⁻¹σ₁⁻¹σ₀⁻¹ = 1, i.e. the identity e⁻·e⁺ = γ that the statement relegates to a remark (md:50-53). It proves nothing about the 6×6 Gram entries, symmetry, det G = 0 under D, or the spectra and signatures (md:5-48). The statement also says its own entries are uncorrected (\"the correction z³ ↦ hz²+z has still to be propagated\", md:9-11), and the .ts notes (ts:70,75) say the table is \"wrong on two independent counts\". So the displayed matrix is known to be wrong and nothing proves it. \"Hopf relation evaluated on the trefoil\" (prf:11-12) is not a derivation, and the witness `gram-matrix-dual.witness.json` is a different artifact from the .ts computation, whose status is \"failed\"."
+      },
+      {
+        "field_hash": {
+          "md": "674d92a80b30",
+          "ts": "0d0dcc5ab49c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:15:46.000Z",
+        "reviewed_sha": "de3b1d87ac8e9cc8fd699bd75a91424a69cdeb8f",
+        "evidence": "Objection no longer applies: the proof was rewritten after 2026-11-21 and now derives the Gram entries (Hecke reduction of each basis product, then the Markov trace on the basis with tr_M(e^-) = hz^2+z), symmetry, det G, the nonzero 5x5 minor, and both characteristic polynomials. Independently re-checked in exact rational arithmetic with a from-scratch H_3 implementation: all 36 entries match the statement, the det formula holds at two (q,z) points, and at z = q^3/(q^2+1) for q = 3/2, 7/5, 2 the minor formula and the charpolys lambda(lambda-a)^3(lambda+a)(lambda-b) (bilinear) and lambda(lambda-a)^4(lambda-b) (star) hold. A key-idea opening was added. Lean divergence (statement .ts caveat): frobenius_gram_matrix formalises only the (0,0) entry and symmetry, not the trace identification."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -976,7 +993,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 2,
           "edge_span_mean": 2,
           "worst_target": ""

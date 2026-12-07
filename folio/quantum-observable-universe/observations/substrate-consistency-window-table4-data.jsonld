@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Logarithmic sensitivities $\\partial \\ln(\\mathrm{obs}) / \\partial \\ln q$ of electromagnetic and weak observables",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-aether-consistency-window"
+    "papers/quantum-observable-universe/blocks/rem-aether-consistency-window"
   ],
   "tags": [
     "extracted-table"

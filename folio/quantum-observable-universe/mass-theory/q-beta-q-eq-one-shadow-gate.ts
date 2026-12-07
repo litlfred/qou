@@ -32,6 +32,7 @@ export default proposition({
     "no-fit",
   ],
   authorNotes: [
+    { kind: "note", body: "In Lean, the hypotheses (H2) (the $N=2$ factor $1 - b^2\\hbar_q^4$) and (H3) (the $N=3$ classical limit $J_{\\mathrm{Hopf}}(1)$) are not formalised as stated: QOneShadowGateClass takes the two anchors themselves as its field hypotheses." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration qbeta_q_eq_one_shadow_anchors returns the two shadow values $c_2(1) = -1$, $c_3(1) = -2$, which are fields of its class, and companion lemmas show the class is uninhabited when a shadow fails; that every Habiro element generating the ladder satisfies the shadows is not formalised." },
     {
       kind: "status",

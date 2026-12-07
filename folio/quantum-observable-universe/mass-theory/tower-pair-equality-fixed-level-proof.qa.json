@@ -174,6 +174,40 @@
         "reviewed_at": "2026-11-21T08:17:20.487Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: four cross-reference labels replaced by their titles. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: proof.md:7-13 tr_M(σ_iσ_j)=z² (correct for i<j by peeling) is juxtaposed with `Φ_q applied to the absolute value ... is the quantum-dilogarithm regularization` — no step connects the trace weight to the dilog term, so `exact equality` (:29) is a definition; .md:1 `P_n = {(i,j) : 0 ≤ i < j}` unbounded; :33-41 attributes the 0.57%/0.86% CODATA residual to level ≥1 without argument"
+      },
+      {
+        "field_hash": {
+          "md": "b0824adb3fbd",
+          "ts": "b584eebcee82"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:17:16.000Z",
+        "reviewed_sha": "53e89c1208a9f57e193884ed65952ca08e2e845a",
+        "evidence": "Proof now names the missing step as hypothesis (I): the two-factor subset term of the level-n trace equals z²·Φ_q(|V̂_i V̂_j|), and says it is conditional on it; the z² weight is justified by Markov peeling, and the symmetric summation by pair commutation. The gap remains: nothing connects the trace weight to the dilogarithm term, and Lean TowerPairEqualityFixedLevel holds by definition of pairContribTotal. Also the statement's P_n = {(i,j): 0 ≤ i < j} has no upper bound at level n. Needs new mathematics deriving (I), or a statement change making the lemma conditional on (I) and bounding P_n."
+      },
+      {
+        "field_hash": {
+          "md": "58a022a6857d",
+          "ts": "b584eebcee82"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:53:10.000Z",
+        "reviewed_sha": "1b249077e3e12417ae0e8b7b968369e3ec530702",
+        "evidence": "Statement now names (I) (pair-term identification) and a finite bound N_n on the centres as hypotheses (owner-approved). Proof: pairs_n is the two-element-subset part of the Markov-trace factorization, finite since N_n is; weight z² by Markov peeling for every i<j; (I) is invoked as the lemma's hypothesis; pair commutation shows each unordered pair is counted once; finite sum of equalities. No step is unsupported relative to the stated hypotheses."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -990,7 +1024,7 @@
           "in_degree": 0,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
