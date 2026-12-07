@@ -43,6 +43,10 @@ from q_parameter import Q_MP  # noqa: E402
 from closed_form_tau_M import markov_z  # noqa: E402
 import mass_at_3A_proper as M  # noqa: E402
 import exact_atom_trace as X  # noqa: E402  (reuses its Ocneanu trace; its module q is Q_MP)
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 mp.mp.dps = COMPUTE_DPS
 q = Q_MP
@@ -131,9 +135,7 @@ def tower_parts(ab, single="code", g_shift=mp.mpf(0)):
     return prod, sg, z ** 2 * pr, npole, V
 
 
-NUCLEI = [("p", 1, 0), ("n", 0, 1), ("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
-          ("6Li", 3, 3), ("7Li", 3, 4), ("8Be", 4, 4), ("9Be", 4, 5), ("10B", 5, 5),
-          ("11B", 5, 6), ("12C", 6, 6)]
+NUCLEI = [(_lab, *_nuclide(_lab).zn) for _lab in ("p", "n", "2H", "3H", "3He", "4He", "6Li", "7Li", "8Be", "9Be", "10B", "11B", "12C")]
 
 
 def main():

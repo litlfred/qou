@@ -56,6 +56,10 @@ from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 WORK_DPS = 95
 OUT_DPS = 85
@@ -63,22 +67,7 @@ OUT_DPS = 85
 Mat2Int = tuple[int, int, int, int]
 NuclideSpec = tuple[str, int, int]
 
-BENCHMARK_NUCLIDES: list[NuclideSpec] = [
-    ("1H", 1, 0),
-    ("2H", 1, 1),
-    ("3H", 1, 2),
-    ("3He", 2, 1),
-    ("4He", 2, 2),
-    ("6Li", 3, 3),
-    ("7Li", 3, 4),
-    ("9Be", 4, 5),
-    ("11B", 5, 6),
-    ("12C", 6, 6),
-    ("16O", 8, 8),
-    ("20Ne", 10, 10),
-    ("40Ca", 20, 20),
-    ("56Fe", 26, 30),
-]
+BENCHMARK_NUCLIDES: list[NuclideSpec] = [(_lab, *_nuclide(_lab).zn) for _lab in ("1H", "2H", "3H", "3He", "4He", "6Li", "7Li", "9Be", "11B", "12C", "16O", "20Ne", "40Ca", "56Fe")]
 
 
 def mat2_mul(a_mat: Mat2Int, b_mat: Mat2Int) -> Mat2Int:

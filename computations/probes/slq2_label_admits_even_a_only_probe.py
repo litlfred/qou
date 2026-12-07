@@ -91,12 +91,12 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "substrate"))
 
 from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
-ISOTOPES = [
-    (1, 1, "2H"), (1, 2, "3H"), (2, 1, "3He"), (2, 2, "4He"), (3, 2, "5Li"),
-    (3, 3, "6Li"), (4, 3, "7Be"), (3, 4, "7Li"), (4, 4, "8Be"),
-    (6, 6, "12C"), (8, 8, "16O"),
-]
+ISOTOPES = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "3H", "3He", "4He", "5Li", "6Li", "7Be", "7Li", "8Be", "12C", "16O")]
 
 
 def closure_components(Z: int, N: int) -> int:

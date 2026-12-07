@@ -63,6 +63,10 @@ for _p in (_COMP, _HERE, os.path.join(_COMP, "substrate")):
 import mpmath as mp  # noqa: E402
 
 from c1_leading_coefficient_derived_probe import tr_M_series, c0_derived  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 HBAR_Q = "0.099081716044258508"
 REC = {                       # c1, c2, c3 as measured earlier in this bean
@@ -71,7 +75,7 @@ REC = {                       # c1, c2, c3 as measured earlier in this bean
     "4He": (F(7, 128), F(439, 512), F(1329, 256)),
 }
 # cheapest first: n = 9 before n = 12
-CASES = [("T", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
+CASES = [(_lab, *_nuclide(_lab).zn) for _lab in ("T", "3He", "4He")]
 A2 = (("pp", "-585/128", -0.1081), ("pn", "109/192", 0.0105), ("nn", "27/32", 0.0124))
 
 

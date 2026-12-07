@@ -88,12 +88,15 @@ for _p in ("computations", "computations/markov", "computations/hecke",
 
 import sympy as sp  # noqa: E402
 import hecke_symbolic as hs  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 q = hs.q
 H = q - 1 / q
 
-ATOMS = [("proton", 1, 0), ("neutron", 0, 1), ("D", 1, 1), ("T", 1, 2),
-         ("3He", 2, 1), ("4He", 2, 2)]
+ATOMS = [(_lab, *_nuclide(_lab).zn) for _lab in ("proton", "neutron", "D", "T", "3He", "4He")]
 
 
 def _content(e):

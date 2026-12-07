@@ -47,13 +47,17 @@ Audit: docs/audits/2026-07-11-eigenfunction-weight-kernel-link-and-wn-derive-or-
 from __future__ import annotations
 import sys
 from pathlib import Path
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "substrate"))
 sys.path.insert(0, str(HERE.parent / "tools" / "pyhecke" / "python"))
 
-ISO = [("4He", 2, 2), ("6Li", 3, 3), ("7Li", 3, 4), ("9Be", 4, 5), ("12C", 6, 6)]
+ISO = [(_lab, *_nuclide(_lab).zn) for _lab in ("4He", "6Li", "7Li", "9Be", "12C")]
 
 
 def main() -> int:

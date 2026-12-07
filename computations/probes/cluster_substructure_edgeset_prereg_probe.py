@@ -48,6 +48,10 @@ from itertools import combinations
 from pathlib import Path
 
 import mpmath as mp
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
@@ -92,14 +96,7 @@ def derived_constants():
 # ------------------------------------------------------- isotopes + schemes
 
 # (name, Z, N) -- FIXED in the pre-registration, six nuclides. No additions.
-ISOTOPES = [
-    ("2H", 1, 1),
-    ("3H", 1, 2),
-    ("3He", 2, 1),
-    ("4He", 2, 2),
-    ("6Li", 3, 3),
-    ("7Li", 3, 4),
-]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li")]
 
 # Cluster schemes -- TWO, fixed in the pre-registration. Each maps (Z,N) to a
 # list of clusters, a cluster being a (z, n) pair.

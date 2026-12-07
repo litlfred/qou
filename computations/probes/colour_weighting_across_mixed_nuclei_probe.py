@@ -76,6 +76,10 @@ from canonical_braid_crossings import atom_canonical_crossings, d_for_ctype  # n
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 # Deuteron values from the committed dense-route witness (PR #6309).  Used ONLY
 # as the sparse-multiply self-test, never as an input to a new result.
@@ -91,7 +95,7 @@ D_WEIGHTED_REF = "0.5751722439177718708265353439861808891525"
 D_REF_SIGNIFICANT_DIGITS = 40
 D_REF_TOLERANCE = "1e-39"   # one decade of headroom on the 40-digit reference
 
-NUCLEI = ((1, 1, "D"), (1, 2, "T"), (2, 1, "3He"), (2, 2, "4He"))
+NUCLEI = tuple((*_nuclide(_lab).zn, _lab) for _lab in ("D", "T", "3He", "4He"))
 
 
 def two_row(lam) -> bool:

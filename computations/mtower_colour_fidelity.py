@@ -68,6 +68,10 @@ from _divided_power_commring import (  # noqa: E402
 )
 from _li_2_q_util import load_q_50dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 X = F2C.X
 K_DEFAULT = 20
@@ -87,7 +91,7 @@ CHART = os.environ.get("QOU_MTOWER_CHART", "centre")
 # Backup: QOU_MTOWER_BOND_REF=per_piece reproduces the former reading.
 BOND_REF = os.environ.get("QOU_MTOWER_BOND_REF", "common_strands")
 MEV_UNIT = "U1_me_over_f"       # the one place the scorecard's MeV unit is chosen (owner card 2026-12-04: N21 -> U-1)
-NUCLEI = (("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2), ("12C", 6, 6))
+NUCLEI = tuple((_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "12C"))
 AME_PATH = REPO / "computations" / "data" / "ame2020.json"
 
 
