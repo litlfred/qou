@@ -21,6 +21,7 @@
     "references/jones1987",
     "references/wenzl1988"
   ],
+  "leanRef": "qou:QOU.Observations.AlgebraicGnsEmbedding.algebraic_gns_construction",
   "text": "algebraic-gns-embedding-proof.md",
   "provenance": "authored"
 }

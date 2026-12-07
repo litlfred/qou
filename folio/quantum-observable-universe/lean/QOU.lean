@@ -163,6 +163,10 @@ import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Core.UnitSphereInversion
 import QOU.Core.MobiusDivisionRing
 import QOU.Core.RileyParabolicRepresentation
+import QOU.Core.IdealGluingCombinatorics
+import QOU.Core.RileyIdealTriangulations
+import QOU.Core.IdealGluingCycles
+import QOU.Core.RileyPoincareWords
 import QOU.Core.QuaternionPoincareExtension
 import QOU.Core.RileyKnotGroups
 import QOU.Core.StrongCPWritheCancellationAndStringTension
@@ -1199,6 +1203,8 @@ import QOU.Transcendental.MassTheory.HyperbolicQuotient
 import QOU.Transcendental.MassTheory.HyperbolicMobiusAction
 import QOU.Transcendental.MassTheory.HyperbolicManifoldVolume
 import QOU.Transcendental.MassTheory.KnotComplementVolume
+import QOU.Transcendental.MassTheory.IdealPoincarePolyhedron
+import QOU.Transcendental.MassTheory.KnotComplementPoincare
 import QOU.MassTheory.HopfLinkComplexVolume
 import QOU.Transcendental.MassTheory.HyperbolicVolumeFubini
 import QOU.Transcendental.MassTheory.IdealTetrahedronRegion
@@ -1434,6 +1440,7 @@ import QOU.FluidDynamics.q_bkm_criterion
 import QOU.FluidDynamics.TwoVortexChannelAlgebra
 import QOU.FluidDynamics.LambCalculus
 import QOU.Transcendental.FluidDynamics.LambCalculusArchimedean
+import QOU.Transcendental.FluidDynamics.ReebBeltramiRegularFlow
 import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.FluidDynamics.IntegerSpin
 import QOU.FluidDynamics.AetherNetworkShunt
