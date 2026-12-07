@@ -39,7 +39,7 @@
     "askey-wilson",
     "keystone"
   ],
-  "leanRef": "qou:QOU.Knot.SelfDuality.higgs_complex_volume_real",
+  "leanRef": "qou:QOU.Knot.SelfDuality.figure_eight_self_dual_real_volume",
   "text": "self-dual-higgs-real-volume.md",
   "provenance": "authored"
 }

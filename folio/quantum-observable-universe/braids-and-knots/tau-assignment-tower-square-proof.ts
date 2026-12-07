@@ -11,7 +11,7 @@ export default proof({
   ],
   cites: ["jones1987", "kassel1995"],
   lean: {
-    ref: "qou:QOU.Machinery.HeckeGeneral.tauAssignment_tower_natural",
+    ref: "qou:QOU.Machinery.HeckeGeneral.tauAssignment_tower_square",
     validation: "not_checked",
   },
 });

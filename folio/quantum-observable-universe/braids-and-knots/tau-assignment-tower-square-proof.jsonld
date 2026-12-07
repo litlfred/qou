@@ -22,7 +22,7 @@
     "references/jones1987",
     "references/kassel1995"
   ],
-  "leanRef": "qou:QOU.Machinery.HeckeGeneral.tauAssignment_tower_natural",
+  "leanRef": "qou:QOU.Machinery.HeckeGeneral.tauAssignment_tower_square",
   "text": "tau-assignment-tower-square-proof.md",
   "provenance": "authored"
 }

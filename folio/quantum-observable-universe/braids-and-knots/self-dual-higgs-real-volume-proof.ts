@@ -15,7 +15,7 @@ export default proof({
     "neumann-reid",
   ],
   lean: {
-    ref: "qou:QOU.Knot.SelfDuality.cs_half_period_of_amphichiral",
+    ref: "qou:QOU.Knot.SelfDuality.cs_mod_period_zero_or_half",
     validation: "not_checked",
   },
 });

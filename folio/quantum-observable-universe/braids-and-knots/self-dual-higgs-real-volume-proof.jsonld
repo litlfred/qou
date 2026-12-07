@@ -25,7 +25,7 @@
     "references/neumann2004",
     "references/neumann-reid"
   ],
-  "leanRef": "qou:QOU.Knot.SelfDuality.cs_half_period_of_amphichiral",
+  "leanRef": "qou:QOU.Knot.SelfDuality.cs_mod_period_zero_or_half",
   "text": "self-dual-higgs-real-volume-proof.md",
   "provenance": "authored"
 }
