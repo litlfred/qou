@@ -6,19 +6,43 @@ x, y, z = sp.symbols("x y z")
 STAGES = range(1, 13)
 out = {}
 
-def trunc(e, N, var=x):
-    return sp.series(e, var, 0, N + 1).removeO()
+def proj_iter(law, g):
+    """Exact projective iterate (a, b) of the law on (x, 1): (a, b) * (x, 1) = (a + x b, b + e a x),
+    e = -1 arctan, +1 tanh. Closed form: [g](x) = a/b with a, b in Z[x], b(0) = 1."""
+    e = -1 if law == "c" else 1
+    a, b = sp.Integer(0), sp.Integer(1)
+    for _ in range(g):
+        a, b = sp.expand(a + x * b), sp.expand(b + e * a * x)
+    return sp.Poly(a, x), sp.Poly(b, x)
 
-def it(law, g, N):  # [g]_F(x) = f^{-1}(g f(x))
-    e = sp.tan(g * sp.atan(x)) if law == "c" else sp.tanh(g * sp.atanh(x))
-    return sp.Poly(trunc(e, N), x)
+def coeffs_of_quotient(A, B, N):
+    """Exact power-series coefficients of A/B up to x^N (B(0) = 1), by the integer recursion
+    c_n = a_n - sum_{k>=1} b_k c_{n-k}. The quotient A/B itself is the closed form."""
+    a = [A.coeff_monomial(x**n) for n in range(N + 1)]
+    b = [B.coeff_monomial(x**n) for n in range(N + 1)]
+    assert b[0] == 1
+    c = []
+    for n in range(N + 1):
+        c.append(a[n] - sum(b[k] * c[n - k] for k in range(1, n + 1)))
+    return c
+
+class _P:
+    def __init__(self, c): self.c = c
+    def all_coeffs(self): return list(self.c)
+    def monoms(self): return [(n,) for n, v in enumerate(self.c) if v != 0]
+    def coeffs(self): return [v for v in self.c if v != 0]
+    def as_expr(self): return sum(v * x**n for n, v in enumerate(self.c))
+
+def it(law, g, N):  # [g]_F(x) = f^{-1}(g f(x)) = a/b, coefficients up to x^N
+    A, B = proj_iter(law, g)
+    return _P(coeffs_of_quotient(A, B, N))
 
 # Q1 integrality, stage by stage
 q1 = {}
 for law in "ch":
     for g in range(1, 7):
         P = it(law, g, 12)
-        q1[f"{law}{g}"] = all(c.q == 1 for c in P.all_coeffs())
+        q1[f"{law}{g}"] = all(sp.Rational(c).q == 1 for c in P.all_coeffs())
 out["Q1"] = all(q1.values()); out["Q1_detail"] = q1
 
 # Q2/Q3: [p] mod p
@@ -41,12 +65,14 @@ for law, s in (("c", -1), ("h", 1)):
     F = lambda a, b: (a + b) / (1 + s * a * b)
     G = lambda a, b: F(a, -b)
     t = sp.symbols("t")
-    d = sp.simplify(G(G(x, y), z) - G(x, G(y, z)))
-    ser = sp.series(d.subs({x: t * x, y: t * y, z: t * z}), t, 0, 4).removeO()
-    low = min((sp.Poly(ser, t).monoms()), default=None)
+    d = sp.together(G(G(x, y), z) - G(x, G(y, z)))
+    num, den = sp.fraction(d)
+    num = sp.Poly(sp.expand(num.subs({x: t * x, y: t * y, z: t * z})), t)
+    den0 = sp.expand(den).subs({x: 0, y: 0, z: 0})
+    low = min(num.monoms()) if not num.is_zero else None
     fassoc = sp.simplify(F(F(x, y), z) - F(x, F(y, z)))
     q4[law] = {"F_associative": fassoc == 0, "twisted_defect_lowest_degree": low[0] if low else None,
-               "twisted_defect_deg1": str(sp.expand(ser.coeff(t, 1)))}
+               "twisted_defect_deg1": str(sp.expand(num.as_expr().coeff(t, 1) / den0))}
 out["Q4"] = all(v["F_associative"] and v["twisted_defect_lowest_degree"] is not None for v in q4.values())
 out["Q4_detail"] = q4
 
