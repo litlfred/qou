@@ -5,3 +5,4 @@ Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-iden
 | Date | Original path | Source commit | Reason | Owner words | Status |
 |---|---|---|---|---|---|
 | 2026-12-05 | `folio/quantum-observable-universe/lean/QOU/MassTheory/integer_stability.lean` | e8849f6dd | Split by strangler (qou-ifwe): algebra to QOU/Core/IntegerStabilityAlgebra.lean, real-power step to QOU/Transcendental/MassTheory/IntegerStability.lean; original kept here | none recorded | kept |
+| 2026-12-07 | `folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/GammaGammaEscapesSingleCrossing.lean` | a31eca11d9a | Real-exponent writhe grading (writheExponent, c ^ (writhe/2) via rpow) of GammaGammaEscapesSingleCrossing, replaced by an integer power of a unit (writheGrading s w = s ^ writhe w, c = s^2) in Core over a commutative ring (issue #12834). | none recorded | kept |
