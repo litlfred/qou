@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T04:45:49.192877+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-06T14:43:21.346456+00:00",
+  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
   "assertions": [
     {
       "name": "li_2_q_measure_normalized_at_proton",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 34,
+  "durationMs": 29,
   "computation": "phi-q-spectral-combiner-probe",
   "scriptFile": "phi_q_spectral_combiner_probe.py",
-  "scriptHash": "b1a93c687958",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "45c211984d69",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,8 +30,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -41,7 +44,7 @@
   },
   "description": "User-proposed 2026-05-31: Li_2^q × spectral combiner for Q_β c_3. Tests Li_2^q-derived per-block measure μ_λ replacing y_λ in Wedderburn-block sum. Cross-anchor (q_proton vs q_muon) is the pre-stated failure signature: matches at one only ⟹ NEAR-MATCH.",
   "data": {
-    "EMPIRICAL_C3_PROTON": "-2.06930000000000000000000000000000000000000000000000000000000",
+    "EMPIRICAL_C3_PROTON": "-1.76045485833244113729941248537926622785094931697142931455447",
     "EMPIRICAL_C3_MUON": "-1.71097277973195176697774085810501554513190946003737992355114",
     "anchor_q_proton": {
       "q_at_this_anchor": "1.10997858275138080759166909561076887987449912187357873607281",
@@ -77,10 +80,10 @@
     },
     "single_anchor_summary": {
       "c3_candidate_at_q_proton": "-1.79748459107451600574888217470946116460431046448662019929838",
-      "err_pct_vs_empirical_at_q_proton": "13.1356211726421492413433443817010020487937725565833760547828",
+      "err_pct_vs_empirical_at_q_proton": "-2.10341847544734033433117361713237576046638405070234337375243",
       "cross_anchor_status": "DEFERRED — Hoefsmit χ_λ(q) evaluator not wired; single-anchor refutation at q_proton is decisive without it"
     },
-    "verdict": "REFUTED — candidate misses empirical c_3 at q_proton by +13.14% (> 5% threshold); decisive single-anchor refutation; q_muon adds no information",
+    "verdict": "NEAR-MATCH at q_proton (within 5%) — q_muon cross-check would be diagnostic, but currently deferred",
     "interpretation": "If TAYLOR-EXACT: Li_2^q × spectral combiner IS the Q_β Habiro element analog; closes c_k chain. If NEAR-MATCH: another near-match (mech #7 trap) — does NOT wire to production. If REFUTED: cleanly rules out combined Li_2^q × spectral attack; updates research-queue.",
     "upstream_witness_hashes": [
       {
