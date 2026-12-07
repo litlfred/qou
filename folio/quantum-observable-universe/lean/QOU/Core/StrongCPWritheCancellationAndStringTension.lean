@@ -90,7 +90,7 @@ open scoped BigOperators
 open Matrix
 open QOU.StandardModel.ThetaQCDFraming (BarInvolution IsCPEven IsPurePhase ColorSectorCPEven)
 open QOU.MathlibInfra.ConfinementLayerTower (ConfinementLayer natConfigToInt configCost)
-open QOU.QInteger (qIntBal qIntBal_def)
+open QOU.QInteger (qIntBal qIntBal_def qIntBalZ ringZpow)
 
 -- ============================================================================
 -- §1. Topological Writhe Cancellation, [1^3] Singlet Projector & ColorSectorCPEven
@@ -546,6 +546,88 @@ theorem wordPerm_sign_eq_neg_one_zpow_writhe {n : ℕ} (w : List BraidCrossing)
     rw [hsign_mul, ← zpow_add, ← two_mul, zpow_mul]
     have hsq : (-1 : ℤˣ) ^ (2 : ℤ) = 1 := by decide
     rw [hsq, one_zpow]
+/-! ### The $[1^3]$ singlet in whole-number units and the balanced Hecke phase
+
+The singlet projector is $P_{(1^3)} = \tfrac16\,|\varepsilon\rangle\langle\varepsilon|$. Following the
+corpus's no-fractions convention (owner, 2026-12-07), the Core statement is about the integral
+Gram matrix $E = |\varepsilon\rangle\langle\varepsilon| = 6\,P_{(1^3)}$: it satisfies $E^2 = 3!\,E$ and
+$\mathrm{Tr}\,E = 3!$, so $E$ is $3!$ times an idempotent of trace one wherever $6$ is a unit, and
+no inverse of $6$ enters. -/
+
+/-- The integral colour-singlet Gram matrix $E = |\varepsilon\rangle\langle\varepsilon|$ on
+    $V_3^{\otimes 3} \cong R^{27}$ over any commutative ring `R` ($E = 6\,P_{(1^3)}$). -/
+def singletGram3 (R : Type*) [CommRing R] :
+    Matrix (Fin 3 × Fin 3 × Fin 3) (Fin 3 × Fin 3 × Fin 3) R :=
+  Matrix.of fun ⟨i₁, j₁, k₁⟩ ⟨i₂, j₂, k₂⟩ =>
+    (leviCivita3 i₁ j₁ k₁ : R) * (leviCivita3 i₂ j₂ k₂ : R)
+
+/-- **The $[1^3]$ singlet without fractions**: over any commutative ring,
+    $E^2 = 6\,E$ and $\mathrm{Tr}\,E = 6$ for $E = |\varepsilon\rangle\langle\varepsilon|$. Over a
+    field with $6 \neq 0$ this is the idempotency $P_{(1^3)}^2 = P_{(1^3)}$ and
+    $\mathrm{Tr}\,P_{(1^3)} = 1$ of $P_{(1^3)} = E/6$. -/
+theorem singletGram3_sq_and_trace {R : Type*} [CommRing R] :
+    singletGram3 R * singletGram3 R = (6 : R) • singletGram3 R ∧
+    Matrix.trace (singletGram3 R) = 6 := by
+  have hsum : (∑ x : Fin 3 × Fin 3 × Fin 3, (leviCivita3 x.1 x.2.1 x.2.2 : R) ^ 2) = 6 := by
+    have hZ : (∑ x : Fin 3 × Fin 3 × Fin 3, (leviCivita3 x.1 x.2.1 x.2.2) ^ 2) = 6 := by decide
+    have hR := congrArg (Int.cast : ℤ → R) hZ
+    push_cast at hR
+    exact hR
+  constructor
+  · ext x y
+    simp only [Matrix.mul_apply, singletGram3, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul]
+    have hfactor :
+        (∑ z : Fin 3 × Fin 3 × Fin 3,
+          (leviCivita3 x.1 x.2.1 x.2.2 : R) * (leviCivita3 z.1 z.2.1 z.2.2 : R) *
+            ((leviCivita3 z.1 z.2.1 z.2.2 : R) * (leviCivita3 y.1 y.2.1 y.2.2 : R))) =
+          ((leviCivita3 x.1 x.2.1 x.2.2 : R) * (leviCivita3 y.1 y.2.1 y.2.2 : R)) *
+            (∑ z : Fin 3 × Fin 3 × Fin 3, (leviCivita3 z.1 z.2.1 z.2.2 : R) ^ 2) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl ?_
+      intro z _
+      ring
+    rw [hfactor, hsum]
+    ring
+  · simp only [Matrix.trace, Matrix.diag, singletGram3, Matrix.of_apply]
+    rw [← hsum]
+    refine Finset.sum_congr rfl ?_
+    intro x _
+    ring
+
+/-- Signed powers of `-1` through the ring inverse are the integer sign $(-1)^k$. -/
+theorem ringZpow_neg_one_eq_units {R : Type*} [CommRing R] (k : ℤ) :
+    ringZpow (-1 : R) k = ((((-1 : ℤˣ) ^ k : ℤˣ) : ℤ) : R) := by
+  have hinv : Ring.inverse (-1 : R) = -1 := by
+    have h := Ring.inverse_unit (-1 : Rˣ)
+    simpa using h
+  cases k with
+  | ofNat n =>
+    simp [ringZpow]
+  | negSucc n =>
+    have hneg : ¬ (0 ≤ Int.negSucc n) := by omega
+    have hn : (-Int.negSucc n).toNat = n + 1 := by omega
+    simp [ringZpow, hinv, zpow_negSucc]
+
+/-- **Balanced $[1^3]$ Hecke eigenvalue and colour-strand exchange cancellation**, over any
+    commutative ring with $q$ a unit. In $H_3(q)$ ($\sigma_i^2 = (q - q^{-1})\sigma_i + 1$) the
+    antisymmetric $[1^3]$ representation sends $\sigma_i \mapsto -q^{-1}$, so the balanced generator
+    $q\sigma_i$ acts as $q \cdot (-q^{-1}) = -1$; for every 3-strand word $w$ its signed power
+    $(-1)^{w(\beta)}$ cancels the Levi-Civita sign $\mathrm{sgn}(\pi(w))$. Signed powers are taken
+    through the ring inverse (`ringZpow`), so no field is needed. -/
+theorem balanced_singlet_hecke_phase_eq_one {R : Type*} [CommRing R] {q : R} (hq : IsUnit q)
+    (w : List BraidCrossing) (hw : ∀ c ∈ w, c.idx + 1 < 3) :
+    ringZpow (q * (-Ring.inverse q)) (writheWord w) *
+      ((Equiv.Perm.sign (wordPerm 3 w) : ℤ) : R) = 1 := by
+  have hqm : q * (-Ring.inverse q) = -1 := by
+    rw [mul_neg, Ring.mul_inverse_cancel q hq]
+  have hs : Equiv.Perm.sign (wordPerm 3 w) = (-1 : ℤˣ) ^ (writheWord w) :=
+    (wordPerm_sign_eq_neg_one_zpow_writhe w hw).1
+  have hz : ringZpow (-1 : R) (writheWord w) =
+      ((((-1 : ℤˣ) ^ (writheWord w) : ℤˣ) : ℤ) : R) :=
+    ringZpow_neg_one_eq_units (writheWord w)
+  rw [hqm, hz, hs, ← Int.cast_mul, ← Units.val_mul, Int.units_mul_self, Units.val_one,
+    Int.cast_one]
+
 end TopologicalWritheAndSinglet
 
 -- ============================================================================
@@ -947,5 +1029,204 @@ theorem thetaBarEffective_bounded_of_higherLoopHypothesis
   ⟨abs_thetaBarEffective_le_of_tree_zero rfl rfl h.radiative_shift_bounded, h.epsEW_nonneg⟩
 
 end HermitianDeterminantAndJarlskog
+
+
+-- ============================================================================
+-- §3b. Casimir table, Markov z₃, Creutz ratio and string tension over a commutative ring
+-- ============================================================================
+
+/-! Restated from the former `[Field K]` statements without fractions (owner, 2026-12-07:
+"No fractions. Lots doing divided powers. Follow corpus"). Casimir values are given in units of
+$C_2/3$, so every entry is an integer; the Markov step and the string tension invert a non-numeral
+unit through `Ring.inverse`, like `QOU.Core.MarkovBondRule.markovZ`; the Creutz ratio is stated
+cross-multiplied. Over a field each form is the old quotient statement. -/
+
+section CasimirAndStringTensionRing
+
+/-- Three times the $\mathfrak{su}(3)$ quadratic Casimir of the irreducible representation with
+    Dynkin labels $(p, q)$: $3\,C_2(p,q) = p^2 + pq + q^2 + 3p + 3q$, an integer. -/
+def su3CasimirDynkinScaled (p q : ℕ) : ℤ :=
+  (p : ℤ) ^ 2 + p * q + q ^ 2 + 3 * p + 3 * q
+
+/-- **The $\mathfrak{su}(3)_c$ Casimir table in whole-number units** ($D = 3C_2$):
+    $D(\mathbf 1, \mathbf 3, \bar{\mathbf 3}, \mathbf 6, \mathbf 8, \mathbf{10}) = 0, 4, 4, 10, 9, 18$;
+    Casimir scaling $4\,D(\mathbf 8) = 9\,D(\mathbf 3)$ (the ratio $9/4$); the meson singlet exchange
+    $D(\mathbf 1) - D(\mathbf 3) - D(\bar{\mathbf 3}) = -8$ (that is $6 \cdot (-\tfrac43)$); the octet
+    exchange $D(\mathbf 8) - D(\mathbf 3) - D(\bar{\mathbf 3}) = 1$ (that is $6 \cdot \tfrac16$); and the
+    baryon Y-junction half law $2\,(D(\mathbf 1) - 3 D(\mathbf 3)) = 3\,(D(\mathbf 1) - D(\mathbf 3) - D(\bar{\mathbf 3}))$. -/
+theorem su3_casimir_scaling_and_baryon_half_law_scaled :
+    su3CasimirDynkinScaled 0 0 = 0 ∧
+    su3CasimirDynkinScaled 1 0 = 4 ∧
+    su3CasimirDynkinScaled 0 1 = 4 ∧
+    su3CasimirDynkinScaled 2 0 = 10 ∧
+    su3CasimirDynkinScaled 1 1 = 9 ∧
+    su3CasimirDynkinScaled 3 0 = 18 ∧
+    4 * su3CasimirDynkinScaled 1 1 = 9 * su3CasimirDynkinScaled 1 0 ∧
+    su3CasimirDynkinScaled 0 0 - su3CasimirDynkinScaled 1 0 - su3CasimirDynkinScaled 0 1 = -8 ∧
+    su3CasimirDynkinScaled 1 1 - su3CasimirDynkinScaled 1 0 - su3CasimirDynkinScaled 0 1 = 1 ∧
+    2 * (su3CasimirDynkinScaled 0 0 - 3 * su3CasimirDynkinScaled 1 0) =
+      3 * (su3CasimirDynkinScaled 0 0 - su3CasimirDynkinScaled 1 0 -
+        su3CasimirDynkinScaled 0 1) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
+
+variable {R : Type*} [CommRing R]
+
+/-- The rank-3 Markov denominator $q^2 + 1 + q^{-2}$, with $q^{-1}$ the ring inverse. -/
+noncomputable def markovZ3Den (q : R) : R :=
+  q ^ 2 + 1 + Ring.inverse q ^ 2
+
+/-- Rank-3 positive-crossing Markov trace step $z_3(q) = q^3 / (q^2 + 1 + q^{-2})$, through
+    `Ring.inverse` (total; the Markov step exactly when the denominator is a unit). -/
+noncomputable def markovZ3 (q : R) : R :=
+  q ^ 3 * Ring.inverse (markovZ3Den q)
+
+/-- Bar-symmetric rank-3 quantum-dimension reciprocal $z_3^{\mathrm{sym}}(q) = 1/(q^2 + 1 + q^{-2})$. -/
+noncomputable def markovZ3Sym (q : R) : R :=
+  Ring.inverse (markovZ3Den q)
+
+/-- Negative-crossing rank-3 Markov step $z_3^{(-)}(q) = q^{-3}/(q^2 + 1 + q^{-2})$. -/
+noncomputable def markovZ3Neg (q : R) : R :=
+  Ring.inverse q ^ 3 * Ring.inverse (markovZ3Den q)
+
+/-- The defining relation of the Markov step: $z_3(q)\,(q^2 + 1 + q^{-2}) = q^3$ when the
+    denominator is a unit. -/
+theorem markovZ3_mul_den {q : R} (h : IsUnit (markovZ3Den q)) :
+    markovZ3 q * markovZ3Den q = q ^ 3 := by
+  rw [markovZ3, mul_assoc, Ring.inverse_mul_cancel _ h, mul_one]
+
+/-- **Bridge to the balanced quantum integer and bar duality**, over a commutative ring with $q$
+    and $q - q^{-1}$ units: $[3]_q = q^2 + 1 + q^{-2}$ (`qIntBalZ`), $z_3(q) = q^3/[3]_q$,
+    $z_3(q^{-1}) = z_3^{(-)}(q)$ and $z_3(q)\,z_3^{(-)}(q) = z_3^{\mathrm{sym}}(q)^2$. -/
+theorem markovZ3_eq_div_qIntBal_and_bar_duality {q : R} (hq : IsUnit q)
+    (hsub : IsUnit (q - Ring.inverse q)) :
+    qIntBalZ q 3 = markovZ3Den q ∧
+    markovZ3 q = q ^ 3 * Ring.inverse (qIntBalZ q 3) ∧
+    markovZ3 (Ring.inverse q) = markovZ3Neg q ∧
+    markovZ3 q * markovZ3Neg q = (markovZ3Sym q) ^ 2 := by
+  have hqi : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  have hinvinv : Ring.inverse (Ring.inverse q) = q := by
+    obtain ⟨u, rfl⟩ := hq
+    rw [Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+  have h3 : qIntBalZ q 3 = markovZ3Den q := by
+    have hnum : ringZpow q 3 - ringZpow q (-3) =
+        (q - Ring.inverse q) * markovZ3Den q := by
+      have e1 : ringZpow q 3 = q ^ 3 := QOU.QInteger.ringZpow_natCast q 3
+      have e2 : ringZpow q (-3) = Ring.inverse q ^ 3 := by
+        simp [ringZpow]
+      rw [e1, e2, markovZ3Den]
+      linear_combination (q - Ring.inverse q) * hqi
+    rw [QOU.QInteger.qIntBalZ, hnum, mul_comm, ← mul_assoc, Ring.inverse_mul_cancel _ hsub, one_mul]
+  refine ⟨h3, by rw [h3, markovZ3], ?_, ?_⟩
+  · have hden : markovZ3Den (Ring.inverse q) = markovZ3Den q := by
+      rw [markovZ3Den, markovZ3Den, hinvinv]; ring
+    rw [markovZ3, markovZ3Neg, hden]
+  · have hcube : q ^ 3 * Ring.inverse q ^ 3 = 1 := by rw [← mul_pow, hqi, one_pow]
+    rw [markovZ3, markovZ3Neg, markovZ3Sym]
+    linear_combination (Ring.inverse (markovZ3Den q)) ^ 2 * hcube
+
+/-- **Creutz ratio perimeter cancellation, cross-multiplied**: for a Wilson loop
+    $W(R, T) = c_0\,p^{2(R+T)}\,z^{RT}$ over any commutative ring,
+    $W(R{+}1, T{+}1)\,W(R, T) = z \cdot W(R{+}1, T)\,W(R, T{+}1)$. Wherever the denominators are
+    units this is the Creutz ratio $= z$; no non-vanishing hypothesis is needed for the identity. -/
+theorem creutz_ratio_cancels_perimeter (c₀ pPerim zArea : R) (r t : ℕ) :
+    let W := fun r t : ℕ => c₀ * pPerim ^ (2 * (r + t)) * zArea ^ (r * t)
+    W (r + 1) (t + 1) * W r t = zArea * (W (r + 1) t * W r (t + 1)) := by
+  intro W
+  dsimp only [W]
+  have hp : pPerim ^ (2 * (r + 1 + (t + 1))) * pPerim ^ (2 * (r + t)) =
+      pPerim ^ (2 * (r + 1 + t)) * pPerim ^ (2 * (r + (t + 1))) := by
+    rw [← pow_add, ← pow_add]; congr 1; omega
+  have hz : zArea ^ ((r + 1) * (t + 1)) * zArea ^ (r * t) =
+      zArea * (zArea ^ ((r + 1) * t) * zArea ^ (r * (t + 1))) := by
+    rw [← pow_add, ← pow_add, ← pow_succ']; congr 1; ring
+  linear_combination (c₀ * c₀) * (zArea ^ ((r + 1) * (t + 1)) * zArea ^ (r * t)) * hp +
+    (c₀ * c₀) * (pPerim ^ (2 * (r + 1 + t)) * pPerim ^ (2 * (r + (t + 1)))) * hz
+
+/-- Generic algebraic string-tension scaling $\sigma(\hat\sigma, a) = \hat\sigma / a^2$, with
+    $a^{-2}$ the ring inverse (total; the quotient wherever $a$ is a unit). -/
+noncomputable def wilsonStringTension (sigmaHat aCal : R) : R :=
+  sigmaHat * Ring.inverse (aCal ^ 2)
+
+/-- The defining relation $\sigma \cdot a^2 = \hat\sigma$ when $a$ is a unit. -/
+theorem wilsonStringTension_mul_sq {sigmaHat aCal : R} (ha : IsUnit aCal) :
+    wilsonStringTension sigmaHat aCal * aCal ^ 2 = sigmaHat := by
+  rw [wilsonStringTension, mul_assoc, Ring.inverse_mul_cancel _ (ha.pow 2), mul_one]
+
+end CasimirAndStringTensionRing
+
+
+section CasimirAndStringTensionOrdered
+
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- In an ordered commutative ring the ring inverse of a positive unit is positive. -/
+theorem inverse_pos_of_pos {u : K} (hu0 : 0 < u) (hu : IsUnit u) : 0 < Ring.inverse u := by
+  have h1 : u * Ring.inverse u = 1 := Ring.mul_inverse_cancel u hu
+  by_contra hneg
+  push_neg at hneg
+  have : u * Ring.inverse u ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hu0.le hneg
+  rw [h1] at this
+  exact absurd this (not_le.mpr one_pos)
+
+/-- **Confinement window, in whole-number units**: over an ordered commutative ring, for a positive
+    unit $q$ with $q^2 + 1 + q^{-2}$ a unit, $z_3^{\mathrm{sym}}(q) > 0$ and $3\,z_3^{\mathrm{sym}}(q) \le 1$,
+    and if moreover $2q \le 3$ then $0 < z_3(q) < 1$. (The former field statement read
+    $z_3^{\mathrm{sym}} \le 1/3$ and $q \le 3/2$.) -/
+theorem markovZ3_confinement_bounds {q : K} (hq : 0 < q) (hu : IsUnit q)
+    (hd : IsUnit (markovZ3Den q)) :
+    0 < markovZ3Sym q ∧
+    3 * markovZ3Sym q ≤ 1 ∧
+    (2 * q ≤ 3 → 0 < markovZ3 q ∧ markovZ3 q < 1) := by
+  set i := Ring.inverse q with hi_def
+  have hqi : q * i = 1 := Ring.mul_inverse_cancel q hu
+  have hden_sub : markovZ3Den q - 3 = (q - i) ^ 2 := by
+    rw [markovZ3Den]; linear_combination 2 * hqi
+  have hden3 : 3 ≤ markovZ3Den q := by nlinarith [sq_nonneg (q - i)]
+  have hden_pos : 0 < markovZ3Den q := by linarith
+  have hS : markovZ3Den q * markovZ3Sym q = 1 := by
+    rw [markovZ3Sym]; exact Ring.mul_inverse_cancel _ hd
+  have hS_pos : 0 < markovZ3Sym q := inverse_pos_of_pos hden_pos hd
+  refine ⟨hS_pos, by nlinarith, ?_⟩
+  intro hq32
+  have hz : markovZ3 q * markovZ3Den q = q ^ 3 := markovZ3_mul_den hd
+  have hz_eq : markovZ3 q = q ^ 3 * markovZ3Sym q := rfl
+  have hq3 : 0 < q ^ 3 := pow_pos hq 3
+  refine ⟨by rw [hz_eq]; exact mul_pos hq3 hS_pos, ?_⟩
+  -- q⁵ < q⁴ + q² + 1, then divide by q² (q² · q⁻² = 1)
+  have hpoly : q ^ 5 < q ^ 4 + q ^ 2 + 1 := by
+    rcases le_or_gt q 1 with h1 | h1
+    · have h54 : q ^ 5 ≤ q ^ 4 := by
+        have : q ^ 5 = q ^ 4 * q := by ring
+        rw [this]
+        exact mul_le_of_le_one_right (pow_nonneg hq.le 4) h1
+      nlinarith [sq_nonneg q]
+    · have hq2 : 4 * q ^ 2 ≤ 9 := by nlinarith
+      have hprod : 8 * (q ^ 2 * (q - 1)) ≤ 9 := by nlinarith
+      nlinarith [sq_nonneg q, mul_pos hq hq]
+  have hq2den : q ^ 2 * markovZ3Den q = q ^ 4 + q ^ 2 + 1 := by
+    rw [markovZ3Den]; linear_combination (q * i + 1) * hqi
+  have hlt : q ^ 3 < markovZ3Den q := by
+    have hq2pos : 0 < q ^ 2 := pow_pos hq 2
+    have : q ^ 2 * q ^ 3 < q ^ 2 * markovZ3Den q := by
+      rw [hq2den]; nlinarith
+    exact lt_of_mul_lt_mul_left this hq2pos.le
+  have : markovZ3 q * markovZ3Den q < 1 * markovZ3Den q := by rw [hz, one_mul]; exact hlt
+  exact lt_of_mul_lt_mul_right this hden_pos.le
+
+end CasimirAndStringTensionOrdered
+
+/-- **The Markov step at $q = 2$, without fractions**: $21\,z_3(2) = 32$ over any commutative ring
+    in which $2$ and $21$ are units (the former field statement read $z_3(2) = 32/21$). -/
+theorem markovZ3_two {R : Type*} [CommRing R] (h2 : IsUnit (2 : R)) (h21 : IsUnit (21 : R)) :
+    21 * markovZ3 (2 : R) = 32 := by
+  have hi2 : 2 * Ring.inverse (2 : R) = 1 := Ring.mul_inverse_cancel _ h2
+  have hden4 : markovZ3Den (2 : R) * 4 = 21 := by
+    rw [markovZ3Den]; linear_combination (2 * Ring.inverse (2 : R) + 1) * hi2
+  have hdu : IsUnit (markovZ3Den (2 : R)) := by
+    rw [← hden4] at h21; exact isUnit_of_mul_isUnit_left h21
+  have hz := markovZ3_mul_den hdu
+  calc 21 * markovZ3 (2 : R) = markovZ3 (2 : R) * markovZ3Den 2 * 4 := by
+        rw [← hden4]; ring
+    _ = 32 := by rw [hz]; norm_num
 
 end QOU.StandardModel.StrongCPWritheCancellationAndStringTension
