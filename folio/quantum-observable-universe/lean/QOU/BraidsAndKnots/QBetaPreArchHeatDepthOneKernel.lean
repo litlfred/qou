@@ -7,7 +7,7 @@ import Mathlib.Tactic.LinearCombination
 **Pre-archimedean depth-1 q-difference backbone of the q-heat flow** — the
 formalize-first layer under the heat-route candidate family for the open
 c_k-recursion kernel `R(q, ξ)` of
-`prop:q-beta-c-k-recursion-from-habiro-q-difference`.
+`conj:q-beta-c-k-recursion-from-habiro-q-difference`.
 
 The corpus's q-exponential is the abstract grouplike `exp_q ∈ G(ℋ_q)` over
 `ℤ[q, q⁻¹]` (`def:q-exponential`), characterised by the Jackson equation
@@ -34,7 +34,7 @@ bar-odd leading coefficient `a₁ = -c₃` and survive the constant-depth-2
 ## References
 - `def:q-exponential`, `prop:q-exponential-taylor` (information-theory).
 - `prop:q-heat-kernel-peter-weyl` — `μ_λ(q) = ℏ_q² Σ [c]_q [c+1]_q`.
-- `prop:q-beta-c-k-recursion-from-habiro-q-difference` (open kernel).
+- `conj:q-beta-c-k-recursion-from-habiro-q-difference` (open kernel).
 - Synthesis: `docs/audits/2026-06-10-qbeta-ck-state-of-play-synthesis.md` §3-bis.
 -/
 

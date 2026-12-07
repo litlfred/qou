@@ -1,3 +1,5 @@
+import QOU.Transcendental.MassTheory.KnotConvolutionVolume.GrowthComp
+
 /-
 # The volume of a knot convolution operator is additive under composition
 
@@ -11,30 +13,16 @@ of Andersen–Hansen, cited and not proved here). This file proves:
   volumes, as hyperbolic volume is additive under connected sum.
 * `growth_of_bounded`: if `|log aₙ|` stays bounded, the growth rate is `0`. Scalars that do not
   grow exponentially, such as those of torus-type closures, carry no volume.
+
+The earlier steps of this file are a chain of modules under `KnotConvolutionVolume/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T2 growth_of_bounded
 -/
-import QOU.Observations.KnotConvolutionOperator
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic
 
 namespace QOU.Transcendental.MassTheory.KnotConvolutionVolume
 
 open Filter Topology Real
-
-/-- The growth rate sequence `(2π/N) log aₙ`. -/
-noncomputable def growth (a : ℕ → ℝ) (N : ℕ) : ℝ := 2 * π / N * Real.log (a N)
-
-/-- **Volume is additive under composition.** -/
-theorem growth_comp (a b : ℕ → ℝ) (ha : ∀ N, 0 < a N) (hb : ∀ N, 0 < b N) (V W : ℝ)
-    (hV : Tendsto (growth a) atTop (𝓝 V)) (hW : Tendsto (growth b) atTop (𝓝 W)) :
-    Tendsto (growth fun N => a N * b N) atTop (𝓝 (V + W)) := by
-  have : (growth fun N => a N * b N) = fun N => growth a N + growth b N := by
-    funext N
-    simp only [growth]
-    rw [Real.log_mul (ha N).ne' (hb N).ne']
-    ring
-  rw [this]
-  exact hV.add hW
 
 /-- **Bounded log means zero volume.** -/
 theorem growth_of_bounded (a : ℕ → ℝ) (C : ℝ) (hC : ∀ N, |Real.log (a N)| ≤ C) :

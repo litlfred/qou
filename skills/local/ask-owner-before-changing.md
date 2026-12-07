@@ -75,8 +75,10 @@ repository now means "move to the bin". Skill:
 
 ### Interaction with the rest of this document
 
-- The **ALWAYS-PR** authorisation (branch, commit, push, open the PR) is
-  unaffected — that is about visibility, not about changing content.
+- The **ALWAYS-PR** authorisation covers branch, commit and push, and opening
+  a process, tooling or docs PR. A **math PR** (paper content, Lean, computed
+  or scored results) is offered on a decision card first (owner card
+  2026-12-07, *"Ask before any math PR"*; `qou-merge-workflow` §Branch + PR).
 - **Run commands proactively** is unaffected. Measuring is not changing.
 - The **anti-fit**, **anti-laundering** and **NO-FLOAT64** disciplines are
   unaffected and still bind; this rule adds a gate, it removes none.

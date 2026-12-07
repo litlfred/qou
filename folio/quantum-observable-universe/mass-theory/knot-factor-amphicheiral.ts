@@ -25,9 +25,9 @@ export default corollary({
   },
   authorNotes: [
     {
-      kind: "caveat",
-      date: "2026-11-29",
-      body: "The Lean declaration knot_factor_amphicheiral proves $a_\\mathcal{K} = 1 - w_{\\mathrm{alt}}(1 + r_{\\mathrm{alt}}^2)$ under the hypothesis that the mirror character flips sign on the alternating block and a normalisation of the other blocks; the stated formula as a sum of squares under conjugacy of $\\beta^*_\\mathcal{K}$ and $\\beta_\\mathcal{K}$, and the hypothesis $w_\\lambda \\ge 0$ for non-negativity, are not formalised.",
+      kind: "note",
+      date: "2026-12-07",
+      body: "The Lean `knot_factor_amphicheiral` matches the statement: from conjugacy $\\beta^*_\\mathcal{K} = w\\beta_\\mathcal{K}w^{-1}$ with $w$ a unit, and characters that are traces ($\\chi_\\lambda(xy) = \\chi_\\lambda(yx)$), it derives $\\chi_\\lambda(\\beta^*) = \\chi_\\lambda(\\beta)$ and concludes $a_\\mathcal{K} = \\sum_\\lambda w_\\lambda \\chi_\\lambda(\\beta)^2/\\chi_\\lambda(\\mathbf{1})^2$; `knot_factor_amphicheiral_nonneg` adds $a_\\mathcal{K} \\ge 0$ over an ordered field when every $w_\\lambda \\ge 0$. The identification of the abstract `HeckeExpansion` data with the characters enters as the hypotheses `hc`, `hc_mirror`. The earlier alternating-block sign-flip form is kept as `knot_factor_amphicheiral_sign_flip`.",
     },
     {
       kind: "note",

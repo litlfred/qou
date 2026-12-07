@@ -20,7 +20,7 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-color-elliptic"
   ],
-  "leanRef": "qou:BraidKnotOctonion.color_elliptic",
+  "leanRef": "qou:QOU.Brings.color_elliptic_of_powerSum",
   "text": "color-elliptic.md",
   "leanSource": "color-elliptic.lean",
   "provenance": "authored"

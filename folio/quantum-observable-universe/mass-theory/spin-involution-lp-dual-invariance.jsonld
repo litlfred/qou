@@ -31,7 +31,7 @@
     "structural-theorem",
     "generic-framework"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.SpinInvolutionLPDualInvariance",
+  "leanRef": "qou:QOU.MassTheory.Backing.SpinInvolutionLPDualInvariance.LPData.dual_var_invariant",
   "text": "spin-involution-lp-dual-invariance.md",
   "leanSource": "spin-involution-lp-dual-invariance.lean",
   "provenance": "authored"

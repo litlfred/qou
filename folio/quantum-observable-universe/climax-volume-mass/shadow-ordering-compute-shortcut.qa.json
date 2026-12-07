@@ -170,6 +170,23 @@
           "id": "one-voice-audit",
           "version": "gemini-3.1-pro"
         }
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:24.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Scholarly declarative voice."
       }
     ],
     "voice-title-scholarly": [
@@ -221,6 +238,23 @@
           "id": "one-voice-audit",
           "version": "gemini-3.1-pro"
         }
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:24.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "No filler; every sentence carries mathematics."
       }
     ],
     "voice-author-notes-pollution": [
@@ -873,6 +907,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:24.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Fixed: the remark now claims local constancy of the confinement level on Q minus (B union Z_K), matching prop:confinement-local-constancy, and of the shadow ordering on Q minus B; the false claim that the shadow prices themselves are locally constant is removed."
       }
     ],
     "da-vacuous": [
@@ -888,6 +939,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:24.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "States a concrete computational consequence (one exact evaluation per connected component)."
       }
     ],
     "da-circular": [
@@ -903,6 +971,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:24.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Cites the proposition and the definition of B; no circularity."
       }
     ],
     "da-overclaim": [
@@ -918,6 +1003,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:24.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Fixed: the unsupported claims (shadow prices and per-generator data locally constant, linear interpolation between magic-number anchors justified) are replaced by the constancy on connected components that local constancy actually gives."
       }
     ],
     "da-hidden-dof": [
@@ -948,6 +1050,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:24.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Each step is justified: off B no squared shadow prices cross, so the ordering is constant on components; the proposition gives local constancy of the level off B union Z_K, hence constancy on components; so one evaluation per component suffices."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -963,6 +1082,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:24.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Remark has no Lean sibling; its content matches the Lean-backed prop:confinement-local-constancy hypothesis set Q minus (B union Z_K)."
       }
     ],
     "da-citation-misuse": [
@@ -1053,6 +1189,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:24.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Corrected remark is a direct consequence of prop:confinement-local-constancy and the definition of B."
       }
     ],
     "expo-milnor-clarity": [
@@ -1068,6 +1221,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-19"
         }
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:24.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Four sentences: what is evaluated exactly, why the ordering is constant off B, why the level is constant off B union Z_K, the consequence."
       }
     ],
     "milnor-brevity": [
@@ -1083,6 +1253,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:24.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Concise; one paragraph."
       }
     ],
     "voice-probe-narrative": [
@@ -1246,6 +1433,23 @@
         "reviewed_at": "2026-08-15T21:19:33.380Z",
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Agent full-block read; no negation-contrast construction present in context."
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:24.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Rewritten remark read in full; no trap-negation-contrast construction (no em dashes, no denial-contrast, ends on a mathematical consequence)."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -1280,6 +1484,23 @@
         "reviewed_at": "2026-08-15T21:19:33.421Z",
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Agent full-block read; no rhetorical-pivot construction present in context."
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:24.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Rewritten remark read in full; no trap-rhetorical-pivot construction (no em dashes, no denial-contrast, ends on a mathematical consequence)."
       }
     ],
     "trap-em-dash": [
@@ -1314,6 +1535,23 @@
         "reviewed_at": "2026-08-15T21:19:33.464Z",
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Agent full-block read; no load-bearing em-dash construction present in context."
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:24.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Rewritten remark read in full; no trap-em-dash construction (no em dashes, no denial-contrast, ends on a mathematical consequence)."
       }
     ],
     "trap-triples": [
@@ -1348,6 +1586,23 @@
         "reviewed_at": "2026-08-15T21:19:33.505Z",
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Agent full-block read; no compulsive-triple construction present in context."
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:24.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Rewritten remark read in full; no trap-triples construction (no em dashes, no denial-contrast, ends on a mathematical consequence)."
       }
     ],
     "trap-closing-aphorism": [
@@ -1382,6 +1637,23 @@
         "reviewed_at": "2026-08-15T21:19:33.546Z",
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Agent full-block read; no closing-aphorism construction present in context."
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:25.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Rewritten remark read in full; no trap-closing-aphorism construction (no em dashes, no denial-contrast, ends on a mathematical consequence)."
       }
     ],
     "trap-meta-commentary": [
@@ -1416,6 +1688,23 @@
         "reviewed_at": "2026-08-15T21:19:33.586Z",
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Agent full-block read; no meta-commentary construction present in context."
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:25.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Rewritten remark read in full; no trap-meta-commentary construction (no em dashes, no denial-contrast, ends on a mathematical consequence)."
       }
     ],
     "trap-thesis-restatement": [
@@ -1450,6 +1739,23 @@
         "reviewed_at": "2026-08-15T21:19:33.630Z",
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Agent full-block read; no thesis-restatement construction present in context."
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:25.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Rewritten remark read in full; no trap-thesis-restatement construction (no em dashes, no denial-contrast, ends on a mathematical consequence)."
       }
     ],
     "trap-performed-warmth": [
@@ -1484,6 +1790,23 @@
         "reviewed_at": "2026-08-15T21:19:33.672Z",
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Agent full-block read; no performed-warmth construction present in context."
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:25.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Rewritten remark read in full; no trap-performed-warmth construction (no em dashes, no denial-contrast, ends on a mathematical consequence)."
       }
     ],
     "trap-superlative": [
@@ -1518,6 +1841,23 @@
         "reviewed_at": "2026-08-15T21:19:33.713Z",
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Agent full-block read; no superlative-inflation construction present in context."
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:25.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Rewritten remark read in full; no trap-superlative construction (no em dashes, no denial-contrast, ends on a mathematical consequence)."
       }
     ],
     "trap-nonspeakable": [
@@ -1552,6 +1892,23 @@
         "reviewed_at": "2026-08-15T21:19:33.754Z",
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Agent full-block read; no non-speakable-syntax construction present in context."
+      },
+      {
+        "field_hash": {
+          "md": "66c3d3cad722",
+          "ts": "ebe11d1125d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:20:25.000Z",
+        "reviewed_sha": "d9489b71e3873ae631e48d8b14924a8c1b23071e",
+        "evidence": "Rewritten remark read in full; no trap-nonspeakable construction (no em dashes, no denial-contrast, ends on a mathematical consequence)."
       }
     ],
     "wall-base-ring-minimal": [

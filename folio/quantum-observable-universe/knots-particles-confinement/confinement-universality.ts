@@ -11,11 +11,12 @@ export default proposition({
     "independence",
     "strong-force",
   ],
-  lean: { ref: "qou:QOU.Confinement.confinementUniversality",
+  lean: { ref: "qou:QOU.Interactions.confinementUniversality",
     validation: "not_checked",
   },
   uses: ["def:quark-antiquark-production", "def:photon"],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-07", body: "Lean ref repointed to the declaration that exists, QOU.Interactions.confinementUniversality (namespace drift). That theorem takes the class ConfinementUniversalityConjecture, whose field is the conclusion, so it does not back the statement; ofFlavourInput shows the class holds when the nucleon NF is a constant by definition. The statement is true by construction and has no Lean content beyond that. Open: an owner decision on the statement kind; bean qou-8vil." },
     {
       kind: "note",
       date: "2026-11-21",

@@ -16,6 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-quantum-peter-weyl"
   ],
+  "cites": [
+    "references/woronowicz1987",
+    "references/klimyk-schmudgen1997"
+  ],
   "text": "quantum-peter-weyl-proof.md",
   "provenance": "authored"
 }

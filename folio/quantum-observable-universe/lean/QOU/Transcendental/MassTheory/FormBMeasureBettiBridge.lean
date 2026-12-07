@@ -1,5 +1,4 @@
-import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
-import QOU.MassTheory.PerLoopMeasureBettiRoute
+import QOU.Transcendental.MassTheory.FormBMeasureBettiBridge.MeasureFieldsForceBetti
 
 /-!
 # Bridge: Form B's measure field is the Betti value
@@ -19,8 +18,12 @@ fields, without changing the class and **without adding any instance of `GermPer
   (`HeatKernelLeadingCoeffGaussian.flatLeadingCoeff`). That Φ *identifies* the two is a
   separate, physical statement, and this file does not assert it.
 No measured value enters.
--/
 
+The earlier steps of this file are a chain of modules under `FormBMeasureBettiBridge/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 betti_share_equation
+-/
 set_option autoImplicit false
 
 namespace QOU.Archimedean
@@ -29,11 +32,6 @@ namespace FormBMeasureBettiBridge
 open Real QOU.MassTheory.EmPerLoopMeasureConditional
 open QOU.Archimedean.EmPerLoopMeasureConditionalReal
 open QOU.MassTheory.PerLoopMeasureBettiRoute
-
-/-- **The measure fields force the Betti value.** -/
-theorem measureFields_force_betti (μ₁ a₀ : ℝ) [GermPeriodShare μ₁ a₀]
-    [HeatKernelLeadingCoeff a₀] : μ₁ = bettiMeasure π := by
-  rw [perLoop_eq_inv_eight_pi μ₁ a₀, bettiMeasure_eq, Ring.inverse_eq_inv, one_div]
 
 /-- **The share equation holds for (Betti, flat Clause A)**, as arithmetic. -/
 theorem betti_share_equation :

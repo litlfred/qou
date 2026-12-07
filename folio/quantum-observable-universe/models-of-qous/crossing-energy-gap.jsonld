@@ -22,7 +22,7 @@
     "gm-torsion",
     "symmetric-point"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.MassGap.crossingEnergyGap_pos",
+  "leanRef": "qou:QOU.Torsion.crossingEnergyGap_pos",
   "text": "crossing-energy-gap.md",
   "provenance": "authored"
 }

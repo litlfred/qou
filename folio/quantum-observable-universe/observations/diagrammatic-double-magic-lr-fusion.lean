@@ -3,6 +3,7 @@ import Mathlib.Data.Finset.Basic
 import MathlibExt.MagicNumbers
 import Mathlib.Combinatorics.Young.YoungDiagram
 import MathlibExt.LittlewoodRichardson
+import MathlibExt.LRSymmetry.Conj
 
 
 /-!
@@ -93,9 +94,14 @@ The second LR tableau is built: `LittlewoodRichardson.lrCoeff_colSum_pos` gives
 `LittlewoodRichardson.rowSum_ne_colSum` separates it from `λ + μ` for nonempty
 `λ`, `μ`. `not_lr_rigid` therefore refutes rigidity off `ν_{ZN}` directly, and
 `not_doubleMagicConjecture` no longer uses `lr_conj`, `nu_selfConjugate` or any
-self-conjugacy field. `lr_conj` stays a hypothesis field of `LRFusionData` (the
-symmetry itself is still not formalised for `lrCoeff`; bean `qou-k7ra`); only
-`nu_selfConjugate` uses it.
+self-conjugacy field.
+
+## 2026-12-07 — `lr_conj` is a theorem
+
+The conjugation symmetry is now proved for `lrCoeff`
+(`LittlewoodRichardson.lrCoeff_transpose`, `MathlibExt/LRSymmetry/Conj.lean`,
+PR #13026). `lr_conj` is no longer a hypothesis field of `LRFusionData`; it is the
+theorem `lr_conj` below, and `nu_selfConjugate` uses that theorem.
 
 -- Ref: [leitner2026] conj:diagrammatic-double-magic-lr-fusion
 -- Ref: [ariki1996] Ariki, "On the decomposition numbers of the Hecke algebra of G(m, 1, n)," J. Math. Kyoto Univ. 36 (1996)
@@ -173,25 +179,21 @@ theorem not_selfConjugate_two (l : Partition 2) : ¬ SelfConjugate l := by
 def lr {a b c : ℕ} (l : Partition a) (m : Partition b) (n : Partition c) : ℕ :=
   LittlewoodRichardson.lrCoeff l.1 m.1 n.1
 
+/-- **LR conjugation symmetry**, `c^{ν'}_{λ' μ'} = c^ν_{λ μ}` (a hypothesis field of
+    `LRFusionData` until 2026-12-07; now `LittlewoodRichardson.lrCoeff_transpose`). -/
+-- Ref: [macdonald1995] Macdonald, Symmetric Functions and Hall Polynomials, 2nd ed., OUP 1995, I.5 Ex. 23, I.9
+theorem lr_conj {a b c : ℕ} (l : Partition a) (m : Partition b) (n : Partition c) :
+    lr (conj l) (conj m) (conj n) = lr l m n :=
+  LittlewoodRichardson.lrCoeff_transpose l.1 m.1 n.1
+
 /-- Data of an LR-fusion outcome at level `Z + N`.
 
-    `lr` is now the defined coefficient above; this class carries only the
-    conjugation symmetry `lr_conj`, a hypothesis about that definition.
-    `Specht` is an uninterpreted label for the Specht module and is used by
-    nothing. -/
+    `lr` is the defined coefficient above, and its conjugation symmetry is the
+    theorem `lr_conj` (a field here until 2026-12-07). `Specht` is an
+    uninterpreted label for the Specht module and is used by nothing. -/
 class LRFusionData (Z N : ℕ) where
   /-- The Specht module attached to a partition (abstract carrier). -/
   Specht : ∀ {n : ℕ}, Partition n → Type*
-  /-- **LR conjugation symmetry**, `c^ν_{λ μ} = c^{ν'}_{λ' μ'}`.
-
-      A theorem of Littlewood–Richardson theory (Macdonald I.5, the
-      involution `ω`), not part of the conjecture. **GAP:** it is not yet
-      proved for `LittlewoodRichardson.lrCoeff`, so it stays a hypothesis here. It is
-      what makes `nu_selfConjugate` derivable instead of assumed. -/
-  -- Ref: [macdonald1995] Macdonald, Symmetric Functions and Hall Polynomials, 2nd ed., OUP 1995, I.5
-  -- Ref: [geckpfeiffer2000] Geck & Pfeiffer, LMS Monographs 21, OUP 2000
-  lr_conj : ∀ (l : Partition Z) (m : Partition N) (n : Partition (Z + N)),
-    lr (conj l) (conj m) (conj n) = lr l m n
 
 /-- The conjecture, encoded as a class.
 
@@ -217,7 +219,7 @@ class DoubleMagicConjecture (Z N : ℕ) extends LRFusionData Z N where
   nuZN : Partition (Z + N)
   -- Its self-conjugacy was a field here until 2026-09-03. It is now DERIVED
   -- (`nu_selfConjugate` below) from `lambdaZ_selfConj`, `muN_selfConj`,
-  -- `lr_conj` and the two rigidity fields, so the conjecture assumes one
+  -- the theorem `lr_conj` and the two rigidity fields, so the conjecture assumes one
   -- thing fewer. Do not restore it.
   /-- LR-rigidity at the fused partition: multiplicity one. -/
   lr_unique_at_nu : lr lambdaZ muN nuZN = 1
@@ -297,7 +299,7 @@ theorem lr_kronecker
 theorem nu_selfConjugate
     (Z N : ℕ) [c : DoubleMagicConjecture Z N] :
     SelfConjugate c.nuZN := by
-  have hsym := c.lr_conj c.lambdaZ c.muN c.nuZN
+  have hsym := lr_conj c.lambdaZ c.muN c.nuZN
   rw [c.lambdaZ_selfConj, c.muN_selfConj, c.lr_unique_at_nu] at hsym
   exact nu_unique Z N (conj c.nuZN) (by rw [hsym]; exact one_ne_zero)
 
