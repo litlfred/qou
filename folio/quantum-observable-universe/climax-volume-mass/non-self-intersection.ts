@@ -7,7 +7,7 @@ export default corollary({
   },
   title: "Obstruction to self-intersection",
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `QOU.Braiding.non_self_intersection` returns the divergence of the Möbius energy as the field claim_energy_diverges of the context class NonSelfIntersectionContext, so it assumes the conclusion and does not take (K) or (B) as separate hypotheses; a derivation of the divergence from the non-cocommutativity of the Hopf structure at $q \\neq 1$ is not formalised." },
+    { kind: "note", date: "2026-12-07", body: "Lean `QOU.BraidsAndKnots.non_self_intersection` (in `lean/QOU/BraidsAndKnots/non_self_intersection.lean`) takes real $q > 0$, $q \\neq 1$, splits the categorical mass into the closest-pair integral and the remainder, takes (B) as the hypothesis `hB`, and concludes $\\mathfrak{m}(\\varrho) \\to \\infty$ as $d \\downarrow \\lvert\\hbar_q\\rvert$. The consequence of (K) that the closest-pair integral diverges logarithmically (the two-dimensional estimate of the narrative proof) is not formalised and enters as the hypothesis `hpair`. The older context projection `QOU.Braiding.non_self_intersection` is not the linked declaration." },
   ],
   tags: ["self-avoidance", "r-matrix", "non-cocommutativity", "knot-energy"],
   uses: [
