@@ -101,6 +101,7 @@ import QOU.Core.BarWeightAlgebra
 import QOU.Core.MobiusMutualChannelAlgebra
 import QOU.Core.ZagierCaseCCertificate
 import QOU.Core.KashaevLevelProduct
+import QOU.Core.KZLocalMonodromyAlgebra
 import QOU.Core.Cech.CoefficientChange
 import QOU.Core.Cech.DominantCover
 import QOU.Core.Cech.CofinalCover
