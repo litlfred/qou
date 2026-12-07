@@ -365,11 +365,11 @@ def stage5_binding(q: mp.mpf) -> dict:
 
     # R1 — per-braid brane tower (level 0 + pair), transfer trace
     tow = deuteron_tower(DPS)
-    add("R1_tower_level0_E0_dtr", tow["B_can0_MeV"],
+    add("R1_tower_level0_E0_dtr", tow["_mpf"]["B_can0_MeV"],
         "derived (E₀ = m_e/(q₀(q₀−1)), Markov Δtr; convention: transfer)",
         "uniform E₀ where a per-λ weight (Δ_λ / FR projector) belongs; "
         "+12% overbind is the scalar-collapse signature")
-    add("R1b_tower_with_pair_negarg", tow["B_tower_MeV_neg_arg"],
+    add("R1b_tower_with_pair_negarg", tow["_mpf"]["B_tower_MeV_neg_arg"],
         "derived (adds z²·(−Li₂^q(−·)) pair term, sign derived)",
         "tower ADDS binding — the +33% shows the gap is not a truncation "
         "error of the tower")
