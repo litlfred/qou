@@ -48,3 +48,5 @@ Preregistered (addendum D13, 97e67422b). Width γ 1.0–1.8 ħω: no γ helps th
 
 ## 2026-12-07 — D20, D21: spin-orbit 1/2 against the shell gaps (PR #12646, issue #12642)
 D20: halving C kills the N=50/82 S2n gaps (3.02/4.83 → 1.31/2.46 vs AME 4.49/4.47); only N=126 improves (8.49 → 7.31). With 5He favouring C/2, no universal 1/2 (N43). D21: Thomas form (1/r)V' of the corpus well normalised to C in the oscillator limit gives 0.78 C (light 0p) and 1.07–1.17 C (heavy intruders); N=126 worse (9.04). N=126 overshoot remains unexplained; C=0 gives 3.74 there. Audit D20/D21 in docs/audits/2026-12-04-finite-surface-and-coulomb-shape.md. Nothing wired. Also adopted #12423 (framing grading, MirrorOddSpinOrbit restated over CommRing).
+
+- 2026-12-07 (D22, PR 12646): Strutinsky attribution. S_AME(50/82/126) = 2.97/3.58/3.05 MeV; shell term carries 3.79/5.10/4.23 (ratio 1.28/1.43/1.39). S_PROD(126) = 3.97 is a spurious baseline gap. P50–P52 hold; P53 fails at the margin. N43 1/2 recorded as non-universal: issue 12668, PR 12674.
