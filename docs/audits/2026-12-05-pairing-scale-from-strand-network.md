@@ -95,10 +95,11 @@ against measured c (odd N): 18.4 / 23.1 / 28.2 / 34.4 / 31.8 / 22.4 at band-medi
 * **Lean class for the 27-channel closure:** written afterwards, see Addendum 4.
 
 ## Addendum 4: Lean class and output-braiding averages (preregistration 6, 3 trials)
-* **Lean.** `QOU/Nuclear/PairClosure27.lean` (generic `[Field R]`, no empirical input): `dimq27_eq` (Weyl form equals its closed Laurent form), `dimq27Closed_one`
-  (classical limit 27), `class PairClosure27 (q ε G A) : Prop` carrying only the hypothesis `G·A = dim_q(27)·ε` (no instance), and `pair_gap_of_closure`
-  (odd-even gap `GΩ/2 = dim_q(27) ε Ω/(2A)` under it). lean-direct exit 0, sorry-free, axioms propext/Classical.choice/Quot.sound. This is a hypothesis class
-  only: it does not establish the closure, and no Conditional row is wired (needs an owner call).
+* **Lean.** `QOU/Nuclear/PairClosure27.lean` (generic commutative ring with `q : Rˣ`, no empirical input; restated off `[Field R]` on 2026-12-07 for the
+  base-ring ratchet): `qInt_mul_sub` (`[n](q − q⁻¹) = qⁿ − q⁻ⁿ`), `dimq27_eq` (`[2]·dim_q(27) = [3]²[6]`, the Weyl form with the division cleared),
+  `dimq27_one` (classical limit 27), `class PairClosure27 (q ε G A) : Prop` carrying only the hypothesis `G·A = dim_q(27)·ε` (no instance), and
+  `pair_gap_of_closure` (odd-even gap with denominators cleared, `A·(GΩ) = dim_q(27) ε Ω`, i.e. `GΩ/2 = dim_q(27) ε Ω/(2A)` where `2A` is invertible).
+  lean-direct exit 0, sorry-free. This is a hypothesis class only: it does not establish the closure, and no Conditional row is wired (needs an owner call).
 * **Averages (`avg_probe.py`, `avg.witness.json`, window [28.5, 31.0]).** A1 sym outputs {1,8,27} dimension-weighted 24.17; A2 all outputs of 8⊗8 18.03;
   A3 classically weighted 23.94. None lands in the window, as preregistered. So the level 29.4 rests on selecting the 27 channel, not on averaging over outputs.
 * **Filling.** Racah seniority gives the odd-even difference GΩ/2 independent of filling n (exact, sympy), so partial filling cannot supply the A-shape.
