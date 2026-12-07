@@ -2,7 +2,8 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:skein-mass-relation",
-  title: "Proof of $q$-Deformed Skein Relation",
+  of: "rem:skein-mass-relation",
+  title: "Proof that the mass functional obeys no skein relation",
   uses: ["rem:skein-mass-relation"],
   authorNotes: [
     {
@@ -28,17 +29,6 @@ export default proof({
         "resolved here.",
     },
   ],
-  lean: { ref: "qou:QOU.MassTheory.HadronicMass.SkeinMassRelation",
-    validation: "leanok",
-  },
-  computation: {
-    engine: "mpmath",
-    script: "computations/q_pinning_50_digit.py",
-    witness: "computations/q-pinning-50-digit.witness.json",
-    status: "verified",
-  },
-  cites: [
-    "kashaev1997",
-    "murakami-murakami2001",
-  ],
+  lean: { ref: "qou:QOU.Experimental.no_skein_relation_volume" },
+  cites: ["lickorish1997", "thurston1978"],
 });

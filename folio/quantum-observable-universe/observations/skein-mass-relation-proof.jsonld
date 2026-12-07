@@ -12,15 +12,15 @@
   ],
   "label": "prf:skein-mass-relation",
   "kind": "proof",
-  "title": "Proof of $q$-Deformed Skein Relation",
+  "title": "Proof that the mass functional obeys no skein relation",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-skein-mass-relation"
   ],
   "cites": [
-    "references/kashaev1997",
-    "references/murakami-murakami2001"
+    "references/lickorish1997",
+    "references/thurston1978"
   ],
-  "leanRef": "qou:QOU.MassTheory.HadronicMass.SkeinMassRelation",
+  "leanRef": "qou:QOU.Experimental.no_skein_relation_volume",
   "text": "skein-mass-relation-proof.md",
   "leanSource": "skein-mass-relation-proof.lean",
   "provenance": "authored"

@@ -14,9 +14,10 @@
   "kind": "proof",
   "title": "Proof of the pair Skein nucleon identities",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-pair-skein-mass-formula",
-    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete"
+    "papers/quantum-observable-universe/blocks/prop-terminal-resolution",
+    "papers/quantum-observable-universe/blocks/lem-pair-skein-mass-formula"
   ],
+  "leanRef": "qou:QOU.MassTheory.PairSkeinNucleon.terminal_resolution",
   "text": "terminal-resolution-proof.md",
   "provenance": "authored"
 }
