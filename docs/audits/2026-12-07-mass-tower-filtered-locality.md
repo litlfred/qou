@@ -61,11 +61,27 @@ which is **not proved**. The centre-averaged chart `E_Z` is not a trace of the w
 | `observation_mass` | `Σ_{r<N} (1−ρ)ρʳ = 1 − ρᴺ`: the weights sit exactly on the boundary. |
 | `tail_bound` | For `|c_r| ≤ C`, the radius-N partial sum is within `Cρᴺ` of the size-M sum, for every `M ≥ N`. |
 | `local_computability` | For every `ε > 0` there is a radius `N`, independent of `M`, with error `< ε`. `N_ε = ⌈log_q(C/ε)⌉`. |
+| `slot_depth_tail` | The slot `f(x) = h Σ_m F(x q^{−(2m+1)})`, `0 ≤ F y ≤ y`, has depth weights `(1 − q⁻²)(q⁻²)ᵐ`; depth-`N` truncation is within `x q^{−2N}`, uniformly in `M`. |
+
+## Tie to the production tower
+
+`M = Σ_k τ_k (f(x_k) − f(1))` has two indices, and both are boundary (stochastic) word laws:
+
+- **Slot depth `m`:** weights `h q^{−(2m+1)} = (1 − q⁻²)(q⁻²)ᵐ`, the observation law at
+  `ρ = q⁻²`, which is the squared Dirac raising weight (`DiracHorizontalVerticalWeights.squared_weights`).
+  Precision radius from `slot_depth_tail`: `N_ε = ⌈log_{q²}(x/ε)⌉`.
+- **Colour `k`:** `τ_k = Π_{j<k} p_up(j)` (`SymmetricRunTail.run_law`), the survival law of the
+  Bratteli walk, with `p_up + p_down = 1` (`run_exit`). Its asymptotic ratio is
+  `q/[2] = 1/(1 + q⁻²)`, **not** the Dirac `q⁻¹`. The uniform truncation bound is
+  `ColourTailBound.truncation_bound`.
+
+So both indices are locally computable to any precision, but they decay at different rates.
+The colour index decays much more slowly at large `q`.
 
 ## Gaps (named, not closed)
 
 1. Cabled trace for colour `k ≥ 2` as a braided Markov tower.
-2. Identifying the mass-tower summands with the word weights `ρʳ ħ` (so that `C` is the level-k
-   bound of the tower). The theorems above are about the operator and the weights only.
+2. Why the colour law has ratio `1/(1 + q⁻²)` rather than the Dirac `q⁻¹`: no corpus theorem
+   derives the Bratteli up-probability from 𝒟. The slot depth law is derived; the colour law is not.
 3. The production per-bond binding sum is still a definition, not derived (Cauchy deficit,
    PR #12596).
