@@ -1,0 +1,10 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arhancet2026",
+  "type": "article",
+  "title": "A bridge between analysis on local fields and quantum groups: the noncompact case",
+  "author": [{"family":"Arhancet","given":"Cédric"}],
+  "issued": {"date-parts": [[2026]]},
+  "URL": "hexagon:2610.00649v1",
+  "note": "ACCESS: preprint supplied by the owner 2026-12-06; licence not verified; light ingest only (no full text in qou). Used for: Casimir heat semigroup on E_r(2)/T with Hahn-Exton eigenfunctions, contraction from the Podleś sphere Casimir (Lambda_l = tau^-l(1-tau^l)(1-tau^(l+1)), tau=r^2), dilation covariance C T = tau T C of the plane Casimir (computations/probes/doppler_fold)."
+}

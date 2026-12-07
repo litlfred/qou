@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Half-amplitude rule consistency (bean qou-mbfv). See PREREGISTRATION.md. mpmath, exact closed forms."""
+from qou_substrate.witness import q0_stamped
 import json, sys
 from pathlib import Path
 _HERE = Path(__file__).resolve().parent
@@ -30,4 +31,4 @@ out = {"rule_lengths": {k: n(v) for k, v in rule.items()}, "corpus_lengths": {k:
                   "H2_no_independent_hit": len(non_construct) == 0, "H3_ln2_ne_1": bool(ln2 != 1),
                   "H4_reported": True}}
 print(json.dumps(out, indent=1))
-(_HERE / "half_rule.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+(_HERE / "half_rule.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1) + "\n")

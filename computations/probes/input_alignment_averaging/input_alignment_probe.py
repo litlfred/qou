@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Input-alignment averaging probe. Preregistration: PREREGISTRATION.md (committed first, incl. Addendum A).
 Exact in Q(q) with sympy; numerals mpmath at proton pin q0 = 1.1099785827513808. No fitted parameter."""
+from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default
 from qou_substrate.witness import q0_stamped
 import itertools, json, math
@@ -11,8 +12,8 @@ import sympy as sp
 import mpmath as mm
 set_compute_dps(40)
 q = sp.symbols("q", positive=True)
-Q0 = mm.mpf("1.1099785827513808")
-ev = lambda e: mm.mpf(str(sp.N(sp.sympify(e).subs(q, sp.Float("1.1099785827513808", 50)), 40)))  # noqa: E731
+Q0 = Q_MP
+ev = lambda e: mm.mpf(str(sp.N(sp.sympify(e).subs(q, sp.Float(Q_50_DIGIT_STR, 50)), 40)))  # noqa: E731
 
 S3 = list(itertools.permutations(range(3)))
 def length(p): return sum(1 for i in range(3) for j in range(i + 1, 3) if p[i] > p[j])

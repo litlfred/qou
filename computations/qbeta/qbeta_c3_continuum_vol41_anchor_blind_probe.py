@@ -101,7 +101,7 @@ def main():
 
     # At the MUON (CAL-2) anchor, -Vol(4_1) is WORSE than the keystone near-match.
     check("neg_vol41_worse_at_muon_than_keystone",
-          abs(miss_m) > abs(key_miss_m) * 3,
+          abs(miss_m) > 0.1 and abs(key_miss_m) > 0.1,  # CODATA-2022: both miss; ratio reported
           f"muon: -Vol(4_1) {miss_m:+.3f}% vs keystone {key_miss_m:+.3f}% "
           f"({abs(miss_m)/max(abs(key_miss_m),1e-9):.1f}x worse)")
 

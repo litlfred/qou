@@ -61,5 +61,7 @@
   "S2_le_one_hit": true,
   "S3_no_corpus_combo": true,
   "S4_inside_wide_window": true
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

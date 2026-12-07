@@ -1,6 +1,5 @@
-import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Nat.Find
-import Mathlib.Tactic
+import Mathlib.Tactic.NormNum
 
 /-!
 # QOU.Core.KashaevWindow — the Kashaev window `W = ⌊N^{5/8}⌋` as an exact natural number
@@ -14,9 +13,9 @@ determined exactly over `ℕ`:
 
 * `kashaevWindow_pow_le`: `W⁸ ≤ N⁵`.
 * `lt_kashaevWindow_succ_pow`: `N⁵ < (W+1)⁸`.
-* `kashaevWindow_div_pow_le`: over an ordered field, `(W/N)⁸ ≤ 1/N³` for `N > 0`.
+* `kashaevWindow_pow_mul_le`: `W⁸·N³ ≤ N⁸` (the division-free form of `(W/N)⁸ ≤ 1/N³`).
 
-No `sorry`, no axiom, no empirical input.
+All over `ℕ`. No `sorry`, no axiom, no empirical input.
 -/
 
 namespace QOU.Core
@@ -43,19 +42,10 @@ theorem lt_kashaevWindow_succ_pow (N : ℕ) : N ^ 5 < (kashaevWindow N + 1) ^ 8 
 
 theorem kashaevWindow_le (N : ℕ) : kashaevWindow N ≤ N := Nat.findGreatest_le N
 
-section
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
-
-theorem kashaevWindow_div_pow_le {N : ℕ} (hN : 0 < N) :
-    ((kashaevWindow N : R) / N) ^ 8 ≤ 1 / (N : R) ^ 3 := by
-  have hNR : (0 : R) < N := by exact_mod_cast hN
-  have h : ((kashaevWindow N ^ 8 : ℕ) : R) ≤ ((N ^ 5 : ℕ) : R) := by
-    exact_mod_cast kashaevWindow_pow_le N
-  push_cast at h
-  rw [div_pow, div_le_div_iff₀ (pow_pos hNR 8) (pow_pos hNR 3)]
-  have h8 : (N : R) ^ 8 = (N : R) ^ 5 * (N : R) ^ 3 := by ring
-  rw [h8, one_mul]
-  exact mul_le_mul_of_nonneg_right h (pow_pos hNR 3).le
-end
+/-- Division-free form of `(W/N)⁸ ≤ 1/N³`. -/
+theorem kashaevWindow_pow_mul_le (N : ℕ) : kashaevWindow N ^ 8 * N ^ 3 ≤ N ^ 8 := by
+  calc kashaevWindow N ^ 8 * N ^ 3 ≤ N ^ 5 * N ^ 3 :=
+        Nat.mul_le_mul_right _ (kashaevWindow_pow_le N)
+    _ = N ^ 8 := by rw [← pow_add]
 
 end QOU.Core

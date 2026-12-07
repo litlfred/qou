@@ -242,7 +242,7 @@ def binding_canonical(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
     B = Q_β(n) · (tr_M(W_free) − tr_M(W_atom)),   [SIGNED categorical
     difference — see the in-body note; the double-modulus form was a
     non-archimedean misuse]
-    Q_β(n) = 0.78233341 MeV (free-neutron β-decay Q-value, the **CAL-2
+    Q_β(n) = 0.78233356 MeV (free-neutron β-decay Q-value, the **CAL-2
     proxy** — NOT CAL-3; CAL-3 is P_avg^π, exactly as line 69 of this file
     already states. `precision-goals.md` scores Q_β as a *prediction*
     carrying 1248–1279 ppb, not as a calibration input, and

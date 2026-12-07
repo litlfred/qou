@@ -1881,5 +1881,7 @@
   "n_edges_interior": 1510,
   "C_edge (N_edge = C_edge * k, k in 1/b)": "2.562441",
   "curvature coefficient R_eq/(3 pi)": "0.37900848"
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact algebra from the complex; never reads q0"
 }

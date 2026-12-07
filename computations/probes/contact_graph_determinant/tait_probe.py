@@ -4,6 +4,8 @@ import os, sys, json
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "..", "edge_share_triangle_count"))
 from tl_core import *
 from qou_substrate.constants import q_at
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)
 q = q_at(30); dl = q + 1 / q
 def word_of(E):
     w = []
