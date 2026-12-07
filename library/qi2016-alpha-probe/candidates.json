@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "qi2016-alpha-probe",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/1605.08916v1.pdf",
+  "sha256": "141f5801b408697c6ee27c4783bbeac2c1f7fa2736751ddb9bc43981761a75d2"
+ },
+ "provenance": {
+  "title": "Alpha decay as a probe for the structure of neutron-deficient nuclei",
+  "year": 2016
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

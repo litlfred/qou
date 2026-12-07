@@ -1,0 +1,304 @@
+{
+  "description": "Pressure radius on FCC shell clusters vs the Lean surface-to-volume bound R_Q^2 >= A/boundary; preregistered. No AME input.",
+  "producer": "computations/probes/pressure_radius_growth/pressure_radius_growth_probe.py",
+  "scriptFile": "pressure_radius_growth_probe.py",
+  "scriptHash": "a57d4ece3939",
+  "computedAt": "2026-12-03T15:48:31.955566+00:00",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "q-free graph quantity; q0 recorded for provenance only",
+  "mp_dps": 30,
+  "data": {
+    "rows": {
+      "1": {
+        "lambda0": "12.0",
+        "R_Q": "0.28867513459481288225",
+        "boundary_bonds": 12,
+        "lean_bound_A_over_boundary": "0.083333333333333333333",
+        "slack_RQ2_over_bound": "1.0"
+      },
+      "2": {
+        "lambda0": "11.0",
+        "R_Q": "0.30151134457776362265",
+        "boundary_bonds": 22,
+        "lean_bound_A_over_boundary": "0.090909090909090909091",
+        "slack_RQ2_over_bound": "1.0"
+      },
+      "3": {
+        "lambda0": "10.0",
+        "R_Q": "0.3162277660168379332",
+        "boundary_bonds": 30,
+        "lean_bound_A_over_boundary": "0.1",
+        "slack_RQ2_over_bound": "1.0"
+      },
+      "4": {
+        "lambda0": "9.0",
+        "R_Q": "0.33333333333333333333",
+        "boundary_bonds": 36,
+        "lean_bound_A_over_boundary": "0.11111111111111111111",
+        "slack_RQ2_over_bound": "1.0"
+      },
+      "5": {
+        "lambda0": "8.6765957239135223742",
+        "R_Q": "0.33948869652378731248",
+        "boundary_bonds": 44,
+        "lean_bound_A_over_boundary": "0.11363636363636363636",
+        "slack_RQ2_over_bound": "1.01422266059"
+      },
+      "6": {
+        "lambda0": "8.1715728752538099024",
+        "R_Q": "0.3498220423028539455",
+        "boundary_bonds": 50,
+        "lean_bound_A_over_boundary": "0.12",
+        "slack_RQ2_over_bound": "1.01979551067"
+      },
+      "7": {
+        "lambda0": "7.7985276617807592418",
+        "R_Q": "0.35809123550013781886",
+        "boundary_bonds": 56,
+        "lean_bound_A_over_boundary": "0.125",
+        "slack_RQ2_over_bound": "1.02583466354"
+      },
+      "8": {
+        "lambda0": "7.2984378812835756568",
+        "R_Q": "0.37015621187164243432",
+        "boundary_bonds": 60,
+        "lean_bound_A_over_boundary": "0.13333333333333333333",
+        "slack_RQ2_over_bound": "1.0276171589"
+      },
+      "9": {
+        "lambda0": "7.0924259866404508046",
+        "R_Q": "0.37549364722263906065",
+        "boundary_bonds": 66,
+        "lean_bound_A_over_boundary": "0.13636363636363636364",
+        "slack_RQ2_over_bound": "1.03396684677"
+      },
+      "10": {
+        "lambda0": "6.7818132976047818775",
+        "R_Q": "0.38399634022289159668",
+        "boundary_bonds": 70,
+        "lean_bound_A_over_boundary": "0.14285714285714285714",
+        "slack_RQ2_over_bound": "1.03217232513"
+      },
+      "11": {
+        "lambda0": "6.5869316347658001931",
+        "R_Q": "0.38963541306140386061",
+        "boundary_bonds": 76,
+        "lean_bound_A_over_boundary": "0.14473684210526315789",
+        "slack_RQ2_over_bound": "1.0489088535"
+      },
+      "12": {
+        "lambda0": "6.328290607778015509",
+        "R_Q": "0.39751799448758053795",
+        "boundary_bonds": 80,
+        "lean_bound_A_over_boundary": "0.15",
+        "slack_RQ2_over_bound": "1.05347037294"
+      },
+      "13": {
+        "lambda0": "6.1103824907350867378",
+        "R_Q": "0.40454403484448397409",
+        "boundary_bonds": 84,
+        "lean_bound_A_over_boundary": "0.1547619047619047619",
+        "slack_RQ2_over_bound": "1.05746873806"
+      },
+      "14": {
+        "lambda0": "5.9740179328001593714",
+        "R_Q": "0.40913509952344669152",
+        "boundary_bonds": 90,
+        "lean_bound_A_over_boundary": "0.15555555555555555556",
+        "slack_RQ2_over_bound": "1.07608840497"
+      },
+      "15": {
+        "lambda0": "5.7892637166934004869",
+        "R_Q": "0.41561224389400372819",
+        "boundary_bonds": 94,
+        "lean_bound_A_over_boundary": "0.15957446808510638298",
+        "slack_RQ2_over_bound": "1.08246350025"
+      },
+      "16": {
+        "lambda0": "5.5358983848622454129",
+        "R_Q": "0.4250166512533081373",
+        "boundary_bonds": 96,
+        "lean_bound_A_over_boundary": "0.16666666666666666667",
+        "slack_RQ2_over_bound": "1.08383492306"
+      },
+      "17": {
+        "lambda0": "5.4404230394504866948",
+        "R_Q": "0.42872979317886247756",
+        "boundary_bonds": 102,
+        "lean_bound_A_over_boundary": "0.16666666666666666667",
+        "slack_RQ2_over_bound": "1.10285541336"
+      },
+      "18": {
+        "lambda0": "5.3088531944637179784",
+        "R_Q": "0.43400990589081661616",
+        "boundary_bonds": 106,
+        "lean_bound_A_over_boundary": "0.16981132075471698113",
+        "slack_RQ2_over_bound": "1.10925819064"
+      },
+      "19": {
+        "lambda0": "5.1228302464067513486",
+        "R_Q": "0.44181964002982604789",
+        "boundary_bonds": 108,
+        "lean_bound_A_over_boundary": "0.17592592592592592593",
+        "slack_RQ2_over_bound": "1.1095840098"
+      },
+      "20": {
+        "lambda0": "5.0456982031329354193",
+        "R_Q": "0.44518381279127497304",
+        "boundary_bonds": 114,
+        "lean_bound_A_over_boundary": "0.17543859649122807018",
+        "slack_RQ2_over_bound": "1.12967517488"
+      },
+      "21": {
+        "lambda0": "4.9401595583124808985",
+        "R_Q": "0.44991400478126222916",
+        "boundary_bonds": 118,
+        "lean_bound_A_over_boundary": "0.17796610169491525424",
+        "slack_RQ2_over_bound": "1.1374222943"
+      },
+      "22": {
+        "lambda0": "4.8066746823356564378",
+        "R_Q": "0.45611844499464027442",
+        "boundary_bonds": 120,
+        "lean_bound_A_over_boundary": "0.18333333333333333333",
+        "slack_RQ2_over_bound": "1.13478565017"
+      },
+      "23": {
+        "lambda0": "4.7386038060532908327",
+        "R_Q": "0.45938287407610787193",
+        "boundary_bonds": 126,
+        "lean_bound_A_over_boundary": "0.18253968253968253968",
+        "slack_RQ2_over_bound": "1.15609177171"
+      },
+      "24": {
+        "lambda0": "4.6576066635863737809",
+        "R_Q": "0.46336005878891680763",
+        "boundary_bonds": 130,
+        "lean_bound_A_over_boundary": "0.18461538461538461538",
+        "slack_RQ2_over_bound": "1.16297211377"
+      },
+      "25": {
+        "lambda0": "4.5421023966310234657",
+        "R_Q": "0.46921462439047257913",
+        "boundary_bonds": 132,
+        "lean_bound_A_over_boundary": "0.18939393939393939394",
+        "slack_RQ2_over_bound": "1.16245728056"
+      },
+      "26": {
+        "lambda0": "4.4878972527524836371",
+        "R_Q": "0.47203972344661458465",
+        "boundary_bonds": 138,
+        "lean_bound_A_over_boundary": "0.18840579710144927536",
+        "slack_RQ2_over_bound": "1.18266796425"
+      },
+      "27": {
+        "lambda0": "4.4143824502986497061",
+        "R_Q": "0.47595404455800189537",
+        "boundary_bonds": 142,
+        "lean_bound_A_over_boundary": "0.19014084507042253521",
+        "slack_RQ2_over_bound": "1.19139184665"
+      },
+      "28": {
+        "lambda0": "4.3108483464135414289",
+        "R_Q": "0.48163565250939902565",
+        "boundary_bonds": 144,
+        "lean_bound_A_over_boundary": "0.19444444444444444444",
+        "slack_RQ2_over_bound": "1.19300349481"
+      },
+      "29": {
+        "lambda0": "4.2568809066735971069",
+        "R_Q": "0.48467905212780401184",
+        "boundary_bonds": 148,
+        "lean_bound_A_over_boundary": "0.19594594594594594595",
+        "slack_RQ2_over_bound": "1.19887034374"
+      },
+      "30": {
+        "lambda0": "4.1797678300245397948",
+        "R_Q": "0.48912957210883441936",
+        "boundary_bonds": 150,
+        "lean_bound_A_over_boundary": "0.2",
+        "slack_RQ2_over_bound": "1.19623869156"
+      },
+      "31": {
+        "lambda0": "4.126168968719262717",
+        "R_Q": "0.49229621384343335287",
+        "boundary_bonds": 154,
+        "lean_bound_A_over_boundary": "0.2012987012987012987",
+        "slack_RQ2_over_bound": "1.20395988946"
+      },
+      "32": {
+        "lambda0": "4.056819511713838303",
+        "R_Q": "0.49648617164354971144",
+        "boundary_bonds": 156,
+        "lean_bound_A_over_boundary": "0.20512820512820512821",
+        "slack_RQ2_over_bound": "1.20168027834"
+      },
+      "33": {
+        "lambda0": "4.0034376042355463786",
+        "R_Q": "0.49978528811808537556",
+        "boundary_bonds": 160,
+        "lean_bound_A_over_boundary": "0.20625",
+        "slack_RQ2_over_bound": "1.21108040834"
+      },
+      "34": {
+        "lambda0": "3.9403358881619416455",
+        "R_Q": "0.5037712488658891305",
+        "boundary_bonds": 162,
+        "lean_bound_A_over_boundary": "0.20987654320987654321",
+        "slack_RQ2_over_bound": "1.20921312741"
+      },
+      "35": {
+        "lambda0": "3.8991170200576191298",
+        "R_Q": "0.5064270156200439091",
+        "boundary_bonds": 166,
+        "lean_bound_A_over_boundary": "0.21084337349397590361",
+        "slack_RQ2_over_bound": "1.21639261362"
+      },
+      "36": {
+        "lambda0": "3.84073120448703054",
+        "R_Q": "0.51026178392017274371",
+        "boundary_bonds": 168,
+        "lean_bound_A_over_boundary": "0.21428571428571428571",
+        "slack_RQ2_over_bound": "1.21504641127"
+      },
+      "37": {
+        "lambda0": "3.7985638748842427322",
+        "R_Q": "0.51308613992742067186",
+        "boundary_bonds": 172,
+        "lean_bound_A_over_boundary": "0.21511627906976744186",
+        "slack_RQ2_over_bound": "1.22379109626"
+      },
+      "38": {
+        "lambda0": "3.7440554096018762515",
+        "R_Q": "0.51680756987013360476",
+        "boundary_bonds": 174,
+        "lean_bound_A_over_boundary": "0.21839080459770114943",
+        "slack_RQ2_over_bound": "1.22299134694"
+      },
+      "39": {
+        "lambda0": "3.7049651762835270839",
+        "R_Q": "0.51952677501749755609",
+        "boundary_bonds": 178,
+        "lean_bound_A_over_boundary": "0.21910112359550561798",
+        "slack_RQ2_over_bound": "1.23188811418"
+      },
+      "40": {
+        "lambda0": "3.6503463356529131321",
+        "R_Q": "0.52339909143045908132",
+        "boundary_bonds": 180,
+        "lean_bound_A_over_boundary": "0.22222222222222222222",
+        "slack_RQ2_over_bound": "1.2327597401"
+      }
+    },
+    "growth_exponent_3_to_39": "0.19355376949558636891",
+    "bound_growth_exponent_3_to_39": "0.15290032657952176644",
+    "RQ39_over_RQ3": "1.6428879144971562021"
+  },
+  "checks": {
+    "P1 R_Q^2 >= A/boundary at every A (equality for cliques A<=4, tol 1e-25)": true,
+    "P1 R_Q nondecreasing in A": true,
+    "P2 slack in [1,3] over A=3..39": true,
+    "P3 growth exponent A=3..39 in [1/6, 1/3]": true
+  }
+}

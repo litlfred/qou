@@ -10,6 +10,7 @@ export default remark({
     "wenzl1988",
     "jones1985",
     "hoefsmit1974",
+    "codata2022",
   ],
   tags: [
     "gamma-gamma",

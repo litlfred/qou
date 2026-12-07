@@ -18,6 +18,7 @@ export default proposition({
     "kerov1996",
     "feray-meliot2012",
     "satula1997",
+    "ame2020",
   ],
   tags: [
     "wigner-energy",

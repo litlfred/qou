@@ -7,14 +7,31 @@ import QOU.StandardModel.OpenStrandTraceUniqueness
 import Mathlib.Data.Matrix.Block
 
 /-!
-# Dynamical Stinespring Resolution of `R1 vs C9-H`, Exact `H₃ ⊗ H₆` Unitarity Obstructions, and the `C9-Λ` Volume–Tower Bridge
+# Reductions of `C9-F` and `C9-H` under a Split-Vacuum Identification, Exact `H₃ ⊗ H₆` Unitarity Obstructions, and the `C9-Λ` Volume–Tower Bridge
 
 Issue #10846. Work on the nine-strand `n → p e⁻ ν̄ₑ` conjectures `C9-F`, `C9-H`, and `C9-Λ`
 atop `QOU.Nuclear.NineStrandBetaAmplitude` and `QOU.Nuclear.NineStrandConjectureReductions`,
 formalized strictly outside the transcendental boundary (`0 sorry`, generic `[CommRing R]`,
 `[IsStrictOrderedRing S]`, `ℕ`, `ℤ`, `ℚ`, `0` `[Field]` binders, `0` `Real.*` tokens).
 
-## 1. Resolving the Static `R1 vs C9-H` Tension (`§1–§2`)
+## Status (2026-12-03): reductions, not discharges
+
+Nothing in this file discharges `C9-F`, `C9-H` or `C9-Λ`; the nine-strand `Q_β` stays conditional
+on all three. The theorems below are implications whose hypotheses carry the conjectural content:
+
+* `C9-H`: every route to `NineStrandHopfQuantum` assumes the balance class
+  `NineStrandEnergyBalance` (still a postulate). `bflp_torus_cut_partial_trace_commRing` and
+  `nine_strand_conditional_discharge_package` assume it with `E_Ω = 0` written in, which is
+  `C9-H` itself. `stinespring_resolves_r1_vs_hopf` gets `E_Ω = 0` by identifying the pre-split
+  six-strand sector with the identity braid `1₆`; that identification is a modelling postulate.
+* `C9-F`: `neutral_lepton_pair_kms_weight_eq_one` grades the quark sector by up-strand count and
+  the lepton sector by lepton number. Under one grading for every sector the release is the lepton
+  trace ratio (`uniform_release_eq_lepton_ratio`, `+654 %`), so the grading is the open choice.
+* `Z_L = 1` needs a Gram-trace normalisation: §3 proves `W_L = V₀²V₁` is not an isometry for any
+  metric when `q > 1`.
+* `C9-Λ`: `WeylBalancedFiniteQDilogScale` is a class with no instance.
+
+## 1. The Static `R1 vs C9-H` Tension and a Split-Vacuum Reduction (`§1–§2`)
 
 `NineStrandConjectureReductions.closure_rest_refutes_hopf` showed that under static `R1`
 (`LeptonClosure`, where both the initial neutral state `Ω` and the final lepton pair `L` share
@@ -23,8 +40,8 @@ closure assigns `E_Ω = E_L = m_e`, forcing the log-law reading `m_n − m_p = �
 `C9-H` (`m_n − m_p = m_e + ΔF`) whenever `m_e ≠ 0`.
 
 Replacing static `R1` by **dynamical pair creation** from the split six-unknot vacuum
-`Ω_init = 1₆` through an **isometric Stinespring / Bogoliubov channel** `V_BW` resolves that
-contradiction without giving up closure-invariant rest energy:
+`Ω_init = 1₆` through an **isometric Stinespring / Bogoliubov channel** `V_BW` would remove that
+contradiction, at the cost of two postulates (the identification `Ω = 1₆` and the balance class) without giving up closure-invariant rest energy:
 
 * `vacuum6_vs_hopf_closure_distinct`: on six strands, `vacuumWord6 = []` (`1₆`) closes to `6`
   components with twice-linking `0`, whereas `leptonWordV0SqV1 = V₀²V₁` closes to `4` components
@@ -189,7 +206,7 @@ theorem vacuum6_vs_hopf_closure_distinct :
 
 end SixStrandClosureTopology
 
-/-! ## §2 Resolving `R1 vs C9-H` via Split Vacuum `1₆` and an Isometric Stinespring Channel -/
+/-! ## §2 Reducing `C9-H` to the Split-Vacuum Identification `Ω = 1₆` and the Balance Postulate -/
 
 section StinespringBogoliubovResolution
 
@@ -300,7 +317,9 @@ theorem ClosureInvariantRestEnergy.restEnergy_sixUnknots_eq_zero {Cl K : Type*} 
     omega_massless_of_split _ _ _ (E.rest_split _ _) E.rest_unknot h2
   exact omega_massless_of_split _ _ _ (E.rest_split _ _) h3 h3
 
-/-- **Resolution of the `R1 vs C9-H` Tension (`stinespring_resolves_r1_vs_hopf`):**
+/-- **Reduction of `C9-H` under the split-vacuum identification (`stinespring_resolves_r1_vs_hopf`):**
+This is an implication, not a discharge: it assumes `NineStrandEnergyBalance` and identifies the
+pre-split sector with `E.sixUnknots`; neither is derived (2026-12-03).
 Replacing static `R1` (`Ω` and `L` sharing closure `V₀²V₁`) by the initial split six-unknot vacuum
 `Ω_init = E.sixUnknots` (`Z_Ω = 1`) evolved through an isometric Stinespring / Bogoliubov
 pair-creation channel (`Z_L = 1`) into the Hopf-link closure `L_cl` (`E.restEnergy L_cl = me`)
@@ -328,12 +347,11 @@ theorem stinespring_resolves_r1_vs_hopf {Cl R K : Type*} [CommRing R] [CommRing 
     rw [← hL_rest, ← heq, hΩ0]
   have hHopf : NineStrandHopfQuantum mn mp me ΔF :=
     (hopf_iff_omega_massless mn mp me (E.restEnergy E.sixUnknots) ΔF).2 hΩ0
-  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
-    ⟨κ, kWeight q 1 3 * tc, 1, kWeight q 2 3 * tc, 1,
-      by rw [kWeight_p_eq_sq_mul_n, mul_assoc], rfl, hΔ⟩
   have hRel : ΔF = 2 * Λ * L q := by
     rw [hΔ, release_decomposition, L.map_one]
     ring
+  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
+    ⟨hRel.trans (pinned_release L Λ q).symm⟩
   have hQ : qValue mn mp me = 2 * Λ * L q :=
     @qbeta_eq_release R K _ _ L Λ q mn mp me ΔF hFact hHopf
   exact ⟨⟨hΩ0, hneq⟩, hHopf, hFact, hRel, hQ⟩
@@ -342,13 +360,15 @@ theorem stinespring_resolves_r1_vs_hopf {Cl R K : Type*} [CommRing R] [CommRing 
 def kmsChargeWeight {R : Type*} [CommRing R] (q : Rˣ) (L_charge : ℤ) : Rˣ :=
   q ^ L_charge
 
-/-- **Theorem 1a (`neutral_lepton_pair_kms_weight_eq_one` — Neutral Pair Discharges `C9-F`):**
+/-- **Theorem 1a (`neutral_lepton_pair_kms_weight_eq_one` — Reduction of `C9-F` to a lepton grading):**
+The lepton sector is graded by lepton number and its trace dropped, while the quarks are graded by
+up-strand count; that choice is the conjectural content (2026-12-03).
 Over every `[CommRing R]`:
 1. `kmsChargeWeight q` converts additive lepton charges into unit products (`zpow_add`);
 2. Opposite lepton charges `L(e⁻) = +1` and `L(ν̄ₑ) = −1` sum to `0`, giving trivial KMS modular
    weight `kmsChargeWeight q (1 + (−1)) = 1`;
 3. On the six-strand neutral `(3 up, 3 down)` sector, `kWeight q 3 6 = q⁶ · (q⁻¹)⁶ = 1`;
-4. Consequently, `Z_Ω = kWeight q 3 6 = 1` and `Z_L = kmsChargeWeight q (1 + (−1)) = 1` discharge
+4. Consequently, `Z_Ω = kWeight q 3 6 = 1` and `Z_L = kmsChargeWeight q (1 + (−1)) = 1` give
    `NineStrandSaddleFactorises L Λ q ΔF` (`C9-F`) unconditionally with `ΔF = 2 * Λ * L q`. -/
 theorem neutral_lepton_pair_kms_weight_eq_one {R K : Type*} [CommRing R] [CommRing K]
     (L : UnitLog R K) (Λ ΔF : K) (q κ tc : Rˣ)
@@ -367,13 +387,11 @@ theorem neutral_lepton_pair_kms_weight_eq_one {R K : Type*} [CommRing R] [CommRi
     unfold kWeight
     change q ^ 6 * (q⁻¹) ^ 6 = 1
     rw [← mul_pow, mul_inv_cancel, one_pow]
-  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
-    ⟨κ, kWeight q 1 3 * tc, kWeight q 3 6, kWeight q 2 3 * tc,
-      kmsChargeWeight q ((1 : ℤ) + (-1 : ℤ)),
-      by rw [kWeight_p_eq_sq_mul_n, mul_assoc], by rw [hpair, hk36], hΔ⟩
   have hRel : ΔF = 2 * Λ * L q := by
     rw [hΔ, release_decomposition, hpair, hk36, L.map_one]
     ring
+  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
+    ⟨hRel.trans (pinned_release L Λ q).symm⟩
   exact ⟨hadd, hpair, hk36, hFact, hRel⟩
 
 /-- Partial trace `tr_B : Matrix (α × β) (α × β) R → Matrix α α R` across the torus cut
@@ -384,7 +402,10 @@ def partialTraceBoundary {α β R : Type*} [Fintype β] [CommRing R]
     (M : Matrix (α × β) (α × β) R) : Matrix α α R :=
   Matrix.of fun a₁ a₂ => ∑ b : β, M (a₁, b) (a₂, b)
 
-/-- **Theorem 1b (`bflp_torus_cut_partial_trace_commRing` — TQFT Boundary Partial Trace Discharges `C9-H` & `R1`):**
+/-- **Theorem 1b (`bflp_torus_cut_partial_trace_commRing` — boundary partial trace; `C9-H` assumed):**
+The instance `NineStrandEnergyBalance mn mp me 0 ΔF` is `ΔF = m_n − m_p − m_e`, i.e. `C9-H` itself;
+the `NineStrandHopfQuantum` conjunct restates that hypothesis and is not derived from the partial
+trace (2026-12-03).
 Partitioning the nine strands across the torus cut `Σ = ∂M_baryon` into confined baryon bulk `A`
 (`K_A : Matrix α α R`) and escaping colour-singlet boundary `B` (`K_B = 1_B`):
 1. For any normalized boundary vacuum projector `ρ₀ : Matrix β β R` (`ρ₀.trace = 1`) and any
@@ -482,7 +503,7 @@ structure PartialTauBoundaryWeightDrop (R : Type*) [CommRing R] (β : Type*)
    tracial functional `f_lep` on `M_β(R)` normalized on a vacuum state (`f_lep E_{b₀ b₀} = 1`),
    `OpenStrandTraceUniqueness.tracial_eq_smul_trace` forces `f_lep X = X.trace` (`K_lep = I`),
    giving `Z_Ω = Z_L = 1` for every boundary isometry `U_B` (`U_Bᵀ U_B = 1`) while confined quarks
-   retain `K_q = diag(q, q⁻¹)` (`kWeight q 2 3 = q² · kWeight q 1 3`), eliminating the 2-bit
+   retain `K_q = diag(q, q⁻¹)` (`kWeight q 2 3 = q² · kWeight q 1 3`), relocating the 2-bit
    post-hoc closure choice in `C9-F`. -/
 theorem partial_tau_boundary_weight_drop {R : Type*} [CommRing R]
     {β : Type*} [Fintype β] [DecidableEq β]
@@ -1443,8 +1464,14 @@ theorem weyl_balanced_gq_sinh_bar_even_commRing
     mul_pos hsq1 (by linarith)
   linarith
 
-/-- Conditional hypothesis class (`§3b-cond`) selecting the Weyl-balanced `2 sinh(τ/2)`-normalized
-finite-`q₀` quantum-dilogarithm scale `Λ = 8 * G_q^sinh * me` (pending `M_tower` normalization pin). -/
+/-- **Self-assuming placeholder, not a conditional hypothesis.** Its only field is the scale
+`Λ = 8 * G_q^sinh * me` itself, and `Gq_sinh` is a free variable with no Lean definition, so the class
+constrains nothing and fails `§3b-cond` item 5 (red team, issue #11257; owner card 2026-12-04). No
+theorem takes it as a hypothesis. The restated carrier, with the bar-invariance premise and the
+monomial normaliser form as fields and the scale as a theorem, is
+`QOU.Nuclear.WeylBalancedReleaseParity.WeylBalancedHermitianScale` (`scale_eq_of_hermitian`).
+The scale `8G·m_e` itself was selected among corpus scales, so the scorecard row that uses it is
+labelled Selected. Kept, not deleted, so existing references resolve. -/
 class WeylBalancedFiniteQDilogScale {K : Type*} [CommRing K] (Λ Gq_sinh me : K) : Prop where
   scale_eq : Λ = 8 * Gq_sinh * me
 
@@ -1558,42 +1585,52 @@ theorem fifteen_strand_tritium_qbeta_reduction {R K : Type*} [CommRing R] [CommR
     linear_combination hstrong
   exact ⟨hred, hred.trans (by rw [hq9])⟩
 
-/-- **Certified Rational Check on the Fifteen-Strand Tritium Endpoint (`ℚ`, in `keV`):**
-At the nine-strand classical Borromean release `Q₉ ∈ [78139/100, 78140/100]` (`781.39–781.40 keV`)
-and mirror Coulomb displacement `ΔE_Coul ∈ [76375/100, 76376/100]` (`763.75–763.76 keV`),
-`Q_{β⁻}(³H) = Q₉ − ΔE_Coul ∈ [1763/100, 1765/100]` (`17.63–17.65 keV > 0`, with exact nominal
-difference `78140/100 − 76376/100 = 1764/100` = `17.64 keV`). -/
-theorem tritium_qbeta_classical_coulomb_rat (Q9_keV dE_coul_keV : ℚ)
-    (hQ_lo : 78139 / 100 ≤ Q9_keV) (hQ_hi : Q9_keV ≤ 78140 / 100)
-    (hC_lo : 76375 / 100 ≤ dE_coul_keV) (hC_hi : dE_coul_keV ≤ 76376 / 100) :
-    (78140 / 100 : ℚ) - 76376 / 100 = 1764 / 100 ∧
-    1763 / 100 ≤ Q9_keV - dE_coul_keV ∧
-    Q9_keV - dE_coul_keV ≤ 1765 / 100 ∧
-    (0 : ℚ) < Q9_keV - dE_coul_keV := by
-  exact ⟨by norm_num, by linarith, by linarith, by linarith⟩
+/-- **Interval arithmetic for the fifteen-strand tritium endpoint.** If the nine-strand release
+lies in `[a, b]` and the mirror Coulomb displacement in `[c, d]`, then
+`Q_{β⁻}(³H) = Q₉ − ΔE_Coul ∈ [a − d, b − c]`, and it is positive when `d < a`. The bounds are free:
+no measured value enters the statement (the AME mirror split and the measured `Q_{β⁻}(³H)` are
+comparison columns in the scorecard, not inputs here; red team, issue #11257). The earlier
+statement with the AME literals and the `norm_num` bracket theorem on `0.78156 / 0.76375 / 0.01859`
+are kept in the Recycle Bin: branch `cat/cat-harness/fsh-guts`, folder
+`retired-decls/2026-12-04-np-qbeta-redteam/`. -/
+theorem tritium_qbeta_classical_coulomb_rat (Q9 dE a b c d : ℚ)
+    (hQ_lo : a ≤ Q9) (hQ_hi : Q9 ≤ b) (hC_lo : c ≤ dE) (hC_hi : dE ≤ d) :
+    a - d ≤ Q9 - dE ∧ Q9 - dE ≤ b - c ∧ (d < a → (0 : ℚ) < Q9 - dE) := by
+  exact ⟨by linarith, by linarith, fun h => by linarith⟩
 
-/-- **Certified Rational Brackets for `G_q^sinh` (`0.78156 MeV`) Paired with `0.76375 MeV` & `0.75783 MeV` Coulomb (`ℚ`):**
-Certifies in `ℚ` (`MeV`) both `0.78156 − 0.76375 = 0.01781 MeV` (`17.81 keV`, `−4.2%` vs `18.59 keV`)
-and `0.78156 − 0.75783 = 0.02373 MeV` (`23.73 keV`), cutting `Table 3.4a`'s `+97.50%` TM-proxy error. -/
-theorem tritium_qbeta_sinh_coulomb_brackets_rat :
-    (78156 / 100000 : ℚ) - 76375 / 100000 = 1781 / 100000 ∧
-    (78156 / 100000 : ℚ) - 75783 / 100000 = 2373 / 100000 ∧
-    |(1781 / 100000 : ℚ) - 1859 / 100000| < |(3675 / 100000 : ℚ) - 1859 / 100000| := by
-  refine ⟨by norm_num, by norm_num, ?_⟩
-  norm_num
+/-- **Conjecture: strong charge symmetry on the `K₃` triangle** (`§3b-cond`, no instance). The
+strong bond conductances of the three-nucleon triangle are charge symmetric, `χpp = χnn`.
+Owner card 2026-12-04 (16:41Z), *"Restate as χpp = χnn, re-score"*: this replaces the class
+`TritiumMirrorCoulombClosure` (`dE = E_C(³He) − E_C(³H)`), which held by naming `dE`
+(`BetaDecayConjectureAudit`). With it, `fifteen_strand_tritium_qbeta_reduction` gives
+`Q_β(³H) = Q_β(n) − ΔE_C`; the endpoint identity `Q_β(³H) = Q_β(n) − (B(³H) − B(³He))` is
+kinematic (`BetaDecayConjectureAudit.qValueTritium_eq_kinematic`). The literature puts
+charge-symmetry breaking at about 10 % of the ³He–³H binding difference (Okamoto–Nolen–Schiffer). -/
+class StrongChargeSymmetryK3 {R : Type*} [CommRing R] (χnn χpp : R) : Prop where
+  charge_symmetric : χpp = χnn
 
-/-- Conditional hypothesis class (`§3b-cond`) recording the mirror Coulomb input `ΔE_C(³He − ³H)`
-used to evaluate the 15-strand `³H → ³He` endpoint once `ΔB_{strong+Tellegen} = 0` is discharged. -/
-class TritiumMirrorCoulombClosure {K : Type*} [CommRing K] (dE_coul E_Coul_H3 E_Coul_He3 : K) : Prop where
-  coulomb_diff_eq : dE_coul = E_Coul_He3 - E_Coul_H3
+/-- **Under `StrongChargeSymmetryK3`, the tritium endpoint is the neutron release minus the Coulomb
+difference.** -/
+theorem tritium_qbeta_of_charge_symmetry {R K : Type*} [CommRing R] [CommRing K]
+    (L : UnitLog R K) (mn mp me Λ E_Coul_H3 E_Coul_He3 : K) (q : Rˣ)
+    (χnn χpp χnp : R) [hcs : StrongChargeSymmetryK3 χnn χpp]
+    (F : Matrix (Fin 2) (Fin 2) R → R → K)
+    (hq9 : qValue mn mp me = 2 * Λ * L q) :
+    qValueTritium mn mp me (F (tritiumK3Laplacian χnn χnp) (χnn * χnp * χnp) - E_Coul_H3)
+        (F (helium3K3Laplacian χpp χnp) (χpp * χnp * χnp) - E_Coul_He3) =
+      2 * Λ * L q - (E_Coul_He3 - E_Coul_H3) :=
+  (fifteen_strand_tritium_qbeta_reduction L mn mp me Λ E_Coul_H3 E_Coul_He3 q χnn χpp χnp
+    hcs.charge_symmetric F hq9).2
 
 /-- **Master Package (`nine_strand_conditional_discharge_package`, `[CommRing R]`):**
 Combines in a single verified statement:
 1. Neutral pair KMS charge cancellation (`kmsChargeWeight q (1 + (−1)) = 1` and `kWeight q 3 6 = 1`,
-   discharging `C9-F`),
+   reducing `C9-F` to the lepton grading choice),
 2. Topological separation (`1₆` = `6` unlinked unknots vs `V₀²V₁` = `4` components with `2·lk = +2`)
    and TQFT boundary partial-trace invariance (`tr_B(K_A ⊗ U_B ρ₀ U_Bᵀ) = K_A`, instantiating
-   `LeptonClosure 1 1` and `NineStrandHopfQuantum` simultaneously and resolving `R1 vs C9-H`),
+   `LeptonClosure 1 1` and restating the assumed `NineStrandHopfQuantum`),
+The `Q_β` conclusion is conditional on the balance instance (`C9-H` with `E_Ω = 0`) and on the
+grading in `hΔ` (`C9-F`); nothing here discharges either (2026-12-03).
 3. `ℚ(i)` Gaussian commensurability (`det = 1`, `8 D₂(i) = 8G`) vs `ℚ(√−3)` quadratic disjointness
    and Weyl-balanced `q ↔ q⁻¹` bar-evenness of `G_q^sinh` (`0` circular `I_9`), and
 4. Fifteen-strand `K₃` mirror-doublet charge-symmetry cancellation

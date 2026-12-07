@@ -1,15 +1,15 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-06T10:19:07.465571+00:00",
-  "commitSha": "be4dfc0ab160d32e52e0f319e7390f4f94941e30",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-04T09:17:46.495573+00:00",
+  "commitSha": "58e58aa3d19062b5e0344eb667274c3996b4ca38",
   "assertions": [
     {
       "name": "provenance_pairing_beats_stem_pairing",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "scriptFile pairs 66 of 88 named readers; filename-stem pairs 30. The one CONFIRMED member of this class (qbeta_ladder_convention_fee_probe -> qbeta-ladder-convention-fee, no '-probe' suffix) is invisible to stem pairing"
+      "source": "scriptFile pairs 65 of 87 named readers; filename-stem pairs 29. The one CONFIRMED member of this class (qbeta_ladder_convention_fee_probe -> qbeta-ladder-convention-fee, no '-probe' suffix) is invisible to stem pairing"
     },
     {
       "name": "the_invisible_class_is_non_empty",
@@ -48,11 +48,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11594,
+  "durationMs": 12838,
   "computation": "muon-anchor-reader-invisible-staleness",
   "scriptFile": "muon_anchor_reader_invisible_staleness_audit.py",
   "scriptHash": "57efcfb37f7d",
-  "scriptCommitSha": "23d95c998fe9c6f169ff59e2eb8f6c8a56b13f58",
+  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -60,28 +60,30 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "ec613d8db16cfd3d"
   },
   "invocation": {
     "argv": [
-      "computations/audits/muon_anchor_reader_invisible_staleness_audit.py"
+      "computations/audits/muon_anchor_reader_invisible_staleness_audit.py",
+      "--strict"
     ],
-    "reproduce": "python3 -u computations/audits/muon_anchor_reader_invisible_staleness_audit.py"
+    "reproduce": "python3 -u computations/audits/muon_anchor_reader_invisible_staleness_audit.py --strict"
   },
   "description": "Witnesses that CONSUME the muon anchor but RECORD only derived numbers carry no q0 literal or stamp, so neither the anchor-flip gate nor the value-drift gate can see them -- while the 2026-08-22 re-pin moves their numbers by up to percent through residual amplification (measured 3.588e8x on the one confirmed member). Scope-(a); nothing refreshed, nothing wired.",
   "data": {
-    "producers_reading_anchor": 88,
-    "paired_by_provenance": 66,
-    "paired_by_stem": 30,
+    "producers_reading_anchor": 87,
+    "paired_by_provenance": 65,
+    "paired_by_stem": 29,
     "visible_to_a_q0_gate": 55,
-    "computed_after_repin": 9,
+    "computed_after_repin": 8,
     "at_risk": 3,
     "at_risk_witnesses": [
       "computations/lambda-scale-derivation-probes-123.witness.json",
@@ -95,9 +97,9 @@
       "qbeta-symbolic-tbeta-min-l2": "convention",
       "qbeta-markov-trace-norm-probe": "convention"
     },
-    "ratchet_unstamped": 12,
+    "ratchet_unstamped": 11,
     "ratchet_new": 0,
-    "ratchet_drained": 0
+    "ratchet_drained": 1
   },
   "q0Anchor": "independent",
   "q0AnchorReason": "static audit: parses witness JSON and compares strings; performs no arithmetic, so no q0 enters any recorded value"

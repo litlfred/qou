@@ -22,7 +22,8 @@
   "interprets": "papers/quantum-observable-universe/blocks/prop-categorical-neutrality-saturated-shells",
   "cites": [
     "references/geckpfeiffer2000",
-    "references/mathas1999"
+    "references/mathas1999",
+    "references/ame2020"
   ],
   "tags": [
     "magic-numbers",

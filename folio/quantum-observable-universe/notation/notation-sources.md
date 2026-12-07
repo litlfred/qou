@@ -27,7 +27,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Knot and link notation | [sec:knot-notation-convention](#sec:knot-notation-convention) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Saturation, and notation for the full-twist and mass endomorphism | [rem:categorical-neutrality-saturated-shells-notation](#rem:categorical-neutrality-saturated-shells-notation) | [The Mass Endomorphism](#chap:mass-endomorphism) |
 
-### Volume III: Bring's Surface and q-Geometric Langlands
+### Volume III: Bring's Surface
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
@@ -45,7 +45,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
-| Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference | [rem:recursive-atom-knot-atlas-registry](#rem:recursive-atom-knot-atlas-registry) | [Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas](#app:knot-periodic-table) |
+| Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 \cite{ame2020} cross-reference | [rem:recursive-atom-knot-atlas-registry](#rem:recursive-atom-knot-atlas-registry) | [Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas](#app:knot-periodic-table) |
 | Notation and conventions | [tm-notation](#tm-notation) | [Computational, Dual-Certificate, and Transfer-Matrix Algorithms](#app:mass-binding-algorithms) |
 
 ### Volume VI: Dynamics, Information and Emergence

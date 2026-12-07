@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "codata2018",
+  "type": "article-journal",
+  "title": "CODATA recommended values of the fundamental physical constants: 2018",
+  "author": [
+    {
+      "family": "Tiesinga",
+      "given": "Eite"
+    },
+    {
+      "family": "Mohr",
+      "given": "Peter J."
+    },
+    {
+      "family": "Newell",
+      "given": "David B."
+    },
+    {
+      "family": "Taylor",
+      "given": "Barry N."
+    }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "volume": "93",
+  "issue": "2",
+  "page": "025010",
+  "DOI": "10.1103/RevModPhys.93.025010",
+  "URL": "https://doi.org/10.1103/RevModPhys.93.025010",
+  "note": "Superseded by codata2022. Cited only where the text names the CODATA 2018 vintage as a comparison or a historical pin (issue #11025). DOI confirmed 2026-12-03 against the APS landing page link.aps.org/doi/10.1103/RevModPhys.93.025010 and NIST's PDF physics.nist.gov/cuu/pdf/RevModPhys.93.025010.pdf; doi.org itself is not reachable from the agent container."
+}

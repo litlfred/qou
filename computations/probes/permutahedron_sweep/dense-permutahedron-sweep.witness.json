@@ -5,6 +5,8 @@
     "switch_divisor": 50,
     "coefficients": "i64, h = q0 = 1",
     "seed": 12345,
+    "q0Anchor": "independent",
+    "q0AnchorReason": "integer timing benchmark at h = q0 = 1; the physical q0 is not read",
     "all_identical": true,
     "rows": [
         {
@@ -14,9 +16,9 @@
             "max_support": 248,
             "perm_count": 720,
             "max_support_fraction": "31/90",
-            "sparse_ns_per_word": 143568,
-            "hybrid_ns_per_word": 35442,
-            "speedup": "4.05",
+            "sparse_ns_per_word": 76935,
+            "hybrid_ns_per_word": 22915,
+            "speedup": "3.36",
             "identical": true
         },
         {
@@ -26,9 +28,9 @@
             "max_support": 720,
             "perm_count": 720,
             "max_support_fraction": "1/1",
-            "sparse_ns_per_word": 3290337,
-            "hybrid_ns_per_word": 180915,
-            "speedup": "18.19",
+            "sparse_ns_per_word": 1876310,
+            "hybrid_ns_per_word": 105454,
+            "speedup": "17.79",
             "identical": true
         },
         {
@@ -38,9 +40,9 @@
             "max_support": 720,
             "perm_count": 720,
             "max_support_fraction": "1/1",
-            "sparse_ns_per_word": 9963758,
-            "hybrid_ns_per_word": 170836,
-            "speedup": "58.32",
+            "sparse_ns_per_word": 6332147,
+            "hybrid_ns_per_word": 111778,
+            "speedup": "56.65",
             "identical": true
         },
         {
@@ -50,9 +52,9 @@
             "max_support": 556,
             "perm_count": 5040,
             "max_support_fraction": "139/1260",
-            "sparse_ns_per_word": 346841,
-            "hybrid_ns_per_word": 226820,
-            "speedup": "1.53",
+            "sparse_ns_per_word": 213340,
+            "hybrid_ns_per_word": 155479,
+            "speedup": "1.37",
             "identical": true
         },
         {
@@ -62,9 +64,9 @@
             "max_support": 4632,
             "perm_count": 5040,
             "max_support_fraction": "193/210",
-            "sparse_ns_per_word": 16448023,
-            "hybrid_ns_per_word": 1060706,
-            "speedup": "15.51",
+            "sparse_ns_per_word": 12269039,
+            "hybrid_ns_per_word": 772922,
+            "speedup": "15.87",
             "identical": true
         },
         {
@@ -74,9 +76,9 @@
             "max_support": 5040,
             "perm_count": 5040,
             "max_support_fraction": "1/1",
-            "sparse_ns_per_word": 64345592,
-            "hybrid_ns_per_word": 1394953,
-            "speedup": "46.13",
+            "sparse_ns_per_word": 48097750,
+            "hybrid_ns_per_word": 842668,
+            "speedup": "57.08",
             "identical": true
         },
         {
@@ -86,9 +88,9 @@
             "max_support": 984,
             "perm_count": 40320,
             "max_support_fraction": "41/1680",
-            "sparse_ns_per_word": 1930079,
-            "hybrid_ns_per_word": 1338049,
-            "speedup": "1.44",
+            "sparse_ns_per_word": 1464593,
+            "hybrid_ns_per_word": 1039214,
+            "speedup": "1.41",
             "identical": true
         },
         {
@@ -98,9 +100,9 @@
             "max_support": 35412,
             "perm_count": 40320,
             "max_support_fraction": "2951/3360",
-            "sparse_ns_per_word": 145168565,
-            "hybrid_ns_per_word": 8442867,
-            "speedup": "17.19",
+            "sparse_ns_per_word": 109439062,
+            "hybrid_ns_per_word": 6213640,
+            "speedup": "17.61",
             "identical": true
         },
         {
@@ -110,9 +112,9 @@
             "max_support": 40320,
             "perm_count": 40320,
             "max_support_fraction": "1/1",
-            "sparse_ns_per_word": 632210252,
-            "hybrid_ns_per_word": 14000787,
-            "speedup": "45.16",
+            "sparse_ns_per_word": 477917796,
+            "hybrid_ns_per_word": 10365032,
+            "speedup": "46.11",
             "identical": true
         },
         {
@@ -122,9 +124,9 @@
             "max_support": 3776,
             "perm_count": 362880,
             "max_support_fraction": "59/5670",
-            "sparse_ns_per_word": 4399371,
-            "hybrid_ns_per_word": 6011694,
-            "speedup": "0.73",
+            "sparse_ns_per_word": 4048454,
+            "hybrid_ns_per_word": 4149641,
+            "speedup": "0.98",
             "identical": true
         },
         {
@@ -134,9 +136,9 @@
             "max_support": 95040,
             "perm_count": 362880,
             "max_support_fraction": "11/42",
-            "sparse_ns_per_word": 475693792,
-            "hybrid_ns_per_word": 63019892,
-            "speedup": "7.55",
+            "sparse_ns_per_word": 479387156,
+            "hybrid_ns_per_word": 47752954,
+            "speedup": "10.04",
             "identical": true
         },
         {
@@ -146,9 +148,9 @@
             "max_support": 354240,
             "perm_count": 362880,
             "max_support_fraction": "41/42",
-            "sparse_ns_per_word": 3895582190,
-            "hybrid_ns_per_word": 129543438,
-            "speedup": "30.07",
+            "sparse_ns_per_word": 3634429408,
+            "hybrid_ns_per_word": 92410052,
+            "speedup": "39.33",
             "identical": true
         }
     ]

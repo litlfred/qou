@@ -23,12 +23,15 @@ neighbourhood `ball(½,½)` of `½`.
 Sorry-free, no axioms beyond the standard three. Beans `qou-ph1k`, `qou-gkco`.
 
 -- Ref: [leitner2026] beans qou-ph1k, qou-gkco, qou-clx8
+
+Archimedean step: T1 `cLiTwoExt_reflection` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 import QOU.Transcendental.QCalculus.ComplexDilogBridge
-import QCalculus.ComplexDilogarithmUnique
+import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique
 import QOU.Transcendental.QCalculus.ComplexRogersDilog
 
 namespace QOU.Archimedean
+open _root_.ConstantOffOnePoint _root_.DilogReflection
 
 open Complex QOU.MathlibExt Set
 

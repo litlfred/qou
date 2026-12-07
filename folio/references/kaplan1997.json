@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kaplan1997",
+  "type": "article-journal",
+  "title": "The Nucleon-Nucleon Potential in the 1/N_c Expansion",
+  "author": [
+    {
+      "family": "Kaplan",
+      "given": "D. B."
+    },
+    {
+      "family": "Manohar",
+      "given": "A. V."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/nucl-th/9612021",
+  "note": "arXiv:nucl-th/9612021. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Phys. Rev. C 56, 76 (inferred from DOI)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "DOI": "10.1103/PhysRevC.56.76"
+}

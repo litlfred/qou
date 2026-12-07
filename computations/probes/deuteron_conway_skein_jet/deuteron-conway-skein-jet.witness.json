@@ -1,0 +1,41 @@
+{
+  "computation": "deuteron-conway-skein-jet",
+  "q0": "1.1099785827513808075916690956107688798744991218736",
+  "symbolic": {
+    "hecke_cube_remainder_zero": true,
+    "conway_T2_3": "z**2 + 1",
+    "conway_T2_n": [
+      "0",
+      "1",
+      "z",
+      "z**2 + 1",
+      "z**3 + 2*z",
+      "z**4 + 3*z**2 + 1",
+      "z**5 + 4*z**3 + 3*z",
+      "z**6 + 5*z**4 + 6*z**2 + 1"
+    ],
+    "conway_parity": true,
+    "one_plus_h2_is_balanced_alexander": true
+  },
+  "h2": "0.043706208532522",
+  "nabla3_at_h": "1.04370620853252",
+  "rows_MeV": {
+    "E_rot (first-order tier)": "2.01958294313",
+    "E+ (bar-even projection)": "2.13063837805",
+    "E+ * nabla3(h) (counit skein, derived g2=1)": "2.22376050331",
+    "E+ / nabla3(h) (MMR large-colour alternative)": "2.04141583199"
+  },
+  "rows_err_pct_vs_AME": {
+    "E_rot (first-order tier)": "-9.21453",
+    "E+ (bar-even projection)": "-4.2223",
+    "E+ * nabla3(h) (counit skein, derived g2=1)": "-0.0362181",
+    "E+ / nabla3(h) (MMR large-colour alternative)": "-8.23308"
+  },
+  "g2_derived": 1,
+  "g2_measured_4158": "1.008652",
+  "remainder_beyond_h2": "0 (nabla3 is a polynomial; skein recursion terminates)",
+  "no_fit": true,
+  "auditOnly": true,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

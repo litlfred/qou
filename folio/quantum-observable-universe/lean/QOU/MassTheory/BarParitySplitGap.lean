@@ -106,7 +106,7 @@ theorem zD_bar_shift {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 +
 
 /-- The ruled `Q_β` trace at `z_D` on `nuc11_interleaved`, as a rational function
 (probe `qbeta_bar_parity_split_gap_probe.py`, check `base_f_matches_recorded_closed_form`). -/
-noncomputable def ruledTrace (q : ℚ) : ℚ :=
+def ruledTrace (q : ℚ) : ℚ :=
   (q ^ 2 - 1) * (q ^ 4 + 1) *
     (2 * q ^ 12 - 6 * q ^ 10 + 3 * q ^ 8 - 6 * q ^ 6 + 5 * q ^ 4 - 5 * q ^ 2 + 2) /
     (4 * q ^ 7 * (q ^ 2 + 1) ^ 2)
@@ -150,7 +150,7 @@ theorem no_F_with_ruledTrace_odd :
 
 /-- The context trace `g` of the ruled cell: `f = h·g`, with `h = q − q⁻¹` the n − p
 letter difference (probe check `f_equals_h_times_g`). -/
-noncomputable def ruledContext (q : ℚ) : ℚ :=
+def ruledContext (q : ℚ) : ℚ :=
   (q ^ 4 + 1) *
     (2 * q ^ 12 - 6 * q ^ 10 + 3 * q ^ 8 - 6 * q ^ 6 + 5 * q ^ 4 - 5 * q ^ 2 + 2) /
     (4 * q ^ 6 * (q ^ 2 + 1) ^ 2)

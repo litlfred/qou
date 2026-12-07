@@ -1,6 +1,6 @@
 import QOU.Transcendental.HeckeTemperleyLieb.KZTwoStrandHecke
 import QOU.Transcendental.MassTheory.KZHolonomy.Continuity
-import QOU.BraidsAndKnots.FuchsianConvergence
+import QOU.Transcendental.BraidsAndKnots.FuchsianConvergence
 import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Analysis.Normed.Ring.Units
@@ -10,7 +10,7 @@ import Mathlib.Analysis.Normed.Ring.Units
 
 Let `A` be a complete normed `ℂ`-algebra, `ρ : S_{m+2} →* A` any representation, `κ, c ∈ ℂ`,
 and `θ = kzBraidRep ρ κ c : B_{m+2} →* Aˣ` the KZ holonomy representation
-(`QOU.Mass.KZHolonomy.BraidRep`). With `ϑ = 2πiκ`, `q = e^{ϑ}`, `s = e^{ϑc}`, this file proves
+(`KZHolonomy.BraidRep`). With `ϑ = 2πiκ`, `q = e^{ϑ}`, `s = e^{ϑc}`, this file proves
 that `β_j = s • θ(σ_j)` satisfies `β_j² = (q − q⁻¹)β_j + 1` for **every** strand count `≥ 2`,
 every coupling `κ` and every generator (`kzBraidRep_sigma_isHeckeQuad`), so `θ` factors through
 the Iwahori–Hecke algebra `H_{m+2}(q)` (`heckeOfKZ`, `heckeOfKZ_σ`).
@@ -44,9 +44,10 @@ No numerical input; sorry-free; axioms `propext`, `Classical.choice`, `Quot.soun
 -- Ref: [leitner2026] docs/audits/2026-10-11-drinfeld-kohno-sl2-via-emvz.md §5.1 gap 1
 -/
 
-namespace QOU.Mass.KZHolonomy.LocalMonodromy
+namespace KZHolonomy.LocalMonodromy
+open _root_.QOU.Mass
 
-open Set Complex Finset QOU.Mass.KZHolonomy QOU.MathlibExt.Braid QOU.Mass.BraidHeckeFactor
+open Set Complex Finset _root_.KZHolonomy QOU.MathlibExt.Braid QOU.Mass.BraidHeckeFactor
   QOU.Mass.KZTwoStrandHecke QOU.KZ.FuchsianFormal QOU.KZ.FuchsianAnalytic QOU.KZ.KZComplex
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
@@ -672,4 +673,4 @@ theorem heckeOfKZ_σ (j : Fin (m + 1)) :
 
 end Main
 
-end QOU.Mass.KZHolonomy.LocalMonodromy
+end KZHolonomy.LocalMonodromy

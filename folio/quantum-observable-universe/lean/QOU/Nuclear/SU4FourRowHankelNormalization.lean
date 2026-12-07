@@ -43,7 +43,7 @@ set_option autoImplicit false
 namespace QOU.Nuclear.SU4FourRowHankelNormalization
 
 open Matrix Finset Polynomial
-open QOU.MathlibExt.CauchyBinet (Selector minorA minorB det_mul_eq_sum_minors)
+open CauchyBinet (Selector minorA minorB det_mul_eq_sum_minors)
 open QOU.Mathlib.SYTBeta (prodHooksF descFactF betaNum prodHooksF_mul_pair_prod)
 
 /-! ## §1. Four-Row Partitions and the Frobenius Shifted-Part Selector Bijection -/
@@ -238,7 +238,7 @@ def qIntBal (q : K) (k : ℕ) : K :=
 /-- **Bridge to the canonical balanced bracket (`qou-qint`).** -/
 theorem qIntBal_eq_canonical (q : K) (k : ℕ) :
     qIntBal q k = QOU.QInteger.qIntBal q k := by
-  simp [qIntBal, QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, inv_pow]
+  simp [qIntBal, QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div, inv_pow]
 
 /-- Balanced quantum factorial `[m]_q! = [m]_q [m-1]_q ⋯ [1]_q`. -/
 def qFact (q : K) (m : ℕ) : K :=

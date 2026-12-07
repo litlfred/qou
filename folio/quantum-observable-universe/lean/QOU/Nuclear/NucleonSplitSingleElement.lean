@@ -65,6 +65,8 @@ proton `q₀` are in `computations/probes/nucleon_split_single_element_probe.py`
 -- Ref: [leitner2026] docs/audits/2026-11-20-qbeta-epsilon-is-ruled-not-derived.md
 -/
 
+noncomputable section
+
 namespace QOU.QBeta.NucleonSplitSingleElement
 
 open Matrix

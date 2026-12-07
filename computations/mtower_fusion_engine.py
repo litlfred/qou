@@ -37,7 +37,7 @@ def set_q(q_decimal: str):
     global _Q
     _Q = arb(q_decimal)
     qint.cache_clear(); qfact.cache_clear(); sixj.cache_clear(); lam.cache_clear()
-    _ops.cache_clear(); _paths.cache_clear(); framing.cache_clear()
+    _ops.cache_clear(); _local.cache_clear(); _sparse_pair.cache_clear(); _paths.cache_clear(); framing.cache_clear()
 
 
 def Q():
@@ -105,6 +105,32 @@ def _paths(k: int, n: int):
 
 
 @lru_cache(maxsize=None)
+def _local(k: int, a: int, Jr: int, sign: int):
+    """The recoupled braiding on one label, U diag(lambda) U^T, as {e: [(e2, value)]}.
+
+    It depends only on (k, a = j_g, Jr = j_(g+2), sign), not on the rest of the path, so it is built once per
+    block instead of once per path. Same arithmetic, in the same order, as the per-path loop it replaces
+    (verified bit-identical; /mnt/project-files/dispersion-audit, round 4)."""
+    es = [e for e in range(abs(a - k), a + k + 1, 2) if _tri(e, k, Jr)]
+    ph = -1 if ((a + 2 * k + Jr) // 2) % 2 else 1
+    cs = [c for c in range(0, 2 * k + 1, 2) if _tri(a, c, Jr)]
+    U = {e: [ph * (qint(e + 1) * qint(c + 1)).sqrt() * sixj(a, k, e, k, Jr, c) for c in cs] for e in es}
+    lv = [lam(k, c, sign) for c in cs]
+    out = {}
+    for e in es:
+        u0 = U[e]
+        row = []
+        for e2 in es:
+            u1 = U[e2]
+            val = arb(0)
+            for i in range(len(cs)):
+                val += u1[i] * lv[i] * u0[i]
+            row.append((e2, val))
+        out[e] = row
+    return out
+
+
+@lru_cache(maxsize=None)
 def _ops(k: int, n: int, g: int, sign: int):
     """{J: dense arb_mat of rho(sigma_g^sign) on M_J}."""
     out = {}
@@ -119,28 +145,71 @@ def _ops(k: int, n: int, g: int, sign: int):
             for i, p in enumerate(plist):
                 a, e, Jr = p[g - 1], p[g], p[g + 1]
                 # every e' with (a, e', Jr) admissible: same path except label g
-                for e2 in range(abs(a - k), a + k + 1, 2):
-                    if not _tri(e2, k, Jr):
-                        continue
+                for e2, val in _local(k, a, Jr, sign)[e]:
                     p2 = p[:g] + (e2,) + p[g + 1:]
                     if p2 not in idx:
                         continue
-                    val = arb(0)
-                    for c in range(0, 2 * k + 1, 2):
-                        if not _tri(a, c, Jr):
-                            continue
-                        ph = -1 if ((a + 2 * k + Jr) // 2) % 2 else 1
-                        u1 = ph * (qint(e2 + 1) * qint(c + 1)).sqrt() * sixj(a, k, e2, k, Jr, c)
-                        u0 = ph * (qint(e + 1) * qint(c + 1)).sqrt() * sixj(a, k, e, k, Jr, c)
-                        val += u1 * lam(k, c, sign) * u0
                     Mx[idx[p2], i] = val
         out[J] = Mx
     return out
 
 
+@lru_cache(maxsize=None)
+def _sparse_pair(k: int, n: int, g: int):
+    """{J: columns [(row, rho(sigma_g)_rj, rho(sigma_g^-1)_rj)]} over the rows where either entry is not an
+    exact zero. sigma_0 is diagonal and sigma_g (g >= 1) only moves the label j_(g+1), so a column has at most
+    k + 1 entries, against d = dim M_J (d ~ 300 at k = 20, n = 4)."""
+    out = {}
+    plus, minus = _ops(k, n, g, 1), _ops(k, n, g, -1)
+    for J, Mp in plus.items():
+        Mm = minus[J]
+        d = Mp.nrows()
+        cols = []
+        for j in range(d):
+            col = []
+            for r in range(d):
+                a, b = Mp[r, j], Mm[r, j]
+                if not (a.is_exact() and a == 0 and b.is_exact() and b == 0):
+                    col.append((r, a, b))
+            cols.append(col)
+        out[J] = cols
+    return out
+
+
 def qtrace(k: int, n: int, letters):
     """Sum_J [J+1] tr_{M_J}(Prod_i L_i), letters = [(g, coeff_plus, coeff_minus)] meaning
-    coeff_plus rho(sigma_g) + coeff_minus rho(sigma_g^-1); product taken left to right."""
+    coeff_plus rho(sigma_g) + coeff_minus rho(sigma_g^-1); product taken left to right.
+
+    The running product P is kept as a list of column vectors and multiplied by each sparse letter,
+    column (P L)_j = Sum_r P_r L_rj over the <= k + 1 nonzero L_rj: cost d^2 (k + 1) per letter instead of
+    the dense d^3. Same entries L_rj = cp Op_rj + cm Om_rj as qtrace_dense; only the order of the arb
+    roundings inside each product differs (agreement is far inside the ball radii)."""
+    tot = arb(0)
+    for J, plist in _paths(k, n).items():
+        d = len(plist)
+        cols = None
+        for g, cp, cm in letters:
+            Lsp = _sparse_pair(k, n, g)[J]
+            new = []
+            for j in range(d):
+                if cols is None:
+                    v = arb_mat(d, 1)
+                    for r, a, b in Lsp[j]:
+                        v[r, 0] = a * cp + b * cm
+                else:
+                    v = None
+                    for r, a, b in Lsp[j]:
+                        t = cols[r] * (a * cp + b * cm)
+                        v = t if v is None else v + t
+                new.append(v)
+            cols = new
+        tr = arb(d) if cols is None else sum((cols[i][i, 0] for i in range(d)), arb(0))
+        tot += qint(J + 1) * tr
+    return tot
+
+
+def qtrace_dense(k: int, n: int, letters):
+    """Reference: the same trace with dense arb_mat products (the engine's original form)."""
     tot = arb(0)
     for J, plist in _paths(k, n).items():
         d = len(plist)
@@ -172,3 +241,46 @@ def J_hecke(word, k: int, n: int, h):
         alpha = 1 - beta
         letters.append((g, alpha * B, beta / B))
     return A ** n * qtrace(k, n, letters)
+
+
+def channel_traces_hecke(word, k: int, n: int, h):
+    """Per-channel traces of a Hecke word: {J: (d_J, A^n tr_{M_J} rho(W))}, same normalisation as J_hecke,
+    so J_hecke = Sum_J [J+1] t_J. Used by the centre-averaged chart (owner 2026-12-04 ~18:08Z):
+    E_Z(W) = (+)_J (t_J/d_J) 1_{M_J}, the trace-preserving conditional expectation onto the centre
+    (Lean: QOU/MassTheory/CentreAveraging.lean)."""
+    A, B = framing(k)
+    letters = []
+    for c, d, g in word:
+        beta = -d / h
+        alpha = 1 - beta
+        letters.append((g, alpha * B, beta / B))
+    out = {}
+    for J, plist in _paths(k, n).items():
+        dJ = len(plist)
+        cols = None
+        for g, cp, cm in letters:
+            Lsp = _sparse_pair(k, n, g)[J]
+            new = []
+            for j in range(dJ):
+                if cols is None:
+                    v = arb_mat(dJ, 1)
+                    for r, a, b in Lsp[j]:
+                        v[r, 0] = a * cp + b * cm
+                else:
+                    v = None
+                    for r, a, b in Lsp[j]:
+                        t = cols[r] * (a * cp + b * cm)
+                        v = t if v is None else v + t
+                new.append(v)
+            cols = new
+        tr = arb(dJ) if cols is None else sum((cols[i][i, 0] for i in range(dJ)), arb(0))
+        out[J] = (dJ, A ** n * tr)
+    return out
+
+
+def centre_fidelity(word, k: int, n: int, h):
+    """(J_k(W), J_k(E_Z(W)^+ E_Z(W))) = (Sum_J [J+1] t_J, Sum_J [J+1] t_J^2/d_J)."""
+    ch = channel_traces_hecke(word, k, n, h)
+    j = sum((qint(J + 1) * t for J, (d, t) in ch.items()), arb(0))
+    num = sum((qint(J + 1) * t * t / d for J, (d, t) in ch.items()), arb(0))
+    return j, num

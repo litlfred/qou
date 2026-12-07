@@ -72,7 +72,11 @@ use rug::{Assign, Float};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Instant;
 
-const Q0_STR: &str = "1.1099785827513808075916690956107688798744991218736";
+/// The proton pin as a 50-significant-digit decimal, SOLVED from the KG's CODATA
+/// `m_p/m_e` by [`qou_constants::q0`] (issue #11247) rather than typed.
+fn q0_str() -> String {
+    qou_constants::q0::decimal(&qou_constants::q0::proton(320), 50)
+}
 
 // ---------------------------------------------------------------- tableaux
 
@@ -504,7 +508,7 @@ fn main() {
     let z: usize = pos[0].parse().unwrap();
     let n: usize = pos[1].parse().unwrap();
     rayon::ThreadPoolBuilder::new().num_threads(threads).build_global().unwrap();
-    let q = Float::with_val(prec, Float::parse(Q0_STR).unwrap());
+    let q = Float::with_val(prec, Float::parse(q0_str()).unwrap());
     let t0 = Instant::now();
 
     let worst = self_check(&q, prec);
@@ -528,7 +532,7 @@ fn main() {
         factors.len());
     let ck = ckpt_path.map(|path| Checkpoint {
         path,
-        header: format!("two-row-tower-trace Z={z} N={n} prec={prec} chunk={chunk} q0={Q0_STR}"),
+        header: format!("two-row-tower-trace Z={z} N={n} prec={prec} chunk={chunk} q0={}", q0_str()),
         chunk,
     });
     let tr = trace_of_word(&q, a, &factors, prec, true, ck.as_ref());
@@ -539,9 +543,9 @@ fn main() {
     println!("Z={z} N={n} A={a} pn={pn} tr_markov_d={s} elapsed={el:.1}s");
     if let Some(path) = out {
         let json = serde_json::json!({
-            "q0": Q0_STR,
+            "q0": q0_str(),
             "q0Anchor": "proton",
-            "q0Value": Q0_STR,
+            "q0Value": q0_str(),
             "z": "q^3/(q^2+1)",
             "method": "two-row seminormal characters, column-by-column (two-row-tower-trace, Rust/MPFR)",
             "prec_bits": prec,

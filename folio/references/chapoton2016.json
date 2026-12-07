@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chapoton2016",
+  "library": {
+    "docId": "arxiv-1301.1844v2",
+    "dir": "library/arxiv-1301.1844v2",
+    "stage": "candidates"
+  },
+  "type": "article-journal",
+  "title": "$q$-analogues of Ehrhart polynomials",
+  "author": [
+    {
+      "family": "Chapoton",
+      "given": "Frédéric"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "container-title": "Proceedings of the Edinburgh Mathematical Society (2)",
+  "volume": "59",
+  "issue": "2",
+  "page": "339–358",
+  "URL": "https://arxiv.org/abs/1301.1844",
+  "note": "arXiv:1301.1844. Ingested at library/arxiv-1301.1844v2/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Journal data as cited in Beck–Kunze 2025 ref. [8] (library/arxiv-2505.22900v2); not checked against the journal. Thm 2.1: for (Q, λ) positive and generic, W_λ(nQ,q)=Σ_{x∈nQ} q^{λ(x)} = L_{Q,λ}([n]_q) for a polynomial L ∈ Q(q)[x] of degree max_Q λ, via 1+(q−1)[n]_q = q^n. Thm 2.5: q-Ehrhart reciprocity at [−n]_q. Conj. 4.3 (Newton polygon, order polytopes) proved in kim-song2018. ACCESS: licence unverified (publisher/arXiv, not fetched; container proxy blocks arxiv.org). PDF held in private litlfred/qou-private uploads only; no full text in public qou. Light ingest: citation only (owner 2026-12-04)."
+}

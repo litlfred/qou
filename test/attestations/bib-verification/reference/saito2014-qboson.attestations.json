@@ -1,0 +1,51 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "saito2014-qboson",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 545,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-1411.7824v1/arxiv-1411.7824v1.pdf"
+        },
+        "id": "saito2014-qboson",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-1411.7824v1. Source arXiv page: https://arxiv.org/abs/1411.7824. The PDF itself is not committed (owner ruling 2026-11-25); it is uploads/ in litlfred/qou-private commit d98adc5f6db9.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "A uniform (type-free) proof of the KOY theorem using Kashiwara's q-boson algebra B_q(g), the algebra Kashiwara used to build the crystal B(infinity), and the Drinfeld pairing. Relevant to the owner's question about better use of crystal bases: it shows the Fock modules of A_q(g) are U_q^+(g) itself as B_q(g)-modules, so crystal operators act on the 3D-R side directly.",
+          "keyResults": [
+            {
+              "locator": "Thm 4.2.5",
+              "statement": "F_i is isomorphic to U_q^+(g) as a B_q(g)-module, for any reduced word i of w_0.",
+              "useForFolio": "Crystal operators (via B_q) on the Fock/3D-R side."
+            },
+            {
+              "locator": "Thm 4.3.2",
+              "statement": "Under that isomorphism the PBW basis is the natural Fock basis; KOY follows as a corollary.",
+              "useForFolio": "Uniform proof to cite instead of the case-by-case rank-2 argument."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Cite alongside kuniba-okado-yamada2013 when that link is written."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-04T16:49:39.380Z"
+        }
+      }
+    }
+  ]
+}

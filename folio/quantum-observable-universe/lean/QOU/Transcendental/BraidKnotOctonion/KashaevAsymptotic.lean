@@ -51,9 +51,12 @@
   -- Ref: [leitner2026] QOU/MathlibExt/StirlingRobbins.lean
   -- Ref: [leitner2026] QOU/MathlibExt/CompositeEulerMaclaurin.lean
   -- Ref: [leitner2026] computations/probes/kashaev_assembly_bound_probe.py
+
+Archimedean step: T2 kashaev_log_sum_asymptotic (Euler–Maclaurin remainder of the log-sine sum, O(1/N²)).
 -/
 import QOU.Transcendental.BraidKnotOctonion.LobNearZero
 import QOU.Transcendental.MathlibExt.StirlingRobbins
+import QOU.Core.KashaevLevelProduct
 
 /-!
 # KashaevAsymptotic
@@ -63,7 +66,7 @@ Stirling-Robbins asymptotic assembly for the Kashaev invariant.
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 /-- **Robbins, centred.**  `log k! − (k log k − k + ½log k + ½log 2π)` sits
 within `1/(144k²)` of `1/(12k)`.  Both Robbins inequalities are needed: the
@@ -73,8 +76,8 @@ theorem abs_robbins_centred {k : ℕ} (hk : k ≠ 0) :
         - ((k : ℝ) * Real.log k - k + Real.log k / 2 + Real.log (2 * π) / 2))
       - 1 / (12 * (k : ℝ))| ≤ 1 / (144 * (k : ℝ) ^ 2) := by
   have hkR : (0 : ℝ) < k := by exact_mod_cast Nat.pos_of_ne_zero hk
-  have hup := QOU.MathlibExt.log_factorial_le_stirling_robbins hk
-  have hlo := QOU.MathlibExt.le_log_factorial_stirling_robbins hk
+  have hup := MathlibExt.log_factorial_le_stirling_robbins hk
+  have hlo := MathlibExt.le_log_factorial_stirling_robbins hk
   rw [abs_le]
   constructor
   · have h1 : (0 : ℝ) < 12 * (k : ℝ) + 1 := by linarith
@@ -89,28 +92,6 @@ theorem abs_robbins_centred {k : ℕ} (hk : k ≠ 0) :
     linarith
   · have hnn : (0 : ℝ) ≤ 1 / (144 * (k : ℝ) ^ 2) := by positivity
     linarith
-
-/-- The composite Euler–Maclaurin oscillation bound, simplified: since
-`sin h < h` the `h`-end of `g₂ = 1/x² − 1/sin²x` is `≤ 0`, and `1/θ² ≥ 0`, so
-the whole oscillation is at most `1/sin²θ`.  Stated over bare reals so the
-main proof can apply it without dragging its context into `nlinarith`. -/
-private theorem osc_bound_le {h θ S T : ℝ} (hh0 : 0 < h) (hθ0 : 0 < θ)
-    (hS : 0 < S) (hT : 0 < T) (hSh : S < h) :
-    h ^ 2 / 12 * ((1 / h ^ 2 - 1 / S ^ 2) - (1 / θ ^ 2 - 1 / T ^ 2))
-      ≤ h ^ 2 / (12 * T ^ 2) := by
-  have hS2 : (0 : ℝ) < S ^ 2 := pow_pos hS 2
-  have hh2 : (0 : ℝ) < h ^ 2 := pow_pos hh0 2
-  have hθ2 : (0 : ℝ) < θ ^ 2 := pow_pos hθ0 2
-  have hT2 : (0 : ℝ) < T ^ 2 := pow_pos hT 2
-  have h1 : S ^ 2 ≤ h ^ 2 := by nlinarith
-  have h2 : 1 / h ^ 2 ≤ 1 / S ^ 2 := one_div_le_one_div_of_le hS2 h1
-  have h3 : (0 : ℝ) ≤ 1 / θ ^ 2 := le_of_lt (by positivity)
-  have hkey : (1 / h ^ 2 - 1 / S ^ 2) - (1 / θ ^ 2 - 1 / T ^ 2) ≤ 1 / T ^ 2 := by
-    linarith
-  calc h ^ 2 / 12 * ((1 / h ^ 2 - 1 / S ^ 2) - (1 / θ ^ 2 - 1 / T ^ 2))
-      ≤ h ^ 2 / 12 * (1 / T ^ 2) :=
-        mul_le_mul_of_nonneg_left hkey (by linarith)
-    _ = h ^ 2 / (12 * T ^ 2) := by rw [mul_one_div, div_div]
 
 /-- **The assembly.**  `∑_{j=1}^{k} log(2 sin(jπ/N))` equals
 `−(N/π)Λ(θ) + ½log(2N sin θ) + (π/12N)cot θ` up to `O(1/N²)`, with an explicit
@@ -256,7 +237,15 @@ theorem kashaev_log_sum_asymptotic {N k : ℕ} (hk : 1 ≤ k) (hkN : k < N) (hN 
     have hEM := abs_sum_logSinc_sub_euler_maclaurin hh0 m (by rw [hθsum]; exact hθpi)
     rw [hθsum] at hEM
     rw [hEdef]
-    exact le_trans hEM (osc_bound_le hh0 hθ0 hsinh hsinθ (Real.sin_lt hh0))
+    refine le_trans hEM ?_
+    -- `sin h < h`, so `1/h² ≤ 1/sin²h`; the rest is `QOU.Core.KashaevLevelProduct.osc_le`.
+    have hS2 : (0 : ℝ) < Real.sin h ^ 2 := pow_pos hsinh 2
+    have hab : 1 / h ^ 2 ≤ 1 / Real.sin h ^ 2 :=
+      one_div_le_one_div_of_le hS2 (pow_le_pow_left₀ hsinh.le (Real.sin_lt hh0).le 2)
+    calc h ^ 2 / 12 * ((1 / h ^ 2 - 1 / Real.sin h ^ 2) - (1 / θ ^ 2 - 1 / Real.sin θ ^ 2))
+        ≤ h ^ 2 / 12 * (1 / Real.sin θ ^ 2) :=
+          QOU.Core.KashaevLevelProduct.osc_le (by positivity) hab (by positivity)
+      _ = h ^ 2 / (12 * Real.sin θ ^ 2) := by rw [mul_one_div, div_div]
   -- ## combine
   have hrw : (π / (N : ℝ)) ^ 2 = h ^ 2 := by rw [hhdef]
   have hrw2 : (π / (N : ℝ)) ^ 2 / (12 * Real.sin θ ^ 2)

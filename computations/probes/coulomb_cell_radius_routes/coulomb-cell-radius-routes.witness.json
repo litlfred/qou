@@ -1,0 +1,150 @@
+{
+  "description": "Routes to the Coulomb cell radius c, pre-registered; none is forced. AME enters only the comparison and c-needed diagnostic.",
+  "producer": "computations/probes/coulomb_cell_radius_routes/coulomb_cell_radius_routes_probe.py",
+  "scriptFile": "coulomb_cell_radius_routes_probe.py",
+  "scriptHash": "afd3fd58d720",
+  "computedAt": "2026-12-05T21:47:15.949480+00:00",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "mp_dps": 50,
+  "data": {
+    "rho0_lattice": "1.37873793157211044077437241626",
+    "routes": {
+      "R1 lattice unit = lambda_bar_pi": {
+        "c": "1.77994301592108162081235133959",
+        "dEC_3H": "0.53269527352190344136",
+        "err_3H_pct": "-30.2531",
+        "Q_3H_MeV": "0.248703962729",
+        "Q_14C_MeV": "0.476152803868"
+      },
+      "R2 lattice unit = hbar c / m_N": {
+        "c": "0.264771108199018863177278136342",
+        "dEC_3H": "3.5810826874916401395",
+        "err_3H_pct": "368.879",
+        "Q_3H_MeV": "-2.79968345124",
+        "Q_14C_MeV": "-10.2138700735"
+      },
+      "R2' no lattice, c = m_pi/m_N": {
+        "c": "0.148752575689624310619330139059",
+        "dEC_3H": "6.3741231190366421833",
+        "err_3H_pct": "734.577",
+        "Q_3H_MeV": "-5.59272388279",
+        "Q_14C_MeV": "-20.0084473552"
+      },
+      "R3 Casimir gap r_p = 1.345 fm (audit 11-27 s9)": {
+        "c": "1.22815584943697826988405950106",
+        "dEC_3H": "0.77202517266367232977",
+        "err_3H_pct": "1.08285",
+        "Q_3H_MeV": "0.00937406358771",
+        "Q_14C_MeV": "-0.363124410483"
+      },
+      "R4 one pion volume per strand, c^3 = 3": {
+        "c": "1.44224957030740838232163831078",
+        "dEC_3H": "0.65742244008253379967",
+        "err_3H_pct": "-13.9223",
+        "Q_3H_MeV": "0.123976796169",
+        "Q_14C_MeV": "0.0387621172871"
+      },
+      "arm B c^3 = 3/2 (non-blind, recorded)": {
+        "c": "1.14471424255333186780804221194",
+        "dEC_3H": "0.828300370933235331",
+        "err_3H_pct": "8.45107",
+        "Q_3H_MeV": "-0.0469011346819",
+        "Q_14C_MeV": "-0.560469129259"
+      },
+      "R5 two divisor steps, c = q0^2 (CellFibreSteps)": {
+        "c": "1.23205245416676393126980451354",
+        "dEC_3H": "0.76958349339170549397",
+        "err_3H_pct": "0.763152",
+        "Q_3H_MeV": "0.0118157428597",
+        "Q_14C_MeV": "-0.354561979358"
+      },
+      "main c = 1 (placeholder)": {
+        "c": "1.0",
+        "dEC_3H": "0.94816723171948230589",
+        "err_3H_pct": "24.1455",
+        "Q_3H_MeV": "-0.166767995468",
+        "Q_14C_MeV": "-0.980815794571"
+      }
+    },
+    "c_needed_comparison_only": {
+      "3H/3He": "1.24145489155",
+      "7Li/7Be": "1.27784046577",
+      "11B/11C": "1.08712442443",
+      "13C/13N": "1.13492277833",
+      "15N/15O": "1.07150525782",
+      "14C Q_beta": "1.51985212549"
+    },
+    "mirror_systematics_at_R5": {
+      "c": "1.23205245416676393126980451354",
+      "pairs": [
+        {
+          "pair": "3H/3He",
+          "A": 3,
+          "dEC_model_MeV": "0.76958349339170549397",
+          "split_AME_MeV": "0.763754880000000000000000000000000000000000000000000000000000",
+          "ratio_split_over_model": "0.9924262754571077781"
+        },
+        {
+          "pair": "7Li/7Be",
+          "A": 7,
+          "dEC_model_MeV": "1.705014661816674003",
+          "split_AME_MeV": "1.64423980000000000000000000000000000000000000000000000000000",
+          "ratio_split_over_model": "0.96435522627593180386"
+        },
+        {
+          "pair": "11B/11C",
+          "A": 11,
+          "dEC_model_MeV": "2.4385139197520912147",
+          "split_AME_MeV": "2.76403600000000000000000000000000000000000000000000000000000",
+          "ratio_split_over_model": "1.1334919918279583259"
+        },
+        {
+          "pair": "13C/13N",
+          "A": 13,
+          "dEC_model_MeV": "2.7662564948370031688",
+          "split_AME_MeV": "3.00281930000000000000000000000000000000000000000000000000000",
+          "ratio_split_over_model": "1.0855173067300600703"
+        },
+        {
+          "pair": "15N/15O",
+          "A": 15,
+          "dEC_model_MeV": "3.075837098104597772",
+          "split_AME_MeV": "3.53653200000000000000000000000000000000000000000000000000000",
+          "ratio_split_over_model": "1.1497787064793818639"
+        },
+        {
+          "pair": "23Na/23Mg",
+          "A": 23,
+          "dEC_model_MeV": "3.8370219072962679572",
+          "split_AME_MeV": "4.83852610000000000000000000000000000000000000000000000000000",
+          "ratio_split_over_model": "1.2610108091380263531"
+        },
+        {
+          "pair": "27Al/27Si",
+          "A": 27,
+          "dEC_model_MeV": "4.2986587497166697905",
+          "split_AME_MeV": "5.59470510000000000000000000000000000000000000000000000000000",
+          "ratio_split_over_model": "1.3015001715055316536"
+        },
+        {
+          "pair": "39K/39Ca",
+          "A": 39,
+          "dEC_model_MeV": "5.5578856122480084542",
+          "split_AME_MeV": "7.30683330000000000000000000000000000000000000000000000000000",
+          "ratio_split_over_model": "1.3146786043775002024"
+        }
+      ],
+      "ratio_mean": "1.15034488647393725639468123273",
+      "ratio_rms_scatter": "0.125557673297633518612681407213",
+      "mean_abs_rel_err": "0.161149511040677360905045657762",
+      "status": "Conditional on CellFibreSteps (two meridian steps in the divisor; no instance)"
+    }
+  },
+  "checks": {
+    "R5 3H ratio equals c=1 ratio times q0^2": false,
+    "kappa reproduces ring-mass-alpha-beta witness kappa_MeV": true,
+    "R1 c matches pre-registered 1.780 to 3 digits": true,
+    "c = 1 row reproduces 14C Q = -0.981": true
+  }
+}

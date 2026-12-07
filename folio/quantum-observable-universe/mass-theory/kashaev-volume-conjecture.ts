@@ -25,6 +25,11 @@ export default conjecture({
   authorNotes: [
     {
       kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict KNOWN-CONJECTURE. Kashaev 1997 / Murakami-Murakami 2001; the Lean is vacuous beyond the proved 4_1 and Borromean anchors; the general form uses the simplicial volume v_3||K||, not 'RHS vanishes when not hyperbolic', and the docstring cites the stale CAL-2 relation.",
+    },
+    {
+      kind: "note",
       date: "2026-11-27",
       body:
         "The stamped \"Superseded: scalar density rho_q = 1/hbar_q^2\" banner was removed from this block's prose on Carl's ruling (bean `qou-za1a`): the conjecture statement never uses rho_q. Only the illustrative bridge example under \"KVC as an explicit hypothesis\" quotes the scalar form Phi_q(V_S) = rho_q * Vol(K_S); that form is superseded by the operator-valued mass endomorphism tower (`mass-endomorphism-tower`).",

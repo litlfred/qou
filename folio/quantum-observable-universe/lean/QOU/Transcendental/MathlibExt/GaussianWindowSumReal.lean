@@ -1,6 +1,8 @@
 /-
 Copyright (c) 2026 QOU Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+
+Archimedean step: T2 abs_sum_Icc_tilted_sub_le (the tilted Gaussian window sum).
 -/
 import MathlibExt.GaussianWindowSum
 import QOU.Transcendental.MathlibExt.GaussianTiltedSum
@@ -20,7 +22,7 @@ symmetric window sum `∑_{|n| ≤ W} e^{-a n² + 2 L n}` and the whole-line Gau
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Real
 
@@ -78,4 +80,4 @@ theorem abs_sum_Icc_tilted_sub_le {a L : ℝ} (ha : 0 < a) (W : ℕ) :
       positivity
     linarith [hb.2, hle]
 
-end QOU.MathlibExt
+end MathlibExt

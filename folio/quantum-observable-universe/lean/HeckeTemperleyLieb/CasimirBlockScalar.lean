@@ -49,6 +49,7 @@ Generic over `[Field K]` per §7c; nothing archimedean and nothing Hecke-specifi
 -/
 
 namespace QOU.MathlibExt
+open _root_.MathlibExt
 
 open Matrix
 

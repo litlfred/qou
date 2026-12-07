@@ -2,7 +2,7 @@ import MathlibExt.HomotopyLifting
 import MathlibExt.HomotopyGroupFunctor
 
 /-!
-# QOU.Mathlib.FibrationExactness — exactness at the middle spot
+# FibrationExactness — exactness at the middle spot
 
 Bean `qou-de7r`. For `p : E → B` with `p e = b` and `F = p⁻¹(b)`, the sequence
 
@@ -54,7 +54,7 @@ Pinning the boundary is the content, not the bookkeeping.
 Classically the two properties agree for cubes, via the pair homeomorphism
 `(Iⁿ × I, Iⁿ × {0} ∪ ∂Iⁿ × I) ≅ (Iⁿ × I, Iⁿ × {0})`. That homeomorphism is
 **not proved** in this development; it is named `SerreCubePairBridge` in
-`QOU.Mathlib.HomotopyLifting` and is used nowhere. So a reader converting a
+`HomotopyLifting` and is used nowhere. So a reader converting a
 Serre fibration into the hypothesis below still has that step to do.
 
 ## What is missing
@@ -66,16 +66,16 @@ no ready handle on it: it would need the identification of `π_n(E, F, e)` with
 Nothing here is a step towards it beyond the lifting predicate, and nothing here
 should be read as one.
 
-Consequently this does **not** yet feed `QOU.Mathlib.LongExactSequence`: that
+Consequently this does **not** yet feed `LongExactSequence`: that
 structure wants `R`-modules and `ℤ`-indexed maps exact at every spot, and what
 is proved here is one spot of a sequence of (generally non-abelian) groups.
 
 -- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes
 -/
 
-namespace QOU.Mathlib.FibrationExactness
+namespace FibrationExactness
 
-open unitInterval ContinuousMap QOU.Mathlib.HomotopyLifting QOU.Mathlib.HomotopyGroupFunctor
+open unitInterval ContinuousMap HomotopyLifting HomotopyGroupFunctor
 
 universe uN uE uB uF
 
@@ -192,7 +192,7 @@ theorem range_homotopyGroupHom_eq_ker (he : p e = b)
 
 /-- **A vanishing fibre group makes `p_*` injective.**
 
-    This is `QOU.Mathlib.LongExactSequence.injective_iff_prev_eq_zero` in its
+    This is `LongExactSequence.injective_iff_prev_eq_zero` in its
     topological habitat, and it is the reason exactness at one spot is worth
     having on its own: injectivity of `p_*` is not a fact about `p_*`, it is a
     fact about `π_N(F)`. Nothing else in the sequence is needed. -/
@@ -254,4 +254,4 @@ theorem Prod.homotopyGroupMap_fst_eq_const_iff {w : B × F} {b : B} (he : w.1 = 
 
 end Trivial
 
-end QOU.Mathlib.FibrationExactness
+end FibrationExactness

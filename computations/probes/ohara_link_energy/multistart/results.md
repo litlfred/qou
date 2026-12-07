@@ -1,3 +1,5 @@
+> **🛑 WITHDRAWN 2026-12-02 for the candidate rows:** these words are sign-erased, not the corpus nucleon (a signed sum of four braids). See the banner in `README.md` in the `ohara_link_energy` directory. The calibration rows still stand.
+
 # Results — multi-start firming of the flowed upper bounds (phases 1 and 2 complete — see §0 for the final numbers)
 
 Pre-registration: `preregistration.md`, written before any new energy value. `../ohara_lib.py` was

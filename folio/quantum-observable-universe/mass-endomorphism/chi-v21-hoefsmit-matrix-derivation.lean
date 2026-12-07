@@ -141,7 +141,7 @@ noncomputable def chi_V21_difference_polynomial (q : ℝ) : ℝ :=
 
 -- Ref: [leitner2026] rem:chi-v21-hoefsmit-matrix-derivation
 -- Ref: [hoefsmit1974] Hoefsmit's PhD thesis, seminormal form
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1987] doi:10.2307/1971403
 /-- **Factored ↔ polynomial form** identity. -/
 theorem chi_V21_difference_factored_eq_polynomial (q : ℝ) (hq : q ≠ 0) :
     chi_V21_difference_factored q = chi_V21_difference_polynomial q := by

@@ -31,7 +31,7 @@
     "newton-raphson",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.QPochhammer.shared_denominator_cusp_holonomy",
+  "leanRef": "qou:QPochhammer.shared_denominator_cusp_holonomy",
   "text": "shared-denominator-cusp-holonomy.md",
   "leanSource": "shared-denominator-cusp-holonomy.lean",
   "provenance": "authored"

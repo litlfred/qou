@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "webster2013knot-invariants-hrt",
+  "type": "article-journal",
+  "title": "Knot invariants and higher representation theory",
+  "author": [
+    {
+      "family": "Webster",
+      "given": "Ben"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "number": "arXiv:1309.3796",
+  "note": "ACCESS: arXiv open page; PDF read from an owner-supplied copy 2026-12-05, held in qou-private, not redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages, publication year (arXiv year used). Section 7.2 (printed pp. 74-75), after Definition 7.12: the ribbon element of U_q(g) (the 'ST ribbon element', inverse of Snyder-Tingley 2009 Theorem 4.6 because of the coproduct convention) acts on the simple of highest weight lambda by (-1)^(2rho^vee(lambda)) q^(<lambda,lambda>+2<lambda,rho>). Proposition 7.11 gives the braiding B_sigma1 L_lambda = L_lambda^* with grading shift; B^2 L_lambda = L_lambda[-4rho^vee(lambda)](-4<lambda,rho>-2<lambda,lambda>). Ribbon elements form a torsor over characters Y/X -> {+-1}: the sign is a convention, the q-power is not."
+}

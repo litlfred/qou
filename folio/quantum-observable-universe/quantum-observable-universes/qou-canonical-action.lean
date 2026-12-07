@@ -12,7 +12,9 @@ Canonical action of a quantum observable universe.
 
 A QOU (C, A, τ) with connection ∇, substrate parameter q, q-Hodge star ⋆_q,
 and state ψ : 𝟙 → A determines a categorical action S_q = tr(ℒ_q), unique
-up to a scalar λ ∈ R×, with gravity, gauge and matter terms.  (The
+up to a scalar λ ∈ R×, with three terms: the curvature of ∫_A (read as
+gravity, named choice N28), the curvature of ∇ (read as Yang–Mills) and the
+coupling of the state ψ (read as matter).  (The
 Dirac-squared decomposition is not stated here; see the note below.)
 
 LaTeX label: `prop:qou-canonical-action`
@@ -33,9 +35,9 @@ universe u v
 
     Given a QOU with connection, the categorical action
     S_q = tr(ℒ_q) decomposes into three terms:
-      S_q[∇, ∫_A, ψ] = tr(q · R_∫)           (gravity)
-                       + ∫_A ∘ tr_A(F_∇ ∧_q ⋆_q F_∇)  (gauge)
-                       + ∫_A(ψ* · 𝒟_∇ ψ)      (matter)
+      S_q[∇, ∫_A, ψ] = tr(q · R_∫)           (curvature of ∫_A)
+                       + ∫_A ∘ tr_A(F_∇ ∧_q ⋆_q F_∇)  (curvature of ∇)
+                       + ∫_A(ψ* · 𝒟_∇ ψ)      (coupling of the state ψ)
 
     The action is unique up to rescaling of the Frobenius form ∫_A. -/
 -- Ref: [kock2004] Kock, "Frobenius Algebras and 2D Topological Quantum Field Theories," CUP LMS Student Texts 59, 2004

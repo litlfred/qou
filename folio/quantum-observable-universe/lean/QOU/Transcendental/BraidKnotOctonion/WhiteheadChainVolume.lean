@@ -299,14 +299,14 @@ theorem whiteheadFunctional_pi_div_two : whiteheadFunctional (π / 2) = 0 := by
 
 /-- The saddle value: `WF(π/4) = 4·Cl₂(π/2)` — series bridge + antisymmetry. -/
 theorem whiteheadFunctional_quarter :
-    whiteheadFunctional (π / 4) = 4 * QOU.Archimedean.Cl_2 (π / 2) := by
+    whiteheadFunctional (π / 4) = 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := by
   have hpi := Real.pi_pos
   unfold whiteheadFunctional
   rw [show (2:ℝ) * (π / 4) = π / 2 by ring,
     show π / 2 + π = 3 * π / 2 by ring]
-  have h12 : clausen (π / 2) = QOU.Archimedean.Cl_2 (π / 2) :=
+  have h12 : clausen (π / 2) = ClausenFunctionMathlibFiller.Cl_2 (π / 2) :=
     clausen_eq_series ⟨by linarith, by linarith⟩
-  have h32 : clausen (3 * π / 2) = QOU.Archimedean.Cl_2 (3 * π / 2) :=
+  have h32 : clausen (3 * π / 2) = ClausenFunctionMathlibFiller.Cl_2 (3 * π / 2) :=
     clausen_eq_series ⟨by linarith, by linarith⟩
   have hanti := Cl_2_two_pi_sub (π / 2)
   rw [show 2 * π - π / 2 = 3 * π / 2 by ring] at hanti
@@ -320,13 +320,13 @@ theorem whiteheadFunctional_quarter :
     equation `2 sin(y + π/2) = 2 sin y` forces `cos y = sin y`, hence
     `cos 2y = 0` with `2y ∈ (0, π)`, hence `y = π/4`. -/
 theorem whiteheadFunctional_le {y : ℝ} (hy : y ∈ Set.Icc 0 (π / 2)) :
-    whiteheadFunctional y ≤ 4 * QOU.Archimedean.Cl_2 (π / 2) := by
+    whiteheadFunctional y ≤ 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := by
   have hpi := Real.pi_pos
   obtain ⟨y₀, hy₀mem, hmax⟩ :=
     (isCompact_Icc (a := (0:ℝ)) (b := π / 2)).exists_isMaxOn
       (Set.nonempty_Icc.mpr (by linarith))
       continuous_whiteheadFunctional.continuousOn
-  have hval : 4 * QOU.Archimedean.Cl_2 (π / 2) ≤ whiteheadFunctional y₀ := by
+  have hval : 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) ≤ whiteheadFunctional y₀ := by
     have h := hmax (show (π / 4 : ℝ) ∈ Set.Icc 0 (π / 2) from
       ⟨by linarith, by linarith⟩)
     simp only [Set.mem_setOf_eq] at h
@@ -396,7 +396,7 @@ theorem whiteheadFunctional_le {y : ℝ} (hy : y ∈ Set.Icc 0 (π / 2)) :
   simp only [Set.mem_setOf_eq] at hfin
   calc whiteheadFunctional y ≤ whiteheadFunctional y₀ := hfin
     _ = whiteheadFunctional (π / 4) := by rw [hy4]
-    _ = 4 * QOU.Archimedean.Cl_2 (π / 2) := whiteheadFunctional_quarter
+    _ = 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := whiteheadFunctional_quarter
 
 /-- The Whitehead grid-to-continuum slack: one half-grid log-sine cell (the
     `π/N` offset between `2Mπ/N` and `π` inside the shifted `clausen`) plus
@@ -474,7 +474,7 @@ set_option maxHeartbeats 1000000 in
 theorem whiteheadTerm_ceiling {N M k : ℕ} (hNM : N = 2 * M + 1)
     (hM2 : 2 ≤ M) (hk : k ≤ M) :
     (2 * π / N) * Real.log (whiteheadTerm N M k)
-      ≤ 4 * QOU.Archimedean.Cl_2 (π / 2) + whiteheadSlack N
+      ≤ 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) + whiteheadSlack N
         + 10 * masterErr N := by
   have hpi := Real.pi_pos
   have hN4 : 4 ≤ N := by omega
@@ -531,7 +531,7 @@ theorem whiteheadTerm_ceiling {N M k : ℕ} (hNM : N = 2 * M + 1)
       _ ≤ |clausen (π - π / N)| + 2 * masterErr N := by
           have := neg_abs_le (clausen (π - π / N))
           linarith [this]
-      _ ≤ 4 * QOU.Archimedean.Cl_2 (π / 2) + whiteheadSlack N
+      _ ≤ 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) + whiteheadSlack N
           + 10 * masterErr N := by linarith [hslack, hpos, hme]
   · -- 1 ≤ k: deviation + functional max + half-grid cell
     have hdev := abs_log_whiteheadTerm_deviation (N := N) (M := M) (k := k)
@@ -608,7 +608,7 @@ theorem whiteheadTerm_ceiling {N M k : ℕ} (hNM : N = 2 * M + 1)
     -- controls the shift)
     have hslack1 : 2 * clausen θ - 2 * clausen (θ + π - π / N)
           + clausen (π - π / N)
-        ≤ 4 * QOU.Archimedean.Cl_2 (π / 2) + whiteheadSlack N := by
+        ≤ 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) + whiteheadSlack N := by
       unfold whiteheadSlack
       have ha1 := le_abs_self (clausen (π - π / N))
       -- from the cell bound: |clausen(θ+π−π/N) − clausen(θ+π)| ≤ 2·cell
@@ -631,7 +631,7 @@ theorem tendsto_two_pi_log_whiteheadKashaev :
     Filter.Tendsto
       (fun M : ℕ => (2 * π / ((2 * M + 1 : ℕ) : ℝ))
         * Real.log (whiteheadKashaev (2 * M + 1) M))
-      Filter.atTop (nhds (4 * QOU.Archimedean.Cl_2 (π / 2))) := by
+      Filter.atTop (nhds (4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2))) := by
   have hpi := Real.pi_pos
   have h2M1 : Filter.Tendsto (fun M : ℕ => 2 * M + 1)
       Filter.atTop Filter.atTop :=
@@ -719,10 +719,10 @@ theorem tendsto_two_pi_log_whiteheadKashaev :
     refine hsum.congr (fun M => ?_)
     ring
   -- clausen along the three moving angles
-  have hv12 : clausen (π / 2) = QOU.Archimedean.Cl_2 (π / 2) :=
+  have hv12 : clausen (π / 2) = ClausenFunctionMathlibFiller.Cl_2 (π / 2) :=
     clausen_eq_series ⟨by linarith, by linarith⟩
-  have hv32 : clausen (3 * π / 2) = -QOU.Archimedean.Cl_2 (π / 2) := by
-    have heq : clausen (3 * π / 2) = QOU.Archimedean.Cl_2 (3 * π / 2) :=
+  have hv32 : clausen (3 * π / 2) = -ClausenFunctionMathlibFiller.Cl_2 (π / 2) := by
+    have heq : clausen (3 * π / 2) = ClausenFunctionMathlibFiller.Cl_2 (3 * π / 2) :=
       clausen_eq_series ⟨by linarith, by linarith⟩
     have hanti := Cl_2_two_pi_sub (π / 2)
     rw [show 2 * π - π / 2 = 3 * π / 2 by ring] at hanti
@@ -730,14 +730,14 @@ theorem tendsto_two_pi_log_whiteheadKashaev :
   have hcA : Filter.Tendsto
       (fun M : ℕ => clausen (2 * ((↑((2 * M + 1) / 4) : ℝ)
         * (π / ((2 * M + 1 : ℕ) : ℝ)))))
-      Filter.atTop (nhds (QOU.Archimedean.Cl_2 (π / 2))) := by
+      Filter.atTop (nhds (ClausenFunctionMathlibFiller.Cl_2 (π / 2))) := by
     have h := (continuous_clausen.tendsto (π / 2)).comp hθA
     rw [hv12] at h
     exact h
   have hcB : Filter.Tendsto
       (fun M : ℕ => clausen (2 * (((↑((2 * M + 1) / 4) : ℝ) + ((M:ℕ) : ℝ))
         * (π / ((2 * M + 1 : ℕ) : ℝ)))))
-      Filter.atTop (nhds (-QOU.Archimedean.Cl_2 (π / 2))) := by
+      Filter.atTop (nhds (-ClausenFunctionMathlibFiller.Cl_2 (π / 2))) := by
     have h := (continuous_clausen.tendsto (3 * π / 2)).comp hθB
     rw [hv32] at h
     exact h
@@ -757,7 +757,7 @@ theorem tendsto_two_pi_log_whiteheadKashaev :
           - (-clausen (2 * (((M:ℕ) : ℝ)
               * (π / ((2 * M + 1 : ℕ) : ℝ)))) / 2))
         - 10 * masterErr (2 * M + 1))
-      Filter.atTop (nhds (4 * QOU.Archimedean.Cl_2 (π / 2))) := by
+      Filter.atTop (nhds (4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2))) := by
     have h1 := (hcB.neg).div_const 2
     have h2 := (hcA.neg).div_const 2
     have h3 := (hcC.neg).div_const 2
@@ -765,26 +765,26 @@ theorem tendsto_two_pi_log_whiteheadKashaev :
       ((Filter.Tendsto.const_mul (2:ℝ) (h1.sub h2)).sub h3)
     have h5 := Filter.Tendsto.const_mul (10:ℝ) hmeM
     have h6 := h4.sub h5
-    have hval : (2:ℝ) * (2 * (-(-QOU.Archimedean.Cl_2 (π / 2)) / 2
-        - -QOU.Archimedean.Cl_2 (π / 2) / 2) - -(0:ℝ) / 2) - 10 * 0
-        = 4 * QOU.Archimedean.Cl_2 (π / 2) := by ring
+    have hval : (2:ℝ) * (2 * (-(-ClausenFunctionMathlibFiller.Cl_2 (π / 2)) / 2
+        - -ClausenFunctionMathlibFiller.Cl_2 (π / 2) / 2) - -(0:ℝ) / 2) - 10 * 0
+        = 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := by ring
     rw [hval] at h6
     exact h6
   -- upper envelope limit
   have hhlim : Filter.Tendsto
       (fun M : ℕ => (2 * π / ((2 * M + 1 : ℕ) : ℝ))
           * Real.log ((2 * M + 1 : ℕ) : ℝ)
-        + (4 * QOU.Archimedean.Cl_2 (π / 2) + whiteheadSlack (2 * M + 1)
+        + (4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) + whiteheadSlack (2 * M + 1)
           + 10 * masterErr (2 * M + 1)))
-      Filter.atTop (nhds (4 * QOU.Archimedean.Cl_2 (π / 2))) := by
+      Filter.atTop (nhds (4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2))) := by
     have hconst : Filter.Tendsto
-        (fun _ : ℕ => 4 * QOU.Archimedean.Cl_2 (π / 2)) Filter.atTop
-        (nhds (4 * QOU.Archimedean.Cl_2 (π / 2))) := tendsto_const_nhds
+        (fun _ : ℕ => 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2)) Filter.atTop
+        (nhds (4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2))) := tendsto_const_nhds
     have h1 := hconst.add hslM
     have h2 := h1.add (Filter.Tendsto.const_mul (10:ℝ) hmeM)
     have h3 := hlogN.add h2
-    have hval : (0:ℝ) + (4 * QOU.Archimedean.Cl_2 (π / 2) + 0 + 10 * 0)
-        = 4 * QOU.Archimedean.Cl_2 (π / 2) := by ring
+    have hval : (0:ℝ) + (4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) + 0 + 10 * 0)
+        = 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := by ring
     rw [hval] at h3
     exact h3
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hglim hhlim ?_ ?_
@@ -853,7 +853,7 @@ theorem tendsto_two_pi_log_whiteheadKashaev :
       _ = (2 * π / ((N:ℕ):ℝ)) * Real.log ((N:ℕ):ℝ)
           + (2 * π / ((N:ℕ):ℝ)) * Real.log (whiteheadTerm N M k₀) := by ring
       _ ≤ (2 * π / ((N:ℕ):ℝ)) * Real.log ((N:ℕ):ℝ)
-          + (4 * QOU.Archimedean.Cl_2 (π / 2) + whiteheadSlack N
+          + (4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) + whiteheadSlack N
             + 10 * masterErr N) := by linarith [hceil]
 
 /-- **The Whitehead-chain volume-conjecture instance, machine-proved (W5).**
@@ -869,11 +869,11 @@ theorem tendsto_log_whiteheadKashaev_vol :
     Filter.Tendsto
       (fun M : ℕ => (2 * π / ((2 * M + 1 : ℕ) : ℝ))
         * Real.log (whiteheadKashaev (2 * M + 1) M))
-      Filter.atTop (nhds (QOU.Archimedean.Vol_Borromean / 2)) := by
-  have h : QOU.Archimedean.Vol_Borromean / 2
-      = 4 * QOU.Archimedean.Cl_2 (π / 2) := by
-    have hV : QOU.Archimedean.Vol_Borromean
-        = 8 * QOU.Archimedean.Cl_2 (π / 2) := rfl
+      Filter.atTop (nhds (ClausenFunctionMathlibFiller.Vol_Borromean / 2)) := by
+  have h : ClausenFunctionMathlibFiller.Vol_Borromean / 2
+      = 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := by
+    have hV : ClausenFunctionMathlibFiller.Vol_Borromean
+        = 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := rfl
     rw [hV]
     ring
   rw [h]
@@ -890,7 +890,7 @@ class VolumeConjectureWhiteheadChain : Prop where
     Filter.Tendsto
       (fun M : ℕ => (2 * π / ((2 * M + 1 : ℕ) : ℝ))
         * Real.log (whiteheadKashaev (2 * M + 1) M))
-      Filter.atTop (nhds (QOU.Archimedean.Vol_Borromean / 2))
+      Filter.atTop (nhds (ClausenFunctionMathlibFiller.Vol_Borromean / 2))
 
 /-- The proved instance — machine-checked (W1–W5), no sorry. -/
 instance volumeConjectureWhiteheadChain_proved : VolumeConjectureWhiteheadChain :=

@@ -26,7 +26,7 @@ where $\mathrm{cx} = \mathrm{cx}(q_0,q_1) \cdot \mathrm{cx}(q_0,q_2) \cdot \math
 | D | $+1.2085$ | $+0.9993$ | $-0.2092$ | $-0.8693$ | $3.739$ |
 | E | $+1.4704$ | $+1.1899$ | $-0.2805$ | $-1.1653$ | $2.789$ |
 
-**CODATA reference:** $Q = m_{\mathfrak{n}} - m_{\mathfrak{p}} - m_e = -0.78233$ MeV.
+**CODATA \cite{codata2022} reference:** $Q = m_{\mathfrak{n}} - m_{\mathfrak{p}} - m_e = -0.78233$ MeV.
 
 The column $\Delta \times E_0$ uses $E_0 = 4.155$ MeV for every model, which is the value implied by Model A: $E_0 = Q/\Delta_A$ is fitted to the CODATA $Q$. Model A therefore reproduces CODATA by construction, and its row is not a test. $E_0$ is a fitted scale, not one of the three physical calibrations $(m_e, \mathfrak{D}_\beta, m_{\pi^\pm})$. With $E_0$ fixed this way the other models overshoot $|\Delta|$, giving $|Q| > 0.87$ MeV, so the table ranks the models only relative to Model A.
 

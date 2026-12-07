@@ -23,6 +23,8 @@ statement. A bounded-meromorphic instance (`BoundedMeromorphicLiouville`) and th
 function field of `E` are natural further instances, not built here.
 
 -- Ref: [leitner2026] /mnt/project-files/qou-categorify-audit/analytic-steps-ranked-2026-11-15.md item 3
+
+Archimedean step: T1 ratio_const_of_entire
 -/
 open Complex Module
 open QOU.MathlibExt.FaddeevQuantumDilogarithm
@@ -64,7 +66,7 @@ def entireClass (bas : Basis (Fin 2) ℝ ℂ) : CompactCurveClass bas where
   mem f := Differentiable ℂ f
   continuous_of_mem _ hf := hf.continuous
   const_of_periodic _ hf hper :=
-    QOU.MathlibExt.DoublyPeriodicLiouville.const_of_doublyPeriodic hf hper
+    DoublyPeriodicLiouville.const_of_doublyPeriodic hf hper
 
 /-- The entire instance recovers the reduction: an entire ratio of two solutions is constant,
 with **both** periods derived (compare `FaddeevRigidityReduction.uniqueUpToScalar_of_entire`,

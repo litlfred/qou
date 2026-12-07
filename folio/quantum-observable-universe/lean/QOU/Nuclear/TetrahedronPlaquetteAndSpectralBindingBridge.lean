@@ -295,7 +295,17 @@ theorem spectral_deuteron_scale_enclosures
     spectralMultiplierM1 q⁻¹ * b1_d < (20207 / 10000 : K) ∧
     (907 / 1000 : K) < (spectralMultiplierM1 q⁻¹ * b1_d) / b_ref ∧
     (spectralMultiplierM1 q⁻¹ * b1_d) / b_ref < (909 / 1000 : K) := by
-  have hspec := spectral_pole_enhances_k1_by_inv_hbar_cubed.2.2 hq_lo hq_hi
+  have hq_lo' : (110997 : K) ≤ 100000 * q := by
+    have := mul_le_mul_of_nonneg_left hq_lo (by norm_num : (0 : K) ≤ 100000)
+    linarith [show (100000 : K) * (110997 / 100000) = 110997 by norm_num]
+  have hq_hi' : 100000 * q ≤ (110998 : K) := by
+    have := mul_le_mul_of_nonneg_left hq_hi (by norm_num : (0 : K) ≤ 100000)
+    linarith [show (100000 : K) * (110998 / 100000) = 110998 by norm_num]
+  have hq1 : (1 : K) < q := lt_of_lt_of_le (by norm_num) hq_lo
+  have hspec := spectral_pole_enhances_k1_by_inv_hbar_cubed.2.2 hq_lo' hq_hi'
+    (isUnit_iff_ne_zero.mpr (by linarith)) (isUnit_iff_ne_zero.mpr (by linarith))
+    (isUnit_iff_ne_zero.mpr (by linarith))
+  simp only [Ring.inverse_eq_inv'] at hspec
   rcases hspec with ⟨hM_lo, hM_hi, hqM_lo, hqM_hi, _, _⟩
   have hb_pos : 0 < b_ref := by linarith
   have hb1_pos : (0 : K) < b1_d := by linarith

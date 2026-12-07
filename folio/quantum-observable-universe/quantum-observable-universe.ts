@@ -64,7 +64,7 @@ export default paper({
     "the resulting spectra against experimental data and extends the braid " +
     "formalism to molecular and organic chemistry.  Part~IV treats brane fluid " +
     "dynamics, Markov-trace stochastic mechanics, information-theoretic complexity, " +
-    "internalised measurement, and the $q$-geometric Langlands correspondence.",
+    "and internalised measurement.",
   macros: {
     // NOTE: `\pp` is intentionally NOT defined here. The shared preamble
     // (latex/preamble.tex) defines `\pp` = `p` (the p-adic / finite-field
@@ -149,7 +149,6 @@ export default paper({
     chapterRef({ dir: "stochastic-mechanics" }),               // [NEW Ch 18 — Phase 6 scaffold] Markov-trace stochastic dynamics, Nelson, Itô
     chapterRef({ dir: "information-theory" }),                 // Information-theoretic perspectives
     chapterRef({ dir: "measurement-observation" }),            // [NEW Ch 20 — Phase 6 scaffold] Quantum measurement as fibre-functor behaviour
-    chapterRef({ dir: "q-geometric-langlands" }),              // q-Geometric Langlands (incl. Tannaka–Krein, Hasse–Weil)
 
     // ── Back matter (6 Consolidated Annexes A–F, beans qou-anx0 & qou-lanx) ──
     chapterRef({ dir: "appendix-knot-periodic-table" }),       // Annex A: Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas (80-dps Jacobian Tables A.1–A.5)

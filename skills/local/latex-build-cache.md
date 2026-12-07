@@ -14,6 +14,8 @@ description: >
   (`../folio-assistant/scripts/feature-build.sh`). Read this BEFORE re-attempting a
   LaTeX cache so you don't re-walk the rakes.
 allowed-tools: Read Bash Grep Glob Edit Write Skill
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # LaTeX build performance — findings + what's safe

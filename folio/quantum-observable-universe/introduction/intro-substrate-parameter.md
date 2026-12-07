@@ -28,6 +28,11 @@ one. The same quantity reappears as the size of the commutator of
 position and momentum: the uncertainty relation is the measurement of
 a displacement along the internal time-flow, which vanishes at
 $q = 1$ ([Heisenberg commutator](#prop:heisenberg-commutator)).
+Deviations compose in a fixed way: multiplying two parameters gives
+$\hbar_{qq'} = \hbar_q + \hbar_{q'} - \hbar_q\hbar_{q'}$, the group law of
+the multiplicative formal group $\widehat{\mathbb{G}}_m$, with the classical
+point as its identity
+([formal group of the aether parameter](#prop:aether-parameter-formal-group)).
 
 This changes the shape of the question the paper asks. The constants
 of a physical theory are usually taken as given. Here the categorical
@@ -48,7 +53,7 @@ $$
 where $\mathrm{Vol}(4_1)$ is the hyperbolic volume of the
 figure-eight knot complement, $F_{\mathrm{Bor}}$ is the Borromean
 observable of the proton's braid word
-([Borromean observable](#def:f-bor-borromean-observable)), and the factor $2$ and integer $12$ enter as structural readings rather than proved derivations. The figure-eight
+([Borromean observable](#def:f-bor-borromean-observable)), the factor $2$ enters as a structural reading rather than a proved derivation, and the integer $12$ is a **fitted input**, labelled as such until it is derived. The figure-eight
 calibration relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$ is recorded as a
 labelled alternative calibration, not a derivation
 ([calibration inputs](#rem:calibration-inputs)). The volume comes from the connector

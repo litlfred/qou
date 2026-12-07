@@ -38,7 +38,8 @@ Ground ring: a generic field (the q-Bessel layer is **fibre-level / q-formal**, 
 
 namespace QOU.Mass.BindingQBesselKernel
 
-open QOU.QBeta
+open _root_.QBesselContiguityRecurrence
+open _root_.QBesselContiguityRecurrence
 
 variable {K : Type*} [Field K]
 
@@ -60,7 +61,7 @@ theorem binding_qbessel_closed_form (aD : ℕ → K) (q a : K)
     [B : BindingFollowsQBessel aD q a]
     (hD : ∀ k, (1 - q ^ (k + 1)) * (1 - a * q ^ k) ≠ 0) (n : ℕ) :
     aD n = aD 0 * ∏ j ∈ Finset.range n, qbesselRatio q a j :=
-  qbessel_coeff_closed_form q a aD hD B.contiguity n
+  qbessel_coeff_closed_form q a aD (fun k => (hD k).isUnit) B.contiguity n
 
 /-- **Layer 2 — second-order q-difference equation `(☆)` (conditional).** The same binding
 coefficients satisfy the function-level q-Bessel q-difference equation's coefficient form,

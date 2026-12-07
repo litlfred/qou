@@ -82,8 +82,9 @@ open QOU.HeckeAlgebra QOU.HeckeAlgebra.Hoefsmit QOU.HeckeAlgebra.Wedderburn
     `λ` at parameter `q`.  Axiomatised; concrete Wenzl 1988 §3
     formula is deferred to the next round of Lean port. -/
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 §3 (Jones-Markov coefficients y_λ)
-noncomputable def JonesMarkovCoefficient {n : ℕ} (lam : Nat.Partition n) (q : ℝ) : ℝ :=
-    QOU.HeckeAlgebra.JonesMarkovWenzl.wenzlClosedForm lam q
+noncomputable def JonesMarkovCoefficient {K : Type*} [Field K] {n : ℕ}
+    (lam : Nat.Partition n) (t : K) : K :=
+    QOU.HeckeAlgebra.JonesMarkovWenzl.wenzlClosedForm lam t
 
 /-- **Identification** (Wenzl 1988 Lemma 3.2): the abstract Jones-Markov
     coefficient IS the Wenzl closed form.
@@ -98,9 +99,17 @@ noncomputable def JonesMarkovCoefficient {n : ℕ} (lam : Nat.Partition n) (q : 
     `y_λ`. -/
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 Lemma 3.2
 theorem jonesMarkovCoefficient_eq_wenzlClosedForm
-    {n : ℕ} (lam : Nat.Partition n) (q : ℝ) :
-    JonesMarkovCoefficient lam q
-      = QOU.HeckeAlgebra.JonesMarkovWenzl.wenzlClosedForm lam q := rfl
+    {K : Type*} [Field K] {n : ℕ} (lam : Nat.Partition n) (t : K) :
+    JonesMarkovCoefficient lam t
+      = QOU.HeckeAlgebra.JonesMarkovWenzl.wenzlClosedForm lam t := rfl
+
+/-- At a square root `t` of the substrate parameter, the Markov parameter of the
+    half-power variable is the substrate's `markovParameter` (convention D). -/
+theorem markovZ_eq_markovParameter (r : QSubstrate.SubstrateRoot) :
+    QOU.HeckeAlgebra.JonesMarkovWenzl.markovZ r.t = QSubstrate.markovParameter := by
+  have h4 : r.t ^ 4 = QSubstrate.q_0 ^ 2 := by rw [← r.sq_eq]; ring
+  have h6 : r.t ^ 6 = QSubstrate.q_0 ^ 3 := by rw [← r.sq_eq]; ring
+  simp only [QOU.HeckeAlgebra.JonesMarkovWenzl.markovZ, QSubstrate.markovParameter, h4, h6]
 
 /-- The Jones-Markov coefficients `y_λ(q)` are real-valued and
     sum to 1 across partitions: `Σ_{λ ⊢ n} y_λ(q) = 1` (the
@@ -280,9 +289,10 @@ theorem markov_axioms_vacuous_of_weight_zero
     `wenzlBridge` below relates this trace to the block-trace
     sum form. -/
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 §3 (categorical Markov trace on Wedderburn blocks)
-noncomputable def markovTraceOnWedderburn {n : ℕ} (x : WedderburnDecomposition n) : ℝ :=
+noncomputable def markovTraceOnWedderburn {n : ℕ} (r : QSubstrate.SubstrateRoot)
+    (x : WedderburnDecomposition n) : ℝ :=
     ∑ lam ∈ partitions_as_finset n,
-      JonesMarkovCoefficient lam QSubstrate.q_0 * (x lam).trace
+      JonesMarkovCoefficient lam r.t * (x lam).trace
 
 /-- **Wenzl bridge** (categorical identity): the Markov trace
     of an element via its Wedderburn decomposition equals the
@@ -294,7 +304,7 @@ noncomputable def markovTraceOnWedderburn {n : ℕ} (x : WedderburnDecomposition
     the categorical content that the Python compute layer
     implements in `wedderburn_jones_markov.py`.
 
-    **The `q` is `QSubstrate.q_0`, not a `∀`-bound variable.**  It used
+    **The `q` is `QSubstrate.q_0`, not a `∀`-bound variable.** It now enters as the half-power `r.t` of a `SubstrateRoot` (`r.t² = q_0`), so the point is still pinned to the substrate.  It used
     to be universally quantified, which is the same defect the former
     `MarkovTrace_markov_axiom` had (bean `qou-ck1f`) and equally corrosive here:
     `markovTraceOnWedderburn x` does not mention `q`, so a `∀ q` on the
@@ -307,10 +317,11 @@ noncomputable def markovTraceOnWedderburn {n : ℕ} (x : WedderburnDecomposition
     `Wedderburn.lean`), so `q_0` is the only `q` the statement can
     honestly mean.  Bean `qou-ck1f`. -/
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 Lemma 3.2 (Wenzl bridge: tr_M = Σ_λ y_λ·χ^λ)
-@[simp] theorem wenzlBridge {n : ℕ} (x : WedderburnDecomposition n) :
-    markovTraceOnWedderburn x =
+@[simp] theorem wenzlBridge {n : ℕ} (r : QSubstrate.SubstrateRoot)
+    (x : WedderburnDecomposition n) :
+    markovTraceOnWedderburn r x =
       ∑ lam ∈ partitions_as_finset n,
-        JonesMarkovCoefficient lam QSubstrate.q_0 * (x lam).trace := rfl
+        JonesMarkovCoefficient lam r.t * (x lam).trace := rfl
 
 /-- **Trace of an additive sum** distributes.
 
@@ -354,8 +365,8 @@ The second witness, `markovTrace_stab_pos`, consumed the Markov axiom and was
 deleted with it on 2026-11-23. `markovParameter_pos` is kept as a plain fact
 about the convention-C constant. -/
 
-/-- The Markov parameter `z = 1 / (q_0^{1/2} + q_0^{-1/2})` is strictly
-    positive: `q_0 > 1 > 0`, so both `rpow` terms are positive. -/
+/-- The Markov parameter `z = q_0³ / (q_0² + 1)` (convention D) is strictly
+    positive, since `q_0 > 1 > 0`. -/
 theorem markovParameter_pos : 0 < QSubstrate.markovParameter := by
   unfold QSubstrate.markovParameter
   have h0 : (0 : ℝ) < QSubstrate.q_0 :=

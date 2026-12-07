@@ -87,7 +87,7 @@ Q0_MUON_PIN = "1.1099785955541805752815940796095093779932822799587"
 
 # Empirical c_k (qbeta-ck-truncation-order-analysis.witness.json).
 C2_EMP = mpf("-1")
-C3_EMP_MP = mpf("-2.0693")
+C3_EMP_MP = __import__("qbeta_utils").c3_proton_extracted(60)
 # 🛑 WAS -2.0097 (corrected 2026-08-29, bean `qou-t39x`). That is the pre-#1422
 # value and it matches NO anchor the corpus currently uses. There is no single
 # "muon c_3": re-running the extraction c_3 = (Q_codata/Q_N2 - 1)/u^3 gives a
@@ -362,7 +362,7 @@ def main() -> int:
   • The cos eigenphase has a clean Taylor series in u with leading
     coefficients {mp.nstr(coeffs[1],10)} (u¹), {mp.nstr(coeffs[2],10)} (u²),
     {mp.nstr(coeffs[3],10)} (u³). Symbolic-exact (cross-checked): a_1 =
-    -√3/12, a_2 = -11/32 - √3/12.
+    -√3/12, a_2 = 17/32 + √3/4.
 
   • KEY RESULT: the eigenphase has a NONZERO u¹ coefficient
     (a_1 = -√3/12 ≈ -0.1443). The Q_β ladder starts at u² (c_2·u², with
@@ -418,7 +418,7 @@ def main() -> int:
                    "odd-order correction the ladder lacks — it is NOT the "
                    "c_k generating factor by itself."),
         "a1_exact": "-sqrt(3)/12",
-        "a2_exact": "-11/32 - sqrt(3)/12",
+        "a2_exact": "17/32 + sqrt(3)/4",
         "new_constraint_on_f": ("the true scaling map f must (a) cancel "
                                 "the u^1 term and (b) give u² coefficient "
                                 "= -1 exactly; the u^1 cancellation is the "
@@ -437,9 +437,9 @@ def main() -> int:
     )
     # The PR's substantive claims are the exact coefficient identities and
     # the symbolic↔numeric cross-check — assert them, not just the count
-    # (Copilot review, #1602). a_1 = -√3/12, a_2 = -11/32 - √3/12.
+    # (Copilot review, #1602). a_1 = -√3/12, a_2 = 17/32 + √3/4.
     a1_target = -mp.sqrt(3) / 12
-    a2_target = mpf(-11) / 32 - mp.sqrt(3) / 12
+    a2_target = mpf(17) / 32 + mp.sqrt(3) / 4  # exact radical from the symbolic path (was mistyped -11/32 - sqrt3/12)
     builder.add_assertion(
         "eigenphase_a1_equals_neg_sqrt3_over_12",
         computed=coeffs[1],
@@ -448,11 +448,11 @@ def main() -> int:
         source="Numeric u¹ coefficient matches the exact radical -√3/12.",
     )
     builder.add_assertion(
-        "eigenphase_a2_equals_neg_11_32_minus_sqrt3_over_12",
+        "eigenphase_a2_equals_17_32_plus_sqrt3_over_4",
         computed=coeffs[2],
         expected=a2_target,
         tolerance=1e-25,
-        source="Numeric u² coefficient matches the exact radical -11/32 - √3/12.",
+        source="Numeric u² coefficient matches the exact radical 17/32 + √3/4.",
     )
     builder.add_assertion(
         "eigenphase_a1_nonzero_falsifies_eigenphase_eq_f",

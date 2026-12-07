@@ -81,7 +81,7 @@ LaTeX label: `thm:trace-radical-generic-field`
 
 namespace QOU.SchurWeyl.TraceQuotGeneric
 
-open YoungDiagram QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
+open YoungDiagram QOU.Mathlib _root_.PermInversion QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
 open QOU.QBeta.TemperleyLiebTower QOU.QBeta.MarkovTraceQuotient
 
 /-! ## The genericity hypotheses that are implied by `NotRootOfUnity q` -/
@@ -157,7 +157,7 @@ theorem ocneanuWeight_ne_zero_of_two_rows {K : Type*} [Field K] (q : K)
     ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) mu ≠ 0 := by
   have hq21 := hq21_of_notRootOfUnity hq2
   have hgen := hgen_of_notRootOfUnity hq2
-  rw [ocneanuWeight]
+  rw [ocneanuWeight_eq_div]
   refine div_ne_zero (Finset.prod_ne_zero_iff.mpr ?_) (Finset.prod_ne_zero_iff.mpr ?_)
   · intro c hc
     exact numFactor_conventionD_ne_zero q hq0 hq21 hgen c.1 c.2

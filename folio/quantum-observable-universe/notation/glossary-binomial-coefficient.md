@@ -1,0 +1,1 @@
+**:defterm[Binomial coefficient]{#binomial-coefficient}.** The binomial coefficient $\binom{n}{k}$ is the number of $k$-element subsets of an $n$-element set, defined by $\binom{n}{0} = 1$, $\binom{0}{k+1} = 0$ and $\binom{n+1}{k+1} = \binom{n}{k} + \binom{n}{k+1}$.

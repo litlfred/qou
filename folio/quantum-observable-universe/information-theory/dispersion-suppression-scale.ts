@@ -1,6 +1,13 @@
 import { conjecture } from "../../schema/builders";
 
 export default conjecture({
+  authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **EMPIRICAL-IN-STATEMENT; NOT-A-CONJECTURE.** A phenomenological requirement (E_QG at or above the Planck energy, GRB bound) with no defined projection mechanism. The Lean Prop takes the fractional variation as a free function, satisfied by 0. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
+  ],
   label: "conj:dispersion-suppression-scale",
   title:
     "Archimedean suppression of the aether $q$-dispersion below the gamma-ray-burst bounds",

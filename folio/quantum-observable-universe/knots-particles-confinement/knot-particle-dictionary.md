@@ -9,7 +9,7 @@ See [Table 1](#tbl:knot-particle-dictionary-table1-data).
 
 **Table 2: Boson sector** (links, 2 components).
 
-See [Table 2](#tbl:knot-particle-dictionary-table2-data). The $Z$ boson and the tau lepton share the $T(2,6)$ link class; they differ by the module and strand data that carry the gauge numbers, not by the link.
+See [Table 2](#tbl:knot-particle-dictionary-table2-data). The $W$ boson and $\mu^-$ share the $T(2,4)$ link class, and the $Z$ boson and the tau lepton share the $T(2,6)$ link class: in each pair the lepton word is the Markov stabilisation $\beta \mapsto \beta\,\sigma_1^{-1}$ of the boson word. The members of a pair differ by the module and strand data that carry the gauge numbers, not by the link.
 
 **Table 3: Derived knots and mass mechanism.**
 
@@ -17,7 +17,7 @@ See [Table 3](#tbl:knot-particle-dictionary-table3-data).
 
 **Table 4: Quark sector** (on the exceptional divisor).
 
-Each quark is an **unknot** ($0_1$) within the Borromean braid $\mathcal{B}_3$. Up vs down flavour is encoded by crossing orientation ($\sigma$ vs $\sigma^{-1}$), not knot type. The table below shows which lepton's torus knot each quark descends from on the exceptional divisor. This is a descent relationship, not the quark's own knot type:
+Each quark is an **unknot** ($0_1$) within the Borromean braid $\mathcal{B}_3$. Up vs down flavour is the weight of the strand ($T_3 = \pm\tfrac12$), not knot type and not crossing orientation. Quark and antiquark differ by the dual weight ([antiparticle](#def:antiparticle)); reversing crossings is time reversal. The table below shows which lepton's torus link each quark descends from on the exceptional divisor; the generation of a quark is the linking number of that link. This is a descent relationship, not the quark's own knot type:
 
 See [Table 4](#tbl:knot-particle-dictionary-table4-data).
 

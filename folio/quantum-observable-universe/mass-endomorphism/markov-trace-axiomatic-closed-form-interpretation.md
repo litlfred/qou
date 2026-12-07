@@ -18,7 +18,7 @@ $$
 
 The closed form is an identity in $\mathbb{Q}(q)$, so the only approximation in this line is the decimal evaluation of $q_0$. The seminormal route, with Hoefsmit representations and the Markov weights $y_\lambda$ solved from the same three axioms, reproduces this value to fourteen digits; that is the precision floor of the comparison, not a bound on the agreement.
 
-**Comparison with measurement.** This is the only point where the block meets data. Dividing the CODATA ratio $m_p/m_e \approx 1836.15$ by the trace gives
+**Comparison with measurement.** This is the only point where the block meets data. Dividing the CODATA \cite{codata2022} ratio $m_p/m_e \approx 1836.15$ by the trace gives
 
 $$
   \rho_p^{\mathrm{CODATA}}

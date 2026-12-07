@@ -1,0 +1,1 @@
+**:defterm[Clifford algebra]{#clifford-algebra}.** The Clifford algebra of a quadratic form $Q$ on an $R$-module $M$ is the quotient of the tensor algebra of $M$ by the relations $x \otimes x = Q(x)\cdot 1$ for $x \in M$.

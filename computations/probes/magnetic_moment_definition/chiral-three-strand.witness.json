@@ -1,0 +1,161 @@
+{
+ "preregistration": "PREREGISTRATION_E_chiral_three_strand.md",
+ "results": {
+  "q=1": {
+   "chiral": {
+    "commutant_dim": 14,
+    "G": "1.6666666666666666667",
+    "S": "1.0",
+    "idempotence_err": "3.2519279411193335425e-50"
+   },
+   "mirror": {
+    "commutant_dim": 14,
+    "G": "1.6666666666666666667",
+    "S": "1.0",
+    "idempotence_err": "5.4447455101691407099e-50"
+   },
+   "G_bare": "1.6666666666666666667",
+   "S_bare": "1.0",
+   "T_sym_err": "0.0",
+   "p_weight_leak": "0.0"
+  },
+  "q^(1/2)=21/20": {
+   "chiral": {
+    "commutant_dim": 7,
+    "G": "0.7889565064309396218",
+    "S": "1.0",
+    "idempotence_err": "3.4259398216803403415e-50"
+   },
+   "mirror": {
+    "commutant_dim": 7,
+    "G": "1.6834347596464094327",
+    "S": "1.0",
+    "idempotence_err": "1.9466125156321498405e-50"
+   },
+   "G_bare": "1.6834347596464094327",
+   "S_bare": "1.0",
+   "T_sym_err": "3.3409558876152445577e-51",
+   "p_weight_leak": "0.0"
+  },
+  "q0 proton": {
+   "chiral": {
+    "commutant_dim": 7,
+    "G": "0.79054180967780484454",
+    "S": "1.0",
+    "idempotence_err": "4.067613793171560249e-50"
+   },
+   "mirror": {
+    "commutant_dim": 7,
+    "G": "1.6858127145167072668",
+    "S": "1.0",
+    "idempotence_err": "2.1930243256049441229e-50"
+   },
+   "G_bare": "1.6858127145167072668",
+   "S_bare": "1.0",
+   "T_sym_err": "3.3409558876152445577e-51",
+   "p_weight_leak": "0.0"
+  },
+  "primary_axial_chiral_magnetic_mirror": {
+   "G_M": "1.68581271451671",
+   "G_A_chiral": "0.790541809677805",
+   "G_M_over_G_A": "2.13247761709628",
+   "needed": "1.05223084430081",
+   "mu_ratio": "-1.49292187070782",
+   "mu_ratio_pct": "-2.26206532536512",
+   "g_A": "0.595042490758517",
+   "g_A_pct": "-53.3446377012297",
+   "rel_shift_G_pct": "-53.1061900963038"
+  },
+  "secondary_both_chiral": {
+   "G_shared": "0.790541809677805",
+   "mu_ratio": "-2.45812403128848",
+   "mu_ratio_pct": "-68.3764202250532",
+   "g_A": "0.595042490758517",
+   "g_A_pct": "-53.3446377012297"
+  }
+ },
+ "checks": [
+  {
+   "name": "q=1: T' symmetric",
+   "pass": true,
+   "detail": "0.0"
+  },
+  {
+   "name": "q=1: p in weight (+1,+1)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q=1: S' = 1 (chiral)",
+   "pass": true,
+   "detail": "1.0"
+  },
+  {
+   "name": "q=1: mirror leaves G (test D)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q=1: chiral projection idempotent",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q=1: chiral leaves G",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q^(1/2)=21/20: T' symmetric",
+   "pass": true,
+   "detail": "3.34e-51"
+  },
+  {
+   "name": "q^(1/2)=21/20: p in weight (+1,+1)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q^(1/2)=21/20: S' = 1 (chiral)",
+   "pass": true,
+   "detail": "1.0"
+  },
+  {
+   "name": "q^(1/2)=21/20: mirror leaves G (test D)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q^(1/2)=21/20: chiral projection idempotent",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q0 proton: T' symmetric",
+   "pass": true,
+   "detail": "3.34e-51"
+  },
+  {
+   "name": "q0 proton: p in weight (+1,+1)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q0 proton: S' = 1 (chiral)",
+   "pass": true,
+   "detail": "1.0"
+  },
+  {
+   "name": "q0 proton: mirror leaves G (test D)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q0 proton: chiral projection idempotent",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

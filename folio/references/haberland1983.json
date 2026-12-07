@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "haberland1983",
+  "type": "article-journal",
+  "title": "Perioden von Modulformen einer Variabler und Gruppencohomologie, I",
+  "author": [
+    {
+      "family": "Haberland",
+      "given": "Klaus"
+    }
+  ],
+  "container-title": "Mathematische Nachrichten",
+  "volume": "112",
+  "page": "245-282",
+  "issued": {
+    "date-parts": [
+      [
+        1983
+      ]
+    ]
+  },
+  "DOI": "10.1002/mana.19831120113",
+  "URL": "https://doi.org/10.1002/mana.19831120113"
+}

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>q-Tetrahedra</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap">
+<style>
+/* VOICE work: a mathematician's figure sheet
+   IDEA a plate of geometric figures, each tagged with how much of it is corpus
+   PICTURE the fold-chain stepper large on top, four smaller live figures below, one q slider
+   COLOUR validated categorical slots (dataviz reference): orange = + orientation, blue = − orientation, aqua = weight 1 / neutral; light and dark each selected
+   TYPE Hanken Grotesk 300/800
+   LAYOUT q strip, fold chain full width, then a two-column grid; one column on phones */
+:root{color-scheme:light;--bg:#f4f7fa;--panel:#ffffff;--fig:#ffffff;--ink:#14212e;--mute:#556677;--line:#d5dee8;--plus:#f47230;--minus:#257de0;--neu:#00b894;--focus:#14212e;--ok:#0a7a4a;--cond:#9a6400;--ill:#6a4ce2}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--bg:#0a2540;--panel:#0f2f50;--fig:#0b1f33;--ink:#f3f7fb;--mute:#a9c1d8;--line:#2b5278;--plus:#e76624;--minus:#338ced;--neu:#00a888;--focus:#f3f7fb;--ok:#7be0a5;--cond:#ffd166;--ill:#c9a7ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a2540;--panel:#0f2f50;--fig:#0b1f33;--ink:#f3f7fb;--mute:#a9c1d8;--line:#2b5278;--plus:#e76624;--minus:#338ced;--neu:#00a888;--focus:#f3f7fb;--ok:#7be0a5;--cond:#ffd166;--ill:#c9a7ff}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.lede{color:var(--mute);max-width:72ch;margin:0}
+.ctl{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.ctl .band{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:10px}
+.qv{font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{flex:1 1 200px;accent-color:var(--minus);height:32px}
+button{font:inherit;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--mute)}
+button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+a.xl{color:var(--ink);text-decoration:underline;text-underline-offset:2px}a.xl:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.wide{grid-column:1/-1}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.p h2{font-size:20px;line-height:1.2;margin:0;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.t{font-size:13px;border-radius:99px;padding:2px 10px;border:1px solid}
+.t.c{color:var(--ok);border-color:var(--ok)}.t.k{color:var(--cond);border-color:var(--cond)}.t.i{color:var(--ill);border-color:var(--ill)}
+.fig{position:relative;height:300px;border-radius:10px;background:var(--fig);border:1px solid var(--line)}
+.fig.tall{height:380px}
+@media (max-width:760px){#f7{height:640px}}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}.pair .note{margin:6px 0 0}.pair[data-v=hyp]>div:last-child,.pair[data-v=reeb]>div:first-child{display:none}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px "Hanken Grotesk",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--fig);stroke-width:4px}
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px}
+.ro div{border-top:1px solid var(--line);padding-top:6px;font-size:14px;color:var(--mute)}
+.ro b{display:block;color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute)}
+.legend span{white-space:nowrap}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.sw.ln{height:4px;border-radius:2px;vertical-align:3px}
+.word{font-size:20px;line-height:1.6;overflow-wrap:anywhere}
+.word span{padding:0 2px;border-radius:4px;color:var(--mute)}
+.word span.done{color:var(--ink)}
+.word span.now{outline:2px solid var(--ink);color:var(--ink);font-weight:800}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+tr.now td{font-weight:800}
+details summary{cursor:pointer;font-size:14px;color:var(--mute)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:260px}
+#tip b{display:block;font-size:16px}
+</style>
+</head>
+<body>
+<div class="band">
+<h1>q-Tetrahedra: fold chain and four companions</h1>
+<p class="lede">One slider moves q; every figure redraws. Tags: <span class="t c">corpus</span> stated in a content block or a sorry-free Lean file, <span class="t k">conditional</span> rests on a reading or a conjecture class, <span class="t i">illustrative</span> is a drawing choice. Hover or focus any tetrahedron, edge or hinge for its values.</p>
+</div>
+
+<div class="ctl"><div class="band">
+<span class="qv">q = <span id="qv">1.110</span></span>
+<input type="range" id="q" min="1" max="2" step="0.001" value="1.10998" aria-label="q">
+<div class="row">
+<button data-q="1">q = 1</button><button data-q="1.10998">q₀ (sample)</button><button data-q="1.5">1.5</button><button data-q="2">2</button>
+<button id="spin" aria-pressed="true">Rotate</button>
+</div>
+</div></div>
+
+<div class="band grid">
+
+<section class="p wide">
+<h2>Fold chain: step through a folding word</h2>
+<div class="tags"><span class="t c">corpus: words, orientations, closures</span><span class="t k">readout dictionary chosen; slot restarts need C-FW1</span><span class="t i">helix geometry</span></div>
+<div class="row" id="words"></div>
+<div class="row"><button id="prev" aria-label="Previous fold">◀ Prev</button><button id="next" aria-label="Next fold">Next ▶</button><button id="allb">Show all</button><span class="note" id="stepn"></span></div>
+<div class="word" id="wordline" aria-live="polite"></div>
+<div class="fig tall" id="f3"></div>
+<div class="legend"><span><i class="sw" style="background:var(--plus)"></i>+ q-tetrahedron (solid fill)</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,var(--minus) 0 3px,transparent 3px 6px);border:1px solid var(--minus)"></i>− q-tetrahedron (hatched)</span><span><i class="sw ln" style="background:var(--neu)"></i>hinge on the strip; label = braid letter</span><span><i class="sw ln" style="background:repeating-linear-gradient(90deg,var(--mute) 0 6px,transparent 6px 10px)"></i>slot restart (conditional, C-FW1)</span></div>
+<div class="ro"><div>closure<b id="r3b"></b></div><div>det · components<b id="r3c"></b></div><div>status<b id="r3d"></b></div></div>
+<details><summary>Table of fold steps</summary><div class="scroll"><table><thead><tr><th>step</th><th>side</th><th>orient</th><th>letter</th><th>status</th></tr></thead><tbody id="steptab"></tbody></table></div></details>
+<p class="note">Rule Q, proved in <code>QTetFoldRibbon.lean</code> (PR 11067): each fold glues the next q-tetrahedron by a rotation, orientation alternates, shared faces form the strip, and the hinge side gives the slot. Readout (side = slot, orientation = sign) is a chosen dictionary. The lepton and β words leave the single strip; where the restarted unit attaches is not in the corpus, so it is drawn as a separate strip with a dashed link. 8₁₈ and 10₁₂₃ are probe values. Words from the folding-word registry.</p>
+</section>
+
+<section class="p wide">
+<h2>One q-tetrahedron, facets subdivided q-barycentrically to depth k</h2>
+<div class="tags"><span class="t c">corpus: edge conductances; Kennelly weight ∝ 1/(opposite side)</span><span class="t i">recursion rule; 3D embedding</span></div>
+<div class="row" id="kdepth"></div>
+<div class="fig tall" id="f6"></div>
+<div class="legend"><span><i class="sw ln" style="background:var(--neu)"></i>edge 1</span><span><i class="sw ln" style="background:var(--plus)"></i>edge q</span><span><i class="sw ln" style="background:var(--minus)"></i>edge q⁻¹</span><span><i class="sw" style="background:linear-gradient(90deg,color-mix(in srgb,var(--neu) 12%,var(--fig)),var(--neu))"></i>share of its facet's area, small → large</span></div>
+<div class="ro"><div>sub-triangles<b id="r6a"></b></div><div>largest word<b id="r6d"></b></div><div>largest share of a facet<b id="r6b"></b></div><div>smallest share of a facet<b id="r6c"></b></div></div>
+<p class="note">The chiral q-tetrahedron of panel 1. On each facet the centre is the Kennelly q-barycentre: each corner weighted by 1/(conductance of the opposite side), so a facet with sides 1, q, q⁻¹ gets weights q⁻¹ : q : 1 over [3]<sub>q</sub>, i.e. 1 : q² : q over 1+q+q². Depth k repeats the split on every child with the parent's weights carried to the matching corners; that recursion, and the straight Euclidean faces, are drawing choices. At q = 1 every centre is the centroid. <b>Folding word in q-powers:</b> each sub-triangle is named by its path, one letter per level from {1, q, q²} (the corner weight it replaces), and its share of the facet is exactly the product, q<sup>n</sup>/(1+q+q²)<sup>k</sup> with n the sum of exponents. Hover a sub-triangle to read its word.</p>
+<p class="note"><a class="xl" id="fsn6" href="facet_split_net.html?centre=qbary&amp;depth=2&amp;q=1.11&amp;view=all">Open this subdivision in the Facet Split Net</a>, the electrical page: the same q-barycentric split with its folded, net and one-facet views, at this q and depth.</p>
+</section>
+
+<section class="p wide">
+<h2>The same subdivision, laid flat: side by side and unfolded net</h2>
+<div class="tags"><span class="t c">corpus: edge conductances; Kennelly weights 1 : q² : q</span><span class="t i">flat layouts; colour and width encoding</span></div>
+<div class="row" id="v7"></div>
+<div class="fig tall" id="f7"></div>
+<div class="legend"><span><i class="sw ln" style="background:var(--neu)"></i>cut to a corner with letter 1</span><span><i class="sw ln" style="background:var(--minus)"></i>letter q</span><span><i class="sw ln" style="background:var(--plus)"></i>letter q²</span><span>width = generation (thick = first cut)</span></div>
+<p class="note">The four facets of the q-tetrahedron above at the same depth k, drawn flat so nothing overlaps: apart, or as an unfolded net (base v0v1v2 in the middle, the three facets through v3 folded out), or both at once. Every view uses the same data. By default there is no face fill (turn on "Shade by share" to add it): each cut runs from a q-centre to a corner, coloured by that corner's letter in the folding word, and drawn thinner at each later generation. Facet borders are drawn in grey. Hover a region to read its word q<sup>n</sup>/(1+q+q²)<sup>k</sup>.</p>
+</section>
+
+<section class="p wide">
+<h2>Curved q-tetrahedra: hyperbolic geodesics and q-Reeb bends</h2>
+<div class="tags"><span class="t" style="color:var(--cond)">conditional: hyperbolic edge length 2 ln q</span><span class="t i">reading: q-Reeb step as a bend; hyperbolic q-centre rule; projection</span></div>
+<div class="row" id="v8"></div>
+<div class="pair" id="pair8"><div><p class="note"><b>Hyperbolic</b>, Poincaré ball</p><div class="fig tall" id="f8"></div><p class="note" id="r8"></p></div><div><p class="note"><b>q-Reeb bent</b></p><div class="fig tall" id="f9"></div></div></div>
+<div class="legend"><span><i class="sw ln" style="background:var(--neu)"></i>cut to letter 1 / edge 1</span><span><i class="sw ln" style="background:var(--minus)"></i>letter q / edge q⁻¹</span><span><i class="sw ln" style="background:var(--plus)"></i>letter q² / edge q</span><span>width = generation; faint = back</span></div>
+<p class="note"><b>Hyperbolic.</b> A regular hyperbolic tetrahedron with every edge of length 2 ln q (the Conditional reading of panel 2), drawn in the Poincaré ball where geodesics are circular arcs. Borders and cuts are true geodesics, and each q-centre is the weighted hyperboloid mean of the corners with weights 1 : q² : q, which is a drawing choice. "Zoom to fit" magnifies the ball without changing the shape. At q₀ ≈ 1.11 the edge length is only about 0.21, so the curvature is barely visible, and the pieces' hyperbolic areas move off q<sup>n</sup>/(1+q+q²)<sup>k</sup> (readout above).<br><b>q-Reeb.</b> Each edge leaves its corner along exactly one q-Reeb step ∇<sub>q</sub>(v, v<sub>ξ</sub>) = v + ħ v<sub>ξ</sub> (v = chord, v<sub>ξ</sub> = chord turned 90°), drawn as the quadratic curve with that end tangent, with ħ = 1 − c⁻¹ for an edge of conductance c. So 1-edges stay straight, q-edges bend by 1 − q⁻¹, and q⁻¹-edges bend the other way by 1 − q (the bar-conjugate pair). Cuts bend by the conductance of the side opposite their corner. Every point is a polynomial in q and t, and everything is straight at q = 1. Reading the step as a bend is my choice, not a corpus result.</p>
+</section>
+
+<section class="p">
+<h2>1. Chiral q-tetrahedron, edges weighted by q</h2>
+<div class="tags"><span class="t c">corpus: conductances, fold values</span><span class="t i">3D embedding</span></div>
+<div class="fig" id="f1"></div>
+<div class="legend"><span><i class="sw ln" style="background:var(--neu)"></i>1 (v1v2, v0v3)</span><span><i class="sw ln" style="background:var(--plus)"></i>q (v1v3, v2v0)</span><span><i class="sw ln" style="background:var(--minus)"></i>q⁻¹ (v1v0, v2v3)</span></div>
+<div class="ro"><div>folded wing<b id="r1a"></b></div><div>normal stiffening S⊥<b id="r1b"></b></div><div>hinge cost ΔE<b id="r1c"></b></div></div>
+<p class="note">Thickness = conductance. <code>prop:high-energy-impact-folding-rebound</code>: wing [2]<sub>q</sub>, S⊥ = 2(1+[2]<sub>q</sub>)/(2+[2]<sub>q</sub>), ΔE = 128(q−q⁻¹)²/[2]<sub>q</sub>⁴.</p>
+</section>
+
+<section class="p">
+<h2>2. Hyperbolic q-tetrahedron with edge 2 ln q</h2>
+<div class="tags"><span class="t k">conditional: ℓ = 2 ln q</span><span class="t c">exact given ℓ: dihedral angle</span></div>
+<div class="fig" id="f2"></div>
+<div class="ro"><div>edge ℓ<b id="r2a"></b></div><div>dihedral θ(q)<b id="r2b"></b></div><div>thinner than flat by<b id="r2c"></b></div></div>
+<p class="note">Klein ball: a regular hyperbolic tetrahedron is straight-sided with radius r, cosh ℓ = (1+r²/3)/(1−r²). cos θ = [2]<sub>q²</sub>/(2[3]<sub>q</sub>). The edge is the real-q Taylor–Woodward reading at spin ½ (not ruled).</p>
+</section>
+
+<section class="p">
+<h2>3. Amphichiral pair on a shared triangle</h2>
+<div class="tags"><span class="t c">corpus: spoke weights, conductances</span><span class="t i">approach motion</span></div>
+<div class="row"><button id="bond" aria-pressed="false">Close axial bond (Pachner 2→3)</button></div>
+<div class="fig" id="f4"></div>
+<div class="legend"><span><i class="sw ln" style="background:var(--plus)"></i>Δ₊ spokes q</span><span><i class="sw ln" style="background:var(--minus)"></i>Δ₋ spokes q⁻¹</span><span><i class="sw ln" style="background:var(--neu)"></i>shared ι-fixed triangle</span></div>
+<div class="ro"><div>C<sub>bip</sub> = 3/[2]<sub>q</sub><b id="r4a"></b></div><div>C<sub>2→3</sub><b id="r4b"></b></div><div>ratio 1+[2]<sub>q</sub>/3<b id="r4c"></b></div></div>
+<p class="note">Item 5 of the same proposition. The halves sliding together is drawing only.</p>
+</section>
+
+<section class="p">
+<h2>4. Facet subdivision at the q-barycentre</h2>
+<div class="tags"><span class="t c">corpus: weights 1 : q² : q over 1+q+q²</span><span class="t k">shape from cotangent reading</span><span class="t i">recursion rule</span></div>
+<div class="row" id="depth"></div>
+<div class="fig" id="f5"></div>
+<div class="legend"><span><i class="sw" style="background:linear-gradient(90deg,color-mix(in srgb,var(--neu) 12%,var(--fig)),var(--neu))"></i>child area fraction, small → large</span></div>
+<div class="ro"><div>child on ab<b id="r5a"></b></div><div>child on bc<b id="r5b"></b></div><div>child on ca<b id="r5c"></b></div></div>
+<p class="note">Sides carry 1 (ab), q (bc), q⁻¹ (ca). Energy is not drawn: whether it follows area is being tested in "Test recursive facet subdivision with energy by area".</p>
+<p class="note"><a class="xl" id="fsn5" href="facet_split_net.html?centre=qbary&amp;depth=2&amp;q=1.11&amp;view=one">Open one facet in the Facet Split Net</a> at this q and depth.</p>
+</section>
+</div>
+
+<footer class="band"><p class="note">q is a free parameter. The q₀ button is a sample point (proton pin) for orientation only; no number here enters a formal statement. Landing-page visualizer only; it is not part of the paper. Colours are the validated dataviz categorical slots, re-checked for this page's surfaces; − tetrahedra are also hatched so orientation never rests on colour alone.</p></footer>
+<div id="tip" hidden></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let C={};const readC=()=>{const cs=getComputedStyle(document.documentElement);['plus','minus','neu','ink','mute','line','fig'].forEach(k=>C[k]=cs.getPropertyValue('--'+k).trim())};
+let q=+$('q').value,t=0,spin=!matchMedia('(prefers-reduced-motion: reduce)').matches,bond=false,depth=2,approach=0;
+const f=(x,d=4)=>x.toFixed(d);const two=x=>x+1/x;
+const rot=(p,a,b)=>{let[x,y,z]=p;let x1=x*Math.cos(a)+z*Math.sin(a),z1=-x*Math.sin(a)+z*Math.cos(a);let y1=y*Math.cos(b)-z1*Math.sin(b),z2=y*Math.sin(b)+z1*Math.cos(b);return[x1,y1,z2]};
+const box=id=>{const e=$(id);return[e,e.clientWidth,e.clientHeight]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tipA=s=>s?` data-tip="${esc(s)}" tabindex="0"`:'';
+const line=(a,b,col,w,op=1,dash='',tip='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}" ${dash?`stroke-dasharray="${dash}"`:''}${tipA(tip)}/>`;
+const hit=(a,b,tip)=>line(a,b,'transparent',22,1,'',tip);
+const poly=(pts,fill,op,stroke='none',sw=1,tip='')=>`<polygon points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"${tipA(tip)}/>`;
+const lab=(p,s,anchor='middle')=>`<text x="${p[0]}" y="${p[1]}" text-anchor="${anchor}">${s}</text>`;
+const T=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v=>v.map(c=>c/Math.sqrt(3)));
+const defs=()=>`<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${C.minus}" fill-opacity=".14"/><line x1="0" y1="0" x2="0" y2="6" stroke="${C.minus}" stroke-width="2.2"/></pattern></defs>`;
+
+// ---------- fold chain ----------
+const R=(n)=>Array.from({length:n},(_,i)=>[i%2,i%2?-1:1]);
+const W={
+ u:{name:'σ₀σ₁⁻¹',steps:R(2),closure:'unknot',dc:'1 · 1',st:'proved (stabilisation)'},
+ f8:{name:'figure-eight',steps:R(4),closure:'figure-eight 4₁',dc:'5 · 1',st:'proved in Lean'},
+ bo:{name:'Borromean',steps:R(6),closure:'Borromean rings',dc:'16 · 3',st:'proved in Lean'},
+ e18:{name:'8₁₈',steps:R(8),closure:'8₁₈',dc:'45 · 1',st:'probe'},
+ e123:{name:'10₁₂₃',steps:R(10),closure:'10₁₂₃',dc:'121 · 1',st:'probe'},
+ lep:{name:'lepton V₀²V₁',steps:[[0,1],[1,-1],[0,1],[1,-1],[1,1],[2,-1]],closure:'Hopf link ⊔ two unknots',dc:'0 (split) · 4',st:'word corpus; chain conditional (C-FW1)'},
+ beta:{name:'β final state',steps:[...R(6),[3,1],[4,-1],[3,1],[4,-1],[4,1],[5,-1]],closure:'Borromean ⊔ Hopf ⊔ 2 unknots',dc:'0 (split) · 7',st:'steps 1–6 proved; 7–12 conditional (C-FW1)'}};
+let wk='bo',step=6;
+$('words').innerHTML=Object.entries(W).map(([k,w])=>`<button data-w="${k}">${w.name}</button>`).join('');
+const sub='₀₁₂₃₄₅₆₇₈₉';const letter=([s,o])=>'σ'+sub[s]+(o<0?'⁻¹':'');
+function segments(steps){const seg=[];let cur=null;steps.forEach(([sd],i)=>{if(!cur||sd!==cur.base+((i-cur.start)%2)){cur={base:sd,start:i,len:0};seg.push(cur)}cur.len++});return seg}
+function d3(){const[e,Wd,H]=box('f3');const w=W[wk],n=w.steps.length,th=Math.acos(-2/3),rr=3*Math.sqrt(3)/10,h=1/Math.sqrt(10);
+ const segs=segments(w.steps);const spanU=segs.reduce((a,s)=>a+(s.len+2)*h+0.5,0)-0.5;
+ const s=Math.min(Wd*0.88/spanU,H*0.62/(2*rr+0.25)),cy=H*0.47;let x0=(Wd-spanU*s)/2;
+ const faces=[],hinges=[],links=[];let prevEnd=null;
+ segs.forEach((sg,si)=>{const m=sg.len;const V=[];for(let i=0;i<m+3;i++)V.push([i*h,rr*Math.cos(i*th),rr*Math.sin(i*th)]);
+  const pts=V.map(v=>{const p=rot([0,v[1],v[2]],0,t*0.5+si*0.6);return[x0+v[0]*s,cy-p[1]*s,p[2]]});
+  if(prevEnd&&sg.start<=step-1)links.push([prevEnd,pts[1]]);
+  for(let k=0;k<m;k++){const gi=sg.start+k;if(gi>=step)break;const [side,o]=w.steps[gi];const cond=si>0;
+   const tip=`step ${gi+1}: side ${side}, ${o>0?'+':'−'} → ${letter(w.steps[gi])}${cond?' (conditional, C-FW1)':''}`;
+   const ix=[k,k+1,k+2,k+3];[[0,1,2],[0,1,3],[0,2,3],[1,2,3]].forEach(fc=>{const pp=fc.map(j=>pts[ix[j]]);faces.push({z:pp.reduce((a,p)=>a+p[2],0)/3,pp,o,now:gi===step-1,tip,cond})});
+   const a=pts[k+1],b=pts[k+2];hinges.push({a,b,lt:letter(w.steps[gi]),now:gi===step-1,k,tip,cond})}
+  prevEnd=pts[m+1];x0+=((m+2)*h+0.5)*s});
+ faces.sort((a,b)=>a.z-b.z);let o=defs();
+ links.forEach(([a,b])=>o+=line(a,b,C.mute,2,0.9,'6 5','slot restart: attachment not in the corpus (C-FW1)'));
+ faces.forEach(F=>{const fill=F.o>0?C.plus:'url(#hatch)';const op=F.o>0?(F.now?0.42:0.2):(F.now?1:0.75);o+=poly(F.pp,fill,op,F.o>0?C.plus:C.minus,F.now?2.5:1.2,F.tip)});
+ hinges.forEach(g=>{o+=line(g.a,g.b,C.neu,g.now?6:3.5,1,g.cond?'7 5':'')+hit(g.a,g.b,g.tip);const m=[(g.a[0]+g.b[0])/2,(g.a[1]+g.b[1])/2];const up=g.k%2;if(g.now||Wd>520||g.k%2==0)o+=lab([m[0],m[1]+(up?-16:26)],g.lt)});
+ if(step===0)o+=lab([Wd/2,H/2],'step 0: no folds yet. Press Next.');
+ e.innerHTML=`<svg role="img" aria-label="fold chain, ${step} of ${n} folds">${o}</svg>`;
+ $('wordline').innerHTML=w.steps.map((st,i)=>`<span class="${i<step-1?'done':i===step-1?'now':''}">${letter(st)}</span>`).join('');
+ $('stepn').textContent=`fold ${step} of ${n}`;$('r3b').textContent=step===n?w.closure:'(closure shown at the last fold)';$('r3c').textContent=step===n?w.dc:'—';$('r3d').textContent=w.st;
+ $('steptab').innerHTML=w.steps.map((st,i)=>`<tr class="${i===step-1?'now':''}"><td>${i+1}</td><td>${st[0]}</td><td>${st[1]>0?'+':'−'}</td><td>${letter(st)}</td><td>${segments(w.steps).findIndex(sg=>i>=sg.start&&i<sg.start+sg.len)>0?'conditional (C-FW1)':(wk==='e18'||wk==='e123'?'probe':'proved')}</td></tr>`).join('');
+ document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===wk));
+ $('prev').disabled=step===0;$('next').disabled=step===n}
+
+// ---------- panel 1 ----------
+function d1(){const[e,Wd,H]=box('f1');const s=Math.min(Wd,H)*0.36,cx=Wd/2,cy=H/2;
+ const P=T.map(v=>rot(v,t*0.6,0.5)).map(p=>[cx+p[0]*s,cy-p[1]*s,p[2]]);
+ const E=[[1,2,1,C.neu,'1'],[0,3,1,C.neu,'1'],[1,3,q,C.plus,'q'],[2,0,q,C.plus,'q'],[1,0,1/q,C.minus,'q⁻¹'],[2,3,1/q,C.minus,'q⁻¹']];
+ E.sort((a,b)=>(P[a[0]][2]+P[a[1]][2])-(P[b[0]][2]+P[b[1]][2]));
+ let o='';E.forEach(([i,j,c,col,nm])=>{const z=(P[i][2]+P[j][2])/2;const tip=`edge v${i}v${j}: conductance ${nm} = ${f(c)}`;o+=`<line x1="${P[i][0]}" y1="${P[i][1]}" x2="${P[j][0]}" y2="${P[j][1]}" stroke="${C.fig}" stroke-width="${2+6*c*c+4}" stroke-linecap="round"/>`+line(P[i],P[j],col,2+6*c*c,0.6+0.4*(z+1)/2)+hit(P[i],P[j],tip)});
+ P.forEach((p,i)=>{o+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${C.ink}"/>`+lab([p[0]+12,p[1]-8],'v'+i,'start')});
+ e.innerHTML=`<svg>${o}</svg>`;const b=two(q);$('r1a').textContent='[2]q = '+f(b);$('r1b').textContent=f(2*(1+b)/(2+b));$('r1c').textContent=f(128*(q-1/q)**2/b**4,6)}
+
+// ---------- panel 2 ----------
+function d2(){const[e,Wd,H]=box('f2');const Rr=Math.min(Wd*0.55,H)*0.42,cx=Wd*0.4,cy=H/2;
+ const l=2*Math.log(q),ch=Math.cosh(l),r=Math.sqrt(Math.max(0,(ch-1)/(ch+1/3)));
+ const P=T.map(v=>rot(v.map(c=>c*r),t*0.6,0.4)).map(p=>[cx+p[0]*Rr,cy-p[1]*Rr]);
+ const ed=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+ let o=`<circle cx="${cx}" cy="${cy}" r="${Rr}" fill="none" stroke="${C.line}" stroke-width="2"/><ellipse cx="${cx}" cy="${cy}" rx="${Rr}" ry="${Rr*0.25}" fill="none" stroke="${C.line}" stroke-dasharray="4 5"/>`;
+ ed.forEach(([i,j])=>o+=line(P[i],P[j],C.neu,2.5));
+ const ix=Wd*0.82,iy=H*0.46,is=Math.min(Wd*0.12,H*0.28);const Q=T.map(v=>rot(v,t*0.6,0.4)).map(p=>[ix+p[0]*is,iy-p[1]*is]);
+ ed.forEach(([i,j])=>o+=line(Q[i],Q[j],C.neu,1.8)+hit(Q[i],Q[j],`edge ℓ = 2 ln q = ${f(l)} (conditional)`));
+ o+=lab([ix,iy+is+26],'shape, magnified')+lab([cx,cy+Rr-8],'Klein ball')+lab([cx,22],'r = '+f(r));
+ e.innerHTML=`<svg>${o}</svg>`;
+ const b2=q*q+1/(q*q),b3=q*q+1+1/(q*q),thd=Math.acos(b2/(2*b3))*180/Math.PI,fl=Math.acos(1/3)*180/Math.PI;
+ $('r2a').textContent=f(l);$('r2b').textContent=f(thd)+'°';$('r2c').textContent=f(fl-thd)+'°'}
+
+// ---------- panel 3 (amphichiral) ----------
+function d4(){const[e,Wd,H]=box('f4');const s=Math.min(Wd,H)*0.28,cx=Wd/2,cy=H/2;const gap=(1-approach)*0.9;
+ const eq=[0,1,2].map(k=>[Math.cos(k*2*Math.PI/3),0,Math.sin(k*2*Math.PI/3)]);
+ const Rt=p=>{const v=rot(p,t*0.5,0.35);return[cx+v[0]*s,cy-v[1]*s]};
+ const Eu=eq.map(p=>Rt([p[0],gap,p[2]])),Ed=eq.map(p=>Rt([p[0],-gap,p[2]])),U=Rt([0,1.05+gap,0]),D=Rt([0,-1.05-gap,0]);
+ let o=defs();if(bond&&approach>0.99)o+=line(U,D,C.ink,3,0.9,'6 5','axial bond: C₂→₃ = (3+[2]q)/[2]q');
+ [[Eu,U,C.plus,q,'q'],[Ed,D,C.minus,1/q,'q⁻¹']].forEach(([E,A,col,c,nm],h)=>{[[0,1],[1,2],[2,0]].forEach(([i,j])=>o+=poly([E[i],E[j],A],h?'url(#hatch)':col,h?0.5:0.12));E.forEach(p=>o+=line(p,A,col,1.5+5*c*c)+hit(p,A,`spoke ${nm} = ${f(c)}`))});
+ [Eu,Ed].forEach(E=>[[0,1],[1,2],[2,0]].forEach(([i,j])=>o+=line(E[i],E[j],C.neu,2.5)));
+ o+=lab([U[0],U[1]-14],'Δ₊')+lab([D[0],D[1]+24],'Δ₋');
+ e.innerHTML=`<svg>${o}</svg>`;const b=two(q);$('r4a').textContent=f(3/b);$('r4b').textContent=bond?f((3+b)/b):'bond open';$('r4c').textContent=f(1+b/3)}
+
+// ---------- panel 4 (subdivision) ----------
+$('depth').innerHTML=[0,1,2,3,4].map(k=>`<button data-d="${k}">depth ${k}</button>`).join('');
+function d5(){const[e,Wd,H]=box('f5');const x=1,y=q,z=1/q,S=x*y+y*z+z*x,rt=Math.sqrt(S);
+ const A=Math.atan2(rt,y),B=Math.atan2(rt,z);const cxn=Math.tan(B)/(Math.tan(A)+Math.tan(B)),cyn=cxn*Math.tan(A);
+ const pa=[0,0],pb=[1,0],pc=[cxn,cyn];const mx=Math.max(1,cxn)-Math.min(0,cxn),my=cyn;
+ const sc=Math.min((Wd-60)/mx,(H-60)/my),ox=(Wd-mx*sc)/2-Math.min(0,cxn)*sc,oy=H-30;
+ const M=p=>[ox+p[0]*sc,oy-p[1]*sc];const wa=1/(1+q+q*q),wb=q*q*wa,wc=q*wa;
+ const area=(a,b,c)=>Math.abs((b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1]))/2,A0=area(pa,pb,pc);
+ const tris=[];const rec=(a,b,c,d,wd)=>{if(d===0){tris.push([a,b,c,wd]);return}const P=[wa*a[0]+wb*b[0]+wc*c[0],wa*a[1]+wb*b[1]+wc*c[1]];rec(a,b,P,d-1,wd.concat(1));rec(b,c,P,d-1,wd.concat(0));rec(c,a,P,d-1,wd.concat(2))};
+ rec(pa,pb,pc,depth,[]);const mxf=Math.max(...tris.map(tr=>area(tr[0],tr[1],tr[2])/A0));
+ let o='';tris.forEach(tr=>{const fr=area(tr[0],tr[1],tr[2])/A0;o+=poly(tr.slice(0,3).map(M),C.neu,0.12+0.78*fr/mxf,C.fig,2,`share ${f(fr,5)}: word ${qword(tr[3])}`)});
+ o+=line(M(pa),M(pb),C.neu,4,1,'','side ab: 1')+line(M(pb),M(pc),C.plus,2+4*q*q,1,'',`side bc: q = ${f(q)}`)+line(M(pc),M(pa),C.minus,2+4/(q*q),1,'',`side ca: q⁻¹ = ${f(1/q)}`);
+ const P=[wa*pa[0]+wb*pb[0]+wc*pc[0],wa*pa[1]+wb*pb[1]+wc*pc[1]],P1=M(P);o+=`<circle cx="${P1[0]}" cy="${P1[1]}" r="5" fill="${C.ink}"/>`;
+ o+=lab([M(pa)[0]-6,M(pa)[1]+20],'a','end')+lab([M(pb)[0]+6,M(pb)[1]+20],'b','start')+lab([M(pc)[0],M(pc)[1]-12],'c');
+ e.innerHTML=`<svg>${o}</svg>`;$('r5a').textContent=f(area(pa,pb,P)/A0);$('r5b').textContent=f(area(pb,pc,P)/A0);$('r5c').textContent=f(area(pc,pa,P)/A0);
+ document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===depth));fsn('fsn5',depth,'one')}
+// link to the Facet Split Net at the current q (its range is 1 to 3) and depth
+function fsn(id,d,view){const a=$(id);if(a)a.href=`facet_split_net.html?centre=qbary&depth=${d}&q=${Math.min(3,Math.max(1,q)).toFixed(2)}&view=${view}`}
+
+
+const sup={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'};const pw=n=>String(n).split('').map(c=>sup[c]).join('');
+const qword=wd=>{if(!wd.length)return 'whole facet';const n=wd.reduce((a,b)=>a+b,0),k=wd.length;return wd.map(e=>e===0?'1':e===1?'q':'q'+pw(e)).join('·')+` = q${pw(n)}/(1+q+q²)${k>1?pw(k):''}`};
+// ---------- one tetrahedron, q-barycentric facet subdivision ----------
+let kdep=2;$('kdepth').innerHTML=[0,1,2,3,4].map(k=>`<button data-k="${k}">k = ${k}</button>`).join('');
+function d6(){const[e,Wd,H]=box('f6');const s=Math.min(Wd,H)*0.42,cx=Wd/2,cy=H/2;
+ const cond={'12':1,'03':1,'13':q,'02':q,'01':1/q,'23':1/q};const cc=(i,j)=>cond[[i,j].sort().join('')];
+ const FACES=[[0,1,2],[0,1,3],[0,2,3],[1,2,3]];
+ const area3=(a,b,c)=>{const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];const x=u[1]*v[2]-u[2]*v[1],y=u[2]*v[0]-u[0]*v[2],z=u[0]*v[1]-u[1]*v[0];return Math.hypot(x,y,z)/2};
+ const tris=[];
+ FACES.forEach(([a,b,c],fi)=>{let wa=1/cc(b,c),wb=1/cc(c,a),wc=1/cc(a,b);const S=wa+wb+wc;wa/=S;wb/=S;wc/=S;const A0=area3(T[a],T[b],T[c]);
+  const ex=w=>Math.round(Math.log(w*q*S)/Math.log(q));const ea=q>1?ex(wa):0,eb=q>1?ex(wb):0,ec=q>1?ex(wc):0;
+  const rec=(A,B,Cc,d,wd)=>{if(d===0){tris.push({pts:[A,B,Cc],fr:area3(A,B,Cc)/A0,fi,wd});return}const P=[0,1,2].map(i=>wa*A[i]+wb*B[i]+wc*Cc[i]);rec(A,B,P,d-1,wd.concat(ec));rec(B,Cc,P,d-1,wd.concat(ea));rec(Cc,A,P,d-1,wd.concat(eb))};
+  rec(T[a],T[b],T[c],kdep,[])});
+ const pr=p=>{const v=rot(p,t*0.5+0.3,0.45);return[cx+v[0]*s,cy-v[1]*s,v[2]]};
+ const mx=Math.max(...tris.map(x=>x.fr)),mn=Math.min(...tris.map(x=>x.fr));
+ const D=tris.map(x=>{const pp=x.pts.map(pr);return{pp,z:pp.reduce((a,p)=>a+p[2],0)/3,fr:x.fr,wd:x.wd}}).sort((a,b)=>a.z-b.z);
+ let o='';D.forEach(x=>o+=poly(x.pp,C.neu,(0.1+0.8*x.fr/mx)*(0.55+0.45*(x.z+1)/2),C.fig,1,`share ${f(x.fr,5)}: word ${qword(x.wd)}`));
+ const P=T.map(pr);[[1,2],[0,3],[1,3],[0,2],[0,1],[2,3]].forEach(([i,j])=>{const c=cc(i,j);const col=c===1?C.neu:c>1?C.plus:C.minus;o+=line(P[i],P[j],col,1.5+3*c*c,0.95)+hit(P[i],P[j],`edge v${i}v${j}: ${c===1?'1':c>1?'q':'q⁻¹'} = ${f(c)}`)});
+ P.forEach((p,i)=>o+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${C.ink}"/>`+lab([p[0]+12,p[1]-8],'v'+i,'start'));
+ e.innerHTML=`<svg>${o}</svg>`;$('r6a').textContent=4*3**kdep;$('r6d').textContent=kdep?qword(Array(kdep).fill(2)):'—';$('r6b').textContent=f(mx,5);$('r6c').textContent=f(mn,5);
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===kdep));fsn('fsn6',kdep,'all')}
+// ---------- facets laid flat (side by side / unfolded net), edge coded ----------
+let v7='both',shade7=false;
+$('v7').innerHTML=[['side','Side by side'],['net','Unfolded net'],['both','Both']].map(([k,t])=>`<button data-v7="${k}">${t}</button>`).join('')+`<button data-s7="1">Shade by share</button>`;
+function d7(){const[e,Wd,H]=box('f7');const r3=Math.sqrt(3);
+ const cond={'12':1,'03':1,'13':q,'02':q,'01':1/q,'23':1/q};const cc=(i,j)=>cond[[i,j].sort().join('')];
+ const LC=x=>x===0?C.neu:x===1?C.minus:C.plus,gw=g=>Math.max(0.7,3.6*Math.pow(0.55,g)),ar=(A,B,Cc)=>Math.abs((B[0]-A[0])*(Cc[1]-A[1])-(Cc[0]-A[0])*(B[1]-A[1]))/2;
+ const facet=(F,pos)=>{const[a,b,c]=F;let o='',u='';let wa=1/cc(b,c),wb=1/cc(c,a),wc=1/cc(a,b);const S=wa+wb+wc;wa/=S;wb/=S;wc/=S;
+  const ex=w=>q>1.0001?Math.round(Math.log(w*q*S)/Math.log(q)):0;const ea=ex(wa),eb=ex(wb),ec=ex(wc);const A0=ar(pos[a],pos[b],pos[c]);
+  const cuts=[],leaves=[];const rec=(A,B,Cc,d,wd,g)=>{if(d===0){leaves.push([A,B,Cc,wd]);return}const P=[0,1].map(i=>wa*A[i]+wb*B[i]+wc*Cc[i]);
+   cuts.push([P,A,ea,g],[P,B,eb,g],[P,Cc,ec,g]);rec(A,B,P,d-1,wd.concat(ec),g+1);rec(B,Cc,P,d-1,wd.concat(ea),g+1);rec(Cc,A,P,d-1,wd.concat(eb),g+1)};
+  rec(pos[a],pos[b],pos[c],kdep,[],0);const mx=Math.max(...leaves.map(l=>ar(l[0],l[1],l[2])));
+  leaves.forEach(l=>{const fr=ar(l[0],l[1],l[2])/A0;o+=poly(l.slice(0,3),C.neu,shade7?0.08+0.6*ar(l[0],l[1],l[2])/mx:0,'none',0,kdep?`share ${f(fr,5)}: word ${qword(l[3])}`:'whole facet')});
+  cuts.sort((x,y)=>y[3]-x[3]).forEach(([P,Q,x,g])=>u+=line(P,Q,LC(x),gw(g),0.95));
+  [[a,b],[b,c],[c,a]].forEach(([i,j])=>u+=line(pos[i],pos[j],C.mute,1.4,0.8)+hit(pos[i],pos[j],`edge v${i}v${j}: ${cc(i,j)===1?'1':cc(i,j)>1?'q':'q⁻¹'}`));
+  return[o,u]};
+ const views=v7==='both'?['side','net']:[v7];const two=views.length>1,horiz=Wd>=700;const vw=two&&horiz?Wd/2:Wd,vh=two&&!horiz?H/2:H;let o='',u='',l='';
+ views.forEach((v,vi)=>{const x0=two&&horiz?vi*vw:0,y0=two&&!horiz?vi*vh:0,T0=two?22:0;
+  if(v==='side'){const FACES=[[0,1,2],[0,1,3],[1,2,3],[0,2,3]];const cols=(vw>(vh-T0)*1.6)?4:2,rows=4/cols,cw=vw/cols,ch=(vh-T0)/rows,sz=Math.min(cw*0.7/2,ch*0.7/r3);
+   FACES.forEach((F,fi)=>{const[a,b,c]=F;const cx=x0+cw*(fi%cols+0.5),cy=y0+T0+ch*(Math.floor(fi/cols)+0.5)+sz*0.1;const pos={};
+    pos[a]=[cx-sz,cy+sz*r3*0.42];pos[b]=[cx+sz,cy+sz*r3*0.42];pos[c]=[cx,cy-sz*r3*0.58];const[p1,p2]=facet(F,pos);o+=p1;u+=p2;
+    l+=lab([pos[a][0]-5,pos[a][1]+17],'v'+a,'end')+lab([pos[b][0]+5,pos[b][1]+17],'v'+b,'start')+lab([pos[c][0],pos[c][1]-7],'v'+c)})}
+  else{const sz=Math.min(vw*0.84/4,(vh-T0-44)/(2*r3));const cx=x0+vw/2,cy=y0+T0+(vh-T0)/2;const B={0:[cx-sz,cy],1:[cx+sz,cy],2:[cx,cy-sz*r3]};
+   const rf=(a,b,c)=>[a[0]+b[0]-c[0],a[1]+b[1]-c[1]];
+   const nets=[[[0,1,2],B],[[0,1,3],{...B,3:rf(B[0],B[1],B[2])}],[[1,2,3],{...B,3:rf(B[1],B[2],B[0])}],[[0,2,3],{...B,3:rf(B[0],B[2],B[1])}]];
+   nets.forEach(([F,pos])=>{const[p1,p2]=facet(F,pos);o+=p1;u+=p2});
+   [0,1,2].forEach(i=>l+=lab([B[i][0]+(i===0?-8:i===1?8:0),B[i][1]+(i===2?-8:4)],'v'+i,i===0?'end':i===1?'start':'middle'));
+   nets.slice(1).forEach(([F,pos])=>l+=lab([pos[3][0],pos[3][1]+(pos[3][1]>cy?17:-7)],'v3'))}
+  if(two)l+=`<text x="${x0+10}" y="${y0+18}" text-anchor="start" fill-opacity=".7">${v==='side'?'side by side':'unfolded net'}</text>`});
+ if(two)u+=horiz?line([vw,12],[vw,H-12],C.line,1,1):line([12,vh],[Wd-12,vh],C.line,1,1);
+ e.innerHTML=`<svg>${o}${u}${l}</svg>`;
+ document.querySelectorAll('[data-v7]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v7===v7));document.querySelector('[data-s7]').setAttribute('aria-pressed',shade7)}
+// ---------- curved q-tetrahedra: hyperbolic (Poincare) and q-Reeb bent ----------
+let v8='both',zoom8=true;
+$('v8').innerHTML=[['both','Both'],['hyp','Hyperbolic'],['reeb','q-Reeb']].map(([k,t])=>`<button data-v8="${k}">${t}</button>`).join('')+'<button data-z8="1">Zoom to fit</button>';
+const cc8=(i,j)=>({'12':1,'03':1,'13':q,'02':q,'01':1/q,'23':1/q})[[i,j].sort().join('')];
+const FACES8=[[0,1,2],[0,1,3],[1,2,3],[0,2,3]],LC8=x=>x===0?C.neu:x===1?C.minus:C.plus,gw8=g=>Math.max(0.7,3.6*Math.pow(0.55,g));
+const yaw8=()=>t*0.5+0.3;
+const facetW=F=>{const[a,b,c]=F;let wa=1/cc8(b,c),wb=1/cc8(c,a),wc=1/cc8(a,b);const S=wa+wb+wc;wa/=S;wb/=S;wc/=S;const ex=w=>q>1.0001?Math.round(Math.log(w*q*S)/Math.log(q)):0;return{wa,wb,wc,ea:ex(wa),eb:ex(wb),ec:ex(wc)}};
+const pl=(pts,col,w,op,tip='')=>`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"${tipA(tip)}/>`;
+const lor=(a,b)=>a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],hn=x=>{const n=Math.sqrt(lor(x,x));return x.map(v=>v/n)};
+const toK=x=>[x[1]/x[0],x[2]/x[0],x[3]/x[0]],fromK=K=>{const d=Math.sqrt(1-K[0]**2-K[1]**2-K[2]**2);return[1/d,K[0]/d,K[1]/d,K[2]/d]};
+const toPo=K=>{const d=1+Math.sqrt(Math.max(0,1-K[0]**2-K[1]**2-K[2]**2));return K.map(v=>v/d)};
+const hang=(A,B,Cc)=>{const tg=(X,Y)=>{const l=lor(X,Y);return Y.map((v,i)=>v-l*X[i])};const u=tg(A,B),v=tg(A,Cc);return Math.acos(Math.max(-1,Math.min(1,-lor(u,v)/Math.sqrt(lor(u,u)*lor(v,v)))))};
+const harea=(A,B,Cc)=>Math.PI-hang(A,B,Cc)-hang(B,Cc,A)-hang(Cc,A,B);
+const backOrder=ya=>FACES8.map(F=>{const n=F.reduce((a,v)=>a.map((x,i)=>x+T[v][i]/3),[0,0,0]);return{F,n,z:rot(n,ya,0.45)[2]}}).sort((a,b)=>a.z-b.z);
+function d8(){const[e,Wd,H]=box('f8');if(!Wd)return;const R=Math.min(Wd,H)*0.46,cx=Wd/2,cy=H/2,ya=yaw8();
+ const c=(q*q+1/(q*q))/2,r=Math.max(1e-6,Math.sqrt((c-1)/(c+1/3)));const V=T.map(v=>fromK(v.map(x=>x*r)));const rp=Math.tanh(Math.atanh(r)/2);const Z=zoom8?Math.min(0.82/rp,40):1;
+ const pr=X=>{const P=rot(toPo(toK(X)),ya,0.45);return[cx+P[0]*R*Z,cy-P[1]*R*Z]};
+ const geo=(X,Y,n=16)=>{const a=toK(X),b=toK(Y);return Array.from({length:n+1},(_,i)=>pr(fromK(a.map((v,j)=>v+(b[j]-v)*i/n))))};
+ let o=`<circle cx="${cx}" cy="${cy}" r="${R*Z}" fill="none" stroke="${C.line}" stroke-width="1"/>`,worst=0;const S3=1+q+q*q;
+ backOrder(ya).forEach(({F,z})=>{const op=z>0?1:0.28;const[a,b,c0]=F;const{wa,wb,wc,ea,eb,ec}=facetW(F);const A0=harea(V[a],V[b],V[c0]);const cuts=[];
+  const rec=(A,B,Cc,d,wd,g)=>{if(d===0){if(A0>1e-12){const n=wd.reduce((x,y)=>x+y,0);worst=Math.max(worst,Math.abs(harea(A,B,Cc)/A0-q**n/S3**wd.length))}return}
+   const P=hn(A.map((v,i)=>wa*v+wb*B[i]+wc*Cc[i]));cuts.push([P,A,ea,g],[P,B,eb,g],[P,Cc,ec,g]);rec(A,B,P,d-1,wd.concat(ec),g+1);rec(B,Cc,P,d-1,wd.concat(ea),g+1);rec(Cc,A,P,d-1,wd.concat(eb),g+1)};
+  rec(V[a],V[b],V[c0],kdep,[],0);cuts.sort((x,y)=>y[3]-x[3]).forEach(([P,Q,x,g])=>o+=pl(geo(P,Q,10),LC8(x),gw8(g),0.95*op));
+  [[a,b],[b,c0],[c0,a]].forEach(([i,j])=>o+=pl(geo(V[i],V[j]),C.ink,1.4,0.7*op,`geodesic edge v${i}v${j}, length 2 ln q = ${f(2*Math.log(q),3)}`))});
+ V.forEach((X,i)=>{const P=pr(X);o+=`<circle cx="${P[0]}" cy="${P[1]}" r="3.5" fill="${C.ink}"/>`+lab([P[0]+10,P[1]-6],'v'+i,'start')});
+ e.innerHTML=`<svg>${o}</svg>`;$('r8').textContent=`edge 2 ln q = ${f(2*Math.log(q),3)}; largest area-share gap from qⁿ/(1+q+q²)ᵏ at k = ${kdep}: ${worst.toExponential(1)}`}
+function d9(){const[e,Wd,H]=box('f9');if(!Wd)return;const s=Math.min(Wd,H)*0.42,cx=Wd/2,cy=H/2,ya=yaw8();const pr=p=>{const v=rot(p,ya,0.45);return[cx+v[0]*s,cy-v[1]*s]};
+ const sub=(a,b)=>a.map((v,i)=>v-b[i]),add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a.reduce((x,v,i)=>x+v*b[i],0),nrm=a=>mul(a,1/Math.hypot(...a)),crs=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+ // control point = midpoint + (hbar/2) * v_xi, with v_xi the chord turned 90 deg (same length): end tangent = v + hbar v_xi
+ const bez=(P,Q,vxi,hb,n=16)=>{const ctl=add(mul(add(P,Q),0.5),mul(vxi,hb/2));return Array.from({length:n+1},(_,i)=>{const u=i/n;return pr(add(add(mul(P,(1-u)**2),mul(ctl,2*u*(1-u))),mul(Q,u*u)))})};
+ const hb=c=>1-1/c;let o='';
+ backOrder(ya).forEach(({F,n,z})=>{const op=z>0?1:0.28;const[a,b,c0]=F;const N=nrm(n);const{wa,wb,wc,ea,eb,ec}=facetW(F);const cuts=[];
+  const rec=(A,B,Cc,d,g)=>{if(d===0)return;const P=[0,1,2].map(i=>wa*A[i]+wb*B[i]+wc*Cc[i]);cuts.push([P,A,ea,g,cc8(b,c0)],[P,B,eb,g,cc8(c0,a)],[P,Cc,ec,g,cc8(a,b)]);rec(A,B,P,d-1,g+1);rec(B,Cc,P,d-1,g+1);rec(Cc,A,P,d-1,g+1)};
+  rec(T[a],T[b],T[c0],kdep,0);cuts.sort((x,y)=>y[3]-x[3]).forEach(([P,Q,x,g,co])=>o+=pl(bez(P,Q,crs(N,sub(Q,P)),hb(co)),LC8(x),gw8(g),0.95*op))});
+ [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]].forEach(([i,j])=>{const P=T[i],Q=T[j],d=sub(Q,P),L=Math.hypot(...d),m=mul(add(P,Q),0.5);const out=mul(nrm(sub(m,mul(d,dot(m,d)/(L*L)))),L);const c=cc8(i,j);
+  const z=rot(m,ya,0.45)[2];o+=pl(bez(P,Q,out,hb(c)),c===1?C.neu:c>1?C.plus:C.minus,Math.min(6,1.5+2*c*c),z>-0.2?0.95:0.4,`edge v${i}v${j}: conductance ${c===1?'1':c>1?'q':'q⁻¹'}, ħ = 1 − c⁻¹ = ${f(hb(c),3)}`)});
+ T.forEach((p,i)=>{const P=pr(p);o+=`<circle cx="${P[0]}" cy="${P[1]}" r="3.5" fill="${C.ink}"/>`+lab([P[0]+10,P[1]-6],'v'+i,'start')});
+ e.innerHTML=`<svg>${o}</svg>`;document.querySelectorAll('[data-v8]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v8===v8));document.querySelector('[data-z8]').setAttribute('aria-pressed',zoom8)}
+// ---------- wiring ----------
+const all=()=>{readC();$('qv').textContent=q.toFixed(3);d3();d6();d1();d2();d4();d5();d7();d8();d9()};
+$('q').addEventListener('input',e=>{q=+e.target.value;all()});
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{q=+b.dataset.q;$('q').value=q;all()});
+document.addEventListener('click',e=>{const w=e.target.closest('[data-w]'),d=e.target.closest('[data-d]');if(w){wk=w.dataset.w;step=W[wk].steps.length;d3()}if(d){depth=+d.dataset.d;d5()}const kk=e.target.closest('[data-k]');if(kk){kdep=+kk.dataset.k;d6();d7();d8();d9()}const w8=e.target.closest('[data-v8]');if(w8){v8=w8.dataset.v8;$('pair8').dataset.v=v8;d8();d9()}if(e.target.closest('[data-z8]')){zoom8=!zoom8;d8();d9()}const v=e.target.closest('[data-v7]');if(v){v7=v.dataset.v7;d7()}if(e.target.closest('[data-s7]')){shade7=!shade7;d7()}});
+$('prev').onclick=()=>{step=Math.max(0,step-1);d3()};$('next').onclick=()=>{step=Math.min(W[wk].steps.length,step+1);d3()};$('allb').onclick=()=>{step=W[wk].steps.length;d3()};
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+$('spin').onclick=()=>{spin=!spin;$('spin').setAttribute('aria-pressed',spin)};
+$('bond').onclick=()=>{bond=!bond;$('bond').setAttribute('aria-pressed',bond);d4()};$('spin').setAttribute('aria-pressed',spin);
+const tip=$('tip');const show=(el,x,y)=>{const s=el.getAttribute('data-tip');const i=s.indexOf(':');tip.innerHTML='';const b=document.createElement('b');b.textContent=i>0?s.slice(i+1).trim():s;tip.appendChild(b);if(i>0)tip.appendChild(document.createTextNode(s.slice(0,i)));tip.hidden=false;tip.style.left=Math.min(x+14,innerWidth-270)+'px';tip.style.top=(y+14)+'px'};
+document.addEventListener('pointermove',e=>{const el=e.target.closest('[data-tip]');if(el)show(el,e.clientX,e.clientY);else tip.hidden=true});
+document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el){const r=el.getBoundingClientRect();show(el,r.left,r.top)}});
+document.addEventListener('focusout',()=>tip.hidden=true);
+new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);
+const ro=new ResizeObserver(all);['f1','f2','f3','f4','f5','f6','f7','f8','f9'].forEach(i=>ro.observe($(i)));
+let last=0,hovering=false;$('f3').addEventListener('pointerenter',()=>hovering=true);$('f3').addEventListener('pointerleave',()=>hovering=false);
+const loop=ts=>{if(spin&&ts-last>50){t+=0.03;approach=Math.min(1,approach+0.01);if(!hovering)d3();d6();d8();d9();d1();d2();d4();last=ts}else if(!spin&&approach<1){approach=1;d4()}requestAnimationFrame(loop)};
+requestAnimationFrame(loop);all();
+}
+</script>
+
+</body>
+</html>

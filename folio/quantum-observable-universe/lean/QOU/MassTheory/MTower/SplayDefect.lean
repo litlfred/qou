@@ -15,7 +15,8 @@ into `[CommRing R]`:
 * `splay_defect_div` (`[CommGroupWithZero G]`): when `L (x / y) = L x - L y`,
   `h * L (E (a * b)) - h * L (E a) - h * L (E b) = h * L (E (a * b) / (E a * E b))`.
 
-The `Real.log` instantiation lives in `QOU/Transcendental/MassTheory/MTower/SplayDefectReal.lean`.
+The cut forms of the `log` instantiation (`log (ab) = log a + log b`, the splay defect) are
+`logCut_mulPos` and `logCut_mulPos3` in `QOU/Core/LogCutMulPos.lean`.
 No `sorry`, no axiom.
 -/
 

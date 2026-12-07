@@ -150,7 +150,7 @@ pub enum CriticalPairKind<G> {
         /// Ambient overlap word $w = a b c$.
         ambient_word: Word<G>,
     },
-    /// Inclusion composition on $w = \text{lhs}_1 = a\,\text{lhs}_2\,c$.
+    /// Inclusion composition on $w = \text{lhs}_1 = a\\,\text{lhs}_2\\,c$.
     Inclusion {
         /// Index of outer rule $r_1$.
         outer_rule: usize,

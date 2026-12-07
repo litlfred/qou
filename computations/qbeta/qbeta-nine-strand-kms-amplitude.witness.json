@@ -23,20 +23,68 @@
     "conditional_on": [
       "C9-F",
       "C9-H",
+      "C9-Lambda-e"
+    ],
+    "scale": "ruled electron unit m_e / (-ln tau_e) (owner card 2026-12-03, option B)",
+    "tau_e": "0.69116647835844452614771953097904620661424111867810",
+    "Lambda_over_me": "2.7072790256051522116860211178723910315905212465714",
+    "Q_beta_MeV": "0.28869339858058499157907427885191790887749157797854",
+    "Q_beta_rel_err_pct": "-63.0984258383",
+    "Q_beta_pull_sigma": "-1299052.93940",
+    "Delta_m_np_MeV": "0.79969234927058499157907427885191790887749157797854",
+    "Delta_m_np_rel_err_pct": "-38.1680779624",
+    "Q_beta_over_me": "0.56495888727513698288270408513139232504652088560346",
+    "Q_beta_over_me_exp": "1.53098858276248488943839400509",
+    "agreement": "discrepant (pull >> 3 sigma)"
+  },
+  "backup_8G": {
+    "status": "labelled backup reading (not scored); scale selected among corpus scales",
+    "conditional_on": [
+      "C9-F",
+      "C9-H",
       "C9-Lambda"
     ],
     "Q_beta_MeV": "0.78139923625138140735240311161571740198298768613434",
     "Q_beta_rel_err_pct": "-0.119427710533",
-    "Q_beta_pull_sigma": "-2458.74467315",
-    "Delta_m_np_MeV": "1.2923981869413814073524031116157174019829876861343",
-    "Delta_m_np_rel_err_pct": "-0.0722415195933",
-    "Q_beta_over_me": "1.5291601581495635132502802353566950374102884366421",
-    "Q_beta_over_me_exp": "1.53098858276248488943839400509",
-    "agreement": "discrepant (pull >> 3 sigma)"
+    "Q_beta_pull_sigma": "-2458.74467315"
   },
   "arms": {
+    "ruled_electron_unit": {
+      "scale_label": "C9-Lambda-e: m_e / (-ln tau_e), ruled electron unit (scored arm)",
+      "Lambda_MeV": "1.3834167413092784224292895469739726224641229987481",
+      "release_2Lambda_ln_q0_MeV": "0.28869339858058499157907427885191790887749157797854",
+      "with_C9H": {
+        "Q_beta": {
+          "value_MeV": "0.28869339858058499157907427885191790887749157797854",
+          "rel_err_pct": "-63.0984258383",
+          "rel_err_ppm": "-630984.258383",
+          "pull_sigma": "-1299052.93940"
+        },
+        "Delta_m_np": {
+          "value_MeV": "0.79969234927058499157907427885191790887749157797854",
+          "rel_err_pct": "-38.1680779624",
+          "rel_err_ppm": "-381680.779624",
+          "pull_sigma": "-1299053.05455"
+        },
+        "Q_beta_over_me": "0.56495888727513698288270408513139232504652088560346"
+      },
+      "without_C9H_log_law_reading": {
+        "Q_beta": {
+          "value_MeV": "-0.22230555210941500842092572114808209112250842202146",
+          "rel_err_pct": "-128.415699348",
+          "rel_err_ppm": "-1284156.99348",
+          "pull_sigma": "-2643786.90096"
+        },
+        "Delta_m_np": {
+          "value_MeV": "0.28869339858058499157907427885191790887749157797854",
+          "rel_err_pct": "-77.6783312606",
+          "rel_err_ppm": "-776783.312606",
+          "pull_sigma": "-2643787.13531"
+        }
+      }
+    },
     "alpha_bind_8G_me": {
-      "scale_label": "C9-Lambda: m_e * Vol(B3) = 8 G m_e (promoted arm)",
+      "scale_label": "C9-Lambda: m_e * Vol(B3) = 8 G m_e (labelled backup reading)",
       "Lambda_MeV": "3.7444596599416103247617416734754722152449524306820",
       "release_2Lambda_ln_q0_MeV": "0.78139923625138140735240311161571740198298768613434",
       "with_C9H": {
@@ -179,6 +227,12 @@
     "two_ln_q0": "0.20868144063903902463181255994614479410748856165797",
     "C9F_needs_tL_eq_q2_tOmega": "3.92129289246312358115600849678",
     "arms": {
+      "ruled_electron_unit": {
+        "value_MeV": "2.1790236652116122073664984399090727191328402125128",
+        "rel_err_pct": "178.528722088",
+        "rel_err_ppm": "1785287.22088",
+        "pull_sigma": "3675499.95288"
+      },
       "alpha_bind_8G_me": {
         "value_MeV": "5.8979091179140926430927364577895466995526705793949",
         "rel_err_pct": "653.886759391",
@@ -342,6 +396,13 @@
       "class": "NineStrandKMSScale"
     },
     {
+      "id": "S10e",
+      "claim": "one KMS temperature anchored on the electron: m_e = -Lambda ln tau_e (scored arm)",
+      "status": "conjecture (ruled unit, cal1_unique)",
+      "label": "C9-Lambda-e",
+      "class": "NineStrandElectronAnchor"
+    },
+    {
       "id": "S11",
       "claim": "Q_beta / m_e = 2 Vol(B3) ln q under C9-F, C9-H, C9-Lambda",
       "status": "lean-proved (conditional)",
@@ -360,11 +421,11 @@
       "decl": "QOU.Nuclear.NineStrandBetaAmplitude.release_eq_two_log_iff"
     }
   ],
-  "scriptHash": "b034fb38194c",
-  "scriptCommitSha": "3d507a68c7117ed3b23ff8390d6b4595c7069db6",
-  "commitSha": "0a23766f19a3d7c58478c4e7dd8cb181a79aa2a5",
+  "scriptHash": "a84988a9907b",
+  "scriptCommitSha": "1bc1b4b115ce93bfae97bbba6bb75fcb18761647",
+  "commitSha": "932baecd800da6ae9dfe166d7cc93856d0eda820",
   "engine": "mpmath",
-  "computedAt": "2026-12-02T12:42:17.326010+00:00",
+  "computedAt": "2026-12-03T22:41:10.693145+00:00",
   "durationMs": 0,
   "engineVersion": "mpmath 1.3.0",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

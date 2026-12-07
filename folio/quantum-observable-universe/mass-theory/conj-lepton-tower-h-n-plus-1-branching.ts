@@ -14,6 +14,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict NOT-A-CONJECTURE. A fit of xi_m to CODATA lepton ratios (xi_3 is 0.79% off) on the 4_1 / 10_43 words, which the lepton-word ruling (e = Hopf, mu = T(2,4), tau = Whitehead) supersedes. Kept for the record; not to be reworked on its old basis.",
+    },
+    {
       kind: "status",
       date: "2026-05-25",
       body:

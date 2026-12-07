@@ -37,7 +37,7 @@ and at `κ = 0` the transport is trivial, so `σ_j ↦ ρ(s_j)` (`kzBraidRep_zer
 
 open Set
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 open QOU.MathlibExt.Braid
 
@@ -292,4 +292,4 @@ theorem kzBraidRep_zero_σ (j : Fin m) :
     hU.1 ⟨zero_le_one, le_rfl⟩
   rw [h1, mul_one]
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

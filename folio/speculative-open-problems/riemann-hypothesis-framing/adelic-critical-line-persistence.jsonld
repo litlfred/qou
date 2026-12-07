@@ -16,8 +16,8 @@
   "uses": [
     "papers/speculative-open-problems/blocks/conj-classical-riemann-hypothesis",
     "papers/quantum-observable-universe/blocks/def-classical-riemann-zeta",
-    "papers/quantum-observable-universe/blocks/thm-hasse-weil-bound",
-    "papers/quantum-observable-universe/blocks/cor-spectral-half-line"
+    "papers/speculative-open-problems/blocks/thm-hasse-weil-bound",
+    "papers/speculative-open-problems/blocks/cor-spectral-half-line"
   ],
   "cites": [
     "references/weil1948"

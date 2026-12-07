@@ -31,12 +31,12 @@ import Mathlib.Tactic.Positivity
 
 Uniform `O(1 / √a)` sum-integral comparison bound for discrete Gaussians.
 -/
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Real MeasureTheory
 
 /-- `x ↦ e^{−a x²}` is antitone on `[0, M]`. -/
-theorem antitoneOn_exp_neg_mul_sq {a M : ℝ} (ha : 0 < a) :
+theorem antitoneOn_exp_neg_mul_sq_Icc {a M : ℝ} (ha : 0 < a) :
     AntitoneOn (fun x : ℝ => Real.exp (-a * x ^ 2)) (Set.Icc 0 M) := by
   intro x hx y hy hxy
   rw [Set.mem_Icc] at hx hy
@@ -72,7 +72,7 @@ theorem sum_exp_neg_mul_sq_le {a : ℝ} (ha : 0 < a) (m : ℕ) :
       rw [h0]
       have hsum : ∑ i ∈ Finset.range n, Real.exp (-a * ((i + 1 : ℕ) : ℝ) ^ 2)
           ≤ ∫ x in (0:ℝ)..(n : ℝ), Real.exp (-a * x ^ 2) := by
-        have h := (antitoneOn_exp_neg_mul_sq (a := a) (M := (0 : ℝ) + (n : ℝ))
+        have h := (antitoneOn_exp_neg_mul_sq_Icc (a := a) (M := (0 : ℝ) + (n : ℝ))
           ha).sum_le_integral
         simpa using h
       have hint := integral_exp_neg_mul_sq_le (a := a) (M := (n : ℝ)) ha
@@ -104,4 +104,4 @@ theorem sum_exp_neg_mul_mul_pred_le {a : ℝ} (ha : 0 < a) (m : ℕ) :
       have hbound := sum_exp_neg_mul_sq_le (a := a) ha n
       linarith
 
-end QOU.MathlibExt
+end MathlibExt

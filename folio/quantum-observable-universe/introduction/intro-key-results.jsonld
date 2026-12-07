@@ -13,11 +13,15 @@
   "label": "prose:intro-key-results",
   "kind": "prose",
   "uses": [
-    "papers/quantum-observable-universe/blocks/sec-authors-note-accuracy-dashboard",
+    "papers/quantum-observable-universe/blocks/prose-accuracy-dashboard",
     "papers/quantum-observable-universe/blocks/prop-koide-fibre-generation-weight",
     "papers/quantum-observable-universe/blocks/sec-introduction-named-choices",
     "papers/quantum-observable-universe/blocks/prop-spectral-loop-current-scale-bridge",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "tags": [
+    "introduction",
+    "plain-voice"
   ],
   "text": "intro-key-results.md",
   "meta": {

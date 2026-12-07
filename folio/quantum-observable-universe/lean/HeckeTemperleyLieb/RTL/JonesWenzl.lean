@@ -30,7 +30,7 @@ namespace RTL
 
 namespace JW
 
-variable {𝕜 A : Type*} [Field 𝕜] [Ring A] [Algebra 𝕜 A]
+variable {𝕜 A : Type*} [CommRing 𝕜] [Ring A] [Algebra 𝕜 A]
 
 /-- The Temperley–Lieb relations on generators e 1, …, e M (finitely many strands: M = n − 1).
 Indices outside 1..M are never used. -/
@@ -46,11 +46,12 @@ def Δ (δ : 𝕜) : ℕ → 𝕜
   | 1 => δ
   | k + 2 => δ * Δ δ (k + 1) - Δ δ k
 
-/-- Wenzl's recursion. -/
-def p (δ : 𝕜) (e : ℕ → A) : ℕ → A
+/-- Wenzl's recursion, with `Δₖ₊₁⁻¹` the ring inverse (`Ring.inverse`; the recursion is meant
+where the Chebyshev numbers are units). -/
+noncomputable def p (δ : 𝕜) (e : ℕ → A) : ℕ → A
   | 0 => 1
   | 1 => 1
-  | k + 2 => p δ e (k + 1) - (Δ δ k / Δ δ (k + 1)) • (p δ e (k + 1) * e (k + 1) * p δ e (k + 1))
+  | k + 2 => p δ e (k + 1) - (Δ δ k * Ring.inverse (Δ δ (k + 1))) • (p δ e (k + 1) * e (k + 1) * p δ e (k + 1))
 
 variable {δ : 𝕜} {e : ℕ → A} {M : ℕ}
 
@@ -66,8 +67,8 @@ theorem p_comm (h : TLRelUpTo δ e M) :
       refine ⟨ih.2, fun j hj hjM => ?_⟩
       have h1 : p δ e (k + 1) * e j = e j * p δ e (k + 1) := ih.2 j (by omega) hjM
       have h2 : e (k + 1) * e j = e j * e (k + 1) := h.far _ _ (by omega) (by omega) hjM
-      show (p δ e (k + 1) - (Δ δ k / Δ δ (k + 1)) • (p δ e (k + 1) * e (k + 1) * p δ e (k + 1)))
-          * e j = e j * (p δ e (k + 1) - (Δ δ k / Δ δ (k + 1)) •
+      show (p δ e (k + 1) - (Δ δ k * Ring.inverse (Δ δ (k + 1))) • (p δ e (k + 1) * e (k + 1) * p δ e (k + 1)))
+          * e j = e j * (p δ e (k + 1) - (Δ δ k * Ring.inverse (Δ δ (k + 1))) •
             (p δ e (k + 1) * e (k + 1) * p δ e (k + 1)))
       rw [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm]
       congr 2
@@ -87,7 +88,7 @@ structure JWCore (δ : 𝕜) (e : ℕ → A) (k : ℕ) : Prop where
 
 /-- The sandwich identity at index k + 1 (it involves e_{k+1}). -/
 def JWSand (δ : 𝕜) (e : ℕ → A) (k : ℕ) : Prop :=
-  e (k + 1) * p δ e (k + 1) * e (k + 1) = (Δ δ (k + 1) / Δ δ k) • (p δ e k * e (k + 1))
+  e (k + 1) * p δ e (k + 1) * e (k + 1) = (Δ δ (k + 1) * Ring.inverse (Δ δ k)) • (p δ e k * e (k + 1))
 
 theorem jw_core_zero : JWCore δ e 0 where
   idem := by simp [p]
@@ -99,28 +100,31 @@ theorem jw_sand_zero (h : TLRelUpTo δ e M) (hM : 1 ≤ M) : JWSand δ e 0 := by
   simp [JWSand, p, Δ, h.sq 1 le_rfl hM]
 
 /-- Core step: core and sandwich at k ⇒ core at k + 1 (uses e up to k + 1). -/
-theorem jw_succ_core (h : TLRelUpTo δ e M) (k : ℕ) (hk : k + 1 ≤ M) (h0 : Δ δ k ≠ 0)
-    (h1 : Δ δ (k + 1) ≠ 0) (ih : JWCore δ e k) (sd : JWSand δ e k) : JWCore δ e (k + 1) := by
-  have hrec : p δ e (k + 2) = p δ e (k + 1) - (Δ δ k / Δ δ (k + 1)) •
+theorem jw_succ_core (h : TLRelUpTo δ e M) (k : ℕ) (hk : k + 1 ≤ M) (h0 : IsUnit (Δ δ k))
+    (h1 : IsUnit (Δ δ (k + 1))) (ih : JWCore δ e k) (sd : JWSand δ e k) : JWCore δ e (k + 1) := by
+  have hrec : p δ e (k + 2) = p δ e (k + 1) - (Δ δ k * Ring.inverse (Δ δ (k + 1))) •
       (p δ e (k + 1) * e (k + 1) * p δ e (k + 1)) := rfl
   have cQ : p δ e k * e (k + 1) = e (k + 1) * p δ e k := p_comm h k (k + 1) le_rfl hk
-  have hcd : (Δ δ k / Δ δ (k + 1)) * (Δ δ (k + 1) / Δ δ k) = 1 := by field_simp
+  have hcd : (Δ δ k * Ring.inverse (Δ δ (k + 1))) * (Δ δ (k + 1) * Ring.inverse (Δ δ k)) = 1 := by
+    have e0 := Ring.mul_inverse_cancel _ h0
+    have e1 := Ring.mul_inverse_cancel _ h1
+    linear_combination (Δ δ k * Ring.inverse (Δ δ k)) * e1 + e0
   have sandL : e (k + 1) * (p δ e (k + 1) * e (k + 1) * p δ e (k + 1)) =
-      (Δ δ (k + 1) / Δ δ k) • (e (k + 1) * p δ e (k + 1)) := by
+      (Δ δ (k + 1) * Ring.inverse (Δ δ k)) • (e (k + 1) * p δ e (k + 1)) := by
     calc e (k + 1) * (p δ e (k + 1) * e (k + 1) * p δ e (k + 1))
         = (e (k + 1) * p δ e (k + 1) * e (k + 1)) * p δ e (k + 1) := by simp only [mul_assoc]
-      _ = (Δ δ (k + 1) / Δ δ k) • (p δ e k * e (k + 1) * p δ e (k + 1)) := by
+      _ = (Δ δ (k + 1) * Ring.inverse (Δ δ k)) • (p δ e k * e (k + 1) * p δ e (k + 1)) := by
           rw [show e (k + 1) * p δ e (k + 1) * e (k + 1) = _ from sd, smul_mul_assoc]
-      _ = (Δ δ (k + 1) / Δ δ k) • (e (k + 1) * (p δ e k * p δ e (k + 1))) := by
+      _ = (Δ δ (k + 1) * Ring.inverse (Δ δ k)) • (e (k + 1) * (p δ e k * p δ e (k + 1))) := by
           rw [cQ, mul_assoc]
-      _ = (Δ δ (k + 1) / Δ δ k) • (e (k + 1) * p δ e (k + 1)) := by rw [ih.absL]
+      _ = (Δ δ (k + 1) * Ring.inverse (Δ δ k)) • (e (k + 1) * p δ e (k + 1)) := by rw [ih.absL]
   have sandR : p δ e (k + 1) * e (k + 1) * p δ e (k + 1) * e (k + 1) =
-      (Δ δ (k + 1) / Δ δ k) • (p δ e (k + 1) * e (k + 1)) := by
+      (Δ δ (k + 1) * Ring.inverse (Δ δ k)) • (p δ e (k + 1) * e (k + 1)) := by
     calc p δ e (k + 1) * e (k + 1) * p δ e (k + 1) * e (k + 1)
         = p δ e (k + 1) * (e (k + 1) * p δ e (k + 1) * e (k + 1)) := by simp only [mul_assoc]
-      _ = (Δ δ (k + 1) / Δ δ k) • (p δ e (k + 1) * p δ e k * e (k + 1)) := by
+      _ = (Δ δ (k + 1) * Ring.inverse (Δ δ k)) • (p δ e (k + 1) * p δ e k * e (k + 1)) := by
           rw [show e (k + 1) * p δ e (k + 1) * e (k + 1) = _ from sd, mul_smul_comm, mul_assoc]
-      _ = (Δ δ (k + 1) / Δ δ k) • (p δ e (k + 1) * e (k + 1)) := by rw [ih.absR]
+      _ = (Δ δ (k + 1) * Ring.inverse (Δ δ k)) • (p δ e (k + 1) * e (k + 1)) := by rw [ih.absR]
   have killL : e (k + 1) * p δ e (k + 2) = 0 := by
     rw [hrec, mul_sub, mul_smul_comm, sandL, smul_smul, hcd, one_smul, sub_self]
   have killR : p δ e (k + 2) * e (k + 1) = 0 := by
@@ -131,7 +135,7 @@ theorem jw_succ_core (h : TLRelUpTo δ e M) (k : ℕ) (hk : k + 1 ≤ M) (h0 : �
     rw [hrec, mul_sub, mul_smul_comm, ih.idem, ← mul_assoc, ← mul_assoc, ih.idem]
   refine ⟨?_, ?_, absL', absR'⟩
   · calc p δ e (k + 2) * p δ e (k + 2)
-        = p δ e (k + 2) * p δ e (k + 1) - (Δ δ k / Δ δ (k + 1)) •
+        = p δ e (k + 2) * p δ e (k + 1) - (Δ δ k * Ring.inverse (Δ δ (k + 1))) •
             (p δ e (k + 2) * p δ e (k + 1) * e (k + 1) * p δ e (k + 1)) := by
           rw [congrArg (p δ e (k + 2) * ·) hrec, mul_sub, mul_smul_comm]; simp only [mul_assoc]
       _ = p δ e (k + 2) := by
@@ -147,9 +151,9 @@ theorem jw_succ_core (h : TLRelUpTo δ e M) (k : ℕ) (hk : k + 1 ≤ M) (h0 : �
       exact ⟨killL, killR⟩
 
 /-- Sandwich step: core at k ⇒ sandwich at k + 1 (uses e_{k+2}). -/
-theorem jw_succ_sand (h : TLRelUpTo δ e M) (k : ℕ) (hk : k + 2 ≤ M) (h1 : Δ δ (k + 1) ≠ 0)
+theorem jw_succ_sand (h : TLRelUpTo δ e M) (k : ℕ) (hk : k + 2 ≤ M) (h1 : IsUnit (Δ δ (k + 1)))
     (ih : JWCore δ e k) : JWSand δ e (k + 1) := by
-  have hrec : p δ e (k + 2) = p δ e (k + 1) - (Δ δ k / Δ δ (k + 1)) •
+  have hrec : p δ e (k + 2) = p δ e (k + 1) - (Δ δ k * Ring.inverse (Δ δ (k + 1))) •
       (p δ e (k + 1) * e (k + 1) * p δ e (k + 1)) := rfl
   have cP : p δ e (k + 1) * e (k + 2) = e (k + 2) * p δ e (k + 1) :=
     p_comm h (k + 1) (k + 2) le_rfl hk
@@ -168,16 +172,18 @@ theorem jw_succ_sand (h : TLRelUpTo δ e M) (k : ℕ) (hk : k + 2 ≤ M) (h1 : �
       _ = p δ e (k + 1) * (p δ e (k + 1) * e (k + 2)) := by rw [hd, mul_assoc, cP]
       _ = p δ e (k + 1) * e (k + 2) := by rw [← mul_assoc, ih.idem]
   show e (k + 2) * p δ e (k + 2) * e (k + 2) =
-    (Δ δ (k + 2) / Δ δ (k + 1)) • (p δ e (k + 1) * e (k + 2))
+    (Δ δ (k + 2) * Ring.inverse (Δ δ (k + 1))) • (p δ e (k + 1) * e (k + 2))
   rw [hrec, mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, d1, d2, ← sub_smul]
   congr 1
-  show δ - Δ δ k / Δ δ (k + 1) = (δ * Δ δ (k + 1) - Δ δ k) / Δ δ (k + 1)
-  field_simp
+  show δ - Δ δ k * Ring.inverse (Δ δ (k + 1)) =
+    (δ * Δ δ (k + 1) - Δ δ k) * Ring.inverse (Δ δ (k + 1))
+  have e1 := Ring.mul_inverse_cancel _ h1
+  linear_combination -δ * e1
 
-/-- **Jones–Wenzl.** With TL relations on e 1, …, e M and Δⱼ ≠ 0 for j ≤ M:
+/-- **Jones–Wenzl.** With TL relations on e 1, …, e M and Δⱼ a unit for j ≤ M:
 the core facts hold at every index k + 1 ≤ M + 1 (so p_{M+1} = p_n on n = M + 1 strands is a
 JW idempotent), and the sandwich identity at every index k + 1 ≤ M. -/
-theorem jw (h : TLRelUpTo δ e M) (hΔ : ∀ j ≤ M, Δ δ j ≠ 0) :
+theorem jw (h : TLRelUpTo δ e M) (hΔ : ∀ j ≤ M, IsUnit (Δ δ j)) :
     (∀ k ≤ M, JWCore δ e k) ∧ (∀ k, k + 1 ≤ M → JWSand δ e k) := by
   have both : ∀ k ≤ M, JWCore δ e k ∧ (k + 1 ≤ M → JWSand δ e k) := by
     intro k
@@ -190,31 +196,37 @@ theorem jw (h : TLRelUpTo δ e M) (hΔ : ∀ j ≤ M, Δ δ j ≠ 0) :
         jw_succ_sand h k hk2 (hΔ (k + 1) hk) c⟩
   exact ⟨fun k hk => (both k hk).1, fun k hk => (both k (by omega)).2 hk⟩
 
-/-- At δ = −(q + q⁻¹): Δₖ·(q − q⁻¹) = (−1)^k (q^{k+1} − q^{−(k+1)}), i.e. Δₖ = (−1)^k [k+1]_q. -/
-theorem Δ_qint (q : 𝕜) (hq : q ≠ 0) : ∀ k, Δ (-(q + q⁻¹)) k * (q - q⁻¹) =
-    (-1) ^ k * (q ^ (k + 1) - (q ^ (k + 1))⁻¹) := by
-  have key : ∀ k, (Δ (-(q + q⁻¹)) k * (q - q⁻¹) = (-1) ^ k * (q ^ (k + 1) - (q ^ (k + 1))⁻¹)) ∧
-      (Δ (-(q + q⁻¹)) (k + 1) * (q - q⁻¹) =
-        (-1) ^ (k + 1) * (q ^ (k + 2) - (q ^ (k + 2))⁻¹)) := by
+/-- At δ = −(q + q⁻¹), q a unit: Δₖ·(q − q⁻¹) = (−1)^k (q^{k+1} − q^{−(k+1)}),
+i.e. Δₖ = (−1)^k [k+1]_q. -/
+theorem Δ_qint (q : 𝕜ˣ) : ∀ k, Δ (-((q : 𝕜) + ↑q⁻¹)) k * ((q : 𝕜) - ↑q⁻¹) =
+    (-1) ^ k * ((q : 𝕜) ^ (k + 1) - (↑q⁻¹ : 𝕜) ^ (k + 1)) := by
+  have hq : (q : 𝕜) * ↑q⁻¹ = 1 := q.mul_inv
+  have key : ∀ k, (Δ (-((q : 𝕜) + ↑q⁻¹)) k * ((q : 𝕜) - ↑q⁻¹) =
+        (-1) ^ k * ((q : 𝕜) ^ (k + 1) - (↑q⁻¹ : 𝕜) ^ (k + 1))) ∧
+      (Δ (-((q : 𝕜) + ↑q⁻¹)) (k + 1) * ((q : 𝕜) - ↑q⁻¹) =
+        (-1) ^ (k + 1) * ((q : 𝕜) ^ (k + 2) - (↑q⁻¹ : 𝕜) ^ (k + 2))) := by
     intro k
     induction k with
     | zero =>
       refine ⟨by simp [Δ], ?_⟩
-      simp only [Δ]; field_simp; ring
+      simp only [Δ]; ring
     | succ k ih =>
       refine ⟨ih.2, ?_⟩
-      show (-(q + q⁻¹) * Δ (-(q + q⁻¹)) (k + 1) - Δ (-(q + q⁻¹)) k) * (q - q⁻¹) = _
+      show (-((q : 𝕜) + ↑q⁻¹) * Δ (-((q : 𝕜) + ↑q⁻¹)) (k + 1) - Δ (-((q : 𝕜) + ↑q⁻¹)) k) *
+        ((q : 𝕜) - ↑q⁻¹) = _
       have e1 := ih.1
       have e2 := ih.2
       rw [sub_mul, mul_assoc, e2, e1]
-      field_simp
-      ring
+      first
+      | linear_combination ((-1) ^ k * ((q : 𝕜) ^ (k + 1) - (↑q⁻¹ : 𝕜) ^ (k + 1))) * hq
+      | linear_combination (-(-1) ^ k * ((q : 𝕜) ^ (k + 1) - (↑q⁻¹ : 𝕜) ^ (k + 1))) * hq
   exact fun k => (key k).1
 
 /-- For real q > 1 every Δₖ is nonzero, so `jw` holds at every index with no further hypothesis. -/
 theorem Δ_ne_zero_of_one_lt (q : ℝ) (hq : 1 < q) (k : ℕ) : Δ (-(q + q⁻¹)) k ≠ 0 := by
   intro h0
-  have h := Δ_qint q (by positivity) k
+  have h := Δ_qint (Units.mk0 q (by positivity)) k
+  simp only [Units.val_mk0, Units.val_inv_eq_inv_val, inv_pow] at h
   rw [h0, zero_mul] at h
   have hqk : 1 < q ^ (k + 1) := one_lt_pow₀ hq (by omega)
   have : (q ^ (k + 1))⁻¹ < q ^ (k + 1) := by
@@ -228,7 +240,7 @@ the JW facts hold with no further hypothesis. -/
 theorem jw_of_one_lt {A : Type*} [Ring A] [Algebra ℝ A] {e : ℕ → A} {M : ℕ} (q : ℝ) (hq : 1 < q)
     (h : TLRelUpTo (-(q + q⁻¹)) e M) :
     (∀ k ≤ M, JWCore (-(q + q⁻¹)) e k) ∧ (∀ k, k + 1 ≤ M → JWSand (-(q + q⁻¹)) e k) :=
-  jw h (fun j _ => Δ_ne_zero_of_one_lt q hq j)
+  jw h (fun j _ => (Δ_ne_zero_of_one_lt q hq j).isUnit)
 
 end JW
 

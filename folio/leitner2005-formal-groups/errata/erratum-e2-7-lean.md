@@ -1,0 +1,1 @@
+For a skew-symmetric $\star_1$ on a commutative algebra, $\delta\star_1(a,b,c) - \delta\star_1(a,c,b) + \delta\star_1(c,a,b) = 2\bigl(a\star_1(b,c) + \star_1(a,c)b - \star_1(ab,c)\bigr)$, with third line $\star_1(c, ab)$ as corrected. If $2$ is invertible and $\delta\star_1 = 0$, $\star_1$ is a derivation in its first argument (`leibniz_of_skew_cocycle`).

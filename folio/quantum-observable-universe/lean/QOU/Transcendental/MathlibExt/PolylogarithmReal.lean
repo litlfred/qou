@@ -9,9 +9,11 @@ Archimedean `ℝ` companion to `MathlibExt.Polylogarithm`, specializing the gene
 
 -- Ref: [lewin1981] Lewin, *Polylogarithms and Associated Functions* (1981)
 -- Ref: [leitner2026] bean qou-dk7p (Batch S2d)
+
+Archimedean step: T2 `beta3_from_jonquiere_real` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-namespace QOU.Infra.Polylogarithm
+namespace Polylogarithm
 
 /-- Real specialization `Im Li_3(ζ_n) = (n - 1)(n - 2) π³ / (3 n³)`. -/
 noncomputable def imLi3ZetaPredictedReal (n : ℝ) : ℝ :=
@@ -30,4 +32,4 @@ theorem beta3_from_jonquiere_real :
 abbrev TheoremAReal : Type :=
   TheoremA ℝ (Real.pi ^ 3)
 
-end QOU.Infra.Polylogarithm
+end Polylogarithm

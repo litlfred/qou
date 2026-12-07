@@ -46,7 +46,8 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 /-- How many entries of a row lie strictly below `k`. -/
 def countLt (row : List ℕ) (k : ℕ) : ℕ := (row.filter (· < k)).length
@@ -431,4 +432,4 @@ theorem insertWord_uninsertSteps_of_standard {P Q : List (List ℕ)}
   rw [← hshape] at hsca hempty
   exact insertWord_uninsertSteps_of_shape hPs hPc hPn hsca hempty
 
-end QOU.Mathlib.Schensted
+end Schensted

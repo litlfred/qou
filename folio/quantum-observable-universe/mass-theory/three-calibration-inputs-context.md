@@ -2,7 +2,7 @@
 |----|-----------|-------------|--------------|-------------------|
 | **CAL-1** | $m_\mathfrak{e}$ (leptonic mass scale, order $h^0$) | :refterm[electron]{#electron-knot} mass (Penning trap) | the dimensional unit | $W$-plane scale |
 | **CAL-2** | $P_{\mathrm{skew}}^{\beta}$ (:refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel, order $h^2$) | $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$; the modulus is overdetermined, pinned most precisely by $m_\mu/m_\mathfrak{e} = \mathrm{Vol}(4_1)/\hbar_q^2$, $\hbar_q = 1-q_0^{-1}$ | :refterm[aether]{#aether} $q_0$ | $W$-plane modulus |
-| **CAL-3** | $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel, order $h^3$) | charged-pion mass $m_\pi$ (PDG); independent of $(m_\mathfrak{e}, q_0)$ via $\mathrm{Vol}(\mathrm{Hopf})=0$ | :refterm[meson]{#categorical-meson} scale | orthogonal class |
+| **CAL-3** | $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel, order $h^3$) | charged-pion mass $m_\pi$ (PDG \cite{pdg2024}); independent of $(m_\mathfrak{e}, q_0)$ via $\mathrm{Vol}(\mathrm{Hopf})=0$ | :refterm[meson]{#categorical-meson} scale | orthogonal class |
 
 All three are the three real degrees of freedom of the single $H^1 = 2(W \otimes \mathrm{sgn})$
 (rank-2 $W$-plane scale + modulus, plus one orthogonal class: $2+1=3$),
@@ -42,7 +42,7 @@ $H_3(R, q)$ ([three parameters from Wedderburn](#prop:three-parameters-wedderbur
 - $q_0$ is a canonical constant *only* via CAL-2; downstream compute
   must carry $q_0$ symbolically as long as possible and substitute
   the CAL-2 exact algebraic values at the final reporting step.
-- $\mathfrak{E}_0$ has two framework-derived forms and one CODATA
+- $\mathfrak{E}_0$ has two framework-derived forms and one CODATA \cite{codata2022}
   cross-check, all related by the brane-tower correction $1/(1-\hbar_q^2)$:
     - $\mathfrak{E}_0^{(N=0)} = m_e/(q_0(q_0-1)) \approx 4.186$ MeV
       (single Planck-tick, CAL-1 + CAL-2 only),
@@ -62,7 +62,7 @@ $H_3(R, q)$ ([three parameters from Wedderburn](#prop:three-parameters-wedderbur
 The framework forbids:
 
 - *Free parameters* beyond CAL-1, CAL-2, CAL-3.
-- *Coefficient fits* to AME, CODATA, PDG, or any external dataset
+- *Coefficient fits* to AME \cite{ame2020}, CODATA, PDG, or any external dataset
   (e.g. "ad hoc" or "approx" tags on Bethe-Weizsäcker coefficients
   must be derived to symbolic $\mathbb{Q}(q_0)$ form, not retained
   as fits).

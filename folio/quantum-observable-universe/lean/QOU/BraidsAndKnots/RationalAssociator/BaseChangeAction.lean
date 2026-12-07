@@ -42,7 +42,7 @@ section Generic
 variable {R : Type*} [Ring R] [Algebra ℚ R]
 
 /-- `f(G a G⁻¹, b) · G`: the right action at a pair, for an evaluation function `f`. -/
-noncomputable def actEvalF (f : R → R → R) (a b : R) (G : Rˣ) : R :=
+def actEvalF (f : R → R → R) (a b : R) (G : Rˣ) : R :=
   f ((G : R) * a * ↑G⁻¹) b * G
 
 variable (f : R → R → R)
@@ -212,7 +212,7 @@ end Generic
 
 section EvK
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 variable {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S] [IsScalarTower ℚ K S]
 variable {S' : Type*} [Ring S'] [Algebra K S'] [Algebra ℚ S'] [IsScalarTower ℚ K S']
 
@@ -254,7 +254,7 @@ theorem evK_map_lift (a b : S) (p q : FreeAlgebra ℚ (Fin 2))
 
 /-- **The right action of a rational `g` on `Φ ∈ K ⊗ ℚ⟨X, Y⟩`**, Drinfeld's (5.16) with
 the inverse written through (5.12): `Φ(g · A · g(B, A), B) · g`. -/
-noncomputable def compK (Φ : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) (g : FreeAlgebra ℚ (Fin 2)) :
+def compK (Φ : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) (g : FreeAlgebra ℚ (Fin 2)) :
     K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) :=
   Algebra.TensorProduct.map (AlgHom.id K K)
       (FreeAlgebra.lift ℚ ![g * FreeAlgebra.ι ℚ 0 * swapPoly g, FreeAlgebra.ι ℚ 1]) Φ *
@@ -272,7 +272,7 @@ end EvK
 
 section Transfer
 
-variable {K : Type*} [Field K] [Algebra ℚ K] {N : ℕ}
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N : ℕ}
 
 theorem map_lift_ιK (L : U4 N →ₐ[ℚ] U4 N) (u : U4 N) :
     Algebra.TensorProduct.map (AlgHom.id K K) L (ιK K N u) = ιK K N (L u) := by
@@ -321,7 +321,7 @@ end Transfer
 
 section Step1
 
-variable {K : Type*} [Field K] [Algebra ℚ K] {N : ℕ}
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N : ℕ}
 
 /-- `ε(p)` is the value at `(0, 0)`. -/
 theorem eval_zero_zero {R : Type*} [Ring R] [Algebra ℚ R] (p : FreeAlgebra ℚ (Fin 2)) :
@@ -334,7 +334,7 @@ theorem eval_zero_zero {R : Type*} [Ring R] [Algebra ℚ R] (p : FreeAlgebra ℚ
 
 variable (K) in
 /-- A unit of `U4 N` as a unit of `K ⊗ U4 N`. -/
-noncomputable def uK (G : (U4 N)ˣ) : (K ⊗[ℚ] U4 N)ˣ :=
+def uK (G : (U4 N)ˣ) : (K ⊗[ℚ] U4 N)ˣ :=
   Units.map (ιK K N).toRingHom.toMonoidHom G
 
 @[simp] theorem val_uK (G : (U4 N)ˣ) :

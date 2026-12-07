@@ -1,0 +1,16 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bohr-wheeler1939",
+  "type": "article-journal",
+  "title": "The Mechanism of Nuclear Fission",
+  "author": [
+    { "family": "Bohr", "given": "N." },
+    { "family": "Wheeler", "given": "J. A." }
+  ],
+  "container-title": "Physical Review",
+  "volume": "56",
+  "page": "426-450",
+  "DOI": "10.1103/PhysRev.56.426",
+  "issued": { "date-parts": [[1939]] },
+  "note": "Liquid-drop deformation energy (2/5)E_s a^2 - (1/5)E_C a^2 for a quadrupole distortion. Cited by QOU/Nuclear/DeformedShellQuadrupole.lean (bean qou-jn4w, D18). DOI resolves at doi.org (checked 2026-12-05). Light ingest: citation only."
+}

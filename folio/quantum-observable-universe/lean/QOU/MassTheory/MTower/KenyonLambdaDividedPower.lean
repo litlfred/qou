@@ -218,10 +218,10 @@ theorem phi12_char_two {R : Type*} [CommRing R] (h2 : (2 : R) = 0) (q : R) :
     phi12 q = (q ^ 2 + q + 1) ^ 2 := by
   unfold phi12; linear_combination (-(q ^ 3) - 2 * q ^ 2 - q) * h2
 
-/-- At every ordered-field evaluation, `Φ₁₂(q) > 0`. -/
-theorem phi12_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
+/-- At every ordered-ring evaluation, `Φ₁₂(q) > 0` (`4 Φ₁₂ = (2q² − 1)² + 3`). -/
+theorem phi12_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
     0 < phi12 q := by
-  have : phi12 q = (q ^ 2 - 1 / 2) ^ 2 + 3 / 4 := by unfold phi12; ring
-  rw [this]; positivity
+  have : 4 * phi12 q = (2 * q ^ 2 - 1) ^ 2 + 3 := by unfold phi12; ring
+  nlinarith [sq_nonneg (2 * q ^ 2 - 1)]
 
 end QOU.MTower.KenyonLambdaDividedPower

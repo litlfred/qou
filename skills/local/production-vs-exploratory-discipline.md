@@ -13,6 +13,8 @@ description: >
   categorical-menu, and the §Rule-14 escalation path for off-menu
   coefficients.
 allowed-tools: Read Bash Grep Glob Edit Write AskUserQuestion Skill
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Production vs exploratory vs numerology — the bright-line guide

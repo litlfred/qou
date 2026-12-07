@@ -56,8 +56,8 @@ TWO LEGS (mirroring the A≤3 solver):
   Cross-check: leg-B trace must match leg-A exact χ_λ(K) per block
   (rel ≤ 1e-8) — an independent end-to-end validation of both legs.
 
-PIN: canonical-muon (`QOU_Q0_ANCHOR=ideal` set before imports, per the
-correction probe's measured trap).
+PIN: the pin `q_parameter` resolves. Proton by default since the owner ruling
+of 2026-11-28 ("Move produced to proton pin"); QOU_Q0_ANCHOR=muon selects muon.
 
 Scope-(a); audit-only; no fit; nothing wired. The PSD verdict is the A≤3
 "binding stability" certificate evaluated at A=4; the LP duals identify the
@@ -79,8 +79,9 @@ from pathlib import Path
 # the anchor at import time, overriding the manifest -- a bypass that
 # no q0 detector sees, because it matches none of the pin markers
 # (witness filename, q_muon_at, _q0_value_for_anchor, load_q_50dps).
-# The anchor now comes from the manifest, where this stem remains
-# `ideal_muon`, so the resolved value is unchanged.
+# The anchor now comes from the manifest. Since 2026-11-28 this stem is
+# listed `physical_proton`, together with its reader
+# `he4_stage2_ranking_seminormal_xcheck` (moved in #9976).
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parent
@@ -113,12 +114,11 @@ def load_canonical_q() -> str:
     `1.109978595642`, which made QOU_Q0_ANCHOR inert here and put this producer
     in the UNSOUND-ENV-BYPASS group -- unmeasurable, not held for cause.
 
-    THE ANCHOR IS UNCHANGED. This stem stays listed `ideal_muon`, and
-    `q_parameter` derives the muon value from `q_muon_at(70)`, byte-identical to
-    all 70 digits of what the direct read returned. So this is a no-op for every
-    number here; only the mechanism moved, from a hardcode to the manifest.
+    2026-11-28 (owner: "Move produced to proton pin"): the stem is now listed
+    `physical_proton`, so this resolves the proton pin by default;
+    QOU_Q0_ANCHOR=muon still selects muon.
 
-    Re-anchoring the he4 pair to proton is deliberately NOT done here. This
+    The history below explains why the pair must move together. This
     producer writes `he4-binding-k-stage2.witness.json` and
     `he4_stage2_ranking_seminormal_xcheck` reads it back as its authoritative
     value, so the two must move together and be regenerated together, or the
@@ -128,6 +128,12 @@ def load_canonical_q() -> str:
     """
     from q_parameter import Q_50_DIGIT_STR  # noqa: E402 — anchor-aware
     return Q_50_DIGIT_STR
+
+
+def _anchor_of_value(v):
+    sys.path.insert(0, str(COMP))
+    from q0_stamp import anchor_of_value  # noqa: E402
+    return anchor_of_value(v)
 
 
 def classify(triples, h_f64):
@@ -214,7 +220,8 @@ def main() -> int:
     y = {tuple(k): mp.mpf(str(val)) for k, val in y_lambda_at(N, q0).items()}
 
     # ── GP kernel bug reproducer (documented; not used for results) ──
-    repro_word = [(1, 6), (1, 7), (-1, 9), (1, 8), (-1, 7)]
+    import named_braid_words as NBW  # noqa: E402
+    repro_word = NBW.gp_kernel_repro_word()
     gp_r = pn.chi_lambdas_via_gp([[N]], N, repro_word)
     gp_triv = mp.mpf(0)
     for e, cstr in gp_r[0]:
@@ -567,7 +574,9 @@ def main() -> int:
                   "precision class). GP path NOT used for results (kernel "
                   "bug, see gp_kernel_bug).",
         "dps": 50,
-        "q_pin": {"used": "canonical muon (QOU_Q0_ANCHOR=ideal)", "value": q_str},
+        "q_pin": {"used": f"{_anchor_of_value(q_str)} pin, resolved via q_parameter "
+                          "(proton by default; QOU_Q0_ANCHOR=muon selects muon)",
+                  "value": q_str},
         "K_construction": {
             "definition": "T_4He ++ reversed(per-factor inverses of cp)",
             "cp": "canonical nucleon words p(0)p(3)n(6)n(9), offsets {0,3,6,9}",

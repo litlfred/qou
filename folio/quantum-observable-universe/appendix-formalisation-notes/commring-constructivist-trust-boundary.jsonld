@@ -23,7 +23,10 @@
     "references/maclane1971",
     "references/lawvere1973",
     "references/conway1976",
-    "references/grothendieck1966"
+    "references/grothendieck1966",
+    "references/ame2020",
+    "references/pdg2024",
+    "references/codata2022"
   ],
   "tags": [
     "lean-infrastructure",

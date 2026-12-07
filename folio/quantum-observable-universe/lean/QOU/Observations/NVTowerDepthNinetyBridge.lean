@@ -58,7 +58,7 @@ namespace QOU.Observations
 
 open QOU.BringRegularMap (A S)
 open QOU.BringsSurface.BringMapChain (σ α orderOf_AS numCycles_σ numCycles_α bring_chi)
-open QOU.RiemannSurface.CombinatorialMapEuler (numCycles)
+open CombinatorialMapEuler (numCycles)
 open QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge (bringFiniteEuler)
 
 /-! ## §1 Three-Way Structural Coincidence of `90` on Bring's `{5, 4}` Regular Map -/

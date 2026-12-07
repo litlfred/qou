@@ -39,7 +39,7 @@ The three antiquarks ($\bar{\mathfrak{u}}_1$, $\bar{\mathfrak{u}}_2$, $\bar{\mat
 
 ## Typed crossings: the physical proton and neutron
 
-Untyped composition yields $\mathrm{net} \approx 1.506$. The CODATA proton net is $\approx 0.999$. Typed crossings close this gap. Quark flavor determines the crossing eigenvalue in $H_3(q)$.
+Untyped composition yields $\mathrm{net} \approx 1.506$. The CODATA \cite{codata2022} proton net is $\approx 0.999$. Typed crossings close this gap. Quark flavor determines the crossing eigenvalue in $H_3(q)$.
 
 | Crossing type | Hecke eigenvalue |
 |:---|:---|

@@ -51,8 +51,8 @@ Ref: [farkas-kra1992] Farkas–Kra, *Riemann Surfaces*, 2nd ed., §V.1 (Riemann�
 namespace QOU.BringsSurface.A5LeastHyperbolicChi
 
 open MulAction Equiv
-open QOU.RiemannSurface.CombinatorialMapQuotient QOU.RiemannSurface.MapGenusNonneg
-  QOU.RiemannSurface.CombinatorialMapEuler QOU.RiemannSurface.GermStabiliserCyclic
+open CombinatorialMapQuotient MapGenusNonneg
+  CombinatorialMapEuler GermStabiliserCyclic
   QOU.BringsSurface.IrreducibleH1ForcesGenusFour QOU.BringsSurface.RiemannHurwitzCellular
   QOU.BringsSurface.GenusFourFromGermStabilisers QOU.BringsSurface.GenusFourFromEquivariantMap
 

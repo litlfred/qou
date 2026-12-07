@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { scanBlock } from "./qa-content-audit";
+import { isIndexBlock, scanBlock } from "./qa-content-audit";
 
 const cls = (hs: { cls: string }[]) => hs.map((h) => h.cls);
 
@@ -29,6 +29,10 @@ describe("owner 2026-12-01: content-QA criteria", () => {
     expect(cls(scanBlock("The Hecke algebra and the Hecke trace.", { intro: true }))).toEqual(["Q5"]);
     expect(cls(scanBlock("The :refterm[Hecke algebra]{#hecke} and the Hecke trace.", { intro: true }))).toEqual([]);
     expect(cls(scanBlock("The Hecke algebra.", { intro: false }))).toEqual([]);
+  });
+  it("Q5 leaves index blocks alone: a reference list is not an introduction (bean qou-wwb2)", () => {
+    expect(isIndexBlock('introduction({ label: "prose:definition-index", meta: { position: "opening", indexType: "definitions" } })')).toBe(true);
+    expect(isIndexBlock('introduction({ label: "prose:braids-intro", meta: { position: "opening" } })')).toBe(false);
   });
   it("inline and fenced code are not prose", () => {
     expect(cls(scanBlock("`not proved here`\n```\nspeculative\n```", {}))).toEqual([]);

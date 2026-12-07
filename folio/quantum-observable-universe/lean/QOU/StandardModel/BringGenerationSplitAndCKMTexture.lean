@@ -529,7 +529,7 @@ theorem tbmUnitary_orthogonal_and_weights {F : Type*} [Field F]
   · simp [tbmUnitary]
 
 /-- Hecke skein defect $h = q - q^{-1}$ and symmetric quantum integer $[3]_q = q^2 + 1 + q^{-2}$. -/
-def heckeDefect {F : Type*} [Field F] (q : F) : F := QOU.Core.QStep.stepTwo q q⁻¹
+def heckeDefect {F : Type*} [Field F] (q : F) : F := QStep.stepTwo q q⁻¹
 def qTwoSym {F : Type*} [Field F] (q : F) : F := q + q⁻¹
 def qThreeSym {F : Type*} [Field F] (q : F) : F := q ^ 2 + 1 + (q ^ 2)⁻¹
 
@@ -737,11 +737,10 @@ theorem conj_mul (z w : QuadI R) : conj (z * w) = conj z * conj w :=
 
 theorem conj_sum {ι : Type*} (s : Finset ι) (f : ι → QuadI R) :
     conj (∑ x ∈ s, f x) = ∑ x ∈ s, conj (f x) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => exact QuadI.ext (by simp) (by simp)
-  | insert a s ha ih =>
-      rw [Finset.sum_insert ha, Finset.sum_insert ha]
+  | cons a s ha ih =>
+      rw [Finset.sum_cons, Finset.sum_cons]
       exact QuadI.ext (by simp [← ih]) (by simp [← ih]; ring)
 
 end QuadI

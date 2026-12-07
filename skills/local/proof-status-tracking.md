@@ -6,6 +6,8 @@ description: >
   static declaration/sorry/axiom censuses, KG import-DAG & Reservoir library
   readiness, and Python computation witness staleness across folio/.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Proof Status Tracking

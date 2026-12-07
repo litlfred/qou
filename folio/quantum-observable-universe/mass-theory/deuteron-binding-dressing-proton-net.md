@@ -7,7 +7,7 @@ $$
 
 *The deuteron binding functional $\mathfrak{E}_0\,(1-\tfrac{h}{2})\,\Delta\mathrm{tr}$ dresses the energy scale $\mathfrak{E}_0$ by the proton net coefficient $\mathrm{net}(p)$. It is related to the $\beta$-decay $Q$-value $\mathfrak{Q}_\beta$ by the single Hecke factor $h$.*
 
-Context. Under the earlier unshifted trace parameter $z = 1/(q+q^{-1})$ with a grouped confinement word, $\mathfrak{E}_0\,\Delta\mathrm{tr}$ over-bound the deuteron by $+11.99\%$ and the dressed form $\mathfrak{E}_0\,(1-\tfrac{h}{2})\,\Delta\mathrm{tr}$ came within $+0.29\%$ of AME2020. Under the Jones–Markov parameter $z = q^3/(q^2+1)$ with an alternating confinement word, the dressed form misses by $-75.2\%$, and that numerical match is withdrawn. The term $(1-\tfrac{h}{2})$ is exactly $\mathrm{net}(p)$, which is the content of this proposition.
+Context. Under the earlier unshifted trace parameter $z = 1/(q+q^{-1})$ with a grouped confinement word, $\mathfrak{E}_0\,\Delta\mathrm{tr}$ over-bound the deuteron by $+11.99\%$ and the dressed form $\mathfrak{E}_0\,(1-\tfrac{h}{2})\,\Delta\mathrm{tr}$ came within $+0.29\%$ of AME2020 \cite{ame2020}. Under the Jones–Markov parameter $z = q^3/(q^2+1)$ with an alternating confinement word, the dressed form misses by $-75.2\%$, and that numerical match is withdrawn. The term $(1-\tfrac{h}{2})$ is exactly $\mathrm{net}(p)$, which is the content of this proposition.
 
 The derivation is exact in the field. The key identity is division-free:
 

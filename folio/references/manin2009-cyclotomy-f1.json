@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "manin2009-cyclotomy-f1",
+  "type": "article",
+  "title": "Cyclotomy and analytic geometry over F_1",
+  "author": [
+    {
+      "family": "Manin",
+      "given": "Yuri I."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0809.1564",
+  "note": "Referenced source (text withheld, fair use): library/manin2009-cyclotomy-f1/. Uploaded copy: 0809.1564v2.pdf. ACCESS: licence unverified (publisher/arXiv, not fetched; container proxy blocks arxiv.org). PDF held in private litlfred/qou-private uploads only; no full text in public qou. Light ingest: citation only (owner 2026-12-04)."
+}

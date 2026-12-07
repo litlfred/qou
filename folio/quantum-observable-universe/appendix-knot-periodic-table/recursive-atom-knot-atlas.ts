@@ -21,7 +21,7 @@ export default proposition({
     // per-stable-isotope (252) granularities.
     "conj:canonical-knot-id-sdp",
   ],
-  cites: ["wenzl1988"],
+  cites: ["wenzl1988", "ame2020"],
   computation: {
     engine: "mpmath",
     script: "computations/q_pinning_50_digit.py",

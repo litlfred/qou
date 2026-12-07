@@ -30,7 +30,10 @@ def bloch_wigner(z):
 
 
 VOL41 = 2 * mp.clsin(2, mp.pi / 3)
-z52 = [r for r in mp.polyroots([1, -1, 0, 1]) if mp.im(r) > 0][0]
+import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+_sx.path.insert(0, str(_Px(__file__).resolve().parents[2]))
+from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+z52 = all_roots_mp([1, -1, 0, 1])[1]  # root of z^3 - z^2 + 1 with Im > 0
 VOL52 = 3 * bloch_wigner(z52)
 check("Vol(4_1) = 2.029883212819...", abs(VOL41 - mp.mpf("2.02988321281930725004240510855")) < 1e-25)
 check("Vol(5_2) = 2.828122088330...", abs(VOL52 - mp.mpf("2.82812208833078316276389880928")) < 1e-25)

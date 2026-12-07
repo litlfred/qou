@@ -1,0 +1,108 @@
+8 {'n_tets': 2, 'max_disjoint': 1, 'perfect': False, 'n_max_packings': 2} {'S0': '4.3866', 'T': '-1.9655', 'O': '4.3866', 'TO': '1.2105', 'AME': '-0.09184'}
+12 {'n_tets': 4, 'max_disjoint': 1, 'perfect': False, 'n_max_packings': 4} {'S0': '12.882', 'T': '1.0758', 'O': '10.604', 'TO': '5.8399', 'AME': '7.2747'}
+16 {'n_tets': 7, 'max_disjoint': 2, 'perfect': False, 'n_max_packings': 3} {'S0': '37.03', 'T': '18.104', 'O': '34.346', 'TO': '26.226', 'AME': '14.437'}
+20 {'n_tets': 12, 'max_disjoint': 3, 'perfect': False, 'n_max_packings': 3} {'S0': '40.72', 'T': '26.954', 'O': '29.627', 'TO': '28.292', 'AME': '19.167'}
+300
+600
+900
+1200
+1500
+1800
+2100
+2400
+{
+ "AME": {
+  "8": "-0.09184",
+  "12": "7.2747",
+  "16": "14.437",
+  "20": "19.167"
+ },
+ "primary": {
+  "8": {
+   "S0": "4.3866",
+   "T": "-1.9655",
+   "O": "4.3866",
+   "TO": "1.2105",
+   "AME": "-0.09184"
+  },
+  "12": {
+   "S0": "12.882",
+   "T": "1.0758",
+   "O": "10.604",
+   "TO": "5.8399",
+   "AME": "7.2747"
+  },
+  "16": {
+   "S0": "37.03",
+   "T": "18.104",
+   "O": "34.346",
+   "TO": "26.226",
+   "AME": "14.437"
+  },
+  "20": {
+   "S0": "40.72",
+   "T": "26.954",
+   "O": "29.627",
+   "TO": "28.292",
+   "AME": "19.167"
+  }
+ },
+ "secondary": {
+  "S0": {
+   "N": 2548,
+   "mean_pct": "6.41175",
+   "median_pct": "5.44432",
+   "weighted_pct": "4.55602",
+   "4He_err_pct": "-28.727"
+  },
+  "T": {
+   "N": 2548,
+   "mean_pct": "19.3705",
+   "median_pct": "17.8735",
+   "weighted_pct": "16.9327",
+   "4He_err_pct": "-39.951"
+  },
+  "O": {
+   "N": 2548,
+   "mean_pct": "26.0084",
+   "median_pct": "23.5745",
+   "weighted_pct": "23.5662",
+   "4He_err_pct": "-51.175"
+  },
+  "TO": {
+   "N": 2548,
+   "mean_pct": "22.6825",
+   "median_pct": "20.9366",
+   "weighted_pct": "20.2492",
+   "4He_err_pct": "-45.563"
+  }
+ },
+ "packing": {
+  "8": {
+   "n_tets": 2,
+   "max_disjoint": 1,
+   "perfect": false,
+   "n_max_packings": 2
+  },
+  "12": {
+   "n_tets": 4,
+   "max_disjoint": 1,
+   "perfect": false,
+   "n_max_packings": 4
+  },
+  "16": {
+   "n_tets": 7,
+   "max_disjoint": 2,
+   "perfect": false,
+   "n_max_packings": 3
+  },
+  "20": {
+   "n_tets": 12,
+   "max_disjoint": 3,
+   "perfect": false,
+   "n_max_packings": 3
+  }
+ }
+}
+✓ Witness: bridge-octa-share.witness.json  (1 assertions, all passed)
+/home/user/qou/computations/probes/bridge_singlet_reduction/bridge-octa-share.witness.json

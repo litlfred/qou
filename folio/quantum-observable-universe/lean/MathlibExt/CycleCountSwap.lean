@@ -3,7 +3,7 @@ import Mathlib.Logic.Equiv.Fintype
 import Mathlib.Data.Fintype.Card
 
 /-!
-# `QOU.RiemannSurface.CycleCountSwap` — a transposition changes the cycle count by ±1
+# `CycleCountSwap` — a transposition changes the cycle count by ±1
 
 Bean `qou-m3tr` (Bring milestone M3, step 2), parent `qou-qhcr`.
 
@@ -27,10 +27,10 @@ and `|c(ρ) − c(π)| ≤ 1`. The sign homomorphism (`sign_eq_neg_one_pow`) for
 odd, which excludes `0` and fixes the sign of the change.
 -/
 
-namespace QOU.RiemannSurface.CycleCountSwap
+namespace CycleCountSwap
 
 open Equiv Equiv.Perm
-open QOU.RiemannSurface.CombinatorialMapEuler
+open CombinatorialMapEuler
 
 set_option linter.unusedSectionVars false
 
@@ -217,4 +217,4 @@ theorem numCycles_mul_swap_of_not_sameCycle (π : Perm D) {a b : D}
   have hodd := odd_add_numCycles_mul_swap π hab
   omega
 
-end QOU.RiemannSurface.CycleCountSwap
+end CycleCountSwap

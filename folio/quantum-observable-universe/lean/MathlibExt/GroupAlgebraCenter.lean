@@ -30,7 +30,7 @@ the pinned revision — no class sums, no dimension formula. Both are genuine ga
 
 open scoped BigOperators
 
-namespace QOU.MathlibExt.GroupAlgebraCenter
+namespace GroupAlgebraCenter
 
 /-! ## 1. Conjugacy classes of `S_n` inject into partitions of `n` -/
 
@@ -251,4 +251,4 @@ theorem finrank_classFunctions_le :
 
 end ClassFunctionsField
 
-end QOU.MathlibExt.GroupAlgebraCenter
+end GroupAlgebraCenter

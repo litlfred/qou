@@ -7,7 +7,7 @@ export default proof({
     "prf:q-bessel-c-k-recurrence-cfinite",
   ],
   lean: {
-    ref: "qou:QOU.Nuclear.QBeta.qbessel_second_order_recurrence",
+    ref: "qou:QBesselContiguityRecurrence.qbessel_second_order_recurrence",
     validation: "validated",
   },
   computation: {

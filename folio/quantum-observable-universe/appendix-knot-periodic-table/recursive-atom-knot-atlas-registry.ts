@@ -11,7 +11,7 @@ export default remark({
     "prop:confinement-sdp",
     "prop:fermion-boson-knot-link",
   ],
-  cites: ["wenzl1988"],
+  cites: ["wenzl1988", "codata2022", "ame2020"],
   computation: {
     engine: "mpmath",
     script: "computations/q_pinning_50_digit.py",

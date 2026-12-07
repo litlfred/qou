@@ -148,7 +148,7 @@ structure QuantumObservableUniverse (R : Type w) [CommRing R]
   twistScalarInv : R
   twistScalar_mul_inv : twistScalar * twistScalarInv = 1
   twist_fundamental :
-    _root_.QOU.MathlibExt.BalancedCategory.twist fundamentalObj = twistScalar • 𝟙 fundamentalObj
+    _root_.MathlibExt.BalancedCategory.twist fundamentalObj = twistScalar • 𝟙 fundamentalObj
   exteriorSquare_antisym :
     (β_ fundamentalObj fundamentalObj).hom ≫ exteriorSquareProj
       = (-twistScalarInv) • exteriorSquareProj

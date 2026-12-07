@@ -60,10 +60,12 @@
   -- Ref: [leitner2026] QOU/Knot/KashaevEndpointSplit.lean   (what consumes this)
   -- Ref: [leitner2026] QOU/Mathlib/StirlingUpperBound.lean  (the crude cousin)
   -- Ref: [leitner2026] computations/probes/kashaev_endpoint_split_probe.py
+
+Archimedean step: T2 log_factorial_le_stirling_robbins (Robbins bound for log n!).
 -/
 import Mathlib.Analysis.SpecialFunctions.Stirling
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Real Filter Stirling
 open scoped Topology Nat
@@ -282,4 +284,4 @@ theorem le_log_factorial_stirling_robbins {n : ℕ} (hn : n ≠ 0) :
   rw [hlog2pi]
   linarith
 
-end QOU.MathlibExt
+end MathlibExt

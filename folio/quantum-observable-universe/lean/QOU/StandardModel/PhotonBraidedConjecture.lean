@@ -40,13 +40,13 @@ open TensorProduct
 variable {R₀ W : Type*} [CommRing R₀] [AddCommGroup W] [Module R₀ W]
 
 /-- `c ⊗ 1` on `W ⊗ (W ⊗ W)`, through the associator. -/
-noncomputable def c12 (c : W ⊗[R₀] W →ₗ[R₀] W ⊗[R₀] W) :
+def c12 (c : W ⊗[R₀] W →ₗ[R₀] W ⊗[R₀] W) :
     W ⊗[R₀] (W ⊗[R₀] W) →ₗ[R₀] W ⊗[R₀] (W ⊗[R₀] W) :=
   (TensorProduct.assoc R₀ W W W).toLinearMap ∘ₗ TensorProduct.map c LinearMap.id ∘ₗ
     (TensorProduct.assoc R₀ W W W).symm.toLinearMap
 
 /-- `1 ⊗ c` on `W ⊗ (W ⊗ W)`. -/
-noncomputable def c23 (c : W ⊗[R₀] W →ₗ[R₀] W ⊗[R₀] W) :
+def c23 (c : W ⊗[R₀] W →ₗ[R₀] W ⊗[R₀] W) :
     W ⊗[R₀] (W ⊗[R₀] W) →ₗ[R₀] W ⊗[R₀] (W ⊗[R₀] W) :=
   TensorProduct.map LinearMap.id c
 

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gaitsgory-raskin2024-glc1",
+  "type": "article",
+  "title": "Proof of the geometric Langlands conjecture I: construction of the functor",
+  "author": [
+    {
+      "family": "Gaitsgory",
+      "given": "Dennis"
+    },
+    {
+      "family": "Raskin",
+      "given": "Sam"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "number": "arXiv:2405.03599",
+  "note": "First paper of the five-paper series proving the geometric Langlands conjecture",
+  "URL": "https://arxiv.org/abs/2405.03599"
+}

@@ -38,10 +38,12 @@
 
   -- Ref: [leitner2026] QOU/MathlibExt/CorrectedTrapezoid.lean   (the one-cell rule)
   -- Ref: [leitner2026] QOU/Knot/KashaevEndpointSplit.lean       (where logSinc enters)
+
+Archimedean step: T2 abs_integral_sub_composite_le_osc (composite Euler–Maclaurin with an oscillation bound).
 -/
 import QOU.Transcendental.MathlibExt.CorrectedTrapezoid
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Real MeasureTheory intervalIntegral
 
@@ -142,7 +144,7 @@ The payoff: `k` cells give a bound with NO factor of `k`.  Against the `g⁗`
 version's `k·h⁵·sup|g⁗|/720`, this is `h³·TV(g″)/12` — and on the sum (divide by
 `h`) that is `O(h²) = O(1/N²)`, below the `O(1/N)` term `qou-mlgp` (A) extracts,
 while needing only `logSinc″` (bounded, and monotone by
-`QOU.MathlibExt.mul_cube_cos_lt_sin_cube`) instead of `logSinc⁗`.
+`MathlibExt.mul_cube_cos_lt_sin_cube`) instead of `logSinc⁗`.
 -/
 
 /-- **Composite order-2 Euler–Maclaurin with an oscillation bound.**
@@ -231,4 +233,4 @@ theorem abs_integral_sub_composite_le_osc
         abs_le]
       constructor <;> linarith [ihb.1, ihb.2, hcell2.1, hcell2.2]
 
-end QOU.MathlibExt
+end MathlibExt

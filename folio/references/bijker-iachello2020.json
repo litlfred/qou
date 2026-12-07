@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bijker-iachello2020",
+  "type": "article-journal",
+  "title": "Cluster structure of light nuclei",
+  "author": [
+    {
+      "family": "Bijker",
+      "given": "R."
+    },
+    {
+      "family": "Iachello",
+      "given": "F."
+    }
+  ],
+  "container-title": "Progress in Particle and Nuclear Physics",
+  "volume": "110",
+  "page": "103735",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.ppnp.2019.103735",
+  "URL": "https://arxiv.org/abs/1903.04076"
+}

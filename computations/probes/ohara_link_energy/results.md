@@ -1,3 +1,5 @@
+> **🛑 WITHDRAWN 2026-12-02 for the candidate rows:** these words are sign-erased, not the corpus nucleon (a signed sum of four braids). See the banner in `README.md` in the `ohara_link_energy` directory. The calibration rows still stand.
+
 # Results — link Möbius energy of canonical closed-braid embeddings, flowed
 
 Route 1 of the owner's energy / O'Hara selection question (beans `qou-99qc`,

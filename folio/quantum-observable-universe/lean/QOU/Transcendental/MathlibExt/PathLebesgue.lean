@@ -17,7 +17,7 @@ the same ends are homotopic, so no explicit reparametrisation is needed.
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open CategoryTheory Set unitInterval Metric
 
@@ -172,4 +172,4 @@ theorem mem_of_locally (S : Subgroupoid (FundamentalGroupoid X)) {ι : Sort*} (R
 
 end Subgroupoid
 
-end QOU.MathlibExt
+end MathlibExt
