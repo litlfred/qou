@@ -26,3 +26,8 @@ Owner ruling 2026-12-04 (reading-3 ILP): the selected configuration is the groun
 
 ## Also reported
 Per-band signed means, weighted error, the residual projection on (A, A^{2/3}, (N−Z)²/A, Z(Z−1)/A^{1/3}) as a diagnostic only (a fit, never a candidate rule), the per-conversion strong step S(Z+1, N−1) − S(Z, N) along isobars A = 40, 100, 208 for both placements, and 4He (unchanged by construction: K4 has one placement class at Z = 2).
+
+## Amendment 1 (13:45Z, before any number): S_A-average arm
+At the β thread's request (PR 12867, route C), one more arm on the same base: the strong count averaged over all placements of Z protons on the A sites (exact hypergeometric probabilities: mixed edge 2ZN/A^(2); mixed triangle 3[ZN^(2) + Z^(2)N]/A^(3); 2p2n tetrahedron 6Z^(2)N^(2)/A^(4); 2p2n hinge [Z^(4)N^(2) + 8Z^(3)N^(3) + Z^(2)N^(4)]/A^(6), x^(k) the falling factorial), each edge keeping its TF share. No search.
+* P6: the average lies below the p_pref placement for every nuclide with A ≥ 8 (L1_0 has more 2p2n tetrahedra than a random placement), so its heavy signed mean is more negative than −4.2 % and its mean |error| is above 4.77 %.
+* The table reports all three placements (p_pref, S_A average, ground state) on the same base, and the per-conversion strong step of each along isobars A = 40, 100, 208.
