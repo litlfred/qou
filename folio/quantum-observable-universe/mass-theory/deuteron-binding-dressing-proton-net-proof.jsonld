@@ -15,7 +15,7 @@
   "title": "Proof that the deuteron binding dressing is the proton net coefficient",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-deuteron-binding-dressing-proton-net",
-    "papers/quantum-observable-universe/blocks/conj-borromean-quark",
+    "papers/quantum-observable-universe/blocks/def-borromean-quark",
     "papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic",
     "papers/quantum-observable-universe/blocks/def-bar-involution"
   ],
