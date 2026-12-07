@@ -29,7 +29,7 @@ which is what `slack_pos` says.
 -/
 import QOU.Transcendental.MathlibExt.RothIntegerChain
 import QOU.Transcendental.MathlibExt.RothNormalisation
-import MathlibExt.RothSiegelBound
+import QOU.Transcendental.MathlibExt.RothSiegelBound
 import Mathlib.RingTheory.Localization.Integral
 import Mathlib.RingTheory.Algebraic.Integral
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic

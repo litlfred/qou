@@ -192,7 +192,7 @@ theorem yw_one_succ (q : R) (hq : q - q⁻¹ ≠ 0) (hs : q + q⁻¹ ≠ 0) (n :
 Defined by cases on `k` rather than as `C(n,k) − C(n,k−1)` with truncating
 subtraction: at `k = 0` that expression would read `C(n,0) − C(n,0) = 0`,
 because `0 - 1 = 0` in `ℕ`, where the true dimension is `1`. -/
-noncomputable def ballot (n : ℕ) : ℕ → R
+def ballot (n : ℕ) : ℕ → R
   | 0 => 1
   | (k + 1) => (n.choose (k + 1) : R) - (n.choose k : R)
 

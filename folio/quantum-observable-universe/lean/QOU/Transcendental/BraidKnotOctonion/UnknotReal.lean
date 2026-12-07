@@ -14,7 +14,7 @@ set_option autoImplicit false
 /-!
 # Euclidean-`ℝ³` unknot Δ-equivalence wrappers (`UnknotReal`)
 
-Specialises `BraidKnotOctonion.Topology.PL.Unknot` to `Polygon R3` and `DeltaEquiv` via
+Specialises `BraidKnotOctonion.Topology.PL.Unknot` to `Polygon ℝ R3` and `DeltaEquiv` via
 `QOU.Transcendental.BraidKnotOctonion.PLPerturb`.
 -/
 
@@ -26,19 +26,19 @@ section general
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
-def PolygonalLink.single (P : Polygon E) (hP : P.IsSimple) : PolygonalLink E where
+def PolygonalLink.single (P : Polygon ℝ E) (hP : P.IsSimple) : PolygonalLink ℝ E where
   k := 1
   comp := fun _ => P
   simple := fun _ => hP
   disjoint := fun i j hij => absurd (Subsingleton.elim i j) hij
 
-@[simp] lemma PolygonalLink.single_k (P : Polygon E) (hP : P.IsSimple) :
+@[simp] lemma PolygonalLink.single_k (P : Polygon ℝ E) (hP : P.IsSimple) :
     (PolygonalLink.single P hP).k = 1 := rfl
 
-@[simp] lemma PolygonalLink.single_comp (P : Polygon E) (hP : P.IsSimple) (i : Fin 1) :
+@[simp] lemma PolygonalLink.single_comp (P : Polygon ℝ E) (hP : P.IsSimple) (i : Fin 1) :
     (PolygonalLink.single P hP).comp i = P := rfl
 
-lemma PolygonalLink.eq_single (L : PolygonalLink E) (hk : L.k = 1) :
+lemma PolygonalLink.eq_single (L : PolygonalLink ℝ E) (hk : L.k = 1) :
     L = PolygonalLink.single (L.comp (Fin.cast hk.symm 0)) (L.simple _) := by
   cases L with
   | mk k comp s d =>
@@ -48,7 +48,7 @@ lemma PolygonalLink.eq_single (L : PolygonalLink E) (hk : L.k = 1) :
     funext i
     rw [Subsingleton.elim i (Fin.cast rfl 0)]
 
-lemma PolygonalLink.single_congr {P Q : Polygon E} (h : P = Q) (hP : P.IsSimple)
+lemma PolygonalLink.single_congr {P Q : Polygon ℝ E} (h : P = Q) (hP : P.IsSimple)
     (hQ : Q.IsSimple) : PolygonalLink.single P hP = PolygonalLink.single Q hQ := by
   subst h; rfl
 
@@ -56,7 +56,7 @@ theorem segment_subset_union_of_mem {a b c : E} (hc : c ∈ segment ℝ a b) :
     segment ℝ a b ⊆ segment ℝ a c ∪ segment ℝ c b :=
   segment_subset_union_of_mem_field hc
 
-theorem PolygonalLink.deltaEquiv_single_dropLast (M : Polygon E) (c : E)
+theorem PolygonalLink.deltaEquiv_single_dropLast (M : Polygon ℝ E) (c : E)
     (hQ : (M.subdivideLast c).IsSimple)
     (hT : convexHull ℝ {M.v (Fin.last M.n), M.v 0, c} ∩ (M.subdivideLast c).carrier ⊆
       segment ℝ (M.v (Fin.last M.n)) c ∪ segment ℝ c (M.v 0)) :
@@ -78,14 +78,14 @@ theorem PolygonalLink.deltaEquiv_single_dropLast (M : Polygon E) (c : E)
   rw [L'.eq_single hk] at this
   convert this using 2
 
-theorem PolygonalLink.deltaEquiv_single_dropCollinear (M : Polygon E) (c : E)
+theorem PolygonalLink.deltaEquiv_single_dropCollinear (M : Polygon ℝ E) (c : E)
     (hQ : (M.subdivideLast c).IsSimple) (hc : c ∈ segment ℝ (M.v (Fin.last M.n)) (M.v 0)) :
     ∃ hM : M.IsSimple, DeltaEquiv (PolygonalLink.single _ hQ) (PolygonalLink.single M hM) := by
   refine PolygonalLink.deltaEquiv_single_dropLast M c hQ ?_
   rw [convexHull_triple_of_mem_segment hc]
   exact fun z hz => segment_subset_union_of_mem hc hz.1
 
-theorem PolygonalLink.deltaEquiv_single_rotateBy (P : Polygon E) (hP : P.IsSimple) (r : ℕ) :
+theorem PolygonalLink.deltaEquiv_single_rotateBy (P : Polygon ℝ E) (hP : P.IsSimple) (r : ℕ) :
     DeltaEquiv (PolygonalLink.single P hP)
       (PolygonalLink.single (P.rotateBy r) (P.isSimple_rotateBy hP r)) :=
   Relation.EqvGen.rel _ _ (Move.relabel _ _ (Equiv.refl _) (fun _ => r) fun _ => rfl)
@@ -136,7 +136,7 @@ theorem PolygonalLink.deltaEquiv_single_dropChain (l : List E) (hl : 3 ≤ l.len
 
 end general
 
-def tri (A B C : R3) : Polygon R3 := ⟨2, le_rfl, ![A, B, C]⟩
+def tri (A B C : R3) : Polygon ℝ R3 := ⟨2, le_rfl, ![A, B, C]⟩
 
 abbrev det01 (U W : R3) : ℝ := det01R U W
 

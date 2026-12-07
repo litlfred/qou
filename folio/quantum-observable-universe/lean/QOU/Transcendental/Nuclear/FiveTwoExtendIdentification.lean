@@ -4,100 +4,27 @@ import QOU.Transcendental.QCalculus.ComplexDilogBridge
 import QOU.Transcendental.QCalculus.ComplexDilogarithmLanden
 import QOU.Transcendental.QCalculus.ComplexDilogarithmBoundary
 import QOU.Transcendental.QCalculus.ComplexDilogarithmOnCut
+import QOU.Core.FiveTwoExtendIdentification
 
 /-!
-# `extend` **is** `Re` of the analytic Rogers `L` — **`qou-rstq` item 4, closed**
+# `extend` **is** `Re` of the analytic Rogers `L` — **`qou-rstq` item 4, closed**: the archimedean step
 
-    extend_eq_re_cRogersL (hx0 : x ≠ 0) (hx1 : x ≠ 1) :
-      extend (π²/6) rogersL x = Re (cLiTwoExt x + log x · log(1−x) / 2)
+The algebraic part of this module lives in `QOU.Core.FiveTwoExtendIdentification` (same namespace, same
+declaration names). This file keeps what needs the real place.
 
-for **every** real `x ≠ 0, 1` — all three regimes, hence all six arguments
-`extended_sum` uses, none of which is `0` or `1`.
+The real place enters through `liTwo_eq_re_cLiTwoExt` (kept with it, because their statements or proofs are analytic or use it: `cRogersL`, `one_sub_landenArg`, `landenArg_eq`, `re_log_mul_log_one_sub`, `re_cRogersL_of_neg`, `extend_eq_re_cRogersL_of_neg`, `re_cRogersL_of_one_lt`, `extend_eq_re_cRogersL_of_one_lt`, `re_cRogersL_of_mem`, `extend_eq_re_cRogersL_of_mem`, `extend_eq_re_cRogersL`). Every declaration whose statement and proof are algebraic lives in Core.
 
-Route 33 measured this identification at `1e-50` and named what Lean was missing
-per regime. All of it is now proved. The three regimes needed three different
-things:
-
-| regime | what it needed |
-|---|---|
-| `0 < x < 1` | nothing — the series converges, `cLiTwo_ofReal` bridges |
-| `x < 0` | Landen's identity, `landenCombo_ofReal_eq_zero` |
-| `x > 1` | the inversion identity **on the cut**, `re_inversion_identity` — which needed integrability of `cLiTwoExt`'s integrand at `x > 1`, and the branch-point value `cLiTwoExt 1 = π²/6` |
-
-## The statement, per regime
-
-The left side is the corpus's **piecewise** extension, built on the real `LiTwo`
-(a `tsum`, hence the junk value `0` outside its disc of convergence). The right
-side is `Re` of the **analytic** Rogers `L`, principal branches throughout.
-`extended_sum` is stated for the left; the level-7 bridge computes with the
-right. Identifying them is what item 4 asks for.
-
-## Why Landen is exactly the input
-
-Write `u = x/(x−1)`. For `x < 0` that lands in `(0,1)`, where the series
-converges and `cLiTwo_ofReal` bridges `LiTwo` to `cLiTwo`. Two log identities
-then do all the bookkeeping:
-
-    log(1−u) = −log(1−x)          because `1 − u = 1/(1−x)`
-    log u    = log(−x) − log(1−x) because `u = (−x)/(1−x)`
-
-so that
-
-    rogersL u = Li₂ u − ½·log(−x)·log(1−x) + ½·log(1−x)²
-
-and Landen — `Li₂ x + Li₂ u + ½·log(1−x)² = 0` — replaces `Li₂ u`, leaving
-
-    rogersL u = −Li₂ x − ½·log(−x)·log(1−x) = −Re L(x)
-
-since `Re log x = log(−x)` for `x < 0` (the `iπ` in `log x` meets a *real*
-`log(1−x)`, so it contributes nothing to the real part). Then
-`extend x = −rogersL u = Re L(x)`.
-
-The `iπ` not contributing is worth stating rather than passing over: it is the
-same `−t`-on-log's-cut phenomenon that produced corrections 5 and 6 in the
-transport lane. Here it is harmless, and *because* the partner factor is real —
-not because the cut was avoided.
-
-## Scope — what this closes, and what it does NOT
-
-**Closed:** `qou-rstq` item 4. `extended_sum` is stated for the piecewise
-`extend`; the level-7 bridge computes with the analytic `Re L`. This is the
-identification that lets them talk to each other, and it now covers every
-argument either of them uses.
-
-**NOT closed, and unchanged by this file:**
-
-* the **5₂ sum rule** itself — item 4 was one input to the level-7 bridge, not
-  the sum rule;
-* **Gap A**, the globally differentiable root labelling (`qou-glbl`), still the
-  one open hypothesis in the transport;
-* **assembling** `S(π)` and wiring `corr_sum_eq_neg_pi_sq` to `extended_sum`
-  (`qou-asem`) — that composition is now unblocked but is not written.
-
-An earlier draft of this file said the inversion regime "needs a genuine
-boundary value rather than a constant of integration". **That was wrong** —
-Route 35 showed `Re L` is continuous across the cut, so there was no limit to
-take. The correction is recorded in `qou-invr` rather than quietly deleted.
-
-**The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
-and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
+Archimedean step: T2 liTwo_eq_re_cLiTwoExt
 -/
 
 namespace QOU.QBeta.FiveTwoExtendIdentification
 
-open QOU.MathlibExt QOU.Archimedean FiveTwoRogersExtend
+open QOU.MathlibExt QOU.Archimedean _root_.DilogReflection _root_.ConstantOffOnePoint FiveTwoRogersExtend
 open FiveTwoRogersReflection
 
 /-- The **analytic** Rogers `L`, principal branches. -/
 noncomputable def cRogersL (z : ℂ) : ℂ :=
   cLiTwoExt z + Complex.log z * Complex.log (1 - z) / 2
-
-/-- For `x < 0` the Landen argument lands strictly inside `(0,1)`. -/
-theorem landenArg_mem_Ioo {x : ℝ} (hx : x < 0) : 0 < x / (x - 1) ∧ x / (x - 1) < 1 := by
-  have hden : x - 1 < 0 := by linarith
-  constructor
-  · exact div_pos_of_neg_of_neg hx hden
-  · rw [div_lt_one_of_neg hden]; linarith
 
 /-- `1 − x/(x−1) = 1/(1−x)`. -/
 theorem one_sub_landenArg {x : ℝ} (hx : x < 0) : 1 - x / (x - 1) = 1 / (1 - x) := by
@@ -116,7 +43,7 @@ theorem landenArg_eq {x : ℝ} (hx : x < 0) : x / (x - 1) = (-x) / (1 - x) := by
 /-- **`LiTwo` on `(0,1)` is `Re` of the continuation.** The corpus's `LiTwo` is a
 `tsum`; inside the disc it agrees with `cLiTwo`, which agrees with `cLiTwoExt`. -/
 theorem liTwo_eq_re_cLiTwoExt {u : ℝ} (h0 : 0 < u) (h1 : u < 1) :
-    QOU.QPochhammer.LiTwo u = (cLiTwoExt (u : ℂ)).re := by
+    QPochhammer.LiTwo u = (cLiTwoExt (u : ℂ)).re := by
   have hnorm : ‖(u : ℂ)‖ < 1 := by
     simpa [Complex.norm_real, Real.norm_eq_abs, abs_of_pos h0] using h1
   rw [cLiTwoExt_eq_cLiTwo hnorm, cLiTwo_ofReal, Complex.ofReal_re]
@@ -178,8 +105,6 @@ theorem extend_eq_re_cRogersL_of_neg {x : ℝ} (hx : x < 0) :
   rw [extend_of_neg _ _ hx, ← hu, rogersL, hlogu, hlog1u, re_cRogersL_of_neg hx]
   linear_combination -hre
 
-/-! ## The INVERSION regime, `x > 1` — the sixth and last argument -/
-
 /-- `Re` of the analytic Rogers `L` at real `x > 1`. `log x` is real, so it
 factors out of the real part; `log(1−x)` contributes only its own real part,
 which `Real.log` being even renders as `log(x−1)`. -/
@@ -222,8 +147,6 @@ theorem extend_eq_re_cRogersL_of_one_lt {x : ℝ} (hx : 1 < x) :
   rw [extend_of_one_lt _ _ hx, rogersL, hloginv, hlog1inv,
     re_cRogersL_of_one_lt hx, hlog1x]
   linear_combination -hid
-
-/-! ## The identity regime `0 < x < 1`, and all three combined -/
 
 /-- On `(0,1)` both logarithms are real, so `Re` passes straight through. -/
 theorem re_cRogersL_of_mem {x : ℝ} (h0 : 0 < x) (h1 : x < 1) :

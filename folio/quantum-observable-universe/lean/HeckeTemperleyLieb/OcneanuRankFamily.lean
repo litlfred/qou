@@ -127,7 +127,7 @@ noncomputable def markovParam (N : ℕ) (q : ℝ) : ℝ :=
 
 /-- The Hecke coefficient `q − q⁻¹` — the `N → ∞` value of the family, and the
 coefficient in `σ² = (q − q⁻¹)σ + 1`. -/
-noncomputable def heckeCoeff (q : ℝ) : ℝ := QOU.Core.QStep.stepTwo q q⁻¹
+noncomputable def heckeCoeff (q : ℝ) : ℝ := QStep.stepTwo q q⁻¹
 
 section Positivity
 

@@ -3,19 +3,33 @@
   "name": "mpf-mixed-arithmetic-audit",
   "description": "Static detection of arithmetic mixing an mpmath value with a float64-sourced one. Sits between the value-level padding ratchet (blind once a float64 is multiplied by anything exact) and the construction-level mpf(<float>) gate (blind because no mpf() call is involved). Advisory: high-recall candidates for agent verdict.",
   "data": {
-    "candidates": 0,
-    "marked": 13,
-    "files": 0,
+    "candidates": 1,
+    "marked": 18,
+    "files": 1,
     "baseline": 0,
-    "by_file": {},
-    "rows": []
+    "by_file": {
+      "computations/probes/edge_share_triangle_count/capped_probe.py": 1
+    },
+    "rows": [
+      {
+        "file": "computations/probes/edge_share_triangle_count/capped_probe.py",
+        "line": 31,
+        "kind": "serialized",
+        "detail": "fmt(<float64-tainted>)",
+        "source": "out[\"band\"]={c:fmt(max(abs(statistics.median([x[c] for x in vs])) for A,vs in byA.items() if A>=7)) for c in \"PUK\"}",
+        "taint_name": "",
+        "taint_origin_line": 0,
+        "taint_origin_source": "",
+        "class": "CANDIDATE"
+      }
+    ]
   },
   "scriptFile": "mpf_mixed_arithmetic_audit.py",
   "scriptHash": "d7e9d09508b5",
-  "scriptCommitSha": "b6800a5fd7ee565501dc73a46f920705deaa06f9",
-  "commitSha": "caeb0003ae27b6f0bd989f38eda505a7f561b4b7",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "commitSha": "cd5c338782a6471cda22c6915341cbbc469e31a9",
   "engine": "python",
-  "computedAt": "2026-12-04T09:50:23.353388+00:00",
+  "computedAt": "2026-12-06T14:59:01.427955+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

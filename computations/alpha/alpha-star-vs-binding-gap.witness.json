@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-16T12:51:05.229980+00:00",
-  "commitSha": "0504169edd19fe9e2be816b643b2377a3d895cce",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-05T09:53:02.002259+00:00",
+  "commitSha": "4e09c05d9d0e567148704af0acbcfb2fe89f1d15",
   "assertions": [
     {
       "name": "dominant_partition_obstruction_tracks_binding_gap",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 3,
   "computation": "alpha-star-vs-binding-gap",
   "scriptFile": "alpha_star_vs_binding_gap.py",
   "scriptHash": "b44c90edf717",
-  "scriptCommitSha": "c0f29ae3444250de5620d5c943f9c98103093227",
+  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,13 +26,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "ec613d8db16cfd3d"
+  },
+  "invocation": {
+    "argv": [
+      "computations/alpha/alpha_star_vs_binding_gap.py"
+    ],
+    "reproduce": "python3 -u computations/alpha/alpha_star_vs_binding_gap.py"
   },
   "description": "Tests whether the PSD-cone obstruction depth (1 − α*) per canonical atom-braid correlates with the fractional binding-energy gap |B_pred − B_AME| / B_AME. If yes, the residual binding-energy gap is concentrated in the dominant Wedderburn block λ* identified in alpha_star_dominant_partitions.py. If no, the dominant-partition obstruction is structurally distinct from the binding-energy gap and Probes (1)/(2) are likely weak.",
   "contentBlock": "conj:atom-braid-exterior-algebra",
@@ -42,8 +50,8 @@
       {
         "name": "deuteron-canonical-3A",
         "sym": "2H",
-        "alpha_star": 0.19266570174841036,
-        "one_minus_alpha_star": 0.8073342982515896,
+        "alpha_star": 0.1919199531994309,
+        "one_minus_alpha_star": 0.8080800468005691,
         "B_AME_MeV": 2.2245662,
         "B_pred_MeV": 2.248820797901309,
         "err_MeV": 0.024254597901308905,
@@ -55,21 +63,21 @@
       {
         "name": "tritium-canonical-3A",
         "sym": "3H",
-        "alpha_star": 0.09555752435881004,
-        "one_minus_alpha_star": 0.90444247564119,
+        "alpha_star": 0.09495807508938015,
+        "one_minus_alpha_star": 0.9050419249106199,
         "B_AME_MeV": 8.4817962,
-        "B_pred_MeV": 8.468598397968139,
-        "err_MeV": -0.013197802031861272,
-        "abs_err_MeV": 0.013197802031861272,
-        "abs_frac_err": 0.0015560149902990208,
-        "signed_frac_err": -0.0015560149902990208,
+        "B_pred_MeV": 8.468598397968137,
+        "err_MeV": -0.013197802031863048,
+        "abs_err_MeV": 0.013197802031863048,
+        "abs_frac_err": 0.0015560149902992303,
+        "signed_frac_err": -0.0015560149902992303,
         "formula": "2·m_e · Vol(8_11)"
       },
       {
         "name": "helium3-canonical-3A",
         "sym": "3He",
-        "alpha_star": 0.0911497765173408,
-        "one_minus_alpha_star": 0.9088502234826592,
+        "alpha_star": 0.09057099819347059,
+        "one_minus_alpha_star": 0.9094290018065294,
         "B_AME_MeV": 7.71804132,
         "B_pred_MeV": 7.4889193198832205,
         "err_MeV": -0.22912200011677974,
@@ -81,8 +89,8 @@
       {
         "name": "helium4-4He",
         "sym": "4He",
-        "alpha_star": 0.047994116051086166,
-        "one_minus_alpha_star": 0.9520058839489138,
+        "alpha_star": 0.047580827256751945,
+        "one_minus_alpha_star": 0.952419172743248,
         "B_AME_MeV": 28.2956624,
         "B_pred_MeV": 29.955677279532882,
         "err_MeV": 1.6600148795328806,

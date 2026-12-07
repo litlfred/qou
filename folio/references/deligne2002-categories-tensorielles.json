@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "deligne2002-categories-tensorielles",
+  "type": "article-journal",
+  "title": "Catégories tensorielles",
+  "author": [
+    {
+      "family": "Deligne",
+      "given": "P."
+    }
+  ],
+  "container-title": "Moscow Mathematical Journal",
+  "volume": "2",
+  "issue": "2",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). Two copies read: the French original (Tensorielles.pdf, 26 pp) and an English translation (21 pp, with errata; the translation's header says the French original is on Deligne's IAS page). UNVERIFIED: page range, DOI. Super-analogue of the theorem that schemes are characterised by vanishing of large exterior powers; criterion for a tensor category to be Rep of a supergroup."
+}

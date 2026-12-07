@@ -43,7 +43,7 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
 
 /-- **Reverse row insertion.** Undo a bump: replace the rightmost entry of `r` strictly less than
 `y` by `y`, returning `(newRow, some removed)`. If every entry is `≥ y` there is nothing to undo,
@@ -219,4 +219,4 @@ theorem rowUninsert_sorted : ∀ (r : List ℕ), r.Sorted (· ≤ ·) → ∀ (y
             rw [List.sorted_cons]
             exact ⟨hle, hsr⟩
 
-end QOU.Mathlib.Schensted
+end Schensted

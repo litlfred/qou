@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lazard1955",
+  "type": "article-journal",
+  "title": "Sur les groupes de Lie formels à un paramètre",
+  "author": [
+    {
+      "family": "Lazard",
+      "given": "Michel"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1955
+      ]
+    ]
+  },
+  "container-title": "Bulletin de la Société Mathématique de France",
+  "volume": "83",
+  "page": "251-274",
+  "DOI": "10.24033/bsmf.1462",
+  "URL": "https://www.numdam.org/item/10.24033/bsmf.1462.pdf",
+  "note": "Light-ingest 2026-12-06: open access (Numdam). Theorem II: a universal abelian group law over a polynomial ring with integer coefficients (the Lazard ring). Metadata read from the Numdam PDF text. Not downloaded into library/ (host blocked from the sandbox shell; read through WebFetch only). Ledger: docs/audits/2026-12-06-fgl-literature-ingest-ledger.md."
+}

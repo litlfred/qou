@@ -56,7 +56,7 @@ Catalan scale it uses is itself conjectural.
 The assembly is implemented in
 the formal derivation
 as `assemble_per_derivation_weights(Z, N)` with hardcoded
-constants $E_{0,\beta} = 0.78233341$ MeV (CODATA \cite{codata2022} β-decay $Q$),
+constants $E_{0,\beta} = 0.78233356$ MeV (CODATA \cite{codata2022} β-decay $Q$),
 $\alpha = m_e \cdot 8G = 3.74446989$ MeV, $m_e = {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}$.
 Across the :refterm[proton]{#categorical-proton}..${}^{9}$Be spectrum (12 atoms):
 

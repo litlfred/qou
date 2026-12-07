@@ -41,7 +41,7 @@ saddle magnitudes `|z*| ∈ {0.9431, 1.0000, 1.0603}` give
 namespace QOU.Mass
 
 /-- The quantum Planck constant `ℏ_q := 1 − q⁻¹`. -/
-def hbarQ {K : Type*} [Field K] (q : K) : K := QOU.Core.QStep.stepBwd q⁻¹
+def hbarQ {K : Type*} [Field K] (q : K) : K := QStep.stepBwd q⁻¹
 /-- **Offset identity.** Under the base shift `z ↦ q·z`, a saddle point `w`
 (root of the colour-cubic discriminant) maps to `w/q`, and the offset is
 `w/q − w = −ℏ_q · w`. -/

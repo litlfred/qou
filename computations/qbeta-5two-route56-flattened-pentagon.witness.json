@@ -183,5 +183,14 @@
     "measured": "flattening repairs every two-variable failure of Route 54, and all ten defects per point are integers in {0,+-1}.",
     "still_owed": "a connected regular region joining the real square to (y_1, conj y_1). Without it the 5_2 volume is out of reach.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route56_flattened_pentagon_probe.py",
+  "scriptHash": "2eeb8f989dc0",
+  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "commitSha": "83944e9604a8479469f15358485e89e70807788a",
+  "engine": "python",
+  "computedAt": "2026-12-04T19:28:45.725877+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

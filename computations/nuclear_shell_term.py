@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Shell energy of the folded-Yukawa well at the strand-pair bond range (Conditional).
+
+Owner card 2026-12-04 ("Switch, as a Conditional row", on "Switch production to radial
+placement plus the derived shell term?"): production FCC placement goes back to radial and
+gains this term. Why both together: the layer fold puts shell structure into the placement
+itself, so adding a shell energy on top of it counts the shell twice (D13); radial placement
+has no shell structure of its own, so the shell enters once, here (D14).
+Audit: docs/audits/2026-12-04-finite-surface-and-coulomb-shape.md, D12-D14.
+
+The well (all lengths from the corpus CAL-3 length lambda_bar_pi, nothing fitted):
+  * shape: the uniform ball of radius R = lambda_bar_pi * A^(1/3) folded with the normalised
+    Yukawa kernel of range a = lambda_bar_pi / 2 (CrossingStrandBondRangeHypothesis with the
+    production strand-pair rule p = 2: `QOU.Nuclear.StrandPairBondRange.pair_range`);
+  * depth: V0 = E_F(rho = 3 / (4 pi lambda_bar_pi^3)) + B_pre / A, with B_pre the nucleus's own
+    pre-shell binding (radial strong part minus corpus Coulomb), so the term never reads itself;
+  * spin-orbit: C * hbar*omega(A) * (l.s) with the corpus C = -(q0 - 1)
+    (RadialSpinOrbitReductionHypothesis);
+  * hbar^2/m uses the predicted proton mass, not a measured one.
+Shell energy: Strutinsky smoothing (Gaussian width 1.2 hbar*omega, Laguerre order 2) with the
+continuum-safe free-box subtraction of Kruppa (1998). dB_shell = -(dE_Z + dE_N).
+
+PRECISION (float64-intentional): the radial levels come from a finite-difference
+Hamiltonian on a 1/12 fm grid in a box R + 8 lambda_bar_pi (numpy eigvalsh), and the smoothing
+is float64. The discretisation error of the levels is O(h^2), about 1e-2 MeV, far below the
+model's own error (several MeV); an exact-arithmetic eigen-solve of ~13 000 wells is not
+feasible in the production run. The result is handed back as an mpmath mpf from its float
+repr and labelled Conditional. Scope: A >= 16 (the scope of the D9-D14 preregistration);
+below it the term is 0.
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+from mpmath import mp
+
+import coulomb_energy as ce
+
+A_MIN = 16
+LMAX = 16
+NSTATES = 40
+NGRID_PER_FM = 12
+BOND_STRANDS = 2  # production strand-pair rule p = 2 (portCap_two_eq_cap3Strand)
+GAMMA_HW = 1.2
+LAM = float(ce.LAMBDA_BAR_PI_FM)  # float64-intentional (see module docstring)
+RANGE = LAM / BOND_STRANDS
+_LAG2 = (15 / 8, -5 / 2, 1 / 2)
+_SQPI = math.sqrt(math.pi)
+
+
+class ShellTerm:
+    """dB_shell(Z, N, B_pre) for the production mass table; caches the free box per A."""
+
+    def __init__(self, m_nucleon_mev, q0):
+        m = mp.mpf(m_nucleon_mev)
+        self.hb2m = float(ce.HBAR_C_MEV_FM ** 2 / m)  # float64-intentional (see module docstring)
+        self.c_ls = float(-(mp.mpf(q0) - 1))  # float64-intentional (see module docstring)
+        self._hw = {}
+        self._free = {}
+        rho = 3.0 / (4.0 * math.pi * LAM ** 3)
+        kf = (3.0 * math.pi ** 2 * rho / 2.0) ** (1.0 / 3.0)
+        self.e_fermi = self.hb2m * kf ** 2 / 2.0
+
+    def hbar_omega(self, A):
+        if A not in self._hw:
+            hw = mp.mpf(5) / 4 * mp.cbrt(mp.mpf(3) / 2) * mp.mpf(repr(self.hb2m)) \
+                / ce.LAMBDA_BAR_PI_FM ** 2 / mp.cbrt(A)
+            self._hw[A] = float(hw)  # float64-intentional (see module docstring)
+        return self._hw[A]
+
+    @staticmethod
+    def fold_shape(r, R, lam):
+        mu = 1.0 / lam
+        r = np.maximum(r, 1e-9)
+        inside = 1.0 - (1.0 + mu * R) * np.exp(-mu * R) * np.sinh(mu * r) / (mu * r)
+        outside = 0.5 * ((mu * R - 1.0) * np.exp(mu * (R - r))
+                         + (mu * R + 1.0) * np.exp(-mu * (R + r))) / (mu * r)
+        return np.where(r <= R, inside, outside)
+
+    def _grid(self, A):
+        R = LAM * A ** (1.0 / 3.0)
+        Rb = R + 8 * LAM
+        n = int(Rb * NGRID_PER_FM)
+        h = Rb / (n + 1)
+        return R, h, h * np.arange(1, n + 1)
+
+    def _radial(self, V, h, r, l):
+        diag = self.hb2m / h ** 2 + V + self.hb2m * l * (l + 1) / (2.0 * r ** 2)
+        off = np.full(len(V) - 1, -self.hb2m / (2.0 * h ** 2))
+        M = np.diag(diag) + np.diag(off, 1) + np.diag(off, -1)
+        return np.linalg.eigvalsh(M)[:NSTATES]
+
+    def _levels(self, A, depth):
+        R, h, r = self._grid(A)
+        if depth is None:
+            V = np.zeros(len(r))
+        else:
+            V = -depth * self.fold_shape(r, R, RANGE) / self.fold_shape(np.array([0.0]), R, RANGE)[0]
+        hw = self.hbar_omega(A)
+        es, ds = [], []
+        for l in range(LMAX + 1):
+            ev = self._radial(V, h, r, l)
+            if depth is None:
+                es.extend(ev)
+                ds.extend([2 * (2 * l + 1)] * len(ev))
+                continue
+            for tj2 in ([1] if l == 0 else [2 * l + 1, 2 * l - 1]):
+                ls = l / 2 if tj2 == 2 * l + 1 else -(l + 1) / 2
+                es.extend(ev + self.c_ls * hw * ls)
+                ds.extend([tj2 + 1] * len(ev))
+        o = np.argsort(es)
+        return np.asarray(es)[o], np.asarray(ds)[o]
+
+    @staticmethod
+    def _cum(t):
+        t = np.asarray(t, dtype=float)
+        e = np.exp(-t * t)
+        erf = np.vectorize(math.erf)(t)
+        I = [_SQPI / 2 * (1 + erf), -e / 2]
+        for k in range(2, 6):
+            I.append((k - 1) / 2 * I[k - 2] - t ** (k - 1) * e / 2)
+        n0 = sum(_LAG2[j] * I[2 * j] for j in range(3)) / _SQPI
+        n1 = sum(_LAG2[j] * I[2 * j + 1] for j in range(3)) / _SQPI
+        return n0, n1
+
+    def _kruppa(self, lv, lv0, npart, gamma):
+        e, d = lv
+        e0, d0 = lv0
+        cut = max(float(e[np.searchsorted(np.cumsum(d), 420)]), 0.0) + 5 * gamma
+        m, m0 = e <= cut, e0 <= cut
+        e, d, e0, d0 = e[m], d[m], e0[m0], d0[m0]
+        left, S = npart, 0.0
+        for ei, di in zip(e, d):
+            take = min(di, left)
+            S += take * ei
+            left -= take
+            if left == 0:
+                break
+
+        def Nt(lam):
+            return float(np.dot(d, self._cum((lam - e) / gamma)[0])
+                         - np.dot(d0, self._cum((lam - e0) / gamma)[0]))
+
+        lo, hi = e[0] - 6 * gamma, cut - 4 * gamma
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            if Nt(mid) < npart:
+                lo = mid
+            else:
+                hi = mid
+        lam = (lo + hi) / 2
+        a0, a1 = self._cum((lam - e) / gamma)
+        b0, b1 = self._cum((lam - e0) / gamma)
+        Et = float(np.dot(d, e * a0 + gamma * a1) - np.dot(d0, e0 * b0 + gamma * b1))
+        return S - Et
+
+    def delta_b(self, Z, N, b_pre):
+        """Shell binding dB_shell (MeV, mpf) of (Z, N) given its pre-shell binding b_pre."""
+        A = Z + N
+        if A < A_MIN:
+            return mp.mpf(0)
+        depth = self.e_fermi + float(b_pre) / A  # float64-intentional (see module docstring)
+        if A not in self._free:
+            self._free[A] = self._levels(A, None)
+        lv, lv0 = self._levels(A, depth), self._free[A]
+        g = GAMMA_HW * self.hbar_omega(A)
+        dz = self._kruppa(lv, lv0, Z, g) if Z > 0 else 0.0
+        dn = self._kruppa(lv, lv0, N, g) if N > 0 else 0.0
+        return mp.mpf(repr(float(-(dz + dn))))

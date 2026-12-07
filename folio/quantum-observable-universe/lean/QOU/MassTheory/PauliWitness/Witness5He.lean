@@ -14,7 +14,7 @@ noncomputable def tr_alt_5he : LaurentPolynomial ℤ :=
 noncomputable def net_5he : LaurentPolynomial ℤ :=
   LaurentPolynomial.T (-5) - 5 • LaurentPolynomial.T (-3) - 4 • LaurentPolynomial.T (-2) + 12 • LaurentPolynomial.T (-1) + 24 - 12 • LaurentPolynomial.T 1 - 66 • LaurentPolynomial.T 2 - 25 • LaurentPolynomial.T 3 + 125 • LaurentPolynomial.T 4 + 129 • LaurentPolynomial.T 5 - 177 • LaurentPolynomial.T 6 - 295 • LaurentPolynomial.T 7 + 165 • LaurentPolynomial.T 8 + 517 • LaurentPolynomial.T 9 - 74 • LaurentPolynomial.T 10 - 745 • LaurentPolynomial.T 11 - 47 • LaurentPolynomial.T 12 + 866 • LaurentPolynomial.T 13 + 218 • LaurentPolynomial.T 14 - 882 • LaurentPolynomial.T 15 - 339 • LaurentPolynomial.T 16 + 809 • LaurentPolynomial.T 17 + 340 • LaurentPolynomial.T 18 - 596 • LaurentPolynomial.T 19 - 307 • LaurentPolynomial.T 20 + 431 • LaurentPolynomial.T 21 + 207 • LaurentPolynomial.T 22 - 274 • LaurentPolynomial.T 23 - 65 • LaurentPolynomial.T 24 + 88 • LaurentPolynomial.T 25 + 90 • LaurentPolynomial.T 26 - 52 • LaurentPolynomial.T 27 - 36 • LaurentPolynomial.T 28 + 14 • LaurentPolynomial.T 29 - 7 • LaurentPolynomial.T 30 + 83 • LaurentPolynomial.T 31 - 83 • LaurentPolynomial.T 32 + 46 • LaurentPolynomial.T 33 - 31 • LaurentPolynomial.T 34 + 52 • LaurentPolynomial.T 36 - 55 • LaurentPolynomial.T 37 + 43 • LaurentPolynomial.T 38 - 40 • LaurentPolynomial.T 39 + 30 • LaurentPolynomial.T 40 - 12 • LaurentPolynomial.T 41 + 5 • LaurentPolynomial.T 42 - 3 • LaurentPolynomial.T 43 + LaurentPolynomial.T 44
 
-noncomputable def F_Pauli_5he_denom : ℕ := 64
+def F_Pauli_5he_denom : ℕ := 64
 
 /-- Observable amplitude: net(0) + net(1) — the optimal basis.
     Degree 0 + 1 content of the Gröbner NF. -/

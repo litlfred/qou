@@ -70,7 +70,7 @@ set_compute_dps()
 # canonical energy scale E_0 = m_e/(q₀(q₀−1)). The binding-scale identity is
 # disputed in-repo; we report B under BOTH so the structural conclusion (does
 # symmetrization move B toward AME?) is scale-independent.
-Q_BETA_MEV = mp.mpf("0.78233341")
+Q_BETA_MEV = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
 E0_MEV = _qbeta_e0.order_zero_scaled(M_E_MEV, Q_MP)
 
 ISO = [("D", 1, 1), ("T", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]

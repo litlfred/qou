@@ -416,6 +416,17 @@ def cumulantSeries : ℕ → ℚ
 def truncExpSeries4 (n : ℕ) : ℚ :=
   ∑ m ∈ Finset.range 5, (1 / (Nat.factorial m : ℚ)) * seriesPow cumulantSeries m n
 
+/-- Denominator-free form of the truncated exponential: clearing `4! = 24`
+leaves the integer weights `24, 24, 12, 4, 1 = 4!/m!` (bean qou-dk7p). -/
+theorem twentyFour_mul_truncExpSeries4 (n : ℕ) :
+    (24 : ℚ) * truncExpSeries4 n =
+      24 * seriesPow cumulantSeries 0 n + 24 * seriesPow cumulantSeries 1 n +
+        12 * seriesPow cumulantSeries 2 n + 4 * seriesPow cumulantSeries 3 n +
+          seriesPow cumulantSeries 4 n := by
+  simp only [truncExpSeries4, Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial]
+  push_cast
+  ring
+
 /-- **Direct Cauchy-Series Exponential Cross-Check (`truncExpSeries4_eq_oeis`):**
 `n! · [v^n] (∑_{m=0}^4 C(v)^m / m!) = oeisA301732 n / oeisA301733 n` for `n = 0..4`,
 independently confirming `garoufalidisExpCoeff` without ODE recursion. -/

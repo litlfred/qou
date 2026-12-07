@@ -711,11 +711,10 @@ of `index_mul_ge`; the empty product is `1`, and `0 ≤ index d α 1` is `index_
 theorem index_prod_ge {ι : Type*} (d : σ → ℕ) (α : σ → R) (s : Finset ι)
     (F : ι → MvPolynomial σ R) :
     ∑ i ∈ s, index d α (F i) ≤ index d α (∏ i ∈ s, F i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simpa using index_nonneg d α (1 : MvPolynomial σ R)
-  | insert a s ha ih =>
-      rw [Finset.sum_insert ha, Finset.prod_insert ha]
+  | cons a s ha ih =>
+      rw [Finset.sum_cons, Finset.prod_cons]
       exact le_trans (add_le_add le_rfl ih) (index_mul_ge d α _ _)
 
 /-- Scaling by a unit of `ℤ` — the only scalars the Leibniz expansion produces — leaves the

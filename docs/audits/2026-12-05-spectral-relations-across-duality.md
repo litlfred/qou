@@ -78,3 +78,34 @@ of its coordinate ring at q⁶ = 1 is exactly the locus [3] = 0 where `jimboThre
 
 No measured value entered any proof, nothing was fitted, and no option was chosen by its miss.
 Nothing is wired into production; no core definition changed.
+
+## Addendum: every n (PR #11729, `QOU/Nuclear/JimboEveryN.lean`)
+
+The brute-force route above stops at n = 3. The every-n route works on M ⊗ V for an arbitrary
+U_q(sl₂)-module M (any commutative ring, q a unit):
+
+1. `dbl_spec`: (q² − 1)·R₂₁R = Δ(C) − q⁻¹(C ⊗ 1) on M ⊗ V.
+2. `stepB`: Ř (R₂₁R ⊗ 1) Ř = q·R₂₁R, so the Hecke JM element is L_{i+1} = qⁱ·R₂₁R (`jmL_eq`).
+3. `jm_casimir_every_n`: telescoping over the tower V^{⊗n} gives
+   (q² − 1)J + (1 + q⁻²) = q^{n−1}C for every n, with no hypothesis. This was `jm_casimir_operator`,
+   previously derived from the assumed `TwoRowJimboData`.
+4. `jimboOfCasimirSpectrum` / `jimboTower`: over any commutative ring where q² − 1 and the
+   differences of Casimir eigenvalues are units (a field with q of infinite order is one case),
+   Lagrange idempotents in C build `TwoRowJimboData` for every n. The JM field `J_eq` is now
+   proved. The Lagrange basis is hand-built over the ring (`eq_zero_of_eval_nodes`,
+   `sum_lagBasis`), so no `Field` enters.
+
+The one remaining input is the Casimir minimal polynomial on V^{⊗n}:
+∏_k (C − cas(n − 2k)) = 0 (`hnod`). The naive induction from Q(C′, c) = C′² − [2]cC′ + c² + h² fails
+at the c = cas(0) component, where Q admits the spurious root cas(−1) = 2. Closing it needs the joint
+(C, K) spectrum per component (weights of L(m)) carried through the induction.
+
+### The last input, proved (follow-up PR, `QOU/Nuclear/JimboEveryNMinPoly.lean`)
+
+`hnod` is now a theorem for q generic (q^a − 1 a unit for a ≠ 0): `tower_cas_nodal`, and
+`jimboTowerGeneric` gives `TwoRowJimboData` on V^{⊗n} for every n with no further hypothesis.
+The induction uses the quadratic relation C′² − [2]cC′ + c² + h² = 0 on M ⊗ V, block by block. The
+spurious root cas(−1) = 2 is removed by a weight argument: E and F are nilpotent on V^{⊗N}, K has
+weights q^{N−2i}, and on a weight-q^j vector with Casimir 2 the operator h²FE (or h²EF after the
+Cartan involution) acts by 2 − q^{j+1} − q^{−(j+1)}, a unit for j ≥ 0. So the Casimir-2 part is
+zero. The row "Instance of `TwoRowJimboData`" above is closed for every n.

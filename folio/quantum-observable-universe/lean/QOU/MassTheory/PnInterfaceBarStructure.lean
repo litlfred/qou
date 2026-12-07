@@ -75,19 +75,19 @@ set_option linter.unusedSectionVars false
 variable {K : Type*} [Field K] [CharZero K]
 
 /-- The Markov parameter in convention D, `z = q³/(q²+1)`. -/
-noncomputable def markovZ (q : K) : K := q ^ 3 / (q ^ 2 + 1)
+def markovZ (q : K) : K := q ^ 3 / (q ^ 2 + 1)
 
 /-- The Hecke skein parameter, `h = q - q⁻¹`. -/
-noncomputable def heckeH (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+def heckeH (q : K) : K := QStep.stepTwo q q⁻¹
 /-- The p-p bond factor: a positive crossing contributes `z`. -/
-noncomputable def fPP (q : K) : K := markovZ q
+def fPP (q : K) : K := markovZ q
 
 /-- The n-n bond factor: a negative crossing contributes `z - h`. -/
-noncomputable def fNN (q : K) : K := markovZ q - heckeH q
+def fNN (q : K) : K := markovZ q - heckeH q
 
 /-- The p-n bond factor with weight offset `ε`:
 `(1/2 + ε)·f_pp + (1/2 - ε)·f_nn`. -/
-noncomputable def fPN (q ε : K) : K :=
+def fPN (q ε : K) : K :=
     (1 / 2 + ε) * fPP q + (1 / 2 - ε) * fNN q
 
 /-- **The p-p and n-n factors are bar conjugates.**  `z(q⁻¹) = z(q) - h(q)`,

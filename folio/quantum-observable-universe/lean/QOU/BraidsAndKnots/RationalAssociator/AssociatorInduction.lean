@@ -266,7 +266,7 @@ pentagon. -/
 abbrev AssocTarget (N : ℕ) : Type := (InvIdx N → U4 N) × U4 N × U4 N
 
 /-- The defects of the associator equations for `Φ` in `U4 N`. -/
-noncomputable def assocDefect (N : ℕ) (E Φ : FreeAlgebra ℚ (Fin 2)) : AssocTarget N :=
+def assocDefect (N : ℕ) (E Φ : FreeAlgebra ℚ (Fin 2)) : AssocTarget N :=
   (fun p => eval p.1.1 p.1.2 Φ * eval p.1.2 p.1.1 Φ - 1,
     eval (t N 1 + t N 3) 0 E - eval (t N 1) (t N 0) Φ * eval (t N 1) 0 E *
       eval (t N 3) (t N 1) Φ * eval (t N 3) 0 E * eval (t N 0) (t N 3) Φ,
@@ -275,7 +275,7 @@ noncomputable def assocDefect (N : ℕ) (E Φ : FreeAlgebra ℚ (Fin 2)) : Assoc
 
 /-- The associator equations linearised at `Φ = 1`: Drinfeld's (5.17), (5.18), (5.20) in
 `U4 N` (the hexagon with sign `−`). -/
-noncomputable def assocLin (N : ℕ) : FreeAlgebra ℚ (Fin 2) →ₗ[ℚ] AssocTarget N where
+def assocLin (N : ℕ) : FreeAlgebra ℚ (Fin 2) →ₗ[ℚ] AssocTarget N where
   toFun x :=
     (fun p => eval p.1.1 p.1.2 x + eval p.1.2 p.1.1 x,
       -(eval (t N 1) (t N 0) x + eval (t N 3) (t N 1) x + eval (t N 0) (t N 3) x),
@@ -371,7 +371,7 @@ theorem assocU4_add_iff {d : ℕ} (hd : 1 ≤ d) {E Φ x : FreeAlgebra ℚ (Fin 
   exact ⟨fun h => (add_comm _ _).trans h.2, fun h => ⟨hc, (add_comm _ _).trans h⟩⟩
 
 /-- `assocLin` on `FF d`, the unknowns of the degree-`d` step. -/
-noncomputable def linFF (d : ℕ) : FF d →ₗ[ℚ] AssocTarget (d + 1) :=
+def linFF (d : ℕ) : FF d →ₗ[ℚ] AssocTarget (d + 1) :=
   (assocLin (d + 1)).domRestrict (FF d)
 
 /-- **The named descent hypothesis.** The degree-`d` linear system for extending `Φ` is

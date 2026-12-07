@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morrison-penneys-plavnik2018",
+  "type": "article-journal",
+  "title": "Completion for braided enriched monoidal categories",
+  "author": [
+    {
+      "family": "Morrison",
+      "given": "Scott"
+    },
+    {
+      "family": "Penneys",
+      "given": "David"
+    },
+    {
+      "family": "Plavnik",
+      "given": "Julia"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "number": "arXiv:1809.09782",
+  "note": "ACCESS: arXiv open page; PDF read for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number from the PDF itself). Recalled venue (UNVERIFIED). Verdict at full-read depth: Classifying functor V -> Z(T) is strong iff the V-monoidal category is tensored; completion operation. Enrichment infrastructure, no QOU gap."
+}

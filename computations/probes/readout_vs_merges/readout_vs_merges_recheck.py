@@ -8,6 +8,7 @@ Nothing fitted; AME not read.
 from __future__ import annotations
 import json, os, sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "binding_ceiling_q0"))
 HITS = [  # (A, word in annealer order, note)
@@ -34,7 +35,7 @@ for A, w, note in HITS:
            "schur_weyl_dev": mp.nstr(dev, 3) if dev is not None else "not run (A = 4 cost)",
            "two_A_minus_1": 2 * A - 1}
     out.append(rec)
-    print(json.dumps(rec), flush=True)
+    print(json.dumps(rec, default=_mpf_json_default), flush=True)
 assert all(r["pass_q0"] for r in out)
 from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json  # noqa: E402
 wt = {"probe": "readout_vs_merges", "beans": ["qou-brng"], "scriptFile": os.path.basename(__file__), "data": out}

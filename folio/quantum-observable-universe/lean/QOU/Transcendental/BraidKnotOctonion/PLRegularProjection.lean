@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import QOU.Core.PL.PlaneCollinear
 
 set_option autoImplicit false
 
@@ -39,6 +40,15 @@ slide (`Shape.Simple.exists_slide`, `PLGenericSlide.lean`), into general positio
   `exists_slide`, and a ball has positive measure.
 * `PolygonalLink.exists_deltaEquiv_isRegularProj` — **the theorem of stage 3**.
 
+## Moved to Core
+
+Planar collinearity (`det2`, `Coll`, `coll_of_mem_segment`, `coll_of_two_mem`,
+`eq_of_mem_segment_of_not_coll`) holds over any ordered commutative ring and now lives in
+`QOU.Core.PL.PlaneCollinear` (same names; strangler bean `qou-tnz4`).
+
+Archimedean step: T3 volume_affine_null (general position: a proper affine subspace of `ℝ³` is
+Lebesgue-null, so generic vertex moves avoid the finitely many bad planes).
+
 ## What is NOT proved here
 
 * That the double points are finitely many and transverse (true, see above, not stated).
@@ -57,79 +67,6 @@ open Set MeasureTheory
 noncomputable def pr : R3 →ₗ[ℝ] ℝ × ℝ := (LinearMap.proj 0).prod (LinearMap.proj 1)
 
 @[simp] lemma pr_apply (x : R3) : pr x = (x 0, x 1) := rfl
-
-/-- The determinant of two vectors of the plane. -/
-def det2 (u v : ℝ × ℝ) : ℝ := u.1 * v.2 - u.2 * v.1
-
-/-- **Three points of the plane are collinear.** -/
-def Coll (p q r : ℝ × ℝ) : Prop := det2 (q - p) (r - p) = 0
-
-lemma Coll.swap₁₂ {p q r : ℝ × ℝ} (h : Coll p q r) : Coll q p r := by
-  unfold Coll det2 at *
-  simp only [Prod.fst_sub, Prod.snd_sub] at *
-  linear_combination -h
-
-lemma Coll.swap₂₃ {p q r : ℝ × ℝ} (h : Coll p q r) : Coll p r q := by
-  unfold Coll det2 at *
-  linear_combination -h
-
-lemma Coll.rot {p q r : ℝ × ℝ} (h : Coll p q r) : Coll q r p := h.swap₁₂.swap₂₃
-
-lemma Coll.rot' {p q r : ℝ × ℝ} (h : Coll p q r) : Coll r p q := h.rot.rot
-
-/-- A point of a segment is collinear with its endpoints. -/
-lemma coll_of_mem_segment {p q y : ℝ × ℝ} (hy : y ∈ segment ℝ p q) : Coll p q y := by
-  obtain ⟨a, b, -, -, hab, rfl⟩ := hy
-  obtain rfl : a = 1 - b := by linarith
-  unfold Coll det2
-  simp only [Prod.fst_sub, Prod.snd_sub, Prod.fst_add, Prod.snd_add, Prod.smul_fst,
-    Prod.smul_snd, smul_eq_mul]
-  ring
-
-/-- **Two segments meet in at most one point**, unless the first one's line contains both
-endpoints of the second. -/
-lemma coll_of_two_mem {p₁ p₂ p₃ p₄ y y' : ℝ × ℝ} (hne : y ≠ y')
-    (hy₁ : y ∈ segment ℝ p₁ p₂) (hy₂ : y ∈ segment ℝ p₃ p₄)
-    (hy₁' : y' ∈ segment ℝ p₁ p₂) (hy₂' : y' ∈ segment ℝ p₃ p₄) :
-    Coll p₁ p₂ p₃ ∧ Coll p₁ p₂ p₄ := by
-  have h1 := coll_of_mem_segment hy₁
-  have h2 := coll_of_mem_segment hy₁'
-  obtain ⟨a, b, -, -, hab, rfl⟩ := hy₂
-  obtain ⟨a', b', -, -, hab', rfl⟩ := hy₂'
-  obtain rfl : a = 1 - b := by linarith
-  obtain rfl : a' = 1 - b' := by linarith
-  have hb : b' - b ≠ 0 := by
-    intro h
-    obtain rfl : b' = b := by linarith
-    exact hne rfl
-  unfold Coll det2 at *
-  simp only [Prod.fst_sub, Prod.snd_sub, Prod.fst_add, Prod.snd_add, Prod.smul_fst,
-    Prod.smul_snd, smul_eq_mul] at *
-  constructor
-  · apply (mul_eq_zero.mp _).resolve_right hb
-    linear_combination b' * h1 - b * h2
-  · apply (mul_eq_zero.mp _).resolve_right hb
-    linear_combination -(1 - b') * h1 + (1 - b) * h2
-
-/-- Two segments from a common endpoint `p` in non-collinear directions meet only in `p`. -/
-lemma eq_of_mem_segment_of_not_coll {p q r y : ℝ × ℝ} (h : ¬ Coll p q r)
-    (hy : y ∈ segment ℝ p q) (hy' : y ∈ segment ℝ p r) : y = p := by
-  obtain ⟨a, b, -, -, hab, rfl⟩ := hy
-  obtain ⟨a', b', -, -, hab', he⟩ := hy'
-  obtain rfl : a = 1 - b := by linarith
-  obtain rfl : a' = 1 - b' := by linarith
-  have hb : b = 0 := by
-    by_contra hb
-    apply h
-    unfold Coll det2
-    have e1 := congrArg Prod.fst he
-    have e2 := congrArg Prod.snd he
-    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at e1 e2
-    simp only [Prod.fst_sub, Prod.snd_sub]
-    apply (mul_eq_zero.mp _).resolve_left hb
-    linear_combination -(r.2 - p.2) * e1 + (r.1 - p.1) * e2
-  subst hb
-  simp
 
 /-- `pr` is injective on a segment whose endpoints have different images. -/
 lemma eq_of_pr_eq_of_mem_segment {p q x y : R3} (hpq : pr p ≠ pr q)
@@ -227,7 +164,7 @@ lemma exists_near_not_mem {x : R3} {ε : ℝ} (hε : 0 < ε) {B : Set R3} (hB : 
 /-- **A regular projection** (Reidemeister; Burde–Zieschang 1.12) for the vertical projection
 `pr`: every point of the plane has at most two preimages on the link, and a vertex is the only
 point of the link over its image. -/
-def PolygonalLink.IsRegularProj (L : PolygonalLink R3) : Prop :=
+def PolygonalLink.IsRegularProj (L : PolygonalLink ℝ R3) : Prop :=
   (∀ x ∈ L.carrier, ∀ y ∈ L.carrier, ∀ z ∈ L.carrier, pr x = pr y → pr x = pr z →
       x = y ∨ x = z ∨ y = z) ∧
     ∀ i (j : Fin ((L.comp i).n + 1)), ∀ x ∈ L.carrier, pr x = pr ((L.comp i).v j) →
@@ -240,7 +177,7 @@ variable {σ : Shape}
 /-- The image in the plane of the edge in slot `e`. -/
 def pe (W : σ.Slot → R3) (e : σ.Slot) : Set (ℝ × ℝ) := segment ℝ (pr (W e)) (pr (W (nx e)))
 
-lemma pr_mem_pe {W : σ.Slot → R3} {e : σ.Slot} {x : R3} (hx : x ∈ edgeW W e) :
+lemma pr_mem_pe {W : σ.Slot → R3} {e : σ.Slot} {x : R3} (hx : x ∈ edgeW ℝ W e) :
     pr x ∈ pe W e :=
   pr_mem_segment hx
 
@@ -259,8 +196,8 @@ lemma genPos_empty (W : σ.Slot → R3) : GenPos W ∅ :=
 variable {W : σ.Slot → R3}
 
 /-- **General position of all vertices gives a regular projection.** -/
-theorem GenPos.isRegularProj (hW : Simple W) (hG : GenPos W univ) :
-    (link W hW).IsRegularProj := by
+theorem GenPos.isRegularProj (hW : Simple ℝ W) (hG : GenPos W univ) :
+    (link ℝ W hW).IsRegularProj := by
   have hedge : ∀ e, pr (W e) ≠ pr (W (nx e)) := fun e =>
     hG.inj e trivial (nx e) trivial (nx_ne e).symm
   refine ⟨fun x hx y hy z hz hxy hxz => ?_, fun i j x hx hxv => ?_⟩
@@ -321,9 +258,9 @@ lemma GenPos.incident (hG : GenPos W S) {e x : σ.Slot} (he : e ∈ S) (hne : nx
 /-- **One more vertex in general position.** If the vertices in `S` are in general position
 and `b ∉ S`, then a Δ-equivalent link has the vertices in `insert b S` in general position; only
 the vertex `b` moves. -/
-theorem GenPos.exists_step (hW : Simple W) (hG : GenPos W S) {b : σ.Slot} (hb : b ∉ S) :
-    ∃ (W' : σ.Slot → R3) (h' : Simple W'),
-      DeltaEquiv (link W hW) (link W' h') ∧ GenPos W' (insert b S) := by
+theorem GenPos.exists_step (hW : Simple ℝ W) (hG : GenPos W S) {b : σ.Slot} (hb : b ∉ S) :
+    ∃ (W' : σ.Slot → R3) (h' : Simple ℝ W'),
+      DeltaEquiv (link ℝ W hW) (link ℝ W' h') ∧ GenPos W' (insert b S) := by
   classical
   obtain ⟨ε, hε, hslide⟩ := hW.exists_slide b
   -- the bad positions for `c`
@@ -526,9 +463,9 @@ theorem GenPos.exists_step (hW : Simple W) (hG : GenPos W S) {b : σ.Slot} (hb :
         | exact hfg (h2.trans h3.symm)
 
 /-- **Every finite set of slots can be put in general position** by a Δ-equivalence. -/
-theorem exists_genPos (hW : Simple W) (T : Finset σ.Slot) :
-    ∃ (W' : σ.Slot → R3) (h' : Simple W'),
-      DeltaEquiv (link W hW) (link W' h') ∧ GenPos W' ↑T := by
+theorem exists_genPos (hW : Simple ℝ W) (T : Finset σ.Slot) :
+    ∃ (W' : σ.Slot → R3) (h' : Simple ℝ W'),
+      DeltaEquiv (link ℝ W hW) (link ℝ W' h') ∧ GenPos W' ↑T := by
   classical
   induction T using Finset.induction_on with
   | empty => exact ⟨W, hW, Relation.EqvGen.refl _, by simpa using genPos_empty W⟩
@@ -541,8 +478,8 @@ end Shape
 
 /-- **Stage 3 of issue #8902.** Every polygonal link in `ℝ³` is Δ-equivalent to a polygonal
 link whose vertical projection is regular. -/
-theorem PolygonalLink.exists_deltaEquiv_isRegularProj (L : PolygonalLink R3) :
-    ∃ L' : PolygonalLink R3, DeltaEquiv L L' ∧ L'.IsRegularProj := by
+theorem PolygonalLink.exists_deltaEquiv_isRegularProj (L : PolygonalLink ℝ R3) :
+    ∃ L' : PolygonalLink ℝ R3, DeltaEquiv L L' ∧ L'.IsRegularProj := by
   classical
   obtain ⟨W, h, hΔ, hG⟩ := Shape.exists_genPos L.simple_posOf (Finset.univ)
   rw [Finset.coe_univ] at hG

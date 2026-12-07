@@ -49,6 +49,7 @@ from fractions import Fraction
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import sympy as sp
 from sympy.polys.matrices import DomainMatrix
 
@@ -90,7 +91,7 @@ class Q0Field:
     name = "q0"
 
     def __init__(self, dps=40):
-        mp.mp.dps = max(mp.mp.dps, dps)
+        set_compute_dps(max(mp.mp.dps, dps))
         w = json.loads((REPO / "computations" / "y-lambda-at-q0.witness.json").read_text(encoding="utf-8"))
         assert w["q0Anchor"] == "proton"
         self.q = mp.mpf(w["q0Value"])

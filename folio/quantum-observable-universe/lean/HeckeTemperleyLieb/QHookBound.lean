@@ -53,6 +53,7 @@ theorem qIntReal_eq_canonical (q : ℝ) (m : ℕ) :
     qIntReal q m = QOU.QInteger.qIntBalCl q m := by
   simp [qIntReal, QOU.QInteger.qIntBal, QOU.QInteger.qIntBalCl,
     QOU.Mass.QHookDimensionBalanced.qIntBal, inv_pow]
+  split_ifs <;> ring
 
 /-- For q > 1 and m ≥ 1, [m]_q > 0. -/
 theorem qInt_pos (q : ℝ) (hq : q > 1) (m : ℕ) (hm : m ≥ 1) :

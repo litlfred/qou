@@ -108,7 +108,7 @@ theorem qIntBal_three (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
 /-! ### The Markov parameter -/
 
 /-- Convention-D Markov parameter `z_D = q³/(q²+1)`. -/
-noncomputable def markovZD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
+def markovZD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
 
 /-- The block's `z = q²/[2]` is `z_D`. -/
 theorem markovZD_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hq1 : q ^ 2 + 1 ≠ 0) :
@@ -171,12 +171,12 @@ theorem hookContent_hook (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (m : ℕ) (h
 /-- Coordinates `(a, b)` of `σˢ = a + bσ` in `H₂(q)`, basis `{1, σ}`.
 Multiplying `a + bσ` by `σ` and using `σ² = (q − q⁻¹)σ + 1` gives
 `b + (a + (q − q⁻¹) b) σ`. -/
-noncomputable def h2Pow (q : R) : ℕ → R × R
+def h2Pow (q : R) : ℕ → R × R
   | 0 => (1, 0)
   | s + 1 => ((h2Pow q s).2, (h2Pow q s).1 + (q - q⁻¹) * (h2Pow q s).2)
 
 /-- The Markov trace on `H₂(q)`: `tr(1) = 1`, `tr(σ) = z_D`. -/
-noncomputable def h2Trace (q : R) (s : ℕ) : R := (h2Pow q s).1 + (h2Pow q s).2 * markovZD q
+def h2Trace (q : R) (s : ℕ) : R := (h2Pow q s).1 + (h2Pow q s).2 * markovZD q
 
 /-- `σ` acts on its two eigenlines by `q` and `−q⁻¹`. -/
 theorem h2Pow_eigen (q : R) (hq : q ≠ 0) (s : ℕ) :
@@ -273,14 +273,14 @@ namespace H3
 
 /-- Right multiplication by `σ₁`: `σ₁·σ₁ = (q−q⁻¹)σ₁ + 1`,
 `σ₂σ₁·σ₁ = (q−q⁻¹)σ₂σ₁ + σ₂`, `σ₁σ₂σ₁·σ₁ = (q−q⁻¹)σ₁σ₂σ₁ + σ₁σ₂`. -/
-noncomputable def rs1 (q : R) (v : H3 R) : H3 R :=
+def rs1 (q : R) (v : H3 R) : H3 R :=
   ⟨v.a, v.e + (q - q⁻¹) * v.a, v.ba, v.aba, v.b + (q - q⁻¹) * v.ba,
     v.ab + (q - q⁻¹) * v.aba⟩
 
 /-- Right multiplication by `σ₂`: `σ₂·σ₂ = (q−q⁻¹)σ₂ + 1`,
 `σ₁σ₂·σ₂ = (q−q⁻¹)σ₁σ₂ + σ₁`, `σ₂σ₁·σ₂ = σ₁σ₂σ₁` (braid),
 `σ₁σ₂σ₁·σ₂ = (q−q⁻¹)σ₁σ₂σ₁ + σ₂σ₁`. -/
-noncomputable def rs2 (q : R) (v : H3 R) : H3 R :=
+def rs2 (q : R) (v : H3 R) : H3 R :=
   ⟨v.b, v.ab, v.e + (q - q⁻¹) * v.b, v.a + (q - q⁻¹) * v.ab, v.aba,
     v.ba + (q - q⁻¹) * v.aba⟩
 
@@ -288,18 +288,18 @@ noncomputable def rs2 (q : R) (v : H3 R) : H3 R :=
 def one : H3 R := ⟨1, 0, 0, 0, 0, 0⟩
 
 /-- Coordinates of `γˢ`, `γ = σ₁σ₂` (the `(3, s)` torus braid). -/
-noncomputable def gammaPow (q : R) : ℕ → H3 R
+def gammaPow (q : R) : ℕ → H3 R
   | 0 => one
   | s + 1 => rs2 q (rs1 q (gammaPow q s))
 
 /-- The Markov trace on the basis, as forced by the Markov conditions
 (`markov3_unique`): `tr(1) = 1`, `tr(σᵢ) = z`, `tr(σ₁σ₂) = tr(σ₂σ₁) = z²`,
 `tr(σ₁σ₂σ₁) = z·(1 + (q − q⁻¹) z)`. -/
-noncomputable def markovTr (q z : R) (v : H3 R) : R :=
+def markovTr (q z : R) (v : H3 R) : R :=
   v.e + z * (v.a + v.b) + z ^ 2 * (v.ab + v.ba) + z * (1 + (q - q⁻¹) * z) * v.aba
 
 /-- The trivial character `σᵢ ↦ q`, read on coordinates. -/
-noncomputable def triv (q : R) (v : H3 R) : R :=
+def triv (q : R) (v : H3 R) : R :=
   v.e + q * (v.a + v.b) + q ^ 2 * (v.ab + v.ba) + q ^ 3 * v.aba
 
 section Embed
