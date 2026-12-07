@@ -13,6 +13,7 @@ export default proposition({
   uses: [
     "def:brings-surface",
     "thm:qu-to-qou",
+    "prop:yekutieli-lifting",
   ],
   proofs: ["prf:brings-is-qou"],
 });

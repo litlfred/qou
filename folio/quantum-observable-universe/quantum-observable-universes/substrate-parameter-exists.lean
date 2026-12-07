@@ -110,7 +110,7 @@ noncomputable def ArchimedeanAetherField.ofConstant
 
     The operator is well-defined because:
     - The Reeb decomposition provides d and π_V
-    - The weight decomposition ensures π_H + π_V = id
+    - The contact projections satisfy π_H + π_V = id, with π_H = id − π_V
     - At q₀ = 1: coeff_full = 1, coeff_vert = 0, so d_q = d
     - As q₀ → ∞: coeff_full → 0, coeff_vert → 1, so d_q → π_V ∘ d -/
 structure InterpolatedDifferential (q₀ : ℝ) where
@@ -157,9 +157,10 @@ structure WeightDecomposition (C : Type u) [Category.{v} C]
     [MonoidalCategory C] [Preadditive C] where
   /-- The object of `k`-forms `Ω^k(A)` in `C`. -/
   forms : C
-  /-- The horizontal projection `π_H : Ω^k(A) → Ω^k(A)` (weight-0). -/
+  /-- The weight-zero projection `wt₀ : Ω^k(A) → Ω^k(A)`. -/
   proj_H : forms ⟶ forms
-  /-- The vertical projection `π_V : Ω^k(A) → Ω^k(A)` (non-zero weight). -/
+  /-- The non-zero-weight projection `wt_{≠0} : Ω^k(A) → Ω^k(A)`, distinct
+      from the contact projection `π_V = θ_A ∧ ι_ξ`. -/
   proj_V : forms ⟶ forms
   /-- Complementarity: `π_H + π_V = id`. -/
   complementary : proj_H + proj_V = 𝟙 forms

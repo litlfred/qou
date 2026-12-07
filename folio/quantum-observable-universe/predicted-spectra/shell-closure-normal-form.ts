@@ -8,7 +8,7 @@ export default proposition({
   ],
   label: "prop:shell-closure-normal-form",
   title:
-    "Shell closure as symmetric Poincaré distribution in the Hecke normal form",
+    "Hecke normal form of the sequential nuclear build, with a palindromic histogram at A = 4, 6",
   tags: [
     "shell-closure",
     "normal-form",

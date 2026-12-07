@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-coxeter-strong-exchange",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-coxeter-parabolic-transversal"
+  ],
   "cites": [
     "references/kassel1995",
     "references/jones1987"

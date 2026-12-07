@@ -15,5 +15,7 @@
   "S_minus_zD": "(-q**3 + q)/(q**2 + 1)",
   "S_minus_tau_e": "0"
  },
- "ratio_ex1_over_ex2": "q**2"
+ "ratio_ex1_over_ex2": "q**2",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy identities in the symbol q; no pin is read"
 }

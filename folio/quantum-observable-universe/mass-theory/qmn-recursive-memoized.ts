@@ -1,7 +1,7 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:qmn-recursive-memoized",
+export default remark({
+  label: "rem:qmn-recursive-memoized",
   title:
     "Recursive memoised q-Murnaghan-Nakayama: $50\\times$ speedup + storage reduction for batch character evaluation",
   lean: {
@@ -19,6 +19,7 @@ export default proposition({
     "atom-knot-id",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Reclassified from a proposition to a remark: its only support is a fit or a comparison with measured data, so it is not proved (owner card 2026-12-07, thread \"Write mass-theory narrative proofs\")." },
     {
       kind: "caveat",
       date: "2026-11-24",

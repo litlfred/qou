@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/prop-descent-eigenspaces",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-delta-max-uniform-bound"
+  ],
   "cites": [
     "references/kassel1995",
     "references/leitner2026"

@@ -1419,6 +1419,42 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fef898e9c020",
+          "ts": "5a7e3edc94bb",
+          "lean": "920312b73df1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:49:17.000Z",
+        "reviewed_sha": "3c2a9a7ea47f5efa29a2a72fa6c45154fce9f938",
+        "evidence": "The weight choices (W) and the conjectural scale (C) are stated in the statement."
+      },
+      {
+        "field_hash": {
+          "md": "fef898e9c020",
+          "ts": "08b81bc4b046",
+          "lean": "920312b73df1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:28.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. The weight choices (W) and the conjectural scale (C) are stated in the statement."
       }
     ],
     "da-non-sequitur": [
@@ -2020,6 +2056,42 @@
         "severity": "minor",
         "evidence": "L38 and L47 open with the same sentence frame - \"The three invariants correspond to the three [extremal] Wedderburn blocks of $H_n(R,q)$\" - the second silently inserting \"extremal\" and thereby correcting the first. The first statement is wrong for $n \\ge 4$ (the algebra has $p(n)$ blocks).",
         "notes": "proposed: delete the L38 sentence and let the table be introduced by the corrected L47 paragraph."
+      },
+      {
+        "field_hash": {
+          "md": "fef898e9c020",
+          "ts": "5a7e3edc94bb",
+          "lean": "920312b73df1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:49:17.000Z",
+        "reviewed_sha": "3c2a9a7ea47f5efa29a2a72fa6c45154fce9f938",
+        "evidence": "The duplicated 'The three invariants correspond to the three Wedderburn blocks' frame is gone: the first is now 'What the theorem proves is ...', the second 'The three blocks are the extremal ones ...'."
+      },
+      {
+        "field_hash": {
+          "md": "fef898e9c020",
+          "ts": "08b81bc4b046",
+          "lean": "920312b73df1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:28.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. The duplicated 'The three invariants correspond to the three Wedderburn blocks' frame is gone: the first is now 'What the theorem proves is ...', the second 'The three blocks are the extremal ones ...'."
       }
     ],
     "trap-performed-warmth": [
@@ -2090,6 +2162,42 @@
         "severity": "major",
         "evidence": "Block-final unqualified claim: \"*All quantities are derived from $q_0$ and $m_e$. The formula has zero fitted parameters.*\" The formula's own first three terms are $Z\\,m_\\mathfrak{p} + N\\,m_\\mathfrak{n} + Z\\,m_e$, so $m_\\mathfrak{p}$ and $m_\\mathfrak{n}$ enter as constituent inputs and are not derived from $(q_0, m_e)$ within this block.",
         "notes": "proposed (structural, not applied - math-adjacent): scope to the binding functional, e.g. \"The binding functional's three weights are functions of $q_0$ alone and its scale is fixed by $m_e$; no weight is fitted.\" The constituent masses need a separate provenance sentence."
+      },
+      {
+        "field_hash": {
+          "md": "fef898e9c020",
+          "ts": "5a7e3edc94bb",
+          "lean": "920312b73df1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:49:17.000Z",
+        "reviewed_sha": "3c2a9a7ea47f5efa29a2a72fa6c45154fce9f938",
+        "evidence": "Closing line now reads 'Given (W) and (C), all quantities are fixed by q_0 and m_e, and the formula has no fitted parameter', qualified by the named inputs."
+      },
+      {
+        "field_hash": {
+          "md": "fef898e9c020",
+          "ts": "08b81bc4b046",
+          "lean": "920312b73df1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:28.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. Closing line now reads 'Given (W) and (C), all quantities are fixed by q_0 and m_e, and the formula has no fitted parameter', qualified by the named inputs."
       }
     ],
     "trap-nonspeakable": [

@@ -13,7 +13,7 @@ import Mathlib.Data.Nat.Notation
 *(2) **Exceptional object**: at each degeneration locus of `r_n`,
 `ker(r_n|_S) ≅` a simple object of `𝐂` (archimedean: `ℙ¹(ℂ) ≅ S²`).*
 
-*(3) **Involution symmetry**: the descent involution `τ̂_n` restricts
+*(3) **Descent projection**: the descent projection `τ̂_n` restricts
 to an endomorphism of `∂A_n`, whose fixed subobjects coincide with
 the monodromy fixed points of the quantum characteristic classes.*
 

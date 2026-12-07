@@ -16,7 +16,7 @@ The q-deformed R2 is the engine of nuclear physics:
 At q = 1 (classical): T² = 1, no binding.
 At the substrate parameter q: T² = 0.209T + 1, splitting the degeneracy.
 
-LaTeX label: `prop:reidemeister-action-table`
+LaTeX label: `rem:reidemeister-action-table`
 
 ## References
 

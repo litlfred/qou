@@ -31,6 +31,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Restated on the owner's card of 2026-12-07 15:51Z (\"Keep clauses 1-2, retire clause 3\"; bean `qou-z4ti`): clauses 1 (pole-to-tetrahedron bijection) and 2 (asymptotic Bloch–Wigner) stay; clause 3, the mass formula through the superseded scalar density $\\rho_q$, and the superseded banner were retired to fsh-guts (`retired-blocks/mass-theory/2026-12-07/algebraic-geometric-dilog-equivalence-clause3.md`). The Lean carrier never encoded clause 3.",
+    },
+    {
       kind: "note",
       date: "2026-11-21",
       body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner: fix issues): Three in-body citations of the later conjecture were replaced by a reference to the new opening conditional banner (the block already states it \"is stated conditionally on its open inputs\", one of which this conjecture supplies). Verbatim: note on n, \"the carrier of the bijection\\n([shared-denominator cusp holonomy](#conj:shared-denominator-cusp-holonomy),\\ntable row 4)\"; dictionary, \"The bijection between the rows is the content of\\n([shared-denominator cusp holonomy](#conj:shared-denominator-cusp-holonomy)).\"; conjectural standing, \"the matched-cusp volume identification supplied by\\n([shared-denominator cusp holonomy](#conj:shared-denominator-cusp-holonomy)).\". The banner title previously read \"**Conjecture (Algebraic-geometric dilogarithm equivalence).**\".",

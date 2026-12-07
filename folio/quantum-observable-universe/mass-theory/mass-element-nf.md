@@ -7,26 +7,30 @@ length filtration** on the NF basis.
 ## Statement
 
 **Proposition (conditional on [Mass endomorphism conjecture](#conj:mass-endomorphism)).**
-*For any particle with braid representative $\beta$ in
-$H_3(R, q)$, the Hecke mass element has the NF decomposition:*
+*Let $\beta$ be the braid representative of a particle in $H_3(R, q)$, with normal-form basis $\{\gamma = \mathbf{1},\ \sigma_0,\ \sigma_1,\ L_+ = \sigma_0\sigma_1,\ L_- = \sigma_1\sigma_0,\ e^- = \sigma_0\sigma_1\sigma_0\}$, and write $\Phi_{\mathrm{mass}}(\beta) = \Phi^{\mathrm{desc}}(\beta) + \Phi^{\mathrm{trans}}(\beta)$ for its descended and transient parts. Assume:*
+
+1. *(Level-$0$ filtration.) The fibre functor carries the descended summand $\mathrm{im}\,\hat\tau_0$ into $H_1(q) = \mathrm{span}\{\gamma\}$ and the transient summand $\ker\hat\tau_0$ into $\mathrm{span}\{\sigma_0, \sigma_1, L_+, L_-, e^-\}$.*
+2. *(Swap symmetry.) $\Phi_{\mathrm{mass}}(\beta)$ is fixed by the swap automorphism $s$ of $H_3(R, q)$ with $s(\sigma_0) = \sigma_1$, $s(\sigma_1) = \sigma_0$.*
+
+*Then there are $a_0, a_1, a_3, a_5 \in R$ with $\Phi^{\mathrm{desc}}(\beta) = a_0\,\gamma$ and*
 
 $$
-  \Phi_{\mathrm{mass}}(\beta)
+  \Phi^{\mathrm{trans}}(\beta)
   =
   a_1(\beta)\,(\sigma_0 + \sigma_1)
   +
   a_3(\beta)\,(L_+ + L_-)
   +
-  a_5(\beta)\, e^-
+  a_5(\beta)\, e^- ,
 $$
 
-*with $a_0 = 0$ ($\gamma$ coefficient vanishes).  The
-coefficients $a_1, a_3, a_5 > 0$ depend on the specific
-particle through its brane tower weights.*
+*so the transient part has zero $\gamma$ coefficient, and $\Phi_{\mathrm{mass}}(\beta) = a_0\,\gamma + \Phi^{\mathrm{trans}}(\beta)$.*
+
+For the particles evaluated below the three transient coefficients are positive, $a_1, a_3, a_5 > 0$, and they depend on the particle through its brane-tower weights; this is a numerical reading at the aether parameter, not part of the proposition.
 
 ## Vanishing of $\gamma$ (photon masslessness)
 
-The :refterm[descent]{#descent} involution $\hat\tau_n$ at the first brane level
+Hypothesis 1 says that the :refterm[descent projection]{#descent-involution} $\hat\tau_0$ at the first brane level
 projects onto the $H_1(q)$ content of $H_3(R, q)$.  Since
 $H_1(q) = \mathrm{span}\{\gamma\}$ (the identity is the
 only degree-0 element), the descended component at level
@@ -34,13 +38,14 @@ only degree-0 element), the descended component at level
 therefore has zero $\gamma$ coefficient — it lives in
 $\ker(\hat\tau_0) = \mathrm{span}\{\sigma_0, \sigma_1, L_+, L_-, e^-\}$.
 
-Since all brane levels $n \geq 1$ contribute to
-$\ker(\hat\tau_{n-1})$, and the accumulated mass element is
-the sum over all levels, the total $\Phi_{\mathrm{mass}}$
-inherits $a_0 = 0$ from the first-level filtration.
+The descended part is not zero: it is the multiple $a_0\,\gamma$
+of the identity. The vanishing is a statement about the transient
+part, the genuinely new content of $\Phi_{\mathrm{mass}}$ at the
+first level.
 
 This is the **NF statement that the photon is massless**:
-the mass endomorphism has zero projection onto $\gamma$.
+the transient part of the mass endomorphism has zero projection
+onto $\gamma$.
 
 ## Degree filtration and cycling
 
@@ -53,7 +58,7 @@ The NF basis has word lengths (degrees):
 |   $2$  |      $L_+, L_-$      | $n = 2, 5, 8, \ldots$ |
 |   $3$  |         $e^-$        | $n = 3, 6, 9, \ldots$ |
 
-The :refterm[descent]{#descent} involution at level $n$ kills elements of degree
+In the brane-tower reading, which is not derived here, the :refterm[descent projection]{#descent-involution} at level $n$ kills elements of degree
 $\leq (n-1) \bmod 3$, so the transient contribution at level
 $n$ lives in degree $(n \bmod 3)$ elements.  The tower cycles
 through degrees $1 \to 2 \to 3 \to 1 \to 2 \to 3 \to \cdots$,
@@ -61,6 +66,8 @@ accumulating contributions to $\sigma_i$, then $L_\pm$, then
 $e^-$, repeating.
 
 ## Explicit NF for the electron
+
+The following evaluation is a numerical reading of the degree-cycling picture, not part of the proposition. It groups the whole series, descended and transient parts together, so its coefficients are not those of $\Phi^{\mathrm{trans}}$ alone.
 
 For the electron (trefoil, $\mathrm{Li}_2(q^{-2})/\hbar_q^2$
 mass formula), grouping the $\mathrm{Li}_2$ series by

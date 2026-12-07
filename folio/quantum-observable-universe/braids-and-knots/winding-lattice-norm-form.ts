@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:winding-lattice-norm-form",
+  proofs: ["prf:winding-lattice-norm-form"],
   title:
     "The winding lattice of a braid-word geodesic: $\\mathrm{Im}\\,\\mathfrak{V}_{4_1}$ is the norm form of $\\mathbb{Z}[\\sqrt3]$",
   lean: { ref: "qou:QOU.QBeta.WindingLatticeNormForm.winding_lorentz_form" },

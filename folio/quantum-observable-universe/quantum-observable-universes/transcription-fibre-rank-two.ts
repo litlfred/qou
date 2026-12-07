@@ -3,6 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:transcription-fibre-rank-two",
   title: "Classical specialization forces fibre rank two and rational emergent unitarity",
+  proofs: ["prf:transcription-fibre-rank-two"],
   lean: {
     ref: "qou:QOU.Core.FunctorialModels.rank_two_and_emergent_unitarity",
     validation: "leanok",

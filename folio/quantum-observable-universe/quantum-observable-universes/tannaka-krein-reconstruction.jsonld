@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tannaka-krein-reconstruction"
+  ],
   "cites": [
     "references/woronowicz1988",
     "references/deligne1990",

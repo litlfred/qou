@@ -8,7 +8,7 @@
 | **Borromean row** | **theorem** | [The depth correspondence conditionally reduces to the Volume Conjecture at Borromean rings](#conj:b1-hyperbolic-rows-theorem) (+ van der Veen 2008) |
 | **Whitehead row** | **theorem** | [The depth correspondence conditionally reduces to the Volume Conjecture at Borromean rings](#conj:b1-hyperbolic-rows-theorem) (+ Murakami 2002) |
 | **Hecke-Baer-* at generic $q$** | **theorem** | [Iwahori--Hecke algebra $H_n(q)$ is a Baer-*-ring at generic $q$](#prop:hecke-baer-star-generic) (+ exact failure locus) |
-| **Bridge map at $n \leq 4$** | **theorem** | [Two-filtration bridge map verified at small partitions ($n \leq 4$)](#prop:two-filtration-bridge-small-cases) |
+| **Bridge map at $n \leq 4$** | **theorem** | [Two-filtration bridge map verified at small partitions ($n \leq 4$)](#rem:two-filtration-bridge-small-cases) |
 | **Joint Galois $\times$ braid action, all cells** | theorem on cells with a central factorisation; conjectural in general | [Joint motivic-Galois $\times$ braid action commutes on cells with a central factorisation](#prop:joint-galois-braid-discharged) |
 | **$\mathrm{Im}\,\mathrm{Li}_3(\zeta_5) = 4\pi^{3}/125$** | **theorem** | [Trilogarithm imaginary part at $\zeta_5$](#prop:bring-trilog-imaginary-tate-rational) |
 | **$\mathrm{Cl}_3(2\pi/5) + \mathrm{Cl}_3(4\pi/5) = -(12/25)\zeta(3)$** | **theorem** | [Cl$_3$(2$\pi$/5) + Cl$_3$(4$\pi$/5) = $-$(12/25)$\zeta$(3)](#prop:cl3-zeta5-orbit-sum-identity) |

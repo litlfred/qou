@@ -2704,6 +2704,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "rossmann-invariant-eigendistributions-2" },
   { id: "ki6c" },
   { id: "kirby1978" },
+  { id: "fennrourke1979" },
   { id: "lee-vanderveen-colored-jones-polynomials-wit" },
 
   // ── Library intake batch 6 (2026-08-16) ─────────────────────────────
@@ -3961,6 +3962,29 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "joyce1998" },
   // ── A2 planar algebras, colour W spider test (issue #12650, 2026-12-07) ──
   { id: "evans-pugh2010a2planar" },
+  // ── Outside citation review of the 2026-12-07 open-questions leads (verified 2026-12-07) ──
+  { id: "kasahara2008-jones-faithfulness" },
+  { id: "meyer1996-q-minkowski-wave" },
+  { id: "bharathram-birman-brendle2026-burau4" },
+  { id: "lohitsiri-tong2020-hypercharge-flt" },
+  { id: "geng-marshak1989" },
+  { id: "minahan-ramond-warner1990" },
+  { id: "etingof-kannan2021-symmetric-tensor-categories" },
+  { id: "candelori2018-chevalley-weil" },
+  { id: "strohmaier-uski2013" },
+  { id: "novichkov-penedo-petcov-titov2019-modular-a5" },
+  { id: "feruglio2017-modular-neutrinos" },
+  { id: "connes-marcolli2004-motivic-galois" },
+  { id: "drinfeld1991-gal-qbar" },
+  { id: "huybrechts2005-complex-geometry" },
+  { id: "yang-yau1980" },
+  // 2026-12-07: Fefferman fibre obstruction to the gravitational-coupling conjecture (bean qou-5fdx).
+  { id: "graham1987" },
+  { id: "cap-gover2006" },
+  { id: "bonahon-wong2011" },
+  { id: "bullock-przytycki2000" },
+  { id: "koornwinder2007aw3" },
+  { id: "koornwinder1993" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

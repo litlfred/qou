@@ -204,5 +204,7 @@
   "D1": true,
   "D2": true,
   "D3": true
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact integer, fmpz_poly and Fraction arithmetic in the symbol q; no pin is read"
 }

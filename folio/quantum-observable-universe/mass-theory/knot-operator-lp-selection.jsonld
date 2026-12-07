@@ -22,6 +22,9 @@
     "papers/quantum-observable-universe/blocks/def-crossing-energy",
     "papers/quantum-observable-universe/blocks/prop-operator-selection-lp"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-knot-operator-lp-selection"
+  ],
   "tags": [
     "lp-dual",
     "sdp",

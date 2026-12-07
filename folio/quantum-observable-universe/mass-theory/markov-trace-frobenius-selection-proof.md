@@ -1,10 +1,12 @@
+The proof separates two questions: which trace is fixed once $z$ is fixed, and which $z$ is fixed by the fibre. The first is answered by the Markov axioms alone, through an induction that peels the top generator. The second needs two further inputs, the row cap and faithfulness, which turn the level-3 axioms into equations whose only admissible solution is $z = q^{3}/(q^{2}+1)$. Along the way, the trace at that parameter is degenerate on $H_n$, and Step 1 shows why that does no harm.
+
 Throughout, $R$ is a field containing $\mathbb{Q}(q)$ and $q$ is
 generic: no quantum integer
 $[k]_q = (q^k - q^{-k})/(q - q^{-1})$ vanishes for $k \geq 1$. (Because $z = q^{3}/(q^{2}+1)$ is rational in $q$, nothing below requires adjoining $q^{1/2}$ or leaving
 $\mathbb{Q}(q)$.) Write
 $z$ for the Markov parameter of the framework normalisation
-$\mathrm{tr}_M(\sigma_i) = z$ — deliberately left **undetermined**
-here, since Step 3b derives it rather than stipulating it — and a
+$\mathrm{tr}_M(\sigma_i) = z$, left undetermined
+here because Step 3b derives it rather than stipulating it, and a
 *Markov trace* means a compatible family of linear functionals
 $\tau \colon H_n(R, q) \to R$, one for each level $n$ of the tower
 $H_1 \subset H_2 \subset \cdots$, satisfying
@@ -47,11 +49,9 @@ $$
 $$
 
 so the form is non-degenerate exactly when every $w_\lambda \neq 0$,
-and in general its radical is the *sum of the annihilated blocks* — a
-two-sided ideal, on which $\tau$ itself vanishes identically (the
-surviving characters $\chi_\mu$ are zero there). This is the statement
-that matters below: the radical is not an obstruction to determining
-$\tau$, it is a set of blocks $\tau$ ignores.
+and in general its radical is the sum of the annihilated blocks. This is a
+two-sided ideal on which $\tau$ itself vanishes identically, since the
+surviving characters $\chi_\mu$ are zero there. So a degenerate form does not prevent $\tau$ from being determined: the radical consists of blocks on which $\tau$ is zero, and Step 2 uses this when the radical of $\mathrm{tr}_M$ turns out to be non-zero.
 
 **Step 2: existence, and the radical of $\mathrm{tr}_M$.**
 Jones (\cite{jones1987}, Theorem 6.1) constructs, for the parameter
@@ -73,8 +73,8 @@ value ([Markov axioms](#rem:markov-axioms-primitive)). This is the
 Ocneanu weight formula at framing ratio $a^2 = z/z_{-}$ \cite{jones1987}.
 
 A numerator factor vanishes exactly when $z/z_{-} = q^{-2c(x)}$. The
-argument that this fails at generic $q$ is a statement about generic
-$z$, and the QOU parameter is **not** generic: at
+usual argument that this never happens is a statement about generic
+$z$, and the parameter here is not generic: at
 $z = q^{3}/(q^{2}+1)$ one computes $z_{-} = 1/(q(q^{2}+1))$ and
 therefore
 
@@ -88,7 +88,7 @@ $$
 
 an identity in $q$, with no $q_0$ involved. So the vanishing
 condition reads $q^{4} = q^{-2c(x)}$, i.e. $c(x) = -2$: the numerator
-vanishes on cells of content $-2$ — those in position $(r+2, r)$ —
+vanishes on cells of content $-2$, those in position $(r+2, r)$,
 and on no others, and a Young diagram contains such a cell if and
 only if it has at least three rows. Hence
 
@@ -101,7 +101,7 @@ $\langle x, y \rangle = \mathrm{tr}_M(xy)$ is exactly
 $\bigoplus_{\ell(\lambda) \geq 3} M_{d_\lambda}(R)$, the
 Temperley–Lieb ideal $I_n$. Wenzl's non-degeneracy lemma
 (\cite{wenzl1988}, Lemma 2.4) applies to the generic-$z$ Ocneanu
-trace and is **not** available at the QOU parameter; the
+trace and is not available at this parameter; the
 corresponding true statement is that the descended pairing on
 $\mathrm{TL}_n(q) = H_n(q)/I_n$ is non-degenerate.
 
@@ -145,11 +145,10 @@ $$
 
 using M2, then M3, then the inductive hypothesis, then M3 and M2
 again for $\mathrm{tr}_M$. By linearity, $\tau = \mathrm{tr}_M$ on
-$H_n(R, q)$. Note what this induction does **not** use: at no point
-is non-degeneracy of either functional invoked. Uniqueness at a fixed
+$H_n(R, q)$. The induction never invokes non-degeneracy of either functional. Uniqueness at a fixed
 $z$ is a consequence of M1–M3 alone, which is why it is untouched by
-the degeneracy that $z = q^{3}/(q^{2}+1)$ introduces — and equally why it cannot,
-by itself, select $z$. Note also that no separate axiom is needed for negative
+the degeneracy that $z = q^{3}/(q^{2}+1)$ introduces, and also why it cannot
+by itself select $z$. Note also that no separate axiom is needed for negative
 crossings: the quadratic relation
 $\sigma_{n-1}^{-1} = \sigma_{n-1} - (q - q^{-1})$ yields the
 negative-stabilisation value
@@ -183,8 +182,8 @@ faithfulness $y_{(2,1)} \neq 0$ (a channel the fibre supplies is
 genuinely carried). Eliminating gives $y_{(3)} = 1 - 2 y_{(2,1)}$,
 then $z = q - [2]_q \, y_{(2,1)}$, then
 $y_{(2,1)} \bigl([2]_q^{2} y_{(2,1)}\bigr) = y_{(2,1)}$; cancelling
-the nonzero $y_{(2,1)}$ — the one place faithfulness is used, and
-where the spurious branch dies — yields
+the nonzero $y_{(2,1)}$, which is the one place faithfulness is used and
+the step that removes the spurious branch, yields
 
 $$
   [2]_q^{2} \, y_{(2,1)} \;=\; 1,
@@ -196,9 +195,9 @@ $$
 
 that is, $y = \bigl([4]_q/[2]_q^{3}, \ 1/[2]_q^{2}, \ 0\bigr)$ and
 $z = q^{3}/(q^{2}+1)$. Without faithfulness the
-system also admits $y = (1, 0, 0)$ at $z = q$ — the trivial
+system also admits $y = (1, 0, 0)$ at $z = q$. This is the trivial
 character, which annihilates the two-row block as well and gives
-$z [2]_q = q^{2}+1$ — so the hypothesis is load-bearing and its
+$z [2]_q = q^{2}+1$, so the hypothesis is load-bearing and its
 omission makes the conclusion false rather than unprovable.
 
 Level $3$ is the first level at which this argument can run: at
@@ -260,11 +259,10 @@ Step 3b the Markov axioms together with those last two conditions
 force $z \, [2]_q = q^{2}$ and the weight
 vector; by Steps 1–3 the functional is then unique on the whole
 tower; by Step 2 its form has radical exactly $I_n$, on which the
-functional vanishes, so it descends to a non-degenerate — indeed
-symmetric Frobenius — pairing on $\mathrm{TL}_n(q)$.
+functional vanishes, so it descends to a non-degenerate pairing on $\mathrm{TL}_n(q)$, which is a symmetric Frobenius form.
 
 What is *not* claimed: that $\mathrm{tr}_M$ is non-degenerate on
 $H_n(R, q)$ (it is not, for $n \geq 3$), that non-degeneracy selects
-it (it does not — every nowhere-vanishing weight vector gives a
+it (it does not: every nowhere-vanishing weight vector gives a
 non-degenerate form), or that the antecedent is established (the
 fibre-categorical premise is open). $\blacksquare$

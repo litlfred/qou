@@ -12,7 +12,7 @@ export default proposition({
   ],
   label: "prop:box-braid-irreducibility",
   title:
-    "The $\\gamma\\gamma \\to \\nu\\nu^{\\sigma}$ box braid is irreducible",
+    "The $T_{3,5}$ box braid is minimal: crossing number $10$ and braid index $3$",
   tags: [
     "neutrino",
     "stability",
