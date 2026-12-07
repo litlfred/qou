@@ -497,3 +497,24 @@ Predictions (before any run):
 - P23: mean |B_pred − B_AME|/B_AME over the measured set is no worse than production's.
 - P24: the magic-distance dip of radial + shell is smaller in size than production's
   (Z: +3.9 MeV overbound; N: 2.0 MeV underbound).
+
+## Addendum 2026-12-07 01:30Z: D20, do the S2n shell gaps select the spin-orbit strength C or C/2? (written before `half_c_gap_probe.py` exists)
+
+Leads: N43 (spin-orbit factor 1/2, a convention with no derivation; the 5He comparison of 2026-12-05 favours C = −(q₀−1)/2) and the
+D19 overshoot at N = 126 (8.49 MeV against AME 3.63). Bean qou-jn4w. Literature: Mayer 1949, Haxel–Jensen–Suess 1949 (l·s fitted);
+Nilsson V = −κħω(2l·s + μ(l² − ⟨l²⟩)), so C = −2κ (corpus definition, `nilssonCentroidLevel`); Bertsch et al. 2009 and the standard
+shell-model reading that the N = 50, 82, 126 gaps are opened by the spin-orbit intruders g9/2, h11/2, i13/2, so the gap size moves with C.
+
+Setup: exactly D19 (`surface_gap_probe.py`): S2n drop G(N) averaged over even-Z nuclides with A ≥ 40 at N = 20, 28, 50, 82, 126, F1
+production baseline plus the D12a shell energy at range λ̄_π/2 (k = 2), width γ = 1.2, with one change: the l·s coefficient.
+Arms: **H1** C = −(q₀−1) (reproduces D19 k = 2: 3.02, 4.83, 8.49 at N = 50, 82, 126), **H2** C = −(q₀−1)/2, **H0** C = 0 (control).
+Level positions are float64 as in D11–D19 (diagnostic, existing machinery); statistics mpmath. AME2020 is the comparison boundary only.
+Nothing is fitted or wired.
+
+Predictions (before any run):
+- P37: |G_H2(126) − AME(126)| < |G_H1(126) − AME(126)|.
+- P38: H2 keeps the gaps: G_H2(50) ≥ 2.5 and G_H2(82) ≥ 2.5 MeV.
+- P39: summed over N = 50, 82, 126, Σ|G − AME| is smaller for H2 than for H1.
+- P40 (control): H0 has G(50) < 1.5 and G(82) < 1.5 MeV (the gaps need the spin-orbit term at all).
+My expectation: P40 holds, P37 holds, P38 fails at N = 50 (the g9/2 gap is the most C-sensitive). If P37–P39 hold, the shell gaps give a
+second, independent comparison favouring the half (with 5He); that is still not a derivation of the 1/2, and nothing would be wired.
