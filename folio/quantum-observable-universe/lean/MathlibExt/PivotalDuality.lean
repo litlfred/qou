@@ -201,6 +201,51 @@ theorem pivScalar_eq_id : (pivScalar : 𝟙_ C ⟶ 𝟙_ C) = 𝟙 _ := by
   simp only [Category.assoc, Iso.hom_inv_id_assoc, cancel_epi] at key
   exact (cancel_mono (pivotorApp (𝟙_ C)).hom).mp (key.symm.trans (Category.id_comp _).symm)
 
+/-- **The pivotor carries the evaluation of `X` to that of `Xᘁᘁ`**:
+`(a_{Xᘁ} ⊗ a_X) ≫ ε_{Xᘁᘁ} = ε_X`, written with the transported evaluation of `Xᘁ`. -/
+theorem whiskerLeft_pivotor_pivEv (X : C) :
+    ((HasRightDual.rightDual X) ◁ (pivotorApp X).hom) ≫ pivEv (HasRightDual.rightDual X)
+      = ε_ X (HasRightDual.rightDual X) := by
+  have hd := pivEv_dinat (ε_ X (HasRightDual.rightDual X))
+  rw [pivEv_tensor, ← MonoidalCategory.whiskerLeft_comp_assoc] at hd
+  have hu := congrArg (fun t => (ρ_ _).inv ≫ (_ ◁ unitCoev) ≫ t) hd
+  simp only [] at hu
+  rw [← MonoidalCategory.whiskerLeft_comp_assoc,
+    rightAdjointMate_evaluation] at hu
+  have hr : (ρ_ ((HasRightDual.rightDual X) ⊗ X)).inv
+        ≫ ((HasRightDual.rightDual X) ⊗ X) ◁ unitCoev
+        ≫ (ε_ X (HasRightDual.rightDual X) ▷ unitDual C) ≫ pivEv (𝟙_ C)
+      = ε_ X (HasRightDual.rightDual X) ≫ pivScalar := by
+    unfold pivScalar
+    rw [whisker_exchange_assoc, ← rightUnitor_inv_naturality_assoc]
+  rw [hr, pivScalar_eq_id, Category.comp_id] at hu
+  rw [← hu]
+  have hs := pivEv_snake X
+  calc _ = (HasRightDual.rightDual X) ◁ ((ρ_ X).inv ≫ ((ρ_ X).hom ≫ (pivotorApp X).hom))
+        ≫ pivEv (HasRightDual.rightDual X) := by simp
+    _ = _ := by rw [← hs]; monoidal
+
+/-- **The pivotor is compatible with duality**: `a_{Xᘁ} ≫ (a_X)ᘁ = 𝟙`.  Derived from the
+monoidality field `pivotor_tensor` alone (EGNO, *Tensor Categories*, §4.7; the monoidal natural
+isomorphism `𝟭 ≅ ᘁᘁ` respects duals). -/
+theorem pivotor_rightDual_comp (X : C) :
+    (pivotorApp (HasRightDual.rightDual X)).hom ≫ rightAdjointMate (pivotorApp X).hom
+      = 𝟙 _ := by
+  apply whiskerRight_evaluation_injective (Y' := X)
+  have h := whiskerLeft_pivotor_pivEv X
+  unfold pivEv at h
+  rw [whisker_exchange_assoc, ← rightAdjointMate_comp_evaluation] at h
+  simp only [comp_whiskerRight, Category.assoc, id_whiskerRight, Category.id_comp]
+  exact h
+
+/-- The same, solved for the pivotor of the dual: `a_{Xᘁ} = (a_X⁻¹)ᘁ`. -/
+theorem pivotor_rightDual (X : C) :
+    (pivotorApp (HasRightDual.rightDual X)).hom = rightAdjointMate (pivotorApp X).inv := by
+  have h1 : rightAdjointMate (pivotorApp X).hom ≫ rightAdjointMate (pivotorApp X).inv = 𝟙 _ := by
+    rw [← comp_rightAdjointMate, Iso.inv_hom_id, rightAdjointMate_id]
+  rw [← Category.comp_id (pivotorApp _).hom, ← h1, ← Category.assoc, pivotor_rightDual_comp,
+    Category.id_comp]
+
 end Pivotal
 
 end MathlibExt
