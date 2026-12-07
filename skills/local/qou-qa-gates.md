@@ -77,7 +77,10 @@ runs every source-level Lean audit and writes one record per gate to
   (also run by `scripts/check-sidecars.sh`). It runs every `strict`
   drain-only ratchet (`--list` names them), among them transcendental boundary,
   Coev routing, divided powers, base ring (§7c, ring first), local classical
-  use, named choices, non-exact compute and MathlibExt namespace. Red means this tree added something across a line that only drains.
+  use, named choices, non-exact compute and MathlibExt namespace, and the other
+  strict rows of `lean-qa.py`, among them [`result-completeness`](result-completeness.md)
+  (every result is proved here with agreeing narrative and Lean, a tracked
+  conjecture, or `provedIn` an external paper; owner 2026-12-07). Red means this tree added something across a line that only drains.
   Fix at the source; never rebaseline to grow a baseline.
 - **Diff-scoped, on every Lean commit and every PR:**
   `python3 scripts/strangler-ratchet-diff.py` runs the same strict ratchets on
