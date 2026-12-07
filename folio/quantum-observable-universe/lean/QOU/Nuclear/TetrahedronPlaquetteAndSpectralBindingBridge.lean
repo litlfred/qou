@@ -272,6 +272,19 @@ end NonAbelianHingeStokes
 
 section CertifiedEnclosures
 
+/-- The four cleared bracket inequalities behind `spectral_deuteron_scale_enclosures`, on the
+rational window `110997 ≤ 100000 q ≤ 110998` that theorem assumes. -/
+private theorem deuteron_bracket_polys {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {q : K} (hlo : 110997 ≤ 100000 * q) (hhi : 100000 * q ≤ 110998) :
+    1954 * (q - 1) ^ 3 < (q + 1) * q ^ 2 ∧ (q + 1) * q ^ 2 < 1955 * (q - 1) ^ 3 ∧
+      2169 * (q - 1) ^ 3 < (q + 1) * q ^ 3 ∧ (q + 1) * q ^ 3 < 2170 * (q - 1) ^ 3 := by
+  have h1 : 12320334009 ≤ 10000000000 * q ^ 2 := by nlinarith
+  have h2 : 10000000000 * q ^ 2 ≤ 12320556004 := by nlinarith
+  have a := mul_nonneg (sub_nonneg.2 hlo) (sub_nonneg.2 hhi)
+  have b := mul_nonneg (sub_nonneg.2 hlo) (sub_nonneg.2 hlo)
+  exact ⟨by nlinarith [sq_nonneg (q - 1)], by nlinarith [sq_nonneg (q - 1)],
+    by nlinarith [sq_nonneg (q - 1)], by nlinarith [sq_nonneg (q - 1)]⟩
+
 /-- **Spectral Loop-Current Deuteron Scale Enclosures (`spectral_deuteron_scale_enclosures`).**
 Over any strict ordered field `K`, on the substrate bracket `110997/100000 ≤ q ≤ 110998/100000`
 (where `SpectralLoopCurrentBridge` proves `1954 < ℳ₁(q⁻¹) < 1955` and `2169 < q ℳ₁(q⁻¹) < 2170`),
@@ -302,11 +315,15 @@ theorem spectral_deuteron_scale_enclosures
     have := mul_le_mul_of_nonneg_left hq_hi (by norm_num : (0 : K) ≤ 100000)
     linarith [show (100000 : K) * (110998 / 100000) = 110998 by norm_num]
   have hq1 : (1 : K) < q := lt_of_lt_of_le (by norm_num) hq_lo
-  have hspec := spectral_pole_enhances_k1_by_inv_hbar_cubed.2.2 hq_lo' hq_hi'
+  obtain ⟨pA, pB, pC, pD⟩ := deuteron_bracket_polys hq_lo' hq_hi'
+  have hc := spectral_pole_enhances_k1_by_inv_hbar_cubed.2.2 hq1
     (isUnit_iff_ne_zero.mpr (by linarith)) (isUnit_iff_ne_zero.mpr (by linarith))
     (isUnit_iff_ne_zero.mpr (by linarith))
-  simp only [Ring.inverse_eq_inv'] at hspec
-  rcases hspec with ⟨hM_lo, hM_hi, hqM_lo, hqM_hi, _, _⟩
+  have hM_lo := ((hc 1954).1).2 (by exact_mod_cast pA)
+  have hM_hi := ((hc 1955).2.1).2 (by exact_mod_cast pB)
+  have hqM_lo := ((hc 2169).2.2.1).2 (by exact_mod_cast pC)
+  have hqM_hi := ((hc 2170).2.2.2.1).2 (by exact_mod_cast pD)
+  simp only [Ring.inverse_eq_inv'] at hM_lo hM_hi hqM_lo hqM_hi
   have hb_pos : 0 < b_ref := by linarith
   have hb1_pos : (0 : K) < b1_d := by linarith
   have h1 : (22414 / 10000 : K) < (q * spectralMultiplierM1 q⁻¹) * b1_d :=
