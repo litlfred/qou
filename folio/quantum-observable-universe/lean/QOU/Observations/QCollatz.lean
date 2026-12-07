@@ -2,152 +2,40 @@ import Mathlib.Tactic
 import Mathlib.Algebra.Polynomial.Laurent
 
 /-!
-# QOU.AppendixSurreals.QCollatz — the $q$-Collatz conjecture (content-bearing class)
+# QOU.AppendixSurreals.QCollatz — ring-level Skein-Collatz lemmas
 
-**§3b conjecture-class axiomatisation** for content block
-[`conj:q-collatz`](../../../quantum-observable-universe/appendix-surreals/q-collatz-conjecture.md):
-*The $q$-Collatz conjecture: Skein-module crossing resolution*.
+The Skein-Collatz map on `ℤ[q^{±1}]` has an even branch $P \mapsto P/[2]_q$
+and an odd branch $P \mapsto ([3]_q P + 1)/[2]_q$, with `[2]_q = q + 1` and
+`[3]_q = q^2 + q + 1` (combinatorial convention).  This file proves, over a
+generic commutative ring (§7c, ring-first), the branch equations of the
+fundamental 2-cycle `{q⁻¹, 1 + q⁻¹}`, the fixed-point and short-cycle
+classifications, domain non-invariance, generic termination from a descent
+measure, the `[2]_q`-adic valuation bookkeeping on `ℤ[q]`, and the arithmetic
+bundle `SkeinCollatzArith` induced by the substrate parameter `q`.
 
-**Given a quantum observable universe** `(𝐂, A, τ)` with substrate
-parameter `q`, its Skein module `Skein = 𝒮(q) ≅ ℤ[q^{±1}]` (the Skein
-module of the QOU's Reeb bundle) carries the Skein-Collatz dynamics.
-This is a statement *within the QOU* — not a claim about the classical
-Collatz problem, which it recovers only in the archimedean limit
-`q → 1`.
-
-This is a **primary open conjecture** (per AGENTS.md §3b / §3b-tax).
-The class `QCollatz` carries the conjecture's actual content:
-
-* the Skein module is the QOU's `𝒮(q) ≅ ℤ[q^{±1}]`, modelled as a
-  commutative ring `Skein`;
-* `qi2 = [2]_q = q + 1` and `qi3 = [3]_q = q^2 + q + 1` (combinatorial
-  convention);
-* the Skein-Collatz map `C` is characterised branch-by-branch — the
-  **even** branch $P \mapsto P/[2]_q$ (`C_even`) and the **odd** branch
-  $P \mapsto ([3]_q P + 1)/[2]_q$ (`C_odd`), the latter well-defined by
-  Skein divisibility;
-* the field `reaches_cycle` **is the conjecture**: every element of the
-  positive cone reaches the fundamental 2-cycle `{q⁻¹, 1 + q⁻¹}` (via its
-  representative `attractor`) under finitely many iterations of `C`. The
-  literal `1` is *not* the attractor — it is outside the domain of `C`.
-
-Honest open-primary state (§3b-tax): the class is **content-bearing and
-has no instance** — an instance would have to supply `reaches_cycle`, which
-is exactly the open problem. We deliberately do **not** fabricate a
-trivial instance (that would be an audit-dodge; bean `cj317`). Downstream
-results may take `[QCollatz Skein]` as an explicit `[Instance]`
-hypothesis to state theorems conditional on the conjecture (§3b-cond).
-
-The balanced-holonomy sub-case of no-cycles is a genuine **consequence**
-of these fields — see
-`qi3_sub_q_qi2` below (the Skein-Bézout coprimality identity), which is
-derived, sorry-free, from the axiomatised `qi2`/`qi3` definitions. The
-divergence half is what remains open.
-
-Base ring is a generic `[CommRing Skein]` per §7c: the map, divisibility
-and coprimality live at the *fibre* (formal-$q$) level, so no `ℝ` is
-introduced here. Archimedean positivity ("$q > 1$, $P > 0$") is
-abstracted into the `pos` predicate. The archimedean identities
-(`[2]_q^2 - [3]_q = q`, the contraction estimates) are proved separately,
-sorry-free, in [`QOU/QCollatz.lean`](../QCollatz.lean).
+The conjecture class `QCollatz` that this file used to carry was retired to the
+Recycle Bin on 2026-12-07 (see the note below); no declaration here assumes
+the conjecture.
 -/
 
 universe u
 
 namespace QOU.AppendixSurreals
 
-/-- The $q$-Collatz conjecture: Skein-module crossing resolution.
+/-! ### Retired: the `QCollatz` conjecture class (owner card, 2026-12-07)
 
-    Conjectural class furnished by a QOU — see
-    [`conj:q-collatz`](../../../quantum-observable-universe/appendix-surreals/q-collatz-conjecture.md).
-    The `reaches_cycle` field is the open conjecture; the class carries
-    the full definitional content of the Skein-Collatz map.
-
-    **🛑 Vacuity status (audited 2026-11-20, bean `qou-dx7g`; triage rank 9).**
-    The cone `pos` is a free field, constrained only from above
-    (`pos_domain_stable`: it lies inside the domain-stable set).  So
-    `pos := fun _ => False` satisfies both `pos_domain_stable` and
-    `reaches_cycle`, and with `Skein := ℤ`, `qgen := 1`, the classical map and
-    `attractor := 1` every field holds — the class does not state the
-    conjecture.  The conjecture's cone is a *specific* set: the domain-stable
-    elements of `ℤ[q^{±1}]` that are positive at every real `q > 1`.  Stating it
-    needs `Skein := LaurentPolynomial ℤ`, `qgen := T 1`, and `pos` as that
-    definition (evaluation at real `q > 1` plus domain stability), after which
-    `pos_domain_stable` is a theorem and only `reaches_cycle` remains as the
-    conjecture.  That pins the carrier, and the ~15 consumers
-    (`SkeinObservationBridge`, `SkeinCounterfactual`, `collatz_block_descent`,
-    `reaches_cycle_of_descent` …) are stated over a generic `Skein`; the
-    repair is a coordinated refactor and is not attempted here.  Until then
-    `pos` (and the model `Skein`, `qgen`) are free, and every
-    `[QCollatz Skein]`-conditional result holds for any cone that has
-    the reaching property, including the empty one. -/
-class QCollatz (Skein : Type u) [CommRing Skein] where
-  -- Witness: computations/none
-  /-- Image of the formal substrate parameter `q` in the Skein ring
-      (a model of $\mathbb{Z}[q^{\pm 1}]$). -/
-  qgen : Skein
-  /-- The $q$-integer `[2]_q`. -/
-  qi2 : Skein
-  /-- The $q$-integer `[3]_q`. -/
-  qi3 : Skein
-  /-- `[2]_q = q + 1` (combinatorial convention). -/
-  qi2_def : qi2 = qgen + 1
-  /-- `[3]_q = q^2 + q + 1` (combinatorial convention). -/
-  qi3_def : qi3 = qgen ^ 2 + qgen + 1
-  /-- The Skein-Collatz map `C_q`. -/
-  C : Skein → Skein
-  /-- **Even branch.** For `q`-even `P` (i.e. `[2]_q ∣ P`),
-      `C P = P / [2]_q`, characterised by `C P * [2]_q = P`. -/
-  C_even : ∀ P : Skein, qi2 ∣ P → C P * qi2 = P
-  /-- **Odd branch.** For `q`-odd `P` (i.e. `[2]_q ∣ P + 1`),
-      `C P = ([3]_q * P + 1) / [2]_q`, characterised by
-      `C P * [2]_q = [3]_q * P + 1`. Well-defined by Skein divisibility
-      `[3]_q = q * [2]_q + 1`. -/
-  C_odd : ∀ P : Skein, qi2 ∣ (P + 1) → C P * qi2 = qi3 * P + 1
-  /-- The positive cone `ℤ[q^{±1}]_{>0}` (archimedean positivity at
-      `q > 1`, abstracted). -/
-  pos : Skein → Prop
-  /-- The fundamental attractor `α ∈ Skein` — the `q⁻¹` end of the
-      period-2 cycle `{q⁻¹, 1 + q⁻¹}` (the `q`-lift of the classical
-      `{1, 2}`). The literal ring element `1` is **not** the attractor:
-      it is outside the domain of `C`, being neither `q`-even nor
-      `q`-odd (`1` reduces to `1 ∉ {0, -1}` modulo `[2]_q`). -/
-  attractor : Skein
-  /-- `attractor` is a genuine period-2 point of the Skein-Collatz map. -/
-  attractor_period_two : C (C attractor) = attractor
-  /-- …and not a fixed point (the fundamental cycle is truly 2-periodic). -/
-  attractor_not_fixed : C attractor ≠ attractor
-  /-- **Domain-stability of the positive cone (well-posedness).** The
-      Skein-Collatz map is *partial*: it is defined at `P` only when `P`
-      is `q`-even (`[2]_q ∣ P`) or `q`-odd (`[2]_q ∣ P + 1`). Unlike the
-      integers — where every element is even or odd — this domain is
-      **not** forward-invariant on the naive positive cone: almost every
-      positive Laurent element leaves it within a few steps
-      (computations/qcollatz_divergence_probe: 6042/6045 escape, most in
-      one step). So the conjecture's cone `pos` is the **domain-stable**
-      subset — elements whose entire forward orbit stays in the domain.
-      This field records that requirement; it has no classical analog. -/
-  pos_domain_stable : ∀ P : Skein, pos P →
-    ∀ k : ℕ, qi2 ∣ (C^[k] P) ∨ qi2 ∣ (C^[k] P + 1)
-  /-- **The $q$-Collatz conjecture (within the QOU).** Every element of
-      the (domain-stable) positive cone reaches the fundamental cycle —
-      i.e. reaches `attractor` — under finitely many iterations of the
-      Skein-Collatz map. The `sorry`-free absence of an instance is the
-      honest "open" state per §3b-tax. -/
-  reaches_cycle : ∀ P : Skein, pos P → ∃ k : ℕ, C^[k] P = attractor
-
-/-- **Skein-Bézout coprimality**, derived sorry-free from the class
-    fields: `[3]_q - q * [2]_q = 1`.
-
-    This is the engine of the *no-cycles* half of the conjecture: it
-    exhibits `[2]_q` and `[3]_q` as coprime (`gcd = 1` by Bézout), so
-    `[3]_q^{k_odd} = [2]_q^k` is impossible for `k_odd ≥ 1` and the only
-    periodic orbit is `P = 1`. Its derivability is evidence that the
-    `QCollatz` class content is genuine, not a vacuous marker. -/
-theorem qi3_sub_q_qi2 (Skein : Type u) [CommRing Skein] [QCollatz Skein] :
-    (QCollatz.qi3 (Skein := Skein)) - QCollatz.qgen * QCollatz.qi2 = 1 := by
-  rw [QCollatz.qi2_def (Skein := Skein), QCollatz.qi3_def (Skein := Skein)]
-  ring
+The class `QCollatz` and every declaration that existed only to use it
+(`qi3_sub_q_qi2`, `reaches_cycle_of_descent`, `qcollatz_attractor_orbit_bounded`,
+`QCollatz.inDomain`, `QCollatz.domainStable`, `QCollatz.domainStable_forward`,
+`reaches_cycle_of_descent_domainStable`, `reaches_cycle_observed`,
+`reaches_cycle_observed_unknot`) were moved to the Recycle Bin, at
+`fsh-guts/retired-decls/2026-12-07-owner-proposals/` on the branch
+`cat/cat-harness/fsh-guts`.  The class did not state the conjecture: its cone
+`pos` was a free field, so `pos := fun _ => False` inhabited it (audit bean
+`qou-dx7g`), and its narrative block `conj:q-collatz` had already been removed
+(bean `qou-tm3c`).  Owner, 2026-12-07, on the card "Which owner proposals from
+the Lean residual PRs should I apply?": "Do all of these".  The ring-level
+lemmas below do not use the class and are kept. -/
 
 /-! ### The fundamental attractor cycle `{q⁻¹, 1 + q⁻¹}` (proved)
 
@@ -307,7 +195,7 @@ theorem qcollatz_qplus1_pow_ne_one (k : ℕ) (hk : 0 < k) :
     even-branch image is `1` (since `1·[2]_q = [2]_q`), yet `φ 1 = 1`, which
     is neither `0` nor `-1` — so `1` has left the domain. This is the
     structural obstruction with no classical analog (over `ℤ` every element
-    is even or odd), backing the `pos_domain_stable` well-posedness field. -/
+    is even or odd); it is why the conjecture is posed on the domain-stable cone. -/
 theorem qcollatz_domain_not_forward_invariant {R : Type u} [CommRing R]
     (q : R) (φ : R →+* ℤ) (hq : φ q = -1) :
     φ (q + 1) = 0 ∧ (1 : R) * (q + 1) = q + 1 ∧ φ (1 : R) ≠ 0 ∧ φ (1 : R) ≠ -1 := by
@@ -316,40 +204,6 @@ theorem qcollatz_domain_not_forward_invariant {R : Type u} [CommRing R]
   · ring
   · rw [map_one]; decide
   · rw [map_one]; decide
-
-/-- **Convergence reduces to a descent measure (proved reduction).**
-
-    Given a QOU's `QCollatz` structure, suppose there is a measure
-    `μ : Skein → ℕ` that strictly decreases along the Skein-Collatz map on
-    the positive cone away from the attractor (`hdesc`), and the positive
-    cone is forward-invariant there (`hclosed`). Then **every** positive
-    element reaches the fundamental cycle.
-
-    This factors the open conjecture `reaches_cycle` into (i) this proved
-    termination-from-descent lemma and (ii) the existence of such a `μ` —
-    the genuinely open content (the `q`-analog of a Collatz stopping-time
-    bound; the paper's `⟨v_[2]⟩ ≥ 2` contact condition is the intended
-    witness). It wires nothing: `μ` is a hypothesis, not supplied. -/
-theorem reaches_cycle_of_descent {Skein : Type u} [CommRing Skein]
-    [QCollatz Skein] [DecidableEq Skein] (μ : Skein → ℕ)
-    (hclosed : ∀ P : Skein, QCollatz.pos P → P ≠ QCollatz.attractor →
-      QCollatz.pos (QCollatz.C P))
-    (hdesc : ∀ P : Skein, QCollatz.pos P → P ≠ QCollatz.attractor →
-      μ (QCollatz.C P) < μ P) :
-    ∀ P : Skein, QCollatz.pos P →
-      ∃ k : ℕ, QCollatz.C^[k] P = QCollatz.attractor := by
-  suffices H : ∀ n P, μ P = n → QCollatz.pos P →
-      ∃ k, QCollatz.C^[k] P = QCollatz.attractor from
-    fun P hP => H (μ P) P rfl hP
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n IH =>
-    intro P hμ hP
-    by_cases hc : P = QCollatz.attractor
-    · exact ⟨0, by simpa using hc⟩
-    · have hlt : μ (QCollatz.C P) < n := hμ ▸ hdesc P hP hc
-      obtain ⟨k, hk⟩ := IH (μ (QCollatz.C P)) hlt (QCollatz.C P) rfl (hclosed P hP hc)
-      exact ⟨k + 1, by rw [Function.iterate_succ_apply]; exact hk⟩
 
 /-- A period-2 point's forward orbit is exactly `{P, f P}`: every iterate is
     `P` or `f P`. -/
@@ -362,19 +216,6 @@ theorem iterate_period_two_mem {α : Type*} (f : α → α) (P : α)
     rcases ih with h1 | h1
     · exact Or.inr (by rw [Function.iterate_succ_apply', h1])
     · exact Or.inl (by rw [Function.iterate_succ_apply', h1, h])
-
-/-- **The fundamental attractor's orbit is a bounded finite invariant set.**
-    Every iterate stays within the 2-cycle `{attractor, C attractor}` — it
-    never escapes. So the attractor is domain-stable (its forward orbit is
-    a finite invariant set), corroborating that the domain-stable cone is
-    nonempty and contains the fundamental cycle `{q⁻¹, 1+q⁻¹}`. -/
-theorem qcollatz_attractor_orbit_bounded (Skein : Type u) [CommRing Skein]
-    [QCollatz Skein] : ∀ k : ℕ,
-    (QCollatz.C (Skein := Skein))^[k] QCollatz.attractor = QCollatz.attractor ∨
-    (QCollatz.C (Skein := Skein))^[k] QCollatz.attractor
-      = QCollatz.C QCollatz.attractor :=
-  iterate_period_two_mem (QCollatz.C (Skein := Skein)) QCollatz.attractor
-    QCollatz.attractor_period_two
 
 /-! ### Concrete grounding in the Skein module `ℤ[q^{±1}]` (non-vacuity)
 
@@ -415,7 +256,7 @@ The `[2]_q`-adic valuation `v_[2](P) = max{k : [2]_q^k ∣ P}` on `ℤ[q]`, as
 the multiplicity of the factor `[2]_q = q + 1` — i.e. of the root `q = -1`.
 (On `ℤ[q^{±1}]` it agrees, since `q` is a unit and coprime to `q + 1`.) The
 per-step bookkeeping below is honest reusable infrastructure; it does **not**
-by itself furnish a globally-descending measure for `reaches_cycle` (the
+by itself furnish a globally-descending measure for convergence (the
 even branch lowers `v_[2]` by exactly one, but the odd branch's effect is the
 uncontrolled part — precisely the open content, per the 2026-07-18 audit). -/
 
@@ -448,12 +289,12 @@ theorem qTwoDvd_oddBranch (P : Polynomial ℤ) (h : (X + 1) ∣ (P + 1)) :
   rw [key]
   exact dvd_add ((dvd_mul_left (X + 1) X).mul_right P) h
 
-/-! ### The domain-stable cone `D∞` and hypothesis-free convergence (Tier B) -/
+/-! ### Generic termination from a descent measure -/
 
 /-- **Generic termination-from-descent.** Over any predicate `S` that is
     forward-invariant off `target` and carries a strictly-descending
     `ℕ`-measure, every `S`-element reaches `target`. This is
-    `reaches_cycle_of_descent` with the cone abstracted, so it also applies to
+    termination from descent with the cone abstracted, so it also applies to
     the domain-stable cone (where forward-invariance is free). -/
 theorem reaches_of_descent_of_forward {α : Type*} [DecidableEq α] (f : α → α) (target : α)
     (S : α → Prop) (μ : α → ℕ)
@@ -471,42 +312,6 @@ theorem reaches_of_descent_of_forward {α : Type*} [DecidableEq α] (f : α → 
     · have hlt : μ (f x) < n := hμ ▸ hdesc x hx hc
       obtain ⟨k, hk⟩ := IH (μ (f x)) hlt (f x) rfl (hfwd x hx hc)
       exact ⟨k + 1, by rw [Function.iterate_succ_apply]; exact hk⟩
-
-/-- The domain of the (partial) Skein-Collatz map: `P` is `q`-even (`[2]_q ∣ P`)
-    or `q`-odd (`[2]_q ∣ P + 1`). -/
-def QCollatz.inDomain {Skein : Type u} [CommRing Skein] [QCollatz Skein]
-    (P : Skein) : Prop :=
-  QCollatz.qi2 ∣ P ∨ QCollatz.qi2 ∣ (P + 1)
-
-/-- The **domain-stable cone** `D∞`: elements whose entire forward orbit stays
-    in the domain. This is the well-posed cone for the conjecture — the naive
-    positive cone is ill-posed (`C_q` undefined on almost all of it; see
-    `pos_domain_stable` and `qcollatz_domain_not_forward_invariant`). -/
-def QCollatz.domainStable {Skein : Type u} [CommRing Skein] [QCollatz Skein]
-    (P : Skein) : Prop :=
-  ∀ k : ℕ, QCollatz.inDomain (QCollatz.C^[k] P)
-
-/-- **The domain-stable cone is forward-invariant**: `C` maps `D∞` into `D∞`
-    (unlike the ambient domain, which is not forward-invariant). -/
-theorem QCollatz.domainStable_forward {Skein : Type u} [CommRing Skein]
-    [QCollatz Skein] (P : Skein) (h : QCollatz.domainStable P) :
-    QCollatz.domainStable (QCollatz.C P) := by
-  intro k
-  rw [← Function.iterate_succ_apply]
-  exact h (k + 1)
-
-/-- **Convergence over the domain-stable cone reduces to a descent measure
-    alone.** Because `D∞` is forward-invariant, the `hclosed` hypothesis of
-    `reaches_cycle_of_descent` is discharged automatically — the open content
-    is exactly the existence of the descent measure `μ`. -/
-theorem reaches_cycle_of_descent_domainStable {Skein : Type u} [CommRing Skein]
-    [QCollatz Skein] [DecidableEq Skein] (μ : Skein → ℕ)
-    (hdesc : ∀ P : Skein, QCollatz.domainStable P → P ≠ QCollatz.attractor →
-      μ (QCollatz.C P) < μ P) :
-    ∀ P : Skein, QCollatz.domainStable P →
-      ∃ k : ℕ, QCollatz.C^[k] P = QCollatz.attractor :=
-  reaches_of_descent_of_forward QCollatz.C QCollatz.attractor QCollatz.domainStable
-    μ (fun P hP _ => QCollatz.domainStable_forward P hP) hdesc
 
 /-! ### The map's arithmetic descends from the QOU substrate parameter (Tier C #8, brick 1)
 
@@ -555,39 +360,5 @@ theorem fundamental_odd_step (qinv : R) (hq : a.q * qinv = 1) :
   simp only [qi2, qi3]; linear_combination (-a.q) * hq
 
 end SkeinCollatzArith
-
-/-! ### The Markov-trace observable: `reaches_cycle` as observed halting (Tier C #12)
-
-In the QOU, *observation* is the Markov trace `tr_M` — an orbit's observed output
-is the Jones/Skein value of its current state, the degree-0 section an observer
-reads. Coupling any observation map `obs : Skein → V` to the Skein-Collatz
-dynamics turns the convergence conjecture into an **observational halting
-statement**: the observed output stabilises to the value of the fundamental
-cycle — the trivial invariant, the unknot's `tr_M = 1`. This is the Markov-trace
-face of the conjecture (`collatz-three-forms`: `tr_M(𝒞_q^k h) → 1`) — the sense
-in which the output of the braid-computation *is* an observation. -/
-
-/-- **Observed output stabilises to the attractor's** (conditional on the
-    conjecture `reaches_cycle`). For any observation map `obs`, every positive
-    orbit's observed output eventually equals `obs attractor` — the observed
-    halting output. -/
-theorem reaches_cycle_observed {Skein : Type u} [CommRing Skein] [QCollatz Skein]
-    {V : Type*} (obs : Skein → V) (P : Skein) (hP : QCollatz.pos P) :
-    ∃ k : ℕ, obs (QCollatz.C^[k] P) = obs QCollatz.attractor := by
-  obtain ⟨k, hk⟩ := QCollatz.reaches_cycle P hP
-  exact ⟨k, by rw [hk]⟩
-
-/-- **`reaches_cycle` ⇒ observed output `→` the trivial invariant.** If the
-    observation map assigns the fundamental cycle the unknot value `u`
-    (`obs attractor = u`, e.g. the trivial Jones polynomial `tr_M = 1`), then
-    every positive braid-computation in the domain halts to the observed output
-    `u`. This is the observational reading of the conjecture: *the halting output
-    is the trivial invariant.* -/
-theorem reaches_cycle_observed_unknot {Skein : Type u} [CommRing Skein]
-    [QCollatz Skein] {V : Type*} (obs : Skein → V) (u : V)
-    (hu : obs QCollatz.attractor = u) (P : Skein) (hP : QCollatz.pos P) :
-    ∃ k : ℕ, obs (QCollatz.C^[k] P) = u := by
-  obtain ⟨k, hk⟩ := reaches_cycle_observed obs P hP
-  exact ⟨k, hk.trans hu⟩
 
 end QOU.AppendixSurreals
