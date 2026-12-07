@@ -57,3 +57,7 @@ N1/N2 (shape of the photon), N5 (lepton ladder), N8 (neutrino word, framing rule
 ## 5. Not done
 
 No claim is made for words on more than three strands in `trace_dual_weight`; the argument is general (`Ψ` and `Δ` exist on every `n`), but the Lean proof is the three-strand case. The two-strand case is immediate (the flip of `σ₀` is `σ₀`). The N26 minimality was not attacked.
+
+## 6. Applied (owner card 2026-12-07 14:28Z, option A)
+
+N32 retired as derived; N11 merged into N35/N36; `def:antiparticle-mass-readout` now says N32 is derived and the q⁻¹ readout concerns the mirror. Register 22 → 20 (ratchet baseline 25 IDs).
