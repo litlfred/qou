@@ -35,3 +35,17 @@ Nolen–Schiffer (1969) and Auerbach (Phys. Rep. 98, 1983): direct-term Coulomb 
 ## 4. What would move this
 
 A derived saturation density (equivalently d, or the network's energy per unit conductance), a valence-orbit radius from the folded-Yukawa shell term (preregistered, no free parameter), and a derived charge-symmetry-breaking pairing term. And, for binding, the strong-part shortfall the larger Coulomb exposes.
+
+## 5. The network constant f (owner, 14:02Z: "Work on deriving a constant")
+
+f = (E_u/g)/(α m_π) = 8√2π λ̄_π/d = 8π λ̄_π/u (u = d/√2, the D3 unit): deriving f is deriving the spacing (Derived). The corpus 8π is u = λ̄_π, a selection. One holonomy step per contact edge, f = 8π/q₀ = 22.643, passes the bare network (36-pair median 1.50 %) but fails the smeared site sum (4.81 %) and ³He–³H (−13.3 %); it was found post hoc and sits at chance level in a 1026-formula look-elsewhere count (2√2π²/q₀² lands closer). Reading, not adopted. The γγ-capacitor reading 8π/q₀² fails by −10 %.
+
+## 6. Braid-relation audit (owner, 14:02Z: "go back to the braid relations")
+
+* **Isospin average.** The S_A pair probability Z(Z−1)/(A(A−1)) equals the plain trace of n_i n_j over the weight-Z space for every q (Derived), so it is the q-independent trace over all isospin sectors. As the *state* of a nucleus it is a Reading: every Hecke idempotent makes P_q(i, j) site-dependent. Lean `pairProb_mul` and `SitePackedCharge.mirror_eq` carry an implicit S_A (q = 1) premise that should be stated.
+* **Hecke placement test (preregistered, negative).** The corpus convention (symmetric `jStep`, q-symmetriser diagonal q^{2 inv}, Σ = q^{Z(A−Z)}[A, Z]_q) with the proton as highest weight pushes protons outward: trend ρ 0.57 → 0.14, but median 1.78 % → 9.08 % (heavy pairs 5–11 % low, Nolen–Schiffer-sized). The opposite sign keeps the trend and overshoots. Parity staggering is untouched in every arm. The T = ½ projector (A ≤ 11) moves ΔE_C by only 0.2–0.6 points.
+* **Order of operations.** σ₀σ₁⁻¹ ≠ σ₁⁻¹σ₀ (matrix entries differ); only length- and trace-based weights are safe under reordering. The unsigned length is invariant under the braid relations and equals the index character on positive words but fails the Hecke relation for σ⁻¹, so the γγ vertex is q² as a word length and 1 under the H_n character.
+* **Strong-part edge sum.** Summing bond weights over FCC edges is justified by far commutation only for edges with no shared nucleon; edges sharing a nucleon fall under the braid relation (Reading, not derived). Not touched by this PR.
+* **Production finding (q-independent).** In a partly filled shell the choice of equal-radius sites is arbitrary (production breaks ties by coordinates); other choices move ΔE_C by up to −12 % (A = 5), −8 % (A = 7), −3.6 % (A = 9), −2 % (A = 31). A symmetric (orbit-averaged) placement rule is needed.
+
+Scripts, outputs and witnesses for §5–§6: project files `coulomb-shape-2026-12-07/route-constant/` and `braid-audit/`.
