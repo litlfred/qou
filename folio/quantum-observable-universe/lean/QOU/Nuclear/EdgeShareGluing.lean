@@ -101,6 +101,16 @@ theorem gluing_eq_affine_count [Invertible (4 : K)] (h : CellGluing L a x y) (hx
   push_cast
   linear_combination (-((t : K) + o) * y) * h4
 
+/-- **The count-threshold rule L1 (`OneCellEdgeShareRule`) is not glued.** A rule that gives the
+same log share to `t = 0` and `t = 1` tetrahedra, for some fixed octahedron count, but a
+different one to `t = 2`, has no multiplicative cell factors: from `L 0 o = L 1 o` gluing
+forces `x = 0`, hence `L 2 o = L 0 o`. -/
+theorem threshold_not_glued (h : CellGluing L a x y) (o : ℕ) (h01 : L 0 o = L 1 o) :
+    L 2 o = L 0 o := by
+  rw [h.log_additive, h.log_additive] at h01 ⊢
+  push_cast at h01 ⊢
+  linear_combination -2 * h01
+
 /-- The affine rule itself is an instance of the class: the class constrains only the
 reading of `φ`, which §2–§3 test. -/
 instance affine_instance (a b : K) [LinearOrder K] [IsStrictOrderedRing K] :
@@ -316,6 +326,20 @@ noncomputable def invQ2 (q : ℝ) : ℝ := q / (q ^ 2 + 1)
 
 /-- The bar average `(z_D + z̄_D)/2 = (q⁴ + 1)/(2q(q² + 1))`. -/
 noncomputable def barMean (q : ℝ) : ℝ := (q ^ 4 + 1) / (2 * q * (q ^ 2 + 1))
+
+/-- **The production bulk share `1/2` versus the mirror endpoint.** For `q > 0`, `q ≠ 1`,
+`1/[2]_q = q/(q² + 1) < 1/2`; equality only at the classical point `q = 1`. So under gluing with
+the mirror endpoint the bulk share is strictly below the production value `1/2` of
+`BondShareIsContactCount`. -/
+theorem invQ2_lt_half {q : ℝ} (hq : 0 < q) (hq1 : q ≠ 1) : invQ2 q < 1 / 2 := by
+  unfold invQ2
+  rw [div_lt_iff₀ (by positivity)]
+  have : 0 < (q - 1) ^ 2 := by
+    have : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
+    positivity
+  nlinarith
+
+theorem invQ2_one : invQ2 1 = 1 / 2 := by norm_num [invQ2]
 
 theorem zD_factor (N : ℕ) {t : ℝ} (ht : 0 < t) :
     zD (t ^ N) = t ^ ((3 * N : ℕ) : ℤ) * (1 / ((t ^ N) ^ 2 + 1)) := by
