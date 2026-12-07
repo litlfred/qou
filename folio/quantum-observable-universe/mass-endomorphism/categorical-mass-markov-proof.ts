@@ -3,7 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:categorical-mass-markov",
   title: "Proof of Categorical mass as Markov trace",
-  uses: ["prop:categorical-mass-markov", "def:mass-identity", "prop:drinfeld-kohno-theorem", "thm:hecke-radical-is-tl-kernel"],
+  uses: ["prop:categorical-mass-markov", "thm:jones-markov-trace", "prop:quantum-schur-weyl-duality", "thm:hecke-radical-is-tl-kernel"],
   computation: {
     engine: "sympy",
     script: "computations/markov/markov_trace_canonical.py",
@@ -19,6 +19,7 @@ export default proof({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Proof rewritten to prove the current statement (mass as a definition on H_n/rad; quotient, non-degeneracy, three-row radical, no bialgebra counit, framing-corrected Markov invariance). The former three-step chain (Step 1: mass integrand = identity under the hypothesis int_A = counit; Step 2: Jimbo/Turaev realisation; Step 3: mass = trace of cycle; Scope item 3 on the Drinfeld-Kohno/KZ holonomy at real q0 via Kohno Thm 1.2.8, 2.2.4 and Remark 1.3.14) argued from int_A = epsilon, which the statement now excludes (QOU.SchurWeyl.MarkovQuotientCounit.no_algHom_eq_quotTrace). The KZ holonomy discussion belongs with prop:drinfeld-kohno-theorem; recover it from git history of this file at qou bfcf998. Lean: TraceQuotGeneric.traceRadicalIdeal_eq_ker, traceQuotEquiv; MarkovQuotientCounit.wtrace_not_multiplicative, no_algHom_eq_quotTrace, singleLevelMass (sorry-free); MassTraceMarkovClass.holTrace_eq_of_markovEquiv for the class invariance." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): Step 1 in `QOU.Torsion.MassTraceIdentity`, Step 2 in `QOU.Torsion.MassTraceMarkov`, on top of the Markov-trace arc `QOU.IwahoriHecke.{QTraceCyclic, MarkovPeel, NegativePeel, MarkovNormalized}`. The descent to braid classes is proved in `QOU.Torsion.MassTraceMarkovClass`: on\n\n (`QOU.QBeta.TemperleyLiebTower`, §T4). That\n\n (`QOU.Mass.KZUnitModulusPrune.exp_I_ne_real_gt_one`, proved). The real" },
     {
       kind: "refined-framing",
