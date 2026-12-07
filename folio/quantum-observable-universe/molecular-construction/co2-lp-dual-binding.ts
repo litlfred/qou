@@ -13,15 +13,6 @@ export default conjecture({
     "def:co2-molecular-braid",
     "prop:co-lp-dual-binding",
   ],
-  authorNotes: [
-    {
-      kind: "status",
-      date: "2026-12-07",
-      body:
-        "**Demoted from prop: to conj: (owner card 2026-12-07, \"Draft all fixes as PRs\").** " +
-        "The minimisation over strand orderings is the field `symmetric_minimises` of the Lean hypothesis class `Co2SymmetricSelection`, which has no instance. The bond orders (2,2) from the channel budget are unconditional and are stated after the conjecture.",
-    },
-  ],
   tags: ["CO2", "LP-dual", "linear", "geometry", "double-bond"],
   computation: {
     engine: "python",

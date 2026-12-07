@@ -33,15 +33,6 @@ export default remark({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-07",
-      body:
-        "**Reclassified from prop: to rem: (owner card 2026-12-07, \"Draft all fixes as PRs\").** " +
-        "The result is a finite computation at the single calibrated point q = q0, which no proof may use as input. " +
-        "A proposition would need the statement for symbolic q on an interval, with a sign certificate for the reading-3 characters. " +
-        "The Lean ref is kept; it encodes only the odd-length side remark.",
-    },
-    {
-      kind: "status",
       date: "2026-11-15",
       body:
         "Re-derived on owner instruction under the one-rule ruling (bonds follow " +

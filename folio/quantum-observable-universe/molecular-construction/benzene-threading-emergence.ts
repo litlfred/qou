@@ -13,15 +13,6 @@ export default conjecture({
     "def:benzene-molecular-braid",
     "conj:co2-lp-dual-binding",
   ],
-  authorNotes: [
-    {
-      kind: "status",
-      date: "2026-12-07",
-      body:
-        "**Demoted from prop: to conj: (owner card 2026-12-07, \"Draft all fixes as PRs\").** " +
-        "The selection of T(2,6) is the field `threading_minimises` of the Lean hypothesis class `BenzeneThreadingSelection`, which has no instance; the only computation is a table of experimental reference values. Positivity of the Alexander weight [3]_q is unconditional and is stated after the conjecture.",
-    },
-  ],
   tags: [
     "benzene",
     "threading-link",
