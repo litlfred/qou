@@ -539,6 +539,7 @@ import QOU.Core.HeckeGoldmanIwahori
 import QOU.Core.IntentHolonomy
 import QOU.Core.SelfDualityDegree
 import QOU.StandardModel.ColourStabilizerAction
+import QOU.StandardModel.FreezeOutMuegerCentre
 import QOU.StandardModel.ColourBridge
 import QOU.StandardModel.Particles.Words
 import QOU.StandardModel.Particles.Composites
