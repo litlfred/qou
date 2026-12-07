@@ -16,6 +16,7 @@ export default proposition({
     status: "verified"
   },
   uses: [],
+  proofs: ["prf:toroidal-harmonics-delta-lambda"],
   authorNotes: [
     {
       kind: "refined-framing",

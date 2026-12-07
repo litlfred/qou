@@ -14,7 +14,7 @@ $$
 
 So $d_q^2$ is controlled by the vertical part $\beta$ of $d\alpha$, the part of $d\alpha$ along the contact form $\varTheta_A$, and by the deformation factor $1 - q^{-1}$.
 
-**The two vanishing cases.** If $q = 1$ the factor $1 - q^{-1}$ is zero, $d_q = d$, and $d_q^2 = d^2 = 0$. If $\beta = 0$, both surviving terms vanish whatever $q$ is. For the second paragraph of the statement, take $\pi_V$ to be the vertical projection of the Reeb decomposition $\Omega^k(A) = \Omega^k_H(A) \oplus \varTheta_A \wedge \Omega^{k-1}_H(A)$. It is $\pi_V = \varTheta_A \wedge \iota_\xi$: this is the identity on $\varTheta_A \wedge \Omega^{k-1}_H(A)$ because $\varTheta_A(\xi) = 1$, and zero on horizontal forms because $\iota_\xi$ kills them. For a horizontal form $\alpha$, Cartan's formula $\mathcal{L}_\xi = \iota_\xi d + d\,\iota_\xi$ gives $\iota_\xi d\alpha = \mathcal{L}_\xi\alpha = [\xi, \alpha]$, so
+**The two vanishing cases.** If $q = 1$ the factor $1 - q^{-1}$ is zero, $d_q = d$, and $d_q^2 = d^2 = 0$. If $\beta = 0$, both surviving terms vanish whatever $q$ is. For the second paragraph of the statement, recall that $\pi_V$ is the [contact projection](#def:categorical-reeb) $\varTheta_A \wedge \iota_\xi$ onto the vertical summand of $\Omega^k(A) = \Omega^k_H(A) \oplus \varTheta_A \wedge \Omega^{k-1}_H(A)$: it is the identity on $\varTheta_A \wedge \Omega^{k-1}_H(A)$ because $\varTheta_A(\xi) = 1$, and zero on horizontal forms because $\iota_\xi$ kills them. For a horizontal form $\alpha$, Cartan's formula $\mathcal{L}_\xi = \iota_\xi d + d\,\iota_\xi$ gives $\iota_\xi d\alpha = \mathcal{L}_\xi\alpha = [\xi, \alpha]$, so
 
 $$
   \beta = \pi_V d\alpha = \varTheta_A \wedge [\xi, \alpha].

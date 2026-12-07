@@ -17,6 +17,7 @@ export default proposition({
     "def:crossing-energy",
     "prop:operator-selection-lp",
   ],
+  proofs: ["prf:knot-operator-lp-selection"],
   computation: {
     engine: "python+mpmath",
     script: "computations/knot_operator_lp_selection.py",

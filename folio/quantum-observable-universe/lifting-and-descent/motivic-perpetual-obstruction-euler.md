@@ -11,8 +11,8 @@ for every $n$ coprime to $p\,\chi(A)$. The obstruction $\kappa_0$ projects to a 
 One applies [QU-to-QOU](#thm:qu-to-qou) to identify $\kappa_0$ with the Euler class $e(\xi)$ of the :refterm[Reeb bundle]{#reeb-bundle}, satisfying $\langle e(\xi), [M_0] \rangle = \chi_{\mathrm{eu}}(M_0)$ (Poincaré–Hopf). Under the realization $\rho_p \colon \widehat{\mathcal{M}} \to \mathbb{Z}[q]/\Phi_{p^k}(q)$ ([motivic base ring](#def:motivic-base-ring)), the Euler class projects to a Frobenius character whose trace equals $\chi_{\mathrm{eu}}(M_0) \bmod p$. Because $p \nmid \chi(A)$, this trace is non-zero modulo $p$. The character is non-trivial. The class $\kappa_0$ retains a non-trivial Galois-cohomological component at every such place. By [Hochschild–Kummer](#rem:hochschild-kummer-connection), gerbe non-vanishing in $H^2(\mathcal{S}, \mathbb{G}_m)$ and Galois non-vanishing in $H^1_{\mathrm{Gal}}(\dots, \mu_n(1))$ are HKR-equivalent.
 The step that is not derived is the identification of the trace of the Frobenius character with $\chi_{\mathrm{eu}}(M_0) \bmod p$.
 
-**Subsumption of prior arguments.**
-This conjecture would subsume every prior argument for the non-vanishing of $\kappa_n$ at the Kummer levels $n \nmid \chi(A)$; it does not give non-vanishing at every level, and at $n \mid \chi(A)$ the obstruction vanishes (item 3 of [QU-to-QOU](#thm:qu-to-qou)). In particular:
+**Arguments it would subsume.**
+This conjecture would subsume the arguments listed below for the non-vanishing of $\kappa_n$ at the Kummer levels $n \nmid \chi(A)$; it does not give non-vanishing at every level, and at $n \mid \chi(A)$ the obstruction vanishes (item 3 of [QU-to-QOU](#thm:qu-to-qou)). They are:
 - [The Kummer tower and persistence of the obstruction](#rem:kummer-tower) summary item 6
 - [The Hochschild--Kummer connection](#rem:hochschild-kummer-connection) "Motivic-Galois interpretation"
 These would all reduce to corollaries of it.

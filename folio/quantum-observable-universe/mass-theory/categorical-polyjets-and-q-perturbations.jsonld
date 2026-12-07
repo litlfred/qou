@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/thm-state-integral-residue-holomorphic-blocks",
     "papers/quantum-observable-universe/blocks/thm-huygens-abel-catalan-period-bridge"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-categorical-polyjets-and-q-perturbations"
+  ],
   "cites": [
     "references/kontsevich-zagier2001",
     "references/zagier-dilogarithm",

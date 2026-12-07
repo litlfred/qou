@@ -7,6 +7,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: ["prop:spectral-sequence-h3-explicit"],
+  proofs: ["prf:explicit-alpha-k-h3"],
   tags: [
     "spectral-sequence",
     "alpha-k",
