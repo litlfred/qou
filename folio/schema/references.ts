@@ -3961,6 +3961,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "joyce1998" },
   // ── A2 planar algebras, colour W spider test (issue #12650, 2026-12-07) ──
   { id: "evans-pugh2010a2planar" },
+  // 2026-12-07: Fefferman fibre obstruction to the gravitational-coupling conjecture (bean qou-5fdx).
+  { id: "graham1987" },
+  { id: "cap-gover2006" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
