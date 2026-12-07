@@ -1,0 +1,11 @@
+/* qou figure style v1 — the simulator half of computations/figures/qou_figure_style.py.
+   Same palette, weights and type for every simulator panel that the paper snapshots.
+   Owner card 2026-12-07 (plan A); see docs/coordination/owner-rulings.md. */
+:root{
+  --qf-ink:#16181c; --qf-context:#8a8f96; --qf-ghost:#d5d7da; --qf-accent:#1f4e9e;
+  /* identity colours, fixed order, never cycled; orange is a line colour only, never text */
+  --qf-c1:#1f4e9e; --qf-c2:#f0a03a; --qf-c3:#2a9d55; --qf-c4:#8e44ad; --qf-c5:#c0392b;
+  --qf-knot:#8e44ad; --qf-fill-a:#dfe8f5; --qf-fill-b:#f6e7cc;
+  --qf-lw-ghost:0.8px; --qf-lw-context:1.33px; --qf-lw-main:2.13px; --qf-lw-accent:3.2px; /* 0.6/1.0/1.6/2.4 pt */
+  --qf-serif:"CMU Serif","Latin Modern Roman","STIX Two Text",Georgia,serif;
+}
