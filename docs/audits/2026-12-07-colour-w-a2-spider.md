@@ -10,9 +10,9 @@ Status: research record. No block, number, named choice or production row change
 | Source | Held | Used for |
 |---|---|---|
 | G. Kuperberg, *Spiders for rank 2 Lie algebras*, Comm. Math. Phys. 180 (1996) 109–151, arXiv:q-alg/9712003 | `kuperberg1996spiders` | The A₂ web relations (circle [3], bigon −[2], square = two smoothings) and faithfulness of webs in Rep U_q(sl₃) at generic q. |
-| S. Cautis, J. Kamnitzer, S. Morrison, *Webs and quantum skew Howe duality*, Math. Ann. 360 (2014) 351–390, arXiv:1210.6437 | not yet | The monoidal ladder presentation used by the probe (merges, splits, digons, square switch EF − FE = [a − b]); no pivotal structure needed to state it. To ingest. |
+| S. Cautis, J. Kamnitzer, S. Morrison, *Webs and quantum skew Howe duality*, Math. Ann. 360 (2014) 351–390, arXiv:1210.6437 | `cautis-kamnitzer-morrison2014` (bib only) | The monoidal ladder presentation used by the probe (merges, splits, digons, square switch EF − FE = [a − b]); no pivotal structure needed to state it. To ingest. |
 | D. Kazhdan, H. Wenzl, *Reconstructing monoidal categories*, Adv. Soviet Math. 16 (1993) 111–136 | `kazhdanwenzl1993` | A semisimple rigid monoidal category with SL(N) fusion rules is Rep U_q(sl_N)^ω, ω ∈ H³(ℤ/N, k^×) ≅ ℤ/N. Cross-checked against the restatement in arXiv:2202.00121 §3. |
-| D. E. Evans, M. Pugh, *A₂-planar algebras I*, arXiv:0906.4225 | not yet | Planar-algebra form of the same relations; convention cross-check only. |
+| D. E. Evans, M. Pugh, *A₂-planar algebras I*, Quantum Topology 1 (2010) 321–377, arXiv:0906.4225 | `evans-pugh2010a2planar` (bib only, added 2026-12-07) | Planar-algebra form of the same relations; convention cross-check only. |
 | Corpus: `computations/probes/qcd_colour_full_tower/RESULT.md` (T1, R1), `QOU/Braiding/ColourTwistMarkov.lean` | yes | U_q(gl₃) is the commutant of H_n on (ℂ³)^⊗n; convention D is the U_q(gl₂) quantum trace extended by zero (rank-2 twist), the U_q(gl₃)-invariant twist is rank 3 (z₃). |
 
 The question "does the aether contain an A₂ spider?" was not answered in the literature for this
@@ -37,8 +37,12 @@ z₃ pivotal, which conflicts with convention D. So N34 is not discharged. It ca
 as "W = V ⊕ det⁻¹ with the z₃ pivotal and the q-antisymmetriser vertex"; whether that is a
 better named choice than the present one is an owner question.
 
-## 4. Next steps
+## 4. Follow-ups (owner tap 2026-12-07 06:47Z, "Do all of these")
 
-- Ingest CKM (arXiv:1210.6437) and Evans–Pugh (arXiv:0906.4225) into `library/`.
-- Test whether any Markov trace on the aether tower restricts to the z₃ pivotal on the Levi W while keeping convention D on V^⊗n (two traces on one tower). Prediction: no, by the uniqueness of the Markov parameter per trace.
-- Bean `qou-mdod`: the S₃ = W(A₂) Weyl group of the Levi candidate is visible as the permutations of e₁, e₂, e₃ that the Levi breaks to S₂; the Bring S₃ deck group is a separate candidate, not tested here.
+Probe `computations/probes/colour_w_a2_followups/` (preregistration 5e6e1e85e), exact.
+
+- **Correction to finding 3.** The z₃ pivotal restricted to V is qλ·K, so on V^⊗n it differs from convention D only by (qλ)ⁿ. The normalised traces agree on all of H_n(q), n ≤ 4, and both Markov ratios are z_D = q³/(q² + 1). The earlier prediction "no" was wrong (revised in the preregistration before computing). **The trace is compatible with convention D.**
+- **New obstruction: the braiding.** With any U(1) bicharacter x^{mn} and either sl₂ braiding, c_{W,W} has at most two eigenvalues only when q² = 1. So the aether's braiding never makes W^⊗n a Hecke module at generic q; H_n(q) reaches W^⊗n only through the gl₃ Jimbo braiding, which is not a braiding of the aether.
+- **Weyl group (bean `qou-mdod`).** Every non-identity permutation of e₁, e₂, e₃ moves the A₂ vertex unless q² = 1. Lusztig's T₁, T₂ fix the vertex and satisfy the braid relation, but T_i² = diag(−q, −q, 1), so they generate B₃, not S₃. A Bring deck-group S₃ can act on the q-colour vertex only through B₃ → S₃, which is not a symmetry of the vertex. The Bring cover itself was not computed.
+- **Literature.** CKM is in the bibliography (`cautis-kamnitzer-morrison2014`); Evans–Pugh was added (`evans-pugh2010a2planar`, publisher-verified). A full-text `library/` ingest of both is still open: `export.arxiv.org` was refused by this session's egress.
+- **N34.** The Levi W carries the webs and a trace compatible with convention D; what it lacks is a Hecke braiding from the aether. A restatement of N34 as the Levi object must add the gl₃ braiding as part of the datum. Put to the owner on a card.

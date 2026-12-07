@@ -111,3 +111,40 @@ first `A` sites of `build_fcc_shell_ordering`, with `g_bond(A) = 2|E(A)|/(12A) =
   0.165 at k = 3, 0.042 at k = 4, 0.0051 at k = 6 and 1.4·10⁻⁶ at k = 10. It falls with `k`, so this energy does not
   suppress large blocks, and the `A² → A` fall-off is the bond count, not an energy drop. This reading of `d_q`
   may differ from the corpus convention.
+
+## 7. Does k_max stay bounded on the ruled nucleus word? (owner card 2026-12-07 06:47Z, "Do all of these")
+
+Preregistration: `computations/probes/bond_count_extensivity/PREREGISTRATION-kmax.md` (committed first, 845abedfc).
+Probe: `kmax_ruled_word.py`; output in `kmax_ruled_word.out`. The reading of `k_max` is the parabolic support: the
+largest connected block of simple reflections used by the Hecke expansion of the word. The word is the ruled
+nucleus word of `RuledAtomWord14C.lean` (nucleon cubes `V(3k)³`, bond cubes `V(3k+2)³`, `n = 3A`). The arithmetic is
+exact: residues mod `2³¹ − 1` at `q = 11`, cross-checked over `Q` at `q = 11/10` for `A ≤ 2`.
+
+| A | n | letters | Hecke terms | k_par |
+|---|---|---|---|---|
+| 1 | 3 | 6 | 5 | 3 |
+| 2 | 6 | 18 | 85 | 6 |
+| 3 | 9 | 30 | 1445 | 9 |
+
+- **K1, passed:** a single nucleon needs blocks of size 3.
+- **K2, passed for A ≤ 3:** `k_par = 3A`, so `k_max` grows with `A`. For this word, the confinement truncation
+  does not bound how many strands an operator couples, and it does not supply bounded coordination. Only `A ≤ 3`
+  is computed; there is no proof for general `A`.
+- **K3, failed:** the Demazure product of the letters does not appear in the expansion. Its coefficient cancels,
+  because `T_s⁻¹ = T_s − (q − q⁻¹)` cancels the `(q − q⁻¹)` from a repeated letter. So the general mechanism
+  proposed in the preregistration is wrong, even though K2 holds where it was computed.
+
+**What does bound the ruled word.** Its bond structure: `A` nucleon blocks joined in a chain by `A − 1` bond cubes.
+That is a tree of blocks, so `tree_weight` gives `A·α(A) = 2` exactly. The mass-tower cut law (`chain_tr`,
+`ChainChartFactorisation.lean`) makes `ln tr` additive over the `A` blocks and `A − 1` interfaces. So the
+locality of this word is in its cut structure (bonds), not in its confinement level. That the isospin energy
+reads this bond structure is still gap G5. `colourRule_isobar_eq` shows that the closure alone cannot do it.
+
+## 8. The deuteron (light-band finding, `2026-12-07-light-band-shell-probe.md`)
+
+That audit finds that ²H carries 11.0 of the 13.0-point light-band rise. The cause is the ladder's odd-odd step
+`d/2 ∝ 1/A`, evaluated at `A = 2`. Under the bond reading, a deuteron is one block of `k = 2` with one bond, so
+`z = 1`. `bond_average` makes its isospin part proportional to `T(T+1)`, and that is exactly zero on the `T = 0`
+ground state, for every `A`. So the bond reading has no odd-odd step at `N = Z`, and nothing of the size of the
+ladder's +23 MeV shift arises from the symmetry term. This is a structural statement, not a fit. The odd-odd step
+itself is a pairing-type effect and is outside this file.
