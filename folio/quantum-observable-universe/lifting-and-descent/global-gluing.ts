@@ -10,6 +10,7 @@ export default proposition({
   uses: [
     "def:quantum-planck-constant",
     "def:quantum-characteristic-classes",
+    "def:direct-limit-algebra",
   ],
   proofs: ["prf:global-gluing"],
   authorNotes: [

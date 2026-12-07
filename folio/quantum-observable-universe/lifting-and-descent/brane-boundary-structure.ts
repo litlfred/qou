@@ -10,7 +10,7 @@ export default proposition({
   uses: [
     "def:brane-boundary",
     "def:descent-involution",
-    "def:quantum-characteristic-classes",
+    "prop:jet-prolongation",
   ],
   authorNotes: [
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration brane_boundary_structure obtains the four properties from the implication field impl_brane_boundary_structure of BraneBoundaryContext; none of the codimension bound, the exceptional kernel, the involution symmetry or the chirality interface is derived." },

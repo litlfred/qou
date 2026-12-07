@@ -1,7 +1,7 @@
-import { proposition } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:algebraic-filter-classification",
+export default definition({
+  label: "def:algebraic-filter-classification",
   title:
     "Fermion--boson classification by commutator with curvature",
   tags: ["fermion", "boson", "algebraic-filter", "curvature", "classification"],

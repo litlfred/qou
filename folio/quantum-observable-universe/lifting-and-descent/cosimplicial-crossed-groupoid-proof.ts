@@ -7,5 +7,8 @@ export default proof({
     "prop:cosimplicial-crossed-groupoid",
     "def:ccg-cosimplicial-identities",
     "lem:ccg-crossed-module-structure",
+    "def:yekutieli-triple",
+    "prop:jet-prolongation",
+    "lem:descent",
   ],
 });

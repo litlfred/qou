@@ -1,7 +1,7 @@
-import { proof } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proof({
-  label: "prf:descent-cocycle-deviation",
-  title: "Proof of the cocycle deviation formula",
-  uses: ["lem:descent-cocycle-deviation"],
+export default remark({
+  label: "rem:descent-cocycle-deviation-computation",
+  title: "When the cocycle deviation recursion holds",
+  uses: ["rem:descent-cocycle-deviation", "prop:descent-condition"],
 });

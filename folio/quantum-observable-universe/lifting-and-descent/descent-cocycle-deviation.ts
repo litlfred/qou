@@ -1,14 +1,13 @@
-import { lemma } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default lemma({
-  label: "lem:descent-cocycle-deviation",
+export default remark({
+  label: "rem:descent-cocycle-deviation",
   lean: { ref: "qou:QOU.LiftingDescent.descent_cocycle_deviation",
     validation: "not_checked",
   },
   title: "Cocycle deviation recursion at level $n+1$ (hypothesis)",
   tags: ["cocycle", "yekutieli-triple", "central-extension", "cech-cohomology"],
   uses: ["def:yekutieli-triple"],
-  proofs: ["prf:descent-cocycle-deviation"],
   authorNotes: [
     {
       kind: "caveat",

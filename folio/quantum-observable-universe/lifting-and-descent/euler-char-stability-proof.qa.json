@@ -1028,6 +1028,21 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: two parenthetical pointers removed; the false item (1), dim J1(A) = dim A, is unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] both the sibling (`trace_stable` field) and the library ref (`EulerCharStability.stable` field, `BraneTower.lean:112`) take stability as a field and prove only the induction χ_n = χ_0; `eulerChar : ℕ → ℤ` is tied to nothing. S↔P item (1) is **false as stated**: J¹(A) := A⊗Ω¹(A) and the quantum dimension is multiplicative under ⊗, so dim J¹(A) = dim A · dim Ω¹(A). Counterexample at q = 1, C = Vect, A = k[ℤ/2]: dim A = 2, Ω¹(A) = ker(m : A⊗A→A) has dim 4−2 = 2, so dim J¹(A) = 4 ≠ 2. The proof's step \"ev_{n+1} = ev_n and coev_{n+1} = coev_n as elements of Hom(𝟏,𝟏)\" is ill-typed (ev_n ∈ Hom(A_n⊗A_n^∨,𝟏)). Item (2) is right but trivial (M_0 never changes); the remark that multiplicativity of χ needs trivial monodromy \"because Hom(𝟏,Ad A)=0\" is unneeded (χ(E)=χ(F)χ(B) holds for any fibration with finite-CW fibre and base) and not an argument"
+      },
+      {
+        "field_hash": {
+          "md": "e23166f1fe72",
+          "ts": "f18727164a2f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:19:47.000Z",
+        "reviewed_sha": "ba19ed1f0285cb34efd50d49a262a6409135e16f",
+        "notes": "Objection obsolete: the statement now assumes dim_q(C_n) = 0 for the complement and states additivity otherwise. The proof derives tr_{n+1} = tr_n + dim_q(C_n) from additivity of the rigidity trace on the splitting r.l = id, no longer equates ev_{n+1} with ev_n, and states that Lean euler_char_constant takes one-step stability as the field 'stable'."
       }
     ],
     "da-lean-narrative-divergence": [

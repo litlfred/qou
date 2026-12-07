@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:mirror-baseline-cancellation",
+  proofs: ["prf:mirror-baseline-cancellation"],
   title: "Mirror-pair cancellation of the bar-even binding baseline",
   uses: [
     "prop:delta-lambda-dt-index-unification",

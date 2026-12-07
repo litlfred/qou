@@ -19,7 +19,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:motivic-perpetual-obstruction",
   title:
-    "Motivic perpetual obstruction: $\\chi^{\\mathrm{mot}}_A$ is non-trivial at almost every finite place when $\\chi(A) \\neq 0$",
+    "Motivic perpetual obstruction: $\\chi^{\\mathrm{mot}}_A$ is non-trivial at almost every finite place under a Frobenius trace bound",
   tags: [
     "tier:S",
     "motivic-galois",
@@ -32,6 +32,7 @@ export default theorem({
     "def:motivic-galois-character",
     "rem:kummer-tower",
   ],
+  proofs: ["prf:motivic-perpetual-obstruction"],
   cites: ["yekutieli2010"],
   lean: {
     // Take main's repoint, not this branch's. Earlier in this PR I set

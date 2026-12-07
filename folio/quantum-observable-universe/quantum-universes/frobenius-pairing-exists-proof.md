@@ -1,24 +1,7 @@
-The pairing in question is attached to the Frobenius object $A$: its
-value is the composite $\int_A \circ \mu$, and its non-degeneracy is the
-invertibility of the induced adjoint $A \to A^\vee$.
+The pairing is the composite $\int_A \circ \mu \colon A \otimes A \to \mathbf{1}$, and its non-degeneracy means that the induced map $A \to A^\vee$ is invertible. Existence and non-degeneracy have different sources: the first is composition of morphisms, the second is an axiom on $A$.
 
-Existence is immediate: $\mu$ and $\int_A$ are part of the quantum-
-universe data, so the composite $\int_A \circ \mu$ is a morphism in
-$\mathbf{C}$ by composition.
+*Existence.* The multiplication $\mu$ and the Frobenius form $\int_A$ are part of the data of a [quantum universe](#def:quantum-universe), so their composite $\int_A \circ \mu$ is a morphism of $\mathbf{C}$.
 
-Non-degeneracy is where the provenance matters. A :refterm[quantum universe]{#quantum-universe} is
-**not** rigid — $\mathbf{C}$ carries no duality functor, so there is no
-ambient $A^\vee$ to map into and no ambient snake identities to invoke.
-What plays that role is supplied by axiom 2 on $A$ alone: the
-Frobenius–Hopf structure carries a coevaluation
-$\tilde\eta \colon \mathbf{1} \to A \otimes A$ together with the two
-[snake identities](#def:snake-identity) for the pairing
-$\mathrm{ev} = \int_A \circ\, \mu$. Those identities *exhibit $A$ as its
-own dual*; they are not consequences of a rigid structure on
-$\mathbf{C}$, and asserting them is exactly what axiom 2 does.
+*Non-degeneracy.* A :refterm[quantum universe]{#quantum-universe} is not assumed rigid: $\mathbf{C}$ carries no duality functor, so there is no ambient dual $A^\vee$ and no ambient snake identities to invoke. The role of the dual is filled by axiom 2 on $A$ alone. The Frobenius–Hopf structure carries a coevaluation $\tilde\eta \colon \mathbf{1} \to A \otimes A$ together with the two [snake identities](#def:snake-identity) for the evaluation $\mathrm{ev} = \int_A \circ \mu$. These identities exhibit $A$ as its own dual, with $\mathrm{ev}$ and $\tilde\eta$ as evaluation and coevaluation, and the map $A \to A^\vee$ induced by the pairing is the identity of $A$ under that identification, hence invertible. They are not consequences of a rigid structure on $\mathbf{C}$; asserting them is exactly what axiom 2 does.
 
-The pairing is therefore non-degenerate **because the
-Frobenius–Hopf data says so**, and the self-duality $A \cong A^\vee$ is a
-conclusion about $A$ rather than an instance of a duality every object
-enjoys. Rigidity is imposed one level up, on a
-:refterm[quantum observable universe]{#quantum-observable-universe} ([Quantum Observable Universes](#chap:qou)).
+The pairing is therefore non-degenerate because the Frobenius–Hopf data includes the snake identities, and the self-duality $A \cong A^\vee$ is a statement about $A$, not an instance of a duality that every object has. Rigidity of all objects is imposed one level up, on a :refterm[quantum observable universe]{#quantum-observable-universe} ([Quantum Observable Universes](#chap:qou)). $\square$
