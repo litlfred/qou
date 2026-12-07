@@ -15,3 +15,11 @@ Written before the probe below was run. The Lean bound (`QOU/MassTheory/MTower/P
 **Prediction.** `R(q0) ≈ 83` (from the 11.27 MeV seen above), and `R > 1` on the whole grid. If `R < 1` anywhere, H0 still holds but the obstruction is local to the pin, and the report says so.
 
 **Readout.** If `R(q0) > 1`: the identity is not the ruled tower's mass of a single word. Name which principle would have to change and by how much: the unit (item 6) by the factor `R`, or the vacuum form (item 9) / orientation (item 10), under which the bound no longer holds. Nothing is wired, no content block changes, no Conditional row is added.
+
+## Addendum T1b (written 2026-12-07, before the β_Bor run)
+
+The bound leaves room for a smaller reading: the tower as the **correction** `−12 m_e` on top of `2 m_μ F_Bor`, since `M_S ≤ 0` has the right sign and `12 m_e = 6.13 MeV` is inside the bound (11.27 MeV).
+
+*Seen before this addendum (not a prediction):* the witness `mtower-colour-fidelity.witness.json` gives the production proton piece `p` (11 letters) `M_20 = −1.51254 U`, i.e. `−6.875 MeV` with its tower-summed `U = 4.54503 MeV`, against `−12 m_e = −6.13199 MeV` (12 % off).
+
+**T1b.** Evaluate `M_S` (vacuum form S, `K = 20`, the production fusion engine in the production centre chart; the herm chart is reported as the backup, not used for the pass) on the bare Borromean word `β_Bor = (σ₀σ₁⁻¹)³`, the word whose trace enters `F_Bor`. Pass (derivation candidate): `|U·M_S(β_Bor) + 12 m_e| ≤ 10⁻⁶ · 12 m_e` in both units (`U = m_e/f_U` at q0, and the witness's tower-summed U). Otherwise: no, and the miss is reported. No other word is tried for this pass.
