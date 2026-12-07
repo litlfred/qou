@@ -1,0 +1,32 @@
+# Preregistration: charge-symmetric per-conversion strong step (written before any number)
+
+Issue #12862 (route C), refs #11775, #12526. Scope (a): a comparison probe. Nothing is wired and nothing is fitted; AME2020 is the comparison target only.
+
+## Question
+
+On today's main the composite β⁻ per-conversion budget (`computations/probes/beta_isospin_step`, rerun at e38f29984) reads, mean over 1,009 transitions:
+need 13.79 MeV, production strong step 7.65 MeV, Pauli-ladder step 9.31 MeV, so production + ladder overshoots by 3.16 MeV.
+
+The production strong part counts only mixed simplices (one p–n edge, faces with 1 or 2 protons, tetrahedra with 2, hinges with 2 + 2), with protons placed first on the `p_pref` sublattice. That placement makes the strong part go as |N − Z| near N = Z (PR #11776). The Pauli ladder already carries the isospin dependence (the 2026-12-07 sector-share ruling notes the classical step double counts it). Does a placement that does not prefer either species remove the overshoot?
+
+## The charge-symmetric step (no parameter)
+
+Replace the sublattice placement by its average over all placements of Z protons on the A sites of the same complex (the S_A-invariant state, the same permutation invariance as premise P3 of the port-cap class). For a cell on k distinct sites, a labelling with j protons has probability Z^(j) N^(k−j) / A^(k) (falling factorials, exact rationals). Each term's expectation is the sum of its cell caps times the probability of its counted labellings. The result is symmetric under Z ↔ N and is a polynomial in Z and N, so it has no cusp at N = Z.
+
+## Arms, scored on the same 1,009 transitions
+
+- **P0** production step + ladder step (current Conditional row's step)
+- **P1** ladder step alone (production step dropped)
+- **P2** charge-symmetric step + ladder step
+- **P3** charge-symmetric step alone
+
+For each arm: predicted Q = Q_n(measured) + step − ΔE_C(corpus), against AME Q. Report median |ΔQ|/Q per mass band and overall, the mean step against the need, and rms of (need − step).
+
+## Pass criteria (fixed now)
+
+- **E1 (exactness):** P2/P3 strong part is exactly symmetric under Z ↔ N on every A ≤ 40 (difference 0 as rationals in the caps).
+- **T1:** P2 has a lower overall median |ΔQ|/Q than P0 AND a lower rms(need − step).
+- **T2:** P2's mean step is within 1 MeV of the mean need (13.79 MeV).
+- A pass is a lead for a derivation, not a result: the S_A average is a modelling choice (Reading) until derived.
+
+The ladder step and the Coulomb are used exactly as on main. The measured Q_n is used to isolate the binding part, as in ACCURACY §1b.
