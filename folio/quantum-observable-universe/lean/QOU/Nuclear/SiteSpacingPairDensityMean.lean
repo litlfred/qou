@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import QOU.Nuclear.CoulombSiteSum
 
 /-!
 # The site spacing is three smearing ranges: `d = 3a`, so `2d = 3λ̄_π`
@@ -20,7 +21,7 @@ nearest-neighbour spacing `d` with `2d = 3λ̄_π`, which the corpus states with
 * `spacing_eq_three_range` (proved, any commutative ring, given the tower and `M 2` regular):
   `d = 3a`.
 * `two_spacing_eq` (proved): with the range premise, `2d = 3λ̄_π`, the `spacing` field of
-  `SitePackedCharge`. So that field is no longer a separate premise: it follows from the range
+  `SitePackedCharge`; `sitePackedCharge_of_mean` builds that class from the Reading. So that field is no longer a separate premise: it follows from the range
   and the mean-separation Reading.
 
 The mean is a choice among functionals of the same density: its mode and `⟨1/r⟩⁻¹` are `2a = λ̄_π`
@@ -42,31 +43,36 @@ theorem moment_three {a : R} {M : ℕ → R} (h : IsExpMomentTower a M) : M 3 = 
 
 /-- **Reading (no instance).** The nearest-neighbour site spacing is the mean separation of the
 pair-folded charge density whose Coulomb potential the site sum uses: `d·M₂ = M₃`, with
-`Mₙ` the radial moments of `e^{−r/a}` and `2a = λ̄_π`. -/
-class SpacingIsPairDensityMean (R : Type*) [CommRing R] where
-  /-- the pion length `λ̄_π` (CAL-3) -/
-  lamPi : R
-  /-- smearing range of one site charge -/
-  a : R
-  /-- nearest-neighbour site spacing -/
-  d : R
-  /-- radial moments `Mₙ = ∫₀^∞ rⁿ e^{−r/a} dr` of the pair-folded density -/
-  moment : ℕ → R
+`Mₙ` the radial moments of `e^{−r/a}` and `2a = λ̄_π`. The lengths and moments are parameters. -/
+class SpacingIsPairDensityMean (R : Type*) [CommRing R] (lamPi a d : R) (moment : ℕ → R) :
+    Prop where
   range : 2 * a = lamPi
   spacing_is_mean : d * moment 2 = moment 3
 
+variable {lamPi a d : R} {moment : ℕ → R}
+
 /-- Under the Reading, the spacing is three smearing ranges. -/
-theorem spacing_eq_three_range [h : SpacingIsPairDensityMean R]
-    (ht : IsExpMomentTower h.a h.moment) (hr : IsRegular (h.moment 2)) : h.d = 3 * h.a := by
+theorem spacing_eq_three_range [h : SpacingIsPairDensityMean R lamPi a d moment]
+    (ht : IsExpMomentTower a moment) (hr : IsRegular (moment 2)) : d = 3 * a := by
   apply hr.right
   simp only
   rw [h.spacing_is_mean, moment_three ht]
 
 /-- Under the Reading, `2d = 3λ̄_π`: the `spacing` field of `SitePackedCharge`. -/
-theorem two_spacing_eq [h : SpacingIsPairDensityMean R]
-    (ht : IsExpMomentTower h.a h.moment) (hr : IsRegular (h.moment 2)) :
-    2 * h.d = 3 * h.lamPi := by
-  rw [spacing_eq_three_range ht hr, ← h.range]
+theorem two_spacing_eq [h : SpacingIsPairDensityMean R lamPi a d moment]
+    (ht : IsExpMomentTower a moment) (hr : IsRegular (moment 2)) :
+    2 * d = 3 * lamPi := by
+  rw [spacing_eq_three_range (lamPi := lamPi) (d := d) ht hr, ← h.range]
   ring
+
+open QOU.Nuclear.CoulombSiteSum in
+/-- The Reading, the moment tower and the site-sum mirror law give `SitePackedCharge`: its
+`spacing` and `range` fields are no longer separate premises. -/
+theorem sitePackedCharge_of_mean [h : SpacingIsPairDensityMean R lamPi a d moment]
+    (ht : IsExpMomentTower a moment) (hr : IsRegular (moment 2)) {pairSum : ℕ → R}
+    {mirror : ℕ → ℕ → R}
+    (hm : ∀ A Z : ℕ, (A * (A - 1 : R)) * mirror A Z = 2 * Z * pairSum A) :
+    SitePackedCharge R lamPi d a pairSum mirror :=
+  ⟨two_spacing_eq ht hr, h.range, hm⟩
 
 end QOU.Nuclear.SiteSpacingPairDensityMean

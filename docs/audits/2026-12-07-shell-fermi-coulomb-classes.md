@@ -60,4 +60,13 @@ with zero pair sums). `FermiSpacing` and `ShellTerm` have the same shape. "No in
 open state: the conjecture's content (that the scored row's numbers are these fields) lives in the producer, not
 in Lean. The fix is to make the lengths and the correction parameters of the class, fixed to the corpus
 definitions, so that only the Reading is a field (the pattern of `qou-lean-rules` §"The carrier must assert
-something"). Not applied: it changes existing classes.
+something").
+
+**Applied (owner card 2026-12-07 07:46Z, "Do all of these").** All five classes now take their lengths,
+energies and corrections as class parameters and are `Prop`-valued, so an instance is a claim about the
+numbers a row uses, not a choice of them: `PairBonus R P correction`, `FermiSpacing R epsF spacing correction`,
+`OneDensity K lamPi a core coulombRadius shellRadius ladderRadius`, `SitePackedCharge R lamPi d a pairSum mirror`,
+`ShellTerm F lam q range spinOrbit shellEnergy depth placeBinding binding` (and the new
+`SpacingIsPairDensityMean R lamPi a d moment`). Every theorem under them still checks, sorry-free.
+`sitePackedCharge_of_mean` builds `SitePackedCharge` from the mean-separation Reading, so its `spacing` and
+`range` fields are no longer separate premises.
