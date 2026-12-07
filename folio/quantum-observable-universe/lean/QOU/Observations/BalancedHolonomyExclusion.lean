@@ -26,6 +26,8 @@ namespace QOU.AppendixSurreals.BalancedHolonomyExclusion
 
 open QOU.AlgebraicSubstrate LaurentPolynomial
 
+universe u
+
 /-- **`prop:balanced-holonomy-exclusion`.**
 
 1. In any commutative ring where `q + 1` is not a unit, `(q² + q + 1)^{k_odd} ≠ (q + 1)^k`
@@ -36,7 +38,7 @@ open QOU.AlgebraicSubstrate LaurentPolynomial
 2. Every periodic orbit of the map on `ℤ[q^{±1}]` (`(q + 1) P' = P` or
    `(q + 1) P' = (q² + q + 1) P + 1` at each step) starts at `0`, `-q⁻²`, `q⁻¹` or
    `1 + q⁻¹`. -/
-theorem balanced_holonomy_exclusion_and_classification.{u} :
+theorem balanced_holonomy_exclusion_and_classification :
     (∀ {R : Type u} [CommRing R] (q : R), ¬ IsUnit (q + 1) →
         ∀ {ko k : ℕ}, 1 ≤ k → (q ^ 2 + q + 1) ^ ko ≠ (q + 1) ^ k) ∧
     (∀ ρ : ℝ, ρ ^ 3 = ρ + 1 → (1 + ρ + ρ ^ 2) ^ 3 = (1 + ρ) ^ 5) ∧

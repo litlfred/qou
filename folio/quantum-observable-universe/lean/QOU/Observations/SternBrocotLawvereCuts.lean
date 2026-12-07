@@ -13,12 +13,14 @@ namespace QOU.AppendixSurreals.SternBrocotLawvereCuts
 
 open QOU.Core.SternBrocotCut QOU.Core.LawvereCut QOU.Core.StagedSurrealLawvereCut
 
+universe u
+
 /-- **`prop:stern-brocot-lawvere-cuts`.** Over every commutative ring `R` and `q ∈ R`:
 `R L⁻¹ R = L⁻¹ R L⁻¹`, `R L ≠ L R` (nontrivial `R`), `J² = 1`, `J L J = R`,
 `R_q L_q^♮ R_q = L_q^♮ R_q L_q^♮`, `L_q L_q^♮ = q · 1`. For an infinite word `w`, the stage-`N`
 node `!![a,b;c,d]` has `a d = b c + 1`, lower brackets `b/d` increase, upper brackets `a/c`
 decrease, `a/c − b/d = 1/(c d) ≤ 1/(N + 1)`, and the limit cut is located. -/
-theorem stern_brocot_lawvere_cuts.{u} :
+theorem stern_brocot_lawvere_cuts :
     (∀ {R : Type u} [CommRing R] (q : R),
       (matR : Matrix (Fin 2) (Fin 2) R) * matLinv * matR = matLinv * matR * matLinv ∧
       (Nontrivial R → (matR : Matrix (Fin 2) (Fin 2) R) * matL ≠ matL * matR) ∧
