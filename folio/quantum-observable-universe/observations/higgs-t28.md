@@ -2,7 +2,7 @@
 
 **The three exceptional divisors.**
 
-The Bring's surface ($\chi = -6$, genus $4$) has three color tubes $(r, g, b)$ ([color tube coordinates](#def:color-tube-coordinates)). The :refterm[brane]{#brane} tower blow-up produces three exceptional divisors $D_r, D_g, D_b$, one for each color fiber. The Borromean link $\mathcal{B}_3$ ([Borromean quark](#conj:borromean-quark)) lies at the intersection of these three divisors.
+The Bring's surface ($\chi = -6$, genus $4$) has three color tubes $(r, g, b)$ ([color tube coordinates](#def:color-tube-coordinates)). The :refterm[brane]{#brane} tower blow-up produces three exceptional divisors $D_r, D_g, D_b$, one for each color fiber. The Borromean link $\mathcal{B}_3$ ([Borromean quark](#def:borromean-quark)) lies at the intersection of these three divisors.
 
 The torus links $T(2, 2k)$ on the Bring's surface have genus $k - 1$ and interact with the exceptional divisors by genus:
 

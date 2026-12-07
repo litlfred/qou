@@ -3,7 +3,7 @@ import Mathlib.Tactic
 /-!
 # QOU.LiftingDescent.descent_cocycle_deviation — twisted Čech 2-cocycle equation
 
-**Lemma** ([`lem:descent-cocycle-deviation`](../../../quantum-observable-universe/lifting-and-descent/descent-cocycle-deviation.md)).
+**Remark** ([`rem:descent-cocycle-deviation`](../../../quantum-observable-universe/lifting-and-descent/descent-cocycle-deviation.md)).
 
 *Under the central extension `𝔊_{n+1} → 𝔊_n` with local lift data
 `a_{ij}^{(n)} ∈ 𝓞_M^×`, the cocycle deviation at level `n+1` is*
@@ -50,7 +50,7 @@ class DescentCocycleContext where
           (mul (g_cocycle n i j k) (inv (a_local n j k)))
 
 /-- **Cocycle deviation under central extension**
-    ([`lem:descent-cocycle-deviation`]).
+    ([`rem:descent-cocycle-deviation`]).
 
     `g_{ijk}^{(n+1)} = a_{ij} · a_{jk} · a_{ik}⁻¹ · g_{ijk}^{(n)}`.
 

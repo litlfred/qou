@@ -11,10 +11,10 @@ Let $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$ be the :refterm[exceptional d
    $$
 
    with $H, E_\pm$ the standard generators of $\mathfrak{sl}_2(\mathbb{C}) = \mathfrak{su}(2) \otimes_{\mathbb{R}} \mathbb{C}$ (the decomposition uses the complexified form) and $A^0$ a $\mathrm{U}(1)$-valued $1$-form.
-3. The Cartan component provides the Seiberg--Witten differential:
+3. Suppose that, in the trivialising gauge of item 1, the off-diagonal components vanish, $A^\pm = 0$, and the Cartan component is given by the Higgs-field eigenvalue $X$ on one chosen sheet of the colour cubic over $\mathcal{S}_c$ (a relation between $\nabla_A$ and the Higgs field, such as a Hitchin-type equation, which this lemma does not derive). Then the Cartan component provides the Seiberg--Witten differential:
 
    $$
      A^0 = X\, dz = \lambda_{\mathrm{SW}}.
    $$
 
-   Here $X$ is the color coordinate cut out as the Higgs-field eigenvalue on the single sheet to which the spectral curve ([color bundles](#rem:color-bundles)) restricts over $\mathcal{S}_c$. The identity holds in the trivialising gauge of item 1; the Cartan component of a connection form is not gauge-invariant.
+   Here $X$ is the color coordinate cut out as the Higgs-field eigenvalue on the chosen sheet of the spectral curve ([color bundles](#rem:color-bundles)); the cubic has three sheets over $\mathcal{S}_c$, and the choice is part of the hypothesis. The identity holds only in the trivialising gauge of item 1; the Cartan component of a connection form is not gauge-invariant.

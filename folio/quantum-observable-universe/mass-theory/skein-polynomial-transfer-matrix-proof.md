@@ -1,3 +1,5 @@
+Each crossing contributes a $2 \times 2$ transfer matrix whose entries are Laurent polynomials of exponent at most one in absolute value, so a product of $k$ of them has exponents in $[-k, k]$. The traced volume at each generator adds the Markov parameter, which contributes a fixed shift and a factor $q^2 + 1$ in the denominator. Adding up the spans over the generators gives the bound.
+
 The Iwahori--Hecke algebra $H_A(q)$ is defined over the ring
 $\mathbb{Z}[q^{\pm 1}]$.  Each crossing factor
 $C_{ij} = c_j \sigma_i + d_j$ has coefficients $(c_j, d_j)$
@@ -77,70 +79,4 @@ $$
 
 The computation requires exactly
 $\sum_i k_i = \binom{A}{2}$ transfer matrix multiplications
-(one per nucleon pair).  No polynomial expansion occurs — the
-factored form is never unfolded.
-
-**The triple identity of $q$.**
-
-The parameter $q$ plays three roles simultaneously:
-
-| Role | Description |
-|------|-------------|
-| Algebraic | Deformation parameter of $H_A(q)$: $T^2 = (q - q^{-1})T + 1$ |
-| Topological | Variable of the Skein polynomial $P_{\mathcal{N}}(q)$ |
-| Physical | :refterm[Aether parameter]{#aether-parameter} $q$ from $\chi_{\mathrm{eu}}(M_0) = -6$ |
-
-These are not three different objects — they are the **same $q$**.
-The Hecke relation generates the polynomial; the Markov trace
-makes it a link invariant; evaluating at $q$ projects the
-topological invariant to the physical energy.
-
-**Degree bounds for specific nuclei.**
-
-| :refterm[Nucleus]{#stable-nucleus} | $A$ | $\binom{A}{2}$ steps | $\operatorname{span} N_{\mathcal{N}} \leq$ |
-|---------|-----|:---:|:---:|
-| ${}^{2}\mathrm{H}$ | 2 | 1 | 5 |
-| ${}^{3}\mathrm{H}$ | 3 | 3 | 12 |
-| ${}^{4}\mathrm{He}$ | 4 | 6 | 21 |
-| ${}^{14}\mathrm{C}$ | 14 | 91 | 221 |
-| ${}^{56}\mathrm{Fe}$ | 56 | 1540 | 3245 |
-| ${}^{210}\mathrm{Bi}$ | 210 | 21945 | 44517 |
-
-**Consequence for :refterm[beta decay]{#beta-decay-skein}.**
-
-The $Q$-value is a difference
-of Skein polynomials evaluated at the aether parameter $q$:
-
-$$
-  Q
-  = 
-  P_{\mathcal{N}_{\mathrm{par}}}(q)
-  - 
-  P_{\mathcal{N}_{\mathrm{dau}}}(q)
-  - 
-  P_{e}(q)
-$$
-
-(in action units).  Since the parent and daughter polynomials
-differ only at generators $\sigma_0, \ldots, \sigma_p$ (the
-1-jet support of the beta decay), the
-difference is a polynomial of lower degree — concentrated in
-the converting nucleon's generators.
-
-**Consequence for double beta decay.**
-
-The interference between two Skein polynomial modifications
-reads, in the polynomial language:
-
-$$
-  P_{\mathcal{N}}^{(2\beta)}(q)
-  - 
-  P_{\mathcal{N}}^{(\mathrm{par})}(q)
-   \neq 
-  \bigl[P_{\mathcal{N}}^{(\beta_1)}(q) - P_{\mathcal{N}}^{(\mathrm{par})}(q)\bigr]
-  + 
-  \bigl[P_{\mathcal{N}}^{(\beta_2)}(q) - P_{\mathcal{N}}^{(\mathrm{par})}(q)\bigr]
-$$
-
-The difference is the 2-jet cross-term: a polynomial in $q$
-encoding the nuclear matrix element of double beta decay. $\square$
+(one per nucleon pair), and the product is kept in factored form throughout. $\square$

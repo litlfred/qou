@@ -8,6 +8,7 @@ export default proposition({
     "def:observation",
     "rem:two-observer-parallelogram",
   ],
+  proofs: ["prf:germ-commutator-q-curvature"],
   lean: {
     ref: "qou:QOU.LocalQ.ObservationParallelogram.commutator_eq_curvature",
   },

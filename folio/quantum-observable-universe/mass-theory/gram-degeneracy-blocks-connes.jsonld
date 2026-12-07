@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-markov-gram-star-positive"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gram-degeneracy-blocks-connes"
+  ],
   "cites": [
     "references/kantorovich1942",
     "references/rubinstein1957",

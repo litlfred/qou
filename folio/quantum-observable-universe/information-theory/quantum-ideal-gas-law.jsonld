@@ -26,7 +26,7 @@
     "noether",
     "hydrogen"
   ],
-  "leanRef": "qou:QOU.Information.IdealKnotGas",
+  "leanRef": "qou:QOU.Information.IdealGasSiteCounting.pV_eq_NT",
   "text": "quantum-ideal-gas-law.md",
   "leanSource": "quantum-ideal-gas-law.lean",
   "provenance": "authored"

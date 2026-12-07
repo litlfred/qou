@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:two-filtration-bridge-small-cases",
+export default remark({
+  label: "rem:two-filtration-bridge-small-cases",
+  renamedFrom: ["prop:two-filtration-bridge-small-cases"],
   title:
     "Two-filtration bridge map verified at small partitions ($n \\leq 4$)",
   lean: {

@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-yekutieli-transcendence-shadow",
     "papers/quantum-observable-universe/blocks/rem-formal-chain-transcendence",
-    "papers/quantum-observable-universe/blocks/prop-cs-evaluation-faithfulness"
+    "papers/quantum-observable-universe/blocks/conj-cs-evaluation-faithfulness"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-hyperbolic-volume-transcendence",
   "cites": [

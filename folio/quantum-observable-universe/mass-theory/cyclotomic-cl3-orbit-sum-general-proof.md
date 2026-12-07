@@ -1,3 +1,5 @@
+The orbit sum is the real part of a sum of trilogarithms over the nontrivial $N$-th roots of unity, and that sum is fixed by the distribution (multiplication) relation for polylogarithms. Taking real parts gives the full sum, and the symmetry $\mathrm{Cl}_3(2\pi - \theta) = \mathrm{Cl}_3(\theta)$ halves it, with a separate middle term when $N$ is even.
+
 **Step 1 (multiplication formula).** The classical $N$-th roots-of-unity
 multiplication identity for $\mathrm{Li}_n$:
 
@@ -6,6 +8,8 @@ $$
   \;=\;
   \bigl( N^{1 - n} - 1 \bigr) \cdot \zeta(n).
 $$
+
+It follows from the series $\mathrm{Li}_n(x) = \sum_{j \ge 1} x^j/j^n$ (absolutely convergent on $|x| = 1$ for $n \ge 2$): summing $\zeta_N^{kj}$ over all $k = 0, \ldots, N-1$ gives $N$ when $N \mid j$ and $0$ otherwise, so $\sum_{k=0}^{N-1}\mathrm{Li}_n(\zeta_N^k) = \sum_{m \ge 1} N/(Nm)^n = N^{1-n}\zeta(n)$, and removing the $k = 0$ term $\zeta(n)$ gives the identity.
 
 For $n = 3$:
 
@@ -89,7 +93,7 @@ $$
 $$
 
 This is the classical evaluation $\mathrm{Li}_3(-1) = -\frac{3}{4}\zeta(3)$
-(real, no imaginary part — consistent with
+(it is real, consistent with
 [Trilogarithm imaginary part at $\zeta_n$: closed form $(n - 1)(n - 2)\pi^3 / (3 n^3)$ for every root of unity](#prop:cyclotomic-trilog-imaginary-closed-form)
 giving $\mathrm{Im}\,\mathrm{Li}_3(\zeta_2) = 0$).
 
@@ -103,14 +107,4 @@ $$
   -\zeta(3),
 $$
 
-approaching from above, since $-\frac{N^2-1}{N^2}\zeta(3) = -\zeta(3) + \frac{\zeta(3)}{N^2}$.  The fractional remainder $\frac{1}{N^2}\zeta(3)$
-captures how close to "saturating" $\zeta(3)$ the orbit sum is.  This
-reflects the Riemann-sum interpretation:
-
-$$
-  \int_0^{2\pi} \mathrm{Cl}_3(\theta) \,d\theta \;=\; 0,
-$$
-
-so as the discretisation tightens, the sum tends to the integral
-modulo boundary corrections, which include $\zeta(3)$ from the $k = 0$
-contribution $\mathrm{Cl}_3(0) = \zeta(3)$. $\square$
+approaching from above, since $-\frac{N^2-1}{N^2}\zeta(3) = -\zeta(3) + \frac{\zeta(3)}{N^2}$. Adding the $k = 0$ term $\mathrm{Cl}_3(0) = \zeta(3)$ gives the full orbit sum $\sum_{k=0}^{N-1}\mathrm{Cl}_3(2\pi k/N) = \zeta(3)/N^2$, which tends to $0$. This matches the Riemann-sum picture: $\frac{2\pi}{N}$ times the full orbit sum approximates $\int_0^{2\pi}\mathrm{Cl}_3(\theta)\,d\theta = 0$, the integral vanishing because each $\cos(j\theta)$ integrates to zero over a period. $\square$

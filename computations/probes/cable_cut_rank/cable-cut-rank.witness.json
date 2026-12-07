@@ -24,7 +24,7 @@
    "variant": "over",
    "field": "Q3/2",
    "cells": 125,
-   "seconds": 0.0,
+   "elapsed_seconds": 0.1,
    "prefix_cut_rank": {
     "0": 1,
     "1": 1
@@ -48,7 +48,7 @@
    "variant": "over",
    "field": "p:pin",
    "cells": 125,
-   "seconds": 0.0,
+   "elapsed_seconds": 0.1,
    "prefix_cut_rank": {
     "0": 1,
     "1": 1
@@ -72,7 +72,7 @@
    "variant": "over",
    "field": "p:rand",
    "cells": 125,
-   "seconds": 0.0,
+   "elapsed_seconds": 0.1,
    "prefix_cut_rank": {
     "0": 1,
     "1": 1
@@ -96,7 +96,7 @@
    "variant": "over",
    "field": "Q3/2",
    "cells": 125,
-   "seconds": 0.1,
+   "elapsed_seconds": 0.1,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2
@@ -120,7 +120,7 @@
    "variant": "over",
    "field": "p:pin",
    "cells": 125,
-   "seconds": 0.0,
+   "elapsed_seconds": 0.1,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2
@@ -144,7 +144,7 @@
    "variant": "over",
    "field": "p:rand",
    "cells": 125,
-   "seconds": 0.0,
+   "elapsed_seconds": 0.1,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2
@@ -168,7 +168,7 @@
    "variant": "under",
    "field": "Q3/2",
    "cells": 125,
-   "seconds": 0.1,
+   "elapsed_seconds": 0.1,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2
@@ -192,7 +192,7 @@
    "variant": "under",
    "field": "p:pin",
    "cells": 125,
-   "seconds": 0.0,
+   "elapsed_seconds": 0.1,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2
@@ -216,7 +216,7 @@
    "variant": "under",
    "field": "p:rand",
    "cells": 125,
-   "seconds": 0.0,
+   "elapsed_seconds": 0.1,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2
@@ -240,7 +240,7 @@
    "variant": "over",
    "field": "Q3/2",
    "cells": 625,
-   "seconds": 0.5,
+   "elapsed_seconds": 1.1,
    "prefix_cut_rank": {
     "0": 1,
     "1": 1,
@@ -273,7 +273,7 @@
    "variant": "over",
    "field": "p:pin",
    "cells": 625,
-   "seconds": 0.4,
+   "elapsed_seconds": 0.8,
    "prefix_cut_rank": {
     "0": 1,
     "1": 1,
@@ -306,7 +306,7 @@
    "variant": "over",
    "field": "p:rand",
    "cells": 625,
-   "seconds": 0.4,
+   "elapsed_seconds": 1.0,
    "prefix_cut_rank": {
     "0": 1,
     "1": 1,
@@ -339,7 +339,7 @@
    "variant": "over",
    "field": "Q3/2",
    "cells": 625,
-   "seconds": 1.5,
+   "elapsed_seconds": 3.4,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2,
@@ -372,7 +372,7 @@
    "variant": "over",
    "field": "p:pin",
    "cells": 625,
-   "seconds": 0.9,
+   "elapsed_seconds": 2.3,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2,
@@ -405,7 +405,7 @@
    "variant": "over",
    "field": "p:rand",
    "cells": 625,
-   "seconds": 1.0,
+   "elapsed_seconds": 2.4,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2,
@@ -438,7 +438,7 @@
    "variant": "under",
    "field": "Q3/2",
    "cells": 625,
-   "seconds": 1.4,
+   "elapsed_seconds": 3.6,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2,
@@ -471,7 +471,7 @@
    "variant": "under",
    "field": "p:pin",
    "cells": 625,
-   "seconds": 0.9,
+   "elapsed_seconds": 2.2,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2,
@@ -504,7 +504,7 @@
    "variant": "under",
    "field": "p:rand",
    "cells": 625,
-   "seconds": 0.9,
+   "elapsed_seconds": 2.3,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2,
@@ -537,7 +537,7 @@
    "variant": "over",
    "field": "Q3/2",
    "cells": 3125,
-   "seconds": 7.5,
+   "elapsed_seconds": 17.9,
    "prefix_cut_rank": {
     "0": 1,
     "1": 1,
@@ -577,7 +577,7 @@
    "variant": "over",
    "field": "p:pin",
    "cells": 3125,
-   "seconds": 6.0,
+   "elapsed_seconds": 11.7,
    "prefix_cut_rank": {
     "0": 1,
     "1": 1,
@@ -617,7 +617,7 @@
    "variant": "over",
    "field": "p:rand",
    "cells": 3125,
-   "seconds": 6.2,
+   "elapsed_seconds": 12.1,
    "prefix_cut_rank": {
     "0": 1,
     "1": 1,
@@ -657,7 +657,7 @@
    "variant": "over",
    "field": "Q3/2",
    "cells": 3125,
-   "seconds": 42.0,
+   "elapsed_seconds": 92.0,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2,
@@ -697,7 +697,7 @@
    "variant": "over",
    "field": "p:pin",
    "cells": 3125,
-   "seconds": 24.7,
+   "elapsed_seconds": 57.4,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2,
@@ -737,7 +737,7 @@
    "variant": "over",
    "field": "p:rand",
    "cells": 3125,
-   "seconds": 24.0,
+   "elapsed_seconds": 53.3,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2,
@@ -777,7 +777,7 @@
    "variant": "under",
    "field": "Q3/2",
    "cells": 3125,
-   "seconds": 42.9,
+   "elapsed_seconds": 88.3,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2,
@@ -817,7 +817,7 @@
    "variant": "under",
    "field": "p:pin",
    "cells": 3125,
-   "seconds": 25.8,
+   "elapsed_seconds": 50.8,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2,
@@ -857,7 +857,7 @@
    "variant": "under",
    "field": "p:rand",
    "cells": 3125,
-   "seconds": 26.0,
+   "elapsed_seconds": 48.9,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2,
@@ -897,7 +897,7 @@
    "variant": "over",
    "field": "p:pin",
    "cells": 15625,
-   "seconds": 106.3,
+   "elapsed_seconds": 233.8,
    "prefix_cut_rank": {
     "0": 1,
     "1": 1,
@@ -965,7 +965,7 @@
    "variant": "over",
    "field": "p:rand",
    "cells": 15625,
-   "seconds": 104.4,
+   "elapsed_seconds": 289.2,
    "prefix_cut_rank": {
     "0": 1,
     "1": 1,
@@ -1033,7 +1033,7 @@
    "variant": "over",
    "field": "p:pin",
    "cells": 15625,
-   "seconds": 660.2,
+   "elapsed_seconds": 1296.6,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2,
@@ -1101,7 +1101,7 @@
    "variant": "over",
    "field": "p:rand",
    "cells": 15625,
-   "seconds": 658.5,
+   "elapsed_seconds": 1275.8,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2,
@@ -1169,7 +1169,7 @@
    "variant": "under",
    "field": "p:pin",
    "cells": 15625,
-   "seconds": 683.7,
+   "elapsed_seconds": 1528.1,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2,
@@ -1237,7 +1237,7 @@
    "variant": "under",
    "field": "p:rand",
    "cells": 15625,
-   "seconds": 680.9,
+   "elapsed_seconds": 1632.0,
    "prefix_cut_rank": {
     "0": 1,
     "1": 2,
@@ -1299,5 +1299,7 @@
     "3,4,5": 5
    }
   }
- ]
+ ],
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

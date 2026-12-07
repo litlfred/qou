@@ -73,7 +73,7 @@ noncomputable abbrev heckeF : ∀ i j : ℕ, i ≤ j → (Hecke K q qi i →ₐ[
   heckeInclLE K q qi
 
 /-- The colimit of the Iwahori–Hecke tower `Hecke K q qi 0 → Hecke K q qi 1 → ⋯`. -/
-noncomputable abbrev HeckeLim : Type _ :=
+abbrev HeckeLim : Type _ :=
   DirectLimit (Hecke K q qi) (heckeF K q qi)
 
 /-- Level `n` of the tower, as a ring map into the colimit. -/

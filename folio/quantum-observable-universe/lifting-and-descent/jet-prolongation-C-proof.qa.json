@@ -1013,6 +1013,36 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] library `jet_prolongation_C` returns the field `dim_preserved` (the md itself says \"derives nothing\"); the md's claims (A' uniquely determined by (A,g); the result is an archimedean QOU) are unencoded. Sibling (hashed) is a different structure with a dim formula dim J¹ = m+f+mf. The md statement carries meta-text about the Lean. S↔P: one paragraph \"apply jet prolongation via τ\"; the uniqueness of A' and the role of the metric g are never argued"
+      },
+      {
+        "field_hash": {
+          "md": "50e6a6c77801",
+          "ts": "7fe9088e66c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:25:07.000Z",
+        "reviewed_sha": "9e6ad16e75810d7dd5aa399a0dedfbf647744ab7",
+        "notes": "Objection obsolete: the statement no longer claims uniqueness of A' or that S' is an archimedean QOU; it defines the canonical connection from (A, g). The proof derives the jet splitting from nabla^A, builds nabla' as sum/tensor of connections, uses the metric g_M via Levi-Civita to get metric compatibility, and reduces to orthonormal frames (Kobayashi-Nomizu). It states that Lean jet_prolongation_C only returns a dimension field."
+      },
+      {
+        "field_hash": {
+          "md": "4f8deb5bcce9",
+          "ts": "7fe9088e66c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "Lean meta-commentary moved from the statement to an author note; the proof (splitting by nabla^A, sum of connections, reduction to orthonormal frames) matches the remaining statement."
       }
     ],
     "da-lean-narrative-divergence": [

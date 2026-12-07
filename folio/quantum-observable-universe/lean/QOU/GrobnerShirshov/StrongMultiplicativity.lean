@@ -27,8 +27,8 @@ declarations resting on that citation are deleted:
 Neither had a consumer. The Poisson structure, the quotient `U` and its defining relation
 are in `FormalGroups.SplayPoisson` (sorry-free).
 
-What remains here is the presentation of a tensor product of two GS-presented algebras
-(Bokut–Chen 2014), still axiomatised.
+The presentation of a tensor product of two GS-presented algebras (Bokut–Chen 2014),
+formerly axiomatised here, is now a theorem in `TensorPresentation.lean`.
 -/
 
 
@@ -112,6 +112,14 @@ on `List (G ⊕ G)` and of the tensor rewriting system (the rules of `Σ` on eac
 copy plus the commutators), followed by a proof that every composition among
 them reduces to zero. That is open work, tracked in bean `qou-zfhp`; it is not
 an axiom.
+
+**Done 2026-12-07** in `QOU.GrobnerShirshov.TensorPresentation`: `tensorOrder` (the
+lexicographic order on the `G₁`-letters, the `G₂`-letters and the shape) and
+`tensorSystem` (the two copies of the systems and every commutator `y x − x y`) are
+definitions, and `tensor_isGrobnerShirshovBasis` proves the union is a Gröbner–Shirshov
+basis over any commutative ring when both factors are, with unit leading coefficients
+(`[propext, Classical.choice, Quot.sound]`). The statement is for two different
+alphabets `G₁ ⊕ G₂`; `TensorGen G` above is the case `G₁ = G₂ = G`.
 -/
 
 /-! ## §3  Strong Multiplicativity Theorem -/

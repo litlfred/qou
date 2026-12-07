@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:isovector-chiral-residue",
+  proofs: ["prf:isovector-chiral-residue"],
   title: "Binding isovector coefficient as the $W_\\lambda$ chiral residue (conditional)",
   uses: [
     "prop:mirror-baseline-cancellation",

@@ -1,4 +1,4 @@
-**Proof.** The single-particle partition function in a single $S^3$ fibre is
+**Proof.** The idea is the classical one: for knots that do not interact, the volume enters the partition function only through the number of places a knot can sit, so the free energy depends on $V_q$ only through a term $N\ln V_q$, and differentiating that term gives the ideal-gas law. The single-particle partition function in a single $S^3$ fibre is
 
 $$
   z_q

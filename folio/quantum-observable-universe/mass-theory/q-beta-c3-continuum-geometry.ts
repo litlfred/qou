@@ -7,7 +7,7 @@ import { remark } from "../../schema/builders";
 // Both are fixed and it is now sorry-free: `#print axioms` on all five
 // declarations returns {propext, Classical.choice, Quot.sound}.
 //
-// `remark` interpreting `prop:q-beta-c3-hopf-three-fold-markov`: the .md's own
+// `remark` interpreting `rem:q-beta-c3-hopf-three-fold-markov`: the .md's own
 // framing is "the canonical q=1 shadow is J_Hopf(1) = -2 … the question is
 // whether the residual gap admits a continuum-geometric description", which is
 // that proposition's residual. It matches the sibling
@@ -23,7 +23,7 @@ export default remark({
   label: "rem:q-beta-c3-continuum-geometry",
   title:
     "The $c_3$ mass gap and continuum hyperbolic geometry: the $\\pi/3$ Lobachevsky saddle as geometric envelope",
-  interprets: "prop:q-beta-c3-hopf-three-fold-markov",
+  interprets: "rem:q-beta-c3-hopf-three-fold-markov",
   tags: [
     "mass-theory",
     "q-beta",
@@ -32,7 +32,7 @@ export default remark({
     "hyperbolic-volume",
     "faddeev",
   ],
-  uses: ["prop:q-beta-c3-hopf-three-fold-markov"],
+  uses: ["rem:q-beta-c3-hopf-three-fold-markov"],
   lean: {
     ref: "qou:QOU.MassTheory.ContinuumGeometry.vol_4_1_is_twice_tetrahedron_at_saddle",
     validation: "leanok",

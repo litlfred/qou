@@ -4,7 +4,7 @@
   NOTATION (2026-05-17): the structural prefactor previously written
   `ρ` in this block is the SDP-solution multiplicity, integer ∈ ℕ_{>0}.
   Renamed to `ν_SDP` to disambiguate from `ρ_K ∈ ℝ_{>0}` (categorical
-  density) in prop:atomic-mass-gb-nf and from `ρ_λ` (Hoefsmit irrep
+  density) in def:atomic-mass-gb-nf and from `ρ_λ` (Hoefsmit irrep
   representation matrix).
 
   Statement: for a confined particle/atom 𝔥 with canonical Hecke
@@ -23,7 +23,7 @@
 
   Caveat: at q_0 this structural form under-predicts m_p by ~173×;
   closure requires the additional categorical density ρ_K from
-  prop:atomic-mass-gb-nf, whose substrate-only derivation is OPEN.
+  def:atomic-mass-gb-nf, whose substrate-only derivation is OPEN.
 
   No asymptotic content (no Reeb density, no Mostow + Gromov, no
   volume conjecture) enters the derivation.  These appear only as
@@ -36,7 +36,7 @@
         prop:wedderburn-trace-identity, thm:jones-markov-trace,
         conj:alpha-k-derivation-procedure,
         prop:archimedean-realization-functor,
-        prop:recursive-atom-knot-atlas,
+        def:recursive-atom-knot-atlas,
         prop:gb-spectral-sequence,
         prop:spectral-sequence-collapse,
         prop:spectral-sequence-h3-explicit,

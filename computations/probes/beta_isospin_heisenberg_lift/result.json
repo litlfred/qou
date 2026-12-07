@@ -1,0 +1,28 @@
+{
+ "description": "Heisenberg isospin lift of the edge term: beta-minus isospin step, A <= 12, comparison only",
+ "checks": {
+  "E1_sector_average_equals_SA_average_A_le_10": true,
+  "E2_lift_commutes_with_T_minus_A_le_8": true,
+  "T1_lift_rms_below_both": false
+ },
+ "n": 14,
+ "a_pref": {
+  "n": 14,
+  "step_mean": 15.403,
+  "rms_need_minus_step": 5.604,
+  "median_relerr_pct": 31.0
+ },
+ "b_sym": {
+  "n": 14,
+  "step_mean": 15.12,
+  "rms_need_minus_step": 5.617,
+  "median_relerr_pct": 32.48
+ },
+ "c_lift": {
+  "n": 14,
+  "step_mean": 15.502,
+  "rms_need_minus_step": 5.814,
+  "median_relerr_pct": 32.33
+ },
+ "need_mean": 14.252
+}

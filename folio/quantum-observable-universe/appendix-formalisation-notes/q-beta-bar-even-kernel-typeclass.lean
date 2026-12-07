@@ -1,7 +1,7 @@
 /-
   # Unified `BarEvenKernel` typeclass — bundling the four §4 gates
 
-  Sibling .lean for the `prop:q-beta-bar-even-kernel-typeclass` block.
+  Sibling .lean for the `def:q-beta-bar-even-kernel-typeclass` block.
   Bundles the four §4 formalize-first invariants from PR #1875,
   PR #1889, and PR #1890 (Tracks A + B) into a single parametric Lean
   typeclass so any future kernel candidate is evaluable as ONE
@@ -83,7 +83,7 @@ noncomputable def directionThreshold : ℝ := 10
     Per Gemini's HIGH-priority feedback on PR #1890: PARAMETRIC over
     the candidate-specific arguments so multiple candidates can be
     checked in the same environment. -/
--- Ref: [leitner2026] prop:q-beta-bar-even-kernel-typeclass
+-- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
 class BarEvenKernel
     (pole : ℝ) (c2 c3 : ℝ → ℝ) (magnitude : ℝ) : Prop where
   /-- §4(a) radius-of-convergence: candidate's nearest pole is at
@@ -111,7 +111,7 @@ class BarEvenKernel
     `BarEvenKernel` field (§3b-conditional, derivation pending). `pole`,
     `c2`, `c3`, and `magnitude` are arbitrary parameters, so the statement is
     genuinely conditional and may not be strengthened to a global `axiom`. -/
--- Ref: [leitner2026] prop:q-beta-bar-even-kernel-typeclass
+-- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
 -- Ref: [pr1889] https://github.com/litlfred/qou/pull/1889
 theorem bar_even_kernel_implies_radius_of_convergence
     (pole : ℝ) (c2 c3 : ℝ → ℝ) (magnitude : ℝ)
@@ -128,7 +128,7 @@ theorem bar_even_kernel_implies_radius_of_convergence
     derivation of the shadows. `c2`/`c3` are arbitrary functions, so the
     statement is genuinely conditional and may not be strengthened to a
     global `axiom`. -/
--- Ref: [leitner2026] prop:q-beta-bar-even-kernel-typeclass
+-- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
 -- Ref: [pr1890] https://github.com/litlfred/qou/pull/1890 (Track A)
 def bar_even_kernel_implies_q_one_shadow
     (pole : ℝ) (c2 c3 : ℝ → ℝ) (magnitude : ℝ)
@@ -144,7 +144,7 @@ def bar_even_kernel_implies_q_one_shadow
     `BarEvenKernel` field (§3b-conditional, derivation pending). Because the
     bundle parameters are arbitrary, this projection may not be converted to a
     global `axiom`. -/
--- Ref: [leitner2026] prop:q-beta-bar-even-kernel-typeclass
+-- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
 -- Ref: [pr1890] https://github.com/litlfred/qou/pull/1890 (Track B)
 theorem bar_even_kernel_implies_direction_sanity
     (pole : ℝ) (c2 c3 : ℝ → ℝ) (magnitude : ℝ)
@@ -171,7 +171,7 @@ theorem bar_even_kernel_implies_direction_sanity
     `BarEvenKernel` (it is automatic for substrate-derived candidates, per the
     module docstring), so "all four gates" here is three class fields plus the
     two `q = 1` shadows. -/
--- Ref: [leitner2026] prop:q-beta-bar-even-kernel-typeclass
+-- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
 theorem barEvenKernel_iff
     (pole : ℝ) (c2 c3 : ℝ → ℝ) (magnitude : ℝ) :
     BarEvenKernel pole c2 c3 magnitude ↔
@@ -193,7 +193,7 @@ theorem barEvenKernel_iff
     lemma makes the obstruction explicit for one specific failure
     mode (wrong c_2 shadow); analogous rejection lemmas exist
     per-field in PR #1890's parametric gate classes. -/
--- Ref: [leitner2026] prop:q-beta-bar-even-kernel-typeclass
+-- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
 theorem bar_even_kernel_reject_wrong_c2_shadow
     (pole : ℝ) (c2 c3 : ℝ → ℝ) (magnitude a : ℝ)
     (h_candidate_c2 : c2 1 = a) (h_mismatch : a ≠ -1) :
@@ -206,7 +206,7 @@ theorem bar_even_kernel_reject_wrong_c2_shadow
 
 /-- **Direction threshold positivity**: 10 > 0. Used downstream when
     reasoning about the magnitude check. -/
--- Ref: [leitner2026] prop:q-beta-bar-even-kernel-typeclass
+-- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
 theorem direction_threshold_positive :
     directionThreshold > 0 := by
   unfold directionThreshold
@@ -251,7 +251,7 @@ theorem direction_threshold_positive :
     parameter-free carrier; but a caller should still say
     `letI := barEvenKernelAtIntendedPoint` and have the dependence visible at
     the use site. -/
--- Ref: [leitner2026] prop:q-beta-bar-even-kernel-typeclass
+-- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
 noncomputable def barEvenKernelAtIntendedPoint :
     BarEvenKernel uSubstrate (fun _ => -1) (fun _ => jonesHopfAtQOne)
       directionTarget where
@@ -266,7 +266,7 @@ noncomputable def barEvenKernelAtIntendedPoint :
 
 /-- The class is inhabited — the statement the three lifting lemmas rest on,
     now available at the class rather than only in an unimported probe. -/
--- Ref: [leitner2026] prop:q-beta-bar-even-kernel-typeclass
+-- Ref: [leitner2026] def:q-beta-bar-even-kernel-typeclass
 theorem barEvenKernel_nonempty :
     Nonempty (BarEvenKernel uSubstrate (fun _ => -1)
       (fun _ => jonesHopfAtQOne) directionTarget) :=

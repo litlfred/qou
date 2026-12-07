@@ -15,7 +15,7 @@
   "title": "Speculative dictionary: $\\mathrm{P} \\neq \\mathrm{NP}$ as skein computational-boundary non-emptiness",
   "uses": [
     "papers/speculative-open-problems/blocks/sec-p-vs-np-boundary-intro",
-    "papers/quantum-observable-universe/blocks/prop-p-bandwidth-bound",
+    "papers/quantum-observable-universe/blocks/conj-p-bandwidth-bound",
     "papers/quantum-observable-universe/blocks/def-polynomial-observable-subcategory",
     "papers/quantum-observable-universe/blocks/def-computational-boundary",
     "papers/quantum-observable-universe/blocks/rem-aether-gm-torsion"

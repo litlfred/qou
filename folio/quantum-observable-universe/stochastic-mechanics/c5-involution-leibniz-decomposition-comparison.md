@@ -1,4 +1,4 @@
-The rung-$5$ coefficient $c_5$ of the [$\mathfrak{Q}_\beta$ precision ladder](#prop:q-beta-categorical-precision-ladder) is extracted at the observed value $q_0$ of the aether parameter. The [decomposition of $c_5$](#prop:c5-involution-leibniz-decomposition) is compared with that coefficient below; the identification of the two is not proved.
+The rung-$5$ coefficient $c_5$ of the [$\mathfrak{Q}_\beta$ precision ladder](#rem:q-beta-categorical-precision-ladder) is extracted at the observed value $q_0$ of the aether parameter. The [decomposition of $c_5$](#prop:c5-involution-leibniz-decomposition) is compared with that coefficient below; the identification of the two is not proved.
 
 ### Step 1: bar involution and the averaged crossing
 

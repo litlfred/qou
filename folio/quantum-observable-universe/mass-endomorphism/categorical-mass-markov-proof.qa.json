@@ -259,6 +259,40 @@
         "reviewed_at": "2026-11-24T09:17:14.347Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "1166c1b14535",
+          "ts": "0c998ae7457b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:14:44.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "evidence": "Proof states that the bare modulus is only conjugation-invariant and changes by |z_±| under stabilisation; only the framing-corrected value is claimed as a knot invariant."
+      },
+      {
+        "field_hash": {
+          "md": "1166c1b14535",
+          "ts": "340991bc0ba4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:16.000Z",
+        "reviewed_sha": "9bf0cb0102535ed5c1cbe608ed3d14089ccdc135",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "da-hidden-dof": [
@@ -379,6 +413,40 @@
         "reviewed_at": "2026-11-24T09:17:14.347Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "1166c1b14535",
+          "ts": "0c998ae7457b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:14:44.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "evidence": "Proof rewritten against the current statement, which defines the mass and excludes int_A = counit. Each claim now has its own step: rad is a two-sided ideal by cyclicity; non-degeneracy on A by construction; rad = three-row part via the block decomposition and the Jimbo realisation on V^{⊗n} (three-row shapes absent from V^{⊗n}, two-row weights [n-2k+1]_q/[2]_q^n nonzero); non-multiplicativity from the central idempotent on blocks (n) and (n-1,1); framing-corrected Markov invariance by explicit cancellation of z_± = q^3/(q^2+1), q^-1/(q^2+1) against the prefactor. The former Step 1 (needing int_A = epsilon) is gone. Matches Lean MarkovQuotientCounit (sorry-free)."
+      },
+      {
+        "field_hash": {
+          "md": "1166c1b14535",
+          "ts": "340991bc0ba4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:16.000Z",
+        "reviewed_sha": "9bf0cb0102535ed5c1cbe608ed3d14089ccdc135",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1458,7 +1526,7 @@
           "in_degree": 0,
           "cone_size": 14,
           "depth": 9,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 52,
           "edge_span_mean": 27,
           "worst_target": ""
@@ -1873,6 +1941,40 @@
         "reviewed_at": "2026-08-15T10:31:01.036Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no meta-commentary on the block's own rhetoric"
+      },
+      {
+        "field_hash": {
+          "md": "1166c1b14535",
+          "ts": "0c998ae7457b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:14:44.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "evidence": "Dated convention-change banner, bean id and reproducer text are in .ts authorNotes; the rewritten body is mathematics only."
+      },
+      {
+        "field_hash": {
+          "md": "1166c1b14535",
+          "ts": "340991bc0ba4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:16.000Z",
+        "reviewed_sha": "9bf0cb0102535ed5c1cbe608ed3d14089ccdc135",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "trap-thesis-restatement": [

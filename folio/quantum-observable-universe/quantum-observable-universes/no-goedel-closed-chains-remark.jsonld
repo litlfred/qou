@@ -32,8 +32,6 @@
     "writhe",
     "symmetric-braiding"
   ],
-  "leanRef": "qou:QOU.word_no_closedChainAt",
-  "sorryFree": true,
   "text": "no-goedel-closed-chains-remark.md",
   "provenance": "authored"
 }

@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Toroidal harmonics global basis",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-beta-categorical-precision-ladder"
+    "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder"
   ],
   "tags": [
     "qbeta",

@@ -14,8 +14,11 @@
   "kind": "proposition",
   "title": "The deuteron binding dressing $(1-\\tfrac{h}{2})$ is the proton NF net coefficient",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-borromean-quark",
+    "papers/quantum-observable-universe/blocks/def-borromean-quark",
     "papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-deuteron-binding-dressing-proton-net"
   ],
   "tags": [
     "binding",

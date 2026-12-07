@@ -50,6 +50,7 @@ import { sessionStart } from "./requirements/session-start.js";
 import { contentChangeReview } from "./requirements/content-change-review.js";
 import { sorryCitation } from "./requirements/sorry-citation.js";
 import { commitHygiene } from "./requirements/commit-hygiene.js";
+import { narrativeProofExposition } from "./requirements/narrative-proof-exposition.js";
 
 // Role assignments
 import { roleAssignments } from "./roles/role-assignments.js";
@@ -94,7 +95,7 @@ export const registry: SkillRegistry = {
     docsGeneration,
   ],
 
-  requirements: [sessionStart, contentChangeReview, sorryCitation, commitHygiene],
+  requirements: [sessionStart, contentChangeReview, sorryCitation, commitHygiene, narrativeProofExposition],
 
   packages: [
     {

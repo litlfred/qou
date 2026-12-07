@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-two-row-stratum",
     "papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-aether-massive-regime"
+  ],
   "cites": [
     "references/jones1985",
     "references/jimbo1986"
@@ -28,7 +31,7 @@
     "one-dimensional",
     "spectral-regime"
   ],
-  "leanRef": "qou:QOU.Confinement.TLIsXXZChain",
+  "leanRef": "qou:QOU.OneDim.one_lt_anisotropy",
   "text": "substrate-massive-regime.md",
   "provenance": "authored"
 }

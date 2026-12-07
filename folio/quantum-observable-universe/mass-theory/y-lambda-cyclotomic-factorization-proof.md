@@ -1,3 +1,5 @@
+At this Markov parameter the Wenzl bridge evaluates Schur functions in only two variables, $1$ and $Q$. The numerator is then a Schur polynomial with integer coefficients, and the denominator, a sum of Schur functions weighted by their dimensions, collapses by the Frobenius expansion to a power of $1 + Q$, which is the cyclotomic polynomial $\Phi_8$ in $\check q$.
+
 By the [Wenzl bridge](#prop:y-lambda-closed-form-wenzl-bridge),
 
 $$
@@ -9,7 +11,7 @@ $$
 where $r$ solves $qz = Q^r(1 - Q)/(1 - Q^r)$. With $z = q^3/(q^2+1)$
 one has $qz = q^4/(q^2+1) = Q^2/(1 + Q)$, and $r = 2$ solves the
 equation, since $Q^2(1 - Q)/(1 - Q^2) = Q^2/(1 + Q)$. The
-specialisation is therefore the two-variable one, $(x_1, x_2) = (1, Q)$.
+specialisation $(1, Q, \ldots, Q^{r-1})$ is therefore the two-variable one, $(x_1, x_2) = (1, Q)$.
 
 **Numerator.** The Schur polynomial $s_\lambda(x_1, x_2)$ has integer
 coefficients and vanishes when $\ell(\lambda) \geq 3$. Hence

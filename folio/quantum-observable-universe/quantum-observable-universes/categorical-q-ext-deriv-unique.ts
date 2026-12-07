@@ -2,14 +2,14 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `CategoricalQExtDeriv.unique` proves that two bundled $q$-exterior-derivative structures with the same $d$, $\\pi_V$ and $q$ are equal; that $d_q$ is the unique morphism with properties 1–3 (acting as $q^{-1}d$ on horizontal and $d$ on vertical forms) is not formalised." },
+    { kind: "caveat", date: "2026-12-07", body: "The Lean declaration `QOU.CategoricalQExtDeriv.unique_universal` proves, for every bundled CategoricalQExtDeriv (with $\\pi_V$ idempotent, a field of the structure), that $d_q$ is the unique morphism satisfying conditions (1) and (2), which prescribe the horizontal and vertical parts of its output; `QOU.CategoricalQExtDeriv.universal_iff` gives the iff form. The morphisms $d$ and $\\pi_V$ remain parameters: $\\pi_V = \\Theta_A \\wedge \\iota_\\xi$ and the graded pieces $\\Omega^k(A)$ are not constructed, so $d$ and $d_q$ are formalised as endomorphisms of one object." },
   ],
   label: "prop:categorical-q-ext-deriv-unique",
   title: "Uniqueness of the categorical $q$-exterior derivative",
-  lean: { ref: "qou:QOU.CategoricalQExtDeriv.unique",
+  lean: { ref: "qou:QOU.CategoricalQExtDeriv.unique_universal",
     validation: "not_checked",
   },
-  uses: ["prop:categorical-q-ext-deriv-exists"],
+  uses: ["prop:categorical-q-ext-deriv-exists", "def:categorical-q-ext-deriv", "def:categorical-reeb"],
   proofs: ["prf:categorical-q-ext-deriv-unique"],
   tags: ["uniqueness", "q-ext-deriv"],
 });

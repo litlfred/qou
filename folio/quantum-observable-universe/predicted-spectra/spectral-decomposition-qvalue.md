@@ -1,4 +1,4 @@
-*This is a direct consequence of the [cohomological embedding](#prop:cohomological-embedding) (completeness of the torus knot basis on $\Sigma_g$) applied to the beta decay [transfer matrix](#prop:beta-decay-transfer-matrix).*
+*This is a direct consequence of the [cohomological embedding](#prop:cohomological-embedding) (the torus knot labels on $\Sigma_g$) applied to the beta decay [transfer matrix](#prop:beta-decay-transfer-matrix).*
 
 *Let $\Sigma_g$ be a genus-$g$ surface and $\mathcal{E}_g = \{\tau(r,s) : \tfrac{(r-1)(s-1)}{2} \leq g\}$ the set of torus knot labels embeddable on $\Sigma_g$. For $\beta^-$ decay $\mathcal{N}_{Z,N} \to \mathcal{N}_{Z+1,N-1}$, the $Q$-value admits the spectral decomposition:*
 
@@ -53,4 +53,4 @@ $$
 
 **(iv)** *The product over $\mathcal{E}_g$ collapses to a single term. Only the converting neutron's shell knot $\tau(k^*)$ is active. All other shells cancel between parent and daughter. Non-embeddable knots contribute $F = 1$.*
 
-**(v)** *On the scope fixed in (iii), the decomposition is exact. The embeddable torus knots form a complete basis for the representation ring of $H_n(q)$ restricted to $\Sigma_g$, by the self-duality $\tau(r,s) \leftrightarrow \tau(s,r)$ and the Rosso–Jones completeness of torus knot invariants ([cohomological embedding](#prop:cohomological-embedding)). No higher-order corrections exist; the tower terminates definitively at degree $\lfloor 2g/(g-1) \rfloor$.*
+**(v)** *On the scope fixed in (iii), the knot-operator product is finite. On $\Sigma_4$ the embeddable torus knots are $\tau(2,3)$, $\tau(2,5)$, $\tau(2,7)$, $\tau(3,5)$, $\tau(2,9)$ and $\tau(3,4)$, and no torus knot of degree $3$ or more fits, so the product has six factors and no higher-order term appears. The corollary does not claim that these knots span the representation ring of $H_n(q)$: its rank is the number of partitions of $n$, which exceeds six for $n \geq 5$.*

@@ -1,0 +1,3 @@
+eliminant in m: [m**2 + m*(-525*sqrt(5) - 1173) + 1]
+relations in W (with m): [(-42/605 + 16*sqrt(5)/605)*(W*(-105/2 - 20*sqrt(5)) + m - 3/2 + 5*sqrt(5)/4)]
+m^2 - (648 + 1050 phi) m + 1 divides the m-eliminant: True

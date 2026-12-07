@@ -26,6 +26,7 @@ export default theorem({
     status: "verified",
   },
   uses: ["thm:ideal-tetrahedron-law-of-sines"],
+  proofs: ["prf:state-integral-residue-holomorphic-blocks"],
   cites: [
     "andersen-kashaev2014",
     "garoufalidis-kashaev2015",

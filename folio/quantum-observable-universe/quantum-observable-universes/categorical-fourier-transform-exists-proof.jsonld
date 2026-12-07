@@ -14,7 +14,11 @@
   "kind": "proof",
   "title": "Proof of existence of the categorical Fourier transform",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-fourier-exists"
+    "papers/quantum-observable-universe/blocks/prop-categorical-fourier-exists",
+    "papers/quantum-observable-universe/blocks/def-categorical-fourier",
+    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists",
+    "papers/quantum-observable-universe/blocks/prop-categorical-coordinate-ring",
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal"
   ],
   "text": "categorical-fourier-transform-exists-proof.md",
   "provenance": "authored"
