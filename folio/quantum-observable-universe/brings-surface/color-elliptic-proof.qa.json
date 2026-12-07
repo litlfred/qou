@@ -944,6 +944,36 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] Library `color_elliptic` is a `def … : Prop` naming the cubic. `colorCubic_key_identity` ((X−z)·cubic = P(X)−P(z), P(t)=t⁴+t³+t²+t) and `color_elliptic_of_powerSum` are genuine. But the md claim \"for generic z this cubic defines an elliptic curve 𝓔_z\" is wrong as stated: at fixed z it is a cubic in one variable X, so it cuts out 3 points, not a curve. Read in (X,z) jointly it is a plane quartic-type relation, not shown to be genus 1. The j-invariant and the monodromy = holonomy H₁,H₂ claims are not encoded. The statement also uses X both for the triple (x₂,x₃,x₄) and a scalar. prf: a 6-line sketch (\"reducing by Newton identities yields the cubic\") with an unspecified constant C; never computes the cubic, the curve, j, or the monodromy."
+      },
+      {
+        "field_hash": {
+          "md": "60f4f5c770cc",
+          "ts": "a99a96fd6c6a"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:19:48.000Z",
+        "reviewed_sha": "a54a073a209ff88154b95c4e5a72c03045043ff4",
+        "notes": "The objections are answered in the current proof: the cubic is derived by an explicit ideal-membership identity (checked symbolically), the two curves (plane cubic in (X,z) and fibrewise double cover) are kept apart, genus 1 follows from smoothness, the 50a1 isomorphism is given by an explicit matrix (checked), and j(E_z) is shown nonconstant. The monodromy = holonomy H1,H2 clause of the statement remains unproved and the proof says so, hence warn."
+      },
+      {
+        "field_hash": {
+          "md": "90b4cda127dd",
+          "ts": "a99a96fd6c6a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:54:30.000Z",
+        "reviewed_sha": "0721922645420654ac2aaa4df21af3a5acccd205",
+        "notes": "The unproved monodromy clause has been moved out of the statement into conj:color-elliptic-monodromy; every remaining claim (cubic by ideal membership, smooth genus-1 plane cubic isomorphic to 50a1, branch sextic, fibrewise curves with nonconstant j) is proved in the proof."
       }
     ],
     "da-lean-narrative-divergence": [

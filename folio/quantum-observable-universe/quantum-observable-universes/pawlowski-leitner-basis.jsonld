@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/rem-spin-half-representation",
     "papers/unital-groebner-bases/blocks/cor-pbw"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pawlowski-leitner-basis"
+  ],
   "examples": [
     "papers/quantum-observable-universe/blocks/rem-adjoint-trace"
   ],

@@ -1077,6 +1077,22 @@
         "severity": "critical",
         "evidence": "Lean takes `h_crit : F≫P⁻ = 0`, which is the conclusion, in place of criticality. Classically false: an anti-self-dual instanton is a critical point (an absolute minimum at negative charge) with F⁻ ≠ 0. Non-self-dual critical points also exist (Sibner–Sibner–Uhlenbeck 1989). The Bogomolny argument gives minima in one class, not all critical points.",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "243849116a09",
+          "ts": "4204b3cbbdad",
+          "lean": "9b306478c7d8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:19:35.000Z",
+        "reviewed_sha": "445d2a5622f0195e2f7514c6badacf67e691b057",
+        "notes": "Objection no longer applies: statement and proof now concern minimisers attaining the topological bound, not critical points, and the proof says non-self-dual critical points exist. The Bogomolny identity is derived from the star-eigenspace splitting and orthogonality, with its three structural inputs named; the proof states Lean proves only the definitional last step."
       }
     ],
     "da-lean-narrative-divergence": [

@@ -55,7 +55,7 @@ File `QOU/Transcendental/MassTheory/FiveTwoInnerGronwall.lean` (sorry-free).
 
 ## Follow-up 4: mirror half (Carl "next", 3:21 PM)
 File `QOU/Transcendental/MassTheory/FiveTwoInnerMirror.lean` (sorry-free).
-- G_2 = 2G_1 − 1/N² from the y = 1 equation; U_k = F(ζ^{k+1})/Π_{k+1}, Π_j = ∏_{1≤m<j}(1+s^m), s = e^{iπ/N}: mirror neutral recurrence `Useq_rec`.
+- G_2 = 2G_1 − 1/N² from the y = 1 equation; U_k = F(ζ^{k+1})/Π_{k+1}, Π_j = ∏_{1≤m<j}(1+s^m), s = e^{iπ/N}: mirror neutral recurrence (`mirror_quot_rec` in `QOU/Core/FiveTwoGronwallDiscrete.lean`, over a commutative domain; formerly `Useq_rec`).
 - `horn_law_mirror_const_loss`: |F(ζ^{n+2})| ≤ |Π_{n+2}|·e^{5π/6}(|U₁| + 1.5|U₁−U₀| + 2.5n/N²) for 3(n+1) ≤ N, from F(ζ) alone.
 - Coverage now: i ≤ N/3 and i ≥ 2N/3 with constant loss e^{5π/6}; N/3 ≤ i ≤ N/2 with e^{√(πN)}. The band N/2 ≤ i ≤ 2N/3 needs the neutral mirror (same Gronwall, κ = 1); it contributes at rate ≤ 0.2916, below 0.4588.
 - Open: the boundary lemma |F(1)|, |F(ζ)| ≤ e^{o(N)}.
