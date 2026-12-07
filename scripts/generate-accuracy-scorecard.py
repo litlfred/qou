@@ -1148,6 +1148,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"signed `{_fmt_fixed(_m(oo_b['A_2_to_16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(oo_b['A_151_plus']), 1, signed=True)}%` $A > 150$) | "
         f"`{_fmt_ppq(_m(oo['median_abs_pct']) / HUNDRED)}` | {_st('binding_one_density_octahedral')} |"
     )
+    ot = oo_w["variants"]["V5_TF_edges_plus_octahedra"]
+    ot_b = ot["signed_mean_pct_by_band"]
+    binding_3d_band_rows.append(
+        f"| One density plus octahedral cells, TF edges: the row above with each edge share $(q^2/[2]_q)^{{1-\\varphi}}(1/2)^{{\\varphi}}$, $\\varphi$ the fraction of the dihedral angle $2\\pi$ around the edge filled by present cells (no parameter; owner card 2026-12-07 \"Add TF as a second row\"; production edges `{_fmt_fixed(_m(oo['mean_abs_pct']), 2)}%`; production unchanged) | `{int(oo_w['sets']['binding'])}` | — | — | "
+        f"`{_fmt_fixed(_m(ot['mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(ot['median_abs_pct']), 2)}%` (`{_fmt_fixed(_m(ot['weighted_abs_pct']), 2)}%` weighted; "
+        f"signed `{_fmt_fixed(_m(ot_b['A_2_to_16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(ot_b['A_151_plus']), 1, signed=True)}%` $A > 150$) | "
+        f"`{_fmt_ppq(_m(ot['median_abs_pct']) / HUNDRED)}` | {_st('binding_one_density_octahedral_tf')} |"
+    )
 
     le_w = loaded["computations/probes/ladder_plus_edge_share/ladder-plus-edge-share.witness.json"]
     # Domain A >= 4 (owner card 2026-12-07 01:36Z): the ladder's 1/A odd-odd step is untested at A <= 3 (PRs 12659, 12670).

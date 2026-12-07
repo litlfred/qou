@@ -297,6 +297,12 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                        "conditional on OctahedralCellTerm (every complete FCC octahedron carries b rho^4 times its capped "
                                        "vertex weight; no instance) and on the one-density row's classes; weight from the per-vertex rho "
                                        "pattern, not derived"),
+    # 2026-12-07 owner card ("Add TF as a second row", 07:13:23Z): the same row with TF edges.
+    "binding_one_density_octahedral_tf": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/EdgeLinkClosureShare.lean",
+                                          "class EdgeShareLogAffineInClosure",
+                                          "conditional on EdgeShareLogAffineInClosure (edge share log-affine in the closed-dihedral "
+                                          "fraction between z_D and 1/2; no instance), on OctahedralCellTerm and on the one-density "
+                                          "row's classes; endpoints from the corpus, the interpolation is not derived"),
     "mirror_coulomb_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
                                   "zero-parameter Thomson electrostatic ground-state minimization on Lambda_FCC with Watson Green's function "
                                   "& q_0^{-2} annular blob across A=3..39; conditional on WatsonFccThomsonBlobCoulombClass"),
@@ -466,6 +472,7 @@ CONJECTURES: dict[str, list[str]] = {
     "mirror_coulomb_site_sum": ["conj:site-packed-charge"],
     "binding_one_density": ["conj:one-nuclear-density", "conj:site-packed-charge"],
     "binding_one_density_octahedral": ["conj:one-nuclear-density", "conj:site-packed-charge"],
+    "binding_one_density_octahedral_tf": ["conj:one-nuclear-density", "conj:site-packed-charge"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
@@ -484,6 +491,7 @@ CONJECTURES: dict[str, list[str]] = {
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
 NOT_YET: dict[str, str] = {
     "binding_one_density_octahedral": "the reading that every complete FCC octahedron carries a cell weight b rho^4 (Lean class OctahedralCellTerm)",
+    "binding_one_density_octahedral_tf": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share, log-affine in the closed-dihedral fraction (Lean class EdgeShareLogAffineInClosure)",
     # owner card 2026-12-04 16:40Z "C1 definition, C2 selection": C1/C2 are now def: blocks; the
     # open step is the reading below, not yet stated as its own conjecture.
     "q_beta_free_neutron": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
