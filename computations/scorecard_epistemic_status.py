@@ -82,6 +82,7 @@ TET3D_PROBE = "computations/probes/tetrahedral_3d_electrical_stokes_binding_tabl
 COULOMB_3H = "computations/charge_coulomb_tn3he_derived.py"
 MIRROR = "computations/mirror-nuclei-coulomb-systematics.witness.json"
 WATSON_FCC_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean"
+FCC_POISSON_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/FccDiscretePoissonCoulomb.lean"
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
 WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
 PAULI_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean"
@@ -161,6 +162,14 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                     "(it is a pure q-effect, constant at q=1) and the switch point t_e<=1 was chosen after the lone-edge result; "
                                     "light nuclei A<=20 stay at 13.7 % mean error; 4He remains 23.7 % under-bound; shell term fixed per nucleus from the production witness; "
                                     "corpus Coulomb at its default cell; the Pauli ladder is NOT applied (it worsens this share: 5.84 / 4.07 %)"),
+    # 2026-12-06 (owner request): bulk edge share as an unknown-mechanism Markov power, this thread.
+    "binding_edge_share_unknown_mechanism": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Core/BulkShareUnknownMechanism.lean",
+                                    "class BulkShareIsMarkovPowerSqrtTwo",
+                                    "conditional on BulkShareIsMarkovPowerSqrtTwo (bulk share = Markov parameter to the constant power sqrt 2; no instance, NO mechanism); "
+                                    "numerically the same row as binding_one_cell_edge_share (zD^sqrt2 = 1/2 to 0.032 %), so the change from it is arithmetic, not evidence; "
+                                    "the data fix the bulk exponent only to about 1.44-1.47 (weighted optimum 1.47, sqrt 2 = 1.414 is not the optimum); the constant-sqrt2 rule has no classical limit equal to 1/2 "
+                                    "(proved: (1/2)^sqrt2 < 1/2); the q-dependent exponent x(q) = log_zD(1/2) is a definition (proved), not content; selection hazard: about 6 % chance a "
+                                    "nice exponent lands this close by luck in the grammar tested; 4He and light nuclei unchanged from the one-cell row"),
     "q_beta_pauli_ladder": ("Conditional", PAULI_LEAN, "class FermiSpacing",
                             "composite Q_beta- on the Pauli-ladder binding; the A-only reference cancels "
                             "(ladderShift_isobar_diff); conditional on FermiSpacing and the production binding"),
@@ -251,6 +260,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "coulomb_3h_3he_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
                                   "zero-fit Borromean d_Bor = 8 G_q hbar c / m_p + q_0^{-2} annular blob & Watson-FCC Green's function; "
                                   "conditional on WatsonFccThomsonBlobCoulombClass"),
+    # PR #10883 reworked as Conditional (owner card 2026-12-07 "Rework it as Conditional"): never Derived.
+    "coulomb_3h_3he_fcc_poisson": ("Conditional", FCC_POISSON_LEAN, "class FccDiscretePoissonCoulombClass",
+                                   "zero-fit, no blob: one nearest-neighbour pair on the FCC grid of step lambda_bar_pi, "
+                                   "lattice Green function s (G(0) - 1) with Watson's origin value; "
+                                   "conditional on FccDiscretePoissonCoulombClass"),
     "mirror_coulomb": ("Unclassified", MIRROR, "cell c = q₀²",
                        "not yet classified"),
     # 2026-12-03 owner (thread: "wire up to accuracy.md"): c = q0^2, two meridian steps of the
@@ -400,6 +414,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
 CONJECTURES: dict[str, list[str]] = {
     "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "binding_one_cell_edge_share": ["conj:one-cell-edge-share-rule", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "binding_edge_share_unknown_mechanism": ["conj:edge-share-unknown-mechanism", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "binding_pauli_ladder_edge_share": ["conj:pauli-ladder-fermi-spacing", "conj:edge-share-markov-power-uncapped", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
@@ -431,6 +446,7 @@ CONJECTURES: dict[str, list[str]] = {
     "rydberg_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
     "mirror_coulomb_cell_q0sq": ["conj:coulomb-cell-fibre-steps"],
     "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
+    "coulomb_3h_3he_fcc_poisson": ["conj:fcc-discrete-poisson-coulomb"],
     "mirror_coulomb_site_sum": ["conj:site-packed-charge"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
@@ -472,6 +488,7 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
     "q_beta_pauli_ladder": [("binding_pauli_ladder", True, "composite Q-value computed on the Pauli-ladder binding")],
     "q_beta_pauli_pairing": [("q_beta_pauli_ladder", True, "adds one isospin-one pair bonus to the Pauli-ladder composite")],
     "binding_pauli_ladder": [("tetrahedral_3d_simplicial", True, "production binding minus the ladder energy")],
+    "binding_edge_share_unknown_mechanism": [("binding_one_cell_edge_share", True, "same one-cell edge share with the bulk 1/2 replaced by the Markov parameter to the power sqrt 2")],
     "binding_one_cell_edge_share": [("tetrahedral_3d_simplicial", True, "production binding with bond share the Markov parameter on edges in at most one tetrahedron and 1/2 on the others")],
     "binding_pauli_ladder_edge_share": [("tetrahedral_3d_simplicial", True, "production binding with bond share Markov parameter to the power n_t/n_e and minus the ladder energy")],
     "alpha_form_b": [("alpha_form_c", True, "one-loop truncation of Form C")],
@@ -499,12 +516,12 @@ NAMES: dict[str, str] = {
     "delta_m_np": "neutron-proton mass difference", "q_beta_free_neutron": "neutron beta-decay Q-value",
     "q_beta_pauli_ladder": "beta-decay Q-values with Pauli ladder",
     "q_beta_pauli_pairing": "beta-decay Q-values with Pauli ladder and pairing",
-    "binding_pauli_ladder": "binding with Pauli ladder", "binding_pauli_ladder_edge_share": "binding with Pauli ladder and edge share", "binding_one_cell_edge_share": "binding with one-cell edge share", "tetrahedral_3d_simplicial": "3D tetrahedral production binding",
+    "binding_pauli_ladder": "binding with Pauli ladder", "binding_pauli_ladder_edge_share": "binding with Pauli ladder and edge share", "binding_one_cell_edge_share": "binding with one-cell edge share", "binding_edge_share_unknown_mechanism": "binding with unknown-mechanism bulk share", "tetrahedral_3d_simplicial": "3D tetrahedral production binding",
     "kashaev_hbar_readout": "Kashaev hbar-derivative readout of the muon relation",
     "alpha_form_b": "fine-structure constant, Form B", "alpha_form_c": "fine-structure constant, Form C",
     "rydberg_form_b": "Rydberg energy, Form B", "rydberg_form_c": "Rydberg energy, Form C",
     "be8_wkb_width": "beryllium-8 width", "q_beta_tritium_15_strand": "tritium beta-decay Q-value",
-    "coulomb_3h_3he_watson_fcc": "helium-3 to tritium Coulomb split", "v_weak": "electroweak scale",
+    "coulomb_3h_3he_watson_fcc": "helium-3 to tritium Coulomb split", "coulomb_3h_3he_fcc_poisson": "helium-3 to tritium Coulomb split, FCC discrete Poisson", "v_weak": "electroweak scale",
     "g_a_zero": "nucleon axial coupling", "v_ud_cayley": "Cabibbo matrix element", "tau_n_bare": "neutron lifetime, bare phase space",
     "tau_n_coulomb": "neutron lifetime, Coulomb phase space", "tau_n_outer": "neutron lifetime with outer correction",
     "mu_p_mu_n": "proton-to-neutron moment ratio", "nuclear_rest_mass_3d": "nuclear rest masses",

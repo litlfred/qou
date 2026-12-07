@@ -1,0 +1,10 @@
+**Proposition.** *Let $R$ be a commutative ring, $q \in R^\times$, and let $V = R^2$ be the fibre on a quark strand, with weight basis $v_+, v_-$ and $K = \mathrm{diag}(q, q^{-1})$, $E v_- = v_+$, $F v_+ = v_-$, $E v_+ = F v_- = 0$.*
+
+1. *A submodule of $V$ that is stable under $E$ and contains $v_-$ contains $v_+$, and symmetrically for $F$. If $1 \neq 0$, the down line $R v_-$ alone is not stable under $E$.*
+2. *The weights $q$ and $q^{-1}$ are exchanged by inversion.*
+3. *Consequently the flavour-resolved quarks are the pairs (generation word, weight line) in $\{0, \dots, n-1\} \times \{+, -\}$, and each weight line occurs exactly $n$ times.*
+4. *With all three up-type rows, $\det M_u \cdot \det M_d = (m_0 m_1 m_2)^2$ for the [shared quark words](quark-word-mass-determinant.md), and over an ordered ring it is $\ge 0$.*
+
+*Proof.* (1) is $E v_- = v_+$ and $F v_+ = v_-$; a multiple $a v_-$ has first coordinate $0$, but $v_+$ has first coordinate $1$. (2) is $(q^{-1})^{-1} = q$. (3) counts the pairs with a fixed weight. (4) is the shared-word determinant identity with the dual Cartan weights $q \cdot q^{-1} = 1$. $\square$
+
+**Physical interpretation.** The [down quark](../knots-particles-confinement/down-quark.md) and the [up quark](../knots-particles-confinement/up-quark.md) are the two weight lines of one fibre. A strand that carries the bottom quark's weight $T_3 = -\tfrac12$ therefore also carries the weight $T_3 = +\tfrac12$, on the same generation-3 word descending from $T(2,6)$. That is the top quark. This is the weak-doublet structure of the Standard Model, and it agrees with Witten's global anomaly condition, which requires the weak doublets to come in complete pairs. With the top row present, the [quark-mass determinant](quark-word-mass-determinant.md) is a perfect square, so it adds no phase to the strong-CP angle. The [knot–particle dictionary](../knots-particles-confinement/knot-particle-dictionary.md) lists this row as the top quark $\mathfrak{t}$. The word masses and the quark mass inputs stay open.

@@ -1,0 +1,17 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bhargava-zieve-dickson-factoring",
+  "type": "article-journal",
+  "title": "Factoring Dickson polynomials over finite fields",
+  "author": [
+    {
+      "family": "Bhargava",
+      "given": "Manjul"
+    },
+    {
+      "family": "Zieve",
+      "given": "Michael"
+    }
+  ],
+  "note": "ACCESS: UNVERIFIED: venue and year (recalled Finite Fields Appl. 1999). Factorisation of D_n(x,a) over F_q; relevant to the u^n + (a/u)^n identity. Lidl-Mullen-Turnwald (1993) monograph is NOT held and remains requested. Light ingest 2026-12-06 (owner rule 2026-12-04): owner-supplied PDF read for identification, not placed in library/ or redistributed."
+}

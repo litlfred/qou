@@ -141,7 +141,7 @@ def main():
     # a diagnostic of how far |ΔP| is from carrying Q_β. See the audit doc.
     print("\nQ_β BACK-SOLVE (diagnostic only — NOT a prediction):")
     from experimental_constants import Q_NEUTRON_MEV, M_E_MEV
-    Q_beta_target = Q_NEUTRON_MEV  # 0.78233341 MeV
+    Q_beta_target = Q_NEUTRON_MEV  # 0.78233356 MeV
     for N in range(2, N_max + 1):
         dp = mirror_diffs[N]
         if abs(dp) > 1e-30:

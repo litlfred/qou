@@ -1,0 +1,12 @@
+**Proposition.** *Let $R$ be a commutative ring. For generations $k = 0, \dots, n-1$, let $m_k \in R$ be the mass part of the generation-$k$ quark word, and let $w_+, w_- \in R$ be the parts of the weights $T_3 = \pm\tfrac12$. Put $M_u = \mathrm{diag}(m_k w_+)$ and $M_d = \mathrm{diag}(m_k w_-)$.*
+
+1. *$\det M_u \cdot \det M_d = \bigl(\prod_k m_k\bigr)^2 (w_+ w_-)^n$.*
+2. *For the Cartan weights $K = q^{\pm 1}$, $w_+ w_- = 1$, so $\det M_u \cdot \det M_d = \bigl(\prod_k m_k\bigr)^2$ is a perfect square in $R$.*
+3. *Over an ordered ring with $w_+ w_- \ge 0$, the product is $\ge 0$, and it is $> 0$ when it is nonzero. So $\arg\det(M_u M_d) = \pi$ is excluded.*
+4. *Without a generation-3 up-type row, the product is $(m_0 m_1)^2\, m_2\, w_+^2 w_-^3$. Its sign is that of $m_2 w_-$ and is not forced; over $\mathbb{Z}$ it can be $-1$.*
+
+*Proof.* The determinant of a diagonal matrix is the product of its entries. The two products share the factors $m_k$, which gives (1), and (2) and (3) follow. (4) is the same computation with two up-type entries. $\square$
+
+**Where the words come from.** By the [knot–particle dictionary](../knots-particles-confinement/knot-particle-dictionary.md), a quark of generation $k$ is one strand of the Borromean word $\mathcal{B}_3$, with positive crossings, descending from the lepton link $T(2,2k)$. The [up quark](../knots-particles-confinement/up-quark.md) and the [down quark](../knots-particles-confinement/down-quark.md) share this word and differ only by the strand weight $T_3 = \pm\tfrac12$, read as $K = q^{2T_3}$. So there are no separate braid words for $u$ and $d$: a flavour-resolved quark is a generation word together with a weight line.
+
+**Physical interpretation.** The strong-CP angle is $\bar\theta = \theta + \arg\det(M_u M_d)$, and the [framing angle $\theta$](sm-params-theta-qcd.md) vanishes on colour singlets. When up and down share their words, the mass determinant is a square, so over an ordered base ring it adds no phase, and $\bar\theta = 0$ follows without a Hermiticity assumption and without any fitted input. This is the same conclusion that Nelson–Barr models reach by making the determinant real. Item 4 shows the conclusion needs a generation-3 up-type strand; the [weight symmetry of the fibre](quark-top-row-from-weight-symmetry.md) forces one, and the dictionary lists it as the top quark. The argument still assumes that each mass is a word part times a weight part. The word masses and the inputs $\mu_u$, $\mu_d$ stay open.
