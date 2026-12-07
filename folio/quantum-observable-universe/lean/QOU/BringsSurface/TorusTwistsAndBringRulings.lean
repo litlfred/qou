@@ -3,6 +3,8 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
 import Mathlib.Tactic
+import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
+import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import QOU.BraidsAndKnots.HeckeQuantumInvolution
 
 /-!
@@ -451,6 +453,185 @@ theorem coxeter_vertex_link : chains 1 1 = 14 ∧ chains 2 1 = 36 ∧ chains 3 1
   refine ⟨by decide, by decide, by decide, by norm_num⟩
 
 end Coxeter
+
+/-! ## T3: tracking a photon through the quantum involution `θ : σ ↦ −σ⁻¹`
+
+The photon is `1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·V` with `V = σ₀σ₁⁻¹ = σ₀(σ₁ − h)`. Any algebra map realising
+`θ` on generators sends it to `c·1 + (photon directions)`, with `c = 1 + h(φ₀ + φ₁)`: the span
+`R·1 ⊕ W` is `θ`-stable, and `θ(V) = V + h(σ₀ − σ₁)`. No relation is needed beyond `θ`'s values. -/
+
+section PhotonTheta
+
+open QOU.BraidsAndKnots.HeckeQuantumInvolution
+
+variable {R : Type*} [CommRing R] {A A' : Type*} [Ring A] [Algebra R A] [Ring A'] [Algebra R A']
+
+/-- The photon with `V = σ₀(σ₁ − h)`. -/
+def photonV (h : R) (s₀ s₁ : A) (φ₀ φ₁ φ₀₁ : R) : A :=
+  1 + φ₀ • s₀ + φ₁ • s₁ + φ₀₁ • (s₀ * (s₁ - h • 1))
+
+theorem theta_V (h : R) (t₀ t₁ : A') :
+    theta h t₀ * (theta h t₁ - h • 1) = t₀ * (t₁ - h • 1) + h • t₀ - h • t₁ := by
+  have e : theta h t₁ - h • (1 : A') = -t₁ := by unfold theta; abel
+  rw [e]; unfold theta
+  rw [mul_sub t₀, mul_smul_comm, mul_one, sub_mul, smul_mul_assoc, one_mul]
+  simp only [mul_neg, smul_neg]
+  abel
+
+/-- **The photon is tracked through `θ`:** its image is `c·1` plus a photon direction, with
+`c = 1 + h(φ₀ + φ₁)` and new weights `(−φ₀ + hφ₀₁, −φ₁ − hφ₀₁, φ₀₁)`. -/
+theorem photon_theta (h : R) (f : A →ₐ[R] A') (s₀ s₁ : A) (t₀ t₁ : A')
+    (h₀ : f s₀ = theta h t₀) (h₁ : f s₁ = theta h t₁) (φ₀ φ₁ φ₀₁ : R) :
+    f (photonV h s₀ s₁ φ₀ φ₁ φ₀₁) =
+      (1 + h * (φ₀ + φ₁)) • (1 : A') + (-φ₀ + h * φ₀₁) • t₀ + (-φ₁ - h * φ₀₁) • t₁
+        + φ₀₁ • (t₀ * (t₁ - h • 1)) := by
+  simp only [photonV, map_add, map_smul, map_mul, map_sub, map_one, h₀, h₁]
+  rw [theta_V]
+  unfold theta
+  module
+
+end PhotonTheta
+
+/-! ## D1: the Dirac bridge as a deformation linear in `ℏ_q`
+
+With `ℏ_q = 1 − q⁻¹`, the corpus candidate `q⁻¹D + ℏ_q ∂` is `D + ℏ_q(∂ − D)` in any module. -/
+
+theorem dirac_bridge_linear {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+    (qi : R) (D d : M) : qi • D + (1 - qi) • d = D + (1 - qi) • (d - D) := by
+  module
+
+/-! ## V1: the four lines are independent (Vandermonde) -/
+
+section Vandermonde
+
+variable {R : Type*} [CommRing R]
+
+/-- The `4 × 4` minor `[ζ^{jk}]`, `j, k ∈ {1,2,3,4}`, of the vectors `e₁, …, e₄`. -/
+theorem minor_det (ζ : R) :
+    (Matrix.of fun j k : Fin 4 => ζ ^ (((j : ℕ) + 1) * ((k : ℕ) + 1))).det =
+      ζ ^ 10 * ((ζ ^ 2 - ζ) * (ζ ^ 3 - ζ) * (ζ ^ 4 - ζ) * (ζ ^ 3 - ζ ^ 2) * (ζ ^ 4 - ζ ^ 2)
+        * (ζ ^ 4 - ζ ^ 3)) := by
+  simp [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove]
+  ring
+
+/-- Over a domain with `5 ≠ 0`, a root of `Φ₅` has `ζ^a ≠ ζ^b` for `1 ≤ a < b ≤ 4`, so the minor is
+nonzero and `e₁, …, e₄` are linearly independent. -/
+theorem minor_ne_zero [IsDomain R] (h5 : (5 : R) ≠ 0) {ζ : R}
+    (hζ : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0) :
+    (Matrix.of fun j k : Fin 4 => ζ ^ (((j : ℕ) + 1) * ((k : ℕ) + 1))).det ≠ 0 := by
+  have h5' : ζ ^ 5 = 1 := zeta_pow_five hζ
+  have hz0 : ζ ≠ 0 := by
+    intro h; rw [h] at hζ; norm_num at hζ
+  have hz1 : ζ ≠ 1 := by
+    intro h; rw [h] at hζ; norm_num at hζ; exact h5 (by linear_combination hζ)
+  have hz2 : ζ ^ 2 ≠ 1 := by
+    intro h; apply hz1; linear_combination h5' - (ζ ^ 2 + 1) * ζ * h
+  have hz3 : ζ ^ 3 ≠ 1 := by
+    intro h; apply hz2; linear_combination h5' - ζ ^ 2 * h
+  have d : ∀ a m : ℕ, ζ ^ m ≠ 1 → ζ ^ (a + m) - ζ ^ a ≠ 0 := by
+    intro a m hm h
+    have : ζ ^ a * (ζ ^ m - 1) = 0 := by rw [mul_sub, ← pow_add, mul_one]; linear_combination h
+    rcases mul_eq_zero.mp this with h' | h'
+    · exact pow_ne_zero a hz0 h'
+    · exact hm (sub_eq_zero.mp h')
+  rw [minor_det]
+  refine mul_ne_zero (pow_ne_zero _ hz0) ?_
+  have p1 : ζ ^ 1 ≠ 1 := by simpa using hz1
+  refine mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero ?_ ?_) ?_) ?_) ?_) ?_
+  · simpa using d 1 1 p1
+  · simpa using d 1 2 hz2
+  · simpa using d 1 3 hz3
+  · simpa using d 2 1 p1
+  · simpa using d 2 2 hz2
+  · simpa using d 3 1 p1
+
+end Vandermonde
+
+/-! ## C1: the discriminant of Bring's quadric is `5` up to squares (Clifford algebra)
+
+In `Σx = 0` the vectors `u₁ = e₀ − e₁`, `u₂ = e₀ + e₁ − 2e₂`, `u₃ = e₀ + e₁ + e₂ − 3e₃`,
+`u₄ = e₀ + ⋯ + e₃ − 4e₄` are pairwise orthogonal for `Σx²`, with `Q(uᵢ) = 2, 6, 12, 20`. In the
+Clifford algebra, `z = u₁u₂u₃u₄` satisfies `z² = 2·6·12·20 = 5·24²` and anticommutes with each `uᵢ`,
+so it commutes with the even part: the centre of the even Clifford algebra contains `R[z]` with
+`(z/24)² = 5`. (That this centre's quadratic algebra is the field of definition of the two rulings
+is cited: Knus, IV.) -/
+
+section Clifford
+
+/-- Four pairwise anticommuting elements with central squares: `(abcd)² = αβγδ`. -/
+theorem sq_of_anticomm {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {a b c d : A}
+    {α β γ δ : R} (ha : a * a = algebraMap R A α) (hb : b * b = algebraMap R A β)
+    (hc : c * c = algebraMap R A γ) (hd : d * d = algebraMap R A δ)
+    (hab : b * a = -(a * b)) (hac : c * a = -(a * c)) (had : d * a = -(a * d))
+    (hbc : c * b = -(b * c)) (hbd : d * b = -(b * d)) (hcd : d * c = -(c * d)) :
+    (a * b * c * d) * (a * b * c * d) = algebraMap R A (α * β * γ * δ) := by
+  have s : ∀ {x y : A}, y * x = -(x * y) → ∀ X : A, y * (x * X) = -(x * (y * X)) := by
+    intro x y hxy X; rw [← mul_assoc, hxy, neg_mul, mul_assoc]
+  have q : ∀ {x : A} {ξ : R}, x * x = algebraMap R A ξ → ∀ X : A, x * (x * X) = ξ • X := by
+    intro x ξ hx X; rw [← mul_assoc, hx, Algebra.smul_def]
+  simp only [mul_assoc]
+  rw [s had]; (try simp only [mul_neg, smul_neg, neg_neg])
+  rw [s hac]; (try simp only [mul_neg, smul_neg, neg_neg])
+  rw [s hab]; (try simp only [mul_neg, smul_neg, neg_neg])
+  rw [q ha]; (try simp only [mul_neg, smul_neg, neg_neg])
+  rw [s hbd]; (try simp only [mul_neg, smul_neg, neg_neg])
+  rw [s hbc]; (try simp only [mul_neg, smul_neg, neg_neg])
+  rw [q hb]; (try simp only [mul_neg, smul_neg, neg_neg])
+  rw [s hcd]; (try simp only [mul_neg, smul_neg, neg_neg])
+  rw [q hc, hd]
+  simp only [Algebra.smul_def, map_mul, mul_assoc]
+
+variable {R : Type*} [CommRing R]
+
+/-- The quadratic form `Σ xᵢ²` on `R⁵`. -/
+def Q5 : QuadraticForm R (Fin 5 → R) := QuadraticMap.weightedSumSquares R (fun _ : Fin 5 => (1 : R))
+
+def u1 : Fin 5 → R := ![1, -1, 0, 0, 0]
+def u2 : Fin 5 → R := ![1, 1, -2, 0, 0]
+def u3 : Fin 5 → R := ![1, 1, 1, -3, 0]
+def u4 : Fin 5 → R := ![1, 1, 1, 1, -4]
+
+theorem u_mem_W : (∑ i, (u1 : Fin 5 → R) i = 0) ∧ (∑ i, (u2 : Fin 5 → R) i = 0) ∧
+    (∑ i, (u3 : Fin 5 → R) i = 0) ∧ (∑ i, (u4 : Fin 5 → R) i = 0) := by
+  simp [u1, u2, u3, u4, Fin.sum_univ_five]; norm_num
+
+private theorem Q5_apply (v : Fin 5 → R) : (Q5 : QuadraticForm R _) v = ∑ i, v i * v i := by
+  simp [Q5, QuadraticMap.weightedSumSquares_apply]
+
+private theorem ortho_iff (a b : Fin 5 → R) :
+    (Q5 : QuadraticForm R _).IsOrtho a b ↔ (Q5 : QuadraticForm R _) (a + b) = Q5 a + Q5 b :=
+  Iff.rfl
+
+theorem u_sq : (Q5 : QuadraticForm R _) u1 = 2 ∧ (Q5 : QuadraticForm R _) u2 = 6 ∧
+    (Q5 : QuadraticForm R _) u3 = 12 ∧ (Q5 : QuadraticForm R _) u4 = 20 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [Q5_apply, u1, u2, u3, u4, Fin.sum_univ_five] <;> norm_num
+
+theorem u_ortho : (Q5 : QuadraticForm R _).IsOrtho u1 u2 ∧ (Q5 : QuadraticForm R _).IsOrtho u1 u3 ∧
+    (Q5 : QuadraticForm R _).IsOrtho u1 u4 ∧ (Q5 : QuadraticForm R _).IsOrtho u2 u3 ∧
+    (Q5 : QuadraticForm R _).IsOrtho u2 u4 ∧ (Q5 : QuadraticForm R _).IsOrtho u3 u4 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp [ortho_iff, Q5_apply, u1, u2, u3, u4, Fin.sum_univ_five] <;> norm_num
+
+/-- `z = ι u₁ ι u₂ ι u₃ ι u₄` in the Clifford algebra of `Σx²`. -/
+noncomputable def zC (R : Type*) [CommRing R] : CliffordAlgebra (Q5 (R := R)) :=
+  CliffordAlgebra.ι (Q5 (R := R)) (u1 (R := R)) * CliffordAlgebra.ι (Q5 (R := R)) (u2 (R := R)) *
+    CliffordAlgebra.ι (Q5 (R := R)) (u3 (R := R)) * CliffordAlgebra.ι (Q5 (R := R)) (u4 (R := R))
+
+open CliffordAlgebra in
+/-- **`z² = 5·24²`**. -/
+theorem clifford_z_sq : zC R * zC R = algebraMap R (CliffordAlgebra (Q5 (R := R))) (5 * 24 ^ 2) := by
+  obtain ⟨s1, s2, s3, s4⟩ := u_sq (R := R)
+  obtain ⟨o12, o13, o14, o23, o24, o34⟩ := u_ortho (R := R)
+  have e := sq_of_anticomm (R := R) (A := CliffordAlgebra (Q5 (R := R)))
+    (ι_sq_scalar (Q5 (R := R)) (u1 (R := R))) (ι_sq_scalar (Q5 (R := R)) (u2 (R := R)))
+    (ι_sq_scalar (Q5 (R := R)) (u3 (R := R))) (ι_sq_scalar (Q5 (R := R)) (u4 (R := R)))
+    (ι_mul_ι_comm_of_isOrtho o12.symm) (ι_mul_ι_comm_of_isOrtho o13.symm)
+    (ι_mul_ι_comm_of_isOrtho o14.symm) (ι_mul_ι_comm_of_isOrtho o23.symm)
+    (ι_mul_ι_comm_of_isOrtho o24.symm) (ι_mul_ι_comm_of_isOrtho o34.symm)
+  rw [s1, s2, s3, s4] at e
+  unfold zC; rw [e]; norm_num
+
+end Clifford
 
 end QOU.BringsSurface.TorusTwists
 

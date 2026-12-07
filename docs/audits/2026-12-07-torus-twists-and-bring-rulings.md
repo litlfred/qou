@@ -143,3 +143,41 @@ Hilbert symbol (the compact `ε = −1` form). Consistent with §2; identifying 
 Clifford algebra of the `A₄` form is not checked. That thread's `q` is the quantum-torus parameter
 of the Bonahon–Wong traces and is not identified with `q₀` or the Hecke `q`; the `(2,4,5)` tiling
 is rigid, so a `q`-deformation can only deform the function algebra.
+
+## 7. Photons through the transformation, the pilot-wave reading, and Lean for every assertion (owner, 14:03Z)
+
+Owner, verbatim: *"Can we track the photons through the transformation? Is this the modified pilot
+wave model? What role does that play here? Lean prove all of your recertions"*.
+
+**New Lean in the same file (no `sorry`, standard axioms).**
+
+| Assertion (from this thread) | Lean |
+|---|---|
+| The photon is tracked through the quantum involution `θ : σ ↦ −σ⁻¹`: its image is `c·1` plus a photon direction, with `c = 1 + h(φ₀ + φ₁)` and new weights `(−φ₀ + hφ₀₁, −φ₁ − hφ₀₁, φ₀₁)`; `θ(V) = V + h(σ₀ − σ₁)` | `photon_theta`, `theta_V` |
+| **Correction.** The earlier chat line "W is not θ-stable for h ≠ 0" was wrong in substance: `θ` maps `R·1 ⊕ W` into itself; only the constant term moves | `photon_theta` |
+| The Dirac bridge `q⁻¹D + ℏ_q∂` is `D + ℏ_q(∂ − D)` | `dirac_bridge_linear` |
+| The four lines `span(eⱼ, eⱼ′)` are genuine lines: `e₁, …, e₄` are independent (Vandermonde minor `≠ 0` over a domain with `5 ≠ 0`) | `minor_det`, `minor_ne_zero` |
+| The discriminant of Bring's quadric is `5` up to squares: orthogonal `u₁, …, u₄ ⊂ Σx = 0` with `Q = 2, 6, 12, 20`, and `z = u₁u₂u₃u₄` has `z² = 5·24²` in the Clifford algebra | `u_mem_W`, `u_sq`, `u_ortho`, `sq_of_anticomm`, `clifford_z_sq` |
+
+**Still cited, not proved here.** That the centre of the even Clifford algebra is the field of
+definition of the rulings (Knus IV); that the Koszul complex computes the Hilbert function
+(Hartshorne III Ex. 5.5); that the hyperplane arrangement realises the Coxeter complex on `S³`
+(Abramenko–Brown); that `H_n(q)` is free on `T_w`. Smoothness of the `(3,3)` curve: open, not
+claimed.
+
+**Tracking photons, three transformations.**
+1. `ε → 0` (tangent): infinitesimal photons add (`PhotonTangent.photon_mul_photon_of_sq_eq_zero`).
+2. Along one generator, the Cayley split: weight `(a, c)` goes to the two eigen-characters
+   `c + aq`, `c − aq⁻¹` (`photon_line_characters`); at `q = 1`, the tanh law (`photon_line_tanh`).
+3. The quantum involution `θ`: photon to `c·(photon)` when `c` is a unit (`photon_theta`).
+In all three the photon's direction stays in `R·1 ⊕ W`; what changes is a scalar built from `q`.
+
+**Pilot wave.** Corpus: `2026-12-03-formal-group-pilot-wave-discussion-review.md` §3 (a two-layer
+structure like de Broglie–Bohm: the Aether `(A, q)` guides, observables are traces; **not** a
+hidden-variable theory, no commutative configuration space, no Bell or collapse claim), and the
+2026-11-29 ruling (virtual = "adding zero", a reflection of the photonic / pilot-wave picture).
+`ℏ_q` is the `Ĝ_m` coordinate (`hbar_mul`). **Reading (not proved):** in the torus picture the
+guiding layer is the parameter torus (`q`, `ℏ_q`; split at real `q₀`), and the photons are points
+of the eigen-tori it acts on; each transformation above changes the guide's scalar (`c`, or the
+characters `q`, `−q⁻¹`) and carries the photon's direction along. Nothing here is a dynamical
+pilot-wave equation; no velocity field or guidance law is derived.
