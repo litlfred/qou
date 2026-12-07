@@ -21,10 +21,9 @@ substituting the equality above turns the $\lambda$-th summand into
 $w_\lambda\,\chi_\lambda(\beta_\mathcal{K})^2/\chi_\lambda(\mathbf{1})^2$,
 which is the displayed formula.
 
-For the sign: when $R = \mathbb{R}$ the character values are real, so
-$\chi_\lambda(\beta_\mathcal{K})^2 \ge 0$, and
-$\chi_\lambda(\mathbf{1}) = \dim V_\lambda$ is a positive integer. Each
-summand therefore has the sign of its Plancherel weight
-$w_\lambda = \tau(e_\lambda)$, and is non-negative wherever these weights
-are, that is, wherever the Markov trace $\tau$ is non-negative on the
-central idempotents. $\square$
+For the sign, use the further hypotheses of the corollary: $R = \mathbb{R}$,
+$q > 0$ and $w_\lambda \ge 0$. Over $\mathbb{R}$ the character values are
+real, so $\chi_\lambda(\beta_\mathcal{K})^2 \ge 0$, and the denominator
+$\chi_\lambda(\mathbf{1})^2$ is the square of a non-zero real number.
+Each summand is therefore the non-negative weight $w_\lambda$ times a
+non-negative quotient, hence non-negative. $\square$

@@ -24,6 +24,7 @@ export default corollary({
     status: "verified",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Statement restated (owner-approved) to name the hypothesis $w_\\lambda = \\tau(e_\\lambda) \\ge 0$ needed for non-negativity of each summand. The Lean knot_factor_amphicheiral still proves a different formula, $a = 1 - w_{\\mathrm{alt}}(1+h^2)$ under a mirror sign-flip hypothesis, and carries neither the conjugacy hypothesis nor $w_\\lambda \\ge 0$." },
     {
       kind: "caveat",
       date: "2026-11-29",
