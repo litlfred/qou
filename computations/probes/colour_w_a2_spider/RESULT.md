@@ -29,3 +29,7 @@ spider maps faithfully into Rep U_q(sl₃) for generic q.
 - Settled (exact, scope (a) for the three named candidates): no spin-1 A₂ spider for generic q; a Levi A₂ web subcategory exists monoidally and faithfully in the aether's linear category.
 - Not settled: whether the aether's own trace is the rank-3 (z₃) pivotal. Under convention D (rank-2 twist), the Levi web subcategory is not pivotal, its circle evaluates to [2]_q or 1 ± [2]_q instead of [3]_q, and colour singlets are not unique (Hom(𝟙, X^⊗3) = 3 or 4).
 - So the A₂ datum is available, but choosing it is the same choice as N34 plus a pivotal (trace) choice. The construction does not discharge N34; it restates it as "W = V ⊕ det⁻¹ with the z₃ pivotal", which conflicts with convention D. Recorded as a reading, nothing wired.
+
+## Addendum 2026-12-07 (follow-up probe)
+
+The "conflicts with convention D" reading above is corrected by `../colour_w_a2_followups/RESULT.md` T1: on the V-tower the z₃ pivotal and convention D give the same normalised trace and Markov parameter. The obstruction is the braiding (T2), not the trace.
