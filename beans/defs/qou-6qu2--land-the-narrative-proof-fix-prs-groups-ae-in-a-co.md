@@ -31,3 +31,4 @@ All open ones are drafts.
 2. Then #12909 (touches mass-theory sdp-regime-switch shared with #12922), then #12935 after a main merge.
 3. Mass cluster in order: #12920 → #12922 → #12923 → #12924 → #12913, regenerating definition-index.md at each step.
 4. #12933 last, rebased on the cluster, with its prop → rem renames re-applied to the uses[] lists the cluster rewrote.
+5. #12946 (group A, corrects 28 mass-theory statements) after #12933: it is stacked on #12903, #12913, #12918 and #12933, so retarget it to main once those merge, merge main in, and re-check its kind changes against #12920's prop → conj renames before the KG check.
