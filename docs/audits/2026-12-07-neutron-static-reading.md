@@ -193,3 +193,29 @@ irreducibles as [2]³ = [4] + 2[2] (`two_cube_eq_irreps`).
 - The decoy family was chosen after pass 5 found the hit, so the chance estimate is a guide,
   not a test.
 - Classification: **conditional**, on L3 and on resolving C2.
+
+## Pass 7: is the [2]⁶ a natural weight or a double count?
+
+Preregistered in `computations/probes/neutron_two_six/PREREGISTRATION.md` before any
+computation. Probe: `computations/probes/neutron_two_six/probe.py`, result `result.json`.
+Lean: `QOU/Nuclear/NeutronReleaseClassical.lean` (sorry-free).
+
+| Test | Outcome |
+|---|---|
+| D1: classical value with the release | 2, the same as the ruled per-state value. The release factor tends to 1 at q = 1 (`corrected_classical_value`) |
+| D2: per-state factor | [2]³/3 = (8/3)·([2]/2)³ (`per_state_split`). The ruled per-state value already holds one ([2]/2)³ |
+| D3: q⁻²·([2]/2)^k against the share × 8/3 cell, k = 0..9 | only k = 6 within 0.01 % (+0.0056 %); k = 5, 7 miss by ∓0.54 % |
+
+**Verdict.**
+
+- **Not a double count of the normalisation.** The release leaves the classical value and the
+  constant 8/3 unchanged. It is a pure q-deformation.
+- **The same ratio appears twice.** Relative to the share with its classical constant, the
+  corrected cell carries ([2]/2)⁶. One ([2]/2)³ comes from the per-state ruling, which
+  divides a quantum trace by the classical dimension 3. The other comes from the strand
+  return. The data fix only the total power 6. They cannot tell whether these are two separate
+  operations or one ([2]/2)⁶ with another origin. That is a modelling choice for the owner.
+- The power scan is the same near hit as pass 5, seen from a different normalisation. It is
+  not new evidence.
+- Classification: **conditional**, on L3 (pass 6) and on the owner's reading of the two
+  ratios.
