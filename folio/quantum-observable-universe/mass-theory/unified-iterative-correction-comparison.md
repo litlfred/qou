@@ -1,4 +1,4 @@
-**Evaluation procedure.** The [unified iterative correction](#prop:unified-iterative-correction) is evaluated as follows. For each $k \le K_{\max}$ and each $\lambda \vdash k$,
+**Evaluation procedure.** The [unified iterative correction](#rem:unified-iterative-correction) is evaluated as follows. For each $k \le K_{\max}$ and each $\lambda \vdash k$,
 form the $q$-hook product $H_q(\lambda) = \prod_{x \in \lambda} [h_x]_q$, the
 number $d_\lambda$ of standard tableaux of shape $\lambda$, the weight
 $w_\lambda = \dim_q(\lambda)^2/[k]_q!$, the excess

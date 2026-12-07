@@ -4,7 +4,7 @@ export default remark({
   label: "rem:markov-closure-map-axiomatic",
   title:
     "Two-axiom factorisation of the three-strand Markov closure to the Hopf link",
-  interprets: "prop:q-beta-c3-hopf-three-fold-markov",
+  interprets: "rem:q-beta-c3-hopf-three-fold-markov",
   uses: ["rem:F3-eps6-leading-eq-neg-2b-cubed"],
   cites: ["jones1985"],
   tags: [

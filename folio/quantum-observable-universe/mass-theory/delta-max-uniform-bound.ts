@@ -27,6 +27,7 @@ export default proposition({
     "thm:markov-trace-factorization",
   ],
   cites: ["kassel1995", "leitner2026"],
+  proofs: ["prf:delta-max-uniform-bound"],
   computation: {
     engine: "mpmath",
     script: "computations/gram-matrix-dual.py",

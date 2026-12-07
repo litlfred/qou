@@ -1,4 +1,6 @@
-**Step 1 — :refterm[Frobenius pairing]{#frobenius-pairing} is σ-symmetric.**
+The proposition is a symmetry argument for a linear programme. If an involution $\sigma$ preserves the trace, the constraint cone and the cost, then it carries feasible points of one programme to feasible points of another with the same objective value, and LP duality transfers the equality of primal optima to the dual variables. Steps 1 to 3 check the three invariances, Step 4 identifies which programme the involution lands in, and Step 5 applies duality.
+
+**Step 1 (:refterm[Frobenius pairing]{#frobenius-pairing} is σ-symmetric).**
 The Frobenius pairing $\langle a, b \rangle_\tau := \tau(ab)$
 satisfies, for all $a, b \in A$:
 
@@ -16,13 +18,13 @@ is trace-invariance, and the last is symmetry of $\tau$ (the
 Markov / cyclic property). Hence $\sigma$ is an isometry of the
 Frobenius pairing.
 
-**Step 2 — σ stabilises the constraint cone.**
+**Step 2 (σ stabilises the constraint cone).**
 Since $\Sigma$ is $\sigma$-stable, the polyhedral cone
 $\mathcal{K}_+ := \{x \in A : \tau(\pi_\lambda \cdot x) \geq 0\
 \forall \lambda \in \Sigma\}$ satisfies $\sigma(\mathcal{K}_+) =
 \mathcal{K}_+$ (apply Step 1 to each constraint).
 
-**Step 3 — σ stabilises the cost functional.**
+**Step 3 (σ stabilises the cost functional).**
 Because $\sigma(c) = c$ and $\tau \circ \sigma = \tau$:
 
 $$
@@ -35,7 +37,7 @@ $$
 The cost is $\sigma$-invariant: replacing $x$ by $\sigma(x)$
 does not change the objective.
 
-**Step 4 — σ relates the two LPs.**
+**Step 4 (σ relates the two LPs).**
 Define $\mathrm{LP}(\beta)$ to be the LP with input $\beta$.
 The net constraint $\tau(\beta^* \beta \cdot x) =
 n_{\mathrm{target}}(\beta)$ transforms under $x \mapsto
@@ -60,19 +62,19 @@ $\mathrm{LP}(\beta')$, preserving the objective. In general
 $\sigma(\beta)\,\sigma(\beta)^* \neq \sigma(\beta)^*\sigma(\beta)$, so this does not
 relate $\mathrm{LP}(\beta)$ to $\mathrm{LP}(\sigma(\beta))$.
 
-**Step 5 — LP-duality.**
+**Step 5 (LP-duality).**
 By Steps 2–4, $\mathrm{LP}(\beta)$ and $\mathrm{LP}(\sigma(\beta)^*)$
 have feasible sets in $\sigma$-bijection and the same
 $\sigma$-invariant cost; their primal optima coincide. By
-strong duality (which holds for Frobenius algebras structurally
-— see [Frobenius self-duality of $(H_n(R,q),\tau)$ forces $\tau$-extraction to produce LP-dual variables](#prop:frobenius-self-duality-forces-lp-dual-extraction)),
+strong duality (which holds for Frobenius algebras structurally;
+see [Frobenius self-duality of $(H_n(R,q),\tau)$ forces $\tau$-extraction to produce LP-dual variables](#prop:frobenius-self-duality-forces-lp-dual-extraction)),
 the dual optima coincide. In particular,
 
 $$
   y_0^*\bigl(\sigma(\beta)^*\bigr) = y_0^*(\beta). \qquad\square
 $$
 
-**Corollary (QOU instance — isospin invariance; NOT established).**
+**Corollary (isospin invariance, not established).**
 *For $A = H_n(R, q)$ with $\tau$ the Markov trace and $\sigma = S$
 the Hopf antipode, the per-atom canonical braid recipe
 satisfies $S(\mathcal{B}_K(Z, N)) \sim \mathcal{B}_K(N, Z)$ (Markov-
@@ -106,8 +108,7 @@ generator and so does not exchange $Z$ and $N$.
 *For $A = H_n(R, q)$ as above, let $\sigma_{pp} = \sigma_{i_1}
 \sigma_{i_2} \sigma_{i_3} \sigma_{i_4}$ be the proton-pair sub-braid
 at the $Z=2$ closed :refterm[proton]{#categorical-proton} shell of $({}^3\mathrm{He}, {}^4\mathrm{He})$
-(intra-strand generator product at positions $\{0,1,3,4\}$ in
-the canonical formalism)
+(the intra-strand generator product at positions $\{0,1,3,4\}$)
 and $\sigma_{nn}$ the analogous neutron-pair sub-braid at the $N=2$
 closed :refterm[neutron]{#categorical-neutron} shell of $({}^3\mathrm{H}, {}^4\mathrm{He})$
 (positions $\{3Z, 3Z+1, 3(Z+1), 3(Z+1)+1\}$). Then*
@@ -116,8 +117,8 @@ $$
   \mathrm{tr}_M(\sigma_{pp}) \;=\; \mathrm{tr}_M(\sigma_{nn}).
 $$
 
-*Proof.* The two sub-braids are the **same Hecke-algebra element**
-up to relabelling: each is a 4-letter word of intra-strand
+*Proof.* The two sub-braids are the same Hecke-algebra element
+up to relabelling of generators: each is a 4-letter word of intra-strand
 generators with the Hecke quadratic relation $\sigma_i^2 = (q -
 q^{-1})\sigma_i + 1$ identically structured (the
 proton/neutron distinction enters only through the inter-nucleon

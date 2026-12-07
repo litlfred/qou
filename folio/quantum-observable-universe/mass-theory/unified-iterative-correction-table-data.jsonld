@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Archived comparison of dedicated knot-factor and iterative Wedderburn accumulator binding routes",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-unified-iterative-correction"
+    "papers/quantum-observable-universe/blocks/rem-unified-iterative-correction"
   ],
   "tags": [
     "extracted-table"
