@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-07T23:30:26Z
-updated_at: 2026-12-08T01:34:49Z
+updated_at: 2026-12-08T01:46:18Z
 ---
 
 Claimed by session cse_01Qmmkt6GDuj7Rv61te1Yp3G, thread 'Drain mass-theory proofs, blocks a–h' (claude.ai/code/session_01Qmmkt6GDuj7Rv61te1Yp3G), 2026-12-07T23:45Z. Scope: mass-theory blocks a–h in docs/audits/result-completeness-baseline.json (agreement disagree). Excluded: blocks touched by open PRs #13027, #13061, #13189.
@@ -58,3 +58,5 @@ Also noted: binding-error-amplification.lean has a second theorem using AME/CODA
 2026-12-08: batch 1 PR #13226 (draft, owner review): fixed bring-trilog, habiro-tail, coloured-jones (provedIn), frakD, beta-decay, cl3-zeta5 with independent passes. habiro-ladder repointed but still needs narrowing (batch 2). a8 partition bridge deferred to batch 2 (Nat.Partition card does not reduce by decide).
 
 2026-12-08: batch 2 PR #13244 (draft, owner review): a8 partition bridge proved, habiro-ladder narrowed, graded-markov full descent (false 'generic q' aside corrected), frobenius central trace, hahn-exton power-series form; all independently passed. Batch 3 next: cellular-depth item 3, confined-knot, chirality-writhe, borromean trace, binding-genfun, older 21.
+
+2026-12-08: batch 3 PR #13246: cellular-depth item 3 (dims narrowed to prose), confined-knot V_pn + equal-weight criterion, binding-genfun power-series iff (narrowed to polynomial R); all independently passed. Open: chirality-writhe, borromean trace, older 21.
