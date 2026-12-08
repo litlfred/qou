@@ -7,7 +7,12 @@ type: task
 priority: normal
 parent: qou-spz0
 created_at: 2026-12-08T19:02:38Z
-updated_at: 2026-12-08T19:02:38Z
+updated_at: 2026-12-08T21:05:39Z
 ---
 
 Scrubbed `qspacetime` Block B: formalize `QOU/BringsSurface/BringJoukowskiQHeun.lean` (`P_6(z)^2 = z^6 (W-2)(W+2)(W-W_1)^2(W-W_2)^2` + rank-2 cyclic elimination to Takemura `q`-Heun) and `QOU/Core/AsynchronousEventQuasimetric.lean` (parameterized over any strand-supported `R_N`-algebra `A` with far-commutativity so 3-row Hecke `H_n` baryons survive alongside `TL_n`; genuine weighted-DAG `WithTop Q` path-infimum triangle inequality, chiral asymmetry, and Cauchy-distributor gap); record open `Delta beta_1(H_v)` accessory-holonomy map.
+
+Owner-approved scope & prior-art additions (2026-12-08):
+- (a) Running $R[z, z^{-1}]$ Joukowski $W = z + z^{-1}$ worked `ex:*` block;
+- (b) CRM Theorem A (`[CommRing R]` Askey–Wilson $AW(3) \to q$-Heun operator realization, `baseilhac-martin-vinet-zhedanov2019`);
+- (c) Rostov/UNC/Arizona/BGU/CRM prior art: `karapetiants-samko2001`, `rabinovich1996`, `yudovich1991`, `tarasov-varchenko1997`, `felder-varchenko1996`, `cherednik1991`/`cherednik1992`/`cherednik1995`, `kim2005-motivic-siegel`, `livsic-kravitsky-markus-vinnikov1995`, `levi-winternitz2006`, `ridout-saint-aubin2014`, `adams-harnad-hurtubise1990`.

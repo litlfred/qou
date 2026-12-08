@@ -7,7 +7,12 @@ type: task
 priority: high
 parent: qou-spz0
 created_at: 2026-12-08T19:02:38Z
-updated_at: 2026-12-08T19:02:38Z
+updated_at: 2026-12-08T21:05:39Z
 ---
 
 Scrubbed `qspacetime` Block C: formalize `QOU/Core/FeffermanQMinkowskiContraction.lean` (`2 dz_par odot dsigma = -c_q^2 dtau^2 + q^-2 dz'^2`, `Ric = (hbar_q^2/2) dsigma^2`, reconciled with `FeffermanFibreSourceObstruction.lean` at `hbar_q = 1` and vanishing at `O(hbar_q^2)` as `q -> 1+`) and `QOU/BraidsAndKnots/NonAbelianStellarKronRemainder.lean` (unequal-leg division-free `1->4` `G_0 L_eff` + `[Ring A]` plaquette holonomy remainder `U_ab (1 - H_tri)`, dropping duplicate equal-leg lemma & vacuous stub); record open `3+1D` braided `SO_q(3,1)` and `2<->3` Pachner holonomy interfaces.
+
+Owner-approved scope & prior-art additions (2026-12-08):
+- (a) Running $R[z, z^{-1}]$ $1+1\mathrm{D}$ light-cone worked `ex:*` block;
+- (b) Fudan Theorem C (`[Ring A]` Gu–Yang non-abelian tetrahedral lasso Bianchi product $\prod_{m=1}^4 W_m H_{f_m} W_m^{-1} = 1$, `yang1974`, `gu-yang1975`);
+- (c) Prior art: `turaev-viro1992`, `novikov-dynnikov1997`, `faddeev-reshetikhin-takhtajan1988`, `kulish1993`, `avramidi1995`, `chechin-sakhnenko1998`, `stasheff1963`/`stasheff1992`, `lada-stasheff1993`, `tanaka1975`, `webster1978`, `alpay2001`.
