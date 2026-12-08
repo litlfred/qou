@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "62a2fcb365b5",
+          "ts": "f6df056fb70d",
+          "lean": "35244511326b",
+          "lean_statement": "89b57d498eca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-qz-drain-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:01.976Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Agree. rogersL x = LiTwo x + log x log(1-x)/2 with LiTwo x = sum_k x^(k+1)/(k+1)^2, the statement's L; rogersL_reflection proves L(x) + L(1-x) = pi^2/6 for 0 < x < 1 by linear_combination with LiTwo_reflection' (Euler's reflection), which is exactly the narrative's cancellation of the two half log*log terms against Euler's correction; rogersL_one_sub is the 'equivalently' form. Real-valued on (0,1) as stated. Sorry-free per validation leanok."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:37:01.976Z"
+}

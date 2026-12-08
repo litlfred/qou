@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "163bfbe89dd1",
+          "ts": "370e77a5af91",
+          "lean": "cf3d52782215",
+          "lean_statement": "73d639cdce62"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:34.337Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "notes": "Compared (a) words: braiding-induced-ordering.lean word_no_closedChainAt (WordTick appends a letter, each a DegLex step, DegLex well-founded); (b) QOU.Chronology.not_closedChainAt_tick (lean.ref; chi : G ->* Multiplicative Z with chi(s i)=ofAdd 1) plus braid_no_closedChainAt via exponentSum; (c) closedChainAt_of_pow_eq_one (s i^(k+1)=1) with closedChainAt_of_sq_eq_one and perm_closedChainAt for adjacent transpositions (Core/NoClosedCausalChains.lean). All sorry-free, hypotheses match. Narrative proof is explanatory (degree/length as monotone invariant). Note: closing sentence 'Neither (b) nor (c) covers every state monoid' is shown only by the narrative's Z examples, not in Lean; the proof cites (a) via the ordering block rather than naming word_no_closedChainAt."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:53:34.337Z"
+}
