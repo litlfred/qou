@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-photon"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-photon-cartan-split"
+  ],
   "tags": [
     "photon",
     "hecke-algebra",

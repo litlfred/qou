@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-embeddability-closure"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-torus-embeddable-complete"
+  ],
   "examples": [
     "papers/quantum-observable-universe/blocks/rem-archimedean-chirality",
     "papers/quantum-observable-universe/blocks/rem-light-cone-affine",

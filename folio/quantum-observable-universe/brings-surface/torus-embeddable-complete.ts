@@ -31,4 +31,5 @@ export default proposition({
     "rem:diophantine-valley",
     "ex:archimedean-yekutieli",
   ],
+  proofs: ["prf:torus-embeddable-complete"],
 });

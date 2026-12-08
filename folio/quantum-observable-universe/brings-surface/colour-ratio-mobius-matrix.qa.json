@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7328c0809365",
+          "ts": "18368e210fc4",
+          "lean": "ad2100520cba",
+          "lean_statement": "2b72803c83af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-math-reviewer-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:27.766Z",
+        "reviewed_sha": "7a0030159be64765ec8812b681d477fd579e76f5",
+        "evidence": "QOU.BringsSurface.colour_ratio_mobius_matrix bundles items 1-4, the marked values -varpi->0, 0->1, and the pole (bottom row vanishes at t=varpi, top row 2 varpi); ext/simp/ring on concrete entries.",
+        "notes": "Independent reviewer (did not author these changes); thread 'Drain Bring's surface proofs', bean qou-lfe3, branch claude/bring-surface-math-2026-12-08."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:18:27.766Z"
+}
