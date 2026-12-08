@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2225,
+      "count": 2234,
       "unit": "open beans"
     }
   },
@@ -41219,6 +41219,21 @@
       "page": "qou-crwk/"
     },
     {
+      "id": "qou-cs3t--arithmetic-chern-simons--spec-z------s-3-and-class-i",
+      "title": "Arithmetic Chern-Simons, Spec(Z) <-> S^3 and Class I-IV Transcendental Admissibility taxonomy",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T19:02:38Z",
+      "updatedAt": "2026-12-08T19:02:38Z",
+      "preview": "Author exploratory section in `folio/speculative-open-problems/` + factual boundary remark in `appendix-formalisation-notes/` covering Artin-Verdier `Spec(Z) <-> S^3`, Kim's Arithmetic CS adelic boundary sewing vs. WRT `S^3` Habiro invariants, and the Class I-IV admissible-transcendentals classification (`hamburger1921`, `brown2012`, `morishita2012`, `kim2015`/`kim2020`, `garoufalidis-zagier2023`)",
+      "file": "beans/defs/qou-cs3t--arithmetic-chern-simons--spec-z------s-3-and-class-i.md",
+      "page": "qou-cs3t--arithmetic-chern-simons--spec-z------s-3-and-class-i/"
+    },
+    {
       "id": "qou-cs76",
       "title": "D-infinity descent: the per-step formulation is the wrong shape — block descent reduction + candidate heights",
       "status": "completed",
@@ -48553,6 +48568,21 @@
       "page": "qou-fqzs/"
     },
     {
+      "id": "qou-fr1t--finite-ring-r-cellular-automaton-specialization-and",
+      "title": "Finite-ring R cellular-automaton specialization and q=1 't Hooft cogwheel collapse",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T19:02:38Z",
+      "updatedAt": "2026-12-08T19:02:38Z",
+      "preview": "Prove `[CommRing R] [Fintype R]` `GL_d(R) -> Equiv.Perm (Fin d -> R)` finite-orbit permutation dynamics retaining Hecke interference `h = q - q^-1 != 0` when `q != +-1`, collapsing to basis permutations (`'t Hooft 2016` contrast) only at `q = 1`; update `q-game-of-life-interpretation` / `models-of-qous/`.",
+      "file": "beans/defs/qou-fr1t--finite-ring-r-cellular-automaton-specialization-and.md",
+      "page": "qou-fr1t--finite-ring-r-cellular-automaton-specialization-and/"
+    },
+    {
       "id": "qou-fr4d",
       "title": "GAP: instantiate LPDuality.duality_gap_decomposition against emitted LP duals",
       "status": "todo",
@@ -53908,6 +53938,21 @@
       "preview": "From the LEANNODES migration analysis (2026-10-04), story L1. Full report: docs/audits/2026-10-04-workplan-and-migration/LEANNODES_report.md.\n\n| L1 | Probe R1/R2 | One dispatch builds one chapter's glob; result recorded; fallback chosen if Lake rejects | S | L0, owner dispatch |\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check.\n\n\n2026-10-05 —",
       "file": "beans/defs/qou-hs14--leannodes-l1.md",
       "page": "qou-hs14/"
+    },
+    {
+      "id": "qou-hs4q--hardouin-singer---hendriks-singer-algebraic-q-differ",
+      "title": "Hardouin-Singer & Hendriks-Singer algebraic q-difference hypertranscendence and qou-tnz0 strangulation",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T19:02:38Z",
+      "updatedAt": "2026-12-08T19:02:38Z",
+      "preview": "Ingest `hardouin-singer2008` (Math. Ann. 342) and `hendriks-singer1999` (J. Symb. Comput. 27); author `QOU/Core/QDifferenceHypertranscendence.lean` (`0 sorry`, `0 R`, `[CommRing R]` / `[IsDomain R]` polynomial degree-balance, `q`-dispersion, and Hardouin-Singer `sigma_q(g) - g != n X a'/a` algebraic coboundary obstruction proving `E_q`, `G_q`, and `q`-polylog cuts are non-rational and hypertransce",
+      "file": "beans/defs/qou-hs4q--hardouin-singer---hendriks-singer-algebraic-q-differ.md",
+      "page": "qou-hs4q--hardouin-singer---hendriks-singer-algebraic-q-differ/"
     },
     {
       "id": "qou-htk4",
@@ -78303,6 +78348,21 @@
       "page": "qou-qs0e/"
     },
     {
+      "id": "qou-qs1a--constructive-projective-matrix-coefficient-coend-coa",
+      "title": "Constructive projective matrix-coefficient coend coalgebra and flat kite-span observer colimit",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T19:02:38Z",
+      "updatedAt": "2026-12-08T19:02:38Z",
+      "preview": "Scrubbed `qspacetime` Block A: formalize `QOU/Core/ObserverCoendColimit.lean` (`0 sorry`, `0 Classical`, explicit `DualPair R_N M_X` + `Submodule.Quotient` coend coalgebra `(C_a, Delta_a, eps_a)`, flat kite-span coalgebra isomorphism `Phi_eta`, `Phi_aa = id`, basepoint-independent colimit cone, base-change `R_{N+1} -> R_N`, `N=1` dual-number Lawvere *Categorical Dynamics* remark, and Theophrastus ",
+      "file": "beans/defs/qou-qs1a--constructive-projective-matrix-coefficient-coend-coa.md",
+      "page": "qou-qs1a--constructive-projective-matrix-coefficient-coend-coa/"
+    },
+    {
       "id": "qou-qs1d",
       "title": "Define the quark state as the degree>=1 part of NF(gamma gamma), (2,1)-projected — Lean first",
       "status": "todo",
@@ -78333,6 +78393,21 @@
       "page": "qou-qs1x/"
     },
     {
+      "id": "qou-qs2b--bring-6--4-joukowski-q-heun-folding--hecke-safe-asyn",
+      "title": "Bring 6->4 Joukowski q-Heun folding, Hecke-safe asynchronous kite frontier and Lawvere causal quasimetric",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T19:02:38Z",
+      "updatedAt": "2026-12-08T19:02:38Z",
+      "preview": "Scrubbed `qspacetime` Block B: formalize `QOU/BringsSurface/BringJoukowskiQHeun.lean` (`P_6(z)^2 = z^6 (W-2)(W+2)(W-W_1)^2(W-W_2)^2` + rank-2 cyclic elimination to Takemura `q`-Heun) and `QOU/Core/AsynchronousEventQuasimetric.lean` (parameterized over any strand-supported `R_N`-algebra `A` with far-commutativity so 3-row Hecke `H_n` baryons survive alongside `TL_n`; genuine weighted-DAG `WithTop Q",
+      "file": "beans/defs/qou-qs2b--bring-6--4-joukowski-q-heun-folding--hecke-safe-asyn.md",
+      "page": "qou-qs2b--bring-6--4-joukowski-q-heun-folding--hecke-safe-asyn/"
+    },
+    {
       "id": "qou-qs2u",
       "title": "Test: chirality unit u in S^2 is the photon polarization point [v1:v2]",
       "status": "todo",
@@ -78352,6 +78427,21 @@
       "preview": "Stream 3 (#7818, #7820) proved u must be a pure unit quaternion (a point of S^2) and that neither S5 nor the Reeb triad fixes it.\nBreit-Wheeler (`mass-theory/breit-wheeler-vertex.md:3-14`) identifies the fibre P^1(C) = S^2 coordinates [v1:v2] with the two polarizations.\nTest whether u transforms as [v1:v2] under that identification, i.e. chirality is a state variable inherited through gamma gamma,",
       "file": "beans/defs/qou-qs2u--chirality-unit-u-is-photon-polarization.md",
       "page": "qou-qs2u/"
+    },
+    {
+      "id": "qou-qs3c--fefferman-light-cone-q-minkowski-diagonalization--pp",
+      "title": "Fefferman light-cone q-Minkowski diagonalization, pp-wave Ricci form and non-abelian 1->4 Schur holonomy",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T19:02:38Z",
+      "updatedAt": "2026-12-08T19:02:38Z",
+      "preview": "Scrubbed `qspacetime` Block C: formalize `QOU/Core/FeffermanQMinkowskiContraction.lean` (`2 dz_par odot dsigma = -c_q^2 dtau^2 + q^-2 dz'^2`, `Ric = (hbar_q^2/2) dsigma^2`, reconciled with `FeffermanFibreSourceObstruction.lean` at `hbar_q = 1` and vanishing at `O(hbar_q^2)` as `q -> 1+`) and `QOU/BraidsAndKnots/NonAbelianStellarKronRemainder.lean` (unequal-leg division-free `1->4` `G_0 L_eff` + `[",
+      "file": "beans/defs/qou-qs3c--fefferman-light-cone-q-minkowski-diagonalization--pp.md",
+      "page": "qou-qs3c--fefferman-light-cone-q-minkowski-diagonalization--pp/"
     },
     {
       "id": "qou-qs3l",
@@ -78382,6 +78472,21 @@
       "preview": "Physics: the factors are NOT independent. Known relations to map onto the substrate:\nspin-statistics + colour antisymmetry (baryon spin-flavour-space symmetric, SU(6) 56, mu_p/mu_n = -3/2);\nLorentz (chirality = helicity when massless, mass mixes L/R); weak isospin acts on L only;\nQ = T3 + Y with chirality-dependent Y; anomaly cancellation forces N_c = 3 from the quark charges; CKM; confinement.\nSc",
       "file": "beans/defs/qou-qs4c--quark-tensor-factor-relations-and-colour-channel.md",
       "page": "qou-qs4c/"
+    },
+    {
+      "id": "qou-qs4d--polynomial-quantum-stress--two-vertex-edge-madelung",
+      "title": "Polynomial quantum stress, two-vertex edge Madelung decomposition and uniaxial divergence (fluid-dynamics)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T19:02:38Z",
+      "updatedAt": "2026-12-08T19:02:38Z",
+      "preview": "Scrubbed `qspacetime` Block D: formalize `QOU/FluidDynamics/PolynomialQuantumStress.lean` (`[CommRing R]`, `0` units/roots/divisions: `rho * T_tilde + J_tilde^2 = (D rho)^2 - rho * D^2 rho`, edge identity `E_tilde * (2*(rho_i + rho_j) - E_tilde) + J_tilde^2 = (rho_j - rho_i)^2`, uniaxial `diag(1,1,q^2)` divergence cancellation) + `QOU/Transcendental/FluidDynamics/` `O(a_k^2)` mesh Taylor limit (`c",
+      "file": "beans/defs/qou-qs4d--polynomial-quantum-stress--two-vertex-edge-madelung.md",
+      "page": "qou-qs4d--polynomial-quantum-stress--two-vertex-edge-madelung/"
     },
     {
       "id": "qou-qs5m",
@@ -84084,6 +84189,21 @@
       "page": "qou-spud/"
     },
     {
+      "id": "qou-spz0--spec-z--adelic-sewing--q-difference-galois-strangula",
+      "title": "Spec(Z) Adelic Sewing, q-Difference Galois Strangulation, Finite-Ring CA & Emergent q-Spacetime",
+      "status": "in-progress",
+      "type": "milestone",
+      "priority": "high",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T19:02:38Z",
+      "updatedAt": "2026-12-08T19:02:38Z",
+      "preview": "Parent milestone tracking the eight owner-approved work packages (2026-12-08):\n1. `qou-hs4q`: Hardouin-Singer (2008) & Hendriks-Singer (1999) algebraic q-difference rational/coboundary hypertranscendence & `qou-tnz0` strangulation;\n2. `qou-fr1t`: Finite-ring `R` `[CommRing R] [Fintype R]` `GL_d(R)` permutation cellular-automaton specialization & `q=1` 't Hooft collapse;\n3. `qou-sz2a`: Explicit `Sp",
+      "file": "beans/defs/qou-spz0--spec-z--adelic-sewing--q-difference-galois-strangula.md",
+      "page": "qou-spz0--spec-z--adelic-sewing--q-difference-galois-strangula/"
+    },
+    {
       "id": "qou-sq0y",
       "title": "Categorical Dirac operator is determined by the connection, q and the Reeb derivation",
       "status": "todo",
@@ -84697,6 +84817,21 @@
       "preview": "## The defect\n\n`folio/quantum-observable-universe/lean/QOU/Eightfold/Sym2Gate.lean` carries\nthree declarations whose conclusions are arithmetic tautologies:\n\n    theorem sym2_dim_3 : 3 * (3 + 1) / 2 = 6 := by norm_num\n    theorem corpus_T1_fails_sym2_gate : (1 : ℕ) + 5 = 6 ∧ (1 : ℕ) > 0 := by …\n    theorem octonion_3_passes_sym2_gate : (6 : ℕ) = 6 ∧ (0 : ℕ) = 0 := by …\n\n`octonion_3_passes_sym2_gat",
       "file": "beans/defs/qou-sym2--sym2gate-lean-is-vacuous-demote-or-encode.md",
       "page": "qou-sym2/"
+    },
+    {
+      "id": "qou-sz2a--explicit-spec-z-1-s----spec-z-q-q--1-----p-q-1--habi",
+      "title": "Explicit Spec(Z[1/S]), Spec(Z[q,q^-1]), (p,q-1) Habiro-prime intersection and Q^* adelic product bridge",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T19:02:38Z",
+      "updatedAt": "2026-12-08T19:02:38Z",
+      "preview": "Unify `AdelicSubstrate.lean`, `MotivicSubstrate.lean`, and `AdelicMassPlaces.lean` via `Localization.Away` for `S = empty`, `{3}` (`4_1`), and `{2,3,5}` (Bring's surface over `Z[1/30]`); prove `(p, q-1) = (Phi_{p^r}(q), p)` transverse Habiro-prime intersection and unconditional `ProductFormula` over `Q^*`.",
+      "file": "beans/defs/qou-sz2a--explicit-spec-z-1-s----spec-z-q-q--1-----p-q-1--habi.md",
+      "page": "qou-sz2a--explicit-spec-z-1-s----spec-z-q-q--1-----p-q-1--habi/"
     },
     {
       "id": "qou-sz98",
@@ -109330,6 +109465,22 @@
         "page": "qou-o9iw/"
       },
       {
+        "id": "qou-spz0--spec-z--adelic-sewing--q-difference-galois-strangula",
+        "title": "Spec(Z) Adelic Sewing, q-Difference Galois Strangulation, Finite-Ring CA & Emergent q-Spacetime",
+        "file": "beans/defs/qou-spz0--spec-z--adelic-sewing--q-difference-galois-strangula.md",
+        "status": "in-progress",
+        "epics": 0,
+        "total": 0,
+        "closed": 0,
+        "open": 0,
+        "inProgress": 0,
+        "todo": 0,
+        "draft": 0,
+        "unclassified": 0,
+        "share": null,
+        "page": "qou-spz0--spec-z--adelic-sewing--q-difference-galois-strangula/"
+      },
+      {
         "id": "qou-5vkl",
         "title": "Stability",
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
@@ -109362,8 +109513,8 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 412,
-    "openTotal": 2225,
+    "orphanOpen": 420,
+    "openTotal": 2234,
     "coveredOpen": 1801,
     "duplicateIds": 0
   }

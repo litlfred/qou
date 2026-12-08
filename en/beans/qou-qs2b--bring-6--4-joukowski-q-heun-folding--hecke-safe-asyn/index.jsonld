@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qs2b--bring-6--4-joukowski-q-heun-folding--hecke-safe-asyn",
+  "dcterms:title": "Bring 6->4 Joukowski q-Heun folding, Hecke-safe asynchronous kite frontier and Lawvere causal quasimetric",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-08T19:02:38Z",
+  "dcterms:modified": "2026-12-08T19:02:38Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-spz0/",
+    "dcterms:identifier": "qou-spz0"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qs2b--bring-6--4-joukowski-q-heun-folding--hecke-safe-asyn.md"
+  },
+  "dcterms:description": "Scrubbed `qspacetime` Block B: formalize `QOU/BringsSurface/BringJoukowskiQHeun.lean` (`P_6(z)^2 = z^6 (W-2)(W+2)(W-W_1)^2(W-W_2)^2` + rank-2 cyclic elimination to Takemura `q`-Heun) and `QOU/Core/AsynchronousEventQuasimetric.lean` (parameterized over any strand-supported `R_N`-algebra `A` with far-commutativity so 3-row Hecke `H_n` baryons survive alongside `TL_n`; genuine weighted-DAG `WithTop Q` path-infimum triangle inequality, chiral asymmetry, and Cauchy-distributor gap); record open `Delta beta_1(H_v)` accessory-holonomy map."
+}

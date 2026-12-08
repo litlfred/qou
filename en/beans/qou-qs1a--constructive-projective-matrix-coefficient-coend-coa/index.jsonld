@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qs1a--constructive-projective-matrix-coefficient-coend-coa",
+  "dcterms:title": "Constructive projective matrix-coefficient coend coalgebra and flat kite-span observer colimit",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-08T19:02:38Z",
+  "dcterms:modified": "2026-12-08T19:02:38Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-spz0/",
+    "dcterms:identifier": "qou-spz0"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qs1a--constructive-projective-matrix-coefficient-coend-coa.md"
+  },
+  "dcterms:description": "Scrubbed `qspacetime` Block A: formalize `QOU/Core/ObserverCoendColimit.lean` (`0 sorry`, `0 Classical`, explicit `DualPair R_N M_X` + `Submodule.Quotient` coend coalgebra `(C_a, Delta_a, eps_a)`, flat kite-span coalgebra isomorphism `Phi_eta`, `Phi_aa = id`, basepoint-independent colimit cone, base-change `R_{N+1} -> R_N`, `N=1` dual-number Lawvere *Categorical Dynamics* remark, and Theophrastus *taxis kai thesis* relational-place remark); record open curved crossed-module gerbe gluing (`H_v != 1`)."
+}
