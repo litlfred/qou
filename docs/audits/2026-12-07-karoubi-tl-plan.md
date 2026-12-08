@@ -155,3 +155,16 @@ Every declaration depends only on `[propext, Classical.choice, Quot.sound]`.
   (Hom(p_n, p_m) = 0 for n ≠ m), `endJWRectEquiv` (End p_n ≃+* K), `jwR_not_iso`,
   `karFullyFaithful`. Not yet: every Karoubi object is a sum of p_k with ballot multiplicities
   (needs the strand-adding functor on morphisms, part of M4b).
+
+### Update (third push)
+
+- **M4b-lite: done.** `HeckeTemperleyLieb/TLRectAddStrand.lean`: `addD_comp` (adding a free
+  strand keeps loops), `addStrand : TLCat K δ ⥤ TLCat K δ` (additive, K-linear),
+  `addStrand_toEnd`, `addStrandK` on the Karoubi envelope. The full juxtaposition tensor and a
+  `MonoidalCategory` instance are still open.
+- **M6: done for (n, 𝟙).** `HeckeTemperleyLieb/KaroubiTLDecomp.lean`, with every [k] a unit:
+  `isoBiproduct : T δ N ≅ ⨁ S(s j)`, `decompT_mult` (multiplicity = paths), `tlMult_ballot`
+  (= ballot numbers), `hom_S_eq_zero`, `retractT` (every (n, e) is a retract of T δ n). The
+  simple objects include the empty object S 0. Over a general CommRing an arbitrary (n, e) need not
+  be a biproduct of simples (an idempotent scalar c ∉ {0,1} gives c·p_s); over a field or local
+  ring it is. Krull–Schmidt uniqueness is not stated.

@@ -28,10 +28,8 @@ Ring-first: `K` a commutative ring, no field, no division.
 
 ## Not proved here
 
-That every object of `Karoubi (TLCat)` is a finite biproduct of `pₖ`'s, and the ballot-number
-multiplicities of `(n, 𝟙)`. The induction runs through M5 (`fusionIsoRect`) but needs the
-strand-adding functor on morphisms of `TLCat` (part of M4b) to carry an isomorphism `q ≅ pₖ`
-on `n + 1` strands to `ι(q) ≅ ι(pₖ)` on `n + 2` strands; that functor is not built.
+The decomposition of `(n, 𝟙)` into `pₖ`'s with ballot-number multiplicities is proved in
+`KaroubiTLDecomp.lean`, using the strand-adding functor of `TLRectAddStrand.lean`.
 
 No `sorry`, no axiom.
 -/
