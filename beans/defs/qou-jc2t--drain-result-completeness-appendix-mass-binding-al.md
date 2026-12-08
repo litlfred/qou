@@ -1,14 +1,14 @@
 ---
 # qou-jc2t
 title: 'Drain result-completeness: appendix-mass-binding-algorithms'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - proof-drain
 created_at: 2026-12-07T23:29:33Z
-updated_at: 2026-12-07T23:56:30Z
+updated_at: 2026-12-08T01:15:03Z
 ---
 
 Claimed by thread 'Drain molecular and binding-algorithm proofs' (https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgNFvd5NCQDxfviCe7EXUEbz), 2026-12-07.

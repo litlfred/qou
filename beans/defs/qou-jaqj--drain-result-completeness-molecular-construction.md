@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - proof-drain
 created_at: 2026-12-07T23:29:32Z
-updated_at: 2026-12-07T23:56:30Z
+updated_at: 2026-12-08T01:15:04Z
 ---
 
 Claimed by thread 'Drain molecular and binding-algorithm proofs' (https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgNFvd5NCQDxfviCe7EXUEbz), 2026-12-07.
@@ -16,3 +16,5 @@ Baseline keys (main a30b40654): structural conjecture-untracked: benzene-threadi
 
 
 2026-12-07: verdicts recorded in PR #13202 (head 02e3c9048dad). Remaining after it lands: warn blocks need statement fixes (owner card); shell-filling-rule re-review after #13151.
+
+2026-12-08: #13202 and #13225 merged. Only shell-filling-rule remains; it waits on PR #13151 (open) and needs a re-review after it lands.
