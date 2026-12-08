@@ -4,7 +4,7 @@ import QOU.Core.SobolevHkRegularity
 # QOU.FluidDynamics.quantum_peter_weyl
 
 **Canonical declaration** for content block
-[`thm:quantum-peter-weyl`](../../../quantum-observable-universe/fluid-dynamics/quantum-peter-weyl.md): *QOU.FluidDynamics.quantum_peter_weyl*.
+[`conj:quantum-peter-weyl`](../../../quantum-observable-universe/fluid-dynamics/quantum-peter-weyl.md): *QOU.FluidDynamics.quantum_peter_weyl*.
 
 This module states the manuscript claim over a context class so the `lean.ref` URI resolves to a real, compiling declaration in the `qou` Lake package (§3b-conditional). See the declaration docstring below for what the term discharges versus what is carried as a context-class axiom.
 -/
@@ -28,7 +28,7 @@ class QuantumPeterWeylContext extends QOU.Shared.SobolevHkRegularityContext wher
 
 /-- **Content statement** (from manuscript):
 
-The [spectral-Sobolev theory](#prop:q-spectral-sobolev) identifies
+The [spectral-Sobolev theory](#conj:q-spectral-sobolev) identifies
 a single gap: completeness of the $\Delta_q$-eigenbasis.  This
 theorem closes it by proving the quantum Peter--Weyl theorem for
 $\mathrm{SU}_q(2)$ using the categorical infrastructure already

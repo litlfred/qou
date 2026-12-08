@@ -28,7 +28,7 @@
     "fusion-graph",
     "discrete"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.DiscreteQuantumPressure.two_mul_sum_sq_qp",
+  "leanRef": "qou:QOU.FluidDynamics.DiscreteQuantumPressure.discrete_quantum_pressure",
   "text": "discrete-quantum-pressure.md",
   "provenance": "authored"
 }

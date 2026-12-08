@@ -34,21 +34,22 @@ export default theorem({
   ],
   proofs: ["prf:motivic-perpetual-obstruction"],
   cites: ["yekutieli2010"],
+  // Take main's repoint, not this branch's. Earlier in this PR I set
+  // `leanok` on `motivic_perpetual_obstruction` after `#print axioms` came
+  // back clean — which was true and beside the point. main subsequently
+  // showed that theorem carries a `[MotivicGaloisCharacter …]` binder it
+  // NEVER USES: its `trace` is a free function and its conclusion is about
+  // `trace`, so what it proves holds of any eventually-large integer
+  // function and mentions no motivic structure at all. Sorry-free was never
+  // the question. `_frobenius` supplies the missing link — the trace is the
+  // image of the Frobenius family under a realization, and the conclusion is
+  // about `hχ.frobenius_at p` itself.
   lean: {
-    // Take main's repoint, not this branch's. Earlier in this PR I set
-    // `leanok` on `motivic_perpetual_obstruction` after `#print axioms` came
-    // back clean — which was true and beside the point. main subsequently
-    // showed that theorem carries a `[MotivicGaloisCharacter …]` binder it
-    // NEVER USES: its `trace` is a free function and its conclusion is about
-    // `trace`, so what it proves holds of any eventually-large integer
-    // function and mentions no motivic structure at all. Sorry-free was never
-    // the question. `_frobenius` supplies the missing link — the trace is the
-    // image of the Frobenius family under a realization, and the conclusion is
-    // about `hχ.frobenius_at p` itself.
-    ref: "qou:QOU.LiftingDescent.motivic_perpetual_obstruction_frobenius",
+    ref: "qou:QOU.LiftingDescent.motivic_perpetual_obstruction_frobenius_ge",
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "lean.ref moved to `motivic_perpetual_obstruction_frobenius_ge`, which concludes non-unit and $F_p \\neq 1$ for every prime $p \\geq N$, as the statement says; `motivic_perpetual_obstruction_frobenius` concludes it only outside some finite set." },
     {
       kind: "refined-framing",
       date: "2026-12-07",

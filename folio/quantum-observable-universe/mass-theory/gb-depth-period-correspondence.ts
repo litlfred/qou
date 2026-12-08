@@ -10,7 +10,8 @@ export default conjecture({
   },
   uses: [
     "prop:q-dilogarithm-exists",
-    "prop:categorical-laplace-unique",
+    "conj:categorical-laplace-unique",
+    "conj:categorical-laplace-monoidal",
     "def:q-resolvent",
     "lem:surreal-squeeze",
     "rem:figure-8-archimedean-illustration",

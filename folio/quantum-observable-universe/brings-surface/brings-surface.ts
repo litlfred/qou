@@ -224,6 +224,7 @@ export default chapter({
         "archimedean-condition-genus-intro",
         "torus-knot-generators",
         "torus-knot-generators-table-data",
+        "torus-knot-generators-proof",
         "photon",
         "photon-cartan-split",
         "photon-cartan-split-proof",
