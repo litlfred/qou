@@ -3,11 +3,14 @@
 title: 'Drain result-completeness: observations chapter (2026-12-07, second worker)'
 status: in-progress
 type: epic
+priority: normal
 tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:31:56Z
-updated_at: 2026-12-07T23:31:56Z
+updated_at: 2026-12-08T00:10:59Z
 ---
 
 Claimed by thread 'Drain observations proofs' (branch claude/project-thread-84kz92), 2026-12-07. Scope: the observations chapter's open keys in docs/audits/result-completeness-baseline.json. Batch 1: tracking beans for the 44 conjecture-untracked keys. Batch 2: independent narrative/Lean agreement reviews for the agreement keys (brane-tower-q-laplacian-decay left to PR #13059).
+
+2026-12-08: batch 1 is PR #13206 (44 conjectures tracked). Batch 2 is committed locally on claude/project-thread-84kz92 (a9ff3dd6b5): 6 agreement passes and the fold-level-ladder-scaling fail (part 5); owner cards are pending on how it ships and on two statement fixes. Open: algebraic-gns-embedding (needs the Hecke Markov-trace positivity and the GNS completion in Lean), brane-tower (in PR #13059).
