@@ -130,6 +130,15 @@ theorem dq_comp_horiz (h : πV ≫ πV = πV) :
   simp only [dq, smul_sub, sub_smul, one_smul]
   abel
 
+/-- **Existence** (`prop:categorical-q-ext-deriv-exists`): for an idempotent
+    `π_V`, `d_q` satisfies both component conditions,
+    (1) `π_H ∘ d_q = q⁻¹ π_H ∘ d` and (2) `π_V ∘ d_q = π_V ∘ d`.
+    Both use `π_V ∘ π_V = π_V`: without it the vertical part of
+    `(1 − q⁻¹) π_V ∘ d` is `(1 − q⁻¹) π_V² ∘ d`, not `(1 − q⁻¹) π_V ∘ d`. -/
+theorem dq_conditions (h : πV ≫ πV = πV) :
+    dq qinv d πV ≫ horiz πV = qinv • (d ≫ horiz πV) ∧ dq qinv d πV ≫ πV = d ≫ πV :=
+  ⟨dq_comp_horiz h, dq_comp_vert h⟩
+
 /-- Any `D` with the two component conditions equals `d_q`. Uniqueness needs
     no idempotence: it uses only `π_H + π_V = 𝟙`. -/
 theorem eq_dq_of {D : X ⟶ Y}
