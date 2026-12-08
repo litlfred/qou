@@ -3358,3 +3358,5 @@ import QOU.Nuclear.BetaAnalogIsospinSplit
 import QOU.Nuclear.BetaAverageVsArranged
 import QOU.Nuclear.FccGamowTellerSelection
 import QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay
+import QOU.Nuclear.Level3ATwoRowIsobaricParabola
+import QOU.Transcendental.Nuclear.FccPauliKineticSymReal

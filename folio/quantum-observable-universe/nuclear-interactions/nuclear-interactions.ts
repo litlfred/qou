@@ -342,6 +342,9 @@ export default chapter({
         "tetrahedron-mirror-invariance",
         "tetrahedron-mirror-invariance-proof",
         "tetrahedron-mirror-invariance-remark",
+        "level-3a-two-row-isobaric-parabola",
+        "level-3a-two-row-isobaric-parabola-proof",
+        "level-3a-two-row-isobaric-parabola-benchmark",
       ],
     }),
 

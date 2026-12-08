@@ -111,6 +111,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/composite_beta_error_split/composite-beta-error-split-B_3d_cas_MeV.witness.json", "§3.4b (SU(4) Casimir column beta row, comparison only)"),
     ("computations/probes/beta_difference_scaling/beta-difference-slope-cas.witness.json", "§3.4b (SU(4) Casimir column isospin slope, comparison only)"),
     ("computations/probes/annular-blob-coulomb-and-sylvester-qvalue-probe.witness.json", "§3.4b, §3.5b, §4"),
+    ("computations/probes/level-3a-isobaric-symmetry-parabola.witness.json", "§3.4b, §4 (two-row T(T+1) parabola & FCC Pauli kinetic symmetry, comparison)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -1053,6 +1054,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     cbeta_cas = loaded["computations/probes/composite_beta_error_split/composite-beta-error-split-B_3d_cas_MeV.witness.json"]["data"]
     slope_cas = loaded["computations/probes/beta_difference_scaling/beta-difference-slope-cas.witness.json"]["data"]
     abs_w = loaded["computations/probes/annular-blob-coulomb-and-sylvester-qvalue-probe.witness.json"]["data"]
+    l3a = loaded["computations/probes/level-3a-isobaric-symmetry-parabola.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -2346,6 +2348,29 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_ppq(_m(ab_qb_fh['median_abs_rel_err']))}` | "
         f"{_st('rank_two_fermi_hop_qbeta')}: Weyl $a_{{\\mathrm{{sym}}}}^{{\\mathrm{{kin}}}} = {_fmt_fixed(_m(abs_w['fcc_discrete_poisson_coulomb']['a_sym_kin_weyl_MeV']), 2)}\\;\\mathrm{{MeV}}$ + $3 w_{{\\mathrm{{tet}}}}(2E/12A)$ + Kramers $\\pm 2\\Delta_{{\\mathrm{{pair}}}}$ + screened $V_C(\\mathbf{{x}})$ (unscreened raw $V_C$: **`{_fmt_fixed(_m(ab_qb_fhu['median_abs_rel_err']) * HUNDRED, 1)}%`** med, `{int(ab_qb_fhu['exothermic'])}/{ab_qb_n}` exo; cuts `{_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}%` / `{_fmt_fixed(_m(ccs['median_abs_rel_err']) * HUNDRED, 1)}%` $\\to$ **`{_fmt_fixed(_m(ab_qb_fh['median_abs_rel_err']) * HUNDRED, 1)}%`**, `{_fmt_fixed(_m(ab_qb_fh['median_abs_rel_err']) * HUNDRED, 2)}%` exact) |"
     )
+    l3a_n = int(l3a["counts"]["n_composite_beta_transitions"])
+    l3a_3d_kin = l3a["arms"]["strong3d_coulA_fcc_pauli_kin_nz2"]
+    l3a_3d_cas = l3a["arms"]["strong3d_coulA_fcc_pauli_kin_cas"]
+    l3a_no_kin = l3a["arms"]["strong3d_coulA_no_kin"]
+    l3a_1d_sym = l3a["arms"]["ruled1d_em_level3A_e0_plus_fcc_pauli_kin"]
+    l3a_akin = _m(l3a["scales"]["a_sym_kin_MeV"])
+    l3a_atot208 = _m(l3a["scales"]["a_sym_pot_plus_kin_208Pb_MeV"])
+    l3a_3d_med = _m(l3a_3d_kin["qbeta_1009_median_rel_err_pct"]) / HUNDRED
+    l3a_3d_mean = _m(l3a_3d_kin["qbeta_1009_mean_rel_err_pct"]) / HUNDRED
+    l3a_1d_med = _m(l3a_1d_sym["qbeta_1009_median_rel_err_pct"]) / HUNDRED
+    l3a_1d_mean = _m(l3a_1d_sym["qbeta_1009_mean_rel_err_pct"]) / HUNDRED
+    beta_band_rows.append(
+        f"| 3D Strong + Pion-Compton $\\bar\\lambda_\\pi$ Coulomb + $\\Lambda_{{\\mathrm{{FCC}}}}$ Pauli Kinetic ($A \\ge 2$, comparison) | `{l3a_n}` | "
+        f"`{int(l3a_3d_kin['qbeta_1009_exothermic_count'])}/{l3a_n}` | `{_fmt_fixed(l3a_3d_mean * HUNDRED, 1)}%` | "
+        f"`{_fmt_fixed(l3a_3d_med * HUNDRED, 1)}%` | `{_fmt_ppq(l3a_3d_med)}` | "
+        f"{_st('tetrahedral_3d_simplicial')}: conditional $a_{{\\mathrm{{grid}}}} = \\bar\\lambda_\\pi$ reading fixes zero-fit $a_{{\\mathrm{{sym}}}}^{{\\mathrm{{kin}}}} = {_fmt_fixed(l3a_akin, 2)}\\;\\mathrm{{MeV}}$ (`FccPauliKineticSym`), restores $a_{{\\mathrm{{sym}}}} = {_fmt_fixed(l3a_atot208, 2)}\\;\\mathrm{{MeV}}$ at ${{}}^{{208}}\\mathrm{{Pb}}$, lifts heavy exothermic signs ($A \\ge 100$) from `{int(l3a_no_kin['qbeta_heavy_a100_exothermic_count'])}/{int(l3a_no_kin['qbeta_heavy_a100_total'])}` to `{int(l3a_3d_kin['qbeta_heavy_a100_exothermic_count'])}/{int(l3a_3d_kin['qbeta_heavy_a100_total'])}` (`{int(l3a_3d_cas['qbeta_1009_exothermic_count'])}/{l3a_n}` on two-row $T(T+1)$), and lowers $\\bar\\lambda_\\pi$-Coulomb median error to `{_fmt_fixed(l3a_3d_med * HUNDRED, 1)}%` |"
+    )
+    beta_band_rows.append(
+        f"| 1D Ruled $\\bar\\lambda_\\pi$ Coulomb + Level-$3A$ Two-Row Casimir + $\\Lambda_{{\\mathrm{{FCC}}}}$ Pauli Kinetic ($A \\ge 2$, comparison) | `{l3a_n}` | "
+        f"`{int(l3a_1d_sym['qbeta_1009_exothermic_count'])}/{l3a_n}` | `{_fmt_fixed(l3a_1d_mean * HUNDRED, 1)}%` | "
+        f"`{_fmt_fixed(l3a_1d_med * HUNDRED, 1)}%` | `{_fmt_ppq(l3a_1d_med)}` | "
+        f"{_st('tetrahedral_3d_simplicial')}: adding $\\tfrac{{1}}{{6}}E_0 \\cdot 4\\Delta[T(T+1)]/A + a_{{\\mathrm{{sym}}}}^{{\\mathrm{{kin}}}}(N-Z)^2/A$ to 1D ruled $\\bar\\lambda_\\pi$ Coulomb lifts exothermic signs from `0/{l3a_n}` to `{int(l3a_1d_sym['qbeta_1009_exothermic_count'])}/{l3a_n}`, narrows heavy valley drift to `{_fmt_fixed(_m(l3a_1d_sym['valley_mean_abs_dZ']), 2)}` charge units, and lowers median error to `{_fmt_fixed(l3a_1d_med * HUNDRED, 1)}%` |"
+    )
 
     # ── Category 5: Alpha-decay Gamow WKB & 1,051 derived Q_alpha ────────────
     alpha_gamow_rows: list[str] = []
@@ -3063,6 +3088,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "QBETA_GAP_FLOW": _fmt_fixed(qbeta_gap / qbeta_classical, 4),
         "BETA_PROD_MED_PCT": _fmt_fixed(_m(cbeta_prod["scored"]["median_abs_rel_err"]) * HUNDRED, 1),
         "BETA_PROD_EXO": f"{int(cbeta_prod['scored']['exothermic']):,}",
+        "L3A_AKIN_MEV": _fmt_fixed(l3a_akin, 2),
+        "L3A_ATOT208_MEV": _fmt_fixed(l3a_atot208, 2),
+        "L3A_NO_KIN_HEAVY_FAIL": str(int(l3a_no_kin["qbeta_heavy_a100_total"]) - int(l3a_no_kin["qbeta_heavy_a100_exothermic_count"])),
+        "L3A_HEAVY_TOT": str(int(l3a_no_kin["qbeta_heavy_a100_total"])),
+        "L3A_3D_EXO": f"{int(l3a_3d_kin['qbeta_1009_exothermic_count']):,}",
+        "L3A_N": f"{l3a_n:,}",
+        "L3A_3D_HEAVY_EXO": str(int(l3a_3d_kin["qbeta_heavy_a100_exothermic_count"])),
+        "L3A_CAS_EXO": f"{int(l3a_3d_cas['qbeta_1009_exothermic_count']):,}",
+        "L3A_3D_MED_PCT": _fmt_fixed(l3a_3d_med * HUNDRED, 1),
+        "L3A_1D_MED_PCT": _fmt_fixed(l3a_1d_med * HUNDRED, 1),
         "BETA_PROD_N": f"{int(cbeta_prod['n_transitions']):,}",
         "BETA_PROD_QN_ONLY_PCT": _fmt_fixed(_m(cbeta_prod["M3_median_rel_neutron_only"]) * HUNDRED, 1),
         "BETA_PROD_SHAPES_PCT": _fmt_fixed(_m(cbeta_prod["M6_median_rel_after_shapes_with_Qn_exp"]) * HUNDRED, 0),
