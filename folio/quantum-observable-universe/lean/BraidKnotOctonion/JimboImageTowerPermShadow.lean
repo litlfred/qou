@@ -126,7 +126,7 @@ theorem jR_eq_zero_of_ρ (n : ℕ) (x : Hecke R (qU : R) ((qU⁻¹ : Rˣ) : R) n
 
 /-- The Jimbo image tower at `q = 1` over `ℚ`: the permutation action of `S_{n+1}` on
 `(ℚ²)^{⊗(n+1)}`, level by level. -/
-noncomputable abbrev A1 : Type := A (1 : ℚ) one_ne_zero
+abbrev A1 : Type := A (1 : ℚ) one_ne_zero
 
 noncomputable instance algRA1 : Algebra R A1 := Algebra.compHom A1 εQ
 
