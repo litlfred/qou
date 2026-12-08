@@ -22,7 +22,7 @@ negative Hopf link, with linking braid word $\beta = \sigma_1^{-2} \in B_2$, one
 strand for each constituent; the closure of $\beta$ has two components, one for
 each trefoil. The constituents are prime, as [hadron](#def:hadron) requires: the
 trefoil has genus one, and genus is additive under connected sum, so it is not a
-sum of two nontrivial knots (a classical fact that is used here, not formalised).
+sum of two nontrivial knots \cite{rolfsen}; this cited fact is not formalised.
 Both crossings of $\beta$ are negative, so
 
 $$
