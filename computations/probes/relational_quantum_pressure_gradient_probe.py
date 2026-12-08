@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """85-dps zero-fit probe for the relational quantum-pressure gradient and Burau q-spiroid dichotomy.
 
-Evaluates at 85 decimal digits (`mp.dps = 85`, `output_dps = 50`, canonical proton anchor
+Evaluates at 85 decimal digits (`set_compute_dps(85)`, `output_dps = 50`, canonical proton anchor
 `q0Anchor = "proton"`, zero empirical fitting, zero float64 literals) every algebraic identity and
 ordered-ring discriminant regime formalized in
 `QOU/FluidDynamics/RelationalQuantumPressureGradient.lean` (`prop:relational-quantum-pressure-gradient`,
@@ -64,8 +64,9 @@ for _p in (
 ):
     sys.path.insert(0, str(_ROOT / _p))
 
-from mpmath import acos, acosh, log, mp, mpf, nstr, pi, sqrt  # noqa: E402
+from mpmath import acos, acosh, log, mpf, nstr, pi, sqrt  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 COMPUTE_DPS = 85
@@ -127,7 +128,7 @@ def qp_vec(kappa: list[list[mpf]], amp: list[mpf]) -> list[mpf]:
 
 def main() -> int:
     t0 = time.monotonic()
-    mp.dps = COMPUTE_DPS
+    set_compute_dps(COMPUTE_DPS)
 
     zero = mpf(0)
     one = mpf(1)
