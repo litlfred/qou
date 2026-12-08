@@ -23,7 +23,7 @@
     "verma-module",
     "conditional"
   ],
-  "leanRef": "qou:QOU.MTower.SlotBarCovariance.slot_coeff_bar_invariant_any_statistic",
+  "leanRef": "qou:QOU.MassTheory.Backing.MtowerVermaOrigin.mtower_verma_origin",
   "text": "mtower-verma-origin.md",
   "provenance": "authored"
 }

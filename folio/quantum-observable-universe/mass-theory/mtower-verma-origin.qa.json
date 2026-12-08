@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f868d1bd2d57",
+          "ts": "1208ecf94550",
+          "lean": "90ea4645d189",
+          "lean_statement": "c45c7649b6bf"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-b2-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:19:08.634Z",
+        "reviewed_sha": "9cfcc8c27571d2e89e9d48f516584d081ec1d6b5",
+        "evidence": "The italic statement claims each coefficient s^(n+1) c_n / n of the slot functional h sum_m l(x K_m) is invariant under q -> q^-1. The lean.ref slot_coeff_bar_invariant_any_statistic takes as hypothesis that c solves c(q^n - q^-n) = q - q^-1 (the closed form c_n = 1/[n]_q, the substantive step) and only concludes that this solution equals the solution of the negated barred equation, a one-line cancellation that never mentions the level sum, K_m or the slot. The link from c_n = h sum_m q^(-n(2m+1)) to that equation is split over levels_partial_sum (finite sums) and slot_coeff_eq (conditional on the limit equation), and the M -> infinity limit is never taken, so the Lean does not prove the statement the narrative argues. The narrative itself is explanatory and correct."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:19:08.634Z"
+}
