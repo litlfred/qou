@@ -2,8 +2,9 @@
 
 **Date:** 2026-12-08 · **Base:** main `0c251307f` · bean `qou-xp08` (structural gap 9)
 **Lean:** [`QOU/MassTheory/BridgeAP1FromAether.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAP1FromAether.lean),
-[`QOU/MassTheory/BridgeAHeckeTypeFromFusion.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAHeckeTypeFromFusion.lean)
-(both sorry-free, no new axiom; axioms among `propext, Classical.choice, Quot.sound`)
+[`QOU/MassTheory/BridgeAHeckeTypeFromFusion.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAHeckeTypeFromFusion.lean),
+[`QOU/MassTheory/BridgeAHeckeNStrand.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BridgeAHeckeNStrand.lean)
+(all sorry-free, no new axiom; axioms among `propext, Classical.choice, Quot.sound`)
 **Earlier:** [`2026-12-07-bridge-a-one-postulate.md`](2026-12-07-bridge-a-one-postulate.md) (PR #13161),
 [`2026-11-15-bridge-a2-lagrangian-kz.md`](2026-11-15-bridge-a2-lagrangian-kz.md) §P1,
 aether colimit (PR #13145), aether network shunt (PR #13152),
@@ -32,8 +33,8 @@ Hecke quadratic, and each crossing is an algebra image of the one two-body braid
 self-dual `V` the braiding lies in the span of `1` and the cup-cap, and the braid relation forces
 the loop value to be `δ = q + t` and the braiding to be a scalar times `q − e`: the aether tower's
 generator. **What is left** is the fusion rule itself, with semisimplicity, which is the
-hypothesis of `thm:su2-emergence` and `thm:braiding-eigenvalue-extraction` (rank two from N46),
-and the extension from three strands to `n` (Joyal–Street, cited).
+hypothesis of `thm:su2-emergence` and `thm:braiding-eigenvalue-extraction` (rank two from N46).
+§2c extends all of this to every number of strands, so no Joyal–Street citation is needed.
 
 ## 2. Proved
 
@@ -106,12 +107,31 @@ three-strand colour braid action is two-parameter Hecke with cluster factorizati
 the `𝔰𝔩₃` analogue of §2, a tower with a Markov trace whose quotient is the `A₂` web (Kuperberg)
 relations, and the Markov weights the colour rows would use.
 
+## 2c. Proved: every number of strands
+
+All in `QOU.MassTheory.BridgeAHeckeNStrand`, any braided monoidal category (Part 1) and any
+`K`-linear one (Part 2). `tpow X n = X^{⊗(n+1)}`, bracketed to the right; the crossing of strands
+`i, i+1` is `α⁻¹(β ▷ Y)α` for `i = 0` and `X ◁` the crossing one level down otherwise.
+
+| Statement | Lean |
+|---|---|
+| Yang–Baxter on `X⊗(X⊗(X⊗Y))`, from Mathlib's `yang_baxter'` whiskered by `Y` (coherence by the `monoidal` tactic) | `first_braid_whiskered` |
+| the first crossing commutes with `X ◁ X ◁ f` (interchange law) | `first_comm_whiskered` |
+| braid relation and far commutation for the crossings on `X^{⊗(n+2)}`, every `n` | `crossN_braid`, `crossN_far` |
+| **P1, topological half, every `n`:** `BraidGroup (n+1) →* Aut(X^{⊗(n+2)})`, `σᵢ ↦` crossing `i` | `monodromyN`, `monodromyN_σ` |
+| **cluster factorization, every `n`:** each crossing is `ψ(β_{X,X})` for a `K`-algebra map `ψ : End(X⊗X) → End(X^{⊗(n+2)})` | `crossN_eq_algHom` |
+| **Hecke type, every `n`:** with `End(X⊗X) ≃ₐ K × K`, every crossing satisfies `(σ − λ)(σ − μ) = 0` | `crossN_quad` |
+
+Axioms: `propext, Classical.choice, Quot.sound`. So P1, read in the aether's category, is a
+theorem for every `n`: a braid group representation on `V^{⊗n}`, factorizing through the one
+two-body braiding, of two-parameter Hecke type once the fusion rule holds. The postulate class
+of #13161 needs nothing else on this route except a Markov trace (the tower side, §2).
+
 ## 3. Cited, not formalised
 
 | Input | Use | Source |
 |---|---|---|
 | `π₁(Conf_n(ℂ)/S_n) = B_n` | the representation above is the monodromy of a local system on `Conf_n/S_n` (the associated bundle of the universal cover) | Artin 1925; Fox–Neuwirth 1962 |
-| Joyal–Street: the braid category is free braided monoidal on one object | Part 1 of §2b from three strands to `n` (as in `BraidedStrandAction`) | Joyal–Street 1993 |
 | the loop rotating a cluster of `k+1` points once about its centre, far from the rest, is `Δ²_k`, and `Δ²` generates the centre of `B_{k+1}` | the Reeb loop of a cluster has holonomy `ρ(Δ²_k)` | Chow 1948; Kassel–Turaev 2008, ch. 1 |
 
 There is no `Conf_n` or `π₁` in the tree, so both stay cited. Neither is a physical input.
@@ -129,10 +149,12 @@ analytic half of Bridge A (P3), not P1. On the top channel the value is `q^{k(k+
 
 ## 4. What is missing, exactly
 
-*Updated by §2b.* The identification below now follows from the fusion rule
-`V ⊗ V = two simple summands, each once` with semisimplicity (Schur), the hypothesis
-`thm:su2-emergence` already uses. That hypothesis, and Joyal–Street for `n > 3`, are what remains.
-The earlier wording follows.
+*Updated by §2b and §2c.* The identification below now follows, for every `n`, from the fusion
+rule `V ⊗ V = two simple summands, each once` with semisimplicity (Schur), the hypothesis
+`thm:su2-emergence` already uses. What remains: that hypothesis; the Temperley–Lieb relations of
+the cup-caps on `V^{⊗n}` (rigidity, the zigzag identities; standard, not formalised here), which
+`loopValue_of_braid` uses to match the category with the tower of §2; and the `𝔰𝔩₃` tower. The
+earlier wording follows.
 
 **The identification.** `def:categorical-lagrangian` is an endomorphism of one object `A`. It
 assigns no state space to `n` points. P1 needs:
@@ -201,4 +223,6 @@ P1 as given) and no statement identifying the action's `n`-body sector with the 
 * `𝔰𝔩₃` colour tower and Markov weights (§2b reaches only its Hecke type).
 * No Lean example of a category satisfying `End(X⊗X) ≃ K × K` (e.g. `Rep U_q(𝔰𝔩₂)`); the
   hypotheses of `loopValue_of_braid` other than faithfulness are met by `heckeGen` in §2.
-* Topology of `Conf_n`, Joyal–Street for `n > 3` (cited).
+* Topology of `Conf_n` (cited).
+* The TL relations of the cup-caps in `End(V^{⊗n})` from rigidity (zigzag), which would apply
+  `loopValue_of_braid` to the category for every `n`.
