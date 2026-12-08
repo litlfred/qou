@@ -5,6 +5,5 @@ export default proof({
   title: "Proof of the spectral chart correspondence",
   uses: [
     "prop:spectral-chart-correspondence",
-    "prop:braiding-eigenvalue-extraction",
   ],
 });

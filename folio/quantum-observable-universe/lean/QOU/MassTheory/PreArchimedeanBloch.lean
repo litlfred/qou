@@ -411,6 +411,25 @@ theorem nahm41_mem_blochGroup {X : F} (hX : IsUnit X) (h : (1 - X) * (1 - Ring.i
     (QuotientAddGroup.mk (gen X) : PreBloch F) ∈ BlochGroup F :=
   gen_mem_blochGroup_of_phi6 ((nahm41_iff_phi6 hX).1 h)
 
+/-- **Bundled statement of `prop:pre-archimedean-figure-eight-bloch-class`.** (1) the
+`q`-difference recursion of the figure-eight Habiro summand; (2) for a unit `X`, the Nahm equation
+`(1 − X)(1 − X⁻¹) = 1` is equivalent to `X² − X + 1 = 0`; (3) every unit solution gives a class
+`[X]` in the Bloch group, and already `δ[X] = X ∧ (1 − X) = 0` in `Λ²_ℤ F^×` on the free group;
+(4) `2[ζ₆]` lies in the Bloch group of `ℚ(ζ₆)`. -/
+theorem figure_eight_bloch_class_statement [DecidableEq (CyclotomicField 6 ℚ)] :
+    (∀ (q : F) (m : ℕ), habiro41 q (m + 1) =
+      habiro41 q m * ((1 - q * q ^ m) * (1 - Ring.inverse q * Ring.inverse (q ^ m)))) ∧
+    (∀ X : F, IsUnit X → ((1 - X) * (1 - Ring.inverse X) = 1 ↔ X ^ 2 - X + 1 = 0)) ∧
+    (∀ X : F, IsUnit X → (1 - X) * (1 - Ring.inverse X) = 1 →
+      (QuotientAddGroup.mk (gen X) : PreBloch F) ∈ BlochGroup F ∧
+        delta (wedge F) (gen X) = 0) ∧
+    fig8Class (IsCyclotomicExtension.zeta 6 ℚ (CyclotomicField 6 ℚ))
+      ∈ BlochGroup (CyclotomicField 6 ℚ) := by
+  refine ⟨habiro41_succ, fun X hX => nahm41_iff_phi6 hX, fun X hX h => ?_,
+    fig8Class_cyclotomic⟩
+  refine ⟨nahm41_mem_blochGroup hX h, ?_⟩
+  rw [delta_gen_of_phi6 (wedge F) ((nahm41_iff_phi6 hX).1 h), wedge_self, neg_zero]
+
 /-! ## The appendix orientation is not a relation of `P(F)` -/
 
 /-- The combination the appendix block `bloch-group-quotient-construction.lean`

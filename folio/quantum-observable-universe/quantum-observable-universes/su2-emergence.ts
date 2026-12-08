@@ -20,9 +20,14 @@ export default theorem({
   // the two element-wise constraints. Sorry-free, `#print axioms` clean
   // (propext / Classical.choice / Quot.sound only), verified `lean`-direct
   // against its real import cone.
-  lean: { ref: "qou:QOU.su2_emergence_rank_forced", validation: "not_checked" },
+  // REPOINTED 2026-12-08: the statement is headed "derived through
+  // conj:fibre-rank-naturality", so the ref is the rank-naturality route
+  // `QOU.su2_emergence_of_rankNaturality` (same file); the classical-count
+  // variant `QOU.su2_emergence_rank_forced` is kept as its companion.
+  lean: { ref: "qou:QOU.su2_emergence_of_rankNaturality", validation: "not_checked" },
   title: "Emergence of the gauge group",
   authorNotes: [
+    { kind: "note", date: "2026-12-08", body: "lean.ref now names `QOU.su2_emergence_of_rankNaturality` (class hypothesis `RankNaturality N s 1`, the route the statement and proof take); `QOU.su2_emergence_rank_forced` is the companion stated with the classical count. The split real form SL(2,ℝ) moved from the statement to a marked remark, since it is not formalised." },
     { kind: "status", date: "2026-12-07", body: "**Derived given named choice N46** (`conj:fibre-polynomial-growth`, owner card 2026-12-07). Polynomial growth of the fibre ranks gives `n = 2`; at `n = 2`, with the rank-one antisymmetric channel of the volume axiom, the rank-naturality condition holds (Lean `QOU.BraidsAndKnots.FibreRankGrowth.rankNaturality_of_polyBounded`), so the argument here, stated under rank-naturality, applies. Supersedes the 2026-12-06 Conditional note." },
     { kind: "status", date: "2026-12-06", body: "**Conditional on `conj:fibre-rank-naturality`.** The rank conjunct `N = 2` uses the classical count of the antisymmetric channel. The Lean theorem `su2_emergence_of_rankNaturality` (Core/SU2EmergenceRankForced.lean) carries it as the class hypothesis `RankNaturality N s 1`; the subgroup conjunct is unchanged. Nothing here is Derived; no instance of the rank-naturality class is asserted for the framework. See litlfred/qou#12554." },
     {

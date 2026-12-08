@@ -12,12 +12,9 @@
   ],
   "label": "prf:qou-exists-axiom-4",
   "kind": "proof",
-  "title": "Proof of axiom 4 (volume constraint) for QOU existence",
+  "title": "Proof of the volume constraint (condition 5) for the determinant form",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-4"
-  ],
-  "cites": [
-    "references/kassel1995"
   ],
   "text": "qou-exists-axiom-4-proof.md",
   "provenance": "authored"

@@ -9,11 +9,11 @@ export default remark({
     "def:q-dilogarithm",
     "conj:phi-q-aj-machinery-identification",
     "conj:dilog-pentagon-is-associator",
-    "prop:q-dilogarithm-unique",
+    "conj:q-dilogarithm-unique",
   ],
   cites: ["faddeev_kashaev1994", "faddeev-kashaev-volkov2000", "baseilhac-benedetti-fibred", "terashima-yamazaki2013"],
   authorNotes: [
-    { kind: "refined-framing", date: "2026-11-17", body: "Aligned with `prop:q-dilogarithm-unique`: the five-term relation fixes the evaluation map (conditionally on five-term rigidity), not the element itself." },
+    { kind: "refined-framing", date: "2026-11-17", body: "Aligned with `conj:q-dilogarithm-unique`: the five-term relation fixes the evaluation map (conditionally on five-term rigidity), not the element itself." },
     { kind: "status", date: "2026-10-11", body: "Relocated from the block prose by the paper-voice commentary audit: the two links (categorical → scalar descent; analytic q ≠ 1 five-term) are not formalised; the Faddeev–Kashaev identification is cited rather than machine-checked, and the analytic relation is a conjecture class." },
   ],
 });
