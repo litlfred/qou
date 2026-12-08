@@ -110,6 +110,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json", "§2, §3.4b (production-binding beta row)"),
     ("computations/probes/composite_beta_error_split/composite-beta-error-split-B_3d_cas_MeV.witness.json", "§3.4b (SU(4) Casimir column beta row, comparison only)"),
     ("computations/probes/beta_difference_scaling/beta-difference-slope-cas.witness.json", "§3.4b (SU(4) Casimir column isospin slope, comparison only)"),
+    ("computations/probes/annular-blob-coulomb-and-sylvester-qvalue-probe.witness.json", "§3.4b, §3.5b, §4"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -1051,6 +1052,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     cbeta_prod = loaded["computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json"]["data"]
     cbeta_cas = loaded["computations/probes/composite_beta_error_split/composite-beta-error-split-B_3d_cas_MeV.witness.json"]["data"]
     slope_cas = loaded["computations/probes/beta_difference_scaling/beta-difference-slope-cas.witness.json"]["data"]
+    abs_w = loaded["computations/probes/annular-blob-coulomb-and-sylvester-qvalue-probe.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -2325,6 +2327,25 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "Witness [`composite-beta-error-split-B_3d_cas_MeV.witness.json`](computations/probes/composite_beta_error_split/composite-beta-error-split-B_3d_cas_MeV.witness.json); "
         "audit `docs/audits/2026-12-06-beta-difference-then-scale.md` |"
     )
+    ab_qb = abs_w["multi_nuclide_qvalue_benchmarks"]["composite_qbeta_1009"]
+    ab_qb_s = ab_qb["sylvester_blob_sublattice_kramer_9s"]
+    ab_qb_fh = ab_qb["rank_two_fermi_hop_poisson_ws_screened"]
+    ab_qb_fhu = ab_qb["rank_two_fermi_hop_poisson_unscreened"]
+    ab_qb_n = int(ab_qb["n_transitions"])
+    beta_band_rows.append(
+        f"| **3D Sylvester–Blob Wigner Sublattice ($A \\ge 2$, $B(1,0)=0$)** | `{ab_qb_n}` | "
+        f"**`{int(ab_qb_s['exothermic'])}/{ab_qb_n}`** | `{_fmt_fixed(_m(ab_qb_s['mean_abs_rel_err']) * HUNDRED, 1)}%` | "
+        f"**`{_fmt_fixed(_m(ab_qb_s['median_abs_rel_err']) * HUNDRED, 1)}%`** | "
+        f"`{_fmt_ppq(_m(ab_qb_s['median_abs_rel_err']))}` | "
+        f"{_st('sylvester_blob_qbeta_qalpha')}: $f_s(q_0) q_0^{{-2}} E_C^{{\\mathrm{{bare}}}}$ + $(\\mathbb{{Z}}/2\\mathbb{{Z}})^2$ sublattice homogenization + singlet surface pairing (`SylvesterBoundaryDecayClass`, $r \\le 12$); `100%` exothermic (`{_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}%` / `{_fmt_fixed(_m(ccs['median_abs_rel_err']) * HUNDRED, 1)}%` $\\to$ `{_fmt_fixed(_m(ab_qb_s['median_abs_rel_err']) * HUNDRED, 1)}%`) |"
+    )
+    beta_band_rows.append(
+        f"| **Rank-2 Fermi-Hop Sylvester + Discrete FCC Poisson $V_C$ ($A \\ge 2$)** | `{ab_qb_n}` | "
+        f"**`{int(ab_qb_fh['exothermic'])}/{ab_qb_n}`** | **`{_fmt_fixed(_m(ab_qb_fh['mean_abs_rel_err']) * HUNDRED, 1)}%`** | "
+        f"**`{_fmt_fixed(_m(ab_qb_fh['median_abs_rel_err']) * HUNDRED, 1)}%`** | "
+        f"`{_fmt_ppq(_m(ab_qb_fh['median_abs_rel_err']))}` | "
+        f"{_st('rank_two_fermi_hop_qbeta')}: Weyl $a_{{\\mathrm{{sym}}}}^{{\\mathrm{{kin}}}} = {_fmt_fixed(_m(abs_w['fcc_discrete_poisson_coulomb']['a_sym_kin_weyl_MeV']), 2)}\\;\\mathrm{{MeV}}$ + $3 w_{{\\mathrm{{tet}}}}(2E/12A)$ + Kramers $\\pm 2\\Delta_{{\\mathrm{{pair}}}}$ + screened $V_C(\\mathbf{{x}})$ (unscreened raw $V_C$: **`{_fmt_fixed(_m(ab_qb_fhu['median_abs_rel_err']) * HUNDRED, 1)}%`** med, `{int(ab_qb_fhu['exothermic'])}/{ab_qb_n}` exo; cuts `{_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}%` / `{_fmt_fixed(_m(ccs['median_abs_rel_err']) * HUNDRED, 1)}%` $\\to$ **`{_fmt_fixed(_m(ab_qb_fh['median_abs_rel_err']) * HUNDRED, 1)}%`**, `{_fmt_fixed(_m(ab_qb_fh['median_abs_rel_err']) * HUNDRED, 2)}%` exact) |"
+    )
 
     # ── Category 5: Alpha-decay Gamow WKB & 1,051 derived Q_alpha ────────────
     alpha_gamow_rows: list[str] = []
@@ -2481,6 +2502,18 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`212Po`: **`{_fmt_fixed((_m(t3d_kink['212Po_Q_alpha_belt_sharp_MeV']) - _m(t3d_kink['212Po_Q_alpha_AME_MeV'])) / _m(t3d_kink['212Po_Q_alpha_AME_MeV']) * HUNDRED, 1, signed=True)}%`** (med $\\delta\\Delta B={_fmt_fixed(_m(aqi_3do['median_delta_dB_MeV']), 2, signed=True)}/{_fmt_fixed(_m(aqi_3dh['median_delta_dB_MeV']), 2, signed=True)}\\;\\mathrm{{MeV}}$) | "
         f"`{_fmt_ppq(abs(_m(t3d_kink['212Po_Q_alpha_belt_sharp_MeV']) - _m(t3d_kink['212Po_Q_alpha_AME_MeV'])) / _m(t3d_kink['212Po_Q_alpha_AME_MeV']))}` | "
         f"{_st('tetrahedral_3d_simplicial')}: $\\delta B_\\alpha={_fmt_fixed(_m(aqi_3dh['delta_B_alpha_MeV']), 2, signed=True)}\\;\\mathrm{{MeV}}$; closed $m_K=2(K+1)$ hoop locks `208Pb` (`{_fmt_fixed(_m(t3d_kink['208Pb_Q_alpha_belt_sharp_MeV']), 2, signed=True)} MeV`) & restores `212Po` `{_fmt_fixed(_m(t3d_kink['kink_212Po_minus_208Pb_AME_MeV']), 2, signed=True)} MeV` kink |"
+    )
+    ab_qa = abs_w["multi_nuclide_qvalue_benchmarks"]["derived_qalpha_1051"]
+    ab_qa_s = ab_qa["sylvester_blob_sublattice_self_consistent"]
+    ab_qa_q4 = ab_qa["correlated_quartet_two_proton_q4_diagnostic"]
+    ab_qa_n = int(ab_qa["n_alpha_emitters"])
+    alpha_derived_rows.append(
+        f"| **3D Sylvester–Blob Wigner Sublattice (self-consistent, $A \\ge 6$)** | `N = {ab_qa_n}` | "
+        f"**`{int(ab_qa_s['exothermic'])}/{ab_qa_n}`** | "
+        f"Med **`+{_fmt_fixed(_m(ab_qa_s['median_Q_pred_MeV']), 2)}`** vs `{_fmt_fixed(_m(ab_qa['median_Q_exp_MeV']), 2)} MeV` | "
+        f"**Med `{_fmt_fixed(_m(ab_qa_s['median_abs_rel_err']) * HUNDRED, 1)}%`** (Mean `{_fmt_fixed(_m(ab_qa_s['mean_abs_rel_err']) * HUNDRED, 1)}%`) | "
+        f"`{_fmt_ppq(_m(ab_qa_s['median_abs_rel_err']))}` | "
+        f"{_st('sylvester_blob_qbeta_qalpha')}: same functional as Table 3.4b ($r=4$ Schur peel); lifts exothermic count `{int(t3d_qa_b['exothermic'])}` $\\to$ **`{int(ab_qa_s['exothermic'])}`** & cuts median `{_fmt_fixed(_m(t3d_qa_b['median_abs_rel_err']) * HUNDRED, 1)}%` $\\to$ **`{_fmt_fixed(_m(ab_qa_s['median_abs_rel_err']) * HUNDRED, 1)}%`** ($q_0^{{-4}}$ quartet arm: **`{_fmt_fixed(_m(ab_qa_q4['median_abs_rel_err']) * HUNDRED, 1)}%`**, Med `+{_fmt_fixed(_m(ab_qa_q4['median_Q_pred_MeV']), 2)} MeV`, `{int(ab_qa_q4['exothermic'])}/{ab_qa_n}` exo) |"
     )
 
     part_c_by_nuc = {h["nuclide"]: h for h in ad["part_c_derived_qalpha_benchmark"]["heavy_emitters"]}
