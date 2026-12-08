@@ -1,0 +1,58 @@
+{
+  "schema": "ega-sga-remarks-baseline/v1",
+  "note": "Draining ratchet baseline for Franco-Russian pure-mathematics chapters (Spine -> Задачи -> Notes et remarques / Compléments). Lower via --shrink as Batches 1–4 land; never raise counts manually.",
+  "chapters": {
+    "appendix-surreals": {
+      "midSpineSinkEx": 1,
+      "midSpineSinkRem": 23
+    },
+    "braids-and-knots": {
+      "midSpineSinkEx": 2,
+      "midSpineSinkRem": 72
+    },
+    "brings-surface": {
+      "midSpineSinkEx": 6,
+      "midSpineSinkRem": 76
+    },
+    "climax-volume-mass": {
+      "midSpineSinkEx": 2,
+      "midSpineSinkRem": 16
+    },
+    "information-theory": {
+      "midSpineSinkEx": 0,
+      "midSpineSinkRem": 27
+    },
+    "knots-particles-confinement": {
+      "midSpineSinkEx": 3,
+      "midSpineSinkRem": 24
+    },
+    "lifting-and-descent": {
+      "midSpineSinkEx": 13,
+      "midSpineSinkRem": 35
+    },
+    "mass-endomorphism": {
+      "midSpineSinkEx": 2,
+      "midSpineSinkRem": 50
+    },
+    "mass-theory": {
+      "midSpineSinkEx": 0,
+      "midSpineSinkRem": 227
+    },
+    "models-of-qous": {
+      "midSpineSinkEx": 8,
+      "midSpineSinkRem": 11
+    },
+    "quantum-networks-and-entanglement": {
+      "midSpineSinkEx": 0,
+      "midSpineSinkRem": 5
+    },
+    "quantum-observable-universes": {
+      "midSpineSinkEx": 24,
+      "midSpineSinkRem": 97
+    },
+    "quantum-universes": {
+      "midSpineSinkEx": 9,
+      "midSpineSinkRem": 15
+    }
+  }
+}
