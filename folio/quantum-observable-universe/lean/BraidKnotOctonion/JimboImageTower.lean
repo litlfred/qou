@@ -85,7 +85,7 @@ theorem step_jr (n : ℕ) (y : Hecke K q q⁻¹ n) :
     rw [jimbo_heckeIncl])
 
 /-- The colimit of the image tower. -/
-noncomputable abbrev A : Type _ := Lim (GT q hq) (step q hq)
+abbrev A : Type _ := Lim (GT q hq) (step q hq)
 
 /-- Level `n` of the Hecke tower, through `ρ_n`, into the colimit. -/
 noncomputable def ψ (n : ℕ) : Hecke K q q⁻¹ n →ₐ[K] A q hq :=

@@ -128,7 +128,7 @@ lemma constantCoeff_ratio (j : ℕ) : constantCoeff (ratio R j) = 1 := by
 
 /-- The Eisenstein series `E₁(q) = 1 - 4 Σ_{n≥1} qⁿ/(1-qⁿ) = 1 - 4 Σ_{n≥1} d(n) qⁿ`,
 where `d(n)` is the number of divisors of `n`. -/
-noncomputable def E1 : PowerSeries R :=
+def E1 : PowerSeries R :=
   PowerSeries.mk fun i => if i = 0 then 1 else -4 * (i.divisors.card : R)
 
 lemma constantCoeff_E1 : constantCoeff (E1 R) = 1 := by
