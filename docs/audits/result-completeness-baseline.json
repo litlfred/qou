@@ -2,7 +2,7 @@
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<block .ts path>; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
   "structural": 124,
-  "agreement": 793
+  "agreement": 791
  },
  "baseline": {
   "agreement|folio/fothleitner2003-quaternionic-flags/quatrisson-structures/rank-divisible-by-four.ts": "unreviewed",
@@ -373,9 +373,7 @@
   "agreement|folio/quantum-observable-universe/nuclear-interactions/tritium-qvalue-symbolic.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/observations/algebraic-gns-embedding.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/observations/crossing-energy-decomposition.ts": "disagree",
   "agreement|folio/quantum-observable-universe/observations/eos-borromean-cfl.ts": "stale",
-  "agreement|folio/quantum-observable-universe/observations/fold-level-ladder-scaling.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.ts": "stale",
   "agreement|folio/quantum-observable-universe/observations/s5-equivariant-torus-knots.ts": "stale",
   "agreement|folio/quantum-observable-universe/predicted-spectra/alpha-em-categorical-trace-ratio.ts": "stale",
