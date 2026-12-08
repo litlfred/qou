@@ -74,4 +74,4 @@ $$
   \;=\; \frac{\sinh(n\lambda)}{\sinh(\lambda)}.
 $$
 
-This Archimedean evaluation of the Hecke datum seeds the Kashaev volume realization ([Kashaev as Archimedean realisation](#rem:kashaev-as-archimedean-realization)). The limit $N \to \infty$ of the colored Jones polynomial integrates these lengths into the knot volume. The symmetric $\cosh$ and antisymmetric $\sinh$ channels denote the real and rotational parts.
+This Archimedean evaluation of the Hecke datum seeds the Kashaev volume realization ([Kashaev as Archimedean realisation](#rem:kashaev-as-archimedean-realization)). The volume conjecture \cite{kashaev1997, murakami-murakami2001}, which is open, asserts that the limit $N \to \infty$ of the colored Jones polynomial integrates these lengths into the knot volume; nothing in the statement above depends on it. The symmetric $\cosh$ and antisymmetric $\sinh$ channels denote the real and rotational parts.

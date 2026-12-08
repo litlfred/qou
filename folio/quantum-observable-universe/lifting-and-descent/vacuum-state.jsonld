@@ -29,7 +29,7 @@
     "invariant",
     "frobenius-trace"
   ],
-  "leanRef": "qou:QOU.Torsion.invariant_functional_unique",
+  "leanRef": "qou:QOU.Torsion.vacuum_functional_unique",
   "text": "vacuum-state.md",
   "leanSource": "vacuum-state.lean",
   "provenance": "authored"

@@ -16,6 +16,9 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-nucleon-borromean-topology"
   ],
+  "cites": [
+    "references/thurston1978"
+  ],
   "tags": [
     "nucleon",
     "borromean",

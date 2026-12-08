@@ -110,6 +110,42 @@
         "severity": "minor",
         "evidence": "The LP part agrees: Lean co_lp_dual_binding gives budget 2, every optimum fills it, the sigma+pi_x vertex is optimal and every integral optimum has active set 2 (hypothesis b_piy <= b_sigma, b_pix; the narrative phrases it as axial >= transverse). But the statement asserts 'the observed triple bond is completed by a third, dative channel' and the proof says the dative channel is 'fixed by the observed bond order': an observed value enters the statement and proof, and nothing in Lean backs it.",
         "notes": "Fix proposed (owner card): move the dative/triple-bond sentence to a remark after the proof, keeping the proposition to the covalent active set of 2."
+      },
+      {
+        "field_hash": {
+          "md": "79eadf1d84cf",
+          "ts": "8222075511b9",
+          "lean": "d220f83ab452",
+          "lean_statement": "6334da4e967b"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-13225",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:33:06.026Z",
+        "reviewed_sha": "4fa608d4d90519b66373202df916c1c77731a822",
+        "severity": "minor",
+        "evidence": "Lean QOU.Molecular.co_lp_dual_binding (lean/QOU/Observations/co_lp_dual_binding.lean:215-234) proves V_CO=2, every optimum fills the budget, (1,1,0) optimal with active set 2, every integral optimum has active set 2, over any ordered CommRing. Hypothesis mismatch: the bundle assumes h0 : b2<=b0 and h1 : b2<=b1 for ALL conjuncts, while the statement's first sentence (fill budget, integral optimum of size 2) needs only b_i>0; component lemmas co_optimum_fills_budget (:111) and co_active_set_card_two (:197) prove it without h0/h1, but the lean.ref is weaker than the statement there. Narrative proof explains (perturbation argument, TU vertex, dual bound) and agrees with Lean. 'Orthogonal channels share no crossing so bindings add' is a modelling premise built into the linear objective, not proved; acceptable as stated. Lean module docstring :16-18 quotes older wording and :46-47 says the dative channel is 'fixed by the observed bond order' (empirical, outside the proposition, not used in any proof). lean-verify exit 0 sorry-free; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Restate co_lp_dual_binding so h0/h1 guard only the coTopTwo-optimal conjunct (e.g. (b2<=b0 -> b2<=b1 -> CoOptimal ... coTopTwo)), leaving fill-budget and integral-card-2 under hb alone; refresh the module docstring to the current statement."
+      },
+      {
+        "field_hash": {
+          "md": "79eadf1d84cf",
+          "ts": "8222075511b9",
+          "lean": "937b94a3319d",
+          "lean_statement": "154fc7f6cced"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-13225",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:43:35.358Z",
+        "reviewed_sha": "992085d573894ae717101935a70a25e969d4bb5d",
+        "evidence": "Statement (co-lp-dual-binding.md): under channel binding (b_i>0), every optimum fills V_CO=2, every integral optimum has active set of size 2, and when pi_y binds no more strongly than sigma and pi_x the optimum may be taken to be sigma, pi_x. co_lp_dual_binding (lean/QOU/Observations/co_lp_dual_binding.lean:217-235) assumes only hb: all b_i>0 and proves coBudget=2 (octet capacities, 71-89), budget filling for every optimum (113-157), the ordering b2<=b0, b2<=b1 only as an implication guarding the coTopTwo-optimality conjunct (220), card of coTopTwo's active set = 2, and card = 2 for every integral optimum (199-205). Previous flag (ordering imposed on every part) is fixed: hypotheses now match the statement part by part, no overclaim, non-vacuous (all-positive b satisfies everything). Narrative proof (-proof.md) gives the budget from capacities, the epsilon-raise argument, TU/integral vertices, and the dual-style decomposition b_pi_y*sum + (b_sigma-b_pi_y)x_sigma + (b_pi_x-b_pi_y)x_pi_x, which is exactly the Lean certificate co_lp_value_le_top_two (163-173); explanatory, not a Lean copy. No measured values (bindings enter by sign only). lean-verify exit 0 sorry-free; axioms propext, Classical.choice, Quot.sound. Notes: the conditionality on conj:q-integer-mass-formula is formally idle (only signs used, assumed directly); the proof's closing sentence (orthogonal channels share no crossing, bindings add, covalent bond order 2) is model interpretation not formalised; superseded k*=3 declarations (239-287) remain in the file, correctly labelled and not the lean.ref."
       }
     ],
     "proof-statement-integrity": [
@@ -2518,6 +2554,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:43:15.215Z",
+  "updated_at": "2026-12-08T00:43:35.358Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

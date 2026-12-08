@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Bose--Einstein condensate vortex data and $q$-deformed predictions",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-discrete-vortex-spectrum"
+    "papers/quantum-observable-universe/blocks/conj-discrete-vortex-spectrum"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-discrete-vortex-spectrum",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-discrete-vortex-spectrum",
   "cites": [
     "references/madison2000",
     "references/abo-shaeer2001",

@@ -1,4 +1,4 @@
-The lemma has one substantive input and one piece of algebra. The input is the
+**Proof.** The lemma has one substantive input and one piece of algebra. The input is the
 identification of the diagonal contact coefficient $C(\varrho)$ of the
 two-point kernel with the fundamental Markov trace of the braid presenting the
 knot; the algebra is that once $C$ is known, the renormalization identity can
@@ -50,4 +50,6 @@ converse map loses information.
 
 *Scope.* This is the fundamental ($N = 2$) case. The $N$-coloured contacts form
 the coloured Markov traces $\mathrm{tr}_M^{(N)}(\rho(\beta_K))$; the lemma is the
-first of these and says nothing about their limit. $\blacksquare$
+first of these and says nothing about their limit.
+
+The Lean declaration `QOU.Braiding.JonesMobiusDiagonal.markov_eq_mobius_contact` checks the rearrangement over any additive group: it takes the contact hypothesis $C = \mathrm{tr}_M(\rho(\beta_K))$ and the finite-part decomposition $E_{\mathrm{cat}} = T_{\mathrm{reg}} - C$ as the two fields of the class `JonesMobiusDiagonal`, which has no instance, and derives $\mathrm{tr}_M(\rho(\beta_K)) = T_{\mathrm{reg}} - E_{\mathrm{cat}}$. The identification of the Markov trace with $J_K(q)$ is the [Jones–Markov theorem](#thm:jones-markov-trace), and the strictness paragraph is not formalised. $\blacksquare$

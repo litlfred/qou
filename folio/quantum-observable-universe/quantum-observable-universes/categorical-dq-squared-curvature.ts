@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:categorical-dq-squared-curvature",
+  tracking: ["qou-vor4"],
   title: "Curvature form and non-vanishing of $d_q^2$",
   uses: [
     "prop:categorical-dq-squared",

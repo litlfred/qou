@@ -31,7 +31,7 @@
     "kummer-tower",
     "frobenius"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.motivic_perpetual_obstruction_frobenius",
+  "leanRef": "qou:QOU.LiftingDescent.motivic_perpetual_obstruction_frobenius_ge",
   "text": "motivic-perpetual-obstruction.md",
   "provenance": "authored"
 }

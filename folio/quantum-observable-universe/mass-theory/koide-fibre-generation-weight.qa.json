@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "292056e7f42b",
+          "ts": "d5b2a1d7cb3f",
+          "lean": "0c8bde2639b1",
+          "lean_statement": "9375cc7b32d2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-b2-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:19:04.574Z",
+        "reviewed_sha": "9cfcc8c27571d2e89e9d48f516584d081ec1d6b5",
+        "evidence": "Compared the italic proposition with KoideFibreGenerationWeight.koide_fibre_generation_weight (CommRing, sorry-free, lean-verify ok): it proves f = c*trace for a cyclic functional, choose n 2 = 1 -> n = 2, and with weights c(n^3-2n), c*2n the cleared Koide form 3|u|^2 = 2S^2, matching narrative steps 1-3 and 5, which explain each step (projection expansion, matrix-unit argument for cyclicity, Schur-Weyl dimensions). Small honest gaps: the Lean takes the dimension weights as hypotheses rather than deriving them as f of the sector projections, needs 12c a unit (the statement does not say the functional is nonzero), and the general-n formula n^2/(3(n^2-2)) and 'at every q' are argued in prose only."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:19:04.574Z"
+}
