@@ -313,6 +313,7 @@ import QOU.Transcendental.Bridges.Periods.ComplexLog
 import QOU.Core.TowerProfile
 import QOU.Core.QExpAtlas
 import QOU.Core.QExpEulerStep
+import QOU.Core.QDifferenceHypertranscendence
 import QOU.Core.AntitoneWeightedTail
 import QOU.Core.CutAtlasCech
 import QOU.Core.LiouvilleStep
@@ -1445,6 +1446,8 @@ import QOU.Transcendental.FluidDynamics.ReebBeltramiRegularFlow
 import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.FluidDynamics.IntegerSpin
 import QOU.FluidDynamics.AetherNetworkShunt
+import QOU.FluidDynamics.DiscreteQuantumPressure
+import QOU.FluidDynamics.RelationalQuantumPressureGradient
 -- Anchor-followups cluster (beans qou-o3ta / qou-4g4a): the interface scalar,
 -- the Markov-Gram signature, and the Temperley-Lieb tower. Added to the root
 -- import list 2026-08-09 -- all three were ORPHANS, compiling only when named
@@ -3353,3 +3356,7 @@ import QOU.Transcendental.Zeta.KowalskiFamilyLimitHigherGenus
 import QOU.MassTheory.MayerPenroseFourSite
 import QOU.Nuclear.BetaAnalogIsospinSplit
 import QOU.Nuclear.BetaAverageVsArranged
+import QOU.Nuclear.FccGamowTellerSelection
+import QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay
+import QOU.Nuclear.Level3ATwoRowIsobaricParabola
+import QOU.Transcendental.Nuclear.FccPauliKineticSymReal

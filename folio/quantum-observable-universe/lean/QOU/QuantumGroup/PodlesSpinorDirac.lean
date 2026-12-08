@@ -224,7 +224,7 @@ abbrev Spinor := OqSU2 R q × OqSU2 R q
 
 /-- The chirality grading `Γ = diag(1, −1)`, which is the Reeb derivation on `F 1 ⊕ F (−1)`
 (`torus_F`). -/
-noncomputable def chirality : Module.End R (Spinor q) :=
+def chirality : Module.End R (Spinor q) :=
   LinearMap.prodMap LinearMap.id (-LinearMap.id)
 
 /-- **The Dąbrowski–Sitarz-type Dirac operator** `D(x, y) = (X₊ y, X₋ x)`. -/

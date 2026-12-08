@@ -132,7 +132,7 @@ local notation "ee" => e K (q + q⁻¹) (adjFin (n := 2))
 local notation "Mat" => Matrix (Fin (2 + 1) → Fin 2) (Fin (2 + 1) → Fin 2) K
 
 /-- `ε = q/(q² + 1) = δ⁻¹`, the Jones trace of `e_i`. -/
-noncomputable def eps : K := q / (q ^ 2 + 1)
+def eps : K := q / (q ^ 2 + 1)
 
 include hq in
 theorem delta_mul_eps (hq21 : q ^ 2 + 1 ≠ 0) : (q + q⁻¹) * eps q = 1 := by
@@ -142,7 +142,7 @@ include hq in
 theorem eps_ne_zero (hq21 : q ^ 2 + 1 ≠ 0) : eps q ≠ 0 := div_ne_zero hq hq21
 
 /-- The normalised weighted trace on matrices: `jimboTrace = Tm ∘ jimbo`. -/
-noncomputable def Tm : Mat →ₗ[K] K := ((1 + q ^ 2) ^ (2 + 1))⁻¹ • qtrLin q (2 + 1)
+def Tm : Mat →ₗ[K] K := ((1 + q ^ 2) ^ (2 + 1))⁻¹ • qtrLin q (2 + 1)
 
 theorem jimboTrace_eq_Tm (y : Hecke K q q⁻¹ 2) : jimboTrace q hq 2 y = Tm q (jimbo q hq 2 y) :=
   rfl
