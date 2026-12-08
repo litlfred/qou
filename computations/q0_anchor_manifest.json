@@ -805,6 +805,7 @@
     "level3_bond_charge_rule_probe",
     "level3_em_channel_parity_probe",
     "level3_su3_channel_probe",
+    "level_3a_isobaric_symmetry_parabola_probe",
     "level_three_colour_channel_probe",
     "lever1_binding_core_characterization",
     "lever1_binding_habiro_qexponential",
