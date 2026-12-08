@@ -217,6 +217,33 @@ not more than 10⁻³, because [3]_q! enters only beside the large 2·m_μF_Bor 
 first order in h², so neither reaches the 10⁻⁷ scale; the integers stay integers here, as the
 audit's rule for ranks would have it.
 
+### Braided all-pairs charge insertion (2026-12-08; preregistered: `PREREGISTRATION-braided-allpairs.md`; output `probe-braided-allpairs.out.txt`)
+
+Owner, 2026-12-08 00:04Z, verbatim: *"Address gaps"*. The production all-pairs insertion is 0 on
+W_p because the static Q₁₃ cancels Q₁₂ + Q₂₃. In a braided category the non-adjacent pair is
+carried by a crossing, Q₁₃^{1±} = σ₁^{±1}Q₂₃σ₁^{∓1}, Q₁₃^{2±} = σ₂^{∓1}Q₁₂σ₂^{±1} (all equal to the
+static Q₁₃ at q = 1). This is the noncommutative evaluation of the charge vertex. Connected
+term t_br = q·tr((Q₁₂ + Q₂₃ + Q₁₃^{br})V³)/(9[2]_q³) at q_μ, against w = 4.4776 × 10⁻⁴:
+
+| form | closed form | value | /target |
+|---|---|---|---|
+| 1+ | 2(q−1)³(q+1)³/(3q²(q²+1)³) | +6.080 × 10⁻⁴ | 1.358 |
+| 1− | −2q²(q−1)³(q+1)³/(3(q²+1)³) | −9.230 × 10⁻⁴ | 2.061 |
+| 2+ | 2(q−1)³(q+1)³/(3(q²+1)³) | +7.491 × 10⁻⁴ | 1.673 |
+| 2− | −2q⁴(q−1)³(q+1)³/(3(q²+1)³) | −1.137 × 10⁻³ | 2.540 |
+| average (primary) | −(q−1)⁴(q+1)⁴/(6q²(q²+1)) | −1.757 × 10⁻⁴ | 0.392 |
+
+No hit (B2 holds). B1 holds: single forms are O((q−1)³), the bar-symmetric average is
+O((q−1)⁴). Lean (`QOU/MassTheory/BraidedChargeInsertion.lean`, sorry-free): the static all-pairs
+sum is 0, the four braided traces in closed form, and the averaged insertion
+4·tr(Q_adj V³) + Σ tr(Q₁₃^{br}V³) = −6(q−1)⁴(q+1)⁴(q²+1)²q⁻⁶. The averaged braided term comes out
+almost equal to the adjacent |t_p| (0.392 against 0.394), so making the charge vertex
+noncommutative does not supply the missing 2.5·|t_p|.
+
+Build note: `lean-verify` against the restored cache saw older field-typed oleans for
+`NucleonWeightSpaceTraces`/`TwoTerm` (the CommRing restatement of 2026-12-07 is not yet in the
+cache), so the new file writes its 3×3 matrices out with the same entries instead of importing them.
+
 ## Evaluator note
 
 A first confirmatory run used `mpmath.nsum`; it returned wrong values for these slowly

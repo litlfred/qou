@@ -425,6 +425,7 @@ import QOU.MassTheory.LevelWeightEnergy
 import QOU.MassTheory.MuonLevelRatio
 import QOU.MassTheory.MuonLeptonRelation
 import QOU.MassTheory.MuonQuantumVolume
+import QOU.MassTheory.BraidedChargeInsertion
 import QOU.MassTheory.DeuteronConwaySkeinJet
 import QOU.MassTheory.LevelWeightOrder
 import QOU.Transcendental.MassTheory.ElectronCategoricalEnergy
