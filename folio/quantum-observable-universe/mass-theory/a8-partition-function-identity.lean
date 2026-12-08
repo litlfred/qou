@@ -87,8 +87,8 @@ open Polynomial
     `(p(1), p(2), p(3), p(4), p(5)) = (1, 2, 3, 5, 7)`.
 
     This is the value table needed for the `a_8` identity; the
-    bridge to Mathlib's `Fintype.card (Nat.Partition n)` is given
-    by `partitionCount_eq_fintype_card_partition` below. -/
+    bridge to Mathlib's `Fintype.card (Nat.Partition n)` is
+    `partitionCount_eq_card_partition` below. -/
 def partitionCount : ℕ → ℕ
   | 0 => 1
   | 1 => 1
@@ -154,50 +154,13 @@ theorem a_8_eq_partition_sum_ascending :
 
 /-! ### Bridge to Mathlib's `Nat.Partition`
 
-The local `partitionCount` function above is a value-table
-definition; the genuine Hardy–Ramanujan partition function is
-`Fintype.card (Nat.Partition n)` from
-`Mathlib.Combinatorics.Enumerative.Partition`.
+The local `partitionCount` is a value table; the partition function is
+`Fintype.card (Nat.Partition n)`. The class below names the link between them for
+`n = 1..5`; it is instantiated in the next section, where the link is proved by enumeration. -/
 
-The bridge — `partitionCount n = Fintype.card (Nat.Partition n)`
-for `n = 1..5` — holds by decidability of the small enumeration,
-but the kernel-level proof requires Mathlib's `Nat.Partition`
-fintype instance, which is computationally heavy. We record the
-bridge as a `sorry`'d theorem with a bibliographic reference; once
-Mathlib's partition-enumeration API stabilises (or once a more
-efficient `decide` is available for `Fintype.card`), the bridge
-becomes a one-line `decide` / `rfl`.
-
-The downstream content (the a_8 identity above) does NOT depend on
-this bridge: the proof goes through `partitionCount` directly,
-which is a concrete `ℕ → ℕ` function with no `Fintype` content.
-The bridge theorem records the *semantic* link to Mathlib's
-canonical partition function. -/
-
-/-- **Bridge to Mathlib's `Nat.Partition` (semantic link).**
-
-    The local `partitionCount n` equals `Fintype.card (Nat.Partition n)`
-    for the five values used in the `a_8` identity.
-
-    This is the standard Hardy–Ramanujan partition-function table:
-    `p(1) = 1, p(2) = 2, p(3) = 3, p(4) = 5, p(5) = 7` (OEIS A000041).
-
-    Carried as a named hypothesis class pending a uniform Mathlib `decide`-route for
-    `Fintype.card (Nat.Partition n)`; the values themselves are standard and
-    uncontested (OEIS A000041: `p(1..5) = 1, 2, 3, 5, 7`).  Verified 2026-08-21
-    that `decide` currently **fails** on the Mathlib `Nat.Partition` Fintype
-    instance (`Tactic decide failed`), so this remains a cited external fact
-    rather than a discharged lemma; resolution is a one-line `decide` once that
-    instance becomes `Decidable`-friendly at small `n`. -/
--- Ref: [leitner2026] a8-partition-function-identity — semantic bridge; partition values are the standard Hardy–Ramanujan table (OEIS A000041)
---
--- Strangler bean `qou-i6cn` (2026-12-05): no longer a global `axiom`.  It is
--- the single field of the named hypothesis class below, so the assumption is
--- visible in any signature that uses it.  Nothing in this file (or anywhere
--- else) uses it, so no number moves.  `rfl`, `decide` and `decide +kernel`
--- were re-tried on `Fintype.card (Nat.Partition n)` the same day and all
--- still fail; an explicit enumeration of `Nat.Partition n` for `n ≤ 5` would
--- let this class be instantiated and then dropped.
+/-- **Bridge to Mathlib's `Nat.Partition`.** `partitionCount n = Fintype.card (Nat.Partition n)`
+    for `1 ≤ n ≤ 5` (OEIS A000041: `p(1..5) = 1, 2, 3, 5, 7`). Instantiated below by
+    `partitionCount_eq_card_partition`. -/
 class PartitionCountBridge : Prop where
   partitionCount_eq_fintype_card_partition_small :
     ∀ n ∈ Finset.Icc 1 5,

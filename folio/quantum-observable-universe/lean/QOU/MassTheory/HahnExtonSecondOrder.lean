@@ -5,7 +5,7 @@ import Mathlib.Data.Nat.Choose.Basic
 /-!
 # The Hahn–Exton second-order `q`-difference equation, at the level of power series
 
-`prop:hahn-exton-second-order-qdifference`. With `b = q^ν`, the generating function
+`lem:hahn-exton-second-order-qdifference`. With `b = q^ν`, the generating function
 `g(w) = ∑ c_k w^k` satisfies
 
     b·g(q²w) − (1 + b − w)·g(qw) + g(w) = 0                                   (⋆⋆)
@@ -73,7 +73,7 @@ theorem hahnExton_coeff_first_order (b q : K) (c : ℕ → K)
   rw [pow_add] at hk1
   linear_combination hk1 + q ^ k * hk
 
-/-- **`prop:hahn-exton-second-order-qdifference`.** The Hahn–Exton generating function
+/-- **`lem:hahn-exton-second-order-qdifference`.** The Hahn–Exton generating function
     `g = ∑ c_k w^k` satisfies `(⋆⋆)`, and `(⋆⋆)` is equivalent to the first-order relation. -/
 theorem hahn_exton_second_order (b q : K) (c : ℕ → K)
     (hunit : ∀ k, IsUnit (qPochhammer q q k * qPochhammer (b * q) q k))
