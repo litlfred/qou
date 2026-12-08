@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "be448971cf0e",
+          "ts": "94e6ed9340d2",
+          "lean": "f5376cff1116",
+          "lean_statement": "d9334a65466b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:10.191Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "QOU.Tetraplectic.c_ne_star_type (BringConeTwoIAction.lean:135) proves item 3 by determinant comparison; items 1-2 proved sorry-free in same module (trace_leftRight, twist_det_eq_sign); 2I real parts declared cited. Narrative is terse ('checked on all 120'); lean.ref names item 3 only.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:10.191Z"
+}
