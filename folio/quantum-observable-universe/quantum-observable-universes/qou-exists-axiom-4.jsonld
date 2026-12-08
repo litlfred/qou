@@ -12,7 +12,10 @@
   ],
   "label": "lem:qou-exists-axiom-4",
   "kind": "lemma",
-  "title": "Axiom 4 — categorical volume constraint via the quantum determinant",
+  "title": "Axiom 4 — categorical volume constraint via the determinant form",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
+  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-qou-exists-axiom-4"
   ],

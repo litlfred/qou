@@ -11,3 +11,5 @@ than discharged.  It cannot be dropped: primitives of a Hopf algebra
 form a Lie algebra and so are not unique in general, and it is the
 grading of $\mathcal{H}_q$ together with the vanishing counit that cuts
 the relevant space down.
+
+This reduction does not prove the conjecture. The element $\log_q$ is itself primitive with vanishing counit, so the rigidity hypothesis as stated applies to it and forces $\log_q = 0$. A useful form needs primitivity in the sense $\Delta_q x = x \otimes 1 + 1 \otimes x$ and a rigidity statement, on the graded piece fixed by $D_q$, that a normalised $\log_q$ does not meet trivially.

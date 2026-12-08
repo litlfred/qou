@@ -1,16 +1,3 @@
-**Conditional on primitive rigidity.**
-Let $H$ be an additive abelian group whose coproduct $\Delta_q$ and
-counit $\epsilon$ are additive, and suppose primitives are *rigid* on
-$H$: a primitive element with vanishing counit is zero.  Then any two
-$q$-logarithm primitives sharing $\Delta_q$ and $\epsilon$ coincide.
+The [$q$-logarithm](#def:q-logarithm) is well defined: in the $q$-shuffle Hopf algebra $\mathcal{H}_q$ there is at most one primitive $p$, that is $\Delta_q(p) = p \otimes 1 + 1 \otimes p$ and $\epsilon(p) = 0$, with $p \circ \exp_q = \mathrm{id}$. If $\ell_1, \ell_2 \in \mathrm{Prim}(\mathcal{H}_q)$ both satisfy it, then $\ell_1 = \ell_2$.
 
-As for the $q$-exponential, both hypotheses are steps the accompanying
-proof already takes — rigidity is its Milnor–Moore assertion that a
-primitive fixed by $D_q$ with trivial counit vanishes, and additivity is
-what lets it form $\ell_1 - \ell_2$.  That difference is primitive with
-vanishing counit, hence zero.
-
-Rigidity is where the content sits, and it is not available here:
-primitives of a Hopf algebra form a Lie algebra, so they are not in
-general unique, and it is the grading of $\mathcal{H}_q$ together with
-the vanishing counit that cuts the relevant space down.
+The difference $\ell_1 - \ell_2$ is again primitive with vanishing counit, so the content of the conjecture is a rigidity statement for primitives of the graded piece of $\mathcal{H}_q$ fixed by $D_q$. Rigidity in the form "every primitive with vanishing counit is zero" is false here, since $\log_q$ itself is such a primitive; the statement needs the normalisation $p \circ \exp_q = \mathrm{id}$ and the grading of $\mathcal{H}_q$. In the reading of $\log_q$ as the compositional inverse series of $\exp_q$, uniqueness is part of the [existence statement](#conj:q-logarithm-exists).

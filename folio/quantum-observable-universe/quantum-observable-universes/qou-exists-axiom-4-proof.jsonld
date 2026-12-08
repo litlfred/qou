@@ -16,9 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-4"
   ],
-  "cites": [
-    "references/kassel1995"
-  ],
   "text": "qou-exists-axiom-4-proof.md",
   "provenance": "authored"
 }
