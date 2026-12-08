@@ -475,6 +475,7 @@ export async function runAudit(paperDir = DEFAULT_PAPER_DIR): Promise<FullAuditR
       slug: string;
       kind: string;
       label: string;
+      tags: string[];
       refs: Set<string>;
       mdSrc: string;
       sectionLabel: string;
@@ -484,7 +485,10 @@ export async function runAudit(paperDir = DEFAULT_PAPER_DIR): Promise<FullAuditR
       orderIdx: number;
     }
 
-    const diskMeta = new Map<string, Omit<BlockMeta, "sectionLabel" | "parentSectionLabel" | "terminalKind" | "inScope" | "orderIdx">>();
+    const diskMeta = new Map<
+      string,
+      Omit<BlockMeta, "sectionLabel" | "parentSectionLabel" | "terminalKind" | "inScope" | "orderIdx">
+    >();
     for (const f of readdirSync(chFolder)) {
       if (!f.endsWith(".ts") || f === `${chDirName}.ts`) continue;
       const slug = f.slice(0, -3);
@@ -493,6 +497,7 @@ export async function runAudit(paperDir = DEFAULT_PAPER_DIR): Promise<FullAuditR
       const kind = kindM ? kindM[1]! : "unknown";
       const lblM = /\blabel\s*:\s*["']([^"']+)["']/.exec(tsSrc);
       const label = lblM ? lblM[1]! : `unlabelled:${chDirName}/${slug}`;
+      const tags = parseStringArray(tsSrc, "tags");
       const mdPath = join(chFolder, `${slug}.md`);
       const mdSrc = existsSync(mdPath) ? readFileSync(mdPath, "utf8") : "";
       const refs = new Set<string>([
@@ -503,7 +508,7 @@ export async function runAudit(paperDir = DEFAULT_PAPER_DIR): Promise<FullAuditR
         ...parseMdBlockRefs(mdSrc),
       ]);
       refs.delete(label);
-      diskMeta.set(slug, { slug, kind, label, refs, mdSrc });
+      diskMeta.set(slug, { slug, kind, label, tags, refs, mdSrc });
     }
 
     const orderedBlocks: BlockMeta[] = [];
@@ -529,38 +534,78 @@ export async function runAudit(paperDir = DEFAULT_PAPER_DIR): Promise<FullAuditR
 
     const isEx = (b: BlockMeta) => b.label.startsWith("ex:") || b.kind === "example";
     const isRem = (b: BlockMeta) => b.label.startsWith("rem:") || b.kind === "remark";
-    const isSpine = (b: BlockMeta) =>
-      SPINE_LABEL_PREFIXES.some((p) => b.label.startsWith(p));
+    const isCompanionTable = (b: BlockMeta) =>
+      b.kind === "table" && (b.tags.includes("extracted-table") || /-table\d*-data$/.test(b.slug));
 
+    const byLabel = new Map<string, BlockMeta>(orderedBlocks.map((b) => [b.label, b]));
     const inScopeEx = orderedBlocks.filter((b) => b.inScope && isEx(b));
     const inScopeRem = orderedBlocks.filter((b) => b.inScope && isRem(b));
-    const exLabels = new Set(inScopeEx.map((b) => b.label));
-    const remLabels = new Set(inScopeRem.map((b) => b.label));
 
-    // Any ex:* or rem:* referenced by ANY same-chapter spine block (or out-of-scope later block
-    // that precedes terminal sections) is spine-coupled.
-    const spineCoupledExSet = new Set<string>();
-    const spineCoupledRemSet = new Set<string>();
+    // Any ex:* or rem:* transitively referenced by ANY same-chapter block that remains
+    // in the body (spine blocks, mid-chapter prose/diagrams/tables, or out-of-scope blocks
+    // preceding terminal sections) is spine-coupled so moving terminal sinks never introduces
+    // a new intra-chapter forward reference. Chapter introduction blocks sit at chapter top
+    // as forward roadmaps and do not propagate body-coupling.
+    const mustStayLabels = new Set<string>();
+    const bodyQueue: BlockMeta[] = [];
     for (const b of orderedBlocks) {
-      if (isSpine(b) || !b.inScope) {
-        for (const t of b.refs) {
-          if (exLabels.has(t)) spineCoupledExSet.add(t);
-          if (remLabels.has(t)) spineCoupledRemSet.add(t);
+      if (!b.inScope) {
+        mustStayLabels.add(b.label);
+        bodyQueue.push(b);
+      } else if (!isEx(b) && !isRem(b) && !isCompanionTable(b)) {
+        mustStayLabels.add(b.label);
+        if (b.kind !== "introduction") bodyQueue.push(b);
+      } else if (isCompanionTable(b)) {
+        const sameChRefs = [...b.refs]
+          .map((r) => byLabel.get(r))
+          .filter((tb): tb is BlockMeta => tb !== undefined);
+        const onlyTouchesInScopeExOrRem =
+          sameChRefs.length > 0 && sameChRefs.every((tb) => tb.inScope && (isEx(tb) || isRem(tb)));
+        if (!onlyTouchesInScopeExOrRem) {
+          mustStayLabels.add(b.label);
+          bodyQueue.push(b);
         }
       }
     }
+    while (bodyQueue.length > 0) {
+      const cur = bodyQueue.shift()!;
+      if (cur.kind === "introduction") continue;
+      for (const t of cur.refs) {
+        const tb = byLabel.get(t);
+        if (tb && !mustStayLabels.has(tb.label)) {
+          mustStayLabels.add(tb.label);
+          bodyQueue.push(tb);
+        }
+      }
+    }
+
+    const spineCoupledExSet = new Set<string>(
+      inScopeEx.filter((b) => mustStayLabels.has(b.label)).map((b) => b.label),
+    );
+    const spineCoupledRemSet = new Set<string>(
+      inScopeRem.filter((b) => mustStayLabels.has(b.label)).map((b) => b.label),
+    );
 
     const movableEx = inScopeEx.filter((b) => !spineCoupledExSet.has(b.label));
-    // A remark referenced by a movable Задачи example would create a forward ref
+    // A remark transitively referenced by a movable Задачи example would create a forward ref
     // if Задачи precedes Compléments; track zadachiCoupledRem separately.
-    const zadachiCoupledRemSet = new Set<string>();
-    for (const exB of inScopeEx) {
-      for (const t of exB.refs) {
-        if (remLabels.has(t) && !spineCoupledRemSet.has(t)) {
-          zadachiCoupledRemSet.add(t);
+    const zadachiReach = new Set<string>(movableEx.map((b) => b.label));
+    const zadachiQueue: BlockMeta[] = [...movableEx];
+    while (zadachiQueue.length > 0) {
+      const cur = zadachiQueue.shift()!;
+      for (const t of cur.refs) {
+        const tb = byLabel.get(t);
+        if (tb && !mustStayLabels.has(tb.label) && !zadachiReach.has(tb.label)) {
+          zadachiReach.add(tb.label);
+          zadachiQueue.push(tb);
         }
       }
     }
+    const zadachiCoupledRemSet = new Set<string>(
+      inScopeRem
+        .filter((b) => !spineCoupledRemSet.has(b.label) && zadachiReach.has(b.label))
+        .map((b) => b.label),
+    );
 
     const movableRem = inScopeRem.filter(
       (b) => !spineCoupledRemSet.has(b.label) && !zadachiCoupledRemSet.has(b.label),
@@ -573,22 +618,23 @@ export async function runAudit(paperDir = DEFAULT_PAPER_DIR): Promise<FullAuditR
 
     // Check blocks ALREADY placed in terminal Задачи / Compléments sections for:
     //   1. unanchored deictic sentence-1 openers
-    //   2. forward references to a later block inside terminal sections
+    //   2. forward references to a later ex:* / rem:* block inside terminal sections
+    //      (attached companion *-table*-data blocks placed immediately after their parent
+    //      ex:* / rem:* are allowed and count toward the <= 35 leaf-section block cap).
     const terminalBlocks = orderedBlocks.filter((b) => b.terminalKind !== "body");
+    const terminalExOrRem = terminalBlocks.filter((b) => isEx(b) || isRem(b));
     const terminalPos = new Map<string, number>(
-      terminalBlocks.map((b) => [b.label, b.orderIdx]),
+      terminalExOrRem.map((b) => [b.label, b.orderIdx]),
     );
-    for (const tb of terminalBlocks) {
-      if (isEx(tb) || isRem(tb)) {
-        const d = hasDeicticWithoutBacklink(tb.mdSrc);
-        if (d.bad) {
-          violations.push({
-            chapter: chDirName,
-            criterion: "terminal-deictic-opener",
-            target: tb.label,
-            message: `Terminal ${tb.terminalKind} block ${tb.label} opens with an unanchored deictic without a sentence-1 ](#...) back-link: "${d.sentence.slice(0, 110)}"`,
-          });
-        }
+    for (const tb of terminalExOrRem) {
+      const d = hasDeicticWithoutBacklink(tb.mdSrc);
+      if (d.bad) {
+        violations.push({
+          chapter: chDirName,
+          criterion: "terminal-deictic-opener",
+          target: tb.label,
+          message: `Terminal ${tb.terminalKind} block ${tb.label} opens with an unanchored deictic without a sentence-1 ](#...) back-link: "${d.sentence.slice(0, 110)}"`,
+        });
       }
       for (const target of tb.refs) {
         const tIdx = terminalPos.get(target);

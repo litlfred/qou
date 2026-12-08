@@ -168,3 +168,12 @@ describe("Baseline draining ratchet", () => {
     expect(shrinkBaseline(base, fakeReport(0, 0)).chapters).toEqual({});
   });
 });
+
+describe("Live repository audit integrity", () => {
+  it("reports zero hard violations across all 13 pure-math chapters/slices", async () => {
+    const { runAudit } = await import("./ega-sga-remarks-audit");
+    const report = await runAudit();
+    expect(report.chapters).toHaveLength(13);
+    expect(report.violations).toEqual([]);
+  });
+});

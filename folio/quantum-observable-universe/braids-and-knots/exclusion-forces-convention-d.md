@@ -1,4 +1,4 @@
-Take the two-dimensional fibre $V$ of the preceding remark and call its basis vectors a *hole* $|0\rangle$ and a *particle* $|1\rangle$. On $V \otimes V$, in the basis $00, 01, 10, 11$, the generator $\sigma$ with $\sigma^2 = (q - q^{-1})\sigma + 1$ acts as $q$ on $00$ and on $11$. On the one-particle states it acts by
+Take the two-dimensional fibre $V$ of [the Temperley–Lieb XXZ-chain identification](#rem:tl-is-the-xxz-chain) and call its basis vectors a *hole* $|0\rangle$ and a *particle* $|1\rangle$. On $V \otimes V$, in the basis $00, 01, 10, 11$, the generator $\sigma$ with $\sigma^2 = (q - q^{-1})\sigma + 1$ acts as $q$ on $00$ and on $11$. On the one-particle states it acts by
 $$
   \sigma\,|01\rangle = (q - q^{-1})\,|01\rangle + q^{-1}\,|10\rangle,
   \qquad
