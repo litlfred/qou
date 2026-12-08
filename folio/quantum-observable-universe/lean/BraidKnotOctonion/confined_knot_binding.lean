@@ -102,4 +102,47 @@ theorem confined_knot_weighted_cancellation (q : Rˣ) (W : R) :
       + W * chiAlt q 1 (-(heckeHA q) * ⅟(2 : R)) = 0 := by
   rw [← mul_add, confined_knot_extremal_cancellation q, mul_zero]
 
+/-- Standard-channel value of a crossing `(c, d)`, read through the Markov trace as in the
+transfer matrix: `χ_std(c, d) = tr_M(c·σ + d) = c·z + d`. -/
+def chiStd (z c d : R) : R := c * z + d
+
+/-- The three-channel Wedderburn decomposition of a crossing `(c, d)`:
+`V̂(c, d) = W_sym·χ_sym + W_std·χ_std + W_alt·χ_alt`. -/
+def crossingVolume (q : Rˣ) (z Wsym Wstd Walt c d : R) : R :=
+  Wsym * chiSym q c d + Wstd * chiStd z c d + Walt * chiAlt q c d
+
+/-- The two extremal channels at the symmetric crossing combine to
+`(W_sym − W_alt)·(q² + 1)·⅟2·q⁻¹`. -/
+theorem extremal_channels_symmetric_crossing (q : Rˣ) (Wsym Walt : R) :
+    Wsym * chiSym q 1 (-(heckeHA q) * ⅟(2 : R)) + Walt * chiAlt q 1 (-(heckeHA q) * ⅟(2 : R))
+      = (Wsym - Walt) * (((q : R) ^ 2 + 1) * ⅟(2 : R) * (↑q⁻¹ : R)) := by
+  rw [chiSym_symmetric_crossing, chiAlt_symmetric_crossing]
+  ring
+
+/-- **`prop:confined-knot-binding`.** At the proton–neutron crossing `(1, −H_A/2)`:
+(i) with equal extremal weights `W_sym = W_alt` the binding volume is carried by the standard
+channel, `V̂_pn = W_std·(z − H_A/2)` (written `W_std·(z − H_A·⅟2)`); (ii) the extremal channels
+cancel only for equal weights: when `(q² + 1)·⅟2·q⁻¹` is a unit (for instance `q² + 1` a unit),
+`W_sym·χ_sym + W_alt·χ_alt = 0` iff `W_sym = W_alt`. -/
+theorem confined_knot_binding (q : Rˣ) (z Wsym Wstd Walt : R) :
+    (Wsym = Walt →
+      crossingVolume q z Wsym Wstd Walt 1 (-(heckeHA q) * ⅟(2 : R))
+        = Wstd * (z - heckeHA q * ⅟(2 : R))) ∧
+    (IsUnit (((q : R) ^ 2 + 1) * ⅟(2 : R) * (↑q⁻¹ : R)) →
+      (Wsym * chiSym q 1 (-(heckeHA q) * ⅟(2 : R))
+          + Walt * chiAlt q 1 (-(heckeHA q) * ⅟(2 : R)) = 0 ↔ Wsym = Walt)) := by
+  refine ⟨fun hW => ?_, fun hu => ?_⟩
+  · have h := confined_knot_weighted_cancellation q Wsym
+    unfold crossingVolume chiStd
+    rw [hW] at h ⊢
+    linear_combination h
+  · rw [extremal_channels_symmetric_crossing]
+    constructor
+    · intro h
+      have : Wsym - Walt = 0 := by
+        have := hu.mul_left_eq_zero.mp h
+        exact this
+      exact sub_eq_zero.mp this
+    · intro h; rw [h, sub_self, zero_mul]
+
 end QOU.BraidKnot
