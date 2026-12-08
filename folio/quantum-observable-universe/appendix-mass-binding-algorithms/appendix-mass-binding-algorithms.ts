@@ -112,6 +112,7 @@ export default chapter({
         "habiro-tail-star-identity-proof",
         "fivetwo-trace-field",
         "fivetwo-trace-field-proof",
+        "fivetwo-trace-field-arithmetic",
         "fivetwo-saddle-sum-rule",
         "fivetwo-saddle-sum-rule-proof",
         "fivetwo-bar-odd-arithmetic-home",

@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8fb1cc53f35b",
+          "ts": "28145f2913ed",
+          "lean": "8df9eabf71a9",
+          "lean_statement": "68ebf28fbbac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:50.774Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: equivariant polarised Hodge data on ℝ²⊗W are in bijection with ℝ^× × ℍ via (λ, τ) ↦ (λ ε⊗g, sgn(λ) j_τ⊗1). Lean HodgeTheory.EquivariantPolarisedPlane.equiv : ℝˣ × ℍ ≃ PolarisedHodgeDatum := Equiv.ofBijective param ⟨param_injective, param_surjective⟩, with param the same formula. Sorry-free.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:37:50.774Z"
+}

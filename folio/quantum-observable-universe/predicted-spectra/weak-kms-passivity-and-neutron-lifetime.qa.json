@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f31b7c642d92",
+          "ts": "c3d56533a51f",
+          "lean": "09bc4e888761",
+          "lean_statement": "e8edadcf8aca"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:28.975Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "lean.ref weak_kms_passivity_and_neutron_lifetime (sibling .lean:29) compiles sorry-free only after rebuilding stale cache deps (QOU.Core.QStep, ElectroweakBringSchwingerBridge); scripts/lean-verify.sh on the cache as restored FAILS (missing/stale olean, unknown ElectroweakVevFixedPointClassP). Statement vs Lean: (a) item 4 (md:42-47) states the rate law Gamma_n(4p^3 hbar m_p^4) = alpha_v^4 m_e^5 Vud^2(1+3gA^2) f, but NeutronLifetimeWeakBridgeClass.fermi_rate_law (WeakDecayKMSPassivityAndCouplings.lean:375) and the bundled conclusion (:47) carry an extra radiative factor radCorr, so hypothesis and conclusion differ from the narrative; (b) the bundle omits md-claimed identities that exist as separate decls: skein excess 4[3]-3[2]^2=h^2 (md:10), gA = (5/3)[3]/[2]^2 and gA(q^-1)=gA(q) (md:12-17), cleared normalisation and Pade inversion (md:29); (c) md:49-60 'Empirical comparison' puts measured references (gA 1.2754, Vud 0.97373, tau_n 878.4 s, proton width bound) and model numbers at the proton-anchored q0 inside the proposition block; none is proved and they rest on calibrated/measured inputs (measured value in formal claim block). Item 3 (passivity, Gamma_p=0) matches the Lean.",
+        "notes": "Add radCorr to item 4 of the statement and proof (or drop it from the class, which changes a physics input: owner call); add the missing conjuncts (four_qThreeUnit_sub_three_qTwoUnit_sq, gAZero_eq_five_thirds_qThree_div_qTwo_sq, gAZero_inv_eq, Pade/cleared Cabibbo) to the bundled theorem; move the Empirical comparison table to a separate remark/observation block that cites the computation witness."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:38:28.975Z"
+}

@@ -250,4 +250,33 @@ theorem bell_pairing (X : Matrix n n R) :
 
 end Bell
 
+section Bundle
+
+open Matrix
+open scoped Kronecker
+
+variable {R : Type u} [CommRing R] {A : Type v} [Ring A] [Algebra R A]
+  {n : Type v} [Fintype n] [DecidableEq n]
+
+/-- **`prop:closure-unseen-subword`, items (1)–(3).** (1) no trace distinguishes `a` from `b`
+exactly when `a - b ∈ [A, A]`, and the quotient map `A → A ⧸ [A, A]` is the universal trace:
+it is a trace, and every trace factors through it by a unique linear map; (2) conjugation by a
+unit is unseen by every trace; (3) the ricochet identity and the Bell pairing
+`⟨Ω, (X ⊗ 1) Ω⟩ = tr X`. -/
+theorem closure_unseen_subword :
+    (∀ a b : A, Unseen (R := R) a b ↔ a - b ∈ commSpan R A) ∧
+    IsTrace (univTrace (R := R) (A := A)) ∧
+    (∀ (M : Type*) [AddCommGroup M] [Module R M] (t : A →ₗ[R] M), IsTrace t →
+      ∃! g : (A ⧸ commSpan R A) →ₗ[R] M, t = g ∘ₗ univTrace) ∧
+    (∀ (u : Aˣ) (w : A), Unseen (R := R) ((u : A) * w * (↑u⁻¹ : A)) w) ∧
+    (∀ X : Matrix n n R,
+      (X ⊗ₖ (1 : Matrix n n R)) *ᵥ bell = ((1 : Matrix n n R) ⊗ₖ Xᵀ) *ᵥ bell ∧
+      bell ⬝ᵥ ((X ⊗ₖ (1 : Matrix n n R)) *ᵥ bell) = trace X) := by
+  refine ⟨unseen_iff, univTrace_isTrace, ?_, unseen_conj, fun X => ⟨ricochet X, bell_pairing X⟩⟩
+  intro M _ _ t ht
+  refine ⟨_, trace_factors ht, fun g hg => ?_⟩
+  exact Submodule.linearMap_qext _ (hg.symm.trans (trace_factors ht))
+
+end Bundle
+
 end QOU.BraidsAndKnots.ClosureUnseen

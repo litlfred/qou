@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c69140c3ab2e",
+          "ts": "b64a91b6f9fc",
+          "lean": "ed211e641fc6",
+          "lean_statement": "7d87abb72bb0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:00.603Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: w = e^{iπ/3}, w³ = −1, w² − w + 1 = 0; first dihedral angle π/3; both edge equations hold; volume of T is 2Cl₂(π/3) = Vol(4₁). Lean FigureEightTriangulation: w_cube, w_sq_sub, regularTet_angle₁ = π/3, edge_zero, edge_one, figureEightTriangulation_volume = VOL_4_1 with VOL_4_1 := 2·Cl₂(π/3) (FigureEightVolume.lean:162). The statement claims the volume of the triangulation T; the identification with the hyperbolic volume of the knot complement is the separate Poincaré-conditional result (owner ruling 2026-12-07). Inline proof reduces the edge equations modulo w² − w + 1, as the Lean does.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:38:00.603Z"
+}

@@ -11,7 +11,7 @@ The `q`-Laplacian on a stable vortex filament has a discrete spectrum
 `E_j = ℏ_q/(2 I_q) · [j]_q [j+1]_q`, and ladder transitions have energy
 `ΔE = E_{j'} − E_j`.
 
-LaTeX label: `prop:discrete-vortex-spectrum`
+LaTeX label: `conj:discrete-vortex-spectrum`
 
 ## What the load-bearing claim is
 
@@ -32,7 +32,7 @@ fields. Synchronised with the chapter sibling
 
 ## References
 - [leitner2026] §Fluid dynamics / Discrete vortex spectrum,
-  prop:discrete-vortex-spectrum
+  conj:discrete-vortex-spectrum
 
 Base ring (§7c): the quantities live in any ordered commutative ring `K`, with every
 denominator cleared (each one is positive); no statement
@@ -95,13 +95,13 @@ noncomputable abbrev DiscreteVortexSpectrumContext.qInt {K : Type*} [CommRing K]
 /-- **(4) Classical limit**, now a theorem.  At `q = 1` the `q`-integer is the
     ordinary integer, `[k]_q = k`, recovering the Kelvin-wave / rigid-rotor
     spectrum (`[j]_q[j+1]_q = j(j+1)`).  Proved from `QInteger.qIntBalCl_one`. -/
--- Ref: [leitner2026] prop:discrete-vortex-spectrum
+-- Ref: [leitner2026] conj:discrete-vortex-spectrum
 theorem discrete_vortex_classical_limit {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] (ctx : DiscreteVortexSpectrumContext K) (hq : ctx.q = 1) (k : ℕ) :
     ctx.qInt k = (k : K) := by
   simp [DiscreteVortexSpectrumContext.qInt, hq]
 
-/-- **Discrete vortex mode spectrum** ([`prop:discrete-vortex-spectrum`]).
+/-- **Discrete vortex mode spectrum** ([`conj:discrete-vortex-spectrum`]).
 
     **Assumed, not derived here:** the three spectral hypotheses (`spectrum`,
     `energy_level`, `ladder_transition`) are carried as
@@ -109,7 +109,7 @@ theorem discrete_vortex_classical_limit {K : Type*} [CommRing K] [LinearOrder K]
     conjunction as the `lean.ref` target while `discrete_vortex_transition_energy`,
     `discrete_vortex_ladder_rule`, and `discrete_vortex_classical_energy`
     derive non-trivial consequences below. -/
--- Ref: [leitner2026] prop:discrete-vortex-spectrum
+-- Ref: [leitner2026] conj:discrete-vortex-spectrum
 theorem discrete_vortex_spectrum {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : DiscreteVortexSpectrumContext K] :
     (∀ k, ctx.lam k * ctx.Lq ^ 2 = (ctx.qInt k) ^ 2 * ctx.hbar) ∧
     (∀ n, ctx.energy n * (2 * ctx.Iq) = ctx.hbar * (ctx.qInt n * ctx.qInt (n + 1))) ∧
@@ -121,7 +121,7 @@ theorem discrete_vortex_spectrum {K : Type*} [CommRing K] [LinearOrder K] [IsStr
 /-- **Transition energy** `ΔE_{j→j'} = E_{j'} − E_j`, the energy released
     or absorbed in a ladder transition (md formula (3)), obtained by
     differencing the level energies and factoring `ℏ_q / (2 I_q)`. -/
--- Ref: [leitner2026] prop:discrete-vortex-spectrum
+-- Ref: [leitner2026] conj:discrete-vortex-spectrum
 theorem discrete_vortex_transition_energy
     {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : DiscreteVortexSpectrumContext K] (n m : ℕ) :
     (ctx.energy m - ctx.energy n) * (2 * ctx.Iq)
@@ -132,7 +132,7 @@ theorem discrete_vortex_transition_energy
 /-- **Ladder selection rule** (md item (3)): for adjacent intensity levels
     (`|j − j'| = 1`, i.e. `n+1 = m` or `m+1 = n`) the transition energy is the
     level-energy difference, with the closed form below. -/
--- Ref: [leitner2026] prop:discrete-vortex-spectrum
+-- Ref: [leitner2026] conj:discrete-vortex-spectrum
 theorem discrete_vortex_ladder_rule
     {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : DiscreteVortexSpectrumContext K] (n m : ℕ)
     (h : n + 1 = m ∨ m + 1 = n) :
@@ -144,7 +144,7 @@ theorem discrete_vortex_ladder_rule
 /-- **Classical rigid-rotor energy limit** (md item (4)): at `q = 1`,
     combining `energy_level` with `discrete_vortex_classical_limit` yields the rigid-rotor
     casimir `E_n = ℏ_q/(2 I_q) · n(n+1)`. -/
--- Ref: [leitner2026] prop:discrete-vortex-spectrum
+-- Ref: [leitner2026] conj:discrete-vortex-spectrum
 theorem discrete_vortex_classical_energy
     {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : DiscreteVortexSpectrumContext K] (hq : ctx.q = 1) (n : ℕ) :
     ctx.energy n * (2 * ctx.Iq) = ctx.hbar * ((n : K) * ((n + 1 : ℕ) : K)) := by

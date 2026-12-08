@@ -1378,6 +1378,23 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "fed7508b11d2",
+          "ts": "00151f2488a1",
+          "lean": "b738532620b8",
+          "lean_statement": "f9319127ca86"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:25.879Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "lean/QOU/Confinement/neutron_qvalue_symbolic.lean:201 neutron_qvalue_symbolic proves, over an ordered comm ring with explicit inputs NF(p)=s0(s1-h/2), NF(n)=(s0-h/2)(s1-h), linear tr with tr1=1, tr s_i=z, z(q^2+1)=q^3, E0*q(q-1)(1-hbar^2)=m_e, that |tr(NF(n)-NF(p))|*E0*2q(q^2+1)(2q-1) = m_e(q+1)(q^4+1): exactly proof steps 1-4. Finding: statement .md:48,:55 carries measured inputs/comparisons (m_e ~ 0.511 MeV, CODATA 0.7823 MeV, percentages) inside the proposition block; Form A/Form B O(h^2) relation unformalised."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -3220,6 +3237,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:17:42.955Z",
+  "updated_at": "2026-12-08T00:18:25.879Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

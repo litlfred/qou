@@ -62,6 +62,24 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes, label references and Lean or class names replaced by prose, and convention-D wording tidied. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Sibling `.lean:174` (ref resolves only there). The cubic conjunct is honestly derived (`fixedPoint_iff_cubic`; I re-derived 1/α = T + αH(1−h²α) ⇔ −h²Hα³ + Hα² + Tα − 1 = 0 for α ≠ 0), but the hypothesis field `b3_normalization` *is* the fixed-point equation, so the \"B₃(ℂ) normalization\" content is nowhere in Lean. The second conjunct \\ | 1/α − 137.035999177\\ | < 10⁻³ is the class field `codata_consistent` returned verbatim (self-assuming), and it is an empirical CODATA comparison inside the theorem statement (md:29, Lean :158, `codataInvAlpha` :122). For the record (mpmath 50 dps, q₀ = 1.109978595642739): the positive small root gives α⁻¹ = 137.036010147, 1.1×10⁻⁵ above CODATA 2022, so the class is not obviously empty at q₀"
+      },
+      {
+        "field_hash": {
+          "md": "af1a1dfafb3d",
+          "ts": "cc799ad1e217",
+          "lean": "3af83391a0a6",
+          "lean_statement": "fbb40d2888a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:26.973Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "em-coupling-fixed-point.lean:174 alpha_em_is_fixed_point_root: under class AlphaEmFixedPointNormalization q α (fields alpha_pos : 0<α, b3_normalization : 1/α = T + αH(1-h²α) with T = q[9]_q[10]_q + 2/(3π), H=[2]_q/(8π), h=q-q⁻¹) proves alphaCubic q α = -h²Hα³+Hα²+Tα-1 = 0, via fixedPoint_iff_cubic (div_eq_iff + linear_combination, a genuine iff for α≠0). This matches md: assume the O(α²) normalization hypothesis (the fixed-point relation), conclude P(α)=0; the proof block argues the same clearing of 1/α and its converse. No measured value in the statement (CODATA field removed). lean-verify exit 0, sorry-free (after the Transcendental EmCouplingBringZeroModeReal oleans appeared in the cache; earlier a stale cached QOU.MassTheory.EmCouplingBringZeroMode olean made it fail, rebuilt fresh it checks).",
+        "notes": "Minor, statement wording: the md asserts 'This is the archimedean image of a class in B3(C)' as if a fact; Lean's hypothesis carries only the fixed-point equation and α>0, so the B3 identification is an interpretive label of the assumed hypothesis. Phrase it as part of the assumption and state α>0 in the hypothesis, as the proof block already does."
       }
     ],
     "milnor-amalgamated-flow": [],
@@ -1982,6 +2000,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T08:10:15.359Z",
+  "updated_at": "2026-12-07T23:37:26.973Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

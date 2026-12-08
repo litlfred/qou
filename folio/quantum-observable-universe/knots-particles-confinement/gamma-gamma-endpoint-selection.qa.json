@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bbd8212ca587",
+          "ts": "bcd834d23ffb",
+          "lean": "561ff43bd196",
+          "lean_statement": "e2194bf66813"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-C",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:30.484Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "gamma-gamma-endpoint-selection.lean:25-27 admits 'Not collected here: the non-existence of a scalar two-photon factorisation of a single Δ₃ on all three blocks. The neutral two-photon identities are the library capstone, included as the last conjunct for 1 < q ≤ 23/20'. Statement item 2 asserts that non-existence and Δ3Δ3^-1 = (1+h²)γ(h,0,0)γ(-h/(1+h²),0,0) 'in full H_3(q)'; item 3 asserts the neutral identity 'in every Hecke algebra H_n(q) (n ≥ 2) over K' for all q>0, but :77-78 has it only for 1<q≤23/20 via the capstone in one concrete model. Item 1's normal-form-rewrite and blockwise-conjugation invariance (reading3Confined_conj_iff) are not conjuncts. Remaining conjuncts are substantive and match.",
+        "notes": "Add conjuncts: reading3Confined_conj_iff; hopfMeson_neutral_eq_two_photon stated for any ring element s with s^2 = h s + 1 (covers every H_n, every q>0); the Δ3Δ3^-1 two-photon identity in H3. Prove the no-scalar-factorisation clause or drop it from the statement (move to a remark)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:45:30.484Z"
+}

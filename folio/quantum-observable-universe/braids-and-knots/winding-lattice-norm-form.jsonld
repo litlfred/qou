@@ -31,7 +31,7 @@
     "golden-ratio",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.QBeta.WindingLatticeNormForm.winding_lorentz_form",
+  "leanRef": "qou:QOU.QBeta.WindingLatticeNormForm.winding_lattice_norm_form",
   "text": "winding-lattice-norm-form.md",
   "provenance": "authored"
 }

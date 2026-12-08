@@ -115,6 +115,24 @@
         "reviewed_sha": "f84776ece33e7b2ccfa5cfa386fc4c0238ec4a2d",
         "severity": "major",
         "evidence": "Re-review after 13f8f3506. pion-half-figure-eight.lean (unchanged) still takes the trace and determinant of both operators as hypotheses and proves equality of characteristic data (tautology); the seminormal matrices and the products are never computed."
+      },
+      {
+        "field_hash": {
+          "md": "2cab8f87efeb",
+          "ts": "e2cd0dcda0b1",
+          "lean": "940bbd159540",
+          "lean_statement": "7b4c70509b70"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:19.117Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "QOU.BraidsAndKnots.pion_half_figure_eight_traces (braids-and-knots/pion-half-figure-eight.lean:47), sorry-free: on explicit 2x2 seminormal matrices pionS1/pionS2 it proves the braid relation, s2*s2inv = 1, and that (s1 s2)^2 s2 s1 and s1 s2inv both have trace -(h^2+1) and det 1 — so equal characteristic polynomials and the first displayed claim (equal eigenvalue phases). The narrative's second claim, 'The figure-eight knot operator (σ_1σ_2^{-1})^2 is exactly the square of the rotation ρ(β_6)', is not proved: equal char polys do not give equal squares, and the matrix equality ρ(β_6) = ρ(σ_1σ_2^{-1}) (proof Step 2, via ρ(Δ^2) = I) is absent. The decl named for it is vacuous: 'theorem figure_eight_is_square_of_half : (1 : R) ^ 2 = 1 := by ring' (line 99), likewise pion_det_one '(-1 : ℤ) ^ 6 = 1'. Lean proves less than the statement.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
       }
     ],
     "proof-statement-integrity": [
@@ -2148,6 +2166,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T22:57:01.195Z",
+  "updated_at": "2026-12-07T23:53:19.117Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
