@@ -32,7 +32,7 @@ export default proposition({
         "`sl3_fund_wall_sources`; TL cell modules and branching (owner card 21:36Z): " +
         "`QOU.FluidDynamics.AetherTLCellTower.cellChar_incl`, `tlTower`, `tl_trace_incl`, " +
         "`tlTower_chi_one`; Markov property `AetherTLCellMarkov.tl_markov`; uniqueness " +
-        "`AetherTLCellMarkovJW.tlTower_indicator`, `tl_weights_unique'` (owner 23:11Z) (owner 2026-12-07 20:30Z: all representations and their characters; " +
+        "`AetherTLCellMarkovJW.tlTower_indicator`, `tl_weights_unique'` (owner 23:11Z); corpus MarkovTower: `AetherTLCellMarkovTower.aetherMarkovTower`, `tau_jw_two_routes`, `aether_nondegenerate` (owner 00:01Z) (owner 2026-12-07 20:30Z: all representations and their characters; " +
         "prove what is cited). Axioms: propext, Quot.sound (and Classical.choice for (c), (d)). " +
         "The sl3 wall sources of the closing paragraph are checked symbolically in " +
         "`computations/probes/aether_network_shunt/sl3_sources.py`, not in Lean. " +

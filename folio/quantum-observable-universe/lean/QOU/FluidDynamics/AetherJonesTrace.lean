@@ -77,7 +77,7 @@ branching rule, is a field of the structure `CellBranchingTower`.
 * (Now proved.) The Markov property of `Σ_j [j+1] χ_j` on `TLFin` with `δ = [2]` is
   `AetherTLCellMarkov.tl_markov`. The Jones–Wenzl indicator hypothesis is discharged, given
   `[i]` units, by `AetherTLCellMarkovJW.tlTower_indicator`, giving `tl_weights_unique'`.
-  Not built: a `MarkovTower` instance (`TemperleyLiebMarkovNondegenerate.lean`) from it.
+  The corpus `MarkovTower` is built from it in `AetherTLCellMarkovTower.aetherMarkovTower`.
 
 -- Ref: [jones1983]; [wenzl1988]; [goodman-delaharpe-jones1989]
 -/
