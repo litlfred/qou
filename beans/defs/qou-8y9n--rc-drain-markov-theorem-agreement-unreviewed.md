@@ -1,14 +1,14 @@
 ---
 # qou-8y9n
 title: 'RC drain: markov-theorem (agreement unreviewed)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - result-completeness
     - rc-vacuous
 created_at: 2026-12-07T23:47:45Z
-updated_at: 2026-12-08T00:01:28Z
+updated_at: 2026-12-08T00:23:00Z
 parent: qou-kmab
 ---
 
@@ -19,3 +19,6 @@ The block leaves the result-completeness findings (baseline entry drained), via 
 
 
 Review 2026-12-08: FAIL (vacuous), recorded in markov-theorem.qa.json. MarkovTheorem is an unproved Prop over a geometry-free LinkModel. Fix: provedIn birman1974 (case c), or conjecture with bean 37dd. Math fix: ask the owner on a card first.
+
+
+2026-12-08: fixed on branch claude/braids-knots-cheap-fixes-2026-12-08 (owner card 'Yes, cheap fixes first'); closes on merge.

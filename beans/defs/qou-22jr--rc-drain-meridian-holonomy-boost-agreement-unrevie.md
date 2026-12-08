@@ -1,14 +1,14 @@
 ---
 # qou-22jr
 title: 'RC drain: meridian-holonomy-boost (agreement unreviewed)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - result-completeness
     - rc-disagree
 created_at: 2026-12-07T23:47:45Z
-updated_at: 2026-12-08T00:01:32Z
+updated_at: 2026-12-08T00:22:57Z
 parent: qou-kmab
 ---
 
@@ -19,3 +19,6 @@ The block leaves the result-completeness findings (baseline entry drained), via 
 
 
 Review 2026-12-08: FAIL (disagree), recorded in meridian-holonomy-boost.qa.json. lean.ref is the hyperbola identity only; addition laws barEven_mul, barOdd_mul unreferenced. Fix: bundle. Math fix: ask the owner on a card first.
+
+
+2026-12-08: fixed on branch claude/braids-knots-cheap-fixes-2026-12-08 (owner card 'Yes, cheap fixes first'); closes on merge.

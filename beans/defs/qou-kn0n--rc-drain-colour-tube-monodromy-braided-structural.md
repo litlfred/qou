@@ -3,10 +3,11 @@
 title: 'RC drain: colour-tube-monodromy-braided (structural conjecture-untracked)'
 status: in-progress
 type: task
+priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:47:49Z
-updated_at: 2026-12-07T23:47:49Z
+updated_at: 2026-12-08T00:23:01Z
 parent: qou-kmab
 ---
 
@@ -14,3 +15,6 @@ folio/quantum-observable-universe/braids-and-knots/colour-tube-monodromy-braided
 
 ## Done when
 The block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.
+
+
+2026-12-08: fixed on branch claude/braids-knots-cheap-fixes-2026-12-08 (owner card 'Yes, cheap fixes first'); closes on merge.

@@ -1,14 +1,14 @@
 ---
 # qou-9adr
 title: 'RC drain: jones-markov-trace (agreement stale)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - result-completeness
     - rc-disagree
 created_at: 2026-12-07T23:47:44Z
-updated_at: 2026-12-08T00:01:31Z
+updated_at: 2026-12-08T00:23:00Z
 parent: qou-kmab
 ---
 
@@ -19,3 +19,6 @@ The block leaves the result-completeness findings (baseline entry drained), via 
 
 
 Review 2026-12-08: FAIL (disagree), recorded in jones-markov-trace.qa.json. Lean is existence on H_3 only; statement is all n with uniqueness, weights, TL_n, Jones polynomial. Fix: provedIn jones1987 (case c), or narrow to n=3. Math fix: ask the owner on a card first.
+
+
+2026-12-08: fixed on branch claude/braids-knots-cheap-fixes-2026-12-08 (owner card 'Yes, cheap fixes first'); closes on merge.
