@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "rem:skein-decomposition",
     "thm:weight-decomposition-exists",
-    "thm:categorical-reeb-exists",
+    "conj:categorical-reeb-exists",
     "thm:aether-parameter-exists",
   ],
   computation: {

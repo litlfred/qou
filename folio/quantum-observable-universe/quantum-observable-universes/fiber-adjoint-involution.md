@@ -1,15 +1,18 @@
-The Frobenius form $\int_A \colon A \to \mathbf{1}$ induces an isomorphism $A \xrightarrow{ \sim } A^{\vee}$. Under this self-duality, the :refterm[projective line object]{#projective-line-object} $\mathbb{P}(V)$ embeds into the adjoint object $\mathrm{Ad}(A)$ as the coadjoint orbit of a highest-weight vector. The embedding $\sigma \colon \mathbb{P}(V) \hookrightarrow \mathrm{Ad}(A)$ and its inverse on the orbit determine each other, so $\mathbb{P}(V)$ is recovered from $\mathrm{Ad}(A)$ and conversely; the traceless part $2\sigma(\rho)$ of each rank-$1$ projector $\rho$ is an involution of $V$. If the gauge group $G$ acts irreducibly on $\mathrm{Ad}(A)$, as it does when $G = \mathrm{SU}(2)$, then by Schur's lemma the observability condition $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ holds.
+Let $K$ be a field and $A$ a finite-dimensional $K$-algebra.
+
+1. *Self-duality.* If the Frobenius form $\int_A \colon A \to K$ makes the pairing $(a, b) \mapsto \int_A \mu(a \otimes b)$ non-degenerate, then $a \mapsto \int_A \mu(a \otimes -)$ is an isomorphism $A \xrightarrow{\sim} A^{\vee}$.
+2. *The involution and its inverse.* Suppose $2$ is invertible in $K$, and let $\rho$ be a projector of trace $1$ on a two-dimensional fibre, $\rho^2 = \rho$ and $\operatorname{tr}\rho = 1$. Then $2\rho - \mathrm{id}_V$ is an involution of $V$, the shift $\sigma(\rho) = \rho - \tfrac12\mathrm{id}_V$ is traceless, and $\rho = \sigma(\rho) + \tfrac12\mathrm{id}_V$, so $\sigma$ is injective on such projectors; it sends a point of the :refterm[projective line object]{#projective-line-object} $\mathbb{P}(V)$, a rank-1 projector, into the traceless part $\mathrm{Ad}(A)$.
+3. *Observability for $\mathfrak{sl}_2$.* Over a domain in which $2 \neq 0$, the adjoint module of $\mathfrak{sl}_2$ has no nonzero invariant vector, so $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ when $\mathrm{Ad}(A)$ is the adjoint representation of $\mathfrak{sl}_2$.
+
+That the image of $\sigma$ is the coadjoint orbit of a highest-weight vector, and that observability holds for every gauge group acting irreducibly on $\mathrm{Ad}(A)$, is the [fibre–adjoint orbit conjecture](#conj:fiber-adjoint-involution-conjecture).
 
 ```tex
 \begin{equation}\label{eq:fiber-adjoint-involution-diagram}
 \begin{tikzcd}[row sep=2.5em, column sep=3em]
   \mathbb{P}(V)
     \ar[r, hook, "\sigma"]
-    \ar[d, "\cong"']
   & \mathrm{Ad}(A)
     \ar[d, hook, "a \mapsto \int_A \mu(a \otimes -)"'] \\
-  G/T
-    \ar[r, hook, "\text{coadjoint orbit}"]
   & A^{\vee}
 \end{tikzcd}
 \end{equation}

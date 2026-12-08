@@ -8,7 +8,7 @@ export default remark({
   uses: [
     "def:q-dilogarithm",
     "conj:phi-q-aj-machinery-identification",
-    "prop:dilog-pentagon-is-associator",
+    "conj:dilog-pentagon-is-associator",
     "prop:q-dilogarithm-unique",
   ],
   cites: ["faddeev_kashaev1994", "faddeev-kashaev-volkov2000", "baseilhac-benedetti-fibred", "terashima-yamazaki2013"],

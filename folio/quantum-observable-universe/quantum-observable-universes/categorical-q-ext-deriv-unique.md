@@ -1,15 +1,12 @@
-Let $\pi_V = \varTheta_A \wedge \iota_\xi$ be the :refterm[contact projection]{#contact-projection} of the [categorical Reeb derivation](#def:categorical-reeb), assumed idempotent, and $\pi_H = \mathrm{id} - \pi_V$. Given fixed $d$, $\pi_V$, and $q$, the
-[categorical $q$-exterior derivative](#def:categorical-q-ext-deriv)
+Let $\mathbf{C}$ be a preadditive category linear over a commutative ring $R$, let $q \in R$ be a unit, and let $d \colon X \to Y$ and $\pi_V \colon Y \to Y$ be morphisms of $\mathbf{C}$ with $\pi_V$ idempotent, $\pi_V \circ \pi_V = \pi_V$. Put $\pi_H = \mathrm{id}_Y - \pi_V$. Then
 
 $$
-  d_q \;=\; q^{-1} d + (1 - q^{-1})  \pi_V \circ d
+  d_q \;=\; q^{-1} d + (1 - q^{-1})\, \pi_V \circ d
 $$
 
-is the unique morphism $D \colon \Omega^k(A) \to \Omega^{k+1}(A)$ satisfying:
+is the unique morphism $D \colon X \to Y$ satisfying:
 
 1. $\pi_H \circ D = q^{-1}\, \pi_H \circ d$: the horizontal part of the output is the horizontal part of $d$, rescaled by $q^{-1}$;
 2. $\pi_V \circ D = \pi_V \circ d$: the vertical part of the output is the vertical part of $d$.
 
-Equivalently, $d_q = T_q \circ d$ with $T_q = q^{-1}\pi_H + \pi_V$. The conditions constrain the components of the output of $d_q$, not its restriction to horizontal or vertical inputs: for any form $\alpha$, $d_q\alpha - q^{-1}d\alpha = (1 - q^{-1})\,\pi_V d\alpha$, which need not vanish when $\alpha$ is horizontal.
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs: real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the :refterm[aether parameter]{#aether-parameter} $q_0$. Any generic categorical or $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
+In particular, when the :refterm[contact projection]{#contact-projection} $\pi_V = \varTheta_A \wedge \iota_\xi$ of the [categorical Reeb derivation](#def:categorical-reeb) is idempotent on $\Omega^{k+1}(A)$, the [categorical $q$-exterior derivative](#def:categorical-q-ext-deriv) $d_q \colon \Omega^k(A) \to \Omega^{k+1}(A)$ is the unique morphism with (1) and (2).
