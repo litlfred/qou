@@ -11,4 +11,11 @@ export default conjecture({
   lean: { ref: "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount" },
   uses: ["conj:three-strand-port-cap", "conj:bond-uses-one-fundamental-port"],
   tags: ["nuclear-binding"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-iqgk: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

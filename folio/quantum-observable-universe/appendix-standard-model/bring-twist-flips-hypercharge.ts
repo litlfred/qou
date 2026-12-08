@@ -21,5 +21,11 @@ export default proposition({
         "action as a source of the hypercharge sign; other upstream sources are not " +
         "excluded. The sign stays open. Bean qou-h0zz.",
     },
+    {
+      kind: "note",
+      date: "2026-12-07",
+      body:
+        "Item 2 narrowed to the elements twist_flips_Y_colour / twist_flips_Y_isospin / twist_fixes_Y_even check: (01), (34), (01)(34) generate a Klein four-group, not S3 x S2. The sign-character statement on all twelve elements is moved to a Remark pointing to prop:hypercharge-sign-is-bring-orientation, where BringOrientation.twist_colourIsospin proves it (not added to uses: that block already uses this one). Review sm1 (disagree).",
+    },
   ],
 });
