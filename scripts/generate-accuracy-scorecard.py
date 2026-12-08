@@ -102,6 +102,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json", "§3.5a, §4"),
     ("computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json", "§2, §3.4a"),
     ("computations/probes/neutron-outer-rc-and-ft-ratio-probe.witness.json", "§3.4a (tau_n outer-correction row, conditional)"),
+    ("computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json", "§3.4a, §4 (superallowed Ft and Lambda_FCC nuclear beta half-life rows, conditional)"),
     ("computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json", "§3.4a (mu_p/mu_n row, conditional)"),
     ("computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json", "§2, §3.3a, §3.7a, §4"),
     ("computations/probes/beta_error_floor/beta-error-floor.witness.json", "§1b (error floors and what to expect for beta-decay Q)"),
@@ -1944,12 +1945,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     beta_bench_specs = [
         ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`); covariant unit $m_e[2]_q^2/m_{\\mathrm{rw}}$ with tower (owner 2026-12-07, premise H and K2; was U-1) ([energy scale](folio/quantum-observable-universe/nuclear-interactions/energy-scale-planck.md)); **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$, per-state normalisation $([2]_q^3/3)$ (owner 2026-12-05) ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md))"),
-        ("${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$", "Bare monotone transfer-matrix skein shift", "qbeta_3H_MeV", "Zero-fit TM proxy"),
-        ("${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$", "Bare monotone transfer-matrix skein shift", "qbeta_14C_MeV", "Zero-fit TM proxy (`-8.11%`)"),
-        ("${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$", "Bare monotone transfer-matrix skein shift", "qbeta_60Co_MeV", "Zero-fit TM proxy"),
-        ("${}^{90}\\mathrm{Sr} \\to {}^{90}\\mathrm{Y}$", "Bare monotone transfer-matrix skein shift", "qbeta_90Sr_MeV", "Zero-fit TM proxy"),
-        ("${}^{137}\\mathrm{Cs} \\to {}^{137}\\mathrm{Ba}$", "Bare monotone transfer-matrix skein shift", "qbeta_137Cs_MeV", "Zero-fit TM proxy"),
-        ("${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$", "Bare monotone transfer-matrix skein shift", "qbeta_210Bi_MeV", "Zero-fit TM proxy"),
+        ("${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$", "Bare monotone transfer-matrix skein shift", "qbeta_3H_MeV", "Per-quark step scale $3c = \\hbar_q m_e$ (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
+        ("${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$", "Bare monotone transfer-matrix skein shift", "qbeta_14C_MeV", "Per-quark step scale $3c = \\hbar_q m_e$ (`BetaTransferMatrixPerQuarkScaleClass`; `-8.11%`)"),
+        ("${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$", "Bare monotone transfer-matrix skein shift", "qbeta_60Co_MeV", "Per-quark step scale $3c = \\hbar_q m_e$ (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
+        ("${}^{90}\\mathrm{Sr} \\to {}^{90}\\mathrm{Y}$", "Bare monotone transfer-matrix skein shift", "qbeta_90Sr_MeV", "Per-quark step scale $3c = \\hbar_q m_e$ (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
+        ("${}^{137}\\mathrm{Cs} \\to {}^{137}\\mathrm{Ba}$", "Bare monotone transfer-matrix skein shift", "qbeta_137Cs_MeV", "Per-quark step scale $3c = \\hbar_q m_e$ (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
+        ("${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$", "Bare monotone transfer-matrix skein shift", "qbeta_210Bi_MeV", "Per-quark step scale $3c = \\hbar_q m_e$ (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
     ]
     beta_bench_rows: list[str] = []
     for b_lbl, b_form, b_key, b_stat in beta_bench_specs:
@@ -2178,6 +2179,52 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(taun_out_s, 2)} s` | `{_fmt_fixed(taun_exp_s, 1)} ± {_fmt_fixed(taun_unc_s, 1)} s` | "
             f"`{_fmt_rel_human(taun_out_rel)}` | `{_fmt_ppq(taun_out_rel)}` | `{_fmt_fixed(taun_out_pull, 1, signed=True)}σ` | "
             f"{_st('tau_n_outer')}: outer radiative correction only (`OuterRadiativeDressingClass`, no instance); inner $\\Delta_R^V$ and $\\delta_{{\\mathrm{{RC}}}}^{{\\lambda}}$ not included |"
+        ),
+    ])
+    gtw = loaded["computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json"]["data"]
+    gt_ft = gtw["superallowed_00"]
+    gt_3h = gtw["nuclide_halflives"]["3H"]
+    gt_cs = gtw["nuclide_halflives"]["137Cs"]
+    gt_coh = gtw["cohort_summary"]
+    ft00_pred = _m(gt_ft["Ft_pred_s"])
+    ft00_exp = _m(gt_ft["Ft_exp_s"])
+    ft00_unc = _m(gt_ft["Ft_exp_unc_s"])
+    ft00_rel = _m(gt_ft["Ft_rel_err"])
+    ft00_pull = _m(gt_ft["Ft_z_pull"])
+    t3h_pred = _m(gt_3h["t_half_pred_s"])
+    t3h_exp = _m(gt_3h["t_half_exp_s"])
+    t3h_unc = _m(gt_3h["t_half_exp_unc_s"])
+    t3h_rel = _m(gt_3h["rel_err"])
+    t3h_pull = _m(gt_3h["z_pull"])
+    t3h_beff = _m(gt_3h["B_eff"])
+    tcs_pred = _m(gt_cs["t_half_pred_s"])
+    tcs_exp = _m(gt_cs["t_half_exp_s"])
+    tcs_unc = _m(gt_cs["t_half_exp_unc_s"])
+    tcs_rel = _m(gt_cs["rel_err"])
+    tcs_pull = _m(gt_cs["z_pull"])
+    gt_mean_dex = _m(gt_coh["mean_abs_dex"])
+    gt_med_dex = _m(gt_coh["median_abs_dex"])
+    beta_bench_rows.extend([
+        (
+            f"| Superallowed $0^+ \\to 0^+$ comparative half-life $\\mathcal{{F}}t$ | "
+            f"$K_\\beta / (2\\,\\|V_{{ud}}(q_0)\\|^2)$ ($\\|M_{{\\mathrm{{F}}}}\\|^2 = 2, \\|M_{{\\mathrm{{GT}}}}\\|^2 = 0$) | "
+            f"`{_fmt_fixed(ft00_pred, 2)} s` | `{_fmt_fixed(ft00_exp, 2)} ± {_fmt_fixed(ft00_unc, 2)} s` | "
+            f"`{_fmt_rel_human(ft00_rel)}` | `{_fmt_ppq(ft00_rel)}` | `{_fmt_fixed(ft00_pull, 1, signed=True)}σ` | "
+            f"{_st('ft_00_superallowed')}: tree-level Bring–Schwinger $G_F$ and Cayley $\\|V_{{ud}}\\|$ (`FccGamowTellerSelectionClass`, no instance; zero fit; Hardy–Towner 2020 world average, inner $\\Delta_R^V$ not included) |"
+        ),
+        (
+            f"| Triton $K_3$ mirror half-life $t_{{1/2}}({{}}^3\\mathrm{{H}} \\to {{}}^3\\mathrm{{He}})$ | "
+            f"$K_\\beta / (\\|V_{{ud}}\\|^2 B_{{\\mathrm{{eff}}}} f_C)$, proved $\\|M_{{\\mathrm{{F}}}}\\|^2 = 1, \\|M_{{\\mathrm{{GT}}}}\\|^2 = 3$ ($B_{{\\mathrm{{eff}}}} = {_fmt_fixed(t3h_beff, 5)}$) | "
+            f"`{_fmt_sci(t3h_pred, 4)} s` | `{_fmt_sci(t3h_exp, 4)} ± {_fmt_sci(t3h_unc, 1)} s` | "
+            f"`{_fmt_rel_human(t3h_rel)}` | `{_fmt_ppq(t3h_rel)}` | `{_fmt_fixed(t3h_pull, 1, signed=True)}σ` | "
+            f"{_st('t_half_3h_mirror')}: 64-state $K_3$ Slater quartet (`mirrorHalf_su4_casimir_three`) + Dirac–Coulomb $f_C$ at measured `AME2020` $Q_{{\\beta^-}} = 18.592\\;\\mathrm{{keV}}$ (`FccGamowTellerSelectionClass`, no instance; zero fit) |"
+        ),
+        (
+            f"| First-forbidden unique $t_{{1/2}}({{}}^{{137}}\\mathrm{{Cs}} \\to {{}}^{{137}}\\mathrm{{Ba}}^*)$ | "
+            f"$1\\mathrm{{u}}$ $\\Delta n_{{\\mathrm{{osc}}}} = 1$ ($1h_{{11/2}} \\to 2d_{{3/2}}$), proved Mayer–Jensen $S_{{\\mathrm{{MJ}}}} = 1/48$ | "
+            f"`{_fmt_sci(tcs_pred, 4)} s` | `{_fmt_sci(tcs_exp, 3)} ± {_fmt_sci(tcs_unc, 1)} s` | "
+            f"`{_fmt_rel_human(tcs_rel)}` | `{_fmt_ppq(tcs_rel)}` | `{_fmt_fixed(tcs_pull, 1, signed=True)}σ` | "
+            f"{_st('t_half_137cs_1u')}: Behrens–Bühring $1\\mathrm{{u}}$ shape factor at `ENSDF` endpoint `513.97 keV` (`FccGamowTellerSelectionClass`, no instance; zero fit; `6`-nuclide cohort mean `{_fmt_fixed(gt_mean_dex, 3)} dex` / median `{_fmt_fixed(gt_med_dex, 3)} dex`) |"
         ),
     ])
 

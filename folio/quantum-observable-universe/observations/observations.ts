@@ -173,6 +173,8 @@ export default chapter({
         "uniform-sphere-fcc-charge",
         "alpha-preformation-unity",
         "neutron-outer-radiative-dressing",
+        "beta-transfer-matrix-per-quark-scale",
+        "fcc-gamow-teller-halflife-selection",
       ],
     }),
     section({

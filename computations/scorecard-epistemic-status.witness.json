@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T17:49:01.476175+00:00",
-  "commitSha": "ba01ba5da9033ceb0cd45e22c878d6b01b46acaf",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-08T14:42:44.253542+00:00",
+  "commitSha": "7b3b3c30d684204a0b34895d40a5f487c9518911",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 10,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "10cf8924f37c",
-  "scriptCommitSha": "cc4a3050b9ec22ff9118b16a9b8f5d4d7d0e49aa",
+  "scriptHash": "5ae6b3ecfedd",
+  "scriptCommitSha": "d02b06bf16a75e692497014186e391c47ab7c9bd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -1190,12 +1190,20 @@
         "gloss": "fixed 90 degrees with no q: the pure-p base is chosen per molecule (s-channel excluded for the third row) while H2O uses the q-weighted AX2E2 model; where the sp3/pure-p switch sits is open (computations/hybridization_sp_gap_braid.py, STILL OPEN)"
       },
       "beta_tm_rows": {
-        "status": "Unclassified",
-        "derivation_status": "unclassified",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
-        "basis": "computations/spectral_decomposition_qvalue_d.py",
-        "basis_excerpt": "This producer evaluates the PUBLISHED formula",
-        "gloss": "zero-fit proxy; not yet classified. Form (a) |log_q(P_dau/P_par)| hbar_q m_e/3 is the one scored; form (b) |ln(P_dau/P_par)| m_e/3 is the deprecated normalisation; form (c), the q-weighted channel model of qvalue-derivation-chain.md, is a separate unadopted model. The scale constant c = hbar_q m_e/(3 ln q) is chosen, not derived (LogFormUniqueness leaves c free)"
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
+        "basis_excerpt": "class BetaTransferMatrixPerQuarkScaleClass",
+        "gloss": "bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; LogFormUniqueness forces the c log form and leaves c free, so these six rows are conditional on the three-valence-quark Habiro step scale 3 c = (1 - q^-1) m_e (BetaTransferMatrixPerQuarkScaleClass, no instance)",
+        "conjectures": [
+          {
+            "label": "conj:beta-transfer-matrix-per-quark-scale",
+            "md": "folio/quantum-observable-universe/observations/beta-transfer-matrix-per-quark-scale.md",
+            "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.BetaTransferMatrixPerQuarkScaleClass",
+            "title": "Per-quark Habiro step scale $3c = \\hbar_q m_e$ of the bare monotone transfer-matrix beta shift"
+          }
+        ]
       },
       "q_beta_free_neutron": {
         "status": "Conditional",
@@ -1570,6 +1578,146 @@
         ],
         "name": "neutron lifetime with outer correction"
       },
+      "ft_00_superallowed": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
+        "basis_excerpt": "class FccGamowTellerSelectionClass",
+        "gloss": "superallowed 0+ -> 0+ comparative half-life Ft = K_beta / (2 |V_ud(q_0)|^2) with |M_F|^2 = 2, |M_GT|^2 = 0 (3113.46 s vs Hardy-Towner 3072.27 +/- 0.72 s, +1.34%); zero fitted parameter, conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass (inner radiative correction Delta_R^V not included)",
+        "conjectures": [
+          {
+            "label": "conj:electroweak-vev-fixed-point",
+            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
+            "title": "The electroweak scale is the Bring–Schwinger fixed point"
+          },
+          {
+            "label": "conj:weak-axial-cabibbo-cayley",
+            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
+            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
+          },
+          {
+            "label": "conj:fcc-gamow-teller-halflife-selection",
+            "md": "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-selection.md",
+            "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
+            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "v_weak",
+            "verified": true,
+            "note": "Fermi constant from the Bring-Schwinger fixed point"
+          },
+          {
+            "row": "v_ud_cayley",
+            "verified": true,
+            "note": "Cabibbo matrix element at the base point"
+          }
+        ]
+      },
+      "t_half_3h_mirror": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
+        "basis_excerpt": "class FccGamowTellerSelectionClass",
+        "gloss": "triton K_3 mirror-doublet half-life t_{1/2}(3H -> 3He) with proved 64-state Slater matrix elements |M_F|^2 = 1, |M_GT|^2 = 3 (B_eff = 1 + 3 g_A^(0)(q_0)^2 = 5.72134) and Dirac-Coulomb phase space at measured AME2020 endpoint (3.7712e8 s vs 3.8878e8 s, -3.00%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass",
+        "conjectures": [
+          {
+            "label": "conj:electroweak-vev-fixed-point",
+            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
+            "title": "The electroweak scale is the Bring–Schwinger fixed point"
+          },
+          {
+            "label": "conj:weak-axial-cabibbo-cayley",
+            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
+            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
+          },
+          {
+            "label": "conj:fcc-gamow-teller-halflife-selection",
+            "md": "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-selection.md",
+            "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
+            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "v_weak",
+            "verified": true,
+            "note": "Fermi constant from the Bring-Schwinger fixed point"
+          },
+          {
+            "row": "g_a_zero",
+            "verified": true,
+            "note": "axial coupling at the base point"
+          },
+          {
+            "row": "v_ud_cayley",
+            "verified": true,
+            "note": "Cabibbo matrix element at the base point"
+          },
+          {
+            "row": "alpha_form_b",
+            "verified": false,
+            "note": "Dirac-Coulomb phase space uses the one-loop Form B alpha"
+          }
+        ]
+      },
+      "t_half_137cs_1u": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
+        "basis_excerpt": "class FccGamowTellerSelectionClass",
+        "gloss": "first-forbidden unique 137Cs -> 137Ba*(11/2-) half-life (Delta n_osc = 1, 1h_{11/2} -> 2d_{3/2}, proved Mayer-Jensen S_MJ = 1/48, Behrens-Buhring 1u shape factor at ENSDF endpoint: 1.0391e9 s vs 9.490e8 s, +9.49%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass",
+        "conjectures": [
+          {
+            "label": "conj:electroweak-vev-fixed-point",
+            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
+            "title": "The electroweak scale is the Bring–Schwinger fixed point"
+          },
+          {
+            "label": "conj:weak-axial-cabibbo-cayley",
+            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
+            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
+          },
+          {
+            "label": "conj:fcc-gamow-teller-halflife-selection",
+            "md": "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-selection.md",
+            "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
+            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "v_weak",
+            "verified": true,
+            "note": "Fermi constant from the Bring-Schwinger fixed point"
+          },
+          {
+            "row": "g_a_zero",
+            "verified": true,
+            "note": "axial coupling at the base point"
+          },
+          {
+            "row": "v_ud_cayley",
+            "verified": true,
+            "note": "Cabibbo matrix element at the base point"
+          },
+          {
+            "row": "alpha_form_b",
+            "verified": false,
+            "note": "Behrens-Buhring 1u Dirac-Coulomb phase space uses the one-loop Form B alpha"
+          }
+        ]
+      },
       "bbn_mass5_gap": {
         "status": "Derived",
         "derivation_status": "derived",
@@ -1725,8 +1873,8 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 45,
-      "Unclassified": 9
+      "Conditional": 49,
+      "Unclassified": 8
     },
     "conditional_without_paper_conjecture": [],
     "mass_binding_inventory": {
