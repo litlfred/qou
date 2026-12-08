@@ -20,8 +20,25 @@
         "severity": "minor",
         "evidence": "staged-surreal-lawvere-cuts.md:5 '*Let $R$ be a commutative ring. Then:*' vs lean/QOU/Core/StagedSurrealLawvereCut.lean:903 '(∀ (P : Polynomial ℚ) (N : ℕ) (x : ℚ) (m : ℤ), ...' and :905 '(∀ (P : Polynomial ℚ) (N : ℕ) (x : ℚ), 1 ≤ N →'; staged-surreal-lawvere-cuts-proof.md:13 'the declaration named for the theorem is the $W_0$-to-$W_2$ obstruction'",
         "notes": "staged_surreal_lawvere_cuts bundles all three parts sorry-free; Parts 2-3 match (Hom, W0/W2 classes, Liouville exclusion, Kashaev positivity and norms 13/27/2096/1332731). But Part 1 is stated for an arbitrary commutative ring R while the bundle states support and extreme coefficients only over Q (the generic lemmas exist in the module but are not what the ref says); the proof's closing paragraph also misdescribes the ref as the W0-to-W2 obstruction."
+      },
+      {
+        "field_hash": {
+          "md": "40e7339fc853",
+          "ts": "0424fa9e9443",
+          "lean": "69df3ed17fe6",
+          "lean_statement": "51bd325bbe8b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:25:14.283Z",
+        "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
+        "notes": "staged_surreal_lawvere_cuts now states Part 1 support and both extreme coefficients over any CommRing R (Type 0) and the x=2 non-vanishing over Q, plus cross-stage soundness, staged Liouville exclusion, no Hom W0->W2, Kashaev positivity and norms 13/27/2096/1332731; the proof's closing paragraph now describes the bundle correctly. Sorry-free, standard axioms."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:55:58.519Z"
+  "updated_at": "2026-12-08T01:25:14.283Z"
 }
