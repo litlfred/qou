@@ -1,5 +1,6 @@
 import QOU.GrobnerShirshov.HeckeChainNormalForm
 import Mathlib.Tactic.FinCases
+import QOU.BraidsAndKnots.GSNormalForm
 
 /-!
 # Every reduction of the block-ordered element uses the Hecke rule only
@@ -330,5 +331,35 @@ theorem chainXi_L3_needs_two_steps (hn : 0 < 2) :
     rw [key _ (by decide) (by decide) (by decide), coeff_L3]; simp
 
 end StepCount
+
+/-! ### The proposition, bundled -/
+
+section Bundle
+
+variable {n : ℕ} (hp : HeckeParams)
+
+/-- **`prop:tm-gs-normal-form`, bundled.** For the block-ordered element `Ξ` on `n = A − 1`
+generators, with real crossing coefficients and the real Hecke parameter of `hp`:
+`Ξ` minus the chain form lies in the two-sided ideal of the Hecke relations alone; every
+reduction sequence of `Ξ` in the completed system is a Hecke-only sequence; `Ξ` has a normal
+form and every normal form is the chain form (up to `CoeffEq`); and the block-multiplication
+budget is `C(A,2) − (A − 1) = C(A − 1, 2)`. -/
+theorem tm_gs_normal_form_full (hn : 0 < n) (L : Fin n → List (ℝ × ℝ)) :
+    TwoIdeal (heckeOnlySet hp) (chainXi L - chainForm hp L)
+      ∧ (∀ {g : AlgElement (HeckeGen n) ℝ},
+          MultiStepReduction (heckeOrder n) (heckeCompletedRewritingSystem n hn hp)
+            (ofMA (chainXi L)) g →
+          MultiStepReduction (heckeOrder n) (heckeOnlySystem n hn hp) (ofMA (chainXi L)) g)
+      ∧ (∃ nf, ReducesToNF (heckeOrder n) (heckeCompletedRewritingSystem n hn hp)
+          (ofMA (chainXi L)) nf ∧ CoeffEq nf (ofMA (chainForm hp L)))
+      ∧ (∀ nf : AlgElement (HeckeGen n) ℝ,
+          ReducesToNF (heckeOrder n) (heckeCompletedRewritingSystem n hn hp)
+            (ofMA (chainXi L)) nf → CoeffEq nf (ofMA (chainForm hp L)))
+      ∧ (n + 1).choose 2 - n = n.choose 2 := by
+  obtain ⟨h1, h2, h3⟩ := tm_gs_normal_form hp hn L
+  refine ⟨h1, fun h => chainXi_every_reduction_heckeOnly hp hn L h, h2, h3, ?_⟩
+  simpa using QOU.TransferMatrices.GSNormalForm.heckeStepBound (A := n + 1) (by omega)
+
+end Bundle
 
 end QOU.GrobnerShirshov.Diamond
