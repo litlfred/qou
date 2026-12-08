@@ -112,6 +112,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/beta_difference_scaling/beta-difference-slope-cas.witness.json", "§3.4b (SU(4) Casimir column isospin slope, comparison only)"),
     ("computations/probes/annular-blob-coulomb-and-sylvester-qvalue-probe.witness.json", "§3.4b, §3.5b, §4"),
     ("computations/probes/level-3a-isobaric-symmetry-parabola.witness.json", "§3.4b, §4 (two-row T(T+1) parabola & FCC Pauli kinetic symmetry, comparison)"),
+    ("computations/probes/type-b-higgs-pole-split-probe.witness.json", "§2, §3.1a (Type-B boundary pole m_mu and strong n-p companion rows, conditional)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -1055,6 +1056,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     slope_cas = loaded["computations/probes/beta_difference_scaling/beta-difference-slope-cas.witness.json"]["data"]
     abs_w = loaded["computations/probes/annular-blob-coulomb-and-sylvester-qvalue-probe.witness.json"]["data"]
     l3a = loaded["computations/probes/level-3a-isobaric-symmetry-parabola.witness.json"]["data"]
+    tbhp = loaded["computations/probes/type-b-higgs-pole-split-probe.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -1562,9 +1564,43 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(pull, 2)}σ` | {b100} | {status_txt}; agreement {_ag(rid, pull)} |"
         )
 
+    tbhp_g4 = tbhp["gap4_strong_np_isospin_split"]
+    tbhp_g6 = tbhp["gap6_proton_muon_type_b_counterterm"]
+    mmu_tb_pred = _m(tbhp_g6["m_mu_type_b_pred_MeV"])
+    mmu_tb_exp = _m(tbhp_g6["exp_codata2022_direct_MeV"])
+    mmu_tb_sexp = _m(tbhp_g6["sigma_exp_codata2022_direct_MeV"])
+    mmu_tb_spred = _m(tbhp_g6["m_mu_type_b_sigma_pred_MeV"])
+    mmu_tb_ppb = _m(tbhp_g6["type_b_rel_ppb_vs_direct_MeV"])
+    mmu_tb_rel = mmu_tb_ppb / TEN_9
+    mmu_tb_pull = _m(tbhp_g6["type_b_pull_sigma_vs_direct_MeV"])
+    mmu_tb_dk = _m(tbhp_g6["delta_k_at_bare_q0_dimless"])
+    mmu_tb_12mdk = _m(tbhp_g6["twelve_minus_delta_k_at_bare_q0"])
+    mmu_tb_epole_kev = _m(tbhp_g6["delta_E_pole_on_proton_pin_keV"])
+    dm_tb_pred = _m(tbhp_g4["pred_MeV"])
+    dm_tb_spred = _m(tbhp_g4["sigma_pred_MeV"])
+    dm_tb_exp = _m(tbhp_g4["exp_bmw2015_qcd_MeV"])
+    dm_tb_sstat = _m(tbhp_g4["sigma_exp_bmw2015_stat_MeV"])
+    dm_tb_ssyst = _m(tbhp_g4["sigma_exp_bmw2015_syst_MeV"])
+    dm_tb_scomb = _m(tbhp_g4["sigma_exp_bmw2015_comb_MeV"])
+    dm_tb_rel = _m(tbhp_g4["rel_err_vs_bmw2015"])
+    dm_tb_pull_stat = _m(tbhp_g4["pull_vs_bmw2015_stat_sigma"])
+    dm_tb_pull_comb = _m(tbhp_g4["pull_vs_bmw2015_comb_sigma"])
+
     elem_rows = [
         _elem_row("Electron $m_e$", "m_e_MeV", "m_e", _st("m_e") + ": calibration input 1", rid="m_e"),
         _elem_row("Muon $m_\\mu$", "m_mu_MeV", "m_mu", _st("m_mu") + " on the muon-ratio relation $m_\\mu/m_e = \\operatorname{Vol}(4_1)/\\hbar_q^2$ (ruled a calibration, #9952) and on the proton identity fixing $q_0$; the residual is that identity's (the $12$ would need to be $11.99955$)", rid="m_mu"),
+        (
+            f"| Type-B boundary pole muon $m_\\mu$ | `{_fmt_mev_11sig(mmu_tb_pred)} MeV` | "
+            f"`{_fmt_mev_11sig(mmu_tb_exp)} ± {_fmt_sci(mmu_tb_sexp, 2)} MeV` | "
+            f"`{_fmt_sci(mmu_tb_spred, 3)} MeV` | `{_fmt_rel_human(mmu_tb_rel)}` | `{_fmt_ppq(mmu_tb_rel)}` | "
+            f"**`{_fmt_fixed(mmu_tb_pull, 3, signed=True)}σ`** | No | "
+            f"{_st('m_mu_type_b')}: per-quark Type-B Markov boundary counterterm $12 - \\delta k(q_0) = {_fmt_fixed(mmu_tb_12mdk, 5)}$ "
+            f"($\\delta k = -\\tfrac{{1}}{{3}}\\operatorname{{tr}}_M((V^3-1)(D_1-1))(8G) = {_fmt_fixed(mmu_tb_dk, 7)}$, "
+            f"$+{_fmt_fixed(mmu_tb_epole_kev, 6)}\\;\\mathrm{{keV}}$ on $\\Lambda_q = 8 G m_e$; factor-$10^3$ keV-vs-MeV unit audit, zero free parameters), "
+            f"moving proton-pinned $m_\\mu$ from $+211.206\\;\\mathrm{{ppb}}$ to ${_fmt_fixed(mmu_tb_ppb, 3, signed=True)}\\;\\mathrm{{ppb}}$ "
+            f"(${_fmt_fixed(mmu_tb_pull, 3, signed=True)}\\sigma_{{\\mathrm{{exp}}}}$, companion row leaving scored $m_\\mu$ unchanged); "
+            f"agreement {_ag('m_mu_type_b', mmu_tb_pull)} |"
+        ),
         (
             f"| Tau/electron $m_\\tau / m_e$ | `{_fmt_fixed(mtau_pred, 6)}` | "
             f"`{_fmt_fixed(mtau_exp_cod, 2)} ± {_fmt_fixed(mtau_sig_cod, 2)}` | "
@@ -1579,6 +1615,19 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input 2 ($q_0$ pin)", rid="m_p"),
         _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); covariant unit $m_e[2]_q^2/m_{\\mathrm{rw}}$ with tower (owner 2026-12-07, premise H and K2; was U-1); **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); per-state normalisation $([2]_q^3/3)\\,\\lvert\\operatorname{tr} V^3\\rvert$ (owner 2026-12-05)", rid="m_n"),
         _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); covariant unit $m_e[2]_q^2/m_{\\mathrm{rw}}$ with tower (owner 2026-12-07, premise H and K2; was U-1); **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); per-state normalisation $([2]_q^3/3)\\,\\lvert\\operatorname{tr} V^3\\rvert$ (owner 2026-12-05)", rid="delta_m_np"),
+        (
+            f"| Strong nucleon split $\\Delta m_{{np}}^{{\\mathrm{{strong}}}}$ (Type-B $(3,1)$ pole) | `{_fmt_fixed(dm_tb_pred, 4)} MeV` | "
+            f"`{_fmt_fixed(dm_tb_exp, 2)} ± {_fmt_fixed(dm_tb_scomb, 2)} MeV` | "
+            f"`{_fmt_sci(dm_tb_spred, 3)} MeV` | `{_fmt_rel_human(dm_tb_rel)}` | `{_fmt_ppq(dm_tb_rel)}` | "
+            f"**`{_fmt_fixed(dm_tb_pull_comb, 2, signed=True)}σ`** | No | "
+            f"{_st('delta_m_np_strong_type_b')}: fourth-order Type-B character opening "
+            f"$\\lvert\\chi_{{(3,1)}}((V^3-1)(D_1-1))\\rvert\\,m_p = (q_0^2 - 1)^4 m_p = +{_fmt_fixed(dm_tb_pred, 5)}\\;\\mathrm{{MeV}}$ "
+            f"(`+{_fmt_fixed(dm_tb_pred, 4)} MeV`, zero free parameters) vs continuum lattice QCD "
+            f"$+{_fmt_fixed(dm_tb_exp, 2)} \\pm {_fmt_fixed(dm_tb_sstat, 2)}_{{\\mathrm{{stat}}}} \\pm {_fmt_fixed(dm_tb_ssyst, 2)}_{{\\mathrm{{syst}}}}\\;\\mathrm{{MeV}}$ "
+            f"(Borsanyi et al. 2015; ${_fmt_fixed(dm_tb_pull_stat, 2, signed=True)}\\sigma_{{\\mathrm{{stat}}}}$, "
+            f"${_fmt_fixed(dm_tb_pull_comb, 2, signed=True)}\\sigma_{{\\mathrm{{comb}}}}$, companion row leaving scored $\\Delta m_{{np}}$ unchanged); "
+            f"agreement {_ag('delta_m_np_strong_type_b', dm_tb_pull_comb)} |"
+        ),
     ]
 
     # ── Representative nuclide benchmarks (3.1c) ──────────────────────────────
@@ -3248,6 +3297,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     dash_rows = [
         _obs_row("Muon mass (MeV)", "m_mu_MeV", 7, "m_mu"),
         (
+            f"| Muon mass, Type-B boundary pole (MeV) | ${_fmt_fixed(mmu_tb_pred, 7)}$ | ${_fmt_fixed(mmu_tb_exp, 7)}${_src('codata2022')} | "
+            f"${_fmt_fixed(mmu_tb_ppb, 3, signed=True)}$ ppb (${_fmt_fixed(abs(mmu_tb_pull), 3)}\\sigma$) | {_made('m_mu_type_b')} | {_agree('m_mu_type_b', mmu_tb_pull)} |"
+        ),
+        (
             f"| Tau-to-electron mass ratio | ${_fmt_fixed(mtau_pred, 2)}$ | ${_fmt_fixed(mtau_exp_cod, 2)}${_src('codata2022')} | "
             f"{_rel(mtau_rel_cod)}{_sig(mtau_pull_cod)} | {_made('m_tau_over_m_e')} | {_agree('m_tau_over_m_e', mtau_pull_cod)} |"
         ),
@@ -3272,6 +3325,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         _obs_row("Neutron mass (MeV)", "m_n_MeV", 4, "m_n", with_pull=False),
         _obs_row("Neutron–proton mass difference (MeV)", "delta_m_np_MeV", 4, "delta_m_np", with_pull=False),
+        (
+            f"| Strong neutron–proton split, Type-B $(3,1)$ pole (MeV) | ${_fmt_fixed(dm_tb_pred, 4)}$ | $+{_fmt_fixed(dm_tb_exp, 2)} \\pm {_fmt_fixed(dm_tb_sstat, 2)}${_src('borsanyi-et-al-2015')} | "
+            f"{_pct(dm_tb_rel, 2)} (${_fmt_fixed(abs(dm_tb_pull_comb), 2)}\\sigma_{{\\mathrm{{comb}}}}$) | {_made('delta_m_np_strong_type_b')} | {_agree('delta_m_np_strong_type_b', dm_tb_pull_comb)} |"
+        ),
         _obs_row("Neutron $\\beta$-decay $Q$-value (MeV)", "q_beta_base_MeV", 4, "q_beta_free_neutron", with_pull=False),
         (
             f"| Neutron $\\beta$-decay $Q$-value, 9-strand amplitude (MeV) | ${_fmt_fixed(n9_pred, 4)}$ | "

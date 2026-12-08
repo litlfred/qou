@@ -89,6 +89,7 @@ PAULI_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFerm
 T1_PAIRING_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/T1InterfacePairing.lean"
 OUTER_RC_LEAN = "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean"
 FCC_GT_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean"
+TYPE_B_POLE_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/TypeBHiggsPoleSplit.lean"
 # Generated outputs may not be a basis: a label checked against the page it labels is circular.
 DEUTERON_SKEIN = "docs/audits/2026-12-04-deuteron-h2-conway-skein-jet.md"
 GENERATED = ("ACCURACY.md",)
@@ -105,6 +106,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
              "conditional on the lepton relation m_mu/m_e = Vol(4_1)/hbar_q^2 (conj:muon-lepton-relation), "
              "evaluated at the q0 fixed by the proton calibration m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12; "
              "the +211 ppb is the gap between the two pins (the 12 would need to be 11.99955)"),
+    "m_mu_type_b": ("Conditional", TYPE_B_POLE_LEAN, "class TypeBHiggsPoleSplitClass",
+                    "conditional on TypeBHiggsPoleSplitClass: proton calibration with per-quark Type-B boundary pole "
+                    "subtraction 12 - delta_k, delta_k = -(1/3) tr_M((V^3 - 1)(D_1 - 1))(8G) (+0.229873 keV on "
+                    "Lambda_q = 8 G m_e; factor-1000 keV-vs-MeV unit audit), moving proton-pinned m_mu from "
+                    "+211.206 ppb to -1.025 ppb (-0.047 sigma vs CODATA 2022 m_mu)"),
     "m_tau_over_m_e": ("Derived", KOIDE_FIBRE_PROP, "canonical module trace",
                        "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical "
                        "post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational "
@@ -121,6 +127,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "delta_m_np": ("Conditional", PER_OBS, "INHERITS A CONDITIONAL Q_beta",
                    "calibration cross-check (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3), "
                    "per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05)"),
+    "delta_m_np_strong_type_b": ("Conditional", TYPE_B_POLE_LEAN, "class TypeBHiggsPoleSplitClass",
+                                 "conditional on TypeBHiggsPoleSplitClass: strong n-p isospin splitting "
+                                 "|chi_{(3,1)}((V^3 - 1)(D_1 - 1))| m_p = (q_0^2 - 1)^4 m_p = +2.72065 MeV vs "
+                                 "continuum lattice QCD +2.52 +- 0.17(stat) +- 0.24(syst) MeV (Borsanyi et al. 2015)"),
     # Table 3.2a (K_A rows: owner ruling 2026-11-25 scope note)
     "ka_rows": ("Selected", RULINGS, "is the cell nearest AME out of a 6",
                 "the 2H start value is the grid cell nearest AME out of 6 models x 4 charts"),
@@ -492,6 +502,8 @@ CONJECTURES: dict[str, list[str]] = {
     # Owner tap 2026-12-04 ("Relabel both"): the proton assembly is the q0 calibration; the muon
     # row tests the lepton relation.
     "m_mu": ["conj:muon-lepton-relation"],
+    "m_mu_type_b": ["conj:type-b-higgs-pole-split", "conj:muon-lepton-relation"],
+    "delta_m_np_strong_type_b": ["conj:type-b-higgs-pole-split"],
     "gamma_p_kms": ["conj:baryon-number-superselection"],
     "tau_n_outer": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
@@ -648,8 +660,10 @@ _PROD = ["A1", "A2", "A3", "A4"]
 RESTS_ON: dict[str, list[str]] = {
     "m_p": ["D7"],
     "m_mu": ["D6", "D7"],
+    "m_mu_type_b": ["D6", "D7"],
     "m_n": ["D1", "D2", "D5", "D7"],
     "delta_m_np": ["D1", "D2", "D5"],
+    "delta_m_np_strong_type_b": ["D7"],
     "q_beta_free_neutron": ["D1", "D2", "D5"],
     "m_n_em_insertion": ["D1", "D4"],
     "kashaev_hbar_readout": ["D8"],
@@ -684,6 +698,9 @@ RESTS_ON: dict[str, list[str]] = {
 # are in the register (intro-named-choices).
 DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
     "m_mu": [("m_p", True, "the proton calibration fixes the base point q0")],
+    "m_mu_type_b": [("m_p", True, "the Type-B pole-corrected proton calibration fixes q0^TypeB"),
+                    ("m_e", True, "electron mass sets the overall MeV scale")],
+    "delta_m_np_strong_type_b": [("m_p", True, "proton mass multiplies the fourth-order (3,1) pole character")],
     "m_tau_over_m_e": [("m_e", True, "welded to the electron mass"), ("m_mu", True, "welded to the model muon mass")],
     "m_k": [("mk_over_mpi", True, "kaon mass is the kaon-to-pion ratio times the pion mass"), ("m_pi", True, "the pion mass is the multiplier")],
     "m_n": [("m_p", True, "proton mass plus electron mass plus the beta-decay Q-value"), ("m_e", True, "proton mass plus electron mass plus the beta-decay Q-value"),
@@ -725,9 +742,9 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
 # Plain names for the rows that appear in DEPENDS_ON (no math: they become glossary terms in the paper).
 NAMES: dict[str, str] = {
     "m_e": "electron mass", "m_p": "proton-to-electron mass ratio", "m_pi": "charged-pion mass",
-    "m_mu": "muon mass", "m_tau_over_m_e": "tau-to-electron mass ratio",
+    "m_mu": "muon mass", "m_mu_type_b": "muon mass with Type-B boundary pole", "m_tau_over_m_e": "tau-to-electron mass ratio",
     "mk_over_mpi": "kaon-to-pion mass ratio", "m_k": "charged-kaon mass", "m_n": "neutron mass",
-    "delta_m_np": "neutron-proton mass difference", "q_beta_free_neutron": "neutron beta-decay Q-value",
+    "delta_m_np": "neutron-proton mass difference", "delta_m_np_strong_type_b": "strong neutron-proton mass split, Type-B boundary pole", "q_beta_free_neutron": "neutron beta-decay Q-value",
     "q_beta_pauli_ladder": "beta-decay Q-values with Pauli ladder",
     "q_beta_pauli_pairing": "beta-decay Q-values with Pauli ladder and pairing",
     "binding_pauli_ladder": "binding with Pauli ladder", "binding_pauli_ladder_edge_share": "binding with Pauli ladder and edge share", "binding_one_cell_edge_share": "binding with one-cell edge share", "binding_edge_share_unknown_mechanism": "binding with unknown-mechanism bulk share", "tetrahedral_3d_simplicial": "3D tetrahedral production binding",

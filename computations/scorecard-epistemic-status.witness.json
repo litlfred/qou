@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-08T19:20:55.884649+00:00",
-  "commitSha": "cc6e41c2f13f4c5ceea5232e58f504ccc6e31b16",
+  "computedAt": "2026-12-08T19:56:07.515031+00:00",
+  "commitSha": "78c7d5b1f8a7ddfd1706f08faee23d95bb59b97f",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 6,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "d6503b1b441f",
-  "scriptCommitSha": "3414d5133c9333a0676ca6949bfbe92f1cea64fd",
+  "scriptHash": "e9d070875eee",
+  "scriptCommitSha": "78c7d5b1f8a7ddfd1706f08faee23d95bb59b97f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -151,6 +151,45 @@
         ],
         "name": "muon mass"
       },
+      "m_mu_type_b": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/TypeBHiggsPoleSplit.lean",
+        "basis_excerpt": "class TypeBHiggsPoleSplitClass",
+        "gloss": "conditional on TypeBHiggsPoleSplitClass: proton calibration with per-quark Type-B boundary pole subtraction 12 - delta_k, delta_k = -(1/3) tr_M((V^3 - 1)(D_1 - 1))(8G) (+0.229873 keV on Lambda_q = 8 G m_e; factor-1000 keV-vs-MeV unit audit), moving proton-pinned m_mu from +211.206 ppb to -1.025 ppb (-0.047 sigma vs CODATA 2022 m_mu)",
+        "conjectures": [
+          {
+            "label": "conj:type-b-higgs-pole-split",
+            "md": "folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.md",
+            "lean_ref": "qou:QOU.Nuclear.TypeBHiggsPoleSplit.TypeBHiggsPoleSplitClass",
+            "title": "Type-B Hecke boundary pole coupling for strong $n\\text{--}p$ isospin splitting and the proton--muon pin counterterm"
+          },
+          {
+            "label": "conj:muon-lepton-relation",
+            "md": "folio/quantum-observable-universe/observations/muon-lepton-relation.md",
+            "lean_ref": "qou:QOU.MassTheory.MuonRelation.MuonLeptonRelation",
+            "title": "Lepton relation for the muon mass"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "m_p",
+            "verified": true,
+            "note": "the Type-B pole-corrected proton calibration fixes q0^TypeB"
+          },
+          {
+            "row": "m_e",
+            "verified": true,
+            "note": "electron mass sets the overall MeV scale"
+          }
+        ],
+        "rests_on": [
+          "D6",
+          "D7"
+        ],
+        "name": "muon mass with Type-B boundary pole"
+      },
       "m_tau_over_m_e": {
         "status": "Derived",
         "derivation_status": "derived",
@@ -272,6 +311,33 @@
           "D5"
         ],
         "name": "neutron-proton mass difference"
+      },
+      "delta_m_np_strong_type_b": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/TypeBHiggsPoleSplit.lean",
+        "basis_excerpt": "class TypeBHiggsPoleSplitClass",
+        "gloss": "conditional on TypeBHiggsPoleSplitClass: strong n-p isospin splitting |chi_{(3,1)}((V^3 - 1)(D_1 - 1))| m_p = (q_0^2 - 1)^4 m_p = +2.72065 MeV vs continuum lattice QCD +2.52 +- 0.17(stat) +- 0.24(syst) MeV (Borsanyi et al. 2015)",
+        "conjectures": [
+          {
+            "label": "conj:type-b-higgs-pole-split",
+            "md": "folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.md",
+            "lean_ref": "qou:QOU.Nuclear.TypeBHiggsPoleSplit.TypeBHiggsPoleSplitClass",
+            "title": "Type-B Hecke boundary pole coupling for strong $n\\text{--}p$ isospin splitting and the proton--muon pin counterterm"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "m_p",
+            "verified": true,
+            "note": "proton mass multiplies the fourth-order (3,1) pole character"
+          }
+        ],
+        "rests_on": [
+          "D7"
+        ],
+        "name": "strong neutron-proton mass split, Type-B boundary pole"
       },
       "ka_rows": {
         "status": "Selected",
@@ -1918,7 +1984,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 51,
+      "Conditional": 53,
       "Unclassified": 8
     },
     "conditional_without_paper_conjecture": [],
@@ -2089,8 +2155,10 @@
       "rows": [
         "m_p",
         "m_mu",
+        "m_mu_type_b",
         "m_n",
         "delta_m_np",
+        "delta_m_np_strong_type_b",
         "q_beta_free_neutron",
         "m_n_em_insertion",
         "kashaev_hbar_readout",
