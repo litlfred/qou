@@ -440,6 +440,71 @@ theorem residSq_symPart_idem {c : K} (hc : c + c = 1) :
   comp_idem_of_comm (tensor_self_idem P.resid_idem) (symPart_idem (braiding_self_involutive X) hc)
     (comp_symPart_comm (tensor_self_comp_braiding P.resid))
 
+/-- **The vacuum idempotent, its residual, and the symmetric split** (the statement of
+`prop:higgs-vacuum-residual-idempotent`, items 1–8, in diagrammatic order: the paper's
+`f ∘ g` is `g ≫ f`).
+1. `e ≫ e = e`, `ϱ ≫ e = ϱ`, `e ≫ ϱ* = ϱ*`;
+2. `r ≫ r = r`, `e ≫ r = 0`, `r ≫ e = 0`, `e + r = 𝟙`;
+3. `ϱ ≫ r = 0`, `r ≫ ϱ* = 0`;
+(b) for every involution `σ` and `c + c = 1`: `P₊`, `P₋` idempotent, `P₊ + P₋ = 𝟙`,
+   `P₊ ≫ P₋ = 0`, `P₊ ≫ σ = P₊`, `P₋ ≫ σ = -P₋`, and `P±` commute with every `E` commuting with `σ`;
+4. `e ⊗ e` and `R = 𝟙 - e ⊗ e` are idempotent and commute with `P±` for `σ = β_{X,X}`;
+5. `R = R ≫ P₊ + R ≫ P₋`, both summands idempotent, `(R ≫ P₊) ≫ (R ≫ P₋) = 0`;
+6. `R = e ⊗ r + r ⊗ e + r ⊗ r`;
+7. `(r ⊗ r) ≫ P₊` is idempotent;
+8. for a cyclic trace `T`: `tr e = tr 𝟙_U`, `tr r = tr 𝟙_X - tr 𝟙_U`, and every vacuum pairing
+   through `𝟙_ C` has `tr e = 1` when `tr 𝟙_{𝟙} = 1`. -/
+theorem higgs_vacuum_residual_idempotent {c : K} (hc : c + c = 1) (T : CyclicTrace K C) :
+    -- (a) 1
+    (P.proj ≫ P.proj = P.proj ∧ P.pt ≫ P.proj = P.pt ∧ P.proj ≫ P.copt = P.copt) ∧
+    -- (a) 2
+    (P.resid ≫ P.resid = P.resid ∧ P.proj ≫ P.resid = 0 ∧ P.resid ≫ P.proj = 0 ∧
+      P.proj + P.resid = 𝟙 X) ∧
+    -- (a) 3
+    (P.pt ≫ P.resid = 0 ∧ P.resid ≫ P.copt = 0) ∧
+    -- (b) general involution
+    (∀ {Y : C} {σ : Y ⟶ Y}, σ ≫ σ = 𝟙 Y →
+      symPart c σ ≫ symPart c σ = symPart c σ ∧ altPart c σ ≫ altPart c σ = altPart c σ ∧
+      symPart c σ + altPart c σ = 𝟙 Y ∧ symPart c σ ≫ altPart c σ = 0 ∧
+      symPart c σ ≫ σ = symPart c σ ∧ altPart c σ ≫ σ = -altPart c σ ∧
+      ∀ {E : Y ⟶ Y}, E ≫ σ = σ ≫ E →
+        E ≫ symPart c σ = symPart c σ ≫ E ∧ E ≫ altPart c σ = altPart c σ ≫ E) ∧
+    -- 4
+    (P.tensorProj ≫ P.tensorProj = P.tensorProj ∧ P.tensorResid ≫ P.tensorResid = P.tensorResid ∧
+      P.tensorProj ≫ symPart c (β_ X X).hom = symPart c (β_ X X).hom ≫ P.tensorProj ∧
+      P.tensorProj ≫ altPart c (β_ X X).hom = altPart c (β_ X X).hom ≫ P.tensorProj ∧
+      P.tensorResid ≫ symPart c (β_ X X).hom = symPart c (β_ X X).hom ≫ P.tensorResid ∧
+      P.tensorResid ≫ altPart c (β_ X X).hom = altPart c (β_ X X).hom ≫ P.tensorResid) ∧
+    -- 5
+    (P.tensorResid ≫ symPart c (β_ X X).hom + P.tensorResid ≫ altPart c (β_ X X).hom =
+        P.tensorResid ∧
+      (P.tensorResid ≫ symPart c (β_ X X).hom) ≫ (P.tensorResid ≫ symPart c (β_ X X).hom) =
+        P.tensorResid ≫ symPart c (β_ X X).hom ∧
+      (P.tensorResid ≫ altPart c (β_ X X).hom) ≫ (P.tensorResid ≫ altPart c (β_ X X).hom) =
+        P.tensorResid ≫ altPart c (β_ X X).hom ∧
+      (P.tensorResid ≫ symPart c (β_ X X).hom) ≫ (P.tensorResid ≫ altPart c (β_ X X).hom) = 0) ∧
+    -- 6
+    P.tensorResid = P.proj ⊗ₘ P.resid + P.resid ⊗ₘ P.proj + P.resid ⊗ₘ P.resid ∧
+    -- 7
+    ((P.resid ⊗ₘ P.resid) ≫ symPart c (β_ X X).hom) ≫
+        ((P.resid ⊗ₘ P.resid) ≫ symPart c (β_ X X).hom) =
+      (P.resid ⊗ₘ P.resid) ≫ symPart c (β_ X X).hom ∧
+    -- 8
+    (T.tr P.proj = T.tr (𝟙 U) ∧ T.tr P.resid = T.tr (𝟙 X) - T.tr (𝟙 U) ∧
+      ∀ {Z : C} (Q : VacuumPairing K Z), T.tr (𝟙 (𝟙_ C)) = 1 → T.tr Q.proj = 1) :=
+  ⟨⟨P.proj_idem, P.pt_comp_proj, P.proj_comp_copt⟩,
+    ⟨P.resid_idem, P.proj_comp_resid, P.resid_comp_proj, P.proj_add_resid⟩,
+    ⟨P.pt_comp_resid, P.resid_comp_copt⟩,
+    fun hσ => ⟨symPart_idem hσ hc, altPart_idem hσ hc, symPart_add_altPart hc,
+      symPart_comp_altPart hσ, symPart_comp_sigma hσ, altPart_comp_sigma hσ,
+      fun hE => ⟨comp_symPart_comm hE, comp_altPart_comm hE⟩⟩,
+    ⟨P.tensorProj_idem, P.tensorResid_idem, P.tensorProj_comm_symPart c,
+      P.tensorProj_comm_altPart c, P.tensorResid_comm_symPart c, P.tensorResid_comm_altPart c⟩,
+    ⟨P.tensorResid_split hc, P.tensorResid_symPart_idem hc, P.tensorResid_altPart_idem hc,
+      P.tensorResid_symPart_comp_altPart c⟩,
+    P.tensorResid_eq, P.residSq_symPart_idem hc,
+    ⟨P.tr_proj T, P.tr_resid T, fun Q h1 => VacuumPairing.tr_proj_eq_one Q T h1⟩⟩
+
 end PointCopoint
 
 end Symmetric

@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hadron-unique"
   ],
+  "leanRef": "qou:QOU.HadronUnique.hadron_unique_hecke",
   "text": "hadron-unique-proof.md",
   "provenance": "authored"
 }

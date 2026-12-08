@@ -300,6 +300,7 @@ export default chapter({
         "collision-lagrangian-height",
         "collision-augmented-dirichlet-separation",
         "collision-augmented-dirichlet-separation-proof",
+        "collision-augmented-dirichlet-numerics",
         "collision-fusion-bond-gaps",
         "collision-fusion-bond-gaps-proof",
         "confinement-category",

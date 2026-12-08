@@ -47,6 +47,8 @@ end QOU.BraidKnot
 
 namespace QOU.BraidKnot.AtomKnotExists
 
+noncomputable section
+
 open QOU.MathlibExt.Braid QOU.SchurWeyl
 
 /-! ### Relations of the Artin generators in `BraidGroup` -/
@@ -406,5 +408,7 @@ theorem atom_knot_exists_borromean (Z N : ℕ) (hZN : 1 ≤ Z + N) (χ : Bool �
   simpa using h3
 
 end HeckeImage
+
+end
 
 end QOU.BraidKnot.AtomKnotExists
