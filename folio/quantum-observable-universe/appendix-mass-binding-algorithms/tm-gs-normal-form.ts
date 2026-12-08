@@ -44,7 +44,7 @@ export default proposition({
     },
   ],
   lean: {
-    ref: "qou:QOU.GrobnerShirshov.Diamond.tm_gs_normal_form",
+    ref: "qou:QOU.GrobnerShirshov.Diamond.tm_gs_normal_form_full",
     validation: "not_checked",
   },
   uses: [
