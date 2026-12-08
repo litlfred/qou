@@ -165,6 +165,7 @@ export default chapter({
         "em-coupling-form-b-additive",
         "proton-borromean-assembly",
         "muon-lepton-relation",
+        "type-b-higgs-pole-split-conjecture",
         "baryon-number-superselection",
         "ruled-trace-deuteron-bond",
         "deuteron-counit-skein-binding",
