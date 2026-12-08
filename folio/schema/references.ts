@@ -4032,6 +4032,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "ram2006" },
   { id: "schwer2006" },
   { id: "kapovich-leeb-millson2008" },
+  // 2026-12-08: Combinatorial simplicial Hodge Laplacians & Garland-Oppenheim link SOS spectral localization (qou-5p1k).
+  { id: "eckmann1944" },
+  { id: "garland1973" },
+  { id: "horak-jost2013" },
+  { id: "oppenheim2018" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
