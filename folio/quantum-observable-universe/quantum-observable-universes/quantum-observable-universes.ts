@@ -199,6 +199,8 @@ export default chapter({
         "q-step",
         "quantum-planck-constant",
         "planck-limits",
+        "first-step-causal-glide-and-spiroid-opening",
+        "first-step-causal-glide-and-spiroid-opening-proof",
         "q-hodge-star",
         "q-hodge-star-remark",
         // Brane geometry primitives relocated from braids-and-knots/
@@ -406,6 +408,13 @@ export default chapter({
         "germ-commutator-q-curvature-conjecture",
         "q-harmonic-flow",
         "observation-fermion-action",
+        "filtered-dynamical-slice",
+        "filtered-dynamical-slice-lawvere-jet-remark",
+        "observer-relational-place-theophrastus-remark",
+        "augustine-confessions-epigraph",
+        "aether-as-observer-colimit",
+        "aether-as-observer-colimit-proof",
+        "truncated-jet-observer-coend-example",
       ],
     }),
 

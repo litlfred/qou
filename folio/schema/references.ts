@@ -3664,6 +3664,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "rucker2012" },
   { id: "hurwitz1892" },
   { id: "macbeath1961" },
+  { id: "augustine-confessions" },
   // Electrical networks (chapter quantum-networks-and-entanglement, F7, 2026-11-30)
   { id: "weyl1923" },
   { id: "kennelly1899" },
@@ -3995,6 +3996,14 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-08: Algebraic q-difference rational obstructions & parameterized difference Galois hypertranscendence.
   { id: "hendriks-singer1999" },
   { id: "hardouin-singer2008" },
+  // ── Ring-level Tannakian coend reconstruction, categorical dynamics, & relational place (2026-12-08) ──
+  { id: "manin1988" },
+  { id: "vaksman-soibelman1988" },
+  { id: "wedhorn2004" },
+  { id: "duong-hai2018" },
+  { id: "schappi2011" },
+  { id: "lawvere1979" },
+  { id: "theophrastus-fhsg1992" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
