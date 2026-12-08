@@ -19,8 +19,42 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "severity": "major",
         "evidence": "high-energy-impact-folding-rebound.lean:26-240 sorry-free, many clauses substantive (Yekutieli Stokes, Frobenius bounds, K4 conductances, pleat_effRes_le, Hecke split). Not in Lean though claimed in md: item 3 pullback Dirichlet identity <psi,Delta_fold psi> = <psi o pi, Delta(psi o pi)> and 'surjective pleating preserves connectivity and the Liouville property'; tau_rebound^2/tau_approach^2 = 1/S and x_min ratio = e^2/S; item 4 W_in - W_out = DeltaE_fold = E_emit and outward force -Phi'(s_min) > 0; item 1 DeltaE_hinge(1) = 0 at q=1. Sub-threshold 'e_fold^2 = 1' is definitional: foldRestitutionSq := if E_cm < dE then 1 else 1 - dE/E_cm (TopologicalFoldingRebound.lean:528). Class B. Fix: add the pullback identity, Liouville preservation and q=1 case to the conjunction, and narrow the dynamic-observable and hysteresis sentences to the proved iff/arithmetic (or move them to a remark)."
+      },
+      {
+        "field_hash": {
+          "md": "69ff6995f2e2",
+          "ts": "18e8eaf82a64",
+          "lean": "cb4e761bb983",
+          "lean_statement": "bbd49dbede89"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R3-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:33:36.111Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "Class C, severity major. .md item 1 asserts unconditionally for orthogonal transports 'Delta E_hinge >= 1/4 ||I - H1 H2^T||_F^2, which is strictly positive whenever H1 != H2'; the lean.ref high_energy_impact_folding_rebound (high-energy-impact-folding-rebound.lean:42-48) proves the bound only under extra hypotheses 'U12*U20*U01 != U12*U23*U31' and 'hingeFoldEnergy .. < E_cm' (from qTetrahedron_hinge_restitution_from_stokes), so the H1 = H2 case of the bound is not stated. The unconditional lemma qTetrahedron_hinge_frob_stokes_bound (QOU/Core/ElectricalFoldingRebound.lean:654) exists but is not in the ref. Also .md item 5 (md:53) asserts 'Along Huygens's tautochronous cycloid gradient (s^2 = 8 R y), two approaching excitations arrive isochronously' with no clause in the ref theorem (a cycloid lemma exists at ElectricalFoldingRebound.lean:1150 but is not packaged). All other clauses (Yekutieli Stokes, kite product, wing frustration identity, unit-K4 (1,2,2), anisotropy 3/2 and 4/3, chiral q stiffening, peak-force threshold, Hecke split, restitution/staircase, Cayley 128h^2/[2]^4, tail invariance, bipyramid 1+[2]_q/3>5/3) match and are sorry-free. Fix: add a clause 'forall orthogonal U.., (1/4)*frobNormSq(1 - H1*H2^T) <= hingeFoldEnergy K_L K_R and (H1 != H2 -> 0 < hingeFoldEnergy ..)' from qTetrahedron_hinge_frob_stokes_bound, and either package the cycloid clause or move the isochronous-arrival sentence into the Remark."
+      },
+      {
+        "field_hash": {
+          "md": "a42ae8a71119",
+          "ts": "18e8eaf82a64",
+          "lean": "e79674e1a9fe",
+          "lean_statement": "ebad1c8058ca"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R4-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:41:53.734Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "Severity major (Class B, Lean and narrative prove less than the .md). high-energy-impact-folding-rebound.md item 5 'Forward cellular unfolding' asserts that resolving p0 'unfolds p0 into an iota-fixed amphichiral q-triangle (offset = 0)', 'matching the stationary RL ideal bipyramid at the cyclotomic parameter X = 1/16', and that each equatorial edge stores 'the chiral/anti-chiral lens holonomy K_{+,ij} K_{-,ij}^{-1}'. None is a conjunct of high_energy_impact_folding_rebound (.lean:24-220), and high-energy-impact-folding-rebound-proof.md item (5) does not argue them. The library lemmas exist (QOU/Core/ElectricalFoldingRebound.lean:1157 huygens_contact_origin_zero_and_amphichiral_offset_zero, :1404 huygens_equilateral_fig8_RL_bridge, :1193 bipyramid_yekutieli_holonomy_split) but are not in the sibling statement. Weaker point: item 2 'merged conductance 4/3, weight 1/4' is .lean clause unitK4_kron_apex_harmonic_weights with beta_tent := '1 * 1 / (1 + 1 + 1)' plugged in, not derived from Kron reduction of unit K4. The equatorial zero-current clause 'c_eq i j * (phi_eq - phi_eq) = 0' assumes the equipotential and only checks KCL. Everything else (items 1-4, the bipyramid conductances 3/[2]_q, (3+[2]_q)/[2]_q, ratio > 5/3) agrees; sorry-free, standard axioms."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:46:46.208Z"
+  "updated_at": "2026-12-08T00:42:58.000Z"
 }

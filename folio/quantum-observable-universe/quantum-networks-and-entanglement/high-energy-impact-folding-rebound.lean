@@ -86,6 +86,16 @@ theorem high_energy_impact_folding_rebound :
     (∀ {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
        {q qinv : K}, q * qinv = 1 → 0 < q → q ≠ 1 →
        (5 / 3 : K) < 1 + qIntSym q qinv 2 / 3) ∧
+    -- Item 1: the hinge Stokes bound for all orthogonal transports, positive when `H₁ ≠ H₂`.
+    (∀ {n K : Type*} [Fintype n] [DecidableEq n]
+       [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+       {U₁₂ U₂₀ U₀₁ U₂₃ U₃₁ U₀₃ : Matrix n n K},
+       IsOrthMatrix U₁₂ → IsOrthMatrix U₂₀ → IsOrthMatrix U₀₁ →
+       IsOrthMatrix U₂₃ → IsOrthMatrix U₃₁ → IsOrthMatrix U₀₃ →
+       (1 / 4 : K) * frobNormSq (1 - (U₁₂ * U₂₀ * U₀₁) * (U₁₂ * U₂₃ * U₃₁)ᵀ) ≤
+           hingeFoldEnergy (U₀₁ᵀ * U₀₃ * U₃₁) (U₂₀ * U₀₃ * U₂₃ᵀ) ∧
+         (U₁₂ * U₂₀ * U₀₁ ≠ U₁₂ * U₂₃ * U₃₁ →
+           0 < hingeFoldEnergy (U₀₁ᵀ * U₀₃ * U₃₁) (U₂₀ * U₀₃ * U₂₃ᵀ))) ∧
     -- Supplementary clauses. Item 1: covariant parallel wing frustration identity.
     (∀ {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
        (B : M →ₗ[R] M →ₗ[R] R) (T₁₃ T₁₀ T₂₃ T₂₀ T₀₃ : M ≃ₗ[R] M)
@@ -165,12 +175,11 @@ theorem high_energy_impact_folding_rebound :
     (∀ {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {S ΔE E_cm : K},
        1 < S → 0 < E_cm →
        (1 < S * (1 - ΔE / E_cm) ↔ S / (S - 1) * ΔE < E_cm)) ∧
-    -- Item 4: two-stage fold-then-rebound and the four collision regimes.
+    -- Item 4: super-threshold fold-then-rebound arithmetic.
     (∀ {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W] [Nonempty V]
        {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
        (N : Network V K) {π : V → W}, N.Liouville → Function.Surjective π →
        ∀ {a b : V}, π a ≠ π b → ∀ {ΔE_fold : K}, 0 < ΔE_fold →
-       (∀ {E_cm : K}, E_cm < ΔE_fold → foldRestitutionSq ΔE_fold E_cm = 1) ∧
        foldRestitutionSq ΔE_fold ΔE_fold = 0 ∧
        (∀ {E_cm : K}, ΔE_fold < E_cm →
          0 < foldRestitutionSq ΔE_fold E_cm ∧
@@ -178,6 +187,19 @@ theorem high_energy_impact_folding_rebound :
          reboundKinetic ΔE_fold E_cm + ΔE_fold = E_cm ∧
          N.effCond a b ≤ (N.pleat π).effCond (π a) (π b)) ∧
        (∀ (E_cm : K), generalOutgoingKinetic E_cm ΔE_fold (E_cm - ΔE_fold) = 0)) ∧
+    -- Item 3: Dirichlet pullback over a commutative ring; pleating keeps connectivity and the
+    -- Liouville property.
+    (∀ {V W R : Type*} [Fintype V] [Fintype W] [DecidableEq W] [CommRing R]
+       (N : RNetwork V R) (π : V → W) (ψ : W → R),
+       (∑ u : W, ψ u * (N.pleat π).lap ψ u) = ∑ x : V, ψ (π x) * N.lap (ψ ∘ π) x) ∧
+    (∀ {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
+       {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+       (N : Network V K) {π : V → W}, Function.Surjective π →
+       (N.Connected → (N.pleat π).Connected) ∧ (N.Liouville → (N.pleat π).Liouville)) ∧
+    -- Item 1: at `q = 1` the Cayley connection is trivial and the hinge-folding cost vanishes.
+    (∀ {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K],
+       hingeFoldEnergy ((cayleySO2 (0 : K))ᵀ * 1 * cayleySO2 (-0))
+         (cayleySO2 (0 : K) * 1 * (cayleySO2 (-0))ᵀ) = 0) ∧
     -- Item 5: tail-invariant folding cost, series tail cancellation, bipyramid conductances.
     (∀ {A M : Type*} [Ring A] [StarRing A] {W : A},
        star W * W = 1 → W * star W = 1 → ∀ (H : A) (τ : A → M),
@@ -205,6 +227,8 @@ theorem high_energy_impact_folding_rebound :
        N_p23.effCond 0 1 = (3 + two_q) / two_q ∧
        N_p23.effCond 0 1 / N_bip.effCond 0 1 = 1 + two_q / 3) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
+    fun h₁₂ h₂₀ h₀₁ h₂₃ h₃₁ h₀₃ =>
+      (qTetrahedron_hinge_frob_stokes_bound h₁₂ h₂₀ h₀₁ h₂₃ h₃₁ h₀₃).2,
     fun B T₁₃ T₁₀ T₂₃ T₂₀ T₀₃ c₁₃ c₁₀ c₂₃ c₂₀ ψ₁ ψ₂ ψ₃ =>
       qTetrahedron_hinge_fold_cost B T₁₃ T₁₀ T₂₃ T₂₀ T₀₃ c₁₃ c₁₀ c₂₃ c₂₀ ψ₁ ψ₂ ψ₃,
     fun K₁ K₂ K₃ => yekutieli_kite_ring_telescoping K₁ K₂ K₃,
@@ -213,7 +237,10 @@ theorem high_energy_impact_folding_rebound :
       (kron_apex_frob_stokes_bound hg₁ hg₂ hg₃ hb₁₂ hb₂₃ hb₃₁).2.1,
     ?_, unitK4_hinge_anisotropy_tensor,
     fun hq hq1 _ => chiral_qTetrahedron_stiffening_closed_forms hq hq1, ?_,
-    fun N _ hL hπ _ _ hπab _ hΔ => four_regime_collision_classification N hL hπ hπab hΔ,
+    fun N _ hL hπ _ _ hπab _ hΔ => (four_regime_collision_classification N hL hπ hπab hΔ).2,
+    fun N π ψ => RNetwork.pleat_dirichlet_pullback_eq N π ψ,
+    fun N _ hπ => ⟨fun hN => N.pleat_connected hN hπ, fun hL => N.pleat_liouville hL hπ⟩,
+    ?_,
     fun hWl hWr H τ hcyc => yekutieli_kite_folding_cost_tail_invariant hWl hWr H τ hcyc,
     kite_tail_series_resistance_cancels_in_stiffening_drop,
     fun hkcl c_eq i j => bipyramid_equatorial_kcl_equipotential_zero_abelian_current hkcl c_eq i j,
@@ -265,6 +292,10 @@ theorem high_energy_impact_folding_rebound :
       have : S * ΔE / E_cm < S - 1 := by
         rw [div_lt_iff₀ hE]; linarith
       linarith
+  · intro K _ _ _
+    have hc := cayley_qTetrahedron_hinge_energy_closed_form (K := K) (q := 2) (qinv := 1 / 2)
+      (by norm_num) (by norm_num)
+    exact hc.1
   · intro K _ _ _ q qinv hq hq_pos hq_ne c_eq heq_symm heq_nn _
     have hb := bipyramid_conductance_and_pachner23_stiffening hq hq_pos hq_ne c_eq heq_symm heq_nn
     exact ⟨hb.1, hb.2.1, hb.2.2.1, hb.2.2.2.1⟩
