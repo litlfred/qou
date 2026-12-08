@@ -29,7 +29,7 @@
     "fibre-level",
     "categorical-derivation"
   ],
-  "leanRef": "qou:QOU.BraidKnot.alphaEmHabiro_bar_invariant",
+  "leanRef": "qou:QOU.BraidKnot.alphaEmHabiro_bar_involution",
   "text": "alpha-em-habiro-bar-involution.md",
   "leanSource": "alpha-em-habiro-bar-involution.lean",
   "provenance": "authored"
