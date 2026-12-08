@@ -1156,6 +1156,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] LIB!=SIB: `.ts` ref is `QOU/Brings/brings_is_qou.lean`; the sibling `brings-is-qou.lean` is a structure of hand-set fields (`genus_eq := rfl`, `branch_points_eq := rfl`, …). The library theorem's conclusion is `(2:ℕ)=2 ∧ (0:ℕ)=0 ∧ … ∧ ((6:ℕ)=6 ∧ (14:ℕ)=14)`: four of five conjuncts are tautologies standing in for \"quantum universe\", \"observability\" and \"Riemann–Hurwitz\". Only (iii) has content, and it is derived from the class field `kummer` (an honest open hypothesis, re-scoped in PR #7747). \"Determines a QOU over R with 30∈R×\" is never stated; 30∈R× is used nowhere. prf: item (1) uses faithfulness of the Haar state \"for compact quantum groups\", which is a C*-algebra fact at real q, not a fact over a general ring R; item (2) asserts Ad ≅ V₁⊕V₂⊕… with no argument; item (3) says the obstruction class \"exists … verifying the lifting condition\", but a class existing does not make it …"
+      },
+      {
+        "field_hash": {
+          "md": "8f81aa7c0ed2",
+          "ts": "946108f33d55",
+          "lean": "b39e750c8fce",
+          "lean_statement": "90c0604532a0"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:51.361Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "disagree: narrative concludes Sigma_4 determines a QOU for general q; brings-is-qou.lean:362-376 fixes q=1 ('qCasimir (1 : R) 1 0', :368), builds rank 3 into WoronowiczCotangent := Fin 3 -> R (:212) and takes Kummer as a hypothesis.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2138,6 +2157,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T22:00:11.104Z",
+  "updated_at": "2026-12-07T23:35:51.361Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

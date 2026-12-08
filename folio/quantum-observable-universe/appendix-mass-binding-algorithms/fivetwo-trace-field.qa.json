@@ -1394,7 +1394,28 @@
         "reviewed_at": "2026-08-24T19:27:55.127Z",
         "reviewed_sha": "5951b6c26fdcf9ae3c4da4cb5904cd0f881e7e30"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "32004d5e1293",
+          "ts": "ea6656b5378b",
+          "lean": "0693b750a25b",
+          "lean_statement": "f8bd21d22345"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-drain-molecular-binding-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:43:06.003Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "The italic statement (discriminant identity over a CommRing) is exactly Lean FiveTwo.disc_eq_neg_23 (fivetwo-trace-field.md statement; proof Steps 1-2), which compiles with standard axioms. But the block title and the sentence after the statement also claim the invariant trace field is the cubic field of discriminant -23 and that its only quadratic is Q(sqrt -23); proof Steps 3, 5 and 6 (irreducibility, d_K = -23 via the index formula, Galois group S3, exclusion of Q(sqrt -7)) are elementary algebra not in Lean, and Step 4 rests on cited Neumann-Reid, Thurston and Mostow. Narrative proves more than the Lean.",
+        "notes": "Fix proposed (owner card): either formalise Steps 3, 5, 6 (Mathlib has rational-root and Galois-group-of-cubic tools) or move the field identification to a remark/separate proposition with provedIn for Step 4."
+      }
     ]
   },
-  "updated_at": "2026-08-24T19:27:55.127Z"
+  "updated_at": "2026-12-07T23:43:06.003Z"
 }
