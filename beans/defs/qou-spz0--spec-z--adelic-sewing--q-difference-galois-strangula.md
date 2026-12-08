@@ -6,7 +6,7 @@ status: in-progress
 type: milestone
 priority: high
 created_at: 2026-12-08T19:02:38Z
-updated_at: 2026-12-08T19:02:38Z
+updated_at: 2026-12-08T23:08:55Z
 ---
 
 Parent milestone tracking the eight owner-approved work packages (2026-12-08):
@@ -36,3 +36,9 @@ Owner-approved Compute Accelerators (2026-12-08):
 17. `qou-ca2a`: Compute Accelerator 2 — CRM Askey–Wilson `AW(3)` / `q`-Heun `O(N)` 3-term Miller recurrence & Habiro rational pre-folding in `_li_2_q_util.py` / connector probes;
 18. `qou-ca3j`: Compute Accelerator 3 — Okounkov–Vershik `O(1)` Jucys–Murphy 4-row closed-form 2,542-nuclide 85-dps evaluator benchmarked against `mass_table_comprehensive.py` (`A=17-56` mid-shell residual & `N=Z` Wigner cusp; bundled with `qou-5p3j`).
 19. `qou-ca4f`: Compute Accelerator 4 — Exact `h_A^m` / `(q-1)^{N+1}` Folded-Walk Integer DP Engine & Certified `[l_N, u_N]` Rational Interval Pruner (`QOU/PreTranscription/FoldedWalkJetCutoff.lean` + `computations/hecke/folded_walk_jet_engine.py`, benchmarked against `_exact_trace_engine.py` & `_habiro_coefficient_extract.py`, citing `ram2006`, `schwer2006`, `kapovich-leeb-millson2008`).
+
+Owner-approved Next-Wave Accuracy packages (2026-12-08, `parent: qou-10v9`):
+- `qou-ac1r`: Inner `γW` radiative box `Δ_R^V(α(q_0), v_weak)`, axial dressing `δ_RC^λ`, and atomic electron-binding shift `ΔB_e(Z)` for `τ_n` & superallowed `Ft` (`qou-serz`);
+- `qou-ac2t`: `TF-CG` half-twist skein framing proof + `K2` sphere-density (`r_0 = λ̄_π`, `a_kin = 8.0224 MeV`) Pauli-ladder scale unification across `2,542` nuclides & `1,009` `Q_{β⁻}` (`qou-8d6i`);
+- `qou-ac3b`: Inter-nucleon color-tube extensive channel & `3A`-strand state-sum derivation of `q_0 M_1(q_0⁻¹)` (`qou-0c19`, `qou-h1e0`);
+- `qou-ac4d`: Purge empirical `E_OH = 458.9 kJ/mol` literal from `L_vap(H_2O)`, derive row-3 `sp^3 -> pure-p` braid-gap switch for `θ(H_2S)`, and attack `AlphaEmTwoLoopBlochSchwingerClass` Bloch-`B_3` two-loop `[Derived]` discharge.

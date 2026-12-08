@@ -8,7 +8,7 @@ priority: critical
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:54Z
-updated_at: 2026-12-04T09:41:05Z
+updated_at: 2026-12-08T23:08:55Z
 ---
 
 Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.
@@ -65,3 +65,9 @@ Ranked unknowns: docs/audits/2026-12-04-accuracy-gap-campaign.md (branch claude/
 ## 2026-12-04 — error attribution (issue #11256, PR #11268)
 Per-observable error budget: `docs/audits/2026-12-04-error-attribution.md` (probe `computations/probes/error_attribution/`). Binding strong part carries 97–98 % of squared error and drives every nuclear row; m_τ/m_e and α Form B are measurement-limited; m_μ residual is the structural `12`; m_K/m_π is a scan fit. Diagnostic only, no scored number changed.
 2026-12-04 09:51Z (campaign lead, from n–p/Q_β thread, PR #11270, computations/probes/np_qbeta_strangle/error_isolation/findings.md): free-neutron unknowns ledger. Factor still needed vs targets total 1.293 / strong (Cottingham) 1.87 / strong (lattice) 2.52 MeV: T³ split ×2.40/4.18/6.17; flavour cell ×1 ×1.47/2.12/2.86; flavour cell ×2 ×0.73/1.06/1.43; 9-strand ruled unit ×2.71/4.71/6.96; 8G and G_q^sinh ×1.00/1.74/2.57 but Selected (look-elsewhere 1–2.3 %). Ranked unknowns: (1) the surviving q=1 count in the strong flavour cell, needs 1.803, corpus gives 3/2 or 2 (scope a); (2) Λ, MeV unit of the log-law release; (3) E₀ electron weight e_E = q(q−1) chosen, not derived, a common O(h) factor ≈0.85; (4) EM length (Conditional), −0.36 to −0.72 MeV; (5) self-energy bookkeeping ×3/2 (Reading); (6) y₃ <0.2 %. Literature: strong/EM split is scheme-dependent (strong part 1.87–3.5 MeV), so score only total m_n−m_p and Q_β. d ln τ_n/d ln Q_β = −3.95. NOTE: the ledger's y₃ <0.2 % is route-specific and does not contradict the T³-split decomposition ×2.40 = y₃ ×1.76 · scale ×1.37; on the flavour-cell routes y₃ is not the lever.
+
+Owner-approved Next-Wave Accuracy packages (2026-12-08, `parent: qou-10v9`):
+- `qou-ac1r`: Inner `γW` radiative box `Δ_R^V(α(q_0), v_weak)`, axial dressing `δ_RC^λ`, and atomic electron-binding shift `ΔB_e(Z)` for `τ_n` & superallowed `Ft` (`qou-serz`);
+- `qou-ac2t`: `TF-CG` half-twist skein framing proof + `K2` sphere-density (`r_0 = λ̄_π`, `a_kin = 8.0224 MeV`) Pauli-ladder scale unification across `2,542` nuclides & `1,009` `Q_{β⁻}` (`qou-8d6i`);
+- `qou-ac3b`: Inter-nucleon color-tube extensive channel & `3A`-strand state-sum derivation of `q_0 M_1(q_0⁻¹)` (`qou-0c19`, `qou-h1e0`);
+- `qou-ac4d`: Purge empirical `E_OH = 458.9 kJ/mol` literal from `L_vap(H_2O)`, derive row-3 `sp^3 -> pure-p` braid-gap switch for `θ(H_2S)`, and attack `AlphaEmTwoLoopBlochSchwingerClass` Bloch-`B_3` two-loop `[Derived]` discharge.
