@@ -8,6 +8,7 @@ export default conjecture({
   uses: ["conj:atom-braid-exterior-algebra"],
   cites: [],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj05 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "note",
       date: "2026-11-28",

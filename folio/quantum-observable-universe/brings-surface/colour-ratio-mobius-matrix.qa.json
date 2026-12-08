@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7328c0809365",
+          "ts": "5ed49a6b43df",
+          "lean": "11146842700d",
+          "lean_statement": "21346750b610"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:51.499Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "disagree: lean.ref names item (1) only (colour-ratio-mobius-matrix.lean:49); items 2-4 are sibling theorems (:56-82), pole at t=varpi only in a doc comment. Fix is a bundling theorem.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:51.499Z"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d0e339b4359f",
+          "ts": "152399e29040",
+          "lean": "47bb70888ce7",
+          "lean_statement": "3b6c94ed549c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:52.200Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "disagree: ComplexifiedCartanModularDoubleHitchinBridge.lean:229 'abbrev BringUnitTangentH1 := (Fin 8 -> Z) x ZMod 6' builds the H1 claim into a definition, so the exactness (:250-279) is trivial; items 1,3,4 not in the referenced decl.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:52.200Z"
+}
