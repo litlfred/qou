@@ -178,4 +178,44 @@ theorem jet_levels_for_precision
   calc E₀ * Δmax * r ^ (N₀ + 1) < E₀ * Δmax * c := h2
     _ = ε * (1 - r) := by rw [hc_def]; field_simp
 
+/-- **Division-free precision step.** Over any ordered commutative ring: if the
+truncation error `e` obeys the tail bound in the cleared form
+`|e| · (1 − r) ≤ Δmax · r^(N+1)`, and `N` meets the division-free condition
+`E₀ · Δmax · r^(N+1) ≤ ε · (1 − r)`, then `E₀ · |e| ≤ ε`. No logarithm and no
+division: the depth condition is checked by multiplying, not by taking `log r`. -/
+theorem precision_of_tail_bound {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] (r e Δmax E₀ ε : K) (N : ℕ)
+    (h1r : 0 < 1 - r) (hE₀ : 0 ≤ E₀)
+    (htail : |e| * (1 - r) ≤ Δmax * r ^ (N + 1))
+    (hN : E₀ * Δmax * r ^ (N + 1) ≤ ε * (1 - r)) :
+    E₀ * |e| ≤ ε := by
+  have h : E₀ * |e| * (1 - r) ≤ ε * (1 - r) := by
+    calc E₀ * |e| * (1 - r) = E₀ * (|e| * (1 - r)) := by ring
+      _ ≤ E₀ * (Δmax * r ^ (N + 1)) := mul_le_mul_of_nonneg_left htail hE₀
+      _ = E₀ * Δmax * r ^ (N + 1) := by ring
+      _ ≤ ε * (1 - r) := hN
+  exact le_of_mul_le_mul_right h h1r
+
+/-- **Jet-tower convergence** (`prop:jet-tower-convergence`). For damping ratio
+`r = ℏ_q² ∈ [0, 1)` and per-level bound `|Δ_n| ≤ Δmax`, the tower sum `T` exists
+(`HasSum`), its `N`-term truncation error is at most `Δmax · r^(N+1) / (1 − r)`,
+and whenever `E₀ · Δmax · r^(N+1) ≤ ε · (1 − r)` the truncation error, scaled by
+`E₀ ≥ 0`, is at most `ε`. -/
+theorem jet_tower_convergence
+    (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1)
+    (Δ : ℕ → ℝ) (Δmax : ℝ) (hΔmax : 0 ≤ Δmax)
+    (hbound : ∀ n, |Δ n| ≤ Δmax)
+    (N : ℕ) (E₀ ε : ℝ) (hE₀ : 0 ≤ E₀)
+    (hN : E₀ * Δmax * r ^ (N + 1) ≤ ε * (1 - r)) :
+    ∃ T : ℝ,
+      HasSum (fun n => r ^ (n + 1) * Δ (n + 1)) T ∧
+      |T - ∑ n ∈ Finset.range N, r ^ (n + 1) * Δ (n + 1)|
+        ≤ Δmax * r ^ (N + 1) / (1 - r) ∧
+      E₀ * |T - ∑ n ∈ Finset.range N, r ^ (n + 1) * Δ (n + 1)| ≤ ε := by
+  obtain ⟨T, hT, htail⟩ := jet_tower_tail_bound r hr0 hr1 Δ Δmax hΔmax hbound N
+  have h1r : 0 < 1 - r := by linarith
+  refine ⟨T, hT, htail, ?_⟩
+  exact precision_of_tail_bound r _ Δmax E₀ ε N h1r hE₀
+    ((le_div_iff₀ h1r).mp htail) hN
+
 end QOU.MassEndomorphism

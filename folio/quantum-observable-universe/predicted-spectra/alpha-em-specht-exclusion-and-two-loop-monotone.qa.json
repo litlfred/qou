@@ -20,8 +20,25 @@
         "severity": "minor",
         "evidence": "lean.ref alpha_em_specht_and_two_loop_monotone_package (lean/QOU/StandardModel/AlphaEmFormBMonotonicityAndTwoLoop.lean:690; compiles sorry-free after building its cone) bundles only: item 1 Specht f!=90 / iff (6,4),(2^4,1^2) and the parabolic/bigon identities; item 2 chord expansion and 748 < D_q(11/10); item 3 strict implicit monotonicity; item 4 the first iff. The md also claims: strict positivity of the cleared q-hook defect over ordered S and 'zero partitions realize the identity'; D_q >= 90 for all q >= 1, 843<D_q(111/100)<844 and the secant bound; partial_A F >= 10124, root uniqueness, the chord identity and 128<q[9][10]<146; the half-line two-loop equivalence and the skein/connected-cumulant dichotomy. Those are proved by separate theorems in the same modules (specht_six_four_and_conj_strict_excess_ordered, emTreeLaurentDeriv_ge_90_and_pos, emTreeU_strictMono_and_secant_ge_90, emClearedCubicDerivA_pos_and_strictMono_above, formB_loop_chord_identity, unpinned_twoLoop_envelope_iff_ge_formB_rat, skein_vertex_and_connected_cumulant_dichotomy) but not by the declaration the block names, so the ref is weaker than the statement. Narrative proof matches the math item by item.",
         "notes": "No statement change: add the missing conjuncts to the package theorem (or a new bundled theorem and point lean.ref at it). Proof narrative is a compressed item list; a one-paragraph mechanism opener would help (exposition, minor)."
+      },
+      {
+        "field_hash": {
+          "md": "dd69fce5309f",
+          "ts": "fca1a75576b2",
+          "lean": "32a67f87423d",
+          "lean_statement": "10e2a0bf46a5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:16:55.230Z",
+        "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
+        "evidence": "alpha_em_specht_exclusion_and_two_loop_monotone_statement (alpha-em-specht-exclusion-and-two-loop-monotone.lean:91; lean-verify exit 0, sorry-free; #print axioms = propext, Classical.choice, Quot.sound). Conjoins every clause of the md in order: Part 1 partition enumeration, p(9)=30, p(10)=42, Plancherel sums 9!/10!, f!=90 for all lam|-9, f=90 iff (6,4) or (2^4,1^2), equal quantum hook products = [7][6][5][4]^2[3][2]^2, cleared defect identity over CommRing R, strict positivity over every strict ordered CommRing S at a unit p>1, no partition realises the identity over all commutative rings, parabolic and bigon identities with B~10 as stated; Part 2 nine-chord expansion, D_q>=90>0 for q>=1, D_q(11/10)>748, 843<D_q(111/100)<844, strict secant bound; Part 3 loop chord identity over R, 128<q[9][10]<146, dF/dA>=10124 for A>=125 with uniqueness for any K, strict implicit monotonicity (formBCleared = F(q[9][10]+z0,[2]mu1,[2]mu1 h^2;A), h=q-q^-1); Part 4 division-free two-loop iff over R, rational envelope dichotomy with delta=0 iff A=A_B, vertexPair = -h^2 for every HeckeGen pair, and theta,mu1 in S0, theta*mu2 notin S0 -> kappa2 != 0. Definitions checked (emTreeLaurentDeriv, emClearedCubic, IsAlgebraicTwoLoopBringRoot, qBandLo/Mid) match the md. The proof block argues items 1-4 by the same route. Base rings: generic CommRing where the md says R, ordered ring only for the positivity/monotone clauses, Q only for the band clauses, as the md states."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:35:41.939Z"
+  "updated_at": "2026-12-08T00:16:55.230Z"
 }

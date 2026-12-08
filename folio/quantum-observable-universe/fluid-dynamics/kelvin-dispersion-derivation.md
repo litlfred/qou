@@ -1,4 +1,4 @@
-The [discrete vortex spectrum](#prop:discrete-vortex-spectrum) identifies the $q$-Laplacian eigenvalues on a vortex filament of length $L$. On the circle they are
+The [discrete vortex spectrum](#conj:discrete-vortex-spectrum) identifies the $q$-Laplacian eigenvalues on a vortex filament of length $L$. On the circle they are
 
 $$
   \lambda_k^{(q)} = [k]_q^2 \cdot \frac{\hbar_q}{L_q^2},

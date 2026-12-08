@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f868d1bd2d57",
+          "ts": "1208ecf94550",
+          "lean": "90ea4645d189",
+          "lean_statement": "c45c7649b6bf"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-b2-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:19:08.634Z",
+        "reviewed_sha": "9cfcc8c27571d2e89e9d48f516584d081ec1d6b5",
+        "evidence": "The italic statement claims each coefficient s^(n+1) c_n / n of the slot functional h sum_m l(x K_m) is invariant under q -> q^-1. The lean.ref slot_coeff_bar_invariant_any_statistic takes as hypothesis that c solves c(q^n - q^-n) = q - q^-1 (the closed form c_n = 1/[n]_q, the substantive step) and only concludes that this solution equals the solution of the negated barred equation, a one-line cancellation that never mentions the level sum, K_m or the slot. The link from c_n = h sum_m q^(-n(2m+1)) to that equation is split over levels_partial_sum (finite sums) and slot_coeff_eq (conditional on the limit equation), and the M -> infinity limit is never taken, so the Lean does not prove the statement the narrative argues. The narrative itself is explanatory and correct."
+      },
+      {
+        "field_hash": {
+          "md": "5b3bf4d4b491",
+          "ts": "6a0c531a459d",
+          "lean": "24d81f61e94b",
+          "lean_statement": "fac34c1bfa9e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-b3-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:33:05.736Z",
+        "reviewed_sha": "ad4bde0bf6f7be0496701a8ac08f08f269dc275d",
+        "evidence": "Lean mtower_verma_origin (compiles, sorry-free) proves the narrative's two steps: levelSeries_closed is the formal identity (1 - t^{2n})S = t^n checked coefficientwise with no limit, mapped through phi(t)=q^{-1} and slot_coeff_eq to c_n(q^n - q^{-n}) = q - q^{-1} with h = q - q^{-1}; slot_coeff_bar_invariant_any_statistic shows any solution c' of the barred equation equals c_n under the unit hypothesis, so s^{n+1}c' = s^{n+1}c_n, matching the narrative's 'same equation times -1, unique solution' argument. Not vacuous (c'=c_n witnesses hc') nor circular. Small honest gaps: the 1/n factor is dropped in Lean (q-free, harmless); item 2 and the log-series expansion to s^{n+1}c_n/n are argued in prose only, not formalised; the bar involution is supplied as hypothesis hc' rather than constructed, and the ring where q^n - q^{-n} is a unit and bar acts (e.g. Q(q)) is left implicit in the narrative."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:33:05.736Z"
+}

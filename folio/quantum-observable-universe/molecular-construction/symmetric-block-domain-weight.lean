@@ -12,10 +12,9 @@ braid word `w` of length `ℓ` has VSEPR weight `q^ℓ`.
 
 The canonical lone pair is `e⁻ = σ₀σ₁σ₀` (length 3) and the `σ`-bond is length
 1, so the lone/bond weight ratio is `q³ / q = q²` — a ratio of Hecke
-eigenvalues, derived (no fit) and independent of the repulsion kernel. Plugged
-into the weighted VSEPR with the per-molecule domain counts this reproduces the
-second-row hydride angles `CH₄ 109.47° / NH₃ 106.88° / H₂O 104.72°` within
-`0.22°` (`molecular_angle_symmetric_block_general.py`).
+eigenvalues, derived (no fit) and independent of the repulsion kernel. The
+comparison of the weighted VSEPR angles with the second-row hydrides is a
+computation (`molecular_angle_symmetric_block_general.py`), not part of this file.
 
 ## References
 - [leitner2026] Ch. 12, Proposition: symmetric-block domain weight
@@ -33,7 +32,7 @@ theorem symmetric_block_domain_weight (q : R) (w : List ι) :
     (w.map (fun _ => q)).prod = q ^ w.length := by
   induction w with
   | nil => simp
-  | cons _ xs ih => simp [ih, pow_succ, mul_comm]
+  | cons _ xs ih => simp [pow_succ, mul_comm]
 
 /-- **Lone/bond ratio `= q²`.** The lone pair `e⁻ = σ₀σ₁σ₀` (length 3) has
 weight `q³`, the `σ`-bond (length 1) has weight `q`, so the lone-pair weight is
@@ -55,5 +54,30 @@ weight by one factor of `q`. -/
 theorem double_bond_weight_eq_q_sq (q : R) (gen : ι) :
     ((List.replicate 2 gen).map (fun _ => q)).prod = q ^ 2 :=
   bond_order_weight q gen 2
+
+/-- **The scalar map is a Hecke representation.** Sending every generator `σᵢ` to the
+same unit `q` respects the defining relations of `H_N(q)`: the quadratic relation
+`σᵢ² = (q − q⁻¹)σᵢ + 1`, the braid relation `σᵢσᵢ₊₁σᵢ = σᵢ₊₁σᵢσᵢ₊₁` and far
+commutation `σᵢσⱼ = σⱼσᵢ`. So the trivial block is a one-dimensional `H_N(q)`-module
+and `q ^ ℓ` is the eigenvalue of a positive word of length `ℓ` on it. -/
+theorem symmetric_block_hecke_relations {R : Type*} [CommRing R] (q : Rˣ) :
+    ((q : R) * q = ((q : R) - ((q⁻¹ : Rˣ) : R)) * q + 1)
+      ∧ ((q : R) * q * q = (q : R) * q * q)
+      ∧ ((q : R) * q = (q : R) * q) := by
+  refine ⟨?_, rfl, rfl⟩
+  have h : ((q⁻¹ : Rˣ) : R) * q = 1 := by simp
+  linear_combination h
+
+/-- **`prop:symmetric-block-domain-weight`, bundled.** For a unit `q` of a commutative ring:
+the scalar map `σᵢ ↦ q` respects the Hecke relations, a positive word of length `ℓ` acts
+by `q ^ ℓ`, and the lone-pair weight `q³` is `q²` times the bond weight `q`. -/
+theorem symmetric_block_domain_weight_hecke {R : Type*} [CommRing R] (q : Rˣ) :
+    (((q : R) * q = ((q : R) - ((q⁻¹ : Rˣ) : R)) * q + 1)
+        ∧ ((q : R) * q * q = (q : R) * q * q)
+        ∧ ((q : R) * q = (q : R) * q))
+      ∧ (∀ {ι : Type} (w : List ι), (w.map (fun _ => (q : R))).prod = (q : R) ^ w.length)
+      ∧ (q : R) ^ 3 = (q : R) ^ 2 * q :=
+  ⟨symmetric_block_hecke_relations q, fun w => symmetric_block_domain_weight _ w,
+    lone_bond_ratio_q_squared _⟩
 
 end QOU.Molecular

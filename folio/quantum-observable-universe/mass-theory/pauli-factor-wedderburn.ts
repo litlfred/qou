@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Pauli factor $F_{\\mathrm{Pauli}}$ is the alt/sym Wedderburn-block trace ratio",
   lean: {
-    ref: "qou:QOU.MassTheory.Backing.PauliFactorWedderburn.sign_eq_pauli_mul_triv",
+    ref: "qou:QOU.MassTheory.Backing.PauliFactorWedderburn.pauli_factor_wedderburn",
   },
   uses: [
     "prop:confinement-categorical",

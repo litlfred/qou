@@ -49,6 +49,63 @@ No measured value enters any statement.
 
 namespace QOU.BraidsAndKnots.BraidMechanics
 
+section Archimedean
+
+/-! Statements below need the order on `ℝ` and sit after the substrate→archimedean wall (§7c). -/
+
+/-- **The on-site stiffness is positive** (mass gap of the open TL chain), so the fusion
+stiffness `-q (1 - q⁻¹)²` is negative: an anti-spring. -/
+theorem gap_pos {q : ℝ} (hq : 0 < q) (h1 : q ≠ 1) : 0 < q * (1 - q⁻¹) ^ 2 := by
+  have hne : 1 - q⁻¹ ≠ 0 := by
+    intro h
+    apply h1
+    have : q⁻¹ = 1 := by linarith
+    simpa using congrArg (·⁻¹) this
+  positivity
+
+/-- **No resonance at real `q`.** For every `c ∈ [-1, 1]` the drive denominator
+`[2]_q - 2c` is at least the gap `q (1 - q⁻¹)²`. -/
+theorem no_resonance {q c : ℝ} (hq : 0 < q) (hc : c ≤ 1) :
+    q * (1 - q⁻¹) ^ 2 ≤ (q + q⁻¹) - 2 * c := by
+  have h : q * q⁻¹ = 1 := mul_inv_cancel₀ (ne_of_gt hq)
+  have e : q * (1 - q⁻¹) ^ 2 = (q + q⁻¹) - 2 := by linear_combination (q⁻¹ - 2) * h
+  rw [e]
+  linarith
+
+/-- The driven response is bounded by the inverse gap. -/
+theorem response_le {q c : ℝ} (hq : 0 < q) (h1 : q ≠ 1) (hc : c ≤ 1) :
+    ((q + q⁻¹) - 2 * c)⁻¹ ≤ (q * (1 - q⁻¹) ^ 2)⁻¹ :=
+  inv_anti₀ (gap_pos hq h1) (no_resonance hq hc)
+
+/-- **Friction energy of one resolvent step.** `u ↦ u/(1+x)` dissipates the fraction
+`1 - (1+x)⁻² = x(2+x)/(1+x)²`, which lies in `[0, 1)`. -/
+theorem resolvent_dissipation {x : ℝ} (hx : 0 ≤ x) :
+    1 - ((1 + x)⁻¹) ^ 2 = x * (2 + x) / (1 + x) ^ 2 ∧
+      0 ≤ 1 - ((1 + x)⁻¹) ^ 2 ∧ 1 - ((1 + x)⁻¹) ^ 2 < 1 := by
+  have hp : 0 < 1 + x := by linarith
+  refine ⟨?_, ?_, ?_⟩
+  · field_simp
+    ring
+  · rw [show 1 - ((1 + x)⁻¹) ^ 2 = x * (2 + x) / (1 + x) ^ 2 by field_simp; ring]
+    positivity
+  · have : 0 < ((1 + x)⁻¹) ^ 2 := by positivity
+    linarith
+
+/-- **Continuous `q`-Hermite springs are negative at `q > 1`.** -/
+theorem qHermite_spring_neg {q : ℝ} (hq : 1 < q) {n : ℕ} (hn : 1 ≤ n) : 1 - q ^ n < 0 := by
+  have : 1 < q ^ n := one_lt_pow₀ hq (by omega)
+  linarith
+
+/-- **… and positive after the bar involution `q ↦ q⁻¹`.** -/
+theorem qHermite_spring_pos_bar {q : ℝ} (hq : 1 < q) {n : ℕ} (hn : 1 ≤ n) :
+    0 < 1 - q⁻¹ ^ n := by
+  have h0 : 0 < q⁻¹ := inv_pos.mpr (by linarith)
+  have h1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have : q⁻¹ ^ n < 1 := pow_lt_one₀ h0.le h1 (by omega)
+  linarith
+
+end Archimedean
+
 section Generic
 
 variable {R : Type*} [Field R]
@@ -138,63 +195,38 @@ theorem tlOneFlip_plane_wave (q ω : R) (hq : q ≠ 0) (hω : ω ≠ 0) (N i : �
   field_simp
   ring
 
+/-- **`prop:braid-stiffness-damping`, items 1–4.** Over a field `R` with `q ≠ 0`:
+(1) the stiffness family, (2) the Hecke damped oscillator, its bar image and critical damping,
+(3) the open Temperley–Lieb chain's zero mode and interior plane waves; and over `ℝ` with
+`q > 0`, `q ≠ 1` (4): positive gap, no resonance, bounded response, dissipation of a resolvent
+step, and the signs of the `q`-Hermite springs for `q > 1`. -/
+theorem braid_stiffness_damping (q : R) (hq : q ≠ 0) :
+    (2 - (q + q⁻¹) = -(q * (1 - q⁻¹) ^ 2) ∧ 2 - (q ^ 2 + q⁻¹ ^ 2) = -stiffness q ∧
+      (∀ x : R, x ≠ 0 → x ^ 2 + (x ^ 2)⁻¹ - 2 = stiffness x) ∧
+      (∀ t : R, t ≠ 0 → t ^ 2 * (1 - (t ^ 2)⁻¹) ^ 2 = stiffness t)) ∧
+    (∀ s : R, (s - q) * (s + q⁻¹) = s ^ 2 + (-(q - q⁻¹)) * s + (-1) ∧
+      (s - q⁻¹) * (s + q⁻¹⁻¹) = s ^ 2 + (q - q⁻¹) * s + (-1)) ∧
+    (∀ x : R, (2 * (x - x⁻¹)) ^ 2 = 4 * stiffness x) ∧
+    (∀ N i : ℕ, tlOneFlip q N (fun j => q ^ j) i = 0) ∧
+    (∀ (ω : R), ω ≠ 0 → ∀ N i : ℕ, 0 < i → i + 1 < N →
+      tlOneFlip q N (fun j => ω ^ j) i = ((q + q⁻¹) - (ω + ω⁻¹)) * ω ^ i) ∧
+    (∀ r : ℝ, 0 < r → r ≠ 1 →
+      0 < r * (1 - r⁻¹) ^ 2 ∧
+      (∀ c : ℝ, c ≤ 1 → r * (1 - r⁻¹) ^ 2 ≤ (r + r⁻¹) - 2 * c ∧
+        ((r + r⁻¹) - 2 * c)⁻¹ ≤ (r * (1 - r⁻¹) ^ 2)⁻¹) ∧
+      (1 < r → ∀ n : ℕ, 1 ≤ n → 1 - r ^ n < 0 ∧ 0 < 1 - r⁻¹ ^ n)) ∧
+    (∀ x : ℝ, 0 ≤ x → 1 - ((1 + x)⁻¹) ^ 2 = x * (2 + x) / (1 + x) ^ 2 ∧
+      0 ≤ 1 - ((1 + x)⁻¹) ^ 2 ∧ 1 - ((1 + x)⁻¹) ^ 2 < 1) :=
+  ⟨⟨fusion_stiffness q hq, sigmaSq_stiffness q hq, jm_second_difference,
+      fusion_stiffness_sqrt⟩,
+    fun s => ⟨hecke_char_damped q s hq, hecke_char_bar q s hq⟩,
+    critical_damping_sq,
+    fun N i => tlOneFlip_zero_mode q hq N i,
+    fun ω hω N i h0 hN => tlOneFlip_plane_wave q ω hq hω N i h0 hN,
+    fun _ hr h1 => ⟨gap_pos hr h1, fun _ hc => ⟨no_resonance hr hc, response_le hr h1 hc⟩,
+      fun h _ hn => ⟨qHermite_spring_neg h hn, qHermite_spring_pos_bar h hn⟩⟩,
+    fun _ hx => resolvent_dissipation hx⟩
+
 end Generic
-
-section Archimedean
-
-/-! Statements below need the order on `ℝ` and sit after the substrate→archimedean wall (§7c). -/
-
-/-- **The on-site stiffness is positive** (mass gap of the open TL chain), so the fusion
-stiffness `-q (1 - q⁻¹)²` is negative: an anti-spring. -/
-theorem gap_pos {q : ℝ} (hq : 0 < q) (h1 : q ≠ 1) : 0 < q * (1 - q⁻¹) ^ 2 := by
-  have hne : 1 - q⁻¹ ≠ 0 := by
-    intro h
-    apply h1
-    have : q⁻¹ = 1 := by linarith
-    simpa using congrArg (·⁻¹) this
-  positivity
-
-/-- **No resonance at real `q`.** For every `c ∈ [-1, 1]` the drive denominator
-`[2]_q - 2c` is at least the gap `q (1 - q⁻¹)²`. -/
-theorem no_resonance {q c : ℝ} (hq : 0 < q) (hc : c ≤ 1) :
-    q * (1 - q⁻¹) ^ 2 ≤ (q + q⁻¹) - 2 * c := by
-  have h : q * q⁻¹ = 1 := mul_inv_cancel₀ (ne_of_gt hq)
-  have e : q * (1 - q⁻¹) ^ 2 = (q + q⁻¹) - 2 := by linear_combination (q⁻¹ - 2) * h
-  rw [e]
-  linarith
-
-/-- The driven response is bounded by the inverse gap. -/
-theorem response_le {q c : ℝ} (hq : 0 < q) (h1 : q ≠ 1) (hc : c ≤ 1) :
-    ((q + q⁻¹) - 2 * c)⁻¹ ≤ (q * (1 - q⁻¹) ^ 2)⁻¹ :=
-  inv_anti₀ (gap_pos hq h1) (no_resonance hq hc)
-
-/-- **Friction energy of one resolvent step.** `u ↦ u/(1+x)` dissipates the fraction
-`1 - (1+x)⁻² = x(2+x)/(1+x)²`, which lies in `[0, 1)`. -/
-theorem resolvent_dissipation {x : ℝ} (hx : 0 ≤ x) :
-    1 - ((1 + x)⁻¹) ^ 2 = x * (2 + x) / (1 + x) ^ 2 ∧
-      0 ≤ 1 - ((1 + x)⁻¹) ^ 2 ∧ 1 - ((1 + x)⁻¹) ^ 2 < 1 := by
-  have hp : 0 < 1 + x := by linarith
-  refine ⟨?_, ?_, ?_⟩
-  · field_simp
-    ring
-  · rw [show 1 - ((1 + x)⁻¹) ^ 2 = x * (2 + x) / (1 + x) ^ 2 by field_simp; ring]
-    positivity
-  · have : 0 < ((1 + x)⁻¹) ^ 2 := by positivity
-    linarith
-
-/-- **Continuous `q`-Hermite springs are negative at `q > 1`.** -/
-theorem qHermite_spring_neg {q : ℝ} (hq : 1 < q) {n : ℕ} (hn : 1 ≤ n) : 1 - q ^ n < 0 := by
-  have : 1 < q ^ n := one_lt_pow₀ hq (by omega)
-  linarith
-
-/-- **… and positive after the bar involution `q ↦ q⁻¹`.** -/
-theorem qHermite_spring_pos_bar {q : ℝ} (hq : 1 < q) {n : ℕ} (hn : 1 ≤ n) :
-    0 < 1 - q⁻¹ ^ n := by
-  have h0 : 0 < q⁻¹ := inv_pos.mpr (by linarith)
-  have h1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  have : q⁻¹ ^ n < 1 := pow_lt_one₀ h0.le h1 (by omega)
-  linarith
-
-end Archimedean
 
 end QOU.BraidsAndKnots.BraidMechanics
