@@ -25,7 +25,7 @@ export default remark({
       kind: "status",
       date: "2026-12-01",
       body:
-        "Empirical comparison boundary (`AGENTS.md`, `calibration-and-fitting.md`, zero fitted parameters) backed by 85-dps witness `computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json` and 90-dps witness `computations/probes/symmetry_energy/whole-nucleus-weight-state.witness.json`, with ordered-field interval enclosures proved in `QOU/Nuclear/TetrahedronPlaquetteAndSpectralBindingBridge.lean` (`spectral_deuteron_scale_enclosures`, `k4_plaquette_and_hinge_enclosures`, `k2_colour_tower_shape_dichotomy`).",
+        "Empirical comparison boundary (`AGENTS.md`, `calibration-and-fitting.md`, zero fitted parameters) backed by 85-dps witness `computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json` and 90-dps witness `computations/probes/symmetry_energy/whole-nucleus-weight-state.witness.json`, with ordered-field interval enclosures proved in `QOU/Nuclear/TetrahedronPlaquetteAndSpectralBindingBridge.lean` (`k4_plaquette_and_hinge_enclosures`, `k2_colour_tower_shape_dichotomy`).",
     },
   ],
 });
