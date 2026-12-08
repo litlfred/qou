@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "054c58a75727",
+          "ts": "0ef46a156f1d",
+          "lean": "185898523709",
+          "lean_statement": "9e5fccdad9c5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:16.972Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref QOU.BraidsAndKnots.BraidClosure.lcm_componentLengths (lean/QOU/BraidsAndKnots/BraidClosureGeometry.lean:63) states only '(componentLengths W).lcm = orderOf (strandPerm W)', a fragment of item 1. Items 1 (sum, period_iff), 2 (rotor_pair_dist, spectator_clear), 3 (seifert_genus) and 4 (three_strand_period, odd_word_two_components) live in sibling declarations not named by lean.ref; the general genus (L-3)/2 for odd L is never stated (only g=4 at L=11). Also: closure components = cycles of π_W is taken as the definition of componentLengths, and seifert_genus assumes χ = n − L as a hypothesis (linarith), so items 1 (identification) and 3 rest on cited facts. Sorry-free. Fix: bundle items 1-4 (with the general (L-3)/2 genus) into the referenced theorem or point lean.ref at the module, and state in the narrative that the component/cycle identification and χ = n − L are cited, not proved.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:52:16.972Z"
+}

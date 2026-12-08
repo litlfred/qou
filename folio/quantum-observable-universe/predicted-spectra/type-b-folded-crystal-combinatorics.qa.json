@@ -1964,6 +1964,43 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9f4b03c42530",
+          "ts": "b97134539d4d",
+          "lean": "eac0f138498c",
+          "lean_statement": "ebd4c4c4d6ad"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:20.444Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "minor",
+        "evidence": "lean.ref PartitionWithCells.content_sum_plus_transpose_content_sum_eq_zero (lean/ToricConicOpt/TypeBFoldedCrystalCombinatorics.lean:92, sorry-free, verified) proves the main identity sum c(lambda) + sum c(lambda^T) = 0 for any finite list of cells, a mild generalisation the narrative proof states. Gap: the statement's last sentence (md:13, 'Self-dual partitions lambda = lambda^T have content sum zero') is formalised in self_transpose_content_sum_zero (:118, not in lean.ref) under the hypothesis P = P.transpose, i.e. LIST equality of the cell list with its element-wise transpose. For a real self-dual partition in the usual row-major listing this fails (lambda=(2,1): [(0,0),(0,1),(1,0)] vs [(0,0),(1,0),(0,1)]), so the Lean hypothesis is much stronger than the narrative's set equality. Its docstring also lists (3,1) as self-dual, which is false ((3,1)^T=(2,1,1)). The narrative proof (type-b-folded-crystal-combinatorics-proof.md) argues correctly with set equality.",
+        "notes": "Restate self_transpose_content_sum_zero with hypothesis P.cells ~ P.transpose.cells (List.Perm), proved by List.Perm.sum_eq, bundle it with the main identity in lean.ref, and fix the docstring example ((3,1) is not self-dual; (2,1), (2,2), (3,2,1) are)."
+      },
+      {
+        "field_hash": {
+          "md": "9f4b03c42530",
+          "ts": "07a58871ace5",
+          "lean": "bd6e0508cee5",
+          "lean_statement": "dd2e02855274"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:17:43.544Z",
+        "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
+        "evidence": "type_b_folded_crystal_combinatorics_statement (lean/ToricConicOpt/TypeBFoldedCrystalCombinatorics.lean:149; lean-verify exit 0, sorry-free; axioms propext, Classical.choice, Quot.sound). Proves (i) c(x)+c(x^T)=0 per cell, (ii) sum over P plus sum over P^T = 0 for every cell list, (iii) P.cells ~ P.transpose.cells (List.Perm) => content sum 0 (self_dual_content_sum_zero :133). (iii) now uses set/multiset equality, matching md:13 'lambda = lambda^T', fixing the earlier list-equality overreach; the docstring example is corrected ((2,1),(2,2),(3,2,1)). Narrative proof argues the same.",
+        "notes": "Minor: the 'Application to chirality' rewrite of <c>_beta under w_lambda=w_lambda^T (md:17-33) is not formalised; it sits outside the italic statement. Cells are arbitrary lists, a generalisation of Young diagrams."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -3304,6 +3341,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-23T01:17:27.605Z",
+  "updated_at": "2026-12-08T00:17:43.544Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

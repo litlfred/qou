@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b47e71a0b75a",
+          "ts": "16942158f338",
+          "lean": "e1b4652e0b90",
+          "lean_statement": "e5c5967a64ba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-qz-drain-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:07.896Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Agree. PhotonTraceLemmas.lean works over a CommRing R with an algebra A satisfying HeckeH3Rel (quadratic and braid relations), t R-linear and cyclic, factors alpha + beta sigma_i as Factor lists. trace_flip is the narrative's inner-exchange step (Delta = sigma0 sigma1 sigma0, Delta x Delta^-1, cyclicity), trace_reverse the reversal step via the six-element normal form (Coeffs, toA on 1, a, b, ab, ba, aba with ab <-> ba reversed), and trace_flip_reverse (the lean.ref) composes them. The three side statements are also there: photon_eq_switched / photon_eq_straight / borromean_eq_switched_photons (photon 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1, matching the owner's photon), commute_photon / separator_commute / trace_wrap, and vertex_trace_det_two (trace -(1+h^2), det 1 under the no-fixed-vector, non-scalar hypotheses). Sorry-free."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:37:07.896Z"
+}

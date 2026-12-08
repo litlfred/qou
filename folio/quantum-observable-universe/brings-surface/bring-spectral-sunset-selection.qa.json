@@ -1,0 +1,48 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7c832699b570",
+          "ts": "ee0e21aa9e33",
+          "lean": "6debb028d505",
+          "lean_statement": "8343b5fccd17"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:47.854Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "vacuous: the selection rule '.md:7 C_abc = 0 unless ...' is the structure field `selection` (BringSpectralSunset.lean:55, 'cited, not formalised'); lean.ref sunset_by_type (:119) is a fiberwise regrouping true for any typing.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "7c832699b570",
+          "ts": "ee0e21aa9e33",
+          "lean": "6debb028d505",
+          "lean_statement": "8343b5fccd17"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:51.263Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "vacuous: the selection rule '.md:7 C_abc = 0 unless ...' is the structure field `selection` (BringSpectralSunset.lean:55, 'cited, not formalised'); lean.ref sunset_by_type (:119) is a fiberwise regrouping true for any typing.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:51.263Z"
+}

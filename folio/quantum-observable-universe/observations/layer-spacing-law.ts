@@ -9,4 +9,11 @@ export default conjecture({
   title: "Pauli-ladder spacing law over the tetrahedral fold layers",
   lean: { ref: "qou:QOU.Nuclear.LayerSpacingConjectures.LayerSpacingLaw" },
   tags: ["nuclear-binding", "symmetry-energy", "beta-decay"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-cojh: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

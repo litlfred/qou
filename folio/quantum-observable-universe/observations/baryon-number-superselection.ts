@@ -10,4 +10,11 @@ export default conjecture({
   title: "Baryon number modulo three and the proton ground state",
   lean: { ref: "qou:QOU.StandardModel.BaryonSector.BaryonNumberModSuperselection" },
   tags: ["proton-decay"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-gn6z: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "af05a68db1a7",
+          "ts": "ba774dd444e2",
+          "lean": "f26e3208c73d",
+          "lean_statement": "a0e2a72d441b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:51.719Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "Item 5 (collision-gap-threshold.md:7) 'the least height at which two states are joined is an ultrametric on states, so the confined states form a tree'. Lean conjunct (collision-gap-threshold.lean:72-73) is only 'Reach Adj h L a b → Reach Adj h M b c → Reach Adj h (max L M) a c': no least-joining-height function, no symmetry in the conjunct, no tree. As phrased the claim overreaches: d(a,a) = ht(a) ≠ 0, so it is not literally an ultrametric. Items 1-4 agree (allowed_iff_gap_le, allowed_threshold, allowedConf_imp_allowed, gap_reverse in ℤ).",
+        "notes": "Narrow item 5 to what Lean proves: 'joining heights compose by max: joined below L and below M gives joined below max(L,M)' (optionally add reach_symm to the conjunct), dropping 'ultrametric' and 'tree'; or define the least joining height and prove symmetry + strong triangle inequality and state d(a,a)=ht(a)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:45:51.719Z"
+}
