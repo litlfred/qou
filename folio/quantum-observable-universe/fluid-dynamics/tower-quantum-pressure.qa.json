@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "85990d23c7be",
+          "ts": "d7175d5e8516",
+          "lean": "15aaf19e160a",
+          "lean_statement": "140d78124305"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-A-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:15.807Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "lean.ref = qp_up_sub_down (DiscreteQuantumPressure.lean:304) proves only part (c): 'qp κ ω A - qp (fun X Y => κ Y X) f A = ((∑ B, κ A B) - (∑ B, κ B A)) - (c - c')'. (a),(b),(d) exist as qp_levelGauge, qp_force_eq_deg_sub, plancherel_mass_conserved; (e) Young-lattice corner counting (deg_up - deg_down = 1, truncation to N rows, N=2 parity) has no Lean at all (file line 264: 'Nothing here uses Young diagrams'). Referenced declaration proves strictly less than the proposition.",
+        "notes": "Bundle (a)-(d) in one theorem for lean.ref and either formalise (e) via Mathlib YoungDiagram corners or mark (e) as prose-only in the .md."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:46:15.807Z"
+}

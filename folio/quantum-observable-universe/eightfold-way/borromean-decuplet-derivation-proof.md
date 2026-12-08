@@ -20,8 +20,8 @@ Lean in `QOU.EightfoldWay.SymmetricChannelDimension`. The weight of
 $u^a d^b s^c$ in quark-count coordinates is $(a,b,c)$; these are the lattice
 points of the triangle with corners $(3,0,0), (0,3,0), (0,0,3)$, and the
 formulas $I_3 = \tfrac12(a - b)$, $Y = \tfrac13(a + b - 2c)$ give the table.
-The ten weights are pairwise distinct, so each decuplet state is fixed by its
-weight.
+The ten weights are pairwise distinct (checked in Lean as
+`decuplet_weights_nodup`), so each decuplet state is fixed by its weight.
 
 *Symmetriser.* In the normalisation $(T_i - q)(T_i + q^{-1}) = 0$, that is
 $T_i^2 = (q - q^{-1})T_i + 1$, put $e_{(3)} = \sum_\sigma q^{\ell(\sigma)}T_\sigma$.
@@ -43,10 +43,12 @@ $\dim_q V_{(3)} = [3]_q[4]_q[5]_q/([1]_q[2]_q[3]_q) = (q^2 + q^{-2})[5]_q$,
 using $[4]_q = (q^2 + q^{-2})[2]_q$, and $\dim_q V_{(2,1)} = [2]_q[4]_q$. Taking
 quantum dimensions on both sides of the decomposition of $V^{\otimes 3}$ gives
 $(q^2 + q^{-2})[5]_q + 2[2]_q[4]_q + 1 = [3]_q^3$; it is also a direct
-polynomial identity in $q$, checked in Lean in
-`QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit`. Dividing by $[3]_q^3$
-gives the normalisation of the Ocneanu weights.
+polynomial identity in $q$, checked in Lean
+(`quantum_cube_3x3x3_and_decuplet_10`, together with the two dimension counts
+above). Dividing by $[3]_q^3$, which needs $[3]_q \neq 0$, gives the
+normalisation of the Ocneanu weights.
 
-What is not proved: that the Borromean topology selects $\lambda = (3)$ (it
+The symmetriser computation is the narrative argument above and is not
+formalised. What is not proved: that the Borromean topology selects $\lambda = (3)$ (it
 does not; the statement says so), and the spin and colour factors that select
 the flavour-symmetric channel for the physical decuplet. $\square$
