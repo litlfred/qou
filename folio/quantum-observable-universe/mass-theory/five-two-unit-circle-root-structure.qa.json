@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3c9f22cb4131",
+          "ts": "88a545628497",
+          "lean": "06884b250acd",
+          "lean_statement": "67aca3c1df28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:35.437Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: |x| = 1, Im x > 0, c = Re x; p(Y) = Y³ − 2cY² + (2c+1)Y − 1 factors as (Y − t)(Y − y₂)(Y − y₃) with t ∈ (0,1), Im(x y₃) < 0, and Im(x y₂) < 0 when c < 0. Lean exists_pinning_data (x.re = c, 0 < x.im, x.re² + x.im² = 1, and c ≤ 1, which |x| = 1 already forces) gives exactly this ∃. Inline proof (IVT on p(0) = −1, p(1) = 1, then the quadratic factor) matches. Sorry-free.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:38:35.437Z"
+}
