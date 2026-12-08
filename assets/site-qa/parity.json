@@ -2,31 +2,23 @@
  "$schema": "site-parity-report/v1",
  "outcome": "published-with-shortfall",
  "shortfall": [
-  "directories the current root serves and the candidate does not: lean/, qa-data/",
-  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, rust-api/, schema-docs/, slices/ (against the last clean publish)"
+  "directories the current root serves and the candidate does not: lean/",
+  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, rust-api/, schema-docs/, slices/ (against the last clean publish)"
  ],
  "droppedByRuling": [
   {
    "what": "cat-harness-tools/",
    "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
-  },
-  {
-   "what": "code/",
-   "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
-  },
-  {
-   "what": "the theme's side bar (#site-nav)",
-   "ruling": "owner, 2026-10-15, \"Replace sidebar after build\": the rail pass replaces the theme's side bar on every page (one rail everywhere)"
   }
  ],
  "current": {
-  "pages": 83022,
+  "pages": 81816,
   "counts": {
-   "siteNav": 1,
-   "search": 74196,
-   "navbarRow": 74196,
-   "rail": 76898,
-   "translationMeta": 3609
+   "siteNav": 0,
+   "search": 73760,
+   "navbarRow": 73760,
+   "rail": 76442,
+   "translationMeta": 2823
   },
   "dirs": [
    "about",
@@ -36,7 +28,6 @@
    "attestation",
    "cat-harness",
    "cat-harness-tools",
-   "code",
    "computations",
    "contributing",
    "directory",
@@ -52,7 +43,6 @@
    "leitner2005-formal-groups",
    "ns",
    "process",
-   "qa-data",
    "qou",
    "quantum-observable-universe",
    "ru",
