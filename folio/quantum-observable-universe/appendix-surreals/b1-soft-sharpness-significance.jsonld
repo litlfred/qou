@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Soft vs strong sharpness: Goncharov is bigger than QOU needs",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-depth-2-identification-bloch-suslin"
+    "papers/quantum-observable-universe/blocks/conj-depth-2-identification-bloch-suslin"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-b1-soft-sharpness-theorem",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-b1-soft-sharpness-theorem",
   "cites": [
     "references/bloch2000",
     "references/suslin1991"

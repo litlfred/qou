@@ -1,25 +1,29 @@
-**Archimedean specialisation.** **Conditional on the standard dilogarithm functional equations.**
+**Archimedean specialisation.** **Conditional on the standard dilogarithm functional equations and on the dilogarithm closed form of $\int_0^{a}\ln(1-e^{-2s})\,ds$.**
 Let $S(q) = \sum_{n\ge 0} \prod_{j=1}^{n}(1-q^{j})(1-q^{-j})$ be the $4_1$
 Kashaev–Habiro cyclotomic tail, evaluated at real $q = e^{t}$ (the archimedean
 $\rho_\infty$ face). Then:
 
 1. $S$ is **bar-even**: $S(q) = S(q^{-1})$, since each factor
    $(1-q^{j})(1-q^{-j})$ is invariant under $q \leftrightarrow q^{-1}$.
-2. $S$ is an alternating asymptotic series with
-   $(1-q^{j})(1-q^{-j}) = -4\sinh^{2}(jt/2)$; its optimal-truncation
-   (minimal-term) resurgent action is
+2. $S$ is alternating: $(1-q^{j})(1-q^{-j}) = -4\sinh^{2}(jt/2)$. Its action
    $$
-     A_0 \;=\; -4\int_{0}^{\ln\varphi}\ln\!\bigl(2\sinh s\bigr)\,ds \;=\; \frac{\pi^{2}}{5},
+     A_0 \;:=\; -4\int_{0}^{\ln\varphi}\ln\!\bigl(2\sinh s\bigr)\,ds \;=\; \frac{\pi^{2}}{5},
    $$
-   where $\varphi = (1+\sqrt5)/2$ is the golden ratio and the minimal term sits
-   at $\mathrm{arcsinh}(1/2) = \ln\varphi$.
+   where $\varphi = (1+\sqrt5)/2$ is the golden ratio.
+
+The integral is the optimal-truncation (minimal-term) action of $S$: the terms of
+$S$ shrink while $2\sinh(nt/2) < 1$, so the minimal term sits at
+$nt/2 \approx \mathrm{arcsinh}(1/2) = \ln\varphi$ and has size $e^{-A_0/t}$ to leading
+order as $t \to 0$. The proof explains this reading; the claim of item 2 is the
+value of the integral.
 
 The evaluation reduces to the golden-ratio Landen dilogarithm value
 $\mathrm{Li}_2(\varphi^{-2}) = \pi^{2}/15 - \ln^{2}\varphi$, one of the classical
 closed-form values listed in \cite[§1]{zagier-dilogarithm}. It follows from
 Euler reflection, duplication, and Landen's identity at the golden points
 $\psi+\psi^{2}=1$, $1+\psi=\varphi$, $\psi/(1+\psi)=\psi^{2}$ (with
-$\psi=\varphi^{-1}$). Those three functional equations are recalled in
+$\psi=\varphi^{-1}$), together with the expansion
+$\int_0^{a}\ln(1-e^{-2s})\,ds = \tfrac12\bigl(\mathrm{Li}_2(e^{-2a}) - \pi^2/6\bigr)$. Those three functional equations are recalled in
 \cite[§1.1]{hakimoglu-brown2025}, whose own golden-ratio result is a different
 identity ($\pi^2/100$ as the real part of $\mathrm{Li}_2$ at a root of a quartic, §6).
 

@@ -9,6 +9,7 @@ export default remark({
     "prop:hoefsmit-is-surreal-construction",
     "prop:hoefsmit-seminormal-form",
   ],
+  cites: ["gonshor1986"],
   tags: [
     "surreal",
     "hoefsmit",

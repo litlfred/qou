@@ -854,7 +854,7 @@
         "tbl:alpha-shift-torus-knot-table-data"
       ]
     },
-    "prop:b1-torus-knot-rows-theorem": {
+    "conj:b1-torus-knot-rows-theorem": {
       "derived": [
         "tbl:b1-torus-knot-rows-theorem-table-data"
       ],
