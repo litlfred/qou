@@ -19,6 +19,9 @@ export default chapter({
         "sm-intro",
         "gauge-action-groupoid",
         "sm-lagrangian-selection-rules",
+        "woronowicz-3d-kostant-quillen-bismut-spinor",
+        "woronowicz-3d-kostant-quillen-bismut-spinor-proof",
+        "woronowicz-3d-laurent-torus-spinor",
       ],
     }),
     section({
