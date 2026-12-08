@@ -30,3 +30,8 @@ Owner-approved P1-P5 packages (2026-12-08):
 13. `qou-5p3j`: Package P3 — Jucys-Murphy `[k^4]` `A=16` exact zero-crossing, general 4-row nuclide trace & `q`-Wigner `SU(4)` supermultiplet cusp + Coester floor (`0` post-hoc `2H` midpoint, `0` tuned `k_sat`);
 14. `qou-5p4m`: Package P4 — Artin `B_3` `N5`-to-`4_1`/Borromean conjugation (`sigma_0^-2 beta_mu beta_e^-1 sigma_0^2 = V`), analytical Frechet `J_{mu,12}` & `[Conditional]` 2-loop benchmark probe;
 15. `qou-5p5s`: Package P5 — Woronowicz 3D zero-drift `q`-Kostant/`q`-Levi-Civita Dirac spectrum (radical-free squared form) & `End_C(A)` spinor projector (unifying `PodlesSpinorDirac` & draft PR `#13051`).
+
+Owner-approved Compute Accelerators (2026-12-08):
+16. `qou-ca1y`: Compute Accelerator 1 — Karapetiants–Samko bar-involution 2x basis folding + Yudovich cosymmetry analytic face quotient in 85-dps LP/SDP solvers (`all_nuclides_sdp_admissibility_mp.py` & `joint_tower_sdp.rs`);
+17. `qou-ca2a`: Compute Accelerator 2 — CRM Askey–Wilson `AW(3)` / `q`-Heun `O(N)` 3-term Miller recurrence & Habiro rational pre-folding in `_li_2_q_util.py` / connector probes;
+18. `qou-ca3j`: Compute Accelerator 3 — Okounkov–Vershik `O(1)` Jucys–Murphy 4-row closed-form 2,542-nuclide 85-dps evaluator benchmarked against `mass_table_comprehensive.py` (`A=17-56` mid-shell residual & `N=Z` Wigner cusp; bundled with `qou-5p3j`).
