@@ -750,6 +750,7 @@
     "jet_galois_derivation_and_compute_gaps_probe",
     "jet_knot_invariants",
     "jostle_barrier_probe",
+    "jucys_murphy_4row_wigner_mass_table_probe",
     "jucys_murphy_central_elements_qou_probe",
     "k_versus_selected_operator_probe",
     "ka_b4_pauli_wigner_saturation_probe",
