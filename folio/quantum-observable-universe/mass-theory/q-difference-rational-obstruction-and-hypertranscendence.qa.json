@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "dd65c820ad18",
+          "ts": "fc17ad11c5ef",
+          "lean": "8c4b7b2becef",
+          "lean_statement": "f1aaaf052aa5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:writer-a1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T19:27:45.953Z",
+        "reviewed_sha": "c32c2d784e4351a7c2159aabba269172c5852fd7",
+        "notes": "1-to-1 match verified between all four clauses of prop:q-difference-rational-obstruction-and-hypertranscendence (and prf:q-difference-rational-obstruction-and-hypertranscendence) and QOU.Core.QDifferenceHypertranscendence.q_difference_rational_obstruction_and_hypertranscendence (0 sorry, 0 custom axioms, 0 Real)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T19:27:45.953Z"
+}
