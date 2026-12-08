@@ -1290,6 +1290,25 @@
         "severity": "minor",
         "evidence": "weight-decomposition-exists.ts:6 title: 'Existence of the weight decomposition'; weight-decomposition-exists.lean:97 'torus is the weight-0 idempotent (Schur orthogonality)'",
         "notes": "Statement body and proof match weight_decomposition_exists (projector identities for a given Z-grading), but the title claims existence of the decomposition, which the statement assumes (Remark says so). Fix: retitle e.g. 'Weight projectors are complementary idempotents'; optionally retire the unused ofMaximalTorus/MaximalTorus preamble in the .lean whose docstring claims an averaging construction it takes as a hypothesis."
+      },
+      {
+        "field_hash": {
+          "md": "3ce61476a616",
+          "ts": "7bc94cccd62d",
+          "lean": "d1d59485ea48",
+          "lean_statement": "0ab6c565ac40"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:40.443Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "weight-decomposition-exists-proof.md:1-4: 'The projections are constructed from the torus averaging operator ... e_lambda is idempotent', then line 6 'With the weights in hand the construction needs no averaging'.",
+        "notes": "Lean QOU.WeightDecompositionExists.weight_decomposition_exists proves, for any ring and any Z-graded direct sum, wt0 + wtNe0 = id, both idempotent, wt0 o wtNe0 = 0, which matches the statement given the Z-grading that def:weight-decomposition supplies (not derived from a QOU in Lean). No sorry/axiom by grep. Narrative proof opens with a superseded averaging argument that the Lean does not use (and needs a compact torus). Proposed fix: drop the averaging paragraph, say the grading comes from the definition, and explain the projector algebra (idempotency of id - e via e^2 = e)."
       }
     ],
     "proof-rater-strategy-clarity": [

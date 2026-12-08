@@ -114,6 +114,25 @@
         "reviewed_at": "2026-12-08T00:15:29.508Z",
         "reviewed_sha": "24f603e0ea6b9e761dba24f36be9fede5b1d7fe2",
         "notes": "Statement matches selfDual and selfDual_bimodule exactly (field, finite-dimensional, nondegenerate pairing; bimodule identity for symmetric lambda), cone has no sorry/axiom; the proof explains injectivity, dimension count and the single use of symmetry, and the dualizing-complex, Serre and Nakayama material is a clearly separated remark."
+      },
+      {
+        "field_hash": {
+          "md": "bd31ef0533bf",
+          "ts": "686774961294",
+          "lean": "747fb32b9983",
+          "lean_statement": "1adc7c6116b6"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:20.500Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "substrate-self-duality.lean: theorem selfDual_bimodule ... : selfDual lam h (x * a * y) b = selfDual lam h a (y * b * x); module doc: 'The identification of A^* with the rigid dualizing complex is cited'; md: 'A → ω_A• quasi-isomorphism in D(A) ... implies a Serre-type duality'.",
+        "notes": "md headline is the quasi-isomorphism A ≃ ω_A• in D(A), plus Serre-type duality and uniqueness of φ up to central units. Lean ref QOU.FrobeniusSelfDuality.selfDual_bimodule proves only Step 2: a ↦ λ(a·-) (selfDual, a linear iso A ≃ A* from nondegeneracy) satisfies φ(x a y)(b) = φ(a)(y b x) under symmetry; selfDual_nakayama covers the twisted case. Step 1 (A* is the rigid dualizing complex), Serre duality and central-unit uniqueness are cited/unformalised. Proposed fix: point lean.ref at a bundled statement (selfDual as an A-bimodule iso A ≃ A*) and narrow the formal claim in the md to 'A ≅ A* as bimodules; A* ≅ ω_A cited [yekutieli-zhang1999]', or add provedIn for Step 1."
       }
     ],
     "proof-statement-integrity": [
