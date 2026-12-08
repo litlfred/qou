@@ -90,6 +90,7 @@ T1_PAIRING_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/T1Interfac
 OUTER_RC_LEAN = "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean"
 FCC_GT_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean"
 TYPE_B_POLE_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/TypeBHiggsPoleSplit.lean"
+BORROMEAN_QUAD_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/BorromeanDiquarkQuadrupoleSplit.lean"
 # Generated outputs may not be a basis: a label checked against the page it labels is circular.
 DEUTERON_SKEIN = "docs/audits/2026-12-04-deuteron-h2-conway-skein-jet.md"
 GENERATED = ("ACCURACY.md",)
@@ -131,6 +132,13 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                  "conditional on TypeBHiggsPoleSplitClass: strong n-p isospin splitting "
                                  "|chi_{(3,1)}((V^3 - 1)(D_1 - 1))| m_p = (q_0^2 - 1)^4 m_p = +2.72065 MeV vs "
                                  "continuum lattice QCD +2.52 +- 0.17(stat) +- 0.24(syst) MeV (Borsanyi et al. 2015)"),
+    "m_n_borromean_quadrupole": ("Conditional", BORROMEAN_QUAD_LEAN, "class BorromeanDiquarkQuadrupoleSplitClass",
+                                 "conditional on BorromeanDiquarkQuadrupoleSplitClass: neutron mass m_p + q_0^(-1/2) R_Bor^(4)(q_0) m_p "
+                                 "= 939.573486 MeV (+8.58 ppm vs CODATA 2022, zero free parameters; cuts -18.35 ppm scored residual by 2.14x)"),
+    "delta_m_np_borromean_quadrupole": ("Conditional", BORROMEAN_QUAD_LEAN, "class BorromeanDiquarkQuadrupoleSplitClass",
+                                        "conditional on BorromeanDiquarkQuadrupoleSplitClass: pre-fibre H_3(q) Borromean diquark polarization "
+                                        "(+1.37109 MeV) plus trace-free quark charge quadrupole R-framing contraction (-0.06970 MeV), net "
+                                        "Delta m_np = q_0^(-1/2) R_Bor^(4)(q_0) m_p = 1.30140 MeV (+0.6235% vs CODATA 2022, cutting -1.333% by 2.14x)"),
     # Table 3.2a (K_A rows: owner ruling 2026-11-25 scope note)
     "ka_rows": ("Selected", RULINGS, "is the cell nearest AME out of a 6",
                 "the 2H start value is the grid cell nearest AME out of 6 models x 4 charts"),
@@ -358,6 +366,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "q_beta_free_neutron": ("Conditional", PER_OBS, "qbeta_conditional_t3_split",
                             "calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation "
                             "([2]^3/3, owner 2026-12-05); conditional on C1-C3"),
+    "q_beta_borromean_quadrupole": ("Conditional", BORROMEAN_QUAD_LEAN, "class BorromeanDiquarkQuadrupoleSplitClass",
+                                    "conditional on BorromeanDiquarkQuadrupoleSplitClass: free-neutron beta-decay Q-value "
+                                    "Delta m_np - m_e = q_0^(-1/2) R_Bor^(4)(q_0) m_p - m_e = 0.790397 MeV (+1.0307% vs CODATA 2022, "
+                                    "zero free parameters; instantiates NucleonSplitScale conditionally at Lambda = m_p, cutting -2.204% by 2.14x)"),
     "m_n_em_insertion": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/EMInsertionNeutronMass.lean",
                          "class EMInsertionAddsToQ",
                          "labelled comparison column for m_n: scored Q plus the raw all-pairs charge insertion (derived closed form, "
@@ -504,6 +516,9 @@ CONJECTURES: dict[str, list[str]] = {
     "m_mu": ["conj:muon-lepton-relation"],
     "m_mu_type_b": ["conj:type-b-higgs-pole-split", "conj:muon-lepton-relation"],
     "delta_m_np_strong_type_b": ["conj:type-b-higgs-pole-split"],
+    "m_n_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
+    "delta_m_np_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
+    "q_beta_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
     "gamma_p_kms": ["conj:baryon-number-superselection"],
     "tau_n_outer": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
@@ -664,6 +679,9 @@ RESTS_ON: dict[str, list[str]] = {
     "m_n": ["D1", "D2", "D5", "D7"],
     "delta_m_np": ["D1", "D2", "D5"],
     "delta_m_np_strong_type_b": ["D7"],
+    "m_n_borromean_quadrupole": ["D7"],
+    "delta_m_np_borromean_quadrupole": ["D7"],
+    "q_beta_borromean_quadrupole": ["D7"],
     "q_beta_free_neutron": ["D1", "D2", "D5"],
     "m_n_em_insertion": ["D1", "D4"],
     "kashaev_hbar_readout": ["D8"],
@@ -701,6 +719,11 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
     "m_mu_type_b": [("m_p", True, "the Type-B pole-corrected proton calibration fixes q0^TypeB"),
                     ("m_e", True, "electron mass sets the overall MeV scale")],
     "delta_m_np_strong_type_b": [("m_p", True, "proton mass multiplies the fourth-order (3,1) pole character")],
+    "delta_m_np_borromean_quadrupole": [("m_p", True, "proton calibration fixes q0 and sets the hadronic rest-mass scale")],
+    "m_n_borromean_quadrupole": [("m_p", True, "neutron mass is proton mass plus the Borromean diquark-quadrupole split"),
+                                 ("delta_m_np_borromean_quadrupole", True, "adds the Borromean diquark-quadrupole nucleon mass split")],
+    "q_beta_borromean_quadrupole": [("delta_m_np_borromean_quadrupole", True, "free-neutron Q-value is the Borromean diquark-quadrupole split minus the electron mass"),
+                                    ("m_e", True, "subtracts the electron rest mass")],
     "m_tau_over_m_e": [("m_e", True, "welded to the electron mass"), ("m_mu", True, "welded to the model muon mass")],
     "m_k": [("mk_over_mpi", True, "kaon mass is the kaon-to-pion ratio times the pion mass"), ("m_pi", True, "the pion mass is the multiplier")],
     "m_n": [("m_p", True, "proton mass plus electron mass plus the beta-decay Q-value"), ("m_e", True, "proton mass plus electron mass plus the beta-decay Q-value"),
@@ -745,6 +768,9 @@ NAMES: dict[str, str] = {
     "m_mu": "muon mass", "m_mu_type_b": "muon mass with Type-B boundary pole", "m_tau_over_m_e": "tau-to-electron mass ratio",
     "mk_over_mpi": "kaon-to-pion mass ratio", "m_k": "charged-kaon mass", "m_n": "neutron mass",
     "delta_m_np": "neutron-proton mass difference", "delta_m_np_strong_type_b": "strong neutron-proton mass split, Type-B boundary pole", "q_beta_free_neutron": "neutron beta-decay Q-value",
+    "m_n_borromean_quadrupole": "neutron mass, Borromean diquark-quadrupole split",
+    "delta_m_np_borromean_quadrupole": "neutron-proton mass difference, Borromean diquark-quadrupole split",
+    "q_beta_borromean_quadrupole": "neutron beta-decay Q-value, Borromean diquark-quadrupole split",
     "q_beta_pauli_ladder": "beta-decay Q-values with Pauli ladder",
     "q_beta_pauli_pairing": "beta-decay Q-values with Pauli ladder and pairing",
     "binding_pauli_ladder": "binding with Pauli ladder", "binding_pauli_ladder_edge_share": "binding with Pauli ladder and edge share", "binding_one_cell_edge_share": "binding with one-cell edge share", "binding_edge_share_unknown_mechanism": "binding with unknown-mechanism bulk share", "tetrahedral_3d_simplicial": "3D tetrahedral production binding",

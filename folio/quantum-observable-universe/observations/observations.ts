@@ -166,6 +166,7 @@ export default chapter({
         "proton-borromean-assembly",
         "muon-lepton-relation",
         "type-b-higgs-pole-split-conjecture",
+        "borromean-diquark-quadrupole-split-conjecture",
         "baryon-number-superselection",
         "ruled-trace-deuteron-bond",
         "deuteron-counit-skein-binding",
