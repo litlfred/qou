@@ -46,9 +46,9 @@ entries $\pm\tfrac{1}{2}(q - q^{-1}) \notin \mathbb{Z}[q^{\pm 1}]$, so it
 lives in $\mathrm{M}_2(\mathbb{Z}[\tfrac{1}{2}][q^{\pm 1}])$; the same
 holds for $\Delta_\beta$ below.  The pp and nn transfer matrices
 are unimodular: $\det T_{pp} = \det T_{nn} = -1$ (forced by the
-Hecke eigenvalues $q \cdot (-q^{-1}) = -1$).  The mixed crossing
-$\frac{1}{2}(\sigma + \sigma^{-1})$ is an algebraic average, not a
-group element, so $\det T_{\mathrm{mix}} \neq -1$.
+Hecke eigenvalues $q \cdot (-q^{-1}) = -1$).  The mixed weight
+$\frac{1}{2}(\sigma + \sigma^{-1})$ is the trace average of one crossing
+$\sigma^{\pm 1}$, not itself a group element, so $\det T_{\mathrm{mix}} \neq -1$.
 
 ## The universal beta decay matrix
 

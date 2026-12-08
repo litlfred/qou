@@ -85,6 +85,7 @@ export default chapter({
         "classical-limit-adelic-assembly",
         "quantum-gap-collapse",
         "quantum-gap-collapse-proof",
+        "quantum-gap-collapse-serre-remark",
         "classical-limit-obstruction",
         "classical-limit-obstruction-remark",
         "classical-limit-obstruction-properties",

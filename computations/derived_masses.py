@@ -645,8 +645,15 @@ def eps_flavour_v3_per_state(q=None) -> mp.mpf:
 
 
 def q_beta_scored_mev(q=None, m_e=None, normalisation: str = "per-state",
-                      reading: str = "R2") -> mp.mpf:
+                      reading: str = "R2", unit: str = "covariant") -> mp.mpf:
     """The SCORED Q_β.
+
+    ``unit="covariant"`` (default, owner rulings 2026-12-07: premise H, 20:15Z, and *"Wire K2,
+    quantum [2]²"*, 21:02Z): Λ = m_e·[2]²/m_rw·tower (``qbeta_e0.covariant_np_unit``), the
+    electron's rewrite channel read per state with the quantum count [2]². At the proton q₀:
+    m_n − m_p = 1.276089 MeV (−1.33 %), Q_β = 0.765090 MeV (−2.20 %). ``unit="u1"`` (backup):
+    the U-1 class unit ``qbeta_e0.canonical`` (m_n − m_p 0.948344 MeV, −26.7 %), which is degree 1
+    in class masses (Lean ``QOU.Nuclear.NPU1UnitCovariance.u1_degree_one``).
 
     ``reading="R2"`` (default, owner card 2026-12-07 17:10Z, *"R2: it is m_n − m_p"*):
     under N33 the functional ε is a difference of sector masses, so ``|ε|·Λ`` is
@@ -680,7 +687,13 @@ def q_beta_scored_mev(q=None, m_e=None, normalisation: str = "per-state",
             eps = eps_flavour_v3(q0)
         else:
             raise ValueError(f"unknown normalisation {normalisation!r}")
-        cell = abs(eps) * _qbeta_e0.canonical(q=q0, m_e=me)
+        if unit == "covariant":
+            lam = _qbeta_e0.covariant_np_unit(q=q0, m_e=me)
+        elif unit == "u1":
+            lam = _qbeta_e0.canonical(q=q0, m_e=me)
+        else:
+            raise ValueError(f"unknown unit {unit!r}")
+        cell = abs(eps) * lam
         if reading == "R2":
             return cell - me
         if reading == "R1":

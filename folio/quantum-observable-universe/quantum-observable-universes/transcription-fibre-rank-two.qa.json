@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7c7f420b0119",
+          "ts": "7ee446c5c16d",
+          "lean": "a224e2097e95",
+          "lean_statement": "f6fdb7aa7bc7"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:40.407Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "FunctorialQOUModelsAndNaturality.lean:1488-1501 rank_two_and_emergent_unitarity: conjunct 1 is only (n.choose 2 = 1 <-> n = 2); conjunct 2 is the GL2 normal form + positive-definite H. transcription-fibre-rank-two.md item 1 states 'forcing n = 2 and rank tau(V_k) = k+1' outright, while the proof says it assumes base-change compatibility (fibre-rank naturality) and the .ts 2026-12-07 note says item 1 is Conditional.",
+        "notes": "Item 2 agrees in full (bichon_rank_two_discriminant_identities + rank_two_emergent_unitarity, ordered field, no sqrt, no sorry/axiom by grep); item 3 agrees via FibreRankGrowth.polyBounded_iff_eq_two / eq_succ_of_two (not the ref). Item 1 is only arithmetic in Lean and overstated in prose. Proposed fix: label item 1 conditional on conj:fibre-rank-naturality in the statement, and make lean.ref (or a wrapper) cover item 2's discriminant identities and item 3."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:46:40.407Z"
+}

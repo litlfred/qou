@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import HeckeTemperleyLieb.HeckeH2AlgebraInstance
 
 /-!
 # QOU.Observations.centered_hecke_variance_positive
@@ -147,5 +148,52 @@ theorem old_term1_pos_fails_at_one :
   constructor
   · unfold markovZD; norm_num
   · unfold centeredVariance markovZD; norm_num
+
+/-- **Exact gap to the upper end.** `1 − Var(σᵢ) = q²/(q² + 1)²`; so
+`Var(σᵢ) < 1` for `q ≠ 0`, and `Var(σᵢ) → 1` as `q → 0⁺` and as `q → ∞`. -/
+theorem one_sub_centeredVariance (q : R) :
+    1 - centeredVariance q = q ^ 2 / (q ^ 2 + 1) ^ 2 := by
+  have h1 : (q ^ 2 + 1) ^ 2 ≠ 0 := pow_ne_zero 2 (ne_of_gt (sq_add_one_pos q))
+  rw [centeredVariance_closed_form q, eq_div_iff h1, sub_mul, div_mul_cancel₀ _ h1]
+  ring
+
+/-- **Upper bound.** `Var(σᵢ) < 1` for every `q ≠ 0`. -/
+theorem centeredVariance_lt_one (q : R) (hq : q ≠ 0) : centeredVariance q < 1 := by
+  have h := one_sub_centeredVariance q
+  have hpos : (0 : R) < q ^ 2 / (q ^ 2 + 1) ^ 2 := div_pos (by positivity) (by positivity)
+  linarith
+
+
+open QOU.Machinery.H3 in
+/-- **The variance is the Markov trace of `σ̃²`, over any commutative ring.** In
+the rank-two Hecke algebra `H₂` with `σ² = hσ + 1` and Markov trace
+`tr(a + bσ) = a + z b`, the centred generator `σ̃ = σ − z` has
+`tr(σ̃²) = h z + 1 − z²`. Only the quadratic relation and `tr σ = z` are used. -/
+theorem trace_centered_sq {S : Type*} [CommRing S] (h z : S) :
+    H2A.trace₂ (h := h) z ((⟨-z, 1⟩ : H2A S h) * ⟨-z, 1⟩) = h * z + 1 - z ^ 2 := by
+  simp [H2A.trace₂]
+  ring
+
+open QOU.Machinery.H3 in
+/-- At `h = q − q⁻¹` and `z = q³/(q² + 1)` this is `centeredVariance`. -/
+theorem centeredVariance_eq_trace (q : R) :
+    centeredVariance q =
+      H2A.trace₂ (h := q - q⁻¹) (markovZD q)
+        ((⟨-markovZD q, 1⟩ : H2A R (q - q⁻¹)) * ⟨-markovZD q, 1⟩) := by
+  rw [trace_centered_sq]; rfl
+
+/-- **`prop:centered-hecke-variance-positive`, bundled.** The variance
+`tr_M(σ̃²)` equals `(q⁴ + q² + 1)/(q² + 1)²`, is strictly positive, lies in
+`[3/4, 1)` for `q ≠ 0`, equals `3/4` exactly when `q² = 1`, and differs from
+`1` by `q²/(q² + 1)²`. -/
+theorem centered_hecke_variance_positive (q : R) (hq : q ≠ 0) :
+    centeredVariance q = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 ∧
+    0 < centeredVariance q ∧
+    3 / 4 ≤ centeredVariance q ∧ centeredVariance q < 1 ∧
+    (centeredVariance q = 3 / 4 ↔ q ^ 2 = 1) ∧
+    1 - centeredVariance q = q ^ 2 / (q ^ 2 + 1) ^ 2 :=
+  ⟨centeredVariance_closed_form q, centeredVariance_pos q,
+    three_quarters_le_centeredVariance q, centeredVariance_lt_one q hq,
+    centeredVariance_eq_three_quarters_iff q, one_sub_centeredVariance q⟩
 
 end QOU.Observations

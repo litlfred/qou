@@ -16,6 +16,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Tracked by bean qou-4wjm (open work on this conjecture)." },
     {
       kind: "status",
       date: "2026-07-31",
