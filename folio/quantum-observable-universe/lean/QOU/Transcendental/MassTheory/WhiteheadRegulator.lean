@@ -25,7 +25,7 @@ octahedral decomposition, which is cited, not formalised.
 namespace QOU.Archimedean.WhiteheadRegulator
 
 open Complex QOU.Archimedean QOU.Archimedean.NahmRegulator QOU.Archimedean.WhiteheadBloch
-open QOU.Archimedean.FiveTermProof QOU.MathlibExt
+open QOU.Archimedean.FiveTermProof QOU.MathlibExt _root_.ClausenFunctionMathlibFiller
 
 noncomputable section
 
@@ -49,7 +49,7 @@ theorem regulator_whiteheadClass_eq_vol :
 
 theorem whiteheadClass_I_mem_blochGroup :
     whiteheadClass I ∈ PreArchimedeanBloch.BlochGroup ℂ :=
-  whiteheadClass_mem_blochGroup Complex.I_sq two_ne_zero
+  whiteheadClass_mem_blochGroup Complex.I_sq (isUnit_iff_ne_zero.mpr two_ne_zero)
 
 theorem regulator_whiteheadClass_pos : 0 < regulator (whiteheadClass I) := by
   rw [regulator_whiteheadClass_eq_vol]; exact WhiteheadVolume.vol_L5a1_pos
