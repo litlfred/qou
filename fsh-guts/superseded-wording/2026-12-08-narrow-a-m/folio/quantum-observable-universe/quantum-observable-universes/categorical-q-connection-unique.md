@@ -1,0 +1,1 @@
+For fixed $\nabla$, $\xi$, $\varTheta$, and $q$, the categorical $q$-connection is uniquely determined. Up to gauge transformations, $\nabla_q$ inherits the gauge freedom of its base connection $\nabla$.
