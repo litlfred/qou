@@ -10,4 +10,11 @@ export default conjecture({
   title: "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port",
   lean: { ref: "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort" },
   tags: ["nuclear-binding"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-rdid: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

@@ -37,8 +37,25 @@
         "severity": "major",
         "evidence": "[disagree] Items 2 and 3 match: sgn_neg (l.54), mirror_flips_readout (l.72), readout_ne_zero (l.79), amphichiral_cs_zero (l.88; no 2-torsion argument by trichotomy, as the narrative says), amphichiral_readout_zero (l.101), with CS an abstract mirror-odd map into a linearly ordered group, as the statement scopes. Item 1 ('every isometry lifts with orientation sign +1', .md:3) rests on `liftSign eps := eps * eps` (BraidChiralityBlindToHyperchargeSign.lean:39): ut_cs_blind (l.41) is `cs (liftSign (-1)) = cs (liftSign 1)` by rewriting the definition, so the lift-sign claim is baked in, not proved (same defect as braid-chirality-blind-to-hypercharge-sign). It also models CS on UT as a function of the sign alone (cs : ℤˣ → A), which the narrative does not state as an assumption.",
         "notes": "Proposed fix: Fix item 1 with the braid-chirality block (prove the lift's orientation sign, or state eps*eps as the modelling input), and add to item 1 that CS on UT(Sigma_4) is taken to depend only on the orientation of the lift."
+      },
+      {
+        "field_hash": {
+          "md": "c290a24be84c",
+          "ts": "0a0328639276",
+          "lean": "f90c6d7e8fa1",
+          "lean_statement": "580ae2dfa915"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-rereview-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:02:48.751Z",
+        "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
+        "notes": "Re-review after statement scoping. Item 1 now states both modelling inputs (.md:3): the lift sign eps*eps, and 'CS there depends only on the orientation of the lift'. These match ut_cs_blind (:41, cs : ℤˣ → A) and no_hypercharge_from_ut_cs (:45). Item 2 = mirror_flips_readout (:72) under MirrorOdd (:64), plus readout_ne_zero (:79) for '±Y'. Item 3 = amphichiral_cs_zero (:88; trichotomy, which is the 'no 2-torsion' step of .md:7) and amphichiral_readout_zero (:101). A is [AddCommGroup][LinearOrder][IsOrderedAddMonoid], a linearly ordered abelian group as stated. No sorry or axiom."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:35:48.672Z"
+  "updated_at": "2026-12-08T00:02:48.751Z"
 }

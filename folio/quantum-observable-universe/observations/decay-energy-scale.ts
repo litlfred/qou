@@ -11,4 +11,11 @@ export default conjecture({
   lean: { ref: "qou:QOU.Nuclear.SplitScale.NucleonSplitScale" },
   tags: ["beta-decay"],
   uses: ["def:sector-labelled-mass"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-tcnr: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

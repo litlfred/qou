@@ -29,7 +29,9 @@ multiplicity $m = 2$ in $V_{(2,1)}$. A content with exactly one repeated
 letter, such as $uud$, occurs $3$ times in $V^{\otimes 3}$, once in $V_{(3)}$
 and not in $V_{(1^3)}$, so $3 = 1 + 2m$ gives $m = 1$; a content $xxx$ occurs
 once in $V^{\otimes 3}$ and once in $V_{(3)}$, so $m = 0$. The resulting eight weights are the table
-rows, and the list $(2I_3, Y)$ has exactly one repeated entry, $(0,0)$.
+rows, and the list $(2I_3, Y)$ has exactly one repeated entry, $(0,0)$. The
+Lean check below starts from this list of eight weights; the subtraction count
+that produces it is the argument just given.
 
 *Non-injectivity.* Since $\Lambda$ and $\Sigma^0$ have the same weight, any map
 $f$ defined on weights, with values in any set, satisfies
@@ -54,10 +56,12 @@ $\sigma_1 = \operatorname{diag}(-q^{-1}, q)$; the braid relation and the
 quadratic relation then force
 $$
   \sigma_2 = \begin{pmatrix} q^3/(q^2+1) & 1 \\[2pt]
-  (q^4 + q^2 + 1)/(q^2 + 1)^2 & q/(q^2+1) \end{pmatrix}
+  (q^4 + q^2 + 1)/(q^2 + 1)^2 & -1/(q(q^2+1)) \end{pmatrix}
 $$
 up to rescaling the off-diagonal entries by $t$ and $t^{-1}$, which leaves every
-trace below unchanged. A direct computation in this basis gives
+trace below unchanged. Its trace is $q - q^{-1}$ and its determinant $-1$, as the
+quadratic relation requires of a non-scalar $\sigma_2$, and the off-diagonal product
+$(q^4 + q^2 + 1)/(q^2 + 1)^2 = [3]_q/[2]_q^2$ is what the braid relation fixes. A direct computation in this basis gives
 $\operatorname{tr}(P_{\Sigma^0}J_2) = q^2$ and $\operatorname{tr}(P_\Lambda J_2) = q^{-2}$
 for $J_2 = \sigma_1^2$; $\operatorname{tr}(P_{\Sigma^0}V) = q^6\operatorname{tr}(P_\Lambda V)$
 for $V = \sigma_1\sigma_2^{-1}$; and
@@ -65,6 +69,10 @@ $$
   \operatorname{tr}(P_\Lambda V^3) - \operatorname{tr}(P_{\Sigma^0}V^3)
   = \frac{(q - q^{-1})^3 (q^2 + q^{-2})\,[3]_q}{[2]_q} .
 $$
+These identities are checked in Lean on an explicit model of $S^{(2,1)}$
+(`QOU/EightfoldWay/HyperbolicMesonClaspAndDiquarkSplit.lean`:
+`projDiquark_complete_orthogonal_idempotents`, `jm2_jm3_comm_and_diquark_split`,
+`trace_projDiquark_V_and_V3_split`).
 Because $S^{(2,1)}$ is the unique two-dimensional irreducible module of
 $H_3(q)$ at generic $q$, these traces do not depend on the basis. The
 difference vanishes at $q = 1$ to third order in $q - q^{-1}$, so the
