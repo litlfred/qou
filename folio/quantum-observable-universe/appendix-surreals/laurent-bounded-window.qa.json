@@ -39,8 +39,25 @@
         "severity": "minor",
         "evidence": "laurent-bounded-window.md:4 'projects at $q = 1$ to a non-periodic, unbounded integer Syracuse trajectory'; lean/QOU/Observations/collatz_bounded_window.lean:189 '∀ N K : ℕ, 1 ≤ K → syracuse^[N + K] (evalOne (P 0)) ≠ syracuse^[N] (evalOne (P 0))' (no boundedness conjunct)",
         "notes": "Item 1 = reaches_cycle_of_bounded_window (faithful, sorry-free, same mod-2 pigeonhole route). Item 2 claims the Syracuse projection is 'non-periodic, unbounded'; counterexample_shape proves only not-eventually-periodic, and the narrative proof (contrapositive + Item 3) also yields only non-periodicity: 'unbounded' is neither formalised nor argued."
+      },
+      {
+        "field_hash": {
+          "md": "dda4efb362d1",
+          "ts": "e4b6b16bc9cf",
+          "lean": "ad524288c238",
+          "lean_statement": "4d67620df912"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:25:20.659Z",
+        "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
+        "notes": "lean.ref now laurent_bounded_window (collatz_bounded_window.lean), bundling reaches_cycle_of_bounded_window and counterexample_shape, which now includes unboundedness of the Syracuse orbit via unbounded_of_not_eventually_periodic (pigeonhole on [-B,B]), the same argument the narrative proof now gives. Sorry-free, standard axioms."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:56:35.460Z"
+  "updated_at": "2026-12-08T01:25:20.659Z"
 }

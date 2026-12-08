@@ -1,6 +1,6 @@
 The current status of the depth correspondence ([GS-depth $\leftrightarrow$ Goncharov period-depth correspondence](#conj:gb-depth-period-correspondence)) is collected here in one place.
 
-**Summary:** the correspondence is theorem-level at depths 1, 2 over every Bring-natural number field and at the figure-8 / 7 torus-knot / Borromean / Whitehead rows; conditionally theorem-level at depth 3 over $\mathbb{Q}(\zeta_5)$ modulo a single specific real number; conjectural at depth $\ge$ 3 over arbitrary $F$ via Beilinson/Goncharov.
+**Summary:** the correspondence is theorem-level at depth 1; at depth 2 over every Bring-natural number field and at the figure-8 / 7 torus-knot / Borromean / Whitehead rows it reduces to cited theorems together with the depth-2 identification and per-row inputs, which are stated as conjectures; conditionally theorem-level at depth 3 over $\mathbb{Q}(\zeta_5)$ modulo a single specific real number; conjectural at depth $\ge$ 3 over arbitrary $F$ via Beilinson/Goncharov.
 
 Its open content reduces to:
 
@@ -19,7 +19,7 @@ See [Table 2](#tbl:b1-current-status-table2-data) for numerical witnesses (50-dp
 The graded-Mikusiński / Goncharov-period-correspondence framework is substantially established:
 - **Structural conjectures** (joint action, bridge map at small $n$, :refterm[bi-filtration]{#hq-bi-filtration} well-definedness, Hecke-Baer-* at generic $q$) are all theorem-level.
 - **Numerical witnesses** at depths 2 and 3 are verified to 50 dps.
-- **The depth correspondence** is theorem-level on its principal rows (figure-8, torus knots, Borromean, Whitehead) and conditionally theorem-level on others modulo VC discharges.
+- **The depth correspondence** on its principal rows (figure-8, torus knots, Borromean, Whitehead) reduces to cited theorems plus the depth-2 identification and per-row inputs, and on other rows additionally to VC discharges.
 - **The depth-3 unproved surface** has shrunk to a single specific real number plus standard external conjectures.
 
 The remaining work is outsourced to established research areas (Volume Conjecture, Beilinson, motivic cohomology) rather than residing as paper-internal conjectural content.

@@ -44,7 +44,9 @@ theorem formal_borel_divided_power_basis.{u} :
     (∀ {A : Type u} [CommRing A] [Algebra ℚ A] (f : PowerSeries A),
       toHurwitz A (borelDivSeries f) = formalBorel A f) ∧
     (∀ {R : Type u} [CommRing R] (f : PowerSeries R) (m : ℕ),
+      (toHurwitz2 R f).coeff m = (m.factorial : R) * (toHurwitz R f).coeff m ∧
       (toHurwitz2 R (geomSeries (-1 : R))).coeff m = (-1 : R) ^ m * ((m.factorial : R) ^ 2) ∧
+      (∀ q : R, toQHurwitz q (geomSeries (1 : R)) m = qFactPoly q m) ∧
       toQHurwitz (1 : R) f m = (toHurwitz R f).coeff m) ∧
     (∀ {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
        (a : ℕ → R) (C A : R),
@@ -63,7 +65,8 @@ theorem formal_borel_divided_power_basis.{u} :
   · intro A _ _ f
     exact toHurwitz_borelDiv_eq_formalBorel f
   · intro R _ f m
-    exact ⟨toHurwitz2_altGeom_eq_ohtsuki_jet m, toQHurwitz_at_one_eq_toHurwitz f m⟩
+    exact ⟨coeff_toHurwitz2_eq_mul_toHurwitz f m, toHurwitz2_altGeom_eq_ohtsuki_jet m,
+      fun q => toQHurwitz_geomSeries_one q m, toQHurwitz_at_one_eq_toHurwitz f m⟩
   · intro R _ _ _ a C A
     exact clearedGevrey1_iff_toHurwitz_geom a C A
 

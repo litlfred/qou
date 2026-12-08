@@ -34,6 +34,7 @@ export default chapter({
             "borel-partial-resolution-proof",
             "borel-partial-resolution-table2-data",
             "borel-partial-resolution-table1-data",
+            "borel-partial-resolution-depth-rows",
             "depth-2-identification-bloch-suslin",
             "depth-2-identification-bloch-suslin-proof",
             "qou-infra-discharges-goncharov-zeta5",

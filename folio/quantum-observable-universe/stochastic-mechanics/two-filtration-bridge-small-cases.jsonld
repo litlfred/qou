@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Two-filtration bridge map verified at small partitions ($n \\leq 4$)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-b1-torus-knot-rows-theorem"
+    "papers/quantum-observable-universe/blocks/conj-b1-torus-knot-rows-theorem"
   ],
   "cites": [
     "references/thurston1978"
