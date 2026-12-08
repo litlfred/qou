@@ -10,4 +10,11 @@ export default conjecture({
   title: "Pauli-ladder spacing at the radius-law Fermi energy",
   lean: { ref: "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing" },
   tags: ["nuclear-binding", "symmetry-energy", "beta-decay"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-v0gn: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

@@ -11,4 +11,11 @@ export default conjecture({
   title: "The colour-fidelity bond premise",
   lean: { ref: "qou:QOU.Nuclear.NuclearBindingConjectures.ColourFidelityBondPremise" },
   tags: ["binding", "colour-fidelity", "mass-tower"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-z5p7: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

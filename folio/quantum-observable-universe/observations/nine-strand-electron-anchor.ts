@@ -10,4 +10,11 @@ export default conjecture({
   title: "C9-\u039be: the electron anchors the release temperature",
   lean: { ref: "qou:QOU.Nuclear.NineStrandC9LambdaAnchor.NineStrandElectronAnchor" },
   tags: ["beta-decay"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-lkdo: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

@@ -1403,7 +1403,26 @@
         "reviewed_at": "2026-08-24T20:30:33.314Z",
         "reviewed_sha": "b52feb627d05fdc83ab9f20d89f11290b1717376"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3a1e46b5c8e1",
+          "ts": "e52d5eb1af04",
+          "lean": "ac3cef01f061",
+          "lean_statement": "157f5e750331"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-drain-molecular-binding-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:42:48.950Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "Lean exists_unit_circle_disc_zero proves exists x, |x|=1 and disc x=0, via disc_eq_Q, IVT on Q over (-2,-1) and the lift onCircle; matches statement and Steps 2-4. disc expansion and disc=x^4 Q(x+1/x) rechecked with sympy; Q(-2)=49, Q(-1)=Q(1)=Q(2)=-23. Step 5 (zero discriminant with nonzero leading coefficient gives a repeated root) is standard algebra stated in the narrative, not in Lean. Cone compiled lean-direct; axioms standard."
+      }
     ]
   },
-  "updated_at": "2026-08-24T20:30:33.314Z"
+  "updated_at": "2026-12-07T23:42:48.950Z"
 }

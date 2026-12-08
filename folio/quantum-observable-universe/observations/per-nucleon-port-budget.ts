@@ -10,4 +10,11 @@ export default conjecture({
   title: "Per-nucleon port budget of the binding network",
   lean: { ref: "qou:QOU.Nuclear.NuclearBindingConjectures.PerNucleonPortBudget" },
   tags: ["binding", "port-cap", "colour-ports"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-kmz2: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

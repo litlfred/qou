@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0447f3d10e79",
+          "ts": "c09ed429a01d",
+          "lean": "b6f195efeae5",
+          "lean_statement": "ec778e6a0b97"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:37.494Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "QOU.AlgebraicSubstrate.bring_hasse_table (QOU/BringsSurface/BringFrobeniusTraces.lean:52): '∀ x ∈ bringFrobeniusTraces, 0 < x.1 ∧ x.2 ^ 2 < 4 * x.1 := by decide' — a check on a hard-coded literal list, which by itself says nothing about the curve. The narrative asserts three things: (1) the point counts of 50a1 determine the listed a_p; (2) a_p^2 < 4p; (3) under J(B) ~ E^4, (1 - a_pT + pT^2)^4 has complex-conjugate reciprocal roots of modulus p^{1/2}. lean.ref covers only (2). (1) is the separate decl ec50a1Trace_table (line 45) and (3) is in QOU/Transcendental/BringsSurface/BringHasseLocalZeta.lean (hasseLocalZeta_norm, stated under a ≤ hypothesis); neither is named by lean.ref. No narrative proof in the block.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:52:37.494Z"
+}

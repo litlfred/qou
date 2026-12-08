@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c0bbb081b42c",
+          "ts": "964ca8bb441b",
+          "lean": "b92cdbe7f6e3",
+          "lean_statement": "7c0257c069d1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:51.742Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "First paragraph matches collision-no-metastability.lean:24-31 (allowed_iff_of_bottom, metastable_iff_global_min; IsBottom = ∀ x, Reach (h x) x z; symmetric moves from def:collision-transition). But the italic statement's second paragraph (collision-no-metastability.md:3) asserts 'The hypothesis holds when the height is the crossing count and moves lower or raise one power' and concludes 'the only metastable confined state is the ground state'; Lean header l.13-14: 'is an instance of the hypothesis, not part of this theorem' (ts: not formalised, bean qou-4b23).",
+        "notes": "Move the second paragraph out of the italic statement into a remark marked unformalised (bean qou-4b23), or prove IsBottom for the crossing-count height on braid words and conjoin it."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:45:51.742Z"
+}
