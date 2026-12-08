@@ -2975,6 +2975,7 @@ import QOU.Transcendental.BraidsAndKnots.FuchsianAnalytic
 import QOU.Transcendental.BraidsAndKnots.KeystoneN5LevelSixSuffices
 import QOU.Transcendental.BraidKnotOctonion.BringTrilogImaginaryTateRational
 import QOU.MassTheory.HahnExtonSecondOrder
+import QOU.MassTheory.BindingGenfunQDifference
 import QOU.Transcendental.BraidKnotOctonion.BringTrilogImaginarySineSeries
 import QOU.Transcendental.BraidKnotOctonion.Cl3Zeta5HalfOrbitReal
 import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
