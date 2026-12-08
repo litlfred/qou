@@ -11,7 +11,7 @@ The canonical declarations — `a3ToD3LinearEquiv`, `a3ToD3_preserves_inner`,
 `watsonFccThomsonBlob_three_times_split_eq`, and `watsonFccThomsonBlobCoulomb_trivialModel` — live in
 [`QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice`](../lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean),
 matching `lean.ref`
-`qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.watson_cserti_harmonic_nn_identity`.
+`qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.kashiwara_crystal_a3_d3_and_watson_fcc_coulomb_package`.
 
 -- Ref: [leitner2026] prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb — content block
 -/

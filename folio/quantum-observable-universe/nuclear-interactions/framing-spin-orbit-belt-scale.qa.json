@@ -18,8 +18,25 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "minor",
         "evidence": "Class B (Lean weaker): FramingSpinOrbitBeltScaleBridge.lean:366 framing_spinOrbit_belt_scale_package omits .md item 3's scale clause 'rescaling (ω,C,D) by any V0>0 ... preserving both the seven-shell Mayer-Jensen intruder cone and the hexagonal zero-false-positive chamber' (proved separately as spinOrbit_cones_scale_invariant :150, not bundled), drops item 2's 'anti-aligned occupancy 2j_-+1 = m_{l-1}' and 'difference equals 2' (the package discards conjuncts 2-3 of intruderSubshell_eq_equatorialBelt :102), and states only MJ-cumulative = belt-cumulative, not that both equal (2,8,20,28,50,82,126). Items 1 and the 41/676..4/53 window match exactly, sorry-free."
+      },
+      {
+        "field_hash": {
+          "md": "945a5f153ffd",
+          "ts": "607ffbd560b5",
+          "lean": "48aa17a784e5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-r2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:52:04.815Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "evidence": "FramingSpinOrbitBeltScaleBridge.lean:371-399 covers item 1 (dressed ratio = (A^4)^(2l+1)), item 2 (m_l, m_{l-1}, difference 2, Casimir identity, [8,10,12,14], closures = [2..126]), item 3 (V0 homogeneity, cone/chamber invariance, 41/676<C/w<4/53, 1/53<D/w<11/430). q0 placement is explicitly outside the proposition (md:18)."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:18:52.668Z"
+  "updated_at": "2026-12-08T00:52:04.815Z",
+  "source_hashes": null
 }

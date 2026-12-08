@@ -13,7 +13,7 @@ export default proof({
     "def:typed-crossing-operator",
   ],
   lean: {
-    ref: "qou:QOU.Nuclear.NeutronProtonIsospinTwoRowBridge.neutron_proton_isospin_two_row_and_em_bridge_package",
+    ref: "qou:QOU.Nuclear.NeutronProtonIsospinTwoRowBridge.neutron_proton_isospin_two_row_and_em_bridge_full_package",
     validation: "leanok",
   },
   authorNotes: [
