@@ -23,3 +23,10 @@ Also records the five open mathematical interfaces (`curved-kite-gerbe-gluing`, 
 Owner-approved child additions (2026-12-08):
 9. `qou-ar1m`: Causal-cone quantum-pressure boundary flux, local-aeon jet-residual glide, and `q -> 1+` sign reconciliation (pairs with `qou-qs4d`);
 10. `qou-lr2s`: Supra-Planck causal-cone rebound cores and JWST Little Red Dots open-problem section (`folio/speculative-open-problems/`, pairs with `qou-cs3t`).
+
+Owner-approved P1-P5 packages (2026-12-08):
+11. `qou-5p1k`: Package P1 — Log-free equatorial polar kinetic split, `nu_{q0}/nu_1 = 1.004537` ratio & glued simplicial Hodge-2 trace `16 N_alpha - 3 F_int` (reconciled with `#13259` & `T3` valence cap, `0` `kappa_SV` fit);
+12. `qou-5p2n`: Package P2 — Radical-free Hoefsmit/Specht `H_3(q)` Borromean `V^3` diquark polarization & trace-free charge quadrupole `Q_iso` (`0` fitted CG/QED);
+13. `qou-5p3j`: Package P3 — Jucys-Murphy `[k^4]` `A=16` exact zero-crossing, general 4-row nuclide trace & `q`-Wigner `SU(4)` supermultiplet cusp + Coester floor (`0` post-hoc `2H` midpoint, `0` tuned `k_sat`);
+14. `qou-5p4m`: Package P4 — Artin `B_3` `N5`-to-`4_1`/Borromean conjugation (`sigma_0^-2 beta_mu beta_e^-1 sigma_0^2 = V`), analytical Frechet `J_{mu,12}` & `[Conditional]` 2-loop benchmark probe;
+15. `qou-5p5s`: Package P5 — Woronowicz 3D zero-drift `q`-Kostant/`q`-Levi-Civita Dirac spectrum (radical-free squared form) & `End_C(A)` spinor projector (unifying `PodlesSpinorDirac` & draft PR `#13051`).
