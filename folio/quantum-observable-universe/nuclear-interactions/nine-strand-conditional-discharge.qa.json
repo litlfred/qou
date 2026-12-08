@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3eaa5c80730e",
+          "ts": "a47693c28781",
+          "lean": "ff0952e485b8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-r2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:52:04.856Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "severity": "major",
+        "evidence": "md:31 item 5 still asserts '1 < V_lo < V_hi < (q(q-1))^-1 < q((q-1)(2q-1))^-1 over Q for q in [11099/10000, 11100/10000]' (V_lo,V_hi undefined); NineStrandConditionalDischarge.lean:1792-1801 proves only the symbolic part. Also md:35-38 item 7 states Q_beta(3H)=2Lambda L(q)-dE_Coul unconditionally while lean:1685 takes [NineStrandEnergyBalance mn mp me 0 dF] (the C9-H postulate)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:52:04.856Z"
+}

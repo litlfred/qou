@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3ceed60aff70",
+          "ts": "a3918a9008f9",
+          "lean": "fe33c2b5bfa6",
+          "lean_statement": "6e6485fcc3b5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-r2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:52:04.877Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "evidence": "NeutronProtonIsospinTwoRowBridge.lean:1218-1292 states md items 1-4 at the same generality (h=0 vanishing of all nine/eleven-crossing differences, h-factorisation with explicit slope witnesses lean:636, chi21 cyclic, Convention-D and GPMT identities, eleven-crossing factorisations, V^3 = -P(q), 3/4 bound, spectator cancellation, charge splits, hbar-c and FCC identities)"
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:52:04.877Z"
+}

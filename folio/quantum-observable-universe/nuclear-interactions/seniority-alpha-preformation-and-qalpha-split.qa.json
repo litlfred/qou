@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "018708666085",
+          "ts": "e0706f69b0bc",
+          "lean": "265be4246ce6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-r2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:52:04.835Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "evidence": "SeniorityAlphaPreformation.lean:325-361 states every clause of md items 1-4 (Q split, error split, endothermicity, W_MJ=4W, particle-hole, 2W1-W2=8, Omega^2-W decomposition, single pair 1/(m+1), W/(2Omega^2), 0<S<=1/2<=1, barrier excess, five rational products); field hypotheses become IsUnit over CommRing, a generalisation"
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:52:04.835Z"
+}

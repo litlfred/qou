@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4014ae7abfff",
+          "ts": "6f7e420a91ab",
+          "lean": "8742f5e16906",
+          "lean_statement": "a0a6b5ae2017"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-r2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:52:04.040Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "evidence": "Nuclear/InterfaceScalar.lean:575-587 package states log extensivity (for any OrderedLogComparison, Real.log instance in Transcendental/Nuclear/InterfaceScalarReal.lean:22), linear defect -a(1-x)(1-y), nonvanishing for a!=0,x!=1,y!=1, and ceiling a(tf-ta)<a*tf; matches md items and proof at equal-or-greater generality"
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:52:04.040Z"
+}

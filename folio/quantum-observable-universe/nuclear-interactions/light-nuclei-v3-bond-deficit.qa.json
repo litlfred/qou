@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d986614ac172",
+          "ts": "07024567f233",
+          "lean": "31b6ca693cc4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-r2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:52:04.898Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "evidence": "LightNucleiV3BondDeficitClosedForm.lean:621-646 states item 1 (t3,t4 computed as Markov traces lean:276-281, difference, one-row locus) and item 2 (cleared defect -(3+h^2), cleared t3,t4, 1-r2 closed form over field with units, exact h^6 remainder giving 3/4,13/16 jet); q0 enclosure explicitly outside the proposition (md:18)"
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:52:04.898Z"
+}

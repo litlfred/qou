@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "945a5f153ffd",
+          "ts": "607ffbd560b5",
+          "lean": "48aa17a784e5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-r2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:52:04.815Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "evidence": "FramingSpinOrbitBeltScaleBridge.lean:371-399 covers item 1 (dressed ratio = (A^4)^(2l+1)), item 2 (m_l, m_{l-1}, difference 2, Casimir identity, [8,10,12,14], closures = [2..126]), item 3 (V0 homogeneity, cone/chamber invariance, 41/676<C/w<4/53, 1/53<D/w<11/430). q0 placement is explicitly outside the proposition (md:18)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:52:04.815Z"
+}

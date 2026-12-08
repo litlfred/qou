@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2494b3e45c90",
+          "ts": "2073262701a3",
+          "lean": "2c3dd239c419"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-r2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:52:04.070Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "severity": "minor",
+        "evidence": "md:11 asserts 'the dual weight lattice P(A3) ≅ D3* is body-centered cubic (BCC)'; KashiwaraCrystalAndA3D3RootLattice.lean:498-499 proves only (1,1,1) not in D3 and Phi(3,-1,-1,-1)=(2,2,2); P(A3)≅D3* is neither in the Lean nor the narrative proof. Items 2-3 and rest of item 1 agree (lean:486-528)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:52:04.070Z"
+}
