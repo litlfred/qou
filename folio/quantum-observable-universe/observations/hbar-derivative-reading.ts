@@ -12,4 +12,11 @@ export default conjecture({
   lean: { ref: "qou:QOU.Transcendental.MassTheory.HbarCarrier.HbarDerivativeCarrier" },
   uses: ["conj:muon-lepton-relation"],
   tags: ["mass-theory", "kashaev"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-ifhs: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

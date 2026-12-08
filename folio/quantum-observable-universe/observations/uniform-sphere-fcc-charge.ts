@@ -11,4 +11,11 @@ export default conjecture({
   title: "Uniform-sphere charge on the FCC cell volume",
   lean: { ref: "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge" },
   tags: ["coulomb", "nuclear-radius", "fcc"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-x5zq: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

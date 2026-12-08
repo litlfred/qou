@@ -114,6 +114,24 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "d9caaf4fd18f",
+          "ts": "f9ecbcda8861",
+          "lean": "3dcd3441aaf6",
+          "lean_statement": "3b9d94a98ab9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:15:48.184Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New Backing theorem: (1) in any K-algebra with e_l summing to 1, functionals chi with chi_m(e_l x) = delta chi_l(x), d_l != 0, tau = sum y chi, tau 1 = 1: tau(pi b b') = tau(pi b pi b') = sum w chi(b)chi(b')/d^2, w = tau(e) = y d, sum w = 1, a_1 = 1; (2) every Markov trace on H_n(q) at z = q^3/(q^2+1) equals the Ocneanu-weighted block sum, with zero weight on every shape with >= 3 rows. Old ref was rfl on a data record."
       }
     ],
     "proof-statement-integrity": [

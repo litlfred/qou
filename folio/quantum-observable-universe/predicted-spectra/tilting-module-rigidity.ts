@@ -14,4 +14,11 @@ export default conjecture({
     "rigidity",
   ],
   uses: ["prop:spectrahedral-phase-collapse"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Open conjecture, tracked by bean qou-uk58 (prove, cite as proved elsewhere, refute, or retire with the owner's consent).",
+    },
+  ],
 });
