@@ -36,9 +36,8 @@ universe u v w x
 -- Ref: [leitner2026] braids-and-knots/confinement-level
 theorem ConfinementLevel.exists_level_le {R : Type u} [CommRing R]
     {valid : BraidDatum R → ℕ → Prop} {d : BraidDatum R} {m : ℕ} (hm : valid d m) :
-    ∃ L : ConfinementLevel valid d, L.level ≤ m := by
-  classical
-  exact ⟨ConfinementLevel.ofExists ⟨m, hm⟩, (ConfinementLevel.ofExists ⟨m, hm⟩).level_min m hm⟩
+    ∃ L : ConfinementLevel valid d, L.level ≤ m :=
+  ⟨⟨sInf {ℓ | valid d ℓ}, Nat.sInf_mem ⟨m, hm⟩, fun _ hl => Nat.sInf_le hl⟩, Nat.sInf_le hm⟩
 
 section Wedderburn
 

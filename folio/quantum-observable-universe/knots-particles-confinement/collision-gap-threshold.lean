@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import Mathlib.Data.Nat.Lattice
 import ToricConicOpt.CollisionBarrier
 import Mathlib.Tactic.Linarith
 
@@ -56,20 +57,18 @@ through states of height `≤ L`, for a pair joined at some ceiling. The empty p
 itself at every ceiling, so `joinHt a a = 0`; a nonempty path from `a` to `b ≠ a` passes through
 both endpoints, so then `joinHt a b ≥ max (h a) (h b)`. -/
 
-open Classical in
-/-- The least ceiling at which `a` and `b` are joined. -/
-noncomputable def joinHt (a b : S) (hc : ∃ L, Reach Adj h L a b) : ℕ :=
-  Nat.find hc
+/-- The least ceiling at which `a` and `b` are joined (the infimum of the nonempty set of
+joining ceilings; `hc` records that the set is nonempty). -/
+noncomputable def joinHt (a b : S) (_hc : ∃ L, Reach Adj h L a b) : ℕ :=
+  sInf {L | Reach Adj h L a b}
 
 theorem reach_joinHt {a b : S} (hc : ∃ L, Reach Adj h L a b) :
-    Reach Adj h (joinHt (Adj := Adj) (h := h) a b hc) a b := by
-  classical
-  exact Nat.find_spec hc
+    Reach Adj h (joinHt (Adj := Adj) (h := h) a b hc) a b :=
+  Nat.sInf_mem hc
 
 theorem joinHt_le {a b : S} (hc : ∃ L, Reach Adj h L a b) {L : ℕ} (hL : Reach Adj h L a b) :
-    joinHt (Adj := Adj) (h := h) a b hc ≤ L := by
-  classical
-  exact Nat.find_min' hc hL
+    joinHt (Adj := Adj) (h := h) a b hc ≤ L :=
+  Nat.sInf_le hL
 
 /-- `a` and `b` are joined at ceiling `L` exactly when `L ≥ joinHt a b`. -/
 theorem reach_iff_joinHt_le {a b : S} (hc : ∃ L, Reach Adj h L a b) (L : ℕ) :
