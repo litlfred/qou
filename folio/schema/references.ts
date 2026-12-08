@@ -3989,6 +3989,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bullock-przytycki2000" },
   { id: "koornwinder2007aw3" },
   { id: "koornwinder1993" },
+  // ── Annular blob algebra & blob homology (2026-12-08) ──
+  { id: "martin-saleur1994" },
+  { id: "morrison-walker2012" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
