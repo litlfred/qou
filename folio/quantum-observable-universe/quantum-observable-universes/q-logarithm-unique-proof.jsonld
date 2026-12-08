@@ -12,9 +12,10 @@
   ],
   "label": "rem:q-logarithm-unique-argument",
   "kind": "remark",
-  "title": "Reduction of uniqueness of the $q$-logarithm to primitive rigidity",
+  "title": "Uniqueness of the $q$-logarithm: what additivity gives, and the one-variable model",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-q-logarithm-unique"
+    "papers/quantum-observable-universe/blocks/conj-q-logarithm-unique",
+    "papers/quantum-observable-universe/blocks/prop-q-exponential-exists"
   ],
   "tags": [
     "partial-results",

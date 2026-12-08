@@ -15,6 +15,7 @@
   "title": "Uniqueness of the $q$-logarithm primitive",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-logarithm",
+    "papers/quantum-observable-universe/blocks/def-q-exponential",
     "papers/quantum-observable-universe/blocks/conj-q-logarithm-exists"
   ],
   "tags": [

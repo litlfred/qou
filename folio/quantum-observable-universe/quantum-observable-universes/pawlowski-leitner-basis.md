@@ -10,7 +10,7 @@ $$
   \end{cases}
 $$
 
-Read as a spin path, an up-step adds $\tfrac12$ and a down-step subtracts $\tfrac12$, and recording the up-steps in the first row and the down-steps in the second turns each such sequence into a standard Young tableau of two-row shape $(a, b)$. For $b \leq a$ these numbers satisfy the hook-length formula
+For $b \leq a$ these numbers satisfy the hook-length formula
 
 $$
   \mathrm{ballot}(a, b)\,(a + 1)!\; b! = (a - b + 1)\,(a + b)! .
@@ -24,7 +24,7 @@ $$
   \frac{(2j+1)\, n!}{(\tfrac{n}{2}+j+1)!\,(\tfrac{n}{2}-j)!} .
 $$
 
-**Remark.** The following is not part of the proved statement. Let $V_{1/2} \cong \mathbb{C}^2$ be the fundamental representation of $G = \mathrm{SU}(2)$. By the Clebsch--Gordan rule $V_s \otimes V_{1/2} \cong V_{s+1/2} \oplus V_{s-1/2}$ \cite{kassel1995}, the copies of $V_j$ in $V_{1/2}^{\otimes n}$ correspond to the spin paths above, so for $n \equiv 2j \pmod 2$ the number displayed is $\dim\mathrm{Hom}_{\mathrm{SU}(2)}\bigl(V_j, V_{1/2}^{\otimes n}\bigr)$, and the space is zero otherwise. The same tableaux index the PawLei basis of this space \cite{leitnerpawloski2004}:
+**Remark.** The following is not part of the proved statement. Read as a spin path, an up-step adds $\tfrac12$ and a down-step subtracts $\tfrac12$, and recording the up-steps in the first row and the down-steps in the second turns each such sequence into a standard Young tableau of two-row shape $(a, b)$. Let $V_{1/2} \cong \mathbb{C}^2$ be the fundamental representation of $G = \mathrm{SU}(2)$. By the Clebsch--Gordan rule $V_s \otimes V_{1/2} \cong V_{s+1/2} \oplus V_{s-1/2}$ \cite{kassel1995}, the copies of $V_j$ in $V_{1/2}^{\otimes n}$ correspond to these spin paths, so for $n \equiv 2j \pmod 2$ the number displayed is $\dim\mathrm{Hom}_{\mathrm{SU}(2)}\bigl(V_j, V_{1/2}^{\otimes n}\bigr)$, and the space is zero otherwise. The same tableaux index the PawLei basis of this space \cite{leitnerpawloski2004}:
 
 ```tex
 \begin{equation}\label{eq:pawlei-basis-diagram}

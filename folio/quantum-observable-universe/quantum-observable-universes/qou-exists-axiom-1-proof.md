@@ -6,4 +6,4 @@
 
 *Perfectness on a finite-dimensional $W$.* The pairing defines a linear map $W \to W^{\vee}$, $a \mapsto h(a\,\cdot\,)$, and a trivial left radical says this map is injective. When $W$ is finite-dimensional, $W$ and $W^{\vee}$ have the same dimension, so an injective linear map between them is an isomorphism. Finite dimension is needed here: on an infinite-dimensional space a pairing with trivial left radical gives an injection into the dual that is not onto, which is why the perfect pairing is asserted only on finite-dimensional truncations.
 
-The first step is `radical_trivial`, the second `truncPairing_nondegenerate`, and the isomorphism of the third is `exists_axiom_1_frobenius`, Mathlib's passage from a non-degenerate bilinear form on a finite-dimensional space to its dual; `exists_axiom_1_holds` packages the first two. $\square$
+The first step is `radical_trivial`, the second `truncPairing_nondegenerate`, and the isomorphism of the third is `exists_axiom_1_frobenius`, Mathlib's passage from a non-degenerate bilinear form on a finite-dimensional space to its dual; `exists_axiom_1_holds` packages all three. $\square$

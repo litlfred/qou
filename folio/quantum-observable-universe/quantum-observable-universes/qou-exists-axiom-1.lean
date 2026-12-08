@@ -46,12 +46,16 @@ theorem exists_axiom_1_frobenius_apply (h : A →ₗ[K] K)
   LinearMap.BilinForm.toDual_def _
 
 /-- **Axiom 1** from a faithful functional: the left radical of `(a, b) ↦ h(ab)`
-is trivial, and on every finite-dimensional `*`-closed truncation the pairing
-is non-degenerate, hence perfect (`exists_axiom_1_frobenius`). -/
+is trivial, on every `*`-closed subspace the restricted pairing is
+non-degenerate, and on every finite-dimensional `*`-closed subspace `W` the map
+`a ↦ h(a ·)` is an isomorphism `W ≃ W^*` (`exists_axiom_1_frobenius`). -/
 theorem exists_axiom_1_holds (h : A →ₗ[K] K) (hf : ∀ a : A, h (a * star a) = 0 → a = 0) :
     (∀ a : A, (∀ b : A, h (a * b) = 0) → a = 0) ∧
-      ∀ W : Submodule K A, (∀ a ∈ W, star a ∈ W) → (truncPairing h W).Nondegenerate :=
-  ⟨radical_trivial h hf, fun W hW => truncPairing_nondegenerate h hf W hW⟩
+      (∀ W : Submodule K A, (∀ a ∈ W, star a ∈ W) → (truncPairing h W).Nondegenerate) ∧
+      ∀ (W : Submodule K A) [FiniteDimensional K W], (∀ a ∈ W, star a ∈ W) →
+        ∃ e : W ≃ₗ[K] Module.Dual K W, ∀ a b : W, e a b = h ((a : A) * b) :=
+  ⟨radical_trivial h hf, fun W hW => truncPairing_nondegenerate h hf W hW,
+    fun W _ hW => ⟨exists_axiom_1_frobenius h hf W hW, exists_axiom_1_frobenius_apply h hf W hW⟩⟩
 
 -- Ref: [woronowicz1987-twisted-su2] faithfulness of the Haar state
 -- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-1.ts

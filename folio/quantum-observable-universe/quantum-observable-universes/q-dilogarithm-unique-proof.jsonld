@@ -12,7 +12,7 @@
   ],
   "label": "rem:q-dilogarithm-unique-argument",
   "kind": "remark",
-  "title": "Reduction of uniqueness of the $q$-dilogarithm evaluation to five-term rigidity",
+  "title": "Uniqueness of the $q$-dilogarithm evaluation from the rank-one claim",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-q-dilogarithm-unique"
   ],

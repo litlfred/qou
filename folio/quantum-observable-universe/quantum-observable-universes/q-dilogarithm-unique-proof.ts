@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:q-dilogarithm-unique-argument",
   renamedFrom: ["prf:q-dilogarithm-unique"],
-  title: "Reduction of uniqueness of the $q$-dilogarithm evaluation to five-term rigidity",
+  title: "Uniqueness of the $q$-dilogarithm evaluation from the rank-one claim",
   uses: ["conj:q-dilogarithm-unique"],
   tags: ["partial-results", "conjecture-support"],
   authorNotes: [

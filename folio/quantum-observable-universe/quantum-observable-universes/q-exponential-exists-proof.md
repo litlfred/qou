@@ -10,4 +10,4 @@
 
 *Uniqueness (item 3).* Let $f = \sum f_n x^n$ satisfy $D_q f = f$ and $f_0 = 1$. Comparing coefficients of $x^n$ in $D_q f = f$ gives $[n+1]_q f_{n+1} = f_n$, so $f_{n+1} = w_n f_n$ because $[n+1]_q$ is a unit. With $f_0 = 1 = a_0$ this is the recursion defining $a_n$, so $f_n = a_n$ for every $n$ and $f = \exp_q$.
 
-The Lean theorem `q_exponential_exists` proves the four items in this form, with `coef_mul_fac` for the relation $a_n[n]_q! = 1$ and `qbinom_mul_fac` with `qint_add` for the factorial identity; it takes $q$ and $q^{-1}$ as two elements of $R$ and never uses their product, so the argument holds for any pair. $\square$
+The Lean theorem `q_exponential_exists` proves the three items in this form, as four conjuncts (item 1 split into the flow equation and the counit), with `coef_mul_fac` for the relation $a_n[n]_q! = 1$ and `qbinom_mul_fac` with `qint_add` for the factorial identity; it takes $q$ and $q^{-1}$ as two elements of $R$ and never uses their product, so the argument holds for any pair. $\square$
