@@ -144,3 +144,14 @@ Every declaration depends only on `[propext, Classical.choice, Quot.sound]`.
   (ι(p_{m+1}) ≅ p_{m+2} ⊞ p_m in Karoubi(TLCat)), with ι(p_n) standing for p₁ ⊗ p_n until M4b.
   Non-vacuity over ℚ at δ = 5/2.
 - All: standard axioms only, strangler clean. Open: M4b (monoidal), M4c bijectivity, M6 to M10.
+
+### Update (second push)
+
+- **M4c: done.** `HeckeTemperleyLieb/TLRectGenerators.lean`, `TLRectBridge.lean`: `dg_mem_range`
+  (every planar matching is a loop-free product of the Uᵢ), `toEnd_surjective`,
+  `toEnd_injective` (Catalan count plus Orzech), `toEndEquiv : TLFin K δ n ≃ₐ[K] End(n+1)`,
+  `normalBasis`, `finrank_eq_catalan`. No hypothesis on δ. This supersedes "half done" above.
+- **M6: partly done.** `HeckeTemperleyLieb/KaroubiTLSemisimple.lean`: `hom_jwR_eq_zero`
+  (Hom(p_n, p_m) = 0 for n ≠ m), `endJWRectEquiv` (End p_n ≃+* K), `jwR_not_iso`,
+  `karFullyFaithful`. Not yet: every Karoubi object is a sum of p_k with ballot multiplicities
+  (needs the strand-adding functor on morphisms, part of M4b).

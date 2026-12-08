@@ -30,10 +30,8 @@ every closed loop (`RTL.compLin`).
 
 ## Not proved here
 
-The bridge `TLFin K δ n → End (n + 1)` is constructed as an algebra map, but its bijectivity is
-**not** proved. Surjectivity needs that every planar matching is a product of generators (a
-normal form for diagrams); injectivity then follows from the Catalan count
-(`RTL.card_general`) and the Catalan spanning set of `TL` (`TemperleyLiebNormalFormSpanning`).
+The bridge `TLFin K δ n → End (n + 1)` is constructed here as an algebra map; its bijectivity
+(`toEndEquiv`) is proved in `TLRectBridge.lean`.
 No monoidal structure (M4b).
 
 No `sorry`, no axiom.
