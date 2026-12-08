@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1605a26554d2",
+          "ts": "d15443897f97",
+          "lean": "5a800c0158cd",
+          "lean_statement": "bbab4392919a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-C-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:47:21.277Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "Substantive and aligned: FCC unit-cube clause (decided finite checks incl. no 4-clique among the 12 neighbours = no 5-clique with origin), item 1 inequalities (1/A<ε, B_tree/A<B2, 68/100 bound), item 3 bulk bound and ρ≥6/5 K4 bound, quartet |N-Z| bound, Z* clause, item 4 Sherman-Morrison identity/ceiling and kenyonRhoSq = [2][3]/[4] = 1+(q^2+q^-2)^-1, item 5 magic-closure lists and Q_α kink, in tetrahedral-simplicial-network-saturation.lean; q0 values kept out. Drift (Class C, definitional laundering of the combinatorial counts): in lean/QOU/Nuclear/ThreeDimTetrahedralVsOneDimChainSaturation.lean the chain counts are constants, 'def chainCycleRank : ℕ := 0', 'def chainTwoFacets : ℕ := 0', 'def chainNpn (Z N : ℕ) : ℕ := if 1 ≤ Z ∧ 1 ≤ N then 1 else 0' (:92-101), and the stack counts are formulas, 'def polytetStackBeta1 (T : ℕ) : ℕ := 2 * T + 1', 'def polytetStackE (T : ℕ) : ℕ := 3 * T + 3' (:230-234); no path graph or face-glued complex is built, so 'β_1 = 0', 'β_1 = 2T+1', 'E = 3V-6' are true by definition. The shell missing-port counts 12(3R^2+3R+1), 6(R+1)(R+2) appear only as bare polynomial identities ('4 * (10 * rad ^ 3 + ...) - 2 * (...) = 12 * (...)') with no cuboctahedral/tetrahedral shell; item 5 'β_1(C_m)=1, β_1(P_v)=0' is 'equatorialBeltLen N + 1 - equatorialBeltLen N = 1' and '(v - 1) + 1 - v = 0'. Also wording: .md calls Z* the 'maximizer of c_sym(A-2Z)^2 + c_C Z^2' but Lean (and the narrative's completed square) show it maximizes B_iso = a_V A - c_sym(A-2Z)^2 - c_C Z^2, i.e. minimizes the stated expression. Fix: either build the graphs (SimpleGraph path/cycle/stack, shell port count by Finset.card) so the counts are theorems, or narrow the .md to say these counts are the stated formulas and only the arithmetic consequences are proved; correct 'maximizer' to 'minimizer' (or name B_iso)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:47:21.277Z"
+}
