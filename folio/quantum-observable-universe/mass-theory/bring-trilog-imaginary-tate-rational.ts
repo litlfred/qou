@@ -39,7 +39,7 @@ export default proposition({
       body:
         "**§7c base-ring note (archimedean specialisation).** " +
         "The Lean module " +
-        "`lean/QOU/BraidKnot/BringTrilogImaginaryTateRational.lean` uses " +
+        "`lean/QOU/Transcendental/BraidKnotOctonion/BringTrilogImaginaryTateRational.lean` (with the series in `BringTrilogImaginarySineSeries.lean`) uses " +
         "`Real.pi`. These are real-analytic constructs with no " +
         "generic-`CommRing` counterpart, so the `ℝ` specialisation is " +
         "forced by the statement itself rather than chosen. The block " +

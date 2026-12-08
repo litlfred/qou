@@ -2,7 +2,7 @@
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<block .ts path>; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
   "structural": 151,
-  "agreement": 671
+  "agreement": 670
  },
  "baseline": {
   "agreement|folio/fothleitner2003-quaternionic-flags/quatrisson-structures/rank-divisible-by-four.ts": "unreviewed",
@@ -307,7 +307,6 @@
   "agreement|folio/quantum-observable-universe/mass-theory/block-multiplicativity-v-free.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/mass-theory/borromean-markov-trace-closed-form.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/mass-theory/borromean-two-photon-factorisation.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/mass-theory/bring-trilog-imaginary-tate-rational.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/mass-theory/c1-theta-zero-locus-and-pole-divisor.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/mass-theory/canonical-closure-torus-chain.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/mass-theory/cell-depth-truncation.ts": "stale",
