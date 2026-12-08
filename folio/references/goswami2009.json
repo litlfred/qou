@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "goswami2009",
+  "type": "article-journal",
+  "title": "Quantum group of isometries in classical and noncommutative geometry",
+  "author": [
+    {
+      "family": "Goswami",
+      "given": "Debashish"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "285",
+  "issue": "1",
+  "page": "141-160",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00220-008-0461-1",
+  "URL": "https://doi.org/10.1007/s00220-008-0461-1"
+}

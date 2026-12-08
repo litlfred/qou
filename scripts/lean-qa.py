@@ -89,6 +89,9 @@ GATES = [
     g("mathlibext-namespace", "MathlibExt files carry no QOU namespace",
       [PY, S + "mathlibext-namespace-audit.py", "--check"], "strict",
       because="owner ruling 2026-11-29, issue #10383"),
+    g("pre-transcription", "Pre-transcription functor boundaries (Bruguières–Bressler T0..T4 zones and stage non-regression)",
+      [PY, S + "pre-transcription-audit.py", "--check"], "strict",
+      because="owner 2026-12-08: stability milestone qou-5vkl / qou-pt00 functor-boundary strangulation (Bruguières-Bressler T0..T4 + T5 Archimedean)"),
     # ── vacuity and self-assumption ────────────────────────────────────────────
     g("vacuity-ledger", "Vacuity candidates carry a fresh agent verdict (review ledger)",
       ["bun", "run", "folio/pipeline/lean-vacuity-axiom-audit.ts", "--check-ledger", "--quiet"], "warn"),

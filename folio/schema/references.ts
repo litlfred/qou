@@ -4014,6 +4014,17 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "quillen1985" },
   { id: "bismut1986" },
   { id: "bismut-zhang1992" },
+  // 2026-12-08: Bruguières modularization & exact sequences of tensor categories; Bressler-Gorokhovsky-Nest-Tsygan gerbe/algebroid stacks (qou-5vkl / qou-pt01).
+  { id: "bruguieres2000" },
+  { id: "bruguieres-natale2011" },
+  { id: "bressler-gorokhovsky-nest-tsygan2007" },
+  { id: "bressler-gorokhovsky-nest-tsygan2008" },
+  { id: "doplicher-roberts1990" },
+  { id: "piron1976" },
+  { id: "lakshmibai-seshadri1991" },
+  { id: "littelmann1995" },
+  { id: "parthasarathy1972" },
+  { id: "goswami2009" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
