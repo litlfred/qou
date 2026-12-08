@@ -244,6 +244,48 @@ Build note: `lean-verify` against the restored cache saw older field-typed olean
 `NucleonWeightSpaceTraces`/`TwoTerm` (the CommRing restatement of 2026-12-07 is not yet in the
 cache), so the new file writes its 3×3 matrices out with the same entries instead of importing them.
 
+### The associator in the charge insertion (2026-12-08; preregistered: `PREREGISTRATION-associator.md`; output `probe-associator.out.txt`)
+
+Owner, 2026-12-08 00:37Z, verbatim: *"Check vertex operators and associator"*. The corpus works in
+the strict Jimbo picture, where the associator is the identity. Drinfeld–Kohno gives the
+braided-equivalent picture (U(sl₂), Φ_KZ) with σ = q^{1/2}Pe^{ħt/2}, 1/κ = ±log q/(πi). In the
+bracketing (12)3 the pair charge Q₂₃ arrives only through the associator, as Φ⁻¹Q₂₃Φ.
+
+Φ_KZ is computed exactly, not by an ODE stepper: the normalised Frobenius solutions at z = 0 and
+z = 1 are summed to 140 terms and matched at z = ½ (truncation ≈ 2⁻¹⁴⁰), at 45 digits. A first
+run with an RK4 stepper reached the braid relation only to 4 × 10⁻¹⁵ and failed the 30-digit V0
+bar; it was voided, not loosened. With the series, V0 holds: braid defect 3 × 10⁻⁴⁶ and
+tr V³_KZ equals the Jimbo trace to 7 × 10⁻⁴⁶, for both signs of 1/κ, in the convention
+σ₂ = Φ⁻¹σ₂^{loc}Φ. ‖Φ − 1‖ = 4.4 × 10⁻³ at q_μ.
+
+| candidate | t at q_μ | /target |
+|---|---|---|
+| K1 adjacent, with associator (primary) | 1 × 10⁻⁴⁷ (zero) | 0 |
+| K2 adjacent, without associator | −3.09 × 10⁻⁶ | 0.007 |
+| K3 all-pairs, with associator | 3 × 10⁻⁴⁹ (zero) | 0 |
+
+A1 holds. A3 (null) holds: no hit. A2 fails, and the failure is the finding: the associator's
+effect is not a 10⁻³ correction but cancels the adjacent insertion completely,
+tr(Φ⁻¹Q₂₃Φ·V³) = −tr(Q₁₂·V³), at q = q_μ, 1.3 and 2 and for both signs of 1/κ, to 10⁻⁴⁴.
+
+Why, in part (proved). Let J reverse the tensor factors. J swaps σ₁ with σ₂^{loc} and Q₁₂ with Q₂₃,
+and the KZ duality Φ(B, A) = Φ(A, B)⁻¹ (Drinfeld, cited) gives JΦJ = Φ⁻¹. From these alone,
+`QOU/MassTheory/AssociatorChargeReflection.lean` (sorry-free, axioms propext, Classical.choice,
+Quot.sound; any commutative ring, any size) proves
+
+  tr(Φ⁻¹Q₂₃Φ·(σ₁σ₂⁻¹)³) = tr(Q₁₂·(σ₂σ₁⁻¹)³) = tr(Q₁₂·V⁻³).
+
+So the associator-carried term is the Q₁₂ insertion against the mirror word. The remaining step,
+tr(Q₁₂(V³ + V⁻³)) = 0 in the KZ picture, is observed numerically (above) and not proved; it fails
+in the Jimbo picture (−0.0633 against +0.0610 at q_μ), where the corpus's nonzero t_p lives.
+
+Reading. Charge insertions Q⊗Q are not module maps, so a braided equivalence need not preserve
+them: the Jimbo picture and the KZ picture give different t (corpus t_p against K2 = −3.1 × 10⁻⁶),
+and in the associator-consistent KZ picture the adjacent charge term vanishes identically for the
+Borromean word V³. The associator therefore cannot supply the missing 2.5·|t_p|; it
+removes t_p instead. This is a question for the model, not a fit: which picture the charge vertex
+is defined in. Nothing is wired.
+
 ## Evaluator note
 
 A first confirmatory run used `mpmath.nsum`; it returned wrong values for these slowly
