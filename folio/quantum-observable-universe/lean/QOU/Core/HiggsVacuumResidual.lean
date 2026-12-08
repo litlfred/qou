@@ -442,7 +442,6 @@ theorem residSq_symPart_idem {c : K} (hc : c + c = 1) :
 
 end PointCopoint
 
-end Symmetric
 
 /-! ## The statement of `prop:higgs-vacuum-residual-idempotent`
 
@@ -453,6 +452,7 @@ need it. -/
 
 namespace PointCopoint
 
+variable (K) in
 /-- **The vacuum idempotent, its residual, and the symmetric split** (the statement of
 `prop:higgs-vacuum-residual-idempotent`, items 1–8, in diagrammatic order: the paper's
 `f ∘ g` is `g ≫ f`).
@@ -473,7 +473,7 @@ Second conjunct, for every symmetric monoidal, monoidal-preadditive `K`-linear `
 6. `R = e ⊗ r + r ⊗ e + r ⊗ r`;
 5. and 7. for every `c` with `c + c = 1`: `R = R ≫ P₊ + R ≫ P₋`, both summands idempotent,
    `(R ≫ P₊) ≫ (R ≫ P₋) = 0`; and `(r ⊗ r) ≫ P₊` is idempotent. -/
-theorem higgs_vacuum_residual_idempotent (K : Type*) [Field K] :
+theorem higgs_vacuum_residual_idempotent :
     (∀ {C : Type u} [Category.{v} C] [Preadditive C] [Linear K C] {U X : C}
         (P : PointCopoint K U X),
       -- (a) 1
@@ -538,5 +538,7 @@ theorem higgs_vacuum_residual_idempotent (K : Type*) [Field K] :
         P.residSq_symPart_idem hc⟩⟩⟩
 
 end PointCopoint
+
+end Symmetric
 
 end QOU.QuantumObservableUniverses
