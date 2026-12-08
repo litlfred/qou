@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "dcc5542a6e81",
+          "ts": "e50b9c95bb6c",
+          "lean": "7721d4ae5d97",
+          "lean_statement": "45604d94010c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-C-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:47.523Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "qem-cartan-line-projection.lean theorem qem_cartan_line_projection conjoins all four items in the .md's generality: item 1 'Matrix.trace (weakT3Mat K) = 0 ∧ weakT3Mat K * weakT3Mat K = (1 / 4 : K) • 1' (2≠0); item 2 'Fintype.card GenWeyl = 15', the seven qemChannel values, Tr Q=0, Tr T3·Y=0, Tr T3²Y=0, chiralitySign·Y³ sum = 0, Tr T3²=2, Tr Q²=16/3, ratio 3/8 under 2≠0, 3≠0; item 3 commutator and trace zero over CommRing R, Fintype m, tr X_c=0; item 4 over Algebra R A, nonabelianCurvature (d12α•Q) (α1•Q) (α2•Q) = d12α•Q. Definitions checked (CartanMaxwellContinuumLimit.lean:97-207, 336): GenWeyl has colour Fin 3 on quarks, qemChannel = t3Channel + 1/2·hyperchargeChannel with the .md's Y table, chiralitySign L=+1/R=-1. No sorry in the file. Narrative proof walks each item's arithmetic and the tensor/bilinearity argument. The H_4(q) block alignment is setup framing only, not claimed as proved."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:45:47.523Z"
+}
