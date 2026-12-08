@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "30f841302576",
+          "ts": "18e8eaf82a64",
+          "lean": "d6c5eb63b184",
+          "lean_statement": "0c2889bc1cab"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-B-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:46.208Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "high-energy-impact-folding-rebound.lean:26-240 sorry-free, many clauses substantive (Yekutieli Stokes, Frobenius bounds, K4 conductances, pleat_effRes_le, Hecke split). Not in Lean though claimed in md: item 3 pullback Dirichlet identity <psi,Delta_fold psi> = <psi o pi, Delta(psi o pi)> and 'surjective pleating preserves connectivity and the Liouville property'; tau_rebound^2/tau_approach^2 = 1/S and x_min ratio = e^2/S; item 4 W_in - W_out = DeltaE_fold = E_emit and outward force -Phi'(s_min) > 0; item 1 DeltaE_hinge(1) = 0 at q=1. Sub-threshold 'e_fold^2 = 1' is definitional: foldRestitutionSq := if E_cm < dE then 1 else 1 - dE/E_cm (TopologicalFoldingRebound.lean:528). Class B. Fix: add the pullback identity, Liouville preservation and q=1 case to the conjunction, and narrow the dynamic-observable and hysteresis sentences to the proved iff/arithmetic (or move them to a remark)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:46:46.208Z"
+}
