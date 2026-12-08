@@ -23,14 +23,13 @@ export default proposition({
     "rem:q-laplacian-expansion",
     "def:q-hodge-star",
     "def:categorical-instanton",
-    "thm:categorical-reeb-exists",
+    "conj:categorical-reeb-exists",
     "ex:categorical-reeb-brings",
     "prop:reeb-u1-chart-swap",
   ],
   cites: [
     "lichnerowicz1963",
     "woronowicz1989",
-    "huybrechts2005-complex-geometry",
   ],
   lean: {
     ref: "qou:QOU.CategoricalLichnerowicz.categorical_lichnerowicz",
