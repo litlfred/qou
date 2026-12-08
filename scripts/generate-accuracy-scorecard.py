@@ -114,6 +114,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/level-3a-isobaric-symmetry-parabola.witness.json", "§3.4b, §4 (two-row T(T+1) parabola & FCC Pauli kinetic symmetry, comparison)"),
     ("computations/probes/type-b-higgs-pole-split-probe.witness.json", "§2, §3.1a (Type-B boundary pole m_mu and strong n-p companion rows, conditional)"),
     ("computations/probes/borromean-diquark-quadrupole-split-probe.witness.json", "§2, §3.1a, §3.4a (Borromean diquark–quadrupole m_n, Delta m_np, and free-neutron Q_beta companion rows, conditional)"),
+    ("computations/probes/simplicial-hodge-binding-and-composite-qbeta.witness.json", "§3.2c, §3.4b, §4 (radial-star one-cell edge share + pion-sphere Fermi kinetic + Kramers self-consistent 2,542 binding & 1,009 Q_beta rows, conditional)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -1059,6 +1060,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     l3a = loaded["computations/probes/level-3a-isobaric-symmetry-parabola.witness.json"]["data"]
     tbhp = loaded["computations/probes/type-b-higgs-pole-split-probe.witness.json"]["data"]
     bdqs = loaded["computations/probes/borromean-diquark-quadrupole-split-probe.witness.json"]["data"]["borromean_diquark_quadrupole_split"]
+    shbq = loaded["computations/probes/simplicial-hodge-binding-and-composite-qbeta.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -1503,6 +1505,24 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(_m(um['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(um['weighted_abs_pct']), 2)}%` weighted "
         f"(light $A \\le 20$ `{_fmt_fixed(_m(um_lt['mean_abs_pct']), 1)}%`; the change from the one-cell row is arithmetic, not evidence) | "
         f"`{_fmt_ppq(_m(um['mean_abs_pct']) / HUNDRED)}` | {_st('binding_edge_share_unknown_mechanism')} |"
+    )
+
+    shbq_arms = shbq["self_consistent_arms"]
+    sh_hole = shbq_arms["hole_star_one_cell_pion_sphere_kin_kramers_no_shell"]
+    sh_orig = shbq_arms["star_one_cell_pion_sphere_kin_kramers_no_shell"]
+    sh_disc = shbq_arms["discrete_one_cell_edge_share_only"]
+    sh_asph = _m(shbq["equatorial_polar_diffusivity_and_kinetic_scales"]["a_kin_sphere_mp_MeV"])
+    sh_cond_links = (
+        f"**[Conditional]({gl_rel})** on "
+        "[`conj:star-homogenized-one-cell-kinetic-binding`](folio/quantum-observable-universe/fluid-dynamics/star-homogenized-one-cell-kinetic-binding.md), "
+        "[`conj:one-cell-edge-share-rule`](folio/quantum-observable-universe/observations/one-cell-edge-share-rule.md), "
+        "[`conj:three-strand-port-cap`](folio/quantum-observable-universe/observations/three-strand-port-cap.md), "
+        "[`conj:linear-spectral-measure`](folio/quantum-observable-universe/observations/linear-spectral-measure.md)"
+    )
+    binding_3d_band_rows.append(
+        f"| Radial-star one-cell edge share + pion-sphere Fermi kinetic ($a_{{\\mathrm{{kin}}}}^{{\\mathrm{{sphere}}}} = {_fmt_fixed(sh_asph, 2)}\\;\\mathrm{{MeV}}$) + Kramers pairing: $T_d$ central-$K_4$ barycentre radial stars (`0` fitted parameters, no shell term, corpus Coulomb; self-consistent with the `Table 3.4b` $Q_{{\\beta^-}}$ row; $O_h$ vertex-origin stars give `{_fmt_fixed(_m(sh_orig['binding_mean_pct']), 2)}%` mean / `{_fmt_fixed(_m(sh_orig['binding_median_pct']), 2)}%` median, `{_fmt_fixed(_m(sh_orig['binding_weighted_pct']), 2)}%` weighted) | `{int(sh_hole['n_binding_nuclides'])}` | — | — | "
+        f"**`{_fmt_fixed(_m(sh_hole['binding_mean_pct']), 2)}%` / `{_fmt_fixed(_m(sh_hole['binding_median_pct']), 2)}%`** (`{_fmt_fixed(_m(sh_hole['binding_weighted_pct']), 2)}%` weighted; `{int(sh_hole['binding_within_10pct_count'])}/{int(sh_hole['n_binding_nuclides'])}` $\\le 10\\%$) | "
+        f"`{_fmt_ppq(_m(sh_hole['binding_median_abs_rel_err']))}` | {sh_cond_links} |"
     )
 
     binding_3d_bench_rows: list[str] = []
@@ -2477,6 +2497,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{int(l3a_1d_sym['qbeta_1009_exothermic_count'])}/{l3a_n}` | `{_fmt_fixed(l3a_1d_mean * HUNDRED, 1)}%` | "
         f"`{_fmt_fixed(l3a_1d_med * HUNDRED, 1)}%` | `{_fmt_ppq(l3a_1d_med)}` | "
         f"{_st('tetrahedral_3d_simplicial')}: adding $\\tfrac{{1}}{{6}}E_0 \\cdot 4\\Delta[T(T+1)]/A + a_{{\\mathrm{{sym}}}}^{{\\mathrm{{kin}}}}(N-Z)^2/A$ to 1D ruled $\\bar\\lambda_\\pi$ Coulomb lifts exothermic signs from `0/{l3a_n}` to `{int(l3a_1d_sym['qbeta_1009_exothermic_count'])}/{l3a_n}`, narrows heavy valley drift to `{_fmt_fixed(_m(l3a_1d_sym['valley_mean_abs_dZ']), 2)}` charge units, and lowers median error to `{_fmt_fixed(l3a_1d_med * HUNDRED, 1)}%` |"
+    )
+    sh_qb_n = int(sh_hole["n_composite_qbeta"])
+    beta_band_rows.append(
+        f"| **3D Radial-Star One-Cell Edge Share + Pion-Sphere Fermi Kinetic + Kramers ($A \\ge 2$, self-consistent)** | `{sh_qb_n}` | "
+        f"**`{int(sh_hole['qbeta_exothermic_count'])}/{sh_qb_n}`** | `{_fmt_fixed(_m(sh_hole['qbeta_mean_pct']), 1)}%` | "
+        f"**`{_fmt_fixed(_m(sh_hole['qbeta_median_pct']), 1)}%`** | `{_fmt_ppq(_m(sh_hole['qbeta_median_abs_rel_err']))}` | "
+        f"{sh_cond_links}: exact same zero-fit $B^\\star(Z, N)$ as the `Table 3.2c` radial-star one-cell row (`{_fmt_fixed(_m(sh_hole['binding_mean_pct']), 2)}%` mean / `{_fmt_fixed(_m(sh_hole['binding_median_pct']), 2)}%` median across `2,542` nuclides, no shell term, corpus Coulomb); $T_d$ central-$K_4$ barycentre stars remove discrete single-site step jumps (`{_fmt_fixed(_m(sh_disc['qbeta_median_pct']), 1)}%` median, `{int(sh_disc['qbeta_exothermic_count'])}/{sh_qb_n}` exo on discrete one-cell alone; $O_h$ vertex-origin stars give `{int(sh_orig['qbeta_exothermic_count'])}/{sh_qb_n}` exo, **`{_fmt_fixed(_m(sh_orig['qbeta_median_pct']), 1)}%`** median, `{_fmt_fixed(_m(sh_orig['binding_mean_pct']), 2)}%` binding mean) |"
     )
 
     # ── Category 5: Alpha-decay Gamow WKB & 1,051 derived Q_alpha ────────────

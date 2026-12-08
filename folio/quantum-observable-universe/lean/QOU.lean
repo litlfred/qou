@@ -3375,3 +3375,5 @@ import QOU.Core.WoronowiczHeckeWedge
 import QOU.Core.HabiroPochhammerCountingTower
 import QOU.MassTheory.MuonN5ConnectorAndFrechet
 import QOU.PreTranscription.FoldedWalkJetCutoff
+import QOU.FluidDynamics.EquatorialPolarKineticAndSimplicialHodge
+import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
