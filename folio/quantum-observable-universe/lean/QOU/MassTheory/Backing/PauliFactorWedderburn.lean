@@ -19,6 +19,11 @@ For a braid word with `p` positive letters `σᵢ` and `m` negative letters `σ�
 (`triv_mul_inv`), so the ratio is defined for every braid, never vanishes, and
 depends on `p, m` only through `w` (`pauliFactor_eq_of_writhe`).
 
+The Pauli factor itself is the ratio of the block integrals `∫ e_{(1ⁿ)} β` and
+`∫ e_{(n)} β`. On a one-dimensional block the idempotent absorbs `β` as its character
+value, so the integrals are the character values times the block weights `∫ e_λ`, and
+`pauli_factor_wedderburn` states the ratio identity without division.
+
 Base ring: generic `[CommRing R]` with `q * q⁻¹ = 1` written `q * q' = 1`; no division.
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/pauli-factor-wedderburn.md
@@ -105,6 +110,33 @@ theorem sign_eq_pauli_mul_triv :
       linear_combination
         ((-1 : R) ^ (nPos w + nNeg w) * q' ^ (2 * nPos w) * q ^ (2 * nNeg w)
           * trivialChar hq (wordVal (q := q) (q' := q') w) * q) * hq
+
+/-- **A block integral on a one-dimensional block.** If `e` absorbs `a` as the scalar
+`c` (`e * a = c • e`, as the central idempotent of a one-dimensional block does), any
+`R`-linear functional `τ` gives `τ (e * a) = c * τ e`. For two such blocks whose
+scalars differ by the factor `P`, the block integrals satisfy the division-free ratio
+identity below. -/
+theorem block_integral_ratio {A : Type*} [Ring A] [Algebra R A] (τ : A →ₗ[R] R)
+    (e₀ e₁ a : A) (c₀ c₁ P : R) (h₀ : e₀ * a = c₀ • e₀) (h₁ : e₁ * a = c₁ • e₁)
+    (hc : c₁ = P * c₀) :
+    τ (e₁ * a) * τ e₀ = P * (τ (e₀ * a) * τ e₁) := by
+  rw [h₀, h₁, map_smul, map_smul, hc, smul_eq_mul, smul_eq_mul]
+  ring
+
+/-- **The Pauli factor as a ratio of block integrals.** Let `τ` be the Frobenius
+integral and `e₀`, `e₁` the idempotents of the symmetric block `(n)` and the
+alternating block `(1ⁿ)`, which absorb the Hecke algebra through the trivial and sign
+characters. Then for every braid word `β` of writhe `w = p − m`,
+
+  `∫ e₁ β · ∫ e₀ = (−1)^{p+m} q⁻²ᵖ q²ᵐ · ∫ e₀ β · ∫ e₁`,
+
+the division-free form of `F_Pauli(β) = (−1)^w q^{−2w} · (∫ e₁)/(∫ e₀)`. -/
+theorem pauli_factor_wedderburn (τ : Hecke R m q q' →ₗ[R] R) (e₀ e₁ : Hecke R m q q')
+    (h₀ : ∀ a, e₀ * a = trivialChar hq a • e₀) (h₁ : ∀ a, e₁ * a = signChar hq a • e₁)
+    (w : List (Fin m × Bool)) :
+    τ (e₁ * wordVal w) * τ e₀
+      = pauliFactor q q' (nPos w) (nNeg w) * (τ (e₀ * wordVal w) * τ e₁) :=
+  block_integral_ratio τ e₀ e₁ _ _ _ _ (h₀ _) (h₁ _) (sign_eq_pauli_mul_triv hq w)
 
 /-- **`ε₊(β)` is a unit**: its inverse is `q^m q⁻ᵖ`. -/
 theorem triv_mul_inv :
