@@ -12,4 +12,4 @@ created_at: 2026-12-08T14:04:34Z
 updated_at: 2026-12-08T14:04:34Z
 ---
 
-Triage and execution of open mathematical/physical approaches from https://gist.github.com/litlfred/35e9fe5c41880fc549b66e553a6bc00b (explicitly excluding model-theory / ontological-interpretation topics per owner directive). Formalizes the relational quantum pressure gradient 1-cochain and reduced Burau chiral q-spiroid dichotomy immediately, and files concrete Lean/Folio/bib work items for the remaining salvageable sections.
+Triage and execution of open mathematical/physical approaches from https://gist.github.com/litlfred/35e9fe5c41880fc549b66e553a6bc00b (excluding first-order model-theoretic transfer and 't Hooft superdeterministic hidden-variable ontology per owner directive). Formalizes the relational quantum pressure gradient 1-cochain and reduced Burau chiral q-spiroid dichotomy immediately, and files concrete Lean/Folio/bib work items for the remaining salvageable sections.
