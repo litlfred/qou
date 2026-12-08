@@ -1,13 +1,13 @@
 ---
 # qou-s3bd
 title: 'Result-completeness drain: appendix-standard-model (28 items)'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - result-completeness
 created_at: 2026-12-07T23:29:21Z
-updated_at: 2026-12-07T23:29:21Z
+updated_at: 2026-12-08T00:29:26Z
 parent: qou-8lxd
 ---
 
