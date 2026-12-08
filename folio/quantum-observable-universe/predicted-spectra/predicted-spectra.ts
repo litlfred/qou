@@ -291,6 +291,8 @@ export default chapter({
         "skein-coulomb-enhancement-table1-data",
         "skein-coulomb-enhancement-table2-data",
         "skein-coulomb-enhancement-interpretation",
+        "annular-blob-coulomb-and-sylvester-decay",
+        "annular-blob-coulomb-and-sylvester-decay-proof",
         "groebner-nf-computation",
         "groebner-nf-computation-table3-data",
         "groebner-nf-computation-table2-data",
