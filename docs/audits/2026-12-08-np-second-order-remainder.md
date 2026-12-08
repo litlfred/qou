@@ -41,3 +41,31 @@ Every candidate keeps the classical value 2. None passes `σ_exp/100`. L2 is the
 ## Next step that would be a derivation
 
 Settle where the tower sits in a degree-0 ratio: derive, from the jet-tower structure, whether the electron's class mass carries the tower (H0) or not. Only then is the tower's second-order coefficient in the n–p cell fixed, and only then does the `L_q` placement premise (P) become the single open input.
+
+## Part 2: derive L_q, place the tower, check the shunts (owner 00:23Z *"Try derive L_q"*, 00:25Z *"Try. Check shunts"*)
+
+Preregistration (pushed before the probe): `computations/probes/np_second_order/PREREGISTRATION-lq-shunt.md`, commit `680ccdb1d`.
+Probe and output: `probe_lq_shunt.py`, `result_lq_shunt.json` (sympy exact; A4 carries π and is only evaluated). Shunts from PR #13152 (`m_k² = [k+1] − (k+1)`; sl₃ fundamental `(q − q⁻¹)²`). All predictions held.
+
+`L_q` enters only through `λ_k = [k]²·ħ_q/L_q²`, so the tower step is `x = ħ_q³/L_q²`. Every length the corpus defines in the model's own units was scored:
+
+| id | `L_q` | corpus source | m_n − m_p (MeV) | vs target |
+|---|---|---|---|---|
+| A1 | none (fibre operator, `ħ_q/L_q² = 1`; wired) | placement premise (P) | 1.276089 | −1.33 % |
+| A2 | `1` (radian; Kelvin `L_q = L/2π`) | `kelvin-dispersion-derivation-steps` | 1.264792 | −2.21 % |
+| A3 | `Ω_q = ħ_q⁻¹` (Reeb period) | `quantum-gap-collapse-proof` | 1.263574 | −2.30 % |
+| A4 | `Ω_q/2π` | both | 1.264038 | −2.26 % |
+| A5 | `h = q − q⁻¹` (two-sided q-step) | `def:q-step` | 1.292323 | −0.078 % |
+| A6 | `q − 1` (one-sided step) | `def:q-step` | 1.374064 | +6.24 % |
+| A7 | `L_q² = m₁²` (sl₂ shunt) | `prop:aether-shunt-forced` | 1.387408 | +7.27 % |
+| S1 | shunt inside the tower, `x = ħ_q²(1 + m₁²)` | PR #13152 | 1.276227 | −1.32 % |
+| S2 | overall `1 + m_k²`, k = 1, 2, 3 | PR #13152 | 1.289995 / 1.331862 / 1.416054 | −0.26 % / +2.98 % / +9.49 % |
+| S3 | `L_q² =` sl₃ shunt `(q − q⁻¹)²` | PR #13152 | = A5 | −0.078 % |
+
+**L_q is not derived, and A5 is excluded by order counting.** A5's step is exactly `x = (q − 1)/(q(q + 1)²)`, which is **first** order in `q − 1` (`x ≈ (q−1)/4`). Every other tower reading, the wired one included, has `x = O((q−1)²)`. The R2 structure audit showed the first order of the cell is already right (handedness `+2` against the data's `+1.97`) and the remainder is second order. A5 adds a first-order term of about `0.0275` at q₀ and is cancelled back down by higher orders; its closeness at q₀ is therefore a coincidence of one evaluation point, not a second-order correction. The two corpus rules for `L_q` also disagree (Kelvin sets it from the period, A2–A4; the q-step reading sets it from the lattice spacing, A5–A6), and no block derives one over the other. Every period-based reading moves the split the wrong way (−2.2 % to −2.3 %).
+
+**Placement (H0) is settled by the corpus, as a reading.** `prop:jet-tower-convergence` puts the tower on `Δ⁽ⁿ⁾ = m⁽ⁿ⁾(free) − m⁽ⁿ⁾(atom)`, a binding difference. The nucleon sector masses are bound and both carry it, so it factors once out of their difference; the free electron's `Δ⁽ⁿ⁾` is zero and its class mass carries no tower. So H0 is excluded and the wired single tower is the corpus reading.
+
+**The shunts do not supply the remainder.** Inside the tower the shunt moves the cell by 0.01 % (S1). As an overall factor only `1 + m₁²` comes near (−0.26 %, already scored on 2026-12-07), and it has no derivation as a factor on the n–p cell. That A5's `L_q² = h²` equals the sl₃ fundamental shunt (S3) was noticed after A5's value was known, and the order-counting argument above applies to it unchanged.
+
+**Where this leaves the remainder.** With the tower placed and `L_q` either the wired fibre reading or excluded, the −1.33 % is not in the tower's length, its placement, the nucleon count, the electromagnetic part, or the shunts. What is left at second order are the two remaining pieces of the cell, `t/3` (the plain trace on `V³` over the classical count) and `[2]/2` (from the electron count over the rewrite class mass), and the tower's amplitude reading (every level populated with unit weight, `qou-y3bm`). Those are the next places to derive from.
