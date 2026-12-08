@@ -29,4 +29,13 @@ export default conjecture({
     ],
     status: "experimental",
   },
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body:
+        "**Open conjecture, tracked by bean `qou-vg0g`.** The selection claim is not proved; "+
+        "the bean records what remains open.",
+    },
+  ],
 });

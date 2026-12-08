@@ -17,6 +17,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Open conjecture, tracked by bean qou-jvt1 (prove, cite as proved elsewhere, refute, or retire with the owner's consent).",
+    },
+    {
       kind: "note",
       date: "2026-12-04",
       body: "Lean carrier re-pointed 2026-12-04 (conjecture audit chunk C follow-up): `lean.ref` was `QOU.MassTheory.SingleVolumeIrrationality`, a class over free real fields that √2-type numbers inhabit. The other carrier with this label, `QOU.Archimedean.SingleVolumeIrrational` / `BorelZagierQOU` in `HyperbolicVolumeTranscendence.lean`, uses decimal literals for Vol(4₁) and Vol(5₂); decimals are rational, so neither class can hold (`QOU.Audit.ChunkC.not_singleVolumeIrrational`, `not_borelZagierQOU`). It is now `QOU.Transcendental.Volumes.QOUVolumesIrrational` in `QOU/Transcendental/MassTheory/VolumeIrrationalityStatements.lean`, stated for the explicit numbers 2·Cl₂(π/3), 3·D(z) with z the upper-half-plane root of z³ − z² + 1, and 8G (G Catalan's constant).",

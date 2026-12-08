@@ -13,6 +13,13 @@ export default conjecture({
   tags: ["CH4", "LP-dual", "tetrahedral", "S4-symmetry"],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-07",
+      body:
+        "**Open conjecture, tracked by bean `qou-5mbg`.** The selection claim is not proved; "+
+        "the bean records what remains open.",
+    },
+    {
       kind: "note",
       date: "2026-08-08",
       body:

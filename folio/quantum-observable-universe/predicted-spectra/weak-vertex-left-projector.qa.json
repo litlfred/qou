@@ -473,6 +473,25 @@
         "reviewed_at": "2026-11-24T09:18:23.015Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "0356fd85d1a7",
+          "ts": "c6356c20050a",
+          "lean": "fb430453cdd9",
+          "lean_statement": "345d144f244e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:42.225Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "minor",
+        "evidence": "lean.ref weakVertex_sub_letter (lean/QOU/Confinement/WeakVertexLeftProjector.lean:93, sorry-free, verified) states W - sigma = -((q-q^-1) . leftLine q sigma) for q != 0, q+q^-1 != 0, sigma a Hecke letter, in both regimes, which is exactly the boxed claim (md:10-13). Consequences 1-3 are proved in the same file (insertion_mul_rightLine/leftLine, one_sided_iff_smul_leftLine, skein_dominant_root), not in lean.ref; consequence 1's 'vanishes exactly when q-q^-1=0' (md:17) needs leftLine != 0, which insertion_eq_zero_iff (:168) assumes and the narrative omits. Not in any Lean: the knot-level scope claims (md:29-37) tr_M((s1 s2)^5 P_R) = -q^2/(q^2+1)^3, the period-3 statement, and the iff characterisation tau(x P_R)=0 for all x <-> y_(2,1)=y_(1^3)=0; these rest on a sympy probe and a narrative proof only. md:33 '-9.33% at the proton-anchored q0' is a calibrated numerical value inside the proposition.",
+        "notes": "Bundle consequences 1-3 with weakVertex_sub_letter in lean.ref and add the leftLine != 0 (equivalently sigma not a scalar) hypothesis to consequence 1 in the md; either formalise the H_3 trace characterisation (three Wedderburn blocks, finite symbolic computation) or move the knot-level scope paragraph and the q0 percentage to a remark."
       }
     ],
     "proof-substantive": [
@@ -1909,5 +1928,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:18:23.015Z"
+  "updated_at": "2026-12-07T23:38:42.225Z"
 }
