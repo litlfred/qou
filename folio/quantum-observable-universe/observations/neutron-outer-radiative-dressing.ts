@@ -10,4 +10,11 @@ export default conjecture({
   title: "Outer radiative dressing of the neutron-decay electron",
   lean: { ref: "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass" },
   tags: ["beta-decay"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-lpih: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "eb329d4330bd",
+          "ts": "58c619bc4b40",
+          "lean": "d4976b93e38e",
+          "lean_statement": "4eef7c043189"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-B-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:49.260Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "lean.ref MathlibExt.Electrical.Network.stellarAll_exact (StellarAll.lean:162) proves only item 2 (Kron reduction of the stellar refinement returns N.c x y). Items 1 (Kennelly identity), 3 (series subdivision), 4 (tetrahedron w/4), 5 (non-exact edge split), 6 (cell count) and item 2's 'connected' clause are not in the referenced declaration (Class B: Lean proves strictly less). Narrative proof is explanatory. Fix: add a conjunction theorem (e.g. kennelly_stellar_exact_full) bundling the identity, stellarAll_exact + stellar_connected, subdiv effRes/Kron-exactness, the K4 Schur complement, the non-exact split and the fibre count, and point lean.ref at it."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:46:49.260Z"
+}

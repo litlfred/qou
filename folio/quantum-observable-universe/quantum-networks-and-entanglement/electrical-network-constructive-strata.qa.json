@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9cc2758c08aa",
+          "ts": "f7ad708ebd35",
+          "lean": "c847a140e551",
+          "lean_statement": "b1b2ef14d309"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-B-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:45.567Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "electrical-network-constructive-strata.lean:43-148 substantive for strata 1-3 (KVL, clearedStarMesh_lap, kennelly_units, lap_clearedPot, effResUnit_spec, Rayleigh, effResComp_eq_effRes; sorry-free). Stratum 4 md claims 'Every finite algebraic ... law holds inside Strata 1-3; Dedekind order completion enters solely at infinite-graph ... limits'; Lean is discrete_electrical_needs_zero_real_completion : forall m : ElectricalModule, m != .realLimits <-> (electricalModuleStratum m).1 != .realArchimedeanBridge, proved by 'decide' over a hand-written tag table (ConstructiveStrataClassification.lean:110-182) - definitional laundering; narrative item 4 is 'Direct inspection of the stratum table'. Fix: drop item 4 from the proposition (move to a remark) or narrow it to 'each listed module is tagged below realArchimedeanBridge'."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:46:45.567Z"
+}

@@ -1171,6 +1171,24 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "Full review 2026-11-21. Lean was rewritten as standard-basis combinatorics (length A; non-absorbable; I9-unabsorbable words of a prefix-closed bounded support lie in standardBasis). These are true but are not the md claim: the nucleus normal form and the coefficients c_i = V-hat_i are not encoded, and the valley hypothesis is restated as a hypothesis rather than derived. The .ts validation is still a stub. Statement and Lean prove different things."
+      },
+      {
+        "field_hash": {
+          "md": "60d0c383b0ed",
+          "ts": "54eb45e79555",
+          "lean": "3c42c3c146f4",
+          "lean_statement": "b6176053ab06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:30.864Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "optimal-normal-form-valley.lean:155 optimal_nf_prefix_closed_count (sorry-free): for A>=2 and S prefix-closed (IsPrefixClosed = dropLast of words of length >=2 in S), generators < A-1, [] in S and every [i] in S, (w in S and not I8/I9-absorbable) iff w in standardBasis (A-1), and that list has length A. Same hypotheses and conclusion as md:6-26 (I8/I9 definitions match def:gs-quotient-ideals-I8-I9); proof argues the same long-words-absorbed / short-words-survive steps. Valley/coefficient content is correctly deferred to the conjecture.",
+        "notes": "Housekeeping only: .ts lean.validation still says stub."
       }
     ],
     "proof-statement-integrity": [
@@ -2145,6 +2163,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T08:11:17.355Z",
+  "updated_at": "2026-12-07T23:45:30.864Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

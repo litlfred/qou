@@ -10,4 +10,11 @@ export default conjecture({
   title: "Form B: one-loop truncation of the two-loop fine-structure fixed point",
   lean: { ref: "qou:QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass" },
   tags: ["alpha-em"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-cuye: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

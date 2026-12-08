@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "44b6a5fd0e21",
+          "ts": "165e9fe86bb1",
+          "lean": "f290b8cb4f6e",
+          "lean_statement": "f987678f2784"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-B-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:52.205Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "lean.ref QOU.MTower.KenyonLambdaDividedPower.lamInt_balanced (KenyonLambdaDividedPower.lean:113) proves only item 3's identity lam^n [n+1]_lam = qInt (lam^2) (n+1). Trace/det (Vmat_trace, Vmat_det), item 1 (lam_mul_mu, hlam_sq), item 2 (lamInt_spec), t=2 (lamInt_two), item 4 (cayley_cleared), item 5 (V_sq_neg_one_iff, zmod13_phi12, phi12_char_three/two), item 6 (phi12_pos) exist in the same file but are outside the ref; md's 'product law given by Gaussian binomials' and 'not a unit of the ground ring' are not formalised. Class B. Fix: add a conjunction theorem of the listed lemmas and repoint lean.ref; narrow the Gaussian-binomial and non-unit sentences or prove them."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:46:52.205Z"
+}
