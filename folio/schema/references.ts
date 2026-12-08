@@ -4025,6 +4025,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "littelmann1995" },
   { id: "parthasarathy1972" },
   { id: "goswami2009" },
+  // 2026-12-08: Melvin-Morton-Rozansky higher-order colored Jones expansion & Manin-Marcolli hyperbolic modular-symbol cat-map dynamics (qou-5p4m).
+  { id: "rozansky1997" },
+  { id: "manin-marcolli2002" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

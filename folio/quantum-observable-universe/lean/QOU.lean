@@ -3373,3 +3373,4 @@ import QOU.PreTranscription.T1ObservableQuotient
 import QOU.PreTranscription.T2BraidedPreFibre
 import QOU.Core.WoronowiczHeckeWedge
 import QOU.Core.HabiroPochhammerCountingTower
+import QOU.MassTheory.MuonN5ConnectorAndFrechet

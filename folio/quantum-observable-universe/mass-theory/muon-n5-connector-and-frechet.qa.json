@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e9810c8608b4",
+          "ts": "e554d54edfec",
+          "lean": "59ec8e86588b",
+          "lean_statement": "aa6c7a4d7921"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:writer-a3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T23:50:01.024Z",
+        "reviewed_sha": "7ca8b98388c041620f808a64ac8c13a55f3fef6c",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-2 of thm:muon-n5-connector-and-frechet (and prf:muon-n5-connector-and-frechet) and QOU.MassTheory.MuonN5ConnectorAndFrechet.muon_n5_connector_and_frechet_package (Stage T0 Artin B_3 conjugation + Stage T2 [CommRing R] DualJet Frechet Jacobian, 0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat/LinearMap, 0 [Field], 0 R)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T23:50:01.024Z"
+}
