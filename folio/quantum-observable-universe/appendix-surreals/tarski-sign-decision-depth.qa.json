@@ -17,7 +17,26 @@
         "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
         "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ba220c926d18",
+          "ts": "0e76ac5d735e",
+          "lean": "20fbe1d1d3cb",
+          "lean_statement": "aee4086f4da6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:55:42.185Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "notes": "tarski_sign_decision_depth bundles items 1-3 over any ordered field: Bernstein and Taylor positivity certificates, root exclusion lt_of_excluded, window invariant lo < α <= hi for follow α n, decision pos_of_window, and gonshorCut located in Archimedean K. Lean is more general (p,f arbitrary functions). Same route as narrative; the table is backed by TarskiSignKashaevGen floors. Sorry-free, standard axioms."
+      }
     ]
   },
-  "updated_at": "2026-11-28T22:55:41.713Z"
+  "updated_at": "2026-12-07T23:55:42.185Z"
 }
