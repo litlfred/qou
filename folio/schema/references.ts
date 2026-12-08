@@ -4008,6 +4008,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gelfand-tsetlin1950" },
   { id: "cherednik1992" },
   { id: "saito1969" },
+  // 2026-12-08: Woronowicz 3D q-Kostant spinor lift, Rostov odd quantum spheres, & Quillen-Bismut superconnections (qou-5p5s).
+  { id: "vaksman-soibelman1990" },
+  { id: "kostant1999" },
+  { id: "quillen1985" },
+  { id: "bismut1986" },
+  { id: "bismut-zhang1992" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
