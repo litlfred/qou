@@ -29,7 +29,7 @@
     "shell-closure",
     "magic-numbers"
   ],
-  "leanRef": "qou:QOU.Confinement.demand_stability",
+  "leanRef": "qou:QOU.Confinement.demand_stability_package",
   "text": "demand-stability.md",
   "provenance": "authored"
 }

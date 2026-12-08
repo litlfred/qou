@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "The depth correspondence conditionally reduces to the Volume Conjecture at Borromean rings, the Whitehead link, and twist knots",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-b1-torus-knot-rows-theorem"
+    "papers/quantum-observable-universe/blocks/conj-b1-torus-knot-rows-theorem"
   ],
   "cites": [
     "references/murakami-murakami2001",

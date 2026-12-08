@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/64c1332e1ca6da0e55eb0d6a2a02a7b035769d3f",
-  "sourceCommitSha": "64c1332e1ca6da0e55eb0d6a2a02a7b035769d3f",
-  "sourceTree": "2a44fc15e008ae8ab07284f3d5513ce7fe78bce5",
-  "sourceCommitAt": "2026-12-08T21:06:15+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/7ca8b98388c041620f808a64ac8c13a55f3fef6c",
+  "sourceCommitSha": "7ca8b98388c041620f808a64ac8c13a55f3fef6c",
+  "sourceTree": "36ddda166da1f2a39c1a2db8f53b1b38da5f9029",
+  "sourceCommitAt": "2026-12-08T23:19:38+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -850,7 +850,7 @@
       "name": "one-voice-audit",
       "title": "One-Voice Audit",
       "instructionsPath": "skills/local/one-voice-audit.md",
-      "instructionLines": 379,
+      "instructionLines": 391,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
@@ -1332,7 +1332,7 @@
       "title": "Remark Audit Skill",
       "description": "Audit remarks for provable content. Every remark must interpret a categorical/mathematical statement that can be formalized in Lean. Detects dangling remarks (no `interprets` link), ambiguous physics terms, and missing formalization.",
       "instructionsPath": "skills/local/remark-audit.md",
-      "instructionLines": 179,
+      "instructionLines": 192,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
@@ -2130,7 +2130,7 @@
       "title": "One-Voice Style Guide — Author Voice Profile",
       "description": "Author voice profile and narrative style guide. Reference when authoring or editing prose. Pairs with `one-voice-audit` (mechanical sweep for status leaks, emoji, and Unicode crashes).",
       "instructionsPath": "skills/local/one-voice-style-guide.md",
-      "instructionLines": 597,
+      "instructionLines": 726,
       "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
@@ -15785,7 +15785,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 30534,
+      "fileCount": 30635,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -15817,7 +15817,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 2049,
+      "fileCount": 2065,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -15851,7 +15851,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 14721,
+      "fileCount": 14725,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -16121,7 +16121,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 8385,
+      "fileCount": 8393,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {

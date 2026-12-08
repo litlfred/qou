@@ -33,7 +33,8 @@
   ],
   "cites": [
     "references/leitnerpawloski2004",
-    "references/okounkov-vershik1996"
+    "references/okounkov-vershik1996",
+    "references/kassel1995"
   ],
   "tags": [
     "inner-product",
@@ -96,9 +97,11 @@ addEventListener("DOMContentLoaded", () => {
 \end{equation}</pre></details></div></div>
 <p>Then:</p>
 <ol>
-<li><code class="language-math math-inline">\langle \cdot, \cdot \rangle_{\mathrm{PL}}</code> is a positive-definite Hermitian form on <code class="language-math math-inline">\mathrm{Hom}_{\mathrm{SU}(2)}(V_j, V_{1/2}^{\otimes n})</code>.</li>
-<li>The Gelfand--Tsetlin basis <code class="language-math math-inline">\{T_{\lambda}\}</code>, indexed by the same standard Young tableaux as the <a href="../../../../../en/quantum-observable-universe/#prop:pawlowski-leitner-basis">PawLei basis</a>, is orthogonal: <code class="language-math math-inline">\langle T_{\lambda}, T_{\mu} \rangle_{\mathrm{PL}} = \delta_{\lambda\mu}\, (2j+1)</code>. Here <code class="language-math math-inline">T_{\lambda}</code> is the composite of isometric inclusions <code class="language-math math-inline">V_{s_m} \hookrightarrow V_{s_{m-1}} \otimes V_{1/2}</code> along the spin path <code class="language-math math-inline">0 = s_0, s_1, \ldots, s_n = j</code> recorded by <code class="language-math math-inline">\lambda</code>.</li>
+<li><code class="language-math math-inline">\langle \cdot, \cdot \rangle_{\mathrm{PL}}</code> is conjugate-symmetric, <code class="language-math math-inline">\overline{\langle \phi, \psi \rangle_{\mathrm{PL}}} = \langle \psi, \phi \rangle_{\mathrm{PL}}</code>, and positive-definite: <code class="language-math math-inline">\langle \phi, \phi \rangle_{\mathrm{PL}} \geq 0</code>, with equality only for <code class="language-math math-inline">\phi = 0</code>. This holds on all linear maps <code class="language-math math-inline">V_j \to V_{1/2}^{\otimes n}</code>, hence on <code class="language-math math-inline">\mathrm{Hom}_{\mathrm{SU}(2)}(V_j, V_{1/2}^{\otimes n})</code>.</li>
+<li>If <code class="language-math math-inline">\{T_{\lambda}\}</code> is a family of isometries <code class="language-math math-inline">V_j \to V_{1/2}^{\otimes n}</code> with mutually orthogonal images, that is <code class="language-math math-inline">T_{\lambda}^{\dagger} T_{\mu} = \delta_{\lambda\mu}\,\mathrm{id}_{V_j}</code>, then <code class="language-math math-inline">\langle T_{\lambda}, T_{\mu} \rangle_{\mathrm{PL}} = \delta_{\lambda\mu}\,(2j+1)</code>.</li>
 </ol>
+<p>Both parts hold verbatim with <code class="language-math math-inline">\mathbb{C}</code> replaced by any commutative star-ordered ring without zero divisors, the maps being matrices with <code class="language-math math-inline">2j+1</code> columns and <code class="language-math math-inline">\dagger</code> the conjugate transpose.</p>
+<p><strong>Remark.</strong> The following is not part of the proved statement. The Gelfand--Tsetlin intertwiners <code class="language-math math-inline">T_{\lambda}</code>, indexed by the same standard Young tableaux as the <a href="../../../../../en/quantum-observable-universe/#prop:pawlowski-leitner-basis">PawLei count</a>, form such a family. Here <code class="language-math math-inline">T_{\lambda}</code> is the composite of isometric inclusions <code class="language-math math-inline">V_{s_m} \hookrightarrow V_{s_{m-1}} \otimes V_{1/2}</code> along the spin path <code class="language-math math-inline">0 = s_0, s_1, \ldots, s_n = j</code> recorded by <code class="language-math math-inline">\lambda</code>; at the first step where two paths differ, the remaining factor of <code class="language-math math-inline">T_{\mu}^{\dagger} T_{\lambda}</code> is an intertwiner between non-isomorphic irreducibles, which vanishes by Schur's lemma <span class="cite" data-keys="okounkov-vershik1996">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/okounkov-vershik1996/">Okounkov and Vershik 1996</a>]</span>. Since the number of tableaux is <code class="language-math math-inline">\dim \mathrm{Hom}_{\mathrm{SU}(2)}(V_j, V_{1/2}^{\otimes n})</code> by the Clebsch--Gordan rule <span class="cite" data-keys="kassel1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>, item 2 then makes <code class="language-math math-inline">\{T_{\lambda}\}</code> an orthogonal basis of the intertwiner space with all squared norms <code class="language-math math-inline">2j+1</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -111,7 +114,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Inner product on intertwiner spaces</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-basis</li><li>papers/quantum-observable-universe/blocks/rem-adjoint-trace</li><li>papers/quantum-observable-universe/blocks/rem-spin-half-representation</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-pawlowski-leitner-inner-product</dd>
-<dt>cites</dt><dd><ul><li>references/leitnerpawloski2004</li><li>references/okounkov-vershik1996</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/leitnerpawloski2004</li><li>references/okounkov-vershik1996</li><li>references/kassel1995</li></ul></dd>
 <dt>tags</dt><dd><ul><li>inner-product</li><li>intertwiner</li><li>orthogonality</li><li>pawlowski-leitner</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.PawLeiInnerProduct.pawLei_pos_def</dd>
 <dt>text</dt><dd>pawlowski-leitner-inner-product.md</dd>

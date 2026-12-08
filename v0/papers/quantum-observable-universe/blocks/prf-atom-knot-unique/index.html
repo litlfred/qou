@@ -26,7 +26,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-atom-knot-unique"
   ],
-  "leanRef": "qou:QOU.BraidKnot.AtomKnotUnique.markov_trace_eq_of_hecke_image_eq",
+  "leanRef": "qou:QOU.BraidKnot.AtomKnotUnique.atom_knot_unique_markov",
   "text": "atom-knot-unique-proof.md",
   "provenance": "authored"
 }
@@ -62,20 +62,39 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-atom-knot-unique</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:atom-knot-unique">en/quantum-observable-universe/#prf:atom-knot-unique</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Uniqueness of the atom-knot up to Markov equivalence.</strong> The Markov trace on <code class="language-math math-inline">B_n</code> factors through the Hecke algebra: it is the
-composite of the quotient map <code class="language-math math-inline">B_n \to H_n(q)</code>, <code class="language-math math-inline">\sigma_i \mapsto \sigma_i</code>,
-with the Ocneanu trace on <code class="language-math math-inline">H_n(q)</code>
-(<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov trace</a>). Two braids with the same
-image <code class="language-math math-inline">T_w</code> in <code class="language-math math-inline">H_n(q)</code> therefore have the same Markov trace, and the trace
-of a braid is the invariant of its closure.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Uniqueness of the atom-knot up to Markov equivalence.</strong> The Markov trace of a closed braid <code class="language-math math-inline">\hat\beta</code> is built from two pieces of data
+of the braid <code class="language-math math-inline">\beta</code>: the Ocneanu trace of its Hecke image <code class="language-math math-inline">T_\beta</code>, and a
+normalising factor <code class="language-math math-inline">d \cdot c^{e(\beta)}</code> that depends on the strand count and
+on the exponent sum <code class="language-math math-inline">e(\beta)</code> (<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov trace</a>).
+Equal Hecke images give the first piece at once. The point is that they also
+fix the second: the exponent sum can be read off the Hecke image through a
+one-dimensional character.</p>
+<p><em>The Hecke image.</em> The generators <code class="language-math math-inline">\sigma_i</code> of <code class="language-math math-inline">H_n(q)</code> are units, with
+<code class="language-math math-inline">\sigma_i^{-1} = \sigma_i - (q - q^{-1})</code>, and they satisfy the braid and
+far-commutation relations, so <code class="language-math math-inline">\sigma_i \mapsto \sigma_i</code> defines a group
+homomorphism <code class="language-math math-inline">B_n \to H_n(q)^\times</code>, <code class="language-math math-inline">\beta \mapsto T_\beta</code> (formal check:
+<code>heckeRep</code>).</p>
+<p><em>The trace term.</em> A Markov trace on the Hecke tower is a linear functional on
+each <code class="language-math math-inline">H_n(q)</code>, so <code class="language-math math-inline">T_{\beta_1} = T_{\beta_2}</code> gives
+<code class="language-math math-inline">\mathrm{tr}(T_{\beta_1}) = \mathrm{tr}(T_{\beta_2})</code>.</p>
+<p><em>The writhe term.</em> The assignment <code class="language-math math-inline">\sigma_i \mapsto q</code> respects the quadratic
+relation, because <code class="language-math math-inline">q^2 = (q - q^{-1})\,q + 1</code>, and trivially respects the braid
+and commutation relations; it therefore extends to an algebra character
+<code class="language-math math-inline">\chi : H_n(q) \to R</code>. On a braid image it gives <code class="language-math math-inline">\chi(T_\beta) = q^{e(\beta)}</code>,
+since both sides are homomorphisms on <code class="language-math math-inline">B_n</code> that agree on the generators
+(formal check: <code>heckeChar_heckeRep</code>). Applying <code class="language-math math-inline">\chi</code> to
+<code class="language-math math-inline">T_{\beta_1} = T_{\beta_2}</code> gives <code class="language-math math-inline">q^{e(\beta_1) - e(\beta_2)} = 1</code>, and as <code class="language-math math-inline">q</code>
+is not a root of unity, <code class="language-math math-inline">e(\beta_1) = e(\beta_2)</code>.</p>
+<p><em>Conclusion.</em> Both the trace and the normalising factor agree, for every choice
+of the normalisation constants, so
+<code class="language-math math-inline">\mathrm{tr}_M(\hat\beta_1) = \mathrm{tr}_M(\hat\beta_2)</code> (formal check:
+<code>atom_knot_unique_markov</code>).</p>
 <p><strong>Scope.</strong>
 Concluding that the closures themselves are isotopic would treat the Hecke
 quadratic relation <code class="language-math math-inline">\sigma_i^2 = (q - q^{-1})\sigma_i + 1</code> as a Reidemeister II
 move. It is not one: Reidemeister II is <code class="language-math math-inline">\sigma_i \sigma_i^{-1} = 1</code>, which
 holds already in <code class="language-math math-inline">B_n</code>, while the quadratic relation identifies braids that are
-not isotopic. Uniqueness of the normal form (Diamond Lemma,
-<a href="../../../../../en/quantum-observable-universe/#def:hecke-normal-form">hecke normal form</a>) is a statement about <code class="language-math math-inline">H_n(q)</code>, not
-about <code class="language-math math-inline">B_n</code>. <code class="language-math math-inline">\square</code></p>
+not isotopic. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 
@@ -87,7 +106,7 @@ about <code class="language-math math-inline">B_n</code>. <code class="language-
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of Uniqueness of the atom-knot up to Markov equivalence</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-atom-knot-unique</dd>
-<dt>leanRef</dt><dd>qou:QOU.BraidKnot.AtomKnotUnique.markov_trace_eq_of_hecke_image_eq</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.AtomKnotUnique.atom_knot_unique_markov</dd>
 <dt>text</dt><dd>atom-knot-unique-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

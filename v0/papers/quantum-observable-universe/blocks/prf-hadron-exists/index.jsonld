@@ -16,6 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hadron-exists"
   ],
+  "cites": [
+    "references/rolfsen"
+  ],
+  "leanRef": "qou:QOU.HadronExists.hadron_exists_stable",
   "text": "hadron-exists-proof.md",
   "provenance": "authored"
 }

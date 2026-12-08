@@ -61,31 +61,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-meson-scale-independence</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:meson-scale-independence">en/quantum-observable-universe/#prf:meson-scale-independence</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the meson mass scale <code class="language-math math-inline">m_\pi</code> is independent of <code class="language-math math-inline">(m_\mathfrak{e}, q_0)</code>.</strong> <strong>Proof.</strong> The proposition makes two negative claims, and each follows from a
-property of the invariant involved rather than from a computation. The volume
-normalisation gives nothing on the meson because the Hopf link is not
-hyperbolic. The Hecke characters give nothing absolute because they enter only
-as ratios, and a ratio does not change when every mass is multiplied by the
-same factor.</p>
-<p><em>Volume.</em> The baryon mass scale is normalised by
-<code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2</code>, where <code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3) = 8G > 0</code>
-is the hyperbolic volume of the Borromean complement (<code class="language-math math-inline">G</code> is Catalan's
-constant). The meson's binding topology is the Hopf link <code class="language-math math-inline">L_+</code>. Its complement
-is <code class="language-math math-inline">T^2 \times I</code>: each component is a core circle of one of the two solid
-tori that make up <code class="language-math math-inline">S^3</code>, so removing both leaves a thickened torus. This
-manifold is Seifert fibred and carries no hyperbolic structure, so its
-simplicial volume, and with it the hyperbolic volume in the sense used by the
-normalisation, is <code class="language-math math-inline">0</code>. The normalisation is therefore zero on the meson, and it
-assigns no meson scale.</p>
-<p><em>Character ratios.</em> Adding crossings to the meson word changes the Hecke
-character values <code class="language-math math-inline">\chi^\lambda</code> by factors that depend on <code class="language-math math-inline">q</code> alone. These
-factors fix ratios such as <code class="language-math math-inline">m_K/m_\pi</code>. If every meson mass is multiplied by a
-common constant <code class="language-math math-inline">c > 0</code>, every such ratio is unchanged, so no set of ratios can
-determine <code class="language-math math-inline">m_\pi</code> itself.</p>
-<p>The proposition does not claim that no invariant fixes <code class="language-math math-inline">m_\pi</code> from
-<code class="language-math math-inline">(m_\mathfrak{e}, q_0)</code>, and the proof does not show it. The volume statement
-uses the standard fact that a Seifert-fibred complement has zero simplicial
-volume; it is not formalised in Lean. <code class="language-math math-inline">\square</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the meson mass scale <code class="language-math math-inline">m_\pi</code> is independent of <code class="language-math math-inline">(m_\mathfrak{e}, q_0)</code>.</strong> <strong>Proof.</strong> A ratio does not change when numerator and denominator are multiplied by the same factor. So any condition that speaks only of ratios is blind to a common rescaling of all the masses, and rescaling moves <code class="language-math math-inline">m_\pi</code>.</p>
+<p><em>Ratio conditions without division.</em> A condition <code class="language-math math-inline">m_i/m_j = a/b</code> is the same as the relation <code class="language-math math-inline">b\, m_i = a\, m_j</code>, which needs no division and makes sense over any commutative ring.</p>
+<p><em>Rescaling.</em> Multiply every mass by the same <code class="language-math math-inline">c</code>. Both sides of <code class="language-math math-inline">b\, m_i = a\, m_j</code> are multiplied by <code class="language-math math-inline">c</code>, so the relation still holds (<code>RatioConstraint.Holds.smul</code>). If <code class="language-math math-inline">c > 0</code> and every mass is positive, every rescaled mass <code class="language-math math-inline">c\, m_i</code> is positive too (<code>ratio_rescale</code>, the first part of <code>meson_scale_independence</code>).</p>
+<p><em>A different pion mass.</em> Take <code class="language-math math-inline">c = 2</code>. The rescaled assignment satisfies every ratio condition that <code class="language-math math-inline">m</code> satisfies and has pion mass <code class="language-math math-inline">2 m_\pi</code>. If <code class="language-math math-inline">2 m_\pi = m_\pi</code>, then <code class="language-math math-inline">m_\pi = 0</code>, which is impossible for a positive mass. So two positive assignments satisfy the same ratio conditions and differ in <code class="language-math math-inline">m_\pi</code>, and the conditions do not determine it (the second part of <code>meson_scale_independence</code>). <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

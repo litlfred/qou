@@ -22,7 +22,7 @@
   ],
   "label": "prop:meson-scale-independence",
   "kind": "proposition",
-  "title": "The meson mass scale $m_\\pi$ is independent of $(m_\\mathfrak{e}, q_0)$",
+  "title": "Mass ratios do not fix the meson scale $m_\\pi$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-meson",
     "papers/quantum-observable-universe/blocks/prop-frobenius-lepton-meson-bridge",
@@ -30,7 +30,9 @@
   ],
   "cites": [
     "references/jones1987",
-    "references/wenzl1988c"
+    "references/wenzl1988c",
+    "references/gromov1982",
+    "references/thurston1978"
   ],
   "tags": [
     "meson",
@@ -77,8 +79,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-meson-scale-independence</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:meson-scale-independence">en/quantum-observable-universe/#prop:meson-scale-independence</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>The meson mass scale <code class="language-math math-inline">m_\pi</code> is independent of <code class="language-math math-inline">(m_\mathfrak{e}, q_0)</code>.</strong> <em>The hyperbolic-volume normalisation <code class="language-math math-inline">\mathrm{Vol}(K)/\hbar_q^2</code> that sets the baryon mass scale from <code class="language-math math-inline">(m_\mathfrak{e}, q_0)</code> vanishes on the Hopf link <code class="language-math math-inline">L_+</code>, the binding topology of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-meson">meson</a>, so it assigns no meson scale. The Hecke character ratios under additional crossings fix only ratios of meson masses, such as <code class="language-math math-inline">m_K/m_\pi</code>, and not the absolute scale <code class="language-math math-inline">m_\pi</code>. Whether some other invariant fixes <code class="language-math math-inline">m_\pi</code> from <code class="language-math math-inline">(m_\mathfrak{e}, q_0)</code> is not asserted; the framework takes <code class="language-math math-inline">m_\pi</code> as the calibration CAL-3.</em></p>
-<p><strong>Archimedean specialisation.</strong> The scale statement is evaluated over <code class="language-math math-inline">\mathbb{R}</code> — hyperbolic volumes, the MeV meson scale, and the CAL-3 numerical calibration. What follows sits on the archimedean side of the algebraic→archimedean wall.</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Mass ratios do not fix the meson scale <code class="language-math math-inline">m_\pi</code>.</strong> <em>Ratios of meson masses do not fix the meson scale <code class="language-math math-inline">m_\pi</code>. Suppose the meson masses are constrained only by ratio conditions <code class="language-math math-inline">b\, m_i = a\, m_j</code>, that is <code class="language-math math-inline">m_i/m_j = a/b</code>, such as a condition on <code class="language-math math-inline">m_K/m_\pi</code>. If a positive assignment <code class="language-math math-inline">m</code> of meson masses satisfies a family of such ratio conditions, then for every <code class="language-math math-inline">c > 0</code> the rescaled assignment <code class="language-math math-inline">c \cdot m</code> is positive and satisfies the same conditions; in particular the conditions admit positive assignments with different values of <code class="language-math math-inline">m_\pi</code>, so they do not determine <code class="language-math math-inline">m_\pi</code>.</em></p>
+<p><strong>The Hecke character ratios (not proved here).</strong> The Hecke character ratios obtained by adding crossings to the meson word are expected to constrain only ratios of meson masses, such as <code class="language-math math-inline">m_K/m_\pi</code>. This is not proved here; the proposition applies to these ratios exactly when it holds.</p>
+<p><strong>The volume normalisation (cited, not proved here).</strong> The hyperbolic-volume normalisation <code class="language-math math-inline">\mathrm{Vol}(K)/\hbar_q^2</code> that sets the baryon mass scale from <code class="language-math math-inline">(m_\mathfrak{e}, q_0)</code> vanishes on the Hopf link <code class="language-math math-inline">L_+</code>, the binding topology of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-meson">meson</a>, so it assigns no meson scale either. This rests on the standard fact that a Seifert-fibred complement has simplicial volume <code class="language-math math-inline">0</code> <span class="cite" data-keys="gromov1982">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gromov1982/">Gromov 1982</a>]</span>, <span class="cite" data-keys="thurston1978">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/thurston1978/">Thurston 1978</a>]</span>, and is not part of the proposition. Whether some other invariant fixes <code class="language-math math-inline">m_\pi</code> from <code class="language-math math-inline">(m_\mathfrak{e}, q_0)</code> is not asserted; the framework takes <code class="language-math math-inline">m_\pi</code> as the calibration CAL-3.</p>
+<p><strong>Archimedean specialisation.</strong> The ratio statement holds over any ordered commutative ring. The hyperbolic volumes, the MeV meson scale and the CAL-3 numerical calibration are evaluated over <code class="language-math math-inline">\mathbb{R}</code>, on the archimedean side of the algebraic→archimedean wall.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -88,9 +92,9 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:meson-scale-independence</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>The meson mass scale $m_\pi$ is independent of $(m_\mathfrak{e}, q_0)$</dd>
+<dt>title</dt><dd>Mass ratios do not fix the meson scale $m_\pi$</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-meson</li><li>papers/quantum-observable-universe/blocks/prop-frobenius-lepton-meson-bridge</li><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-binding-amplitude</li></ul></dd>
-<dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/wenzl1988c</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/wenzl1988c</li><li>references/gromov1982</li><li>references/thurston1978</li></ul></dd>
 <dt>tags</dt><dd><ul><li>meson</li><li>pion</li><li>independence</li><li>hopf-link</li><li>sdp</li><li>calibration</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.ParticleInteractions.meson_scale_independence</dd>
 <dt>text</dt><dd>meson-scale-independence.md</dd>

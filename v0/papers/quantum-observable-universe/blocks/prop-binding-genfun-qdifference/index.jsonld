@@ -19,7 +19,7 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-binding-genfun-qdifference"
   ],
-  "leanRef": "qou:QOU.Mass.binding_qdifference_recurrence",
+  "leanRef": "qou:QOU.Mass.BindingGenfun.qdifference_iff_recurrence",
   "text": "binding-genfun-qdifference.md",
   "leanSource": "binding-genfun-qdifference.lean",
   "provenance": "authored"

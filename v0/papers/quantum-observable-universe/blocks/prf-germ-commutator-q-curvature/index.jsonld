@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-germ-commutator-q-curvature",
     "papers/quantum-observable-universe/blocks/rem-two-observer-parallelogram",
-    "papers/quantum-observable-universe/blocks/def-observation"
+    "papers/quantum-observable-universe/blocks/def-observation",
+    "papers/quantum-observable-universe/blocks/def-q-flat-connection"
   ],
   "text": "germ-commutator-q-curvature-proof.md",
   "provenance": "authored"

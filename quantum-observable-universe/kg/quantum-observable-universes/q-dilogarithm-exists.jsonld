@@ -15,7 +15,7 @@
   "title": "Inhabitation of the $q$-dilogarithm structure",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
-    "papers/quantum-observable-universe/blocks/prop-q-logarithm-exists"
+    "papers/quantum-observable-universe/blocks/conj-q-logarithm-exists"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-q-dilogarithm-exists"

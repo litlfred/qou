@@ -29,14 +29,16 @@
   "defines": [
     "row-m-mu",
     "row-m-p",
-    "row-m-tau-over-m-e",
+    "row-m-mu-type-b",
     "row-m-e",
+    "row-m-tau-over-m-e",
     "row-m-k",
     "row-mk-over-mpi",
     "row-m-pi",
     "row-m-n",
     "row-q-beta-free-neutron",
     "row-delta-m-np",
+    "row-delta-m-np-strong-type-b",
     "row-binding-pauli-ladder",
     "row-tetrahedral-3d-simplicial",
     "row-binding-pauli-ladder-edge-share",
@@ -121,6 +123,14 @@ addEventListener("DOMContentLoaded", () => {
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
 </tr>
 <tr>
+<td>Muon mass, Type-B boundary pole (MeV)</td>
+<td><code class="language-math math-inline">105.6583754</code></td>
+<td><code class="language-math math-inline">105.6583755</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span></td>
+<td><code class="language-math math-inline">-1.025</code> ppb (<code class="language-math math-inline">0.047\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:type-b-higgs-pole-split">type-b-higgs-pole-split</a>, <a href="../../../../../en/quantum-observable-universe/#conj:muon-lepton-relation">muon-lepton-relation</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-e">electron mass</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-1-sigma">within 1σ</a></td>
+</tr>
+<tr>
 <td>Tau-to-electron mass ratio</td>
 <td><code class="language-math math-inline">3477.44</code></td>
 <td><code class="language-math math-inline">3477.23</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span></td>
@@ -199,6 +209,14 @@ addEventListener("DOMContentLoaded", () => {
 <td><code class="language-math math-inline">-1.3\%</code></td>
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:decay-energy-scale">decay-energy-scale</a> and an unstated hypothesis; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-q-beta-free-neutron">neutron beta-decay Q-value</a></td>
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Strong neutron–proton split, Type-B <code class="language-math math-inline">(3,1)</code> pole (MeV)</td>
+<td><code class="language-math math-inline">2.7207</code></td>
+<td><code class="language-math math-inline">+2.52 \pm 0.17</code> <span class="cite" data-keys="borsanyi-et-al-2015">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/borsanyi-et-al-2015/">Borsanyi et al. 2015</a>]</span></td>
+<td><code class="language-math math-inline">+7.96\%</code> (<code class="language-math math-inline">0.68\sigma_{\mathrm{comb}}</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:type-b-higgs-pole-split">type-b-higgs-pole-split</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-1-sigma">within 1σ</a></td>
 </tr>
 <tr>
 <td>Neutron <code class="language-math math-inline">\beta</code>-decay <code class="language-math math-inline">Q</code>-value (MeV)</td>
@@ -363,16 +381,22 @@ addEventListener("DOMContentLoaded", () => {
 <td>no other row</td>
 </tr>
 <tr>
-<td><dfn class="defterm" id="term-row-m-tau-over-m-e">tau-to-electron mass ratio</dfn></td>
-<td><code>m_tau_over_m_e</code></td>
-<td>Derived</td>
-<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-e">electron mass</a> (welded to the electron mass); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-mu">muon mass</a> (welded to the model muon mass)</td>
+<td><dfn class="defterm" id="term-row-m-mu-type-b">muon mass with Type-B boundary pole</dfn></td>
+<td><code>m_mu_type_b</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a> (the Type-B pole-corrected proton calibration fixes q0^TypeB); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-e">electron mass</a> (electron mass sets the overall MeV scale)</td>
 </tr>
 <tr>
 <td><dfn class="defterm" id="term-row-m-e">electron mass</dfn></td>
 <td><code>m_e</code></td>
 <td>Calibration</td>
 <td>no other row</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-m-tau-over-m-e">tau-to-electron mass ratio</dfn></td>
+<td><code>m_tau_over_m_e</code></td>
+<td>Derived</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-e">electron mass</a> (welded to the electron mass); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-mu">muon mass</a> (welded to the model muon mass)</td>
 </tr>
 <tr>
 <td><dfn class="defterm" id="term-row-m-k">charged-kaon mass</dfn></td>
@@ -409,6 +433,12 @@ addEventListener("DOMContentLoaded", () => {
 <td><code>delta_m_np</code></td>
 <td>Conditional</td>
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-q-beta-free-neutron">neutron beta-decay Q-value</a> (inherits the conditional beta-decay Q-value)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-delta-m-np-strong-type-b">strong neutron-proton mass split, Type-B boundary pole</dfn></td>
+<td><code>delta_m_np_strong_type_b</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a> (proton mass multiplies the fourth-order <span class="fa-cite" id="cite-1">(<a href="../../../../../en/quantum-observable-universe/#ref-3">3</a>,<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span> pole character)</td>
 </tr>
 <tr>
 <td><dfn class="defterm" id="term-row-binding-pauli-ladder">binding with Pauli ladder</dfn></td>
@@ -572,7 +602,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>prose</dd>
 <dt>title</dt><dd>Accuracy dashboard</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-glossary-estimate-status</dd>
-<dt>defines</dt><dd><ul><li>row-m-mu</li><li>row-m-p</li><li>row-m-tau-over-m-e</li><li>row-m-e</li><li>row-m-k</li><li>row-mk-over-mpi</li><li>row-m-pi</li><li>row-m-n</li><li>row-q-beta-free-neutron</li><li>row-delta-m-np</li><li>row-binding-pauli-ladder</li><li>row-tetrahedral-3d-simplicial</li><li>row-binding-pauli-ladder-edge-share</li><li>row-binding-one-cell-edge-share</li><li>row-binding-edge-share-unknown-mechanism</li><li>row-q-beta-pauli-ladder</li><li>row-q-beta-pauli-pairing</li><li>row-nuclear-rest-mass-3d</li><li>row-alpha-form-b</li><li>row-alpha-form-c</li><li>row-rydberg-form-b</li><li>row-rydberg-form-c</li><li>row-q-beta-tritium-15-strand</li><li>row-coulomb-3h-3he-watson-fcc</li><li>row-v-weak</li><li>row-mu-p-mu-n</li><li>row-g-a-zero</li><li>row-tau-n-bare</li><li>row-v-ud-cayley</li><li>row-tau-n-coulomb</li><li>row-tau-n-outer</li><li>row-ft-00-superallowed</li><li>row-t-half-3h-mirror</li><li>row-t-half-137cs-1u</li><li>row-be8-wkb-width</li></ul></dd>
+<dt>defines</dt><dd><ul><li>row-m-mu</li><li>row-m-p</li><li>row-m-mu-type-b</li><li>row-m-e</li><li>row-m-tau-over-m-e</li><li>row-m-k</li><li>row-mk-over-mpi</li><li>row-m-pi</li><li>row-m-n</li><li>row-q-beta-free-neutron</li><li>row-delta-m-np</li><li>row-delta-m-np-strong-type-b</li><li>row-binding-pauli-ladder</li><li>row-tetrahedral-3d-simplicial</li><li>row-binding-pauli-ladder-edge-share</li><li>row-binding-one-cell-edge-share</li><li>row-binding-edge-share-unknown-mechanism</li><li>row-q-beta-pauli-ladder</li><li>row-q-beta-pauli-pairing</li><li>row-nuclear-rest-mass-3d</li><li>row-alpha-form-b</li><li>row-alpha-form-c</li><li>row-rydberg-form-b</li><li>row-rydberg-form-c</li><li>row-q-beta-tritium-15-strand</li><li>row-coulomb-3h-3he-watson-fcc</li><li>row-v-weak</li><li>row-mu-p-mu-n</li><li>row-g-a-zero</li><li>row-tau-n-bare</li><li>row-v-ud-cayley</li><li>row-tau-n-coulomb</li><li>row-tau-n-outer</li><li>row-ft-00-superallowed</li><li>row-t-half-3h-mirror</li><li>row-t-half-137cs-1u</li><li>row-be8-wkb-width</li></ul></dd>
 <dt>text</dt><dd>accuracy-dashboard.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

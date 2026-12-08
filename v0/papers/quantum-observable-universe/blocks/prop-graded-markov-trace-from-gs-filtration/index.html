@@ -41,7 +41,7 @@
     "spectral-sequence",
     "narrative-replacement"
   ],
-  "leanRef": "qou:QOU.BraidKnot.GradedMarkovTraceFromGSFiltration.gradedTrace_exists_unique",
+  "leanRef": "qou:QOU.BraidKnot.graded_trace_descent",
   "text": "graded-markov-trace-from-gs-filtration.md",
   "provenance": "authored"
 }
@@ -83,8 +83,8 @@ addEventListener("DOMContentLoaded", () => {
   J^\ell / J^{\ell+1}
   \;\longrightarrow\;
   \mathbb{Q}(q)</code></pre>
-<p><em>whose composite with the projection <code class="language-math math-inline">J^\ell \twoheadrightarrow J^\ell/J^{\ell+1}</code> is the restriction of <code class="language-math math-inline">\mathrm{tr}_M</code> to <code class="language-math math-inline">J^\ell</code> if and only if <code class="language-math math-inline">\mathrm{tr}_M</code> vanishes on <code class="language-math math-inline">J^{\ell+1}</code>, and it is then unique. When the trace form <code class="language-math math-inline">(x, y) \mapsto \mathrm{tr}_M(xy)</code> is non-degenerate, as at generic <code class="language-math math-inline">q</code>, this condition holds if and only if <code class="language-math math-inline">J^{\ell+1} = 0</code>.</em></p>
-<p>The Markov trace therefore descends along the Gröbner–Shirshov filtration quotient exactly at the top non-zero level of the filtration; on lower levels a graded functional <code class="language-math math-inline">J^\ell/J^{\ell+1} \to \mathbb{Q}(q)</code> requires a choice of complement or a degenerate specialisation of the trace.</p>
+<p><em>whose composite with the projection <code class="language-math math-inline">J^\ell \twoheadrightarrow J^\ell/J^{\ell+1}</code> is the restriction of <code class="language-math math-inline">\mathrm{tr}_M</code> to <code class="language-math math-inline">J^\ell</code> if and only if <code class="language-math math-inline">\mathrm{tr}_M</code> vanishes on <code class="language-math math-inline">J^{\ell+1}</code>, and it is then unique. When the trace form <code class="language-math math-inline">(x, y) \mapsto \mathrm{tr}_M(xy)</code> is non-degenerate, this condition holds if and only if <code class="language-math math-inline">J^{\ell+1} = 0</code>.</em></p>
+<p>The trace form is not always non-degenerate. At the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code> the trace vanishes on every block with three or more rows, so for <code class="language-math math-inline">n \ge 3</code> its radical <code class="language-math math-inline">\mathrm{rad}\,\mathrm{tr}_M = \{x : \mathrm{tr}_M(xy) = 0 \text{ for all } y\}</code> is non-zero. Since <code class="language-math math-inline">J^{\ell+1}</code> is a two-sided ideal, <code class="language-math math-inline">\mathrm{tr}_M</code> vanishes on it exactly when <code class="language-math math-inline">J^{\ell+1} \subseteq \mathrm{rad}\,\mathrm{tr}_M</code>, and that is the descent condition there. For a non-degenerate trace form the Markov trace descends only at the top non-zero level of the filtration; on lower levels a graded functional <code class="language-math math-inline">J^\ell/J^{\ell+1} \to \mathbb{Q}(q)</code> requires a choice of complement or a degenerate trace.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -98,7 +98,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence</li><li>papers/quantum-observable-universe/blocks/prop-confinement-level-exists</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/geckpfeiffer2000</li><li>references/ariki1996</li><li>references/mathas1999</li></ul></dd>
 <dt>tags</dt><dd><ul><li>graded-trace</li><li>gb-filtration</li><li>markov-trace</li><li>associated-graded</li><li>spectral-sequence</li><li>narrative-replacement</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.BraidKnot.GradedMarkovTraceFromGSFiltration.gradedTrace_exists_unique</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.graded_trace_descent</dd>
 <dt>text</dt><dd>graded-markov-trace-from-gs-filtration.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

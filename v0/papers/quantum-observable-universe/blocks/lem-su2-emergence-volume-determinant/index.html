@@ -37,7 +37,7 @@
     "determinant",
     "sl2"
   ],
-  "leanRef": "qou:QOU.StandardModel.su2_emergence_volume_determinant",
+  "leanRef": "qou:QOU.StandardModel.su2_emergence_volume_determinant_of_preserves",
   "text": "su2-emergence-volume-determinant.md",
   "provenance": "authored"
 }
@@ -74,7 +74,8 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#lem:su2-emergence-volume-determinant">en/quantum-observable-universe/#lem:su2-emergence-volume-determinant</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Lemma I.2.17</span> <strong>Volume constraint forces <code class="language-math math-inline">\det(g_V) = 1</code>.</strong> <strong>Lemma (derived given <a href="../../../../../en/quantum-observable-universe/#conj:fibre-polynomial-growth">named choice N46</a>, through the equivalent <a href="../../../../../en/quantum-observable-universe/#conj:fibre-rank-naturality"><code>conj:fibre-rank-naturality</code></a>), through the rank-two setting of its parent theorem.</strong></p>
-<p>Every tensor automorphism <code class="language-math math-inline">g \in G</code> of the fibre functor <code class="language-math math-inline">\tau</code> satisfies the volume constraint <code class="language-math math-inline">\det(g_V) = 1</code>. Consequently, <code class="language-math math-inline">G \subseteq \mathrm{SL}(2, \mathbb{C})</code>.</p>
+<p>Let <code class="language-math math-inline">\tau(V) \cong R^2</code> be the rank-two fibre over the commutative ring <code class="language-math math-inline">R</code>, with volume form <code class="language-math math-inline">\tau(\epsilon) \colon \Lambda^2 \tau(V) \to \tau(\mathbf{1}) = R</code> whose value <code class="language-math math-inline">c = \tau(\epsilon)(e_0 \wedge e_1)</code> on the standard basis is not a zero divisor. If an endomorphism <code class="language-math math-inline">g_V</code> of <code class="language-math math-inline">\tau(V)</code> preserves the volume form, <code class="language-math math-inline">\tau(\epsilon)(g_V v \wedge g_V w) = \tau(\epsilon)(v \wedge w)</code> for all <code class="language-math math-inline">v, w</code>, then <code class="language-math math-inline">\det(g_V) = 1</code>. Consequently, a group <code class="language-math math-inline">G</code> acting on <code class="language-math math-inline">\tau(V)</code> by volume-preserving endomorphisms satisfies <code class="language-math math-inline">G \subseteq \mathrm{SL}(2, R)</code>; over <code class="language-math math-inline">R = \mathbb{C}</code>, <code class="language-math math-inline">G \subseteq \mathrm{SL}(2, \mathbb{C})</code>.</p>
+<p><em>Remark (not part of the proved statement).</em> Every tensor automorphism <code class="language-math math-inline">g</code> of the fibre functor preserves the volume form: naturality of <code class="language-math math-inline">g</code> against <code class="language-math math-inline">\epsilon \colon \Lambda^2 V \to \mathbf{1}</code>, together with <code class="language-math math-inline">g_{\mathbf{1}} = \mathrm{id}</code>, gives <code class="language-math math-inline">\tau(\epsilon) \circ \Lambda^2 g_V = \tau(\epsilon)</code>. This is how the lemma applies to the gauge group <code class="language-math math-inline">G = \mathrm{Aut}^{\otimes}(\tau)</code>; the passage from naturality to the preservation identity is the first step of the proof below and is not part of the formal statement.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -88,7 +89,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality</li><li>papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth</li><li>papers/quantum-observable-universe/blocks/thm-su2-emergence</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-su2-emergence-volume-determinant</dd>
 <dt>tags</dt><dd><ul><li>tannaka-krein</li><li>volume-constraint</li><li>determinant</li><li>sl2</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.StandardModel.su2_emergence_volume_determinant</dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.su2_emergence_volume_determinant_of_preserves</dd>
 <dt>text</dt><dd>su2-emergence-volume-determinant.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

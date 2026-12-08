@@ -22,16 +22,17 @@
   ],
   "label": "prop:confinement-level-exists",
   "kind": "proposition",
-  "title": "Existence of the confinement level, given that the filtration reaches $T_w$",
+  "title": "Existence of the confinement level, and its bound by the top level $m$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/def-confinement-level"
   ],
   "tags": [
     "existence",
     "confinement",
     "filtration"
   ],
-  "leanRef": "qou:QOU.BraidKnot.ConfinementLevel.nonempty",
+  "leanRef": "qou:QOU.BraidKnot.confinement_level_exists",
   "text": "confinement-level-exists.md",
   "leanSource": "confinement-level-exists.lean",
   "provenance": "authored"
@@ -68,8 +69,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-confinement-level-exists</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:confinement-level-exists">en/quantum-observable-universe/#prop:confinement-level-exists</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Existence of the confinement level, given that the filtration reaches <code class="language-math math-inline">T_w</code>.</strong> <em>Let <code class="language-math math-inline">K</code> be a closed braid with normal form <code class="language-math math-inline">T_w \in H_{n(K)}(q)</code> at <code class="language-math math-inline">q</code> in the generic locus. Then <code class="language-math math-inline">T_w</code> lies in the top level <code class="language-math math-inline">J^{m}(q)</code> of the <a href="../../../../../en/quantum-observable-universe/#def:confinement-level">confinement filtration</a>, and the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-confinement-level">confinement level</a> <code class="language-math math-inline">\ell(K, q) = \min\{\ell : T_w \in J^\ell(q)\}</code> exists, is at most <code class="language-math math-inline">m</code>, and is unique.</em></p>
-<p>The membership <code class="language-math math-inline">T_w \in J^{m}(q)</code> comes from the definition: the filtration sums the Wedderburn blocks of <code class="language-math math-inline">H_{n(K)}(q)</code> by energy, starting with the blocks of energy zero at level <code class="language-math math-inline">0</code>, so its top level is the whole algebra. The Lean declaration <code>ConfinementLevel.nonempty</code> takes this membership as a hypothesis.</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Existence of the confinement level, and its bound by the top level <code class="language-math math-inline">m</code>.</strong> <em>Let <code class="language-math math-inline">K</code> be a closed braid with normal form <code class="language-math math-inline">T_w \in H_{n(K)}(q)</code> at <code class="language-math math-inline">q</code> in the generic locus, so that the central primitive idempotents <code class="language-math math-inline">e_\lambda</code>, <code class="language-math math-inline">\lambda \vdash n(K)</code>, of <code class="language-math math-inline">H_{n(K)}(q)</code> sum to <code class="language-math math-inline">1</code>. Then <code class="language-math math-inline">T_w</code> lies in the top level <code class="language-math math-inline">J^{m}(q)</code> of the <a href="../../../../../en/quantum-observable-universe/#def:confinement-level">confinement filtration</a>, and the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-confinement-level">confinement level</a> <code class="language-math math-inline">\ell(K, q) = \min\{\ell : T_w \in J^\ell(q)\}</code> exists, is at most <code class="language-math math-inline">m</code>, and is unique.</em></p>
+<p>The membership <code class="language-math math-inline">T_w \in J^{m}(q)</code> comes from the definition: the filtration sums the Wedderburn blocks of <code class="language-math math-inline">H_{n(K)}(q)</code> by energy, and every block energy is at most the top value <code class="language-math math-inline">E_m(q)</code>, so the top level is the whole algebra.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -79,10 +80,10 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:confinement-level-exists</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>Existence of the confinement level, given that the filtration reaches $T_w$</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-hecke-normal-form</dd>
+<dt>title</dt><dd>Existence of the confinement level, and its bound by the top level $m$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-hecke-normal-form</li><li>papers/quantum-observable-universe/blocks/def-confinement-level</li></ul></dd>
 <dt>tags</dt><dd><ul><li>existence</li><li>confinement</li><li>filtration</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.BraidKnot.ConfinementLevel.nonempty</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.confinement_level_exists</dd>
 <dt>text</dt><dd>confinement-level-exists.md</dd>
 <dt>leanSource</dt><dd>confinement-level-exists.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

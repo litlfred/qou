@@ -35,7 +35,7 @@
     "involution",
     "categorical-trace"
   ],
-  "leanRef": "qou:QOU.Core.fai_projector_coadjoint_orbit",
+  "leanRef": "qou:QOU.Core.fai_projector_involution_and_orbit",
   "text": "fai-projector-coadjoint-orbit.md",
   "provenance": "authored"
 }
@@ -74,8 +74,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Lemma I.2.51</span> <strong>Rank-1 projectors give an involution and land in one adjoint orbit in <code class="language-math math-inline">\mathrm{Ad}(A)</code>.</strong> Let <code class="language-math math-inline">V \in \mathbf{C}</code> be the standard representation, and let <code class="language-math math-inline">\rho</code> be a projector, <code class="language-math math-inline">\rho^2 = \rho</code>.</p>
 <ol>
 <li><em>The involution.</em> In any ring of endomorphisms, <code class="language-math math-inline">(2\rho - 1)^2 = 1</code>; so the doubled traceless component <code class="language-math math-inline">2\sigma(\rho)</code>, where <code class="language-math math-inline">\sigma(\rho) = \rho - \tfrac{1}{2}\mathrm{id}_V</code>, is an involution of <code class="language-math math-inline">V</code>.</li>
-<li><em>A single orbit.</em> After the fibre functor, <code class="language-math math-inline">\tau(V) = \mathbb{C}^2</code>. If <code class="language-math math-inline">\rho</code> is a Hermitian idempotent <code class="language-math math-inline">2 \times 2</code> complex matrix of trace <code class="language-math math-inline">1</code>, a rank-1 projector, then <code class="language-math math-inline">\sigma(\rho)</code> is traceless, so lies in <code class="language-math math-inline">\mathrm{Ad}(A)</code>, and it is unitarily conjugate to the base point <code class="language-math math-inline">\sigma_0 = \tfrac12\,\mathrm{diag}(1, -1)</code>: there is <code class="language-math math-inline">u \in \mathrm{U}(2)</code> with <code class="language-math math-inline">\sigma(\rho) = u\,\sigma_0\,u^{*}</code>. Hence <code class="language-math math-inline">\sigma</code> maps the rank-1 projectors into the single adjoint orbit of <code class="language-math math-inline">\sigma_0</code> in <code class="language-math math-inline">\mathrm{Ad}(A)</code>.</li>
+<li><em>A single orbit.</em> After the fibre functor, <code class="language-math math-inline">\tau(V) = \mathbb{C}^2</code>. If <code class="language-math math-inline">\rho</code> is a Hermitian idempotent <code class="language-math math-inline">2 \times 2</code> complex matrix of trace <code class="language-math math-inline">1</code>, a rank-1 projector, then <code class="language-math math-inline">2\sigma(\rho) = 2\rho - 1</code> is traceless, so <code class="language-math math-inline">\sigma(\rho)</code> lies in <code class="language-math math-inline">\mathrm{Ad}(A)</code>, and there is <code class="language-math math-inline">u \in \mathrm{U}(2)</code> with</li>
 </ol>
+<pre><code class="language-math math-display">  2\rho - 1 = u\,\mathrm{diag}(1, -1)\,u^{*}, \qquad\text{equivalently}\qquad \sigma(\rho) = u\,\sigma_0\,u^{*}, \quad \sigma_0 = \tfrac12\,\mathrm{diag}(1, -1).</code></pre>
+<p>Hence <code class="language-math math-inline">\sigma</code> maps the rank-1 projectors into the single adjoint orbit of <code class="language-math math-inline">\sigma_0</code> in <code class="language-math math-inline">\mathrm{Ad}(A)</code>.</p>
 <p>That <code class="language-math math-inline">\sigma</code> identifies <code class="language-math math-inline">\mathbb{P}(V) \cong G/T</code> with the whole of this orbit, a closed coadjoint orbit, is the <a href="../../../../../en/quantum-observable-universe/#conj:fai-projector-coadjoint-orbit-conjecture">projector orbit conjecture</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
@@ -90,7 +92,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-involutive-structure</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-fai-projector-coadjoint-orbit</dd>
 <dt>tags</dt><dd><ul><li>rank-one-projector</li><li>coadjoint-orbit</li><li>involution</li><li>categorical-trace</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Core.fai_projector_coadjoint_orbit</dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.fai_projector_involution_and_orbit</dd>
 <dt>text</dt><dd>fai-projector-coadjoint-orbit.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

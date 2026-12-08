@@ -29,7 +29,7 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-binding-genfun-qdifference"
   ],
-  "leanRef": "qou:QOU.Mass.binding_qdifference_recurrence",
+  "leanRef": "qou:QOU.Mass.BindingGenfun.qdifference_iff_recurrence",
   "text": "binding-genfun-qdifference.md",
   "leanSource": "binding-genfun-qdifference.lean",
   "provenance": "authored"
@@ -71,26 +71,22 @@ body-order binding terms
 (<a href="../../../../../en/quantum-observable-universe/#conj:binding-manybody-eq-jet-filtration">Binding many-body series equals the jet-order filtration: <code class="language-math math-inline">B(K)=\sum_n m_e\,a_D^{(n)}</code></a>).
 Suppose <code class="language-math math-inline">G</code> satisfies a fibre-level <code class="language-math math-inline">q</code>-difference equation</p>
 <pre><code class="language-math math-display">G(qx;q) \;=\; R(q,x)\,G(x;q),
-\qquad R(q,x)\in\mathbb{Q}(q)[x,x^{-1}]\ \text{of bounded depth }d .</code></pre>
-<p>Then:</p>
-<ol>
-<li><strong>Linear <code class="language-math math-inline">q</code>-recurrence.</strong> Writing <code class="language-math math-inline">R = \sum_j r_j(q)\,x^j</code>, the body terms
-satisfy an order-<code class="language-math math-inline">d</code> linear recurrence whose coefficients depend on the
-position through <code class="language-math math-inline">q^n</code>; for polynomial <code class="language-math math-inline">R</code>,
-<code class="language-math math-inline">(q^n - r_0)\,B_n = \sum_{j=1}^{d} r_j\,B_{n-j}</code>. Every term is fixed by
-<code class="language-math math-inline">R</code> and the first <code class="language-math math-inline">d</code> terms, so whatever growth the <code class="language-math math-inline">B_n</code> show is an
-output of <code class="language-math math-inline">R</code>, not a fitted constant. The coefficients are <strong>not</strong>
-constant in <code class="language-math math-inline">n</code>: for <code class="language-math math-inline">R = 1 - x</code> the solution <code class="language-math math-inline">B_n = 1/(q;q)_n</code> gives
-<code class="language-math math-inline">1, -1, 1/3, -1/21, 1/315</code> at <code class="language-math math-inline">q = 2</code>, which satisfies no constant-coefficient
-recurrence of depth <code class="language-math math-inline">1</code> or <code class="language-math math-inline">2</code>.</li>
-<li><strong>Confluent limit.</strong> Suppose further that <code class="language-math math-inline">R</code> depends smoothly on <code class="language-math math-inline">q</code>
-near <code class="language-math math-inline">q = 1</code> with <code class="language-math math-inline">R(q,x) = 1 + (q-1)\,\rho(x) + O((q-1)^2)</code>. Then in the
-confluent limit <code class="language-math math-inline">q \to 1</code> the <code class="language-math math-inline">q</code>-difference equation passes to the linear
-(Dirac-type) differential equation <code class="language-math math-inline">x\,\partial_x G = \rho(x)\,G</code>: the
-fibre <code class="language-math math-inline">q</code>-shift becomes the derivation <code class="language-math math-inline">x\,\partial_x</code>. At a fixed
-<code class="language-math math-inline">q_0 \neq 1</code> the realised relation remains a <code class="language-math math-inline">q_0</code>-difference equation.</li>
-</ol>
-<p>The implications (1)--(2) are the standard passage from a <code class="language-math math-inline">q</code>-holonomic
+\qquad R(q,x)=\sum_{j=0}^{d} r_j(q)\,x^j\in\mathbb{Q}(q)[x]\ \text{of depth }d .</code></pre>
+<p>Then the body terms satisfy the <strong>linear <code class="language-math math-inline">q</code>-recurrence</strong></p>
+<pre><code class="language-math math-display">(q^n - r_0)\,B_n \;=\; \sum_{j=1}^{\min(n,d)} r_j\,B_{n-j}, \qquad n \ge 0,</code></pre>
+<p>whose coefficients depend on the position through <code class="language-math math-inline">q^n</code>; conversely, the
+recurrence for all <code class="language-math math-inline">n</code> implies the <code class="language-math math-inline">q</code>-difference equation. Every term <code class="language-math math-inline">B_n</code> with <code class="language-math math-inline">q^n \neq r_0</code> is fixed by
+<code class="language-math math-inline">R</code> and the earlier terms, so whatever growth the <code class="language-math math-inline">B_n</code> show is an output of <code class="language-math math-inline">R</code>,
+not a fitted constant.</p>
+<p>The coefficients are not constant in <code class="language-math math-inline">n</code>: for <code class="language-math math-inline">R = 1 - x</code> the solution
+<code class="language-math math-inline">B_n = 1/(q;q)_n</code> gives <code class="language-math math-inline">1, -1, 1/3, -1/21, 1/315</code> at <code class="language-math math-inline">q = 2</code>, which satisfies no
+constant-coefficient recurrence of depth <code class="language-math math-inline">1</code> or <code class="language-math math-inline">2</code>. If moreover <code class="language-math math-inline">R</code> depends
+smoothly on <code class="language-math math-inline">q</code> near <code class="language-math math-inline">q = 1</code> with <code class="language-math math-inline">R(q,x) = 1 + (q-1)\,\rho(x) + O((q-1)^2)</code>, then
+in the <strong>confluent limit</strong> <code class="language-math math-inline">q \to 1</code> the <code class="language-math math-inline">q</code>-difference equation passes to the
+linear (Dirac-type) differential equation <code class="language-math math-inline">x\,\partial_x G = \rho(x)\,G</code>: the fibre
+<code class="language-math math-inline">q</code>-shift becomes the derivation <code class="language-math math-inline">x\,\partial_x</code>. At a fixed <code class="language-math math-inline">q_0 \neq 1</code> the
+realised relation remains a <code class="language-math math-inline">q_0</code>-difference equation.</p>
+<p>The recurrence and its confluent limit are the standard passage from a <code class="language-math math-inline">q</code>-holonomic
 generating function to a <code class="language-math math-inline">q</code>-recursive coefficient sequence (coefficients
 polynomial in <code class="language-math math-inline">q^n</code>) and its
 confluent (differential) limit; they hold for <em>any</em> such <code class="language-math math-inline">R</code>. What is
@@ -136,7 +132,7 @@ Independently corroborated by the van der Put--Reversat classification of
 pure modules <span class="cite" data-keys="vanderput-reversat2007 vanderput2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/vanderput-reversat2007/">van der Put and Reversat 2007</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/vanderput2006/">van der Put 2006</a>]</span>: a pure module of
 non-integral slope <code class="language-math math-inline">d/r</code>, <code class="language-math math-inline">\gcd(d,r)=1</code>, and rank <code class="language-math math-inline">r</code> is <code class="language-math math-inline">E(r,d,b)</code> in
 Bugeaud's notation <span class="cite" data-keys="bugeaud2011">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bugeaud2011/">Bugeaud 2011</a>]</span>, and it is irreducible.</p>
-<p><strong>What survives.</strong> Implications (1)--(2) are unaffected and the depth-<code class="language-math math-inline">2</code>
+<p><strong>What survives.</strong> The recurrence and its confluent limit are unaffected and the depth-<code class="language-math math-inline">2</code>
 prediction stands — but <em>depth <code class="language-math math-inline">2</code> means rank <code class="language-math math-inline">2</code></em>: the kernel is a <code class="language-math math-inline">2\times2</code>
 matrix <code class="language-math math-inline">A(q,x)</code> acting on <code class="language-math math-inline">(G, \sigma G)</code>, whose <code class="language-math math-inline">\tau</code>-image is a first-order
 two-component system, which is what "Dirac-type" already asks for. Restated
@@ -177,7 +173,7 @@ not constructed in this paper.</p>
 <dt>title</dt><dd>The binding generating function's q-difference equation gives a depth-d recurrence</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-binding-genfun-qdifference</dd>
-<dt>leanRef</dt><dd>qou:QOU.Mass.binding_qdifference_recurrence</dd>
+<dt>leanRef</dt><dd>qou:QOU.Mass.BindingGenfun.qdifference_iff_recurrence</dd>
 <dt>text</dt><dd>binding-genfun-qdifference.md</dd>
 <dt>leanSource</dt><dd>binding-genfun-qdifference.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

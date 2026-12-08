@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2246,
+      "count": 2245,
       "unit": "open beans"
     }
   },
@@ -21917,19 +21917,19 @@
       "page": "qou-5p2n--package-p2-radical-free-hoefsmit-specht-h3q-borromean-v3/"
     },
     {
-      "id": "qou-5p3j--package-p3-jucys-murphy-k4-a16-exact-zero-crossing-4-row",
-      "title": "Package P3 \\u2014 Jucys-Murphy [k^4] A=16 exact zero-crossing, general 4-row nuclide trace & q-Wigner SU(4) supermultiplet cusp + Coester floor (0 post-hoc 2H midpoint, 0 tuned k_sat)",
-      "status": "todo",
+      "id": "qou-5p3j",
+      "title": "Package P3 — Jucys-Murphy [k^4] A=16 exact zero-crossing, general 4-row nuclide trace & q-Wigner SU(4) supermultiplet cusp + Coester floor (0 post-hoc 2H midpoint, 0 tuned k_sat)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T20:30:00Z",
-      "updatedAt": "2026-12-08T20:30:00Z",
-      "preview": "Owner-approved Package P3 under `qou-spz0`: formalize Jucys-Murphy `[k^4]` `A=16` exact zero-crossing, general 4-row nuclide trace, and `q`-Wigner `SU(4)` supermultiplet cusp + Coester floor (`0` post-hoc `2H` midpoint, `0` tuned `k_sat`).",
+      "updatedAt": "2026-12-08T21:48:48Z",
+      "preview": "Owner-approved Package P3 under `qou-spz0`: formalize Jucys-Murphy `[k^4]` `A=16` exact zero-crossing, general 4-row nuclide trace, and `q`-Wigner `SU(4)` supermultiplet cusp + Coester floor (`0` post-hoc `2H` midpoint, `0` tuned `k_sat`).\n\n- 2026-12-08T21:48Z (merge-steward): Completed (QOU/Nuclear/JucysMurphyFourRowWigner.lean [CommRing R] 4-row [k^4] A=16 exact zero-crossing, general 4-row nucl",
       "file": "beans/defs/qou-5p3j--package-p3-jucys-murphy-k4-a16-exact-zero-crossing-4-row.md",
-      "page": "qou-5p3j--package-p3-jucys-murphy-k4-a16-exact-zero-crossing-4-row/"
+      "page": "qou-5p3j/"
     },
     {
       "id": "qou-5p4m--package-p4-artin-b3-n5-to-4-1-borromean-conjugation-freche",
@@ -21947,19 +21947,19 @@
       "page": "qou-5p4m--package-p4-artin-b3-n5-to-4-1-borromean-conjugation-freche/"
     },
     {
-      "id": "qou-5p5s--package-p5-woronowicz-3d-zero-drift-q-kostant-q-levi-civit",
-      "title": "Package P5 \\u2014 Woronowicz 3D zero-drift q-Kostant/q-Levi-Civita Dirac spectrum (radical-free squared form) & End_C(A) spinor projector (unifying PodlesSpinorDirac & draft PR #13051)",
-      "status": "todo",
+      "id": "qou-5p5s",
+      "title": "Package P5 — Woronowicz 3D zero-drift q-Kostant/q-Levi-Civita Dirac spectrum (radical-free squared form) & End_C(A) spinor projector (unifying PodlesSpinorDirac & draft PR #13051)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T20:30:00Z",
-      "updatedAt": "2026-12-08T21:05:39Z",
+      "updatedAt": "2026-12-08T22:03:30Z",
       "preview": "Owner-approved Package P5 under `qou-spz0`: formalize Woronowicz 3D zero-drift `q`-Kostant / `q`-Levi-Civita Dirac spectrum in radical-free squared form and `End_C(A)` spinor projector, unifying `PodlesSpinorDirac` and draft PR `#13051`.\n\nOwner-approved scope & prior-art additions (2026-12-08):\n- Fudan/Sino-French Theorem B (`[CommRing R]` $\\mathbb{Z}_2$-graded Quillen–Bismut superconnection squar",
       "file": "beans/defs/qou-5p5s--package-p5-woronowicz-3d-zero-drift-q-kostant-q-levi-civit.md",
-      "page": "qou-5p5s--package-p5-woronowicz-3d-zero-drift-q-kostant-q-levi-civit/"
+      "page": "qou-5p5s/"
     },
     {
       "id": "qou-5p7n",
@@ -22478,12 +22478,12 @@
       "title": "Stability",
       "status": "in-progress",
       "type": "milestone",
-      "priority": "normal",
+      "priority": "high",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:09:56Z",
-      "updatedAt": "2026-11-29T09:59:05Z",
+      "updatedAt": "2026-12-08T21:51:01Z",
       "preview": "qou-side platform work, witness integrity, bean hygiene, and the migration onto current folio-assistant.\n\n\n\n## 2026-11-29T10:05Z — takeover (cloud session, thread \"Drain the stability epic\")\nThe qou-s028 relay manager stalled (last snapshot 02:26Z). This session picks up the Stability milestone: triage of the 240 open non-epic beans (close those whose work landed on main, with evidence; fix mechan",
       "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
       "page": "qou-5vkl/"
@@ -39610,19 +39610,19 @@
       "page": "qou-ca2a--compute-accelerator-2-crm-askey-wilson-aw3-q-heun-on-3-ter/"
     },
     {
-      "id": "qou-ca3j--compute-accelerator-3-okounkov-vershik-o1-jucys-murphy-4-r",
-      "title": "Compute Accelerator 3 \\u2014 Okounkov\\u2013Vershik O(1) Jucys\\u2013Murphy 4-row closed-form 2,542-nuclide 85-dps evaluator benchmarked against mass_table_comprehensive.py (A=17-56 mid-shell residual & N=Z Wigner cusp; bundled with qou-5p3j)",
-      "status": "todo",
+      "id": "qou-ca3j",
+      "title": "Compute Accelerator 3 — Okounkov–Vershik O(1) Jucys–Murphy 4-row closed-form 2,542-nuclide 85-dps evaluator benchmarked against mass_table_comprehensive.py (A=17-56 mid-shell residual & N=Z Wigner cusp; bundled with qou-5p3j)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T21:32:59Z",
-      "updatedAt": "2026-12-08T21:32:59Z",
-      "preview": "Owner-approved Compute Accelerator 3 under `qou-spz0` (bundled with `qou-5p3j`): implement Okounkov–Vershik `O(1)` Jucys–Murphy 4-row closed-form 2,542-nuclide 85-dps evaluator benchmarked against `computations/mass_table_comprehensive.py` (`A=17-56` mid-shell residual & `N=Z` Wigner cusp).",
+      "updatedAt": "2026-12-08T21:48:48Z",
+      "preview": "Owner-approved Compute Accelerator 3 under `qou-spz0` (bundled with `qou-5p3j`): implement Okounkov–Vershik `O(1)` Jucys–Murphy 4-row closed-form 2,542-nuclide 85-dps evaluator benchmarked against `computations/mass_table_comprehensive.py` (`A=17-56` mid-shell residual & `N=Z` Wigner cusp).\n\n- 2026-12-08T21:48Z (merge-steward): Completed (16.18 ms 85-dps O(1) 2,542-nuclide Okounkov-Vershik Jucys-M",
       "file": "beans/defs/qou-ca3j--compute-accelerator-3-okounkov-vershik-o1-jucys-murphy-4-r.md",
-      "page": "qou-ca3j--compute-accelerator-3-okounkov-vershik-o1-jucys-murphy-4-r/"
+      "page": "qou-ca3j/"
     },
     {
       "id": "qou-ca7s",
@@ -45669,7 +45669,7 @@
     {
       "id": "qou-egb1",
       "title": "Batch 1: EGA/SGA End-of-Chapter Complements rollout (Chapters 1–7, sequenced after ws2+ws3)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-eg00",
@@ -45678,8 +45678,8 @@
         "qou-egb0"
       ],
       "createdAt": "2026-12-08T20:30:00Z",
-      "updatedAt": "2026-12-08T20:30:00Z",
-      "preview": "Batch 1 under `qou-eg00` (sequenced after `ws2`+`ws3` result-completeness drains and `qou-egb0`): relocate pure-math sink remarks in Chapters 1–7 into `sec:<chapter>-complements` (`0` physics chapters touched).",
+      "updatedAt": "2026-12-08T22:20:01Z",
+      "preview": "Batch 1 under `qou-eg00` (sequenced after `ws2`+`ws3` result-completeness drains and `qou-egb0`): relocate pure-math sink remarks in Chapters 1–7 into `sec:<chapter>-complements` (`0` physics chapters touched).\n\n- 2026-12-08T22:20Z (merge-steward): Completed Batch 1 (272 pure-math sink ex:* [70 -> 29] and rem:* [678 -> 447] blocks relocated across quantum-universes, models-of-qous, lifting-and-des",
       "file": "beans/defs/qou-egb1--batch-1-ega-sga-complements-rollout-chapters-1-7.md",
       "page": "qou-egb1/"
     },
@@ -45695,8 +45695,8 @@
         "qou-egb0"
       ],
       "createdAt": "2026-12-08T20:30:00Z",
-      "updatedAt": "2026-12-08T20:30:01Z",
-      "preview": "Batch 2 under `qou-eg00` (sequenced after `ws2`+`ws3` result-completeness drains and `qou-egb0`): relocate pure-math sink remarks in Chapter 8 (`§§8.1–8.6`) and Chapters 10–11 into `sec:<chapter>-complements` (`0` physics chapters touched).",
+      "updatedAt": "2026-12-08T22:20:01Z",
+      "preview": "Batch 2 under `qou-eg00` (sequenced after `ws2`+`ws3` result-completeness drains and `qou-egb0`): relocate pure-math sink remarks in Chapter 8 (`§§8.1–8.6`) and Chapters 10–11 into `sec:<chapter>-complements` (`0` physics chapters touched).\n\n- 2026-12-08T22:20Z (merge-steward handoff from #13267): Note Batch 1 (#13267) already completed Ch 8 [§§8.1-8.6] and Ch 10 (alongside Chs 1, 3, 4, 5); remain",
       "file": "beans/defs/qou-egb2--batch-2-ega-sga-complements-rollout-ch8-8-1-8-6-chs-10-11.md",
       "page": "qou-egb2/"
     },
@@ -75325,6 +75325,53 @@
       "preview": "",
       "file": "beans/defs/qou-psv1--g1-prove-classical-unbounded-implies-surreal-infin.md",
       "page": "qou-psv1/"
+    },
+    {
+      "id": "qou-pt00--pre-transcription-and-functor-boundary-lean-paper-strangul",
+      "title": "Pre-Transcription & Functor-Boundary Lean/Paper Strangulation (T0..T4 Brugui\\u00e8res\\u2013Bressler + T5 Archimedean Boundary Organization)",
+      "status": "todo",
+      "type": "epic",
+      "priority": "high",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T21:51:01Z",
+      "updatedAt": "2026-12-08T21:51:01Z",
+      "preview": "Epic under Stability milestone `qou-5vkl` governing the 6-stage Functor-Boundary Organization (`T0..T5`) across both the Lean library (`folio/quantum-observable-universe/lean/QOU/`) and upfront paper exposition (Ch. 0, Ch. 2, App. G):\n- `T0` Ring-Free Braided Aether `(C, A)` (`0` `[CommRing R]`, `0` `+`, `0` `ModuleCat`, `0` `Matrix`, `0` `ℝ`);\n- `T1` Observable Quotient / Bruguières Modularizatio",
+      "file": "beans/defs/qou-pt00--pre-transcription-and-functor-boundary-lean-paper-strangul.md",
+      "page": "qou-pt00--pre-transcription-and-functor-boundary-lean-paper-strangul/"
+    },
+    {
+      "id": "qou-pt01--tranche-0-1-upfront-t0-t5-functor-boundary-paper-architect",
+      "title": "Tranche 0+1 \\u2014 Move upfront T0..T5 functor-boundary architecture into paper (Ch. 0 / Ch. 2 / App. G citing Brugui\\u00e8res & Bressler\\u2013Gorokhovsky\\u2013Nest\\u2013Tsygan), wire pre-transcription 12th strict ratchet in lean-qa.py/strangler-ratchet-diff.py, split FunctorialQOUModelsAndNaturality.lean across T0..T4, lift pre-fibre Dirac modules, & generate 3,529-module triage",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T21:51:01Z",
+      "updatedAt": "2026-12-08T21:51:01Z",
+      "preview": "Tranche 0+1 under `qou-5vkl` / `qou-pt00`:\n1. Move upfront `T0..T5` functor-boundary architecture into paper exposition (Ch. 0, Ch. 2, App. G) citing Bruguières modularization and Bressler–Gorokhovsky–Nest–Tsygan gerbe/algebroid structure;\n2. Wire `pre-transcription` as the 12th strict ratchet in `scripts/lean-qa.py` and `scripts/strangler-ratchet-diff.py`;\n3. Split `QOU/Core/FunctorialQOUModelsAn",
+      "file": "beans/defs/qou-pt01--tranche-0-1-upfront-t0-t5-functor-boundary-paper-architect.md",
+      "page": "qou-pt01--tranche-0-1-upfront-t0-t5-functor-boundary-paper-architect/"
+    },
+    {
+      "id": "qou-pt02",
+      "title": "Tranche 2 — Reorganize QOU/ Lean namespaces and domain modules (Core, BraidsAndKnots, HeckeTemperleyLieb, QuantumGroup, MassTheory, Nuclear) cleanly along T0..T4 and T5 Transcendental functor boundaries",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [
+        "qou-pt01"
+      ],
+      "createdAt": "2026-12-08T21:51:01Z",
+      "updatedAt": "2026-12-08T21:51:01Z",
+      "preview": "Tranche 2 under `qou-5vkl` / `qou-pt00` (sequenced after `qou-pt01`'s 12th strict `pre-transcription` ratchet & `3,529`-module triage): reorganize `folio/quantum-observable-universe/lean/QOU/` namespaces and domain modules (`Core`, `BraidsAndKnots`, `HeckeTemperleyLieb`, `QuantumGroup`, `MassTheory`, `Nuclear`) cleanly along the `T0..T4` pre-transcription/fibre/matrix boundaries and `T5 Transcende",
+      "file": "beans/defs/qou-pt02--tranche-2-reorganize-qou-lean-namespaces-and-domain-module.md",
+      "page": "qou-pt02/"
     },
     {
       "id": "qou-pt9b",
@@ -108666,6 +108713,13 @@
       ]
     },
     {
+      "blocker": "qou-pt01",
+      "blocked": "qou-pt02",
+      "declaredOn": [
+        "blocked_by"
+      ]
+    },
+    {
       "blocker": "qou-pzsi",
       "blocked": "qou-mjo7",
       "declaredOn": [
@@ -109436,12 +109490,6 @@
     {
       "kind": "blocker-closed",
       "bean": "qou-egb0",
-      "blocks": "qou-egb1",
-      "detail": "is completed but still blocks `qou-egb1`, which is todo"
-    },
-    {
-      "kind": "blocker-closed",
-      "bean": "qou-egb0",
       "blocks": "qou-egb2",
       "detail": "is completed but still blocks `qou-egb2`, which is todo"
     },
@@ -109588,6 +109636,12 @@
       "bean": "qou-za1a",
       "blocks": "qou-s028",
       "detail": "is completed but still blocks `qou-s028`, which is in-progress"
+    },
+    {
+      "kind": "blocking-unknown",
+      "bean": "qou-pt01",
+      "blocks": "qou-pt02",
+      "detail": "is named as blocking `qou-pt02` (in `qou-pt02`'s blocked_by:) but is not a bean in this store"
     }
   ],
   "planFindings": [],
@@ -109806,15 +109860,15 @@
         "title": "Stability",
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
-        "epics": 38,
-        "total": 610,
+        "epics": 39,
+        "total": 613,
         "closed": 400,
-        "open": 210,
+        "open": 213,
         "inProgress": 40,
-        "todo": 168,
+        "todo": 171,
         "draft": 2,
         "unclassified": 0,
-        "share": 0.6557377049180327,
+        "share": 0.6525285481239804,
         "page": "qou-5vkl/"
       },
       {
@@ -109834,9 +109888,9 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 432,
-    "openTotal": 2246,
-    "coveredOpen": 1800,
+    "orphanOpen": 428,
+    "openTotal": 2245,
+    "coveredOpen": 1803,
     "duplicateIds": 0
   }
 }

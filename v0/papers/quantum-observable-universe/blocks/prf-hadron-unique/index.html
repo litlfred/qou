@@ -26,6 +26,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hadron-unique"
   ],
+  "leanRef": "qou:QOU.HadronUnique.hadron_unique_hecke",
   "text": "hadron-unique-proof.md",
   "provenance": "authored"
 }
@@ -61,16 +62,32 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-hadron-unique</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:hadron-unique">en/quantum-observable-universe/#prf:hadron-unique</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of uniqueness of hadrons up to Hecke class.</strong> <strong>Proof.</strong> The proposition is a statement about representatives. A braid word
-can be rewritten in many ways, but its image in the Hecke algebra has exactly
-one reduced form, so comparing normal forms is the same as comparing elements
-of <code class="language-math math-inline">H_n(R, q)</code>. Anything computed from the element, the Markov trace included,
-then agrees. The converse direction, from equal elements back to isotopic
-braids, is not claimed, because the map from braids to the Hecke algebra is not
-injective.</p>
-<p>Let <code class="language-math math-inline">\beta, \beta'</code> be braid words for the two hadrons, with images <code class="language-math math-inline">T_\beta, T_{\beta'} \in H_n(R, q)</code>. Gröbner–Shirshov reduction for the Hecke presentation terminates and is confluent, so every element of <code class="language-math math-inline">H_n(R, q)</code> has exactly one reduced representative, its <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hecke-normal-form">Hecke normal form</a>, and two elements with the same normal form are equal. Hence equal normal forms give <code class="language-math math-inline">T_\beta = T_{\beta'}</code>, so the two hadrons, which share crossing partition and localisation point <code class="language-math math-inline">p</code> by hypothesis, define the same Hecke class. Conversely, braid isotopy preserves the image in <code class="language-math math-inline">H_n(R, q)</code>, since the braid relations hold there, so isotopic braids have the same normal form. Consequently any invariant that factors through <code class="language-math math-inline">H_n(R, q)</code>, such as the Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code>, takes equal values on the two hadrons. <code class="language-math math-inline">\square</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of uniqueness of hadrons up to Hecke class.</strong> <strong>Proof.</strong> A Hecke normal form is a representative: it is a word in the
+generators that evaluates back to the element it was computed from. So two
+elements with the same normal form are the same element, and anything computed
+from the element, the Markov trace included, agrees. The braid word is only
+needed up to the braid relations, because those already hold in the Hecke
+algebra.</p>
+<p><em>The Hecke class of a hadron.</em> The generators <code class="language-math math-inline">\sigma_i</code> of <code class="language-math math-inline">H_n(R, q)</code> are units,
+with <code class="language-math math-inline">\sigma_i^{-1} = \sigma_i - (q - q^{-1})</code>, and satisfy the braid and
+far-commutation relations, so <code class="language-math math-inline">\sigma_i \mapsto \sigma_i</code> defines a homomorphism
+from the braid group to the units of <code class="language-math math-inline">H_n(R, q)</code> (formal check: <code>heckeRep</code>). The
+Hecke class <code class="language-math math-inline">T_\beta</code> of a hadron is the image of its linking braid <code class="language-math math-inline">\beta</code>.
+Isotopic linking braids are equal in the braid group and so have the same Hecke
+class (formal check: <code>heckeClass_eq_of_braid_eq</code>).</p>
+<p><em>Equal normal forms give equal classes.</em> Write <code class="language-math math-inline">\mathrm{nf}(x)</code> for the
+<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hecke-normal-form">Hecke normal form</a> of <code class="language-math math-inline">x \in H_n(R, q)</code>; it is a
+word that evaluates to <code class="language-math math-inline">x</code>. If <code class="language-math math-inline">\mathrm{nf}(T_\beta) = \mathrm{nf}(T_{\beta'})</code>, evaluating both
+sides gives <code class="language-math math-inline">T_\beta = T_{\beta'}</code>.</p>
+<p><em>The invariants.</em> A linear functional on <code class="language-math math-inline">H_n(R, q)</code>, in particular a Markov
+trace on the Hecke tower, applied to equal elements gives equal values (formal
+check: <code>hadron_unique_hecke</code>, which bundles the isotopy step and this one). Only
+the Hecke class enters: the constituents and localisation points of the two
+hadrons play no part in the argument and are not compared.</p>
+<p>The converse, from equal Hecke classes back to isotopic braids, is not claimed:
+it would need the map from braids to <code class="language-math math-inline">H_n(R, q)</code> to be injective. <code class="language-math math-inline">\square</code></p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-definition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/hadron-unique-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/hadron-unique-proof.md</a>.</p>
@@ -80,6 +97,7 @@ injective.</p>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of uniqueness of hadrons up to Hecke class</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-hadron-unique</dd>
+<dt>leanRef</dt><dd>qou:QOU.HadronUnique.hadron_unique_hecke</dd>
 <dt>text</dt><dd>hadron-unique-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

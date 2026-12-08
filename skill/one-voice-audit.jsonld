@@ -9,7 +9,7 @@
       "name": "one-voice-audit",
       "title": "One-Voice Audit",
       "instructionsPath": "skills/local/one-voice-audit.md",
-      "instructionLines": 379,
+      "instructionLines": 391,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,

@@ -25,7 +25,7 @@
     "matter-antimatter",
     "tits-deformation"
   ],
-  "leanRef": "qou:QOU.ParticleInteractions.CBar.trace_conj_eq_trace_bar",
+  "leanRef": "qou:QOU.ParticleInteractions.CBar.c_equals_bar_H3",
   "text": "c-equals-bar-iff-all-1dim.md",
   "leanSource": "c-equals-bar-iff-all-1dim.lean",
   "provenance": "authored"

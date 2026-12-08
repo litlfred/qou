@@ -34,7 +34,7 @@
     "lie-bracket",
     "leibniz-algebra"
   ],
-  "leanRef": "qou:QOU.QJacobiator.q_jacobiator",
+  "leanRef": "qou:QOU.QJacobiator.q_jacobiator_statement",
   "text": "q-jacobiator.md",
   "leanSource": "q-jacobiator.lean",
   "provenance": "authored"
@@ -73,7 +73,8 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proposition</span> <strong>Jacobiator of the q-Lie bracket.</strong> The archimedean specialisation violates the Jacobi identity for horizontal vector fields when <code class="language-math math-inline">q \neq 1</code>. The Jacobiator reads</p>
 <pre><code class="language-math math-display">  \mathrm{Jac}_q(U,V,W) = -q^{-1}(1-q^{-1})\!\sum_{\mathrm{cyc}} d\varTheta(V,W)\mathcal{L}_\xi U.</code></pre>
-<p>Since the Levi form <code class="language-math math-inline">d\varTheta|_{H \times H}</code> is non-degenerate, the Jacobiator is non-zero for suitable horizontal <code class="language-math math-inline">U, V, W</code>. The bracket <code class="language-math math-inline">[\cdot,\cdot]_q</code> is antisymmetric, and for an antisymmetric bracket the Leibniz identity is equivalent to the Jacobi identity, so <code class="language-math math-inline">(\mathfrak{X}(M), [\cdot,\cdot]_q)</code> is neither a Lie algebra nor a Leibniz algebra: it is an antisymmetric algebra whose failure of the Jacobi identity is measured by <code class="language-math math-inline">\mathrm{Jac}_q</code>.</p>
+<p>The Jacobiator is non-zero: in Darboux coordinates <code class="language-math math-inline">x, y, z</code>, where <code class="language-math math-inline">\varTheta = dz - y\,dx</code> and <code class="language-math math-inline">\xi = \partial_z</code>, the horizontal fields <code class="language-math math-inline">V = \partial_x + y\,\partial_z</code>, <code class="language-math math-inline">W = \partial_y</code> and <code class="language-math math-inline">U = zV</code> give <code class="language-math math-inline">\mathrm{Jac}_q(U, V, W) = -q^{-1}(1-q^{-1})\,V \neq 0</code>. The bracket <code class="language-math math-inline">[\cdot,\cdot]_q</code> is antisymmetric, and for an antisymmetric bracket the Leibniz identity is equivalent to the Jacobi identity, so the polynomial vector fields of the Darboux model (the derivations of <code class="language-math math-inline">K[x, y, z]</code>, for <code class="language-math math-inline">K</code> an integral domain), with the bracket <code class="language-math math-inline">[\cdot,\cdot]_q</code>, form neither a Lie algebra nor a Leibniz algebra: they form an antisymmetric algebra whose failure of the Jacobi identity is measured by <code class="language-math math-inline">\mathrm{Jac}_q</code>.</p>
+<p><em>Remark (not part of the proved statement).</em> By Darboux's theorem <span class="cite" data-keys="geiges2008">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/geiges2008/">Geiges 2008</a>]</span>, every contact form takes the form <code class="language-math math-inline">dz - y\,dx</code> in suitable coordinates near any point, so the non-degeneracy of the Levi form <code class="language-math math-inline">d\varTheta|_{H \times H}</code> makes the Jacobiator non-zero near every point of a contact manifold <code class="language-math math-inline">M</code>, not only in the model chart. Since the bracket is built from the Lie bracket, <code class="language-math math-inline">\varTheta</code> and <code class="language-math math-inline">\mathcal{L}_\xi</code>, all of which are local operators, the Darboux fields above can be cut off by a bump function and extended to all of <code class="language-math math-inline">M</code>; the Jacobiator of the extended fields agrees with the model one near the chosen point, so <code class="language-math math-inline">(\mathfrak{X}(M), [\cdot,\cdot]_q)</code> is likewise neither a Lie algebra nor a Leibniz algebra. This extension is cited, not proved here.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -87,7 +88,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-categorical-q-lie-bracket</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-q-jacobiator</dd>
 <dt>tags</dt><dd><ul><li>q-deformation</li><li>lie-bracket</li><li>leibniz-algebra</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.QJacobiator.q_jacobiator</dd>
+<dt>leanRef</dt><dd>qou:QOU.QJacobiator.q_jacobiator_statement</dd>
 <dt>text</dt><dd>q-jacobiator.md</dd>
 <dt>leanSource</dt><dd>q-jacobiator.lean</dd>
 <dt>provenance</dt><dd>authored</dd>
