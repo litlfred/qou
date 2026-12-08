@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e86943df35bd",
+          "ts": "f5e46931e671",
+          "lean": "3ef11a8d1c03",
+          "lean_statement": "b1dade0f2372"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:27.866Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref QOU.Braiding.ColourFlavourMirror.singlet_exterior_iff (lean/QOU/BraidsAndKnots/ColourFlavourMirror.lean:97) proves item 1 only: '(X12 q B1 (pure (eps q) f) = -pure (eps q) f ∧ X23 ...) ↔ (B1 f = q • f ∧ B2 f = q • f)'. Item 2 (X1 eigenvalue q^-2 for B1 f = -q^-1 f, and q^-2 ≠ -1 when q^2+1 ≠ 0) is proved in separate declarations singlet_antisym_eigen (:106) and inv_sq_ne_neg_one (:114), not the referenced one. Named Lean statement is a strict part of the proposition; content agrees, sorry-free.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:52:27.866Z"
+}
