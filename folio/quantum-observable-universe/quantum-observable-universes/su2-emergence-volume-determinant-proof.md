@@ -48,7 +48,7 @@ $$
   \tau(\epsilon).
 $$
 
-Since $\tau(\epsilon)$ is non-degenerate (hence non-zero), this forces
+Concretely, writing $\tau(\epsilon)(v \wedge w) = c\,(v_0 w_1 - v_1 w_0)$, the left-hand side evaluated on $e_0 \wedge e_1$ is $\det(g_V)\,c$, because the two columns of $g_V$ are $g_V e_0$ and $g_V e_1$, and the right-hand side is $c$. So $c\,(\det(g_V) - 1) = 0$, and since $c$ is not a zero divisor (over a field: $\tau(\epsilon) \neq 0$), this forces
 
 ```tex
 \begin{equation}\label{eq:det-one}
@@ -57,4 +57,7 @@ Since $\tau(\epsilon)$ is non-degenerate (hence non-zero), this forces
 ```
 
 restricting the natural automorphisms from $\mathrm{GL}(2)$ to the
-special subgroup $\mathrm{SL}(2)$. $\square$
+special subgroup $\mathrm{SL}(2)$. Only the last computation, from the
+preservation identity to $\det(g_V) = 1$, is the content of the lemma; the
+naturality square that produces the identity is the remark after the
+statement. $\square$

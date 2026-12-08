@@ -15,6 +15,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
+import QOU.BraidsAndKnots.FibreRankGrowth
 
 /-!
 # Functorial Semantics of Quantum Universes, `HopfHaarData`, Clean `QOUModel R`, and Emergent Unitarity
@@ -1502,5 +1503,60 @@ theorem rank_two_and_emergent_unitarity
   ⟨(classical_limit_forces_rank_two n).2, rank_two_emergent_unitarity hq_pos hq_ne hB⟩
 
 end AlgebraicRankTwoAndRationalUnitarity
+
+section TranscriptionFibreRankTwoStatement
+
+open QOU.BraidsAndKnots.FibreRankGrowth in
+open QOU.BraidsAndKnots.WeakDoublet in
+/-- **Bundled statement of `prop:transcription-fibre-rank-two`.**
+(1) the arithmetic of item 1, `C(n,2) = 1 ↔ n = 2`, and its conditional form: under
+rank-naturality with antisymmetric channel of rank one, `n = 2`;
+(2) for a Bichon rank-two duality matrix over an ordered field: the discriminant identities and
+the rational change of basis to `E_std` with a positive-definite induced metric;
+(3) for ranks obeying the Clebsch–Gordan rule of an additive monoidal rank datum, non-negative and
+polynomially bounded: `rank τ(V₁) = 2` and `rank τ(V_k) = k + 1`. -/
+theorem transcription_fibre_rank_two_statement
+    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq_pos : 0 < q) (hq_ne : q ≠ 1)
+    {E : Matrix (Fin 2) (Fin 2) K} (hB : IsBichonRank2Matrix q E) :
+    -- item 1
+    ((∀ n : ℕ, n.choose 2 = 1 ↔ n = 2) ∧ (∀ n s : ℕ, RankNaturality n s 1 → n = 2)) ∧
+    -- item 2
+    ((let a := E 0 0; let b := E 0 1; let c := E 1 0; let d := E 1 1
+      let Δ := (q - 1) / (q + 1) * (b - c)
+      (b - c) ^ 2 = (q + 1) ^ 2 / q * E.det ∧
+        E.det = q * ((b - c) / (q + 1)) ^ 2 ∧
+        0 < E.det ∧
+        b ≠ c ∧
+        (E + E.transpose).det = 4 * E.det - (b - c) ^ 2 ∧
+        (E + E.transpose).det = -((q - 1) ^ 2 / q * E.det) ∧
+        (E + E.transpose).det = -(Δ ^ 2) ∧
+        (E + E.transpose).det < 0 ∧
+        (b + c) ^ 2 - 4 * a * d = Δ ^ 2) ∧
+      (∃ G G_inv H : Matrix (Fin 2) (Fin 2) K,
+        G * G_inv = 1 ∧
+        G_inv * G = 1 ∧
+        G.transpose * E * G = E_std q ∧
+        H = G_inv.transpose * G_inv ∧
+        H.transpose = H ∧
+        (∀ v : Fin 2 → K, v ≠ 0 → 0 < dotProduct v (H.mulVec v)) ∧
+        E_std q * E_std q = (-q⁻¹) • (1 : Matrix (Fin 2) (Fin 2) K) ∧
+        q * ((E_std q).transpose * E_std q).trace = q + q⁻¹)) ∧
+    -- item 3
+    (∀ {Obj : Type} (D : RankDatum Obj) (V : ℕ → Obj), ClebschGordan D V →
+      (∀ k, 0 ≤ D.rank (V k)) → PolyBounded (fun k => D.rank (V k)) →
+        D.rank (V 1) = 2 ∧ ∀ k : ℕ, D.rank (V k) = (k : ℤ) + 1) := by
+  refine ⟨⟨fun n => (classical_limit_forces_rank_two n).2,
+      fun n s h => RankNaturality.dim_eq_two h⟩,
+    ⟨bichon_rank_two_discriminant_identities hq_pos hq_ne hB,
+      rank_two_emergent_unitarity hq_pos hq_ne hB⟩, ?_⟩
+  intro Obj D V hCG hd hpoly
+  have h2 : D.rank (V 1) = 2 := rank_two_of_clebschGordan D V hCG hd hpoly
+  refine ⟨h2, fun k => ?_⟩
+  have hF := fibreRanks_of_clebschGordan D V hCG
+  rw [h2] at hF
+  exact eq_succ_of_two hF k
+
+end TranscriptionFibreRankTwoStatement
 
 end QOU.Core.FunctorialModels

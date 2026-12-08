@@ -5,7 +5,7 @@ export default proposition({
   title: "Classical specialization forces fibre rank two and rational emergent unitarity",
   proofs: ["prf:transcription-fibre-rank-two"],
   lean: {
-    ref: "qou:QOU.Core.FunctorialModels.rank_two_and_emergent_unitarity",
+    ref: "qou:QOU.Core.FunctorialModels.transcription_fibre_rank_two_statement",
     validation: "leanok",
   },
   uses: [
@@ -17,6 +17,7 @@ export default proposition({
   cites: ["bichon2003"],
   tags: ["fibre-functor", "unitarity", "volume-constraint"],
   authorNotes: [
+    { kind: "note", date: "2026-12-08", body: "The Lean reference transcription_fibre_rank_two_statement bundles item 1 (C(n,2) = 1 ⇔ n = 2, and n = 2 under RankNaturality n s 1), item 2 (bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity) and item 3 (rank_two_of_clebschGordan with eq_succ_of_two, from the Clebsch–Gordan rule and polynomial growth). Item 3 of the statement now names the Clebsch–Gordan rule as its hypothesis, as the Lean does." },
     {
       kind: "status",
       date: "2026-12-08",

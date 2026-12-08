@@ -731,4 +731,123 @@ theorem ObservableAccuracyTower.distinguishable_of_intervalsSeparatedAt
 
 end StagedCutAccuracyBridge
 
+/-! ## §5 Base-change surjection of quotient models, and the bundled statement -/
+
+section BaseChangeAndBundle
+
+universe u v w
+
+/-- Indistinguishability descends along a base change `f : R' →+* R` with `f.comp ρ' = ρ`:
+processes that no probe separates in `R'` are not separated in `R` either. -/
+theorem indistinguishable_of_baseChange {A U R' R : Type*} [CommRing U] [CommRing R']
+    [CommRing R] (P : AetherProcess A U) (ρ' : U →+* R') (ρ : U →+* R) (f : R' →+* R)
+    (hf : f.comp ρ' = ρ) {x y : A} (h : IndistinguishableIn P ρ' x y) :
+    IndistinguishableIn P ρ x y := by
+  intro probe
+  have h1 := congrArg f (h probe)
+  rwa [transcription_naturality P ρ' ρ f hf, transcription_naturality P ρ' ρ f hf] at h1
+
+/-- The canonical map of quotient models `𝓜_{R'} → 𝓜_R` induced by a base change. -/
+def baseChangeModelMap {A U R' R : Type*} [CommRing U] [CommRing R'] [CommRing R]
+    (P : AetherProcess A U) (ρ' : U →+* R') (ρ : U →+* R) (f : R' →+* R)
+    (hf : f.comp ρ' = ρ) : PhysicalModelIn P ρ' → PhysicalModelIn P ρ :=
+  Quotient.map id (fun _ _ h => indistinguishable_of_baseChange P ρ' ρ f hf h)
+
+/-- The base-change map of quotient models is surjective. -/
+theorem baseChangeModelMap_surjective {A U R' R : Type*} [CommRing U] [CommRing R']
+    [CommRing R] (P : AetherProcess A U) (ρ' : U →+* R') (ρ : U →+* R) (f : R' →+* R)
+    (hf : f.comp ρ' = ρ) : Function.Surjective (baseChangeModelMap P ρ' ρ f hf) := by
+  intro q
+  refine Quotient.inductionOn q fun x => ?_
+  exact ⟨modelClass P ρ' x, rfl⟩
+
+/-- **Bundled statement of `thm:ontological-transcription-counting-ring`.** One conjunct per
+item of the statement:
+
+1. base-change naturality of transcription, the surjection of quotient models it induces, and
+   faithfulness of the vacuum transcription of a quantum universe over its own ring;
+2. dyadic blindness at bit depth `k` resolved at `k + 1` and in `ℤ`, and jet blindness at order
+   `N` resolved at order `N + 1`;
+3. in every constructive counting tower: monotone contraction of indistinguishability, permanent
+   separation, surjectivity and functoriality of the coarse-graining maps, their non-injectivity
+   when a blind pair is resolved, and strict refinement at every step of the dyadic and jet towers;
+4. in every observable accuracy tower: non-negative, non-increasing widths, permanent exclusion of
+   a rational benchmark, permanent disjointness of separated brackets, and distinct quotient
+   classes at every later stage. -/
+theorem ontological_transcription_counting_ring :
+    -- Item 1
+    ((∀ {A U R' R : Type u} [CommRing U] [CommRing R'] [CommRing R]
+        (P : AetherProcess A U) (ρ' : U →+* R') (ρ : U →+* R) (f : R' →+* R),
+        f.comp ρ' = ρ →
+          (∀ x : A, f (transcribe P ρ' x) = transcribe P ρ x) ∧
+          ∃ coarse : PhysicalModelIn P ρ' → PhysicalModelIn P ρ,
+            Function.Surjective coarse ∧ ∀ x : A, coarse (modelClass P ρ' x) = modelClass P ρ x) ∧
+      (∀ {R : Type w} [CommRing R] (QU : QOU.QuantumUniverse.{u, v, w} R) (g₁ g₂ : VacuumEnd QU),
+        IndistinguishableIn (quantumUniverseVacuumProcess QU).toAetherProcess (RingHom.id R)
+          g₁ g₂ ↔ g₁ = g₂)) ∧
+    -- Item 2
+    ((∀ (k : ℕ) (x : ℤ),
+        IndistinguishableIn (canonicalRingProcess ℤ).toAetherProcess
+            (Int.castRingHom (ZMod (2 ^ k))) x (x + (2 : ℤ) ^ k) ∧
+          ¬ IndistinguishableIn (canonicalRingProcess ℤ).toAetherProcess
+            (Int.castRingHom (ZMod (2 ^ (k + 1)))) x (x + (2 : ℤ) ^ k) ∧
+          ¬ IndistinguishableIn (canonicalRingProcess ℤ).toAetherProcess
+            (RingHom.id ℤ) x (x + (2 : ℤ) ^ k)) ∧
+      (∀ {R₀ : Type u} [CommRing R₀] (N : ℕ) (p : Polynomial R₀) (c : R₀), c ≠ 0 →
+        IndistinguishableIn (canonicalRingProcess (Polynomial R₀)).toAetherProcess
+            (jetSpec R₀ N) p (p + Polynomial.C c * Polynomial.X ^ (N + 1)) ∧
+          ¬ IndistinguishableIn (canonicalRingProcess (Polynomial R₀)).toAetherProcess
+            (jetSpec R₀ (N + 1)) p (p + Polynomial.C c * Polynomial.X ^ (N + 1)))) ∧
+    -- Item 3
+    ((∀ {A U : Type u} [CommRing U] {P : AetherProcess A U} (T : ConstructiveCountingTower P)
+        {M N : ℕ} (hMN : M ≤ N) (x y : A),
+        (IndistinguishableIn P (T.spec N) x y → IndistinguishableIn P (T.spec M) x y) ∧
+        (¬ IndistinguishableIn P (T.spec M) x y → ¬ IndistinguishableIn P (T.spec N) x y) ∧
+        Function.Surjective (T.modelRefinementMap hMN) ∧
+        (IndistinguishableIn P (T.spec M) x y → ¬ IndistinguishableIn P (T.spec N) x y →
+          ¬ Function.Injective (T.modelRefinementMap hMN))) ∧
+      (∀ {A U : Type u} [CommRing U] {P : AetherProcess A U} (T : ConstructiveCountingTower P)
+        {K M N : ℕ} (hKM : K ≤ M) (hMN : M ≤ N),
+        (T.modelRefinementMap hKM) ∘ (T.modelRefinementMap hMN) =
+          T.modelRefinementMap (le_trans hKM hMN)) ∧
+      (∀ N : ℕ, ¬ Function.Injective (dyadicCountingTower.modelRefinementMap (Nat.le_succ N))) ∧
+      (∀ {R₀ : Type u} [CommRing R₀] [Nontrivial R₀] (N : ℕ),
+        ¬ Function.Injective ((jetCountingTower R₀).modelRefinementMap (Nat.le_succ N)))) ∧
+    -- Item 4
+    (∀ {A U : Type u} [CommRing U] {P : AetherProcess A U} (O : ObservableAccuracyTower P)
+        {M N : ℕ}, M ≤ N → ∀ x y : A,
+        0 ≤ (O.stagedCut x).width N ∧
+        (O.stagedCut x).width N ≤ (O.stagedCut x).width M ∧
+        (∀ r : ℚ, ExcludesBenchmark (O.stagedCut x) M r →
+          ExcludesBenchmark (O.stagedCut x) N r) ∧
+        (IntervalsSeparatedAt (O.stagedCut x) (O.stagedCut y) M →
+          IntervalsSeparatedAt (O.stagedCut x) (O.stagedCut y) N ∧
+          modelClass P (O.tower.spec N) x ≠ modelClass P (O.tower.spec N) y)) := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩, ?_⟩
+  · intro A U R' R _ _ _ P ρ' ρ f hf
+    exact ⟨transcription_naturality P ρ' ρ f hf, baseChangeModelMap P ρ' ρ f hf,
+      baseChangeModelMap_surjective P ρ' ρ f hf, fun _ => rfl⟩
+  · intro R _ QU g₁ g₂
+    exact quantumUniverseVacuum_faithful QU g₁ g₂
+  · exact dyadic_blind_at_k_resolved_at_succ
+  · intro R₀ _ N p c hc
+    exact jet_blind_at_N_resolved_at_succ N p hc
+  · intro A U _ P T M N hMN x y
+    exact ⟨T.indistinguishable_antitone hMN, T.distinguishable_mono hMN,
+      T.modelRefinementMap_surjective hMN,
+      fun hb hr => T.modelRefinementMap_not_injective_of_newly_resolved hMN hb hr⟩
+  · intro A U _ P T K M N hKM hMN
+    exact T.modelRefinementMap_comp hKM hMN
+  · exact dyadicCountingTower_strict_refinement
+  · intro R₀ _ _ N
+    exact jetCountingTower_strict_refinement R₀ N
+  · intro A U _ P O M N hMN x y
+    refine ⟨(O.stagedCut x).width_nonneg N, (O.stagedCut x).width_anti hMN,
+      fun r hr => excludesBenchmark_mono (O.stagedCut x) hMN hr, fun hsep => ?_⟩
+    exact ⟨(intervalsSeparatedAt_mono _ _ hMN hsep).1,
+      (distinguishable_iff_modelClass_ne P (O.tower.spec N) x y).mp
+        (O.distinguishable_of_intervalsSeparatedAt hMN hsep)⟩
+
+end BaseChangeAndBundle
+
 end QOU.Core.OntologicalTranscriptionAndCountingTower

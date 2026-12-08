@@ -6,7 +6,7 @@ $$
 
 and $k = 0$ gives the constant, $q$-harmonic, mode.
 
-At the root of unity $q = \zeta_r = e^{i\pi/r}$ with $r \geq 2$, the $q$-integer $[r]_q$ vanishes, and the nonzero values of the tower truncate to the finite set
+At the root of unity $q = \zeta_r = e^{i\pi/r}$ with $r \geq 2$, and more generally whenever $q$ is a primitive $2r$-th root of unity in an integral domain, the $q$-integer $[r]_q$ vanishes, $[1]_q, \ldots, [r-1]_q$ do not, and the nonzero values of the tower truncate to exactly the finite set
 
 $$
   \{\,[1]_q^2, [2]_q^2, \ldots, [r-1]_q^2\,\},

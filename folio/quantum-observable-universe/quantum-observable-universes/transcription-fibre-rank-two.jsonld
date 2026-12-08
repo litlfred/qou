@@ -30,7 +30,7 @@
     "unitarity",
     "volume-constraint"
   ],
-  "leanRef": "qou:QOU.Core.FunctorialModels.rank_two_and_emergent_unitarity",
+  "leanRef": "qou:QOU.Core.FunctorialModels.transcription_fibre_rank_two_statement",
   "text": "transcription-fibre-rank-two.md",
   "provenance": "authored"
 }

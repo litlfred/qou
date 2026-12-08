@@ -13,7 +13,9 @@ $$
   G \subseteq \mathrm{SU}(N),
 $$
 
-so $G \subseteq \mathrm{SU}(2)$ — or its split real form $\mathrm{SL}(2,\mathbb{R})$, depending on the signature of the :refterm[Frobenius pairing]{#frobenius-pairing}.
+so $G \subseteq \mathrm{SU}(2)$.
+
+*Remark (not part of the proved statement).* If the :refterm[Frobenius pairing]{#frobenius-pairing} is indefinite, the dagger condition in (2) is replaced by preservation of a Hermitian form of signature $(1,1)$, and the same argument gives the split real form $\mathrm{SU}(1,1) \cong \mathrm{SL}(2,\mathbb{R})$ in place of $\mathrm{SU}(2)$. The theorem covers the positive-definite case only.
 
 **The two conclusions are independent, and only the first is about the rank.** That $g$ unitary with $\det g = 1$ lies in the special unitary group holds at *every* $N$; it carries no rank content whatever. What fixes $N = 2$ is hypothesis (1) alone, via $\dim \Lambda^2 V = \binom{N}{2} = 1 \iff N = 2$, which uses the classical count: it holds when the fibre braiding deforms the flip flatly (antisymmetric rank constant in $q$). Without that, a fibre of any dimension $n \geq 2$ can have a rank-one antisymmetric channel for $q \neq 1$.
 

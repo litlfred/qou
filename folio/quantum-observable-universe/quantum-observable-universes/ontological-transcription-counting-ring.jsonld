@@ -35,7 +35,7 @@
     "observational-accuracy",
     "lawvere-cuts"
   ],
-  "leanRef": "qou:QOU.Core.OntologicalTranscriptionAndCountingTower.ConstructiveCountingTower.distinguishable_mono",
+  "leanRef": "qou:QOU.Core.OntologicalTranscriptionAndCountingTower.ontological_transcription_counting_ring",
   "text": "ontological-transcription-counting-ring.md",
   "provenance": "authored"
 }
