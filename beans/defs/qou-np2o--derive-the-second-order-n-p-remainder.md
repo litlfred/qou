@@ -26,3 +26,8 @@ recorded as open with its single input named.
 2026-12-08 01:00Z: draft PR #13224. Part 2 (e43a68b2f, prereg 680ccdb1d): L_q not derived (period readings wrong way;
 q-step h is first order, excluded); tower placement settled (jet-tower-convergence: tower on binding differences, free
 electron none); shunts negative. Remaining second-order homes: t/3, [2]/2, the tower amplitude reading.
+
+2026-12-08 01:05Z: parts 3–4 (f5a803afd). t = 3 − (q−q⁻¹)⁴[3] exactly (nucleon trace fourth order); cell second-order
+coefficient exactly 3/2 ([2]/2 + tower), data ≈ 2.73. Charge vertex (#13044) wrong order; associator zero on traces
+(Lean trace_twist_invariant). Lean QOU/Nuclear/NPSecondOrderBudget.lean sorry-free. Remainder = a second-order piece the
+cell does not yet contain; no corpus candidate supplies it.
