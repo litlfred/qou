@@ -1206,6 +1206,24 @@
         "reviewed_at": "2026-11-15T21:55:13.053Z",
         "reviewed_sha": "2ddd93430a21609842c768a1e983ab7fda5cf639",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. Honest conditional, with the rigidity hypothesis carried explicitly."
+      },
+      {
+        "field_hash": {
+          "md": "9414d650b55f",
+          "ts": "3b6b12de0b8d",
+          "lean": "09e89c9d0beb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:03.313Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "lean/QOU/Core/QAnalysis.lean:123-127: primitive_left : (coprod log_q).1 = log_q; primitive_right : (coprod log_q).2 = log_q; counit_eq_zero : counit log_q = 0 — exactly the antecedents of prim_rigid (QAnalysisUniqueness.lean:89-90), so prim_rigid l1.log_q ... : l1.log_q = 0.",
+        "notes": "Lean QOU.QLogarithm.unique_of_prim_rigid mirrors the md wording, but prim_rigid is self-assuming: log_q itself satisfies (coprod log_q).1 = log_q, .2 = log_q and counit log_q = 0 (structure fields), so prim_rigid forces l1.log_q = 0 = l2.log_q directly; the conclusion is degenerate. Also 'primitive' is encoded as coprod x = (x, x) (a diagonal/grouplike shape), not Δx = x⊗1 + 1⊗x (Class D/C drift). Proposed fix: model primitivity as Δx = x⊗1+1⊗x in a real bialgebra, state rigidity on the D_q-fixed graded piece with a normalisation that log_q does not trivially meet, or restate as conjecture with a bean."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2422,6 +2440,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:13.053Z",
+  "updated_at": "2026-12-07T23:46:03.313Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

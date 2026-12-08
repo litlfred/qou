@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "564108d79b26",
+          "ts": "fa82fb87f965",
+          "lean": "6d494aae5f98",
+          "lean_statement": "eef72003c54d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-C-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:23.645Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "Items 2, 3, 4 and the finite-holonomy/resolvent/trace parts of item 1 match spectral_loop_current_scale_bridge (spectral-loop-current-scale-bridge.lean) in the .md's generality (CommRing R, Algebra R A, u*u_inv=1, left/right inverses Gu/Gu_inv; Field K with x≠1, q≠0,±1, 1+q^2≠0; I0, M_spec, R_sep2-R_join2 ≠ 0); no sorry in SpectralLoopCurrentBridge.lean; q0 values correctly kept out of the Lean as an evaluation. Drift (definitional laundering, item 1 first sentence): the .md claims the formal Laurent derivatives '∂_u D(u)|_{u=1} = J_loop' and '∂_u(u ∂_u D(u))|_{u=1} = K_stiff', but Lean's twistedLoopDeriv1 is hand-defined as 'D_plus - (u_inv ^ 2) • D_minus' and twistedLoopLogDeriv2 as 'D_plus + (u_inv ^ 2) • D_minus' (SpectralLoopCurrentBridge.lean:101-108), never shown to be a derivative of twistedLoopOp, so those two conjuncts are evaluation of a definition at 1. Narrative proof is explanatory. Fix: either prove the derivative claim against a real derivative (e.g. Laurent/Polynomial.derivative of the twisted operator's coefficient form), or reword the .md to define J_loop and K_stiff as the coefficient combinations D_+ ∓ u^{-2}D_- at u=1 and drop 'derivative' from the claim."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:46:23.645Z"
+}
