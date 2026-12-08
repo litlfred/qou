@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:photon-cartan-split",
   title: "The photon on the $(2,1)$ block: the vertex $V = \\sigma_0\\sigma_1^{-1}$, a Cartan split, and the off-diagonal product $-[3]_q/[2]_q^2$",
-  lean: { ref: "qou:QOU.MassTheory.PhotonCartanSplit.offdiag_eq_neg_tauP_eq_kappa4", validation: "validated" },
+  lean: { ref: "qou:QOU.MassTheory.PhotonCartanSplit.photon_cartan_split", validation: "not_checked" },
   uses: ["def:photon"],
   tags: ["photon", "hecke-algebra", "standard-representation", "cartan-decomposition"],
   authorNotes: [

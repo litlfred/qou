@@ -22,7 +22,7 @@
     "standard-representation",
     "cartan-decomposition"
   ],
-  "leanRef": "qou:QOU.MassTheory.PhotonCartanSplit.offdiag_eq_neg_tauP_eq_kappa4",
+  "leanRef": "qou:QOU.MassTheory.PhotonCartanSplit.photon_cartan_split",
   "text": "photon-cartan-split.md",
   "provenance": "authored"
 }
