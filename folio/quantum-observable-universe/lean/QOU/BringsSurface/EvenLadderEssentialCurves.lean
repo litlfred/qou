@@ -146,4 +146,16 @@ theorem generation_count_three_of_separating (carriesGeneration : ℕ → Prop)
     carriesGeneration k ↔ (k = 1 ∨ k = 2 ∨ k = 3) := by
   rw [h.iff_configB k hk, configB_bring]
 
+open QOU.StandardModel.EvenLeptonLadderS5Equivariance in
+/-- **`prop:three-generations-even-ladder`, unconditional part.** For `k ≥ 1`,
+the Seifert surface of `T(2,2k)` (genus `k − 1`, two boundary curves) fits in
+`Σ₄` with both boundary curves separating and essential exactly when
+`k ∈ {1, 2, 3}`, and these are exactly the `k` for which `S₅` has an element
+of order `2k`. The reduction of the embedding question to the Euler-characteristic
+count `ConfigBEssential` is surface topology (Epstein 1966), not formalised here. -/
+theorem three_generations_even_ladder (k : ℕ) (hk : 1 ≤ k) :
+    (ConfigBEssential 4 k ↔ k = 1 ∨ k = 2 ∨ k = 3) ∧
+    (ConfigBEssential 4 k ↔ ∃ σ : Perm (Fin 5), orderOf σ = 2 * k) :=
+  ⟨configB_bring k, even_ladder_two_premises_agree k hk⟩
+
 end QOU.BringsSurface.EvenLadderEssentialCurves

@@ -17,7 +17,28 @@
         "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
         "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "44bc04a1003b",
+          "ts": "f0857ef3c769",
+          "lean": "b47e5bca3160",
+          "lean_statement": "27f730ba0258"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:13.314Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "[disagree] Items 1-3 match: even_card_compl_iff (l.50), evenPart_dichotomy (l.57), evenPart_image_compl_eq_iff (l.69); the f-symmetry in item 4 is evenPart_vectorlike_of_even (l.101) over any CommRing. But the odd-moment clause of item 4 ('every odd moment ... vanishes') is evenPart_odd_moment_zero (l.111-112), which needs `[NoZeroSMulDivisors ℕ K]`, while md:20 says verbatim 'The argument holds for every n and over any commutative ring.' That is false for the odd-moment clause: in characteristic 2, x = −x so the symmetry gives no vanishing. Narrative overreaches the Lean (hypothesis mismatch).",
+        "notes": "Proposed fix: Narrow md:20 to: 'Items 1-3 and the symmetry of item 4 hold for every n over any commutative ring; the vanishing of odd moments needs 2 (Lean: every positive integer) to be a non-zero-divisor, e.g. characteristic 0.'"
+      }
     ]
   },
-  "updated_at": "2026-11-28T22:55:41.707Z"
+  "updated_at": "2026-12-07T23:36:13.314Z"
 }
