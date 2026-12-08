@@ -1445,6 +1445,8 @@ import QOU.Transcendental.FluidDynamics.ReebBeltramiRegularFlow
 import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.FluidDynamics.IntegerSpin
 import QOU.FluidDynamics.AetherNetworkShunt
+import QOU.FluidDynamics.DiscreteQuantumPressure
+import QOU.FluidDynamics.RelationalQuantumPressureGradient
 -- Anchor-followups cluster (beans qou-o3ta / qou-4g4a): the interface scalar,
 -- the Markov-Gram signature, and the Temperley-Lieb tower. Added to the root
 -- import list 2026-08-09 -- all three were ORPHANS, compiling only when named
