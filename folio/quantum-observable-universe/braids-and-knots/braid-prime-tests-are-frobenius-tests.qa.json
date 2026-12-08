@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bf2ae577f672",
+          "ts": "25e5448cab14",
+          "lean": "d35f15e68794",
+          "lean_statement": "594346fe44de"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:22.002Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref QOU.Arithmetic.BraidPrimeTests.frob_8321 (lean/QOU/Arithmetic/BraidPrimeTests.lean:40) states only 'xPow 8321 8320 = (1, 0)'. The statement also asserts the N = 5461 case, base-2 Fermat, (17/N) = +1, the Cayley-Hamilton consequence M^(N-1) = I mod N for every integer M with charpoly f, and non-conjugacy in B3 of the two Stern-Brocot braids. Sibling theorems cover 5461, Fermat and the squares mod the factors, but no declaration formalises the Cayley-Hamilton step or the braid-group non-conjugacy (sbWord_traces only computes SL2(Z) matrix traces 40, 36; no B3 -> SL2(Z) map or conjugacy invariance). Named declaration proves a special case of part (1).",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:52:22.002Z"
+}

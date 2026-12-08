@@ -1,6 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import QOU.Transcendental.FluidDynamics.BeltramiSteadyEuler
+import QOU.Core.DSSTailMatching
 
 /-!
 # QOU.FluidDynamics.DSSTailMatching — algebraic core of the non-Galerkin
@@ -29,7 +30,9 @@ audit, not assumed here.
   weight `e^{−|y|²/4}`) and the flux is the weighted radial Bernoulli flux
   `½∮∫ (|V|²/2 + Π)(y·V) e^{−|y|²/4}`. A witness shows the hypotheses admit a
   nonzero solution, so the second theorem is not vacuous
-  (`nonzero_solution_witness`).
+  (`nonzero_solution_witness`). The two theorems are stated for any pairing additive in its
+  first argument, valued in a strictly ordered commutative ring, in `QOU.Core.DSSTailMatching`;
+  the real inner product is the instance `B x c = ⟪x, c⟫_ℝ`.
 * **§2 Lamb-gradient profiles see no nonlinearity.** If the Lamb vector
   `u × curl u` is a gradient `∇φ`, then `(u·∇)u = ∇(|u|²/2) − ∇φ`, so the
   nonlinear term is absorbed by the pressure and the Leray system for such a
@@ -48,7 +51,8 @@ audit, not assumed here.
   nonzero zero of `A c + Q c = 0`: if `⟪A c, c⟫ ≤ −κ‖c‖²` and the flux obeys
   `⟪Q c, c⟫ ≤ C‖c‖³`, then `‖c‖ ≥ κ/C` (`norm_ge_of_flux`), with a sharp
   witness. The flux identity alone gives no upper bound: rescaling `Q` by
-  `t⁻¹` moves a zero to `t • c` with the same `A` (`zero_rescale`). After
+  `t⁻¹` moves a zero to `t • c` with the same `A` (`zero_rescale`, over any module over a
+  commutative ring, `t` a unit, in `QOU.Core.DSSTailMatching`). After
   inverting `A`, a zero of `c + K c = 0` with `K` quadratic satisfies the exact
   radius identity `‖c‖ · ‖K (‖c‖⁻¹ • c)‖ = 1` (`radius_identity`), which gives
   both bounds in terms of `inf` and `sup` of `‖K‖` on the unit sphere
@@ -71,27 +75,6 @@ open scoped InnerProductSpace
 section Energy
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-/-- A strictly dissipative linear part and a pairing-conserving quadratic part
-admit only the zero solution of `A c + Q c = 0`. -/
-theorem eq_zero_of_conservative (A Q : E → E)
-    (hA : ∀ c, c ≠ 0 → ⟪A c, c⟫_ℝ < 0) (hQ : ∀ c, ⟪Q c, c⟫_ℝ = 0)
-    {c : E} (h : A c + Q c = 0) : c = 0 := by
-  by_contra hc
-  have h1 : ⟪A c + Q c, c⟫_ℝ = 0 := by rw [h, inner_zero_left]
-  rw [inner_add_left, hQ c, add_zero] at h1
-  exact (hA c hc).ne h1
-
-/-- Flux balance: a nonzero solution of `A c + Q c = 0` with strictly
-dissipative `A` has `⟪Q c, c⟫ = −⟪A c, c⟫ > 0`. -/
-theorem flux_pos_of_ne_zero (A Q : E → E)
-    (hA : ∀ c, c ≠ 0 → ⟪A c, c⟫_ℝ < 0)
-    {c : E} (h : A c + Q c = 0) (hc : c ≠ 0) :
-    ⟪Q c, c⟫_ℝ = -⟪A c, c⟫_ℝ ∧ 0 < ⟪Q c, c⟫_ℝ := by
-  have h1 : ⟪A c + Q c, c⟫_ℝ = 0 := by rw [h, inner_zero_left]
-  rw [inner_add_left] at h1
-  have := hA c hc
-  constructor <;> linarith
 
 /-- Non-vacuity: on `ℝ` with `A c = −c` (strictly dissipative) and the
 non-conservative quadratic `Q c = c²`, the point `c = 1` is a nonzero solution,
@@ -231,17 +214,6 @@ theorem norm_ge_of_flux_sharp :
       have : c ^ 2 * c = c ^ 3 := by ring
       rw [this]; exact le_trans (le_abs_self _) (by rw [abs_pow])
     linarith [mul_comm c (c ^ 2)]
-
-/-- **The flux identity alone bounds no radius from above.** If `A` is linear
-and `Q` is homogeneous of degree 2, a zero `c` of `A + Q` moves to the zero
-`t • c` of `A + t⁻¹ • Q`, for every `t ≠ 0`. The new quadratic part has flux
-constant `C / |t|`, so any upper bound must use a lower bound on `Q`, not only
-the flux identity and `C`. -/
-theorem zero_rescale (A Q : E → E) (hA : ∀ (s : ℝ) c, A (s • c) = s • A c)
-    (hQ : ∀ (s : ℝ) c, Q (s • c) = s ^ 2 • Q c)
-    {c : E} (h : A c + Q c = 0) {t : ℝ} (ht : t ≠ 0) :
-    A (t • c) + t⁻¹ • Q (t • c) = 0 := by
-  rw [hA, hQ, smul_smul, show t⁻¹ * t ^ 2 = t by field_simp, ← smul_add, h, smul_zero]
 
 /-- Inverting the linear part: with `A` a linear equivalence, `A c + Q c = 0`
 iff `c + A⁻¹ (Q c) = 0`. -/

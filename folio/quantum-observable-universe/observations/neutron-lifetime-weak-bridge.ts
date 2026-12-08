@@ -10,4 +10,11 @@ export default conjecture({
   title: "Free-neutron lifetime from the Fermi golden rule on the model couplings",
   lean: { ref: "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass" },
   tags: ["weak-interaction", "neutron-lifetime"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-4uqv: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

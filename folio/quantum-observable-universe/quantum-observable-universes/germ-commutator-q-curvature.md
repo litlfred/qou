@@ -1,9 +1,4 @@
-*At a point $p$, let two independent observations
-([observation](#def:observation)) have probe directions $\delta q_1 := w_1$ and $\delta q_2 := w_2$ in
-$h\,W_1[[h]]$, viewed as increments in the non-commutative Hecke algebra
-$H_n(R[[h]], q)$. Their commutator equals the $q$-curvature $F_q$
-of the $q$-connection
-evaluated on the loop spanned by the two observation directions:*
+*Let $R$ be a ring, possibly non-commutative, such as the Hecke algebra $H_n(R[[h]], q)$. At a point $p$, let two independent observations ([observation](#def:observation)) have probe increments $\delta q_1, \delta q_2 \in R$, so that they transport the fibre to first order by $1 + \delta q_1$ and $1 + \delta q_2$. Define the $q$-curvature on the loop they span as the transport defect around the parallelogram, $F_q = (1 + \delta q_1)(1 + \delta q_2) - (1 + \delta q_2)(1 + \delta q_1)$. Then the commutator of the two observations equals the $q$-curvature:*
 
 $$
   [\delta q_1,\, \delta q_2] \;=\; F_q.
@@ -16,19 +11,8 @@ infinitesimal loop they trace. Two structural consequences follow.
 
 1. **Agreement $\iff$ flatness.** The observers agree
    ($[\delta q_1, \delta q_2] = 0$) iff the $q$-curvature vanishes,
-   $F_q = 0$ — the boson / $q$-flat case. Generically the
-   non-cocommutativity of the Hopf structure forces $F_q \neq 0$, so
-   independent fermionic observations at the same point necessarily
-   disagree.
+   $F_q = 0$, the boson / $q$-flat case.
 2. **Antisymmetry.** Swapping the two observers negates the curvature,
    $F_q \mapsto -F_q$: the curvature is a genuine $2$-form on the loop.
 
-The germ
-algebra's non-commutativity is exactly what makes the commutator, and
-hence $F_q$, non-trivial; over a commutative ring the parallelogram
-would close and $F_q$ would vanish identically.
-
-The identity $[\delta q_1, \delta q_2] = F_q$ is unconditional
-(structural). It promotes the parallelogram's $\delta q(p)$ to the
-curvature of the $q$-connection — the kinematic half of how the :refterm[aether parameter]{#aether-parameter} $q$ evolves locally
-at a point.
+Whether the non-cocommutativity of the Hopf structure generically forces $F_q \neq 0$ for fermionic observations is the [observer-disagreement conjecture](#conj:germ-commutator-q-curvature-conjecture).

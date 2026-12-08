@@ -48,6 +48,8 @@ since $Q$ then degenerates. Either way the contribution of the approaching
 pair tends to $+\infty$ as $d \downarrow h$. By (B) the remainder of the
 two-point integral is bounded below, so $\mathfrak{m}(\varrho) \to \infty$.
 
+The Lean declaration `QOU.BraidsAndKnots.non_self_intersection_of_divergent_bound` checks the last step over an ordered field, with bounds in place of limits: if the mass is at least $g(d) + B_0$ for every $d > h$, where $g$ is the contribution of the approaching pair and exceeds every bound as $d \downarrow h$, then so does $\mathfrak{m}(\varrho)$. The disc estimate that makes $g$ grow like $\log(1/\eta)$ is not formalised.
+
 *Reading.* A filament that starts with all non-adjacent strands farther apart
 than $\hbar_q$ cannot be deformed, at finite categorical mass, into one where
 two of them meet: they would first have to pass through separation $\hbar_q$.

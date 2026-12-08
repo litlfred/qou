@@ -10,4 +10,11 @@ export default conjecture({
   title: "Three-strand port cap of the production binding",
   lean: { ref: "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap" },
   tags: ["nuclear-binding"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-6ldx: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

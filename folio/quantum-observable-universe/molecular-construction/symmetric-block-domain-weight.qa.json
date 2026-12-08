@@ -1300,6 +1300,42 @@
         "severity": "minor",
         "evidence": "Re-review of the current .md. Lean proves the list-product law (w.map (fun _ => q)).prod = q^length over any CommMonoid and q^3 = q^2*q. Proof step 1 (sigma_i -> q respects the braid, far-commutation and quadratic Hecke relations, so the symmetric block is a representation) is not in Lean, so the Lean does not show the weight is a Hecke eigenvalue. The Lean docstring also quotes measured hydride angles (109.47/106.88/104.72 deg).",
         "notes": "Fix proposed (owner card): add a short Lean lemma that q satisfies the quadratic relation (q*q = (q - q^-1)*q + 1 for a unit q) and that the scalar map respects the braid relations, and drop the measured angles from the docstring."
+      },
+      {
+        "field_hash": {
+          "md": "97fb3371275e",
+          "ts": "11162eabbd09",
+          "lean": "ce1442777e1c",
+          "lean_statement": "e6f4d0e982da"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-13225",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:32:59.179Z",
+        "reviewed_sha": "4fa608d4d90519b66373202df916c1c77731a822",
+        "severity": "minor",
+        "evidence": "Lean QOU.Molecular.symmetric_block_domain_weight_hecke (molecular-construction/symmetric-block-domain-weight.lean:74-79) proves the quadratic Hecke relation for sigma->q (q a unit), (w.map (fun _ => q)).prod = q^length, and q^3 = q^2*q. The statement and proof claim the scalar map respects all Hecke relations (quadratic, braid, far commutation); the bundled lean.ref carries only the quadratic one; braid and far commutation are in symmetric_block_hecke_relations (lines 63-69, both rfl) but not in the bundle. Word weight is defined as the product of per-letter scalars, so multiplicativity of the representation is built in, not proved (acceptable given the statement takes sigma_i acting as q as the definition of the block). Narrative proof explains, not a Lean copy. q^2 = (q-q^-1)q+1 rechecked. lean-verify exit 0 sorry-free (one unused-simp-arg lint at :35); axioms propext, Quot.sound. No measured values in statement or proof (witness hydride-angle comparisons live in .ts computation only).",
+        "notes": "Bundle the full symmetric_block_hecke_relations q (all three relations) as the first conjunct of symmetric_block_domain_weight_hecke so the lean.ref covers every relation the proof checks; drop unused ih from simp at :35."
+      },
+      {
+        "field_hash": {
+          "md": "97fb3371275e",
+          "ts": "11162eabbd09",
+          "lean": "78f02c434ec2",
+          "lean_statement": "9d4f9e2020f2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-13225",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:43:31.652Z",
+        "reviewed_sha": "992085d573894ae717101935a70a25e969d4bb5d",
+        "evidence": "Statement (symmetric-block-domain-weight.md) claims sigma_i -> q respects the Hecke relations for invertible q, a positive word of length l acts as q^l, and lone/bond = q^3/q = q^2. Bundle symmetric_block_domain_weight_hecke (symmetric-block-domain-weight.lean:74-81) now carries all three relation images: quadratic (line 75, proved by linear_combination from q^-1*q=1), braid q*q*q=q*q*q (76) and far commutation q*q=q*q (77) -- the latter two are rfl, which is exactly their content under a scalar substitution; plus the weight law for any word over any index type (78, induction at 31-35) and q^3=q^2*q (79). Hypotheses match (q a unit of a commutative ring), no overclaim, non-vacuous. Narrative proof (-proof.md) checks each relation, inducts on word length, and explains why positions drop out; correct and expository, not a Lean copy. No measured values. lean-verify exit 0 sorry-free; axioms propext, Quot.sound. Previous flag (missing braid/far-commutation) is fixed. Notes: the C_nv-projector/Wedderburn identification is by citation to rem:h2o-c2v-from-projector, not formalised; the specific word sigma0 sigma1 sigma0 is not instantiated in the bundle (only its length 3 enters via q^3)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2528,6 +2564,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:43:15.302Z",
+  "updated_at": "2026-12-08T00:43:31.652Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e0d57fc30f62",
+          "ts": "e1df067d69be",
+          "lean": "48e03d9b4e40",
+          "lean_statement": "672c39b7c5b8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-qz-drain-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:10.625Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "minor",
+        "evidence": "The quadratic and the recurrence agree: transfer_sq (expand, substitute sigma^2 = h sigma + 1) and transfer_pow_recurrence (multiply by T^n) over any CommRing, as the proof says. The statement's third sentence (for h = q - q^-1 with q a unit, the characteristic roots are cq + d and d - cq^-1, the two character values) is proved in prose by sum and product but has no Lean; the .ts status (2026-11-28) also says the closed form for c = 1, d = 0 after the statement is only checked symbolically. Fix: add a ring lemma with q : R units: (cq + d) + (d - c q^-1) = c(q - q^-1) + 2d and (cq + d)(d - c q^-1) = d^2 + c d (q - q^-1) - c^2, and either prove or move the sigma^n closed form out of the block."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:37:10.625Z"
+}

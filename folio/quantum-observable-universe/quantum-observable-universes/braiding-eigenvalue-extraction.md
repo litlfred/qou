@@ -1,9 +1,12 @@
-Let $V$ be the :refterm[fundamental object]{#fundamental-object} with braiding $c_{V,V} \colon V \otimes V \to V \otimes V$. The tensor square decomposes intrinsically into symmetric and antisymmetric eigenspaces: $V \otimes V = S^2 V \oplus \Lambda^2 V$. Because $\Lambda^2 V \cong \mathbf{1}$, $c_{V,V}$ acts on it by a scalar $\lambda_-$. It acts on $S^2 V$ by a scalar $\lambda_+$. The :refterm[aether parameter]{#aether-parameter} is defined as:
+Let $R_q = \mathbb{Z}[q, q^{-1}]$ and let $\lambda_+, \lambda_- \in R_q$ be nonzero scalars in the Hecke normalisation $\lambda_+ \lambda_- = -1$, the eigenvalues that the braiding $c_{V,V}$ of the :refterm[fundamental object]{#fundamental-object} takes on $S^2 V$ and on $\Lambda^2 V \cong \mathbf{1}$. Define the :refterm[aether parameter]{#aether-parameter} by
 
 $$
-  q  :=  \lambda_+,
-  \qquad
-  \lambda_- =  -q^{-1}.
+  q := \lambda_+ .
 $$
 
-The product $\lambda_+ \lambda_- = -1$ reflects the determinant constraint. These eigenvalues encode the Hecke relation $(T - q)(T + q^{-1}) = 0$ for $T = \tau(c_{V,V})$. When $c_{V,V}^2 = \mathrm{id}$, this gives $q = 1$. The macroscopic interpolation $d_q = q^{-1} d + (1 - q^{-1}) \pi_V \circ d$ is thus governed exactly by the microscopic braiding.
+Then:
+
+1. $\lambda_+ \cdot (-\lambda_-) = 1$, so $q$ is a unit of $R_q$ with inverse $-\lambda_-$; that is, $\lambda_- = -q^{-1}$.
+2. $\lambda_-$ is a root of the Hecke polynomial in its cleared form, $(\lambda_- - q)(q\lambda_- + 1) = 0$, and so trivially is $\lambda_+$. Since $q$ is a unit, $qX + 1$ and $X + q^{-1}$ differ by a unit factor, so these are the roots of $(X - q)(X + q^{-1})$.
+
+That the braiding itself acts by these scalars and satisfies the Hecke relation $(T - q)(T + q^{-1}) = 0$ for $T = \tau(c_{V,V})$ is the [braiding Hecke conjecture](#conj:braiding-eigenvalue-extraction-conjecture).
