@@ -2427,6 +2427,7 @@ import QOU.MassTheory.TripleCollisionResidueConstant
 import QOU.MassTheory.LogPoleAtInfinityPolynomialForm
 import QOU.MassTheory.BridgeADeligneGauge
 import QOU.MassTheory.BridgeAHeckeFromLocalResidue
+import QOU.MassTheory.BridgeAP1FromAether
 import QOU.Nuclear.NucleonSplitScale
 import QOU.Transcendental.MassTheory.BridgeADeligneKZ
 import QOU.Transcendental.MassTheory.BridgeAMultiplicativeIntegral
