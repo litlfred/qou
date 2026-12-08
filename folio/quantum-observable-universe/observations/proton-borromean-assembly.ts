@@ -10,4 +10,11 @@ export default conjecture({
   title: "Proton Borromean mass assembly",
   lean: { ref: "qou:QOU.AppendixQValues.ProtonBorromeanAssembly" },
   tags: ["proton-mass", "muon-mass"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-w9n2: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

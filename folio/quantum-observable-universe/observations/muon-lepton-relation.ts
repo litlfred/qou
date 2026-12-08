@@ -10,4 +10,11 @@ export default conjecture({
   title: "Lepton relation for the muon mass",
   lean: { ref: "qou:QOU.MassTheory.MuonRelation.MuonLeptonRelation" },
   tags: ["muon-mass"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-sd9s: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

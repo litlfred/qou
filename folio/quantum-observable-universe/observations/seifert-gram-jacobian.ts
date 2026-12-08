@@ -10,4 +10,11 @@ export default conjecture({
   title: "Seifert pairing as the Chern\u2013Simons Gram Jacobian",
   lean: { ref: "qou:QOU.Observations.ConditionalRowConjectures.SeifertIsGramJacobian" },
   tags: ["alpha-em"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-ml40: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

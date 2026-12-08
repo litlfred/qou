@@ -10,4 +10,11 @@ export default conjecture({
   title: "Deuteron binding on the counit skein",
   lean: { ref: "qou:QOU.MassTheory.DeuteronConwaySkeinJet.DeuteronCounitSkeinBinding" },
   tags: ["nuclear-binding"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-w7yt: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });
