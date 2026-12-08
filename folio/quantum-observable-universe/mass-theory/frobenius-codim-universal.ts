@@ -13,7 +13,7 @@ export default theorem({
   title:
     "Universal Frobenius co-dimension trace: $\\tau(C_{\\dim_q}) = \\sum_\\lambda 1/\\dim_q(\\lambda)$",
   lean: {
-    ref: "qou:QOU.BraidKnot.frobenius_codim_universal",
+    ref: "qou:frobenius_codim_central_trace",
     validation: "not_checked",
   },
   uses: [],
