@@ -2974,6 +2974,8 @@ import QOU.Transcendental.MassTheory.KohnoTwoPoint
 import QOU.Transcendental.BraidsAndKnots.FuchsianAnalytic
 import QOU.Transcendental.BraidsAndKnots.KeystoneN5LevelSixSuffices
 import QOU.Transcendental.BraidKnotOctonion.BringTrilogImaginaryTateRational
+import QOU.Transcendental.BraidKnotOctonion.BringTrilogImaginarySineSeries
+import QOU.Transcendental.BraidKnotOctonion.Cl3Zeta5HalfOrbitReal
 import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
 import QOU.BraidsAndKnots.QBetaCanonicalMarkovWeightsInstance
 import QOU.BraidsAndKnots.QBetaDeltaTauSurrogateOrder2

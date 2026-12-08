@@ -1879,4 +1879,13 @@ theorem tailPoly_spec {K : Type*} [CommRing K] {q : K} (hq : IsUnit q) (n : ℕ)
   · exact ⟨14, by rw [tail_8 hq hB]; simp only [tailPoly]; rw [P8_map_eval]⟩
   · exact ⟨19, by rw [tail_9 hq hB]; simp only [tailPoly]; rw [P9_map_eval]⟩
 
+/-- **`prop:habiro-tail-cyclotomic-iff-n-le-5`.**  For `2 ≤ n ≤ 9` the Habiro tail `D(n)`,
+cleared of a power of `q`, is the integer polynomial `tailPoly n` evaluated at `q`, and that
+polynomial is `c · X^j · ∏ Φ_k` exactly when `n ≤ 5`. -/
+theorem habiro_tail_cyclotomic_iff_n_le_5 {K : Type*} [CommRing K] {q : K} (hq : IsUnit q)
+    (n : ℕ) (h2 : 2 ≤ n) (hN : n ≤ 9) (hB : ∀ k, 1 ≤ k → k ≤ n → IsUnit (qb2 q k)) :
+    (∃ m : ℕ, q ^ m * D q n = ((tailPoly n).map (Int.castRingHom K)).eval q) ∧
+      (IsCycloProduct (tailPoly n) ↔ n ≤ 5) :=
+  ⟨tailPoly_spec hq n h2 hN hB, cyclotomic_boundary n h2 (by omega)⟩
+
 end QOU.Mass.CyclotomicBoundaryCertified
