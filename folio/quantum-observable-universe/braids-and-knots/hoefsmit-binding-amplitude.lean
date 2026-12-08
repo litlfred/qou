@@ -104,6 +104,53 @@ theorem binding_amplitude_iff (b : R) :
   · intro hb
     linear_combination -hb - qInt3_eq_qInt2_sq_minus_one q
 
+/-! ## The amplitude from the seminormal block
+
+The Hoefsmit seminormal matrix of `σ₂` on the `(2,1)` module is
+`!![a₂, b; b, a₋₂]`, with axial entries `a_{±2} = h/(1 − q^{∓4})` and binding amplitude
+fixed by `b² = a₂ a₋₂ + 1`. The axial entries enter through their defining relations, so no
+division is needed; the hypothesis `1 − q⁴` invertible is the condition under which they are
+defined. -/
+
+/-- **`prop:hoefsmit-binding-amplitude`, from the seminormal block.** If the axial entries
+satisfy `a₂ (1 − q⁴) = h` and `a₋₂ (1 − q⁻⁴) = h` with `1 − q⁴` invertible, and the binding
+amplitude satisfies `b² = a₂ a₋₂ + 1`, then the block has trace `a₂ + a₋₂ = h` (the Hecke
+quadratic), the axial product is `a₂ a₋₂ [2]_q² = −1`, and
+`b² [2]_q² = [3]_q`, `(1 − b²) [2]_q² = 1`. -/
+theorem hoefsmit_binding_amplitude (a a' b : R)
+    (ha : a * (1 - (q : R) ^ 4) = hecke_h q)
+    (ha' : a' * (1 - (↑q⁻¹ : R) ^ 4) = hecke_h q)
+    (hu : IsUnit ((1 : R) - (q : R) ^ 4))
+    (hb : b ^ 2 = a * a' + 1) :
+    a + a' = hecke_h q ∧ a * a' * (qInt2 q) ^ 2 = -1 ∧
+    b ^ 2 * (qInt2 q) ^ 2 = qInt3 q ∧ (1 - b ^ 2) * (qInt2 q) ^ 2 = 1 := by
+  have hm : (q : R) * (↑q⁻¹ : R) = 1 := q.mul_inv
+  obtain ⟨v, hv⟩ := hu
+  have hvv : (↑v⁻¹ : R) * (1 - (q : R) ^ 4) = 1 := by rw [← hv]; exact v.inv_mul
+  unfold hecke_h at ha ha'
+  -- `a₂ q (1 + q²) = −1`: the relation for `a₂` is `(1 − q²)` times this, up to `q q⁻¹ = 1`.
+  have hX : (1 - (q : R) ^ 4) * (a * (q : R) * (1 + (q : R) ^ 2) + 1) = 0 := by
+    linear_combination (1 + (q : R) ^ 2) * (q : R) * ha - (1 + (q : R) ^ 2) * hm
+  have k1 : a * (q : R) * (1 + (q : R) ^ 2) = -1 := by
+    linear_combination (↑v⁻¹ : R) * hX - (a * (q : R) * (1 + (q : R) ^ 2) + 1) * hvv
+  -- `a₋₂ = −q⁴ a₂`.
+  have hY : (1 - (q : R) ^ 4) * (a' + (q : R) ^ 4 * a) = 0 := by
+    linear_combination (-(q : R) ^ 4) * ha' + (q : R) ^ 4 * ha
+      - a' * (1 + (q : R) * (↑q⁻¹ : R)) * (1 + ((q : R) * (↑q⁻¹ : R)) ^ 2) * hm
+  have k2 : a' = -(q : R) ^ 4 * a := by
+    linear_combination (↑v⁻¹ : R) * hY - (a' + (q : R) ^ 4 * a) * hvv
+  have hprod : a * a' * (qInt2 q) ^ 2 = -1 := by
+    unfold qInt2
+    rw [k2]
+    linear_combination -(a * (q : R) * (1 + (q : R) ^ 2) - 1) * k1
+      - a ^ 2 * (q : R) ^ 2 * (2 * (q : R) ^ 2 + (q : R) * (↑q⁻¹ : R) + 1) * hm
+  have hdeent : (1 - b ^ 2) * (qInt2 q) ^ 2 = 1 := by
+    rw [hb]; linear_combination -hprod
+  refine ⟨?_, hprod, (binding_amplitude_iff q b).2 hdeent, hdeent⟩
+  unfold hecke_h
+  rw [k2]
+  linear_combination ha
+
 /-! ## Ratio presentations (a field is needed only to divide)
 
 The narrative quotes the amplitude as the quotient `[3]_q / [2]_q²`.

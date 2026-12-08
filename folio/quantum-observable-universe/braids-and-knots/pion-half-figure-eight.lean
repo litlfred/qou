@@ -71,6 +71,34 @@ theorem pion_half_figure_eight_traces {R : Type*} [Field R] (q : R)
     field_simp
     ring
 
+/-- **`prop:pion-half-figure-eight`, the operator identity.** On `V_(2,1)` the full twist
+`(σ₁σ₂)³` acts as the identity, and the braid `β₆ = (σ₁σ₂)²σ₂σ₁` acts exactly as the
+half-figure-eight `σ₁σ₂⁻¹`; hence their squares agree, and both have trace `−(h² + 1)` and
+determinant `1`, so they share the characteristic polynomial and the eigenvalue phases. -/
+theorem pion_half_figure_eight {R : Type*} [Field R] (q : R)
+    (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+    let h := q - q⁻¹
+    let s1 := pionS1 q
+    let s2 := pionS2 q
+    let s2inv := pionS2inv q
+    s1 * s2 * s1 = s2 * s1 * s2 ∧ s2 * s2inv = 1 ∧
+    (s1 * s2) * (s1 * s2) * (s1 * s2) = 1 ∧
+    (s1 * s2) * (s1 * s2) * s2 * s1 = s1 * s2inv ∧
+    (s1 * s2inv) * (s1 * s2inv) =
+      ((s1 * s2) * (s1 * s2) * s2 * s1) * ((s1 * s2) * (s1 * s2) * s2 * s1) ∧
+    trace (s1 * s2inv) = -(h ^ 2 + 1) ∧ det (s1 * s2inv) = 1 := by
+  intro h s1 s2 s2inv
+  have hbase := pion_half_figure_eight_traces q hq hq2
+  have hrot : (s1 * s2) * (s1 * s2) * s2 * s1 = s1 * s2inv := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [s1, s2, s2inv, pionS1, pionS2, pionS2inv, Matrix.mul_apply, Fin.sum_univ_two] <;>
+      field_simp <;> ring
+  have htwist : (s1 * s2) * (s1 * s2) * (s1 * s2) = 1 := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [s1, s2, pionS1, pionS2, Matrix.mul_apply, Fin.sum_univ_two] <;>
+      field_simp <;> ring
+  exact ⟨hbase.1, hbase.2.1, htwist, hrot, by rw [hrot], hbase.2.2.2.1, hbase.2.2.2.2.2⟩
+
 end Seminormal
 
 variable {R : Type*} [CommRing R] (h : R)

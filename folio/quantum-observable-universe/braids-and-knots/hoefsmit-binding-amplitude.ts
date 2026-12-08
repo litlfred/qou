@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:hoefsmit-binding-amplitude",
   title:
     "Hoefsmit binding amplitude $b^2 = [3]_q / [2]_q^2$",
-  lean: { ref: "qou:QOU.BraidsAndKnots.hoefsmit_b_sq_eq_q3_over_q2sq" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.hoefsmit_binding_amplitude" },
   uses: ["prop:frobenius-lepton-meson-bridge"],
   authorNotes: [
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration hoefsmit_b_sq_eq_q3_over_q2sq proves the $q$-integer identity $[3]_q/[2]_q^2 = 1 - 1/[2]_q^2$ for $[2]_q \\neq 0$; that this ratio equals the square of the off-diagonal Hoefsmit entry $b$ of the $(2,1)$ block of $H_3(q)$ is not formalised." },
