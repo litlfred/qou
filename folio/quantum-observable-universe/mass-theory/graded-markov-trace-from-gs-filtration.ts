@@ -6,7 +6,7 @@ export default proposition({
   title:
     "Graded Markov trace as the induced trace on $J^\\ell / J^{\\ell+1}$",
   lean: {
-    ref: "qou:QOU.BraidKnot.GradedMarkovTraceFromGSFiltration.gradedTrace_exists_unique",
+    ref: "qou:QOU.BraidKnot.graded_trace_descent",
     validation: "not_checked",
   },
   cites: [
