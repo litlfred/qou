@@ -1,72 +1,103 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.Tactic
 
 /-!
 # QOU.ParticleInteractions.electroweak_triplet_bring_embedding — `prop:electroweak-triplet-bring-embedding`
 
-The **provable** structural half of the electroweak torus-link story.
-The even-twist 2-component torus links `T(2,4), T(2,6), T(2,8)` (braids
-`σ₁^{2k}`, `k = 2, 3, 4`) have Seifert genera `1, 2, 3`, strictly
-increasing, all `≤ 4 = g(Σ₄)`; hence they co-embed in the genus-4 Seifert
-fiber of Bring's surface alongside the saturating force-carriers
-`{T(2,9), T(3,5)}`.
+The genera of the canonical Seifert surfaces of the even-twist 2-component torus links
+`T(2,4), T(2,6), T(2,8)` (closures of `σ₁^{2k} ∈ B₂`, `k = 2, 3, 4`), derived from the braid.
 
-The Hoefsmit pairwise-orthogonal idempotent decomposition of these three
-cells in `End_R(V^{⊗6})` is **cited, not re-proved** here: it is
-`thm:hoefsmit-ew-cell-content`. This proposition supplies only the
-genus / enumeration / embedding facts, which are elementary `ℕ`-arithmetic
-and are Lean-proved sorry-free below (`omega`).
+Seifert's algorithm on the closure of a braid with `s` strands and `c` crossings builds a
+surface from `s` discs (one per Seifert circle) and `c` bands (one per crossing), so its Euler
+characteristic is `χ = s - c` (`seifertEuler`). A connected orientable surface of genus `g`
+with `μ` boundary circles has `χ = 2 - 2g - μ`, and `μ` is the number of components of the
+closure: the number of cycles of the braid's permutation, fixed points included
+(`closureComponents`). The genus is the solution `g` of `χ = 2 - 2g - μ` (`IsSeifertGenus`);
+it is not defined as `k - 1`, it is computed to be `k - 1` (`isSeifertGenus_iff`).
+
+The co-embedding in the genus-4 fibre of Bring's surface (`prop:torus-embeddable-complete`)
+and the Hoefsmit idempotent decomposition (`thm:hoefsmit-ew-cell-content`) are separate
+results and are not part of this file; `4 = g(Σ₄)` enters only as a number to compare with.
 
 LaTeX label: `prop:electroweak-triplet-bring-embedding`.
 
 ## References
 
 - [leitner2026] particle-interactions/electroweak-triplet-bring-embedding
-- `thm:hoefsmit-ew-cell-content` (the idempotent decomposition, cited)
-- `prop:torus-embeddable-complete` (the `g(K) ≤ g(Σ₄)` embedding bound, cited)
+- [seifert1935] Seifert's algorithm
 -/
 
 namespace QOU.ParticleInteractions
 
-/-- Seifert genus of the even 2-component torus link `T(2, 2k)`: `g = k - 1`.
-    (The canonical Seifert surface of `T(2, 2k)` has genus `k - 1`.) -/
-def torusLinkGenus (k : ℕ) : ℕ := k - 1
+/-- The permutation of the 2-strand braid `σ₁^c`: the transposition, `c` times. -/
+def twoStrandPerm (c : ℕ) : Equiv.Perm (Fin 2) := (Equiv.swap 0 1) ^ c
 
-/-- Genus of the Bring surface `Σ₄`. -/
-def bringsGenus : ℕ := 4
+/-- The number of components of the closure of a braid with permutation `p`: one per cycle of
+    `p`, counting fixed points (`cycleType` lists only the cycles of length `≥ 2`). -/
+def closureComponents {n : ℕ} (p : Equiv.Perm (Fin n)) : ℕ :=
+  (Finset.univ.filter (fun i => p i = i)).card + p.cycleType.card
 
-/-- **L1.** The electroweak family `k ∈ {2, 3, 4}` (`T(2,4), T(2,6),
-    T(2,8)`) has Seifert genera `1, 2, 3`. -/
-theorem ew_genus_values :
-    torusLinkGenus 2 = 1 ∧ torusLinkGenus 3 = 2 ∧ torusLinkGenus 4 = 3 := by
-  unfold torusLinkGenus; omega
+/-- Euler characteristic of the Seifert-algorithm surface of a closed braid with `s` strands
+    and `c` crossings: `s` discs and `c` bands. -/
+def seifertEuler (s c : ℕ) : ℤ := (s : ℤ) - c
 
-/-- **L2 (enumeration).** The even-twist 2-component torus links `T(2, 2k)`
-    with Seifert genus in `{1, 2, 3}` are *exactly* `k ∈ {2, 3, 4}`. -/
-theorem ew_enumeration (k : ℕ) :
-    (1 ≤ torusLinkGenus k ∧ torusLinkGenus k ≤ 3) ↔ (k = 2 ∨ k = 3 ∨ k = 4) := by
-  unfold torusLinkGenus; omega
+/-- `g` is the genus of the Seifert-algorithm surface of the closure of `σ₁^c ∈ B₂`:
+    `χ = 2 - 2g - μ`, with `μ` the number of boundary components. -/
+def IsSeifertGenus (c : ℕ) (g : ℤ) : Prop :=
+  seifertEuler 2 c = 2 - 2 * g - (closureComponents (twoStrandPerm c) : ℤ)
 
-/-- **L3 (embedding).** Each electroweak link has Seifert genus
-    `≤ 4 = g(Σ₄)`, hence embeds in the genus-4 Seifert fiber of Bring's
-    surface by the embeddability bound `g(K) ≤ g(Σ₄)`
-    (`prop:torus-embeddable-complete`). -/
-theorem ew_triplet_embeds :
-    torusLinkGenus 2 ≤ bringsGenus ∧ torusLinkGenus 3 ≤ bringsGenus ∧
-    torusLinkGenus 4 ≤ bringsGenus := by
-  unfold torusLinkGenus bringsGenus; omega
+/-- The closure of `σ₁^{2k}` has two components: `σ₁^{2k}` induces the identity permutation. -/
+theorem closureComponents_even (k : ℕ) : closureComponents (twoStrandPerm (2 * k)) = 2 := by
+  have h1 : twoStrandPerm (2 * k) = 1 := by
+    unfold twoStrandPerm
+    rw [pow_mul, sq, Equiv.swap_mul_self, one_pow]
+  rw [h1]
+  simp [closureComponents]
 
-/-- **Proposition — electroweak triplet Bring embedding.**
+/-- **The genus of the canonical Seifert surface of `T(2, 2k)` is `k - 1`.** -/
+theorem isSeifertGenus_iff (k : ℕ) (g : ℤ) : IsSeifertGenus (2 * k) g ↔ g = (k : ℤ) - 1 := by
+  unfold IsSeifertGenus seifertEuler
+  rw [closureComponents_even]
+  push_cast
+  omega
 
-    The three even-twist links `T(2,4), T(2,6), T(2,8)` have Seifert genera
-    `1, 2, 3` (L1), *strictly increasing*, all `≤ 4 = g(Σ₄)` (L3); hence
-    they co-embed in the genus-4 Seifert fiber of Bring's surface with the
-    saturating carriers `{T(2,9), T(3,5)}`. Proved sorry-free. -/
+/-- **Enumeration.** Among the even-twist links `T(2, 2k)`, the canonical genus lies in
+    `{1, 2, 3}` exactly for `k ∈ {2, 3, 4}`. -/
+theorem ew_enumeration (k : ℕ) (g : ℤ) (hg : IsSeifertGenus (2 * k) g) :
+    (1 ≤ g ∧ g ≤ 3) ↔ (k = 2 ∨ k = 3 ∨ k = 4) := by
+  rw [isSeifertGenus_iff] at hg
+  subst hg
+  omega
+
+/-- **Monotonicity.** More twists give a strictly larger canonical genus. -/
+theorem isSeifertGenus_strictMono {k k' : ℕ} {g g' : ℤ} (hk : k < k')
+    (hg : IsSeifertGenus (2 * k) g) (hg' : IsSeifertGenus (2 * k') g') : g < g' := by
+  rw [isSeifertGenus_iff] at hg hg'
+  subst hg hg'
+  omega
+
+/-- **Proposition — the electroweak triplet's genera.** The canonical Seifert surfaces of
+    `T(2,4), T(2,6), T(2,8)` have genera exactly `1, 2, 3`; these increase strictly and are at
+    most `4 = g(Σ₄)`; and `k ∈ {2, 3, 4}` are the only even twists with genus in `{1, 2, 3}`. -/
 theorem electroweak_triplet_bring_embedding :
-    (torusLinkGenus 2 = 1 ∧ torusLinkGenus 3 = 2 ∧ torusLinkGenus 4 = 3) ∧
-    (torusLinkGenus 2 < torusLinkGenus 3 ∧ torusLinkGenus 3 < torusLinkGenus 4) ∧
-    (torusLinkGenus 2 ≤ bringsGenus ∧ torusLinkGenus 3 ≤ bringsGenus ∧
-      torusLinkGenus 4 ≤ bringsGenus) := by
-  unfold torusLinkGenus bringsGenus; omega
+    (∀ g, IsSeifertGenus 4 g ↔ g = 1) ∧
+    (∀ g, IsSeifertGenus 6 g ↔ g = 2) ∧
+    (∀ g, IsSeifertGenus 8 g ↔ g = 3) ∧
+    (∀ g₂ g₃ g₄, IsSeifertGenus 4 g₂ → IsSeifertGenus 6 g₃ → IsSeifertGenus 8 g₄ →
+      g₂ < g₃ ∧ g₃ < g₄ ∧ g₄ ≤ 4) ∧
+    (∀ (k : ℕ) (g : ℤ), IsSeifertGenus (2 * k) g →
+      ((1 ≤ g ∧ g ≤ 3) ↔ (k = 2 ∨ k = 3 ∨ k = 4))) := by
+  refine ⟨fun g => ?_, fun g => ?_, fun g => ?_, ?_, ew_enumeration⟩
+  · simpa using isSeifertGenus_iff 2 g
+  · simpa using isSeifertGenus_iff 3 g
+  · have := isSeifertGenus_iff 4 g
+    norm_num at this
+    exact this
+  · intro g₂ g₃ g₄ h₂ h₃ h₄
+    have e₂ := (isSeifertGenus_iff 2 g₂).mp h₂
+    have e₃ := (isSeifertGenus_iff 3 g₃).mp h₃
+    have e₄ := (isSeifertGenus_iff 4 g₄).mp h₄
+    push_cast at e₂ e₃ e₄
+    omega
 
 end QOU.ParticleInteractions

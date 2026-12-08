@@ -96,6 +96,10 @@ theorem collision_augmented_dirichlet_separation :
        {ρ : K} (_hρ : rhoMinSeparate c χ μ s_conf U < ρ),
       augHeight c χ μ ρ s_conf = linLagr c χ μ s_conf ∧
         ∀ u ∈ U, augHeight c χ μ ρ s_conf < augHeight c χ μ ρ u) ∧
+    -- (2, first bullet) on a confined state the penalty vanishes: `H = L` for every `ρ`
+    (∀ {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+       {ι : Type*} {m : ℕ} (c : ι → K) (χ : ι → Fin m → K) (μ : Fin m → K) (ρ : K) {s : ι},
+      (∀ j, 0 ≤ χ s j) → augHeight c χ μ ρ s = linLagr c χ μ s) ∧
     -- (2, first bullet, second half) zero character vector: `H = c`
     (∀ {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
        {ι : Type*} {m : ℕ} (c : ι → K) (χ : ι → Fin m → K) (μ : Fin m → K) (ρ : K) {s : ι},
@@ -122,12 +126,14 @@ theorem collision_augmented_dirichlet_separation :
        (C C₁ C₂ : Finset E) (_hdisj : Disjoint C₁ C₂) (c b : E → R) (φ₁ φ₀ : R),
       (∑ e ∈ C, c e * (φ₁ - φ₀) ^ 2 = (∑ e ∈ C, c e) * (φ₁ - φ₀) ^ 2) ∧
         (∑ e ∈ C₁ ∪ C₂, b e = (∑ e ∈ C₁, b e) + (∑ e ∈ C₂, b e))) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, sequential_gap_eq_max_and_avg_counterexample.{0, 0}.2.2.1,
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, sequential_gap_eq_max_and_avg_counterexample.{0, 0}.2.2.1,
     ripple_gap_eq_six, ?_⟩
   · intro K _ _ _ ι _ _ m c χ μ w hw_nn hw_sum hμ_nn hprim
     exact complementary_slackness_ties_fractional_support c χ μ w hw_nn hw_sum hμ_nn hprim
   · intro K _ _ _ ι _ m c χ μ s_conf hconf U hU ρ hρ
     exact augmented_dirichlet_strictly_separates_confined c χ μ hconf U hU hρ
+  · intro K _ _ _ ι m c χ μ ρ s hconf
+    exact augHeight_eq_linLagr_of_confined c χ μ ρ hconf
   · intro K _ _ _ ι m c χ μ ρ s hz
     exact augHeight_eq_cost_of_zero_char c χ μ ρ hz
   · intro K _ _ _ ι _ _ m c χ μ ρ s hu hρ
