@@ -22,3 +22,7 @@ Siblings, no overlap: qou-8ont (weak amplitude, PR 13160), qou-xp08 (Bridge A, P
 
 Done when the tower's place in a degree-0 mass ratio is derived (or put to the owner) and the remainder is closed or
 recorded as open with its single input named.
+
+2026-12-08 01:00Z: draft PR #13224. Part 2 (e43a68b2f, prereg 680ccdb1d): L_q not derived (period readings wrong way;
+q-step h is first order, excluded); tower placement settled (jet-tower-convergence: tower on binding differences, free
+electron none); shunts negative. Remaining second-order homes: t/3, [2]/2, the tower amplitude reading.
