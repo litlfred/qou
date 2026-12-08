@@ -43,6 +43,18 @@ TEMPLATE="$FA/folio-assistant-sci/adapters/paper/latex/paper-preamble.tex"
 LAYOUT="$ROOT/folio/$PAPER/latex/layout.tex"
 [ -f "$TEMPLATE" ] || { echo "missing $TEMPLATE — run scripts/setup-folio-assistant.sh" >&2; exit 2; }
 command -v latexmk >/dev/null || { echo "latexmk not found — install TeX Live" >&2; exit 2; }
+# Ensure T2A Cyrillic encoding definitions and LH metrics (t2aenc.def, t2acmr.fd)
+# are present for "Задачи: ..." section headings; cm-super Type 1 outlines are
+# already installed by paper-pdf.yml.
+if command -v kpsewhich >/dev/null && ! kpsewhich t2aenc.def >/dev/null 2>&1; then
+  if [ "${GITHUB_ACTIONS:-}" = "true" ] && command -v sudo >/dev/null && command -v apt-get >/dev/null; then
+    echo "==> installing texlive-lang-cyrillic for T2A Cyrillic section headings"
+    sudo apt-get install -y -q --no-install-recommends texlive-lang-cyrillic
+  elif command -v tlmgr >/dev/null; then
+    echo "==> installing cyrillic, lh, lhcyr via tlmgr for T2A Cyrillic section headings"
+    tlmgr install cyrillic lh lhcyr || true
+  fi
+fi
 
 mkdir -p "$OUT"
 # Clean any previous paper's generated chapters, .aux/.bbl/.fdb_latexmk, and
@@ -143,6 +155,31 @@ BUILD_DATE=$(git -C "$ROOT" show -s --format=%cs HEAD)
 \DeclareUnicodeCharacter{FB02}{fl}
 \DeclareUnicodeCharacter{021A}{\unitextsafe{\c T}}
 \DeclareUnicodeCharacter{021B}{\unitextsafe{\c t}}
+% UTF-8 Russian Cyrillic ("Задачи: ...") + accented French ("Compléments ...")
+% across every paper built by build-paper-pdf.sh (idempotent with layout.tex).
+\makeatletter
+\@ifundefined{folio@cyrillic@ready}{%
+  \gdef\folio@cyrillic@ready{1}%
+  \IfFileExists{t2aenc.def}{%
+    \usepackage[T2A,T1]{fontenc}%
+    \@for\folio@cyr:={%
+      CYRA,cyra,CYRB,cyrb,CYRV,cyrv,CYRG,cyrg,CYRD,cyrd,%
+      CYRE,cyre,CYRYO,cyryo,CYRZH,cyrzh,CYRZ,cyrz,CYRI,cyri,%
+      CYRISHRT,cyrishrt,CYRK,cyrk,CYRL,cyrl,CYRM,cyrm,CYRN,cyrn,%
+      CYRO,cyro,CYRP,cyrp,CYRR,cyrr,CYRS,cyrs,CYRT,cyrt,%
+      CYRU,cyru,CYRF,cyrf,CYRH,cyrh,CYRC,cyrc,CYRCH,cyrch,%
+      CYRSH,cyrsh,CYRSHCH,cyrshch,CYRHRDSN,cyrhrdsn,CYRERY,cyrery,%
+      CYRSFTSN,cyrsftsn,CYREREV,cyrerev,CYRYU,cyryu,CYRYA,cyrya,%
+      CYRIE,cyrie,CYRII,cyrii,CYRYI,cyryi,CYRUSHRT,cyrushrt,%
+      CYRDJE,cyrdje,CYRGUP,cyrgup,CYRDZE,cyrdze,CYRJE,cyrje,%
+      CYRLJE,cyrlje,CYRNJE,cyrnje,CYRTSHE,cyrtshe,CYRDZHE,cyrdzhe,%
+      textnumero%
+    }\do{%
+      \expandafter\DeclareTextSymbolDefault\csname\folio@cyr\endcsname{T2A}%
+    }%
+  }{}%
+}{}
+\makeatother
 \InputIfFileExists{lean-doc-links.tex}{}{}
 TEX
 } > "$PRE"
