@@ -1,8 +1,8 @@
 {
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<block .ts path>; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
-  "structural": 127,
-  "agreement": 557
+  "structural": 124,
+  "agreement": 554
  },
  "baseline": {
   "agreement|folio/fothleitner2003-quaternionic-flags/quatrisson-structures/rank-divisible-by-four.ts": "unreviewed",
@@ -457,14 +457,11 @@
   "agreement|folio/quantum-observable-universe/quantum-networks-and-entanglement/electrical-network-constructive-strata.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/quantum-networks-and-entanglement/facet-stellar-area-split.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/quantum-networks-and-entanglement/high-energy-impact-folding-rebound.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/quantum-networks-and-entanglement/huygens-q-geodesic-caustic-and-belt-folding.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/quantum-networks-and-entanglement/kennelly-stellar-exact.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/quantum-networks-and-entanglement/kenyon-angle-divided-powers.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/quantum-networks-and-entanglement/kron-groebner-elimination.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/quantum-networks-and-entanglement/kron-tower-resistance.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/quantum-networks-and-entanglement/q-cell-fcc-deficit-closed-form.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/quantum-networks-and-entanglement/qem-cartan-line-projection.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/quantum-networks-and-entanglement/spectral-loop-current-scale-bridge.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/quantum-networks-and-entanglement/suq2-kirchhoff-gyrator-right-hand-rule.ts": "unreviewed",
@@ -585,10 +582,7 @@
   "structural|folio/quantum-observable-universe/eightfold-way/quantum-schur-weyl-duality.ts": "no-lean,cites-but-no-provedIn",
   "structural|folio/quantum-observable-universe/eightfold-way/quantum-weight-multiplicities.ts": "no-lean,cites-but-no-provedIn",
   "structural|folio/quantum-observable-universe/fluid-dynamics/discrete-vortex-spectrum.ts": "no-narrative-proof",
-  "structural|folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.ts": "no-narrative-proof",
-  "structural|folio/quantum-observable-universe/fluid-dynamics/p4-universality.ts": "conjecture-untracked",
   "structural|folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.ts": "no-narrative-proof",
-  "structural|folio/quantum-observable-universe/fluid-dynamics/vorticity-lower-bound.ts": "conjecture-untracked",
   "structural|folio/quantum-observable-universe/information-theory/composite-crossing-parity.ts": "conjecture-untracked",
   "structural|folio/quantum-observable-universe/information-theory/p-bandwidth-bound.ts": "conjecture-untracked",
   "structural|folio/quantum-observable-universe/information-theory/photon-threading-mass.ts": "no-narrative-proof",
