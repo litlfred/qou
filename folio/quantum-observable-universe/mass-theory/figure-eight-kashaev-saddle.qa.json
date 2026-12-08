@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e4e712ed43ac",
+          "ts": "ae08ac14cb2b",
+          "lean": "ae5622e72f80",
+          "lean_statement": "307e4e0b4d85"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:09.982Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Items map onto FigureEightVolumeSaddle: kashaevProd_eq_sin, two_sub_two_cos_two_mul, log_kashaevProd (item 1, k < N); log_sup_le_log_kashaev, log_kashaev_le_log_add, one_le_sup_kashaevProd (item 2, N ≥ 1); saddle_critical_point, saddle_critical_point_two_pi (item 3, 2 sin(θ/2) = 1 exactly at π/3, 5π/3 on (0,2π)); neg_Cl_2_pi_div_three_le (−Cl₂(π/3) ≤ Cl₂(θ) on [0,2π], the lean.ref) and neg_two_Cl_2_le for the remaining bounds. Sorry-free (the word occurs only in comments).",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:38:09.982Z"
+}

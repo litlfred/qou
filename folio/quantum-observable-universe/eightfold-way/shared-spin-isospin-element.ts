@@ -10,4 +10,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.StandardModel.NucleonMagneticMoment.SharedSpinIsospinElement" },
   uses: ["def:constituent-magnetic-moment"],
   tags: ["magnetic-moment", "axial-coupling", "nucleon"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Tracked by bean qou-wk5c (open work on this conjecture)." },
+  ],
 });
