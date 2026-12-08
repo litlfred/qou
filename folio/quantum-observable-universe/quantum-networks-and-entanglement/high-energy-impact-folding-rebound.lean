@@ -20,6 +20,7 @@ open MathlibExt.Electrical
 open QOU.Core.ElectricalFoldingRebound
 open _root_.QStep
 open YekutieliIntegration
+open QOU.QBeta.IotaOddSaddleOffsetAmphichiral
 
 /-- **High-energy impact $q$-tetrahedron folding, Non-Abelian Yekutieli Stokes folding cost,
 network-pleating stiffening, and two-stage rebound (`prop:high-energy-impact-folding-rebound`).** -/
@@ -81,11 +82,23 @@ theorem high_energy_impact_folding_rebound :
        0 < hingeFoldEnergy K_L K_R) ∧
     (∀ {G : Type*} [Group G] (tail : List G) (W₁ W₂ H₁ H₂ : G),
        holonomy (tail ++ (tail.map (·⁻¹)).reverse) = 1 ∧
+       (W₁ * H₁ * W₁⁻¹) * (W₂ * H₂ * W₂⁻¹)
+         = W₁ * (H₁ * ((W₁⁻¹ * W₂) * H₂ * (W₁⁻¹ * W₂)⁻¹)) * W₁⁻¹ ∧
        ((W₁ * H₁ * W₁⁻¹) * (W₂ * H₂ * W₂⁻¹) = 1 ↔
          (W₁⁻¹ * W₂) * H₂ * (W₁⁻¹ * W₂)⁻¹ = H₁⁻¹)) ∧
     (∀ {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
        {q qinv : K}, q * qinv = 1 → 0 < q → q ≠ 1 →
        (5 / 3 : K) < 1 + qIntSym q qinv 2 / 3) ∧
+    -- Item 1: the hinge Stokes bound for all orthogonal transports, positive when `H₁ ≠ H₂`.
+    (∀ {n K : Type*} [Fintype n] [DecidableEq n]
+       [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+       {U₁₂ U₂₀ U₀₁ U₂₃ U₃₁ U₀₃ : Matrix n n K},
+       IsOrthMatrix U₁₂ → IsOrthMatrix U₂₀ → IsOrthMatrix U₀₁ →
+       IsOrthMatrix U₂₃ → IsOrthMatrix U₃₁ → IsOrthMatrix U₀₃ →
+       (1 / 4 : K) * frobNormSq (1 - (U₁₂ * U₂₀ * U₀₁) * (U₁₂ * U₂₃ * U₃₁)ᵀ) ≤
+           hingeFoldEnergy (U₀₁ᵀ * U₀₃ * U₃₁) (U₂₀ * U₀₃ * U₂₃ᵀ) ∧
+         (U₁₂ * U₂₀ * U₀₁ ≠ U₁₂ * U₂₃ * U₃₁ →
+           0 < hingeFoldEnergy (U₀₁ᵀ * U₀₃ * U₃₁) (U₂₀ * U₀₃ * U₂₃ᵀ))) ∧
     -- Supplementary clauses. Item 1: covariant parallel wing frustration identity.
     (∀ {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
        (B : M →ₗ[R] M →ₗ[R] R) (T₁₃ T₁₀ T₂₃ T₂₀ T₀₃ : M ≃ₗ[R] M)
@@ -114,11 +127,21 @@ theorem high_energy_impact_folding_rebound :
          u₁ + u₂ + u₃ - (u₁ * u₂ + u₁ * u₃ + u₂ * u₃) + u₁ * u₂ * u₃ ∧
        1 - K₁ * K₂ * K₃ = (1 - K₁) + K₁ * (1 - K₂) + K₁ * K₂ * (1 - K₃) ∧
        u₁ * u₂ - u₂ * u₁ = K₁ * K₂ - K₂ * K₁) ∧
-    (∀ {K : Type*} [Field K] [CharZero K],
-       let c_base : K := 1
-       let β_tent : K := 1 * 1 / (1 + 1 + 1)
-       let w_edge : K := c_base * β_tent / (c_base + β_tent)
-       β_tent = 1 / 3 ∧ c_base + β_tent = 4 / 3 ∧ w_edge = 1 / 4 ∧ 3 * w_edge = 3 / 4) ∧
+    -- Item 2: Kron (star–mesh) elimination of the apex `v₀` of unit `K₄`, over a commutative
+    -- ring with `3 * dinv = 1`: tent leg `dinv`, merged base conductance `3 * (1 + dinv) = 4`,
+    -- harmonic weight `4 * w = 1` (`4 * (3 * w) = 3` over the three base edges), and the reduced
+    -- Laplacian agrees with that of `K₄` on every potential harmonic at the apex.
+    (∀ {R : Type*} [CommRing R] {dinv : R}, 3 * dinv = 1 →
+       let c : Fin 4 → Fin 4 → R := fun x y => if x = y then 0 else 1
+       MathlibExt.Electrical.degree c 0 * dinv = 1 ∧
+       (∀ i j : Fin 4, i ≠ 0 → j ≠ 0 → i ≠ j →
+         c i 0 * c 0 j * dinv = dinv ∧
+         3 * starMesh c 0 dinv i j = 4 ∧
+         ∀ w : R, starMesh c 0 dinv i j * w = c i j * (c i 0 * c 0 j * dinv) →
+           4 * w = 1 ∧ 4 * (3 * w) = 3) ∧
+       (∀ ψ : Fin 4 → R, ψ 0 = dinv * ∑ y ∈ Finset.univ.erase 0, c 0 y * ψ y → ∀ x : Fin 4,
+         ∑ y ∈ Finset.univ.erase 0, starMesh c 0 dinv x y * (ψ x - ψ y) =
+           ∑ y, c x y * (ψ x - ψ y))) ∧
     (∀ {n K : Type*} [Fintype n] [DecidableEq n]
        [Field K] [LinearOrder K] [IsStrictOrderedRing K]
        {g₁ g₂ g₃ b₁₂ b₂₃ b₃₁ : Matrix n n K},
@@ -165,12 +188,11 @@ theorem high_energy_impact_folding_rebound :
     (∀ {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {S ΔE E_cm : K},
        1 < S → 0 < E_cm →
        (1 < S * (1 - ΔE / E_cm) ↔ S / (S - 1) * ΔE < E_cm)) ∧
-    -- Item 4: two-stage fold-then-rebound and the four collision regimes.
+    -- Item 4: super-threshold fold-then-rebound arithmetic.
     (∀ {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W] [Nonempty V]
        {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
        (N : Network V K) {π : V → W}, N.Liouville → Function.Surjective π →
        ∀ {a b : V}, π a ≠ π b → ∀ {ΔE_fold : K}, 0 < ΔE_fold →
-       (∀ {E_cm : K}, E_cm < ΔE_fold → foldRestitutionSq ΔE_fold E_cm = 1) ∧
        foldRestitutionSq ΔE_fold ΔE_fold = 0 ∧
        (∀ {E_cm : K}, ΔE_fold < E_cm →
          0 < foldRestitutionSq ΔE_fold E_cm ∧
@@ -178,6 +200,19 @@ theorem high_energy_impact_folding_rebound :
          reboundKinetic ΔE_fold E_cm + ΔE_fold = E_cm ∧
          N.effCond a b ≤ (N.pleat π).effCond (π a) (π b)) ∧
        (∀ (E_cm : K), generalOutgoingKinetic E_cm ΔE_fold (E_cm - ΔE_fold) = 0)) ∧
+    -- Item 3: Dirichlet pullback over a commutative ring; pleating keeps connectivity and the
+    -- Liouville property.
+    (∀ {V W R : Type*} [Fintype V] [Fintype W] [DecidableEq W] [CommRing R]
+       (N : RNetwork V R) (π : V → W) (ψ : W → R),
+       (∑ u : W, ψ u * (N.pleat π).lap ψ u) = ∑ x : V, ψ (π x) * N.lap (ψ ∘ π) x) ∧
+    (∀ {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
+       {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+       (N : Network V K) {π : V → W}, Function.Surjective π →
+       (N.Connected → (N.pleat π).Connected) ∧ (N.Liouville → (N.pleat π).Liouville)) ∧
+    -- Item 1: at `q = 1` the Cayley connection is trivial and the hinge-folding cost vanishes.
+    (∀ {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K],
+       hingeFoldEnergy ((cayleySO2 (0 : K))ᵀ * 1 * cayleySO2 (-0))
+         (cayleySO2 (0 : K) * 1 * (cayleySO2 (-0))ᵀ) = 0) ∧
     -- Item 5: tail-invariant folding cost, series tail cancellation, bipyramid conductances.
     (∀ {A M : Type*} [Ring A] [StarRing A] {W : A},
        star W * W = 1 → W * star W = 1 → ∀ (H : A) (τ : A → M),
@@ -203,21 +238,50 @@ theorem high_energy_impact_folding_rebound :
        ((5 : ℤ) - 9 + 7 - 2 = 1 ∧ (5 : ℤ) - 10 + 9 - 3 = 1) ∧
        N_bip.effCond 0 1 = 3 / two_q ∧
        N_p23.effCond 0 1 = (3 + two_q) / two_q ∧
-       N_p23.effCond 0 1 / N_bip.effCond 0 1 = 1 + two_q / 3) := by
+       N_p23.effCond 0 1 / N_bip.effCond 0 1 = 1 + two_q / 3) ∧
+    -- Item 5: amphichiral equatorial facet. Under the chirality swap `ι (a, b) = (b, a)` with
+    -- `offset ι v = ½ (v - ι v)`, every diagonal pair has offset `0`; the chiral spoke pair
+    -- `(q, qinv)` has `ι`-odd difference `q - qinv`, and adding its `ι`-image gives the
+    -- `ι`-fixed pair `([2]_q, [2]_q)` with offset `0`.
+    (∀ {R : Type*} [CommRing R] [Invertible (2 : R)] (a q qinv : R),
+       offset (chiralitySwapLM (R := R)) (a, a) = 0 ∧
+       ((q, qinv) - chiralitySwapLM (q, qinv)).1 = stepTwo q qinv ∧
+       (q, qinv) + chiralitySwapLM (q, qinv) = (qIntSym q qinv 2, qIntSym q qinv 2) ∧
+       offset (chiralitySwapLM (R := R)) ((q, qinv) + chiralitySwapLM (q, qinv)) = 0) ∧
+    -- Item 5: bipyramid holonomy split and the lens holonomy across the equatorial edge `(v₁, v₂)`.
+    (∀ {G : Type*} [Group G] (g_pos_1 g_pos_2 g_pos_3 g_neg_1 g_neg_2 g_neg_3 b₁₂ b₂₃ b₃₁ : G),
+       let K_pos_12 := g_pos_1⁻¹ * holonomy [g_pos_1, b₁₂, g_pos_2⁻¹] * g_pos_1
+       let K_pos_23 := g_pos_1⁻¹ * holonomy [g_pos_2, b₂₃, g_pos_3⁻¹] * g_pos_1
+       let K_pos_31 := g_pos_1⁻¹ * holonomy [g_pos_3, b₃₁, g_pos_1⁻¹] * g_pos_1
+       let K_neg_12 := g_neg_1⁻¹ * holonomy [g_neg_1, b₁₂, g_neg_2⁻¹] * g_neg_1
+       let K_neg_23 := g_neg_1⁻¹ * holonomy [g_neg_2, b₂₃, g_neg_3⁻¹] * g_neg_1
+       let K_neg_31 := g_neg_1⁻¹ * holonomy [g_neg_3, b₃₁, g_neg_1⁻¹] * g_neg_1
+       let H_eq := holonomy [b₁₂, b₂₃, b₃₁]
+       let L₁₂ := K_pos_12 * K_neg_12⁻¹
+       K_pos_12 * K_pos_23 * K_pos_31 = H_eq ∧
+       K_neg_12 * K_neg_23 * K_neg_31 = H_eq ∧
+       (K_pos_12 * K_pos_23 * K_pos_31) * (K_neg_12 * K_neg_23 * K_neg_31)⁻¹ = 1 ∧
+       L₁₂ = b₁₂ * (g_pos_2⁻¹ * g_pos_1) * (g_neg_1⁻¹ * g_neg_2) * b₁₂⁻¹ ∧
+       (g_pos_1 = g_neg_1 ∧ g_pos_2 = g_neg_2 → L₁₂ = 1)) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
+    fun h₁₂ h₂₀ h₀₁ h₂₃ h₃₁ h₀₃ =>
+      (qTetrahedron_hinge_frob_stokes_bound h₁₂ h₂₀ h₀₁ h₂₃ h₃₁ h₀₃).2,
     fun B T₁₃ T₁₀ T₂₃ T₂₀ T₀₃ c₁₃ c₁₀ c₂₃ c₂₀ ψ₁ ψ₂ ψ₃ =>
       qTetrahedron_hinge_fold_cost B T₁₃ T₁₀ T₂₃ T₂₀ T₀₃ c₁₃ c₁₀ c₂₃ c₂₀ ψ₁ ψ₂ ψ₃,
     fun K₁ K₂ K₃ => yekutieli_kite_ring_telescoping K₁ K₂ K₃,
-    unitK4_kron_apex_harmonic_weights,
+    ?_,
     fun hg₁ hg₂ hg₃ hb₁₂ hb₂₃ hb₃₁ =>
       (kron_apex_frob_stokes_bound hg₁ hg₂ hg₃ hb₁₂ hb₂₃ hb₃₁).2.1,
     ?_, unitK4_hinge_anisotropy_tensor,
     fun hq hq1 _ => chiral_qTetrahedron_stiffening_closed_forms hq hq1, ?_,
-    fun N _ hL hπ _ _ hπab _ hΔ => four_regime_collision_classification N hL hπ hπab hΔ,
+    fun N _ hL hπ _ _ hπab _ hΔ => (four_regime_collision_classification N hL hπ hπab hΔ).2,
+    fun N π ψ => RNetwork.pleat_dirichlet_pullback_eq N π ψ,
+    fun N _ hπ => ⟨fun hN => N.pleat_connected hN hπ, fun hL => N.pleat_liouville hL hπ⟩,
+    ?_,
     fun hWl hWr H τ hcyc => yekutieli_kite_folding_cost_tail_invariant hWl hWr H τ hcyc,
     kite_tail_series_resistance_cancels_in_stiffening_drop,
     fun hkcl c_eq i j => bipyramid_equatorial_kcl_equipotential_zero_abelian_current hkcl c_eq i j,
-    ?_⟩
+    ?_, ?_, ?_⟩
   · intro G _ U₁₂ U₂₀ U₀₁ U₂₃ U₃₁ U₀₃
     have h := qTetrahedron_hinge_yekutieli_stokes U₁₂ U₂₀ U₀₁ U₂₃ U₃₁ U₀₃
     exact ⟨h.1, h.2.1⟩
@@ -241,13 +305,34 @@ theorem high_energy_impact_folding_rebound :
     exact ⟨hc.2.1, hc.2.2⟩
   · intro G _ tail W₁ W₂ H₁ H₂
     exact ⟨(huygens_tail_pure_rebound_holonomy_one tail).1,
+      (two_colliding_kites_relative_tail_alignment W₁ W₂ H₁ H₂).1,
       (two_colliding_kites_relative_tail_alignment W₁ W₂ H₁ H₂).2⟩
   · intro K _ _ _ q qinv hq hq_pos hq_ne
     have hb := bipyramid_conductance_and_pachner23_stiffening hq hq_pos hq_ne
       (fun _ _ => 0) (fun _ _ => rfl) (fun _ _ => le_rfl)
     rw [← hb.2.2.2.1]
     exact hb.2.2.2.2.2
-
+  · intro R _ dinv h3
+    have hd : MathlibExt.Electrical.degree
+        (fun x y : Fin 4 => if x = y then (0 : R) else 1) 0 * dinv = 1 := by
+      simp [MathlibExt.Electrical.degree, Finset.sum_erase_eq_sub, Fin.sum_univ_four]
+      linear_combination h3
+    refine ⟨hd, ?_, fun ψ hψ x => ?_⟩
+    · intro i j hi hj hij
+      simp only [starMesh, if_neg hi, if_neg (Ne.symm hj), if_neg hij]
+      refine ⟨by ring, by linear_combination h3, fun w hw => ?_⟩
+      have h4 : 4 * w = 1 := by linear_combination 3 * hw - (w - 1) * h3
+      exact ⟨h4, by linear_combination 3 * h4⟩
+    · -- Star–mesh at the level of potentials: eliminating `v₀` with `ψ v₀` its harmonic mean.
+      set c : Fin 4 → Fin 4 → R := fun x y => if x = y then 0 else 1
+      rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ (0 : Fin 4))]
+      have e : ∀ y, starMesh c 0 dinv x y * (ψ x - ψ y)
+          = c x y * (ψ x - ψ y) + c x 0 * dinv * (c 0 y * ψ x - c 0 y * ψ y) := by
+        intro y; simp only [starMesh]; ring
+      simp_rw [e, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_sub_distrib,
+        ← Finset.sum_mul]
+      rw [show ∑ y ∈ Finset.univ.erase 0, c 0 y = MathlibExt.Electrical.degree c 0 from rfl, hψ]
+      linear_combination (c x 0 * ψ x) * hd
   · intro K _ _ _
     have hk := unitK4_hinge_pleat_conductance_jump (K := K)
     exact ⟨hk.2.2.2.1, hk.2.2.2.2.1, hk.2.2.2.2.2.2.2.1, hk.2.2.2.2.2.2.2.2.1⟩
@@ -265,9 +350,19 @@ theorem high_energy_impact_folding_rebound :
       have : S * ΔE / E_cm < S - 1 := by
         rw [div_lt_iff₀ hE]; linarith
       linarith
+  · intro K _ _ _
+    have hc := cayley_qTetrahedron_hinge_energy_closed_form (K := K) (q := 2) (qinv := 1 / 2)
+      (by norm_num) (by norm_num)
+    exact hc.1
   · intro K _ _ _ q qinv hq hq_pos hq_ne c_eq heq_symm heq_nn _
     have hb := bipyramid_conductance_and_pachner23_stiffening hq hq_pos hq_ne c_eq heq_symm heq_nn
     exact ⟨hb.1, hb.2.1, hb.2.2.1, hb.2.2.2.1⟩
+  · intro R _ _ a q qinv
+    have h := huygens_contact_origin_zero_and_amphichiral_offset_zero (R := R) 0 a q qinv
+    exact ⟨h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
+  · intro G _ g_pos_1 g_pos_2 g_pos_3 g_neg_1 g_neg_2 g_neg_3 b₁₂ b₂₃ b₃₁
+    exact bipyramid_yekutieli_holonomy_split g_pos_1 g_pos_2 g_pos_3 g_neg_1 g_neg_2 g_neg_3
+      b₁₂ b₂₃ b₃₁
 
 end QOU.QuantumNetworks
 
