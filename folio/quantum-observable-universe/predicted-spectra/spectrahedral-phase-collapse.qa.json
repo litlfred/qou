@@ -1408,6 +1408,25 @@
         "reviewed_at": "2026-06-24T12:30:00.000Z",
         "reviewed_sha": "03b119a9208ce37fec25a817d3a2f75d75507443",
         "notes": "Resolved Lean decl is source sorry-free (folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean); stale agent flag refreshed (sorry discharged after prior review)."
+      },
+      {
+        "field_hash": {
+          "md": "de55b5953372",
+          "ts": "39524be768bf",
+          "lean": "62a768823d37",
+          "lean_statement": "711267b2b8a4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:42.371Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "lean.ref spectrahedral_phase_collapse (sibling .lean:20, same in lean/QOU/MassTheory/spectrahedral_phase_collapse.lean:20) proves only: u>0 and u^3+u-1=0 imply det(gramMatrix u)=0. The statement (md:4-16) claims that on u>0 the form degenerates at EXACTLY two points, u=1/psi and u=1, with multiplicities 5 and 1. The Lean has neither the converse (det=0 -> u in {1/psi,1}), nor the zero at u=1, nor multiplicities. The narrative proof (spectrahedral-phase-collapse-proof.md) does prove the full iff from the factorisation (gramMatrix_det_eq_factorization, GramMatrixH3Symbolic.lean:514, sorry-free) and positivity of the other factors, so narrative and Lean argue different-strength results. Also outside the Lean: u0 = sqrt(q0) ~ 1.0536 (md:18) is a calibrated value, and the convention-D identical vanishing (md:30) is a different declaration (gramMatrixD_det_eq_zero). Both files compile sorry-free.",
+        "notes": "Add theorem: for u>0, det(gramMatrix u)=0 <-> u=1 or u^3+u-1=0 (from gramMatrix_det_eq_factorization; the factor-positivity steps already exist in hadronic_melt_at_supergolden), plus the multiplicity statement as a factorisation with (u^3+u-1)^5 and (u-1)^1 and nonvanishing cofactor at each root; point lean.ref at it. Move the u0 decimal to a remark."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2946,6 +2965,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:18:23.015Z",
+  "updated_at": "2026-12-07T23:37:42.371Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
