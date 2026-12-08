@@ -1,12 +1,14 @@
 ---
 # qou-p1yv
 title: 'RC drain: alexander-theorem (agreement unreviewed)'
-status: in-progress
+status: todo
 type: task
+priority: normal
 tags:
     - result-completeness
+    - rc-vacuous
 created_at: 2026-12-07T23:47:38Z
-updated_at: 2026-12-07T23:47:38Z
+updated_at: 2026-12-08T00:01:22Z
 parent: qou-kmab
 ---
 
@@ -14,3 +16,6 @@ folio/quantum-observable-universe/braids-and-knots/alexander-theorem.ts — resu
 
 ## Done when
 The block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.
+
+
+Review 2026-12-08: FAIL (vacuous), recorded in alexander-theorem.qa.json. AlexanderTheorem is an unproved Prop over a geometry-free LinkModel. Fix: provedIn alexander1923 (case c), or build a PL link carrier and prove surjectivity. Math fix: ask the owner on a card first.

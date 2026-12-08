@@ -1,12 +1,14 @@
 ---
 # qou-22jr
 title: 'RC drain: meridian-holonomy-boost (agreement unreviewed)'
-status: in-progress
+status: todo
 type: task
+priority: normal
 tags:
     - result-completeness
+    - rc-disagree
 created_at: 2026-12-07T23:47:45Z
-updated_at: 2026-12-07T23:47:45Z
+updated_at: 2026-12-08T00:01:32Z
 parent: qou-kmab
 ---
 
@@ -14,3 +16,6 @@ folio/quantum-observable-universe/braids-and-knots/meridian-holonomy-boost.ts â€
 
 ## Done when
 The block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.
+
+
+Review 2026-12-08: FAIL (disagree), recorded in meridian-holonomy-boost.qa.json. lean.ref is the hyperbola identity only; addition laws barEven_mul, barOdd_mul unreferenced. Fix: bundle. Math fix: ask the owner on a card first.
