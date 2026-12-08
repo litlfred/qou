@@ -290,6 +290,9 @@
 \DeclareUnicodeCharacter{FB02}{fl}
 \DeclareUnicodeCharacter{021A}{\unitextsafe{\c T}}
 \DeclareUnicodeCharacter{021B}{\unitextsafe{\c t}}
+\makeatletter
+\@ifundefined{folio@cyrillic@ready}{\gdef\folio@cyrillic@ready{1}\IfFileExists{t2aenc.def}{\usepackage[T2A,T1]{fontenc}\@for\folio@cyr:={CYRA,cyra,CYRB,cyrb,CYRV,cyrv,CYRG,cyrg,CYRD,cyrd,CYRE,cyre,CYRYO,cyryo,CYRZH,cyrzh,CYRZ,cyrz,CYRI,cyri,CYRISHRT,cyrishrt,CYRK,cyrk,CYRL,cyrl,CYRM,cyrm,CYRN,cyrn,CYRO,cyro,CYRP,cyrp,CYRR,cyrr,CYRS,cyrs,CYRT,cyrt,CYRU,cyru,CYRF,cyrf,CYRH,cyrh,CYRC,cyrc,CYRCH,cyrch,CYRSH,cyrsh,CYRSHCH,cyrshch,CYRHRDSN,cyrhrdsn,CYRERY,cyrery,CYRSFTSN,cyrsftsn,CYREREV,cyrerev,CYRYU,cyryu,CYRYA,cyrya,CYRIE,cyrie,CYRII,cyrii,CYRYI,cyryi,CYRUSHRT,cyrushrt,CYRDJE,cyrdje,CYRGUP,cyrgup,CYRDZE,cyrdze,CYRJE,cyrje,CYRLJE,cyrlje,CYRNJE,cyrnje,CYRTSHE,cyrtshe,CYRDZHE,cyrdzhe,textnumero}\do{\expandafter\DeclareTextSymbolDefault\csname\folio@cyr\endcsname{T2A}}}{}}{}
+\makeatother
 \InputIfFileExists{lean-doc-links.tex}{}{}
 
 \newcommand{\LM}{\mathbf{LM}}  \newcommand{\LC}{\mathbf{LC}}  \newcommand{\LT}{\mathbf{LT}}  
@@ -298,7 +301,7 @@
 
 \title{Unital Gröbner Bases over Arbitrary Commutative Ground Rings}
 \author{Frederick Leitner}
-\date{2026-12-08 (commit \href{https://github.com/litlfred/qou/commit/ab5a72ae5430ebde3f51c5c5b791fbd9520af07f}{\texttt{ab5a72ae5}})}
+\date{2026-12-08 (commit \href{https://github.com/litlfred/qou/commit/26f3d62f13591f0b652263aecd56f46c2400dbf0}{\texttt{26f3d62f1}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -321,7 +324,7 @@
 \else
   {\large Frederick Leitner}\\[0.4em]
 \fi
-{\large 2026-12-08 (commit \href{https://github.com/litlfred/qou/commit/ab5a72ae5430ebde3f51c5c5b791fbd9520af07f}{\texttt{ab5a72ae5}})}
+{\large 2026-12-08 (commit \href{https://github.com/litlfred/qou/commit/26f3d62f13591f0b652263aecd56f46c2400dbf0}{\texttt{26f3d62f1}})}
 \end{center}
 
 \vspace{0.8em}
