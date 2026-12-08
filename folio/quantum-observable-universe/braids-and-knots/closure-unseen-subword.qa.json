@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "97a08068e53c",
+          "ts": "ea6a03429781",
+          "lean": "e04d110682cb",
+          "lean_statement": "02e50bf4894c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:24.912Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref QOU.BraidsAndKnots.ClosureUnseen.unseen_iff (lean/BraidKnotOctonion/ClosureUnseen.lean:73) states only item (1): 'Unseen a b <-> a - b ∈ commSpan R A'. Items (2) (unseen_conj, :91) and (3) (ricochet :269, bell_pairing :276) are proved sorry-free in the same file but are not the referenced declaration, so the named Lean statement is strictly weaker than the three-item proposition. Content agrees and is non-vacuous; only the reference is partial.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:52:24.912Z"
+}
