@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:braid-stiffness-damping",
-  lean: { ref: "qou:QOU.BraidsAndKnots.BraidMechanics.fusion_stiffness" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.BraidMechanics.braid_stiffness_damping" },
   title: "Stiffness, damping and dissipation in the braid operations",
   uses: ["prop:colour-ladder-massive-kenyon-chain", "tbl:braid-operation-dispersion-table-data"],
   cites: ["koekoek-lesky-swarttouw2010", "jucys1974", "murphy1981"],

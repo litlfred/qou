@@ -197,4 +197,36 @@ theorem qHermite_spring_pos_bar {q : ℝ} (hq : 1 < q) {n : ℕ} (hn : 1 ≤ n) 
 
 end Archimedean
 
+/-- **`prop:braid-stiffness-damping`, items 1–4.** Over a field `R` with `q ≠ 0`:
+(1) the stiffness family, (2) the Hecke damped oscillator, its bar image and critical damping,
+(3) the open Temperley–Lieb chain's zero mode and interior plane waves; and over `ℝ` with
+`q > 0`, `q ≠ 1` (4): positive gap, no resonance, bounded response, dissipation of a resolvent
+step, and the signs of the `q`-Hermite springs for `q > 1`. -/
+theorem braid_stiffness_damping {R : Type*} [Field R] (q : R) (hq : q ≠ 0) :
+    (2 - (q + q⁻¹) = -(q * (1 - q⁻¹) ^ 2) ∧ 2 - (q ^ 2 + q⁻¹ ^ 2) = -stiffness q ∧
+      (∀ x : R, x ≠ 0 → x ^ 2 + (x ^ 2)⁻¹ - 2 = stiffness x) ∧
+      (∀ t : R, t ≠ 0 → t ^ 2 * (1 - (t ^ 2)⁻¹) ^ 2 = stiffness t)) ∧
+    (∀ s : R, (s - q) * (s + q⁻¹) = s ^ 2 + (-(q - q⁻¹)) * s + (-1) ∧
+      (s - q⁻¹) * (s + q⁻¹⁻¹) = s ^ 2 + (q - q⁻¹) * s + (-1)) ∧
+    (∀ x : R, (2 * (x - x⁻¹)) ^ 2 = 4 * stiffness x) ∧
+    (∀ N i : ℕ, tlOneFlip q N (fun j => q ^ j) i = 0) ∧
+    (∀ (ω : R), ω ≠ 0 → ∀ N i : ℕ, 0 < i → i + 1 < N →
+      tlOneFlip q N (fun j => ω ^ j) i = ((q + q⁻¹) - (ω + ω⁻¹)) * ω ^ i) ∧
+    (∀ r : ℝ, 0 < r → r ≠ 1 →
+      0 < r * (1 - r⁻¹) ^ 2 ∧
+      (∀ c : ℝ, c ≤ 1 → r * (1 - r⁻¹) ^ 2 ≤ (r + r⁻¹) - 2 * c ∧
+        ((r + r⁻¹) - 2 * c)⁻¹ ≤ (r * (1 - r⁻¹) ^ 2)⁻¹) ∧
+      (1 < r → ∀ n : ℕ, 1 ≤ n → 1 - r ^ n < 0 ∧ 0 < 1 - r⁻¹ ^ n)) ∧
+    (∀ x : ℝ, 0 ≤ x → 1 - ((1 + x)⁻¹) ^ 2 = x * (2 + x) / (1 + x) ^ 2 ∧
+      0 ≤ 1 - ((1 + x)⁻¹) ^ 2 ∧ 1 - ((1 + x)⁻¹) ^ 2 < 1) :=
+  ⟨⟨fusion_stiffness q hq, sigmaSq_stiffness q hq, jm_second_difference,
+      fusion_stiffness_sqrt⟩,
+    fun s => ⟨hecke_char_damped q s hq, hecke_char_bar q s hq⟩,
+    critical_damping_sq,
+    fun N i => tlOneFlip_zero_mode q hq N i,
+    fun ω hω N i h0 hN => tlOneFlip_plane_wave q ω hq hω N i h0 hN,
+    fun _ hr h1 => ⟨gap_pos hr h1, fun _ hc => ⟨no_resonance hr hc, response_le hr h1 hc⟩,
+      fun h _ hn => ⟨qHermite_spring_neg h hn, qHermite_spring_pos_bar h hn⟩⟩,
+    fun _ hx => resolvent_dissipation hx⟩
+
 end QOU.BraidsAndKnots.BraidMechanics
