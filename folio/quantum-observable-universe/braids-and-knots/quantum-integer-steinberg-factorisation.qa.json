@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c8d4635e6af8",
+          "ts": "6e8c7969810d",
+          "lean": "d18c5eaece84",
+          "lean_statement": "be94731e8621"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:11.747Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref QOU.QuantumGroup.u_steinberg (lean/QOU/QuantumGroup/QuantumIntegers.lean:131): over any Lean.Grind CommRing R, 'u t ((k+1)*(m+1)) = u t (k+1) * u (frob t k) (m+1)' with u the Chebyshev recursion u0=0, u1=1, u(n+2)=t u(n+1) − u n and frob t k = u t (k+2) − u t k. With ℓ = k+1 this is exactly the narrative identity for all ℓ ≥ 1, m ≥ 0, y = u_{ℓ+1} − u_{ℓ−1}. Proof is strong induction on m via u_shift (from the addition formula u_add and Cassini), as the narrative proof explains; sorry-free, non-vacuous. Divisibility [ℓ] | [ℓ(m+1)] is immediate from the factorisation. The Weyl/Frobenius-twist character reading is an interpretation of u_n, not separately formalised. The narrative proof is inline and explanatory.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:53:11.747Z"
+}

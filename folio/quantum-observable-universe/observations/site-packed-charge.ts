@@ -10,4 +10,11 @@ export default conjecture({
   title: "Nuclear charge sits on packed sites one bond apart",
   lean: { ref: "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge" },
   tags: ["coulomb", "nuclear-radius", "mirror-nuclei"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-ii93: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

@@ -1263,6 +1263,23 @@
         "severity": "major",
         "evidence": "Lean projects `Q.adjoint_vanishing`, which is self-assuming, and `Subsingleton (𝟙 ⟶ Ad)` is not a Chern-class statement. The proof restates its hypothesis. \"k = 0 ⇒ generic q suffices\" contradicts the proof's own q = e^{πi/(k+h^∨)}, which at k = 0 is a root of unity.",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "098fa11803a7",
+          "ts": "c6e9ab6ec472",
+          "lean": "9f54e393e29a",
+          "lean_statement": "815bdd5e36ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:27.553Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "notes": "QOU.QuantumObservableUniverse.Axiom3.exists_axiom_3_chern (sibling .lean) proves, for any functor τ and isomorphism-invariant c, catChern τ c AdA = c AdP ∧ (catChern = 0 ↔ c AdP = 0) from τ(AdA) ≅ AdP — exactly the statement's transport, applied for i = 1, 2; iso-invariance of Chern classes is the cited hypothesis hc, as the narrative proof says. The anomaly-replacement remark is commentary, not claimed; no sorry/axiom."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2429,6 +2446,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:13.952Z",
+  "updated_at": "2026-12-07T23:46:27.553Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

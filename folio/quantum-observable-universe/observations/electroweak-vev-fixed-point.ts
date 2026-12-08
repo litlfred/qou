@@ -10,4 +10,11 @@ export default conjecture({
   title: "The electroweak scale is the Bring–Schwinger fixed point",
   lean: { ref: "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP" },
   tags: ["electroweak", "higgs-vev"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-wk5c: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

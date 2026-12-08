@@ -10,4 +10,11 @@ export default conjecture({
   title: "Coulomb, shell term and Pauli ladder read one nuclear density",
   lean: { ref: "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity" },
   tags: ["coulomb", "nuclear-radius", "binding", "shell-term", "pauli-ladder"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-djv9: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0288cc18273c",
+          "ts": "1ceb05b24d0e",
+          "lean": "7ee87c65e9bc",
+          "lean_statement": "80277d844475"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:53.579Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "QOU.MassTheory.MTower.MassiveKenyonChain.coupling_sq_eq_tan_sq (QOU/MassTheory/MTower/MassiveKenyonChain.lean:168) proves one identity over a field: 'qIntBal q k / qIntBal q (k + 2) = (1 - cosBeta (q ^ 2) k) / (1 + cosBeta (q ^ 2) k)' — the squared coupling of item 2. The narrative statement has eight items (massive splitting + Green functions; rhombus angles incl. the diagonal [2]/r_k and the hyperbolic-triangle cos beta_k; rates; fan exclusion; square-strip realisation T = tan(theta)·L; ground necessity; rhombic-strip turning; triangular-strip one-parameter family). lean.ref covers one equation of item 2; the rest live in other declarations/modules (MassiveKenyonChain*, KenyonChainKron*, TriangularStrip*, all sorry-free per grep) that the ref does not name. Lean proves strictly less than the narrative statement. Narrative proof (prf block) is explanatory, not a Lean list.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:52:53.579Z"
+}

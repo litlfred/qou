@@ -19,6 +19,7 @@ export default conjecture({
     "regularity",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Open; tracked by bean qou-6cf9 (prove or refute)." },
     {
       kind: "note",
       date: "2026-08-07",

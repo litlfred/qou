@@ -11,4 +11,11 @@ export default conjecture({
   lean: { ref: "qou:QOU.Nuclear.OneSidedVertexNormalisation.TwoVertexOneSided" },
   tags: ["beta-decay", "neutron-mass"],
   uses: ["conj:decay-energy-scale"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-k41e: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

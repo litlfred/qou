@@ -17,7 +17,26 @@
         "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
         "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0c7182400729",
+          "ts": "cc24104b053e",
+          "lean": "e8bef2f4bc02",
+          "lean_statement": "7840e9f072e4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:38.809Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. Item 1 = conj_eq_inv_of_normSq_one (l.38, normSq q = 1 -> conj q = q⁻¹); item 2 = conj_real (l.41) + real_ne_inv (l.43, 1<q -> q ≠ q⁻¹ via q*q=1 contradiction), combined in conj_not_inversion_at_real (l.53). Narrative proof (q⁻¹ = conj q/|q|^2; q = q⁻¹ gives q^2 = 1) is the argument Lean follows. The Hopf-automorphism remark lives in the Consequence paragraph, not the proposition, and is unformalised but not claimed as proved."
+      }
     ]
   },
-  "updated_at": "2026-11-28T22:55:41.706Z"
+  "updated_at": "2026-12-07T23:35:38.809Z"
 }
