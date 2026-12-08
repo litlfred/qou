@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3ff417d2ae2f",
+          "ts": "fd26a1147b06",
+          "lean": "ccaca0bb0486",
+          "lean_statement": "27142b18b3f0"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-D",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:50.838Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "lean.ref names only QOU.QuantumObservableUniverses.PointCopoint.tensorResid_split (lean/QOU/Core/HiggsVacuumResidual.lean:419): 'P.tensorResid ≫ symPart c (β_ X X).hom + P.tensorResid ≫ altPart c (β_ X X).hom = P.tensorResid', the first clause of item 5 only (a one-line consequence of P+ + P- = id). Items 1-4, the idempotence/orthogonality of item 5, 6, 7 and 8 are proved sorry-free in sibling declarations of the same module (proj_idem, resid_idem, pt_comp_resid, symPart_idem, tensorResid_eq, residSq_symPart_idem, tr_proj, tr_resid, ...), checked: composition order matches (copt ≫ pt = rho∘rho*). The referenced declaration is strictly weaker than the block.",
+        "notes": "Smallest fix: add one theorem conjoining items 1-8 (from the existing lemmas) and point lean.ref at it; no new mathematics needed. Narrative proof argues only a sample of items (e∘e, P+², item 5, 6, 8)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:45:50.838Z"
+}

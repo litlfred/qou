@@ -1142,6 +1142,25 @@
         },
         "reviewed_tree": "0d5f9be636be85fc1a25d241f0038c4374d2a452",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "aa82421b4a86",
+          "ts": "63ea35c2282f",
+          "lean": "ee98f2d05faf",
+          "lean_statement": "8061cfc1159c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:59.468Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "vacuous: conclusion is the single field of class MISWAbelianisation (BringsSurfaceRoot.lean ~206) with no instance; Cartan hypothesis absent; .ts validation: stub.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
       }
     ],
     "proof-no-conj-propagation-violation": [
@@ -1365,6 +1384,25 @@
         "reviewed_at": "2026-11-24T07:47:16.454Z",
         "reviewed_tree": "9e79dabe586786c4ca930079177425044e3c5f8f",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "aa82421b4a86",
+          "ts": "63ea35c2282f",
+          "lean": "ee98f2d05faf",
+          "lean_statement": "8061cfc1159c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:56.168Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "vacuous: conclusion is the single field of class MISWAbelianisation (BringsSurfaceRoot.lean ~206) with no instance; Cartan hypothesis absent; .ts validation: stub.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -3181,6 +3219,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T07:47:16.454Z",
+  "updated_at": "2026-12-07T23:35:59.468Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
