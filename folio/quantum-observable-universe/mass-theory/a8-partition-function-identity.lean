@@ -2,6 +2,8 @@ import Mathlib.Algebra.Polynomial.Basic
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Combinatorics.Enumerative.Partition
+import Mathlib.Data.Finset.Sym
+import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic
 
 /-!
@@ -42,8 +44,8 @@ work via `Fintype.card`.)
 To make the identity `a_8 = Σ p(n) X^(5-n)` provable by `decide` /
 `rfl`, we define a local `partitionCount n` synonym whose value
 table for `n = 1..5` is `(1, 2, 3, 5, 7)`. The bridge to Mathlib's
-`Fintype.card (Nat.Partition n)` is `partitionCount_eq_fintype_card_partition_small`
-below, which remains an **axiom**.
+`Fintype.card (Nat.Partition n)` is `partitionCount_eq_card_partition`
+below, proved by enumerating `Nat.Partition n` through `Finset.sym` (2026-12-08).
 
 **Corrected 2026-09-04.** This paragraph used to claim the five values
 "are reflexive identities since the `Nat.Partition` enumeration is
@@ -200,5 +202,76 @@ class PartitionCountBridge : Prop where
   partitionCount_eq_fintype_card_partition_small :
     ∀ n ∈ Finset.Icc 1 5,
       partitionCount n = Fintype.card (Nat.Partition n)
+
+
+/-! ### The bridge, proved
+
+`Nat.Partition n` is enumerated through its multiset of parts. A partition of `n` has at most
+`n` parts, each in `[1, n]`, so its parts form a multiset drawn from `Finset.Icc 1 n` of some size
+`k ≤ n`; `Finset.sym` lists those, and filtering by sum `n` gives exactly the partitions
+(`card_partition_eq`). That finite list reduces in the kernel, so the five counts follow by
+`decide +kernel` (no `native_decide`, no extra axiom). -/
+
+/-- The multisets of positive integers with sum `n`, listed through `Finset.sym`. -/
+def partsFinset (n : ℕ) : Finset (Multiset ℕ) :=
+  ((Finset.range (n + 1)).biUnion fun k =>
+    ((Finset.Icc 1 n).sym k).image Subtype.val).filter (·.sum = n)
+
+theorem mem_partsFinset {n : ℕ} {m : Multiset ℕ} :
+    m ∈ partsFinset n ↔ (∀ i ∈ m, 0 < i) ∧ m.sum = n := by
+  unfold partsFinset
+  simp only [Finset.mem_filter, Finset.mem_biUnion, Finset.mem_range, Finset.mem_image]
+  constructor
+  · rintro ⟨⟨k, -, s, hs, rfl⟩, hsum⟩
+    refine ⟨fun i hi => ?_, hsum⟩
+    have := (Finset.mem_sym_iff.mp hs) i hi
+    exact (Finset.mem_Icc.mp this).1
+  · rintro ⟨hpos, hsum⟩
+    refine ⟨⟨Multiset.card m, ?_, ⟨m, rfl⟩, ?_, rfl⟩, hsum⟩
+    · have h1 : Multiset.card m • 1 ≤ m.sum :=
+        Multiset.card_nsmul_le_sum (fun x hx => hpos x hx)
+      simp at h1; omega
+    · rw [Finset.mem_sym_iff]
+      intro i hi
+      exact Finset.mem_Icc.mpr ⟨hpos i hi, hsum ▸ Multiset.le_sum_of_mem hi⟩
+
+/-- The number of partitions of `n` is the size of `partsFinset n`: a partition is determined
+    by its parts, and its parts are exactly a multiset of positive integers with sum `n`. -/
+theorem card_partition_eq (n : ℕ) :
+    Fintype.card (Nat.Partition n) = (partsFinset n).card := by
+  have hinj : Function.Injective (fun p : Nat.Partition n => p.parts) :=
+    fun a b h => Nat.Partition.ext h
+  rw [← Finset.card_univ, ← Finset.card_image_of_injective _ hinj]
+  congr 1
+  ext m
+  simp only [Finset.mem_image, Finset.mem_univ, true_and, mem_partsFinset]
+  constructor
+  · rintro ⟨p, rfl⟩
+    exact ⟨fun i hi => p.parts_pos hi, p.parts_sum⟩
+  · rintro ⟨hpos, hsum⟩
+    exact ⟨⟨m, fun hi => hpos _ hi, hsum⟩, rfl⟩
+
+set_option maxRecDepth 100000 in
+/-- The value table is the partition function: `p(n) = partitionCount n` for `1 ≤ n ≤ 5`. -/
+theorem partitionCount_eq_card_partition :
+    ∀ n ∈ Finset.Icc 1 5, partitionCount n = Fintype.card (Nat.Partition n) := by
+  intro n hn
+  rw [card_partition_eq]
+  rcases Finset.mem_Icc.mp hn with ⟨h1, h5⟩
+  interval_cases n <;> decide +kernel
+
+/-- The bridge class is now an instance, discharged by the enumeration above. -/
+instance : PartitionCountBridge :=
+  ⟨partitionCount_eq_card_partition⟩
+
+/-- **`prop:a-8-partition-function-identity`, with the genuine partition function.**
+    `a_8(X) = ∑_{n=1}^{5} p(n) X^{5−n}`, where `p(n) = Fintype.card (Nat.Partition n)` is
+    Mathlib's count of the partitions of `n`. -/
+theorem a_8_eq_card_partition_sum :
+    a_8_poly =
+      ∑ n ∈ Finset.Icc 1 5, (Fintype.card (Nat.Partition n) : ℤ) • X ^ (5 - n) := by
+  rw [a_8_eq_partition_sum]
+  refine Finset.sum_congr rfl fun n hn => ?_
+  rw [partitionCount_eq_card_partition n hn]
 
 end QOU.BraidKnot.A8Partition
