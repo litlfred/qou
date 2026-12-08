@@ -3,8 +3,9 @@
 title: 'Drain a–h mass-theory: 21 blocks whose narrative and Lean disagree'
 status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-07T23:30:26Z
-updated_at: 2026-12-07T23:30:26Z
+updated_at: 2026-12-08T00:55:12Z
 ---
 
 Claimed by session cse_01Qmmkt6GDuj7Rv61te1Yp3G, thread 'Drain mass-theory proofs, blocks a–h' (claude.ai/code/session_01Qmmkt6GDuj7Rv61te1Yp3G), 2026-12-07T23:45Z. Scope: mass-theory blocks a–h in docs/audits/result-completeness-baseline.json (agreement disagree). Excluded: blocks touched by open PRs #13027, #13061, #13189.
@@ -53,3 +54,5 @@ Reviewed and NOT passed; each needs a statement narrowing or Lean addition (owne
 - **hahn-exton-second-order-qdifference**: Lean qbessel_second_order_recurrence derives the coefficientwise form of (⋆⋆) from the first-order relation (and the module has the closed forms). The converse direction of 'equivalent to' and the q → 1⁻ contraction to the classical Bessel operator are not in Lean. Add the converse (qbessel_second_order_factor may give it) and move the limit to prose.
 
 Also noted: binding-error-amplification.lean has a second theorem using AME/CODATA ⁴He masses (measured values in a formal proof); not its lean.ref.
+
+2026-12-08: batch 1 PR #13226 (draft, owner review): fixed bring-trilog, habiro-tail, coloured-jones (provedIn), frakD, beta-decay, cl3-zeta5 with independent passes. habiro-ladder repointed but still needs narrowing (batch 2). a8 partition bridge deferred to batch 2 (Nat.Partition card does not reduce by decide).
